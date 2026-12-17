@@ -8,6 +8,7 @@ import { WorldRankingsView } from './components/WorldRankingsView';
 import { WorldEditorView } from './components/WorldEditorView';
 import { MetricsGuideView } from './components/MetricsGuideView';
 import { ScenarioModal } from './components/ScenarioModal';
+import { StartPage } from './components/StartPage';
 import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { SCENARIO_PRESETS } from './data/scenarios';
@@ -136,6 +137,14 @@ function downloadText(filename: string, content: string, mime = 'text/plain') {
 
 export default function App() {
   const [state, setState] = useState<TimelineState>(loadInitialState);
+  const [showStartPage, setShowStartPage] = useState<boolean>(true);
+  const [hasSavedSession, setHasSavedSession] = useState<boolean>(() => {
+    try {
+      return Boolean(localStorage.getItem(STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  });
   const [activeScreen, setActiveScreen] = useState<NavScreen>('TOURNAMENT');
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
   const [selectedNationId, setSelectedNationId] = useState<string | null>(null);
@@ -238,16 +247,34 @@ export default function App() {
     return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets };
   };
 
-  const handleSelectScenario = (preset: ScenarioPreset) => {
-    setState(createInitialState(preset));
+  const handleSelectScenario = (preset: ScenarioPreset, customSettings?: SimSettings) => {
+    const base = createInitialState(preset);
+    setState(
+      customSettings
+        ? { ...base, settings: { ...base.settings, ...customSettings } }
+        : base
+    );
+    setHasSavedSession(true);
+    setShowStartPage(false);
     setLatestHostVote(null);
     setActiveScreen('TOURNAMENT');
     showToast(`Loaded scenario: ${preset.name}`);
   };
 
-  const handleStartCustomYear = (year: number, all211Immediate: boolean) => {
+  const handleStartCustomYear = (
+    year: number,
+    all211Immediate: boolean,
+    customSettings?: SimSettings
+  ) => {
     const clamped = Math.max(1904, Math.min(2100, year));
-    setState(createCustomYearState(clamped, { all211Immediate }));
+    const base = createCustomYearState(clamped, { all211Immediate });
+    setState(
+      customSettings
+        ? { ...base, settings: { ...base.settings, ...customSettings } }
+        : base
+    );
+    setHasSavedSession(true);
+    setShowStartPage(false);
     setLatestHostVote(null);
     setActiveScreen('TOURNAMENT');
     showToast(`Started custom timeline in ${clamped}`);
@@ -1622,6 +1649,8 @@ export default function App() {
         if (parsed && parsed.nations && parsed.currentYear) {
           const normalized = normalizeTimelineState(parsed);
           setState(normalized);
+          setHasSavedSession(true);
+          setShowStartPage(false);
           showToast(`Imported timeline: ${normalized.scenarioName} (${normalized.currentYear})`);
         }
       } catch {
@@ -1685,6 +1714,26 @@ export default function App() {
     continueLabel = 'Next Year (+1Y)';
   }
 
+  if (showStartPage) {
+    return (
+      <>
+        <StartPage
+          existingState={state}
+          hasSavedSession={hasSavedSession}
+          onContinueExisting={() => setShowStartPage(false)}
+          onLaunchScenario={handleSelectScenario}
+          onLaunchCustomYear={handleStartCustomYear}
+          onImportJson={handleImportJson}
+        />
+        {toast && (
+          <div className="fixed bottom-4 right-4 z-50 rounded-md border border-[#7c5cff]/50 bg-[#181c2b] px-4 py-2 text-xs font-semibold text-white shadow-2xl">
+            {toast}
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-[#0f1119] text-[#e6e9f2] lg:flex-row">
       <Sidebar
@@ -1699,6 +1748,10 @@ export default function App() {
         <TopBar
           state={state}
           activeScreen={activeScreen}
+          onOpenStartPage={() => {
+            setHasSavedSession(true);
+            setShowStartPage(true);
+          }}
           onOpenScenarios={() => setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
           onSimDecade={handleSimDecade}

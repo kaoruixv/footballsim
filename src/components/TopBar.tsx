@@ -7,6 +7,7 @@ import {
   Edit3,
   Check,
   ChevronRight,
+  Home,
 } from 'lucide-react';
 import { TimelineState } from '../types';
 import { NavScreen } from './Sidebar';
@@ -23,6 +24,7 @@ const SCREEN_TITLES: Record<NavScreen, string> = {
 interface TopBarProps {
   state: TimelineState;
   activeScreen: NavScreen;
+  onOpenStartPage?: () => void;
   onOpenScenarios: () => void;
   onChangeYear: (newYear: number) => void;
   onSimDecade: () => void;
@@ -35,6 +37,7 @@ interface TopBarProps {
 export const TopBar: React.FC<TopBarProps> = ({
   state,
   activeScreen,
+  onOpenStartPage,
   onOpenScenarios,
   onChangeYear,
   onSimDecade,
@@ -107,6 +110,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <span>{state.currentYear}</span>
             <Edit3 className="h-3 w-3 opacity-70" />
+          </button>
+        )}
+
+        {onOpenStartPage && (
+          <button
+            onClick={onOpenStartPage}
+            title="Return to Starting Page"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#2a3147] bg-[#181c2b] px-2.5 py-1.5 text-xs font-semibold text-[#e6e9f2] transition hover:border-[#7c5cff] hover:bg-[#20263a]"
+          >
+            <Home className="h-3.5 w-3.5 text-[#9b82ff]" />
+            <span className="hidden sm:inline">Start Page</span>
           </button>
         )}
 
