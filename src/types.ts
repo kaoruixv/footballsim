@@ -379,6 +379,7 @@ export interface Tournament {
   linkedNationsLeague?: NationsLeagueStandings;
   suspendedPlayerKeys?: Record<string, number>;
   yellowCardCounts?: Record<string, number>;
+  strengthSnapshot?: Record<string, number>;
   groups: TournamentGroup[];
   knockoutMatches: Match[];
   status: 'QUALIFYING' | 'GROUPS' | 'KNOCKOUT' | 'FINISHED';

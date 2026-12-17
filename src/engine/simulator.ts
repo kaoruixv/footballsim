@@ -960,7 +960,8 @@ export function simulateMatch(
   settings: SimSettings,
   isKnockout: boolean,
   competitionType: CompetitionType = 'WORLD_CUP',
-  suspendedKeys?: Set<string>
+  suspendedKeys?: Set<string>,
+  strengthSnapshot?: Record<string, number>
 ): { updatedMatch: Match; eloDeltaHome: number; eloDeltaAway: number } {
   if (!match.homeId || !match.awayId) {
     return { updatedMatch: match, eloDeltaHome: 0, eloDeltaAway: 0 };
@@ -1008,8 +1009,19 @@ export function simulateMatch(
   const squadDiffNudge =
     hAvg !== null && aAvg !== null ? Math.max(-15, Math.min(15, Math.round((hAvg - aAvg) * 1.1))) : 0;
 
-  const effHomeBase = home.elo + homeHostBonus + homePrestigeBonus + squadDiffNudge;
-  const effAwayBase = away.elo + awayHostBonus + awayPrestigeBonus;
+  // Prevent mid-tournament snowballing: keep actual pitch strength anchored to tournament start
+  // (live ranking Elo still updates after every match, while pitch strength shifts at most ±10 Elo)
+  const getMatchStrengthElo = (nat: Nation): number => {
+    const snap = strengthSnapshot?.[nat.id];
+    if (snap === undefined) return nat.elo;
+    const formNudge = Math.max(-10, Math.min(10, Math.round((nat.elo - snap) * 0.2)));
+    return snap + formNudge;
+  };
+  const homeMatchElo = getMatchStrengthElo(home);
+  const awayMatchElo = getMatchStrengthElo(away);
+
+  const effHomeBase = homeMatchElo + homeHostBonus + homePrestigeBonus + squadDiffNudge;
+  const effAwayBase = awayMatchElo + awayHostBonus + awayPrestigeBonus;
 
   let effHome = effHomeBase;
   let effAway = effAwayBase;
@@ -1066,8 +1078,8 @@ export function simulateMatch(
   const stageTightness = isFinalsKo ? 0.88 : match.stage === 'GROUP' ? 0.94 : 1.0;
   let totalGoalsMean = 2.46 * scoringMult * settings.goalRateMultiplier * stageTightness;
 
-  // Elo win-expectancy share scaled by match importance (favorites stronger in high-stakes matches, upsets still possible)
-  const eloDivisor = 395 / importance.gapMultiplier;
+  // Elo win-expectancy share scaled by match importance (middle-ground: avoids 0-0 minnow draws and 8-0 routs)
+  const eloDivisor = 350 / importance.gapMultiplier;
   const compGap = Math.sign(rawGap) * Math.min(absRaw, era.mismatchThreshold) * chaosCompression;
   let shareHome = 1 / (1 + Math.pow(10, -compGap / eloDivisor));
 
@@ -1077,13 +1089,13 @@ export function simulateMatch(
   }
   const shareAway = 1 - shareHome;
 
-  // Mild mismatch multiplier: suppresses minnow fluke goals without inflating decent mid-tier matches
+  // Mild mismatch multiplier: suppresses underdog fluke draws/wins without blowing up scores to 7-1/8-0
   let homeMismatchMult = 1;
   let awayMismatchMult = 1;
-  if (absRaw > 320) {
-    const mismatchRatio = Math.min(1.4, ((absRaw - 320) * chaosCompression) / 260);
-    const favMult = 1 + mismatchRatio * 0.18;
-    const dogMult = Math.max(0.22, 1 - mismatchRatio * 0.62);
+  if (absRaw > 260) {
+    const mismatchRatio = Math.min(1.4, ((absRaw - 260) * chaosCompression) / 260);
+    const favMult = 1 + Math.min(0.38, mismatchRatio * 0.27);
+    const dogMult = Math.max(0.20, 1 - mismatchRatio * 0.58);
     if (rawGap >= 0) {
       homeMismatchMult = favMult;
       awayMismatchMult = dogMult;
@@ -2728,6 +2740,62 @@ export function createTournament(
   return t ? stampTournamentMatchYears(t) : null;
 }
 
+function buildHistoricalUnl2024_25Standings(
+  nations: Record<string, Nation>,
+  year: number
+): NationsLeagueStandings {
+  const isOk = (id: string) =>
+    Boolean(
+      nations[id]?.active &&
+        (!nations[id]?.bannedUntilYear || nations[id].bannedUntilYear <= year) &&
+        getEffectiveConfederation(nations[id], year) === 'UEFA'
+    );
+
+  const realA = [
+    'spain', 'germany', 'portugal', 'france',
+    'italy', 'netherlands', 'denmark', 'croatia',
+    'scotland', 'serbia', 'hungary', 'belgium',
+    'poland', 'israel', 'switzerland', 'bosnia',
+  ].filter(isOk);
+  const realB = [
+    'england', 'norway', 'wales', 'czechia',
+    'greece', 'austria', 'turkey', 'ukraine',
+    'georgia', 'ireland', 'slovenia', 'iceland',
+    'albania', 'montenegro', 'kazakhstan', 'finland',
+  ].filter(isOk);
+  const realC = [
+    'romania', 'sweden', 'north_macedonia', 'n_ireland',
+    'slovakia', 'kosovo', 'bulgaria', 'armenia',
+    'belarus', 'faroe_islands', 'cyprus', 'estonia',
+    'latvia', 'luxembourg', 'azerbaijan', 'lithuania',
+  ].filter(isOk);
+  const realD = [
+    'moldova', 'san_marino', 'gibraltar', 'malta', 'liechtenstein', 'andorra',
+  ].filter(isOk);
+
+  const seen = new Set([...realA, ...realB, ...realC, ...realD]);
+  for (const n of Object.values(nations)) {
+    if (isOk(n.id) && !seen.has(n.id)) {
+      realD.push(n.id);
+      seen.add(n.id);
+    }
+  }
+
+  return {
+    year: 2025,
+    leagueGroupWinners: {
+      A: ['spain', 'germany', 'portugal', 'france'].filter(isOk),
+      B: ['england', 'norway', 'wales', 'czechia'].filter(isOk),
+      C: ['romania', 'sweden', 'north_macedonia', 'n_ireland'].filter(isOk),
+      D: ['moldova', 'san_marino'].filter(isOk),
+    },
+    overallRanking: [...realA, ...realB, ...realC, ...realD],
+    leagueMembers: { A: realA, B: realB, C: realC, D: realD },
+    promotedIds: [],
+    relegatedIds: [],
+  };
+}
+
 function buildImpliedUnlStandings(
   nations: Record<string, Nation>,
   year: number
@@ -2857,7 +2925,13 @@ function createTournamentImpl(
     : [...completedTournaments]
         .filter((x) => x.type === 'NATIONS_LEAGUE' && x.year <= year && x.nationsLeagueStandings)
         .sort((a, b) => b.year - a.year)[0]?.nationsLeagueStandings ??
-      buildImpliedUnlStandings(nations, year);
+      (drawMode === 'HISTORICAL_DRAW' && year === 2026
+        ? buildHistoricalUnl2024_25Standings(nations, year)
+        : buildImpliedUnlStandings(nations, year));
+  const strengthSnapshot: Record<string, number> = {};
+  for (const [id, nat] of Object.entries(nations)) {
+    strengthSnapshot[id] = nat.elo;
+  }
   const linkedUNL =
     !disableNationsLeague &&
     ((type === 'WORLD_CUP' && year >= 2022) || (type === 'EUROS' && year >= 2020))
@@ -3012,6 +3086,7 @@ function createTournamentImpl(
         qualificationFormatDesc: qSpec.description,
         qualificationZones: allZones,
         linkedNationsLeague: linkedUNL,
+        strengthSnapshot,
         playoffMatches: [],
         playoffSlots: qSpec.playoffSlots,
         playoffPhase: qSpec.playoffSlots > 0 ? 'PENDING' : 'NONE',
@@ -3329,6 +3404,7 @@ function createTournamentImpl(
         qualificationFormatDesc: plan.formatDesc,
         qualificationZones: plan.zones,
         linkedNationsLeague: linkedUNL,
+        strengthSnapshot,
         playoffMatches: [],
         playoffSlots: plan.playoffSlots,
         playoffPhase: plan.playoffSlots > 0 ? 'PENDING' : 'NONE',
@@ -3534,6 +3610,7 @@ function createTournamentImpl(
     teamCount: participants.length,
     participantIds: participants.map((p) => p.id),
     hasQualifications: false,
+    strengthSnapshot,
     groups: drawn.groups,
     knockoutMatches: [],
     status: 'GROUPS',
@@ -10248,20 +10325,21 @@ export function simulateQualificationGroupMatch(
   year: number,
   settings: SimSettings,
   competitionType: CompetitionType,
-  confederation?: Confederation
+  confederation?: Confederation,
+  strengthSnapshot?: Record<string, number>
 ): { updatedMatch: Match; eloDeltaHome: number; eloDeltaAway: number } {
   const effYear = match.matchYear ?? year;
   const isTwoLegTie = group.nationIds.length === 2 && group.matches.length === 2;
   const isSingleLegTie = group.nationIds.length === 2 && group.matches.length === 1;
   if (isSingleLegTie) {
-    return simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, true, competitionType);
+    return simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, true, competitionType, undefined, strengthSnapshot);
   }
   const isLeg2 = isTwoLegTie && group.matches[1]?.id === match.id;
   if (!isLeg2) {
-    return simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, false, competitionType);
+    return simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, false, competitionType, undefined, strengthSnapshot);
   }
   const leg1 = group.matches[0];
-  const sim90 = simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, false, competitionType);
+  const sim90 = simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, false, competitionType, undefined, strengthSnapshot);
   if (!leg1?.played || leg1.homeScore === null || leg1.awayScore === null) {
     return sim90;
   }

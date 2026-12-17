@@ -743,7 +743,7 @@ export default function App() {
       const targetPrefix = hasUnplayedSemis ? 'PS_' : 'PF_';
       po = po.map((m) => {
         if (!m.id.startsWith(targetPrefix) || m.played || !m.homeId || !m.awayId) return m;
-        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type);
+        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, undefined, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
         return res.updatedMatch;
@@ -773,7 +773,7 @@ export default function App() {
         po = propagateQualificationPlayoffs(po);
         po = po.map((m) => {
           if (!m.id.startsWith(prefix) || m.played || !m.homeId || !m.awayId) return m;
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type);
+          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, undefined, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           return res.updatedMatch;
@@ -817,7 +817,7 @@ export default function App() {
         const matches = g.matches.map((m) => {
           if (!m.played && (m.matchday ?? 1) === targetMd) {
             const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet);
+            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
             if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
             if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
             applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -846,7 +846,7 @@ export default function App() {
         matches: g.matches.map((m) => {
           if (m.played) return m;
           const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet);
+          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -909,7 +909,7 @@ export default function App() {
       ko = ko.map((m) => {
         if (stagesToPlay.includes(m.stage) && !m.played && m.homeId && m.awayId) {
           const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet);
+          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -945,7 +945,7 @@ export default function App() {
         ko = ko.map((m) => {
           if (m.stage === st && !m.played && m.homeId && m.awayId) {
             const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet);
+            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
             if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
             if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
             applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -1268,7 +1268,7 @@ export default function App() {
       const resimOne = (m: Match, isKo: boolean): Match => {
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo - (m.eloDeltaHome ?? 0));
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo - (m.eloDeltaAway ?? 0));
-        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, isKo, t.type);
+        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, isKo, t.type, undefined, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
         return res.updatedMatch;
