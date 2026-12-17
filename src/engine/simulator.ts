@@ -933,8 +933,8 @@ function getMatchImportanceProfile(
   if (competitionType === 'WORLD_CUP') {
     const isFinalsKo = isKnockout && stage !== 'QUAL' && stage !== 'PLAYOFF';
     return isFinalsKo
-      ? { gapMultiplier: 1.18, parityCompression: 0, noiseMult: 0.72 }
-      : { gapMultiplier: 1.14, parityCompression: 0, noiseMult: 0.78 };
+      ? { gapMultiplier: 1.28, parityCompression: 0, noiseMult: 0.62 }
+      : { gapMultiplier: 1.20, parityCompression: 0, noiseMult: 0.72 };
   }
   if (
     (competitionType === 'COPA_AMERICA' || competitionType === 'GOLD_CUP' || competitionType === 'NATIONS_LEAGUE') &&
@@ -991,8 +991,8 @@ export function simulateMatch(
 
   // Pedigree composure in Finals knockouts (historic pedigree & experience handle pressure better)
   const isFinalsKo = isKnockout && match.stage !== 'PLAYOFF' && match.stage !== 'QUAL';
-  const homePrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(home, effYear) * 0.22) : 0;
-  const awayPrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(away, effYear) * 0.22) : 0;
+  const homePrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(home, effYear) * 0.45) : 0;
+  const awayPrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(away, effYear) * 0.45) : 0;
 
   // Modest squad-strength nudge (±15 Elo max) so dynamic player ratings influence pitch outcomes alongside Elo
   const avgTop11 = (nat: Nation): number | null => {
@@ -1075,11 +1075,11 @@ export function simulateMatch(
   }
   const shareAway = 1 - shareHome;
 
-  // Smooth mismatch multiplier for large strength gaps (> 265 Elo) without distorting normal 150-260 Elo matchups
+  // Smooth mismatch multiplier for large strength gaps (> 245 Elo)
   let homeMismatchMult = 1;
   let awayMismatchMult = 1;
-  if (absRaw > 265) {
-    const mismatchRatio = Math.min(1.6, ((absRaw - 265) * chaosCompression) / 115);
+  if (absRaw > 245) {
+    const mismatchRatio = Math.min(1.6, ((absRaw - 245) * chaosCompression) / 115);
     const favMult = 1 + mismatchRatio * 1.35;
     const dogMult = Math.max(0.22, 1 - mismatchRatio * 0.68);
     if (rawGap >= 0) {

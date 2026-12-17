@@ -46,7 +46,7 @@ const QUICK_YEARS = [
 const TOURNAMENT_SIZES: TournamentSize[] = [4, 8, 12, 16, 24, 32, 48, 64];
 
 const DEFAULT_START_SETTINGS: SimSettings = {
-  chaosLevel: 35,
+  chaosLevel: 20,
   hostAdvantage: 75,
   goalRateMultiplier: 1.0,
   worldCupSize: 32,

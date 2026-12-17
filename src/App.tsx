@@ -86,7 +86,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [],
     activeTournament: raw.activeTournament ?? null,
     settings: {
-      chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 35,
+      chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
       hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 75,
       goalRateMultiplier: typeof s.goalRateMultiplier === 'number' ? s.goalRateMultiplier : 1.0,
       worldCupSize:
