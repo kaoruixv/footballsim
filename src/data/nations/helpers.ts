@@ -1,0 +1,58 @@
+import { CompetitionType, Confederation, NamePoolId, Nation } from '../../types';
+
+export const emptyTitles = (): Record<CompetitionType, number> => ({
+  WORLD_CUP: 0,
+  EUROS: 0,
+  COPA_AMERICA: 0,
+  GOLD_CUP: 0,
+  AFCON: 0,
+  ASIAN_CUP: 0,
+  OFC_CUP: 0,
+  NATIONS_LEAGUE: 0,
+  CONFED_CUP: 0,
+  FINALISSIMA: 0,
+  OLYMPICS: 0,
+  BRITISH_HOME: 0,
+  ARAB_CUP: 0,
+  EAFF_CUP: 0,
+  BALTIC_CUP: 0,
+  AFF_CUP: 0,
+  GULF_CUP: 0,
+  COSAFA_CUP: 0,
+  CECAFA_CUP: 0,
+});
+
+export function mkNation(
+  id: string,
+  name: string,
+  code: string,
+  flag: string,
+  confederation: Confederation,
+  elo: number,
+  fifaJoinYear: number,
+  namePool: NamePoolId,
+  colors: [string, string],
+  opts?: Partial<Nation>
+): Nation {
+  return {
+    id,
+    name,
+    code,
+    flag,
+    confederation,
+    elo,
+    fifaJoinYear,
+    namePool,
+    colors,
+    attackBias: opts?.attackBias ?? 0,
+    defenseBias: opts?.defenseBias ?? 0,
+    active: opts?.active ?? false,
+    titles: emptyTitles(),
+    isHistorical: opts?.isHistorical ?? false,
+    optionalHistorical: opts?.optionalHistorical ?? false,
+    constituentIds: opts?.constituentIds,
+    foundedYear: opts?.foundedYear,
+    dissolvedYear: opts?.dissolvedYear,
+    note: opts?.note,
+  };
+}

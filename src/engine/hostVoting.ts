@@ -1,0 +1,386 @@
+import {
+  CompetitionType,
+  HostBidRound,
+  HostVoteResult,
+  Nation,
+} from '../types';
+import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getEligibleNations, getEffectiveConfederation } from './simulator';
+
+export interface BidOption {
+  id: string;
+  label: string;
+  nationIds: string[];
+  primaryId: string;
+}
+
+const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
+  WORLD_CUP: [
+    ['usa', 'canada', 'mexico'],
+    ['spain', 'portugal', 'morocco'],
+    ['argentina', 'uruguay', 'paraguay', 'chile'],
+    ['england', 'scotland', 'wales', 'ireland'],
+    ['belgium', 'netherlands', 'germany'],
+    ['australia', 'new_zealand'],
+    ['south_korea', 'japan'],
+    ['denmark', 'sweden', 'norway', 'finland'],
+    ['egypt', 'greece', 'saudi_arabia'],
+    ['colombia', 'ecuador', 'peru'],
+    ['morocco', 'tunisia', 'algeria'],
+    ['indonesia', 'malaysia', 'thailand', 'vietnam'],
+  ],
+  EUROS: [
+    ['england', 'scotland', 'wales', 'ireland'],
+    ['italy', 'turkey'],
+    ['spain', 'portugal'],
+    ['belgium', 'netherlands'],
+    ['austria', 'switzerland'],
+    ['poland', 'ukraine'],
+    ['denmark', 'sweden', 'norway', 'finland'],
+    ['greece', 'bulgaria', 'romania', 'serbia'],
+  ],
+  AFCON: [
+    ['kenya', 'tanzania', 'uganda'],
+    ['ghana', 'nigeria'],
+    ['morocco', 'algeria', 'tunisia'],
+    ['senegal', 'ivory_coast'],
+  ],
+  ASIAN_CUP: [
+    ['indonesia', 'malaysia', 'thailand', 'vietnam'],
+    ['japan', 'south_korea'],
+    ['uae', 'oman', 'bahrain'],
+  ],
+  GOLD_CUP: [
+    ['usa', 'canada'],
+    ['usa', 'mexico'],
+    ['costa_rica', 'panama'],
+  ],
+  COPA_AMERICA: [
+    ['argentina', 'uruguay'],
+    ['colombia', 'ecuador'],
+  ],
+};
+
+function makeBidOption(
+  nationIds: string[],
+  nations: Record<string, Nation>,
+  eligibleSet?: Set<string>
+): BidOption | null {
+  const valid = nationIds.filter((id) => (eligibleSet ? eligibleSet.has(id) : nations[id]?.active));
+  if (valid.length === 0) return null;
+  const unique = [...new Set(valid)];
+  return {
+    id: unique.join('+'),
+    label: unique.map((id) => nations[id]?.name ?? id).join(' / '),
+    nationIds: unique,
+    primaryId: unique[0],
+  };
+}
+
+export function pickBidOptions(
+  year: number,
+  competition: CompetitionType,
+  nations: Record<string, Nation>,
+  recentHostIds: string[],
+  customBidGroups?: string[][]
+): BidOption[] {
+  const eligible = getEligibleNations(nations, competition, year);
+  if (eligible.length === 0) return [];
+  const eligibleSet = new Set(eligible.map((n) => n.id));
+
+  if (customBidGroups && customBidGroups.length >= 2) {
+    const customOpts = customBidGroups
+      .map((ids) => makeBidOption(ids.filter((id) => eligibleSet.has(id)), nations, eligibleSet))
+      .filter((x): x is BidOption => Boolean(x));
+    if (customOpts.length >= 2) return customOpts.slice(0, 5);
+  }
+
+  const options: BidOption[] = [];
+  const usedKeys = new Set<string>();
+  const usedNations = new Set<string>();
+
+  const pushOption = (opt: BidOption | null) => {
+    if (!opt) return;
+    if (usedKeys.has(opt.id)) return;
+    usedKeys.add(opt.id);
+    opt.nationIds.forEach((id) => usedNations.add(id));
+    options.push(opt);
+  };
+
+  const histIds = getHistoricalHostIds(competition, year, nations).filter((id) =>
+    eligibleSet.has(id)
+  );
+  if (histIds.length > 0) {
+    pushOption(makeBidOption(histIds, nations, eligibleSet));
+  }
+
+  // From 1998 onward, surface 1-2 realistic joint bids among the Congress contenders
+  const templates = JOINT_BID_TEMPLATES[competition] ?? [];
+  if (year >= 1998 && templates.length > 0) {
+    const validJoints = templates
+      .filter((tpl) => tpl.every((id) => eligibleSet.has(id)))
+      .filter((tpl) => !tpl.some((id) => usedNations.has(id)))
+      .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)));
+
+    const maxJointToAdd = year >= 2026 ? 2 : 1;
+    const shuffledJoints = [...validJoints].sort(() => Math.random() - 0.5);
+    for (let i = 0; i < Math.min(maxJointToAdd, shuffledJoints.length) && options.length < 4; i++) {
+      pushOption(makeBidOption(shuffledJoints[i], nations, eligibleSet));
+    }
+  }
+
+  const lastHostConf =
+    recentHostIds.length > 0 && nations[recentHostIds[recentHostIds.length - 1]]
+      ? getEffectiveConfederation(nations[recentHostIds[recentHostIds.length - 1]], year)
+      : undefined;
+
+  const pool = eligible
+    .filter((n) => !usedNations.has(n.id))
+    .map((n) => {
+      const recentlyHostedPenalty = recentHostIds.slice(-3).includes(n.id) ? -220 : 0;
+      const candConf = getEffectiveConfederation(n, year);
+      const rotationBonus =
+        competition === 'WORLD_CUP' && lastHostConf && candConf !== lastHostConf
+          ? 120
+          : 0;
+      return {
+        nation: n,
+        score: n.elo + recentlyHostedPenalty + rotationBonus + Math.random() * 160,
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  for (const item of pool) {
+    if (options.length >= 4) break;
+    const itemConf = getEffectiveConfederation(item.nation, year);
+    if (
+      competition === 'WORLD_CUP' &&
+      options.length < 3 &&
+      options.some((o) =>
+        o.nationIds.some((nid) => nations[nid] && getEffectiveConfederation(nations[nid], year) === itemConf)
+      )
+    ) {
+      continue;
+    }
+    pushOption(makeBidOption([item.nation.id], nations, eligibleSet));
+  }
+
+  for (const item of pool) {
+    if (options.length >= Math.min(4, eligible.length)) break;
+    if (!usedNations.has(item.nation.id)) {
+      pushOption(makeBidOption([item.nation.id], nations, eligibleSet));
+    }
+  }
+
+  return options;
+}
+
+export function pickBidCandidates(
+  year: number,
+  competition: CompetitionType,
+  nations: Record<string, Nation>,
+  recentHostIds: string[],
+  customCandidateIds?: string[]
+): Nation[] {
+  const customGroups =
+    customCandidateIds && customCandidateIds.length >= 2
+      ? customCandidateIds.map((id) => [id])
+      : undefined;
+  return pickBidOptions(year, competition, nations, recentHostIds, customGroups)
+    .map((o) => nations[o.primaryId])
+    .filter(Boolean);
+}
+
+export function runHostVote(
+  year: number,
+  competition: CompetitionType,
+  nations: Record<string, Nation>,
+  recentHostIds: string[],
+  historicalDrift: number,
+  customCandidateIds?: string[],
+  customBidGroups?: string[][]
+): HostVoteResult | null {
+  const effectiveCustomGroups =
+    customBidGroups && customBidGroups.length >= 2
+      ? customBidGroups
+      : customCandidateIds && customCandidateIds.length >= 2
+        ? customCandidateIds.map((id) => [id])
+        : undefined;
+
+  const options = pickBidOptions(
+    year,
+    competition,
+    nations,
+    recentHostIds,
+    effectiveCustomGroups
+  );
+  if (options.length === 0) return null;
+
+  const historicalHostIds = getHistoricalHostIds(competition, year, nations);
+  const historicalHostId = historicalHostIds[0];
+  const historicalBidKey =
+    historicalHostIds.length > 0 ? [...historicalHostIds].sort().join('+') : '';
+
+  const voters = Object.values(nations).filter(
+    (n) => n.active && (!n.bannedUntilYear || n.bannedUntilYear <= year)
+  );
+  const effectiveVoters =
+    voters.length > 0
+      ? voters
+      : options.map((o) => nations[o.primaryId]).filter(Boolean);
+
+  const driftNorm = Math.max(0, Math.min(100, historicalDrift)) / 100;
+  const historicalGravity = (1 - driftNorm) * 4.5;
+  const lastHostConf =
+    recentHostIds.length > 0 && nations[recentHostIds[recentHostIds.length - 1]]
+      ? getEffectiveConfederation(nations[recentHostIds[recentHostIds.length - 1]], year)
+      : undefined;
+
+  const campaignMomentum = new Map<string, number>();
+  for (const opt of options) {
+    campaignMomentum.set(opt.id, (Math.random() - 0.5) * (0.4 + driftNorm * 1.4));
+  }
+
+  let remaining = [...options];
+  const rounds: HostBidRound[] = [];
+  let winnerOpt = remaining[0];
+  let roundNum = 1;
+
+  while (remaining.length > 1) {
+    const counts = new Map<string, number>();
+    remaining.forEach((o) => counts.set(o.id, 0));
+
+    for (const voter of effectiveVoters) {
+      let bestId = remaining[0].id;
+      let bestUtility = -Infinity;
+      const voterConf = getEffectiveConfederation(voter, year);
+
+      for (const opt of remaining) {
+        const coHosts = opt.nationIds.map((id) => nations[id]).filter(Boolean);
+        if (coHosts.length === 0) continue;
+
+        const sameConf = coHosts.some((c) => getEffectiveConfederation(c, year) === voterConf)
+          ? 1.15
+          : 0;
+        const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
+        const peakElo = Math.max(...coHosts.map((c) => c.elo));
+        const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350;
+        const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
+          ? -1.4
+          : 0.35;
+        const rotation =
+          competition === 'WORLD_CUP' &&
+          lastHostConf &&
+          coHosts.every((c) => getEffectiveConfederation(c, year) !== lastHostConf)
+            ? 0.6
+            : 0;
+        const optKey = [...opt.nationIds].sort().join('+');
+        const isHistBid = Boolean(historicalBidKey && optKey === historicalBidKey);
+        const histBonus = isHistBid ? historicalGravity : 0;
+        const jointAppeal =
+          coHosts.length > 1 && year >= 2022 ? 0.25 + driftNorm * 0.25 : 0;
+        const lobby = campaignMomentum.get(opt.id) ?? 0;
+        const voterNoise = (Math.random() - 0.5) * (0.3 + driftNorm * 0.9);
+
+        const utility =
+          sameConf +
+          prestige +
+          freshness +
+          rotation +
+          histBonus +
+          jointAppeal +
+          lobby +
+          voterNoise;
+        if (utility > bestUtility) {
+          bestUtility = utility;
+          bestId = opt.id;
+        }
+      }
+
+      counts.set(bestId, (counts.get(bestId) ?? 0) + 1);
+    }
+
+    const sorted = [...counts.entries()]
+      .map(([bidId, votes]) => {
+        const opt = remaining.find((o) => o.id === bidId)!;
+        return {
+          nationId: opt.primaryId,
+          bidId: opt.id,
+          nationIds: opt.nationIds,
+          label: opt.label,
+          votes,
+        };
+      })
+      .sort((a, b) => b.votes - a.votes);
+
+    const totalVotes = sorted.reduce((s, x) => s + x.votes, 0);
+    if (sorted[0].votes > totalVotes / 2 || remaining.length === 2) {
+      winnerOpt = remaining.find((o) => o.id === sorted[0].bidId) ?? remaining[0];
+      rounds.push({
+        round: roundNum,
+        votes: sorted,
+      });
+      break;
+    }
+
+    const eliminatedBidId = sorted[sorted.length - 1].bidId;
+    rounds.push({
+      round: roundNum,
+      votes: sorted.map((v) => ({
+        ...v,
+        eliminated: v.bidId === eliminatedBidId,
+      })),
+    });
+    remaining = remaining.filter((o) => o.id !== eliminatedBidId);
+    roundNum++;
+  }
+
+  if (remaining.length === 1 && rounds.length === 0) {
+    winnerOpt = remaining[0];
+    rounds.push({
+      round: 1,
+      votes: [
+        {
+          nationId: winnerOpt.primaryId,
+          bidId: winnerOpt.id,
+          nationIds: winnerOpt.nationIds,
+          label: winnerOpt.label,
+          votes: effectiveVoters.length,
+        },
+      ],
+    });
+  }
+
+  const winnerKey = [...winnerOpt.nationIds].sort().join('+');
+  const wasHistoricalOutcome = Boolean(historicalBidKey && winnerKey === historicalBidKey);
+  const lastRound = rounds[rounds.length - 1];
+  const winVotes = lastRound?.votes[0]?.votes ?? 0;
+  const totalLast = lastRound?.votes.reduce((s, v) => s + v.votes, 0) ?? 1;
+  const pct = Math.round((winVotes / Math.max(1, totalLast)) * 100);
+  const histNames = historicalHostIds.map((id) => nations[id]?.name).filter(Boolean).join(' / ');
+
+  const summary = wasHistoricalOutcome
+    ? `${winnerOpt.label} elected ${year} ${winnerOpt.nationIds.length > 1 ? 'co-hosts' : 'host'} on Round ${rounds.length} (${winVotes}/${totalLast} votes, ${pct}%), matching real history.`
+    : historicalHostIds.length > 0
+      ? `Congress Upset! ${winnerOpt.label} defeated historical host${historicalHostIds.length > 1 ? 's' : ''} ${histNames} (${winVotes}/${totalLast} votes, ${pct}%).`
+      : `${winnerOpt.label} won the ${year} Congress ballot (${winVotes}/${totalLast} votes, ${pct}%).`;
+
+  return {
+    year,
+    competition,
+    historicalHostId,
+    historicalHostIds,
+    winnerId: winnerOpt.primaryId,
+    winnerIds: winnerOpt.nationIds,
+    winnerLabel: winnerOpt.label,
+    candidates: options.map((o) => o.primaryId),
+    bidCandidates: options.map((o) => ({
+      id: o.id,
+      label: o.label,
+      nationIds: o.nationIds,
+    })),
+    rounds,
+    wasHistoricalOutcome,
+    summary,
+  };
+}

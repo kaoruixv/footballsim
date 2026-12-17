@@ -1,0 +1,31 @@
+import { Nation } from '../types';
+import { HISTORICAL_NATIONS } from './nations/historical';
+import { UEFA_NATIONS } from './nations/uefa';
+import { CAF_NATIONS } from './nations/caf';
+import { AFC_NATIONS } from './nations/afc';
+import { CONCACAF_NATIONS } from './nations/concacaf';
+import { CONMEBOL_NATIONS, OFC_NATIONS } from './nations/conmebol_ofc';
+
+export { emptyTitles } from './nations/helpers';
+
+export const ALL_NATION_LIST: Nation[] = [
+  ...HISTORICAL_NATIONS,
+  ...UEFA_NATIONS,
+  ...CAF_NATIONS,
+  ...AFC_NATIONS,
+  ...CONCACAF_NATIONS,
+  ...CONMEBOL_NATIONS,
+  ...OFC_NATIONS,
+];
+
+export function createBaseNations(): Record<string, Nation> {
+  const map: Record<string, Nation> = {};
+  for (const nation of ALL_NATION_LIST) {
+    map[nation.id] = {
+      ...nation,
+      titles: { ...nation.titles },
+      constituentIds: nation.constituentIds ? [...nation.constituentIds] : undefined,
+    };
+  }
+  return map;
+}

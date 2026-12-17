@@ -1,0 +1,364 @@
+import React, { useState } from 'react';
+import { Vote, CheckCircle2, Sparkles, RefreshCw, Search } from 'lucide-react';
+import { CompetitionType, HostVoteResult, TimelineState } from '../types';
+import { COMPETITION_META, getEligibleNations } from '../engine/simulator';
+import { getNextCompetitionYear, isCompetitionScheduledInYear } from '../engine/schedule';
+import { getHistoricalHostIds } from '../data/historicalHosts';
+import { runHostVote } from '../engine/hostVoting';
+import { NationFlag } from './NationFlag';
+
+interface HostVotingViewProps {
+  state: TimelineState;
+  latestVote: HostVoteResult | null;
+  onVoteComplete: (vote: HostVoteResult) => void;
+  onUpdateDrift: (drift: number) => void;
+  onLaunchTournamentWithHost: (type: CompetitionType, hostIdOrIds: string | string[]) => void;
+}
+
+export const HostVotingView: React.FC<HostVotingViewProps> = ({
+  state,
+  latestVote,
+  onVoteComplete,
+  onUpdateDrift,
+  onLaunchTournamentWithHost,
+}) => {
+  const [competition, setCompetition] = useState<CompetitionType>('WORLD_CUP');
+  const [customBids, setCustomBids] = useState<string[]>([]);
+  const [candSearch, setCandSearch] = useState('');
+
+  const eligible = getEligibleNations(state.nations, competition, state.currentYear);
+  const eligibleIdSet = new Set(eligible.map((n) => n.id));
+  const validCustomBids = customBids.filter((id) => eligibleIdSet.has(id));
+  const filteredCandidates = eligible
+    .filter((n) =>
+      candSearch.trim()
+        ? n.name.toLowerCase().includes(candSearch.toLowerCase()) ||
+          n.code.toLowerCase().includes(candSearch.toLowerCase())
+        : true
+    )
+    .slice(0, 60);
+  const historicalHostIds = getHistoricalHostIds(competition, state.currentYear, state.nations);
+  const historicalHosts = historicalHostIds.map((id) => state.nations[id]).filter(Boolean);
+
+  const toggleCustomBid = (id: string) => {
+    setCustomBids((prev) =>
+      prev.includes(id)
+        ? prev.filter((x) => x !== id)
+        : prev.length < 4
+          ? [...prev, id]
+          : prev
+    );
+  };
+
+  const handleHoldVote = () => {
+    const recentHosts = state.tournaments.slice(-4).map((t) => t.hostId);
+    const result = runHostVote(
+      state.currentYear,
+      competition,
+      state.nations,
+      recentHosts,
+      state.settings.historicalDrift,
+      validCustomBids.length >= 2 ? validCustomBids : undefined
+    );
+    if (result) onVoteComplete(result);
+  };
+
+  return (
+    <div className="space-y-4 p-4 lg:p-5">
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className="space-y-4 rounded-lg border border-[#2a3147] bg-[#181c2b] p-4 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#2a3147] pb-3">
+            <div className="flex items-center gap-2">
+              <Vote className="h-4 w-4 text-[#9b82ff]" />
+              <h2 className="text-sm font-bold text-white">Congress Host Selection</h2>
+            </div>
+            <span className="rounded bg-[#20263a] px-2 py-0.5 font-mono-num text-[11px] font-bold text-amber-300">
+              {state.currentYear}
+            </span>
+          </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-[11px]">
+              <label className="font-bold uppercase tracking-wider text-[#8c95b2]">
+                Competition
+              </label>
+              {isCompetitionScheduledInYear(competition, state.currentYear, state.scenarioId) ? (
+                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-emerald-300">
+                  Scheduled in {state.currentYear}
+                </span>
+              ) : (
+                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-amber-300">
+                  Off-cycle ·{' '}
+                  {getNextCompetitionYear(competition, state.currentYear, state.scenarioId)
+                    ? `Next ${getNextCompetitionYear(competition, state.currentYear, state.scenarioId)}`
+                    : 'Discontinued'}
+                </span>
+              )}
+            </div>
+            <select
+              value={competition}
+              onChange={(e) => {
+                setCompetition(e.target.value as CompetitionType);
+                setCustomBids([]);
+              }}
+              className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-2 text-xs font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+            >
+              {(Object.keys(COMPETITION_META) as CompetitionType[]).map((c) => (
+                <option key={c} value={c}>
+                  [{COMPETITION_META[c].shortLabel}] {COMPETITION_META[c].label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3">
+            <div className="mb-1 flex items-center justify-between text-xs">
+              <span className="font-semibold text-white">Historical Drift</span>
+              <span className="font-mono-num font-bold text-[#9b82ff]">
+                {state.settings.historicalDrift}%
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={state.settings.historicalDrift}
+              onChange={(e) => onUpdateDrift(Number(e.target.value))}
+              className="w-full accent-[#7c5cff]"
+            />
+            <div className="mt-1 flex justify-between text-[10px] text-[#707999]">
+              <span>0% Real Historical Host</span>
+              <span>100% Open Alternate Vote</span>
+            </div>
+            {historicalHosts.length > 0 ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-200">
+                <span>Real {state.currentYear} Host{historicalHosts.length > 1 ? 's' : ''}:</span>
+                {historicalHosts.map((hh, idx) => (
+                  <span key={hh.id} className="inline-flex items-center gap-1">
+                    {idx > 0 && <span className="text-amber-400/70">/</span>}
+                    <NationFlag nation={hh} year={state.currentYear} size="xs" />
+                    <strong>{hh.name}</strong>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-2 text-[11px] text-[#707999]">
+                No historical host record for {state.currentYear}{' '}
+                {COMPETITION_META[competition].shortLabel} — open Congress vote.
+              </div>
+            )}
+          </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-[11px]">
+              <span className="font-bold uppercase tracking-wider text-[#8c95b2]">
+                Bid Candidates ({validCustomBids.length > 0 ? `${validCustomBids.length}/4 custom` : 'Auto 4 Bids'})
+              </span>
+              {validCustomBids.length > 0 && (
+                <button
+                  onClick={() => setCustomBids([])}
+                  className="text-[#9b82ff] hover:underline"
+                >
+                  Reset to Auto
+                </button>
+              )}
+            </div>
+            <div className="relative mb-1.5">
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3 w-3 text-[#707999]" />
+              <input
+                type="text"
+                placeholder="Search eligible candidate nation..."
+                value={candSearch}
+                onChange={(e) => setCandSearch(e.target.value)}
+                className="w-full rounded border border-[#2a3147] bg-[#0f1119] py-1 pl-7 pr-2.5 text-[11px] text-white placeholder-[#4e5672] focus:border-[#7c5cff] focus:outline-none"
+              />
+            </div>
+            <div className="flex max-h-40 flex-wrap gap-1 overflow-y-auto rounded-md border border-[#2a3147] bg-[#0f1119] p-2">
+              {filteredCandidates.map((n) => {
+                const selected = validCustomBids.includes(n.id);
+                return (
+                  <button
+                    key={n.id}
+                    type="button"
+                    onClick={() => toggleCustomBid(n.id)}
+                    className={`flex items-center gap-1.5 rounded border px-2 py-1 text-[11px] font-medium transition ${
+                      selected
+                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                        : 'border-[#2a3147] bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                    }`}
+                  >
+                    <NationFlag nation={n} year={state.currentYear} size="xs" />
+                    <span className="font-mono-num">{n.code}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            onClick={handleHoldVote}
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-[#7c5cff] py-2.5 text-xs font-bold text-white transition hover:bg-[#8d70ff]"
+          >
+            <Vote className="h-4 w-4" />
+            Hold {state.currentYear} FIFA Congress Ballot
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4 lg:col-span-7">
+          <div className="mb-3 flex items-center justify-between border-b border-[#2a3147] pb-3">
+            <h2 className="text-sm font-bold text-white">Congress Ballot Results</h2>
+            {latestVote && (
+              <button
+                onClick={handleHoldVote}
+                className="flex items-center gap-1 rounded border border-[#2a3147] bg-[#20263a] px-2.5 py-1 text-[11px] font-semibold text-[#e6e9f2] hover:bg-[#2a3147]"
+              >
+                <RefreshCw className="h-3 w-3" />
+                Re-Vote
+              </button>
+            )}
+          </div>
+
+          {!latestVote ? (
+            <div className="flex h-64 flex-col items-center justify-center rounded-md border border-dashed border-[#2a3147] text-center text-xs text-[#707999]">
+              <Vote className="mb-2 h-8 w-8 opacity-40" />
+              <p>Click &ldquo;Hold FIFA Congress Ballot&rdquo; to simulate multi-round host voting.</p>
+              <p className="mt-1">
+                All active FIFA associations vote based on confederation alliances, prestige,
+                rotation, and Historical Drift.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-emerald-500/40 bg-emerald-500/10 p-3.5">
+                <div>
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase text-emerald-300">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Host Elected · {latestVote.year} {COMPETITION_META[latestVote.competition].label}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-lg font-extrabold text-white">
+                    {(latestVote.winnerIds ?? [latestVote.winnerId]).map((wid, idx) => (
+                      <span key={wid} className="inline-flex items-center gap-1.5">
+                        {idx > 0 && <span className="text-[#707999]">/</span>}
+                        <NationFlag
+                          nation={state.nations[wid]}
+                          year={latestVote.year}
+                          size="md"
+                        />
+                        <span>{state.nations[wid]?.name}</span>
+                      </span>
+                    ))}
+                    {!latestVote.wasHistoricalOutcome && latestVote.historicalHostId && (
+                      <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                        ALT HOST DRIFT
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs text-[#c3cbe0]">{latestVote.summary}</p>
+                </div>
+
+                <button
+                  onClick={() =>
+                    onLaunchTournamentWithHost(
+                      latestVote.competition,
+                      latestVote.winnerIds ?? [latestVote.winnerId]
+                    )
+                  }
+                  className="flex items-center gap-1.5 rounded-md bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Stage in{' '}
+                  {(latestVote.winnerIds ?? [latestVote.winnerId])
+                    .map((id) => state.nations[id]?.code)
+                    .filter(Boolean)
+                    .join('/')}
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                {latestVote.rounds.map((r) => {
+                  const total = r.votes.reduce((s, v) => s + v.votes, 0);
+                  return (
+                    <div
+                      key={r.round}
+                      className="rounded-md border border-[#2a3147] bg-[#141724] p-3"
+                    >
+                      <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase text-[#8c95b2]">
+                        <span>Ballot Round {r.round}</span>
+                        <span className="font-mono-num">{total} Member Votes</span>
+                      </div>
+                      <div className="space-y-2">
+                        {r.votes.map((v, idx) => {
+                          const coHostIds = v.nationIds ?? [v.nationId];
+                          const pct = total > 0 ? Math.round((v.votes / total) * 100) : 0;
+                          const isWinner = r.round === latestVote.rounds.length && idx === 0;
+                          const histKey = (
+                            latestVote.historicalHostIds ??
+                            (latestVote.historicalHostId ? [latestVote.historicalHostId] : [])
+                          )
+                            .slice()
+                            .sort()
+                            .join('+');
+                          const candKey = coHostIds.slice().sort().join('+');
+                          const isHistCand = Boolean(histKey && candKey === histKey);
+                          return (
+                            <div key={v.bidId ?? v.nationId} className="space-y-1">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="flex flex-wrap items-center gap-1.5 font-semibold text-white">
+                                  {coHostIds.map((hid, hIdx) => (
+                                    <span key={hid} className="inline-flex items-center gap-1">
+                                      {hIdx > 0 && <span className="text-[#707999]">/</span>}
+                                      <NationFlag
+                                        nation={state.nations[hid]}
+                                        year={latestVote.year}
+                                        size="xs"
+                                      />
+                                      <span>{state.nations[hid]?.name}</span>
+                                    </span>
+                                  ))}
+                                  {coHostIds.length > 1 && (
+                                    <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-[9px] text-sky-300">
+                                      JOINT BID
+                                    </span>
+                                  )}
+                                  {isHistCand && (
+                                    <span className="rounded bg-[#20263a] px-1.5 py-0.5 text-[9px] text-amber-300">
+                                      HISTORICAL
+                                    </span>
+                                  )}
+                                  {v.eliminated && (
+                                    <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] text-rose-300">
+                                      ELIMINATED
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="font-mono-num font-bold text-[#e6e9f2]">
+                                  {v.votes} ({pct}%)
+                                </span>
+                              </div>
+                              <div className="h-2 overflow-hidden rounded-sm bg-[#0f1119]">
+                                <div
+                                  className={`h-full transition-all ${
+                                    isWinner
+                                      ? 'bg-emerald-500'
+                                      : v.eliminated
+                                        ? 'bg-rose-500/60'
+                                        : 'bg-[#7c5cff]'
+                                  }`}
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

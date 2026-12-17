@@ -1,0 +1,503 @@
+import {
+  ActivePlayer,
+  CardEvent,
+  CompetitionType,
+  GoalEvent,
+  HistoricalPlayer,
+  MatchStats,
+  Nation,
+  PlayerPosition,
+  Tournament,
+} from '../types';
+import { HISTORICAL_PLAYERS } from '../data/players';
+import { getNationNamePool } from '../data/nationNamePools';
+import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
+
+export const NEWGEN_START_YEAR = 2027;
+
+let activePlayerRatingOffsets: Record<string, number> = {};
+
+export function setActivePlayerRatingOffsets(offsets: Record<string, number> = {}): void {
+  activePlayerRatingOffsets = offsets;
+}
+
+export function computeAnnualPlayerRatingUpdates(
+  tournaments: Tournament[],
+  year: number,
+  prevOffsets: Record<string, number> = {}
+): Record<string, number> {
+  const perfByKey = new Map<string, number>();
+  const addPerf = (nationId: string | undefined, name: string | undefined, pts: number) => {
+    if (!nationId || !name) return;
+    const key = `${nationId}::${name.trim().toLowerCase()}`;
+    perfByKey.set(key, (perfByKey.get(key) ?? 0) + pts);
+  };
+
+  for (const t of tournaments) {
+    const allMatches = [
+      ...(t.qualificationZones ?? []).flatMap((z) => [
+        ...(z.completedRounds ?? []).flatMap((r) => r.groups.flatMap((g) => g.matches)),
+        ...z.groups.flatMap((g) => g.matches),
+      ]),
+      ...(t.playoffMatches ?? []),
+      ...(t.firstStageGroups ?? []).flatMap((g) => g.matches),
+      ...t.groups.flatMap((g) => g.matches),
+      ...t.knockoutMatches,
+    ];
+    for (const m of allMatches) {
+      if (!m.played || (m.matchYear ?? t.year) !== year) continue;
+      for (const g of m.goals ?? []) {
+        addPerf(g.teamId, g.scorerName, 1.0);
+        if (g.assistName) addPerf(g.teamId, g.assistName, 0.6);
+      }
+      if (m.stats?.manOfTheMatch?.name && m.stats.manOfTheMatch.teamId) {
+        addPerf(m.stats.manOfTheMatch.teamId, m.stats.manOfTheMatch.name, 1.4);
+      }
+    }
+  }
+
+  const nextOffsets: Record<string, number> = { ...prevOffsets };
+  for (const hp of HISTORICAL_PLAYERS) {
+    if (year < hp.eraStart || year > hp.eraEnd) continue;
+    const key = `${hp.nationId}::${hp.name.trim().toLowerCase()}`;
+    const perf = perfByKey.get(key) ?? 0;
+    const cur = nextOffsets[hp.id] ?? 0;
+    let delta = 0;
+    if (perf >= 4.0) delta = 2;
+    else if (perf >= 1.5) delta = 1;
+    else if (year >= hp.eraEnd - 1 && perf === 0 && cur > -2) delta = -1;
+
+    if (delta !== 0) {
+      const clamped = Math.max(-5, Math.min(5, cur + delta));
+      if (clamped === 0) delete nextOffsets[hp.id];
+      else nextOffsets[hp.id] = clamped;
+    }
+  }
+  return nextOffsets;
+}
+
+function hashStr(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function createRng(seedStr: string): () => number {
+  let a = hashStr(seedStr) || 1;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const TARGET_QUOTAS: Record<PlayerPosition, number> = {
+  GK: 1,
+  DF: 4,
+  MF: 5,
+  FW: 5,
+};
+
+export function getSquadForNation(
+  nation: Nation,
+  year: number,
+  competitionType?: CompetitionType,
+  ratingOffsets: Record<string, number> = activePlayerRatingOffsets,
+  suspendedKeys?: Set<string>
+): ActivePlayer[] {
+  const constituentSet = new Set<string>(nation.constituentIds ?? []);
+  const nationPool = HISTORICAL_PLAYERS.filter(
+    (p) => p.nationId === nation.id || constituentSet.has(p.nationId)
+  );
+  const matchingRealUnfiltered = nationPool
+    .filter((p) => year >= p.eraStart && (year <= p.eraEnd || (year >= 2026 && p.eraEnd >= 2026)))
+    .sort((a, b) => b.rating - a.rating);
+  const matchingRealRaw = suspendedKeys && suspendedKeys.size > 0
+    ? matchingRealUnfiltered.filter(
+        (p) => !suspendedKeys.has(`${p.nationId}::${p.name}`) && !suspendedKeys.has(`${nation.id}::${p.name}`)
+      )
+    : matchingRealUnfiltered;
+
+  const olRule = competitionType === 'OLYMPICS' ? getOlympicEligibilityRule(year) : null;
+  let matchingReal = matchingRealRaw;
+  let ratingOffset = 0;
+  let idPrefix = 'gen';
+
+  if (olRule && olRule.mode !== 'SENIOR_FIFA') {
+    if (olRule.mode === 'AMATEUR_ONLY') {
+      if (!olRule.easternBlocStateAmateur || !EASTERN_BLOC_STATE_AMATEUR_IDS.has(nation.id)) {
+        matchingReal = matchingRealRaw.slice(0, olRule.maxSeniorStars);
+        ratingOffset = -7;
+        idPrefix = 'amateur';
+      }
+    } else if (olRule.mode === 'NON_WC_PROS') {
+      matchingReal = matchingRealRaw.slice(2, 2 + olRule.maxSeniorStars);
+      ratingOffset = -5;
+      idPrefix = 'olpro';
+    } else if (olRule.mode === 'U23_ONLY') {
+      matchingReal = matchingRealRaw.filter((p) => year <= p.eraStart + 2);
+      ratingOffset = -6;
+      idPrefix = 'u23';
+    } else if (olRule.mode === 'U23_PLUS_3') {
+      const youngReal = matchingRealRaw.filter((p) => year <= p.eraStart + 2);
+      const oaWildcards = matchingRealRaw
+        .filter((p) => year > p.eraStart + 2)
+        .slice(0, olRule.maxSeniorStars);
+      matchingReal = [...youngReal, ...oaWildcards].sort((a, b) => b.rating - a.rating);
+      ratingOffset = -5;
+      idPrefix = 'u23oa';
+    }
+    if (year < NEWGEN_START_YEAR && matchingReal.length === 0 && matchingRealRaw.length > 0) {
+      matchingReal = [...matchingRealRaw]
+        .sort((a, b) => b.eraStart - a.eraStart || b.rating - a.rating)
+        .slice(0, 6);
+    }
+  }
+
+  const squad: ActivePlayer[] = [];
+  const counts: Record<PlayerPosition, number> = { GK: 0, DF: 0, MF: 0, FW: 0 };
+  const usedIds = new Set<string>();
+  const usedNames = new Set<string>();
+
+  const pushRealPlayer = (hp: HistoricalPlayer) => {
+    if (usedIds.has(hp.id) || usedNames.has(hp.name) || squad.length >= 25) return false;
+    usedIds.add(hp.id);
+    usedNames.add(hp.name);
+    counts[hp.position]++;
+    const dynOffset = ratingOffsets[hp.id] ?? 0;
+    const baseRating = ratingOffset < 0 ? Math.max(50, hp.rating + ratingOffset) : hp.rating;
+    squad.push({
+      id: hp.id,
+      name: hp.name,
+      position: hp.position,
+      rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
+      isReal: true,
+      originNationId: hp.nationId !== nation.id ? hp.nationId : undefined,
+    });
+    return true;
+  };
+
+  for (const hp of matchingReal) {
+    if (squad.length >= 25) break;
+    const cap = hp.position === 'GK' ? 3 : 9;
+    if (counts[hp.position] < cap) {
+      pushRealPlayer(hp);
+    }
+  }
+
+  const order: Record<PlayerPosition, number> = { GK: 0, DF: 1, MF: 2, FW: 3 };
+  const sortSquad = (list: ActivePlayer[]) =>
+    list.sort((a, b) => {
+      if (order[a.position] !== order[b.position]) return order[a.position] - order[b.position];
+      return b.rating - a.rating;
+    });
+
+  if (nationPool.length > 0) {
+    const eraDist = (p: HistoricalPlayer) =>
+      year < p.eraStart ? p.eraStart - year : year > p.eraEnd ? year - p.eraEnd : 0;
+
+    if (squad.length < 20) {
+      const remaining = nationPool
+        .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name))
+        .sort((a, b) => eraDist(a) - eraDist(b) || b.rating - a.rating);
+
+      for (const hp of remaining) {
+        if (eraDist(hp) > 18 || squad.length >= 20) break;
+        const cap = hp.position === 'GK' ? 3 : 8;
+        if (counts[hp.position] < cap) {
+          pushRealPlayer(hp);
+        }
+      }
+
+      if (squad.length < Math.min(15, nationPool.length)) {
+        const targetCount = Math.min(15, nationPool.length);
+        const stillRemaining = nationPool
+          .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name))
+          .sort((a, b) => eraDist(a) - eraDist(b) || b.rating - a.rating);
+
+        for (const hp of stillRemaining) {
+          if (squad.length >= targetCount) break;
+          const cap = hp.position === 'GK' ? 3 : 8;
+          if (counts[hp.position] < cap) {
+            pushRealPlayer(hp);
+          }
+        }
+      }
+    }
+  }
+
+  if (squad.length > 0) {
+    return sortSquad(squad);
+  }
+
+  const epoch = Math.floor(year / 8);
+  const rng = createRng(`${nation.id}_${epoch}_${idPrefix}`);
+  const pool = getNationNamePool(nation.id, nation.namePool);
+  const baseOvr = Math.max(
+    52,
+    Math.min(88, Math.round(55 + (nation.elo - 1200) * 0.036 + ratingOffset))
+  );
+
+  const minSquadTarget = year < NEWGEN_START_YEAR ? 12 : 15;
+  const positions: PlayerPosition[] = ['GK', 'DF', 'MF', 'FW'];
+  for (const pos of positions) {
+    while (counts[pos] < TARGET_QUOTAS[pos] && squad.length < minSquadTarget) {
+      let fullName = '';
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const fn = pool.first[Math.floor(rng() * pool.first.length)];
+        const ln = pool.last[Math.floor(rng() * pool.last.length)];
+        const candidate = `${fn} ${ln}`;
+        if (!usedNames.has(candidate)) {
+          fullName = candidate;
+          break;
+        }
+      }
+      if (!fullName) {
+        fullName = `${pool.first[0]} ${pool.last[squad.length % pool.last.length]}`;
+      }
+      usedNames.add(fullName);
+      counts[pos]++;
+      const variance = Math.round((rng() - 0.45) * 8);
+      const rating = Math.max(50, Math.min(89, baseOvr + variance));
+      squad.push({
+        id: `${idPrefix}_${nation.id}_${epoch}_${squad.length}`,
+        name: fullName,
+        position: pos,
+        rating,
+        isReal: false,
+      });
+    }
+  }
+
+  return sortSquad(squad);
+}
+
+function pickWeightedPlayer(
+  squad: ActivePlayer[],
+  mode: 'SCORER' | 'ASSISTER',
+  excludeName?: string
+): ActivePlayer {
+  const candidates = squad.filter((p) => p.name !== excludeName && p.position !== 'GK');
+  const list = candidates.length > 0 ? candidates : squad;
+  const weights = list.map((p) => {
+    const posMult =
+      mode === 'SCORER'
+        ? p.position === 'FW'
+          ? 5.0
+          : p.position === 'MF'
+            ? 2.2
+            : 0.55
+        : p.position === 'MF'
+          ? 4.4
+          : p.position === 'FW'
+            ? 2.4
+            : 1.2;
+    const ratingMult = Math.pow(Math.max(1, p.rating - 45) / 30, 1.7);
+    const starBoost = p.isReal ? 1.8 : 1.0;
+    return posMult * ratingMult * starBoost;
+  });
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < list.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return list[i];
+  }
+  return list[list.length - 1];
+}
+
+export function generateMatchGoals(
+  homeNation: Nation,
+  awayNation: Nation,
+  homeScore: number,
+  awayScore: number,
+  wentToExtraTime: boolean,
+  year: number,
+  competitionType?: CompetitionType
+): GoalEvent[] {
+  const homeSquad = getSquadForNation(homeNation, year, competitionType);
+  const awaySquad = getSquadForNation(awayNation, year, competitionType);
+  const goals: GoalEvent[] = [];
+  const maxMin = wentToExtraTime ? 120 : 90;
+
+  const pushGoals = (count: number, squad: ActivePlayer[], teamId: string) => {
+    for (let i = 0; i < count; i++) {
+      const scorer = pickWeightedPlayer(squad, 'SCORER');
+      const minute = Math.max(1, Math.min(maxMin, Math.floor(Math.random() * maxMin) + 1));
+      const isPenalty = Math.random() < 0.09;
+      const hasAssist = !isPenalty && squad.length > 1 && Math.random() < 0.76;
+      const assister = hasAssist ? pickWeightedPlayer(squad, 'ASSISTER', scorer.name) : undefined;
+      goals.push({
+        minute,
+        scorerName: scorer.name,
+        assistName: assister && assister.name !== scorer.name ? assister.name : undefined,
+        teamId,
+        isReal: scorer.isReal,
+        isPenalty,
+      });
+    }
+  };
+
+  pushGoals(homeScore, homeSquad, homeNation.id);
+  pushGoals(awayScore, awaySquad, awayNation.id);
+
+  return goals.sort((a, b) => a.minute - b.minute);
+}
+
+export function generateMatchStats(
+  home: Nation,
+  away: Nation,
+  homeScore: number,
+  awayScore: number,
+  effHome: number,
+  effAway: number,
+  lambdaHome: number,
+  lambdaAway: number,
+  year: number,
+  goals: GoalEvent[],
+  competitionType?: CompetitionType,
+  forcedReds?: { home: number; away: number }
+): MatchStats {
+  const diff = effHome - effAway;
+  const rawHomePoss = 50 + Math.max(-26, Math.min(26, diff / 20)) + (Math.random() * 8 - 4);
+  const homePossession = Math.max(22, Math.min(78, Math.round(rawHomePoss)));
+  const awayPossession = 100 - homePossession;
+
+  const homeShots = Math.max(
+    homeScore + 2,
+    Math.round(lambdaHome * 6.4 + homePossession * 0.08 + Math.random() * 5)
+  );
+  const awayShots = Math.max(
+    awayScore + 2,
+    Math.round(lambdaAway * 6.4 + awayPossession * 0.08 + Math.random() * 5)
+  );
+
+  const homeShotsOnTarget = Math.min(
+    homeShots,
+    Math.max(homeScore, Math.round(homeShots * (0.32 + Math.random() * 0.16)))
+  );
+  const awayShotsOnTarget = Math.min(
+    awayShots,
+    Math.max(awayScore, Math.round(awayShots * (0.32 + Math.random() * 0.16)))
+  );
+
+  // Diminishing xG curve: routs (e.g. 10-0) do not require 10+ xG; clinical finishing & big-chance conversion keep xG realistic (~3.8-5.8 on 10-0).
+  const calcRealisticXg = (score: number, lambda: number) => {
+    if (score <= 0) {
+      return Number(Math.max(0.05, lambda * 0.65 + Math.random() * 0.25).toFixed(2));
+    }
+    const raw = lambda * 0.62 + Math.sqrt(score) * 0.92 + Math.random() * 0.32;
+    return Number(Math.min(6.4, Math.max(0.25, Math.min(score * 0.88 + 0.35, raw))).toFixed(2));
+  };
+  const homeXg = calcRealisticXg(homeScore, lambdaHome);
+  const awayXg = calcRealisticXg(awayScore, lambdaAway);
+
+  const homeCorners = Math.max(1, Math.round(homeShots * 0.38 + Math.random() * 2));
+  const awayCorners = Math.max(1, Math.round(awayShots * 0.38 + Math.random() * 2));
+
+  const homeYellows = Math.floor(Math.random() * 4);
+  const awayYellows = Math.floor(Math.random() * 4);
+  const homeReds = forcedReds ? forcedReds.home : Math.random() < 0.015 ? 1 : 0;
+  const awayReds = forcedReds ? forcedReds.away : Math.random() < 0.015 ? 1 : 0;
+
+  const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
+  const attendance = Math.round(baseAttendance + Math.random() * 28000);
+
+  // Man of the Match from winning side (or higher-scoring / home on draw)
+  const motmTeam = homeScore >= awayScore ? home : away;
+  const teamGoals = goals.filter((g) => g.teamId === motmTeam.id);
+  const scorerTally = new Map<string, number>();
+  teamGoals.forEach((g) => scorerTally.set(g.scorerName, (scorerTally.get(g.scorerName) ?? 0) + 1));
+  const topMatchScorer = [...scorerTally.entries()].sort((a, b) => b[1] - a[1])[0];
+
+  const squad = getSquadForNation(motmTeam, year, competitionType);
+  const bestPlayer = squad.slice().sort((a, b) => b.rating - a.rating)[0];
+  const motmName = topMatchScorer?.[0] ?? bestPlayer?.name ?? 'Team Captain';
+  const motmRating = Number(
+    Math.min(9.9, 7.4 + (topMatchScorer?.[1] ?? 0) * 0.7 + Math.random() * 0.6).toFixed(1)
+  );
+
+  return {
+    homePossession,
+    awayPossession,
+    homeShots,
+    awayShots,
+    homeShotsOnTarget,
+    awayShotsOnTarget,
+    homeXg,
+    awayXg,
+    homeCorners,
+    awayCorners,
+    homeYellows,
+    awayYellows,
+    homeReds,
+    awayReds,
+    attendance,
+    manOfTheMatch: {
+      name: motmName,
+      teamId: motmTeam.id,
+      rating: motmRating,
+    },
+  };
+}
+
+export function generateMatchCards(
+  homeNation: Nation,
+  awayNation: Nation,
+  stats: MatchStats,
+  year: number,
+  competitionType?: CompetitionType,
+  suspendedKeys?: Set<string>
+): CardEvent[] {
+  const cards: CardEvent[] = [];
+  const pickPlayerForCard = (squad: ActivePlayer[], used: Set<string>): ActivePlayer | null => {
+    if (squad.length === 0) return null;
+    const pool = squad.filter((p) => !used.has(p.name));
+    const candidates = pool.length > 0 ? pool : squad;
+    const weights = candidates.map((p) =>
+      p.position === 'DF' ? 3.2 : p.position === 'MF' ? 2.6 : p.position === 'FW' ? 1.5 : 0.35
+    );
+    const total = weights.reduce((s, w) => s + w, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < candidates.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return candidates[i];
+    }
+    return candidates[0];
+  };
+
+  const addTeamCards = (nation: Nation, yellows: number, reds: number) => {
+    const squad = getSquadForNation(nation, year, competitionType, activePlayerRatingOffsets, suspendedKeys);
+    const booked = new Set<string>();
+    for (let i = 0; i < yellows; i++) {
+      const pl = pickPlayerForCard(squad, booked);
+      if (!pl) break;
+      booked.add(pl.name);
+      cards.push({
+        teamId: nation.id,
+        playerName: pl.name,
+        minute: 8 + Math.floor(Math.random() * 82),
+        type: 'YELLOW',
+      });
+    }
+    for (let i = 0; i < reds; i++) {
+      const pl = pickPlayerForCard(squad, booked);
+      if (!pl) break;
+      booked.add(pl.name);
+      cards.push({
+        teamId: nation.id,
+        playerName: pl.name,
+        minute: 22 + Math.floor(Math.random() * 68),
+        type: 'RED',
+      });
+    }
+  };
+
+  addTeamCards(homeNation, stats.homeYellows, stats.homeReds);
+  addTeamCards(awayNation, stats.awayYellows, stats.awayReds);
+  return cards.sort((a, b) => a.minute - b.minute);
+}
