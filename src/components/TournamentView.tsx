@@ -136,6 +136,7 @@ interface TournamentViewProps {
   onRedrawFinalsGroups: () => void;
   onUpdateSettings: (partial: Partial<SimSettings>) => void;
   onInspectNation: (nationId: string) => void;
+  onInspectTournament: (tournamentId: string) => void;
   onRecordHostVote: (vote: HostVoteResult) => void;
   onParkTournament: () => void;
   onResumeOngoingTournament: (tournamentId: string) => void;
@@ -171,6 +172,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onRedrawFinalsGroups,
   onUpdateSettings,
   onInspectNation,
+  onInspectTournament,
   onRecordHostVote,
   onParkTournament,
   onResumeOngoingTournament,
@@ -217,6 +219,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   } | null>(null);
   const [confirmFinalsRedraw, setConfirmFinalsRedraw] = useState(false);
   const [activeLeagueTier, setActiveLeagueTier] = useState<'ALL' | 'A' | 'B' | 'C' | 'D'>('A');
+  const [doneArchiveQuery, setDoneArchiveQuery] = useState('');
 
   const t = state.activeTournament;
   const nations = state.nations;
@@ -705,6 +708,88 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </button>
                     </div>
                   ))}
+                </div>
+              );
+            })()}
+
+            {state.tournaments.length > 0 && (() => {
+              const q = doneArchiveQuery.trim().toLowerCase();
+              const doneList = [...state.tournaments]
+                .reverse()
+                .filter((ft) => {
+                  if (!q) return true;
+                  const champName = ft.championId ? nations[ft.championId]?.name.toLowerCase() ?? '' : '';
+                  return (
+                    String(ft.year).includes(q) ||
+                    ft.name.toLowerCase().includes(q) ||
+                    champName.includes(q)
+                  );
+                });
+              return (
+                <div className="fm-panel space-y-2.5 rounded-lg p-3.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#2a3147] pb-2">
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                        Done Tournaments ({state.tournaments.length})
+                      </span>
+                    </div>
+                    <span className="text-[10px] text-[#707999]">Fixtures &amp; Results</span>
+                  </div>
+
+                  {state.tournaments.length > 4 && (
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+                      <input
+                        type="text"
+                        value={doneArchiveQuery}
+                        onChange={(e) => setDoneArchiveQuery(e.target.value)}
+                        placeholder="Filter year, tournament, champion..."
+                        className="w-full rounded border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-2.5 text-[11px] text-white placeholder-[#707999] focus:border-[#7c5cff] focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  <div className="max-h-72 space-y-2 overflow-y-auto pr-0.5">
+                    {doneList.map((ft) => {
+                      const champ = ft.championId ? nations[ft.championId] : null;
+                      const matchCount = getAllTournamentMatches(ft, true).length;
+                      return (
+                        <div key={ft.id} className="fm-card rounded-md p-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-white">{ft.name}</span>
+                            <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-300">
+                              DONE · {ft.year}
+                            </span>
+                          </div>
+                          <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8c95b2]">
+                            {champ ? (
+                              <span className="inline-flex items-center gap-1 text-amber-200">
+                                <NationFlag nation={champ} year={ft.year} size="xs" />
+                                <span className="font-semibold">{champ.name}</span>
+                              </span>
+                            ) : (
+                              <span>Completed</span>
+                            )}
+                            <span className="font-mono-num">{matchCount} matches</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onInspectTournament(ft.id)}
+                            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded border border-[#2a3147] bg-[#181c2b] px-2.5 py-1 text-[11px] font-semibold text-[#c5b8ff] transition hover:border-[#7c5cff] hover:text-white"
+                          >
+                            <Eye className="h-3 w-3" />
+                            View Fixtures &amp; Results
+                          </button>
+                        </div>
+                      );
+                    })}
+                    {doneList.length === 0 && (
+                      <p className="py-2 text-center text-[11px] text-[#707999]">
+                        No completed tournaments match &ldquo;{doneArchiveQuery}&rdquo;.
+                      </p>
+                    )}
+                  </div>
                 </div>
               );
             })()}

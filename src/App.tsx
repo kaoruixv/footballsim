@@ -1821,6 +1821,7 @@ export default function App() {
               onRedrawFinalsGroups={handleRedrawFinalsGroups}
               onUpdateSettings={handleUpdateSettings}
               onInspectNation={(id) => setSelectedNationId(id)}
+              onInspectTournament={(id) => setArchiveTournamentId(id)}
               onRecordHostVote={handleRecordHostVote}
             />
           )}
