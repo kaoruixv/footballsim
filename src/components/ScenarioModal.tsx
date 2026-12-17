@@ -27,7 +27,8 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
   if (!isOpen) return null;
 
   const clampedYear = Math.max(1904, Math.min(2027, customYear || 1974));
-  const previewState = createCustomYearState(clampedYear, { all211Immediate });
+  const effectiveAll211 = clampedYear >= 1993 && all211Immediate;
+  const previewState = createCustomYearState(clampedYear, { all211Immediate: effectiveAll211 });
   const previewCount = Object.values(previewState.nations).filter((n) => n.active).length;
 
   return (
@@ -83,7 +84,7 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
             />
             <button
               onClick={() => {
-                onStartCustomYear(clampedYear, all211Immediate);
+                onStartCustomYear(clampedYear, effectiveAll211);
                 onClose();
               }}
               className="rounded-md bg-[#7c5cff] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#8d70ff]"
@@ -110,15 +111,21 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
               ))}
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-[#c3cbe0]">
-              <input
-                type="checkbox"
-                checked={all211Immediate}
-                onChange={(e) => setAll211Immediate(e.target.checked)}
-                className="accent-[#7c5cff]"
-              />
-              Use All 211 Modern Nations Immediately
-            </label>
+            {clampedYear >= 1993 ? (
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-[#c3cbe0]">
+                <input
+                  type="checkbox"
+                  checked={all211Immediate}
+                  onChange={(e) => setAll211Immediate(e.target.checked)}
+                  className="accent-[#7c5cff]"
+                />
+                Use All 211 Modern Nations Immediately
+              </label>
+            ) : (
+              <span className="text-[11px] text-[#8c95b2]">
+                Historical borders enforced before 1993
+              </span>
+            )}
           </div>
         </div>
 

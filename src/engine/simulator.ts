@@ -550,6 +550,9 @@ export function syncFifaAffiliations(
           continue;
         }
         blockedIds.add(cid);
+        if (updatedNations[cid]?.active) {
+          updatedNations[cid] = { ...updatedNations[cid], active: false };
+        }
       }
     }
   }
@@ -910,6 +913,42 @@ export function describeDrawMethod(year: number): {
   };
 }
 
+function getMatchImportanceProfile(
+  competitionType: CompetitionType,
+  stage: Match['stage'],
+  isKnockout: boolean
+): { gapMultiplier: number; parityCompression: number; noiseMult: number } {
+  if (
+    competitionType === 'ARAB_CUP' ||
+    competitionType === 'EAFF_CUP' ||
+    competitionType === 'BALTIC_CUP' ||
+    competitionType === 'AFF_CUP' ||
+    competitionType === 'GULF_CUP' ||
+    competitionType === 'COSAFA_CUP' ||
+    competitionType === 'CECAFA_CUP'
+  ) {
+    return { gapMultiplier: 0.88, parityCompression: 0.24, noiseMult: 1.12 };
+  }
+  if (competitionType === 'WORLD_CUP') {
+    const isFinalsKo = isKnockout && stage !== 'QUAL' && stage !== 'PLAYOFF';
+    return isFinalsKo
+      ? { gapMultiplier: 1.18, parityCompression: 0, noiseMult: 0.72 }
+      : { gapMultiplier: 1.14, parityCompression: 0, noiseMult: 0.78 };
+  }
+  if (
+    (competitionType === 'COPA_AMERICA' || competitionType === 'GOLD_CUP' || competitionType === 'NATIONS_LEAGUE') &&
+    !isKnockout &&
+    stage !== 'QUAL'
+  ) {
+    // Heavyweights occasionally rotate / field experimental or B-team lineups in group/league stages
+    return { gapMultiplier: 0.96, parityCompression: 0.16, noiseMult: 0.95 };
+  }
+  if (isKnockout && stage !== 'QUAL') {
+    return { gapMultiplier: 1.10, parityCompression: 0, noiseMult: 0.80 };
+  }
+  return { gapMultiplier: 1.08, parityCompression: 0, noiseMult: 0.82 };
+}
+
 export function simulateMatch(
   match: Match,
   nations: Record<string, Nation>,
@@ -937,9 +976,16 @@ export function simulateMatch(
   const useDisparity = settings.eraDisparityScaling ?? true;
   const scoringMult = useDisparity ? era.baseScoringMult : 1.0;
 
-  const chaosCompression = 1 - (settings.chaosLevel / 100) * 0.45;
+  const chaosCompression = 1 - (settings.chaosLevel / 100) * 0.30;
+  const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
   const isQual = match.stage === 'QUAL';
-  const homeHostBonus = isQual ? 55 : hostSet.has(home.id) ? settings.hostAdvantage : 0;
+  const homeHostBonus = isQual
+    ? home.elo < 1380
+      ? 25
+      : 55
+    : hostSet.has(home.id)
+      ? settings.hostAdvantage
+      : 0;
   const awayHostBonus = isQual ? 0 : hostSet.has(away.id) ? settings.hostAdvantage : 0;
 
   // Pedigree composure in Finals knockouts (historic pedigree & experience handle pressure better)
@@ -996,6 +1042,18 @@ export function simulateMatch(
     };
     effHome = adjustOlympicStrength(home, effHomeBase);
     effAway = adjustOlympicStrength(away, effAwayBase);
+  } else if (importance.parityCompression > 0) {
+    const compressRotatedFavorite = (nat: Nation, eff: number): number => {
+      const bonus = eff - nat.elo;
+      const anchor = 1780;
+      const compressed =
+        nat.elo > anchor
+          ? anchor + (nat.elo - anchor) * (1 - importance.parityCompression)
+          : nat.elo;
+      return compressed + bonus;
+    };
+    effHome = compressRotatedFavorite(home, effHomeBase);
+    effAway = compressRotatedFavorite(away, effAwayBase);
   }
 
   const rawGap = effHome - effAway;
@@ -1005,33 +1063,47 @@ export function simulateMatch(
   const stageTightness = isFinalsKo ? 0.88 : match.stage === 'GROUP' ? 0.94 : 1.0;
   let totalGoalsMean = 2.46 * scoringMult * settings.goalRateMultiplier * stageTightness;
 
-  // True Elo win-expectancy share (calibrated divisor 420 -> matches theoretical Elo within ~1-2%)
+  // Elo win-expectancy share scaled by match importance (favorites stronger in high-stakes matches, upsets still possible)
+  const eloDivisor = 395 / importance.gapMultiplier;
   const compGap = Math.sign(rawGap) * Math.min(absRaw, era.mismatchThreshold) * chaosCompression;
-  let shareHome = 1 / (1 + Math.pow(10, -compGap / 420));
+  let shareHome = 1 / (1 + Math.pow(10, -compGap / eloDivisor));
 
-  // Chasm / minnow rout tail when elo difference exceeds era mismatch threshold
   if (useDisparity && absRaw > era.mismatchThreshold) {
     const excess = (absRaw - era.mismatchThreshold) * chaosCompression * era.disparityMult;
-    totalGoalsMean += Math.min(5.2, excess / 115);
-    const chasmFactor = 1 / (1 + Math.pow(10, -(absRaw * chaosCompression) / 310));
-    shareHome = rawGap >= 0 ? Math.max(shareHome, chasmFactor) : Math.min(shareHome, 1 - chasmFactor);
+    totalGoalsMean += Math.min(4.2, excess / 115);
   }
   const shareAway = 1 - shareHome;
+
+  // Smooth mismatch multiplier for large strength gaps (> 265 Elo) without distorting normal 150-260 Elo matchups
+  let homeMismatchMult = 1;
+  let awayMismatchMult = 1;
+  if (absRaw > 265) {
+    const mismatchRatio = Math.min(1.6, ((absRaw - 265) * chaosCompression) / 115);
+    const favMult = 1 + mismatchRatio * 1.35;
+    const dogMult = Math.max(0.22, 1 - mismatchRatio * 0.68);
+    if (rawGap >= 0) {
+      homeMismatchMult = favMult;
+      awayMismatchMult = dogMult;
+    } else {
+      awayMismatchMult = favMult;
+      homeMismatchMult = dogMult;
+    }
+  }
 
   const homeStyle = Math.max(0.86, Math.min(1.16, 1 + (home.attackBias - away.defenseBias) / 170));
   const awayStyle = Math.max(0.86, Math.min(1.16, 1 + (away.attackBias - home.defenseBias) / 170));
 
-  const noiseScale = 0.05 + (settings.chaosLevel / 100) * 0.14;
+  const noiseScale = (0.04 + (settings.chaosLevel / 100) * 0.10) * importance.noiseMult;
   const homeNoise = 1 + (Math.random() * 2 - 1) * noiseScale;
   const awayNoise = 1 + (Math.random() * 2 - 1) * noiseScale;
 
   const lambdaHome = Math.max(
     0.05,
-    Math.min(era.maxLambda, totalGoalsMean * shareHome * homeStyle * homeNoise)
+    Math.min(era.maxLambda, totalGoalsMean * shareHome * homeMismatchMult * homeStyle * homeNoise)
   );
   const lambdaAway = Math.max(
     0.05,
-    Math.min(era.maxLambda, totalGoalsMean * shareAway * awayStyle * awayNoise)
+    Math.min(era.maxLambda, totalGoalsMean * shareAway * awayMismatchMult * awayStyle * awayNoise)
   );
 
   const preHomeRed = Math.random() < 0.015 ? 1 : 0;
@@ -1350,7 +1422,13 @@ export function regenerateMatchForFixedScore(
 
   const hostSet = new Set(Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds]);
   const isQual = match.stage === 'QUAL';
-  const homeHostBonus = isQual ? 55 : hostSet.has(home.id) ? settings.hostAdvantage : 0;
+  const homeHostBonus = isQual
+    ? home.elo < 1380
+      ? 25
+      : 55
+    : hostSet.has(home.id)
+      ? settings.hostAdvantage
+      : 0;
   const awayHostBonus = isQual ? 0 : hostSet.has(away.id) ? settings.hostAdvantage : 0;
   const effHome = baseHomeElo + homeHostBonus;
   const effAway = baseAwayElo + awayHostBonus;
@@ -10072,6 +10150,10 @@ export function applyGeopoliticalEvent(
       if (updated[id]) {
         updated[id].active = true;
         updated[id].dissolvedYear = undefined;
+        // Prevent predecessor/constituent coexistence (e.g. restoring Czechoslovakia must keep Czechia/Slovakia inactive)
+        (updated[id].constituentIds ?? []).forEach((cid) => {
+          if (updated[cid]) updated[cid].active = false;
+        });
       }
     });
     if (event.newNation && event.newNation.id && event.newNation.name) {

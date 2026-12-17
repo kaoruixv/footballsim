@@ -1365,12 +1365,27 @@ export default function App() {
     setState((prev) => {
       const nat = prev.nations[nationId];
       if (!nat) return prev;
+      const nextActive = !nat.active;
+      const nextNations = {
+        ...prev.nations,
+        [nationId]: { ...nat, active: nextActive },
+      };
+      if (nextActive) {
+        // Prevent historical parent and constituent successors from coexisting (e.g. Czechoslovakia vs Czechia/Slovakia)
+        (nat.constituentIds ?? []).forEach((cid) => {
+          if (nextNations[cid]?.active) {
+            nextNations[cid] = { ...nextNations[cid], active: false };
+          }
+        });
+        for (const [otherId, other] of Object.entries(nextNations)) {
+          if (other.isHistorical && other.active && other.constituentIds?.includes(nationId)) {
+            nextNations[otherId] = { ...other, active: false };
+          }
+        }
+      }
       return {
         ...prev,
-        nations: {
-          ...prev.nations,
-          [nationId]: { ...nat, active: !nat.active },
-        },
+        nations: nextNations,
       };
     });
   };
@@ -1529,12 +1544,14 @@ export default function App() {
   };
 
   const handleActivateAll211 = () => {
+    if (state.currentYear < 1993) {
+      showToast('All 211 modern nations cannot be activated before 1993 (historical borders enforced).');
+      return;
+    }
     setState((prev) => {
       const nations = { ...prev.nations };
       for (const [id, nat] of Object.entries(nations)) {
-        if (!nat.isHistorical) {
-          nations[id] = { ...nat, active: true };
-        }
+        nations[id] = { ...nat, active: !nat.isHistorical };
       }
       showToast('All 211 FIFA member nations are now active');
       return { ...prev, nations };

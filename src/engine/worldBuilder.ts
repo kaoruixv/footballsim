@@ -555,10 +555,11 @@ export function createCustomYearState(
 ): TimelineState {
   // Strictly enforce FIFA era launch window (1904-2027, including 2026 results)
   const startYear = Math.max(1904, Math.min(2027, Math.round(rawYear)));
-  const includeHistorical = opts.includeHistoricalBorders ?? !opts.all211Immediate;
+  const allowAll211 = Boolean(opts.all211Immediate) && startYear >= 1993;
+  const includeHistorical = opts.includeHistoricalBorders ?? !allowAll211;
   const nations = createBaseNations();
 
-  if (opts.all211Immediate) {
+  if (allowAll211) {
     for (const nat of Object.values(nations)) {
       nat.active = !nat.isHistorical;
     }
@@ -657,6 +658,16 @@ export function createCustomYearState(
       }
     }
 
+    // Safety invariant: no active historical nation may coexist with its constituents (e.g. Czechoslovakia with Czechia/Slovakia)
+    for (const nat of Object.values(nations)) {
+      if (!nat.active || !nat.isHistorical || !nat.constituentIds) continue;
+      for (const cid of nat.constituentIds) {
+        if (nat.id === 'ussr' && startYear < 1940 && ['estonia', 'latvia', 'lithuania'].includes(cid)) continue;
+        if (nat.id === 'uar' && startYear >= 1961 && cid === 'syria') continue;
+        if (nations[cid]) nations[cid].active = false;
+      }
+    }
+
     calibrateNationsForYear(nations, startYear);
   }
 
@@ -673,7 +684,7 @@ export function createCustomYearState(
 
   return {
     scenarioId: `custom_${startYear}`,
-    scenarioName: opts.all211Immediate
+    scenarioName: allowAll211
       ? `${startYear}: Modern All-211 Multiverse`
       : `${startYear}: Historical Divergence`,
     currentYear: startYear,
@@ -688,7 +699,7 @@ export function createCustomYearState(
         year: startYear,
         kind: 'MILESTONE',
         title: `Custom Timeline Started in ${startYear}`,
-        summary: opts.all211Immediate
+        summary: allowAll211
           ? `Launched in ${startYear} with all 211 modern FIFA nations active immediately.`
           : `Launched in ${startYear} with historically accurate associations & borders (${activeCount} active nations).`,
       },

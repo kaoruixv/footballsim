@@ -83,6 +83,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   const [settings, setSettings] = useState<SimSettings>(DEFAULT_START_SETTINGS);
 
   const clampedYear = Math.max(1904, Math.min(2027, customYear || 2026));
+  const effectiveAll211 = clampedYear >= 1993 && all211Immediate;
 
   const selectedPreset = useMemo(
     () =>
@@ -97,7 +98,7 @@ export const StartPage: React.FC<StartPageProps> = ({
       {
         all211Immediate:
           launchMode === 'CUSTOM'
-            ? all211Immediate
+            ? effectiveAll211
             : Boolean(selectedPreset.useAllFifaNations),
       }
     );
@@ -137,7 +138,7 @@ export const StartPage: React.FC<StartPageProps> = ({
     if (launchMode === 'PRESET') {
       onLaunchScenario(selectedPreset, settings);
     } else {
-      onLaunchCustomYear(clampedYear, all211Immediate, settings);
+      onLaunchCustomYear(clampedYear, effectiveAll211, settings);
     }
   };
 
@@ -324,15 +325,21 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#2a3147] bg-[#141724] px-3 py-2.5">
-                    <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#e6e9f2]">
-                      <input
-                        type="checkbox"
-                        checked={all211Immediate}
-                        onChange={(e) => setAll211Immediate(e.target.checked)}
-                        className="accent-[#7c5cff]"
-                      />
-                      <span>Use All 211 Modern Nations Immediately (Sandbox Borders)</span>
-                    </label>
+                    {clampedYear >= 1993 ? (
+                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#e6e9f2]">
+                        <input
+                          type="checkbox"
+                          checked={all211Immediate}
+                          onChange={(e) => setAll211Immediate(e.target.checked)}
+                          className="accent-[#7c5cff]"
+                        />
+                        <span>Use All 211 Modern Nations Immediately (Sandbox Borders)</span>
+                      </label>
+                    ) : (
+                      <span className="text-[11px] font-medium text-[#8c95b2]">
+                        Historical borders &amp; FIFA affiliations enforced before 1993
+                      </span>
+                    )}
                     <div className="flex flex-wrap gap-1.5 font-mono-num text-[10px] text-[#8c95b2]">
                       {(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as Confederation[]).map(
                         (conf) => (
@@ -764,7 +771,7 @@ export const StartPage: React.FC<StartPageProps> = ({
               <div className="text-xs font-bold text-white">
                 {launchMode === 'PRESET'
                   ? `${selectedPreset.name} (${selectedPreset.startYear})`
-                  : `Custom ${clampedYear} Timeline${all211Immediate ? ' · All 211 Nations' : ''}`}
+                  : `Custom ${clampedYear} Timeline${effectiveAll211 ? ' · All 211 Nations' : ''}`}
               </div>
               <div className="text-[11px] text-[#8c95b2]">
                 {previewData.count} active nations · Qualifiers:{' '}

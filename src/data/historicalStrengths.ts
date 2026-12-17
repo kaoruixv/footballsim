@@ -6,12 +6,15 @@ export function clampElo(elo: number): number {
 }
 
 let cachedBaseElos: Record<string, number> | null = null;
+let cachedBaseJoinYears: Record<string, number> | null = null;
 function getBaseEloLookup(): Record<string, number> {
   if (!cachedBaseElos) {
     const base = createBaseNations();
     cachedBaseElos = {};
+    cachedBaseJoinYears = {};
     for (const [id, nat] of Object.entries(base)) {
       cachedBaseElos[id] = nat.elo;
+      cachedBaseJoinYears[id] = nat.fifaJoinYear;
     }
   }
   return cachedBaseElos;
@@ -103,7 +106,6 @@ export const HISTORICAL_ERA_ANCHORS: Record<string, readonly number[]> = {
 
   // === CAF ===
   egypt: [1420, 1495, 1610, 1695, 1720, 1735, 1745, 1765, 1755, 1765, 1775, 1795, 1805, 1795, 1805, 1795, 1835, 1855, 1815, 1815, 1815, 1810],
-  uar: [1420, 1495, 1610, 1695, 1720, 1745, 1765, 1795, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785, 1785],
   nigeria: [1340, 1370, 1430, 1485, 1520, 1565, 1595, 1635, 1695, 1725, 1755, 1785, 1805, 1845, 1835, 1825, 1825, 1805, 1815, 1795, 1795, 1795],
   cameroon: [1330, 1360, 1420, 1475, 1510, 1555, 1580, 1625, 1685, 1720, 1745, 1795, 1835, 1815, 1815, 1845, 1815, 1795, 1775, 1765, 1775, 1765],
   morocco: [1350, 1390, 1460, 1515, 1555, 1595, 1625, 1665, 1725, 1745, 1765, 1805, 1785, 1795, 1815, 1785, 1785, 1770, 1775, 1815, 1905, 1895],
@@ -111,12 +113,30 @@ export const HISTORICAL_ERA_ANCHORS: Record<string, readonly number[]> = {
   algeria: [1360, 1400, 1470, 1530, 1570, 1615, 1645, 1685, 1715, 1745, 1775, 1815, 1805, 1765, 1755, 1745, 1745, 1795, 1825, 1795, 1815, 1805],
   ghana: [1340, 1375, 1445, 1510, 1550, 1605, 1645, 1715, 1745, 1755, 1775, 1775, 1785, 1795, 1785, 1775, 1815, 1835, 1815, 1785, 1765, 1765],
   ivory_coast: [1330, 1365, 1430, 1485, 1525, 1565, 1590, 1630, 1675, 1705, 1735, 1755, 1775, 1795, 1785, 1785, 1825, 1835, 1825, 1795, 1805, 1825],
-  zaire: [1320, 1350, 1400, 1450, 1490, 1530, 1565, 1615, 1665, 1705, 1675, 1650, 1650, 1645, 1645, 1645, 1645, 1645, 1645, 1645, 1645, 1645],
+  dr_congo: [1320, 1350, 1400, 1450, 1490, 1530, 1565, 1615, 1665, 1705, 1675, 1650, 1650, 1645, 1645, 1645, 1650, 1660, 1675, 1690, 1700, 1715],
+};
+
+/**
+ * 1-to-1 name/flag changes and direct national-team continuities share the exact same
+ * Elo development line so predecessor and successor tags never diverge.
+ */
+export const ELO_LINEAGE_MAP: Record<string, string> = {
+  zaire: 'dr_congo',
+  malaya: 'malaysia',
+  tanganyika: 'tanzania',
+  netherlands_antilles: 'curacao',
+  uar: 'egypt',
+  gold_coast: 'ghana',
+  dahomey: 'benin',
+  upper_volta: 'burkina_faso',
+  rhodesia: 'zimbabwe',
+  dutch_guiana: 'suriname',
 };
 
 export function getHistoricalEraTargetElo(nationId: string, year: number): number | null {
   if (year > 2026) return null;
-  const arr = HISTORICAL_ERA_ANCHORS[nationId];
+  const canonicalId = ELO_LINEAGE_MAP[nationId] ?? nationId;
+  const arr = HISTORICAL_ERA_ANCHORS[canonicalId];
   if (!arr || arr.length !== EPOCH_YEARS.length) return null;
 
   if (year <= EPOCH_YEARS[0]) return arr[0];
@@ -145,12 +165,13 @@ export function getCalibratedEloForYear(
   baseEloOverride?: number
 ): number {
   const baseElos = getBaseEloLookup();
-  const baseElo = baseEloOverride ?? baseElos[nation.id] ?? nation.elo;
+  const canonicalId = ELO_LINEAGE_MAP[nation.id] ?? nation.id;
+  const baseElo = baseEloOverride ?? baseElos[canonicalId] ?? baseElos[nation.id] ?? nation.elo;
   if (year >= 2026) {
     return clampElo(baseElo);
   }
 
-  const anchor = getHistoricalEraTargetElo(nation.id, year);
+  const anchor = getHistoricalEraTargetElo(canonicalId, year);
   if (anchor !== null) {
     return clampElo(anchor);
   }
@@ -171,7 +192,8 @@ export function getCalibratedEloForYear(
   }
 
   // Newly affiliated federations start lower in their initial 12 years
-  const activeYears = year - nation.fifaJoinYear;
+  const canonicalJoinYear = cachedBaseJoinYears?.[canonicalId] ?? nation.fifaJoinYear;
+  const activeYears = year - canonicalJoinYear;
   if (activeYears < 12) {
     const rampPenalty = Math.max(0, (12 - Math.max(-4, activeYears)) / 12) * 85;
     adjusted -= rampPenalty;
