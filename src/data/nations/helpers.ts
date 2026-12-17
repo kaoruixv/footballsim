@@ -1,5 +1,28 @@
 import { CompetitionType, Confederation, NamePoolId, Nation } from '../../types';
 
+export function getNationDisplayName(
+  nation: Pick<Nation, 'id' | 'name'> | undefined | null,
+  year?: number
+): string {
+  if (!nation) return '';
+  if (nation.id === 'turkey' && year !== undefined) {
+    return year >= 2022 ? 'Türkiye' : 'Turkey';
+  }
+  return nation.name;
+}
+
+export function syncEraNationNames(
+  nations: Record<string, Nation>,
+  year: number
+): void {
+  if (nations['turkey']) {
+    const targetName = year >= 2022 ? 'Türkiye' : 'Turkey';
+    if (nations['turkey'].name !== targetName) {
+      nations['turkey'] = { ...nations['turkey'], name: targetName };
+    }
+  }
+}
+
 export const emptyTitles = (): Record<CompetitionType, number> => ({
   WORLD_CUP: 0,
   EUROS: 0,

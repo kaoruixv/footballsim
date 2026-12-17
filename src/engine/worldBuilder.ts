@@ -1,5 +1,5 @@
 import { GeopoliticalEvent, Nation, TimelineState } from '../types';
-import { createBaseNations } from '../data/nations';
+import { createBaseNations, syncEraNationNames } from '../data/nations';
 import { applyStartSaveEloSwing, calibrateNationsForYear } from '../data/historicalStrengths';
 import { populateHistoricalTitlesBeforeYear } from '../data/historicalTitles';
 
@@ -672,6 +672,7 @@ export function createCustomYearState(
   }
 
   populateHistoricalTitlesBeforeYear(nations, startYear);
+  syncEraNationNames(nations, startYear);
   applyStartSaveEloSwing(nations, 12);
 
   const events = includeHistorical

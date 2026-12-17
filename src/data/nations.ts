@@ -6,7 +6,7 @@ import { AFC_NATIONS } from './nations/afc';
 import { CONCACAF_NATIONS } from './nations/concacaf';
 import { CONMEBOL_NATIONS, OFC_NATIONS } from './nations/conmebol_ofc';
 
-export { emptyTitles } from './nations/helpers';
+export { emptyTitles, getNationDisplayName, syncEraNationNames } from './nations/helpers';
 
 export const ALL_NATION_LIST: Nation[] = [
   ...HISTORICAL_NATIONS,

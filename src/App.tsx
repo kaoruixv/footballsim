@@ -11,6 +11,7 @@ import { ScenarioModal } from './components/ScenarioModal';
 import { StartPage } from './components/StartPage';
 import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
+import { ArchiveGamesView } from './components/ArchiveGamesView';
 import { SCENARIO_PRESETS } from './data/scenarios';
 import { applyStartSaveEloSwing } from './data/historicalStrengths';
 import {
@@ -1838,6 +1839,14 @@ export default function App() {
                   state.settings.useHistoricalSize !== false ? 'AUTO' : state.settings.worldCupSize;
                 handleStartTournament(comp, hostIdOrIds, sz, true, latestHostVote ?? undefined);
               }}
+            />
+          )}
+
+          {activeScreen === 'ARCHIVE' && (
+            <ArchiveGamesView
+              state={state}
+              onInspectTournament={(id) => setArchiveTournamentId(id)}
+              onInspectNation={(id) => setSelectedNationId(id)}
             />
           )}
 

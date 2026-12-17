@@ -15,6 +15,7 @@ import { NavScreen } from './Sidebar';
 const SCREEN_TITLES: Record<NavScreen, string> = {
   TOURNAMENT: 'Tournament Hub',
   HOST_VOTE: 'FIFA Congress Host Bidding',
+  ARCHIVE: 'Archive Games & Fixtures',
   TIMELINE: 'Chronicle & Trophy Cabinet',
   RANKINGS: 'World Elo Rankings',
   EDITOR: 'World & What-If Editor',

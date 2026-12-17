@@ -23,7 +23,7 @@ import {
   TournamentGroup,
   TournamentSize,
 } from '../types';
-import { createBaseNations, emptyTitles } from '../data/nations';
+import { createBaseNations, emptyTitles, syncEraNationNames } from '../data/nations';
 import {
   getHistoricalFinalsDraw,
   getHistoricalQualifyingDraw,
@@ -517,6 +517,7 @@ export function syncFifaAffiliations(
   }
 
   const updatedNations: Record<string, Nation> = { ...nations };
+  syncEraNationNames(updatedNations, year);
   const newlyJoined: Nation[] = [];
 
   // Activate historical/colonial predecessors in their FIFA window before modern successors
@@ -592,6 +593,7 @@ export function createInitialState(preset: ScenarioPreset): TimelineState {
   }
 
   calibrateNationsForYear(nations, preset.startYear);
+  syncEraNationNames(nations, preset.startYear);
   applyStartSaveEloSwing(nations, 12);
   populateHistoricalTitlesBeforeYear(nations, preset.startYear);
 

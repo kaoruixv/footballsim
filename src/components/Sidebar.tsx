@@ -7,11 +7,13 @@ import {
   Globe2,
   BookOpen,
   Shield,
+  Archive,
 } from 'lucide-react';
 
 export type NavScreen =
   | 'TOURNAMENT'
   | 'HOST_VOTE'
+  | 'ARCHIVE'
   | 'TIMELINE'
   | 'RANKINGS'
   | 'EDITOR'
@@ -50,10 +52,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: <Vote className="h-4 w-4" />,
     },
     {
+      id: 'ARCHIVE',
+      label: 'Archive Games',
+      icon: <Archive className="h-4 w-4" />,
+      badge: tournamentsCount > 0 ? String(tournamentsCount) : undefined,
+    },
+    {
       id: 'TIMELINE',
       label: 'Chronicle & Trophies',
       icon: <History className="h-4 w-4" />,
-      badge: tournamentsCount > 0 ? String(tournamentsCount) : undefined,
     },
     {
       id: 'RANKINGS',
