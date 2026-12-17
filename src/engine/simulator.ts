@@ -1071,19 +1071,19 @@ export function simulateMatch(
   const compGap = Math.sign(rawGap) * Math.min(absRaw, era.mismatchThreshold) * chaosCompression;
   let shareHome = 1 / (1 + Math.pow(10, -compGap / eloDivisor));
 
-  if (useDisparity && absRaw > era.mismatchThreshold) {
-    const excess = (absRaw - era.mismatchThreshold) * chaosCompression * era.disparityMult;
-    totalGoalsMean += Math.min(4.2, excess / 115);
+  if (useDisparity && absRaw > Math.max(450, era.mismatchThreshold)) {
+    const excess = (absRaw - Math.max(450, era.mismatchThreshold)) * chaosCompression * era.disparityMult;
+    totalGoalsMean += Math.min(1.0, excess / 280);
   }
   const shareAway = 1 - shareHome;
 
-  // Smooth mismatch multiplier for large strength gaps (> 245 Elo)
+  // Mild mismatch multiplier: suppresses minnow fluke goals without inflating decent mid-tier matches
   let homeMismatchMult = 1;
   let awayMismatchMult = 1;
-  if (absRaw > 245) {
-    const mismatchRatio = Math.min(1.6, ((absRaw - 245) * chaosCompression) / 115);
-    const favMult = 1 + mismatchRatio * 1.35;
-    const dogMult = Math.max(0.22, 1 - mismatchRatio * 0.68);
+  if (absRaw > 320) {
+    const mismatchRatio = Math.min(1.4, ((absRaw - 320) * chaosCompression) / 260);
+    const favMult = 1 + mismatchRatio * 0.18;
+    const dogMult = Math.max(0.22, 1 - mismatchRatio * 0.62);
     if (rawGap >= 0) {
       homeMismatchMult = favMult;
       awayMismatchMult = dogMult;
