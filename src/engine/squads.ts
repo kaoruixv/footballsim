@@ -9,9 +9,62 @@ import {
   PlayerPosition,
   Tournament,
 } from '../types';
-import { HISTORICAL_PLAYERS } from '../data/players';
+import playerDatabaseCsv from '../data/player_database.csv?raw';
 import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
+
+function parseCsvRow(line: string): string[] {
+  const out: string[] = [];
+  let cur = '';
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQ = !inQ;
+      }
+    } else if (ch === ',' && !inQ) {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+const HISTORICAL_PLAYERS: HistoricalPlayer[] = (() => {
+  const list: HistoricalPlayer[] = [];
+  const lines = playerDatabaseCsv.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const cols = parseCsvRow(line);
+    if (cols.length < 7) continue;
+    const [id, name, nationId, pos, startStr, endStr, ratingStr] = cols;
+    const eraStart = Number(startStr);
+    const eraEnd = Number(endStr);
+    const rating = Number(ratingStr);
+    if (!id || !name || !nationId || !Number.isFinite(eraStart) || !Number.isFinite(eraEnd) || !Number.isFinite(rating)) {
+      continue;
+    }
+    list.push({
+      id,
+      name,
+      nationId,
+      position: pos as PlayerPosition,
+      eraStart,
+      eraEnd,
+      rating,
+      isLegend: true,
+    });
+  }
+  return list;
+})();
 
 export const NEWGEN_START_YEAR = 2027;
 
