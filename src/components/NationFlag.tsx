@@ -212,12 +212,27 @@ function renderCustomSvg(
       </svg>
     );
   }
-  if (id === 'greece' && year !== undefined && year <= 1969) {
-    // Classic Kingdom of Greece white cross on blue
+  if (id === 'greece' && year !== undefined && (year <= 1969 || (year >= 1975 && year <= 1978))) {
+    // Classic Greek white cross on blue (until Dec 1978, excluding 1970-1974 junta dark-blue stripes)
     return (
       <svg viewBox="0 0 60 40" className="h-full w-full">
         <rect width="60" height="40" fill="#0d5eaf" />
         <path d="M30 0v40M0 20h60" stroke="#ffffff" strokeWidth="8" />
+      </svg>
+    );
+  }
+  if (id === 'greece' && year !== undefined && year >= 1970 && year <= 1974) {
+    // 1970-1974 dark navy blue 9-stripe Greek flag
+    return (
+      <svg viewBox="0 0 54 36" className="h-full w-full">
+        <rect width="54" height="36" fill="#0a2463" />
+        <rect y="4" width="54" height="4" fill="#ffffff" />
+        <rect y="12" width="54" height="4" fill="#ffffff" />
+        <rect y="20" width="54" height="4" fill="#ffffff" />
+        <rect y="28" width="54" height="4" fill="#ffffff" />
+        <rect width="20" height="20" fill="#0a2463" />
+        <rect x="8" width="4" height="20" fill="#ffffff" />
+        <rect y="8" width="20" height="4" fill="#ffffff" />
       </svg>
     );
   }

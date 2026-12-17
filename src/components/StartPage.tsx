@@ -671,6 +671,27 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-[#c3cbe0]">
+                      Annual Elo Drift
+                    </span>
+                    <span className="font-mono-num font-bold text-emerald-300">
+                      {settings.strengthDriftRate ?? 45}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={settings.strengthDriftRate ?? 45}
+                    onChange={(e) =>
+                      updateSetting('strengthDriftRate', Number(e.target.value))
+                    }
+                    className="w-full accent-[#7c5cff]"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-1 flex justify-between text-[11px]">
+                    <span className="font-semibold text-[#c3cbe0]">
                       Chaos / Upset Factor
                     </span>
                     <span className="font-mono-num font-bold text-[#c5b8ff]">

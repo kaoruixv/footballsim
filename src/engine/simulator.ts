@@ -31,7 +31,7 @@ import {
   HistoricalKnockoutPairSpec,
 } from '../data/historicalDraws';
 import { getHistoricalHostIds } from '../data/historicalHosts';
-import { applyAnnualEloDrift, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
+import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
 import {
   computeNationPrestige,
   computeNationPrestigeBreakdown,
@@ -592,6 +592,7 @@ export function createInitialState(preset: ScenarioPreset): TimelineState {
   }
 
   calibrateNationsForYear(nations, preset.startYear);
+  applyStartSaveEloSwing(nations, 12);
   populateHistoricalTitlesBeforeYear(nations, preset.startYear);
 
   if (!preset.useAllFifaNations && preset.autoJoinByFifaYear) {

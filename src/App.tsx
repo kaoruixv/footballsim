@@ -12,6 +12,7 @@ import { StartPage } from './components/StartPage';
 import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { SCENARIO_PRESETS } from './data/scenarios';
+import { applyStartSaveEloSwing } from './data/historicalStrengths';
 import {
   computeAnnualPlayerRatingUpdates,
   setActivePlayerRatingOffsets,
@@ -1665,6 +1666,7 @@ export default function App() {
         const parsed = JSON.parse(String(reader.result)) as TimelineState;
         if (parsed && parsed.nations && parsed.currentYear) {
           const normalized = normalizeTimelineState(parsed);
+          applyStartSaveEloSwing(normalized.nations, 6);
           setState(normalized);
           setHasSavedSession(true);
           setShowStartPage(false);
@@ -1737,7 +1739,14 @@ export default function App() {
         <StartPage
           existingState={state}
           hasSavedSession={hasSavedSession}
-          onContinueExisting={() => setShowStartPage(false)}
+          onContinueExisting={() => {
+            setState((prev) => {
+              const nations = cloneNations(prev.nations);
+              applyStartSaveEloSwing(nations, 6);
+              return { ...prev, nations };
+            });
+            setShowStartPage(false);
+          }}
           onLaunchScenario={handleSelectScenario}
           onLaunchCustomYear={handleStartCustomYear}
           onImportJson={handleImportJson}

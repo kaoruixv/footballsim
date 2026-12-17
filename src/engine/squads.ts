@@ -198,34 +198,24 @@ export function getSquadForNation(
     });
 
   if (nationPool.length > 0) {
+    // Never pull retired players into 2026+ or players >2y early / >1y retired in historical years
+    const isPlausibleForYear = (p: HistoricalPlayer) =>
+      year >= 2026
+        ? p.eraStart <= year && p.eraEnd >= 2025
+        : p.eraStart <= year + 2 && year - p.eraEnd <= 1;
     const eraDist = (p: HistoricalPlayer) =>
       year < p.eraStart ? p.eraStart - year : year > p.eraEnd ? year - p.eraEnd : 0;
 
     if (squad.length < 20) {
       const remaining = nationPool
-        .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name))
+        .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name) && isPlausibleForYear(p))
         .sort((a, b) => eraDist(a) - eraDist(b) || b.rating - a.rating);
 
       for (const hp of remaining) {
-        if (eraDist(hp) > 18 || squad.length >= 20) break;
+        if (squad.length >= 20) break;
         const cap = hp.position === 'GK' ? 3 : 8;
         if (counts[hp.position] < cap) {
           pushRealPlayer(hp);
-        }
-      }
-
-      if (squad.length < Math.min(15, nationPool.length)) {
-        const targetCount = Math.min(15, nationPool.length);
-        const stillRemaining = nationPool
-          .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name))
-          .sort((a, b) => eraDist(a) - eraDist(b) || b.rating - a.rating);
-
-        for (const hp of stillRemaining) {
-          if (squad.length >= targetCount) break;
-          const cap = hp.position === 'GK' ? 3 : 8;
-          if (counts[hp.position] < cap) {
-            pushRealPlayer(hp);
-          }
         }
       }
     }

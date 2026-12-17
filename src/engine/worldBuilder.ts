@@ -1,6 +1,6 @@
 import { GeopoliticalEvent, Nation, TimelineState } from '../types';
 import { createBaseNations } from '../data/nations';
-import { calibrateNationsForYear } from '../data/historicalStrengths';
+import { applyStartSaveEloSwing, calibrateNationsForYear } from '../data/historicalStrengths';
 import { populateHistoricalTitlesBeforeYear } from '../data/historicalTitles';
 
 // Historically accurate international football border & association transitions (1904-2010)
@@ -672,6 +672,7 @@ export function createCustomYearState(
   }
 
   populateHistoricalTitlesBeforeYear(nations, startYear);
+  applyStartSaveEloSwing(nations, 12);
 
   const events = includeHistorical
     ? MASTER_HISTORICAL_EVENTS.filter((e) => e.year > startYear).map((e) => ({
