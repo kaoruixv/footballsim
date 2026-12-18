@@ -119,17 +119,17 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
         <table className="w-full border-collapse text-left text-[11px]">
           <thead className="border-b border-[#2a3147] bg-[#141724]/80 text-[10px] uppercase text-[#8c95b2]">
             <tr>
-              <th className="w-10 px-2 py-1.5 text-center">Pos</th>
-              <th className="px-2.5 py-1.5">Team</th>
-              <th className="px-1.5 py-1.5 text-center">Pld</th>
-              <th className="px-1.5 py-1.5 text-center">W</th>
-              <th className="px-1.5 py-1.5 text-center">D</th>
-              <th className="px-1.5 py-1.5 text-center">L</th>
-              <th className="px-1.5 py-1.5 text-center">GF</th>
-              <th className="px-1.5 py-1.5 text-center">GA</th>
-              <th className="px-1.5 py-1.5 text-center">{usesGoalAvg ? 'GR' : 'GD'}</th>
-              <th className="px-2 py-1.5 text-center">Pts</th>
-              <th className="px-2.5 py-1.5">Qualification</th>
+              <th className="w-9 px-1.5 py-1.5 text-center">Pos</th>
+              <th className="px-2 py-1.5">Team</th>
+              <th className="px-1 py-1.5 text-center">Pld</th>
+              <th className="px-1 py-1.5 text-center">W</th>
+              <th className="px-1 py-1.5 text-center">D</th>
+              <th className="px-1 py-1.5 text-center">L</th>
+              <th className="px-1 py-1.5 text-center">GF</th>
+              <th className="px-1 py-1.5 text-center">GA</th>
+              <th className="px-1 py-1.5 text-center">{usesGoalAvg ? 'GR' : 'GD'}</th>
+              <th className="px-1.5 py-1.5 text-center">Pts</th>
+              <th className="px-2 py-1.5">Qualification</th>
               {showH2HMatrix &&
                 standings.map((opp) => {
                   const oppNat = nations[opp.nationId];
@@ -164,7 +164,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       : ROW_STYLE[outcome.kind]
                   }
                 >
-                  <td className="px-2 py-1.5 text-center font-mono-num">
+                  <td className="whitespace-nowrap px-1.5 py-1.5 text-center font-mono-num">
                     <div className="inline-flex items-center gap-0.5">
                       <span className="font-bold text-[#c3cbe0]">{idx + 1}</span>
                       {maxPlayedMd >= 2 && (
@@ -182,24 +182,24 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       )}
                     </div>
                   </td>
-                  <td className="px-2.5 py-1.5">
+                  <td className="px-2 py-1.5">
                     <button
                       type="button"
                       onClick={() => onClickNation(row.nationId)}
                       className="flex items-center gap-1.5 text-left font-semibold text-white hover:text-[#b4a3ff]"
                     >
                       <NationFlag nation={nat} year={year} size="xs" />
-                      <span className="truncate max-w-[135px]">{nat?.name ?? row.nationId}</span>
+                      <span className="max-w-[125px] truncate">{nat?.name ?? row.nationId}</span>
                     </button>
                   </td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#c3cbe0]">{row.played}</td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.won}</td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.drawn}</td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.lost}</td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.gf}</td>
-                  <td className="px-1.5 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.ga}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#c3cbe0]">{row.played}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.won}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.drawn}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.lost}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.gf}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.ga}</td>
                   <td
-                    className={`px-1.5 py-1.5 text-center font-mono-num ${
+                    className={`whitespace-nowrap px-1 py-1.5 text-center font-mono-num ${
                       row.gd > 0 ? 'text-emerald-300' : row.gd < 0 ? 'text-rose-300' : 'text-[#8c95b2]'
                     }`}
                   >
@@ -209,10 +209,10 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                         ? `+${row.gd}`
                         : row.gd}
                   </td>
-                  <td className="px-2 py-1.5 text-center font-mono-num font-extrabold text-white">
+                  <td className="whitespace-nowrap px-1.5 py-1.5 text-center font-mono-num font-extrabold text-white">
                     {row.points}
                   </td>
-                  <td className={`px-2.5 py-1.5 text-[10px] font-semibold ${QUAL_CELL_TEXT[outcome.kind]}`}>
+                  <td className={`px-2 py-1.5 text-[10px] font-semibold ${QUAL_CELL_TEXT[outcome.kind]}`}>
                     {outcome.label || '—'}
                   </td>
                   {showH2HMatrix &&
@@ -222,7 +222,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       return (
                         <td
                           key={`h2h_${row.nationId}_${opp.nationId}`}
-                          className={`border-l border-[#23293d] px-1.5 py-1.5 text-center font-mono-num text-[10px] ${
+                          className={`whitespace-nowrap border-l border-[#23293d] px-1.5 py-1.5 text-center font-mono-num text-[10px] ${
                             isSelf
                               ? 'bg-[#111420] text-[#4c5573]'
                               : score === '·'

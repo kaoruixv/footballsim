@@ -3018,16 +3018,23 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       }
                     }}
                   />
-                ) : (
+                ) : (() => {
+                  const maxQualGroupSize = Math.max(0, ...displayGroups.map((g) => g.nationIds.length));
+                  const qualGroupsGridClass = showGroupFixtures
+                    ? 'grid grid-cols-1 gap-3.5'
+                    : maxQualGroupSize <= 4
+                      ? 'grid grid-cols-1 gap-3.5 xl:grid-cols-2'
+                      : 'grid grid-cols-1 gap-3.5 min-[1650px]:grid-cols-2';
+                  return (
                 <div
                   className={
                     showGroupFixtures
-                      ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_390px]'
+                      ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]'
                       : 'space-y-3'
                   }
                 >
                 <div className="min-w-0 space-y-3">
-                <div className="grid gap-3.5 md:grid-cols-2">
+                <div className={qualGroupsGridClass}>
                   {displayGroups.map((group, groupIdx) => {
                     const standings = computeGroupStandings(
                       group,
@@ -3621,7 +3628,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   />
                 )}
                 </div>
-                )}
+                );
+                })()}
               </div>
             );
           })()}
@@ -4030,16 +4038,22 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const finalsAdvancingThirdIds = new Set(
               finalsThirdTable.rows.slice(0, finalsThirdQuota).map((r) => r.nationId)
             );
+            const maxFinalsGroupSize = Math.max(0, ...displayedGroups.map((g) => g.nationIds.length));
+            const finalsGroupsGridClass = showGroupFixtures
+              ? 'grid grid-cols-1 gap-3.5'
+              : maxFinalsGroupSize <= 4
+                ? 'grid grid-cols-1 gap-3.5 xl:grid-cols-2'
+                : 'grid grid-cols-1 gap-3.5 min-[1650px]:grid-cols-2';
             return (
               <div
                 className={
                   showGroupFixtures
-                    ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_390px]'
+                    ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]'
                     : 'space-y-3'
                 }
               >
               <div className="min-w-0 space-y-3">
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className={finalsGroupsGridClass}>
           {indexedGroups.map(({ group, origIdx: fGroupIdx }) => {
             const standings = computeGroupStandings(group, nations, t.year, t.type);
             const usesGoalAvg = getEraCompetitionRules(t.type, t.year).tiebreaker === 'GOAL_AVERAGE';
