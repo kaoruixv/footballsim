@@ -634,6 +634,7 @@ export function createInitialState(preset: ScenarioPreset): TimelineState {
   return {
     scenarioId: preset.id,
     scenarioName: preset.name,
+    startYear: preset.startYear,
     currentYear: preset.startYear,
     lastDriftYear: preset.startYear,
     nations,

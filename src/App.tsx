@@ -81,6 +81,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
   const s = raw.settings ?? ({} as Partial<SimSettings>);
   return {
     ...raw,
+    startYear: raw.startYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     currentYear: Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     events: Array.isArray(raw.events) ? raw.events : [],
@@ -263,7 +264,7 @@ export default function App() {
         ...(draft.activeTournament ? [draft.activeTournament] : []),
       ];
       for (let y = startDriftFrom + 1; y <= targetYear; y++) {
-        const saveStartYear = draft.tournaments[0]?.year ?? startDriftFrom;
+        const saveStartYear = draft.startYear ?? draft.tournaments[0]?.year ?? startDriftFrom;
         const drifted = applyAnnualEloDrift(nations, y, draft.settings, saveStartYear);
         nations = drifted.updatedNations;
         playerRatingOffsets = computeAnnualPlayerRatingUpdates(
@@ -332,7 +333,7 @@ export default function App() {
         calibrateNationsForYear(recalibrated, clamped);
         populateHistoricalTitlesBeforeYear(recalibrated, clamped);
         const updated = processEventsUpToYear(
-          { ...prev, nations: recalibrated, currentYear: clamped, lastDriftYear: clamped },
+          { ...prev, nations: recalibrated, startYear: clamped, currentYear: clamped, lastDriftYear: clamped },
           clamped
         );
         showToast(`Timeline year set to ${clamped} (rankings & titles calibrated for ${clamped})`);

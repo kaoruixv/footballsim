@@ -195,11 +195,25 @@ export function applyStartSaveEloSwing(
   }
 }
 
+function getEpochProximityWeight(year: number): number {
+  if (year <= EPOCH_YEARS[0] || year >= EPOCH_YEARS[EPOCH_YEARS.length - 1]) return 1.0;
+  for (let i = 0; i < EPOCH_YEARS.length - 1; i++) {
+    const y0 = EPOCH_YEARS[i];
+    const y1 = EPOCH_YEARS[i + 1];
+    if (year >= y0 && year <= y1) {
+      const t = (year - y0) / (y1 - y0);
+      // Stronger weight near an actual recorded anchor year, softer mid-interval
+      return 0.55 + 0.45 * Math.pow(2 * Math.abs(t - 0.5), 1.2);
+    }
+  }
+  return 0.75;
+}
+
 /**
- * Applies annual generational Elo mean-reversion, dynasty fatigue above 1950,
- * structural equilibrium + historical era strength gravity (up to 2026),
- * and cyclical golden-generation / post-golden rebuild waves so strong teams
- * never snowball infinitely while realistic footballing hierarchy persists.
+ * Applies annual generational Elo mean-reversion, soft upper/lower damping,
+ * an 8-year fading historical era gravity weighted by anchor proximity,
+ * and mild cyclical golden-generation / rebuild waves so alternate timelines
+ * diverge naturally without snapping toward future ratings.
  */
 export function applyAnnualEloDrift(
   nations: Record<string, Nation>,
@@ -219,9 +233,10 @@ export function applyAnnualEloDrift(
   const baseElos = getBaseEloLookup();
   const histAdherence = 1 - Math.max(0, Math.min(1, (settings.historicalDrift ?? 35) / 100));
   const yearsElapsed = saveStartYear !== undefined ? Math.max(0, year - saveStartYear) : 0;
-  // Decay historical CSV gravity over time so long alternate timelines can diverge naturally
-  const divergenceFade = saveStartYear !== undefined ? Math.max(0.1, 1 - yearsElapsed / 18) : 1;
-  const histPullWeight = histAdherence * (0.35 + 0.65 * driftIntensity) * divergenceFade;
+  // 8-year horizon reaching 0 so long alternate timelines diverge freely
+  const divergenceFade = saveStartYear !== undefined ? Math.max(0, 1 - yearsElapsed / 8) : 0.5;
+  const proxWeight = getEpochProximityWeight(year);
+  const histPullWeight = histAdherence * (0.30 + 0.50 * driftIntensity) * divergenceFade * proxWeight;
 
   const updatedNations: Record<string, Nation> = {};
   const headlineShifts: string[] = [];
@@ -235,40 +250,36 @@ export function applyAnnualEloDrift(
     let delta = 0;
     const elo = nat.elo;
     const rawBase = baseElos[id] ?? 1550;
-    const futureEquilibrium = Math.min(1935, rawBase);
 
-    // 1. Linear bounded annual drift toward historical era anchor (up to 2026) or post-2026 equilibrium
+    // 1. Soft bounded annual drift toward historical era anchor (only <= 2026 & within 8-year horizon)
     const eraTarget = year <= 2026 ? getHistoricalEraTargetElo(id, year) : null;
     if (eraTarget !== null && histPullWeight > 0.01) {
       const diff = eraTarget - elo;
-      const maxStep = 6 + 14 * histPullWeight;
-      delta += Math.sign(diff) * Math.min(Math.abs(diff), maxStep);
-    } else {
-      const diff = futureEquilibrium - elo;
-      const maxStep = 3 + 7 * driftIntensity;
-      delta += Math.sign(diff) * Math.min(Math.abs(diff), maxStep);
+      delta += Math.max(-5, Math.min(5, diff * 0.16 * histPullWeight));
     }
 
-    // 2. Gentle linear dynasty fatigue above 2020 Elo (no exponential decay)
-    if (elo > 2020) {
-      delta -= Math.min(6, Math.round(2 + 4 * driftIntensity));
+    // 2. Soft boundary damping (prevents runaway top-end inflation or bottom-end collapse)
+    if (elo > 2010) {
+      delta -= Math.min(5, Math.round(1.5 + (elo - 2010) / 45 + 2 * driftIntensity));
+    } else if (elo < 920) {
+      delta += Math.min(4, Math.round(1 + (920 - elo) / 55));
     }
 
-    // 3. Smooth annual generational cycle wave
-    const jitterAmp = 3 + 7 * driftIntensity;
+    // 3. Mild annual generational cycle wave
+    const jitterAmp = 2 + 4.5 * driftIntensity;
     delta += (Math.random() * 2 - 1) * jitterAmp;
 
     // 4. Occasional Golden Generation surge or Post-Golden Rebuild dip
     const eventRoll = Math.random();
-    if (eventRoll < 0.014 * driftIntensity) {
+    if (eventRoll < 0.011 * driftIntensity) {
       if (elo >= 1940 || (elo >= 1860 && Math.random() < 0.48)) {
-        const dip = 16 + Math.round(Math.random() * 20);
+        const dip = 12 + Math.round(Math.random() * 12);
         delta -= dip;
         if (headlineShifts.length < 2) {
           headlineShifts.push(`${nat.name} enter a generational rebuild (-${dip} Elo).`);
         }
       } else if (elo >= 1640 && elo < 1930 && rawBase >= 1640) {
-        const boost = 16 + Math.round(Math.random() * 20);
+        const boost = 12 + Math.round(Math.random() * 12);
         delta += boost;
         if (headlineShifts.length < 2) {
           headlineShifts.push(`${nat.name} spark a new Golden Generation (+${boost} Elo).`);

@@ -689,6 +689,7 @@ export function createCustomYearState(
     scenarioName: allowAll211
       ? `${startYear}: Modern All-211 Multiverse`
       : `${startYear}: Historical Divergence`,
+    startYear,
     currentYear: startYear,
     lastDriftYear: startYear,
     nations,

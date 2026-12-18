@@ -492,6 +492,7 @@ export interface ScheduledCalendarActivity {
 export interface TimelineState {
   scenarioId: string;
   scenarioName: string;
+  startYear?: number;
   currentYear: number;
   lastDriftYear?: number;
   nations: Record<string, Nation>;
