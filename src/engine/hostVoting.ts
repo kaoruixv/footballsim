@@ -312,7 +312,15 @@ export function runHostVote(
         const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
         const peakElo = Math.max(...coHosts.map((c) => c.elo));
         const avgRep = coHosts.reduce((s, c) => s + computeNationPrestige(c, year), 0) / coHosts.length;
+        const maxRep = Math.max(...coHosts.map((c) => computeNationPrestige(c, year)));
         const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350 + (avgRep - 40) / 65;
+        // Infrastructure & stadium capacity tier: solo hosting modern 32/48/64T World Cups requires high capacity/reputation
+        const infraPenalty =
+          competition === 'WORLD_CUP' && year >= 1998 && coHosts.length === 1 && maxRep < 35 && peakElo < 1760
+            ? -1.8
+            : competition === 'EUROS' && year >= 2016 && coHosts.length === 1 && maxRep < 25 && peakElo < 1720
+              ? -1.2
+              : 0;
         const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
           ? -1.4
           : 0.35;
@@ -339,6 +347,7 @@ export function runHostVote(
         const utility =
           sameConf +
           prestige +
+          infraPenalty +
           freshness +
           rotation +
           histBonus +

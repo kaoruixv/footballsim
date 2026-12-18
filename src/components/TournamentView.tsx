@@ -1775,7 +1775,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
               {(t.autoQualifiedIds?.length ?? 0) > 0 && (
                 <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                  <span>Auto-Qualified (Holders):</span>
+                  <span>
+                    {t.type === 'WORLD_CUP' && t.year === 2030
+                      ? 'Centenary Opening Hosts (Auto-Qualified):'
+                      : 'Auto-Qualified (Holders):'}
+                  </span>
                   {t.autoQualifiedIds!.map((aid) => (
                     <span key={aid} className="inline-flex items-center gap-1 text-white">
                       <NationFlag nation={nations[aid]} year={t.year} size="xs" />

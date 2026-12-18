@@ -820,29 +820,42 @@ function computeMatchEloAndNarrative(
   const eloDeltaHome = dampGain(home.elo, rawDeltaHome);
   const eloDeltaAway = dampGain(away.elo, -rawDeltaHome);
 
-  const effUnderdogGap =
-    winnerId === home.id
-      ? effAway - effHome
-      : winnerId === away.id
-        ? effHome - effAway
-        : 0;
+  // Upset calculation is strictly home-advantage-free (uses raw pre-match Elo) and includes shock draws
   const homePrestige = computeNationPrestige(home, match.matchYear ?? 2026);
   const awayPrestige = computeNationPrestige(away, match.matchYear ?? 2026);
+  const rawUnderdogGap =
+    winnerId === home.id
+      ? away.elo - home.elo
+      : winnerId === away.id
+        ? home.elo - away.elo
+        : 0;
   const prestigeGap =
     winnerId === home.id
       ? awayPrestige - homePrestige
       : winnerId === away.id
         ? homePrestige - awayPrestige
         : 0;
+  const rawDrawGap = winnerId === null && homeScore === awayScore ? Math.abs(home.elo - away.elo) : 0;
+  const drawPrestigeGap =
+    winnerId === null && homeScore === awayScore ? Math.abs(homePrestige - awayPrestige) : 0;
+  const isDrawUpset =
+    winnerId === null &&
+    homeScore === awayScore &&
+    ((rawDrawGap >= 270 && drawPrestigeGap >= 10) || rawDrawGap >= 340);
   const isUpset =
-    winnerId !== null &&
-    ((effUnderdogGap >= 190 && prestigeGap >= 5) || effUnderdogGap >= 270);
+    isDrawUpset ||
+    (winnerId !== null &&
+      ((rawUnderdogGap >= 190 && prestigeGap >= 5) || rawUnderdogGap >= 270));
 
   let narrative: string | undefined;
-  if (isUpset && winnerId) {
+  if (isDrawUpset) {
+    const underdog = home.elo < away.elo ? home : away;
+    const favorite = home.elo < away.elo ? away : home;
+    narrative = `Shock draw! ${underdog.name} hold ${favorite.name} ${homeScore}-${awayScore}.`;
+  } else if (isUpset && winnerId) {
     const winner = winnerId === home.id ? home : away;
     const loser = winnerId === home.id ? away : home;
-    const prefix = effUnderdogGap >= 270 ? 'Giant killing!' : 'Shock upset!';
+    const prefix = rawUnderdogGap >= 270 ? 'Giant killing!' : 'Shock upset!';
     const decSuffix =
       decidedBy === 'REPLAY' && replayScore
         ? ` in a Replay (${replayScore})`
@@ -983,10 +996,17 @@ export function simulateMatch(
   const chaosCompression = 1 - (settings.chaosLevel / 100) * 0.30;
   const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
   const isQual = match.stage === 'QUAL';
+  const altitudeBonus = isQual
+    ? home.id === 'bolivia'
+      ? 45
+      : home.id === 'ecuador'
+        ? 25
+        : home.id === 'colombia' || home.id === 'mexico'
+          ? 15
+          : 0
+    : 0;
   const homeHostBonus = isQual
-    ? home.elo < 1380
-      ? 25
-      : 55
+    ? (home.elo < 1380 ? 25 : 55) + altitudeBonus
     : hostSet.has(home.id)
       ? settings.hostAdvantage
       : 0;
@@ -997,7 +1017,7 @@ export function simulateMatch(
   const homePrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(home, effYear) * 0.45) : 0;
   const awayPrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(away, effYear) * 0.45) : 0;
 
-  // Modest squad-strength nudge (±15 Elo max) so dynamic player ratings influence pitch outcomes alongside Elo
+  // Squad-strength impact (±45 Elo max) so real/dynamic player ratings & suspensions materially affect match outcomes
   const avgTop11 = (nat: Nation): number | null => {
     const sq = getSquadForNation(nat, effYear, competitionType, undefined, suspendedKeys);
     if (sq.length < 7) return null;
@@ -1007,7 +1027,7 @@ export function simulateMatch(
   const hAvg = avgTop11(home);
   const aAvg = avgTop11(away);
   const squadDiffNudge =
-    hAvg !== null && aAvg !== null ? Math.max(-15, Math.min(15, Math.round((hAvg - aAvg) * 1.1))) : 0;
+    hAvg !== null && aAvg !== null ? Math.max(-45, Math.min(45, Math.round((hAvg - aAvg) * 3.5))) : 0;
 
   // Prevent mid-tournament snowballing: keep actual pitch strength anchored to tournament start
   // (live ranking Elo still updates after every match, while pitch strength shifts at most ±10 Elo)
@@ -1105,8 +1125,16 @@ export function simulateMatch(
     }
   }
 
-  const homeStyle = Math.max(0.86, Math.min(1.16, 1 + (home.attackBias - away.defenseBias) / 170));
-  const awayStyle = Math.max(0.86, Math.min(1.16, 1 + (away.attackBias - home.defenseBias) / 170));
+  const eraTacticalMult = (natId: string): number => {
+    if (natId === 'hungary' && effYear >= 1950 && effYear <= 1956) return 1.09; // Mighty Magyars
+    if (natId === 'brazil' && effYear >= 1958 && effYear <= 1970) return 1.07; // Joga Bonito
+    if (natId === 'netherlands' && effYear >= 1973 && effYear <= 1978) return 1.07; // Total Football
+    if (natId === 'italy' && effYear >= 1962 && effYear <= 1974) return 0.90; // Catenaccio
+    if (natId === 'spain' && effYear >= 2008 && effYear <= 2012) return 0.94; // Tiki-Taka control
+    return 1.0;
+  };
+  const homeStyle = Math.max(0.86, Math.min(1.18, (1 + (home.attackBias - away.defenseBias) / 170) * eraTacticalMult(home.id)));
+  const awayStyle = Math.max(0.86, Math.min(1.18, (1 + (away.attackBias - home.defenseBias) / 170) * eraTacticalMult(away.id)));
 
   const noiseScale = (0.04 + (settings.chaosLevel / 100) * 0.10) * importance.noiseMult;
   const homeNoise = 1 + (Math.random() * 2 - 1) * noiseScale;

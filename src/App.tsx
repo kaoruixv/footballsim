@@ -235,7 +235,8 @@ export default function App() {
         ...(draft.activeTournament ? [draft.activeTournament] : []),
       ];
       for (let y = startDriftFrom + 1; y <= targetYear; y++) {
-        const drifted = applyAnnualEloDrift(nations, y, draft.settings);
+        const saveStartYear = draft.tournaments[0]?.year ?? startDriftFrom;
+        const drifted = applyAnnualEloDrift(nations, y, draft.settings, saveStartYear);
         nations = drifted.updatedNations;
         playerRatingOffsets = computeAnnualPlayerRatingUpdates(
           yearTournaments,

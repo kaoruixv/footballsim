@@ -204,7 +204,8 @@ export function applyStartSaveEloSwing(
 export function applyAnnualEloDrift(
   nations: Record<string, Nation>,
   year: number,
-  settings: SimSettings
+  settings: SimSettings,
+  saveStartYear?: number
 ): { updatedNations: Record<string, Nation>; headlineShifts: string[] } {
   if (settings.eloMeanReversion === false) {
     return { updatedNations: nations, headlineShifts: [] };
@@ -217,7 +218,10 @@ export function applyAnnualEloDrift(
 
   const baseElos = getBaseEloLookup();
   const histAdherence = 1 - Math.max(0, Math.min(1, (settings.historicalDrift ?? 35) / 100));
-  const histPullWeight = histAdherence * (0.35 + 0.65 * driftIntensity);
+  const yearsElapsed = saveStartYear !== undefined ? Math.max(0, year - saveStartYear) : 0;
+  // Decay historical CSV gravity over time so long alternate timelines can diverge naturally
+  const divergenceFade = saveStartYear !== undefined ? Math.max(0.1, 1 - yearsElapsed / 18) : 1;
+  const histPullWeight = histAdherence * (0.35 + 0.65 * driftIntensity) * divergenceFade;
 
   const updatedNations: Record<string, Nation> = {};
   const headlineShifts: string[] = [];
