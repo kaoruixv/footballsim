@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import {
   CompetitionType,
+  Confederation,
   CustomTiebreakerMode,
   DrawMode,
   FinalsFormatOverride,
@@ -35,6 +36,7 @@ import {
   ScheduledCalendarActivity,
   SimSettings,
   TimelineState,
+  TournamentGroup,
   TournamentSize,
 } from '../types';
 import {
@@ -143,6 +145,228 @@ interface TournamentViewProps {
   onStartCalendarActivity: (activity: ScheduledCalendarActivity) => void;
   onSimCurrentYearWindow: () => void;
 }
+
+interface CrossGroupRankingRow {
+  nationId: string;
+  groupLabel: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  gf: number;
+  ga: number;
+  gd: number;
+  points: number;
+}
+
+function buildCrossGroupRankingRows(
+  groups: TournamentGroup[],
+  positionIndex: number,
+  nations: Record<string, Nation>,
+  year: number,
+  competitionType: CompetitionType,
+  confederation?: Confederation,
+  normalizeUnequalGroups = true
+): { rows: CrossGroupRankingRow[]; hasUnequalGroups: boolean; minGroupSize: number } {
+  if (groups.length === 0) {
+    return { rows: [], hasUnequalGroups: false, minGroupSize: 0 };
+  }
+  const sizes = groups.map((g) => g.nationIds.length);
+  const minGroupSize = Math.min(...sizes);
+  const maxGroupSize = Math.max(...sizes);
+  const hasUnequalGroups = normalizeUnequalGroups && maxGroupSize > minGroupSize;
+  const ptsPerWin = getEraCompetitionRules(competitionType, year, confederation).pointsPerWin;
+
+  const rows: CrossGroupRankingRow[] = [];
+  for (const g of groups) {
+    const st = computeGroupStandings(g, nations, year, competitionType, confederation);
+    const target = st[positionIndex];
+    if (!target) continue;
+    const groupLabel = g.name.replace(/^(Group|Pool)\s+/i, '').trim() || g.name;
+
+    if (hasUnequalGroups && g.nationIds.length > minGroupSize) {
+      const excludedIds = new Set(st.slice(minGroupSize).map((r) => r.nationId));
+      let played = 0;
+      let won = 0;
+      let drawn = 0;
+      let lost = 0;
+      let gf = 0;
+      let ga = 0;
+      for (const m of g.matches) {
+        if (!m.played || m.homeScore === null || m.awayScore === null) continue;
+        if (m.homeId !== target.nationId && m.awayId !== target.nationId) continue;
+        const oppId = m.homeId === target.nationId ? m.awayId : m.homeId;
+        if (!oppId || excludedIds.has(oppId)) continue;
+        const myG = m.homeId === target.nationId ? m.homeScore : m.awayScore;
+        const oppG = m.homeId === target.nationId ? m.awayScore : m.homeScore;
+        played++;
+        gf += myG;
+        ga += oppG;
+        if (myG > oppG) won++;
+        else if (myG === oppG) drawn++;
+        else lost++;
+      }
+      rows.push({
+        nationId: target.nationId,
+        groupLabel,
+        played,
+        won,
+        drawn,
+        lost,
+        gf,
+        ga,
+        gd: gf - ga,
+        points: won * ptsPerWin + drawn,
+      });
+    } else {
+      rows.push({
+        nationId: target.nationId,
+        groupLabel,
+        played: target.played,
+        won: target.won,
+        drawn: target.drawn,
+        lost: target.lost,
+        gf: target.gf,
+        ga: target.ga,
+        gd: target.gd,
+        points: target.points,
+      });
+    }
+  }
+
+  rows.sort(
+    (a, b) =>
+      b.points - a.points ||
+      b.gd - a.gd ||
+      b.gf - a.gf ||
+      (nations[b.nationId]?.elo ?? 0) - (nations[a.nationId]?.elo ?? 0)
+  );
+  return { rows, hasUnequalGroups, minGroupSize };
+}
+
+interface CrossGroupRankingTableProps {
+  title: string;
+  subtitle?: string;
+  rows: CrossGroupRankingRow[];
+  directCutoff: number;
+  playoffCutoff: number;
+  directLabel: string;
+  playoffLabel?: string;
+  nations: Record<string, Nation>;
+  year: number;
+  onInspectNation: (nationId: string) => void;
+}
+
+const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
+  title,
+  subtitle,
+  rows,
+  directCutoff,
+  playoffCutoff,
+  directLabel,
+  playoffLabel = 'Advance to play-offs',
+  nations,
+  year,
+  onInspectNation,
+}) => {
+  if (rows.length === 0) return null;
+  return (
+    <div className="rounded-lg border border-[#2a3147] bg-[#141724] p-3.5 text-xs">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="font-bold text-white">{title}</span>
+          {subtitle && <p className="mt-0.5 text-[10px] text-[#8c95b2]">{subtitle}</p>}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-[10px] text-[#9ca5c2]">
+          {directCutoff > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              {directLabel}
+            </span>
+          )}
+          {playoffCutoff > directCutoff && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-sky-400" />
+              {playoffLabel}
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-[11px]">
+          <thead>
+            <tr className="border-b border-[#23293d] text-[10px] uppercase tracking-wider text-[#707999]">
+              <th className="px-2 py-1.5">Pos</th>
+              <th className="px-2 py-1.5">Grp</th>
+              <th className="px-2 py-1.5">Team</th>
+              <th className="px-2 py-1.5 text-right">Pld</th>
+              <th className="px-2 py-1.5 text-right">W</th>
+              <th className="px-2 py-1.5 text-right">D</th>
+              <th className="px-2 py-1.5 text-right">L</th>
+              <th className="px-2 py-1.5 text-right">GF</th>
+              <th className="px-2 py-1.5 text-right">GA</th>
+              <th className="px-2 py-1.5 text-right">GD</th>
+              <th className="px-2 py-1.5 text-right">Pts</th>
+              <th className="px-2 py-1.5">Qualification</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, idx) => {
+              const isDirect = idx < directCutoff;
+              const isPo = !isDirect && idx < playoffCutoff;
+              return (
+                <tr
+                  key={`${r.groupLabel}_${r.nationId}`}
+                  className={`border-b border-[#1c2133] ${
+                    isDirect
+                      ? 'border-l-2 border-l-emerald-400 bg-emerald-500/12'
+                      : isPo
+                        ? 'border-l-2 border-l-sky-400 bg-sky-500/12'
+                        : ''
+                  }`}
+                >
+                  <td className="px-2 py-1.5 font-mono-num text-[#8c95b2]">{idx + 1}</td>
+                  <td className="px-2 py-1.5 font-mono-num font-bold text-[#c5b8ff]">{r.groupLabel}</td>
+                  <td className="px-2 py-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onInspectNation(r.nationId)}
+                      className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
+                    >
+                      <NationFlag nation={nations[r.nationId]} year={year} size="xs" />
+                      <span>{nations[r.nationId]?.name ?? r.nationId}</span>
+                    </button>
+                  </td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.played}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.won}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.drawn}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.lost}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.gf}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.ga}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">
+                    {r.gd > 0 ? `+${r.gd}` : r.gd}
+                  </td>
+                  <td className="px-2 py-1.5 text-right font-mono-num font-extrabold text-white">
+                    {r.points}
+                  </td>
+                  <td className="px-2 py-1.5 text-[10px]">
+                    {isDirect ? (
+                      <span className="font-semibold text-emerald-300">{directLabel}</span>
+                    ) : isPo ? (
+                      <span className="font-semibold text-sky-300">{playoffLabel}</span>
+                    ) : (
+                      <span className="text-[#707999]">Eliminated</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
 
 export const TournamentView: React.FC<TournamentViewProps> = ({
   state,
@@ -3041,6 +3265,112 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
                 )}
 
+                {!zone.isKnockoutTies && displayGroups.length >= 3 && (() => {
+                  const stType = zone.zoneStageType ?? 'STANDARD';
+                  const directCount = zone.directSlots ?? zone.slots;
+                  const poBerths = zone.playoffBerths ?? 0;
+                  const gCount = displayGroups.length;
+                  const displayedRound = inspectedEntry ? inspectedEntry.round : activeRoundNum;
+                  const totalRoundNum = zone.totalRounds ?? 1;
+
+                  let posIdx: number | null = null;
+                  let title = '';
+                  let directCut = 0;
+                  let poCut = 0;
+                  let directLbl = `Qualify for ${t.year} ${COMPETITION_META[t.type].shortLabel}`;
+                  let poLbl = 'Advance to play-offs';
+
+                  if (stType === 'EURO_PLAYOFF_24' && displayedRound === 1 && gCount === 9 && directCount >= 22) {
+                    posIdx = 2;
+                    title = 'Ranking of Third-Placed Teams';
+                    const remAfterTop2 = Math.max(1, directCount - gCount * 2);
+                    directCut = Math.max(0, 2 * remAfterTop2 - gCount);
+                    const tieCnt = Math.max(1, directCount - gCount * 2 - directCut);
+                    poCut = Math.min(gCount, directCut + tieCnt * 2);
+                  } else if (stType === 'EURO_PLAYOFF_16' && displayedRound === 1) {
+                    posIdx = 1;
+                    title = 'Ranking of Second-Placed Teams';
+                    const remAfterWinners = Math.max(1, directCount - gCount);
+                    directCut = Math.max(0, 2 * remAfterWinners - gCount);
+                    const tieCnt = Math.max(1, directCount - gCount - directCut);
+                    poCut = Math.min(gCount, directCut + tieCnt * 2);
+                  } else if (stType === 'UEFA_WC_32' && displayedRound === 1) {
+                    posIdx = 1;
+                    title = 'Ranking of Second-Placed Teams';
+                    const remAfterWinners = Math.max(1, directCount - gCount);
+                    if (gCount >= 10 && remAfterWinners <= 4) {
+                      directCut = 0;
+                      poCut = gCount;
+                    } else {
+                      directCut = Math.max(0, 2 * remAfterWinners - gCount);
+                      const tieCnt = Math.max(1, directCount - gCount - directCut);
+                      poCut = Math.min(gCount, directCut + tieCnt * 2);
+                    }
+                  } else if (stType === 'CAF_2026' && displayedRound === 1) {
+                    posIdx = 1;
+                    title = 'Ranking of Second-Placed Teams';
+                    directCut = 0;
+                    poCut = 4;
+                    poLbl = 'Advance to CAF play-offs';
+                  } else if (stType === 'CONCACAF_2026' && displayedRound === 3) {
+                    posIdx = 1;
+                    title = 'Ranking of Second-Placed Teams';
+                    directCut = 0;
+                    poCut = 2;
+                    poLbl = 'Advance to Inter-Confed play-offs';
+                  } else if (stType === 'ASIAN_R2_R3' && displayedRound === 1) {
+                    posIdx = 1;
+                    title = 'Ranking of Second-Placed Teams';
+                    directCut = Math.max(0, directCount - gCount);
+                    poCut = gCount;
+                    poLbl = 'Advance to Round 3';
+                  } else if (
+                    displayedRound >= totalRoundNum &&
+                    poBerths === 0 &&
+                    directCount > gCount &&
+                    directCount % gCount > 0 &&
+                    stType !== 'UEFA_2026' &&
+                    stType !== 'UEFA_WC_32' &&
+                    stType !== 'EURO_PLAYOFF_16' &&
+                    stType !== 'EURO_PLAYOFF_24'
+                  ) {
+                    posIdx = Math.floor(directCount / gCount);
+                    title = posIdx === 1 ? 'Ranking of Second-Placed Teams' : 'Ranking of Third-Placed Teams';
+                    directCut = directCount % gCount;
+                    poCut = directCut;
+                  }
+
+                  if (posIdx === null) return null;
+                  const { rows, hasUnequalGroups, minGroupSize } = buildCrossGroupRankingRows(
+                    displayGroups,
+                    posIdx,
+                    nations,
+                    t.year,
+                    t.type,
+                    zone.confederation,
+                    true
+                  );
+                  if (rows.length === 0) return null;
+                  return (
+                    <CrossGroupRankingTable
+                      title={title}
+                      subtitle={
+                        hasUnequalGroups
+                          ? `Equalized across unequal group sizes: results against teams below #${minGroupSize} are excluded.`
+                          : undefined
+                      }
+                      rows={rows}
+                      directCutoff={directCut}
+                      playoffCutoff={poCut}
+                      directLabel={directLbl}
+                      playoffLabel={poLbl}
+                      nations={nations}
+                      year={t.year}
+                      onInspectNation={onInspectNation}
+                    />
+                  );
+                })()}
+
                 {zone.confederation === 'UEFA' &&
                   t.linkedNationsLeague &&
                   !state.settings.disableNationsLeague &&
@@ -3539,6 +3869,34 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
           )}
 
+          {(() => {
+            const finalsGcnt = displayedGroups.length;
+            const finalsFmt = t.finalsFormat ?? 'STANDARD_GROUPS';
+            const finalsInSecondStage = hasFirstStage && !showingFirstStage;
+            const finalsIsLeagueTier = Boolean(displayedGroups[0]?.leagueTier);
+            const finalsThirdQuota =
+              !finalsInSecondStage &&
+              !finalsIsLeagueTier &&
+              finalsFmt !== 'SECOND_GROUP_STAGE_4X3' &&
+              finalsFmt !== 'SWISS_LEAGUE'
+                ? finalsGcnt === 12
+                  ? 8
+                  : finalsGcnt === 6
+                    ? 4
+                    : finalsGcnt === 3
+                      ? 2
+                      : 0
+                : 0;
+            const finalsThirdTable =
+              finalsThirdQuota > 0
+                ? buildCrossGroupRankingRows(displayedGroups, 2, nations, t.year, t.type, undefined, false)
+                : { rows: [], hasUnequalGroups: false, minGroupSize: 0 };
+            const finalsAllGroupsDone = displayedGroups.every((g) => g.matches.every((m) => m.played));
+            const finalsAdvancingThirdIds = new Set(
+              finalsThirdTable.rows.slice(0, finalsThirdQuota).map((r) => r.nationId)
+            );
+            return (
+              <>
           <div className="grid gap-3.5 md:grid-cols-2">
           {indexedGroups.map(({ group, origIdx: fGroupIdx }) => {
             const standings = computeGroupStandings(group, nations, t.year, t.type);
@@ -3546,7 +3904,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const gCnt = displayedGroups.length;
             const fmt = t.finalsFormat ?? 'STANDARD_GROUPS';
             const inSecondStage = hasFirstStage && !showingFirstStage;
-            const hasThirdAdvance = !inSecondStage && (gCnt === 12 || gCnt === 6) && fmt !== 'SECOND_GROUP_STAGE_4X3';
+            const hasThirdAdvance = finalsThirdQuota > 0;
             const singleTableCrown = isSingleTableTournament(t);
             const isCopa2x5 =
               t.type === 'COPA_AMERICA' && gCnt === 2 && (group.nationIds.length ?? 0) >= 5;
@@ -3664,7 +4022,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       ? finalsSwapSource.nationId
                       : null
                   }
-                  getRowOutcome={(_nid, idx, totalRows) => {
+                  getRowOutcome={(nid, idx, totalRows) => {
                     if (idx < effectiveAdvSpots) {
                       return {
                         kind: 'DIRECT',
@@ -3699,7 +4057,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       };
                     }
                     if (hasThirdAdvance && idx === 2) {
-                      return { kind: 'BUBBLE', label: 'Possible 3rd-place advance' };
+                      if (finalsAllGroupsDone) {
+                        return finalsAdvancingThirdIds.has(nid)
+                          ? { kind: 'DIRECT', label: 'Advance (Best 3rd)' }
+                          : { kind: 'NONE', label: '' };
+                      }
+                      return {
+                        kind: 'BUBBLE',
+                        label: finalsAdvancingThirdIds.has(nid)
+                          ? `In Top ${finalsThirdQuota} (Best 3rd)`
+                          : 'Best 3rd-place race',
+                      };
                     }
                     return { kind: 'NONE', label: '' };
                   }}
@@ -3757,6 +4125,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             );
           })}
           </div>
+          {finalsThirdQuota > 0 && finalsThirdTable.rows.length > 0 && (
+            <CrossGroupRankingTable
+              title="Ranking of Third-Placed Teams"
+              subtitle={`Top ${finalsThirdQuota} of ${finalsThirdTable.rows.length} third-placed teams advance to the knockout stage.`}
+              rows={finalsThirdTable.rows}
+              directCutoff={finalsThirdQuota}
+              playoffCutoff={finalsThirdQuota}
+              directLabel={
+                finalsGcnt === 12
+                  ? 'Advance to Round of 32'
+                  : finalsGcnt === 6
+                    ? 'Advance to Round of 16'
+                    : 'Advance to Quarter-Finals'
+              }
+              nations={nations}
+              year={t.year}
+              onInspectNation={onInspectNation}
+            />
+          )}
+              </>
+            );
+          })()}
         </div>
         );
       })()}
