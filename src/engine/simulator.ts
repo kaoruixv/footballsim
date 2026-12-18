@@ -3268,7 +3268,12 @@ function createTournamentImpl(
 
   let resolvedVote = hostVote;
   let hostIds = validPreferred;
-  if (hostIds.length === 0 && (drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS')) {
+  if (
+    hostIds.length === 0 &&
+    (drawMode === 'HISTORICAL_DRAW' ||
+      drawMode === 'HISTORICAL_POTS' ||
+      (type === 'WORLD_CUP' && (year === 2030 || year === 2034)))
+  ) {
     const exactHistHosts = getHistoricalHostIds(type, year, nations).filter((id) =>
       eligibleSet.has(id)
     );
