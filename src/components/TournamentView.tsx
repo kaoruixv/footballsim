@@ -2658,6 +2658,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     let groupDirectCutoff = 1;
                     let groupPlayoffCutoff = 0;
                     let groupIcCutoff = 0;
+                    let isBestRunnerUpFormat = false;
                     let groupRuleHint = 'Winner qualifies';
 
                     if (group.directSlots !== undefined || group.playoffSlots !== undefined || group.interconfedPlayoffSlots !== undefined) {
@@ -2748,6 +2749,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       groupDirectCutoff = perGroupDirect >= 1 ? Math.floor(perGroupDirect) : 1;
                       const remDirect = directCount > gCount ? directCount % gCount : 0;
                       const hasBestRunnerUpRace = poBerths === 0 && remDirect > 0;
+                      isBestRunnerUpFormat = hasBestRunnerUpRace;
                       groupPlayoffCutoff =
                         poBerths > 0 || hasBestRunnerUpRace
                           ? Math.ceil((directCount + poBerths) / gCount)
@@ -2788,19 +2790,41 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       displayedRound === 1 &&
                       allZoneGroupsDone
                     ) {
-                      const uefaRanked = new Map<string, number>();
-                      for (const zg of zone.groups) {
-                        const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
-                        zst.forEach((zr, zIdx) => uefaRanked.set(zr.nationId, zIdx + 1));
-                      }
-                      const unlList = t.linkedNationsLeague.overallRanking ?? [];
-                      let unlAdded = 0;
-                      for (const uid of unlList) {
-                        if (unlAdded >= 4) break;
-                        const pos = uefaRanked.get(uid);
-                        if (pos !== undefined && pos > groupDirectCutoff && pos > groupPlayoffCutoff) {
-                          unlPoSet.add(uid);
-                          unlAdded++;
+                      if (zone.unlPlayoffIds && zone.unlPlayoffIds.length > 0) {
+                        for (const uid of zone.unlPlayoffIds) unlPoSet.add(uid);
+                      } else {
+                        const uefaRanked = new Map<string, number>();
+                        for (const zg of zone.groups) {
+                          const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
+                          zst.forEach((zr, zIdx) => uefaRanked.set(zr.nationId, zIdx + 1));
+                        }
+                        const unl = t.linkedNationsLeague;
+                        const unlCandidates = [
+                          ...(unl.leagueGroupWinners?.A ?? []),
+                          ...(unl.leagueGroupWinners?.B ?? []),
+                          ...(unl.leagueGroupWinners?.C ?? []),
+                          ...(unl.leagueGroupWinners?.D ?? []),
+                          ...(unl.overallRanking ?? []),
+                        ];
+                        const unlQuota =
+                          stType === 'EURO_PLAYOFF_24'
+                            ? gCount >= 10 && directCount >= 24
+                              ? 16
+                              : 12
+                            : Math.max(gCount <= 12 ? 4 : 0, 16 - gCount);
+                        const seen = new Set<string>();
+                        for (const uid of unlCandidates) {
+                          if (unlPoSet.size >= unlQuota) break;
+                          if (seen.has(uid) || !nations[uid]?.active) continue;
+                          seen.add(uid);
+                          const pos = uefaRanked.get(uid);
+                          if (
+                            pos !== undefined &&
+                            pos > groupDirectCutoff &&
+                            (stType === 'EURO_PLAYOFF_24' || pos > groupPlayoffCutoff)
+                          ) {
+                            unlPoSet.add(uid);
+                          }
                         }
                       }
                     }
@@ -2824,7 +2848,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       return challengers < cutoff;
                     };
 
-                    const isBestRunnerUpFormat = poBerths === 0 && directCount > gCount && directCount % gCount > 0;
                     const bestRunnerUpSlots = isBestRunnerUpFormat ? directCount % gCount : 0;
                     const bestRunnerUpSet = new Set<string>();
                     if (isBestRunnerUpFormat && allZoneGroupsDone) {
@@ -2838,13 +2861,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       ruRows.slice(0, bestRunnerUpSlots).forEach((r) => bestRunnerUpSet.add(r.nationId));
                     }
 
+                    const directQualifiesForFinals =
+                      displayedRound >= totalRoundNum ||
+                      (displayedRound === 1 &&
+                        (stType === 'UEFA_2026' ||
+                          stType === 'UEFA_WC_32' ||
+                          stType === 'EURO_PLAYOFF_16' ||
+                          stType === 'EURO_PLAYOFF_24' ||
+                          stType === 'CAF_2026'));
+
                     const qualAnnotations: LegendAnnotation[] = [
                       {
                         kind: 'DIRECT',
-                        text:
-                          displayedRound < totalRoundNum
-                            ? 'Advance to Next Round'
-                            : `Qualification for ${t.year} ${COMPETITION_META[t.type].shortLabel}`,
+                        text: directQualifiesForFinals
+                          ? `Qualification for ${t.year} ${COMPETITION_META[t.type].shortLabel}`
+                          : 'Advance to Next Round',
                       },
                     ];
                     if (groupPlayoffCutoff > groupDirectCutoff) {
@@ -2872,10 +2903,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       if (inQualSpot) {
                         return {
                           kind: 'DIRECT',
-                          label:
-                            displayedRound < totalRoundNum
-                              ? 'Advance to next round'
-                              : `Qualification for ${t.year} ${COMPETITION_META[t.type].shortLabel}`,
+                          label: directQualifiesForFinals
+                            ? `Qualification for ${t.year} ${COMPETITION_META[t.type].shortLabel}`
+                            : 'Advance to next round',
                         };
                       }
                       if (
@@ -3062,7 +3092,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           <div className="flex flex-wrap items-center gap-3 text-[10px] text-[#9ca5c2]">
                             <span><strong className="text-emerald-300">&amp;</strong> Direct qualifier</span>
                             <span><strong className="text-amber-300">&dagger;</strong> Group runner-up play-off</span>
-                            <span><strong className="text-sky-300">&ddagger;</strong> UNL play-off berth</span>
+                            <span><strong className="text-sky-300">‡</strong> UNL play-off berth</span>
                           </div>
                         </div>
                         <div className="overflow-x-auto">
@@ -3102,7 +3132,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                       <span>{nations[r.id]?.name ?? r.id}</span>
                                       {r.isDirect && <span className="text-emerald-300">&amp;</span>}
                                       {r.isRunnerUpPo && <span className="text-amber-300">&dagger;</span>}
-                                      {r.isUnlPo && <span className="text-sky-300">&ddagger;</span>}
+                                      {r.isUnlPo && <span className="text-sky-300">‡</span>}
                                     </button>
                                   </td>
                                   <td className="px-2 py-1 font-mono-num text-[#c3cbe0]">
