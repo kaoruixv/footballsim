@@ -36,6 +36,9 @@ interface StartPageProps {
     settings: SimSettings
   ) => void;
   onImportJson: (file: File) => void;
+  onOpenUpdateLogs?: () => void;
+  hasUnreadUpdates?: boolean;
+  currentVersion?: string;
 }
 
 const QUICK_YEARS = [
@@ -73,6 +76,9 @@ export const StartPage: React.FC<StartPageProps> = ({
   onLaunchScenario,
   onLaunchCustomYear,
   onImportJson,
+  onOpenUpdateLogs,
+  hasUnreadUpdates,
+  currentVersion,
 }) => {
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
   const [customYear, setCustomYear] = useState<number>(2026);
@@ -171,6 +177,21 @@ export const StartPage: React.FC<StartPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onOpenUpdateLogs && (
+              <button
+                type="button"
+                onClick={onOpenUpdateLogs}
+                className="flex items-center gap-1.5 rounded-md border border-[#2a3147] bg-[#181c2b] px-3 py-2 text-xs font-semibold text-[#c3cbe0] transition hover:border-[#7c5cff] hover:text-white"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#9b82ff]" />
+                <span>Update Logs{currentVersion ? ` (v${currentVersion})` : ''}</span>
+                {hasUnreadUpdates && (
+                  <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-300">
+                    NEW
+                  </span>
+                )}
+              </button>
+            )}
             <label className="flex cursor-pointer items-center gap-1.5 rounded-md border border-[#2a3147] bg-[#181c2b] px-3 py-2 text-xs font-semibold text-[#c3cbe0] transition hover:border-[#7c5cff] hover:text-white">
               <Upload className="h-3.5 w-3.5" />
               Import Save (.json)

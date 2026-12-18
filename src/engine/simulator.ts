@@ -730,9 +730,9 @@ function sampleDixonColesScores(lambdaH: number, lambdaA: number, rho = -0.1): [
 }
 
 function simulatePenaltyShootout(homeElo: number, awayElo: number): [number, number] {
-  const diff = (homeElo - awayElo) / 1800;
-  const pHome = Math.max(0.68, Math.min(0.82, 0.75 + diff));
-  const pAway = Math.max(0.68, Math.min(0.82, 0.75 - diff));
+  const diff = (homeElo - awayElo) / 1500;
+  const pHome = Math.max(0.65, Math.min(0.84, 0.75 + diff));
+  const pAway = Math.max(0.65, Math.min(0.84, 0.75 - diff));
 
   let h = 0;
   let a = 0;
@@ -1052,18 +1052,6 @@ export function simulateMatch(
   const homePrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(home, effYear) * 0.45) : 0;
   const awayPrestigeBonus = isFinalsKo ? Math.round(computeNationPrestige(away, effYear) * 0.45) : 0;
 
-  // Squad-strength impact (±45 Elo max) so real/dynamic player ratings & suspensions materially affect match outcomes
-  const avgTop11 = (nat: Nation): number | null => {
-    const sq = getSquadForNation(nat, effYear, competitionType, undefined, suspendedKeys);
-    if (sq.length < 7) return null;
-    const top11 = [...sq].sort((a, b) => b.rating - a.rating).slice(0, 11);
-    return top11.reduce((s, pl) => s + pl.rating, 0) / top11.length;
-  };
-  const hAvg = avgTop11(home);
-  const aAvg = avgTop11(away);
-  const squadDiffNudge =
-    hAvg !== null && aAvg !== null ? Math.max(-45, Math.min(45, Math.round((hAvg - aAvg) * 3.5))) : 0;
-
   // Prevent mid-tournament snowballing: keep actual pitch strength anchored to tournament start
   // (live ranking Elo still updates after every match, while pitch strength shifts at most ±10 Elo)
   const getMatchStrengthElo = (nat: Nation): number => {
@@ -1074,6 +1062,22 @@ export function simulateMatch(
   };
   const homeMatchElo = getMatchStrengthElo(home);
   const awayMatchElo = getMatchStrengthElo(away);
+
+  // Squad-strength residual impact (±24 Elo max) relative to Elo baseline so player ratings & suspensions
+  // affect matches without double-counting the nation's base Elo
+  const avgTop11 = (nat: Nation): number | null => {
+    const sq = getSquadForNation(nat, effYear, competitionType, undefined, suspendedKeys);
+    if (sq.length < 7) return null;
+    const top11 = [...sq].sort((a, b) => b.rating - a.rating).slice(0, 11);
+    return top11.reduce((s, pl) => s + pl.rating, 0) / top11.length;
+  };
+  const expectedTop11 = (elo: number) => 53 + ((elo - 1000) / 1100) * 31;
+  const hAvg = avgTop11(home);
+  const aAvg = avgTop11(away);
+  const hResid = hAvg !== null ? hAvg - expectedTop11(homeMatchElo) : 0;
+  const aResid = aAvg !== null ? aAvg - expectedTop11(awayMatchElo) : 0;
+  const squadDiffNudge =
+    hAvg !== null && aAvg !== null ? Math.max(-24, Math.min(24, Math.round((hResid - aResid) * 2.4))) : 0;
 
   const effHomeBase = homeMatchElo + homeHostBonus + homePrestigeBonus + squadDiffNudge;
   const effAwayBase = awayMatchElo + awayHostBonus + awayPrestigeBonus;
@@ -1129,28 +1133,29 @@ export function simulateMatch(
   const rawGap = effHome - effAway;
   const absRaw = Math.abs(rawGap);
 
-  // Stage tactical tightness: Finals & Knockouts are more disciplined than qualifiers
-  const stageTightness = isFinalsKo ? 0.88 : match.stage === 'GROUP' ? 0.94 : 1.0;
-  let totalGoalsMean = 2.46 * scoringMult * settings.goalRateMultiplier * stageTightness;
+  // Stage tactical tightness: Finals & Knockouts are disciplined, while big mismatches open up naturally
+  const baseTightness = isFinalsKo ? 0.90 : match.stage === 'GROUP' ? 0.95 : 1.0;
+  const stageTightness = Math.min(1.0, baseTightness + Math.max(0, (absRaw - 250) / 2800));
+  let totalGoalsMean = 2.52 * scoringMult * settings.goalRateMultiplier * stageTightness;
 
-  // Elo win-expectancy share scaled by match importance (middle-ground: avoids 0-0 minnow draws and 8-0 routs)
-  const eloDivisor = 350 / importance.gapMultiplier;
-  const compGap = Math.sign(rawGap) * Math.min(absRaw, era.mismatchThreshold) * chaosCompression;
+  // Elo win-expectancy share scaled by match importance (realistic 100-250 Elo games, firm 500+ mismatches)
+  const eloDivisor = 450 / importance.gapMultiplier;
+  const compGap = Math.sign(rawGap) * Math.min(absRaw, 1100) * chaosCompression;
   let shareHome = 1 / (1 + Math.pow(10, -compGap / eloDivisor));
 
-  if (useDisparity && absRaw > Math.max(450, era.mismatchThreshold)) {
-    const excess = (absRaw - Math.max(450, era.mismatchThreshold)) * chaosCompression * era.disparityMult;
-    totalGoalsMean += Math.min(1.0, excess / 280);
+  if (useDisparity && absRaw > 380) {
+    const excess = (absRaw - 380) * chaosCompression * era.disparityMult;
+    totalGoalsMean += Math.min(1.15, excess / 360);
   }
   const shareAway = 1 - shareHome;
 
-  // Mild mismatch multiplier: suppresses underdog fluke draws/wins without blowing up scores to 7-1/8-0
+  // Gentle mismatch multiplier: suppresses 400+ Elo underdog flukes without blowing up scores to 8-0
   let homeMismatchMult = 1;
   let awayMismatchMult = 1;
-  if (absRaw > 260) {
-    const mismatchRatio = Math.min(1.4, ((absRaw - 260) * chaosCompression) / 260);
-    const favMult = 1 + Math.min(0.38, mismatchRatio * 0.27);
-    const dogMult = Math.max(0.20, 1 - mismatchRatio * 0.58);
+  if (absRaw > 280) {
+    const mismatchRatio = Math.min(1.4, ((absRaw - 280) * chaosCompression) / 300);
+    const favMult = 1 + Math.min(0.32, mismatchRatio * 0.23);
+    const dogMult = Math.max(0.24, 1 - mismatchRatio * 0.50);
     if (rawGap >= 0) {
       homeMismatchMult = favMult;
       awayMismatchMult = dogMult;
@@ -1197,10 +1202,12 @@ export function simulateMatch(
     adjLambdaHome *= 1.14;
   }
 
+  const baseRho = isKnockout ? -0.10 : -0.09;
+  const dcRho = absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
   let [homeScore, awayScore] = sampleDixonColesScores(
     adjLambdaHome,
     adjLambdaAway,
-    isKnockout ? -0.12 : -0.1
+    dcRho
   );
   // Random penalty opportunity on some red cards (22% chance, NOT every red card)
   if (preHomeRed > 0 && Math.random() < 0.22 && Math.random() < 0.78) {
@@ -10501,12 +10508,17 @@ export function finalizeTournamentSummary(
     championId = finalMatch.winnerId;
     runnerUpId = finalMatch.winnerId === finalMatch.homeId ? finalMatch.awayId : finalMatch.homeId;
     thirdPlaceId = thirdMatch?.winnerId ?? null;
+    const awayWonFinal = finalMatch.awayId === championId && finalMatch.homeId !== championId;
+    const winScore = awayWonFinal ? finalMatch.awayScore : finalMatch.homeScore;
+    const loseScore = awayWonFinal ? finalMatch.homeScore : finalMatch.awayScore;
+    const winPen = awayWonFinal ? finalMatch.awayPen : finalMatch.homePen;
+    const losePen = awayWonFinal ? finalMatch.homePen : finalMatch.awayPen;
     scoreStr =
       finalMatch.decidedBy === 'REPLAY' && finalMatch.replayScore
-        ? `${finalMatch.homeScore}-${finalMatch.awayScore} AET (Replay ${finalMatch.replayScore})`
-        : `${finalMatch.homeScore}-${finalMatch.awayScore}${
-            finalMatch.homePen !== null && finalMatch.homePen !== undefined
-              ? ` (${finalMatch.homePen}-${finalMatch.awayPen} pen)`
+        ? `${winScore}-${loseScore} AET (Replay ${finalMatch.replayScore})`
+        : `${winScore}-${loseScore}${
+            winPen !== null && winPen !== undefined && losePen !== null && losePen !== undefined
+              ? ` (${winPen}-${losePen} pen)`
               : finalMatch.decidedBy === 'GOLDEN_GOAL'
                 ? ' (Golden Goal)'
                 : finalMatch.decidedBy === 'SILVER_GOAL'
@@ -10515,8 +10527,8 @@ export function finalizeTournamentSummary(
                     ? ' AET'
                     : ''
           }`;
-    if (finalMatch.homePen !== null && finalMatch.homePen !== undefined) {
-      penDrama = `Penalty shootout drama in the Final (${finalMatch.homePen}-${finalMatch.awayPen}).`;
+    if (winPen !== null && winPen !== undefined && losePen !== null && losePen !== undefined) {
+      penDrama = `Penalty shootout drama in the Final (${winPen}-${losePen}).`;
     } else if (finalMatch.decidedBy === 'REPLAY' && finalMatch.replayScore) {
       penDrama = `Final went to a Replay after Extra Time (${finalMatch.replayScore}).`;
     } else if (finalMatch.decidedBy === 'GOLDEN_GOAL') {

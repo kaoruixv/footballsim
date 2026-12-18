@@ -149,6 +149,22 @@ function createRng(seedStr: string): () => number {
   };
 }
 
+export function computeCareerCurveRating(hp: HistoricalPlayer, year: number): number {
+  const span = hp.eraEnd - hp.eraStart;
+  if (span < 6) return hp.rating;
+  const t = Math.max(0, Math.min(1, (year - hp.eraStart) / span));
+  let earlyPenalty = 0;
+  if (t < 0.2) {
+    earlyPenalty = Math.round(((0.2 - t) / 0.2) * Math.min(7, span * 0.35));
+  }
+  let latePenalty = 0;
+  if (t > 0.68) {
+    const maxDecline = hp.position === 'GK' ? Math.min(5, span * 0.28) : Math.min(11, span * 0.5);
+    latePenalty = Math.round(((t - 0.68) / 0.32) * maxDecline);
+  }
+  return Math.max(45, hp.rating - earlyPenalty - latePenalty);
+}
+
 const TARGET_QUOTAS: Record<PlayerPosition, number> = {
   GK: 1,
   DF: 4,
@@ -169,7 +185,7 @@ export function getSquadForNation(
   );
   const matchingRealUnfiltered = nationPool
     .filter((p) => year >= p.eraStart && (year <= p.eraEnd || (year >= 2026 && p.eraEnd >= 2026)))
-    .sort((a, b) => b.rating - a.rating);
+    .sort((a, b) => computeCareerCurveRating(b, year) - computeCareerCurveRating(a, year));
   const matchingRealRaw = suspendedKeys && suspendedKeys.size > 0
     ? matchingRealUnfiltered.filter(
         (p) => !suspendedKeys.has(`${p.nationId}::${p.name}`) && !suspendedKeys.has(`${nation.id}::${p.name}`)
@@ -223,7 +239,8 @@ export function getSquadForNation(
     usedNames.add(hp.name);
     counts[hp.position]++;
     const dynOffset = ratingOffsets[hp.id] ?? 0;
-    const baseRating = ratingOffset < 0 ? Math.max(50, hp.rating + ratingOffset) : hp.rating;
+    const curvedRating = computeCareerCurveRating(hp, year);
+    const baseRating = ratingOffset < 0 ? Math.max(50, curvedRating + ratingOffset) : curvedRating;
     squad.push({
       id: hp.id,
       name: hp.name,

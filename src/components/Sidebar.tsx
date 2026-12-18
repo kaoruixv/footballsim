@@ -8,6 +8,7 @@ import {
   BookOpen,
   Shield,
   Archive,
+  Sparkles,
 } from 'lucide-react';
 
 export type NavScreen =
@@ -25,6 +26,9 @@ interface SidebarProps {
   hasActiveTournament: boolean;
   activeNationsCount: number;
   tournamentsCount: number;
+  onOpenUpdateLogs?: () => void;
+  hasUnreadUpdates?: boolean;
+  currentVersion?: string;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -33,6 +37,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   hasActiveTournament,
   activeNationsCount,
   tournamentsCount,
+  onOpenUpdateLogs,
+  hasUnreadUpdates,
+  currentVersion,
 }) => {
   const navItems: {
     id: NavScreen;
@@ -134,10 +141,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
         })}
       </nav>
 
-      {/* Footer Info */}
-      <div className="hidden border-t border-[#2a3147] p-3 text-[10px] text-[#707999] lg:block">
-        <div>211 FIFA Members · 29 Historical</div>
-        <div className="mt-0.5">13 Official Competitions</div>
+      {/* Footer Info & Update Logs */}
+      <div className="border-t border-[#2a3147] p-2.5 lg:p-3">
+        {onOpenUpdateLogs && (
+          <button
+            type="button"
+            onClick={onOpenUpdateLogs}
+            className="mb-2 flex w-full items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#181c2b] px-2.5 py-1.5 text-xs font-semibold text-[#c3cbe0] transition hover:border-[#7c5cff] hover:text-white"
+          >
+            <span className="flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#9b82ff]" />
+              <span>Update Logs</span>
+            </span>
+            <span className="flex items-center gap-1">
+              {hasUnreadUpdates && (
+                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-300">
+                  NEW
+                </span>
+              )}
+              {currentVersion && (
+                <span className="font-mono-num text-[10px] text-[#707999]">
+                  v{currentVersion}
+                </span>
+              )}
+            </span>
+          </button>
+        )}
+        <div className="hidden text-[10px] text-[#707999] lg:block">
+          <div>211 FIFA Members · 29 Historical</div>
+          <div className="mt-0.5">13 Official Competitions</div>
+        </div>
       </div>
     </aside>
   );

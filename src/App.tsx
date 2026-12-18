@@ -12,6 +12,8 @@ import { StartPage } from './components/StartPage';
 import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { ArchiveGamesView } from './components/ArchiveGamesView';
+import { UpdateLogModal } from './components/UpdateLogModal';
+import { CURRENT_APP_VERSION, UPDATE_LOG_STORAGE_KEY } from './data/changelog';
 import { SCENARIO_PRESETS } from './data/scenarios';
 import { applyStartSaveEloSwing } from './data/historicalStrengths';
 import {
@@ -153,6 +155,32 @@ export default function App() {
   const [archiveTournamentId, setArchiveTournamentId] = useState<string | null>(null);
   const [latestHostVote, setLatestHostVote] = useState<HostVoteResult | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [lastSeenVersion, setLastSeenVersion] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(UPDATE_LOG_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
+  const [showUpdateLog, setShowUpdateLog] = useState<boolean>(() => {
+    try {
+      const hasSave = Boolean(localStorage.getItem(STORAGE_KEY));
+      const seen = localStorage.getItem(UPDATE_LOG_STORAGE_KEY);
+      return hasSave && seen !== CURRENT_APP_VERSION;
+    } catch {
+      return false;
+    }
+  });
+  const hasUnreadUpdates = lastSeenVersion !== CURRENT_APP_VERSION;
+  const handleAcknowledgeUpdates = () => {
+    try {
+      localStorage.setItem(UPDATE_LOG_STORAGE_KEY, CURRENT_APP_VERSION);
+    } catch {
+      // ignore storage errors
+    }
+    setLastSeenVersion(CURRENT_APP_VERSION);
+    setShowUpdateLog(false);
+  };
 
   useEffect(() => {
     setActivePlayerRatingOffsets(state.playerRatingOffsets ?? {});
@@ -1762,6 +1790,15 @@ export default function App() {
           onLaunchScenario={handleSelectScenario}
           onLaunchCustomYear={handleStartCustomYear}
           onImportJson={handleImportJson}
+          onOpenUpdateLogs={() => setShowUpdateLog(true)}
+          hasUnreadUpdates={hasUnreadUpdates}
+          currentVersion={CURRENT_APP_VERSION}
+        />
+        <UpdateLogModal
+          open={showUpdateLog}
+          lastSeenVersion={lastSeenVersion}
+          onAcknowledge={handleAcknowledgeUpdates}
+          onClose={() => setShowUpdateLog(false)}
         />
         {toast && (
           <div className="fixed bottom-4 right-4 z-50 rounded-md border border-[#7c5cff]/50 bg-[#181c2b] px-4 py-2 text-xs font-semibold text-white shadow-2xl">
@@ -1780,6 +1817,9 @@ export default function App() {
         hasActiveTournament={Boolean(state.activeTournament)}
         activeNationsCount={activeNationsCount}
         tournamentsCount={state.tournaments.length}
+        onOpenUpdateLogs={() => setShowUpdateLog(true)}
+        hasUnreadUpdates={hasUnreadUpdates}
+        currentVersion={CURRENT_APP_VERSION}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -1921,6 +1961,13 @@ export default function App() {
         nations={state.nations}
         onClose={() => setArchiveTournamentId(null)}
         onInspectNation={(id) => setSelectedNationId(id)}
+      />
+
+      <UpdateLogModal
+        open={showUpdateLog}
+        lastSeenVersion={lastSeenVersion}
+        onAcknowledge={handleAcknowledgeUpdates}
+        onClose={() => setShowUpdateLog(false)}
       />
 
       {toast && (
