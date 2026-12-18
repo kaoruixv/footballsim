@@ -3337,6 +3337,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           usesGoalAvg={usesGoalAvg}
                           getRowOutcome={(nid, idx) => getQualOutcome(nid, idx)}
                           annotations={qualAnnotations}
+                          colSpanFull={displayGroups.length === 1}
+                          selectedMatchId={editingMatchId}
+                          onSelectMatch={openMatchEditor}
                           selectedNationId={
                             qualSwapMode &&
                             !inspectedEntry &&
@@ -4173,6 +4176,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   usesGoalAvg={usesGoalAvg}
                   annotations={finalsAnnotations}
                   colSpanFull={isSwiss}
+                  selectedMatchId={editingMatchId}
+                  onSelectMatch={openMatchEditor}
                   selectedNationId={
                     finalsSwapMode && !showingFirstStage && finalsSwapSource?.groupIdx === fGroupIdx
                       ? finalsSwapSource.nationId

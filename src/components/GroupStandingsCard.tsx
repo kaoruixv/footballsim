@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
-import { CompetitionType, Confederation, Nation, TournamentGroup } from '../types';
+import { CompetitionType, Confederation, Match, Nation, TournamentGroup } from '../types';
 import { computeGroupStandings } from '../engine/simulator';
 import { NationFlag } from './NationFlag';
 
@@ -29,6 +29,8 @@ interface GroupStandingsCardProps {
   annotations: LegendAnnotation[];
   onClickNation: (nationId: string) => void;
   selectedNationId?: string | null;
+  onSelectMatch?: (match: Match) => void;
+  selectedMatchId?: string | null;
   colSpanFull?: boolean;
 }
 
@@ -71,6 +73,8 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
   annotations,
   onClickNation,
   selectedNationId,
+  onSelectMatch,
+  selectedMatchId,
   colSpanFull = false,
 }) => {
   const standings = computeGroupStandings(group, nations, year, competitionType, confederation);
@@ -92,17 +96,39 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
     prevStandings.forEach((r, idx) => prevRankMap.set(r.nationId, idx));
   }
 
-  // Head-to-head matrix for groups up to 8 teams
-  const showH2HMatrix = standings.length >= 2 && standings.length <= 8;
-  const h2hLookup = new Map<string, string>();
+  // Head-to-head matrix for groups up to 12 teams (includes 10-team CONMEBOL league)
+  const showH2HMatrix = standings.length >= 2 && standings.length <= 12;
+  const h2hCellLookup = new Map<string, { score: string; match: Match; isReversed?: boolean }>();
   if (showH2HMatrix) {
     for (const m of group.matches) {
-      if (!m.played || !m.homeId || !m.awayId || m.homeScore === null || m.awayScore === null) continue;
+      if (!m.homeId || !m.awayId) continue;
       const key = `${m.homeId}|${m.awayId}`;
-      const score = `${m.homeScore}–${m.awayScore}`;
-      h2hLookup.set(key, h2hLookup.has(key) ? `${h2hLookup.get(key)}, ${score}` : score);
+      const score =
+        m.played && m.homeScore !== null && m.awayScore !== null
+          ? `${m.homeScore}–${m.awayScore}`
+          : '·';
+      const existing = h2hCellLookup.get(key);
+      h2hCellLookup.set(key, {
+        score: existing && existing.score !== '·' && score !== '·' ? `${existing.score}, ${score}` : score,
+        match: m,
+      });
+    }
+    const isSingleRoundRobin = group.matches.length <= (standings.length * (standings.length - 1)) / 2;
+    if (isSingleRoundRobin) {
+      for (const m of group.matches) {
+        if (!m.homeId || !m.awayId) continue;
+        const revKey = `${m.awayId}|${m.homeId}`;
+        if (!h2hCellLookup.has(revKey)) {
+          const revScore =
+            m.played && m.homeScore !== null && m.awayScore !== null
+              ? `${m.awayScore}–${m.homeScore}`
+              : '·';
+          h2hCellLookup.set(revKey, { score: revScore, match: m, isReversed: true });
+        }
+      }
     }
   }
+  const h2hPad = standings.length >= 9 ? 'px-1 py-1' : 'px-1.5 py-1.5';
 
   return (
     <div
@@ -136,7 +162,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                   return (
                     <th
                       key={`h2h_hdr_${opp.nationId}`}
-                      className="border-l border-[#23293d] px-1.5 py-1.5 text-center"
+                      className={`border-l border-[#23293d] ${h2hPad} text-center`}
                       title={oppNat?.name ?? opp.nationId}
                     >
                       <div className="flex justify-center">
@@ -218,19 +244,49 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                   {showH2HMatrix &&
                     standings.map((opp) => {
                       const isSelf = opp.nationId === row.nationId;
-                      const score = isSelf ? '—' : h2hLookup.get(`${row.nationId}|${opp.nationId}`) ?? '·';
+                      const cell = isSelf ? undefined : h2hCellLookup.get(`${row.nationId}|${opp.nationId}`);
+                      const score = isSelf ? '—' : cell?.score ?? '·';
+                      const isSelected = Boolean(cell && selectedMatchId && cell.match.id === selectedMatchId);
+                      const homeId = cell?.match.homeId ?? '';
+                      const awayId = cell?.match.awayId ?? '';
+                      const homeName = homeId ? nations[homeId]?.name ?? homeId : '';
+                      const awayName = awayId ? nations[awayId]?.name ?? awayId : '';
+                      const tooltip = cell
+                        ? `${homeName} vs ${awayName}${
+                            cell.match.played && cell.match.homeScore !== null && cell.match.awayScore !== null
+                              ? ` (${cell.match.homeScore}–${cell.match.awayScore})`
+                              : ' (Unplayed)'
+                          } — Click to view or edit`
+                        : undefined;
                       return (
                         <td
                           key={`h2h_${row.nationId}_${opp.nationId}`}
-                          className={`whitespace-nowrap border-l border-[#23293d] px-1.5 py-1.5 text-center font-mono-num text-[10px] ${
+                          className={`whitespace-nowrap border-l border-[#23293d] text-center font-mono-num text-[10px] ${
                             isSelf
-                              ? 'bg-[#111420] text-[#4c5573]'
-                              : score === '·'
-                                ? 'text-[#4c5573]'
-                                : 'font-semibold text-[#d9def0]'
+                              ? `bg-[#111420] ${h2hPad} text-[#4c5573]`
+                              : cell && onSelectMatch
+                                ? 'p-0'
+                                : `${h2hPad} ${score === '·' ? 'text-[#4c5573]' : 'font-semibold text-[#d9def0]'}`
                           }`}
                         >
-                          {score}
+                          {!isSelf && cell && onSelectMatch ? (
+                            <button
+                              type="button"
+                              onClick={() => onSelectMatch(cell.match)}
+                              title={tooltip}
+                              className={`block w-full h-full ${h2hPad} transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#6b5ce7]/30 font-semibold text-white ring-1 ring-inset ring-[#8b7ef5]'
+                                  : score === '·'
+                                    ? 'text-[#4c5573] hover:bg-[#232942] hover:text-[#a8b2d1]'
+                                    : 'font-semibold text-[#d9def0] hover:bg-[#232942] hover:text-white'
+                              }`}
+                            >
+                              {score}
+                            </button>
+                          ) : (
+                            score
+                          )}
                         </td>
                       );
                     })}
