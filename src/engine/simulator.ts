@@ -3376,13 +3376,25 @@ function createTournamentImpl(
       type === 'GOLD_CUP' || type === 'COPA_AMERICA'
         ? cleanGuestIds.filter((gid) => !hostIds.includes(gid))
         : [];
-    const qualExcludedSet = new Set(autoGuests);
+    // 2030 World Cup centenary opening-match hosts (Argentina, Uruguay, Paraguay) auto-qualify
+    const centenary2030AutoIds =
+      type === 'WORLD_CUP' &&
+      year === 2030 &&
+      hostIds.includes('spain') &&
+      hostIds.includes('portugal') &&
+      hostIds.includes('morocco')
+        ? ['argentina', 'uruguay', 'paraguay'].filter(
+            (id) => eligibleSet.has(id) && !hostIds.includes(id)
+          )
+        : [];
+    const autoQualified = [...new Set([...autoGuests, ...centenary2030AutoIds])];
+    const qualExcludedSet = new Set(autoQualified);
     const qualPool = eligible.filter((n) => !qualExcludedSet.has(n.id));
     const plan = buildEraQualificationPlan(
       year,
       type,
       qualPool,
-      [...hostIds, ...autoGuests],
+      [...hostIds, ...autoQualified],
       teamCount,
       effectiveMode
     );
@@ -3394,13 +3406,13 @@ function createTournamentImpl(
         name: `${year} ${COMPETITION_META[type].label}`,
         hostId,
         hostIds,
-        autoQualifiedIds: autoGuests.length > 0 ? autoGuests : undefined,
+        autoQualifiedIds: autoQualified.length > 0 ? autoQualified : undefined,
         guestIds: autoGuests.length > 0 ? autoGuests : undefined,
         hostVote: resolvedVote,
         drawMode,
         rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
         teamCount,
-        participantIds: [...hostIds],
+        participantIds: [...new Set([...hostIds, ...centenary2030AutoIds])],
         hasQualifications: true,
         qualificationFormatName:
           drawMode === 'HISTORICAL_DRAW'

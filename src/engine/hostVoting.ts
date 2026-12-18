@@ -29,6 +29,7 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
     ['colombia', 'ecuador', 'peru'],
     ['egypt', 'greece', 'saudi_arabia'],
     ['morocco', 'tunisia'],
+    ['denmark', 'sweden', 'norway'],
     ['denmark', 'sweden', 'norway', 'finland'],
   ],
   EUROS: [
@@ -38,6 +39,7 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
     ['belgium', 'netherlands'],
     ['austria', 'switzerland'],
     ['poland', 'ukraine'],
+    ['denmark', 'sweden', 'norway'],
     ['denmark', 'sweden', 'norway', 'finland'],
     ['greece', 'bulgaria', 'romania', 'serbia'],
     ['czechia', 'slovakia', 'hungary', 'poland'],
@@ -135,12 +137,25 @@ export function pickBidOptions(
     pushOption(makeBidOption(histIds, nations, eligibleSet));
   }
 
-  // From 1998 onward, surface 1-2 realistic joint bids among the Congress contenders
+  // FIFA World Cup confederation rotation rule (2010+): confederations of the last 2 WC hosts cannot bid
+  const blockedWcConfs = new Set<string>();
+  if (competition === 'WORLD_CUP' && year >= 2010) {
+    for (const hid of recentHostIds.slice(-2)) {
+      const hn = nations[hid];
+      if (hn) blockedWcConfs.add(getEffectiveConfederation(hn, year));
+    }
+  }
+  const isTplAllowedByRotation = (ids: string[]): boolean => {
+    if (blockedWcConfs.size === 0) return true;
+    return ids.every((id) => !nations[id] || !blockedWcConfs.has(getEffectiveConfederation(nations[id], year)));
+  };
+
+  // From 1998 onward, surface 1-3 realistic joint bids among the Congress contenders
   const templates = JOINT_BID_TEMPLATES[competition] ?? [];
   if (year >= 1998 && templates.length > 0) {
     const validJoints = templates
       .filter((tpl) => tpl.every((id) => eligibleSet.has(id)))
-      .filter((tpl) => !tpl.some((id) => usedNations.has(id)))
+      .filter((tpl) => isTplAllowedByRotation(tpl))
       .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)));
 
     const maxJointToAdd = year >= 2030 ? 3 : year >= 2026 ? 2 : 1;
@@ -156,7 +171,8 @@ export function pickBidOptions(
       : undefined;
 
   const pool = eligible
-    .filter((n) => !usedNations.has(n.id))
+    .filter((n) => !usedKeys.has(n.id))
+    .filter((n) => isTplAllowedByRotation([n.id]))
     .map((n) => {
       const recentlyHostedPenalty = recentHostIds.slice(-3).includes(n.id) ? -220 : 0;
       const candConf = getEffectiveConfederation(n, year);
@@ -164,9 +180,10 @@ export function pickBidOptions(
         competition === 'WORLD_CUP' && lastHostConf && candConf !== lastHostConf
           ? 120
           : 0;
+      const repScore = computeNationPrestige(n, year) * 4;
       return {
         nation: n,
-        score: n.elo + recentlyHostedPenalty + rotationBonus + Math.random() * 160,
+        score: n.elo + repScore + recentlyHostedPenalty + rotationBonus + Math.random() * 140,
       };
     })
     .sort((a, b) => b.score - a.score);
@@ -186,10 +203,18 @@ export function pickBidOptions(
     pushOption(makeBidOption([item.nation.id], nations, eligibleSet));
   }
 
+  // Fallback if rotation rule left fewer than 4 candidates
+  const fallbackPool = eligible.filter((n) => !usedKeys.has(n.id));
   for (const item of pool) {
     if (options.length >= Math.min(4, eligible.length)) break;
-    if (!usedNations.has(item.nation.id)) {
+    if (!usedKeys.has(item.nation.id)) {
       pushOption(makeBidOption([item.nation.id], nations, eligibleSet));
+    }
+  }
+  for (const nat of fallbackPool) {
+    if (options.length >= Math.min(4, eligible.length)) break;
+    if (!usedKeys.has(nat.id)) {
+      pushOption(makeBidOption([nat.id], nations, eligibleSet));
     }
   }
 
