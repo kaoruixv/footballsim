@@ -5,7 +5,7 @@ import {
   Nation,
 } from '../types';
 import { getHistoricalHostIds } from '../data/historicalHosts';
-import { getEligibleNations, getEffectiveConfederation } from './simulator';
+import { computeNationPrestige, getEligibleNations, getEffectiveConfederation } from './simulator';
 
 export interface BidOption {
   id: string;
@@ -23,11 +23,15 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
     ['belgium', 'netherlands', 'germany'],
     ['australia', 'new_zealand'],
     ['south_korea', 'japan'],
+    ['china', 'south_korea', 'japan'],
     ['denmark', 'sweden', 'norway', 'finland'],
     ['egypt', 'greece', 'saudi_arabia'],
     ['colombia', 'ecuador', 'peru'],
     ['morocco', 'tunisia', 'algeria'],
     ['indonesia', 'malaysia', 'thailand', 'vietnam'],
+    ['saudi_arabia', 'uae', 'qatar'],
+    ['italy', 'spain'],
+    ['germany', 'poland'],
   ],
   EUROS: [
     ['england', 'scotland', 'wales', 'ireland'],
@@ -38,26 +42,41 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
     ['poland', 'ukraine'],
     ['denmark', 'sweden', 'norway', 'finland'],
     ['greece', 'bulgaria', 'romania', 'serbia'],
+    ['germany', 'austria', 'switzerland'],
+    ['france', 'belgium', 'netherlands'],
+    ['czechia', 'slovakia', 'hungary', 'poland'],
   ],
   AFCON: [
     ['kenya', 'tanzania', 'uganda'],
     ['ghana', 'nigeria'],
     ['morocco', 'algeria', 'tunisia'],
     ['senegal', 'ivory_coast'],
+    ['egypt', 'morocco'],
+    ['cameroon', 'nigeria'],
+    ['south_africa', 'botswana', 'namibia'],
+    ['algeria', 'tunisia'],
   ],
   ASIAN_CUP: [
     ['indonesia', 'malaysia', 'thailand', 'vietnam'],
     ['japan', 'south_korea'],
     ['uae', 'oman', 'bahrain'],
+    ['saudi_arabia', 'uae'],
+    ['australia', 'new_zealand'],
+    ['uzbekistan', 'kazakhstan'],
+    ['china', 'japan'],
   ],
   GOLD_CUP: [
     ['usa', 'canada'],
     ['usa', 'mexico'],
+    ['usa', 'canada', 'mexico'],
     ['costa_rica', 'panama'],
+    ['jamaica', 'trinidad_tobago'],
   ],
   COPA_AMERICA: [
     ['argentina', 'uruguay'],
     ['colombia', 'ecuador'],
+    ['brazil', 'uruguay'],
+    ['chile', 'peru'],
   ],
 };
 
@@ -122,7 +141,7 @@ export function pickBidOptions(
       .filter((tpl) => !tpl.some((id) => usedNations.has(id)))
       .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)));
 
-    const maxJointToAdd = year >= 2026 ? 2 : 1;
+    const maxJointToAdd = year >= 2030 ? 3 : year >= 2026 ? 2 : 1;
     const shuffledJoints = [...validJoints].sort(() => Math.random() - 0.5);
     for (let i = 0; i < Math.min(maxJointToAdd, shuffledJoints.length) && options.length < 4; i++) {
       pushOption(makeBidOption(shuffledJoints[i], nations, eligibleSet));
@@ -230,7 +249,8 @@ export function runHostVote(
       : options.map((o) => nations[o.primaryId]).filter(Boolean);
 
   const driftNorm = Math.max(0, Math.min(100, historicalDrift)) / 100;
-  const historicalGravity = (1 - driftNorm) * 4.5;
+  // Soft historical gravity: favors historical host at low drift without causing 100-0-0-0 landslides
+  const historicalGravity = (1 - driftNorm) * 1.15;
   const lastHostConf =
     recentHostIds.length > 0 && nations[recentHostIds[recentHostIds.length - 1]]
       ? getEffectiveConfederation(nations[recentHostIds[recentHostIds.length - 1]], year)
@@ -264,7 +284,8 @@ export function runHostVote(
           : 0;
         const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
         const peakElo = Math.max(...coHosts.map((c) => c.elo));
-        const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350;
+        const avgRep = coHosts.reduce((s, c) => s + computeNationPrestige(c, year), 0) / coHosts.length;
+        const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350 + (avgRep - 40) / 65;
         const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
           ? -1.4
           : 0.35;
@@ -278,9 +299,15 @@ export function runHostVote(
         const isHistBid = Boolean(historicalBidKey && optKey === historicalBidKey);
         const histBonus = isHistBid ? historicalGravity : 0;
         const jointAppeal =
-          coHosts.length > 1 && year >= 2022 ? 0.25 + driftNorm * 0.25 : 0;
+          coHosts.length > 1
+            ? year >= 2030
+              ? 0.65 + driftNorm * 0.45
+              : year >= 2022
+                ? 0.35 + driftNorm * 0.30
+                : 0
+            : 0;
         const lobby = campaignMomentum.get(opt.id) ?? 0;
-        const voterNoise = (Math.random() - 0.5) * (0.3 + driftNorm * 0.9);
+        const voterNoise = (Math.random() - 0.5) * (1.35 + driftNorm * 1.1);
 
         const utility =
           sameConf +
