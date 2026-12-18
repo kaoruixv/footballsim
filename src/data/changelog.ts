@@ -19,27 +19,27 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
   {
     version: '2.4.0',
     date: 'Dec 2026',
-    title: 'Match Engine Calibration, Career Age Curves & Update Logs',
+    title: 'Match Simulation Balance, Career Age Curves & Update Logs',
     highlights: [
       {
         tag: 'ENGINE',
-        text: 'Recalibrated Elo-to-goal probability curve for realistic 100–250 Elo matchups (e.g. Brazil vs Scotland, Japan vs Saudi Arabia) while tightening 500+ Elo mismatches against fluke 0–0 extra-time upsets.',
+        text: 'Refined historical Elo ratings and match simulation balance.',
       },
       {
         tag: 'ENGINE',
-        text: 'Fixed squad-strength double-counting so player ratings and suspensions adjust match strength relative to each nation’s Elo baseline (±24 Elo max).',
+        text: 'Positional player ratings now shape match outcomes — stronger goalkeepers and defenders reduce goals conceded, while stronger attackers boost scoring.',
       },
       {
         tag: 'DATA',
-        text: 'Added dynamic Career Age-Curve scaling (aging veterans decline naturally in late career while prime stars keep peak OVR) and recalibrated over-inflated mid-tier & minnow squads in player_database.csv.',
+        text: 'Added player career age curves and refreshed squad ratings across eras.',
       },
       {
         tag: 'FIX',
-        text: 'Fixed Final headline score order when the away team lifts the trophy (now always displays winner’s score first, e.g. 2-1 AET instead of 1-2 AET).',
+        text: 'Fixed Final headline score order when the away team wins the trophy.',
       },
       {
         tag: 'UI',
-        text: 'Added this Update Logs panel with version acknowledgement tracking.',
+        text: 'Added Update Logs panel with version acknowledgement.',
       },
     ],
   },
@@ -88,7 +88,7 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     highlights: [
       {
         tag: 'DATA',
-        text: 'Comprehensive historical Elo recalibration across 1904–2026, Turkiye/Greece era updates, and expanded historical squads.',
+        text: 'Refined historical Elo ratings, national team era names, and expanded historical squads.',
       },
       {
         tag: 'UI',

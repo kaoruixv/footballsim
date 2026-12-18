@@ -1063,17 +1063,36 @@ export function simulateMatch(
   const homeMatchElo = getMatchStrengthElo(home);
   const awayMatchElo = getMatchStrengthElo(away);
 
-  // Squad-strength residual impact (±24 Elo max) relative to Elo baseline so player ratings & suspensions
-  // affect matches without double-counting the nation's base Elo
-  const avgTop11 = (nat: Nation): number | null => {
+  // Squad-strength residual impact (±24 Elo max) relative to Elo baseline + positional GK/DF/FW/MF profile
+  const computeSquadProfile = (nat: Nation) => {
     const sq = getSquadForNation(nat, effYear, competitionType, undefined, suspendedKeys);
     if (sq.length < 7) return null;
     const top11 = [...sq].sort((a, b) => b.rating - a.rating).slice(0, 11);
-    return top11.reduce((s, pl) => s + pl.rating, 0) / top11.length;
+    const overall = top11.reduce((s, pl) => s + pl.rating, 0) / top11.length;
+
+    const gks = sq.filter((p) => p.position === 'GK').sort((a, b) => b.rating - a.rating);
+    const dfs = sq.filter((p) => p.position === 'DF').sort((a, b) => b.rating - a.rating).slice(0, 4);
+    const fws = sq.filter((p) => p.position === 'FW').sort((a, b) => b.rating - a.rating).slice(0, 3);
+    const mfs = sq.filter((p) => p.position === 'MF').sort((a, b) => b.rating - a.rating).slice(0, 3);
+
+    const gkRating = gks[0]?.rating ?? overall;
+    const dfAvg = dfs.length > 0 ? dfs.reduce((s, p) => s + p.rating, 0) / dfs.length : overall;
+    const fwAvg = fws.length > 0 ? fws.reduce((s, p) => s + p.rating, 0) / fws.length : overall;
+    const mfAvg = mfs.length > 0 ? mfs.reduce((s, p) => s + p.rating, 0) / mfs.length : overall;
+
+    const defense = gkRating * 0.35 + dfAvg * 0.65;
+    const attack = fwAvg * 0.55 + mfAvg * 0.45;
+    return {
+      overall,
+      attackTilt: attack - overall,
+      defenseTilt: defense - overall,
+    };
   };
   const expectedTop11 = (elo: number) => 53 + ((elo - 1000) / 1100) * 31;
-  const hAvg = avgTop11(home);
-  const aAvg = avgTop11(away);
+  const hProf = computeSquadProfile(home);
+  const aProf = computeSquadProfile(away);
+  const hAvg = hProf?.overall ?? null;
+  const aAvg = aProf?.overall ?? null;
   const hResid = hAvg !== null ? hAvg - expectedTop11(homeMatchElo) : 0;
   const aResid = aAvg !== null ? aAvg - expectedTop11(awayMatchElo) : 0;
   const squadDiffNudge =
@@ -1173,8 +1192,19 @@ export function simulateMatch(
     if (natId === 'spain' && effYear >= 2008 && effYear <= 2012) return 0.94; // Tiki-Taka control
     return 1.0;
   };
-  const homeStyle = Math.max(0.86, Math.min(1.18, (1 + (home.attackBias - away.defenseBias) / 170) * eraTacticalMult(home.id)));
-  const awayStyle = Math.max(0.86, Math.min(1.18, (1 + (away.attackBias - home.defenseBias) / 170) * eraTacticalMult(away.id)));
+  // Positional squad balance: stronger GK & DF suppress opponent scoring; stronger FW & MF lift team scoring
+  const homePosAttackMult = hProf ? Math.max(0.88, Math.min(1.13, 1 + hProf.attackTilt * 0.014)) : 1.0;
+  const awayPosAttackMult = aProf ? Math.max(0.88, Math.min(1.13, 1 + aProf.attackTilt * 0.014)) : 1.0;
+  const awayPosDefSuppress = aProf ? Math.max(0.85, Math.min(1.15, 1 - aProf.defenseTilt * 0.018)) : 1.0;
+  const homePosDefSuppress = hProf ? Math.max(0.85, Math.min(1.15, 1 - hProf.defenseTilt * 0.018)) : 1.0;
+  const homeStyle = Math.max(
+    0.78,
+    Math.min(1.24, (1 + (home.attackBias - away.defenseBias) / 170) * eraTacticalMult(home.id) * homePosAttackMult * awayPosDefSuppress)
+  );
+  const awayStyle = Math.max(
+    0.78,
+    Math.min(1.24, (1 + (away.attackBias - home.defenseBias) / 170) * eraTacticalMult(away.id) * awayPosAttackMult * homePosDefSuppress)
+  );
 
   const noiseScale = (0.04 + (settings.chaosLevel / 100) * 0.10) * importance.noiseMult;
   const homeNoise = 1 + (Math.random() * 2 - 1) * noiseScale;

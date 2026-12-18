@@ -57,7 +57,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-[#8c95b2]">
-                Engine refinements, seeding updates, player &amp; Elo calibration notes
+                New features, competition formats, and simulation updates
               </p>
             </div>
           </div>
