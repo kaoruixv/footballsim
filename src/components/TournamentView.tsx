@@ -2743,16 +2743,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       const perGroupDirect = directCount / gCount;
                       groupDirectCutoff = perGroupDirect >= 1 ? Math.floor(perGroupDirect) : 1;
                       const remDirect = directCount > gCount ? directCount % gCount : 0;
+                      const hasBestRunnerUpRace = poBerths === 0 && remDirect > 0;
                       groupPlayoffCutoff =
-                        poBerths > 0 || remDirect > 0
+                        poBerths > 0 || hasBestRunnerUpRace
                           ? Math.ceil((directCount + poBerths) / gCount)
                           : 0;
-                      if (groupDirectCutoff >= 2 && groupPlayoffCutoff > groupDirectCutoff) {
+                      if (groupDirectCutoff >= 2 && poBerths > 0) {
                         groupRuleHint = `Top ${groupDirectCutoff} qualify · +PO`;
+                      } else if (groupDirectCutoff >= 2 && hasBestRunnerUpRace) {
+                        groupRuleHint = `Top ${groupDirectCutoff} qualify · +${remDirect} Best RU`;
                       } else if (groupDirectCutoff >= 2) {
                         groupRuleHint = `Top ${groupDirectCutoff} qualify`;
-                      } else if (groupPlayoffCutoff >= 2) {
+                      } else if (poBerths > 0 && groupPlayoffCutoff >= 2) {
                         groupRuleHint = `1st direct · Play-Off race`;
+                      } else if (hasBestRunnerUpRace) {
+                        groupRuleHint = `1st direct · ${remDirect} Best Runner-Up${remDirect > 1 ? 's' : ''}`;
                       } else {
                         groupRuleHint = `${directCount} direct${poBerths > 0 ? ` + ${poBerths} PO` : ''}`;
                       }
@@ -2815,6 +2820,20 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       return challengers < cutoff;
                     };
 
+                    const isBestRunnerUpFormat = poBerths === 0 && directCount > gCount && directCount % gCount > 0;
+                    const bestRunnerUpSlots = isBestRunnerUpFormat ? directCount % gCount : 0;
+                    const bestRunnerUpSet = new Set<string>();
+                    if (isBestRunnerUpFormat && allZoneGroupsDone) {
+                      const ruRows: { nationId: string; points: number; gd: number; gf: number }[] = [];
+                      for (const zg of zone.groups) {
+                        const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
+                        const row = zst[groupDirectCutoff];
+                        if (row) ruRows.push({ nationId: row.nationId, points: row.points, gd: row.gd, gf: row.gf });
+                      }
+                      ruRows.sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf);
+                      ruRows.slice(0, bestRunnerUpSlots).forEach((r) => bestRunnerUpSet.add(r.nationId));
+                    }
+
                     const qualAnnotations: LegendAnnotation[] = [
                       {
                         kind: 'DIRECT',
@@ -2825,7 +2844,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       },
                     ];
                     if (groupPlayoffCutoff > groupDirectCutoff) {
-                      qualAnnotations.push({ kind: 'PLAYOFF', text: 'Advance to Play-offs' });
+                      if (isBestRunnerUpFormat) {
+                        qualAnnotations.push({ kind: 'BUBBLE', text: `Best Runners-Up Race (Top ${bestRunnerUpSlots})` });
+                      } else {
+                        qualAnnotations.push({ kind: 'PLAYOFF', text: 'Advance to Play-offs' });
+                      }
                     }
                     if (unlPoSet.size > 0) {
                       qualAnnotations.push({
@@ -2856,6 +2879,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         idx >= groupDirectCutoff &&
                         isClinchedForTop(nationId, idx, groupPlayoffCutoff)
                       ) {
+                        if (isBestRunnerUpFormat) {
+                          if (allZoneGroupsDone) {
+                            return bestRunnerUpSet.has(nationId)
+                              ? { kind: 'DIRECT', label: `Best Runner-Up (${t.year} ${COMPETITION_META[t.type].shortLabel})` }
+                              : { kind: 'NONE', label: '' };
+                          }
+                          return { kind: 'BUBBLE', label: 'Best runner-up race' };
+                        }
                         return { kind: 'PLAYOFF', label: 'Advance to play-offs' };
                       }
                       if (unlPoSet.has(nationId)) {
