@@ -368,6 +368,157 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
   );
 };
 
+interface GroupFixturesPanelProps {
+  title: string;
+  groups: TournamentGroup[];
+  selectedGroup: string;
+  onSelectGroup: (name: string) => void;
+  matchFilter: 'ALL' | 'UNPLAYED' | 'PLAYED';
+  onChangeMatchFilter: (f: 'ALL' | 'UNPLAYED' | 'PLAYED') => void;
+  onHide: () => void;
+  nations: Record<string, Nation>;
+  year: number;
+  editingMatchId: string | null;
+  onSelectMatch: (m: Match) => void;
+}
+
+const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
+  title,
+  groups,
+  selectedGroup,
+  onSelectGroup,
+  matchFilter,
+  onChangeMatchFilter,
+  onHide,
+  nations,
+  year,
+  editingMatchId,
+  onSelectMatch,
+}) => {
+  const activeSelection =
+    selectedGroup !== 'ALL' && groups.some((g) => g.name === selectedGroup) ? selectedGroup : 'ALL';
+  const targetGroups =
+    activeSelection === 'ALL' ? groups : groups.filter((g) => g.name === activeSelection);
+
+  const filterMatches = (matches: Match[]) =>
+    matches.filter((m) =>
+      matchFilter === 'UNPLAYED' ? !m.played : matchFilter === 'PLAYED' ? m.played : true
+    );
+
+  const totalCount = targetGroups.reduce((s, g) => s + g.matches.length, 0);
+  const playedCount = targetGroups.reduce(
+    (s, g) => s + g.matches.filter((m) => m.played).length,
+    0
+  );
+
+  return (
+    <div className="flex flex-col rounded-lg border border-[#2a3147] bg-[#141724] xl:sticky xl:top-4 xl:max-h-[82vh]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#23293d] px-3 py-2.5">
+        <div>
+          <div className="text-xs font-extrabold text-white">{title}</div>
+          <div className="font-mono-num text-[10px] text-[#707999]">
+            {playedCount}/{totalCount} Played
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="flex gap-1 text-[10px]">
+            {(['ALL', 'UNPLAYED', 'PLAYED'] as const).map((flt) => (
+              <button
+                key={flt}
+                type="button"
+                onClick={() => onChangeMatchFilter(flt)}
+                className={`rounded px-2 py-0.5 font-semibold ${
+                  matchFilter === flt
+                    ? 'bg-[#7c5cff] text-white'
+                    : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                }`}
+              >
+                {flt === 'ALL' ? 'All' : flt === 'UNPLAYED' ? 'Unplayed' : 'Played'}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={onHide}
+            title="Hide fixtures panel"
+            className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#181c2b] px-2 py-0.5 text-[10px] font-semibold text-[#8c95b2] hover:text-white"
+          >
+            <EyeOff className="h-3 w-3" />
+            Hide
+          </button>
+        </div>
+      </div>
+
+      {groups.length > 1 && (
+        <div className="flex flex-wrap gap-1 border-b border-[#23293d] bg-[#111420] px-2.5 py-2 text-[10px]">
+          <button
+            type="button"
+            onClick={() => onSelectGroup('ALL')}
+            className={`rounded px-2 py-0.5 font-semibold ${
+              activeSelection === 'ALL'
+                ? 'bg-[#7c5cff] text-white'
+                : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+            }`}
+          >
+            All ({groups.length})
+          </button>
+          {groups.map((g) => {
+            const short = g.name.replace(/^(Group|Pool)\s+/i, '').trim() || g.name;
+            return (
+              <button
+                key={g.name}
+                type="button"
+                onClick={() => onSelectGroup(g.name)}
+                className={`rounded px-2 py-0.5 font-semibold ${
+                  activeSelection === g.name
+                    ? 'bg-[#7c5cff] text-white'
+                    : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                }`}
+              >
+                {short}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="flex-1 space-y-3 overflow-y-auto p-2.5">
+        {targetGroups.map((g) => {
+          const ms = filterMatches(g.matches);
+          return (
+            <div key={g.name} className="space-y-1.5">
+              {activeSelection === 'ALL' && groups.length > 1 && (
+                <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#9b82ff]">
+                  <span>{g.name}</span>
+                  <span className="font-mono-num text-[#707999]">
+                    {g.matches.filter((m) => m.played).length}/{g.matches.length}
+                  </span>
+                </div>
+              )}
+              {ms.length === 0 ? (
+                <div className="rounded border border-[#23293d] bg-[#181c2b]/60 px-3 py-2 text-[10px] text-[#707999]">
+                  No matches match this filter.
+                </div>
+              ) : (
+                ms.map((m) => (
+                  <MatchCard
+                    key={m.id}
+                    match={m}
+                    nations={nations}
+                    year={year}
+                    selected={editingMatchId === m.id}
+                    onClick={() => onSelectMatch(m)}
+                  />
+                ))
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const TournamentView: React.FC<TournamentViewProps> = ({
   state,
   onStartTournament,
@@ -433,6 +584,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [qualMatchFilter, setQualMatchFilter] = useState<'ALL' | 'UNPLAYED' | 'PLAYED'>('ALL');
   const [showGroupFixtures, setShowGroupFixtures] = useState(true);
+  const [qualFixtureGroup, setQualFixtureGroup] = useState<string>('ALL');
+  const [finalsFixtureGroup, setFinalsFixtureGroup] = useState<string>('ALL');
   const [qualSwapMode, setQualSwapMode] = useState(false);
   const [qualSwapSource, setQualSwapSource] = useState<QualSwapSlot | null>(null);
   const [confirmQualRedraw, setConfirmQualRedraw] = useState(false);
@@ -2578,6 +2731,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   onClick={() => {
                     setSelectedZoneIdx(idx);
                     setInspectRoundIdx(null);
+                    setQualFixtureGroup('ALL');
                     setQualSwapMode(false);
                     setQualSwapSource(null);
                     setConfirmQualRedraw(false);
@@ -2644,7 +2798,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           <button
                             key={cr.round}
                             type="button"
-                            onClick={() => setInspectRoundIdx(crIdx)}
+                            onClick={() => {
+                            setInspectRoundIdx(crIdx);
+                            setQualFixtureGroup('ALL');
+                          }}
                             className={`rounded px-2 py-0.5 font-semibold ${
                               inspectRoundIdx === crIdx
                                 ? 'bg-[#7c5cff] text-white'
@@ -2862,6 +3019,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }}
                   />
                 ) : (
+                <div
+                  className={
+                    showGroupFixtures
+                      ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_390px]'
+                      : 'space-y-3'
+                  }
+                >
+                <div className="min-w-0 space-y-3">
                 <div className="grid gap-3.5 md:grid-cols-2">
                   {displayGroups.map((group, groupIdx) => {
                     const standings = computeGroupStandings(
@@ -2965,7 +3130,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         displayedRound >= totalRoundNum
                           ? 'Two-Legged Final · Winner qualifies'
                           : 'Two-Legged Tie · Winner advances';
-                    } else if (zone.isKnockoutTies || totalRoundNum > displayedRound) {
+                    } else if (isTwoLegTiesView || totalRoundNum > displayedRound) {
                       groupDirectCutoff = 1;
                       groupRuleHint = 'Winner advances';
                     } else {
@@ -2992,17 +3157,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         groupRuleHint = `${directCount} direct${poBerths > 0 ? ` + ${poBerths} PO` : ''}`;
                       }
                     }
-
-                    const visibleMatches =
-                      group.matches.length > 12
-                        ? group.matches.filter((m) =>
-                            qualMatchFilter === 'UNPLAYED'
-                              ? !m.played
-                              : qualMatchFilter === 'PLAYED'
-                                ? m.played
-                                : true
-                          )
-                        : group.matches;
 
                     // Compute UNL playoff qualifiers (outside direct/playoff spots) globally across all UEFA groups once group stage is done
                     const unlPoSet = new Set<string>();
@@ -3206,66 +3360,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                         />
 
-                        {showGroupFixtures ? (
-                          <div className="rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/50">
-                            {group.matches.length > 12 && (
-                              <div className="flex items-center justify-between border-b border-[#23293d] px-3 py-1.5 text-[10px]">
-                                <span className="font-mono-num text-[#707999]">
-                                  {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
-                                </span>
-                                <div className="flex gap-1">
-                                  {(['ALL', 'UNPLAYED', 'PLAYED'] as const).map((flt) => (
-                                    <button
-                                      key={flt}
-                                      type="button"
-                                      onClick={() => setQualMatchFilter(flt)}
-                                      className={`rounded px-2 py-0.5 font-semibold ${
-                                        qualMatchFilter === flt
-                                          ? 'bg-[#7c5cff] text-white'
-                                          : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
-                                      }`}
-                                    >
-                                      {flt === 'ALL' ? 'All' : flt === 'UNPLAYED' ? 'Unplayed' : 'Played'}
-                                    </button>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                            <div className="space-y-1.5 p-2.5">
-                              {visibleMatches.map((m) => (
-                                <MatchCard
-                                  key={m.id}
-                                  match={m}
-                                  nations={nations}
-                                  year={t.year}
-                                  selected={editingMatchId === m.id}
-                                  onClick={() => openMatchEditor(m)}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
-                            <span className="font-mono-num text-[#707999]">
-                              {group.matches.filter((m) => m.played).length}/{group.matches.length} Played · Fixtures hidden
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setShowGroupFixtures(true)}
-                              className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
-                            >
-                              <Eye className="h-3 w-3" />
-                              Show Fixtures
-                            </button>
-                          </div>
-                        )}
+                        <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
+                          <span className="font-mono-num text-[#707999]">
+                            {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQualFixtureGroup(group.name);
+                              setShowGroupFixtures(true);
+                            }}
+                            className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
+                          >
+                            <Eye className="h-3 w-3" />
+                            {showGroupFixtures && qualFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
+                          </button>
+                        </div>
                       </div>
                     );
                   })}
                 </div>
-                )}
 
-                {!zone.isKnockoutTies && displayGroups.length >= 3 && (() => {
+                {!isTwoLegTiesView && displayGroups.length >= 3 && (() => {
                   const stType = zone.zoneStageType ?? 'STANDARD';
                   const directCount = zone.directSlots ?? zone.slots;
                   const poBerths = zone.playoffBerths ?? 0;
@@ -3487,6 +3603,25 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </div>
                     );
                   })()}
+                </div>
+
+                {showGroupFixtures && (
+                  <GroupFixturesPanel
+                    title={`${zone.name} Fixtures`}
+                    groups={displayGroups}
+                    selectedGroup={qualFixtureGroup}
+                    onSelectGroup={setQualFixtureGroup}
+                    matchFilter={qualMatchFilter}
+                    onChangeMatchFilter={setQualMatchFilter}
+                    onHide={() => setShowGroupFixtures(false)}
+                    nations={nations}
+                    year={t.year}
+                    editingMatchId={editingMatchId}
+                    onSelectMatch={openMatchEditor}
+                  />
+                )}
+                </div>
+                )}
               </div>
             );
           })()}
@@ -3896,7 +4031,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               finalsThirdTable.rows.slice(0, finalsThirdQuota).map((r) => r.nationId)
             );
             return (
-              <>
+              <div
+                className={
+                  showGroupFixtures
+                    ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_390px]'
+                    : 'space-y-3'
+                }
+              >
+              <div className="min-w-0 space-y-3">
           <div className="grid gap-3.5 md:grid-cols-2">
           {indexedGroups.map(({ group, origIdx: fGroupIdx }) => {
             const standings = computeGroupStandings(group, nations, t.year, t.type);
@@ -4093,34 +4235,22 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }}
                 />
 
-                {showGroupFixtures ? (
-                  <div className="space-y-1.5 rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/50 p-2.5">
-                    {group.matches.map((m) => (
-                      <MatchCard
-                        key={m.id}
-                        match={m}
-                        nations={nations}
-                        year={t.year}
-                        selected={editingMatchId === m.id}
-                        onClick={() => openMatchEditor(m)}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
-                    <span className="font-mono-num text-[#707999]">
-                      {group.matches.filter((m) => m.played).length}/{group.matches.length} Played · Fixtures hidden
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowGroupFixtures(true)}
-                      className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
-                    >
-                      <Eye className="h-3 w-3" />
-                      Show Fixtures
-                    </button>
-                  </div>
-                )}
+                <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
+                  <span className="font-mono-num text-[#707999]">
+                    {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFinalsFixtureGroup(group.name);
+                      setShowGroupFixtures(true);
+                    }}
+                    className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
+                  >
+                    <Eye className="h-3 w-3" />
+                    {showGroupFixtures && finalsFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -4144,7 +4274,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               onInspectNation={onInspectNation}
             />
           )}
-              </>
+              </div>
+
+              {showGroupFixtures && (
+                <GroupFixturesPanel
+                  title="Finals Group Fixtures"
+                  groups={displayedGroups}
+                  selectedGroup={finalsFixtureGroup}
+                  onSelectGroup={setFinalsFixtureGroup}
+                  matchFilter={qualMatchFilter}
+                  onChangeMatchFilter={setQualMatchFilter}
+                  onHide={() => setShowGroupFixtures(false)}
+                  nations={nations}
+                  year={t.year}
+                  editingMatchId={editingMatchId}
+                  onSelectMatch={openMatchEditor}
+                />
+              )}
+              </div>
             );
           })()}
         </div>
