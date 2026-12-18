@@ -2782,7 +2782,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     // Compute UNL playoff qualifiers (outside direct/playoff spots) globally across all UEFA groups once group stage is done
                     const unlPoSet = new Set<string>();
-                    const allZoneGroupsDone = zone.groups.every((zg) => zg.matches.every((zm) => zm.played));
+                    const allZoneGroupsDone = displayGroups.every((zg) => zg.matches.every((zm) => zm.played));
                     if (
                       zone.confederation === 'UEFA' &&
                       t.linkedNationsLeague &&
@@ -2794,7 +2794,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         for (const uid of zone.unlPlayoffIds) unlPoSet.add(uid);
                       } else {
                         const uefaRanked = new Map<string, number>();
-                        for (const zg of zone.groups) {
+                        for (const zg of displayGroups) {
                           const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
                           zst.forEach((zr, zIdx) => uefaRanked.set(zr.nationId, zIdx + 1));
                         }
@@ -2852,7 +2852,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const bestRunnerUpSet = new Set<string>();
                     if (isBestRunnerUpFormat && allZoneGroupsDone) {
                       const ruRows: { nationId: string; points: number; gd: number; gf: number }[] = [];
-                      for (const zg of zone.groups) {
+                      for (const zg of displayGroups) {
                         const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
                         const row = zst[groupDirectCutoff];
                         if (row) ruRows.push({ nationId: row.nationId, points: row.points, gd: row.gd, gf: row.gf });
