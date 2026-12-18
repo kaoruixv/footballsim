@@ -61,6 +61,7 @@ export interface HistoricalFinalsSpec {
   teamCount: number;
   finalsFormat?: FinalsFormatType;
   procedureNote?: string;
+  pots?: string[][];
   groups: { name: string; nationIds: string[]; leagueTier?: 'A' | 'B' | 'C' | 'D' }[];
   initialKnockoutPairs?: HistoricalKnockoutPairSpec[];
 }

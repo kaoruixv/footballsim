@@ -40,7 +40,7 @@ const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
 ];
 
 const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
-  // === FIFA WORLD CUP FINALS (ALL 22 PLAYED EDITIONS: 1930–2022) ===
+  // === FIFA WORLD CUP FINALS (ALL 23 EDITIONS: 1930–2026) ===
   {
     mode: 'FINALS',
     competition: 'WORLD_CUP',
@@ -464,6 +464,38 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
       { name: 'Group F', nationIds: ['belgium', 'canada', 'morocco', 'croatia'] },
       { name: 'Group G', nationIds: ['brazil', 'serbia', 'switzerland', 'cameroon'] },
       { name: 'Group H', nationIds: ['portugal', 'ghana', 'uruguay', 'south_korea'] },
+    ],
+  },
+  {
+    mode: 'FINALS',
+    competition: 'WORLD_CUP',
+    year: 2026,
+    label: 'Historical 2026 FIFA World Cup Finals (USA / Canada / Mexico · 48 Teams)',
+    description: 'Authentic 2026 World Cup Groups A–L and official 4-pot draw (all fixtures unplayed).',
+    hostIds: ['mexico', 'canada', 'usa'],
+    teamCount: 48,
+    finalsFormat: 'STANDARD_GROUPS',
+    procedureNote:
+      '2026 Procedure: First 48-team World Cup (12 groups of 4 -> Top 2 + 8 best 3rd-placed teams advance to Round of 32). Co-hosts anchored in A1 (Mexico), B1 (Canada), and D1 (USA).',
+    pots: [
+      ['canada', 'mexico', 'usa', 'spain', 'argentina', 'france', 'england', 'brazil', 'portugal', 'netherlands', 'belgium', 'germany'],
+      ['croatia', 'morocco', 'colombia', 'uruguay', 'switzerland', 'japan', 'senegal', 'iran', 'south_korea', 'ecuador', 'austria', 'australia'],
+      ['norway', 'panama', 'egypt', 'algeria', 'scotland', 'paraguay', 'tunisia', 'ivory_coast', 'uzbekistan', 'qatar', 'saudi_arabia', 'south_africa'],
+      ['jordan', 'cape_verde', 'ghana', 'curacao', 'haiti', 'new_zealand', 'czechia', 'bosnia', 'turkey', 'sweden', 'iraq', 'dr_congo'],
+    ],
+    groups: [
+      { name: 'Group A', nationIds: ['mexico', 'south_africa', 'south_korea', 'czechia'] },
+      { name: 'Group B', nationIds: ['canada', 'bosnia', 'qatar', 'switzerland'] },
+      { name: 'Group C', nationIds: ['brazil', 'morocco', 'haiti', 'scotland'] },
+      { name: 'Group D', nationIds: ['usa', 'paraguay', 'australia', 'turkey'] },
+      { name: 'Group E', nationIds: ['germany', 'curacao', 'ivory_coast', 'ecuador'] },
+      { name: 'Group F', nationIds: ['netherlands', 'japan', 'sweden', 'tunisia'] },
+      { name: 'Group G', nationIds: ['belgium', 'egypt', 'iran', 'new_zealand'] },
+      { name: 'Group H', nationIds: ['spain', 'cape_verde', 'saudi_arabia', 'uruguay'] },
+      { name: 'Group I', nationIds: ['france', 'senegal', 'iraq', 'norway'] },
+      { name: 'Group J', nationIds: ['argentina', 'algeria', 'austria', 'jordan'] },
+      { name: 'Group K', nationIds: ['portugal', 'dr_congo', 'uzbekistan', 'colombia'] },
+      { name: 'Group L', nationIds: ['england', 'croatia', 'ghana', 'panama'] },
     ],
   },
 

@@ -2024,7 +2024,8 @@ function buildFinalsGroupsFromParticipants(
   completedTournaments: Tournament[] = [],
   currentTournament?: Tournament,
   linkedNationsLeague?: NationsLeagueStandings,
-  allNations?: Record<string, Nation>
+  allNations?: Record<string, Nation>,
+  fixedPots?: Nation[][]
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   const hostIds = Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds];
   const hostSet = new Set(hostIds);
@@ -2140,7 +2141,12 @@ function buildFinalsGroupsFromParticipants(
   const potCount = Math.ceil(teamCount / groupCount);
   const rawPots: Nation[][] = [];
   let geoLabels: string[] | null = null;
-  if (seeding.useEarlyCommitteeSeeds && potCount > 1) {
+  const usingFixedPots = Boolean(fixedPots && fixedPots.length > 0);
+  if (usingFixedPots && fixedPots) {
+    for (const fp of fixedPots) {
+      if (fp.length > 0) rawPots.push([...fp]);
+    }
+  } else if (seeding.useEarlyCommitteeSeeds && potCount > 1) {
     rawPots.push(potOrdered.slice(0, groupCount));
     const unseededPool = shuffle(potOrdered.slice(groupCount));
     for (let p = 1; p < potCount; p++) {
@@ -2192,11 +2198,12 @@ function buildFinalsGroupsFromParticipants(
         attachPotMeta(
           {
             potNumber: 1,
-            label: seeding.useEarlyCommitteeSeeds
-              ? 'Committee Top Seeds'
-              : defendingChampId
-                ? 'Pot 1 (Hosts + Holder + Seeds)'
-                : 'Pot 1 (Hosts + Seeds)',
+            label:
+              !usingFixedPots && seeding.useEarlyCommitteeSeeds
+                ? 'Committee Top Seeds'
+                : defendingChampId && !usingFixedPots
+                  ? 'Pot 1 (Hosts + Holder + Seeds)'
+                  : 'Pot 1 (Hosts + Seeds)',
             nationIds: arranged.map((n) => n.id),
           },
           seeding
@@ -2204,15 +2211,15 @@ function buildFinalsGroupsFromParticipants(
       );
     } else {
       arranged = shuffle(slice);
-      if (!seeding.useEarlyCommitteeSeeds) {
-        const customGeoLabel = geoLabels?.[pIdx - 1];
+      if (usingFixedPots || !seeding.useEarlyCommitteeSeeds) {
+        const customGeoLabel = usingFixedPots ? undefined : geoLabels?.[pIdx - 1];
         drawPots.push(
           attachPotMeta(
             {
               potNumber: pIdx + 1,
               label:
                 customGeoLabel ??
-                (drawMethod.style === 'REGIONAL_POTS'
+                (!usingFixedPots && drawMethod.style === 'REGIONAL_POTS'
                   ? `Regional / Strength Pool ${pIdx}`
                   : `Pot ${pIdx + 1}`),
               nationIds: slice.map((n) => n.id),
@@ -2224,7 +2231,7 @@ function buildFinalsGroupsFromParticipants(
     }
     return arranged;
   });
-  if (seeding.useEarlyCommitteeSeeds && rawPots.length > 1) {
+  if (!usingFixedPots && seeding.useEarlyCommitteeSeeds && rawPots.length > 1) {
     drawPots.push(
       attachPotMeta(
         {
@@ -2259,19 +2266,25 @@ function buildFinalsGroupsFromParticipants(
   for (let p = 0; p < shuffledPotRows.length; p++) {
     const row = [...shuffledPotRows[p]];
     if (p > 0) {
-      for (let g = 0; g < row.length; g++) {
-        if (checkDrawClash(buckets[g], row[g]) > 0) {
-          for (let j = g + 1; j < row.length; j++) {
-            const curCost =
-              checkDrawClash(buckets[g], row[g]) + checkDrawClash(buckets[j], row[j]);
-            const swapCost =
-              checkDrawClash(buckets[g], row[j]) + checkDrawClash(buckets[j], row[g]);
-            if (swapCost < curCost) {
-              [row[g], row[j]] = [row[j], row[g]];
-              break;
+      for (let pass = 0; pass < 4; pass++) {
+        let swapped = false;
+        for (let g = 0; g < row.length; g++) {
+          if (checkDrawClash(buckets[g], row[g]) > 0) {
+            for (let j = 0; j < row.length; j++) {
+              if (j === g) continue;
+              const curCost =
+                checkDrawClash(buckets[g], row[g]) + checkDrawClash(buckets[j], row[j]);
+              const swapCost =
+                checkDrawClash(buckets[g], row[j]) + checkDrawClash(buckets[j], row[g]);
+              if (swapCost < curCost) {
+                [row[g], row[j]] = [row[j], row[g]];
+                swapped = true;
+                break;
+              }
             }
           }
         }
+        if (!swapped) break;
       }
     }
     for (let g = 0; g < row.length; g++) {
@@ -2290,7 +2303,13 @@ function buildFinalsGroupsFromParticipants(
     });
   }
 
-  return { groups, drawPots, drawMethodLabel: seeding.label };
+  return {
+    groups,
+    drawPots,
+    drawMethodLabel: usingFixedPots
+      ? 'Official Historical Draw Pots (Fresh Randomized Groups)'
+      : seeding.label,
+  };
 }
 
 function resolveTournamentSize(
@@ -3427,6 +3446,17 @@ function createTournamentImpl(
         }
       }
 
+      const historicalDrawPots: DrawPot[] | undefined =
+        fSpec.pots && fSpec.pots.length > 0
+          ? fSpec.pots.map((potIds, pIdx) => ({
+              potNumber: pIdx + 1,
+              label: pIdx === 0 ? 'Pot 1 (Hosts + Seeds)' : `Pot ${pIdx + 1}`,
+              nationIds: potIds
+                .map((id) => resolveHistoricalId(id, nations))
+                .filter((id): id is string => Boolean(id && nations[id])),
+            }))
+          : undefined;
+
       return {
         id: `${type}_${year}_${Date.now()}`,
         year,
@@ -3440,6 +3470,7 @@ function createTournamentImpl(
         finalsFormat,
         procedureNote,
         rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
+        finalsDrawPots: historicalDrawPots,
         finalsDrawMethodLabel: 'Official Historical Finals Draw',
         teamCount: participantIds.length,
         participantIds,
@@ -3645,6 +3676,7 @@ function createTournamentImpl(
   }
 
   let participants: Nation[] = [];
+  let historicalFixedPots: Nation[][] | undefined;
   if (type === 'NATIONS_LEAGUE') {
     participants = eligible;
   } else if (type === 'CONFED_CUP') {
@@ -3724,6 +3756,16 @@ function createTournamentImpl(
         ),
       ];
       participants = histIds.map((id) => nations[id]).filter(Boolean);
+      if (histFinalsSpec.pots && histFinalsSpec.pots.length > 0) {
+        historicalFixedPots = histFinalsSpec.pots
+          .map((potIds) =>
+            potIds
+              .map((id) => resolveHistoricalId(id, nations))
+              .filter((id): id is string => Boolean(id && nations[id]))
+              .map((id) => nations[id])
+          )
+          .filter((pot) => pot.length > 0);
+      }
     } else {
       const guaranteedIds = [...new Set([...hostIds, ...cleanGuestIds])];
       const guaranteedSet = new Set(guaranteedIds);
@@ -3807,7 +3849,8 @@ function createTournamentImpl(
             completedTournaments,
             undefined,
             linkedUNL,
-            nations
+            nations,
+            historicalFixedPots
           );
   const effectiveProcedureNote =
     type === 'NATIONS_LEAGUE'
