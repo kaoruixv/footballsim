@@ -189,10 +189,34 @@ export interface HostVoteResult {
   winnerIds?: string[];
   winnerLabel?: string;
   candidates: string[];
-  bidCandidates?: { id: string; label: string; nationIds: string[] }[];
+  bidCandidates?: {
+    id: string;
+    label: string;
+    nationIds: string[];
+    qualifiedVenues?: number;
+    requiredVenues?: number;
+    plannedNewVenues?: number;
+  }[];
   rounds: HostBidRound[];
   wasHistoricalOutcome: boolean;
   summary: string;
+}
+
+export interface Stadium {
+  id: string;
+  name: string;
+  eraNames?: { untilYear: number; name: string }[];
+  city: string;
+  nationId: string;
+  openedYear: number;
+  demolishedYear?: number; // ONLY set when historically demolished/closed
+  capacity: number;
+  lat: number;
+  lng: number;
+  altitude: 'NONE' | 'MODERATE' | 'HIGH' | 'EXTREME';
+  climate: 'COLD_TEMPERATE' | 'MEDITERRANEAN' | 'ARID_HOT' | 'TROPICAL_HUMID';
+  isFlagship?: boolean;
+  isGeneratedExpansion?: boolean;
 }
 
 export interface Nation {
@@ -255,6 +279,8 @@ export interface Match {
   goals?: GoalEvent[];
   cards?: CardEvent[];
   stats?: MatchStats;
+  venueName?: string;
+  venueCity?: string;
 }
 
 export interface GroupStanding {
@@ -547,5 +573,6 @@ export interface TimelineState {
   settings: SimSettings;
   playerRatingOffsets?: Record<string, number>;
   customTemplates?: CustomTournamentTemplate[];
+  customStadiums?: Stadium[];
   yearlyPlayerPerf?: Record<string, { goals: number; assists: number; motm: number; apps: number }>;
 }

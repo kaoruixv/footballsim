@@ -261,6 +261,80 @@ export function computeDynamicEnvironmentDelta(
   };
 }
 
+export function computeEnvironmentDeltaForVenue(
+  team: Nation,
+  venue: {
+    nationId: string;
+    lat: number;
+    lng: number;
+    altitude: AltitudeTier;
+    climate: ClimateZone;
+  },
+  year: number,
+  baseHostAdv = 75
+): { travelPenalty: number; altitudePenalty: number; climatePenalty: number; totalPenalty: number } {
+  if (team.id === venue.nationId || baseHostAdv <= 0) {
+    return { travelPenalty: 0, altitudePenalty: 0, climatePenalty: 0, totalPenalty: 0 };
+  }
+  const tg = getNationGeography(team);
+  const vg: NationGeoProfile = {
+    lat: venue.lat,
+    lng: venue.lng,
+    oceanicGroup:
+      venue.lng < -30
+        ? 'AMERICAS'
+        : venue.lng > 110 && venue.lat < 0
+          ? 'OCEANIA'
+          : 'EURASIA_AFRICA',
+    altitude: venue.altitude,
+    climate: venue.climate,
+  };
+  const dist = computeDistanceKm(tg, vg);
+  const crossOcean = tg.oceanicGroup !== vg.oceanicGroup;
+
+  let raw = 0;
+  if (dist < 1800 && !crossOcean) {
+    raw = 2;
+  } else if (dist < 4500 && !crossOcean) {
+    raw = 14 + ((dist - 1800) / 2700) * 14;
+  } else if (crossOcean || dist >= 6500) {
+    raw = Math.min(52, 34 + (Math.min(dist, 16000) / 16000) * 18);
+  } else {
+    raw = 28;
+  }
+  const eraMult =
+    year <= 1938 ? 1.0 : year <= 1966 ? 0.58 : year <= 1994 ? 0.34 : 0.18;
+  const hostScale = Math.min(1.5, Math.max(0.2, baseHostAdv / 75));
+  const travelPenalty = Math.round(raw * eraMult * hostScale);
+
+  let altitudePenalty = 0;
+  const vAlt = ALT_RANK[vg.altitude];
+  const tAlt = ALT_RANK[tg.altitude];
+  if (vAlt > tAlt) {
+    const baseAlt = ALT_VENUE_PENALTY[vg.altitude];
+    const diffMult = vAlt - tAlt === 1 && tAlt > 0 ? 0.4 : 1.0;
+    const modernSci = year >= 1998 ? 0.85 : 1.0;
+    altitudePenalty = Math.round(baseAlt * diffMult * modernSci);
+  }
+
+  let climatePenalty = 0;
+  if (
+    (vg.climate === 'TROPICAL_HUMID' || vg.climate === 'ARID_HOT') &&
+    tg.climate === 'COLD_TEMPERATE'
+  ) {
+    climatePenalty = year < 1994 ? 12 : 7;
+  } else if (vg.climate === 'TROPICAL_HUMID' && tg.climate === 'MEDITERRANEAN') {
+    climatePenalty = year < 1994 ? 7 : 4;
+  }
+
+  return {
+    travelPenalty,
+    altitudePenalty,
+    climatePenalty,
+    totalPenalty: travelPenalty + altitudePenalty + climatePenalty,
+  };
+}
+
 /**
  * Selects early FIFA-invited World Cup participants (<= 1930 alternate saves),
  * weighting invitation acceptance heavily against steamship ocean-voyage distance to the host.

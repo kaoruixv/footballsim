@@ -5,6 +5,7 @@ import {
   Nation,
 } from '../types';
 import { getHistoricalHostIds } from '../data/historicalHosts';
+import { evaluateBidVenueReadiness } from '../data/stadiums';
 import { computeNationPrestige, getEligibleNations, getEffectiveConfederation } from './simulator';
 
 export interface BidOption {
@@ -150,18 +151,23 @@ export function pickBidOptions(
     return ids.every((id) => !nations[id] || !blockedWcConfs.has(getEffectiveConfederation(nations[id], year)));
   };
 
-  // From 1998 onward, surface 1-3 realistic joint bids among the Congress contenders
+  // Joint bids: surface 1-3 realistic joint bids (even pre-1998 if stadium pool is tight, and always >= 1998)
   const templates = JOINT_BID_TEMPLATES[competition] ?? [];
-  if (year >= 1998 && templates.length > 0) {
+  const allowJointNow = year >= 1998 || competition === 'WORLD_CUP';
+  if (allowJointNow && templates.length > 0) {
     const validJoints = templates
       .filter((tpl) => tpl.every((id) => eligibleSet.has(id)))
       .filter((tpl) => isTplAllowedByRotation(tpl))
-      .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)));
+      .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)))
+      .sort((a, b) => {
+        const ra = evaluateBidVenueReadiness(a, competition, year, nations);
+        const rb = evaluateBidVenueReadiness(b, competition, year, nations);
+        return ra.shortfall - rb.shortfall;
+      });
 
-    const maxJointToAdd = year >= 2030 ? 3 : year >= 2026 ? 2 : 1;
-    const shuffledJoints = [...validJoints].sort(() => Math.random() - 0.5);
-    for (let i = 0; i < Math.min(maxJointToAdd, shuffledJoints.length) && options.length < 4; i++) {
-      pushOption(makeBidOption(shuffledJoints[i], nations, eligibleSet));
+    const maxJointToAdd = year >= 2030 ? 3 : year >= 2022 ? 2 : 1;
+    for (let i = 0; i < Math.min(maxJointToAdd, validJoints.length) && options.length < 4; i++) {
+      pushOption(makeBidOption(validJoints[i], nations, eligibleSet));
     }
   }
 
@@ -173,6 +179,12 @@ export function pickBidOptions(
   const pool = eligible
     .filter((n) => !usedKeys.has(n.id))
     .filter((n) => isTplAllowedByRotation([n.id]))
+    .filter((n) => {
+      const r = evaluateBidVenueReadiness([n.id], competition, year, nations);
+      if (r.shortfall === 0) return true;
+      // Allow ambitious emerging solo bids only if shortfall <= 4 and nation has strong prestige/Elo
+      return r.shortfall <= 4 && (n.elo >= 1660 || computeNationPrestige(n, year) >= 26);
+    })
     .map((n) => {
       const recentlyHostedPenalty = recentHostIds.slice(-3).includes(n.id) ? -220 : 0;
       const candConf = getEffectiveConfederation(n, year);
@@ -180,10 +192,12 @@ export function pickBidOptions(
         competition === 'WORLD_CUP' && lastHostConf && candConf !== lastHostConf
           ? 120
           : 0;
+      const r = evaluateBidVenueReadiness([n.id], competition, year, nations);
+      const venueBonus = r.shortfall === 0 ? 110 : -r.shortfall * 35;
       const repScore = computeNationPrestige(n, year) * 4;
       return {
         nation: n,
-        score: n.elo + repScore + recentlyHostedPenalty + rotationBonus + Math.random() * 140,
+        score: n.elo + repScore + recentlyHostedPenalty + rotationBonus + venueBonus + Math.random() * 140,
       };
     })
     .sort((a, b) => b.score - a.score);
@@ -312,15 +326,15 @@ export function runHostVote(
         const avgElo = coHosts.reduce((s, c) => s + c.elo, 0) / coHosts.length;
         const peakElo = Math.max(...coHosts.map((c) => c.elo));
         const avgRep = coHosts.reduce((s, c) => s + computeNationPrestige(c, year), 0) / coHosts.length;
-        const maxRep = Math.max(...coHosts.map((c) => computeNationPrestige(c, year)));
         const prestige = ((avgElo * 0.5 + peakElo * 0.5) - 1600) / 350 + (avgRep - 40) / 65;
-        // Infrastructure & stadium capacity tier: solo hosting modern 32/48/64T World Cups requires high capacity/reputation
+        // Stadium infrastructure readiness: solo hosts without qualified stadiums face construction penalties
+        const readiness = evaluateBidVenueReadiness(opt.nationIds, competition, year, nations);
         const infraPenalty =
-          competition === 'WORLD_CUP' && year >= 1998 && coHosts.length === 1 && maxRep < 35 && peakElo < 1760
-            ? -1.8
-            : competition === 'EUROS' && year >= 2016 && coHosts.length === 1 && maxRep < 25 && peakElo < 1720
-              ? -1.2
-              : 0;
+          readiness.shortfall === 0 && !readiness.needsFlagship
+            ? 0.55
+            : readiness.shortfall <= 2
+              ? -0.25 * readiness.shortfall
+              : -0.45 * readiness.shortfall;
         const freshness = coHosts.some((c) => recentHostIds.slice(-3).includes(c.id))
           ? -1.4
           : 0.35;
@@ -437,11 +451,17 @@ export function runHostVote(
     winnerIds: winnerOpt.nationIds,
     winnerLabel: winnerOpt.label,
     candidates: options.map((o) => o.primaryId),
-    bidCandidates: options.map((o) => ({
-      id: o.id,
-      label: o.label,
-      nationIds: o.nationIds,
-    })),
+    bidCandidates: options.map((o) => {
+      const r = evaluateBidVenueReadiness(o.nationIds, competition, year, nations);
+      return {
+        id: o.id,
+        label: o.label,
+        nationIds: o.nationIds,
+        qualifiedVenues: r.qualifiedVenues,
+        requiredVenues: r.requiredVenues,
+        plannedNewVenues: r.shortfall,
+      };
+    }),
     rounds,
     wasHistoricalOutcome,
     summary,

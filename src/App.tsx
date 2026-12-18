@@ -13,6 +13,8 @@ import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { ArchiveGamesView } from './components/ArchiveGamesView';
 import { UpdateLogModal } from './components/UpdateLogModal';
+import { WorldMapView } from './components/WorldMapView';
+import { ensureHostExpansionStadiums, setActiveCustomStadiums } from './data/stadiums';
 import {
   CustomTournamentModal,
   loadGlobalCustomTemplates,
@@ -104,6 +106,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [],
     activeTournament: raw.activeTournament ?? null,
     customTemplates: Array.isArray(raw.customTemplates) ? raw.customTemplates : loadGlobalCustomTemplates(),
+    customStadiums: Array.isArray(raw.customStadiums) ? raw.customStadiums : [],
     settings: {
       chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
       hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 75,
@@ -177,6 +180,8 @@ export default function App() {
   const [selectedNationId, setSelectedNationId] = useState<string | null>(null);
   const [archiveTournamentId, setArchiveTournamentId] = useState<string | null>(null);
   const [showCustomModal, setShowCustomModal] = useState(false);
+  const [customModalPreselectedIds, setCustomModalPreselectedIds] = useState<string[] | undefined>(undefined);
+  const [mapFocusTournamentId, setMapFocusTournamentId] = useState<string | null>(null);
   const [latestHostVote, setLatestHostVote] = useState<HostVoteResult | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [lastSeenVersion, setLastSeenVersion] = useState<string | null>(() => {
@@ -209,6 +214,10 @@ export default function App() {
   useEffect(() => {
     setActivePlayerRatingOffsets(state.playerRatingOffsets ?? {});
   }, [state.playerRatingOffsets]);
+
+  useEffect(() => {
+    setActiveCustomStadiums(state.customStadiums ?? []);
+  }, [state.customStadiums]);
 
   useEffect(() => {
     setActiveTiebreakerOverride(state.settings.tiebreakerOverride ?? 'ERA_AUTO');
@@ -438,7 +447,18 @@ export default function App() {
         showToast('Not enough active nations for this competition.');
         return withEvents;
       }
-      return { ...withEvents, activeTournament: t };
+      const exp = ensureHostExpansionStadiums(
+        getTournamentHostIds(t),
+        t.type,
+        t.year,
+        t.teamCount,
+        withEvents.nations,
+        withEvents.customStadiums ?? []
+      );
+      if (exp.newStadiums.length > 0) {
+        showToast(`${exp.newStadiums.length} new host stadium${exp.newStadiums.length > 1 ? 's' : ''} constructed for ${t.year}!`);
+      }
+      return { ...withEvents, customStadiums: exp.allCustomStadiums, activeTournament: t };
     });
   };
 
@@ -473,8 +493,17 @@ export default function App() {
         return withEvents;
       }
       const { tournament, updatedNations } = res;
+      const exp = ensureHostExpansionStadiums(
+        getTournamentHostIds(tournament),
+        tournament.type,
+        tournament.year,
+        tournament.teamCount,
+        updatedNations,
+        withEvents.customStadiums ?? []
+      );
       const recordedState: TimelineState = {
         ...withEvents,
+        customStadiums: exp.allCustomStadiums,
         nations: updatedNations,
         tournaments: [...withEvents.tournaments, tournament],
         activeTournament: null,
@@ -1286,8 +1315,16 @@ export default function App() {
           showToast('Not enough active nations for this custom tournament.');
           return withEvents;
         }
+        const exp = ensureHostExpansionStadiums(
+          getTournamentHostIds(customCreated),
+          customCreated.type,
+          customCreated.year,
+          customCreated.teamCount,
+          withEvents.nations,
+          withEvents.customStadiums ?? []
+        );
         showToast(`Started ${customCreated.name} (${activity.windowLabel})`);
-        return { ...withEvents, activeTournament: customCreated };
+        return { ...withEvents, customStadiums: exp.allCustomStadiums, activeTournament: customCreated };
       }
 
       const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
@@ -1323,8 +1360,16 @@ export default function App() {
         showToast('Not enough active nations for this competition.');
         return withEvents;
       }
+      const exp = ensureHostExpansionStadiums(
+        getTournamentHostIds(created),
+        created.type,
+        created.year,
+        created.teamCount,
+        withEvents.nations,
+        withEvents.customStadiums ?? []
+      );
       showToast(`Started ${created.name} (${activity.windowLabel})`);
-      return { ...withEvents, activeTournament: created };
+      return { ...withEvents, customStadiums: exp.allCustomStadiums, activeTournament: created };
     });
   };
 
@@ -1342,8 +1387,16 @@ export default function App() {
         showToast('Not enough eligible active nations for this custom tournament.');
         return withEvents;
       }
+      const exp = ensureHostExpansionStadiums(
+        getTournamentHostIds(created),
+        created.type,
+        created.year,
+        created.teamCount,
+        withEvents.nations,
+        withEvents.customStadiums ?? []
+      );
       showToast(`Launched ${created.name}`);
-      return { ...withEvents, activeTournament: created };
+      return { ...withEvents, customStadiums: exp.allCustomStadiums, activeTournament: created };
     });
   };
 
@@ -2049,7 +2102,11 @@ export default function App() {
         currentYear={state.currentYear}
         nations={state.nations}
         savedTemplates={state.customTemplates ?? []}
-        onClose={() => setShowCustomModal(false)}
+        initialCustomNationIds={customModalPreselectedIds}
+        onClose={() => {
+          setShowCustomModal(false);
+          setCustomModalPreselectedIds(undefined);
+        }}
         onLaunchTemplate={handleLaunchCustomTemplate}
         onSaveTemplate={handleSaveCustomTemplate}
         onDeleteTemplate={handleDeleteCustomTemplate}
@@ -2138,7 +2195,14 @@ export default function App() {
               onInspectNation={(id) => setSelectedNationId(id)}
               onInspectTournament={(id) => setArchiveTournamentId(id)}
               onRecordHostVote={handleRecordHostVote}
-              onOpenCustomBuilder={() => setShowCustomModal(true)}
+              onOpenCustomBuilder={() => {
+                setCustomModalPreselectedIds(undefined);
+                setShowCustomModal(true);
+              }}
+              onOpenWorldMap={(tid) => {
+                setMapFocusTournamentId(tid ?? null);
+                setActiveScreen('WORLD_MAP');
+              }}
             />
           )}
 
@@ -2198,6 +2262,19 @@ export default function App() {
             />
           )}
 
+          {activeScreen === 'WORLD_MAP' && (
+            <WorldMapView
+              state={state}
+              initialTournamentId={mapFocusTournamentId}
+              onInspectNation={(id) => setSelectedNationId(id)}
+              onMergeNations={handleMergeNations}
+              onCreateCustomCupWithNations={(ids) => {
+                setCustomModalPreselectedIds(ids);
+                setShowCustomModal(true);
+              }}
+            />
+          )}
+
           {activeScreen === 'METRICS' && <MetricsGuideView settings={state.settings} />}
         </main>
       </div>
@@ -2232,7 +2309,11 @@ export default function App() {
         currentYear={state.currentYear}
         nations={state.nations}
         savedTemplates={state.customTemplates ?? []}
-        onClose={() => setShowCustomModal(false)}
+        initialCustomNationIds={customModalPreselectedIds}
+        onClose={() => {
+          setShowCustomModal(false);
+          setCustomModalPreselectedIds(undefined);
+        }}
         onLaunchTemplate={handleLaunchCustomTemplate}
         onSaveTemplate={handleSaveCustomTemplate}
         onDeleteTemplate={handleDeleteCustomTemplate}

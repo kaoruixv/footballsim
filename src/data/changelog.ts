@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.5.0';
+export const CURRENT_APP_VERSION = 'Beta 0.6.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,29 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {
+    version: 'Beta 0.6.0',
+    date: 'Dec 2026',
+    title: 'Interactive Historical World Map & Stadiums / Host Infrastructure System',
+    highlights: [
+      {
+        tag: 'UI',
+        text: 'Added Interactive Historical World Map (World Map tab): pan, zoom, search, click any country to inspect its Nation Profile, switch across 4 live map lenses (Confederations, World Elo Heatmap, Trophy Titles, and Wikipedia-style Tournament Results), or multi-select countries on the map to Merge into a Superstate or launch a Custom Cup.',
+      },
+      {
+        tag: 'DATA',
+        text: 'Added 200+ Historical & Modern Stadiums Database with opening years, historical renames, capacities, city coordinates, altitude/climate profiles, and true historical demolition dates (active stadiums never vanish unless demolished IRL).',
+      },
+      {
+        tag: 'ENGINE',
+        text: 'Stadium-driven match venues & travel/climate: matches are assigned real stadiums (e.g. Western Russia venues for Russia hosts, Manaus vs Porto Alegre climate differences in Brazil, Azteca/Siles altitude) driving exact venue travel distance, climate/altitude, and capacity-anchored attendance.',
+      },
+      {
+        tag: 'ENGINE',
+        text: 'FIFA Congress Host Venue Thresholds & Auto-Expansion: solo host bids require era- and tournament-size-qualified stadium counts (channeling smaller nations into Joint Co-Host Bids), and winning emerging hosts automatically construct permanent new World Cup Expansion Stadiums.',
+      },
+    ],
+  },
   {
     version: 'Beta 0.5.0',
     date: 'Dec 2026',

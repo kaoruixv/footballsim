@@ -10,6 +10,7 @@ import {
 } from '../engine/simulator';
 import { NationFlag } from './NationFlag';
 import { getNationTournamentRecordSummary } from '../data/historicalTitles';
+import { getActiveStadiumsForNation, getStadiumDisplayName } from '../data/stadiums';
 
 interface NationModalProps {
   nation: Nation | null;
@@ -394,6 +395,50 @@ export const NationModal: React.FC<NationModalProps> = ({
               );
             })}
           </div>
+        </div>
+
+        <div className="mt-5">
+          {(() => {
+            const stadiums = getActiveStadiumsForNation(nation, year, allNations);
+            return (
+              <>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8c95b2]">
+                    <Globe className="h-3.5 w-3.5 text-sky-400" />
+                    {year} National Stadiums &amp; Venues ({stadiums.length})
+                  </h3>
+                </div>
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {stadiums.slice(0, 8).map((s) => (
+                    <div
+                      key={s.id}
+                      className="flex items-center justify-between rounded-md border border-[#2a3147] bg-[#141724] px-2.5 py-1.5 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate font-semibold text-white">
+                            {getStadiumDisplayName(s, year)}
+                          </span>
+                          {s.isGeneratedExpansion && (
+                            <span className="shrink-0 rounded bg-amber-500/20 px-1 py-0.5 text-[8px] font-bold uppercase text-amber-300">
+                              Expansion
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-[#707999]">
+                          {s.city} · Built {s.openedYear}
+                          {s.altitude !== 'NONE' ? ` · ${s.altitude} Alt` : ''}
+                        </div>
+                      </div>
+                      <span className="ml-2 shrink-0 font-mono-num text-[11px] font-bold text-emerald-300">
+                        {s.capacity.toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
         </div>
       </div>
     </div>

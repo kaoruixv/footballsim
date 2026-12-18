@@ -173,16 +173,29 @@ export const MatchCard: React.FC<MatchCardProps> = ({
       )}
 
       {match.played && match.stats && !compact && (
-        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#23293d] pt-1 text-[10px] text-[#707999]">
-          <span className="font-mono-num">
-            {match.stats.homePossession}%–{match.stats.awayPossession}% Poss ·{' '}
-            {match.stats.homeShots}–{match.stats.awayShots} Sh ·{' '}
-            {match.stats.homeXg.toFixed(2)}–{match.stats.awayXg.toFixed(2)} xG
-          </span>
-          {match.stats.manOfTheMatch && (
-            <span className="truncate text-amber-300/90">
-              MOTM {match.stats.manOfTheMatch.name} ({match.stats.manOfTheMatch.rating})
+        <div className="mt-1.5 space-y-0.5 border-t border-[#23293d] pt-1 text-[10px] text-[#707999]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-num">
+              {match.stats.homePossession}%–{match.stats.awayPossession}% Poss ·{' '}
+              {match.stats.homeShots}–{match.stats.awayShots} Sh ·{' '}
+              {match.stats.homeXg.toFixed(2)}–{match.stats.awayXg.toFixed(2)} xG
             </span>
+            {match.stats.manOfTheMatch && (
+              <span className="truncate text-amber-300/90">
+                MOTM {match.stats.manOfTheMatch.name} ({match.stats.manOfTheMatch.rating})
+              </span>
+            )}
+          </div>
+          {match.venueName && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[9px] text-[#646d8c]">
+              <span className="truncate">
+                {match.venueName}
+                {match.venueCity ? ` · ${match.venueCity}` : ''}
+              </span>
+              <span className="font-mono-num">
+                Att: {match.stats.attendance.toLocaleString()}
+              </span>
+            </div>
           )}
         </div>
       )}

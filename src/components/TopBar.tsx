@@ -19,6 +19,7 @@ const SCREEN_TITLES: Record<NavScreen, string> = {
   TIMELINE: 'Chronicle & Trophy Cabinet',
   RANKINGS: 'World Elo Rankings',
   EDITOR: 'World & What-If Editor',
+  WORLD_MAP: 'Interactive Historical World Map',
   METRICS: 'Simulation Metrics & Formulas',
 };
 

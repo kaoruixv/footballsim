@@ -32,7 +32,12 @@ import {
   HistoricalKnockoutPairSpec,
 } from '../data/historicalDraws';
 import { getHistoricalHostIds } from '../data/historicalHosts';
-import { computeDynamicEnvironmentDelta, selectEarlyInvitedParticipants } from '../data/geography';
+import {
+  computeDynamicEnvironmentDelta,
+  computeEnvironmentDeltaForVenue,
+  selectEarlyInvitedParticipants,
+} from '../data/geography';
+import { getStadiumDisplayName, pickStadiumForMatch } from '../data/stadiums';
 import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
 import {
   computeNationPrestige,
@@ -1048,8 +1053,17 @@ export function simulateMatch(
       : hostSet.has(away.id)
         ? away
         : nations[Array.from(hostSet)[0]] ?? home;
-  const homeEnv = computeDynamicEnvironmentDelta(home, venueNation, effYear, settings.hostAdvantage);
-  const awayEnv = computeDynamicEnvironmentDelta(away, venueNation, effYear, settings.hostAdvantage);
+  const stadium = pickStadiumForMatch(
+    venueNation,
+    Array.from(hostSet),
+    nations,
+    effYear,
+    match.stage,
+    match.id,
+    isQual
+  );
+  const homeEnv = computeEnvironmentDeltaForVenue(home, stadium, effYear, settings.hostAdvantage);
+  const awayEnv = computeEnvironmentDeltaForVenue(away, stadium, effYear, settings.hostAdvantage);
   const homeDirectBonus = isQual
     ? home.elo < 1380
       ? 25
@@ -1390,6 +1404,17 @@ export function simulateMatch(
   const injuryNote = !baseNarrative && Math.random() < 0.06 ? 'Minor knock forced an early tactical substitution.' : undefined;
   const narrative = baseNarrative ?? injuryNote;
 
+  const fillBase =
+    match.stage === 'FINAL'
+      ? 0.97 + Math.random() * 0.03
+      : match.stage === 'SF' || match.stage === 'QF' || hostSet.has(home.id) || hostSet.has(away.id)
+        ? 0.88 + Math.random() * 0.12
+        : 0.72 + Math.random() * 0.25;
+  const anchoredStats = {
+    ...stats,
+    attendance: Math.round(stadium.capacity * Math.min(1, fillBase)),
+  };
+
   return {
     updatedMatch: {
       ...match,
@@ -1408,7 +1433,9 @@ export function simulateMatch(
       narrative,
       goals,
       cards,
-      stats,
+      stats: anchoredStats,
+      venueName: getStadiumDisplayName(stadium, effYear),
+      venueCity: stadium.city,
     },
     eloDeltaHome,
     eloDeltaAway,

@@ -9,6 +9,7 @@ import {
   Shield,
   Archive,
   Sparkles,
+  Map as MapIcon,
 } from 'lucide-react';
 import { formatVersionBadge } from '../data/changelog';
 
@@ -19,6 +20,7 @@ export type NavScreen =
   | 'TIMELINE'
   | 'RANKINGS'
   | 'EDITOR'
+  | 'WORLD_MAP'
   | 'METRICS';
 
 interface SidebarProps {
@@ -80,6 +82,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'EDITOR',
       label: 'World & What-If',
       icon: <Globe2 className="h-4 w-4" />,
+    },
+    {
+      id: 'WORLD_MAP',
+      label: 'World Map',
+      icon: <MapIcon className="h-4 w-4" />,
     },
     {
       id: 'METRICS',

@@ -149,6 +149,7 @@ interface TournamentViewProps {
   onStartCalendarActivity: (activity: ScheduledCalendarActivity) => void;
   onSimCurrentYearWindow: () => void;
   onOpenCustomBuilder?: () => void;
+  onOpenWorldMap?: (tournamentId?: string) => void;
 }
 
 interface CrossGroupRankingRow {
@@ -559,6 +560,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onStartCalendarActivity,
   onSimCurrentYearWindow,
   onOpenCustomBuilder,
+  onOpenWorldMap,
 }) => {
   const [selectedComp, setSelectedComp] = useState<CompetitionType>('WORLD_CUP');
   const [selectedHosts, setSelectedHosts] = useState<string[]>([]);
@@ -2328,6 +2330,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <span className="rounded bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-200">
                 {getEraDisciplinaryRules(t.type, t.year, undefined, t.status === 'QUALIFYING').summaryLabel}
               </span>
+              {onOpenWorldMap && (
+                <button
+                  type="button"
+                  onClick={() => onOpenWorldMap(t.id)}
+                  className="rounded border border-sky-500/35 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200 hover:bg-sky-500/25"
+                >
+                  View on Map
+                </button>
+              )}
             </div>
             <h2 className="mt-1 text-xl font-extrabold text-white">{t.name}</h2>
             {Object.keys(t.suspendedPlayerKeys ?? {}).length > 0 && t.status !== 'FINISHED' && (

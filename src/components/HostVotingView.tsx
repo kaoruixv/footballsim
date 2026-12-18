@@ -4,6 +4,7 @@ import { CompetitionType, HostVoteResult, TimelineState } from '../types';
 import { COMPETITION_META, getEligibleNations } from '../engine/simulator';
 import { getNextCompetitionYear, isCompetitionScheduledInYear } from '../engine/schedule';
 import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getHostVenueRequirements } from '../data/stadiums';
 import { runHostVote } from '../engine/hostVoting';
 import { NationFlag } from './NationFlag';
 
@@ -195,6 +196,20 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
             </div>
           </div>
 
+          <div className="rounded-md border border-[#2a3147] bg-[#141724] px-3 py-2 text-[11px]">
+            {(() => {
+              const req = getHostVenueRequirements(competition, state.currentYear);
+              return (
+                <div className="flex items-center justify-between text-[#c3cbe0]">
+                  <span className="font-semibold">FIFA Venue Requirement</span>
+                  <span className="font-mono-num text-amber-300">
+                    Min {req.minVenues} Venues ({Math.round(req.minCapacity / 1000)}k+ · {Math.round(req.minFinalCapacity / 1000)}k+ Final)
+                  </span>
+                </div>
+              );
+            })()}
+          </div>
+
           <button
             onClick={handleHoldVote}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-[#7c5cff] py-2.5 text-xs font-bold text-white transition hover:bg-[#8d70ff]"
@@ -253,6 +268,25 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
                       </span>
                     )}
                   </div>
+                  {(() => {
+                    const winCand = latestVote.bidCandidates?.find(
+                      (c) => c.nationIds.join('+') === (latestVote.winnerIds ?? [latestVote.winnerId]).join('+')
+                    );
+                    if (!winCand || winCand.requiredVenues === undefined) return null;
+                    return (
+                      <div className="mt-1 text-[11px]">
+                        {(winCand.plannedNewVenues ?? 0) > 0 ? (
+                          <span className="text-amber-200">
+                            {winCand.qualifiedVenues}/{winCand.requiredVenues} Venues Ready · +{winCand.plannedNewVenues} New Host Stadium{(winCand.plannedNewVenues ?? 0) > 1 ? 's' : ''} Constructed
+                          </span>
+                        ) : (
+                          <span className="text-emerald-200">
+                            {winCand.qualifiedVenues}/{winCand.requiredVenues} Qualified Venues Ready
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                   <p className="mt-1 text-xs text-[#c3cbe0]">{latestVote.summary}</p>
                 </div>
 

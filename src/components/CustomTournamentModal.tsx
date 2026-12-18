@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
   Download,
@@ -117,6 +117,7 @@ interface CustomTournamentModalProps {
   currentYear: number;
   nations: Record<string, Nation>;
   savedTemplates: CustomTournamentTemplate[];
+  initialCustomNationIds?: string[];
   onClose: () => void;
   onLaunchTemplate: (template: CustomTournamentTemplate) => void;
   onSaveTemplate: (template: CustomTournamentTemplate) => void;
@@ -129,6 +130,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   currentYear,
   nations,
   savedTemplates,
+  initialCustomNationIds,
   onClose,
   onLaunchTemplate,
   onSaveTemplate,
@@ -152,6 +154,14 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   const [manualHostId, setManualHostId] = useState('');
   const [cycleYears, setCycleYears] = useState<number | null>(4);
   const [importError, setImportError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (open && initialCustomNationIds && initialCustomNationIds.length > 0) {
+      setEligibilityMode('CUSTOM_NATIONS');
+      setCustomNationIds(initialCustomNationIds);
+      setTab('BUILDER');
+    }
+  }, [open, initialCustomNationIds]);
 
   const activeNations = useMemo(
     () =>
