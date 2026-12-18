@@ -13,8 +13,10 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { SCENARIO_PRESETS } from '../data/scenarios';
+import { formatVersionBadge } from '../data/changelog';
 import { createCustomYearState } from '../engine/worldBuilder';
 import {
+  CompetitionType,
   Confederation,
   CustomTiebreakerMode,
   FinalsFormatOverride,
@@ -23,7 +25,9 @@ import {
   SimSettings,
   TimelineState,
   TournamentSize,
+  WorldCupSizeMode,
 } from '../types';
+import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
 
 interface StartPageProps {
   existingState: TimelineState | null;
@@ -48,12 +52,26 @@ const QUICK_YEARS = [
 
 const TOURNAMENT_SIZES: TournamentSize[] = [4, 8, 12, 16, 24, 32, 48, 64];
 
+const NON_WC_COMPS: CompetitionType[] = [
+  'EUROS', 'COPA_AMERICA', 'GOLD_CUP', 'AFCON', 'ASIAN_CUP', 'OFC_CUP',
+  'NATIONS_LEAGUE', 'CONFED_CUP', 'FINALISSIMA', 'OLYMPICS', 'BRITISH_HOME',
+  'ARAB_CUP', 'EAFF_CUP', 'BALTIC_CUP', 'AFF_CUP', 'GULF_CUP', 'COSAFA_CUP', 'CECAFA_CUP',
+];
+const SECONDARY_ONLY_COMPS: CompetitionType[] = [
+  'NATIONS_LEAGUE', 'CONFED_CUP', 'FINALISSIMA', 'OLYMPICS', 'BRITISH_HOME',
+  'ARAB_CUP', 'EAFF_CUP', 'BALTIC_CUP', 'AFF_CUP', 'GULF_CUP', 'COSAFA_CUP', 'CECAFA_CUP',
+];
+
 const DEFAULT_START_SETTINGS: SimSettings = {
   chaosLevel: 20,
   hostAdvantage: 75,
   goalRateMultiplier: 1.0,
   worldCupSize: 32,
   useHistoricalSize: true,
+  worldCupSizeMode: 'HISTORICAL_ERA',
+  customWcExpansion: DEFAULT_CUSTOM_WC_EXPANSION,
+  disabledCompetitions: [],
+  autoSimDisabledToArchive: true,
   autoJoinByFifaYear: true,
   historicalDrift: 35,
   eraDisparityScaling: true,
@@ -184,7 +202,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 className="flex items-center gap-1.5 rounded-md border border-[#2a3147] bg-[#181c2b] px-3 py-2 text-xs font-semibold text-[#c3cbe0] transition hover:border-[#7c5cff] hover:text-white"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#9b82ff]" />
-                <span>Update Logs{currentVersion ? ` (v${currentVersion})` : ''}</span>
+                <span>Update Logs{currentVersion ? ` (${formatVersionBadge(currentVersion)})` : ''}</span>
                 {hasUnreadUpdates && (
                   <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-300">
                     NEW
@@ -493,40 +511,136 @@ export const StartPage: React.FC<StartPageProps> = ({
                 </div>
 
                 <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <label className="text-[11px] font-bold text-[#c3cbe0]">
-                      World Cup Size
-                    </label>
-                    <label className="flex cursor-pointer items-center gap-1.5 text-[10px] text-[#8c95b2]">
-                      <input
-                        type="checkbox"
-                        checked={settings.useHistoricalSize ?? true}
-                        onChange={(e) =>
-                          updateSetting('useHistoricalSize', e.target.checked)
-                        }
-                        className="accent-[#7c5cff]"
-                      />
-                      Auto by Era
-                    </label>
-                  </div>
+                  <label className="mb-1 block text-[11px] font-bold text-[#c3cbe0]">
+                    World Cup Sizing &amp; Expansion
+                  </label>
                   <select
-                    aria-label="World Cup Size"
-                    disabled={settings.useHistoricalSize ?? true}
-                    value={settings.worldCupSize}
-                    onChange={(e) =>
-                      updateSetting(
-                        'worldCupSize',
-                        Number(e.target.value) as TournamentSize
-                      )
-                    }
-                    className="w-full rounded-md border border-[#2a3147] bg-[#141724] px-2.5 py-2 text-xs font-semibold text-white focus:border-[#7c5cff] focus:outline-none disabled:opacity-45"
+                    aria-label="World Cup Sizing Mode"
+                    value={settings.worldCupSizeMode ?? (settings.useHistoricalSize === false ? 'FIXED' : 'HISTORICAL_ERA')}
+                    onChange={(e) => {
+                      const mode = e.target.value as WorldCupSizeMode;
+                      updateSetting('worldCupSizeMode', mode);
+                      updateSetting('useHistoricalSize', mode !== 'FIXED');
+                    }}
+                    className="w-full rounded-md border border-[#2a3147] bg-[#141724] px-2.5 py-2 text-xs font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
                   >
-                    {TOURNAMENT_SIZES.map((sz) => (
-                      <option key={sz} value={sz}>
-                        {sz} Teams
-                      </option>
-                    ))}
+                    <option value="HISTORICAL_ERA">Historical Timeline (8/12 → 16 → 24 → 32 → 48)</option>
+                    <option value="DYNAMIC_MEMBERSHIP">Dynamic by Active FIFA Members</option>
+                    <option value="CUSTOM_TIMELINE">Custom Expansion Schedule</option>
+                    <option value="FIXED">Fixed Size Every Cycle</option>
                   </select>
+                  {(settings.worldCupSizeMode ?? (settings.useHistoricalSize === false ? 'FIXED' : 'HISTORICAL_ERA')) === 'FIXED' && (
+                    <select
+                      aria-label="World Cup Size"
+                      value={settings.worldCupSize}
+                      onChange={(e) =>
+                        updateSetting(
+                          'worldCupSize',
+                          Number(e.target.value) as TournamentSize
+                        )
+                      }
+                      className="mt-1.5 w-full rounded-md border border-[#2a3147] bg-[#141724] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+                    >
+                      {TOURNAMENT_SIZES.map((sz) => (
+                        <option key={sz} value={sz}>
+                          {sz} Teams
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  {settings.worldCupSizeMode === 'CUSTOM_TIMELINE' && (
+                    <div className="mt-1.5 space-y-1 rounded border border-[#2a3147] bg-[#0f1119] p-2">
+                      {(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION).map((ms, idx) => (
+                        <div key={idx} className="flex items-center gap-1.5 text-[10px]">
+                          <span className="text-[#8c95b2]">From</span>
+                          <input
+                            type="number"
+                            min={1904}
+                            max={2100}
+                            value={ms.fromYear}
+                            onChange={(e) => {
+                              const next = [...(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION)];
+                              next[idx] = { ...ms, fromYear: Number(e.target.value) || 1904 };
+                              updateSetting('customWcExpansion', next);
+                            }}
+                            className="w-16 rounded border border-[#2a3147] bg-[#141724] px-1.5 py-0.5 font-mono-num text-white"
+                          />
+                          <select
+                            value={ms.size}
+                            onChange={(e) => {
+                              const next = [...(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION)];
+                              next[idx] = { ...ms, size: Number(e.target.value) as TournamentSize };
+                              updateSetting('customWcExpansion', next);
+                            }}
+                            className="flex-1 rounded border border-[#2a3147] bg-[#141724] px-1.5 py-0.5 text-white"
+                          >
+                            {TOURNAMENT_SIZES.map((sz) => (
+                              <option key={sz} value={sz}>
+                                {sz} Teams
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-span-full border-t border-[#23293d] pt-2.5">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-[#c3cbe0]">
+                      Active Calendar Competitions
+                    </span>
+                    <span className="text-[10px] text-[#8c95b2]">
+                      {19 - (settings.disabledCompetitions?.length ?? 0)}/19 Active
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => updateSetting('disabledCompetitions', [])}
+                      className={`rounded border px-2.5 py-1 text-[10px] font-bold ${
+                        (settings.disabledCompetitions?.length ?? 0) === 0
+                          ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                          : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                      }`}
+                    >
+                      All Competitions
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateSetting('disabledCompetitions', SECONDARY_ONLY_COMPS)}
+                      className={`rounded border px-2.5 py-1 text-[10px] font-bold ${
+                        (settings.disabledCompetitions?.length ?? 0) === SECONDARY_ONLY_COMPS.length
+                          ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                          : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                      }`}
+                    >
+                      WC + Major Continentals
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateSetting('disabledCompetitions', NON_WC_COMPS)}
+                      className={`rounded border px-2.5 py-1 text-[10px] font-bold ${
+                        (settings.disabledCompetitions?.length ?? 0) === NON_WC_COMPS.length
+                          ? 'border-amber-400 bg-amber-500/20 text-amber-200'
+                          : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                      }`}
+                    >
+                      FIFA World Cup Only
+                    </button>
+                  </div>
+                  <label className="mt-2 flex cursor-pointer items-center gap-2 text-[10px] text-[#8c95b2]">
+                    <input
+                      type="checkbox"
+                      checked={settings.autoSimDisabledToArchive ?? true}
+                      onChange={(e) =>
+                        updateSetting('autoSimDisabledToArchive', e.target.checked)
+                      }
+                      className="accent-[#7c5cff]"
+                    />
+                    Auto-simulate disabled competitions silently to Archive Games
+                  </label>
                 </div>
               </div>
             </div>

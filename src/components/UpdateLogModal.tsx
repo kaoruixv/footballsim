@@ -4,6 +4,7 @@ import {
   CURRENT_APP_VERSION,
   UPDATE_LOGS,
   UpdateLogTag,
+  formatVersionBadge,
 } from '../data/changelog';
 
 interface UpdateLogModalProps {
@@ -21,14 +22,21 @@ const TAG_STYLES: Record<UpdateLogTag, string> = {
   FIX: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
 };
 
-function compareVersions(a: string, b: string): number {
-  const pa = a.split('.').map((n) => parseInt(n, 10) || 0);
-  const pb = b.split('.').map((n) => parseInt(n, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
-    if (diff !== 0) return diff;
-  }
-  return 0;
+const LEGACY_VERSION_MAP: Record<string, string> = {
+  '2.4.0': 'Alpha 0.4.0',
+  '2.3.0': 'Alpha 0.3.0',
+  '2.2.0': 'Alpha 0.2.0',
+  '2.1.0': 'Alpha 0.1.0',
+};
+
+function isVersionEntryNew(entryVersion: string, lastSeenVersion: string | null): boolean {
+  if (lastSeenVersion === null) return entryVersion === CURRENT_APP_VERSION;
+  const normalizedSeen = LEGACY_VERSION_MAP[lastSeenVersion] ?? lastSeenVersion;
+  const seenIdx = UPDATE_LOGS.findIndex((e) => e.version === normalizedSeen);
+  const entryIdx = UPDATE_LOGS.findIndex((e) => e.version === entryVersion);
+  if (entryIdx === -1) return false;
+  if (seenIdx === -1) return entryIdx === 0;
+  return entryIdx < seenIdx;
 }
 
 export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
@@ -53,7 +61,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-white">Chronicle Pitch Update Logs</h2>
                 <span className="rounded bg-[#7c5cff]/25 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[#c7b8ff]">
-                  v{CURRENT_APP_VERSION}
+                  {formatVersionBadge(CURRENT_APP_VERSION)}
                 </span>
               </div>
               <p className="text-[11px] text-[#8c95b2]">
@@ -73,10 +81,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {UPDATE_LOGS.map((entry) => {
-            const isNew =
-              lastSeenVersion === null
-                ? entry.version === CURRENT_APP_VERSION
-                : compareVersions(entry.version, lastSeenVersion) > 0;
+            const isNew = isVersionEntryNew(entry.version, lastSeenVersion);
             return (
               <div
                 key={entry.version}
@@ -89,7 +94,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
                 <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono-num text-xs font-extrabold text-white">
-                      v{entry.version}
+                      {formatVersionBadge(entry.version)}
                     </span>
                     <span className="text-xs font-semibold text-[#d9def0]">
                       — {entry.title}
@@ -123,8 +128,8 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
         <div className="flex items-center justify-between gap-3 border-t border-[#2a3147] bg-[#181c2b] px-5 py-3">
           <span className="text-[11px] text-[#8c95b2]">
             {hasUnread
-              ? `New updates in v${CURRENT_APP_VERSION} awaiting acknowledgement.`
-              : `You are up to date (v${CURRENT_APP_VERSION}).`}
+              ? `New updates in ${formatVersionBadge(CURRENT_APP_VERSION)} awaiting acknowledgement.`
+              : `You are up to date (${formatVersionBadge(CURRENT_APP_VERSION)}).`}
           </span>
           <div className="flex items-center gap-2">
             <button

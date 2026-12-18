@@ -239,3 +239,91 @@ export function describeTwoLegTiebreakers(
     ? `Aggregate -> ${etStage} -> Penalties (p) (Away Goals Abolished)`
     : `Aggregate -> ${etStage} -> Penalties (p)`;
 }
+
+export interface DisciplinaryRuleProfile {
+  cardsExist: boolean;
+  yellowThresholdForBan: number | null;
+  amnestyStage: 'NONE' | 'AFTER_GROUPS' | 'AFTER_QF';
+  wipeSingleYellowsEnteringFinals: boolean;
+  violentConductTwoMatchProb: number;
+  summaryLabel: string;
+}
+
+/**
+ * Era- & region-accurate yellow/red card suspension rules:
+ * - Pre-1970: No yellow/red cards (verbal cautions & expulsions only)
+ * - 1970–1973: Cards introduced, direct red = ban, no 2-yellow accumulation yet
+ * - 1974+: Yellow accumulation triggers 1-match ban (3 yellows in UEFA 2012–2019 quals; 2 yellows otherwise)
+ * - Single-yellow amnesty: none <= 1985; after Group Stage (1986–2007/2009); after QF (Euro 2008+, WC 2010+, Copa 2019+)
+ */
+export function getEraDisciplinaryRules(
+  type: CompetitionType = 'WORLD_CUP',
+  year = 2026,
+  confederation?: Confederation,
+  isQualifying = false
+): DisciplinaryRuleProfile {
+  if (year < 1970) {
+    return {
+      cardsExist: false,
+      yellowThresholdForBan: null,
+      amnestyStage: 'NONE',
+      wipeSingleYellowsEnteringFinals: true,
+      violentConductTwoMatchProb: year >= 1930 ? 0.18 : 0,
+      summaryLabel: 'Pre-1970 Era: Verbal Cautions & Expulsions Only (No Yellow Cards)',
+    };
+  }
+  if (year < 1974) {
+    return {
+      cardsExist: true,
+      yellowThresholdForBan: null,
+      amnestyStage: 'NONE',
+      wipeSingleYellowsEnteringFinals: true,
+      violentConductTwoMatchProb: 0.2,
+      summaryLabel: '1970 Card Intro: Direct Red = Ban (No Yellow Accumulation)',
+    };
+  }
+
+  if (isQualifying) {
+    const threshold =
+      confederation === 'UEFA' && year >= 2012 && year <= 2019 ? 3 : 2;
+    return {
+      cardsExist: true,
+      yellowThresholdForBan: threshold,
+      amnestyStage: 'NONE',
+      wipeSingleYellowsEnteringFinals: true,
+      violentConductTwoMatchProb: 0.22,
+      summaryLabel:
+        threshold === 3
+          ? 'UEFA Qualifying: 3 Yellows = 1-Match Ban · Red = 1–2 Match Ban'
+          : 'Qualifying: 2 Yellows = 1-Match Ban · Red = 1–2 Match Ban',
+    };
+  }
+
+  let amnestyStage: 'NONE' | 'AFTER_GROUPS' | 'AFTER_QF' = 'AFTER_GROUPS';
+  if (year <= 1985) {
+    amnestyStage = 'NONE';
+  } else if (
+    (type === 'EUROS' && year >= 2008) ||
+    (type === 'WORLD_CUP' && year >= 2010) ||
+    (type === 'COPA_AMERICA' && year >= 2019) ||
+    (type !== 'WORLD_CUP' && type !== 'EUROS' && type !== 'COPA_AMERICA' && year >= 2010)
+  ) {
+    amnestyStage = 'AFTER_QF';
+  }
+
+  const amnestyText =
+    amnestyStage === 'NONE'
+      ? 'No Knockout Card Wipe'
+      : amnestyStage === 'AFTER_QF'
+        ? 'Single Yellows Wiped After QF'
+        : 'Single Yellows Wiped After Groups';
+
+  return {
+    cardsExist: true,
+    yellowThresholdForBan: 2,
+    amnestyStage,
+    wipeSingleYellowsEnteringFinals: true,
+    violentConductTwoMatchProb: 0.22,
+    summaryLabel: `2 Yellows = 1-Match Ban · ${amnestyText}`,
+  };
+}

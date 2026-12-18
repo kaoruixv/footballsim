@@ -38,6 +38,7 @@ import {
   TimelineState,
   TournamentGroup,
   TournamentSize,
+  WorldCupSizeMode,
 } from '../types';
 import {
   GroupStandingsCard,
@@ -69,9 +70,12 @@ import {
   getHistoricalTournamentSize,
   getNextCompetitionYear,
   getScheduledActivitiesForYear,
+  isCompetitionEnabledInSettings,
   isCompetitionScheduledInYear,
+  resolveWorldCupSizeForYear,
 } from '../engine/schedule';
 import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getEraDisciplinaryRules } from '../engine/rules';
 import {
   getHistoricalFinalsDraw,
   getHistoricalQualifyingDraw,
@@ -144,6 +148,7 @@ interface TournamentViewProps {
   onResumeOngoingTournament: (tournamentId: string) => void;
   onStartCalendarActivity: (activity: ScheduledCalendarActivity) => void;
   onSimCurrentYearWindow: () => void;
+  onOpenCustomBuilder?: () => void;
 }
 
 interface CrossGroupRankingRow {
@@ -553,6 +558,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onResumeOngoingTournament,
   onStartCalendarActivity,
   onSimCurrentYearWindow,
+  onOpenCustomBuilder,
 }) => {
   const [selectedComp, setSelectedComp] = useState<CompetitionType>('WORLD_CUP');
   const [selectedHosts, setSelectedHosts] = useState<string[]>([]);
@@ -738,6 +744,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
   const isKnockoutStage = (st: Match['stage']) =>
     st === 'PLAYOFF' ||
+    st === 'R128' ||
+    st === 'R64' ||
     st === 'R32' ||
     st === 'R16' ||
     st === 'QF' ||
@@ -829,10 +837,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
     const meta = COMPETITION_META[selectedComp];
     const histSize =
-      selectedComp === 'WORLD_CUP' &&
-      state.currentYear >= 2030 &&
-      state.settings.enable64TeamWorldCup2030
-        ? 64
+      selectedComp === 'WORLD_CUP'
+        ? resolveWorldCupSizeForYear(state.currentYear, eligibleForComp.length, state.settings)
         : getHistoricalTournamentSize(
             selectedComp,
             state.currentYear,
@@ -853,7 +859,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
         ? histSize
         : Math.min(manualSize, Math.max(4, eligibleForComp.length));
-    const supportsQualsInYear = competitionSupportsQualifiersInYear(selectedComp, state.currentYear);
+    const supportsQualsInYear = competitionSupportsQualifiersInYear(
+      selectedComp,
+      state.currentYear,
+      activeDrawMode
+    );
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
     const useQualsNow = withQualifications && canRunQuals;
     const activeCuratedSpec =
@@ -887,7 +897,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               Select Competition, Hold Host Congress Ballot &amp; Launch Qualifiers
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {onOpenCustomBuilder && (
+              <button
+                type="button"
+                onClick={onOpenCustomBuilder}
+                className="flex items-center gap-1.5 rounded border border-[#7c5cff]/50 bg-[#7c5cff]/15 px-3 py-1.5 text-xs font-bold text-[#d8ceff] hover:bg-[#7c5cff]/25"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Custom Cups (4–128T)
+              </button>
+            )}
             {[1, 2, 4].map((d) => (
               <button
                 key={d}
@@ -936,15 +956,22 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       const count = getEligibleNations(nations, comp, state.currentYear).length;
                       const minReq = comp === 'FINALISSIMA' ? 2 : 4;
                       const hasEnoughTeams = count >= minReq;
+                      const compEnabled = isCompetitionEnabledInSettings(comp, state.settings);
                       const inCycle =
                         !strictCycles ||
-                        isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId);
+                        isCompetitionScheduledInYear(
+                          comp,
+                          state.currentYear,
+                          state.scenarioId,
+                          Boolean(state.settings.disableNationsLeague),
+                          state.startYear
+                        );
                       const alreadyPlayed = strictCycles && playedThisYear.has(comp);
-                      const disabled = !hasEnoughTeams || !inCycle || alreadyPlayed;
+                      const disabled = !hasEnoughTeams || !inCycle || alreadyPlayed || !compEnabled;
                       const active = selectedComp === comp;
                       const nextYear =
                         !inCycle && strictCycles
-                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId)
+                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId, state.startYear)
                           : null;
                       return (
                         <button
@@ -973,7 +1000,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             />
                             <span className="truncate text-[11px] font-semibold">{m.shortLabel}</span>
                           </span>
-                          {alreadyPlayed ? (
+                          {!compEnabled ? (
+                            <span className="shrink-0 rounded bg-[#23293d] px-1 py-0.5 font-mono-num text-[9px] text-[#707999]">
+                              Off
+                            </span>
+                          ) : alreadyPlayed ? (
                             <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 font-mono-num text-[9px] font-bold text-emerald-300">
                               Done
                             </span>
@@ -999,13 +1030,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               const calendarActivities = getScheduledActivitiesForYear(
                 state.currentYear,
                 state.scenarioId,
-                Boolean(state.settings.disableNationsLeague)
+                Boolean(state.settings.disableNationsLeague),
+                {
+                  startYear: state.startYear,
+                  disabledCompetitions: state.settings.disabledCompetitions,
+                  customTemplates: state.customTemplates,
+                }
               ).filter((act) => {
                 const alreadyOngoing = ongoingList.some(
-                  (ot) => ot.type === act.type && ot.year === act.finalsYear
+                  (ot) =>
+                    ot.type === act.type &&
+                    ot.year === act.finalsYear &&
+                    (!act.customTemplateId || ot.customTemplateId === act.customTemplateId)
                 );
                 const alreadyFinished = state.tournaments.some(
-                  (ft) => ft.type === act.type && ft.year === act.finalsYear
+                  (ft) =>
+                    ft.type === act.type &&
+                    ft.year === act.finalsYear &&
+                    (!act.customTemplateId || ft.customTemplateId === act.customTemplateId)
                 );
                 return !alreadyOngoing && !alreadyFinished;
               });
@@ -1061,12 +1103,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                   {futureMultiYearActivities.map((act) => (
                     <div
-                      key={`${act.type}_${act.finalsYear}_${act.phase}`}
+                      key={`${act.type}_${act.customTemplateId ?? 'std'}_${act.finalsYear}_${act.phase}`}
                       className="fm-card rounded-md p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-white">
-                          {act.finalsYear} {COMPETITION_META[act.type].shortLabel}
+                          {act.finalsYear} {act.customName ?? COMPETITION_META[act.type].shortLabel}
                         </span>
                         <span className="rounded bg-[#7c5cff]/20 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-[#c5b8ff]">
                           {act.phase === 'LEAGUE_PHASE' ? 'UNL' : 'QUALS'}
@@ -1481,11 +1523,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       Start From Full Qualification Campaign
                     </div>
                     <div className="text-[11px] text-[#8c95b2]">
-                      {selectedComp === 'WORLD_CUP' && state.currentYear <= 1930
-                        ? 'World Cups in 1930 and earlier used direct FIFA invitation (qualifying began in 1934).'
-                        : canRunQuals
-                          ? `${eligibleForComp.length} eligible nations compete in regional qualifying for ${effectiveSize} Finals spots.`
-                          : 'Eligible pool fits directly into Finals format.'}
+                      {selectedComp === 'WORLD_CUP' && state.currentYear <= 1930 && activeDrawMode === 'HISTORICAL_DRAW'
+                        ? '1930 Historical Draw uses the real 13 FIFA-invited nations (switch to Seeded Pots for alternate qualifiers).'
+                        : selectedComp === 'WORLD_CUP' && state.currentYear <= 1930 && !useQualsNow && canRunQuals
+                          ? 'Unchecked = FIFA Direct Invitation weighted by steamship travel distance to host. Check to run full alternate qualifiers.'
+                          : canRunQuals
+                            ? `${eligibleForComp.length} eligible nations compete in regional qualifying for ${effectiveSize} Finals spots.`
+                            : 'Eligible pool fits directly into Finals format.'}
                     </div>
                   </div>
                   <input
@@ -1689,11 +1733,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   setSelectedZoneIdx(0);
                   setInspectRoundIdx(null);
                   const launchSize: TournamentSize | 'AUTO' =
-                    selectedComp === 'WORLD_CUP' &&
-                    state.currentYear >= 2030 &&
-                    state.settings.enable64TeamWorldCup2030 &&
-                    (activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize)
-                      ? 64
+                    selectedComp === 'WORLD_CUP' && activeDrawMode !== 'HISTORICAL_DRAW'
+                      ? resolveWorldCupSizeForYear(
+                          state.currentYear,
+                          eligibleForComp.length,
+                          state.settings
+                        )
                       : activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
                         ? 'AUTO'
                         : manualSize;
@@ -1722,11 +1767,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 disabled={!selectedPlayable}
                 onClick={() => {
                   const launchSize: TournamentSize | 'AUTO' =
-                    selectedComp === 'WORLD_CUP' &&
-                    state.currentYear >= 2030 &&
-                    state.settings.enable64TeamWorldCup2030 &&
-                    (activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize)
-                      ? 64
+                    selectedComp === 'WORLD_CUP' && activeDrawMode !== 'HISTORICAL_DRAW'
+                      ? resolveWorldCupSizeForYear(
+                          state.currentYear,
+                          eligibleForComp.length,
+                          state.settings
+                        )
                       : activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
                         ? 'AUTO'
                         : manualSize;
@@ -2019,6 +2065,94 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="PLAYOFF_MATCH">Extra Tiebreaker Playoff Match</option>
                 </select>
               </div>
+              <div className="mt-2.5 border-t border-[#23293d] pt-2">
+                <label className="mb-1 block text-[11px] font-semibold text-[#c3cbe0]">
+                  World Cup Sizing Mode
+                </label>
+                <select
+                  aria-label="Mid-Save World Cup Sizing Mode"
+                  value={state.settings.worldCupSizeMode ?? (state.settings.useHistoricalSize === false ? 'FIXED' : 'HISTORICAL_ERA')}
+                  onChange={(e) => {
+                    const mode = e.target.value as WorldCupSizeMode;
+                    onUpdateSettings({ worldCupSizeMode: mode, useHistoricalSize: mode !== 'FIXED' });
+                  }}
+                  className="w-full rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white"
+                >
+                  <option value="HISTORICAL_ERA">Historical Timeline (8/12 → 16 → 24 → 32 → 48)</option>
+                  <option value="DYNAMIC_MEMBERSHIP">Dynamic by Active FIFA Members</option>
+                  <option value="CUSTOM_TIMELINE">Custom Expansion Schedule</option>
+                  <option value="FIXED">Fixed Size ({state.settings.worldCupSize}T)</option>
+                </select>
+              </div>
+              <div className="mt-2.5 border-t border-[#23293d] pt-2">
+                <div className="mb-1 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#c3cbe0]">Active Competitions</span>
+                  <span className="text-[10px] text-[#707999]">
+                    {19 - (state.settings.disabledCompetitions?.length ?? 0)}/19
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onUpdateSettings({ disabledCompetitions: [] })}
+                    className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
+                      (state.settings.disabledCompetitions?.length ?? 0) === 0
+                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                    }`}
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onUpdateSettings({
+                        disabledCompetitions: [
+                          'NATIONS_LEAGUE', 'CONFED_CUP', 'FINALISSIMA', 'OLYMPICS', 'BRITISH_HOME',
+                          'ARAB_CUP', 'EAFF_CUP', 'BALTIC_CUP', 'AFF_CUP', 'GULF_CUP', 'COSAFA_CUP', 'CECAFA_CUP',
+                        ],
+                      })
+                    }
+                    className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
+                      (state.settings.disabledCompetitions?.length ?? 0) === 12
+                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                    }`}
+                  >
+                    WC + Major
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onUpdateSettings({
+                        disabledCompetitions: [
+                          'EUROS', 'COPA_AMERICA', 'GOLD_CUP', 'AFCON', 'ASIAN_CUP', 'OFC_CUP',
+                          'NATIONS_LEAGUE', 'CONFED_CUP', 'FINALISSIMA', 'OLYMPICS', 'BRITISH_HOME',
+                          'ARAB_CUP', 'EAFF_CUP', 'BALTIC_CUP', 'AFF_CUP', 'GULF_CUP', 'COSAFA_CUP', 'CECAFA_CUP',
+                        ],
+                      })
+                    }
+                    className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
+                      (state.settings.disabledCompetitions?.length ?? 0) === 18
+                        ? 'border-amber-400 bg-amber-500/20 text-amber-200'
+                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                    }`}
+                  >
+                    WC Only
+                  </button>
+                </div>
+                <label className="mt-1.5 flex cursor-pointer items-center gap-1.5 text-[10px] text-[#8c95b2]">
+                  <input
+                    type="checkbox"
+                    checked={state.settings.autoSimDisabledToArchive ?? true}
+                    onChange={(e) =>
+                      onUpdateSettings({ autoSimDisabledToArchive: e.target.checked })
+                    }
+                    className="accent-[#7c5cff]"
+                  />
+                  Auto-sim disabled cups silently to Archive
+                </label>
+              </div>
             </div>
 
             <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3 text-[11px] text-[#8c95b2]">
@@ -2061,7 +2195,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           : subTab;
 
   const stagesPresent: Match['stage'][] = (
-    ['R32', 'R16', 'QF', 'SF', 'FINAL'] as Match['stage'][]
+    ['R128', 'R64', 'R32', 'R16', 'QF', 'SF', 'FINAL'] as Match['stage'][]
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
   const thirdPlaceMatch = t.knockoutMatches.find((m) => m.stage === 'THIRD');
 
@@ -2191,8 +2325,33 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   {t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel}
                 </span>
               )}
+              <span className="rounded bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-200">
+                {getEraDisciplinaryRules(t.type, t.year, undefined, t.status === 'QUALIFYING').summaryLabel}
+              </span>
             </div>
             <h2 className="mt-1 text-xl font-extrabold text-white">{t.name}</h2>
+            {Object.keys(t.suspendedPlayerKeys ?? {}).length > 0 && t.status !== 'FINISHED' && (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-rose-200">
+                <span className="font-bold uppercase tracking-wider text-rose-400">
+                  Suspended Next Match:
+                </span>
+                {Object.entries(t.suspendedPlayerKeys ?? {})
+                  .slice(0, 8)
+                  .map(([key, rem]) => {
+                    const [nid, pName] = key.split('::');
+                    return (
+                      <span
+                        key={key}
+                        className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5"
+                      >
+                        <NationFlag nation={nations[nid]} year={t.year} size="xs" />
+                        <span>{pName}</span>
+                        <span className="font-mono-num text-rose-300">({rem}M)</span>
+                      </span>
+                    );
+                  })}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -4132,8 +4291,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             ? '1st to Final Group'
                             : fmt === 'WINNERS_TO_FINAL'
                               ? '1st Final · 2nd 3rd-Place'
-                              : gCnt === 12
-                                ? 'Top 2 + 8 best 3rd'
+                              : gCnt === 32
+                                ? 'Top 2 to R64'
+                                : gCnt === 24
+                                  ? 'Top 2 + 16 best 3rd to R64'
+                                  : gCnt === 16 && standings.length >= 6
+                                    ? 'Top 4 to R64'
+                                    : gCnt === 12
+                                      ? 'Top 2 + 8 best 3rd'
                                 : gCnt === 6 && !hasFirstStage && fmt !== 'SECOND_GROUP_STAGE_4X3'
                                   ? 'Top 2 + 4 best 3rd'
                                   : gCnt === 3
@@ -4336,20 +4501,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">
-          <div className="overflow-x-auto rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+          <div className="max-h-[78vh] overflow-x-auto overflow-y-auto rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
             <div className="flex min-w-[780px] gap-4">
               {stagesPresent.map((stage) => {
                 const stageMatches = t.knockoutMatches.filter((m) => m.stage === stage);
                 const label =
-                  stage === 'R32'
-                    ? 'Round of 32'
-                    : stage === 'R16'
-                      ? 'Round of 16'
-                      : stage === 'QF'
-                        ? 'Quarter-Finals'
-                        : stage === 'SF'
-                          ? 'Semi-Finals'
-                          : 'Final';
+                  stage === 'R128'
+                    ? 'Round of 128'
+                    : stage === 'R64'
+                      ? 'Round of 64'
+                      : stage === 'R32'
+                        ? 'Round of 32'
+                        : stage === 'R16'
+                          ? 'Round of 16'
+                          : stage === 'QF'
+                            ? 'Quarter-Finals'
+                            : stage === 'SF'
+                              ? 'Semi-Finals'
+                              : 'Final';
                 return (
                   <div key={stage} className="flex min-w-[180px] flex-1 flex-col">
                     <div className="mb-2.5 border-b border-[#2a3147] pb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-[#8c95b2]">

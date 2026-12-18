@@ -152,11 +152,17 @@ export const MatchCard: React.FC<MatchCardProps> = ({
               key={idx}
               className="inline-flex items-center gap-1 text-[#9ca5c2]"
             >
-              <span
-                className={`inline-block h-2.5 w-1.5 rounded-[1px] ${
-                  c.type === 'RED' ? 'bg-rose-500' : 'bg-amber-400'
-                }`}
-              />
+              {c.type === 'RED' && (year ?? 2026) < 1970 ? (
+                <span className="rounded bg-rose-500/20 px-1 text-[8px] font-extrabold text-rose-300">
+                  EXP
+                </span>
+              ) : (
+                <span
+                  className={`inline-block h-2.5 w-1.5 rounded-[1px] ${
+                    c.type === 'RED' ? 'bg-rose-500' : 'bg-amber-400'
+                  }`}
+                />
+              )}
               <span className={c.type === 'RED' ? 'font-semibold text-rose-300' : ''}>
                 {c.playerName}
               </span>

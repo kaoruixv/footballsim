@@ -1,4 +1,13 @@
-import { CompetitionType, Confederation, ScheduledCalendarActivity, TournamentSize } from '../types';
+import {
+  CompetitionType,
+  Confederation,
+  CustomTournamentTemplate,
+  ScheduledCalendarActivity,
+  SimSettings,
+  TournamentSize,
+  WcExpansionMilestone,
+  WorldCupSizeMode,
+} from '../types';
 
 const COPA_YEARS = new Set([
   1916, 1917, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926, 1927, 1929, 1935, 1937, 1939,
@@ -59,15 +68,17 @@ export function isCompetitionScheduledInYear(
   type: CompetitionType,
   year: number,
   scenarioId?: string,
-  disableNationsLeague = false
+  disableNationsLeague = false,
+  startYear?: number
 ): boolean {
   if (type === 'NATIONS_LEAGUE' && disableNationsLeague) return false;
   switch (type) {
     case 'WORLD_CUP':
       return (
         (year >= 1930 && year % 4 === 2) ||
-        ((scenarioId === 'early_1910' || scenarioId === 'birth_1904') &&
-          year >= 1910 &&
+        (((scenarioId === 'early_1910' || scenarioId === 'birth_1904') ||
+          (startYear !== undefined && startYear < 1930)) &&
+          year >= 1906 &&
           year % 4 === 2)
       );
     case 'EUROS':
@@ -121,16 +132,19 @@ export function isCompetitionScheduledInYear(
       return (year >= 1997 && year % 2 === 1) || year === 1998 || year === 2000 || year === 2002 || year === 2004 || year === 2006 || year === 2008 || year === 2016 || year === 2018 || year === 2022 || year === 2024;
     case 'CECAFA_CUP':
       return CECAFA_EARLY.has(year) || (year >= 2027 && year % 2 === 1);
+    case 'CUSTOM':
+      return false;
   }
 }
 
 export function getNextCompetitionYear(
   type: CompetitionType,
   fromYear: number,
-  scenarioId?: string
+  scenarioId?: string,
+  startYear?: number
 ): number | null {
   for (let y = fromYear + 1; y <= 2100; y++) {
-    if (isCompetitionScheduledInYear(type, y, scenarioId)) return y;
+    if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear)) return y;
   }
   return null;
 }
@@ -138,10 +152,11 @@ export function getNextCompetitionYear(
 export function getScheduledCompetitionsForYear(
   year: number,
   scenarioId?: string,
-  disableNationsLeague = false
+  disableNationsLeague = false,
+  startYear?: number
 ): CompetitionType[] {
   return ALL_COMPETITIONS.filter((c) =>
-    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague)
+    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague, startYear)
   );
 }
 
@@ -157,8 +172,16 @@ export function getCompetitionCalendarWindow(
 } {
   switch (type) {
     case 'WORLD_CUP':
-      if (finalsYear <= 1930) {
-        return { finalsYear, qualStartYear: finalsYear, qualEndYear: finalsYear, label: `Finals (${finalsYear})` };
+      if (finalsYear === 1930) {
+        return { finalsYear, qualStartYear: finalsYear - 1, qualEndYear: finalsYear, label: `Finals (${finalsYear}) · Optional Quals` };
+      }
+      if (finalsYear < 1930) {
+        return {
+          finalsYear,
+          qualStartYear: finalsYear - 1,
+          qualEndYear: finalsYear,
+          label: `Qualifiers (${finalsYear - 1}–${finalsYear})`,
+        };
       }
       if (finalsYear <= 1938) {
         return {
@@ -281,7 +304,9 @@ export function getQualificationMatchYear(
 
   switch (type) {
     case 'WORLD_CUP': {
-      if (finalsYear <= 1930) return finalsYear;
+      if (finalsYear <= 1930) {
+        return totalRounds > 1 && round === totalRounds ? finalsYear : finalsYear - 1;
+      }
       if (finalsYear <= 1938) {
         return totalRounds > 1 && round === totalRounds ? finalsYear : finalsYear - 1;
       }
@@ -347,6 +372,8 @@ export function getQualificationMatchYear(
     case 'EAFF_CUP':
     case 'NATIONS_LEAGUE':
       return finalsYear - 1;
+    case 'CUSTOM':
+      return finalsYear - 1;
     default:
       return finalsYear;
   }
@@ -363,19 +390,35 @@ const UPCOMING_QUAL_TYPES = new Set<CompetitionType>([
   'EAFF_CUP',
 ]);
 
+export function isCompetitionEnabledInSettings(
+  type: CompetitionType,
+  settings?: Partial<SimSettings>
+): boolean {
+  if (type === 'NATIONS_LEAGUE' && settings?.disableNationsLeague) return false;
+  if (settings?.disabledCompetitions?.includes(type)) return false;
+  return true;
+}
+
 export function getScheduledActivitiesForYear(
   year: number,
   scenarioId?: string,
-  disableNationsLeague = false
+  disableNationsLeague = false,
+  opts?: {
+    startYear?: number;
+    disabledCompetitions?: CompetitionType[];
+    customTemplates?: CustomTournamentTemplate[];
+  }
 ): ScheduledCalendarActivity[] {
+  const disabledSet = new Set(opts?.disabledCompetitions ?? []);
   const out: ScheduledCalendarActivity[] = [];
   for (const comp of ALL_COMPETITIONS) {
-    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague)) {
+    if (disabledSet.has(comp)) continue;
+    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear)) {
       out.push({
         type: comp,
         finalsYear: year,
         phase: 'FINALS',
-        windowLabel: comp === 'NATIONS_LEAGUE' ? `Finals (${year})` : `Finals (${year})`,
+        windowLabel: `Finals (${year})`,
         spanLabel: String(year),
       });
     }
@@ -384,9 +427,10 @@ export function getScheduledActivitiesForYear(
   const seenUpcoming = new Set<CompetitionType>();
   for (let futureY = year + 1; futureY <= year + 4; futureY++) {
     for (const comp of ALL_COMPETITIONS) {
+      if (disabledSet.has(comp)) continue;
       if (seenUpcoming.has(comp)) continue;
-      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague)) continue;
-      if (comp === 'WORLD_CUP' && futureY <= 1930) continue;
+      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear)) continue;
+      if (comp === 'WORLD_CUP' && futureY === 1930) continue;
       if (comp === 'OLYMPICS' && futureY <= 1952) continue;
       const win = getCompetitionCalendarWindow(comp, futureY);
       if (comp === 'NATIONS_LEAGUE') {
@@ -419,10 +463,114 @@ export function getScheduledActivitiesForYear(
     }
   }
 
+  for (const tpl of opts?.customTemplates ?? []) {
+    if (!tpl.enabled) continue;
+    const isFinalsYear =
+      tpl.cycleYears === null
+        ? year === tpl.firstYear
+        : year >= tpl.firstYear && (year - tpl.firstYear) % tpl.cycleYears === 0;
+    if (isFinalsYear) {
+      out.push({
+        type: 'CUSTOM',
+        finalsYear: year,
+        phase: 'FINALS',
+        windowLabel: `Finals (${year})`,
+        spanLabel: String(year),
+        customTemplateId: tpl.id,
+        customName: tpl.name,
+      });
+    } else if (tpl.hasQualifications) {
+      const nextFinals = year + 1;
+      const nextIsFinals =
+        tpl.cycleYears === null
+          ? nextFinals === tpl.firstYear
+          : nextFinals >= tpl.firstYear && (nextFinals - tpl.firstYear) % tpl.cycleYears === 0;
+      if (nextIsFinals) {
+        out.push({
+          type: 'CUSTOM',
+          finalsYear: nextFinals,
+          phase: 'QUALIFYING',
+          windowLabel: `Qualifiers (${year})`,
+          spanLabel: String(nextFinals),
+          customTemplateId: tpl.id,
+          customName: tpl.name,
+        });
+      }
+    }
+  }
+
   return out;
 }
 
-const VALID_SIZES_DESC: TournamentSize[] = [64, 48, 32, 24, 16, 12, 8, 4];
+const VALID_SIZES_DESC: TournamentSize[] = [128, 96, 64, 48, 32, 24, 16, 12, 8, 4];
+
+export const DEFAULT_CUSTOM_WC_EXPANSION: WcExpansionMilestone[] = [
+  { fromYear: 1904, size: 8 },
+  { fromYear: 1922, size: 16 },
+  { fromYear: 1982, size: 24 },
+  { fromYear: 1998, size: 32 },
+  { fromYear: 2026, size: 48 },
+  { fromYear: 2034, size: 64 },
+];
+
+export function resolveWorldCupSizeForYear(
+  year: number,
+  eligibleCount: number,
+  settings?: Partial<SimSettings>
+): TournamentSize {
+  const mode: WorldCupSizeMode =
+    settings?.worldCupSizeMode ??
+    (settings?.useHistoricalSize === false ? 'FIXED' : 'HISTORICAL_ERA');
+
+  if (mode === 'FIXED') {
+    return clampTournamentSize(settings?.worldCupSize ?? 32, eligibleCount);
+  }
+  if (mode === 'DYNAMIC_MEMBERSHIP') {
+    const raw: TournamentSize =
+      eligibleCount < 20
+        ? 8
+        : eligibleCount < 35
+          ? 12
+          : eligibleCount < 65
+            ? 16
+            : eligibleCount < 110
+              ? 24
+              : eligibleCount < 170
+                ? 32
+                : eligibleCount < 205
+                  ? 48
+                  : 64;
+    return clampTournamentSize(raw, eligibleCount);
+  }
+  if (mode === 'CUSTOM_TIMELINE') {
+    const milestones = [...(
+      settings?.customWcExpansion?.length
+        ? settings.customWcExpansion
+        : DEFAULT_CUSTOM_WC_EXPANSION
+    )].sort((a, b) => a.fromYear - b.fromYear);
+    let chosen: TournamentSize = milestones[0]?.size ?? 16;
+    for (const m of milestones) {
+      if (m.fromYear <= year) chosen = m.size;
+    }
+    return clampTournamentSize(chosen, eligibleCount);
+  }
+  // HISTORICAL_ERA
+  const raw: TournamentSize =
+    year <= 1914
+      ? eligibleCount < 20
+        ? 8
+        : 12
+      : year <= 1978
+        ? 16
+        : year <= 1994
+          ? 24
+          : year <= 2022
+            ? 32
+            : year >= 2030 && settings?.enable64TeamWorldCup2030
+              ? 64
+              : 48;
+  return clampTournamentSize(raw, eligibleCount);
+}
 
 export function clampTournamentSize(
   desired: number,

@@ -13,6 +13,11 @@ import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { ArchiveGamesView } from './components/ArchiveGamesView';
 import { UpdateLogModal } from './components/UpdateLogModal';
+import {
+  CustomTournamentModal,
+  loadGlobalCustomTemplates,
+  saveGlobalCustomTemplates,
+} from './components/CustomTournamentModal';
 import { CURRENT_APP_VERSION, UPDATE_LOG_STORAGE_KEY } from './data/changelog';
 import { SCENARIO_PRESETS } from './data/scenarios';
 import { applyStartSaveEloSwing } from './data/historicalStrengths';
@@ -23,6 +28,7 @@ import {
 import {
   CompetitionType,
   Confederation,
+  CustomTournamentTemplate,
   DrawMode,
   HostVoteResult,
   Match,
@@ -40,11 +46,14 @@ import {
   applyDisciplinaryCardUpdates,
   applyGeopoliticalEvent,
   applyMatchPrestigeBoost,
+  applyStageTransitionCardAmnesty,
   buildKnockoutBracket,
   calibrateNationsForYear,
   clampElo,
   COMPETITION_META,
+  competitionSupportsQualifiersInYear,
   computeNationsLeagueStandings,
+  createCustomTournamentFromTemplate,
   createInitialState,
   createTournament,
   drawQualificationPlayoffs,
@@ -71,7 +80,12 @@ import {
   swapQualificationZoneTeams,
   syncFifaAffiliations,
 } from './engine/simulator';
-import { getScheduledCompetitionsForYear } from './engine/schedule';
+import {
+  getScheduledActivitiesForYear,
+  getScheduledCompetitionsForYear,
+  isCompetitionEnabledInSettings,
+  resolveWorldCupSizeForYear,
+} from './engine/schedule';
 import { getHistoricalQualifyingDraw, getHistoricalFinalsDraw } from './data/historicalDraws';
 import { createCustomYearState } from './engine/worldBuilder';
 
@@ -89,6 +103,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     ongoingTournaments: Array.isArray(raw.ongoingTournaments) ? raw.ongoingTournaments : [],
     chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [],
     activeTournament: raw.activeTournament ?? null,
+    customTemplates: Array.isArray(raw.customTemplates) ? raw.customTemplates : loadGlobalCustomTemplates(),
     settings: {
       chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
       hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 75,
@@ -100,7 +115,10 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
         s.worldCupSize === 16 ||
         s.worldCupSize === 24 ||
         s.worldCupSize === 32 ||
-        s.worldCupSize === 48
+        s.worldCupSize === 48 ||
+        s.worldCupSize === 64 ||
+        s.worldCupSize === 96 ||
+        s.worldCupSize === 128
           ? s.worldCupSize
           : 16,
       useHistoricalSize: s.useHistoricalSize ?? true,
@@ -111,6 +129,10 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
       strictCompetitionCycles: s.strictCompetitionCycles ?? true,
       strengthDriftRate: typeof s.strengthDriftRate === 'number' ? s.strengthDriftRate : 45,
       eloMeanReversion: s.eloMeanReversion ?? true,
+      worldCupSizeMode: s.worldCupSizeMode,
+      customWcExpansion: s.customWcExpansion,
+      disabledCompetitions: Array.isArray(s.disabledCompetitions) ? s.disabledCompetitions : [],
+      autoSimDisabledToArchive: s.autoSimDisabledToArchive ?? true,
     },
   };
 }
@@ -154,6 +176,7 @@ export default function App() {
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
   const [selectedNationId, setSelectedNationId] = useState<string | null>(null);
   const [archiveTournamentId, setArchiveTournamentId] = useState<string | null>(null);
+  const [showCustomModal, setShowCustomModal] = useState(false);
   const [latestHostVote, setLatestHostVote] = useState<HostVoteResult | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [lastSeenVersion, setLastSeenVersion] = useState<string | null>(() => {
@@ -339,7 +362,11 @@ export default function App() {
         showToast(`Timeline year set to ${clamped} (rankings & titles calibrated for ${clamped})`);
         return updated;
       }
-      const updated = processEventsUpToYear({ ...prev, currentYear: clamped }, clamped);
+      const withBg =
+        clamped > prev.currentYear && clamped - prev.currentYear <= 30
+          ? autoSimDisabledCompetitionsForYears(prev, prev.currentYear, clamped - 1)
+          : prev;
+      const updated = processEventsUpToYear({ ...withBg, currentYear: clamped }, clamped);
       showToast(`Timeline year set to ${clamped}`);
       return updated;
     });
@@ -474,11 +501,115 @@ export default function App() {
     });
   };
 
+  const autoSimDisabledCompetitionsForYears = (
+    draft: TimelineState,
+    fromYear: number,
+    toYearInclusive: number
+  ): TimelineState => {
+    if (draft.settings.autoSimDisabledToArchive === false || toYearInclusive < fromYear) {
+      return draft;
+    }
+    let cur = draft;
+    for (let y = fromYear; y <= toYearInclusive; y++) {
+      cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
+      const warActive =
+        !cur.settings.ignoreWw2Pause &&
+        cur.events.some(
+          (e) => e.type === 'WAR_PAUSE' && e.enabled && y >= e.year && y <= e.year + 4
+        );
+      if (warActive) continue;
+      const ww2BlocksWc1946 =
+        !cur.settings.ignoreWw2Pause &&
+        y === 1946 &&
+        cur.events.some((e) => e.type === 'WAR_PAUSE' && e.enabled && e.year >= 1939 && e.year <= 1945);
+
+      const scheduled = getScheduledCompetitionsForYear(
+        y,
+        cur.scenarioId,
+        Boolean(cur.settings.disableNationsLeague),
+        cur.startYear
+      ).filter(
+        (c) =>
+          !isCompetitionEnabledInSettings(c, cur.settings) &&
+          !(ww2BlocksWc1946 && c === 'WORLD_CUP')
+      );
+
+      for (const comp of scheduled) {
+        if (
+          cur.tournaments.some((tr) => tr.year === y && tr.type === comp) ||
+          (cur.ongoingTournaments ?? []).some((tr) => tr.year === y && tr.type === comp) ||
+          (cur.activeTournament?.year === y && cur.activeTournament?.type === comp)
+        ) {
+          continue;
+        }
+        const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
+        const res = runFullTournamentInstant(
+          y,
+          comp,
+          cur.nations,
+          cur.settings,
+          undefined,
+          competitionSupportsQualifiersInYear(comp, y),
+          recentHosts,
+          'SEEDED_POTS',
+          undefined,
+          [],
+          cur.tournaments
+        );
+        if (res) {
+          cur = {
+            ...cur,
+            nations: res.updatedNations,
+            tournaments: [...cur.tournaments, res.tournament],
+          };
+        }
+      }
+    }
+    return cur;
+  };
+
   const handleAdvanceYear = (delta: number) => {
     setState((prev) => {
       const nextYear = prev.currentYear + delta;
-      return processEventsUpToYear({ ...prev, currentYear: nextYear }, nextYear);
+      const simmed =
+        delta > 0
+          ? autoSimDisabledCompetitionsForYears(prev, prev.currentYear, nextYear - 1)
+          : prev;
+      return processEventsUpToYear({ ...simmed, currentYear: nextYear }, nextYear);
     });
+  };
+
+  const handleJumpToNextEvent = () => {
+    let landedYear: number | null = null;
+    setState((prev) => {
+      const maxSearch = Math.min(2100, prev.currentYear + 20);
+      let targetY: number | null = null;
+      for (let y = prev.currentYear + 1; y <= maxSearch; y++) {
+        const acts = getScheduledActivitiesForYear(
+          y,
+          prev.scenarioId,
+          Boolean(prev.settings.disableNationsLeague),
+          {
+            startYear: prev.startYear,
+            disabledCompetitions: prev.settings.disabledCompetitions,
+            customTemplates: prev.customTemplates,
+          }
+        );
+        if (acts.length > 0) {
+          targetY = y;
+          break;
+        }
+      }
+      if (targetY === null) return prev;
+      landedYear = targetY;
+      const simmed = autoSimDisabledCompetitionsForYears(prev, prev.currentYear, targetY - 1);
+      return processEventsUpToYear({ ...simmed, currentYear: targetY }, targetY);
+    });
+    if (landedYear !== null) {
+      showToast(`Jumped to ${landedYear} next scheduled event`);
+    } else {
+      showToast('No enabled scheduled competitions in the next 20 years.');
+    }
   };
 
   const handleSimDecade = () => {
@@ -516,21 +647,30 @@ export default function App() {
         const scheduled = getScheduledCompetitionsForYear(
           y,
           cur.scenarioId,
-          Boolean(cur.settings.disableNationsLeague)
-        ).filter((c) => autoCycleComps.has(c) && !(ww2BlocksWc1946 && c === 'WORLD_CUP'));
+          Boolean(cur.settings.disableNationsLeague),
+          cur.startYear
+        ).filter((c) => !(ww2BlocksWc1946 && c === 'WORLD_CUP'));
         for (const comp of scheduled) {
+          const enabledInCal = isCompetitionEnabledInSettings(comp, cur.settings);
+          if (!enabledInCal && cur.settings.autoSimDisabledToArchive === false) continue;
+          if (enabledInCal && !autoCycleComps.has(comp)) continue;
           if (cur.tournaments.some((tr) => tr.year === y && tr.type === comp)) continue;
           const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
+          const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
+          const explicitSz =
+            comp === 'WORLD_CUP'
+              ? resolveWorldCupSizeForYear(y, activeCount, cur.settings)
+              : undefined;
           const res = runFullTournamentInstant(
             y,
             comp,
             cur.nations,
             cur.settings,
             undefined,
-            true,
+            competitionSupportsQualifiersInYear(comp, y),
             recentHosts,
             'SEEDED_POTS',
-            undefined,
+            explicitSz,
             [],
             cur.tournaments
           );
@@ -540,23 +680,25 @@ export default function App() {
               ...cur,
               nations: res.updatedNations,
               tournaments: [...cur.tournaments, res.tournament],
-              chronicle: [
-                ...cur.chronicle,
-                {
-                  id: `t_log_${res.tournament.id}`,
-                  year: res.tournament.year,
-                  kind: 'TOURNAMENT',
-                  title: res.tournament.name,
-                  summary: res.tournament.headline,
-                  tournamentId: res.tournament.id,
-                  competitionType: res.tournament.type,
-                  championId: res.tournament.championId ?? undefined,
-                  runnerUpId: res.tournament.runnerUpId ?? undefined,
-                  hostId: res.tournament.hostId,
-                  hostIds: getTournamentHostIds(res.tournament),
-                  highlights: res.tournament.highlights,
-                },
-              ],
+              chronicle: enabledInCal
+                ? [
+                    ...cur.chronicle,
+                    {
+                      id: `t_log_${res.tournament.id}`,
+                      year: res.tournament.year,
+                      kind: 'TOURNAMENT',
+                      title: res.tournament.name,
+                      summary: res.tournament.headline,
+                      tournamentId: res.tournament.id,
+                      competitionType: res.tournament.type,
+                      championId: res.tournament.championId ?? undefined,
+                      runnerUpId: res.tournament.runnerUpId ?? undefined,
+                      hostId: res.tournament.hostId,
+                      hostIds: getTournamentHostIds(res.tournament),
+                      highlights: res.tournament.highlights,
+                    },
+                  ]
+                : cur.chronicle,
             };
           }
         }
@@ -575,6 +717,7 @@ export default function App() {
       const nations = cloneNations(prev.nations);
       const hostIds = getTournamentHostIds(t);
 
+      let nextT = t;
       const updatedZones = t.qualificationZones.map((zone, zIdx) => {
         if (zIdx !== zoneIndex) return zone;
         const unplayedMds = zone.groups
@@ -589,6 +732,7 @@ export default function App() {
             for (const m of g.matches) {
               if (!m.played && (m.matchday ?? 1) === targetMd) {
                 const curG = { ...g, matches: [...updatedMatches, ...g.matches.slice(updatedMatches.length)] };
+                const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
                 const res = simulateQualificationGroupMatch(
                   curG,
                   m,
@@ -597,10 +741,13 @@ export default function App() {
                   t.year,
                   prev.settings,
                   t.type,
-                  zone.confederation
+                  zone.confederation,
+                  nextT.strengthSnapshot,
+                  suspendedSet
                 );
                 if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
                 if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
+                nextT = applyDisciplinaryCardUpdates(nextT, res.updatedMatch, { confederation: zone.confederation });
                 updatedMatches.push(res.updatedMatch);
               } else {
                 updatedMatches.push(m);
@@ -611,7 +758,7 @@ export default function App() {
         };
       });
 
-      return { ...prev, nations, activeTournament: { ...t, qualificationZones: updatedZones } };
+      return { ...prev, nations, activeTournament: { ...nextT, qualificationZones: updatedZones } };
     });
   };
 
@@ -648,6 +795,7 @@ export default function App() {
       const nations = cloneNations(prev.nations);
       const hostIds = getTournamentHostIds(t);
 
+      let nextT = t;
       const updatedZones = t.qualificationZones.map((zone, zIdx) => {
         if (zIdx !== zoneIndex) return zone;
         const simulated = {
@@ -660,6 +808,7 @@ export default function App() {
                 continue;
               }
               const curG = { ...g, matches: [...updatedMatches, ...g.matches.slice(updatedMatches.length)] };
+              const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
               const res = simulateQualificationGroupMatch(
                 curG,
                 m,
@@ -668,10 +817,13 @@ export default function App() {
                 t.year,
                 prev.settings,
                 t.type,
-                zone.confederation
+                zone.confederation,
+                nextT.strengthSnapshot,
+                suspendedSet
               );
               if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
               if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
+              nextT = applyDisciplinaryCardUpdates(nextT, res.updatedMatch, { confederation: zone.confederation });
               updatedMatches.push(res.updatedMatch);
             }
             return { ...g, matches: updatedMatches };
@@ -692,7 +844,7 @@ export default function App() {
         return simulated;
       });
 
-      return { ...prev, nations, activeTournament: { ...t, qualificationZones: updatedZones } };
+      return { ...prev, nations, activeTournament: { ...nextT, qualificationZones: updatedZones } };
     });
     if (advancedLabel) showToast(advancedLabel);
   };
@@ -704,6 +856,7 @@ export default function App() {
       const nations = cloneNations(prev.nations);
       const hostIds = getTournamentHostIds(t);
 
+      let nextT = t;
       let updatedZones = t.qualificationZones;
       for (let roundGuard = 0; roundGuard < 7; roundGuard++) {
         updatedZones = updatedZones.map((zone) => {
@@ -717,6 +870,7 @@ export default function App() {
                   continue;
                 }
                 const curG = { ...g, matches: [...updatedMatches, ...g.matches.slice(updatedMatches.length)] };
+                const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
                 const res = simulateQualificationGroupMatch(
                   curG,
                   m,
@@ -725,10 +879,13 @@ export default function App() {
                   t.year,
                   prev.settings,
                   t.type,
-                  zone.confederation
+                  zone.confederation,
+                  nextT.strengthSnapshot,
+                  suspendedSet
                 );
                 if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
                 if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
+                nextT = applyDisciplinaryCardUpdates(nextT, res.updatedMatch, { confederation: zone.confederation });
                 updatedMatches.push(res.updatedMatch);
               }
               return { ...g, matches: updatedMatches };
@@ -749,7 +906,7 @@ export default function App() {
         if (updatedZones.every((z) => isZoneQualifyingDone(z))) break;
       }
 
-      return { ...prev, nations, activeTournament: { ...t, qualificationZones: updatedZones } };
+      return { ...prev, nations, activeTournament: { ...nextT, qualificationZones: updatedZones } };
     });
   };
 
@@ -769,6 +926,7 @@ export default function App() {
       if (!t || t.status !== 'QUALIFYING' || !t.playoffMatches) return prev;
       const nations = cloneNations(prev.nations);
       const hostIds = getTournamentHostIds(t);
+      let nextT = t;
       let po = propagateQualificationPlayoffs(t.playoffMatches);
       const hasUnplayedSemis = po.some(
         (m) => m.id.startsWith('PS_') && !m.played && m.homeId && m.awayId
@@ -776,9 +934,11 @@ export default function App() {
       const targetPrefix = hasUnplayedSemis ? 'PS_' : 'PF_';
       po = po.map((m) => {
         if (!m.id.startsWith(targetPrefix) || m.played || !m.homeId || !m.awayId) return m;
-        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, undefined, t.strengthSnapshot);
+        const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
+        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
+        nextT = applyDisciplinaryCardUpdates(nextT, res.updatedMatch);
         return res.updatedMatch;
       });
       po = propagateQualificationPlayoffs(po);
@@ -787,7 +947,7 @@ export default function App() {
         ...prev,
         nations,
         activeTournament: {
-          ...t,
+          ...nextT,
           playoffMatches: po,
           playoffPhase: allDone ? 'DONE' : 'ACTIVE',
         },
@@ -910,14 +1070,18 @@ export default function App() {
           ? computeNationsLeagueStandings(t, prev.nations)
           : t.nationsLeagueStandings;
       const ko = buildKnockoutBracket(t, prev.nations);
-      return {
-        ...prev,
-        activeTournament: {
+      const nextWithAmnesty = applyStageTransitionCardAmnesty(
+        {
           ...t,
           nationsLeagueStandings: unlStandings,
           status: 'KNOCKOUT',
           knockoutMatches: ko,
         },
+        'GROUPS_TO_KO'
+      );
+      return {
+        ...prev,
+        activeTournament: nextWithAmnesty,
       };
     });
   };
@@ -929,7 +1093,7 @@ export default function App() {
       const nations = cloneNations(prev.nations);
 
       let ko = propagateKnockoutWinners(t.knockoutMatches);
-      const stageOrder: Match['stage'][] = ['R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'];
+      const stageOrder: Match['stage'][] = ['R128', 'R64', 'R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'];
       const nextStage = stageOrder.find((st) =>
         ko.some((m) => m.stage === st && !m.played && m.homeId && m.awayId)
       );
@@ -954,6 +1118,9 @@ export default function App() {
 
       ko = propagateKnockoutWinners(ko);
       nextT = { ...nextT, knockoutMatches: ko };
+      if (stagesToPlay.includes('QF')) {
+        nextT = applyStageTransitionCardAmnesty(nextT, 'AFTER_QF');
+      }
       const finalM = ko.find((m) => m.stage === 'FINAL');
       if (finalM?.played) {
         nextT = finalizeTournamentSummary(nextT, nations);
@@ -972,7 +1139,7 @@ export default function App() {
       const hostIds = getTournamentHostIds(t);
       let nextT = t;
       let ko = propagateKnockoutWinners(t.knockoutMatches);
-      const stages: Match['stage'][] = ['R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'];
+      const stages: Match['stage'][] = ['R128', 'R64', 'R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'];
       for (const st of stages) {
         ko = propagateKnockoutWinners(ko);
         ko = ko.map((m) => {
@@ -987,6 +1154,9 @@ export default function App() {
           }
           return m;
         });
+        if (st === 'QF') {
+          nextT = applyStageTransitionCardAmnesty(nextT, 'AFTER_QF');
+        }
       }
       nextT = finalizeTournamentSummary({ ...nextT, knockoutMatches: ko }, nations);
       return { ...prev, nations, activeTournament: nextT };
@@ -1084,7 +1254,10 @@ export default function App() {
   const handleStartCalendarActivity = (activity: ScheduledCalendarActivity) => {
     setState((prev) => {
       const existing = (prev.ongoingTournaments ?? []).find(
-        (o) => o.type === activity.type && o.year === activity.finalsYear
+        (o) =>
+          o.type === activity.type &&
+          o.year === activity.finalsYear &&
+          (!activity.customTemplateId || o.customTemplateId === activity.customTemplateId)
       );
       if (existing) {
         const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== existing.id);
@@ -1095,17 +1268,44 @@ export default function App() {
         };
       }
       const withEvents = processEventsUpToYear(prev, prev.currentYear);
+
+      if (activity.type === 'CUSTOM' && activity.customTemplateId) {
+        const tpl = (withEvents.customTemplates ?? []).find((x) => x.id === activity.customTemplateId);
+        if (!tpl) {
+          showToast('Custom tournament template not found.');
+          return withEvents;
+        }
+        const customCreated = createCustomTournamentFromTemplate(
+          activity.finalsYear,
+          tpl,
+          withEvents.nations,
+          withEvents.settings,
+          withEvents.tournaments
+        );
+        if (!customCreated) {
+          showToast('Not enough active nations for this custom tournament.');
+          return withEvents;
+        }
+        showToast(`Started ${customCreated.name} (${activity.windowLabel})`);
+        return { ...withEvents, activeTournament: customCreated };
+      }
+
       const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
       const withQuals = activity.phase === 'QUALIFYING';
       const hasHistorical = withQuals
         ? Boolean(getHistoricalQualifyingDraw(activity.type, activity.finalsYear))
         : Boolean(getHistoricalFinalsDraw(activity.type, activity.finalsYear));
       const dMode: DrawMode = hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
+      const activeCount = Object.values(withEvents.nations).filter((n) => n.active).length;
+      const wcSize =
+        activity.type === 'WORLD_CUP' && dMode !== 'HISTORICAL_DRAW'
+          ? resolveWorldCupSizeForYear(activity.finalsYear, activeCount, withEvents.settings)
+          : 'AUTO';
       const created = createTournament(
         activity.finalsYear,
         activity.type,
         withEvents.nations,
-        'AUTO',
+        wcSize,
         undefined,
         withQuals,
         undefined,
@@ -1125,6 +1325,55 @@ export default function App() {
       }
       showToast(`Started ${created.name} (${activity.windowLabel})`);
       return { ...withEvents, activeTournament: created };
+    });
+  };
+
+  const handleLaunchCustomTemplate = (template: CustomTournamentTemplate) => {
+    setState((prev) => {
+      const withEvents = processEventsUpToYear(prev, prev.currentYear);
+      const created = createCustomTournamentFromTemplate(
+        withEvents.currentYear,
+        template,
+        withEvents.nations,
+        withEvents.settings,
+        withEvents.tournaments
+      );
+      if (!created) {
+        showToast('Not enough eligible active nations for this custom tournament.');
+        return withEvents;
+      }
+      showToast(`Launched ${created.name}`);
+      return { ...withEvents, activeTournament: created };
+    });
+  };
+
+  const handleSaveCustomTemplate = (template: CustomTournamentTemplate) => {
+    setState((prev) => {
+      const existing = prev.customTemplates ?? [];
+      const next = existing.some((t) => t.id === template.id)
+        ? existing.map((t) => (t.id === template.id ? template : t))
+        : [...existing, template];
+      saveGlobalCustomTemplates(next);
+      return { ...prev, customTemplates: next };
+    });
+    showToast(`Saved template "${template.name}"`);
+  };
+
+  const handleDeleteCustomTemplate = (templateId: string) => {
+    setState((prev) => {
+      const next = (prev.customTemplates ?? []).filter((t) => t.id !== templateId);
+      saveGlobalCustomTemplates(next);
+      return { ...prev, customTemplates: next };
+    });
+  };
+
+  const handleToggleCustomTemplateEnabled = (templateId: string) => {
+    setState((prev) => {
+      const next = (prev.customTemplates ?? []).map((t) =>
+        t.id === templateId ? { ...t, enabled: !t.enabled } : t
+      );
+      saveGlobalCustomTemplates(next);
+      return { ...prev, customTemplates: next };
     });
   };
 
@@ -1795,7 +2044,19 @@ export default function App() {
           hasUnreadUpdates={hasUnreadUpdates}
           currentVersion={CURRENT_APP_VERSION}
         />
-        <UpdateLogModal
+        <CustomTournamentModal
+        open={showCustomModal}
+        currentYear={state.currentYear}
+        nations={state.nations}
+        savedTemplates={state.customTemplates ?? []}
+        onClose={() => setShowCustomModal(false)}
+        onLaunchTemplate={handleLaunchCustomTemplate}
+        onSaveTemplate={handleSaveCustomTemplate}
+        onDeleteTemplate={handleDeleteCustomTemplate}
+        onToggleTemplateEnabled={handleToggleCustomTemplateEnabled}
+      />
+
+      <UpdateLogModal
           open={showUpdateLog}
           lastSeenVersion={lastSeenVersion}
           onAcknowledge={handleAcknowledgeUpdates}
@@ -1833,6 +2094,7 @@ export default function App() {
           }}
           onOpenScenarios={() => setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
+          onJumpToNextEvent={handleJumpToNextEvent}
           onSimDecade={handleSimDecade}
           onContinueAction={continueAction}
           continueLabel={continueLabel}
@@ -1876,6 +2138,7 @@ export default function App() {
               onInspectNation={(id) => setSelectedNationId(id)}
               onInspectTournament={(id) => setArchiveTournamentId(id)}
               onRecordHostVote={handleRecordHostVote}
+              onOpenCustomBuilder={() => setShowCustomModal(true)}
             />
           )}
 
@@ -1962,6 +2225,18 @@ export default function App() {
         nations={state.nations}
         onClose={() => setArchiveTournamentId(null)}
         onInspectNation={(id) => setSelectedNationId(id)}
+      />
+
+      <CustomTournamentModal
+        open={showCustomModal}
+        currentYear={state.currentYear}
+        nations={state.nations}
+        savedTemplates={state.customTemplates ?? []}
+        onClose={() => setShowCustomModal(false)}
+        onLaunchTemplate={handleLaunchCustomTemplate}
+        onSaveTemplate={handleSaveCustomTemplate}
+        onDeleteTemplate={handleDeleteCustomTemplate}
+        onToggleTemplateEnabled={handleToggleCustomTemplateEnabled}
       />
 
       <UpdateLogModal

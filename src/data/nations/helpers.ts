@@ -43,6 +43,7 @@ export const emptyTitles = (): Record<CompetitionType, number> => ({
   GULF_CUP: 0,
   COSAFA_CUP: 0,
   CECAFA_CUP: 0,
+  CUSTOM: 0,
 });
 
 export function mkNation(

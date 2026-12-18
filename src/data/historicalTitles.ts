@@ -955,7 +955,7 @@ export function getNationTournamentRecordSummary(
     if (third?.winnerId === entityId) return 5;
     if (tr.knockoutMatches.some((m) => (m.stage === 'SF' || m.stage === 'THIRD') && (m.homeId === entityId || m.awayId === entityId))) return 4;
     if (tr.knockoutMatches.some((m) => m.stage === 'QF' && (m.homeId === entityId || m.awayId === entityId))) return 3;
-    if (tr.knockoutMatches.some((m) => (m.stage === 'R16' || m.stage === 'R32') && (m.homeId === entityId || m.awayId === entityId))) return 2;
+    if (tr.knockoutMatches.some((m) => (m.stage === 'R16' || m.stage === 'R32' || m.stage === 'R64' || m.stage === 'R128') && (m.homeId === entityId || m.awayId === entityId))) return 2;
     return 1;
   };
 

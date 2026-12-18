@@ -28,6 +28,7 @@ interface TopBarProps {
   onOpenStartPage?: () => void;
   onOpenScenarios: () => void;
   onChangeYear: (newYear: number) => void;
+  onJumpToNextEvent?: () => void;
   onSimDecade: () => void;
   onContinueAction?: () => void;
   continueLabel?: string;
@@ -41,6 +42,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenStartPage,
   onOpenScenarios,
   onChangeYear,
+  onJumpToNextEvent,
   onSimDecade,
   onContinueAction,
   continueLabel,
@@ -150,6 +152,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           <Save className="h-3.5 w-3.5" />
           Save
         </button>
+
+        {onJumpToNextEvent && (
+          <button
+            onClick={onJumpToNextEvent}
+            title="Jump to the next year with an enabled competition or qualifier"
+            className="flex items-center gap-1 whitespace-nowrap rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/20"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Next Event</span>
+          </button>
+        )}
 
         <button
           onClick={onSimDecade}

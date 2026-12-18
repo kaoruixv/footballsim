@@ -19,7 +19,8 @@ export type CompetitionType =
   | 'AFF_CUP'
   | 'GULF_CUP'
   | 'COSAFA_CUP'
-  | 'CECAFA_CUP';
+  | 'CECAFA_CUP'
+  | 'CUSTOM';
 
 export type NamePoolId =
   | 'BRITISH'
@@ -99,7 +100,37 @@ export interface MatchStats {
   manOfTheMatch?: { name: string; teamId: string; rating: number };
 }
 
-export type TournamentSize = 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64;
+export type TournamentSize = 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 | 96 | 128;
+
+export type WorldCupSizeMode =
+  | 'HISTORICAL_ERA'
+  | 'DYNAMIC_MEMBERSHIP'
+  | 'CUSTOM_TIMELINE'
+  | 'FIXED';
+
+export interface WcExpansionMilestone {
+  fromYear: number;
+  size: TournamentSize;
+}
+
+export interface CustomTournamentTemplate {
+  id: string;
+  name: string;
+  shortLabel: string;
+  teamCount: TournamentSize;
+  finalsFormat: 'STANDARD_GROUPS' | 'STRAIGHT_KNOCKOUT' | 'SWISS_LEAGUE';
+  groupSize?: 3 | 4 | 6 | 8;
+  eligibilityMode: 'ALL_FIFA' | 'CONFEDERATIONS' | 'CUSTOM_NATIONS';
+  allowedConfederations?: Confederation[];
+  customNationIds?: string[];
+  hasQualifications: boolean;
+  confederationSlots?: Partial<Record<Confederation, number>>;
+  hostMode: 'AUTO_VOTE' | 'MANUAL';
+  manualHostIds?: string[];
+  cycleYears: number | null;
+  firstYear: number;
+  enabled: boolean;
+}
 
 export type FinalsFormatType =
   | 'STANDARD_GROUPS'
@@ -130,6 +161,8 @@ export type DrawMode = 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 export interface CompletedQualRound {
   round: number;
   label: string;
+  customTemplateId?: string;
+  customConfig?: CustomTournamentTemplate;
   groups: TournamentGroup[];
   drawPots?: DrawPot[];
   byeTeamIds?: string[];
@@ -198,7 +231,7 @@ export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
   id: string;
-  stage: 'QUAL' | 'PLAYOFF' | 'GROUP' | 'R32' | 'R16' | 'QF' | 'SF' | 'THIRD' | 'FINAL';
+  stage: 'QUAL' | 'PLAYOFF' | 'GROUP' | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'SF' | 'THIRD' | 'FINAL';
   groupName?: string;
   zoneName?: string;
   matchday?: number;
@@ -270,6 +303,8 @@ export interface QualificationZone {
   formatLabel?: string;
   isDoubleLeg?: boolean;
   isKnockoutTies?: boolean;
+  customTemplateId?: string;
+  customConfig?: CustomTournamentTemplate;
   groups: TournamentGroup[];
   qualifiedIds: string[];
   currentRound?: number;
@@ -382,6 +417,8 @@ export interface Tournament {
   suspendedPlayerKeys?: Record<string, number>;
   yellowCardCounts?: Record<string, number>;
   strengthSnapshot?: Record<string, number>;
+  customTemplateId?: string;
+  customConfig?: CustomTournamentTemplate;
   groups: TournamentGroup[];
   knockoutMatches: Match[];
   status: 'QUALIFYING' | 'GROUPS' | 'KNOCKOUT' | 'FINISHED';
@@ -464,6 +501,10 @@ export interface SimSettings {
   finalsFormatOverride?: FinalsFormatOverride;
   disableNationsLeague?: boolean;
   enable64TeamWorldCup2030?: boolean; // Predicted 2030+ 64-team World Cup reformation
+  worldCupSizeMode?: WorldCupSizeMode;
+  customWcExpansion?: WcExpansionMilestone[];
+  disabledCompetitions?: CompetitionType[];
+  autoSimDisabledToArchive?: boolean;
 }
 
 export interface ScenarioPreset {
@@ -487,6 +528,8 @@ export interface ScheduledCalendarActivity {
   phase: 'QUALIFYING' | 'LEAGUE_PHASE' | 'FINALS';
   windowLabel: string;
   spanLabel: string;
+  customTemplateId?: string;
+  customName?: string;
 }
 
 export interface TimelineState {
@@ -503,5 +546,6 @@ export interface TimelineState {
   chronicle: ChronicleEntry[];
   settings: SimSettings;
   playerRatingOffsets?: Record<string, number>;
+  customTemplates?: CustomTournamentTemplate[];
   yearlyPlayerPerf?: Record<string, { goals: number; assists: number; motm: number; apps: number }>;
 }

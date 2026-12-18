@@ -63,7 +63,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
   });
 
   const stagesPresent: Match['stage'][] = (
-    ['R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'] as Match['stage'][]
+    ['R128', 'R64', 'R32', 'R16', 'QF', 'SF', 'THIRD', 'FINAL'] as Match['stage'][]
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
 
   return (

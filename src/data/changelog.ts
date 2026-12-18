@@ -12,12 +12,47 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '2.4.0';
+export const CURRENT_APP_VERSION = 'Beta 0.5.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
+
+export function formatVersionBadge(version: string): string {
+  return version.startsWith('Alpha') || version.startsWith('Beta') ? version : `v${version}`;
+}
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
   {
-    version: '2.4.0',
+    version: 'Beta 0.5.0',
+    date: 'Dec 2026',
+    title: 'Custom Tournament Builder (Up to 128 Teams), Dynamic Travel/Climate Advantage & Era Card Rules',
+    highlights: [
+      {
+        tag: 'UI',
+        text: 'Added Custom Tournament & Template Builder supporting 4 to 128 teams (R128/R64), custom group/Swiss/knockout structures, confederation or invited pools, optional qualifiers, recurring calendar cycles, and JSON template import/export.',
+      },
+      {
+        tag: 'ENGINE',
+        text: 'Added Dynamic Home, Transoceanic Travel & Climate/Altitude Advantage (steamship ocean-voyage penalties in 1904–1938, prop/jet era decay, altitude & tropical heat acclimatization, and distance-weighted pre-1934 FIFA invitation acceptance).',
+      },
+      {
+        tag: 'ENGINE',
+        text: 'Implemented Era- & Region-Accurate Disciplinary Suspensions (verbal expulsions only pre-1970, 2- vs 3-yellow qualifier thresholds by confederation/era, single-yellow wipes after Group Stage in 1986–2007 and after Quarter-Finals in 2008+/WC 2010+, and bans enforced across Qualifiers, Playoffs, and Finals).',
+      },
+      {
+        tag: 'FIX',
+        text: 'Enabled optional Qualification Campaigns in pre-1930 alternate World Cups (e.g. 1922) and automatic 4-year pre-1930 WC cycles in early custom-year saves, while preserving 1930 Historical Invitation mode.',
+      },
+      {
+        tag: 'UI',
+        text: 'Added Competition Calendar Filter (e.g. "World Cup Only", toggleable mid-save) with silent background simulation of disabled cups directly into Archive Games, plus Progressive World Cup Expansion modes.',
+      },
+      {
+        tag: 'DATA',
+        text: 'Legal Peacetime Borders Policy: WWII Axis wartime occupation/puppet border changes are excluded so pre-war FIFA associations (Czechoslovakia, Yugoslavia, Austria) retain continuous legal peacetime borders.',
+      },
+    ],
+  },
+  {
+    version: 'Alpha 0.4.0',
     date: 'Dec 2026',
     title: 'Match Simulation Balance, Career Age Curves & Update Logs',
     highlights: [
@@ -44,7 +79,7 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     ],
   },
   {
-    version: '2.3.0',
+    version: 'Alpha 0.3.0',
     date: 'Dec 2026',
     title: 'Authentic Confederation & Era Pot Seeding Overhaul',
     highlights: [
@@ -67,7 +102,7 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     ],
   },
   {
-    version: '2.2.0',
+    version: 'Alpha 0.2.0',
     date: 'Dec 2026',
     title: '10-Team H2H Matrix & Clickable Fixture Editor',
     highlights: [
@@ -82,7 +117,7 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     ],
   },
   {
-    version: '2.1.0',
+    version: 'Alpha 0.1.0',
     date: 'Dec 2026',
     title: 'Historical Elo v6, Archive Games & Starting Page',
     highlights: [

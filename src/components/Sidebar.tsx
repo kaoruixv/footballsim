@@ -10,6 +10,7 @@ import {
   Archive,
   Sparkles,
 } from 'lucide-react';
+import { formatVersionBadge } from '../data/changelog';
 
 export type NavScreen =
   | 'TOURNAMENT'
@@ -161,7 +162,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               )}
               {currentVersion && (
                 <span className="font-mono-num text-[10px] text-[#707999]">
-                  v{currentVersion}
+                  {formatVersionBadge(currentVersion)}
                 </span>
               )}
             </span>

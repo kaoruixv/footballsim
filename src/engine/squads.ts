@@ -459,8 +459,8 @@ export function generateMatchStats(
   const homeCorners = Math.max(1, Math.round(homeShots * 0.38 + Math.random() * 2));
   const awayCorners = Math.max(1, Math.round(awayShots * 0.38 + Math.random() * 2));
 
-  const homeYellows = Math.floor(Math.random() * 4);
-  const awayYellows = Math.floor(Math.random() * 4);
+  const homeYellows = year < 1970 ? 0 : Math.floor(Math.random() * 4);
+  const awayYellows = year < 1970 ? 0 : Math.floor(Math.random() * 4);
   const homeReds = forcedReds ? forcedReds.home : Math.random() < 0.015 ? 1 : 0;
   const awayReds = forcedReds ? forcedReds.away : Math.random() < 0.015 ? 1 : 0;
 

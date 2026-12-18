@@ -79,10 +79,10 @@ export const MASTER_HISTORICAL_EVENTS: GeopoliticalEvent[] = [
   {
     id: 'm_anschluss_1938',
     year: 1938,
-    title: 'Anschluss Suspends Austria',
-    description: 'Austria is annexed prior to the 1938 World Cup and ceases independent FIFA play until 1945.',
+    title: 'Anschluss Suspends Austria (Optional WWII Event)',
+    description: 'Optional WWII occupation event: disabled by default under the Legal Peacetime Borders policy so Austria retains continuous FIFA status.',
     type: 'DISSOLVE',
-    enabled: true,
+    enabled: false,
     triggered: false,
     targetIds: ['austria'],
     spawnIds: [],
@@ -90,10 +90,10 @@ export const MASTER_HISTORICAL_EVENTS: GeopoliticalEvent[] = [
   {
     id: 'm_czech_occup_1939',
     year: 1939,
-    title: 'Occupation of Czechoslovakia',
-    description: 'Czechoslovakia is dissolved during WWII occupation and does not compete until restored in 1945.',
+    title: 'Occupation of Czechoslovakia (Optional WWII Event)',
+    description: 'Optional WWII occupation event: disabled by default under the Legal Peacetime Borders policy so Czechoslovakia remains active.',
     type: 'DISSOLVE',
-    enabled: true,
+    enabled: false,
     triggered: false,
     targetIds: ['czechoslovakia'],
     spawnIds: [],
@@ -133,10 +133,10 @@ export const MASTER_HISTORICAL_EVENTS: GeopoliticalEvent[] = [
   {
     id: 'm_post_ww2_restoration_1945',
     year: 1945,
-    title: 'Post-WWII Restoration of Austria & Czechoslovakia',
-    description: 'Austria and Czechoslovakia resume independent international football following the end of World War II.',
+    title: 'Post-WWII Restoration of Austria & Czechoslovakia (Optional)',
+    description: 'Restores Austria and Czechoslovakia if optional WWII occupation events were enabled.',
     type: 'CREATE',
-    enabled: true,
+    enabled: false,
     triggered: false,
     spawnIds: ['austria', 'czechoslovakia'],
   },
@@ -625,13 +625,6 @@ export function createCustomYearState(
       }
       if (startYear >= 1918 && startYear < 1946) {
         blocked.add('russia');
-      }
-      if (startYear >= 1938 && startYear <= 1944) {
-        blocked.add('austria');
-      }
-      if (startYear >= 1939 && startYear <= 1944) {
-        blocked.add('czechoslovakia');
-        if (nations['czechoslovakia']) nations['czechoslovakia'].active = false;
       }
       if (startYear >= 1940 && startYear <= 1990) {
         blocked.add('estonia');
