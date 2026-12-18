@@ -166,7 +166,7 @@ export const NationModal: React.FC<NationModalProps> = ({
               <div className="text-[10px] text-[#707999]">Hosting</div>
               <div className="font-mono-num text-xs font-bold text-[#c5b8ff]">
                 {prestige.hostPts.toFixed(1)}
-                <span className="text-[10px] font-normal text-[#707999]"> / 6</span>
+                <span className="text-[10px] font-normal text-[#707999]"> / 3</span>
               </div>
             </div>
             <div className="rounded bg-[#181c2b] p-2">

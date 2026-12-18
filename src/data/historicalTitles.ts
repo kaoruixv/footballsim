@@ -690,10 +690,11 @@ export function computeNationPrestigeBreakdown(
   const rawContPts = Math.min(7, euroApps * 0.7) + Math.min(6, contFinals * 1.5) + simOtherContApps * 0.5;
   const continentalPts = Math.min(11, Math.round(rawContPts * 10) / 10);
 
-  // 4. Hosting Renown (max 6)
+  // 4. Hosting Renown (max 3 — modest nod with diminishing returns)
   let wcHosted = 0;
-  let wcHostPts = 0;
-  let contHostPts = 0;
+  let wcSoloCount = 0;
+  let wcJointCount = 0;
+  let contHostCount = 0;
 
   for (const [comp, hostMap] of Object.entries(HISTORICAL_HOSTS)) {
     const cType = comp as CompetitionType;
@@ -707,9 +708,10 @@ export function computeNationPrestigeBreakdown(
       if (!matched) continue;
       if (cType === 'WORLD_CUP') {
         wcHosted += 1;
-        wcHostPts += hostList.length > 1 ? 2.8 : 4.0;
+        if (hostList.length > 1) wcJointCount += 1;
+        else wcSoloCount += 1;
       } else if (MAJOR_CONTINENTAL_COMPS.has(cType)) {
-        contHostPts += 1.0;
+        contHostCount += 1;
       }
     }
   }
@@ -719,15 +721,26 @@ export function computeNationPrestigeBreakdown(
     if (!hList.includes(nation.id)) continue;
     if (tr.type === 'WORLD_CUP') {
       wcHosted += 1;
-      wcHostPts += hList.length > 1 ? 2.8 : 4.0;
+      if (hList.length > 1) wcJointCount += 1;
+      else wcSoloCount += 1;
     } else if (MAJOR_CONTINENTAL_COMPS.has(tr.type)) {
-      contHostPts += 1.0;
+      contHostCount += 1;
     }
   }
 
+  let wcHostPts = 0;
+  if (wcHosted > 0) {
+    if (wcSoloCount > 0) {
+      wcHostPts = 1.4 + (wcSoloCount - 1) * 0.35 + wcJointCount * 0.2;
+    } else {
+      wcHostPts = 0.85 + Math.max(0, wcJointCount - 1) * 0.2;
+    }
+  }
+  const contHostPts = contHostCount > 0 ? 0.3 + Math.max(0, contHostCount - 1) * 0.1 : 0;
+
   const hostPts = Math.min(
-    6,
-    Math.round((Math.min(5.0, wcHostPts) + Math.min(2.0, contHostPts)) * 10) / 10
+    3,
+    Math.round((Math.min(2.3, wcHostPts) + Math.min(0.7, contHostPts)) * 10) / 10
   );
 
   // 5. Global Standing / Elo Stature (max 18)

@@ -34,14 +34,14 @@ export const METRICS_GUIDE: MetricDoc[] = [
     category: 'RATINGS',
     name: 'National Team Prestige Index (0–100)',
     range: '0 – 100 (5 Historical & Dynamic Pillars)',
-    formula: 'Prestige = clamp(0, 100, Trophies(44) + WC_Pedigree(32) + Continental(11) + Hosting(6) + EloStature(18))',
+    formula: 'Prestige = clamp(0, 100, Trophies(44) + WC_Pedigree(32) + Continental(11) + Hosting(3) + EloStature(18))',
     summary:
       'Measures global football renown rather than trophies alone—combining silverware, World Cup Finals appearances and deep runs, continental finals reached, tournament hosting renown, and current + historical Elo stature.',
     details: [
       '1. Trophies (max 44): World Cups (10 for first 2, 8 beyond), Euros/Copa América (4.5), AFCON/Asian/Gold/OFC (2.0), Olympics (1.5), Confed/Nations League/Finalissima (1.2), British Home (0.1).',
       '2. World Cup Pedigree (max 32): +1.25 per Finals appearance (max 16) + deep runs (+6.0 Finals Runner-Up, +4.0 Semi-Final, +2.0 Quarter-Final, max 18), including pre-year historical draws & simulated campaigns.',
       '3. Continental Pedigree (max 11): Euros appearances (+0.7, max 7) + major continental runners-up (+1.5, max 6) + simulated continental appearances (+0.5).',
-      '4. Hosting Renown (max 6): World Cup solo host (+4.0) or co-host (+2.8) and major continental hosts (+1.0, cap 2.0).',
+      '4. Hosting Renown (max 3): Modest nod with strong diminishing returns — first World Cup solo host (+1.4) or co-host (+0.85), additional WCs (+0.35/+0.2, cap 2.3), and major continental hosts (+0.3 first, +0.1 additional, cap 0.7).',
       '5. Global Standing (max 18): Current Elo stature (0–12 above 1350) + top-3 historical era prominence up to timeline year (0–6 above 1480). Grants up to +22 Elo composure in Finals knockouts.',
     ],
   },
@@ -73,7 +73,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     details: [
       'Compresses the effective Elo gap between heavyweights and minnows.',
       'Widens matchday form variance (Noise) so hot underdogs can out-shoot favorites.',
-      'Matches where an underdog wins against an opponent >=220 effective Elo stronger (including home/host advantage) are tagged UPSET — so balanced continental home wins like Colombia vs Argentina are treated naturally.',
+      'Upset & Shock Draw Detection (Home-Advantage-Free): Compares raw pre-match Elo and National Team Prestige (without home/host advantage) — flagging pure Elo giant-killings, historic pedigree upsets when a low-prestige nation defeats a footballing superpower, and shock draws against heavy favorites, while treating top-contender clashes (e.g. Colombia vs Argentina) naturally.',
     ],
     liveSettingNote: (s) =>
       `Active: Chaos = ${s.chaosLevel}% -> Elo gap scaled to ${Math.round((1 - (s.chaosLevel / 100) * 0.65) * 100)}%`,

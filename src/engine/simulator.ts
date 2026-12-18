@@ -820,42 +820,67 @@ function computeMatchEloAndNarrative(
   const eloDeltaHome = dampGain(home.elo, rawDeltaHome);
   const eloDeltaAway = dampGain(away.elo, -rawDeltaHome);
 
-  // Upset calculation is strictly home-advantage-free (uses raw pre-match Elo) and includes shock draws
+  // Upset calculation is strictly home-advantage-free (uses raw pre-match Elo + National Team Prestige) and includes shock draws
   const homePrestige = computeNationPrestige(home, match.matchYear ?? 2026);
   const awayPrestige = computeNationPrestige(away, match.matchYear ?? 2026);
-  const rawUnderdogGap =
-    winnerId === home.id
-      ? away.elo - home.elo
-      : winnerId === away.id
-        ? home.elo - away.elo
-        : 0;
-  const prestigeGap =
-    winnerId === home.id
-      ? awayPrestige - homePrestige
-      : winnerId === away.id
-        ? homePrestige - awayPrestige
-        : 0;
-  const rawDrawGap = winnerId === null && homeScore === awayScore ? Math.abs(home.elo - away.elo) : 0;
-  const drawPrestigeGap =
-    winnerId === null && homeScore === awayScore ? Math.abs(homePrestige - awayPrestige) : 0;
-  const isDrawUpset =
-    winnerId === null &&
-    homeScore === awayScore &&
-    ((rawDrawGap >= 270 && drawPrestigeGap >= 10) || rawDrawGap >= 340);
-  const isUpset =
-    isDrawUpset ||
-    (winnerId !== null &&
-      ((rawUnderdogGap >= 190 && prestigeGap >= 5) || rawUnderdogGap >= 270));
+
+  let isDrawUpset = false;
+  let isEloUpset = false;
+  let isDecisiveUpset = false;
+  let rawUnderdogGap = 0;
+  let drawUnderdog = home;
+  let drawFavorite = away;
+
+  if (winnerId !== null) {
+    const winner = winnerId === home.id ? home : away;
+    const loser = winnerId === home.id ? away : home;
+    const winnerPrestige = winnerId === home.id ? homePrestige : awayPrestige;
+    const loserPrestige = winnerId === home.id ? awayPrestige : homePrestige;
+    rawUnderdogGap = loser.elo - winner.elo;
+    const prestigeGap = loserPrestige - winnerPrestige;
+
+    isEloUpset = (rawUnderdogGap >= 185 && prestigeGap >= 5) || rawUnderdogGap >= 260;
+    const isPedigreeMinnowUpset =
+      winnerPrestige <= 22 &&
+      loserPrestige >= 50 &&
+      prestigeGap >= 36 &&
+      winner.elo < 1860 &&
+      rawUnderdogGap >= -30;
+    const isPedigreeChallengerUpset =
+      rawUnderdogGap >= 125 &&
+      prestigeGap >= 42 &&
+      winnerPrestige <= 34 &&
+      winner.elo < 1875;
+
+    isDecisiveUpset = isEloUpset || isPedigreeMinnowUpset || isPedigreeChallengerUpset;
+  } else if (homeScore === awayScore) {
+    const homeIsDog = home.elo !== away.elo ? home.elo < away.elo : homePrestige < awayPrestige;
+    drawUnderdog = homeIsDog ? home : away;
+    drawFavorite = homeIsDog ? away : home;
+    const dogPrestige = homeIsDog ? homePrestige : awayPrestige;
+    const favPrestige = homeIsDog ? awayPrestige : homePrestige;
+    const rawDrawGap = drawFavorite.elo - drawUnderdog.elo;
+    const drawPrestigeGap = favPrestige - dogPrestige;
+
+    isDrawUpset =
+      (rawDrawGap >= 250 && drawPrestigeGap >= 10) ||
+      rawDrawGap >= 330 ||
+      (rawDrawGap >= 170 &&
+        dogPrestige <= 16 &&
+        favPrestige >= 55 &&
+        drawPrestigeGap >= 44 &&
+        drawUnderdog.elo < 1760);
+  }
+
+  const isUpset = isDrawUpset || isDecisiveUpset;
 
   let narrative: string | undefined;
   if (isDrawUpset) {
-    const underdog = home.elo < away.elo ? home : away;
-    const favorite = home.elo < away.elo ? away : home;
-    narrative = `Shock draw! ${underdog.name} hold ${favorite.name} ${homeScore}-${awayScore}.`;
+    narrative = `Shock draw! ${drawUnderdog.name} hold ${drawFavorite.name} ${homeScore}-${awayScore}.`;
   } else if (isUpset && winnerId) {
     const winner = winnerId === home.id ? home : away;
     const loser = winnerId === home.id ? away : home;
-    const prefix = rawUnderdogGap >= 270 ? 'Giant killing!' : 'Shock upset!';
+    const prefix = rawUnderdogGap >= 260 ? 'Giant killing!' : !isEloUpset ? 'Historic upset!' : 'Shock upset!';
     const decSuffix =
       decidedBy === 'REPLAY' && replayScore
         ? ` in a Replay (${replayScore})`
@@ -1338,27 +1363,39 @@ export function applyMatchPrestigeBoost(
   match: Match,
   year: number
 ): void {
-  if (!match.played || !match.winnerId || !match.homeId || !match.awayId) return;
-  const winner = nations[match.winnerId];
-  const loserId = match.winnerId === match.homeId ? match.awayId : match.homeId;
-  const loser = nations[loserId];
-  if (!winner || !loser) return;
+  if (!match.played || !match.homeId || !match.awayId) return;
+  const home = nations[match.homeId];
+  const away = nations[match.awayId];
+  if (!home || !away) return;
 
-  const wPrestige = computeNationPrestige(winner, year);
-  const lPrestige = computeNationPrestige(loser, year);
-  const eloDiff = loser.elo - winner.elo;
-  const prestigeDiff = lPrestige - wPrestige;
+  if (match.winnerId) {
+    const winner = nations[match.winnerId];
+    const loserId = match.winnerId === match.homeId ? match.awayId : match.homeId;
+    const loser = nations[loserId];
+    if (!winner || !loser) return;
 
-  let boost = 0;
-  if (match.isUpset) {
-    boost = eloDiff >= 260 ? 4 : 3;
-  } else if (eloDiff >= 80 || prestigeDiff >= 10) {
-    boost = 1.5;
-  }
-  if (boost > 0) {
-    winner.tempPrestigeBoost = Math.min(
+    const wPrestige = computeNationPrestige(winner, year);
+    const lPrestige = computeNationPrestige(loser, year);
+    const eloDiff = loser.elo - winner.elo;
+    const prestigeDiff = lPrestige - wPrestige;
+
+    let boost = 0;
+    if (match.isUpset) {
+      boost = eloDiff >= 260 ? 4 : prestigeDiff >= 45 ? 3.5 : 3;
+    } else if (eloDiff >= 80 || prestigeDiff >= 15) {
+      boost = 1.5;
+    }
+    if (boost > 0) {
+      winner.tempPrestigeBoost = Math.min(
+        8,
+        Math.round(((winner.tempPrestigeBoost ?? 0) + boost) * 10) / 10
+      );
+    }
+  } else if (match.isUpset) {
+    const dog = home.elo <= away.elo ? home : away;
+    dog.tempPrestigeBoost = Math.min(
       8,
-      Math.round(((winner.tempPrestigeBoost ?? 0) + boost) * 10) / 10
+      Math.round(((dog.tempPrestigeBoost ?? 0) + 1.5) * 10) / 10
     );
   }
 }
