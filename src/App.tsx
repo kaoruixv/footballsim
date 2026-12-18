@@ -598,7 +598,8 @@ export default function App() {
           prev.nations,
           t.year,
           t.type,
-          t.linkedNationsLeague
+          t.linkedNationsLeague,
+          prev.tournaments
         );
         if ((nextZone.currentRound ?? 1) > (zone.currentRound ?? 1)) {
           advancedLabel = `${zone.name}: ${nextZone.roundLabel ?? `Round ${nextZone.currentRound}`}`;
@@ -653,7 +654,8 @@ export default function App() {
             nations,
             t.year,
             t.type,
-            t.linkedNationsLeague
+            t.linkedNationsLeague,
+            prev.tournaments
           );
           advancedLabel = `${zone.name} advanced to ${nextZone.roundLabel ?? `Round ${nextZone.currentRound}`}`;
           return nextZone;
@@ -709,7 +711,8 @@ export default function App() {
               nations,
               t.year,
               t.type,
-              t.linkedNationsLeague
+              t.linkedNationsLeague,
+              prev.tournaments
             );
           }
           return simulated;
@@ -725,7 +728,7 @@ export default function App() {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'QUALIFYING') return prev;
-      const nextT = drawQualificationPlayoffs(t, prev.nations);
+      const nextT = drawQualificationPlayoffs(t, prev.nations, prev.tournaments);
       showToast(`Drew ${nextT.playoffMatches?.length ?? 0} Qualification Playoff ties`);
       return { ...prev, activeTournament: nextT };
     });
@@ -797,7 +800,7 @@ export default function App() {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'QUALIFYING') return prev;
-      const nextT = finalizeQualificationsAndDrawFinals(t, prev.nations);
+      const nextT = finalizeQualificationsAndDrawFinals(t, prev.nations, prev.tournaments);
       showToast(`${nextT.teamCount} nations qualified for the ${nextT.name} Finals`);
       return { ...prev, activeTournament: nextT };
     });
@@ -1599,7 +1602,14 @@ export default function App() {
       const t = prev.activeTournament;
       if (!t || t.status !== 'QUALIFYING' || !t.qualificationZones?.[zoneIndex]) return prev;
       const zone = t.qualificationZones[zoneIndex];
-      const res = redrawQualificationZone(zone, prev.nations, t.year, t.type);
+      const res = redrawQualificationZone(
+        zone,
+        prev.nations,
+        t.year,
+        t.type,
+        prev.tournaments,
+        t.linkedNationsLeague
+      );
       redrawMsg = `Redrew ${zone.name} (${zone.roundLabel ?? 'Round 1'})`;
       const nextZones = t.qualificationZones.map((z, idx) =>
         idx === zoneIndex ? res.updatedZone : z
@@ -1641,7 +1651,7 @@ export default function App() {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.groups.length === 0) return prev;
-      const res = redrawFinalsGroups(t, prev.nations);
+      const res = redrawFinalsGroups(t, prev.nations, prev.tournaments);
       redrawMsg = `Redrew ${t.year} Finals Groups`;
       return {
         ...prev,

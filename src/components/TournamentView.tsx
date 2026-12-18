@@ -2973,8 +2973,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <div className="grid gap-2.5 rounded-lg border border-[#2a3147] bg-[#141724] p-3 sm:grid-cols-2 lg:grid-cols-3">
                     {displayPots.map((pot) => (
                       <div key={pot.potNumber} className="rounded border border-[#23293d] bg-[#181c2b] p-2.5">
-                        <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                          {pot.label}
+                        <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                          <span>{pot.label}</span>
+                          {pot.seedMetricLabel && (
+                            <span className="font-normal text-[9px] text-[#8c95b2]">{pot.seedMetricLabel}</span>
+                          )}
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {pot.nationIds.map((nid) => (
@@ -2984,6 +2987,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             >
                               <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                               <span>{nations[nid]?.code ?? nid}</span>
+                              {pot.seedValues?.[nid] && (
+                                <span className="font-mono-num text-[9px] text-[#8c95b2]">
+                                  {pot.seedValues[nid]}
+                                </span>
+                              )}
                             </span>
                           ))}
                         </div>
@@ -3822,8 +3830,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div className="grid gap-2.5 pt-1 sm:grid-cols-2 lg:grid-cols-4">
                   {t.finalsDrawPots.map((pot) => (
                     <div key={pot.potNumber} className="rounded border border-[#23293d] bg-[#141724] p-2.5">
-                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                        {pot.label}
+                      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        <span>{pot.label}</span>
+                        {pot.seedMetricLabel && (
+                          <span className="font-normal text-[9px] text-[#8c95b2]">{pot.seedMetricLabel}</span>
+                        )}
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {pot.nationIds.map((nid) => (
@@ -3833,6 +3844,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           >
                             <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                             <span>{nations[nid]?.code ?? nid}</span>
+                            {pot.seedValues?.[nid] && (
+                              <span className="font-mono-num text-[9px] text-[#8c95b2]">
+                                {pot.seedValues[nid]}
+                              </span>
+                            )}
                           </span>
                         ))}
                       </div>

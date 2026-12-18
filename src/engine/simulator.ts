@@ -48,6 +48,16 @@ import {
 import { clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import { generateMatchCards, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote } from './hostVoting';
+import {
+  attachPotMeta,
+  buildGeographicalFinalsPots,
+  computeFifaRankingScores,
+  computeUefaCoefficient40_40_20,
+  resolveSeedingSystem,
+  type SeedingResult,
+} from './seeding';
+
+export { computeFifaRankingScores, computeUefaCoefficient40_40_20 };
 
 let activeTiebreakerOverride: CustomTiebreakerMode = 'ERA_AUTO';
 
@@ -1973,17 +1983,44 @@ function buildFinalsGroupsFromParticipants(
   participants: Nation[],
   hostIdOrIds: string | string[],
   type: CompetitionType,
-  year = 2026
+  year = 2026,
+  completedTournaments: Tournament[] = [],
+  currentTournament?: Tournament,
+  linkedNationsLeague?: NationsLeagueStandings,
+  allNations?: Record<string, Nation>
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   const hostIds = Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds];
   const hostSet = new Set(hostIds);
+  const nationsMap =
+    allNations ?? Object.fromEntries(participants.map((p) => [p.id, p]));
+  const seeding = resolveSeedingSystem({
+    competitionType: type,
+    year,
+    phase: 'FINALS',
+    confederation: COMPETITION_META[type].confederation,
+    nations: nationsMap,
+    completedTournaments,
+    currentTournament,
+    linkedNationsLeague,
+  });
+
+  const defendingChampId = seeding.includeDefendingChampPot1
+    ? completedTournaments
+        .filter((t) => t.type === type && t.year < year && t.championId)
+        .sort((a, b) => b.year - a.year)[0]?.championId ?? undefined
+    : undefined;
+
   const sorted = [...participants].sort((a, b) => {
     const aIsHost = hostSet.has(a.id);
     const bIsHost = hostSet.has(b.id);
     if (aIsHost && !bIsHost) return -1;
     if (!aIsHost && bIsHost) return 1;
     if (aIsHost && bIsHost) return hostIds.indexOf(a.id) - hostIds.indexOf(b.id);
-    return b.elo - a.elo;
+    if (defendingChampId) {
+      if (a.id === defendingChampId && b.id !== defendingChampId) return -1;
+      if (b.id === defendingChampId && a.id !== defendingChampId) return 1;
+    }
+    return (seeding.scores[b.id] ?? b.elo) - (seeding.scores[a.id] ?? a.elo);
   });
 
   if (type === 'BRITISH_HOME' || type === 'EAFF_CUP' || (type === 'BALTIC_CUP' && sorted.length <= 3)) {
@@ -1997,7 +2034,7 @@ function buildFinalsGroupsFromParticipants(
           matches: buildRoundRobinMatches(ids, prefix, 'GROUP', 'Championship Table'),
         },
       ],
-      drawPots: [{ potNumber: 1, label: 'Championship Pool', nationIds: ids }],
+      drawPots: [attachPotMeta({ potNumber: 1, label: 'Championship Pool', nationIds: ids }, seeding)],
       drawMethodLabel: 'Round-Robin Championship Table',
     };
   }
@@ -2035,22 +2072,54 @@ function buildFinalsGroupsFromParticipants(
     )
   );
   // Ensure designated hosts/defending champions are placed in Pot 1 / Top Seeds
-  const potOrdered =
-    designatedSet.size > 0
+  let potOrdered =
+    designatedSet.size > 0 || defendingChampId
       ? [
-          ...sorted.filter((n) => hostSet.has(n.id) || designatedSet.has(n.id)),
-          ...sorted.filter((n) => !hostSet.has(n.id) && !designatedSet.has(n.id)),
+          ...sorted.filter(
+            (n) => hostSet.has(n.id) || designatedSet.has(n.id) || n.id === defendingChampId
+          ),
+          ...sorted.filter(
+            (n) => !hostSet.has(n.id) && !designatedSet.has(n.id) && n.id !== defendingChampId
+          ),
         ]
       : sorted;
 
+  // Euro 2020/2024+: Play-off winners go into the final pot (Pot 4)
+  if (type === 'EUROS' && year >= 2020 && currentTournament?.qualificationZones?.length) {
+    const directLocked = new Set([
+      ...hostIds,
+      ...(currentTournament.autoQualifiedIds ?? []),
+      ...currentTournament.qualificationZones.flatMap((z) => z.lockedQualifiedIds ?? []),
+    ]);
+    if (directLocked.size > 0) {
+      const poWinners = potOrdered.filter((n) => !directLocked.has(n.id));
+      if (poWinners.length > 0 && poWinners.length < potOrdered.length) {
+        const directEntrants = potOrdered.filter((n) => directLocked.has(n.id));
+        potOrdered = [...directEntrants, ...poWinners];
+      }
+    }
+  }
+
   const potCount = Math.ceil(teamCount / groupCount);
   const rawPots: Nation[][] = [];
-  if (drawMethod.style === 'EARLY_SEEDS' && potCount > 1) {
+  let geoLabels: string[] | null = null;
+  if (seeding.useEarlyCommitteeSeeds && potCount > 1) {
     rawPots.push(potOrdered.slice(0, groupCount));
     const unseededPool = shuffle(potOrdered.slice(groupCount));
     for (let p = 1; p < potCount; p++) {
       rawPots.push(unseededPool.slice((p - 1) * groupCount, p * groupCount));
     }
+  } else if (seeding.useGeographicalPots && potCount > 1) {
+    rawPots.push(potOrdered.slice(0, groupCount));
+    const geo = buildGeographicalFinalsPots(
+      potOrdered.slice(groupCount),
+      groupCount,
+      year,
+      seeding,
+      getEffectiveConfederation
+    );
+    rawPots.push(...geo.potSlices);
+    geoLabels = geo.potLabels;
   } else {
     for (let p = 0; p < potCount; p++) {
       rawPots.push(potOrdered.slice(p * groupCount, (p + 1) * groupCount));
@@ -2082,29 +2151,53 @@ function buildFinalsGroupsFromParticipants(
         }
       }
       arranged = slotArr.filter((x): x is Nation => x !== null);
-      drawPots.push({
-        potNumber: 1,
-        label: drawMethod.style === 'EARLY_SEEDS' ? 'Committee Top Seeds' : 'Pot 1 (Hosts + Seeds)',
-        nationIds: arranged.map((n) => n.id),
-      });
+      drawPots.push(
+        attachPotMeta(
+          {
+            potNumber: 1,
+            label: seeding.useEarlyCommitteeSeeds
+              ? 'Committee Top Seeds'
+              : defendingChampId
+                ? 'Pot 1 (Hosts + Holder + Seeds)'
+                : 'Pot 1 (Hosts + Seeds)',
+            nationIds: arranged.map((n) => n.id),
+          },
+          seeding
+        )
+      );
     } else {
       arranged = shuffle(slice);
-      if (drawMethod.style !== 'EARLY_SEEDS') {
-        drawPots.push({
-          potNumber: pIdx + 1,
-          label: drawMethod.style === 'REGIONAL_POTS' ? `Regional / Strength Pool ${pIdx}` : `Pot ${pIdx + 1}`,
-          nationIds: slice.map((n) => n.id),
-        });
+      if (!seeding.useEarlyCommitteeSeeds) {
+        const customGeoLabel = geoLabels?.[pIdx - 1];
+        drawPots.push(
+          attachPotMeta(
+            {
+              potNumber: pIdx + 1,
+              label:
+                customGeoLabel ??
+                (drawMethod.style === 'REGIONAL_POTS'
+                  ? `Regional / Strength Pool ${pIdx}`
+                  : `Pot ${pIdx + 1}`),
+              nationIds: slice.map((n) => n.id),
+            },
+            seeding
+          )
+        );
       }
     }
     return arranged;
   });
-  if (drawMethod.style === 'EARLY_SEEDS' && rawPots.length > 1) {
-    drawPots.push({
-      potNumber: 2,
-      label: 'Unseeded Open Draw Pool (No Pots)',
-      nationIds: rawPots.slice(1).flat().map((n) => n.id),
-    });
+  if (seeding.useEarlyCommitteeSeeds && rawPots.length > 1) {
+    drawPots.push(
+      attachPotMeta(
+        {
+          potNumber: 2,
+          label: 'Unseeded Open Draw Pool (No Pots)',
+          nationIds: rawPots.slice(1).flat().map((n) => n.id),
+        },
+        seeding
+      )
+    );
   }
 
   // Assign each pot row into group columns, with confederation-clash & FIFA prohibited-clash reduction
@@ -2160,7 +2253,7 @@ function buildFinalsGroupsFromParticipants(
     });
   }
 
-  return { groups, drawPots, drawMethodLabel: drawMethod.label };
+  return { groups, drawPots, drawMethodLabel: seeding.label };
 }
 
 function resolveTournamentSize(
@@ -3461,7 +3554,10 @@ function createTournamentImpl(
       qualPool,
       [...hostIds, ...autoQualified],
       teamCount,
-      effectiveMode
+      effectiveMode,
+      nations,
+      completedTournaments,
+      linkedUNL
     );
     if (plan && plan.zones.length > 0) {
       return {
@@ -3666,7 +3762,16 @@ function createTournamentImpl(
       ? buildNationsLeagueGroups(participants, year, priorUNL)
       : histFmt.finalsFormat === 'SWISS_LEAGUE'
         ? buildSwissLeagueFromParticipants(participants, hostIds, year)
-        : buildFinalsGroupsFromParticipants(participants, hostIds, type, year);
+        : buildFinalsGroupsFromParticipants(
+            participants,
+            hostIds,
+            type,
+            year,
+            completedTournaments,
+            undefined,
+            linkedUNL,
+            nations
+          );
   const effectiveProcedureNote =
     type === 'NATIONS_LEAGUE'
       ? year >= 2025
@@ -3839,10 +3944,11 @@ function drawSeededGroups(
   isKnockoutTies: boolean,
   year: number,
   forcedGroupCount?: number,
-  groupNamePrefix = 'Group'
+  groupNamePrefix = 'Group',
+  seeding?: SeedingResult
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   if (teams.length === 0) {
-    return { groups: [], drawPots: [], drawMethodLabel: describeDrawMethod(year).label };
+    return { groups: [], drawPots: [], drawMethodLabel: seeding?.label ?? describeDrawMethod(year).label };
   }
   if (teams.length === 1) {
     return {
@@ -3853,13 +3959,15 @@ function drawSeededGroups(
           matches: [],
         },
       ],
-      drawPots: [{ potNumber: 1, label: 'Direct Qualifier', nationIds: [teams[0].id] }],
+      drawPots: [attachPotMeta({ potNumber: 1, label: 'Direct Qualifier', nationIds: [teams[0].id] }, seeding)],
       drawMethodLabel: 'Direct Continental Allocation',
     };
   }
 
   const drawMethod = describeDrawMethod(year);
-  const sorted = [...teams].sort((a, b) => b.elo - a.elo);
+  const sorted = [...teams].sort((a, b) =>
+    seeding ? (seeding.scores[b.id] ?? b.elo) - (seeding.scores[a.id] ?? a.elo) : b.elo - a.elo
+  );
 
   if (isKnockoutTies) {
     if (teams.length <= 3) {
@@ -3880,8 +3988,8 @@ function drawSeededGroups(
             ),
           },
         ],
-        drawPots: [{ potNumber: 1, label: 'Draw Pool', nationIds: ids }],
-        drawMethodLabel: drawMethod.label,
+        drawPots: [attachPotMeta({ potNumber: 1, label: 'Draw Pool', nationIds: ids }, seeding)],
+        drawMethodLabel: seeding?.label ?? drawMethod.label,
       };
     }
 
@@ -3890,10 +3998,35 @@ function drawSeededGroups(
     const pot2Raw = sorted.slice(groupCount);
     const seeded = shuffle(pot1Raw);
     const unseeded = shuffle(pot2Raw);
+
+    // Avoid FIFA-restricted pairings (e.g. Ukraine/Russia, Spain/Gibraltar, etc.)
+    for (let i = 0; i < groupCount; i++) {
+      if (!seeded[i] || !unseeded[i]) continue;
+      if (areTeamsDrawRestricted(seeded[i].id, unseeded[i].id, year)) {
+        for (let j = 0; j < unseeded.length; j++) {
+          if (j === i || !unseeded[j]) continue;
+          const jSeed = seeded[j];
+          if (
+            !areTeamsDrawRestricted(seeded[i].id, unseeded[j].id, year) &&
+            (!jSeed || !areTeamsDrawRestricted(jSeed.id, unseeded[i].id, year))
+          ) {
+            [unseeded[i], unseeded[j]] = [unseeded[j], unseeded[i]];
+            break;
+          }
+        }
+      }
+    }
+
     const buckets: Nation[][] = Array.from({ length: groupCount }, () => []);
     for (let i = 0; i < groupCount; i++) {
-      if (seeded[i]) buckets[i].push(seeded[i]);
-      if (unseeded[i]) buckets[i].push(unseeded[i]);
+      if (seeded[i] && unseeded[i]) {
+        // Draw the order of the two legs randomly (50% seeded hosts 1st leg, 50% unseeded hosts 1st leg)
+        const seededHostsFirst = Math.random() < 0.5;
+        buckets[i] = seededHostsFirst ? [seeded[i], unseeded[i]] : [unseeded[i], seeded[i]];
+      } else {
+        if (seeded[i]) buckets[i].push(seeded[i]);
+        if (unseeded[i]) buckets[i].push(unseeded[i]);
+      }
     }
     for (let i = groupCount; i < unseeded.length; i++) {
       const target = (i - groupCount) % groupCount;
@@ -3923,10 +4056,12 @@ function drawSeededGroups(
     return {
       groups,
       drawPots: [
-        { potNumber: 1, label: 'Pot 1 (Seeded)', nationIds: pot1Raw.map((t) => t.id) },
-        { potNumber: 2, label: 'Pot 2 (Unseeded)', nationIds: pot2Raw.map((t) => t.id) },
+        attachPotMeta({ potNumber: 1, label: 'Pot 1 (Seeded)', nationIds: pot1Raw.map((t) => t.id) }, seeding),
+        attachPotMeta({ potNumber: 2, label: 'Pot 2 (Unseeded)', nationIds: pot2Raw.map((t) => t.id) }, seeding),
       ],
-      drawMethodLabel: 'Seeded vs Unseeded Playoff Pots (Randomized)',
+      drawMethodLabel: seeding
+        ? `${seeding.label} · Seeded vs Unseeded (Leg Order Drawn)`
+        : 'Seeded vs Unseeded Playoff Pots (Leg Order Drawn)',
     };
   }
 
@@ -3951,7 +4086,7 @@ function drawSeededGroups(
           ),
         },
       ],
-      drawPots: [{ potNumber: 1, label: 'Single Continental League', nationIds: ids }],
+      drawPots: [attachPotMeta({ potNumber: 1, label: 'Single Continental League', nationIds: ids }, seeding)],
       drawMethodLabel: 'Single Round-Robin Continental League',
     };
   }
@@ -3959,8 +4094,9 @@ function drawSeededGroups(
   const groupCount = forcedGroupCount ?? Math.max(2, Math.round(teams.length / targetSize));
   const potCount = Math.ceil(sorted.length / groupCount);
   const rawPots: Nation[][] = [];
+  const isEarlySeeds = seeding?.useEarlyCommitteeSeeds ?? drawMethod.style === 'EARLY_SEEDS';
 
-  if (drawMethod.style === 'EARLY_SEEDS' && potCount > 1) {
+  if (isEarlySeeds && potCount > 1) {
     rawPots.push(sorted.slice(0, groupCount));
     const restPool = shuffle(sorted.slice(groupCount));
     for (let p = 1; p < potCount; p++) {
@@ -3977,16 +4113,21 @@ function drawSeededGroups(
 
   rawPots.forEach((potSlice, pIdx) => {
     const label =
-      drawMethod.style === 'EARLY_SEEDS'
+      isEarlySeeds
         ? pIdx === 0
           ? 'Pot 1 (Top Seeds)'
           : `Unseeded Row ${pIdx}`
         : `Pot ${pIdx + 1}`;
-    drawPots.push({
-      potNumber: pIdx + 1,
-      label,
-      nationIds: potSlice.map((t) => t.id),
-    });
+    drawPots.push(
+      attachPotMeta(
+        {
+          potNumber: pIdx + 1,
+          label,
+          nationIds: potSlice.map((t) => t.id),
+        },
+        seeding
+      )
+    );
     const drawn = shuffle(potSlice);
     if (pIdx > 0) {
       for (let gIdx = 0; gIdx < drawn.length; gIdx++) {
@@ -4033,7 +4174,62 @@ function drawSeededGroups(
     };
   });
 
-  return { groups, drawPots, drawMethodLabel: drawMethod.label };
+  return {
+    groups,
+    drawPots,
+    drawMethodLabel: seeding ? `${seeding.label} (Pot 1–${potCount})` : drawMethod.label,
+  };
+}
+
+function computeNormalizedPlaceRanking(
+  groups: TournamentGroup[],
+  placeIdx: number,
+  nations: Record<string, Nation>,
+  year: number,
+  competitionType: CompetitionType,
+  confederation?: Confederation
+): string[] {
+  if (groups.length === 0) return [];
+  const minSize = Math.min(...groups.map((g) => g.nationIds.length));
+  const maxSize = Math.max(...groups.map((g) => g.nationIds.length));
+  const rows: (GroupStanding & { elo: number })[] = [];
+
+  for (const g of groups) {
+    const full = computeGroupStandings(g, nations, year, competitionType, confederation);
+    const target = full[placeIdx];
+    if (!target) continue;
+
+    if (minSize < maxSize && g.nationIds.length > minSize) {
+      const excluded = new Set(full.slice(minSize).map((r) => r.nationId));
+      const filteredGroup: TournamentGroup = {
+        ...g,
+        nationIds: g.nationIds.filter((id) => !excluded.has(id)),
+        matches: g.matches.filter(
+          (m) => m.homeId && m.awayId && !excluded.has(m.homeId) && !excluded.has(m.awayId)
+        ),
+      };
+      const normStandings = computeGroupStandings(
+        filteredGroup,
+        nations,
+        year,
+        competitionType,
+        confederation
+      );
+      const normRow = normStandings.find((r) => r.nationId === target.nationId) ?? target;
+      rows.push({ ...normRow, elo: nations[normRow.nationId]?.elo ?? 1500 });
+    } else {
+      rows.push({ ...target, elo: nations[target.nationId]?.elo ?? 1500 });
+    }
+  }
+
+  rows.sort(
+    (a, b) =>
+      b.points - a.points ||
+      b.gd - a.gd ||
+      b.gf - a.gf ||
+      b.elo - a.elo
+  );
+  return rows.map((r) => r.nationId);
 }
 
 function rankStandingsOfGroups(
@@ -4225,27 +4421,95 @@ function buildSingleLegPlayoffPathSemis(
   pathCount: number,
   baseKey: string,
   zoneName: string,
-  prefix = 'Path'
+  prefix = 'Path',
+  seeding?: SeedingResult,
+  year = 2026,
+  unlPot4Ids?: string[]
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const groups: TournamentGroup[] = [];
   const drawPots: DrawPot[] = [];
-  const rows = Math.ceil(entrants.length / pathCount);
-  for (let p = 0; p < rows; p++) {
-    const slice = entrants.slice(p * pathCount, (p + 1) * pathCount);
-    drawPots.push({
-      potNumber: p + 1,
-      label: `Play-Off Seed Pot ${p + 1}`,
-      nationIds: slice.map((n) => n.id),
-    });
+  const byScoreDesc = (a: Nation, b: Nation) =>
+    seeding ? (seeding.scores[b.id] ?? b.elo) - (seeding.scores[a.id] ?? a.elo) : b.elo - a.elo;
+
+  const potSlices: Nation[][] = [];
+  if (unlPot4Ids && unlPot4Ids.length > 0) {
+    const unlSet = new Set(unlPot4Ids);
+    const nonUnl = entrants.filter((n) => !unlSet.has(n.id)).sort(byScoreDesc);
+    const unlNations = entrants.filter((n) => unlSet.has(n.id)).sort(byScoreDesc);
+    for (let p = 0; p < 3; p++) {
+      const slice = nonUnl.slice(p * pathCount, (p + 1) * pathCount);
+      if (slice.length > 0) {
+        potSlices.push(slice);
+        drawPots.push(
+          attachPotMeta(
+            {
+              potNumber: p + 1,
+              label: `Play-Off Seed Pot ${p + 1}`,
+              nationIds: slice.map((n) => n.id),
+            },
+            seeding
+          )
+        );
+      }
+    }
+    if (unlNations.length > 0) {
+      potSlices.push(unlNations);
+      drawPots.push(
+        attachPotMeta(
+          {
+            potNumber: potSlices.length,
+            label: `Pot ${potSlices.length} (UNL Pathway)`,
+            nationIds: unlNations.map((n) => n.id),
+          },
+          seeding
+        )
+      );
+    }
+  } else {
+    const sortedEntrants = [...entrants].sort(byScoreDesc);
+    const rows = Math.ceil(sortedEntrants.length / pathCount);
+    for (let p = 0; p < rows; p++) {
+      const slice = sortedEntrants.slice(p * pathCount, (p + 1) * pathCount);
+      potSlices.push(slice);
+      drawPots.push(
+        attachPotMeta(
+          {
+            potNumber: p + 1,
+            label: `Play-Off Seed Pot ${p + 1}`,
+            nationIds: slice.map((n) => n.id),
+          },
+          seeding
+        )
+      );
+    }
   }
+
+  // Shuffle within each pot so paths are drawn rather than deterministically fixed
+  const shuffledPots = potSlices.map((slice) => shuffle(slice));
 
   for (let pathIdx = 0; pathIdx < pathCount; pathIdx++) {
     const pathLetter = letters[pathIdx] ?? String(pathIdx + 1);
     const pTeams: string[] = [];
-    for (let r = 0; r < 4; r++) {
-      const idx = r * pathCount + pathIdx;
-      if (entrants[idx]) pTeams.push(entrants[idx].id);
+    for (let r = 0; r < shuffledPots.length; r++) {
+      const t = shuffledPots[r]?.[pathIdx];
+      if (t) pTeams.push(t.id);
+    }
+    // Avoid restricted clashes when possible by swapping with another path in Pot 4/Pot 3
+    if (pTeams.length >= 4 && areTeamsDrawRestricted(pTeams[0], pTeams[3], year) && shuffledPots[3]) {
+      for (let alt = 0; alt < pathCount; alt++) {
+        if (alt === pathIdx || !shuffledPots[3][alt] || !shuffledPots[0]?.[alt]) continue;
+        if (
+          !areTeamsDrawRestricted(pTeams[0], shuffledPots[3][alt].id, year) &&
+          !areTeamsDrawRestricted(shuffledPots[0][alt].id, pTeams[3], year)
+        ) {
+          const tmp = shuffledPots[3][pathIdx];
+          shuffledPots[3][pathIdx] = shuffledPots[3][alt];
+          shuffledPots[3][alt] = tmp;
+          pTeams[3] = shuffledPots[3][pathIdx].id;
+          break;
+        }
+      }
     }
     const pairs: [string, string][] =
       pTeams.length >= 4
@@ -4269,7 +4533,9 @@ function buildSingleLegPlayoffPathSemis(
   return {
     groups,
     drawPots,
-    drawMethodLabel: `Single-Leg Play-Off Semi-Finals (${pathCount} Paths)`,
+    drawMethodLabel: seeding
+      ? `${seeding.label} · Single-Leg Play-Off Semi-Finals (${pathCount} Paths)`
+      : `Single-Leg Play-Off Semi-Finals (${pathCount} Paths)`,
   };
 }
 
@@ -4284,9 +4550,11 @@ function buildSingleLegPlayoffPathFinals(
   const pathCount = Math.floor(semiWinners.length / 2);
   const groups: TournamentGroup[] = [];
   for (let i = 0; i < pathCount; i++) {
-    const h = semiWinners[i * 2];
-    const a = semiWinners[i * 2 + 1];
-    if (!h || !a) continue;
+    const rawH = semiWinners[i * 2];
+    const rawA = semiWinners[i * 2 + 1];
+    if (!rawH || !rawA) continue;
+    // Draw home advantage for the single-leg Path Final
+    const [h, a] = Math.random() < 0.5 ? [rawH, rawA] : [rawA, rawH];
     const pathLetter = letters[i] ?? String(i + 1);
     const gName = `${prefix} ${pathLetter} · Final`;
     groups.push({
@@ -4300,7 +4568,7 @@ function buildSingleLegPlayoffPathFinals(
   return {
     groups,
     drawPots: [{ potNumber: 1, label: 'Play-Off Path Finalists', nationIds: semiWinners }],
-    drawMethodLabel: `Single-Leg Play-Off Path Finals (${groups.length} Spots)`,
+    drawMethodLabel: `Single-Leg Play-Off Path Finals (${groups.length} Spots · Host Drawn)`,
   };
 }
 
@@ -4309,10 +4577,18 @@ export function advanceQualificationZoneRound(
   nations: Record<string, Nation>,
   year: number,
   competitionType: CompetitionType = 'WORLD_CUP',
-  linkedNationsLeague?: NationsLeagueStandings
+  linkedNationsLeague?: NationsLeagueStandings,
+  completedTournaments: Tournament[] = []
 ): QualificationZone {
   return stampZoneMatchYears(
-    advanceQualificationZoneRoundImpl(zone, nations, year, competitionType, linkedNationsLeague),
+    advanceQualificationZoneRoundImpl(
+      zone,
+      nations,
+      year,
+      competitionType,
+      linkedNationsLeague,
+      completedTournaments
+    ),
     competitionType,
     year
   );
@@ -4323,7 +4599,8 @@ function advanceQualificationZoneRoundImpl(
   nations: Record<string, Nation>,
   year: number,
   competitionType: CompetitionType = 'WORLD_CUP',
-  linkedNationsLeague?: NationsLeagueStandings
+  linkedNationsLeague?: NationsLeagueStandings,
+  completedTournaments: Tournament[] = []
 ): QualificationZone {
   const curRound = zone.currentRound ?? 1;
   const totalRounds = zone.totalRounds ?? 1;
@@ -4346,6 +4623,26 @@ function advanceQualificationZoneRoundImpl(
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
+  const nextRoundSeeding = resolveSeedingSystem({
+    competitionType,
+    year,
+    phase: 'QUAL_NEXT_ROUND',
+    confederation: zone.confederation,
+    nations,
+    completedTournaments,
+    currentZone: zone,
+    linkedNationsLeague,
+  });
+  const playoffSeeding = resolveSeedingSystem({
+    competitionType,
+    year,
+    phase: 'QUAL_PLAYOFF',
+    confederation: zone.confederation,
+    nations,
+    completedTournaments,
+    currentZone: zone,
+    linkedNationsLeague,
+  });
 
   if (stageType === 'AFC_2026') {
     if (curRound === 1) {
@@ -4360,7 +4657,9 @@ function advanceQualificationZoneRoundImpl(
         true,
         false,
         year,
-        gCount
+        gCount,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -4389,7 +4688,9 @@ function advanceQualificationZoneRoundImpl(
         true,
         false,
         year,
-        gCount
+        gCount,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -4419,7 +4720,9 @@ function advanceQualificationZoneRoundImpl(
         false,
         false,
         year,
-        2
+        2,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -4480,7 +4783,9 @@ function advanceQualificationZoneRoundImpl(
         false,
         false,
         year,
-        gCount
+        gCount,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -4508,7 +4813,9 @@ function advanceQualificationZoneRoundImpl(
         true,
         false,
         year,
-        3
+        3,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -4655,7 +4962,16 @@ function advanceQualificationZoneRoundImpl(
         year
       );
       const playoffPool = toNations([...runners, ...unlPick.ids]).slice(0, 16);
-      const poSemis = buildSingleLegPlayoffPathSemis(playoffPool, 4, baseKey, zone.name);
+      const poSemis = buildSingleLegPlayoffPathSemis(
+        playoffPool,
+        4,
+        baseKey,
+        zone.name,
+        'Path',
+        playoffSeeding,
+        year,
+        unlPick.ids
+      );
       return {
         ...zone,
         currentRound: 2,
@@ -4751,16 +5067,22 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'UEFA_WC_32' && curRound === 1) {
     const directCount = zone.directSlots ?? zone.slots;
     const groupWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
-    const runners = standings
-      .map((s) => s[1])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
-    const thirds = standings
-      .map((s) => s[2])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
+    const runners = computeNormalizedPlaceRanking(
+      zone.groups,
+      1,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
+    const thirds = computeNormalizedPlaceRanking(
+      zone.groups,
+      2,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
 
     const remainingAfterWinners = Math.max(1, directCount - groupWinners.length);
     // 2002 WC UEFA: 9 group winners direct + 8 runners-up in 4 play-off ties + 1 runner-up to UEFA-AFC IC PO
@@ -4776,7 +5098,8 @@ function advanceQualificationZoneRoundImpl(
         true,
         year,
         4,
-        'Tie'
+        'Tie',
+        playoffSeeding
       );
       return {
         ...zone,
@@ -4807,7 +5130,16 @@ function advanceQualificationZoneRoundImpl(
         year
       );
       const pathPool = toNations([...runners, ...unlPick.ids]).slice(0, pathCount * 4);
-      const poSemis = buildSingleLegPlayoffPathSemis(pathPool, pathCount, baseKey, zone.name);
+      const poSemis = buildSingleLegPlayoffPathSemis(
+        pathPool,
+        pathCount,
+        baseKey,
+        zone.name,
+        'Path',
+        playoffSeeding,
+        year,
+        unlPick.ids
+      );
       return {
         ...zone,
         currentRound: 2,
@@ -4841,7 +5173,8 @@ function advanceQualificationZoneRoundImpl(
       true,
       year,
       tieCount,
-      'Tie'
+      'Tie',
+      playoffSeeding
     );
     return {
       ...zone,
@@ -4980,7 +5313,9 @@ function advanceQualificationZoneRoundImpl(
         true,
         false,
         year,
-        gCount
+        gCount,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -5008,7 +5343,8 @@ function advanceQualificationZoneRoundImpl(
         true,
         year,
         tieCount,
-        'Tie'
+        'Tie',
+        playoffSeeding
       );
       return {
         ...zone,
@@ -5037,7 +5373,9 @@ function advanceQualificationZoneRoundImpl(
         true,
         false,
         year,
-        gCount
+        gCount,
+        'Group',
+        nextRoundSeeding
       );
       return {
         ...zone,
@@ -5151,7 +5489,8 @@ function advanceQualificationZoneRoundImpl(
       true,
       year,
       Math.floor(qfPool.length / 2),
-      'Tie'
+      'Tie',
+      playoffSeeding
     );
     return {
       ...zone,
@@ -5169,16 +5508,22 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'EURO_PLAYOFF_16' && curRound === 1) {
     const directCount = zone.directSlots ?? zone.slots;
     const winners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
-    const runners = standings
-      .map((s) => s[1])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
-    const thirds = standings
-      .map((s) => s[2])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
+    const runners = computeNormalizedPlaceRanking(
+      zone.groups,
+      1,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
+    const thirds = computeNormalizedPlaceRanking(
+      zone.groups,
+      2,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
 
     const remAfterWinners = Math.max(1, directCount - winners.length);
     const bestRunnersLocked = Math.max(0, 2 * remAfterWinners - runners.length);
@@ -5194,7 +5539,8 @@ function advanceQualificationZoneRoundImpl(
       true,
       year,
       tieCount,
-      'Tie'
+      'Tie',
+      playoffSeeding
     );
     return {
       ...zone,
@@ -5217,21 +5563,30 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'EURO_PLAYOFF_24' && curRound === 1) {
     const directCount = zone.directSlots ?? zone.slots;
     const winners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
-    const runnersRanked = standings
-      .map((s) => s[1])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
-    const thirdsRanked = standings
-      .map((s) => s[2])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
-    const fourthsRanked = standings
-      .map((s) => s[3])
-      .filter(Boolean)
-      .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-      .map((row) => row.nationId);
+    const runnersRanked = computeNormalizedPlaceRanking(
+      zone.groups,
+      1,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
+    const thirdsRanked = computeNormalizedPlaceRanking(
+      zone.groups,
+      2,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
+    const fourthsRanked = computeNormalizedPlaceRanking(
+      zone.groups,
+      3,
+      nations,
+      year,
+      competitionType,
+      zone.confederation
+    );
 
     // Euro 2016: 9 groups -> Top 2 (18) + best 3rd (1) direct; remaining 8 thirds play 4 two-legged ties
     if (zone.groups.length === 9 && directCount >= 22) {
@@ -5250,7 +5605,8 @@ function advanceQualificationZoneRoundImpl(
         true,
         year,
         tieCount,
-        'Tie'
+        'Tie',
+        playoffSeeding
       );
       return {
         ...zone,
@@ -5281,7 +5637,15 @@ function advanceQualificationZoneRoundImpl(
       year
     );
     const poEntrants = toNations(unlPick.ids).slice(0, pathCount * 4);
-    const poSemis = buildSingleLegPlayoffPathSemis(poEntrants, pathCount, baseKey, zone.name);
+    const poSemis = buildSingleLegPlayoffPathSemis(
+      poEntrants,
+      pathCount,
+      baseKey,
+      zone.name,
+      'Path',
+      playoffSeeding,
+      year
+    );
     return {
       ...zone,
       currentRound: 2,
@@ -6977,7 +7341,8 @@ function buildPowerReductionZone(
   baseKey: string,
   zoneName: string,
   roundNum: number,
-  year: number
+  year: number,
+  seeding?: SeedingResult
 ) {
   const tieCount = Math.max(1, sortedTeams.length - targetNextCount);
   const r1Teams = sortedTeams.slice(sortedTeams.length - tieCount * 2);
@@ -6991,7 +7356,8 @@ function buildPowerReductionZone(
     true,
     year,
     tieCount,
-    'Tie'
+    'Tie',
+    seeding
   );
   return { byeTeams, r1Teams, tieCount, drawn };
 }
@@ -7002,7 +7368,10 @@ function buildEraQualificationPlan(
   eligible: Nation[],
   hostIdOrIds: string | string[],
   teamCount: number,
-  mode: QualificationFormatMode = 'ERA_AUTO'
+  mode: QualificationFormatMode = 'ERA_AUTO',
+  nations?: Record<string, Nation>,
+  completedTournaments: Tournament[] = [],
+  linkedNationsLeague?: NationsLeagueStandings
 ): {
   zones: QualificationZone[];
   playoffSlots: number;
@@ -7013,6 +7382,7 @@ function buildEraQualificationPlan(
   const hostSet = new Set(hostIds);
   const nonHost = eligible.filter((n) => !hostSet.has(n.id));
   const totalSlotsNeeded = teamCount - hostIds.length;
+  const nationsMap = nations ?? Object.fromEntries(eligible.map((n) => [n.id, n]));
   if (nonHost.length <= totalSlotsNeeded || totalSlotsNeeded <= 0) return null;
 
   const { formatName, formatDesc, effectiveStyle } = describeQualificationFormat(
@@ -7025,7 +7395,18 @@ function buildEraQualificationPlan(
 
   // Single-confederation / continental competitions
   if (type !== 'WORLD_CUP' && type !== 'OLYMPICS') {
-    const sortedContinental = [...nonHost].sort((a, b) => b.elo - a.elo);
+    const contSeeding = resolveSeedingSystem({
+      competitionType: type,
+      year,
+      phase: 'QUAL_R1',
+      confederation: COMPETITION_META[type].confederation,
+      nations: nationsMap,
+      completedTournaments,
+      linkedNationsLeague,
+    });
+    const sortedContinental = [...nonHost].sort(
+      (a, b) => (contSeeding.scores[b.id] ?? b.elo) - (contSeeding.scores[a.id] ?? a.elo)
+    );
 
     // Era Auto multi-stage continental formats
     if (mode === 'ERA_AUTO') {
@@ -7040,7 +7421,9 @@ function buildEraQualificationPlan(
             true,
             false,
             year,
-            gCount
+            gCount,
+            'Group',
+            contSeeding
           );
           return {
             formatName: 'Early Euro Groups + Quarter-Final Ties (1968–1976)',
@@ -7082,7 +7465,9 @@ function buildEraQualificationPlan(
             true,
             false,
             year,
-            gCount
+            gCount,
+            'Group',
+            contSeeding
           );
           return {
             formatName: 'Euro Qualifying Groups + Two-Legged Play-Offs (1996–2012)',
@@ -7115,8 +7500,8 @@ function buildEraQualificationPlan(
         }
 
         if (year >= 2016 && sortedContinental.length >= 36 && teamCount === 24) {
-          const gCount = sortedContinental.length >= 45 ? 10 : 8;
-          const isUnlEra = gCount >= 10 && year >= 2020;
+          const isUnlEra = year >= 2020 && sortedContinental.length >= 45;
+          const gCount = isUnlEra ? 10 : sortedContinental.length >= 45 ? 9 : 8;
           const drawn = drawSeededGroups(
             sortedContinental,
             'euros_r1',
@@ -7125,7 +7510,9 @@ function buildEraQualificationPlan(
             true,
             false,
             year,
-            gCount
+            gCount,
+            'Group',
+            contSeeding
           );
           return {
             formatName: isUnlEra
@@ -7425,7 +7812,10 @@ function buildEraQualificationPlan(
       targetSize,
       isDoubleLeg,
       isKnockoutTies,
-      year
+      year,
+      undefined,
+      'Group',
+      contSeeding
     );
 
     return {
@@ -7910,7 +8300,18 @@ function buildEraQualificationPlan(
   const isKnockoutTies = effectiveStyle === 'KNOCKOUT_TIES';
   const zones: QualificationZone[] = zoneDrafts.map((z) => {
     const baseKey = z.key.toLowerCase();
-    const sortedZoneTeams = [...z.teams].sort((a, b) => b.elo - a.elo);
+    const zoneSeeding = resolveSeedingSystem({
+      competitionType: type,
+      year,
+      phase: 'QUAL_R1',
+      confederation: z.conf,
+      nations: nationsMap,
+      completedTournaments,
+      linkedNationsLeague,
+    });
+    const sortedZoneTeams = [...z.teams].sort(
+      (a, b) => (zoneSeeding.scores[b.id] ?? b.elo) - (zoneSeeding.scores[a.id] ?? a.elo)
+    );
 
     if (mode === 'ERA_AUTO' && effectiveStyle === 'EXPANDED_48_ERA') {
       if (z.key === 'AFC' && sortedZoneTeams.length >= 36) {
@@ -8428,7 +8829,7 @@ function buildEraQualificationPlan(
           const N = sortedZoneTeams.length;
           const targetNext = N > 32 ? 32 : N > 16 ? 16 : 8;
           const totalRounds = targetNext === 32 ? 5 : targetNext === 16 ? 4 : 3;
-          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
           return {
             id: `zone_${z.key}`,
             name: z.name,
@@ -8481,7 +8882,7 @@ function buildEraQualificationPlan(
               qualifiedIds: [],
             };
           }
-          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
           return {
             id: `zone_${z.key}`,
             name: z.name,
@@ -8589,7 +8990,7 @@ function buildEraQualificationPlan(
         if (year <= 1988) {
           const targetNext = N > 18 ? 18 : 9;
           const totalRounds = targetNext === 18 ? 4 : N > 9 ? 3 : 2;
-          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+          const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
           return {
             id: `zone_${z.key}`,
             name: z.name,
@@ -8615,7 +9016,7 @@ function buildEraQualificationPlan(
         }
         const targetNext = N > 16 ? 16 : 8;
         const totalRounds = targetNext === 16 ? 4 : N > 8 ? 3 : 2;
-        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
         return {
           id: `zone_${z.key}`,
           name: z.name,
@@ -8749,7 +9150,7 @@ function buildEraQualificationPlan(
         const N = sortedZoneTeams.length;
         const targetNext = N > 24 ? 24 : N > 12 ? 12 : N > 6 ? 6 : 3;
         const totalRounds = targetNext === 24 ? 5 : targetNext === 12 ? 4 : targetNext === 6 ? 3 : 2;
-        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
         return {
           id: `zone_${z.key}`,
           name: z.name,
@@ -8803,7 +9204,7 @@ function buildEraQualificationPlan(
         const N = sortedZoneTeams.length;
         const targetNext = N > 18 ? 18 : 9;
         const totalRounds = targetNext === 18 ? 4 : 3;
-        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year);
+        const red = buildPowerReductionZone(sortedZoneTeams, targetNext, baseKey, z.name, 1, year, zoneSeeding);
         return {
           id: `zone_${z.key}`,
           name: z.name,
@@ -8882,14 +9283,16 @@ function buildEraQualificationPlan(
     }
 
     const drawn = drawSeededGroups(
-      z.teams,
+      sortedZoneTeams,
       baseKey,
       z.name,
       targetGroupSize,
       doubleLeg,
       isKnockoutTies,
       year,
-      forcedGroups
+      forcedGroups,
+      'Group',
+      zoneSeeding
     );
 
     const formatLabel = isKnockoutTies
@@ -8941,13 +9344,23 @@ export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
 
 export function drawQualificationPlayoffs(
   tournament: Tournament,
-  nations: Record<string, Nation>
+  nations: Record<string, Nation>,
+  completedTournaments: Tournament[] = []
 ): Tournament {
   if (!tournament.qualificationZones || !tournament.playoffSlots || tournament.playoffSlots <= 0) {
     return tournament;
   }
 
-  const entrants: { nationId: string; zoneName: string; elo: number }[] = [];
+  const poSeeding = resolveSeedingSystem({
+    competitionType: tournament.type,
+    year: tournament.year,
+    phase: 'IC_PLAYOFF',
+    nations,
+    completedTournaments,
+    currentTournament: tournament,
+  });
+
+  const entrants: { nationId: string; zoneName: string; seedScore: number }[] = [];
   const updatedZones = tournament.qualificationZones.map((zone) => {
     const outcomes = extractZoneSlotOutcomes(zone, nations, tournament.year, tournament.type);
     const directIds = outcomes.directIds;
@@ -8956,14 +9369,14 @@ export function drawQualificationPlayoffs(
       entrants.push({
         nationId: id,
         zoneName: zone.name,
-        elo: nations[id]?.elo ?? 1500,
+        seedScore: poSeeding.scores[id] ?? nations[id]?.elo ?? 1500,
       });
     }
     return { ...zone, qualifiedIds: directIds };
   });
 
   const slots = tournament.playoffSlots;
-  const sortedByElo = [...entrants].sort((a, b) => b.elo - a.elo);
+  const sortedByElo = [...entrants].sort((a, b) => b.seedScore - a.seedScore);
   const playoffMatches: Match[] = [];
 
   if (sortedByElo.length === slots * 3) {
@@ -9037,7 +9450,8 @@ export function drawQualificationPlayoffs(
 
 export function finalizeQualificationsAndDrawFinals(
   tournament: Tournament,
-  nations: Record<string, Nation>
+  nations: Record<string, Nation>,
+  completedTournaments: Tournament[] = []
 ): Tournament {
   if (!tournament.qualificationZones) return tournament;
 
@@ -9135,7 +9549,11 @@ export function finalizeQualificationsAndDrawFinals(
           participants,
           hostIds,
           tournament.type,
-          tournament.year
+          tournament.year,
+          completedTournaments,
+          tournament,
+          tournament.linkedNationsLeague,
+          nations
         );
 
   return stampTournamentMatchYears({
@@ -11106,18 +11524,31 @@ export function redrawQualificationZone(
   zone: QualificationZone,
   nations: Record<string, Nation>,
   year: number,
-  competitionType: CompetitionType
+  competitionType: CompetitionType,
+  completedTournaments: Tournament[] = [],
+  linkedNationsLeague?: NationsLeagueStandings
 ): { updatedZone: QualificationZone; updatedNations: Record<string, Nation> } {
   const updatedNations = { ...nations };
   for (const g of zone.groups) {
     revertMatchEloForReset(g.matches, updatedNations);
   }
 
+  const seeding = resolveSeedingSystem({
+    competitionType,
+    year,
+    phase: zone.isKnockoutTies ? 'QUAL_PLAYOFF' : 'QUAL_R1',
+    confederation: zone.confederation,
+    nations: updatedNations,
+    completedTournaments,
+    currentZone: zone,
+    linkedNationsLeague,
+  });
+
   const allGroupTeamIds = zone.groups.flatMap((g) => g.nationIds);
   const allTeams = allGroupTeamIds
     .map((id) => updatedNations[id])
     .filter(Boolean)
-    .sort((a, b) => b.elo - a.elo);
+    .sort((a, b) => (seeding.scores[b.id] ?? b.elo) - (seeding.scores[a.id] ?? a.elo));
 
   const groupCount = zone.groups.length;
   if (groupCount <= 1 || allTeams.length < 2) {
@@ -11153,17 +11584,84 @@ export function redrawQualificationZone(
     };
   }
 
+  const stamp = Date.now() % 100000;
+  if (zone.isKnockoutTies && zone.groups.every((g) => g.nationIds.length === 2)) {
+    const pot1Raw = allTeams.slice(0, groupCount);
+    const pot2Raw = allTeams.slice(groupCount);
+    const seeded = shuffle(pot1Raw);
+    const unseeded = shuffle(pot2Raw);
+    for (let i = 0; i < groupCount; i++) {
+      if (!seeded[i] || !unseeded[i]) continue;
+      if (areTeamsDrawRestricted(seeded[i].id, unseeded[i].id, year)) {
+        for (let j = 0; j < unseeded.length; j++) {
+          if (j === i || !unseeded[j]) continue;
+          const jSeed = seeded[j];
+          if (
+            !areTeamsDrawRestricted(seeded[i].id, unseeded[j].id, year) &&
+            (!jSeed || !areTeamsDrawRestricted(jSeed.id, unseeded[i].id, year))
+          ) {
+            [unseeded[i], unseeded[j]] = [unseeded[j], unseeded[i]];
+            break;
+          }
+        }
+      }
+    }
+    const nextGroups: TournamentGroup[] = zone.groups.map((orig, idx) => {
+      const sTeam = seeded[idx];
+      const uTeam = unseeded[idx];
+      const ids =
+        sTeam && uTeam
+          ? Math.random() < 0.5
+            ? [sTeam.id, uTeam.id]
+            : [uTeam.id, sTeam.id]
+          : orig.nationIds;
+      return {
+        ...orig,
+        nationIds: ids,
+        matches: buildRoundRobinMatches(
+          ids,
+          `q_rd_${zone.id}_${stamp}_${idx}`,
+          'QUAL',
+          orig.name,
+          zone.name,
+          zone.isDoubleLeg ?? true
+        ),
+      };
+    });
+    return {
+      updatedZone: stampZoneMatchYears(
+        {
+          ...zone,
+          groups: nextGroups,
+          drawPots: [
+            attachPotMeta({ potNumber: 1, label: 'Pot 1 (Seeded)', nationIds: pot1Raw.map((t) => t.id) }, seeding),
+            attachPotMeta({ potNumber: 2, label: 'Pot 2 (Unseeded)', nationIds: pot2Raw.map((t) => t.id) }, seeding),
+          ],
+          drawMethodLabel: `${seeding.label} · Seeded vs Unseeded (Leg Order Redrawn)`,
+        },
+        competitionType,
+        year
+      ),
+      updatedNations,
+    };
+  }
+
   // Distribute sorted seeds into pots matching groupCount so top seeds stay separated across groups/ties
   const buckets: string[][] = Array.from({ length: groupCount }, () => []);
   const potSize = groupCount;
   const drawPots: DrawPot[] = [];
   for (let p = 0; p * potSize < allTeams.length; p++) {
     const slice = allTeams.slice(p * potSize, (p + 1) * potSize).map((n) => n.id);
-    drawPots.push({
-      potNumber: p + 1,
-      label: `Pot ${p + 1}`,
-      nationIds: slice,
-    });
+    drawPots.push(
+      attachPotMeta(
+        {
+          potNumber: p + 1,
+          label: `Pot ${p + 1}`,
+          nationIds: slice,
+        },
+        seeding
+      )
+    );
     const mixed = shuffle(slice);
     const orderedBuckets = [...Array(groupCount).keys()];
     mixed.forEach((id, mIdx) => {
@@ -11177,7 +11675,6 @@ export function redrawQualificationZone(
     });
   }
 
-  const stamp = Date.now() % 100000;
   const isDouble = zone.isDoubleLeg ?? (year >= 1954 && buckets.every((b) => b.length <= 6));
   const nextGroups: TournamentGroup[] = zone.groups.map((orig, idx) => {
     const ids = buckets[idx] ?? orig.nationIds;
@@ -11201,7 +11698,7 @@ export function redrawQualificationZone(
         ...zone,
         groups: nextGroups,
         drawPots,
-        drawMethodLabel: 'Redrawn Seeded Pots (Custom)',
+        drawMethodLabel: `${seeding.label} (Redrawn)`,
       },
       competitionType,
       year
@@ -11261,7 +11758,8 @@ export function swapFinalsGroupTeams(
 
 export function redrawFinalsGroups(
   tournament: Tournament,
-  nations: Record<string, Nation>
+  nations: Record<string, Nation>,
+  completedTournaments: Tournament[] = []
 ): { updatedTournament: Tournament; updatedNations: Record<string, Nation> } {
   if (tournament.groups.length === 0) {
     return { updatedTournament: tournament, updatedNations: nations };
@@ -11280,7 +11778,11 @@ export function redrawFinalsGroups(
           participants,
           hostIds,
           tournament.type,
-          tournament.year
+          tournament.year,
+          completedTournaments,
+          tournament,
+          tournament.linkedNationsLeague,
+          updatedNations
         );
 
   return {
@@ -11288,7 +11790,7 @@ export function redrawFinalsGroups(
       ...tournament,
       groups: drawn.groups,
       finalsDrawPots: drawn.drawPots,
-      finalsDrawMethodLabel: 'Redrawn Seeded Pots (Custom)',
+      finalsDrawMethodLabel: `${drawn.drawMethodLabel} (Redrawn)`,
     }),
     updatedNations,
   };

@@ -121,6 +121,8 @@ export interface DrawPot {
   potNumber: number;
   label: string;
   nationIds: string[];
+  seedValues?: Record<string, string>;
+  seedMetricLabel?: string;
 }
 
 export type DrawMode = 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
