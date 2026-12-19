@@ -191,7 +191,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
               const path = g.name.match(/^(Path [A-Z]) ·/)?.[1];
               return (<React.Fragment key={g.name}>
                 {path && !groups[gIdx-1]?.name.startsWith(path+' ·') && <tr><th colSpan={5} className="bg-[#292741] px-3 py-2 text-left text-violet-200">{path}</th></tr>}
-                {g.walkoverWinnerId ? <tr><td colSpan={5} className="px-3 py-3">{t1?.name} — {t2?.name} · Cancelled. {nations[g.walkoverWinnerId]?.name} advance by walkover.</td></tr> :
+                {g.walkoverWinnerId ? <tr><td colSpan={5} className="px-3 py-3">{t1?.name} — {t2?.name} · Cancelled. {nations[g.walkoverWinnerId]?.name} advance by walkover. {year === 2022 && competitionType === 'WORLD_CUP' && g.nationIds.includes('russia') && 'Russia was suspended after group play. Its group results stand. Historically Poland advanced to the path final.'}</td></tr> :
                 <tr key={g.name} className="transition hover:bg-[#1e2336]/75">
                   <td className="px-3 py-2 text-right">
                     {t1Id && (

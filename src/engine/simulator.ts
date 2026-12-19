@@ -1772,6 +1772,25 @@ export function computeGroupStandings(
 
   const leg2 = isTwoLegTie ? group.matches[1] : undefined;
   const singleMatch = isSingleLegTie ? group.matches[0] : undefined;
+  const headToHead = new Map<string, number[]>();
+  if (activeTiebreakerOverride === 'ERA_AUTO' && competitionType === 'EUROS' &&
+      year >= 2004 && year <= 2012 && group.matches.some(m => m.stage === 'QUAL')) {
+    for (const id of group.nationIds) headToHead.set(id, [0, 0, 0, 0]);
+    for (const m of group.matches) {
+      if (!m.played || !m.homeId || !m.awayId || m.homeScore === null || m.awayScore === null ||
+          map[m.homeId]?.points !== map[m.awayId]?.points) continue;
+      const h = headToHead.get(m.homeId), a = headToHead.get(m.awayId);
+      if (!h || !a) continue;
+      const diff = m.homeScore - m.awayScore;
+      h[0] += diff > 0 ? ptsWin : Number(diff === 0);
+      a[0] += diff < 0 ? ptsWin : Number(diff === 0);
+      h[1] += diff;
+      a[1] -= diff;
+      h[2] += m.homeScore;
+      a[2] += m.awayScore;
+      a[3] += m.awayScore;
+    }
+  }
   const sorted = Object.values(map).sort((a, b) => {
     if (isSingleLegTie) {
       if (singleMatch?.played && singleMatch.winnerId) {
@@ -1817,6 +1836,12 @@ export function computeGroupStandings(
       }
     }
 
+    if (headToHead.size) {
+      const home = headToHead.get(a.nationId)!, away = headToHead.get(b.nationId)!;
+      for (let i = 0; i < home.length; i++) {
+        if (home[i] !== away[i]) return away[i] - home[i];
+      }
+    }
     if (activeTiebreakerOverride === 'H2H_FIRST') {
       const h2hMatches = group.matches.filter(
         (m) =>
@@ -3075,6 +3100,11 @@ export function stampZoneMatchYears(
         g={...g,annulAfter:{...g.annulAfter,[event.team]:Math.min(scheduled.length,event.afterMatches)},matches:g.matches.filter(m=>!cancelled.has(m.id))};
       }
       const maxMd = Math.max(1, ...g.matches.map((m) => m.matchday ?? 1));
+      if (g.cancelledPlayoffFixture) {
+        const m = g.cancelledPlayoffFixture;
+        g = {...g, cancelledPlayoffFixture: {...m, matchYear: getQualificationMatchYear(
+          type, finalsYear, zone.confederation, round, totalRounds, m.matchday ?? 1, maxMd)}};
+      }
       return {
         ...g,
         matches: g.matches.map((m) => ({
@@ -3201,6 +3231,14 @@ export function createTournament(
     if (zone.zoneStageType==='UEFA_WC_32' && decisions.some(d=>d.phase==='PLAYOFF_SUSPENSION')) {
       zone.playoffExclusions=enforced.filter(d=>d.phase==='PLAYOFF_SUSPENSION').map(d=>d.team);
       zone.reviewPlayoffEligibility=true;
+    }
+    if (type === 'EUROS' && [1992,2008].includes(year) && drawMode === 'HISTORICAL_DRAW' && !ignoreHistoricalBans) {
+      for (const group of zone.groups) {
+        group.matches = group.matches.filter(m => !(
+          year === 1992 && m.homeId === 'albania' && m.awayId === 'spain' ||
+          year === 2008 && [m.homeId,m.awayId].sort().join('/') === 'armenia/azerbaijan'
+        ));
+      }
     }
     zone.lateDecisions=enforced.filter(d=>d.afterMatches!==undefined).map(d=>({team:d.team,round:d.round!,afterMatches:d.afterMatches!}));
     zone.qualifyingSuspensions = enforced.filter(d=>d.afterMatches===undefined && d.phase==='QUALIFYING_SUSPENSION').map(d=>d.team);
@@ -4692,7 +4730,7 @@ function rankStandingsOfGroups(
   return ranked;
 }
 
-function extractZoneSlotOutcomes(
+export function extractZoneSlotOutcomes(
   zone: QualificationZone,
   nations: Record<string, Nation>,
   year = 2026,
@@ -5619,6 +5657,7 @@ function advanceQualificationZoneRoundImpl(
       for (const g of poSemis.groups) {
         if (!g.nationIds.some(id=>excluded.includes(id))) continue;
         g.walkoverWinnerId=g.nationIds.find(id=>!excluded.includes(id));
+        g.cancelledPlayoffFixture = g.matches[0];
         g.matches=[];
       }
       return {

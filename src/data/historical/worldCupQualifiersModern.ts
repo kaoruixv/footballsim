@@ -343,7 +343,7 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         totalRounds: 3,
         roundLabel: 'Round 1: 2 Centralized Groups of 4 (Qatar)',
         groups: [
-          { name: 'Group A', nationIds: ['solomon_islands', 'tahiti', 'vanuatu', 'cook_islands'] },
+          { name: 'Group A', nationIds: ['solomon_islands', 'tahiti', 'vanuatu', 'cook_islands'], fixtures: [[3,0],[1,2],[3,1],[0,2],[2,3],[0,1]] },
           { name: 'Group B', nationIds: ['new_zealand', 'papua_new_guinea', 'fiji', 'new_caledonia'] },
         ],
       },

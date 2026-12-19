@@ -1,3 +1,4 @@
+import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
 import { wartimeCancellation } from './engine/wartime';
 import React, { useEffect, useState } from 'react';
@@ -2030,7 +2031,7 @@ export default function App() {
         const parsed = JSON.parse(String(reader.result)) as TimelineState;
         if (parsed && parsed.nations && parsed.currentYear) {
           const normalized = normalizeTimelineState(parsed);
-          applyStartSaveEloSwing(normalized.nations, 6);
+          // Import restores the saved ratings for reproducible decision branches.
           setState(normalized);
           setHasSavedSession(true);
           setShowStartPage(false);
@@ -2188,23 +2189,21 @@ export default function App() {
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
               onSimQualMatchday={handleSimQualMatchday}
-              onSetPlayoffDecision={(idx,suspend,team='russia')=>setState(prev=>{
-                const t=prev.activeTournament;
-                const decision=entryDecisions.find(d=>d.team===team && d.competition===t?.type && d.year===t.year);
-                if(!t?.qualificationZones || !decision) return prev;
-                const zones=t.qualificationZones.map((z,i)=>{
-                  if(i!==idx) return z;
-                  if(decision.afterMatches!==undefined){
-                    const lateDecisions=(z.lateDecisions ?? []).filter(d=>d.team!==team);
-                    if(suspend)lateDecisions.push({team,round:decision.round!,afterMatches:decision.afterMatches});
-                    return {...z,lateDecisions};
-                  }
-                  const field=decision.phase==='FINALS_EXCLUSION'?'finalsExcludedIds':decision.phase==='PLAYOFF_SUSPENSION'?'playoffExclusions':'qualifyingSuspensions';
-                  const ids=(z[field] ?? []).filter(id=>id!==team);
-                  return {...z,[field]:suspend?[...ids,team]:ids};
-                });
-                return {...prev,activeTournament:{...t,qualificationZones:zones}};
-              })}
+              onExportDecisionBranch={idx => {
+                const fork = forkRussiaPlayoff(state, idx);
+                if (!fork) return;
+                const {branch, allow} = fork;
+                downloadText(`2022-russia-${allow ? 'plays' : 'suspended'}.json`, JSON.stringify(branch), 'application/json');
+                showToast('Alternate branch exported. Import it to play the same draw.');
+              }}
+              onSetPlayoffDecision={(idx,suspend,team) =>
+                setState(prev => setEligibilityDecision(prev,idx,suspend,team))}
+              onForkEligibility={(idx,suspend,team) => {
+                const branch = setEligibilityDecision(state,idx,suspend,team);
+                downloadText(`${branch.activeTournament?.year}-${team}-${suspend ? 'excluded' : 'eligible'}.json`,
+                  JSON.stringify(branch),'application/json');
+                showToast('Alternate eligibility branch exported.');
+              }}
               onAdvanceQualZoneRound={handleAdvanceQualZoneRound}
               onSimQualZone={handleSimQualZone}
               onSimAllQualifiers={handleSimAllQualifiers}

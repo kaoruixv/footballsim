@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.6.9';
+export const CURRENT_APP_VERSION = 'Beta 0.7.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,7 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.0',date:'Dec 2026',title:'Historical qualification and decision branches',highlights:[{tag:'UI',text:'Export the other Russia eligibility outcome after the 2022 playoff draw. Read sourced qualification notes beside teams in standings.'}]},
   {version:'Beta 0.6.9',date:'Dec 2026',title:'Playoff decisions',highlights:[{tag:'ENGINE',text:'Russia plays its 2022 qualifying group before the suspension decision. Playoff paths, walkovers and zero-game rows appear in qualifying.'}]},
   {version:'Beta 0.6.8',date:'Dec 2026',title:'Historical draws and borders',highlights:[{tag:'DATA',text:'Expanded qualifying withdrawals and replacements, corrected Balkan and Caucasus boundaries, and refreshed historical flags.'}]},
   {version:'Beta 0.6.7',date:'Dec 2026',title:'Tournament eligibility and venue records',highlights:[{tag:'ENGINE',text:'Track qualifier withdrawals separately from suspensions and override historical entry decisions before the draw.'}]},

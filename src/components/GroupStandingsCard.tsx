@@ -1,3 +1,4 @@
+import { qualificationHistory } from '../data/qualificationHistory';
 import React from 'react';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { CompetitionType, Confederation, Match, Nation, TournamentGroup } from '../types';
@@ -181,6 +182,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
               const nat = nations[row.nationId];
               const outcome = getRowOutcome(row.nationId, idx, standings.length);
               const isSelected = selectedNationId === row.nationId;
+              const history = competitionType === 'WORLD_CUP' ? qualificationHistory(year, row.nationId) : undefined;
               const prevIdx = prevRankMap.get(row.nationId);
               const rankDelta = prevIdx !== undefined ? prevIdx - idx : 0;
 
@@ -220,6 +222,10 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       <NationFlag nation={nat} year={year} size="xs" />
                       <span className="max-w-[125px] truncate">{nat?.name ?? row.nationId}</span>
                     </button>
+                    {history && <details className="mt-1 max-w-56 text-[10px] text-slate-300">
+                      <summary className="cursor-pointer">Historical qualification</summary>
+                      {history.note} <a href={history.source} target="_blank" rel="noreferrer" className="underline">RSSSF</a>
+                    </details>}
                   </td>
                   <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#c3cbe0]">{row.played}</td>
                   <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.won}</td>

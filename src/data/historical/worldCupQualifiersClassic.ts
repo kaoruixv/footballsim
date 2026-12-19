@@ -401,9 +401,9 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         roundLabel: 'First Round: 8 West & East Zone Groups (Winners to Zone Semis)',
         groups: [
           { name: 'Group 1A (West)', nationIds: ['uae', 'saudi_arabia'] },
-          { name: 'Group 1B (West)', nationIds: ['iraq', 'qatar', 'jordan'] },
+          { name: 'Group 1B (West)', nationIds: ['iraq', 'qatar', 'jordan', 'lebanon'] },
           { name: 'Group 2A (West)', nationIds: ['syria', 'kuwait', 'north_yemen'] },
-          { name: 'Group 2B (West)', nationIds: ['bahrain', 'south_yemen'] },
+          { name: 'Group 2B (West)', nationIds: ['bahrain', 'south_yemen', 'iran'] },
           { name: 'Group 3A (East)', nationIds: ['south_korea', 'malaysia', 'nepal'] },
           { name: 'Group 3B (East)', nationIds: ['indonesia', 'india', 'thailand', 'bangladesh'] },
           { name: 'Group 4A (East)', nationIds: ['hong_kong', 'china', 'macau', 'brunei'] },

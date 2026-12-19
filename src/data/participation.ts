@@ -10,6 +10,11 @@ interface EntryDecision {
   afterMatches?: number;
 }
 export const entryDecisions: EntryDecision[] = [
+  {competition:'WORLD_CUP',year:2022,team:'cook_islands',phase:'WITHDRAWN',round:1,afterMatches:1},
+  {competition:'WORLD_CUP',year:2010,team:'ethiopia',phase:'QUALIFYING_SUSPENSION',round:2,afterMatches:4},
+  {competition:'WORLD_CUP',year:1986,team:'iran',phase:'QUALIFYING_SUSPENSION'},
+  {competition:'WORLD_CUP',year:2002,team:'guinea',phase:'QUALIFYING_SUSPENSION',round:2,afterMatches:3},
+  {competition:'WORLD_CUP',year:1986,team:'lebanon',phase:'WITHDRAWN',round:1,afterMatches:4},
   {competition:'WORLD_CUP',year:2022,team:'russia',phase:'PLAYOFF_SUSPENSION'},
   {competition:'AFCON',year:2023,team:'kenya',phase:'QUALIFYING_SUSPENSION'},
   {competition:'AFCON',year:2023,team:'zimbabwe',phase:'QUALIFYING_SUSPENSION'},

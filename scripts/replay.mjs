@@ -1,0 +1,142 @@
+import { checkEuros } from './euroReplay.mjs';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'vite';
+
+// Scores from github.com/martj42/international_results. Expected routes from
+// https://www.rsssf.org/tables/2022q.html. The suspended Brazil–Argentina game
+// was never replayed and contributed no points.
+const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
+try {
+  const { createCustomYearState } = await server.ssrLoadModule('/src/engine/worldBuilder.ts');
+  const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings } =
+    await server.ssrLoadModule('/src/engine/simulator.ts');
+  checkEuros({createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);
+  const { nations } = createCustomYearState(2022);
+  const tournament = createTournament(2022, 'WORLD_CUP', nations, 'AUTO', undefined, true,
+    undefined, [], 35, 'ERA_AUTO', 'HISTORICAL_DRAW');
+  const scores = new Map(readFileSync(new URL('./fixtures/wc2022.csv', import.meta.url), 'utf8')
+    .trim().split('\n').map(line => {
+      const [h,a,x,y] = line.split(',');
+      return [[h,a].join(','), [Number(x),Number(y)]];
+    }));
+  const replay = zone => {
+    for (const group of zone.groups) {
+      for (const m of group.matches) {
+        const key = [m.homeId,m.awayId].join(',');
+        if (key === 'brazil,argentina') continue;
+        const score = scores.get(key);
+        assert.ok(score, 'Missing score for ' + key);
+        [m.homeScore,m.awayScore] = score;
+        m.played = true;
+      }
+    }
+  };
+  const zone = conf => tournament.qualificationZones.find(z => z.confederation === conf);
+  const uefa = zone('UEFA');
+  replay(uefa);
+  const paths = advanceQualificationZoneRound(uefa,nations,2022);
+  const same = (actual, expected) => assert.deepEqual([...actual].sort(),expected.split(' ').sort());
+  same(paths.qualifiedIds,'serbia spain switzerland france belgium denmark netherlands croatia england germany');
+  same(paths.drawPots[0].nationIds,'portugal scotland italy russia sweden wales');
+  same(paths.drawPots[1].nationIds,'turkey poland north_macedonia ukraine austria czechia');
+  same(paths.unlPlayoffIds,'austria czechia');
+  assert.equal(paths.groups.find(g => g.nationIds.includes('russia')).cancelledPlayoffFixture.homeId,'russia');
+  const { forkRussiaPlayoff } = await server.ssrLoadModule('/src/engine/decisionBranch.ts');
+  const checkpoint = { nations, activeTournament: { ...tournament, qualificationZones:[paths] } };
+  const fork = forkRussiaPlayoff(checkpoint,0);
+  assert.equal(fork.allow,true);
+  const other = fork.branch.activeTournament.qualificationZones[0];
+  assert.deepEqual(other.completedRounds,paths.completedRounds);
+  assert.deepEqual(other.groups.map(g=>g.nationIds),paths.groups.map(g=>g.nationIds));
+  assert.deepEqual(other.groups.find(g=>g.nationIds.includes('russia')).matches,
+    [paths.groups.find(g=>g.nationIds.includes('russia')).cancelledPlayoffFixture]);
+  assert.deepEqual(forkRussiaPlayoff(fork.branch,0).branch,checkpoint);
+  // Supply the recorded draw after checking that the simulator produced its entrants and seeds.
+  const pairs = [['wales','austria'],['scotland','ukraine'],['russia','poland'],
+    ['sweden','czechia'],['italy','north_macedonia'],['portugal','turkey']];
+  for (const [index, ids] of pairs.entries()) {
+    const g = paths.groups[index];
+    g.nationIds = ids;
+    const [homeId,awayId] = ids;
+    g.walkoverWinnerId = homeId === 'russia' ? 'poland' : undefined;
+    g.matches = g.walkoverWinnerId ? [] : [{homeId,awayId,stage:'QUAL'}];
+  }
+  replay(paths);
+  const finals = advanceQualificationZoneRound(paths,nations,2022);
+  const finalists = [['wales','ukraine'],['poland','sweden'],['portugal','north_macedonia']];
+  finals.groups.forEach((g,i) => {
+    same(g.nationIds,finalists[i].join(' '));
+    [g.matches[0].homeId,g.matches[0].awayId] = finalists[i];
+  });
+  replay(finals);
+  same(finals.groups.map(g=>computeGroupStandings(g,nations,2022)[0].nationId),'wales poland portugal');
+  same(extractZoneSlotOutcomes(finals,nations,2022).directIds,
+    'serbia spain switzerland france belgium denmark netherlands croatia england germany wales poland portugal');
+  const sa = zone('CONMEBOL');
+  replay(sa);
+  const table = computeGroupStandings(sa.groups[0],nations,2022,'WORLD_CUP','CONMEBOL');
+  same(table.slice(0,sa.directSlots).map(r=>r.nationId),'brazil argentina uruguay ecuador');
+  assert.equal(table[sa.directSlots].nationId,'peru');
+  const oceania = zone('OFC');
+  const ofcResults = [
+    ['cook_islands','solomon_islands',0,2], ['solomon_islands','tahiti',3,1],
+    ['papua_new_guinea','new_zealand',0,1], ['fiji','new_caledonia',2,1],
+    ['papua_new_guinea','new_caledonia',1,0], ['new_zealand','fiji',4,0],
+    ['new_zealand','new_caledonia',7,1], ['fiji','papua_new_guinea',1,2],
+    ['solomon_islands','papua_new_guinea',3,2], ['new_zealand','tahiti',1,0],
+    ['new_zealand','solomon_islands',5,0],
+  ];
+  for (const [h,a,x,y] of ofcResults) {
+    scores.set(h+','+a,[x,y]);
+    scores.set(a+','+h,[y,x]);
+  }
+  replay(oceania);
+  assert.equal(oceania.groups[0].matches.length,2);
+  const semis = advanceQualificationZoneRound(oceania,nations,2022);
+  same(semis.groups[0].nationIds,'solomon_islands papua_new_guinea');
+  same(semis.groups[1].nationIds,'new_zealand tahiti');
+  replay(semis);
+  const ofcFinal = advanceQualificationZoneRound(semis,nations,2022);
+  same(ofcFinal.groups[0].nationIds,'solomon_islands new_zealand');
+  replay(ofcFinal);
+  assert.equal(computeGroupStandings(ofcFinal.groups[0],nations,2022)[0].nationId,'new_zealand');
+  assert.deepEqual(extractZoneSlotOutcomes(ofcFinal,nations,2022).icPoIds,['new_zealand']);
+  const leagues = [
+    [1998,'argentina paraguay colombia chile'],
+    [2002,'argentina ecuador brazil paraguay','uruguay'],
+    [2006,'brazil argentina ecuador paraguay','uruguay'],
+    [2010,'brazil chile paraguay argentina','uruguay'],
+    [2014,'argentina colombia chile ecuador','uruguay'],
+    [2018,'brazil uruguay argentina colombia','peru'],
+  ];
+  const recorded = readFileSync(new URL('./fixtures/conmebol.csv',import.meta.url),'utf8').trim().split('\n');
+  for (const [year,direct,playoff] of leagues) {
+    const {nations: roster} = createCustomYearState(year);
+    const cup = createTournament(year,'WORLD_CUP',roster,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
+    const league = cup.qualificationZones.find(z=>z.confederation==='CONMEBOL');
+    const results = new Map(recorded.filter(line=>line.startsWith(year+',')).map(line=>{
+      const [,h,a,x,y] = line.split(',');
+      return [h+','+a,[Number(x),Number(y)]];
+    }));
+    for (const m of league.groups[0].matches) {
+      const key = [m.homeId,m.awayId].join(',');
+      assert.ok(results.has(key),year+' missing '+key);
+      [m.homeScore,m.awayScore] = results.get(key);
+      results.delete(key);
+      m.played = true;
+    }
+    assert.equal(results.size,0);
+    const rows = computeGroupStandings(league.groups[0],roster,year,'WORLD_CUP','CONMEBOL');
+    const berths = extractZoneSlotOutcomes(league,roster,year);
+    same(berths.directIds,direct);
+    assert.deepEqual(berths.icPoIds,playoff ? [playoff] : []);
+    same(rows.slice(0,league.directSlots).map(r=>r.nationId),direct);
+    assert.equal(league.playoffBerths,playoff ? 1 : 0);
+    if (playoff) assert.equal(rows[league.directSlots].nationId,playoff);
+  }
+  console.log('CONMEBOL 1998–2018 recorded qualification places passed.');
+  console.log('2022 UEFA group routes, playoff pots and CONMEBOL places passed.');
+} finally {
+  await server.close();
+}

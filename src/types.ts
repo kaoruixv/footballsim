@@ -305,6 +305,7 @@ export interface GroupStanding {
 
 export interface TournamentGroup {
   annulAfter?: Record<string,number>;
+  cancelledPlayoffFixture?: Match;
   walkoverWinnerId?: string;
   suspendedIds?: string[];
   withdrawnIds?: string[];

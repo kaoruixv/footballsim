@@ -1,3 +1,4 @@
+import { BranchComparison } from './BranchComparison';
 import {entryDecisions,decisionKey} from '../data/participation';
 import { MatchTravel } from './MatchTravel';
 import { wartimeCancellation } from '../engine/wartime';
@@ -114,6 +115,8 @@ interface TournamentViewProps {
   ) => void;
   onAdvanceYear: (delta: number) => void;
   onSimQualMatchday: (zoneIndex: number) => void;
+  onForkEligibility: (idx: number, suspend: boolean, team: string) => void;
+  onExportDecisionBranch: (zoneIndex: number) => void;
   onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
   onAdvanceQualZoneRound: (zoneIndex: number) => void;
   onSimQualZone: (zoneIndex: number) => void;
@@ -538,6 +541,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onInstantTournament,
   onAdvanceYear,
   onSimQualMatchday,
+  onForkEligibility,
+  onExportDecisionBranch,
   onSetPlayoffDecision,
   onAdvanceQualZoneRound,
   onSimQualZone,
@@ -2415,11 +2420,33 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               d.phase==='FINALS_EXCLUSION' && activeZone.groups.some(g=>g.nationIds.includes(d.team)) ||
               d.afterMatches!==undefined && (activeZone.currentRound ?? 1)<(d.round ?? 1) && nations[d.team]?.confederation===activeZone.confederation ||
               d.phase==='QUALIFYING_SUSPENSION' && d.team==='gambia' && activeZone.currentRound===1
-            )).map(d=><label key={d.team} className="flex items-center gap-2 text-xs"><input type="checkbox"
-              checked={d.phase==='FINALS_EXCLUSION'?activeZone.finalsExcludedIds?.includes(d.team):d.afterMatches!==undefined?activeZone.lateDecisions?.some(e=>e.team===d.team):activeZone.qualifyingSuspensions?.includes(d.team)}
-              onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked,d.team)}/>Apply historical eligibility decision · {nations[d.team]?.name}</label>)}
+            )).map(d => {
+              const applied = d.phase === 'FINALS_EXCLUSION' ? activeZone.finalsExcludedIds?.includes(d.team)
+                : d.afterMatches !== undefined ? activeZone.lateDecisions?.some(e => e.team === d.team)
+                : activeZone.qualifyingSuspensions?.includes(d.team);
+              return <div key={d.team} className="flex items-center gap-2 text-xs">
+                <label><input type="checkbox" checked={Boolean(applied)}
+                  onChange={e => onSetPlayoffDecision(safeZoneIdx,e.target.checked,d.team)}/>
+                  Apply historical eligibility decision · {nations[d.team]?.name}</label>
+                <button className="fm-btn" onClick={() => onForkEligibility(safeZoneIdx,!applied,d.team)}>
+                  Export branch · {applied ? 'allow entry' : 'apply decision'}
+                </button>
+              </div>;
+            })}
+            {t.status === 'QUALIFYING' && activeZone?.reviewPlayoffEligibility && activeZone.currentRound === 2 &&
+              activeZone.groups.every(g => g.matches.every(m => !m.played)) &&
+              activeZone.groups.some(g => g.nationIds.includes('russia') && (g.matches.length === 1 || g.cancelledPlayoffFixture)) &&
+              <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
+                Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
+              </button>}
+            {entryDecisions.some(d => d.year === t.year && d.competition === t.type) &&
+              <BranchComparison key={t.id} tournament={t} nations={nations}/>}
             {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}
               onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked)}/>Suspend Russia after the group stage</label>}
+            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <button className="fm-btn"
+              onClick={() => onForkEligibility(safeZoneIdx,!activeZone.playoffExclusions?.includes('russia'),'russia')}>
+              Export alternate pre-draw branch
+            </button>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
                 {canAdvanceActiveZoneRound ? (
