@@ -427,7 +427,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                         </div>
                         <div className="text-[10px] text-[#707999]">
                           {s.city} · Built {s.openedYear}
-                          {s.altitude !== 'NONE' ? ` · ${s.altitude} Alt` : ''}
+                          · {s.lat.toFixed(2)}°, {s.lng.toFixed(2)}° · {s.climate.toLowerCase().replace(/_/g,' ')} · {s.altitude.toLowerCase()} altitude tier
                         </div>
                       </div>
                       <span className="ml-2 shrink-0 font-mono-num text-[11px] font-bold text-emerald-300">

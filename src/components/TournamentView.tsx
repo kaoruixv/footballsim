@@ -1,3 +1,4 @@
+import {entryDecisions,decisionKey} from '../data/participation';
 import { MatchTravel } from './MatchTravel';
 import { wartimeCancellation } from '../engine/wartime';
 import React, { useEffect, useState } from 'react';
@@ -62,6 +63,7 @@ import {
   getHistoricalGoldCupGuests,
   getOlympicEligibilityRule,
   getTournamentHostIds,
+  getEffectiveConfederation,
   isSingleTableTournament,
   isZoneQualifyingDone,
   needsFinalsSecondGroupStage,
@@ -867,6 +869,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const earlyCup = selectedComp === 'WORLD_CUP' && [1910,1914,1922,1926].includes(state.currentYear);
     const choose1930 = selectedComp === 'WORLD_CUP' && state.currentYear === 1930;
     const chooseEdition = selectedComp === 'WORLD_CUP' && state.currentYear >= 1934;
+    const entryPicker = (comp: CompetitionType, year: number) => {
+      const decisions = entryDecisions.filter(d=>d.competition===comp && d.year===year);
+      const banned = Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
+        !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
+      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='WITHDRAWN'?'Reverse withdrawal':'Lift finals suspension'})),
+        ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
+      return choices.map(({key,team,label})=>{
+        const forced=state.settings.forcedEntries ?? [];
+        return <label key={key} className="my-1 flex gap-2 text-xs"><input type="checkbox" checked={Boolean(state.settings.ignoreHistoricalBans)||forced.includes(key)}
+          disabled={state.settings.ignoreHistoricalBans} onChange={e=>onUpdateSettings({forcedEntries:e.target.checked?[...forced,key]:forced.filter(k=>k!==key)})}/>
+          {label} · {nations[team]?.name}</label>;
+      });
+    };
     const rulesPicker = (year: number) => <label className="block text-sm">World Cup rules · {year}
       <select className="ml-2 rounded bg-[#20263a] p-2" value={editionMode(state, year)}
         onChange={e => { onUpdateSettings({editionRules: {...state.settings.editionRules, [year]: e.target.value as DrawMode}}); setSelectedHosts([]); setInlineVote(null); }}>
@@ -1137,6 +1152,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <p className="mt-0.5 text-[10px] text-[#8c95b2]">
                         {act.windowLabel} · {act.spanLabel}
                       </p>
+                      {entryPicker(act.type,act.finalsYear)}
                       {act.type === 'WORLD_CUP' && act.finalsYear >= 1934 && rulesPicker(act.finalsYear)}
                       <button
                         type="button"
@@ -1415,6 +1431,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
             </div>}
 
+            {entryPicker(selectedComp,state.currentYear)}
             {chooseEdition && rulesPicker(state.currentYear)}
             {choose1930 && <label className="block text-sm">1930 World Cup format
               <select className="ml-3 rounded bg-[#20263a] p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'SEEDED_POTS' ? 'SEEDED_POTS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
@@ -3485,6 +3502,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }
 
                     const getQualOutcome = (nationId: string, idx: number): GroupRowOutcome => {
+                      if (zone.finalsExcludedIds?.includes(nationId)) return {kind:'NONE', label:'Suspended from finals'};
+                      if (zone.finalsExcludedIds?.length) idx -= standings.slice(0,idx).filter(r=>zone.finalsExcludedIds!.includes(r.nationId)).length;
                       const inQualSpot =
                         !inspectedEntry && qualSet.size > 0
                           ? qualSet.has(nationId)
@@ -3530,6 +3549,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     return (
                       <div key={group.name} className="space-y-0">
+                        {group.nationIds.filter(id=>zone.finalsExcludedIds?.includes(id)).map(id=><p key={id} className="p-2 text-xs text-red-400">{nations[id]?.name} · Suspended from finals. The next eligible finisher takes its place.</p>)}
                         <GroupStandingsCard
                           title={`${zone.name} — ${group.name}`}
                           ruleHint={`${zone.formatLabel ? `${zone.formatLabel} · ` : ''}${groupRuleHint}`}

@@ -203,6 +203,7 @@ export interface HostVoteResult {
 }
 
 export interface Stadium {
+  oceanicGroup?: import("./data/geography").OceanicGroup;
   id: string;
   name: string;
   eraNames?: { untilYear: number; name: string }[];
@@ -282,6 +283,7 @@ export interface Match {
   stats?: MatchStats;
   venueName?: string;
   travelStrength?: number;
+  venueId?: string;
   venueCity?: string;
 }
 
@@ -302,6 +304,8 @@ export interface GroupStanding {
 }
 
 export interface TournamentGroup {
+  suspendedIds?: string[];
+  withdrawnIds?: string[];
   lotOrder?: string[];
   name: string;
   nationIds: string[];
@@ -323,6 +327,8 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  withdrawnIds?: string[];
+  finalsExcludedIds?: string[];
   id: string;
   name: string;
   confederation?: Confederation;
@@ -513,6 +519,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  forcedEntries?: string[];
   editionRules?: Record<number, DrawMode>;
   worldCup1930Mode?: 'HISTORICAL_DRAW' | 'SEEDED_POTS';
   chaosLevel: number;

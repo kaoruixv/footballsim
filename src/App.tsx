@@ -100,10 +100,12 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
   const s = raw.settings ?? ({} as Partial<SimSettings>);
   return {
     ...raw,
+    nations: Object.fromEntries(Object.entries(raw.nations).map(([id,n]) =>
+      [id, ((id==='eritrea' && n.bannedUntilYear===2027) || (id==='north_korea' && n.bannedUntilYear===2023)) ? {...n,bannedUntilYear:undefined} : n])) ,
     startYear: raw.startYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     currentYear: Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    events: Array.isArray(raw.events) ? raw.events : [],
+    events: (raw.events ?? []).filter(e=>!['m_eritrea_forfeit_2023','m_north_korea_forfeit_2021'].includes(e.id)),
     tournaments: Array.isArray(raw.tournaments) ? raw.tournaments : [],
     ongoingTournaments: Array.isArray(raw.ongoingTournaments) ? raw.ongoingTournaments : [],
     chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [],
@@ -111,6 +113,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     customTemplates: Array.isArray(raw.customTemplates) ? raw.customTemplates : loadGlobalCustomTemplates(),
     customStadiums: Array.isArray(raw.customStadiums) ? raw.customStadiums : [],
     settings: {
+      ...s,
       chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
       hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 48,
       goalRateMultiplier: typeof s.goalRateMultiplier === 'number' ? s.goalRateMultiplier : 1.0,
@@ -461,7 +464,7 @@ export default function App() {
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
         Boolean(withEvents.settings.ignoreHistoricalBans),
-        Boolean(withEvents.settings.ignoreWw2Pause)
+        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries
       );
       if (!t) {
         showToast('Not enough active nations for this competition.');
@@ -1370,7 +1373,7 @@ export default function App() {
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
         Boolean(withEvents.settings.ignoreHistoricalBans),
-        Boolean(withEvents.settings.ignoreWw2Pause)
+        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries
       );
       if (!created) {
         showToast('Not enough active nations for this competition.');

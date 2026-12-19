@@ -1,3 +1,4 @@
+import { MASTER_HISTORICAL_EVENTS } from '../engine/worldBuilder';
 import earlyInterwar from '../data/boundaries/1920.json';
 import historicAsia from '../data/boundaries/asia.json';
 import { mapPins } from '../data/mapPins';
@@ -490,13 +491,13 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   const getFillColor = (nationId: string): string => {
     const nat = state.nations[nationId];
-    if (wartimeAbsence(nationId, state.currentYear, state.settings.ignoreWw2Pause)) return '#1a2030';
-    if (!nat?.active) return '#465269';
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
       return OUTCOME_COLORS[outcome];
     }
-    if (nat.bannedUntilYear && nat.bannedUntilYear > state.currentYear && lens === 'CONFEDERATIONS') {
+    if (wartimeAbsence(nationId, state.currentYear, state.settings.ignoreWw2Pause)) return '#1a2030';
+    if (!nat?.active) return '#465269';
+    if (!state.settings.ignoreHistoricalBans && nat.bannedUntilYear && nat.bannedUntilYear > state.currentYear && lens === 'CONFEDERATIONS') {
       return '#7f1d1d';
     }
     if (lens === 'ELO') {
@@ -923,9 +924,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 </>
               )}
             </div>
+            {!state.settings.ignoreHistoricalBans && (hoveredNation.bannedUntilYear ?? 0)>state.currentYear &&
+              <p className="mt-1 text-xs text-red-400">{[...state.events,...MASTER_HISTORICAL_EVENTS].find(e=>e.type==='BAN_NATION' && e.targetIds?.includes(hoveredNation.id) && e.year<=state.currentYear && e.year+(e.banYears ?? 4)>state.currentYear)?.description.split(' Toggle')[0] ?? 'Suspended from international competition in this timeline.'}</p>}
             {lens === 'TOURNAMENT' && activeMapTournament && (
               <div className="mt-0.5 text-[10px] font-semibold text-sky-300">
-                {activeMapTournament.year}: {(tournamentOutcomes.get(hoveredNation.id) ?? 'DNE').replace('_', ' ')}
+                {activeMapTournament.year}: {(tournamentOutcomes.get(hoveredNation.id) ?? 'DNE').replace('DNE','DNE · Did not participate').replace('_', ' ')}
                 {hostSet.has(hoveredNation.id) ? ' · HOST ★' : ''}
               </div>
             )}
@@ -994,7 +997,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 ...(['R64','R128'] as const).filter(stage=>activeMapTournament?.knockoutMatches.some(m=>m.stage===stage)).map(stage=>[stage,'Round of '+stage.slice(1)]),
                 ['GROUP_STAGE', 'Group Stage'],
                 ['DNQ', 'Did Not Qualify'],
-                ['DNE', 'Did Not Enter'],
+                ['DNE', 'Did Not Participate'],
               ] as [TournamentOutcome, string][]
             ).map(([out, lbl]) => (
               <span key={out} className="inline-flex items-center gap-1.5 text-[#c3cbe0]">

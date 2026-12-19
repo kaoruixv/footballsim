@@ -1415,7 +1415,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
           { name: 'Group 1 (BHC)', nationIds: ['england', 'scotland', 'wales', 'ireland_united'], directSlots: 2, ruleHint: 'Top 2 direct' },
           { name: 'Group 2', nationIds: ['turkey', 'syria', 'austria'] },
           { name: 'Group 3', nationIds: ['yugoslavia', 'france', 'israel'] },
-          { name: 'Group 4', nationIds: ['switzerland', 'luxembourg'] },
+          { name: 'Group 4', nationIds: ['switzerland', 'luxembourg', 'belgium'] },
           { name: 'Group 5', nationIds: ['sweden', 'ireland', 'finland'] },
           { name: 'Group 6', nationIds: ['spain', 'portugal'] },
         ],
@@ -1435,8 +1435,8 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'South American Groups 7 & 8 (Top 2 Each)',
         groups: [
-          { name: 'Group 7', nationIds: ['chile', 'bolivia'], directSlots: 2, ruleHint: 'Top 2 direct' },
-          { name: 'Group 8', nationIds: ['uruguay', 'paraguay', 'ecuador'], directSlots: 2, ruleHint: 'Top 2 direct' },
+          { name: 'Group 7', nationIds: ['chile', 'bolivia', 'argentina'], directSlots: 2, ruleHint: 'Top 2 direct' },
+          { name: 'Group 8', nationIds: ['uruguay', 'paraguay', 'ecuador','peru'], directSlots: 2, ruleHint: 'Top 2 direct' },
         ],
       },
       {
@@ -1545,7 +1545,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 1,
         roundLabel: 'Group 11 (Cuba, Costa Rica, Mexico, Dutch Guiana, USA)',
-        groups: [{ name: 'Group 11', nationIds: ['cuba', 'costa_rica', 'mexico', 'usa', 'dutch_guiana'] }],
+        groups: [{ name: 'Group 11', nationIds: ['cuba', 'costa_rica', 'mexico', 'usa', 'dutch_guiana','el_salvador','colombia'] }],
       },
       {
         id: 'zone_AFC',
@@ -1616,8 +1616,8 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'Groups 9 & 10',
         groups: [
-          { name: 'Group 9', nationIds: ['brazil'], ruleHint: 'Walkover · Peru withdrew' },
-          { name: 'Group 10', nationIds: ['argentina'], ruleHint: 'Walkover · Chile withdrew' },
+          { name: 'Group 9', nationIds: ['brazil','peru'], directSlots: 1 },
+          { name: 'Group 10', nationIds: ['argentina','chile'], directSlots: 1 },
         ],
       },
       {

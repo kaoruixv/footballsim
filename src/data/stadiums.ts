@@ -31,6 +31,8 @@ function st(
   }
 ): S {
   return {
+    oceanicGroup: ['argentina','bolivia','brazil','canada','chile','colombia','costa_rica','ecuador','el_salvador','jamaica','mexico','panama','paraguay','peru','uruguay','usa','venezuela'].includes(nationId)
+      ? 'AMERICAS' : ['australia','new_zealand'].includes(nationId) ? 'OCEANIA' : 'EURASIA_AFRICA',
     id,
     name,
     city,
@@ -429,6 +431,7 @@ export function getActiveStadiumsForNation(
       lng: geo.lng,
       altitude: geo.altitude,
       climate: geo.climate,
+      oceanicGroup: geo.oceanicGroup,
       isFlagship: true,
     },
   ];
@@ -555,6 +558,7 @@ export function ensureHostExpansionStadiums(
       lat: (anchor?.lat ?? geo.lat) + latOffset,
       lng: (anchor?.lng ?? geo.lng) + lngOffset,
       altitude: anchor?.altitude ?? geo.altitude,
+      oceanicGroup: anchor?.oceanicGroup ?? geo.oceanicGroup,
       climate: anchor?.climate ?? geo.climate,
       isFlagship: isFlagshipBuild,
       isGeneratedExpansion: true,

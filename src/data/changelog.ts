@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.6.6';
+export const CURRENT_APP_VERSION = 'Beta 0.6.7';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,7 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.6.7',date:'Dec 2026',title:'Tournament eligibility and venue records',highlights:[{tag:'ENGINE',text:'Track qualifier withdrawals separately from suspensions and override historical entry decisions before the draw.'}]},
   {version:'Beta 0.6.6',date:'Dec 2026',title:'Match travel',highlights:[{tag:'ENGINE',text:'Long overseas journeys weigh more heavily in early editions. Inspect each fixture for its route and venue effects.'}]},
   {version:'Beta 0.6.5',date:'Dec 2026',title:'Continuing the World Cup timeline', highlights:[
     {tag:'ENGINE',text:'Choose regional qualifying and a 16-team finals, or historical rules for each played World Cup. Revised German eligibility and the no-war settlement.'},

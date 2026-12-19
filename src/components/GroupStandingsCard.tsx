@@ -293,6 +293,14 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                 </tr>
               );
             })}
+            {group.suspendedIds?.map(id=><tr key={'suspended_'+id} className="border-t border-[#2a3147] text-red-400">
+              <td className="text-center">—</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
+              <td colSpan={9 + (showH2HMatrix ? standings.length : 0)}>Suspended</td>
+            </tr>)}
+            {group.withdrawnIds?.map(id=><tr key={'withdrawn_'+id} className="border-t border-[#2a3147] text-slate-400">
+              <td className="text-center">—</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
+              <td colSpan={9 + (showH2HMatrix ? standings.length : 0)}>Withdrawn</td>
+            </tr>)}
           </tbody>
         </table>
       </div>

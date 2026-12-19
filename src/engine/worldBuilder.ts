@@ -508,28 +508,6 @@ export const MASTER_HISTORICAL_EVENTS: GeopoliticalEvent[] = [
     banYears: 3,
   },
   {
-    id: 'm_north_korea_forfeit_2021',
-    year: 2021,
-    title: 'North Korea Withdraws from WCQ (2021)',
-    description: 'North Korea withdraws from 2022 World Cup Asian qualifying; results declared void.',
-    type: 'BAN_NATION',
-    enabled: true,
-    triggered: false,
-    targetIds: ['north_korea'],
-    banYears: 2,
-  },
-  {
-    id: 'm_eritrea_forfeit_2023',
-    year: 2023,
-    title: 'Eritrea Withdraws from 2026 WCQ (2023)',
-    description: 'Eritrea withdraws from 2026 FIFA World Cup qualifiers (CAF Group E) amid player defection concerns.',
-    type: 'BAN_NATION',
-    enabled: true,
-    triggered: false,
-    targetIds: ['eritrea'],
-    banYears: 4,
-  },
-  {
     id: 'm_congo_ban_2025',
     year: 2025,
     title: 'FIFA Suspends Congo (2025)',
@@ -608,12 +586,6 @@ export function createCustomYearState(
       }
       if (startYear >= 2015 && startYear < 2018 && nations['kuwait']) {
         nations['kuwait'].bannedUntilYear = 2018;
-      }
-      if (startYear >= 2021 && startYear < 2023 && nations['north_korea']) {
-        nations['north_korea'].bannedUntilYear = 2023;
-      }
-      if (startYear >= 2023 && startYear < 2027 && nations['eritrea']) {
-        nations['eritrea'].bannedUntilYear = 2027;
       }
       if (startYear === 2025 && nations['congo']) {
         nations['congo'].bannedUntilYear = 2026;

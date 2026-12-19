@@ -1,3 +1,4 @@
+import {entryDecisions, decisionKey} from '../data/participation';
 import { matchVenue } from './matchVenue';
 import { wartimeCancellation, wartimeAbsence } from './wartime';
 import {
@@ -634,11 +635,9 @@ export function createInitialState(preset: ScenarioPreset): TimelineState {
   const sy = preset.startYear;
   if (sy >= 1961 && sy < 1992 && nations['south_africa']) nations['south_africa'].bannedUntilYear = 1992;
   if (sy >= 2022 && sy < 2032 && nations['russia']) nations['russia'].bannedUntilYear = 2032;
-  if (sy >= 2023 && sy < 2027 && nations['eritrea']) nations['eritrea'].bannedUntilYear = 2027;
   if (sy >= 1988 && sy < 1991 && nations['mexico']) nations['mexico'].bannedUntilYear = 1991;
   if (sy >= 1990 && sy < 1994 && nations['chile']) nations['chile'].bannedUntilYear = 1994;
   if (sy >= 1992 && sy < 1995 && nations['serbia_montenegro']) nations['serbia_montenegro'].bannedUntilYear = 1995;
-  if (sy >= 2021 && sy < 2023 && nations['north_korea']) nations['north_korea'].bannedUntilYear = 2023;
   if (sy === 2025 && nations['congo']) nations['congo'].bannedUntilYear = 2026;
 
   const activeCount = Object.values(nations).filter((n) => n.active).length;
@@ -1415,6 +1414,7 @@ export function simulateMatch(
       cards,
       stats: anchoredStats,
       venueName: getStadiumDisplayName(stadium, effYear),
+      venueId: stadium.id,
       venueCity: stadium.city,
       travelStrength: settings.hostAdvantage,
     },
@@ -1660,6 +1660,7 @@ export function regenerateMatchForFixedScore(
       ...match,
       travelStrength: strength,
       venueName: getStadiumDisplayName(venue.stadium, effYear),
+      venueId: venue.stadium.id,
       venueCity: venue.stadium.city,
       homeScore,
       awayScore,
@@ -3052,6 +3053,9 @@ export function stampZoneMatchYears(
   return {
     ...zone,
     groups: zone.groups.map((g) => {
+      const withdrawn = g.nationIds.filter(id=>zone.withdrawnIds?.includes(id));
+      if (withdrawn.length) g = {...g, withdrawnIds: [...new Set([...(g.withdrawnIds ?? []), ...withdrawn])],
+        nationIds:g.nationIds.filter(id=>!withdrawn.includes(id)), matches:g.matches.filter(m=>!withdrawn.includes(m.homeId!) && !withdrawn.includes(m.awayId!))};
       const maxMd = Math.max(1, ...g.matches.map((m) => m.matchday ?? 1));
       return {
         ...g,
@@ -3125,9 +3129,24 @@ export function createTournament(
   finalsFormatOverride: FinalsFormatOverride = 'ERA_DEFAULT',
   disableNationsLeague = false,
   ignoreHistoricalBans = false,
-  disableWw2 = false
+  disableWw2 = false,
+  forcedEntries: string[] = []
 ): Tournament | null {
   if (wartimeCancellation(type, year, disableWw2)) return null;
+  const decisions = entryDecisions.filter(d=>d.year===year && d.competition===type);
+  const enforced = decisions.filter(d=>!ignoreHistoricalBans && !forcedEntries.includes(decisionKey(d)));
+  const scope = type+'/'+year+'/';
+  for (const key of forcedEntries.filter(key=>key.startsWith(scope))) {
+    const id=key.slice(scope.length);
+    if (nations[id]?.bannedUntilYear) nations={...nations,[id]:{...nations[id],bannedUntilYear:undefined}};
+  }
+  // Late exclusions still take part in qualifying. Use an edition-local roster.
+  if (decisions.some(d=>d.phase==='FINALS_EXCLUSION')) {
+    nations = {...nations};
+    for (const d of decisions.filter(d=>d.phase==='FINALS_EXCLUSION')) {
+      nations[d.team] = {...nations[d.team],active:true,bannedUntilYear:undefined};
+    }
+  }
   const t = createTournamentImpl(
     year,
     type,
@@ -3147,7 +3166,27 @@ export function createTournament(
     ignoreHistoricalBans,
     disableWw2
   );
-  return t ? stampTournamentMatchYears(t) : null;
+  if (!t) return null;
+  if (!withQualifications && type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
+    const entrant = enforced.some(d=>d.team==='yugoslavia') ? 'denmark' : 'yugoslavia';
+    const resolve = (id: string) => ['denmark','yugoslavia','serbia_montenegro'].includes(id) ? entrant : id;
+    t.participantIds=t.participantIds.map(resolve);
+    for (const group of t.groups) {
+      group.nationIds=group.nationIds.map(resolve);
+      for (const m of group.matches) {
+        if(m.homeId) m.homeId=resolve(m.homeId);
+        if(m.awayId) m.awayId=resolve(m.awayId);
+      }
+    }
+  }
+  for (const zone of t.qualificationZones ?? []) {
+    zone.withdrawnIds = enforced.filter(d=>d.phase==='WITHDRAWN').map(d=>d.team);
+    zone.finalsExcludedIds = enforced.filter(d=>d.phase==='FINALS_EXCLUSION').map(d=>d.team);
+    if (type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
+      for (const group of zone.groups) group.directSlots = 1;
+    }
+  }
+  return stampTournamentMatchYears(t);
 }
 
 function buildHistoricalUnl2024_25Standings(
@@ -3478,6 +3517,8 @@ function createTournamentImpl(
             ),
           ];
           return {
+            suspendedIds: grp.nationIds.map(id=>resolveHistoricalId(id,nations)).filter((id): id is string =>
+              Boolean(id && !ids.includes(id) && (nations[id]?.bannedUntilYear ?? 0)>year)),
             name: grp.name,
             nationIds: ids,
             matches: grp.fixtures && ids.length === grp.nationIds.length
@@ -4643,7 +4684,7 @@ function extractZoneSlotOutcomes(
     const groupDirect: string[] = [];
     const groupIcPo: string[] = [];
     zone.groups.forEach((g) => {
-      const s = computeGroupStandings(g, nations, year, competitionType, zone.confederation);
+      const s = computeGroupStandings(g, nations, year, competitionType, zone.confederation).filter(r=>!zone.finalsExcludedIds?.includes(r.nationId));
       const d = g.directSlots !== undefined ? g.directSlots : 1;
       const p = g.interconfedPlayoffSlots ?? 0;
       for (let i = 0; i < d; i++) {
@@ -4662,7 +4703,7 @@ function extractZoneSlotOutcomes(
       year,
       competitionType,
       zone.confederation
-    );
+    ).filter(id=>!zone.finalsExcludedIds?.includes(id));
     const fallbackRanked = [...mergedDirect];
     for (const id of currentRanked) {
       if (!fallbackRanked.includes(id)) fallbackRanked.push(id);
@@ -4682,7 +4723,7 @@ function extractZoneSlotOutcomes(
     year,
     competitionType,
     zone.confederation
-  );
+  ).filter(id=>!zone.finalsExcludedIds?.includes(id));
   const combined: string[] = [];
   for (const id of [...locked, ...currentRanked]) {
     if (!combined.includes(id)) combined.push(id);
@@ -11893,7 +11934,7 @@ export function runFullTournamentInstant(
     settings.finalsFormatOverride,
     settings.disableNationsLeague,
     settings.ignoreHistoricalBans,
-    settings.ignoreWw2Pause
+    settings.ignoreWw2Pause, settings.forcedEntries
   );
   if (!t) return null;
 
