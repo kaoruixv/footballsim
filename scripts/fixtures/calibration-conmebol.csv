@@ -1,0 +1,684 @@
+edition,date,home,away,city,homeGoals,awayGoals
+1998,1996-04-24,argentina,bolivia,Buenos Aires,3,1
+1998,1996-04-24,colombia,paraguay,Barranquilla,1,0
+1998,1996-04-24,ecuador,peru,Guayaquil,4,1
+1998,1996-04-24,venezuela,uruguay,Caracas,0,2
+1998,1996-06-02,ecuador,argentina,Quito,2,0
+1998,1996-06-02,peru,colombia,Lima,1,1
+1998,1996-06-02,uruguay,paraguay,Montevideo,0,2
+1998,1996-06-02,venezuela,chile,Barinas,1,1
+1998,1996-07-06,chile,ecuador,Santiago,4,1
+1998,1996-07-07,bolivia,venezuela,La Paz,6,1
+1998,1996-07-07,colombia,uruguay,Barranquilla,3,1
+1998,1996-07-07,peru,argentina,Lima,0,0
+1998,1996-09-01,argentina,paraguay,Buenos Aires,1,1
+1998,1996-09-01,bolivia,peru,La Paz,0,0
+1998,1996-09-01,colombia,chile,Barranquilla,4,1
+1998,1996-09-01,ecuador,venezuela,Quito,1,0
+1998,1996-10-08,uruguay,bolivia,Montevideo,1,0
+1998,1996-10-09,ecuador,colombia,Quito,0,1
+1998,1996-10-09,paraguay,chile,Asunción,2,1
+1998,1996-10-09,venezuela,argentina,San Cristóbal,2,5
+1998,1996-11-10,bolivia,colombia,La Paz,2,2
+1998,1996-11-10,paraguay,ecuador,Asunción,1,0
+1998,1996-11-10,peru,venezuela,Lima,4,1
+1998,1996-11-12,chile,uruguay,Santiago,1,0
+1998,1996-12-15,argentina,chile,Buenos Aires,1,1
+1998,1996-12-15,bolivia,paraguay,La Paz,0,0
+1998,1996-12-15,uruguay,peru,Montevideo,2,0
+1998,1996-12-15,venezuela,colombia,San Cristóbal,0,2
+1998,1997-01-12,bolivia,ecuador,La Paz,2,0
+1998,1997-01-12,peru,chile,Lima,2,1
+1998,1997-01-12,uruguay,argentina,Montevideo,0,0
+1998,1997-01-12,venezuela,paraguay,Mérida,0,2
+1998,1997-02-11,ecuador,uruguay,Quito,4,0
+1998,1997-02-12,bolivia,chile,La Paz,1,1
+1998,1997-02-12,colombia,argentina,Barranquilla,0,1
+1998,1997-02-12,paraguay,peru,Asunción,2,1
+1998,1997-04-02,bolivia,argentina,La Paz,2,1
+1998,1997-04-02,paraguay,colombia,Asunción,2,1
+1998,1997-04-02,peru,ecuador,Lima,1,1
+1998,1997-04-02,uruguay,venezuela,Montevideo,3,1
+1998,1997-04-29,chile,venezuela,Santiago,6,0
+1998,1997-04-30,argentina,ecuador,Buenos Aires,2,1
+1998,1997-04-30,colombia,peru,Barranquilla,0,1
+1998,1997-04-30,paraguay,uruguay,Asunción,3,1
+1998,1997-06-08,argentina,peru,Buenos Aires,2,0
+1998,1997-06-08,ecuador,chile,Quito,1,1
+1998,1997-06-08,uruguay,colombia,Montevideo,1,1
+1998,1997-06-08,venezuela,bolivia,Valera,1,1
+1998,1997-07-05,chile,colombia,Santiago,4,1
+1998,1997-07-06,paraguay,argentina,Asunción,1,2
+1998,1997-07-06,peru,bolivia,Lima,2,1
+1998,1997-07-06,venezuela,ecuador,Maracaibo,1,1
+1998,1997-07-20,argentina,venezuela,Buenos Aires,2,0
+1998,1997-07-20,bolivia,uruguay,La Paz,1,0
+1998,1997-07-20,chile,paraguay,Santiago,2,1
+1998,1997-07-20,colombia,ecuador,Barranquilla,1,0
+1998,1997-08-20,colombia,bolivia,Barranquilla,3,0
+1998,1997-08-20,ecuador,paraguay,Quito,2,1
+1998,1997-08-20,uruguay,chile,Montevideo,1,0
+1998,1997-08-20,venezuela,peru,Barinas,0,3
+1998,1997-09-10,chile,argentina,Santiago,1,2
+1998,1997-09-10,colombia,venezuela,Barranquilla,1,0
+1998,1997-09-10,paraguay,bolivia,Asunción,2,1
+1998,1997-09-10,peru,uruguay,Lima,2,1
+1998,1997-10-12,argentina,uruguay,Buenos Aires,0,0
+1998,1997-10-12,ecuador,bolivia,Guayaquil,1,0
+1998,1997-10-12,paraguay,venezuela,Asunción,1,0
+1998,1997-10-12,chile,peru,Santiago,4,0
+1998,1997-11-16,argentina,colombia,Buenos Aires,1,1
+1998,1997-11-16,chile,bolivia,Santiago,3,0
+1998,1997-11-16,peru,paraguay,Lima,1,0
+1998,1997-11-16,uruguay,ecuador,Maldonado,5,3
+2002,2000-03-28,colombia,brazil,Bogotá,0,0
+2002,2000-03-29,argentina,chile,Buenos Aires,4,1
+2002,2000-03-29,ecuador,venezuela,Quito,2,0
+2002,2000-03-29,peru,paraguay,Lima,2,0
+2002,2000-03-29,uruguay,bolivia,Montevideo,1,0
+2002,2000-04-26,bolivia,colombia,La Paz,1,1
+2002,2000-04-26,brazil,ecuador,São Paulo,3,2
+2002,2000-04-26,chile,peru,Santiago,1,1
+2002,2000-04-26,paraguay,uruguay,Asunción,1,0
+2002,2000-04-26,venezuela,argentina,Maracaibo,0,4
+2002,2000-06-03,paraguay,ecuador,Asunción,3,1
+2002,2000-06-03,uruguay,chile,Montevideo,2,1
+2002,2000-06-04,argentina,bolivia,Buenos Aires,1,0
+2002,2000-06-04,colombia,venezuela,Bogotá,3,0
+2002,2000-06-04,peru,brazil,Lima,0,1
+2002,2000-06-28,brazil,uruguay,Rio de Janeiro,1,1
+2002,2000-06-28,venezuela,bolivia,San Cristóbal,4,2
+2002,2000-06-29,chile,paraguay,Santiago,3,1
+2002,2000-06-29,colombia,argentina,Bogotá,1,3
+2002,2000-06-29,ecuador,peru,Quito,2,1
+2002,2000-07-18,paraguay,brazil,Asunción,2,1
+2002,2000-07-18,uruguay,venezuela,Montevideo,3,1
+2002,2000-07-19,argentina,ecuador,Buenos Aires,2,0
+2002,2000-07-19,bolivia,chile,La Paz,1,0
+2002,2000-07-19,peru,colombia,Lima,0,1
+2002,2000-07-25,ecuador,colombia,Quito,0,0
+2002,2000-07-25,venezuela,chile,San Cristóbal,0,2
+2002,2000-07-26,brazil,argentina,São Paulo,3,1
+2002,2000-07-26,uruguay,peru,Montevideo,0,0
+2002,2000-07-27,bolivia,paraguay,La Paz,0,0
+2002,2000-08-15,chile,brazil,Santiago,3,0
+2002,2000-08-15,colombia,uruguay,Bogotá,1,0
+2002,2000-08-16,argentina,paraguay,Buenos Aires,1,1
+2002,2000-08-16,ecuador,bolivia,Quito,2,0
+2002,2000-08-16,peru,venezuela,Lima,1,0
+2002,2000-09-02,chile,colombia,Santiago,0,1
+2002,2000-09-02,paraguay,venezuela,Asunción,3,0
+2002,2000-09-03,brazil,bolivia,Rio de Janeiro,5,0
+2002,2000-09-03,peru,argentina,Lima,1,2
+2002,2000-09-03,uruguay,ecuador,Montevideo,4,0
+2002,2000-10-07,colombia,paraguay,Bogotá,0,2
+2002,2000-10-08,argentina,uruguay,Buenos Aires,2,1
+2002,2000-10-08,bolivia,peru,La Paz,1,0
+2002,2000-10-08,ecuador,chile,Quito,1,0
+2002,2000-10-08,venezuela,brazil,Maracaibo,0,6
+2002,2000-11-15,bolivia,uruguay,La Paz,0,0
+2002,2000-11-15,brazil,colombia,São Paulo,1,0
+2002,2000-11-15,chile,argentina,Santiago,0,2
+2002,2000-11-15,paraguay,peru,Asunción,5,1
+2002,2000-11-15,venezuela,ecuador,Maracaibo,1,2
+2002,2001-03-27,colombia,bolivia,Bogotá,2,0
+2002,2001-03-27,peru,chile,Lima,3,1
+2002,2001-03-28,argentina,venezuela,Buenos Aires,5,0
+2002,2001-03-28,ecuador,brazil,Quito,1,0
+2002,2001-03-28,uruguay,paraguay,Montevideo,0,1
+2002,2001-04-24,chile,uruguay,Santiago,0,1
+2002,2001-04-24,ecuador,paraguay,Quito,2,1
+2002,2001-04-24,venezuela,colombia,San Cristóbal,2,2
+2002,2001-04-25,bolivia,argentina,La Paz,3,3
+2002,2001-04-25,brazil,peru,São Paulo,1,1
+2002,2001-06-02,paraguay,chile,Asunción,1,0
+2002,2001-06-02,peru,ecuador,Lima,1,2
+2002,2001-06-03,argentina,colombia,Buenos Aires,3,0
+2002,2001-06-03,bolivia,venezuela,La Paz,5,0
+2002,2001-07-01,uruguay,brazil,Montevideo,1,0
+2002,2001-08-14,chile,bolivia,Santiago,2,2
+2002,2001-08-14,venezuela,uruguay,Maracaibo,2,0
+2002,2001-08-15,brazil,paraguay,Porto Alegre,2,0
+2002,2001-08-15,ecuador,argentina,Quito,0,2
+2002,2001-08-16,colombia,peru,Bogotá,0,1
+2002,2001-09-04,chile,venezuela,Santiago,0,2
+2002,2001-09-04,peru,uruguay,Lima,0,2
+2002,2001-09-05,argentina,brazil,Buenos Aires,2,1
+2002,2001-09-05,colombia,ecuador,Bogotá,0,0
+2002,2001-09-05,paraguay,bolivia,Asunción,5,1
+2002,2001-10-06,bolivia,ecuador,La Paz,1,5
+2002,2001-10-06,venezuela,peru,San Cristóbal,3,0
+2002,2001-10-07,brazil,chile,Curitiba,2,0
+2002,2001-10-07,paraguay,argentina,Asunción,2,2
+2002,2001-10-07,uruguay,colombia,Montevideo,1,1
+2002,2001-11-07,bolivia,brazil,La Paz,3,1
+2002,2001-11-07,colombia,chile,Bogotá,3,1
+2002,2001-11-07,ecuador,uruguay,Quito,1,1
+2002,2001-11-08,argentina,peru,Buenos Aires,2,0
+2002,2001-11-08,venezuela,paraguay,San Cristóbal,3,1
+2002,2001-11-14,brazil,venezuela,São Luís,3,0
+2002,2001-11-14,chile,ecuador,Santiago,0,0
+2002,2001-11-14,paraguay,colombia,Asunción,0,4
+2002,2001-11-14,peru,bolivia,Lima,1,1
+2002,2001-11-14,uruguay,argentina,Montevideo,1,1
+2006,2003-09-06,argentina,chile,Buenos Aires,2,2
+2006,2003-09-06,ecuador,venezuela,Quito,2,0
+2006,2003-09-06,peru,paraguay,Lima,4,1
+2006,2003-09-07,colombia,brazil,Barranquilla,1,2
+2006,2003-09-07,uruguay,bolivia,Montevideo,5,0
+2006,2003-09-09,chile,peru,Santiago,2,1
+2006,2003-09-09,venezuela,argentina,Caracas,0,3
+2006,2003-09-10,bolivia,colombia,La Paz,4,0
+2006,2003-09-10,brazil,ecuador,Manaus,1,0
+2006,2003-09-10,paraguay,uruguay,Asunción,4,1
+2006,2003-11-15,argentina,bolivia,Buenos Aires,3,0
+2006,2003-11-15,colombia,venezuela,Barranquilla,0,1
+2006,2003-11-15,paraguay,ecuador,Asunción,2,1
+2006,2003-11-15,uruguay,chile,Montevideo,2,1
+2006,2003-11-16,peru,brazil,Lima,1,1
+2006,2003-11-18,chile,paraguay,Santiago,0,1
+2006,2003-11-18,venezuela,bolivia,Maracaibo,2,1
+2006,2003-11-19,brazil,uruguay,Curitiba,3,3
+2006,2003-11-19,colombia,argentina,Barranquilla,1,1
+2006,2003-11-19,ecuador,peru,Quito,0,0
+2006,2004-03-30,argentina,ecuador,Buenos Aires,1,0
+2006,2004-03-30,bolivia,chile,La Paz,0,2
+2006,2004-03-31,paraguay,brazil,Asunción,0,0
+2006,2004-03-31,peru,colombia,Lima,0,2
+2006,2004-03-31,uruguay,venezuela,Montevideo,0,3
+2006,2004-06-01,bolivia,paraguay,La Paz,2,1
+2006,2004-06-01,uruguay,peru,Montevideo,1,3
+2006,2004-06-01,venezuela,chile,San Cristóbal,0,1
+2006,2004-06-02,brazil,argentina,Belo Horizonte,3,1
+2006,2004-06-02,ecuador,colombia,Quito,2,1
+2006,2004-06-05,ecuador,bolivia,Quito,3,2
+2006,2004-06-06,argentina,paraguay,Buenos Aires,0,0
+2006,2004-06-06,chile,brazil,Santiago,1,1
+2006,2004-06-06,colombia,uruguay,Barranquilla,5,0
+2006,2004-06-06,peru,venezuela,Lima,0,0
+2006,2004-09-04,peru,argentina,Lima,1,3
+2006,2004-09-05,brazil,bolivia,São Paulo,3,1
+2006,2004-09-05,chile,colombia,Santiago,0,0
+2006,2004-09-05,paraguay,venezuela,Asunción,1,0
+2006,2004-09-05,uruguay,ecuador,Montevideo,1,0
+2006,2004-10-09,argentina,uruguay,Buenos Aires,4,2
+2006,2004-10-09,bolivia,peru,La Paz,1,0
+2006,2004-10-09,colombia,paraguay,Barranquilla,1,1
+2006,2004-10-09,venezuela,brazil,Maracaibo,2,5
+2006,2004-10-10,ecuador,chile,Quito,2,0
+2006,2004-10-12,bolivia,uruguay,La Paz,0,0
+2006,2004-10-13,brazil,colombia,Maceió,0,0
+2006,2004-10-13,chile,argentina,Santiago,0,0
+2006,2004-10-13,paraguay,peru,Asunción,1,1
+2006,2004-10-14,venezuela,ecuador,San Cristóbal,3,1
+2006,2004-11-17,argentina,venezuela,Buenos Aires,3,2
+2006,2004-11-17,colombia,bolivia,Barranquilla,1,0
+2006,2004-11-17,ecuador,brazil,Quito,1,0
+2006,2004-11-17,peru,chile,Lima,2,1
+2006,2004-11-17,uruguay,paraguay,Montevideo,1,0
+2006,2005-03-26,bolivia,argentina,La Paz,1,2
+2006,2005-03-26,chile,uruguay,Santiago,1,1
+2006,2005-03-26,venezuela,colombia,Maracaibo,0,0
+2006,2005-03-27,brazil,peru,Goiânia,1,0
+2006,2005-03-27,ecuador,paraguay,Quito,5,2
+2006,2005-03-29,bolivia,venezuela,La Paz,3,1
+2006,2005-03-30,argentina,colombia,Buenos Aires,1,0
+2006,2005-03-30,paraguay,chile,Asunción,2,1
+2006,2005-03-30,peru,ecuador,Lima,2,2
+2006,2005-03-30,uruguay,brazil,Montevideo,1,1
+2006,2005-06-04,chile,bolivia,Santiago,3,1
+2006,2005-06-04,colombia,peru,Barranquilla,5,0
+2006,2005-06-04,ecuador,argentina,Quito,2,0
+2006,2005-06-04,venezuela,uruguay,Maracaibo,1,1
+2006,2005-06-05,brazil,paraguay,Porto Alegre,4,1
+2006,2005-06-07,peru,uruguay,Lima,0,0
+2006,2005-06-08,argentina,brazil,Buenos Aires,3,1
+2006,2005-06-08,chile,venezuela,Santiago,2,1
+2006,2005-06-08,colombia,ecuador,Barranquilla,3,0
+2006,2005-06-08,paraguay,bolivia,Asunción,4,1
+2006,2005-09-03,bolivia,ecuador,La Paz,1,2
+2006,2005-09-03,paraguay,argentina,Asunción,1,0
+2006,2005-09-03,venezuela,peru,Maracaibo,4,1
+2006,2005-09-04,brazil,chile,Brasília,5,0
+2006,2005-09-04,uruguay,colombia,Montevideo,3,2
+2006,2005-10-08,colombia,chile,Barranquilla,1,1
+2006,2005-10-08,ecuador,uruguay,Quito,0,0
+2006,2005-10-08,venezuela,paraguay,Maracaibo,0,1
+2006,2005-10-09,argentina,peru,Buenos Aires,2,0
+2006,2005-10-09,bolivia,brazil,La Paz,1,1
+2006,2005-10-12,brazil,venezuela,Belém,3,0
+2006,2005-10-12,chile,ecuador,Santiago,0,0
+2006,2005-10-12,paraguay,colombia,Asunción,0,1
+2006,2005-10-12,peru,bolivia,Tacna,4,1
+2006,2005-10-12,uruguay,argentina,Montevideo,1,0
+2010,2007-10-13,argentina,chile,Buenos Aires,2,0
+2010,2007-10-13,ecuador,venezuela,Quito,0,1
+2010,2007-10-13,peru,paraguay,Lima,0,0
+2010,2007-10-13,uruguay,bolivia,Montevideo,5,0
+2010,2007-10-14,colombia,brazil,Bogotá,0,0
+2010,2007-10-16,venezuela,argentina,Maracaibo,0,2
+2010,2007-10-17,bolivia,colombia,La Paz,0,0
+2010,2007-10-17,brazil,ecuador,Rio de Janeiro,5,0
+2010,2007-10-17,chile,peru,Santiago,2,0
+2010,2007-10-17,paraguay,uruguay,Asunción,1,0
+2010,2007-11-17,argentina,bolivia,Buenos Aires,3,0
+2010,2007-11-17,colombia,venezuela,Bogotá,1,0
+2010,2007-11-17,paraguay,ecuador,Asunción,5,1
+2010,2007-11-18,peru,brazil,Lima,1,1
+2010,2007-11-18,uruguay,chile,Montevideo,2,2
+2010,2007-11-20,colombia,argentina,Bogotá,2,1
+2010,2007-11-20,venezuela,bolivia,San Cristóbal,5,3
+2010,2007-11-21,brazil,uruguay,São Paulo,2,1
+2010,2007-11-21,chile,paraguay,Santiago,0,3
+2010,2007-11-21,ecuador,peru,Quito,5,1
+2010,2008-06-14,peru,colombia,Lima,1,1
+2010,2008-06-14,uruguay,venezuela,Montevideo,1,1
+2010,2008-06-15,argentina,ecuador,Buenos Aires,1,1
+2010,2008-06-15,bolivia,chile,La Paz,0,2
+2010,2008-06-15,paraguay,brazil,Asunción,2,0
+2010,2008-06-17,uruguay,peru,Montevideo,6,0
+2010,2008-06-18,bolivia,paraguay,La Paz,4,2
+2010,2008-06-18,ecuador,colombia,Quito,0,0
+2010,2008-06-18,brazil,argentina,Belo Horizonte,0,0
+2010,2008-06-19,venezuela,chile,Puerto la Cruz,2,3
+2010,2008-09-06,argentina,paraguay,Buenos Aires,1,1
+2010,2008-09-06,colombia,uruguay,Bogotá,0,1
+2010,2008-09-06,ecuador,bolivia,Quito,3,1
+2010,2008-09-06,peru,venezuela,Lima,1,0
+2010,2008-09-07,chile,brazil,Santiago,0,3
+2010,2008-09-09,paraguay,venezuela,Asunción,2,0
+2010,2008-09-10,brazil,bolivia,Rio de Janeiro,0,0
+2010,2008-09-10,chile,colombia,Santiago,4,0
+2010,2008-09-10,peru,argentina,Lima,1,1
+2010,2008-09-10,uruguay,ecuador,Montevideo,0,0
+2010,2008-10-11,argentina,uruguay,Buenos Aires,2,1
+2010,2008-10-11,bolivia,peru,La Paz,3,0
+2010,2008-10-11,colombia,paraguay,Bogotá,0,1
+2010,2008-10-12,ecuador,chile,Quito,1,0
+2010,2008-10-12,venezuela,brazil,San Cristóbal,0,4
+2010,2008-10-14,bolivia,uruguay,La Paz,2,2
+2010,2008-10-15,brazil,colombia,Rio de Janeiro,0,0
+2010,2008-10-15,chile,argentina,Santiago,1,0
+2010,2008-10-15,paraguay,peru,Asunción,1,0
+2010,2008-10-15,venezuela,ecuador,Puerto la Cruz,3,1
+2010,2009-03-28,argentina,venezuela,Buenos Aires,4,0
+2010,2009-03-28,colombia,bolivia,Bogotá,2,0
+2010,2009-03-28,uruguay,paraguay,Montevideo,2,0
+2010,2009-03-29,ecuador,brazil,Quito,1,1
+2010,2009-03-29,peru,chile,Lima,1,3
+2010,2009-03-31,venezuela,colombia,Puerto Ordaz,2,0
+2010,2009-04-01,bolivia,argentina,La Paz,6,1
+2010,2009-04-01,ecuador,paraguay,Quito,1,1
+2010,2009-04-01,chile,uruguay,Santiago,0,0
+2010,2009-04-01,brazil,peru,Porto Alegre,3,0
+2010,2009-06-06,argentina,colombia,Buenos Aires,1,0
+2010,2009-06-06,bolivia,venezuela,La Paz,0,1
+2010,2009-06-06,paraguay,chile,Asunción,0,2
+2010,2009-06-06,uruguay,brazil,Montevideo,0,4
+2010,2009-06-07,peru,ecuador,Lima,1,2
+2010,2009-06-10,brazil,paraguay,Recife,2,1
+2010,2009-06-10,chile,bolivia,Santiago,4,0
+2010,2009-06-10,colombia,peru,Medellín,1,0
+2010,2009-06-10,ecuador,argentina,Quito,2,0
+2010,2009-06-10,venezuela,uruguay,Puerto Ordaz,2,2
+2010,2009-09-05,argentina,brazil,Rosario,1,3
+2010,2009-09-05,chile,venezuela,Santiago,2,2
+2010,2009-09-05,colombia,ecuador,Medellín,2,0
+2010,2009-09-05,paraguay,bolivia,Asunción,1,0
+2010,2009-09-05,peru,uruguay,Lima,1,0
+2010,2009-09-09,bolivia,ecuador,La Paz,1,3
+2010,2009-09-09,uruguay,colombia,Montevideo,3,1
+2010,2009-09-09,paraguay,argentina,Asunción,1,0
+2010,2009-09-09,brazil,chile,Salvador,4,2
+2010,2009-09-09,venezuela,peru,Puerto la Cruz,3,1
+2010,2009-10-10,argentina,peru,Buenos Aires,2,1
+2010,2009-10-10,colombia,chile,Medellín,2,4
+2010,2009-10-10,ecuador,uruguay,Quito,1,2
+2010,2009-10-10,venezuela,paraguay,Puerto Ordaz,1,2
+2010,2009-10-11,bolivia,brazil,La Paz,2,1
+2010,2009-10-14,brazil,venezuela,Campo Grande,0,0
+2010,2009-10-14,chile,ecuador,Santiago,1,0
+2010,2009-10-14,paraguay,colombia,Asunción,0,2
+2010,2009-10-14,peru,bolivia,Lima,1,0
+2010,2009-10-14,uruguay,argentina,Montevideo,0,1
+2014,2011-10-07,argentina,chile,Buenos Aires,4,1
+2014,2011-10-07,ecuador,venezuela,Quito,2,0
+2014,2011-10-07,peru,paraguay,Lima,2,0
+2014,2011-10-07,uruguay,bolivia,Montevideo,4,2
+2014,2011-10-11,bolivia,colombia,La Paz,1,2
+2014,2011-10-11,chile,peru,Santiago,4,2
+2014,2011-10-11,paraguay,uruguay,Asunción,1,1
+2014,2011-10-11,venezuela,argentina,Puerto la Cruz,1,0
+2014,2011-11-11,argentina,bolivia,Buenos Aires,1,1
+2014,2011-11-11,colombia,venezuela,Barranquilla,1,1
+2014,2011-11-11,paraguay,ecuador,Asunción,2,1
+2014,2011-11-11,uruguay,chile,Montevideo,4,0
+2014,2011-11-15,chile,paraguay,Santiago,2,0
+2014,2011-11-15,colombia,argentina,Barranquilla,1,2
+2014,2011-11-15,ecuador,peru,Quito,2,0
+2014,2011-11-15,venezuela,bolivia,San Cristóbal,1,0
+2014,2012-06-02,argentina,ecuador,Buenos Aires,4,0
+2014,2012-06-02,bolivia,chile,La Paz,0,2
+2014,2012-06-02,uruguay,venezuela,Montevideo,1,1
+2014,2012-06-03,peru,colombia,Lima,0,1
+2014,2012-06-09,bolivia,paraguay,La Paz,3,1
+2014,2012-06-09,venezuela,chile,Puerto la Cruz,0,2
+2014,2012-06-10,ecuador,colombia,Quito,1,0
+2014,2012-06-10,uruguay,peru,Montevideo,4,2
+2014,2012-09-07,argentina,paraguay,Córdoba,3,1
+2014,2012-09-07,colombia,uruguay,Barranquilla,4,0
+2014,2012-09-07,ecuador,bolivia,Quito,1,0
+2014,2012-09-07,peru,venezuela,Lima,2,1
+2014,2012-09-11,chile,colombia,Santiago,1,3
+2014,2012-09-11,paraguay,venezuela,Asunción,0,2
+2014,2012-09-11,peru,argentina,Lima,1,1
+2014,2012-09-11,uruguay,ecuador,Montevideo,1,1
+2014,2012-10-12,argentina,uruguay,Mendoza,3,0
+2014,2012-10-12,bolivia,peru,La Paz,1,1
+2014,2012-10-12,colombia,paraguay,Barranquilla,2,0
+2014,2012-10-12,ecuador,chile,Quito,3,1
+2014,2012-10-16,bolivia,uruguay,La Paz,4,1
+2014,2012-10-16,chile,argentina,Santiago,1,2
+2014,2012-10-16,paraguay,peru,Asunción,1,0
+2014,2012-10-16,venezuela,ecuador,Puerto la Cruz,1,1
+2014,2013-03-22,argentina,venezuela,Buenos Aires,3,0
+2014,2013-03-22,colombia,bolivia,Barranquilla,5,0
+2014,2013-03-22,peru,chile,Lima,1,0
+2014,2013-03-22,uruguay,paraguay,Montevideo,1,1
+2014,2013-03-26,bolivia,argentina,La Paz,1,1
+2014,2013-03-26,chile,uruguay,Santiago,2,0
+2014,2013-03-26,ecuador,paraguay,Quito,4,1
+2014,2013-03-26,venezuela,colombia,Puerto Ordaz,1,0
+2014,2013-06-07,argentina,colombia,Buenos Aires,0,0
+2014,2013-06-07,bolivia,venezuela,La Paz,1,1
+2014,2013-06-07,paraguay,chile,Asunción,1,2
+2014,2013-06-07,peru,ecuador,Lima,1,0
+2014,2013-06-11,chile,bolivia,Santiago,3,1
+2014,2013-06-11,colombia,peru,Barranquilla,2,0
+2014,2013-06-11,ecuador,argentina,Quito,1,1
+2014,2013-06-11,venezuela,uruguay,Puerto Ordaz,0,1
+2014,2013-09-06,chile,venezuela,Santiago,3,0
+2014,2013-09-06,colombia,ecuador,Barranquilla,1,0
+2014,2013-09-06,paraguay,bolivia,Asunción,4,0
+2014,2013-09-06,peru,uruguay,Lima,1,2
+2014,2013-09-10,bolivia,ecuador,La Paz,1,1
+2014,2013-09-10,paraguay,argentina,Asunción,2,5
+2014,2013-09-10,uruguay,colombia,Montevideo,2,0
+2014,2013-09-10,venezuela,peru,Puerto la Cruz,3,2
+2014,2013-10-11,argentina,peru,Buenos Aires,3,1
+2014,2013-10-11,colombia,chile,Barranquilla,3,3
+2014,2013-10-11,ecuador,uruguay,Quito,1,0
+2014,2013-10-11,venezuela,paraguay,San Cristóbal,1,1
+2014,2013-10-15,chile,ecuador,Santiago,2,1
+2014,2013-10-15,paraguay,colombia,Asunción,1,2
+2014,2013-10-15,peru,bolivia,Lima,1,1
+2014,2013-10-15,uruguay,argentina,Montevideo,3,2
+2018,2015-10-08,argentina,ecuador,Buenos Aires,0,2
+2018,2015-10-08,bolivia,uruguay,La Paz,0,2
+2018,2015-10-08,chile,brazil,Santiago,2,0
+2018,2015-10-08,colombia,peru,Barranquilla,2,0
+2018,2015-10-08,venezuela,paraguay,Ciudad Guayana,0,1
+2018,2015-10-13,brazil,venezuela,Fortaleza,3,1
+2018,2015-10-13,ecuador,bolivia,Quito,2,0
+2018,2015-10-13,paraguay,argentina,Asunción,0,0
+2018,2015-10-13,peru,chile,Lima,3,4
+2018,2015-10-13,uruguay,colombia,Montevideo,3,0
+2018,2015-11-12,bolivia,venezuela,La Paz,4,2
+2018,2015-11-12,chile,colombia,Santiago,1,1
+2018,2015-11-12,ecuador,uruguay,Quito,2,1
+2018,2015-11-13,argentina,brazil,Buenos Aires,1,1
+2018,2015-11-13,peru,paraguay,Lima,1,0
+2018,2015-11-17,brazil,peru,Salvador,3,0
+2018,2015-11-17,colombia,argentina,Barranquilla,0,1
+2018,2015-11-17,paraguay,bolivia,Asunción,2,1
+2018,2015-11-17,uruguay,chile,Montevideo,3,0
+2018,2015-11-17,venezuela,ecuador,Ciudad Guayana,1,3
+2018,2016-03-24,bolivia,colombia,La Paz,2,3
+2018,2016-03-24,chile,argentina,Santiago,1,2
+2018,2016-03-24,ecuador,paraguay,Quito,2,2
+2018,2016-03-24,peru,venezuela,Lima,2,2
+2018,2016-03-25,brazil,uruguay,Recife,2,2
+2018,2016-03-29,argentina,bolivia,Córdoba,2,0
+2018,2016-03-29,colombia,ecuador,Barranquilla,3,1
+2018,2016-03-29,paraguay,brazil,Asunción,2,2
+2018,2016-03-29,uruguay,peru,Montevideo,1,0
+2018,2016-03-29,venezuela,chile,Barinas,1,4
+2018,2016-09-01,argentina,uruguay,Mendoza,1,0
+2018,2016-09-01,bolivia,peru,La Paz,2,0
+2018,2016-09-01,colombia,venezuela,Barranquilla,2,0
+2018,2016-09-01,ecuador,brazil,Quito,0,3
+2018,2016-09-01,paraguay,chile,Asunción,2,1
+2018,2016-09-06,brazil,colombia,Manaus,2,1
+2018,2016-09-06,chile,bolivia,Santiago,0,0
+2018,2016-09-06,peru,ecuador,Lima,2,1
+2018,2016-09-06,uruguay,paraguay,Montevideo,4,0
+2018,2016-09-06,venezuela,argentina,Mérida,2,2
+2018,2016-10-06,brazil,bolivia,Natal,5,0
+2018,2016-10-06,ecuador,chile,Quito,3,0
+2018,2016-10-06,paraguay,colombia,Asunción,0,1
+2018,2016-10-06,peru,argentina,Lima,2,2
+2018,2016-10-06,uruguay,venezuela,Montevideo,3,0
+2018,2016-10-11,argentina,paraguay,Córdoba,0,1
+2018,2016-10-11,bolivia,ecuador,La Paz,2,2
+2018,2016-10-11,chile,peru,Santiago,2,1
+2018,2016-10-11,colombia,uruguay,Barranquilla,2,2
+2018,2016-10-11,venezuela,brazil,Mérida,0,2
+2018,2016-11-10,brazil,argentina,Belo Horizonte,3,0
+2018,2016-11-10,colombia,chile,Barranquilla,0,0
+2018,2016-11-10,paraguay,peru,Asunción,1,4
+2018,2016-11-10,uruguay,ecuador,Montevideo,2,1
+2018,2016-11-10,venezuela,bolivia,Maturín,5,0
+2018,2016-11-15,argentina,colombia,San Juan,3,0
+2018,2016-11-15,bolivia,paraguay,La Paz,1,0
+2018,2016-11-15,chile,uruguay,Santiago,3,1
+2018,2016-11-15,ecuador,venezuela,Quito,3,0
+2018,2016-11-15,peru,brazil,Lima,0,2
+2018,2017-03-23,argentina,chile,Buenos Aires,1,0
+2018,2017-03-23,colombia,bolivia,Barranquilla,1,0
+2018,2017-03-23,paraguay,ecuador,Asunción,2,1
+2018,2017-03-23,uruguay,brazil,Montevideo,1,4
+2018,2017-03-23,venezuela,peru,Maturín,2,2
+2018,2017-03-28,bolivia,argentina,La Paz,2,0
+2018,2017-03-28,brazil,paraguay,São Paulo,3,0
+2018,2017-03-28,chile,venezuela,Santiago,3,1
+2018,2017-03-28,ecuador,colombia,Quito,0,2
+2018,2017-03-28,peru,uruguay,Lima,2,1
+2018,2017-08-31,brazil,ecuador,Porto Alegre,2,0
+2018,2017-08-31,chile,paraguay,Santiago,0,3
+2018,2017-08-31,peru,bolivia,Lima,2,1
+2018,2017-08-31,uruguay,argentina,Montevideo,0,0
+2018,2017-08-31,venezuela,colombia,San Cristóbal,0,0
+2018,2017-09-05,argentina,venezuela,Buenos Aires,1,1
+2018,2017-09-05,bolivia,chile,La Paz,1,0
+2018,2017-09-05,colombia,brazil,Barranquilla,1,1
+2018,2017-09-05,ecuador,peru,Quito,1,2
+2018,2017-09-05,paraguay,uruguay,Asunción,1,2
+2018,2017-10-05,argentina,peru,Buenos Aires,0,0
+2018,2017-10-05,bolivia,brazil,La Paz,0,0
+2018,2017-10-05,chile,ecuador,Santiago,2,1
+2018,2017-10-05,colombia,paraguay,Barranquilla,1,2
+2018,2017-10-05,venezuela,uruguay,San Cristóbal,0,0
+2018,2017-10-10,brazil,chile,São Paulo,3,0
+2018,2017-10-10,ecuador,argentina,Quito,1,3
+2018,2017-10-10,paraguay,venezuela,Asunción,0,1
+2018,2017-10-10,peru,colombia,Lima,1,1
+2018,2017-10-10,uruguay,bolivia,Montevideo,4,2
+2022,2020-10-08,paraguay,peru,Asunción,2,2
+2022,2020-10-08,uruguay,chile,Montevideo,2,1
+2022,2020-10-08,argentina,ecuador,Buenos Aires,1,0
+2022,2020-10-09,colombia,venezuela,Barranquilla,3,0
+2022,2020-10-09,brazil,bolivia,São Paulo,5,0
+2022,2020-10-13,bolivia,argentina,La Paz,1,2
+2022,2020-10-13,ecuador,uruguay,Quito,4,2
+2022,2020-10-13,venezuela,paraguay,Mérida,0,1
+2022,2020-10-13,peru,brazil,Lima,2,4
+2022,2020-10-13,chile,colombia,Santiago,2,2
+2022,2020-11-12,bolivia,ecuador,La Paz,2,3
+2022,2020-11-12,argentina,paraguay,Buenos Aires,1,1
+2022,2020-11-13,colombia,uruguay,Barranquilla,0,3
+2022,2020-11-13,chile,peru,Santiago,2,0
+2022,2020-11-13,brazil,venezuela,São Paulo,1,0
+2022,2020-11-17,ecuador,colombia,Quito,6,1
+2022,2020-11-17,venezuela,chile,Caracas,2,1
+2022,2020-11-17,peru,argentina,Lima,0,2
+2022,2020-11-17,paraguay,bolivia,Asunción,2,2
+2022,2020-11-17,uruguay,brazil,Montevideo,0,2
+2022,2021-06-03,bolivia,venezuela,La Paz,3,1
+2022,2021-06-03,uruguay,paraguay,Montevideo,0,0
+2022,2021-06-03,argentina,chile,Santiago del Estero,1,1
+2022,2021-06-03,peru,colombia,Lima,0,3
+2022,2021-06-04,brazil,ecuador,Porto Alegre,2,0
+2022,2021-06-08,ecuador,peru,Quito,1,2
+2022,2021-06-08,colombia,argentina,Barranquilla,2,2
+2022,2021-06-08,venezuela,uruguay,Caracas,0,0
+2022,2021-06-08,paraguay,brazil,Asunción,0,2
+2022,2021-06-08,chile,bolivia,Santiago,1,1
+2022,2021-09-02,bolivia,colombia,La Paz,1,1
+2022,2021-09-02,ecuador,paraguay,Quito,2,0
+2022,2021-09-02,peru,uruguay,Lima,1,1
+2022,2021-09-02,venezuela,argentina,Caracas,1,3
+2022,2021-09-02,chile,brazil,Santiago,0,1
+2022,2021-09-05,ecuador,chile,Quito,0,0
+2022,2021-09-05,paraguay,colombia,Asunción,1,1
+2022,2021-09-05,uruguay,bolivia,Montevideo,4,2
+2022,2021-09-05,peru,venezuela,Lima,1,0
+2022,2021-09-09,colombia,chile,Barranquilla,3,1
+2022,2021-09-09,paraguay,venezuela,Asunción,2,1
+2022,2021-09-09,uruguay,ecuador,Montevideo,1,0
+2022,2021-09-09,argentina,bolivia,Buenos Aires,3,0
+2022,2021-09-09,brazil,peru,Recife,2,0
+2022,2021-10-07,ecuador,bolivia,Guayaquil,3,0
+2022,2021-10-07,venezuela,brazil,Caracas,1,3
+2022,2021-10-07,paraguay,argentina,Asunción,0,0
+2022,2021-10-07,peru,chile,Lima,2,0
+2022,2021-10-07,uruguay,colombia,Montevideo,0,0
+2022,2021-10-10,bolivia,peru,La Paz,1,0
+2022,2021-10-10,colombia,brazil,Barranquilla,0,0
+2022,2021-10-10,venezuela,ecuador,Caracas,2,1
+2022,2021-10-10,argentina,uruguay,Buenos Aires,3,0
+2022,2021-10-10,chile,paraguay,Santiago,2,0
+2022,2021-10-14,bolivia,paraguay,La Paz,4,0
+2022,2021-10-14,colombia,ecuador,Barranquilla,0,0
+2022,2021-10-14,argentina,peru,Buenos Aires,1,0
+2022,2021-10-14,brazil,uruguay,Manaus,4,1
+2022,2021-10-14,chile,venezuela,Santiago,3,0
+2022,2021-11-11,ecuador,venezuela,Quito,1,0
+2022,2021-11-11,paraguay,chile,Asunción,0,1
+2022,2021-11-11,peru,bolivia,Lima,3,0
+2022,2021-11-11,brazil,colombia,São Paulo,1,0
+2022,2021-11-12,uruguay,argentina,Montevideo,0,1
+2022,2021-11-16,bolivia,uruguay,La Paz,3,0
+2022,2021-11-16,venezuela,peru,Caracas,1,2
+2022,2021-11-16,colombia,paraguay,Barranquilla,0,0
+2022,2021-11-16,argentina,brazil,San Juan,0,0
+2022,2021-11-16,chile,ecuador,Santiago,0,2
+2022,2022-01-27,ecuador,brazil,Quito,1,1
+2022,2022-01-27,paraguay,uruguay,Asunción,0,1
+2022,2022-01-27,chile,argentina,Calama,1,2
+2022,2022-01-28,colombia,peru,Barranquilla,0,1
+2022,2022-01-28,venezuela,bolivia,Barinas,4,1
+2022,2022-02-01,bolivia,chile,La Paz,2,3
+2022,2022-02-01,uruguay,venezuela,Montevideo,4,1
+2022,2022-02-01,argentina,colombia,Córdoba,1,0
+2022,2022-02-01,peru,ecuador,Lima,1,1
+2022,2022-02-01,brazil,paraguay,Belo Horizonte,4,0
+2022,2022-03-24,colombia,bolivia,Barranquilla,3,0
+2022,2022-03-24,brazil,chile,Rio de Janeiro,4,0
+2022,2022-03-24,paraguay,ecuador,Ciudad del Este,3,1
+2022,2022-03-24,uruguay,peru,Montevideo,1,0
+2022,2022-03-25,argentina,venezuela,Buenos Aires,3,0
+2022,2022-03-29,ecuador,argentina,Guayaquil,1,1
+2022,2022-03-29,peru,paraguay,Lima,2,0
+2022,2022-03-29,bolivia,brazil,La Paz,0,4
+2022,2022-03-29,venezuela,colombia,Guayana,0,1
+2022,2022-03-29,chile,uruguay,Santiago,0,2
+2026,2023-09-07,colombia,venezuela,Barranquilla,1,0
+2026,2023-09-07,paraguay,peru,Ciudad del Este,0,0
+2026,2023-09-07,argentina,ecuador,Buenos Aires,1,0
+2026,2023-09-08,uruguay,chile,Montevideo,3,1
+2026,2023-09-08,brazil,bolivia,Belém,5,1
+2026,2023-09-12,bolivia,argentina,La Paz,0,3
+2026,2023-09-12,ecuador,uruguay,Quito,2,1
+2026,2023-09-12,venezuela,paraguay,Maturín,1,0
+2026,2023-09-12,peru,brazil,Lima,0,1
+2026,2023-09-12,chile,colombia,Santiago,0,0
+2026,2023-10-12,colombia,uruguay,Barranquilla,2,2
+2026,2023-10-12,bolivia,ecuador,La Paz,1,2
+2026,2023-10-12,argentina,paraguay,Buenos Aires,1,0
+2026,2023-10-12,brazil,venezuela,Cuiabá,1,1
+2026,2023-10-12,chile,peru,Santiago,2,0
+2026,2023-10-17,venezuela,chile,Maturín,3,0
+2026,2023-10-17,ecuador,colombia,Quito,0,0
+2026,2023-10-17,paraguay,bolivia,Asunción,1,0
+2026,2023-10-17,peru,argentina,Lima,0,2
+2026,2023-10-17,uruguay,brazil,Montevideo,2,0
+2026,2023-11-16,bolivia,peru,La Paz,2,0
+2026,2023-11-16,venezuela,ecuador,Maturín,0,0
+2026,2023-11-16,colombia,brazil,Barranquilla,2,1
+2026,2023-11-16,argentina,uruguay,Buenos Aires,0,2
+2026,2023-11-16,chile,paraguay,Santiago,0,0
+2026,2023-11-21,ecuador,chile,Quito,1,0
+2026,2023-11-21,paraguay,colombia,Asunción,0,1
+2026,2023-11-21,uruguay,bolivia,Montevideo,3,0
+2026,2023-11-21,peru,venezuela,Lima,1,1
+2026,2023-11-21,brazil,argentina,Rio de Janeiro,0,1
+2026,2024-09-05,bolivia,venezuela,El Alto,4,0
+2026,2024-09-05,argentina,chile,Buenos Aires,3,0
+2026,2024-09-06,peru,colombia,Lima,1,1
+2026,2024-09-06,uruguay,paraguay,Montevideo,0,0
+2026,2024-09-06,brazil,ecuador,Curitiba,1,0
+2026,2024-09-10,colombia,argentina,Barranquilla,2,1
+2026,2024-09-10,ecuador,peru,Quito,1,0
+2026,2024-09-10,chile,bolivia,Santiago,1,2
+2026,2024-09-10,venezuela,uruguay,Maturín,0,0
+2026,2024-09-10,paraguay,brazil,Asunción,1,0
+2026,2024-10-10,bolivia,colombia,El Alto,1,0
+2026,2024-10-10,ecuador,paraguay,Quito,0,0
+2026,2024-10-10,venezuela,argentina,Maturín,1,1
+2026,2024-10-10,chile,brazil,Santiago,1,2
+2026,2024-10-11,peru,uruguay,Lima,1,0
+2026,2024-10-15,colombia,chile,Barranquilla,4,0
+2026,2024-10-15,paraguay,venezuela,Asunción,2,1
+2026,2024-10-15,uruguay,ecuador,Montevideo,0,0
+2026,2024-10-15,argentina,bolivia,Buenos Aires,6,0
+2026,2024-10-15,brazil,peru,Brasília,4,0
+2026,2024-11-14,venezuela,brazil,Maturín,1,1
+2026,2024-11-14,ecuador,bolivia,Guayaquil,4,0
+2026,2024-11-14,paraguay,argentina,Asunción,2,1
+2026,2024-11-15,peru,chile,Lima,0,0
+2026,2024-11-15,uruguay,colombia,Montevideo,3,2
+2026,2024-11-19,bolivia,paraguay,El Alto,2,2
+2026,2024-11-19,colombia,ecuador,Barranquilla,0,1
+2026,2024-11-19,argentina,peru,Buenos Aires,1,0
+2026,2024-11-19,chile,venezuela,Santiago,4,2
+2026,2024-11-19,brazil,uruguay,Salvador,1,1
+2026,2025-03-20,paraguay,chile,Asunción,1,0
+2026,2025-03-20,peru,bolivia,Lima,3,1
+2026,2025-03-20,brazil,colombia,Brasília,2,1
+2026,2025-03-21,ecuador,venezuela,Quito,2,1
+2026,2025-03-21,uruguay,argentina,Montevideo,0,1
+2026,2025-03-25,bolivia,uruguay,El Alto,0,0
+2026,2025-03-25,colombia,paraguay,Barranquilla,2,2
+2026,2025-03-25,venezuela,peru,Maturín,1,0
+2026,2025-03-25,argentina,brazil,Buenos Aires,4,1
+2026,2025-03-25,chile,ecuador,Santiago,0,0
+2026,2025-06-05,ecuador,brazil,Guayaquil,0,0
+2026,2025-06-05,paraguay,uruguay,Asunción,2,0
+2026,2025-06-05,chile,argentina,Santiago,0,1
+2026,2025-06-06,colombia,peru,Barranquilla,0,0
+2026,2025-06-06,venezuela,bolivia,Maturín,2,0
+2026,2025-06-10,bolivia,chile,El Alto,2,0
+2026,2025-06-10,uruguay,venezuela,Montevideo,2,0
+2026,2025-06-10,peru,ecuador,Lima,0,0
+2026,2025-06-10,argentina,colombia,Buenos Aires,1,1
+2026,2025-06-10,brazil,paraguay,São Paulo,1,0
+2026,2025-09-04,colombia,bolivia,Barranquilla,3,0
+2026,2025-09-04,argentina,venezuela,Buenos Aires,3,0
+2026,2025-09-04,paraguay,ecuador,Asunción,0,0
+2026,2025-09-04,uruguay,peru,Montevideo,3,0
+2026,2025-09-04,brazil,chile,Rio de Janeiro,3,0
+2026,2025-09-09,ecuador,argentina,Guayaquil,1,0
+2026,2025-09-09,peru,paraguay,Lima,0,1
+2026,2025-09-09,bolivia,brazil,El Alto,1,0
+2026,2025-09-09,venezuela,colombia,Maturín,3,6
+2026,2025-09-09,chile,uruguay,Santiago,0,0
