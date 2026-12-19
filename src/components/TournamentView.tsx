@@ -114,6 +114,7 @@ interface TournamentViewProps {
   ) => void;
   onAdvanceYear: (delta: number) => void;
   onSimQualMatchday: (zoneIndex: number) => void;
+  onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
   onAdvanceQualZoneRound: (zoneIndex: number) => void;
   onSimQualZone: (zoneIndex: number) => void;
   onSimAllQualifiers: () => void;
@@ -537,6 +538,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onInstantTournament,
   onAdvanceYear,
   onSimQualMatchday,
+  onSetPlayoffDecision,
   onAdvanceQualZoneRound,
   onSimQualZone,
   onSimAllQualifiers,
@@ -873,7 +875,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       const decisions = entryDecisions.filter(d=>d.competition===comp && d.year===year);
       const banned = Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
         !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
-      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
+      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
         ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
       return choices.map(({key,team,label})=>{
         const forced=state.settings.forcedEntries ?? [];
@@ -2409,6 +2411,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {activeZone && entryDecisions.filter(d=>d.competition===t.type && d.year===t.year && (
+              d.phase==='FINALS_EXCLUSION' && activeZone.groups.some(g=>g.nationIds.includes(d.team)) ||
+              d.afterMatches!==undefined && (activeZone.currentRound ?? 1)<(d.round ?? 1) && nations[d.team]?.confederation===activeZone.confederation ||
+              d.phase==='QUALIFYING_SUSPENSION' && d.team==='gambia' && activeZone.currentRound===1
+            )).map(d=><label key={d.team} className="flex items-center gap-2 text-xs"><input type="checkbox"
+              checked={d.phase==='FINALS_EXCLUSION'?activeZone.finalsExcludedIds?.includes(d.team):d.afterMatches!==undefined?activeZone.lateDecisions?.some(e=>e.team===d.team):activeZone.qualifyingSuspensions?.includes(d.team)}
+              onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked,d.team)}/>Apply historical eligibility decision · {nations[d.team]?.name}</label>)}
+            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}
+              onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked)}/>Suspend Russia after the group stage</label>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
                 {canAdvanceActiveZoneRound ? (
@@ -2979,7 +2990,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const isTwoLegTiesView =
               displayGroups.length > 0 &&
               displayGroups.every(
-                (g) => g.nationIds.length === 2 && (g.matches.length === 1 || g.matches.length === 2)
+                (g) => (g.nationIds.length===1 && (g.withdrawnIds?.length || g.suspendedIds?.length) && zone.isKnockoutTies) || g.nationIds.length === 2 && (g.matches.length === 1 || g.matches.length === 2 || Boolean(g.walkoverWinnerId))
               );
 
             return (
@@ -3502,6 +3513,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }
 
                     const getQualOutcome = (nationId: string, idx: number): GroupRowOutcome => {
+                      if (groupDone && displayedRound===1 && zone.playoffExclusions?.length && zone.zoneStageType==='UEFA_WC_32') {
+                        const blocked=zone.playoffExclusions;
+                        if(idx===0 && blocked.includes(nationId)) return {kind:'NONE',label:'Suspended before the finals'};
+                        if(blocked.includes(standings[0]?.nationId) && idx===1) return {kind:'DIRECT',label:'Qualified in place of suspended group winner'};
+                        if(blocked.includes(standings[0]?.nationId) && idx===2) return {kind:'PLAYOFF',label:'Playoff berth passed down after suspension'};
+                        if(blocked.includes(nationId) && idx===1) return {kind:'PLAYOFF',label:'Playoff draw · opponent advances by walkover'};
+                      }
                       if (zone.finalsExcludedIds?.includes(nationId)) return {kind:'NONE', label:'Suspended from finals'};
                       const excludedAhead = standings.slice(0,idx).filter(r=>zone.finalsExcludedIds?.includes(r.nationId));
                       if (groupDone && idx >= groupDirectCutoff && idx-excludedAhead.length < groupDirectCutoff)

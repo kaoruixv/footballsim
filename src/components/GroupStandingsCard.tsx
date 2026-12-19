@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { CompetitionType, Confederation, Match, Nation, TournamentGroup } from '../types';
-import { computeGroupStandings } from '../engine/simulator';
+import { annulledGroupTeams, computeGroupStandings } from '../engine/simulator';
 import { NationFlag } from './NationFlag';
 
 export type RowHighlightKind = 'DIRECT' | 'PLAYOFF' | 'UNL_PLAYOFF' | 'BUBBLE' | 'RELEGATED' | 'NONE';
@@ -128,6 +128,8 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
       }
     }
   }
+  const annulled=annulledGroupTeams(group);
+  const dnp=[...new Set([...(group.suspendedIds ?? []),...(group.withdrawnIds ?? []),...annulled])];
   const h2hPad = standings.length >= 9 ? 'px-1 py-1' : 'px-1.5 py-1.5';
 
   return (
@@ -171,6 +173,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                     </th>
                   );
                 })}
+              {showH2HMatrix && dnp.map(id=><th key={id} className="text-center"><NationFlag nation={nations[id]} year={year} size="xs"/></th>)}
             </tr>
           </thead>
           <tbody className="divide-y divide-[#23293d]">
@@ -290,16 +293,15 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                         </td>
                       );
                     })}
+                  {showH2HMatrix && dnp.map(id=><td key={id} className="text-center">{annulled.includes(id)?'Void':'Canc.'}</td>)}
                 </tr>
               );
             })}
-            {group.suspendedIds?.map(id=><tr key={'suspended_'+id} className="border-t border-[#2a3147] text-red-400">
-              <td className="text-center">—</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
-              <td colSpan={9 + (showH2HMatrix ? standings.length : 0)}>Suspended</td>
-            </tr>)}
-            {group.withdrawnIds?.map(id=><tr key={'withdrawn_'+id} className="border-t border-[#2a3147] text-slate-400">
-              <td className="text-center">—</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
-              <td colSpan={9 + (showH2HMatrix ? standings.length : 0)}>Withdrawn</td>
+            {dnp.map((id,i)=><tr key={'dnp_'+id} className="border-t border-[#2a3147] text-slate-400">
+              <td className="text-center">{standings.length+i+1}</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
+              {Array.from({length:8},(_,col)=><td key={col} className="text-center">0</td>)}
+              <td>{group.suspendedIds?.includes(id)?'Disqualified':annulled.includes(id)?'Results annulled':'Withdrawn'}</td>
+              {showH2HMatrix && [...standings.map(r=>r.nationId),...dnp].map(opp=><td key={opp} className="text-center">{opp===id?'—':annulled.includes(id)?'Void':'Canc.'}</td>)}
             </tr>)}
           </tbody>
         </table>

@@ -1683,6 +1683,11 @@ export function regenerateMatchForFixedScore(
   };
 }
 
+export function annulledGroupTeams(group:TournamentGroup):string[] {
+  return Object.entries(group.annulAfter ?? {}).filter(([id,count])=>
+    group.matches.filter(m=>m.played && (m.homeId===id || m.awayId===id)).length>=count).map(([id])=>id);
+}
+
 export function computeGroupStandings(
   group: TournamentGroup,
   nations: Record<string, Nation>,
@@ -1693,6 +1698,9 @@ export function computeGroupStandings(
   const rules = getEraCompetitionRules(competitionType, year, confederation);
   const ptsWin = rules.pointsPerWin;
 
+  const annulled=annulledGroupTeams(group);
+  if(annulled.length) group={...group,nationIds:group.nationIds.filter(id=>!annulled.includes(id)),
+    matches:group.matches.filter(m=>!annulled.includes(m.homeId!) && !annulled.includes(m.awayId!))};
   const map: Record<string, GroupStanding> = {};
   for (const id of group.nationIds) {
     map[id] = {
@@ -3059,6 +3067,13 @@ export function stampZoneMatchYears(
       const withdrawn = g.nationIds.filter(id=>zone.withdrawnIds?.includes(id));
       if (withdrawn.length) g = {...g, withdrawnIds: [...new Set([...(g.withdrawnIds ?? []), ...withdrawn])],
         nationIds:g.nationIds.filter(id=>!withdrawn.includes(id)), matches:g.matches.filter(m=>!withdrawn.includes(m.homeId!) && !withdrawn.includes(m.awayId!))};
+      for (const event of zone.lateDecisions ?? []) {
+        if(round!==event.round || !g.nationIds.includes(event.team)) continue;
+        const scheduled=g.matches.filter(m=>m.homeId===event.team || m.awayId===event.team)
+          .sort((a,b)=>(a.matchday ?? 0)-(b.matchday ?? 0));
+        const cancelled=new Set(scheduled.slice(event.afterMatches).map(m=>m.id));
+        g={...g,annulAfter:{...g.annulAfter,[event.team]:Math.min(scheduled.length,event.afterMatches)},matches:g.matches.filter(m=>!cancelled.has(m.id))};
+      }
       const maxMd = Math.max(1, ...g.matches.map((m) => m.matchday ?? 1));
       return {
         ...g,
@@ -3144,9 +3159,9 @@ export function createTournament(
     if (nations[id]?.bannedUntilYear) nations={...nations,[id]:{...nations[id],bannedUntilYear:undefined}};
   }
   // Late exclusions still take part in qualifying. Use an edition-local roster.
-  if (decisions.some(d=>d.phase==='FINALS_EXCLUSION')) {
+  if (decisions.some(d=>d.phase==='FINALS_EXCLUSION' || d.phase==='PLAYOFF_SUSPENSION')) {
     nations = {...nations};
-    for (const d of decisions.filter(d=>d.phase==='FINALS_EXCLUSION')) {
+    for (const d of decisions.filter(d=>d.phase==='FINALS_EXCLUSION' || d.phase==='PLAYOFF_SUSPENSION')) {
       nations[d.team] = {...nations[d.team],active:true,bannedUntilYear:undefined};
     }
   }
@@ -3183,14 +3198,19 @@ export function createTournament(
     }
   }
   for (const zone of t.qualificationZones ?? []) {
-    zone.qualifyingSuspensions = enforced.filter(d=>d.phase==='QUALIFYING_SUSPENSION').map(d=>d.team);
+    if (zone.zoneStageType==='UEFA_WC_32' && decisions.some(d=>d.phase==='PLAYOFF_SUSPENSION')) {
+      zone.playoffExclusions=enforced.filter(d=>d.phase==='PLAYOFF_SUSPENSION').map(d=>d.team);
+      zone.reviewPlayoffEligibility=true;
+    }
+    zone.lateDecisions=enforced.filter(d=>d.afterMatches!==undefined).map(d=>({team:d.team,round:d.round!,afterMatches:d.afterMatches!}));
+    zone.qualifyingSuspensions = enforced.filter(d=>d.afterMatches===undefined && d.phase==='QUALIFYING_SUSPENSION').map(d=>d.team);
     for (const d of decisions.filter(d=>d.replacement && !enforced.includes(d))) {
       for (const g of zone.groups.filter(g=>g.nationIds.includes(d.team) && g.nationIds.includes(d.replacement!))) {
         g.nationIds=g.nationIds.filter(id=>id!==d.replacement);
         g.matches=buildRoundRobinMatches(g.nationIds,zone.id+'_'+g.name,'QUAL',g.name,zone.name,zone.isDoubleLeg);
       }
     }
-    zone.withdrawnIds = enforced.filter(d=>d.phase==='WITHDRAWN').map(d=>d.team);
+    zone.withdrawnIds = enforced.filter(d=>d.afterMatches===undefined && d.phase==='WITHDRAWN').map(d=>d.team);
     zone.finalsExcludedIds = enforced.filter(d=>d.phase==='FINALS_EXCLUSION').map(d=>d.team);
     if (type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
       for (const group of zone.groups) group.directSlots = 1;
@@ -4678,6 +4698,10 @@ function extractZoneSlotOutcomes(
   year = 2026,
   competitionType: CompetitionType = 'WORLD_CUP'
 ): { directIds: string[]; icPoIds: string[]; fallbackRanked: string[] } {
+  if(zone.zoneStageType==='AFCON_2015' && zone.currentRound===4){
+    const ranked=[0,1,2,3].flatMap(place=>computeNormalizedPlaceRanking(zone.groups,place,nations,year,competitionType,zone.confederation)).filter(id=>id!=='equatorial_guinea');
+    return {directIds:ranked.slice(0,15),icPoIds:[],fallbackRanked:ranked};
+  }
   const locked = zone.lockedQualifiedIds ?? [];
   const lockedPo = zone.lockedPlayoffIds ?? [];
   const directTarget = zone.directSlots ?? zone.slots;
@@ -4838,6 +4862,16 @@ function buildSingleLegPlayoffPathSemis(
     seeding ? (seeding.scores[b.id] ?? b.elo) - (seeding.scores[a.id] ?? a.elo) : b.elo - a.elo;
 
   const potSlices: Nation[][] = [];
+  if (year===2022 && pathCount===3 && entrants.length===12) {
+    const seeded=shuffle(entrants.slice(0,6));
+    const unseeded=shuffle(entrants.slice(6));
+    for(let i=0;i<6;i++) {
+      const name='Path '+'ABC'[Math.floor(i/2)]+' · Semi-Final '+(i%2+1);
+      const ids=[seeded[i].id,unseeded[i].id];
+      groups.push({name,nationIds:ids,matches:buildRoundRobinMatches(ids,baseKey+'_sf_'+i,'QUAL',name,zoneName,false)});
+    }
+    return {groups,drawPots:[{potNumber:1,label:'Seeded runners-up',nationIds:seeded.map(n=>n.id)},{potNumber:2,label:'Unseeded entrants',nationIds:unseeded.map(n=>n.id)}],drawMethodLabel:'Three single-leg playoff paths'};
+  }
   if (unlPot4Ids && unlPot4Ids.length > 0) {
     const unlSet = new Set(unlPot4Ids);
     const nonUnl = entrants.filter((n) => !unlSet.has(n.id)).sort(byScoreDesc);
@@ -5028,6 +5062,23 @@ function advanceQualificationZoneRoundImpl(
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
+  if (stageType === 'AFCON_2015') {
+    const winners=standings.map(rows=>rows[0]?.nationId);
+    let pools:string[][];
+    if(curRound===1) pools=[['burundi','botswana'],['central_african_rep','guinea_bissau'],['eswatini','sierra_leone'],['gambia','seychelles'],
+      ['madagascar','uganda'],[winners[1],'equatorial_guinea'],['namibia','congo'],['libya','rwanda'],['sao_tome','benin'],['malawi','chad'],
+      ['liberia','lesotho'],['kenya','comoros'],['tanzania','zimbabwe'],['mozambique',winners[0]]];
+    else if(curRound===2) pools=Array.from({length:7},(_,i)=>[winners[2*i],winners[2*i+1]]);
+    else pools=[['nigeria','south_africa','sudan',winners[3]],['algeria','mali','ethiopia',winners[4]],
+      ['gabon','burkina_faso','angola',winners[5]],['ivory_coast','cameroon','dr_congo',winners[1]],
+      ['ghana','guinea','togo',winners[2]],['cape_verde','zambia','niger',winners[6]],['tunisia','senegal','egypt',winners[0]]];
+    const groups=pools.map((ids,i)=>{
+      const name=nextRound===4?'Group '+'ABCDEFG'[i]:'Tie '+(i+1);
+      return {name,nationIds:ids,matches:buildRoundRobinMatches(ids,'af15_'+nextRound+'_'+i,'QUAL',name,zone.name,true)};
+    });
+    return {...zone,groups,currentRound:nextRound,completedRounds,isKnockoutTies:nextRound<4,
+      roundLabel:nextRound===4?'Group stage · top two and best third qualify':'Elimination round '+(nextRound-1)};
+  }
   if (stageType === 'CONCACAF_1934') {
     const entrant = zone.byeTeamIds?.[0];
     const winner = standings[0]?.[0]?.nationId;
@@ -5406,7 +5457,7 @@ function advanceQualificationZoneRoundImpl(
       };
     }
     if (curRound === 2) {
-      const finals = buildSingleLegPlayoffPathFinals(standings, baseKey, zone.name);
+      const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
       return {
         ...zone,
         currentRound: 3,
@@ -5501,6 +5552,14 @@ function advanceQualificationZoneRoundImpl(
       zone.confederation
     );
 
+    const excluded=zone.playoffExclusions ?? [];
+    for (const [idx,rows] of standings.entries()) {
+      if (excluded.includes(groupWinners[idx]) && rows[2]) {
+        groupWinners[idx]=rows[1].nationId;
+        const runnerIndex=runners.indexOf(rows[1].nationId);
+        if(runnerIndex>=0) runners[runnerIndex]=rows[2].nationId;
+      }
+    }
     const remainingAfterWinners = Math.max(1, directCount - groupWinners.length);
     // 2002 WC UEFA: 9 group winners direct + 8 runners-up in 4 play-off ties + 1 runner-up to UEFA-AFC IC PO
     if (zone.groups.length === 9 && (zone.playoffBerths ?? 0) === 1 && remainingAfterWinners === 4 && runners.length >= 9) {
@@ -5534,13 +5593,13 @@ function advanceQualificationZoneRoundImpl(
       };
     }
 
-    if (zone.groups.length >= 10 && remainingAfterWinners <= 4) {
+    if (year===2022 && zone.groups.length === 10 && remainingAfterWinners === 3) {
       const pathCount = remainingAfterWinners;
       const lockedWinners = groupWinners.slice(0, directCount);
       const unlNeed = Math.max(0, pathCount * 4 - runners.length);
       const unlPick = pickUnlPlayoffTeams(
         unlNeed,
-        new Set([...lockedWinners, ...runners]),
+        new Set([...lockedWinners, ...runners,...excluded]),
         nations,
         linkedNationsLeague,
         thirds,
@@ -5557,6 +5616,11 @@ function advanceQualificationZoneRoundImpl(
         year,
         unlPick.ids
       );
+      for (const g of poSemis.groups) {
+        if (!g.nationIds.some(id=>excluded.includes(id))) continue;
+        g.walkoverWinnerId=g.nationIds.find(id=>!excluded.includes(id));
+        g.matches=[];
+      }
       return {
         ...zone,
         currentRound: 2,
@@ -5611,8 +5675,8 @@ function advanceQualificationZoneRoundImpl(
     };
   }
 
-  if (stageType === 'UEFA_WC_32' && curRound === 2 && zone.isKnockoutTies) {
-    const finals = buildSingleLegPlayoffPathFinals(standings, baseKey, zone.name);
+  if (stageType === 'UEFA_WC_32' && year===2022 && curRound === 2 && zone.isKnockoutTies) {
+    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
     return {
       ...zone,
       currentRound: 3,
@@ -6081,7 +6145,7 @@ function advanceQualificationZoneRoundImpl(
   }
 
   if (stageType === 'EURO_PLAYOFF_24' && curRound === 2 && zone.isKnockoutTies) {
-    const finals = buildSingleLegPlayoffPathFinals(standings, baseKey, zone.name);
+    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
     return {
       ...zone,
       currentRound: 3,

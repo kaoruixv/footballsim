@@ -4,10 +4,17 @@ interface EntryDecision {
   competition: CompetitionType;
   year: number;
   team: string;
-  phase: 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION';
+  phase: 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION' | 'PLAYOFF_SUSPENSION';
   replacement?: string;
+  round?: number;
+  afterMatches?: number;
 }
 export const entryDecisions: EntryDecision[] = [
+  {competition:'WORLD_CUP',year:2022,team:'russia',phase:'PLAYOFF_SUSPENSION'},
+  {competition:'AFCON',year:2023,team:'kenya',phase:'QUALIFYING_SUSPENSION'},
+  {competition:'AFCON',year:2023,team:'zimbabwe',phase:'QUALIFYING_SUSPENSION'},
+  {competition:'AFCON',year:2015,team:'eritrea',phase:'WITHDRAWN'},
+  {competition:'AFCON',year:2015,team:'gambia',phase:'QUALIFYING_SUSPENSION'},
   {competition:'WORLD_CUP',year:1934,team:'peru',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1934,team:'chile',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1938,team:'argentina',phase:'WITHDRAWN'},
@@ -72,8 +79,13 @@ export const entryDecisions: EntryDecision[] = [
   {competition:'WORLD_CUP',year:1966,team:'south_korea',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1970,team:'north_korea',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1974,team:'venezuela',phase:'WITHDRAWN'},
+  {competition:'WORLD_CUP',year:1994,team:'liberia',phase:'WITHDRAWN',round:1,afterMatches:1},
+  {competition:'WORLD_CUP',year:1994,team:'tanzania',phase:'WITHDRAWN',round:1,afterMatches:4},
+  {competition:'AFCON',year:2015,team:'seychelles',phase:'WITHDRAWN',round:3,afterMatches:1},
+  {competition:'AFCON',year:2015,team:'equatorial_guinea',phase:'QUALIFYING_SUSPENSION',round:2,afterMatches:2},
+  {competition:'AFCON',year:2015,team:'rwanda',phase:'QUALIFYING_SUSPENSION',round:3,afterMatches:2},
   {competition:'EUROS',year:1992,team:'yugoslavia',phase:'FINALS_EXCLUSION'},
-  {competition:'WORLD_CUP',year:2022,team:'north_korea',phase:'WITHDRAWN'},
+  {competition:'WORLD_CUP',year:2022,team:'north_korea',phase:'WITHDRAWN',round:2,afterMatches:5},
   {competition:'WORLD_CUP',year:2026,team:'eritrea',phase:'WITHDRAWN'},
 ];
 export function decisionKey(d: EntryDecision) {

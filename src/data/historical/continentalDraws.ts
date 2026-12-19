@@ -1,6 +1,11 @@
 import { HistoricalFinalsSpec, HistoricalQualifyingSpec } from './types';
 
 export const CONTINENTAL_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
+  { mode:'QUALIFYING',competition:'AFCON',year:2015,label:'2015 Africa Cup of Nations qualifiers',
+    description:'Preliminary ties, two elimination rounds and seven qualifying groups.',hostIds:['equatorial_guinea'],teamCount:16,playoffSlots:0,
+    zones:[{id:'zone_CAF',key:'CAF',name:'African qualifiers',confederation:'CAF',directSlots:15,playoffBerths:0,
+      formatLabel:'Two-leg ties followed by seven groups',isDoubleLeg:true,isKnockoutTies:true,zoneStageType:'AFCON_2015',currentRound:1,totalRounds:4,
+      roundLabel:'Preliminary round',groups:[{name:'Preliminary tie 1',nationIds:['eritrea','south_sudan']},{name:'Preliminary tie 2',nationIds:['mauritania','mauritius']}]}]},
   // === AFCON QUALIFYING DRAWS ===
   {
     mode: 'QUALIFYING',
@@ -72,7 +77,7 @@ export const CONTINENTAL_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
         groups: [
           { name: 'Group A', nationIds: ['nigeria', 'guinea_bissau', 'sierra_leone', 'sao_tome'], directSlots: 2 },
           { name: 'Group B', nationIds: ['burkina_faso', 'cape_verde', 'togo', 'eswatini'], directSlots: 2 },
-          { name: 'Group C', nationIds: ['cameroon', 'namibia', 'burundi'], directSlots: 2 },
+          { name: 'Group C', nationIds: ['cameroon', 'namibia', 'burundi','kenya'], directSlots: 2 },
           { name: 'Group D', nationIds: ['egypt', 'guinea', 'malawi', 'ethiopia'], directSlots: 2 },
           { name: 'Group E', nationIds: ['ghana', 'angola', 'central_african_rep', 'madagascar'], directSlots: 2 },
           { name: 'Group F', nationIds: ['algeria', 'tanzania', 'uganda', 'niger'], directSlots: 2 },
@@ -80,7 +85,7 @@ export const CONTINENTAL_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
           { name: 'Group H', nationIds: ['zambia', 'ivory_coast', 'comoros', 'lesotho'], directSlots: 2 },
           { name: 'Group I', nationIds: ['dr_congo', 'mauritania', 'gabon', 'sudan'], directSlots: 2 },
           { name: 'Group J', nationIds: ['tunisia', 'equatorial_guinea', 'botswana', 'libya'], directSlots: 2 },
-          { name: 'Group K', nationIds: ['morocco', 'south_africa', 'liberia'], directSlots: 2 },
+          { name: 'Group K', nationIds: ['morocco', 'south_africa', 'liberia','zimbabwe'], directSlots: 2 },
           { name: 'Group L', nationIds: ['senegal', 'mozambique', 'benin', 'rwanda'], directSlots: 2 },
         ],
       },

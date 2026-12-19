@@ -454,11 +454,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
     // Draw period frontiers above the base atlas. Keep the whole empire independent
     // of FIFA admission dates and give separate associations their own map pins.
-    const period = year < 1918 ? {...imperialEurope,...(year < 1913 ? preBalkanWars : postBalkanWars)} : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
+    const period = year < 1918 ? {...imperialEurope,...(year < 1914 ? preBalkanWars : postBalkanWars)} : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
     if (period) {
       const ids = new Set(Object.keys(period));
       if (year < 1918) {
-        ids.delete('turkey'); // Only European Ottoman lands are overlaid.
+        ids.add('moldova');
         for (const id of ['albania','north_macedonia','kosovo','russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
           'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan','austria','hungary','czechia','slovakia','slovenia','croatia','bosnia']) ids.add(id);
       }

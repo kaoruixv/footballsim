@@ -304,6 +304,8 @@ export interface GroupStanding {
 }
 
 export interface TournamentGroup {
+  annulAfter?: Record<string,number>;
+  walkoverWinnerId?: string;
   suspendedIds?: string[];
   withdrawnIds?: string[];
   lotOrder?: string[];
@@ -327,6 +329,9 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  lateDecisions?: {team:string;round:number;afterMatches:number}[];
+  playoffExclusions?: string[];
+  reviewPlayoffEligibility?: boolean;
   qualifyingSuspensions?: string[];
   withdrawnIds?: string[];
   finalsExcludedIds?: string[];
@@ -407,6 +412,7 @@ export interface QualificationZone {
     | 'CONMEBOL_1978'
     | 'ASIA_OFC_1970_74'
     | 'ASIA_OFC_1978'
+    | 'AFCON_2015'
     | 'AFRO_ASIA_1962'
     | 'STANDARD';
   drawPots?: DrawPot[];

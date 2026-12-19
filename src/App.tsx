@@ -1,3 +1,4 @@
+import { entryDecisions } from './data/participation';
 import { wartimeCancellation } from './engine/wartime';
 import React, { useEffect, useState } from 'react';
 import { Sidebar, NavScreen } from './components/Sidebar';
@@ -873,7 +874,7 @@ export default function App() {
             return { ...g, matches: updatedMatches };
           }),
         };
-        if ((simulated.currentRound ?? 1) < (simulated.totalRounds ?? 1)) {
+        if (!(simulated.reviewPlayoffEligibility && simulated.currentRound===1) && (simulated.currentRound ?? 1) < (simulated.totalRounds ?? 1)) {
           const nextZone = advanceQualificationZoneRound(
             simulated,
             nations,
@@ -935,7 +936,7 @@ export default function App() {
               return { ...g, matches: updatedMatches };
             }),
           };
-          if ((simulated.currentRound ?? 1) < (simulated.totalRounds ?? 1)) {
+          if (!(simulated.reviewPlayoffEligibility && simulated.currentRound===1) && (simulated.currentRound ?? 1) < (simulated.totalRounds ?? 1)) {
             return advanceQualificationZoneRound(
               simulated,
               nations,
@@ -2187,6 +2188,23 @@ export default function App() {
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
               onSimQualMatchday={handleSimQualMatchday}
+              onSetPlayoffDecision={(idx,suspend,team='russia')=>setState(prev=>{
+                const t=prev.activeTournament;
+                const decision=entryDecisions.find(d=>d.team===team && d.competition===t?.type && d.year===t.year);
+                if(!t?.qualificationZones || !decision) return prev;
+                const zones=t.qualificationZones.map((z,i)=>{
+                  if(i!==idx) return z;
+                  if(decision.afterMatches!==undefined){
+                    const lateDecisions=(z.lateDecisions ?? []).filter(d=>d.team!==team);
+                    if(suspend)lateDecisions.push({team,round:decision.round!,afterMatches:decision.afterMatches});
+                    return {...z,lateDecisions};
+                  }
+                  const field=decision.phase==='FINALS_EXCLUSION'?'finalsExcludedIds':decision.phase==='PLAYOFF_SUSPENSION'?'playoffExclusions':'qualifyingSuspensions';
+                  const ids=(z[field] ?? []).filter(id=>id!==team);
+                  return {...z,[field]:suspend?[...ids,team]:ids};
+                });
+                return {...prev,activeTournament:{...t,qualificationZones:zones}};
+              })}
               onAdvanceQualZoneRound={handleAdvanceQualZoneRound}
               onSimQualZone={handleSimQualZone}
               onSimAllQualifiers={handleSimAllQualifiers}
