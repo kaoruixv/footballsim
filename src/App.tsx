@@ -97,6 +97,7 @@ import { createCustomYearState } from './engine/worldBuilder';
 const STORAGE_KEY = 'chronicle_pitch_state_v6';
 
 function normalizeTimelineState(raw: TimelineState): TimelineState {
+  if (raw.nations?.china) raw.nations.china = {...raw.nations.china, name:raw.currentYear < 1949 ? 'China' : 'China PR'};
   const s = raw.settings ?? ({} as Partial<SimSettings>);
   return {
     ...raw,

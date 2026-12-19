@@ -19,3 +19,5 @@ https://services8.arcgis.com/UN2BoTelitQIJWcd/ArcGIS/rest/services/Austro_Hungar
 1918–1922 uses a representative 1920 Central European snapshot. The interwar Soviet outline uses Historical Basemaps 1938, and Mandatory Palestine uses its 1930 layer.
 The Dutch East Indies use the Indonesian archipelago outline from Natural Earth. The Vietnamese demarcation approximates the Ben Hai line at world-map scale. Cyprus combines both atlas geometries into one football territory.
 Small-island markers use the largest island, with Trinidad island (approximately 4,768 square kilometres) as the strict cutoff. Historical associations and continental microstates retain location markers.
+
+0.6.8: The Balkan overlay uses Historical Basemaps 1900 through the 1912 edition and 1914 from 1913 through 1917. These represent the major pre- and post-Balkan-Wars frontiers. European Ottoman lands use Turkey's map ID. The Russian Caucasus uses the 1900 empire geometry. Separate Caucasian shapes for the transition beginning in 1918 are approximate. Egypt and Syria share the UAR until 1961, then Egypt carries the UAR name through 1970.

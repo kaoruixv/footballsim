@@ -327,6 +327,7 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  qualifyingSuspensions?: string[];
   withdrawnIds?: string[];
   finalsExcludedIds?: string[];
   id: string;

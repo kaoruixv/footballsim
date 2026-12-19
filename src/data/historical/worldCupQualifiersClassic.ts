@@ -70,15 +70,15 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 2,
         roundLabel: 'Round 1: 9 Qualifying Groups (Winners to Final 3×3)',
         groups: [
-          { name: 'Group A', nationIds: ['algeria', 'ghana', 'burundi'] },
+          { name: 'Group A', nationIds: ['algeria', 'ghana', 'burundi', 'uganda'] },
           { name: 'Group B', nationIds: ['cameroon', 'zaire', 'eswatini', 'liberia'] },
-          { name: 'Group C', nationIds: ['zimbabwe', 'egypt', 'angola', 'togo'] },
-          { name: 'Group D', nationIds: ['nigeria', 'south_africa', 'congo'] },
-          { name: 'Group E', nationIds: ['morocco', 'tunisia', 'ethiopia', 'benin'] },
-          { name: 'Group F', nationIds: ['senegal', 'gabon', 'mozambique'] },
-          { name: 'Group G', nationIds: ['guinea', 'kenya', 'madagascar'] },
-          { name: 'Group H', nationIds: ['zambia', 'namibia', 'tanzania'] },
-          { name: 'Group I', nationIds: ['ivory_coast', 'niger', 'botswana'] },
+          { name: 'Group C', nationIds: ['zimbabwe', 'egypt', 'angola', 'togo', 'sierra_leone'] },
+          { name: 'Group D', nationIds: ['nigeria', 'south_africa', 'congo', 'sao_tome', 'libya'] },
+          { name: 'Group F', nationIds: ['morocco', 'tunisia', 'ethiopia', 'benin', 'malawi'] },
+          { name: 'Group G', nationIds: ['senegal', 'gabon', 'mozambique', 'mauritania'] },
+          { name: 'Group I', nationIds: ['guinea', 'kenya', 'mali', 'gambia'] },
+          { name: 'Group H', nationIds: ['zambia', 'namibia', 'tanzania', 'burkina_faso', 'madagascar'] },
+          { name: 'Group E', nationIds: ['ivory_coast', 'niger', 'botswana', 'sudan'] },
         ],
       },
       {
@@ -100,8 +100,8 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
           { name: 'Group B', nationIds: ['iran', 'syria', 'oman', 'chinese_taipei'] },
           { name: 'Group C', nationIds: ['north_korea', 'qatar', 'singapore', 'indonesia', 'vietnam'] },
           { name: 'Group D', nationIds: ['south_korea', 'bahrain', 'lebanon', 'hong_kong', 'india'] },
-          { name: 'Group E', nationIds: ['saudi_arabia', 'kuwait', 'malaysia', 'macau'] },
-          { name: 'Group F', nationIds: ['japan', 'uae', 'thailand', 'bangladesh', 'sri_lanka'] },
+          { name: 'Group F', nationIds: ['saudi_arabia', 'kuwait', 'malaysia', 'macau'] },
+          { name: 'Group G', nationIds: ['japan', 'uae', 'thailand', 'bangladesh', 'sri_lanka'] },
         ],
       },
       {
@@ -776,7 +776,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         groups: [
           { name: 'Group 1', nationIds: ['uruguay', 'colombia', 'ecuador'] },
           { name: 'Group 2', nationIds: ['argentina', 'paraguay', 'bolivia'] },
-          { name: 'Group 3', nationIds: ['chile', 'peru'], directSlots: 0, interconfedPlayoffSlots: 1, ruleHint: '1st to UEFA–CONMEBOL IC PO' },
+          { name: 'Group 3', nationIds: ['chile', 'peru','venezuela'], directSlots: 0, interconfedPlayoffSlots: 1, ruleHint: '1st to UEFA–CONMEBOL IC PO' },
         ],
       },
       {
@@ -968,7 +968,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         roundLabel: 'Round 1: East Asia Pool (Seoul) & Israel/NZ Play-Off',
         groups: [
           { name: 'Group A (Seoul)', nationIds: ['australia', 'south_korea', 'japan'] },
-          { name: 'Group B', nationIds: ['israel', 'new_zealand', 'rhodesia'] },
+          { name: 'Group B', nationIds: ['israel', 'new_zealand', 'rhodesia','north_korea'] },
         ],
       },
     ],
@@ -1008,7 +1008,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
           { name: 'Group 6', nationIds: ['hungary', 'east_germany', 'austria'] },
           { name: 'Group 7', nationIds: ['ussr', 'wales', 'greece', 'denmark'] },
           { name: 'Group 8', nationIds: ['italy', 'scotland', 'poland', 'finland'] },
-          { name: 'Group 9', nationIds: ['spain', 'ireland'] },
+          { name: 'Group 9', nationIds: ['spain', 'ireland','syria'] },
         ],
       },
       {
@@ -1066,7 +1066,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'Asia-Oceania Play-Off Tie (North Korea vs Australia)',
         groups: [
-          { name: 'Asia-Oceania Tie', nationIds: ['north_korea', 'australia'] },
+          { name: 'Asia-Oceania Tie', nationIds: ['north_korea', 'australia','south_korea'] },
         ],
       },
     ],
@@ -1186,7 +1186,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'East Asian Qualifier (South Korea vs Japan)',
         groups: [
-          { name: 'AFC Tie', nationIds: ['south_korea', 'japan'] },
+          { name: 'AFC Tie', nationIds: ['south_korea', 'japan','indonesia'] },
         ],
       },
     ],
@@ -1244,7 +1244,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: '3 Qualifying Groups',
         groups: [
-          { name: 'Group 1', nationIds: ['brazil', 'peru'] },
+          { name: 'Group 1', nationIds: ['brazil', 'peru','venezuela'] },
           { name: 'Group 2', nationIds: ['argentina', 'bolivia', 'chile'] },
           { name: 'Group 3', nationIds: ['paraguay', 'uruguay', 'colombia'] },
         ],
@@ -1344,7 +1344,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'CONMEBOL Group 11 (Brazil, Paraguay, Chile)',
         groups: [
-          { name: 'Group 11', nationIds: ['brazil', 'paraguay', 'chile'] },
+          { name: 'Group 11', nationIds: ['brazil', 'paraguay', 'chile','peru'] },
         ],
       },
       {
@@ -1380,7 +1380,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: 'Group 13 (South Korea vs Japan)',
         groups: [
-          { name: 'Group 13', nationIds: ['south_korea', 'japan'] },
+          { name: 'Group 13', nationIds: ['south_korea', 'japan','chinese_taipei'] },
         ],
       },
     ],

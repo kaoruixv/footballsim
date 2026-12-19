@@ -1,3 +1,5 @@
+import preBalkanWars from '../data/boundaries/balkans1900.json';
+import postBalkanWars from '../data/boundaries/balkans1914.json';
 import { MASTER_HISTORICAL_EVENTS } from '../engine/worldBuilder';
 import earlyInterwar from '../data/boundaries/1920.json';
 import historicAsia from '../data/boundaries/asia.json';
@@ -329,7 +331,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       (n) => n.active && n.constituentIds && n.constituentIds.length > 0
     );
     for (const sup of activeSuperstates) {
-      if (['bohemia','mandatory_palestine','dutch_east_indies','north_vietnam'].includes(sup.id) || sup.id === 'ireland_united' || (sup.id === 'west_germany' && state.currentYear >= 1949 && state.currentYear < 1990)
+      if (['uar','bohemia','mandatory_palestine','dutch_east_indies','north_vietnam'].includes(sup.id) || sup.id === 'ireland_united' || (sup.id === 'west_germany' && state.currentYear >= 1949 && state.currentYear < 1990)
         || (sup.id === 'rus_emp' && state.currentYear < 1918)) continue;
       const members = expandConstituents(sup.id);
       const supGeoms: (typeof geoms)[number][] = [];
@@ -389,6 +391,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }
     // Year-level borders for independence and partition in Asia and Africa.
     const regionalUnions: [string, string[], boolean][] = [
+      ['uar',year < 1961 ? ['818','760'] : ['818'],year >= 1958 && year < 1971],
       ['cyprus', ['196', 'NCY'], true],
       ['pakistan', ['586', '050'], year >= 1947 && year < 1971],
       ['sudan', ['729', '728'], year < 2011],
@@ -451,11 +454,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
     // Draw period frontiers above the base atlas. Keep the whole empire independent
     // of FIFA admission dates and give separate associations their own map pins.
-    const period = year < 1918 ? imperialEurope : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
+    const period = year < 1918 ? {...imperialEurope,...(year < 1913 ? preBalkanWars : postBalkanWars)} : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
     if (period) {
       const ids = new Set(Object.keys(period));
       if (year < 1918) {
-        for (const id of ['russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
+        ids.delete('turkey'); // Only European Ottoman lands are overlaid.
+        for (const id of ['albania','north_macedonia','kosovo','russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
           'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan','austria','hungary','czechia','slovakia','slovenia','croatia','bosnia']) ids.add(id);
       }
       // Keep France's overseas polygons supplied by the modern atlas.

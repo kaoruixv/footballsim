@@ -3053,6 +3053,9 @@ export function stampZoneMatchYears(
   return {
     ...zone,
     groups: zone.groups.map((g) => {
+      const suspended=g.nationIds.filter(id=>zone.qualifyingSuspensions?.includes(id));
+      if(suspended.length) g={...g,suspendedIds:[...new Set([...(g.suspendedIds ?? []),...suspended])],
+        nationIds:g.nationIds.filter(id=>!suspended.includes(id)),matches:g.matches.filter(m=>!suspended.includes(m.homeId!) && !suspended.includes(m.awayId!))};
       const withdrawn = g.nationIds.filter(id=>zone.withdrawnIds?.includes(id));
       if (withdrawn.length) g = {...g, withdrawnIds: [...new Set([...(g.withdrawnIds ?? []), ...withdrawn])],
         nationIds:g.nationIds.filter(id=>!withdrawn.includes(id)), matches:g.matches.filter(m=>!withdrawn.includes(m.homeId!) && !withdrawn.includes(m.awayId!))};
@@ -3180,6 +3183,13 @@ export function createTournament(
     }
   }
   for (const zone of t.qualificationZones ?? []) {
+    zone.qualifyingSuspensions = enforced.filter(d=>d.phase==='QUALIFYING_SUSPENSION').map(d=>d.team);
+    for (const d of decisions.filter(d=>d.replacement && !enforced.includes(d))) {
+      for (const g of zone.groups.filter(g=>g.nationIds.includes(d.team) && g.nationIds.includes(d.replacement!))) {
+        g.nationIds=g.nationIds.filter(id=>id!==d.replacement);
+        g.matches=buildRoundRobinMatches(g.nationIds,zone.id+'_'+g.name,'QUAL',g.name,zone.name,zone.isDoubleLeg);
+      }
+    }
     zone.withdrawnIds = enforced.filter(d=>d.phase==='WITHDRAWN').map(d=>d.team);
     zone.finalsExcludedIds = enforced.filter(d=>d.phase==='FINALS_EXCLUSION').map(d=>d.team);
     if (type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {

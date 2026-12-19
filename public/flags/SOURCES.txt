@@ -1,0 +1,7 @@
+gdr — https://commons.wikimedia.org/wiki/File:Flag_of_East_Germany.svg
+savoy — https://commons.wikimedia.org/wiki/File:Flag_of_Italy_%281861%E2%80%931946%29.svg
+hungary — https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_%281915-1918%2C_1919-1946%29.svg
+mandate — https://commons.wikimedia.org/wiki/File:Ensign_of_the_Palestine_Mandate_%281927%E2%80%931948%29.svg
+rakosi — https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_%281949-1956%29.svg
+kossuth — https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_%281946-1949%2C_1956-1957%29.svg
+qing — https://commons.wikimedia.org/wiki/File:Flag_of_China_%281889%E2%80%931912%29.svg

@@ -5,6 +5,7 @@ export function getNationDisplayName(
   year?: number
 ): string {
   if (!nation) return '';
+  if (nation.id === 'china' && year !== undefined) return year < 1949 ? 'China' : 'China PR';
   if (nation.id === 'turkey' && year !== undefined) {
     return year >= 2022 ? 'Türkiye' : 'Turkey';
   }
@@ -15,6 +16,7 @@ export function syncEraNationNames(
   nations: Record<string, Nation>,
   year: number
 ): void {
+  if (nations.china) nations.china = {...nations.china, name:getNationDisplayName(nations.china,year)};
   if (nations['turkey']) {
     const targetName = year >= 2022 ? 'Türkiye' : 'Turkey';
     if (nations['turkey'].name !== targetName) {

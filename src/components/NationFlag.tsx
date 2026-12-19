@@ -20,8 +20,7 @@ const SIZE_CLASSES: Record<NonNullable<NationFlagProps['size']>, string> = {
 function renderCustomSvg(
   id: string,
   year: number | undefined,
-  nation: Nation | null | undefined,
-  clipUid: string
+  nation: Nation | null | undefined
 ): React.ReactNode | null {
   // === ERA-ACCURATE HISTORICAL FLAGS FOR CONTINUOUS NATIONS ===
   if (id === 'finland' && year !== undefined && year < 1918) {
@@ -46,73 +45,13 @@ function renderCustomSvg(
       </svg>
     );
   }
-  if (id === 'hungary' && year !== undefined && year <= 1956) {
-    // 1904-1945 Kingdom of Hungary (Crowned Kiscimer), 1946-1948 Second Republic (Kossuth shield), 1949-1956 Rakosi emblem
-    const clipId = `hu_${clipUid}`;
-    if (year >= 1949) {
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="13.34" y="0" fill="#ce2939" />
-          <rect width="60" height="13.34" y="13.33" fill="#ffffff" />
-          <rect width="60" height="13.34" y="26.66" fill="#477050" />
-          <circle cx="30" cy="20" r="6.8" fill="#38bdf8" stroke="#facc15" strokeWidth="1.6" />
-          <circle cx="30" cy="20" r="5.3" fill="none" stroke="#ca8a04" strokeWidth="0.7" strokeDasharray="1.4 0.9" />
-          <polygon points="30,11.3 30.8,13.3 33,13.3 31.2,14.5 31.9,16.5 30,15.3 28.1,16.5 28.8,14.5 27,13.3 29.2,13.3" fill="#ce2939" stroke="#facc15" strokeWidth="0.4" />
-          <path d="M28.2 21.8 L31.8 18.2 M30 17.5 V23" stroke="#facc15" strokeWidth="1.2" strokeLinecap="round" />
-          <rect x="26.5" y="25.2" width="7" height="1.8" rx="0.7" fill="#ce2939" />
-        </svg>
-      );
-    }
-    const isKingdom = year <= 1945;
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <defs>
-          <clipPath id={clipId}>
-            <path d="M24.2 14 H35.8 V21.4 C35.8 25.4 30 28.6 30 28.6 C30 28.6 24.2 25.4 24.2 21.4 Z" />
-          </clipPath>
-        </defs>
-        <rect width="60" height="13.34" y="0" fill="#ce2939" />
-        <rect width="60" height="13.34" y="13.33" fill="#ffffff" />
-        <rect width="60" height="13.34" y="26.66" fill="#477050" />
-        <g clipPath={`url(#${clipId})`}>
-          {/* Left half: Arpad stripes */}
-          <rect x="24" y="14" width="6" height="15" fill="#ce2939" />
-          <rect x="24" y="16.1" width="6" height="2.1" fill="#ffffff" />
-          <rect x="24" y="20.3" width="6" height="2.1" fill="#ffffff" />
-          <rect x="24" y="24.5" width="6" height="2.1" fill="#ffffff" />
-          {/* Right half: double cross on green trimount */}
-          <rect x="30" y="14" width="6" height="15" fill="#ce2939" />
-          <path d="M30 24.5 Q31.1 22.8 32.3 23.8 Q33.2 22.1 34.2 23.8 Q35.2 22.8 36 24.5 V29 H30 Z" fill="#2f6f44" />
-          <path d="M33.0 15.6 V23.6 M31.6 17.4 H34.4 M31.1 19.6 H34.9" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="square" />
-        </g>
-        <path
-          d="M24.2 14 H35.8 V21.4 C35.8 25.4 30 28.6 30 28.6 C30 28.6 24.2 25.4 24.2 21.4 Z"
-          fill="none"
-          stroke="#b45309"
-          strokeWidth="0.65"
-        />
-        {isKingdom && (
-          <g>
-            <path d="M25.2 13.8 C25.6 10.2 34.4 10.2 34.8 13.8 Z" fill="#facc15" stroke="#92400e" strokeWidth="0.45" />
-            <rect x="25.0" y="12.5" width="10.0" height="1.5" rx="0.4" fill="#eab308" stroke="#92400e" strokeWidth="0.35" />
-            <path d="M30.0 10.4 L30.8 7.7 M28.9 8.9 L31.6 9.6" stroke="#facc15" strokeWidth="0.95" strokeLinecap="round" />
-          </g>
-        )}
-      </svg>
-    );
+  function artwork(name: string) {
+    return <img className="h-full w-full" src={import.meta.env.BASE_URL+'flags/'+name+'.svg'} alt="" />;
   }
-  if (id === 'italy' && year !== undefined && year <= 1945) {
-    // Kingdom of Italy (Savoy coat of arms)
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <rect width="20" height="40" x="0" fill="#009246" />
-        <rect width="20" height="40" x="20" fill="#ffffff" />
-        <rect width="20" height="40" x="40" fill="#ce2b37" />
-        <rect x="25" y="13" width="10" height="14" rx="1.5" fill="#1d4ed8" stroke="#facc15" strokeWidth="1" />
-        <path d="M27 20h6M30 16v8" stroke="#ffffff" strokeWidth="1.6" />
-      </svg>
-    );
-  }
+  if (id === 'china' && year !== undefined && year < 1912) return artwork('qing');
+  if (id === 'hungary' && year !== undefined && year <= 1956)
+    return artwork(year<=1945 ? 'hungary' : year>=1949 && year<1956 ? 'rakosi' : 'kossuth');
+  if (id === 'italy' && year !== undefined && year <= 1945) return artwork('savoy');
   if (id === 'spain' && year !== undefined && year >= 1931 && year <= 1939) {
     // Second Spanish Republic (Red-Yellow-Murrey)
     return (
@@ -167,7 +106,8 @@ function renderCustomSvg(
       <svg viewBox="0 0 60 40" className="h-full w-full">
         <rect width="60" height="40" fill="#fe0000" />
         <rect width="28" height="20" fill="#000095" />
-        <circle cx="14" cy="10" r="5.5" fill="#ffffff" />
+        <g fill="white">{Array.from({length:12},(_,i)=><path key={i} d="M14 2 L15.4 7 H12.6Z" transform={`rotate(${i*30} 14 10)`}/>)}
+          <circle cx="14" cy="10" r="3.8"/></g>
       </svg>
     );
   }
@@ -394,15 +334,7 @@ function renderCustomSvg(
         </svg>
       );
     case 'east_germany':
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="13.34" y="0" fill="#111827" />
-          <rect width="60" height="13.34" y="13.33" fill="#dd0000" />
-          <rect width="60" height="13.34" y="26.66" fill="#ffce00" />
-          <circle cx="30" cy="20" r="6.8" fill="#dd0000" stroke="#ffce00" strokeWidth="1.6" />
-          <path d="M27.5 23 L30 16 L32.5 23 M26.8 20.5 H33.2" stroke="#ffce00" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-        </svg>
-      );
+      return year !== undefined && year < 1959 ? <span className="fi fi-de h-full w-full"/> : artwork('gdr');
     case 'saarland':
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -412,16 +344,7 @@ function renderCustomSvg(
         </svg>
       );
     case 'mandatory_palestine':
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="40" fill="#cf142b" />
-          <rect width="26" height="18" fill="#00247d" />
-          <path d="M0 0L26 18M26 0L0 18" stroke="#ffffff" strokeWidth="3" />
-          <path d="M13 0v18M0 9h26" stroke="#ffffff" strokeWidth="4.5" />
-          <path d="M13 0v18M0 9h26" stroke="#cf142b" strokeWidth="2.5" />
-          <circle cx="44" cy="20" r="7" fill="#ffffff" />
-        </svg>
-      );
+      return artwork('mandate');
     case 'dutch_east_indies':
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -619,7 +542,6 @@ export const NationFlag: React.FC<NationFlagProps> = ({
   size = 'sm',
   className = '',
 }) => {
-  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const sizeClass = SIZE_CLASSES[size];
 
   if (!nation) {
@@ -630,7 +552,7 @@ export const NationFlag: React.FC<NationFlagProps> = ({
     );
   }
 
-  const customSvg = renderCustomSvg(nation.id, year, nation, uid);
+  const customSvg = renderCustomSvg(nation.id, year, nation);
   if (customSvg) {
     return (
       <span
