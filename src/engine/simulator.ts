@@ -1779,8 +1779,10 @@ export function computeGroupStandings(
   const leg2 = isTwoLegTie ? group.matches[1] : undefined;
   const singleMatch = isSingleLegTie ? group.matches[0] : undefined;
   const headToHead = new Map<string, number[]>();
-  if (activeTiebreakerOverride === 'ERA_AUTO' && competitionType === 'EUROS' &&
-      year >= 2004 && year <= 2012 && group.matches.some(m => m.stage === 'QUAL')) {
+  const euroHeadToHead = competitionType === 'EUROS' && year >= 2004 && year <= 2012;
+  const worldCup2006 = competitionType === 'WORLD_CUP' && year === 2006;
+  if (activeTiebreakerOverride === 'ERA_AUTO' && (euroHeadToHead || worldCup2006) &&
+      group.matches.some(m => m.stage === 'QUAL') && !isTwoLegTie && !isSingleLegTie) {
     for (const id of group.nationIds) headToHead.set(id, [0, 0, 0, 0]);
     for (const m of group.matches) {
       if (!m.played || !m.homeId || !m.awayId || m.homeScore === null || m.awayScore === null ||
@@ -1794,7 +1796,9 @@ export function computeGroupStandings(
       a[1] -= diff;
       h[2] += m.homeScore;
       a[2] += m.awayScore;
-      a[3] += m.awayScore;
+      // FIFA 2006 preliminary regulations, art. 7(7): after head-to-head
+      // goals scored, compare overall goal difference. No away-goals criterion.
+      if (euroHeadToHead) a[3] += m.awayScore;
     }
   }
   const sorted = Object.values(map).sort((a, b) => {
@@ -7395,6 +7399,22 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'CAF_KO_TO_5GROUPS' && curRound === 1) {
     const winners = standings.map(rows => rows.find(r => !zone.postTieWithdrawals?.includes(r.nationId))?.nationId).filter(Boolean) as string[];
     const pool = toNations([...(zone.byeTeamIds ?? []), ...winners]);
+    if (year === 2006 && zone.drawMethodLabel === 'Official Historical Draw' && winners.length === 21) {
+      // Each preliminary tie supplies its winner to the recorded group berth.
+      const pools = [
+        [winners[4], 'senegal', winners[2], winners[14], winners[0], winners[18]],
+        [winners[19], 'dr_congo', 'south_africa', winners[20], winners[11], winners[8]],
+        ['ivory_coast', 'cameroon', 'egypt', winners[5], winners[9], winners[1]],
+        [winners[13], 'nigeria', winners[10], winners[12], winners[7], winners[16]],
+        ['tunisia', 'morocco', winners[17], winners[6], winners[3], winners[15]],
+      ];
+      const groups = pools.map((ids,index) => {
+        const name = 'Group ' + (index + 1);
+        return {name,nationIds:ids,matches:buildRoundRobinMatches(ids,baseKey+'_r2_'+index,'QUAL',name,zone.name,true)};
+      });
+      return {...zone,groups,completedRounds,currentRound:2,byeTeamIds:[],drawPots:[],
+        roundLabel:'Final round · five group winners qualify',isDoubleLeg:true,isKnockoutTies:false};
+    }
     const grpSize = Math.max(4, Math.ceil(pool.length / 5));
     const drawn = drawSeededGroups(pool, `${baseKey}_r2`, `${zone.name} (Final Groups)`, grpSize, true, false, year, 5);
     return {

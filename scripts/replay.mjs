@@ -18,6 +18,45 @@ try {
   const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
   checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
   checkEuros({qualifyingReplayReport,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);
+  // Advance the historical entrants through the normal draw, then replay all 150 group fixtures.
+  const cafArchive = JSON.parse(readFileSync(new URL('./fixtures/caf2006.json',import.meta.url)));
+  const cafNations = createCustomYearState(2006).nations;
+  const cafPrelim = createTournament(2006,'WORLD_CUP',cafNations,'AUTO',undefined,true,
+    undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW').qualificationZones.find(z => z.id === 'zone_CAF');
+  const cafEntrants = new Set(cafArchive.flatMap(g => g.standings));
+  const openingSample = JSON.parse(readFileSync(new URL('./fixtures/format-groups.json',import.meta.url)))
+    .find(([c,y,,id]) => c==='WORLD_CUP' && y===2006 && id==='zone_CAF')[5];
+  for (const group of cafPrelim.groups) {
+    assert.equal(group.nationIds.filter(id => cafEntrants.has(id)).length,1);
+    for (const match of group.matches) {
+      const recorded = openingSample.find(([h,a]) => h===match.homeId && a===match.awayId);
+      const homeWins = cafEntrants.has(match.homeId);
+      Object.assign(match,{played:true,homeScore:recorded?.[2] ?? Number(homeWins),
+        awayScore:recorded?.[3] ?? Number(!homeWins)});
+    }
+  }
+  const cafZone = advanceQualificationZoneRound(cafPrelim,cafNations,2006);
+  for (const ref of cafArchive) {
+    const group = cafZone.groups.find(g => g.name===ref.name);
+    assert.deepEqual([...group.nationIds].sort(),[...ref.standings].sort());
+    assert.equal(group.matches.length,30);
+    for (const [h,a,x,y] of ref.scores) {
+      const m = group.matches.find(m => m.homeId===h && m.awayId===a && !m.played);
+      assert.ok(m,ref.name+' '+h+' v '+a);
+      Object.assign(m,{played:true,homeScore:x,awayScore:y});
+    }
+  }
+  const cafReport = qualifyingReplayReport('WORLD_CUP',2006,cafZone,cafNations);
+  assert.equal(cafReport.finding,undefined,JSON.stringify(cafReport.finding));
+  assert.deepEqual(extractZoneSlotOutcomes(cafZone,cafNations,2006).directIds.sort(),
+    ['angola','ghana','ivory_coast','togo','tunisia']);
+  assert.equal(cafReport.pending,0);
+  const group4 = cafZone.groups.find(g => g.name==='Group 4');
+  assert.equal(computeGroupStandings(group4,cafNations,2010,'WORLD_CUP','CAF')[0].nationId,'nigeria');
+  const alternative = structuredClone(group4);
+  alternative.matches.find(m => m.homeId==='angola' && m.awayId==='nigeria').homeScore = 0;
+  assert.equal(computeGroupStandings(alternative,cafNations,2006,'WORLD_CUP','CAF')[0].nationId,'nigeria');
+  console.log('2006 African final round: all 150 results, 30 standings positions and five qualifiers passed.');
   const { nations } = createCustomYearState(2022);
   const tournament = createTournament(2022, 'WORLD_CUP', nations, 'AUTO', undefined, true,
     undefined, [], 35, 'ERA_AUTO', 'HISTORICAL_DRAW');

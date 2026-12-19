@@ -3,6 +3,7 @@ import { computeGroupStandings } from './simulator';
 import {getHistoricalQualifyingDraw} from '../data/historicalDraws';
 import euroEditions from '../../scripts/fixtures/euros.json';
 import samples from '../../scripts/fixtures/format-groups.json';
+import caf2006 from '../../scripts/fixtures/caf2006.json';
 import leagues from '../../scripts/fixtures/conmebol.csv?raw';
 import worldCup from '../../scripts/fixtures/wc2022.csv?raw';
 
@@ -112,9 +113,16 @@ function reference(competition:CompetitionType, year:number, zone:QualificationZ
     }
     return groups;
   }
-  return (samples as [string,number,string,string,string,Score[]][]).filter(([c,y,,id]) =>
+  const sampledGroups:ReferenceGroup[] = (samples as [string,number,string,string,string,Score[]][]).filter(([c,y,,id]) =>
     c===competition && y===year && id===zone.id).map(([,,,,name,scores]) =>
       ({round:1,name,teams:teamsIn(scores),scores}));
+  if (competition === 'WORLD_CUP' && year === 2006 && zone.id === 'zone_CAF') {
+    for (const {name,standings,scores} of caf2006) {
+      sampledGroups.push({round:2,name,standings,teams:standings,scores:scores as Score[],
+        exactDraw:true,completeFixtures:true});
+    }
+  }
+  return sampledGroups;
 }
 
 export function qualifyingReplayReport(competition:CompetitionType,year:number,zone:QualificationZone,
