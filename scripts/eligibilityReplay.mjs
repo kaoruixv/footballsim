@@ -9,6 +9,7 @@ export function checkEligibility(engine, createState) {
     let zone = cup.qualificationZones.find(z => z.id === zoneId);
     return {
       get zone() {return zone;},
+      report() {return engine.qualifyingReplayReport('WORLD_CUP',year,zone,nations);},
       advance() {zone = engine.advanceQualificationZoneRound(zone,nations,year);},
       places() {return engine.extractZoneSlotOutcomes(zone,nations,year);},
       table(g) {return engine.computeGroupStandings(g,nations,year,'WORLD_CUP',zone.confederation);}
@@ -44,6 +45,7 @@ export function checkEligibility(engine, createState) {
   assert.deepEqual(israel.zone.groups.map(g => g.nationIds),[['israel'],['sudan']]);
   israel.advance();
   assert.deepEqual(israel.places().icPoIds,['israel']);
+  assert.deepEqual([israel.report().finding,israel.report().pending],[undefined,0]);
 
   const rounds = JSON.parse(readFileSync(new URL('./fixtures/eligibility-rounds.json',import.meta.url)));
   for (const [editionYear,records] of Object.entries(rounds)) {

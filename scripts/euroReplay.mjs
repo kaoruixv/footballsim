@@ -33,6 +33,9 @@ export function checkEuros(engine, createState) {
         assign(g.matches[1],second);
       });
     }
+    const report = engine.qualifyingReplayReport('EUROS',year,zone,nations);
+    assert.equal(report.finding,undefined,JSON.stringify(report.finding));
+    assert.equal(report.pending,0);
     assert.deepEqual(engine.extractZoneSlotOutcomes(zone,nations,year,'EUROS').directIds.sort(),records.qualified.sort(),edition);
   }
   console.log('Euro qualification paths passed for 1980–1992 and 2004–2012.');

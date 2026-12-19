@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.1';
+export const CURRENT_APP_VERSION = 'Beta 0.7.2';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,9 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.2',date:'Dec 2026',title:'Historical replay report',highlights:[
+    {tag:'UI',text:'Open the report in a qualifying zone to see the first recorded draw, score or standings position that differs from your timeline.'}
+  ]},
   {version:'Beta 0.7.1',date:'Dec 2026',title:'Historical qualifying decisions',highlights:[
     {tag:'ENGINE',text:'Reverse individual African withdrawals in 1966 or play Kuwait’s three awarded qualifiers. The historical route preserves the scores and standings from before the suspension.'}
   ]},

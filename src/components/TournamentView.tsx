@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
 import {entryDecisions,decisionKey} from '../data/participation';
 import { MatchTravel } from './MatchTravel';
@@ -174,6 +175,8 @@ interface CrossGroupRankingRow {
   gd: number;
   points: number;
 }
+
+const ReplayReport = lazy(() => import('./ReplayReport'));
 
 function buildCrossGroupRankingRows(
   groups: TournamentGroup[],
@@ -584,6 +587,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [inlineVote, setInlineVote] = useState<HostVoteResult | null>(null);
   const [withQualifications, setWithQualifications] = useState<boolean>(true);
   const [subTab, setSubTab] = useState<'QUALS' | 'GROUPS' | 'BRACKET' | 'MATCHES' | 'STATS'>('QUALS');
+  const [reportOpen,setReportOpen] = useState(false);
   const [selectedZoneIdx, setSelectedZoneIdx] = useState(0);
   const [inspectRoundIdx, setInspectRoundIdx] = useState<number | null>(null);
   const [showQualPots, setShowQualPots] = useState(false);
@@ -2439,6 +2443,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
                 Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
               </button>}
+            {activeZone && <details className="fm-panel p-2 text-xs" onToggle={e => setReportOpen(e.currentTarget.open)}>
+              <summary className="cursor-pointer">Historical replay report</summary>
+              {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
+                <ReplayReport tournament={t} zone={activeZone} nations={nations}/>
+              </Suspense>}
+            </details>}
             {entryDecisions.some(d => d.year === t.year && d.competition === t.type) &&
               <BranchComparison key={t.id} tournament={t} nations={nations}/>}
             {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}

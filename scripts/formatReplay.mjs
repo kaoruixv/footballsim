@@ -20,6 +20,9 @@ export function checkFormats(engine, createState, specs) {
       assert.ok(match, year+' '+name+' '+date+' '+h+' v '+a);
       Object.assign(match,{played:true,homeScore:x,awayScore:y});
     }
+    const report = engine.qualifyingReplayReport(competition,year,zone,nations);
+    assert.equal(report.finding,undefined,JSON.stringify(report.finding));
+    assert.ok(report.covered && report.checked > 0);
     const table = engine.computeGroupStandings(group,nations,year,competition,zone.confederation);
     for (const id of group.nationIds) {
       const row = table.find(r => r.nationId === id);

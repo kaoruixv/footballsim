@@ -15,7 +15,7 @@ Build a playable alternate-history international football simulator spanning ear
 
 ## 3. Settled Decisions (Source of Truth)
 
-- Live game https://kaoruixv.github.io/footballsim/ . Repository https://github.com/kaoruixv/footballsim . Beta 0.7.0 game changes are in commit `159a2a2`. The package.json version is not the displayed release version.
+- Live game https://kaoruixv.github.io/footballsim/ . Repository https://github.com/kaoruixv/footballsim . Beta 0.7.2 adds the qualifying replay report. The package.json version is not the displayed release version.
 - Work in the actual Git checkout `work/release` relative to the enclosing workspace. `outputs/footballsim` is a delivery mirror. Original imported project was `/Users/kaoru/.gemini/antigravity/scratch/alt-football-sim/`. Check current Git status before changing anything.
 - Implemented earlier releases include transcript-inspired 1910–1926 formats, a historical 1930 versus continued 16-team timeline choice, and later real/alternative rules. Inspect current code before assuming any individual format is historically complete.
 - WWII cancellation follows the launch setting. Disabling WWII uses a fictional postwar political transition. Germany's postwar eligibility is represented. Travel/home advantage varies with era and venue factors stored in the stadium database.
@@ -54,7 +54,11 @@ Paths below are relative to the Git checkout.
 - Beta 0.7.1 implements the audited World Cup decisions for 1958, 1966, 1974, 1990, 1998, 2006 and 2018. Selection before the draw supports individual reversals. Kuwait’s three awards resolve on their matchdays with zero Elo change. Earlier scores count normally.
 - `npm run replay` checks dated samples for 58 competition/stage-type combinations plus the 1958 Afro-Asian route. A coverage guard checks every curated format from 1934 onward. The suite also replays the selected Euro, CONMEBOL, UEFA and OFC routes from 0.7.0. See docs/qualifying-audit.md for sources and sample limits. Full progression for every edition and browser interaction remain unverified.
 - Release validation uses `npm run replay` and `npm run build` locally and in Pages CI. No new dependency.
-- Future idea: report the first actual-versus-simulated divergence by stage, group and match. Use it to prioritize historical draw, tiebreaker and neutral-playoff corrections.
+- In a qualifying zone, open **Historical replay report**. The active and archived rounds are checked in progression order. Use `npm run replay:report -- timeline.json WORLD_CUP 2022 zone_UEFA` for the same comparison on an exported timeline. CLI exit codes are 0 for agreement so far, 1 for a difference and 2 for unavailable or invalid input.
+- Coverage includes the 58 format samples, the modeled 1958 Afro-Asian route, seven Euro group stages and their recorded playoff ties, CONMEBOL's recorded qualifying places from 1998–2022 and the 2022 UEFA groups and paths. Sample-only draws check known participants. Dated scores use historical date order. Undated records use reference order. A pending result is skipped until played. A valid alternate draw or fictional score can be the first difference.
+- Verified locally with the replay suite, TypeScript and Vite, the export CLI and a production-build Chrome walkthrough from Continue Saved Timeline to the open report. Regression cases cover a score difference in an archived round taking priority over a later draw, an annulment changing first place, a played cancelled fixture, and unchanged historical baselines.
+- Proposed next: add a tiebreaker explanation beside a standings difference. Show the tied teams, relevant head-to-head scores or goal ratios, and the edition's comparison order. Verify it with a known tie and an edited score that reverses the order.
+- Proposed next: add Replay to this fixture. Rebuild a separate branch to the checkpoint immediately before the difference, preserving the source save and historical draw. Verify the two branches have identical prior fixtures and that editing the checkpoint affects only the new branch.
 
 ## 6. Deferred / Backlog (Ignore Unless Relevant)
 
