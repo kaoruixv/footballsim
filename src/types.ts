@@ -256,6 +256,7 @@ export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
   id: string;
+  awardedScore?: [number, number];
   timelineGroup?: boolean;
   stage: 'QUAL' | 'PLAYOFF' | 'GROUP' | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'SF' | 'THIRD' | 'FINAL';
   groupName?: string;
@@ -330,6 +331,9 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  roundWithdrawals?: {team:string;round:number}[];
+  fixtureAwardIds?: string[];
+  postTieWithdrawals?: string[];
   lateDecisions?: {team:string;round:number;afterMatches:number}[];
   playoffExclusions?: string[];
   reviewPlayoffEligibility?: boolean;
@@ -359,6 +363,8 @@ export interface QualificationZone {
   lockedPlayoffIds?: string[];
   completedRounds?: CompletedQualRound[];
   zoneStageType?:
+    | 'AFRO_ASIA_1958'
+    | 'AFRO_ASIA_1966'
     | 'CONCACAF_1934'
     | 'AFC_2026'
     | 'CONCACAF_2026'

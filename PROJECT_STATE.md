@@ -51,10 +51,10 @@ Paths below are relative to the Git checkout.
 
 ## 5. Current Active Task (This Thread Only)
 
-- Beta 0.7.0 adds sourced qualification history beside teams, more staged exclusions, pre-decision JSON branches and post-draw 2022 Russia branches. Export the alternate outcome before simulating a semifinal. Use Compare a saved branch to see finalist and champion differences. Future simulated scores vary independently.
-- Local checks passed: npm run replay and npm run build. Pages runs replay before build. Seven Euro qualifying editions, seven CONMEBOL leagues, the UEFA 2022 seed pots and paths, and the OFC 2022 route have recorded-result checks. The branch check verifies the group records, drawn opponents, and restoration of the saved checkpoint.
-- History references and limitations are in docs/qualifying-audit.md. Regional formats outside the replay fixtures remain unchecked. Historical accounts for the prior audit’s named outstanding cases are available, while some awards, replacements and early knockout chains are still approximated by the simulation. No complete browser walkthrough.
-- Ideas: a first-divergence match view for branches and a coverage table by qualifying format and edition.
+- Beta 0.7.1 implements the audited World Cup decisions for 1958, 1966, 1974, 1990, 1998, 2006 and 2018. Selection before the draw supports individual reversals. Kuwait’s three awards resolve on their matchdays with zero Elo change. Earlier scores count normally.
+- `npm run replay` checks dated samples for 58 competition/stage-type combinations plus the 1958 Afro-Asian route. A coverage guard checks every curated format from 1934 onward. The suite also replays the selected Euro, CONMEBOL, UEFA and OFC routes from 0.7.0. See docs/qualifying-audit.md for sources and sample limits. Full progression for every edition and browser interaction remain unverified.
+- Release validation uses `npm run replay` and `npm run build` locally and in Pages CI. No new dependency.
+- Future idea: report the first actual-versus-simulated divergence by stage, group and match. Use it to prioritize historical draw, tiebreaker and neutral-playoff corrections.
 
 ## 6. Deferred / Backlog (Ignore Unless Relevant)
 

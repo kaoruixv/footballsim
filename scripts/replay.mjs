@@ -1,3 +1,5 @@
+import {checkEligibility} from './eligibilityReplay.mjs';
+import {checkFormats} from './formatReplay.mjs';
 import { checkEuros } from './euroReplay.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -9,8 +11,11 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const { createCustomYearState } = await server.ssrLoadModule('/src/engine/worldBuilder.ts');
-  const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings } =
+  const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings, simulateMatch } =
     await server.ssrLoadModule('/src/engine/simulator.ts');
+  checkEligibility({simulateMatch,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes,computeGroupStandings},createCustomYearState);
+  const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
+  checkFormats({createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
   checkEuros({createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);
   const { nations } = createCustomYearState(2022);
   const tournament = createTournament(2022, 'WORLD_CUP', nations, 'AUTO', undefined, true,

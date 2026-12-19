@@ -880,7 +880,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       const decisions = entryDecisions.filter(d=>d.competition===comp && d.year===year);
       const banned = Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
         !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
-      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
+      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='FIXTURE_AWARD'?'Play awarded fixtures':d.phase==='POST_TIE_WITHDRAWAL'?'Reverse post-tie withdrawal':d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
         ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
       return choices.map(({key,team,label})=>{
         const forced=state.settings.forcedEntries ?? [];

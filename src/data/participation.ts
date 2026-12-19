@@ -4,12 +4,25 @@ interface EntryDecision {
   competition: CompetitionType;
   year: number;
   team: string;
-  phase: 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION' | 'PLAYOFF_SUSPENSION';
+  phase: 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION' | 'PLAYOFF_SUSPENSION' | 'FIXTURE_AWARD' | 'POST_TIE_WITHDRAWAL';
   replacement?: string;
   round?: number;
   afterMatches?: number;
 }
+export const africa1966Groups = [
+  ['ghana', 'guinea'], ['sudan', 'cameroon'], ['tunisia', 'algeria', 'liberia'],
+  ['morocco', 'senegal', 'mali'], ['ethiopia', 'gabon'], ['egypt', 'libya', 'nigeria'],
+];
+
 export const entryDecisions: EntryDecision[] = [
+  ...africa1966Groups.flat().map((team): EntryDecision => ({competition:'WORLD_CUP', year:1966, team, phase:'WITHDRAWN'})),
+  {competition:'WORLD_CUP',year:1966,team:'south_africa',phase:'QUALIFYING_SUSPENSION'},
+  {competition:'WORLD_CUP',year:2018,team:'kuwait',phase:'FIXTURE_AWARD'},
+  {competition:'WORLD_CUP',year:1974,team:'morocco',phase:'FIXTURE_AWARD'},
+  {competition:'WORLD_CUP',year:1998,team:'burundi',phase:'POST_TIE_WITHDRAWAL'},
+  {competition:'WORLD_CUP',year:2006,team:'guam',phase:'WITHDRAWN'},
+  {competition:'WORLD_CUP',year:2006,team:'nepal',phase:'WITHDRAWN'},
+  {competition:'WORLD_CUP',year:1990,team:'libya',phase:'WITHDRAWN',round:2,afterMatches:2},
   {competition:'WORLD_CUP',year:2022,team:'cook_islands',phase:'WITHDRAWN',round:1,afterMatches:1},
   {competition:'WORLD_CUP',year:2010,team:'ethiopia',phase:'QUALIFYING_SUSPENSION',round:2,afterMatches:4},
   {competition:'WORLD_CUP',year:1986,team:'iran',phase:'QUALIFYING_SUSPENSION'},
@@ -43,7 +56,10 @@ export const entryDecisions: EntryDecision[] = [
   {competition:'WORLD_CUP',year:1954,team:'peru',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1954,team:'chinese_taipei',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1958,team:'venezuela',phase:'WITHDRAWN'},
-  {competition:'WORLD_CUP',year:1958,team:'egypt',phase:'WITHDRAWN'},
+  ...['chinese_taipei','turkey','cyprus'].map((team): EntryDecision => ({competition:'WORLD_CUP',year:1958,team,phase:'WITHDRAWN',round:team === 'chinese_taipei' ? 1 : 2})),
+  {competition:'WORLD_CUP',year:1958,team:'indonesia',phase:'WITHDRAWN',round:3},
+  {competition:'WORLD_CUP',year:1958,team:'sudan',phase:'WITHDRAWN',round:4},
+  {competition:'WORLD_CUP',year:1958,team:'egypt',phase:'WITHDRAWN',round:3},
   {competition:'WORLD_CUP',year:1962,team:'romania',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1974,team:'jamaica',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1974,team:'madagascar',phase:'WITHDRAWN'},

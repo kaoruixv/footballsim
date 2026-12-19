@@ -1,3 +1,4 @@
+import { africa1966Groups } from '../participation';
 import { HistoricalQualifyingSpec } from './types';
 
 export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
@@ -1058,15 +1059,16 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         confederation: 'AFC',
         directSlots: 1,
         playoffBerths: 0,
-        formatLabel: 'Two-Legged Qualifier (Phnom Penh · Post-Boycott Tie)',
+        formatLabel: 'Six African groups and an Asia–Oceania group share one finals berth',
         isDoubleLeg: true,
-        isKnockoutTies: true,
-        zoneStageType: 'STANDARD',
+        isKnockoutTies: false,
+        zoneStageType: 'AFRO_ASIA_1966',
         currentRound: 1,
-        totalRounds: 1,
-        roundLabel: 'Asia-Oceania Play-Off Tie (North Korea vs Australia)',
+        totalRounds: 3,
+        roundLabel: 'Original Africa and Asia–Oceania groups',
         groups: [
-          { name: 'Asia-Oceania Tie', nationIds: ['north_korea', 'australia','south_korea'] },
+          ...africa1966Groups.map((nationIds, i) => ({name: 'Africa Group ' + (i + 1), nationIds})),
+          {name: 'Asia–Oceania', nationIds: ['north_korea','australia','south_korea','south_africa']},
         ],
       },
     ],
@@ -1278,15 +1280,11 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         formatLabel: 'Regional Ties -> Final Winner to UEFA–Afro-Asian IC Play-Off',
         isDoubleLeg: true,
         isKnockoutTies: true,
-        zoneStageType: 'AFRO_ASIA_1962',
+        zoneStageType: 'AFRO_ASIA_1958',
         currentRound: 1,
-        totalRounds: 2,
-        roundLabel: 'Round 1: Regional Ties (Israel & Sudan Contenders)',
-        byeTeamIds: ['israel'],
-        groups: [
-          { name: 'Tie 1', nationIds: ['indonesia', 'china'] },
-          { name: 'Tie 2', nationIds: ['sudan', 'egypt'] },
-        ],
+        totalRounds: 4,
+        roundLabel: 'Preliminary tie for the China fixture',
+        groups: [{name:'Preliminary tie',nationIds:['indonesia','chinese_taipei']}],
       },
     ],
   },

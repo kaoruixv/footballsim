@@ -1028,6 +1028,12 @@ export function simulateMatch(
     return { updatedMatch: match, eloDeltaHome: 0, eloDeltaAway: 0 };
   }
 
+  if (match.awardedScore) {
+    const [homeScore,awayScore] = match.awardedScore;
+    return {updatedMatch:{...match,played:true,homeScore,awayScore,
+      winnerId:homeScore > awayScore ? match.homeId : match.awayId,
+      narrative:'Awarded fixture · no match played'},eloDeltaHome:0,eloDeltaAway:0};
+  }
   const home = nations[match.homeId];
   const away = nations[match.awayId];
   if (!home || !away) {
@@ -3089,15 +3095,40 @@ export function stampZoneMatchYears(
       const suspended=g.nationIds.filter(id=>zone.qualifyingSuspensions?.includes(id));
       if(suspended.length) g={...g,suspendedIds:[...new Set([...(g.suspendedIds ?? []),...suspended])],
         nationIds:g.nationIds.filter(id=>!suspended.includes(id)),matches:g.matches.filter(m=>!suspended.includes(m.homeId!) && !suspended.includes(m.awayId!))};
-      const withdrawn = g.nationIds.filter(id=>zone.withdrawnIds?.includes(id));
+      const withdrawn = g.nationIds.filter(id=>zone.withdrawnIds?.includes(id) || zone.roundWithdrawals?.some(d => d.team === id && d.round === round));
       if (withdrawn.length) g = {...g, withdrawnIds: [...new Set([...(g.withdrawnIds ?? []), ...withdrawn])],
         nationIds:g.nationIds.filter(id=>!withdrawn.includes(id)), matches:g.matches.filter(m=>!withdrawn.includes(m.homeId!) && !withdrawn.includes(m.awayId!))};
       for (const event of zone.lateDecisions ?? []) {
         if(round!==event.round || !g.nationIds.includes(event.team)) continue;
         const scheduled=g.matches.filter(m=>m.homeId===event.team || m.awayId===event.team)
           .sort((a,b)=>(a.matchday ?? 0)-(b.matchday ?? 0));
+        if (type === 'WORLD_CUP' && finalsYear === 1990 && event.team === 'libya' &&
+            g.nationIds.includes('algeria') && g.nationIds.includes('ivory_coast')) {
+          const retained = g.matches.filter(m => m.homeId !== 'libya' && m.awayId !== 'libya' ||
+            m.homeId === 'ivory_coast' && m.awayId === 'libya' || m.homeId === 'libya' && m.awayId === 'algeria');
+          g = {...g, annulAfter:{...g.annulAfter,libya:2}, matches:retained.map(m =>
+            m.homeId === 'libya' ? {...m,awardedScore:[0,2],matchday:2} : m)};
+          continue;
+        }
         const cancelled=new Set(scheduled.slice(event.afterMatches).map(m=>m.id));
         g={...g,annulAfter:{...g.annulAfter,[event.team]:Math.min(scheduled.length,event.afterMatches)},matches:g.matches.filter(m=>!cancelled.has(m.id))};
+      }
+      if (type === 'WORLD_CUP' && zone.fixtureAwardIds?.length) {
+        const kuwait = finalsYear === 2018 && round === 2 && zone.fixtureAwardIds.includes('kuwait');
+        const morocco = finalsYear === 1974 && round === totalRounds && zone.fixtureAwardIds.includes('morocco');
+        const kuwaitFixtures = g.matches.filter(m => m.homeId === 'kuwait' || m.awayId === 'kuwait')
+          .sort((a,b) => (a.matchday ?? 0) - (b.matchday ?? 0));
+        const originalGroup = ['myanmar','laos','south_korea','lebanon'].every(id => g.nationIds.includes(id));
+        g = {...g, matches: g.matches.map(m => {
+          const h = m.homeId, a = m.awayId;
+          const awarded = kuwait && (originalGroup
+            ? a === 'kuwait' && (h === 'myanmar' || h === 'south_korea') || h === 'kuwait' && a === 'laos'
+            : kuwaitFixtures.slice(5).includes(m));
+          const zaire = morocco && h === 'morocco' && (a === 'dr_congo' || a === 'zaire');
+          if (!awarded && !zaire) return m;
+          const homeWins = !zaire && h !== 'kuwait';
+          return {...m, awardedScore:homeWins ? [3,0] : [0,zaire ? 2 : 3]};
+        })};
       }
       const maxMd = Math.max(1, ...g.matches.map((m) => m.matchday ?? 1));
       if (g.cancelledPlayoffFixture) {
@@ -3240,6 +3271,10 @@ export function createTournament(
         ));
       }
     }
+    zone.roundWithdrawals = enforced.filter(d => d.phase === 'WITHDRAWN' && d.round && d.afterMatches === undefined)
+      .map(d => ({team:d.team, round:d.round!}));
+    zone.fixtureAwardIds = enforced.filter(d => d.phase === 'FIXTURE_AWARD').map(d => d.team);
+    zone.postTieWithdrawals = enforced.filter(d => d.phase === 'POST_TIE_WITHDRAWAL').map(d => d.team);
     zone.lateDecisions=enforced.filter(d=>d.afterMatches!==undefined).map(d=>({team:d.team,round:d.round!,afterMatches:d.afterMatches!}));
     zone.qualifyingSuspensions = enforced.filter(d=>d.afterMatches===undefined && d.phase==='QUALIFYING_SUSPENSION').map(d=>d.team);
     for (const d of decisions.filter(d=>d.replacement && !enforced.includes(d))) {
@@ -3248,13 +3283,21 @@ export function createTournament(
         g.matches=buildRoundRobinMatches(g.nationIds,zone.id+'_'+g.name,'QUAL',g.name,zone.name,zone.isDoubleLeg);
       }
     }
-    zone.withdrawnIds = enforced.filter(d=>d.afterMatches===undefined && d.phase==='WITHDRAWN').map(d=>d.team);
+    zone.withdrawnIds = enforced.filter(d=>d.afterMatches===undefined && !d.round && d.phase==='WITHDRAWN').map(d=>resolveHistoricalId(d.team,nations) ?? d.team);
     zone.finalsExcludedIds = enforced.filter(d=>d.phase==='FINALS_EXCLUSION').map(d=>d.team);
     if (type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
       for (const group of zone.groups) group.directSlots = 1;
     }
   }
-  return stampTournamentMatchYears(t);
+  const stamped = stampTournamentMatchYears(t);
+  for (const z of stamped.qualificationZones ?? []) {
+    if (z.zoneStageType === 'AFRO_ASIA_1966' && z.groups.slice(0,6).every(g => !g.nationIds.length)) {
+      z.totalRounds = 1;
+      z.groups.forEach((g,i) => {g.directSlots = i === 6 ? 1 : 0;});
+      z.roundLabel = 'Africa withdrew · Asia–Oceania group winner qualifies';
+    }
+  }
+  return stamped;
 }
 
 function buildHistoricalUnl2024_25Standings(
@@ -5100,6 +5143,30 @@ function advanceQualificationZoneRoundImpl(
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
+  if (stageType === 'AFRO_ASIA_1958') {
+    const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
+    const pools = curRound === 1 ? [[winners[0],'china'],['israel','turkey'],['egypt','cyprus'],['sudan','syria']]
+      : curRound === 2 ? [[winners[0],winners[1]],[winners[2],winners[3]]] : [winners];
+    const groups = pools.map((pool,i) => {
+      const ids = pool.filter((id): id is string => Boolean(id));
+      const name = 'Tie ' + (i+1);
+      return {name,nationIds:ids,matches:buildRoundRobinMatches(ids,baseKey+nextRound+'_'+i,'QUAL',name,zone.name,true)};
+    });
+    return {...zone,currentRound:nextRound,groups,completedRounds,roundLabel:'Afro-Asian round '+(nextRound-1)};
+  }
+  if (stageType === 'AFRO_ASIA_1966') {
+    const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
+    const pools = curRound === 1 ? [[winners[0],winners[4]], [winners[1],winners[3]], [winners[2],winners[5]]]
+      : [[...(zone.byeTeamIds ?? []), ...winners]];
+    const groups = pools.map((pool,i) => {
+      const ids = pool.filter((id): id is string => Boolean(id));
+      const name = curRound === 1 ? 'African tie ' + (i+1) : 'Africa–Asia final group';
+      return {name,nationIds:ids,matches:buildRoundRobinMatches(ids,baseKey+nextRound+'_'+i,'QUAL',name,zone.name,true)};
+    });
+    return {...zone, currentRound:nextRound, completedRounds, groups,
+      byeTeamIds:curRound === 1 && winners[6] ? [winners[6]] : [], isKnockoutTies:curRound === 1,
+      roundLabel:curRound === 1 ? 'African second-round ties' : 'Africa–Asia final group'};
+  }
   if (stageType === 'AFCON_2015') {
     const winners=standings.map(rows=>rows[0]?.nationId);
     let pools:string[][];
@@ -5735,6 +5802,33 @@ function advanceQualificationZoneRoundImpl(
     if (curRound === 1) {
       const tieWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
       const r2Pool = toNations([...(zone.byeTeamIds ?? []), ...tieWinners]);
+      if (year === 2018 && zone.drawMethodLabel === 'Official Historical Draw' && tieWinners.length === 6 &&
+          ['india','yemen','timor_leste','cambodia','chinese_taipei','sri_lanka'].every((id,i) => zone.groups[i].nationIds.includes(id))) {
+        const [india,yemen,timor,cambodia,taiwan,bhutan] = tieWinners;
+        const pools = [
+          ['saudi_arabia','uae','palestine','malaysia',timor], ['australia','jordan','kyrgyzstan','tajikistan','bangladesh'],
+          ['qatar','china','hong_kong','maldives',bhutan], ['iran','oman','turkmenistan','guam',india],
+          ['japan','syria','singapore','afghanistan',cambodia], ['thailand','iraq','vietnam',taiwan,'indonesia'],
+          ['south_korea','lebanon','kuwait','myanmar','laos'], ['uzbekistan','north_korea','philippines','bahrain',yemen],
+        ];
+        const groups = pools.map((ids,i) => {
+          const name = 'Group ' + 'ABCDEFGH'[i];
+          const matches = buildRoundRobinMatches(ids,baseKey+'_r2_'+i,'QUAL',name,zone.name,true);
+          if (i === 6) {
+            // RSSSF Group G, June 2015 to March 2016. Two fixtures per matchday.
+            const schedule = ['4-3','1-2','4-1','3-0','0-4','2-3','4-2','1-0','3-1','2-0',
+              '3-4','2-1','0-3','1-4','4-0','3-2','0-1','2-4','0-2','1-3'];
+            for (const m of matches) {
+              const index = schedule.indexOf(ids.indexOf(m.homeId!)+'-'+ids.indexOf(m.awayId!));
+              m.matchday = 1 + Math.floor(index/2);
+            }
+            matches.sort((a,b) => a.matchday! - b.matchday!);
+          }
+          return {name,nationIds:ids,matches};
+        });
+        return {...zone,currentRound:2,roundLabel:'Second round · eight qualifying groups',completedRounds,
+          groups,drawPots:[],byeTeamIds:[],isDoubleLeg:true,isKnockoutTies:false};
+      }
       const gCount = r2Pool.length >= 36 ? 8 : Math.max(2, Math.round(r2Pool.length / 5));
       const drawn = drawSeededGroups(
         r2Pool,
@@ -5760,7 +5854,10 @@ function advanceQualificationZoneRoundImpl(
       };
     }
     if (curRound === 2) {
-      const r2Ranked = rankStandingsOfGroups(zone.groups, nations, year, competitionType, zone.confederation);
+      const r2Ranked = year === 2018 && zone.groups.length === 8
+        ? [...standings.map(rows => rows[0].nationId),
+          ...computeNormalizedPlaceRanking(zone.groups,1,nations,year,competitionType,zone.confederation)]
+        : rankStandingsOfGroups(zone.groups, nations, year, competitionType, zone.confederation);
       const r3Pool = toNations(r2Ranked).slice(0, 12);
       const drawn = drawSeededGroups(
         r3Pool,
@@ -6534,6 +6631,16 @@ function advanceQualificationZoneRoundImpl(
         isKnockoutTies: true,
       };
     }
+    if (year === 1990 && curRound === 1 && zone.drawMethodLabel === 'Official Historical Draw') {
+      const pools = [['algeria','ivory_coast',tieWinners[1],tieWinners[4]],
+        ['egypt','kenya',tieWinners[3],tieWinners[5]], ['cameroon','nigeria',tieWinners[0],tieWinners[7]],
+        ['morocco',zone.byeTeamIds![7],tieWinners[2],tieWinners[6]]];
+      const groups = pools.map((ids,i) => {
+        const name = 'Group ' + 'ABCD'[i];
+        return {name,nationIds:ids,matches:buildRoundRobinMatches(ids,baseKey+'_r2_'+i,'QUAL',name,zone.name,true)};
+      });
+      return {...zone,currentRound:2,completedRounds,groups,byeTeamIds:[],drawPots:[],isKnockoutTies:false,roundLabel:'Second round · four groups'};
+    }
     if (pool.length <= 16 && (nextRound === totalRounds - 1 || totalRounds === 3)) {
       const gCount = 4;
       const drawn = drawSeededGroups(pool, `${baseKey}_r${nextRound}`, `${zone.name} (Group Stage)`, 4, true, false, year, gCount);
@@ -7286,7 +7393,7 @@ function advanceQualificationZoneRoundImpl(
 
   // === AUTHENTIC CAF 1998–2018 FORMATS ===
   if (stageType === 'CAF_KO_TO_5GROUPS' && curRound === 1) {
-    const winners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
+    const winners = standings.map(rows => rows.find(r => !zone.postTieWithdrawals?.includes(r.nationId))?.nationId).filter(Boolean) as string[];
     const pool = toNations([...(zone.byeTeamIds ?? []), ...winners]);
     const grpSize = Math.max(4, Math.ceil(pool.length / 5));
     const drawn = drawSeededGroups(pool, `${baseKey}_r2`, `${zone.name} (Final Groups)`, grpSize, true, false, year, 5);
@@ -7446,7 +7553,12 @@ function advanceQualificationZoneRoundImpl(
 
   if (stageType === 'AFC_2006') {
     if (curRound === 1) {
-      const tieWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
+      const tieWinners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId).filter(Boolean) as string[];
+      if (zone.withdrawnIds?.includes('guam') && zone.withdrawnIds.includes('nepal')) {
+        const losers = standings.flatMap((rows,i) => rows.filter(r => zone.groups[i].nationIds.includes(r.nationId)).slice(1));
+        losers.sort((a,b) => b.points-a.points || b.gd-a.gd || b.gf-a.gf);
+        if (losers[0]) tieWinners.push(losers[0].nationId);
+      }
       const r2Pool = toNations([...(zone.byeTeamIds ?? []), ...tieWinners]);
       const drawn = drawSeededGroups(r2Pool, `${baseKey}_r2`, `${zone.name} (Second Round)`, 4, true, false, year, 8);
       return {

@@ -265,7 +265,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                             cell.match.played && cell.match.homeScore !== null && cell.match.awayScore !== null
                               ? ` (${cell.match.homeScore}–${cell.match.awayScore})`
                               : ' (Unplayed)'
-                          } — Click to view or edit`
+                          }${cell.match.awardedScore ? " · Awarded fixture" : ""} — Click to view or edit`
                         : undefined;
                       return (
                         <td
