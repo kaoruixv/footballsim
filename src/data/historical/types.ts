@@ -1,6 +1,7 @@
 import { CompetitionType, Confederation, FinalsFormatType, QualificationZone } from '../../types';
 
 export interface HistoricalQualGroupSpec {
+  fixtures?: [number, number][];
   name: string;
   nationIds: string[];
   directSlots?: number;

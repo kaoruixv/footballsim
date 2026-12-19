@@ -1,3 +1,4 @@
+import { wartimeAbsence } from '../engine/wartime';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Compass,
@@ -443,7 +444,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const pins: Array<{ nationId: string; x: number; y: number }> = [];
     for (const nat of Object.values(state.nations)) {
       if (!nat.active) continue;
-      if (renderedNationIds.has(nat.id)) continue;
+      if (renderedNationIds.has(nat.id) && !['gibraltar', 'san_marino', 'andorra', 'malta', 'liechtenstein', 'luxembourg'].includes(nat.id)) continue;
       const geo = getNationGeography(nat);
       const pt = projection([geo.lng, geo.lat]);
       if (pt) pins.push({ nationId: nat.id, x: pt[0], y: pt[1] });
@@ -454,7 +455,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   const getFillColor = (nationId: string): string => {
     const nat = state.nations[nationId];
-    if (!nat || !nat.active) return '#1a2030';
+    if (!nat || !nat.active || wartimeAbsence(nationId, state.currentYear, state.settings.ignoreWw2Pause)) return '#1a2030';
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
       return OUTCOME_COLORS[outcome];
@@ -819,7 +820,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   key={`pin_${p.nationId}`}
                   cx={p.x}
                   cy={p.y}
-                  r={Math.max(1.4, 3.6 / Math.sqrt(zoom))}
+                  r={Math.max(1.4, 4.5 / Math.sqrt(zoom))}
                   fill={getFillColor(p.nationId)}
                   stroke={isSel ? '#22d3ee' : '#ffffff'}
                   strokeWidth={0.8 / Math.sqrt(zoom)}
@@ -870,7 +871,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               <span className="font-mono-num text-[10px] text-[#8c95b2]">{hoveredNation.code}</span>
             </div>
             <div className="mt-1 flex items-center gap-3 text-[11px] text-[#c3cbe0]">
-              <span>{hoveredNation.active ? getEffectiveConfederation(hoveredNation, state.currentYear) : 'Inactive / Historical'}</span>
+              <span>{wartimeAbsence(hoveredNation.id, state.currentYear, state.settings.ignoreWw2Pause) ? 'Unavailable during WWII' : hoveredNation.active ? getEffectiveConfederation(hoveredNation, state.currentYear) : 'Inactive / Historical'}</span>
               {hoveredNation.active && (
                 <>
                   <span className="font-mono-num text-emerald-300">Elo {hoveredNation.elo}</span>
@@ -915,6 +916,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               </span>
             ))}
           </>
+        )}
+        {!state.settings.ignoreWw2Pause && state.currentYear >= 1939 && state.currentYear <= 1946 && (
+          <span className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#46506a] bg-[#1a2030]" /> Inactive or unavailable during WWII
+          </span>
         )}
         {lens === 'TITLES' && (
           <>

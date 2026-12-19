@@ -1,3 +1,4 @@
+import { wartimeCancellation } from './engine/wartime';
 import React, { useEffect, useState } from 'react';
 import { Sidebar, NavScreen } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
@@ -57,6 +58,7 @@ import {
   computeNationsLeagueStandings,
   createCustomTournamentFromTemplate,
   createInitialState,
+  resolve1954Playoffs,
   createTournament,
   drawQualificationPlayoffs,
   exportChronicleMarkdown,
@@ -260,6 +262,7 @@ export default function App() {
     let nations = draft.nations;
     const chronicle = [...draft.chronicle];
     const events = draft.events.map((ev) => {
+      if (ev.id === 'm_ww2_1940' && draft.settings.ignoreWw2Pause) return ev;
       if (ev.enabled && !ev.triggered && ev.year <= targetYear) {
         const res = applyGeopoliticalEvent(ev, nations);
         nations = res.updatedNations;
@@ -315,7 +318,8 @@ export default function App() {
     const base = createInitialState(preset);
     setState(
       customSettings
-        ? { ...base, settings: { ...base.settings, ...customSettings } }
+        ? { ...base, settings: { ...base.settings, ...customSettings },
+            events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
     );
     setHasSavedSession(true);
@@ -334,7 +338,8 @@ export default function App() {
     const base = createCustomYearState(clamped, { all211Immediate });
     setState(
       customSettings
-        ? { ...base, settings: { ...base.settings, ...customSettings } }
+        ? { ...base, settings: { ...base.settings, ...customSettings },
+            events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
     );
     setHasSavedSession(true);
@@ -441,7 +446,8 @@ export default function App() {
         withEvents.tournaments,
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
-        Boolean(withEvents.settings.ignoreHistoricalBans)
+        Boolean(withEvents.settings.ignoreHistoricalBans),
+        Boolean(withEvents.settings.ignoreWw2Pause)
       );
       if (!t) {
         showToast('Not enough active nations for this competition.');
@@ -541,26 +547,20 @@ export default function App() {
     let cur = draft;
     for (let y = fromYear; y <= toYearInclusive; y++) {
       cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
-      const warActive =
-        !cur.settings.ignoreWw2Pause &&
-        cur.events.some(
-          (e) => e.type === 'WAR_PAUSE' && e.enabled && y >= e.year && y <= e.year + 4
+      const warActive = cur.events.some(
+          (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
         );
       if (warActive) continue;
-      const ww2BlocksWc1946 =
-        !cur.settings.ignoreWw2Pause &&
-        y === 1946 &&
-        cur.events.some((e) => e.type === 'WAR_PAUSE' && e.enabled && e.year >= 1939 && e.year <= 1945);
-
+      
       const scheduled = getScheduledCompetitionsForYear(
         y,
         cur.scenarioId,
         Boolean(cur.settings.disableNationsLeague),
-        cur.startYear
+        cur.startYear, cur.settings.ignoreWw2Pause
       ).filter(
         (c) =>
           !isCompetitionEnabledInSettings(c, cur.settings) &&
-          !(ww2BlocksWc1946 && c === 'WORLD_CUP')
+          !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause)
       );
 
       for (const comp of scheduled) {
@@ -621,7 +621,8 @@ export default function App() {
           {
             startYear: prev.startYear,
             disabledCompetitions: prev.settings.disabledCompetitions,
-            customTemplates: prev.customTemplates,
+            disableWw2: prev.settings.ignoreWw2Pause,
+                  customTemplates: prev.customTemplates,
           }
         );
         if (acts.length > 0) {
@@ -661,24 +662,18 @@ export default function App() {
       for (let y = cur.currentYear; y < endYear; y++) {
         cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
 
-        const warActive =
-          !cur.settings.ignoreWw2Pause &&
-          cur.events.some(
-            (e) => e.type === 'WAR_PAUSE' && e.enabled && y >= e.year && y <= e.year + 4
+        const warActive = cur.events.some(
+            (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
           );
         if (warActive) continue;
 
-        const ww2BlocksWc1946 =
-          !cur.settings.ignoreWw2Pause &&
-          y === 1946 &&
-          cur.events.some((e) => e.type === 'WAR_PAUSE' && e.enabled && e.year >= 1939 && e.year <= 1945);
-
+        
         const scheduled = getScheduledCompetitionsForYear(
           y,
           cur.scenarioId,
           Boolean(cur.settings.disableNationsLeague),
-          cur.startYear
-        ).filter((c) => !(ww2BlocksWc1946 && c === 'WORLD_CUP'));
+          cur.startYear, cur.settings.ignoreWw2Pause
+        ).filter((c) => !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause));
         for (const comp of scheduled) {
           const enabledInCal = isCompetitionEnabledInSettings(comp, cur.settings);
           if (!enabledInCal && cur.settings.autoSimDisabledToArchive === false) continue;
@@ -1051,7 +1046,7 @@ export default function App() {
         return { ...g, matches };
       });
 
-      return { ...prev, nations, activeTournament: { ...nextT, groups: updatedGroups } };
+      return { ...prev, nations, activeTournament: { ...nextT, groups: resolve1954Playoffs(updatedGroups, t, nations, prev.settings) } };
     });
   };
 
@@ -1077,7 +1072,7 @@ export default function App() {
         }),
       }));
 
-      return { ...prev, nations, activeTournament: { ...nextT, groups: updatedGroups } };
+      return { ...prev, nations, activeTournament: { ...nextT, groups: resolve1954Playoffs(updatedGroups, t, nations, prev.settings) } };
     });
   };
 
@@ -1354,7 +1349,8 @@ export default function App() {
         withEvents.tournaments,
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
-        Boolean(withEvents.settings.ignoreHistoricalBans)
+        Boolean(withEvents.settings.ignoreHistoricalBans),
+        Boolean(withEvents.settings.ignoreWw2Pause)
       );
       if (!created) {
         showToast('Not enough active nations for this competition.');

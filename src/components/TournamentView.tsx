@@ -1,3 +1,4 @@
+import { wartimeCancellation } from '../engine/wartime';
 import React, { useEffect, useState } from 'react';
 import {
   Play,
@@ -617,7 +618,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     nations,
     selectedComp,
     state.currentYear,
-    activeGuestIds
+    activeGuestIds, state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause
   );
   const strictCycles = state.settings.strictCompetitionCycles ?? true;
   const playedThisYear = new Set(
@@ -626,10 +627,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
   const isCompPlayable = (comp: CompetitionType) => {
     const minReq = comp === 'FINALISSIMA' ? 2 : 4;
-    if (getEligibleNations(nations, comp, state.currentYear).length < minReq) return false;
+    if (getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length < minReq) return false;
+    if (wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause)) return false;
     if (!strictCycles) return true;
     return (
-      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId) &&
+      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause) &&
       !playedThisYear.has(comp)
     );
   };
@@ -712,6 +714,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       ? getAllTournamentMatches(t, true).find((m) => m.id === editingMatchId) ?? null
       : null;
 
+  const usesReplay = Boolean(t && getEraCompetitionRules(t.type, liveEditingMatch?.matchYear ?? t.year).knockoutDecider === 'REPLAY');
+
   // Keep score input fields synced whenever liveEditingMatch changes (e.g. after Regen Full Result)
   useEffect(() => {
     if (!liveEditingMatch) return;
@@ -760,7 +764,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const as = Math.max(0, parseInt(editAway, 10) || 0);
     let hp: number | null = null;
     let ap: number | null = null;
-    if (isKnockoutStage(match.stage) && hs === as) {
+    if (!usesReplay && isKnockoutStage(match.stage) && hs === as) {
       hp = parseInt(editHomePen, 10);
       ap = parseInt(editAwayPen, 10);
       if (isNaN(hp) || isNaN(ap) || hp === ap) {
@@ -799,7 +803,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       selectedComp,
       nations,
       recentHosts,
-      state.settings.historicalDrift
+      state.settings.historicalDrift, undefined, undefined, state.settings.ignoreWw2Pause
     );
     if (vote) {
       setInlineVote(vote);
@@ -955,7 +959,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <div className="grid grid-cols-2 gap-1.5">
                     {grp.items.map((comp) => {
                       const m = COMPETITION_META[comp];
-                      const count = getEligibleNations(nations, comp, state.currentYear).length;
+                      const count = getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length;
                       const minReq = comp === 'FINALISSIMA' ? 2 : 4;
                       const hasEnoughTeams = count >= minReq;
                       const compEnabled = isCompetitionEnabledInSettings(comp, state.settings);
@@ -966,14 +970,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           state.currentYear,
                           state.scenarioId,
                           Boolean(state.settings.disableNationsLeague),
-                          state.startYear
+                          state.startYear, state.settings.ignoreWw2Pause
                         );
                       const alreadyPlayed = strictCycles && playedThisYear.has(comp);
-                      const disabled = !hasEnoughTeams || !inCycle || alreadyPlayed || !compEnabled;
+                      const disabled = wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause) || !hasEnoughTeams || !inCycle || alreadyPlayed || !compEnabled;
                       const active = selectedComp === comp;
                       const nextYear =
                         !inCycle && strictCycles
-                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId, state.startYear)
+                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)
                           : null;
                       return (
                         <button
@@ -1036,6 +1040,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 {
                   startYear: state.startYear,
                   disabledCompetitions: state.settings.disabledCompetitions,
+                  disableWw2: state.settings.ignoreWw2Pause,
                   customTemplates: state.customTemplates,
                 }
               ).filter((act) => {
@@ -3235,7 +3240,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     let isBestRunnerUpFormat = false;
                     let groupRuleHint = 'Winner qualifies';
 
-                    if (group.directSlots !== undefined || group.playoffSlots !== undefined || group.interconfedPlayoffSlots !== undefined) {
+                    if (displayGroups.some(g => g.directSlots !== undefined) || group.playoffSlots !== undefined || group.interconfedPlayoffSlots !== undefined) {
                       groupDirectCutoff = group.directSlots ?? 1;
                       groupPlayoffCutoff = groupDirectCutoff + (group.playoffSlots ?? 0);
                       groupIcCutoff = groupPlayoffCutoff + (group.interconfedPlayoffSlots ?? 0);
@@ -3569,7 +3574,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   })}
                 </div>
 
-                {!isTwoLegTiesView && displayGroups.length >= 3 && (() => {
+                {!displayGroups.some(g => g.directSlots !== undefined || g.interconfedPlayoffSlots !== undefined) && !isTwoLegTiesView && displayGroups.length >= 3 && (() => {
                   const stType = zone.zoneStageType ?? 'STANDARD';
                   const directCount = zone.directSlots ?? zone.slots;
                   const poBerths = zone.playoffBerths ?? 0;
@@ -4900,7 +4905,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
-              {isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
+              {usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
+                <p className="text-xs text-amber-300">Level after extra time · {liveEditingMatch.replayScore ? `Replay ${liveEditingMatch.replayScore}` : 'Replay simulated when saved'}</p>
+              )}
+              {!usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
                 <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
                   <div className="mb-2 text-center text-xs font-semibold text-amber-300">
                     Knockout Draw — Penalty Shootout
@@ -5087,6 +5095,11 @@ const BracketMatchCard: React.FC<{
           )}
         </span>
       </div>
+      {match.played && match.decidedBy && match.decidedBy !== 'REGULAR' && (
+        <div className="px-2.5 py-1 text-[10px] text-amber-300">
+          {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}` : match.decidedBy.replace(/_/g, ' ')}
+        </div>
+      )}
       {match.played && match.goals && match.goals.length > 0 && (
         <div className="border-t border-[#23293d] bg-[#0f1119] px-2 py-1 text-[9px] text-[#707999]">
           {match.goals

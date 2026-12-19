@@ -1,3 +1,4 @@
+import { wartimeCancellation, wartimeAbsence } from './wartime';
 import {
   ChronicleEntry,
   CompetitionType,
@@ -1281,6 +1282,12 @@ export function simulateMatch(
   let replayScore: string | undefined;
   let overrideWinnerId: string | null = null;
 
+  if (!isKnockout && competitionType === 'WORLD_CUP' && effYear === 1954 && match.stage === 'GROUP' && homeScore === awayScore) {
+    wentToExtraTime = true;
+    homeScore += samplePoisson(lambdaHome / 3);
+    awayScore += samplePoisson(lambdaAway / 3);
+    decidedBy = 'AET';
+  }
   if (isKnockout && homeScore === awayScore) {
     wentToExtraTime = true;
 
@@ -1642,6 +1649,15 @@ export function regenerateMatchForFixedScore(
   const lambdaHome = Math.max(0.35, homeScore * 0.85 + 0.35);
   const lambdaAway = Math.max(0.35, awayScore * 0.85 + 0.35);
 
+  let replayScore: string | undefined;
+  let replayWinner: string | null = null;
+  if (isKnockout && homeScore === awayScore && getEraCompetitionRules(competitionType, effYear).knockoutDecider === 'REPLAY') {
+    const [rh, ra] = sampleDixonColesScores(lambdaHome, lambdaAway, -0.1);
+    replayScore = `${rh}-${ra}${rh === ra ? ' (lots)' : ''}`;
+    replayWinner = (rh === ra ? Math.random() < 0.5 : rh > ra) ? home.id : away.id;
+    homePen = awayPen = null;
+  }
+  const decidedBy = replayScore ? 'REPLAY' : homePen != null ? 'PENS' : 'REGULAR';
   const goals = generateMatchGoals(home, away, homeScore, awayScore, wentToExtraTime, effYear, competitionType);
   const stats = generateMatchStats(
     home,
@@ -1667,7 +1683,7 @@ export function regenerateMatchForFixedScore(
     awayPen,
     effHome,
     effAway,
-    settings.eloMeanReversion ?? true
+    settings.eloMeanReversion ?? true, decidedBy, replayScore, replayWinner
   );
 
   const netEloHome = eloDeltaHome - (match.eloDeltaHome ?? 0);
@@ -1681,6 +1697,8 @@ export function regenerateMatchForFixedScore(
       homePen,
       awayPen,
       wentToExtraTime,
+      replayScore,
+      decidedBy,
       played: true,
       winnerId,
       eloDeltaHome,
@@ -1730,6 +1748,7 @@ export function computeGroupStandings(
 
   for (const m of group.matches) {
     if (!m.played || !m.homeId || !m.awayId || m.homeScore === null || m.awayScore === null) continue;
+    if (group.lotOrder && m.stage === 'PLAYOFF') continue;
     const h = map[m.homeId];
     const a = map[m.awayId];
     if (!h || !a) continue;
@@ -1799,6 +1818,13 @@ export function computeGroupStandings(
 
     if (b.points !== a.points) return b.points - a.points;
 
+    if (group.lotOrder) {
+      const order = group.lotOrder;
+      const playoff = group.matches.find(m => m.stage === 'PLAYOFF' && m.winnerId);
+      const rank = (id: string) => playoff?.homeId === id || playoff?.awayId === id
+        ? (playoff.winnerId === id ? Math.min : Math.max)(order.indexOf(playoff.homeId!), order.indexOf(playoff.awayId!)) : order.indexOf(id);
+      return rank(a.nationId) - rank(b.nationId);
+    }
     if (activeTiebreakerOverride === 'PLAYOFF_MATCH') {
       const tbMatch = group.matches.find(
         (m) =>
@@ -1956,7 +1982,8 @@ export function getEligibleNations(
   type: CompetitionType,
   year: number,
   guestIds: string[] = [],
-  ignoreHistoricalBans = false
+  ignoreHistoricalBans = false,
+  disableWw2 = false
 ): Nation[] {
   const meta = COMPETITION_META[type];
   const guestSet = new Set(guestIds);
@@ -1972,6 +1999,7 @@ export function getEligibleNations(
   const list = Object.values(nations).filter((n) => {
     if (n.id === 'great_britain' || n.id === 'gb_united') return false;
     if (n.id === 'cis') return false;
+    if (wartimeAbsence(n.id, year, disableWw2)) return false;
     if (useCis1992 && CIS_MEMBER_IDS.has(n.id)) return false;
     if (!n.active) return false;
     const isBanned = !ignoreHistoricalBans && Boolean(n.bannedUntilYear && n.bannedUntilYear > year);
@@ -3076,6 +3104,15 @@ export function stampZoneMatchYears(
 }
 
 export function stampTournamentMatchYears(t: Tournament): Tournament {
+  if (t.type === 'WORLD_CUP' && t.year === 1954 && t.groups.length === 4 && t.groups.every(g => g.nationIds.length === 4)) {
+    t = { ...t, groups: t.groups.map(g => {
+      if (g.matches.length !== 6 || g.matches.some(m => m.played)) return g;
+      const seeds = new Set(g.nationIds.slice(0, 2));
+      const matches = g.matches.filter(m => seeds.has(m.homeId!) !== seeds.has(m.awayId!));
+      const days = [...new Set(matches.map(m => m.matchday))];
+      return { ...g, lotOrder: shuffle(g.nationIds), matches: matches.map(m => ({ ...m, matchday: days.indexOf(m.matchday) + 1 })) };
+    }) };
+  }
   const poYear = t.type === 'WORLD_CUP' && t.year <= 1994 ? t.year - 1 : t.year;
   const groupYear = t.type === 'NATIONS_LEAGUE' ? t.year - 1 : t.year;
   return {
@@ -3117,8 +3154,10 @@ export function createTournament(
   completedTournaments: Tournament[] = [],
   finalsFormatOverride: FinalsFormatOverride = 'ERA_DEFAULT',
   disableNationsLeague = false,
-  ignoreHistoricalBans = false
+  ignoreHistoricalBans = false,
+  disableWw2 = false
 ): Tournament | null {
+  if (wartimeCancellation(type, year, disableWw2)) return null;
   const t = createTournamentImpl(
     year,
     type,
@@ -3135,7 +3174,8 @@ export function createTournament(
     completedTournaments,
     finalsFormatOverride,
     disableNationsLeague,
-    ignoreHistoricalBans
+    ignoreHistoricalBans,
+    disableWw2
   );
   return t ? stampTournamentMatchYears(t) : null;
 }
@@ -3318,7 +3358,8 @@ function createTournamentImpl(
   completedTournaments: Tournament[] = [],
   finalsFormatOverride: FinalsFormatOverride = 'ERA_DEFAULT',
   disableNationsLeague = false,
-  ignoreHistoricalBans = false
+  ignoreHistoricalBans = false,
+  disableWw2 = false
 ): Tournament | null {
   const priorUNL = disableNationsLeague
     ? undefined
@@ -3338,7 +3379,7 @@ function createTournamentImpl(
       ? priorUNL
       : undefined;
   const cleanGuestIds = [...new Set(guestIds.filter((id) => Boolean(nations[id]?.active)))];
-  const eligible = getEligibleNations(nations, type, year, cleanGuestIds, ignoreHistoricalBans);
+  const eligible = getEligibleNations(nations, type, year, cleanGuestIds, ignoreHistoricalBans, disableWw2);
   const minRequired = type === 'FINALISSIMA' ? 2 : type === 'BALTIC_CUP' ? 3 : 4;
   if (eligible.length < minRequired) return null;
 
@@ -3399,7 +3440,12 @@ function createTournamentImpl(
           return {
             name: grp.name,
             nationIds: ids,
-            matches: buildRoundRobinMatches(
+            matches: grp.fixtures && ids.length === grp.nationIds.length
+              ? grp.fixtures.map(([home, away], i) => ({
+                id: `hq_${z.key}_${idx}_${i}`, stage: 'QUAL' as const, groupName: grp.name,
+                zoneName: z.name, matchday: i + 1, homeId: ids[home], awayId: ids[away],
+                homeScore: null, awayScore: null, played: false,
+              })) : buildRoundRobinMatches(
               ids,
               `hq_${z.key.toLowerCase()}_${idx}`,
               'QUAL',
@@ -3692,7 +3738,7 @@ function createTournamentImpl(
     if (exactHistHosts.length > 0) hostIds = exactHistHosts;
   }
   if (hostIds.length === 0) {
-    const autoVote = runHostVote(year, type, nations, recentHostIds, historicalDrift);
+    const autoVote = runHostVote(year, type, nations, recentHostIds, historicalDrift, undefined, undefined, disableWw2);
     const voteHosts = (autoVote?.winnerIds ?? (autoVote ? [autoVote.winnerId] : [])).filter((id) =>
       eligibleSet.has(id)
     );
@@ -4891,6 +4937,18 @@ function advanceQualificationZoneRoundImpl(
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
+  if (stageType === 'CONCACAF_1934') {
+    const entrant = zone.byeTeamIds?.[0];
+    const winner = standings[0]?.[0]?.nationId;
+    if (!entrant || !winner) return zone;
+    const name = nextRound === 2 ? 'Second round in Mexico' : 'Final qualifier in Rome';
+    const matches = Array.from({ length: nextRound === 2 ? 3 : 1 }, (_, i): Match => ({
+      id: `q_1934_11_${nextRound}_${i}`, stage: 'QUAL', groupName: name, zoneName: zone.name,
+      matchday: i + 1, homeId: entrant, awayId: winner, homeScore: null, awayScore: null, played: false,
+    }));
+    return { ...zone, currentRound: nextRound, roundLabel: name, completedRounds,
+      byeTeamIds: zone.byeTeamIds!.slice(1), groups: [{ name, nationIds: [entrant, winner], matches }] };
+  }
   const nextRoundSeeding = resolveSeedingSystem({
     competitionType,
     year,
@@ -9550,6 +9608,10 @@ function buildEraQualificationPlan(
       }
     }
 
+    if (effectiveStyle === 'EARLY_MINI_GROUPS' && z.directSlots > 0) {
+      forcedGroups = Math.min(forcedGroups ?? Math.ceil(z.teams.length / targetGroupSize), z.directSlots);
+      targetGroupSize = Math.ceil(z.teams.length / forcedGroups);
+    }
     const drawn = drawSeededGroups(
       sortedZoneTeams,
       baseKey,
@@ -9563,6 +9625,20 @@ function buildEraQualificationPlan(
       zoneSeeding
     );
 
+    if (effectiveStyle === 'EARLY_MINI_GROUPS' && !z.playoffBerths) {
+      // Assign each berth to a group before play, larger groups first.
+      const ordered = [...drawn.groups].sort((a, b) => b.nationIds.length - a.nationIds.length);
+      for (const group of ordered) group.directSlots = 0;
+      let remaining = z.directSlots;
+      for (let place = 1; remaining && place <= sortedZoneTeams.length; place++) {
+        for (const group of ordered) {
+          if (remaining && group.nationIds.length >= place) {
+            group.directSlots = place;
+            remaining--;
+          }
+        }
+      }
+    }
     const formatLabel = isKnockoutTies
       ? 'Two-Legged Ties'
       : z.key === 'CONMEBOL' && targetGroupSize >= 10
@@ -9941,6 +10017,21 @@ export function advanceFinalsSecondGroupStage(
     groups: nextGroups,
     secondStageLabel,
     status: 'GROUPS',
+  });
+}
+
+export function resolve1954Playoffs(groups: TournamentGroup[], t: Tournament, nations: Record<string, Nation>, settings: SimSettings): TournamentGroup[] {
+  return groups.map(g => {
+    if (!g.lotOrder || g.matches.some(m => !m.played || m.stage === 'PLAYOFF')) return g;
+    const table = computeGroupStandings(g, nations, t.year, t.type);
+    if (table[1].points !== table[2].points) return g;
+    const match: Match = { id: `playoff_1954_${g.name}`, stage: 'PLAYOFF', groupName: g.name,
+      homeId: table[1].nationId, awayId: table[2].nationId, matchday: 3, matchYear: t.year, played: false, homeScore: null, awayScore: null };
+    const res = simulateMatch(match, nations, getTournamentHostIds(t), t.year, settings, true, t.type);
+    for (const [id, delta] of [[match.homeId!, res.eloDeltaHome], [match.awayId!, res.eloDeltaAway]] as const) {
+      nations[id].elo = clampElo(nations[id].elo + delta);
+    }
+    return { ...g, matches: [...g.matches, res.updatedMatch] };
   });
 }
 
@@ -10523,10 +10614,11 @@ export function buildKnockoutBracket(
       matches.push({ id: `SF_${i}`, stage: 'SF', slotIndex: i, homeId: null, awayId: null, homeScore: null, awayScore: null, played: false });
     }
   } else if (groupCount === 4) {
+    const swiss = tournament.type === 'WORLD_CUP' && tournament.year === 1954;
     const pairs: [number, number][] = [
-      [0, 1],
-      [2, 3],
-      [1, 0],
+      [0, swiss ? 2 : 1],
+      [swiss ? 1 : 2, 3],
+      [swiss ? 0 : 1, swiss ? 1 : 0],
       [3, 2],
     ];
     pairs.forEach(([g1, g2], idx) => {
@@ -10534,8 +10626,8 @@ export function buildKnockoutBracket(
         id: `QF_${idx}`,
         stage: 'QF',
         slotIndex: idx,
-        homeId: standings[g1][0]?.nationId ?? null,
-        awayId: standings[g2][1]?.nationId ?? null,
+        homeId: standings[g1][swiss && idx >= 2 ? 1 : 0]?.nationId ?? null,
+        awayId: standings[g2][swiss && idx < 2 ? 0 : 1]?.nationId ?? null,
         homeScore: null,
         awayScore: null,
         played: false,
@@ -11675,7 +11767,7 @@ export function simulateTournamentMatchesUpToYear(
         return res.updatedMatch;
       }),
     }));
-    let nextT: Tournament = { ...t, groups: updatedGroups };
+    let nextT: Tournament = { ...t, groups: resolve1954Playoffs(updatedGroups, t, updatedNations, settings) };
     if (
       t.year <= maxYear &&
       needsFinalsSecondGroupStage(nextT) &&
@@ -11751,7 +11843,11 @@ export function runFullTournamentInstant(
     settings.qualificationFormatMode ?? 'ERA_AUTO',
     drawMode,
     guestIds,
-    completedTournaments
+    completedTournaments,
+    settings.finalsFormatOverride,
+    settings.disableNationsLeague,
+    settings.ignoreHistoricalBans,
+    settings.ignoreWw2Pause
   );
   if (!t) return null;
 
@@ -11850,10 +11946,12 @@ export function runFullTournamentInstant(
     }));
 
   if (t.groups.length > 0) {
-    t.groups = simGroups(t.groups);
+    const playedGroups = simGroups(t.groups);
+    t.groups = resolve1954Playoffs(playedGroups, t, updatedNations, settings);
     if (needsFinalsSecondGroupStage(t)) {
       t = advanceFinalsSecondGroupStage(t, updatedNations);
-      t.groups = simGroups(t.groups);
+      const playedSecondStage = simGroups(t.groups);
+      t.groups = playedSecondStage;
     }
     t = applyStageTransitionCardAmnesty(t, 'GROUPS_TO_KO');
   }

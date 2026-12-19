@@ -132,12 +132,12 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     hostIds: ['switzerland'],
     teamCount: 16,
     finalsFormat: 'STANDARD_GROUPS',
-    procedureNote: '1954 Procedure: 4 groups of 4 -> Top 2 per group advance to Quarter-Finals.',
+    procedureNote: 'Two seeds face two unseeded sides. Level scores go to extra time. A tie for the qualifying place requires a playoff.',
     groups: [
-      { name: 'Group 1', nationIds: ['brazil', 'yugoslavia', 'france', 'mexico'] },
-      { name: 'Group 2', nationIds: ['hungary', 'west_germany', 'turkey', 'south_korea'] },
+      { name: 'Group 1', nationIds: ['brazil', 'france', 'yugoslavia', 'mexico'] },
+      { name: 'Group 2', nationIds: ['hungary', 'turkey', 'west_germany', 'south_korea'] },
       { name: 'Group 3', nationIds: ['uruguay', 'austria', 'czechoslovakia', 'scotland'] },
-      { name: 'Group 4', nationIds: ['england', 'switzerland', 'italy', 'belgium'] },
+      { name: 'Group 4', nationIds: ['england', 'italy', 'switzerland', 'belgium'] },
     ],
   },
   {

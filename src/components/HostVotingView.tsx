@@ -27,7 +27,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
   const [customBids, setCustomBids] = useState<string[]>([]);
   const [candSearch, setCandSearch] = useState('');
 
-  const eligible = getEligibleNations(state.nations, competition, state.currentYear);
+  const eligible = getEligibleNations(state.nations, competition, state.currentYear, [], false, state.settings.ignoreWw2Pause);
   const eligibleIdSet = new Set(eligible.map((n) => n.id));
   const validCustomBids = customBids.filter((id) => eligibleIdSet.has(id));
   const filteredCandidates = eligible
@@ -59,7 +59,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
       state.nations,
       recentHosts,
       state.settings.historicalDrift,
-      validCustomBids.length >= 2 ? validCustomBids : undefined
+      validCustomBids.length >= 2 ? validCustomBids : undefined, undefined, state.settings.ignoreWw2Pause
     );
     if (result) onVoteComplete(result);
   };
@@ -83,15 +83,15 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
               <label className="font-bold uppercase tracking-wider text-[#8c95b2]">
                 Competition
               </label>
-              {isCompetitionScheduledInYear(competition, state.currentYear, state.scenarioId) ? (
+              {isCompetitionScheduledInYear(competition, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause) ? (
                 <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-emerald-300">
                   Scheduled in {state.currentYear}
                 </span>
               ) : (
                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-amber-300">
                   Off-cycle ·{' '}
-                  {getNextCompetitionYear(competition, state.currentYear, state.scenarioId)
-                    ? `Next ${getNextCompetitionYear(competition, state.currentYear, state.scenarioId)}`
+                  {getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)
+                    ? `Next ${getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)}`
                     : 'Discontinued'}
                 </span>
               )}

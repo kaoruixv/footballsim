@@ -44,6 +44,13 @@ const GEO_OVERRIDES: Record<string, NationGeoProfile> = {
   trinidad_tobago: { lat: 10.7, lng: -61.5, oceanicGroup: 'AMERICAS', altitude: 'NONE', climate: 'TROPICAL_HUMID' },
 
   // Europe
+  gibraltar: { lat: 36.14, lng: -5.35, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+  san_marino: { lat: 43.94, lng: 12.45, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+  andorra: { lat: 42.51, lng: 1.52, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+  malta: { lat: 35.9, lng: 14.51, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+  liechtenstein: { lat: 47.14, lng: 9.52, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+  luxembourg: { lat: 49.61, lng: 6.13, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'MEDITERRANEAN' },
+
   england: { lat: 51.5, lng: -0.1, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'COLD_TEMPERATE' },
   scotland: { lat: 55.9, lng: -4.3, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'COLD_TEMPERATE' },
   wales: { lat: 51.5, lng: -3.2, oceanicGroup: 'EURASIA_AFRICA', altitude: 'NONE', climate: 'COLD_TEMPERATE' },

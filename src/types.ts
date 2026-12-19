@@ -300,6 +300,7 @@ export interface GroupStanding {
 }
 
 export interface TournamentGroup {
+  lotOrder?: string[];
   name: string;
   nationIds: string[];
   matches: Match[];
@@ -343,6 +344,7 @@ export interface QualificationZone {
   lockedPlayoffIds?: string[];
   completedRounds?: CompletedQualRound[];
   zoneStageType?:
+    | 'CONCACAF_1934'
     | 'AFC_2026'
     | 'CONCACAF_2026'
     | 'OFC_2026'

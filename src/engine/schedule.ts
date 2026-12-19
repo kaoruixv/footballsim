@@ -1,3 +1,4 @@
+import { wartimeCancellation } from './wartime';
 import {
   CompetitionType,
   Confederation,
@@ -69,8 +70,10 @@ export function isCompetitionScheduledInYear(
   year: number,
   scenarioId?: string,
   disableNationsLeague = false,
-  startYear?: number
+  startYear?: number,
+  disableWw2 = false
 ): boolean {
+  if (wartimeCancellation(type, year, disableWw2)) return false;
   if (type === 'NATIONS_LEAGUE' && disableNationsLeague) return false;
   switch (type) {
     case 'WORLD_CUP':
@@ -109,8 +112,7 @@ export function isCompetitionScheduledInYear(
       return (
         year >= 1904 &&
         year <= 1984 &&
-        !(year >= 1915 && year <= 1919) &&
-        !(year >= 1940 && year <= 1945)
+        !(year >= 1915 && year <= 1919)
       );
     case 'ARAB_CUP':
       return ARAB_EARLY.has(year) || (year >= 2021 && year % 4 === 1);
@@ -141,10 +143,11 @@ export function getNextCompetitionYear(
   type: CompetitionType,
   fromYear: number,
   scenarioId?: string,
-  startYear?: number
+  startYear?: number,
+  disableWw2 = false
 ): number | null {
   for (let y = fromYear + 1; y <= 2100; y++) {
-    if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear)) return y;
+    if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear, disableWw2)) return y;
   }
   return null;
 }
@@ -153,10 +156,11 @@ export function getScheduledCompetitionsForYear(
   year: number,
   scenarioId?: string,
   disableNationsLeague = false,
-  startYear?: number
+  startYear?: number,
+  disableWw2 = false
 ): CompetitionType[] {
   return ALL_COMPETITIONS.filter((c) =>
-    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague, startYear)
+    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague, startYear, disableWw2)
   );
 }
 
@@ -406,6 +410,7 @@ export function getScheduledActivitiesForYear(
   opts?: {
     startYear?: number;
     disabledCompetitions?: CompetitionType[];
+    disableWw2?: boolean;
     customTemplates?: CustomTournamentTemplate[];
   }
 ): ScheduledCalendarActivity[] {
@@ -413,7 +418,7 @@ export function getScheduledActivitiesForYear(
   const out: ScheduledCalendarActivity[] = [];
   for (const comp of ALL_COMPETITIONS) {
     if (disabledSet.has(comp)) continue;
-    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear)) {
+    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2)) {
       out.push({
         type: comp,
         finalsYear: year,
@@ -429,7 +434,7 @@ export function getScheduledActivitiesForYear(
     for (const comp of ALL_COMPETITIONS) {
       if (disabledSet.has(comp)) continue;
       if (seenUpcoming.has(comp)) continue;
-      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear)) continue;
+      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2)) continue;
       if (comp === 'WORLD_CUP' && futureY === 1930) continue;
       if (comp === 'OLYMPICS' && futureY <= 1952) continue;
       const win = getCompetitionCalendarWindow(comp, futureY);

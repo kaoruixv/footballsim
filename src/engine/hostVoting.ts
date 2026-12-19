@@ -106,9 +106,10 @@ export function pickBidOptions(
   competition: CompetitionType,
   nations: Record<string, Nation>,
   recentHostIds: string[],
-  customBidGroups?: string[][]
+  customBidGroups?: string[][],
+  disableWw2 = false
 ): BidOption[] {
-  const eligible = getEligibleNations(nations, competition, year);
+  const eligible = getEligibleNations(nations, competition, year, [], false, disableWw2);
   if (eligible.length === 0) return [];
   const eligibleSet = new Set(eligible.map((n) => n.id));
 
@@ -258,7 +259,8 @@ export function runHostVote(
   recentHostIds: string[],
   historicalDrift: number,
   customCandidateIds?: string[],
-  customBidGroups?: string[][]
+  customBidGroups?: string[][],
+  disableWw2 = false
 ): HostVoteResult | null {
   const effectiveCustomGroups =
     customBidGroups && customBidGroups.length >= 2
@@ -272,7 +274,7 @@ export function runHostVote(
     competition,
     nations,
     recentHostIds,
-    effectiveCustomGroups
+    effectiveCustomGroups, disableWw2
   );
   if (options.length === 0) return null;
 
