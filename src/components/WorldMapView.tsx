@@ -1,3 +1,6 @@
+import earlyInterwar from '../data/boundaries/1920.json';
+import historicAsia from '../data/boundaries/asia.json';
+import { mapPins } from '../data/mapPins';
 import homeNations from '../data/boundaries/britain.json';
 import imperialEurope from '../data/boundaries/1914.json';
 import interwarEurope from '../data/boundaries/1930.json';
@@ -26,7 +29,7 @@ import {
   TimelineState,
   Tournament,
 } from '../types';
-import { getNationGeography } from '../data/geography';
+import { knownNationLocation } from '../data/geography';
 import {
   COMPETITION_META,
   getEffectiveConfederation,
@@ -274,7 +277,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const geomByIso = new Map<string, (typeof geoms)[number]>();
     const featByIso = new Map<string, GeoJSON.Feature>();
     geoms.forEach((g, idx) => {
-      const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : '';
+      const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : g.properties?.name === 'N. Cyprus' ? 'NCY' : '';
       if (iso) {
         geomByIso.set(iso, g);
         if (fc.features[idx]) featByIso.set(iso, fc.features[idx]);
@@ -325,7 +328,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       (n) => n.active && n.constituentIds && n.constituentIds.length > 0
     );
     for (const sup of activeSuperstates) {
-      if (sup.id === 'ireland_united' || (sup.id === 'west_germany' && state.currentYear >= 1949 && state.currentYear < 1990)
+      if (['bohemia','mandatory_palestine','dutch_east_indies','north_vietnam'].includes(sup.id) || sup.id === 'ireland_united' || (sup.id === 'west_germany' && state.currentYear >= 1949 && state.currentYear < 1990)
         || (sup.id === 'rus_emp' && state.currentYear < 1918)) continue;
       const members = expandConstituents(sup.id);
       const supGeoms: (typeof geoms)[number][] = [];
@@ -372,8 +375,20 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (d) shapes.push({ key, nationId, d, centroid: pathGen.centroid(geometry as GeoJSON.Geometry) });
     };
     const year = state.currentYear;
+    const historicalTerritories: [keyof typeof historicAsia, string[], boolean][] = [
+      ['mandatory_palestine', ['376','275'], year >= 1923 && year < 1948],
+      ['dutch_east_indies', ['360'], year < 1945 || Boolean(state.nations.dutch_east_indies?.active)],
+      ['south_vietnam', ['704'], year >= 1954 && year < 1975 || Boolean(state.nations.south_vietnam?.active)],
+      ['north_vietnam', ['704'], year >= 1954 && year < 1975 || Boolean(state.nations.south_vietnam?.active)],
+    ];
+    for (const [id, codes, applies] of historicalTerritories) {
+      if (!applies) continue;
+      codes.forEach(code => consumedIsos.add(code));
+      addBoundary('territory_' + id, id, historicAsia[id]);
+    }
     // Year-level borders for independence and partition in Asia and Africa.
     const regionalUnions: [string, string[], boolean][] = [
+      ['cyprus', ['196', 'NCY'], true],
       ['pakistan', ['586', '050'], year >= 1947 && year < 1971],
       ['sudan', ['729', '728'], year < 2011],
       ['ethiopia', ['231', '232'], year >= 1952 && year < 1993],
@@ -421,9 +436,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (nationId === 'israel' && !state.nations['israel']?.active && state.nations['mandatory_palestine']?.active) {
         nationId = 'mandatory_palestine';
       }
-      if (nationId === 'czechia' && !state.nations['czechia']?.active && state.nations['bohemia']?.active) {
-        nationId = 'bohemia';
-      }
+
       const d = pathGen(feat as never) ?? '';
       if (!d || !nationId) continue;
       const c = pathGen.centroid(feat as never);
@@ -437,7 +450,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
     // Draw period frontiers above the base atlas. Keep the whole empire independent
     // of FIFA admission dates and give separate associations their own map pins.
-    const period = year < 1918 ? imperialEurope : year >= 1923 && year < 1939 ? interwarEurope : undefined;
+    const period = year < 1918 ? imperialEurope : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
     if (period) {
       const ids = new Set(Object.keys(period));
       if (year < 1918) {
@@ -461,11 +474,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const renderedNationIds = new Set(shapes.map((s) => s.nationId));
     const pins: Array<{ nationId: string; x: number; y: number }> = [];
     for (const nat of Object.values(state.nations)) {
-      if (!nat.active) continue;
+      if (!nat.active && !mapPins[nat.id]) continue;
       if (wholeIreland && ['ireland','n_ireland'].includes(nat.id)) continue;
-      if (renderedNationIds.has(nat.id) && !['gibraltar', 'san_marino', 'andorra', 'malta', 'liechtenstein', 'luxembourg'].includes(nat.id)) continue;
-      const geo = getNationGeography(nat);
-      const pt = projection([geo.lng, geo.lat]);
+      const anchor = mapPins[nat.id];
+      if (renderedNationIds.has(nat.id) && !anchor) continue;
+      // Only place missing territories at a known national location.
+      const coords = anchor ?? knownNationLocation(nat.id);
+      if (!coords) continue;
+      const pt = projection(coords);
       if (pt) pins.push({ nationId: nat.id, x: pt[0], y: pt[1] });
     }
 
@@ -474,7 +490,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   const getFillColor = (nationId: string): string => {
     const nat = state.nations[nationId];
-    if (!nat || !nat.active || wartimeAbsence(nationId, state.currentYear, state.settings.ignoreWw2Pause)) return '#1a2030';
+    if (wartimeAbsence(nationId, state.currentYear, state.settings.ignoreWw2Pause)) return '#1a2030';
+    if (!nat?.active) return '#465269';
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
       return OUTCOME_COLORS[outcome];
@@ -878,10 +895,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </g>
         </svg>
 
-        {hovered && ['habsburg', 'danzig'].includes(hovered.nationId) && (
+        {hovered && hovered.nationId === 'danzig' && (
           <div className="pointer-events-none fixed z-40 rounded bg-[#141724] px-3 py-2 text-xs text-white"
             style={{ left: hovered.x + 14, top: hovered.y + 14 }}>
-            {hovered.nationId === 'habsburg' ? 'Austria-Hungary · separate football associations' : 'Free City of Danzig'}
+            Free City of Danzig
           </div>
         )}
         {/* Hover Tooltip */}
@@ -942,9 +959,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             ))}
           </>
         )}
+        <span className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+          <span className="h-2.5 w-2.5 rounded-sm bg-[#465269]" /> Outside active football membership
+        </span>
         {!state.settings.ignoreWw2Pause && state.currentYear >= 1939 && state.currentYear <= 1946 && (
           <span className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-[#46506a] bg-[#1a2030]" /> Inactive or unavailable during WWII
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#46506a] bg-[#1a2030]" /> Unavailable during WWII
           </span>
         )}
         {lens === 'TITLES' && (

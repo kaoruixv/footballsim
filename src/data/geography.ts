@@ -156,6 +156,11 @@ const NAMEPOOL_CLIMATE_HINTS: Partial<Record<NamePoolId, { climate: ClimateZone;
   PACIFIC_CARIBBEAN: { climate: 'TROPICAL_HUMID', lat: 15.0, lng: -68.0 },
 };
 
+export function knownNationLocation(id: string): [number, number] | undefined {
+  const profile = GEO_OVERRIDES[id];
+  return profile && [profile.lng, profile.lat];
+}
+
 export function getNationGeography(nation: Nation): NationGeoProfile {
   if (GEO_OVERRIDES[nation.id]) return GEO_OVERRIDES[nation.id];
   const base = CONFED_FALLBACK[nation.confederation] ?? CONFED_FALLBACK.UEFA;

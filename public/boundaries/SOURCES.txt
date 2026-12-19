@@ -12,3 +12,10 @@ The game uses representative regional boundaries at world-map scale:
 1949–1989: East and West Germany from the 1960 snapshot.
 Elsewhere the base map uses present-day coastlines and the simulator's historical associations. Transition years, wartime occupations, small enclaves and treaty changes within a snapshot period are approximate.
 Regional unions use the base atlas for Pakistan including its eastern wing (1947–1970), Sudan before South Sudan's independence (through 2010), and Ethiopia including Eritrea (1952–1992). Transition years use the year-end arrangement.
+
+0.6.3 additions:
+Austria and Hungary are drawn from the dissolved LAND districts of the 1910 Austro-Hungarian Empire GIS layer. Bosnia-Herzegovina is shown separately. Bohemia uses the Prague association marker.
+https://services8.arcgis.com/UN2BoTelitQIJWcd/ArcGIS/rest/services/Austro_Hungarian_Empire_1910_v_1_0/FeatureServer/53
+1918–1922 uses a representative 1920 Central European snapshot. The interwar Soviet outline uses Historical Basemaps 1938, and Mandatory Palestine uses its 1930 layer.
+The Dutch East Indies use the Indonesian archipelago outline from Natural Earth. The Vietnamese demarcation approximates the Ben Hai line at world-map scale. Cyprus combines both atlas geometries into one football territory.
+Small-island markers use total association area below Jamaica's approximately 10,990 square kilometres, including island territories in the game's roster. Pins sit on land and remain available at world scale.
