@@ -73,6 +73,7 @@ import {
   getScheduledActivitiesForYear,
   isCompetitionEnabledInSettings,
   isCompetitionScheduledInYear,
+  editionMode,
   worldCup1930Mode,
   resolveWorldCupSizeForYear,
 } from '../engine/schedule';
@@ -864,8 +865,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canHistoricalMode = supportsHistoricalMode(selectedComp, state.currentYear);
     const earlyCup = selectedComp === 'WORLD_CUP' && [1910,1914,1922,1926].includes(state.currentYear);
     const choose1930 = selectedComp === 'WORLD_CUP' && state.currentYear === 1930;
-    const activeDrawMode: DrawMode = earlyCup ? 'HISTORICAL_DRAW' : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
-    const effectiveSize: number = choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? 16 :
+    const chooseEdition = selectedComp === 'WORLD_CUP' && state.currentYear >= 1934;
+    const rulesPicker = (year: number) => <label className="block text-sm">World Cup rules · {year}
+      <select className="ml-2 rounded bg-[#20263a] p-2" value={editionMode(state, year)}
+        onChange={e => { onUpdateSettings({editionRules: {...state.settings.editionRules, [year]: e.target.value as DrawMode}}); setSelectedHosts([]); setInlineVote(null); }}>
+        <option value="TIMELINE">Continue timeline · regional qualifiers · 16 teams</option>
+        {year !== 1942 && year !== 1946 && <option value="HISTORICAL_DRAW">Real rules for this edition</option>}
+      </select></label>;
+    const activeDrawMode: DrawMode = earlyCup ? 'HISTORICAL_DRAW' : chooseEdition ? editionMode(state,state.currentYear) : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
+    const effectiveSize: number = activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? 16 :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
         ? histSize
         : Math.min(manualSize, Math.max(4, eligibleForComp.length));
@@ -875,7 +883,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       activeDrawMode
     );
     const canRunQuals = supportsQualsInYear && (earlyCup || choose1930 || eligibleForComp.length > effectiveSize);
-    const useQualsNow = (choose1930 || withQualifications) && canRunQuals;
+    const useQualsNow = (chooseEdition || choose1930 || withQualifications) && canRunQuals;
     const activeCuratedSpec =
       activeDrawMode === 'HISTORICAL_DRAW'
         ? useQualsNow
@@ -1128,6 +1136,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <p className="mt-0.5 text-[10px] text-[#8c95b2]">
                         {act.windowLabel} · {act.spanLabel}
                       </p>
+                      {act.type === 'WORLD_CUP' && act.finalsYear >= 1934 && rulesPicker(act.finalsYear)}
                       <button
                         type="button"
                         onClick={() => onStartCalendarActivity(act)}
@@ -1241,7 +1250,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </span>
             </div>
 
-            {!earlyCup && !choose1930 && <div className="fm-card rounded-md p-3.5">
+            {!earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Vote className="h-4 w-4 text-[#9b82ff]" />
@@ -1405,13 +1414,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
             </div>}
 
+            {chooseEdition && rulesPicker(state.currentYear)}
             {choose1930 && <label className="block text-sm">1930 World Cup format
               <select className="ml-3 rounded bg-[#20263a] p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'SEEDED_POTS' ? 'SEEDED_POTS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
                 <option value="SEEDED_POTS">Continue timeline · regional qualifying · 16 teams · quarterfinals</option>
               </select></label>}
             {earlyCup && <p className="fm-panel p-3">{state.currentYear === 1910 ? 'Switzerland 1910 · 16 invitations · four group winners advance to semifinals' : curatedQual?.label + ' · 16 finalists · top two advance to quarterfinals'}</p>}
-            {canHistoricalMode && !earlyCup && !choose1930 && (
+            {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -1491,7 +1501,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             )}
 
             {/* Finals Format Variant & UEFA Nations League What-If Toggle */}
-            {!earlyCup && !choose1930 && <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2 text-xs">
+            {!earlyCup && !choose1930 && !chooseEdition && <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-bold text-[#c3cbe0]">Finals Format:</span>
                 <select
@@ -1532,7 +1542,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
             </div>}
 
-            {meta.supportsQualifiers && !choose1930 && !(earlyCup && state.currentYear === 1910) && (
+            {meta.supportsQualifiers && !choose1930 && !chooseEdition && !(earlyCup && state.currentYear === 1910) && (
               <div className="space-y-2.5 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2.5">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                   <div>

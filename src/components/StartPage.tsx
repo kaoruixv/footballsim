@@ -64,7 +64,7 @@ const SECONDARY_ONLY_COMPS: CompetitionType[] = [
 
 const DEFAULT_START_SETTINGS: SimSettings = {
   chaosLevel: 20,
-  hostAdvantage: 75,
+  hostAdvantage: 48,
   goalRateMultiplier: 1.0,
   worldCupSize: 32,
   useHistoricalSize: true,

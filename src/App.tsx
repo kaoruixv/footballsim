@@ -87,7 +87,7 @@ import {
 import {
   getScheduledActivitiesForYear,
   getScheduledCompetitionsForYear,
-  worldCup1930Mode,
+  editionMode,
   isCompetitionEnabledInSettings,
   resolveWorldCupSizeForYear,
 } from './engine/schedule';
@@ -112,7 +112,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     customStadiums: Array.isArray(raw.customStadiums) ? raw.customStadiums : [],
     settings: {
       chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
-      hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 75,
+      hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 48,
       goalRateMultiplier: typeof s.goalRateMultiplier === 'number' ? s.goalRateMultiplier : 1.0,
       worldCupSize:
         s.worldCupSize === 4 ||
@@ -263,9 +263,11 @@ export default function App() {
     let nations = draft.nations;
     const chronicle = [...draft.chronicle];
     const events = draft.events.map((ev) => {
-      if (ev.id === 'm_ww2_1940' && draft.settings.ignoreWw2Pause) return ev;
+      if (['m_ww2_1940','m_postww2_ban_1950','m_baltic_annex_1940','m_anschluss_1938'].includes(ev.id) && draft.settings.ignoreWw2Pause && !(ev.id === 'm_baltic_annex_1940' && targetYear >= 1945)) return ev;
       if (ev.enabled && !ev.triggered && ev.year <= targetYear) {
-        const res = applyGeopoliticalEvent(ev, nations);
+        const event = draft.settings.ignoreWw2Pause && ev.id === 'm_baltic_annex_1940'
+          ? {...ev,year:1945,title:'Baltic settlement',description:'The fictional 1945 settlement transfers the Baltic associations into the Soviet federation.'} : ev;
+        const res = applyGeopoliticalEvent(event, nations);
         nations = res.updatedNations;
         chronicle.push(res.chronicleEntry);
         return { ...ev, triggered: true };
@@ -278,7 +280,13 @@ export default function App() {
         !chronicle.some(entry => entry.id === 'wc_1918_cancelled')) {
       chronicle.push({id:'wc_1918_cancelled',year:1918,kind:'MILESTONE',title:'1918 World Cup cancelled',summary:'World War I interrupted the four-year tournament cycle.'});
     }
-    const synced = syncFifaAffiliations(nations, targetYear, draft.settings.autoJoinByFifaYear);
+    if (draft.settings.ignoreWw2Pause && targetYear >= 1945 && (draft.startYear ?? draft.currentYear) <= 1949 && !chronicle.some(c=>c.id==='revolution_1945')) {
+      chronicle.push({id:'revolution_1945',year:1945,kind:'MILESTONE',title:'German revolution',summary:'A provisional government takes office. The national team suspends play pending the 1949 settlement.'});
+    }
+    if (targetYear >= 1945 && targetYear < 1949 && nations.germany?.active) {
+      nations = {...nations, germany: {...nations.germany, active:false}};
+    }
+    const synced = syncFifaAffiliations(nations, targetYear, draft.settings.autoJoinByFifaYear, undefined, draft.settings.ignoreWw2Pause);
     nations = synced.updatedNations;
     if (synced.newlyJoined.length > 0) {
       const sample = synced.newlyJoined
@@ -341,7 +349,7 @@ export default function App() {
     customSettings?: SimSettings
   ) => {
     const clamped = Math.max(1904, Math.min(2100, year));
-    const base = createCustomYearState(clamped, { all211Immediate });
+    const base = createCustomYearState(clamped, { all211Immediate, disableWw2: customSettings?.ignoreWw2Pause });
     setState(
       customSettings
         ? { ...base, settings: { ...base.settings, ...customSettings },
@@ -587,7 +595,7 @@ export default function App() {
           undefined,
           competitionSupportsQualifiersInYear(comp, y),
           recentHosts,
-          comp === 'WORLD_CUP' && y === 1930 ? worldCup1930Mode(cur) : 'SEEDED_POTS',
+          comp === 'WORLD_CUP' && y >= 1930 ? editionMode(cur, y) : 'SEEDED_POTS',
           undefined,
           [],
           cur.tournaments
@@ -701,7 +709,7 @@ export default function App() {
             undefined,
             competitionSupportsQualifiersInYear(comp, y),
             recentHosts,
-            comp === 'WORLD_CUP' && y === 1930 ? worldCup1930Mode(cur) : 'SEEDED_POTS',
+            comp === 'WORLD_CUP' && y >= 1930 ? editionMode(cur, y) : 'SEEDED_POTS',
             explicitSz,
             [],
             cur.tournaments
@@ -1339,7 +1347,7 @@ export default function App() {
       const hasHistorical = withQuals
         ? Boolean(getHistoricalQualifyingDraw(activity.type, activity.finalsYear))
         : Boolean(getHistoricalFinalsDraw(activity.type, activity.finalsYear));
-      const dMode: DrawMode = activity.type === 'WORLD_CUP' && activity.finalsYear === 1930 ? worldCup1930Mode(withEvents) : hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
+      const dMode: DrawMode = activity.type === 'WORLD_CUP' && activity.finalsYear >= 1930 ? editionMode(withEvents, activity.finalsYear) : hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
       const activeCount = Object.values(withEvents.nations).filter((n) => n.active).length;
       const wcSize =
         activity.type === 'WORLD_CUP' && dMode !== 'HISTORICAL_DRAW'

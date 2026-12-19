@@ -551,7 +551,7 @@ export function calibrateNationsForEra(nations: Record<string, Nation>, year: nu
 
 export function createCustomYearState(
   rawYear: number,
-  opts: { all211Immediate?: boolean; includeHistoricalBorders?: boolean } = {}
+  opts: { all211Immediate?: boolean; includeHistoricalBorders?: boolean; disableWw2?: boolean } = {}
 ): TimelineState {
   // Strictly enforce FIFA era launch window (1904-2027, including 2026 results)
   const startYear = Math.max(1904, Math.min(2027, Math.round(rawYear)));
@@ -574,7 +574,7 @@ export function createCustomYearState(
         if (born <= startYear && startYear < died && nat.fifaJoinYear <= startYear) {
           nat.active = true;
           (nat.constituentIds ?? []).forEach((cid) => {
-            if (nat.id === 'ussr' && startYear < 1940 && ['estonia', 'latvia', 'lithuania'].includes(cid)) {
+            if (nat.id === 'ussr' && startYear < (opts.disableWw2 ? 1945 : 1940) && ['estonia', 'latvia', 'lithuania'].includes(cid)) {
               return;
             }
             if (nat.id === 'uar' && startYear >= 1961 && cid === 'syria') {
@@ -590,7 +590,7 @@ export function createCustomYearState(
       if (startYear >= 2022 && startYear < 2032 && nations['russia']) {
         nations['russia'].bannedUntilYear = 2032;
       }
-      if (startYear === 1950) {
+      if (startYear === 1950 && !opts.disableWw2) {
         if (nations['west_germany']) nations['west_germany'].bannedUntilYear = 1951;
         if (nations['japan']) nations['japan'].bannedUntilYear = 1951;
       }
@@ -626,7 +626,7 @@ export function createCustomYearState(
       if (startYear >= 1918 && startYear < 1946) {
         blocked.add('russia');
       }
-      if (startYear >= 1940 && startYear <= 1990) {
+      if (startYear >= (opts.disableWw2 ? 1945 : 1940) && startYear <= 1990) {
         blocked.add('estonia');
         blocked.add('latvia');
         blocked.add('lithuania');
@@ -637,7 +637,7 @@ export function createCustomYearState(
       if (startYear < 1990) {
         blocked.add('yemen');
       }
-      if (startYear >= 1949 && startYear <= 1989) {
+      if (startYear >= 1945 && startYear <= 1989) {
         blocked.add('germany');
       }
     }
@@ -655,7 +655,7 @@ export function createCustomYearState(
     for (const nat of Object.values(nations)) {
       if (!nat.active || !nat.isHistorical || !nat.constituentIds) continue;
       for (const cid of nat.constituentIds) {
-        if (nat.id === 'ussr' && startYear < 1940 && ['estonia', 'latvia', 'lithuania'].includes(cid)) continue;
+        if (nat.id === 'ussr' && startYear < (opts.disableWw2 ? 1945 : 1940) && ['estonia', 'latvia', 'lithuania'].includes(cid)) continue;
         if (nat.id === 'uar' && startYear >= 1961 && cid === 'syria') continue;
         if (nations[cid]) nations[cid].active = false;
       }
@@ -669,7 +669,7 @@ export function createCustomYearState(
   applyStartSaveEloSwing(nations, 12);
 
   const events = includeHistorical
-    ? MASTER_HISTORICAL_EVENTS.filter((e) => e.year > startYear).map((e) => ({
+    ? MASTER_HISTORICAL_EVENTS.map(e => opts.disableWw2 && e.id === 'm_baltic_annex_1940' ? {...e,year:1945} : e).filter((e) => e.year > startYear).map((e) => ({
         ...e,
         triggered: false,
       }))
@@ -702,7 +702,7 @@ export function createCustomYearState(
     ],
     settings: {
       chaosLevel: 25,
-      hostAdvantage: 75,
+      hostAdvantage: 48,
       goalRateMultiplier: 1.0,
       worldCupSize: activeCount >= 48 ? 48 : activeCount >= 32 ? 32 : activeCount >= 16 ? 16 : 8,
       useHistoricalSize: true,

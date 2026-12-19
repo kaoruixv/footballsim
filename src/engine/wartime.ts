@@ -15,6 +15,9 @@ const absences: Record<string, [number, number]> = {
 };
 
 export function wartimeAbsence(id: string, year: number, disabled = false): boolean {
+  if (id === 'germany' && year >= 1945 && year < 1949) return true;
+  if (id === 'east_germany' && year >= 1949 && year < 1952) return true;
+  if (['west_germany','saarland'].includes(id) && year === 1949) return true;
   const range = absences[id];
   return !disabled && Boolean(range && year >= range[0] && year <= range[1]);
 }

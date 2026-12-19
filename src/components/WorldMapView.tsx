@@ -164,7 +164,7 @@ type TournamentOutcome =
   | 'CHAMPION'
   | 'RUNNER_UP'
   | 'SEMI_FINAL'
-  | 'KNOCKOUT'
+  | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'FINAL'
   | 'GROUP_STAGE'
   | 'DNQ'
   | 'DNE';
@@ -173,7 +173,7 @@ const OUTCOME_COLORS: Record<TournamentOutcome, string> = {
   CHAMPION: '#fbbf24',
   RUNNER_UP: '#38bdf8',
   SEMI_FINAL: '#10b981',
-  KNOCKOUT: '#3b82f6',
+  R128: '#645878', R64: '#825eab', R32: '#9478e0', R16: '#446ddb', QF: '#14a4ba', FINAL: '#ecab69',
   GROUP_STAGE: '#6366f1',
   DNQ: '#64748b',
   DNE: '#1c2336',
@@ -191,13 +191,12 @@ function computeTournamentOutcomes(t: Tournament): Map<string, TournamentOutcome
   }
   for (const id of qualParticipants) map.set(id, 'DNQ');
   for (const id of t.participantIds) map.set(id, 'GROUP_STAGE');
-  for (const m of t.knockoutMatches) {
-    if (m.homeId) map.set(m.homeId, 'KNOCKOUT');
-    if (m.awayId) map.set(m.awayId, 'KNOCKOUT');
-  }
-  for (const m of t.knockoutMatches.filter((x) => x.stage === 'SF' || x.stage === 'THIRD')) {
-    if (m.homeId) map.set(m.homeId, 'SEMI_FINAL');
-    if (m.awayId) map.set(m.awayId, 'SEMI_FINAL');
+  for (const stage of ['R128','R64','R32','R16','QF','SF','THIRD','FINAL'] as const) {
+    const outcome = stage === 'SF' || stage === 'THIRD' ? 'SEMI_FINAL' : stage;
+    for (const m of t.knockoutMatches.filter(m => m.stage === stage)) {
+      if (m.homeId) map.set(m.homeId,outcome);
+      if (m.awayId) map.set(m.awayId,outcome);
+    }
   }
   if (t.runnerUpId) map.set(t.runnerUpId, 'RUNNER_UP');
   if (t.championId) map.set(t.championId, 'CHAMPION');
@@ -278,6 +277,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const featByIso = new Map<string, GeoJSON.Feature>();
     geoms.forEach((g, idx) => {
       const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : g.properties?.name === 'N. Cyprus' ? 'NCY' : '';
+      if (iso === '036' && g.properties?.name !== 'Australia') return;
       if (iso) {
         geomByIso.set(iso, g);
         if (fc.features[idx]) featByIso.set(iso, fc.features[idx]);
@@ -307,7 +307,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (!nat?.constituentIds?.length) return [nid];
       const out: string[] = [nid];
       for (const cid of nat.constituentIds) {
-        if (nat.id === 'ussr' && state.currentYear < 1940 && ['estonia', 'latvia', 'lithuania'].includes(cid)) continue;
+        if (nat.id === 'ussr' && state.currentYear < (state.settings.ignoreWw2Pause ? 1945 : 1940) && ['estonia', 'latvia', 'lithuania'].includes(cid)) continue;
         if (nat.id === 'uar' && state.currentYear >= 1961 && cid === 'syria') continue;
         out.push(...expandConstituents(cid, visited));
       }
@@ -486,7 +486,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }
 
     return { shapes, clipDefs, pins };
-  }, [state.nations, state.currentYear, pathGen, projection]);
+  }, [state.nations, state.currentYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
     const nat = state.nations[nationId];
@@ -913,7 +913,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               <span className="font-mono-num text-[10px] text-[#8c95b2]">{hoveredNation.code}</span>
             </div>
             <div className="mt-1 flex items-center gap-3 text-[11px] text-[#c3cbe0]">
-              <span>{wartimeAbsence(hoveredNation.id, state.currentYear, state.settings.ignoreWw2Pause) ? 'Unavailable during WWII' : hoveredNation.active ? getEffectiveConfederation(hoveredNation, state.currentYear) : 'Inactive / Historical'}</span>
+              <span>{wartimeAbsence(hoveredNation.id, state.currentYear, state.settings.ignoreWw2Pause) ? hoveredNation.id === 'germany' ? state.settings.ignoreWw2Pause ? 'Provisional government · no national team' : 'Occupied Germany · no national team' : 'National team unavailable' : hoveredNation.active ? getEffectiveConfederation(hoveredNation, state.currentYear) : 'Inactive / Historical'}</span>
               {hoveredNation.active && (
                 <>
                   <span className="font-mono-num text-emerald-300">Elo {hoveredNation.elo}</span>
@@ -990,7 +990,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 ['CHAMPION', 'Champion'],
                 ['RUNNER_UP', 'Runner-Up'],
                 ['SEMI_FINAL', 'Semi-Finals / 3rd'],
-                ['KNOCKOUT', 'Knockouts'],
+                ['FINAL','Final'], ['QF','Quarterfinals'], ['R16','Round of 16'], ['R32','Round of 32'],
+                ...(['R64','R128'] as const).filter(stage=>activeMapTournament?.knockoutMatches.some(m=>m.stage===stage)).map(stage=>[stage,'Round of '+stage.slice(1)]),
                 ['GROUP_STAGE', 'Group Stage'],
                 ['DNQ', 'Did Not Qualify'],
                 ['DNE', 'Did Not Enter'],

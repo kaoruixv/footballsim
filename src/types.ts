@@ -156,7 +156,7 @@ export interface DrawPot {
   seedMetricLabel?: string;
 }
 
-export type DrawMode = 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
+export type DrawMode = 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
   round: number;
@@ -255,6 +255,7 @@ export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
   id: string;
+  timelineGroup?: boolean;
   stage: 'QUAL' | 'PLAYOFF' | 'GROUP' | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'SF' | 'THIRD' | 'FINAL';
   groupName?: string;
   zoneName?: string;
@@ -511,6 +512,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  editionRules?: Record<number, DrawMode>;
   worldCup1930Mode?: 'HISTORICAL_DRAW' | 'SEEDED_POTS';
   chaosLevel: number;
   hostAdvantage: number;

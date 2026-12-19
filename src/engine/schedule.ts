@@ -70,6 +70,12 @@ export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'s
     ? 'SEEDED_POTS' : 'HISTORICAL_DRAW');
 }
 
+export function editionMode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>, year: number): import('../types').DrawMode {
+  if (year === 1942 || year === 1946) return 'TIMELINE';
+  if (year === 1930) return worldCup1930Mode(state);
+  return state.settings.editionRules?.[year] ?? (worldCup1930Mode(state) === 'SEEDED_POTS' ? 'TIMELINE' : 'HISTORICAL_DRAW');
+}
+
 export function isCompetitionScheduledInYear(
   type: CompetitionType,
   year: number,
