@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.6.3';
+export const CURRENT_APP_VERSION = 'Beta 0.6.4';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,7 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.6.4',date:'Dec 2026',title:'Early World Cups',highlights:[{tag:'ENGINE',text:'Play the 1910–1926 alternate editions and choose a historical or continued 1930 World Cup.'},{tag:'UI',text:'Reduced island pins and updated Finland’s pre-1918 flag.'}] },
   { version: 'Beta 0.6.3', date: 'Dec 2026', title: 'Historical territories and island pins',
     highlights: [{ tag: 'UI', text: 'Split imperial Austria and Hungary, revised interwar borders, placed historical Asian teams on their territories, reunited Cyprus on the map and added small-island pins.' }] },
   { version: 'Beta 0.6.2', date: 'Dec 2026', title: 'Historical map boundaries',

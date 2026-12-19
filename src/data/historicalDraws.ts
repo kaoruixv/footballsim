@@ -31,7 +31,10 @@ export type {
   HistoricalQualZoneSpec,
 };
 
+import { earlyFinals, earlyQualifiers } from './historical/earlyWorldCups';
+
 const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
+  ...earlyQualifiers,
   ...WORLD_CUP_QUALIFYING_DRAWS,
   ...EURO_QUALIFYING_DRAWS,
   ...CONTINENTAL_QUALIFYING_DRAWS,
@@ -40,6 +43,7 @@ const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
 ];
 
 const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
+  ...earlyFinals,
   // === FIFA WORLD CUP FINALS (ALL 23 EDITIONS: 1930–2026) ===
   {
     mode: 'FINALS',

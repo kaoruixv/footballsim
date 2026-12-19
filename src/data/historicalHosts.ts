@@ -5,6 +5,7 @@ export type HistoricalHostEntry = string | string[];
 // Real historical hosts by (CompetitionType, year), including co-hosted tournaments
 export const HISTORICAL_HOSTS: Partial<Record<CompetitionType, Record<number, HistoricalHostEntry>>> = {
   WORLD_CUP: {
+    1910: 'switzerland', 1914: 'argentina', 1922: 'netherlands', 1926: 'uruguay',
     1930: 'uruguay',
     1934: 'italy',
     1938: 'france',

@@ -511,6 +511,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  worldCup1930Mode?: 'HISTORICAL_DRAW' | 'SEEDED_POTS';
   chaosLevel: number;
   hostAdvantage: number;
   goalRateMultiplier: number;

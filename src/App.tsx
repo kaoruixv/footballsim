@@ -58,7 +58,7 @@ import {
   computeNationsLeagueStandings,
   createCustomTournamentFromTemplate,
   createInitialState,
-  resolve1954Playoffs,
+  resolveFinalsGroupPlayoffs,
   createTournament,
   drawQualificationPlayoffs,
   exportChronicleMarkdown,
@@ -87,6 +87,7 @@ import {
 import {
   getScheduledActivitiesForYear,
   getScheduledCompetitionsForYear,
+  worldCup1930Mode,
   isCompetitionEnabledInSettings,
   resolveWorldCupSizeForYear,
 } from './engine/schedule';
@@ -272,6 +273,11 @@ export default function App() {
       return ev;
     });
 
+    if ((draft.startYear ?? draft.currentYear) <= 1918 && targetYear >= 1918 &&
+        events.some(e => e.id === 'm_ww1_1914' && e.enabled) &&
+        !chronicle.some(entry => entry.id === 'wc_1918_cancelled')) {
+      chronicle.push({id:'wc_1918_cancelled',year:1918,kind:'MILESTONE',title:'1918 World Cup cancelled',summary:'World War I interrupted the four-year tournament cycle.'});
+    }
     const synced = syncFifaAffiliations(nations, targetYear, draft.settings.autoJoinByFifaYear);
     nations = synced.updatedNations;
     if (synced.newlyJoined.length > 0) {
@@ -550,7 +556,7 @@ export default function App() {
       const warActive = cur.events.some(
           (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
         );
-      if (warActive) continue;
+      if (warActive && y !== 1914) continue;
       
       const scheduled = getScheduledCompetitionsForYear(
         y,
@@ -564,6 +570,7 @@ export default function App() {
       );
 
       for (const comp of scheduled) {
+          if (warActive && comp !== 'WORLD_CUP') continue;
         if (
           cur.tournaments.some((tr) => tr.year === y && tr.type === comp) ||
           (cur.ongoingTournaments ?? []).some((tr) => tr.year === y && tr.type === comp) ||
@@ -580,7 +587,7 @@ export default function App() {
           undefined,
           competitionSupportsQualifiersInYear(comp, y),
           recentHosts,
-          'SEEDED_POTS',
+          comp === 'WORLD_CUP' && y === 1930 ? worldCup1930Mode(cur) : 'SEEDED_POTS',
           undefined,
           [],
           cur.tournaments
@@ -665,7 +672,7 @@ export default function App() {
         const warActive = cur.events.some(
             (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
           );
-        if (warActive) continue;
+        if (warActive && y !== 1914) continue;
 
         
         const scheduled = getScheduledCompetitionsForYear(
@@ -675,6 +682,7 @@ export default function App() {
           cur.startYear, cur.settings.ignoreWw2Pause
         ).filter((c) => !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause));
         for (const comp of scheduled) {
+          if (warActive && comp !== 'WORLD_CUP') continue;
           const enabledInCal = isCompetitionEnabledInSettings(comp, cur.settings);
           if (!enabledInCal && cur.settings.autoSimDisabledToArchive === false) continue;
           if (enabledInCal && !autoCycleComps.has(comp)) continue;
@@ -693,7 +701,7 @@ export default function App() {
             undefined,
             competitionSupportsQualifiersInYear(comp, y),
             recentHosts,
-            'SEEDED_POTS',
+            comp === 'WORLD_CUP' && y === 1930 ? worldCup1930Mode(cur) : 'SEEDED_POTS',
             explicitSz,
             [],
             cur.tournaments
@@ -1046,7 +1054,7 @@ export default function App() {
         return { ...g, matches };
       });
 
-      return { ...prev, nations, activeTournament: { ...nextT, groups: resolve1954Playoffs(updatedGroups, t, nations, prev.settings) } };
+      return { ...prev, nations, activeTournament: { ...nextT, groups: resolveFinalsGroupPlayoffs(updatedGroups, t, nations, prev.settings) } };
     });
   };
 
@@ -1072,7 +1080,7 @@ export default function App() {
         }),
       }));
 
-      return { ...prev, nations, activeTournament: { ...nextT, groups: resolve1954Playoffs(updatedGroups, t, nations, prev.settings) } };
+      return { ...prev, nations, activeTournament: { ...nextT, groups: resolveFinalsGroupPlayoffs(updatedGroups, t, nations, prev.settings) } };
     });
   };
 
@@ -1323,11 +1331,15 @@ export default function App() {
       }
 
       const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
+      if (activity.type === 'WORLD_CUP' && activity.finalsYear === 1918 && withEvents.events.some(e=>e.id==='m_ww1_1914' && e.enabled)) {
+        showToast('The 1918 World Cup was cancelled during World War I.');
+        return withEvents;
+      }
       const withQuals = activity.phase === 'QUALIFYING';
       const hasHistorical = withQuals
         ? Boolean(getHistoricalQualifyingDraw(activity.type, activity.finalsYear))
         : Boolean(getHistoricalFinalsDraw(activity.type, activity.finalsYear));
-      const dMode: DrawMode = hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
+      const dMode: DrawMode = activity.type === 'WORLD_CUP' && activity.finalsYear === 1930 ? worldCup1930Mode(withEvents) : hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
       const activeCount = Object.values(withEvents.nations).filter((n) => n.active).length;
       const wcSize =
         activity.type === 'WORLD_CUP' && dMode !== 'HISTORICAL_DRAW'

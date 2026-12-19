@@ -24,6 +24,9 @@ function renderCustomSvg(
   clipUid: string
 ): React.ReactNode | null {
   // === ERA-ACCURATE HISTORICAL FLAGS FOR CONTINUOUS NATIONS ===
+  if (id === 'finland' && year !== undefined && year < 1918) {
+    return <svg viewBox="0 0 60 40" className="h-full w-full"><rect width="60" height="40" fill="white"/><rect y="13.33" width="60" height="13.34" fill="#0039a6"/><rect y="26.67" width="60" height="13.33" fill="#d52b1e"/></svg>;
+  }
   if (id === 'germany' && year !== undefined && year <= 1918) {
     // German Empire Black-White-Red (1904-1918)
     return (

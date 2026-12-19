@@ -18,4 +18,4 @@ Austria and Hungary are drawn from the dissolved LAND districts of the 1910 Aust
 https://services8.arcgis.com/UN2BoTelitQIJWcd/ArcGIS/rest/services/Austro_Hungarian_Empire_1910_v_1_0/FeatureServer/53
 1918–1922 uses a representative 1920 Central European snapshot. The interwar Soviet outline uses Historical Basemaps 1938, and Mandatory Palestine uses its 1930 layer.
 The Dutch East Indies use the Indonesian archipelago outline from Natural Earth. The Vietnamese demarcation approximates the Ben Hai line at world-map scale. Cyprus combines both atlas geometries into one football territory.
-Small-island markers use total association area below Jamaica's approximately 10,990 square kilometres, including island territories in the game's roster. Pins sit on land and remain available at world scale.
+Small-island markers use the largest island, with Trinidad island (approximately 4,768 square kilometres) as the strict cutoff. Historical associations and continental microstates retain location markers.

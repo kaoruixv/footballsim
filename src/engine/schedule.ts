@@ -65,6 +65,11 @@ const ALL_COMPETITIONS: CompetitionType[] = [
   'CECAFA_CUP',
 ];
 
+export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>) {
+  return state.settings.worldCup1930Mode ?? (state.tournaments.some(t => t.type === 'WORLD_CUP' && t.year < 1930)
+    ? 'SEEDED_POTS' : 'HISTORICAL_DRAW');
+}
+
 export function isCompetitionScheduledInYear(
   type: CompetitionType,
   year: number,
@@ -435,7 +440,7 @@ export function getScheduledActivitiesForYear(
       if (disabledSet.has(comp)) continue;
       if (seenUpcoming.has(comp)) continue;
       if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2)) continue;
-      if (comp === 'WORLD_CUP' && futureY === 1930) continue;
+      if (comp === 'WORLD_CUP' && [1910,1930].includes(futureY)) continue;
       if (comp === 'OLYMPICS' && futureY <= 1952) continue;
       const win = getCompetitionCalendarWindow(comp, futureY);
       if (comp === 'NATIONS_LEAGUE') {
@@ -561,7 +566,7 @@ export function resolveWorldCupSizeForYear(
   }
   // HISTORICAL_ERA
   const raw: TournamentSize =
-    year <= 1914
+    year === 1910 || year === 1914 ? 16 : year < 1910
       ? eligibleCount < 20
         ? 8
         : 12

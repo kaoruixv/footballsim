@@ -474,12 +474,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const renderedNationIds = new Set(shapes.map((s) => s.nationId));
     const pins: Array<{ nationId: string; x: number; y: number }> = [];
     for (const nat of Object.values(state.nations)) {
-      if (!nat.active && !mapPins[nat.id]) continue;
+      if (!nat.active) continue;
       if (wholeIreland && ['ireland','n_ireland'].includes(nat.id)) continue;
       const anchor = mapPins[nat.id];
       if (renderedNationIds.has(nat.id) && !anchor) continue;
       // Only place missing territories at a known national location.
-      const coords = anchor ?? knownNationLocation(nat.id);
+      const coords = anchor ?? (nat.isHistorical ? knownNationLocation(nat.id) : undefined);
       if (!coords) continue;
       const pt = projection(coords);
       if (pt) pins.push({ nationId: nat.id, x: pt[0], y: pt[1] });
