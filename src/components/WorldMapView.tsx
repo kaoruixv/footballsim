@@ -1,3 +1,7 @@
+import homeNations from '../data/boundaries/britain.json';
+import imperialEurope from '../data/boundaries/1914.json';
+import interwarEurope from '../data/boundaries/1930.json';
+import dividedGermany from '../data/boundaries/1960.json';
 import { wartimeAbsence } from '../engine/wartime';
 import React, { useMemo, useRef, useState } from 'react';
 import {
@@ -321,6 +325,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       (n) => n.active && n.constituentIds && n.constituentIds.length > 0
     );
     for (const sup of activeSuperstates) {
+      if (sup.id === 'ireland_united' || (sup.id === 'west_germany' && state.currentYear >= 1949 && state.currentYear < 1990)
+        || (sup.id === 'rus_emp' && state.currentYear < 1918)) continue;
       const members = expandConstituents(sup.id);
       const supGeoms: (typeof geoms)[number][] = [];
       const supIsos: string[] = [];
@@ -361,44 +367,34 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
     const clipDefs: { id: string; d: string }[] = [];
 
-    if (!consumedIsos.has('826') && featByIso.has('826')) {
-      const ukFeat = featByIso.get('826')!;
-      const ukD = pathGen(ukFeat as never) ?? '';
-      if (ukD && (state.nations['scotland']?.active || state.nations['wales']?.active || state.nations['n_ireland']?.active)) {
-        consumedIsos.add('826');
-        const scotBox: [number, number][] = [[-9, 55.15], [-1, 55.15], [-1, 61.5], [-9, 61.5]];
-        const nirBox: [number, number][] = [[-8.6, 53.9], [-5.3, 53.9], [-5.3, 55.4], [-8.6, 55.4]];
-        const walBox: [number, number][] = [[-5.6, 51.3], [-2.75, 51.3], [-2.75, 53.5], [-5.6, 53.5]];
-        const engBox: [number, number][] = [[-6.5, 49.8], [2.2, 49.8], [2.2, 55.8], [-2.75, 55.8], [-2.75, 51.3], [-6.5, 51.3]];
-        clipDefs.push(
-          { id: 'clip_scotland', d: polyPath(scotBox) },
-          { id: 'clip_nir', d: polyPath(nirBox) },
-          { id: 'clip_wales', d: polyPath(walBox) },
-          { id: 'clip_england', d: polyPath(engBox) }
-        );
-        const nirNationId = state.nations['ireland_united']?.active ? 'ireland_united' : 'n_ireland';
-        shapes.push(
-          { key: 'uk_eng', nationId: 'england', d: ukD, clipId: 'clip_england', centroid: projection([-1.5, 52.5]) as [number, number] },
-          { key: 'uk_sco', nationId: 'scotland', d: ukD, clipId: 'clip_scotland', centroid: projection([-4.2, 56.8]) as [number, number] },
-          { key: 'uk_wal', nationId: 'wales', d: ukD, clipId: 'clip_wales', centroid: projection([-3.8, 52.3]) as [number, number] },
-          { key: 'uk_nir', nationId: nirNationId, d: ukD, clipId: 'clip_nir', centroid: projection([-6.7, 54.6]) as [number, number] }
-        );
-      }
+    const addBoundary = (key: string, nationId: string, geometry: unknown) => {
+      const d = pathGen(geometry as GeoJSON.Geometry);
+      if (d) shapes.push({ key, nationId, d, centroid: pathGen.centroid(geometry as GeoJSON.Geometry) });
+    };
+    const year = state.currentYear;
+    // Year-level borders for independence and partition in Asia and Africa.
+    const regionalUnions: [string, string[], boolean][] = [
+      ['pakistan', ['586', '050'], year >= 1947 && year < 1971],
+      ['sudan', ['729', '728'], year < 2011],
+      ['ethiopia', ['231', '232'], year >= 1952 && year < 1993],
+    ];
+    for (const [id, codes, applies] of regionalUnions) {
+      if (!applies || codes.some(code => consumedIsos.has(code) || !geomByIso.has(code))) continue;
+      const region = merge(topo as never, codes.map(code => geomByIso.get(code)) as never);
+      codes.forEach(code => consumedIsos.add(code));
+      addBoundary('region_' + id, id, region);
     }
-
-    if (!consumedIsos.has('276') && featByIso.has('276') && state.nations['west_germany']?.active && state.nations['east_germany']?.active) {
-      const gerFeat = featByIso.get('276')!;
-      const gerD = pathGen(gerFeat as never) ?? '';
-      if (gerD) {
-        consumedIsos.add('276');
-        const westBox: [number, number][] = [[5.5, 47.0], [10.8, 47.0], [11.2, 54.5], [5.5, 54.5]];
-        const eastBox: [number, number][] = [[10.8, 47.0], [15.5, 47.0], [15.5, 55.0], [11.2, 54.5]];
-        clipDefs.push({ id: 'clip_wger', d: polyPath(westBox) }, { id: 'clip_eger', d: polyPath(eastBox) });
-        shapes.push(
-          { key: 'ger_w', nationId: 'west_germany', d: gerD, clipId: 'clip_wger', centroid: projection([8.8, 50.8]) as [number, number] },
-          { key: 'ger_e', nationId: 'east_germany', d: gerD, clipId: 'clip_eger', centroid: projection([12.6, 52.2]) as [number, number] }
-        );
-      }
+    const wholeIreland = year < 1922 || Boolean(state.nations.ireland_united?.active);
+    consumedIsos.add('826');
+    consumedIsos.add('372');
+    for (const [id, geometry] of Object.entries(homeNations)) {
+      if (wholeIreland ? ['ireland', 'n_ireland'].includes(id) : id === 'ireland_united') continue;
+      addBoundary('home_' + id, id, geometry);
+    }
+    const splitGermany = year >= 1949 && year < 1990;
+    if (splitGermany) {
+      consumedIsos.add('276');
+      for (const [id, geometry] of Object.entries(dividedGermany)) addBoundary('de_' + id, id, geometry);
     }
 
     if (!consumedIsos.has('887') && featByIso.has('887') && state.nations['north_yemen']?.active && state.nations['south_yemen']?.active) {
@@ -439,11 +435,34 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       });
     }
 
+    // Draw period frontiers above the base atlas. Keep the whole empire independent
+    // of FIFA admission dates and give separate associations their own map pins.
+    const period = year < 1918 ? imperialEurope : year >= 1923 && year < 1939 ? interwarEurope : undefined;
+    if (period) {
+      const ids = new Set(Object.keys(period));
+      if (year < 1918) {
+        for (const id of ['russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
+          'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan','austria','hungary','czechia','slovakia','slovenia','croatia','bosnia']) ids.add(id);
+      }
+      // Keep France's overseas polygons supplied by the modern atlas.
+      ids.delete('france');
+      for (let i = shapes.length - 1; i >= 0; i--) {
+        if (ids.has(shapes[i].nationId)) shapes.splice(i, 1);
+      }
+      for (const [id, geometry] of Object.entries(period)) addBoundary('period_' + id, id, geometry);
+    }
+    // Custom unions retain selection and colour on their members' actual outlines.
+    for (const sup of activeSuperstates.filter(n => !n.isHistorical)) {
+      const members = new Set(expandConstituents(sup.id));
+      for (const shape of shapes) if (members.has(shape.nationId)) shape.nationId = sup.id;
+    }
+
     // 4. Small island / microstate pins for active FIFA nations without a polygon
     const renderedNationIds = new Set(shapes.map((s) => s.nationId));
     const pins: Array<{ nationId: string; x: number; y: number }> = [];
     for (const nat of Object.values(state.nations)) {
       if (!nat.active) continue;
+      if (wholeIreland && ['ireland','n_ireland'].includes(nat.id)) continue;
       if (renderedNationIds.has(nat.id) && !['gibraltar', 'san_marino', 'andorra', 'malta', 'liechtenstein', 'luxembourg'].includes(nat.id)) continue;
       const geo = getNationGeography(nat);
       const pt = projection([geo.lng, geo.lat]);
@@ -859,6 +878,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </g>
         </svg>
 
+        {hovered && ['habsburg', 'danzig'].includes(hovered.nationId) && (
+          <div className="pointer-events-none fixed z-40 rounded bg-[#141724] px-3 py-2 text-xs text-white"
+            style={{ left: hovered.x + 14, top: hovered.y + 14 }}>
+            {hovered.nationId === 'habsburg' ? 'Austria-Hungary · separate football associations' : 'Free City of Danzig'}
+          </div>
+        )}
         {/* Hover Tooltip */}
         {hoveredNation && (
           <div
@@ -962,6 +987,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </>
         )}
       </div>
+      <p className="text-[10px] text-[#8c95b2]">Football associations · European frontiers use regional period snapshots.
+        {' '}<a className="underline" href="./boundaries/SOURCES.txt" target="_blank" rel="noreferrer">Map sources and dates</a>
+      </p>
     </div>
   );
 };

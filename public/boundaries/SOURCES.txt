@@ -1,0 +1,14 @@
+British and Irish football territories use Natural Earth 1:50m Admin 0 Map Subunits (public domain). The pre-partition island outline combines the Ireland and Northern Ireland polygons.
+https://www.naturalearthdata.com/
+
+Historical geometry adapted from Andrea Ourednik and contributors, Historical Basemaps.
+https://github.com/aourednik/historical-basemaps
+The 1914, 1930 and 1960 GeoJSON extracts retain GPL-3.0 licensing; see LICENSE alongside this file. Coordinates rounded and grouped by association for display.
+Editable data: https://github.com/kaoruixv/footballsim/tree/main/src/data/boundaries
+
+The game uses representative regional boundaries at world-map scale:
+1904–1917: selected European states and the Russian Empire from the 1914 snapshot.
+1923–1938: selected Central and Eastern European states from the 1930 snapshot.
+1949–1989: East and West Germany from the 1960 snapshot.
+Elsewhere the base map uses present-day coastlines and the simulator's historical associations. Transition years, wartime occupations, small enclaves and treaty changes within a snapshot period are approximate.
+Regional unions use the base atlas for Pakistan including its eastern wing (1947–1970), Sudan before South Sudan's independence (through 2010), and Ethiopia including Eritrea (1952–1992). Transition years use the year-end arrangement.
