@@ -174,7 +174,7 @@ export function getNationGeography(nation: Nation): NationGeoProfile {
   };
 }
 
-export function computeDistanceKm(a: NationGeoProfile, b: NationGeoProfile): number {
+export function computeDistanceKm(a: Pick<NationGeoProfile,"lat"|"lng">, b: Pick<NationGeoProfile,"lat"|"lng">): number {
   const R = 6371;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(b.lat - a.lat);
@@ -199,6 +199,15 @@ const ALT_VENUE_PENALTY: Record<AltitudeTier, number> = {
   EXTREME: 45,
 };
 
+function travelCost(distance: number, oceanCrossing: boolean, year: number, strength: number) {
+  // Gameplay calibration: the same long journey becomes cheaper as air travel develops.
+  const progress = Math.min(1, Math.max(0, (year - 1938) / 60));
+  const localCost = Math.min(32, distance / 180);
+  const overseasCost = oceanCrossing ? Math.min(65, distance / 150) : 0;
+  const eraFactor = Math.pow(0.13, progress);
+  return Math.round((localCost + overseasCost) * eraFactor * strength / 48);
+}
+
 export function computeTravelPenaltyElo(
   team: Nation,
   venueNation: Nation,
@@ -211,22 +220,7 @@ export function computeTravelPenaltyElo(
   const dist = computeDistanceKm(tg, vg);
   const crossOcean = tg.oceanicGroup !== vg.oceanicGroup;
 
-  // Base steamship-era curve (1904-1938): up to ~52 Elo on long transoceanic voyages
-  let raw = 0;
-  if (dist < 1800 && !crossOcean) {
-    raw = 2;
-  } else if (dist < 4500 && !crossOcean) {
-    raw = 14 + ((dist - 1800) / 2700) * 14;
-  } else if (crossOcean || dist >= 6500) {
-    raw = Math.min(52, 34 + (Math.min(dist, 16000) / 16000) * 18);
-  } else {
-    raw = 28;
-  }
-
-  const eraMult =
-    year <= 1938 ? 1.0 : year <= 1966 ? 0.58 : year <= 1994 ? 0.34 : 0.18;
-  const hostScale = Math.min(1.5, Math.max(0.2, baseHostAdv / 75));
-  return Math.round(raw * eraMult * hostScale);
+  return travelCost(dist, crossOcean, year, baseHostAdv);
 }
 
 export function computeDynamicEnvironmentDelta(
@@ -277,6 +271,7 @@ export function computeEnvironmentDeltaForVenue(
   team: Nation,
   venue: {
     nationId: string;
+    oceanicGroup?: OceanicGroup;
     lat: number;
     lng: number;
     altitude: AltitudeTier;
@@ -292,32 +287,14 @@ export function computeEnvironmentDeltaForVenue(
   const vg: NationGeoProfile = {
     lat: venue.lat,
     lng: venue.lng,
-    oceanicGroup:
-      venue.lng < -30
-        ? 'AMERICAS'
-        : venue.lng > 110 && venue.lat < 0
-          ? 'OCEANIA'
-          : 'EURASIA_AFRICA',
+    oceanicGroup: venue.oceanicGroup ?? GEO_OVERRIDES[venue.nationId]?.oceanicGroup ?? 'EURASIA_AFRICA',
     altitude: venue.altitude,
     climate: venue.climate,
   };
   const dist = computeDistanceKm(tg, vg);
   const crossOcean = tg.oceanicGroup !== vg.oceanicGroup;
 
-  let raw = 0;
-  if (dist < 1800 && !crossOcean) {
-    raw = 2;
-  } else if (dist < 4500 && !crossOcean) {
-    raw = 14 + ((dist - 1800) / 2700) * 14;
-  } else if (crossOcean || dist >= 6500) {
-    raw = Math.min(52, 34 + (Math.min(dist, 16000) / 16000) * 18);
-  } else {
-    raw = 28;
-  }
-  const eraMult =
-    year <= 1938 ? 1.0 : year <= 1966 ? 0.58 : year <= 1994 ? 0.34 : 0.18;
-  const hostScale = Math.min(1.5, Math.max(0.2, baseHostAdv / 75));
-  const travelPenalty = Math.round(raw * eraMult * hostScale);
+  const travelPenalty = travelCost(dist, crossOcean, year, baseHostAdv);
 
   let altitudePenalty = 0;
   const vAlt = ALT_RANK[vg.altitude];

@@ -1,3 +1,4 @@
+import { MatchTravel } from './MatchTravel';
 import { wartimeCancellation } from '../engine/wartime';
 import React, { useEffect, useState } from 'react';
 import {
@@ -4821,6 +4822,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               </div>
 
+              <MatchTravel match={liveEditingMatch} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
               {/* Head-to-Head Strip */}
               {h2h && h2h.played > 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3 py-2 text-[11px] text-[#8c95b2]">

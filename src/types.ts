@@ -281,6 +281,7 @@ export interface Match {
   cards?: CardEvent[];
   stats?: MatchStats;
   venueName?: string;
+  travelStrength?: number;
   venueCity?: string;
 }
 

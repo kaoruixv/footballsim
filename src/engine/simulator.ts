@@ -1,3 +1,4 @@
+import { matchVenue } from './matchVenue';
 import { wartimeCancellation, wartimeAbsence } from './wartime';
 import {
   ChronicleEntry,
@@ -33,12 +34,8 @@ import {
   HistoricalKnockoutPairSpec,
 } from '../data/historicalDraws';
 import { getHistoricalHostIds } from '../data/historicalHosts';
-import {
-  computeDynamicEnvironmentDelta,
-  computeEnvironmentDeltaForVenue,
-  selectEarlyInvitedParticipants,
-} from '../data/geography';
-import { getStadiumDisplayName, pickStadiumForMatch } from '../data/stadiums';
+import { selectEarlyInvitedParticipants } from '../data/geography';
+import { getStadiumDisplayName } from '../data/stadiums';
 import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
 import {
   computeNationPrestige,
@@ -1047,33 +1044,10 @@ export function simulateMatch(
 
   const chaosCompression = 1 - (settings.chaosLevel / 100) * 0.30;
   const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
-  const isQual = match.stage === 'QUAL';
-  const venueNation = isQual
-    ? home
-    : hostSet.has(home.id)
-      ? home
-      : hostSet.has(away.id)
-        ? away
-        : nations[Array.from(hostSet)[0]] ?? home;
-  const stadium = pickStadiumForMatch(
-    venueNation,
-    Array.from(hostSet),
-    nations,
-    effYear,
-    match.stage,
-    match.id,
-    isQual
-  );
-  const homeEnv = computeEnvironmentDeltaForVenue(home, stadium, effYear, settings.hostAdvantage);
-  const awayEnv = computeEnvironmentDeltaForVenue(away, stadium, effYear, settings.hostAdvantage);
-  const homeDirectBonus = isQual
-    ? Math.round(settings.hostAdvantage * 0.75)
-    : hostSet.has(home.id)
-      ? settings.hostAdvantage
-      : 0;
-  const awayDirectBonus = isQual ? 0 : hostSet.has(away.id) ? settings.hostAdvantage : 0;
-  const homeHostBonus = homeDirectBonus - homeEnv.totalPenalty;
-  const awayHostBonus = awayDirectBonus - awayEnv.totalPenalty;
+  const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage);
+  const stadium = venue.stadium;
+  const homeHostBonus = venue.home.net;
+  const awayHostBonus = venue.away.net;
 
   // Pedigree composure in Finals knockouts (historic pedigree & experience handle pressure better)
   const isFinalsKo = isKnockout && match.stage !== 'PLAYOFF' && match.stage !== 'QUAL';
@@ -1442,6 +1416,7 @@ export function simulateMatch(
       stats: anchoredStats,
       venueName: getStadiumDisplayName(stadium, effYear),
       venueCity: stadium.city,
+      travelStrength: settings.hostAdvantage,
     },
     eloDeltaHome,
     eloDeltaAway,
@@ -1626,16 +1601,10 @@ export function regenerateMatchForFixedScore(
   const baseHomeElo = home.elo - (match.eloDeltaHome ?? 0);
   const baseAwayElo = away.elo - (match.eloDeltaAway ?? 0);
 
-  const hostSet = new Set(Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds]);
-  const isQual = match.stage === 'QUAL';
-  const homeHostBonus = isQual
-    ? Math.round(settings.hostAdvantage * 0.75)
-    : hostSet.has(home.id)
-      ? settings.hostAdvantage
-      : 0;
-  const awayHostBonus = isQual ? 0 : hostSet.has(away.id) ? settings.hostAdvantage : 0;
-  const effHome = baseHomeElo + homeHostBonus;
-  const effAway = baseAwayElo + awayHostBonus;
+  const strength = match.travelStrength ?? settings.hostAdvantage;
+  const venue = matchVenue(match, nations, Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds], match.matchYear ?? year, strength);
+  const effHome = baseHomeElo + venue.home.net;
+  const effAway = baseAwayElo + venue.away.net;
 
   const wentToExtraTime =
     isKnockout &&
@@ -1689,6 +1658,9 @@ export function regenerateMatchForFixedScore(
   return {
     updatedMatch: {
       ...match,
+      travelStrength: strength,
+      venueName: getStadiumDisplayName(venue.stadium, effYear),
+      venueCity: venue.stadium.city,
       homeScore,
       awayScore,
       homePen,
