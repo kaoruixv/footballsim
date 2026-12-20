@@ -54,6 +54,9 @@ import {
   COMPETITION_META,
   competitionSupportsQualifiersInYear,
   computeGroupStandings,
+  afcThirdRoundEntrants,
+  computeNormalizedPlaceRanking,
+  extractZoneSlotOutcomes,
   computeHeadToHead,
   computeNationsLeagueStandings,
   computeTournamentLeaderboards,
@@ -3320,6 +3323,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const displayedRound = inspectedEntry ? inspectedEntry.round : activeRoundNum;
                     const stType = zone.zoneStageType ?? 'STANDARD';
 
+                    const legacyAfcFinalGroups = displayedRound === 3 &&
+                      ['AFC_2006', 'AFC_2010_14', 'AFC_WC_32'].includes(stType);
+                    const afcMixedRound = legacyAfcFinalGroups ||
+                      (stType === 'AFC_2026' && [3, 4].includes(displayedRound));
+                    const cafRunnerRace = stType === 'CAF_2026' && displayedRound === 1;
+                    const concacafRunnerRace = stType === 'CONCACAF_2026' && displayedRound === 3;
+                    const playoffDestination = cafRunnerRace ? 'Advance to CAF playoff'
+                      : concacafRunnerRace ? 'Advance to intercontinental playoff'
+                      : legacyAfcFinalGroups ? 'Advance to AFC Round 4 playoff'
+                      : afcMixedRound ? `Advance to AFC Round ${displayedRound + 1}` : 'Advance to play-offs';
+
+                    const afcRunnerUpRace = stType === 'AFC_WC_32' && displayedRound === 2 && gCount === 8;
                     let groupDirectCutoff = 1;
                     let groupPlayoffCutoff = 0;
                     let groupIcCutoff = 0;
@@ -3361,14 +3376,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       groupPlayoffCutoff = 2;
                       groupRuleHint = '1st direct · Best 2nds PO';
                     } else if (
+                      (stType === 'AFC_2010_14' && displayedRound === 2) ||
                       (stType === 'AFC_2026' && displayedRound === 2) ||
                       (stType === 'CONCACAF_2026' && displayedRound === 2) ||
-                      (stType === 'OFC_2026' && displayedRound === 2) ||
+                      (stType === 'OFC_2026' && displayedRound === 3) ||
                       (stType === 'AFC_WC_32' && displayedRound === 2)
                     ) {
                       groupDirectCutoff = 2;
                       groupPlayoffCutoff = 0;
                       groupRuleHint = 'Top 2 to Next Round';
+                      if (afcRunnerUpRace) {
+                        groupDirectCutoff = 1;
+                        groupPlayoffCutoff = 2;
+                        groupRuleHint = 'Group winners and four best runners-up advance';
+                      }
+                    } else if (legacyAfcFinalGroups) {
+                      groupDirectCutoff = stType === 'AFC_WC_32' ? Math.max(1, Math.floor(directCount / 2)) : 2;
+                      groupPlayoffCutoff = groupDirectCutoff + 1;
+                      groupRuleHint = `Top ${groupDirectCutoff} qualify for World Cup · Next place to AFC Round 4 playoff`;
                     } else if (stType === 'AFC_2026' && displayedRound === 3) {
                       groupDirectCutoff = 2;
                       groupPlayoffCutoff = 4;
@@ -3376,7 +3401,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     } else if (stType === 'AFC_2026' && displayedRound === 4) {
                       groupDirectCutoff = 1;
                       groupPlayoffCutoff = 2;
-                      groupRuleHint = '1st direct · Best 2nd IC PO';
+                      groupRuleHint = '1st qualifies for World Cup · 2nd to AFC Round 5';
                     } else if (stType === 'CONCACAF_2026' && displayedRound === 3) {
                       groupDirectCutoff = 1;
                       groupPlayoffCutoff = 2;
@@ -3515,7 +3540,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       ruRows.slice(0, bestRunnerUpSlots).forEach((r) => bestRunnerUpSet.add(r.nationId));
                     }
 
-                    const directQualifiesForFinals =
+                    const directQualifiesForFinals = afcMixedRound ||
                       displayedRound >= totalRoundNum ||
                       (displayedRound === 1 &&
                         (stType === 'UEFA_2026' ||
@@ -3533,10 +3558,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       },
                     ];
                     if (groupPlayoffCutoff > groupDirectCutoff) {
-                      if (isBestRunnerUpFormat) {
+                      if ((cafRunnerRace || concacafRunnerRace) && !allZoneGroupsDone) {
+                        qualAnnotations.push({kind: 'BUBBLE', text: 'Best runner-up race'});
+                      } else if (afcRunnerUpRace) {
+                        qualAnnotations.push({kind: 'BUBBLE', text: 'Four best runners-up advance'});
+                      } else if (isBestRunnerUpFormat) {
                         qualAnnotations.push({ kind: 'BUBBLE', text: `Best Runners-Up Race (Top ${bestRunnerUpSlots})` });
                       } else {
-                        qualAnnotations.push({ kind: 'PLAYOFF', text: 'Advance to Play-offs' });
+                        qualAnnotations.push({ kind: 'PLAYOFF', text: playoffDestination });
                       }
                     }
                     if (unlPoSet.size > 0) {
@@ -3549,7 +3578,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       qualAnnotations.push({ kind: 'BUBBLE', text: 'Inter-confederation Play-offs' });
                     }
 
+                    const playoffRunners = allZoneGroupsDone && cafRunnerRace
+                      ? new Set(computeNormalizedPlaceRanking(displayGroups, 1, nations, t.year, t.type, zone.confederation).slice(0, 4))
+                      : allZoneGroupsDone && concacafRunnerRace
+                        ? new Set(extractZoneSlotOutcomes({...zone, groups: displayGroups}, nations, t.year, t.type).icPoIds) : undefined;
+                    const afcAdvancers = afcRunnerUpRace && allZoneGroupsDone
+                      ? new Set(afcThirdRoundEntrants(displayGroups, nations, t.year, t.type)) : undefined;
                     const getQualOutcome = (nationId: string, idx: number): GroupRowOutcome => {
+                      if ((cafRunnerRace || concacafRunnerRace) && idx === 1) {
+                        if (playoffRunners) return playoffRunners.has(nationId)
+                          ? {kind: 'PLAYOFF', label: playoffDestination} : {kind: 'NONE', label: ''};
+                        return {kind: 'BUBBLE', label: 'Best runner-up race'};
+                      }
+                      if (afcRunnerUpRace && idx === 1) {
+                        if (afcAdvancers) return afcAdvancers.has(nationId)
+                          ? {kind: 'DIRECT', label: 'Advance to AFC Round 3 as best runner-up'}
+                          : {kind: 'NONE', label: ''};
+                        return {kind: 'BUBBLE', label: 'Best runner-up race'};
+                      }
                       if (groupDone && displayedRound===1 && zone.playoffExclusions?.length && zone.zoneStageType==='UEFA_WC_32') {
                         const blocked=zone.playoffExclusions;
                         if(idx===0 && blocked.includes(nationId)) return {kind:'NONE',label:'Suspended before the finals'};
@@ -3563,7 +3609,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         return {kind:'DIRECT',label:'Qualified in place of '+excludedAhead.map(r=>nations[r.nationId]?.name).join(', ')+' (finals suspension)'};
                       if (zone.finalsExcludedIds?.length) idx -= standings.slice(0,idx).filter(r=>zone.finalsExcludedIds!.includes(r.nationId)).length;
                       const inQualSpot =
-                        !inspectedEntry && qualSet.size > 0
+                        !afcMixedRound && !inspectedEntry && qualSet.size > 0
                           ? qualSet.has(nationId)
                           : isClinchedForTop(nationId, idx, groupDirectCutoff);
                       if (inQualSpot) {
@@ -3587,7 +3633,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }
                           return { kind: 'BUBBLE', label: 'Best runner-up race' };
                         }
-                        return { kind: 'PLAYOFF', label: 'Advance to play-offs' };
+                        return { kind: 'PLAYOFF', label: playoffDestination };
                       }
                       if (unlPoSet.has(nationId)) {
                         return {

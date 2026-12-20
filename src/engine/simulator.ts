@@ -4691,7 +4691,7 @@ function drawSeededGroups(
   };
 }
 
-function computeNormalizedPlaceRanking(
+export function computeNormalizedPlaceRanking(
   groups: TournamentGroup[],
   placeIdx: number,
   nations: Record<string, Nation>,
@@ -4775,6 +4775,16 @@ function rankStandingsOfGroups(
     }
   }
   return ranked;
+}
+
+export function afcThirdRoundEntrants(
+  groups: TournamentGroup[], nations: Record<string, Nation>, year: number, competition: CompetitionType
+): string[] {
+  if (year === 2018 && groups.length === 8) {
+    const winners = groups.map(group => computeGroupStandings(group, nations, year, competition, 'AFC')[0].nationId);
+    return [...winners, ...computeNormalizedPlaceRanking(groups, 1, nations, year, competition, 'AFC')].slice(0, 12);
+  }
+  return rankStandingsOfGroups(groups, nations, year, competition, 'AFC').slice(0, 12);
 }
 
 export function extractZoneSlotOutcomes(
@@ -5585,12 +5595,7 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'CAF_2026') {
     if (curRound === 1) {
       const groupWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
-      const runners = standings
-        .map((s) => s[1])
-        .filter(Boolean)
-        .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
-        .slice(0, 4)
-        .map((row) => row.nationId);
+      const runners = computeNormalizedPlaceRanking(zone.groups, 1, nations, year, competitionType, zone.confederation).slice(0, 4);
       const semis = [
         { name: 'CAF Playoff Semi 1', ids: [runners[0], runners[3]].filter(Boolean) },
         { name: 'CAF Playoff Semi 2', ids: [runners[1], runners[2]].filter(Boolean) },
@@ -5858,11 +5863,7 @@ function advanceQualificationZoneRoundImpl(
       };
     }
     if (curRound === 2) {
-      const r2Ranked = year === 2018 && zone.groups.length === 8
-        ? [...standings.map(rows => rows[0].nationId),
-          ...computeNormalizedPlaceRanking(zone.groups,1,nations,year,competitionType,zone.confederation)]
-        : rankStandingsOfGroups(zone.groups, nations, year, competitionType, zone.confederation);
-      const r3Pool = toNations(r2Ranked).slice(0, 12);
+      const r3Pool = toNations(afcThirdRoundEntrants(zone.groups, nations, year, competitionType));
       const drawn = drawSeededGroups(
         r3Pool,
         `${baseKey}_r3`,

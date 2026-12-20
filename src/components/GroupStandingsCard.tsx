@@ -188,6 +188,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
 
               return (
                 <tr
+                  data-nation-id={row.nationId}
                   key={row.nationId}
                   className={
                     isSelected

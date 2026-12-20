@@ -15,7 +15,7 @@ Build a playable alternate-history international football simulator spanning ear
 
 ## 3. Settled Decisions (Source of Truth)
 
-- Live game https://kaoruixv.github.io/footballsim/ . Repository https://github.com/kaoruixv/footballsim . Beta 0.7.3 corrects the 2006 qualifying group tiebreaker. The package.json version is not the displayed release version.
+- Live game https://kaoruixv.github.io/footballsim/ . Repository https://github.com/kaoruixv/footballsim . Beta 0.7.4 corrects qualifying standings highlights and destinations. The package.json version is not the displayed release version.
 - Work in the actual Git checkout `work/release` relative to the enclosing workspace. `outputs/footballsim` is a delivery mirror. Original imported project was `/Users/kaoru/.gemini/antigravity/scratch/alt-football-sim/`. Check current Git status before changing anything.
 - Implemented earlier releases include transcript-inspired 1910–1926 formats, a historical 1930 versus continued 16-team timeline choice, and later real/alternative rules. Inspect current code before assuming any individual format is historically complete.
 - WWII cancellation follows the launch setting. Disabling WWII uses a fictional postwar political transition. Germany's postwar eligibility is represented. Travel/home advantage varies with era and venue factors stored in the stadium database.
@@ -63,6 +63,11 @@ Paths below are relative to the Git checkout.
 - Held-out Brier scores were 0.5698 for the current engine, 0.5624 for stronger home advantage, 0.5620 for home-adjusted Elo and 0.5625 for Elo with fitted team offsets. The paired uncertainty intervals include zero improvement. Keep historical Elo values and live engine defaults. Next, separate crowd and environmental effects, audit Bolivia and Chile by venue and dated ratings, and confirm changes on fresh fixtures outside this sample.
 - Proposed next: add a tiebreaker explanation beside a standings difference. Show the tied teams, relevant head-to-head scores or goal ratios, and the edition's comparison order. Verify it with a known tie and an edited score that reverses the order.
 - Proposed next: add Replay to this fixture. Rebuild a separate branch to the checkpoint immediately before the difference, preserving the source save and historical draw. Verify the two branches have identical prior fixtures and that editing the checkpoint affects only the new branch.
+
+- Beta 0.7.4 verifies the 2022 AFC final groups against all 60 recorded scores and the displayed rows against the four direct qualifiers and two AFC playoff teams. Other rendered-table checks cover five further AFC editions and the 2026 CAF, CONCACAF and OFC routes. CAF compares runners-up across unequal group sizes using normalized results.
+- Run `npm run calibrate:world` for the offline worldwide benchmark. It covers 6,514 held-out fixtures across 214 teams, six confederations and 1920–2025, including all 964 men's World Cup matches through 2022. See [results by decade, region and match type](docs/world-calibration-results.md) and [sample design and limitations](docs/calibration.md). The worldwide benchmark holds out decades and the South American benchmark holds out qualifying editions.
+- Worldwide Brier scores were 0.551 for the current engine, 0.546 for stronger home advantage and 0.545 for home-adjusted Elo. The stronger setting improved host win predictions from 46.2% to 52.0% against 51.8% observed. It performed worse in OFC and cross-region games. Keep current live settings until an independent test separates venue and travel effects.
+- Next calibration experiments: fit crowd strength on earlier competitive home games, then score fresh whole editions and neutral-site controls by region. Test era scoring against the 1930s–1950s goal shortfall and the draw mechanism for 300+ Elo gaps (14.8% actual versus 9.0% predicted). Audit a team's historical rating only if persistent away and neutral residuals agree with an independently dated source. Preserve the original anchor, source and validation scores for any proposed database patch.
 
 ## 6. Deferred / Backlog (Ignore Unless Relevant)
 

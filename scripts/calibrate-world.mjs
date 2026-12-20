@@ -1,0 +1,160 @@
+import assert from 'node:assert/strict';
+import {fork} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createServer} from 'vite';
+
+const trials=Number(process.argv[2] ?? 96);
+assert.ok(Number.isSafeInteger(trials) && trials>=16,'Use at least 16 trials per setting.');
+const records=readFileSync(new URL('./fixtures/calibration-world.jsonl',import.meta.url),'utf8').trim().split('\n').map(JSON.parse);
+const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+const outcome=(h,a)=>h>a ? 0 : h===a ? 1 : 2;
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function random(seed) {
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+}
+function elo(gap,adv,bonus,k) {
+  const odds=10**((gap+adv*bonus)/400);
+  const draw=k*Math.sqrt(odds);
+  return [odds,draw,1].map(v=>v/(odds+draw+1));
+}
+function fit(train) {
+  let best={loss:Infinity};
+  for(let bonus=0;bonus<=240;bonus+=10) for(let k=0.2;k<=1.81;k+=0.1) {
+    const loss=mean(train.map(m=>-Math.log(elo(m.gap,m.adv,bonus,k)[m.y])));
+    if(loss<best.loss) best={loss,bonus,k};
+  }
+  return best;
+}
+async function simulateSlice(shard) {
+  const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},appType:'custom'});
+  const originalRandom=Math.random;
+  try {
+    const load=path=>server.ssrLoadModule('/src/'+path+'.ts');
+    const {simulateMatch,getEffectiveConfederation}=await load('engine/simulator');
+    const {createCustomYearState}=await load('engine/worldBuilder');
+    const {HISTORICAL_ERA_ANCHORS,EPOCH_YEARS}=await load('data/historicalStrengths');
+    const {getActiveStadiumsForNation,setActiveCustomStadiums}=await load('data/stadiums');
+    const stateCache=new Map(), rows=[];
+    for (const [index,record] of records.entries()) {
+      if(index%4!==shard) continue;
+      const [date,h,a,host,city,kind,competition,stage,hg,ag,et]=record;
+      const year=Number(date.slice(0,4)),decade=year-year%10;
+      const epoch=EPOCH_YEARS.findLastIndex(e=>e<year);
+      assert.ok(epoch>=0 && h!==a);
+      if(!stateCache.has(year)) stateCache.set(year,createCustomYearState(year));
+      const {nations,settings}=stateCache.get(year);
+      assert.ok(nations[host] && nations[a] && nations[h],record.join(' '));
+      for (const id of [h,a]) {
+        nations[id].elo=HISTORICAL_ERA_ANCHORS[id][epoch];
+        assert.ok(Number.isFinite(nations[id].elo));
+      }
+      const conf=getEffectiveConfederation(nations[h],year);
+      const row={year,decade,kind,competition,h,a,region:conf,other:getEffectiveConfederation(nations[a],year),
+        adv:Number(host===h)-Number(host===a),gap:nations[h].elo-nations[a].elo,y:et ? 1 : outcome(hg,ag),goals:hg+ag};
+      rows.push(row);
+      if(year<1920) continue;
+      const pool=getActiveStadiumsForNation(nations[host],year,nations,[]);
+      const exact=pool.find(s=>norm(s.city)===norm(city));
+      const catalog=exact ?? pool[0];
+      // Historical associations can share a modern successor's venue; crowd
+      // advantage belongs to the association hosting this particular match.
+      const stadium=catalog.nationId===host ? catalog : {...catalog,id:'cal_'+catalog.id,nationId:host};
+      setActiveCustomStadiums([stadium]); // Make even synthetic national grounds resolvable by venueId.
+      row.city=Boolean(exact && !stadium.id.startsWith('nat_ground_'));
+      const fixture={id:'cal_'+index,stage,matchYear:year,homeId:h,awayId:a,venueId:stadium.id,
+        played:false,homeScore:null,awayScore:null};
+      const ko=kind==='World Cup knockout';
+      // ET flags reveal the regulation outcome, but not the regulation goal total.
+      row.compareGoals=!ko && !(year===1954 && kind==='World Cup group');
+      for(const model of ['engine','stronger']) {
+        Math.random=random(Math.imul(index+7,2654435761));
+        const options=model==='engine' ? settings : {...settings,hostAdvantage:96};
+        const tally=[0,0,0];let goals=0;
+        for(let n=0;n<trials;n++) {
+          const {updatedMatch:m}=simulateMatch(fixture,nations,[host],year,options,ko,competition);
+          assert.ok(m.played && Number.isInteger(m.homeScore) && Number.isInteger(m.awayScore));
+          tally[m.wentToExtraTime ? 1 : outcome(m.homeScore,m.awayScore)]++;
+          goals+=m.homeScore+m.awayScore;
+        }
+        row[model]=tally.map(t=>(t+0.5)/(trials+1.5));
+        row[model+'Goals']=goals/trials;
+        // Unbiased estimate of the underlying simulation's Brier score.
+        row[model+'Brier']=tally.reduce((total,t,i)=>{
+          const p=t/trials;
+          return total+(p-Number(i===row.y))**2-p*(1-p)/(trials-1);
+        },0);
+      }
+    }
+    return rows;
+  } finally {Math.random=originalRandom;await server.close();}
+}
+function runWorker(shard) {
+  return new Promise((resolve,reject)=>{
+    const child=fork(fileURLToPath(import.meta.url),[String(trials),String(shard)],{stdio:['ignore','inherit','inherit','ipc']});
+    let result;
+    child.once('message',rows=>{result=rows;});
+    child.once('error',reject);
+    child.once('exit',code=>code===0 && result ? resolve(result) : reject(new Error('Calibration worker failed: '+shard)));
+  });
+}
+if(process.send) {
+  process.send(await simulateSlice(Number(process.argv[3])));
+} else {
+  const all=(await Promise.all([0,1,2,3].map(runWorker))).flat().sort((a,b)=>a.year-b.year);
+  const held=all.filter(m=>m.year>=1920);
+  for(const decade of new Set(held.map(m=>m.decade))) {
+    const train=all.filter(m=>m.year<decade);
+    const {bonus,k}=fit(train);
+    for(const m of held.filter(m=>m.decade===decade)) {
+      m.elo=elo(m.gap,m.adv,bonus,k);
+      m.eloBrier=m.elo.reduce((s,p,i)=>s+(p-Number(m.y===i))**2,0);
+    }
+  }
+  const n=x=>x.toFixed(3);
+  console.log('# Worldwide calibration results\n');
+  console.log(held.length+' test fixtures, '+new Set(held.flatMap(m=>[m.h,m.a])).size+' teams, '+trials+
+    ' runs per fixture and setting ('+(held.length*trials*2).toLocaleString('en-US')+' simulations). '+held.filter(m=>m.city).length+' fixtures have a host-city stadium match.\n');
+  function table(entries) {
+    console.log('| Slice | Matches | Engine Brier | Stronger home Brier | Elo Brier | Draws actual / engine | Goals actual / engine |');
+    console.log('|---|---:|---:|---:|---:|---:|---:|');
+    for(const [label,group] of entries) {
+      if(!group.length) continue;
+      const g=group.filter(m=>m.compareGoals);
+      console.log('| '+[label,group.length,...['engine','stronger','elo'].map(model=>n(mean(group.map(m=>m[model+'Brier'])))),
+        n(mean(group.map(m=>Number(m.y===1))))+' / '+n(mean(group.map(m=>m.engine[1]))),
+        g.length ? n(mean(g.map(m=>m.goals)))+' / '+n(mean(g.map(m=>m.engineGoals))) : '—'].join(' | ')+' |');
+    }
+    console.log('');
+  }
+  const split=fn=>{
+    const groups=new Map();
+    for(const m of held) {
+      const key=fn(m);
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(m);
+    }
+    return [...groups].sort(([a],[b])=>a.localeCompare(b));
+  };
+  table([['All',held],...split(m=>m.decade+'s')]);
+  table(split(m=>m.region));
+  table(split(m=>m.kind));
+  table(split(m=>m.competition));
+  table([...split(m=>m.adv===0 ? 'Neutral' : 'Host is a participant'),...split(m=>m.region===m.other ? 'Same region' : 'Cross-region'),
+    ...split(m=>Math.abs(m.gap)<100 ? 'Elo gap under 100' : Math.abs(m.gap)<300 ? 'Elo gap 100–299' : 'Elo gap 300+')]);
+  const hosts=held.filter(m=>m.adv);
+  console.log('Host win rates (actual / engine / stronger / Elo): '+[mean(hosts.map(m=>Number(m.y===(m.adv===1?0:2)))),
+    ...['engine','stronger','elo'].map(model=>mean(hosts.map(m=>m[model][m.adv===1?0:2])))].map(n).join(' / ')+'.\n');
+  const blocks=split(m=>String(m.year)).map(([,group])=>group);
+  for(const model of ['stronger','elo']) {
+    const rng=random(64),ds=[];
+    const sums=blocks.map(b=>[b.reduce((s,m)=>s+m[model+'Brier']-m.engineBrier,0),b.length]);
+    for(let i=0;i<2000;i++) {
+      let d=0,count=0;
+      for(let j=0;j<sums.length;j++) {const [v,k]=sums[Math.floor(rng()*sums.length)];d+=v;count+=k;}
+      ds.push(d/count);
+    }
+    ds.sort((a,b)=>a-b);
+    console.log(model+' minus engine Brier, paired calendar-year bootstrap 95% interval: '+n(ds[50])+' to '+n(ds[1949])+'.\n');
+  }
+}

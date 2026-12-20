@@ -1,3 +1,4 @@
+import {checkQualifyingStandings} from './qualifyingStandingsReplay.mjs';
 import {checkEligibility} from './eligibilityReplay.mjs';
 import {checkFormats} from './formatReplay.mjs';
 import { checkEuros } from './euroReplay.mjs';
@@ -14,6 +15,7 @@ try {
   const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings, simulateMatch } =
     await server.ssrLoadModule('/src/engine/simulator.ts');
   const {qualifyingReplayReport} = await server.ssrLoadModule('/src/engine/replayReport.ts');
+  await checkQualifyingStandings(server, {createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes}, createCustomYearState);
   checkEligibility({qualifyingReplayReport,simulateMatch,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes,computeGroupStandings},createCustomYearState);
   const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
   checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
