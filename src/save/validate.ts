@@ -119,6 +119,14 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     for(const g of list){
       check(text(g?.name)&&teams(g.nationIds)&&Array.isArray(g.matches),'group');
       g.matches.forEach(fixture);
+      if(g.officialTable) check(Array.isArray(g.officialTable)&&unique(g.officialTable.map(r=>r.nationId))&&
+        g.officialTable.every(r=>g.nationIds.includes(r.nationId)&&[r.played,r.won,r.drawn,r.lost,r.gf,r.ga,r.points].every(count)&&
+          r.gd===r.gf-r.ga&&r.played===r.won+r.drawn+r.lost&&Array.isArray(r.form)),'archived standings');
+      if(g.rankingShootout){
+        const shoot=g.rankingShootout,m=g.matches.find(x=>x.id===shoot.matchId);
+        check(m?.played&&count(shoot.home)&&count(shoot.away)&&shoot.home!==shoot.away&&
+          shoot.winnerId===(shoot.home>shoot.away?m.homeId:m.awayId),'group shootout');
+      }
       if(g.cancelledPlayoffFixture) fixture(g.cancelledPlayoffFixture);
       if(g.walkoverWinnerId) check(team(g.walkoverWinnerId),'walkover team');
       for(const ids of [g.withdrawnIds,g.suspendedIds,g.lotOrder]) if(ids!=null) check(teams(ids),'group team');
@@ -134,6 +142,11 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
       if(ledger!=null) check(object(ledger)&&Object.values(ledger).every(count),'discipline ledger');
     if(t.drawMode!=null) check(drawMode(t.drawMode),'draw mode');
     for(const list of [t.hostIds,t.autoQualifiedIds,t.guestIds]) if(list!=null) check(teams(list),'edition team');
+    if(t.automaticHostIds) check(teams(t.automaticHostIds),'automatic hosts');
+    if(t.qualificationRoutes) check(Array.isArray(t.qualificationRoutes)&&teams(t.qualificationRoutes.map(r=>r.nationId))&&
+      unique(t.qualificationRoutes.map(r=>r.nationId))&&
+      t.qualificationRoutes.every(r=>['Host','Automatic','British Home Championship','Direct','Playoff'].includes(r.kind))&&
+      t.qualificationRoutes.filter(r=>!r.vacated).length===t.teamCount,'qualification routes');
     if(t.playoffPhase!=null) check(['NONE','PENDING','ACTIVE','DONE'].includes(t.playoffPhase),'playoff phase');
     if(t.finalsDrawPots!=null) check(Array.isArray(t.finalsDrawPots)&&t.finalsDrawPots.every(p=>teams(p.nationIds)),'draw pots');
     check(teams(t.participantIds)&&team(t.hostId)&&[t.championId,t.runnerUpId,t.thirdPlaceId].every(id=>id==null||team(id)),'participants '+t.name);

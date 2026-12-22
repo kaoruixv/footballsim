@@ -334,6 +334,11 @@ export interface Match {
 }
 
 export interface GroupStanding {
+  penaltyPoints?: number;
+  comparisonWins?: number;
+  awayWins?: number;
+  rankSeed?: number;
+  drawLot?: number;
   nationId: string;
   played: number;
   won: number;
@@ -350,6 +355,12 @@ export interface GroupStanding {
 }
 
 export interface TournamentGroup {
+  drawLots?: Record<string,number>;
+  ranking?: Record<string,number>;
+  rankLabel?: string;
+  rankingShootout?: {matchId:string; home:number; away:number; winnerId:string};
+  officialTable?: GroupStanding[];
+  rankingMode?: CustomTiebreakerMode;
   annulAfter?: Record<string,number>;
   cancelledPlayoffFixture?: Match;
   walkoverWinnerId?: string;
@@ -376,6 +387,8 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  automaticIds?: string[];
+  disableUnl?: boolean;
   cancelledFixtureKeys?: string[]; // Individually selected historical fixture cancellations
   useRecordedVenues?: boolean;
   historicalRound2?: boolean;
@@ -500,7 +513,18 @@ export type InvitationCandidate = {
   weight:number;
   invited:boolean;
 };
+export interface QualificationRoute {
+  vacated?: boolean;
+  nationId: string;
+  kind: 'Host' | 'Automatic' | 'British Home Championship' | 'Direct' | 'Playoff';
+  zoneId?: string;
+  matchId?: string;
+}
+
 export interface Tournament {
+  automaticHostIds?: string[];
+  homeChampionshipIds?: string[];
+  qualificationRoutes?: QualificationRoute[];
   invitationHostMode?: 'DRAW'|'SELECTED'|'VOTE';
   resultSequence?:number;
   initialDiscipline?:{suspendedPlayerKeys:Record<string,number>;yellowCardCounts:Record<string,number>};

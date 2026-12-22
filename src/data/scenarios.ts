@@ -196,3 +196,28 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     ],
   },
 ];
+
+// Fictional investments have a starting effect and a separately switchable event.
+function alternate(id:string,name:string,subtitle:string,ratings:Record<string,number>,
+  year:number,title:string,teams:string[],delta:number):ScenarioPreset {
+  return {id,name:'2026: '+name,subtitle,startYear:2026,badge:'What if?',
+    description:subtitle+' '+year+' · '+title+' ('+(delta>0?'+':'')+delta+' Elo). You can disable this event in World & What-If.',
+    defaultWorldCupSize:48,autoJoinByFifaYear:true,useAllFifaNations:true,activeNationIds:[],
+    eloOverrides:ratings,events:[{id:id+'_shift',year,title,description:title+' ('+(delta>0?'+':'')+delta+' Elo).',
+      type:'ELO_SHIFT',enabled:true,triggered:false,targetIds:teams,eloDelta:delta}]};
+}
+
+SCENARIO_PRESETS.push(
+  alternate('pacific_2026','Pacific Rising','Japan and Korea start among the favourites. Can Oceania catch up?',
+    {japan:2035,south_korea:1975,australia:1910,new_zealand:1810},2029,
+    'Pacific academies expand in New Zealand, Fiji and Tahiti',['new_zealand','fiji','tahiti'],90),
+  alternate('atlantic_2026','Atlantic Exchange','Senegal, Nigeria and Ghana enter a golden generation together.',
+    {senegal:2020,nigeria:1970,ghana:1900},2030,
+    'The coaching network reaches Mali, Guinea and Cameroon',['mali','guinea','cameroon'],75),
+  alternate('islands_2026','Caribbean League','A professional island league puts Jamaica and Trinidad and Tobago in contention.',
+    {jamaica:1910,trinidad_tobago:1860,haiti:1810},2028,
+    'Youth academies open in Haiti, Jamaica and Curaçao',['haiti','jamaica','curacao'],65),
+  alternate('nordic_2026','Nordic Winter','Norway and Sweden lead Europe after a decade of indoor training.',
+    {norway:2020,sweden:1990,finland:1840,iceland:1815},2032,
+    'A funding cut hits the Norwegian and Swedish programmes',['norway','sweden'],-90)
+);

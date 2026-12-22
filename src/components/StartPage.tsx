@@ -455,7 +455,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     className="w-full rounded-md border border-line bg-inset px-2.5 py-2 text-xs font-semibold text-heading focus:border-accent focus:outline-none"
                   >
                     <option value="ERA_DEFAULT">Era Default (Historical Format)</option>
-                    <option value="SWISS_LEAGUE">Swiss League Phase (UCL-Inspired)</option>
+                    <option value="SWISS_LEAGUE">Fixed league phase</option>
                     <option value="STRAIGHT_KNOCKOUT">Straight Knockout Bracket</option>
                     <option value="SECOND_GROUP_STAGE">
                       Two Group Stages (1974–1982 Style)

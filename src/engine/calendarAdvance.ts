@@ -77,7 +77,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
   return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
 };
 
-const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS']);
+const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
 
 export function calendar(cur:TimelineState,y:number){
   const war=cur.events.some(e=>e.type==='WAR_PAUSE' && e.id!=='m_ww2_1940' && e.enabled && y>=e.year && y<=e.year+4);

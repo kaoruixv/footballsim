@@ -1,3 +1,4 @@
+import seams from '../data/boundaries/interwarSeams.json';
 import preBalkanWars from '../data/boundaries/balkans1900.json';
 import postBalkanWars from '../data/boundaries/balkans1914.json';
 import { MASTER_HISTORICAL_EVENTS } from '../engine/worldBuilder';
@@ -128,7 +129,7 @@ const REGION_VIEWS: {
   panY: number;
 }[] = [
   { id: 'WORLD', label: 'World', zoom: 1, panX: 0, panY: 0 },
-  { id: 'EUROPE', label: 'Europe', zoom: 3.4, panX: -125, panY: 105 },
+  { id: 'EUROPE', label: 'Europe', zoom: 4.1, panX: -40, panY: 139 },
   { id: 'SA', label: 'S. America', zoom: 2.6, panX: 115, panY: -95 },
   { id: 'NA', label: 'N. America', zoom: 2.2, panX: 195, panY: 65 },
   { id: 'AFRICA', label: 'Africa', zoom: 2.3, panX: -65, panY: -20 },
@@ -279,7 +280,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const geomByIso = new Map<string, (typeof geoms)[number]>();
     const featByIso = new Map<string, GeoJSON.Feature>();
     geoms.forEach((g, idx) => {
-      const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : g.properties?.name === 'N. Cyprus' ? 'NCY' : '';
+      const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : g.properties?.name === 'N. Cyprus' ? 'NCY' : 'land_'+idx;
       if (iso === '036' && g.properties?.name !== 'Australia') return;
       if (iso) {
         geomByIso.set(iso, g);
@@ -287,6 +288,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       }
     });
 
+    // Preserve land that has no playable football association.
+    const territoryLabels=new Map<string,string>([['danzig','Free City of Danzig']]);
     // Reverse lookup: nationId -> ISO codes
     const isosByNation = new Map<string, string[]>();
     for (const [iso, nid] of Object.entries(ISO_NUM_TO_NATION)) {
@@ -421,8 +424,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       const yemD = pathGen(yemFeat as never) ?? '';
       if (yemD) {
         consumedIsos.add('887');
-        const nyBox: [number, number][] = [[42.0, 13.0], [45.2, 13.0], [45.2, 19.0], [42.0, 19.0]];
-        const syBox: [number, number][] = [[45.2, 12.0], [54.5, 12.0], [54.5, 19.0], [45.2, 19.0]];
+        const nyBox: [number, number][] = [[41, 11], [45.2, 11], [45.2, 20], [41, 20]];
+        const syBox: [number, number][] = [[45.2, 11], [56, 11], [56, 20], [45.2, 20]];
         clipDefs.push({ id: 'clip_nyem', d: polyPath(nyBox) }, { id: 'clip_syem', d: polyPath(syBox) });
         shapes.push(
           { key: 'yem_n', nationId: 'north_yemen', d: yemD, clipId: 'clip_nyem', centroid: projection([44.0, 15.5]) as [number, number] },
@@ -442,7 +445,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       }
 
       const d = pathGen(feat as never) ?? '';
-      if (!d || !nationId) continue;
+      if (!d || iso==='010') continue;
+      if (!nationId) {
+        nationId='territory_'+iso;
+        territoryLabels.set(nationId,feat.properties?.name??'Outside active membership');
+      }
       const c = pathGen.centroid(feat as never);
       shapes.push({
         key: `iso_${iso}_${nationId}`,
@@ -462,12 +469,23 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         for (const id of ['albania','north_macedonia','kosovo','russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
           'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan','austria','hungary','czechia','slovakia','slovenia','croatia','bosnia']) ids.add(id);
       }
+      if(year>=1918){
+        // These states are already represented by the period polygons. A second
+        // clickable coastline would expose today's Russia and Ukraine at zoom.
+        for(const id of ['czechia','slovakia','slovenia','croatia','bosnia','serbia','montenegro','north_macedonia','kosovo','moldova']) ids.add(id);
+      }
+      if(year>=1923){
+        for(const id of ['russia','ukraine','belarus','georgia','armenia','azerbaijan',
+          'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan']) ids.add(id);
+      }
       // Keep France's overseas polygons supplied by the modern atlas.
       ids.delete('france');
       for (let i = shapes.length - 1; i >= 0; i--) {
         if (ids.has(shapes[i].nationId)) shapes.splice(i, 1);
       }
-      for (const [id, geometry] of Object.entries(period)) addBoundary('period_' + id, id, geometry);
+      if(year>=1923) seams.forEach((geometry,i)=>addBoundary('seam_'+i,'ussr',geometry));
+      for (const [id, geometry] of Object.entries(period)) if(id!=='danzig') addBoundary('period_' + id, id, geometry);
+      if(year>=1920) addBoundary('period_danzig','danzig',interwarEurope.danzig);
     }
     // Custom unions retain selection and colour on their members' actual outlines.
     for (const sup of activeSuperstates.filter(n => !n.isHistorical)) {
@@ -490,10 +508,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (pt) pins.push({ nationId: nat.id, x: pt[0], y: pt[1] });
     }
 
-    return { shapes, clipDefs, pins };
+    return { shapes, clipDefs, pins, territoryLabels };
   }, [state.nations, state.currentYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
+    if(nationId==='danzig') return '#e0b05c';
     const nat = state.nations[nationId];
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
@@ -839,11 +858,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               return (
                 <path
                   key={s.key}
+                  data-territory={s.nationId}
+                  onMouseLeave={()=>setHovered(null)}
                   d={s.d}
                   clipPath={s.clipId ? `url(#${s.clipId})` : undefined}
                   fill={getFillColor(s.nationId)}
-                  stroke={isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
+                  stroke={s.key.startsWith('seam_') ? getFillColor(s.nationId) : isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
                   strokeWidth={(isSel || isHov ? 1.4 : 0.45) / Math.sqrt(zoom)}
+                  strokeLinejoin="round"
                   className="transition-colors duration-100 hover:brightness-110"
                   onMouseMove={(e) => setHovered({ nationId: s.nationId, x: e.clientX, y: e.clientY })}
                   onClick={() => {
@@ -900,17 +922,17 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </g>
         </svg>
 
-        {hovered && hovered.nationId === 'danzig' && (
+        {hovered && mapShapes.territoryLabels.has(hovered.nationId) && (
           <div className="pointer-events-none fixed z-40 rounded bg-inset px-3 py-2 text-xs text-heading"
-            style={{ left: hovered.x + 14, top: hovered.y + 14 }}>
-            Free City of Danzig
+            style={{ left: Math.max(6,Math.min(hovered.x+14,window.innerWidth-246)), top: Math.max(6,Math.min(hovered.y+14,window.innerHeight-72)) }}>
+            {mapShapes.territoryLabels.get(hovered.nationId)} · Map only
           </div>
         )}
         {/* Hover Tooltip */}
         {hoveredNation && (
           <div
             className="pointer-events-none fixed z-40 rounded-md border border-line bg-inset/95 px-3 py-2 text-xs shadow-2xl backdrop-blur"
-            style={{ left: hovered!.x + 14, top: hovered!.y + 14 }}
+            style={{ left: Math.max(6,Math.min(hovered!.x+14,window.innerWidth-246)), top: Math.max(6,Math.min(hovered!.y+14,window.innerHeight-160)), maxWidth:240 }}
           >
             <div className="flex items-center gap-2">
               <NationFlag nation={hoveredNation} year={state.currentYear} size="sm" />

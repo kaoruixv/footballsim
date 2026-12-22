@@ -1,3 +1,4 @@
+import {HelpText} from './FeatureHelp';
 import {fixtureMatrix,fixtureScore} from '../engine/fixtureMatrix';
 import { qualificationHistory } from '../data/qualificationHistory';
 import React from 'react';
@@ -122,17 +123,17 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
         <table className="w-full border-collapse text-left text-[11px]">
           <thead className="border-b border-line bg-inset/80 text-[10px] uppercase text-muted">
             <tr>
-              <th className="w-9 px-1.5 py-1.5 text-center">Pos</th>
-              <th className="px-2 py-1.5">Team</th>
-              <th className="px-1 py-1.5 text-center">Pld</th>
-              <th className="px-1 py-1.5 text-center">W</th>
-              <th className="px-1 py-1.5 text-center">D</th>
-              <th className="px-1 py-1.5 text-center">L</th>
-              <th className="px-1 py-1.5 text-center">GF</th>
-              <th className="px-1 py-1.5 text-center">GA</th>
-              <th className="px-1 py-1.5 text-center">{usesGoalAvg ? 'GR' : 'GD'}</th>
-              <th className="px-1.5 py-1.5 text-center">Pts</th>
-              <th className="px-2 py-1.5">Qualification</th>
+              <th className="w-9 px-1.5 py-1.5 text-center"><HelpText>Pos</HelpText></th>
+              <th className="px-2 py-1.5"><HelpText>Team</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>Pld</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>W</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>D</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>L</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>GF</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>GA</HelpText></th>
+              <th className="px-1 py-1.5 text-center"><HelpText>{usesGoalAvg ? 'GR' : 'GD'}</HelpText></th>
+              <th className="px-1.5 py-1.5 text-center"><HelpText>Pts</HelpText></th>
+              <th className="px-2 py-1.5"><HelpText>Qualification</HelpText></th>
               {showH2HMatrix &&
                 standings.map((opp) => {
                   const oppNat = nations[opp.nationId];
@@ -197,6 +198,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       <NationFlag nation={nat} year={year} size="xs" />
                       <span className="max-w-[125px] truncate">{nat?.name ?? row.nationId}</span>
                     </button>
+                    {row.played>0 && row.tiebreakNote && <div className="text-[10px] text-muted">{row.tiebreakNote}</div>}
                     {history && <details className="mt-1 max-w-56 text-[10px] text-ink">
                       <summary className="cursor-pointer">Historical qualification</summary>
                       {history.note} <a href={history.source} target="_blank" rel="noreferrer" className="underline">RSSSF</a>

@@ -190,7 +190,7 @@ export function getEraCompetitionRules(
 
   const olympicRule = type === 'OLYMPICS' ? getOlympicEligibilityRule(year) : undefined;
   const ptsTag = `${pointsPerWin} pts/win`;
-  const tbTag = tiebreaker === 'GOAL_AVERAGE' ? 'Goal Avg' : 'Goal Diff';
+  const tbTag = (type==='EUROS' && year>=1996 || type==='WORLD_CUP' && year>=2026) ? 'Finals H2H' : tiebreaker === 'GOAL_AVERAGE' ? 'Goal Avg' : 'Goal Diff';
   const decTag =
     knockoutDecider === 'REPLAY'
       ? 'Replay'

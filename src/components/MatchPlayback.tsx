@@ -1,8 +1,9 @@
+import {HelpText} from './FeatureHelp';
 import {venueLabel} from '../data/stadiums';
 import {ArrowLeftRight,Award,CircleDot,Flag,HeartPulse,Pause,Play,SkipForward,Target,X} from 'lucide-react';
 import {matchHighlights,liveMatchStats,type MatchHighlight} from '../engine/matchEvents';
 import {matchDuration} from '../engine/matchDuration';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Match,Nation} from '../types';
 import {NationFlag} from './NationFlag';
 
@@ -26,10 +27,32 @@ function highlights(m:Match){
 
 export function MatchFeed({match,nations,year,events=highlights(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
   const end=matchDuration(match);
-  return <ol className="match-feed">{[...events].reverse().map((e,i)=>{
-    if(!e.teamId) return <li className="period" key={i}>{e.label}</li>;
+  const list=useRef<HTMLOListElement>(null);
+  const previous=useRef<{count:number;last?:MatchHighlight}>({count:0});
+  useLayoutEffect(()=>{
+    const feed=list.current!;
+    const old=previous.current;
+    previous.current={count:events.length,last:events[events.length-1]};
+    const added=events.length-old.count;
+    if(!old.count||added<=0||old.last!==events[old.count-1]||!feed.closest('.match-room')||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches||!feed.animate) return;
+    const rows=Array.from(feed.children) as HTMLElement[];
+    // Start from the current position even when two events arrive within 210 ms.
+    const transform=getComputedStyle(feed).transform;
+    const moving=transform==='none'?0:new DOMMatrixReadOnly(transform).m42;
+    for(const animation of feed.getAnimations()) animation.cancel();
+    const offset=rows[added].offsetTop-rows[0].offsetTop-moving;
+    if(!offset||feed.parentElement!.scrollTop>2||feed.closest('.match-body')!.scrollTop>2) return;
+    const timing={duration:210,easing:'cubic-bezier(.22,.75,.28,1)'};
+    // Move the existing feed as one layer, keeping already-read rows stable.
+    feed.animate([{transform:'translateY('+(-offset)+'px)'},{transform:'translateY(0)'}],timing);
+    for(const row of rows.slice(0,added)) row.animate([{opacity:0},{opacity:1}],timing);
+  },[events]);
+  return <ol ref={list} className="match-feed">{[...events].reverse().map((e,i)=>{
+    const key=[events.length-i,e.kind,e.minute,e.teamId].join('-');
+    if(!e.teamId) return <li className="period" key={key}>{e.label}</li>;
     const Icon=e.kind==='substitution'?ArrowLeftRight:e.kind==='corner'?Flag:e.kind==='injury'?HeartPulse:e.kind==='goal'?CircleDot:Target;
-    return <li key={i} data-event={e.kind}>
+    return <li key={key} data-event={e.kind}>
       <time>{e.minute>end?'P'+(e.minute-end):e.minute+'′'}</time>
       {['yellow','red'].includes(e.kind)?<i/>:<Icon size={17}/>}
       <div><b>{e.player}</b> <span>{e.label}</span>{e.detail&&<small>{e.detail}</small>}</div>
@@ -52,7 +75,7 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
       const total=(home??0)+(away??0);
       const format=(n:number|null)=>n==null?'—':label==='Expected goals'?n.toFixed(2):n+(label==='Possession %'?'%':'');
       return <div className="comparison" key={label}>
-        <div><b>{format(home)}</b>{label.replace(' %','')}<b>{format(away)}</b></div>
+        <div><b>{format(home)}</b><HelpText>{label.replace(' %','')}</HelpText><b>{format(away)}</b></div>
         <div aria-hidden="true">{total>0&&<><i style={{width:(home??0)/total*100+'%'}}/><i style={{width:(away??0)/total*100+'%'}}/></>}</div>
       </div>;
     })}
@@ -69,6 +92,13 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
 }){
   const dialog=useRef<HTMLDialogElement>(null);
   const [tick,setTick]=useState(0);
+  const progress=useRef<HTMLElement>(null);
+  const elapsed=useRef(0);
+  const seek=(minute:number)=>{
+    elapsed.current=minute;
+    if(progress.current) progress.current.style.transform='scaleX('+minute/finish+')';
+    setTick(minute);
+  };
   const [speed,setSpeed]=useState(1);
   const [paused,setPaused]=useState(false);
   const [view,setView]=useState<'Highlights'|'All events'|'Stats'>('Highlights');
@@ -79,7 +109,9 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   const complete=tick>=finish;
   const home=nations[match.homeId!],away=nations[match.awayId!];
   const penalty=(id:string)=>kicks.slice(0,tick-end).filter(k=>k.teamId===id&&k.outcome==='scored').length;
-  const filtered=view==='All events'?events:events.filter(important);
+  const filtered=useMemo(()=>view==='All events'?events:events.filter(important),[view,events]);
+  const upcoming=filtered.findIndex(e=>e.minute>tick);
+  const visible=useMemo(()=>upcoming<0?filtered:filtered.slice(0,upcoming),[filtered,upcoming]);
   useEffect(()=>{
     const modal=dialog.current!;
     modal.showModal();
@@ -87,9 +119,25 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   },[]);
   useEffect(()=>{
     if(paused||complete) return;
-    const timer=window.setInterval(()=>setTick(t=>Math.min(finish,t+1)),500/speed);
-    return ()=>window.clearInterval(timer);
+    // One game minute now takes 125 ms at 1× (previously 500 ms).
+    // Only the compositor bar needs a frame update. Render stats on whole minutes.
+    let last=performance.now(),frame=0;
+    const reset=()=>{last=performance.now()};
+    const advance=(now:number)=>{
+      const prior=Math.floor(elapsed.current);
+      if(!document.hidden) elapsed.current=Math.min(finish,elapsed.current+Math.max(0,now-last)*speed/125);
+      last=now;
+      const minute=Math.floor(elapsed.current);
+      if(progress.current) progress.current.style.transform='scaleX('+elapsed.current/finish+')';
+      if(prior!==minute) setTick(minute);
+      if(minute<finish) frame=requestAnimationFrame(advance);
+    };
+    document.addEventListener('visibilitychange',reset);
+    frame=requestAnimationFrame(advance);
+    return ()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',reset)};
   },[paused,complete,finish,speed]);
+  const homeGoals=tick>=end?match.homeScore:score(match,match.homeId,tick);
+  const awayGoals=tick>=end?match.awayScore:score(match,match.awayId,tick);
   return <dialog ref={dialog} aria-label="Fixture playback" onCancel={e=>{e.preventDefault();close()}} className="match-room">
     <div className="match-layout">
       <header className="scoreboard">
@@ -102,7 +150,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
           {[home,null,away].map((team,i)=>team?
             <div key={i}><NationFlag nation={team} year={year} size="xl"/><b>{team.name}</b></div>:
             <div key={i}>
-              <strong>{tick>=end?match.homeScore:score(match,match.homeId,tick)} <span>–</span> {tick>=end?match.awayScore:score(match,match.awayId,tick)}</strong>
+              <strong><em key={'h'+homeGoals}>{homeGoals}</em> <span>–</span> <em key={'a'+awayGoals}>{awayGoals}</em></strong>
               <small role="status">{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
               {((tick>=end&&kicks.length>0)||(complete&&match.homePen!=null))&&
                 <b>Pen. {complete?match.homePen??penalty(home.id):penalty(home.id)}–{complete?match.awayPen??penalty(away.id):penalty(away.id)}</b>}
@@ -112,8 +160,8 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
         {!complete&&<><div className="player-controls">
           <button onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>}{paused?'Resume':'Pause'}</button>
           <button onClick={()=>setSpeed(speed===4?1:speed*2)} title="Playback speed">{speed}×</button>
-          <button onClick={()=>setTick(filtered.find(e=>e.minute>tick)?.minute??finish)}>Next highlight<SkipForward size={14}/></button>
-        </div><div className="clock-line"><i style={{width:tick/finish*100+'%'}}/></div></>}
+          <button onClick={()=>seek(filtered.find(e=>e.minute>tick)?.minute??finish)}>Next highlight<SkipForward size={14}/></button>
+        </div><div className="clock-line"><i ref={progress}/></div></>}
       </header>
       <div className="match-body" data-view={view}>
         <section>
@@ -123,14 +171,14 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
           </div>
           <div className="feed-scroll">
             {complete&&match.narrative&&<p>{match.narrative}</p>}
-            <MatchFeed match={match} nations={nations} year={year} events={filtered.filter(e=>e.minute<=tick)}/>
+            <MatchFeed match={match} nations={nations} year={year} events={visible}/>
           </div>
         </section>
         <MatchNumbers match={match} nations={nations} tick={tick}/>
       </div>
       <footer>
         {remaining&&<button className="fm-btn" onClick={remaining}>Sim remaining matchday</button>}
-        <button className="fm-btn fm-btn-primary" onClick={()=>complete?close():setTick(finish)}>{complete?'Match report':'Skip to result'}</button>
+        <button className="fm-btn fm-btn-primary" onClick={()=>complete?close():seek(finish)}>{complete?'Match report':'Skip to result'}</button>
       </footer>
     </div>
   </dialog>;

@@ -396,3 +396,19 @@ dialog::backdrop{background:#010c19c9;backdrop-filter:blur(6px)}
 [data-custom] .brand svg>path:first-child,[data-custom] .brand svg circle{fill:var(--kit)}
 [data-custom] .scoreboard{background:linear-gradient(110deg,color-mix(in srgb,var(--kit) 24%,#071527),#071527,color-mix(in srgb,var(--kit-alt) 24%,#071527))}
 @media(max-width:450px){.session-actions .fm-btn{padding-inline:6px}.palette-grid :is(label,button){padding:7px;font-size:12px}.palette-grid label{flex-direction:column;gap:3px}.palette-grid input{width:100%}}
+
+.match-room .clock-line i{width:100%;transform:scaleX(0);transform-origin:left;will-change:transform;background:var(--kit,#63ebc9)}
+.match-room .comparison,.match-room .scores{font-variant-numeric:tabular-nums}
+.match-room .scores em{display:inline-block;font-style:normal}
+.match-room .feed-scroll{overflow-anchor:none}
+@media(min-height:541px){.match-room .match-body{height:min(434px,52dvh)}}
+@media (prefers-reduced-motion:no-preference){
+  .match-room .comparison i{transition:width 220ms cubic-bezier(.2,.65,.3,1)}
+  .match-room .scores em{animation:goal-arrival 290ms ease-out}
+  .match-room .match-award{animation:award-arrival 220ms ease-out}
+}
+@keyframes goal-arrival{from{opacity:.55;transform:translateY(4px) scale(.92)}45%{transform:scale(1.07)}to{opacity:1;transform:none}}
+@keyframes award-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.help-term{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 52%,transparent);text-underline-offset:3px}
+.help-term:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.feature-tip{position:fixed;z-index:10000;pointer-events:none;max-width:min(280px,calc(100vw - 16px));padding:10px 13px;border:1px solid var(--color-line);border-left:3px solid var(--color-accent);border-radius:8px;background:var(--color-surface);color:var(--color-heading);box-shadow:0 8px 24px #0003;font:500 13px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
