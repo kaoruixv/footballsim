@@ -147,6 +147,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   const [allowedConfs, setAllowedConfs] = useState<Confederation[]>(['UEFA', 'CONMEBOL']);
   const [customNationIds, setCustomNationIds] = useState<string[]>([]);
   const [nationSearch, setNationSearch] = useState('');
+  const [affectRatings, setAffectRatings] = useState(false);
   const [hasQualifications, setHasQualifications] = useState(true);
   const [useCustomConfSlots, setUseCustomConfSlots] = useState(false);
   const [confSlots, setConfSlots] = useState<Partial<Record<Confederation, number>>>({});
@@ -204,6 +205,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
     eligibilityMode,
     allowedConfederations: eligibilityMode === 'CONFEDERATIONS' ? allowedConfs : undefined,
     customNationIds: eligibilityMode === 'CUSTOM_NATIONS' ? customNationIds : undefined,
+    affectRatings,
     hasQualifications,
     confederationSlots: useCustomConfSlots ? confSlots : undefined,
     hostMode,
@@ -222,6 +224,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
     setEligibilityMode(tpl.eligibilityMode);
     setAllowedConfs(tpl.allowedConfederations ?? ['UEFA', 'CONMEBOL']);
     setCustomNationIds(tpl.customNationIds ?? []);
+    setAffectRatings(tpl.affectRatings === true);
     setHasQualifications(tpl.hasQualifications);
     setUseCustomConfSlots(Boolean(tpl.confederationSlots));
     setConfSlots(tpl.confederationSlots ?? {});
@@ -566,6 +569,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                       onChange={(e) => setHasQualifications(e.target.checked)}
                       className="h-4 w-4 accent-[#7c5cff]"
                     />
+                  </label>
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-white">
+                    Count results toward national Elo, prestige and title totals
+                    <input type="checkbox" checked={affectRatings} onChange={e=>setAffectRatings(e.target.checked)} />
                   </label>
                   {hasQualifications && eligibilityMode !== 'CUSTOM_NATIONS' && (
                     <div className="space-y-2 border-t border-[#23293d] pt-2">

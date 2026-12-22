@@ -830,8 +830,8 @@ function computeMatchEloAndNarrative(
     const factor = Math.max(0.22, 1 - ((elo - 1940) / 210) * 0.78);
     return Math.round(delta * factor);
   };
-  const eloDeltaHome = dampGain(home.elo, rawDeltaHome);
-  const eloDeltaAway = dampGain(away.elo, -rawDeltaHome);
+  const eloDeltaHome = match.unrated ? 0 : dampGain(home.elo, rawDeltaHome);
+  const eloDeltaAway = match.unrated ? 0 : dampGain(away.elo, -rawDeltaHome);
 
   // Upset calculation is strictly home-advantage-free (uses raw pre-match Elo + National Team Prestige) and includes shock draws
   const homePrestige = computeNationPrestige(home, match.matchYear ?? 2026);
@@ -1002,6 +1002,10 @@ function getMatchImportanceProfile(
     return { gapMultiplier: 1.10, parityCompression: 0, noiseMult: 0.80 };
   }
   return { gapMultiplier: 1.08, parityCompression: 0, noiseMult: 0.82 };
+}
+
+export function tournamentFixture(t: Tournament, match: Match): Match {
+  return t.type === 'CUSTOM' ? {...match, unrated: t.customConfig?.affectRatings === false} : match;
 }
 
 export function simulateMatch(
@@ -1253,7 +1257,7 @@ export function simulateMatch(
   let replayScore: string | undefined;
   let overrideWinnerId: string | null = null;
 
-  if (!isKnockout && competitionType === 'WORLD_CUP' && effYear === 1954 && !match.timelineGroup && match.stage === 'GROUP' && homeScore === awayScore) {
+  if (!isKnockout && competitionType === 'WORLD_CUP' && (match.seeded1954 ?? (effYear === 1954 && !match.timelineGroup)) && match.stage === 'GROUP' && homeScore === awayScore) {
     wentToExtraTime = true;
     homeScore += samplePoisson(lambdaHome / 3);
     awayScore += samplePoisson(lambdaAway / 3);
@@ -1435,7 +1439,7 @@ export function applyMatchPrestigeBoost(
   match: Match,
   year: number
 ): void {
-  if (!match.played || !match.homeId || !match.awayId) return;
+  if (match.unrated || !match.played || !match.homeId || !match.awayId) return;
   const home = nations[match.homeId];
   const away = nations[match.awayId];
   if (!home || !away) return;
@@ -3014,13 +3018,13 @@ export function computeNationsLeagueStandings(
     tieredStandings.C.map((s) => s[s.length - 1]).filter(Boolean)
   );
   const relFromCCount =
-    tournament.year >= 2025
+    (tournament.leagueFormatYear ?? tournament.year) >= 2025
       ? Math.min(2, cLastRows.length)
       : Math.min(tieredStandings.C.length, Math.max(0, promoFromD.length));
   const relFromC = cLastRows.slice(0, relFromCCount).map((r) => r.nationId);
 
   // 2024-25+ UNL Promotion/Relegation Play-offs (A 3rd vs B 2nd, B 3rd vs C 2nd, C best-2 4th vs D 2nd)
-  if (tournament.year >= 2025) {
+  if ((tournament.leagueFormatYear ?? tournament.year) >= 2025) {
     const resolvePoSeries = (upperIds: string[], lowerIds: string[], upperRel: string[], lowerPromo: string[]) => {
       const pairs = Math.min(upperIds.length, lowerIds.length);
       for (let i = 0; i < pairs; i++) {
@@ -3167,8 +3171,13 @@ export function stampZoneMatchYears(
   };
 }
 
+function uses1954Groups(t: Tournament) {
+  return t.finalsFormat === 'SEEDED_GROUPS_1954' ||
+    (t.type === 'WORLD_CUP' && t.year === 1954 && !t.pinnedFinals && t.drawMode !== 'TIMELINE');
+}
+
 export function stampTournamentMatchYears(t: Tournament): Tournament {
-  if (t.type === 'WORLD_CUP' && t.year === 1954 && t.drawMode !== 'TIMELINE' && t.groups.length === 4 && t.groups.every(g => g.nationIds.length === 4)) {
+  if (uses1954Groups(t) && t.groups.length === 4 && t.groups.every(g => g.nationIds.length === 4)) {
     t = { ...t, groups: t.groups.map(g => {
       if (g.matches.length !== 6 || g.matches.some(m => m.played)) return g;
       const seeds = new Set(g.nationIds.slice(0, 2));
@@ -3192,6 +3201,7 @@ export function stampTournamentMatchYears(t: Tournament): Tournament {
       ...g,
       matches: g.matches.map((m) => ({
         ...m,
+        seeded1954: uses1954Groups(t),
         timelineGroup: t.drawMode === 'TIMELINE',
         matchYear: m.matchYear ?? groupYear,
       })),
@@ -3224,9 +3234,11 @@ export function createTournament(
   forcedEntries: string[] = []
 ): Tournament | null {
   if (wartimeCancellation(type, year, disableWw2)) return null;
+  const leagueFormatYear = type === 'NATIONS_LEAGUE' && drawMode.startsWith('LEAGUE_') ? Number(drawMode.slice(7)) : undefined;
+  if (leagueFormatYear) drawMode = 'SEEDED_POTS';
   const chosenField=fieldSize(drawMode);
-  if (chosenField && type==='WORLD_CUP' && year>1930) {
-    desiredSize=chosenField;
+  const pinnedFormat = drawMode.split('/')[1] as FinalsFormatType | undefined;
+  if (chosenField && (type !== 'WORLD_CUP' || year > 1930)) {
     drawMode='SEEDED_POTS';
     finalsFormatOverride='ERA_DEFAULT';
   }
@@ -3271,7 +3283,7 @@ export function createTournament(
     disableNationsLeague,
     ignoreHistoricalBans,
     disableWw2,
-    austriaWithdraws
+    austriaWithdraws, chosenField, pinnedFormat, leagueFormatYear
   );
   if (!t) return null;
   if (type === 'WORLD_CUP' && year === 1938 && drawMode === 'HISTORICAL_DRAW') t.austriaWithdraws = austriaWithdraws;
@@ -3319,6 +3331,8 @@ export function createTournament(
       for (const group of zone.groups) group.directSlots = 1;
     }
   }
+  if (pinnedFormat) t.pinnedFinals = true;
+  if (leagueFormatYear) t.leagueFormatYear = leagueFormatYear;
   const stamped = stampTournamentMatchYears(t);
   for (const z of stamped.qualificationZones ?? []) {
     if (z.zoneStageType === 'AFRO_ASIA_1966' && z.groups.slice(0,6).every(g => !g.nationIds.length)) {
@@ -3510,7 +3524,10 @@ function createTournamentImpl(
   disableNationsLeague = false,
   ignoreHistoricalBans = false,
   disableWw2 = false,
-  austriaWithdraws = false
+  austriaWithdraws = false,
+  chosenField?: number,
+  pinnedFormat?: FinalsFormatType,
+  leagueFormatYear = year
 ): Tournament | null {
   const priorUNL = disableNationsLeague
     ? undefined
@@ -3922,8 +3939,8 @@ function createTournamentImpl(
   const effectiveDesired: TournamentSize | 'AUTO' =
     drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS' ? 'AUTO' : desiredSize;
   const teamCount = drawMode === 'INVITATIONS'
-    ? Math.min(eligible.length, invitationLimit(year))
-    : resolveTournamentSize(type, eligible.length, effectiveDesired, year);
+    ? Math.min(eligible.length, year < 1930 ? chosenField ?? invitationLimit(year) : invitationLimit(year))
+    : chosenField ? Math.min(chosenField, eligible.length) : resolveTournamentSize(type, eligible.length, effectiveDesired, year);
 
   let resolvedVote = hostVote;
   let hostIds = drawMode === 'INVITATIONS' ? [] : validPreferred;
@@ -4087,14 +4104,14 @@ function createTournamentImpl(
         playoffMatches: [],
         playoffSlots: plan.playoffSlots,
         playoffPhase: plan.playoffSlots > 0 ? 'PENDING' : 'NONE',
-        finalsFormat:
+        finalsFormat: pinnedFormat ?? (
           finalsFormatOverride !== 'ERA_DEFAULT'
             ? finalsFormatOverride === 'SECOND_GROUP_STAGE'
               ? teamCount >= 24
                 ? 'SECOND_GROUP_STAGE_4X3'
                 : 'SECOND_GROUP_STAGE_2X4'
               : finalsFormatOverride
-            : undefined,
+            : undefined),
         groups: [],
         knockoutMatches: [],
         status: 'QUALIFYING',
@@ -4220,7 +4237,7 @@ function createTournamentImpl(
   }
 
   const baseHistFmt = getHistoricalFinalsFormat(type, year, participants.length);
-  const histFmt =
+  const histFmt = pinnedFormat ? { finalsFormat: pinnedFormat, procedureNote: undefined } :
     finalsFormatOverride !== 'ERA_DEFAULT' && type !== 'NATIONS_LEAGUE'
       ? finalsFormatOverride === 'SWISS_LEAGUE'
         ? {
@@ -4274,7 +4291,7 @@ function createTournamentImpl(
 
   const drawn =
     type === 'NATIONS_LEAGUE'
-      ? buildNationsLeagueGroups(participants, year, priorUNL)
+      ? buildNationsLeagueGroups(participants, leagueFormatYear, priorUNL)
       : histFmt.finalsFormat === 'SWISS_LEAGUE'
         ? buildSwissLeagueFromParticipants(participants, hostIds, year)
         : buildFinalsGroupsFromParticipants(
@@ -4290,7 +4307,7 @@ function createTournamentImpl(
           );
   const effectiveProcedureNote =
     type === 'NATIONS_LEAGUE'
-      ? year >= 2025
+      ? leagueFormatYear >= 2025
         ? '2024–25+ Format: All 4 Leagues (A–D) home & away; League A Top 2 enter Quarter-Finals -> Finals; Promotion/Relegation + Euro/WC Play-Off pathway.'
         : '2018–23 Format: All 4 Leagues (A–D) home & away; 4 League A group winners enter Finals (SF -> Final); Promotion/Relegation + Euro/WC Play-Off pathway.'
       : histFmt.procedureNote;
@@ -10326,13 +10343,13 @@ export function finalizeQualificationsAndDrawFinals(
     procedureNote: tournament.year === 1934 ? 'Group winners advance to semifinals.' : 'Top two advance to quarterfinals.'
   } : getHistoricalFinalsFormat(tournament.type, tournament.year, participants.length);
   const histFmt =
-    tournament.finalsFormat && tournament.finalsFormat !== 'STANDARD_GROUPS'
+    tournament.finalsFormat && (tournament.pinnedFinals || tournament.finalsFormat !== 'STANDARD_GROUPS')
       ? {
           finalsFormat: tournament.finalsFormat,
           procedureNote:
             tournament.finalsFormat === 'SWISS_LEAGUE'
               ? `UCL/UECL Swiss League Format: ${participants.length} nations in a single seeded League Phase table -> Top ${participants.length >= 24 ? 16 : participants.length >= 12 ? 8 : 4} advance to Knockouts.`
-              : baseHistFmt.procedureNote,
+              : tournament.finalsFormat === baseHistFmt.finalsFormat ? baseHistFmt.procedureNote : undefined,
         }
       : baseHistFmt;
 
@@ -10527,7 +10544,7 @@ export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournam
     if (early) g = {...g, lotOrder: table.map(row => row.nationId)};
     const match: Match = { id: `playoff_${t.year}_${g.name}`, stage: 'PLAYOFF', groupName: g.name,
       homeId: table[cutoff-1].nationId, awayId: table[cutoff].nationId, matchday: early ? 4 : 3, matchYear: t.year, played: false, homeScore: null, awayScore: null };
-    const res = simulateMatch(match, nations, getTournamentHostIds(t), t.year, settings, true, t.type);
+    const res = simulateMatch(tournamentFixture(t, match), nations, getTournamentHostIds(t), t.year, settings, true, t.type);
     for (const [id, delta] of [[match.homeId!, res.eloDeltaHome], [match.awayId!, res.eloDeltaAway]] as const) {
       nations[id].elo = clampElo(nations[id].elo + delta);
     }
@@ -10552,7 +10569,7 @@ export function buildKnockoutBracket(
     const aStandings = aGroups.map((g) =>
       computeGroupStandings(g, nations, tournament.year, tournament.type, 'UEFA')
     );
-    if (tournament.year >= 2025 && aStandings.length === 4) {
+    if ((tournament.leagueFormatYear ?? tournament.year) >= 2025 && aStandings.length === 4) {
       const qfPairs: [number, number][] = [
         [0, 1],
         [2, 3],
@@ -11114,7 +11131,7 @@ export function buildKnockoutBracket(
       matches.push({ id: `SF_${i}`, stage: 'SF', slotIndex: i, homeId: null, awayId: null, homeScore: null, awayScore: null, played: false });
     }
   } else if (groupCount === 4) {
-    const swiss = tournament.type === 'WORLD_CUP' && tournament.year === 1954 && tournament.drawMode !== 'TIMELINE';
+    const swiss = uses1954Groups(tournament);
     const pairs: [number, number][] = [
       [0, swiss ? 2 : 1],
       [swiss ? 1 : 2, 3],
@@ -12178,7 +12195,7 @@ export function simulateTournamentMatchesUpToYear(
             };
             const res = simulateQualificationGroupMatch(
               curGroup,
-              m,
+              tournamentFixture(t!,m),
               updatedNations,
               hostIds,
               t.year,
@@ -12225,7 +12242,7 @@ export function simulateTournamentMatchesUpToYear(
         playoffMatches = playoffMatches.map((m) => {
           if (!m.id.startsWith(prefix) || m.played || !m.homeId || !m.awayId) return m;
           if ((m.matchYear ?? t.year) > maxYear) return m;
-          const res = simulateMatch(m, updatedNations, hostIds, t.year, settings, true, t.type);
+          const res = simulateMatch(tournamentFixture(t,m), updatedNations, hostIds, t.year, settings, true, t.type);
           if (m.homeId && updatedNations[m.homeId]) {
             updatedNations[m.homeId].elo = clampElo(updatedNations[m.homeId].elo + res.eloDeltaHome);
           }
@@ -12259,7 +12276,7 @@ export function simulateTournamentMatchesUpToYear(
       ...g,
       matches: g.matches.map((m) => {
         if (m.played || (m.matchYear ?? t.year) > maxYear) return m;
-        const res = simulateMatch(m, updatedNations, hostIds, t.year, settings, false, t.type);
+        const res = simulateMatch(tournamentFixture(t,m), updatedNations, hostIds, t.year, settings, false, t.type);
         if (m.homeId && updatedNations[m.homeId]) {
           updatedNations[m.homeId].elo = clampElo(updatedNations[m.homeId].elo + res.eloDeltaHome);
         }
@@ -12291,7 +12308,7 @@ export function simulateTournamentMatchesUpToYear(
       const stagesToPlay = nextStage === 'THIRD' ? ['THIRD', 'FINAL'] : [nextStage];
       ko = ko.map((m) => {
         if (stagesToPlay.includes(m.stage) && !m.played && m.homeId && m.awayId && (m.matchYear ?? t.year) <= maxYear) {
-          const res = simulateMatch(m, updatedNations, hostIds, t.year, settings, true, t.type);
+          const res = simulateMatch(tournamentFixture(t,m), updatedNations, hostIds, t.year, settings, true, t.type);
           if (m.homeId && updatedNations[m.homeId]) {
             updatedNations[m.homeId].elo = clampElo(updatedNations[m.homeId].elo + res.eloDeltaHome);
           }
@@ -12378,7 +12395,7 @@ export function runFullTournamentInstant(
             const curGroup: TournamentGroup = { ...g, matches: [...updatedMatches, ...g.matches.slice(updatedMatches.length)] };
             const res = simulateQualificationGroupMatch(
               curGroup,
-              m,
+              tournamentFixture(t!,m),
               updatedNations,
               hostIds,
               year,
@@ -12904,7 +12921,7 @@ export function redrawFinalsGroups(
   const hostIds = getTournamentHostIds(tournament);
   const drawn =
     tournament.type === 'NATIONS_LEAGUE'
-      ? buildNationsLeagueGroups(participants, tournament.year)
+      ? buildNationsLeagueGroups(participants, tournament.leagueFormatYear ?? tournament.year)
       : buildFinalsGroupsFromParticipants(
           participants,
           hostIds,
@@ -13139,7 +13156,7 @@ export function createCustomTournamentFromTemplate(
       playoffPhase: 'NONE',
       finalsFormat: template.finalsFormat,
       customTemplateId: template.id,
-      customConfig: template,
+      customConfig: {...template,affectRatings:template.affectRatings === true},
       groups: [],
       knockoutMatches: [],
       status: 'QUALIFYING',
@@ -13176,7 +13193,7 @@ export function createCustomTournamentFromTemplate(
       hasQualifications: false,
       strengthSnapshot,
       customTemplateId: template.id,
-      customConfig: template,
+      customConfig: {...template,affectRatings:template.affectRatings === true},
       groups: [],
       knockoutMatches: ko,
       status: 'KNOCKOUT',
@@ -13226,7 +13243,7 @@ export function createCustomTournamentFromTemplate(
     hasQualifications: false,
     strengthSnapshot,
     customTemplateId: template.id,
-    customConfig: template,
+    customConfig: {...template,affectRatings:template.affectRatings === true},
     groups: drawn.groups,
     knockoutMatches: [],
     status: 'GROUPS',

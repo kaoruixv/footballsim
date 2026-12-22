@@ -72,9 +72,10 @@ export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'s
     ? 'INVITATIONS' : 'HISTORICAL_DRAW';
 }
 
-export function fieldSize(mode:import('../types').DrawMode): TournamentSize | undefined {
+export function fieldSize(mode:import('../types').DrawMode): number | undefined {
   if (!mode.startsWith('FIELD_')) return undefined;
-  return VALID_SIZES_DESC.find(size=>mode==='FIELD_'+size);
+  const count = Number(mode.slice(6).split('/')[0]);
+  return Number.isInteger(count) && count >= 2 && count <= 128 ? count : undefined;
 }
 
 export function editionMode(state: Pick<import('../types').TimelineState,'settings'|'startYear'|'scenarioId'>, year: number): import('../types').DrawMode {

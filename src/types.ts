@@ -131,6 +131,7 @@ export interface CustomTournamentTemplate {
   eligibilityMode: 'ALL_FIFA' | 'CONFEDERATIONS' | 'CUSTOM_NATIONS';
   allowedConfederations?: Confederation[];
   customNationIds?: string[];
+  affectRatings?: boolean;
   hasQualifications: boolean;
   confederationSlots?: Partial<Record<Confederation, number>>;
   hostMode: 'AUTO_VOTE' | 'MANUAL';
@@ -141,6 +142,7 @@ export interface CustomTournamentTemplate {
 }
 
 export type FinalsFormatType =
+  | 'SEEDED_GROUPS_1954'
   | 'STANDARD_GROUPS'
   | 'STRAIGHT_KNOCKOUT'       // WC 1934, 1938 (R16->QF->SF->F); Euro 1960-1976 (SF->3rd/F)
   | 'WINNERS_ONLY_SF'         // WC 1930 (4 groups -> 4 group winners straight to SF)
@@ -164,8 +166,8 @@ export interface DrawPot {
   seedMetricLabel?: string;
 }
 
-export type FieldMode = `FIELD_${TournamentSize}`;
-export type DrawMode = FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
+export type FieldMode = `FIELD_${TournamentSize}` | `FIELD_${number}/${FinalsFormatType}`;
+export type DrawMode = `LEAGUE_${2019 | 2021 | 2025}` | FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
   round: number;
@@ -264,10 +266,12 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  unrated?: boolean;
   penalties?: PenaltyKick[];
   shootout?: PenaltyKick[];
   id: string;
   awardedScore?: [number, number];
+  seeded1954?: boolean;
   timelineGroup?: boolean;
   stage: 'QUAL' | 'PLAYOFF' | 'GROUP' | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'SF' | 'THIRD' | 'FINAL';
   groupName?: string;
@@ -481,6 +485,8 @@ export interface Tournament {
   playoffMatches?: Match[];
   playoffSlots?: number;
   playoffPhase?: 'NONE' | 'PENDING' | 'ACTIVE' | 'DONE';
+  pinnedFinals?: boolean;
+  leagueFormatYear?: number;
   finalsFormat?: FinalsFormatType;
   firstStageGroups?: TournamentGroup[];
   secondStageLabel?: string;
@@ -558,6 +564,7 @@ export interface ChronicleEntry {
 
 export interface SimSettings {
   forcedEntries?: string[];
+  competitionFormats?: Partial<Record<CompetitionType, Record<number, DrawMode>>>;
   editionRules?: Record<number, DrawMode>;
   worldCup1930Mode?: 'INVITATIONS' | 'HISTORICAL_DRAW' | 'SEEDED_POTS';
   chaosLevel: number;

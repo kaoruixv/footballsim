@@ -1,3 +1,4 @@
+import {competitionMode} from './engine/competitionFormats';
 import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
 import { wartimeCancellation } from './engine/wartime';
@@ -60,6 +61,7 @@ import {
   competitionSupportsQualifiersInYear,
   computeNationsLeagueStandings,
   createCustomTournamentFromTemplate,
+  tournamentFixture,
   createInitialState,
   resolveFinalsGroupPlayoffs,
   createTournament,
@@ -90,7 +92,7 @@ import {
 import {
   getScheduledActivitiesForYear,
   getScheduledCompetitionsForYear,
-  editionMode,
+
   isCompetitionEnabledInSettings,
   resolveWorldCupSizeForYear,
 } from './engine/schedule';
@@ -318,7 +320,7 @@ export default function App() {
         ...draft.tournaments,
         ...(draft.ongoingTournaments ?? []),
         ...(draft.activeTournament ? [draft.activeTournament] : []),
-      ];
+      ].filter(t=>t.type!=='CUSTOM' || t.customConfig?.affectRatings!==false);
       for (let y = startDriftFrom + 1; y <= targetYear; y++) {
         const saveStartYear = draft.startYear ?? draft.tournaments[0]?.year ?? startDriftFrom;
         const drifted = applyAnnualEloDrift(nations, y, draft.settings, saveStartYear);
@@ -602,7 +604,7 @@ export default function App() {
           undefined,
           competitionSupportsQualifiersInYear(comp, y),
           recentHosts,
-          comp === 'WORLD_CUP' && y >= 1930 ? editionMode(cur, y) : 'SEEDED_POTS',
+          competitionMode(cur,comp,y,'SEEDED_POTS'),
           undefined,
           [],
           cur.tournaments
@@ -717,7 +719,7 @@ export default function App() {
             undefined,
             competitionSupportsQualifiersInYear(comp, y),
             recentHosts,
-            comp === 'WORLD_CUP' && y >= 1930 ? editionMode(cur, y) : 'SEEDED_POTS',
+            competitionMode(cur,comp,y,'SEEDED_POTS'),
             explicitSz,
             [],
             cur.tournaments
@@ -783,7 +785,7 @@ export default function App() {
                 const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
                 const res = simulateQualificationGroupMatch(
                   curG,
-                  m,
+                  tournamentFixture(t,m),
                   nations,
                   hostIds,
                   t.year,
@@ -859,7 +861,7 @@ export default function App() {
               const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
               const res = simulateQualificationGroupMatch(
                 curG,
-                m,
+                tournamentFixture(t,m),
                 nations,
                 hostIds,
                 t.year,
@@ -921,7 +923,7 @@ export default function App() {
                 const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
                 const res = simulateQualificationGroupMatch(
                   curG,
-                  m,
+                  tournamentFixture(t,m),
                   nations,
                   hostIds,
                   t.year,
@@ -983,7 +985,7 @@ export default function App() {
       po = po.map((m) => {
         if ((fixtureId && m.id!==fixtureId) || !m.id.startsWith(targetPrefix) || m.played || !m.homeId || !m.awayId) return m;
         const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
+        const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
         nextT = applyDisciplinaryCardUpdates(nextT, res.updatedMatch);
@@ -1014,7 +1016,7 @@ export default function App() {
         po = propagateQualificationPlayoffs(po);
         po = po.map((m) => {
           if (!m.id.startsWith(prefix) || m.played || !m.homeId || !m.awayId) return m;
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, undefined, t.strengthSnapshot);
+          const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, true, t.type, undefined, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           return res.updatedMatch;
@@ -1058,7 +1060,7 @@ export default function App() {
         const matches = g.matches.map((m) => {
           if (!m.played && (fixtureId ? m.id===fixtureId : (m.matchday ?? 1) === targetMd)) {
             const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
+            const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
             if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
             if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
             applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -1087,7 +1089,7 @@ export default function App() {
         matches: g.matches.map((m) => {
           if (m.played) return m;
           const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
+          const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -1154,7 +1156,7 @@ export default function App() {
       ko = ko.map((m) => {
         if ((!fixtureId || fixtureId===m.id) && stagesToPlay.includes(m.stage) && !m.played && m.homeId && m.awayId) {
           const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-          const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
+          const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
           if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
           applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -1193,7 +1195,7 @@ export default function App() {
         ko = ko.map((m) => {
           if (m.stage === st && !m.played && m.homeId && m.awayId) {
             const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
-            const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
+            const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
             if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
             if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
             applyMatchPrestigeBoost(nations, res.updatedMatch, t.year);
@@ -1217,7 +1219,7 @@ export default function App() {
       if (!t || t.status !== 'FINISHED') return prev;
 
       const nations = { ...prev.nations };
-      if (t.championId && nations[t.championId]) {
+      if ((t.type !== 'CUSTOM' || t.customConfig?.affectRatings !== false) && t.championId && nations[t.championId]) {
         nations[t.championId] = {
           ...nations[t.championId],
           titles: {
@@ -1355,7 +1357,7 @@ export default function App() {
       const hasHistorical = withQuals
         ? Boolean(getHistoricalQualifyingDraw(activity.type, activity.finalsYear))
         : Boolean(getHistoricalFinalsDraw(activity.type, activity.finalsYear));
-      const dMode: DrawMode = activity.type === 'WORLD_CUP' && activity.finalsYear >= 1930 ? editionMode(withEvents, activity.finalsYear) : hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS';
+      const dMode: DrawMode = competitionMode(withEvents,activity.type,activity.finalsYear,hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS');
       const activeCount = Object.values(withEvents.nations).filter((n) => n.active).length;
       const wcSize =
         activity.type === 'WORLD_CUP' && dMode !== 'HISTORICAL_DRAW'
@@ -1492,7 +1494,7 @@ export default function App() {
       const overrideQualMatch = (m: Match): Match => {
         if (m.id !== matchId) return m;
         const res = regenerateMatchForFixedScore(
-          m,
+          tournamentFixture(t,m),
           homeScore,
           awayScore,
           null,
@@ -1530,7 +1532,7 @@ export default function App() {
         let po = t.playoffMatches.map((m) => {
           if (m.id !== matchId) return m;
           const res = regenerateMatchForFixedScore(
-            m,
+            tournamentFixture(t,m),
             homeScore,
             awayScore,
             homePen ?? null,
@@ -1562,7 +1564,7 @@ export default function App() {
         const mapGroupMatch = (m: Match): Match => {
           if (m.id !== matchId) return m;
           const res = regenerateMatchForFixedScore(
-            m,
+            tournamentFixture(t,m),
             homeScore,
             awayScore,
             null,
@@ -1592,7 +1594,7 @@ export default function App() {
       let ko = t.knockoutMatches.map((m) => {
         if (m.id !== matchId) return m;
         const res = regenerateMatchForFixedScore(
-          m,
+          tournamentFixture(t,m),
           homeScore,
           awayScore,
           homePen ?? null,
@@ -1627,7 +1629,7 @@ export default function App() {
       const resimOne = (m: Match, isKo: boolean): Match => {
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo - (m.eloDeltaHome ?? 0));
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo - (m.eloDeltaAway ?? 0));
-        const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, isKo, t.type, undefined, t.strengthSnapshot);
+        const res = simulateMatch(tournamentFixture(t,m), nations, hostIds, t.year, prev.settings, isKo, t.type, undefined, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
         if (m.awayId && nations[m.awayId]) nations[m.awayId].elo = clampElo(nations[m.awayId].elo + res.eloDeltaAway);
         return res.updatedMatch;

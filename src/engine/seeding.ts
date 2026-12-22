@@ -406,7 +406,7 @@ export function computeFifaRankingScores(
   const scores: Record<string, number> = {};
   const formatted: Record<string, string> = {};
   const isSumEra = year >= 2018;
-  const recent = completedTournaments.filter((t) => t.year >= year - 4 && t.year <= year);
+  const recent = completedTournaments.filter((t) => (t.type !== 'CUSTOM' || t.customConfig?.affectRatings !== false) && t.year >= year - 4 && t.year <= year);
 
   for (const [id, nat] of Object.entries(nations)) {
     let perfSum = 0;

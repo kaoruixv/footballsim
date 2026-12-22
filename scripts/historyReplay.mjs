@@ -48,6 +48,42 @@ export async function checkHistory(server, createState) {
     }
   }
   const modern=createState(2026);
+  const {competitionMode} = await server.ssrLoadModule('/src/engine/competitionFormats.ts');
+  const settings={...modern.settings,competitionFormats:{
+    WORLD_CUP:{2026:'FIELD_32/STANDARD_GROUPS',2034:'HISTORICAL_DRAW'},
+    EUROS:{2012:'HISTORICAL_DRAW'},NATIONS_LEAGUE:{2023:'HISTORICAL_DRAW'}
+  }};
+  const modeFor=(type,year)=>competitionMode({...modern,settings},type,year,'SEEDED_POTS');
+  for (const [year,count] of [[2026,32],[2030,32],[2034,48]]) {
+    const t=launch(year,modern.nations,true,modeFor(wc,year));
+    assert.equal(t.teamCount,count);
+  }
+  const euros=e.createTournament(2016,'EUROS',modern.nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO',modeFor('EUROS',2016));
+  assert.equal(euros.teamCount,16);
+  const league=e.createTournament(2025,'NATIONS_LEAGUE',modern.nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO',modeFor('NATIONS_LEAGUE',2025));
+  assert.equal(e.buildKnockoutBracket(league,modern.nations).filter(m=>m.stage==='QF').length,0);
+  const earlySettings={competitionFormats:{WORLD_CUP:{1906:'FIELD_8/STANDARD_GROUPS'}}};
+  const earlyState={startYear:1904,settings:earlySettings};
+  const early=launch(1910,createState(1910).nations,true,competitionMode(earlyState,wc,1910,'SEEDED_POTS'));
+  assert.equal(early.teamCount,8);
+  assert.equal(early.drawMode,'INVITATIONS');
+  assert.equal(early.hasQualifications,false);
+  assert.equal(competitionMode(earlyState,wc,1930,'SEEDED_POTS'),'INVITATIONS');
+  assert.equal(competitionMode(earlyState,wc,1934,'SEEDED_POTS'),'TIMELINE');
+  const swiss=launch(1958,createState(1958).nations,false,'FIELD_16/SEEDED_GROUPS_1954');
+  assert.ok(swiss.groups.every(g=>g.matches.length===4));
+  for (const affectRatings of [undefined,true]) {
+    const template={name:'Test Cup',teamCount:8,eligibilityMode:'ALL_FIFA',hostMode:'AUTO_VOTE',finalsFormat:'STANDARD_GROUPS',affectRatings};
+    const cup=e.createCustomTournamentFromTemplate(2026,template,modern.nations,settings);
+    const played=e.simulateTournamentMatchesUpToYear(cup,2026,modern.nations,settings);
+    assert.ok(played.playedCount>0);
+    const games=e.getAllTournamentMatches(played.updatedTournament).filter(m=>m.played);
+    assert.equal(games.some(m=>m.eloDeltaHome || m.eloDeltaAway),Boolean(affectRatings));
+    if (!affectRatings) {
+      assert.deepEqual(e.computeFifaRankingScores(modern.nations,2026,[played.updatedTournament]),e.computeFifaRankingScores(modern.nations,2026,[]));
+      for (const n of Object.values(modern.nations)) assert.equal(played.updatedNations[n.id].elo,n.elo);
+    }
+  }
   for (const size of [24,32,48,64]) {
     const mode='FIELD_'+size;
     for (const qualifying of [false,true]) {

@@ -81,9 +81,9 @@ import {
   getScheduledActivitiesForYear,
   isCompetitionEnabledInSettings,
   isCompetitionScheduledInYear,
-  editionMode,
+
   fieldSize,
-  worldCup1930Mode,
+
   invitationLimit,
   resolveWorldCupSizeForYear,
 } from '../engine/schedule';
@@ -97,7 +97,8 @@ import {
 import { runHostVote } from '../engine/hostVoting';
 import { stageOptions } from '../engine/simulator';
 import { rankCards } from '../engine/cardRankings';
-import { WorldCupFormatNotice } from './WorldCupFormatNotice';
+import { CompetitionFormatNotice } from './CompetitionFormatNotice';
+import { competitionMode, savedFormat } from '../engine/competitionFormats';
 import { MatchPlayback } from './MatchPlayback';
 import { MatchCard } from './MatchCard';
 import { NationFlag } from './NationFlag';
@@ -922,18 +923,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           {label} · {nations[team]?.name}</label>;
       });
     };
-    const rulesPicker = (year: number) => [1982,1998,2026].includes(year)
-      ? <WorldCupFormatNotice year={year} state={state} onChoose={mode=>{
-          onUpdateSettings({editionRules:{...state.settings.editionRules,[year]:mode}});
-          setSelectedHosts([]); setInlineVote(null);
-        }}/>
-      : <label className="block text-sm">World Cup rules · {year}
-      <select className="ml-2 rounded bg-[#20263a] p-2" value={editionMode(state, year)}
-        onChange={e => { onUpdateSettings({editionRules: {...state.settings.editionRules, [year]: e.target.value as DrawMode}}); setSelectedHosts([]); setInlineVote(null); }}>
-        <option value="TIMELINE">Continue timeline · regional qualifiers · 16 teams</option>
-        {year !== 1942 && year !== 1946 && <option value="HISTORICAL_DRAW">Real rules for this edition</option>}
-      </select></label>;
-    const activeDrawMode: DrawMode = earlyCup ? 'INVITATIONS' : chooseEdition ? editionMode(state,state.currentYear) : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
+    const saveFormat = (type:CompetitionType,year:number,mode:DrawMode) => {
+      const rules = state.settings.competitionFormats;
+      onUpdateSettings({competitionFormats:{...rules,[type]:{...rules?.[type],[year]:mode}}});
+      setSelectedHosts([]); setInlineVote(null);
+    };
+    const rulesPicker = (type:CompetitionType, year:number, fallback:DrawMode, autoOpen=false) =>
+      type !== 'CUSTOM' && !(type === 'WORLD_CUP' && year === 1930) &&
+      <CompetitionFormatNotice key={type+year} type={type} year={year} state={state} fallback={fallback}
+        autoOpen={autoOpen} onChoose={mode=>saveFormat(type,year,mode)}/>;
+    const activeDrawMode = competitionMode(state,selectedComp,state.currentYear,canHistoricalMode ? drawMode : 'SEEDED_POTS');
     const effectiveSize: number = fieldSize(activeDrawMode) ?? (activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
         ? histSize
@@ -1200,7 +1199,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         {act.windowLabel} · {act.spanLabel}
                       </p>
                       {entryPicker(act.type,act.finalsYear)}
-                      {act.type === 'WORLD_CUP' && act.finalsYear >= 1934 && rulesPicker(act.finalsYear)}
+                      {rulesPicker(act.type,act.finalsYear,getHistoricalQualifyingDraw(act.type,act.finalsYear)?'HISTORICAL_DRAW':'SEEDED_POTS',true)}
                       <button
                         type="button"
                         onClick={() => onStartCalendarActivity(act)}
@@ -1479,7 +1478,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>}
 
             {entryPicker(selectedComp,state.currentYear)}
-            {chooseEdition && rulesPicker(state.currentYear)}
+            {rulesPicker(selectedComp,state.currentYear,drawMode,selectedPlayable)}
             {canSkipQualifying && <label className="block text-sm">
               <input type="checkbox" checked={skipHistoricalYear === state.currentYear}
                 onChange={e => setSkipHistoricalYear(e.target.checked ? state.currentYear : undefined)} />
@@ -1523,7 +1522,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     <div className="flex shrink-0 rounded-md border border-[#2a3147] bg-[#0f1119] p-0.5 text-[11px] font-semibold">
                       <button
                         type="button"
-                        onClick={() => setDrawMode('SEEDED_POTS')}
+                        onClick={() => {setDrawMode('SEEDED_POTS'); if (savedFormat(state,selectedComp,state.currentYear)) saveFormat(selectedComp,state.currentYear,'SEEDED_POTS');}}
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'SEEDED_POTS'
                             ? 'bg-[#7c5cff] text-white'
@@ -1534,7 +1533,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() => setDrawMode('HISTORICAL_POTS')}
+                        onClick={() => {setDrawMode('HISTORICAL_POTS'); if (savedFormat(state,selectedComp,state.currentYear)) saveFormat(selectedComp,state.currentYear,'HISTORICAL_POTS');}}
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'HISTORICAL_POTS'
                             ? 'bg-sky-500 text-slate-950'
@@ -1545,7 +1544,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() => setDrawMode('HISTORICAL_DRAW')}
+                        onClick={() => {setDrawMode('HISTORICAL_DRAW'); if (savedFormat(state,selectedComp,state.currentYear)) saveFormat(selectedComp,state.currentYear,'HISTORICAL_DRAW');}}
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'HISTORICAL_DRAW'
                             ? 'bg-amber-500 text-slate-950'
@@ -4445,7 +4444,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               tier && tier !== 'D' && !singleTableCrown
             );
             const advanceSpots = tier
-              ? tier === 'A' && t.year >= 2025
+              ? tier === 'A' && (t.leagueFormatYear ?? t.year) >= 2025
                 ? 2
                 : 1
               : isCopa2x5
@@ -4456,7 +4455,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     (inSecondStage && fmt === 'SECOND_GROUP_STAGE_4X3')
                   ? 1
                   : 2;
-            const isUnlModern = Boolean(tier && t.year >= 2025);
+            const isUnlModern = Boolean(tier && (t.leagueFormatYear ?? t.year) >= 2025);
             const advLabel = tier
               ? tier === 'A'
                 ? isUnlModern
