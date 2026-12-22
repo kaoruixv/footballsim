@@ -1,3 +1,5 @@
+import {qualifyingVenue} from '../data/qualifierVenues';
+import { recordedFixture } from '../data/recordedVenues';
 import {matchDuration} from './matchDuration';
 import {entryDecisions, decisionKey} from '../data/participation';
 import { matchVenue } from './matchVenue';
@@ -1001,7 +1003,7 @@ function getMatchImportanceProfile(
 }
 
 export function tournamentFixture(t: Tournament, match: Match): Match {
-  return t.type === 'CUSTOM' ? {...match, unrated: t.customConfig?.affectRatings === false} : match;
+  return t.type === 'CUSTOM' ? {...match, unrated: t.customConfig?.affectRatings === false} : recordedFixture(t,match);
 }
 
 export function simulateMatch(
@@ -3180,6 +3182,7 @@ export function stampZoneMatchYears(
             m.matchday ?? 1,
             maxMd
           ),
+          ...(type === 'WORLD_CUP' && zone.useRecordedVenues && zone.historicalDraws?.[round] !== false ? qualifyingVenue(m,finalsYear) : {}),
         })),
       };
     }),
@@ -3206,7 +3209,7 @@ export function stampTournamentMatchYears(t: Tournament): Tournament {
   return {
     ...t,
     qualificationZones: t.qualificationZones?.map((z) =>
-      stampZoneMatchYears(z, t.type, t.year)
+      stampZoneMatchYears({...z,useRecordedVenues:t.drawMode === 'HISTORICAL_DRAW'}, t.type, t.year)
     ),
     playoffMatches: t.playoffMatches?.map((m) => ({
       ...m,
@@ -3216,6 +3219,7 @@ export function stampTournamentMatchYears(t: Tournament): Tournament {
       ...g,
       matches: g.matches.map((m) => ({
         ...m,
+        ...recordedFixture(t,m),
         seeded1954: uses1954Groups(t),
         timelineGroup: t.drawMode === 'TIMELINE',
         matchYear: m.matchYear ?? groupYear,
@@ -3223,6 +3227,7 @@ export function stampTournamentMatchYears(t: Tournament): Tournament {
     })),
     knockoutMatches: t.knockoutMatches.map((m) => ({
       ...m,
+      ...recordedFixture(t,m),
       matchYear: m.matchYear ?? t.year,
     })),
   };
@@ -3955,7 +3960,7 @@ function createTournamentImpl(
       };
       return drawMode === 'HISTORICAL_POTS'
         ? redrawFinalsGroups(historicalTournament, nations, completedTournaments).updatedTournament
-        : historicalTournament;
+        : {...historicalTournament, groups:groups.map(g => ({...g,matches:g.matches.map(m => recordedFixture(historicalTournament,m))}))};
     }
   }
 

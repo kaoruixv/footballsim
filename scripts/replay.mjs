@@ -1,3 +1,4 @@
+import {checkVenues} from "./venueReplay.mjs";
 import {checkMatchday} from "./matchdayReplay.mjs";
 import {checkHistory} from './historyReplay.mjs';
 import {checkQualifyingStandings} from './qualifyingStandingsReplay.mjs';
@@ -17,6 +18,7 @@ try {
   const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings, simulateMatch } =
     await server.ssrLoadModule('/src/engine/simulator.ts');
   const {qualifyingReplayReport} = await server.ssrLoadModule('/src/engine/replayReport.ts');
+  await checkVenues(server);
   await checkMatchday(server,createCustomYearState);
   await checkHistory(server, createCustomYearState);
   await checkQualifyingStandings(server, {createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes}, createCustomYearState);

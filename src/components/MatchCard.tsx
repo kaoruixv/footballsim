@@ -1,3 +1,4 @@
+import { venueLabel } from '../data/stadiums';
 import React from 'react';
 import { Match, Nation } from '../types';
 import { NationFlag } from './NationFlag';
@@ -190,11 +191,10 @@ export const MatchCard: React.FC<MatchCardProps> = ({
           {match.venueName && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-[9px] text-muted">
               <span className="truncate">
-                {match.venueName}
-                {match.venueCity ? ` · ${match.venueCity}` : ''}
+                {venueLabel(match.venueId,match.venueName,match.venueCity)}
               </span>
               <span className="font-mono-num">
-                Att: {match.stats.attendance.toLocaleString()}
+                {match.stats.attendance > 0 && !match.venueId?.startsWith('nat_ground_') && 'Att: ' + match.stats.attendance.toLocaleString()}
               </span>
             </div>
           )}

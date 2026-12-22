@@ -247,6 +247,9 @@ export interface Stadium {
   altitude: 'NONE' | 'MODERATE' | 'HIGH' | 'EXTREME';
   climate: 'COLD_TEMPERATE' | 'MEDITERRANEAN' | 'ARID_HOT' | 'TROPICAL_HUMID';
   isFlagship?: boolean;
+  observedYears?: number[];
+  estimatedCoordinates?: boolean;
+  coordinateBasis?: 'city' | 'association';
   isGeneratedExpansion?: boolean;
 }
 
@@ -318,6 +321,7 @@ export interface Match {
   stats?: MatchStats;
   venueName?: string;
   travelStrength?: number;
+  recordedGround?: string;
   venueId?: string;
   venueCity?: string;
 }
@@ -365,6 +369,7 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  useRecordedVenues?: boolean;
   historicalRound2?: boolean;
   historicalDraws?: Record<number,boolean>;
   roundWithdrawals?: {team:string;round:number}[];

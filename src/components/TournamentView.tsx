@@ -70,6 +70,7 @@ import {
   getHistoricalGoldCupGuests,
   getOlympicEligibilityRule,
   getTournamentHostIds,
+  tournamentFixture,
   getEffectiveConfederation,
   isSingleTableTournament,
   isZoneQualifyingDone,
@@ -4909,6 +4910,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {!liveEditingMatch.played && <button className="fm-btn" onClick={()=>runFixture(false)}>Simulate fixture</button>}
               {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
+              <MatchTravel match={tournamentFixture(t,liveEditingMatch)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
             {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
               <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-bold">
@@ -4968,7 +4970,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               </div>
 
-              <MatchTravel match={liveEditingMatch} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
               {/* Head-to-Head Strip */}
               {h2h && h2h.played > 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-inset px-3 py-2 text-[11px] text-muted">
@@ -5031,7 +5032,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div className="space-y-2 rounded-md border border-line bg-inset p-3 text-xs">
                   <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted">
                     <span>Match Statistics</span>
-                    <span>Att: {liveEditingMatch.stats.attendance.toLocaleString()}</span>
+                    {liveEditingMatch.stats.attendance > 0 && !liveEditingMatch.venueId?.startsWith('nat_ground_') && <span>Att: {liveEditingMatch.stats.attendance.toLocaleString()}</span>}
                   </div>
                   <StatCompareRow
                     label="Possession"

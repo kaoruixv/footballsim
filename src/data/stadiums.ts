@@ -1,3 +1,4 @@
+import { qualifierGroundsByNation } from './qualifierVenues';
 import { CompetitionType, Match, Nation, Stadium } from '../types';
 import { getNationGeography } from './geography';
 
@@ -24,6 +25,7 @@ function st(
   lng: number,
   opts?: {
     demolishedYear?: number;
+    observedYears?: number[];
     eraNames?: { untilYear: number; name: string }[];
     altitude?: Stadium['altitude'];
     climate?: Stadium['climate'];
@@ -44,12 +46,39 @@ function st(
     altitude: opts?.altitude ?? 'NONE',
     climate: opts?.climate ?? 'COLD_TEMPERATE',
     demolishedYear: opts?.demolishedYear,
+    observedYears: opts?.observedYears,
     eraNames: opts?.eraNames,
     isFlagship: opts?.isFlagship,
   };
 }
 
 export const HISTORICAL_STADIUMS: Stadium[] = [
+  // National Archives of Malaysia, Puspawangsa 3/2015 p.20; https://rsssf.org/tablesm/merdeka57.html
+  st('mas_merdeka','Stadium Merdeka','Kuala Lumpur','malaysia',1957,0,3.141,101.667,{observedYears:[1957,1981,1985,1993]}),
+  // Match-specific attestations. Opening dates and ground coordinates are unknown.
+  // https://rsssf.org/tablesu/ussr-intres1135.html
+  {...st('rus_sokolniki','Sokolnicheskiy Sport Club ground','Moscow','rus_emp',0,0,55.75,37.62,{observedYears:[1912]}),estimatedCoordinates:true},
+  // https://en.wikipedia.org/wiki/1967_South_Vietnam_Independence_Cup
+  {...st('svn_cong_hoa','Cộng Hòa Stadium','Saigon','south_vietnam',0,0,10.78,106.70,{observedYears:[1967]}),estimatedCoordinates:true},
+  // https://www.11v11.com/matches/somalia-v-niger%2A-27-july-1980-236010/
+  {...st('som_city','City Stadium','Mogadishu','somalia',0,0,2.04,45.34,{observedYears:[1980]}),estimatedCoordinates:true},
+  // https://en.wikipedia.org/wiki/South_Yemen_national_football_team
+  {...st('sye_mortayer','Mortayer Yard','Aden','south_yemen',0,0,12.80,45.03,{observedYears:[1985]}),estimatedCoordinates:true},
+  // https://www.oceaniafootball.com/cook-islands-make-history-with-landmark-truimph-over-tahiti/
+  {...st('cok_cifa', 'CIFA Complex', 'Rarotonga', 'cook_islands', 0, 0, -21.21, -159.78, {observedYears:[2026]}),estimatedCoordinates:true},
+  // https://www.magyarfutball.hu/en/merkozesek/1906-10-07/cseh-_es_morvaorszag-magyarorszag
+  {...st('boh_slavia', 'Hřiště Slavie na Letné', 'Prague', 'bohemia', 0, 0, 50.09, 14.42, {observedYears:[1906]}),estimatedCoordinates:true},
+  // https://saar-fv.de/service/die-geschichte-des-saarfussballs/
+  st('ger_old_ludwigspark', 'Ludwigsparkstadion', 'Saarbrücken', 'germany', 1953, 0, 49.249, 6.985, {demolishedYear:2016}),
+  // Both 1965 Australia–DPR Korea legs: https://socceroos.com.au/news/story-behind-1965-socceroos
+  st('cam_olympic', 'Olympic Stadium', 'Phnom Penh', 'cambodia', 1964, 50000, 11.558, 104.912),
+  // Postwar reopening and 1982 renaming: https://stadiumdb.com/stadiums/pkr/kim_il_sung_stadium
+  // Senior fixtures here and at May Day: https://world.kbs.co.kr/service/contents_view.htm?board_seq=372780&lang=e
+  st('prk_moranbong', 'Kim Il Sung Stadium', 'Pyongyang', 'north_korea', 1969, 50000, 39.041, 125.753, { eraNames: [{ untilYear: 1981, name: 'Moranbong Stadium' }], isFlagship: true }),
+  st('prk_may_day', 'Rungrado May Day Stadium', 'Pyongyang', 'north_korea', 1989, 114000, 39.050, 125.775),
+  // https://national-football-teams.com/stadium/2517/Yanggakdo_Stadium.html
+  // Pitch removed during renovation: https://en.wikipedia.org/wiki/Yanggakdo_Stadium
+  st('prk_yanggakdo', 'Yanggakdo Stadium', 'Pyongyang', 'north_korea', 1989, 30000, 38.992, 125.744, { demolishedYear: 2017 }),
   // ================= ENGLAND =================
   st('eng_old_wembley', 'Wembley Stadium (Empire Stadium)', 'London', 'england', 1923, 82000, 51.556, -0.279, { demolishedYear: 2000, eraNames: [{ untilYear: 1948, name: 'Empire Stadium' }], isFlagship: true }),
   st('eng_new_wembley', 'Wembley Stadium', 'London', 'england', 2007, 90000, 51.556, -0.279, { isFlagship: true }),
@@ -136,8 +165,10 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('ger_neckar', 'MHPArena (Neckarstadion)', 'Stuttgart', 'germany', 1933, 60058, 48.792, 9.232),
   st('ger_cologne', 'RheinEnergieStadion (Müngersdorfer)', 'Cologne', 'germany', 1923, 50000, 50.933, 6.875),
   st('ger_schalke', 'Arena AufSchalke', 'Gelsenkirchen', 'germany', 2001, 62271, 51.555, 7.068),
-  st('ger_dusseldorf', 'Merkur Spiel-Arena (Rheinstadion)', 'Düsseldorf', 'germany', 1926, 54600, 51.262, 6.733),
-  st('ger_leipzig', 'Red Bull Arena (Zentralstadion)', 'Leipzig', 'germany', 1956, 47069, 51.346, 12.348, { eraNames: [{ untilYear: 2010, name: 'Zentralstadion' }] }),
+  st('ger_old_dusseldorf', 'Rheinstadion', 'Düsseldorf', 'germany', 1926, 0, 51.262, 6.733, {demolishedYear:2002}),
+  st('ger_dusseldorf', 'Merkur Spiel-Arena', 'Düsseldorf', 'germany', 2004, 54600, 51.262, 6.733, {eraNames:[{untilYear:2008,name:'LTU Arena'},{untilYear:2017,name:'Esprit Arena'}]}),
+  st('ger_old_leipzig', 'Zentralstadion', 'Leipzig', 'germany', 1956, 0, 51.346, 12.348, { demolishedYear: 1995 }),
+  st('ger_leipzig', 'Red Bull Arena', 'Leipzig', 'germany', 2004, 47069, 51.346, 12.348, { eraNames: [{ untilYear: 2009, name: 'Zentralstadion' }] }),
   st('ger_hannover', 'Niedersachsenstadion', 'Hanover', 'germany', 1954, 49200, 52.360, 9.731),
 
   // ================= NETHERLANDS / BELGIUM / SWITZERLAND / AUSTRIA =================
@@ -165,7 +196,8 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('cze_strahov', 'Great Strahov Stadium', 'Prague', 'czechia', 1926, 56000, 50.081, 14.388),
   st('cze_letna', 'Stadion Letná', 'Prague', 'czechia', 1917, 18887, 50.100, 14.416),
   st('cze_eden', 'Fortuna Arena (Eden)', 'Prague', 'czechia', 2008, 19370, 50.068, 14.472, { isFlagship: true }),
-  st('svk_tehelne', 'Tehelné pole', 'Bratislava', 'slovakia', 1940, 22500, 48.164, 17.136, { isFlagship: true }),
+  st('svk_old_tehelne', 'Tehelné pole', 'Bratislava', 'slovakia', 1940, 0, 48.164, 17.136, {demolishedYear:2010}),
+  st('svk_tehelne', 'Národný futbalový štadión', 'Bratislava', 'slovakia', 2019, 22500, 48.164, 17.136, { isFlagship: true }),
   st('pol_warsaw_nat', 'PGE Narodowy', 'Warsaw', 'poland', 2012, 58580, 52.239, 21.046, { isFlagship: true }),
   st('pol_silesian', 'Stadion Śląski', 'Chorzów', 'poland', 1956, 54378, 50.288, 18.973),
   st('pol_gdansk', 'Polsat Plus Arena', 'Gdańsk', 'poland', 2011, 41620, 54.390, 18.640),
@@ -225,7 +257,8 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('bra_mane_garrincha', 'Estádio Nacional Mané Garrincha', 'Brasília', 'brazil', 1974, 72788, -15.783, -47.899, { altitude: 'MODERATE', climate: 'TROPICAL_HUMID' }),
   st('bra_castelao', 'Arena Castelão', 'Fortaleza', 'brazil', 1973, 63903, -3.807, -38.522, { climate: 'TROPICAL_HUMID' }),
   st('bra_beira_rio', 'Estádio Beira-Rio', 'Porto Alegre', 'brazil', 1969, 50848, -30.066, -51.236, { climate: 'MEDITERRANEAN' }),
-  st('bra_fonte_nova', 'Arena Fonte Nova', 'Salvador', 'brazil', 1951, 47907, -12.979, -38.504, { climate: 'TROPICAL_HUMID' }),
+  st('bra_old_fonte_nova', 'Estádio Octávio Mangabeira', 'Salvador', 'brazil', 1951, 0, -12.979, -38.504, { demolishedYear:2007, climate:'TROPICAL_HUMID' }),
+  st('bra_fonte_nova', 'Arena Fonte Nova', 'Salvador', 'brazil', 2013, 47907, -12.979, -38.504, { climate: 'TROPICAL_HUMID' }),
   st('bra_manaus', 'Arena da Amazônia', 'Manaus', 'brazil', 2014, 44300, -3.083, -60.028, { climate: 'TROPICAL_HUMID' }),
   st('bra_pacaembu', 'Estádio do Pacaembu', 'São Paulo', 'brazil', 1940, 40199, -23.548, -46.665, { climate: 'MEDITERRANEAN' }),
   st('chi_nacional', 'Estadio Nacional Julio Martínez Prádanos', 'Santiago', 'chile', 1938, 48665, -33.465, -70.611, { altitude: 'MODERATE', climate: 'MEDITERRANEAN', isFlagship: true }),
@@ -301,7 +334,7 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('sen_senghor', 'Stade Léopold Sédar Senghor', 'Dakar', 'senegal', 1985, 60000, 14.747, -17.452, { climate: 'ARID_HOT' }),
   st('cmr_olembe', 'Olembe Stadium', 'Yaoundé', 'cameroon', 2021, 60000, 3.952, 11.540, { climate: 'TROPICAL_HUMID', isFlagship: true }),
   st('cmr_ahmadou', 'Stade Ahmadou Ahidjo', 'Yaoundé', 'cameroon', 1972, 42500, 3.886, 11.541, { climate: 'TROPICAL_HUMID' }),
-  st('cod_martyrs', 'Stade des Martyrs', 'Kinshasa', 'dr_congo', 1994, 80000, -4.331, 15.310, { climate: 'TROPICAL_HUMID', isFlagship: true }),
+  st('cod_martyrs', 'Stade des Martyrs', 'Kinshasa', 'dr_congo', 1994, 80000, -4.331, 15.310, { eraNames: [{untilYear:1996,name:'Stade Kamanyola'}], climate: 'TROPICAL_HUMID', isFlagship: true }),
   st('eth_addis', 'Addis Ababa Stadium', 'Addis Ababa', 'ethiopia', 1940, 35000, 9.013, 38.757, { altitude: 'HIGH', climate: 'MEDITERRANEAN', isFlagship: true }),
   st('ken_kasarani', 'Moi International Sports Centre', 'Nairobi', 'kenya', 1987, 60000, -1.229, 36.890, { altitude: 'HIGH', climate: 'MEDITERRANEAN', isFlagship: true }),
   st('tan_benjamin', 'Benjamin Mkapa National Stadium', 'Dar es Salaam', 'tanzania', 2007, 60000, -6.854, 39.274, { climate: 'TROPICAL_HUMID', isFlagship: true }),
@@ -319,10 +352,10 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('kor_daegu', 'Daegu Stadium', 'Daegu', 'south_korea', 2001, 66422, 35.830, 128.690),
   st('kor_busan', 'Busan Asiad Main Stadium', 'Busan', 'south_korea', 2001, 53769, 35.190, 129.058),
   st('kor_incheon', 'Incheon Munhak Stadium', 'Incheon', 'south_korea', 2002, 49084, 37.435, 126.691),
-  st('qat_lusail', 'Lusail Stadium', 'Lusail', 'qatar', 2021, 88966, 25.421, 51.490, { climate: 'ARID_HOT', isFlagship: true }),
+  st('qat_lusail', 'Lusail Stadium', 'Lusail', 'qatar', 2022, 88966, 25.421, 51.490, { climate: 'ARID_HOT', isFlagship: true }),
   st('qat_al_bayt', 'Al Bayt Stadium', 'Al Khor', 'qatar', 2021, 68895, 25.652, 51.488, { climate: 'ARID_HOT' }),
   st('qat_khalifa', 'Khalifa International Stadium', 'Doha', 'qatar', 1976, 45857, 25.264, 51.448, { climate: 'ARID_HOT' }),
-  st('qat_974', 'Stadium 974', 'Doha', 'qatar', 2021, 44089, 25.289, 51.566, { demolishedYear: 2023, climate: 'ARID_HOT' }),
+  st('qat_974', 'Stadium 974', 'Doha', 'qatar', 2021, 44089, 25.289, 51.566, { climate: 'ARID_HOT' }),
   st('qat_education', 'Education City Stadium', 'Al Rayyan', 'qatar', 2020, 44667, 25.311, 51.424, { climate: 'ARID_HOT' }),
   st('qat_al_janoub', 'Al Janoub Stadium', 'Al Wakrah', 'qatar', 2019, 44325, 25.160, 51.574, { climate: 'ARID_HOT' }),
   st('qat_ahmad_bin_ali', 'Ahmad bin Ali Stadium', 'Al Rayyan', 'qatar', 2020, 45032, 25.330, 51.342, { climate: 'ARID_HOT' }),
@@ -352,8 +385,10 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
 ];
 
 const NATION_STADIUM_ALIASES: Record<string, string[]> = {
-  west_germany: ['ger_munich_oly', 'ger_westfalen', 'ger_waldstadion', 'ger_volkspark', 'ger_neckar', 'ger_cologne', 'ger_hannover', 'ger_dusseldorf', 'ger_olympiastadion'],
-  east_germany: ['ger_leipzig'],
+  malaya:['mas_merdeka'],
+  saarland:['ger_old_ludwigspark'],
+  west_germany: ['ger_old_ludwigspark','ger_munich_oly', 'ger_westfalen', 'ger_waldstadion', 'ger_volkspark', 'ger_neckar', 'ger_cologne', 'ger_hannover', 'ger_old_dusseldorf', 'ger_olympiastadion'],
+  east_germany: ['ger_old_leipzig'],
   germany: ['west_germany', 'east_germany'],
   zaire: ['dr_congo'],
   uar: ['egypt'],
@@ -370,6 +405,14 @@ export function getStadiumDisplayName(s: Stadium, year: number): string {
     }
   }
   return s.name;
+}
+
+export function venueLabel(id?: string, name?: string, city?: string): string {
+  if (id?.startsWith('city_')) return city + ' · Stadium unconfirmed';
+  if (id?.startsWith('nat_ground_')) {
+    return (id === 'nat_ground_north_korea' ? 'Pyongyang' : city || 'Venue') + ' · Stadium unconfirmed';
+  }
+  return [name, city].filter(Boolean).join(' · ');
 }
 
 export function getActiveStadiumsForNation(
@@ -404,11 +447,17 @@ export function getActiveStadiumsForNation(
   const active = combined.filter((s) => {
     const matchesNation = targetNationIds.has(s.nationId) || directIds.has(s.id);
     if (!matchesNation) return false;
+    if (s.observedYears && !s.observedYears.includes(year)) return false;
     if (s.openedYear > year) return false;
     if (s.demolishedYear !== undefined && year >= s.demolishedYear) return false;
     return true;
   });
 
+  const observed = [...targetNationIds].flatMap(id => qualifierGroundsByNation.get(id) ?? [])
+    .filter(s => s.observedYears?.includes(year));
+  // Prefer named grounds. A city observation does not add another stadium to a bid.
+  active.push(...observed.filter(s => !s.id.startsWith('city_')));
+  if (!active.length && observed.length) return [observed[0]];
   if (active.length > 0) {
     return active.sort((a, b) => {
       const fDiff = (b.isFlagship ? 1 : 0) - (a.isFlagship ? 1 : 0);
@@ -417,24 +466,21 @@ export function getActiveStadiumsForNation(
     });
   }
 
-  // Fallback national ground for smaller FIFA nations without explicit entries
-  const geo = getNationGeography(nation);
-  return [
-    {
-      id: `nat_ground_${nation.id}`,
-      name: `${nation.name} National Stadium`,
-      city: nation.name,
-      nationId: nation.id,
-      openedYear: Math.min(year, nation.fifaJoinYear),
-      capacity: nation.elo >= 1650 ? 32000 : nation.elo >= 1480 ? 22000 : 14000,
-      lat: geo.lat,
-      lng: geo.lng,
-      altitude: geo.altitude,
-      climate: geo.climate,
-      oceanicGroup: geo.oceanicGroup,
-      isFlagship: true,
-    },
-  ];
+  return [unconfirmedGround(nation)];
+}
+
+export function unconfirmedGround(nation: Nation): Stadium {
+  return {
+    ...getNationGeography(nation),
+    id: `nat_ground_${nation.id}`,
+    name: 'Stadium unconfirmed',
+    estimatedCoordinates: true,
+    coordinateBasis: nation.id === 'north_korea' ? 'city' : 'association',
+    city: nation.id === 'north_korea' ? 'Pyongyang' : nation.name,
+    nationId: nation.id,
+    openedYear: 0,
+    capacity: 0,
+  };
 }
 
 export function getHostVenueRequirements(

@@ -10,7 +10,7 @@ import {
 } from '../engine/simulator';
 import { NationFlag } from './NationFlag';
 import { getNationTournamentRecordSummary } from '../data/historicalTitles';
-import { getActiveStadiumsForNation, getStadiumDisplayName } from '../data/stadiums';
+import { getActiveStadiumsForNation, getStadiumDisplayName, venueLabel } from '../data/stadiums';
 
 interface NationModalProps {
   nation: Nation | null;
@@ -409,15 +409,15 @@ export const NationModal: React.FC<NationModalProps> = ({
                   </h3>
                 </div>
                 <div className="grid gap-1.5 sm:grid-cols-2">
-                  {stadiums.slice(0, 8).map((s) => (
+                  {stadiums.map((s) => (
                     <div
                       key={s.id}
                       className="flex items-center justify-between rounded-md border border-line bg-inset px-2.5 py-1.5 text-xs"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate font-semibold text-heading">
-                            {getStadiumDisplayName(s, year)}
+                          <span className="break-words font-semibold text-heading">
+                            {venueLabel(s.id, getStadiumDisplayName(s, year), s.city)}
                           </span>
                           {s.isGeneratedExpansion && (
                             <span className="shrink-0 rounded bg-amber-500/20 px-1 py-0.5 text-[8px] font-bold uppercase text-amber-ink">
@@ -426,12 +426,12 @@ export const NationModal: React.FC<NationModalProps> = ({
                           )}
                         </div>
                         <div className="text-[10px] text-muted">
-                          {s.city} · Built {s.openedYear}
-                          · {s.lat.toFixed(2)}°, {s.lng.toFixed(2)}° · {s.climate.toLowerCase().replace(/_/g,' ')} · {s.altitude.toLowerCase()} altitude tier
+                          {s.openedYear > 0 && (s.id === 'prk_moranbong' ? 'Reopened ' : 'Opened ') + s.openedYear}
+                          {s.altitude !== 'NONE' && ' · ' + s.altitude.toLowerCase() + ' elevation'}
                         </div>
                       </div>
                       <span className="ml-2 shrink-0 font-mono-num text-[11px] font-bold text-emerald-ink">
-                        {s.capacity.toLocaleString()}
+                        {s.capacity > 0 && s.capacity.toLocaleString()}
                       </span>
                     </div>
                   ))}

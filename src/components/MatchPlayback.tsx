@@ -1,3 +1,4 @@
+import { venueLabel } from '../data/stadiums';
 import {matchHighlights,liveMatchStats} from '../engine/matchEvents';
 import {matchDuration} from '../engine/matchDuration';
 import {useEffect,useRef,useState} from 'react';
@@ -47,7 +48,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:{
       <header className="shrink-0 space-y-3 border-b border-line p-3 sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <p className="text-xs text-muted">{competition} · {match.groupName ?? match.stage} · {year}
-            {match.venueName && <span className="block">{[match.venueName,match.venueCity].filter(Boolean).join(', ')}</span>}</p>
+            {match.venueName && <span className="block">{venueLabel(match.venueId,match.venueName,match.venueCity)}</span>}</p>
           <button className="fm-btn" onClick={close} aria-label="Close playback">×</button>
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">

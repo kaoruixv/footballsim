@@ -1,3 +1,4 @@
+import { venueLabel, getStadiumDisplayName } from '../data/stadiums';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import land from 'world-atlas/land-110m.json';
@@ -19,7 +20,7 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
   const pin = projection(destination)!;
   const teams = [nations[match.homeId!],nations[match.awayId!]];
   return <details className="rounded-md border border-line bg-inset p-3 text-xs">
-    <summary className="cursor-pointer font-semibold">Match travel · {stadium.city} · {year}</summary>
+    <summary className="cursor-pointer font-semibold">{venueLabel(stadium.id,getStadiumDisplayName(stadium,year),stadium.city)} · Match travel · {year}</summary>
     <svg className="mx-auto max-h-48 w-full" viewBox="0 0 500 250" role="img" aria-label={'Team journeys to '+stadium.city}>
       <path d={coastline} fill="#35455e"/>
       {teams.map((team,i)=>{
@@ -31,7 +32,7 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
       })}
       <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
-    <p>{stadium.city} · {stadium.climate.toLowerCase().replace(/_/g,' ')} · {stadium.altitude.toLowerCase()} altitude tier</p>
+    <p>{stadium.estimatedCoordinates ? (stadium.coordinateBasis === 'association' ? 'Estimated association coordinates' : 'Estimated city coordinates') : 'Stadium coordinates'} · {stadium.lat.toFixed(2)}°, {stadium.lng.toFixed(2)}°{stadium.altitude !== 'NONE' && ' · ' + stadium.altitude.toLowerCase() + ' elevation'}</p>
     <table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
       <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map(k=><th key={k}>{k}</th>)}</tr></thead>
       <tbody>{teams.map((team,i)=>{
