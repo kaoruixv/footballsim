@@ -3478,6 +3478,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }
 
                     // Compute UNL playoff qualifiers (outside direct/playoff spots) globally across all UEFA groups once group stage is done
+                    const belfastGroups = t.type==='EUROS' && t.year===2028 && displayedRound===1 && gCount===12;
+                    if(belfastGroups) groupRuleHint='Winner and eight best runners-up qualify directly';
                     const unlPoSet = new Set<string>();
                     const allZoneGroupsDone = displayGroups.every((zg) => zg.matches.every((zm) => zm.played));
                     if (
@@ -3489,7 +3491,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     ) {
                       if (zone.unlPlayoffIds && zone.unlPlayoffIds.length > 0) {
                         for (const uid of zone.unlPlayoffIds) unlPoSet.add(uid);
-                      } else {
+                      } else if (!belfastGroups) {
                         const uefaRanked = new Map<string, number>();
                         for (const zg of displayGroups) {
                           const zst = computeGroupStandings(zg, nations, t.year, t.type, zone.confederation);
@@ -3643,6 +3645,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       if (groupDone && idx >= groupDirectCutoff && idx-excludedAhead.length < groupDirectCutoff)
                         return {kind:'DIRECT',label:'Qualified in place of '+excludedAhead.map(r=>nations[r.nationId]?.name).join(', ')+' (finals suspension)'};
                       if (zone.finalsExcludedIds?.length) idx -= standings.slice(0,idx).filter(r=>zone.finalsExcludedIds!.includes(r.nationId)).length;
+                      if(belfastGroups && zone.lockedQualifiedIds?.includes(nationId)) return {kind:'DIRECT',label:'Qualified for EURO 2028'};
+                      if(belfastGroups && idx===1){
+                        if(!allZoneGroupsDone) return {kind:'BUBBLE',label:'Best runners-up race'};
+                        const best=computeNormalizedPlaceRanking(displayGroups,1,nations,t.year,t.type,'UEFA').slice(0,8);
+                        return best.includes(nationId)?{kind:'DIRECT',label:'Best runner-up'}:{kind:'PLAYOFF',label:'Play-off or reserved host place'};
+                      }
                       const inQualSpot =
                         !afcMixedRound && !inspectedEntry && qualSet.size > 0
                           ? qualSet.has(nationId)
@@ -3761,7 +3769,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   let directLbl = `Qualify for ${t.year} ${COMPETITION_META[t.type].shortLabel}`;
                   let poLbl = 'Advance to play-offs';
 
-                  if (stType === 'EURO_PLAYOFF_24' && displayedRound === 1 && gCount === 9 && directCount >= 22) {
+                  if (stType === 'EURO_PLAYOFF_24' && t.year===2028 && displayedRound===1 && gCount===12) {
+                    posIdx=1;
+                    title='Ranking of runners-up';
+                    directCut=8;
+                    poCut=12;
+                    poLbl='Play-off or reserved host place';
+                  } else if (stType === 'EURO_PLAYOFF_24' && displayedRound === 1 && gCount === 9 && directCount >= 22) {
                     posIdx = 2;
                     title = 'Ranking of Third-Placed Teams';
                     const remAfterTop2 = Math.max(1, directCount - gCount * 2);
@@ -3893,8 +3907,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     let unlAllocated = 0;
                     const rowMeta = winnerRows.map((w) => {
                       const info = groupRankByTeam.get(w.id);
-                      const isDirect = belfast ? (zone.lockedQualifiedIds?.includes(w.id) || info?.pos===1 || runners.slice(0,8).includes(w.id)) : info ? info.pos <= info.directCut : false;
-                      const isRunnerUpPo = belfast ? !isDirect && runners.slice(8).includes(w.id) : info ? !isDirect && info.pos <= info.poCut : false;
+                      const groupPhaseDone=leagueGroups.every(g=>g.matches.every(m=>m.played));
+                      const isDirect = belfast ? groupPhaseDone && (zone.lockedQualifiedIds?.includes(w.id) || info?.pos===1 || runners.slice(0,8).includes(w.id)) : info ? info.pos <= info.directCut : false;
+                      const isRunnerUpPo = belfast ? groupPhaseDone && !isDirect && runners.slice(8).includes(w.id) : info ? !isDirect && info.pos <= info.poCut : false;
                       let isUnlPo = false;
                       if (belfast ? zone.unlPlayoffIds?.includes(w.id) : !isDirect && !isRunnerUpPo && unlAllocated < 4) {
                         isUnlPo = true;
@@ -3965,7 +3980,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                     ) : r.isUnlPo ? (
                                       <span className="font-semibold text-sky-ink">UNL Play-off spot</span>
                                     ) : (
-                                      <span className="text-muted">Not needed / Eliminated</span>
+                                      <span className="text-muted">{belfast && !leagueGroups.every(g=>g.matches.every(m=>m.played)) ? 'Qualifying in progress' : 'Not needed / Eliminated'}</span>
                                     )}
                                   </td>
                                 </tr>
@@ -4531,6 +4546,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     if(unlSummary?.relegatedIds.includes(nid)) return {kind:'RELEGATED',label:'Relegated'};
                     if(unlSummary?.promotedIds.includes(nid)) return {kind:'DIRECT',label:'Promoted'};
                     if(tier && t.knockoutMatches.some(m=>m.stage==='PLAYOFF'&&m.matchday===2&&m.played&&(m.homeId===nid||m.awayId===nid))) return {kind:'NONE',label:'Stays in league'};
+                    if(tier && (t.leagueFormatYear ?? t.year)===2027) {
+                      const leg=t.knockoutMatches.find(m=>m.stage==='PLAYOFF'&&m.matchday===2&&(m.homeId===nid||m.awayId===nid));
+                      if(leg) return leg.homeId===nid?{kind:'BUBBLE',label:'Relegation play-off'}:{kind:'PLAYOFF',label:'Promotion play-off'};
+                      if(tier==='D') return {kind:'DIRECT',label:'Moves to League C'};
+                      if(tier==='A' && idx<2) return {kind:'DIRECT',label:'Advance to UNL QF'};
+                      if(tier!=='A' && idx===0) return {kind:'DIRECT',label:'Promoted'};
+                      if(!unlSummary && (tier==='B'||tier==='C') && idx===1) return {kind:'PLAYOFF',label:'Promotion play-off'};
+                      if(!unlSummary && tier==='B' && idx===3) return {kind:'BUBBLE',label:'Relegation play-off'};
+                      return {kind:'NONE',label:''};
+                    }
                     if(isUnlModern && tier==='C' && idx===totalRows-1) return {kind:'BUBBLE',label:unlSummary?'Relegation play-off':'Relegation / play-off'};
                     if (idx < effectiveAdvSpots) {
                       return {

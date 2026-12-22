@@ -2874,19 +2874,22 @@ export function computeNationsLeagueStandings(
 
   const promoFromB = [...leagueGroupWinners.B];
   const promoFromC = [...leagueGroupWinners.C];
-  const promoFromD = [...leagueGroupWinners.D];
+  const transition2027 = (tournament.leagueFormatYear ?? tournament.year) === 2027;
+  const promoFromD = transition2027 ? rawMembers.D : [...leagueGroupWinners.D];
 
-  const relFromA = sortRowsAsc(
+  const aBottom = sortRowsAsc(
     tieredStandings.A.map((s) => s[s.length - 1]).filter(Boolean)
   ).map((r) => r.nationId);
-  const relFromB = sortRowsAsc(
+  const bBottom = sortRowsAsc(
     tieredStandings.B.map((s) => s[s.length - 1]).filter(Boolean)
   ).map((r) => r.nationId);
 
+  const relFromA = transition2027 ? aBottom.slice(0,2) : aBottom;
+  const relFromB = transition2027 ? [] : bBottom;
   const cLastRows = sortRowsAsc(
     tieredStandings.C.map((s) => s[s.length - 1]).filter(Boolean)
   );
-  const relFromCCount =
+  const relFromCCount = transition2027 ? 0 :
     (tournament.leagueFormatYear ?? tournament.year) >= 2025
       ? Math.min(2, cLastRows.length)
       : Math.min(tieredStandings.C.length, Math.max(0, promoFromD.length));
@@ -2912,9 +2915,9 @@ export function computeNationsLeagueStandings(
     const cPlayoffFourth = cLastRows.slice(relFromCCount).map((r) => r.nationId);
     const dSecond = sortRowsDesc(tieredStandings.D.map((s) => s[1]).filter(Boolean)).map((r) => r.nationId);
 
-    drawSeries(aThird,bSecond,'A');
-    drawSeries(bThird,cSecond,'B');
-    drawSeries(cPlayoffFourth,dSecond,'C');
+    drawSeries(transition2027 ? [...aThird.slice(2),...aBottom.slice(2)] : aThird,bSecond,'A');
+    drawSeries(transition2027 ? bBottom : bThird,cSecond,'B');
+    if (!transition2027) drawSeries(cPlayoffFourth,dSecond,'C');
   }
 
   const relASet = new Set(relFromA);
@@ -4856,7 +4859,7 @@ function automaticHosts(t: Tournament): string[] {
   const hosts = getTournamentHostIds(t);
   if (t.drawMode === 'HISTORICAL_DRAW' || t.drawMode === 'HISTORICAL_POTS') {
     if ((t.type === 'WORLD_CUP' && t.year === 1934) ||
-        (t.type === 'EUROS' && (t.year < 1980 || t.year === 2020))) return [];
+        (t.type === 'EUROS' && (t.year < 1980 || t.year === 2020 || (t.year === 2028 && t.qualificationZones?.some(z=>z.groups.length===12 || z.completedRounds?.some(r=>r.groups.length===12)))))) return [];
   }
   return hosts;
 }
@@ -6329,7 +6332,7 @@ function advanceQualificationZoneRoundImpl(
       const excluded = new Set([...locked,...remaining]);
       const eligible = new Set(zone.groups.flatMap(g => g.nationIds));
       for (const id of Object.keys(nations)) if (!eligible.has(id)) excluded.add(id);
-      const picks = pickUnlPlayoffTeams(paths*(twoLegs ? 2 : 4)-remaining.length,excluded,nations,linkedNationsLeague,overall,year);
+      const picks = pickUnlPlayoffTeams(zone,paths*(twoLegs ? 2 : 4)-remaining.length,excluded,nations,linkedNationsLeague,overall,year);
       const entrants = toNations([...remaining,...picks.ids]);
       const draw = twoLegs ? drawSeededGroups(entrants,baseKey+'_po',zone.name,2,true,true,year,paths,'Tie',playoffSeeding)
         : buildSingleLegPlayoffPathSemis(entrants,paths,baseKey,zone.name,'Path',playoffSeeding,year);
