@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.14';
+export const CURRENT_APP_VERSION = 'Beta 0.7.15';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,9 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.15',date:'Dec 2026',title:'Optional historical fixture cancellations',highlights:[
+    {tag:'FIX',text:'Historically cancelled Euro qualifiers now play by default, including Albania–Spain in 1992. Elect historical cancellations individually before starting, or restore a missing fixture while qualifying is still open.'},
+  ]},
   {version:'Beta 0.7.14',date:'Dec 2026',title:'Recoverable timelines and a new match centre',highlights:[
     {tag:'FIX',text:'Save keeps the full archive and one previous revision in this browser. Review imports, download backups on mobile and recover the original v6 copy.'},
     {tag:'ENGINE',text:'Preview the next 12 years, pause and resume from a saved season. Finish active and parked competitions before advancing.'},

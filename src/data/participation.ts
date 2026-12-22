@@ -113,3 +113,15 @@ export const entryDecisions: EntryDecision[] = [
 export function decisionKey(d: EntryDecision) {
   return [d.competition,d.year,d.team].join('/');
 }
+
+// Fixture-specific cancellations are optional, independently of team eligibility.
+export const historicalFixtureCancellations = [
+  { competition: 'EUROS', year: 1992, home: 'albania', away: 'spain' },
+  { competition: 'EUROS', year: 2008, home: 'armenia', away: 'azerbaijan' },
+  { competition: 'EUROS', year: 2008, home: 'azerbaijan', away: 'armenia' },
+] as const;
+
+export type HistoricalFixtureCancellation = typeof historicalFixtureCancellations[number];
+export function fixtureCancellationKey(d: HistoricalFixtureCancellation) {
+  return [d.competition, d.year, d.home, d.away].join('/');
+}

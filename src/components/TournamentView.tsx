@@ -3,7 +3,7 @@ import {MatchNumbers,MatchFeed} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
-import {entryDecisions,decisionKey} from '../data/participation';
+import {entryDecisions,decisionKey,historicalFixtureCancellations,fixtureCancellationKey} from '../data/participation';
 import { MatchTravel } from './MatchTravel';
 import { wartimeCancellation } from '../engine/wartime';
 import React, { useEffect, useState } from 'react';
@@ -132,6 +132,7 @@ interface TournamentViewProps {
   onSimQualMatchday: (zoneIndex: number,fixtureId?:string,day?:number) => void;
   onForkEligibility: (idx: number, suspend: boolean, team: string) => void;
   onExportDecisionBranch: (zoneIndex: number) => void;
+  onSetFixtureCancellation: (zoneIndex: number, key: string, cancel: boolean) => void;
   onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
   onSetFinalDraw:(enabled:boolean)=>void;
   onConfigureRound:(index:number,round:number,historical:boolean,start:boolean)=>void;
@@ -562,6 +563,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onSimQualMatchday,
   onForkEligibility,
   onExportDecisionBranch,
+  onSetFixtureCancellation,
   onSetPlayoffDecision,
   onSetFinalDraw,
   onConfigureRound,
@@ -922,12 +924,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
       const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='FINALS_WITHDRAWAL'?'Reverse finals withdrawal':d.phase==='FIXTURE_AWARD'?'Play awarded fixtures':d.phase==='POST_TIE_WITHDRAWAL'?'Reverse post-tie withdrawal':d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
         ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
-      return choices.map(({key,team,label})=>{
+      return [...choices.map(({key,team,label})=>{
         const forced=state.settings.forcedEntries ?? [];
         return <label key={key} className="my-1 flex gap-2 text-xs"><input type="checkbox" checked={Boolean(state.settings.ignoreHistoricalBans)||forced.includes(key)}
           disabled={state.settings.ignoreHistoricalBans} onChange={e=>onUpdateSettings({forcedEntries:e.target.checked?[...forced,key]:forced.filter(k=>k!==key)})}/>
           {label} · {nations[team]?.name}</label>;
-      });
+      }), ...historicalFixtureCancellations.filter(d => d.competition === comp && d.year === year).map(d => {
+        const key = fixtureCancellationKey(d);
+        const selected = state.settings.cancelledFixtureKeys ?? [];
+        return <label key={key} className="my-1 flex gap-2 text-xs">
+          <input type="checkbox" checked={!state.settings.ignoreHistoricalBans && selected.includes(key)}
+            disabled={state.settings.ignoreHistoricalBans}
+            onChange={e => onUpdateSettings({cancelledFixtureKeys: e.target.checked ? [...selected,key] : selected.filter(k=>k!==key)})}/>
+          Cancel {nations[d.home]?.name ?? d.home} vs {nations[d.away]?.name ?? d.away} (historical; applies to historical draw)
+        </label>;
+      })];
     };
     const saveFormat = (type:CompetitionType,year:number,mode:DrawMode) => {
       const rules = state.settings.competitionFormats;
@@ -2132,7 +2143,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 Expands 2030+ World Cups to 64 teams (16×4 groups → R32, 62 direct + 2 IC Playoff).
               </p>
               <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-line pt-2 text-xs">
-                <span className="text-ink">Disable Historical Bans &amp; Forfeits</span>
+                <span className="text-ink">Disable Historical Bans, Withdrawals &amp; Cancellations</span>
                 <input
                   type="checkbox"
                   checked={Boolean(state.settings.ignoreHistoricalBans)}
@@ -2143,7 +2154,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 />
               </label>
               <p className="mt-1 text-[10px] text-muted">
-                Removes FIFA bans &amp; qualifier withdrawals (Eritrea 2026, Chile 1994, Mexico 1990, Russia 2022+).
+                Overrides historical bans, withdrawals, forfeits and optional fixture cancellations for new tournaments.
               </p>
               <div className="mt-2.5 border-t border-line pt-2">
                 <label className="mb-1 block text-[11px] font-semibold text-ink">
@@ -2699,6 +2710,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         </div>
 
         <div className="mt-3 flex flex-wrap items-start gap-2 empty:hidden">
+            {t.status === 'QUALIFYING' && t.drawMode === 'HISTORICAL_DRAW' && activeZone && (activeZone.currentRound ?? 1) === 1 &&
+              historicalFixtureCancellations.filter(d => d.competition === t.type && d.year === t.year &&
+                activeZone.groups.some(g => g.nationIds.includes(d.home) && g.nationIds.includes(d.away))).map(d => {
+                const fixture = activeZone.groups.flatMap(g => g.matches).find(m => m.homeId === d.home && m.awayId === d.away);
+                return <label key={fixtureCancellationKey(d)} className="fm-control">
+                  <input type="checkbox" checked={Boolean(fixture)} disabled={fixture?.played}
+                    onChange={e => onSetFixtureCancellation(safeZoneIdx, fixtureCancellationKey(d), !e.target.checked)}/>
+                  Play {nations[d.home]?.name ?? d.home} vs {nations[d.away]?.name ?? d.away}
+                  {!fixture ? ' · historically cancelled (restore match)' : fixture.played ? ' · played' : ' · scheduled'}
+                </label>;
+              })}
             {activeZone && entryDecisions.filter(d=>d.competition===t.type && d.year===t.year && (
               d.phase==='FINALS_EXCLUSION' && activeZone.groups.some(g=>g.nationIds.includes(d.team)) ||
               d.afterMatches!==undefined && (activeZone.currentRound ?? 1)<(d.round ?? 1) && nations[d.team]?.confederation===activeZone.confederation ||

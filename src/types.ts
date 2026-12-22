@@ -369,6 +369,7 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  cancelledFixtureKeys?: string[]; // Individually selected historical fixture cancellations
   useRecordedVenues?: boolean;
   historicalRound2?: boolean;
   historicalDraws?: Record<number,boolean>;
@@ -588,6 +589,7 @@ export interface ChronicleEntry {
 
 export interface SimSettings {
   forcedEntries?: string[];
+  cancelledFixtureKeys?: string[]; // Opt in to individual historical fixture cancellations
   competitionFormats?: Partial<Record<CompetitionType, Record<number, DrawMode>>>;
   editionRules?: Record<number, DrawMode>;
   worldCup1930Mode?: 'INVITATIONS' | 'HISTORICAL_DRAW' | 'SEEDED_POTS';

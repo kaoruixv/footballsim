@@ -1,3 +1,4 @@
+import {checkFixtureCancellations} from './fixtureCancellationReplay.mjs';
 import {checkVenues} from "./venueReplay.mjs";
 import {checkSaves} from "./saveReplay.mjs";
 import {checkMatchday} from "./matchdayReplay.mjs";
@@ -18,6 +19,8 @@ try {
   const { createCustomYearState } = await server.ssrLoadModule('/src/engine/worldBuilder.ts');
   const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings, simulateMatch } =
     await server.ssrLoadModule('/src/engine/simulator.ts');
+  const fixtureEngine = await server.ssrLoadModule('/src/engine/simulator.ts');
+  checkFixtureCancellations(fixtureEngine, createCustomYearState);
   const {qualifyingReplayReport} = await server.ssrLoadModule('/src/engine/replayReport.ts');
   await checkVenues(server);
   await checkMatchday(server,createCustomYearState);

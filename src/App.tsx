@@ -64,6 +64,7 @@ import {
   createInitialState,
   resolveFinalsGroupPlayoffs,
   createTournament,
+  setHistoricalFixtureCancellation,
   drawQualificationPlayoffs,
   exportChronicleMarkdown,
   finalizeQualificationsAndDrawFinals,
@@ -318,7 +319,7 @@ export default function App() {
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
         Boolean(withEvents.settings.ignoreHistoricalBans),
-        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries
+        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries, withEvents.settings.cancelledFixtureKeys
       );
       if (!t) {
         showToast('Not enough active nations for this competition.');
@@ -1135,7 +1136,7 @@ export default function App() {
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
         Boolean(withEvents.settings.ignoreHistoricalBans),
-        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries
+        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries, withEvents.settings.cancelledFixtureKeys
       );
       if (!created) {
         showToast('Not enough active nations for this competition.');
@@ -1930,6 +1931,11 @@ export default function App() {
                 downloadText(`2022-russia-${allow ? 'plays' : 'suspended'}.json`, JSON.stringify(branch), 'application/json');
                 showToast('Alternate branch exported. Import it to play the same draw.');
               }}
+              onSetFixtureCancellation={(idx,key,cancel) => setState(prev => {
+                if (!prev.activeTournament) return prev;
+                const activeTournament = setHistoricalFixtureCancellation(prev.activeTournament, idx, key, cancel);
+                return activeTournament === prev.activeTournament ? prev : {...prev, activeTournament};
+              })}
               onSetPlayoffDecision={(idx,suspend,team) =>
                 setState(prev => setEligibilityDecision(prev,idx,suspend,team))}
               onForkEligibility={(idx,suspend,team) => {

@@ -85,6 +85,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(cfg.worldCupSize!==undefined) check(fields.includes(cfg.worldCupSize),'World Cup size');
     if(cfg.disabledCompetitions!==undefined) check(Array.isArray(cfg.disabledCompetitions)&&cfg.disabledCompetitions.every(c=>Object.hasOwn(COMPETITION_META,c)),'competition list');
     if(cfg.customWcExpansion!==undefined) check(Array.isArray(cfg.customWcExpansion)&&cfg.customWcExpansion.every(e=>year(e.fromYear)&&fields.includes(e.size)),'expansion rules');
+    if(cfg.cancelledFixtureKeys!==undefined) check(Array.isArray(cfg.cancelledFixtureKeys)&&cfg.cancelledFixtureKeys.every(text),'fixture cancellations');
     if(cfg.forcedEntries!==undefined) check(Array.isArray(cfg.forcedEntries)&&cfg.forcedEntries.every(text),'entries');
   }
   if(s.forward!==undefined) check(object(s.forward)&&year(s.forward.start)&&year(s.forward.end)&&s.forward.start<=s.currentYear&&
@@ -132,6 +133,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     t.knockoutMatches.forEach(fixture);
     t.playoffMatches?.forEach(fixture);
     for(const zone of t.qualificationZones??[]){
+      if(zone.cancelledFixtureKeys!==undefined) check(Array.isArray(zone.cancelledFixtureKeys)&&zone.cancelledFixtureKeys.every(text),'zone fixture cancellations');
       check(text(zone?.id)&&teams(zone.qualifiedIds)&&Array.isArray(zone.completedRounds??[]),'qualifying zone');
       for(const list of [zone.withdrawnIds,zone.playoffExclusions,zone.byeTeamIds,zone.lockedQualifiedIds,zone.lockedPlayoffIds,zone.qualifyingSuspensions]) if(list!=null) check(teams(list),'qualifying team');
       for(const list of [zone.roundWithdrawals,zone.lateDecisions]) if(list!=null) check(Array.isArray(list)&&list.every(d=>team(d.team)&&count(d.round)),'pending decision');

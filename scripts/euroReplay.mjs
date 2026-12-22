@@ -6,7 +6,7 @@ export function checkEuros(engine, createState) {
   for (const [edition, records] of Object.entries(editions)) {
     const year = Number(edition);
     const { nations } = createState(year);
-    const cup = engine.createTournament(year,'EUROS',nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
+    const cup = engine.createTournament(year,'EUROS',nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW',[],[],'ERA_DEFAULT',false,false,false,[],['EUROS/1992/albania/spain','EUROS/2008/armenia/azerbaijan','EUROS/2008/azerbaijan/armenia']);
     let zone = cup.qualificationZones[0];
     const assign = (match, record) => {
       assert.ok(record,year+' missing '+match.homeId+' v '+match.awayId);

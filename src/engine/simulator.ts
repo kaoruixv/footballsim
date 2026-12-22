@@ -1,7 +1,7 @@
 import {qualifyingVenue} from '../data/qualifierVenues';
 import { recordedFixture } from '../data/recordedVenues';
 import {matchDuration} from './matchDuration';
-import {entryDecisions, decisionKey} from '../data/participation';
+import {entryDecisions, decisionKey, historicalFixtureCancellations, fixtureCancellationKey} from '../data/participation';
 import { matchVenue } from './matchVenue';
 import { wartimeCancellation, wartimeAbsence } from './wartime';
 import {
@@ -3161,6 +3161,10 @@ export function stampZoneMatchYears(
           return {...m, awardedScore:homeWins ? [3,0] : [0,zaire ? 2 : 3]};
         })};
       }
+      const cancellations = historicalFixtureCancellations.filter(d =>
+        d.competition === type && d.year === finalsYear && zone.cancelledFixtureKeys?.includes(fixtureCancellationKey(d)));
+      if (cancellations.length) g = {...g, matches: g.matches.filter(m => m.played ||
+        !cancellations.some(d => m.homeId === d.home && m.awayId === d.away))};
       const maxMd = Math.max(1, ...g.matches.map((m) => m.matchday ?? 1));
       if (g.cancelledPlayoffFixture) {
         const m = g.cancelledPlayoffFixture;
@@ -3187,6 +3191,39 @@ export function stampZoneMatchYears(
       };
     }),
   };
+}
+
+// Also works on old saves where the fixture was deleted before this policy existed.
+export function setHistoricalFixtureCancellation(
+  tournament: Tournament, zoneIndex: number, key: string, cancel: boolean
+): Tournament {
+  if (tournament.status !== 'QUALIFYING' || tournament.drawMode !== 'HISTORICAL_DRAW') return tournament;
+  const d = historicalFixtureCancellations.find(d => fixtureCancellationKey(d) === key &&
+    d.year === tournament.year && d.competition === tournament.type);
+  const zone = tournament.qualificationZones?.[zoneIndex];
+  if (!d || !zone || (zone.currentRound ?? 1) !== 1) return tournament;
+  const group = zone.groups.find(g => g.nationIds.includes(d.home) && g.nationIds.includes(d.away));
+  if (!group) return tournament;
+  const fixture = group.matches.find(m => m.homeId === d.home && m.awayId === d.away);
+  if (fixture?.played) return tournament; // Never undo a played result or its Elo changes.
+  const keys = new Set(zone.cancelledFixtureKeys ?? []);
+  if (cancel) keys.add(key); else keys.delete(key);
+  let matches = group.matches;
+  if (cancel) matches = matches.filter(m => m !== fixture);
+  else if (!fixture) {
+    // Reschedule as a make-up fixture after the original group schedule.
+    const matchday = Math.max(0, ...zone.groups.flatMap(g => g.matches.map(m => m.matchday ?? 1))) + 1;
+    matches = [...matches, {
+      id: 'restored_' + key.replaceAll('/', '_'), stage: 'QUAL',
+      groupName: group.name, zoneName: zone.name, matchday,
+      matchYear: getQualificationMatchYear(tournament.type, tournament.year, zone.confederation,
+        zone.currentRound ?? 1, zone.totalRounds ?? 1, matchday, matchday),
+      homeId: d.home, awayId: d.away, homeScore: null, awayScore: null, played: false,
+    }];
+  }
+  const updatedZone = {...zone, qualifiedIds: [], cancelledFixtureKeys: [...keys],
+    groups: zone.groups.map(g => g === group ? {...g, matches} : g)};
+  return {...tournament, qualificationZones: tournament.qualificationZones!.map((z,i) => i === zoneIndex ? updatedZone : z)};
 }
 
 function uses1954Groups(t: Tournament) {
@@ -3251,7 +3288,8 @@ export function createTournament(
   disableNationsLeague = false,
   ignoreHistoricalBans = false,
   disableWw2 = false,
-  forcedEntries: string[] = []
+  forcedEntries: string[] = [],
+  cancelledFixtureKeys: string[] = []
 ): Tournament | null {
   if (wartimeCancellation(type, year, disableWw2)) return null;
   const leagueFormatYear = type === 'NATIONS_LEAGUE' && drawMode.startsWith('LEAGUE_') ? Number(drawMode.slice(7)) : undefined;
@@ -3324,13 +3362,10 @@ export function createTournament(
       zone.playoffExclusions=enforced.filter(d=>d.phase==='PLAYOFF_SUSPENSION').map(d=>d.team);
       zone.reviewPlayoffEligibility=true;
     }
-    if (type === 'EUROS' && [1992,2008].includes(year) && drawMode === 'HISTORICAL_DRAW' && !ignoreHistoricalBans) {
-      for (const group of zone.groups) {
-        group.matches = group.matches.filter(m => !(
-          year === 1992 && m.homeId === 'albania' && m.awayId === 'spain' ||
-          year === 2008 && [m.homeId,m.awayId].sort().join('/') === 'armenia/azerbaijan'
-        ));
-      }
+    if (drawMode === 'HISTORICAL_DRAW' && !ignoreHistoricalBans) {
+      zone.cancelledFixtureKeys = historicalFixtureCancellations
+        .filter(d => d.competition === type && d.year === year && cancelledFixtureKeys.includes(fixtureCancellationKey(d)))
+        .map(fixtureCancellationKey);
     }
     if (zone.zoneStageType==='AFC_WC_32' && [2018,2022].includes(year) && drawMode==='HISTORICAL_DRAW') zone.historicalDraws={3:true};
     zone.roundWithdrawals = enforced.filter(d => d.phase === 'WITHDRAWN' && d.round && d.afterMatches === undefined)
@@ -12409,7 +12444,7 @@ export function runFullTournamentInstant(
     settings.finalsFormatOverride,
     settings.disableNationsLeague,
     settings.ignoreHistoricalBans,
-    settings.ignoreWw2Pause, settings.forcedEntries
+    settings.ignoreWw2Pause, settings.forcedEntries, settings.cancelledFixtureKeys
   );
   if (!t) return null;
 
