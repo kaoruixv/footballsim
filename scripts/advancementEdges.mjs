@@ -83,6 +83,22 @@ try{
     const end=s.runFixtures(alt,world.nations,world.settings,{mode:'instant'}).updatedTournament
     assert.equal(end.qualificationRoutes.filter(r=>r.nationId==='england').length,1)
   }
+  // Automatic places must come from the hosts' own confederations even when
+  // a 48-team draw has to depart from the fixed 2026 regional formats.
+  for(const year of [2030,2034]){
+    const world=w.createCustomYearState(year)
+    const hosts=year===2030?['spain','portugal','morocco']:['saudi_arabia']
+    const t=s.createTournament(year,'WORLD_CUP',world.nations,48,hosts,true)
+    const places=Object.fromEntries(t.qualificationZones.map(z=>[z.confederation,z.directSlots]))
+    if(year===2030){
+      assert.deepEqual(t.autoQualifiedIds.slice().sort(),['argentina','paraguay','uruguay'])
+      assert.deepEqual([places.UEFA,places.CAF,places.CONMEBOL],[14,8,3])
+    }else assert.equal(places.AFC,7)
+    const end=s.runFixtures(t,world.nations,world.settings,{mode:'instant'}).updatedTournament
+    assert(end.championId)
+    assert.equal(new Set(end.qualificationRoutes.map(r=>r.nationId)).size,48)
+  }
+  console.log('2030 and 2034 host allocations and generated playoffs passed')
   const template={id:'test',name:'Test cup',shortLabel:'TC',firstYear:2026,cycleYears:null,enabled:true,
     teamCount:4,eligibilityMode:'ALL_FIFA',hostMode:'MANUAL',manualHostIds:['spain'],hasQualifications:false,finalsFormat:'SWISS_LEAGUE'}
   const custom=over=>s.createCustomTournamentFromTemplate(2026,{...template,...over},nations,settings)
