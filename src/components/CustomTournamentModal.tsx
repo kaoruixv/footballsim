@@ -366,10 +366,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
             <div className="space-y-4">
               <div className="grid gap-3 md:grid-cols-4">
                 <div className="md:col-span-2">
-                  <label className="mb-1 block text-[11px] font-bold text-muted">
+                  <label htmlFor="template-tournament-name" className="mb-1 block text-[11px] font-bold text-muted">
                     Tournament Name
                   </label>
-                  <input
+                  <input id="template-tournament-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -377,10 +377,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-muted">
+                  <label htmlFor="template-short-code" className="mb-1 block text-[11px] font-bold text-muted">
                     Short Code
                   </label>
-                  <input
+                  <input id="template-short-code"
                     type="text"
                     maxLength={6}
                     value={shortLabel}
@@ -389,10 +389,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-muted">
+                  <label htmlFor="template-finals-team-count" className="mb-1 block text-[11px] font-bold text-muted">
                     Finals Team Count
                   </label>
-                  <select
+                  <select id="template-finals-team-count"
                     value={teamCount}
                     onChange={(e) => setTeamCount(Number(e.target.value) as TournamentSize)}
                     className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 font-mono-num text-xs font-bold text-heading focus:border-accent focus:outline-none"
@@ -408,10 +408,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
               <div className="grid gap-3 md:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-muted">
+                  <label htmlFor="template-finals-format" className="mb-1 block text-[11px] font-bold text-muted">
                     Finals Format
                   </label>
-                  <select
+                  <select id="template-finals-format"
                     value={finalsFormat}
                     onChange={(e) =>
                       setFinalsFormat(
@@ -428,10 +428,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
                 {finalsFormat === 'STANDARD_GROUPS' && (
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-muted">
+                    <label htmlFor="template-teams-per-group" className="mb-1 block text-[11px] font-bold text-muted">
                       Teams per Group
                     </label>
-                    <select
+                    <select id="template-teams-per-group"
                       value={validGroupSizes.includes(groupSize) ? groupSize : validGroupSizes[0] ?? 4}
                       onChange={(e) => setGroupSize(Number(e.target.value) as 3 | 4 | 6 | 8)}
                       className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold text-heading"
@@ -446,10 +446,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 )}
 
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-muted">
+                  <label htmlFor="template-calendar-recurrence" className="mb-1 block text-[11px] font-bold text-muted">
                     Calendar Recurrence
                   </label>
-                  <select
+                  <select id="template-calendar-recurrence"
                     value={cycleYears === null ? 'ONCE' : String(cycleYears)}
                     onChange={(e) =>
                       setCycleYears(e.target.value === 'ONCE' ? null : Number(e.target.value))
@@ -525,7 +525,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     <div className="flex items-center gap-2">
                       <div className="relative flex-1">
                         <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
-                        <input
+                        <input aria-label="Search active nations"
                           type="text"
                           placeholder="Search active nations..."
                           value={nationSearch}
@@ -607,7 +607,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                           {ALL_CONFS.map((c) => (
                             <div key={c} className="flex items-center justify-between rounded border border-line bg-canvas px-2 py-1 text-[10px]">
                               <span className="font-bold text-muted">{c}</span>
-                              <input
+                              <input aria-label={c+' slots'}
                                 type="number"
                                 min={0}
                                 max={64}
@@ -655,7 +655,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     </button>
                   </div>
                   {hostMode === 'MANUAL' && (
-                    <select
+                    <select aria-label="Manual host"
                       value={manualHostId}
                       onChange={(e) => setManualHostId(e.target.value)}
                       className="w-full rounded border border-line bg-canvas px-2.5 py-1.5 text-xs text-heading"
@@ -737,7 +737,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                             type="button"
                             onClick={() => onDeleteTemplate(tpl.id)}
                             className="ml-auto rounded p-1 text-muted hover:bg-rose-500/15 hover:text-rose-ink"
-                            title="Delete Template"
+                            aria-label={'Delete template '+tpl.name} title="Delete Template"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

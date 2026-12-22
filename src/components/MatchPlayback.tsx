@@ -3,6 +3,7 @@ import {venueLabel} from '../data/stadiums';
 import {ArrowLeftRight,Award,CircleDot,Flag,HeartPulse,Pause,Play,SkipForward,Target,X} from 'lucide-react';
 import {matchHighlights,liveMatchStats,type MatchHighlight} from '../engine/matchEvents';
 import {matchDuration} from '../engine/matchDuration';
+import {Modal} from './Modal';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Match,Nation} from '../types';
 import {NationFlag} from './NationFlag';
@@ -90,7 +91,7 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
 export function MatchPlayback({match,nations,competition,year,close,remaining}:Fixture&{
   competition:string;year:number;close:()=>void;remaining?:()=>void;
 }){
-  const dialog=useRef<HTMLDialogElement>(null);
+
   const [tick,setTick]=useState(0);
   const progress=useRef<HTMLElement>(null);
   const elapsed=useRef(0);
@@ -112,11 +113,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   const filtered=useMemo(()=>view==='All events'?events:events.filter(important),[view,events]);
   const upcoming=filtered.findIndex(e=>e.minute>tick);
   const visible=useMemo(()=>upcoming<0?filtered:filtered.slice(0,upcoming),[filtered,upcoming]);
-  useEffect(()=>{
-    const modal=dialog.current!;
-    modal.showModal();
-    return ()=>modal.close();
-  },[]);
+
   useEffect(()=>{
     if(paused||complete) return;
     // One game minute now takes 125 ms at 1× (previously 500 ms).
@@ -138,11 +135,11 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   },[paused,complete,finish,speed]);
   const homeGoals=tick>=end?match.homeScore:score(match,match.homeId,tick);
   const awayGoals=tick>=end?match.awayScore:score(match,match.awayId,tick);
-  return <dialog ref={dialog} aria-label="Fixture playback" onCancel={e=>{e.preventDefault();close()}} className="match-room">
+  return <Modal title="Fixture playback" onClose={close} className="match-room">
     <div className="match-layout">
       <header className="scoreboard">
         <div className="competition-line">
-          <div>{competition} · {match.groupName??match.stage} · {year}
+          <div>{competition} · {match.groupName??match.stage}{!competition.includes(String(year)) && ' · '+year}
             {match.venueName&&<small>{venueLabel(match.venueId,match.venueName,match.venueCity)}</small>}</div>
           <button onClick={close} aria-label="Close playback"><X size={19}/></button>
         </div>
@@ -151,9 +148,9 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
             <div key={i}><NationFlag nation={team} year={year} size="xl"/><b>{team.name}</b></div>:
             <div key={i}>
               <strong><em key={'h'+homeGoals}>{homeGoals}</em> <span>–</span> <em key={'a'+awayGoals}>{awayGoals}</em></strong>
-              <small role="status">{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
+              <small aria-live={complete||paused?"polite":"off"}>{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
               {((tick>=end&&kicks.length>0)||(complete&&match.homePen!=null))&&
-                <b>Pen. {complete?match.homePen??penalty(home.id):penalty(home.id)}–{complete?match.awayPen??penalty(away.id):penalty(away.id)}</b>}
+                <b role="status" aria-atomic="true">Pen. {complete?match.homePen??penalty(home.id):penalty(home.id)}–{complete?match.awayPen??penalty(away.id):penalty(away.id)}</b>}
               {complete&&match.replayScore&&<b>Replay · {match.replayScore}</b>}
             </div>)}
         </div>
@@ -181,5 +178,5 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
         <button className="fm-btn fm-btn-primary" onClick={()=>complete?close():seek(finish)}>{complete?'Match report':'Skip to result'}</button>
       </footer>
     </div>
-  </dialog>;
+  </Modal>;
 }

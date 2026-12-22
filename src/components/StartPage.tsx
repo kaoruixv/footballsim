@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { SCENARIO_PRESETS } from '../data/scenarios';
-import { formatVersionBadge } from '../data/changelog';
+import { UPDATE_LOGS, formatVersionBadge } from '../data/changelog';
 import { createCustomYearState } from '../engine/worldBuilder';
 import {
   CompetitionType,
@@ -47,6 +47,9 @@ interface StartPageProps {
   onImportJson: (file: File) => void;
   onOpenUpdateLogs?: () => void;
   hasUnreadUpdates?: boolean;
+  showSummary?: boolean;
+  onLater?:()=>void;
+  onMarkRead?:()=>void;
   currentVersion?: string;
 }
 
@@ -101,7 +104,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   onLaunchCustomYear,
   onImportJson,
   onOpenUpdateLogs,
-  hasUnreadUpdates,
+  hasUnreadUpdates, showSummary, onLater, onMarkRead,
   currentVersion,
 }) => {
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
@@ -183,8 +186,8 @@ export const StartPage: React.FC<StartPageProps> = ({
           <Brand/>
           <div>
             <ThemeToggle compact/>
-            {onOpenUpdateLogs&&<button className="fm-btn" onClick={onOpenUpdateLogs} title="Update Logs">
-              <Sparkles size={15}/>{currentVersion&&formatVersionBadge(currentVersion)}{hasUnreadUpdates&&<i/>}
+            {onOpenUpdateLogs&&<button className="fm-btn" onClick={onOpenUpdateLogs} aria-label="Update Logs" title="Update Logs">
+              <Sparkles size={15}/>Updates · {currentVersion&&formatVersionBadge(currentVersion)}{hasUnreadUpdates&&<i/>}
             </button>}
             {saveButton}
             <label className="fm-btn relative">
@@ -194,11 +197,17 @@ export const StartPage: React.FC<StartPageProps> = ({
             </label>
           </div>
         </header>
+        {showSummary&&<aside aria-label="New update" className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs">
+          <span className="mr-auto">{UPDATE_LOGS[0].title}</span>
+          <button className="fm-btn" onClick={onOpenUpdateLogs}>View updates</button>
+          <button className="fm-btn" onClick={onLater}>Later</button>
+          <button className="fm-btn" onClick={onMarkRead}>Mark read</button>
+        </aside>}
         <section className="start-hero">
           <PitchArt/>
           <div>
             <small>International football simulator</small>
-            <h1>{launchMode==='PRESET'?selectedPreset.name:'Start a new timeline'}</h1>
+            <h1 tabIndex={-1}>{launchMode==='PRESET'?selectedPreset.name:'Start a new timeline'}</h1>
             <p>{previewData.count} active nations · {launchMode==='PRESET'?selectedPreset.startYear:clampedYear}</p>
             <button onClick={handleLaunch}><Play size={16} fill="currentColor"/>Launch {launchMode==='PRESET'?selectedPreset.startYear:clampedYear} Simulation</button>
           </div>
@@ -531,7 +540,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       {(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION).map((ms, idx) => (
                         <div key={idx} className="flex items-center gap-1.5 text-[10px]">
                           <span className="text-muted">From</span>
-                          <input
+                          <input aria-label={'From year '+(idx+1)}
                             type="number"
                             min={1904}
                             max={MAX_TIMELINE_YEAR}
@@ -543,7 +552,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                             }}
                             className="w-16 rounded border border-line bg-inset px-1.5 py-0.5 font-mono-num text-heading"
                           />
-                          <select
+                          <select aria-label={'Field size '+(idx+1)}
                             value={ms.size}
                             onChange={(e) => {
                               const next = [...(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION)];

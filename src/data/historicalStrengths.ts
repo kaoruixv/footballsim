@@ -1,3 +1,4 @@
+import { openingElo2027 } from './elo2027';
 import { Nation, SimSettings } from '../types';
 import { createBaseNations } from './nations';
 import eloHistoryCsv from './elo_history.csv?raw';
@@ -143,6 +144,13 @@ export function getCalibratedEloForYear(
   const baseElos = getBaseEloLookup();
   const canonicalId = ELO_LINEAGE_MAP[nation.id] ?? nation.id;
   const baseElo = baseEloOverride ?? baseElos[canonicalId] ?? baseElos[nation.id] ?? nation.elo;
+  if (year >= 2027 && Object.hasOwn(openingElo2027, nation.id)) {
+    // Preserve the central scale and compress only the tails. A hard clamp
+    // would give 18 different associations the same opening strength.
+    const raw = openingElo2027[nation.id];
+    return clampElo(raw < 1100 ? 1100 + (raw - 1100) * 0.4 :
+      raw > 2100 ? 2100 + (raw - 2100) * 0.6 : raw);
+  }
   if (year >= 2026) {
     return clampElo(baseElo);
   }
@@ -180,7 +188,7 @@ export function getCalibratedEloForYear(
 
 /**
  * Idempotently aligns all nations' Elo ratings to the given timeline year
- * using canonical 2026 baselines so changing start year never compounds penalties.
+ * using fixed baselines so changing start year never compounds penalties.
  */
 export function calibrateNationsForYear(
   nations: Record<string, Nation>,
@@ -193,7 +201,7 @@ export function calibrateNationsForYear(
 }
 
 /**
- * Applies a small pre-tournament / start-of-save form swing so each new or opened
+ * Applies a small pre-tournament / start-of-save form swing so each new
  * save has natural variation around the start-of-year Elo baseline.
  */
 export function applyStartSaveEloSwing(

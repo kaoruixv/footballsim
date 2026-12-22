@@ -119,7 +119,18 @@ export default function App() {
   const [customModalPreselectedIds, setCustomModalPreselectedIds] = useState<string[] | undefined>(undefined);
   const [mapFocusTournamentId, setMapFocusTournamentId] = useState<string | null>(null);
   const [latestHostVote, setLatestHostVote] = useState<HostVoteResult | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const toastId=React.useRef(0);
+  const [toast,setToast]=useState<{id:number;text:string} | null>(null);
+  useEffect(()=>{
+    if(!toast) return;
+    const timer=setTimeout(()=>setToast(active=>active?.id===toast.id?null:active),3200);
+    return ()=>clearTimeout(timer);
+  },[toast]);
+  const feedback=<div role="status" aria-atomic="true">
+    {toast && <div key={toast.id} className="pointer-events-none fixed bottom-4 right-4 z-50 max-w-[90vw] rounded-md border border-accent/50 bg-surface px-4 py-2 text-xs font-semibold text-heading shadow-2xl">
+      {toast.text}
+    </div>}
+  </div>;
   const [lastSeenVersion, setLastSeenVersion] = useState<string | null>(() => {
     try {
       return localStorage.getItem(UPDATE_LOG_STORAGE_KEY);
@@ -128,6 +139,7 @@ export default function App() {
     }
   });
   const [showUpdateLog,setShowUpdateLog]=useState(false);
+  const [updatesLater,setUpdatesLater]=useState(false);
   const hasUnreadUpdates = lastSeenVersion !== CURRENT_APP_VERSION;
   const handleAcknowledgeUpdates = () => {
     try {
@@ -152,8 +164,7 @@ export default function App() {
   }, [state.settings.tiebreakerOverride]);
 
   const showToast = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
+    setToast({id:++toastId.current,text:msg});
   };
 
   const handleSelectScenario = (preset: ScenarioPreset, customSettings?: SimSettings) => {
@@ -594,6 +605,7 @@ export default function App() {
     setState((prev) => {
       const target = (prev.ongoingTournaments ?? []).find((o) => o.id === tournamentId);
       if (!target) return prev;
+      showToast('Resumed '+target.name);
       const remaining = (prev.ongoingTournaments ?? []).filter((o) => o.id !== tournamentId);
       const parkedActive = prev.activeTournament
         ? [...remaining.filter((o) => o.id !== prev.activeTournament!.id), prev.activeTournament]
@@ -1122,7 +1134,7 @@ export default function App() {
         continueLabel = 'Sim Playoffs';
       } else {
         continueAction = allQualsDone ? handleAdvanceQualToFinals : handleSimAllQualifiers;
-        continueLabel = allQualsDone ? 'Draw Finals' : 'Sim Quals';
+        continueLabel = allQualsDone ? 'Draw Finals' : 'Sim all qualifiers';
       }
     } else if (t.status === 'GROUPS') {
       const allGrpDone = t.groups.every((g) => g.matches.every((m) => m.played));
@@ -1135,7 +1147,7 @@ export default function App() {
           : isSingleTableTournament(t)
             ? 'Crown Winner'
             : 'Knockouts'
-        : 'Sim Groups';
+        : 'Sim all groups ('+t.groups.flatMap(g=>g.matches).filter(m=>!m.played).length+')';
     } else if (t.status === 'KNOCKOUT') {
       continueAction = handleSimKnockoutRound;
       continueLabel = 'Sim Round';
@@ -1154,6 +1166,8 @@ export default function App() {
       <>
         {timeline.controls}
         <StartPage saveButton={timeline.trigger}
+          showSummary={hasUnreadUpdates&&!updatesLater&&!timeline.error&&timeline.ready}
+          onLater={()=>setUpdatesLater(true)} onMarkRead={handleAcknowledgeUpdates}
           existingState={state}
           hasSavedSession={hasSavedSession}
           onContinueExisting={() => setShowStartPage(false)}
@@ -1184,13 +1198,9 @@ export default function App() {
           open={showUpdateLog}
           lastSeenVersion={lastSeenVersion}
           onAcknowledge={handleAcknowledgeUpdates}
-          onClose={() => setShowUpdateLog(false)}
+          onClose={() => {setShowUpdateLog(false);setUpdatesLater(true)}}
         />
-        {toast && (
-          <div className="fixed bottom-4 right-4 z-50 rounded-md border border-accent/50 bg-surface px-4 py-2 text-xs font-semibold text-heading shadow-2xl">
-            {toast}
-          </div>
-        )}
+        {feedback}
       </>
     );
   }
@@ -1222,7 +1232,7 @@ export default function App() {
               <p>{resetPreview(getAllTournamentMatches(state.activeTournament))}</p>
               <div className="flex flex-wrap gap-2">
                 <button className="fm-btn text-rose-ink" onClick={()=>{setReviewExit(false);setState(rollbackTournament(state));showToast('Tournament rolled back.')}}>Roll back tournament</button>
-                <button className="fm-btn fm-btn-primary" onClick={()=>setReviewExit(false)}>Keep playing</button>
+                <button data-initial-focus className="fm-btn fm-btn-primary" onClick={()=>setReviewExit(false)}>Keep playing</button>
               </div>
             </div>
           </div>
@@ -1450,14 +1460,10 @@ export default function App() {
         open={showUpdateLog}
         lastSeenVersion={lastSeenVersion}
         onAcknowledge={handleAcknowledgeUpdates}
-        onClose={() => setShowUpdateLog(false)}
+        onClose={() => {setShowUpdateLog(false);setUpdatesLater(true)}}
       />
 
-      {toast && (
-        <div className="fixed bottom-4 right-4 z-50 rounded-md border border-accent/50 bg-surface px-4 py-2 text-xs font-semibold text-heading shadow-2xl">
-          {toast}
-        </div>
-      )}
+      {feedback}
     </div>
   );
 }

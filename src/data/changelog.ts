@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.27';
+export const CURRENT_APP_VERSION = 'Beta 0.7.28';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.28',date:'Dec 2026',title:'Keyboard controls, draw details and 2027 ratings',highlights:[
+    {tag:'UI',text:'Choose countries from a searchable map list, inspect draw pots and jump to a replay discrepancy.'},
+    {tag:'FIX',text:'Dialogs return keyboard focus, score edits are protected and the latest branch selection takes priority.'},
+    {tag:'DATA',text:'New 2027 starts use a December 2026 Elo snapshot for 211 teams. Saved ratings are retained.'},
+  ]},
   {version:'Beta 0.7.27',date:'Dec 2026',title:'Eastern European borders and historical flags',highlights:[
     {tag:'DATA',text:'Updated the Carpathian and Dniester borders, East Prussia and the Vilnius region across the postwar transition.'},
     {tag:'UI',text:'Map-only territories use neutral land colors and retain their place-name tooltips.'},

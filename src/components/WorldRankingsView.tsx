@@ -102,6 +102,13 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                 ? 'UEFA only. Switch ranking to restore the prior region. 40% latest cycle + 40% prior World Cup + 20% prior Euro average ranking points per game.'
                 : `Live Elo includes ongoing games. Ranking history and prestige use completed editions. Select a nation to view its record.`}
             </p>
+            {state.currentYear>=2027 && sortBy==='ELO' && <details className="mt-1 text-xs text-muted">
+              <summary className="cursor-pointer">How 2027 starting ratings work</summary>
+              New timelines from 2027 use the <a className="underline" target="_blank" rel="noreferrer"
+                href="https://www.international-football.net/elo-ratings-table?day=19&month=12&year=2026">19 December 2026 Elo table</a> as an estimate.
+              Ratings below 1,100 and above 2,100 are compressed to fit the game. Starts vary by up to 12 points.
+              Existing timelines keep their results and follow the annual drift settings.
+            </details>}
           </div>
         </div>
 
@@ -110,7 +117,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
             <input
               type="text"
-              placeholder="Search nation or code..."
+              aria-label="Search rankings by nation or code" placeholder="Search nation or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-md border border-line bg-canvas py-1.5 pl-8 pr-2.5 text-xs text-heading focus:border-accent focus:outline-none"
@@ -212,8 +219,6 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                   <tr
                     key={nat.id}
                     onClick={() => onInspectNation(nat.id)}
-                    tabIndex={0}
-                    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onInspectNation(nat.id)}}}
                     className={`cursor-pointer transition hover:bg-raised ${
                       !nat.active ? 'opacity-50' : ''
                     }`}
@@ -222,7 +227,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-2">
                         <NationFlag nation={nat} year={state.currentYear} size="xs" />
-                        <span className="font-semibold text-heading">{nat.name}</span>
+                        <button type="button" className="font-semibold text-heading hover:underline" aria-label={'View profile for '+nat.name}>{nat.name}</button>
                         {nat.isHistorical && (
                           <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-ink">
                             HIST

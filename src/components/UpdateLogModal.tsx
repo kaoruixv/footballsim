@@ -126,10 +126,10 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-surface px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-5 py-3">
           <span className="text-[11px] text-muted">
             {hasUnread
-              ? `New updates in ${formatVersionBadge(CURRENT_APP_VERSION)} awaiting acknowledgement.`
+              ? `New updates in ${formatVersionBadge(CURRENT_APP_VERSION)}.`
               : `You are up to date (${formatVersionBadge(CURRENT_APP_VERSION)}).`}
           </span>
           <div className="flex items-center gap-2">
@@ -138,7 +138,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
               onClick={onClose}
               className="rounded-md border border-line bg-inset px-3 py-1.5 text-xs font-semibold text-ink hover:text-heading"
             >
-              Close
+              {hasUnread ? 'Later' : 'Close'}
             </button>
             <button
               type="button"
@@ -146,7 +146,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
-              {hasUnread ? 'Acknowledge Updates' : 'Got It'}
+              {hasUnread ? 'Mark read' : 'Got It'}
             </button>
           </div>
         </div>

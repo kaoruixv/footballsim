@@ -1,3 +1,4 @@
+import {Modal} from './Modal';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {useEffect,useRef,useState} from 'react';
 import {FastForward as Forward,Pause} from 'lucide-react';
@@ -15,7 +16,7 @@ type Props={
 };
 
 export function FastForward({state,checkpoint,saving,error,close}:Props){
-  const modal=useRef<HTMLDialogElement>(null);
+
   const worker=useRef<Worker|null>(null);
   const [running,setRunning]=useState(false);
   const [problem,setProblem]=useState('');
@@ -24,7 +25,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
   const end=state.forward?.end??Math.min(MAX_TIMELINE_YEAR,start+12);
   const blocked=[...state.ongoingTournaments??[],...state.activeTournament?[state.activeTournament]:[]];
   useEffect(()=>{
-    modal.current?.showModal();
+
     return ()=>{worker.current?.terminate()};
   },[]);
 
@@ -79,14 +80,14 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
     stop();
     close();
   }
-  return <dialog ref={modal} className="sheet" aria-label="Fast-forward" onCancel={e=>{e.preventDefault();exit()}}>
+  return <Modal className="sheet" title="Fast-forward" onClose={exit}>
     <div className="sheet-title"><h2>Fast-forward</h2><Forward size={20}/></div>
     <div className="sheet-body">
       <h3>{start} → {end}</h3>
       {blocked.length?<div role="alert">Finish these campaigns before fast-forwarding. Nothing has changed.
         {blocked.map(t=><p key={t.id} className="mt-2 font-bold">{t.name}</p>)}</div>:
         start===end?<p>You’ve reached the last supported year.</p>:<>
-        <progress className="w-full" value={state.currentYear-start} max={end-start}/>
+        <progress aria-label="Years completed" className="w-full" value={state.currentYear-start} max={end-start}/>
         <p role="status">{running?(saving?'Saving checkpoint…':'Simulating '+state.currentYear+'…'):state.forward?'Paused at '+state.currentYear:'Review the upcoming calendar.'} Each year saves before the next begins.</p>
         {!running&&<div className="calendar-list">{Array.from({length:end-state.currentYear},(_,i)=>{
           const y=state.currentYear+i;
@@ -97,7 +98,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         {error&&<p role="alert">Resolve the save warning before advancing.</p>}
         {!running&&<button className="fm-btn fm-btn-primary" disabled={saving||!!error} onClick={run}>{state.forward?'Resume':'Start fast-forward'}</button>}
       </>}
-      <button className="fm-btn" disabled={saving} onClick={exit}>{running?<><Pause size={16}/>Pause at checkpoint</>:'Back to timeline'}</button>
+      <button data-initial-focus className="fm-btn" disabled={saving} onClick={exit}>{running?<><Pause size={16}/>Pause at checkpoint</>:'Back to timeline'}</button>
     </div>
-  </dialog>;
+  </Modal>;
 }

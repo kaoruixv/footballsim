@@ -1,3 +1,4 @@
+import {Modal} from '../components/Modal';
 import {useEffect,useRef,useState} from 'react';
 import {ArchiveRestore,CircleCheck,Download,History,Save,Upload,X} from 'lucide-react';
 import {TimelineStore,LEGACY_KEY,Conflict,backup,type Receipt} from './store';
@@ -19,7 +20,7 @@ function message(e:unknown){
 }
 
 export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
-  const [state,setState]=useState<TimelineState>(()=>createInitialState(SCENARIO_PRESETS[1]));
+  const [state,publish]=useState<TimelineState>(()=>createInitialState(SCENARIO_PRESETS[1]));
   const [hasSession,setSession]=useState(false);
   const [store]=useState(()=>new TimelineStore());
   const [ready,setReady]=useState(false);
@@ -32,8 +33,17 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
   const [busy,setBusy]=useState('');
   const [menu,setMenu]=useState(false);
   const [conflict,setConflict]=useState(false);
-  const dialog=useRef<HTMLDialogElement>(null);
+
   const revision=useRef(0);
+  // Timeline actions run once at the event boundary. Some draw actions consume
+  // randomness and return feedback. React may defer or replay a render updater.
+  // Keep the latest action result available to other actions in this same batch.
+  const current=useRef(state);
+  function setState(action:React.SetStateAction<TimelineState>){
+    const next=typeof action==='function'?action(current.current):action;
+    current.current=next;
+    publish(next);
+  }
   const seen=useRef(state);
   const queue=useRef(Promise.resolve());
   const request=useRef(0);
@@ -110,9 +120,6 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
   },[saving,error,hasSession]);
 
   const visible=menu||!!stage||!!busy;
-  useEffect(()=>{
-    if(visible) dialog.current?.showModal();
-  },[visible,menu,stage,busy]);
 
   async function restore(file?:File){
     const token=++request.current;
@@ -182,7 +189,7 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
   </div>;
   const controls=<>
     {warning}
-    {visible&&<dialog className="sheet" ref={dialog} aria-label="Save and recovery" onCancel={e=>{e.preventDefault();dismiss()}}>
+    {visible&&<Modal className="sheet" title="Save and recovery" onClose={dismiss}>
       <div className="sheet-title"><h2>Save &amp; recovery</h2><button className="fm-btn" aria-label="Close save menu" onClick={dismiss}><X size={16}/></button></div>
       <div className="sheet-body">
         <p role="status" className="text-muted">{status}{receipt.rev>0?' · Last committed revision '+receipt.rev:''}</p>
@@ -218,7 +225,7 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
         {error&&<button className="fm-btn" onClick={()=>location.reload()}>Reload saved timeline</button>}
         <p className="text-xs text-muted">Autosave uses this browser. Download JSON to move your timeline or keep a permanent copy.</p>
       </div>
-    </dialog>}
+    </Modal>}
   </>;
   return {state,setState,hasSession,ready,saving:savingCurrent,error,trigger,controls,restore,checkpoint};
 }

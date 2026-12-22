@@ -360,7 +360,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                           <button
                             disabled={!pre.canTrigger}
                             onClick={() => setConfirmEventId(ev.id)}
-                            title={pre.reason ?? 'Trigger right now'}
+                            aria-label={'Trigger '+ev.title} title={pre.reason ?? 'Trigger right now'}
                             className="rounded border border-line bg-raised p-1 text-amber-ink hover:bg-raised disabled:cursor-not-allowed disabled:opacity-35"
                           >
                             <Play className="h-3 w-3 fill-current" />
@@ -391,7 +391,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               <label className="mb-1 block text-[11px] font-semibold text-muted">
                 Target Nation
               </label>
-              <select
+              <select aria-label="What-if target"
                 value={whatIfTarget || activeNations[0]?.id || ''}
                 onChange={(e) => setWhatIfTarget(e.target.value)}
                 className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-xs text-heading"
@@ -444,7 +444,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               <label className="mb-1 block text-[11px] font-semibold text-muted">
                 Custom Chronicle Headline (optional)
               </label>
-              <input
+              <input aria-label="What-if note"
                 type="text"
                 value={whatIfNote}
                 onChange={(e) => setWhatIfNote(e.target.value)}
@@ -500,7 +500,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             </div>
 
             <div className="grid grid-cols-5 gap-2">
-              <input
+              <input aria-label="Union name"
                 type="text"
                 required
                 placeholder="Union Name (e.g. Iberian Union)"
@@ -508,7 +508,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onChange={(e) => setMergeName(e.target.value)}
                 className="col-span-2 rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               />
-              <input
+              <input aria-label="Union code"
                 type="text"
                 placeholder="Code"
                 maxLength={3}
@@ -516,14 +516,14 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onChange={(e) => setMergeCode(e.target.value)}
                 className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs uppercase text-heading"
               />
-              <input
+              <input aria-label="Primary union flag color"
                 type="color"
                 title="Primary Flag Color"
                 value={mergeColor1}
                 onChange={(e) => setMergeColor1(e.target.value)}
                 className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
-              <input
+              <input aria-label="Secondary union flag color"
                 type="color"
                 title="Secondary Flag Color"
                 value={mergeColor2}
@@ -533,7 +533,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <select
+              <select aria-label="Union confederation"
                 value={mergeConf}
                 onChange={(e) => setMergeConf(e.target.value as Confederation)}
                 className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
@@ -572,7 +572,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
 
           <form onSubmit={handleCreateSubmit} className="space-y-2.5">
             <div className="grid grid-cols-5 gap-2">
-              <input
+              <input aria-label="Nation name"
                 type="text"
                 required
                 placeholder="Nation Name (e.g. Catalonia)"
@@ -580,7 +580,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onChange={(e) => setNewName(e.target.value)}
                 className="col-span-2 rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               />
-              <input
+              <input aria-label="Nation code"
                 type="text"
                 placeholder="Code"
                 maxLength={3}
@@ -588,14 +588,14 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onChange={(e) => setNewCode(e.target.value)}
                 className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs uppercase text-heading"
               />
-              <input
+              <input aria-label="Primary nation flag color"
                 type="color"
                 title="Primary Flag Color"
                 value={newColor1}
                 onChange={(e) => setNewColor1(e.target.value)}
                 className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
-              <input
+              <input aria-label="Secondary nation flag color"
                 type="color"
                 title="Secondary Flag Color"
                 value={newColor2}
@@ -605,7 +605,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <select
+              <select aria-label="Nation confederation"
                 value={newConf}
                 onChange={(e) => setNewConf(e.target.value as Confederation)}
                 className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
@@ -620,7 +620,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               </select>
               <div className="flex items-center gap-2 rounded-md border border-line bg-canvas px-3 py-1 text-xs">
                 <span className="text-muted">Elo</span>
-                <input
+                <input aria-label="Starting Elo"
                   type="number"
                   min={1200}
                   max={2150}
@@ -653,7 +653,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
 
           <div className="relative w-full sm:w-64">
             <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
-            <input
+            <input aria-label="Search nation or code"
               type="text"
               placeholder="Search nation or code..."
               value={search}
@@ -752,29 +752,31 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 <div className="flex shrink-0 items-center gap-1">
                   <button
                     onClick={() => onInspectNation(nat.id)}
-                    title="View squad"
+                    aria-label={'View squad for '+nat.name} title="View squad"
                     className="rounded bg-raised p-1 text-muted hover:text-heading"
                   >
                     <Users className="h-3.5 w-3.5" />
                   </button>
                   <button
-                    onClick={() => onUpdateNationElo(nat.id, Math.max(1050, nat.elo - 50))}
+                    aria-label={'-50 Elo for '+nat.name}
+                    onClick={() => onUpdateNationElo(nat.id, nat.elo - 50)}
                     className="rounded bg-raised px-1.5 py-0.5 font-mono-num text-[10px] text-ink hover:bg-raised"
                   >
                     -50
                   </button>
-                  <span className="w-9 text-center font-mono-num text-xs font-bold text-emerald-ink">
+                  <span role="status" className="w-9 text-center font-mono-num text-xs font-bold text-emerald-ink">
                     {nat.elo}
                   </span>
                   <button
-                    onClick={() => onUpdateNationElo(nat.id, Math.min(2220, nat.elo + 50))}
+                    aria-label={'+50 Elo for '+nat.name}
+                    onClick={() => onUpdateNationElo(nat.id, nat.elo + 50)}
                     className="rounded bg-raised px-1.5 py-0.5 font-mono-num text-[10px] text-ink hover:bg-raised"
                   >
                     +50
                   </button>
                   <button
                     onClick={() => onToggleNationActive(nat.id)}
-                    title={nat.active ? 'Deactivate nation' : 'Activate nation'}
+                    aria-label={(nat.active?'Deactivate ':'Activate ')+nat.name} title={nat.active ? 'Deactivate nation' : 'Activate nation'}
                     className={`rounded p-1 transition ${
                       nat.active
                         ? 'bg-emerald-500/15 text-emerald-ink hover:bg-rose-500/20 hover:text-rose-ink'

@@ -5,6 +5,30 @@ export async function checkHistoricalElo(server, createState) {
   const {getSquadForNation} = await server.ssrLoadModule('/src/engine/squads.ts');
   const {simulateMatch, squadEloAdjustment} = await server.ssrLoadModule('/src/engine/simulator.ts');
 
+  const {openingElo2027}=await server.ssrLoadModule('/src/data/elo2027.ts');
+  const {createBaseNations}=await server.ssrLoadModule('/src/data/nations.ts');
+  const baseline=createBaseNations();
+  const modern=Object.values(baseline).filter(n=>!n.isHistorical);
+  assert.equal(modern.length,211);
+  assert.deepEqual(Object.keys(openingElo2027).sort(),modern.map(n=>n.id).sort());
+  const start=createState(2027);
+  let previous=800;
+  for(const n of modern.sort((a,b)=>openingElo2027[a.id]-openingElo2027[b.id])){
+    const target=getCalibratedEloForYear(n,2027);
+    assert.ok(target>=previous && target<=2200,n.id);
+    previous=target;
+    assert.equal(getCalibratedEloForYear(n,2026,n.elo),n.elo,n.id);
+    assert.equal(getCalibratedEloForYear(n,2030),target);
+    assert.ok(Math.abs(start.nations[n.id].elo-target)<=12,n.id);
+  }
+  assert.equal(getCalibratedEloForYear(baseline.england,2027),2149);
+  assert.equal(getCalibratedEloForYear(baseline.france,2027),2069);
+  assert.equal(getCalibratedEloForYear({...baseline.france,id:'custom_unlisted'},2027,1578),1578);
+  const {normalizeTimelineState}=await server.ssrLoadModule('/src/save/normalize.ts');
+  start.nations.england.elo=1666;
+  assert.equal(normalizeTimelineState(JSON.parse(JSON.stringify(start))).nations.england.elo,1666);
+  console.log('211 opening ratings, 2026 baseline, future targets, custom fallback and saved 2027 Elo passed');
+
   // Exact historical observations and predecessor mappings, not modern strength proxies.
   for (const [id, year, elo] of [
     ['poland',1974,1966],['poland',1975,2082],['poland',1977,1913],

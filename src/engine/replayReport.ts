@@ -21,7 +21,7 @@ interface ReferenceGroup {
   standings?: string[];
   walkover?: string;
 }
-type Finding = {kind:'Fixture'|'Standings'|'Draw'; location:string; historical:string; replay:string};
+type Finding = {fixtureId?:string;kind:'Fixture'|'Standings'|'Draw'; location:string; historical:string; replay:string};
 export interface ReplayReport {
   covered: boolean;
   checked: number;
@@ -162,7 +162,7 @@ export function qualifyingReplayReport(competition:CompetitionType,year:number,z
       if (m) used.add(m);
       if (m && !m.played) {result.pending++; continue;}
       if (!m || m.homeScore!==x || m.awayScore!==y) {
-        result.finding = {kind:'Fixture',location:['Round '+round,ref.name,date].filter(Boolean).join(' · '),
+        result.finding = {kind:'Fixture',fixtureId:m?.id,location:['Round '+round,ref.name,date].filter(Boolean).join(' · '),
           historical:score(h,a,x,y),replay:m ? score(h,a,m.homeScore,m.awayScore) : 'Fixture missing'};
         return result;
       }
@@ -174,7 +174,7 @@ export function qualifyingReplayReport(competition:CompetitionType,year:number,z
       if (ref.completeFixtures) {
         const extra = group.matches.find(m => !used.has(m) && m.played);
         if (extra) {
-          result.finding = {kind:'Fixture',location,historical:'No recorded result',
+          result.finding = {kind:'Fixture',fixtureId:extra.id,location,historical:'No recorded result',
             replay:score(extra.homeId!,extra.awayId!,extra.homeScore,extra.awayScore)};
           return result;
         }

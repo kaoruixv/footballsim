@@ -40,7 +40,7 @@ export const MetricsGuideView: React.FC<MetricsGuideViewProps> = ({ settings }) 
 
         <div className="relative w-full sm:w-64">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-muted" />
-          <input
+          <input aria-label="Search metrics"
             type="text"
             placeholder="Search metrics..."
             value={query}

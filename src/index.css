@@ -428,3 +428,18 @@ dialog::backdrop{background:#010c19c9;backdrop-filter:blur(6px)}
   .career-scroll[data-full=false] tr>:nth-child(2){min-width:5rem}
 }
 [role=region][tabindex]:focus-visible{outline:2px solid var(--color-accent);outline-offset:-2px}
+
+/* Keep keyboard focus distinct on both the navigation rail and pale surfaces. */
+.side-rail button:focus-visible,.scoreboard button:focus-visible{outline-color:#fff}
+:where(button,input,select,summary,[tabindex]):focus-visible{scroll-margin-block:8rem 3rem}
+@media (pointer:coarse){
+  #map-directory button,.command-bar button,.side-rail button,dialog button,.fm-disclosure summary{min-height:44px}
+  #map-directory select{font-size:16px}
+}
+
+.command-bar .bulk-action{background:var(--color-inset);color:var(--color-amber-ink);border-color:currentColor}
+@media(max-width:700px){
+  .command-bar{position:static;padding:8px;gap:6px}
+  .command-bar .page-name{flex-basis:100px}
+  .command-bar .session-actions{gap:0}
+}

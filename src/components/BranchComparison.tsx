@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { TimelineState, Tournament } from '../types';
 
 export function BranchComparison({ tournament, nations }: {
@@ -6,7 +6,9 @@ export function BranchComparison({ tournament, nations }: {
   nations: TimelineState['nations'];
 }) {
   const [other, setOther] = useState<Tournament>();
-  const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const request = useRef(0);
+  useLayoutEffect(()=>()=>{request.current++},[]);
   const names = (ids: string[]) => ids.map(id => nations[id]?.name ?? id).join(', ') || 'None';
   const finalists = (t: Tournament) => t.status === 'QUALIFYING' ? undefined : t.participantIds;
   const current = finalists(tournament);
@@ -16,21 +18,28 @@ export function BranchComparison({ tournament, nations }: {
     <label className="mt-2 block">Choose an exported timeline
       <input className="ml-2" type="file" accept=".json" onChange={async e => {
         const file = e.target.files?.[0];
-        if (!file) return;
+        const id=++request.current;
+        e.currentTarget.value='';
         setOther(undefined);
+        setStatus(file?'Reading '+file.name+'…':'');
+        if (!file) return;
         try {
-          const save = JSON.parse(await file.text()) as TimelineState;
+          const text=await file.text();
+          if(id!==request.current) return;
+          const save = JSON.parse(text) as TimelineState;
           const match = [save.activeTournament, ...(save.tournaments ?? []), ...(save.ongoingTournaments ?? [])]
             .find(t => t?.id === tournament.id && t.year === tournament.year && t.type === tournament.type);
-          if (!match || !Array.isArray(match.participantIds)) throw new Error();
+          if (!match || !Array.isArray(match.participantIds) ||
+              match.participantIds.some(id=>typeof id!=='string') ||
+              (match.championId!=null && typeof match.championId!=='string')) throw new Error();
           setOther(match);
-          setError('');
+          setStatus('Comparing '+file.name);
         } catch {
-          setError('This file has no matching tournament.');
+          if(id===request.current) setStatus('This file has no matching tournament.');
         }
       }}/>
     </label>
-    {error && <p role="status">{error}</p>}
+    <p className="break-all" role="status">{status}</p>
     {other && <div className="mt-2 space-y-1">
       <p>Current champion · {tournament.championId ? names([tournament.championId]) : 'Undecided'}</p>
       <p>Saved champion · {other.championId ? names([other.championId]) : 'Undecided'}</p>

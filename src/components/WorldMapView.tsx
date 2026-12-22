@@ -577,13 +577,36 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     onInspectNation(nationId);
   };
 
-  const searchMatches = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return [];
-    return Object.values(mapNations)
-      .filter((n) => n.active && (n.name.toLowerCase().includes(q) || n.code.toLowerCase().includes(q) || n.id.includes(q)))
-      .slice(0, 8);
-  }, [mapNations, search]);
+  const [browse,setBrowse]=useState(false);
+  const [cursor,setCursor]=useState('');
+  const searchMatches=useMemo(()=>{
+    const ids=new Set([...mapShapes.shapes,...mapShapes.pins].map(s=>s.nationId));
+    for(const n of Object.values(mapNations)) if(n.active) ids.add(n.id);
+    const q=search.trim().toLowerCase();
+    const seen=new Set<string>();
+    return [...ids].map(id=>{
+      const territory=mapShapes.territoryLabels.get(id);
+      const n=territory?undefined:mapNations[id];
+      const name=territory??n?.name??id;
+      const available=!!n && !!state.nations[id]?.active;
+      const rating=archived?activeMapTournament?.strengthSnapshot?.[id]:n?.elo;
+      const detail=!n?'Map only':!n.active?'Inactive':rating==null?n.code:n.code+' · '+Math.round(rating);
+      return {id,name,detail,available,inspect:!!n,code:n?.code??''};
+    }).sort((a,b)=>Number(b.inspect)-Number(a.inspect)||a.name.localeCompare(b.name))
+      .filter(row=>{
+        if(seen.has(row.name)) return false;
+        seen.add(row.name);
+        return (row.name+' '+row.code+' '+row.id).toLowerCase().includes(q);
+      });
+  },[search,mapShapes,mapNations,state.nations,archived,activeMapTournament]);
+  const current=searchMatches.find(n=>n.id===cursor)??searchMatches[0];
+  const canAct=current && (selectMode?current.available:current.inspect);
+  function actOnChoice(){
+    if(canAct) handleNationClick(current.id);
+  }
+  React.useEffect(()=>{
+    setSelectedIds(ids=>ids.filter(id=>state.nations[id]?.active));
+  },[state.nations]);
 
   const hostSet = useMemo(
     () => new Set(activeMapTournament ? getTournamentHostIds(activeMapTournament) : []),
@@ -623,7 +646,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           ))}
 
           {lens === 'TOURNAMENT' && allTournaments.length > 0 && (
-            <select
+            <select aria-label="Map tournament"
               value={activeMapTournament?.id ?? ''}
               onChange={(e) => {
                 const tid = e.target.value;
@@ -653,35 +676,25 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Find nation" aria-controls="map-countries"
+              onChange={e=>{setSearch(e.target.value);setCursor('');setBrowse(true)}}
+              onKeyDown={e=>{
+                if(e.key==='Escape'){setSearch('');setBrowse(false)}
+                if(e.key==='Enter'&&browse) actOnChoice();
+                if(e.key==='ArrowDown'&&browse){e.preventDefault();document.getElementById('map-countries')?.focus()}
+              }}
               placeholder="Find nation..."
-              className="w-36 rounded border border-line bg-canvas py-1 pl-7 pr-2 text-[11px] text-heading focus:border-accent focus:outline-none"
+              className="w-36 rounded border border-line bg-canvas py-1 pl-7 pr-2 text-xs text-heading"
             />
-            {searchMatches.length > 0 && (
-              <div className="absolute right-0 top-8 z-30 w-56 rounded-md border border-line bg-inset p-1 shadow-2xl">
-                {searchMatches.map((n) => (
-                  <button
-                    key={n.id}
-                    type="button"
-                    onClick={() => {
-                      setSearch('');
-                      onInspectNation(n.id);
-                    }}
-                    className="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs text-heading hover:bg-raised"
-                  >
-                    <NationFlag nation={n} year={mapYear} size="xs" />
-                    <span className="truncate">{n.name}</span>
-                    <span className="ml-auto font-mono-num text-[10px] text-emerald-ink">{archived ? activeMapTournament?.strengthSnapshot?.[n.id] : n.elo}</span>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
-
+          <button className="fm-btn" aria-expanded={browse} aria-controls="map-directory"
+            onClick={()=>setBrowse(!browse)}>Country list</button>
           <button
             type="button"
+            aria-pressed={selectMode}
             onClick={() => {
               setSelectMode((v) => !v);
+              setBrowse(!selectMode);
               setSelectedIds([]);
             }}
             className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] font-bold transition ${
@@ -696,6 +709,26 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         </div>
       </div>
 
+      <section id="map-directory" hidden={!browse} aria-label="Map directory" className="rounded-lg border border-line bg-surface p-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <select id="map-countries" size={Math.max(2,Math.min(5,searchMatches.length))} aria-label="Map countries and territories"
+            className="min-w-0 flex-auto rounded border border-line bg-inset p-1 text-heading"
+            value={current?.id??''} onChange={e=>setCursor(e.target.value)}
+            onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();actOnChoice()}}}>
+            {browse&&searchMatches.map(n=><option className="p-1" key={n.id} value={n.id}>
+              {selectedSet.has(n.id)?'✓ ':''}{n.name} · {n.detail}
+            </option>)}
+          </select>
+          <div className="flex flex-wrap items-center gap-2 sm:grid">
+            <span role="status">{searchMatches.length} result{searchMatches.length===1?'':'s'} · {current?.name??'No match'}
+              {current && (selectMode?!current.available:!current.inspect)?' · Unavailable':current&&selectedSet.has(current.id)?' · Selected':''}</span>
+            <button disabled={!canAct} className="fm-btn fm-btn-primary" onClick={actOnChoice}>
+              {selectMode?(current&&selectedSet.has(current.id)?'Remove country':'Add country'):'View nation'}
+            </button>
+            {search&&<button className="fm-btn" onClick={()=>{setSearch('');setCursor('')}}>Clear search</button>}
+          </div>
+        </div>
+      </section>
       {/* Region Quick-Zoom + Zoom Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
@@ -716,18 +749,18 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             type="button"
             onClick={() => setZoom((z) => Math.max(1, Number((z * 0.8).toFixed(2))))}
             className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
-            title="Zoom Out"
+            aria-label="Zoom Out" title="Zoom Out"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
           <span className="w-12 text-center font-mono-num text-[11px] font-bold text-muted">
-            {zoom.toFixed(1)}x
+            <span role="status" aria-label="Map zoom">{zoom.toFixed(1)}x</span>
           </span>
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(10, Number((z * 1.25).toFixed(2))))}
             className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
-            title="Zoom In"
+            aria-label="Zoom In" title="Zoom In"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -735,7 +768,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             type="button"
             onClick={() => applyRegionZoom('WORLD')}
             className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
-            title="Reset View"
+            aria-label="Reset View" title="Reset View"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -748,10 +781,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-bold text-cyan-ink">
-                Selected ({selectedIds.length}):
+                <span role="status">Selected ({selectedIds.length})</span>
+                {selectedIds.length>0&&<button className="fm-btn ml-2" onClick={()=>setSelectedIds([])}>Clear selection</button>}
               </span>
               {selectedIds.length === 0 ? (
-                <span className="text-muted">Click active countries on the map to select them.</span>
+                <span className="text-muted">Choose active countries on the map or in the country list.</span>
               ) : (
                 selectedIds.map((id) => (
                   <span
@@ -768,20 +802,20 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <input
                   type="text"
-                  placeholder="Superstate Name"
+                  aria-label="Superstate Name" placeholder="Superstate Name"
                   value={mergeName}
                   onChange={(e) => setMergeName(e.target.value)}
                   className="w-36 rounded border border-line bg-canvas px-2 py-1 text-[11px] text-heading"
                 />
                 <input
                   type="text"
-                  placeholder="Code"
+                  aria-label="Code" placeholder="Code"
                   maxLength={3}
                   value={mergeCode}
                   onChange={(e) => setMergeCode(e.target.value)}
                   className="w-14 rounded border border-line bg-canvas px-2 py-1 text-[11px] uppercase text-heading"
                 />
-                <select
+                <select aria-label="Union confederation"
                   value={mergeConf}
                   onChange={(e) => setMergeConf(e.target.value as Confederation)}
                   className="rounded border border-line bg-canvas px-2 py-1 text-[11px] text-heading"
@@ -790,8 +824,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                <input type="color" value={mergeColor1} onChange={(e) => setMergeColor1(e.target.value)} className="h-6 w-6 rounded bg-transparent" />
-                <input type="color" value={mergeColor2} onChange={(e) => setMergeColor2(e.target.value)} className="h-6 w-6 rounded bg-transparent" />
+                <input aria-label="Primary union flag color" type="color" value={mergeColor1} onChange={(e) => setMergeColor1(e.target.value)} className="h-6 w-6 rounded bg-transparent" />
+                <input aria-label="Secondary union flag color" type="color" value={mergeColor2} onChange={(e) => setMergeColor2(e.target.value)} className="h-6 w-6 rounded bg-transparent" />
                 <button
                   type="button"
                   disabled={!mergeName.trim()}

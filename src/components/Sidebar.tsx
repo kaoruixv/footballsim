@@ -110,6 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button aria-current={activeScreen===item.id?'page':undefined} onClick={()=>{
           setActiveScreen(item.id);
           setExpanded(false);
+          if(expanded) requestAnimationFrame(()=>document.querySelector<HTMLElement>('.command-bar h1')?.focus({preventScroll:true}));
           window.scrollTo(0,0);
         }}>{item.icon}{item.label}{item.badge&&<span>{item.badge}</span>}</button>
       </React.Fragment>)}

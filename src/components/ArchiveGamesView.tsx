@@ -305,7 +305,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative min-w-[220px] flex-1">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-muted" />
-              <input
+              <input aria-label="Search archived tournaments"
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}

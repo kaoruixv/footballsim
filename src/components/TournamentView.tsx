@@ -730,9 +730,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const plan=t&&liveEditingMatch?planChange(t,liveEditingMatch):undefined;
   const locked=!!plan?.reason;
   const dependent=(plan?.affected.size??1)-1;
+  const [dirtyScore,setDirtyScore]=useState(false);
+  const closeEditor=()=>{
+    if(!dirtyScore||window.confirm('Discard unsaved score changes?')) setEditingMatchId(null);
+  };
   // Keep score input fields synced whenever liveEditingMatch changes (e.g. after Regen Full Result)
   useEffect(() => {
     if (!liveEditingMatch) return;
+    setDirtyScore(false);
     setCommandError('');
     setExtra(!!liveEditingMatch.wentToExtraTime&&!!liveEditingMatch.regulation);
     setRegHome(String(liveEditingMatch.regulation?.[0]??''));
@@ -796,6 +801,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         !window.confirm(`Reset ${dependent} dependent results and reverse their recorded effects?`)) return;
     const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
+    if(ok) setDirtyScore(false);
     if(ok&&action==='save') setEditingMatchId(null);
   }
   const pairInputs=(label:string,h:string,a:string,home:(v:string)=>void,away:(v:string)=>void)=>
@@ -1228,7 +1234,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   {state.tournaments.length > 4 && (
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
-                      <input
+                      <input aria-label="Search completed competitions"
                         type="text"
                         value={doneArchiveQuery}
                         onChange={(e) => setDoneArchiveQuery(e.target.value)}
@@ -1331,7 +1337,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <select
+                  <select aria-label="Select host"
                     value={selectedHosts[0] ?? ''}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -2285,8 +2291,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     (t.qualificationZones ?? []).length > 0 &&
     (t.qualificationZones ?? []).every((z) => isZoneQualifyingDone(z));
   const pendingGroups=t.status==='QUALIFYING' ? activeZone?.groups : t.status==='GROUPS' ? t.groups : undefined;
-  const nextFixture=pendingGroups?.flatMap(g=>g.matches).filter(m=>!m.played && m.homeId && m.awayId)
-    .sort((a,b)=>(a.matchday ?? 1)-(b.matchday ?? 1))[0];
+  const upcomingFixtures=pendingGroups?.flatMap(g=>g.matches).filter(m=>!m.played && m.homeId && m.awayId)
+    .sort((a,b)=>(a.matchday ?? 1)-(b.matchday ?? 1))??[];
+  const nextFixture=upcomingFixtures[0];
+  const dayCount=upcomingFixtures.filter(m=>(m.matchday??1)===(nextFixture?.matchday??1)).length;
   const allGroupsDone = t.groups.every((g) => g.matches.every((m) => m.played));
 
   const activeSubTab =
@@ -2366,9 +2374,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <div>
             <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num font-bold text-accent-ink">
+              {!t.name.includes(String(t.year))&&<span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num font-bold text-accent-ink">
                 {t.year}
-              </span>
+              </span>}
               <span className="inline-flex flex-wrap items-center gap-1.5">
                 <span>{hostIds.length > 1 ? 'Co-Hosts:' : 'Host:'}</span>
                 {hostIds.map((hid, idx) => (
@@ -2448,6 +2456,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {nextFixture && <div id="next-matchday" role="status" className="w-full text-xs font-semibold text-muted">
+              {activeZone&&t.status==='QUALIFYING'&&activeZone.name+' · '}Matchday {nextFixture.matchday??1} · {dayCount} scheduled fixture{dayCount===1?'':'s'}
+            </div>}
             {nextFixture && <button className="fm-btn" onClick={()=>{
               openMatchEditor(nextFixture);
               setWatching(true);
@@ -2470,7 +2481,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 ) : (
                   <>
                     <button
-                      onClick={() => onSimQualMatchday(safeZoneIdx)}
+                      aria-describedby={nextFixture?"next-matchday":undefined} onClick={() => onSimQualMatchday(safeZoneIdx)}
                       disabled={activeZoneMatchesDone}
                       className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover disabled:opacity-40"
                     >
@@ -2565,7 +2576,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   t.groups.every(g=>g.matches.every(m=>!m.played)) &&
                   <button className="fm-btn" onClick={onStartRecordedUnl}>Use real results · Start at knockouts</button>}
                 <button
-                  onClick={()=>onSimGroupStep()}
+                  aria-describedby={nextFixture?"next-matchday":undefined} onClick={()=>onSimGroupStep()}
                   className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -2740,11 +2751,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {activeZone && <details className="fm-disclosure" onToggle={e => setReportOpen(e.currentTarget.open)}>
               <summary className="cursor-pointer">Historical replay report</summary>
               {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
-                <ReplayReport tournament={t} zone={activeZone} nations={nations}/>
+                <ReplayReport tournament={t} zone={activeZone} nations={nations} onInspect={id=>{
+                  const match=getAllTournamentMatches(t,true).find(m=>m.id===id);
+                  if(match) openMatchEditor(match);
+                }}/>
               </Suspense>}
             </details>}
             {entryDecisions.some(d => d.year === t.year && d.competition === t.type) &&
-              <BranchComparison key={t.id} tournament={t} nations={nations}/>}
+              <BranchComparison key={JSON.stringify([t.id,t.year,t.type])} tournament={t} nations={nations}/>}
             {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}
               onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked)}/>Suspend Russia after the group stage</label>}
             {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <button className="fm-btn"
@@ -3116,7 +3130,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         {displayByes!.length} Top Seeds Bye to Next Round
                       </span>
                     )}
-                    {zone.drawMethodLabel && (
+                    {!inspectedEntry && zone.drawMethodLabel && (
                       <span className="text-[11px] text-muted">
                         · {zone.drawMethodLabel}
                       </span>
@@ -3302,7 +3316,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 )}
 
                 {showQualPots && displayPots && displayPots.length > 0 && (
-                  <PotGrid pots={displayPots} state={state} year={t.year}/>
+                  <PotGrid method={inspectedEntry?undefined:zone.drawMethodLabel}
+                    original={getHistoricalQualifyingDraw(t.type,t.year)?.zones.find(z=>z.id===zone.id && (z.currentRound??1)===(inspectedEntry?.round??activeRoundNum))?.pots}
+                    pots={displayPots} state={state} year={t.year}/>
                 )}
 
                 {isTwoLegTiesView ? (
@@ -4231,7 +4247,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
               {showFinalsPots && t.finalsDrawPots && (
-                <PotGrid pots={t.finalsDrawPots} state={state} year={t.year}/>
+                <PotGrid method={t.finalsDrawMethodLabel} original={getHistoricalFinalsDraw(t.type,t.year)?.pots} pots={t.finalsDrawPots} state={state} year={t.year}/>
               )}
             </div>
           )}
@@ -4816,7 +4832,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
-              <input
+              <input aria-label="Search nation or scorer"
                 type="text"
                 placeholder="Search nation or scorer..."
                 value={matchSearch}
@@ -4958,7 +4974,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
         close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
-        <Modal title="Match centre" onClose={()=>setEditingMatchId(null)}>
+        <Modal title="Match centre" onClose={closeEditor}>
           <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
@@ -4968,7 +4984,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </h3>
               </div>
               <button
-                aria-label="Close fixture" onClick={() => setEditingMatchId(null)}
+                aria-label="Close fixture" onClick={closeEditor}
                 className="rounded p-1 text-muted hover:bg-raised hover:text-heading"
               >
                 <X className="h-4 w-4" />
@@ -4988,7 +5004,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <span>{nations[liveEditingMatch.homeId]?.name}</span><span className="text-muted">vs</span><span>{nations[liveEditingMatch.awayId]?.name}</span>
               </div>
               <button className="fm-btn" onClick={()=>setManualEditor(true)}>Enter a score manually</button>
-            </div> : <div className="space-y-4">
+            </div> : <div className="space-y-4" onChangeCapture={e=>{
+              if((e.target as HTMLElement).id!=='reset-preference') setDirtyScore(true);
+            }}>
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col items-center rounded-md border border-line bg-inset p-3 text-center">
                   <button
@@ -5053,7 +5071,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   {[liveEditingMatch.homeId,liveEditingMatch.awayId].map(id=><option key={id} value={id}>{nations[id]?.name}</option>)}
                 </select>}
                 {!locked && <label className="flex items-center gap-2 text-xs text-muted">
-                  <input type="checkbox" checked={confirmReset} onChange={e=>{
+                  <input id="reset-preference" type="checkbox" checked={confirmReset} onChange={e=>{
                     const value=e.target.checked;
                     setConfirmReset(value);
                     try{localStorage.setItem('chronicle.confirmDependentReset',value?'on':'off')}catch{/* Session only */}

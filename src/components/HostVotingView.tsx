@@ -100,7 +100,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
                 </span>
               )}
             </div>
-            <select
+            <select aria-label="Host competition"
               value={competition}
               onChange={(e) => {
                 setCompetition(e.target.value as CompetitionType);
@@ -124,7 +124,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
                 {state.settings.historicalDrift}%
               </span>
             </div>
-            <input
+            <input aria-label="Historical drift"
               type="range"
               min={0}
               max={100}
@@ -171,7 +171,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
             </div>
             <div className="relative mb-1.5">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3 w-3 text-muted" />
-              <input
+              <input aria-label="Search eligible candidate nation"
                 type="text"
                 placeholder="Search eligible candidate nation..."
                 value={candSearch}

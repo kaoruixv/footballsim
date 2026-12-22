@@ -104,3 +104,13 @@ Chile finished above Ecuador in 27/30 in both builds; the average 2018 Elo gap
 increased from 73 to 104, and Chile's 2016 golden-era peak is better represented.
 Mexico's 2018 mean was reduced by 98 points. Results are sample estimates, not
 a guarantee or proof of accuracy across all timelines.
+
+## Separate opening estimate for 2027 · Beta 0.7.28
+
+The [19 December 2026 Elo table](https://www.international-football.net/elo-ratings-table?day=19&month=12&year=2026) supplies 211 observations in `src/data/elo2027.ts`. Each entry is keyed by the simulator's association ID. The table estimates opening strength for 2027. It contains no 2027 results.
+
+The simulator permits 800–2,200 points. Clipping observations directly would tie 18 associations at the floor. To preserve ordering, the game keeps ratings from 1,100 through 2,100 intact, multiplies the distance below 1,100 by 0.4 and multiplies the distance above 2,100 by 0.6. It rounds and enforces the usual bounds. Those two factors are game design choices. New starts keep the existing random form swing of up to 12 points.
+
+The 2026 base and earlier interpolation are unchanged. Later start years use the 2027 estimate until another dated baseline is available. Unlisted teams keep the previous fallback. Loading an existing save keeps its ratings, results and snapshots. Advancing into 2027 follows the existing drift rules and settings with the new target. It never replaces a played timeline with the new opening table.
+
+Run `npm run replay` to check the association IDs, monotonic conversion, bounds, 2026 isolation and a 2027 save with edited Elo.

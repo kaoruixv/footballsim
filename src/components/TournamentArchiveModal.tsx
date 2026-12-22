@@ -581,7 +581,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 </div>
                 <div className="relative w-full sm:w-64">
                   <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
-                  <input
+                  <input aria-label="Filter by team or scorer"
                     type="text"
                     placeholder="Filter by team or scorer..."
                     value={matchSearch}
