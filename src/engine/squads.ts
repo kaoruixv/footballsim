@@ -1,6 +1,7 @@
 import {
   ActivePlayer,
   CardEvent,
+  PenaltyKick,
   CompetitionType,
   GoalEvent,
   HistoricalPlayer,
@@ -234,6 +235,7 @@ export function getSquadForNation(
   const usedNames = new Set<string>();
 
   const pushRealPlayer = (hp: HistoricalPlayer) => {
+    if (suspendedKeys?.has(nation.id+'::'+hp.name) || suspendedKeys?.has(hp.nationId+'::'+hp.name)) return false;
     if (usedIds.has(hp.id) || usedNames.has(hp.name) || squad.length >= 25) return false;
     usedIds.add(hp.id);
     usedNames.add(hp.name);
@@ -291,7 +293,7 @@ export function getSquadForNation(
     }
   }
 
-  if (squad.length > 0) {
+  if (squad.length >= 11 && counts.GK > 0) {
     return sortSquad(squad);
   }
 
@@ -306,13 +308,13 @@ export function getSquadForNation(
   const minSquadTarget = year < NEWGEN_START_YEAR ? 12 : 15;
   const positions: PlayerPosition[] = ['GK', 'DF', 'MF', 'FW'];
   for (const pos of positions) {
-    while (counts[pos] < TARGET_QUOTAS[pos] && squad.length < minSquadTarget) {
+    while (counts[pos] < TARGET_QUOTAS[pos] && (squad.length < minSquadTarget || (pos==='GK' && counts.GK===0))) {
       let fullName = '';
       for (let attempt = 0; attempt < 10; attempt++) {
         const fn = pool.first[Math.floor(rng() * pool.first.length)];
         const ln = pool.last[Math.floor(rng() * pool.last.length)];
         const candidate = `${fn} ${ln}`;
-        if (!usedNames.has(candidate)) {
+        if (!usedNames.has(candidate) && !suspendedKeys?.has(nation.id+"::"+candidate)) {
           fullName = candidate;
           break;
         }
@@ -357,7 +359,7 @@ function pickWeightedPlayer(
           : p.position === 'FW'
             ? 2.4
             : 1.2;
-    const ratingMult = Math.pow(Math.max(1, p.rating - 45) / 30, 1.7);
+    const ratingMult = Math.pow(Math.max(1, estimatedSkill(p,mode==='SCORER'?'finishing':'creation') - 45) / 30, 1.7);
     const starBoost = p.isReal ? 1.8 : 1.0;
     return posMult * ratingMult * starBoost;
   });
@@ -377,10 +379,11 @@ export function generateMatchGoals(
   awayScore: number,
   wentToExtraTime: boolean,
   year: number,
-  competitionType?: CompetitionType
+  competitionType?: CompetitionType,
+  suspendedKeys?: Set<string>
 ): GoalEvent[] {
-  const homeSquad = getSquadForNation(homeNation, year, competitionType);
-  const awaySquad = getSquadForNation(awayNation, year, competitionType);
+  const homeSquad = getSquadForNation(homeNation, year, competitionType,undefined,suspendedKeys);
+  const awaySquad = getSquadForNation(awayNation, year, competitionType,undefined,suspendedKeys);
   const goals: GoalEvent[] = [];
   const maxMin = wentToExtraTime ? 120 : 90;
 
@@ -388,8 +391,7 @@ export function generateMatchGoals(
     for (let i = 0; i < count; i++) {
       const scorer = pickWeightedPlayer(squad, 'SCORER');
       const minute = Math.max(1, Math.min(maxMin, Math.floor(Math.random() * maxMin) + 1));
-      const isPenalty = Math.random() < 0.09;
-      const hasAssist = !isPenalty && squad.length > 1 && Math.random() < 0.76;
+      const hasAssist = squad.length > 1 && Math.random() < 0.76;
       const assister = hasAssist ? pickWeightedPlayer(squad, 'ASSISTER', scorer.name) : undefined;
       goals.push({
         minute,
@@ -397,7 +399,6 @@ export function generateMatchGoals(
         assistName: assister && assister.name !== scorer.name ? assister.name : undefined,
         teamId,
         isReal: scorer.isReal,
-        isPenalty,
       });
     }
   };
@@ -406,6 +407,41 @@ export function generateMatchGoals(
   pushGoals(awayScore, awaySquad, awayNation.id);
 
   return goals.sort((a, b) => a.minute - b.minute);
+}
+
+export function estimatedSkill(player: ActivePlayer, skill: string): number {
+  const variation = createRng(player.id + '/' + skill)() * 8 - 4;
+  return Math.max(1, Math.min(99, player.rating + variation));
+}
+
+export function penaltyKick(teamId: string, attackers: ActivePlayer[], defenders: ActivePlayer[], index: number): PenaltyKick {
+  const startingKeeper = attackers.filter(p=>p.position==='GK').sort((a,b)=>b.rating-a.rating)[0];
+  const outfield = attackers.filter(p=>p.position!=='GK').sort((a,b)=>b.rating-a.rating).slice(0,10);
+  const eleven = startingKeeper ? [...outfield,startingKeeper] : outfield;
+  const order = eleven.sort((a,b) => estimatedSkill(b,'penalties') - estimatedSkill(a,'penalties')).slice(0,11);
+  const taker = order[index % order.length];
+  const keeper = defenders.filter(p => p.position === 'GK').sort((a,b)=>b.rating-a.rating)[0] ?? defenders[0];
+  const accuracy = estimatedSkill(taker,'penalties');
+  const onTarget = Math.random() < Math.min(.98,.91 + (accuracy-75)*.002);
+  const saveChance = Math.max(.05,Math.min(.48,.17 + (estimatedSkill(keeper,'saving')-accuracy)*.007));
+  return {teamId,taker:taker.name,keeper:keeper.name,outcome:!onTarget?'missed':Math.random()<saveChance?'saved':'scored'};
+}
+
+export function matchAward(sides: {id:string; squad:ActivePlayer[]; shotsFaced:number; conceded:number}[], goals: GoalEvent[], kicks:PenaltyKick[] = []) {
+  const candidates = sides.flatMap(side => {
+    const keeper = side.squad.filter(p => p.position==='GK').sort((a,b)=>b.rating-a.rating)[0];
+    return side.squad.map(p => {
+      const scored = goals.filter(g=>g.teamId===side.id && !g.isOwnGoal && g.scorerName===p.name).length;
+      const assists = goals.filter(g=>g.teamId===side.id && g.assistName===p.name).length;
+      const saves = p===keeper ? Math.max(0,side.shotsFaced-side.conceded) : 0;
+      const stops = kicks.filter(k=>k.teamId!==side.id && k.keeper===p.name && k.outcome==='saved').length;
+      const defense = p.position==='DF' ? Math.max(0,1.6-side.conceded*.75-side.shotsFaced*.055) : 0;
+      const points = scored*1.65 + assists*1.05 + saves*.31 + stops*.9 + defense;
+      const reasons = [scored && scored+' goals',assists && assists+' assists',saves && saves+' estimated saves',stops && stops+' penalty stops',defense && 'team conceded '+side.conceded].filter(Boolean);
+      return {name:p.name,teamId:side.id,points,ability:p.rating,rating:Math.min(9.9,Math.round((6+points)*10)/10),reason:reasons.join(', ') || 'Level contributions, selected on ability'};
+    });
+  });
+  return candidates.sort((a,b)=>b.points-a.points || b.ability-a.ability || a.name.localeCompare(b.name))[0];
 }
 
 export function generateMatchStats(
@@ -420,29 +456,33 @@ export function generateMatchStats(
   year: number,
   goals: GoalEvent[],
   competitionType?: CompetitionType,
-  forcedReds?: { home: number; away: number }
+  forcedReds?: { home: number; away: number },
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>
 ): MatchStats {
   const diff = effHome - effAway;
   const rawHomePoss = 50 + Math.max(-26, Math.min(26, diff / 20)) + (Math.random() * 8 - 4);
   const homePossession = Math.max(22, Math.min(78, Math.round(rawHomePoss)));
   const awayPossession = 100 - homePossession;
 
+  const attempts=(id:string,outcome:'missed'|'saved')=>kicks.filter(k=>k.minute!==undefined && k.teamId===id && k.outcome===outcome).length;
+  const homeSaved=attempts(home.id,'saved'), awaySaved=attempts(away.id,'saved');
+  const homeMissed=attempts(home.id,'missed'), awayMissed=attempts(away.id,'missed');
   const homeShots = Math.max(
-    homeScore + 2,
+    homeScore + Math.max(2,homeSaved+homeMissed),
     Math.round(lambdaHome * 6.4 + homePossession * 0.08 + Math.random() * 5)
   );
   const awayShots = Math.max(
-    awayScore + 2,
+    awayScore + Math.max(2,awaySaved+awayMissed),
     Math.round(lambdaAway * 6.4 + awayPossession * 0.08 + Math.random() * 5)
   );
 
   const homeShotsOnTarget = Math.min(
-    homeShots,
-    Math.max(homeScore, Math.round(homeShots * (0.32 + Math.random() * 0.16)))
+    homeShots-homeMissed,
+    Math.max(homeScore+homeSaved, Math.round(homeShots * (0.32 + Math.random() * 0.16)))
   );
   const awayShotsOnTarget = Math.min(
-    awayShots,
-    Math.max(awayScore, Math.round(awayShots * (0.32 + Math.random() * 0.16)))
+    awayShots-awayMissed,
+    Math.max(awayScore+awaySaved, Math.round(awayShots * (0.32 + Math.random() * 0.16)))
   );
 
   // Diminishing xG curve: routs (e.g. 10-0) do not require 10+ xG; clinical finishing & big-chance conversion keep xG realistic (~3.8-5.8 on 10-0).
@@ -467,19 +507,10 @@ export function generateMatchStats(
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
   const attendance = Math.round(baseAttendance + Math.random() * 28000);
 
-  // Man of the Match from winning side (or higher-scoring / home on draw)
-  const motmTeam = homeScore >= awayScore ? home : away;
-  const teamGoals = goals.filter((g) => g.teamId === motmTeam.id);
-  const scorerTally = new Map<string, number>();
-  teamGoals.forEach((g) => scorerTally.set(g.scorerName, (scorerTally.get(g.scorerName) ?? 0) + 1));
-  const topMatchScorer = [...scorerTally.entries()].sort((a, b) => b[1] - a[1])[0];
-
-  const squad = getSquadForNation(motmTeam, year, competitionType);
-  const bestPlayer = squad.slice().sort((a, b) => b.rating - a.rating)[0];
-  const motmName = topMatchScorer?.[0] ?? bestPlayer?.name ?? 'Team Captain';
-  const motmRating = Number(
-    Math.min(9.9, 7.4 + (topMatchScorer?.[1] ?? 0) * 0.7 + Math.random() * 0.6).toFixed(1)
-  );
+  const award = matchAward([
+    {id:home.id,squad:getSquadForNation(home,year,competitionType,undefined,suspendedKeys),shotsFaced:awayShotsOnTarget,conceded:awayScore},
+    {id:away.id,squad:getSquadForNation(away,year,competitionType,undefined,suspendedKeys),shotsFaced:homeShotsOnTarget,conceded:homeScore},
+  ],goals,kicks);
 
   return {
     homePossession,
@@ -497,11 +528,7 @@ export function generateMatchStats(
     homeReds,
     awayReds,
     attendance,
-    manOfTheMatch: {
-      name: motmName,
-      teamId: motmTeam.id,
-      rating: motmRating,
-    },
+    manOfTheMatch: award,
   };
 }
 

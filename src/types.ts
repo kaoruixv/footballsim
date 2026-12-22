@@ -64,6 +64,14 @@ export interface ActivePlayer {
   originNationId?: string;
 }
 
+export interface PenaltyKick {
+  teamId: string;
+  taker: string;
+  keeper: string;
+  outcome: 'scored' | 'saved' | 'missed';
+  minute?: number;
+}
+
 export interface GoalEvent {
   minute: number;
   scorerName: string;
@@ -97,7 +105,7 @@ export interface MatchStats {
   homeReds: number;
   awayReds: number;
   attendance: number;
-  manOfTheMatch?: { name: string; teamId: string; rating: number };
+  manOfTheMatch?: { name: string; teamId: string; rating: number; reason?: string };
 }
 
 export type TournamentSize = 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 | 96 | 128;
@@ -255,6 +263,8 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  penalties?: PenaltyKick[];
+  shootout?: PenaltyKick[];
   id: string;
   awardedScore?: [number, number];
   timelineGroup?: boolean;
@@ -331,6 +341,8 @@ export interface NationsLeagueStandings {
 }
 
 export interface QualificationZone {
+  historicalRound2?: boolean;
+  historicalDraws?: Record<number,boolean>;
   roundWithdrawals?: {team:string;round:number}[];
   fixtureAwardIds?: string[];
   postTieWithdrawals?: string[];
@@ -447,6 +459,7 @@ export interface Tournament {
   hostVote?: HostVoteResult;
   drawMode?: DrawMode;
   austriaWithdraws?: boolean;
+  useRecordedFinals?: boolean;
   finalsDrawPots?: DrawPot[];
   finalsDrawMethodLabel?: string;
   teamCount: number;

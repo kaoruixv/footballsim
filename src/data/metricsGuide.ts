@@ -97,9 +97,9 @@ export const METRICS_GUIDE: MetricDoc[] = [
     category: 'PLAYERS',
     name: 'Man of the Match (MOTM), Golden Boot & Golden Ball',
     range: 'MOTM: 6.0 – 9.9',
-    formula: 'MOTM = min(9.9, 7.4 + 0.7 × MatchGoals + rand(0, 0.6)) ; GoldenBall = OVR + 3 × FinalsGoals + RealBonus',
+    formula: 'Match rating starts at 6. Goals, assists, estimated saves, penalty stops and team defending contribute to the award.',
     summary:
-      'Tracks individual goalscorers (~76% assisted by teammates, ~9% penalties) across every match to crown tournament award winners.',
+      'Players from both teams can earn Man of the Match. Keeper saves use opposing shots on target less goals conceded.',
     details: [
       'Golden Boot ranks top Finals scorers (tiebreakers: Champion team -> Real historical player).',
       'Golden Ball selects the highest-impact player from the tournament Champion’s active squad.',

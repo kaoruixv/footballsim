@@ -288,9 +288,9 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         zoneStageType: 'AFC_WC_32',
         currentRound: 1,
         totalRounds: 4,
-        roundLabel: 'Round 1: 6 Preliminary Ties (33 Top Contenders Bye)',
+        roundLabel: 'Round 1: 6 Preliminary Ties (34 Byes including hosts Qatar)',
         byeTeamIds: [
-          'iran', 'japan', 'south_korea', 'australia', 'saudi_arabia', 'uae', 'iraq', 'china',
+          'qatar', 'iran', 'japan', 'south_korea', 'australia', 'saudi_arabia', 'uae', 'iraq', 'china',
           'oman', 'syria', 'lebanon', 'uzbekistan', 'kyrgyzstan', 'vietnam', 'jordan', 'palestine', 'india',
           'bahrain', 'thailand', 'tajikistan', 'north_korea', 'philippines', 'chinese_taipei', 'turkmenistan',
           'myanmar', 'hong_kong', 'yemen', 'afghanistan', 'maldives', 'kuwait', 'indonesia', 'singapore', 'nepal',

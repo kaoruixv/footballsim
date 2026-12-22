@@ -47,6 +47,7 @@ import {
 import {
   advanceFinalsSecondGroupStage,
   advanceQualificationZoneRound,
+  startRecordedStage,
   applyAnnualEloDrift,
   applyDisciplinaryCardUpdates,
   applyGeopoliticalEvent,
@@ -757,7 +758,7 @@ export default function App() {
     });
   };
 
-  const handleSimQualMatchday = (zoneIndex: number) => {
+  const handleSimQualMatchday = (zoneIndex: number, fixtureId?:string, day?:number) => {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'QUALIFYING' || !t.qualificationZones) return prev;
@@ -770,14 +771,14 @@ export default function App() {
         const unplayedMds = zone.groups
           .flatMap((g) => g.matches.filter((m) => !m.played).map((m) => m.matchday ?? 1));
         if (unplayedMds.length === 0) return zone;
-        const targetMd = Math.min(...unplayedMds);
+        const targetMd = day ?? Math.min(...unplayedMds);
 
         return {
           ...zone,
           groups: zone.groups.map((g) => {
             const updatedMatches: Match[] = [];
             for (const m of g.matches) {
-              if (!m.played && (m.matchday ?? 1) === targetMd) {
+              if (!m.played && (fixtureId ? m.id===fixtureId : (m.matchday ?? 1) === targetMd)) {
                 const curG = { ...g, matches: [...updatedMatches, ...g.matches.slice(updatedMatches.length)] };
                 const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
                 const res = simulateQualificationGroupMatch(
@@ -967,7 +968,7 @@ export default function App() {
     });
   };
 
-  const handleSimPlayoffRound = () => {
+  const handleSimPlayoffRound = (fixtureId?:string) => {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'QUALIFYING' || !t.playoffMatches) return prev;
@@ -980,7 +981,7 @@ export default function App() {
       );
       const targetPrefix = hasUnplayedSemis ? 'PS_' : 'PF_';
       po = po.map((m) => {
-        if (!m.id.startsWith(targetPrefix) || m.played || !m.homeId || !m.awayId) return m;
+        if ((fixtureId && m.id!==fixtureId) || !m.id.startsWith(targetPrefix) || m.played || !m.homeId || !m.awayId) return m;
         const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
         const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
         if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
@@ -1042,7 +1043,7 @@ export default function App() {
     });
   };
 
-  const handleSimGroupStep = () => {
+  const handleSimGroupStep = (fixtureId?:string, day?:number) => {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'GROUPS') return prev;
@@ -1053,9 +1054,9 @@ export default function App() {
       const updatedGroups = t.groups.map((g) => {
         const unplayedMds = g.matches.filter((m) => !m.played).map((m) => m.matchday ?? 1);
         if (unplayedMds.length === 0) return g;
-        const targetMd = Math.min(...unplayedMds);
+        const targetMd = day ?? Math.min(...unplayedMds);
         const matches = g.matches.map((m) => {
-          if (!m.played && (m.matchday ?? 1) === targetMd) {
+          if (!m.played && (fixtureId ? m.id===fixtureId : (m.matchday ?? 1) === targetMd)) {
             const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
             const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, false, t.type, suspendedSet, t.strengthSnapshot);
             if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
@@ -1133,7 +1134,7 @@ export default function App() {
     });
   };
 
-  const handleSimKnockoutRound = () => {
+  const handleSimKnockoutRound = (fixtureId?:string) => {
     setState((prev) => {
       const t = prev.activeTournament;
       if (!t || t.status !== 'KNOCKOUT') return prev;
@@ -1151,7 +1152,7 @@ export default function App() {
       const hostIds = getTournamentHostIds(t);
       let nextT = t;
       ko = ko.map((m) => {
-        if (stagesToPlay.includes(m.stage) && !m.played && m.homeId && m.awayId) {
+        if ((!fixtureId || fixtureId===m.id) && stagesToPlay.includes(m.stage) && !m.played && m.homeId && m.awayId) {
           const suspendedSet = new Set(Object.keys(nextT.suspendedPlayerKeys ?? {}));
           const res = simulateMatch(m, nations, hostIds, t.year, prev.settings, true, t.type, suspendedSet, t.strengthSnapshot);
           if (m.homeId && nations[m.homeId]) nations[m.homeId].elo = clampElo(nations[m.homeId].elo + res.eloDeltaHome);
@@ -1165,7 +1166,7 @@ export default function App() {
 
       ko = propagateKnockoutWinners(ko);
       nextT = { ...nextT, knockoutMatches: ko };
-      if (stagesToPlay.includes('QF')) {
+      if (stagesToPlay.includes('QF') && ko.filter(m=>m.stage==='QF').every(m=>m.played)) {
         nextT = applyStageTransitionCardAmnesty(nextT, 'AFTER_QF');
       }
       const finalM = ko.find((m) => m.stage === 'FINAL');
@@ -2189,6 +2190,17 @@ export default function App() {
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
+              onSetFinalDraw={enabled=>setState(prev=>prev.activeTournament ? {...prev,activeTournament:{...prev.activeTournament,useRecordedFinals:enabled}} : prev)}
+              onConfigureRound={(index,round,historical,start) => setState(prev=>{
+                const cup=prev.activeTournament;
+                if (!cup?.qualificationZones) return prev;
+                const qualificationZones=cup.qualificationZones.map((z,i)=>{
+                  if (i!==index) return z;
+                  const configured={...z,historicalRound2:round===2?historical:z.historicalRound2,historicalDraws:{...z.historicalDraws,[round]:historical}};
+                  return start ? startRecordedStage(configured,prev.nations,cup.year,round,cup.type) : configured;
+                });
+                return {...prev,activeTournament:{...cup,qualificationZones}};
+              })}
               onSimQualMatchday={handleSimQualMatchday}
               onExportDecisionBranch={idx => {
                 const fork = forkRussiaPlayoff(state, idx);

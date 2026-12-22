@@ -182,7 +182,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
             </span>
             {match.stats.manOfTheMatch && (
               <span className="truncate text-amber-300/90">
-                MOTM {match.stats.manOfTheMatch.name} ({match.stats.manOfTheMatch.rating})
+                MOTM {match.stats.manOfTheMatch.name} ({match.stats.manOfTheMatch.rating}) {match.stats.manOfTheMatch.reason}
               </span>
             )}
           </div>

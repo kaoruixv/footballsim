@@ -94,6 +94,8 @@ import {
   supportsHistoricalMode,
 } from '../data/historicalDraws';
 import { runHostVote } from '../engine/hostVoting';
+import { stageOptions } from '../engine/simulator';
+import { MatchPlayback } from './MatchPlayback';
 import { MatchCard } from './MatchCard';
 import { NationFlag } from './NationFlag';
 import { KnockoutTiesTable } from './KnockoutTiesTable';
@@ -119,21 +121,23 @@ interface TournamentViewProps {
     guestIds?: string[]
   ) => void;
   onAdvanceYear: (delta: number) => void;
-  onSimQualMatchday: (zoneIndex: number) => void;
+  onSimQualMatchday: (zoneIndex: number,fixtureId?:string,day?:number) => void;
   onForkEligibility: (idx: number, suspend: boolean, team: string) => void;
   onExportDecisionBranch: (zoneIndex: number) => void;
   onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
+  onSetFinalDraw:(enabled:boolean)=>void;
+  onConfigureRound:(index:number,round:number,historical:boolean,start:boolean)=>void;
   onAdvanceQualZoneRound: (zoneIndex: number) => void;
   onSimQualZone: (zoneIndex: number) => void;
   onSimAllQualifiers: () => void;
   onDrawQualPlayoffs: () => void;
-  onSimPlayoffRound: () => void;
+  onSimPlayoffRound: (fixtureId?:string) => void;
   onSimAllPlayoffs: () => void;
   onAdvanceQualToFinals: () => void;
-  onSimGroupStep: () => void;
+  onSimGroupStep: (fixtureId?:string,day?:number) => void;
   onSimAllGroups: () => void;
   onStartKnockout: () => void;
-  onSimKnockoutRound: () => void;
+  onSimKnockoutRound: (fixtureId?:string) => void;
   onSimTournamentToEnd: () => void;
   onFinishTournament: () => void;
   onOverrideMatch: (
@@ -551,6 +555,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onForkEligibility,
   onExportDecisionBranch,
   onSetPlayoffDecision,
+  onSetFinalDraw,
+  onConfigureRound,
   onAdvanceQualZoneRound,
   onSimQualZone,
   onSimAllQualifiers,
@@ -737,6 +743,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       ? getAllTournamentMatches(t, true).find((m) => m.id === editingMatchId) ?? null
       : null;
 
+  const fixtureZone=t?.qualificationZones?.findIndex(z=>z.groups.some(g=>g.matches.some(m=>m.id===editingMatchId))) ?? -1;
+  const fixtureGroup=t?.groups.some(g=>g.matches.some(m=>m.id===editingMatchId)) && t.status==='GROUPS';
+  const runFixture=(remaining:boolean)=>{
+    if (!liveEditingMatch) return;
+    const id=remaining?undefined:liveEditingMatch.id;
+    const day=liveEditingMatch.matchday ?? 1;
+    if (fixtureZone>=0) onSimQualMatchday(fixtureZone,id,day);
+    else if (fixtureGroup) onSimGroupStep(id,day);
+    else if (liveEditingMatch.stage==='PLAYOFF') onSimPlayoffRound(id);
+    else if (t?.status==='KNOCKOUT') onSimKnockoutRound(id);
+  };
   const usesReplay = Boolean(t && getEraCompetitionRules(t.type, liveEditingMatch?.matchYear ?? t.year).knockoutDecider === 'REPLAY');
 
   // Keep score input fields synced whenever liveEditingMatch changes (e.g. after Regen Full Result)
@@ -762,8 +779,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     liveEditingMatch?.awayPen,
   ]);
 
+  const [watching,setWatching]=useState(false);
   const openMatchEditor = (match: Match) => {
     if (!match.homeId || !match.awayId) return;
+    setWatching(false);
     setEditingMatchId(match.id);
     setEditHome(String(match.homeScore ?? 1));
     setEditAway(String(match.awayScore ?? 0));
@@ -916,8 +935,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       activeDrawMode
     );
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
-    const interwar = chooseEdition && [1934,1938].includes(state.currentYear) && activeDrawMode === 'HISTORICAL_DRAW';
-    const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(interwar && skipHistoricalYear === state.currentYear);
+    const canSkipQualifying = curatedQual && curatedFinals && activeDrawMode === 'HISTORICAL_DRAW';
+    const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(canSkipQualifying && skipHistoricalYear === state.currentYear);
     const activeCuratedSpec =
       activeDrawMode === 'HISTORICAL_DRAW'
         ? useQualsNow
@@ -1452,7 +1471,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {entryPicker(selectedComp,state.currentYear)}
             {chooseEdition && rulesPicker(state.currentYear)}
-            {interwar && <label className="block text-sm">
+            {canSkipQualifying && <label className="block text-sm">
               <input type="checkbox" checked={skipHistoricalYear === state.currentYear}
                 onChange={e => setSkipHistoricalYear(e.target.checked ? state.currentYear : undefined)} />
               {' '}Skip qualifying and use the historical finals draw
@@ -2404,28 +2423,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
             </div>
             <h2 className="mt-1 text-xl font-extrabold text-white">{t.name}</h2>
-            {Object.keys(t.suspendedPlayerKeys ?? {}).length > 0 && t.status !== 'FINISHED' && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-rose-200">
-                <span className="font-bold uppercase tracking-wider text-rose-400">
-                  Suspended Next Match:
-                </span>
-                {Object.entries(t.suspendedPlayerKeys ?? {})
-                  .slice(0, 8)
-                  .map(([key, rem]) => {
-                    const [nid, pName] = key.split('::');
-                    return (
-                      <span
-                        key={key}
-                        className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5"
-                      >
-                        <NationFlag nation={nations[nid]} year={t.year} size="xs" />
-                        <span>{pName}</span>
-                        <span className="font-mono-num text-rose-300">({rem}M)</span>
-                      </span>
-                    );
-                  })}
-              </div>
-            )}
+
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -2452,6 +2450,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
                 Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
               </button>}
+            {t.drawMode==='HISTORICAL_DRAW' && getHistoricalFinalsDraw(t.type,t.year) && <label className="block fm-panel p-2">
+              <input type="checkbox" checked={t.useRecordedFinals ?? (t.type==='WORLD_CUP' && [1934,1938].includes(t.year))}
+                onChange={e=>onSetFinalDraw(e.target.checked)}/> Use historical finals draw after qualifying
+            </label>}
+            {activeZone && t.drawMode==='HISTORICAL_DRAW' && stageOptions(activeZone,t.year).map(round=>{
+              const historical=activeZone.historicalDraws?.[round] ?? (activeZone.zoneStageType!=='AFC_WC_32' || round!==3);
+              return <div key={round} className="fm-panel p-3">
+                {activeZone.zoneStageType!=='CONCACAF_1934' && <label><input type="checkbox" checked={historical}
+                  onChange={e=>onConfigureRound(safeZoneIdx,round,e.target.checked,false)}/> Use historical Round {round} draw</label>}
+                {!activeZone.completedRounds?.length && activeZone.groups.every(g=>g.matches.every(m=>!m.played)) &&
+                  <button className="fm-btn ml-2" onClick={()=>onConfigureRound(safeZoneIdx,round,historical,true)}>Start in Round {round}</button>}
+              </div>;
+            })}
             {activeZone && <details className="fm-panel p-2 text-xs" onToggle={e => setReportOpen(e.currentTarget.open)}>
               <summary className="cursor-pointer">Historical replay report</summary>
               {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
@@ -2540,7 +2551,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {t.status === 'QUALIFYING' && t.playoffPhase === 'ACTIVE' && (
               <>
                 <button
-                  onClick={onSimPlayoffRound}
+                  onClick={()=>onSimPlayoffRound()}
                   className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -2574,7 +2585,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {t.status === 'GROUPS' && !allGroupsDone && (
               <>
                 <button
-                  onClick={onSimGroupStep}
+                  onClick={()=>onSimGroupStep()}
                   className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -2648,7 +2659,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {t.status === 'KNOCKOUT' && (
               <>
                 <button
-                  onClick={onSimKnockoutRound}
+                  onClick={()=>onSimKnockoutRound()}
                   className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -3596,6 +3607,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           ? {kind: 'PLAYOFF', label: playoffDestination} : {kind: 'NONE', label: ''};
                         return {kind: 'BUBBLE', label: 'Best runner-up race'};
                       }
+                      if (afcRunnerUpRace && t.year===2022 && nationId==='qatar') return {kind:'NONE',label:'Already qualified as World Cup host'};
                       if (afcRunnerUpRace && idx === 1) {
                         if (afcAdvancers) return afcAdvancers.has(nationId)
                           ? {kind: 'DIRECT', label: 'Advance to AFC Round 3 as best runner-up'}
@@ -4782,6 +4794,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 5. PLAYER & TEAM STATS */}
       {activeSubTab === 'STATS' && (
         <div className="space-y-3">
+            {Object.keys(t.suspendedPlayerKeys ?? {}).length > 0 && t.status !== 'FINISHED' && (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-rose-200">
+                <span className="font-bold uppercase tracking-wider text-rose-400">
+                  Discipline · Suspended next match
+                </span>
+                {Object.entries(t.suspendedPlayerKeys ?? {})
+
+                  .map(([key, rem]) => {
+                    const [nid, pName] = key.split('::');
+                    return (
+                      <span
+                        key={key}
+                        className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5"
+                      >
+                        <NationFlag nation={nations[nid]} year={t.year} size="xs" />
+                        <span>{pName}</span>
+                        <span className="font-mono-num text-rose-300">({rem}M)</span>
+                      </span>
+                    );
+                  })}
+              </div>
+            )}
           <div className="flex items-center justify-between rounded-lg border border-[#2a3147] bg-[#181c2b] px-4 py-2.5">
             <span className="text-xs font-bold text-white">Tournament Leaderboards</span>
             {t.hasQualifications && (
@@ -4881,7 +4915,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       )}
 
       {/* LIVE MATCH REPORT & GOD MODE MODAL */}
-      {liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
+      {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations}
+        close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>runFixture(true) : undefined}/>}
+      {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
           <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-[#2a3147] bg-[#181c2b] p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-[#2a3147] pb-3">
@@ -4899,6 +4935,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </button>
             </div>
 
+            <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#181c2b] py-2">
+              <button className="fm-btn" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}>Watch fixture</button>
+              {!liveEditingMatch.played && <button className="fm-btn" onClick={()=>runFixture(false)}>Simulate fixture</button>}
+              {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}>Sim remaining matchday</button>}
+            </div>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3 text-center">
@@ -5051,12 +5092,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     <div className="border-t border-[#2a3147] pt-1.5 text-center text-[11px] font-semibold text-amber-300">
                       MOTM: {liveEditingMatch.stats.manOfTheMatch.name} (
                       {nations[liveEditingMatch.stats.manOfTheMatch.teamId]?.code}) —{' '}
-                      {liveEditingMatch.stats.manOfTheMatch.rating}
+                      {liveEditingMatch.stats.manOfTheMatch.rating} · {liveEditingMatch.stats.manOfTheMatch.reason}
                     </div>
                   )}
                 </div>
               )}
 
+              {[['Penalties',liveEditingMatch.penalties],['Shootout',liveEditingMatch.shootout]].map(([label,kicks]) =>
+                Array.isArray(kicks) && kicks.length>0 && <section key={String(label)}><h4>{String(label)}</h4>
+                  {kicks.map((kick,i)=><p key={i}>{kick.minute ? kick.minute+"′" : i+1} · {kick.taker} vs {kick.keeper} · {kick.outcome}</p>)}</section>)}
               {usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
                 <p className="text-xs text-amber-300">Level after extra time · {liveEditingMatch.replayScore ? `Replay ${liveEditingMatch.replayScore}` : 'Replay simulated when saved'}</p>
               )}
