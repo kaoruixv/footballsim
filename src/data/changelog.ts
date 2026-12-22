@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.20';
+export const CURRENT_APP_VERSION = 'Beta 0.7.21';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.21',date:'Dec 2026',title:'Archived tournament maps and World Cup expansion',highlights:[
+    {tag:'UI',text:'Tournament maps use the selected edition’s year, with red group-stage exits and light-blue champions.'},
+    {tag:'FIX',text:'Automatic historical sizing now expands later World Cups in invitation-start timelines. Explicit format selections still take priority.'},
+  ]},
   {version:'Beta 0.7.20',date:'Dec 2026',title:'Historical Nations League and EURO 2028 qualifying',highlights:[
     {tag:'DATA',text:'Start the 2027 Nations League at the official knockout draw after 156 recorded results. EURO 2028 uses the Belfast groups and host qualification rules.'},
     {tag:'UI',text:'Nation profiles chart the timeline’s worldwide FIFA-points ranking, saving annual snapshots and identifying missing years.'},

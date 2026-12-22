@@ -57,5 +57,11 @@ export function competitionMode(state:Timeline,type:CompetitionType,year:number,
     return saved.mode;
   }
   if (type === 'WORLD_CUP' && year < 1930) return 'INVITATIONS';
-  return type === 'WORLD_CUP' ? editionMode(state,year) : fallback;
+  const mode = type === 'WORLD_CUP' ? editionMode(state,year) : fallback;
+  // A pre-1930 invitation start implies early regional qualifying. Once
+  // historical fields expand, respect the save's automatic historical size.
+  if (type==='WORLD_CUP' && mode==='TIMELINE' && year>=1982 &&
+      state.settings.worldCupSizeMode==='HISTORICAL_ERA' && state.settings.useHistoricalSize!==false)
+    return 'SEEDED_POTS';
+  return mode;
 }

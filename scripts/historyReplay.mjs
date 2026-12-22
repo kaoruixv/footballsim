@@ -115,6 +115,9 @@ export async function checkHistory(server, createState) {
   assert.equal(early.hasQualifications,false);
   assert.equal(competitionMode(earlyState,wc,1930,'SEEDED_POTS'),'INVITATIONS');
   assert.equal(competitionMode(earlyState,wc,1934,'SEEDED_POTS'),'TIMELINE');
+  const autoEra={...earlyState,settings:{...earlySettings,worldCupSizeMode:'HISTORICAL_ERA',useHistoricalSize:true}};
+  assert.equal(competitionMode(autoEra,wc,2018,'SEEDED_POTS'),'SEEDED_POTS');
+  assert.equal(competitionMode({...autoEra,settings:{...autoEra.settings,editionRules:{1982:'TIMELINE'}}},wc,2018,'SEEDED_POTS'),'TIMELINE');
   const swiss=launch(1958,createState(1958).nations,false,'FIELD_16/SEEDED_GROUPS_1954');
   assert.ok(swiss.groups.every(g=>g.matches.length===4));
   for (const affectRatings of [undefined,true]) {
