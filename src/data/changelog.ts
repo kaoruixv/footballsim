@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.4';
+export const CURRENT_APP_VERSION = 'Beta 0.7.5';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.5',date:'Dec 2026',title:'World Cup invitations and interwar finals',highlights:[
+    {tag:'ENGINE',text:'Fictional World Cups before 1930 invite up to eight or twelve teams and draw groups openly. Disable World War I to play the 1918 edition.'},
+    {tag:'UI',text:'Classic Divergence opens with alternate invitations in 1930. Choose historical Uruguay to play the real thirteen-team field, with group winners advancing directly to the semifinals.'},
+    {tag:'FIX',text:'Qualifying begins in 1934, when hosts Italy must earn their place. European fixtures, North American round dates and quarterfinal paths follow the historical schedule.'},
+    {tag:'DATA',text:'Sweden advances by walkover in the historical 1938 finals. Reverse Austria’s withdrawal to play the match.'}
+  ]},
   {version:'Beta 0.7.4',date:'Dec 2026',title:'Asian World Cup qualifying standings',highlights:[
     {tag:'FIX',text:'Final qualifying groups distinguish direct World Cup places from teams advancing to the next AFC round, including the third-place playoff in 2022.'}
   ]},
