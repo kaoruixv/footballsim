@@ -60,13 +60,15 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
       Object.values(n.titles).every(count)&&Array.isArray(n.colors)&&n.colors.length===2&&
       (!n.constituentIds||teams(n.constituentIds)),'nation '+id);
   }
-  for(const list of [s.events,s.chronicle,s.tournaments,s.ongoingTournaments,s.customTemplates,s.customStadiums]){
+  for(const list of [s.events,s.chronicle,s.tournaments,s.abandonedTournaments,s.ongoingTournaments,s.customTemplates,s.customStadiums]){
     if(list!==undefined) check(Array.isArray(list)&&list.every(object),'timeline list');
   }
   check((s.events??[]).every(e=>text(e.id)&&Number.isInteger(e.year)&&text(e.title)&&typeof e.enabled==='boolean'&&
     (!e.targetIds||Array.isArray(e.targetIds))&&(!e.spawnIds||Array.isArray(e.spawnIds))),'event');
   check((s.chronicle??[]).every(c=>text(c.id)&&Number.isInteger(c.year)&&text(c.title)&&(!c.highlights||Array.isArray(c.highlights))),'chronicle');
   check((s.customStadiums??[]).every(v=>text(v.id)&&text(v.name)&&team(v.nationId)&&Number.isFinite(v.capacity)),'stadium');
+  if(s.ratingBaseline!==undefined) check(object(s.ratingBaseline)&&year(s.ratingBaseline.year)&&s.ratingBaseline.year<=s.currentYear&&
+    object(s.ratingBaseline.offsets)&&Object.values(s.ratingBaseline.offsets).every(Number.isFinite),'rating baseline');
   if(s.playerRatingOffsets!==undefined) check(object(s.playerRatingOffsets)&&Object.values(s.playerRatingOffsets).every(Number.isFinite),'player ratings');
   const cfg=s.settings;
   if(cfg!==undefined){
@@ -95,11 +97,18 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.effects!=null) check(object(m.effects)&&count(m.effects.order)&&
+      [m.effects.home,m.effects.away,m.effects.homePrestige,m.effects.awayPrestige].every(Number.isFinite),'match effects');
+    if(m.ratingContext!=null) check(object(m.ratingContext)&&typeof m.ratingContext.reversion==='boolean'&&
+      [m.ratingContext.home,m.ratingContext.away,m.ratingContext.effectiveHome,m.ratingContext.effectiveAway,m.ratingContext.multiplier].every(Number.isFinite),'rating context');
+    if(m.tieWinnerId!=null) check([m.homeId,m.awayId].includes(m.tieWinnerId),'tie winner');
+    if(m.regulation!=null) check(Array.isArray(m.regulation)&&m.regulation.length===2&&m.regulation.every(count)&&
+      m.regulation[0]<=m.homeScore!&&m.regulation[1]<=m.awayScore!,'regulation score');
     if(m.stats!=null) check(object(m.stats)&&[m.stats.homePossession,m.stats.awayPossession,m.stats.homeShots,m.stats.awayShots,
       m.stats.homeShotsOnTarget,m.stats.awayShotsOnTarget,m.stats.homeXg,m.stats.awayXg,m.stats.attendance].every(n=>n==null||Number.isFinite(n))&&(!m.stats.possessionSequence||typeof m.stats.possessionSequence==='string')&&
       (!m.stats.lineups||Object.values(m.stats.lineups).every(Array.isArray)),'match statistics');
     if(m.goals!=null) check(Array.isArray(m.goals)&&m.goals.every(g=>text(g?.scorerName)&&count(g.minute)),'goal');
-    if(m.cards!=null) check(Array.isArray(m.cards)&&m.cards.every(c=>text(c?.playerName)&&['RED','YELLOW'].includes(c.type)&&count(c.minute)),'card');
+    if(m.cards!=null) check(Array.isArray(m.cards)&&m.cards.every(c=>text(c?.playerName)&&['RED','YELLOW'].includes(c.type)&&count(c.minute)&&(c.banLength==null||[1,2].includes(c.banLength))),'card');
     for(const list of [m.goals,m.cards,m.penalties,m.shootout,m.stats?.incidents,m.stats?.savedShots]){
       if(list!=null) check(Array.isArray(list)&&list.every(e=>object(e)&&team(e.teamId)&&(e.minute==null||count(e.minute))),'match events '+m.id);
     }
@@ -119,6 +128,9 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(t)&&text(t.id)&&!ids.has(t.id)&&text(t.name)&&Number.isInteger(t.year)&&Object.hasOwn(COMPETITION_META,t.type),'tournament identity');
     ids.add(t.id);
     if(archive&&known(t)) return;
+    if(t.resultSequence!==undefined) check(count(t.resultSequence),'fixture sequence');
+    for(const ledger of [t.initialDiscipline?.yellowCardCounts,t.initialDiscipline?.suspendedPlayerKeys,t.suspendedPlayerKeys,t.yellowCardCounts])
+      if(ledger!=null) check(object(ledger)&&Object.values(ledger).every(count),'discipline ledger');
     if(t.drawMode!=null) check(drawMode(t.drawMode),'draw mode');
     for(const list of [t.hostIds,t.autoQualifiedIds,t.guestIds]) if(list!=null) check(teams(list),'edition team');
     if(t.playoffPhase!=null) check(['NONE','PENDING','ACTIVE','DONE'].includes(t.playoffPhase),'playoff phase');
@@ -134,6 +146,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     t.playoffMatches?.forEach(fixture);
     for(const zone of t.qualificationZones??[]){
       if(zone.cancelledFixtureKeys!==undefined) check(Array.isArray(zone.cancelledFixtureKeys)&&zone.cancelledFixtureKeys.every(text),'zone fixture cancellations');
+      if(zone?.eligibilityResolution!==undefined) check(['CONFIRMED','AUTOMATIC'].includes(zone.eligibilityResolution),'eligibility resolution');
       check(text(zone?.id)&&teams(zone.qualifiedIds)&&Array.isArray(zone.completedRounds??[]),'qualifying zone');
       for(const list of [zone.withdrawnIds,zone.playoffExclusions,zone.byeTeamIds,zone.lockedQualifiedIds,zone.lockedPlayoffIds,zone.qualifyingSuspensions]) if(list!=null) check(teams(list),'qualifying team');
       for(const list of [zone.roundWithdrawals,zone.lateDecisions]) if(list!=null) check(Array.isArray(list)&&list.every(d=>team(d.team)&&count(d.round)),'pending decision');
@@ -142,6 +155,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     }
   }
   for(const t of s.tournaments??[]) tournament(t,true);
+  for(const t of s.abandonedTournaments??[]) tournament(t);
   for(const t of s.ongoingTournaments??[]) tournament(t);
   if(s.activeTournament!=null) tournament(s.activeTournament);
 }

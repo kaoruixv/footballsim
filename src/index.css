@@ -380,3 +380,19 @@ dialog::backdrop{background:#010c19c9;backdrop-filter:blur(6px)}
   .rank-list[data-full=false][data-sort=ELO] tr>:nth-child(4){display:table-cell}
   .rank-list[data-full=false] tr>*{padding:12px 8px}
 }
+
+.palette-sheet{overflow:auto}
+.palette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.palette-grid :is(label,button){border:1px solid var(--color-line);border-radius:10px;padding:10px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+.palette-grid button{flex-direction:column;align-items:stretch;text-align:left;background:var(--color-inset)}
+.palette-grid button[aria-pressed=true]{border-color:var(--color-accent-ink)}
+.palette-grid button span{display:flex;border-radius:6px;overflow:hidden;height:28px}
+.palette-grid i{flex:1}
+.palette-grid input{width:32px;height:32px;cursor:pointer}
+[data-custom] :is(.side-rail .brand b,.side-rail nav button[aria-current],.start-hero small,.scores small){color:var(--kit)}
+[data-custom] .side-rail nav button[aria-current]{background:color-mix(in srgb,var(--kit) 13%,#0c1b29)}
+[data-custom] :is(.start-hero button,.resume-row button){background:var(--kit);color:#061523}
+[data-custom] .start-hero{background:linear-gradient(110deg,#0c1b29 30%,color-mix(in srgb,var(--kit) 28%,#0c1b29))}
+[data-custom] .brand svg>path:first-child,[data-custom] .brand svg circle{fill:var(--kit)}
+[data-custom] .scoreboard{background:linear-gradient(110deg,color-mix(in srgb,var(--kit) 24%,#071527),#071527,color-mix(in srgb,var(--kit-alt) 24%,#071527))}
+@media(max-width:450px){.session-actions .fm-btn{padding-inline:6px}.palette-grid :is(label,button){padding:7px;font-size:12px}}

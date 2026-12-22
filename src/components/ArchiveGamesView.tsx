@@ -26,7 +26,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
   const [h2hHomeId, setH2hHomeId] = useState<string>('brazil');
   const [h2hAwayId, setH2hAwayId] = useState<string>('argentina');
 
-  const tournaments = state.tournaments;
+  const tournaments = useMemo(()=>[...state.tournaments,...state.abandonedTournaments??[]],[state.tournaments,state.abandonedTournaments]);
   const nations = state.nations;
 
   const allSaveTournaments = useMemo(() => {
@@ -319,7 +319,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
               const hostIds = getTournamentHostIds(t);
               const champ = t.championId ? nations[t.championId] : null;
               const runnerUp = t.runnerUpId ? nations[t.runnerUpId] : null;
-              const totalMatches = getAllTournamentMatches(t, true).length;
+              const totalMatches = getAllTournamentMatches(t, true).filter(m=>m.played).length;
 
               return (
                 <div
@@ -333,7 +333,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
                           {t.year}
                         </span>
                         <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-ink">
-                          DONE
+                          {t.status==='FINISHED'?'Done':'Abandoned'}
                         </span>
                         <span className="text-[11px] font-semibold text-muted">
                           {COMPETITION_META[t.type]?.shortLabel ?? t.type}

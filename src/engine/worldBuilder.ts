@@ -531,8 +531,8 @@ export function createCustomYearState(
   rawYear: number,
   opts: { all211Immediate?: boolean; includeHistoricalBorders?: boolean; disableWw2?: boolean } = {}
 ): TimelineState {
-  // Strictly enforce FIFA era launch window (1904-2027, including 2026 results)
-  const startYear = Math.max(1904, Math.min(2027, Math.round(rawYear)));
+  // The launch picker has its own historical limit. Rebuilds may target a future season.
+  const startYear = Math.max(1904, Math.min(2100, Math.round(rawYear)));
   const allowAll211 = Boolean(opts.all211Immediate) && startYear >= 1993;
   const includeHistorical = opts.includeHistoricalBorders ?? !allowAll211;
   const nations = createBaseNations();
@@ -650,6 +650,7 @@ export function createCustomYearState(
   const activeCount = Object.values(nations).filter((n) => n.active).length;
 
   return {
+    all211Immediate:allowAll211,
     scenarioId: `custom_${startYear}`,
     scenarioName: allowAll211
       ? `${startYear}: Modern All-211 Multiverse`

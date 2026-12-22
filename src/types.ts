@@ -83,6 +83,7 @@ export interface GoalEvent {
 }
 
 export interface CardEvent {
+  banLength?:number;
   minute: number;
   playerName: string;
   teamId: string;
@@ -288,6 +289,12 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  regulation?: [number,number];
+  tieWinnerId?: string;
+  synthetic?: boolean;
+  ratingContext?: {home:number;away:number;effectiveHome:number;effectiveAway:number;multiplier:number;reversion:boolean};
+  effects?: {order:number;home:number;away:number;homePrestige:number;awayPrestige:number};
+
   unrated?: boolean;
   penalties?: PenaltyKick[];
   shootout?: PenaltyKick[];
@@ -379,6 +386,7 @@ export interface QualificationZone {
   lateDecisions?: {team:string;round:number;afterMatches:number}[];
   playoffExclusions?: string[];
   reviewPlayoffEligibility?: boolean;
+  eligibilityResolution?: 'CONFIRMED'|'AUTOMATIC';
   qualifyingSuspensions?: string[];
   withdrawnIds?: string[];
   finalsExcludedIds?: string[];
@@ -486,6 +494,8 @@ export interface InvitationCandidate {
   invited: boolean;
 }
 export interface Tournament {
+  resultSequence?:number;
+  initialDiscipline?:{suspendedPlayerKeys:Record<string,number>;yellowCardCounts:Record<string,number>};
   invitationRanking?: InvitationCandidate[];
   id: string;
   year: number;
@@ -643,6 +653,7 @@ export interface ScheduledCalendarActivity {
 }
 
 export interface TimelineState {
+  all211Immediate?:boolean;
   forward?: { start:number; end:number; seed:number };
   scenarioId: string;
   scenarioName: string;
@@ -653,6 +664,8 @@ export interface TimelineState {
   events: GeopoliticalEvent[];
   tournaments: Tournament[];
   ongoingTournaments?: Tournament[];
+  abandonedTournaments?: Tournament[];
+  ratingBaseline?: {year:number; offsets:Record<string,number>};
   activeTournament: Tournament | null;
   chronicle: ChronicleEntry[];
   settings: SimSettings;

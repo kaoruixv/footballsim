@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.15';
+export const CURRENT_APP_VERSION = 'Beta 0.7.16';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.16',date:'Dec 2026',title:'Interface colors and safer match edits',highlights:[
+    {tag:'UI',text:'Choose one of six palettes or customize the background, panels, accent and away team. Preview changes before applying them.'},
+    {tag:'FIX',text:'Review affected results before changing a knockout fixture or rolling back a tournament. Enter aggregate deciders, replay scores and shootouts explicitly.'},
+    {tag:'ENGINE',text:'Matchdays, calendar simulation and instant play share fixture rules for ratings, suspensions and advancement. Review eligibility before the 2022 UEFA playoffs.'},
+  ]},
   {version:'Beta 0.7.15',date:'Dec 2026',title:'Optional historical fixture cancellations',highlights:[
     {tag:'FIX',text:'Historically cancelled Euro qualifiers now play by default, including Albania–Spain in 1992. Elect historical cancellations individually before starting, or restore a missing fixture while qualifying is still open.'},
   ]},

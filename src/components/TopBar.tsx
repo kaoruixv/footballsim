@@ -52,8 +52,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   const activeNationsCount = Object.values(state.nations).filter((n) => n.active).length;
 
   const commitYear = () => {
-    const parsed = parseInt(yearInput, 10);
-    if (!isNaN(parsed) && parsed >= 1904 && parsed <= 2100) {
+    const parsed = Number(yearInput);
+    if (Number.isInteger(parsed) && parsed >= 1904 && parsed <= 2100) {
       onChangeYear(parsed);
     }
     setEditingYear(false);
@@ -79,7 +79,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         {state.currentYear} <Edit3 size={13}/>
       </button>}
       {onJumpToNextEvent&&<button className="fm-btn" title="Jump to next event" onClick={onJumpToNextEvent}>Next event</button>}
-      <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" onClick={onSimDecade}>
+      <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" disabled={state.currentYear>=2100} onClick={onSimDecade}>
         <FastForward size={15}/> +12Y
       </button>
       {onContinueAction&&continueLabel&&<button className="fm-btn fm-btn-primary" onClick={onContinueAction}>

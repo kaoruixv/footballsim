@@ -258,7 +258,83 @@ async function layouts(){
   }
 }
 
+async function editing(){
+  for(const width of [320,1440]){
+    await open(width)
+    await btn('Interface colors')
+    for(const name of ['Daylight','Stadium','Midnight','Clay','Monochrome','Forest']){
+      await btn(name)
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+    }
+    await p.getByLabel('Accent',{exact:true}).fill('#abc123')
+    if(process.env.QA_DIR) await p.screenshot({path:join(process.env.QA_DIR,'palette-'+width+'.png')})
+    await btn('Apply colors')
+    await p.reload({waitUntil:'domcontentloaded'})
+    await btn('Interface colors')
+    assert.equal(await p.getByLabel('Accent',{exact:true}).inputValue(),'#abc123')
+    await btn('Clay');await btn('Cancel preview')
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'dark')
+    await btn('Interface colors');await btn('Reset')
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.custom),undefined)
+  }
+  console.log('Six palettes, custom accent, persistence, cancel and reset')
+  await importFile(read('small'));await p.keyboard.press('Escape')
+  await btn(/All Fixtures \(/);await btn(/Group A.*MD 1/i)
+  await btn('Enter a score manually')
+  const home=p.getByLabel('Home Score',{exact:true})
+  for(const value of ['','-2','2.4','100']){
+    await home.fill(value)
+    assert.ok(await p.getByRole('button',{name:'Save Score & Stats'}).isDisabled())
+  }
+  if(process.env.QA_DIR) await p.screenshot({path:join(process.env.QA_DIR,'score-editor.png')})
+  await home.fill('31')
+  await btn('Save Score & Stats')
+  await waitCommit();await reload()
+  const saved=await save()
+  const match=saved.activeTournament.groups.flatMap(g=>g.matches).find(m=>m.played)
+  assert.equal(match.homeScore,31)
+  assert.equal(match.goals.length,31)
+  assert.ok(match.synthetic&&match.effects)
+  await btn('Cancel')
+  if(process.env.QA_DIR) await p.screenshot({path:join(process.env.QA_DIR,'rollback.png')})
+  await btn('Keep playing')
+  assert.ok((await save()).activeTournament)
+  await btn('Cancel');await btn('Roll back tournament')
+  const undone=await save()
+  assert.equal(undone.activeTournament,null)
+  for(const [id,n] of Object.entries(JSON.parse(read('small')).nations)) assert.equal(undone.nations[id].elo,n.elo)
+  console.log('Manual validation, 31 goals, reload and cancel reversal')
+  const jump=async year=>{
+    await p.getByTitle('Jump to year').click()
+    await p.getByLabel('Timeline year').fill(String(year))
+    p.once('dialog',d=>d.accept())
+    await p.getByTitle('Apply year').click()
+    await p.getByTitle('Jump to year').filter({hasText:String(year)}).waitFor()
+    await waitCommit()
+  }
+  await jump(2040)
+  assert.equal((await save()).startYear,2022)
+  await jump(2039)
+  assert.equal((await save()).startYear,2039)
+  await jump(2100)
+  assert.ok(await p.getByRole('button',{name:'Fast-forward 12 years'}).isDisabled())
+  assert.ok(await p.getByRole('button',{name:'+1Y',exact:true}).isDisabled())
+  console.log('Advance, checkpoint rebuild and 2100 boundary')
+  await open()
+  await importFile(read('small'));await p.keyboard.press('Escape')
+  await btn('Sim Matchday')
+  await btn('Cancel');await btn('Abandon and keep record');await waitCommit();await reload()
+  const retained=await save()
+  assert.equal(retained.activeTournament,null)
+  assert.equal(retained.tournaments.length,0)
+  assert.ok(retained.abandonedTournaments[0].groups[0].matches.some(m=>m.played))
+  await btn(/Archive Games/)
+  await p.getByText('Abandoned',{exact:true}).waitFor()
+  console.log('Abandoned campaign survives reload with its record and no title')
+}
+
 try {
+  await editing();
   await recovery();
   await stress();
   await layouts();

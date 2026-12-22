@@ -52,9 +52,12 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
 
   const startDriftFrom = draft.lastDriftYear ?? targetYear;
   let playerRatingOffsets = draft.playerRatingOffsets ?? {};
+  // Only keep a replay baseline while unfinished fixtures can affect a past season.
+  const ratingBaseline=draft.activeTournament||draft.ongoingTournaments?.length
+    ?draft.ratingBaseline??{year:startDriftFrom,offsets:playerRatingOffsets}:undefined;
   if (targetYear > startDriftFrom) {
     const yearTournaments = [
-      ...draft.tournaments,
+      ...draft.tournaments,...draft.abandonedTournaments??[],
       ...(draft.ongoingTournaments ?? []),
       ...(draft.activeTournament ? [draft.activeTournament] : []),
     ].filter(t=>t.type!=='CUSTOM' || t.customConfig?.affectRatings!==false);
@@ -71,7 +74,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
     setActivePlayerRatingOffsets(playerRatingOffsets);
   }
 
-  return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets };
+  return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
 };
 
 const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS']);

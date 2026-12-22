@@ -1,3 +1,5 @@
+import {planChange,sameScore} from '../engine/matchChanges';
+import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
 import {MatchNumbers,MatchFeed} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
@@ -149,15 +151,8 @@ interface TournamentViewProps {
   onSimKnockoutRound: (fixtureId?:string) => void;
   onSimTournamentToEnd: () => void;
   onFinishTournament: () => void;
-  onOverrideMatch: (
-    matchId: string,
-    stage: Match['stage'],
-    homeScore: number,
-    awayScore: number,
-    homePen?: number | null,
-    awayPen?: number | null
-  ) => void;
-  onResimMatch: (matchId: string, stage: Match['stage']) => void;
+  onOverrideMatch:(id:string,result:FixedResult,regenerate?:boolean)=>boolean;
+  onResimMatch:(id:string)=>boolean;
   onAbandonTournament: () => void;
   onSwapQualTeams: (zoneIndex: number, slotA: QualSwapSlot, slotB: QualSwapSlot) => void;
   onRedrawQualZone: (zoneIndex: number) => void;
@@ -628,7 +623,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [editAway, setEditAway] = useState('0');
   const [editHomePen, setEditHomePen] = useState('');
   const [editAwayPen, setEditAwayPen] = useState('');
-  const [confirmCancel, setConfirmCancel] = useState(false);
+
   const [qualMatchFilter, setQualMatchFilter] = useState<'ALL' | 'UNPLAYED' | 'PLAYED'>('ALL');
   const [showGroupFixtures, setShowGroupFixtures] = useState(true);
   const [qualFixtureGroup, setQualFixtureGroup] = useState<string>('ALL');
@@ -732,7 +727,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     setShowQualPots(false);
     setShowFinalsPots(false);
     setInspectFirstStage(false);
-    setConfirmCancel(false);
+
     setQualMatchFilter('ALL');
     setEditingMatchId(null);
     setQualSwapMode(false);
@@ -765,13 +760,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     else if (liveEditingMatch.stage==='PLAYOFF') onSimPlayoffRound(id);
     else if (t?.status==='KNOCKOUT') onSimKnockoutRound(id);
   };
-  const usesReplay = Boolean(t && getEraCompetitionRules(t.type, liveEditingMatch?.matchYear ?? t.year).knockoutDecider === 'REPLAY');
-
+  const [commandError,setCommandError]=useState('');
+  const [extra,setExtra]=useState(false);
+  const [regHome,setRegHome]=useState('');
+  const [regAway,setRegAway]=useState('');
+  const [lots,setLots]=useState('');
+  const plan=t&&liveEditingMatch?planChange(t,liveEditingMatch):undefined;
+  const locked=!!plan?.reason;
+  const dependent=(plan?.affected.size??1)-1;
   // Keep score input fields synced whenever liveEditingMatch changes (e.g. after Regen Full Result)
   useEffect(() => {
     if (!liveEditingMatch) return;
+    setCommandError('');
+    setExtra(!!liveEditingMatch.wentToExtraTime&&!!liveEditingMatch.regulation);
+    setRegHome(String(liveEditingMatch.regulation?.[0]??''));
+    setRegAway(String(liveEditingMatch.regulation?.[1]??''));
+    setLots(liveEditingMatch.replayScore?.includes('lots')?liveEditingMatch.tieWinnerId??liveEditingMatch.winnerId??'':'');
     setEditHome(String(liveEditingMatch.homeScore ?? 1));
     setEditAway(String(liveEditingMatch.awayScore ?? 0));
+    if(liveEditingMatch.replayScore){
+      const [a,b]=liveEditingMatch.replayScore.split(" ")[0].split("-");
+      setEditHomePen(a);setEditAwayPen(b);return;
+    }
     setEditHomePen(
       liveEditingMatch.homePen !== null && liveEditingMatch.homePen !== undefined
         ? String(liveEditingMatch.homePen)
@@ -786,6 +796,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     liveEditingMatch?.id,
     liveEditingMatch?.homeScore,
     liveEditingMatch?.awayScore,
+    liveEditingMatch?.replayScore, liveEditingMatch?.effects?.order,
     liveEditingMatch?.homePen,
     liveEditingMatch?.awayPen,
   ]);
@@ -803,53 +814,33 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     setEditAwayPen(match.awayPen !== null && match.awayPen !== undefined ? String(match.awayPen) : '');
   };
 
-  const isKnockoutStage = (st: Match['stage']) =>
-    st === 'PLAYOFF' ||
-    st === 'R128' ||
-    st === 'R64' ||
-    st === 'R32' ||
-    st === 'R16' ||
-    st === 'QF' ||
-    st === 'SF' ||
-    st === 'THIRD' ||
-    st === 'FINAL';
-
-  const parseEditScores = (match: Match) => {
-    const hs = Math.max(0, parseInt(editHome, 10) || 0);
-    const as = Math.max(0, parseInt(editAway, 10) || 0);
-    let hp: number | null = null;
-    let ap: number | null = null;
-    if (!usesReplay && isKnockoutStage(match.stage) && hs === as) {
-      hp = parseInt(editHomePen, 10);
-      ap = parseInt(editAwayPen, 10);
-      if (isNaN(hp) || isNaN(ap) || hp === ap) {
-        hp = 5;
-        ap = 4;
-      }
-    }
-    return { hs, as, hp, ap };
-  };
-
-  const handleRegenFixedScoreInPlace = () => {
-    if (!liveEditingMatch) return;
-    const { hs, as, hp, ap } = parseEditScores(liveEditingMatch);
-    onOverrideMatch(liveEditingMatch.id, liveEditingMatch.stage, hs, as, hp, ap);
-  };
-
-  const handleSaveAndClose = () => {
-    if (!liveEditingMatch) return;
-    const { hs, as, hp, ap } = parseEditScores(liveEditingMatch);
-    const scoreChanged =
-      !liveEditingMatch.played ||
-      liveEditingMatch.homeScore !== hs ||
-      liveEditingMatch.awayScore !== as ||
-      (liveEditingMatch.homePen ?? null) !== hp ||
-      (liveEditingMatch.awayPen ?? null) !== ap;
-    if (scoreChanged) {
-      onOverrideMatch(liveEditingMatch.id, liveEditingMatch.stage, hs, as, hp, ap);
-    }
-    setEditingMatchId(null);
-  };
+  const number=(v:string)=>/^\d+$/.test(v)?Number(v):NaN;
+  const score:Pair=[number(editHome),number(editAway)];
+  const need=plan?.rules.required(...score);
+  const decider:Pair=[number(editHomePen),number(editAwayPen)];
+  const drawnReplay=need==='Replay'&&decider[0]===decider[1];
+  const fixed:FixedResult={score,
+    regulation:extra?[number(regHome),number(regAway)]:undefined,
+    kicks:need==='Shootout'?decider:undefined,replay:need==='Replay'?decider:undefined,
+    lots:drawnReplay?lots:undefined};
+  let editError=plan?.reason;
+  if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
+  function submitEdit(action:'save'|'stats'|'full'){
+    if(!liveEditingMatch||locked||action!=='full'&&editError) return;
+    if(dependent&&(action==='full'||!sameScore(liveEditingMatch,fixed))&&
+        !window.confirm(`Reset ${dependent} dependent results and reverse their recorded effects?`)) return;
+    const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
+    setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
+    if(ok&&action==='save') setEditingMatchId(null);
+  }
+  const pairInputs=(label:string,h:string,a:string,home:(v:string)=>void,away:(v:string)=>void)=>
+    <div className="flex flex-wrap items-center gap-2 text-xs">
+      <strong className="mr-auto">{label}</strong>
+      <input type="number" min={0} max={scoreLimit} value={h} onChange={e=>home(e.target.value)}
+        aria-label={label+' home'} className="w-16 rounded bg-inset p-2 text-center text-heading"/>–
+      <input type="number" min={0} max={scoreLimit} value={a} onChange={e=>away(e.target.value)}
+        aria-label={label+' away'} className="w-16 rounded bg-inset p-2 text-center text-heading"/>
+    </div>;
 
   const handleRunInlineHostVote = () => {
     const recentHosts = state.tournaments.slice(-4).map((x) => x.hostId);
@@ -1007,7 +998,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {[1, 2, 4].map((d) => (
               <button
                 key={d}
-                onClick={() => onAdvanceYear(d)}
+                disabled={state.currentYear+d>2100} onClick={() => onAdvanceYear(d)}
                 className="fm-card rounded px-3 py-1.5 font-mono-num text-xs font-semibold text-ink hover:border-accent hover:text-heading"
               >
                 +{d}Y
@@ -1829,10 +1820,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => onAdvanceYear(1)}
+                  disabled={state.currentYear>=2100} onClick={() => onAdvanceYear(1)}
                   className="rounded bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
                 >
-                  Advance to {state.currentYear + 1}
+                  {state.currentYear===2100?'Calendar complete':'Advance to '+(state.currentYear+1)}
                 </button>
               </div>
             )}
@@ -2268,8 +2259,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
 
             <div className="rounded-md border border-line bg-inset p-3 text-[11px] text-muted">
-              Every flag is rendered as an era-accurate SVG, and editing any match score
-              automatically regenerates goalscorers, xG, shots, MOTM, and Elo deltas.
+              Edit results before the next draw. The editor previews affected fixtures and marks generated details.
             </div>
           </div>
         </div>
@@ -2686,23 +2676,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (confirmCancel) {
-                      setConfirmCancel(false);
-                      onAbandonTournament();
-                    } else {
-                      setConfirmCancel(true);
-                    }
-                  }}
-                  onBlur={() => setConfirmCancel(false)}
-                  className={`rounded-md border px-2.5 py-2 text-xs font-semibold transition ${
-                    confirmCancel
-                      ? 'border-rose-500 bg-rose-500/20 text-rose-ink hover:bg-rose-500/30'
-                      : 'border-line bg-inset text-muted hover:border-rose-500/40 hover:text-rose-ink'
-                  }`}
-                  title="Cancel active tournament and return to Launchpad"
+                  onClick={onAbandonTournament}
+                  className="fm-btn text-rose-ink"
+                  title="Review tournament rollback"
                 >
-                  {confirmCancel ? 'Confirm Cancel' : 'Cancel'}
+                  Cancel
                 </button>
               </>
             )}
@@ -4932,11 +4910,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
 
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
-              <button className="fm-btn fm-btn-primary" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>{liveEditingMatch.played ? 'Replay fixture' : 'Watch fixture'}</button>
-              {!liveEditingMatch.played && <button className="fm-btn" onClick={()=>runFixture(false)}>Simulate fixture</button>}
+              <button className="fm-btn fm-btn-primary" disabled={locked&&!liveEditingMatch.played} onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>{liveEditingMatch.played ? 'Replay fixture' : 'Watch fixture'}</button>
+              {!liveEditingMatch.played && <button className="fm-btn" disabled={locked} onClick={()=>runFixture(false)}>Simulate fixture</button>}
               {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
               <MatchTravel match={tournamentFixture(t,liveEditingMatch)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
+            {!liveEditingMatch.played&&!manualEditor&&locked&&<p role="alert">{plan?.reason}</p>}
             {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
               <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-bold">
@@ -4962,7 +4941,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <input
                     type="number"
                     min={0}
-                    max={20}
+                    max={scoreLimit} disabled={locked}
                     aria-label="Home Score"
                     value={editHome}
                     onChange={(e) => setEditHome(e.target.value)}
@@ -4987,7 +4966,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <input
                     type="number"
                     min={0}
-                    max={20}
+                    max={scoreLimit} disabled={locked}
                     aria-label="Away Score"
                     value={editAway}
                     onChange={(e) => setEditAway(e.target.value)}
@@ -4995,6 +4974,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   />
                 </div>
               </div>
+
+              {plan?.tie.first&&<p className="text-xs">First leg · {nations[plan.tie.first.homeId!]?.code} {plan.tie.first.homeScore}–{plan.tie.first.awayScore} {nations[plan.tie.first.awayId!]?.code} · {plan.rules.rules.awayGoalsRule?'Away goals apply':'No away goals'}</p>}
+              {liveEditingMatch.tieWinnerId&&<p className="text-xs">{liveEditingMatch.narrative}</p>}
+              {liveEditingMatch.synthetic&&<p className="text-xs text-muted">Edited result · generated match details</p>}
+              {!locked&&<>
+                {(plan?.knockout||plan?.rules.groupExtra)&&<label className="flex gap-2 text-xs"><input type="checkbox" checked={extra} onChange={e=>setExtra(e.target.checked)}/> Enter the 90-minute score separately</label>}
+                {extra&&pairInputs('At 90 minutes',regHome,regAway,setRegHome,setRegAway)}
+                {need&&pairInputs(need,editHomePen,editAwayPen,setEditHomePen,setEditAwayPen)}
+                {drawnReplay&&<select className="bg-inset p-2 text-sm" aria-label="Winner by lots" value={lots} onChange={e=>setLots(e.target.value)}>
+                  <option value="">Select winner by lots</option>
+                  {[liveEditingMatch.homeId,liveEditingMatch.awayId].map(id=><option key={id} value={id}>{nations[id]?.name}</option>)}
+                </select>}
+                {dependent>0&&<p className="text-xs text-amber-ink">Changing this result resets {dependent} dependent results and their recorded effects.</p>}
+              </>}
+              {editError&&<p role="alert" className="text-sm text-amber-ink">{editError}</p>}
 
               {/* Head-to-Head Strip */}
               {h2h && h2h.played > 0 && (
@@ -5065,44 +5059,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </li>)}
                   </ul>
                 </section>)}
-              {usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
-                <p className="text-xs text-amber-ink">Level after extra time · {liveEditingMatch.replayScore ? `Replay ${liveEditingMatch.replayScore}` : 'Replay simulated when saved'}</p>
-              )}
-              {!usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
-                <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
-                  <div className="mb-2 text-center text-xs font-semibold text-amber-ink">
-                    Knockout Draw — Penalty Shootout
-                  </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <input
-                      type="number"
-                      min={0}
-                      max={20}
-                      placeholder="5"
-                      value={editHomePen}
-                      onChange={(e) => setEditHomePen(e.target.value)}
-                      className="w-16 rounded border border-line bg-canvas py-1 text-center font-mono-num text-sm font-bold text-heading"
-                    />
-                    <span className="text-xs text-muted">pen</span>
-                    <input
-                      type="number"
-                      min={0}
-                      max={20}
-                      placeholder="4"
-                      value={editAwayPen}
-                      onChange={(e) => setEditAwayPen(e.target.value)}
-                      className="w-16 rounded border border-line bg-canvas py-1 text-center font-mono-num text-sm font-bold text-heading"
-                    />
-                  </div>
-                </div>
-              )}
-
+              {commandError&&<p role="alert" className="text-sm text-amber-ink">{commandError}</p>}
               {/* Explicit Regeneration & Save Controls */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => onResimMatch(liveEditingMatch.id, liveEditingMatch.stage)}
+                    disabled={locked} onClick={()=>submitEdit('full')}
                     className="flex items-center gap-1.5 rounded-md border border-line bg-raised px-3 py-2 text-xs font-semibold text-heading hover:bg-raised"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
@@ -5110,7 +5073,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={handleRegenFixedScoreInPlace}
+                    disabled={!!editError} onClick={()=>submitEdit('stats')}
                     className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-ink hover:bg-amber-500/20"
                   >
                     <Shield className="h-3.5 w-3.5" />
@@ -5120,7 +5083,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                 <button
                   type="button"
-                  onClick={handleSaveAndClose}
+                  disabled={!!editError} onClick={()=>submitEdit('save')}
                   className="rounded-md bg-accent px-4 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   Save Score &amp; Stats
