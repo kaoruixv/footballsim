@@ -33,6 +33,7 @@ const hints:Record<string,string>={
   'sim remaining matchday':'Play the outstanding fixtures in this matchday.',
   'historical host drift':'At zero, host selection follows recorded hosts where available. Higher settings give the vote more influence.',
   'chaos / upset factor':'Increases variation in match performance and gives underdogs more opportunities.',
+  'annual elo drift':'Controls the annual pull toward each team’s historical strength. Zero disables annual pullback. Match results still change Elo.',
   'host advantage':'Extra strength when playing at home. Venue and travel can also affect the matchup.',
   'goal scoring rate':'Scales expected goals for both teams. A value of 1 keeps the era baseline.',
   'era strength disparity scaling':'Adjusts how strongly differences in team strength affect scoring in different eras.',
@@ -73,6 +74,10 @@ const hints:Record<string,string>={
   'fixed league phase':'Every team plays the same number of matches. Opponents are drawn before the first game.',
 };
 hints['expected goals']=hints.xg;
+hints['host boost']=hints['host advantage'];
+hints['goal pace']=hints['goal scoring rate'];
+hints['annual rating drift']=hints['annual elo drift'];
+hints['team strength drift rate']=hints['annual elo drift'];
 hints['historical drift']=hints['historical host drift'];
 hints['host historical drift']=hints['historical host drift'];
 hints['upset factor']=hints['chaos / upset factor'];

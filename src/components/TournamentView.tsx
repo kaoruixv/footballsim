@@ -2071,7 +2071,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
               <div>
                 <div className="mb-1 flex justify-between text-[11px]">
-                  <span className="text-ink">Team Strength Drift Rate</span>
+                  <span className="text-ink"><HelpText>Team Strength Drift Rate</HelpText></span>
                   <span className="font-mono-num font-bold text-emerald-ink">
                     {state.settings.strengthDriftRate ?? 60}%
                   </span>
