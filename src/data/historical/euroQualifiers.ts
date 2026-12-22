@@ -26,6 +26,16 @@ export const EURO_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 3,
         roundLabel: 'Round 1/3: 10 Qualifying Groups (Top 2 Direct · UNL Play-Off Paths)',
+        potLabels: ['Nations League pot','Pot 1','Pot 2','Pot 3','Pot 4','Pot 5','Pot 6'],
+        pots: [
+          ['netherlands', 'croatia', 'spain', 'italy'],
+          ['denmark', 'portugal', 'belgium', 'hungary', 'switzerland', 'poland'],
+          ['france', 'austria', 'czechia', 'england', 'wales', 'israel', 'bosnia', 'serbia', 'scotland', 'finland'],
+          ['ukraine', 'iceland', 'norway', 'slovenia', 'ireland', 'albania', 'montenegro', 'romania', 'sweden', 'armenia'],
+          ['georgia', 'greece', 'turkey', 'kazakhstan', 'luxembourg', 'azerbaijan', 'kosovo', 'bulgaria', 'faroe_islands', 'north_macedonia'],
+          ['slovakia', 'n_ireland', 'cyprus', 'belarus', 'lithuania', 'gibraltar', 'estonia', 'latvia', 'moldova', 'malta'],
+          ['andorra', 'san_marino', 'liechtenstein'],
+        ],
         groups: [
           { name: 'Group A', nationIds: ['spain', 'scotland', 'norway', 'georgia', 'cyprus'] },
           { name: 'Group B', nationIds: ['netherlands', 'france', 'ireland', 'greece', 'gibraltar'] },

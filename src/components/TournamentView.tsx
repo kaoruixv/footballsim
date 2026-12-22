@@ -1,3 +1,4 @@
+import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
 import {entryDecisions,decisionKey} from '../data/participation';
@@ -3063,6 +3064,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 ? completedRounds[inspectRoundIdx]
                 : null;
             const displayGroups = inspectedEntry ? inspectedEntry.groups : zone.groups;
+            const archivedZone = getHistoricalQualifyingDraw(t.type,t.year)?.zones.find(z=>z.id===zone.id && z.currentRound===activeRoundNum);
+            const simulatedRedraw = t.drawMode==='HISTORICAL_DRAW' && !archivedZone?.pots && !zone.drawPots?.length && zone.groups.length>1;
             const displayPots = inspectedEntry ? inspectedEntry.drawPots : zone.drawPots;
             const displayByes = inspectedEntry ? inspectedEntry.byeTeamIds : zone.byeTeamIds;
             const isTwoLegTiesView =
@@ -3210,7 +3213,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             className="inline-flex items-center gap-1 rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-amber-400/60 hover:text-amber-ink"
                           >
                             <Shuffle className="h-3 w-3" />
-                            Redraw
+                            {simulatedRedraw ? 'Redraw with simulated pots' : 'Redraw'}
                           </button>
                         )}
                       </>
@@ -3272,34 +3275,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 )}
 
                 {showQualPots && displayPots && displayPots.length > 0 && (
-                  <div className="grid gap-2.5 rounded-lg border border-line bg-inset p-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {displayPots.map((pot) => (
-                      <div key={pot.potNumber} className="rounded border border-line bg-surface p-2.5">
-                        <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-ink">
-                          <span>{pot.label}</span>
-                          {pot.seedMetricLabel && (
-                            <span className="font-normal text-[9px] text-muted">{pot.seedMetricLabel}</span>
-                          )}
-                        </div>
-                        <div className="flex flex-wrap gap-1">
-                          {pot.nationIds.map((nid) => (
-                            <span
-                              key={nid}
-                              className="inline-flex items-center gap-1 rounded bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-heading"
-                            >
-                              <NationFlag nation={nations[nid]} year={t.year} size="xs" />
-                              <span>{nations[nid]?.code ?? nid}</span>
-                              {pot.seedValues?.[nid] && (
-                                <span className="font-mono-num text-[9px] text-muted">
-                                  {pot.seedValues[nid]}
-                                </span>
-                              )}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <PotGrid pots={displayPots} state={state} year={t.year}/>
                 )}
 
                 {isTwoLegTiesView ? (
@@ -4150,7 +4126,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           className="inline-flex items-center gap-1 rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-amber-400/60 hover:text-amber-ink"
                         >
                           <Shuffle className="h-3 w-3" />
-                          Redraw Groups
+                          {t.drawMode==='HISTORICAL_DRAW' && !getHistoricalFinalsDraw(t.type,t.year)?.pots && !t.finalsDrawPots?.length && t.year>1930 && t.type!=='NATIONS_LEAGUE' ? 'Redraw with simulated pots' : 'Redraw Groups'}
                         </button>
                       )}
                     </>
@@ -4186,34 +4162,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
               {showFinalsPots && t.finalsDrawPots && (
-                <div className="grid gap-2.5 pt-1 sm:grid-cols-2 lg:grid-cols-4">
-                  {t.finalsDrawPots.map((pot) => (
-                    <div key={pot.potNumber} className="rounded border border-line bg-inset p-2.5">
-                      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-ink">
-                        <span>{pot.label}</span>
-                        {pot.seedMetricLabel && (
-                          <span className="font-normal text-[9px] text-muted">{pot.seedMetricLabel}</span>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-1">
-                        {pot.nationIds.map((nid) => (
-                          <span
-                            key={nid}
-                            className="inline-flex items-center gap-1 rounded bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-heading"
-                          >
-                            <NationFlag nation={nations[nid]} year={t.year} size="xs" />
-                            <span>{nations[nid]?.code ?? nid}</span>
-                            {pot.seedValues?.[nid] && (
-                              <span className="font-mono-num text-[9px] text-muted">
-                                {pot.seedValues[nid]}
-                              </span>
-                            )}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <PotGrid pots={t.finalsDrawPots} state={state} year={t.year}/>
               )}
             </div>
           )}

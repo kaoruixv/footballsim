@@ -47,6 +47,43 @@ export async function checkHistory(server, createState) {
       assert.equal(calendar.editionMode({...timeline,settings:{worldCup1930Mode:mode}},1930),mode);
     }
   }
+  const {getAllCuratedFinalsDraws}=await server.ssrLoadModule('/src/data/historicalDraws.ts');
+  const checkPots=(groups,pots,expected)=>{
+    assert.deepEqual(pots.map(p=>[...p.nationIds].sort()),expected.map(row=>[...row].sort()));
+    assert.deepEqual(groups.flatMap(g=>g.nationIds).sort(),expected.flat().sort());
+    for (const g of groups) {
+      for (const row of expected) assert.ok(g.nationIds.filter(id=>row.includes(id)).length<=1);
+    }
+  };
+  for (const spec of getAllCuratedFinalsDraws().filter(s=>s.pots)) {
+    const {nations}=createState(spec.year);
+    let t=e.createTournament(spec.year,spec.competition,nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
+    for (let i=0;i<4;i++) {
+      t=e.redrawFinalsGroups(t,nations).updatedTournament;
+      checkPots(t.groups,t.finalsDrawPots,spec.pots);
+    }
+  }
+  const euroWorld=createState(2024).nations;
+  const euroQual=e.createTournament(2024,'EUROS',euroWorld,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
+  const euroDraw=e.redrawQualificationZone(euroQual.qualificationZones[0],euroWorld,2024,'EUROS',[],undefined,true).updatedZone;
+  checkPots(euroDraw.groups,euroDraw.drawPots,getHistoricalQualifyingDraw('EUROS',2024).zones[0].pots);
+  assert.equal(euroDraw.drawPots[0].label,'Nations League pot');
+  for (const year of [2022,2026]) {
+    const {nations}=createState(year);
+    let z=launch(year,nations).qualificationZones.find(z=>z.id==='zone_UEFA');
+    const expected=getHistoricalQualifyingDraw(wc,year).zones.find(z=>z.id==='zone_UEFA').pots;
+    const sizes=z.groups.map(g=>g.nationIds.length);
+    z.drawPots=undefined; // A save from before pots were recorded.
+    for(let i=0;i<8;i++){
+      z=e.redrawQualificationZone(z,nations,year,wc,[],undefined,true).updatedZone;
+      assert.deepEqual(z.groups.map(g=>g.nationIds.length),sizes);
+      checkPots(z.groups,z.drawPots,expected);
+    }
+    if(year===2026) {
+      assert.equal(z.drawPots[0].historicalRanks.denmark,21);
+      assert.ok(z.drawPots[1].nationIds.includes('norway'));
+    }
+  }
   const modern=createState(2026);
   const {competitionMode} = await server.ssrLoadModule('/src/engine/competitionFormats.ts');
   const settings={...modern.settings,competitionFormats:{

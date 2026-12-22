@@ -301,6 +301,12 @@ export const CONTINENTAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     description: 'Authentic 2024 Copa América groups (10 CONMEBOL + 6 CONCACAF guests in USA).',
     hostIds: ['usa'],
     teamCount: 16,
+    pots: [
+      ['argentina', 'brazil', 'usa', 'mexico'],
+      ['uruguay', 'colombia', 'peru', 'ecuador'],
+      ['chile', 'panama', 'venezuela', 'paraguay'],
+      ['jamaica', 'bolivia', 'canada', 'costa_rica'],
+    ],
     groups: [
       { name: 'Group A', nationIds: ['argentina', 'canada', 'chile', 'peru'] },
       { name: 'Group B', nationIds: ['venezuela', 'ecuador', 'mexico', 'jamaica'] },
@@ -611,6 +617,12 @@ export const CONTINENTAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     description: 'Authentic 2023 AFCON Ivory Coast 6-group Finals draw.',
     hostIds: ['ivory_coast'],
     teamCount: 24,
+    pots: [
+      ['ivory_coast', 'morocco', 'senegal', 'tunisia', 'algeria', 'egypt'],
+      ['nigeria', 'cameroon', 'mali', 'burkina_faso', 'ghana', 'dr_congo'],
+      ['cape_verde', 'zambia', 'south_africa', 'guinea', 'equatorial_guinea', 'mauritania'],
+      ['angola', 'guinea_bissau', 'mozambique', 'namibia', 'gambia', 'tanzania'],
+    ],
     groups: [
       { name: 'Group A', nationIds: ['equatorial_guinea', 'nigeria', 'ivory_coast', 'guinea_bissau'] },
       { name: 'Group B', nationIds: ['cape_verde', 'egypt', 'ghana', 'mozambique'] },
@@ -782,6 +794,12 @@ export const CONTINENTAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     description: 'Authentic 2023 Asian Cup 6-group Finals draw in Qatar.',
     hostIds: ['qatar'],
     teamCount: 24,
+    pots: [
+      ['qatar', 'japan', 'iran', 'south_korea', 'australia', 'saudi_arabia'],
+      ['iraq', 'uae', 'oman', 'uzbekistan', 'china', 'jordan'],
+      ['bahrain', 'syria', 'palestine', 'vietnam', 'kyrgyzstan', 'lebanon'],
+      ['india', 'tajikistan', 'thailand', 'malaysia', 'hong_kong', 'indonesia'],
+    ],
     groups: [
       { name: 'Group A', nationIds: ['qatar', 'tajikistan', 'china', 'lebanon'] },
       { name: 'Group B', nationIds: ['australia', 'uzbekistan', 'syria', 'india'] },

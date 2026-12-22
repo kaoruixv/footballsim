@@ -456,6 +456,12 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     hostIds: ['qatar'],
     teamCount: 32,
     finalsFormat: 'STANDARD_GROUPS',
+    pots: [
+      ['qatar', 'brazil', 'belgium', 'france', 'argentina', 'england', 'spain', 'portugal'],
+      ['mexico', 'netherlands', 'denmark', 'germany', 'uruguay', 'switzerland', 'usa', 'croatia'],
+      ['senegal', 'iran', 'japan', 'morocco', 'serbia', 'poland', 'south_korea', 'tunisia'],
+      ['cameroon', 'canada', 'ecuador', 'saudi_arabia', 'ghana', 'wales', 'costa_rica', 'australia'],
+    ],
     groups: [
       { name: 'Group A', nationIds: ['qatar', 'ecuador', 'senegal', 'netherlands'] },
       { name: 'Group B', nationIds: ['england', 'iran', 'usa', 'wales'] },
@@ -775,6 +781,12 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     teamCount: 24,
     finalsFormat: 'STANDARD_GROUPS',
     procedureNote: 'Euro 2024 Procedure: 6 groups of 4 -> Top 2 + 4 best 3rd-placed teams advance to Round of 16.',
+    pots: [
+      ['germany', 'portugal', 'france', 'spain', 'belgium', 'england'],
+      ['hungary', 'turkey', 'romania', 'denmark', 'albania', 'austria'],
+      ['netherlands', 'scotland', 'croatia', 'slovenia', 'slovakia', 'czechia'],
+      ['italy', 'serbia', 'switzerland', 'poland', 'ukraine', 'georgia'],
+    ],
     groups: [
       { name: 'Group A', nationIds: ['germany', 'scotland', 'hungary', 'switzerland'] },
       { name: 'Group B', nationIds: ['spain', 'croatia', 'italy', 'albania'] },

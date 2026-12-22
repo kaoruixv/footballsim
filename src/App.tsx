@@ -1965,7 +1965,8 @@ export default function App() {
         t.year,
         t.type,
         prev.tournaments,
-        t.linkedNationsLeague
+        t.linkedNationsLeague,
+        t.drawMode === 'HISTORICAL_DRAW' || t.drawMode === 'HISTORICAL_POTS'
       );
       redrawMsg = `Redrew ${zone.name} (${zone.roundLabel ?? 'Round 1'})`;
       const nextZones = t.qualificationZones.map((z, idx) =>

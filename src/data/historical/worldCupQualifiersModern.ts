@@ -26,6 +26,22 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 3,
         roundLabel: 'Round 1/3: 12 Qualification Groups (A–L · Winners Direct)',
+        // UEFA European Qualifying Draw press kit, p. 5. FIFA ranking of 28 Nov 2024.
+        pots: [
+          ['france', 'spain', 'england', 'portugal', 'netherlands', 'belgium', 'italy', 'germany', 'croatia', 'switzerland', 'denmark', 'austria'],
+          ['ukraine', 'sweden', 'turkey', 'wales', 'hungary', 'serbia', 'poland', 'romania', 'greece', 'slovakia', 'czechia', 'norway'],
+          ['scotland', 'slovenia', 'ireland', 'albania', 'north_macedonia', 'georgia', 'finland', 'iceland', 'n_ireland', 'montenegro', 'bosnia', 'israel'],
+          ['bulgaria', 'luxembourg', 'belarus', 'kosovo', 'armenia', 'kazakhstan', 'azerbaijan', 'estonia', 'cyprus', 'faroe_islands', 'latvia', 'lithuania'],
+          ['moldova', 'malta', 'andorra', 'gibraltar', 'liechtenstein', 'san_marino'],
+        ],
+        rankDate: 'Nov 2024',
+        drawRanks: {
+          france: 2, spain: 3, england: 4, portugal: 6, netherlands: 7, belgium: 8, italy: 9, germany: 10, croatia: 13, switzerland: 20, denmark: 21, austria: 22,
+          ukraine: 25, sweden: 27, turkey: 28, wales: 29, hungary: 30, serbia: 32, poland: 35, romania: 38, greece: 39, slovakia: 41, czechia: 42, norway: 43,
+          scotland: 45, slovenia: 55, ireland: 60, albania: 65, north_macedonia: 67, georgia: 68, finland: 69, iceland: 70, n_ireland: 71, montenegro: 73, bosnia: 74, israel: 76,
+          bulgaria: 82, luxembourg: 92, belarus: 98, kosovo: 99, armenia: 100, kazakhstan: 110, azerbaijan: 117, estonia: 123, cyprus: 130, faroe_islands: 137, latvia: 140, lithuania: 142,
+          moldova: 151, malta: 169, andorra: 171, gibraltar: 197, liechtenstein: 204, san_marino: 210,
+        },
         groups: [
           { name: 'Group A', nationIds: ['germany', 'slovakia', 'n_ireland', 'luxembourg'] },
           { name: 'Group B', nationIds: ['switzerland', 'kosovo', 'slovenia', 'sweden'] },
@@ -205,6 +221,14 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 3,
         roundLabel: 'Round 1/3: 10 UEFA Groups (A–J · Winners Direct)',
+        pots: [
+          ['belgium', 'france', 'england', 'portugal', 'spain', 'italy', 'croatia', 'denmark', 'germany', 'netherlands'],
+          ['switzerland', 'wales', 'poland', 'sweden', 'austria', 'ukraine', 'serbia', 'turkey', 'slovakia', 'romania'],
+          ['russia', 'hungary', 'ireland', 'czechia', 'norway', 'n_ireland', 'iceland', 'scotland', 'greece', 'finland'],
+          ['bosnia', 'slovenia', 'montenegro', 'north_macedonia', 'albania', 'bulgaria', 'israel', 'belarus', 'georgia', 'luxembourg'],
+          ['armenia', 'cyprus', 'faroe_islands', 'azerbaijan', 'estonia', 'kosovo', 'kazakhstan', 'lithuania', 'latvia', 'andorra'],
+          ['malta', 'moldova', 'liechtenstein', 'gibraltar', 'san_marino'],
+        ],
         groups: [
           { name: 'Group A', nationIds: ['serbia', 'portugal', 'ireland', 'luxembourg', 'azerbaijan'] },
           { name: 'Group B', nationIds: ['spain', 'sweden', 'greece', 'georgia', 'kosovo'] },

@@ -3705,6 +3705,7 @@ function createTournamentImpl(
           lockedPlayoffIds: lockedPo,
           completedRounds: [],
           groups,
+          drawPots: z.pots ? namedPots(z.pots,z.drawRanks,z.rankDate,z.potLabels) : undefined,
           qualifiedIds: [],
           drawMethodLabel: drawMode === 'TIMELINE' ? 'Regional qualifying draw' : 'Official Historical Draw',
         };
@@ -10400,7 +10401,15 @@ export function finalizeQualificationsAndDrawFinals(
         const ids=g.nationIds.map(id=>resolveHistoricalId(id,nations) ?? id).map(id=>fill.get(id) ?? id);
         return {...g,nationIds:ids,matches:buildRoundRobinMatches(ids,'recorded_finals_'+i,'GROUP',g.name)};
       }) : undefined;
-  const drawn = recordedGroups ? {groups:recordedGroups,drawPots:[],drawMethodLabel:"Historical finals groups"} :
+  const potRecord=tournament.drawMode==='HISTORICAL_DRAW' ? getHistoricalFinalsDraw(tournament.type,tournament.year) : null;
+  const recordAnchors=tournament.type==='COPA_AMERICA' && tournament.year===2024 ? ['argentina','brazil','mexico','usa'] : hostIds;
+  const fixedDraw=potRecord?.pots && redrawPotSlots(potRecord.groups.map(g=>g.nationIds),namedPots(potRecord.pots),
+    participants.map(n=>n.id),nations,tournament.year,recordAnchors,tournament.type==='WORLD_CUP',false);
+  const drawn = recordedGroups ? {groups:recordedGroups,drawPots:spec?.pots ? namedPots(spec.pots.map(row=>row.map(id=>fill.get(id) ?? id))) : [],drawMethodLabel:"Historical finals groups"} : fixedDraw && potRecord ? {
+    drawPots:fixedDraw.drawPots,drawMethodLabel:'Historical finals pots',
+    groups:fixedDraw.groups.map((ids,i)=>({...potRecord.groups[i],nationIds:ids,matches:buildRoundRobinMatches(
+      ids,'historical_finals_'+i,'GROUP',potRecord.groups[i].name)}))
+  } :
     histFmt.finalsFormat === 'SWISS_LEAGUE'
       ? buildSwissLeagueFromParticipants(participants, hostIds, tournament.year)
       : buildFinalsGroupsFromParticipants(
@@ -12668,17 +12677,91 @@ export function swapQualificationZoneTeams(
   };
 }
 
+// Start from the recorded slots. Swapping two occupants of the same pot preserves
+// uneven groups, seeded playoff pairings and the places reserved for co-hosts.
+function redrawPotSlots(
+  template: string[][], pots: DrawPot[], entrants: string[], nations: Record<string,Nation>,
+  year: number, hosts: string[], worldFinals: boolean, european2026: boolean
+) {
+  const actual = new Set(entrants);
+  const original = template.flat();
+  const listed = pots.flatMap(p=>p.nationIds);
+  if (actual.size!==entrants.length || original.length<actual.size || listed.length!==original.length ||
+      new Set(original).size!==original.length || new Set(listed).size!==original.length ||
+      !original.every(id=>listed.includes(id))) return undefined;
+  const vacant=original.filter(id=>!actual.has(id)).sort();
+  const incoming=entrants.filter(id=>!original.includes(id)).sort();
+  const replace=new Map(incoming.map((id,i)=>[vacant[i],id]));
+  const resolve=(id:string)=>replace.get(id) ?? id;
+  const groups=template.map(g=>g.map(resolve).filter(id=>actual.has(id)));
+  const drawnPots=pots.map(p=>({...p,nationIds:p.nationIds.map(resolve).filter(id=>actual.has(id))}));
+  const marchBusy=new Set('italy netherlands denmark croatia belgium austria ukraine turkey hungary serbia greece slovakia scotland slovenia ireland georgia iceland bulgaria kosovo armenia'.split(' '));
+  const finalists=new Set(['spain','france','portugal','germany']);
+  const winter=new Set('estonia faroe_islands finland iceland latvia lithuania norway'.split(' '));
+  const travelPairs:Record<string,string[]> = {
+    azerbaijan:['gibraltar','iceland','portugal'],iceland:['armenia','cyprus'],
+    kazakhstan:'andorra england france gibraltar iceland malta n_ireland portugal ireland scotland spain wales'.split(' ')
+  };
+  function valid(group:string[]) {
+    if (group.some((a,i)=>group.slice(i+1).some(b=>areTeamsDrawRestricted(a,b,year)))) return false;
+    if (european2026) {
+      if (group.length===5 && (group.some(id=>finalists.has(id)) || group.filter(id=>marchBusy.has(id)).length>1)) return false;
+      if (group.filter(id=>winter.has(id)).length>2 || (group.includes('spain') && group.includes('gibraltar'))) return false;
+      const trips=group.flatMap(id=>(travelPairs[id] ?? []).filter(b=>group.includes(b)));
+      if (trips.length>1) return false;
+    }
+    if (worldFinals && year>=1982) {
+      const confs=group.map(id=>getEffectiveConfederation(nations[id],year));
+      if (confs.some(c=>confs.filter(conf=>conf===c).length>(c==='UEFA'?2:1))) return false;
+    }
+    return true;
+  }
+  for (const pot of drawnPots) {
+    const slots=groups.flatMap((g,i)=>g.flatMap((id,j)=>pot.nationIds.includes(id) && !hosts.includes(id)?[{i,j}]:[]));
+    for (const a of shuffle(slots)) {
+      const b=slots[Math.floor(Math.random()*slots.length)];
+      if (a.i===b.i) continue;
+      const left=groups[a.i], right=groups[b.i];
+      [left[a.j],right[b.j]]=[right[b.j],left[a.j]];
+      if (!valid(left) || !valid(right)) [left[a.j],right[b.j]]=[right[b.j],left[a.j]];
+    }
+  }
+  return {groups,drawPots:drawnPots};
+}
+
+function namedPots(rows:string[][],historicalRanks?:Record<string,number>,rankDate?:string,labels?:string[]):DrawPot[] {
+  return rows.map((nationIds,i)=>({potNumber:i+1,label:labels?.[i] ?? 'Pot '+(i+1),nationIds,historicalRanks,rankDate}));
+}
+
 export function redrawQualificationZone(
   zone: QualificationZone,
   nations: Record<string, Nation>,
   year: number,
   competitionType: CompetitionType,
   completedTournaments: Tournament[] = [],
-  linkedNationsLeague?: NationsLeagueStandings
+  linkedNationsLeague?: NationsLeagueStandings,
+  historical = false
 ): { updatedZone: QualificationZone; updatedNations: Record<string, Nation> } {
   const updatedNations = { ...nations };
   for (const g of zone.groups) {
     revertMatchEloForReset(g.matches, updatedNations);
+  }
+
+  const record=historical ? getHistoricalQualifyingDraw(competitionType,year)?.zones.find(
+    z=>z.id===zone.id && z.currentRound===(zone.currentRound ?? 1)
+  ) : undefined;
+  const pots=record?.pots ? namedPots(record.pots,record.drawRanks,record.rankDate,record.potLabels) : zone.drawPots;
+  const entrantIds=zone.groups.flatMap(g=>g.nationIds);
+  if (historical && pots?.length && (record?.pots || pots.flatMap(p=>p.nationIds).length===entrantIds.length)) {
+    const slots=record?.pots ? record.groups.map(g=>g.nationIds) : zone.groups.map(g=>g.nationIds);
+    const draw=redrawPotSlots(slots,pots,entrantIds,nations,year,[],false,
+      zone.zoneStageType==='UEFA_2026' && zone.currentRound===1);
+    if (draw && draw.groups.length===zone.groups.length) {
+      const groups=zone.groups.map((g,i)=>({...g,nationIds:draw.groups[i],
+        matches:buildRoundRobinMatches(draw.groups[i],'qual_redraw_'+i,'QUAL',g.name,zone.name,zone.isDoubleLeg)}));
+      return {updatedNations,updatedZone:stampZoneMatchYears({...zone,groups,drawPots:draw.drawPots,
+        drawMethodLabel:record?.pots?'Historical pots · redrawn':zone.drawMethodLabel?.startsWith('Simulated')?'Simulated pots · redrawn':'Round pots · redrawn'},competitionType,year)};
+    }
   }
 
   const seeding = resolveSeedingSystem({
@@ -12785,7 +12868,7 @@ export function redrawQualificationZone(
             attachPotMeta({ potNumber: 1, label: 'Pot 1 (Seeded)', nationIds: pot1Raw.map((t) => t.id) }, seeding),
             attachPotMeta({ potNumber: 2, label: 'Pot 2 (Unseeded)', nationIds: pot2Raw.map((t) => t.id) }, seeding),
           ],
-          drawMethodLabel: `${seeding.label} · Seeded vs Unseeded (Leg Order Redrawn)`,
+          drawMethodLabel: `${historical?'Simulated pots · ':''}${seeding.label} · Seeded vs Unseeded (Leg Order Redrawn)`,
         },
         competitionType,
         year
@@ -12811,16 +12894,9 @@ export function redrawQualificationZone(
       )
     );
     const mixed = shuffle(slice);
-    const orderedBuckets = [...Array(groupCount).keys()];
-    mixed.forEach((id, mIdx) => {
-      // Fill groups that still need capacity vs their original template size
-      const candidates = orderedBuckets.filter(
-        (bi) => buckets[bi].length < zone.groups[bi].nationIds.length
-      );
-      const targetIdx =
-        candidates[mIdx % Math.max(1, candidates.length)] ?? (mIdx % groupCount);
-      buckets[targetIdx].push(id);
-    });
+    const targets=shuffle([...buckets.keys()]).sort((a,b)=>
+      (zone.groups[b].nationIds.length-buckets[b].length)-(zone.groups[a].nationIds.length-buckets[a].length));
+    mixed.forEach((id,i)=>buckets[targets[i]].push(id));
   }
 
   const isDouble = zone.isDoubleLeg ?? (year >= 1954 && buckets.every((b) => b.length <= 6));
@@ -12846,7 +12922,7 @@ export function redrawQualificationZone(
         ...zone,
         groups: nextGroups,
         drawPots,
-        drawMethodLabel: `${seeding.label} (Redrawn)`,
+        drawMethodLabel: `${historical?'Simulated pots · ':''}${seeding.label} (Redrawn)`,
       },
       competitionType,
       year
@@ -12919,7 +12995,22 @@ export function redrawFinalsGroups(
   const participantIds = tournament.groups.flatMap((g) => g.nationIds);
   const participants = participantIds.map((id) => updatedNations[id]).filter(Boolean);
   const hostIds = getTournamentHostIds(tournament);
-  const drawn =
+  const historical=tournament.drawMode==='HISTORICAL_DRAW' || tournament.drawMode==='HISTORICAL_POTS';
+  const record=historical && !tournament.firstStageGroups?.length ? getHistoricalFinalsDraw(tournament.type,tournament.year) : undefined;
+  const archived=record?.pots;
+  const saved=tournament.finalsDrawPots;
+  const available=archived ? namedPots(archived) : saved?.flatMap(p=>p.nationIds).length===participantIds.length ? saved : undefined;
+  const slots=archived ? record.groups.map(g=>g.nationIds) : tournament.groups.map(g=>g.nationIds);
+  const fixed=historical && available?.length && tournament.type!=='NATIONS_LEAGUE' &&
+    !(tournament.type==='WORLD_CUP' && tournament.year<=1930) ?
+    redrawPotSlots(slots,available,participantIds,nations,tournament.year,
+      tournament.type==='COPA_AMERICA' && tournament.year===2024 ? ['argentina','brazil','mexico','usa'] : hostIds,
+      tournament.type==='WORLD_CUP',false) : undefined;
+  const drawn = fixed && fixed.groups.length===tournament.groups.length ? {
+    drawPots:fixed.drawPots,drawMethodLabel:archived?'Historical pots':'Saved finals pots',
+    groups:tournament.groups.map((g,i)=>({...g,nationIds:fixed.groups[i],matches:buildRoundRobinMatches(
+      fixed.groups[i],'finals_redraw_'+i,'GROUP',g.name)}))
+  } :
     tournament.type === 'NATIONS_LEAGUE'
       ? buildNationsLeagueGroups(participants, tournament.leagueFormatYear ?? tournament.year)
       : buildFinalsGroupsFromParticipants(
@@ -12938,7 +13029,7 @@ export function redrawFinalsGroups(
       ...tournament,
       groups: drawn.groups,
       finalsDrawPots: drawn.drawPots,
-      finalsDrawMethodLabel: `${drawn.drawMethodLabel} (Redrawn)`,
+      finalsDrawMethodLabel: `${historical && !fixed && drawn.drawPots.length?'Simulated · ':''}${drawn.drawMethodLabel} (Redrawn)`,
     }),
     updatedNations,
   };

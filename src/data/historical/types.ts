@@ -11,6 +11,10 @@ export interface HistoricalQualGroupSpec {
 }
 
 export interface HistoricalQualZoneSpec {
+  pots?: string[][];
+  potLabels?: string[];
+  drawRanks?: Record<string,number>;
+  rankDate?: string;
   id: string;
   key: string;
   name: string;

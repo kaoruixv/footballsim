@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.9';
+export const CURRENT_APP_VERSION = 'Beta 0.7.10';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.10',date:'Dec 2026',title:'Historical draw pots',highlights:[
+    {tag:'FIX',text:'Historical redraws reuse recorded pots, including the five UEFA pots for 2026 World Cup qualifying.'},
+    {tag:'UI',text:'Pot cards show the draw-date FIFA rank where recorded and the simulated world rank elsewhere.'},
+  ]},
   {version:'Beta 0.7.9',date:'Dec 2026',title:'Light mode and match report controls',highlights:[
     {tag:'UI',text:'Switch between light and dark on the start page or tournament toolbar. Your browser remembers your choice.'},
     {tag:'UI',text:'Match playback, penalties, discipline and historical draw tools now share the tournament interface styling.'},

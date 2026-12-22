@@ -159,6 +159,8 @@ export type FinalsFormatOverride =
   | 'SECOND_GROUP_STAGE';
 
 export interface DrawPot {
+  historicalRanks?: Record<string,number>;
+  rankDate?: string;
   potNumber: number;
   label: string;
   nationIds: string[];
