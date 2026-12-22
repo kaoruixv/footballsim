@@ -786,8 +786,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   ]);
 
   const [watching,setWatching]=useState(false);
+  const [manualEditor,setManualEditor]=useState(false);
   const openMatchEditor = (match: Match) => {
     if (!match.homeId || !match.awayId) return;
+    setManualEditor(false);
     setWatching(false);
     setEditingMatchId(match.id);
     setEditHome(String(match.homeScore ?? 1));
@@ -2274,6 +2276,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const allQualsDone =
     (t.qualificationZones ?? []).length > 0 &&
     (t.qualificationZones ?? []).every((z) => isZoneQualifyingDone(z));
+  const pendingGroups=t.status==='QUALIFYING' ? activeZone?.groups : t.status==='GROUPS' ? t.groups : undefined;
+  const nextFixture=pendingGroups?.flatMap(g=>g.matches).filter(m=>!m.played && m.homeId && m.awayId)
+    .sort((a,b)=>(a.matchday ?? 1)-(b.matchday ?? 1))[0];
   const allGroupsDone = t.groups.every((g) => g.matches.every((m) => m.played));
 
   const activeSubTab =
@@ -2437,6 +2442,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {nextFixture && <button className="fm-btn" onClick={()=>{
+              openMatchEditor(nextFixture);
+              setWatching(true);
+              if(t.status==='QUALIFYING') onSimQualMatchday(safeZoneIdx,nextFixture.id,nextFixture.matchday);
+              else onSimGroupStep(nextFixture.id,nextFixture.matchday);
+            }}><Play size={14}/>Watch next fixture</button>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
                 {canAdvanceActiveZoneRound ? (
@@ -4872,8 +4883,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       )}
 
       {/* LIVE MATCH REPORT & GOD MODE MODAL */}
-      {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations}
-        close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>runFixture(true) : undefined}/>}
+      {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
+        close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
           <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
@@ -4881,11 +4892,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <div className="flex items-center gap-2">
                 <Edit3 className="h-4 w-4 text-accent-ink" />
                 <h3 className="text-sm font-bold text-heading">
-                  Match Report &amp; Score Editor
+                  {liveEditingMatch.played || manualEditor ? 'Match Report & Score Editor' : 'Matchday fixture'}
                 </h3>
               </div>
               <button
-                onClick={() => setEditingMatchId(null)}
+                aria-label="Close fixture" onClick={() => setEditingMatchId(null)}
                 className="rounded p-1 text-muted hover:bg-raised hover:text-heading"
               >
                 <X className="h-4 w-4" />
@@ -4893,13 +4904,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
 
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
-              <button className="fm-btn fm-btn-primary" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>Watch fixture</button>
+              <button className="fm-btn fm-btn-primary" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>{liveEditingMatch.played ? 'Replay fixture' : 'Watch fixture'}</button>
               {!liveEditingMatch.played && <button className="fm-btn" onClick={()=>runFixture(false)}>Simulate fixture</button>}
               {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
-            <div className="space-y-4">
+            {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
+              <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-bold">
+                <span>{nations[liveEditingMatch.homeId]?.name}</span><span className="text-muted">vs</span><span>{nations[liveEditingMatch.awayId]?.name}</span>
+              </div>
+              <button className="fm-btn" onClick={()=>setManualEditor(true)}>Enter a score manually</button>
+            </div> : <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-md border border-line bg-inset p-3 text-center">
+                <div className="flex flex-col items-center rounded-md border border-line bg-inset p-3 text-center">
                   <button
                     onClick={() => onInspectNation(liveEditingMatch.homeId!)}
                     className="inline-flex flex-col items-center hover:opacity-80"
@@ -4924,7 +4941,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   />
                 </div>
 
-                <div className="rounded-md border border-line bg-inset p-3 text-center">
+                <div className="flex flex-col items-center rounded-md border border-line bg-inset p-3 text-center">
                   <button
                     onClick={() => onInspectNation(liveEditingMatch.awayId!)}
                     className="inline-flex flex-col items-center hover:opacity-80"
@@ -5127,7 +5144,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   Save Score &amp; Stats
                 </button>
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       )}

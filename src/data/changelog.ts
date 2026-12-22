@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.11';
+export const CURRENT_APP_VERSION = 'Beta 0.7.12';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.12',date:'Dec 2026',title:'Watch from kickoff',highlights:[
+    {tag:'UI',text:'Open an upcoming fixture to watch from kickoff. Match playback shows each side’s highlights in a popup.'},
+    {tag:'ENGINE',text:'New match reports record saved shots. Goalkeeper award scoring accounts for goals conceded.'},
+  ]},
   {version:'Beta 0.7.11',date:'Dec 2026',title:'Fixed edition pots and softer light mode',highlights:[
     {tag:'DATA',text:'European qualifying for 2014 and 2018 uses the recorded draw pots, even when teams perform differently in your save.'},
     {tag:'UI',text:'Pot cards show flags and team codes. Light mode uses muted grey surfaces.'},

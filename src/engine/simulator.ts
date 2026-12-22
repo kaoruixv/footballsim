@@ -1,3 +1,4 @@
+import {matchDuration} from './matchDuration';
 import {entryDecisions, decisionKey} from '../data/participation';
 import { matchVenue } from './matchVenue';
 import { wartimeCancellation, wartimeAbsence } from './wartime';
@@ -1249,6 +1250,8 @@ export function simulateMatch(
       if (attacker===home) homeScore++; else awayScore++;
     }
   }
+  const regulationHome = homeScore;
+  const regulationAway = awayScore;
   let wentToExtraTime = false;
   let homePen: number | null = null;
   let awayPen: number | null = null;
@@ -1344,12 +1347,16 @@ export function simulateMatch(
   const goals = generateMatchGoals(
     home,
     away,
-    homeScore - penalties.filter(k=>k.teamId===home.id && k.outcome==="scored").length,
-    awayScore - penalties.filter(k=>k.teamId===away.id && k.outcome==="scored").length,
-    wentToExtraTime,
+    regulationHome - penalties.filter(k=>k.teamId===home.id && k.outcome==="scored").length,
+    regulationAway - penalties.filter(k=>k.teamId===away.id && k.outcome==="scored").length,
+    false,
     effYear,
     competitionType, suspendedKeys
   );
+  if (homeScore > regulationHome || awayScore > regulationAway) {
+    goals.push(...generateMatchGoals(home,away,homeScore-regulationHome,awayScore-regulationAway,false,effYear,competitionType,suspendedKeys)
+      .map(g=>({...g,minute:91+Math.floor(Math.random()*(decidedBy==='SILVER_GOAL'?15:30))})));
+  }
   goals.push(...penalties.filter(k=>k.outcome==='scored').map(k=>({minute:k.minute!,scorerName:k.taker,teamId:k.teamId,isPenalty:true})));
   goals.sort((a,b)=>a.minute-b.minute);
   const stats = generateMatchStats(
@@ -1364,7 +1371,7 @@ export function simulateMatch(
     effYear,
     goals,
     competitionType,
-    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys
+    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime})
   );
 
   const cards = generateMatchCards(home, away, stats, effYear, competitionType, suspendedKeys);
@@ -12115,7 +12122,7 @@ export function simulateQualificationGroupMatch(
   }
 
   const goals = [...(sim90.updatedMatch.goals ?? []), ...generateMatchGoals(home,away,homeScore-leg2H,awayScore-leg2A,true,effYear,competitionType,suspendedKeys)
-    .map(g=>({...g,minute:91+Math.floor(Math.random()*30)}))];
+    .map(g=>({...g,minute:91+Math.floor(Math.random()*(decidedBy==='SILVER_GOAL'?15:30))}))];
   const stats = generateMatchStats(
     home,
     away,
@@ -12127,7 +12134,7 @@ export function simulateQualificationGroupMatch(
     lambdaAway,
     effYear,
     goals,
-    competitionType, undefined, [...(sim90.updatedMatch.penalties ?? []),...shootout], suspendedKeys
+    competitionType, undefined, [...(sim90.updatedMatch.penalties ?? []),...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime:true})
   );
 
   const { winnerId, eloDeltaHome, eloDeltaAway, isUpset, narrative } = computeMatchEloAndNarrative(

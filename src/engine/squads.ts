@@ -436,8 +436,9 @@ export function matchAward(sides: {id:string; squad:ActivePlayer[]; shotsFaced:n
       const saves = p===keeper ? Math.max(0,side.shotsFaced-side.conceded) : 0;
       const stops = kicks.filter(k=>k.teamId!==side.id && k.keeper===p.name && k.outcome==='saved').length;
       const defense = p.position==='DF' ? Math.max(0,1.6-side.conceded*.75-side.shotsFaced*.055) : 0;
-      const points = scored*1.65 + assists*1.05 + saves*.31 + stops*.9 + defense;
-      const reasons = [scored && scored+' goals',assists && assists+' assists',saves && saves+' estimated saves',stops && stops+' penalty stops',defense && 'team conceded '+side.conceded].filter(Boolean);
+      const keeping = p===keeper ? saves*.31 - side.conceded*.65 : 0;
+      const points = scored*1.65 + assists*1.05 + keeping + stops*.9 + defense;
+      const reasons = [scored && scored+' goals',assists && assists+' assists',saves && saves+' estimated saves ('+side.conceded+' conceded)',stops && stops+' penalty stops',defense && 'team conceded '+side.conceded].filter(Boolean);
       return {name:p.name,teamId:side.id,points,ability:p.rating,rating:Math.min(9.9,Math.round((6+points)*10)/10),reason:reasons.join(', ') || 'Level contributions, selected on ability'};
     });
   });
@@ -457,7 +458,7 @@ export function generateMatchStats(
   goals: GoalEvent[],
   competitionType?: CompetitionType,
   forcedReds?: { home: number; away: number },
-  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90
 ): MatchStats {
   const diff = effHome - effAway;
   const rawHomePoss = 50 + Math.max(-26, Math.min(26, diff / 20)) + (Math.random() * 8 - 4);
@@ -528,6 +529,10 @@ export function generateMatchStats(
     homeReds,
     awayReds,
     attendance,
+    savedShots: [
+      ...Array.from({length:homeShotsOnTarget-homeScore-homeSaved},()=>({teamId:home.id,minute:1+Math.floor(Math.random()*minutes)})),
+      ...Array.from({length:awayShotsOnTarget-awayScore-awaySaved},()=>({teamId:away.id,minute:1+Math.floor(Math.random()*minutes)})),
+    ],
     manOfTheMatch: award,
   };
 }

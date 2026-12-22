@@ -97,7 +97,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     category: 'PLAYERS',
     name: 'Man of the Match (MOTM), Golden Boot & Golden Ball',
     range: 'MOTM: 6.0 – 9.9',
-    formula: 'Match rating starts at 6. Goals, assists, estimated saves, penalty stops and team defending contribute to the award.',
+    formula: 'Match rating starts at 6. Goals, assists, estimated saves, penalty stops and team defending contribute to the award. Goals conceded reduce the goalkeeper’s score.',
     summary:
       'Players from both teams can earn Man of the Match. Keeper saves use opposing shots on target less goals conceded.',
     details: [

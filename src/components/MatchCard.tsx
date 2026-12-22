@@ -61,6 +61,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
       <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-muted">
         <span className="truncate font-semibold uppercase tracking-wider">{stageTag}</span>
         <div className="flex shrink-0 items-center gap-1">
+          {!match.played && home && away && onClick && <span className="font-semibold text-accent-ink">Watch / Sim</span>}
           {(match.decidedBy && match.decidedBy !== 'REGULAR') || match.wentToExtraTime ? (
             <span className="rounded bg-raised px-1 py-0.5 font-mono-num text-[9px] text-ink">
               {match.decidedBy === 'GOLDEN_GOAL'

@@ -90,6 +90,7 @@ export interface CardEvent {
 }
 
 export interface MatchStats {
+  savedShots?: {minute: number; teamId: string}[];
   homePossession: number;
   awayPossession: number;
   homeShots: number;

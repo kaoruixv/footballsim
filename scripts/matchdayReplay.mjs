@@ -15,6 +15,9 @@ export async function checkMatchday(server,createState) {
   const award=matchAward(sides,[{teamId:'home',scorerName:'Forward',minute:42}]);
   assert.equal(award.name,'Keeper');
   assert.match(award.reason,/30 estimated saves/);
+  const rout=matchAward([sides[0],{...sides[1],shotsFaced:17,conceded:6}],
+    [{teamId:'home',scorerName:'Forward'},{teamId:'home',scorerName:'Forward'}]);
+  assert.equal(rout.name,'Forward');
   const random=Math.random;
   function saved(rating) {
     let seed=11, saves=0;
