@@ -1,3 +1,4 @@
+import {Modal} from './Modal';
 import React from 'react';
 import { CheckCircle2, Sparkles, X } from 'lucide-react';
 import {
@@ -50,7 +51,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
   const hasUnread = lastSeenVersion !== CURRENT_APP_VERSION;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <Modal title="Update logs" onClose={onClose}>
       <div className="flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-line bg-inset shadow-2xl">
         <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-3.5">
           <div className="flex items-center gap-2.5">
@@ -71,7 +72,7 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            aria-label="Close update logs" onClick={onClose}
             className="rounded-md p-1.5 text-muted transition hover:bg-raised hover:text-heading"
             title="Close"
           >
@@ -150,6 +151,6 @@ export const UpdateLogModal: React.FC<UpdateLogModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

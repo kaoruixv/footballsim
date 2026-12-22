@@ -1,3 +1,5 @@
+import {Brand} from './Brand';
+import {Menu,X} from 'lucide-react';
 import React from 'react';
 import {
   Trophy,
@@ -95,91 +97,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
   ];
 
-  return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-line bg-inset lg:w-56 lg:border-b-0 lg:border-r">
-      {/* Brand Block */}
-      <div className="flex items-center gap-2.5 border-b border-line px-4 py-3.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-white shadow-sm">
-          <Shield className="h-4 w-4" />
-        </div>
-        <div className="min-w-0">
-          <div className="truncate text-xs font-extrabold uppercase tracking-wider text-heading">
-            Chronicle Pitch
-          </div>
-          <div className="text-[10px] font-medium text-muted">
-            Alt Football Manager
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation Links */}
-      <nav className="flex flex-1 flex-wrap gap-1 p-2 lg:flex-col lg:flex-nowrap">
-        {navItems.map((item) => {
-          const active = activeScreen === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveScreen(item.id)}
-              className={`relative flex shrink-0 items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold transition lg:px-3 lg:py-2 ${
-                active
-                  ? 'bg-raised text-heading'
-                  : 'text-muted hover:bg-surface hover:text-heading'
-              }`}
-            >
-              {active && (
-                <span className="absolute bottom-1 left-0 top-1 hidden w-0.5 rounded-r bg-accent lg:block" />
-              )}
-              <span className="flex items-center gap-2.5">
-                <span className={active ? 'text-accent-ink' : ''}>{item.icon}</span>
-                <span>{item.label}</span>
-              </span>
-              {item.badge && (
-                <span
-                  className={`rounded px-1.5 py-0.5 font-mono-num text-[10px] font-bold ${
-                    item.badge === 'LIVE'
-                      ? 'bg-emerald-500/20 text-emerald-ink'
-                      : 'bg-raised text-muted'
-                  }`}
-                >
-                  {item.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Footer Info & Update Logs */}
-      <div className="border-t border-line p-2.5 lg:p-3">
-        {onOpenUpdateLogs && (
-          <button
-            type="button"
-            onClick={onOpenUpdateLogs}
-            className="mb-2 flex w-full items-center justify-between gap-2 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-heading"
-          >
-            <span className="flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-accent-ink" />
-              <span>Update Logs</span>
-            </span>
-            <span className="flex items-center gap-1">
-              {hasUnreadUpdates && (
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-ink">
-                  NEW
-                </span>
-              )}
-              {currentVersion && (
-                <span className="font-mono-num text-[10px] text-muted">
-                  {formatVersionBadge(currentVersion)}
-                </span>
-              )}
-            </span>
-          </button>
-        )}
-        <div className="hidden text-[10px] text-muted lg:block">
-          <div>211 FIFA Members · 29 Historical</div>
-          <div className="mt-0.5">13 Official Competitions</div>
-        </div>
-      </div>
-    </aside>
-  );
+  const [expanded,setExpanded]=React.useState(false);
+  return <aside className="side-rail" data-open={expanded}>
+    <div className="rail-head"><Brand/>
+      <button className="rail-toggle" aria-expanded={expanded} aria-controls="sections" onClick={()=>setExpanded(!expanded)}>
+        {expanded?<X size={18}/>:<Menu size={18}/>} Menu
+      </button>
+    </div>
+    <nav id="sections" aria-label="Simulator">
+      {navItems.map((item,i)=><React.Fragment key={item.id}>
+        {[0,2,5].includes(i)&&<small>{i===0?'Competition':i===2?'Records':'World & rules'}</small>}
+        <button aria-current={activeScreen===item.id?'page':undefined} onClick={()=>{
+          setActiveScreen(item.id);
+          setExpanded(false);
+          window.scrollTo(0,0);
+        }}>{item.icon}{item.label}{item.badge&&<span>{item.badge}</span>}</button>
+      </React.Fragment>)}
+      {onOpenUpdateLogs&&<button className="updates-link" onClick={onOpenUpdateLogs}>
+        <Sparkles size={16}/>Update Logs{hasUnreadUpdates&&<span>New</span>}
+      </button>}
+      {currentVersion&&<small>{formatVersionBadge(currentVersion)}</small>}
+    </nav>
+  </aside>;
 };

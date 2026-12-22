@@ -133,15 +133,17 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
   const dnp=[...new Set([...(group.suspendedIds ?? []),...(group.withdrawnIds ?? []),...annulled])];
   const h2hPad = standings.length >= 9 ? 'px-1 py-1' : 'px-1.5 py-1.5';
 
+  const [expanded,setExpanded]=React.useState(false);
   return (
-    <div
-      className={`fm-panel overflow-hidden rounded-lg ${
+    <div data-full={expanded}
+      className={`standings fm-panel overflow-hidden rounded-lg ${
         colSpanFull ? 'md:col-span-2' : ''
       }`}
     >
       <div className="fm-header-bar flex flex-wrap items-center justify-between gap-2 px-3.5 py-2">
         <h3 className="text-xs font-bold text-heading">{title}</h3>
         <span className="text-[10px] font-semibold text-accent-ink">{ruleHint}</span>
+        <button className="table-toggle" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Compact table':'Full table'}</button>
       </div>
 
       <div className="overflow-x-auto">

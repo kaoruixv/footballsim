@@ -641,6 +641,7 @@ export interface ScheduledCalendarActivity {
 }
 
 export interface TimelineState {
+  forward?: { start:number; end:number; seed:number };
   scenarioId: string;
   scenarioName: string;
   startYear?: number;

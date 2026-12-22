@@ -299,7 +299,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               .map((ev: GeopoliticalEvent) => (
                 <div
                   key={ev.id}
-                  className={`flex items-start justify-between gap-3 rounded-md border p-2.5 ${
+                  className={`flex flex-col sm:flex-row items-start justify-between gap-3 rounded-md border p-2.5 ${
                     ev.triggered
                       ? 'border-line bg-inset/50 opacity-55'
                       : ev.enabled
@@ -326,7 +326,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                     const pre = getEventPrecondition(ev);
                     const isConfirming = confirmEventId === ev.id;
                     return (
-                    <div className="flex shrink-0 flex-col items-end gap-1">
+                    <div className="flex max-w-full flex-col sm:items-end gap-1">
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => onToggleEvent(ev.id)}

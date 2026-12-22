@@ -29,6 +29,8 @@ export const MatchCard: React.FC<MatchCardProps> = ({
   const awayGoals = (match.goals ?? []).filter((g) => g.teamId === match.awayId);
 
   const KNOCKOUT_LABELS: Partial<Record<Match['stage'], string>> = {
+    R128: 'Round of 128',
+    R64: 'Round of 64',
     R32: 'Round of 32',
     R16: 'Round of 16',
     QF: 'Quarter-Final',
@@ -51,7 +53,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
     <button
       onClick={onClick}
       disabled={!home || !away || !onClick}
-      className={`w-full rounded-md border p-2.5 text-left transition ${
+      className={`fixture-tile w-full rounded-md border p-2.5 text-left transition ${
         selected
           ? 'border-accent bg-gradient-to-b from-raised to-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(124,92,255,0.2)]'
           : match.isUpset
@@ -62,7 +64,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
       <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-muted">
         <span className="truncate font-semibold uppercase tracking-wider">{stageTag}</span>
         <div className="flex shrink-0 items-center gap-1">
-          {!match.played && home && away && onClick && <span className="font-semibold text-accent-ink">Watch / Sim</span>}
+          {!match.played && home && away && onClick && <span className="font-semibold text-accent-ink">Watch or sim</span>}
           {(match.decidedBy && match.decidedBy !== 'REGULAR') || match.wentToExtraTime ? (
             <span className="rounded bg-raised px-1 py-0.5 font-mono-num text-[9px] text-ink">
               {match.decidedBy === 'GOLDEN_GOAL'
@@ -94,7 +96,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
           <NationFlag nation={home} year={effectiveYear} size="xs" />
         </div>
 
-        <div className="min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading">
+        <div className="fixture-score min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading">
           {match.played ? `${match.homeScore} - ${match.awayScore}` : 'vs'}
           {match.homePen !== null && match.homePen !== undefined && (
             <div className="text-[9px] font-semibold text-amber-ink">

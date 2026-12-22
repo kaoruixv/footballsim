@@ -1,0 +1,145 @@
+import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
+import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
+
+const confs=['UEFA','AFC','CONCACAF','CONMEBOL','CAF','OFC'];
+const fields=[4,8,12,16,24,32,48,64,96,128];
+const object=(v:unknown)=>v!=null && typeof v==='object' && !Array.isArray(v);
+const text=(v:unknown)=>typeof v==='string' && v.trim().length>0;
+const count=(v:number)=>Number.isSafeInteger(v)&&v>=0;
+const unique=(list:unknown[])=>Array.isArray(list)&&new Set(list).size===list.length;
+const year=(v:number)=>Number.isInteger(v)&&v>=1904&&v<=2100;
+function check(ok:unknown,label:string):asserts ok {
+  if(!ok) throw new Error('Invalid '+label+'.');
+}
+
+export function validateTemplate(t:Template,nations:TimelineState['nations'],strict=true,atYear=t.firstYear){
+  check(object(t)&&text(t.id)&&text(t.name)&&text(t.shortLabel),'template identity');
+  check(fields.includes(t.teamCount)&&['STANDARD_GROUPS','STRAIGHT_KNOCKOUT','SWISS_LEAGUE'].includes(t.finalsFormat),'field or format');
+  check(t.cycleYears===null||[2,3,4].includes(t.cycleYears),'recurrence');
+  check(year(t.firstYear)&&typeof t.enabled==='boolean'&&typeof t.hasQualifications==='boolean'&&
+    (t.affectRatings===undefined||typeof t.affectRatings==='boolean'),'template settings');
+  check(['ALL_FIFA','CONFEDERATIONS','CUSTOM_NATIONS'].includes(t.eligibilityMode)&&['MANUAL','AUTO_VOTE'].includes(t.hostMode),'eligibility or hosts');
+  const ids=t.customNationIds??[], hosts=t.manualHostIds??[], allowed=t.allowedConfederations??[];
+  check(unique(ids)&&unique(hosts)&&unique(allowed)&&allowed.every(c=>confs.includes(c))&&
+    [...ids,...hosts].every(id=>text(id)&&Object.hasOwn(nations,id)),'teams or confederations');
+  if(t.confederationSlots!==undefined) check(object(t.confederationSlots)&&Object.entries(t.confederationSlots).every(([c,n])=>confs.includes(c)&&count(n)),'slot allocation');
+  // Existing timelines can contain dormant templates from a different era.
+  if(!strict) return;
+  const group=t.groupSize??4;
+  if(t.finalsFormat==='STANDARD_GROUPS') check([3,4,6,8].includes(group)&&t.teamCount%group===0,'group size');
+  if(t.finalsFormat==='STRAIGHT_KNOCKOUT') check(Number.isInteger(Math.log2(t.teamCount)),'knockout size');
+  const pool=Object.values(nations).filter(n=>n.active&&n.id!=='great_britain'&&(!n.bannedUntilYear||n.bannedUntilYear<=atYear)&&
+    (t.eligibilityMode==='ALL_FIFA'||(t.eligibilityMode==='CUSTOM_NATIONS'?ids.includes(n.id):allowed.includes(getEffectiveConfederation(n,atYear)))));
+  check(pool.length>=t.teamCount,'eligible field ('+pool.length+' available)');
+  if(t.hostMode==='MANUAL') check(hosts.length>0&&hosts.length<t.teamCount&&hosts.every(id=>pool.some(n=>n.id===id)),'manual host');
+  else check(!hosts.length,'automatic host list');
+  if(t.confederationSlots){
+    const slots=Object.entries(t.confederationSlots);
+    check(t.hasQualifications&&t.eligibilityMode!=='CUSTOM_NATIONS'&&pool.length>t.teamCount&&
+      slots.every(([c,n])=>n<=pool.filter(p=>getEffectiveConfederation(p,atYear)===c&&!hosts.includes(p.id)).length)&&
+      slots.reduce((s,[,n])=>s+n,0)===t.teamCount-(hosts.length||1),'slots (exclude hosts)');
+  }
+}
+
+function drawMode(mode:string){
+  if(!text(mode)) return false;
+  if(['SEEDED_POTS','HISTORICAL_POTS','HISTORICAL_DRAW','INVITATIONS','TIMELINE','LEAGUE_2019','LEAGUE_2021','LEAGUE_2025'].includes(mode)) return true;
+  const match=/^FIELD_(\d+)(?:\/(STANDARD_GROUPS|SWISS_LEAGUE|STRAIGHT_KNOCKOUT|FINAL_GROUP_STAGE|SEEDED_GROUPS_1954|SECOND_GROUP_STAGE_2X4|SECOND_GROUP_STAGE_4X3|WINNERS_ONLY_SF|WINNERS_TO_FINAL))?$/.exec(mode);
+  return !!match&&Number(match[1])>=2&&Number(match[1])<=128;
+}
+
+export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=()=>false){
+  check(object(s)&&text(s.scenarioId)&&text(s.scenarioName)&&year(s.currentYear),'scenario or year');
+  check((s.startYear==null||year(s.startYear))&&(s.lastDriftYear==null||year(s.lastDriftYear)),'start or drift year');
+  check(object(s.nations)&&Object.keys(s.nations).length,'nation list');
+  const team=(id:string)=>text(id)&&Object.hasOwn(s.nations,id);
+  const teams=(ids:string[])=>Array.isArray(ids)&&ids.every(team);
+  for(const [id,n] of Object.entries(s.nations)){
+    check(n?.id===id&&text(n.name)&&text(n.code)&&typeof n.active==='boolean'&&confs.includes(n.confederation)&&
+      [n.elo,n.attackBias,n.defenseBias,n.fifaJoinYear].every(Number.isFinite)&&object(n.titles)&&
+      Object.values(n.titles).every(count)&&Array.isArray(n.colors)&&n.colors.length===2&&
+      (!n.constituentIds||teams(n.constituentIds)),'nation '+id);
+  }
+  for(const list of [s.events,s.chronicle,s.tournaments,s.ongoingTournaments,s.customTemplates,s.customStadiums]){
+    if(list!==undefined) check(Array.isArray(list)&&list.every(object),'timeline list');
+  }
+  check((s.events??[]).every(e=>text(e.id)&&Number.isInteger(e.year)&&text(e.title)&&typeof e.enabled==='boolean'&&
+    (!e.targetIds||Array.isArray(e.targetIds))&&(!e.spawnIds||Array.isArray(e.spawnIds))),'event');
+  check((s.chronicle??[]).every(c=>text(c.id)&&Number.isInteger(c.year)&&text(c.title)&&(!c.highlights||Array.isArray(c.highlights))),'chronicle');
+  check((s.customStadiums??[]).every(v=>text(v.id)&&text(v.name)&&team(v.nationId)&&Number.isFinite(v.capacity)),'stadium');
+  if(s.playerRatingOffsets!==undefined) check(object(s.playerRatingOffsets)&&Object.values(s.playerRatingOffsets).every(Number.isFinite),'player ratings');
+  const cfg=s.settings;
+  if(cfg!==undefined){
+    check(object(cfg),'settings');
+    const rules=(r:Record<number,string>)=>object(r)&&Object.entries(r).every(([y,m])=>year(Number(y))&&drawMode(m));
+    if(cfg.competitionFormats!==undefined) check(object(cfg.competitionFormats)&&Object.entries(cfg.competitionFormats).every(([c,r])=>Object.hasOwn(COMPETITION_META,c)&&rules(r)),'competition formats');
+    if(cfg.editionRules!==undefined) check(rules(cfg.editionRules),'edition rules');
+    for(const flag of [cfg.ignoreHistoricalBans,cfg.strictCompetitionCycles,cfg.ignoreWw2Pause,cfg.autoJoinByFifaYear,cfg.useHistoricalSize,cfg.eraDisparityScaling,cfg.disableNationsLeague,cfg.eloMeanReversion,cfg.autoSimDisabledToArchive])
+      if(flag!==undefined) check(typeof flag==='boolean','timeline switch');
+    if(cfg.worldCupSizeMode!==undefined) check(['FIXED','CUSTOM_TIMELINE','HISTORICAL_ERA','DYNAMIC_MEMBERSHIP'].includes(cfg.worldCupSizeMode),'field size rule');
+    if(cfg.qualificationFormatMode!==undefined) check(['ERA_AUTO','KNOCKOUT_TIES','MINI_GROUPS','CLASSIC_DOUBLE_RR','MODERN_PLAYOFFS'].includes(cfg.qualificationFormatMode),'qualification rule');
+    if(cfg.tiebreakerOverride!==undefined) check(['ERA_AUTO','H2H_FIRST','GOAL_DIFF','GOAL_AVERAGE','PLAYOFF_MATCH'].includes(cfg.tiebreakerOverride),'tiebreaker');
+    for(const v of [cfg.chaosLevel,cfg.historicalDrift,cfg.strengthDriftRate]) if(v!==undefined) check(Number.isFinite(v)&&v>=0&&v<=100,'percentage');
+    if(cfg.hostAdvantage!==undefined) check(Number.isFinite(cfg.hostAdvantage)&&cfg.hostAdvantage>=0&&cfg.hostAdvantage<=150,'home advantage');
+    if(cfg.goalRateMultiplier!==undefined) check(Number.isFinite(cfg.goalRateMultiplier)&&cfg.goalRateMultiplier>0&&cfg.goalRateMultiplier<=10,'goal rate');
+    if(cfg.worldCupSize!==undefined) check(fields.includes(cfg.worldCupSize),'World Cup size');
+    if(cfg.disabledCompetitions!==undefined) check(Array.isArray(cfg.disabledCompetitions)&&cfg.disabledCompetitions.every(c=>Object.hasOwn(COMPETITION_META,c)),'competition list');
+    if(cfg.customWcExpansion!==undefined) check(Array.isArray(cfg.customWcExpansion)&&cfg.customWcExpansion.every(e=>year(e.fromYear)&&fields.includes(e.size)),'expansion rules');
+    if(cfg.forcedEntries!==undefined) check(Array.isArray(cfg.forcedEntries)&&cfg.forcedEntries.every(text),'entries');
+  }
+  if(s.forward!==undefined) check(object(s.forward)&&year(s.forward.start)&&year(s.forward.end)&&s.forward.start<=s.currentYear&&
+    s.currentYear<s.forward.end&&s.forward.end-s.forward.start<=12&&count(s.forward.seed),'fast-forward checkpoint');
+  for(const t of s.customTemplates??[]) validateTemplate(t,s.nations,false);
+  function fixture(m:Match){
+    check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
+    check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
+    if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.stats!=null) check(object(m.stats)&&[m.stats.homePossession,m.stats.awayPossession,m.stats.homeShots,m.stats.awayShots,
+      m.stats.homeShotsOnTarget,m.stats.awayShotsOnTarget,m.stats.homeXg,m.stats.awayXg,m.stats.attendance].every(n=>n==null||Number.isFinite(n))&&(!m.stats.possessionSequence||typeof m.stats.possessionSequence==='string')&&
+      (!m.stats.lineups||Object.values(m.stats.lineups).every(Array.isArray)),'match statistics');
+    if(m.goals!=null) check(Array.isArray(m.goals)&&m.goals.every(g=>text(g?.scorerName)&&count(g.minute)),'goal');
+    if(m.cards!=null) check(Array.isArray(m.cards)&&m.cards.every(c=>text(c?.playerName)&&['RED','YELLOW'].includes(c.type)&&count(c.minute)),'card');
+    for(const list of [m.goals,m.cards,m.penalties,m.shootout,m.stats?.incidents,m.stats?.savedShots]){
+      if(list!=null) check(Array.isArray(list)&&list.every(e=>object(e)&&team(e.teamId)&&(e.minute==null||count(e.minute))),'match events '+m.id);
+    }
+  }
+  function groups(list:TournamentGroup[]){
+    check(Array.isArray(list),'groups');
+    for(const g of list){
+      check(text(g?.name)&&teams(g.nationIds)&&Array.isArray(g.matches),'group');
+      g.matches.forEach(fixture);
+      if(g.cancelledPlayoffFixture) fixture(g.cancelledPlayoffFixture);
+      if(g.walkoverWinnerId) check(team(g.walkoverWinnerId),'walkover team');
+      for(const ids of [g.withdrawnIds,g.suspendedIds,g.lotOrder]) if(ids!=null) check(teams(ids),'group team');
+    }
+  }
+  const ids=new Set<string>();
+  function tournament(t:Tournament,archive=false){
+    check(object(t)&&text(t.id)&&!ids.has(t.id)&&text(t.name)&&Number.isInteger(t.year)&&Object.hasOwn(COMPETITION_META,t.type),'tournament identity');
+    ids.add(t.id);
+    if(archive&&known(t)) return;
+    if(t.drawMode!=null) check(drawMode(t.drawMode),'draw mode');
+    for(const list of [t.hostIds,t.autoQualifiedIds,t.guestIds]) if(list!=null) check(teams(list),'edition team');
+    if(t.playoffPhase!=null) check(['NONE','PENDING','ACTIVE','DONE'].includes(t.playoffPhase),'playoff phase');
+    if(t.finalsDrawPots!=null) check(Array.isArray(t.finalsDrawPots)&&t.finalsDrawPots.every(p=>teams(p.nationIds)),'draw pots');
+    check(teams(t.participantIds)&&team(t.hostId)&&[t.championId,t.runnerUpId,t.thirdPlaceId].every(id=>id==null||team(id)),'participants '+t.name);
+    check(['QUALIFYING','GROUPS','KNOCKOUT','FINISHED'].includes(t.status)&&(!archive||t.status==='FINISHED')&&
+      (t.status!=='QUALIFYING'||t.qualificationZones?.length)&&(t.status!=='GROUPS'||t.groups?.length)&&
+      (t.status!=='KNOCKOUT'||t.knockoutMatches?.length),'phase '+t.name);
+    groups(t.groups);
+    if(t.firstStageGroups!=null) groups(t.firstStageGroups);
+    check(Array.isArray(t.knockoutMatches)&&Array.isArray(t.playoffMatches??[])&&Array.isArray(t.qualificationZones??[])&&Array.isArray(t.highlights),'rounds '+t.name);
+    t.knockoutMatches.forEach(fixture);
+    t.playoffMatches?.forEach(fixture);
+    for(const zone of t.qualificationZones??[]){
+      check(text(zone?.id)&&teams(zone.qualifiedIds)&&Array.isArray(zone.completedRounds??[]),'qualifying zone');
+      for(const list of [zone.withdrawnIds,zone.playoffExclusions,zone.byeTeamIds,zone.lockedQualifiedIds,zone.lockedPlayoffIds,zone.qualifyingSuspensions]) if(list!=null) check(teams(list),'qualifying team');
+      for(const list of [zone.roundWithdrawals,zone.lateDecisions]) if(list!=null) check(Array.isArray(list)&&list.every(d=>team(d.team)&&count(d.round)),'pending decision');
+      groups(zone.groups);
+      zone.completedRounds?.forEach(r=>groups(r.groups));
+    }
+  }
+  for(const t of s.tournaments??[]) tournament(t,true);
+  for(const t of s.ongoingTournaments??[]) tournament(t);
+  if(s.activeTournament!=null) tournament(s.activeTournament);
+}

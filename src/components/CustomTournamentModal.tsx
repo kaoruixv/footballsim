@@ -1,3 +1,5 @@
+import {Modal} from './Modal';
+import {validateTemplate} from '../save/validate';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
@@ -104,14 +106,6 @@ export function loadGlobalCustomTemplates(): CustomTournamentTemplate[] {
   }
 }
 
-export function saveGlobalCustomTemplates(templates: CustomTournamentTemplate[]): void {
-  try {
-    localStorage.setItem(CUSTOM_TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
-  } catch {
-    // ignore quota errors
-  }
-}
-
 interface CustomTournamentModalProps {
   open: boolean;
   currentYear: number;
@@ -120,7 +114,7 @@ interface CustomTournamentModalProps {
   initialCustomNationIds?: string[];
   onClose: () => void;
   onLaunchTemplate: (template: CustomTournamentTemplate) => void;
-  onSaveTemplate: (template: CustomTournamentTemplate) => void;
+  onSaveTemplate: (template: CustomTournamentTemplate[]) => void;
   onDeleteTemplate: (templateId: string) => void;
   onToggleTemplateEnabled: (templateId: string) => void;
 }
@@ -154,6 +148,9 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   const [hostMode, setHostMode] = useState<'AUTO_VOTE' | 'MANUAL'>('AUTO_VOTE');
   const [manualHostId, setManualHostId] = useState('');
   const [cycleYears, setCycleYears] = useState<number | null>(4);
+  const importToken=React.useRef(0);
+  useEffect(()=>()=>{++importToken.current},[open]);
+  const [summary,setSummary]=useState('');
   const [importError, setImportError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -246,28 +243,41 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   };
 
   const handleImportJson = async (file: File) => {
+    const token=++importToken.current;
+    setSummary('');
+    setImportError(null);
     try {
-      const txt = await file.text();
-      const parsed = JSON.parse(txt);
-      const arr: CustomTournamentTemplate[] = Array.isArray(parsed) ? parsed : [parsed];
-      for (const item of arr) {
-        if (item && item.name && item.teamCount) {
-          onSaveTemplate({
-            ...item,
-            id: item.id || `imported_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            firstYear: item.firstYear || currentYear,
-            enabled: item.enabled ?? true,
-          });
-        }
+      const parsed=JSON.parse(await file.text());
+      if(token!==importToken.current) return;
+      const rows=Array.isArray(parsed)?parsed:[parsed];
+      const ids=new Set(savedTemplates.map(t=>t.id));
+      const batch:CustomTournamentTemplate[]=[];
+      const rejected:string[]=[];
+      for(const [i,item] of rows.entries()){
+        try {
+          const t={firstYear:currentYear, enabled:true, cycleYears:null, ...item,
+            id:item?.id??'imported_'+Date.now()+'_'+i};
+          validateTemplate(t,nations,true,currentYear);
+          if(ids.has(t.id)) throw new Error('Duplicate ID '+t.id);
+          ids.add(t.id);
+          batch.push(t);
+        }catch(e){rejected.push('Row '+(i+1)+' · '+(e instanceof Error?e.message:'Invalid template'))}
       }
-      setImportError(null);
-    } catch {
-      setImportError('Invalid template JSON file.');
+      if(!rows.length) throw new Error('Empty file.');
+      if(rejected.length){
+        setImportError('0 imported · '+rejected.length+' rejected · '+batch.length+' held back. '+rejected.join(' '));
+        return;
+      }
+      onSaveTemplate(batch);
+      setSummary(batch.length+' imported · 0 rejected');
+      setTab('LIBRARY');
+    }catch(e){
+      if(token===importToken.current) setImportError('0 imported · '+(e instanceof Error?e.message:'Invalid JSON'));
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <Modal title="Custom tournament" onClose={onClose}>
       <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-line bg-inset shadow-2xl">
         <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-3.5">
           <div className="flex items-center gap-2.5">
@@ -276,23 +286,23 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
             </div>
             <div>
               <h2 className="text-sm font-bold text-heading">
-                Custom Tournament &amp; Template Builder (Up to 128 Teams)
+                Custom tournaments
               </h2>
               <p className="text-[11px] text-muted">
-                Design 4–128 team cups, custom confederation qualifiers, Swiss leagues, or recurring calendar competitions
+                Build a cup or league for 4–128 teams.
               </p>
             </div>
           </div>
           <button
             type="button"
-            onClick={onClose}
+            aria-label="Close custom tournament" onClick={onClose}
             className="rounded-md p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex items-center justify-between border-b border-line bg-canvas px-5 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-2">
           <div className="flex gap-1.5">
             <button
               type="button"
@@ -301,7 +311,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 tab === 'BUILDER' ? 'bg-accent text-white' : 'text-muted hover:text-white'
               }`}
             >
-              Template Builder
+              Builder
             </button>
             <button
               type="button"
@@ -310,7 +320,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 tab === 'LIBRARY' ? 'bg-accent text-white' : 'text-muted hover:text-white'
               }`}
             >
-              Saved &amp; Starter Templates ({savedTemplates.length + STARTER_CUSTOM_TEMPLATES.length})
+              Library ({savedTemplates.length + STARTER_CUSTOM_TEMPLATES.length})
             </button>
           </div>
           <div className="flex items-center gap-2 text-[11px]">
@@ -322,15 +332,16 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
               <Download className="h-3 w-3" />
               Export JSON
             </button>
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-line bg-surface px-2.5 py-1 font-semibold text-ink hover:border-accent hover:text-heading">
+            <label className="relative inline-flex cursor-pointer items-center gap-1 rounded border border-line bg-surface px-2.5 py-1 font-semibold text-ink hover:border-accent hover:text-heading">
               <Upload className="h-3 w-3" />
               Import JSON
               <input
                 type="file"
                 accept="application/json"
-                className="hidden"
+                className="absolute inset-0 w-full opacity-0 cursor-pointer"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
+                  e.target.value='';
                   if (f) handleImportJson(f);
                 }}
               />
@@ -339,8 +350,9 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5">
+          {summary&&<p className="mb-3 text-sm text-emerald-ink" role="status">{summary}</p>}
           {importError && (
-            <div className="mb-3 rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-ink">
+            <div role="alert" className="mb-3 rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-ink">
               {importError}
             </div>
           )}
@@ -796,7 +808,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 disabled={poolCount < 4}
                 onClick={() => {
                   const tpl = buildDraftTemplate();
-                  onSaveTemplate(tpl);
+                  onSaveTemplate([tpl]);
                   setTab('LIBRARY');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-md border border-line bg-inset px-3 py-1.5 text-xs font-bold text-ink hover:border-accent hover:text-heading disabled:opacity-40"
@@ -821,6 +833,6 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 };

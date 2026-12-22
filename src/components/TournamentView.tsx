@@ -1,4 +1,5 @@
-import {matchHighlights} from '../engine/matchEvents';
+import {Modal} from './Modal';
+import {MatchNumbers,MatchFeed} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
@@ -936,7 +937,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const rulesPicker = (type:CompetitionType, year:number, fallback:DrawMode, autoOpen=false) =>
       type !== 'CUSTOM' && !(type === 'WORLD_CUP' && year === 1930) &&
       <CompetitionFormatNotice key={type+year} type={type} year={year} state={state} fallback={fallback}
-        autoOpen={autoOpen} onChoose={mode=>saveFormat(type,year,mode)}/>;
+        autoOpen={autoOpen&&!state.forward} onChoose={mode=>saveFormat(type,year,mode)}/>;
     const activeDrawMode = competitionMode(state,selectedComp,state.currentYear,canHistoricalMode ? drawMode : 'SEEDED_POTS');
     const effectiveSize: number = fieldSize(activeDrawMode) ?? (activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
@@ -972,13 +973,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
     return (
       <div className="space-y-3.5 p-3.5 lg:p-4">
-        <div className="fm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5">
+        <div className="calendar-head fm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-accent-ink">
-              International Calendar · {state.currentYear}
+              Season {state.currentYear}
             </div>
             <div className="text-sm font-bold text-heading">
-              Select a competition and launch the tournament
+              International calendar
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -989,7 +990,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 className="flex items-center gap-1.5 rounded border border-accent/50 bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent/25"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Custom Cups (4–128T)
+                Custom Cups
               </button>
             )}
             {[1, 2, 4].map((d) => (
@@ -1008,13 +1009,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <div className="rounded-lg border border-amber-500/35 bg-gradient-to-b from-amber-500/[0.09] to-amber-500/[0.03] p-3 shadow-md">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-ink">
               <AlertTriangle className="h-3.5 w-3.5" />
-              Upcoming Historical Turning Points
+              Upcoming events
             </div>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="upcoming grid gap-2">
               {upcomingEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="fm-card rounded px-3 py-2 text-xs"
+                  className="text-xs"
                 >
                   <span className="font-mono-num font-bold text-amber-ink">{ev.year}</span>{' '}
                   <span className="font-semibold text-heading">— {ev.title}</span>
@@ -1025,10 +1026,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
         )}
 
-        <div className="grid gap-3.5 xl:grid-cols-12">
+        <div className="season-grid grid gap-3.5 xl:grid-cols-12">
           {/* LEFT COLUMN: Competitions + Active Multi-Year Windows */}
           <div className="space-y-3.5 xl:col-span-4">
-            <div className="fm-panel space-y-3 rounded-lg p-3.5">
+            <div className="competition-list fm-panel space-y-3 rounded-lg p-3.5">
               {compGroups.map((grp) => (
                 <div key={grp.title}>
                   <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
@@ -1060,6 +1061,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       return (
                         <button
                           key={comp}
+                          aria-pressed={active}
+                          title={m.label}
+                          aria-label={m.label}
                           disabled={disabled}
                           onClick={() => {
                             setSelectedComp(comp);
@@ -1494,7 +1498,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
                 <option value="INVITATIONS">Alternate · 16 invitations · open draw · quarterfinals</option>
               </select></label>}
-            {earlyCup && <p className="fm-panel p-3">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw. The host qualifies automatically. The highest-ranked guests fill the remaining places after travel and willingness to travel are considered.</p>}
+            {earlyCup && <p className="rounded-md border border-line bg-inset p-3 text-sm leading-relaxed">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw. The host qualifies automatically. The highest-ranked guests fill the remaining places after travel and willingness to travel are considered.</p>}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1980,7 +1984,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Historical host drift"
                 min={0}
                 max={100}
                 value={state.settings.historicalDrift}
@@ -2000,7 +2004,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Upset factor"
                 min={0}
                 max={95}
                 value={state.settings.chaosLevel}
@@ -2017,7 +2021,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Host advantage"
                 min={0}
                 max={150}
                 step={5}
@@ -2035,7 +2039,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Scoring rate"
                 min={0.7}
                 max={1.5}
                 step={0.05}
@@ -2098,7 +2102,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   </span>
                 </div>
                 <input
-                  type="range"
+                  type="range" aria-label="Team strength drift"
                   min={0}
                   max={100}
                   disabled={state.settings.eloMeanReversion === false}
@@ -2357,7 +2361,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   return (
     <div className="space-y-4 p-4 lg:p-5">
       {/* Header */}
-      <div className="rounded-lg border border-line bg-surface p-4">
+      <div className="cup-header rounded-lg border border-line bg-surface p-4">
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
             <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
@@ -4888,7 +4892,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
         close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <Modal title="Match centre" onClose={()=>setEditingMatchId(null)}>
           <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
@@ -5021,66 +5025,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               {liveEditingMatch.played && <details className="rounded-md border border-line bg-inset p-3 text-xs">
                 <summary className="cursor-pointer font-bold">Match events</summary>
-                <ol className="mt-2 max-h-64 space-y-1 overflow-auto">
-                  {matchHighlights(liveEditingMatch).map((e,i)=><li key={i} className={e.teamId===liveEditingMatch.homeId?'text-emerald-ink':'text-right text-sky-ink'}>
-                    {e.minute}′ · {e.text}
-                  </li>)}
-                </ol>
-              </details>}
-              {/* Match Statistics */}
-              {liveEditingMatch.played && liveEditingMatch.stats && (
-                <div className="space-y-2 rounded-md border border-line bg-inset p-3 text-xs">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted">
-                    <span>Match Statistics</span>
-                    {liveEditingMatch.stats.attendance > 0 && !liveEditingMatch.venueId?.startsWith('nat_ground_') && <span>Att: {liveEditingMatch.stats.attendance.toLocaleString()}</span>}
-                  </div>
-                  <StatCompareRow
-                    label="Possession"
-                    left={`${liveEditingMatch.stats.homePossession}%`}
-                    right={`${liveEditingMatch.stats.awayPossession}%`}
-                    pct={liveEditingMatch.stats.homePossession}
-                  />
-                  <StatCompareRow
-                    label="Expected Goals (xG)"
-                    left={liveEditingMatch.stats.homeXg.toFixed(2)}
-                    right={liveEditingMatch.stats.awayXg.toFixed(2)}
-                    pct={
-                      (liveEditingMatch.stats.homeXg /
-                        Math.max(
-                          0.1,
-                          liveEditingMatch.stats.homeXg + liveEditingMatch.stats.awayXg
-                        )) *
-                      100
-                    }
-                  />
-                  <StatCompareRow
-                    label="Shots (On Target)"
-                    left={`${liveEditingMatch.stats.homeShots} (${liveEditingMatch.stats.homeShotsOnTarget})`}
-                    right={`${liveEditingMatch.stats.awayShots} (${liveEditingMatch.stats.awayShotsOnTarget})`}
-                    pct={
-                      (liveEditingMatch.stats.homeShots /
-                        Math.max(
-                          1,
-                          liveEditingMatch.stats.homeShots + liveEditingMatch.stats.awayShots
-                        )) *
-                      100
-                    }
-                  />
-                  <StatCompareRow
-                    label="Corners / Cards"
-                    left={`${liveEditingMatch.stats.homeCorners}C · ${liveEditingMatch.stats.homeYellows}Y ${liveEditingMatch.stats.homeReds}R`}
-                    right={`${liveEditingMatch.stats.awayCorners}C · ${liveEditingMatch.stats.awayYellows}Y ${liveEditingMatch.stats.awayReds}R`}
-                    pct={50}
-                  />
-                  {liveEditingMatch.stats.manOfTheMatch && (
-                    <div className="border-t border-line pt-1.5 text-center text-[11px] font-semibold text-amber-ink">
-                      MOTM: {liveEditingMatch.stats.manOfTheMatch.name} (
-                      {nations[liveEditingMatch.stats.manOfTheMatch.teamId]?.code}) —{' '}
-                      {liveEditingMatch.stats.manOfTheMatch.rating} · {liveEditingMatch.stats.manOfTheMatch.reason}
-                    </div>
-                  )}
+                <div className="mt-2 max-h-64 overflow-auto">
+                  <MatchFeed match={liveEditingMatch} nations={nations} year={liveEditingMatch.matchYear??t.year}/>
                 </div>
-              )}
+              </details>}
+              {liveEditingMatch.played && liveEditingMatch.stats &&
+                <MatchNumbers match={liveEditingMatch} nations={nations}/>}
 
               {([['Penalties', liveEditingMatch.penalties], ['Shootout', liveEditingMatch.shootout]] as const).map(([label,kicks]) =>
                 kicks && kicks.length > 0 && <section key={label} className="fm-card rounded-md p-3">
@@ -5156,7 +5106,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
             </div>}
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
@@ -5183,25 +5133,6 @@ const FormDots: React.FC<{ form: ('W' | 'D' | 'L')[] }> = ({ form }) => {
     </div>
   );
 };
-
-const StatCompareRow: React.FC<{ label: string; left: string; right: string; pct: number }> = ({
-  label,
-  left,
-  right,
-  pct,
-}) => (
-  <div>
-    <div className="mb-1 flex items-center justify-between text-[11px]">
-      <span className="font-mono-num font-bold text-emerald-ink">{left}</span>
-      <span className="text-muted">{label}</span>
-      <span className="font-mono-num font-bold text-sky-ink">{right}</span>
-    </div>
-    <div className="flex h-1.5 overflow-hidden rounded-sm bg-canvas">
-      <div className="bg-emerald-500" style={{ width: `${Math.max(5, Math.min(95, pct))}%` }} />
-      <div className="flex-1 bg-sky-500" />
-    </div>
-  </div>
-);
 
 const PodiumCard: React.FC<{
   label: string;

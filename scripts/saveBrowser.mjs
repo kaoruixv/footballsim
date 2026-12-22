@@ -1,0 +1,270 @@
+// Run after npm run build with Playwright installed locally, or set
+// PLAYWRIGHT_MODULE and CHROME_BIN for an existing Playwright Core installation.
+// Every test uses a temporary browser profile and a loopback production preview.
+import {createServer,preview} from 'vite';
+import fs from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+
+async function fixtures(){
+  const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+  const original=Math.random;
+  let seed=202601;
+  Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  try{
+    const {createCustomYearState}=await vite.ssrLoadModule('/src/engine/worldBuilder.ts');
+    const {createTournament,runFullTournamentInstant}=await vite.ssrLoadModule('/src/engine/simulator.ts');
+    const result={};
+    for(const [key,year,qual,done] of [['large',2026,true,true],['small',2022,false,false],['archive',2022,false,true],['qual',2022,true,false]]){
+      const state=createCustomYearState(year);
+      if(done){
+        const {tournament,updatedNations}=runFullTournamentInstant(year,'WORLD_CUP',state.nations,state.settings,undefined,qual,[],'HISTORICAL_DRAW');
+        state.tournaments=[tournament];
+        state.nations=updatedNations;
+      }else state.activeTournament=createTournament(year,'WORLD_CUP',state.nations,'AUTO',undefined,qual,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
+      result[key]=JSON.stringify(state);
+    }
+    return result;
+  } finally {Math.random=original;await vite.close()}
+}
+const examples=await fixtures();
+const read=n=>examples[n];
+const temp=fs.mkdtempSync(join(tmpdir(),'pitch-test-'));
+const server=await preview({preview:{host:'127.0.0.1',port:8764,strictPort:true}});
+const url='http://127.0.0.1:8764/',key='chronicle_pitch_state_v6';
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
+let p
+const btn=(name,x=p)=>x.getByRole('button',{name,exact:typeof name==='string'}).first().click()
+const importFile=async data=>{await p.locator('input[type=file]').first().setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(data)});await btn('Open timeline');await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})}
+const save=async()=>{if(await p.locator('dialog[open][aria-label$=" format"]').count()) await p.keyboard.press('Escape');await p.getByTitle('Save and recovery').click();let dl=p.waitForEvent('download');await btn('Download timeline JSON');let data=fs.readFileSync(await (await dl).path(),'utf8');await btn('Close save menu');return JSON.parse(data)}
+const errors=[]
+async function open(w=1440,script){
+if(p) await p.context().close()
+p=await (await browser.newContext({viewport:{width:w,height:900},isMobile:w<500,hasTouch:w<500})).newPage();p.setDefaultTimeout(20000)
+p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)})
+if(script) await p.addInitScript(script)
+await p.goto(url,{waitUntil:'domcontentloaded'})
+await p.getByTitle('Save and recovery').waitFor()
+}
+const launch=async(y,x=p)=>{await x.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill(String(y));await btn('Launch '+y+' Simulation',x)}
+const reload=async()=>{await p.reload({waitUntil:'domcontentloaded'});await btn(/Continue Saved Timeline/);await p.keyboard.press('Escape')}
+const fields=(data,name='test.json')=>({name,mimeType:'application/json',buffer:Buffer.from(data)})
+const alert=async str=>p.getByRole('alert').filter({hasText:str}).first().waitFor()
+const durable=async()=>p.evaluate(async()=>{
+ const db=await new Promise((resolve,reject)=>{let r=indexedDB.open('chronicle_pitch_timelines');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+ let req=db.transaction('records').objectStore('records').get('journal')
+ const j=await new Promise(resolve=>{req.onsuccess=()=>resolve(req.result)})
+ db.close()
+ return j?[j.current.rev,JSON.parse(j.current.body).currentYear,j.current.editions.length,j.previous?.rev??null]:null
+})
+const upload=async(data)=>p.locator('input[type=file]').first().setInputFiles(fields(data))
+const waitCommit=async()=>p.getByText(/^Saved \d/).first().waitFor()
+
+async function recovery(){
+  await open()
+  assert.equal(await durable(),null)
+  await p.evaluate(([k,data])=>localStorage[k]=data,[key,read('small')])
+  await reload()
+  assert.equal(await p.evaluate(k=>localStorage[k],key),read('small'))
+  assert.deepEqual((await save()).nations,JSON.parse(read('small')).nations)
+  console.log('legacy read-only migration / unchanged Elo')
+  await open()
+  await p.evaluate(k=>localStorage[k]='{bad',key)
+  await p.reload({waitUntil:'domcontentloaded'});await alert(/Could not open/)
+  await btn('Recovery options')
+  let dl=p.waitForEvent('download')
+  await btn('Download original')
+  assert.equal(fs.readFileSync(await (await dl).path(),'utf8'),'{bad')
+  await btn('Dismiss warning');await btn('Close save menu')
+  assert.equal(await durable(),null)
+  await upload('{"nations":{},"currentYear":2017}')
+  await alert(/Invalid scenario/)
+  await btn('Dismiss warning');await btn('Close save menu')
+  assert.equal(await durable(),null)
+  console.log('corrupt and invalid quarantined')
+  await open(1440,()=>{Object.defineProperty(window,'indexedDB',{get(){throw new DOMException('Blocked storage','SecurityError')}})})
+  await launch(1906);await alert(/Blocked storage/)
+  assert.equal((await save()).currentYear,1906)
+  console.log('denied storage / emergency backup')
+  await open()
+  const b=await p.context().newPage()
+  await b.goto(url,{waitUntil:'domcontentloaded'});await b.getByTitle('Save and recovery').waitFor()
+  await Promise.all([launch(1906),launch(1910,b)])
+  await Promise.race([p,b].map(page=>page.getByText(/Another tab saved/).first().waitFor()))
+  let loaded=await durable()
+  assert.equal(loaded[0],1)
+  const lost=loaded[1]===1906?b:p
+  await lost.getByText(/Another tab saved/).first().waitFor()
+  p=lost
+  assert.notEqual((await save()).currentYear,loaded[1])
+  console.log('CAS conflict / losing tab export')
+  await open(1440,()=>{
+   const orig=IDBObjectStore.prototype.put
+   IDBObjectStore.prototype.put=function(...args){
+   if(window.forceQuota)throw new DOMException('full','QuotaExceededError')
+   return orig.apply(this,args)
+   }
+  })
+  await launch(1906);await waitCommit()
+  await p.evaluate(()=>window.forceQuota=true)
+  await btn('+1Y');await alert(/Storage is full/)
+  assert.deepEqual(await durable(),[1,1906,0,null])
+  assert.equal((await save()).currentYear,1907)
+  await p.evaluate(()=>window.forceQuota=false)
+  await btn('Recovery options');await btn('Retry save');await btn('Close save menu')
+  assert.deepEqual(await durable(),[2,1907,0,1])
+  await btn('Return to Starting Page')
+  await p.getByTitle('Save and recovery').click()
+  await btn(/Review previous revision/);await btn('Open timeline')
+  await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})
+  assert.deepEqual(await durable(),[3,1906,0,2])
+  console.log('quota retry, rollback OK')
+  await open(1440,()=>{
+   const read=File.prototype.text
+   File.prototype.text=async function(){
+     if(this.name==='slow.json')await new Promise(res=>setTimeout(res,750))
+     return read.call(this)
+   }
+  })
+  await p.locator('input[type=file]').first().setInputFiles(fields(read('small'),'slow.json'))
+  await p.locator('dialog input[type=file]').setInputFiles(fields(read('archive'),'fast.json'))
+  await p.waitForTimeout(1000) // allow the deliberately slower import to complete
+  await p.getByText(/fast.json/).waitFor();await btn('Open timeline')
+  await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})
+  assert.equal((await durable())[2],1)
+  console.log('latest restore wins')
+  for(const boundary of ['add','put','get']){
+  await open(1440,()=>{
+   for(const op of ['add','put','get']){
+   const orig=IDBObjectStore.prototype[op]
+   IDBObjectStore.prototype[op]=function(...args){
+    const req=orig.apply(this,args)
+    if(window.abortAt===op && this.transaction.mode==='readwrite' && (op!=='get'||args[0].startsWith('cup/'))){
+      window.abortAt=null
+      req.addEventListener('success',()=>this.transaction.abort())
+    }
+    return req
+   }
+   }
+  })
+  await launch(1906);await waitCommit()
+  await p.evaluate(op=>window.abortAt=op,boundary)
+  await btn('Return to Starting Page')
+  await upload(read('archive'));await btn('Open timeline')
+  await alert(/interrupted|abort/i)
+  assert.deepEqual(await durable(),[1,1906,0,null])
+  await reload();assert.equal((await save()).currentYear,1906)
+  console.log('rollback',boundary)
+  }
+  await open()
+  const parked=JSON.parse(read('qual'));parked.ongoingTournaments=[parked.activeTournament];parked.activeTournament=null
+  parked.settings.forcedEntries=['WORLD_CUP/2022/russia']
+  await importFile(JSON.stringify(parked))
+  await p.keyboard.press('Escape');await btn('Fast-forward 12 years');await p.getByText(/Finish these/).waitFor();await btn('Back to timeline')
+  await reload();const restored=await save()
+  assert.deepEqual(restored.ongoingTournaments,parked.ongoingTournaments)
+  assert.deepEqual(restored.settings.forcedEntries,parked.settings.forcedEntries)
+  console.log('parked and pending choice preserved')
+  await open();await launch(2022);await p.keyboard.press('Escape')
+  await btn('Custom Cups')
+  let template={id:'cup_test',name:'Custom test',shortLabel:'CT',teamCount:16,finalsFormat:'STANDARD_GROUPS',groupSize:4,eligibilityMode:'ALL_FIFA',hasQualifications:true,hostMode:'AUTO_VOTE',cycleYears:4,firstYear:2022,enabled:true}
+  let file=p.locator('input[accept="application/json"]').first()
+  await file.setInputFiles(fields(JSON.stringify([template,{...template,id:'foo',cycleYears:0}])))
+  await alert(/0 imported/)
+  await file.setInputFiles(fields(JSON.stringify([template])))
+  await p.getByText('1 imported · 0 rejected').waitFor()
+  await file.setInputFiles(fields(JSON.stringify([template])))
+  await alert(/Duplicate ID/)
+  await reload()
+  assert.deepEqual((await save()).customTemplates,[template])
+  console.log('template batch / duplicate / legacy defaults')
+}
+
+async function stress(){
+  await open(390)
+  await importFile(read('large'))
+  await reload()
+  let a=await save(),before=JSON.parse(read('large'))
+  for(const k of Object.keys(before))if(k!=='settings') assert.deepEqual(a[k],before[k])
+  console.log('2026 mobile import reload export OK',a.backupRevision)
+  await btn('Return to Starting Page')
+  await importFile(read('small'))
+  await btn('Sim Matchday')
+  await btn('Fast-forward 12 years')
+  await p.getByText(/Finish these/).waitFor()
+  await btn('Back to timeline')
+  const m=await save()
+  assert.ok(m.activeTournament.groups.flatMap(g=>g.matches).some(m=>m.played))
+  await reload()
+  assert.deepEqual(await save(),m)
+  console.log('active blocked and preserved OK')
+  await open()
+  await launch(2022)
+  await p.evaluate(()=>{window.tasks=[];new PerformanceObserver(list=>window.tasks.push(...list.getEntries().map(o=>o.duration))).observe({type:'longtask'})})
+  await btn('Fast-forward 12 years')
+  await btn('Start fast-forward')
+  await p.waitForFunction(()=>/Simulating 202[3-9]/.test(document.body.innerText))
+  await btn('Pause at checkpoint')
+  let snap=await save()
+  console.log('paused',snap.currentYear,snap.forward)
+  await reload()
+  assert.deepEqual(snap,await save())
+  await p.evaluate(()=>{window.tasks=[];new PerformanceObserver(list=>window.tasks.push(...list.getEntries().map(o=>o.duration))).observe({type:"longtask"})})
+  await btn('Resume fast-forward')
+  await btn('Resume')
+  await p.locator('dialog[aria-label="Fast-forward"]').waitFor({state:'hidden',timeout:90000})
+  console.log('Main-thread long tasks during resume (ms)',await p.evaluate(()=>window.tasks))
+  let finish=await save()
+  console.log('finish',finish.currentYear,finish.tournaments.length,JSON.stringify(finish).length)
+  assert.equal(finish.currentYear,2034)
+  assert.equal(finish.tournaments.length,36)
+  await reload()
+  assert.deepEqual(await save(),finish)
+  console.log('reloaded 36 OK')
+  await open(390)
+  fs.writeFileSync(join(temp,'stress.json'),JSON.stringify(finish));await p.locator("input[type=file]").first().setInputFiles(join(temp,'stress.json'));await btn("Open timeline");await p.locator('dialog[aria-label="Save and recovery"]').waitFor({state:"hidden",timeout:30000})
+  await reload()
+  let restored=await save()
+  delete restored.backupRevision;delete finish.backupRevision
+  assert.deepEqual(restored,finish)
+  console.log('Mobile restored 36 editions.')
+}
+
+async function layouts(){
+  const snap=async name=>{
+    const sizes=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
+    assert.equal(sizes[0],sizes[1],name+' page overflow');
+  };
+  for(const width of [1440,390,320,768]){
+  await open(width);await snap('launch')
+  await launch(1906);await snap('hub')
+  await btn('Start 1906 WC');await snap('groups')
+  await btn(/All Fixtures \(/);await btn(/Group A.*MD 1/i);await snap('fixture')
+  await btn('Watch fixture');await btn('Pause');await snap('watch')
+  await btn('Skip to result');await snap('result')
+  assert.equal(await p.getByRole('button',{name:'Pause'}).count(),0)
+  await p.getByText('Full-time',{exact:true}).waitFor()
+  if(width<=700){await btn('Stats');await snap('stats')}
+  await btn('All events');await snap('events')
+  await btn('Match report');await snap('report')
+  await btn('Close fixture');await btn('Switch to light mode')
+  for(const name of ['Host Bidding','Archive Games','Chronicle & Trophies','World Rankings','World & What-If','World Map','Metrics & Formulas','Tournament Hub']){
+  if(width<1024) await btn('Menu')
+  await btn(new RegExp(name));await snap(name.replaceAll(" ",""))}
+  console.log('Navigation and playback passed at '+width+'px')
+  }
+}
+
+try {
+  await recovery();
+  await stress();
+  await layouts();
+  assert.deepEqual(errors,[]);
+} finally {
+  await browser.close();
+  server.httpServer.close();
+  fs.rmSync(temp,{recursive:true,force:true});
+}

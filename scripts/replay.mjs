@@ -1,4 +1,5 @@
 import {checkVenues} from "./venueReplay.mjs";
+import {checkSaves} from "./saveReplay.mjs";
 import {checkMatchday} from "./matchdayReplay.mjs";
 import {checkHistory} from './historyReplay.mjs';
 import {checkQualifyingStandings} from './qualifyingStandingsReplay.mjs';
@@ -212,6 +213,7 @@ try {
   }
   console.log('CONMEBOL 1998–2018 recorded qualification places passed.');
   console.log('2022 UEFA group routes, playoff pots and CONMEBOL places passed.');
+  await checkSaves(server);
 } finally {
   await server.close();
 }

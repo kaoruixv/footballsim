@@ -1,18 +1,24 @@
 import type {Match} from '../types';
 
+export type MatchHighlight={
+  minute:number; teamId?:string; label:string; player?:string; detail?:string;
+  kind:'goal'|'yellow'|'red'|'penalty'|'save'|'corner'|'wide'|'substitution'|'injury'|'period'|'shootout';
+};
+
 export function matchHighlights(match:Match) {
-  const events=[
-    ...(match.goals ?? []).map(g=>({minute:g.minute,teamId:g.teamId,text:
-      (g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal')+' · '+g.scorerName+(g.assistName?' · Assist: '+g.assistName:'')})),
-    ...(match.cards ?? []).map(c=>({minute:c.minute,teamId:c.teamId,text:
-      (c.secondYellow?'Second yellow · Sent off':c.type==='RED'?'Red card':'Yellow card')+' · '+c.playerName})),
-    ...(match.penalties ?? []).flatMap(k=>k.minute!==undefined && k.outcome!=='scored'
-      ? [{minute:k.minute,teamId:k.teamId,text:'Penalty '+k.outcome+' · '+k.taker+(k.outcome==='saved'?' · Save: '+k.keeper:'')}] : []),
-    ...(match.stats?.savedShots ?? []).map(s=>({...s,text:'Shot on target · '+(s.player?s.player+' · ':'')+'Saved'})),
-    ...(match.stats?.incidents ?? []).map(e=>({...e,text:e.kind==='substitution'?'Substitution · '+e.replacement+' on / '+e.player+' off':
-      (e.kind==='corner'?'Corner':e.kind==='injury'?'Injury':'Shot off target')+' · '+e.player})),
-  ];
-  return events.sort((a,b)=>a.minute-b.minute);
+  const events:MatchHighlight[]=[];
+  for(const g of match.goals??[]) events.push({minute:g.minute,teamId:g.teamId,kind:'goal',
+    label:g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal',player:g.scorerName,detail:g.assistName?'Assist · '+g.assistName:undefined});
+  for(const c of match.cards??[]) events.push({minute:c.minute,teamId:c.teamId,kind:c.type==='RED'||c.secondYellow?'red':'yellow',
+    label:c.secondYellow?'Second yellow · Sent off':c.type==='RED'?'Red card':'Yellow card',player:c.playerName});
+  for(const k of match.penalties??[]) if(k.minute!==undefined&&k.outcome!=='scored')
+    events.push({minute:k.minute,teamId:k.teamId,kind:'penalty',label:'Penalty '+k.outcome,player:k.taker,detail:k.outcome==='saved'?'Save · '+k.keeper:undefined});
+  for(const s of match.stats?.savedShots??[]) events.push({...s,kind:'save',label:'Shot saved'});
+  for(const e of match.stats?.incidents??[]) events.push({...e,label:e.kind==='substitution'?'Substitution':e.kind==='corner'?'Corner':e.kind==='injury'?'Injury':'Shot off target',
+    player:e.kind==='substitution'?e.replacement:e.player,detail:e.kind==='substitution'?'Off · '+e.player:undefined});
+  return events.sort((a,b)=>a.minute-b.minute).map(e=>({
+    ...e, text:[e.label,e.player,e.detail].filter(Boolean).join(' · '),
+  }));
 }
 
 export function liveMatchStats(match:Match,minute:number,end:number) {

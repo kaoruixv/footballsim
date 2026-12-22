@@ -18,6 +18,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
   state,
   onInspectNation,
 }) => {
+  const [fullTable,setFullTable]=useState(false);
   const [confFilter, setConfFilter] = useState<Confederation | 'ALL'>('ALL');
   const [showInactive, setShowInactive] = useState(false);
   const [search, setSearch] = useState('');
@@ -132,7 +133,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           {(['ALL', 'UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as const).map((c) => (
             <button
               key={c}
-              onClick={() => setConfFilter(c)}
+              onClick={() => {setConfFilter(c);if(c!=='UEFA'&&sortBy==='UEFA_COEFF')setSortBy('ELO')}}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
                 confFilter === c
                   ? 'bg-accent text-white'
@@ -144,7 +145,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-1 rounded-md border border-line bg-surface p-0.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1 rounded-md border border-line bg-surface p-0.5 text-xs">
           <span className="px-2 text-[10px] font-semibold uppercase text-muted">Sort:</span>
           <button
             onClick={() => setSortBy('ELO')}
@@ -163,7 +164,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             FIFA Pts
           </button>
           <button
-            onClick={() => setSortBy('UEFA_COEFF')}
+            onClick={() => {setConfFilter('UEFA');setSortBy('UEFA_COEFF')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'UEFA_COEFF' ? 'bg-indigo-500 text-heading' : 'text-muted hover:text-heading'
             }`}
@@ -181,8 +182,11 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-line bg-surface">
-        <div className="max-h-[68vh] overflow-y-auto">
+      <button className="fm-btn md:hidden" aria-expanded={fullTable} onClick={()=>setFullTable(!fullTable)}>
+        {fullTable?'Compact rankings':'Show all columns'}
+      </button>
+      <div className="rank-list overflow-hidden rounded-lg border border-line bg-surface" data-sort={sortBy} data-full={fullTable}>
+        <div aria-label="Rankings table" tabIndex={0} className="max-h-[68vh] overflow-auto">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 z-10 border-b border-line bg-inset text-[10px] font-bold uppercase text-muted">
               <tr>
@@ -206,6 +210,8 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                   <tr
                     key={nat.id}
                     onClick={() => onInspectNation(nat.id)}
+                    tabIndex={0}
+                    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onInspectNation(nat.id)}}}
                     className={`cursor-pointer transition hover:bg-raised ${
                       !nat.active ? 'opacity-50' : ''
                     }`}

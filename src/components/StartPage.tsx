@@ -1,3 +1,4 @@
+import {Brand,PitchArt} from './Brand';
 import {ThemeToggle} from './ThemeToggle';
 import React, { useMemo, useState } from 'react';
 import {
@@ -31,6 +32,7 @@ import {
 import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
 
 interface StartPageProps {
+  saveButton: React.ReactNode;
   existingState: TimelineState | null;
   hasSavedSession: boolean;
   onContinueExisting: () => void;
@@ -89,6 +91,7 @@ const DEFAULT_START_SETTINGS: SimSettings = {
 };
 
 export const StartPage: React.FC<StartPageProps> = ({
+  saveButton,
   existingState,
   hasSavedSession,
   onContinueExisting,
@@ -107,7 +110,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   );
   const [settings, setSettings] = useState<SimSettings>(DEFAULT_START_SETTINGS);
 
-  const clampedYear = Math.max(1904, Math.min(2027, customYear || 2026));
+  const clampedYear = Math.max(1904, Math.min(2027, Math.trunc(customYear) || 2026));
   const effectiveAll211 = clampedYear >= 1993 && all211Immediate;
 
   const selectedPreset = useMemo(
@@ -172,71 +175,42 @@ export const StartPage: React.FC<StartPageProps> = ({
     : 0;
 
   return (
-    <div className="min-h-screen bg-canvas text-heading">
+    <div className="launch-page min-h-screen text-heading">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {/* Top Hero Header */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-accent/50 bg-accent/15 shadow-lg shadow-[#7c5cff]/10">
-              <Trophy className="h-6 w-6 text-accent-ink" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
-                  Chronicle Pitch
-                </h1>
-                <span className="rounded border border-accent/40 bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
-                  Alternate Football Simulator
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs text-muted">
-                Choose your launch year, historical or alternate mode, competition formats, and simulation engine parameters.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <ThemeToggle/>
-            {onOpenUpdateLogs && (
-              <button
-                type="button"
-                onClick={onOpenUpdateLogs}
-                className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-accent hover:text-heading"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-accent-ink" />
-                <span>Update Logs{currentVersion ? ` (${formatVersionBadge(currentVersion)})` : ''}</span>
-                {hasUnreadUpdates && (
-                  <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-ink">
-                    NEW
-                  </span>
-                )}
-              </button>
-            )}
-            <label className="flex cursor-pointer items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-accent hover:text-heading">
-              <Upload className="h-3.5 w-3.5" />
-              Import Save (.json)
-              <input
-                type="file"
-                accept=".json"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) onImportJson(file);
-                }}
-              />
+        <header className="start-header">
+          <Brand/>
+          <div>
+            <ThemeToggle compact/>
+            {onOpenUpdateLogs&&<button className="fm-btn" onClick={onOpenUpdateLogs} title="Update Logs">
+              <Sparkles size={15}/>{currentVersion&&formatVersionBadge(currentVersion)}{hasUnreadUpdates&&<i/>}
+            </button>}
+            {saveButton}
+            <label className="fm-btn relative">
+              <Upload size={15}/> Import save
+              <input type="file" accept=".json" className="absolute inset-0 w-full opacity-0 cursor-pointer"
+                onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f) onImportJson(f)}}/>
             </label>
           </div>
-        </div>
+        </header>
+        <section className="start-hero">
+          <PitchArt/>
+          <div>
+            <small>International football simulator</small>
+            <h1>{launchMode==='PRESET'?selectedPreset.name:'Start a new timeline'}</h1>
+            <p>{previewData.count} active nations · {launchMode==='PRESET'?selectedPreset.startYear:clampedYear}</p>
+            <button onClick={handleLaunch}><Play size={16} fill="currentColor"/>Launch {launchMode==='PRESET'?selectedPreset.startYear:clampedYear} Simulation</button>
+          </div>
+        </section>
 
         {/* Resume Saved Timeline Banner */}
         {hasSavedSession && existingState && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5">
+          <div className="resume-row mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-ink" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-ink">
-                    Saved Timeline Available
+                    Your timeline
                   </span>
                   <span className="rounded bg-inset px-2 py-0.5 font-mono-num text-[11px] font-bold text-amber-ink">
                     Year {existingState.currentYear}
@@ -275,7 +249,7 @@ export const StartPage: React.FC<StartPageProps> = ({
               <div className="fm-header-bar -mx-4 -mt-4 mb-4 flex flex-wrap items-center justify-between gap-2 rounded-t-lg px-4 py-2.5">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
                   <Calendar className="h-3.5 w-3.5 text-accent-ink" />
-                  1. Launch Date &amp; Starting Era
+                  Starting era
                 </div>
                 <div className="flex gap-1 rounded bg-canvas p-0.5">
                   <button
@@ -298,7 +272,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                         : 'text-muted hover:text-heading'
                     }`}
                   >
-                    Curated Scenarios ({SCENARIO_PRESETS.length})
+                    Scenarios ({SCENARIO_PRESETS.length})
                   </button>
                 </div>
               </div>
@@ -308,10 +282,10 @@ export const StartPage: React.FC<StartPageProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="text-sm font-bold text-heading">
-                        Start in Any FIFA-Era Year (1904–2027)
+                        Choose a year from 1904 to 2027
                       </div>
                       <p className="text-xs text-muted">
-                        Historical borders, FIFA memberships, Elo ratings, squads, and past honors calibrate automatically to your chosen year.
+                        Borders, memberships, ratings, squads and trophies follow the year you choose.
                       </p>
                     </div>
                     <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono-num text-xs font-bold text-emerald-ink">
@@ -345,7 +319,7 @@ export const StartPage: React.FC<StartPageProps> = ({
 
                   <div>
                     <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
-                      Quick-Jump Milestones
+                      Milestone years
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {QUICK_YEARS.map((y) => (
@@ -438,7 +412,7 @@ export const StartPage: React.FC<StartPageProps> = ({
             <div className="fm-panel rounded-lg p-4">
               <div className="fm-header-bar -mx-4 -mt-4 mb-4 flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-muted">
                 <Sparkles className="h-3.5 w-3.5 text-amber-ink" />
-                2. Competition Modes &amp; Format Overrides
+                Competitions &amp; formats
               </div>
 
               <div className="grid gap-3.5 sm:grid-cols-2">
@@ -448,7 +422,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </label>
                   <select
                     aria-label="Qualification Mode"
-                    value={settings.qualificationFormatMode ?? 'ERA_AUTO'}
+                    value={(settings.qualificationFormatMode ?? 'ERA_AUTO')}
                     onChange={(e) =>
                       updateSetting(
                         'qualificationFormatMode',
@@ -654,7 +628,7 @@ export const StartPage: React.FC<StartPageProps> = ({
             <div className="fm-panel rounded-lg p-4">
               <div className="fm-header-bar -mx-4 -mt-4 mb-4 flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-muted">
                 <Globe2 className="h-3.5 w-3.5 text-emerald-ink" />
-                3. Historical &amp; What-If Rules
+                History &amp; world rules
               </div>
 
               <div className="space-y-2.5 text-xs">
@@ -767,7 +741,7 @@ export const StartPage: React.FC<StartPageProps> = ({
               <div className="fm-header-bar -mx-4 -mt-4 mb-4 flex items-center justify-between rounded-t-lg px-4 py-2.5">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
                   <Sliders className="h-3.5 w-3.5 text-accent-ink" />
-                  4. Match Engine &amp; Host Drift
+                  Match engine
                 </div>
                 <button
                   type="button"
@@ -790,7 +764,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     </span>
                   </div>
                   <input
-                    type="range"
+                    type="range" aria-label="Historical host drift"
                     min={0}
                     max={100}
                     value={settings.historicalDrift}
@@ -815,7 +789,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     </span>
                   </div>
                   <input
-                    type="range"
+                    type="range" aria-label="Annual rating drift"
                     min={0}
                     max={100}
                     value={settings.strengthDriftRate ?? 45}
@@ -836,7 +810,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     </span>
                   </div>
                   <input
-                    type="range"
+                    type="range" aria-label="Upset factor"
                     min={0}
                     max={100}
                     value={settings.chaosLevel}
@@ -856,7 +830,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       </span>
                     </div>
                     <input
-                      type="range"
+                      type="range" aria-label="Host advantage"
                       min={0}
                       max={150}
                       step={5}
@@ -876,7 +850,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       </span>
                     </div>
                     <input
-                      type="range"
+                      type="range" aria-label="Scoring rate"
                       min={0.6}
                       max={1.6}
                       step={0.05}
@@ -932,10 +906,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   : `Custom ${clampedYear} Timeline${effectiveAll211 ? ' · All 211 Nations' : ''}`}
               </div>
               <div className="text-[11px] text-muted">
-                {previewData.count} active nations · Qualifiers:{' '}
-                {settings.qualificationFormatMode ?? 'ERA_AUTO'} · Finals:{' '}
-                {settings.finalsFormatOverride ?? 'ERA_DEFAULT'} · Tiebreaker:{' '}
-                {settings.tiebreakerOverride ?? 'ERA_AUTO'}
+                {previewData.count} active nations · {(settings.disabledCompetitions??[]).length} competitions hidden
               </div>
             </div>
           </div>
@@ -943,7 +914,7 @@ export const StartPage: React.FC<StartPageProps> = ({
           <button
             type="button"
             onClick={handleLaunch}
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-[#7c5cff]/25 transition hover:bg-accent-hover"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-accent-hover"
           >
             <Play className="h-4 w-4 fill-current" />
             <span>

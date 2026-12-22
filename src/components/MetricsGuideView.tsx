@@ -81,19 +81,19 @@ export const MetricsGuideView: React.FC<MetricsGuideViewProps> = ({ settings }) 
             className="flex flex-col justify-between rounded-lg border border-line bg-surface p-4"
           >
             <div>
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <span className="rounded bg-raised px-2 py-0.5 text-[10px] font-bold uppercase text-accent-ink">
                     {m.category.replace('_', ' ')}
                   </span>
                   <h3 className="mt-1.5 text-sm font-bold text-heading">{m.name}</h3>
                 </div>
-                <span className="shrink-0 rounded border border-line bg-inset px-2 py-0.5 font-mono-num text-[10px] font-semibold text-emerald-ink">
+                <span className="max-w-full break-words rounded border border-line bg-inset px-2 py-0.5 font-mono-num text-[10px] font-semibold text-emerald-ink">
                   {m.range}
                 </span>
               </div>
 
-              <div className="mt-2.5 rounded-md border border-line bg-canvas px-3 py-2 font-mono-num text-[11px] text-amber-ink">
+              <div className="mt-2.5 break-words rounded-md border border-line bg-canvas px-3 py-2 font-mono-num text-[11px] text-amber-ink">
                 {m.formula}
               </div>
 

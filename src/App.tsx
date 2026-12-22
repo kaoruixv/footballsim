@@ -1,3 +1,4 @@
+import {processEventsUpToYear} from './engine/calendarAdvance';
 import {competitionMode} from './engine/competitionFormats';
 import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
@@ -22,13 +23,12 @@ import { ensureHostExpansionStadiums, setActiveCustomStadiums } from './data/sta
 import {
   CustomTournamentModal,
   loadGlobalCustomTemplates,
-  saveGlobalCustomTemplates,
 } from './components/CustomTournamentModal';
 import { CURRENT_APP_VERSION, UPDATE_LOG_STORAGE_KEY } from './data/changelog';
 import { SCENARIO_PRESETS } from './data/scenarios';
-import { applyStartSaveEloSwing } from './data/historicalStrengths';
+import {useTimeline} from './save/useTimeline';
+import {FastForward} from './components/FastForward';
 import {
-  computeAnnualPlayerRatingUpdates,
   setActivePlayerRatingOffsets,
 } from './engine/squads';
 import {
@@ -49,7 +49,6 @@ import {
   advanceFinalsSecondGroupStage,
   advanceQualificationZoneRound,
   startRecordedStage,
-  applyAnnualEloDrift,
   applyDisciplinaryCardUpdates,
   applyGeopoliticalEvent,
   applyMatchPrestigeBoost,
@@ -87,7 +86,6 @@ import {
   simulateTournamentMatchesUpToYear,
   swapFinalsGroupTeams,
   swapQualificationZoneTeams,
-  syncFifaAffiliations,
 } from './engine/simulator';
 import {
   getScheduledActivitiesForYear,
@@ -98,74 +96,6 @@ import {
 } from './engine/schedule';
 import { getHistoricalQualifyingDraw, getHistoricalFinalsDraw } from './data/historicalDraws';
 import { createCustomYearState } from './engine/worldBuilder';
-
-const STORAGE_KEY = 'chronicle_pitch_state_v6';
-
-function normalizeTimelineState(raw: TimelineState): TimelineState {
-  if (raw.nations?.china) raw.nations.china = {...raw.nations.china, name:raw.currentYear < 1949 ? 'China' : 'China PR'};
-  const s = raw.settings ?? ({} as Partial<SimSettings>);
-  return {
-    ...raw,
-    nations: Object.fromEntries(Object.entries(raw.nations).map(([id,n]) =>
-      [id, ((id==='eritrea' && n.bannedUntilYear===2027) || (id==='north_korea' && n.bannedUntilYear===2023)) ? {...n,bannedUntilYear:undefined} : n])) ,
-    startYear: raw.startYear ?? SCENARIO_PRESETS.find(p=>p.id===raw.scenarioId)?.startYear ?? (raw.scenarioId?.match(/^custom_(\d{4})$/) ? Number(raw.scenarioId.slice(7)) : undefined) ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    currentYear: Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    events: (raw.events ?? []).filter(e=>!['m_eritrea_forfeit_2023','m_north_korea_forfeit_2021'].includes(e.id)),
-    tournaments: Array.isArray(raw.tournaments) ? raw.tournaments : [],
-    ongoingTournaments: Array.isArray(raw.ongoingTournaments) ? raw.ongoingTournaments : [],
-    chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [],
-    activeTournament: raw.activeTournament ?? null,
-    customTemplates: Array.isArray(raw.customTemplates) ? raw.customTemplates : loadGlobalCustomTemplates(),
-    customStadiums: Array.isArray(raw.customStadiums) ? raw.customStadiums : [],
-    settings: {
-      ...s,
-      chaosLevel: typeof s.chaosLevel === 'number' ? s.chaosLevel : 20,
-      hostAdvantage: typeof s.hostAdvantage === 'number' ? s.hostAdvantage : 48,
-      goalRateMultiplier: typeof s.goalRateMultiplier === 'number' ? s.goalRateMultiplier : 1.0,
-      worldCupSize:
-        s.worldCupSize === 4 ||
-        s.worldCupSize === 8 ||
-        s.worldCupSize === 12 ||
-        s.worldCupSize === 16 ||
-        s.worldCupSize === 24 ||
-        s.worldCupSize === 32 ||
-        s.worldCupSize === 48 ||
-        s.worldCupSize === 64 ||
-        s.worldCupSize === 96 ||
-        s.worldCupSize === 128
-          ? s.worldCupSize
-          : 16,
-      useHistoricalSize: s.useHistoricalSize ?? true,
-      autoJoinByFifaYear: s.autoJoinByFifaYear ?? true,
-      historicalDrift: typeof s.historicalDrift === 'number' ? s.historicalDrift : 35,
-      eraDisparityScaling: s.eraDisparityScaling ?? true,
-      qualificationFormatMode: s.qualificationFormatMode ?? 'ERA_AUTO',
-      strictCompetitionCycles: s.strictCompetitionCycles ?? true,
-      strengthDriftRate: typeof s.strengthDriftRate === 'number' ? s.strengthDriftRate : 45,
-      eloMeanReversion: s.eloMeanReversion ?? true,
-      worldCupSizeMode: s.worldCupSizeMode,
-      customWcExpansion: s.customWcExpansion,
-      disabledCompetitions: Array.isArray(s.disabledCompetitions) ? s.disabledCompetitions : [],
-      autoSimDisabledToArchive: s.autoSimDisabledToArchive ?? true,
-    },
-  };
-}
-
-function loadInitialState(): TimelineState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as TimelineState;
-      if (parsed && parsed.nations && parsed.currentYear) {
-        return normalizeTimelineState(parsed);
-      }
-    }
-  } catch {
-    // ignore corrupted storage
-  }
-  return createInitialState(SCENARIO_PRESETS[1]);
-}
 
 function downloadText(filename: string, content: string, mime = 'text/plain') {
   const blob = new Blob([content], { type: mime });
@@ -178,14 +108,19 @@ function downloadText(filename: string, content: string, mime = 'text/plain') {
 }
 
 export default function App() {
-  const [state, setState] = useState<TimelineState>(loadInitialState);
-  const [showStartPage, setShowStartPage] = useState<boolean>(true);
-  const [hasSavedSession, setHasSavedSession] = useState<boolean>(() => {
-    try {
-      return Boolean(localStorage.getItem(STORAGE_KEY));
-    } catch {
-      return false;
-    }
+  const [showStartPage, setShowStartPage] = useState(true);
+  const [preview,setPreview]=useState(false);
+  const timeline=useTimeline(()=>{
+    setScenarioModalOpen(false);
+    setLatestHostVote(null);
+    setShowStartPage(false);
+    setActiveScreen('TOURNAMENT');
+  },()=>handleExportMarkdown());
+  const {state,hasSession:hasSavedSession,restore:handleImportJson}=timeline;
+  // Manual edits start a new branch from the last committed year.
+  const setState:React.Dispatch<React.SetStateAction<TimelineState>>=action=>timeline.setState(previous=>{
+    const next=typeof action==='function'?action(previous):action;
+    return previous.forward && next!==previous ? {...next,forward:undefined} : next;
   });
   const [activeScreen, setActiveScreen] = useState<NavScreen>('TOURNAMENT');
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
@@ -203,15 +138,7 @@ export default function App() {
       return null;
     }
   });
-  const [showUpdateLog, setShowUpdateLog] = useState<boolean>(() => {
-    try {
-      const hasSave = Boolean(localStorage.getItem(STORAGE_KEY));
-      const seen = localStorage.getItem(UPDATE_LOG_STORAGE_KEY);
-      return hasSave && seen !== CURRENT_APP_VERSION;
-    } catch {
-      return false;
-    }
-  });
+  const [showUpdateLog,setShowUpdateLog]=useState(false);
   const hasUnreadUpdates = lastSeenVersion !== CURRENT_APP_VERSION;
   const handleAcknowledgeUpdates = () => {
     try {
@@ -235,22 +162,6 @@ export default function App() {
     setActiveTiebreakerOverride(state.settings.tiebreakerOverride ?? 'ERA_AUTO');
   }, [state.settings.tiebreakerOverride]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      try {
-        const trimmed: TimelineState = {
-          ...state,
-          tournaments: state.tournaments.slice(-8),
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
-      } catch {
-        // ignore quota errors
-      }
-    }
-  }, [state]);
-
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
@@ -268,84 +179,18 @@ export default function App() {
     return out;
   };
 
-  const processEventsUpToYear = (draft: TimelineState, targetYear: number): TimelineState => {
-    let nations = draft.nations;
-    const chronicle = [...draft.chronicle];
-    const events = draft.events.map((ev) => {
-      if (['m_ww2_1940','m_postww2_ban_1950','m_baltic_annex_1940','m_anschluss_1938'].includes(ev.id) && draft.settings.ignoreWw2Pause && !(ev.id === 'm_baltic_annex_1940' && targetYear >= 1945)) return ev;
-      if (ev.enabled && !ev.triggered && ev.year <= targetYear) {
-        const event = draft.settings.ignoreWw2Pause && ev.id === 'm_baltic_annex_1940'
-          ? {...ev,year:1945,title:'Baltic settlement',description:'The fictional 1945 settlement transfers the Baltic associations into the Soviet federation.'} : ev;
-        const res = applyGeopoliticalEvent(event, nations);
-        nations = res.updatedNations;
-        chronicle.push(res.chronicleEntry);
-        return { ...ev, triggered: true };
-      }
-      return ev;
-    });
-
-    if ((draft.startYear ?? draft.currentYear) <= 1918 && targetYear >= 1918 &&
-        events.some(e => e.id === 'm_ww1_1914' && e.enabled) &&
-        !chronicle.some(entry => entry.id === 'wc_1918_cancelled')) {
-      chronicle.push({id:'wc_1918_cancelled',year:1918,kind:'MILESTONE',title:'1918 World Cup cancelled',summary:'World War I interrupted the four-year tournament cycle.'});
-    }
-    if (draft.settings.ignoreWw2Pause && targetYear >= 1945 && (draft.startYear ?? draft.currentYear) <= 1949 && !chronicle.some(c=>c.id==='revolution_1945')) {
-      chronicle.push({id:'revolution_1945',year:1945,kind:'MILESTONE',title:'German revolution',summary:'A provisional government takes office. The national team suspends play pending the 1949 settlement.'});
-    }
-    if (targetYear >= 1945 && targetYear < 1949 && nations.germany?.active) {
-      nations = {...nations, germany: {...nations.germany, active:false}};
-    }
-    const synced = syncFifaAffiliations(nations, targetYear, draft.settings.autoJoinByFifaYear, undefined, draft.settings.ignoreWw2Pause);
-    nations = synced.updatedNations;
-    if (synced.newlyJoined.length > 0) {
-      const sample = synced.newlyJoined
-        .slice(0, 6)
-        .map((n) => `[${n.code}] ${n.name}`)
-        .join(', ');
-      const extra =
-        synced.newlyJoined.length > 6 ? ` +${synced.newlyJoined.length - 6} more` : '';
-      chronicle.push({
-        id: `fifa_join_${targetYear}_${Date.now()}`,
-        year: targetYear,
-        kind: 'MILESTONE',
-        title: `${synced.newlyJoined.length} Nation${synced.newlyJoined.length > 1 ? 's' : ''} Join FIFA`,
-        summary: `New FIFA affiliations up to ${targetYear}: ${sample}${extra}.`,
-      });
-    }
-
-    const startDriftFrom = draft.lastDriftYear ?? targetYear;
-    let playerRatingOffsets = draft.playerRatingOffsets ?? {};
-    if (targetYear > startDriftFrom) {
-      const yearTournaments = [
-        ...draft.tournaments,
-        ...(draft.ongoingTournaments ?? []),
-        ...(draft.activeTournament ? [draft.activeTournament] : []),
-      ].filter(t=>t.type!=='CUSTOM' || t.customConfig?.affectRatings!==false);
-      for (let y = startDriftFrom + 1; y <= targetYear; y++) {
-        const saveStartYear = draft.startYear ?? draft.tournaments[0]?.year ?? startDriftFrom;
-        const drifted = applyAnnualEloDrift(nations, y, draft.settings, saveStartYear);
-        nations = drifted.updatedNations;
-        playerRatingOffsets = computeAnnualPlayerRatingUpdates(
-          yearTournaments,
-          y - 1,
-          playerRatingOffsets
-        );
-      }
-      setActivePlayerRatingOffsets(playerRatingOffsets);
-    }
-
-    return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets };
-  };
-
   const handleSelectScenario = (preset: ScenarioPreset, customSettings?: SimSettings) => {
     const base = createInitialState(preset);
+    base.customStadiums??=[];
+    base.ongoingTournaments??=[];
+    base.customTemplates=state.customTemplates??loadGlobalCustomTemplates();
     setState(
       customSettings
         ? { ...base, settings: { ...base.settings, ...customSettings },
             events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
     );
-    setHasSavedSession(true);
+
     setShowStartPage(false);
     setLatestHostVote(null);
     setActiveScreen('TOURNAMENT');
@@ -359,13 +204,16 @@ export default function App() {
   ) => {
     const clamped = Math.max(1904, Math.min(2100, year));
     const base = createCustomYearState(clamped, { all211Immediate, disableWw2: customSettings?.ignoreWw2Pause });
+    base.customStadiums??=[];
+    base.ongoingTournaments??=[];
+    base.customTemplates=state.customTemplates??loadGlobalCustomTemplates();
     setState(
       customSettings
         ? { ...base, settings: { ...base.settings, ...customSettings },
             events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
     );
-    setHasSavedSession(true);
+
     setShowStartPage(false);
     setLatestHostVote(null);
     setActiveScreen('TOURNAMENT');
@@ -623,7 +471,7 @@ export default function App() {
 
   const handleAdvanceYear = (delta: number) => {
     setState((prev) => {
-      const nextYear = prev.currentYear + delta;
+      const nextYear = Math.min(2100,prev.currentYear + delta);
       const simmed =
         delta > 0
           ? autoSimDisabledCompetitionsForYears(prev, prev.currentYear, nextYear - 1)
@@ -665,99 +513,6 @@ export default function App() {
     } else {
       showToast('No enabled scheduled competitions in the next 20 years.');
     }
-  };
-
-  const handleSimDecade = () => {
-    setState((prev) => {
-      let cur: TimelineState = { ...prev, activeTournament: null };
-      const endYear = cur.currentYear + 12;
-      let count = 0;
-      const autoCycleComps = new Set<CompetitionType>([
-        'WORLD_CUP',
-        'EUROS',
-        'COPA_AMERICA',
-        'AFCON',
-        'ASIAN_CUP',
-        'GOLD_CUP',
-        'OFC_CUP',
-        'NATIONS_LEAGUE',
-        'OLYMPICS',
-      ]);
-
-      for (let y = cur.currentYear; y < endYear; y++) {
-        cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
-
-        const warActive = cur.events.some(
-            (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
-          );
-        if (warActive && y !== 1914) continue;
-
-        
-        const scheduled = getScheduledCompetitionsForYear(
-          y,
-          cur.scenarioId,
-          Boolean(cur.settings.disableNationsLeague),
-          cur.startYear, cur.settings.ignoreWw2Pause, cur.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false)
-        ).filter((c) => !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause));
-        for (const comp of scheduled) {
-          if (warActive && comp !== 'WORLD_CUP') continue;
-          const enabledInCal = isCompetitionEnabledInSettings(comp, cur.settings);
-          if (!enabledInCal && cur.settings.autoSimDisabledToArchive === false) continue;
-          if (enabledInCal && !autoCycleComps.has(comp)) continue;
-          if (cur.tournaments.some((tr) => tr.year === y && tr.type === comp)) continue;
-          const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
-          const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
-          const explicitSz =
-            comp === 'WORLD_CUP'
-              ? resolveWorldCupSizeForYear(y, activeCount, cur.settings)
-              : undefined;
-          const res = runFullTournamentInstant(
-            y,
-            comp,
-            cur.nations,
-            cur.settings,
-            undefined,
-            competitionSupportsQualifiersInYear(comp, y),
-            recentHosts,
-            competitionMode(cur,comp,y,'SEEDED_POTS'),
-            explicitSz,
-            [],
-            cur.tournaments
-          );
-          if (res) {
-            count++;
-            cur = {
-              ...cur,
-              nations: res.updatedNations,
-              tournaments: [...cur.tournaments, res.tournament],
-              chronicle: enabledInCal
-                ? [
-                    ...cur.chronicle,
-                    {
-                      id: `t_log_${res.tournament.id}`,
-                      year: res.tournament.year,
-                      kind: 'TOURNAMENT',
-                      title: res.tournament.name,
-                      summary: res.tournament.headline,
-                      tournamentId: res.tournament.id,
-                      competitionType: res.tournament.type,
-                      championId: res.tournament.championId ?? undefined,
-                      runnerUpId: res.tournament.runnerUpId ?? undefined,
-                      hostId: res.tournament.hostId,
-                      hostIds: getTournamentHostIds(res.tournament),
-                      highlights: res.tournament.highlights,
-                    },
-                  ]
-                : cur.chronicle,
-            };
-          }
-        }
-      }
-
-      cur = processEventsUpToYear({ ...cur, currentYear: endYear }, endYear);
-      showToast(`Fast-forwarded to ${endYear} (${count} scheduled tournaments simulated)`);
-      return cur;
-    });
   };
 
   const handleSimQualMatchday = (zoneIndex: number, fixtureId?:string, day?:number) => {
@@ -1426,22 +1181,13 @@ export default function App() {
     });
   };
 
-  const handleSaveCustomTemplate = (template: CustomTournamentTemplate) => {
-    setState((prev) => {
-      const existing = prev.customTemplates ?? [];
-      const next = existing.some((t) => t.id === template.id)
-        ? existing.map((t) => (t.id === template.id ? template : t))
-        : [...existing, template];
-      saveGlobalCustomTemplates(next);
-      return { ...prev, customTemplates: next };
-    });
-    showToast(`Saved template "${template.name}"`);
+  const handleSaveCustomTemplate = (batch: CustomTournamentTemplate[]) => {
+    setState(prev=>({...prev,customTemplates:[...prev.customTemplates??[],...batch]}));
   };
 
   const handleDeleteCustomTemplate = (templateId: string) => {
     setState((prev) => {
       const next = (prev.customTemplates ?? []).filter((t) => t.id !== templateId);
-      saveGlobalCustomTemplates(next);
       return { ...prev, customTemplates: next };
     });
   };
@@ -1451,7 +1197,6 @@ export default function App() {
       const next = (prev.customTemplates ?? []).map((t) =>
         t.id === templateId ? { ...t, enabled: !t.enabled } : t
       );
-      saveGlobalCustomTemplates(next);
       return { ...prev, customTemplates: next };
     });
   };
@@ -2020,35 +1765,6 @@ export default function App() {
     if (redrawMsg) showToast(redrawMsg);
   };
 
-  const handleExportJson = () => {
-    downloadText(
-      `chronicle-pitch-${state.scenarioId}-${state.currentYear}.json`,
-      JSON.stringify(state, null, 2),
-      'application/json'
-    );
-    showToast('Saved timeline JSON backup');
-  };
-
-  const handleImportJson = (file: File) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result)) as TimelineState;
-        if (parsed && parsed.nations && parsed.currentYear) {
-          const normalized = normalizeTimelineState(parsed);
-          // Import restores the saved ratings for reproducible decision branches.
-          setState(normalized);
-          setHasSavedSession(true);
-          setShowStartPage(false);
-          showToast(`Imported timeline: ${normalized.scenarioName} (${normalized.currentYear})`);
-        }
-      } catch {
-        showToast('Invalid JSON save file.');
-      }
-    };
-    reader.readAsText(file);
-  };
-
   const activeNationsCount = Object.values(state.nations).filter((n) => n.active).length;
   const archiveTournament = archiveTournamentId
     ? state.tournaments.find((t) => t.id === archiveTournamentId) ?? null
@@ -2103,20 +1819,15 @@ export default function App() {
     continueLabel = 'Next Year (+1Y)';
   }
 
+  if(!timeline.ready) return <div className="loading-screen" role="status">Opening timeline…</div>;
   if (showStartPage) {
     return (
       <>
-        <StartPage
+        {timeline.controls}
+        <StartPage saveButton={timeline.trigger}
           existingState={state}
           hasSavedSession={hasSavedSession}
-          onContinueExisting={() => {
-            setState((prev) => {
-              const nations = cloneNations(prev.nations);
-              applyStartSaveEloSwing(nations, 6);
-              return { ...prev, nations };
-            });
-            setShowStartPage(false);
-          }}
+          onContinueExisting={() => setShowStartPage(false)}
           onLaunchScenario={handleSelectScenario}
           onLaunchCustomYear={handleStartCustomYear}
           onImportJson={handleImportJson}
@@ -2169,23 +1880,30 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
+        {timeline.controls}
+        {preview&&<FastForward state={state} checkpoint={timeline.checkpoint} error={timeline.error} saving={timeline.saving}
+          close={notice=>{setPreview(false);if(notice)showToast(notice)}}/>}
         <TopBar
           state={state}
           activeScreen={activeScreen}
           onOpenStartPage={() => {
-            setHasSavedSession(true);
+
             setShowStartPage(true);
           }}
           onOpenScenarios={() => setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
           onJumpToNextEvent={handleJumpToNextEvent}
-          onSimDecade={handleSimDecade}
+          onSimDecade={()=>setPreview(true)}
           onContinueAction={continueAction}
           continueLabel={continueLabel}
-          onExportMarkdown={handleExportMarkdown}
-          onExportJson={handleExportJson}
+          saveButton={timeline.trigger}
         />
 
+        {state.forward&&!preview&&<div className="recovery-strip">
+          Paused at {state.currentYear} · Target {state.forward.end}
+          <button className="fm-btn" onClick={()=>setPreview(true)}>Resume fast-forward</button>
+          <button className="fm-btn" onClick={()=>setState(prev=>({...prev,forward:undefined}))}>End run here</button>
+        </div>}
         <main className="flex-1 pb-12">
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView

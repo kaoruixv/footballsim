@@ -1,95 +1,136 @@
-import { venueLabel } from '../data/stadiums';
-import {matchHighlights,liveMatchStats} from '../engine/matchEvents';
+import {venueLabel} from '../data/stadiums';
+import {ArrowLeftRight,Award,CircleDot,Flag,HeartPulse,Pause,Play,SkipForward,Target,X} from 'lucide-react';
+import {matchHighlights,liveMatchStats,type MatchHighlight} from '../engine/matchEvents';
 import {matchDuration} from '../engine/matchDuration';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import type {Match,Nation} from '../types';
 import {NationFlag} from './NationFlag';
 
-type Highlight = {minute:number; text:string; teamId?:string};
+type Fixture={match:Match; nations:Record<string,Nation>};
+const score=(m:Match,id:string|null,time:number)=>(m.goals??[]).filter(g=>g.teamId===id&&g.minute<=time).length;
+const important=(event:MatchHighlight)=>!['save','wide','corner'].includes(event.kind);
 
-export function MatchPlayback({match,nations,competition,year,close,remaining}:{
-  match:Match; nations:Record<string,Nation>; competition:string; year:number; close:()=>void; remaining?:()=>void;
-}) {
+function highlights(m:Match){
+  const end=matchDuration(m);
+  const events:MatchHighlight[]=[
+    {minute:0,label:'Kickoff',kind:'period'},
+    {minute:46,label:'Second half',kind:'period'},
+    ...matchHighlights(m),
+    {minute:45,label:'Half-time · '+score(m,m.homeId,45)+'–'+score(m,m.awayId,45),kind:'period'},
+    {minute:end,label:(m.wentToExtraTime?'After extra time':'Full-time')+' · '+m.homeScore+'–'+m.awayScore,kind:'period'},
+  ];
+  if(m.wentToExtraTime) events.unshift({minute:91,label:'Extra time',kind:'period'});
+  m.shootout?.forEach((k,i)=>events.push({minute:end+i+1,teamId:k.teamId,kind:'shootout',label:'Penalty '+k.outcome,player:k.taker}));
+  return events.sort((a,b)=>a.minute-b.minute);
+}
+
+export function MatchFeed({match,nations,year,events=highlights(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
+  const end=matchDuration(match);
+  return <ol className="match-feed">{[...events].reverse().map((e,i)=>{
+    if(!e.teamId) return <li className="period" key={i}>{e.label}</li>;
+    const Icon=e.kind==='substitution'?ArrowLeftRight:e.kind==='corner'?Flag:e.kind==='injury'?HeartPulse:e.kind==='goal'?CircleDot:Target;
+    return <li key={i} data-event={e.kind}>
+      <time>{e.minute>end?'P'+(e.minute-end):e.minute+'′'}</time>
+      {['yellow','red'].includes(e.kind)?<i/>:<Icon size={17}/>}
+      <div><b>{e.player}</b> <span>{e.label}</span>{e.detail&&<small>{e.detail}</small>}</div>
+      <span className="team-tag">{nations[e.teamId]?.code}<NationFlag nation={nations[e.teamId]} year={year} size="xs"/></span>
+    </li>;
+  })}</ol>;
+}
+
+export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number}){
+  const end=matchDuration(match);
+  const stats=match.stats;
+  if(!stats) return null;
+  const award=stats.manOfTheMatch;
+  const rows=liveMatchStats(match,Math.min(end,tick),end);
+  if(tick>=end&&Number.isFinite(stats.homeXg)&&Number.isFinite(stats.awayXg))
+    rows.splice(1,0,{label:'Expected goals',home:stats.homeXg,away:stats.awayXg});
+  return <section className="match-numbers" aria-label="Live match statistics">
+    <header><span>{nations[match.homeId!]?.code}</span>Match stats<span>{nations[match.awayId!]?.code}</span></header>
+    {rows.map(({home,away,label})=>{
+      const total=(home??0)+(away??0);
+      const format=(n:number|null)=>n==null?'—':label==='Expected goals'?n.toFixed(2):n+(label==='Possession %'?'%':'');
+      return <div className="comparison" key={label}>
+        <div><b>{format(home)}</b>{label.replace(' %','')}<b>{format(away)}</b></div>
+        <div aria-hidden="true">{total>0&&<><i style={{width:(home??0)/total*100+'%'}}/><i style={{width:(away??0)/total*100+'%'}}/></>}</div>
+      </div>;
+    })}
+    {tick>=end+(match.shootout?.length??0)&&award&&<div className="match-award">
+      <Award size={22}/><div>Player of the match<b>{award.name} · {nations[award.teamId]?.code}</b>
+      <small>{award.reason}</small></div><strong>{award.rating}</strong>
+    </div>}
+    {stats.attendance>0&&!match.venueId?.startsWith('nat_ground_')&&<small>Attendance · {stats.attendance.toLocaleString()}</small>}
+  </section>;
+}
+
+export function MatchPlayback({match,nations,competition,year,close,remaining}:Fixture&{
+  competition:string;year:number;close:()=>void;remaining?:()=>void;
+}){
   const dialog=useRef<HTMLDialogElement>(null);
   const [tick,setTick]=useState(0);
   const [speed,setSpeed]=useState(1);
   const [paused,setPaused]=useState(false);
-  const goals=match.goals ?? [];
+  const [view,setView]=useState<'Highlights'|'All events'|'Stats'>('Highlights');
+  const events=useMemo(()=>highlights(match),[match]);
   const end=matchDuration(match);
-  const kicks=match.shootout ?? [];
+  const kicks=match.shootout??[];
   const finish=end+kicks.length;
-  const minute=Math.min(tick,end);
   const complete=tick>=finish;
-  const home=nations[match.homeId!], away=nations[match.awayId!];
-  const score=(id:string|null,time:number)=>goals.filter(g=>g.teamId===id && g.minute<=time).length;
-  const events:Highlight[]=[
-    {minute:0,text:'First half · Kickoff'},
-    {minute:46,text:'Second half · Kickoff'},
-    ...(match.wentToExtraTime?[{minute:91,text:'Extra time · Kickoff'}]:[]),
-    ...matchHighlights(match),
-    {minute:45,text:'Half-time · '+score(match.homeId,45)+'–'+score(match.awayId,45)},
-    {minute:end,text:'Full-time · '+match.homeScore+'–'+match.awayScore},
-    ...kicks.map((k,i)=>({minute:end+i+1,teamId:k.teamId,text:'Shootout · '+k.taker+' · '+k.outcome})),
-  ].sort((a,b)=>a.minute-b.minute);
+  const home=nations[match.homeId!],away=nations[match.awayId!];
+  const penalty=(id:string)=>kicks.slice(0,tick-end).filter(k=>k.teamId===id&&k.outcome==='scored').length;
+  const filtered=view==='All events'?events:events.filter(important);
   useEffect(()=>{
     const modal=dialog.current!;
     modal.showModal();
     return ()=>modal.close();
   },[]);
   useEffect(()=>{
-    if (paused || complete) return;
+    if(paused||complete) return;
     const timer=window.setInterval(()=>setTick(t=>Math.min(finish,t+1)),500/speed);
     return ()=>window.clearInterval(timer);
   },[paused,complete,finish,speed]);
-  const award=match.stats?.manOfTheMatch;
-  return <dialog ref={dialog} aria-label="Fixture playback" onCancel={e=>{e.preventDefault();close()}}
-    className="m-auto w-[calc(100%-1rem)] max-w-2xl overflow-hidden rounded-xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/90 backdrop:backdrop-blur-md">
-    <div className="flex max-h-[88dvh] flex-col">
-      <header className="shrink-0 space-y-3 border-b border-line p-3 sm:p-5">
-        <div className="flex items-start justify-between gap-2">
-          <p className="text-xs text-muted">{competition} · {match.groupName ?? match.stage} · {year}
-            {match.venueName && <span className="block">{venueLabel(match.venueId,match.venueName,match.venueCity)}</span>}</p>
-          <button className="fm-btn" onClick={close} aria-label="Close playback">×</button>
+  return <dialog ref={dialog} aria-label="Fixture playback" onCancel={e=>{e.preventDefault();close()}} className="match-room">
+    <div className="match-layout">
+      <header className="scoreboard">
+        <div className="competition-line">
+          <div>{competition} · {match.groupName??match.stage} · {year}
+            {match.venueName&&<small>{venueLabel(match.venueId,match.venueName,match.venueCity)}</small>}</div>
+          <button onClick={close} aria-label="Close playback"><X size={19}/></button>
         </div>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
-          {[home,null,away].map((team,i)=>team
-            ? <div key={i} className="min-w-0 text-sm font-bold text-heading"><NationFlag nation={team} year={year}/><div>{team.name}</div></div>
-            : <div key={i}><strong className="font-mono-num text-2xl text-heading">{minute===end?match.homeScore:score(match.homeId,minute)} – {minute===end?match.awayScore:score(match.awayId,minute)}</strong>
-              <div className="text-xs font-semibold text-muted">{complete?'Full-time':tick>end?'Penalties':minute+'′'}</div></div>)}
+        <div className="scores">
+          {[home,null,away].map((team,i)=>team?
+            <div key={i}><NationFlag nation={team} year={year} size="xl"/><b>{team.name}</b></div>:
+            <div key={i}>
+              <strong>{tick>=end?match.homeScore:score(match,match.homeId,tick)} <span>–</span> {tick>=end?match.awayScore:score(match,match.awayId,tick)}</strong>
+              <small role="status">{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
+              {((tick>=end&&kicks.length>0)||(complete&&match.homePen!=null))&&
+                <b>Pen. {complete?match.homePen??penalty(home.id):penalty(home.id)}–{complete?match.awayPen??penalty(away.id):penalty(away.id)}</b>}
+              {complete&&match.replayScore&&<b>Replay · {match.replayScore}</b>}
+            </div>)}
         </div>
-        <div className="flex flex-wrap justify-center gap-2">
-          <button className="fm-btn" disabled={complete} onClick={()=>setPaused(!paused)}>{paused?'Resume':'Pause'}</button>
-          <button className="fm-btn" disabled={complete} onClick={()=>setSpeed(speed===4?1:speed*2)}>{speed}×</button>
-          <button className="fm-btn" disabled={complete} onClick={()=>setTick(events.find(e=>e.minute>tick)?.minute ?? finish)}>Next highlight</button>
-        </div>
+        {!complete&&<><div className="player-controls">
+          <button onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>}{paused?'Resume':'Pause'}</button>
+          <button onClick={()=>setSpeed(speed===4?1:speed*2)} title="Playback speed">{speed}×</button>
+          <button onClick={()=>setTick(filtered.find(e=>e.minute>tick)?.minute??finish)}>Next highlight<SkipForward size={14}/></button>
+        </div><div className="clock-line"><i style={{width:tick/finish*100+'%'}}/></div></>}
       </header>
-      <div className="min-h-0 overflow-y-auto p-3 sm:p-5">
-        {match.stats && <section aria-label="Live match statistics" className="mb-3 rounded-md border border-line bg-inset p-2">
-          <div className="mb-1 flex justify-between text-xs font-bold"><span>{home.code}</span><span>Match stats</span><span>{away.code}</span></div>
-          {liveMatchStats(match,minute,end).map(r=><div key={r.label} className="grid grid-cols-[1fr_auto_1fr] text-xs">
-            <span className="font-mono-num text-emerald-ink">{r.home ?? '—'}</span><span className="text-muted">{r.label}</span>
-            <span className="text-right font-mono-num text-sky-ink">{r.away ?? '—'}</span>
-          </div>)}
-        </section>}
-        {complete && <div className="mb-3 rounded-md border border-line bg-inset p-3 text-sm">
-          {match.homePen!=null && <p>Penalties · {home.code} {match.homePen}–{match.awayPen} {away.code}</p>}
-          {match.replayScore && <p>Replay · {match.replayScore}</p>}
-          {match.stats && <p>Shots on target · {home.code} {match.stats.homeShotsOnTarget}–{match.stats.awayShotsOnTarget} {away.code}</p>}
-          {award && <p className="font-semibold text-amber-ink">Man of the Match · {award.name}{award.reason && ' · '+award.reason}</p>}
-          {match.narrative && <p>{match.narrative}</p>}
-        </div>}
-        <ol className="space-y-1">{events.filter(e=>e.minute<=tick).reverse().map((e,i)=>
-          <li key={i} className={'grid gap-2 text-xs '+(e.teamId?'grid-cols-[1fr_2.5rem_1fr] items-center':'rounded bg-raised p-1.5 text-center font-semibold text-muted')}>
-            {e.teamId ? <>
-              <span className="text-left font-semibold text-emerald-ink">{e.teamId===home.id && e.text}</span>
-              <span className="text-center font-mono-num text-muted">{e.minute>end?'P'+(e.minute-end):e.minute+'′'}</span>
-              <span className="text-right font-semibold text-sky-ink">{e.teamId===away.id && e.text}</span>
-            </> : e.text}
-          </li>)}</ol>
+      <div className="match-body" data-view={view}>
+        <section>
+          <div className="feed-switch">
+            {(['Highlights','All events','Stats'] as const).map(tab=>(tab!=='Stats'||match.stats)&&
+              <button key={tab} aria-pressed={view===tab} onClick={()=>setView(tab)}>{tab}</button>)}
+          </div>
+          <div className="feed-scroll">
+            {complete&&match.narrative&&<p>{match.narrative}</p>}
+            <MatchFeed match={match} nations={nations} year={year} events={filtered.filter(e=>e.minute<=tick)}/>
+          </div>
+        </section>
+        <MatchNumbers match={match} nations={nations} tick={tick}/>
       </div>
-      <footer className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line p-3">
-        {remaining && <button className="fm-btn" onClick={remaining}>Sim remaining matchday</button>}
-        <button className="fm-btn fm-btn-primary" onClick={close}>{complete?'Match report':'Skip to result'}</button>
+      <footer>
+        {remaining&&<button className="fm-btn" onClick={remaining}>Sim remaining matchday</button>}
+        <button className="fm-btn fm-btn-primary" onClick={()=>complete?close():setTick(finish)}>{complete?'Match report':'Skip to result'}</button>
       </footer>
     </div>
   </dialog>;

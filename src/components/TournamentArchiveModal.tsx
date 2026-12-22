@@ -1,3 +1,4 @@
+import {Modal} from './Modal';
 import React, { useEffect, useState } from 'react';
 import { X, Trophy, Award, Sparkles, Search, Swords } from 'lucide-react';
 import { Match, Nation, Tournament } from '../types';
@@ -67,7 +68,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <Modal title="Tournament archive" onClose={onClose}>
       <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-line bg-inset shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-surface px-5 py-3.5">
           <div>
@@ -103,7 +104,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
             )}
           </div>
           <button
-            onClick={onClose}
+            aria-label="Close tournament archive" onClick={onClose}
             className="rounded p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-5 w-5" />
@@ -645,6 +646,6 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

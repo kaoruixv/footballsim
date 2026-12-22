@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.13';
+export const CURRENT_APP_VERSION = 'Beta 0.7.14';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.14',date:'Dec 2026',title:'Recoverable timelines and a new match centre',highlights:[
+    {tag:'FIX',text:'Save keeps the full archive and one previous revision in this browser. Review imports, download backups on mobile and recover the original v6 copy.'},
+    {tag:'ENGINE',text:'Preview the next 12 years, pause and resume from a saved season. Finish active and parked competitions before advancing.'},
+    {tag:'UI',text:'Explore the redesigned timeline, navigation, tournament tables and match centre. Switch between key moments, every event and live comparisons.'},
+  ]},
   {version:'Beta 0.7.13',date:'Dec 2026',title:'Matchday lineups and live statistics',highlights:[
     {tag:'ENGINE',text:'Players come off the bench, leave through injury and can be dismissed for a second yellow. Shots and corners have named players.'},
     {tag:'UI',text:'Follow live shot, corner and card counts during playback and inspect the event log in the match report.'},

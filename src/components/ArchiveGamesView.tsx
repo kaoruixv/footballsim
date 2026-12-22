@@ -132,7 +132,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-surface p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/40 bg-accent/15">
             <Archive className="h-5 w-5 text-accent-ink" />
@@ -140,7 +140,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
           <div>
             <h2 className="text-lg font-extrabold text-heading">Archive Games</h2>
             <p className="text-xs text-muted">
-              Browse every completed tournament, group table, qualification round, knockout bracket, and fixture from past years.
+              Revisit tournaments, compare nations and explore scoring records.
             </p>
           </div>
         </div>
@@ -174,7 +174,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
             No goals recorded in this timeline yet. Simulate matches to build career international stats.
           </div>
         ) : (
-          <div className="fm-panel overflow-hidden rounded-lg">
+          <div className="fm-panel overflow-x-auto rounded-lg">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-inset text-[11px] uppercase tracking-wider text-muted">
                 <tr>

@@ -1,3 +1,4 @@
+import {Modal} from './Modal';
 import React from 'react';
 import { X, Users, Star, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
 import { CompetitionType, Nation, PlayerPosition, Tournament } from '../types';
@@ -51,7 +52,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   const prestige = computeNationPrestigeBreakdown(nation, year, completedForPrestige);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <Modal title="Nation profile" onClose={onClose}>
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
           <div className="flex items-center gap-3.5">
@@ -95,7 +96,7 @@ export const NationModal: React.FC<NationModalProps> = ({
           </div>
 
           <button
-            onClick={onClose}
+            aria-label="Close nation profile" onClick={onClose}
             className="rounded p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-5 w-5" />
@@ -441,6 +442,6 @@ export const NationModal: React.FC<NationModalProps> = ({
           })()}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

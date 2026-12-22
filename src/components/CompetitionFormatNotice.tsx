@@ -17,7 +17,7 @@ function FieldCard({label,field,note}:{label:string;field:Field;note?:string}) {
     field.format==='STANDARD_GROUPS' && field.size===48 ? '12 groups of 4 → round of 32' : structures[field.format];
   return <div className="rounded-md bg-inset p-3"><p className="text-xs text-ink">{label}</p>
     <strong>{field.size} teams</strong><div aria-hidden="true" className="my-2 grid max-w-32 grid-cols-8 gap-1">
-      {Array.from({length:field.size},(_,i)=><i key={i} className="h-1.5 rounded bg-violet-400"/>)}</div>
+      {Array.from({length:field.size},(_,i)=><i key={i} className="h-1.5 rounded bg-accent-ink"/>)}</div>
     <p className="text-xs">{note ?? detail}</p></div>;
 }
 
@@ -79,7 +79,7 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   return <section className="my-2" aria-label={year+' '+label+' format'}>
     <button type="button" className={button} onClick={()=>{setOptions(false);dialog.current?.showModal();}}>
       {changed?'Review format change':'Competition format'} · {year} · {selected.size} teams</button>
-    <dialog ref={dialog} aria-label={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-violet-400 bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
+    <dialog ref={dialog} aria-label={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
       <div className="mb-4 flex items-center justify-between gap-2"><h3 className="font-bold">{year} {label} · Format</h3>
         <button type="button" className={button} onClick={()=>dialog.current?.close()}>Close</button></div>
       <div className="grid grid-cols-2 gap-2"><FieldCard label="Current format" field={current} note={league?leagueNote(currentEra):invitations?'Invitations · open groups':undefined}/><FieldCard label="Edition proposal" field={proposed} note={league?leagueNote(leagueEra(year)):invitations?'Invitations · open groups':undefined}/></div>

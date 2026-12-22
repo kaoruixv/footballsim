@@ -1,3 +1,4 @@
+import {Modal} from './Modal';
 import React, { useState } from 'react';
 import { X, Upload, Calendar } from 'lucide-react';
 import { SCENARIO_PRESETS } from '../data/scenarios';
@@ -26,13 +27,13 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
 
   if (!isOpen) return null;
 
-  const clampedYear = Math.max(1904, Math.min(2027, customYear || 1974));
+  const clampedYear = Math.max(1904, Math.min(2027, Math.trunc(customYear) || 1974));
   const effectiveAll211 = clampedYear >= 1993 && all211Immediate;
   const previewState = createCustomYearState(clampedYear, { all211Immediate: effectiveAll211 });
   const previewCount = Object.values(previewState.nations).filter((n) => n.active).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <Modal title="Scenarios" onClose={onClose}>
       <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
         <div className="mb-4 flex items-start justify-between border-b border-line pb-3">
           <div>
@@ -45,7 +46,7 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
             </p>
           </div>
           <button
-            onClick={onClose}
+            aria-label="Close scenarios" onClick={onClose}
             className="rounded p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-5 w-5" />
@@ -67,7 +68,7 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <input
-              type="number"
+              type="number" aria-label="Scenario year"
               min={1904}
               max={2027}
               value={customYear}
@@ -75,7 +76,7 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
               className="w-24 rounded-md border border-line bg-canvas px-3 py-1.5 font-mono-num text-sm font-bold text-heading focus:border-accent focus:outline-none"
             />
             <input
-              type="range"
+              type="range" aria-label="Scenario year slider"
               min={1904}
               max={2027}
               value={clampedYear}
@@ -178,6 +179,6 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({
           </label>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

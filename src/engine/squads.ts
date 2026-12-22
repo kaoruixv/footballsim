@@ -175,6 +175,13 @@ const TARGET_QUOTAS: Record<PlayerPosition, number> = {
   FW: 6,
 };
 
+const playersByNation = new Map<string,HistoricalPlayer[]>();
+for (const player of HISTORICAL_PLAYERS) {
+  const pool = playersByNation.get(player.nationId) ?? [];
+  pool.push(player);
+  playersByNation.set(player.nationId, pool);
+}
+
 export function getSquadForNation(
   nation: Nation,
   year: number,
@@ -183,7 +190,8 @@ export function getSquadForNation(
   suspendedKeys?: Set<string>
 ): ActivePlayer[] {
   const constituentSet = new Set<string>(nation.constituentIds ?? []);
-  const nationPool = HISTORICAL_PLAYERS.filter(
+  // Preserve original ordering when merging historical associations.
+  const nationPool = !constituentSet.size ? playersByNation.get(nation.id) ?? [] : HISTORICAL_PLAYERS.filter(
     (p) => p.nationId === nation.id || constituentSet.has(p.nationId)
   );
   const matchingRealUnfiltered = nationPool
