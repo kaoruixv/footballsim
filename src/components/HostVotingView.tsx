@@ -83,15 +83,15 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
               <label className="font-bold uppercase tracking-wider text-[#8c95b2]">
                 Competition
               </label>
-              {isCompetitionScheduledInYear(competition, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause) ? (
+              {isCompetitionScheduledInYear(competition, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause, state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false)) ? (
                 <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-emerald-300">
                   Scheduled in {state.currentYear}
                 </span>
               ) : (
                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-amber-300">
                   Off-cycle ·{' '}
-                  {getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)
-                    ? `Next ${getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)}`
+                  {getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause, state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false))
+                    ? `Next ${getNextCompetitionYear(competition, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause, state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false))}`
                     : 'Discontinued'}
                 </span>
               )}

@@ -66,14 +66,16 @@ const ALL_COMPETITIONS: CompetitionType[] = [
 ];
 
 export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>) {
-  return state.settings.worldCup1930Mode ?? (state.tournaments.some(t => t.type === 'WORLD_CUP' && t.year < 1930)
-    ? 'SEEDED_POTS' : 'HISTORICAL_DRAW');
+  const mode = state.settings.worldCup1930Mode;
+  if (mode) return mode === 'SEEDED_POTS' ? 'INVITATIONS' : mode;
+  return state.tournaments.some(t => t.type === 'WORLD_CUP' && t.year < 1930)
+    ? 'INVITATIONS' : 'HISTORICAL_DRAW';
 }
 
 export function editionMode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>, year: number): import('../types').DrawMode {
   if (year === 1942 || year === 1946) return 'TIMELINE';
   if (year === 1930) return worldCup1930Mode(state);
-  return state.settings.editionRules?.[year] ?? (worldCup1930Mode(state) === 'SEEDED_POTS' ? 'TIMELINE' : 'HISTORICAL_DRAW');
+  return state.settings.editionRules?.[year] ?? (worldCup1930Mode(state) === 'INVITATIONS' ? 'TIMELINE' : 'HISTORICAL_DRAW');
 }
 
 export function isCompetitionScheduledInYear(
@@ -82,8 +84,10 @@ export function isCompetitionScheduledInYear(
   scenarioId?: string,
   disableNationsLeague = false,
   startYear?: number,
-  disableWw2 = false
+  disableWw2 = false,
+  disableWw1 = false
 ): boolean {
+  if (type === 'WORLD_CUP' && year === 1918 && !disableWw1) return false;
   if (wartimeCancellation(type, year, disableWw2)) return false;
   if (type === 'NATIONS_LEAGUE' && disableNationsLeague) return false;
   switch (type) {
@@ -155,10 +159,11 @@ export function getNextCompetitionYear(
   fromYear: number,
   scenarioId?: string,
   startYear?: number,
-  disableWw2 = false
+  disableWw2 = false,
+  disableWw1 = false
 ): number | null {
   for (let y = fromYear + 1; y <= 2100; y++) {
-    if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear, disableWw2)) return y;
+    if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear, disableWw2, disableWw1)) return y;
   }
   return null;
 }
@@ -168,10 +173,11 @@ export function getScheduledCompetitionsForYear(
   scenarioId?: string,
   disableNationsLeague = false,
   startYear?: number,
-  disableWw2 = false
+  disableWw2 = false,
+  disableWw1 = false
 ): CompetitionType[] {
   return ALL_COMPETITIONS.filter((c) =>
-    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague, startYear, disableWw2)
+    isCompetitionScheduledInYear(c, year, scenarioId, disableNationsLeague, startYear, disableWw2, disableWw1)
   );
 }
 
@@ -187,16 +193,8 @@ export function getCompetitionCalendarWindow(
 } {
   switch (type) {
     case 'WORLD_CUP':
-      if (finalsYear === 1930) {
-        return { finalsYear, qualStartYear: finalsYear - 1, qualEndYear: finalsYear, label: `Finals (${finalsYear}) · Optional Quals` };
-      }
-      if (finalsYear < 1930) {
-        return {
-          finalsYear,
-          qualStartYear: finalsYear - 1,
-          qualEndYear: finalsYear,
-          label: `Qualifiers (${finalsYear - 1}–${finalsYear})`,
-        };
+      if (finalsYear <= 1930) {
+        return { finalsYear, qualStartYear: finalsYear, qualEndYear: finalsYear, label: 'Invitation only' };
       }
       if (finalsYear <= 1938) {
         return {
@@ -319,6 +317,7 @@ export function getQualificationMatchYear(
 
   switch (type) {
     case 'WORLD_CUP': {
+      if (finalsYear === 1934) return 1934;
       if (finalsYear <= 1930) {
         return totalRounds > 1 && round === totalRounds ? finalsYear : finalsYear - 1;
       }
@@ -422,6 +421,7 @@ export function getScheduledActivitiesForYear(
     startYear?: number;
     disabledCompetitions?: CompetitionType[];
     disableWw2?: boolean;
+    disableWw1?: boolean;
     customTemplates?: CustomTournamentTemplate[];
   }
 ): ScheduledCalendarActivity[] {
@@ -429,7 +429,7 @@ export function getScheduledActivitiesForYear(
   const out: ScheduledCalendarActivity[] = [];
   for (const comp of ALL_COMPETITIONS) {
     if (disabledSet.has(comp)) continue;
-    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2)) {
+    if (isCompetitionScheduledInYear(comp, year, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1)) {
       out.push({
         type: comp,
         finalsYear: year,
@@ -445,8 +445,8 @@ export function getScheduledActivitiesForYear(
     for (const comp of ALL_COMPETITIONS) {
       if (disabledSet.has(comp)) continue;
       if (seenUpcoming.has(comp)) continue;
-      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2)) continue;
-      if (comp === 'WORLD_CUP' && [1910,1930].includes(futureY)) continue;
+      if (!isCompetitionScheduledInYear(comp, futureY, scenarioId, disableNationsLeague, opts?.startYear, opts?.disableWw2, opts?.disableWw1)) continue;
+      if (comp === 'WORLD_CUP' && futureY <= 1930) continue;
       if (comp === 'OLYMPICS' && futureY <= 1952) continue;
       const win = getCompetitionCalendarWindow(comp, futureY);
       if (comp === 'NATIONS_LEAGUE') {
@@ -529,11 +529,17 @@ export const DEFAULT_CUSTOM_WC_EXPANSION: WcExpansionMilestone[] = [
   { fromYear: 2034, size: 64 },
 ];
 
+export function invitationLimit(year: number): 8 | 12 | 16 {
+  if (year === 1930) return 16;
+  return [1906,1914].includes(year) ? 8 : 12;
+}
+
 export function resolveWorldCupSizeForYear(
   year: number,
   eligibleCount: number,
   settings?: Partial<SimSettings>
 ): TournamentSize {
+  if (year < 1930) return clampTournamentSize(invitationLimit(year), eligibleCount);
   const mode: WorldCupSizeMode =
     settings?.worldCupSizeMode ??
     (settings?.useHistoricalSize === false ? 'FIXED' : 'HISTORICAL_ERA');
@@ -572,11 +578,7 @@ export function resolveWorldCupSizeForYear(
   }
   // HISTORICAL_ERA
   const raw: TournamentSize =
-    year === 1910 || year === 1914 ? 16 : year < 1910
-      ? eligibleCount < 20
-        ? 8
-        : 12
-      : year <= 1978
+    year <= 1978
         ? 16
         : year <= 1994
           ? 24
@@ -608,7 +610,7 @@ export function getHistoricalTournamentSize(
   let raw: TournamentSize = 16;
   switch (type) {
     case 'WORLD_CUP':
-      raw = year <= 1978 ? 16 : year <= 1994 ? 24 : year <= 2022 ? 32 : 48;
+      raw = year < 1930 ? invitationLimit(year) : year <= 1978 ? 16 : year <= 1994 ? 24 : year <= 2022 ? 32 : 48;
       break;
     case 'EUROS':
       raw = year <= 1976 ? 4 : year <= 1992 ? 8 : year <= 2012 ? 16 : 24;

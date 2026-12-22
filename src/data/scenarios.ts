@@ -41,7 +41,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     badge: 'Early WC',
     description:
       'Start in 1910 with the 17 active FIFA members (France, Belgium, Denmark, Netherlands, Sweden, Switzerland, Germany, Spain, England, Austria, Italy, Hungary, Finland, Norway, Scotland, Wales & Luxembourg — Bohemia expelled 1908; Ireland IFA 1911; Argentina & Russian Empire 1912).',
-    defaultWorldCupSize: 16,
+    defaultWorldCupSize: 12,
     autoJoinByFifaYear: true,
     activeNationIds: [],
     eloOverrides: {

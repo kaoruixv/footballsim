@@ -31,10 +31,8 @@ export type {
   HistoricalQualZoneSpec,
 };
 
-import { earlyFinals, earlyQualifiers } from './historical/earlyWorldCups';
 
 const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
-  ...earlyQualifiers,
   ...WORLD_CUP_QUALIFYING_DRAWS,
   ...EURO_QUALIFYING_DRAWS,
   ...CONTINENTAL_QUALIFYING_DRAWS,
@@ -43,7 +41,6 @@ const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
 ];
 
 const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
-  ...earlyFinals,
   // === FIFA WORLD CUP FINALS (ALL 23 EDITIONS: 1930–2026) ===
   {
     mode: 'FINALS',
@@ -76,14 +73,14 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
       '1934 Procedure: Straight 16-team single-elimination knockout (Round of 16 -> QF -> SF -> 3rd Place & Final); no group stage.',
     groups: [],
     initialKnockoutPairs: [
-      { stage: 'R16', homeId: 'spain', awayId: 'brazil' },
-      { stage: 'R16', homeId: 'hungary', awayId: 'egypt' },
-      { stage: 'R16', homeId: 'switzerland', awayId: 'netherlands' },
       { stage: 'R16', homeId: 'italy', awayId: 'usa' },
-      { stage: 'R16', homeId: 'czechoslovakia', awayId: 'romania' },
-      { stage: 'R16', homeId: 'sweden', awayId: 'argentina' },
+      { stage: 'R16', homeId: 'spain', awayId: 'brazil' },
       { stage: 'R16', homeId: 'austria', awayId: 'france' },
+      { stage: 'R16', homeId: 'hungary', awayId: 'egypt' },
+      { stage: 'R16', homeId: 'czechoslovakia', awayId: 'romania' },
+      { stage: 'R16', homeId: 'switzerland', awayId: 'netherlands' },
       { stage: 'R16', homeId: 'germany', awayId: 'belgium' },
+      { stage: 'R16', homeId: 'sweden', awayId: 'argentina' },
     ],
   },
   {

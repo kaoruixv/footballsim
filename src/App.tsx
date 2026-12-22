@@ -576,7 +576,7 @@ export default function App() {
         y,
         cur.scenarioId,
         Boolean(cur.settings.disableNationsLeague),
-        cur.startYear, cur.settings.ignoreWw2Pause
+        cur.startYear, cur.settings.ignoreWw2Pause, cur.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false)
       ).filter(
         (c) =>
           !isCompetitionEnabledInSettings(c, cur.settings) &&
@@ -643,7 +643,8 @@ export default function App() {
             startYear: prev.startYear,
             disabledCompetitions: prev.settings.disabledCompetitions,
             disableWw2: prev.settings.ignoreWw2Pause,
-                  customTemplates: prev.customTemplates,
+            disableWw1: prev.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false),
+            customTemplates: prev.customTemplates,
           }
         );
         if (acts.length > 0) {
@@ -693,7 +694,7 @@ export default function App() {
           y,
           cur.scenarioId,
           Boolean(cur.settings.disableNationsLeague),
-          cur.startYear, cur.settings.ignoreWw2Pause
+          cur.startYear, cur.settings.ignoreWw2Pause, cur.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false)
         ).filter((c) => !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause));
         for (const comp of scheduled) {
           if (warActive && comp !== 'WORLD_CUP') continue;
@@ -1345,7 +1346,7 @@ export default function App() {
       }
 
       const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
-      if (activity.type === 'WORLD_CUP' && activity.finalsYear === 1918 && withEvents.events.some(e=>e.id==='m_ww1_1914' && e.enabled)) {
+      if (activity.type === 'WORLD_CUP' && activity.finalsYear === 1918 && !withEvents.events.some(e=>e.id==='m_ww1_1914' && e.enabled === false)) {
         showToast('The 1918 World Cup was cancelled during World War I.');
         return withEvents;
       }

@@ -83,6 +83,7 @@ import {
   isCompetitionScheduledInYear,
   editionMode,
   worldCup1930Mode,
+  invitationLimit,
   resolveWorldCupSizeForYear,
 } from '../engine/schedule';
 import { getHistoricalHostIds } from '../data/historicalHosts';
@@ -586,6 +587,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [coHostToAdd, setCoHostToAdd] = useState<string>('');
   const [selectedGuests, setSelectedGuests] = useState<string[]>([]);
   const [guestToAdd, setGuestToAdd] = useState<string>('');
+  const [skipHistoricalYear, setSkipHistoricalYear] = useState<number>();
   const [drawMode, setDrawMode] = useState<DrawMode>('SEEDED_POTS');
   const [inlineVote, setInlineVote] = useState<HostVoteResult | null>(null);
   const [withQualifications, setWithQualifications] = useState<boolean>(true);
@@ -639,19 +641,20 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     state.currentYear,
     activeGuestIds, state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause
   );
+  const ww1Disabled = state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false);
   const strictCycles = state.settings.strictCompetitionCycles ?? true;
   const playedThisYear = new Set(
     state.tournaments.filter((tr) => tr.year === state.currentYear).map((tr) => tr.type)
   );
 
   const isCompPlayable = (comp: CompetitionType) => {
-    if (comp === 'WORLD_CUP' && state.currentYear === 1918 && state.events.some(e=>e.id==='m_ww1_1914' && e.enabled)) return false;
+    if (comp === 'WORLD_CUP' && state.currentYear === 1918 && !ww1Disabled) return false;
     const minReq = comp === 'FINALISSIMA' ? 2 : 4;
     if (getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length < minReq) return false;
     if (wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause)) return false;
     if (!strictCycles) return true;
     return (
-      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause) &&
+      isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause, ww1Disabled) &&
       !playedThisYear.has(comp)
     );
   };
@@ -880,14 +883,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const curatedQual = getHistoricalQualifyingDraw(selectedComp, state.currentYear);
     const curatedFinals = getHistoricalFinalsDraw(selectedComp, state.currentYear);
     const canHistoricalMode = supportsHistoricalMode(selectedComp, state.currentYear);
-    const earlyCup = selectedComp === 'WORLD_CUP' && [1910,1914,1922,1926].includes(state.currentYear);
+    const earlyCup = selectedComp === 'WORLD_CUP' && state.currentYear < 1930;
     const choose1930 = selectedComp === 'WORLD_CUP' && state.currentYear === 1930;
     const chooseEdition = selectedComp === 'WORLD_CUP' && state.currentYear >= 1934;
     const entryPicker = (comp: CompetitionType, year: number) => {
       const decisions = entryDecisions.filter(d=>d.competition===comp && d.year===year);
       const banned = Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
         !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
-      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='FIXTURE_AWARD'?'Play awarded fixtures':d.phase==='POST_TIE_WITHDRAWAL'?'Reverse post-tie withdrawal':d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
+      const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='FINALS_WITHDRAWAL'?'Reverse finals withdrawal':d.phase==='FIXTURE_AWARD'?'Play awarded fixtures':d.phase==='POST_TIE_WITHDRAWAL'?'Reverse post-tie withdrawal':d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
         ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
       return choices.map(({key,team,label})=>{
         const forced=state.settings.forcedEntries ?? [];
@@ -902,8 +905,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         <option value="TIMELINE">Continue timeline · regional qualifiers · 16 teams</option>
         {year !== 1942 && year !== 1946 && <option value="HISTORICAL_DRAW">Real rules for this edition</option>}
       </select></label>;
-    const activeDrawMode: DrawMode = earlyCup ? 'HISTORICAL_DRAW' : chooseEdition ? editionMode(state,state.currentYear) : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
-    const effectiveSize: number = activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? 16 :
+    const activeDrawMode: DrawMode = earlyCup ? 'INVITATIONS' : chooseEdition ? editionMode(state,state.currentYear) : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
+    const effectiveSize: number = activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
         ? histSize
         : Math.min(manualSize, Math.max(4, eligibleForComp.length));
@@ -912,8 +915,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       state.currentYear,
       activeDrawMode
     );
-    const canRunQuals = supportsQualsInYear && (earlyCup || choose1930 || eligibleForComp.length > effectiveSize);
-    const useQualsNow = (chooseEdition || choose1930 || withQualifications) && canRunQuals;
+    const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
+    const interwar = chooseEdition && [1934,1938].includes(state.currentYear) && activeDrawMode === 'HISTORICAL_DRAW';
+    const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(interwar && skipHistoricalYear === state.currentYear);
     const activeCuratedSpec =
       activeDrawMode === 'HISTORICAL_DRAW'
         ? useQualsNow
@@ -942,7 +946,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               International Calendar · {state.currentYear}
             </div>
             <div className="text-sm font-bold text-white">
-              Select Competition, Hold Host Congress Ballot &amp; Launch Qualifiers
+              Select a competition and launch the tournament
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1012,14 +1016,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           state.currentYear,
                           state.scenarioId,
                           Boolean(state.settings.disableNationsLeague),
-                          state.startYear, state.settings.ignoreWw2Pause
+                          state.startYear, state.settings.ignoreWw2Pause, ww1Disabled
                         );
                       const alreadyPlayed = strictCycles && playedThisYear.has(comp);
                       const disabled = wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause) || !hasEnoughTeams || !inCycle || alreadyPlayed || !compEnabled;
                       const active = selectedComp === comp;
                       const nextYear =
                         !inCycle && strictCycles
-                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause)
+                          ? getNextCompetitionYear(comp, state.currentYear, state.scenarioId, state.startYear, state.settings.ignoreWw2Pause, ww1Disabled)
                           : null;
                       return (
                         <button
@@ -1083,6 +1087,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   startYear: state.startYear,
                   disabledCompetitions: state.settings.disabledCompetitions,
                   disableWw2: state.settings.ignoreWw2Pause,
+                  disableWw1: ww1Disabled,
                   customTemplates: state.customTemplates,
                 }
               ).filter((act) => {
@@ -1447,12 +1452,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {entryPicker(selectedComp,state.currentYear)}
             {chooseEdition && rulesPicker(state.currentYear)}
+            {interwar && <label className="block text-sm">
+              <input type="checkbox" checked={skipHistoricalYear === state.currentYear}
+                onChange={e => setSkipHistoricalYear(e.target.checked ? state.currentYear : undefined)} />
+              {' '}Skip qualifying and use the historical finals draw
+            </label>}
             {choose1930 && <label className="block text-sm">1930 World Cup format
-              <select className="ml-3 rounded bg-[#20263a] p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'SEEDED_POTS' ? 'SEEDED_POTS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
+              <select className="ml-3 rounded bg-[#20263a] p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'INVITATIONS' ? 'INVITATIONS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
-                <option value="SEEDED_POTS">Continue timeline · regional qualifying · 16 teams · quarterfinals</option>
+                <option value="INVITATIONS">Alternate · 16 invitations · open draw · quarterfinals</option>
               </select></label>}
-            {earlyCup && <p className="fm-panel p-3">{state.currentYear === 1910 ? 'Switzerland 1910 · 16 invitations · four group winners advance to semifinals' : curatedQual?.label + ' · 16 finalists · top two advance to quarterfinals'}</p>}
+            {earlyCup && <p className="fm-panel p-3">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw</p>}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1574,7 +1584,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
             </div>}
 
-            {meta.supportsQualifiers && !choose1930 && !chooseEdition && !(earlyCup && state.currentYear === 1910) && (
+            {meta.supportsQualifiers && !choose1930 && !chooseEdition && !earlyCup && (
               <div className="space-y-2.5 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2.5">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                   <div>
@@ -1582,11 +1592,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       Start From Full Qualification Campaign
                     </div>
                     <div className="text-[11px] text-[#8c95b2]">
-                      {earlyCup ? curatedQual?.description : selectedComp === 'WORLD_CUP' && state.currentYear === 1930 && activeDrawMode === 'HISTORICAL_DRAW'
-                        ? '1930 Historical Draw uses the real 13 FIFA-invited nations (switch to Seeded Pots for alternate qualifiers).'
-                        : selectedComp === 'WORLD_CUP' && state.currentYear <= 1930 && !useQualsNow && canRunQuals
-                          ? 'Unchecked = FIFA Direct Invitation weighted by steamship travel distance to host. Check to run full alternate qualifiers.'
-                          : canRunQuals
+                      {canRunQuals
                             ? `${eligibleForComp.length} eligible nations compete in regional qualifying for ${effectiveSize} Finals spots.`
                             : 'Eligible pool fits directly into Finals format.'}
                     </div>

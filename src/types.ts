@@ -156,7 +156,7 @@ export interface DrawPot {
   seedMetricLabel?: string;
 }
 
-export type DrawMode = 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
+export type DrawMode = 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
   round: number;
@@ -446,6 +446,7 @@ export interface Tournament {
   guestIds?: string[];
   hostVote?: HostVoteResult;
   drawMode?: DrawMode;
+  austriaWithdraws?: boolean;
   finalsDrawPots?: DrawPot[];
   finalsDrawMethodLabel?: string;
   teamCount: number;
@@ -535,7 +536,7 @@ export interface ChronicleEntry {
 export interface SimSettings {
   forcedEntries?: string[];
   editionRules?: Record<number, DrawMode>;
-  worldCup1930Mode?: 'HISTORICAL_DRAW' | 'SEEDED_POTS';
+  worldCup1930Mode?: 'INVITATIONS' | 'HISTORICAL_DRAW' | 'SEEDED_POTS';
   chaosLevel: number;
   hostAdvantage: number;
   goalRateMultiplier: number;

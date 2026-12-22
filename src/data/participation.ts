@@ -4,7 +4,7 @@ interface EntryDecision {
   competition: CompetitionType;
   year: number;
   team: string;
-  phase: 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION' | 'PLAYOFF_SUSPENSION' | 'FIXTURE_AWARD' | 'POST_TIE_WITHDRAWAL';
+  phase: 'FINALS_WITHDRAWAL' | 'WITHDRAWN' | 'FINALS_EXCLUSION' | 'QUALIFYING_SUSPENSION' | 'PLAYOFF_SUSPENSION' | 'FIXTURE_AWARD' | 'POST_TIE_WITHDRAWAL';
   replacement?: string;
   round?: number;
   afterMatches?: number;
@@ -35,6 +35,7 @@ export const entryDecisions: EntryDecision[] = [
   {competition:'AFCON',year:2015,team:'gambia',phase:'QUALIFYING_SUSPENSION'},
   {competition:'WORLD_CUP',year:1934,team:'peru',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1934,team:'chile',phase:'WITHDRAWN'},
+  {competition:'WORLD_CUP',year:1938,team:'austria',phase:'FINALS_WITHDRAWAL'},
   {competition:'WORLD_CUP',year:1938,team:'argentina',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1938,team:'egypt',phase:'WITHDRAWN'},
   {competition:'WORLD_CUP',year:1938,team:'japan',phase:'WITHDRAWN'},
