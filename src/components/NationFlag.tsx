@@ -173,29 +173,6 @@ function renderCustomSvg(
       </svg>;
     }
   }
-  if (id === 'ethiopia' && year !== undefined && year <= 1974) {
-    // Imperial Ethiopia (1897-1974)
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <rect width="60" height="13.34" y="0" fill="#009a44" />
-        <rect width="60" height="13.34" y="13.33" fill="#fedd00" />
-        <rect width="60" height="13.34" y="26.66" fill="#ef3340" />
-        <circle cx="30" cy="20" r="4" fill="#b45309" stroke="#78350f" strokeWidth="0.8" />
-      </svg>
-    );
-  }
-  if (id === 'portugal' && year !== undefined && year <= 1910) {
-    // Kingdom of Portugal (Blue-White bicolor + royal shield)
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <rect width="30" height="40" x="0" fill="#003399" />
-        <rect width="30" height="40" x="30" fill="#ffffff" />
-        <rect x="25" y="13" width="10" height="14" rx="2" fill="#ffffff" stroke="#003399" strokeWidth="1.4" />
-        <circle cx="30" cy="20" r="2.5" fill="#dc2626" />
-      </svg>
-    );
-  }
-
   // === DEFUNCT / HISTORICAL / SPECIAL TEAMS ===
   switch (id) {
     case 'ireland_united':

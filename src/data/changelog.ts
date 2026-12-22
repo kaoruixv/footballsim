@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.25';
+export const CURRENT_APP_VERSION = 'Beta 0.7.26';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.26',date:'Dec 2026',title:'Eastern European borders and historical flags',highlights:[
+    {tag:'DATA',text:'Updated the Carpathian and Dniester borders, East Prussia and the Vilnius region across the postwar transition.'},
+    {tag:'UI',text:'Map-only territories use neutral land colors and retain their place-name tooltips.'},
+    {tag:'DATA',text:'Added historical flag designs for Benin, Sudan, Ethiopia and Portugal.'},
+  ]},
   {version:'Beta 0.7.25',date:'Dec 2026',title:'Historical world map and host eligibility',highlights:[
     {tag:'FIX',text:'Repaired historical map polygons crossing the Pacific date line that could obscure the world.'},
     {tag:'UI',text:'The World Elo map and legend now use a continuous color gradient.'},

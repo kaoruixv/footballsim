@@ -24,4 +24,33 @@ export function checkMapProjection() {
   assert.deepEqual(at([37.62,55.75]),['rus_emp']);
   assert.deepEqual(at([24.94,60.17]),['finland']);
   for (const xy of [[-35,0],[-140,10],[-99,39],[151,-33]]) assert.deepEqual(at(xy),[]);
+  // Assert ownership as well as topology: a gap-free map can give land to the wrong team.
+  const starts = Object.keys(data.editions).map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
+  for (let year=1904; year<=1938; year++) {
+    const edition = data.editions[starts.find(start => start <= year)];
+    const ownerAt = (xy, expected) => {
+      const owners = Object.entries(edition.regions).filter(([,i]) =>
+        geoContains({type:'MultiPolygon',coordinates:data.coordinates[i]}, xy)).map(([id])=>id);
+      assert.deepEqual(owners,[expected],year+' at '+xy);
+    };
+    ownerAt([27.60,47.16], 'romania'); // Iași
+    ownerAt([23.59,46.77], year < 1918 ? 'hungary' : 'romania'); // Cluj
+    ownerAt([28.84,47.00], year < 1918 ? 'rus_emp' : 'romania'); // Chișinău
+    ownerAt([29.48,46.83], year < 1918 ? 'rus_emp' : 'romania'); // Bender, right bank
+    ownerAt([29.64,46.84], year < 1918 ? 'rus_emp' : year < 1923 ? 'ukraine' : 'ussr'); // Tiraspol
+    ownerAt([20.48,53.78], 'germany'); // Allenstein
+    ownerAt([20.51,54.71], 'germany'); // Königsberg
+    ownerAt([23.90,54.89], year < 1918 ? 'rus_emp' : 'lithuania'); // Kaunas
+    ownerAt([25.28,54.69], year < 1918 ? 'rus_emp' : year === 1918 ? 'lithuania'
+      : year === 1920 || year === 1921 ? 'central_lithuania' : 'poland'); // Vilnius
+    if (year < 1913) {
+      ownerAt([21.43,42.00], 'turkey'); // Skopje
+      ownerAt([22.95,40.64], 'turkey'); // Salonika
+    } else if (year < 1918) {
+      ownerAt([21.43,42.00], 'serbia');
+      ownerAt([22.95,40.64], 'greece');
+      ownerAt([26.55,41.68], 'turkey'); // Edirne
+    }
+  }
+
 }

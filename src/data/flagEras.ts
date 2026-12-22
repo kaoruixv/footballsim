@@ -1,5 +1,15 @@
 // Year-end designs. Sources and attribution are in public/flags/era/SOURCES.md.
 export const flagEras: Record<string, [number, number, string][]> = {
+  bj: [[1975, 1990, 'bj-peoples']],
+  sd: [[1956, 1970, 'sd-independence']],
+  et: [
+    [1897, 1914, 'et-menelik'],
+    [1914, 1936, 'et-imperial'],
+    [1936, 1941, 'it--savoy-arms-1861'],
+    [1941, 1974, 'et-imperial'],
+    [1974, 1996, 'et-civil'],
+  ],
+  pt: [[1830, 1910, 'pt-kingdom']],
   bohemia: [
     [0, 9999, 'boh'],
   ],
@@ -22,6 +32,7 @@ export const flagEras: Record<string, [number, number, string][]> = {
     [1933, 1935, 'de--bwr-1933'],
   ],
   east_germany: [
+    [1949, 1959, 'frg'],
     [1959, 9999, 'ddde'],
   ],
   eg: [

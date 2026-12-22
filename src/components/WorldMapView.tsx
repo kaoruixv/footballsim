@@ -317,7 +317,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const geomByIso = new Map<string, (typeof geoms)[number]>();
     const featByIso = new Map<string, GeoJSON.Feature>();
     const territoryLabels = new Map<string, string>([
-      ['danzig', 'Free City of Danzig'], ['saar_territory', 'Saar Basin Territory'], ['crete', 'Cretan State'],
+      ['memel_territory', 'Memel Territory'], ['central_lithuania', 'Republic of Central Lithuania'], ['danzig', 'Free City of Danzig'], ['saar_territory', 'Saar Basin Territory'], ['crete', 'Cretan State'],
     ]);
     const overseas = overseasParts as Record<string, Record<string, number[]>>;
     geoms.forEach((g, idx) => {
@@ -532,7 +532,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
-    if(mapShapes.territoryLabels.has(nationId)) return ['danzig','saar_territory','crete'].includes(nationId) ? '#e0b05c' : '#465269';
+    if(mapShapes.territoryLabels.has(nationId)) return '#465269';
     const nat = mapNations[nationId];
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
@@ -868,7 +868,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             <path d={mapShapes.landPath} fill="#465269" pointerEvents="none" />
             {mapShapes.shapes.map((s) => {
               const isSel = selectedSet.has(s.nationId);
-              const isHov = hovered?.nationId === s.nationId;
+              const mapOnly = mapShapes.territoryLabels.has(s.nationId);
+              const isHov = !mapOnly && hovered?.nationId === s.nationId;
               return (
                 <path
                   key={s.key}
@@ -879,11 +880,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   stroke={isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
                   strokeWidth={(isSel || isHov ? 1.4 : 0.45) / Math.sqrt(zoom)}
                   strokeLinejoin="round"
-                  className="transition-colors duration-100 hover:brightness-110"
+                  className={mapOnly ? undefined : "transition-colors duration-100 hover:brightness-110"}
                   onMouseMove={(e) => setHovered({ nationId: s.nationId, x: e.clientX, y: e.clientY })}
                   onClick={() => {
                     if (dragRef.current.moved) return;
-                    handleNationClick(s.nationId);
+                    if (!mapOnly) handleNationClick(s.nationId);
                   }}
                 />
               );

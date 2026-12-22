@@ -184,6 +184,16 @@ def edition(name, members, claims, fallback):
     return regions
 
 
+# Close the lower Dniester against the coast and Prut-side atlas footprints.
+# Only the modern Moldovan and Ukrainian land inside this window is reassigned.
+river = json.loads((DATA / 'lowerDniester.json').read_text())
+west_bank = Polygon([*river, (30.8,45.5), (30.8,44.9), (26.5,44.9)])
+eastern_land = modern['moldova'].union(modern['ukraine'])
+bessarabia = west_bank.intersection(eastern_land)
+# The western end of the river line meets historic Bukovina.
+bessarabia = bessarabia.difference(source('1914')['austria'])
+
+
 def prewar(year):
     b = source('balkans1900' if year < 1913 else 'balkans1914')
     base = source('1914')
@@ -203,7 +213,11 @@ def prewar(year):
                             (23.04,41.45),(22.96,41.28),(22.72,41.31),(22.55,41.34)])
         base['bulgaria'] = base['bulgaria'].union(strumica)
         base['serbia'] = base['serbia'].difference(strumica)
+    # Keep the surveyed Hungarian crown frontier. The lower-resolution Balkan
+    # layer crosses it in the Carpathians and crosses the Prut into Bessarabia.
+    base['romania'] = base['romania'].difference(eastern_land).difference(base['hungary']).difference(base['austria'])
     claims = list(base.items())
+    claims.extend([('rus_emp', bessarabia), ('hungary', base['hungary']), ('austria', base['austria'])])
     for key in ['romania','turkey']:
         claims.append((key, base[key]))
     claims.append(('greece' if year >= 1913 else 'crete', modern['greece'].intersection(box(23.45,34.75,26.36,35.76))))
@@ -217,7 +231,7 @@ def prewar(year):
 for year in (1904,1913,1915):
     prewar(year)
 
-for year in (1918,1920,1923,1935):
+for year in (1918,1919,1920,1922,1923,1935):
     historical = source('1920' if year < 1923 else '1930')
     danzig = source('1930')['danzig']
     historical.pop('danzig',None)
@@ -230,6 +244,29 @@ for year in (1918,1920,1923,1935):
     base = [(fallback.get(k,k),modern[k]) for k in sorted(area)
             if fallback.get(k,k) not in historical]
     claims = base + list(historical.items()) + [('italy',extra['italy'])]
+    # The 1920 source cuts East Prussia at today's Kaliningrad frontier.
+    # Restore the interwar province after the Versailles settlement and keep
+    # the pre-settlement German eastern frontier in the 1918 edition.
+    interwar = source('1930')
+    if year < 1920:
+        claims.append(('germany', source('1914')['germany'].intersection(
+            geo.union_all([modern[k] for k in ('poland','lithuania','russia')]))))
+    else:
+        prussia = next(part for part in polygons(interwar['germany']) if part.covers(Point(20.51,54.71)))
+        claims.append(('germany', prussia))
+    claims.append(('finland', source('1914' if year < 1920 else '1930')['finland']))
+    if 1920 <= year < 1923:
+        memel = source('1914')['germany'].intersection(modern['lithuania'])
+        claims.append(('memel_territory', memel))
+    if 1919 <= year < 1923:
+        vilnius_region = source('1920')['lithuania'].intersection(interwar['poland'])
+        claims.append(('central_lithuania' if 1920 <= year < 1922 else 'poland', vilnius_region))
+    claims.append(('romania', bessarabia))
+    # Remove modern Moldova's left bank and constrain the historical Romanian
+    # claim to the river, including around Tiraspol and the Dniester estuary.
+    left_bank = modern['moldova'].union(historical['romania'].intersection(eastern_land)).difference(west_bank)
+    left_bank = left_bank.intersection(box(27,44.9,31,48.6))
+    claims.append(('ukraine' if year < 1923 else 'ussr', left_bank))
     if year >= 1920:
         claims.extend([('danzig',danzig),('saar_territory' if year<1935 else 'germany',extra['saar'])])
     edition(str(year),area,claims,fallback)

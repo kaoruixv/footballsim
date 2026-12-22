@@ -62,3 +62,8 @@ Drawings distributed by [Hata](https://github.com/johnmorrisdotca/hata). Individ
 - yucs--fry.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg
 - za--orange-white-blue.svg — [reference](https://www.scielo.org.za/pdf/hist/v56n1/v56n1a03.pdf) [Flag of South Africa (1928–1994, dark colors).svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa_(1928%E2%80%931994,_dark_colors).svg)
 - zrcd.svg — [Flag of Zaire (1971–1997).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zaire_(1971%E2%80%931997).svg)
+
+- et-imperial.svg — Openclipart, [Lion of Judah flag artwork](https://github.com/cyanidecupcake/openclipart-svg/blob/e9da54c346f38ad9b67e43efb688beb783d106f8/svg/flags/unsorted/Flag-of-Ethiopia-1897-1974.svg). The plain national/civil tricolour is used for 1974–1995. Menelik's red-yellow-green flag uses his Amharic initial.
+- pt-kingdom.svg — [Portuguese monarchy, blue and white with crowned arms](https://github.com/SuperHeraut/Sw2ka2-gxi3cw2/blob/12650b770a9b988c07f8d7a9bd1eb1cb6d33614b/img/flags/pt/pt_1830.svg).
+- bj-peoples.svg — [Flag Heritage Foundation, Benin](https://www.flagheritagefoundation.org/download/signa_mundi/english/africa_west/Benin.pdf), 1975–1990.
+- sd-independence.svg — [Sudan, 1956–1970](https://commons.wikimedia.org/wiki/File:Flag_of_Sudan_(1956-1970).svg).
