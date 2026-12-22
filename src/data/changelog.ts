@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.16';
+export const CURRENT_APP_VERSION = 'Beta 0.7.18';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,16 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.18',date:'Dec 2026',title:'Long-term Elo stability',highlights:[
+    {tag:'ENGINE',text:'Strong departures from historical era strength now face gradual annual pullback even after decades, with a protected band for alternate golden generations.'},
+    {tag:'FIX',text:'Elo updates account for accumulated live rating changes during tournaments instead of repeatedly rewarding wins against the original frozen expectation.'},
+    {tag:'UI',text:'Annual strength drift defaults to 60% (up from 45%); existing saves retain their chosen settings. Historical host voting is independent.'},
+  ]},
+  {version:'Beta 0.7.17',date:'Dec 2026',title:'Historical strength and Elo corrections',highlights:[
+    {tag:'DATA',text:'Rechecked 143 historically active team ratings against January 1974 records; added Poland’s mid-1970s peak and corrected Denmark’s 2014 rating.'},
+    {tag:'ENGINE',text:'Team Elo remains the primary match strength. Real-player coverage controls a small squad adjustment; estimated roster fillers no longer count as real players.'},
+    {tag:'FIX',text:'Elite-team anti-snowball damping now conserves the match Elo transfer between both teams, rather than draining the global rating pool.'},
+  ]},
   {version:'Beta 0.7.16',date:'Dec 2026',title:'Interface colors and safer match edits',highlights:[
     {tag:'ENGINE',text:'Early invitation World Cups draw an eligible host and pick guests by willingness and travel. You can also choose a host. Existing invitation fields stay unchanged.'},
     {tag:'FIX',text:'Standings show single fixtures in both directions, with separate playoff scores and links.'},

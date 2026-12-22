@@ -2095,7 +2095,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div>
                   <span className="font-semibold text-emerald-ink">Anti-Snowball &amp; Historical Drift</span>
                   <div className="text-[10px] text-muted">
-                    Soft Elo ceiling above 1940 + annual dynasty fatigue
+                    Soft ceiling + ongoing pullback for teams far from era strength
                   </div>
                 </div>
                 <input
@@ -2109,7 +2109,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div className="mb-1 flex justify-between text-[11px]">
                   <span className="text-ink">Team Strength Drift Rate</span>
                   <span className="font-mono-num font-bold text-emerald-ink">
-                    {state.settings.strengthDriftRate ?? 45}%
+                    {state.settings.strengthDriftRate ?? 60}%
                   </span>
                 </div>
                 <input
@@ -2117,12 +2117,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   min={0}
                   max={100}
                   disabled={state.settings.eloMeanReversion === false}
-                  value={state.settings.strengthDriftRate ?? 45}
+                  value={state.settings.strengthDriftRate ?? 60}
                   onChange={(e) => onUpdateSettings({ strengthDriftRate: Number(e.target.value) })}
                   className="w-full accent-emerald-400 disabled:opacity-40"
                 />
                 <p className="mt-0.5 text-[10px] text-muted">
-                  0% = minimal pullback · 100% = rapid generational &amp; era cycles
+                  0% = no annual pullback · 100% = stronger generational &amp; era cycles
                 </p>
               </div>
             </div>

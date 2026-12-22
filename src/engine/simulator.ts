@@ -679,7 +679,7 @@ export function createInitialState(preset: ScenarioPreset): TimelineState {
       eraDisparityScaling: true,
       qualificationFormatMode: 'ERA_AUTO',
       strictCompetitionCycles: true,
-      strengthDriftRate: 45,
+      strengthDriftRate: 60,
       eloMeanReversion: true,
     },
   };
@@ -748,6 +748,13 @@ function sampleDixonColesScores(lambdaH: number, lambdaA: number, rho = -0.1): [
   return [samplePoisson(lH), samplePoisson(lA)];
 }
 
+/** Keep historical/team Elo primary; squad data is a limited residual, scaled by
+ * genuine player coverage. Estimated roster fillers must never dominate strength. */
+export function squadEloAdjustment(elo: number, overall: number, coverage: number): number {
+  const squadElo = 1000 + (overall - 53) * 1100 / 31;
+  return Math.max(0, Math.min(1, coverage)) * Math.max(-24, Math.min(24, (squadElo - elo) * 0.30));
+}
+
 export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[]): [number,number] {
   const scores:[number,number] = [0,0];
   for (let round=0; ;round++) {
@@ -775,7 +782,8 @@ function computeMatchEloAndNarrative(
   decidedBy?: MatchDeciderType,
   replayScore?: string,
   overrideWinnerId?: string | null,
-  eloImpactMult = 1.0
+  eloImpactMult = 1.0,
+  liveGapCorrection = 0
 ) {
   let winnerId: string | null = overrideWinnerId ?? null;
   if (!winnerId) {
@@ -786,7 +794,7 @@ function computeMatchEloAndNarrative(
     }
   }
 
-  const expectedHome = 1 / (1 + Math.pow(10, (effAway - effHome) / 400));
+  const expectedHome = 1 / (1 + Math.pow(10, (effAway - effHome - liveGapCorrection) / 400));
   const actualHome =
     homeScore > awayScore
       ? 1
@@ -823,14 +831,15 @@ function computeMatchEloAndNarrative(
     -maxStep,
     Math.min(maxStep, stageK * gdMult * eloImpactMult * (actualHome - expectedHome))
   );
-  const dampGain = (elo: number, delta: number) => {
-    if (!eloMeanReversion || delta <= 0 || elo <= 1940) return Math.round(delta);
-    // Asymmetric anti-snowball ceiling: shrinking Elo gains above 1940, full loss risk kept
-    const factor = Math.max(0.22, 1 - ((elo - 1940) / 210) * 0.78);
-    return Math.round(delta * factor);
-  };
-  const eloDeltaHome = match.unrated ? 0 : dampGain(home.elo, rawDeltaHome);
-  const eloDeltaAway = match.unrated ? 0 : dampGain(away.elo, -rawDeltaHome);
+  const positiveTeamElo = rawDeltaHome >= 0 ? home.elo : away.elo;
+  // Apply anti-snowball damping to the transfer, not just to the winner.
+  // Otherwise every elite win permanently destroys rating points from the pool.
+  const gainFactor = eloMeanReversion && positiveTeamElo > 1940
+    ? Math.max(0.22, 1 - ((positiveTeamElo - 1940) / 210) * 0.78)
+    : 1;
+  const transfer = match.unrated ? 0 : Math.round(rawDeltaHome * gainFactor) || 0;
+  const eloDeltaHome = transfer;
+  const eloDeltaAway = transfer === 0 ? 0 : -transfer;
 
   // Upset calculation is strictly home-advantage-free (uses raw pre-match Elo + National Team Prestige) and includes shock draws
   const homePrestige = computeNationPrestige(home, match.matchYear ?? 2026);
@@ -1096,11 +1105,8 @@ export function simulateMatch(
   };
   const hProf = computeSquadProfile(home);
   const aProf = computeSquadProfile(away);
-  const blendStrength = (elo:number, profile:typeof hProf) => {
-    if (!profile) return elo;
-    const weight = .8 * profile.coverage;
-    return elo*(1-weight) + (1000+(profile.overall-53)*1100/31)*weight;
-  };
+  const blendStrength = (elo:number, profile:typeof hProf) =>
+    elo + (profile ? squadEloAdjustment(elo, profile.overall, profile.coverage) : 0);
   const effHomeBase = blendStrength(homeMatchElo,hProf) + homeHostBonus + homePrestigeBonus;
   const effAwayBase = blendStrength(awayMatchElo,aProf) + awayHostBonus + awayPrestigeBonus;
   let effHome = effHomeBase;
@@ -1363,7 +1369,9 @@ export function simulateMatch(
   }
 
   const ratingContext=fixed&&match.ratingContext?match.ratingContext:{
-    home:home.elo,away:away.elo,effectiveHome:effHome,effectiveAway:effAway,multiplier:eloImpactMult,reversion:settings.eloMeanReversion??true
+    home:home.elo,away:away.elo,effectiveHome:effHome,effectiveAway:effAway,multiplier:eloImpactMult,reversion:settings.eloMeanReversion??true,
+    // Later victories cannot keep collecting points at an outdated expectation.
+    liveGapCorrection: (home.elo-homeMatchElo)-(away.elo-awayMatchElo)
   };
   const goals = generateMatchGoals(
     home,
@@ -1411,7 +1419,8 @@ export function simulateMatch(
     decidedBy,
     replayScore,
     overrideWinnerId,
-    ratingContext.multiplier
+    ratingContext.multiplier,
+    ratingContext.liveGapCorrection ?? 0
   );
   const gap=decider.margin(homeScore,awayScore);
   const tieWinnerId=tie.first ? (gap===0 ? overrideWinnerId??(homePen! > awayPen! ?home.id:away.id) : gap>0?home.id:away.id) : undefined;

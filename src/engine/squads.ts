@@ -258,7 +258,8 @@ export function getSquadForNation(
       name: hp.name,
       position: hp.position,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
-      isReal: true,
+      // Bulk db_ rows are synthetic squad fillers, not verified historical players.
+      isReal: !hp.id.startsWith('db_'),
       originNationId: hp.nationId !== nation.id ? hp.nationId : undefined,
     });
     return true;

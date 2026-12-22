@@ -684,7 +684,7 @@ export function createCustomYearState(
       eraDisparityScaling: true,
       qualificationFormatMode: 'ERA_AUTO',
       strictCompetitionCycles: true,
-      strengthDriftRate: 45,
+      strengthDriftRate: 60,
       eloMeanReversion: true,
     },
   };

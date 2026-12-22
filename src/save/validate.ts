@@ -100,7 +100,8 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(m.effects!=null) check(object(m.effects)&&count(m.effects.order)&&
       [m.effects.home,m.effects.away,m.effects.homePrestige,m.effects.awayPrestige].every(Number.isFinite),'match effects');
     if(m.ratingContext!=null) check(object(m.ratingContext)&&typeof m.ratingContext.reversion==='boolean'&&
-      [m.ratingContext.home,m.ratingContext.away,m.ratingContext.effectiveHome,m.ratingContext.effectiveAway,m.ratingContext.multiplier].every(Number.isFinite),'rating context');
+      [m.ratingContext.home,m.ratingContext.away,m.ratingContext.effectiveHome,m.ratingContext.effectiveAway,m.ratingContext.multiplier].every(Number.isFinite)&&
+      (m.ratingContext.liveGapCorrection==null||Number.isFinite(m.ratingContext.liveGapCorrection)),'rating context');
     if(m.tieWinnerId!=null) check([m.homeId,m.awayId].includes(m.tieWinnerId),'tie winner');
     if(m.regulation!=null) check(Array.isArray(m.regulation)&&m.regulation.length===2&&m.regulation.every(count)&&
       m.regulation[0]<=m.homeScore!&&m.regulation[1]<=m.awayScore!,'regulation score');

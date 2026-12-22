@@ -44,7 +44,7 @@ export function normalizeTimelineState(raw: TimelineState): TimelineState {
       eraDisparityScaling: s.eraDisparityScaling ?? true,
       qualificationFormatMode: s.qualificationFormatMode ?? 'ERA_AUTO',
       strictCompetitionCycles: s.strictCompetitionCycles ?? true,
-      strengthDriftRate: typeof s.strengthDriftRate === 'number' ? s.strengthDriftRate : 45,
+      strengthDriftRate: typeof s.strengthDriftRate === 'number' ? s.strengthDriftRate : 60,
       eloMeanReversion: s.eloMeanReversion ?? true,
       worldCupSizeMode: s.worldCupSizeMode,
       customWcExpansion: s.customWcExpansion,

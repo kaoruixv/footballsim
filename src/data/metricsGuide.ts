@@ -16,18 +16,20 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'elo_rating',
     category: 'RATINGS',
     name: 'World Elo Rating (R), Anti-Snowball Ceiling & Era Strength Drift',
-    range: '1080 – 2150 (Asymmetric gain damping > 1940)',
-    formula: 'ΔR_gain = rawΔ × max(0.22, 1 − ((R − 1940)/210) × 0.78) ; AnnualDrift = Reversion + DynastyFatigue + EraGravity + GenWave',
+    range: '800 – 2200 (Transfer damping > 1940)',
+    formula: 'ΔR_transfer = rawΔ × max(0.22, 1 − ((R − 1940)/210) × 0.78) ; AnnualDrift = EraPullback + BoundaryDamping + GenWave',
     summary:
-      'Measures each national team’s relative strength on a unified global scale while preventing infinite Elo snowballing. Strong teams gain diminishing Elo above 1940 while keeping full downside risk on losses, and annual mean-reversion plus historical era gravity allow dynasties to rise and decline realistically.',
+      'Measures each national team’s relative strength on a unified global scale while preventing infinite Elo snowballing. Wins by teams above 1940 transfer fewer Elo points from the losing side, and annual mean-reversion plus historical era gravity allow dynasties to rise and decline realistically.',
     details: [
       'Stage K-factors: Qualifiers = 24, Finals Group Stage = 30, Round of 32 / 16 = 36, Quarter-Final = 40, Semi-Final = 46, Final = 56 (capped at ±48 / ±56 per match).',
-      'Asymmetric Soft Ceiling (>1940 Elo): positive gains scale down toward 0.22x near the 2150 cap while defeats still incur 100% penalty.',
-      'Annual Mean-Reversion & Era Gravity (1904–2026): teams pull gently away from extreme 1940+ dynasty peaks, track historical epoch anchors (scaled inversely by Historical Drift), and experience occasional Golden Generation surges or Post-Golden Rebuilds into future timelines.',
+      'Soft Ceiling (>1940 Elo): gains by highly rated teams and the opponent’s corresponding losses scale down together, preserving the match rating pool.',
+      'Annual mean reversion: teams far above or below their era strength move gradually toward it every year. Pullback is mild inside the era band and stronger outside it, allowing alternate golden generations. Default annual strength drift is 60%. The band widens after 2026.',
+      'Match rating expectation accounts for live Elo changes even when pitch strength is held near the tournament-start snapshot.',
+      'Squad quality contributes a maximum ±24 Elo, weighted by genuine recorded-player coverage. Synthetic placeholders cannot override historical team strength.',
       'Shootout results count as 0.75 (winner) / 0.25 (loser) in Expected vs. Actual.',
     ],
     liveSettingNote: (s) =>
-      `Active: Anti-Snowball = ${s.eloMeanReversion !== false ? 'ON' : 'OFF'} · Drift Rate = ${s.strengthDriftRate ?? 45}%`,
+      `Active: Anti-Snowball = ${s.eloMeanReversion !== false ? 'ON' : 'OFF'} · Drift Rate = ${s.strengthDriftRate ?? 60}%`,
   },
   {
     id: 'prestige_index',

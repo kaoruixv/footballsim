@@ -292,7 +292,7 @@ export interface Match {
   regulation?: [number,number];
   tieWinnerId?: string;
   synthetic?: boolean;
-  ratingContext?: {home:number;away:number;effectiveHome:number;effectiveAway:number;multiplier:number;reversion:boolean};
+  ratingContext?: {home:number;away:number;effectiveHome:number;effectiveAway:number;multiplier:number;reversion:boolean;liveGapCorrection?:number};
   effects?: {order:number;home:number;away:number;homePrestige:number;awayPrestige:number};
 
   unrated?: boolean;

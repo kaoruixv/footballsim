@@ -80,7 +80,7 @@ const DEFAULT_START_SETTINGS: SimSettings = {
   eraDisparityScaling: true,
   qualificationFormatMode: 'ERA_AUTO',
   strictCompetitionCycles: true,
-  strengthDriftRate: 45,
+  strengthDriftRate: 60,
   eloMeanReversion: true,
   ignoreWw2Pause: false,
   ignoreHistoricalBans: false,
@@ -785,14 +785,14 @@ export const StartPage: React.FC<StartPageProps> = ({
                       Annual Elo Drift
                     </span>
                     <span className="font-mono-num font-bold text-emerald-ink">
-                      {settings.strengthDriftRate ?? 45}%
+                      {settings.strengthDriftRate ?? 60}%
                     </span>
                   </div>
                   <input
                     type="range" aria-label="Annual rating drift"
                     min={0}
                     max={100}
-                    value={settings.strengthDriftRate ?? 45}
+                    value={settings.strengthDriftRate ?? 60}
                     onChange={(e) =>
                       updateSetting('strengthDriftRate', Number(e.target.value))
                     }
@@ -887,7 +887,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       }
                       className="accent-[#7c5cff]"
                     />
-                    <span>Anti-Snowball Elo Cap</span>
+                    <span>Anti-Snowball &amp; Era Pullback</span>
                   </label>
                 </div>
               </div>

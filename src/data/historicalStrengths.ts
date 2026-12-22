@@ -44,7 +44,7 @@ function parseEloHistoryCsv(raw: string): Record<string, readonly number[]> {
     const cols = parseCsvLine(line);
     const id = cols[0]?.trim();
     if (!id) continue;
-    // Columns: id, name, confederation, followed by 22 epoch Elo numbers
+    // Columns: id, name, confederation, followed by the epoch Elo numbers
     const nums = cols.slice(3, 3 + EPOCH_YEARS.length).map((v) => Number(v.trim()));
     if (nums.length === EPOCH_YEARS.length && nums.every((n) => Number.isFinite(n))) {
       anchors[id] = nums;
@@ -53,12 +53,7 @@ function parseEloHistoryCsv(raw: string): Record<string, readonly number[]> {
   return anchors;
 }
 
-/**
- * Historical World Football Elo trajectories across 22 World Cup / historical epochs,
- * loaded directly from `src/data/elo_history.csv`:
- * [1904, 1914, 1924, 1930, 1938, 1950, 1954, 1962, 1970, 1974, 1978,
- *  1986, 1990, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026]
- */
+/** Original era estimates, with independently checked corrections documented in docs/historical-elo.md. */
 export const HISTORICAL_ERA_ANCHORS: Record<string, readonly number[]> =
   parseEloHistoryCsv(eloHistoryCsv);
 
@@ -96,30 +91,42 @@ export const ELO_LINEAGE_MAP: Record<string, string> = {
   dutch_guiana: 'suriname',
 };
 
+// Extra dated anchors preserve short-lived peaks between the regular World Cup epochs.
+// Dates and sources are in docs/historical-elo.md; these are era-strength estimates,
+// not a day-by-day reconstruction or a strictly pre-match forecasting dataset.
+const ADDITIONAL_ERA_ANCHORS: Record<string, readonly (readonly [number, number])[]> = {
+  poland: [[1975, 2082], [1977, 1913]],
+};
+
 export function getHistoricalEraTargetElo(nationId: string, year: number): number | null {
   if (year > 2026) return null;
   const canonicalId = ELO_LINEAGE_MAP[nationId] ?? nationId;
   const arr = HISTORICAL_ERA_ANCHORS[canonicalId];
   if (!arr || arr.length !== EPOCH_YEARS.length) return null;
 
+  const extra = ADDITIONAL_ERA_ANCHORS[canonicalId] ?? [];
   if (year <= EPOCH_YEARS[0]) return arr[0];
-  const lastIdx = EPOCH_YEARS.length - 1;
-  if (year >= EPOCH_YEARS[lastIdx]) return arr[lastIdx];
+  if (year >= EPOCH_YEARS[EPOCH_YEARS.length - 1]) return arr[arr.length - 1];
 
-  for (let i = 0; i < lastIdx; i++) {
-    const y0 = EPOCH_YEARS[i];
-    const y1 = EPOCH_YEARS[i + 1];
-    if (year >= y0 && year <= y1) {
-      const t = (year - y0) / (y1 - y0);
-      return arr[i] + (arr[i + 1] - arr[i]) * t;
-    }
+  // Find the nearest bracketing anchors, including nation-specific annual anchors.
+  let lowerYear: number = EPOCH_YEARS[0], upperYear: number = EPOCH_YEARS[EPOCH_YEARS.length - 1];
+  let lowerElo = arr[0], upperElo = arr[arr.length - 1];
+  for (let i = 0; i < EPOCH_YEARS.length; i++) {
+    const y = EPOCH_YEARS[i];
+    if (y <= year && y >= lowerYear) { lowerYear = y; lowerElo = arr[i]; }
+    if (y >= year && y <= upperYear) { upperYear = y; upperElo = arr[i]; }
   }
-  return null;
+  for (const [y, elo] of extra) {
+    if (y <= year && y >= lowerYear) { lowerYear = y; lowerElo = elo; }
+    if (y >= year && y <= upperYear) { upperYear = y; upperElo = elo; }
+  }
+  if (lowerYear === upperYear) return lowerElo;
+  return lowerElo + (upperElo - lowerElo) * (year - lowerYear) / (upperYear - lowerYear);
 }
 
 /**
  * Computes a nation's historically calibrated Elo rating for a specific start/target year
- * using canonical 2026 base Elo (when passed via baseEloOverride) + 22-epoch historical
+ * using canonical 2026 base Elo (when passed via baseEloOverride) + historical-era
  * anchors or a smooth developmental/federation-age curve.
  */
 export function getCalibratedEloForYear(
@@ -195,49 +202,39 @@ export function applyStartSaveEloSwing(
   }
 }
 
-function getEpochProximityWeight(year: number): number {
-  if (year <= EPOCH_YEARS[0] || year >= EPOCH_YEARS[EPOCH_YEARS.length - 1]) return 1.0;
-  for (let i = 0; i < EPOCH_YEARS.length - 1; i++) {
-    const y0 = EPOCH_YEARS[i];
-    const y1 = EPOCH_YEARS[i + 1];
-    if (year >= y0 && year <= y1) {
-      const t = (year - y0) / (y1 - y0);
-      // Stronger weight near an actual recorded anchor year, softer mid-interval
-      return 0.55 + 0.45 * Math.pow(2 * Math.abs(t - 0.5), 1.2);
-    }
-  }
-  return 0.75;
+/**
+ * Stabilize extreme departures from a nation's era strength without resetting
+ * successful alternate timelines to recorded history. The protected band gets
+ * wider beyond the historical database rather than forcing exact future ranks.
+ */
+export function getAnnualEloPullback(elo: number, target: number, year: number, intensity: number): number {
+  const strength = Math.max(0, Math.min(1, intensity));
+  const buffer = 115 - 50 * strength + Math.min(75, Math.max(0, year - 2026) * 1.5);
+  const difference = target - elo;
+  const excess = Math.max(0, Math.abs(difference) - buffer);
+  const pull = Math.min(75 * strength, strength * (Math.abs(difference) * 0.05 + excess * 0.45));
+  return pull === 0 ? 0 : Math.sign(difference) * pull;
 }
 
-/**
- * Applies annual generational Elo mean-reversion, soft upper/lower damping,
- * an 8-year fading historical era gravity weighted by anchor proximity,
- * and mild cyclical golden-generation / rebuild waves so alternate timelines
- * diverge naturally without snapping toward future ratings.
+/** Applies enduring annual strength reversion and mild generational changes.
+ * Anti-snowball remains optional, and the drift slider controls its intensity.
  */
 export function applyAnnualEloDrift(
   nations: Record<string, Nation>,
   year: number,
   settings: SimSettings,
-  saveStartYear?: number
+  _saveStartYear?: number
 ): { updatedNations: Record<string, Nation>; headlineShifts: string[] } {
   if (settings.eloMeanReversion === false) {
     return { updatedNations: nations, headlineShifts: [] };
   }
 
-  const driftIntensity = Math.max(0, Math.min(1, (settings.strengthDriftRate ?? 45) / 100));
+  const driftIntensity = Math.max(0, Math.min(1, (settings.strengthDriftRate ?? 60) / 100));
   if (driftIntensity <= 0.01) {
     return { updatedNations: nations, headlineShifts: [] };
   }
 
   const baseElos = getBaseEloLookup();
-  const histAdherence = 1 - Math.max(0, Math.min(1, (settings.historicalDrift ?? 35) / 100));
-  const yearsElapsed = saveStartYear !== undefined ? Math.max(0, year - saveStartYear) : 0;
-  // 8-year horizon reaching 0 so long alternate timelines diverge freely
-  const divergenceFade = saveStartYear !== undefined ? Math.max(0, 1 - yearsElapsed / 8) : 0.5;
-  const proxWeight = getEpochProximityWeight(year);
-  const histPullWeight = histAdherence * (0.30 + 0.50 * driftIntensity) * divergenceFade * proxWeight;
-
   const updatedNations: Record<string, Nation> = {};
   const headlineShifts: string[] = [];
 
@@ -251,12 +248,11 @@ export function applyAnnualEloDrift(
     const elo = nat.elo;
     const rawBase = baseElos[id] ?? 1550;
 
-    // 1. Soft bounded annual drift toward historical era anchor (only <= 2026 & within 8-year horizon)
-    const eraTarget = year <= 2026 ? getHistoricalEraTargetElo(id, year) : null;
-    if (eraTarget !== null && histPullWeight > 0.01) {
-      const diff = eraTarget - elo;
-      delta += Math.max(-5, Math.min(5, diff * 0.16 * histPullWeight));
-    }
+    // 1. Sustained era-aware pullback outside the protected strength band.
+    // Host-election drift is unrelated to team development. Use the dedicated
+    // annual strength slider instead, and keep the pullback alive in old saves.
+    const eraTarget = getCalibratedEloForYear(nat, year);
+    delta += getAnnualEloPullback(elo, eraTarget, year, driftIntensity);
 
     // 2. Soft boundary damping (prevents runaway top-end inflation or bottom-end collapse)
     if (elo > 2010) {
