@@ -535,6 +535,7 @@ export interface Tournament {
   secondStageLabel?: string;
   procedureNote?: string;
   rulesetSummary?: string;
+  movementBaseline?: NationsLeagueStandings;
   nationsLeagueStandings?: NationsLeagueStandings;
   linkedNationsLeague?: NationsLeagueStandings;
   suspendedPlayerKeys?: Record<string, number>;

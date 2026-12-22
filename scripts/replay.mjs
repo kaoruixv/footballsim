@@ -24,6 +24,28 @@ try {
   const { createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes, computeGroupStandings, simulateMatch } =
     await server.ssrLoadModule('/src/engine/simulator.ts');
   const fixtureEngine = await server.ssrLoadModule('/src/engine/simulator.ts');
+  {
+    const {nations,settings}=createCustomYearState(2027);
+    const create=(year,type,quals,archive=[])=>createTournament(year,type,nations,'AUTO',undefined,quals,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW',[],archive);
+    const start=fixtureEngine.startRecordedUnlKnockouts(create(2027,'NATIONS_LEAGUE',false));
+    assert.equal(start.groups.flatMap(g=>g.matches).filter(m=>m.played).length,156);
+    assert.equal(start.knockoutMatches.filter(m=>m.stage==='PLAYOFF').length,16);
+    assert.equal(start.knockoutMatches.filter(m=>m.stage==='QF').length,8);
+    const finished=fixtureEngine.runFixtures(start,nations,settings,{mode:'instant'}).updatedTournament;
+    assert.equal(finished.status,'FINISHED');
+    assert.ok(finished.knockoutMatches.every(m=>m.played));
+    assert.deepEqual(Object.values(finished.nationsLeagueStandings.leagueMembers).map(ids=>ids.length),[18,18,18,0]);
+    const cup=create(2028,'EUROS',true,[finished]);
+    const groups=cup.qualificationZones[0].groups;
+    assert.deepEqual(groups.map(g=>g.nationIds.length),[4,4,4,4,4,4,5,5,5,5,5,5]);
+    assert.equal(new Set(groups.flatMap(g=>g.nationIds)).size,54);
+    assert.equal(cup.linkedNationsLeague.year,2027);
+    const spainTie=finished.knockoutMatches.find(m=>m.stage==='QF'&&m.matchday===2&&m.homeId==='france');
+    assert.equal(groups[0].nationIds[0],spainTie.tieWinnerId);
+    const direct=fixtureEngine.runFixtures(cup,nations,settings,{mode:'instant'}).updatedTournament;
+    assert.equal(new Set(direct.participantIds).size,24);
+    console.log('Recorded UNL 2027 knockouts and EURO 2028 Belfast draw passed.');
+  }
   checkFixtureCancellations(fixtureEngine, createCustomYearState);
   const {qualifyingReplayReport} = await server.ssrLoadModule('/src/engine/replayReport.ts');
   await checkHistoricalElo(server,createCustomYearState);

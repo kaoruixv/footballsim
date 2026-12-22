@@ -1,7 +1,7 @@
 import {emptyTitles} from './data/nations';
 import {abandonWithRecord,reconcilePlayerRatings,changeResult,rollbackTournament,resetPreview} from './engine/matchChanges';
 import type {FixedResult} from './engine/resultRules';
-import {runFixtures, type FixtureCommand, advanceReviewedZone,pendingReview,startFinalRounds,creditTitle,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
+import {runFixtures, type FixtureCommand, advanceReviewedZone,pendingReview,startRecordedUnlKnockouts,startFinalRounds,creditTitle,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
 import {Modal} from './components/Modal';
 import {processEventsUpToYear} from './engine/calendarAdvance';
 import {competitionMode} from './engine/competitionFormats';
@@ -1287,6 +1287,7 @@ export default function App() {
               onAdvanceQualToFinals={handleAdvanceQualToFinals}
               onSimGroupStep={handleSimGroupStep}
               onSimAllGroups={handleSimAllGroups}
+              onStartRecordedUnl={()=>setState(prev=>prev.activeTournament?{...prev,activeTournament:startRecordedUnlKnockouts(prev.activeTournament)}:prev)}
               onStartKnockout={handleStartKnockout}
               onSimKnockoutRound={handleSimKnockoutRound}
               onSimTournamentToEnd={handleSimTournamentToEnd}

@@ -147,6 +147,7 @@ interface TournamentViewProps {
   onAdvanceQualToFinals: () => void;
   onSimGroupStep: (fixtureId?:string,day?:number) => void;
   onSimAllGroups: () => void;
+  onStartRecordedUnl: () => void;
   onStartKnockout: () => void;
   onSimKnockoutRound: (fixtureId?:string) => void;
   onSimTournamentToEnd: () => void;
@@ -571,6 +572,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onAdvanceQualToFinals,
   onSimGroupStep,
   onSimAllGroups,
+  onStartRecordedUnl,
   onStartKnockout,
   onSimKnockoutRound,
   onSimTournamentToEnd,
@@ -757,7 +759,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const day=liveEditingMatch.matchday ?? 1;
     if (fixtureZone>=0) onSimQualMatchday(fixtureZone,id,day);
     else if (fixtureGroup) onSimGroupStep(id,day);
-    else if (liveEditingMatch.stage==='PLAYOFF') onSimPlayoffRound(id);
+    else if (liveEditingMatch.stage==='PLAYOFF' && t?.status!=='KNOCKOUT') onSimPlayoffRound(id);
     else if (t?.status==='KNOCKOUT') onSimKnockoutRound(id);
   };
   const [commandError,setCommandError]=useState('');
@@ -2571,6 +2573,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {t.status === 'GROUPS' && !allGroupsDone && (
               <>
+                {t.type==='NATIONS_LEAGUE' && t.year===2027 && t.drawMode==='HISTORICAL_DRAW' &&
+                  t.groups.every(g=>g.matches.every(m=>!m.played)) &&
+                  <button className="fm-btn" onClick={onStartRecordedUnl}>Use real results · Start at knockouts</button>}
                 <button
                   onClick={()=>onSimGroupStep()}
                   className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
@@ -3904,13 +3909,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       }
                     });
                     if (winnerRows.length === 0) return null;
+                    const belfast=t.year===2028 && t.type==='EUROS' && (zone.completedRounds?.[0]?.groups ?? zone.groups).length===12;
+                    const leagueGroups=zone.completedRounds?.[0]?.groups ?? zone.groups;
+                    const runners=belfast?computeNormalizedPlaceRanking(leagueGroups,1,nations,t.year,t.type,'UEFA'):[];
+                    if(belfast && zone.completedRounds?.length){
+                      groupRankByTeam.clear();
+                      leagueGroups.forEach(g=>computeGroupStandings(g,nations,t.year,t.type,'UEFA').forEach((r,i)=>
+                        groupRankByTeam.set(r.nationId,{groupName:g.name.replace('Group ',''),pos:i+1,directCut:1,poCut:2})));
+                    }
                     let unlAllocated = 0;
                     const rowMeta = winnerRows.map((w) => {
                       const info = groupRankByTeam.get(w.id);
-                      const isDirect = info ? info.pos <= info.directCut : false;
-                      const isRunnerUpPo = info ? !isDirect && info.pos <= info.poCut : false;
+                      const isDirect = belfast ? (zone.lockedQualifiedIds?.includes(w.id) || info?.pos===1 || runners.slice(0,8).includes(w.id)) : info ? info.pos <= info.directCut : false;
+                      const isRunnerUpPo = belfast ? !isDirect && runners.slice(8).includes(w.id) : info ? !isDirect && info.pos <= info.poCut : false;
                       let isUnlPo = false;
-                      if (!isDirect && !isRunnerUpPo && unlAllocated < 4) {
+                      if (belfast ? zone.unlPlayoffIds?.includes(w.id) : !isDirect && !isRunnerUpPo && unlAllocated < 4) {
                         isUnlPo = true;
                         unlAllocated++;
                       }
@@ -4336,7 +4349,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                   const isProm = promotedSet.has(nid);
                                   const isRel = relegatedSet.has(nid);
                                   return (
-                                    <tr key={nid} className="border-b border-line last:border-b-0">
+                                    <tr key={nid} className={`border-b border-line last:border-b-0 ${isRel ? "bg-rose-500/15 border-l-2 border-l-rose-400" : isProm ? "bg-emerald-500/15" : ""}`}>
                                       <td className="py-0.5 font-mono-num text-muted">{overallRank}</td>
                                       <td className="py-0.5">
                                         <button
@@ -4548,6 +4561,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       : null
                   }
                   getRowOutcome={(nid, idx, totalRows) => {
+                    if(unlSummary?.relegatedIds.includes(nid)) return {kind:'RELEGATED',label:'Relegated'};
+                    if(unlSummary?.promotedIds.includes(nid)) return {kind:'DIRECT',label:'Promoted'};
+                    if(tier && t.knockoutMatches.some(m=>m.stage==='PLAYOFF'&&m.matchday===2&&m.played&&(m.homeId===nid||m.awayId===nid))) return {kind:'NONE',label:'Stays in league'};
+                    if(isUnlModern && tier==='C' && idx===totalRows-1) return {kind:'BUBBLE',label:unlSummary?'Relegation play-off':'Relegation / play-off'};
                     if (idx < effectiveAdvSpots) {
                       return {
                         kind: 'DIRECT',
@@ -4681,6 +4698,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         );
       })()}
 
+      {activeSubTab==='BRACKET' && t.movementBaseline && <section className="rounded-lg border border-line bg-surface p-4">
+        <h3 className="mb-3 font-bold text-heading">Promotion and relegation play-offs</h3>
+        <div className="grid gap-3 sm:grid-cols-2">{t.knockoutMatches.filter(m=>m.stage==='PLAYOFF'&&m.matchday===1).map(first=>{
+          const second=t.knockoutMatches.find(m=>m.id===first.id.replace(/_1$/,'_2'));
+          if(!second) return null;
+          return <div key={first.id} className="rounded border border-line p-2">
+            {[first,second].map(m=><button key={m.id} onClick={()=>openMatchEditor(m)} className="block w-full rounded p-2 text-left text-xs hover:bg-raised">Leg {m.matchday} · {nations[m.homeId!]?.name} {m.played?m.homeScore+'–'+m.awayScore:'vs'} {nations[m.awayId!]?.name}</button>)}
+            {second.tieWinnerId&&<strong className="text-xs text-emerald-ink">{nations[second.tieWinnerId]?.name} win the tie</strong>}
+          </div>;
+        })}</div></section>}
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">

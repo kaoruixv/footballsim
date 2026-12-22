@@ -2,7 +2,7 @@ import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
 import {computeAnnualPlayerRatingUpdates,generateMatchStats,getSquadForNation} from './squads';
-import {finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
+import {updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
   propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
   restoreDiscipline,revertMatchEloForReset} from './simulator';
 
@@ -58,7 +58,7 @@ export function planChange(t:Tournament,m:Match){
   const order=(x:Match)=>x.effects?.order??(pool.indexOf(x)-pool.length);
   for(const x of [...pool].sort((a,b)=>order(a)-order(b))){
     if(!m.played||x===m||!x.played) continue;
-    const later=ko?knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
+    const later=m.id.startsWith('UNL_')?m.matchday===1&&x.id===m.id.replace(/_1$/,'_2'):ko?x.id===m.id.replace('QF_first_','QF_')||knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
       playoff?x.id===m.id.replace(/^PS_/,'PF_'):order(x)>order(m);
     if(later&&(sides.has(x.homeId)||sides.has(x.awayId)||finalGroup&&x.stage==='PLAYOFF')){
       affected.add(x);
@@ -157,8 +157,8 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
   }
   if(ko){
     const bracket=propagateKnockoutWinners(t.knockoutMatches);
-    t=restoreDiscipline({...t,knockoutMatches:bracket});
-    if(bracket.some(x=>x.stage==='FINAL'&&x.played)&&!bracket.some(x=>x.stage==='THIRD'&&!x.played))
+    t=updateLeagueMovement(restoreDiscipline({...t,knockoutMatches:bracket}));
+    if(bracket.some(x=>x.stage==='FINAL'&&x.played)&&!bracket.some(x=>(x.stage==='THIRD'||x.stage==='PLAYOFF')&&!x.played))
       t=finalizeTournamentSummary(t,nations);
   }
   return reconcilePlayerRatings({...state,nations,activeTournament:t});

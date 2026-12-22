@@ -7,6 +7,14 @@ export type Tie={first?:Match; confederation?:Confederation};
 export const scoreLimit=99;
 
 export function fixtureTie(t:Tournament,m:Match){
+  if(m.stage==='QF' && t.knockoutMatches.some(x=>x.id.startsWith('QF_first_'))){
+    const first=m.matchday===2?t.knockoutMatches.find(x=>x.id===m.id.replace('QF_','QF_first_')):undefined;
+    return {group:undefined,zone:undefined,knockout:m.matchday===2,tie:{first,confederation:'UEFA' as const}};
+  }
+  if(m.id.startsWith('UNL_') && m.stage==='PLAYOFF'){
+    const first=m.matchday===2?t.knockoutMatches.find(x=>x.id===m.id.replace(/_2$/,'_1')):undefined;
+    return {group:undefined,zone:undefined,knockout:m.matchday===2,tie:{first,confederation:'UEFA' as const}};
+  }
   const zone=t.qualificationZones?.find(z=>z.groups.some(g=>g.matches.includes(m)));
   const group=zone?.groups.find(g=>g.matches.includes(m));
   return {group,zone,...tieFor(group,m,zone?.confederation)};

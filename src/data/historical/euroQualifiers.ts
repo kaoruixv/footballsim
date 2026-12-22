@@ -1,6 +1,38 @@
 import { HistoricalQualifyingSpec } from './types';
 
+// UEFA qualifying draw, Belfast, 6 December 2026. Each QF slot resolves in pairs.
+export const EURO_2028_QUARTERS = [
+  ['spain','france'], ['netherlands','portugal'], ['norway','england'], ['belgium','germany'],
+] as const;
+export const EURO_2028_HOSTS = ['england','ireland','scotland','wales'];
+
 export const EURO_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
+  {
+    mode: 'QUALIFYING', competition: 'EUROS', year: 2028,
+    label: 'Historical EURO 2028 qualifiers (Belfast draw)',
+    description: '12 groups from the official draw. Nations League quarter-final slots use timeline results, with missing ties simulated at setup. The four hosts compete for qualification.',
+    hostIds: EURO_2028_HOSTS, teamCount: 24, playoffSlots: 0,
+    zones: [{
+      id: 'zone_EUROS', key: 'UEFA', name: 'EURO 2028 qualifiers', confederation: 'UEFA',
+      directSlots: 24, playoffBerths: 0, formatLabel: '12 groups and qualification play-offs',
+      isDoubleLeg: true, isKnockoutTies: false, zoneStageType: 'EURO_PLAYOFF_24',
+      currentRound: 1, totalRounds: 3, roundLabel: '12 group winners and eight best runners-up qualify',
+      groups: [
+        ['win0','czechia','poland','faroe_islands'],
+        ['lose0','ireland','north_macedonia','armenia'],
+        ['win1','slovenia','iceland','bulgaria'],
+        ['lose2','serbia','israel','estonia'],
+        ['win2','sweden','romania','belarus'],
+        ['win3','wales','georgia','cyprus'],
+        ['lose1','n_ireland','montenegro','luxembourg','lithuania'],
+        ['greece','hungary','ukraine','kazakhstan','liechtenstein'],
+        ['lose3','turkey','slovakia','san_marino','azerbaijan'],
+        ['denmark','switzerland','scotland','latvia','malta'],
+        ['italy','bosnia','albania','finland','andorra'],
+        ['croatia','austria','kosovo','moldova','gibraltar'],
+      ].map((nationIds,i) => ({name: 'Group '+String.fromCharCode(65+i), nationIds, directSlots: 1})),
+    }],
+  },
   {
     mode: 'QUALIFYING',
     competition: 'EUROS',
