@@ -1,3 +1,4 @@
+import {matchHighlights,liveMatchStats} from '../engine/matchEvents';
 import {matchDuration} from '../engine/matchDuration';
 import {useEffect,useRef,useState} from 'react';
 import type {Match,Nation} from '../types';
@@ -24,12 +25,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:{
     {minute:0,text:'First half · Kickoff'},
     {minute:46,text:'Second half · Kickoff'},
     ...(match.wentToExtraTime?[{minute:91,text:'Extra time · Kickoff'}]:[]),
-    ...goals.map(g=>({minute:g.minute,teamId:g.teamId,text:
-      (g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal')+' · '+g.scorerName+(g.assistName?' · Assist: '+g.assistName:'')})),
-    ...(match.cards ?? []).map(c=>({minute:c.minute,teamId:c.teamId,text:(c.type==='RED'?'Red card':'Yellow card')+' · '+c.playerName})),
-    ...(match.penalties ?? []).flatMap(k=>k.minute!==undefined && k.outcome!=='scored'
-      ? [{minute:k.minute,teamId:k.teamId,text:'Penalty '+k.outcome+' · '+k.taker+(k.outcome==='saved'?' · Save: '+k.keeper:'')}] : []),
-    ...(match.stats?.savedShots ?? []).filter(s=>s.minute<=end).map(s=>({...s,text:'Shot on target · Saved'})),
+    ...matchHighlights(match),
     {minute:45,text:'Half-time · '+score(match.homeId,45)+'–'+score(match.awayId,45)},
     {minute:end,text:'Full-time · '+match.homeScore+'–'+match.awayScore},
     ...kicks.map((k,i)=>({minute:end+i+1,teamId:k.teamId,text:'Shootout · '+k.taker+' · '+k.outcome})),
@@ -67,6 +63,13 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:{
         </div>
       </header>
       <div className="min-h-0 overflow-y-auto p-3 sm:p-5">
+        {match.stats && <section aria-label="Live match statistics" className="mb-3 rounded-md border border-line bg-inset p-2">
+          <div className="mb-1 flex justify-between text-xs font-bold"><span>{home.code}</span><span>Match stats</span><span>{away.code}</span></div>
+          {liveMatchStats(match,minute,end).map(r=><div key={r.label} className="grid grid-cols-[1fr_auto_1fr] text-xs">
+            <span className="font-mono-num text-emerald-ink">{r.home ?? '—'}</span><span className="text-muted">{r.label}</span>
+            <span className="text-right font-mono-num text-sky-ink">{r.away ?? '—'}</span>
+          </div>)}
+        </section>}
         {complete && <div className="mb-3 rounded-md border border-line bg-inset p-3 text-sm">
           {match.homePen!=null && <p>Penalties · {home.code} {match.homePen}–{match.awayPen} {away.code}</p>}
           {match.replayScore && <p>Replay · {match.replayScore}</p>}

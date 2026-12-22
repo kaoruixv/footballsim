@@ -19,6 +19,53 @@ export async function checkMatchday(server,createState) {
     [{teamId:'home',scorerName:'Forward'},{teamId:'home',scorerName:'Forward'}]);
   assert.equal(rout.name,'Forward');
   const random=Math.random;
+  const {planLineup,onPitch}=await server.ssrLoadModule('/src/engine/squads.ts');
+  const {liveMatchStats,matchHighlights}=await server.ssrLoadModule('/src/engine/matchEvents.ts');
+  const modern=createState(2026);
+  let seed=537;
+  try {
+    Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
+    let dismissals=0, injuries=0;
+    for(let i=0;i<30;i++){
+      const plan=planLineup(modern.nations.italy,2026,'WORLD_CUP',1);
+      assert.equal(onPitch(plan,0).length,11);
+      assert.equal(onPitch(plan,120).length,10);
+      const dismissal=plan.cards.find(c=>c.type==='RED');
+      assert.ok(!onPitch(plan,dismissal.minute).some(p=>p.name===dismissal.playerName));
+      if(dismissal.secondYellow){
+        dismissals++;
+        assert.ok(plan.cards.some(c=>c.type==='YELLOW' && c.playerName===dismissal.playerName && c.minute<dismissal.minute));
+        const key='italy::'+dismissal.playerName;
+        const t=sim.applyDisciplinaryCardUpdates({year:2026,type:'WORLD_CUP',yellowCardCounts:{[key]:1}},
+          {homeId:'italy',awayId:'malta',stage:'QUAL',cards:plan.cards});
+        assert.equal(t.suspendedPlayerKeys[key],1);
+        assert.equal(t.yellowCardCounts[key],1);
+      }
+      injuries+=plan.incidents.filter(e=>e.kind==='injury').length;
+      for(const sub of plan.incidents.filter(e=>e.kind==='substitution')){
+        const pitch=onPitch(plan,sub.minute);
+        assert.ok(pitch.some(p=>p.name===sub.replacement) && !pitch.some(p=>p.name===sub.player));
+      }
+    }
+    assert.ok(dismissals>0 && injuries>0);
+    for(let i=0;i<20;i++){
+      const {updatedMatch:m}=sim.simulateMatch({id:'test',stage:'GROUP',homeId:'italy',awayId:'malta'},
+        modern.nations,['italy'],2026,modern.settings,false,'WORLD_CUP');
+      const stats=m.stats;
+      const active=(team,name,minute)=>stats.lineups[team].some(p=>p.name===name && p.on<=minute && (p.off??121)>minute);
+      for(const shot of stats.savedShots) assert.ok(active(shot.teamId,shot.player,shot.minute));
+      for(const goal of m.goals){
+        assert.ok(active(goal.teamId,goal.scorerName,goal.minute));
+        if(goal.assistName) assert.ok(active(goal.teamId,goal.assistName,goal.minute));
+      }
+      for(const e of stats.incidents.filter(e=>e.kind==='wide'||e.kind==='corner')) assert.ok(active(e.teamId,e.player,e.minute));
+      for(const k of m.penalties) assert.ok(active(k.teamId,k.taker,k.minute));
+      const played=liveMatchStats(m,90,91).slice(1); // count the events independently of the full-time totals
+      assert.deepEqual(played,liveMatchStats(m,90,90).slice(1));
+      assert.ok(liveMatchStats(m,0,90).slice(1).every(r=>r.home===0 && r.away===0));
+      assert.ok(matchHighlights(m).some(e=>e.text.includes('Substitution')));
+    }
+  } finally { Math.random=random; }
   function saved(rating) {
     let seed=11, saves=0;
     try {

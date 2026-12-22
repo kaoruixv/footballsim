@@ -1,6 +1,8 @@
 import {
   ActivePlayer,
   CardEvent,
+  Appearance,
+  MatchIncident,
   PenaltyKick,
   CompetitionType,
   GoalEvent,
@@ -170,7 +172,7 @@ const TARGET_QUOTAS: Record<PlayerPosition, number> = {
   GK: 1,
   DF: 4,
   MF: 5,
-  FW: 5,
+  FW: 6,
 };
 
 export function getSquadForNation(
@@ -293,7 +295,7 @@ export function getSquadForNation(
     }
   }
 
-  if (squad.length >= 11 && counts.GK > 0) {
+  if (squad.length >= (year>=1970?16:11) && counts.GK > 0 && squad.length-counts.GK>=10) {
     return sortSquad(squad);
   }
 
@@ -305,7 +307,7 @@ export function getSquadForNation(
     Math.min(88, Math.round(55 + (nation.elo - 1200) * 0.036 + ratingOffset))
   );
 
-  const minSquadTarget = year < NEWGEN_START_YEAR ? 12 : 15;
+  const minSquadTarget = year>=1970 ? 16 : year < NEWGEN_START_YEAR ? 12 : 15;
   const positions: PlayerPosition[] = ['GK', 'DF', 'MF', 'FW'];
   for (const pos of positions) {
     while (counts[pos] < TARGET_QUOTAS[pos] && (squad.length < minSquadTarget || (pos==='GK' && counts.GK===0))) {
@@ -320,7 +322,9 @@ export function getSquadForNation(
         }
       }
       if (!fullName) {
-        fullName = `${pool.first[0]} ${pool.last[squad.length % pool.last.length]}`;
+        const base=`${pool.first[0]} ${pool.last[squad.length % pool.last.length]}`;
+        fullName=base;
+        for(let suffix=2;usedNames.has(fullName)||suspendedKeys?.has(nation.id+'::'+fullName);suffix++) fullName=base+' '+suffix;
       }
       usedNames.add(fullName);
       counts[pos]++;
@@ -339,7 +343,7 @@ export function getSquadForNation(
   return sortSquad(squad);
 }
 
-function pickWeightedPlayer(
+export function pickWeightedPlayer(
   squad: ActivePlayer[],
   mode: 'SCORER' | 'ASSISTER',
   excludeName?: string
@@ -458,7 +462,7 @@ export function generateMatchStats(
   goals: GoalEvent[],
   competitionType?: CompetitionType,
   forcedReds?: { home: number; away: number },
-  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
 ): MatchStats {
   const diff = effHome - effAway;
   const rawHomePoss = 50 + Math.max(-26, Math.min(26, diff / 20)) + (Math.random() * 8 - 4);
@@ -500,20 +504,47 @@ export function generateMatchStats(
   const homeCorners = Math.max(1, Math.round(homeShots * 0.38 + Math.random() * 2));
   const awayCorners = Math.max(1, Math.round(awayShots * 0.38 + Math.random() * 2));
 
-  const homeYellows = year < 1970 ? 0 : Math.floor(Math.random() * 4);
-  const awayYellows = year < 1970 ? 0 : Math.floor(Math.random() * 4);
-  const homeReds = forcedReds ? forcedReds.home : Math.random() < 0.015 ? 1 : 0;
-  const awayReds = forcedReds ? forcedReds.away : Math.random() < 0.015 ? 1 : 0;
-
+  const plans=lineups ?? [home,away].map((team,i)=>planLineup(team,year,competitionType,
+    (i===0?forcedReds?.home:forcedReds?.away) ?? Number(Math.random()<0.015),suspendedKeys));
+  const savedShots:NonNullable<MatchStats['savedShots']>=[];
+  const incidents=plans.flatMap(p=>p.incidents);
+  const sides=[home,away].map((team,i)=>{
+    const plan=plans[i];
+    const total=i===0?homeShots:awayShots, target=i===0?homeShotsOnTarget:awayShotsOnTarget;
+    for(const g of goals.filter(g=>g.teamId===team.id)) {
+      const available=onPitch(plan,g.minute);
+      if(!available.some(p=>p.name===g.scorerName)){
+        const scorer=pickWeightedPlayer(available,'SCORER');g.scorerName=scorer.name;g.isReal=scorer.isReal;
+      }
+      if(g.assistName && (g.assistName===g.scorerName || !available.some(p=>p.name===g.assistName)))
+        g.assistName=pickWeightedPlayer(available,'ASSISTER',g.scorerName).name;
+    }
+    const counts={saved:target-(i===0?homeScore+homeSaved:awayScore+awaySaved),
+      wide:total-target-(i===0?homeMissed:awayMissed), corner:i===0?homeCorners:awayCorners};
+    for(const kind of ['saved','wide','corner'] as const) for(let n=0;n<counts[kind];n++){
+      const minute=1+Math.floor(Math.random()*minutes);
+      const player=pickWeightedPlayer(onPitch(plan,minute),kind==='corner'?'ASSISTER':'SCORER').name;
+      if(kind==='saved') savedShots.push({minute,teamId:team.id,player});
+      else incidents.push({minute,teamId:team.id,kind,player});
+    }
+    return {id:team.id,squad:plan.squad.filter(p=>plan.appearances.some(a=>a.name===p.name)),
+      shotsFaced:i===0?awayShotsOnTarget:homeShotsOnTarget,conceded:i===0?awayScore:homeScore};
+  });
+  const [homeYellows,awayYellows]=plans.map(p=>p.cards.filter(c=>c.type==='YELLOW'||c.secondYellow).length);
+  const [homeReds,awayReds]=plans.map(p=>p.cards.filter(c=>c.type==='RED').length);
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
   const attendance = Math.round(baseAttendance + Math.random() * 28000);
-
-  const award = matchAward([
-    {id:home.id,squad:getSquadForNation(home,year,competitionType,undefined,suspendedKeys),shotsFaced:awayShotsOnTarget,conceded:awayScore},
-    {id:away.id,squad:getSquadForNation(away,year,competitionType,undefined,suspendedKeys),shotsFaced:homeShotsOnTarget,conceded:homeScore},
-  ],goals,kicks);
-
+  const award=matchAward(sides,goals,kicks);
+  // Store equal-duration possession samples so playback sums to the recorded percentage.
+  const possession:string[]=Array.from({length:100},(_,i)=>i<homePossession?'H':'A');
+  for(let i=possession.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [possession[i],possession[j]]=[possession[j],possession[i]];
+  }
   return {
+    possessionSequence:possession.join(''),
+    lineups:{[home.id]:plans[0].appearances,[away.id]:plans[1].appearances},
+    savedShots,incidents,
     homePossession,
     awayPossession,
     homeShots,
@@ -529,67 +560,72 @@ export function generateMatchStats(
     homeReds,
     awayReds,
     attendance,
-    savedShots: [
-      ...Array.from({length:homeShotsOnTarget-homeScore-homeSaved},()=>({teamId:home.id,minute:1+Math.floor(Math.random()*minutes)})),
-      ...Array.from({length:awayShotsOnTarget-awayScore-awaySaved},()=>({teamId:away.id,minute:1+Math.floor(Math.random()*minutes)})),
-    ],
     manOfTheMatch: award,
   };
 }
 
-export function generateMatchCards(
-  homeNation: Nation,
-  awayNation: Nation,
-  stats: MatchStats,
-  year: number,
-  competitionType?: CompetitionType,
-  suspendedKeys?: Set<string>
-): CardEvent[] {
-  const cards: CardEvent[] = [];
-  const pickPlayerForCard = (squad: ActivePlayer[], used: Set<string>): ActivePlayer | null => {
-    if (squad.length === 0) return null;
-    const pool = squad.filter((p) => !used.has(p.name));
-    const candidates = pool.length > 0 ? pool : squad;
-    const weights = candidates.map((p) =>
-      p.position === 'DF' ? 3.2 : p.position === 'MF' ? 2.6 : p.position === 'FW' ? 1.5 : 0.35
-    );
-    const total = weights.reduce((s, w) => s + w, 0);
-    let r = Math.random() * total;
-    for (let i = 0; i < candidates.length; i++) {
-      r -= weights[i];
-      if (r <= 0) return candidates[i];
-    }
-    return candidates[0];
-  };
+export interface MatchLineup {
+  squad:ActivePlayer[];
+  appearances:Appearance[];
+  incidents:MatchIncident[];
+  cards:CardEvent[];
+}
 
-  const addTeamCards = (nation: Nation, yellows: number, reds: number) => {
-    const squad = getSquadForNation(nation, year, competitionType, activePlayerRatingOffsets, suspendedKeys);
-    const booked = new Set<string>();
-    for (let i = 0; i < yellows; i++) {
-      const pl = pickPlayerForCard(squad, booked);
-      if (!pl) break;
-      booked.add(pl.name);
-      cards.push({
-        teamId: nation.id,
-        playerName: pl.name,
-        minute: 8 + Math.floor(Math.random() * 82),
-        type: 'YELLOW',
-      });
-    }
-    for (let i = 0; i < reds; i++) {
-      const pl = pickPlayerForCard(squad, booked);
-      if (!pl) break;
-      booked.add(pl.name);
-      cards.push({
-        teamId: nation.id,
-        playerName: pl.name,
-        minute: 22 + Math.floor(Math.random() * 68),
-        type: 'RED',
-      });
-    }
-  };
+export function onPitch(lineup:MatchLineup, minute:number) {
+  const names=new Set(lineup.appearances.filter(p=>p.on<=minute && (p.off===undefined || minute<p.off)).map(p=>p.name));
+  return lineup.squad.filter(p=>names.has(p.name));
+}
 
-  addTeamCards(homeNation, stats.homeYellows, stats.homeReds);
-  addTeamCards(awayNation, stats.awayYellows, stats.awayReds);
-  return cards.sort((a, b) => a.minute - b.minute);
+export function planLineup(nation:Nation, year:number, competition:CompetitionType|undefined, red:number, suspended?:Set<string>):MatchLineup {
+  const squad=getSquadForNation(nation,year,competition,undefined,suspended).slice().sort((a,b)=>b.rating-a.rating);
+  const starters:ActivePlayer[]=[];
+  for(const [position,count] of [['GK',1],['DF',4],['MF',4],['FW',2]] as const)
+    starters.push(...squad.filter(p=>p.position===position).slice(0,count));
+  starters.push(...squad.filter(p=>p.position!=='GK' && !starters.includes(p)).slice(0,11-starters.length));
+  const bench=squad.filter(p=>p.position!=='GK' && !starters.includes(p));
+  const plan:MatchLineup={squad,appearances:starters.map(p=>({name:p.name,on:0})),incidents:[],cards:[]};
+  const pick=<T,>(list:T[])=>list[Math.floor(Math.random()*list.length)];
+  const booked=new Set<string>();
+  const second=year>=1970 && red && Math.random()<0.55;
+  const dismissal=30+Math.floor(Math.random()*59);
+  const first=second ? 5+Math.floor(Math.random()*(dismissal-5)) : 0;
+  let dismissedName='';
+  const limit=year<1970?0:year<1995?2:year<2020?3:5;
+  const changes=Math.min(limit,bench.length,2+Math.floor(Math.random()*4));
+  const injury=Math.random()<0.12 ? 12+Math.floor(Math.random()*70) : 0;
+  const subs=Array.from({length:changes},(_,i)=>i===0 && injury ? injury : 50+Math.floor(Math.random()*38));
+  const bookings=year<1970?[]:Array.from({length:Math.floor(Math.random()*4)},()=>8+Math.floor(Math.random()*80));
+  for(const minute of [...new Set([first,dismissal,injury,...subs,...bookings])].filter(Boolean).sort((a,b)=>a-b)) {
+    const outfield=()=>onPitch(plan,minute).filter(p=>p.position!=='GK');
+    if(second && minute===first) {
+      const player=pick(outfield().filter(p=>!booked.has(p.name)));
+      if(player){dismissedName=player.name; booked.add(player.name);
+        plan.cards.push({minute,teamId:nation.id,playerName:player.name,type:'YELLOW'});}
+    }
+    if(red && minute===dismissal) {
+      const player=dismissedName ? squad.find(p=>p.name===dismissedName) : pick(outfield());
+      if(player) {
+        plan.cards.push({minute,teamId:nation.id,playerName:player.name,type:'RED',secondYellow:!!dismissedName});
+        plan.appearances.find(p=>p.name===player.name)!.off=minute;
+      }
+    }
+    for(const _ of bookings.filter(m=>m===minute)) {
+      const player=pick(outfield().filter(p=>!booked.has(p.name)));
+      if(player){booked.add(player.name);plan.cards.push({minute,teamId:nation.id,playerName:player.name,type:'YELLOW'});}
+    }
+    const injured=minute===injury ? pick(outfield().filter(p=>p.name!==dismissedName)) : undefined;
+    if(injured) plan.incidents.push({minute,teamId:nation.id,kind:'injury',player:injured.name});
+    let firstChange=true;
+    for(const _ of subs.filter(m=>m===minute)) {
+      const outgoing=(firstChange && injured) || pick(outfield().filter(p=>p.name!==dismissedName && plan.appearances.find(a=>a.name===p.name)!.on<minute));
+      firstChange=false;
+      const incoming=bench.find(p=>p.position===outgoing?.position) ?? bench[0];
+      if(!outgoing || !incoming) continue;
+      bench.splice(bench.indexOf(incoming),1);
+      plan.appearances.find(p=>p.name===outgoing.name)!.off=minute;
+      plan.appearances.push({name:incoming.name,on:minute});
+      plan.incidents.push({minute,teamId:nation.id,kind:'substitution',player:outgoing.name,replacement:incoming.name});
+    }
+  }
+  return plan;
 }

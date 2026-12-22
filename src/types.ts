@@ -87,10 +87,26 @@ export interface CardEvent {
   playerName: string;
   teamId: string;
   type: 'YELLOW' | 'RED';
+  secondYellow?: boolean;
 }
 
+export interface Appearance {
+  name:string;
+  on:number;
+  off?:number;
+}
+export interface MatchIncident {
+  minute:number;
+  teamId:string;
+  kind:'substitution'|'corner'|'wide'|'injury';
+  player:string;
+  replacement?:string;
+}
 export interface MatchStats {
-  savedShots?: {minute: number; teamId: string}[];
+  savedShots?: {minute: number; teamId: string; player?:string}[];
+  incidents?: MatchIncident[];
+  possessionSequence?: string;
+  lineups?: Record<string,Appearance[]>;
   homePossession: number;
   awayPossession: number;
   homeShots: number;

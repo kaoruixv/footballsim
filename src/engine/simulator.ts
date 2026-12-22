@@ -56,7 +56,7 @@ import {
 import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
-import { estimatedSkill, penaltyKick, generateMatchCards, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
+import { estimatedSkill, penaltyKick, planLineup, onPitch, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote } from './hostVoting';
 import {
   attachPotMeta,
@@ -745,11 +745,6 @@ function sampleDixonColesScores(lambdaH: number, lambdaA: number, rho = -0.1): [
   return [samplePoisson(lH), samplePoisson(lA)];
 }
 
-function simulatePenaltyShootout(home:Nation, away:Nation, year:number, competition:CompetitionType, kicks:PenaltyKick[], suspended?:Set<string>): [number,number] {
-  const squads = [home,away].map(n => getSquadForNation(n,year,competition,undefined,suspended));
-  return playShootout([home.id,away.id],squads,kicks);
-}
-
 export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[]): [number,number] {
   const scores:[number,number] = [0,0];
   for (let round=0; ;round++) {
@@ -1221,6 +1216,8 @@ export function simulateMatch(
 
   const preHomeRed = Math.random() < 0.015 ? 1 : 0;
   const preAwayRed = Math.random() < 0.015 ? 1 : 0;
+  const lineups=[planLineup(home,effYear,competitionType,preHomeRed,suspendedKeys),
+    planLineup(away,effYear,competitionType,preAwayRed,suspendedKeys)];
   let adjLambdaHome = lambdaHome;
   let adjLambdaAway = lambdaAway;
   if (preHomeRed > 0) {
@@ -1240,11 +1237,12 @@ export function simulateMatch(
     dcRho
   );
   const penalties: PenaltyKick[] = [];
-  for (const [attacker,defender,red] of [[home,away,preAwayRed],[away,home,preHomeRed]] as const) {
+  for (const [attacker,red] of [[home,preAwayRed],[away,preHomeRed]] as const) {
     if (Math.random() >= .10 + red*.20) continue;
-    const kick = penaltyKick(attacker.id,getSquadForNation(attacker,effYear,competitionType,undefined,suspendedKeys),
-      getSquadForNation(defender,effYear,competitionType,undefined,suspendedKeys),0);
-    kick.minute = 1+Math.floor(Math.random()*90);
+    const minute=1+Math.floor(Math.random()*90);
+    const side=attacker===home?0:1;
+    const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0);
+    kick.minute=minute;
     penalties.push(kick);
     if (kick.outcome==='scored') {
       if (attacker===home) homeScore++; else awayScore++;
@@ -1280,7 +1278,7 @@ export function simulateMatch(
         }
         decidedBy = 'GOLDEN_GOAL';
       } else {
-        const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
         homePen = hp;
         awayPen = ap;
         decidedBy = 'PENS';
@@ -1300,7 +1298,7 @@ export function simulateMatch(
         if (homeScore !== awayScore) {
           decidedBy = 'AET';
         } else {
-          const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+          const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
           homePen = hp;
           awayPen = ap;
           decidedBy = 'PENS';
@@ -1336,7 +1334,7 @@ export function simulateMatch(
       if (homeScore !== awayScore) {
         decidedBy = 'AET';
       } else {
-        const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
         homePen = hp;
         awayPen = ap;
         decidedBy = 'PENS';
@@ -1371,10 +1369,10 @@ export function simulateMatch(
     effYear,
     goals,
     competitionType,
-    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime})
+    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime}), lineups
   );
 
-  const cards = generateMatchCards(home, away, stats, effYear, competitionType, suspendedKeys);
+  const cards=lineups.flatMap(p=>p.cards).sort((a,b)=>a.minute-b.minute);
 
   const { winnerId, eloDeltaHome, eloDeltaAway, isUpset, narrative: baseNarrative } = computeMatchEloAndNarrative(
     match,
@@ -1392,8 +1390,7 @@ export function simulateMatch(
     overrideWinnerId,
     eloImpactMult
   );
-  const injuryNote = !baseNarrative && Math.random() < 0.06 ? 'Minor knock forced an early tactical substitution.' : undefined;
-  const narrative = baseNarrative ?? injuryNote;
+  const narrative = baseNarrative;
 
   const fillBase =
     match.stage === 'FINAL'
@@ -1516,14 +1513,15 @@ export function applyDisciplinaryCardUpdates(
     isQualifying
   );
 
+  const secondYellowDismissals=new Set(match.cards?.filter(c=>c.secondYellow).map(c=>c.teamId+'::'+c.playerName));
   for (const card of match.cards ?? []) {
     const key = `${card.teamId}::${card.playerName}`;
     if (card.type === 'RED') {
       if (effYear >= 1930) {
-        const banLen = Math.random() < disc.violentConductTwoMatchProb ? 2 : 1;
+        const banLen = !card.secondYellow && Math.random() < disc.violentConductTwoMatchProb ? 2 : 1;
         nextSuspended[key] = (nextSuspended[key] ?? 0) + banLen;
       }
-    } else if (disc.cardsExist && disc.yellowThresholdForBan !== null) {
+    } else if (!secondYellowDismissals.has(key) && disc.cardsExist && disc.yellowThresholdForBan !== null) {
       const nextCount = (yellowCounts[key] ?? 0) + 1;
       if (nextCount >= disc.yellowThresholdForBan) {
         yellowCounts[key] = 0;
@@ -1639,6 +1637,15 @@ export function regenerateMatchForFixedScore(
   }
   const decidedBy = replayScore ? 'REPLAY' : homePen != null ? 'PENS' : 'REGULAR';
   const goals = generateMatchGoals(home, away, homeScore, awayScore, wentToExtraTime, effYear, competitionType);
+  const lineups=[home,away].map(n=>{
+    const appearances=match.stats?.lineups?.[n.id];
+    const squad=getSquadForNation(n,effYear,competitionType);
+    if(appearances && appearances.every(p=>squad.some(s=>s.name===p.name))) {
+      return {squad,appearances,cards:(match.cards ?? []).filter(c=>c.teamId===n.id),
+        incidents:(match.stats?.incidents ?? []).filter(e=>e.teamId===n.id && (e.kind==='substitution'||e.kind==='injury'))};
+    }
+    return planLineup(n,effYear,competitionType,Number(Math.random()<0.015));
+  });
   const stats = generateMatchStats(
     home,
     away,
@@ -1650,7 +1657,7 @@ export function regenerateMatchForFixedScore(
     lambdaAway,
     effYear,
     goals,
-    competitionType
+    competitionType, undefined, [], undefined, wentToExtraTime?120:90, lineups
   );
 
   const { winnerId, eloDeltaHome, eloDeltaAway, isUpset, narrative } = computeMatchEloAndNarrative(
@@ -1691,6 +1698,7 @@ export function regenerateMatchForFixedScore(
       isUpset,
       narrative,
       goals,
+      cards:lineups.flatMap(p=>p.cards).sort((a,b)=>a.minute-b.minute),
       stats,
     },
     netEloHome,
@@ -11992,7 +12000,7 @@ export function simulateQualificationGroupMatch(
   }
   const leg1 = group.matches[0];
   const sim90 = simulateMatch(match, nations, hostIdsFromArg(hostIdOrIds), effYear, settings, false, competitionType, suspendedKeys, strengthSnapshot);
-  if (!leg1?.played || leg1.homeScore === null || leg1.awayScore === null) {
+  if (match.awardedScore || !leg1?.played || leg1.homeScore === null || leg1.awayScore === null) {
     return sim90;
   }
   const rules = getEraCompetitionRules(competitionType, effYear, confederation);
@@ -12038,6 +12046,12 @@ export function simulateQualificationGroupMatch(
   let replayScore: string | undefined;
   let tieWinnerId: string | null = null;
 
+  const lineups=[home,away].map(team=>({
+    squad:getSquadForNation(team,effYear,competitionType,undefined,suspendedKeys),
+    appearances:sim90.updatedMatch.stats!.lineups![team.id],
+    incidents:(sim90.updatedMatch.stats!.incidents ?? []).filter(e=>e.teamId===team.id && (e.kind==='substitution' || e.kind==='injury')),
+    cards:(sim90.updatedMatch.cards ?? []).filter(c=>c.teamId===team.id)
+  }));
   const checkTieWinner = (hS: number, aS: number): string | null => {
     const totalH = leg1T2 + hS;
     const totalA = leg1T1 + aS;
@@ -12062,7 +12076,7 @@ export function simulateQualificationGroupMatch(
       decidedBy = 'GOLDEN_GOAL';
       tieWinnerId = checkTieWinner(homeScore, awayScore);
     } else {
-      const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+      const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
       homePen = hp;
       awayPen = ap;
       decidedBy = 'PENS';
@@ -12081,7 +12095,7 @@ export function simulateQualificationGroupMatch(
       if (tieWinnerId) {
         decidedBy = 'AET';
       } else {
-        const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
         homePen = hp;
         awayPen = ap;
         decidedBy = 'PENS';
@@ -12113,7 +12127,7 @@ export function simulateQualificationGroupMatch(
     if (tieWinnerId) {
       decidedBy = 'AET';
     } else {
-      const [hp, ap] = simulatePenaltyShootout(home, away, effYear, competitionType, shootout, suspendedKeys);
+      const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
       homePen = hp;
       awayPen = ap;
       decidedBy = 'PENS';
@@ -12134,7 +12148,7 @@ export function simulateQualificationGroupMatch(
     lambdaAway,
     effYear,
     goals,
-    competitionType, undefined, [...(sim90.updatedMatch.penalties ?? []),...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime:true})
+    competitionType, undefined, [...(sim90.updatedMatch.penalties ?? []),...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime:true}), lineups
   );
 
   const { winnerId, eloDeltaHome, eloDeltaAway, isUpset, narrative } = computeMatchEloAndNarrative(

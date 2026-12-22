@@ -165,7 +165,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
                 />
               )}
               <span className={c.type === 'RED' ? 'font-semibold text-rose-ink' : ''}>
-                {c.playerName}
+                {c.secondYellow && '2nd yellow · '}{c.playerName}
               </span>
               <span className="font-mono-num text-muted">{c.minute}&apos;</span>
             </span>

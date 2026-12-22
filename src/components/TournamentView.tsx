@@ -1,3 +1,4 @@
+import {matchHighlights} from '../engine/matchEvents';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
@@ -5017,6 +5018,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
+              {liveEditingMatch.played && <details className="rounded-md border border-line bg-inset p-3 text-xs">
+                <summary className="cursor-pointer font-bold">Match events</summary>
+                <ol className="mt-2 max-h-64 space-y-1 overflow-auto">
+                  {matchHighlights(liveEditingMatch).map((e,i)=><li key={i} className={e.teamId===liveEditingMatch.homeId?'text-emerald-ink':'text-right text-sky-ink'}>
+                    {e.minute}′ · {e.text}
+                  </li>)}
+                </ol>
+              </details>}
               {/* Match Statistics */}
               {liveEditingMatch.played && liveEditingMatch.stats && (
                 <div className="space-y-2 rounded-md border border-line bg-inset p-3 text-xs">

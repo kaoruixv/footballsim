@@ -11,7 +11,11 @@ export function rankCards(t:Tournament,includeQualifiers:boolean,sort:'yellow'|'
   }
   for (const match of getAllTournamentMatches(t,includeQualifiers)) {
     if (!match.played) continue;
-    for (const card of match.cards ?? []) row(card.teamId,card.playerName)[card.type==='RED'?'red':'yellow']++;
+    for (const card of match.cards ?? []) {
+      const player=row(card.teamId,card.playerName);
+      player[card.type==='RED'?'red':'yellow']++;
+      if(card.secondYellow) player.yellow++;
+    }
   }
   if (t.status!=='FINISHED') for (const [key,remaining] of Object.entries(t.suspendedPlayerKeys ?? {})) {
     if (remaining>0) {

@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.12';
+export const CURRENT_APP_VERSION = 'Beta 0.7.13';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.13',date:'Dec 2026',title:'Matchday lineups and live statistics',highlights:[
+    {tag:'ENGINE',text:'Players come off the bench, leave through injury and can be dismissed for a second yellow. Shots and corners have named players.'},
+    {tag:'UI',text:'Follow live shot, corner and card counts during playback and inspect the event log in the match report.'},
+  ]},
   {version:'Beta 0.7.12',date:'Dec 2026',title:'Watch from kickoff',highlights:[
     {tag:'UI',text:'Open an upcoming fixture to watch from kickoff. Match playback shows each side’s highlights in a popup.'},
     {tag:'ENGINE',text:'New match reports record saved shots. Goalkeeper award scoring accounts for goals conceded.'},
