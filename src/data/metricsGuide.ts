@@ -1,3 +1,4 @@
+import {formNoise,gapScale,scoringShare,estimatedXg,possession} from '../engine/metrics';
 import { SimSettings } from '../types';
 
 export interface MetricDoc {
@@ -51,15 +52,13 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'poisson_goals',
     category: 'MATCH_ENGINE',
     name: 'Dixon-Coles Likelihood Engine & Era Rulesets',
-    range: '0 – 12+ goals per team',
-    formula: 'Share_home = 1 / (1 + 10^(−ΔE_eff / 420)) ; (G_h, G_a) ~ DixonColes(T × Share_home, T × Share_away, ρ = −0.10/−0.12)',
-    summary:
-      'Calibrated so simulated win/draw/loss frequencies align closely with theoretical Elo likelihoods while reproducing authentic football scorelines via a 1997 Dixon-Coles low-score correlation grid and historical competition rule transitions.',
+    range: 'Initial scoring share · 0–100%',
+    formula: 'D = clamp(−1100, 1100, effective gap) × (1 − 0.30 × chaos). Home share = 1 / (1 + 10^(−D / (450 / importance))).',
+    summary: 'This share splits expected scoring between teams before style, form and finishing adjustments. It is not a win probability.',
     details: [
-      'Stage Tightness & Pedigree Composure: Finals groups (0.94x goals) and Knockouts (0.88x) play tighter than qualifiers; historic title-winners earn up to +22 Elo composure in Finals knockouts.',
-      'Chasm Tail (Disparity ON): When Elo gap exceeds the era mismatch threshold, total expected goals and favorite share amplify smoothly for authentic 5–0 to 10–0 giant-vs-minnow routs.',
-      'Points & Tiebreakers: 2 pts/win historically — switching to 3 pts/win at Copa América 1995 (not yet World Cup 1986/1990), World Cup 1994, and Euros/AFCON/Asian Cup/Gold Cup/Olympics 1996 (AFCON 1994 still 2 pts; British Home always 2). Goal Average (GF/GA) before 1970 -> Goal Difference from 1970+.',
-      'Away Goals Rule & Knockout Deciders: Away Goals active 1965–2021 globally (abolished 2022+; retained in CAF/AFCON); Replay (RPL) <= 1970; Golden Goal (GG) strictly in real sudden-death editions (WC 1998/2002, Euros 1996/2000, Confed 1997–2003, Gold Cup 2000–2003, Olympics 1996/2000, Asian Cup 2000); Silver Goal (SG) at Euro 2004; Standard ET + Pens otherwise.',
+      'Group and knockout stage factors start at 0.95 and 0.90 respectively. Large mismatches can raise them toward 1.',
+      'Era scoring, the goal rate and optional disparity adjustments affect the expected total. Knockout deciders use the edition rules.',
+      'Example with a 200 point gap, 25% chaos and importance 1 gives a home share of '+(100*scoringShare(200,25,1)).toFixed(1)+'%.',
     ],
     liveSettingNote: (s) =>
       `Active: Chaos = ${s.chaosLevel}% · Era Disparity = ${s.eraDisparityScaling !== false ? 'ON' : 'OFF'} · Goal Rate = ${s.goalRateMultiplier.toFixed(2)}x · Host Adv = +${s.hostAdvantage} Elo`,
@@ -68,30 +67,37 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'chaos_factor',
     category: 'MATCH_ENGINE',
     name: 'Chaos / Upset Factor',
-    range: '0% (Chalk) – 95% (Wild Upsets)',
-    formula: 'ΔE_eff = (E_home − E_away) × (1 − 0.65 × Chaos) ; Noise = ±(0.14 + 0.28 × Chaos)',
-    summary:
-      'Controls how tightly Elo favorites dominate versus how often underdog giant-killings occur.',
-    details: [
-      'Compresses the effective Elo gap between heavyweights and minnows.',
-      'Widens matchday form variance (Noise) so hot underdogs can out-shoot favorites.',
-      'Upset & Shock Draw Detection (Home-Advantage-Free): Compares raw pre-match Elo and National Team Prestige (without home/host advantage) — flagging pure Elo giant-killings, historic pedigree upsets when a low-prestige nation defeats a footballing superpower, and shock draws against heavy favorites, while treating top-contender clashes (e.g. Colombia vs Argentina) naturally.',
-    ],
-    liveSettingNote: (s) =>
-      `Active: Chaos = ${s.chaosLevel}% -> Elo gap scaled to ${Math.round((1 - (s.chaosLevel / 100) * 0.65) * 100)}%`,
+    range: 'Enter chaos as a percentage',
+    formula: 'Gap scale = 1 − 0.30 × chaos. Form variation = ±(0.04 + 0.10 × chaos) × match noise factor.',
+    summary: 'Increasing chaos narrows the effective gap and widens the range of matchday form.',
+    details: ['At 25% chaos the gap retains '+100*gapScale(25)+'% of its size.'],
+    liveSettingNote: s => `Gap retained ${(gapScale(s.chaosLevel)*100).toFixed(1)}% · Base variation ±${(formNoise(s.chaosLevel)*100).toFixed(1)}%`,
   },
   {
     id: 'xg_and_stats',
-    category: 'MATCH_ENGINE',
-    name: 'Expected Goals (xG), Possession & Shot Metrics',
-    range: 'Poss: 28%–72% · xG: 0.05–5.50',
-    formula: 'Poss_home = clamp(28, 72, 50 + ΔE_eff / 18 + noise) ; xG = max(0.45×G, 0.72×λ + 0.28×G + noise)',
-    summary:
-      'Every match generates coherent box-score statistics linked directly to the underlying Elo balance, Poisson λ, and realized goals. Editing a score recalculates xG, shots, scorers, and MOTM.',
-    details: [
-      'Total Shots scale with λ × 7.2 + possession share, guaranteed >= goals + 2.',
-      'Shots on Target equal 32%–48% of total shots, guaranteed >= realized goals.',
-      'Corners scale at ~38% of shots; Attendance scales by historical era (18k–82k).',
+    category:'MATCH_ENGINE',
+    name:'Expected goals (xG), possession and shots',
+    range:'Possession 22–78%',
+    formula:'Possession = clamp(22, 78, round(50 + clamp(−26, 26, gap / 20) + 8u − 4))',
+    summary:'The simulator estimates xG after the result using expected scoring λ and actual goals G. Each u denotes a separate uniform draw from 0 to 1.',
+    details:[
+      'Scoreless xG = max(0.05, 0.65λ + 0.25u). With goals, xG = clamp(0.25, 6.4, min(0.88G + 0.35, 0.62λ + 0.92√G + 0.32u)). Round to two decimals.',
+      'With a 200 point gap, λ = 1.5, two goals and both draws at 0.5, possession is '+possession(200,0.5)+'% and xG is '+estimatedXg(2,1.5,0.5).toFixed(2)+'.',
+      'Shots start at round(6.4λ + 0.08 × possession + 5u), with a floor for goals and penalty attempts. Shots on target include goals and saved penalties.',
+      'Awarded scores count for official goals. Each performance metric uses only matches with that measurement. A dash means no sample.'
+    ],
+  },
+  {
+    id:'scoring_awards',
+    name:'Golden Boot tiebreaks',
+    category:'PLAYERS',
+    range:'Finals only',
+    summary:'The award excludes qualifying, own goals, shootout kicks and administrative scores.',
+    formula:'Most goals → edition tiebreaks → shared award',
+    details:[
+      'World Cups from 1994 compare assists. From 2006, fewer minutes breaks any remaining tie if lineups are available.',
+      'EURO 2012, 2016 and 2020 compare assists and then minutes. EURO 2024 and other formats without a configured tiebreak share the award on goals.',
+      'Names are sorted for readability. Existing awards in saved editions stay as recorded.'
     ],
   },
   {
@@ -111,12 +117,12 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'player_ovr',
     category: 'PLAYERS',
     name: 'Player OVR & Superstate Inheritance',
-    range: '52 – 99 OVR',
-    formula: 'Generated OVR = clamp(52, 89, round(55 + 0.036 × (Elo − 1200) + rand(−3.6, +4.4)))',
+    range: 'Generated players 50–89',
+    formula: 'Base = clamp(52, 88, round(55 + 0.036 × (Elo − 1200) + rating offset)). Generated OVR = clamp(50, 89, base + round(8u − 3.6)).',
     summary:
-      'Every nation fields a 15-man era-locked squad (1 GK, 4 DF, 5 MF, 5 FW) combining curated real legends with deterministic cultural-pool players.',
+      'Squad size varies by era. Generated players fill gaps around recorded players.',
     details: [
-      'Real players appear strictly within their active international career window (eraStart <= year <= eraEnd).',
+      'Recorded players use eligibility windows that may be estimated (eraStart <= year <= eraEnd).',
       'Multi-nation states and user-merged unions (e.g., Yugoslavia, USSR, Czechoslovakia, Iberian Union) automatically inherit real players from their constituentIds.',
       'Procedural players regenerate smoothly every 8-year epoch using 18 cultural name pools.',
     ],
@@ -141,7 +147,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     category: 'GOVERNANCE',
     name: 'Era-Specific Qualification Formats & Playoff Bracket',
     range: '1904 – 9999 (Auto by Era or Manual Override)',
-    formula: '1 (Host) + Σ ZoneDirectSlots + PlayoffSpots = TournamentSize',
+    formula: 'Automatic places + Σ ZoneDirectSlots + PlayoffSpots = TournamentSize',
     summary:
       'Qualification automatically adapts to the real historical era or can be overridden per campaign on the Tournament Launchpad.',
     details: [

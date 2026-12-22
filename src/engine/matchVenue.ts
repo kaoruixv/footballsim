@@ -14,7 +14,7 @@ export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: 
   let saved: Stadium | undefined;
   if (savedId) {
     const legacyHost = savedId.startsWith('nat_ground_') && nations[savedId.slice('nat_ground_'.length)];
-    saved = legacyHost ? unconfirmedGround(legacyHost) : HISTORICAL_STADIUMS.find(s => s.id === savedId && s.openedYear <= year && year < (s.demolishedYear ?? Infinity))
+    saved = legacyHost ? (match.played || year<2026 ? unconfirmedGround(legacyHost) : undefined) : HISTORICAL_STADIUMS.find(s => s.id === savedId && s.openedYear <= year && year < (s.demolishedYear ?? Infinity))
       ?? qualifierGrounds.get(savedId)
       ?? getActiveCustomStadiums().find(s => s.id === savedId);
     if (saved && (saved.openedYear > year || year >= (saved.demolishedYear ?? Infinity)

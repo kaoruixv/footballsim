@@ -1,3 +1,5 @@
+import modernGrounds from './modernGrounds.json';
+import {ALL_NATION_LIST} from './nations';
 import { qualifierGroundsByNation } from './qualifierVenues';
 import { CompetitionType, Match, Nation, Stadium } from '../types';
 import { getNationGeography } from './geography';
@@ -334,6 +336,9 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('bra_maracana', 'Estádio do Maracanã', 'Rio de Janeiro', 'brazil', 1950, 78838, -22.912, -43.230, { climate: 'TROPICAL_HUMID', isFlagship: true }),
   st('bra_morumbi', 'Estádio do Morumbi', 'São Paulo', 'brazil', 1960, 66795, -23.600, -46.720, { climate: 'MEDITERRANEAN' }),
   st('bra_arena_sp', 'Arena Corinthians', 'São Paulo', 'brazil', 2014, 49205, -23.545, -46.474, { climate: 'MEDITERRANEAN' }),
+  // Fluminense's ground served both championships. Restrict these records to those editions.
+  st('bra_laranjeiras_1919','Estádio das Laranjeiras','Rio de Janeiro','brazil',1919,18000,-22.937,-43.185,{observedYears:[1919],climate:'TROPICAL_HUMID'}),
+  st('bra_laranjeiras_1922','Estádio das Laranjeiras','Rio de Janeiro','brazil',1919,25000,-22.937,-43.185,{observedYears:[1922],climate:'TROPICAL_HUMID'}),
   st('bra_mineirao', 'Mineirão', 'Belo Horizonte', 'brazil', 1965, 61927, -19.866, -43.971, { altitude: 'MODERATE', climate: 'TROPICAL_HUMID' }),
   st('bra_mane_garrincha', 'Estádio Nacional Mané Garrincha', 'Brasília', 'brazil', 1974, 72788, -15.783, -47.899, { altitude: 'MODERATE', climate: 'TROPICAL_HUMID' }),
   st('bra_castelao', 'Arena Castelão', 'Fortaleza', 'brazil', 1973, 63903, -3.807, -38.522, { climate: 'TROPICAL_HUMID' }),
@@ -465,6 +470,20 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   st('nzl_sky', 'Sky Stadium', 'Wellington', 'new_zealand', 2000, 34500, -41.273, 174.786),
 ];
 
+// The pool begins in 2026. This is a simulation availability date, not a construction date.
+const nationIndex=new Map(ALL_NATION_LIST.map(n=>[n.id,n]));
+for(const {exact,...ground} of modernGrounds){
+  const nation=nationIndex.get(ground.nationId);
+  if(nation) HISTORICAL_STADIUMS.push({...getNationGeography(nation),...ground,openedYear:2026,
+    estimatedCoordinates:!exact,coordinateBasis:exact?undefined:'city'});
+}
+const stadiumIndex=new Map<string,Stadium[]>();
+const byId=new Map(HISTORICAL_STADIUMS.map(s=>[s.id,s]));
+for(const ground of HISTORICAL_STADIUMS){
+  const group=stadiumIndex.get(ground.nationId)??[];
+  group.push(ground);
+  stadiumIndex.set(ground.nationId,group);
+}
 const NATION_STADIUM_ALIASES: Record<string, string[]> = {
   malaya:['mas_merdeka'],
   saarland:['ger_old_ludwigspark'],
@@ -523,7 +542,7 @@ export function getActiveStadiumsForNation(
     visited.add(n.id);
     targetNationIds.add(n.id);
     for (const alias of NATION_STADIUM_ALIASES[n.id] ?? []) {
-      if (alias.includes('_') && HISTORICAL_STADIUMS.some((x) => x.id === alias)) {
+      if (alias.includes('_') && byId.has(alias)) {
         directIds.add(alias);
       } else {
         targetNationIds.add(alias);
@@ -537,7 +556,12 @@ export function getActiveStadiumsForNation(
   };
   collectRecursive(nation);
 
-  const combined = [...HISTORICAL_STADIUMS, ...extraStadiums];
+  const combined = [...targetNationIds].flatMap(id=>stadiumIndex.get(id)??[]);
+  for(const id of directIds){
+    const stadium=byId.get(id);
+    if(stadium && !targetNationIds.has(stadium.nationId)) combined.push(stadium);
+  }
+  combined.push(...extraStadiums);
   const active = combined.filter((s) => {
     const matchesNation = targetNationIds.has(s.nationId) || directIds.has(s.id);
     if (!matchesNation) return false;
@@ -552,6 +576,9 @@ export function getActiveStadiumsForNation(
   // Prefer named grounds. A city observation does not add another stadium to a bid.
   const knownIds = new Set(active.map(s=>s.id));
   const aliases: Record<string,string> = {
+    fifa_400238450:'mex_bbva', fifa_400252150:'mex_akron', fifa_400118941:'cze_letna', fifa_400118997:'cze_eden',
+    fifa_400118990:'pol_warsaw_nat', fifa_400118955:'swe_friends',
+    fifa_400243394:'pool_local_turkey_be_ikta_stadium', fifa_400098294:'pool_local_kosovo_fadil_vokrri_stadium',
     fifa_400254971:'fifa_400254704', fifa_400241924:'tun_rades',
     fifa_400241847:'chi_monumental', fifa_400241848:'uru_parque_central',
     fifa_400118937:'den_parken', fifa_400248370:'can_bc_place', fifa_400248577:'can_bmo',
@@ -591,6 +618,8 @@ export function getHostVenueRequirements(
   year: number,
   teamCount?: number
 ): { minVenues: number; minCapacity: number; minFinalCapacity: number } {
+  // All 1904 Olympic games shared one field. Use the early tournament capacity model.
+  if (competition==='OLYMPICS' && year===1904) return {minVenues:1,minCapacity:15000,minFinalCapacity:25000};
   if (competition === 'WORLD_CUP') {
     if (year < 1930) return { minVenues: 1, minCapacity: 15000, minFinalCapacity: 25000 };
     if (year <= 1938) return { minVenues: 2, minCapacity: 18000, minFinalCapacity: 35000 };

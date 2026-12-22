@@ -20,7 +20,7 @@ interface NationModalProps {
   year: number;
   allNations: Record<string, Nation>;
   tournaments: Tournament[];
-  activeTournament: Tournament | null;
+  career: Tournament[];
   playerRatingOffsets?: Record<string, number>;
   rankingHistory?: RankingSnapshot[];
   onClose: () => void;
@@ -38,7 +38,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   year,
   allNations,
   tournaments,
-  activeTournament,
+  career,
   playerRatingOffsets,
   rankingHistory = [],
   onClose,
@@ -48,11 +48,9 @@ export const NationModal: React.FC<NationModalProps> = ({
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
   const realCount = squad.filter((p) => p.isReal).length;
   const totalTitles = (Object.values(nation.titles) as number[]).reduce((a, b) => a + b, 0);
-  const record = computeNationAllTimeRecord(nation.id, tournaments, activeTournament);
+  const record = computeNationAllTimeRecord(nation.id, career, null);
   const winPct = record.played > 0 ? Math.round((record.won / record.played) * 100) : 0;
-  const completedForPrestige = activeTournament
-    ? [...tournaments, activeTournament]
-    : tournaments;
+  const completedForPrestige = tournaments;
   const prestige = computeNationPrestigeBreakdown(nation, year, completedForPrestige);
 
   return (
@@ -193,6 +191,7 @@ export const NationModal: React.FC<NationModalProps> = ({
             <BarChart2 className="h-3.5 w-3.5 text-accent-ink" />
             All-Time Record in This Timeline
           </div>
+          <p className="mb-2 text-xs text-muted">Includes parked and abandoned results and awards. Level scores count as draws, including shootouts.</p>
           {record.played === 0 ? (
             <p className="text-xs text-muted">No competitive matches played in this timeline yet.</p>
           ) : (
@@ -435,7 +434,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                           )}
                         </div>
                         <div className="text-[10px] text-muted">
-                          {s.openedYear > 0 && (s.id === 'prk_moranbong' ? 'Reopened ' : 'Opened ') + s.openedYear}
+                          {s.openedYear > 0 && (s.id.startsWith('pool_') ? 'Simulation pool since ' : s.id === 'prk_moranbong' ? 'Reopened ' : 'Opened ') + s.openedYear}
                           {s.altitude !== 'NONE' && ' · ' + s.altitude.toLowerCase() + ' elevation'}
                         </div>
                       </div>

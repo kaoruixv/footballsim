@@ -1,3 +1,4 @@
+import {modelVersion} from '../engine/metrics';
 import React, { useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
 import { METRICS_GUIDE, MetricDoc } from '../data/metricsGuide';
@@ -14,7 +15,7 @@ export const MetricsGuideView: React.FC<MetricsGuideViewProps> = ({ settings }) 
   const filtered = METRICS_GUIDE.filter((m) => {
     if (cat !== 'ALL' && m.category !== cat) return false;
     if (!query.trim()) return true;
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase();
     return (
       m.name.toLowerCase().includes(q) ||
       m.summary.toLowerCase().includes(q) ||
@@ -23,7 +24,7 @@ export const MetricsGuideView: React.FC<MetricsGuideViewProps> = ({ settings }) 
   });
 
   return (
-    <div className="space-y-4 p-4 lg:p-5">
+    <div className="metrics-guide space-y-4 p-4 lg:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-4">
         <div className="flex items-center gap-2.5">
           <BookOpen className="h-4 w-4 text-accent-ink" />
@@ -32,8 +33,7 @@ export const MetricsGuideView: React.FC<MetricsGuideViewProps> = ({ settings }) 
               Simulation Metrics, Equations &amp; Engine Reference
             </h2>
             <p className="text-xs text-muted">
-              Exact mathematical definition of every rating, match statistic, player OVR, and voting
-              weight used in Chronicle Pitch.
+              Model {modelVersion} · Worked examples use the current engine. Other descriptions summarize the rules. Earlier matches retain their original values.
             </p>
           </div>
         </div>

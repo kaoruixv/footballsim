@@ -66,7 +66,8 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+      <p className="text-xs text-muted sm:hidden">Scroll across for leg scores, aggregate and advancement.</p>
+      <div role="region" tabIndex={0} aria-label="Knockout ties and leg results" className="overflow-x-auto rounded-lg border border-line bg-surface">
         <table className="w-full min-w-[600px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-line bg-inset text-[10px] font-bold uppercase tracking-wider text-muted">
@@ -293,6 +294,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectMatch(leg1)}
+                        aria-label={`${t1?.name} vs ${t2?.name}, first leg, ${leg1Played ? leg1T1+'–'+leg1T2 : 'unplayed'}`}
                         title={`1st leg at ${t1?.name ?? 'Team 1'} — click to view / edit match report`}
                         className={`rounded px-2 py-0.5 transition ${
                           selectedMatchId === leg1.id
@@ -317,6 +319,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectMatch(leg2)}
+                          aria-label={`${t2?.name} vs ${t1?.name}, second leg, ${leg2Played ? leg2.homeScore+'–'+leg2.awayScore : 'unplayed'}`}
                           title={
                             leg2Played
                               ? `2nd leg at ${t2?.name ?? 'Team 2'}: ${leg2.homeScore}–${leg2.awayScore} (oriented Team 1–Team 2: ${leg2T1}–${leg2T2})`

@@ -2,6 +2,7 @@ import { MAX_TIMELINE_YEAR } from './data/timelineYears';
 import {emptyTitles} from './data/nations';
 import {abandonWithRecord,reconcilePlayerRatings,changeResult,rollbackTournament,resetPreview} from './engine/matchChanges';
 import type {FixedResult} from './engine/resultRules';
+import {careerEditions} from './engine/timelineStats';
 import {runFixtures, type FixtureCommand, advanceReviewedZone,pendingReview,startRecordedUnlKnockouts,startFinalRounds,creditTitle,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
 import {Modal} from './components/Modal';
 import {processEventsUpToYear,simulateCalendarYear} from './engine/calendarAdvance';
@@ -1416,7 +1417,7 @@ export default function App() {
         year={state.currentYear}
         allNations={state.nations}
         tournaments={state.tournaments}
-        activeTournament={state.activeTournament}
+        career={selectedNationId ? careerEditions(state) : []}
         playerRatingOffsets={state.playerRatingOffsets}
         rankingHistory={state.rankingHistory}
         onClose={() => setSelectedNationId(null)}

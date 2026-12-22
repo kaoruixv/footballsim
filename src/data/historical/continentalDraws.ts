@@ -1,6 +1,27 @@
 import { HistoricalFinalsSpec, HistoricalQualifyingSpec } from './types';
 
+// CAF preliminary and group draws. Each simulated winner inherits its tie's seat.
+export const afcon2027Winners = ['south_sudan','burundi','somalia','lesotho','eritrea','ethiopia'];
+export const afcon2027Groups = [
+  ['morocco','gabon','niger','lesotho'], ['egypt','angola','malawi','south_sudan'],
+  ['ivory_coast','ghana','gambia','somalia'], ['south_africa','guinea','kenya','eritrea'],
+  ['dr_congo','equatorial_guinea','sierra_leone','zimbabwe'], ['burkina_faso','benin','mauritania','central_african_rep'],
+  ['cameroon','comoros','namibia','congo'], ['tunisia','uganda','libya','botswana'],
+  ['algeria','zambia','togo','burundi'], ['senegal','mozambique','sudan','ethiopia'],
+  ['mali','cape_verde','rwanda','liberia'], ['nigeria','madagascar','tanzania','guinea_bissau']
+];
+const prelim2027 = [['djibouti','south_sudan'],['chad','burundi'],['somalia','mauritius'],
+  ['seychelles','lesotho'],['eritrea','eswatini'],['sao_tome','ethiopia']];
+
 export const CONTINENTAL_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
+  { mode:'QUALIFYING',competition:'AFCON',year:2027,label:'2027 Africa Cup of Nations qualifiers',
+    description:'Six preliminary ties and twelve groups. Kenya, Tanzania and Uganda qualify automatically alongside the best other team in each host group.',
+    hostIds:['kenya','tanzania','uganda'],teamCount:24,playoffSlots:0,
+    zones:[{id:'zone_AFCON',key:'CAF',name:'AFCON Qualifiers',confederation:'CAF',directSlots:24,playoffBerths:0,
+      formatLabel:'Six two-leg ties then twelve groups of four',isDoubleLeg:true,isKnockoutTies:true,zoneStageType:'AFCON_2027',currentRound:1,totalRounds:2,
+      roundLabel:'Preliminary round',byeTeamIds:afcon2027Groups.flat().filter(id=>!afcon2027Winners.includes(id)),
+      groups:prelim2027.map((nationIds,i)=>({name:'Tie '+(i+1),nationIds,fixtures:[[0,1],[1,0]]}))}]},
+
   { mode:'QUALIFYING',competition:'AFCON',year:2015,label:'2015 Africa Cup of Nations qualifiers',
     description:'Preliminary ties, two elimination rounds and seven qualifying groups.',hostIds:['equatorial_guinea'],teamCount:16,playoffSlots:0,
     zones:[{id:'zone_CAF',key:'CAF',name:'African qualifiers',confederation:'CAF',directSlots:15,playoffBerths:0,

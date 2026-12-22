@@ -412,3 +412,19 @@ dialog::backdrop{background:#010c19c9;backdrop-filter:blur(6px)}
 .help-term{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 52%,transparent);text-underline-offset:3px}
 .help-term:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 .feature-tip{position:fixed;z-index:10000;pointer-events:none;max-width:min(280px,calc(100vw - 16px));padding:10px 13px;border:1px solid var(--color-line);border-left:3px solid var(--color-accent);border-radius:8px;background:var(--color-surface);color:var(--color-heading);box-shadow:0 8px 24px #0003;font:500 13px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
+
+.metrics-guide,.metrics-guide *{min-width:0;overflow-wrap:anywhere}
+.metrics-guide svg{flex-shrink:0}
+.career-panel{container-type:inline-size}
+.career-scroll{max-height:65dvh;overflow:auto}
+.career-scroll thead{position:sticky;top:0;background:var(--color-inset);z-index:2}
+.career-scroll tr>:nth-child(2){position:sticky;left:0;background:var(--color-surface);z-index:1;max-width:12rem;overflow-wrap:anywhere}
+.player-country,.compact-outcome{display:none}
+@container (max-width:580px){
+  .compact-outcome{display:block;font-size:11px;max-width:10rem;overflow-wrap:anywhere}
+  .career-scroll[data-full=false] .player-country{display:block;color:var(--color-muted);font-weight:400}
+  .career-scroll[data-full=false] tr>:nth-child(3){display:none}
+  .career-scroll[data-full=false] tr>*{padding:8px 4px;letter-spacing:normal}
+  .career-scroll[data-full=false] tr>:nth-child(2){min-width:5rem}
+}
+[role=region][tabindex]:focus-visible{outline:2px solid var(--color-accent);outline-offset:-2px}

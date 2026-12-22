@@ -16,7 +16,14 @@ export interface NationGeoProfile {
   climate: ClimateZone;
 }
 
+import modernGrounds from './modernGrounds.json';
+const baseLocations=new Map<string,{lat:number;lng:number}>();
+for(const ground of modernGrounds) {
+  if(!baseLocations.has(ground.nationId)) baseLocations.set(ground.nationId,{lat:ground.lat,lng:ground.lng});
+}
 const GEO_OVERRIDES: Record<string, NationGeoProfile> = {
+  chad:{lat:12.11,lng:15.06,oceanicGroup:'EURASIA_AFRICA',altitude:'NONE',climate:'ARID_HOT'},
+  seychelles:{lat:-4.62,lng:55.45,oceanicGroup:'EURASIA_AFRICA',altitude:'NONE',climate:'TROPICAL_HUMID'},
   // South America
   uruguay: { lat: -34.9, lng: -56.2, oceanicGroup: 'AMERICAS', altitude: 'NONE', climate: 'MEDITERRANEAN' },
   argentina: { lat: -34.6, lng: -58.4, oceanicGroup: 'AMERICAS', altitude: 'NONE', climate: 'MEDITERRANEAN' },
@@ -165,6 +172,8 @@ export function getNationGeography(nation: Nation): NationGeoProfile {
   if (GEO_OVERRIDES[nation.id]) return GEO_OVERRIDES[nation.id];
   const base = CONFED_FALLBACK[nation.confederation] ?? CONFED_FALLBACK.UEFA;
   const hint = NAMEPOOL_CLIMATE_HINTS[nation.namePool];
+  const location=baseLocations.get(nation.id);
+  if(location) return {...base,...location,climate:hint?.climate??base.climate};
   if (!hint) return base;
   return {
     ...base,

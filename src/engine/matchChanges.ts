@@ -132,7 +132,7 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
   if(finalGroup?.rankingShootout) t={...t,groups:t.groups.map(g=>
     g.matches.includes(target)?{...g,rankingShootout:undefined}:g)};
   if(ko) t={...t,status:'KNOCKOUT',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',
-    highlights:[],totalGoals:0,goldenBoot:undefined,goldenBall:undefined};
+    highlights:[],totalGoals:0,goldenBoot:undefined,sharedGoldenBoot:undefined,goldenBall:undefined};
   if(m.played) t=restoreDiscipline(t);
   const result=playFixture(t,target,nations,state.settings,group,zone?.confederation,fixed);
   // A corrected shootout or replay changes advancement, not the preceding match.
