@@ -3141,7 +3141,8 @@ export function stampZoneMatchYears(
 export function setHistoricalFixtureCancellation(
   tournament: Tournament, zoneIndex: number, key: string, cancel: boolean
 ): Tournament {
-  if (tournament.status !== 'QUALIFYING' || tournament.drawMode !== 'HISTORICAL_DRAW') return tournament;
+  if (tournament.status !== 'QUALIFYING' || tournament.drawMode !== 'HISTORICAL_DRAW'||
+      tournament.playoffPhase==='ACTIVE'||tournament.playoffPhase==='DONE') return tournament;
   const d = historicalFixtureCancellations.find(d => fixtureCancellationKey(d) === key &&
     d.year === tournament.year && d.competition === tournament.type);
   const zone = tournament.qualificationZones?.[zoneIndex];

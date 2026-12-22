@@ -132,8 +132,15 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
     highlights:[],totalGoals:0,goldenBoot:undefined,goldenBall:undefined};
   if(m.played) t=restoreDiscipline(t);
   const result=playFixture(t,target,nations,state.settings,group,zone?.confederation,fixed);
+  // A corrected shootout or replay changes advancement, not the preceding match.
+  if(fixed&&(fixed.kicks||fixed.replay)&&m.played&&m.homeScore===fixed.score[0]&&m.awayScore===fixed.score[1]&&
+      (m.regulation??fixed.score).join()===(fixed.regulation??fixed.score).join()){
+    result.match={...result.match,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
+    // Discard the newly generated bookings along with the synthetic lineups.
+    result.t=restoreDiscipline(replaceFixtures(result.t,x=>x===target?result.match:x));
+    t=result.t;
+  }else t=replaceFixtures(result.t,x=>x===target?result.match:x);
   if(!result.match.played) throw new Error('Could not resolve fixture.');
-  t=replaceFixtures(result.t,x=>x===target?result.match:x);
   if(finalGroup){
     const groups=resolveFinalsGroupPlayoffs(t.groups,t,nations,state.settings,x=>{
       nations[x.homeId!]={...nations[x.homeId!]};

@@ -80,6 +80,12 @@ export async function checkIntegrity(server){
       assert.equal(m.goals.length,4);
       assert.equal(m.winnerId,m.awayId);
       assert.equal(changeResult(edited,m.id,f),edited);
+      if(i===0){
+        const other=changeResult(edited,m.id,{...f,kicks:[4,3]});
+        const corrected=other.activeTournament.knockoutMatches.find(x=>x.id===m.id);
+        assert.equal(corrected.winnerId,m.homeId);
+        for(const key of ['cards','goals','stats','ratingContext'])assert.deepEqual(corrected[key],m[key]);
+      }
       const refreshed=changeResult(edited,m.id,f,true);
       const fresh=refreshed.activeTournament.knockoutMatches.find(x=>x.id===m.id);
       for(const key of ['effects','cards','venueId','ratingContext','goals','winnerId'])assert.deepEqual(fresh[key],m[key]);
