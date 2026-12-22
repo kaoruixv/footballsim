@@ -408,12 +408,13 @@ export const NationModal: React.FC<NationModalProps> = ({
           {(() => {
             const stadiums = getActiveStadiumsForNation(nation, year, allNations);
             const pastGrounds = getPreviouslyRecordedGrounds(nation,year,stadiums);
+            const namedCount = stadiums.filter(s => !s.id.startsWith('nat_ground_') && !s.id.startsWith('city_')).length;
             return (
               <>
                 <div className="mb-2 flex items-center justify-between">
                   <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted">
                     <Globe className="h-3.5 w-3.5 text-sky-ink" />
-                    {year} National Stadiums &amp; Venues ({stadiums.length})
+                    {year} National Stadiums &amp; Venues ({namedCount})
                   </h3>
                 </div>
                 <div className="grid gap-1.5 sm:grid-cols-2">
@@ -444,7 +445,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                     </div>
                   ))}
                 </div>
-                {pastGrounds.length > 0 && <details className="mt-3 rounded-md border border-line bg-surface p-2.5">
+                {pastGrounds.length > 0 && <details open={namedCount===0 ? true : undefined} className="mt-3 rounded-md border border-line bg-surface p-2.5">
                   <summary className="cursor-pointer text-xs font-semibold text-heading">Other recorded historical venues ({pastGrounds.length})</summary>
                   <p className="my-1.5 text-[10px] text-muted">Recorded in previous qualifiers; availability in {year} is not confirmed.</p>
                   <div className="grid gap-1.5 sm:grid-cols-2">
