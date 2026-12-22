@@ -84,3 +84,23 @@ can still produce alternate history: no team is forced above another in the live
 Mexico's earlier era now also uses [1930 finals pre-tournament 1613](https://www.international-football.net/tournament?compet-id=World+Cup&year=1930),
 smoothed 1934/1938 estimates, [1970 post-finals 1720](https://www.international-football.net/tournament?compet-id=World+Cup&year=1970)
 and [1982 year-end 1667](https://www.international-football.net/country?datemax=1982-12-30&team=Mexico).
+
+### 30-seed 2014–2018 simulation comparison
+Run `node scripts/eraCalibrationBenchmark.mjs 30` against each build. The test
+uses seeds 1–30 and starts a fresh game in 2014, so it does not measure the probability
+of the screenshot's exact 1904-start history. Ratings are measured on arrival in
+the indicated year, before that year's tournaments.
+
+| Nation | 2016 mean before → after | 2018 mean before → after |
+| --- | ---: | ---: |
+| Chile | 1920 → 1986 | 1901 → 1905 |
+| Ecuador | 1826 → 1874 | 1828 → 1801 |
+| Mexico | 1905 → 1886 | 1915 → 1817 |
+| Estonia | 1489 → 1491 | 1492 → 1482 |
+| Latvia | 1511 → 1486 | 1507 → 1436 |
+| Lithuania | 1491 → 1467 | 1491 → 1438 |
+
+Chile finished above Ecuador in 27/30 in both builds; the average 2018 Elo gap
+increased from 73 to 104, and Chile's 2016 golden-era peak is better represented.
+Mexico's 2018 mean was reduced by 98 points. Results are sample estimates, not
+a guarantee or proof of accuracy across all timelines.

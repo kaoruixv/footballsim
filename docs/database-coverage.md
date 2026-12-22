@@ -58,3 +58,15 @@ Coverage targets remain incomplete, especially smaller countries and pre-1930 se
 - [Estonia historical home grounds](https://en.wikipedia.org/wiki/Estonia_national_football_team), [Narva](https://en.wikipedia.org/wiki/Narva_Kreenholm_Stadium), [Pärnu](https://en.wikipedia.org/wiki/P%C3%A4rnu_Rannastaadion).
 - [Latvia ground inventory](https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Latvia), [Skonto Stadium](https://en.wikipedia.org/wiki/Skonto_Stadium).
 - [Lithuania venue inventory](https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Lithuania), [LFF Stadium FA guide](https://englandsupporters.thefa.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-00-05/Lithuania-Travel-Guide.pdf#page=15).
+
+### Coverage audit results
+| Year | Active associations | At least 5 named available grounds (before → after) | At least 10 real squad players (before → after) |
+| --- | ---: | ---: | ---: |
+| 1974 | 144 | 7 → 12 | 4 → 16 |
+| 2014 | 209 | 15 → 28 | 4 → 41 |
+| 2026 | 211 | 18 → 32 | 209 → 209 |
+
+The release adds 80 fixed venue records. Across the 2026 active associations, 86
+have at least one named available ground (81 previously); historical observations
+are additional and not counted as available. Full year-specific coverage requires
+further research.
