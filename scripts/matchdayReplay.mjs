@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 export async function checkMatchday(server,createState) {
   const {matchAward,penaltyKick}=await server.ssrLoadModule('/src/engine/squads.ts');
   const sim=await server.ssrLoadModule('/src/engine/simulator.ts');
+  const {rankCards}=await server.ssrLoadModule('/src/engine/cardRankings.ts');
+  const card=(playerName,type)=>({teamId:'italy',playerName,type});
+  const tournament={status:'GROUPS',suspendedPlayerKeys:{'italy::A':2},knockoutMatches:[],groups:[{matches:[
+    {played:true,cards:[card('B','YELLOW'),card('B','YELLOW'),card('A','RED')]}]}]};
+  assert.deepEqual(rankCards(tournament,true,'yellow').map(r=>[r.name,r.yellow,r.red,r.ban]),[['B',2,0,0],['A',0,1,2]]);
+  assert.equal(rankCards(tournament,true,'red')[0].name,'A');
+  assert.equal(rankCards({...tournament,suspendedPlayerKeys:{}},true,'red')[0].ban,0);
   const player=(name,position,rating)=>({id:name,name,position,rating,isReal:true});
   const striker=player('Forward','FW',85), keeper=player('Keeper','GK',80);
   const sides=[{id:'home',squad:[striker],shotsFaced:0,conceded:0},{id:'away',squad:[keeper],shotsFaced:31,conceded:1}];

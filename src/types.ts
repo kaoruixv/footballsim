@@ -447,7 +447,16 @@ export type QualificationFormatMode =
   | 'CLASSIC_DOUBLE_RR'
   | 'MODERN_PLAYOFFS';
 
+export interface InvitationCandidate {
+  id: string;
+  elo: number;
+  travel: number;
+  hesitation: number;
+  score: number;
+  invited: boolean;
+}
 export interface Tournament {
+  invitationRanking?: InvitationCandidate[];
   id: string;
   year: number;
   type: CompetitionType;

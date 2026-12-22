@@ -1,4 +1,4 @@
-import { Confederation, NamePoolId, Nation } from '../types';
+import { InvitationCandidate, Confederation, NamePoolId, Nation } from '../types';
 
 export type AltitudeTier = 'NONE' | 'MODERATE' | 'HIGH' | 'EXTREME';
 export type ClimateZone =
@@ -333,7 +333,8 @@ export function selectEarlyInvitedParticipants(
   hostIds: string[],
   teamCount: number,
   allNations: Record<string, Nation>,
-  year: number
+  year: number,
+  ranking?: InvitationCandidate[]
 ): Nation[] {
   const hostSet = new Set(hostIds);
   const hosts = eligible.filter((n) => hostSet.has(n.id));
@@ -349,10 +350,13 @@ export function selectEarlyInvitedParticipants(
     const crossOcean = ng.oceanicGroup !== vg.oceanicGroup;
     const voyageHesitation = crossOcean && year <= 1934 ? Math.random() * 140 : Math.random() * 35;
     const score = n.elo - travel * 2.6 - voyageHesitation;
-    return { nation: n, score };
+    return { nation: n, score, travel: travel * 2.6, hesitation: voyageHesitation };
   });
 
   scored.sort((a, b) => b.score - a.score);
   const needed = Math.max(0, teamCount - hosts.length);
+  scored.forEach(({nation,travel,hesitation,score},i)=>ranking?.push({
+    id:nation.id, elo:nation.elo, travel, hesitation, score, invited:i<needed
+  }));
   return [...hosts, ...scored.slice(0, needed).map((s) => s.nation)];
 }

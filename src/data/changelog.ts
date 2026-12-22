@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.5';
+export const CURRENT_APP_VERSION = 'Beta 0.7.6';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.6',date:'Dec 2026',title:'Matchday playback, invitations and player discipline',highlights:[
+    {tag:'UI',text:'Watch a fixture, skip to highlights or simulate the remaining matchday. Player & Team Stats ranks cards and shows active bans.'},
+    {tag:'ENGINE',text:'Both teams can earn Man of the Match. Player abilities influence play and individual penalty kicks appear in the report.'},
+    {tag:'DATA',text:'Inspect the early World Cup invitation cutoff and travel costs. Supported historical qualifying stages offer direct entry and optional recorded draws.'}
+  ]},
   {version:'Beta 0.7.5',date:'Dec 2026',title:'World Cup invitations and interwar finals',highlights:[
     {tag:'ENGINE',text:'Fictional World Cups before 1930 invite up to eight or twelve teams and draw groups openly. Disable World War I to play the 1918 edition.'},
     {tag:'UI',text:'Classic Divergence opens with alternate invitations in 1930. Choose historical Uruguay to play the real thirteen-team field, with group winners advancing directly to the semifinals.'},

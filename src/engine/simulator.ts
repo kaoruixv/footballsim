@@ -4102,6 +4102,7 @@ function createTournamentImpl(
     }
   }
 
+  const invitationRanking: NonNullable<Tournament['invitationRanking']> = [];
   let participants: Nation[] = [];
   let historicalFixedPots: Nation[][] | undefined;
   if (type === 'NATIONS_LEAGUE') {
@@ -4194,7 +4195,7 @@ function createTournamentImpl(
           .filter((pot) => pot.length > 0);
       }
     } else if (type === 'WORLD_CUP' && year <= 1930 && drawMode !== 'HISTORICAL_DRAW') {
-      participants = selectEarlyInvitedParticipants(eligible, hostIds, teamCount, nations, year);
+      participants = selectEarlyInvitedParticipants(eligible, hostIds, teamCount, nations, year, invitationRanking);
     } else {
       const guaranteedIds = [...new Set([...hostIds, ...cleanGuestIds])];
       const guaranteedSet = new Set(guaranteedIds);
@@ -4301,6 +4302,7 @@ function createTournamentImpl(
       finalsFormat: histFmt.finalsFormat,
       procedureNote: effectiveProcedureNote,
       rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
+      invitationRanking: invitationRanking.length ? invitationRanking : undefined,
       finalsDrawPots: drawn.drawPots,
     finalsDrawMethodLabel: drawn.drawMethodLabel,
     teamCount: participants.length,

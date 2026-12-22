@@ -23,6 +23,9 @@ export async function checkHistory(server, createState) {
     assert.equal(getHistoricalQualifyingDraw(wc,year),null);
     assert.equal(e.competitionSupportsQualifiersInYear(wc,year,'SEEDED_POTS'),false);
     const t = launch(year,nations,true,year===1930?'SEEDED_POTS':'HISTORICAL_DRAW');
+    const ranking=t.invitationRanking;
+    assert.deepEqual(t.participantIds,[host,...ranking.filter(r=>r.invited).map(r=>r.id)]);
+    assert.ok(ranking.every((r,i)=>r.score===r.elo-r.travel-r.hesitation && (!i || ranking[i-1].score>=r.score)));
     assert.equal(t.hostId,host);
     assert.equal(t.teamCount,count);
     assert.equal(t.hasQualifications,false);

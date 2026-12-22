@@ -95,6 +95,7 @@ import {
 } from '../data/historicalDraws';
 import { runHostVote } from '../engine/hostVoting';
 import { stageOptions } from '../engine/simulator';
+import { rankCards } from '../engine/cardRankings';
 import { MatchPlayback } from './MatchPlayback';
 import { MatchCard } from './MatchCard';
 import { NationFlag } from './NationFlag';
@@ -606,6 +607,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [inspectFirstStage, setInspectFirstStage] = useState(false);
   const [matchSearch, setMatchSearch] = useState('');
   const [stageFilter, setStageFilter] = useState<'ALL' | 'QUAL' | 'GROUP' | 'KO'>('ALL');
+  const [cardSort,setCardSort]=useState<'yellow'|'red'|'ban'>('yellow');
   const [statsIncludeQuals, setStatsIncludeQuals] = useState(true);
 
   const [editingMatchId, setEditingMatchId] = useState<string | null>(null);
@@ -1481,7 +1483,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
                 <option value="INVITATIONS">Alternate · 16 invitations · open draw · quarterfinals</option>
               </select></label>}
-            {earlyCup && <p className="fm-panel p-3">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw</p>}
+            {earlyCup && <p className="fm-panel p-3">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw. The host qualifies automatically. The highest-ranked guests fill the remaining places after travel and willingness to travel are considered.</p>}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2326,6 +2328,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     return hName.includes(q) || aName.includes(q) || scorers.includes(q);
   });
 
+  const cardRows = activeSubTab==='STATS' ? rankCards(t,statsIncludeQuals,cardSort) : [];
   const leaderboards = computeTournamentLeaderboards(t, statsIncludeQuals);
   const h2h =
     liveEditingMatch?.homeId && liveEditingMatch?.awayId
@@ -2845,6 +2848,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         </div>
       </div>
 
+      {t.invitationRanking && <details className="fm-panel p-3 text-sm">
+        <summary className="cursor-pointer">How the {t.teamCount} teams were picked</summary>
+        <p className="my-2">{nations[t.hostId]?.name} entered as host. The top {t.invitationRanking.filter(row=>row.invited).length} guests received invitations. Score = Elo − travel cost − travel hesitation. Values below are rounded.</p>
+        <div className="overflow-x-auto"><table className="w-full text-left text-xs">
+          <thead><tr>{['Rank','Association','Elo','Travel cost','Hesitation','Score','Decision'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+          <tbody>{t.invitationRanking.map((r,i)=><tr key={r.id}><td>{i+1}</td><td>{nations[r.id]?.name}</td>
+            {[r.elo,r.travel,r.hesitation,r.score].map((n,j)=><td key={j}>{n.toFixed(1)}</td>)}<td>{r.invited?'Invited':'Outside cutoff'}</td></tr>)}</tbody>
+        </table></div>
+      </details>}
       {/* Champion Banner */}
       {t.status === 'FINISHED' && t.championId && (
         <div className="rounded-lg border border-amber-500/40 bg-[#1c1b29] p-4">
@@ -4794,28 +4806,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 5. PLAYER & TEAM STATS */}
       {activeSubTab === 'STATS' && (
         <div className="space-y-3">
-            {Object.keys(t.suspendedPlayerKeys ?? {}).length > 0 && t.status !== 'FINISHED' && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-rose-200">
-                <span className="font-bold uppercase tracking-wider text-rose-400">
-                  Discipline · Suspended next match
-                </span>
-                {Object.entries(t.suspendedPlayerKeys ?? {})
-
-                  .map(([key, rem]) => {
-                    const [nid, pName] = key.split('::');
-                    return (
-                      <span
-                        key={key}
-                        className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5"
-                      >
-                        <NationFlag nation={nations[nid]} year={t.year} size="xs" />
-                        <span>{pName}</span>
-                        <span className="font-mono-num text-rose-300">({rem}M)</span>
-                      </span>
-                    );
-                  })}
-              </div>
-            )}
           <div className="flex items-center justify-between rounded-lg border border-[#2a3147] bg-[#181c2b] px-4 py-2.5">
             <span className="text-xs font-bold text-white">Tournament Leaderboards</span>
             {t.hasQualifications && (
@@ -4874,6 +4864,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
             </div>
 
+            <section className="fm-panel p-3 text-xs">
+              <h3 className="mb-2 font-bold">Discipline · {t.name}</h3>
+              <label>Rank by <select className="bg-[#20263a] p-1" value={cardSort} onChange={e=>setCardSort(e.target.value as typeof cardSort)}>
+                <option value="yellow">Yellow cards</option><option value="red">Red cards</option><option value="ban">Matches suspended</option></select></label>
+              {cardRows.length ? <div className="max-h-96 overflow-auto"><table className="mt-2 w-full text-left"><thead><tr>
+                <th>Player</th><th>Nation</th><th>Yellow</th><th>Red</th><th>Current ban</th>
+              </tr></thead><tbody>{cardRows.map(r=><tr key={r.key}><td>{r.name}</td><td>{nations[r.team]?.code}</td><td>{r.yellow}</td>
+                <td>{r.red}</td><td>{r.ban ? r.ban+' match'+(r.ban===1?'':'es') : '—'}</td></tr>)}</tbody></table></div> : <p className="mt-2">No recorded cards or active bans.</p>}
+            </section>
             <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5">
               <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
                 Team Metrics
