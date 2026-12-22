@@ -233,13 +233,13 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
 
   return (
     <div className="space-y-4 p-4 lg:p-5">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-surface p-4">
         <div>
-          <h2 className="text-sm font-bold text-white">
+          <h2 className="text-sm font-bold text-heading">
             FIFA Affiliation Engine ({activeNations.length} Active / {fifaCount} FIFA Members +{' '}
             {allNations.length - fifaCount} Historical States)
           </h2>
-          <p className="text-xs text-[#8c95b2]">
+          <p className="text-xs text-muted">
             Associations join automatically in their real FIFA affiliation year unless covered by an
             active multi-nation federation.
           </p>
@@ -250,8 +250,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             onClick={onToggleAutoJoinFifa}
             className={`rounded-md border px-3 py-1.5 text-xs font-bold transition ${
               state.settings.autoJoinByFifaYear
-                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-ink'
+                : 'border-line bg-inset text-muted'
             }`}
           >
             Auto-Join by FIFA Year: {state.settings.autoJoinByFifaYear ? 'ON' : 'OFF'}
@@ -260,8 +260,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             onClick={onToggleWw2Effect}
             className={`rounded-md border px-3 py-1.5 text-xs font-bold transition ${
               !state.settings.ignoreWw2Pause
-                ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                ? 'border-amber-500/40 bg-amber-500/15 text-amber-ink'
+                : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-ink'
             }`}
             title="Toggle whether World War II (1940–1946) suspends World Cups & Olympics"
           >
@@ -278,18 +278,18 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <section className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4 lg:col-span-7">
-          <div className="mb-2.5 flex items-center justify-between border-b border-[#2a3147] pb-2">
+        <section className="rounded-lg border border-line bg-surface p-4 lg:col-span-7">
+          <div className="mb-2.5 flex items-center justify-between border-b border-line pb-2">
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-amber-400" />
-              <h2 className="text-sm font-bold text-white">Geopolitical Timeline Events</h2>
+              <Zap className="h-4 w-4 text-amber-ink" />
+              <h2 className="text-sm font-bold text-heading">Geopolitical Timeline Events</h2>
             </div>
-            <span className="text-[11px] text-[#8c95b2]">Toggle history ON or OFF</span>
+            <span className="text-[11px] text-muted">Toggle history ON or OFF</span>
           </div>
 
           <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
             {state.events.length === 0 && (
-              <p className="py-6 text-center text-xs text-[#707999]">
+              <p className="py-6 text-center text-xs text-muted">
                 No pre-scheduled events remaining after {state.currentYear}.
               </p>
             )}
@@ -301,25 +301,25 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                   key={ev.id}
                   className={`flex items-start justify-between gap-3 rounded-md border p-2.5 ${
                     ev.triggered
-                      ? 'border-[#23293d] bg-[#141724]/50 opacity-55'
+                      ? 'border-line bg-inset/50 opacity-55'
                       : ev.enabled
-                        ? 'border-amber-500/30 bg-[#1c1b29]'
-                        : 'border-[#2a3147] bg-[#141724]'
+                        ? 'border-amber-500/30 bg-surface'
+                        : 'border-line bg-inset'
                   }`}
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono-num text-xs font-bold text-amber-300">
+                      <span className="font-mono-num text-xs font-bold text-amber-ink">
                         {ev.year}
                       </span>
-                      <span className="text-xs font-bold text-white">{ev.title}</span>
+                      <span className="text-xs font-bold text-heading">{ev.title}</span>
                       {ev.triggered && (
-                        <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                        <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-ink">
                           HAPPENED
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#8c95b2]">{ev.description}</p>
+                    <p className="text-[11px] text-muted">{ev.description}</p>
                   </div>
 
                   {!ev.triggered && (() => {
@@ -332,8 +332,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                           onClick={() => onToggleEvent(ev.id)}
                           className={`rounded px-2 py-1 text-[11px] font-bold transition ${
                             ev.enabled
-                              ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
-                              : 'bg-[#20263a] text-[#8c95b2] hover:text-white'
+                              ? 'bg-emerald-500/20 text-emerald-ink hover:bg-emerald-500/30'
+                              : 'bg-raised text-muted hover:text-heading'
                           }`}
                         >
                           {ev.enabled ? 'ON' : 'OFF'}
@@ -351,7 +351,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                             </button>
                             <button
                               onClick={() => setConfirmEventId(null)}
-                              className="rounded border border-[#2a3147] bg-[#141724] px-2 py-1 text-[10px] font-semibold text-[#8c95b2] hover:text-white"
+                              className="rounded border border-line bg-inset px-2 py-1 text-[10px] font-semibold text-muted hover:text-heading"
                             >
                               Cancel
                             </button>
@@ -361,14 +361,14 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                             disabled={!pre.canTrigger}
                             onClick={() => setConfirmEventId(ev.id)}
                             title={pre.reason ?? 'Trigger right now'}
-                            className="rounded border border-[#2a3147] bg-[#20263a] p-1 text-amber-300 hover:bg-[#2a3147] disabled:cursor-not-allowed disabled:opacity-35"
+                            className="rounded border border-line bg-raised p-1 text-amber-ink hover:bg-raised disabled:cursor-not-allowed disabled:opacity-35"
                           >
                             <Play className="h-3 w-3 fill-current" />
                           </button>
                         )}
                       </div>
                       {!pre.canTrigger && pre.reason && (
-                        <span className="text-[9px] font-semibold text-rose-300/90">
+                        <span className="text-[9px] font-semibold text-rose-ink/90">
                           {pre.reason}
                         </span>
                       )}
@@ -380,21 +380,21 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
           </div>
         </section>
 
-        <section className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4 lg:col-span-5">
-          <div className="mb-3 flex items-center gap-2 border-b border-[#2a3147] pb-2">
-            <Sparkles className="h-4 w-4 text-[#9b82ff]" />
-            <h2 className="text-sm font-bold text-white">Trigger Instant What-If</h2>
+        <section className="rounded-lg border border-line bg-surface p-4 lg:col-span-5">
+          <div className="mb-3 flex items-center gap-2 border-b border-line pb-2">
+            <Sparkles className="h-4 w-4 text-accent-ink" />
+            <h2 className="text-sm font-bold text-heading">Trigger Instant What-If</h2>
           </div>
 
           <form onSubmit={handleQuickWhatIf} className="space-y-3">
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#8c95b2]">
+              <label className="mb-1 block text-[11px] font-semibold text-muted">
                 Target Nation
               </label>
               <select
                 value={whatIfTarget || activeNations[0]?.id || ''}
                 onChange={(e) => setWhatIfTarget(e.target.value)}
-                className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-2 text-xs text-white"
+                className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-xs text-heading"
               >
                 {activeNations.map((n) => (
                   <option key={n.id} value={n.id}>
@@ -410,8 +410,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onClick={() => setWhatIfKind('GOLDEN')}
                 className={`rounded-md border py-2 text-xs font-bold ${
                   whatIfKind === 'GOLDEN'
-                    ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300'
-                    : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                    ? 'border-emerald-500 bg-emerald-500/20 text-emerald-ink'
+                    : 'border-line bg-inset text-muted'
                 }`}
               >
                 +110 Golden Era
@@ -421,8 +421,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onClick={() => setWhatIfKind('COLLAPSE')}
                 className={`rounded-md border py-2 text-xs font-bold ${
                   whatIfKind === 'COLLAPSE'
-                    ? 'border-rose-500 bg-rose-500/20 text-rose-300'
-                    : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                    ? 'border-rose-500 bg-rose-500/20 text-rose-ink'
+                    : 'border-line bg-inset text-muted'
                 }`}
               >
                 -100 Slump
@@ -432,8 +432,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 onClick={() => setWhatIfKind('BAN')}
                 className={`rounded-md border py-2 text-xs font-bold ${
                   whatIfKind === 'BAN'
-                    ? 'border-amber-500 bg-amber-500/20 text-amber-300'
-                    : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                    ? 'border-amber-500 bg-amber-500/20 text-amber-ink'
+                    : 'border-line bg-inset text-muted'
                 }`}
               >
                 4-Yr Ban
@@ -441,7 +441,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#8c95b2]">
+              <label className="mb-1 block text-[11px] font-semibold text-muted">
                 Custom Chronicle Headline (optional)
               </label>
               <input
@@ -449,13 +449,13 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 value={whatIfNote}
                 onChange={(e) => setWhatIfNote(e.target.value)}
                 placeholder="e.g. Golden generation emerges..."
-                className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-2 text-xs text-white placeholder-[#4e5672] focus:border-[#7c5cff] focus:outline-none"
+                className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-xs text-heading placeholder-[#4e5672] focus:border-accent focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-md bg-[#7c5cff] py-2 text-xs font-bold text-white transition hover:bg-[#8d70ff]"
+              className="w-full rounded-md bg-accent py-2 text-xs font-bold text-white transition hover:bg-accent-hover"
             >
               Apply to {state.currentYear} Timeline
             </button>
@@ -464,21 +464,21 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+        <section className="rounded-lg border border-line bg-surface p-4">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <GitMerge className="h-4 w-4 text-sky-400" />
-              <h2 className="text-sm font-bold text-white">Merge Nations (Form Superstate)</h2>
+              <GitMerge className="h-4 w-4 text-sky-ink" />
+              <h2 className="text-sm font-bold text-heading">Merge Nations (Form Superstate)</h2>
             </div>
             <NationFlag nation={previewMergeNation} size="md" />
           </div>
-          <p className="mb-2.5 text-xs text-[#8c95b2]">
+          <p className="mb-2.5 text-xs text-muted">
             Select 2+ active nations to merge. The new union inherits all real players from its
             constituents.
           </p>
 
           <form onSubmit={handleMergeSubmit} className="space-y-2.5">
-            <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto rounded-md border border-[#2a3147] bg-[#0f1119] p-2">
+            <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto rounded-md border border-line bg-canvas p-2">
               {activeNations.map((n) => {
                 const selected = mergeSelected.includes(n.id);
                 return (
@@ -488,8 +488,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                     onClick={() => toggleMergeSelect(n.id)}
                     className={`flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-semibold transition ${
                       selected
-                        ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                        : 'border-[#2a3147] bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                        ? 'border-sky-400 bg-sky-500/20 text-sky-ink'
+                        : 'border-line bg-surface text-muted hover:text-heading'
                     }`}
                   >
                     <NationFlag nation={n} year={state.currentYear} size="xs" />
@@ -506,7 +506,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 placeholder="Union Name (e.g. Iberian Union)"
                 value={mergeName}
                 onChange={(e) => setMergeName(e.target.value)}
-                className="col-span-2 rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs text-white"
+                className="col-span-2 rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               />
               <input
                 type="text"
@@ -514,21 +514,21 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 maxLength={3}
                 value={mergeCode}
                 onChange={(e) => setMergeCode(e.target.value)}
-                className="rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs uppercase text-white"
+                className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs uppercase text-heading"
               />
               <input
                 type="color"
                 title="Primary Flag Color"
                 value={mergeColor1}
                 onChange={(e) => setMergeColor1(e.target.value)}
-                className="h-8 w-full cursor-pointer rounded border border-[#2a3147] bg-[#0f1119] p-0.5"
+                className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
               <input
                 type="color"
                 title="Secondary Flag Color"
                 value={mergeColor2}
                 onChange={(e) => setMergeColor2(e.target.value)}
-                className="h-8 w-full cursor-pointer rounded border border-[#2a3147] bg-[#0f1119] p-0.5"
+                className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
             </div>
 
@@ -536,7 +536,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               <select
                 value={mergeConf}
                 onChange={(e) => setMergeConf(e.target.value as Confederation)}
-                className="rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs text-white"
+                className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               >
                 {(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as Confederation[]).map(
                   (c) => (
@@ -557,15 +557,15 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
           </form>
         </section>
 
-        <section className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+        <section className="rounded-lg border border-line bg-surface p-4">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <PlusCircle className="h-4 w-4 text-emerald-400" />
-              <h2 className="text-sm font-bold text-white">Create Custom / Breakaway Nation</h2>
+              <PlusCircle className="h-4 w-4 text-emerald-ink" />
+              <h2 className="text-sm font-bold text-heading">Create Custom / Breakaway Nation</h2>
             </div>
             <NationFlag nation={previewNewNation} size="md" />
           </div>
-          <p className="mb-2.5 text-xs text-[#8c95b2]">
+          <p className="mb-2.5 text-xs text-muted">
             Add breakaway regions (Catalonia, Basque Country) or custom teams directly to the
             active pool.
           </p>
@@ -578,7 +578,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 placeholder="Nation Name (e.g. Catalonia)"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="col-span-2 rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs text-white"
+                className="col-span-2 rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               />
               <input
                 type="text"
@@ -586,21 +586,21 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 maxLength={3}
                 value={newCode}
                 onChange={(e) => setNewCode(e.target.value)}
-                className="rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs uppercase text-white"
+                className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs uppercase text-heading"
               />
               <input
                 type="color"
                 title="Primary Flag Color"
                 value={newColor1}
                 onChange={(e) => setNewColor1(e.target.value)}
-                className="h-8 w-full cursor-pointer rounded border border-[#2a3147] bg-[#0f1119] p-0.5"
+                className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
               <input
                 type="color"
                 title="Secondary Flag Color"
                 value={newColor2}
                 onChange={(e) => setNewColor2(e.target.value)}
-                className="h-8 w-full cursor-pointer rounded border border-[#2a3147] bg-[#0f1119] p-0.5"
+                className="h-8 w-full cursor-pointer rounded border border-line bg-canvas p-0.5"
               />
             </div>
 
@@ -608,7 +608,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
               <select
                 value={newConf}
                 onChange={(e) => setNewConf(e.target.value as Confederation)}
-                className="rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs text-white"
+                className="rounded-md border border-line bg-canvas px-3 py-1.5 text-xs text-heading"
               >
                 {(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as Confederation[]).map(
                   (c) => (
@@ -618,15 +618,15 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                   )
                 )}
               </select>
-              <div className="flex items-center gap-2 rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1 text-xs">
-                <span className="text-[#8c95b2]">Elo</span>
+              <div className="flex items-center gap-2 rounded-md border border-line bg-canvas px-3 py-1 text-xs">
+                <span className="text-muted">Elo</span>
                 <input
                   type="number"
                   min={1200}
                   max={2150}
                   value={newElo}
                   onChange={(e) => setNewElo(Number(e.target.value))}
-                  className="w-full bg-transparent font-mono-num font-bold text-emerald-300 focus:outline-none"
+                  className="w-full bg-transparent font-mono-num font-bold text-emerald-ink focus:outline-none"
                 />
               </div>
             </div>
@@ -642,23 +642,23 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
         </section>
       </div>
 
-      <section className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+      <section className="rounded-lg border border-line bg-surface p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Globe2 className="h-4 w-4 text-[#9b82ff]" />
-            <h2 className="text-sm font-bold text-white">
+            <Globe2 className="h-4 w-4 text-accent-ink" />
+            <h2 className="text-sm font-bold text-heading">
               All Nations &amp; Historical Teams ({filteredNations.length} shown)
             </h2>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
             <input
               type="text"
               placeholder="Search nation or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-3 text-xs text-white placeholder-[#4e5672] focus:border-[#7c5cff] focus:outline-none"
+              className="w-full rounded-md border border-line bg-canvas py-1.5 pl-8 pr-3 text-xs text-heading placeholder-[#4e5672] focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -672,8 +672,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                   onClick={() => setConfFilter(c)}
                   className={`rounded px-2.5 py-1 text-[11px] font-semibold transition ${
                     confFilter === c
-                      ? 'bg-[#7c5cff] text-white'
-                      : 'bg-[#141724] text-[#8c95b2] hover:text-white'
+                      ? 'bg-accent text-white'
+                      : 'bg-inset text-muted hover:text-heading'
                   }`}
                 >
                   {c === 'HIST' ? 'Historical' : c}
@@ -696,7 +696,7 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 className={`rounded px-2.5 py-1 text-[11px] font-semibold transition ${
                   statusFilter === k
                     ? 'bg-sky-500 text-slate-950'
-                    : 'bg-[#141724] text-[#8c95b2] hover:text-white'
+                    : 'bg-inset text-muted hover:text-heading'
                 }`}
               >
                 {label}
@@ -714,8 +714,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                 key={nat.id}
                 className={`flex items-center justify-between rounded-md border px-3 py-2 ${
                   nat.active
-                    ? 'border-[#2a3147] bg-[#141724]'
-                    : 'border-[#23293d] bg-[#141724]/40 opacity-55'
+                    ? 'border-line bg-inset'
+                    : 'border-line bg-inset/40 opacity-55'
                 }`}
               >
                 <div className="min-w-0 pr-2">
@@ -723,12 +723,12 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                     <NationFlag nation={nat} year={state.currentYear} size="xs" />
                     <button
                       onClick={() => onInspectNation(nat.id)}
-                      className="truncate text-left text-xs font-bold text-white hover:text-[#9b82ff] hover:underline"
+                      className="truncate text-left text-xs font-bold text-heading hover:text-accent-ink hover:underline"
                     >
                       {nat.name}
                     </button>
                     {nat.isHistorical && (
-                      <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[9px] font-bold text-amber-300">
+                      <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[9px] font-bold text-amber-ink">
                         HIST
                       </span>
                     )}
@@ -737,13 +737,13 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                         type="button"
                         onClick={() => onUnbanNation(nat.id)}
                         title="Click to lift FIFA suspension"
-                        className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold text-rose-300 hover:bg-rose-500/35"
+                        className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold text-rose-ink hover:bg-rose-500/35"
                       >
                         Lift Ban
                       </button>
                     )}
                   </div>
-                  <div className="mt-0.5 font-mono-num text-[10px] text-[#707999]">
+                  <div className="mt-0.5 font-mono-num text-[10px] text-muted">
                     {effConf} · {nat.code} · FIFA {nat.fifaJoinYear}
                     {isBanned ? ` · Banned -> ${nat.bannedUntilYear}` : ''}
                   </div>
@@ -753,22 +753,22 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                   <button
                     onClick={() => onInspectNation(nat.id)}
                     title="View squad"
-                    className="rounded bg-[#20263a] p-1 text-[#8c95b2] hover:text-white"
+                    className="rounded bg-raised p-1 text-muted hover:text-heading"
                   >
                     <Users className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => onUpdateNationElo(nat.id, Math.max(1050, nat.elo - 50))}
-                    className="rounded bg-[#20263a] px-1.5 py-0.5 font-mono-num text-[10px] text-[#c3cbe0] hover:bg-[#2a3147]"
+                    className="rounded bg-raised px-1.5 py-0.5 font-mono-num text-[10px] text-ink hover:bg-raised"
                   >
                     -50
                   </button>
-                  <span className="w-9 text-center font-mono-num text-xs font-bold text-emerald-300">
+                  <span className="w-9 text-center font-mono-num text-xs font-bold text-emerald-ink">
                     {nat.elo}
                   </span>
                   <button
                     onClick={() => onUpdateNationElo(nat.id, Math.min(2220, nat.elo + 50))}
-                    className="rounded bg-[#20263a] px-1.5 py-0.5 font-mono-num text-[10px] text-[#c3cbe0] hover:bg-[#2a3147]"
+                    className="rounded bg-raised px-1.5 py-0.5 font-mono-num text-[10px] text-ink hover:bg-raised"
                   >
                     +50
                   </button>
@@ -777,8 +777,8 @@ export const WorldEditorView: React.FC<WorldEditorViewProps> = ({
                     title={nat.active ? 'Deactivate nation' : 'Activate nation'}
                     className={`rounded p-1 transition ${
                       nat.active
-                        ? 'bg-emerald-500/15 text-emerald-400 hover:bg-rose-500/20 hover:text-rose-300'
-                        : 'bg-[#20263a] text-[#707999] hover:bg-emerald-500/20 hover:text-emerald-300'
+                        ? 'bg-emerald-500/15 text-emerald-ink hover:bg-rose-500/20 hover:text-rose-ink'
+                        : 'bg-raised text-muted hover:bg-emerald-500/20 hover:text-emerald-ink'
                     }`}
                   >
                     <Power className="h-3.5 w-3.5" />

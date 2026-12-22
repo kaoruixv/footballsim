@@ -302,13 +302,13 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
 }) => {
   if (rows.length === 0) return null;
   return (
-    <div className="rounded-lg border border-[#2a3147] bg-[#141724] p-3.5 text-xs">
+    <div className="rounded-lg border border-line bg-inset p-3.5 text-xs">
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-bold text-white">{title}</span>
-          {subtitle && <p className="mt-0.5 text-[10px] text-[#8c95b2]">{subtitle}</p>}
+          <span className="font-bold text-heading">{title}</span>
+          {subtitle && <p className="mt-0.5 text-[10px] text-muted">{subtitle}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[10px] text-[#9ca5c2]">
+        <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted">
           {directCutoff > 0 && (
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -326,7 +326,7 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-[11px]">
           <thead>
-            <tr className="border-b border-[#23293d] text-[10px] uppercase tracking-wider text-[#707999]">
+            <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
               <th className="px-2 py-1.5">Pos</th>
               <th className="px-2 py-1.5">Grp</th>
               <th className="px-2 py-1.5">Team</th>
@@ -348,7 +348,7 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
               return (
                 <tr
                   key={`${r.groupLabel}_${r.nationId}`}
-                  className={`border-b border-[#1c2133] ${
+                  className={`border-b border-line ${
                     isDirect
                       ? 'border-l-2 border-l-emerald-400 bg-emerald-500/12'
                       : isPo
@@ -356,37 +356,37 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
                         : ''
                   }`}
                 >
-                  <td className="px-2 py-1.5 font-mono-num text-[#8c95b2]">{idx + 1}</td>
-                  <td className="px-2 py-1.5 font-mono-num font-bold text-[#c5b8ff]">{r.groupLabel}</td>
+                  <td className="px-2 py-1.5 font-mono-num text-muted">{idx + 1}</td>
+                  <td className="px-2 py-1.5 font-mono-num font-bold text-accent-ink">{r.groupLabel}</td>
                   <td className="px-2 py-1.5">
                     <button
                       type="button"
                       onClick={() => onInspectNation(r.nationId)}
-                      className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
+                      className="inline-flex items-center gap-1.5 font-semibold text-heading hover:underline"
                     >
                       <NationFlag nation={nations[r.nationId]} year={year} size="xs" />
                       <span>{nations[r.nationId]?.name ?? r.nationId}</span>
                     </button>
                   </td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.played}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.won}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.drawn}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.lost}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.gf}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">{r.ga}</td>
-                  <td className="px-2 py-1.5 text-right font-mono-num text-[#c3cbe0]">
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.played}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.won}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.drawn}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.lost}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.gf}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">{r.ga}</td>
+                  <td className="px-2 py-1.5 text-right font-mono-num text-ink">
                     {r.gd > 0 ? `+${r.gd}` : r.gd}
                   </td>
-                  <td className="px-2 py-1.5 text-right font-mono-num font-extrabold text-white">
+                  <td className="px-2 py-1.5 text-right font-mono-num font-extrabold text-heading">
                     {r.points}
                   </td>
                   <td className="px-2 py-1.5 text-[10px]">
                     {isDirect ? (
-                      <span className="font-semibold text-emerald-300">{directLabel}</span>
+                      <span className="font-semibold text-emerald-ink">{directLabel}</span>
                     ) : isPo ? (
-                      <span className="font-semibold text-sky-300">{playoffLabel}</span>
+                      <span className="font-semibold text-sky-ink">{playoffLabel}</span>
                     ) : (
-                      <span className="text-[#707999]">Eliminated</span>
+                      <span className="text-muted">Eliminated</span>
                     )}
                   </td>
                 </tr>
@@ -443,11 +443,11 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
   );
 
   return (
-    <div className="flex flex-col rounded-lg border border-[#2a3147] bg-[#141724] xl:sticky xl:top-4 xl:max-h-[82vh]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#23293d] px-3 py-2.5">
+    <div className="flex flex-col rounded-lg border border-line bg-inset xl:sticky xl:top-4 xl:max-h-[82vh]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5">
         <div>
-          <div className="text-xs font-extrabold text-white">{title}</div>
-          <div className="font-mono-num text-[10px] text-[#707999]">
+          <div className="text-xs font-extrabold text-heading">{title}</div>
+          <div className="font-mono-num text-[10px] text-muted">
             {playedCount}/{totalCount} Played
           </div>
         </div>
@@ -460,8 +460,8 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
                 onClick={() => onChangeMatchFilter(flt)}
                 className={`rounded px-2 py-0.5 font-semibold ${
                   matchFilter === flt
-                    ? 'bg-[#7c5cff] text-white'
-                    : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                    ? 'bg-accent text-white'
+                    : 'bg-surface text-muted hover:text-heading'
                 }`}
               >
                 {flt === 'ALL' ? 'All' : flt === 'UNPLAYED' ? 'Unplayed' : 'Played'}
@@ -472,7 +472,7 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
             type="button"
             onClick={onHide}
             title="Hide fixtures panel"
-            className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#181c2b] px-2 py-0.5 text-[10px] font-semibold text-[#8c95b2] hover:text-white"
+            className="inline-flex items-center gap-1 rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-muted hover:text-heading"
           >
             <EyeOff className="h-3 w-3" />
             Hide
@@ -481,14 +481,14 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
       </div>
 
       {groups.length > 1 && (
-        <div className="flex flex-wrap gap-1 border-b border-[#23293d] bg-[#111420] px-2.5 py-2 text-[10px]">
+        <div className="flex flex-wrap gap-1 border-b border-line bg-canvas px-2.5 py-2 text-[10px]">
           <button
             type="button"
             onClick={() => onSelectGroup('ALL')}
             className={`rounded px-2 py-0.5 font-semibold ${
               activeSelection === 'ALL'
-                ? 'bg-[#7c5cff] text-white'
-                : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                ? 'bg-accent text-white'
+                : 'bg-surface text-muted hover:text-heading'
             }`}
           >
             All ({groups.length})
@@ -502,8 +502,8 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
                 onClick={() => onSelectGroup(g.name)}
                 className={`rounded px-2 py-0.5 font-semibold ${
                   activeSelection === g.name
-                    ? 'bg-[#7c5cff] text-white'
-                    : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                    ? 'bg-accent text-white'
+                    : 'bg-surface text-muted hover:text-heading'
                 }`}
               >
                 {short}
@@ -519,15 +519,15 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
           return (
             <div key={g.name} className="space-y-1.5">
               {activeSelection === 'ALL' && groups.length > 1 && (
-                <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#9b82ff]">
+                <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                   <span>{g.name}</span>
-                  <span className="font-mono-num text-[#707999]">
+                  <span className="font-mono-num text-muted">
                     {g.matches.filter((m) => m.played).length}/{g.matches.length}
                   </span>
                 </div>
               )}
               {ms.length === 0 ? (
-                <div className="rounded border border-[#23293d] bg-[#181c2b]/60 px-3 py-2 text-[10px] text-[#707999]">
+                <div className="rounded border border-line bg-surface/60 px-3 py-2 text-[10px] text-muted">
                   No matches match this filter.
                 </div>
               ) : (
@@ -969,10 +969,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       <div className="space-y-3.5 p-3.5 lg:p-4">
         <div className="fm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#9b82ff]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-accent-ink">
               International Calendar · {state.currentYear}
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-heading">
               Select a competition and launch the tournament
             </div>
           </div>
@@ -981,7 +981,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenCustomBuilder}
-                className="flex items-center gap-1.5 rounded border border-[#7c5cff]/50 bg-[#7c5cff]/15 px-3 py-1.5 text-xs font-bold text-[#d8ceff] hover:bg-[#7c5cff]/25"
+                className="flex items-center gap-1.5 rounded border border-accent/50 bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent/25"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Custom Cups (4–128T)
@@ -991,7 +991,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button
                 key={d}
                 onClick={() => onAdvanceYear(d)}
-                className="fm-card rounded px-3 py-1.5 font-mono-num text-xs font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white"
+                className="fm-card rounded px-3 py-1.5 font-mono-num text-xs font-semibold text-ink hover:border-accent hover:text-heading"
               >
                 +{d}Y
               </button>
@@ -1001,7 +1001,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
         {upcomingEvents.length > 0 && (
           <div className="rounded-lg border border-amber-500/35 bg-gradient-to-b from-amber-500/[0.09] to-amber-500/[0.03] p-3 shadow-md">
-            <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-ink">
               <AlertTriangle className="h-3.5 w-3.5" />
               Upcoming Historical Turning Points
             </div>
@@ -1011,9 +1011,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   key={ev.id}
                   className="fm-card rounded px-3 py-2 text-xs"
                 >
-                  <span className="font-mono-num font-bold text-amber-300">{ev.year}</span>{' '}
-                  <span className="font-semibold text-white">— {ev.title}</span>
-                  <p className="mt-0.5 text-[11px] text-[#8c95b2]">{ev.description}</p>
+                  <span className="font-mono-num font-bold text-amber-ink">{ev.year}</span>{' '}
+                  <span className="font-semibold text-heading">— {ev.title}</span>
+                  <p className="mt-0.5 text-[11px] text-muted">{ev.description}</p>
                 </div>
               ))}
             </div>
@@ -1026,7 +1026,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             <div className="fm-panel space-y-3 rounded-lg p-3.5">
               {compGroups.map((grp) => (
                 <div key={grp.title}>
-                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#707999]">
+                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
                     {grp.title}
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -1065,34 +1065,34 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                           className={`flex items-center justify-between gap-1.5 rounded-md border px-2.5 py-1.5 text-left transition ${
                             active
-                              ? 'border-[#957aff] bg-gradient-to-b from-[#7c5cff]/35 to-[#7c5cff]/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_4px_12px_rgba(124,92,255,0.25)]'
+                              ? 'border-accent bg-gradient-to-b from-accent/35 to-accent/15 text-heading shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_4px_12px_rgba(124,92,255,0.25)]'
                               : disabled
-                                ? 'cursor-not-allowed border-[#23293d]/70 bg-[#121521]/50 text-[#4e5672]'
-                                : 'fm-card text-[#c3cbe0] hover:border-[#49557a] hover:text-white'
+                                ? 'cursor-not-allowed border-line/70 bg-canvas/50 text-muted'
+                                : 'fm-card text-ink hover:border-line hover:text-heading'
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-1.5">
                             <Trophy
                               className={`h-3 w-3 shrink-0 ${
-                                active ? 'text-[#c5b8ff]' : 'text-[#707999]'
+                                active ? 'text-accent-ink' : 'text-muted'
                               }`}
                             />
                             <span className="truncate text-[11px] font-semibold">{m.shortLabel}</span>
                           </span>
                           {!compEnabled ? (
-                            <span className="shrink-0 rounded bg-[#23293d] px-1 py-0.5 font-mono-num text-[9px] text-[#707999]">
+                            <span className="shrink-0 rounded bg-raised px-1 py-0.5 font-mono-num text-[9px] text-muted">
                               Off
                             </span>
                           ) : alreadyPlayed ? (
-                            <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 font-mono-num text-[9px] font-bold text-emerald-300">
+                            <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 font-mono-num text-[9px] font-bold text-emerald-ink">
                               Done
                             </span>
                           ) : !inCycle && strictCycles ? (
-                            <span className="shrink-0 font-mono-num text-[9px] text-[#707999]">
+                            <span className="shrink-0 font-mono-num text-[9px] text-muted">
                               {nextYear ? `${nextYear}` : 'End'}
                             </span>
                           ) : (
-                            <span className="shrink-0 font-mono-num text-[10px] text-[#707999]">
+                            <span className="shrink-0 font-mono-num text-[10px] text-muted">
                               {count}
                             </span>
                           )}
@@ -1141,10 +1141,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               }
 
               return (
-                <div className="fm-panel space-y-2.5 rounded-lg border-[#7c5cff]/40 p-3.5">
-                  <div className="flex items-center gap-2 border-b border-[#2a3147] pb-2">
-                    <Calendar className="h-3.5 w-3.5 text-[#9b82ff]" />
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#9b82ff]">
+                <div className="fm-panel space-y-2.5 rounded-lg border-accent/40 p-3.5">
+                  <div className="flex items-center gap-2 border-b border-line pb-2">
+                    <Calendar className="h-3.5 w-3.5 text-accent-ink" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-accent-ink">
                       Active in {state.currentYear} · Windows &amp; Campaigns
                     </span>
                   </div>
@@ -1158,16 +1158,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     return (
                       <div key={ot.id} className="fm-card rounded-md border-emerald-500/35 p-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-white">{ot.name}</span>
-                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-300">
+                          <span className="text-xs font-bold text-heading">{ot.name}</span>
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-ink">
                             Finals {ot.year}
                           </span>
                         </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-[#8c95b2]">
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted">
                           <span>{ot.status}</span>
                           <span className="font-mono-num">{otPlayed}/{otAll.length} played</span>
                           {yearMatchesLeft > 0 && (
-                            <span className="text-amber-300">{yearMatchesLeft} due ≤{state.currentYear}</span>
+                            <span className="text-amber-ink">{yearMatchesLeft} due ≤{state.currentYear}</span>
                           )}
                         </div>
                         <button
@@ -1188,14 +1188,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       className="fm-card rounded-md p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white">
+                        <span className="text-xs font-bold text-heading">
                           {act.finalsYear} {act.customName ?? COMPETITION_META[act.type].shortLabel}
                         </span>
-                        <span className="rounded bg-[#7c5cff]/20 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-[#c5b8ff]">
+                        <span className="rounded bg-accent/20 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-accent-ink">
                           {act.phase === 'LEAGUE_PHASE' ? 'UNL' : 'QUALS'}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[10px] text-[#8c95b2]">
+                      <p className="mt-0.5 text-[10px] text-muted">
                         {act.windowLabel} · {act.spanLabel}
                       </p>
                       {entryPicker(act.type,act.finalsYear)}
@@ -1229,25 +1229,25 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 });
               return (
                 <div className="fm-panel space-y-2.5 rounded-lg p-3.5">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#2a3147] pb-2">
+                  <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
                     <div className="flex items-center gap-2">
-                      <Trophy className="h-3.5 w-3.5 text-amber-400" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      <Trophy className="h-3.5 w-3.5 text-amber-ink" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-ink">
                         Done Tournaments ({state.tournaments.length})
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#707999]">Fixtures &amp; Results</span>
+                    <span className="text-[10px] text-muted">Fixtures &amp; Results</span>
                   </div>
 
                   {state.tournaments.length > 4 && (
                     <div className="relative">
-                      <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+                      <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
                       <input
                         type="text"
                         value={doneArchiveQuery}
                         onChange={(e) => setDoneArchiveQuery(e.target.value)}
                         placeholder="Filter year, tournament, champion..."
-                        className="w-full rounded border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-2.5 text-[11px] text-white placeholder-[#707999] focus:border-[#7c5cff] focus:outline-none"
+                        className="w-full rounded border border-line bg-canvas py-1.5 pl-8 pr-2.5 text-[11px] text-heading placeholder-[#707999] focus:border-accent focus:outline-none"
                       />
                     </div>
                   )}
@@ -1259,14 +1259,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       return (
                         <div key={ft.id} className="fm-card rounded-md p-2.5">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-white">{ft.name}</span>
-                            <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-300">
+                            <span className="text-xs font-bold text-heading">{ft.name}</span>
+                            <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-ink">
                               DONE · {ft.year}
                             </span>
                           </div>
-                          <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8c95b2]">
+                          <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted">
                             {champ ? (
-                              <span className="inline-flex items-center gap-1 text-amber-200">
+                              <span className="inline-flex items-center gap-1 text-amber-ink">
                                 <NationFlag nation={champ} year={ft.year} size="xs" />
                                 <span className="font-semibold">{champ.name}</span>
                               </span>
@@ -1278,7 +1278,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onInspectTournament(ft.id)}
-                            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded border border-[#2a3147] bg-[#181c2b] px-2.5 py-1 text-[11px] font-semibold text-[#c5b8ff] transition hover:border-[#7c5cff] hover:text-white"
+                            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-accent-ink transition hover:border-accent hover:text-heading"
                           >
                             <Eye className="h-3 w-3" />
                             View Fixtures &amp; Results
@@ -1287,7 +1287,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       );
                     })}
                     {doneList.length === 0 && (
-                      <p className="py-2 text-center text-[11px] text-[#707999]">
+                      <p className="py-2 text-center text-[11px] text-muted">
                         No completed tournaments match &ldquo;{doneArchiveQuery}&rdquo;.
                       </p>
                     )}
@@ -1301,14 +1301,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <div className="fm-panel space-y-3.5 rounded-lg p-4 xl:col-span-5">
             <div className="fm-header-bar -mx-4 -mt-4 mb-1 flex items-center justify-between rounded-t-lg px-4 py-2.5">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#9b82ff]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                   Competition Setup
                 </div>
-                <div className="text-sm font-bold text-white">
+                <div className="text-sm font-bold text-heading">
                   {state.currentYear} {meta.label}
                 </div>
               </div>
-              <span className="rounded bg-[#0f1119] px-2 py-0.5 font-mono-num text-[11px] font-semibold text-[#c3cbe0]">
+              <span className="rounded bg-canvas px-2 py-0.5 font-mono-num text-[11px] font-semibold text-ink">
                 {eligibleForComp.length} Eligible
               </span>
             </div>
@@ -1316,14 +1316,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {!earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Vote className="h-4 w-4 text-[#9b82ff]" />
-                  <span className="text-xs font-bold text-white">Host Selection</span>
+                  <Vote className="h-4 w-4 text-accent-ink" />
+                  <span className="text-xs font-bold text-heading">Host Selection</span>
                   {histHostIds.length > 0 && (
-                    <span className="inline-flex flex-wrap items-center gap-1.5 rounded bg-[#20263a] px-2 py-0.5 text-[10px] text-amber-300">
+                    <span className="inline-flex flex-wrap items-center gap-1.5 rounded bg-raised px-2 py-0.5 text-[10px] text-amber-ink">
                       <span>Real {state.currentYear}:</span>
                       {histHostIds.map((hid, idx) => (
                         <span key={hid} className="inline-flex items-center gap-1">
-                          {idx > 0 && <span className="text-amber-400/70">/</span>}
+                          {idx > 0 && <span className="text-amber-ink/70">/</span>}
                           <NationFlag nation={nations[hid]} year={state.currentYear} size="xs" />
                           <span>{nations[hid]?.name}</span>
                         </span>
@@ -1335,7 +1335,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   type="button"
                   disabled={eligibleForComp.length < 2}
                   onClick={handleRunInlineHostVote}
-                  className="flex items-center gap-1.5 rounded bg-[#7c5cff] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#8d70ff] disabled:opacity-40"
+                  className="flex items-center gap-1.5 rounded bg-accent px-3 py-1 text-[11px] font-bold text-white hover:bg-accent-hover disabled:opacity-40"
                 >
                   <Vote className="h-3 w-3" />
                   Hold Congress Host Vote
@@ -1351,7 +1351,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       setSelectedHosts(val ? [val] : []);
                       setCoHostToAdd('');
                     }}
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-2 text-xs text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-xs text-heading focus:border-accent focus:outline-none"
                   >
                     <option value="">
                       Auto-Vote at Kickoff (Drift {state.settings.historicalDrift}%)
@@ -1368,7 +1368,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       {selectedHosts.map((hid) => (
                         <span
                           key={hid}
-                          className="inline-flex items-center gap-1 rounded border border-[#7c5cff]/40 bg-[#7c5cff]/15 px-2 py-0.5 text-[10px] font-semibold text-white"
+                          className="inline-flex items-center gap-1 rounded border border-accent/40 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-heading"
                         >
                           <NationFlag nation={nations[hid]} year={state.currentYear} size="xs" />
                           <span>{nations[hid]?.code}</span>
@@ -1377,7 +1377,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             onClick={() =>
                               setSelectedHosts((prev) => prev.filter((id) => id !== hid))
                             }
-                            className="ml-0.5 text-[#c3cbe0] hover:text-white"
+                            className="ml-0.5 text-ink hover:text-heading"
                             aria-label={`Remove host ${nations[hid]?.name ?? hid}`}
                           >
                             <X className="h-2.5 w-2.5" />
@@ -1395,7 +1395,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             }
                             setCoHostToAdd('');
                           }}
-                          className="rounded border border-[#2a3147] bg-[#0f1119] px-2 py-0.5 text-[10px] text-[#c3cbe0] focus:border-[#7c5cff] focus:outline-none"
+                          className="rounded border border-line bg-canvas px-2 py-0.5 text-[10px] text-ink focus:border-accent focus:outline-none"
                         >
                           <option value="">+ Add Co-Host</option>
                           {eligibleForComp
@@ -1418,8 +1418,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       onClick={() => onUpdateSettings({ useHistoricalSize: true })}
                       className={`rounded-md border px-2 py-1.5 font-mono-num text-[11px] font-bold transition ${
                         useAutoSize
-                          ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200'
-                          : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2] hover:text-white'
+                          ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-ink'
+                          : 'border-line bg-canvas text-muted hover:text-heading'
                       }`}
                     >
                       Era Auto ({histSize}T)
@@ -1434,10 +1434,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         }
                         className={`rounded-md border px-2 py-1.5 font-mono-num text-[11px] font-bold transition ${
                           !useAutoSize && manualSize === sz
-                            ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
+                            ? 'border-accent bg-accent/20 text-heading'
                             : eligibleForComp.length < sz
-                              ? 'cursor-not-allowed border-[#23293d] bg-[#0f1119]/50 text-[#4e5672]'
-                              : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2] hover:text-white'
+                              ? 'cursor-not-allowed border-line bg-canvas/50 text-muted'
+                              : 'border-line bg-canvas text-muted hover:text-heading'
                         }`}
                       >
                         {sz}T
@@ -1449,14 +1449,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               {inlineVote && inlineVote.competition === selectedComp && (
                 <div className="mt-3 rounded border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-xs">
-                  <div className="font-semibold text-emerald-300">{inlineVote.summary}</div>
-                  <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] text-[#c3cbe0]">
+                  <div className="font-semibold text-emerald-ink">{inlineVote.summary}</div>
+                  <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] text-ink">
                     {inlineVote.rounds[inlineVote.rounds.length - 1]?.votes.map((v) => {
                       const ids = v.nationIds ?? [v.nationId];
                       return (
                         <span
                           key={v.bidId ?? v.nationId}
-                          className="inline-flex items-center gap-1.5 rounded bg-[#0f1119] px-2 py-0.5 font-mono-num"
+                          className="inline-flex items-center gap-1.5 rounded bg-canvas px-2 py-0.5 font-mono-num"
                         >
                           {ids.map((hid) => (
                             <NationFlag
@@ -1485,7 +1485,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {' '}Skip qualifying and use the historical finals draw
             </label>}
             {choose1930 && <label className="block text-sm">1930 World Cup format
-              <select className="ml-3 rounded bg-[#20263a] p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'INVITATIONS' ? 'INVITATIONS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
+              <select className="ml-3 rounded bg-raised p-2" value={activeDrawMode} onChange={e=>{onUpdateSettings({worldCup1930Mode: e.target.value === 'INVITATIONS' ? 'INVITATIONS' : 'HISTORICAL_DRAW'}); setSelectedHosts([]); setInlineVote(null);}}>
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
                 <option value="INVITATIONS">Alternate · 16 invitations · open draw · quarterfinals</option>
               </select></label>}
@@ -1495,11 +1495,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-amber-200">
+                      <span className="text-xs font-bold text-amber-ink">
                         Tournament Draw Mode ({state.currentYear})
                       </span>
                       {(curatedQual || curatedFinals) && (
-                        <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                        <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-ink">
                           {curatedQual && curatedFinals
                             ? 'Curated Qualifiers & Finals Draw'
                             : curatedQual
@@ -1508,7 +1508,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#8c95b2]">
+                    <div className="text-[11px] text-muted">
                       {activeDrawMode === 'HISTORICAL_DRAW'
                         ? activeCuratedSpec
                           ? activeCuratedSpec.description
@@ -1519,14 +1519,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <div className="flex shrink-0 rounded-md border border-[#2a3147] bg-[#0f1119] p-0.5 text-[11px] font-semibold">
+                    <div className="flex shrink-0 rounded-md border border-line bg-canvas p-0.5 text-[11px] font-semibold">
                       <button
                         type="button"
                         onClick={() => {setDrawMode('SEEDED_POTS'); if (savedFormat(state,selectedComp,state.currentYear)) saveFormat(selectedComp,state.currentYear,'SEEDED_POTS');}}
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'SEEDED_POTS'
-                            ? 'bg-[#7c5cff] text-white'
-                            : 'text-[#8c95b2] hover:text-white'
+                            ? 'bg-accent text-white'
+                            : 'text-muted hover:text-heading'
                         }`}
                       >
                         Random Pots
@@ -1537,7 +1537,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'HISTORICAL_POTS'
                             ? 'bg-sky-500 text-slate-950'
-                            : 'text-[#8c95b2] hover:text-white'
+                            : 'text-muted hover:text-heading'
                         }`}
                       >
                         Historical Pots
@@ -1548,7 +1548,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         className={`rounded px-2 py-1 transition ${
                           activeDrawMode === 'HISTORICAL_DRAW'
                             ? 'bg-amber-500 text-slate-950'
-                            : 'text-[#8c95b2] hover:text-white'
+                            : 'text-muted hover:text-heading'
                         }`}
                       >
                         Historical Draw
@@ -1558,7 +1558,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setWithQualifications(false)}
-                        className="rounded border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-200 hover:bg-amber-500/25"
+                        className="rounded border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-ink hover:bg-amber-500/25"
                         title="Skip qualifying and jump straight to the Finals with historical qualified teams & groups"
                       >
                         Skip Quals → Historical Finals
@@ -1570,9 +1570,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             )}
 
             {/* Finals Format Variant & UEFA Nations League What-If Toggle */}
-            {!earlyCup && !choose1930 && !chooseEdition && <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2 text-xs">
+            {!earlyCup && !choose1930 && !chooseEdition && <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-inset px-3.5 py-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold text-[#c3cbe0]">Finals Format:</span>
+                <span className="text-[11px] font-bold text-ink">Finals Format:</span>
                 <select
                   aria-label="Finals Format Variant"
                   value={state.settings.finalsFormatOverride ?? 'ERA_DEFAULT'}
@@ -1581,7 +1581,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       finalsFormatOverride: e.target.value as FinalsFormatOverride,
                     })
                   }
-                  className="rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+                  className="rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading focus:border-accent focus:outline-none"
                 >
                   <option value="ERA_DEFAULT">Historical Era Default</option>
                   <option value="SWISS_LEAGUE">UCL / UECL Swiss League (Single Table)</option>
@@ -1599,8 +1599,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }
                   className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
                     state.settings.disableNationsLeague
-                      ? 'border-rose-500/40 bg-rose-500/15 text-rose-200'
-                      : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
+                      ? 'border-rose-500/40 bg-rose-500/15 text-rose-ink'
+                      : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-ink'
                   }`}
                   title="Toggle whether UEFA Nations League exists and awards Euro/WC playoff spots"
                 >
@@ -1612,13 +1612,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>}
 
             {meta.supportsQualifiers && !choose1930 && !chooseEdition && !earlyCup && (
-              <div className="space-y-2.5 rounded-md border border-[#2a3147] bg-[#141724] px-3.5 py-2.5">
+              <div className="space-y-2.5 rounded-md border border-line bg-inset px-3.5 py-2.5">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs font-bold text-white">
+                    <div className="text-xs font-bold text-heading">
                       Start From Full Qualification Campaign
                     </div>
-                    <div className="text-[11px] text-[#8c95b2]">
+                    <div className="text-[11px] text-muted">
                       {canRunQuals
                             ? `${eligibleForComp.length} eligible nations compete in regional qualifying for ${effectiveSize} Finals spots.`
                             : 'Eligible pool fits directly into Finals format.'}
@@ -1634,12 +1634,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </label>
 
                 {canRunQuals && useQualsNow && (activeDrawMode === 'SEEDED_POTS' || !curatedQual) && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#23293d] pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2">
                     <div className="min-w-0 flex-1">
-                      <div className="text-[11px] font-bold text-emerald-300">
+                      <div className="text-[11px] font-bold text-emerald-ink">
                         {formatPreview.formatName}
                       </div>
-                      <div className="text-[10px] text-[#8c95b2]">{formatPreview.formatDesc}</div>
+                      <div className="text-[10px] text-muted">{formatPreview.formatDesc}</div>
                     </div>
                     <select
                       aria-label="Qualification Format Override"
@@ -1649,7 +1649,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           qualificationFormatMode: e.target.value as QualificationFormatMode,
                         })
                       }
-                      className="rounded border border-[#2a3147] bg-[#0f1119] px-2.5 py-1 text-[11px] font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+                      className="rounded border border-line bg-canvas px-2.5 py-1 text-[11px] font-semibold text-heading focus:border-accent focus:outline-none"
                     >
                       <option value="ERA_AUTO">Historical Era Auto ({state.currentYear})</option>
                       <option value="KNOCKOUT_TIES">Two-Legged Knockout Ties</option>
@@ -1667,14 +1667,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               return (
                 <div className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-cyan-200">
+                    <span className="font-bold text-cyan-ink">
                       Olympic Eligibility ({state.currentYear}): {olympicRule.label}
                     </span>
-                    <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-100">
+                    <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-ink">
                       {olympicRule.shortTag} · Senior Elo ×{olympicRule.eloImpactMult.toFixed(2)}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-cyan-100/80">
+                  <p className="mt-1 text-[11px] leading-relaxed text-cyan-ink/80">
                     {olympicRule.description}
                   </p>
                 </div>
@@ -1712,9 +1712,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               };
               const preset = classicPresets[selectedComp];
               return (
-                <div className="space-y-2 rounded-md border border-[#2a3147] bg-[#101320] p-3 text-xs">
+                <div className="space-y-2 rounded-md border border-line bg-canvas p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 font-bold text-[#c5b8ff]">
+                    <span className="flex items-center gap-1.5 font-bold text-accent-ink">
                       <UserPlus className="h-3.5 w-3.5" />
                       Guest Invitees ({selectedGuests.length})
                     </span>
@@ -1736,7 +1736,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             Array.from(new Set([...prev, ...available]))
                           );
                         }}
-                        className="rounded border border-[#3a4364] bg-[#1d2236] px-2 py-0.5 text-[10px] font-semibold text-[#c5b8ff] hover:bg-[#272e47]"
+                        className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-accent-ink hover:bg-raised"
                       >
                         {preset.label}
                       </button>
@@ -1747,7 +1747,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       {selectedGuests.map((gid) => (
                         <span
                           key={gid}
-                          className="inline-flex items-center gap-1.5 rounded border border-[#2a3147] bg-[#181c2b] px-2 py-0.5 text-[11px] text-white"
+                          className="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2 py-0.5 text-[11px] text-heading"
                         >
                           <NationFlag nation={nations[gid]} year={state.currentYear} size="xs" />
                           <span>{nations[gid]?.name ?? gid}</span>
@@ -1757,7 +1757,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               setSelectedGuests((prev) => prev.filter((id) => id !== gid))
                             }
                             aria-label={`Remove guest ${nations[gid]?.name ?? gid}`}
-                            className="text-[#8c95b2] hover:text-white"
+                            className="text-muted hover:text-heading"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -1765,7 +1765,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       ))}
                     </div>
                   ) : (
-                    <div className="text-[11px] text-[#707999]">
+                    <div className="text-[11px] text-muted">
                       No external guest nations invited for {state.currentYear}.
                     </div>
                   )}
@@ -1774,7 +1774,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       aria-label="Invite guest nation"
                       value={guestToAdd}
                       onChange={(e) => setGuestToAdd(e.target.value)}
-                      className="min-w-[180px] flex-1 rounded border border-[#2a3147] bg-[#0f1119] px-2.5 py-1 text-[11px] font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+                      className="min-w-[180px] flex-1 rounded border border-line bg-canvas px-2.5 py-1 text-[11px] font-semibold text-heading focus:border-accent focus:outline-none"
                     >
                       <option value="">Select non-confederation guest...</option>
                       {candidateGuests.map((n) => (
@@ -1793,7 +1793,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         );
                         setGuestToAdd('');
                       }}
-                      className="rounded border border-[#7c5cff]/50 bg-[#7c5cff]/20 px-2.5 py-1 text-[11px] font-bold text-[#d8ceff] hover:bg-[#7c5cff]/30 disabled:opacity-40"
+                      className="rounded border border-accent/50 bg-accent/20 px-2.5 py-1 text-[11px] font-bold text-accent-ink hover:bg-accent/30 disabled:opacity-40"
                     >
                       + Invite Guest
                     </button>
@@ -1804,7 +1804,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {strictCycles && !anyPlayableThisYear && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs">
-                <span className="text-amber-200">
+                <span className="text-amber-ink">
                   All scheduled competitions for {state.currentYear} are complete or off-cycle.
                 </span>
                 <button
@@ -1878,24 +1878,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     activeGuestIds.length > 0 ? activeGuestIds : undefined
                   );
                 }}
-                className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20 disabled:opacity-40"
+                className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-ink transition hover:bg-amber-500/20 disabled:opacity-40"
               >
                 <FastForward className="h-3.5 w-3.5" />
                 Instant Sim
               </button>
             </div>
 
-            <div className="rounded-md border border-[#2a3147] bg-[#101320] p-3 text-xs">
+            <div className="rounded-md border border-line bg-canvas p-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setShowFriendlySim((v) => !v)}
-                  className="flex items-center gap-1.5 font-bold text-[#c3cbe0] hover:text-white"
+                  className="flex items-center gap-1.5 font-bold text-ink hover:text-heading"
                 >
-                  <Swords className="h-3.5 w-3.5 text-sky-400" />
+                  <Swords className="h-3.5 w-3.5 text-sky-ink" />
                   Optional International Friendlies (No Rating/Elo Impact)
                 </button>
-                <span className="text-[10px] text-[#707999]">
+                <span className="text-[10px] text-muted">
                   {showFriendlySim ? 'Never auto-generated · Sandbox only' : 'Click to expand'}
                 </span>
               </div>
@@ -1912,24 +1912,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 const homeSel = friendlyHomeId || friendlyPool[0]?.id || '';
                 const awaySel = friendlyAwayId || friendlyPool[1]?.id || friendlyPool[0]?.id || '';
                 return (
-                  <div className="mt-2.5 space-y-2.5 border-t border-[#23293d] pt-2.5">
+                  <div className="mt-2.5 space-y-2.5 border-t border-line pt-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <select
                         aria-label="Friendly Home Nation"
                         value={homeSel}
                         onChange={(e) => setFriendlyHomeId(e.target.value)}
-                        className="min-w-[140px] flex-1 rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white"
+                        className="min-w-[140px] flex-1 rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading"
                       >
                         {friendlyPool.map((n) => (
                           <option key={n.id} value={n.id}>{n.name}</option>
                         ))}
                       </select>
-                      <span className="text-[10px] font-bold text-[#707999]">vs</span>
+                      <span className="text-[10px] font-bold text-muted">vs</span>
                       <select
                         aria-label="Friendly Away Nation"
                         value={awaySel}
                         onChange={(e) => setFriendlyAwayId(e.target.value)}
-                        className="min-w-[140px] flex-1 rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white"
+                        className="min-w-[140px] flex-1 rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading"
                       >
                         {friendlyPool.map((n) => (
                           <option key={n.id} value={n.id}>{n.name}</option>
@@ -1943,7 +1943,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             simulateFriendlyMatch(homeSel, awaySel, nations, state.currentYear, state.settings)
                           )
                         }
-                        className="rounded border border-sky-500/50 bg-sky-500/20 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-500/30 disabled:opacity-40"
+                        className="rounded border border-sky-500/50 bg-sky-500/20 px-3 py-1 text-[11px] font-bold text-sky-ink hover:bg-sky-500/30 disabled:opacity-40"
                       >
                         Simulate Friendly
                       </button>
@@ -1962,15 +1962,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="fm-panel space-y-4 rounded-lg p-4 xl:col-span-3">
-            <div className="fm-header-bar -mx-4 -mt-4 mb-1 flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#8c95b2]">
-              <Sliders className="h-3.5 w-3.5 text-[#9b82ff]" />
+            <div className="fm-header-bar -mx-4 -mt-4 mb-1 flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-muted">
+              <Sliders className="h-3.5 w-3.5 text-accent-ink" />
               Engine Parameters
             </div>
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-[#c3cbe0]">Historical Host Drift</span>
-                <span className="font-mono-num font-bold text-[#9b82ff]">
+                <span className="text-ink">Historical Host Drift</span>
+                <span className="font-mono-num font-bold text-accent-ink">
                   {state.settings.historicalDrift}%
                 </span>
               </div>
@@ -1982,15 +1982,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 onChange={(e) => onUpdateSettings({ historicalDrift: Number(e.target.value) })}
                 className="w-full accent-[#7c5cff]"
               />
-              <p className="mt-0.5 text-[10px] text-[#707999]">
+              <p className="mt-0.5 text-[10px] text-muted">
                 0% = real historical hosts · 100% = open Congress vote
               </p>
             </div>
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-[#c3cbe0]">Chaos / Upset Factor</span>
-                <span className="font-mono-num font-bold text-amber-300">
+                <span className="text-ink">Chaos / Upset Factor</span>
+                <span className="font-mono-num font-bold text-amber-ink">
                   {state.settings.chaosLevel}%
                 </span>
               </div>
@@ -2006,8 +2006,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-[#c3cbe0]">Host Advantage</span>
-                <span className="font-mono-num font-bold text-emerald-300">
+                <span className="text-ink">Host Advantage</span>
+                <span className="font-mono-num font-bold text-emerald-ink">
                   +{state.settings.hostAdvantage} Elo
                 </span>
               </div>
@@ -2024,8 +2024,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-[#c3cbe0]">Goal Scoring Rate</span>
-                <span className="font-mono-num font-bold text-sky-300">
+                <span className="text-ink">Goal Scoring Rate</span>
+                <span className="font-mono-num font-bold text-sky-ink">
                   {state.settings.goalRateMultiplier.toFixed(2)}x
                 </span>
               </div>
@@ -2040,15 +2040,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               />
             </div>
 
-            <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3">
+            <div className="rounded-md border border-line bg-inset p-3">
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="font-bold text-amber-300">{eraProfile.label}</span>
-                <span className="font-mono-num text-[#8c95b2]">
+                <span className="font-bold text-amber-ink">{eraProfile.label}</span>
+                <span className="font-mono-num text-muted">
                   {eraProfile.baseScoringMult.toFixed(2)}x Goals · {eraProfile.disparityMult.toFixed(2)}x Gap
                 </span>
               </div>
-              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-[#23293d] pt-2 text-xs">
-                <span className="text-[#c3cbe0]">Era Strength Disparity Scaling</span>
+              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-line pt-2 text-xs">
+                <span className="text-ink">Era Strength Disparity Scaling</span>
                 <input
                   type="checkbox"
                   checked={state.settings.eraDisparityScaling ?? true}
@@ -2056,10 +2056,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   className="accent-[#7c5cff]"
                 />
               </label>
-              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-[#23293d] pt-2 text-xs">
+              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-line pt-2 text-xs">
                 <div>
-                  <span className="text-[#c3cbe0]">Strict Historical Cycles</span>
-                  <div className="text-[10px] text-[#707999]">OFF = Free Sandbox Calendar</div>
+                  <span className="text-ink">Strict Historical Cycles</span>
+                  <div className="text-[10px] text-muted">OFF = Free Sandbox Calendar</div>
                 </div>
                 <input
                   type="checkbox"
@@ -2070,11 +2070,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
             </div>
 
-            <div className="space-y-2 rounded-md border border-[#2a3147] bg-[#141724] p-3">
+            <div className="space-y-2 rounded-md border border-line bg-inset p-3">
               <label className="flex cursor-pointer items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="font-semibold text-emerald-300">Anti-Snowball &amp; Historical Drift</span>
-                  <div className="text-[10px] text-[#707999]">
+                  <span className="font-semibold text-emerald-ink">Anti-Snowball &amp; Historical Drift</span>
+                  <div className="text-[10px] text-muted">
                     Soft Elo ceiling above 1940 + annual dynasty fatigue
                   </div>
                 </div>
@@ -2087,8 +2087,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
               <div>
                 <div className="mb-1 flex justify-between text-[11px]">
-                  <span className="text-[#c3cbe0]">Team Strength Drift Rate</span>
-                  <span className="font-mono-num font-bold text-emerald-300">
+                  <span className="text-ink">Team Strength Drift Rate</span>
+                  <span className="font-mono-num font-bold text-emerald-ink">
                     {state.settings.strengthDriftRate ?? 45}%
                   </span>
                 </div>
@@ -2101,7 +2101,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   onChange={(e) => onUpdateSettings({ strengthDriftRate: Number(e.target.value) })}
                   className="w-full accent-emerald-400 disabled:opacity-40"
                 />
-                <p className="mt-0.5 text-[10px] text-[#707999]">
+                <p className="mt-0.5 text-[10px] text-muted">
                   0% = minimal pullback · 100% = rapid generational &amp; era cycles
                 </p>
               </div>
@@ -2109,7 +2109,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div className="fm-card rounded-md p-3">
               <label className="flex cursor-pointer items-center justify-between text-xs">
-                <span className="text-[#c3cbe0]">Predicted 64-Team World Cup (2030+)</span>
+                <span className="text-ink">Predicted 64-Team World Cup (2030+)</span>
                 <input
                   type="checkbox"
                   checked={Boolean(state.settings.enable64TeamWorldCup2030)}
@@ -2119,11 +2119,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   className="accent-[#7c5cff]"
                 />
               </label>
-              <p className="mt-1 text-[10px] text-[#707999]">
+              <p className="mt-1 text-[10px] text-muted">
                 Expands 2030+ World Cups to 64 teams (16×4 groups → R32, 62 direct + 2 IC Playoff).
               </p>
-              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-[#23293d] pt-2 text-xs">
-                <span className="text-[#c3cbe0]">Disable Historical Bans &amp; Forfeits</span>
+              <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-line pt-2 text-xs">
+                <span className="text-ink">Disable Historical Bans &amp; Forfeits</span>
                 <input
                   type="checkbox"
                   checked={Boolean(state.settings.ignoreHistoricalBans)}
@@ -2133,11 +2133,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   className="accent-rose-400"
                 />
               </label>
-              <p className="mt-1 text-[10px] text-[#707999]">
+              <p className="mt-1 text-[10px] text-muted">
                 Removes FIFA bans &amp; qualifier withdrawals (Eritrea 2026, Chile 1994, Mexico 1990, Russia 2022+).
               </p>
-              <div className="mt-2.5 border-t border-[#23293d] pt-2">
-                <label className="mb-1 block text-[11px] font-semibold text-[#c3cbe0]">
+              <div className="mt-2.5 border-t border-line pt-2">
+                <label className="mb-1 block text-[11px] font-semibold text-ink">
                   Group Tiebreaker Rule
                 </label>
                 <select
@@ -2148,7 +2148,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       tiebreakerOverride: e.target.value as CustomTiebreakerMode,
                     })
                   }
-                  className="w-full rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white"
+                  className="w-full rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading"
                 >
                   <option value="ERA_AUTO">Historical Era Auto (Goal Avg &lt;1970, GD 1970+)</option>
                   <option value="H2H_FIRST">Head-to-Head First (UEFA / Euro Style)</option>
@@ -2157,8 +2157,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="PLAYOFF_MATCH">Extra Tiebreaker Playoff Match</option>
                 </select>
               </div>
-              <div className="mt-2.5 border-t border-[#23293d] pt-2">
-                <label className="mb-1 block text-[11px] font-semibold text-[#c3cbe0]">
+              <div className="mt-2.5 border-t border-line pt-2">
+                <label className="mb-1 block text-[11px] font-semibold text-ink">
                   World Cup Sizing Mode
                 </label>
                 <select
@@ -2168,7 +2168,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const mode = e.target.value as WorldCupSizeMode;
                     onUpdateSettings({ worldCupSizeMode: mode, useHistoricalSize: mode !== 'FIXED' });
                   }}
-                  className="w-full rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-white"
+                  className="w-full rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading"
                 >
                   <option value="HISTORICAL_ERA">Historical Timeline (8/12 → 16 → 24 → 32 → 48)</option>
                   <option value="DYNAMIC_MEMBERSHIP">Dynamic by Active FIFA Members</option>
@@ -2176,10 +2176,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="FIXED">Fixed Size ({state.settings.worldCupSize}T)</option>
                 </select>
               </div>
-              <div className="mt-2.5 border-t border-[#23293d] pt-2">
+              <div className="mt-2.5 border-t border-line pt-2">
                 <div className="mb-1 flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#c3cbe0]">Active Competitions</span>
-                  <span className="text-[10px] text-[#707999]">
+                  <span className="font-semibold text-ink">Active Competitions</span>
+                  <span className="text-[10px] text-muted">
                     {19 - (state.settings.disabledCompetitions?.length ?? 0)}/19
                   </span>
                 </div>
@@ -2189,8 +2189,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     onClick={() => onUpdateSettings({ disabledCompetitions: [] })}
                     className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
                       (state.settings.disabledCompetitions?.length ?? 0) === 0
-                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
-                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                        ? 'border-accent bg-accent/20 text-heading'
+                        : 'border-line bg-canvas text-muted'
                     }`}
                   >
                     All
@@ -2207,8 +2207,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }
                     className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
                       (state.settings.disabledCompetitions?.length ?? 0) === 12
-                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
-                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                        ? 'border-accent bg-accent/20 text-heading'
+                        : 'border-line bg-canvas text-muted'
                     }`}
                   >
                     WC + Major
@@ -2226,14 +2226,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     }
                     className={`rounded border px-2 py-0.5 text-[10px] font-bold ${
                       (state.settings.disabledCompetitions?.length ?? 0) === 18
-                        ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                        : 'border-[#2a3147] bg-[#0f1119] text-[#8c95b2]'
+                        ? 'border-amber-400 bg-amber-500/20 text-amber-ink'
+                        : 'border-line bg-canvas text-muted'
                     }`}
                   >
                     WC Only
                   </button>
                 </div>
-                <label className="mt-1.5 flex cursor-pointer items-center gap-1.5 text-[10px] text-[#8c95b2]">
+                <label className="mt-1.5 flex cursor-pointer items-center gap-1.5 text-[10px] text-muted">
                   <input
                     type="checkbox"
                     checked={state.settings.autoSimDisabledToArchive ?? true}
@@ -2247,7 +2247,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
             </div>
 
-            <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3 text-[11px] text-[#8c95b2]">
+            <div className="rounded-md border border-line bg-inset p-3 text-[11px] text-muted">
               Every flag is rendered as an era-accurate SVG, and editing any match score
               automatically regenerates goalscorers, xG, shots, MOTM, and Elo deltas.
             </div>
@@ -2349,20 +2349,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   return (
     <div className="space-y-4 p-4 lg:p-5">
       {/* Header */}
-      <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+      <div className="rounded-lg border border-line bg-surface p-4">
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#8c95b2]">
-              <span className="rounded bg-[#7c5cff]/20 px-2 py-0.5 font-mono-num font-bold text-[#c5b8ff]">
+            <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num font-bold text-accent-ink">
                 {t.year}
               </span>
               <span className="inline-flex flex-wrap items-center gap-1.5">
                 <span>{hostIds.length > 1 ? 'Co-Hosts:' : 'Host:'}</span>
                 {hostIds.map((hid, idx) => (
                   <span key={hid} className="inline-flex items-center gap-1">
-                    {idx > 0 && <span className="text-[#707999]">/</span>}
+                    {idx > 0 && <span className="text-muted">/</span>}
                     <NationFlag nation={nations[hid]} year={t.year} size="xs" />
-                    <strong className="text-white">{nations[hid]?.name}</strong>
+                    <strong className="text-heading">{nations[hid]?.name}</strong>
                   </span>
                 ))}
                 <span>·</span>
@@ -2373,19 +2374,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </span>
               {t.drawMode === 'HISTORICAL_DRAW' && (
-                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-ink">
                   Historical Draw
                 </span>
               )}
               {(t.autoQualifiedIds?.length ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-ink">
                   <span>
                     {t.type === 'WORLD_CUP' && t.year === 2030
                       ? 'Centenary Opening Hosts (Auto-Qualified):'
                       : 'Auto-Qualified (Holders):'}
                   </span>
                   {t.autoQualifiedIds!.map((aid) => (
-                    <span key={aid} className="inline-flex items-center gap-1 text-white">
+                    <span key={aid} className="inline-flex items-center gap-1 text-heading">
                       <NationFlag nation={nations[aid]} year={t.year} size="xs" />
                       <span>{nations[aid]?.name ?? aid}</span>
                     </span>
@@ -2393,10 +2394,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               )}
               {(t.guestIds?.length ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold text-violet-200">
+                <span className="inline-flex items-center gap-1.5 rounded bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold text-accent-ink">
                   <span>Invited Guests:</span>
                   {t.guestIds!.map((gid) => (
-                    <span key={gid} className="inline-flex items-center gap-1 text-white">
+                    <span key={gid} className="inline-flex items-center gap-1 text-heading">
                       <NationFlag nation={nations[gid]} year={t.year} size="xs" />
                       <span>{nations[gid]?.name ?? gid}</span>
                     </span>
@@ -2404,88 +2405,37 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               )}
               {t.type === 'OLYMPICS' && (
-                <span className="rounded bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-200">
+                <span className="rounded bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-ink">
                   {getOlympicEligibilityRule(t.year).label}
                 </span>
               )}
               {t.hostVote && (
-                <span className="rounded bg-[#20263a] px-2 py-0.5 text-[10px] text-amber-300">
+                <span className="rounded bg-raised px-2 py-0.5 text-[10px] text-amber-ink">
                   {t.hostVote.wasHistoricalOutcome ? 'Historical Congress Vote' : 'Alt Congress Vote'}
                 </span>
               )}
               {(t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel) && (
-                <span className="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
+                <span className="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-ink">
                   {t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel}
                 </span>
               )}
-              <span className="rounded bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-200">
+              <span className="rounded bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-ink">
                 {getEraDisciplinaryRules(t.type, t.year, undefined, t.status === 'QUALIFYING').summaryLabel}
               </span>
               {onOpenWorldMap && (
                 <button
                   type="button"
                   onClick={() => onOpenWorldMap(t.id)}
-                  className="rounded border border-sky-500/35 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200 hover:bg-sky-500/25"
+                  className="rounded border border-sky-500/35 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-ink hover:bg-sky-500/25"
                 >
                   View on Map
                 </button>
               )}
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-white">{t.name}</h2>
 
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {activeZone && entryDecisions.filter(d=>d.competition===t.type && d.year===t.year && (
-              d.phase==='FINALS_EXCLUSION' && activeZone.groups.some(g=>g.nationIds.includes(d.team)) ||
-              d.afterMatches!==undefined && (activeZone.currentRound ?? 1)<(d.round ?? 1) && nations[d.team]?.confederation===activeZone.confederation ||
-              d.phase==='QUALIFYING_SUSPENSION' && d.team==='gambia' && activeZone.currentRound===1
-            )).map(d => {
-              const applied = d.phase === 'FINALS_EXCLUSION' ? activeZone.finalsExcludedIds?.includes(d.team)
-                : d.afterMatches !== undefined ? activeZone.lateDecisions?.some(e => e.team === d.team)
-                : activeZone.qualifyingSuspensions?.includes(d.team);
-              return <div key={d.team} className="flex items-center gap-2 text-xs">
-                <label><input type="checkbox" checked={Boolean(applied)}
-                  onChange={e => onSetPlayoffDecision(safeZoneIdx,e.target.checked,d.team)}/>
-                  Apply historical eligibility decision · {nations[d.team]?.name}</label>
-                <button className="fm-btn" onClick={() => onForkEligibility(safeZoneIdx,!applied,d.team)}>
-                  Export branch · {applied ? 'allow entry' : 'apply decision'}
-                </button>
-              </div>;
-            })}
-            {t.status === 'QUALIFYING' && activeZone?.reviewPlayoffEligibility && activeZone.currentRound === 2 &&
-              activeZone.groups.every(g => g.matches.every(m => !m.played)) &&
-              activeZone.groups.some(g => g.nationIds.includes('russia') && (g.matches.length === 1 || g.cancelledPlayoffFixture)) &&
-              <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
-                Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
-              </button>}
-            {t.drawMode==='HISTORICAL_DRAW' && getHistoricalFinalsDraw(t.type,t.year) && <label className="block fm-panel p-2">
-              <input type="checkbox" checked={t.useRecordedFinals ?? (t.type==='WORLD_CUP' && [1934,1938].includes(t.year))}
-                onChange={e=>onSetFinalDraw(e.target.checked)}/> Use historical finals draw after qualifying
-            </label>}
-            {activeZone && t.drawMode==='HISTORICAL_DRAW' && stageOptions(activeZone,t.year).map(round=>{
-              const historical=activeZone.historicalDraws?.[round] ?? (activeZone.zoneStageType!=='AFC_WC_32' || round!==3);
-              return <div key={round} className="fm-panel p-3">
-                {activeZone.zoneStageType!=='CONCACAF_1934' && <label><input type="checkbox" checked={historical}
-                  onChange={e=>onConfigureRound(safeZoneIdx,round,e.target.checked,false)}/> Use historical Round {round} draw</label>}
-                {!activeZone.completedRounds?.length && activeZone.groups.every(g=>g.matches.every(m=>!m.played)) &&
-                  <button className="fm-btn ml-2" onClick={()=>onConfigureRound(safeZoneIdx,round,historical,true)}>Start in Round {round}</button>}
-              </div>;
-            })}
-            {activeZone && <details className="fm-panel p-2 text-xs" onToggle={e => setReportOpen(e.currentTarget.open)}>
-              <summary className="cursor-pointer">Historical replay report</summary>
-              {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
-                <ReplayReport tournament={t} zone={activeZone} nations={nations}/>
-              </Suspense>}
-            </details>}
-            {entryDecisions.some(d => d.year === t.year && d.competition === t.type) &&
-              <BranchComparison key={t.id} tournament={t} nations={nations}/>}
-            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}
-              onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked)}/>Suspend Russia after the group stage</label>}
-            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <button className="fm-btn"
-              onClick={() => onForkEligibility(safeZoneIdx,!activeZone.playoffExclusions?.includes('russia'),'russia')}>
-              Export alternate pre-draw branch
-            </button>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
                 {canAdvanceActiveZoneRound ? (
@@ -2504,7 +2454,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     <button
                       onClick={() => onSimQualMatchday(safeZoneIdx)}
                       disabled={activeZoneMatchesDone}
-                      className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff] disabled:opacity-40"
+                      className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover disabled:opacity-40"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
                       Sim Matchday
@@ -2515,7 +2465,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         onSimQualZone(safeZoneIdx);
                       }}
                       disabled={activeZoneMatchesDone && (activeZone?.currentRound ?? 1) >= (activeZone?.totalRounds ?? 1)}
-                      className="rounded-md border border-[#2a3147] bg-[#20263a] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2a3147] disabled:opacity-40"
+                      className="rounded-md border border-line bg-raised px-3 py-2 text-xs font-semibold text-heading hover:bg-raised disabled:opacity-40"
                     >
                       Sim Zone
                     </button>
@@ -2527,7 +2477,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       setInspectRoundIdx(null);
                       onSimCurrentYearWindow();
                     }}
-                    className="flex items-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 hover:bg-sky-500/25"
+                    className="flex items-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-ink hover:bg-sky-500/25"
                     title={`Simulate all qualifying matches scheduled on or before ${state.currentYear}`}
                   >
                     <Calendar className="h-3.5 w-3.5" />
@@ -2539,7 +2489,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     setInspectRoundIdx(null);
                     onSimAllQualifiers();
                   }}
-                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20"
                 >
                   <FastForward className="h-3.5 w-3.5" />
                   Sim All Qualifiers
@@ -2561,14 +2511,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <>
                 <button
                   onClick={()=>onSimPlayoffRound()}
-                  className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
+                  className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   Sim Playoff Round
                 </button>
                 <button
                   onClick={onSimAllPlayoffs}
-                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20"
                 >
                   <FastForward className="h-3.5 w-3.5" />
                   Sim All Playoffs
@@ -2595,7 +2545,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <>
                 <button
                   onClick={()=>onSimGroupStep()}
-                  className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
+                  className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   Sim Matchday
@@ -2603,7 +2553,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 {showWindowSimBtn && t.type === 'NATIONS_LEAGUE' && (
                   <button
                     onClick={onSimCurrentYearWindow}
-                    className="flex items-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 hover:bg-sky-500/25"
+                    className="flex items-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-ink hover:bg-sky-500/25"
                     title={`Simulate all League Phase fixtures scheduled on or before ${state.currentYear}`}
                   >
                     <Calendar className="h-3.5 w-3.5" />
@@ -2612,7 +2562,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 )}
                 <button
                   onClick={onSimAllGroups}
-                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20"
                 >
                   <FastForward className="h-3.5 w-3.5" />
                   Sim All Groups
@@ -2669,14 +2619,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <>
                 <button
                   onClick={()=>onSimKnockoutRound()}
-                  className="flex items-center gap-1.5 rounded-md bg-[#7c5cff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
+                  className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   Sim Next Round
                 </button>
                 <button
                   onClick={onSimTournamentToEnd}
-                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+                  className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20"
                 >
                   <FastForward className="h-3.5 w-3.5" />
                   Sim To Final
@@ -2699,7 +2649,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <button
                   type="button"
                   onClick={onParkTournament}
-                  className="flex items-center gap-1.5 rounded-md border border-[#7c5cff]/40 bg-[#7c5cff]/10 px-2.5 py-2 text-xs font-semibold text-[#c5b8ff] hover:bg-[#7c5cff]/20"
+                  className="flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-2 text-xs font-semibold text-accent-ink hover:bg-accent/20"
                   title="Save progress to the Multi-Year Calendar and return to Launchpad without losing fixtures"
                 >
                   <Pause className="h-3.5 w-3.5" />
@@ -2718,8 +2668,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   onBlur={() => setConfirmCancel(false)}
                   className={`rounded-md border px-2.5 py-2 text-xs font-semibold transition ${
                     confirmCancel
-                      ? 'border-rose-500 bg-rose-500/20 text-rose-200 hover:bg-rose-500/30'
-                      : 'border-[#2a3147] bg-[#141724] text-[#8c95b2] hover:border-rose-500/40 hover:text-rose-300'
+                      ? 'border-rose-500 bg-rose-500/20 text-rose-ink hover:bg-rose-500/30'
+                      : 'border-line bg-inset text-muted hover:border-rose-500/40 hover:text-rose-ink'
                   }`}
                   title="Cancel active tournament and return to Launchpad"
                 >
@@ -2730,12 +2680,65 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
         </div>
 
+        <div className="mt-3 flex flex-wrap items-start gap-2 empty:hidden">
+            {activeZone && entryDecisions.filter(d=>d.competition===t.type && d.year===t.year && (
+              d.phase==='FINALS_EXCLUSION' && activeZone.groups.some(g=>g.nationIds.includes(d.team)) ||
+              d.afterMatches!==undefined && (activeZone.currentRound ?? 1)<(d.round ?? 1) && nations[d.team]?.confederation===activeZone.confederation ||
+              d.phase==='QUALIFYING_SUSPENSION' && d.team==='gambia' && activeZone.currentRound===1
+            )).map(d => {
+              const applied = d.phase === 'FINALS_EXCLUSION' ? activeZone.finalsExcludedIds?.includes(d.team)
+                : d.afterMatches !== undefined ? activeZone.lateDecisions?.some(e => e.team === d.team)
+                : activeZone.qualifyingSuspensions?.includes(d.team);
+              return <div key={d.team} className="flex items-center gap-2 text-xs">
+                <label><input type="checkbox" checked={Boolean(applied)}
+                  onChange={e => onSetPlayoffDecision(safeZoneIdx,e.target.checked,d.team)}/>
+                  Apply historical eligibility decision · {nations[d.team]?.name}</label>
+                <button className="fm-btn" onClick={() => onForkEligibility(safeZoneIdx,!applied,d.team)}>
+                  Export branch · {applied ? 'allow entry' : 'apply decision'}
+                </button>
+              </div>;
+            })}
+            {t.status === 'QUALIFYING' && activeZone?.reviewPlayoffEligibility && activeZone.currentRound === 2 &&
+              activeZone.groups.every(g => g.matches.every(m => !m.played)) &&
+              activeZone.groups.some(g => g.nationIds.includes('russia') && (g.matches.length === 1 || g.cancelledPlayoffFixture)) &&
+              <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
+                Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
+              </button>}
+            {t.drawMode==='HISTORICAL_DRAW' && getHistoricalFinalsDraw(t.type,t.year) && <label className="fm-control">
+              <input type="checkbox" checked={t.useRecordedFinals ?? (t.type==='WORLD_CUP' && [1934,1938].includes(t.year))}
+                onChange={e=>onSetFinalDraw(e.target.checked)}/> Use historical finals draw after qualifying
+            </label>}
+            {activeZone && t.drawMode==='HISTORICAL_DRAW' && stageOptions(activeZone,t.year).map(round=>{
+              const historical=activeZone.historicalDraws?.[round] ?? (activeZone.zoneStageType!=='AFC_WC_32' || round!==3);
+              return <div key={round} className="fm-control">
+                {activeZone.zoneStageType!=='CONCACAF_1934' && <label><input type="checkbox" checked={historical}
+                  onChange={e=>onConfigureRound(safeZoneIdx,round,e.target.checked,false)}/> Use historical Round {round} draw</label>}
+                {!activeZone.completedRounds?.length && activeZone.groups.every(g=>g.matches.every(m=>!m.played)) &&
+                  <button className="fm-btn ml-2" onClick={()=>onConfigureRound(safeZoneIdx,round,historical,true)}>Start in Round {round}</button>}
+              </div>;
+            })}
+            {activeZone && <details className="fm-disclosure" onToggle={e => setReportOpen(e.currentTarget.open)}>
+              <summary className="cursor-pointer">Historical replay report</summary>
+              {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
+                <ReplayReport tournament={t} zone={activeZone} nations={nations}/>
+              </Suspense>}
+            </details>}
+            {entryDecisions.some(d => d.year === t.year && d.competition === t.type) &&
+              <BranchComparison key={t.id} tournament={t} nations={nations}/>}
+            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={activeZone.playoffExclusions?.includes('russia') ?? false}
+              onChange={e=>onSetPlayoffDecision(safeZoneIdx,e.target.checked)}/>Suspend Russia after the group stage</label>}
+            {activeZone?.reviewPlayoffEligibility && activeZone.currentRound===1 && <button className="fm-btn"
+              onClick={() => onForkEligibility(safeZoneIdx,!activeZone.playoffExclusions?.includes('russia'),'russia')}>
+              Export alternate pre-draw branch
+            </button>}
+        </div>
+
         {/* Procedure Banner */}
         {t.procedureNote && (
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3 py-1.5 text-[11px] text-[#c3cbe0]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-inset px-3 py-1.5 text-[11px] text-ink">
             <span>{t.procedureNote}</span>
             {t.secondStageLabel && (
-              <span className="rounded bg-[#7c5cff]/20 px-2 py-0.5 text-[10px] font-bold text-[#c5b8ff]">
+              <span className="rounded bg-accent/20 px-2 py-0.5 text-[10px] font-bold text-accent-ink">
                 {t.secondStageLabel}
               </span>
             )}
@@ -2744,7 +2747,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
         {/* Future Finals Waiting Notice */}
         {needsFutureWaitNotice && (
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-ink">
             <span>
               Current calendar year is <strong className="font-mono-num">{state.currentYear}</strong>; Finals take place in{' '}
               <strong className="font-mono-num">{t.year}</strong>. Park this campaign to advance the calendar year or jump straight to Finals now.
@@ -2761,16 +2764,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         )}
 
         {/* Live Tournament Pulse Strip */}
-        <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-[#2a3147] pt-2.5 text-[11px] text-[#8c95b2]">
+        <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-line pt-2.5 text-[11px] text-muted">
           <span>
             Fixtures:{' '}
-            <strong className="font-mono-num text-white">
+            <strong className="font-mono-num text-heading">
               {playedMatches.length}/{allMatches.length}
             </strong>
           </span>
           <span>
             Goals:{' '}
-            <strong className="font-mono-num text-emerald-300">
+            <strong className="font-mono-num text-emerald-ink">
               {pulseGoals} (
               {playedMatches.length > 0 ? (pulseGoals / playedMatches.length).toFixed(2) : '0.00'}
               /game)
@@ -2784,7 +2787,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 year={t.year}
                 size="xs"
               />
-              <strong className="text-amber-300">
+              <strong className="text-amber-ink">
                 {pulseTopScorer.playerName} ({pulseTopScorer.goals}G)
               </strong>
             </span>
@@ -2792,14 +2795,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         </div>
 
         {/* Sub-tabs */}
-        <div className="mt-2.5 flex flex-wrap gap-1 border-t border-[#2a3147] pt-2.5">
+        <div className="mt-2.5 flex flex-wrap gap-1 border-t border-line pt-2.5">
           {t.hasQualifications && (
             <button
               onClick={() => setSubTab('QUALS')}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeSubTab === 'QUALS'
-                  ? 'bg-[#7c5cff] text-white'
-                  : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                  ? 'bg-accent text-white'
+                  : 'text-muted hover:bg-raised hover:text-heading'
               }`}
             >
               Qualifications ({t.qualificationZones?.length ?? 0})
@@ -2810,10 +2813,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             onClick={() => setSubTab('GROUPS')}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               activeSubTab === 'GROUPS' && t.groups.length > 0
-                ? 'bg-[#7c5cff] text-white'
+                ? 'bg-accent text-white'
                 : t.groups.length === 0
-                  ? 'cursor-not-allowed text-[#4e5672]'
-                  : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                  ? 'cursor-not-allowed text-muted'
+                  : 'text-muted hover:bg-raised hover:text-heading'
             }`}
           >
             Finals Groups ({t.groups.length})
@@ -2823,10 +2826,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             onClick={() => setSubTab('BRACKET')}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0
-                ? 'bg-[#7c5cff] text-white'
+                ? 'bg-accent text-white'
                 : t.knockoutMatches.length === 0
-                  ? 'cursor-not-allowed text-[#4e5672]'
-                  : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                  ? 'cursor-not-allowed text-muted'
+                  : 'text-muted hover:bg-raised hover:text-heading'
             }`}
           >
             Knockout Tree
@@ -2835,8 +2838,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             onClick={() => setSubTab('MATCHES')}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               activeSubTab === 'MATCHES'
-                ? 'bg-[#7c5cff] text-white'
-                : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                ? 'bg-accent text-white'
+                : 'text-muted hover:bg-raised hover:text-heading'
             }`}
           >
             All Fixtures ({allMatches.length})
@@ -2845,8 +2848,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             onClick={() => setSubTab('STATS')}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               activeSubTab === 'STATS'
-                ? 'bg-[#7c5cff] text-white'
-                : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                ? 'bg-accent text-white'
+                : 'text-muted hover:bg-raised hover:text-heading'
             }`}
           >
             Player &amp; Team Stats
@@ -2854,7 +2857,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         </div>
       </div>
 
-      {t.invitationRanking && <details className="fm-panel p-3 text-sm">
+      {t.invitationRanking && <details className="fm-disclosure fm-data">
         <summary className="cursor-pointer">How the {t.teamCount} teams were picked</summary>
         <p className="my-2">{nations[t.hostId]?.name} entered as host. The top {t.invitationRanking.filter(row=>row.invited).length} guests received invitations. Score = Elo − travel cost − travel hesitation. Values below are rounded.</p>
         <div className="overflow-x-auto"><table className="w-full text-left text-xs">
@@ -2865,21 +2868,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       </details>}
       {/* Champion Banner */}
       {t.status === 'FINISHED' && t.championId && (
-        <div className="rounded-lg border border-amber-500/40 bg-[#1c1b29] p-4">
+        <div className="rounded-lg border border-amber-500/40 bg-surface p-4">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="space-y-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-ink">
                 Champions of {t.year}
               </div>
-              <h3 className="flex items-center gap-2.5 text-xl font-extrabold text-white">
+              <h3 className="flex items-center gap-2.5 text-xl font-extrabold text-heading">
                 <NationFlag nation={nations[t.championId]} year={t.year} size="lg" />
                 <span>{t.headline}</span>
               </h3>
               {(t.goldenBoot || t.goldenBall) && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {t.goldenBoot && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-200">
-                      <Award className="h-3.5 w-3.5 text-amber-400" />
+                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-ink">
+                      <Award className="h-3.5 w-3.5 text-amber-ink" />
                       Golden Boot: {t.goldenBoot.playerName}
                       <NationFlag
                         nation={nations[t.goldenBoot.nationId]}
@@ -2890,8 +2893,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </span>
                   )}
                   {t.goldenBall && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-200">
-                      <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                    <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-ink">
+                      <Sparkles className="h-3.5 w-3.5 text-emerald-ink" />
                       Golden Ball: {t.goldenBall.playerName}
                       <NationFlag
                         nation={nations[t.goldenBall.nationId]}
@@ -2902,7 +2905,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   )}
                 </div>
               )}
-              <ul className="space-y-0.5 pt-1 text-xs text-[#c3cbe0]">
+              <ul className="space-y-0.5 pt-1 text-xs text-ink">
                 {t.highlights.map((h, i) => (
                   <li key={i}>• {h}</li>
                 ))}
@@ -2942,15 +2945,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {activeSubTab === 'QUALS' && t.qualificationZones && (
         <div className="space-y-4">
           {t.qualificationFormatName && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2a3147] bg-[#181c2b] px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs">
               <div>
-                <span className="font-bold text-[#c5b8ff]">{t.qualificationFormatName}</span>
+                <span className="font-bold text-accent-ink">{t.qualificationFormatName}</span>
                 {t.qualificationFormatDesc && (
-                  <span className="ml-2 text-[#8c95b2]">{t.qualificationFormatDesc}</span>
+                  <span className="ml-2 text-muted">{t.qualificationFormatDesc}</span>
                 )}
               </div>
               {t.playoffSlots ? (
-                <span className="rounded bg-amber-500/15 px-2 py-0.5 font-mono-num text-[11px] font-bold text-amber-300">
+                <span className="rounded bg-amber-500/15 px-2 py-0.5 font-mono-num text-[11px] font-bold text-amber-ink">
                   +{t.playoffSlots} Playoff Finals Spot{t.playoffSlots > 1 ? 's' : ''}
                 </span>
               ) : null}
@@ -2958,16 +2961,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           )}
 
           {(t.playoffMatches ?? []).length > 0 && (
-            <div className="rounded-lg border border-amber-500/40 bg-[#181c2b] p-4">
+            <div className="rounded-lg border border-amber-500/40 bg-surface p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Swords className="h-4 w-4 text-amber-400" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <Swords className="h-4 w-4 text-amber-ink" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-ink">
                     Qualification Playoff Bracket ({t.playoffSlots} Finals Spot
                     {(t.playoffSlots ?? 0) > 1 ? 's' : ''})
                   </h3>
                 </div>
-                <span className="font-mono-num text-[11px] text-[#8c95b2]">
+                <span className="font-mono-num text-[11px] text-muted">
                   {(t.playoffMatches ?? []).filter((m) => m.played).length}/
                   {(t.playoffMatches ?? []).length} Played
                 </span>
@@ -2975,7 +2978,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               {(t.playoffMatches ?? []).some((m) => m.id.startsWith('PS_')) && (
                 <div className="mb-3">
-                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#707999]">
+                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
                     Playoff Semifinals
                   </div>
                   <div className="grid gap-2 md:grid-cols-2">
@@ -2996,7 +2999,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               )}
 
               <div>
-                <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#707999]">
+                <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
                   Playoff Finals (Winners Advance to {t.year} Finals)
                 </div>
                 <div className="grid gap-2 md:grid-cols-2">
@@ -3037,8 +3040,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }}
                   className={`rounded-md border px-3 py-1.5 text-xs font-bold transition ${
                     safeZoneIdx === idx
-                      ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
-                      : 'border-[#2a3147] bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                      ? 'border-accent bg-accent/20 text-heading'
+                      : 'border-line bg-surface text-muted hover:text-heading'
                   }`}
                 >
                   {zone.name} · {directCount} direct
@@ -3070,21 +3073,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             return (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2a3147] bg-[#181c2b] px-3.5 py-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#7c5cff]/20 px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#c5b8ff]">
+                    <span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num text-[11px] font-bold text-accent-ink">
                       Round {inspectedEntry ? inspectedEntry.round : activeRoundNum}/{totalRoundNum}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-heading">
                       {inspectedEntry ? inspectedEntry.label : zone.roundLabel ?? zone.name}
                     </span>
                     {(displayByes?.length ?? 0) > 0 && (
-                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-ink">
                         {displayByes!.length} Top Seeds Bye to Next Round
                       </span>
                     )}
                     {zone.drawMethodLabel && (
-                      <span className="text-[11px] text-[#8c95b2]">
+                      <span className="text-[11px] text-muted">
                         · {zone.drawMethodLabel}
                       </span>
                     )}
@@ -3092,7 +3095,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                   <div className="flex flex-wrap items-center gap-1.5">
                     {completedRounds.length > 0 && (
-                      <div className="flex items-center gap-1 rounded border border-[#2a3147] bg-[#0f1119] p-0.5 text-[10px]">
+                      <div className="flex items-center gap-1 rounded border border-line bg-canvas p-0.5 text-[10px]">
                         {completedRounds.map((cr, crIdx) => (
                           <button
                             key={cr.round}
@@ -3103,8 +3106,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                             className={`rounded px-2 py-0.5 font-semibold ${
                               inspectRoundIdx === crIdx
-                                ? 'bg-[#7c5cff] text-white'
-                                : 'text-[#8c95b2] hover:text-white'
+                                ? 'bg-accent text-white'
+                                : 'text-muted hover:text-heading'
                             }`}
                           >
                             R{cr.round} (Done)
@@ -3116,7 +3119,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           className={`rounded px-2 py-0.5 font-semibold ${
                             inspectRoundIdx === null
                               ? 'bg-emerald-500 text-slate-950'
-                              : 'text-[#8c95b2] hover:text-white'
+                              : 'text-muted hover:text-heading'
                           }`}
                         >
                           R{activeRoundNum} (Current)
@@ -3128,7 +3131,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowQualPots((v) => !v)}
-                        className="rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white"
+                        className="rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-accent hover:text-heading"
                       >
                         {showQualPots ? 'Hide Draw Pots' : `View Draw Pots (${displayPots!.length})`}
                       </button>
@@ -3139,8 +3142,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       onClick={() => setShowGroupFixtures((v) => !v)}
                       className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold transition ${
                         !showGroupFixtures
-                          ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-[#d8ceff]'
-                          : 'border-[#2a3147] bg-[#141724] text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white'
+                          ? 'border-accent bg-accent/20 text-accent-ink'
+                          : 'border-line bg-inset text-ink hover:border-accent hover:text-heading'
                       }`}
                     >
                       {showGroupFixtures ? (
@@ -3167,8 +3170,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                           className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold transition ${
                             qualSwapMode
-                              ? 'border-[#7c5cff] bg-[#7c5cff] text-white'
-                              : 'border-[#2a3147] bg-[#141724] text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white'
+                              ? 'border-accent bg-accent text-white'
+                              : 'border-line bg-inset text-ink hover:border-accent hover:text-heading'
                           }`}
                         >
                           <ArrowLeftRight className="h-3 w-3" />
@@ -3185,7 +3188,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               onRedrawQualZone(safeZoneIdx);
                             }}
                             onBlur={() => setConfirmQualRedraw(false)}
-                            className="inline-flex items-center gap-1 rounded border border-amber-500/60 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:bg-amber-500/30"
+                            className="inline-flex items-center gap-1 rounded border border-amber-500/60 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-ink hover:bg-amber-500/30"
                           >
                             <Shuffle className="h-3 w-3" />
                             Confirm Redraw
@@ -3204,7 +3207,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               setQualSwapSource(null);
                               onRedrawQualZone(safeZoneIdx);
                             }}
-                            className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:border-amber-400/60 hover:text-amber-200"
+                            className="inline-flex items-center gap-1 rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-amber-400/60 hover:text-amber-ink"
                           >
                             <Shuffle className="h-3 w-3" />
                             Redraw
@@ -3216,17 +3219,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
 
                 {qualSwapMode && !inspectedEntry && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#7c5cff]/50 bg-[#7c5cff]/10 px-3.5 py-2 text-xs text-[#e6e9f2]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-xs text-heading">
                     <div className="flex items-center gap-2">
-                      <ArrowLeftRight className="h-3.5 w-3.5 text-[#9b82ff]" />
+                      <ArrowLeftRight className="h-3.5 w-3.5 text-accent-ink" />
                       {qualSwapSource ? (
                         <span className="flex items-center gap-1.5">
                           <span>Selected</span>
                           <NationFlag nation={nations[qualSwapSource.nationId]} year={t.year} size="xs" />
-                          <strong className="text-white">
+                          <strong className="text-heading">
                             {nations[qualSwapSource.nationId]?.name ?? qualSwapSource.nationId}
                           </strong>
-                          <span className="text-[#c3cbe0]">— click any other team or Bye slot to swap</span>
+                          <span className="text-ink">— click any other team or Bye slot to swap</span>
                         </span>
                       ) : (
                         <span>
@@ -3240,7 +3243,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         setQualSwapMode(false);
                         setQualSwapSource(null);
                       }}
-                      className="rounded border border-[#2a3147] bg-[#181c2b] px-2 py-0.5 text-[11px] font-semibold text-[#c3cbe0] hover:text-white"
+                      className="rounded border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-ink hover:text-heading"
                     >
                       Cancel
                     </button>
@@ -3249,7 +3252,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                 {!inspectedEntry && zone.unlPlayoffIds && zone.unlPlayoffIds.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-3.5 py-2 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-indigo-300">
+                    <span className="font-bold uppercase tracking-wider text-accent-ink">
                       Nations League Pathway Entrants ({zone.unlPlayoffIds.length}):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -3258,7 +3261,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           key={uid}
                           type="button"
                           onClick={() => onInspectNation(uid)}
-                          className="inline-flex items-center gap-1.5 rounded border border-indigo-400/30 bg-[#141724] px-2 py-0.5 text-[11px] font-semibold text-white hover:border-indigo-400"
+                          className="inline-flex items-center gap-1.5 rounded border border-indigo-400/30 bg-inset px-2 py-0.5 text-[11px] font-semibold text-heading hover:border-indigo-400"
                         >
                           <NationFlag nation={nations[uid]} year={t.year} size="xs" />
                           <span>{nations[uid]?.name ?? uid}</span>
@@ -3269,25 +3272,25 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 )}
 
                 {showQualPots && displayPots && displayPots.length > 0 && (
-                  <div className="grid gap-2.5 rounded-lg border border-[#2a3147] bg-[#141724] p-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-2.5 rounded-lg border border-line bg-inset p-3 sm:grid-cols-2 lg:grid-cols-3">
                     {displayPots.map((pot) => (
-                      <div key={pot.potNumber} className="rounded border border-[#23293d] bg-[#181c2b] p-2.5">
-                        <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                      <div key={pot.potNumber} className="rounded border border-line bg-surface p-2.5">
+                        <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-ink">
                           <span>{pot.label}</span>
                           {pot.seedMetricLabel && (
-                            <span className="font-normal text-[9px] text-[#8c95b2]">{pot.seedMetricLabel}</span>
+                            <span className="font-normal text-[9px] text-muted">{pot.seedMetricLabel}</span>
                           )}
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {pot.nationIds.map((nid) => (
                             <span
                               key={nid}
-                              className="inline-flex items-center gap-1 rounded bg-[#0f1119] px-1.5 py-0.5 text-[10px] font-medium text-[#e6e9f2]"
+                              className="inline-flex items-center gap-1 rounded bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-heading"
                             >
                               <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                               <span>{nations[nid]?.code ?? nid}</span>
                               {pot.seedValues?.[nid] && (
-                                <span className="font-mono-num text-[9px] text-[#8c95b2]">
+                                <span className="font-mono-num text-[9px] text-muted">
                                   {pot.seedValues[nid]}
                                 </span>
                               )}
@@ -3689,7 +3692,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     return (
                       <div key={group.name} className="space-y-0">
-                        {group.nationIds.filter(id=>zone.finalsExcludedIds?.includes(id)).map(id=><p key={id} className="p-2 text-xs text-red-400">{nations[id]?.name} · Suspended from finals. The next eligible finisher takes its place.</p>)}
+                        {group.nationIds.filter(id=>zone.finalsExcludedIds?.includes(id)).map(id=><p key={id} className="p-2 text-xs text-red-ink">{nations[id]?.name} · Suspended from finals. The next eligible finisher takes its place.</p>)}
                         <GroupStandingsCard
                           title={`${zone.name} — ${group.name}`}
                           ruleHint={`${zone.formatLabel ? `${zone.formatLabel} · ` : ''}${groupRuleHint}`}
@@ -3734,8 +3737,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                         />
 
-                        <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
-                          <span className="font-mono-num text-[#707999]">
+                        <div className="flex items-center justify-between rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1.5 text-[10px]">
+                          <span className="font-mono-num text-muted">
                             {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
                           </span>
                           <button
@@ -3744,7 +3747,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               setQualFixtureGroup(group.name);
                               setShowGroupFixtures(true);
                             }}
-                            className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
+                            className="inline-flex items-center gap-1 font-semibold text-accent-ink hover:text-heading"
                           >
                             <Eye className="h-3 w-3" />
                             {showGroupFixtures && qualFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
@@ -3904,21 +3907,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       return { ...w, info, isDirect, isRunnerUpPo, isUnlPo };
                     });
                     return (
-                      <div className="rounded-lg border border-indigo-500/30 bg-[#141724] p-3.5 text-xs">
+                      <div className="rounded-lg border border-indigo-500/30 bg-inset p-3.5 text-xs">
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-indigo-200">
+                          <span className="font-bold text-accent-ink">
                             UNL {unl.year} Group Winners Play-Off Pathway
                           </span>
-                          <div className="flex flex-wrap items-center gap-3 text-[10px] text-[#9ca5c2]">
-                            <span><strong className="text-emerald-300">&amp;</strong> Direct qualifier</span>
-                            <span><strong className="text-amber-300">&dagger;</strong> Group runner-up play-off</span>
-                            <span><strong className="text-sky-300">‡</strong> UNL play-off berth</span>
+                          <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted">
+                            <span><strong className="text-emerald-ink">&amp;</strong> Direct qualifier</span>
+                            <span><strong className="text-amber-ink">&dagger;</strong> Group runner-up play-off</span>
+                            <span><strong className="text-sky-ink">‡</strong> UNL play-off berth</span>
                           </div>
                         </div>
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-[11px]">
                             <thead>
-                              <tr className="border-b border-[#23293d] text-[10px] uppercase tracking-wider text-[#707999]">
+                              <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
                                 <th className="px-2 py-1">UNL</th>
                                 <th className="px-2 py-1">Rank</th>
                                 <th className="px-2 py-1">Team</th>
@@ -3930,7 +3933,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               {rowMeta.map((r) => (
                                 <tr
                                   key={r.id}
-                                  className={`border-b border-[#1c2133] ${
+                                  className={`border-b border-line ${
                                     r.isDirect
                                       ? 'bg-emerald-500/10'
                                       : r.isRunnerUpPo
@@ -3940,33 +3943,33 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                           : ''
                                   }`}
                                 >
-                                  <td className="px-2 py-1 font-mono-num font-bold text-[#9ca5c2]">{r.league}</td>
-                                  <td className="px-2 py-1 font-mono-num text-[#707999]">{r.rank}</td>
+                                  <td className="px-2 py-1 font-mono-num font-bold text-muted">{r.league}</td>
+                                  <td className="px-2 py-1 font-mono-num text-muted">{r.rank}</td>
                                   <td className="px-2 py-1">
                                     <button
                                       type="button"
                                       onClick={() => onInspectNation(r.id)}
-                                      className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
+                                      className="inline-flex items-center gap-1.5 font-semibold text-heading hover:underline"
                                     >
                                       <NationFlag nation={nations[r.id]} year={t.year} size="xs" />
                                       <span>{nations[r.id]?.name ?? r.id}</span>
-                                      {r.isDirect && <span className="text-emerald-300">&amp;</span>}
-                                      {r.isRunnerUpPo && <span className="text-amber-300">&dagger;</span>}
-                                      {r.isUnlPo && <span className="text-sky-300">‡</span>}
+                                      {r.isDirect && <span className="text-emerald-ink">&amp;</span>}
+                                      {r.isRunnerUpPo && <span className="text-amber-ink">&dagger;</span>}
+                                      {r.isUnlPo && <span className="text-sky-ink">‡</span>}
                                     </button>
                                   </td>
-                                  <td className="px-2 py-1 font-mono-num text-[#c3cbe0]">
+                                  <td className="px-2 py-1 font-mono-num text-ink">
                                     {r.info ? `${r.info.groupName} (#${r.info.pos})` : '—'}
                                   </td>
                                   <td className="px-2 py-1 text-[10px]">
                                     {r.isDirect ? (
-                                      <span className="font-semibold text-emerald-300">Qualified directly</span>
+                                      <span className="font-semibold text-emerald-ink">Qualified directly</span>
                                     ) : r.isRunnerUpPo ? (
-                                      <span className="font-semibold text-amber-300">Runner-up play-off</span>
+                                      <span className="font-semibold text-amber-ink">Runner-up play-off</span>
                                     ) : r.isUnlPo ? (
-                                      <span className="font-semibold text-sky-300">UNL Play-off spot</span>
+                                      <span className="font-semibold text-sky-ink">UNL Play-off spot</span>
                                     ) : (
-                                      <span className="text-[#707999]">Not needed / Eliminated</span>
+                                      <span className="text-muted">Not needed / Eliminated</span>
                                     )}
                                   </td>
                                 </tr>
@@ -4030,16 +4033,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         return (
         <div className="space-y-3">
           {hasFirstStage && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2a3147] bg-[#181c2b] px-3.5 py-2 text-xs">
-              <span className="font-semibold text-amber-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs">
+              <span className="font-semibold text-amber-ink">
                 {t.secondStageLabel ?? 'Second Group Stage'}
               </span>
-              <div className="flex rounded border border-[#2a3147] bg-[#0f1119] p-0.5 text-[11px] font-semibold">
+              <div className="flex rounded border border-line bg-canvas p-0.5 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setInspectFirstStage(true)}
                   className={`rounded px-2.5 py-1 transition ${
-                    showingFirstStage ? 'bg-[#7c5cff] text-white' : 'text-[#8c95b2] hover:text-white'
+                    showingFirstStage ? 'bg-accent text-white' : 'text-muted hover:text-white'
                   }`}
                 >
                   First Round Groups ({t.firstStageGroups!.length})
@@ -4048,7 +4051,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   type="button"
                   onClick={() => setInspectFirstStage(false)}
                   className={`rounded px-2.5 py-1 transition ${
-                    !showingFirstStage ? 'bg-amber-500 text-slate-950' : 'text-[#8c95b2] hover:text-white'
+                    !showingFirstStage ? 'bg-amber-500 text-slate-950' : 'text-muted hover:text-white'
                   }`}
                 >
                   {t.finalsFormat === 'FINAL_GROUP_STAGE' ? 'Final Round-Robin Group' : `Second Stage (${t.groups.length})`}
@@ -4058,9 +4061,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           )}
 
           {(t.finalsDrawPots?.length || t.finalsDrawMethodLabel || (!showingFirstStage && t.knockoutMatches.length === 0)) && (
-            <div className="space-y-2 rounded-lg border border-[#2a3147] bg-[#181c2b] px-3.5 py-2.5 text-xs">
+            <div className="space-y-2 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#c3cbe0]">
+                <span className="font-semibold text-ink">
                   {t.finalsDrawMethodLabel ?? 'Finals Group Draw'}
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -4068,7 +4071,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowFinalsPots((v) => !v)}
-                      className="rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white"
+                      className="rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-accent hover:text-heading"
                     >
                       {showFinalsPots
                         ? 'Hide Finals Pots'
@@ -4080,8 +4083,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     onClick={() => setShowGroupFixtures((v) => !v)}
                     className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold transition ${
                       !showGroupFixtures
-                        ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-[#d8ceff]'
-                        : 'border-[#2a3147] bg-[#141724] text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white'
+                        ? 'border-accent bg-accent/20 text-accent-ink'
+                        : 'border-line bg-inset text-ink hover:border-accent hover:text-heading'
                     }`}
                   >
                     {showGroupFixtures ? (
@@ -4107,8 +4110,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         }}
                         className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold transition ${
                           finalsSwapMode
-                            ? 'border-[#7c5cff] bg-[#7c5cff] text-white'
-                            : 'border-[#2a3147] bg-[#141724] text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white'
+                            ? 'border-accent bg-accent text-white'
+                            : 'border-line bg-inset text-ink hover:border-accent hover:text-heading'
                         }`}
                       >
                         <ArrowLeftRight className="h-3 w-3" />
@@ -4125,7 +4128,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             onRedrawFinalsGroups();
                           }}
                           onBlur={() => setConfirmFinalsRedraw(false)}
-                          className="inline-flex items-center gap-1 rounded border border-amber-500/60 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:bg-amber-500/30"
+                          className="inline-flex items-center gap-1 rounded border border-amber-500/60 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-ink hover:bg-amber-500/30"
                         >
                           <Shuffle className="h-3 w-3" />
                           Confirm Redraw
@@ -4144,7 +4147,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             setFinalsSwapSource(null);
                             onRedrawFinalsGroups();
                           }}
-                          className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:border-amber-400/60 hover:text-amber-200"
+                          className="inline-flex items-center gap-1 rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-amber-400/60 hover:text-amber-ink"
                         >
                           <Shuffle className="h-3 w-3" />
                           Redraw Groups
@@ -4155,15 +4158,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               </div>
               {finalsSwapMode && !showingFirstStage && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#7c5cff]/50 bg-[#7c5cff]/10 px-3 py-1.5 text-[11px] text-[#e6e9f2]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-accent/50 bg-accent/10 px-3 py-1.5 text-[11px] text-heading">
                   {finalsSwapSource ? (
                     <span className="flex items-center gap-1.5">
                       <span>Selected</span>
                       <NationFlag nation={nations[finalsSwapSource.nationId]} year={t.year} size="xs" />
-                      <strong className="text-white">
+                      <strong className="text-heading">
                         {nations[finalsSwapSource.nationId]?.name ?? finalsSwapSource.nationId}
                       </strong>
-                      <span className="text-[#c3cbe0]">— click any team in another Finals group to swap</span>
+                      <span className="text-ink">— click any team in another Finals group to swap</span>
                     </span>
                   ) : (
                     <span>
@@ -4176,7 +4179,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       setFinalsSwapMode(false);
                       setFinalsSwapSource(null);
                     }}
-                    className="rounded border border-[#2a3147] bg-[#181c2b] px-2 py-0.5 text-[10px] font-semibold text-[#c3cbe0] hover:text-white"
+                    className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-ink hover:text-heading"
                   >
                     Cancel
                   </button>
@@ -4185,23 +4188,23 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {showFinalsPots && t.finalsDrawPots && (
                 <div className="grid gap-2.5 pt-1 sm:grid-cols-2 lg:grid-cols-4">
                   {t.finalsDrawPots.map((pot) => (
-                    <div key={pot.potNumber} className="rounded border border-[#23293d] bg-[#141724] p-2.5">
-                      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    <div key={pot.potNumber} className="rounded border border-line bg-inset p-2.5">
+                      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-ink">
                         <span>{pot.label}</span>
                         {pot.seedMetricLabel && (
-                          <span className="font-normal text-[9px] text-[#8c95b2]">{pot.seedMetricLabel}</span>
+                          <span className="font-normal text-[9px] text-muted">{pot.seedMetricLabel}</span>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {pot.nationIds.map((nid) => (
                           <span
                             key={nid}
-                            className="inline-flex items-center gap-1 rounded bg-[#0f1119] px-1.5 py-0.5 text-[10px] font-medium text-[#e6e9f2]"
+                            className="inline-flex items-center gap-1 rounded bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-heading"
                           >
                             <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                             <span>{nations[nid]?.code ?? nid}</span>
                             {pot.seedValues?.[nid] && (
-                              <span className="font-mono-num text-[9px] text-[#8c95b2]">
+                              <span className="font-mono-num text-[9px] text-muted">
                                 {pot.seedValues[nid]}
                               </span>
                             )}
@@ -4228,8 +4231,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       onClick={() => setActiveLeagueTier(tier)}
                       className={`rounded-md border px-3 py-1.5 text-xs font-bold transition ${
                         activeLeagueTier === tier
-                          ? 'border-[#7c5cff] bg-[#7c5cff] text-white'
-                          : 'border-[#2a3147] bg-[#181c2b] text-[#c3cbe0] hover:border-[#7c5cff]/60 hover:text-white'
+                          ? 'border-accent bg-accent text-white'
+                          : 'border-line bg-surface text-ink hover:border-accent/60 hover:text-heading'
                       }`}
                     >
                       League {tier} ({cnt})
@@ -4241,8 +4244,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   onClick={() => setActiveLeagueTier('ALL')}
                   className={`rounded-md border px-3 py-1.5 text-xs font-bold transition ${
                     activeLeagueTier === 'ALL'
-                      ? 'border-[#7c5cff] bg-[#7c5cff] text-white'
-                      : 'border-[#2a3147] bg-[#181c2b] text-[#c3cbe0] hover:border-[#7c5cff]/60 hover:text-white'
+                      ? 'border-accent bg-accent text-white'
+                      : 'border-line bg-surface text-ink hover:border-accent/60 hover:text-heading'
                   }`}
                 >
                   All Leagues ({displayedGroups.length})
@@ -4254,9 +4257,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 const relegatedSet = new Set(unlSummary.relegatedIds);
                 return (
                 <div className="space-y-3">
-                  <div className="grid gap-3 rounded-lg border border-indigo-500/35 bg-[#151a2e] p-3.5 text-xs md:grid-cols-3">
+                  <div className="grid gap-3 rounded-lg border border-indigo-500/35 bg-inset p-3.5 text-xs md:grid-cols-3">
                     <div>
-                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-ink">
                         Promoted Next Cycle ({unlSummary.promotedIds.length})
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -4265,7 +4268,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             key={nid}
                             type="button"
                             onClick={() => onInspectNation(nid)}
-                            className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-[#141724] px-2 py-0.5 text-[11px] font-semibold text-emerald-200 hover:border-emerald-400"
+                            className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-inset px-2 py-0.5 text-[11px] font-semibold text-emerald-ink hover:border-emerald-400"
                           >
                             <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                             <span>{nations[nid]?.name ?? nid}</span>
@@ -4274,7 +4277,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </div>
                     </div>
                     <div>
-                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-ink">
                         Relegated Next Cycle ({unlSummary.relegatedIds.length})
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -4283,7 +4286,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             key={nid}
                             type="button"
                             onClick={() => onInspectNation(nid)}
-                            className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-[#141724] px-2 py-0.5 text-[11px] font-semibold text-rose-200 hover:border-rose-400"
+                            className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-inset px-2 py-0.5 text-[11px] font-semibold text-rose-ink hover:border-rose-400"
                           >
                             <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                             <span>{nations[nid]?.name ?? nid}</span>
@@ -4292,7 +4295,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </div>
                     </div>
                     <div>
-                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+                      <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                         Group Winners (Euro/WC Play-Off Priority)
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -4306,7 +4309,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             key={nid}
                             type="button"
                             onClick={() => onInspectNation(nid)}
-                            className="inline-flex items-center gap-1 rounded border border-indigo-500/30 bg-[#141724] px-2 py-0.5 text-[11px] font-semibold text-indigo-100 hover:border-indigo-400"
+                            className="inline-flex items-center gap-1 rounded border border-indigo-500/30 bg-inset px-2 py-0.5 text-[11px] font-semibold text-accent-ink hover:border-indigo-400"
                           >
                             <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                             <span>{nations[nid]?.code ?? nid}</span>
@@ -4316,8 +4319,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-[#2a3147] bg-[#141724] p-3.5 text-xs">
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#c3cbe0]">
+                  <div className="rounded-lg border border-line bg-inset p-3.5 text-xs">
+                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink">
                       Overall UNL Ranking (Leagues A–D)
                     </div>
                     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
@@ -4332,13 +4335,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         );
                         if (members.length === 0) return null;
                         return (
-                          <div key={tier} className="rounded border border-[#23293d] bg-[#101320] p-2">
-                            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+                          <div key={tier} className="rounded border border-line bg-canvas p-2">
+                            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                               League {tier}
                             </div>
                             <table className="w-full text-left text-[11px]">
                               <thead>
-                                <tr className="border-b border-[#23293d] text-[9px] uppercase text-[#707999]">
+                                <tr className="border-b border-line text-[9px] uppercase text-muted">
                                   <th className="py-0.5">Rnk</th>
                                   <th className="py-0.5">Team</th>
                                   <th className="py-0.5 text-right">P/R</th>
@@ -4350,13 +4353,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                   const isProm = promotedSet.has(nid);
                                   const isRel = relegatedSet.has(nid);
                                   return (
-                                    <tr key={nid} className="border-b border-[#181c2b] last:border-b-0">
-                                      <td className="py-0.5 font-mono-num text-[#707999]">{overallRank}</td>
+                                    <tr key={nid} className="border-b border-line last:border-b-0">
+                                      <td className="py-0.5 font-mono-num text-muted">{overallRank}</td>
                                       <td className="py-0.5">
                                         <button
                                           type="button"
                                           onClick={() => onInspectNation(nid)}
-                                          className="inline-flex items-center gap-1 text-white hover:underline"
+                                          className="inline-flex items-center gap-1 text-heading hover:underline"
                                         >
                                           <NationFlag nation={nations[nid]} year={t.year} size="xs" />
                                           <span className="truncate">{nations[nid]?.name ?? nid}</span>
@@ -4364,11 +4367,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                       </td>
                                       <td className="py-0.5 text-right font-bold">
                                         {isProm ? (
-                                          <span className="text-emerald-400">▲</span>
+                                          <span className="text-emerald-ink">▲</span>
                                         ) : isRel ? (
-                                          <span className="text-rose-400">▼</span>
+                                          <span className="text-rose-ink">▼</span>
                                         ) : (
-                                          <span className="text-[#4a5270]">—</span>
+                                          <span className="text-muted">—</span>
                                         )}
                                       </td>
                                     </tr>
@@ -4632,8 +4635,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }}
                 />
 
-                <div className="flex items-center justify-between rounded-b-lg border-x border-b border-[#2a3147] bg-[#141724]/40 px-3 py-1.5 text-[10px]">
-                  <span className="font-mono-num text-[#707999]">
+                <div className="flex items-center justify-between rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1.5 text-[10px]">
+                  <span className="font-mono-num text-muted">
                     {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
                   </span>
                   <button
@@ -4642,7 +4645,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       setFinalsFixtureGroup(group.name);
                       setShowGroupFixtures(true);
                     }}
-                    className="inline-flex items-center gap-1 font-semibold text-[#9b82ff] hover:text-white"
+                    className="inline-flex items-center gap-1 font-semibold text-accent-ink hover:text-heading"
                   >
                     <Eye className="h-3 w-3" />
                     {showGroupFixtures && finalsFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
@@ -4698,7 +4701,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">
-          <div className="max-h-[78vh] overflow-x-auto overflow-y-auto rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+          <div className="max-h-[78vh] overflow-x-auto overflow-y-auto rounded-lg border border-line bg-surface p-4">
             <div className="flex min-w-[780px] gap-4">
               {stagesPresent.map((stage) => {
                 const stageMatches = t.knockoutMatches.filter((m) => m.stage === stage);
@@ -4718,7 +4721,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               : 'Final';
                 return (
                   <div key={stage} className="flex min-w-[180px] flex-1 flex-col">
-                    <div className="mb-2.5 border-b border-[#2a3147] pb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-[#8c95b2]">
+                    <div className="mb-2.5 border-b border-line pb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-muted">
                       {label}
                     </div>
                     <div className="flex flex-1 flex-col justify-around gap-2.5">
@@ -4740,8 +4743,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           {thirdPlaceMatch && (
-            <div className="mx-auto max-w-sm rounded-lg border border-[#2a3147] bg-[#181c2b] p-3">
-              <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-wider text-[#8c95b2]">
+            <div className="mx-auto max-w-sm rounded-lg border border-line bg-surface p-3">
+              <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-wider text-muted">
                 Third Place Play-Off
               </div>
               <BracketMatchCard
@@ -4758,7 +4761,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 4. ALL FIXTURES */}
       {activeSubTab === 'MATCHES' && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2a3147] bg-[#181c2b] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface p-3">
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
@@ -4773,8 +4776,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   onClick={() => setStageFilter(k)}
                   className={`rounded px-2.5 py-1 text-xs font-semibold ${
                     stageFilter === k
-                      ? 'bg-[#7c5cff] text-white'
-                      : 'bg-[#141724] text-[#8c95b2] hover:text-white'
+                      ? 'bg-accent text-white'
+                      : 'bg-inset text-muted hover:text-heading'
                   }`}
                 >
                   {label}
@@ -4783,13 +4786,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
               <input
                 type="text"
                 placeholder="Search nation or scorer..."
                 value={matchSearch}
                 onChange={(e) => setMatchSearch(e.target.value)}
-                className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-3 text-xs text-white"
+                className="w-full rounded-md border border-line bg-canvas py-1.5 pl-8 pr-3 text-xs text-heading"
               />
             </div>
           </div>
@@ -4812,10 +4815,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 5. PLAYER & TEAM STATS */}
       {activeSubTab === 'STATS' && (
         <div className="space-y-3">
-          <div className="flex items-center justify-between rounded-lg border border-[#2a3147] bg-[#181c2b] px-4 py-2.5">
-            <span className="text-xs font-bold text-white">Tournament Leaderboards</span>
+          <div className="flex items-center justify-between rounded-lg border border-line bg-surface px-4 py-2.5">
+            <span className="text-xs font-bold text-heading">Tournament Leaderboards</span>
             {t.hasQualifications && (
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-[#c3cbe0]">
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-ink">
                 <input
                   type="checkbox"
                   checked={statsIncludeQuals}
@@ -4828,64 +4831,64 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5">
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <div className="rounded-lg border border-line bg-surface p-3.5">
+              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-amber-ink">
                 Top Scorers
               </h3>
               <div className="max-h-96 space-y-1 overflow-y-auto">
                 {leaderboards.topScorers.slice(0, 25).map((s, idx) => (
                   <div
                     key={`${s.nationId}_${s.playerName}`}
-                    className="flex items-center justify-between rounded bg-[#141724] px-2.5 py-1.5 text-xs"
+                    className="flex items-center justify-between rounded bg-inset px-2.5 py-1.5 text-xs"
                   >
                     <div className="flex items-center gap-2 truncate">
-                      <span className="w-5 font-mono-num text-[#707999]">{idx + 1}</span>
+                      <span className="w-5 font-mono-num text-muted">{idx + 1}</span>
                       <NationFlag nation={nations[s.nationId]} year={t.year} size="xs" />
-                      <span className="truncate font-semibold text-white">{s.playerName}</span>
+                      <span className="truncate font-semibold text-heading">{s.playerName}</span>
                     </div>
-                    <span className="ml-2 font-mono-num font-bold text-amber-300">{s.goals}</span>
+                    <span className="ml-2 font-mono-num font-bold text-amber-ink">{s.goals}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5">
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-sky-300">
+            <div className="rounded-lg border border-line bg-surface p-3.5">
+              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-sky-ink">
                 Top Assisters
               </h3>
               <div className="max-h-96 space-y-1 overflow-y-auto">
                 {leaderboards.topAssisters.slice(0, 25).map((a, idx) => (
                   <div
                     key={`${a.nationId}_${a.playerName}`}
-                    className="flex items-center justify-between rounded bg-[#141724] px-2.5 py-1.5 text-xs"
+                    className="flex items-center justify-between rounded bg-inset px-2.5 py-1.5 text-xs"
                   >
                     <div className="flex items-center gap-2 truncate">
-                      <span className="w-5 font-mono-num text-[#707999]">{idx + 1}</span>
+                      <span className="w-5 font-mono-num text-muted">{idx + 1}</span>
                       <NationFlag nation={nations[a.nationId]} year={t.year} size="xs" />
-                      <span className="truncate font-semibold text-white">{a.playerName}</span>
+                      <span className="truncate font-semibold text-heading">{a.playerName}</span>
                     </div>
-                    <span className="ml-2 font-mono-num font-bold text-sky-300">{a.assists}</span>
+                    <span className="ml-2 font-mono-num font-bold text-sky-ink">{a.assists}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <section className="fm-panel p-3 text-xs">
-              <h3 className="mb-2 font-bold">Discipline · {t.name}</h3>
-              <label>Rank by <select className="bg-[#20263a] p-1" value={cardSort} onChange={e=>setCardSort(e.target.value as typeof cardSort)}>
+            <section className="fm-panel fm-data rounded-lg p-3.5 text-xs">
+              <h3 className="fm-section-title mb-2">Discipline</h3>
+              <label>Rank by <select className="ml-2 rounded border border-line bg-raised px-2 py-1" value={cardSort} onChange={e=>setCardSort(e.target.value as typeof cardSort)}>
                 <option value="yellow">Yellow cards</option><option value="red">Red cards</option><option value="ban">Matches suspended</option></select></label>
               {cardRows.length ? <div className="max-h-96 overflow-auto"><table className="mt-2 w-full text-left"><thead><tr>
                 <th>Player</th><th>Nation</th><th>Yellow</th><th>Red</th><th>Current ban</th>
               </tr></thead><tbody>{cardRows.map(r=><tr key={r.key}><td>{r.name}</td><td>{nations[r.team]?.code}</td><td>{r.yellow}</td>
                 <td>{r.red}</td><td>{r.ban ? r.ban+' match'+(r.ban===1?'':'es') : '—'}</td></tr>)}</tbody></table></div> : <p className="mt-2">No recorded cards or active bans.</p>}
             </section>
-            <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5">
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+            <div className="rounded-lg border border-line bg-surface p-3.5">
+              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-emerald-ink">
                 Team Metrics
               </h3>
               <div className="max-h-96 overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#2a3147] text-[10px] text-[#707999]">
+                  <thead className="border-b border-line text-[10px] text-muted">
                     <tr>
                       <th className="py-1.5">Team</th>
                       <th className="py-1.5 text-center">GF</th>
@@ -4893,20 +4896,20 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <th className="py-1.5 text-right">Poss</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#23293d]">
+                  <tbody className="divide-y divide-line">
                     {leaderboards.teamStats.slice(0, 25).map((ts) => (
                       <tr key={ts.nationId}>
-                        <td className="py-1.5 font-semibold text-white">
+                        <td className="py-1.5 font-semibold text-heading">
                           <span className="inline-flex items-center gap-1.5">
                             <NationFlag nation={nations[ts.nationId]} year={t.year} size="xs" />
                             <span>{nations[ts.nationId]?.code}</span>
                           </span>
                         </td>
-                        <td className="py-1.5 text-center font-mono-num text-emerald-300">{ts.gf}</td>
-                        <td className="py-1.5 text-center font-mono-num text-[#c3cbe0]">
+                        <td className="py-1.5 text-center font-mono-num text-emerald-ink">{ts.gf}</td>
+                        <td className="py-1.5 text-center font-mono-num text-ink">
                           {ts.totalXg.toFixed(1)}
                         </td>
-                        <td className="py-1.5 text-right font-mono-num text-[#8c95b2]">
+                        <td className="py-1.5 text-right font-mono-num text-muted">
                           {ts.avgPossession}%
                         </td>
                       </tr>
@@ -4924,30 +4927,30 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>runFixture(true) : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-[#2a3147] bg-[#181c2b] p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#2a3147] pb-3">
+          <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <Edit3 className="h-4 w-4 text-[#9b82ff]" />
-                <h3 className="text-sm font-bold text-white">
+                <Edit3 className="h-4 w-4 text-accent-ink" />
+                <h3 className="text-sm font-bold text-heading">
                   Match Report &amp; Score Editor
                 </h3>
               </div>
               <button
                 onClick={() => setEditingMatchId(null)}
-                className="rounded p-1 text-[#8c95b2] hover:bg-[#20263a] hover:text-white"
+                className="rounded p-1 text-muted hover:bg-raised hover:text-heading"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#181c2b] py-2">
-              <button className="fm-btn" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}>Watch fixture</button>
+            <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
+              <button className="fm-btn fm-btn-primary" onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>Watch fixture</button>
               {!liveEditingMatch.played && <button className="fm-btn" onClick={()=>runFixture(false)}>Simulate fixture</button>}
-              {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}>Sim remaining matchday</button>}
+              {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3 text-center">
+                <div className="rounded-md border border-line bg-inset p-3 text-center">
                   <button
                     onClick={() => onInspectNation(liveEditingMatch.homeId!)}
                     className="inline-flex flex-col items-center hover:opacity-80"
@@ -4957,7 +4960,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       year={t.year}
                       size="lg"
                     />
-                    <div className="mt-1.5 text-xs font-bold text-white hover:underline">
+                    <div className="mt-1.5 text-xs font-bold text-heading hover:underline">
                       {nations[liveEditingMatch.homeId]?.name}
                     </div>
                   </button>
@@ -4968,11 +4971,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     aria-label="Home Score"
                     value={editHome}
                     onChange={(e) => setEditHome(e.target.value)}
-                    className="mt-2 w-20 rounded border border-[#2a3147] bg-[#0f1119] py-1 text-center font-mono-num text-lg font-bold text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="mt-2 w-20 rounded border border-line bg-canvas py-1 text-center font-mono-num text-lg font-bold text-heading focus:border-accent focus:outline-none"
                   />
                 </div>
 
-                <div className="rounded-md border border-[#2a3147] bg-[#141724] p-3 text-center">
+                <div className="rounded-md border border-line bg-inset p-3 text-center">
                   <button
                     onClick={() => onInspectNation(liveEditingMatch.awayId!)}
                     className="inline-flex flex-col items-center hover:opacity-80"
@@ -4982,7 +4985,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       year={t.year}
                       size="lg"
                     />
-                    <div className="mt-1.5 text-xs font-bold text-white hover:underline">
+                    <div className="mt-1.5 text-xs font-bold text-heading hover:underline">
                       {nations[liveEditingMatch.awayId]?.name}
                     </div>
                   </button>
@@ -4993,7 +4996,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     aria-label="Away Score"
                     value={editAway}
                     onChange={(e) => setEditAway(e.target.value)}
-                    className="mt-2 w-20 rounded border border-[#2a3147] bg-[#0f1119] py-1 text-center font-mono-num text-lg font-bold text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="mt-2 w-20 rounded border border-line bg-canvas py-1 text-center font-mono-num text-lg font-bold text-heading focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
@@ -5001,9 +5004,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <MatchTravel match={liveEditingMatch} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
               {/* Head-to-Head Strip */}
               {h2h && h2h.played > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#141724] px-3 py-2 text-[11px] text-[#8c95b2]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#c3cbe0]">
-                    <Swords className="h-3.5 w-3.5 text-[#9b82ff]" />
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-inset px-3 py-2 text-[11px] text-muted">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                    <Swords className="h-3.5 w-3.5 text-accent-ink" />
                     All-Time H2H ({h2h.played} matches)
                   </span>
                   <span className="font-mono-num">
@@ -5016,8 +5019,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               {/* Goals & Assists */}
               {liveEditingMatch.played && (
-                <div className="max-h-40 space-y-1 overflow-y-auto rounded-md border border-[#2a3147] bg-[#141724] p-3">
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#707999]">
+                <div className="max-h-40 space-y-1 overflow-y-auto rounded-md border border-line bg-inset p-3">
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
                     Goals &amp; Assists
                   </div>
                   {liveEditingMatch.goals && liveEditingMatch.goals.length > 0 ? (
@@ -5026,32 +5029,32 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         key={idx}
                         className={`flex items-center gap-1.5 text-xs ${
                           g.teamId === liveEditingMatch.homeId
-                            ? 'justify-start text-emerald-300'
-                            : 'justify-end text-sky-300'
+                            ? 'justify-start text-emerald-ink'
+                            : 'justify-end text-sky-ink'
                         }`}
                       >
-                        <span className="font-mono-num text-[11px] text-[#707999]">
+                        <span className="font-mono-num text-[11px] text-muted">
                           {g.minute}&apos;
                         </span>
                         <span className="font-semibold">{g.scorerName}</span>
-                        {g.isPenalty && <span className="text-[10px] text-amber-300">(P)</span>}
+                        {g.isPenalty && <span className="text-[10px] text-amber-ink">(P)</span>}
                         {g.assistName && (
-                          <span className="text-[10px] text-[#8c95b2]">
+                          <span className="text-[10px] text-muted">
                             (ast. {g.assistName})
                           </span>
                         )}
                       </div>
                     ))
                   ) : (
-                    <div className="text-center text-xs text-[#707999]">0 - 0 Goalless Draw</div>
+                    <div className="text-center text-xs text-muted">0 - 0 Goalless Draw</div>
                   )}
                 </div>
               )}
 
               {/* Match Statistics */}
               {liveEditingMatch.played && liveEditingMatch.stats && (
-                <div className="space-y-2 rounded-md border border-[#2a3147] bg-[#141724] p-3 text-xs">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#707999]">
+                <div className="space-y-2 rounded-md border border-line bg-inset p-3 text-xs">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted">
                     <span>Match Statistics</span>
                     <span>Att: {liveEditingMatch.stats.attendance.toLocaleString()}</span>
                   </div>
@@ -5094,7 +5097,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     pct={50}
                   />
                   {liveEditingMatch.stats.manOfTheMatch && (
-                    <div className="border-t border-[#2a3147] pt-1.5 text-center text-[11px] font-semibold text-amber-300">
+                    <div className="border-t border-line pt-1.5 text-center text-[11px] font-semibold text-amber-ink">
                       MOTM: {liveEditingMatch.stats.manOfTheMatch.name} (
                       {nations[liveEditingMatch.stats.manOfTheMatch.teamId]?.code}) —{' '}
                       {liveEditingMatch.stats.manOfTheMatch.rating} · {liveEditingMatch.stats.manOfTheMatch.reason}
@@ -5103,15 +5106,23 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
-              {[['Penalties',liveEditingMatch.penalties],['Shootout',liveEditingMatch.shootout]].map(([label,kicks]) =>
-                Array.isArray(kicks) && kicks.length>0 && <section key={String(label)}><h4>{String(label)}</h4>
-                  {kicks.map((kick,i)=><p key={i}>{kick.minute ? kick.minute+"′" : i+1} · {kick.taker} vs {kick.keeper} · {kick.outcome}</p>)}</section>)}
+              {([['Penalties', liveEditingMatch.penalties], ['Shootout', liveEditingMatch.shootout]] as const).map(([label,kicks]) =>
+                kicks && kicks.length > 0 && <section key={label} className="fm-card rounded-md p-3">
+                  <h4 className="fm-section-title">{label}</h4>
+                  <ul className="mt-1 divide-y divide-line">
+                    {kicks.map((kick,i)=><li key={i} className="flex items-center gap-2 py-1.5 text-xs">
+                      <span className="font-mono-num text-muted">{kick.minute ? kick.minute+'′' : '#'+(i+1)}</span>
+                      <span className="min-w-0 flex-1"><strong>{kick.taker}</strong> <span className="text-muted">vs {kick.keeper}</span></span>
+                      <span className={'rounded px-2 py-1 font-semibold capitalize '+(kick.outcome==='scored'?'bg-emerald-500/10 text-emerald-ink':'bg-amber-500/10 text-amber-ink')}>{kick.outcome}</span>
+                    </li>)}
+                  </ul>
+                </section>)}
               {usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
-                <p className="text-xs text-amber-300">Level after extra time · {liveEditingMatch.replayScore ? `Replay ${liveEditingMatch.replayScore}` : 'Replay simulated when saved'}</p>
+                <p className="text-xs text-amber-ink">Level after extra time · {liveEditingMatch.replayScore ? `Replay ${liveEditingMatch.replayScore}` : 'Replay simulated when saved'}</p>
               )}
               {!usesReplay && isKnockoutStage(liveEditingMatch.stage) && editHome === editAway && (
                 <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
-                  <div className="mb-2 text-center text-xs font-semibold text-amber-300">
+                  <div className="mb-2 text-center text-xs font-semibold text-amber-ink">
                     Knockout Draw — Penalty Shootout
                   </div>
                   <div className="flex items-center justify-center gap-3">
@@ -5122,9 +5133,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       placeholder="5"
                       value={editHomePen}
                       onChange={(e) => setEditHomePen(e.target.value)}
-                      className="w-16 rounded border border-[#2a3147] bg-[#0f1119] py-1 text-center font-mono-num text-sm font-bold text-white"
+                      className="w-16 rounded border border-line bg-canvas py-1 text-center font-mono-num text-sm font-bold text-heading"
                     />
-                    <span className="text-xs text-[#8c95b2]">pen</span>
+                    <span className="text-xs text-muted">pen</span>
                     <input
                       type="number"
                       min={0}
@@ -5132,19 +5143,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       placeholder="4"
                       value={editAwayPen}
                       onChange={(e) => setEditAwayPen(e.target.value)}
-                      className="w-16 rounded border border-[#2a3147] bg-[#0f1119] py-1 text-center font-mono-num text-sm font-bold text-white"
+                      className="w-16 rounded border border-line bg-canvas py-1 text-center font-mono-num text-sm font-bold text-heading"
                     />
                   </div>
                 </div>
               )}
 
               {/* Explicit Regeneration & Save Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2a3147] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => onResimMatch(liveEditingMatch.id, liveEditingMatch.stage)}
-                    className="flex items-center gap-1.5 rounded-md border border-[#2a3147] bg-[#20263a] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2a3147]"
+                    className="flex items-center gap-1.5 rounded-md border border-line bg-raised px-3 py-2 text-xs font-semibold text-heading hover:bg-raised"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Regen Full Result
@@ -5152,7 +5163,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <button
                     type="button"
                     onClick={handleRegenFixedScoreInPlace}
-                    className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
+                    className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-ink hover:bg-amber-500/20"
                   >
                     <Shield className="h-3.5 w-3.5" />
                     Regen Stats for Score
@@ -5162,7 +5173,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveAndClose}
-                  className="rounded-md bg-[#7c5cff] px-4 py-2 text-xs font-bold text-white hover:bg-[#8d70ff]"
+                  className="rounded-md bg-accent px-4 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   Save Score &amp; Stats
                 </button>
@@ -5176,7 +5187,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 };
 
 const FormDots: React.FC<{ form: ('W' | 'D' | 'L')[] }> = ({ form }) => {
-  if (!form || form.length === 0) return <span className="text-[10px] text-[#4e5672]">–</span>;
+  if (!form || form.length === 0) return <span className="text-[10px] text-muted">–</span>;
   return (
     <div className="flex items-center justify-center gap-0.5">
       {form.map((res, idx) => (
@@ -5184,10 +5195,10 @@ const FormDots: React.FC<{ form: ('W' | 'D' | 'L')[] }> = ({ form }) => {
           key={idx}
           className={`flex h-3.5 w-3.5 items-center justify-center rounded-sm font-mono-num text-[9px] font-bold ${
             res === 'W'
-              ? 'bg-emerald-500/25 text-emerald-300'
+              ? 'bg-emerald-500/25 text-emerald-ink'
               : res === 'D'
-                ? 'bg-slate-600/40 text-slate-300'
-                : 'bg-rose-500/25 text-rose-300'
+                ? 'bg-slate-600/40 text-ink'
+                : 'bg-rose-500/25 text-rose-ink'
           }`}
         >
           {res}
@@ -5205,11 +5216,11 @@ const StatCompareRow: React.FC<{ label: string; left: string; right: string; pct
 }) => (
   <div>
     <div className="mb-1 flex items-center justify-between text-[11px]">
-      <span className="font-mono-num font-bold text-emerald-300">{left}</span>
-      <span className="text-[#8c95b2]">{label}</span>
-      <span className="font-mono-num font-bold text-sky-300">{right}</span>
+      <span className="font-mono-num font-bold text-emerald-ink">{left}</span>
+      <span className="text-muted">{label}</span>
+      <span className="font-mono-num font-bold text-sky-ink">{right}</span>
     </div>
-    <div className="flex h-1.5 overflow-hidden rounded-sm bg-[#0f1119]">
+    <div className="flex h-1.5 overflow-hidden rounded-sm bg-canvas">
       <div className="bg-emerald-500" style={{ width: `${Math.max(5, Math.min(95, pct))}%` }} />
       <div className="flex-1 bg-sky-500" />
     </div>
@@ -5227,15 +5238,15 @@ const PodiumCard: React.FC<{
   return (
     <button
       onClick={onClick}
-      className={`flex min-w-[100px] flex-col items-center rounded-md border px-3 py-2.5 text-center transition hover:border-[#7c5cff] ${
-        gold ? 'border-amber-400/60 bg-amber-400/10' : 'border-[#2a3147] bg-[#141724]'
+      className={`flex min-w-[100px] flex-col items-center rounded-md border px-3 py-2.5 text-center transition hover:border-accent ${
+        gold ? 'border-amber-400/60 bg-amber-400/10' : 'border-line bg-inset'
       }`}
     >
-      <span className="text-[10px] font-bold uppercase tracking-wider text-[#8c95b2]">{label}</span>
+      <span className="text-[10px] font-bold uppercase tracking-wider text-muted">{label}</span>
       <div className="mt-1.5">
         <NationFlag nation={nation} year={year} size="md" />
       </div>
-      <span className="mt-1.5 text-xs font-bold text-white">{nation.name}</span>
+      <span className="mt-1.5 text-xs font-bold text-heading">{nation.name}</span>
     </button>
   );
 };
@@ -5258,15 +5269,15 @@ const BracketMatchCard: React.FC<{
       disabled={!h || !a}
       className={`w-full overflow-hidden rounded-md border text-left transition ${
         isFinal
-          ? 'border-amber-500/60 bg-[#1c1b29] hover:border-amber-400'
+          ? 'border-amber-500/60 bg-surface hover:border-amber-400'
           : match.isUpset
-            ? 'border-amber-500/40 bg-[#141724] hover:border-amber-400'
-            : 'border-[#2a3147] bg-[#141724] hover:border-[#7c5cff]'
+            ? 'border-amber-500/40 bg-inset hover:border-amber-400'
+            : 'border-line bg-inset hover:border-accent'
       } disabled:cursor-default disabled:opacity-60`}
     >
       <div
-        className={`flex items-center justify-between border-b border-[#23293d] px-2.5 py-1.5 text-xs ${
-          homeWon ? 'bg-emerald-500/10 font-bold text-white' : 'text-[#c3cbe0]'
+        className={`flex items-center justify-between border-b border-line px-2.5 py-1.5 text-xs ${
+          homeWon ? 'bg-emerald-500/10 font-bold text-heading' : 'text-ink'
         }`}
       >
         <span className="flex items-center gap-1.5 truncate">
@@ -5276,13 +5287,13 @@ const BracketMatchCard: React.FC<{
         <span className="ml-2 font-mono-num font-bold">
           {match.played ? match.homeScore : '–'}
           {match.homePen !== null && match.homePen !== undefined && (
-            <span className="ml-1 text-[10px] text-amber-300">({match.homePen})</span>
+            <span className="ml-1 text-[10px] text-amber-ink">({match.homePen})</span>
           )}
         </span>
       </div>
       <div
         className={`flex items-center justify-between px-2.5 py-1.5 text-xs ${
-          awayWon ? 'bg-emerald-500/10 font-bold text-white' : 'text-[#c3cbe0]'
+          awayWon ? 'bg-emerald-500/10 font-bold text-heading' : 'text-ink'
         }`}
       >
         <span className="flex items-center gap-1.5 truncate">
@@ -5292,17 +5303,17 @@ const BracketMatchCard: React.FC<{
         <span className="ml-2 font-mono-num font-bold">
           {match.played ? match.awayScore : '–'}
           {match.awayPen !== null && match.awayPen !== undefined && (
-            <span className="ml-1 text-[10px] text-amber-300">({match.awayPen})</span>
+            <span className="ml-1 text-[10px] text-amber-ink">({match.awayPen})</span>
           )}
         </span>
       </div>
       {match.played && match.decidedBy && match.decidedBy !== 'REGULAR' && (
-        <div className="px-2.5 py-1 text-[10px] text-amber-300">
+        <div className="px-2.5 py-1 text-[10px] text-amber-ink">
           {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}` : match.decidedBy.replace(/_/g, ' ')}
         </div>
       )}
       {match.played && match.goals && match.goals.length > 0 && (
-        <div className="border-t border-[#23293d] bg-[#0f1119] px-2 py-1 text-[9px] text-[#707999]">
+        <div className="border-t border-line bg-canvas px-2 py-1 text-[9px] text-muted">
           {match.goals
             .slice(0, 3)
             .map((g) => `${g.minute}' ${g.scorerName}`)

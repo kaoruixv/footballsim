@@ -559,8 +559,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       {/* Controls Bar */}
       <div className="fm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <Globe2 className="h-4 w-4 text-[#9b82ff]" />
-          <span className="text-xs font-bold text-white">Map Lens:</span>
+          <Globe2 className="h-4 w-4 text-accent-ink" />
+          <span className="text-xs font-bold text-heading">Map Lens:</span>
           {(
             [
               ['CONFEDERATIONS', 'Confederations'],
@@ -575,8 +575,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               onClick={() => setLens(id)}
               className={`rounded px-2.5 py-1 text-[11px] font-bold transition ${
                 lens === id
-                  ? 'bg-[#7c5cff] text-white'
-                  : 'border border-[#2a3147] bg-[#141724] text-[#8c95b2] hover:text-white'
+                  ? 'bg-accent text-white'
+                  : 'border border-line bg-inset text-muted hover:text-heading'
               }`}
             >
               {lbl}
@@ -596,7 +596,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   applyRegionZoom('WORLD');
                 }
               }}
-              className="rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] font-semibold text-amber-200"
+              className="rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-amber-ink"
             >
               {allTournaments.map((tr) => (
                 <option key={tr.id} value={tr.id}>
@@ -609,16 +609,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="absolute left-2 top-1.5 h-3.5 w-3.5 text-[#707999]" />
+            <Search className="absolute left-2 top-1.5 h-3.5 w-3.5 text-muted" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Find nation..."
-              className="w-36 rounded border border-[#2a3147] bg-[#0f1119] py-1 pl-7 pr-2 text-[11px] text-white focus:border-[#7c5cff] focus:outline-none"
+              className="w-36 rounded border border-line bg-canvas py-1 pl-7 pr-2 text-[11px] text-heading focus:border-accent focus:outline-none"
             />
             {searchMatches.length > 0 && (
-              <div className="absolute right-0 top-8 z-30 w-56 rounded-md border border-[#2a3147] bg-[#141724] p-1 shadow-2xl">
+              <div className="absolute right-0 top-8 z-30 w-56 rounded-md border border-line bg-inset p-1 shadow-2xl">
                 {searchMatches.map((n) => (
                   <button
                     key={n.id}
@@ -627,11 +627,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                       setSearch('');
                       onInspectNation(n.id);
                     }}
-                    className="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs text-white hover:bg-[#20263a]"
+                    className="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs text-heading hover:bg-raised"
                   >
                     <NationFlag nation={n} year={state.currentYear} size="xs" />
                     <span className="truncate">{n.name}</span>
-                    <span className="ml-auto font-mono-num text-[10px] text-emerald-300">{n.elo}</span>
+                    <span className="ml-auto font-mono-num text-[10px] text-emerald-ink">{n.elo}</span>
                   </button>
                 ))}
               </div>
@@ -646,8 +646,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             }}
             className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] font-bold transition ${
               selectMode
-                ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                : 'border-[#2a3147] bg-[#141724] text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white'
+                ? 'border-cyan-400 bg-cyan-500/20 text-cyan-ink'
+                : 'border-line bg-inset text-ink hover:border-accent hover:text-heading'
             }`}
           >
             <MousePointerClick className="h-3.5 w-3.5" />
@@ -659,13 +659,13 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       {/* Region Quick-Zoom + Zoom Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
-          <Compass className="mr-1 h-3.5 w-3.5 text-[#8c95b2]" />
+          <Compass className="mr-1 h-3.5 w-3.5 text-muted" />
           {REGION_VIEWS.map((r) => (
             <button
               key={r.id}
               type="button"
               onClick={() => applyRegionZoom(r.id)}
-              className="rounded border border-[#2a3147] bg-[#181c2b] px-2.5 py-1 text-[10px] font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white"
+              className="rounded border border-line bg-surface px-2.5 py-1 text-[10px] font-semibold text-ink hover:border-accent hover:text-heading"
             >
               {r.label}
             </button>
@@ -675,18 +675,18 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(1, Number((z * 0.8).toFixed(2))))}
-            className="rounded border border-[#2a3147] bg-[#181c2b] p-1.5 text-[#c3cbe0] hover:text-white"
+            className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
             title="Zoom Out"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
-          <span className="w-12 text-center font-mono-num text-[11px] font-bold text-[#8c95b2]">
+          <span className="w-12 text-center font-mono-num text-[11px] font-bold text-muted">
             {zoom.toFixed(1)}x
           </span>
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(10, Number((z * 1.25).toFixed(2))))}
-            className="rounded border border-[#2a3147] bg-[#181c2b] p-1.5 text-[#c3cbe0] hover:text-white"
+            className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
             title="Zoom In"
           >
             <ZoomIn className="h-3.5 w-3.5" />
@@ -694,7 +694,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           <button
             type="button"
             onClick={() => applyRegionZoom('WORLD')}
-            className="rounded border border-[#2a3147] bg-[#181c2b] p-1.5 text-[#c3cbe0] hover:text-white"
+            className="rounded border border-line bg-surface p-1.5 text-ink hover:text-heading"
             title="Reset View"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -707,16 +707,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         <div className="rounded-lg border border-cyan-500/40 bg-cyan-500/[0.07] p-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-bold text-cyan-200">
+              <span className="font-bold text-cyan-ink">
                 Selected ({selectedIds.length}):
               </span>
               {selectedIds.length === 0 ? (
-                <span className="text-[#8c95b2]">Click active countries on the map to select them.</span>
+                <span className="text-muted">Click active countries on the map to select them.</span>
               ) : (
                 selectedIds.map((id) => (
                   <span
                     key={id}
-                    className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#141724] px-2 py-0.5 text-[11px] text-white"
+                    className="inline-flex items-center gap-1 rounded border border-line bg-inset px-2 py-0.5 text-[11px] text-heading"
                   >
                     <NationFlag nation={state.nations[id]} year={state.currentYear} size="xs" />
                     <span>{state.nations[id]?.name ?? id}</span>
@@ -731,7 +731,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   placeholder="Superstate Name"
                   value={mergeName}
                   onChange={(e) => setMergeName(e.target.value)}
-                  className="w-36 rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] text-white"
+                  className="w-36 rounded border border-line bg-canvas px-2 py-1 text-[11px] text-heading"
                 />
                 <input
                   type="text"
@@ -739,12 +739,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   maxLength={3}
                   value={mergeCode}
                   onChange={(e) => setMergeCode(e.target.value)}
-                  className="w-14 rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] uppercase text-white"
+                  className="w-14 rounded border border-line bg-canvas px-2 py-1 text-[11px] uppercase text-heading"
                 />
                 <select
                   value={mergeConf}
                   onChange={(e) => setMergeConf(e.target.value as Confederation)}
-                  className="rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[11px] text-white"
+                  className="rounded border border-line bg-canvas px-2 py-1 text-[11px] text-heading"
                 >
                   {(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as Confederation[]).map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -788,7 +788,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       )}
 
       {/* Map Canvas */}
-      <div className="relative overflow-hidden rounded-lg border border-[#2a3147] bg-[#0b0e18]">
+      <div className="relative overflow-hidden rounded-lg border border-line bg-canvas">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-[58vh] min-h-[400px] w-full cursor-grab select-none active:cursor-grabbing"
@@ -901,7 +901,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         </svg>
 
         {hovered && hovered.nationId === 'danzig' && (
-          <div className="pointer-events-none fixed z-40 rounded bg-[#141724] px-3 py-2 text-xs text-white"
+          <div className="pointer-events-none fixed z-40 rounded bg-inset px-3 py-2 text-xs text-heading"
             style={{ left: hovered.x + 14, top: hovered.y + 14 }}>
             Free City of Danzig
           </div>
@@ -909,29 +909,29 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         {/* Hover Tooltip */}
         {hoveredNation && (
           <div
-            className="pointer-events-none fixed z-40 rounded-md border border-[#2a3147] bg-[#141724]/95 px-3 py-2 text-xs shadow-2xl backdrop-blur"
+            className="pointer-events-none fixed z-40 rounded-md border border-line bg-inset/95 px-3 py-2 text-xs shadow-2xl backdrop-blur"
             style={{ left: hovered!.x + 14, top: hovered!.y + 14 }}
           >
             <div className="flex items-center gap-2">
               <NationFlag nation={hoveredNation} year={state.currentYear} size="sm" />
-              <span className="font-bold text-white">{hoveredNation.name}</span>
-              <span className="font-mono-num text-[10px] text-[#8c95b2]">{hoveredNation.code}</span>
+              <span className="font-bold text-heading">{hoveredNation.name}</span>
+              <span className="font-mono-num text-[10px] text-muted">{hoveredNation.code}</span>
             </div>
-            <div className="mt-1 flex items-center gap-3 text-[11px] text-[#c3cbe0]">
+            <div className="mt-1 flex items-center gap-3 text-[11px] text-ink">
               <span>{wartimeAbsence(hoveredNation.id, state.currentYear, state.settings.ignoreWw2Pause) ? hoveredNation.id === 'germany' ? state.settings.ignoreWw2Pause ? 'Provisional government · no national team' : 'Occupied Germany · no national team' : 'National team unavailable' : hoveredNation.active ? getEffectiveConfederation(hoveredNation, state.currentYear) : 'Inactive / Historical'}</span>
               {hoveredNation.active && (
                 <>
-                  <span className="font-mono-num text-emerald-300">Elo {hoveredNation.elo}</span>
-                  <span className="font-mono-num text-amber-300">
+                  <span className="font-mono-num text-emerald-ink">Elo {hoveredNation.elo}</span>
+                  <span className="font-mono-num text-amber-ink">
                     WC: {hoveredNation.titles.WORLD_CUP}
                   </span>
                 </>
               )}
             </div>
             {!state.settings.ignoreHistoricalBans && (hoveredNation.bannedUntilYear ?? 0)>state.currentYear &&
-              <p className="mt-1 text-xs text-red-400">{[...state.events,...MASTER_HISTORICAL_EVENTS].find(e=>e.type==='BAN_NATION' && e.targetIds?.includes(hoveredNation.id) && e.year<=state.currentYear && e.year+(e.banYears ?? 4)>state.currentYear)?.description.split(' Toggle')[0] ?? 'Suspended from international competition in this timeline.'}</p>}
+              <p className="mt-1 text-xs text-red-ink">{[...state.events,...MASTER_HISTORICAL_EVENTS].find(e=>e.type==='BAN_NATION' && e.targetIds?.includes(hoveredNation.id) && e.year<=state.currentYear && e.year+(e.banYears ?? 4)>state.currentYear)?.description.split(' Toggle')[0] ?? 'Suspended from international competition in this timeline.'}</p>}
             {lens === 'TOURNAMENT' && activeMapTournament && (
-              <div className="mt-0.5 text-[10px] font-semibold text-sky-300">
+              <div className="mt-0.5 text-[10px] font-semibold text-sky-ink">
                 {activeMapTournament.year}: {(tournamentOutcomes.get(hoveredNation.id) ?? 'DNE').replace('DNE','DNE · Did not participate').replace('_', ' ')}
                 {hostSet.has(hoveredNation.id) ? ' · HOST ★' : ''}
               </div>
@@ -944,7 +944,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       <div className="fm-panel flex flex-wrap items-center gap-3 rounded-lg px-4 py-2 text-[11px]">
         {lens === 'CONFEDERATIONS' &&
           (Object.entries(CONF_COLORS) as [Confederation, string][]).map(([c, col]) => (
-            <span key={c} className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+            <span key={c} className="inline-flex items-center gap-1.5 text-ink">
               <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: col }} />
               {c}
             </span>
@@ -959,19 +959,19 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               ['#6366f1', '1520–1679'],
               ['#475569', '<1520'],
             ].map(([col, lbl]) => (
-              <span key={lbl} className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+              <span key={lbl} className="inline-flex items-center gap-1.5 text-ink">
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: col }} />
                 {lbl}
               </span>
             ))}
           </>
         )}
-        <span className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
-          <span className="h-2.5 w-2.5 rounded-sm bg-[#465269]" /> Outside active football membership
+        <span className="inline-flex items-center gap-1.5 text-ink">
+          <span className="h-2.5 w-2.5 rounded-sm bg-raised" /> Outside active football membership
         </span>
         {!state.settings.ignoreWw2Pause && state.currentYear >= 1939 && state.currentYear <= 1946 && (
-          <span className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-[#46506a] bg-[#1a2030]" /> Unavailable during WWII
+          <span className="inline-flex items-center gap-1.5 text-ink">
+            <span className="h-2.5 w-2.5 rounded-sm border border-line bg-surface" /> Unavailable during WWII
           </span>
         )}
         {lens === 'TITLES' && (
@@ -983,7 +983,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               ['#38bdf8', '1 Major Title'],
               ['#263048', '0 Titles'],
             ].map(([col, lbl]) => (
-              <span key={lbl} className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+              <span key={lbl} className="inline-flex items-center gap-1.5 text-ink">
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: col }} />
                 {lbl}
               </span>
@@ -1004,18 +1004,18 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 ['DNE', 'Did Not Participate'],
               ] as [TournamentOutcome, string][]
             ).map(([out, lbl]) => (
-              <span key={out} className="inline-flex items-center gap-1.5 text-[#c3cbe0]">
+              <span key={out} className="inline-flex items-center gap-1.5 text-ink">
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: OUTCOME_COLORS[out] }} />
                 {lbl}
               </span>
             ))}
-            <span className="ml-auto inline-flex items-center gap-1 text-amber-300">
+            <span className="ml-auto inline-flex items-center gap-1 text-amber-ink">
               <Trophy className="h-3 w-3" /> ★ = Host
             </span>
           </>
         )}
       </div>
-      <p className="text-[10px] text-[#8c95b2]">Football associations · European frontiers use regional period snapshots.
+      <p className="text-[10px] text-muted">Football associations · European frontiers use regional period snapshots.
         {' '}<a className="underline" href="./boundaries/SOURCES.txt" target="_blank" rel="noreferrer">Map sources and dates</a>
       </p>
     </div>

@@ -45,12 +45,12 @@ const ROW_STYLE: Record<RowHighlightKind, string> = {
 };
 
 const QUAL_CELL_TEXT: Record<RowHighlightKind, string> = {
-  DIRECT: 'text-emerald-300',
-  PLAYOFF: 'text-sky-300',
-  UNL_PLAYOFF: 'text-violet-300',
-  BUBBLE: 'text-amber-300',
-  RELEGATED: 'text-rose-300',
-  NONE: 'text-[#6c7596]',
+  DIRECT: 'text-emerald-ink',
+  PLAYOFF: 'text-sky-ink',
+  UNL_PLAYOFF: 'text-accent-ink',
+  BUBBLE: 'text-amber-ink',
+  RELEGATED: 'text-rose-ink',
+  NONE: 'text-muted',
 };
 
 const LEGEND_DOT: Record<Exclude<RowHighlightKind, 'NONE'>, string> = {
@@ -140,13 +140,13 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
       }`}
     >
       <div className="fm-header-bar flex flex-wrap items-center justify-between gap-2 px-3.5 py-2">
-        <h3 className="text-xs font-bold text-white">{title}</h3>
-        <span className="text-[10px] font-semibold text-[#9b82ff]">{ruleHint}</span>
+        <h3 className="text-xs font-bold text-heading">{title}</h3>
+        <span className="text-[10px] font-semibold text-accent-ink">{ruleHint}</span>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-[11px]">
-          <thead className="border-b border-[#2a3147] bg-[#141724]/80 text-[10px] uppercase text-[#8c95b2]">
+          <thead className="border-b border-line bg-inset/80 text-[10px] uppercase text-muted">
             <tr>
               <th className="w-9 px-1.5 py-1.5 text-center">Pos</th>
               <th className="px-2 py-1.5">Team</th>
@@ -165,7 +165,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                   return (
                     <th
                       key={`h2h_hdr_${opp.nationId}`}
-                      className={`border-l border-[#23293d] ${h2hPad} text-center`}
+                      className={`border-l border-line ${h2hPad} text-center`}
                       title={oppNat?.name ?? opp.nationId}
                     >
                       <div className="flex justify-center">
@@ -177,7 +177,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
               {showH2HMatrix && dnp.map(id=><th key={id} className="text-center"><NationFlag nation={nations[id]} year={year} size="xs"/></th>)}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#23293d]">
+          <tbody className="divide-y divide-line">
             {standings.map((row, idx) => {
               const nat = nations[row.nationId];
               const outcome = getRowOutcome(row.nationId, idx, standings.length);
@@ -192,24 +192,24 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                   key={row.nationId}
                   className={
                     isSelected
-                      ? 'bg-[#7c5cff]/25 ring-1 ring-inset ring-[#7c5cff]'
+                      ? 'bg-accent/25 ring-1 ring-inset ring-accent'
                       : ROW_STYLE[outcome.kind]
                   }
                 >
                   <td className="whitespace-nowrap px-1.5 py-1.5 text-center font-mono-num">
                     <div className="inline-flex items-center gap-0.5">
-                      <span className="font-bold text-[#c3cbe0]">{idx + 1}</span>
+                      <span className="font-bold text-ink">{idx + 1}</span>
                       {maxPlayedMd >= 2 && (
                         rankDelta > 0 ? (
                           <span title={`Up ${rankDelta}`} className="inline-flex">
-                            <ArrowUp className="h-2.5 w-2.5 text-emerald-400" />
+                            <ArrowUp className="h-2.5 w-2.5 text-emerald-ink" />
                           </span>
                         ) : rankDelta < 0 ? (
                           <span title={`Down ${Math.abs(rankDelta)}`} className="inline-flex">
-                            <ArrowDown className="h-2.5 w-2.5 text-rose-400" />
+                            <ArrowDown className="h-2.5 w-2.5 text-rose-ink" />
                           </span>
                         ) : (
-                          <Minus className="h-2 w-2 text-[#4c5573]" />
+                          <Minus className="h-2 w-2 text-muted" />
                         )
                       )}
                     </div>
@@ -218,25 +218,25 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                     <button
                       type="button"
                       onClick={() => onClickNation(row.nationId)}
-                      className="flex items-center gap-1.5 text-left font-semibold text-white hover:text-[#b4a3ff]"
+                      className="flex items-center gap-1.5 text-left font-semibold text-heading hover:text-accent-ink"
                     >
                       <NationFlag nation={nat} year={year} size="xs" />
                       <span className="max-w-[125px] truncate">{nat?.name ?? row.nationId}</span>
                     </button>
-                    {history && <details className="mt-1 max-w-56 text-[10px] text-slate-300">
+                    {history && <details className="mt-1 max-w-56 text-[10px] text-ink">
                       <summary className="cursor-pointer">Historical qualification</summary>
                       {history.note} <a href={history.source} target="_blank" rel="noreferrer" className="underline">RSSSF</a>
                     </details>}
                   </td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#c3cbe0]">{row.played}</td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.won}</td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.drawn}</td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.lost}</td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.gf}</td>
-                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-[#8c95b2]">{row.ga}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-ink">{row.played}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-muted">{row.won}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-muted">{row.drawn}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-muted">{row.lost}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-muted">{row.gf}</td>
+                  <td className="whitespace-nowrap px-1 py-1.5 text-center font-mono-num text-muted">{row.ga}</td>
                   <td
                     className={`whitespace-nowrap px-1 py-1.5 text-center font-mono-num ${
-                      row.gd > 0 ? 'text-emerald-300' : row.gd < 0 ? 'text-rose-300' : 'text-[#8c95b2]'
+                      row.gd > 0 ? 'text-emerald-ink' : row.gd < 0 ? 'text-rose-ink' : 'text-muted'
                     }`}
                   >
                     {usesGoalAvg
@@ -245,7 +245,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                         ? `+${row.gd}`
                         : row.gd}
                   </td>
-                  <td className="whitespace-nowrap px-1.5 py-1.5 text-center font-mono-num font-extrabold text-white">
+                  <td className="whitespace-nowrap px-1.5 py-1.5 text-center font-mono-num font-extrabold text-heading">
                     {row.points}
                   </td>
                   <td className={`px-2 py-1.5 text-[10px] font-semibold ${QUAL_CELL_TEXT[outcome.kind]}`}>
@@ -271,12 +271,12 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       return (
                         <td
                           key={`h2h_${row.nationId}_${opp.nationId}`}
-                          className={`whitespace-nowrap border-l border-[#23293d] text-center font-mono-num text-[10px] ${
+                          className={`whitespace-nowrap border-l border-line text-center font-mono-num text-[10px] ${
                             isSelf
-                              ? `bg-[#111420] ${h2hPad} text-[#4c5573]`
+                              ? `bg-canvas ${h2hPad} text-muted`
                               : cell && onSelectMatch
                                 ? 'p-0'
-                                : `${h2hPad} ${score === '·' ? 'text-[#4c5573]' : 'font-semibold text-[#d9def0]'}`
+                                : `${h2hPad} ${score === '·' ? 'text-muted' : 'font-semibold text-heading'}`
                           }`}
                         >
                           {!isSelf && cell && onSelectMatch ? (
@@ -286,10 +286,10 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                               title={tooltip}
                               className={`block w-full h-full ${h2hPad} transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#6b5ce7]/30 font-semibold text-white ring-1 ring-inset ring-[#8b7ef5]'
+                                  ? 'bg-accent/30 font-semibold text-heading ring-1 ring-inset ring-accent'
                                   : score === '·'
-                                    ? 'text-[#4c5573] hover:bg-[#232942] hover:text-[#a8b2d1]'
-                                    : 'font-semibold text-[#d9def0] hover:bg-[#232942] hover:text-white'
+                                    ? 'text-muted hover:bg-raised hover:text-muted'
+                                    : 'font-semibold text-heading hover:bg-raised hover:text-heading'
                               }`}
                             >
                               {score}
@@ -304,7 +304,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                 </tr>
               );
             })}
-            {dnp.map((id,i)=><tr key={'dnp_'+id} className="border-t border-[#2a3147] text-slate-400">
+            {dnp.map((id,i)=><tr key={'dnp_'+id} className="border-t border-line text-muted">
               <td className="text-center">{standings.length+i+1}</td><td className="px-2 py-1.5">{nations[id]?.name ?? id}</td>
               {Array.from({length:8},(_,col)=><td key={col} className="text-center">0</td>)}
               <td>{group.suspendedIds?.includes(id)?'Disqualified':annulled.includes(id)?'Results annulled':'Withdrawn'}</td>
@@ -315,7 +315,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
       </div>
 
       {annotations.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 border-t border-[#23293d] bg-[#141724]/60 px-3.5 py-1.5 text-[10px] text-[#98a1be]">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line bg-inset/60 px-3.5 py-1.5 text-[10px] text-muted">
           {annotations.map((ann) => (
             <span key={`${ann.kind}_${ann.text}`} className="inline-flex items-center gap-1.5">
               <span className={`h-2 w-2 rounded-full ${LEGEND_DOT[ann.kind]}`} />

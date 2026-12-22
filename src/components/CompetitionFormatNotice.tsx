@@ -11,11 +11,11 @@ const structures:Record<FinalsFormatType,string> = {
   SECOND_GROUP_STAGE_2X4:'Groups → 2 groups of 4 → final', SECOND_GROUP_STAGE_4X3:'Groups → 4 groups of 3 → semifinals',
   WINNERS_TO_FINAL:'Group winners → final', SWISS_LEAGUE:'Swiss league → knockout rounds'
 };
-const button = 'min-h-11 rounded-md border border-violet-400 bg-[#33304f] px-3 py-2 text-sm font-semibold text-white hover:bg-[#494361] focus-visible:outline-2';
+const button = 'fm-btn min-h-11';
 function FieldCard({label,field,note}:{label:string;field:Field;note?:string}) {
   const detail = field.format==='STANDARD_GROUPS' && field.size===32 ? '8 groups of 4 → round of 16' :
     field.format==='STANDARD_GROUPS' && field.size===48 ? '12 groups of 4 → round of 32' : structures[field.format];
-  return <div className="rounded-md bg-[#131624] p-3"><p className="text-xs text-slate-300">{label}</p>
+  return <div className="rounded-md bg-inset p-3"><p className="text-xs text-ink">{label}</p>
     <strong>{field.size} teams</strong><div aria-hidden="true" className="my-2 grid max-w-32 grid-cols-8 gap-1">
       {Array.from({length:field.size},(_,i)=><i key={i} className="h-1.5 rounded bg-violet-400"/>)}</div>
     <p className="text-xs">{note ?? detail}</p></div>;
@@ -79,7 +79,7 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   return <section className="my-2" aria-label={year+' '+label+' format'}>
     <button type="button" className={button} onClick={()=>{setOptions(false);dialog.current?.showModal();}}>
       {changed?'Review format change':'Competition format'} · {year} · {selected.size} teams</button>
-    <dialog ref={dialog} aria-label={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-violet-400 bg-[#1b2032] p-4 text-slate-100 shadow-xl backdrop:bg-black/75">
+    <dialog ref={dialog} aria-label={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-violet-400 bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
       <div className="mb-4 flex items-center justify-between gap-2"><h3 className="font-bold">{year} {label} · Format</h3>
         <button type="button" className={button} onClick={()=>dialog.current?.close()}>Close</button></div>
       <div className="grid grid-cols-2 gap-2"><FieldCard label="Current format" field={current} note={league?leagueNote(currentEra):invitations?'Invitations · open groups':undefined}/><FieldCard label="Edition proposal" field={proposed} note={league?leagueNote(leagueEra(year)):invitations?'Invitations · open groups':undefined}/></div>

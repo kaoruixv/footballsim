@@ -547,7 +547,7 @@ export const NationFlag: React.FC<NationFlagProps> = ({
   if (!nation) {
     return (
       <span
-        className={`inline-block shrink-0 rounded-[2px] border border-[#2a3147] bg-[#141724] ${sizeClass} ${className}`}
+        className={`inline-block shrink-0 rounded-[2px] border border-line bg-inset ${sizeClass} ${className}`}
       />
     );
   }
@@ -556,7 +556,7 @@ export const NationFlag: React.FC<NationFlagProps> = ({
   if (customSvg) {
     return (
       <span
-        className={`inline-flex shrink-0 overflow-hidden rounded-[2px] border border-white/15 bg-[#0f1119] ${sizeClass} ${className}`}
+        className={`inline-flex shrink-0 overflow-hidden rounded-[2px] border border-white/15 bg-canvas ${sizeClass} ${className}`}
         title={nation.name}
       >
         {customSvg}
@@ -577,7 +577,7 @@ export const NationFlag: React.FC<NationFlagProps> = ({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-[2px] border border-white/15 bg-[#20263a] font-mono-num text-[8px] font-bold text-white ${sizeClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[2px] border border-white/15 bg-raised font-mono-num text-[8px] font-bold text-heading ${sizeClass} ${className}`}
       title={nation.name}
     >
       {nation.code.slice(0, 3)}

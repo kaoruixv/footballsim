@@ -12,7 +12,7 @@ export default function ReplayReport({tournament,zone,nations}:{
       <p>Historical · {f.historical}</p><p>Replay · {f.replay}</p></>
       : <p>{!report.covered ? 'No historical replay reference for this zone and edition.' :
         report.pending ? 'Recorded checkpoints agree so far. More results are pending.' : 'All recorded checkpoints agree.'}</p>}
-    {report.covered && <p className="text-slate-400">{report.checked} matching checkpoints{report.pending ? ' · Pending checkpoints remain' : ''}.
+    {report.covered && <p className="text-muted">{report.checked} matching checkpoints{report.pending ? ' · Pending checkpoints remain' : ''}.
       {' '}Coverage follows the available historical samples. Draws are checked before scores and standings within each round.</p>}
   </section>;
 }

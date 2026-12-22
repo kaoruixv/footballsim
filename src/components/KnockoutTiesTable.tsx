@@ -54,36 +54,36 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2a3147] bg-[#141724] px-3.5 py-2 text-[11px]">
-        <div className="flex items-center gap-2 text-[#c5b8ff]">
-          <Scale className="h-3.5 w-3.5 shrink-0 text-[#7c5cff]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-inset px-3.5 py-2 text-[11px]">
+        <div className="flex items-center gap-2 text-accent-ink">
+          <Scale className="h-3.5 w-3.5 shrink-0 text-accent-ink" />
           <span className="font-bold uppercase tracking-wider text-[10px]">
             {isSingleLegRound ? `Single-Leg Knockout Rules (${year})` : `Two-Legged Tiebreakers (${year})`}
           </span>
         </div>
-        <span className="font-medium text-[#c3cbe0]">
+        <span className="font-medium text-ink">
           {isSingleLegRound ? 'Single Match · Extra Time + Penalties if level' : ruleSummary}
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[#2a3147] bg-[#181c2b]">
+      <div className="overflow-x-auto rounded-lg border border-line bg-surface">
         <table className="w-full min-w-[600px] border-collapse text-xs">
           <thead>
-            <tr className="border-b border-[#2a3147] bg-[#141724] text-[10px] font-bold uppercase tracking-wider text-[#8c95b2]">
+            <tr className="border-b border-line bg-inset text-[10px] font-bold uppercase tracking-wider text-muted">
               <th className="px-3 py-2.5 text-right w-[31%]">Team 1</th>
-              <th className="border-x border-[#23293d] px-2.5 py-2.5 text-center w-[14%]">
+              <th className="border-x border-line px-2.5 py-2.5 text-center w-[14%]">
                 {isSingleLegRound ? 'Score' : 'Agg.'}
               </th>
               <th className="px-3 py-2.5 text-left w-[31%]">Team 2</th>
-              <th className="border-l border-[#23293d] px-2.5 py-2.5 text-center w-[12%]">
+              <th className="border-l border-line px-2.5 py-2.5 text-center w-[12%]">
                 {isSingleLegRound ? 'Match' : '1st leg'}
               </th>
               {!isSingleLegRound && (
-                <th className="border-l border-[#23293d] px-2.5 py-2.5 text-center w-[12%]">2nd leg</th>
+                <th className="border-l border-line px-2.5 py-2.5 text-center w-[12%]">2nd leg</th>
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#23293d]">
+          <tbody className="divide-y divide-line">
             {groups.map((g, gIdx) => {
               const leg1 = g.matches[0];
               const leg2 = g.matches[1];
@@ -190,9 +190,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
               }
               const path = g.name.match(/^(Path [A-Z]) ·/)?.[1];
               return (<React.Fragment key={g.name}>
-                {path && !groups[gIdx-1]?.name.startsWith(path+' ·') && <tr><th colSpan={5} className="bg-[#292741] px-3 py-2 text-left text-violet-200">{path}</th></tr>}
+                {path && !groups[gIdx-1]?.name.startsWith(path+' ·') && <tr><th colSpan={5} className="bg-raised px-3 py-2 text-left text-accent-ink">{path}</th></tr>}
                 {g.walkoverWinnerId ? <tr><td colSpan={5} className="px-3 py-3">{t1?.name} — {t2?.name} · Cancelled. {nations[g.walkoverWinnerId]?.name} advance by walkover. {year === 2022 && competitionType === 'WORLD_CUP' && g.nationIds.includes('russia') && 'Russia was suspended after group play. Its group results stand. Historically Poland advanced to the path final.'}</td></tr> :
-                <tr key={g.name} className="transition hover:bg-[#1e2336]/75">
+                <tr key={g.name} className="transition hover:bg-surface/75">
                   <td className="px-3 py-2 text-right">
                     {t1Id && (
                       <button
@@ -204,9 +204,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                         }
                         className={`inline-flex items-center justify-end gap-2 rounded px-1.5 py-0.5 text-right transition ${
                           t1SwapSelected
-                            ? 'bg-[#7c5cff]/25 ring-1 ring-[#7c5cff]'
+                            ? 'bg-accent/25 ring-1 ring-accent'
                             : swapMode
-                              ? 'border border-dashed border-[#3b4566] hover:border-[#7c5cff] hover:bg-[#7c5cff]/10'
+                              ? 'border border-dashed border-line hover:border-accent hover:bg-accent/10'
                               : 'hover:underline'
                         }`}
                       >
@@ -220,9 +220,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                           className={
                             bothPlayed
                               ? t1Won
-                                ? 'font-bold text-white'
-                                : 'font-normal text-[#7f88a6]'
-                              : 'font-semibold text-[#e6e9f2]'
+                                ? 'font-bold text-heading'
+                                : 'font-normal text-muted'
+                              : 'font-semibold text-heading'
                           }
                         >
                           {t1?.name ?? t1Id}
@@ -232,20 +232,20 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                     )}
                   </td>
 
-                  <td className="border-x border-[#23293d] bg-[#141724]/55 px-2.5 py-2 text-center font-mono-num">
+                  <td className="border-x border-line bg-inset/55 px-2.5 py-2 text-center font-mono-num">
                     {bothPlayed && aggT1 !== null && aggT2 !== null ? (
                       <div className="inline-flex flex-col items-center leading-tight">
-                        <span className="font-bold text-white">
+                        <span className="font-bold text-heading">
                           {aggT1}–{aggT2}
                         </span>
                         {aggNote && (
-                          <span className="mt-0.5 text-[10px] font-semibold text-amber-300">
+                          <span className="mt-0.5 text-[10px] font-semibold text-amber-ink">
                             {aggNote}
                           </span>
                         )}
                       </div>
                     ) : (
-                      <span className="text-[#5e6785]">vs</span>
+                      <span className="text-muted">vs</span>
                     )}
                   </td>
 
@@ -260,9 +260,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                         }
                         className={`inline-flex items-center gap-2 rounded px-1.5 py-0.5 text-left transition ${
                           t2SwapSelected
-                            ? 'bg-[#7c5cff]/25 ring-1 ring-[#7c5cff]'
+                            ? 'bg-accent/25 ring-1 ring-accent'
                             : swapMode
-                              ? 'border border-dashed border-[#3b4566] hover:border-[#7c5cff] hover:bg-[#7c5cff]/10'
+                              ? 'border border-dashed border-line hover:border-accent hover:bg-accent/10'
                               : 'hover:underline'
                         }`}
                       >
@@ -271,9 +271,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                           className={
                             bothPlayed
                               ? t2Won
-                                ? 'font-bold text-white'
-                                : 'font-normal text-[#7f88a6]'
-                              : 'font-semibold text-[#e6e9f2]'
+                                ? 'font-bold text-heading'
+                                : 'font-normal text-muted'
+                              : 'font-semibold text-heading'
                           }
                         >
                           {t2?.name ?? t2Id}
@@ -288,7 +288,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                     )}
                   </td>
 
-                  <td className="border-l border-[#23293d] px-2 py-2 text-center font-mono-num">
+                  <td className="border-l border-line px-2 py-2 text-center font-mono-num">
                     {leg1 && onSelectMatch ? (
                       <button
                         type="button"
@@ -296,23 +296,23 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                         title={`1st leg at ${t1?.name ?? 'Team 1'} — click to view / edit match report`}
                         className={`rounded px-2 py-0.5 transition ${
                           selectedMatchId === leg1.id
-                            ? 'bg-[#7c5cff]/25 font-bold text-white ring-1 ring-[#7c5cff]'
+                            ? 'bg-accent/25 font-bold text-heading ring-1 ring-accent'
                             : leg1Played
-                              ? 'font-semibold text-[#9fb4ff] hover:bg-[#23293d] hover:text-white'
-                              : 'text-[#68718f] hover:bg-[#23293d] hover:text-[#c3cbe0]'
+                              ? 'font-semibold text-accent-ink hover:bg-raised hover:text-heading'
+                              : 'text-muted hover:bg-raised hover:text-ink'
                         }`}
                       >
                         {leg1Played ? `${leg1T1}–${leg1T2}` : '–'}
                       </button>
                     ) : (
-                      <span className={leg1Played ? 'font-semibold text-[#9fb4ff]' : 'text-[#5e6785]'}>
+                      <span className={leg1Played ? 'font-semibold text-accent-ink' : 'text-muted'}>
                         {leg1Played ? `${leg1T1}–${leg1T2}` : '–'}
                       </span>
                     )}
                   </td>
 
                   {!isSingleLegRound && (
-                    <td className="border-l border-[#23293d] px-2 py-2 text-center font-mono-num">
+                    <td className="border-l border-line px-2 py-2 text-center font-mono-num">
                       {leg2 && onSelectMatch ? (
                         <button
                           type="button"
@@ -324,16 +324,16 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                           }
                           className={`rounded px-2 py-0.5 transition ${
                             selectedMatchId === leg2.id
-                              ? 'bg-[#7c5cff]/25 font-bold text-white ring-1 ring-[#7c5cff]'
+                              ? 'bg-accent/25 font-bold text-heading ring-1 ring-accent'
                               : leg2Played
-                                ? 'font-semibold text-[#9fb4ff] hover:bg-[#23293d] hover:text-white'
-                                : 'text-[#68718f] hover:bg-[#23293d] hover:text-[#c3cbe0]'
+                                ? 'font-semibold text-accent-ink hover:bg-raised hover:text-heading'
+                                : 'text-muted hover:bg-raised hover:text-ink'
                           }`}
                         >
                           {leg2Played ? `${leg2T1}–${leg2T2}` : '–'}
                         </button>
                       ) : (
-                        <span className={leg2Played ? 'font-semibold text-[#9fb4ff]' : 'text-[#5e6785]'}>
+                        <span className={leg2Played ? 'font-semibold text-accent-ink' : 'text-muted'}>
                           {leg2Played ? `${leg2T1}–${leg2T2}` : '–'}
                         </span>
                       )}
@@ -349,7 +349,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                 swapMode && swapSource?.kind === 'BYE' && swapSource.nationId === nid
               );
               return (
-                <tr key={`bye_${nid}`} className="bg-[#141724]/45 transition hover:bg-[#1e2336]/60">
+                <tr key={`bye_${nid}`} className="bg-inset/45 transition hover:bg-surface/60">
                   <td className="px-3 py-2 text-right">
                     <button
                       type="button"
@@ -360,9 +360,9 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                       }
                       className={`inline-flex items-center justify-end gap-2 rounded px-1.5 py-0.5 text-right transition ${
                         byeSwapSelected
-                          ? 'bg-[#7c5cff]/25 ring-1 ring-[#7c5cff]'
+                          ? 'bg-accent/25 ring-1 ring-accent'
                           : swapMode
-                            ? 'border border-dashed border-[#3b4566] hover:border-[#7c5cff] hover:bg-[#7c5cff]/10'
+                            ? 'border border-dashed border-line hover:border-accent hover:bg-accent/10'
                             : 'hover:underline'
                       }`}
                     >
@@ -370,19 +370,19 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                         className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"
                         title="Bye to Next Round"
                       />
-                      <span className="font-bold text-white">{nat?.name ?? nid}</span>
+                      <span className="font-bold text-heading">{nat?.name ?? nid}</span>
                       <NationFlag nation={nat} year={year} size="xs" />
                     </button>
                   </td>
-                  <td className="border-x border-[#23293d] bg-[#141724]/70 px-2.5 py-2 text-center">
-                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                  <td className="border-x border-line bg-inset/70 px-2.5 py-2 text-center">
+                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-ink">
                       Bye
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-left text-[#4d5672]">—</td>
-                  <td className="border-l border-[#23293d] px-2 py-2 text-center text-[#4d5672]">—</td>
+                  <td className="px-3 py-2 text-left text-muted">—</td>
+                  <td className="border-l border-line px-2 py-2 text-center text-muted">—</td>
                   {!isSingleLegRound && (
-                    <td className="border-l border-[#23293d] px-2 py-2 text-center text-[#4d5672]">—</td>
+                    <td className="border-l border-line px-2 py-2 text-center text-muted">—</td>
                   )}
                 </tr>
               );

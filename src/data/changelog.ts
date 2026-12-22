@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.8';
+export const CURRENT_APP_VERSION = 'Beta 0.7.9';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.9',date:'Dec 2026',title:'Light mode and match report controls',highlights:[
+    {tag:'UI',text:'Switch between light and dark on the start page or tournament toolbar. Your browser remembers your choice.'},
+    {tag:'UI',text:'Match playback, penalties, discipline and historical draw tools now share the tournament interface styling.'},
+  ]},
   {version:'Beta 0.7.8',date:'Dec 2026',title:'Competition formats across editions',highlights:[
     {tag:'UI',text:'Review finals fields and structures in the calendar. Keep a format for later editions or adopt the edition proposal.'},
     {tag:'ENGINE',text:'Custom Cups now have an optional national ratings and titles setting. Exhibition results stay in the tournament archive.'},

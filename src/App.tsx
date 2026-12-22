@@ -2146,7 +2146,7 @@ export default function App() {
           onClose={() => setShowUpdateLog(false)}
         />
         {toast && (
-          <div className="fixed bottom-4 right-4 z-50 rounded-md border border-[#7c5cff]/50 bg-[#181c2b] px-4 py-2 text-xs font-semibold text-white shadow-2xl">
+          <div className="fixed bottom-4 right-4 z-50 rounded-md border border-accent/50 bg-surface px-4 py-2 text-xs font-semibold text-heading shadow-2xl">
             {toast}
           </div>
         )}
@@ -2155,7 +2155,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0f1119] text-[#e6e9f2] lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-canvas text-heading lg:flex-row">
       <Sidebar
         activeScreen={activeScreen}
         setActiveScreen={setActiveScreen}
@@ -2380,7 +2380,7 @@ export default function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 rounded-md border border-[#7c5cff]/50 bg-[#181c2b] px-4 py-2 text-xs font-semibold text-white shadow-2xl">
+        <div className="fixed bottom-4 right-4 z-50 rounded-md border border-accent/50 bg-surface px-4 py-2 text-xs font-semibold text-heading shadow-2xl">
           {toast}
         </div>
       )}

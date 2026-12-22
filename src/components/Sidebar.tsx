@@ -96,17 +96,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-[#2a3147] bg-[#141724] lg:w-56 lg:border-b-0 lg:border-r">
+    <aside className="flex w-full shrink-0 flex-col border-b border-line bg-inset lg:w-56 lg:border-b-0 lg:border-r">
       {/* Brand Block */}
-      <div className="flex items-center gap-2.5 border-b border-[#2a3147] px-4 py-3.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#7c5cff] text-white shadow-sm">
+      <div className="flex items-center gap-2.5 border-b border-line px-4 py-3.5">
+        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-white shadow-sm">
           <Shield className="h-4 w-4" />
         </div>
         <div className="min-w-0">
-          <div className="truncate text-xs font-extrabold uppercase tracking-wider text-white">
+          <div className="truncate text-xs font-extrabold uppercase tracking-wider text-heading">
             Chronicle Pitch
           </div>
-          <div className="text-[10px] font-medium text-[#8c95b2]">
+          <div className="text-[10px] font-medium text-muted">
             Alt Football Manager
           </div>
         </div>
@@ -122,23 +122,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => setActiveScreen(item.id)}
               className={`relative flex shrink-0 items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold transition lg:px-3 lg:py-2 ${
                 active
-                  ? 'bg-[#20263a] text-white'
-                  : 'text-[#8c95b2] hover:bg-[#1a1f30] hover:text-[#e6e9f2]'
+                  ? 'bg-raised text-heading'
+                  : 'text-muted hover:bg-surface hover:text-heading'
               }`}
             >
               {active && (
-                <span className="absolute bottom-1 left-0 top-1 hidden w-0.5 rounded-r bg-[#7c5cff] lg:block" />
+                <span className="absolute bottom-1 left-0 top-1 hidden w-0.5 rounded-r bg-accent lg:block" />
               )}
               <span className="flex items-center gap-2.5">
-                <span className={active ? 'text-[#9b82ff]' : ''}>{item.icon}</span>
+                <span className={active ? 'text-accent-ink' : ''}>{item.icon}</span>
                 <span>{item.label}</span>
               </span>
               {item.badge && (
                 <span
                   className={`rounded px-1.5 py-0.5 font-mono-num text-[10px] font-bold ${
                     item.badge === 'LIVE'
-                      ? 'bg-emerald-500/20 text-emerald-300'
-                      : 'bg-[#28304a] text-[#a9b2ce]'
+                      ? 'bg-emerald-500/20 text-emerald-ink'
+                      : 'bg-raised text-muted'
                   }`}
                 >
                   {item.badge}
@@ -150,32 +150,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {/* Footer Info & Update Logs */}
-      <div className="border-t border-[#2a3147] p-2.5 lg:p-3">
+      <div className="border-t border-line p-2.5 lg:p-3">
         {onOpenUpdateLogs && (
           <button
             type="button"
             onClick={onOpenUpdateLogs}
-            className="mb-2 flex w-full items-center justify-between gap-2 rounded-md border border-[#2a3147] bg-[#181c2b] px-2.5 py-1.5 text-xs font-semibold text-[#c3cbe0] transition hover:border-[#7c5cff] hover:text-white"
+            className="mb-2 flex w-full items-center justify-between gap-2 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-heading"
           >
             <span className="flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#9b82ff]" />
+              <Sparkles className="h-3.5 w-3.5 text-accent-ink" />
               <span>Update Logs</span>
             </span>
             <span className="flex items-center gap-1">
               {hasUnreadUpdates && (
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-300">
+                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-ink">
                   NEW
                 </span>
               )}
               {currentVersion && (
-                <span className="font-mono-num text-[10px] text-[#707999]">
+                <span className="font-mono-num text-[10px] text-muted">
                   {formatVersionBadge(currentVersion)}
                 </span>
               )}
             </span>
           </button>
         )}
-        <div className="hidden text-[10px] text-[#707999] lg:block">
+        <div className="hidden text-[10px] text-muted lg:block">
           <div>211 FIFA Members · 29 Historical</div>
           <div className="mt-0.5">13 Official Competitions</div>
         </div>

@@ -268,17 +268,17 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#2a3147] bg-[#141724] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#2a3147] bg-[#181c2b] px-5 py-3.5">
+      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-line bg-inset shadow-2xl">
+        <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7c5cff]/20 text-[#b49eff]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/20 text-accent-ink">
               <Trophy className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-heading">
                 Custom Tournament &amp; Template Builder (Up to 128 Teams)
               </h2>
-              <p className="text-[11px] text-[#8c95b2]">
+              <p className="text-[11px] text-muted">
                 Design 4–128 team cups, custom confederation qualifiers, Swiss leagues, or recurring calendar competitions
               </p>
             </div>
@@ -286,19 +286,19 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[#8c95b2] hover:bg-[#23293d] hover:text-white"
+            className="rounded-md p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex items-center justify-between border-b border-[#23293d] bg-[#121521] px-5 py-2">
+        <div className="flex items-center justify-between border-b border-line bg-canvas px-5 py-2">
           <div className="flex gap-1.5">
             <button
               type="button"
               onClick={() => setTab('BUILDER')}
               className={`rounded px-3 py-1 text-xs font-bold transition ${
-                tab === 'BUILDER' ? 'bg-[#7c5cff] text-white' : 'text-[#8c95b2] hover:text-white'
+                tab === 'BUILDER' ? 'bg-accent text-white' : 'text-muted hover:text-white'
               }`}
             >
               Template Builder
@@ -307,7 +307,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
               type="button"
               onClick={() => setTab('LIBRARY')}
               className={`rounded px-3 py-1 text-xs font-bold transition ${
-                tab === 'LIBRARY' ? 'bg-[#7c5cff] text-white' : 'text-[#8c95b2] hover:text-white'
+                tab === 'LIBRARY' ? 'bg-accent text-white' : 'text-muted hover:text-white'
               }`}
             >
               Saved &amp; Starter Templates ({savedTemplates.length + STARTER_CUSTOM_TEMPLATES.length})
@@ -317,12 +317,12 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1 rounded border border-[#2a3147] bg-[#181c2b] px-2.5 py-1 font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white"
+              className="inline-flex items-center gap-1 rounded border border-line bg-surface px-2.5 py-1 font-semibold text-ink hover:border-accent hover:text-heading"
             >
               <Download className="h-3 w-3" />
               Export JSON
             </button>
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#2a3147] bg-[#181c2b] px-2.5 py-1 font-semibold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white">
+            <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-line bg-surface px-2.5 py-1 font-semibold text-ink hover:border-accent hover:text-heading">
               <Upload className="h-3 w-3" />
               Import JSON
               <input
@@ -340,7 +340,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
         <div className="flex-1 overflow-y-auto p-5">
           {importError && (
-            <div className="mb-3 rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+            <div className="mb-3 rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-ink">
               {importError}
             </div>
           )}
@@ -349,18 +349,18 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
             <div className="space-y-4">
               <div className="grid gap-3 md:grid-cols-4">
                 <div className="md:col-span-2">
-                  <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                  <label className="mb-1 block text-[11px] font-bold text-muted">
                     Tournament Name
                   </label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 text-xs font-semibold text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="w-full rounded-md border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-heading focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                  <label className="mb-1 block text-[11px] font-bold text-muted">
                     Short Code
                   </label>
                   <input
@@ -368,17 +368,17 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     maxLength={6}
                     value={shortLabel}
                     onChange={(e) => setShortLabel(e.target.value.toUpperCase())}
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-3 py-1.5 font-mono-num text-xs font-bold uppercase text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="w-full rounded-md border border-line bg-canvas px-3 py-1.5 font-mono-num text-xs font-bold uppercase text-heading focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                  <label className="mb-1 block text-[11px] font-bold text-muted">
                     Finals Team Count
                   </label>
                   <select
                     value={teamCount}
                     onChange={(e) => setTeamCount(Number(e.target.value) as TournamentSize)}
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-2.5 py-1.5 font-mono-num text-xs font-bold text-white focus:border-[#7c5cff] focus:outline-none"
+                    className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 font-mono-num text-xs font-bold text-heading focus:border-accent focus:outline-none"
                   >
                     {CUSTOM_SIZES.map((sz) => (
                       <option key={sz} value={sz}>
@@ -391,7 +391,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
               <div className="grid gap-3 md:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                  <label className="mb-1 block text-[11px] font-bold text-muted">
                     Finals Format
                   </label>
                   <select
@@ -401,7 +401,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                         e.target.value as 'STANDARD_GROUPS' | 'STRAIGHT_KNOCKOUT' | 'SWISS_LEAGUE'
                       )
                     }
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-2.5 py-1.5 text-xs font-semibold text-white"
+                    className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold text-heading"
                   >
                     <option value="STANDARD_GROUPS">Group Stage + Knockouts</option>
                     <option value="STRAIGHT_KNOCKOUT">Straight Knockout (Up to R128)</option>
@@ -411,13 +411,13 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
 
                 {finalsFormat === 'STANDARD_GROUPS' && (
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                    <label className="mb-1 block text-[11px] font-bold text-muted">
                       Teams per Group
                     </label>
                     <select
                       value={validGroupSizes.includes(groupSize) ? groupSize : validGroupSizes[0] ?? 4}
                       onChange={(e) => setGroupSize(Number(e.target.value) as 3 | 4 | 6 | 8)}
-                      className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-2.5 py-1.5 text-xs font-semibold text-white"
+                      className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold text-heading"
                     >
                       {(validGroupSizes.length > 0 ? validGroupSizes : [4]).map((gs) => (
                         <option key={gs} value={gs}>
@@ -429,7 +429,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 )}
 
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-[#8c95b2]">
+                  <label className="mb-1 block text-[11px] font-bold text-muted">
                     Calendar Recurrence
                   </label>
                   <select
@@ -437,7 +437,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     onChange={(e) =>
                       setCycleYears(e.target.value === 'ONCE' ? null : Number(e.target.value))
                     }
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] px-2.5 py-1.5 text-xs font-semibold text-white"
+                    className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold text-heading"
                   >
                     <option value="ONCE">One-Off Cup (Launch Only)</option>
                     <option value="2">Every 2 Years (from {currentYear})</option>
@@ -447,10 +447,10 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5 space-y-3">
+              <div className="rounded-lg border border-line bg-surface p-3.5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
-                    <Globe2 className="h-3.5 w-3.5 text-sky-400" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-heading">
+                    <Globe2 className="h-3.5 w-3.5 text-sky-ink" />
                     Participant Pool ({poolCount} Eligible Active Nations)
                   </div>
                   <div className="flex gap-1.5">
@@ -467,8 +467,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                         onClick={() => setEligibilityMode(mode)}
                         className={`rounded px-2.5 py-1 text-[11px] font-bold ${
                           eligibilityMode === mode
-                            ? 'bg-[#7c5cff] text-white'
-                            : 'bg-[#141724] text-[#8c95b2] hover:text-white'
+                            ? 'bg-accent text-white'
+                            : 'bg-inset text-muted hover:text-heading'
                         }`}
                       >
                         {lbl}
@@ -492,8 +492,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                           }
                           className={`rounded border px-3 py-1 text-xs font-bold transition ${
                             on
-                              ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                              : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                              ? 'border-sky-400 bg-sky-500/20 text-sky-ink'
+                              : 'border-line bg-inset text-muted'
                           }`}
                         >
                           {c}
@@ -507,31 +507,31 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <div className="relative flex-1">
-                        <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+                        <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
                         <input
                           type="text"
                           placeholder="Search active nations..."
                           value={nationSearch}
                           onChange={(e) => setNationSearch(e.target.value)}
-                          className="w-full rounded border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-3 text-xs text-white"
+                          className="w-full rounded border border-line bg-canvas py-1.5 pl-8 pr-3 text-xs text-heading"
                         />
                       </div>
                       <button
                         type="button"
                         onClick={() => setCustomNationIds(activeNations.slice(0, teamCount).map((n) => n.id))}
-                        className="rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1.5 text-[11px] font-semibold text-[#c3cbe0] hover:text-white"
+                        className="rounded border border-line bg-inset px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:text-heading"
                       >
                         Top {teamCount}
                       </button>
                       <button
                         type="button"
                         onClick={() => setCustomNationIds([])}
-                        className="rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1.5 text-[11px] font-semibold text-[#8c95b2] hover:text-white"
+                        className="rounded border border-line bg-inset px-2.5 py-1.5 text-[11px] font-semibold text-muted hover:text-heading"
                       >
                         Clear
                       </button>
                     </div>
-                    <div className="flex max-h-36 flex-wrap gap-1 overflow-y-auto rounded border border-[#23293d] bg-[#0f1119] p-2">
+                    <div className="flex max-h-36 flex-wrap gap-1 overflow-y-auto rounded border border-line bg-canvas p-2">
                       {filteredNations.map((n) => {
                         const sel = customNationIds.includes(n.id);
                         return (
@@ -545,8 +545,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                             }
                             className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] ${
                               sel
-                                ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                                : 'border-[#2a3147] bg-[#141724] text-[#8c95b2] hover:text-white'
+                                ? 'border-emerald-400 bg-emerald-500/20 text-emerald-ink'
+                                : 'border-line bg-inset text-muted hover:text-heading'
                             }`}
                           >
                             <NationFlag nation={n} year={currentYear} size="xs" />
@@ -560,8 +560,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
               </div>
 
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5 space-y-2.5">
-                  <label className="flex cursor-pointer items-center justify-between text-xs font-bold text-white">
+                <div className="rounded-lg border border-line bg-surface p-3.5 space-y-2.5">
+                  <label className="flex cursor-pointer items-center justify-between text-xs font-bold text-heading">
                     <span>Run Qualification Campaign (if pool &gt; Finals size)</span>
                     <input
                       type="checkbox"
@@ -570,13 +570,13 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                       className="h-4 w-4 accent-[#7c5cff]"
                     />
                   </label>
-                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-white">
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-heading">
                     Count results toward national Elo, prestige and title totals
                     <input type="checkbox" checked={affectRatings} onChange={e=>setAffectRatings(e.target.checked)} />
                   </label>
                   {hasQualifications && eligibilityMode !== 'CUSTOM_NATIONS' && (
-                    <div className="space-y-2 border-t border-[#23293d] pt-2">
-                      <label className="flex cursor-pointer items-center gap-2 text-[11px] text-[#c3cbe0]">
+                    <div className="space-y-2 border-t border-line pt-2">
+                      <label className="flex cursor-pointer items-center gap-2 text-[11px] text-ink">
                         <input
                           type="checkbox"
                           checked={useCustomConfSlots}
@@ -588,8 +588,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                       {useCustomConfSlots && (
                         <div className="grid grid-cols-3 gap-1.5">
                           {ALL_CONFS.map((c) => (
-                            <div key={c} className="flex items-center justify-between rounded border border-[#2a3147] bg-[#0f1119] px-2 py-1 text-[10px]">
-                              <span className="font-bold text-[#8c95b2]">{c}</span>
+                            <div key={c} className="flex items-center justify-between rounded border border-line bg-canvas px-2 py-1 text-[10px]">
+                              <span className="font-bold text-muted">{c}</span>
                               <input
                                 type="number"
                                 min={0}
@@ -601,7 +601,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                                     [c]: Math.max(0, Number(e.target.value) || 0),
                                   }))
                                 }
-                                className="w-10 bg-transparent text-right font-mono-num font-bold text-white focus:outline-none"
+                                className="w-10 bg-transparent text-right font-mono-num font-bold text-heading focus:outline-none"
                               />
                             </div>
                           ))}
@@ -611,16 +611,16 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   )}
                 </div>
 
-                <div className="rounded-lg border border-[#2a3147] bg-[#181c2b] p-3.5 space-y-2.5">
-                  <div className="text-xs font-bold text-white">Host Selection</div>
+                <div className="rounded-lg border border-line bg-surface p-3.5 space-y-2.5">
+                  <div className="text-xs font-bold text-heading">Host Selection</div>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setHostMode('AUTO_VOTE')}
                       className={`flex-1 rounded border py-1.5 text-[11px] font-bold ${
                         hostMode === 'AUTO_VOTE'
-                          ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
-                          : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                          ? 'border-accent bg-accent/20 text-heading'
+                          : 'border-line bg-inset text-muted'
                       }`}
                     >
                       Automatic Congress Vote
@@ -630,8 +630,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                       onClick={() => setHostMode('MANUAL')}
                       className={`flex-1 rounded border py-1.5 text-[11px] font-bold ${
                         hostMode === 'MANUAL'
-                          ? 'border-[#7c5cff] bg-[#7c5cff]/20 text-white'
-                          : 'border-[#2a3147] bg-[#141724] text-[#8c95b2]'
+                          ? 'border-accent bg-accent/20 text-heading'
+                          : 'border-line bg-inset text-muted'
                       }`}
                     >
                       Manual Host
@@ -641,7 +641,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     <select
                       value={manualHostId}
                       onChange={(e) => setManualHostId(e.target.value)}
-                      className="w-full rounded border border-[#2a3147] bg-[#0f1119] px-2.5 py-1.5 text-xs text-white"
+                      className="w-full rounded border border-line bg-canvas px-2.5 py-1.5 text-xs text-heading"
                     >
                       <option value="">Select Host Nation...</option>
                       {activeNations.map((n) => (
@@ -657,11 +657,11 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
           ) : (
             <div className="space-y-4">
               <div>
-                <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#8c95b2]">
+                <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">
                   Your Saved Templates ({savedTemplates.length})
                 </div>
                 {savedTemplates.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-[#2a3147] bg-[#181c2b]/40 p-4 text-center text-xs text-[#707999]">
+                  <div className="rounded-lg border border-dashed border-line bg-surface/40 p-4 text-center text-xs text-muted">
                     No saved templates yet. Build one or load a starter template below!
                   </div>
                 ) : (
@@ -669,16 +669,16 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                     {savedTemplates.map((tpl) => (
                       <div
                         key={tpl.id}
-                        className="flex flex-col justify-between rounded-lg border border-[#2a3147] bg-[#181c2b] p-3"
+                        className="flex flex-col justify-between rounded-lg border border-line bg-surface p-3"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-white">{tpl.name}</span>
-                            <span className="rounded bg-[#7c5cff]/20 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[#c7b8ff]">
+                            <span className="text-xs font-bold text-heading">{tpl.name}</span>
+                            <span className="rounded bg-accent/20 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-accent-ink">
                               {tpl.teamCount}T
                             </span>
                           </div>
-                          <div className="mt-1 text-[10px] text-[#8c95b2]">
+                          <div className="mt-1 text-[10px] text-muted">
                             {tpl.finalsFormat.replace(/_/g, ' ')} ·{' '}
                             {tpl.cycleYears ? `Every ${tpl.cycleYears}y` : 'One-Off'} ·{' '}
                             {tpl.hasQualifications ? 'Qualifiers ON' : 'Direct Finals'}
@@ -699,7 +699,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                           <button
                             type="button"
                             onClick={() => loadIntoBuilder(tpl)}
-                            className="rounded border border-[#2a3147] bg-[#141724] px-2 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:text-white"
+                            className="rounded border border-line bg-inset px-2 py-1 text-[11px] font-semibold text-ink hover:text-heading"
                           >
                             Edit
                           </button>
@@ -709,8 +709,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                               onClick={() => onToggleTemplateEnabled(tpl.id)}
                               className={`rounded border px-2 py-1 text-[11px] font-semibold ${
                                 tpl.enabled
-                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                                  : 'border-[#2a3147] bg-[#141724] text-[#707999]'
+                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-ink'
+                                  : 'border-line bg-inset text-muted'
                               }`}
                             >
                               {tpl.enabled ? 'Calendar ON' : 'Calendar OFF'}
@@ -719,7 +719,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteTemplate(tpl.id)}
-                            className="ml-auto rounded p-1 text-[#707999] hover:bg-rose-500/15 hover:text-rose-300"
+                            className="ml-auto rounded p-1 text-muted hover:bg-rose-500/15 hover:text-rose-ink"
                             title="Delete Template"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -732,7 +732,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
               </div>
 
               <div>
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-ink">
                   <Sparkles className="h-3.5 w-3.5" />
                   Starter Templates (96T / 128T &amp; Regional Cups)
                 </div>
@@ -740,16 +740,16 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   {STARTER_CUSTOM_TEMPLATES.map((tpl) => (
                     <div
                       key={tpl.id}
-                      className="flex flex-col justify-between rounded-lg border border-[#2a3147] bg-[#181c2b] p-3"
+                      className="flex flex-col justify-between rounded-lg border border-line bg-surface p-3"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-white">{tpl.name}</span>
-                          <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-amber-300">
+                          <span className="text-xs font-bold text-heading">{tpl.name}</span>
+                          <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-amber-ink">
                             {tpl.teamCount}T
                           </span>
                         </div>
-                        <div className="mt-1 text-[10px] text-[#8c95b2]">
+                        <div className="mt-1 text-[10px] text-muted">
                           {tpl.finalsFormat.replace(/_/g, ' ')} · {tpl.eligibilityMode.replace(/_/g, ' ')}
                         </div>
                       </div>
@@ -768,7 +768,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                         <button
                           type="button"
                           onClick={() => loadIntoBuilder({ ...tpl, firstYear: currentYear })}
-                          className="rounded border border-[#2a3147] bg-[#141724] px-2.5 py-1 text-[11px] font-semibold text-[#c3cbe0] hover:text-white"
+                          className="rounded border border-line bg-inset px-2.5 py-1 text-[11px] font-semibold text-ink hover:text-heading"
                         >
                           Customize
                         </button>
@@ -782,8 +782,8 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
         </div>
 
         {tab === 'BUILDER' && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2a3147] bg-[#181c2b] px-5 py-3">
-            <span className="text-[11px] text-[#8c95b2]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-5 py-3">
+            <span className="text-[11px] text-muted">
               {poolCount < 4
                 ? 'Select at least 4 active nations.'
                 : `${Math.min(teamCount, poolCount)} Finals teams · ${
@@ -799,7 +799,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   onSaveTemplate(tpl);
                   setTab('LIBRARY');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#2a3147] bg-[#141724] px-3 py-1.5 text-xs font-bold text-[#c3cbe0] hover:border-[#7c5cff] hover:text-white disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-inset px-3 py-1.5 text-xs font-bold text-ink hover:border-accent hover:text-heading disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Save to Calendar &amp; Library

@@ -81,11 +81,11 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
 
   return (
     <div className="space-y-4 p-4 lg:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#2a3147] bg-[#181c2b] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-4">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-[#9b82ff]" />
+          <BarChart3 className="h-4 w-4 text-accent-ink" />
           <div>
-            <h2 className="text-sm font-bold text-white">
+            <h2 className="text-sm font-bold text-heading">
               {state.currentYear}{' '}
               {sortBy === 'PRESTIGE'
                 ? 'FIFA World Prestige Rankings'
@@ -96,7 +96,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                     : 'FIFA World Elo Rankings'}{' '}
               ({rankedNations.length} Nations)
             </h2>
-            <p className="text-xs text-[#8c95b2]">
+            <p className="text-xs text-muted">
               {sortBy === 'UEFA_COEFF'
                 ? '40% latest cycle + 40% prior World Cup + 20% prior Euro average ranking points per game.'
                 : `Click any nation row to open its ${state.currentYear} squad, historical record, and trophy cabinet.`}
@@ -106,16 +106,16 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative w-56">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
             <input
               type="text"
               placeholder="Search nation or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-2.5 text-xs text-white focus:border-[#7c5cff] focus:outline-none"
+              className="w-full rounded-md border border-line bg-canvas py-1.5 pl-8 pr-2.5 text-xs text-heading focus:border-accent focus:outline-none"
             />
           </div>
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#8c95b2]">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted">
             <input
               type="checkbox"
               checked={showInactive}
@@ -135,8 +135,8 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
               onClick={() => setConfFilter(c)}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
                 confFilter === c
-                  ? 'bg-[#7c5cff] text-white'
-                  : 'border border-[#2a3147] bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                  ? 'bg-accent text-white'
+                  : 'border border-line bg-surface text-muted hover:text-heading'
               }`}
             >
               {c}
@@ -144,12 +144,12 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-1 rounded-md border border-[#2a3147] bg-[#181c2b] p-0.5 text-xs">
-          <span className="px-2 text-[10px] font-semibold uppercase text-[#707999]">Sort:</span>
+        <div className="flex items-center gap-1 rounded-md border border-line bg-surface p-0.5 text-xs">
+          <span className="px-2 text-[10px] font-semibold uppercase text-muted">Sort:</span>
           <button
             onClick={() => setSortBy('ELO')}
             className={`rounded px-2.5 py-1 font-semibold transition ${
-              sortBy === 'ELO' ? 'bg-[#7c5cff] text-white' : 'text-[#8c95b2] hover:text-white'
+              sortBy === 'ELO' ? 'bg-accent text-white' : 'text-muted hover:text-white'
             }`}
           >
             Elo
@@ -157,7 +157,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           <button
             onClick={() => setSortBy('FIFA')}
             className={`rounded px-2.5 py-1 font-semibold transition ${
-              sortBy === 'FIFA' ? 'bg-sky-500 text-slate-950' : 'text-[#8c95b2] hover:text-white'
+              sortBy === 'FIFA' ? 'bg-sky-500 text-slate-950' : 'text-muted hover:text-white'
             }`}
           >
             FIFA Pts
@@ -165,7 +165,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           <button
             onClick={() => setSortBy('UEFA_COEFF')}
             className={`rounded px-2.5 py-1 font-semibold transition ${
-              sortBy === 'UEFA_COEFF' ? 'bg-indigo-500 text-white' : 'text-[#8c95b2] hover:text-white'
+              sortBy === 'UEFA_COEFF' ? 'bg-indigo-500 text-heading' : 'text-muted hover:text-heading'
             }`}
           >
             UEFA Coeff
@@ -173,7 +173,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           <button
             onClick={() => setSortBy('PRESTIGE')}
             className={`rounded px-2.5 py-1 font-semibold transition ${
-              sortBy === 'PRESTIGE' ? 'bg-amber-500 text-slate-950' : 'text-[#8c95b2] hover:text-white'
+              sortBy === 'PRESTIGE' ? 'bg-amber-500 text-slate-950' : 'text-muted hover:text-white'
             }`}
           >
             Prestige
@@ -181,10 +181,10 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-[#2a3147] bg-[#181c2b]">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
         <div className="max-h-[68vh] overflow-y-auto">
           <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 z-10 border-b border-[#2a3147] bg-[#141724] text-[10px] font-bold uppercase text-[#707999]">
+            <thead className="sticky top-0 z-10 border-b border-line bg-inset text-[10px] font-bold uppercase text-muted">
               <tr>
                 <th className="px-3 py-2.5">Rk</th>
                 <th className="px-3 py-2.5">Nation</th>
@@ -199,58 +199,58 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                 <th className="px-3 py-2.5 text-right">Elo</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#23293d]">
+            <tbody className="divide-y divide-line">
               {rankedNations.map(({ nat, prestige, fifaPts, uefaPts }, i) => {
                 const totalTitles = (Object.values(nat.titles) as number[]).reduce((a, b) => a + b, 0);
                 return (
                   <tr
                     key={nat.id}
                     onClick={() => onInspectNation(nat.id)}
-                    className={`cursor-pointer transition hover:bg-[#20263a] ${
+                    className={`cursor-pointer transition hover:bg-raised ${
                       !nat.active ? 'opacity-50' : ''
                     }`}
                   >
-                    <td className="px-3 py-2 font-mono-num text-[#707999]">{i + 1}</td>
+                    <td className="px-3 py-2 font-mono-num text-muted">{i + 1}</td>
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-2">
                         <NationFlag nation={nat} year={state.currentYear} size="xs" />
-                        <span className="font-semibold text-white">{nat.name}</span>
+                        <span className="font-semibold text-heading">{nat.name}</span>
                         {nat.isHistorical && (
-                          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+                          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-ink">
                             HIST
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="px-2 py-2 font-mono-num text-[#8c95b2]">{nat.code}</td>
-                    <td className="px-2 py-2 text-[#8c95b2]">
+                    <td className="px-2 py-2 font-mono-num text-muted">{nat.code}</td>
+                    <td className="px-2 py-2 text-muted">
                       {getEffectiveConfederation(nat, state.currentYear)}
                     </td>
-                    <td className="px-2 py-2 font-mono-num text-[#8c95b2]">
+                    <td className="px-2 py-2 font-mono-num text-muted">
                       {nat.isHistorical
                         ? `${nat.foundedYear ?? nat.fifaJoinYear}–${nat.dissolvedYear ?? '?'}`
                         : nat.fifaJoinYear}
                     </td>
-                    <td className="px-2 py-2 text-center font-mono-num text-amber-300">
+                    <td className="px-2 py-2 text-center font-mono-num text-amber-ink">
                       {nat.titles.WORLD_CUP > 0 ? nat.titles.WORLD_CUP : '–'}
                     </td>
-                    <td className="px-2 py-2 text-center font-mono-num text-[#c3cbe0]">
+                    <td className="px-2 py-2 text-center font-mono-num text-ink">
                       {totalTitles > 0 ? totalTitles : '–'}
                     </td>
-                    <td className="px-2 py-2 text-right font-mono-num font-bold text-amber-300">
+                    <td className="px-2 py-2 text-right font-mono-num font-bold text-amber-ink">
                       {prestige}
                     </td>
                     {sortBy === 'FIFA' && (
-                      <td className="px-2 py-2 text-right font-mono-num font-bold text-sky-300">
+                      <td className="px-2 py-2 text-right font-mono-num font-bold text-sky-ink">
                         {fifaPts}
                       </td>
                     )}
                     {sortBy === 'UEFA_COEFF' && (
-                      <td className="px-2 py-2 text-right font-mono-num font-bold text-indigo-300">
+                      <td className="px-2 py-2 text-right font-mono-num font-bold text-accent-ink">
                         {uefaPts.toLocaleString('en-US')}
                       </td>
                     )}
-                    <td className="px-3 py-2 text-right font-mono-num font-bold text-emerald-300">
+                    <td className="px-3 py-2 text-right font-mono-num font-bold text-emerald-ink">
                       {nat.elo}
                     </td>
                   </tr>

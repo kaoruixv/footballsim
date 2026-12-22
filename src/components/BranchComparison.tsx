@@ -11,7 +11,7 @@ export function BranchComparison({ tournament, nations }: {
   const finalists = (t: Tournament) => t.status === 'QUALIFYING' ? undefined : t.participantIds;
   const current = finalists(tournament);
   const comparison = other && finalists(other);
-  return <details className="fm-panel p-2 text-xs">
+  return <details className="fm-disclosure">
     <summary className="cursor-pointer">Compare a saved branch</summary>
     <label className="mt-2 block">Choose an exported timeline
       <input className="ml-2" type="file" accept=".json" onChange={async e => {

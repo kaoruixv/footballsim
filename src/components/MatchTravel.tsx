@@ -8,7 +8,7 @@ import type { Match, Nation } from '../types';
 const projection = geoNaturalEarth1().scale(91).translate([250,123]);
 const path = geoPath(projection);
 const coastline = path(feature(land as never,land.objects.land as never)) ?? '';
-const colors = ['#62d6fa','#f9b870'];
+const colors = ['var(--color-sky-ink)','var(--color-amber-ink)'];
 
 export function MatchTravel({match, year, hosts, nations, strength}: {
   match: Match; year: number; hosts: string[]; nations: Record<string,Nation>; strength: number;
@@ -18,7 +18,7 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
   const destination: [number,number] = [stadium.lng,stadium.lat];
   const pin = projection(destination)!;
   const teams = [nations[match.homeId!],nations[match.awayId!]];
-  return <details className="rounded-md border border-[#343d54] bg-[#141724] p-3 text-xs">
+  return <details className="rounded-md border border-line bg-inset p-3 text-xs">
     <summary className="cursor-pointer font-semibold">Match travel · {stadium.city} · {year}</summary>
     <svg className="mx-auto max-h-48 w-full" viewBox="0 0 500 250" role="img" aria-label={'Team journeys to '+stadium.city}>
       <path d={coastline} fill="#35455e"/>
@@ -29,7 +29,7 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
         return <g key={team.id}><path d={path({type:'LineString',coordinates:[start,destination]}) ?? ''} stroke={colors[i]} fill="none" strokeWidth="1.7"/>
           <circle cx={point[0]} cy={point[1]} r="3" fill={colors[i]}><title>{team.name}</title></circle></g>;
       })}
-      <circle cx={pin[0]} cy={pin[1]} r="4" fill="white"><title>{stadium.city}</title></circle>
+      <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
     <p>{stadium.city} · {stadium.climate.toLowerCase().replace(/_/g,' ')} · {stadium.altitude.toLowerCase()} altitude tier</p>
     <table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
@@ -40,6 +40,6 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
         return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>{km.toLocaleString()}</td>
           {[-e.travelPenalty,-e.climatePenalty,-e.altitudePenalty,e.crowd,e.net].map((v,j)=><td key={j}>{v>0?'+'+v:v}</td>)}</tr>;
       })}</tbody></table>
-    <p className="text-[#aeb9cd]">Estimated direct distances from team bases. {match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>
+    <p className="text-ink">Estimated direct distances from team bases. {match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>
   </details>;
 }

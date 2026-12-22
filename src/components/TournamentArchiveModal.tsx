@@ -68,49 +68,49 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-[#2a3147] bg-[#141724] shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b border-[#2a3147] bg-[#181c2b] px-5 py-3.5">
+      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-line bg-inset shadow-2xl">
+        <div className="flex items-start justify-between gap-4 border-b border-line bg-surface px-5 py-3.5">
           <div>
-            <div className="flex items-center gap-2 text-xs text-[#8c95b2]">
-              <span className="rounded bg-[#7c5cff]/20 px-2 py-0.5 font-mono-num font-bold text-[#c5b8ff]">
+            <div className="flex items-center gap-2 text-xs text-muted">
+              <span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num font-bold text-accent-ink">
                 {t.year}
               </span>
               <span className="inline-flex flex-wrap items-center gap-1.5">
                 <span>{hostIds.length > 1 ? 'Co-Hosts:' : 'Host:'}</span>
                 {hostIds.map((hid, idx) => (
-                  <span key={hid} className="inline-flex items-center gap-1 text-white">
-                    {idx > 0 && <span className="text-[#707999]">/</span>}
+                  <span key={hid} className="inline-flex items-center gap-1 text-heading">
+                    {idx > 0 && <span className="text-muted">/</span>}
                     <NationFlag nation={nations[hid]} year={t.year} size="xs" />
                     <span>{nations[hid]?.name}</span>
                   </span>
                 ))}
                 <span>· {allMatches.length} Total Matches</span>
                 {t.drawMode === 'HISTORICAL_DRAW' && (
-                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-ink">
                     Historical Draw
                   </span>
                 )}
                 {(t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel) && (
-                  <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-sky-300">
+                  <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-sky-ink">
                     {t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel}
                   </span>
                 )}
               </span>
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-white">{t.name}</h2>
+            <h2 className="mt-1 text-xl font-extrabold text-heading">{t.name}</h2>
             {t.procedureNote && (
-              <p className="mt-1 text-[11px] text-[#8c95b2]">{t.procedureNote}</p>
+              <p className="mt-1 text-[11px] text-muted">{t.procedureNote}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="rounded p-1.5 text-[#8c95b2] hover:bg-[#20263a] hover:text-white"
+            className="rounded p-1.5 text-muted hover:bg-raised hover:text-heading"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1 border-b border-[#2a3147] bg-[#181c2b]/60 px-5 py-2">
+        <div className="flex flex-wrap gap-1 border-b border-line bg-surface/60 px-5 py-2">
           {(
             [
               ['SUMMARY', 'Summary & Awards'],
@@ -126,8 +126,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
               onClick={() => setTab(id as typeof tab)}
               className={`rounded px-3 py-1 text-xs font-semibold transition ${
                 tab === id
-                  ? 'bg-[#7c5cff] text-white'
-                  : 'text-[#8c95b2] hover:bg-[#20263a] hover:text-white'
+                  ? 'bg-accent text-white'
+                  : 'text-muted hover:bg-raised hover:text-heading'
               }`}
             >
               {label}
@@ -138,12 +138,12 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
         <div className="flex-1 overflow-y-auto p-5">
           {tab === 'SUMMARY' && (
             <div className="space-y-4">
-              <div className="rounded-lg border border-amber-500/40 bg-[#1c1b29] p-4">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase text-amber-300">
+              <div className="rounded-lg border border-amber-500/40 bg-surface p-4">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase text-amber-ink">
                   <Trophy className="h-4 w-4" />
                   Tournament Verdict
                 </div>
-                <h3 className="mt-1 flex items-center gap-2 text-xl font-extrabold text-white">
+                <h3 className="mt-1 flex items-center gap-2 text-xl font-extrabold text-heading">
                   {t.championId && (
                     <NationFlag nation={nations[t.championId]} year={t.year} size="md" />
                   )}
@@ -151,8 +151,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {t.goldenBoot && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
-                      <Award className="h-3.5 w-3.5 text-amber-400" />
+                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-ink">
+                      <Award className="h-3.5 w-3.5 text-amber-ink" />
                       Golden Boot: {t.goldenBoot.playerName}
                       <NationFlag
                         nation={nations[t.goldenBoot.nationId]}
@@ -163,8 +163,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     </span>
                   )}
                   {t.goldenBall && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                      <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                    <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-ink">
+                      <Sparkles className="h-3.5 w-3.5 text-emerald-ink" />
                       Golden Ball: {t.goldenBall.playerName}
                       <NationFlag
                         nation={nations[t.goldenBall.nationId]}
@@ -174,7 +174,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     </span>
                   )}
                 </div>
-                <ul className="mt-3 space-y-1 text-xs text-[#c3cbe0]">
+                <ul className="mt-3 space-y-1 text-xs text-ink">
                   {t.highlights.map((h, i) => (
                     <li key={i}>• {h}</li>
                   ))}
@@ -193,12 +193,12 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       <button
                         key={slot.label}
                         onClick={() => onInspectNation(slot.id!)}
-                        className="rounded-md border border-[#2a3147] bg-[#181c2b] p-3.5 text-left hover:border-[#7c5cff]"
+                        className="rounded-md border border-line bg-surface p-3.5 text-left hover:border-accent"
                       >
-                        <div className="text-[10px] font-bold uppercase text-[#8c95b2]">
+                        <div className="text-[10px] font-bold uppercase text-muted">
                           {slot.label}
                         </div>
-                        <div className="mt-1.5 flex items-center gap-2 text-base font-bold text-white">
+                        <div className="mt-1.5 flex items-center gap-2 text-base font-bold text-heading">
                           <NationFlag nation={nations[slot.id]} year={t.year} size="md" />
                           <span>{nations[slot.id].name}</span>
                         </div>
@@ -212,17 +212,17 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
           {tab === 'QUALS' && t.qualificationZones && (
             <div className="space-y-4">
               {t.qualificationFormatName && (
-                <div className="rounded-md border border-[#2a3147] bg-[#181c2b] px-3.5 py-2 text-xs">
-                  <span className="font-bold text-[#c5b8ff]">{t.qualificationFormatName}</span>
+                <div className="rounded-md border border-line bg-surface px-3.5 py-2 text-xs">
+                  <span className="font-bold text-accent-ink">{t.qualificationFormatName}</span>
                   {t.qualificationFormatDesc && (
-                    <span className="ml-2 text-[#8c95b2]">{t.qualificationFormatDesc}</span>
+                    <span className="ml-2 text-muted">{t.qualificationFormatDesc}</span>
                   )}
                 </div>
               )}
 
               {(t.playoffMatches ?? []).length > 0 && (
-                <div className="rounded-md border border-amber-500/40 bg-[#181c2b] p-3.5">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <div className="rounded-md border border-amber-500/40 bg-surface p-3.5">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-ink">
                     <Swords className="h-3.5 w-3.5" />
                     Qualification Playoff Bracket ({t.playoffSlots} Finals Spot
                     {(t.playoffSlots ?? 0) > 1 ? 's' : ''})
@@ -245,8 +245,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     }}
                     className={`rounded px-3 py-1.5 text-xs font-semibold ${
                       safeZoneIdx === idx
-                        ? 'bg-[#7c5cff] text-white'
-                        : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                        ? 'bg-accent text-white'
+                        : 'bg-surface text-muted hover:text-heading'
                     }`}
                   >
                     {z.name} ({z.directSlots ?? z.slots} direct
@@ -270,8 +270,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 return (
                   <div className="space-y-3">
                     {completedRounds.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 rounded border border-[#2a3147] bg-[#141724] px-3 py-2 text-[11px]">
-                        <span className="font-bold text-white mr-1">
+                      <div className="flex flex-wrap items-center gap-1.5 rounded border border-line bg-inset px-3 py-2 text-[11px]">
+                        <span className="font-bold text-heading mr-1">
                           {inspectedRound ? inspectedRound.label : z.roundLabel ?? z.name}
                         </span>
                         <div className="flex flex-wrap gap-1 ml-auto">
@@ -282,8 +282,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                               onClick={() => setInspectQualRoundIdx(crIdx)}
                               className={`rounded px-2 py-0.5 font-semibold ${
                                 inspectQualRoundIdx === crIdx
-                                  ? 'bg-[#7c5cff] text-white'
-                                  : 'text-[#8c95b2] hover:text-white'
+                                  ? 'bg-accent text-white'
+                                  : 'text-muted hover:text-heading'
                               }`}
                             >
                               R{cr.round}
@@ -295,7 +295,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                             className={`rounded px-2 py-0.5 font-semibold ${
                               inspectQualRoundIdx === null
                                 ? 'bg-emerald-500 text-slate-950'
-                                : 'text-[#8c95b2] hover:text-white'
+                                : 'text-muted hover:text-heading'
                             }`}
                           >
                             R{z.currentRound ?? 1} (Final)
@@ -321,10 +321,10 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     const standings = computeGroupStandings(g, nations, t.year, t.type, z.confederation);
                     const qSet = new Set(z.qualifiedIds);
                     return (
-                      <div key={g.name} className="rounded-md border border-[#2a3147] bg-[#181c2b] p-3">
-                        <h4 className="mb-2 text-xs font-bold text-white">{g.name}</h4>
+                      <div key={g.name} className="rounded-md border border-line bg-surface p-3">
+                        <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
                         <table className="mb-3 w-full text-left text-xs">
-                          <thead className="border-b border-[#2a3147] text-[10px] text-[#707999]">
+                          <thead className="border-b border-line text-[10px] text-muted">
                             <tr>
                               <th className="py-1">Nation</th>
                               <th className="py-1 text-center">P</th>
@@ -332,7 +332,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                               <th className="py-1 text-right">Pts</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#23293d]">
+                          <tbody className="divide-y divide-line">
                             {standings.map((r) => {
                               const nat = nations[r.nationId];
                               const qual = qSet.has(r.nationId);
@@ -344,21 +344,21 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                       className="flex items-center gap-1.5 hover:underline"
                                     >
                                       <NationFlag nation={nat} year={t.year} size="xs" />
-                                      <span className="font-semibold text-white">{nat?.name}</span>
+                                      <span className="font-semibold text-heading">{nat?.name}</span>
                                       {qual && (
-                                        <span className="rounded bg-emerald-500/20 px-1 text-[9px] font-bold text-emerald-300">
+                                        <span className="rounded bg-emerald-500/20 px-1 text-[9px] font-bold text-emerald-ink">
                                           Q
                                         </span>
                                       )}
                                     </button>
                                   </td>
-                                  <td className="py-1.5 text-center font-mono-num text-[#8c95b2]">
+                                  <td className="py-1.5 text-center font-mono-num text-muted">
                                     {r.played}
                                   </td>
                                   <td className="py-1.5 text-center font-mono-num">
                                     {r.gd > 0 ? `+${r.gd}` : r.gd}
                                   </td>
-                                  <td className="py-1.5 text-right font-mono-num font-bold text-white">
+                                  <td className="py-1.5 text-right font-mono-num font-bold text-heading">
                                     {r.points}
                                   </td>
                                 </tr>
@@ -386,7 +386,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
             <div className="space-y-5">
               {t.firstStageGroups && t.firstStageGroups.length > 0 && (
                 <div>
-                  <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-amber-ink">
                     {t.secondStageLabel ?? 'Second Stage / Final Group'}
                   </h4>
                 </div>
@@ -403,10 +403,10 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       : 2;
                   const is48 = t.groups.length === 12;
                   return (
-                    <div key={g.name} className="rounded-md border border-[#2a3147] bg-[#181c2b] p-3.5">
-                      <h4 className="mb-2 text-xs font-bold text-white">{g.name}</h4>
+                    <div key={g.name} className="rounded-md border border-line bg-surface p-3.5">
+                      <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
                       <table className="mb-3 w-full text-left text-xs">
-                        <thead className="border-b border-[#2a3147] text-[10px] text-[#707999]">
+                        <thead className="border-b border-line text-[10px] text-muted">
                           <tr>
                             <th className="py-1">Nation</th>
                             <th className="py-1 text-center">P</th>
@@ -417,7 +417,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                             <th className="py-1 text-right">Pts</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#23293d]">
+                        <tbody className="divide-y divide-line">
                           {standings.map((r, i) => {
                             const nat = nations[r.nationId];
                             const qualifies = i < advanceSpots;
@@ -436,7 +436,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                 <td className="py-1.5">
                                   <button
                                     onClick={() => onInspectNation(r.nationId)}
-                                    className="flex items-center gap-1.5 font-semibold text-white hover:underline"
+                                    className="flex items-center gap-1.5 font-semibold text-heading hover:underline"
                                   >
                                     <NationFlag nation={nat} year={t.year} size="xs" />
                                     <span>{nat?.name}</span>
@@ -466,8 +466,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
               </div>
 
               {t.firstStageGroups && t.firstStageGroups.length > 0 && (
-                <div className="space-y-3 border-t border-[#2a3147] pt-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#8c95b2]">
+                <div className="space-y-3 border-t border-line pt-4">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
                     First Round Groups ({t.firstStageGroups.length})
                   </h4>
                   <div className="grid gap-4 md:grid-cols-2">
@@ -476,10 +476,10 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       const advanceSpots =
                         t.finalsFormat === 'FINAL_GROUP_STAGE' ? 1 : 2;
                       return (
-                        <div key={`fs_${g.name}`} className="rounded-md border border-[#2a3147] bg-[#181c2b] p-3.5">
-                          <h4 className="mb-2 text-xs font-bold text-white">{g.name}</h4>
+                        <div key={`fs_${g.name}`} className="rounded-md border border-line bg-surface p-3.5">
+                          <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
                           <table className="mb-3 w-full text-left text-xs">
-                            <thead className="border-b border-[#2a3147] text-[10px] text-[#707999]">
+                            <thead className="border-b border-line text-[10px] text-muted">
                               <tr>
                                 <th className="py-1">Nation</th>
                                 <th className="py-1 text-center">P</th>
@@ -490,7 +490,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                 <th className="py-1 text-right">Pts</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#23293d]">
+                            <tbody className="divide-y divide-line">
                               {standings.map((r, i) => {
                                 const nat = nations[r.nationId];
                                 const qualifies = i < advanceSpots;
@@ -502,7 +502,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                     <td className="py-1.5">
                                       <button
                                         onClick={() => onInspectNation(r.nationId)}
-                                        className="flex items-center gap-1.5 font-semibold text-white hover:underline"
+                                        className="flex items-center gap-1.5 font-semibold text-heading hover:underline"
                                       >
                                         <NationFlag nation={nat} year={t.year} size="xs" />
                                         <span>{nat?.name}</span>
@@ -539,7 +539,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
             <div className="space-y-4">
               {stagesPresent.map((st) => (
                 <div key={st}>
-                  <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#8c95b2]">
+                  <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">
                     {st}
                   </h4>
                   <div className="grid gap-2.5 md:grid-cols-2">
@@ -571,8 +571,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       onClick={() => setStageFilter(k)}
                       className={`rounded px-2.5 py-1 text-xs font-semibold ${
                         stageFilter === k
-                          ? 'bg-[#7c5cff] text-white'
-                          : 'bg-[#181c2b] text-[#8c95b2] hover:text-white'
+                          ? 'bg-accent text-white'
+                          : 'bg-surface text-muted hover:text-heading'
                       }`}
                     >
                       {label}
@@ -580,13 +580,13 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   ))}
                 </div>
                 <div className="relative w-full sm:w-64">
-                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#707999]" />
+                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
                   <input
                     type="text"
                     placeholder="Filter by team or scorer..."
                     value={matchSearch}
                     onChange={(e) => setMatchSearch(e.target.value)}
-                    className="w-full rounded-md border border-[#2a3147] bg-[#0f1119] py-1.5 pl-8 pr-3 text-xs text-white"
+                    className="w-full rounded-md border border-line bg-canvas py-1.5 pl-8 pr-3 text-xs text-heading"
                   />
                 </div>
               </div>
@@ -600,43 +600,43 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
 
           {tab === 'STATS' && (
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-md border border-[#2a3147] bg-[#181c2b] p-4">
-                <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-amber-300">
+              <div className="rounded-md border border-line bg-surface p-4">
+                <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-amber-ink">
                   Top Scorers (All Matches)
                 </h4>
                 <div className="max-h-96 space-y-1 overflow-y-auto">
                   {boards.topScorers.slice(0, 25).map((s, idx) => (
                     <div
                       key={`${s.nationId}_${s.playerName}`}
-                      className="flex items-center justify-between rounded bg-[#141724] px-3 py-1.5 text-xs"
+                      className="flex items-center justify-between rounded bg-inset px-3 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 font-mono-num text-[#707999]">{idx + 1}</span>
+                        <span className="w-5 font-mono-num text-muted">{idx + 1}</span>
                         <NationFlag nation={nations[s.nationId]} year={t.year} size="xs" />
-                        <span className="font-semibold text-white">{s.playerName}</span>
+                        <span className="font-semibold text-heading">{s.playerName}</span>
                       </div>
-                      <span className="font-mono-num font-bold text-amber-300">{s.goals} G</span>
+                      <span className="font-mono-num font-bold text-amber-ink">{s.goals} G</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-md border border-[#2a3147] bg-[#181c2b] p-4">
-                <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-sky-300">
+              <div className="rounded-md border border-line bg-surface p-4">
+                <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-sky-ink">
                   Top Assisters (All Matches)
                 </h4>
                 <div className="max-h-96 space-y-1 overflow-y-auto">
                   {boards.topAssisters.slice(0, 25).map((a, idx) => (
                     <div
                       key={`${a.nationId}_${a.playerName}`}
-                      className="flex items-center justify-between rounded bg-[#141724] px-3 py-1.5 text-xs"
+                      className="flex items-center justify-between rounded bg-inset px-3 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 font-mono-num text-[#707999]">{idx + 1}</span>
+                        <span className="w-5 font-mono-num text-muted">{idx + 1}</span>
                         <NationFlag nation={nations[a.nationId]} year={t.year} size="xs" />
-                        <span className="font-semibold text-white">{a.playerName}</span>
+                        <span className="font-semibold text-heading">{a.playerName}</span>
                       </div>
-                      <span className="font-mono-num font-bold text-sky-300">{a.assists} A</span>
+                      <span className="font-mono-num font-bold text-sky-ink">{a.assists} A</span>
                     </div>
                   ))}
                 </div>
