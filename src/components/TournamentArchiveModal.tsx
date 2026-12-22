@@ -1,3 +1,4 @@
+import {finalsOutcome} from '../engine/timelineStats';
 import {QualificationRoutes} from './QualificationRoutes';
 import {Modal} from './Modal';
 import React, { useEffect, useState } from 'react';
@@ -48,8 +49,6 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
 
   const t = tournament;
   const hostIds = getTournamentHostIds(t);
-  const bracketIds=new Set(t.knockoutMatches.filter(m=>m.stage!=='THIRD').flatMap(m=>[m.homeId,m.awayId]));
-  const stageTwoIds=new Set(t.groups.flatMap(g=>g.nationIds));
   const allMatches = getAllTournamentMatches(t, true);
   const boards = computeTournamentLeaderboards(t, true);
   const safeZoneIdx = selectedZoneIdx < (t.qualificationZones?.length ?? 0) ? selectedZoneIdx : 0;
@@ -59,7 +58,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
     if (stageFilter === 'GROUP' && m.stage !== 'GROUP') return false;
     if (stageFilter === 'KO' && (m.stage === 'QUAL' || m.stage === 'PLAYOFF' || m.stage === 'GROUP')) return false;
     if (!matchSearch.trim()) return true;
-    const q = matchSearch.toLowerCase();
+    const q = matchSearch.trim().toLowerCase();
     const hName = m.homeId ? nations[m.homeId]?.name.toLowerCase() ?? '' : '';
     const aName = m.awayId ? nations[m.awayId]?.name.toLowerCase() ?? '' : '';
     const scorers = (m.goals ?? []).map((g) => g.scorerName.toLowerCase()).join(' ');
@@ -156,7 +155,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {t.goldenBoot && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-ink">
+                    <span className="inline-flex flex-wrap items-center gap-1.5 rounded bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-ink">
                       <Award className="h-3.5 w-3.5 text-amber-ink" />
                       Golden Boot: {t.goldenBoot.playerName}
                       <NationFlag
@@ -165,6 +164,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                         size="xs"
                       />
                       <span>({t.goldenBoot.goals}G)</span>
+                      {t.sharedGoldenBoot?.map((s,i)=><span key={i}>· {s.playerName} ({nations[s.nationId]?.code})</span>)}
                     </span>
                   )}
                   {t.goldenBall && (
@@ -324,8 +324,9 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 <div className="grid gap-4 md:grid-cols-2">
                   {displayGroups.map((g) => {
                     const standings = computeGroupStandings(g, nations, t.year, t.type, z.confederation);
+                    const routes=t.qualificationRoutes?.filter(r=>!r.vacated).map(r=>r.nationId);
                     const qSet = new Set(inspectedRound ? (z.completedRounds?.find(r=>r.round===inspectedRound.round+1)?.groups??z.groups).flatMap(g=>g.nationIds)
-                      : [...z.qualifiedIds,...t.qualificationRoutes?.map(r=>r.nationId)??[]]);
+                      : routes?.length ? routes : z.qualifiedIds);
                     return (
                       <div key={g.name} className="rounded-md border border-line bg-surface p-3">
                         <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
@@ -390,7 +391,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
 
           {tab === 'GROUPS' && (
             <div className="space-y-5">
-              {t.groups.some(g=>!g.officialTable) && <p className="text-xs text-muted">Reconstructed standings · Recorded advancement and results are preserved.</p>}
+              {[...t.groups,...t.firstStageGroups??[]].some(g=>!g.officialTable) && <p className="text-xs text-muted">Reconstructed standings · Recorded advancement and results are preserved.</p>}
               {t.firstStageGroups && t.firstStageGroups.length > 0 && (
                 <div>
                   <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-amber-ink">
@@ -402,13 +403,6 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 {t.groups.map((g) => {
                   const standings = computeGroupStandings(g, nations, t.year, t.type);
                   const isSingle = isSingleTableTournament(t);
-                  const advanceSpots =
-                    isSingle ||
-                    t.finalsFormat === 'FINAL_GROUP_STAGE' ||
-                    t.finalsFormat === 'WINNERS_ONLY_SF'
-                      ? 1
-                      : 2;
-                  const is48 = t.groups.length === 12;
                   return (
                     <div key={g.name} className="rounded-md border border-line bg-surface p-3.5">
                       <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
@@ -427,16 +421,14 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                         <tbody className="divide-y divide-line">
                           {standings.map((r, i) => {
                             const nat = nations[r.nationId];
-                            const qualifies = isSingle ? r.nationId===t.championId : bracketIds.size ? bracketIds.has(r.nationId) : i<advanceSpots;
-                            const thirdBubble = !bracketIds.size && is48 && i === 2;
+                            const outcome=finalsOutcome(t,false,isSingle,r.nationId);
+                            const qualifies=outcome?.kind==='DIRECT';
                             return (
                               <tr
                                 key={r.nationId}
                                 className={
                                   qualifies
                                     ? 'bg-emerald-500/[0.06]'
-                                    : thirdBubble
-                                      ? 'bg-amber-500/[0.04]'
                                       : ''
                                 }
                               >
@@ -448,6 +440,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                     <NationFlag nation={nat} year={t.year} size="xs" />
                                     <span>{nat?.name}</span>
                                   </button>
+                                  {outcome && <div className="text-[10px] text-muted">{outcome.label}</div>}
                                 </td>
                                 <td className="py-1.5 text-center font-mono-num">{r.played}</td>
                                 <td className="py-1.5 text-center font-mono-num">{r.won}</td>
@@ -480,8 +473,6 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   <div className="grid gap-4 md:grid-cols-2">
                     {t.firstStageGroups.map((g) => {
                       const standings = computeGroupStandings(g, nations, t.year, t.type);
-                      const advanceSpots =
-                        t.finalsFormat === 'FINAL_GROUP_STAGE' ? 1 : 2;
                       return (
                         <div key={`fs_${g.name}`} className="rounded-md border border-line bg-surface p-3.5">
                           <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
@@ -500,7 +491,8 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                             <tbody className="divide-y divide-line">
                               {standings.map((r, i) => {
                                 const nat = nations[r.nationId];
-                                const qualifies = stageTwoIds.has(r.nationId);
+                                const outcome=finalsOutcome(t,true,false,r.nationId);
+                                const qualifies=outcome?.kind==='DIRECT';
                                 return (
                                   <tr
                                     key={r.nationId}
@@ -514,6 +506,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                         <NationFlag nation={nat} year={t.year} size="xs" />
                                         <span>{nat?.name}</span>
                                       </button>
+                                  {outcome && <div className="text-[10px] text-muted">{outcome.label}</div>}
                                     </td>
                                     <td className="py-1.5 text-center font-mono-num">{r.played}</td>
                                     <td className="py-1.5 text-center font-mono-num">{r.won}</td>
@@ -612,9 +605,9 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   Top Scorers (All Matches)
                 </h4>
                 <div className="max-h-96 space-y-1 overflow-y-auto">
-                  {boards.topScorers.slice(0, 25).map((s, idx) => (
+                  {boards.topScorers.map((s, idx) => (
                     <div
-                      key={`${s.nationId}_${s.playerName}`}
+                      key={`${s.nationId}_${s.playerName}_${idx}`}
                       className="flex items-center justify-between rounded bg-inset px-3 py-1.5 text-xs"
                     >
                       <div className="flex items-center gap-2">
@@ -633,7 +626,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   Top Assisters (All Matches)
                 </h4>
                 <div className="max-h-96 space-y-1 overflow-y-auto">
-                  {boards.topAssisters.slice(0, 25).map((a, idx) => (
+                  {boards.topAssisters.map((a, idx) => (
                     <div
                       key={`${a.nationId}_${a.playerName}`}
                       className="flex items-center justify-between rounded bg-inset px-3 py-1.5 text-xs"

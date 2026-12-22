@@ -119,7 +119,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
         <button className="table-toggle" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Compact table':'Full table'}</button>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title+" standings and fixtures"}>
         <table className="w-full border-collapse text-left text-[11px]">
           <thead className="border-b border-line bg-inset/80 text-[10px] uppercase text-muted">
             <tr>
@@ -198,6 +198,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                       <NationFlag nation={nat} year={year} size="xs" />
                       <span className="max-w-[125px] truncate">{nat?.name ?? row.nationId}</span>
                     </button>
+                    {outcome.label && <div className={`compact-outcome ${QUAL_CELL_TEXT[outcome.kind]}`}>{outcome.label}</div>}
                     {row.played>0 && row.tiebreakNote && <div className="text-[10px] text-muted">{row.tiebreakNote}</div>}
                     {history && <details className="mt-1 max-w-56 text-[10px] text-ink">
                       <summary className="cursor-pointer">Historical qualification</summary>
@@ -238,7 +239,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                             const score=fixtureScore(m,row.nationId);
                             const playoff=m.stage==='PLAYOFF';
                             const label=(playoff?'Playoff · ':'')+(nations[row.nationId]?.name??row.nationId)+' '+score+' '+
-                              (nations[opp.nationId]?.name??opp.nationId)+(m.awardedScore?' · Awarded':'');
+                              (nations[opp.nationId]?.name??opp.nationId)+(m.awardedScore?' · Awarded':m.played?' · Played':' · Unplayed');
                             const style=`block w-full ${h2hPad} ${playoff?'text-amber-ink font-semibold':m.played?'text-heading font-semibold':'text-muted'}`;
                             const content=<>{playoff?'PO ':''}{score}</>;
                             return onSelectMatch?<button key={m.id} type="button" onClick={()=>onSelectMatch(m)}

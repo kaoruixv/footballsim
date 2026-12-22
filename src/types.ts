@@ -67,6 +67,8 @@ export interface ActivePlayer {
 export interface PenaltyKick {
   teamId: string;
   taker: string;
+  takerId?: string;
+  isReal?: boolean;
   keeper: string;
   outcome: 'scored' | 'saved' | 'missed';
   minute?: number;
@@ -75,6 +77,7 @@ export interface PenaltyKick {
 export interface GoalEvent {
   minute: number;
   scorerName: string;
+  scorerId?: string;
   assistName?: string;
   teamId: string;
   isReal?: boolean;
@@ -483,6 +486,7 @@ export interface QualificationZone {
     | 'ASIA_OFC_1970_74'
     | 'ASIA_OFC_1978'
     | 'AFCON_2015'
+    | 'AFCON_2027'
     | 'AFRO_ASIA_1962'
     | 'STANDARD';
   drawPots?: DrawPot[];
@@ -576,11 +580,12 @@ export interface Tournament {
   headline: string;
   highlights: string[];
   totalGoals: number;
+  sharedGoldenBoot?: {playerName:string; nationId:string; goals:number; isReal?:boolean}[];
   goldenBoot?: {
     playerName: string;
     nationId: string;
     goals: number;
-    isReal: boolean;
+    isReal?: boolean;
   };
   goldenBall?: {
     playerName: string;

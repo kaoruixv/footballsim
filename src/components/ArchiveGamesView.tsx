@@ -1,3 +1,4 @@
+import {careerEditions,resultScope} from '../engine/timelineStats';
 import React, { useMemo, useState } from 'react';
 import { Archive, Trophy, Search, Eye, Award, Sparkles, Calendar, Users, Swords } from 'lucide-react';
 import { CompetitionType, Match, TimelineState, Tournament } from '../types';
@@ -29,11 +30,10 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
   const tournaments = useMemo(()=>[...state.tournaments,...state.abandonedTournaments??[]],[state.tournaments,state.abandonedTournaments]);
   const nations = state.nations;
 
-  const allSaveTournaments = useMemo(() => {
-    const list: Tournament[] = [...tournaments, ...(state.ongoingTournaments ?? [])];
-    if (state.activeTournament) list.push(state.activeTournament);
-    return list;
-  }, [tournaments, state.ongoingTournaments, state.activeTournament]);
+  const [page,setPage]=useState(0);
+  const [playerSearch,setPlayerSearch]=useState('');
+  const [full,setFull]=useState(false);
+  const allSaveTournaments=useMemo(()=>careerEditions(state),[state.tournaments,state.activeTournament,state.abandonedTournaments,state.ongoingTournaments]);
 
   const careerScorers = useMemo(() => {
     const map = new Map<
@@ -49,8 +49,9 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
     };
     for (const t of allSaveTournaments) {
       for (const m of getAllTournamentMatches(t)) {
-        if (!m.played) continue;
+        if (!m.played || m.awardedScore) continue;
         for (const g of m.goals ?? []) {
+          if(g.isOwnGoal) continue;
           bump(g.teamId, g.scorerName, 'goals');
           if (g.assistName) bump(g.teamId, g.assistName, 'assists');
         }
@@ -61,9 +62,14 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
     }
     return [...map.values()]
       .sort((a, b) => b.goals - a.goals || b.assists - a.assists || b.motm - a.motm)
-      .slice(0, 60);
+      ;
   }, [allSaveTournaments]);
 
+  const term=playerSearch.trim().toLowerCase();
+  const players=careerScorers.map((p,i)=>({...p,rank:i+1})).filter(p=>
+    !term || [p.name,nations[p.nationId]?.name,nations[p.nationId]?.code].some(v=>v?.toLowerCase().includes(term)));
+  const pages=Math.max(1,Math.ceil(players.length/50));
+  const current=Math.min(page,pages-1);
   const nationList = useMemo(
     () => Object.values(nations).sort((a, b) => a.name.localeCompare(b.name)),
     [nations]
@@ -118,7 +124,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
         const hostNames = getTournamentHostIds(t)
           .map((hid) => getNationDisplayName(nations[hid], t.year).toLowerCase())
           .join(' ');
-        const goldenBootName = t.goldenBoot?.playerName.toLowerCase() ?? '';
+        const goldenBootName = [t.goldenBoot,...t.sharedGoldenBoot??[]].map(p=>p?.playerName.toLowerCase()).join(' ');
         return (
           String(t.year).includes(q) ||
           t.name.toLowerCase().includes(q) ||
@@ -168,13 +174,22 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
         </div>
       </div>
 
+      {tab!=='TOURNAMENTS' && <p className="text-xs text-muted">{resultScope} Career player totals group matching names within each association.</p>}
       {tab === 'SCORERS' ? (
         careerScorers.length === 0 ? (
           <div className="fm-panel rounded-lg p-10 text-center text-xs text-muted">
             No goals recorded in this timeline yet. Simulate matches to build career international stats.
           </div>
         ) : (
-          <div className="fm-panel overflow-x-auto rounded-lg">
+          <div className="fm-panel career-panel min-w-0 rounded-lg">
+            <div className="flex flex-wrap items-center gap-2 p-3 text-xs">
+              <input className="min-w-0 max-w-full rounded border border-line bg-canvas p-2" aria-label="Find player or nation" placeholder="Find player or nation" value={playerSearch} onChange={e=>{setPage(0);setPlayerSearch(e.target.value)}}/>
+              <button className="fm-btn" onClick={()=>setFull(!full)} aria-expanded={full}>{full?'Compact table':'Full table'}</button>
+              <button className="fm-btn" disabled={!current} onClick={()=>setPage(current-1)}>Previous</button>
+              <span role="status">{players.length ? (current+1)+' / '+pages : 'No matches'}</span>
+              <button className="fm-btn" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>Next</button>
+            </div>
+            <div className="career-scroll" data-full={full} tabIndex={0} role="region" aria-label="Career player statistics">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-inset text-[11px] uppercase tracking-wider text-muted">
                 <tr>
@@ -187,10 +202,10 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {careerScorers.map((p, idx) => (
+                {players.slice(current*50,current*50+50).map((p, idx) => (
                   <tr key={`${p.nationId}_${p.name}_${idx}`} className="hover:bg-surface">
-                    <td className="px-4 py-2 font-mono-num text-muted">{idx + 1}</td>
-                    <td className="px-4 py-2 font-bold text-heading">{p.name}</td>
+                    <td className="px-4 py-2 font-mono-num text-muted">{p.rank}</td>
+                    <td className="px-4 py-2 font-bold text-heading">{p.name}<small className="player-country">{nations[p.nationId]?.name}</small></td>
                     <td className="px-4 py-2">
                       <button
                         onClick={() => onInspectNation(p.nationId)}
@@ -209,6 +224,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )
       ) : tab === 'H2H' ? (
@@ -394,7 +410,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
                       {t.goldenBoot && (
                         <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-0.5 text-amber-ink">
                           <Award className="h-3 w-3 text-amber-ink" />
-                          {t.goldenBoot.playerName} ({t.goldenBoot.goals}G)
+                          {[t.goldenBoot,...t.sharedGoldenBoot??[]].map(p=>p.playerName).join(', ')} ({t.goldenBoot.goals}G)
                         </span>
                       )}
                       {t.goldenBall && (

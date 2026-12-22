@@ -1,3 +1,5 @@
+import {formNoise, gapScale, scoringShare} from './metrics';
+import {matchTotals} from './timelineStats';
 import { unl2027Standings, unl2027Scores } from '../data/historical/unl2027';
 import { EURO_2028_QUARTERS, EURO_2028_HOSTS } from '../data/historical/euroQualifiers';
 import {decision,fixtureTie,tieFor,type Tie,type FixedResult} from './resultRules';
@@ -1058,7 +1060,7 @@ export function simulateMatch(
   const useDisparity = settings.eraDisparityScaling ?? true;
   const scoringMult = useDisparity ? era.baseScoringMult : 1.0;
 
-  const chaosCompression = 1 - (settings.chaosLevel / 100) * 0.30;
+  const chaosCompression = gapScale(settings.chaosLevel);
   const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
   const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage);
   const stadium = venue.stadium;
@@ -1170,9 +1172,7 @@ export function simulateMatch(
   let totalGoalsMean = 2.52 * scoringMult * settings.goalRateMultiplier * stageTightness;
 
   // Elo win-expectancy share scaled by match importance (realistic 100-250 Elo games, firm 500+ mismatches)
-  const eloDivisor = 450 / importance.gapMultiplier;
-  const compGap = Math.sign(rawGap) * Math.min(absRaw, 1100) * chaosCompression;
-  let shareHome = 1 / (1 + Math.pow(10, -compGap / eloDivisor));
+  let shareHome = scoringShare(rawGap,settings.chaosLevel,importance.gapMultiplier);
 
   if (useDisparity && absRaw > 380) {
     const excess = (absRaw - 380) * chaosCompression * era.disparityMult;
@@ -1218,7 +1218,7 @@ export function simulateMatch(
     Math.min(1.24, (1 + (away.attackBias - home.defenseBias) / 170) * eraTacticalMult(away.id) * awayPosAttackMult * homePosDefSuppress)
   );
 
-  const noiseScale = (0.04 + (settings.chaosLevel / 100) * 0.10) * importance.noiseMult;
+  const noiseScale = formNoise(settings.chaosLevel) * importance.noiseMult;
   const homeNoise = 1 + (Math.random() * 2 - 1) * noiseScale;
   const awayNoise = 1 + (Math.random() * 2 - 1) * noiseScale;
 
@@ -1390,7 +1390,7 @@ export function simulateMatch(
     goals.push(...generateMatchGoals(home,away,homeScore-regulationHome,awayScore-regulationAway,false,effYear,competitionType,suspendedKeys)
       .map(g=>({...g,minute:91+Math.floor(Math.random()*(decidedBy==='SILVER_GOAL'?15:30))})));
   }
-  goals.push(...penalties.filter(k=>k.outcome==='scored').map(k=>({minute:k.minute!,scorerName:k.taker,teamId:k.teamId,isPenalty:true})));
+  goals.push(...penalties.filter(k=>k.outcome==='scored').map(k=>({minute:k.minute!,scorerName:k.taker,scorerId:k.takerId,isReal:k.isReal,teamId:k.teamId,isPenalty:true})));
   goals.sort((a,b)=>a.minute-b.minute);
   const stats = generateMatchStats(
     home,
@@ -3056,7 +3056,7 @@ export function stampZoneMatchYears(
         ...g,
         matches: g.matches.map((m) => ({
           ...m,
-          matchYear: type === 'WORLD_CUP' && finalsYear === 1934 && zone.id === 'zone_UEFA' &&
+          matchYear: zone.zoneStageType==='AFCON_2027' ? (round===1 || (m.matchday??1)<=4 ? 2026 : 2027) : type === 'WORLD_CUP' && finalsYear === 1934 && zone.id === 'zone_UEFA' &&
             (g.name === 'Group 1' || g.name === 'Group 5' || (g.name === 'Group 6' && (m.matchday ?? 1) <= 2))
             ? 1933 : getQualificationMatchYear(
             type,
@@ -3557,7 +3557,7 @@ function createTournamentImpl(
         ),
       ];
       const hostIds =
-        !belfast && drawMode !== 'TIMELINE' && !(type === 'WORLD_CUP' && year <= 1934) && validPreferred.length > 0
+        !belfast && !(type==='AFCON' && year===2027) && drawMode !== 'TIMELINE' && !(type === 'WORLD_CUP' && year <= 1934) && validPreferred.length > 0
           ? validPreferred
           : specHosts.length > 0
             ? specHosts
@@ -5158,8 +5158,11 @@ export function stageOptions(zone:QualificationZone,year:number) {
   return stages;
 }
 
+import {afcon2027Winners,afcon2027Groups} from '../data/historical/continentalDraws';
+
 export function recordedSecondRound(zone: QualificationZone, year: number): string[] | undefined {
   if (zone.drawMethodLabel !== 'Official Historical Draw' || zone.currentRound !== 1) return;
+  if (zone.zoneStageType==='AFCON_2027') return afcon2027Winners;
   if (year===2006 && zone.zoneStageType==='CAF_KO_TO_5GROUPS') return caf2006.flatMap(g=>g.standings);
   if (year===1990 && zone.zoneStageType==='CAF_1990') return ['angola','zimbabwe','zambia','malawi','libya','liberia','tunisia','gabon'];
   if (year===2022 && zone.zoneStageType==='AFC_WC_32') return ['mongolia','sri_lanka','bangladesh','malaysia','cambodia','guam'];
@@ -5200,8 +5203,9 @@ export function startRecordedSecondRound(zone: QualificationZone, nations: Recor
   if (!entrants || zone.groups.some(g=>g.matches.some(m=>m.played))) return zone;
   const winners=zone.groups.map(g=>g.nationIds.filter(id=>entrants.includes(id)));
   if (winners.some(ids=>ids.length!==1)) return zone;
-  const next=advanceQualificationZoneRoundImpl(zone,nations,year,'WORLD_CUP',undefined,[],winners.flat());
-  return stampZoneMatchYears(next,'WORLD_CUP',year);
+  const competition=zone.zoneStageType==='AFCON_2027'?'AFCON':'WORLD_CUP';
+  const next=advanceQualificationZoneRoundImpl(zone,nations,year,competition,undefined,[],winners.flat());
+  return stampZoneMatchYears(next,competition,year);
 }
 
 export function advanceQualificationZoneRound(
@@ -5257,6 +5261,19 @@ function advanceQualificationZoneRoundImpl(
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
+  if (stageType==='AFCON_2027' && curRound===1) {
+    const winners=standings.map(table=>table[0].nationId);
+    const recorded=zone.historicalDraws?.[2]!==false && zone.drawMethodLabel==='Official Historical Draw';
+    const draw=recorded ? undefined : drawSeededGroups(toNations([...(zone.byeTeamIds??[]),...winners]),baseKey+'_r2',zone.name,4,true,false,year,12);
+    const groups=draw?.groups ?? afcon2027Groups.map((pool,i)=>{
+      const name='Group '+String.fromCharCode(65+i);
+      const nationIds=pool.map(id=>winners[zone.groups.findIndex(g=>g.nationIds.includes(id))]??id);
+      return {name,nationIds,matches:buildRoundRobinMatches(nationIds,baseKey+'_r2_'+i,'QUAL',name,zone.name,true)};
+    });
+    return {...zone,currentRound:2,completedRounds,roundLabel:'Twelve groups of four',byeTeamIds:[],
+      drawMethodLabel:draw?.drawMethodLabel??'Official Historical Draw',drawPots:draw?.drawPots,
+      groups:groups.map(g=>({...g,directSlots:2})),isDoubleLeg:true,isKnockoutTies:false};
+  }
   if (stageType === 'AFRO_ASIA_1958') {
     const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
     const pools = curRound === 1 ? [[winners[0],'china'],['israel','turkey'],['egypt','cyprus'],['sudan','syria']]
@@ -11443,8 +11460,8 @@ export function computeHeadToHead(
       if (ga > gb) aWins++;
       else if (gb > ga) bWins++;
       else draws++;
-      lastMeeting = {
-        year: t.year,
+      if(!lastMeeting || (m.matchYear??t.year)>=lastMeeting.year) lastMeeting = {
+        year: m.matchYear??t.year,
         tournamentName: t.name,
         score: `${ga}-${gb}`,
       };
@@ -11504,88 +11521,118 @@ export function computeNationAllTimeRecord(
   return { played, won, drawn, lost, gf, ga, podiums };
 }
 
+interface Scorer {
+  playerName:string;
+  nationId:string;
+  goals:number;
+  isReal?:boolean;
+}
+interface TeamTotals {
+  nationId:string;
+  played:number;
+  onField:number;
+  gf:number;
+  ga:number;
+  possessionSamples:number;
+  xgSamples:number;
+  shotSamples:number;
+}
 export interface TournamentLeaderboards {
-  topScorers: { playerName: string; nationId: string; goals: number; isReal: boolean }[];
-  topAssisters: { playerName: string; nationId: string; assists: number }[];
-  teamStats: {
-    nationId: string;
-    played: number;
-    gf: number;
-    ga: number;
-    avgPossession: number;
-    totalXg: number;
-    totalShots: number;
-  }[];
+  topScorers: Scorer[];
+  topAssisters: {playerName:string; nationId:string; assists:number}[];
+  teamStats: (TeamTotals & {avgPossession:number|null; totalXg:number|null; totalShots:number|null})[];
 }
 
-export function computeTournamentLeaderboards(
-  tournament: Tournament,
-  includeQualifiers = false
-): TournamentLeaderboards {
-  const matches = getAllTournamentMatches(tournament, includeQualifiers).filter((m) => m.played);
-  const scorerMap = new Map<string, { playerName: string; nationId: string; goals: number; isReal: boolean }>();
-  const assistMap = new Map<string, { playerName: string; nationId: string; assists: number }>();
-  const teamMap = new Map<
-    string,
-    { nationId: string; played: number; gf: number; ga: number; possSum: number; totalXg: number; totalShots: number }
-  >();
-
-  for (const m of matches) {
-    for (const g of m.goals ?? []) {
-      const sk = `${g.teamId}::${g.scorerName}`;
-      const existing = scorerMap.get(sk);
-      if (existing) existing.goals++;
-      else scorerMap.set(sk, { playerName: g.scorerName, nationId: g.teamId, goals: 1, isReal: Boolean(g.isReal) });
-
-      if (g.assistName) {
-        const ak = `${g.teamId}::${g.assistName}`;
-        const existingA = assistMap.get(ak);
-        if (existingA) existingA.assists++;
-        else assistMap.set(ak, { playerName: g.assistName, nationId: g.teamId, assists: 1 });
-      }
+export function computeTournamentLeaderboards(tournament:Tournament,includeQualifiers=false):TournamentLeaderboards {
+  const scorers=new Map<string,Scorer>();
+  const assists=new Map<string,TournamentLeaderboards['topAssisters'][number]>();
+  const teams=new Map<string,TeamTotals & {possSum:number;xg:number;shots:number}>();
+  const games=getAllTournamentMatches(tournament,includeQualifiers);
+  // Old saves only have names. Resolve a name to an ID only if it is unambiguous.
+  const identities=new Map<string,string|null>();
+  for(const m of games){
+    if(!m.played || m.awardedScore) continue;
+    for(const g of m.goals??[]){
+      if(!g.scorerId || g.isOwnGoal) continue;
+      const name=g.teamId+'::'+g.scorerName;
+      identities.set(name,identities.has(name)&&identities.get(name)!==g.scorerId?null:g.scorerId);
     }
-
-    if (m.homeId && m.awayId && m.homeScore !== null && m.awayScore !== null) {
-      const initTeam = (id: string) => {
-        if (!teamMap.has(id)) {
-          teamMap.set(id, { nationId: id, played: 0, gf: 0, ga: 0, possSum: 0, totalXg: 0, totalShots: 0 });
-        }
-        return teamMap.get(id)!;
-      };
-      const ht = initTeam(m.homeId);
-      const at = initTeam(m.awayId);
-      ht.played++;
-      at.played++;
-      ht.gf += m.homeScore;
-      ht.ga += m.awayScore;
-      at.gf += m.awayScore;
-      at.ga += m.homeScore;
-      if (m.stats) {
-        ht.possSum += m.stats.homePossession;
-        at.possSum += m.stats.awayPossession;
-        ht.totalXg += m.stats.homeXg;
-        at.totalXg += m.stats.awayXg;
-        ht.totalShots += m.stats.homeShots;
-        at.totalShots += m.stats.awayShots;
+  }
+  for(const m of games){
+    if(!m.played || !m.homeId || !m.awayId || m.homeScore==null || m.awayScore==null) continue;
+    for(const home of [true,false]){
+      const nationId=home?m.homeId:m.awayId;
+      const row=teams.get(nationId)??{nationId,played:0,onField:0,gf:0,ga:0,possSum:0,xg:0,shots:0,
+        possessionSamples:0,xgSamples:0,shotSamples:0};
+      teams.set(nationId,row);
+      row.played++;
+      row.gf+=home?m.homeScore:m.awayScore;
+      row.ga+=home?m.awayScore:m.homeScore;
+      if(m.awardedScore) continue;
+      row.onField++;
+      if(!m.stats) continue;
+      const poss=home?m.stats.homePossession:m.stats.awayPossession;
+      const xg=home?m.stats.homeXg:m.stats.awayXg;
+      const shots=home?m.stats.homeShots:m.stats.awayShots;
+      if(Number.isFinite(poss)){row.possSum+=poss;row.possessionSamples++}
+      if(Number.isFinite(xg)){row.xg+=xg;row.xgSamples++}
+      if(Number.isFinite(shots)){row.shots+=shots;row.shotSamples++}
+    }
+    if(m.awardedScore) continue;
+    for(const g of m.goals??[]){
+      if(g.isOwnGoal) continue;
+      const name=g.teamId+'::'+g.scorerName;
+      const key=name+'::'+(g.scorerId??identities.get(name)??'legacy');
+      const scorer=scorers.get(key);
+      if(scorer){
+        scorer.goals++;
+        if(scorer.isReal!==g.isReal) scorer.isReal=undefined;
+      }else scorers.set(key,{playerName:g.scorerName,nationId:g.teamId,goals:1,isReal:g.isReal});
+      if(g.assistName){
+        const ak=g.teamId+'::'+g.assistName;
+        const prev=assists.get(ak);
+        if(prev) prev.assists++;
+        else assists.set(ak,{playerName:g.assistName,nationId:g.teamId,assists:1});
       }
     }
   }
-
+  const assistCount=(s:Scorer)=>assists.get(s.nationId+'::'+s.playerName)?.assists??0;
   return {
-    topScorers: [...scorerMap.values()].sort((a, b) => b.goals - a.goals || Number(b.isReal) - Number(a.isReal)),
-    topAssisters: [...assistMap.values()].sort((a, b) => b.assists - a.assists),
-    teamStats: [...teamMap.values()]
-      .map((t) => ({
-        nationId: t.nationId,
-        played: t.played,
-        gf: t.gf,
-        ga: t.ga,
-        avgPossession: t.played > 0 ? Math.round(t.possSum / t.played) : 50,
-        totalXg: Number(t.totalXg.toFixed(2)),
-        totalShots: t.totalShots,
-      }))
-      .sort((a, b) => b.gf - a.gf || b.totalXg - a.totalXg),
+    topScorers:[...scorers.values()].sort((a,b)=>b.goals-a.goals||assistCount(b)-assistCount(a)||a.playerName.localeCompare(b.playerName)),
+    topAssisters:[...assists.values()].sort((a,b)=>b.assists-a.assists||a.playerName.localeCompare(b.playerName)),
+    teamStats:[...teams.values()].map(({possSum,xg,shots,...row})=>({...row,
+      avgPossession:row.possessionSamples?Math.round(possSum/row.possessionSamples):null,
+      totalXg:row.xgSamples?Number(xg.toFixed(2)):null,totalShots:row.shotSamples?shots:null
+    })).sort((a,b)=>b.gf-a.gf||(b.totalXg??-1)-(a.totalXg??-1))
   };
+}
+
+// Rankings use a stable name order for display only. An unresolved award is shared.
+export function goldenBootLeaders(t:Tournament,boards=computeTournamentLeaderboards(t,false)) {
+  let leaders=boards.topScorers.filter(s=>s.goals===boards.topScorers[0]?.goals);
+  const euro=t.type==='EUROS' && [2012,2016,2020].includes(t.year);
+  if(leaders.length<2 || !(euro || (t.type==='WORLD_CUP' && t.year>=1994))) return leaders;
+  const assists=(s:Scorer)=>boards.topAssisters.find(a=>a.nationId===s.nationId && a.playerName===s.playerName)?.assists??0;
+  const highest=Math.max(...leaders.map(assists));
+  leaders=leaders.filter(s=>assists(s)===highest);
+  if(leaders.length<2 || (!euro && t.year<2006)) return leaders;
+  const matches=getAllTournamentMatches(t,false).filter(m=>m.played && !m.awardedScore);
+  const minutes=leaders.map(s=>{
+    let sum=0;
+    for(const m of matches){
+      if(m.homeId!==s.nationId && m.awayId!==s.nationId) continue;
+      const lineup=m.stats?.lineups?.[s.nationId];
+      if(!lineup?.length) return null;
+      const apps=lineup.filter(p=>p.name===s.playerName);
+      if(apps.length>1) return null;
+      const end=matchDuration(m);
+      if(apps[0]) sum+=Math.max(0,(apps[0].off??end)-apps[0].on);
+    }
+    return sum||null;
+  });
+  if(minutes.some(n=>n==null)) return leaders;
+  const shortest=Math.min(...minutes.map(Number));
+  return leaders.filter((_,i)=>minutes[i]===shortest);
 }
 
 export function isSingleTableTournament(t: Tournament): boolean {
@@ -11624,7 +11671,7 @@ export function finalizeTournamentSummary(
     const finalMatch = tournament.knockoutMatches.find((m) => m.stage === 'FINAL');
     const thirdMatch = tournament.knockoutMatches.find((m) => m.stage === 'THIRD');
     if (!finalMatch?.played || !finalMatch.winnerId || ![finalMatch.homeId,finalMatch.awayId].includes(finalMatch.winnerId))
-      return {...tournament,status:'KNOCKOUT',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',highlights:[],goldenBoot:undefined,goldenBall:undefined};
+      return {...tournament,status:'KNOCKOUT',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',highlights:[],goldenBoot:undefined,sharedGoldenBoot:undefined,goldenBall:undefined};
     championId = finalMatch.winnerId;
     runnerUpId = finalMatch.winnerId === finalMatch.homeId ? finalMatch.awayId : finalMatch.homeId;
     thirdPlaceId = thirdMatch?.winnerId&&[thirdMatch.homeId,thirdMatch.awayId].includes(thirdMatch.winnerId)?thirdMatch.winnerId:null;
@@ -11674,13 +11721,12 @@ export function finalizeTournamentSummary(
     ...tournament.groups.flatMap((g) => g.matches),
     ...tournament.knockoutMatches,
   ];
-  const totalGoals = finalsMatches.reduce(
-    (sum, m) => sum + (m.homeScore ?? 0) + (m.awayScore ?? 0),
-    0
-  );
+  const totals=matchTotals(finalsMatches);
+  const totalGoals=totals.goals;
 
   const boards = computeTournamentLeaderboards(tournament, false);
-  const goldenBoot = boards.topScorers[0];
+  const leaders=goldenBootLeaders(tournament,boards);
+  const goldenBoot=leaders[0];
 
   let goldenBall: Tournament['goldenBall'];
   if (champ) {
@@ -11725,8 +11771,9 @@ export function finalizeTournamentSummary(
     highlights.push(`Home glory: ${champ.name} lift the trophy on home soil!`);
   }
   if (goldenBoot) {
+    const names=leaders.map(s=>s.playerName+' ('+(nations[s.nationId]?.name??s.nationId)+')').join(', ');
     highlights.push(
-      `Golden Boot: ${goldenBoot.playerName} (${nations[goldenBoot.nationId]?.name ?? goldenBoot.nationId}) — ${goldenBoot.goals} goal${goldenBoot.goals > 1 ? 's' : ''}`
+      `Golden Boot: ${names} — ${goldenBoot.goals} goal${goldenBoot.goals > 1 ? 's' : ''}`
     );
   }
   if (goldenBall) {
@@ -11761,7 +11808,7 @@ export function finalizeTournamentSummary(
     }
   }
   highlights.push(
-    `${totalGoals} goals scored across ${finalsMatches.length} Finals matches (${(totalGoals / Math.max(1, finalsMatches.length)).toFixed(2)} per game).`
+    `${totals.fieldGoals} goals in ${totals.played} finals matches on the field (${totals.perGame} per game).${totals.awards ? " Awarded results excluded from average: "+totals.awards+"." : ""}`
   );
 
   return {
@@ -11774,6 +11821,7 @@ export function finalizeTournamentSummary(
     highlights,
     totalGoals,
     goldenBoot,
+    sharedGoldenBoot:leaders.length>1?leaders.slice(1):undefined,
     goldenBall,
     nationsLeagueStandings: unlStandings,
   };

@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.26';
+export const CURRENT_APP_VERSION = 'Beta 0.7.27';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,10 +20,16 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:'Beta 0.7.26',date:'Dec 2026',title:'Eastern European borders and historical flags',highlights:[
+  {version:'Beta 0.7.27',date:'Dec 2026',title:'Eastern European borders and historical flags',highlights:[
     {tag:'DATA',text:'Updated the Carpathian and Dniester borders, East Prussia and the Vilnius region across the postwar transition.'},
     {tag:'UI',text:'Map-only territories use neutral land colors and retain their place-name tooltips.'},
     {tag:'DATA',text:'Added historical flag designs for Benin, Sudan, Ethiopia and Portugal.'},
+  ]},
+  {version:'Beta 0.7.26',date:'Dec 2026',title:'Tables, career statistics and stadiums',highlights:[
+    {tag:'FIX',text:'Career totals include parked results once. Awarded scores count in records and stay out of performance averages. Penalty goals retain player identity.'},
+    {tag:'UI',text:'Browse full scorer and team lists on phones. The score editor can remember whether to ask before resetting dependent results.'},
+    {tag:'DATA',text:'Named stadium pools for all 211 active associations from 2026. City estimates are marked.'},
+    {tag:'SEEDING',text:'Select historical draws at setup, including the six preliminary ties and twelve qualifying groups for AFCON 2027.'},
   ]},
   {version:'Beta 0.7.25',date:'Dec 2026',title:'Historical world map and host eligibility',highlights:[
     {tag:'FIX',text:'Repaired historical map polygons crossing the Pacific date line that could obscure the world.'},

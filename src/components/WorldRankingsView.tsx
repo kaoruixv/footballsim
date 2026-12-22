@@ -27,10 +27,8 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
 
   const completedList = useMemo(
     () =>
-      state.activeTournament
-        ? [...state.tournaments, state.activeTournament]
-        : state.tournaments,
-    [state.tournaments, state.activeTournament]
+      state.tournaments,
+    [state.tournaments]
   );
 
   const fifaScores = useMemo(
@@ -43,6 +41,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
   );
 
   const nations = Object.values(state.nations);
+  const query=search.trim().toLowerCase();
   const rankedNations = useMemo(() => {
     const list = nations
       .filter((n) => (showInactive ? true : n.active))
@@ -54,9 +53,9 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             : getEffectiveConfederation(n, state.currentYear) === confFilter
       )
       .filter((n) =>
-        search.trim()
-          ? n.name.toLowerCase().includes(search.toLowerCase()) ||
-            n.code.toLowerCase().includes(search.toLowerCase())
+        query
+          ? n.name.toLowerCase().includes(query) ||
+            n.code.toLowerCase().includes(query)
           : true
       )
       .map((nat) => ({
@@ -100,8 +99,8 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             </h2>
             <p className="text-xs text-muted">
               {sortBy === 'UEFA_COEFF'
-                ? '40% latest cycle + 40% prior World Cup + 20% prior Euro average ranking points per game.'
-                : `Click any nation row to open its ${state.currentYear} squad, historical record, and trophy cabinet.`}
+                ? 'UEFA only. Switch ranking to restore the prior region. 40% latest cycle + 40% prior World Cup + 20% prior Euro average ranking points per game.'
+                : `Live Elo includes ongoing games. Ranking history and prestige use completed editions. Select a nation to view its record.`}
             </p>
           </div>
         </div>
@@ -134,9 +133,11 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           {(['ALL', 'UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as const).map((c) => (
             <button
               key={c}
-              onClick={() => {setConfFilter(c);if(c!=='UEFA'&&sortBy==='UEFA_COEFF')setSortBy('ELO')}}
+              disabled={sortBy==='UEFA_COEFF'&&c!=='UEFA'}
+              aria-pressed={sortBy==='UEFA_COEFF'?c==='UEFA':confFilter===c}
+              onClick={()=>setConfFilter(c)}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                confFilter === c
+                (sortBy==='UEFA_COEFF'?c==='UEFA':confFilter===c)
                   ? 'bg-accent text-white'
                   : 'border border-line bg-surface text-muted hover:text-heading'
               }`}
@@ -165,7 +166,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             FIFA Pts
           </button>
           <button
-            onClick={() => {setConfFilter('UEFA');setSortBy('UEFA_COEFF')}}
+            onClick={() => {setSortBy('UEFA_COEFF')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'UEFA_COEFF' ? 'bg-indigo-500 text-heading' : 'text-muted hover:text-heading'
             }`}
@@ -187,7 +188,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
         {fullTable?'Compact rankings':'Show all columns'}
       </button>
       <div className="rank-list overflow-hidden rounded-lg border border-line bg-surface" data-sort={sortBy} data-full={fullTable}>
-        <div aria-label="Rankings table" tabIndex={0} className="max-h-[68vh] overflow-auto">
+        <div role="region" aria-label="Rankings table" tabIndex={0} className="max-h-[68vh] overflow-auto">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 z-10 border-b border-line bg-inset text-[10px] font-bold uppercase text-muted">
               <tr>

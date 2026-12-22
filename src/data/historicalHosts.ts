@@ -342,7 +342,9 @@ export function getHistoricalHostIds(
       resolved.push('great_britain');
       continue;
     }
-    if (nations[id]?.active) {
+    // The early South American Championship admitted these hosts before FIFA affiliation,
+    // matching the regional eligibility exception in getEligibleNations.
+    if (nations[id]?.active || (nations[id] && competition==='COPA_AMERICA' && year<=1922)) {
       resolved.push(id);
       continue;
     }

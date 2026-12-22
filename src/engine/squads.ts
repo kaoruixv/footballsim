@@ -1,3 +1,4 @@
+import {estimatedXg, possession as possessionShare} from './metrics';
 import {
   ActivePlayer,
   CardEvent,
@@ -414,7 +415,7 @@ export function generateMatchGoals(
       const assister = hasAssist ? pickWeightedPlayer(squad, 'ASSISTER', scorer.name) : undefined;
       goals.push({
         minute,
-        scorerName: scorer.name,
+        scorerName: scorer.name, scorerId:scorer.id,
         assistName: assister && assister.name !== scorer.name ? assister.name : undefined,
         teamId,
         isReal: scorer.isReal,
@@ -443,7 +444,7 @@ export function penaltyKick(teamId: string, attackers: ActivePlayer[], defenders
   const accuracy = estimatedSkill(taker,'penalties');
   const onTarget = Math.random() < Math.min(.98,.91 + (accuracy-75)*.002);
   const saveChance = Math.max(.05,Math.min(.48,.17 + (estimatedSkill(keeper,'saving')-accuracy)*.007));
-  return {teamId,taker:taker.name,keeper:keeper.name,outcome:!onTarget?'missed':Math.random()<saveChance?'saved':'scored'};
+  return {teamId,taker:taker.name,takerId:taker.id,isReal:taker.isReal,keeper:keeper.name,outcome:!onTarget?'missed':Math.random()<saveChance?'saved':'scored'};
 }
 
 export function matchAward(sides: {id:string; squad:ActivePlayer[]; shotsFaced:number; conceded:number}[], goals: GoalEvent[], kicks:PenaltyKick[] = []) {
@@ -480,8 +481,7 @@ export function generateMatchStats(
   kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
 ): MatchStats {
   const diff = effHome - effAway;
-  const rawHomePoss = 50 + Math.max(-26, Math.min(26, diff / 20)) + (Math.random() * 8 - 4);
-  const homePossession = Math.max(22, Math.min(78, Math.round(rawHomePoss)));
+  const homePossession = possessionShare(diff, Math.random());
   const awayPossession = 100 - homePossession;
 
   const attempts=(id:string,outcome:'missed'|'saved')=>kicks.filter(k=>k.minute!==undefined && k.teamId===id && k.outcome===outcome).length;
@@ -506,15 +506,8 @@ export function generateMatchStats(
   );
 
   // Diminishing xG curve: routs (e.g. 10-0) do not require 10+ xG; clinical finishing & big-chance conversion keep xG realistic (~3.8-5.8 on 10-0).
-  const calcRealisticXg = (score: number, lambda: number) => {
-    if (score <= 0) {
-      return Number(Math.max(0.05, lambda * 0.65 + Math.random() * 0.25).toFixed(2));
-    }
-    const raw = lambda * 0.62 + Math.sqrt(score) * 0.92 + Math.random() * 0.32;
-    return Number(Math.min(6.4, Math.max(0.25, Math.min(score * 0.88 + 0.35, raw))).toFixed(2));
-  };
-  const homeXg = calcRealisticXg(homeScore, lambdaHome);
-  const awayXg = calcRealisticXg(awayScore, lambdaAway);
+  const homeXg = estimatedXg(homeScore, lambdaHome, Math.random());
+  const awayXg = estimatedXg(awayScore, lambdaAway, Math.random());
 
   const homeCorners = Math.max(1, Math.round(homeShots * 0.38 + Math.random() * 2));
   const awayCorners = Math.max(1, Math.round(awayShots * 0.38 + Math.random() * 2));
@@ -529,7 +522,7 @@ export function generateMatchStats(
     for(const g of goals.filter(g=>g.teamId===team.id)) {
       const available=onPitch(plan,g.minute);
       if(!available.some(p=>p.name===g.scorerName)){
-        const scorer=pickWeightedPlayer(available,'SCORER');g.scorerName=scorer.name;g.isReal=scorer.isReal;
+        const scorer=pickWeightedPlayer(available,'SCORER');g.scorerName=scorer.name;g.scorerId=scorer.id;g.isReal=scorer.isReal;
       }
       if(g.assistName && (g.assistName===g.scorerName || !available.some(p=>p.name===g.assistName)))
         g.assistName=pickWeightedPlayer(available,'ASSISTER',g.scorerName).name;

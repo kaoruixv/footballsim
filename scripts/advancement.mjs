@@ -26,6 +26,18 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
         assert(res,'null result')
         const t=res.tournament,m=s.getAllTournamentMatches(t)
         assert(t.championId&&t.status==='FINISHED','unfinished')
+        const records=m.filter(v=>v.played&&v.homeId&&v.awayId&&v.homeScore!=null&&v.awayScore!=null)
+        const {teamStats,topScorers}=s.computeTournamentLeaderboards(t,true)
+        const total=key=>teamStats.reduce((n,r)=>n+r[key],0)
+        assert.equal(total('played'),records.length*2)
+        assert.equal(total('onField'),records.filter(v=>!v.awardedScore).length*2)
+        assert.equal(total('gf'),records.reduce((n,v)=>n+v.homeScore+v.awayScore,0))
+        assert.equal(total('gf'),total('ga'))
+        assert.equal(topScorers.reduce((n,r)=>n+r.goals,0),records.reduce((n,v)=>n+(v.awardedScore?0:v.goals?.filter(g=>!g.isOwnGoal).length??0),0))
+        for(const row of teamStats){
+          assert(row.shotSamples<=row.onField && row.possessionSamples<=row.onField && row.xgSamples<=row.onField)
+          assert.equal(row.avgPossession==null,row.possessionSamples===0)
+        }
         matches+=m.length
         unique(m.map(v=>v.id))
         assert(m.every(v=>(v.played||v.cancelled)&&v.homeId!==v.awayId),'unplayed or self match')
@@ -60,8 +72,8 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
 }
 console.log({count,types:types.length,draws,starts,matches,seeds,italyOut,errors})
 assert.equal(errors,0)
-assert.equal(draws,50)
-assert.equal(starts,15)
+assert.equal(draws,d.getAllCuratedQualifyingDraws().length)
+assert.equal(starts,16)
 // Force an upset as its probability can be too low to occur in a 20-seed sample.
 const state=w.createCustomYearState(1934)
 const italy=s.createTournament(1934,'WORLD_CUP',state.nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW')

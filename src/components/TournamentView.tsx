@@ -1,4 +1,5 @@
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
+import {careerEditions,matchTotals,finalsOutcome} from '../engine/timelineStats';
 import {HelpText} from './FeatureHelp';
 import {QualificationRoutes} from './QualificationRoutes';
 import {leagueCutoff} from '../engine/fixedLeague';
@@ -762,6 +763,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     liveEditingMatch?.awayPen,
   ]);
 
+  const [confirmReset,setConfirmReset]=useState(()=>{
+    try{return localStorage.getItem('chronicle.confirmDependentReset')!=='off'}catch{return true}
+  });
   const [watching,setWatching]=useState(false);
   const [manualEditor,setManualEditor]=useState(false);
   const openMatchEditor = (match: Match) => {
@@ -788,7 +792,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
   function submitEdit(action:'save'|'stats'|'full'){
     if(!liveEditingMatch||locked||action!=='full'&&editError) return;
-    if(dependent&&(action==='full'||!sameScore(liveEditingMatch,fixed))&&
+    if(confirmReset&&dependent&&(action==='full'||!sameScore(liveEditingMatch,fixed))&&
         !window.confirm(`Reset ${dependent} dependent results and reverse their recorded effects?`)) return;
     const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
@@ -917,6 +921,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
     const canSkipQualifying = curatedQual && curatedFinals && activeDrawMode === 'HISTORICAL_DRAW';
     const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(canSkipQualifying && skipHistoricalYear === state.currentYear);
+    const fixedAfconHosts = selectedComp==='AFCON' && state.currentYear===2027 && useQualsNow &&
+      (activeDrawMode==='HISTORICAL_DRAW'||activeDrawMode==='HISTORICAL_POTS');
     const activeCuratedSpec =
       activeDrawMode === 'HISTORICAL_DRAW'
         ? useQualsNow
@@ -1293,7 +1299,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </span>
             </div>
 
-            {!earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
+            {fixedAfconHosts && <p className="text-sm">Recorded hosts · Kenya, Tanzania and Uganda. Choose seeded pots to change hosts.</p>}
+            {!fixedAfconHosts && !earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Vote className="h-4 w-4 text-accent-ink" />
@@ -1483,6 +1490,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
               <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. Only qualified hosts enter the draw. It skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
             </div>}
+            {canHistoricalMode && (curatedQual || curatedFinals) && !choose1930 && (
+              <label className="fm-control flex flex-wrap items-center gap-2">
+                <input type="checkbox" checked={activeDrawMode==='HISTORICAL_DRAW'} onChange={e=>{
+                  const mode=e.target.checked?'HISTORICAL_DRAW':'SEEDED_POTS';
+                  setDrawMode(mode);
+                  saveFormat(selectedComp,state.currentYear,mode);
+                  if(e.target.checked && curatedQual){setWithQualifications(true);setSkipHistoricalYear(undefined);}
+                }}/>
+                Use historical draws
+                <span className="text-xs text-muted">{curatedQual && curatedFinals?'Qualifiers and finals available':curatedQual?'Qualifiers only':'Finals only'}</span>
+              </label>
+            )}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1547,7 +1566,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         Historical Draw
                       </button>
                     </div>
-                    {activeDrawMode === 'HISTORICAL_DRAW' && withQualifications && canRunQuals && (
+                    {curatedFinals && activeDrawMode === 'HISTORICAL_DRAW' && withQualifications && canRunQuals && (
                       <button
                         type="button"
                         onClick={() => setWithQualifications(false)}
@@ -1829,10 +1848,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         : manualSize;
                   onStartTournament(
                     selectedComp,
-                    selectedHosts.length > 0 ? selectedHosts : undefined,
+                    fixedAfconHosts ? curatedQual?.hostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
                     launchSize,
                     useQualsNow,
-                    inlineVote ?? undefined,
+                    fixedAfconHosts ? undefined : inlineVote ?? undefined,
                     activeDrawMode,
                     activeGuestIds.length > 0 ? activeGuestIds : undefined
                   );
@@ -1863,10 +1882,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         : manualSize;
                   onInstantTournament(
                     selectedComp,
-                    selectedHosts.length > 0 ? selectedHosts : undefined,
+                    fixedAfconHosts ? curatedQual?.hostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
                     launchSize,
                     useQualsNow,
-                    inlineVote ?? undefined,
+                    fixedAfconHosts ? undefined : inlineVote ?? undefined,
                     activeDrawMode,
                     activeGuestIds.length > 0 ? activeGuestIds : undefined
                   );
@@ -2310,19 +2329,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       allQualsDone &&
       (t.playoffPhase === 'NONE' || t.playoffPhase === 'DONE' || !t.playoffPhase)) ||
       (t.status === 'GROUPS' && t.type === 'NATIONS_LEAGUE' && allGroupsDone));
-  const pulseGoals = playedMatches.reduce(
-    (s, m) => s + (m.homeScore ?? 0) + (m.awayScore ?? 0),
-    0
-  );
+  const totals=matchTotals(playedMatches);
   const pulseBoards = computeTournamentLeaderboards(t, true);
   const pulseTopScorer = pulseBoards.topScorers[0];
+  const tiedScorers=pulseBoards.topScorers.filter(s=>s!==pulseTopScorer && s.goals===pulseTopScorer.goals).length;
 
   const filteredAllMatches = allMatches.filter((m) => {
     if (stageFilter === 'QUAL' && m.stage !== 'QUAL' && m.stage !== 'PLAYOFF') return false;
     if (stageFilter === 'GROUP' && m.stage !== 'GROUP') return false;
     if (stageFilter === 'KO' && (m.stage === 'QUAL' || m.stage === 'PLAYOFF' || m.stage === 'GROUP')) return false;
     if (!matchSearch.trim()) return true;
-    const q = matchSearch.toLowerCase();
+    const q = matchSearch.trim().toLowerCase();
     const hName = m.homeId ? nations[m.homeId]?.name.toLowerCase() ?? '' : '';
     const aName = m.awayId ? nations[m.awayId]?.name.toLowerCase() ?? '' : '';
     const scorers = (m.goals ?? []).map((g) => g.scorerName.toLowerCase()).join(' ');
@@ -2330,14 +2347,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   });
 
   const cardRows = activeSubTab==='STATS' ? rankCards(t,statsIncludeQuals,cardSort) : [];
-  const leaderboards = computeTournamentLeaderboards(t, statsIncludeQuals);
+  const leaderboards = statsIncludeQuals || activeSubTab!=='STATS' ? pulseBoards : computeTournamentLeaderboards(t,false);
   const h2h =
     liveEditingMatch?.homeId && liveEditingMatch?.awayId
       ? computeHeadToHead(
           liveEditingMatch.homeId,
           liveEditingMatch.awayId,
-          state.tournaments,
-          t
+          careerEditions(state),
+          null
         )
       : null;
 
@@ -2777,9 +2794,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <span>
             Goals:{' '}
             <strong className="font-mono-num text-emerald-ink">
-              {pulseGoals} (
-              {playedMatches.length > 0 ? (pulseGoals / playedMatches.length).toFixed(2) : '0.00'}
-              /game)
+              {totals.goals} ({totals.perGame}/game{totals.awards>0 && ` on field · ${totals.awards} awarded`})
             </strong>
           </span>
           {pulseTopScorer && (
@@ -2791,7 +2806,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 size="xs"
               />
               <strong className="text-amber-ink">
-                {pulseTopScorer.playerName} ({pulseTopScorer.goals}G)
+                {pulseTopScorer.playerName} ({pulseTopScorer.goals}G){tiedScorers>0 && ' · '+tiedScorers+' more level'}
               </strong>
             </span>
           )}
@@ -2893,7 +2908,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {(t.goldenBoot || t.goldenBall) && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {t.goldenBoot && (
-                    <span className="inline-flex items-center gap-1.5 rounded bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-ink">
+                    <span className="inline-flex flex-wrap items-center gap-1.5 rounded bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-ink">
                       <Award className="h-3.5 w-3.5 text-amber-ink" />
                       Golden Boot: {t.goldenBoot.playerName}
                       <NationFlag
@@ -2902,6 +2917,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         size="xs"
                       />
                       <span>({t.goldenBoot.goals}G)</span>
+                      {t.sharedGoldenBoot?.map((s,i)=><span key={i}>· {s.playerName} ({nations[s.nationId]?.code})</span>)}
                     </span>
                   )}
                   {t.goldenBall && (
@@ -3486,6 +3502,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     // Compute UNL playoff qualifiers (outside direct/playoff spots) globally across all UEFA groups once group stage is done
                     const belfastGroups = t.type==='EUROS' && t.year===2028 && displayedRound===1 && gCount===12;
+                    if(zone.zoneStageType==='AFCON_2027' && displayedRound===2){
+                      const hosts=group.nationIds.filter(id=>t.hostIds?.includes(id)).length;
+                      groupRuleHint=hosts ? 'Hosts qualify automatically · '+(2-hosts)+' non-host place' : 'Top two qualify';
+                    }
                     if(belfastGroups) groupRuleHint='Winner and eight best runners-up qualify directly';
                     const unlPoSet = new Set<string>();
                     const allZoneGroupsDone = displayGroups.every((zg) => zg.matches.every((zm) => zm.played));
@@ -3612,6 +3632,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const afcAdvancers = afcRunnerUpRace && allZoneGroupsDone
                       ? new Set(afcThirdRoundEntrants(displayGroups, nations, t.year, t.type)) : undefined;
                     const getQualOutcome = (nationId: string, idx: number): GroupRowOutcome => {
+                      if(zone.zoneStageType==='AFCON_2027' && displayedRound===2){
+                        if(t.hostIds?.includes(nationId)) return {kind:'DIRECT',label:'Qualified as host'};
+                        const places=2-group.nationIds.filter(id=>t.hostIds?.includes(id)).length;
+                        const inPlace=standings.filter(r=>!t.hostIds?.includes(r.nationId)).slice(0,places).some(r=>r.nationId===nationId);
+                        if(!standings.some(r=>r.played)) return {kind:'NONE',label:''};
+                        return inPlace ? {kind:'DIRECT',label:groupDone?'Qualified':'In qualifying place'} : {kind:'NONE',label:groupDone?'Eliminated':''};
+                      }
                       if (t.type==='AFCON' && group.nationIds.some(id=>t.hostIds?.includes(id)) && t.year>=2019) {
                         if(t.hostIds?.includes(nationId)) return {kind:'DIRECT',label:'Qualified as host'};
                         const best=standings.find(r=>!t.hostIds?.includes(r.nationId));
@@ -4550,6 +4577,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       : null
                   }
                   getRowOutcome={(nid, idx, totalRows) => {
+                    if(!tier){
+                      const outcome=finalsOutcome(t,showingFirstStage,singleTableCrown,nid);
+                      if(outcome) return outcome;
+                    }
                     if(unlSummary?.relegatedIds.includes(nid)) return {kind:'RELEGATED',label:'Relegated'};
                     if(unlSummary?.promotedIds.includes(nid)) return {kind:'DIRECT',label:'Promoted'};
                     if(tier && t.knockoutMatches.some(m=>m.stage==='PLAYOFF'&&m.matchday===2&&m.played&&(m.homeId===nid||m.awayId===nid))) return {kind:'NONE',label:'Stays in league'};
@@ -4834,9 +4865,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 Top Scorers
               </h3>
               <div className="max-h-96 space-y-1 overflow-y-auto">
-                {leaderboards.topScorers.slice(0, 25).map((s, idx) => (
+                {leaderboards.topScorers.map((s, idx) => (
                   <div
-                    key={`${s.nationId}_${s.playerName}`}
+                    key={`${s.nationId}_${s.playerName}_${idx}`}
                     className="flex items-center justify-between rounded bg-inset px-2.5 py-1.5 text-xs"
                   >
                     <div className="flex items-center gap-2 truncate">
@@ -4855,7 +4886,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 Top Assisters
               </h3>
               <div className="max-h-96 space-y-1 overflow-y-auto">
-                {leaderboards.topAssisters.slice(0, 25).map((a, idx) => (
+                {leaderboards.topAssisters.map((a, idx) => (
                   <div
                     key={`${a.nationId}_${a.playerName}`}
                     className="flex items-center justify-between rounded bg-inset px-2.5 py-1.5 text-xs"
@@ -4875,7 +4906,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <h3 className="fm-section-title mb-2">Discipline</h3>
               <label>Rank by <select className="ml-2 rounded border border-line bg-raised px-2 py-1" value={cardSort} onChange={e=>setCardSort(e.target.value as typeof cardSort)}>
                 <option value="yellow">Yellow cards</option><option value="red">Red cards</option><option value="ban">Matches suspended</option></select></label>
-              {cardRows.length ? <div className="max-h-96 overflow-auto"><table className="mt-2 w-full text-left"><thead><tr>
+              {cardRows.length ? <div className="max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Player discipline"><table className="mt-2 w-full text-left"><thead><tr>
                 <th>Player</th><th>Nation</th><th>Yellow</th><th>Red</th><th>Current ban</th>
               </tr></thead><tbody>{cardRows.map(r=><tr key={r.key}><td>{r.name}</td><td>{nations[r.team]?.code}</td><td>{r.yellow}</td>
                 <td>{r.red}</td><td>{r.ban ? r.ban+' match'+(r.ban===1?'':'es') : '—'}</td></tr>)}</tbody></table></div> : <p className="mt-2">No recorded cards or active bans.</p>}
@@ -4884,18 +4915,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-emerald-ink">
                 Team Metrics
               </h3>
-              <div className="max-h-96 overflow-y-auto">
+              <p className="mb-2 text-xs text-muted">GF includes awards. Field counts games played on the pitch. Each metric shows its sample count in brackets.</p>
+              <div className="max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Team metrics">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-line text-[10px] text-muted">
                     <tr>
                       <th className="py-1.5"><HelpText>Team</HelpText></th>
                       <th className="py-1.5 text-center"><HelpText>GF</HelpText></th>
                       <th className="py-1.5 text-center"><HelpText>xG</HelpText></th>
-                      <th className="py-1.5 text-right">Poss</th>
+                      <th>Field</th><th>Shots</th><th className="py-1.5 text-right">Poss</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
-                    {leaderboards.teamStats.slice(0, 25).map((ts) => (
+                    {leaderboards.teamStats.map((ts) => (
                       <tr key={ts.nationId}>
                         <td className="py-1.5 font-semibold text-heading">
                           <span className="inline-flex items-center gap-1.5">
@@ -4905,10 +4937,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         </td>
                         <td className="py-1.5 text-center font-mono-num text-emerald-ink">{ts.gf}</td>
                         <td className="py-1.5 text-center font-mono-num text-ink">
-                          {ts.totalXg.toFixed(1)}
+                          {ts.totalXg?.toFixed(1)??'—'} {ts.xgSamples>0&&`(${ts.xgSamples})`}
                         </td>
+                        <td className="text-center">{ts.onField}/{ts.played}</td>
+                        <td className="text-center">{ts.totalShots??'—'} {ts.shotSamples>0&&`(${ts.shotSamples})`}</td>
                         <td className="py-1.5 text-right font-mono-num text-muted">
-                          {ts.avgPossession}%
+                          {ts.avgPossession==null?'—':ts.avgPossession+'%'} {ts.possessionSamples>0&&`(${ts.possessionSamples})`}
                         </td>
                       </tr>
                     ))}
@@ -5018,7 +5052,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="">Select winner by lots</option>
                   {[liveEditingMatch.homeId,liveEditingMatch.awayId].map(id=><option key={id} value={id}>{nations[id]?.name}</option>)}
                 </select>}
-                {dependent>0&&<p className="text-xs text-amber-ink">Changing this result resets {dependent} dependent results and their recorded effects.</p>}
+                {!locked && <label className="flex items-center gap-2 text-xs text-muted">
+                  <input type="checkbox" checked={confirmReset} onChange={e=>{
+                    const value=e.target.checked;
+                    setConfirmReset(value);
+                    try{localStorage.setItem('chronicle.confirmDependentReset',value?'on':'off')}catch{/* Session only */}
+                  }}/> Ask before resetting dependent results
+                </label>}
+                {dependent>0&&<p className="text-xs text-amber-ink">Changing this result resets {dependent} dependent {dependent===1?'result':'results'} and reverses the recorded effects.</p>}
               </>}
               {editError&&<p role="alert" className="text-sm text-amber-ink">{editError}</p>}
 
