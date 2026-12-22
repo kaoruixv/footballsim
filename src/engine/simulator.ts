@@ -39,7 +39,7 @@ import {
   HistoricalKnockoutPairSpec,
 } from '../data/historicalDraws';
 import { getHistoricalHostIds } from '../data/historicalHosts';
-import { selectEarlyInvitedParticipants } from '../data/geography';
+import { drawInvitationHost, selectEarlyInvitedParticipants } from '../data/geography';
 import { getStadiumDisplayName } from '../data/stadiums';
 import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
 import {
@@ -3951,10 +3951,24 @@ function createTournamentImpl(
     : chosenField ? Math.min(chosenField, eligible.length) : resolveTournamentSize(type, eligible.length, effectiveDesired, year);
 
   let resolvedVote = hostVote;
-  let hostIds = drawMode === 'INVITATIONS' ? [] : validPreferred;
+  let hostIds = [...new Set(validPreferred)].slice(0,teamCount);
+  let invitationHostMode:Tournament['invitationHostMode'];
+  if(drawMode==='INVITATIONS'){
+    const voted=hostVote?.year===year&&hostVote.competition===type?
+      (hostVote.winnerIds??[hostVote.winnerId]).filter(id=>eligibleSet.has(id)):[];
+    if(!hostIds.length&&voted.length) hostIds=[...new Set(voted)].slice(0,teamCount);
+    if(hostIds.length){
+      invitationHostMode=voted.join()===hostIds.join()?'VOTE':'SELECTED';
+    }else{
+      const previous=completedTournaments.filter(t=>t.type===type&&t.year<year).sort((a,b)=>b.year-a.year)[0];
+      hostIds=[drawInvitationHost(eligible,previous?getTournamentHostIds(previous):[])];
+      invitationHostMode='DRAW';
+    }
+    if(invitationHostMode!=='VOTE') resolvedVote=undefined;
+  }
   if (
     hostIds.length === 0 &&
-    (drawMode === 'INVITATIONS' || drawMode === 'HISTORICAL_DRAW' ||
+    (drawMode === 'HISTORICAL_DRAW' ||
       drawMode === 'HISTORICAL_POTS' ||
       (type === 'WORLD_CUP' && (year === 2030 || year === 2034)))
   ) {
@@ -4333,6 +4347,7 @@ function createTournamentImpl(
       finalsFormat: histFmt.finalsFormat,
       procedureNote: effectiveProcedureNote,
       rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
+      invitationHostMode,
       invitationRanking: invitationRanking.length ? invitationRanking : undefined,
       finalsDrawPots: drawn.drawPots,
     finalsDrawMethodLabel: drawn.drawMethodLabel,

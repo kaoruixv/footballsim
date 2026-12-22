@@ -169,7 +169,9 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
     setState(next);
     return true;
   }
-  const status=error?'Unsaved':saving?'Saving…':receipt.saved?'Saved '+new Date(receipt.saved).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'No save yet';
+  // A render with a new state precedes the effect that queues its write.
+  const savingCurrent=saving||(ready&&state!==seen.current);
+  const status=error?'Unsaved':savingCurrent?'Saving…':receipt.saved?'Saved '+new Date(receipt.saved).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'No save yet';
   const trigger=<button className="fm-btn save-trigger" data-unsaved={!!error} onClick={()=>setMenu(true)} title="Save and recovery">
     {error||!receipt.saved?<Save size={16}/>:<CircleCheck size={16}/>} Save
     <span className="hidden xl:inline text-muted text-xs" role="status">{status}</span>
@@ -218,5 +220,5 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
       </div>
     </dialog>}
   </>;
-  return {state,setState,hasSession,ready,saving,error,trigger,controls,restore,checkpoint};
+  return {state,setState,hasSession,ready,saving:savingCurrent,error,trigger,controls,restore,checkpoint};
 }

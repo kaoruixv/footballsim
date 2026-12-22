@@ -21,6 +21,8 @@ export function formatVersionBadge(version: string): string {
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
   {version:'Beta 0.7.16',date:'Dec 2026',title:'Interface colors and safer match edits',highlights:[
+    {tag:'ENGINE',text:'Early invitation World Cups draw an eligible host and pick guests by willingness and travel. You can also choose a host. Existing invitation fields stay unchanged.'},
+    {tag:'FIX',text:'Standings show single fixtures in both directions, with separate playoff scores and links.'},
     {tag:'UI',text:'Choose one of six palettes or customize the background, panels, accent and away team. Preview changes before applying them.'},
     {tag:'FIX',text:'Review affected results before changing a knockout fixture or rolling back a tournament. Enter aggregate deciders, replay scores and shootouts explicitly.'},
     {tag:'ENGINE',text:'Matchdays, calendar simulation and instant play share fixture rules for ratings, suspensions and advancement. Review eligibility before the 2022 UEFA playoffs.'},

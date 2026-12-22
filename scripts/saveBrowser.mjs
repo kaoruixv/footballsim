@@ -16,7 +16,7 @@ async function fixtures(){
   Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   try{
     const {createCustomYearState}=await vite.ssrLoadModule('/src/engine/worldBuilder.ts');
-    const {createTournament,runFullTournamentInstant}=await vite.ssrLoadModule('/src/engine/simulator.ts');
+    const {createTournament,runFullTournamentInstant,runFixtures}=await vite.ssrLoadModule('/src/engine/simulator.ts');
     const result={};
     for(const [key,year,qual,done] of [['large',2026,true,true],['small',2022,false,false],['archive',2022,false,true],['qual',2022,true,false]]){
       const state=createCustomYearState(year);
@@ -27,6 +27,14 @@ async function fixtures(){
       }else state.activeTournament=createTournament(year,'WORLD_CUP',state.nations,'AUTO',undefined,qual,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
       result[key]=JSON.stringify(state);
     }
+    for(let i=0;i<50&&!result.early;i++){
+      const state=createCustomYearState(1906);
+      const cup=createTournament(1906,'WORLD_CUP',state.nations,'AUTO');
+      const {updatedTournament,updatedNations}=runFixtures(cup,state.nations,state.settings,{mode:'all'});
+      if(updatedTournament.groups.some(g=>g.matches.length===7))
+        result.early=JSON.stringify({...state,activeTournament:updatedTournament,nations:updatedNations});
+    }
+    assert.ok(result.early);
     return result;
   } finally {Math.random=original;await vite.close()}
 }
@@ -258,6 +266,37 @@ async function layouts(){
   }
 }
 
+async function earlyDraw(){
+  await open()
+  await launch(1906)
+  await p.getByRole('combobox',{name:/Invitation host/}).selectOption('belgium')
+  await btn('Start 1906 WC')
+  await p.getByText('How the 8 teams were picked').click()
+  await p.getByText(/Elo plays no part/).waitFor()
+  const manual=await save()
+  assert.equal(manual.activeTournament.hostId,'belgium')
+  await waitCommit();await reload()
+  assert.deepEqual((await save()).activeTournament,manual.activeTournament)
+  await open(1600)
+  await importFile(read('early'));await p.keyboard.press('Escape')
+  const group=JSON.parse(read('early')).activeTournament.groups.find(g=>g.matches.length===7)
+  const table=p.locator('.standings').filter({hasText:group.name}).first()
+  await table.waitFor()
+  assert.equal(await table.locator('td:has(button[data-fixture])').count(),12)
+  assert.equal(await table.locator('button[data-fixture]').count(),14)
+  for(const m of group.matches){
+    const cells=table.locator('button[data-fixture="'+m.id+'"]')
+    const scores=(await cells.allTextContents()).map(s=>s.replace('PO ','')).sort()
+    assert.deepEqual(scores,[m.homeScore+'–'+m.awayScore,m.awayScore+'–'+m.homeScore].sort())
+  }
+  if(process.env.QA_DIR)await table.screenshot({path:join(process.env.QA_DIR,'fixture-grid.png')})
+  const playoff=group.matches.find(m=>m.stage==='PLAYOFF')
+  await table.locator('button[data-fixture="'+playoff.id+'"]').last().click()
+  assert.equal(await p.getByLabel('Home Score',{exact:true}).inputValue(),String(playoff.homeScore))
+  assert.equal(await p.getByLabel('Away Score',{exact:true}).inputValue(),String(playoff.awayScore))
+  console.log('1906 manual host, saved guest draw, 12 filled fixture cells and two clickable playoff entries passed.')
+}
+
 async function editing(){
   for(const width of [320,1440]){
     await open(width)
@@ -288,8 +327,12 @@ async function editing(){
   }
   if(process.env.QA_DIR) await p.screenshot({path:join(process.env.QA_DIR,'score-editor.png')})
   await home.fill('31')
+  const before=(await durable())[0]
   await btn('Save Score & Stats')
-  await waitCommit();await reload()
+  await home.waitFor({state:'hidden'})
+  await waitCommit()
+  assert.ok((await durable())[0]>before,'score change has its own durable revision')
+  await reload()
   const saved=await save()
   const match=saved.activeTournament.groups.flatMap(g=>g.matches).find(m=>m.played)
   assert.equal(match.homeScore,31)
@@ -334,6 +377,7 @@ async function editing(){
 }
 
 try {
+  await earlyDraw();
   await editing();
   await recovery();
   await stress();

@@ -1,3 +1,4 @@
+import {fixtureMatrix,fixtureScore} from '../engine/fixtureMatrix';
 import { qualificationHistory } from '../data/qualificationHistory';
 import React from 'react';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
@@ -99,36 +100,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
 
   // Head-to-head matrix for groups up to 12 teams (includes 10-team CONMEBOL league)
   const showH2HMatrix = standings.length >= 2 && standings.length <= 12;
-  const h2hCellLookup = new Map<string, { score: string; match: Match; isReversed?: boolean }>();
-  if (showH2HMatrix) {
-    for (const m of group.matches) {
-      if (!m.homeId || !m.awayId) continue;
-      const key = `${m.homeId}|${m.awayId}`;
-      const score =
-        m.played && m.homeScore !== null && m.awayScore !== null
-          ? `${m.homeScore}–${m.awayScore}`
-          : '·';
-      const existing = h2hCellLookup.get(key);
-      h2hCellLookup.set(key, {
-        score: existing && existing.score !== '·' && score !== '·' ? `${existing.score}, ${score}` : score,
-        match: m,
-      });
-    }
-    const isSingleRoundRobin = group.matches.length <= (standings.length * (standings.length - 1)) / 2;
-    if (isSingleRoundRobin) {
-      for (const m of group.matches) {
-        if (!m.homeId || !m.awayId) continue;
-        const revKey = `${m.awayId}|${m.homeId}`;
-        if (!h2hCellLookup.has(revKey)) {
-          const revScore =
-            m.played && m.homeScore !== null && m.awayScore !== null
-              ? `${m.awayScore}–${m.homeScore}`
-              : '·';
-          h2hCellLookup.set(revKey, { score: revScore, match: m, isReversed: true });
-        }
-      }
-    }
-  }
+  const h2hCellLookup = fixtureMatrix(showH2HMatrix?group.matches:[]);
   const annulled=annulledGroupTeams(group);
   const dnp=[...new Set([...(group.suspendedIds ?? []),...(group.withdrawnIds ?? []),...annulled])];
   const h2hPad = standings.length >= 9 ? 'px-1 py-1' : 'px-1.5 py-1.5';
@@ -242,7 +214,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                     }`}
                   >
                     {usesGoalAvg
-                      ? (row.goalAvg ?? 0).toFixed(2)
+                      ? row.ga===0?(row.gf>0?'∞':'—'):(row.goalAvg ?? 0).toFixed(2)
                       : row.gd > 0
                         ? `+${row.gd}`
                         : row.gd}
@@ -256,49 +228,23 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
                   {showH2HMatrix &&
                     standings.map((opp) => {
                       const isSelf = opp.nationId === row.nationId;
-                      const cell = isSelf ? undefined : h2hCellLookup.get(`${row.nationId}|${opp.nationId}`);
-                      const score = isSelf ? '—' : cell?.score ?? '·';
-                      const isSelected = Boolean(cell && selectedMatchId && cell.match.id === selectedMatchId);
-                      const homeId = cell?.match.homeId ?? '';
-                      const awayId = cell?.match.awayId ?? '';
-                      const homeName = homeId ? nations[homeId]?.name ?? homeId : '';
-                      const awayName = awayId ? nations[awayId]?.name ?? awayId : '';
-                      const tooltip = cell
-                        ? `${homeName} vs ${awayName}${
-                            cell.match.played && cell.match.homeScore !== null && cell.match.awayScore !== null
-                              ? ` (${cell.match.homeScore}–${cell.match.awayScore})`
-                              : ' (Unplayed)'
-                          }${cell.match.awardedScore ? " · Awarded fixture" : ""} — Click to view or edit`
-                        : undefined;
+                      const entries=h2hCellLookup.get(row.nationId+'|'+opp.nationId);
                       return (
-                        <td
-                          key={`h2h_${row.nationId}_${opp.nationId}`}
-                          className={`whitespace-nowrap border-l border-line text-center font-mono-num text-[10px] ${
-                            isSelf
-                              ? `bg-canvas ${h2hPad} text-muted`
-                              : cell && onSelectMatch
-                                ? 'p-0'
-                                : `${h2hPad} ${score === '·' ? 'text-muted' : 'font-semibold text-heading'}`
-                          }`}
-                        >
-                          {!isSelf && cell && onSelectMatch ? (
-                            <button
-                              type="button"
-                              onClick={() => onSelectMatch(cell.match)}
-                              title={tooltip}
-                              className={`block w-full h-full ${h2hPad} transition-colors cursor-pointer ${
-                                isSelected
-                                  ? 'bg-accent/30 font-semibold text-heading ring-1 ring-inset ring-accent'
-                                  : score === '·'
-                                    ? 'text-muted hover:bg-raised hover:text-muted'
-                                    : 'font-semibold text-heading hover:bg-raised hover:text-heading'
-                              }`}
-                            >
-                              {score}
-                            </button>
-                          ) : (
-                            score
-                          )}
+                        <td key={'h2h_'+row.nationId+'_'+opp.nationId}
+                          className={`whitespace-nowrap border-l border-line text-center font-mono-num text-[10px] ${isSelf?'bg-canvas text-muted':''}`}>
+                          {isSelf?'—':!entries?<span title="No scheduled fixture">N/A</span>:entries.map(m=>{
+                            const score=fixtureScore(m,row.nationId);
+                            const playoff=m.stage==='PLAYOFF';
+                            const label=(playoff?'Playoff · ':'')+(nations[row.nationId]?.name??row.nationId)+' '+score+' '+
+                              (nations[opp.nationId]?.name??opp.nationId)+(m.awardedScore?' · Awarded':'');
+                            const style=`block w-full ${h2hPad} ${playoff?'text-amber-ink font-semibold':m.played?'text-heading font-semibold':'text-muted'}`;
+                            const content=<>{playoff?'PO ':''}{score}</>;
+                            return onSelectMatch?<button key={m.id} type="button" onClick={()=>onSelectMatch(m)}
+                              data-fixture={m.id} title={label} aria-label={label}
+                              className={style+(selectedMatchId===m.id?' bg-accent/30 ring-1 ring-inset ring-accent':' hover:bg-raised')}>
+                              {content}
+                            </button>:<span key={m.id} className={style} title={label}>{content}</span>;
+                          })}
                         </td>
                       );
                     })}
@@ -318,6 +264,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
 
       {annotations.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 border-t border-line bg-inset/60 px-3.5 py-1.5 text-[10px] text-muted">
+          {showH2HMatrix&&group.matches.some(m=>m.stage==='PLAYOFF')&&<span className="text-amber-ink">PO · Extra playoff, excluded from group totals</span>}
           {annotations.map((ann) => (
             <span key={`${ann.kind}_${ann.text}`} className="inline-flex items-center gap-1.5">
               <span className={`h-2 w-2 rounded-full ${LEGEND_DOT[ann.kind]}`} />

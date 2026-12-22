@@ -17,16 +17,16 @@ export async function checkHistory(server, createState) {
     assert.ok(activities(year).every(a=>a.phase==='FINALS'));
   }
   assert.equal(activities(1933)[0].finalsYear,1934);
-  for (const [year,host,count] of [[1906,'netherlands',8],[1910,'switzerland',12],[1914,'sweden',8],
-    [1922,'netherlands',12],[1926,'uruguay',12],[1930,'uruguay',16]]) {
+  for (const [year,count] of [[1906,8],[1910,12],[1914,8],[1922,12],[1926,12],[1930,16]]) {
     const {nations} = createState(year);
     assert.equal(getHistoricalQualifyingDraw(wc,year),null);
     assert.equal(e.competitionSupportsQualifiersInYear(wc,year,'SEEDED_POTS'),false);
     const t = launch(year,nations,true,year===1930?'SEEDED_POTS':'HISTORICAL_DRAW');
     const ranking=t.invitationRanking;
-    assert.deepEqual(t.participantIds,[host,...ranking.filter(r=>r.invited).map(r=>r.id)]);
-    assert.ok(ranking.every((r,i)=>r.score===r.elo-r.travel-r.hesitation && (!i || ranking[i-1].score>=r.score)));
-    assert.equal(t.hostId,host);
+    assert.deepEqual(t.participantIds,[t.hostId,...ranking.filter(r=>r.invited).map(r=>r.id)]);
+    assert.ok(ranking.every(r=>r.weight>0&&r.weight<=1&&!('elo' in r)));
+    assert.equal(t.invitationHostMode,'DRAW');
+    assert.equal(new Set(t.participantIds).size,count);
     assert.equal(t.teamCount,count);
     assert.equal(t.hasQualifications,false);
     assert.equal(t.drawMode,'INVITATIONS');

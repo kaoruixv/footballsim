@@ -324,39 +324,41 @@ export function computeEnvironmentDeltaForVenue(
   };
 }
 
-/**
- * Selects early FIFA-invited World Cup participants (<= 1930 alternate saves),
- * weighting invitation acceptance heavily against steamship ocean-voyage distance to the host.
- */
+// Alternate early World Cups. Use a stable order because the eligibility list
+// is normally sorted by Elo. Changing a rating must not change a seeded draw.
+const byAssociation=(a:Nation,b:Nation)=>a.id.localeCompare(b.id);
+
+export function drawInvitationHost(eligible:Nation[],previous:string[]){
+  const fresh=eligible.filter(n=>!previous.includes(n.id));
+  const pool=(fresh.length?fresh:[...eligible]).sort(byAssociation);
+  return pool[Math.floor(Math.random()*pool.length)].id;
+}
+
 export function selectEarlyInvitedParticipants(
-  eligible: Nation[],
-  hostIds: string[],
-  teamCount: number,
-  allNations: Record<string, Nation>,
-  year: number,
-  ranking?: InvitationCandidate[]
-): Nation[] {
-  const hostSet = new Set(hostIds);
-  const hosts = eligible.filter((n) => hostSet.has(n.id));
-  const venueNation = allNations[hostIds[0]] ?? hosts[0] ?? eligible[0];
-  if (!venueNation) return eligible.slice(0, teamCount);
-
-  const vg = getNationGeography(venueNation);
-  const nonHosts = eligible.filter((n) => !hostSet.has(n.id));
-
-  const scored = nonHosts.map((n) => {
-    const ng = getNationGeography(n);
-    const travel = computeTravelPenaltyElo(n, venueNation, year, 75);
-    const crossOcean = ng.oceanicGroup !== vg.oceanicGroup;
-    const voyageHesitation = crossOcean && year <= 1934 ? Math.random() * 140 : Math.random() * 35;
-    const score = n.elo - travel * 2.6 - voyageHesitation;
-    return { nation: n, score, travel: travel * 2.6, hesitation: voyageHesitation };
+  eligible:Nation[],hostIds:string[],teamCount:number,allNations:Record<string,Nation>,
+  year:number,ranking?:InvitationCandidate[]
+):Nation[]{
+  const hosts=hostIds.map(id=>allNations[id]).filter(Boolean);
+  const destination=getNationGeography(hosts[0]);
+  const pool=eligible.filter(n=>!hostIds.includes(n.id)).sort(byAssociation).map(n=>{
+    const origin=getNationGeography(n);
+    const distanceKm=Math.round(computeDistanceKm(origin,destination));
+    const overseas=origin.oceanicGroup!==destination.oceanicGroup;
+    // Gameplay assumptions. The individual interest roll is independent of
+    // team strength. Long travel and ocean crossings reduce acceptance.
+    const willingness=0.5+Math.random()*0.5;
+    const weight=willingness/(1+distanceKm/2000)*(overseas&&year<=1930?0.45:1);
+    return {id:n.id,distanceKm,overseas,willingness,weight,invited:false};
   });
-
-  scored.sort((a, b) => b.score - a.score);
-  const needed = Math.max(0, teamCount - hosts.length);
-  scored.forEach(({nation,travel,hesitation,score},i)=>ranking?.push({
-    id:nation.id, elo:nation.elo, travel, hesitation, score, invited:i<needed
-  }));
-  return [...hosts, ...scored.slice(0, needed).map((s) => s.nation)];
+  const participants=[...hosts];
+  while(pool.length&&participants.length<teamCount){
+    let ticket=Math.random()*pool.reduce((sum,row)=>sum+row.weight,0);
+    let index=0;
+    while(index<pool.length-1&&ticket>=pool[index].weight) ticket-=pool[index++].weight;
+    const [picked]=pool.splice(index,1);
+    ranking?.push({...picked,invited:true});
+    participants.push(allNations[picked.id]);
+  }
+  ranking?.push(...pool);
+  return participants;
 }

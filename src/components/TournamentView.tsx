@@ -1500,7 +1500,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <option value="HISTORICAL_DRAW">Historical Uruguay · 13 invited · winners to semifinals</option>
                 <option value="INVITATIONS">Alternate · 16 invitations · open draw · quarterfinals</option>
               </select></label>}
-            {earlyCup && <p className="rounded-md border border-line bg-inset p-3 text-sm leading-relaxed">{nations[histHostIds[0]]?.name} {state.currentYear} · {effectiveSize} invitations · open draw. The host qualifies automatically. The highest-ranked guests fill the remaining places after travel and willingness to travel are considered.</p>}
+            {(earlyCup||choose1930&&activeDrawMode==='INVITATIONS')&&<div className="rounded-md border border-line bg-inset p-3 text-sm">
+              <label className="flex flex-wrap items-center gap-3 font-semibold">Invitation host
+                <select className="rounded bg-raised p-2" value={selectedHosts[0]??''}
+                  onChange={e=>{setSelectedHosts(e.target.value?[e.target.value]:[]);setInlineVote(null)}}>
+                  <option value="">Random eligible host</option>
+                  {[...eligibleForComp].sort((a,b)=>a.name.localeCompare(b.name)).map(n=><option key={n.id} value={n.id}>{n.name}</option>)}
+                </select>
+              </label>
+              <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. The random draw skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
+            </div>}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2877,11 +2886,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
       {t.invitationRanking && <details className="fm-disclosure fm-data">
         <summary className="cursor-pointer">How the {t.teamCount} teams were picked</summary>
-        <p className="my-2">{nations[t.hostId]?.name} entered as host. The top {t.invitationRanking.filter(row=>row.invited).length} guests received invitations. Score = Elo − travel cost − travel hesitation. Values below are rounded.</p>
+        <p className="my-2 text-xs leading-relaxed">{hostIds.map(id=>nations[id]?.name??id).join(' / ')} · {t.invitationHostMode==='DRAW'?'Random host draw':t.invitationHostMode==='VOTE'?'Congress vote':'Host'}.
+          {t.invitationHostMode
+            ? ' Each guest is drawn once at most. Higher willingness and shorter trips improve the odds. Ocean crossings reduce them. Weights are relative, and Elo plays no part.'
+            : ' This saved edition used the previous Elo ranking with travel and hesitation deductions.'}</p>
         <div className="overflow-x-auto"><table className="w-full text-left text-xs">
-          <thead><tr>{['Rank','Association','Elo','Travel cost','Hesitation','Score','Decision'].map(h=><th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{t.invitationRanking.map((r,i)=><tr key={r.id}><td>{i+1}</td><td>{nations[r.id]?.name}</td>
-            {[r.elo,r.travel,r.hesitation,r.score].map((n,j)=><td key={j}>{n.toFixed(1)}</td>)}<td>{r.invited?'Invited':'Outside cutoff'}</td></tr>)}</tbody>
+          <thead><tr>{(t.invitationHostMode?['Pick','Association','Est. trip','Willingness','Weight','Decision']:
+            ['Rank','Association','Elo','Travel cost','Hesitation','Score','Decision']).map(h=><th key={h}>{h}</th>)}</tr></thead>
+          <tbody>{t.invitationRanking.map((r,i)=><tr key={r.id}>
+            <td>{r.invited||!t.invitationHostMode?i+1:'—'}</td><td>{nations[r.id]?.name}</td>
+            {'weight' in r?<><td>{r.distanceKm.toLocaleString()} km{r.overseas?' · overseas':''}</td>
+              <td>{Math.round(r.willingness*100)}%</td><td>{r.weight.toFixed(3)}</td></>:
+              [r.elo,r.travel,r.hesitation,r.score].map((n,j)=><td key={j}>{n.toFixed(1)}</td>)}
+            <td className={r.invited?'text-emerald-ink':'text-muted'}>{r.invited?'Invited':t.invitationHostMode?'Not drawn':'Outside cutoff'}</td></tr>)}</tbody>
         </table></div>
       </details>}
       {/* Champion Banner */}

@@ -485,15 +485,23 @@ export type QualificationFormatMode =
   | 'CLASSIC_DOUBLE_RR'
   | 'MODERN_PLAYOFFS';
 
-export interface InvitationCandidate {
+export type InvitationCandidate = {
   id: string;
   elo: number;
   travel: number;
   hesitation: number;
   score: number;
   invited: boolean;
-}
+} | {
+  id:string;
+  distanceKm:number;
+  overseas:boolean;
+  willingness:number;
+  weight:number;
+  invited:boolean;
+};
 export interface Tournament {
+  invitationHostMode?: 'DRAW'|'SELECTED'|'VOTE';
   resultSequence?:number;
   initialDiscipline?:{suspendedPlayerKeys:Record<string,number>;yellowCardCounts:Record<string,number>};
   invitationRanking?: InvitationCandidate[];
