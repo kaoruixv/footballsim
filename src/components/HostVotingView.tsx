@@ -1,3 +1,4 @@
+import {HelpText} from './FeatureHelp';
 import React, { useState } from 'react';
 import { Vote, CheckCircle2, Sparkles, RefreshCw, Search } from 'lucide-react';
 import { CompetitionType, HostVoteResult, TimelineState } from '../types';
@@ -114,7 +115,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
 
           <div className="rounded-md border border-line bg-inset p-3">
             <div className="mb-1 flex items-center justify-between text-xs">
-              <span className="font-semibold text-heading">Historical Drift</span>
+              <span className="font-semibold text-heading"><HelpText>Historical Drift</HelpText></span>
               <span className="font-mono-num font-bold text-accent-ink">
                 {state.settings.historicalDrift}%
               </span>

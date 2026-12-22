@@ -1,3 +1,6 @@
+import {HelpText} from './FeatureHelp';
+import {QualificationRoutes} from './QualificationRoutes';
+import {leagueCutoff} from '../engine/fixedLeague';
 import {planChange,sameScore} from '../engine/matchChanges';
 import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
@@ -59,7 +62,7 @@ import {
   COMPETITION_META,
   competitionSupportsQualifiersInYear,
   computeGroupStandings,
-  afcThirdRoundEntrants,
+  afcThirdRoundEntrants, placeRows, is1990RunnerComparison,
   computeNormalizedPlaceRanking,
   extractZoneSlotOutcomes,
   computeHeadToHead,
@@ -110,6 +113,23 @@ import { MatchCard } from './MatchCard';
 import { NationFlag } from './NationFlag';
 import { KnockoutTiesTable } from './KnockoutTiesTable';
 
+function GroupActions({group, simulate, viewing, open}:{
+  group:TournamentGroup; simulate?:()=>void; viewing:boolean; open:()=>void;
+}) {
+  const played=group.matches.filter(m=>m.played).length;
+  const pending=played<group.matches.length;
+  return <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1 text-xs">
+    <span className="mr-auto font-mono-num text-muted">{played}/{group.matches.length} Played</span>
+    {simulate && pending && <button type="button" onClick={simulate} aria-label={`Sim ${group.name}`}
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 font-semibold text-amber-ink hover:bg-amber-500/20">
+      <FastForward size={14}/>Sim Group
+    </button>}
+    <button type="button" onClick={open} className="inline-flex min-h-8 items-center gap-1 font-semibold text-accent-ink hover:text-heading">
+      <Eye size={14}/>{viewing?'Viewing Fixtures':'Fixtures'}
+    </button>
+  </div>;
+}
+
 interface TournamentViewProps {
   state: TimelineState;
   onStartTournament: (
@@ -146,6 +166,7 @@ interface TournamentViewProps {
   onSimAllPlayoffs: () => void;
   onAdvanceQualToFinals: () => void;
   onSimGroupStep: (fixtureId?:string,day?:number) => void;
+  onSimGroup: (group: number, zone?: number) => void;
   onSimAllGroups: () => void;
   onStartRecordedUnl: () => void;
   onStartKnockout: () => void;
@@ -207,72 +228,7 @@ function buildCrossGroupRankingRows(
   const minGroupSize = Math.min(...sizes);
   const maxGroupSize = Math.max(...sizes);
   const hasUnequalGroups = normalizeUnequalGroups && maxGroupSize > minGroupSize;
-  const ptsPerWin = getEraCompetitionRules(competitionType, year, confederation).pointsPerWin;
-
-  const rows: CrossGroupRankingRow[] = [];
-  for (const g of groups) {
-    const st = computeGroupStandings(g, nations, year, competitionType, confederation);
-    const target = st[positionIndex];
-    if (!target) continue;
-    const groupLabel = g.name.replace(/^(Group|Pool)\s+/i, '').trim() || g.name;
-
-    if (hasUnequalGroups && g.nationIds.length > minGroupSize) {
-      const excludedIds = new Set(st.slice(minGroupSize).map((r) => r.nationId));
-      let played = 0;
-      let won = 0;
-      let drawn = 0;
-      let lost = 0;
-      let gf = 0;
-      let ga = 0;
-      for (const m of g.matches) {
-        if (!m.played || m.homeScore === null || m.awayScore === null) continue;
-        if (m.homeId !== target.nationId && m.awayId !== target.nationId) continue;
-        const oppId = m.homeId === target.nationId ? m.awayId : m.homeId;
-        if (!oppId || excludedIds.has(oppId)) continue;
-        const myG = m.homeId === target.nationId ? m.homeScore : m.awayScore;
-        const oppG = m.homeId === target.nationId ? m.awayScore : m.homeScore;
-        played++;
-        gf += myG;
-        ga += oppG;
-        if (myG > oppG) won++;
-        else if (myG === oppG) drawn++;
-        else lost++;
-      }
-      rows.push({
-        nationId: target.nationId,
-        groupLabel,
-        played,
-        won,
-        drawn,
-        lost,
-        gf,
-        ga,
-        gd: gf - ga,
-        points: won * ptsPerWin + drawn,
-      });
-    } else {
-      rows.push({
-        nationId: target.nationId,
-        groupLabel,
-        played: target.played,
-        won: target.won,
-        drawn: target.drawn,
-        lost: target.lost,
-        gf: target.gf,
-        ga: target.ga,
-        gd: target.gd,
-        points: target.points,
-      });
-    }
-  }
-
-  rows.sort(
-    (a, b) =>
-      b.points - a.points ||
-      b.gd - a.gd ||
-      b.gf - a.gf ||
-      (nations[b.nationId]?.elo ?? 0) - (nations[a.nationId]?.elo ?? 0)
-  );
+  const rows=placeRows(groups,positionIndex,nations,year,competitionType,confederation,normalizeUnequalGroups);
   return { rows, hasUnequalGroups, minGroupSize };
 }
 
@@ -328,18 +284,18 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
         <table className="w-full text-left text-[11px]">
           <thead>
             <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
-              <th className="px-2 py-1.5">Pos</th>
+              <th className="px-2 py-1.5"><HelpText>Pos</HelpText></th>
               <th className="px-2 py-1.5">Grp</th>
-              <th className="px-2 py-1.5">Team</th>
-              <th className="px-2 py-1.5 text-right">Pld</th>
-              <th className="px-2 py-1.5 text-right">W</th>
-              <th className="px-2 py-1.5 text-right">D</th>
-              <th className="px-2 py-1.5 text-right">L</th>
-              <th className="px-2 py-1.5 text-right">GF</th>
-              <th className="px-2 py-1.5 text-right">GA</th>
+              <th className="px-2 py-1.5"><HelpText>Team</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>Pld</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>W</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>D</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>L</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>GF</HelpText></th>
+              <th className="px-2 py-1.5 text-right"><HelpText>GA</HelpText></th>
               <th className="px-2 py-1.5 text-right">GD</th>
-              <th className="px-2 py-1.5 text-right">Pts</th>
-              <th className="px-2 py-1.5">Qualification</th>
+              <th className="px-2 py-1.5 text-right"><HelpText>Pts</HelpText></th>
+              <th className="px-2 py-1.5"><HelpText>Qualification</HelpText></th>
             </tr>
           </thead>
           <tbody>
@@ -571,6 +527,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onSimAllPlayoffs,
   onAdvanceQualToFinals,
   onSimGroupStep,
+  onSimGroup,
   onSimAllGroups,
   onStartRecordedUnl,
   onStartKnockout,
@@ -662,8 +619,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   );
 
   const isCompPlayable = (comp: CompetitionType) => {
+    if (!isCompetitionEnabledInSettings(comp,state.settings)) return false;
     if (comp === 'WORLD_CUP' && state.currentYear === 1918 && !ww1Disabled) return false;
-    const minReq = comp === 'FINALISSIMA' ? 2 : 4;
+    const minReq = comp === 'FINALISSIMA' ? 2 : comp === 'BALTIC_CUP' ? 3 : 4;
     if (getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length < minReq) return false;
     if (wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause)) return false;
     if (!strictCycles) return true;
@@ -913,7 +871,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const chooseEdition = selectedComp === 'WORLD_CUP' && state.currentYear >= 1934;
     const entryPicker = (comp: CompetitionType, year: number) => {
       const decisions = entryDecisions.filter(d=>d.competition===comp && d.year===year);
-      const banned = Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
+      const banned = comp === 'BRITISH_HOME' ? [] : Object.values(nations).filter(n=>n.active && (n.bannedUntilYear ?? 0)>year &&
         !decisions.some(d=>d.team===n.id) && (!COMPETITION_META[comp].confederation || getEffectiveConfederation(n,year)===COMPETITION_META[comp].confederation));
       const choices = [...decisions.map(d=>({key:decisionKey(d),team:d.team,label:d.phase==='FINALS_WITHDRAWAL'?'Reverse finals withdrawal':d.phase==='FIXTURE_AWARD'?'Play awarded fixtures':d.phase==='POST_TIE_WITHDRAWAL'?'Reverse post-tie withdrawal':d.phase==='WITHDRAWN'?'Reverse withdrawal':d.phase==='PLAYOFF_SUSPENSION'?'Allow playoff participation':d.phase==='QUALIFYING_SUSPENSION'?'Lift qualifying suspension':'Lift finals suspension'})),
         ...banned.map(n=>({key:[comp,year,n.id].join('/'),team:n.id,label:'Lift suspension for this edition'}))];
@@ -970,7 +928,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       effectiveSize,
       state.settings.qualificationFormatMode ?? 'ERA_AUTO'
     );
-    const selectedPlayable = isCompPlayable(selectedComp);
+    const hostPlaces=useQualsNow && curatedQual && ['HISTORICAL_DRAW','HISTORICAL_POTS'].includes(activeDrawMode)
+      && selectedComp==='EUROS' && state.currentYear>=1980 && state.currentYear!==2020 ? curatedQual.hostIds.length : 0;
+    const wrongHostCount=hostPlaces>0 && selectedHosts.length>0 && selectedHosts.length!==hostPlaces;
+    const selectedPlayable = isCompPlayable(selectedComp) && !wrongHostCount;
     const anyPlayableThisYear = (Object.keys(COMPETITION_META) as CompetitionType[]).some((c) =>
       isCompPlayable(c)
     );
@@ -1043,7 +1004,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     {grp.items.map((comp) => {
                       const m = COMPETITION_META[comp];
                       const count = getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length;
-                      const minReq = comp === 'FINALISSIMA' ? 2 : 4;
+                      const minReq = comp === 'FINALISSIMA' ? 2 : comp === 'BALTIC_CUP' ? 3 : 4;
                       const hasEnoughTeams = count >= minReq;
                       const compEnabled = isCompetitionEnabledInSettings(comp, state.settings);
                       const inCycle =
@@ -1376,6 +1337,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     ))}
                   </select>
 
+                  {hostPlaces>0 && <p className={wrongHostCount?'text-xs text-red-ink':'text-xs text-muted'}>
+                    Keep the recorded hosts or choose exactly {hostPlaces}. Each replaced host takes the new host’s qualifying place.
+                  </p>}
                   {selectedHosts.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5">
                       {selectedHosts.map((hid) => (
@@ -1606,7 +1570,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   className="rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading focus:border-accent focus:outline-none"
                 >
                   <option value="ERA_DEFAULT">Historical Era Default</option>
-                  <option value="SWISS_LEAGUE">UCL / UECL Swiss League (Single Table)</option>
+                  <option value="SWISS_LEAGUE">Fixed league phase (Single Table)</option>
                   <option value="STRAIGHT_KNOCKOUT">Straight Knockout Cup</option>
                   <option value="SECOND_GROUP_STAGE">Double Group Stage (1982 Style)</option>
                 </select>
@@ -1991,7 +1955,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-ink">Historical Host Drift</span>
+                <span className="text-ink"><HelpText>Historical Host Drift</HelpText></span>
                 <span className="font-mono-num font-bold text-accent-ink">
                   {state.settings.historicalDrift}%
                 </span>
@@ -2011,7 +1975,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-ink">Chaos / Upset Factor</span>
+                <span className="text-ink"><HelpText>Chaos / Upset Factor</HelpText></span>
                 <span className="font-mono-num font-bold text-amber-ink">
                   {state.settings.chaosLevel}%
                 </span>
@@ -2028,7 +1992,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-ink">Host Advantage</span>
+                <span className="text-ink"><HelpText>Host Advantage</HelpText></span>
                 <span className="font-mono-num font-bold text-emerald-ink">
                   +{state.settings.hostAdvantage} Elo
                 </span>
@@ -2046,7 +2010,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-ink">Goal Scoring Rate</span>
+                <span className="text-ink"><HelpText>Goal Scoring Rate</HelpText></span>
                 <span className="font-mono-num font-bold text-sky-ink">
                   {state.settings.goalRateMultiplier.toFixed(2)}x
                 </span>
@@ -2070,7 +2034,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
               </div>
               <label className="mt-2 flex cursor-pointer items-center justify-between border-t border-line pt-2 text-xs">
-                <span className="text-ink">Era Strength Disparity Scaling</span>
+                <span className="text-ink"><HelpText>Era Strength Disparity Scaling</HelpText></span>
                 <input
                   type="checkbox"
                   checked={state.settings.eraDisparityScaling ?? true}
@@ -2109,7 +2073,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
               <div>
                 <div className="mb-1 flex justify-between text-[11px]">
-                  <span className="text-ink">Team Strength Drift Rate</span>
+                  <span className="text-ink"><HelpText>Team Strength Drift Rate</HelpText></span>
                   <span className="font-mono-num font-bold text-emerald-ink">
                     {state.settings.strengthDriftRate ?? 60}%
                   </span>
@@ -2172,9 +2136,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }
                   className="w-full rounded border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-heading"
                 >
-                  <option value="ERA_AUTO">Historical Era Auto (Goal Avg &lt;1970, GD 1970+)</option>
+                  <option value="ERA_AUTO">Edition rules (including head-to-head)</option>
                   <option value="H2H_FIRST">Head-to-Head First (UEFA / Euro Style)</option>
-                  <option value="GOAL_DIFF">Goal Difference First (FIFA Style)</option>
+                  <option value="GOAL_DIFF">Goal Difference First</option>
                   <option value="GOAL_AVERAGE">Goal Average / Ratio (GF ÷ GA)</option>
                   <option value="PLAYOFF_MATCH">Extra Tiebreaker Playoff Match</option>
                 </select>
@@ -2906,6 +2870,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             <td className={r.invited?'text-emerald-ink':'text-muted'}>{r.invited?'Invited':t.invitationHostMode?'Not drawn':'Outside cutoff'}</td></tr>)}</tbody>
         </table></div>
       </details>}
+      <QualificationRoutes t={t} nations={nations}/>
       {/* Champion Banner */}
       {t.status === 'FINISHED' && t.championId && (
         <div className="rounded-lg border border-amber-500/40 bg-surface p-4">
@@ -3638,6 +3603,22 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const afcAdvancers = afcRunnerUpRace && allZoneGroupsDone
                       ? new Set(afcThirdRoundEntrants(displayGroups, nations, t.year, t.type)) : undefined;
                     const getQualOutcome = (nationId: string, idx: number): GroupRowOutcome => {
+                      if (t.type==='AFCON' && group.nationIds.some(id=>t.hostIds?.includes(id)) && t.year>=2019) {
+                        if(t.hostIds?.includes(nationId)) return {kind:'DIRECT',label:'Qualified as host'};
+                        const best=standings.find(r=>!t.hostIds?.includes(r.nationId));
+                        return best?.nationId===nationId?{kind:'DIRECT',label:'Best non-host'}:{kind:'NONE',label:''};
+                      }
+                      if(zone.id==='zone_custom_open' && displayGroups.length>directCount){
+                        if(idx>0)return {kind:'NONE',label:''};
+                        if(!allZoneGroupsDone) return {kind:'BUBBLE',label:'Best group winners'};
+                        return extractZoneSlotOutcomes(zone,nations,t.year,t.type).directIds.includes(nationId)
+                          ? {kind:'DIRECT',label:'Qualified'}:{kind:'NONE',label:'Eliminated'};
+                      }
+                      if (idx===1 && group.nationIds.length===4 && is1990RunnerComparison(zone,t.year,t.type)) {
+                        if(!allZoneGroupsDone) return {kind:'BUBBLE',label:'Two best runners-up qualify'};
+                        return extractZoneSlotOutcomes(zone,nations,t.year,t.type).directIds.includes(nationId)
+                          ? {kind:'DIRECT',label:'Qualified as best runner-up'} : {kind:'NONE',label:'Eliminated'};
+                      }
                       if ((cafRunnerRace || concacafRunnerRace) && idx === 1) {
                         if (playoffRunners) return playoffRunners.has(nationId)
                           ? {kind: 'PLAYOFF', label: playoffDestination} : {kind: 'NONE', label: ''};
@@ -3752,27 +3733,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }}
                         />
 
-                        <div className="flex items-center justify-between rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1.5 text-[10px]">
-                          <span className="font-mono-num text-muted">
-                            {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setQualFixtureGroup(group.name);
-                              setShowGroupFixtures(true);
-                            }}
-                            className="inline-flex items-center gap-1 font-semibold text-accent-ink hover:text-heading"
-                          >
-                            <Eye className="h-3 w-3" />
-                            {showGroupFixtures && qualFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
-                          </button>
-                        </div>
+                        <GroupActions group={group}
+                          simulate={t.status==='QUALIFYING' && !inspectedEntry && !qualSwapMode ? ()=>onSimGroup(groupIdx,safeZoneIdx) : undefined}
+                          viewing={showGroupFixtures && qualFixtureGroup === group.name}
+                          open={()=>{setQualFixtureGroup(group.name);setShowGroupFixtures(true)}}
+                        />
                       </div>
                     );
                   })}
                 </div>
 
+                {is1990RunnerComparison(zone,t.year,t.type) && <CrossGroupRankingTable title="Runners-up · Groups 1, 2 and 4"
+                  rows={placeRows(displayGroups.filter(g=>g.nationIds.length===4),1,nations,t.year,t.type,'UEFA')}
+                  directCutoff={2} playoffCutoff={2} directLabel="Qualifies" nations={nations} year={t.year} onInspectNation={onInspectNation}/>}
                 {!displayGroups.some(g => g.directSlots !== undefined || g.interconfedPlayoffSlots !== undefined) && !isTwoLegTiesView && displayGroups.length >= 3 && (() => {
                   const stType = zone.zoneStageType ?? 'STANDARD';
                   const directCount = zone.directSlots ?? zone.slots;
@@ -3947,7 +3920,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
                                 <th className="px-2 py-1">UNL</th>
                                 <th className="px-2 py-1">Rank</th>
-                                <th className="px-2 py-1">Team</th>
+                                <th className="px-2 py-1"><HelpText>Team</HelpText></th>
                                 <th className="px-2 py-1">Qual. Group</th>
                                 <th className="px-2 py-1">Status</th>
                               </tr>
@@ -4339,7 +4312,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               <thead>
                                 <tr className="border-b border-line text-[9px] uppercase text-muted">
                                   <th className="py-0.5">Rnk</th>
-                                  <th className="py-0.5">Team</th>
+                                  <th className="py-0.5"><HelpText>Team</HelpText></th>
                                   <th className="py-0.5 text-right">P/R</th>
                                 </tr>
                               </thead>
@@ -4396,7 +4369,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               !finalsIsLeagueTier &&
               finalsFmt !== 'SECOND_GROUP_STAGE_4X3' &&
               finalsFmt !== 'SWISS_LEAGUE'
-                ? finalsGcnt === 12
+                ? finalsGcnt === 24 ? 16 : finalsGcnt === 12
                   ? 8
                   : finalsGcnt === 6
                     ? 4
@@ -4406,7 +4379,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 : 0;
             const finalsThirdTable =
               finalsThirdQuota > 0
-                ? buildCrossGroupRankingRows(displayedGroups, 2, nations, t.year, t.type, undefined, false)
+                ? buildCrossGroupRankingRows(displayedGroups, 2, nations, t.year, t.type, undefined, true)
                 : { rows: [], hasUnequalGroups: false, minGroupSize: 0 };
             const finalsAllGroupsDone = displayedGroups.every((g) => g.matches.every((m) => m.played));
             const finalsAdvancingThirdIds = new Set(
@@ -4446,7 +4419,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               ? tier === 'A' && (t.leagueFormatYear ?? t.year) >= 2025
                 ? 2
                 : 1
-              : isCopa2x5
+              : isCopa2x5 || (gCnt===16 && standings.length>=6)
                 ? 4
                 : singleTableCrown ||
                     fmt === 'WINNERS_ONLY_SF' ||
@@ -4503,13 +4476,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                       ? 'Top 2 to Final'
                                       : 'Top 2 advance';
             const isSwiss = fmt === 'SWISS_LEAGUE';
-            const swissCutoff = isSwiss
-              ? standings.length >= 24
-                ? 16
-                : standings.length >= 12
-                  ? 8
-                  : 4
-              : advanceSpots;
+            const swissCutoff = leagueCutoff(standings.length);
             const effectiveAdvSpots = isSwiss ? swissCutoff : advanceSpots;
             const effectiveAdvLabel = isSwiss ? `Top ${swissCutoff} advance to Knockouts` : advLabel;
             const finalsAnnotations: LegendAnnotation[] = [
@@ -4635,22 +4602,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   }}
                 />
 
-                <div className="flex items-center justify-between rounded-b-lg border-x border-b border-line bg-inset/40 px-3 py-1.5 text-[10px]">
-                  <span className="font-mono-num text-muted">
-                    {group.matches.filter((m) => m.played).length}/{group.matches.length} Played
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFinalsFixtureGroup(group.name);
-                      setShowGroupFixtures(true);
-                    }}
-                    className="inline-flex items-center gap-1 font-semibold text-accent-ink hover:text-heading"
-                  >
-                    <Eye className="h-3 w-3" />
-                    {showGroupFixtures && finalsFixtureGroup === group.name ? 'Viewing Fixtures' : 'Fixtures'}
-                  </button>
-                </div>
+                <GroupActions group={group}
+                  simulate={t.status==='GROUPS' && !showingFirstStage && !finalsSwapMode ? ()=>onSimGroup(fGroupIdx) : undefined}
+                  viewing={showGroupFixtures && finalsFixtureGroup === group.name}
+                  open={()=>{setFinalsFixtureGroup(group.name);setShowGroupFixtures(true)}}
+                />
               </div>
             );
           })}
@@ -4900,9 +4856,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-line text-[10px] text-muted">
                     <tr>
-                      <th className="py-1.5">Team</th>
-                      <th className="py-1.5 text-center">GF</th>
-                      <th className="py-1.5 text-center">xG</th>
+                      <th className="py-1.5"><HelpText>Team</HelpText></th>
+                      <th className="py-1.5 text-center"><HelpText>GF</HelpText></th>
+                      <th className="py-1.5 text-center"><HelpText>xG</HelpText></th>
                       <th className="py-1.5 text-right">Poss</th>
                     </tr>
                   </thead>

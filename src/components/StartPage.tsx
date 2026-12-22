@@ -1,3 +1,4 @@
+import {HelpText} from './FeatureHelp';
 import {Brand,PitchArt} from './Brand';
 import {ThemeToggle} from './ThemeToggle';
 import React, { useMemo, useState } from 'react';
@@ -455,7 +456,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                     className="w-full rounded-md border border-line bg-inset px-2.5 py-2 text-xs font-semibold text-heading focus:border-accent focus:outline-none"
                   >
                     <option value="ERA_DEFAULT">Era Default (Historical Format)</option>
-                    <option value="SWISS_LEAGUE">Swiss League Phase (UCL-Inspired)</option>
+                    <option value="SWISS_LEAGUE">Fixed league phase</option>
                     <option value="STRAIGHT_KNOCKOUT">Straight Knockout Bracket</option>
                     <option value="SECOND_GROUP_STAGE">
                       Two Group Stages (1974–1982 Style)
@@ -757,7 +758,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-ink">
-                      Host Historical Drift
+                      <HelpText>Host Historical Drift</HelpText>
                     </span>
                     <span className="font-mono-num font-bold text-amber-ink">
                       {settings.historicalDrift}/100
@@ -782,7 +783,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-ink">
-                      Annual Elo Drift
+                      <HelpText>Annual Elo Drift</HelpText>
                     </span>
                     <span className="font-mono-num font-bold text-emerald-ink">
                       {settings.strengthDriftRate ?? 60}%
@@ -803,7 +804,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-ink">
-                      Chaos / Upset Factor
+                      <HelpText>Chaos / Upset Factor</HelpText>
                     </span>
                     <span className="font-mono-num font-bold text-accent-ink">
                       {settings.chaosLevel}%
@@ -824,7 +825,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <div className="mb-1 flex justify-between text-[11px]">
-                      <span className="font-semibold text-ink">Host Boost</span>
+                      <span className="font-semibold text-ink"><HelpText>Host Boost</HelpText></span>
                       <span className="font-mono-num font-bold text-emerald-ink">
                         +{settings.hostAdvantage}
                       </span>
@@ -844,7 +845,7 @@ export const StartPage: React.FC<StartPageProps> = ({
 
                   <div>
                     <div className="mb-1 flex justify-between text-[11px]">
-                      <span className="font-semibold text-ink">Goal Pace</span>
+                      <span className="font-semibold text-ink"><HelpText>Goal Pace</HelpText></span>
                       <span className="font-mono-num font-bold text-sky-ink">
                         {settings.goalRateMultiplier.toFixed(2)}x
                       </span>

@@ -318,7 +318,8 @@ export default function App() {
       const withEvents = processEventsUpToYear(prev, prev.currentYear);
       const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
       const explicitSize: TournamentSize | 'AUTO' | undefined = size;
-      const res = runFullTournamentInstant(
+      let res;
+      try { res = runFullTournamentInstant(
         withEvents.currentYear,
         type,
         withEvents.nations,
@@ -330,7 +331,7 @@ export default function App() {
         explicitSize,
         guestIds,
         withEvents.tournaments
-      );
+      ); } catch(error) {showToast(String(error)); return prev;}
       if (!res) {
         showToast('Not enough active nations for this competition.');
         return withEvents;
@@ -486,6 +487,10 @@ export default function App() {
       setState({...state,nations:updatedNations,activeTournament:updatedTournament});
       if(updatedTournament.qualificationZones?.some(pendingReview))
         showToast('Review UEFA playoff eligibility before advancing.');
+      else if(cmd.mode==='group'&&cmd.group!==undefined){
+        const groups=cmd.zone===undefined?t.groups:t.qualificationZones?.[cmd.zone]?.groups;
+        showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
+      }
       else if(cmd.mode==='window') showToast(`${playedCount} fixtures played through ${state.currentYear}.`);
       else if(cmd.id&&!playedCount) showToast('Complete the preceding fixture first.');
     }catch(e){showToast(String(e))}
@@ -505,7 +510,8 @@ export default function App() {
     const zone=t?.qualificationZones?.[index];
     if(!t||t.status!=='QUALIFYING'||!zone) return;
     if(pendingReview(zone)&&!window.confirm(`Russia is ${zone.playoffExclusions?.includes('russia')?'suspended from':'eligible for'} the playoffs. Confirm and advance? Cancel to change eligibility in UEFA.`)) return;
-    const next=advanceReviewedZone(zone,t,state.nations,state.tournaments);
+    let next;
+    try {next=advanceReviewedZone(zone,t,state.nations,state.tournaments);}catch(error){showToast(String(error));return;}
     setState({...state,activeTournament:{...t,qualificationZones:t.qualificationZones?.map(z=>z===zone?next:z)}});
   };
   const advanceDraw=(playoffs:boolean)=>{
@@ -513,7 +519,11 @@ export default function App() {
     if(!t||t.status!=='QUALIFYING'||!t.qualificationZones?.every(isZoneQualifyingDone)||t.qualificationZones.some(pendingReview)) return;
     if(t.playoffPhase==='ACTIVE'||playoffs!==(t.playoffPhase==='PENDING')) return;
     const draw=playoffs?drawQualificationPlayoffs:finalizeQualificationsAndDrawFinals;
-    setState({...state,activeTournament:draw(t,state.nations,state.tournaments)});
+    try {
+      setState({...state,activeTournament:draw(t,state.nations,state.tournaments)});
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not complete the draw.');
+    }
   };
   const handleDrawQualPlayoffs=()=>advanceDraw(true);
   const handleAdvanceQualToFinals=()=>advanceDraw(false);
@@ -621,10 +631,9 @@ export default function App() {
           tpl,
           withEvents.nations,
           withEvents.settings,
-          withEvents.tournaments
+          withEvents.tournaments, showToast
         );
         if (!customCreated) {
-          showToast('Not enough active nations for this custom tournament.');
           return withEvents;
         }
         const exp = ensureHostExpansionStadiums(
@@ -698,10 +707,9 @@ export default function App() {
         template,
         withEvents.nations,
         withEvents.settings,
-        withEvents.tournaments
+        withEvents.tournaments, showToast
       );
       if (!created) {
-        showToast('Not enough eligible active nations for this custom tournament.');
         return withEvents;
       }
       const exp = ensureHostExpansionStadiums(
@@ -1286,6 +1294,7 @@ export default function App() {
               onSimAllPlayoffs={handleSimAllPlayoffs}
               onAdvanceQualToFinals={handleAdvanceQualToFinals}
               onSimGroupStep={handleSimGroupStep}
+              onSimGroup={(group,zone)=>simulate({mode:'group',group,zone})}
               onSimAllGroups={handleSimAllGroups}
               onStartRecordedUnl={()=>setState(prev=>prev.activeTournament?{...prev,activeTournament:startRecordedUnlKnockouts(prev.activeTournament)}:prev)}
               onStartKnockout={handleStartKnockout}

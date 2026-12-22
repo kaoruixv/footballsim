@@ -177,10 +177,10 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         totalRounds: 1,
         roundLabel: '7 UEFA Groups (1–7)',
         groups: [
-          { name: 'Group 1', nationIds: ['romania', 'denmark', 'greece', 'bulgaria'], directSlots: 1, ruleHint: '1st direct' },
-          { name: 'Group 2', nationIds: ['sweden', 'england', 'poland', 'albania'], directSlots: 2, ruleHint: 'Top 2 direct' },
+          { name: 'Group 1', nationIds: ['romania', 'denmark', 'greece', 'bulgaria'], directSlots: 1, ruleHint: 'Winner + best two runners-up across groups 1, 2 and 4' },
+          { name: 'Group 2', nationIds: ['sweden', 'england', 'poland', 'albania'], directSlots: 1, ruleHint: 'Winner + best two runners-up across groups 1, 2 and 4' },
           { name: 'Group 3', nationIds: ['ussr', 'austria', 'turkey', 'east_germany', 'iceland'], directSlots: 2, ruleHint: 'Top 2 direct' },
-          { name: 'Group 4', nationIds: ['netherlands', 'west_germany', 'finland', 'wales'], directSlots: 2, ruleHint: 'Top 2 direct' },
+          { name: 'Group 4', nationIds: ['netherlands', 'west_germany', 'finland', 'wales'], directSlots: 1, ruleHint: 'Winner + best two runners-up across groups 1, 2 and 4' },
           { name: 'Group 5', nationIds: ['yugoslavia', 'scotland', 'norway', 'france', 'cyprus'], directSlots: 2, ruleHint: 'Top 2 direct' },
           { name: 'Group 6', nationIds: ['spain', 'ireland', 'hungary', 'n_ireland', 'malta'], directSlots: 2, ruleHint: 'Top 2 direct' },
           { name: 'Group 7', nationIds: ['belgium', 'czechoslovakia', 'portugal', 'switzerland', 'luxembourg'], directSlots: 2, ruleHint: 'Top 2 direct' },
@@ -1166,11 +1166,10 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         zoneStageType: 'AFRO_ASIA_1962',
         currentRound: 1,
         totalRounds: 2,
-        roundLabel: 'Round 1: Regional Ties (Ghana Bye to Final)',
-        byeTeamIds: ['ghana'],
+        roundLabel: 'Round 1: Regional ties',
         groups: [
           { name: 'CAF Tie 1', nationIds: ['morocco', 'tunisia'] },
-          { name: 'CAF Tie 2', nationIds: ['nigeria', 'gold_coast'] },
+          { name: 'CAF Tie 2', nationIds: ['nigeria', 'ghana'] },
         ],
       },
       {

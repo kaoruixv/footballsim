@@ -128,6 +128,9 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
   const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext};
   let t=replaceFixtures(input,x=>x===m?target:!affected.has(x)?x:
     finalGroup&&x.stage==='PLAYOFF'?null:clearResult(x));
+  // A changed group result invalidates any deciding kicks from the old table.
+  if(finalGroup?.rankingShootout) t={...t,groups:t.groups.map(g=>
+    g.matches.includes(target)?{...g,rankingShootout:undefined}:g)};
   if(ko) t={...t,status:'KNOCKOUT',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',
     highlights:[],totalGoals:0,goldenBoot:undefined,goldenBall:undefined};
   if(m.played) t=restoreDiscipline(t);

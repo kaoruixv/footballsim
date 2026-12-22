@@ -187,7 +187,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   }, [eligibilityMode, activeNations, allowedConfs, customNationIds]);
 
   const validGroupSizes = useMemo(() => {
-    return ([3, 4, 6, 8] as const).filter((gs) => teamCount >= gs * 2 && teamCount % gs === 0);
+    return ([3, 4, 6, 8] as const).filter((gs) => teamCount >= gs && teamCount % gs === 0);
   }, [teamCount]);
 
   if (!open) return null;
@@ -204,13 +204,18 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
     customNationIds: eligibilityMode === 'CUSTOM_NATIONS' ? customNationIds : undefined,
     affectRatings,
     hasQualifications,
-    confederationSlots: useCustomConfSlots ? confSlots : undefined,
+    confederationSlots: useCustomConfSlots && hasQualifications && eligibilityMode!=='CUSTOM_NATIONS' ? confSlots : undefined,
     hostMode,
     manualHostIds: hostMode === 'MANUAL' && manualHostId ? [manualHostId] : undefined,
     cycleYears,
     firstYear: currentYear,
     enabled: true,
   });
+  const draft=buildDraftTemplate();
+  let invalid='';
+  try { validateTemplate(draft,nations,true,currentYear); }
+  catch(error){invalid=error instanceof Error?error.message:'Invalid tournament setup.';}
+  const allocated=Object.values(draft.confederationSlots??{}).reduce((sum,n)=>sum+(n??0),0);
 
   const loadIntoBuilder = (tpl: CustomTournamentTemplate) => {
     setName(tpl.name);
@@ -417,7 +422,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
                   >
                     <option value="STANDARD_GROUPS">Group Stage + Knockouts</option>
                     <option value="STRAIGHT_KNOCKOUT">Straight Knockout (Up to R128)</option>
-                    <option value="SWISS_LEAGUE">Swiss League Phase + Knockouts</option>
+                    <option value="SWISS_LEAGUE">Fixed league phase + Knockouts</option>
                   </select>
                 </div>
 
@@ -796,16 +801,17 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
         {tab === 'BUILDER' && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-5 py-3">
             <span className="text-[11px] text-muted">
-              {poolCount < 4
+              {draft.confederationSlots && <strong>Regional places {allocated}/{teamCount-1} · 1 host · </strong>}
+              {invalid || (poolCount < 4
                 ? 'Select at least 4 active nations.'
                 : `${Math.min(teamCount, poolCount)} Finals teams · ${
                     hasQualifications && poolCount > teamCount ? 'With Qualifiers' : 'Direct Finals'
-                  }`}
+                  }`)}
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                disabled={poolCount < 4}
+                disabled={Boolean(invalid)}
                 onClick={() => {
                   const tpl = buildDraftTemplate();
                   onSaveTemplate([tpl]);
@@ -818,7 +824,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
               </button>
               <button
                 type="button"
-                disabled={poolCount < 4}
+                disabled={Boolean(invalid)}
                 onClick={() => {
                   const tpl = buildDraftTemplate();
                   onLaunchTemplate(tpl);

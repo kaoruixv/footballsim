@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.19';
+export const CURRENT_APP_VERSION = 'Beta 0.7.20';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,10 +20,18 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:'Beta 0.7.19',date:'Dec 2026',title:'Nation histories and era calibration',highlights:[
+  {version:'Beta 0.7.20',date:'Dec 2026',title:'Historical Nations League and EURO 2028 qualifying',highlights:[
+    {tag:'DATA',text:'Start the 2027 Nations League at the official knockout draw after 156 recorded results. EURO 2028 uses the Belfast groups and host qualification rules.'},
     {tag:'UI',text:'Nation profiles chart the timeline’s worldwide FIFA-points ranking, saving annual snapshots and identifying missing years.'},
     {tag:'DATA',text:'Thousands of recorded men’s World Cup squad entries (1930–2022), plus Kazakhstan historical players and additional real stadiums in undercovered associations.'},
     {tag:'ENGINE',text:'Annual strength drift follows historical generation trends. Chile’s 2015–16 peak and revised Mexico, Ecuador and Baltic-era curves are represented.'},
+  ]},
+  {version:'Beta 0.7.19',date:'Dec 2026',title:'Qualification routes and historical tables',highlights:[
+    {tag:'FIX',text:'Restored early Home Championships and Copa América starts. Finals places now have explicit routes, with checks for missing and duplicate entrants.'},
+    {tag:'ENGINE',text:'Tied teams use mini-tables and saved decisions. Fixed leagues now schedule equal numbers of legal games.'},
+    {tag:'UI',text:'Use Sim Group beside Fixtures to finish just one qualifying or finals group.'},
+    {tag:'UI',text:'Watch fixtures with smoother motion and a faster clock. The previous 4× speed is now 1×.'},
+    {tag:'UI',text:'Explore new fictional starts, Gilded and Floodlights palettes, contextual explanations and corrected interwar map layers.'},
   ]},
   {version:'Beta 0.7.18',date:'Dec 2026',title:'Long-term Elo stability',highlights:[
     {tag:'ENGINE',text:'Strong departures from historical era strength now face gradual annual pullback even after decades, with a protected band for alternate golden generations.'},

@@ -1,3 +1,4 @@
+import {HelpText} from './FeatureHelp';
 import React, { useMemo, useState } from 'react';
 import { BarChart3, Search } from 'lucide-react';
 import { Confederation, TimelineState } from '../types';
@@ -194,13 +195,13 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
                 <th className="px-3 py-2.5">Nation</th>
                 <th className="px-2 py-2.5">Code</th>
                 <th className="px-2 py-2.5">Conf</th>
-                <th className="px-2 py-2.5">FIFA Affiliation</th>
-                <th className="px-2 py-2.5 text-center">WC</th>
-                <th className="px-2 py-2.5 text-center">All Titles</th>
-                <th className="px-2 py-2.5 text-right">Prestige</th>
-                {sortBy === 'FIFA' && <th className="px-2 py-2.5 text-right">FIFA Pts</th>}
-                {sortBy === 'UEFA_COEFF' && <th className="px-2 py-2.5 text-right">UEFA Coeff</th>}
-                <th className="px-3 py-2.5 text-right">Elo</th>
+                <th className="px-2 py-2.5"><HelpText>FIFA Affiliation</HelpText></th>
+                <th className="px-2 py-2.5 text-center"><HelpText>WC</HelpText></th>
+                <th className="px-2 py-2.5 text-center"><HelpText>All Titles</HelpText></th>
+                <th className="px-2 py-2.5 text-right"><HelpText>Prestige</HelpText></th>
+                {sortBy === 'FIFA' && <th className="px-2 py-2.5 text-right"><HelpText>FIFA Pts</HelpText></th>}
+                {sortBy === 'UEFA_COEFF' && <th className="px-2 py-2.5 text-right"><HelpText>UEFA Coeff</HelpText></th>}
+                <th className="px-3 py-2.5 text-right"><HelpText>Elo</HelpText></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">

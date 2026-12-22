@@ -9,7 +9,7 @@ const structures:Record<FinalsFormatType,string> = {
   STANDARD_GROUPS:'Groups → knockout rounds', STRAIGHT_KNOCKOUT:'Straight knockout',
   WINNERS_ONLY_SF:'Group winners → semifinals', FINAL_GROUP_STAGE:'Round-robin title decider',
   SECOND_GROUP_STAGE_2X4:'Groups → 2 groups of 4 → final', SECOND_GROUP_STAGE_4X3:'Groups → 4 groups of 3 → semifinals',
-  WINNERS_TO_FINAL:'Group winners → final', SWISS_LEAGUE:'Swiss league → knockout rounds'
+  WINNERS_TO_FINAL:'Group winners → final', SWISS_LEAGUE:'Fixed league phase → knockout rounds'
 };
 const button = 'fm-btn min-h-11';
 function FieldCard({label,field,note}:{label:string;field:Field;note?:string}) {
@@ -66,7 +66,7 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
         label:current.size+' teams · straight knockout',mode:fieldMode({size:current.size,format:'STRAIGHT_KNOCKOUT'})
       });
       if (current.size>=8 && current.size%2===0) alternatives.push({
-        label:current.size+' teams · Swiss league',mode:fieldMode({size:current.size,format:'SWISS_LEAGUE'})
+        label:current.size+' teams · Fixed league phase',mode:fieldMode({size:current.size,format:'SWISS_LEAGUE'})
       });
     }
     for (const size of sizes.filter(n=>n<=eligible)) {

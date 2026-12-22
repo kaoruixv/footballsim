@@ -9,6 +9,8 @@ const templates={
   Stadium:['#09131e','#142434','#59e3bc','#68adff'],
   Daylight:['#eff4f6','#ffffff','#046451','#2875ce'],
   Midnight:['#101126','#202044','#b4a0ff','#72daff'],
+  Gilded:['#faf8f2','#ffffff','#936709','#285881'],
+  Floodlights:['#1d1138','#352055','#65f5c5','#ff80ba'],
   Forest:['#061f19','#10362b','#a7e96e','#ffbc60'],
   Clay:['#fff3e7','#fffaf5','#b23d21','#27618c'],
   Monochrome:['#101010','#232323','#ffffff','#bcbcbc'],
