@@ -84,14 +84,14 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
 
 const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
 
-export function calendar(cur:TimelineState,y:number){
+export function calendar(cur:TimelineState,y:number,allEnabled=false){
   const war=cur.events.some(e=>e.type==='WAR_PAUSE' && e.id!=='m_ww2_1940' && e.enabled && y>=e.year && y<=e.year+4);
   const existing=[...cur.tournaments,...cur.ongoingTournaments??[],...cur.activeTournament?[cur.activeTournament]:[]];
   const scheduled=getScheduledCompetitionsForYear(y,cur.scenarioId,Boolean(cur.settings.disableNationsLeague),
     cur.startYear,cur.settings.ignoreWw2Pause,cur.events.some(e=>e.id==='m_ww1_1914'&&!e.enabled));
   return [...new Set(scheduled)].filter(c=>
     (!war || (y===1914 && c==='WORLD_CUP')) && !wartimeCancellation(c,y,cur.settings.ignoreWw2Pause) &&
-    (isCompetitionEnabledInSettings(c,cur.settings)?automatic.has(c):cur.settings.autoSimDisabledToArchive!==false) &&
+    (isCompetitionEnabledInSettings(c,cur.settings)?(allEnabled||automatic.has(c)):cur.settings.autoSimDisabledToArchive!==false) &&
     !existing.some(t=>t.year===y&&t.type===c));
 }
 
@@ -99,8 +99,14 @@ export function advanceSeason(input:TimelineState){
   const y=input.currentYear;
   if(input.activeTournament||input.ongoingTournaments?.length||!input.forward||y>=input.forward.end)
     throw new Error('Cannot advance this timeline.');
+  const next=simulateCalendarYear(input);
+  return {...next,forward:next.currentYear===input.forward.end?undefined:input.forward};
+}
+
+export function simulateCalendarYear(input:TimelineState, allEnabled=false):TimelineState {
+  const y=input.currentYear;
   let cur=processEventsUpToYear(input,y);
-  for(const comp of calendar(cur,y)){
+  for(const comp of calendar(cur,y,allEnabled)){
     const enabledInCal=isCompetitionEnabledInSettings(comp,cur.settings);
     const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
     const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
@@ -150,6 +156,5 @@ export function advanceSeason(input:TimelineState){
     }
 
   }
-  const next=processEventsUpToYear({...cur,currentYear:y+1},y+1);
-  return {...next,forward:y+1===input.forward.end?undefined:input.forward};
+  return processEventsUpToYear({...cur,currentYear:y+1},y+1);
 }

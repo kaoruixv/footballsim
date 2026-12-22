@@ -7,7 +7,7 @@ export async function checkSaves(server) {
   const {validateTimeline,validateTemplate}=await load('save/validate');
   const {createTournament,createInitialState}=await load('engine/simulator');
   const {createCustomYearState}=await load('engine/worldBuilder');
-  const {advanceSeason,calendar}=await load('engine/calendarAdvance');
+  const {advanceSeason,calendar,simulateCalendarYear}=await load('engine/calendarAdvance');
   const {backup}=await load('save/store');
   const draws=await load('data/historicalDraws');
   const original=Math.random;
@@ -37,6 +37,10 @@ export async function checkSaves(server) {
       assert.ok(!calendar(blocked,2022).includes('WORLD_CUP'));
       assert.throws(()=>advanceSeason(blocked));
     }
+    const manual=simulateCalendarYear({...s,forward:undefined},true);
+    assert.equal(manual.currentYear,2023);
+    assert.equal(manual.lastDriftYear,2023);
+    assert.equal(manual.tournaments.filter(t=>t.year===2022 && t.type==='WORLD_CUP' && t.status==='FINISHED').length,1);
     const advanced=advanceSeason(s);
     assert.equal(advanced.currentYear,2023);
     assert.equal(advanced.lastDriftYear,2023);

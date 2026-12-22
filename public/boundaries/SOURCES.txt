@@ -26,3 +26,5 @@ Small-island markers use the largest island, with Trinidad island (approximately
 
 0.7.19: The Free City of Danzig uses the 1930 outline for 1920–1938 (year-end convention), as a map-only territory. https://www.un.org/unispal/en/document/auto-insert-210766
 interwarSeams.json fills two inland gaps between the 1930 Poland and 1938 Soviet layers, using the enclosed rings from their union. The boundary is approximate. Non-member land and coastlines outside the snapshots use the same Natural Earth world atlas as the base layer. Map labels do not confer team eligibility or assert sovereignty.
+
+0.7.22: Natural Earth land is drawn continuously beneath the historical borders. The interwar Italian mainland (including Istria) and Crete's coastline use Historical Basemaps 1930 and 1920 respectively. Crete is map-only before its 1913 union with Greece. The Saar outline approximates the territory using the overlap between the 1930 French and 1938 German polygons; the same approximate outline represents the postwar Saar until 1957. Base land visible between mismatched snapshots is neutral.

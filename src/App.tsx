@@ -3,7 +3,7 @@ import {abandonWithRecord,reconcilePlayerRatings,changeResult,rollbackTournament
 import type {FixedResult} from './engine/resultRules';
 import {runFixtures, type FixtureCommand, advanceReviewedZone,pendingReview,startRecordedUnlKnockouts,startFinalRounds,creditTitle,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
 import {Modal} from './components/Modal';
-import {processEventsUpToYear} from './engine/calendarAdvance';
+import {processEventsUpToYear,simulateCalendarYear} from './engine/calendarAdvance';
 import {competitionMode} from './engine/competitionFormats';
 import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
@@ -200,7 +200,8 @@ export default function App() {
     if(!Number.isInteger(year)||year<1904||year>2100||year===state.currentYear) return;
     if(year>state.currentYear){
       if(!window.confirm(`Advance to ${year}? Keep the current world and tournaments. Apply calendar events and annual rating changes. Enabled competitions will be skipped.`)) return;
-      handleAdvanceYear(year-state.currentYear);
+      const skipped=autoSimDisabledCompetitionsForYears(state,state.currentYear,year-1);
+      setState(processEventsUpToYear({...skipped,currentYear:year},year));
       return;
     }
     if(timeline.saving||timeline.error||rebuilding) return showToast('Finish saving before rebuilding the timeline.');
@@ -440,8 +441,9 @@ export default function App() {
   const handleAdvanceYear = (delta:number) => {
     const nextYear=Math.min(2100,state.currentYear+delta);
     if(!Number.isInteger(nextYear)||nextYear<=state.currentYear) return;
-    const simmed=autoSimDisabledCompetitionsForYears(state,state.currentYear,nextYear-1);
-    setState(processEventsUpToYear({...simmed,currentYear:nextYear},nextYear));
+    let next=state;
+    while(next.currentYear<nextYear) next=simulateCalendarYear(next,true);
+    setState(next);
   };
 
   const handleJumpToNextEvent = () => {

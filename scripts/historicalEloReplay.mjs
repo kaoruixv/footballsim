@@ -54,7 +54,7 @@ export async function checkHistoricalElo(server, createState) {
   // including saves started a century earlier. Legitimate modest rises survive.
   const t=createState(1988), base=getCalibratedEloForYear(t.nations.tunisia,1988);
   assert.equal(t.settings.strengthDriftRate,60);
-  assert.ok(getAnnualEloPullback(2074,base,1988,0.60)<-35);
+  assert.equal(getAnnualEloPullback(2074,base,1988,0.60),-21);
   assert.ok(Math.abs(getAnnualEloPullback(base+60,base,1988,0.60))<3);
   assert.ok(getAnnualEloPullback(base-300,base,1988,0.60)>0);
   assert.equal(getAnnualEloPullback(2074,base,1988,0),0);
@@ -70,7 +70,7 @@ export async function checkHistoricalElo(server, createState) {
     const host100=applyAnnualEloDrift(inflated,1989,{...t.settings,historicalDrift:100},1904);
     assert.equal(host0.updatedNations.tunisia.elo,host100.updatedNations.tunisia.elo);
     for(let y=1989;y<=1994;y++) inflated=applyAnnualEloDrift(inflated,y,t.settings,1904).updatedNations;
-    assert.ok(inflated.tunisia.elo<1900,inflated.tunisia.elo);
+    assert.ok(inflated.tunisia.elo<1970,inflated.tunisia.elo);
     assert.ok(inflated.tunisia.elo>base+45,inflated.tunisia.elo);
   } finally { Math.random=oldRandom; }
 

@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.21';
+export const CURRENT_APP_VERSION = 'Beta 0.7.22';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.22',date:'Dec 2026',title:'Season simulation and tournament placings',highlights:[
+    {tag:'FIX',text:'Next Year simulates scheduled competitions before advancing the calendar.'},
+    {tag:'UI',text:'Click a tournament result in the map legend to highlight it. Podium places and fourth place have separate colors.'},
+    {tag:'DATA',text:'Continuous land beneath historical frontiers, with additional Saar, Istrian and Cretan geography.'},
+    {tag:'ENGINE',text:'Large Elo departures return toward their historical targets in smaller annual steps.'},
+  ]},
   {version:'Beta 0.7.21',date:'Dec 2026',title:'Archived tournament maps and World Cup expansion',highlights:[
     {tag:'UI',text:'Tournament maps use the selected edition’s year, with red group-stage exits and light-blue champions.'},
     {tag:'FIX',text:'Automatic historical sizing now expands later World Cups in invitation-start timelines. Explicit format selections still take priority.'},

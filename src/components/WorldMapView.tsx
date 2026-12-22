@@ -1,3 +1,4 @@
+import periodLand from '../data/boundaries/periodLand.json';
 import seams from '../data/boundaries/interwarSeams.json';
 import preBalkanWars from '../data/boundaries/balkans1900.json';
 import postBalkanWars from '../data/boundaries/balkans1914.json';
@@ -35,7 +36,7 @@ import {
 } from '../types';
 import { knownNationLocation } from '../data/geography';
 import {
-  COMPETITION_META,
+  COMPETITION_META, computeGroupStandings, isSingleTableTournament,
   getEffectiveConfederation,
   getTournamentHostIds,
 } from '../engine/simulator';
@@ -167,7 +168,7 @@ function getEloHeatColor(elo: number): string {
 type TournamentOutcome =
   | 'CHAMPION'
   | 'RUNNER_UP'
-  | 'SEMI_FINAL'
+  | 'THIRD_PLACE' | 'FOURTH_PLACE' | 'SEMI_FINAL'
   | 'R128' | 'R64' | 'R32' | 'R16' | 'QF' | 'FINAL'
   | 'GROUP_STAGE'
   | 'DNQ'
@@ -176,14 +177,14 @@ type TournamentOutcome =
 const OUTCOME_COLORS: Record<TournamentOutcome, string> = {
   CHAMPION: '#8edcff',
   RUNNER_UP: '#b68aff',
-  SEMI_FINAL: '#16b8a0',
+  THIRD_PLACE: '#c18451', FOURTH_PLACE: '#377fab', SEMI_FINAL: '#16b8a0',
   R128: '#975576', R64: '#d77fa0', R32: '#ff963c', R16: '#f5d448', QF: '#79bc51', FINAL: '#e69ce0',
   GROUP_STAGE: '#e35353',
   DNQ: '#64748b',
   DNE: '#1c2336',
 };
 
-function computeTournamentOutcomes(t: Tournament): Map<string, TournamentOutcome> {
+function computeTournamentOutcomes(t: Tournament, nations: TimelineState['nations']): Map<string, TournamentOutcome> {
   const map = new Map<string, TournamentOutcome>();
   const qualParticipants = new Set<string>();
   for (const z of t.qualificationZones ?? []) {
@@ -201,6 +202,13 @@ function computeTournamentOutcomes(t: Tournament): Map<string, TournamentOutcome
       if (m.homeId) map.set(m.homeId,outcome);
       if (m.awayId) map.set(m.awayId,outcome);
     }
+  }
+  if (t.thirdPlaceId) {
+    map.set(t.thirdPlaceId,'THIRD_PLACE');
+    const match=t.knockoutMatches.find(m=>m.stage==='THIRD' && m.played && m.winnerId===t.thirdPlaceId);
+    const fourth=match ? (match.homeId===t.thirdPlaceId ? match.awayId : match.homeId)
+      : isSingleTableTournament(t) ? computeGroupStandings(t.groups[0],nations,t.year,t.type)[3]?.nationId : undefined;
+    if(fourth) map.set(fourth,'FOURTH_PLACE');
   }
   if (t.runnerUpId) map.set(t.runnerUpId, 'RUNNER_UP');
   if (t.championId) map.set(t.championId, 'CHAMPION');
@@ -225,6 +233,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       state.tournaments[state.tournaments.length - 1]?.id ??
       ''
   );
+  const [outcomeFilter,setOutcomeFilter]=useState<TournamentOutcome|null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState<{ nationId: string; x: number; y: number } | null>(null);
@@ -263,9 +272,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const tournamentOutcomes = useMemo(
     () =>
       activeMapTournament
-        ? computeTournamentOutcomes(activeMapTournament)
+        ? computeTournamentOutcomes(activeMapTournament,state.nations)
         : new Map<string, TournamentOutcome>(),
-    [activeMapTournament]
+    [activeMapTournament,state.nations]
   );
 
   const mapYear = lens === 'TOURNAMENT' && activeMapTournament ? activeMapTournament.year : state.currentYear;
@@ -512,6 +521,17 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       for (const [id, geometry] of Object.entries(period)) if(id!=='danzig') addBoundary('period_' + id, id, geometry);
       if(year>=1920) addBoundary('period_danzig','danzig',interwarEurope.danzig);
     }
+    if(year<1918){
+      const id=year<1913?'crete':'greece';
+      if(id==='crete') territoryLabels.set(id,'Cretan State');
+      addBoundary('crete',id,periodLand.crete);
+    }
+    if(year>=1918 && year<1939) addBoundary('interwar_italy','italy',periodLand.italy);
+    if((year>=1920 && year<1939)||(year>=1947 && year<1957)){
+      const id=year<1935?'saar_territory':year<1939?'germany':'saarland';
+      if(id==='saar_territory') territoryLabels.set(id,'Saar Basin Territory');
+      addBoundary('saar_basin',id,periodLand.saar);
+    }
     // Custom unions retain selection and colour on their members' actual outlines.
     for (const sup of activeSuperstates.filter(n => !n.isHistorical)) {
       const members = new Set(expandConstituents(sup.id));
@@ -533,15 +553,19 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (pt) pins.push({ nationId: nat.id, x: pt[0], y: pt[1] });
     }
 
-    return { shapes, clipDefs, pins, territoryLabels };
+    // Continuous atlas land under period overlays keeps mismatched edges and
+    // omitted islands on land without drawing modern borders through old states.
+    const atlasLand=(worldAtlasRaw as unknown as {objects:{land:Parameters<typeof feature>[1]}}).objects.land;
+    const landPath=pathGen(feature(topo as never,atlasLand) as never) ?? '';
+    return { shapes, clipDefs, pins, territoryLabels, landPath };
   }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
-    if(nationId==='danzig') return '#e0b05c';
+    if(mapShapes.territoryLabels.has(nationId)) return nationId==='danzig'?'#e0b05c':'#465269';
     const nat = mapNations[nationId];
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
-      return OUTCOME_COLORS[outcome];
+      return outcomeFilter && outcome!==outcomeFilter ? '#252d40' : OUTCOME_COLORS[outcome];
     }
     if (wartimeAbsence(nationId, mapYear, state.settings.ignoreWw2Pause)) return '#1a2030';
     if (!nat?.active) return '#465269';
@@ -633,6 +657,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               onChange={(e) => {
                 const tid = e.target.value;
                 setSelectedTournId(tid);
+                setOutcomeFilter(null);
                 const found = allTournaments.find((x) => x.id === tid);
                 if (found && COMP_TO_REGION[found.type]) {
                   applyRegionZoom(COMP_TO_REGION[found.type]!);
@@ -877,6 +902,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           >
             <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#0b0e18" />
 
+            <path d={mapShapes.landPath} fill="#465269" pointerEvents="none" />
             {mapShapes.shapes.map((s) => {
               const isSel = selectedSet.has(s.nationId);
               const isHov = hovered?.nationId === s.nationId;
@@ -1041,9 +1067,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           <>
             {(
               [
-                ['CHAMPION', 'Champion'],
-                ['RUNNER_UP', 'Runner-Up'],
-                ['SEMI_FINAL', 'Semi-Finals / 3rd'],
+                ['CHAMPION', '1st · Champion'],
+                ['RUNNER_UP', '2nd · Runner-up'],
+                ['THIRD_PLACE','3rd place'], ['FOURTH_PLACE','4th place'], ['SEMI_FINAL','Semi-finalist'],
                 ['FINAL','Final'], ['QF','Quarterfinals'], ['R16','Round of 16'], ['R32','Round of 32'],
                 ...(['R64','R128'] as const).filter(stage=>activeMapTournament?.knockoutMatches.some(m=>m.stage===stage)).map(stage=>[stage,'Round of '+stage.slice(1)]),
                 ['GROUP_STAGE', 'Group Stage'],
@@ -1051,10 +1077,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 ['DNE', 'Did Not Participate'],
               ] as [TournamentOutcome, string][]
             ).map(([out, lbl]) => (
-              <span key={out} className="inline-flex items-center gap-1.5 text-ink">
+              <button type="button" key={out} aria-pressed={outcomeFilter===out} title={'Highlight '+lbl} onClick={()=>setOutcomeFilter(value=>value===out?null:out)} className={'inline-flex items-center gap-1.5 rounded px-1 text-ink '+(outcomeFilter===out?'ring-1 ring-current':'')}>
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: OUTCOME_COLORS[out] }} />
                 {lbl}
-              </span>
+              </button>
             ))}
             <span className="ml-auto inline-flex items-center gap-1 text-amber-ink">
               <Trophy className="h-3 w-3" /> ★ = Host
