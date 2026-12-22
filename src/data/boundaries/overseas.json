@@ -1,0 +1,89 @@
+{
+  "Spain": {
+    "Canary Islands": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "Portugal": {
+    "Madeira": [
+      0
+    ],
+    "Azores": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "Norway": {
+    "Jan Mayen": [
+      22
+    ],
+    "Svalbard": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "New Zealand": {
+    "Tokelau": [
+      11,
+      12
+    ]
+  },
+  "Netherlands": {
+    "Caribbean Netherlands": [
+      9,
+      10,
+      11
+    ]
+  },
+  "France": {
+    "Mayotte": [
+      3
+    ],
+    "R\u00e9union": [
+      4
+    ],
+    "Martinique": [
+      5
+    ],
+    "Guadeloupe": [
+      6,
+      7,
+      8
+    ],
+    "French Guiana": [
+      9
+    ]
+  },
+  "Australia": {
+    "Macquarie Island": [
+      41
+    ]
+  },
+  "Indian Ocean Ter.": {
+    "Christmas Island": [
+      0
+    ],
+    "Cocos (Keeling) Islands": [
+      1,
+      2
+    ]
+  }
+}

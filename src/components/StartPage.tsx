@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
 import {Brand,PitchArt} from './Brand';
 import {ThemeToggle} from './ThemeToggle';
@@ -533,7 +534,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                           <input
                             type="number"
                             min={1904}
-                            max={2100}
+                            max={MAX_TIMELINE_YEAR}
                             value={ms.fromYear}
                             onChange={(e) => {
                               const next = [...(settings.customWcExpansion ?? DEFAULT_CUSTOM_WC_EXPANSION)];

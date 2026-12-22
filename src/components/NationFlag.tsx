@@ -1,4 +1,5 @@
 import React from 'react';
+import { flagEras } from '../data/flagEras';
 import { Nation } from '../types';
 import { FIFA_ISO_MAP } from '../data/flagMap';
 
@@ -22,6 +23,11 @@ function renderCustomSvg(
   year: number | undefined,
   nation: Nation | null | undefined
 ): React.ReactNode | null {
+  const season = year ?? 9998;
+  const timeline = flagEras[id] ?? flagEras[FIFA_ISO_MAP[id]];
+  const era = timeline?.find(([start, end]) => start <= season && season < end);
+  if (era) return artwork('era/' + era[2]);
+
   // === ERA-ACCURATE HISTORICAL FLAGS FOR CONTINUOUS NATIONS ===
   if (id === 'finland' && year !== undefined && year < 1918) {
     return <svg viewBox="0 0 60 40" className="h-full w-full"><rect width="60" height="40" fill="white"/><rect y="13.33" width="60" height="13.34" fill="#0039a6"/><rect y="26.67" width="60" height="13.33" fill="#d52b1e"/></svg>;
@@ -46,7 +52,7 @@ function renderCustomSvg(
     );
   }
   function artwork(name: string) {
-    return <img className="h-full w-full" src={import.meta.env.BASE_URL+'flags/'+name+'.svg'} alt="" />;
+    return <img className="block h-full w-full object-contain" src={import.meta.env.BASE_URL+'flags/'+name+'.svg'} alt="" />;
   }
   if (id === 'china' && year !== undefined && year < 1912) return artwork('qing');
   if (id === 'hungary' && year !== undefined && year <= 1956)
@@ -122,40 +128,7 @@ function renderCustomSvg(
       </svg>
     );
   }
-  if (id === 'egypt' && year !== undefined && year <= 1957) {
-    if (year <= 1952) {
-      // Kingdom of Egypt (1923-1952): green field, white crescent & 3 white stars
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="40" fill="#007a3d" />
-          <circle cx="25" cy="20" r="10.5" fill="#ffffff" />
-          <circle cx="28.5" cy="20" r="8.5" fill="#007a3d" />
-          {[
-            [31, 14.5],
-            [35.5, 20],
-            [31, 25.5],
-          ].map(([cx, cy], idx) => (
-            <polygon
-              key={idx}
-              points={`${cx},${cy - 2.3} ${cx + 0.7},${cy - 0.7} ${cx + 2.3},${cy - 0.7} ${cx + 1},${cy + 0.4} ${cx + 1.5},${cy + 2.1} ${cx},${cy + 1.1} ${cx - 1.5},${cy + 2.1} ${cx - 1},${cy + 0.4} ${cx - 2.3},${cy - 0.7} ${cx - 0.7},${cy - 0.7}`}
-              fill="#ffffff"
-            />
-          ))}
-        </svg>
-      );
-    }
-    // Republic of Egypt (1953-1958)
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <rect width="60" height="13.34" y="0" fill="#ce1126" />
-        <rect width="60" height="13.34" y="13.33" fill="#ffffff" />
-        <rect width="60" height="13.34" y="26.66" fill="#111827" />
-        <rect x="26.5" y="15" width="7" height="10" rx="1.5" fill="#eab308" />
-        <circle cx="30" cy="20" r="2" fill="#007a3d" />
-      </svg>
-    );
-  }
-  if (id === 'greece' && year !== undefined && (year <= 1969 || (year >= 1975 && year <= 1978))) {
+  if (id === 'greece' && year !== undefined && (year <= 1969 || (year >= 1975 && year < 1978))) {
     // Classic Greek white cross on blue (until Dec 1978, excluding 1970-1974 junta dark-blue stripes)
     return (
       <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -179,7 +152,7 @@ function renderCustomSvg(
       </svg>
     );
   }
-  if (id === 'libya' && year !== undefined && year >= 1977 && year <= 2011) {
+  if (id === 'libya' && year !== undefined && year >= 1977 && year < 2011) {
     // Libyan Arab Jamahiriya (1977-2011)
     return (
       <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -187,18 +160,18 @@ function renderCustomSvg(
       </svg>
     );
   }
-  if (id === 'syria' && year !== undefined && year >= 1932 && year <= 1963) {
-    // First Syrian Republic (Green-White-Black + 3 red stars)
-    return (
-      <svg viewBox="0 0 60 40" className="h-full w-full">
-        <rect width="60" height="13.34" y="0" fill="#007a3d" />
-        <rect width="60" height="13.34" y="13.33" fill="#ffffff" />
-        <rect width="60" height="13.34" y="26.66" fill="#111827" />
-        {[18, 30, 42].map((cx) => (
-          <circle key={cx} cx={cx} cy="20" r="2.4" fill="#ce1126" />
-        ))}
-      </svg>
-    );
+  if (id === 'syria' && year !== undefined) {
+    if ((year >= 1958 && year < 1961) || (year >= 1980 && year < 2024)) return artwork('era/xua');
+    if (year >= 1972 && year < 1980) return artwork('era/eg--hawk-of-quraish');
+    if (year >= 1932 && year < 1972) {
+      const baas = year >= 1963;
+      return <svg viewBox="0 0 60 40" className="h-full w-full">
+        <rect width="60" height="40" fill="black"/>
+        <rect width="60" height="26.67" fill="white"/>
+        <rect width="60" height="13.33" fill={baas ? '#ce1126' : '#007a3d'}/>
+        {[16,30,44].map(x => <path key={x} transform={`translate(${x} 20)`} fill={baas ? '#007a3d' : '#ce1126'} d="m0-4 .9 2.8H4L1.5.6l1 2.9L0 1.8l-2.5 1.7 1-2.9L-4-1.2h3.1Z"/>)}
+      </svg>;
+    }
   }
   if (id === 'ethiopia' && year !== undefined && year <= 1974) {
     // Imperial Ethiopia (1897-1974)
@@ -318,6 +291,7 @@ function renderCustomSvg(
         </svg>
       );
     case 'czechoslovakia':
+      if (year !== undefined && year < 1920) return artwork('era/boh');
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
           <rect width="60" height="20" y="0" fill="#ffffff" />
@@ -334,7 +308,7 @@ function renderCustomSvg(
         </svg>
       );
     case 'east_germany':
-      return year !== undefined && year < 1959 ? <span className="fi fi-de h-full w-full"/> : artwork('gdr');
+      return year !== undefined && year < 1959 ? artwork('era/frg') : artwork('gdr');
     case 'saarland':
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -363,6 +337,7 @@ function renderCustomSvg(
         </svg>
       );
     case 'north_vietnam':
+      if (year !== undefined && year < 1955) return artwork('era/vn--drv-1945');
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
           <rect width="60" height="40" fill="#da251d" />

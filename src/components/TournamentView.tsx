@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
 import {QualificationRoutes} from './QualificationRoutes';
 import {leagueCutoff} from '../engine/fixedLeague';
@@ -961,7 +962,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {[1, 2, 4].map((d) => (
               <button
                 key={d}
-                disabled={state.currentYear+d>2100} onClick={() => onAdvanceYear(d)}
+                disabled={state.currentYear+d>MAX_TIMELINE_YEAR} onClick={() => onAdvanceYear(d)}
                 className="fm-card rounded px-3 py-1.5 font-mono-num text-xs font-semibold text-ink hover:border-accent hover:text-heading"
               >
                 +{d}Y
@@ -1795,10 +1796,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </span>
                 <button
                   type="button"
-                  disabled={state.currentYear>=2100} onClick={() => onAdvanceYear(1)}
+                  disabled={state.currentYear>=MAX_TIMELINE_YEAR} onClick={() => onAdvanceYear(1)}
                   className="rounded bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
                 >
-                  {state.currentYear===2100?'Calendar complete':'Advance to '+(state.currentYear+1)}
+                  {state.currentYear===MAX_TIMELINE_YEAR?'Calendar complete':'Advance to '+(state.currentYear+1)}
                 </button>
               </div>
             )}

@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import { wartimeCancellation } from './wartime';
 import {
   CompetitionType,
@@ -168,7 +169,9 @@ export function getNextCompetitionYear(
   disableWw2 = false,
   disableWw1 = false
 ): number | null {
-  for (let y = fromYear + 1; y <= 2100; y++) {
+  // All recurring competitions have begun by 2035 and recur within twelve seasons.
+  const end = Math.min(MAX_TIMELINE_YEAR, Math.max(2035, fromYear + 12));
+  for (let y = fromYear + 1; y <= end; y++) {
     if (isCompetitionScheduledInYear(type, y, scenarioId, false, startYear, disableWw2, disableWw1)) return y;
   }
   return null;

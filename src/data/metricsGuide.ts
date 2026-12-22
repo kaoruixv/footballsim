@@ -140,7 +140,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'qual_formats',
     category: 'GOVERNANCE',
     name: 'Era-Specific Qualification Formats & Playoff Bracket',
-    range: '1904 – 2100 (Auto by Era or Manual Override)',
+    range: '1904 – 9999 (Auto by Era or Manual Override)',
     formula: '1 (Host) + Σ ZoneDirectSlots + PlayoffSpots = TournamentSize',
     summary:
       'Qualification automatically adapts to the real historical era or can be overridden per campaign on the Tournament Launchpad.',
@@ -163,7 +163,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     id: 'fifa_sync',
     category: 'GOVERNANCE',
     name: 'FIFA Affiliation Sync & Historical Borders',
-    range: '1904 – 2100',
+    range: '1904 – 9999',
     formula: 'Active(N, Y) <=> (fifaJoinYear <= Y) && (N not in ActiveEmpire.constituentIds)',
     summary:
       'Controls when each of the 211 FIFA associations enters international play (starting from FIFA’s founding in 1904) while respecting historical federations, bans, and confederation switches.',

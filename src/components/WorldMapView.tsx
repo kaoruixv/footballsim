@@ -1,3 +1,5 @@
+import overseasParts from '../data/boundaries/overseas.json';
+import dividedYemen from '../data/boundaries/yemen.json';
 import periodLand from '../data/boundaries/periodLand.json';
 import seams from '../data/boundaries/interwarSeams.json';
 import preBalkanWars from '../data/boundaries/balkans1900.json';
@@ -306,24 +308,44 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const mapShapes = useMemo(() => {
     const topo = worldAtlasRaw as unknown as {
       type: 'Topology';
-      objects: { countries: { type: 'GeometryCollection'; geometries: Array<{ id?: string; properties?: { name?: string } }> } };
+      objects: { countries: { type: 'GeometryCollection'; geometries: Array<{ type: string; arcs: number[][][]; id?: string; properties?: { name?: string } }> } };
     };
     const geoms = topo.objects.countries.geometries;
     const fc = feature(topo as never, topo.objects.countries as never) as unknown as GeoJSON.FeatureCollection;
 
     const geomByIso = new Map<string, (typeof geoms)[number]>();
     const featByIso = new Map<string, GeoJSON.Feature>();
+    const territoryLabels = new Map<string, string>([['danzig', 'Free City of Danzig']]);
+    const overseas = overseasParts as Record<string, Record<string, number[]>>;
     geoms.forEach((g, idx) => {
-      const iso = g.id ? String(g.id).padStart(3, '0') : g.properties?.name === 'Kosovo' ? 'XKX' : g.properties?.name === 'N. Cyprus' ? 'NCY' : 'land_'+idx;
-      if (iso === '036' && g.properties?.name !== 'Australia') return;
-      if (iso) {
-        geomByIso.set(iso, g);
-        if (fc.features[idx]) featByIso.set(iso, fc.features[idx]);
+      const name = g.properties?.name ?? '';
+      const iso = g.id ? String(g.id).padStart(3, '0') : name === 'Kosovo' ? 'XKX' : name === 'N. Cyprus' ? 'NCY' : 'land_'+idx;
+      const original = fc.features[idx];
+      const units = overseas[name];
+      if (units && original.geometry.type === 'MultiPolygon') {
+        const polygons = original.geometry.coordinates;
+        const detached = new Set(Object.values(units).flat());
+        for (const [label, indices] of Object.entries(units)) {
+          const code = 'overseas_' + label;
+          featByIso.set(code, {type:'Feature', properties:{name:label}, geometry:{
+            type:'MultiPolygon', coordinates:indices.map(i => polygons[i]),
+          }});
+        }
+        const mainland = {...g, arcs:g.arcs.filter((_,i) => !detached.has(i))};
+        if (mainland.arcs.length) {
+          geomByIso.set(iso, mainland);
+          featByIso.set(iso, {...original, geometry:{type:'MultiPolygon', coordinates:polygons.filter((_,i) => !detached.has(i))}});
+        }
+        return;
       }
+      if (iso === '036' && name !== 'Australia') {
+        featByIso.set('land_'+idx, original);
+        return;
+      }
+      geomByIso.set(iso, g);
+      featByIso.set(iso, original);
     });
 
-    // Preserve land that has no playable football association.
-    const territoryLabels=new Map<string,string>([['danzig','Free City of Danzig']]);
     // Reverse lookup: nationId -> ISO codes
     const isosByNation = new Map<string, string[]>();
     for (const [iso, nid] of Object.entries(ISO_NUM_TO_NATION)) {
@@ -358,7 +380,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       key: string;
       nationId: string;
       d: string;
-      clipId?: string;
       centroid: [number, number] | null;
     }> = [];
     const consumedIsos = new Set<string>();
@@ -368,7 +389,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       (n) => n.active && n.constituentIds && n.constituentIds.length > 0
     );
     for (const sup of activeSuperstates) {
-      if (['uar','bohemia','mandatory_palestine','dutch_east_indies','north_vietnam'].includes(sup.id) || sup.id === 'ireland_united' || (sup.id === 'west_germany' && mapYear >= 1949 && mapYear < 1990)
+      if (['uar','bohemia','mandatory_palestine','dutch_east_indies','north_vietnam','north_yemen','south_yemen'].includes(sup.id) || sup.id === 'ireland_united' || (sup.id === 'west_germany' && mapYear >= 1949 && mapYear < 1990)
         || (sup.id === 'rus_emp' && mapYear < 1918)) continue;
       const members = expandConstituents(sup.id);
       const supGeoms: (typeof geoms)[number][] = [];
@@ -400,16 +421,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }
 
     // 2. Render split nations (UK Home Nations, Divided Germany, Divided Yemen) if not consumed
-    const polyPath = (coords: [number, number][]) =>
-      coords
-        .map(([lng, lat], i) => {
-          const pt = projection([lng, lat]);
-          return pt ? `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}` : '';
-        })
-        .join(' ') + ' Z';
-
-    const clipDefs: { id: string; d: string }[] = [];
-
     const addBoundary = (key: string, nationId: string, geometry: unknown) => {
       const d = pathGen(geometry as GeoJSON.Geometry);
       if (d) shapes.push({ key, nationId, d, centroid: pathGen.centroid(geometry as GeoJSON.Geometry) });
@@ -453,18 +464,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       for (const [id, geometry] of Object.entries(dividedGermany)) addBoundary('de_' + id, id, geometry);
     }
 
-    if (!consumedIsos.has('887') && featByIso.has('887') && mapNations['north_yemen']?.active && mapNations['south_yemen']?.active) {
-      const yemFeat = featByIso.get('887')!;
-      const yemD = pathGen(yemFeat as never) ?? '';
-      if (yemD) {
-        consumedIsos.add('887');
-        const nyBox: [number, number][] = [[41, 11], [45.2, 11], [45.2, 20], [41, 20]];
-        const syBox: [number, number][] = [[45.2, 11], [56, 11], [56, 20], [45.2, 20]];
-        clipDefs.push({ id: 'clip_nyem', d: polyPath(nyBox) }, { id: 'clip_syem', d: polyPath(syBox) });
-        shapes.push(
-          { key: 'yem_n', nationId: 'north_yemen', d: yemD, clipId: 'clip_nyem', centroid: projection([44.0, 15.5]) as [number, number] },
-          { key: 'yem_s', nationId: 'south_yemen', d: yemD, clipId: 'clip_syem', centroid: projection([48.5, 14.5]) as [number, number] }
-        );
+    const splitYemen = (year >= 1967 && year < 1990) ||
+      Boolean(mapNations.north_yemen?.active || mapNations.south_yemen?.active);
+    if (splitYemen && !consumedIsos.has('887')) {
+      consumedIsos.add('887');
+      for (const [side, geometry] of Object.entries(dividedYemen)) {
+        const id = side === 'south_yemen' && year < 1967 ? 'aden_territory' : side;
+        if (id === 'aden_territory') territoryLabels.set(id, 'Aden and the South Arabian territories');
+        addBoundary('yem_' + id, id, geometry);
       }
     }
 
@@ -557,7 +564,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     // omitted islands on land without drawing modern borders through old states.
     const atlasLand=(worldAtlasRaw as unknown as {objects:{land:Parameters<typeof feature>[1]}}).objects.land;
     const landPath=pathGen(feature(topo as never,atlasLand) as never) ?? '';
-    return { shapes, clipDefs, pins, territoryLabels, landPath };
+    return { shapes, pins, territoryLabels, landPath };
   }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
@@ -889,14 +896,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             setHovered(null);
           }}
         >
-          <defs>
-            {mapShapes.clipDefs.map((cd) => (
-              <clipPath key={cd.id} id={cd.id}>
-                <path d={cd.d} />
-              </clipPath>
-            ))}
-          </defs>
-
           <g
             transform={`translate(${W / 2}, ${H / 2}) scale(${zoom}) translate(${-W / 2 + pan.x}, ${-H / 2 + pan.y})`}
           >
@@ -912,7 +911,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   data-territory={s.nationId}
                   onMouseLeave={()=>setHovered(null)}
                   d={s.d}
-                  clipPath={s.clipId ? `url(#${s.clipId})` : undefined}
                   fill={getFillColor(s.nationId)}
                   stroke={s.key.startsWith('seam_') ? getFillColor(s.nationId) : isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
                   strokeWidth={(isSel || isHov ? 1.4 : 0.45) / Math.sqrt(zoom)}

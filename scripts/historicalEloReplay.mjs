@@ -60,6 +60,8 @@ export async function checkHistoricalElo(server, createState) {
   assert.equal(getAnnualEloPullback(2074,base,1988,0),0);
   assert.ok(Math.abs(getAnnualEloPullback(2074,base,1988,0.60))>
     Math.abs(getAnnualEloPullback(2074,base,1988,0.45)));
+  assert.equal(getAnnualEloPullback(2000,1700,2051,0.60),getAnnualEloPullback(2000,1700,2026,0.60)/2);
+  assert.ok(Math.abs(getAnnualEloPullback(2000,1700,2100,0.60))<=4.2);
   let inflated={tunisia:{...t.nations.tunisia,active:true,elo:2074}};
   const noDrift=applyAnnualEloDrift(inflated,1989,{...t.settings,eloMeanReversion:false},1904);
   assert.equal(noDrift.updatedNations.tunisia.elo,2074);

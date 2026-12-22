@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {useEffect,useRef,useState} from 'react';
 import {FastForward as Forward,Pause} from 'lucide-react';
 import type {TimelineState} from '../types';
@@ -20,7 +21,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
   const [problem,setProblem]=useState('');
   const [initialCount]=useState(state.tournaments.length);
   const start=state.forward?.start??state.currentYear;
-  const end=state.forward?.end??Math.min(2100,start+12);
+  const end=state.forward?.end??Math.min(MAX_TIMELINE_YEAR,start+12);
   const blocked=[...state.ongoingTournaments??[],...state.activeTournament?[state.activeTournament]:[]];
   useEffect(()=>{
     modal.current?.showModal();

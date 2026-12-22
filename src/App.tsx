@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from './data/timelineYears';
 import {emptyTitles} from './data/nations';
 import {abandonWithRecord,reconcilePlayerRatings,changeResult,rollbackTournament,resetPreview} from './engine/matchChanges';
 import type {FixedResult} from './engine/resultRules';
@@ -177,7 +178,7 @@ export default function App() {
     all211Immediate: boolean,
     customSettings?: SimSettings
   ) => {
-    const clamped = Math.max(1904, Math.min(2100, year));
+    const clamped = Math.max(1904, Math.min(MAX_TIMELINE_YEAR, year));
     const base = createCustomYearState(clamped, { all211Immediate, disableWw2: customSettings?.ignoreWw2Pause });
     base.customStadiums??=[];
     base.ongoingTournaments??=[];
@@ -197,7 +198,7 @@ export default function App() {
 
   const [rebuilding,setRebuilding]=useState(false);
   const handleChangeYear = async (year:number) => {
-    if(!Number.isInteger(year)||year<1904||year>2100||year===state.currentYear) return;
+    if(!Number.isInteger(year)||year<1904||year>MAX_TIMELINE_YEAR||year===state.currentYear) return;
     if(year>state.currentYear){
       if(!window.confirm(`Advance to ${year}? Keep the current world and tournaments. Apply calendar events and annual rating changes. Enabled competitions will be skipped.`)) return;
       const skipped=autoSimDisabledCompetitionsForYears(state,state.currentYear,year-1);
@@ -439,7 +440,7 @@ export default function App() {
   };
 
   const handleAdvanceYear = (delta:number) => {
-    const nextYear=Math.min(2100,state.currentYear+delta);
+    const nextYear=Math.min(MAX_TIMELINE_YEAR,state.currentYear+delta);
     if(!Number.isInteger(nextYear)||nextYear<=state.currentYear) return;
     let next=state;
     while(next.currentYear<nextYear) next=simulateCalendarYear(next,true);
@@ -449,7 +450,7 @@ export default function App() {
   const handleJumpToNextEvent = () => {
     let landedYear: number | null = null;
     setState((prev) => {
-      const maxSearch = Math.min(2100, prev.currentYear + 20);
+      const maxSearch = Math.min(MAX_TIMELINE_YEAR, prev.currentYear + 20);
       let targetY: number | null = null;
       for (let y = prev.currentYear + 1; y <= maxSearch; y++) {
         const acts = getScheduledActivitiesForYear(
@@ -1141,7 +1142,7 @@ export default function App() {
       continueAction = handleFinishTournament;
       continueLabel = 'Continue';
     }
-  } else if(state.currentYear<2100){
+  } else if(state.currentYear<MAX_TIMELINE_YEAR){
     continueAction = () => handleAdvanceYear(1);
     continueLabel = 'Next Year (+1Y)';
   }

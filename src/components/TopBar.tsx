@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {ThemeToggle} from './ThemeToggle';
 import React, { useState } from 'react';
 import {
@@ -53,7 +54,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const commitYear = () => {
     const parsed = Number(yearInput);
-    if (Number.isInteger(parsed) && parsed >= 1904 && parsed <= 2100) {
+    if (Number.isInteger(parsed) && parsed >= 1904 && parsed <= MAX_TIMELINE_YEAR) {
       onChangeYear(parsed);
     }
     setEditingYear(false);
@@ -72,14 +73,14 @@ export const TopBar: React.FC<TopBarProps> = ({
     </div>
     <div className="time-actions">
       {editingYear?<form onSubmit={e=>{e.preventDefault();commitYear()}}>
-        <input aria-label="Timeline year" type="number" min={1904} max={2100} autoFocus value={yearInput}
+        <input aria-label="Timeline year" type="number" min={1904} max={MAX_TIMELINE_YEAR} autoFocus value={yearInput}
           onKeyDown={e=>{if(e.key==='Escape') setEditingYear(false)}} onChange={e=>setYearInput(e.target.value)}/>
         <button className="fm-btn" title="Apply year"><Check size={16}/></button>
       </form>:<button className="fm-btn year-btn" title="Jump to year" onClick={()=>{setYearInput(String(state.currentYear));setEditingYear(true)}}>
         {state.currentYear} <Edit3 size={13}/>
       </button>}
       {onJumpToNextEvent&&<button className="fm-btn" title="Jump to next event" onClick={onJumpToNextEvent}>Next event</button>}
-      <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" disabled={state.currentYear>=2100} onClick={onSimDecade}>
+      <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" disabled={state.currentYear>=MAX_TIMELINE_YEAR} onClick={onSimDecade}>
         <FastForward size={15}/> +12Y
       </button>
       {onContinueAction&&continueLabel&&<button className="fm-btn fm-btn-primary" onClick={onContinueAction}>

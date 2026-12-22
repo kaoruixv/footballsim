@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {TimelineState,SimSettings} from '../types';
 import {SCENARIO_PRESETS} from '../data/scenarios';
 import {loadGlobalCustomTemplates} from '../components/CustomTournamentModal';
@@ -10,9 +11,9 @@ export function normalizeTimelineState(raw: TimelineState): TimelineState {
   const s = raw.settings ?? ({} as Partial<SimSettings>);
   const result:TimelineState={
     ...clean,
-    startYear: raw.startYear ?? SCENARIO_PRESETS.find(p=>p.id===raw.scenarioId)?.startYear ?? (raw.scenarioId?.match(/^custom_(\d{4})$/) ? Number(raw.scenarioId.slice(7)) : undefined) ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    currentYear: Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
-    lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
+    startYear: raw.startYear ?? SCENARIO_PRESETS.find(p=>p.id===raw.scenarioId)?.startYear ?? (raw.scenarioId?.match(/^custom_(\d{4})$/) ? Number(raw.scenarioId.slice(7)) : undefined) ?? Math.max(1904, Math.min(MAX_TIMELINE_YEAR, Math.round(raw.currentYear || 1910))),
+    currentYear: Math.max(1904, Math.min(MAX_TIMELINE_YEAR, Math.round(raw.currentYear || 1910))),
+    lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(MAX_TIMELINE_YEAR, Math.round(raw.currentYear || 1910))),
     events: raw.events ?? [],
     tournaments: Array.isArray(raw.tournaments) ? raw.tournaments : [],
     ongoingTournaments: Array.isArray(raw.ongoingTournaments) ? raw.ongoingTournaments : [],

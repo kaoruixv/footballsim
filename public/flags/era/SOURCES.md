@@ -1,0 +1,64 @@
+Drawings distributed by [Hata](https://github.com/johnmorrisdotca/hata). Individual drawing and date references follow.
+
+- boh.svg — [Flag of Bohemia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bohemia.svg)
+- br--republic-21-stars.svg — [official](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d0004.htm) [Flag of Brazil (1889–1960).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1889%E2%80%931960).svg)
+- br--republic-22-stars.svg — [official](https://www.planalto.gov.br/ccivil_03/decreto/antigos/d48124.htm) [Flag of Brazil (1960–1968).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1960%E2%80%931968).svg)
+- br--republic-23-stars.svg — [official](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5443-28-maio-1968-359040-publicacaooriginal-1-pl.html) [Flag of Brazil (1968–1992).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1968%E2%80%931992).svg)
+- ca--red-ensign-1868.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(1868%E2%80%931921).svg
+- ca--red-ensign-1922.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(1921%E2%80%931957).svg
+- ca--red-ensign-1957.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(1957%E2%80%931965).svg
+- dybj.svg — [Flag of Benin.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg), the same picture as `BJ`'s
+- de--imperial-bwr.svg — [reference](https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reiches_(1871) [Flag of Germany (1867–1918).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany_(1867%E2%80%931918).svg)
+- de--weimar-bkrg.svg — [reference](https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reiches_(1919) [Flag of Germany (3-2).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany_(3-2).svg)
+- de--bwr-1933.svg — [reference](https://www.servat.unibe.ch/dns/RGBl_1933_I_103_EP_Flaggenhissung_english.pdf) [Flag of Germany (1867–1918).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany_(1867%E2%80%931918).svg)
+- ddde.svg — [Flag of the German Democratic Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_German_Democratic_Republic.svg)
+- eg--khedivate-red.svg — [reference](https://www.fotw.info/FLAGS/eg-ott.html) [Flag of Egypt (1882–1922).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1882%E2%80%931922).svg)
+- eg--green-crescent.svg — [official](https://manshurat.org/node/73466) [Flag of Egypt (1922-1958).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1922-1958).svg)
+- eg--uar.svg — [official](https://manshurat.org/node/71072) [Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Republic_(1958%E2%80%931971),_Flag_of_Syria_(1980%E2%80%932024).svg)
+- eg--hawk-of-quraish.svg — [official](https://manshurat.org/node/32373) [Flag of Egypt (1972–1984).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1972%E2%80%931984).svg)
+- eg.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg
+- es--second-republic.svg — [official](https://boe.es/gazeta/dias/1931/04/28/pdfs/GMD-1931-118.pdf) [Flag of the Second Spanish Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Second_Spanish_Republic.svg)
+- gr--land-cross.svg — [official](https://api.et.gr/apiLAW/1/1975/48/pdf) [Flag of Greece (1822-1978).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greece_(1822-1978).svg)
+- ir--lion-sun-tricolour-1907.svg — [reference](https://www.iranrights.org/library/document/205) [State flag of Persia (1907–1933).svg](https://commons.wikimedia.org/wiki/File:State_flag_of_Persia_(1907%E2%80%931933).svg)
+- ir--lion-sun-1933.svg — [reference](https://www.crwflags.com/fotw/flags/ir_imp25.html) [State flag of Iran (1933–1964).svg](https://commons.wikimedia.org/wiki/File:State_flag_of_Iran_(1933%E2%80%931964).svg)
+- ir--pahlavi-1964.svg — [reference](https://www.crwflags.com/fotw/flags/ir_imp25.html) [State flag of Iran (1964–1980).svg](https://commons.wikimedia.org/wiki/File:State_flag_of_Iran_(1964%E2%80%931980).svg)
+- it--savoy-arms-1861.svg — [encyclopedia](https://en.wikipedia.org/wiki/Flag_of_Italy) [Flag of Italy (1861–1946).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Italy_(1861%E2%80%931946).svg)
+- jp--hinomaru-1870.svg — [official](https://laws.e-gov.go.jp/law/411AC0000000127) [Flag of Japan (1870–1999).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Japan_(1870%E2%80%931999).svg)
+- kr--taegeukgi-1948.svg — [official](https://theme.archives.go.kr/next/symbolKorea/transitionFlag02.do) [Flag of South Korea (1948–1949).svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea_(1948%E2%80%931949).svg)
+- kz--kazssr-1953.svg — [reference](https://www.fotw.info/flags/su-kz.html) [Flag of the Kazakh Soviet Socialist Republic (1953–1991); Flag of Kazakhstan (1991–1992).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kazakh_Soviet_Socialist_Republic_(1953%E2%80%931991);_Flag_of_Kazakhstan_(1991%E2%80%931992).svg)
+- ly--kingdom.svg — [reference](https://peacemaker.un.org/sites/default/files/document/files/2022/07/lylibyaconstitution1951.pdf#page=3) [Flag of Libya.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg)
+- mm--union-of-burma.svg — [official](https://www.myanmar-law-library.org/IMG/pdf/constitution_de_1947.pdf#page=39) [Flag of Burma (1948–1974).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Burma_(1948%E2%80%931974).svg)
+- mm--fourteen-stars.svg — [official](https://www.monrec.gov.mm/sites/default/files/Book_PDF/Constitution1974.pdf) [Flag of Myanmar (1974–2010).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar_(1974%E2%80%932010).svg)
+- mx--carranza-1916.svg — [reference](https://es.wikisource.org/wiki/Decreto_del_20_de_septiembre_de_1916) [Flag of Mexico (1916–1934).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1916%E2%80%931934).svg)
+- mx--enciso-1934.svg — [reference](https://es.wikisource.org/wiki/Decreto_del_5_de_febrero_de_1934) [Flag of Mexico (1934-1968).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1934-1968).svg)
+- anhh.svg — https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands_Antilles_(1986%E2%80%932010).svg
+- rhzw.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Rhodesia_(1968%E2%80%931979).svg
+- ru--tricolour-empire.svg — [reference](https://82.rosguard.gov.ru/news/article/flag-rossii--cveta-istoriya-vozniknoveniya-chto-oboznachaet?print=true) [Flag of Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg)
+- ru--rsfsr-1918.svg — [reference](https://ru.wikisource.org/wiki/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%86%D0%B8%D1%8F_%D0%A0%D0%A1%D0%A4%D0%A1%D0%A0_(1918)) [Flag of the Russian Soviet Federative Socialist Republic (1918–1925).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1918%E2%80%931925).svg)
+- ru--rsfsr-1937.svg — [reference](https://ru.wikisource.org/wiki/Конституция_РСФСР_(1937) [Flag of the Russian Soviet Federative Socialist Republic (1937–1954).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1937%E2%80%931954).svg)
+- ru--rsfsr-1954.svg — [reference](https://ru.wikisource.org/wiki/Закон_РСФСР_от_02.06.1954_О_Государственном_флаге_РСФСР) [Flag of the Russian Soviet Federative Socialist Republic (1954–1991).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1954%E2%80%931991).svg)
+- ru--tricolour-1991.svg — [reference](https://www.fotw.info/flags/ru.html) [Flag of Russia (1991–1993).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia_(1991%E2%80%931993).svg)
+- xre.svg — [Flag of Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg), the same picture as `RU`'s
+- csxx.svg — [Flag of Serbia and Montenegro (1992–2006).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg)
+- xsv.svg — [Flag of South Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Vietnam.svg)
+- ydye.svg — [Flag of South Yemen.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Yemen.svg)
+- ua--unr-blue-yellow.svg — [reference](https://www.radiosvoboda.org/a/958186.html) [Flag of Ukraine (1917–1921).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine_(1917%E2%80%931921).svg)
+- ua--ussr-1919.svg — [reference](https://ru.wikisource.org/wiki/Конституция_Украинской_ССР_(1919) [Flag of the Ukrainian Soviet Socialist Republic (1919–1929).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1919%E2%80%931929).svg)
+- ua--ussr-1929.svg — [official](https://ccu.gov.ua/sites/default/files/constitution_ursr_1929.pdf) [Flag of the Ukrainian Soviet Socialist Republic (1929–1937).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1929%E2%80%931937).svg)
+- ua--ursr-1937.svg — [official](https://ccu.gov.ua/sites/default/files/constitution_ursr_1937.pdf) [Flag of the Ukrainian Soviet Socialist Republic (1937–1949).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1937%E2%80%931949).svg)
+- ua--ursr-1949.svg — [reference](https://www.fotw.info/FLAGS/su-ua.html) [Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1949%E2%80%931991).svg)
+- xua.svg — [Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Republic_(1958%E2%80%931971),_Flag_of_Syria_(1980%E2%80%932024).svg)
+- hvbf.svg — [Flag of Upper Volta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Upper_Volta.svg)
+- us--stars-45.svg — [official](https://www.law.cornell.edu/uscode/text/4/1) [Flag of the United States (1896–1908).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1896%E2%80%931908).svg)
+- us--stars-46.svg — [official](https://www.law.cornell.edu/uscode/text/4/1) [Flag of the United States (1908–1912).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1908%E2%80%931912).svg)
+- us--stars-48.svg — [official](https://en.wikisource.org/wiki/Executive_Order_1556) [Flag of the United States (1912-1959).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg)
+- us--stars-49.svg — [official](https://eisenhowerlibrary.gov/research/online-documents/design-49-and-50-star-flags) [Flag of the United States (1959–1960).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1959%E2%80%931960).svg)
+- suhh--1936.svg — https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_(1936_%E2%80%93_1955).svg
+- suhh.svg — https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg
+- vn--drv-1945.svg — [official](https://web.archive.org/web/2013/http://vbqppl.moj.gov.vn/vbpq/Lists/Vn%20bn%20php%20lut/View_Detail.aspx?ItemID=820) [Flag of North Vietnam (1945–1955).svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Vietnam_(1945%E2%80%931955).svg)
+- frg.svg — [Flag of Germany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg), the same picture as `DE`'s
+- yucs--kingdom.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1918%E2%80%931941).svg
+- yucs.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1946-1992).svg
+- yucs--fry.svg — https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg
+- za--orange-white-blue.svg — [reference](https://www.scielo.org.za/pdf/hist/v56n1/v56n1a03.pdf) [Flag of South Africa (1928–1994, dark colors).svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa_(1928%E2%80%931994,_dark_colors).svg)
+- zrcd.svg — [Flag of Zaire (1971–1997).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zaire_(1971%E2%80%931997).svg)

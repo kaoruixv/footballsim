@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.22';
+export const CURRENT_APP_VERSION = 'Beta 0.7.23';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.23',date:'Dec 2026',title:'Divided Yemen, overseas territories and historical flags',highlights:[
+    {tag:'ENGINE',text:'Timelines continue beyond 2100. The influence of the final historical Elo baseline fades in future decades.'},
+    {tag:'FIX',text:'North and South Yemen have separate map outlines before unification. French Guiana and other overseas territories can be hovered separately.'},
+    {tag:'DATA',text:'Nation flags follow dated designs, including the Egyptian kingdom, United Arab Republic and East German tricolour and emblem.'},
+  ]},
   {version:'Beta 0.7.22',date:'Dec 2026',title:'Season simulation and tournament placings',highlights:[
     {tag:'FIX',text:'Next Year simulates scheduled competitions before advancing the calendar.'},
     {tag:'UI',text:'Click a tournament result in the map legend to highlight it. Podium places and fourth place have separate colors.'},

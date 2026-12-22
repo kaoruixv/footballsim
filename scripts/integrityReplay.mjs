@@ -184,7 +184,7 @@ export async function checkIntegrity(server){
     assert.equal(uefa(automatic).eligibilityResolution,'AUTOMATIC');
     assert.equal(automatic.status,'FINISHED');
     assert.equal(JSON.stringify(world),snap);
-    assert.equal(createCustomYearState(2110).currentYear,2100);
+    assert.equal(createCustomYearState(2110).currentYear,2110);
     console.log('2022 review gate and recorded default, detached inputs and year boundaries passed.');
   }finally{Math.random=original}
 }

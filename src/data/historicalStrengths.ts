@@ -218,7 +218,9 @@ export function getAnnualEloPullback(elo: number, target: number, year: number, 
   const buffer = 115 - 50 * strength + Math.min(75, Math.max(0, year - 2026) * 1.5);
   const difference = target - elo;
   const excess = Math.max(0, Math.abs(difference) - buffer);
-  const pull = Math.min(35 * strength, strength * (Math.abs(difference) * 0.05 + excess * 0.25));
+  // Beyond recorded seasons the same baseline gets progressively less predictive.
+  const anchorWeight = Math.max(0.2, 2 ** (-Math.max(0, year - 2026) / 25));
+  const pull = anchorWeight * Math.min(35 * strength, strength * (Math.abs(difference) * 0.05 + excess * 0.25));
   return pull === 0 ? 0 : Math.sign(difference) * pull;
 }
 

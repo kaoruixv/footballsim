@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import { GeopoliticalEvent, Nation, TimelineState } from '../types';
 import { createBaseNations, syncEraNationNames } from '../data/nations';
 import { applyStartSaveEloSwing, calibrateNationsForYear } from '../data/historicalStrengths';
@@ -532,7 +533,7 @@ export function createCustomYearState(
   opts: { all211Immediate?: boolean; includeHistoricalBorders?: boolean; disableWw2?: boolean } = {}
 ): TimelineState {
   // The launch picker has its own historical limit. Rebuilds may target a future season.
-  const startYear = Math.max(1904, Math.min(2100, Math.round(rawYear)));
+  const startYear = Math.max(1904, Math.min(MAX_TIMELINE_YEAR, Math.round(rawYear)));
   const allowAll211 = Boolean(opts.all211Immediate) && startYear >= 1993;
   const includeHistorical = opts.includeHistoricalBorders ?? !allowAll211;
   const nations = createBaseNations();

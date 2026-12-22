@@ -1,3 +1,4 @@
+import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
 
@@ -7,7 +8,7 @@ const object=(v:unknown)=>v!=null && typeof v==='object' && !Array.isArray(v);
 const text=(v:unknown)=>typeof v==='string' && v.trim().length>0;
 const count=(v:number)=>Number.isSafeInteger(v)&&v>=0;
 const unique=(list:unknown[])=>Array.isArray(list)&&new Set(list).size===list.length;
-const year=(v:number)=>Number.isInteger(v)&&v>=1904&&v<=2100;
+const year=(v:number)=>Number.isInteger(v)&&v>=1904&&v<=MAX_TIMELINE_YEAR;
 function check(ok:unknown,label:string):asserts ok {
   if(!ok) throw new Error('Invalid '+label+'.');
 }
