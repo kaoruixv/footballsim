@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 export async function checkInvitationDraw(server){
   const load=name=>server.ssrLoadModule('/src/engine/'+name+'.ts');
   const sim=await load('simulator');
+  const {qualifiesHostBid,pickBidOptions,runHostVote}=await load('hostVoting');
   const {createCustomYearState}=await load('worldBuilder');
   const {fixtureMatrix,fixtureScore}=await load('fixtureMatrix');
   const {nations}=createCustomYearState(1906);
@@ -14,6 +15,7 @@ export async function checkInvitationDraw(server){
   try{
     const hosts={},counts={},fields=new Set();
     const pool=sim.getEligibleNations(nations,'WORLD_CUP',1906);
+    const qualified=pool.filter(n=>qualifiesHostBid([n.id],'WORLD_CUP',1906,nations));
     for(let i=0;i<5000;i++){
       const t=launch();
       assert.equal(t.participantIds.length,8);
@@ -26,10 +28,11 @@ export async function checkInvitationDraw(server){
       fields.add([...t.participantIds].sort().join());
     }
     for(const n of pool){
-      assert.ok(hosts[n.id]>250&&hosts[n.id]<600);
+      if(qualified.some(q=>q.id===n.id)) assert.ok(Math.abs(hosts[n.id]-5000/qualified.length)<250);
+      else assert.equal(hosts[n.id],undefined);
       assert.ok(counts[n.id]>0&&counts[n.id]<5000);
     }
-    assert.ok(fields.size>300);
+    assert.ok(fields.size>100);
     console.log('5,000 invitation draws · distinct fields',fields.size,'· hosts',hosts);
     const inverted=structuredClone(nations);
     for(const n of Object.values(inverted))n.elo=3500-n.elo;
@@ -43,8 +46,15 @@ export async function checkInvitationDraw(server){
       assert.deepEqual(a.participantIds,b.participantIds);
       assert.notEqual(launch(nations,undefined,[{...a,year:1902}]).hostId,a.hostId);
     }
-    assert.equal(launch(nations,'belgium').hostId,'belgium');
-    assert.equal(launch(nations,['denmark','sweden']).participantIds.length,8);
+    assert.equal(launch(nations,'france').hostId,'france');
+    assert.equal(launch(nations,['england','france']).participantIds.length,8);
+    const era=createCustomYearState(1930).nations;
+    const vote=(groups)=>runHostVote(1930,'WORLD_CUP',era,[],100,undefined,groups);
+    assert.equal(vote([['dutch_guiana']]),null);
+    assert.equal(vote([['dutch_guiana','uruguay']]),null);
+    assert.equal(vote([['dutch_guiana'],['uruguay']]).winnerId,'uruguay');
+    for (const bid of pickBidOptions(1930,'WORLD_CUP',era,[])) assert(qualifiesHostBid(bid.nationIds,'WORLD_CUP',1930,era));
+    assert.equal(sim.createTournament(1930,'WORLD_CUP',era,'AUTO','dutch_guiana'),null);
     const historical=sim.createTournament(1930,'WORLD_CUP',createCustomYearState(1930).nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
     assert.equal(historical.hostId,'uruguay');
     assert.equal(historical.teamCount,13);

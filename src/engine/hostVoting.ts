@@ -4,7 +4,7 @@ import {
   HostVoteResult,
   Nation,
 } from '../types';
-import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getHistoricalHostIds, HISTORICAL_HOSTS } from '../data/historicalHosts';
 import { evaluateBidVenueReadiness } from '../data/stadiums';
 import { computeNationPrestige, getEligibleNations, getEffectiveConfederation } from './simulator';
 
@@ -85,6 +85,21 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
   ],
 };
 
+// A recorded appointment demonstrates that the exact bid hosted this edition,
+// even where the historical stadium register is incomplete.
+export function qualifiesHostBid(ids: string[], competition: CompetitionType, year: number,
+  nations: Record<string, Nation>, teamCount?: number): boolean {
+  if (!ids.length || new Set(ids).size !== ids.length || ids.some(id => !nations[id])) return false;
+  const recorded = getHistoricalHostIds(competition, year, nations);
+  const entry = HISTORICAL_HOSTS[competition]?.[year];
+  const recordedSize = Array.isArray(entry) ? entry.length : entry ? 1 : 0;
+  if (recordedSize === recorded.length && recorded.length === ids.length && recorded.every(id => ids.includes(id))) return true;
+  const ready = evaluateBidVenueReadiness(ids, competition, year, nations, teamCount);
+  if (ready.shortfall || ready.needsFlagship) return false;
+  if (ids.length > 1 && ids.some(id => !evaluateBidVenueReadiness([id], competition, year, nations, teamCount).qualifiedVenues)) return false;
+  return competition !== 'WORLD_CUP' || year < 1930 || ids.some(id => computeNationPrestige(nations[id], year) >= 8);
+}
+
 function makeBidOption(
   nationIds: string[],
   nations: Record<string, Nation>,
@@ -107,17 +122,17 @@ export function pickBidOptions(
   nations: Record<string, Nation>,
   recentHostIds: string[],
   customBidGroups?: string[][],
-  disableWw2 = false
+  disableWw2 = false,
+  teamCount?: number
 ): BidOption[] {
   const eligible = getEligibleNations(nations, competition, year, [], false, disableWw2);
   if (eligible.length === 0) return [];
   const eligibleSet = new Set(eligible.map((n) => n.id));
 
-  if (customBidGroups && customBidGroups.length >= 2) {
-    const customOpts = customBidGroups
-      .map((ids) => makeBidOption(ids.filter((id) => eligibleSet.has(id)), nations, eligibleSet))
-      .filter((x): x is BidOption => Boolean(x));
-    if (customOpts.length >= 2) return customOpts.slice(0, 5);
+  const qualifies = (ids: string[]) => ids.every(id => eligibleSet.has(id)) &&
+    qualifiesHostBid(ids, competition, year, nations, teamCount);
+  if (customBidGroups?.length) {
+    return customBidGroups.filter(qualifies).map(ids => makeBidOption(ids, nations)!).slice(0,5);
   }
 
   const options: BidOption[] = [];
@@ -125,7 +140,7 @@ export function pickBidOptions(
   const usedNations = new Set<string>();
 
   const pushOption = (opt: BidOption | null) => {
-    if (!opt) return;
+    if (!opt || !qualifies(opt.nationIds)) return;
     if (usedKeys.has(opt.id)) return;
     usedKeys.add(opt.id);
     opt.nationIds.forEach((id) => usedNations.add(id));
@@ -157,7 +172,7 @@ export function pickBidOptions(
   const allowJointNow = year >= 1998 || competition === 'WORLD_CUP';
   if (allowJointNow && templates.length > 0) {
     const validJoints = templates
-      .filter((tpl) => tpl.every((id) => eligibleSet.has(id)))
+      .filter(qualifies)
       .filter((tpl) => isTplAllowedByRotation(tpl))
       .filter((tpl) => !tpl.some((id) => recentHostIds.slice(-2).includes(id)))
       .sort((a, b) => {
@@ -180,12 +195,7 @@ export function pickBidOptions(
   const pool = eligible
     .filter((n) => !usedKeys.has(n.id))
     .filter((n) => isTplAllowedByRotation([n.id]))
-    .filter((n) => {
-      const r = evaluateBidVenueReadiness([n.id], competition, year, nations);
-      if (r.shortfall === 0) return true;
-      // Allow ambitious emerging solo bids only if shortfall <= 4 and nation has strong prestige/Elo
-      return r.shortfall <= 4 && (n.elo >= 1660 || computeNationPrestige(n, year) >= 26);
-    })
+    .filter(n => qualifies([n.id]))
     .map((n) => {
       const recentlyHostedPenalty = recentHostIds.slice(-3).includes(n.id) ? -220 : 0;
       const candConf = getEffectiveConfederation(n, year);
@@ -219,20 +229,12 @@ export function pickBidOptions(
   }
 
   // Fallback if rotation rule left fewer than 4 candidates
-  const fallbackPool = eligible.filter((n) => !usedKeys.has(n.id));
   for (const item of pool) {
     if (options.length >= Math.min(4, eligible.length)) break;
     if (!usedKeys.has(item.nation.id)) {
       pushOption(makeBidOption([item.nation.id], nations, eligibleSet));
     }
   }
-  for (const nat of fallbackPool) {
-    if (options.length >= Math.min(4, eligible.length)) break;
-    if (!usedKeys.has(nat.id)) {
-      pushOption(makeBidOption([nat.id], nations, eligibleSet));
-    }
-  }
-
   return options;
 }
 
@@ -244,7 +246,7 @@ export function pickBidCandidates(
   customCandidateIds?: string[]
 ): Nation[] {
   const customGroups =
-    customCandidateIds && customCandidateIds.length >= 2
+    customCandidateIds && customCandidateIds.length > 0
       ? customCandidateIds.map((id) => [id])
       : undefined;
   return pickBidOptions(year, competition, nations, recentHostIds, customGroups)
@@ -260,12 +262,13 @@ export function runHostVote(
   historicalDrift: number,
   customCandidateIds?: string[],
   customBidGroups?: string[][],
-  disableWw2 = false
+  disableWw2 = false,
+  teamCount?: number
 ): HostVoteResult | null {
   const effectiveCustomGroups =
-    customBidGroups && customBidGroups.length >= 2
+    customBidGroups && customBidGroups.length > 0
       ? customBidGroups
-      : customCandidateIds && customCandidateIds.length >= 2
+      : customCandidateIds && customCandidateIds.length > 0
         ? customCandidateIds.map((id) => [id])
         : undefined;
 
@@ -274,7 +277,7 @@ export function runHostVote(
     competition,
     nations,
     recentHostIds,
-    effectiveCustomGroups, disableWw2
+    effectiveCustomGroups, disableWw2, teamCount
   );
   if (options.length === 0) return null;
 

@@ -6,7 +6,7 @@ import { COMPETITION_META, getEligibleNations } from '../engine/simulator';
 import { getNextCompetitionYear, isCompetitionScheduledInYear } from '../engine/schedule';
 import { getHistoricalHostIds } from '../data/historicalHosts';
 import { getHostVenueRequirements } from '../data/stadiums';
-import { runHostVote } from '../engine/hostVoting';
+import { runHostVote, qualifiesHostBid } from '../engine/hostVoting';
 import { NationFlag } from './NationFlag';
 
 interface HostVotingViewProps {
@@ -26,9 +26,11 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
 }) => {
   const [competition, setCompetition] = useState<CompetitionType>('WORLD_CUP');
   const [customBids, setCustomBids] = useState<string[]>([]);
+  const [voteMessage,setVoteMessage] = useState('');
   const [candSearch, setCandSearch] = useState('');
 
-  const eligible = getEligibleNations(state.nations, competition, state.currentYear, [], false, state.settings.ignoreWw2Pause);
+  const eligible = getEligibleNations(state.nations, competition, state.currentYear, [], false, state.settings.ignoreWw2Pause)
+    .filter(n => qualifiesHostBid([n.id],competition,state.currentYear,state.nations));
   const eligibleIdSet = new Set(eligible.map((n) => n.id));
   const validCustomBids = customBids.filter((id) => eligibleIdSet.has(id));
   const filteredCandidates = eligible
@@ -60,8 +62,9 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
       state.nations,
       recentHosts,
       state.settings.historicalDrift,
-      validCustomBids.length >= 2 ? validCustomBids : undefined, undefined, state.settings.ignoreWw2Pause
+      validCustomBids.length > 0 ? validCustomBids : undefined, undefined, state.settings.ignoreWw2Pause
     );
+    setVoteMessage(result ? '' : 'No qualified bids for this edition.');
     if (result) onVoteComplete(result);
   };
 
@@ -102,6 +105,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
               onChange={(e) => {
                 setCompetition(e.target.value as CompetitionType);
                 setCustomBids([]);
+                setVoteMessage('');
               }}
               className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-xs font-semibold text-heading focus:border-accent focus:outline-none"
             >
@@ -154,7 +158,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
           <div>
             <div className="mb-1.5 flex items-center justify-between text-[11px]">
               <span className="font-bold uppercase tracking-wider text-muted">
-                Bid Candidates ({validCustomBids.length > 0 ? `${validCustomBids.length}/4 custom` : 'Auto 4 Bids'})
+                Bid Candidates ({validCustomBids.length > 0 ? `${validCustomBids.length}/4 custom` : 'Auto shortlist'})
               </span>
               {validCustomBids.length > 0 && (
                 <button
@@ -211,6 +215,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
             })()}
           </div>
 
+          {voteMessage && <p role="status" className="text-xs text-amber-ink">{voteMessage}</p>}
           <button
             onClick={handleHoldVote}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-accent py-2.5 text-xs font-bold text-white transition hover:bg-accent-hover"

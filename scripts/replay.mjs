@@ -1,3 +1,4 @@
+import {checkMapProjection} from './mapProjectionReplay.mjs';
 import {checkNationProfiles} from './nationProfileReplay.mjs';
 import {checkHistoricalElo} from './historicalEloReplay.mjs';
 import {checkInvitationDraw} from './drawReplay.mjs';
@@ -246,6 +247,7 @@ try {
   console.log('2022 UEFA group routes, playoff pots and CONMEBOL places passed.');
   await checkSaves(server);
   await checkIntegrity(server);
+  checkMapProjection();
   await checkInvitationDraw(server);
 } finally {
   await server.close();

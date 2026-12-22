@@ -104,7 +104,7 @@ import {
   getHistoricalQualifyingDraw,
   supportsHistoricalMode,
 } from '../data/historicalDraws';
-import { runHostVote } from '../engine/hostVoting';
+import { runHostVote, qualifiesHostBid } from '../engine/hostVoting';
 import { stageOptions } from '../engine/simulator';
 import { rankCards } from '../engine/cardRankings';
 import { CompetitionFormatNotice } from './CompetitionFormatNotice';
@@ -816,6 +816,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       setInlineVote(vote);
       setSelectedHosts(vote.winnerIds ?? [vote.winnerId]);
       onRecordHostVote(vote);
+    } else {
+      setInlineVote(null);
+      setCommandError("No qualified host bids for this edition.");
     }
   };
 
@@ -932,7 +935,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const hostPlaces=useQualsNow && curatedQual && ['HISTORICAL_DRAW','HISTORICAL_POTS'].includes(activeDrawMode)
       && selectedComp==='EUROS' && state.currentYear>=1980 && state.currentYear!==2020 ? curatedQual.hostIds.length : 0;
     const wrongHostCount=hostPlaces>0 && selectedHosts.length>0 && selectedHosts.length!==hostPlaces;
-    const selectedPlayable = isCompPlayable(selectedComp) && !wrongHostCount;
+    const hostQualified = !selectedHosts.length ||
+      qualifiesHostBid(selectedHosts,selectedComp,state.currentYear,nations,effectiveSize);
+    const selectedPlayable = isCompPlayable(selectedComp) && !wrongHostCount && hostQualified;
     const anyPlayableThisYear = (Object.keys(COMPETITION_META) as CompetitionType[]).some((c) =>
       isCompPlayable(c)
     );
@@ -1338,6 +1343,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     ))}
                   </select>
 
+                  {!hostQualified && <p className="text-xs text-red-ink">This bid does not meet the hosting requirements.</p>}
                   {hostPlaces>0 && <p className={wrongHostCount?'text-xs text-red-ink':'text-xs text-muted'}>
                     Keep the recorded hosts or choose exactly {hostPlaces}. Each replaced host takes the new host’s qualifying place.
                   </p>}
@@ -1472,10 +1478,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <select className="rounded bg-raised p-2" value={selectedHosts[0]??''}
                   onChange={e=>{setSelectedHosts(e.target.value?[e.target.value]:[]);setInlineVote(null)}}>
                   <option value="">Random eligible host</option>
-                  {[...eligibleForComp].sort((a,b)=>a.name.localeCompare(b.name)).map(n=><option key={n.id} value={n.id}>{n.name}</option>)}
+                  {eligibleForComp.filter(n=>qualifiesHostBid([n.id],selectedComp,state.currentYear,nations,effectiveSize)).sort((a,b)=>a.name.localeCompare(b.name)).map(n=><option key={n.id} value={n.id}>{n.name}</option>)}
                 </select>
               </label>
-              <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. The random draw skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
+              <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. Only qualified hosts enter the draw. It skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
             </div>}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">

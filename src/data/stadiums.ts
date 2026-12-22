@@ -592,6 +592,7 @@ export function getHostVenueRequirements(
   teamCount?: number
 ): { minVenues: number; minCapacity: number; minFinalCapacity: number } {
   if (competition === 'WORLD_CUP') {
+    if (year < 1930) return { minVenues: 1, minCapacity: 15000, minFinalCapacity: 25000 };
     if (year <= 1938) return { minVenues: 2, minCapacity: 18000, minFinalCapacity: 35000 };
     if (year <= 1978) return { minVenues: 4, minCapacity: 25000, minFinalCapacity: 45000 };
     if (year <= 1994) return { minVenues: 6, minCapacity: 30000, minFinalCapacity: 52000 };

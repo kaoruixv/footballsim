@@ -155,14 +155,17 @@ const COMP_TO_REGION: Partial<Record<CompetitionType, string>> = {
   OFC_CUP: 'OCEANIA',
 };
 
+// Equal Elo intervals between viridis anchor colors, using sRGB interpolation.
+const ELO_PALETTE = ['#440154','#46327e','#365c8d','#277f8e','#1fa187','#4ac16d','#a0da39','#fde725'];
 function getEloHeatColor(elo: number): string {
-  if (elo >= 2000) return '#fbbf24';
-  if (elo >= 1900) return '#10b981';
-  if (elo >= 1800) return '#06b6d4';
-  if (elo >= 1680) return '#3b82f6';
-  if (elo >= 1520) return '#6366f1';
-  if (elo >= 1380) return '#475569';
-  return '#2a3247';
+  const position = Math.max(0, Math.min(7, (elo - 800) / 200));
+  const i = Math.min(6, Math.floor(position));
+  const channels = [1,3,5].map(offset => {
+    const start = parseInt(ELO_PALETTE[i].slice(offset, offset+2), 16);
+    const end = parseInt(ELO_PALETTE[i+1].slice(offset, offset+2), 16);
+    return start + (end-start)*(position-i);
+  });
+  return `rgb(${channels.join(' ')})`;
 }
 
 type TournamentOutcome =
@@ -982,21 +985,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             </span>
           ))}
         {lens === 'ELO' && (
-          <>
-            {[
-              ['#fbbf24', '2000+ Elite'],
-              ['#10b981', '1900–1999'],
-              ['#06b6d4', '1800–1899'],
-              ['#3b82f6', '1680–1799'],
-              ['#6366f1', '1520–1679'],
-              ['#475569', '<1520'],
-            ].map(([col, lbl]) => (
-              <span key={lbl} className="inline-flex items-center gap-1.5 text-ink">
-                <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: col }} />
-                {lbl}
-              </span>
-            ))}
-          </>
+          <div className="w-64 max-w-full" aria-label="Continuous Elo scale from 800 to 2200">
+            <div className="h-2 rounded-full" style={{background: `linear-gradient(to right in srgb, ${ELO_PALETTE.join(',')})`}} />
+            <div className="mt-1 flex justify-between font-mono-num text-ink"><span>800</span><span>1500</span><span>2200</span></div>
+          </div>
         )}
         <span className="inline-flex items-center gap-1.5 text-ink">
           <span className="h-2.5 w-2.5 rounded-sm bg-raised" /> Outside active football membership

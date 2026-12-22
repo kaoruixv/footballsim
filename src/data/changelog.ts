@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.24';
+export const CURRENT_APP_VERSION = 'Beta 0.7.25';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.25',date:'Dec 2026',title:'Historical world map and host eligibility',highlights:[
+    {tag:'FIX',text:'Repaired historical map polygons crossing the Pacific date line that could obscure the world.'},
+    {tag:'UI',text:'The World Elo map and legend now use a continuous color gradient.'},
+    {tag:'ENGINE',text:'Host bids must meet the venue requirements for their edition. World Cup bids from 1930 also need hosting prestige.'},
+  ]},
   {version:'Beta 0.7.24',date:'Dec 2026',title:'Historical map borders and the Ulster Banner',highlights:[
     {tag:'FIX',text:'European historical territories share a coastline and adjoining borders, including the Baltic, Adriatic and Black Sea.'},
     {tag:'DATA',text:'The 1914 Balkans reflect the 1913 settlements. Northern Ireland displays the detailed Ulster Banner.'},

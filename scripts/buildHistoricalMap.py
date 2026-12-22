@@ -1,11 +1,13 @@
 """Build non-overlapping European map editions. Run with Python 3 and Shapely >= 2.1."""
 import json
+import math
 import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
 
 import shapely as geo
+from shapely.affinity import translate
 from shapely.geometry import MultiPoint, Point, Polygon, box, mapping, shape
 from shapely.ops import orient
 
@@ -26,6 +28,31 @@ def clean(g):
     return geo.set_precision(geo.union_all(polygons(geo.make_valid(g))), GRID)
 
 
+def atlas_geometry(data):
+    # TopoJSON joins the two shores of the date line. Unwrap each ring
+    # before planar clipping, then wrap the pieces back to map longitudes.
+    parts = []
+    for poly in polygons(shape(data)):
+        rings = []
+        for ring in (poly.exterior, *poly.interiors):
+            coords = []
+            for x,y in ring.coords:
+                if coords:
+                    x += 360 * round((coords[-1][0] - x) / 360)
+                coords.append((x,y))
+            if rings:
+                shift = 360 * round((rings[0][0][0] - coords[0][0]) / 360)
+                coords = [(x+shift,y) for x,y in coords]
+            rings.append(coords)
+        poly = clean(Polygon(rings[0], rings[1:]))
+        if poly.is_empty:
+            continue
+        for tile in range(math.floor((poly.bounds[0]+180)/360), math.floor((poly.bounds[2]+180)/360)+1):
+            piece = poly.intersection(box(-180+360*tile,-90,180+360*tile,90))
+            parts.extend(polygons(translate(piece,xoff=-360*tile)))
+    return clean(geo.union_all(parts))
+
+
 def source(name):
     return {k: clean(shape(v)) for k, v in json.loads((DATA / (name + '.json')).read_text()).items()}
 
@@ -41,7 +68,7 @@ modern = {}
 for f in atlas['features']:
     key = ids.get(f.get('id')) or ('kosovo' if f['properties']['name'] == 'Kosovo' else None)
     if key:
-        g = clean(shape(f['geometry']))
+        g = atlas_geometry(f['geometry'])
         if key == 'france':
             g = g.intersection(box(-6, 41, 10, 52))
         modern[key] = g

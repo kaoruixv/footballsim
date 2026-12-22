@@ -64,7 +64,7 @@ import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamen
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
 import { estimatedSkill, penaltyKick, planLineup, onPitch, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
-import { runHostVote } from './hostVoting';
+import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
   attachPotMeta,
   buildGeographicalFinalsPots,
@@ -3477,7 +3477,15 @@ function createTournamentImpl(
     : preferredHostIdOrIds
       ? [preferredHostIdOrIds]
       : [];
-  const validPreferred = rawPreferred.filter((id) => eligibleSet.has(id));
+  const bidSize = chosenField ?? resolveTournamentSize(type, eligible.length, desiredSize, year);
+  const qualified = (ids: string[]) => ids.every(id => eligibleSet.has(id)) &&
+    qualifiesHostBid(ids, type, year, nations, bidSize);
+  if (rawPreferred.length && !qualified(rawPreferred)) return null;
+  const validPreferred = rawPreferred;
+  if (hostVote && (hostVote.year !== year || hostVote.competition !== type ||
+    !qualified(hostVote.winnerIds ?? [hostVote.winnerId]))) hostVote = undefined;
+  const eligibleBidWinner = () => runHostVote(year,type,nations,recentHostIds,historicalDrift,
+    undefined,undefined,disableWw2,bidSize);
 
   // Historical Draw mode: load curated real draws OR historical host/size/multi-stage era draw
   if (drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
@@ -3487,9 +3495,10 @@ function createTournamentImpl(
         : null;
 
     if (drawMode === 'TIMELINE') {
-      const vote = hostVote ?? runHostVote(year,type,nations,recentHostIds,historicalDrift,undefined,undefined,disableWw2);
+      const vote = hostVote ?? eligibleBidWinner();
       hostVote = vote ?? undefined;
-      const host = validPreferred[0] ?? eligible.find(n=>n.id===vote?.winnerId)?.id ?? eligible[0].id;
+      const host = validPreferred[0] ?? vote?.winnerId;
+      if (!host) return null;
       const holder = completedTournaments.filter(t=>t.type==='WORLD_CUP' && t.year<year && t.championId)
         .sort((a,b)=>b.year-a.year)[0]?.championId;
       const automatic = year>=1938 && holder && holder!==host && eligibleSet.has(holder) ? [holder] : [];
@@ -3552,7 +3561,8 @@ function createTournamentImpl(
           ? validPreferred
           : specHosts.length > 0
             ? specHosts
-            : [eligible[0].id];
+            : (eligibleBidWinner()?.winnerIds ?? []);
+      if (!hostIds.length) return null;
       const hostId = hostIds[0];
 
       // A replacement EURO host inherits the automatic seat. Put the displaced
@@ -3741,7 +3751,8 @@ function createTournamentImpl(
           ? validPreferred
           : specHosts.length > 0
             ? specHosts
-            : [eligible[0].id];
+            : (eligibleBidWinner()?.winnerIds ?? []);
+      if (!hostIds.length) return null;
       const hostId = hostIds[0];
 
       const inferredFmt = getHistoricalFinalsFormat(type, year, fSpec.teamCount);
@@ -3918,7 +3929,9 @@ function createTournamentImpl(
       invitationHostMode=voted.join()===hostIds.join()?'VOTE':'SELECTED';
     }else{
       const previous=completedTournaments.filter(t=>t.type===type&&t.year<year).sort((a,b)=>b.year-a.year)[0];
-      hostIds=[drawInvitationHost(eligible,previous?getTournamentHostIds(previous):[])];
+      const hosts = eligible.filter(n => qualified([n.id]));
+      if (!hosts.length) return null;
+      hostIds=[drawInvitationHost(hosts,previous?getTournamentHostIds(previous):[])];
       invitationHostMode='DRAW';
     }
     if(invitationHostMode!=='VOTE') resolvedVote=undefined;
@@ -3932,10 +3945,10 @@ function createTournamentImpl(
     const exactHistHosts = getHistoricalHostIds(type, year, nations).filter((id) =>
       eligibleSet.has(id)
     );
-    if (exactHistHosts.length > 0) hostIds = exactHistHosts;
+    if (qualified(exactHistHosts)) hostIds = exactHistHosts;
   }
   if (hostIds.length === 0) {
-    const autoVote = runHostVote(year, type, nations, recentHostIds, historicalDrift, undefined, undefined, disableWw2);
+    const autoVote = hostVote ?? eligibleBidWinner();
     const voteHosts = (autoVote?.winnerIds ?? (autoVote ? [autoVote.winnerId] : [])).filter((id) =>
       eligibleSet.has(id)
     );
@@ -3943,7 +3956,7 @@ function createTournamentImpl(
       hostIds = voteHosts;
       resolvedVote = autoVote;
     } else {
-      hostIds = [eligible[0].id];
+      return null;
     }
   }
   const hostId = hostIds[0];
@@ -12827,23 +12840,16 @@ export function createCustomTournamentFromTemplate(
       hostIds.length!==template.manualHostIds?.length||new Set(hostIds).size!==hostIds.length))
     return fail('Select distinct eligible hosts and leave space for entrants.');
   if (template.hostMode === 'AUTO_VOTE') {
-    const autoVote = runHostVote(year, 'WORLD_CUP', nations, [], settings.historicalDrift);
-    const voted = (autoVote?.winnerIds ?? (autoVote ? [autoVote.winnerId] : [])).filter((id) =>
-      eligibleSet.has(id)
-    );
-    if (voted.length > 0 && autoVote) {
-      hostIds = quota ? voted.slice(0,1) : voted.slice(0,size-1);
-      resolvedVote = { ...autoVote, winnerId:hostIds[0],winnerIds:hostIds,competition: 'CUSTOM' };
-    } else {
-      hostIds = [eligible[0].id];
-    }
-  }
-  if(quota && template.hostMode==='AUTO_VOTE'){
-    const feasible=eligible.filter(n=>{
-      const c=getEffectiveConfederation(n,year);
-      return (quota[c]??0)<eligible.filter(p=>getEffectiveConfederation(p,year)===c).length;
-    });
-    if(!feasible.some(n=>n.id===hostIds[0]) && feasible.length){hostIds=[feasible[0].id];resolvedVote=undefined;}
+    const bids = eligible.filter(n => {
+      const conf = getEffectiveConfederation(n,year);
+      return (!quota || (quota[conf]??0) < eligible.filter(p => getEffectiveConfederation(p,year) === conf).length)
+        && qualifiesHostBid([n.id], 'CUSTOM', year, nations, size);
+    }).map(n=>[n.id]);
+    if (!bids.length) return fail('No eligible host meets the venue requirements.');
+    const vote = runHostVote(year,'CUSTOM',nations,[],settings.historicalDrift,undefined,bids,false,size);
+    if (!vote) return fail('No qualified host bid is available.');
+    hostIds = [vote.winnerId];
+    resolvedVote = vote;
   }
   const hostId = hostIds[0];
 

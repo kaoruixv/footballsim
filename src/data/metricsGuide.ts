@@ -130,7 +130,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     summary:
       'Multi-round elimination voting across all active member associations to elect tournament hosts.',
     details: [
-      '4 bid candidates are nominated (including the real historical host if active that year).',
+      'Up to four qualified bids are nominated. A documented host qualifies for its own edition.',
       'At 0% Historical Drift, real historical hosts carry +4.5 utility gravity and almost always win.',
       'At higher Drift (e.g. 50–100%), continental rotation, Elo prestige, and Congress lobbying frequently crown alternate hosts.',
     ],
