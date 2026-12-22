@@ -52,7 +52,7 @@ import {
   getOlympicEligibilityRule,
   type OlympicEligibilityRule,
 } from './rules';
-import { invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
+import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
 import { estimatedSkill, penaltyKick, generateMatchCards, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
@@ -3224,6 +3224,12 @@ export function createTournament(
   forcedEntries: string[] = []
 ): Tournament | null {
   if (wartimeCancellation(type, year, disableWw2)) return null;
+  const chosenField=fieldSize(drawMode);
+  if (chosenField && type==='WORLD_CUP' && year>1930) {
+    desiredSize=chosenField;
+    drawMode='SEEDED_POTS';
+    finalsFormatOverride='ERA_DEFAULT';
+  }
   if (type === 'WORLD_CUP' && year <= 1930) {
     withQualifications = false;
     finalsFormatOverride = 'ERA_DEFAULT';

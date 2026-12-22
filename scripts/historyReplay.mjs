@@ -40,6 +40,22 @@ export async function checkHistory(server, createState) {
   }
   const classic = e.createInitialState(SCENARIO_PRESETS.find(p=>p.id==='classic_1930'));
   assert.equal(calendar.editionMode(classic,1930),'INVITATIONS');
+  for (const [startYear,scenarioId,expected] of [[1928,'custom_1928','INVITATIONS'],[1930,'custom_1930','HISTORICAL_DRAW'],[1930,'classic_1930','INVITATIONS']]) {
+    const timeline={settings:{},startYear,scenarioId,tournaments:[]};
+    assert.equal(calendar.editionMode(timeline,1930),expected);
+    for (const mode of ['HISTORICAL_DRAW','INVITATIONS']) {
+      assert.equal(calendar.editionMode({...timeline,settings:{worldCup1930Mode:mode}},1930),mode);
+    }
+  }
+  const modern=createState(2026);
+  for (const size of [24,32,48,64]) {
+    const mode='FIELD_'+size;
+    for (const qualifying of [false,true]) {
+      const cup=launch(2026,modern.nations,qualifying,mode);
+      assert.equal(cup.teamCount,size);
+      assert.equal(cup.hasQualifications,qualifying);
+    }
+  }
   const real = launch(1930,classic.nations);
   assert.deepEqual(real.groups.map(g=>g.nationIds.length),[4,3,3,3]);
   assert.deepEqual(real.participantIds.slice().sort(),

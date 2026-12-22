@@ -164,7 +164,8 @@ export interface DrawPot {
   seedMetricLabel?: string;
 }
 
-export type DrawMode = 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
+export type FieldMode = `FIELD_${TournamentSize}`;
+export type DrawMode = FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
   round: number;

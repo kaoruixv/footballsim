@@ -82,6 +82,7 @@ import {
   isCompetitionEnabledInSettings,
   isCompetitionScheduledInYear,
   editionMode,
+  fieldSize,
   worldCup1930Mode,
   invitationLimit,
   resolveWorldCupSizeForYear,
@@ -96,6 +97,7 @@ import {
 import { runHostVote } from '../engine/hostVoting';
 import { stageOptions } from '../engine/simulator';
 import { rankCards } from '../engine/cardRankings';
+import { WorldCupFormatNotice } from './WorldCupFormatNotice';
 import { MatchPlayback } from './MatchPlayback';
 import { MatchCard } from './MatchCard';
 import { NationFlag } from './NationFlag';
@@ -920,17 +922,22 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           {label} · {nations[team]?.name}</label>;
       });
     };
-    const rulesPicker = (year: number) => <label className="block text-sm">World Cup rules · {year}
+    const rulesPicker = (year: number) => [1982,1998,2026].includes(year)
+      ? <WorldCupFormatNotice year={year} state={state} onChoose={mode=>{
+          onUpdateSettings({editionRules:{...state.settings.editionRules,[year]:mode}});
+          setSelectedHosts([]); setInlineVote(null);
+        }}/>
+      : <label className="block text-sm">World Cup rules · {year}
       <select className="ml-2 rounded bg-[#20263a] p-2" value={editionMode(state, year)}
         onChange={e => { onUpdateSettings({editionRules: {...state.settings.editionRules, [year]: e.target.value as DrawMode}}); setSelectedHosts([]); setInlineVote(null); }}>
         <option value="TIMELINE">Continue timeline · regional qualifiers · 16 teams</option>
         {year !== 1942 && year !== 1946 && <option value="HISTORICAL_DRAW">Real rules for this edition</option>}
       </select></label>;
     const activeDrawMode: DrawMode = earlyCup ? 'INVITATIONS' : chooseEdition ? editionMode(state,state.currentYear) : choose1930 ? worldCup1930Mode(state) : canHistoricalMode ? drawMode : 'SEEDED_POTS';
-    const effectiveSize: number = activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
+    const effectiveSize: number = fieldSize(activeDrawMode) ?? (activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
         ? histSize
-        : Math.min(manualSize, Math.max(4, eligibleForComp.length));
+        : Math.min(manualSize, Math.max(4, eligibleForComp.length)));
     const supportsQualsInYear = competitionSupportsQualifiersInYear(
       selectedComp,
       state.currentYear,

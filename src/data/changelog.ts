@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.6';
+export const CURRENT_APP_VERSION = 'Beta 0.7.7';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.7',date:'Dec 2026',title:'World Cup format choices',highlights:[
+    {tag:'UI',text:'Compare your field with the proposed expansion in 1982, 1998 and 2026. Apply the historical rules, keep your field size or choose another size for the edition.'},
+    {tag:'ENGINE',text:'Timelines started before 1930 and Classic Divergence default to alternate invitations in 1930. Other 1930 starts default to historical Uruguay. You can switch either way before launch.'}
+  ]},
   {version:'Beta 0.7.6',date:'Dec 2026',title:'Matchday playback, invitations and player discipline',highlights:[
     {tag:'UI',text:'Watch a fixture, skip to highlights or simulate the remaining matchday. Player & Team Stats ranks cards and shows active bans.'},
     {tag:'ENGINE',text:'Both teams can earn Man of the Match. Player abilities influence play and individual penalty kicks appear in the report.'},

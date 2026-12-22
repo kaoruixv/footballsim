@@ -106,7 +106,7 @@ function normalizeTimelineState(raw: TimelineState): TimelineState {
     ...raw,
     nations: Object.fromEntries(Object.entries(raw.nations).map(([id,n]) =>
       [id, ((id==='eritrea' && n.bannedUntilYear===2027) || (id==='north_korea' && n.bannedUntilYear===2023)) ? {...n,bannedUntilYear:undefined} : n])) ,
-    startYear: raw.startYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
+    startYear: raw.startYear ?? SCENARIO_PRESETS.find(p=>p.id===raw.scenarioId)?.startYear ?? (raw.scenarioId?.match(/^custom_(\d{4})$/) ? Number(raw.scenarioId.slice(7)) : undefined) ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     currentYear: Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     lastDriftYear: raw.lastDriftYear ?? Math.max(1904, Math.min(2100, Math.round(raw.currentYear || 1910))),
     events: (raw.events ?? []).filter(e=>!['m_eritrea_forfeit_2023','m_north_korea_forfeit_2021'].includes(e.id)),

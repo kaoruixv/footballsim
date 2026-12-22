@@ -65,14 +65,19 @@ const ALL_COMPETITIONS: CompetitionType[] = [
   'CECAFA_CUP',
 ];
 
-export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>) {
+export function worldCup1930Mode(state: Pick<import('../types').TimelineState,'settings'|'startYear'|'scenarioId'>) {
   const mode = state.settings.worldCup1930Mode;
   if (mode) return mode === 'SEEDED_POTS' ? 'INVITATIONS' : mode;
-  return state.tournaments.some(t => t.type === 'WORLD_CUP' && t.year < 1930)
+  return (state.scenarioId === 'classic_1930' || (state.startYear ?? 1930) < 1930)
     ? 'INVITATIONS' : 'HISTORICAL_DRAW';
 }
 
-export function editionMode(state: Pick<import('../types').TimelineState,'settings'|'tournaments'>, year: number): import('../types').DrawMode {
+export function fieldSize(mode:import('../types').DrawMode): TournamentSize | undefined {
+  if (!mode.startsWith('FIELD_')) return undefined;
+  return VALID_SIZES_DESC.find(size=>mode==='FIELD_'+size);
+}
+
+export function editionMode(state: Pick<import('../types').TimelineState,'settings'|'startYear'|'scenarioId'>, year: number): import('../types').DrawMode {
   if (year === 1942 || year === 1946) return 'TIMELINE';
   if (year === 1930) return worldCup1930Mode(state);
   return state.settings.editionRules?.[year] ?? (worldCup1930Mode(state) === 'INVITATIONS' ? 'TIMELINE' : 'HISTORICAL_DRAW');
