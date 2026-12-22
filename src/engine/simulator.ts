@@ -3560,7 +3560,7 @@ function createTournamentImpl(
   const validPreferred = rawPreferred.filter((id) => eligibleSet.has(id));
 
   // Historical Draw mode: load curated real draws OR historical host/size/multi-stage era draw
-  if (drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW') {
+  if (drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
     let qSpec =
       withQualifications && competitionSupportsQualifiersInYear(type, year, drawMode)
         ? getHistoricalQualifyingDraw(type, year)
@@ -3711,7 +3711,11 @@ function createTournamentImpl(
         };
       });
 
-      let allZones = curatedZones;
+      let allZones = drawMode === 'HISTORICAL_POTS'
+        ? curatedZones.map(zone => zone.drawPots?.length
+          ? redrawQualificationZone(zone, nations, year, type, completedTournaments, linkedUNL, true).updatedZone
+          : zone)
+        : curatedZones;
       if (qSpec.supplementRemainingZones) {
         const eraPlan = buildEraQualificationPlan(
           year,
@@ -3724,7 +3728,7 @@ function createTournamentImpl(
         if (eraPlan) {
           const curatedKeys = new Set(curatedZones.map((cz) => cz.id));
           const extra = eraPlan.zones.filter((ez) => !curatedKeys.has(ez.id));
-          allZones = [...curatedZones, ...extra];
+          allZones = [...allZones, ...extra];
         }
       }
 
@@ -3737,10 +3741,10 @@ function createTournamentImpl(
         hostIds,
         autoQualifiedIds,
         hostVote,
-        drawMode: drawMode === 'TIMELINE' ? 'TIMELINE' : 'HISTORICAL_DRAW',
+        drawMode,
         rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
         teamCount: qSpec.teamCount,
-        participantIds: type === 'WORLD_CUP' && year === 1934 && drawMode === 'HISTORICAL_DRAW' ? [] : [...new Set([...hostIds, ...autoQualifiedIds])],
+        participantIds: type === 'WORLD_CUP' && year === 1934 && drawMode !== 'TIMELINE' ? [] : [...new Set([...hostIds, ...autoQualifiedIds])],
         hasQualifications: true,
         qualificationFormatName: qSpec.label,
         qualificationFormatDesc: qSpec.description,
@@ -3767,7 +3771,7 @@ function createTournamentImpl(
         ? getHistoricalFinalsDraw(type, year)
         : null;
 
-    if (fSpec) {
+    if (fSpec && (drawMode !== 'HISTORICAL_POTS' || fSpec.pots?.length)) {
       const specHosts = [
         ...new Set(
           fSpec.hostIds
@@ -3906,7 +3910,7 @@ function createTournamentImpl(
             }))
           : undefined;
 
-      return {
+      const historicalTournament: Tournament = {
         id: `${type}_${year}_${Date.now()}`,
         year,
         type,
@@ -3915,7 +3919,7 @@ function createTournamentImpl(
         hostIds,
         guestIds: inferredSpecGuests.length > 0 ? inferredSpecGuests : undefined,
         hostVote,
-        drawMode: 'HISTORICAL_DRAW',
+        drawMode,
         finalsFormat,
         procedureNote,
         rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
@@ -3934,6 +3938,9 @@ function createTournamentImpl(
         highlights: replacementNotes,
         totalGoals: 0,
       };
+      return drawMode === 'HISTORICAL_POTS'
+        ? redrawFinalsGroups(historicalTournament, nations, completedTournaments).updatedTournament
+        : historicalTournament;
     }
   }
 
@@ -10401,7 +10408,7 @@ export function finalizeQualificationsAndDrawFinals(
         const ids=g.nationIds.map(id=>resolveHistoricalId(id,nations) ?? id).map(id=>fill.get(id) ?? id);
         return {...g,nationIds:ids,matches:buildRoundRobinMatches(ids,'recorded_finals_'+i,'GROUP',g.name)};
       }) : undefined;
-  const potRecord=tournament.drawMode==='HISTORICAL_DRAW' ? getHistoricalFinalsDraw(tournament.type,tournament.year) : null;
+  const potRecord=(tournament.drawMode==='HISTORICAL_DRAW' || tournament.drawMode==='HISTORICAL_POTS') ? getHistoricalFinalsDraw(tournament.type,tournament.year) : null;
   const recordAnchors=tournament.type==='COPA_AMERICA' && tournament.year===2024 ? ['argentina','brazil','mexico','usa'] : hostIds;
   const fixedDraw=potRecord?.pots && redrawPotSlots(potRecord.groups.map(g=>g.nationIds),namedPots(potRecord.pots),
     participants.map(n=>n.id),nations,tournament.year,recordAnchors,tournament.type==='WORLD_CUP',false);
@@ -12754,7 +12761,9 @@ export function redrawQualificationZone(
   const entrantIds=zone.groups.flatMap(g=>g.nationIds);
   if (historical && pots?.length && (record?.pots || pots.flatMap(p=>p.nationIds).length===entrantIds.length)) {
     const slots=record?.pots ? record.groups.map(g=>g.nationIds) : zone.groups.map(g=>g.nationIds);
-    const draw=redrawPotSlots(slots,pots,entrantIds,nations,year,[],false,
+    const lateEntries = competitionType==='WORLD_CUP' && year===2018 && zone.id==='zone_UEFA' && zone.currentRound===1
+      ? ['gibraltar','kosovo'] : [];
+    const draw=redrawPotSlots(slots,pots,entrantIds,nations,year,lateEntries,false,
       zone.zoneStageType==='UEFA_2026' && zone.currentRound===1);
     if (draw && draw.groups.length===zone.groups.length) {
       const groups=zone.groups.map((g,i)=>({...g,nationIds:draw.groups[i],

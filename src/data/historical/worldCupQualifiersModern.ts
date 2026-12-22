@@ -398,6 +398,16 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 2,
         roundLabel: 'Round 1: 9 UEFA Groups (A–I · Winners Direct)',
+        potLabels: ['Pot 1', 'Pot 2', 'Pot 3', 'Pot 4', 'Pot 5', 'Pot 6', 'Added after the draw'],
+        pots: [
+          ['germany', 'belgium', 'netherlands', 'portugal', 'romania', 'england', 'wales', 'spain', 'croatia'],
+          ['slovakia', 'austria', 'italy', 'switzerland', 'czechia', 'france', 'iceland', 'denmark', 'bosnia'],
+          ['ukraine', 'scotland', 'poland', 'hungary', 'sweden', 'albania', 'n_ireland', 'serbia', 'greece'],
+          ['turkey', 'slovenia', 'israel', 'ireland', 'norway', 'bulgaria', 'faroe_islands', 'montenegro', 'estonia'],
+          ['cyprus', 'latvia', 'armenia', 'finland', 'belarus', 'north_macedonia', 'azerbaijan', 'lithuania', 'moldova'],
+          ['kazakhstan', 'luxembourg', 'liechtenstein', 'georgia', 'malta', 'san_marino', 'andorra'],
+          ['gibraltar', 'kosovo'],
+        ],
         groups: [
           { name: 'Group A', nationIds: ['france', 'sweden', 'netherlands', 'bulgaria', 'luxembourg', 'belarus'] },
           { name: 'Group B', nationIds: ['portugal', 'switzerland', 'hungary', 'faroe_islands', 'latvia', 'andorra'] },
@@ -576,6 +586,14 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 2,
         roundLabel: 'Round 1: 9 UEFA Groups (A–I · Winners Direct)',
+        pots: [
+          ['spain', 'netherlands', 'germany', 'england', 'portugal', 'italy', 'croatia', 'norway', 'greece'],
+          ['france', 'montenegro', 'russia', 'sweden', 'denmark', 'slovenia', 'turkey', 'serbia', 'slovakia'],
+          ['switzerland', 'israel', 'ireland', 'belgium', 'czechia', 'bosnia', 'belarus', 'ukraine', 'hungary'],
+          ['bulgaria', 'romania', 'georgia', 'lithuania', 'albania', 'scotland', 'n_ireland', 'austria', 'poland'],
+          ['armenia', 'finland', 'estonia', 'cyprus', 'latvia', 'moldova', 'north_macedonia', 'azerbaijan', 'faroe_islands'],
+          ['wales', 'liechtenstein', 'iceland', 'kazakhstan', 'luxembourg', 'malta', 'andorra', 'san_marino'],
+        ],
         groups: [
           { name: 'Group A', nationIds: ['belgium', 'croatia', 'serbia', 'scotland', 'wales', 'north_macedonia'] },
           { name: 'Group B', nationIds: ['italy', 'denmark', 'czechia', 'bulgaria', 'armenia', 'malta'] },

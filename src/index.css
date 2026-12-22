@@ -22,11 +22,11 @@
 :root { color-scheme: dark; }
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-canvas: #eef1f7;
-  --color-inset: #f5f7fb;
-  --color-surface: #ffffff;
-  --color-raised: #e7ebf4;
-  --color-line: #c4ccdc;
+  --color-canvas: #d5dbe1;
+  --color-inset: #dce1e6;
+  --color-surface: #e6eaed;
+  --color-raised: #d0d6dd;
+  --color-line: #b1bac5;
   --color-heading: #172139;
   --color-ink: #334059;
   --color-muted: #516078;
@@ -120,13 +120,15 @@
 }
 
 
+[data-theme="light"] body { background-image: none; }
 [data-theme="light"] :is(.fm-panel,.fm-card,.fm-header-bar) {
   background: var(--color-surface);
   border-color: var(--color-line);
-  box-shadow: 0 2px 8px rgb(33 46 74 / 7%);
+  box-shadow: none;
 }
 [data-theme="light"] .fm-btn-primary {
   color: white;
+  box-shadow: none;
   background: var(--color-accent);
   border-color: var(--color-accent);
 }

@@ -57,6 +57,9 @@ export async function checkHistory(server, createState) {
   };
   for (const spec of getAllCuratedFinalsDraws().filter(s=>s.pots)) {
     const {nations}=createState(spec.year);
+    for (const id of spec.pots[0]) if(nations[id]) nations[id]={...nations[id],elo:350};
+    const fresh=e.createTournament(spec.year,spec.competition,nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO','HISTORICAL_POTS');
+    checkPots(fresh.groups,fresh.finalsDrawPots,spec.pots);
     let t=e.createTournament(spec.year,spec.competition,nations,'AUTO',undefined,false,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
     for (let i=0;i<4;i++) {
       t=e.redrawFinalsGroups(t,nations).updatedTournament;
@@ -68,10 +71,15 @@ export async function checkHistory(server, createState) {
   const euroDraw=e.redrawQualificationZone(euroQual.qualificationZones[0],euroWorld,2024,'EUROS',[],undefined,true).updatedZone;
   checkPots(euroDraw.groups,euroDraw.drawPots,getHistoricalQualifyingDraw('EUROS',2024).zones[0].pots);
   assert.equal(euroDraw.drawPots[0].label,'Nations League pot');
-  for (const year of [2022,2026]) {
+  for (const year of [2014,2018,2022,2026]) {
     const {nations}=createState(year);
     let z=launch(year,nations).qualificationZones.find(z=>z.id==='zone_UEFA');
     const expected=getHistoricalQualifyingDraw(wc,year).zones.find(z=>z.id==='zone_UEFA').pots;
+    nations.france={...nations.france,elo:400};
+    nations.wales={...nations.wales,elo:3200};
+    const seeded=launch(year,nations,true,'HISTORICAL_POTS');
+    const seededZone=seeded.qualificationZones.find(zone=>zone.id==='zone_UEFA');
+    checkPots(seededZone.groups,seededZone.drawPots,expected);
     const sizes=z.groups.map(g=>g.nationIds.length);
     z.drawPots=undefined; // A save from before pots were recorded.
     for(let i=0;i<8;i++){
