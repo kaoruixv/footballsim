@@ -70,7 +70,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
         return b.prestige - a.prestige || b.nat.elo - a.nat.elo;
       }
       if (sortBy === 'FIFA') {
-        return b.fifaPts - a.fifaPts || b.nat.elo - a.nat.elo;
+        return b.fifaPts - a.fifaPts || b.nat.elo - a.nat.elo || a.nat.id.localeCompare(b.nat.id);
       }
       if (sortBy === 'UEFA_COEFF') {
         return b.uefaPts - a.uefaPts || b.nat.elo - a.nat.elo;

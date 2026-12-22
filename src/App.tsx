@@ -378,12 +378,13 @@ export default function App() {
     fromYear: number,
     toYearInclusive: number
   ): TimelineState => {
-    if (draft.settings.autoSimDisabledToArchive === false || toYearInclusive < fromYear) {
+    if (toYearInclusive < fromYear) {
       return draft;
     }
     let cur = draft;
     for (let y = fromYear; y <= toYearInclusive; y++) {
       cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
+      if (cur.settings.autoSimDisabledToArchive === false) continue;
       const warActive = cur.events.some(
           (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
         );
@@ -1404,6 +1405,7 @@ export default function App() {
         tournaments={state.tournaments}
         activeTournament={state.activeTournament}
         playerRatingOffsets={state.playerRatingOffsets}
+        rankingHistory={state.rankingHistory}
         onClose={() => setSelectedNationId(null)}
       />
 

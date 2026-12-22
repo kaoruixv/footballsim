@@ -660,7 +660,13 @@ export interface ScheduledCalendarActivity {
   customName?: string;
 }
 
+export interface RankingSnapshot {
+  year: number;
+  ranks: Record<string, number>;
+}
+
 export interface TimelineState {
+  rankingHistory?: RankingSnapshot[];
   all211Immediate?:boolean;
   forward?: { start:number; end:number; seed:number };
   scenarioId: string;

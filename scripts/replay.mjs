@@ -1,3 +1,4 @@
+import {checkNationProfiles} from './nationProfileReplay.mjs';
 import {checkHistoricalElo} from './historicalEloReplay.mjs';
 import {checkInvitationDraw} from './drawReplay.mjs';
 import {checkFixtureCancellations} from './fixtureCancellationReplay.mjs';
@@ -26,6 +27,7 @@ try {
   checkFixtureCancellations(fixtureEngine, createCustomYearState);
   const {qualifyingReplayReport} = await server.ssrLoadModule('/src/engine/replayReport.ts');
   await checkHistoricalElo(server,createCustomYearState);
+  await checkNationProfiles(server,createCustomYearState);
   await checkVenues(server);
   await checkMatchday(server,createCustomYearState);
   await checkHistory(server, createCustomYearState);

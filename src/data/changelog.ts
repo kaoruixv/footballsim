@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.18';
+export const CURRENT_APP_VERSION = 'Beta 0.7.19';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.19',date:'Dec 2026',title:'Nation histories and era calibration',highlights:[
+    {tag:'UI',text:'Nation profiles chart the timeline’s worldwide FIFA-points ranking, saving annual snapshots and identifying missing years.'},
+    {tag:'DATA',text:'Thousands of recorded men’s World Cup squad entries (1930–2022), plus Kazakhstan historical players and additional real stadiums in undercovered associations.'},
+    {tag:'ENGINE',text:'Annual strength drift follows historical generation trends. Chile’s 2015–16 peak and revised Mexico, Ecuador and Baltic-era curves are represented.'},
+  ]},
   {version:'Beta 0.7.18',date:'Dec 2026',title:'Long-term Elo stability',highlights:[
     {tag:'ENGINE',text:'Strong departures from historical era strength now face gradual annual pullback even after decades, with a protected band for alternate golden generations.'},
     {tag:'FIX',text:'Elo updates account for accumulated live rating changes during tournaments instead of repeatedly rewarding wins against the original frozen expectation.'},

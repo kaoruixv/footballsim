@@ -1,7 +1,7 @@
 import {Modal} from './Modal';
 import React from 'react';
 import { X, Users, Star, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
-import { CompetitionType, Nation, PlayerPosition, Tournament } from '../types';
+import { CompetitionType, Nation, PlayerPosition, Tournament, RankingSnapshot } from '../types';
 import { getSquadForNation, NEWGEN_START_YEAR } from '../engine/squads';
 import {
   COMPETITION_META,
@@ -9,9 +9,11 @@ import {
   computeNationPrestigeBreakdown,
   getEffectiveConfederation,
 } from '../engine/simulator';
+import { NationRankingChart } from './NationRankingChart';
+import { makeRankingSnapshot } from '../engine/rankingHistory';
 import { NationFlag } from './NationFlag';
 import { getNationTournamentRecordSummary } from '../data/historicalTitles';
-import { getActiveStadiumsForNation, getStadiumDisplayName, venueLabel } from '../data/stadiums';
+import { getActiveStadiumsForNation, getPreviouslyRecordedGrounds, getStadiumDisplayName, venueLabel } from '../data/stadiums';
 
 interface NationModalProps {
   nation: Nation | null;
@@ -20,6 +22,7 @@ interface NationModalProps {
   tournaments: Tournament[];
   activeTournament: Tournament | null;
   playerRatingOffsets?: Record<string, number>;
+  rankingHistory?: RankingSnapshot[];
   onClose: () => void;
 }
 
@@ -37,6 +40,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   tournaments,
   activeTournament,
   playerRatingOffsets,
+  rankingHistory = [],
   onClose,
 }) => {
   if (!nation) return null;
@@ -180,6 +184,8 @@ export const NationModal: React.FC<NationModalProps> = ({
             </div>
           </div>
         </div>
+
+        <NationRankingChart key={nation.id} history={rankingHistory} current={makeRankingSnapshot(allNations, year, tournaments)} nationId={nation.id} />
 
         {/* All-Time Timeline Record */}
         <div className="mt-4 rounded-md border border-line bg-inset p-3">
@@ -401,6 +407,7 @@ export const NationModal: React.FC<NationModalProps> = ({
         <div className="mt-5">
           {(() => {
             const stadiums = getActiveStadiumsForNation(nation, year, allNations);
+            const pastGrounds = getPreviouslyRecordedGrounds(nation,year,stadiums);
             return (
               <>
                 <div className="mb-2 flex items-center justify-between">
@@ -437,6 +444,16 @@ export const NationModal: React.FC<NationModalProps> = ({
                     </div>
                   ))}
                 </div>
+                {pastGrounds.length > 0 && <details className="mt-3 rounded-md border border-line bg-surface p-2.5">
+                  <summary className="cursor-pointer text-xs font-semibold text-heading">Other recorded historical venues ({pastGrounds.length})</summary>
+                  <p className="my-1.5 text-[10px] text-muted">Recorded in previous qualifiers; availability in {year} is not confirmed.</p>
+                  <div className="grid gap-1.5 sm:grid-cols-2">
+                    {pastGrounds.map(s=><div key={s.id} className="rounded border border-line bg-inset p-2 text-xs">
+                      <div className="font-semibold text-heading">{venueLabel(s.id,s.name,s.city)}</div>
+                      <div className="text-[10px] text-muted">Last recorded: {Math.max(...s.observedYears!)}</div>
+                    </div>)}
+                  </div>
+                </details>}
               </>
             );
           })()}

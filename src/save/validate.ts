@@ -67,6 +67,10 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     (!e.targetIds||Array.isArray(e.targetIds))&&(!e.spawnIds||Array.isArray(e.spawnIds))),'event');
   check((s.chronicle??[]).every(c=>text(c.id)&&Number.isInteger(c.year)&&text(c.title)&&(!c.highlights||Array.isArray(c.highlights))),'chronicle');
   check((s.customStadiums??[]).every(v=>text(v.id)&&text(v.name)&&team(v.nationId)&&Number.isFinite(v.capacity)),'stadium');
+  if(s.rankingHistory!==undefined) check(Array.isArray(s.rankingHistory)&&s.rankingHistory.length<=197&&
+    s.rankingHistory.every((r,i)=>object(r)&&year(r.year)&&r.year<=s.currentYear&&
+      (!i||s.rankingHistory![i-1].year<r.year)&&object(r.ranks)&&
+      Object.values(r.ranks).every(v=>Number.isSafeInteger(v)&&v>0)&&unique(Object.values(r.ranks))), 'ranking history');
   if(s.ratingBaseline!==undefined) check(object(s.ratingBaseline)&&year(s.ratingBaseline.year)&&s.ratingBaseline.year<=s.currentYear&&
     object(s.ratingBaseline.offsets)&&Object.values(s.ratingBaseline.offsets).every(Number.isFinite),'rating baseline');
   if(s.playerRatingOffsets!==undefined) check(object(s.playerRatingOffsets)&&Object.values(s.playerRatingOffsets).every(Number.isFinite),'player ratings');

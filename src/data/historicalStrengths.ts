@@ -96,6 +96,12 @@ export const ELO_LINEAGE_MAP: Record<string, string> = {
 // not a day-by-day reconstruction or a strictly pre-match forecasting dataset.
 const ADDITIONAL_ERA_ANCHORS: Record<string, readonly (readonly [number, number])[]> = {
   poland: [[1975, 2082], [1977, 1913]],
+  chile: [[2015,1975], [2016,2041], [2019,1810]],
+  ecuador: [[2016,1884]],
+  mexico: [[2016,1906]],
+  estonia: [[2012,1533], [2016,1500]],
+  latvia: [[2012,1545], [2016,1480]],
+  lithuania: [[2012,1510], [2016,1455]],
 };
 
 export function getHistoricalEraTargetElo(nationId: string, year: number): number | null {
@@ -252,7 +258,11 @@ export function applyAnnualEloDrift(
     // Host-election drift is unrelated to team development. Use the dedicated
     // annual strength slider instead, and keep the pullback alive in old saves.
     const eraTarget = getCalibratedEloForYear(nat, year);
-    delta += getAnnualEloPullback(elo, eraTarget, year, driftIntensity);
+    const priorEraTarget = getCalibratedEloForYear(nat, year - 1);
+    // Follow a portion of the historical generation trend itself, rather than
+    // lagging behind a moving target until the deviation leaves the protected band.
+    const trend = Math.max(-35,Math.min(35,(eraTarget-priorEraTarget)*driftIntensity));
+    delta += trend + getAnnualEloPullback(elo + trend, eraTarget, year, driftIntensity);
 
     // 2. Soft boundary damping (prevents runaway top-end inflation or bottom-end collapse)
     if (elo > 2010) {

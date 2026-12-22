@@ -55,3 +55,32 @@ Run `node scripts/snowballBenchmark.mjs 3 17 101` to run three seeded 1960–198
 The number of teams above 2000 Elo at 1988 fell from 6/5/8 to 3/3/3. This diagnostic is only three alternate timelines, so it does not establish real-world predictive calibration. The regression suite additionally tests the Tunisia 2074 case directly, moderate historical divergence, zero drift, independence from host drift and rating expectations after live strength changes.
 
 A longer single-seed check (`START_YEAR=1904 END_YEAR=2015 node scripts/snowballBenchmark.mjs 17`) completed 174 tournaments with no active team-year above +250 of its era anchor. The 2015 leaders were Brazil 2051, Argentina 2042, Spain 2003, England 2003 and France 2002. Tunisia reached 1874 in 2015, with a peak of 1901 and four simulated AFCON championships. This is an illustrative alternate timeline, not an imposed ranking or guaranteed outcome.
+
+## Beta 0.7.19: changing historical strength, Chile and Mexico
+The prior curve missed the Chilean golden generation's peak between World Cups.
+[2015 and 2016 Copa América observations](https://www.international-football.net/competition-overview?compet-id=Copa+Am%C3%A9rica)
+supply 1975 and 2041 respectively at tournament completion.
+[May 2014](https://www.international-football.net/elo-ratings-table?confed=&day=01&month=05&prev-day=01&prev-month=01&prev-year=&year=2014)
+records Chile 1916, Ecuador 1844 and Mexico 1812.
+[June 2018](https://www.international-football.net/elo-ratings-table?confed=&day=13&month=06&year=2018)
+records Chile 1869 and Ecuador 1747. Mexico's [November 2018](https://www.international-football.net/elo-ratings-table?confed=&day=10&month=11&old-team=&year=2018)
+figure was 1801. Mexico's [1978 finals](https://www.international-football.net/tournament?compet-id=World+Cup&year=1978)
+went from 1797 to 1703; the era anchor uses their rounded midpoint (1750).
+Its [2006 post-finals rating](https://www.international-football.net/country?datemax=2006-10-02&team=Mexico)
+was 1818. Mexico also had high real peaks, so no blanket historical nerf
+was applied. Ecuador's [2016 rating](https://www.international-football.net/elo-ratings-table?confed=&day=01&month=05&old-team=&year=2016)
+was 1884 and Mexico was 1906 in [March 2016](https://www.international-football.net/elo-ratings-table?confed=&day=19&month=03&old-team=&year=2016).
+
+The Baltic curves retain their 2014 balance values and are re-shaped using
+[2010/2012 Baltic Cup](https://www.international-football.net/competition-overview?compet-id=Baltic+Cup)
+and March 2016/June 2018 ratings. Latvia and Lithuania's 2018/2022 points are
+smoothed balance estimates rather than precise historical ratings (partly preserving
+the recent gameplay strength correction). These avoid forcing a single-year bump or
+a sudden rebound. Annual generation drift now moves a fraction of the year-on-year
+historical target change (maximum ±35 Elo) before computing residual mean reversion.
+The existing strength drift slider and disabled drift toggle govern both. The game
+can still produce alternate history: no team is forced above another in the live table.
+
+Mexico's earlier era now also uses [1930 finals pre-tournament 1613](https://www.international-football.net/tournament?compet-id=World+Cup&year=1930),
+smoothed 1934/1938 estimates, [1970 post-finals 1720](https://www.international-football.net/tournament?compet-id=World+Cup&year=1970)
+and [1982 year-end 1667](https://www.international-football.net/country?datemax=1982-12-30&team=Mexico).

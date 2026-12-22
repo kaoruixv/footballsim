@@ -79,6 +79,87 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
   // https://national-football-teams.com/stadium/2517/Yanggakdo_Stadium.html
   // Pitch removed during renovation: https://en.wikipedia.org/wiki/Yanggakdo_Stadium
   st('prk_yanggakdo', 'Yanggakdo Stadium', 'Pyongyang', 'north_korea', 1989, 30000, 38.992, 125.744, { demolishedYear: 2017 }),
+  // Expanded catalogue (sources/coordinate and capacity caveats in docs/database-coverage.md).
+  {...st("fifa_400118938","Astana Arena","Astana","kazakhstan",2009,30000,51.128,71.43,{isFlagship:true}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400119013","Almaty Central Stadium","Almaty","kazakhstan",1958,23804,43.238,76.945,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_shymkent","Kazhymukan Munaitpasov Stadium","Shymkent","kazakhstan",1969,20000,42.316,69.59,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_shakhtyor","Shakhtyor Stadium","Karagandy","kazakhstan",1958,19500,49.806,73.085,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_aktobe","Koblandy Batyr Stadium","Aktobe","kazakhstan",1975,12800,50.283,57.167,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_pavlodar","Pavlodar Central Stadium","Pavlodar","kazakhstan",1947,11828,52.276,76.95,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_kostanay","Kostanay Central Stadium","Kostanay","kazakhstan",1964,8323,53.214,63.624,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("kaz_zhetysu","Zhetysu Stadium","Taldykorgan","kazakhstan",1982,5500,45.015,78.373,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400118951","Bilino Polje","Zenica","bosnia",1972,13700,44.203,17.907,{isFlagship:true}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400119035","Grbavica Stadium","Sarajevo","bosnia",1953,13057,43.856,18.413,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400254704","Koševo Stadium","Sarajevo","bosnia",1947,34700,43.856,18.413,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("bih_banja_luka","Banja Luka City Stadium","Banja Luka","bosnia",1937,10030,44.772,17.191,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("bih_mostar","Stadion pod Bijelim Brijegom","Mostar","bosnia",1971,9000,43.343,17.807,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400245057","Stade Mustapha Ben Jannet","Monastir","tunisia",1958,20000,35.777,10.826,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400245185","Stade Taïeb Mhiri","Sfax","tunisia",1938,11000,34.74,10.76,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400245196","Stade Olympique de Sousse","Sousse","tunisia",1973,28000,35.825,10.637,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400245227","Stade Chedly Zouiten","Tunis","tunisia",1942,18000,36.806,10.182,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("tun_bizerte","15 October Stadium","Bizerte","tunisia",1990,20000,37.274,9.873,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("tun_kairouan","Stade Ali Zouaoui","Kairouan","tunisia",1999,15000,35.678,10.101,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400118953","GSP Stadium","Strovolos","cyprus",1999,22859,35.107,33.363,{isFlagship:true}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400255769","Makario Stadium","Egkomi","cyprus",1978,16440,35.153,33.313,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400254990","Tsirio Stadium","Limassol","cyprus",1975,13261,34.707,33.02,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400248649","Antonis Papadopoulos Stadium","Larnaca","cyprus",1986,9319,34.922,33.625,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400159063","AEK Arena","Larnaca","cyprus",2016,8058,34.922,33.625,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400020857","Alphamega Stadium","Kolossi","cyprus",2022,10300,34.675,32.934,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400254725","Tasos Markou Stadium","Paralimni","cyprus",1996,5800,35.039,33.982,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("cyp_paphos","Stelios Kyriakides Stadium","Paphos","cyprus",1985,9394,34.776,32.424,{}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400118973","A. Le Coq Arena","Tallinn","estonia",2001,14336,59.437,24.754,{isFlagship:true}), estimatedCoordinates:true, coordinateBasis:"city"},
+  {...st("fifa_400245228","Stade Olympique El Menzah","Tunis","tunisia",1967,39858,36.806,10.182,{demolishedYear:2024}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400198440","Estadio Campeón del Siglo","Montevideo","uruguay",2016,40005,-34.85,-56.05,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("uru_franzini","Estadio Luis Franzini","Montevideo","uruguay",1963,16000,-34.91,-56.16,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("uru_olimpico","Estadio Olímpico","Montevideo","uruguay",1923,6000,-34.89,-56.22,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_sausalito","Estadio Sausalito","Viña del Mar","chile",1929,23423,-33.02,-71.55,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_el_teniente","Estadio El Teniente","Rancagua","chile",1945,14450,-34.17,-70.74,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_la_portada","Estadio La Portada","La Serena","chile",1952,18500,-29.9,-71.25,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_santa_laura","Estadio Santa Laura","Santiago","chile",1922,19000,-33.4,-70.65,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_german_becker","Estadio Germán Becker","Temuco","chile",1965,18936,-38.74,-72.6,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("chi_calvo","Estadio Calvo y Bascuñán","Antofagasta","chile",1964,21178,-23.65,-70.4,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400176928","Estadio San Carlos de Apoquindo","Santiago","chile",1988,20000,-33.4,-70.5,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400242035","Commonwealth Stadium","Edmonton","canada",1978,56136,53.56,-113.48,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400217397","Saputo Stadium","Montreal","canada",2008,19619,45.56,-73.55,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400218490","Tim Hortons Field","Hamilton","canada",2014,24000,43.25,-79.83,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("den_brondby","Brøndby Stadion","Brøndby","denmark",1965,29000,55.65,12.42,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("den_esbjerg","Blue Water Arena","Esbjerg","denmark",1955,18000,55.48,8.45,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("den_odense","Odense Stadion","Odense","denmark",1941,15633,55.4,10.35,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("den_aalborg","Aalborg Stadion","Aalborg","denmark",1960,10500,57.05,9.9,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400118981","Estádio Municipal de Aveiro","Aveiro","portugal",2003,30970,40.64,-8.6,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400248650","Estádio Municipal de Braga","Braga","portugal",2003,30286,41.56,-8.43,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400118961","Estádio Algarve","Faro","portugal",2004,30002,37.09,-7.97,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400249362","Estádio Dom Afonso Henriques","Guimarães","portugal",1965,30452,41.44,-8.3,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400216605","Estádio Cidade de Coimbra","Coimbra","portugal",2003,30210,40.2,-8.41,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400254972","Estádio Dr. Magalhães Pessoa","Leiria","portugal",1966,29313,39.75,-8.81,{climate:'MEDITERRANEAN'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400245871","Euroborg","Groningen","netherlands",2006,22550,53.21,6.59,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400255001","GelreDome","Arnhem","netherlands",1998,25000,51.96,5.89,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400249093","Goffertstadion","Nijmegen","netherlands",1939,12650,51.82,5.84,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400249129","Stadion Galgenwaard","Utrecht","netherlands",1936,23750,52.08,5.15,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400246004","Estadio Olímpico Pascual Guerrero","Cali","colombia",1937,33130,3.43,-76.54,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("col_palogrande","Estadio Palogrande","Manizales","colombia",1994,31611,5.06,-75.49,{altitude:'MODERATE',climate:'TROPICAL_HUMID'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("col_pereira","Estadio Hernán Ramírez Villegas","Pereira","colombia",1971,30297,4.8,-75.75,{altitude:'MODERATE',climate:'TROPICAL_HUMID'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400020089","Opus Arena","Osijek","croatia",2023,13005,45.56,18.69,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400119034","Stadion Gradski vrt","Osijek","croatia",1980,18856,45.56,18.69,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400249075","Stadion Varteks","Varaždin","croatia",1931,10800,46.31,16.34,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("cro_kantrida","Stadion Kantrida","Rijeka","croatia",1913,10600,45.34,14.41,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("cro_aldo_drosina","Stadion Aldo Drosina","Pula","croatia",1994,9800,44.87,13.85,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("ksa_faisal","Prince Faisal bin Fahd Stadium","Riyadh","saudi_arabia",1969,22000,24.67,46.72,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("ksa_dammam","Prince Mohammed bin Fahd Stadium","Dammam","saudi_arabia",1973,22042,26.43,50.1,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("ksa_abha","Prince Sultan bin Abdulaziz Stadium","Abha","saudi_arabia",1984,20000,18.23,42.51,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("egy_suez","Egyptian Army Stadium","Suez","egypt",2009,45000,29.97,32.55,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("egy_contractors","Arab Contractors Stadium","Cairo","egypt",1979,35000,30.05,31.27,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("egy_30june","30 June Stadium","Cairo","egypt",2009,30000,30.05,31.27,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("egy_salam","Al-Salam Stadium","Cairo","egypt",2009,30000,30.13,31.41,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("egy_misr","Misr Stadium","New Administrative Capital","egypt",2024,93940,30.02,31.78,{climate:'ARID_HOT'}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400254996","Kadriorg Stadium","Tallinn","estonia",1926,5000,59.44,24.78,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("est_narva","Narva Kreenholm Stadium","Narva","estonia",1969,1065,59.364,28.185,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("est_parnu","Pärnu Rannastaadion","Pärnu","estonia",1929,1500,58.37,24.5,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400118982","Skonto Stadium","Riga","latvia",2000,8087,56.96,24.12,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400243393","Daugava Stadium","Riga","latvia",1958,10461,56.95,24.15,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400248660","Darius and Girėnas Stadium","Kaunas","lithuania",1925,15026,54.9,23.94,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400248657","ARVI Football Arena","Marijampolė","lithuania",2008,6250,54.56,23.35,{}),estimatedCoordinates:true,coordinateBasis:"city"},
+  {...st("fifa_400118939","LFF Stadium","Vilnius","lithuania",2004,5067,54.67,25.29,{}),estimatedCoordinates:true,coordinateBasis:"city"},
   // ================= ENGLAND =================
   st('eng_old_wembley', 'Wembley Stadium (Empire Stadium)', 'London', 'england', 1923, 82000, 51.556, -0.279, { demolishedYear: 2000, eraNames: [{ untilYear: 1948, name: 'Empire Stadium' }], isFlagship: true }),
   st('eng_new_wembley', 'Wembley Stadium', 'London', 'england', 2007, 90000, 51.556, -0.279, { isFlagship: true }),
@@ -415,6 +496,19 @@ export function venueLabel(id?: string, name?: string, city?: string): string {
   return [name, city].filter(Boolean).join(' · ');
 }
 
+/** Past match observations provide useful evidence without pretending a stadium is
+ * available in the selected simulation season. */
+export function getPreviouslyRecordedGrounds(nation: Nation, year: number, active: Stadium[]): Stadium[] {
+  const names = new Set(active.map(s=>s.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')));
+  const ids = new Set(active.map(s=>s.id));
+  const observations = qualifierGroundsByNation.get(nation.id) ?? [];
+  return observations.filter(s=>!s.id.startsWith('city_')&&!ids.has(s.id)&&
+    !names.has(s.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')) &&
+    s.observedYears?.some(y=>y<year))
+    .map(s=>({...s,observedYears:s.observedYears!.filter(y=>y<year)}))
+    .sort((a,b)=>Math.max(...b.observedYears!)-Math.max(...a.observedYears!));
+}
+
 export function getActiveStadiumsForNation(
   nation: Nation,
   year: number,
@@ -456,7 +550,16 @@ export function getActiveStadiumsForNation(
   const observed = [...targetNationIds].flatMap(id => qualifierGroundsByNation.get(id) ?? [])
     .filter(s => s.observedYears?.includes(year));
   // Prefer named grounds. A city observation does not add another stadium to a bid.
-  active.push(...observed.filter(s => !s.id.startsWith('city_')));
+  const knownIds = new Set(active.map(s=>s.id));
+  const aliases: Record<string,string> = {
+    fifa_400254971:'fifa_400254704', fifa_400241924:'tun_rades',
+    fifa_400241847:'chi_monumental', fifa_400241848:'uru_parque_central',
+    fifa_400118937:'den_parken', fifa_400248370:'can_bc_place', fifa_400248577:'can_bmo',
+    fifa_400119005:'por_luz', fifa_400243376:'por_alvalade', fifa_400255896:'por_nacional', fifa_400256456:'por_nacional',
+    fifa_400118958:'ned_kuip', fifa_400255806:'ned_oly',
+    fifa_400241837:'col_metropolitano', fifa_400249552:'col_campin', fifa_400249555:'col_atanasio',
+  };
+  active.push(...observed.filter(s => !s.id.startsWith('city_') && !knownIds.has(s.id) && !knownIds.has(aliases[s.id])));
   if (!active.length && observed.length) return [observed[0]];
   if (active.length > 0) {
     return active.sort((a, b) => {

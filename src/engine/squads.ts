@@ -13,6 +13,8 @@ import {
   Tournament,
 } from '../types';
 import playerDatabaseCsv from '../data/player_database.csv?raw';
+import worldCupSquadCsv from '../data/historical/worldCupSquadPlayers.csv?raw';
+import extraSquadCsv from '../data/historical/extraSquadPlayers.csv?raw';
 import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
 
@@ -42,7 +44,7 @@ function parseCsvRow(line: string): string[] {
 
 const HISTORICAL_PLAYERS: HistoricalPlayer[] = (() => {
   const list: HistoricalPlayer[] = [];
-  const lines = playerDatabaseCsv.split(/\r?\n/);
+  const lines = [...playerDatabaseCsv.split(/\r?\n/), ...worldCupSquadCsv.split(/\r?\n/).slice(1), ...extraSquadCsv.split(/\r?\n/).slice(1)];
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
@@ -194,9 +196,10 @@ export function getSquadForNation(
   const nationPool = !constituentSet.size ? playersByNation.get(nation.id) ?? [] : HISTORICAL_PLAYERS.filter(
     (p) => p.nationId === nation.id || constituentSet.has(p.nationId)
   );
+  const synthetic = (p:HistoricalPlayer) => Number(p.id.startsWith('db_'));
   const matchingRealUnfiltered = nationPool
-    .filter((p) => year >= p.eraStart && (year <= p.eraEnd || (year >= 2026 && p.eraEnd >= 2026)))
-    .sort((a, b) => computeCareerCurveRating(b, year) - computeCareerCurveRating(a, year));
+    .filter((p) => year >= p.eraStart && (year <= p.eraEnd || (year >= 2026 && p.eraEnd >= 2026 && !p.id.startsWith('wc_') && !p.id.startsWith('obs_'))))
+    .sort((a, b) => synthetic(a)-synthetic(b) || computeCareerCurveRating(b, year) - computeCareerCurveRating(a, year));
   const matchingRealRaw = suspendedKeys && suspendedKeys.size > 0
     ? matchingRealUnfiltered.filter(
         (p) => !suspendedKeys.has(`${p.nationId}::${p.name}`) && !suspendedKeys.has(`${nation.id}::${p.name}`)
@@ -243,12 +246,15 @@ export function getSquadForNation(
   const counts: Record<PlayerPosition, number> = { GK: 0, DF: 0, MF: 0, FW: 0 };
   const usedIds = new Set<string>();
   const usedNames = new Set<string>();
+  const canonicalNames = new Set<string>();
+  const nameKey = (name:string) => name.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 
   const pushRealPlayer = (hp: HistoricalPlayer) => {
     if (suspendedKeys?.has(nation.id+'::'+hp.name) || suspendedKeys?.has(hp.nationId+'::'+hp.name)) return false;
-    if (usedIds.has(hp.id) || usedNames.has(hp.name) || squad.length >= 25) return false;
+    if (usedIds.has(hp.id) || canonicalNames.has(nameKey(hp.name)) || squad.length >= 25) return false;
     usedIds.add(hp.id);
     usedNames.add(hp.name);
+    canonicalNames.add(nameKey(hp.name));
     counts[hp.position]++;
     const dynOffset = ratingOffsets[hp.id] ?? 0;
     const curvedRating = computeCareerCurveRating(hp, year);
@@ -292,7 +298,7 @@ export function getSquadForNation(
     if (squad.length < 20) {
       const remaining = nationPool
         .filter((p) => !usedIds.has(p.id) && !usedNames.has(p.name) && isPlausibleForYear(p))
-        .sort((a, b) => eraDist(a) - eraDist(b) || b.rating - a.rating);
+        .sort((a, b) => synthetic(a)-synthetic(b) || eraDist(a) - eraDist(b) || b.rating - a.rating);
 
       for (const hp of remaining) {
         if (squad.length >= 20) break;

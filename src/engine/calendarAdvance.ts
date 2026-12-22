@@ -1,3 +1,4 @@
+import {recordRankingYear} from './rankingHistory';
 import type {TimelineState,CompetitionType} from '../types';
 import {competitionMode} from './competitionFormats';
 import {wartimeCancellation} from './wartime';
@@ -6,6 +7,10 @@ import {computeAnnualPlayerRatingUpdates,setActivePlayerRatingOffsets} from './s
 import {applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear,getTournamentHostIds} from './simulator';
 
 export const processEventsUpToYear = (draft: TimelineState, targetYear: number): TimelineState => {
+  const previousYear = draft.lastDriftYear ?? draft.currentYear;
+  const rankingHistory = targetYear > previousYear
+    ? recordRankingYear(draft, previousYear)
+    : draft.rankingHistory;
   let nations = draft.nations;
   const chronicle = [...draft.chronicle];
   const events = draft.events.map((ev) => {
@@ -74,7 +79,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
     setActivePlayerRatingOffsets(playerRatingOffsets);
   }
 
-  return { ...draft, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
+  return { ...draft, rankingHistory, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
 };
 
 const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS']);
