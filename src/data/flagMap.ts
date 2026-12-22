@@ -1,5 +1,4 @@
 // Exact mapping of all 211 FIFA member nation IDs to flag-icons 4x3 SVG codes
-// (n_ireland uses a custom Ulster Banner SVG in NationFlag.tsx)
 export const FIFA_ISO_MAP: Record<string, string> = {
   // UEFA (55)
   spain: 'es',
@@ -38,7 +37,7 @@ export const FIFA_ISO_MAP: Record<string, string> = {
   north_macedonia: 'mk',
   finland: 'fi',
   israel: 'il',
-  n_ireland: 'CUSTOM_NIR',
+  n_ireland: 'gb-nir',
   montenegro: 'me',
   armenia: 'am',
   belarus: 'by',

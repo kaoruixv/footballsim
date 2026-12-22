@@ -1,17 +1,8 @@
+import historicalPartitions from '../data/boundaries/historicalPartitions.json';
 import overseasParts from '../data/boundaries/overseas.json';
 import dividedYemen from '../data/boundaries/yemen.json';
-import periodLand from '../data/boundaries/periodLand.json';
-import seams from '../data/boundaries/interwarSeams.json';
-import preBalkanWars from '../data/boundaries/balkans1900.json';
-import postBalkanWars from '../data/boundaries/balkans1914.json';
 import { MASTER_HISTORICAL_EVENTS } from '../engine/worldBuilder';
-import earlyInterwar from '../data/boundaries/1920.json';
-import historicAsia from '../data/boundaries/asia.json';
 import { mapPins } from '../data/mapPins';
-import homeNations from '../data/boundaries/britain.json';
-import imperialEurope from '../data/boundaries/1914.json';
-import interwarEurope from '../data/boundaries/1930.json';
-import dividedGermany from '../data/boundaries/1960.json';
 import { wartimeAbsence } from '../engine/wartime';
 import React, { useMemo, useRef, useState } from 'react';
 import {
@@ -58,6 +49,13 @@ interface WorldMapViewProps {
     confederation: Confederation
   ) => void;
   onCreateCustomCupWithNations: (nationIds: string[]) => void;
+}
+
+function historicalPartition(year: number) {
+  if (year < 1904 || (year >= 1939 && year < 1947) || year >= 1990) return undefined;
+  const editions: Record<string, {replace: string[]; regions: Record<string, number>}> = historicalPartitions.editions;
+  const start = Object.keys(editions).map(Number).filter(Number.isFinite).reverse().find(start => start <= year);
+  return start === undefined ? undefined : editions[start];
 }
 
 const ISO_NUM_TO_NATION: Record<string, string> = {
@@ -315,7 +313,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
     const geomByIso = new Map<string, (typeof geoms)[number]>();
     const featByIso = new Map<string, GeoJSON.Feature>();
-    const territoryLabels = new Map<string, string>([['danzig', 'Free City of Danzig']]);
+    const territoryLabels = new Map<string, string>([
+      ['danzig', 'Free City of Danzig'], ['saar_territory', 'Saar Basin Territory'], ['crete', 'Cretan State'],
+    ]);
     const overseas = overseasParts as Record<string, Record<string, number[]>>;
     geoms.forEach((g, idx) => {
       const name = g.properties?.name ?? '';
@@ -384,6 +384,22 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     }> = [];
     const consumedIsos = new Set<string>();
 
+    const wholeIreland = mapYear < 1922 || Boolean(mapNations.ireland_united?.active);
+    const editions = historicalPartitions.editions;
+    const partitions = [
+      editions[wholeIreland ? 'homeUnited' : 'homeSplit'],
+      historicalPartition(mapYear),
+      mapYear >= 1923 && mapYear < 1948 ? editions.mandate : undefined,
+      (mapYear >= 1954 && mapYear < 1975) || mapNations.south_vietnam?.active || mapNations.north_vietnam?.active
+        ? editions.vietnam : undefined,
+    ].filter(p => p !== undefined);
+    // Reserve each footprint before a union or modern polygon can claim it.
+    for (const partition of partitions) {
+      for (const id of partition.replace) {
+        for (const iso of isosByNation.get(id) ?? []) consumedIsos.add(iso);
+      }
+    }
+
     // 1. Render active unions / superstates / historical empires first via topojson.merge
     const activeSuperstates = Object.values(mapNations).filter(
       (n) => n.active && n.constituentIds && n.constituentIds.length > 0
@@ -426,19 +442,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (d) shapes.push({ key, nationId, d, centroid: pathGen.centroid(geometry as GeoJSON.Geometry) });
     };
     const year = mapYear;
-    const historicalTerritories: [keyof typeof historicAsia, string[], boolean][] = [
-      ['mandatory_palestine', ['376','275'], year >= 1923 && year < 1948],
-      ['dutch_east_indies', ['360'], year < 1945 || Boolean(mapNations.dutch_east_indies?.active)],
-      ['south_vietnam', ['704'], year >= 1954 && year < 1975 || Boolean(mapNations.south_vietnam?.active)],
-      ['north_vietnam', ['704'], year >= 1954 && year < 1975 || Boolean(mapNations.south_vietnam?.active)],
-    ];
-    for (const [id, codes, applies] of historicalTerritories) {
-      if (!applies) continue;
-      codes.forEach(code => consumedIsos.add(code));
-      addBoundary('territory_' + id, id, historicAsia[id]);
-    }
     // Year-level borders for independence and partition in Asia and Africa.
     const regionalUnions: [string, string[], boolean][] = [
+      ['dutch_east_indies', ['360'], year < 1945 || Boolean(mapNations.dutch_east_indies?.active)],
       ['uar',year < 1961 ? ['818','760'] : ['818'],year >= 1958 && year < 1971],
       ['cyprus', ['196', 'NCY'], true],
       ['pakistan', ['586', '050'], year >= 1947 && year < 1971],
@@ -451,19 +457,6 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       codes.forEach(code => consumedIsos.add(code));
       addBoundary('region_' + id, id, region);
     }
-    const wholeIreland = year < 1922 || Boolean(mapNations.ireland_united?.active);
-    consumedIsos.add('826');
-    consumedIsos.add('372');
-    for (const [id, geometry] of Object.entries(homeNations)) {
-      if (wholeIreland ? ['ireland', 'n_ireland'].includes(id) : id === 'ireland_united') continue;
-      addBoundary('home_' + id, id, geometry);
-    }
-    const splitGermany = year >= 1949 && year < 1990;
-    if (splitGermany) {
-      consumedIsos.add('276');
-      for (const [id, geometry] of Object.entries(dividedGermany)) addBoundary('de_' + id, id, geometry);
-    }
-
     const splitYemen = (year >= 1967 && year < 1990) ||
       Boolean(mapNations.north_yemen?.active || mapNations.south_yemen?.active);
     if (splitYemen && !consumedIsos.has('887')) {
@@ -500,44 +493,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       });
     }
 
-    // Draw period frontiers above the base atlas. Keep the whole empire independent
-    // of FIFA admission dates and give separate associations their own map pins.
-    const period = year < 1918 ? {...imperialEurope,...(year < 1914 ? preBalkanWars : postBalkanWars)} : year < 1923 ? earlyInterwar : year < 1939 ? interwarEurope : undefined;
-    if (period) {
-      const ids = new Set(Object.keys(period));
-      if (year < 1918) {
-        ids.add('moldova');
-        for (const id of ['albania','north_macedonia','kosovo','russia','ukraine','belarus','poland','lithuania','latvia','estonia','georgia','armenia','azerbaijan',
-          'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan','austria','hungary','czechia','slovakia','slovenia','croatia','bosnia']) ids.add(id);
+    for (const partition of partitions) {
+      for (const [id, index] of Object.entries(partition.regions)) {
+        addBoundary('period_' + id, id, {
+          type: 'MultiPolygon', coordinates: historicalPartitions.coordinates[index],
+        });
       }
-      if(year>=1918){
-        // These states are already represented by the period polygons. A second
-        // clickable coastline would expose today's Russia and Ukraine at zoom.
-        for(const id of ['czechia','slovakia','slovenia','croatia','bosnia','serbia','montenegro','north_macedonia','kosovo','moldova']) ids.add(id);
-      }
-      if(year>=1923){
-        for(const id of ['russia','ukraine','belarus','georgia','armenia','azerbaijan',
-          'kazakhstan','kyrgyzstan','tajikistan','turkmenistan','uzbekistan']) ids.add(id);
-      }
-      // Keep France's overseas polygons supplied by the modern atlas.
-      ids.delete('france');
-      for (let i = shapes.length - 1; i >= 0; i--) {
-        if (ids.has(shapes[i].nationId)) shapes.splice(i, 1);
-      }
-      if(year>=1923) seams.forEach((geometry,i)=>addBoundary('seam_'+i,'ussr',geometry));
-      for (const [id, geometry] of Object.entries(period)) if(id!=='danzig') addBoundary('period_' + id, id, geometry);
-      if(year>=1920) addBoundary('period_danzig','danzig',interwarEurope.danzig);
-    }
-    if(year<1918){
-      const id=year<1913?'crete':'greece';
-      if(id==='crete') territoryLabels.set(id,'Cretan State');
-      addBoundary('crete',id,periodLand.crete);
-    }
-    if(year>=1918 && year<1939) addBoundary('interwar_italy','italy',periodLand.italy);
-    if((year>=1920 && year<1939)||(year>=1947 && year<1957)){
-      const id=year<1935?'saar_territory':year<1939?'germany':'saarland';
-      if(id==='saar_territory') territoryLabels.set(id,'Saar Basin Territory');
-      addBoundary('saar_basin',id,periodLand.saar);
     }
     // Custom unions retain selection and colour on their members' actual outlines.
     for (const sup of activeSuperstates.filter(n => !n.isHistorical)) {
@@ -568,7 +529,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
-    if(mapShapes.territoryLabels.has(nationId)) return nationId==='danzig'?'#e0b05c':'#465269';
+    if(mapShapes.territoryLabels.has(nationId)) return ['danzig','saar_territory','crete'].includes(nationId) ? '#e0b05c' : '#465269';
     const nat = mapNations[nationId];
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
@@ -912,7 +873,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   onMouseLeave={()=>setHovered(null)}
                   d={s.d}
                   fill={getFillColor(s.nationId)}
-                  stroke={s.key.startsWith('seam_') ? getFillColor(s.nationId) : isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
+                  stroke={isSel ? '#22d3ee' : isHov ? '#ffffff' : '#0f1320'}
                   strokeWidth={(isSel || isHov ? 1.4 : 0.45) / Math.sqrt(zoom)}
                   strokeLinejoin="round"
                   className="transition-colors duration-100 hover:brightness-110"

@@ -206,16 +206,6 @@ function renderCustomSvg(
           <path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" strokeWidth="7" />
         </svg>
       );
-    case 'n_ireland':
-      // Ulster Banner
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="40" fill="#ffffff" />
-          <path d="M30 0v40M0 20h60" stroke="#c8102e" strokeWidth="8" />
-          <polygon points="30,10 33,17 40,17 35,21 37,28 30,24 23,28 25,21 20,17 27,17" fill="#ffffff" stroke="#111827" strokeWidth="0.6" />
-          <circle cx="30" cy="20" r="2.6" fill="#c8102e" />
-        </svg>
-      );
     case 'bohemia':
       // Bohemia white over red
       return (
@@ -540,7 +530,7 @@ export const NationFlag: React.FC<NationFlagProps> = ({
   }
 
   const iso = nation.id === 'great_britain' || nation.id === 'gb_united' ? 'gb' : FIFA_ISO_MAP[nation.id];
-  if (iso && iso !== 'CUSTOM_NIR') {
+  if (iso) {
     return (
       <span
         className={`fi fi-${iso} inline-block shrink-0 rounded-[2px] border border-white/15 bg-cover bg-center ${sizeClass} ${className}`}

@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.23';
+export const CURRENT_APP_VERSION = 'Beta 0.7.24';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.24',date:'Dec 2026',title:'Historical map borders and the Ulster Banner',highlights:[
+    {tag:'FIX',text:'European historical territories share a coastline and adjoining borders, including the Baltic, Adriatic and Black Sea.'},
+    {tag:'DATA',text:'The 1914 Balkans reflect the 1913 settlements. Northern Ireland displays the detailed Ulster Banner.'},
+  ]},
   {version:'Beta 0.7.23',date:'Dec 2026',title:'Divided Yemen, overseas territories and historical flags',highlights:[
     {tag:'ENGINE',text:'Timelines continue beyond 2100. The influence of the final historical Elo baseline fades in future decades.'},
     {tag:'FIX',text:'North and South Yemen have separate map outlines before unification. French Guiana and other overseas territories can be hovered separately.'},
