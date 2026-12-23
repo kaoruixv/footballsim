@@ -203,7 +203,7 @@ add('SVN.3.zahod', [14, 0])
 for (const g of ['norra', 'sodra']) lower('SWE.3.' + g, 16, 1, challenge)
 for (const g of ['north', 'south']) lower('WAL.2.cymru-' + g, 16, 1)
 
-export function domesticRules(start: Start, year: number) {
+export function domesticRules(start: Start, year: number, c4=true) {
   const rules: Record<string, LeagueRule> = {}
   for (const [code, { size, format }] of Object.entries(definitions)) {
     const host = code.split('.')[0]
@@ -232,6 +232,60 @@ export function domesticRules(start: Start, year: number) {
     Object.assign(rules['WAL.1'], sixes)
     Object.assign(rules['NIR.2'], thirtyEight)
     for (const code of ['CRO.2', 'MKD.1']) Object.assign(rules[code], triple)
+  }
+  if (c4) {
+    const extend = (code:string, size:number, format:Format={}) => {
+      rules[code]={ calendar:summer.has(code.split('.')[0])?'summer':'winter', size, provisional:true,
+        order:['gd','gf'], ...format }
+    }
+    extend('DEN.3',12,{...sixes,promotion:{to:'DEN.2',automatic:2}})
+    extend('DEN.4',12,{...sixes,promotion:{to:'DEN.3',automatic:2}})
+    for(const zone of ['a','b']) extend('LVA.3.'+zone,10,{
+      closes:'10-03', order:[...head,'discipline'], interzone:zone==='a'?'LVA.3.b':'LVA.3.a'
+    })
+    extend('FIN.3',12,{...split([6,6],1),promotion:{to:'FIN.2',automatic:1,challenge:true}})
+    for (const region of ['a','b','c']) extend('FIN.4.'+region,10,{
+      ...split([6,4],[1,2]),promotion:{to:'FIN.3',automatic:0,combined:'bestEight'}})
+    if (start==='2026-07-01') {
+      extend('BIH.2.fbih',16,{promotion:{to:'BIH.1',automatic:1}})
+      extend('MNE.2',10,{...quad,promotion:{to:'MNE.1',automatic:1,challenges:2}})
+      extend('AZE.2',10,{...triple,promotion:{to:'AZE.1',automatic:1}})
+      extend('CYP.2',16,split([8,8],2,'full',1))
+      extend('SVN.2',16,{promotion:{to:'SVN.1',automatic:1,challenge:true}})
+      for (const region of ['vzhod','zahod']) extend('SVN.3.'+region,14)
+    }
+    rules['ROU.2'].split={...rules['ROU.2'].split!,positions:[
+      [1,2,3,4,5,6],[7,10,11,14,15,18,19,22],[8,9,12,13,16,17,20,21]
+    ]}
+    for (const [code,rule] of Object.entries(rules)) {
+      if (code.startsWith('ESP.') && !code.endsWith('Cup')) {
+        rule.order=[...head,'discipline']
+        rule.twoClubOrder=[null,'headGd','gd','gf','discipline']
+        rule.headGames=2
+      }
+      if (code.startsWith('ESP.3.')) rule.promotion!.combined='cross'
+      if (code.startsWith('ITA.3.')) rule.promotion!.combined='national'
+      if (code.startsWith('GER.4.')) {
+        const contested=year===2025?['bayern','nordost']:['bayern','nord']
+        rule.promotion=contested.includes(code.split('.')[2]) ?
+          { to:'GER.3',automatic:0,combined:'regionalTie' } : { to:'GER.3',automatic:1 }
+      }
+    }
+    rules['AUT.1'].order=['headPoints','headGd','headGoals','gd','gf','won','awayWins','awayGoals']
+    for (const code of ['POR.1','POR.2']) rules[code].order=['headPoints','headGd','gd','won','gf']
+    if (year===2025) rules['BEL.1'].split={...rules['BEL.1'].split!,regularRank:true}
+    if (start==='2026-07-01') for (const region of ['north','south'])
+      rules['WAL.2.cymru-'+region].promotion!.combined='runners'
+    rules['NED.2'].promotion={...rules['NED.2'].promotion!,periods:[10,10,9,9],eliminatorLegs:2}
+    rules['ITA.2'].playout={bottom:4,gap:4}
+    rules['ITA.2'].promotion!.equalFinalExtraTime=true
+    rules['SCO.1'].closes=year===2025?'05-17':'05-16'
+    if (year===2025) rules['BEL.2'].promotion={to:'BEL.1',automatic:2,expansion:2,playoff:4,finalLegs:2,challenge:true}
+    if (year>=2026) {
+      rules['BEL.1'].size=18
+      rules['BEL.2'].size=15
+      rules['BEL.1'].winterBreak={after:18,last:'12-27',resume:'01-11'}
+    }
   }
   return rules
 }

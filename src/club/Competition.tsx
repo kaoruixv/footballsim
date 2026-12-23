@@ -17,7 +17,7 @@ const tabs=['Table','Matches','Clubs','History'] as const;
 
 export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
-  const legacy=simulation?.version==='club-c2.1';
+  const legacy=simulation?.version==='club-c3b.1'?'c3b':simulation?.version==='club-c2.1';
   const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
   const [branchName,setBranchName]=useState('');
@@ -53,7 +53,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
     </div>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
-    {legacy && <p className="text-xs text-amber-ink">This save uses C2 rules. Start a new timeline for expanded competitions.</p>}
+    {legacy && <p className="text-xs text-amber-ink">This save uses {legacy==='c3b'?'C3B':'C2'} rules. Start a new timeline for expanded competitions.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
@@ -83,9 +83,27 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
 function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
   const [full,setFull]=useState(false);
   return <>
-    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">Champion · {e.clubs[e.champion]?.name}</p>}
+    {e.finalPool && <details className="p-4">
+      <summary>Joint final table{e.poolWinner && ' · '+e.clubs[e.poolWinner].name}</summary>
+      <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:[],table:e.finalPool,movements:[]}}/>
+    </details>}
+    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · {e.clubs[e.champion]?.name}</p>}
     {!e.fixtures.length && e.competition.endsWith('.Cup') && !e.warnings?.length && <p className="p-4">Generated cup draws use available domestic divisions at the next opening date.</p>}
     {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
+    {!!e.performanceSpots?.length && <p className="px-4 pt-2 text-sm">European Performance Spots · {e.performanceSpots.join(' and ')}</p>}
+    {e.entries && <details className="px-4 pt-2 text-sm">
+      <summary>Entry rounds {e.pots && 'and league draw pots'}</summary>
+      {Object.entries(e.entries).filter(([,ids])=>ids.length).map(([slot,ids])=><p className="mt-2" key={slot}>
+        <strong>{slot.split('.')[1]}</strong> · {ids.map(id=>e.clubs[id].name).join(', ')}</p>)}
+      {e.pots?.map((ids,i)=><p className="mt-2" key={i}><strong>Pot {i+1}</strong> · {ids.map(id=>e.clubs[id].name).join(', ')}</p>)}
+    </details>}
+    {e.coefficients && <details className="px-4 pt-2 text-sm">
+      <summary>Season association coefficients across all three competitions</summary>
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {Object.entries(e.coefficients.associations).sort((a,b)=>b[1]-a[1]).map(([host,n])=>
+          <span key={host}>{host} · {n.toFixed(3)}</span>)}
+      </div>
+    </details>}
     {e.continentalWinner && <p className="px-4 pt-2 text-sm">European playoff winner · {e.clubs[e.continentalWinner]?.name}</p>}
     {e.splits && <p className="px-4 pt-2 text-xs text-muted">Split groups · {e.splits.map(group=>group.length).join(' / ')} clubs. Positions stay within each group.</p>}
     {e.periods?.map((rows,i)=><details className="px-4 pt-2" key={i}>
@@ -98,7 +116,7 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':'Standings'} Point adjustments are included.</caption>
         <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map((h,i)=><th className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
         <tbody>{e.table.map((row,i)=><tr key={row.club} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
-          <td className="text-muted">{i+1}</td><th scope="row" className="min-w-32 text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">{e.clubs[row.club]?.name}</span></th>
+          <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):i+1}</td><th scope="row" className="min-w-32 text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">{e.clubs[row.club]?.name}</span></th>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
           <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td>
         </tr>)}</tbody>
@@ -184,7 +202,7 @@ export function Matches({edition:e,detailed,act,playable}:{edition:Edition;detai
       const first=f.firstLeg?legs.get(f.firstLeg)?.score:undefined;
       const blocked=!!f.firstLeg && !first;
       return <div className="border-t border-line py-3 text-center" key={f.id}>
-      <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}{f.leg && (f.leg===2 || !f.deciding) ? ' · Leg '+f.leg : ''}</p>
+      <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'}{f.originalDate && ' (moved from '+f.originalDate+')'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}{f.leg && (f.leg===2 || !f.deciding) ? ' · Leg '+f.leg : ''}</p>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 break-words">
         <span className="text-right">{e.clubs[f.home]?.name}</span>
         <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>

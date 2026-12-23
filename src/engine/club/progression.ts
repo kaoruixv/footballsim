@@ -1,13 +1,10 @@
 import { Calendar, day, warning } from './calendar'
 import { check } from './match'
-import { unique } from './formats'
-import type { Club, Edition, LeagueRule, Promotion } from './types'
+import { standings, unique } from './formats'
+import type { Edition, LeagueRule, Promotion } from './types'
 
-// The stable packs have no reserve-team or licensing metadata. Filter only
-// recognizable reserve labels and never infer parent clubs from ratings.
-export function senior(c: Club) {
-  return !/(?:^Jong |\bII$|\bIII$|\bU-?2[13]$|\bB$|\bNXT$|\bAkatemia$|^Klubi 04$)/i.test(c.name)
-}
+import { parent, promotable } from './eligibility'
+import { regionalPlayoffs } from './regional'
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
   const rows = e.table!
@@ -19,6 +16,16 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
     const four = rows.slice(0, 4)
     const order = [final.winner, final.loser, ...four.map(r => r.club).filter(c => !winners.includes(c))]
     rows.splice(0, 4, ...order.map(id => four.find(r => r.club === id)!))
+  }
+  if (rule.playout) {
+    const cut=rows.length-rule.playout.bottom
+    const high=rows[cut-1], low=rows[cut]
+    if (high.points-low.points<=rule.playout.gap) {
+      const prefer=high.points===low.points?undefined:high.club
+      const result=cal.tie(e,'playout',low.club,high.club,date,2,false,undefined,undefined,false,prefer,!!prefer)
+      if (!result) return false
+      if (result.winner===low.club) [rows[cut-1],rows[cut]]=[low,high]
+    }
   }
   const cuts = []
   if (rule.championship === 'tie') cuts.push(1)
@@ -42,9 +49,11 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
   const field = ids.slice(0, playoff)
   function seeded(stage: string, a: string, b: string, offset: number, legs: number, neutral = false) {
     const [high, low] = ids.indexOf(a) < ids.indexOf(b) ? [a, b] : [b, a]
-    const direct = higherSeed === 'aggregate' && legs === 2
+    const level=route.equalFinalExtraTime && stage==='promotion-final' &&
+      e.table!.find(r=>r.club===high)!.points===e.table!.find(r=>r.club===low)!.points
+    const direct = higherSeed === 'aggregate' && legs === 2 && !level
     return cal.tie(e, stage, legs === 1 ? high : low, legs === 1 ? low : high, day(date, offset), legs,
-      neutral, stage + '.' + high, undefined, false, higherSeed ? high : undefined, direct)?.winner
+      neutral, stage + '.' + high, undefined, false, higherSeed && !level ? high : undefined, direct)?.winner
   }
   if (playoff === 5) {
     const winners = [1, 2].map(i => seeded('eliminator', field[i], field[5-i], 0, 1))
@@ -56,19 +65,21 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
   // Keep C2's round references, neutral final and date for the
   // original four/six-team path. Only rank-decided ties need a preference.
   if (playoff === 6) {
-    const winners = higherSeed ?
+    const winners = route.eliminatorLegs===2 ?
+      [2,3].map(i=>seeded('eliminator',field[i],field[7-i],0,2)) : higherSeed ?
       [2, 3].map(i => seeded('eliminator', field[i], field[7-i], 0, 1)) :
       cal.round(e, 'eliminator', [{ home: field[2], away: field[5] }, { home: field[3], away: field[4] }], date)
     if (!winners?.[0] || !winners[1]) return
     field.splice(2, 4, winners[0], winners[1])
   }
   const pairs = [0, 1].map(i => semiLegs === 2 ? { home: field[3-i], away: field[i] } : { home: field[i], away: field[3-i] })
-  const finalists = higherSeed ? [0, 1].map(i => seeded('promotion-SF', field[i], field[3-i], 6, semiLegs)) :
+  const finalists = route.eliminatorLegs===2 ?
+    [0,1].map(i=>seeded('promotion-SF',field[i],field[3-i],11,2)) : higherSeed ? [0, 1].map(i => seeded('promotion-SF', field[i], field[3-i], 6, semiLegs)) :
     cal.round(e, 'promotion-SF', pairs, day(date, 6), semiLegs)
   if (!finalists?.[0] || !finalists[1]) return
   if (!higherSeed && finalLegs === 1 && !route.homeFinal)
     return cal.tie(e, 'promotion-final', finalists[0], finalists[1], day(date, 21), 1, true)?.winner
-  return seeded('promotion-final', finalists[0], finalists[1], 18, finalLegs, finalLegs === 1 && !route.homeFinal)
+  return seeded('promotion-final', finalists[0], finalists[1], route.eliminatorLegs===2?22:18, finalLegs, finalLegs === 1 && !route.homeFinal)
 }
 
 // In a challenge the bracket winner still has to beat a higher-tier club.
@@ -78,12 +89,25 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
   const route = rule.promotion
   if (!route) return true
   const { automatic: n, playoff, ladder, ladderLegs = 1 } = route
-  const ids = e.table!.map(r => r.club).filter(c => !rule.provisional || senior(e.clubs[c]))
+  const ids = e.table!.map(r => r.club).filter(c => !rule.provisional || promotable(cal,e,c,route.to))
   check(Number.isInteger(n) && n >= 0 && n <= ids.length, 'Invalid promotion places')
   e.promoted = ids.slice(0, n)
   if ((rule.provisional && !cal.input.settings[route.to]) || route.includeIncumbent) return true
   if (!ladder && !playoff) return true
   const field = ids.slice(n, n + (ladder ?? playoff!))
+  if (route.periods && playoff) {
+    const selected=new Set<string>()
+    let offset=0
+    for (const count of route.periods) {
+      const games=e.fixtures.filter(f=>f.stage==='league' && (f.round??0)>offset && (f.round??0)<=offset+count)
+      const table=standings(e.table!.map(r=>r.club),games,{},rule,cal.input.seed,e.competition+offset)
+      const qualifier=table.find(r=>ids.slice(n).includes(r.club) && !selected.has(r.club))
+      if (qualifier) selected.add(qualifier.club)
+      offset+=count
+    }
+    for (const id of ids.slice(n)) if (selected.size<playoff) selected.add(id)
+    field.splice(0,field.length,...ids.filter(id=>selected.has(id)))
+  }
   check(field.length === (ladder ?? playoff), 'Insufficient playoff entrants')
   const points = (id: string) => e.table!.find(r => r.club === id)!.points
   let winner: string | undefined
@@ -119,19 +143,57 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     if (!boundaries.has(route.to)) boundaries.set(route.to, [])
     boundaries.get(route.to)!.push(e)
   }
+  const sizes=new Map([...fields].map(([code,ids])=>[code,ids.length]))
+  const modern=cal.input.options.domesticVersion===2
   for (const [target, feeders] of boundaries) {
     const upper = leagues.get(target)!
     const bottom = upper.table!.map(r => r.club).reverse()
-    let automatic = 0, contested = feeders.reduce((n, e) => n + e.promoted!.length, 0)
+    if (modern) {
+      const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target)
+      for (const g of feeders) if (rules[g.competition].promotion!.combined) {
+        const n=rules[g.competition].promotion!.automatic
+        g.promoted=g.table!.filter(r=>allowed(g,r.club)).slice(0,n).map(r=>r.club)
+      }
+      if (!regionalPlayoffs(cal,feeders,rules,allowed)) {
+        for (const g of feeders) if (rules[g.competition].promotion!.combined) g.complete=false
+        continue
+      }
+      // A senior side coming down cannot share its new tier with a reserve.
+      // Force the reserve into one of the relegation places, saving the
+      // highest placed club that would otherwise have gone down.
+      if (feeders.some(g=>rules[g.competition].promotion!.combined)) {
+        const incoming=fields.get(target)!
+        const forced=new Set(bottom.filter(id=>{
+          const owner=parent(cal,id)
+          return owner && incoming.includes(owner)
+        }))
+        bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
+      }
+    }
+    const vacancies=(e:Edition)=>e.promoted!.length-(rules[e.competition].promotion!.expansion??0)
+    let automatic = 0, contested = feeders.reduce((n,e)=>n+vacancies(e),0)
+    if (modern && feeders.length>1) {
+      const slots=feeders.flatMap(g=>Array<string>(vacancies(g)).fill(g.competition))
+      const unassigned=bottom.slice(0,slots.length)
+      const preferences=new Map<string,string>()
+      for (const p of cal.input.packs) if (slots.includes(p.competition))
+        for (const id of Object.keys(p.clubs)) preferences.set(id,p.competition)
+      const preferred=(id:string)=>cal.input.options.regions?.[id]??preferences.get(id)
+      const allocated=slots.map(code=>{
+        const i=unassigned.findIndex(id=>preferred(id)===code)
+        return i<0?undefined:unassigned.splice(i,1)[0]
+      })
+      bottom.splice(0,slots.length,...allocated.map(id=>id??unassigned.shift()!))
+    }
     for (const e of feeders) {
       const code = e.competition, rule = rules[code], route = rule.promotion!
-      const up = e.promoted!.slice(), down = bottom.slice(automatic, automatic + up.length)
+      const up = e.promoted!.slice(), down = bottom.slice(automatic, automatic + vacancies(e))
       // C2 recorded automatic relegations in table order, then appended
       // any survival playoff loser. Replay must reproduce that exact sequence.
       if (cal.input.options.domesticVersion === undefined) down.reverse()
-      automatic += up.length
-      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && (!rule.provisional || senior(e.clubs[id])))
-      const count = route.challenges ?? Number(!!(route.challenge || route.includeIncumbent))
+      automatic += vacancies(e)
+      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && (!rule.provisional || promotable(cal,e,id,target)))
+      const count = route.challenges ?? Number(!!(route.challenge || route.includeIncumbent || e.challenger))
       let pending = false
       for (let i = 0; i < count; i++) {
         const incumbent = bottom[contested++], challenger = e.challenger ?? candidates[i]
@@ -144,7 +206,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         let winner: string | undefined
         if (route.includeIncumbent) winner = bracket(cal, e, route, [incumbent, ...candidates.slice(0, 3)], date)
         else {
-          const legs = route.challengeLegs ?? 2
+          const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
           const [a, b] = route.incumbentFirst ? [incumbent, challenger] : [challenger, incumbent]
           winner = cal.tie(e, count === 1 ? 'survival' : 'survival-' + (i+1), a, b, date, legs, legs === 1)?.winner
         }
@@ -152,6 +214,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         else if (winner !== incumbent) { up.push(winner); down.push(incumbent) }
       }
       if (pending) { e.complete = false; continue }
+      if (route.expansion) {
+        sizes.set(target,sizes.get(target)!+route.expansion)
+        sizes.set(code,sizes.get(code)!-route.expansion)
+      }
       for (const [source, dest, clubs, kind] of [[code, target, up, 'promotion'], [target, code, down, 'relegation']] as const) {
         const moving = new Set(clubs)
         fields.set(source, fields.get(source)!.filter(id => !moving.has(id)))
@@ -161,6 +227,6 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   unique([...fields.values()].flat(), 'domestic pyramid')
-  for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === e.table.length, 'Unbalanced exchange')
+  for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === sizes.get(code), 'Unbalanced exchange')
   return fields
 }

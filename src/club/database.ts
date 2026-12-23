@@ -219,7 +219,18 @@ export class ClubDatabase {
       (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
     check(new Set(result.clubs.map(c=>c.id)).size===result.clubs.length);
     for(const c of result.clubs) validateProfile(c,start);
-    return result.clubs;
+    if (version!==databaseVersion) return result.clubs
+    // These leagues are excluded from reserve.json or supply a cross-border
+    // or second-tier cup entrant. Only read the original release and date.
+    const sources=['ENG.1','SWE.1',...(start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2'])].filter(code=>!settings[code])
+    if (!sources.length) return result.clubs
+    const extras=await this.load(start,Object.fromEntries(sources.map(code=>[code,'background'])),version)
+    const clubs=new Map(result.clubs.map(c=>[c.id,c]))
+    for (const pack of extras) for (const c of Object.values(pack.clubs)) {
+      if (pack.tier===1 || c.association==='LIE' || /Torreense|Karviná/.test(c.name))
+        clubs.set(c.id,c.elo===null?{...c,estimate:pack.estimates?.[c.id]}:c)
+    }
+    return [...clubs.values()];
   }
   async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings) {
     check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),

@@ -1,3 +1,4 @@
+import { international } from './windows'
 import { check, playMatch, validateScore } from './match'
 import { unique, type Outcome } from './formats'
 import type { Club, Edition, Fixture, Inputs, Pack, Pairing } from './types'
@@ -23,11 +24,20 @@ export class Calendar {
   readonly keys = new Set<string>()
   private readonly booked = new Set<string>()
   private readonly fixed = new Set<string>()
+  private readonly latest = new WeakMap<Edition,Map<string,string>>()
+  private readonly europeanDates = new Map<string,string>()
   private readonly played: Set<string>
   constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch) {
     this.played = new Set(input.played)
     const register = (c: Club, estimate?: number) => {
       unique([c.id])
+      // UEFA eligibility follows the participating association. Preserve
+      // geographic affiliations on the original pack and on older saves.
+      if (input.options.domesticVersion===2) {
+        if (c.association==='NIR' && c.name==='Derry City FC') c={...c,association:'IRL'}
+        if (c.association==='WAL' && ['Cardiff City FC','Swansea City AFC','Wrexham AFC','Newport County AFC'].includes(c.name))
+          c={...c,association:'ENG'}
+      }
       if (c.eloDate) {
         validDate(c.eloDate)
         check(c.eloDate <= input.start && (c.eloSource !== 'clubelo_previous_close' || c.eloDate < input.start), 'Future rating')
@@ -101,10 +111,47 @@ export class Calendar {
     if (recorded && !plan.score) check(date >= this.input.start, 'Pre-start schedule without result')
     if (!recorded) {
       check(date >= this.input.start, 'Cannot invent pre-start fixtures')
-      while ([home, away].some(c => this.fixed.has(date + '/' + c) || this.booked.has(date + '/' + c))) date = day(date, 1)
+      const busy=(d:string)=>[home,away].some(c=>this.fixed.has(d+'/'+c)||this.booked.has(d+'/'+c))
+      if (this.input.options.domesticVersion===2) {
+        const latest=e.competition.startsWith('UEFA.') ? this.europeanDates :
+          this.latest.get(e)??new Map<string,string>()
+        this.latest.set(e,latest)
+        const delay=this.input.options.postponements?.[key]
+        if (delay) {
+          validDate(delay)
+          check(delay>=date && delay<=day(date,14),'Postponement outside rescheduling window')
+          date=delay
+        }
+        // A delayed return leg cannot be overtaken by the next round.
+        for (const id of [home,away]) {
+          const prior=latest.get(id)
+          if (prior && date<=prior) date=day(prior,1)
+        }
+        const league=/^[A-Z]{3}\.1$/.test(e.competition) && (stage==='league'||stage.startsWith('split-'))
+        const blocked=(d:string)=>busy(d)||league && international(d)
+        let available=''
+        for (const gap of [3,2]) {
+          for (let i=0;i<=(gap===3?2:60);i++) {
+            const d=i?day(date,i):date
+            if (blocked(d)) continue
+            if (busy(day(d,-1))||busy(day(d,1))) continue
+            if (gap>2 && (busy(day(d,-2))||busy(day(d,2)))) continue
+            available=d
+            break
+          }
+          if (available) {
+            if (gap<3) warning(e,'Congestion reduced the target three-day gap between games.')
+            break
+          }
+        }
+        check(available && available < (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01'), 'No date within season '+key)
+        date=available
+        for (const id of [home,away]) latest.set(id,date)
+      } else while (busy(date)) date=day(date,1)
     }
     for (const c of [home, away]) this.booked.add(date + '/' + c)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date }
+    if (this.input.options.domesticVersion===2 && plan.date!==date) f.originalDate=plan.date
     const edit = this.input.edits[key]
     const due = date < this.input.date || this.played.has(key) || edit
     const ready = !f.firstLeg || first?.score

@@ -19,7 +19,7 @@ export type Pack = {
   legWindows?: string[][]; drawn?: string
 }
 export type Fixture = Pairing & {
-  id: string; stage: string; date: string; counts: boolean; round?: number; neutral?: boolean
+  id: string; stage: string; date: string; originalDate?: string; counts: boolean; round?: number; neutral?: boolean
   tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; drawWinner?: string; noExtraTime?: boolean
   score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
   players?:import('../management').PlayerReport
@@ -32,12 +32,14 @@ export type Row = {
 }
 export type Criterion = Exclude<keyof Row, 'club' | 'rank'> | 'headPoints' | 'headAwayGoals' | 'headGd' | 'headGoals' | 'rounding' | 'discipline' | 'coefficient'
 export type Ranking = {
-  points?: [number, number, number]; order?: Criterion[]
+  twoClubOrder?: (Criterion|null)[]; points?: [number, number, number]; order?: Criterion[]
   headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
 export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half'
 export type Promotion = {
+  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'
+  equalFinalExtraTime?: boolean
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
   challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2
@@ -45,9 +47,9 @@ export type Promotion = {
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
-  split?: { sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
+  split?: { regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
   provisional?: boolean; championship?: 'four' | 'tie' | 'periods'; relegationTie?: number
-  excludeAnnulled?: boolean; opens?: string; closes?: string
+  interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion
 }
@@ -55,6 +57,9 @@ export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'quali
 export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
+  finalPool?: Row[]; poolWinner?:string
+  pots?: string[][]; entries?: Record<string,string[]>; performanceSpots?: string[]
+  coefficients?: { year:number; clubs:Record<string,number>; associations:Record<string,number> }
   transfers?: { club: string; target: string; stage: string }[]
   continentalWinner?: string; periods?: Row[][]; challenger?: string; deferred?: boolean; splits?: string[][]; promoted?: string[]; field?: string[]
 }
@@ -67,12 +72,17 @@ export type Command =
 
 export type MatchOptions = { homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
-  from?: string[]; calendar?: LeagueRule['calendar']; generated?: boolean; previousTop?: number[]; byesToLast16?: number
+  minHostGap?:number; draw?: 'tier'|'pots'|'bracket'
+  late?: { round:32|64; source:'top'|'super' }
+  special?:boolean; from?: string[]; calendar?: LeagueRule['calendar']; generated?: boolean; previousTop?: number[]; byesToLast16?: number
   rounds: { on: string; legs: 1 | 2; neutral?: boolean; directKicks?: boolean }[]
 }
 export type Options = MatchOptions & {
   coaching?:import('./players').Coaching
-  domesticVersion?: 1
+  reserveParents?: Record<string,string>
+  regions?: Record<string,string>
+  postponements?: Record<string,string>
+  domesticVersion?: 1 | 2
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>
   rankings?: Record<string, Ranking>
