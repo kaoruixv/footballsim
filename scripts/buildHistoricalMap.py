@@ -71,7 +71,7 @@ for f in atlas['features']:
         g = atlas_geometry(f['geometry'])
         if key == 'france':
             g = g.intersection(box(-6, 41, 10, 52))
-        modern[key] = g
+        modern[key] = g if key not in modern else clean(modern[key].union(g))
 
 soviet = 'russia ukraine belarus moldova estonia latvia lithuania georgia armenia azerbaijan kazakhstan kyrgyzstan tajikistan turkmenistan uzbekistan'.split()
 balkans = 'slovenia croatia bosnia serbia kosovo montenegro north_macedonia'.split()
@@ -80,6 +80,30 @@ extra = source('periodLand')
 geometry_bank = []
 registry = {}
 editions = {}
+
+# The modern Russian exclave is wholly inside pre-1945 East Prussia. Reuse its
+# atlas coast and islands where the historical snapshots fall short of the shore.
+northern_east_prussia = modern['russia'].intersection(box(18, 53, 23, 56))
+pre_versailles_pomerania = modern['poland'].intersection(box(14, 53.88, 19.85, 55.2))
+
+# The Danube frontier west of Southern Dobruja survives in the atlas. Use one
+# common frontier for both countries and divert it only between the 1913 and
+# 1940 settlements. The land line follows the 1930 source with atlas endpoints.
+danube_window = box(22.65, 43.2, 29.0, 44.43)
+romania_danube = modern['romania'].intersection(danube_window)
+bulgaria_danube = modern['bulgaria'].intersection(danube_window)
+southern_dobruja = bulgaria_danube.intersection(Polygon([
+    (26.54,44.35), (26.54,44.10), (26.72,43.99), (27.13,43.85),
+    (27.37,43.61), (27.58,43.58), (27.72,43.48), (27.85,43.48),
+    (28.035,43.392), (28.037,43.27), (28.6,43.27), (28.6,44.35),
+]))
+
+
+def danube_claims(year):
+    if 1913 <= year < 1940:
+        return [('romania', romania_danube.union(southern_dobruja)),
+                ('bulgaria', bulgaria_danube.difference(southern_dobruja))]
+    return [('romania', romania_danube), ('bulgaria', bulgaria_danube)]
 
 
 def allocate_gap(p, owners, index, geoms, labels):
@@ -199,9 +223,7 @@ def prewar(year):
     base = source('1914')
     base.update(b)
     if year >= 1913:
-        # Bucharest and Constantinople settlements. Southern Dobruja is
-        # bounded by the Danube and the interwar Romanian southern frontier.
-        base['romania'] = base['romania'].union(modern['bulgaria'].intersection(source('1930')['romania']))
+        # Bucharest and Constantinople settlements.
         # Eastern Thrace reverted to the Ottomans. Before the 1915 convention
         # they also retained the railway corridor west of the Maritsa.
         base['turkey'] = base['turkey'].union(modern['turkey'].intersection(box(25, 40, 30, 42.2)))
@@ -221,6 +243,9 @@ def prewar(year):
     for key in ['romania','turkey']:
         claims.append((key, base[key]))
     claims.append(('greece' if year >= 1913 else 'crete', modern['greece'].intersection(box(23.45,34.75,26.36,35.76))))
+    claims.extend(danube_claims(year))
+    claims.extend([('germany', modern['germany']), ('germany', pre_versailles_pomerania),
+                   ('germany', northern_east_prussia)])
     fallback = ({'albania': 'turkey'} if year < 1913 else {}) | dict.fromkeys(soviet,'rus_emp') | dict.fromkeys(balkans,'austria') | {'slovakia':'hungary','czechia':'austria','poland':'rus_emp'}
     regions = edition(str(year), area, claims, fallback)
     if year >= 1913:
@@ -231,7 +256,7 @@ def prewar(year):
 for year in (1904,1913,1915):
     prewar(year)
 
-for year in (1918,1919,1920,1922,1923,1935):
+for year in (1918,1919,1920,1922,1923,1935,1938,1940):
     historical = source('1920' if year < 1923 else '1930')
     danzig = source('1930')['danzig']
     historical.pop('danzig',None)
@@ -251,6 +276,7 @@ for year in (1918,1919,1920,1922,1923,1935):
     if year < 1920:
         claims.append(('germany', source('1914')['germany'].intersection(
             geo.union_all([modern[k] for k in ('poland','lithuania','russia')]))))
+        claims.append(('germany', pre_versailles_pomerania))
     else:
         prussia = next(part for part in polygons(interwar['germany']) if part.covers(Point(20.51,54.71)))
         claims.append(('germany', prussia))
@@ -267,13 +293,19 @@ for year in (1918,1919,1920,1922,1923,1935):
     left_bank = modern['moldova'].union(historical['romania'].intersection(eastern_land)).difference(west_bank)
     left_bank = left_bank.intersection(box(27,44.9,31,48.6))
     claims.append(('ukraine' if year < 1923 else 'ussr', left_bank))
+    claims.extend(danube_claims(year))
+    claims.extend([('germany', modern['germany']), ('germany', northern_east_prussia)])
     if year >= 1920:
         claims.extend([('danzig',danzig),('saar_territory' if year<1935 else 'germany',extra['saar'])])
+    if year >= 1938:
+        claims = [('germany' if k == 'austria' else k, g) for k, g in claims]
+        fallback['austria'] = 'germany'
     edition(str(year),area,claims,fallback)
 
 for year in (1947,1949,1957):
     members = {'germany','france'}
-    claims = [('france',modern['france']),('germany',modern['germany'])] if year<1949 else [('france',modern['france']),*source('1960').items()]
+    german_regions = [('germany', modern['germany'])] if year < 1949 else list(source('1960').items())
+    claims = [*german_regions, ('france', modern['france'])]
     if year<1957:
         claims.append(('saarland',extra['saar']))
     edition(str(year),members,claims,{'germany':'west_germany'} if year>=1949 else {})

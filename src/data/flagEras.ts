@@ -1,6 +1,19 @@
 // Year-end designs. Sources and attribution are in public/flags/era/SOURCES.md.
 export const flagEras: Record<string, [number, number, string][]> = {
+  af: [
+    [1978, 1980, 'af--khalq'],
+    [1980, 1987, 'af--democratic-republic'],
+    [1987, 1992, 'af--republic-1987'],
+  ],
+  al: [[1946, 1992, 'al--peoples-republic']],
+  ao: [[1975, 9999, 'ao--independence']],
+  bg: [
+    [1948, 1967, 'bg--peoples-republic-1948'],
+    [1967, 1971, 'bg--peoples-republic-1967'],
+    [1971, 1990, 'bg--peoples-republic-1971'],
+  ],
   bj: [[1975, 1990, 'bj-peoples']],
+  cg: [[1970, 1991, 'cg--peoples-republic']],
   sd: [[1956, 1970, 'sd-independence']],
   et: [
     [1897, 1914, 'et-menelik'],
@@ -31,10 +44,9 @@ export const flagEras: Record<string, [number, number, string][]> = {
     [1919, 1933, 'de--weimar-bkrg'],
     [1933, 1935, 'de--bwr-1933'],
   ],
-  east_germany: [
-    [1949, 1959, 'frg'],
-    [1959, 9999, 'ddde'],
-  ],
+  dutch_guiana: [[1959, 9999, 'sr--dutch-guiana']],
+  // Use the emblem as the team identifier throughout the East German era.
+  east_germany: [[0, 1949, 'frg'], [1949, 9999, 'ddde']],
   eg: [
     [1867, 1923, 'eg--khedivate-red'],
     [1923, 1958, 'eg--green-crescent'],
@@ -45,6 +57,7 @@ export const flagEras: Record<string, [number, number, string][]> = {
   es: [
     [1931, 1939, 'es--second-republic'],
   ],
+  gold_coast: [[0, 9999, 'gold-coast']],
   gr: [
     [1975, 1978, 'gr--land-cross'],
   ],
@@ -72,15 +85,22 @@ export const flagEras: Record<string, [number, number, string][]> = {
     [1948, 1974, 'mm--union-of-burma'],
     [1974, 2010, 'mm--fourteen-stars'],
   ],
+  mn: [[1945, 1992, 'mn--peoples-republic']],
   mx: [
     [1916, 1934, 'mx--carranza-1916'],
     [1934, 1968, 'mx--enciso-1934'],
   ],
+  mz: [[1975, 1983, 'mz--independence']],
   netherlands_antilles: [
     [1986, 9999, 'anhh'],
   ],
   rhodesia: [
     [1968, 1979, 'rhzw'],
+  ],
+  ro: [
+    [1948, 1952, 'ro--peoples-republic-1948'],
+    [1952, 1965, 'ro--peoples-republic-1952'],
+    [1965, 1989, 'ro--socialist-republic'],
   ],
   ru: [
     [1896, 1918, 'ru--tricolour-empire'],
