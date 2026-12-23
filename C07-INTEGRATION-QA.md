@@ -61,8 +61,8 @@ and results for each suite.
 
 ## Release-readiness checklist
 
-This checklist records the baseline candidate `b87259e`. The shared-calendar
-change at `40e9270` has its own acceptance results below.
+This checklist records the baseline candidate `b87259e` and the independent
+verification of the shared-calendar change at `40e9270` detailed below.
 
 - [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
 - [x] Build both production packages and pass the public package check with the
@@ -74,6 +74,10 @@ change at `40e9270` has its own acceptance results below.
   mobile save replay and IndexedDB recovery.
 - [x] Verify the public/private asset boundary in the packaged files and through
   both local production previews.
+- [x] Verify the shared-calendar engine and both production builds at `40e9270`.
+- [x] Verify combined timeline creation, advance, IndexedDB reload, branch
+  isolation and quota rollback in Chrome at 320 and 1280 CSS px. Cover both
+  C0.7 snapshot anchors and the January 2027 run with 70 competitions.
 - [ ] Obtain clearance before redistributing the private club database and crest
   assets publicly.
 
@@ -106,6 +110,30 @@ subsequent rounds.
   its separate saves.
 - The C4.5 checks, all nine pinned replays, both production builds and the
   public package exclusion check passed.
+
+### Independent verification of `40e9270`
+
+A fresh build of `40e92701b7bb3bcb156f84fd1792fd654f965cc8` with the prepared
+C0.7 inputs passed `npm run test:combined`, both production builds, and the
+public package exclusion check. The engine tests checked published UEFA
+dates, replay across a split advance, independent branches, and separate
+standalone club starts.
+
+- The committed browser test passed in headless Chrome 159 at 320 and 1280
+  CSS px. It created a combined timeline at 1 January 2027, advanced both
+  calendars to 1 April, and reopened the revision from IndexedDB. The
+  standalone Club picker excluded the combined save.
+- The full-scope browser test from `4dedda2` also passed against the
+  `40e9270` build at both widths. All 70 selections persisted across reload.
+  The Champions League, Europa League and Conference League retained the
+  expected league fixture counts and each had 16 played round-of-16 legs
+  after the April reload.
+- Supplemental IndexedDB checks covered the snapshot boundary. 30 June 2026
+  used the January snapshot at 320 px, and 1 July used the July snapshot at
+  1280 px. Both club and national payloads matched exactly after reload.
+  Each branch advanced independently and reopened with identical saved
+  payloads while the source stayed at its earlier revision. An injected quota
+  failure preserved both calendars and the save summary, and retry succeeded.
 
 ## Next local candidate — shared calendar + national careers + C0.9
 
