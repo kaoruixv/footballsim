@@ -398,6 +398,13 @@ const HISTORICAL_TITLE_LEDGER: Partial<Record<CompetitionType, WinRecord[]>> = {
   OLYMPICS: OLYMPIC_WINNERS,
 };
 
+// Lookup by occurrence keeps both 1959 South American editions distinct.
+export function recordedPodium(type:CompetitionType,year:number,occurrence=0){
+  const at=(rows?:WinRecord[])=>rows?.filter(([y])=>y===year)[occurrence]?.[1];
+  return {champion:at(HISTORICAL_TITLE_LEDGER[type]),
+    runner:at(type==='WORLD_CUP'?WORLD_CUP_RUNNERS_UP:CONTINENTAL_RUNNERS_UP[type])};
+}
+
 function resolveTitleHolder(winnerId: string, year: number, nations: Record<string, Nation>): string | null {
   if (nations[winnerId]?.active) return winnerId;
   if (winnerId === 'west_germany') {

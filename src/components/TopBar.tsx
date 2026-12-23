@@ -24,6 +24,7 @@ const SCREEN_TITLES: Record<NavScreen, string> = {
 };
 
 interface TopBarProps {
+  timelineName?:string;
   state: TimelineState;
   activeScreen: NavScreen;
   onOpenStartPage?: () => void;
@@ -46,7 +47,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSimDecade,
   onContinueAction,
   continueLabel,
-  saveButton,
+  saveButton, timelineName,
 }) => {
   const [editingYear, setEditingYear] = useState(false);
   const [yearInput, setYearInput] = useState(String(state.currentYear));
@@ -63,7 +64,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return <header className="command-bar">
     <div className="page-name">
-      <p>{state.scenarioName} · {activeNationsCount} nations</p>
+      <p title={state.scenarioName}>{timelineName&&timelineName!==state.scenarioName?timelineName+' · ':''}{state.scenarioName} · {activeNationsCount} nations</p>
       <h1 tabIndex={-1}>{SCREEN_TITLES[activeScreen]}</h1>
     </div>
     <div className="session-actions">
