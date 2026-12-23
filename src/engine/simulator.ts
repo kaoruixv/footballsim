@@ -734,7 +734,7 @@ export function playShootout(teams:string[], squads:ReturnType<typeof getSquadFo
   }
 }
 
-function computeMatchEloAndNarrative(
+export function computeMatchEloAndNarrative(
   match: Match,
   home: Nation,
   away: Nation,
@@ -994,7 +994,9 @@ export function simulateMatch(
   competitionType: CompetitionType = 'WORLD_CUP',
   suspendedKeys?: Set<string>,
   strengthSnapshot?: Record<string, number>,
-  tie:Tie={}, fixed?:FixedResult
+  tie:Tie={}, fixed?:FixedResult,
+  // An edited first leg can require a new decider after an existing 90-minute score.
+  regulationOnly?:FixedResult['score']
 ): { updatedMatch: Match; eloDeltaHome: number; eloDeltaAway: number } {
   if (!match.homeId || !match.awayId) {
     return { updatedMatch: match, eloDeltaHome: 0, eloDeltaAway: 0 };
@@ -1020,7 +1022,7 @@ export function simulateMatch(
   const era = getEraMatchProfile(effYear);
   const rules = decider.rules;
   const useDisparity = settings.eraDisparityScaling ?? true;
-  const model=(fixed&&match.matchModel)||settings.matchModel||'classic';
+  const model=((fixed||regulationOnly)&&match.matchModel)||settings.matchModel||'classic';
   const calibrated=model==='calibrated';
   const scoringMult = !useDisparity?1:!calibrated?era.baseScoringMult:
     effYear<1960?1.51:effYear<1970?1.22:effYear<1980?1:effYear<1990?.91:1;
@@ -1216,7 +1218,7 @@ export function simulateMatch(
   const dcRho = calibrated?(effYear<1960?0:-.12):absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
   let [homeScore,awayScore]=sampleDixonColesScores(adjLambdaHome,adjLambdaAway,dcRho);
   const penalties:PenaltyKick[]=[];
-  if(!fixed)for(const [side,attacker] of [home,away].entries()){
+  if(!fixed&&!regulationOnly)for(const [side,attacker] of [home,away].entries()){
     const sendOff=lineups[1-side].cards.find(c=>c.type==='RED'&&!c.secondYellow);
     const times:number[]=[];
     if(simulationRandom()<(calibrated?.13:.10)){
@@ -1234,6 +1236,7 @@ export function simulateMatch(
   }
   penalties.sort((a,b)=>a.minute!-b.minute!);
   if(fixed) [homeScore,awayScore]=fixed.regulation??fixed.score;
+  else if(regulationOnly) [homeScore,awayScore]=regulationOnly;
   const regulationHome = homeScore;
   const regulationAway = awayScore;
   let wentToExtraTime = false;
@@ -1353,7 +1356,7 @@ export function simulateMatch(
     }
   }
 
-  const ratingContext=fixed&&match.ratingContext?match.ratingContext:{
+  const ratingContext=(fixed||regulationOnly)&&match.ratingContext?match.ratingContext:{
     home:home.elo,away:away.elo,effectiveHome:effHome,effectiveAway:effAway,multiplier:eloImpactMult,reversion:settings.eloMeanReversion??true,
     // Later victories cannot keep collecting points at an outdated expectation.
     liveGapCorrection: (home.elo-homeMatchElo)-(away.elo-awayMatchElo)
@@ -1433,7 +1436,7 @@ export function simulateMatch(
       ...match,
       penalties,
       ...(advanced?{sheets:{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}}:{}),
-      synthetic:fixed?true:undefined,
+      synthetic:fixed||regulationOnly?true:undefined,
       effects:undefined,
       regulation:[regulationHome,regulationAway],
       ratingContext,
@@ -1445,7 +1448,7 @@ export function simulateMatch(
       shootout,
       shootoutPools:pools.length?pools:undefined,
       matchModel:model,
-      strengthBreakdown:fixed&&match.strengthBreakdown?match.strengthBreakdown:[
+      strengthBreakdown:(fixed||regulationOnly)&&match.strengthBreakdown?match.strengthBreakdown:[
         {teamId:home.id,anchor:homeMatchElo,squad:effHomeBase-homeHostBonus-homePrestigeBonus-homeMatchElo,venue:homeHostBonus,effective:effHome,intensity:lambdaHome},
         {teamId:away.id,anchor:awayMatchElo,squad:effAwayBase-awayHostBonus-awayPrestigeBonus-awayMatchElo,venue:awayHostBonus,effective:effAway,intensity:lambdaAway}],
       wentToExtraTime,
@@ -13231,7 +13234,7 @@ export function createCustomTournamentFromTemplate(
 
 // Bind the original public entry points once. The fixture engine only depends
 // on these operations and never needs to import this module at runtime.
-export const {playFixture,runFixtures}=createFixtureEngine({
+export const {playFixture,recordFixture,runFixtures}=createFixtureEngine({
   simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
   isZoneQualifyingDone, pendingReview, advanceReviewedZone, drawQualificationPlayoffs,

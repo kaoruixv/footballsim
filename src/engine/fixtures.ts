@@ -87,16 +87,8 @@ export function createFixtureEngine({
 }:Operations){
   // Only mutate the transaction's detached nation records. Journal actual
   // changes after caps, so score corrections can reverse them precisely.
-  function playFixture(t:Tournament,m:Match,nations:TimelineState['nations'],settings:SimSettings,
-    group?:TournamentGroup,conf?:Confederation,fixed?:FixedResult):{t:Tournament;match:Match}{
-    if(m.played||!m.homeId||!m.awayId) return {t,match:m};
-    const home=nations[m.homeId],away=nations[m.awayId];
-    if(!home||!away) return {t,match:m};
-    const {tie,knockout}=group ? tieFor(group,m,conf) : fixtureTie(t,m);
-    const bans=new Set(Object.entries(t.suspendedPlayerKeys??{}).filter(([,n])=>n>0).map(([k])=>k));
-    const {updatedMatch:match}=simulateMatch(tournamentFixture(t,m),nations,getTournamentHostIds(t),t.year,settings,
-      !m.replayOf&&knockout,t.type,bans,t.strengthSnapshot,m.replayOf?{}:tie,fixed);
-    if(!match.played||match.awardedScore) return {t,match};
+  function recordFixture(t:Tournament,match:Match,nations:TimelineState['nations'],conf?:Confederation):Tournament{
+    const home=nations[match.homeId!],away=nations[match.awayId!];
     recordWorkload(t,match,nations)
     const h=home.elo,a=away.elo,hp=home.tempPrestigeBoost??0,ap=away.tempPrestigeBoost??0;
     home.elo=clampElo(h+(match.eloDeltaHome??0));
@@ -107,7 +99,20 @@ export function createFixtureEngine({
     const initialDiscipline=t.initialDiscipline??(!t.resultSequence&&!getAllTournamentMatches(t).some(x=>x.played&&x.homeId&&x.awayId&&!x.awardedScore)?
       {suspendedPlayerKeys:{...t.suspendedPlayerKeys},yellowCardCounts:{...t.yellowCardCounts}}:undefined);
     const next=applyDisciplinaryCardUpdates(t,match,{confederation:conf});
-    const updated={...next,resultSequence:order,initialDiscipline};
+    return {...next,resultSequence:order,initialDiscipline};
+  }
+
+  function playFixture(t:Tournament,m:Match,nations:TimelineState['nations'],settings:SimSettings,
+    group?:TournamentGroup,conf?:Confederation,fixed?:FixedResult,regulationOnly?:FixedResult['score']):{t:Tournament;match:Match}{
+    if(m.played||!m.homeId||!m.awayId) return {t,match:m};
+    const home=nations[m.homeId],away=nations[m.awayId];
+    if(!home||!away) return {t,match:m};
+    const {tie,knockout}=group ? tieFor(group,m,conf) : fixtureTie(t,m);
+    const bans=new Set(Object.entries(t.suspendedPlayerKeys??{}).filter(([,n])=>n>0).map(([k])=>k));
+    const {updatedMatch:match}=simulateMatch(tournamentFixture(t,m),nations,getTournamentHostIds(t),t.year,settings,
+      !m.replayOf&&knockout,t.type,bans,t.strengthSnapshot,m.replayOf?{}:tie,fixed,regulationOnly);
+    if(!match.played||match.awardedScore) return {t,match};
+    const updated=recordFixture(t,match,nations,conf);
     if(!m.replayOf&&match.decidedBy==='REPLAY'&&match.replayScore){
       const [rh,ra]=match.replayScore.split(' ')[0].split('-').map(Number);
       const replay:Match={id:m.id+'__replay',stage:m.stage,replayOf:m.id,groupName:'Replay · '+(m.groupName??m.stage),
@@ -251,5 +256,5 @@ export function createFixtureEngine({
     return {updatedTournament:t,updatedNations:nations,playedCount};
   }
 
-  return {playFixture,runFixtures};
+  return {playFixture,recordFixture,runFixtures};
 }

@@ -55,18 +55,25 @@ export async function checkIntegrity(server){
     const sf=done.knockoutMatches.find(m=>m.id==='SF_0');
     const opposite=sf.homeId===sf.winnerId?[0,1]:[1,0];
     const changed=changeResult(state,sf.id,{score:opposite});
-    const reopened=changed.activeTournament;
-    assert.equal(reopened.status,'KNOCKOUT');
-    assert.equal(reopened.championId,null);
-    assert.equal(reopened.goldenBoot,undefined);
-    assert.deepEqual(reopened.knockoutMatches.filter(x=>!x.played).map(x=>x.stage).sort(),['FINAL','THIRD']);
-    const final=reopened.knockoutMatches.find(x=>x.stage==='FINAL');
+    const settled=changed.activeTournament;
+    assert.equal(settled.status,'FINISHED');
+    assert.ok(settled.knockoutMatches.every(x=>x.played));
+    assert.equal(settled.knockoutMatches.find(x=>x.stage==='THIRD').homeId,sf.winnerId);
+    assert.deepEqual(settled.knockoutMatches.find(x=>x.id==='SF_1'),done.knockoutMatches.find(x=>x.id==='SF_1'));
+    validateTimeline(JSON.parse(JSON.stringify(changed)));
+    const final=settled.knockoutMatches.find(x=>x.stage==='FINAL');
     assert.notEqual(final.homeId,sf.winnerId);
-    assert.equal(final.stats,undefined);
+    assert.ok(final.stats);
+    assert.equal(final.winnerId,settled.championId);
+    const sameWinner=changeResult(state,sf.id,{score:sf.homeId===sf.winnerId?[9,0]:[0,9]}).activeTournament;
+    for(const stage of ['THIRD','FINAL']){
+      const prev=done.knockoutMatches.find(m=>m.stage===stage);
+      const next=sameWinner.knockoutMatches.find(m=>m.stage===stage);
+      assert.deepEqual([next.homeScore,next.awayScore,next.winnerId],[prev.homeScore,prev.awayScore,prev.winnerId]);
+    }
     assert.equal(done.status,'FINISHED');
     assert.equal(done.knockoutMatches.find(x=>x.stage==='FINAL').played,true);
     assert.throws(()=>changeResult(state,first.id,{score:[2,1]}),/later draw/);
-    const settled=run(reopened,changed.nations,'all').updatedTournament;
     assert.ok([final.homeId,final.awayId].includes(settled.championId));
     assert.notEqual(settled.championId,sf.winnerId);
     for(const bad of [-1,NaN,Infinity,0.3,100,null,'1']) assert.throws(()=>changeResult(changed,final.id,{score:[bad,0]}));
@@ -91,7 +98,7 @@ export async function checkIntegrity(server){
       for(const key of ['effects','cards','venueId','ratingContext','goals','winnerId'])assert.deepEqual(fresh[key],m[key]);
       assert.equal(refreshed.nations,edited.nations);
     }
-    console.log('Semifinal rollback, dependent third place, protected rounds, validation and 64 shootout timelines passed.');
+    console.log('Automatic semifinal correction, final and third place, protected rounds, validation and 64 shootout timelines passed.');
     const groups=run(base,world.nations,'all');
     const redraw=sim.redrawFinalsGroups(groups.updatedTournament,groups.updatedNations);
     assert.deepEqual(redraw.updatedTournament.suspendedPlayerKeys,base.suspendedPlayerKeys);
@@ -113,6 +120,21 @@ export async function checkIntegrity(server){
       homeId:i?'spain':'portugal',awayId:i?'portugal':'spain',homeScore:null,awayScore:null,played:false}))};
     const pair={...world,activeTournament:{...qual,qualificationZones:[{...qual.qualificationZones[0],groups:[group],confederation:'UEFA'}]}};
     const legs=s=>s.activeTournament.qualificationZones[0].groups[0].matches;
+    const playoffBase={...pair,activeTournament:{...pair.activeTournament,playoffPhase:'ACTIVE',playoffMatches:[
+      {...group.matches[0],stage:'PLAYOFF',id:'PS_0'},
+      {...group.matches[1],stage:'PLAYOFF',id:'PF_0',homeId:'italy',awayId:null}
+    ]}};
+    const semiWon=changeResult(playoffBase,'PS_0',{score:[1,0]});
+    const pending=changeResult(semiWon,'PS_0',{score:[0,1]}).activeTournament;
+    assert.equal(pending.playoffMatches[1].played,false);
+    assert.equal(pending.playoffMatches[1].awayId,'spain');
+    assert.equal(pending.playoffPhase,'ACTIVE');
+    const complete=changeResult(semiWon,'PF_0',{score:[1,0]});
+    const correctedPath=changeResult(complete,'PS_0',{score:[0,1]}).activeTournament;
+    assert.equal(correctedPath.playoffPhase,'DONE');
+    assert.equal(correctedPath.playoffMatches[1].awayId,'spain');
+    assert.ok(correctedPath.playoffMatches[1].stats.lineups.spain);
+    assert.equal(complete.activeTournament.playoffMatches[1].awayId,'portugal');
     assert.equal(run(pair.activeTournament,world.nations,'day',{id:'two'}).playedCount,0);
     assert.throws(()=>changeResult(pair,'two',{score:[2,1]}),/first leg/);
     const leg1=changeResult(pair,'one',{score:[1,0]});
@@ -121,7 +143,13 @@ export async function checkIntegrity(server){
     assert.equal(legs(leg2)[1].winnerId,'spain');
     assert.equal(legs(leg2)[1].tieWinnerId,'portugal');
     assert.equal(sim.computeGroupStandings(leg2.activeTournament.qualificationZones[0].groups[0],world.nations,2022,'WORLD_CUP','UEFA')[0].nationId,'portugal');
-    assert.equal(legs(changeResult(leg2,'one',{score:[2,0]}))[1].played,false);
+    const ahead=changeResult(leg2,'one',{score:[2,0]});
+    const second=legs(ahead)[1];
+    assert.ok(second.played);
+    assert.deepEqual([second.homeScore,second.awayScore,second.homePen,second.tieWinnerId],[1,0,null,'portugal']);
+    const level=legs(changeResult(ahead,'one',{score:[1,0]}))[1];
+    assert.deepEqual(level.regulation,[1,0]);
+    assert.ok(level.played&&level.wentToExtraTime&&level.tieWinnerId);
     assert.equal(decision(group.matches[1],'WORLD_CUP',2022,true,{first:legs(leg1)[0],confederation:'CAF'}).margin(2,1),-1);
     const old=decision({...final,matchYear:1966},'WORLD_CUP',1966,true);
     assert.throws(()=>old.validate({score:[1,1],replay:[0,0]}));

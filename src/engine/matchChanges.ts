@@ -4,7 +4,7 @@ import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
 import {computeAnnualPlayerRatingUpdates,generateMatchStats,getSquadForNation} from './squads';
-import {updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
+import {computeMatchEloAndNarrative,recordFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
   propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
   restoreDiscipline,revertMatchEloForReset} from './simulator';
 
@@ -51,7 +51,7 @@ export function planChange(t:Tournament,m:Match){
   const editable=ko||finalGroup&&t.status==='GROUPS'||
     t.status==='QUALIFYING'&&(playoff||zone&&!['ACTIVE','DONE'].includes(t.playoffPhase??''));
   const reason=m.sharedFrom?'Shared 2004 Nations Cup and World Cup qualifier. Ratings were recorded once.':m.replayOf?'Edit the replay score from the original match.':!editable?'This round has already fed a later draw. Open an earlier save to change it.':
-    !m.homeId||!m.awayId?'Waiting for both teams.':m.awardedScore?'Administrative awards are read-only.':
+    !m.homeId||!m.awayId?'Waiting for both teams.':m.awardedScore||m.resolution?'Administrative awards are read-only.':
     rules.blocked?'Play the first leg before the return fixture.':'';
   const affected=new Set<Match>([m]);
   const sides=new Set([m.homeId,m.awayId].filter(Boolean));
@@ -59,7 +59,7 @@ export function planChange(t:Tournament,m:Match){
   // Old saves use fixture order. New saves also track out-of-order play.
   const order=(x:Match)=>x.effects?.order??(pool.indexOf(x)-pool.length);
   for(const x of [...pool].sort((a,b)=>order(a)-order(b))){
-    if(!m.played||x===m||!x.played) continue;
+    if(!m.played||x===m||!x.played||x.awardedScore||x.sharedFrom||x.resolution||!x.homeId||!x.awayId) continue;
     const later=m.id.startsWith('UNL_')?m.matchday===1&&x.id===m.id.replace(/_1$/,'_2'):ko?x.firstLegId===m.id||x.id===m.id.replace('QF_first_','QF_')||knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
       playoff?x.id===m.id.replace(/^PS_/,'PF_'):order(x)>order(m);
     if(later&&(sides.has(x.homeId)||sides.has(x.awayId)||finalGroup&&x.stage==='PLAYOFF')){
@@ -113,6 +113,79 @@ export function sameScore(m:Match,f:FixedResult){
     (m.wentToExtraTime?m.regulation?.join()??'':'')===(f.regulation?.join()??'');
 }
 
+// Retain the report, including the original match conditions. Only the live
+// rating gap and capped transfers change when an earlier result is corrected.
+function recalculateReport(old:Match,nations:TimelineState['nations']):Match{
+  const match={...old,cards:old.cards?.map(c=>c.type==='RED'?{...c,banLength:c.banLength??1}:{...c})};
+  const ctx=old.ratingContext;
+  if(!ctx) return match; // Legacy fixtures only have their recorded deltas.
+  const home=nations[old.homeId!],away=nations[old.awayId!];
+  const correction=(ctx.liveGapCorrection??0)+(home.elo-ctx.home)-(away.elo-ctx.away);
+  const ratingContext={...ctx,home:home.elo,away:away.elo,liveGapCorrection:correction};
+  const {eloDeltaHome,eloDeltaAway,isUpset,narrative}=computeMatchEloAndNarrative(
+    match,home,away,old.homeScore!,old.awayScore!,
+    old.homePen??null,old.awayPen??null,ctx.effectiveHome,ctx.effectiveAway,ctx.reversion,
+    old.decidedBy,old.replayScore,old.winnerId,ctx.multiplier,correction);
+  return {...match,eloDeltaHome,eloDeltaAway,isUpset,ratingContext,narrative:old.tieWinnerId?old.narrative:narrative};
+}
+
+function lineupConflict(t:Tournament,m:Match){
+  return Object.entries(m.stats?.lineups??{}).some(([team,players])=>
+    players.some(p=>(t.suspendedPlayerKeys?.[team+'::'+p.name]??0)>0));
+}
+
+function recordedScore(m:Match):FixedResult{
+  return {score:[m.homeScore!,m.awayScore!],regulation:m.wentToExtraTime?m.regulation:undefined,
+    kicks:m.homePen!=null?[m.homePen,m.awayPen!]:undefined,
+    replay:m.replayScore?.split(' ')[0].split('-').map(Number) as FixedResult['replay'],
+    lots:m.tieWinnerId??m.winnerId??undefined};
+}
+
+// Run inside the same transaction as the correction. Never transfer a score
+// to different opponents or play a previously pending round.
+function recalculateFixture(t:Tournament,slot:Match,old:Match,state:TimelineState,nations:TimelineState['nations']){
+  const {group,zone,tie,knockout}=fixtureTie(t,slot);
+  const conf=zone?.confederation;
+  if(slot.homeId!==old.homeId||slot.awayId!==old.awayId)
+    return playFixture(t,slot,nations,state.settings,group,conf);
+
+  const match=recalculateReport(old,nations);
+  const prepared={...slot,venueId:old.venueId,recordedGround:old.recordedGround,matchModel:old.matchModel,
+    ratingContext:match.ratingContext,strengthBreakdown:old.strengthBreakdown};
+  const fixed=recordedScore(old);
+  if(tie.first){
+    const rules=decision(slot,t.type,t.year,knockout,tie);
+    const regulation=old.regulation??fixed.score;
+    const required=rules.required(...regulation);
+    const hadDecider=old.wentToExtraTime||fixed.kicks||fixed.replay;
+    if(!required&&hadDecider)
+      return playFixture(t,prepared,nations,state.settings,group,conf,{score:regulation});
+    if(required&&!hadDecider)
+      return playFixture(t,prepared,nations,state.settings,group,conf,undefined,regulation);
+    if(!required){
+      match.tieWinnerId=rules.margin(...regulation)>0?slot.homeId!:slot.awayId!;
+      const level=regulation[0]+tie.first.awayScore! === regulation[1]+tie.first.homeScore!;
+      match.narrative=nations[match.tieWinnerId].name+' advance '+(level?'on away goals.':'on aggregate.');
+    }
+  }
+  // Rebuild a report only when its original lineup is no longer eligible.
+  if(lineupConflict(t,old))
+    return playFixture(t,prepared,nations,state.settings,group,conf,fixed);
+  let next=recordFixture(t,match,nations,conf);
+  if(old.replay){
+    if(lineupConflict(next,old.replay)){
+      const replay=playFixture(next,{...clearResult(old.replay),replayOf:old.id},nations,state.settings,
+        undefined,conf,recordedScore(old.replay));
+      match.replay={...replay.match,lotWinnerId:old.replay.lotWinnerId};
+      next=replay.t;
+    }else{
+      match.replay=recalculateReport(old.replay,nations);
+      next=recordFixture(next,match.replay,nations,conf);
+    }
+  }
+  return {t:next,match};
+}
+
 export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,regenerate=false):TimelineState{
   return continueTimeline(state,prev=>editFixture(prev,id,fixed,regenerate));
 }
@@ -129,18 +202,23 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
     rules.validate(fixed);
     if(sameScore(m,fixed)) return regenerate?reconcilePlayerRatings({...state,activeTournament:refreshStats(input,m,state.nations)}):state;
   }
-  const nations={...state.nations};
+  const nations=Object.fromEntries(Object.entries(state.nations).map(([id,n])=>[id,{...n}]));
   revertMatchEloForReset([...affected],nations);
   for(const side of [m.homeId!,m.awayId!]){
     if(!nations[side]) throw new Error('Unknown team.');
-    nations[side]={...nations[side]};
   }
   const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext,strengthBreakdown:m.strengthBreakdown,matchModel:m.matchModel};
-  let t=replaceFixtures(input,x=>x===m?target:!affected.has(x)?x:
-    finalGroup&&x.stage==='PLAYOFF'?null:clearResult(x));
-  // A changed group result invalidates any deciding kicks from the old table.
-  if(finalGroup?.rankingShootout) t={...t,groups:t.groups.map(g=>
-    g.matches.includes(target)?{...g,rankingShootout:undefined}:g)};
+  // Group slots are private to this edit and keep their identities throughout
+  // the pass. Knockout slots are replaced when winners propagate.
+  const pending=new Map<Match,Match>();
+  let t=replaceFixtures(input,x=>{
+    if(x===m) return target;
+    if(!affected.has(x)) return x;
+    if(finalGroup&&x.stage==='PLAYOFF') return null;
+    const slot=clearResult(x);
+    pending.set(x,slot);
+    return slot;
+  });
   if(ko) t={...t,status:'KNOCKOUT',championId:null,runnerUpId:null,thirdPlaceId:null,headline:'',
     highlights:[],totalGoals:0,goldenBoot:undefined,sharedGoldenBoot:undefined,goldenBall:undefined};
   if(m.played) t=restoreDiscipline(t);
@@ -160,15 +238,28 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
     t=result.t;
   }else t=replaceFixtures(result.t,x=>x===target?result.match:x);
   if(!result.match.played) throw new Error('Could not resolve fixture.');
+  for(const [old,originalSlot] of pending){
+    if(ko) t=restoreDiscipline({...t,knockoutMatches:propagateKnockoutWinners(t.knockoutMatches)});
+    if(playoff) t={...t,playoffMatches:propagateQualificationPlayoffs(t.playoffMatches!)};
+    const slot=ko||playoff?(ko?t.knockoutMatches:t.playoffMatches!).find(x=>x.id===old.id):originalSlot;
+    if(!slot||slot.played) throw new Error('Cannot identify the dependent fixture.');
+    const next=recalculateFixture(t,slot,old,state,nations);
+    if(!next.match.played) throw new Error('Could not resolve the dependent fixture.');
+    Object.assign(slot,next.match);
+    t=next.t;
+  }
   if(finalGroup){
-    const groups=resolveFinalsGroupPlayoffs(t.groups,t,nations,state.settings,x=>{
-      nations[x.homeId!]={...nations[x.homeId!]};
-      nations[x.awayId!]={...nations[x.awayId!]};
-      const next=playFixture(t,x,nations,state.settings);
+    const index=input.groups.indexOf(finalGroup);
+    const current=t.groups[index];
+    const rankingId=current.rankingShootout?.matchId;
+    const refreshed=rankingId&&current.matches.find(x=>x.id===rankingId)?.stats!==finalGroup.matches.find(x=>x.id===rankingId)?.stats;
+    const [resolved]=resolveFinalsGroupPlayoffs([refreshed?{...current,rankingShootout:undefined}:current],t,nations,state.settings,x=>{
+      const old=finalGroup.matches.find(y=>y.id===x.id&&affected.has(y)&&y.played);
+      const next=old?recalculateFixture(t,x,old,state,nations):playFixture(t,x,nations,state.settings);
       t=next.t;
       return next.match;
     });
-    t={...t,groups};
+    t={...t,groups:t.groups.map((g,i)=>i===index?resolved:g)};
   }
   if(playoff){
     const po=propagateQualificationPlayoffs(t.playoffMatches!);

@@ -78,6 +78,50 @@ try {
   assert.equal(Math.random,original)
   console.log('Same-seed branches, edits, failed commands, nested worlds, saved cursors and season restart passed.')
 
+  // Editing Switzerland–Italy used to remove nine completed fixtures, including
+  // matches between other sides. Check the whole save rather than only the table.
+  {
+    const cup=runCommand(start(45),prev=>({...prev,activeTournament:s.createEdition({
+      type:'WORLD_CUP',year:2022,nations:prev.nations,settings:prev.settings,drawMode:'HISTORICAL_DRAW',
+      withQualifications:true,completedTournaments:[]})}))
+    const zone=cup.activeTournament.qualificationZones.findIndex(z=>z.id==='zone_UEFA')
+    const groups=x=>x.activeTournament.qualificationZones[zone].groups
+    const group=groups(cup).findIndex(g=>g.nationIds.includes('italy')&&g.nationIds.includes('switzerland'))
+    const matches=x=>groups(x)[group].matches
+    const done=cmd.applyFixture(cup,{mode:'group',zone,group}).state
+    const snap=JSON.stringify(done)
+    const m=matches(done).find(x=>x.homeId==='switzerland'&&x.awayId==='italy')
+    const correct=x=>edits.changeResult(x,m.id,{score:[m.homeScore+1,m.awayScore]})
+    const after=correct(done)
+    assert.equal(JSON.stringify(done),snap)
+    assert.deepEqual(json(after),json(correct(json(done))))
+    assert.equal(correct(after),after)
+    assert.equal(matches(after).find(x=>x.id===m.id).homeScore,m.homeScore+1)
+    assert.ok(matches(after).some((x,i)=>x.id!==m.id&&x.ratingContext.home!==matches(done)[i].ratingContext.home))
+    const legacy=json(done)
+    for(const x of matches(legacy)){delete x.effects;delete x.ratingContext}
+    delete legacy.activeTournament.resultSequence
+    for(const state of [after,correct(legacy),edits.changeResult(json(after),m.id),
+        edits.changeResult(after,m.id,{score:[0,0]})]){
+      save.validateTimeline(json(state))
+      assert.equal(matches(state).filter(x=>x.played).length,20)
+      for(const [i,x] of matches(state).entries()){
+        if(x.id!==m.id) assert.deepEqual([x.homeScore,x.awayScore],[matches(done)[i].homeScore,matches(done)[i].awayScore])
+        assert.equal(x.goals.length,x.homeScore+x.awayScore)
+      }
+      const table=s.computeGroupStandings(groups(state)[group],state.nations,2022,'WORLD_CUP','UEFA')
+      assert.ok(table.every(row=>row.played===8))
+      const restored=s.restoreDiscipline(state.activeTournament)
+      for(const key of ['suspendedPlayerKeys','yellowCardCounts']) assert.deepEqual(restored[key],state.activeTournament[key])
+      const rolled=edits.rollbackTournament(state)
+      for(const id of groups(state)[group].nationIds){
+        assert.equal(rolled.nations[id].elo,cup.nations[id].elo)
+        if(state===after)assert.equal(rolled.nations[id].tempPrestigeBoost??0,cup.nations[id].tempPrestigeBoost??0)
+      }
+    }
+    console.log('Switzerland–Italy corrections retained all 20 matches, including repeated edits, regeneration, legacy saves and rating rollback.')
+  }
+
   // Full qualifying fields with independent edition sizes, automatic places and route membership.
   for(const [type,year,size,hosts] of [
     ['WORLD_CUP',1934,16,[]],['WORLD_CUP',1990,24,['italy','argentina']],

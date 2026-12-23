@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.37';
+export const CURRENT_APP_VERSION = 'Beta 0.8.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.8.0',date:'Dec 2026',title:'International football and alternate histories',highlights:[
+    {tag:'FIX',text:'Score changes recalculate dependent fixtures, standings, ratings and discipline without discarding unrelated scores. Annual advancement completes saved competitions without replaying completed matches.'},
+    {tag:'UI',text:'Fork and compare independent national timelines, optionally manage squads and tactics, and build competitions in the Workshop.'},
+  ]},
   {version:'Beta 0.7.37',date:'Dec 2026',title:'Senior debuts and final caps',highlights:[
     {tag:'DATA',text:'More squads use the first and last senior appearances on record. Joe Allen stays eligible for Wales through 2025 after returning from international retirement.'},
     {tag:'FIX',text:'Corrected the national teams for Houboulang Mendes, Alwin Komolong and Karel Koželuh. Linked duplicate player records in Brunei and Papua New Guinea.'},
@@ -35,6 +39,8 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
   {version:'Beta 0.7.34',date:'Dec 2026',title:'Senior international player careers',highlights:[
     {tag:'DATA',text:'Verified senior international debut and final-cap years guide national squad eligibility. Russia’s 2004 player pool includes all 32 players capped that year.'},
     {tag:'UI',text:'Nation profiles group the squad by position and show career years, records for the selected year and simulation fillers.'},
+  ]},
+
   ]},
   {version:'Beta 0.7.32',date:'Dec 2026',title:'Quicker starts and consistent hosting',highlights:[
     {tag:'UI',text:'The map, editor, archive and guide load when opened. You can retry a failed download without leaving your timeline.'},

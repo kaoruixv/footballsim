@@ -8,7 +8,9 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 const load=name=>server.ssrLoadModule('/src/engine/'+name+'.ts')
 try {
   const [s,w,ctx,cmd,schedule]=await Promise.all(['simulator','worldBuilder','simulationContext','timelineCommands','schedule'].map(load))
-  let runs=0,fictional=0
+  const {changeResult,planChange}=await load('matchChanges')
+  const {validateTimeline}=await server.ssrLoadModule('/src/save/validate.ts')
+  let runs=0,fictional=0,groupEdits=0,bracketEdits=0
   for(const [type,qual,drawMode,offset,years] of inputs)for(const year of years){
     const at=type+' '+year+' qualifying='+qual
     const initial=ctx.startTimeline(()=>w.createCustomYearState(year),year*100+offset)
@@ -35,9 +37,40 @@ try {
       assert.equal(new Set(ids).size,t.teamCount,at)
       assert.deepEqual(new Set(ids),new Set(s.getAllTournamentMatches(t,false).flatMap(m=>[m.homeId,m.awayId]).filter(Boolean)),at)
     }
+    // Exercise edits separately from the unmodified historical simulation.
+    const entry=state.activeTournament
+    const zone=entry.status==='QUALIFYING'?entry.qualificationZones.findIndex(z=>z.groups.some(g=>g.nationIds.length>2)):undefined
+    const groups=zone===undefined?entry.groups:entry.qualificationZones[zone]?.groups
+    const group=groups?.findIndex(g=>g.nationIds.length>2&&g.matches.some(m=>!m.played&&!m.awardedScore))
+    if(group>=0&&['GROUPS','QUALIFYING'].includes(entry.status)){
+      const sample=cmd.applyFixture(state,{mode:'group',group,zone}).state
+      const fixtures=x=>(zone===undefined?x.groups:x.qualificationZones[zone].groups)[group].matches
+      const before=fixtures(sample.activeTournament)
+      const target=before.find(m=>m.played&&m.stage!=='PLAYOFF'&&!planChange(sample.activeTournament,m).reason)
+      if(target){
+        const corrected=changeResult(sample,target.id,{score:target.homeScore?[0,1]:[1,0]})
+        validateTimeline(corrected)
+        const after=fixtures(corrected.activeTournament)
+        for(const m of before.filter(x=>x.stage!=='PLAYOFF'&&x!==target)){
+          const retained=after.find(x=>x.id===m.id)
+          assert.deepEqual([retained.played,retained.homeScore,retained.awayScore],[m.played,m.homeScore,m.awayScore],at)
+        }
+        groupEdits++
+      }
+    }
+    const opener=t.knockoutMatches.find(m=>m.played&&!planChange(t,m).reason)
+    if(opener){
+      const corrected=changeResult(played,opener.id,{score:opener.winnerId===opener.homeId?[0,3]:[3,0]})
+      validateTimeline(corrected)
+      assert.equal(corrected.activeTournament.status,'FINISHED',at)
+      assert.ok(corrected.activeTournament.championId,at)
+      assert.ok(corrected.activeTournament.knockoutMatches.every(m=>m.played||m.cancelled),at)
+      bracketEdits++
+    }
     runs++
   }
   assert.equal(runs,625)
   assert.equal(fictional,3)
-  console.log({runs,fictional})
+  assert.ok(groupEdits>=550&&bracketEdits>=490)
+  console.log({runs,fictional,groupEdits,bracketEdits})
 }finally{await server.close()}

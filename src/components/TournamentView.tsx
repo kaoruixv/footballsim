@@ -6,7 +6,7 @@ import {careerEditions,matchTotals,finalsOutcome} from '../engine/timelineStats'
 import {HelpText} from './FeatureHelp';
 import {QualificationRoutes} from './QualificationRoutes';
 import {leagueCutoff} from '../engine/fixedLeague';
-import {planChange,sameScore} from '../engine/matchChanges';
+import {planChange} from '../engine/matchChanges';
 import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
 import {MatchNumbers,MatchFeed} from './MatchPlayback';
@@ -774,9 +774,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     liveEditingMatch?.awayPen,
   ]);
 
-  const [confirmReset,setConfirmReset]=useState(()=>{
-    try{return localStorage.getItem('chronicle.confirmDependentReset')!=='off'}catch{return true}
-  });
   const [watching,setWatching]=useState(false);
   const [manualEditor,setManualEditor]=useState(false);
   const openMatchEditor = (match: Match) => {
@@ -803,8 +800,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
   function submitEdit(action:'save'|'stats'|'full'){
     if(!liveEditingMatch||locked||action!=='full'&&editError) return;
-    if(confirmReset&&dependent&&(action==='full'||!sameScore(liveEditingMatch,fixed))&&
-        !window.confirm(`Reset ${dependent} dependent results and reverse their recorded effects?`)) return;
     const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
     if(ok) setDirtyScore(false);
@@ -5083,14 +5078,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <option value="">Select winner by lots</option>
                   {[liveEditingMatch.homeId,liveEditingMatch.awayId].map(id=><option key={id} value={id}>{nations[id]?.name}</option>)}
                 </select>}
-                {!locked && <label className="flex items-center gap-2 text-xs text-muted">
-                  <input id="reset-preference" type="checkbox" checked={confirmReset} onChange={e=>{
-                    const value=e.target.checked;
-                    setConfirmReset(value);
-                    try{localStorage.setItem('chronicle.confirmDependentReset',value?'on':'off')}catch{/* Session only */}
-                  }}/> Ask before resetting dependent results
-                </label>}
-                {dependent>0&&<p className="text-xs text-amber-ink">Changing this result resets {dependent} dependent {dependent===1?'result':'results'} and reverses the recorded effects.</p>}
+                {!locked && dependent>0 && <p className="text-xs text-muted">
+                  Standings and ratings update automatically. Later scores stay in place unless the teams or tie-break change.
+                </p>}
               </>}
               {editError&&<p role="alert" className="text-sm text-amber-ink">{editError}</p>}
 
