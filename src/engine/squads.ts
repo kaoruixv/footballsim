@@ -221,6 +221,7 @@ export function getSquadForNation(
       name: hp.name,
       position, birthDate:hp.birthDate, sourceId:hp.sourceId, overAge:overAge(hp),
       internationalCareer:hp.internationalCareer,
+      lastRecordedCapYear:hp.capYears?.at(-1),
       source:worldCupSquad(hp)||capped(hp)?'documented':hp.source,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
       // Bulk db_ rows are synthetic squad fillers, not verified historical players.
@@ -232,9 +233,11 @@ export function getSquadForNation(
 
   for (const hp of matchingReal) {
     if (squad.length >= 25) break;
-    const pos = competitionType==='WORLD_CUP'?worldCupSquad(hp)??hp.position:hp.position;
-    const cap = pos === 'GK' ? 3 : 9;
-    if (counts[pos] < cap && (pos==='GK'||squad.length<25-Math.max(0,2-counts.GK))) {
+    const recordedPosition = competitionType === 'WORLD_CUP' ? worldCupSquad(hp) : undefined;
+    const pos = recordedPosition ?? hp.position;
+    // Official World Cup squads can exceed the simulation's outfield position quotas.
+    const belowPositionLimit = pos === 'GK' ? counts.GK < 3 : recordedPosition !== undefined || counts[pos] < 9;
+    if (belowPositionLimit && (pos==='GK'||squad.length<25-Math.max(0,2-counts.GK))) {
       pushRealPlayer(hp);
     }
   }

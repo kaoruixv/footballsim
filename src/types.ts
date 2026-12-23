@@ -72,6 +72,7 @@ export interface ActivePlayer {
   source?:PlayerSource;
   birthDate?:string;
   internationalCareer?: SeniorInternationalCareer;
+  lastRecordedCapYear?: number;
   sourceId?:string;
   overAge?:boolean;
   id: string;

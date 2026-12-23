@@ -54,6 +54,22 @@ try {
   const argentina=n.ALL_NATION_LIST.find(team=>team.id==='argentina')
   assert(getSquadForNation(argentina,2026).some(player=>player.id==='arg_messi'))
   assert(!getSquadForNation(argentina,2027).some(player=>player.id==='arg_messi'))
+  const nationsWithDatedCareers=new Set(p.HISTORICAL_PLAYERS.filter(player=>{
+    const career=player.internationalCareer
+    return career&&(career.finalCapYear??player.capYears?.at(-1)??career.debutYear)>career.debutYear
+  }).map(player=>player.nationId))
+  for(const team of n.ALL_NATION_LIST.filter(team=>!team.isHistorical)){
+    assert(nationsWithDatedCareers.has(team.id),team.id+' missing a debut and later senior cap')
+  }
+  const scotland=n.ALL_NATION_LIST.find(team=>team.id==='scotland')
+  assert(getSquadForNation(scotland,1971).some(player=>player.id==='sco_dalglish'))
+  assert(getSquadForNation(scotland,1986).some(player=>player.id==='sco_dalglish'))
+  assert(!getSquadForNation(scotland,1987).some(player=>player.id==='sco_dalglish'))
+  const britishVirginIslands=n.ALL_NATION_LIST.find(team=>team.id==='british_virgin')
+  const chalwell=getSquadForNation(britishVirginIslands,2027).find(player=>player.id==='glb_vgb_chalwell')
+  assert.equal(chalwell?.internationalCareer?.debutYear,2021)
+  assert.equal(chalwell?.lastRecordedCapYear,2026)
+  assert.equal(chalwell?.internationalCareer?.finalCapYear,undefined)
   const draw=d.getAllCuratedFinalsDraws()[0]
   assert.throws(()=>c.validateDraw({...draw,hostIds:['unknown']},'draw.ts:4'),/draw.ts:4 hosts unknown nation/)
   for(const change of [{lat:91},{lng:NaN},{city:' '},{nationId:'bad'},{capacity:-1}])

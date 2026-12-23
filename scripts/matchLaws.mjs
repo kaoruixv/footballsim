@@ -21,6 +21,7 @@ try{
  assert.equal(squad('brazil',2002,'WORLD_CUP').filter(p=>p.sourceId==='P-62722').length,1)
  for(const [id,y,pid] of [['brazil',1950,'P-28983'],['argentina',1982,'P-15637'],['mexico',1986,'P-93110'],['brazil',2002,'P-29601'],['south_africa',2002,'P-99521']])
   assert(squad(id,y,'WORLD_CUP').some(p=>p.sourceId===pid),id+' '+y)
+ assert.equal(squad('south_africa',2002,'WORLD_CUP').filter(p=>p.position==='MF').length,10)
  for(const y of [1936,1984,1988,1992,1996,2020,2021,2024,2028,2100]){
   for(const n of Object.values(state(y).nations).filter(n=>n.active)){
    const players=squad(n.id,y,'OLYMPICS')
