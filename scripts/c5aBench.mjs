@@ -67,13 +67,18 @@ for(const edition of state.editions){
 const digest=hash.digest('hex');
 const maxRssKiB=process.resourceUsage().maxRSS;
 if(flags.includes('--check')){
-  const reference={
+  // Independent C4.5 checkout (585b442) with the recorded venue fix and C0.6 packs.
+  const reference=databaseVersion==='c0-6' && engine.version==='club-c45.1' ? {
+    '2026-01-01/19/2029-06-30/background/automatic/one':'dc97f7c56bf411689e546954acf0a97bbcb6ab0f3219fdcaa5d0fdd3d25aeeca',
+    '2026-07-01/729/2029-06-30/background/automatic/one':'95b981336a374599b819ea4d341df0962b803d796e9944cb53c4818a8ef6111e',
+    '2026-01-01/19/2028-06-30/detailed/enabled/one':'60017ab2d81cb0f8e933869a31bc6b67e879b30535484d2a92c3762f28db91d4',
+  } : {
     '2026-01-01/19/2029-06-30/background/automatic/one':'f6d7c3ded9fac4f2cb8f9551cbdbcf43c1d5ff428a7daf3b24eb4a2418305773',
     '2026-01-01/19/2028-06-30/detailed/enabled/one':'deb53abb0d17c84ccc6df580b3b7c81b79bd6025370357478aa0fd38da1c5a2f',
     '2026-07-01/729/2029-06-30/background/automatic/one':'11b5a11a244f8f2a763bf4443185843db5c4eec86dc7bacae26ddb65be6a97d8',
   };
   const expected=reference[[start,seed,through,level,management,cadence].join('/')];
-  assert(expected,'No pinned 0939534 digest for this workload');
+  assert(expected,'No pinned digest for this workload');
   assert.equal(digest,expected);
 }
 let validation;

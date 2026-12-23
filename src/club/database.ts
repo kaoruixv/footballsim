@@ -185,7 +185,7 @@ export class ClubDatabase {
   }
   private async json<T>(start:Start, path:string, version=databaseVersion):Promise<T> {
     check(starts.includes(start), 'Unsupported club start date.');
-    check(version===databaseVersion || version==='c0-2' || version==='c0-3' || version==='c0-4');
+    check(version===databaseVersion || version==='c0-2' || version==='c0-3' || version==='c0-4' || version==='c0-5');
     const prefix=version===databaseVersion?'':'legacy/'+version+'/';
     const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+prefix+start+'/'+path+'.json',
       {signal:this.abort.signal});

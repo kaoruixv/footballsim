@@ -42,13 +42,25 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
         [g.home, g.away] = [g.away, g.home]
     }
   }
-  const remaining = rounds.map(r => r.filter(({ home, away }) => {
+  let remaining = rounds.map(r => r.filter(({ home, away }) => {
     const k = JSON.stringify([home, away])
     if (!historical.get(k)) return true
     historical.set(k, historical.get(k)! - 1)
     return false
   })).filter(r => r.length)
-  check(![...historical.values()].some(Boolean), 'Historical pairing outside format')
+  // A recorded venue reversal (e.g. GIB.1 in 2025-26) uses one
+  // remaining meeting. Preserve the actual hosts, dates and results.
+  if (cal.c45 && [...historical.values()].some(Boolean)) {
+    remaining = remaining.map(round => round.filter(({home,away}) => {
+      const reverse = JSON.stringify([away,home])
+      const count = historical.get(reverse) ?? 0
+      if (!count) return true
+      historical.set(reverse,count-1)
+      warning(e,'Historical home assignments differ from the balanced fixture list.')
+      return false
+    })).filter(round=>round.length)
+  }
+  check(![...historical.values()].some(Boolean), 'Historical pairing outside format '+editionKey(e))
   // An incomplete season leaves holes in many matchdays. Pack compatible
   // games together without scheduling any club twice in one round.
   const slots: { busy: Set<string>; games: Pairing[] }[] = []

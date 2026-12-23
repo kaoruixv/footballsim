@@ -104,7 +104,7 @@ try{
   assert.throws(()=>validate.validateTimeline(malformed))
   console.log('National migration, timeline independence, deterministic play, rollback and totals passed')
   const start='2026-07-01'
-  const read=p=>JSON.parse(readFileSync('public/clubs/c0-5/'+start+'/'+p+'.json'))
+  const read=p=>JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/'+p+'.json'))
   const packs=[read('core/ENG.1')]
   const settings={'ENG.1':'detailed'}
   const initial=club.create(packs,51,settings)
@@ -117,7 +117,7 @@ try{
   assert(roster.length&&roster.every(p=>p.isReal))
   const manage=(s,p)=>club.apply(s,{type:'manage',club:id,enabled:true,selection:{roster,plan:p}})
   const advance=(s,through)=>club.apply(s,{type:'advance',through})
-  // C0.5 evidence-only club on the C4 calendar, without an FC squad.
+  // C0.6 evidence-only club on the C4 calendar, without an FC squad.
   const bul=read('core/BUL.1')
   const observedId='774e170cd2d513145bf5'
   assert(!bul.clubs[observedId].profile.squad)
@@ -149,7 +149,7 @@ try{
   club.clubEngine.validate(json(corrected),start,settings)
   assert.equal(history(corrected).reports.length,history(c).reports.length)
   assert.equal(history(corrected).reports[0].goals.length,5)
-  console.log('C0.5 embedded squad, detailed replay, edits, switching and background passed')
+  console.log('C0.6 embedded squad, detailed replay, edits, switching and background passed')
   const both={...settings,'ENG.EFL':'detailed'}
   const linked=club.create([...packs,read('core/ENG.EFL')],51,both)
   const multi=advance(manage(linked,{formation:'4-3-3'}),'2027-06-01')

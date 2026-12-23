@@ -125,7 +125,7 @@ for(const [name,phase,path] of [
 const summary=starts.map((start,i)=>[start,...classes.map(grade=>rows.filter(row=>row[i+1].startsWith(grade)).length)])
 const lines=[
   '# C4.5 competition accuracy matrix','',
-  'One row for every competition code across both C0.5 starts. See [season evidence](C45-SOURCES.md) by association and [test results](C45-HANDOFF.md). Grades refer to documented regulations, independent of simulation completion.','',
+  'One row for every competition code across both C0.6 starts. See [season evidence](C45-SOURCES.md) by association and [test results](C45-HANDOFF.md). Grades refer to documented regulations, independent of simulation completion.','',
   '| Start | '+classes.join(' | ')+' |','| --- | ---: | ---: | ---: | ---: |',
   ...summary.map(row=>'| '+row.join(' | ')+' |'),'',
   '**Verified regulations** requires a complete edition rulebook, inputs and independent checks for all material paths. No whole competition meets that threshold. **Partially verified** has at least one identified official check. **Provisional** has a playable model with insufficient edition evidence. **Historical only** retains records without simulated progression. A dash means absent. A dagger means the first incomplete edition is deferred.','',

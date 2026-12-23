@@ -14,7 +14,7 @@ const requests = []
 globalThis.fetch = async (url,{signal}) => {
   signal.throwIfAborted()
   const path = new URL(url,'https://local.invalid/').pathname
-  assert.match(path,/^\/clubs\/c0-5\/2026-(01|07)-01\//)
+  assert.match(path,/^\/clubs\/c0-6\/2026-(01|07)-01\//)
   requests.push(path)
   return new Response(readFileSync('public'+path),{headers:{'content-type':'application/json'}})
 }

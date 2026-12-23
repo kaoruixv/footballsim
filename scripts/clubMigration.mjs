@@ -1,4 +1,4 @@
-// Optional cross-release check against the prepared C0.2, C0.3 or C0.4 directory.
+// Optional cross-release check against the prepared C0.2, C0.3, C0.4 or C0.5 directory.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {basename,join} from 'node:path';
@@ -6,7 +6,7 @@ import {createServer} from 'vite';
 
 const legacy=process.argv[2];
 const version=basename(legacy);
-assert(['c0-2','c0-3','c0-4'].includes(version));
+assert(['c0-2','c0-3','c0-4','c0-5'].includes(version));
 const vite=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 const original=globalThis.fetch;
 globalThis.fetch=async url=>new Response(readFileSync('public'+new URL(url,'https://local.invalid').pathname),

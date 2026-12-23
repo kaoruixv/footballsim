@@ -1,4 +1,4 @@
-"""Stage the private C0.5 research build for local use. Never copy raw inputs."""
+"""Stage the private C0.6 research build for local use. Never copy raw inputs."""
 import csv
 import sqlite3
 import hashlib
@@ -46,7 +46,7 @@ def records(name):
 
 def check(ok, where):
     if not ok:
-        raise ValueError(f'Invalid or out-of-period C0.5 data in {where}')
+        raise ValueError(f'Invalid or out-of-period C0.6 data in {where}')
 
 
 def before(day, cutoff):
@@ -100,6 +100,9 @@ review = {r[k] for r in records('crest-identity-review.csv') for k in ('requeste
 badges = unique((r['club_id'], r) for r in records('c05-badge.csv'))
 db = sqlite3.connect((src / 'club-c0.sqlite3').as_uri() + '?mode=ro', uri=True)
 db.row_factory = sqlite3.Row
+new_badges = unique((a['club_id'], a) for a in db.execute('SELECT * FROM c06_badge'))
+check(not badges.keys() & new_badges.keys(), 'duplicate badge IDs')
+badges.update(new_badges)
 copied = set()
 
 
@@ -141,7 +144,7 @@ def profile(row, start, squad):
         info['identityReview'] = True
     elif club in badges and not row['crest']:
         if club not in copied:
-            content = (src.parent / 'c05/evidence/badges' / (club+'.png')).read_bytes()
+            content = (src.parent / ('c06/badges' if club in new_badges else 'c05/evidence/badges') / (club+'.png')).read_bytes()
             check(hashlib.sha256(content).hexdigest() == badges[club]['sha256'], club)
             target = out / 'crests' / (club+'.png')
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -174,13 +177,13 @@ for start in ('2026-01-01', '2026-07-01'):
     rows = unique((r['club'], r) for r in enrichment['clubs'])
     observations = evidence(start, rows)
     additions = unique((a['club_id'], a) for a in records('c05-clubelo.csv') if a['start']==start)
-    strength = unique((a['club_id'], a) for a in db.execute('SELECT * FROM c05_strength WHERE start=?', (start,)))
+    strength = unique((a['club_id'], a) for a in db.execute('SELECT club_id,clubelo_close,ef_date,ef_rating AS ef_post,estimate AS estimated_clubelo FROM c06_strength WHERE start=?', (start,)))
     for club, a in strength.items():
         row = rows[club]
         if a['ef_post'] is not None:
             check(before(a['ef_date'], start), club)
             row.update(elofootballDate=a['ef_date'], elofootballNative=a['ef_post'],
-                       datedScaleEstimate=a['estimated_clubelo'])
+                       datedScaleEstimate=a['estimated_clubelo'] if row['providerRating'] is None else None)
         if club in additions:
             check(before(additions[club]['observed_date'], start) and int(additions[club]['elo'])==a['clubelo_close'], club)
             row.update(datedScaleEstimate=None, seasonScaleEstimate=None, simulationSeed=None, seedMethod=None)
@@ -255,7 +258,7 @@ for start in ('2026-01-01', '2026-07-01'):
 
 # A saved preview can still need earlier background packs or UEFA reserves.
 # Keep those inputs separate from new starts and exclude duplicate media.
-for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa')]:
+for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa'), ('c0-5', 'verified-c05')]:
     base = root.parent / folder / 'public' / 'clubs' / legacy
     if len(sys.argv) > 2:
         base = Path(sys.argv[2]) / legacy

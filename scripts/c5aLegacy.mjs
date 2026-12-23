@@ -10,17 +10,17 @@ async function load(root,path){
   try {return await server.ssrLoadModule(path)}
   finally {await server.close()}
 }
-const [c2='../club-c2',c3b='../club-c3b',c4='../club-c4']=process.argv.slice(2);
+const [c2='../club-c2',c3b='../club-c3b',c4='../club-c4',c05='../verified-c05']=process.argv.slice(2);
 const current=await load('.','/src/club/saves.ts');
 for(const [root,engineVersion,database] of [
-  [c2,'club-c2.1','c0-2'],[c3b,'club-c3b.1','c0-3'],[c4,'club-c4.1','c0-4'],
+  [c2,'club-c2.1','c0-2'],[c3b,'club-c3b.1','c0-3'],[c4,'club-c4.1','c0-4'],[c05,'club-c4.1','c0-5'],
 ]){
   const {clubEngine}=await load(root,'/src/engine/club/index.ts');
   assert.equal(clubEngine.version,engineVersion);
   for(const start of ['2026-01-01','2026-07-01']){
     const settings={'ENG.1':'background','ENG.2':'detailed'};
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync(
-      'public/clubs/c0-5/legacy/'+database+'/'+start+'/core/'+code+'.json')));
+      'public/clubs/c0-6/legacy/'+database+'/'+start+'/core/'+code+'.json')));
     const seed=45;
     const state=clubEngine.apply(clubEngine.create(packs,seed,settings),{type:'advance',through:'2028-06-29'});
     const original=current.create('Legacy round trip',start,packs,settings,seed);

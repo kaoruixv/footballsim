@@ -1,4 +1,4 @@
-// Run against private C0.5. Optional second checkout provides an independent
+// Run against private C0.6. Optional second checkout provides an independent
 // engine for replay of pre-C4.5 snapshots. No database fixtures are written.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -20,8 +20,16 @@ const {clubHistory}=await load('coaching')
 const {promotable}=await load('eligibility')
 await vite.close()
 const january='2026-01-01', july='2026-07-01'
-const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-5/'+start+'/'+code+'.json'))
+const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/'+code+'.json'))
 const levels=(codes,level='background')=>Object.fromEntries(codes.map(c=>[c,level]))
+
+// Gibraltar recorded the same host in both legs. Keep both without a third game.
+const gib=read(january,'core/GIB.1')
+const opened=engine.current(engine.create([gib],19,levels(['GIB.1'])),'GIB.1')
+const pair=opened.fixtures.filter(f=>f.stage==='league' &&
+  [f.home,f.away].sort().join('/')==='58347d2eec2dd5190a73/ed21ce8e7d0c86f7d61f')
+assert.equal(pair.length,2)
+assert(pair.every(f=>f.source==='historical' && f.home==='ed21ce8e7d0c86f7d61f'))
 const advance=(s,through)=>engine.apply(s,{type:'advance',through})
 const copy=s=>JSON.parse(JSON.stringify(s))
 const club=(id,association='TST')=>({id,name:id,association,elo:1500})
@@ -51,7 +59,7 @@ const blocked=new Calendar({...input,packs:[{...pack,scheduled:Array.from({lengt
 const co=blocked.open('UEFA.co','Conference','2026-27',['a','b'])
 assert.throws(()=>blocked.game(co,{home:'a',away:'b',date:'2026-07-09',stage:'Q1'}),/qualifying window/)
 
-// Reuse C0.5 annual league schedules and force the original 729 pairing.
+// Reuse C0.6 annual league schedules and force the original 729 pairing.
 // A changed draw must not silently turn the regression into a no-op.
 const annual=['FIN.1','GEO.1'].map(code=>read(january,'core/'+code))
 const fixtureCal=new Calendar({...input,start:january,date:'2026-12-01',packs:[...annual,read(january,'core/UEFA.co')]})

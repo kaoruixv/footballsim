@@ -18,7 +18,7 @@ try {
   const { engine, view } = await server.ssrLoadModule('/src/club/bridge.ts')
   assert(engine)
   for (const start of ['2026-01-01', '2026-07-01']) {
-    const read = p => JSON.parse(readFileSync(c1 + '/public/clubs/c0-5/' + start + '/' + p + '.json', 'utf8'))
+    const read = p => JSON.parse(readFileSync(c1 + '/public/clubs/c0-6/' + start + '/' + p + '.json', 'utf8'))
     const codes = ['UEFA.el', 'ENG.EFL', 'SWE.1', 'ENG.2', 'ENG.1', 'UEFA.cl', 'UEFA.co', 'ENG.3', 'ENG.4', 'ENG.5', 'SWE.2']
     if (start === '2026-01-01') codes.push('ENG.FA')
     const packs = codes.map(c => read('core/' + c))
