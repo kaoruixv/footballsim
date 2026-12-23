@@ -75,7 +75,46 @@ try {
   assert.match(rating(Object.values(p.clubs)[0],p),/ClubElo/);
   const alb=pool[jan]['ALB.1'];
   const ratings=Object.values(alb.clubs).map(c=>rating(c,alb));
-  assert(ratings.some(r=>r.includes('estimate')) && ratings.includes('Missing rating'));
+  assert(ratings.some(r=>r.includes('estimate')) && ratings.some(r=>r.includes('low confidence')));
+  assert.equal(rating({id:'missing',elo:null},alb),'Missing rating');
+  assert(!requests.some(path=>path.includes('/squad/')));
+  const {validateSquad}=await load('database.ts');
+  for(const start of starts) {
+    const ids=new Set(), clubs=new Map();
+    for(const pack of Object.values(pool[start])) {
+      for(const club of Object.values(pack.clubs)) if(club.profile.squad) clubs.set(club.id,club);
+    }
+    assert.equal(clubs.size,start===jan?473:474);
+    let senior=0;
+    for(const [id,club] of clubs) {
+      const raw=JSON.parse(readFileSync('public/clubs/c0-3/'+start+'/squad/'+id+'.json','utf8'));
+      const squad=validateSquad(raw,start,id);
+      assert.equal(!!squad.seniorRegistrations,club.profile.squad==='senior');
+      senior+=squad.seniorRegistrations?.players.length??0;
+      for(const player of squad.gameDatabase.players) {
+        assert(!ids.has(player.id),'Duplicate historical player assignment');
+        ids.add(player.id);
+      }
+    }
+    assert.equal(ids.size,start===jan?13146:13174);
+    assert.equal(senior,start===jan?455:443);
+  }
+  const team=Object.values(p.clubs).find(c=>pool[jul]['ENG.1'].clubs[c.id]);
+  await assert.rejects(db.squad(jan,team,'ENG.1',settings));
+  const detail={'ENG.1':'detailed'};
+  const [winter,again,summer]=await Promise.all([jan,jan,jul].map(start=>
+    db.squad(start,pool[start]['ENG.1'].clubs[team.id],'ENG.1',detail)));
+  assert.equal(winter,again);
+  assert.equal(requests.filter(path=>path.includes('/squad/')).length,2);
+  assert.equal(winter.seniorRegistrations.date,'2025-09-12');
+  assert.equal(summer.seniorRegistrations.date,'2026-02-05');
+  assert(!('undatedFM26' in winter));
+  assert.throws(()=>validateSquad(summer,jan,team.id));
+  assert.throws(()=>validateSquad({...summer,start:jan},jan,team.id));
+  assert.throws(()=>validateSquad(winter,jan,'other'));
+  const duplicate=structuredClone(winter);
+  duplicate.gameDatabase.players.push(duplicate.gameDatabase.players[0]);
+  assert.throws(()=>validateSquad(duplicate,jan,team.id));
   assert.throws(()=>validatePack(p,jul,p.competition));
   for (const date of [jan,jul,'2025-02-29']) {
     const bad=structuredClone(p);
@@ -91,6 +130,16 @@ try {
   const run=(start,settings)=>create('Test',start,Object.keys(settings).sort().map(k=>pool[start][k]),settings,405);
   const a=run(jan,settings);
   const b=run(jul,settingsFor(['SWE.1','SWE.2']));
+  assert.equal(a.database,'c0-3');
+  const legacy=structuredClone(run(jan,settingsFor(['ENG.EFL'])));
+  legacy.database='c0-2';
+  for(const c of Object.values(legacy.snapshot.packs[0].clubs)) delete c.profile;
+  const resumed=await saves.startSimulation(legacy,db);
+  validate(JSON.parse(JSON.stringify(resumed)));
+  assert.equal(resumed.database,'c0-2');
+  assert.deepEqual(resumed.snapshot.packs[0],legacy.snapshot.packs[0]);
+  assert(Object.values(resumed.snapshot.packs[1].clubs).every(c=>!c.profile));
+  assert.throws(()=>validate({...legacy,database:'unknown'}));
   assert.notEqual(a.id,b.id);
   assert.match(render(a),/Premier League/);
   assert.match(render(b),/Allsvenskan/);

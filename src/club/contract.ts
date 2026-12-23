@@ -1,5 +1,5 @@
-import type {Club, Command, Score, Settings} from '../engine/club'
-export type {Club, Command, Score, Settings} from '../engine/club'
+import type {Club as EngineClub, Command, Score, Settings} from '../engine/club'
+export type {Command, Score, Settings} from '../engine/club'
 // The historical clock is fixed at creation. The engine calendar can move independently.
 export const starts = ['2026-01-01', '2026-07-01'] as const;
 export type Start = typeof starts[number];
@@ -55,3 +55,15 @@ export interface ClubEngine<S> {
   date(state:S):string;
   validate(state:unknown, start:Start, settings:Settings):void;
 }
+
+export type Club = EngineClub & {profile?: {
+  crest?: 'png'|'svg'; identityReview?: boolean; squad?: 'senior'|'reference';
+  elofootballDate?: string; elofootballNative?: number; datedScaleEstimate?: number;
+  seasonScaleEstimate?: number; simulationSeed?: number; seedMethod?: 'tier_prior_only'|'results_adjusted_prior';
+}};
+type List<T> = {date:string; source:string; players:({player:string} & T)[]};
+export type Squad = {
+  start:Start; club:string;
+  seniorRegistrations?:List<{homegrown:boolean}>;
+  gameDatabase?:List<{id:string; birthDate:string; nationality:string; positions:string}>;
+};

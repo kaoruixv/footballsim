@@ -2,9 +2,9 @@ import {useEffect, useMemo, useState} from 'react';
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
 import {engine, hasFormat, requiredBackground, view} from './bridge';
-import {evidenceIndex, type ClubDatabase} from './database';
+import {databaseVersion, evidenceIndex, validClub, type ClubDatabase} from './database';
 import type {change, Timeline} from './saves';
-import {seasonId, type Club, type Edition, type Evidence, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
@@ -68,7 +68,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
-      {tab==='Clubs' && <Clubs key={level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='Clubs' && <Clubs key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;
@@ -192,33 +192,77 @@ export function Matches({edition:e,detailed,act,playable}:{edition:Edition;detai
 
 export function rating(c:Club,p:Pack) {
   if(c.elo!==null) return c.elo+' · '+(c.eloSource==='archive_snapshot'?'Archive snapshot · timing uncertain':'ClubElo'+(c.eloMarker?' · provisional':''))+' · '+c.eloDate;
+  const info=c.profile;
+  if(info?.datedScaleEstimate!=null) return info.datedScaleEstimate+' · calibrated estimate · '+info.elofootballDate;
+  if(info?.seasonScaleEstimate!=null) return info.seasonScaleEstimate+' · seasonal estimate';
+  if(info?.simulationSeed!=null) return info.simulationSeed+' · low confidence · '+
+    (info.seedMethod==='tier_prior_only'?'league prior':'results-adjusted prior');
   if(p.estimates[c.id]!=null) return p.estimates[c.id]+' · C0 estimate';
   return c.estimate!=null?'Missing rating · simulation estimate '+c.estimate:'Missing rating';
 }
 
+function Crest({club}:{club:Club}) {
+  const [failed,setFailed]=useState(false);
+  const ext=club.profile?.crest;
+  if(!failed && validClub(club.id) && (ext==='svg'||ext==='png')) {
+    return <img alt="" loading="lazy" decoding="async" width="32" height="32" className="size-8 shrink-0 object-contain"
+      src={import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/crests/'+club.id+'.'+ext} onError={()=>setFailed(true)}/>;
+  }
+  return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-xs">
+    {club.name.slice(0,2).toUpperCase()}</span>;
+}
+
+function SquadLists({data}:{data:Squad}) {
+  const senior=data.seniorRegistrations, game=data.gameDatabase;
+  return <div className="mt-3 space-y-2 text-xs">
+    <p className="text-muted">Historical sources for {data.start} · Registration at the start is unverified. Lists may overlap.</p>
+    {senior && <>
+      <strong>Premier League senior list · {senior.date} · {senior.players.length} players</strong>
+      <ul className="grid gap-1 sm:grid-cols-2">{senior.players.map((p,i)=>
+        <li key={i}>{p.player}{p.homegrown?' · Homegrown':''}</li>)}</ul>
+    </>}
+    {game && <details open={!senior}>
+      <summary className="cursor-pointer font-semibold">FC26 reference · {game.date} · {game.players.length} players</summary>
+      <ul className="mt-2 grid gap-1 sm:grid-cols-2">{game.players.map(p=>
+        <li key={p.id}>{p.player} · {p.positions} · {p.nationality} · {p.birthDate}</li>)}</ul>
+    </details>}
+  </div>;
+}
+
 function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings}) {
-  const [id,setId]=useState('');
-  const [data,setData]=useState<Evidence>();
+  const [open,setOpen]=useState<{club:Club;kind:'squad'|'observations'}>();
+  const [data,setData]=useState<Evidence|Squad>();
   const [error,setError]=useState('');
   const detailed=settings[pack.competition]==='detailed';
   const index=useMemo(()=>detailed?evidenceIndex(pack,packs):pack,[pack,packs,detailed]);
-  useEffect(()=>{
-    if(!id) return;
-    let active=true;
+  function toggle(club:Club,kind:'squad'|'observations') {
     setData(undefined);setError('');
-    db.evidence(index,id,settings).then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
+    setOpen(open?.club.id===club.id && open.kind===kind?undefined:{club,kind});
+  }
+  useEffect(()=>{
+    if(!open || !detailed) return;
+    let active=true;
+    const request=open.kind==='squad'?db.squad(pack.start,open.club,pack.competition,settings):
+      db.evidence(index,open.club.id,settings);
+    request.then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[db,index,id,settings]);
+  },[db,index,open,settings,pack,detailed]);
   return <div className="p-4">
-    <p className="mb-2 text-xs text-muted">Opening ratings · {detailed?'Player observations are incomplete and do not verify registration.':'Background mode skips player data.'}</p>
+    <p className="mb-2 text-xs text-muted">Opening ratings · {pack.start} · {detailed?'Player observations are incomplete and do not verify registration.':'Background mode skips player data.'} Crest dates unverified.</p>
     {Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><strong>{c.name}</strong> · {c.association}<p className="text-xs text-muted">{rating(c,pack)}</p></div>
-        {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={id===c.id} onClick={()=>setId(id===c.id?'':c.id)}>Player observations</button>}
+        <div className="flex items-center gap-2"><Crest club={c}/><div><strong>{c.name}</strong> · {c.association}
+          <p className="text-xs text-muted">{rating(c,pack)}</p>
+          {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}
+          {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':
+            c.profile?.squad?'Game reference only':'No dated squad available'}</p>}
+        </div></div>
+        {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
+        {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
-      {id===c.id && (error?<p role="alert">{error}</p>:data?.club===id?
-        <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen}</li>)}</ul>:
-        <p role="status">Loading observations…</p>)}
+      {open?.club.id===c.id && (error?<p role="alert">{error}</p>:data?.club===c.id?
+        'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen}</li>)}</ul>:
+        <SquadLists data={data}/>:<p role="status">Loading player data…</p>)}
     </div>)}
   </div>;
 }

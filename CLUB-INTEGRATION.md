@@ -1,5 +1,7 @@
 # C1 and C2 integration
 
+For this branch use the [C3A migration guide](CLUB-C3A.md). The C0.2 setup and browser limitations below describe the earlier integration checkpoint.
+
 Local branch `codex/club-integration` combines C1 `7961577` and C2 `55572aa` in merge commit `3e2355c`. Both came from the completed 4B revision `a63ce7f`. This is a local QA build. The private C0.2 files go into the local build output and must stay out of Git and deployment artifacts.
 
 ## Try it locally
