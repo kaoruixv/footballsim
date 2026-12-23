@@ -51,10 +51,12 @@ interface WorldMapViewProps {
   onCreateCustomCupWithNations: (nationIds: string[]) => void;
 }
 
-function historicalPartition(year: number) {
-  if (year < 1904 || (year >= 1939 && year < 1947) || year >= 1990) return undefined;
+function historicalPartition(year: number, ignoreWw2 = false) {
+  if (year < 1904 || (year >= 1945 && year < 1947) || year >= 1990) return undefined;
+  // The no-WWII timeline keeps the peacetime edition until the postwar reset.
+  const editionYear = ignoreWw2 && year >= 1938 && year < 1945 ? 1935 : year;
   const editions: Record<string, {replace: string[]; regions: Record<string, number>}> = historicalPartitions.editions;
-  const start = Object.keys(editions).map(Number).filter(Number.isFinite).reverse().find(start => start <= year);
+  const start = Object.keys(editions).map(Number).filter(Number.isFinite).reverse().find(start => start <= editionYear);
   return start === undefined ? undefined : editions[start];
 }
 
@@ -391,7 +393,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const editions = historicalPartitions.editions;
     const partitions = [
       editions[wholeIreland ? 'homeUnited' : 'homeSplit'],
-      historicalPartition(mapYear),
+      historicalPartition(mapYear, state.settings.ignoreWw2Pause),
       mapYear >= 1923 && mapYear < 1948 ? editions.mandate : undefined,
       (mapYear >= 1954 && mapYear < 1975) || mapNations.south_vietnam?.active || mapNations.north_vietnam?.active
         ? editions.vietnam : undefined,
@@ -456,6 +458,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       ['sudan', ['729', '728'], year < 2011],
       ['ethiopia', ['231', '232'], year >= 1952 && year < 1993],
     ];
+    if (year === 1945 && mapNations.ussr && !mapNations.ussr.active) {
+      // The postwar footprint predates the Soviet association's FIFA debut.
+      const sovietIsos = expandConstituents('ussr').flatMap(id => isosByNation.get(id) ?? []);
+      regionalUnions.push(['ussr', sovietIsos, sovietIsos.length > 0]);
+    }
     for (const [id, codes, applies] of regionalUnions) {
       if (!applies || codes.some(code => consumedIsos.has(code) || !geomByIso.has(code))) continue;
       const region = merge(topo as never, codes.map(code => geomByIso.get(code)) as never);

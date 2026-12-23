@@ -26,7 +26,7 @@ export function checkMapProjection() {
   for (const xy of [[-35,0],[-140,10],[-99,39],[151,-33]]) assert.deepEqual(at(xy),[]);
   // Assert ownership as well as topology: a gap-free map can give land to the wrong team.
   const starts = Object.keys(data.editions).map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
-  for (let year=1904; year<=1938; year++) {
+  for (let year=1904; year<=1944; year++) {
     const edition = data.editions[starts.find(start => start <= year)];
     const ownerAt = (xy, expected) => {
       const owners = Object.entries(edition.regions).filter(([,i]) =>
@@ -41,6 +41,19 @@ export function checkMapProjection() {
     ownerAt([29.64,46.84], year < 1918 ? 'rus_emp' : year < 1923 ? 'ukraine' : 'ussr'); // Tiraspol
     ownerAt([20.48,53.78], 'germany'); // Allenstein
     ownerAt([20.51,54.71], 'germany'); // Königsberg
+    ownerAt([20.48,54.96], 'germany'); // Cranz, on the Baltic side of East Prussia
+    ownerAt([15.58,54.173], 'germany'); // Kolberg, in Pomerania
+    ownerAt([13.40,54.45], 'germany'); // Rügen
+    ownerAt([16.373,48.208], year < 1938 ? 'austria' : 'germany'); // Vienna
+    ownerAt([27.83,43.57], year >= 1913 && year < 1940 ? 'romania' : 'bulgaria'); // Dobrich
+    ownerAt([25.97,43.90], 'romania'); // Giurgiu
+    ownerAt([25.97,43.849], 'bulgaria'); // Ruse
+    ownerAt([18.52,54.49], year < 1920 ? 'germany' : 'poland'); // Gdynia
+    if (year >= 1923) {
+      ownerAt([21.01,52.23], 'poland'); // Warsaw
+      ownerAt([24.03,49.84], 'poland'); // Lwów
+      ownerAt([18.65,54.35], 'danzig'); // Free City on the prewar map
+    }
     ownerAt([23.90,54.89], year < 1918 ? 'rus_emp' : 'lithuania'); // Kaunas
     ownerAt([25.28,54.69], year < 1918 ? 'rus_emp' : year === 1918 ? 'lithuania'
       : year === 1920 || year === 1921 ? 'central_lithuania' : 'poland'); // Vilnius
@@ -52,6 +65,10 @@ export function checkMapProjection() {
       ownerAt([22.95,40.64], 'greece');
       ownerAt([26.55,41.68], 'turkey'); // Edirne
     }
+  }
+
+  for (const year of [1938, 1940]) {
+    assert.equal(data.editions[year].regions.poland, data.editions['1935'].regions.poland);
   }
 
   for (const year of [1949, 1957]) {

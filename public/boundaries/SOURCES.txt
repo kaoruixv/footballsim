@@ -8,7 +8,7 @@ Editable data: https://github.com/kaoruixv/footballsim/tree/main/src/data/bounda
 
 The game uses representative regional boundaries at world-map scale:
 1904–1917: selected European states and the Russian Empire from the 1914 snapshot.
-1923–1938: selected Central and Eastern European states from the 1930 snapshot.
+1923–1944: selected Central and Eastern European states from the 1930 snapshot, with the 1938 Austrian annexation and the 1940 return of Southern Dobruja.
 1949–1989: East and West Germany from the BKG district boundaries of 31 December 1960.
 Elsewhere the base map uses present-day coastlines and the simulator's historical associations. Transition years, wartime occupations, small enclaves and treaty changes within a snapshot period are approximate.
 Regional unions use the base atlas for Pakistan including its eastern wing (1947–1970), Sudan before South Sudan's independence (through 2010), and Ethiopia including Eritrea (1952–1992). Transition years use the year-end arrangement.
@@ -24,7 +24,7 @@ Small-island markers use the largest island, with Trinidad island (approximately
 
 0.6.9 dissolves the Ottoman overlay into the Anatolian outline and assigns the approximate Prut–Dniester territory of Bessarabia to the Russian Empire in both pre-war snapshots.
 
-0.7.19: The Free City of Danzig uses the 1930 outline for 1920–1938 (year-end convention), as a map-only territory. https://www.un.org/unispal/en/document/auto-insert-210766
+0.7.19: The Free City of Danzig uses the 1930 outline as a map-only territory from 1920. It remains separate on the retained prewar map through 1944. https://www.un.org/unispal/en/document/auto-insert-210766
 interwarSeams.json fills two inland gaps between the 1930 Poland and 1938 Soviet layers, using the enclosed rings from their union. The boundary is approximate. Non-member land and coastlines outside the snapshots use the same Natural Earth world atlas as the base layer. Map labels do not confer team eligibility or assert sovereignty.
 
 0.7.22: Natural Earth land is drawn continuously beneath the historical borders. The interwar Italian mainland (including Istria) and Crete's coastline use Historical Basemaps 1930 and 1920 respectively. Crete is map-only before its 1913 union with Greece. The Saar outline approximates the territory using the overlap between the 1930 French and 1938 German polygons; the same approximate outline represents the postwar Saar until 1957. Base land visible between mismatched snapshots is neutral.
@@ -46,3 +46,9 @@ Original data sources: https://sgx.geodatenzentrum.de/web_public/gdz/datenquelle
 The 1960 district polygons were dissolved by association, simplified and fitted to the Natural Earth coastline. Berlin is generalized in the East German footprint. The earlier Saar overlay still uses the representative Saar outline described above.
 
 The football map groups Åland with Finland and Svalbard with Norway using the atlas outlines.
+
+The Baltic coast of German Pomerania and northern East Prussia uses the atlas land outline where the historical snapshots omit coastal land. The interwar Polish corridor and the Free City of Danzig retain their separate outlines. The northern East Prussian footprint becomes Soviet from the postwar 1945 edition. Potsdam reference: https://history.state.gov/historicaldocuments/frus1947v02/d76
+
+The 1938–1944 map incorporates Austria into Germany while preserving Poland's prewar outline for the football association map. The no-WWII setting keeps the prewar edition through 1944. These map editions omit wartime occupation lines. Anschluss reference: https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1933-1938/german-annexation-of-austria
+
+Romania and Bulgaria share the Natural Earth Danube line. The 1913–1939 editions extend Romania into Southern Dobruja using an approximation of the Bucharest boundary. The 1940 edition returns Southern Dobruja to Bulgaria under the Craiova settlement. References: https://www.mcca.org.au/assets/extras/Treaty_of_Bucharest_-_1913.pdf and https://history.state.gov/historicaldocuments/frus1940v01/d535
