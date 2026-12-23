@@ -119,11 +119,8 @@ export function getCalibratedEloForYear(
   const canonicalId = ELO_LINEAGE_MAP[nation.id] ?? nation.id;
   const baseElo = baseEloOverride ?? baseElos[canonicalId] ?? baseElos[nation.id] ?? nation.elo;
   if (year >= 2027 && Object.hasOwn(openingElo2027, nation.id)) {
-    // Preserve the central scale and compress only the tails. A hard clamp
-    // would give 18 different associations the same opening strength.
-    const raw = openingElo2027[nation.id];
-    return clampElo(raw < 1100 ? 1100 + (raw - 1100) * 0.4 :
-      raw > 2100 ? 2100 + (raw - 2100) * 0.6 : raw);
+    // The approved opening table is already on the game's Elo scale.
+    return clampElo(openingElo2027[nation.id]);
   }
   if (year >= 2026) {
     return clampElo(baseElo);

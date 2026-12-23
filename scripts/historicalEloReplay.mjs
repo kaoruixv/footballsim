@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 
 export async function checkHistoricalElo(server, createState) {
   const {getHistoricalEraTargetElo, calibrateNationsForYear, getCalibratedEloForYear, applyAnnualEloDrift, getAnnualEloPullback} = await server.ssrLoadModule('/src/data/historicalStrengths.ts');
@@ -12,22 +13,37 @@ export async function checkHistoricalElo(server, createState) {
   assert.equal(modern.length,211);
   assert.deepEqual(Object.keys(openingElo2027).sort(),modern.map(n=>n.id).sort());
   const start=createState(2027);
+  const approved = Object.fromEntries(readFileSync(new URL('./fixtures/elo-2027-approved.csv', import.meta.url), 'utf8')
+    .trim().split(/\r?\n/).slice(1).map(row=>{
+      const [id,y2022,y2026,y2027]=row.split(',');
+      return [id,[Number(y2022),Number(y2026),Number(y2027)]];
+    }));
+  assert.deepEqual(Object.keys(approved).sort(),modern.map(n=>n.id).sort());
   let previous=800;
   for(const n of modern.sort((a,b)=>openingElo2027[a.id]-openingElo2027[b.id])){
     const target=getCalibratedEloForYear(n,2027);
+    const [y2022,y2026,y2027]=approved[n.id];
+    assert.equal(getHistoricalEraTargetElo(n.id,2022),y2022,n.id+' 2022 anchor');
+    assert.equal(getHistoricalEraTargetElo(n.id,2026),y2026,n.id+' 2026 anchor');
+    assert.equal(getCalibratedEloForYear(n,2026),y2026,n.id+' 2026 lookup');
+    assert.equal(openingElo2027[n.id],y2027,n.id+' approved 2027 table');
+    assert.equal(target,y2027,n.id+' exact 2027 lookup');
     assert.ok(target>=previous && target<=2200,n.id);
     previous=target;
     assert.equal(getCalibratedEloForYear(n,2026,n.elo),n.elo,n.id);
     assert.equal(getCalibratedEloForYear(n,2030),target);
     assert.ok(Math.abs(start.nations[n.id].elo-target)<=12,n.id);
   }
-  assert.equal(getCalibratedEloForYear(baseline.england,2027),2149);
-  assert.equal(getCalibratedEloForYear(baseline.france,2027),2069);
+  assert.equal(getCalibratedEloForYear(baseline.england,2027),2024);
+  assert.equal(getCalibratedEloForYear(baseline.france,2027),2035);
   assert.equal(getCalibratedEloForYear({...baseline.france,id:'custom_unlisted'},2027,1578),1578);
   const {normalizeTimelineState}=await server.ssrLoadModule('/src/save/normalize.ts');
   start.nations.england.elo=1666;
   assert.equal(normalizeTimelineState(JSON.parse(JSON.stringify(start))).nations.england.elo,1666);
-  console.log('211 opening ratings, 2026 baseline, future targets, custom fallback and saved 2027 Elo passed');
+  for (const id of ['macau','bhutan','brunei','tonga']) {
+    assert.ok(openingElo2027[id]>openingElo2027.us_virgin,id+' versus US Virgin Islands');
+  }
+  console.log('211 approved 2022/2026/2027 ratings, future targets, custom fallback and saved 2027 Elo passed');
 
   // Exact historical observations and predecessor mappings, not modern strength proxies.
   for (const [id, year, elo] of [

@@ -114,3 +114,19 @@ The simulator permits 800–2,200 points. Clipping observations directly would t
 The 2026 base and earlier interpolation are unchanged. Later start years use the 2027 estimate until another dated baseline is available. Unlisted teams keep the previous fallback. Loading an existing save keeps its ratings, results and snapshots. Advancing into 2027 follows the existing drift rules and settings with the new target. It never replaces a played timeline with the new opening table.
 
 Run `npm run replay` to check the association IDs, monotonic conversion, bounds, 2026 isolation and a 2027 save with edited Elo.
+
+## User-approved 2022–2027 rating revision
+
+The 2027 opening table above has been superseded by the user's final
+`elo-2027-final-ratings.csv`. The 211 modern association ratings are
+already expressed on the game's scale, so the former external-rating tail
+compression is no longer applied. The usual 800–2,200 clamp and optional
+starting form swing remain. The historical CSV incorporates the user's one
+2022 anchor edit (Croatia) and ten 2026 anchor edits; earlier years are unchanged.
+The final 2027 values are the user's manual revision with only the explicitly
+accepted Denmark (1848), Bosnia and Herzegovina (1794), and Cape Verde (1675)
+recommendations. These are calibrated game ratings, not raw external observations.
+
+The independent approved-value fixture in `scripts/fixtures/elo-2027-approved.csv`
+checks all 211 associations in the historical Elo replay, including exact
+lookup results before random starting form and the preservation of existing saves.
