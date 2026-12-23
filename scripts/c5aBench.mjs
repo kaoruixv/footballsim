@@ -30,8 +30,8 @@ const {engine,ClubDatabase,generatedEntries,databaseVersion}=await loadEngine();
 
 const database=flags.find(arg=>arg.startsWith('--database='))?.split('=')[1]??databaseVersion;
 const requestedVersion=flags.find(arg=>arg.startsWith('--domestic-version='))?.split('=')[1];
-assert(database===databaseVersion || ['c0-5','c0-6'].includes(database),'Expected the current database or --database=c0-5');
-assert(requestedVersion===undefined || ['2','3','4','5'].includes(requestedVersion),'Expected --domestic-version=2 or --domestic-version=3');
+assert(database===databaseVersion || ['c0-5','c0-6'].includes(database),'Expected the current database, --database=c0-5 or --database=c0-6');
+assert(requestedVersion===undefined || ['2','3','4','5'].includes(requestedVersion),'Expected --domestic-version=2, 3, 4 or 5');
 const cataloguePath='/clubs/'+databaseVersion+'/'+start+'/';
 const dataPath=database===databaseVersion?cataloguePath:'/clubs/'+databaseVersion+'/legacy/'+database+'/'+start+'/';
 const db=new ClubDatabase();
