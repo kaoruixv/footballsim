@@ -65,7 +65,8 @@ This checklist records the baseline candidate `b87259e` and the independent
 verification of the shared-calendar change at `40e9270` detailed below.
 The [C0.9 calendar checks](#independent-verification-of-2fbd219) and the
 [final career-integrated checks](#career-integrated-c09-candidate) are recorded
-against their respective candidates.
+against their respective candidates. The [0.8.0 browser acceptance](#080-browser-acceptance)
+applies to `8053b5a` on `codex/release-080`.
 
 - [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
 - [x] Build both production packages and pass the public package check with the
@@ -94,6 +95,29 @@ against their respective candidates.
 
 Browser coverage used desktop Chrome and mobile emulation. Physical-device and
 screen-reader coverage remain unverified.
+
+### 0.8.0 candidate `8053b5a`
+
+- [x] Verify automatic score corrections in Chrome, including affected group
+  fixtures and knockout advancement, unchanged unrelated scores, workload
+  consistency, and matching reload and repeat-edit results.
+- [x] Pass the maintained Chrome acceptance suite, including `+1 Year`, mobile
+  save replay, IndexedDB recovery, both Gibraltar formats, the three national
+  Workshop copies, and the 70-competition combined timeline.
+- [x] Build both production packages. Verify the public release allowlist and
+  private asset exclusion in the files and through both local previews.
+
+Remaining coverage and clearance for this candidate
+
+- [ ] Firefox, Safari, physical mobile devices and screen readers remain
+  unverified. Chrome coverage used desktop and mobile emulation.
+- [ ] Real storage exhaustion and eviction remain unverified. Chrome exercised
+  quota rollback and denied storage through fault injection.
+- [ ] The GitHub Pages Ubuntu/Node 20 job remains unverified in this local run.
+- [ ] Repeat acceptance on a later application candidate before release. The
+  subsequent career changes on this branch are outside the `8053b5a` run.
+- [ ] Public redistribution of the private C0.9 club database and crests still
+  requires clearance. The public package excludes those assets.
 
 ## Shared Club + National calendar on C0.7
 
@@ -354,3 +378,35 @@ Use these regression gates when retesting a career-integrated candidate:
    for C0.7. Log exact candidate commit and runtime fingerprints.
 
 The candidate-specific C0.9 results above identify the checks run and their coverage.
+
+## 0.8.0 browser acceptance
+
+Independent QA ran a clean archive of
+`8053b5a0670db57bfb284a1c8b89162858793854` using the prepared private C0.9
+runtime and a fresh lockfile install. All 27 recorded checks passed, including
+19 headless Chrome runs. The sandbox returned loopback `EPERM` on the initial
+attempt. The approved local runner completed the browser suite in isolated
+profiles. The separate 0.7.38 and 0.7.39 changes fall outside this candidate.
+
+- In the maintained AFCON group test, a score correction saved without a
+  dialog. All 12 played results reopened with exactly one score changed.
+  The managed Euro group test recalculated dependent ratings and preserved
+  the other five scores and the original and projected fixture dates.
+- In the managed semifinal test, Switzerland replaced Croatia in the final
+  against England. The new final produced the champion and the other 49
+  scores stayed the same. Both managed cases preserved tournament identity,
+  match payloads and workload records across IndexedDB reload and produced
+  the same results when the original save was reimported and edited again.
+- The parked World Cup completed once on `+1 Year` with played results intact.
+  Mobile import, reload and replay passed, and the full save suite restored
+  36 editions. The shared calendar advanced to April and reopened with 70
+  competitions at 320 and 1280 CSS px. Both Gibraltar archives replayed with
+  125 and 135 fixtures, and all three national Workshop copies passed.
+- The public build contained zero private club files. The private build
+  matched all 11,660 staged club files byte for byte. Only the private preview
+  served the 11 sampled current and legacy asset paths. Vite retained its
+  large-chunk warnings.
+
+No public-package blocker surfaced within the verified scope. The
+[independent browser QA receipt](RELEASE-080-BROWSER-QA.md) records the
+commands, log locations and coverage limits.
