@@ -8,7 +8,7 @@ import {createServer} from 'vite'
 const server=root=>createServer({root,server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}})
 const vite=await server(process.cwd())
 const load=name=>vite.ssrLoadModule('/src/engine/club/'+name+'.ts')
-const {clubEngine:engine,standings,europeanOrder}=await load('index')
+const {clubEngine:engine,standings,europeanOrder,playMatch}=await load('index')
 const {clubRanks}=await load('coefficients')
 const {pathways,baseline,associationOrder}=await load('pathways')
 const {Calendar,day}=await load('calendar')
@@ -16,6 +16,7 @@ const {protectedDraw,barredPairs}=await load('draw')
 const {cardPoints}=await load('discipline')
 const {regionalPairs,italianRound}=await load('cupDraw')
 const {finishOrder,exchange,czechPlaces,promotion}=await load('progression')
+const {estonianExchange}=await load('estonia')
 const {clubHistory}=await load('coaching')
 const {promotable,senior}=await load('eligibility')
 await vite.close()
@@ -147,6 +148,7 @@ assert(!exhausted.fixtures.length && exhausted.warnings.some(w=>w.includes('12.1
 assert(!exhausted.movements.some(m=>m.club==='seventh'))
 const none=estonianRanks({blocked:['champion U21','independent','narva U21','sixth']})
 assert.equal(none.movements.length,0)
+assert(!none.fixtures.length && none.warnings.some(w=>w.includes('12.12')))
 const capped=estonianRanks({quota:true})
 assert.deepEqual(capped.fixtures.filter(f=>f.leg===1).map(f=>[f.home,f.away]),
   [['champion U21','incumbent U21'],['narva U21','s5 U21']])
@@ -176,23 +178,84 @@ for(const tier of ['POL.1','POL.2']) {
   assert(!promotable(polis,feeder,'ŁKS II Łódź','POL.1',fields))
 }
 
-// Run the real three-division dependency chain. A direct vacancy
-// cannot be awarded to fifth, but fifth may contest the playoff.
-for(const [start,year] of [[january,'2032'],[july,'2038']]){
-  const codes=['EST.1','EST.2','EST.3']
-  const state=advance(engine.create(codes.map(c=>read(start,'core/'+c)),19,levels(codes)),'2040-06-30')
-  const edition=(code,season=year)=>state.editions.find(e=>e.competition===code && e.season===season)
+// Reported 2026 sporting outcome (C45-SOURCES.md). Supply only the
+// necessary ranks and scores. Unrelated positions and licensing are outside this case.
+const estCodes=['EST.1','EST.2','EST.3']
+{
+  const packs=estCodes.map(c=>read(january,'core/'+c))
+  const cal=new Calendar({...input,start:january,date:'2026-12-31',packs,settings:levels(estCodes),
+    options:{domesticVersion:5}},(f,clubs,seed,key,options,detailed,first)=>
+    playMatch(f,clubs,seed,key,options,detailed,first,f.leg===1?{hg:2,ag:1}:{hg:5,ag:0}))
+  const id=name=>Object.values(cal.clubs).find(c=>c.name===name).id
+  const field=(i,leaders=[],bottom=[])=>{
+    const rest=Object.keys(packs[i].clubs).filter(c=>![...leaders,...bottom].includes(cal.clubs[c].name))
+    return [...leaders.map(id),...rest,...bottom.map(id)]
+  }
+  const fields=new Map([
+    ['EST.1',field(0)],['EST.2',field(1,['Welco (Tartu)'],['FC Tallinn','Nõmme Kalju U21 (Tallinn)','Maardu LM'])],
+    ['EST.3',field(2,['Trans U21 (Narva)','Levadia U19 (Tallinn)','Tammeka U21 (Tartu)','Phoenix (Jõhvi)','JK Tulevik Viljandi'])]
+  ])
+  const [upper,lower]=estCodes.slice(1).map(code=>{
+    const ids=fields.get(code)
+    const e=cal.open(code,code,'2026',ids)
+    e.complete=true
+    e.table=ids.map((club,i)=>({club,rank:i+1}))
+    return e
+  })
+  fields.set('EST.1',fields.get('EST.1').map(c=>c===id('JK Trans Narva')?id('Welco (Tartu)'):c))
+  fields.get('EST.2')[0]=id('JK Trans Narva')
+  estonianExchange(cal,lower,upper,fields)
+  assert.deepEqual(lower.promoted,['Tammeka U21 (Tartu)','Phoenix (Jõhvi)'].map(id))
+  assert.deepEqual(lower.fixtures.map(f=>[cal.clubs[f.home].name,cal.clubs[f.away].name]),
+    [['JK Tulevik Viljandi','FC Tallinn'],['FC Tallinn','JK Tulevik Viljandi']])
+  assert.equal(lower.fixtures[1].winner,id('FC Tallinn'))
+  assert(fields.get('EST.2').includes(id('FC Tallinn')))
+  assert.deepEqual(new Set(upper.movements.map(m=>m.club)),new Set(['Nõmme Kalju U21 (Tallinn)','Maardu LM'].map(id)))
+  assert(!lower.warnings.some(w=>w.includes('12.12')))
+}
+
+// Projected partial vacancies. These check the provisional fallback.
+for(const [start,seed,year] of [[january,19,2032],[july,19,2038],[july,42,2043]]){
+  const state=advance(engine.create(estCodes.map(c=>read(start,'core/'+c)),seed,levels(estCodes)),Math.max(2040,year+1)+'-06-30')
+  const edition=(code,season=year)=>state.editions.find(e=>e.competition===code && e.season===String(season))
   const names=e=>e.table.map(r=>e.clubs[r.club].name)
+  const next=names(edition('EST.2',year+1))
+  const below=names(edition('EST.3',year+1))
+  assert.equal(next.length,10)
+  assert.equal(below.length,10)
+  assert.equal(new Set([...next,...below]).size,20)
   if(start===january) {
-    assert(names(edition('EST.2','2033')).includes('JK Trans Narva'))
-    assert(names(edition('EST.3','2033')).includes('Trans U21 (Narva)'))
+    assert(next.includes('JK Trans Narva'))
+    assert(below.includes('Trans U21 (Narva)'))
+    continue
+  }
+  const lower=edition('EST.3')
+  const name=id=>lower.clubs[id].name
+  assert(lower.warnings.some(w=>w.includes('12.12')))
+  const direct=lower.promoted.map(name)
+  const ties=lower.fixtures.filter(f=>f.stage.startsWith('survival') && f.leg===2)
+  const results=ties.map(f=>[name(f.away),name(f.home),name(f.winner)])
+  if(seed===19){
+    assert.deepEqual(names(lower).slice(0,5),['Phoenix (Jõhvi)','Levadia U19 (Tallinn)','Trans U21 (Narva)',
+      'Kalev U21 (Tallinn)','Tammeka U21 (Tartu)'])
+    assert.deepEqual(direct,['Phoenix (Jõhvi)'])
+    assert.deepEqual(results,[['Tammeka U21 (Tartu)','Nõmme Kalju U21 (Tallinn)','Tammeka U21 (Tartu)']])
+    assert(next.includes('Nõmme United U21 (Tallinn)'))
+    assert(below.includes('FC Tallinn'))
   } else {
-    const lower=edition('EST.3')
-    assert(lower.warnings.some(w=>w.includes('12.12')))
-    assert.deepEqual(lower.promoted.map(id=>lower.clubs[id].name),['Phoenix (Jõhvi)'])
-    const first=lower.fixtures.find(f=>f.stage==='survival' && f.leg===1)
-    assert.equal(lower.clubs[first.home].name,'Tammeka U21 (Tartu)')
-    assert.equal(names(edition('EST.2','2039')).length,10)
+    assert.deepEqual(names(lower).slice(0,5),['Nõmme United U21 (Tallinn)','Nõmme Kalju U21 (Tallinn)',
+      'Levadia U19 (Tallinn)','Trans U21 (Narva)','JK Tabasalu'])
+    assert.deepEqual(direct,[])
+    assert.deepEqual(results,[
+      ['Nõmme United U21 (Tallinn)','Levadia U21 (Tallinn)','Nõmme United U21 (Tallinn)'],
+      ['JK Tabasalu','Phoenix (Jõhvi)','JK Tabasalu']
+    ])
+    assert(next.includes('JK Tulevik Viljandi'))
+    assert(below.includes('Nõmme Kalju U21 (Tallinn)'))
+  }
+  for(const [challenger,incumbent] of results) {
+    assert(next.includes(challenger))
+    assert(below.includes(incumbent))
   }
 }
 

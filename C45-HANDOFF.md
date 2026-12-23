@@ -11,6 +11,33 @@ Local branch `codex/club-c45` in the new `work/club-c45` worktree starts at `093
 
 January has 231 modeled domestic leagues and 37 cups. Of these, 100 can open immediately and 168 defer the opening edition. July has 176 leagues and 36 cups, 186 immediate and 26 deferred. Each start also loads all three UEFA competitions. Deferral carries supplied membership forward without inventing an opening champion or filling unknown scores. Compared with C4, ten more domestic codes have progression in January and five more in July. The two sets overlap.
 
+## C4.5.3 · Full catalogue through 30 June 2050
+
+All six C0.5 projections passed with every available entry enabled in background mode, 280 in January and 223 in July. Each run stepped through 19 May 2027, then through 30 June 2050 and checked that the next simulation date was 1 July. Fixture counts include supplied history and scheduled games in open editions. Historical-only and deferred editions keep their existing limits. Counts cover one pass of each combination.
+
+| Start | Seed | Archives | Fixtures | Movements | Qualifying games | League rollovers checked | Delays over 14 days | Max delay in days |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| January | 19 | 6,554 | 1,567,848 | 15,910 | 10,268 | 5,589 | 0 | 14 |
+| January | 729 | 6,554 | 1,567,988 | 15,884 | 10,288 | 5,589 | 0 | 14 |
+| January | 42 | 6,554 | 1,567,898 | 15,908 | 10,270 | 5,589 | 0 | 14 |
+| July | 19 | 5,134 | 1,225,039 | 14,418 | 10,286 | 4,205 | 0 | 14 |
+| July | 729 | 5,134 | 1,224,921 | 14,410 | 10,254 | 4,205 | 0 | 14 |
+| July | 42 | 5,134 | 1,224,969 | 14,425 | 10,264 | 4,205 | 0 | 14 |
+| All | — | 35,064 | 8,378,663 | 90,955 | 61,630 | 29,382 | 0 | 14 |
+
+Every completed modeled league had a next-season table. The audit reconstructs the field from movements and now fails if that table is missing. It also checks Esiliiga B direct and playoff ranks, distinct opponents, completed return legs, actual playoff promotions and vacancy warnings. Existing checks found no unexplained vacancies, forced demotion failures, duplicate admissions, malformed tables, double bookings, sub-two-day gaps in the simulation window or late qualifying rounds. Generated UEFA qualifiers stayed within two days of target and finished before September. No new engine regression surfaced. The simulation rules, save version and accuracy grades remain unchanged.
+
+### Estonian vacancy review
+
+Only two projected EST.3 editions exhausted the direct replacement list. Both occurred with the July start, and both divisions opened the following season with ten teams. The focused tests check these outcomes independently of the full run.
+
+- **Seed 19, 2038.** Phoenix took the only available direct place. Levadia U19 and the Trans and Kalev reserves could not rise. Fifth-placed Tammeka U21 beat ninth-placed Nõmme Kalju U21 under the reserve matchup rule. Eighth-placed Nõmme United U21 stayed and tenth-placed FC Tallinn dropped.
+- **Seed 42, 2043.** Nõmme United U21 earned the only available direct right, which became a reserve playoff against eighth-placed Levadia U21. Nõmme Kalju U21, Levadia U19 and Trans U21 were blocked. Fifth-placed Tabasalu faced tenth-placed Phoenix. Both challengers won. The model retained ninth-placed Tulevik.
+
+**Decision still needed.** The [EJL evidence review](C45-SOURCES.md#estonia--esiliiga-b-to-esiliiga) distinguishes the fourth-place direct limit and sixth-place playoff limit from the overall ranking rule when everyone declines. Neither projected case involved universal refusal. A new 2026 reference test verifies two replacement promotions and FC Tallinn’s playoff survival. It does not settle who receives a single unused direct place or who contests an ordinary playoff alongside a reserve tie. Keep the current warning and provisional rank-based retention until an applicable EJL ruling or a board-confirmed allocation with matching circumstances establishes both decisions. The simulator projects the 2027 rules forward.
+
+The production build, club integration, C4, C4.5 and Stage 5B checks passed. Replay matched C2, C3B, C4, C4.5.1 and C4.5.2 snapshots from both starts through June 2029. The build reported its existing chunk-size warning and Node reported unavailable localStorage during 5B. Reproduce the extended audit with `node --max-old-space-size=8192 scripts/clubExpansion.mjs --2050`. Earlier results below retain their original horizons.
+
 ## C4.5.3 · Full catalogue through 30 June 2040
 
 I ran all 280 January entries and all 223 July entries from C0.5 at background detail with seeds 19, 729 and 42. The additional seed exercises a third set of winners and fixture draws. The simulation advances through the cutoff inclusively. Counts cover every edition in each projection, including fixed results and scheduled fixtures in open editions. Deferred and historical-only entries retain their documented behavior. The totals below are across six runs and exclude earlier diagnostic attempts.
@@ -115,6 +142,7 @@ git archive 585b442 src | tar -xf - -C "$baseline"
 previous=$(mktemp -d)
 git archive 228d3c8 src | tar -xf - -C "$previous"
 npm run test:clubs:c45 -- ../verified-c05 "$baseline" "$previous"
+node --max-old-space-size=8192 scripts/clubExpansion.mjs --2050
 node scripts/clubExpansion.mjs --2040
 npm run test:clubs:expansion
 npm run test:clubs:catalogue-long
