@@ -7,11 +7,12 @@ import {startTimeline} from '../engine/simulationContext'
 import {STARTER_CUSTOM_TEMPLATES} from '../components/CustomTournamentModal'
 import {build,copyFinals} from './presets'
 import {archivedFinals,clubFormat} from './copies'
-import {catalog,snapshot} from './sources'
+import {CalendarPreview} from './CalendarPreview'
+import {catalog,snapshot,sourceDates} from './sources'
 import {plan,importTemplate,type Step} from './plan'
 import {limits,type Template} from './schema'
 import {simulate,nextEdition,type Season} from './simulate'
-import {archive,library,restore,remove,saveTemplate,type Archive} from './library'
+import {archive,library,restore,deleteEdition,deleteTemplate,saveTemplate,type Archive,type Saved} from './library'
 import {Button,Choice,Tick} from './controls'
 import {Format} from './Format'
 import {Rules,Teams} from './Settings'
@@ -28,16 +29,18 @@ export function Workshop({national,timelineId,club:original,close}:Props){
   const pool=useMemo(()=>catalog(world,club),[world,club])
   const {teams}=pool
   const start=club?.date??world.currentYear+'-06-01'
-  const [t,set]=useState(()=>{
+  function starter(){
     const ids=Object.keys(teams).filter(id=>id.startsWith(club?'c:':'n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,16)
     return build(ids.length>=4?'groups':'cup',ids,start,'My championship')
-  })
-  const [editing,link]=useState<string>()
+  }
+  const [t,set]=useState(starter)
+  const occupied=useMemo(()=>sourceDates(world,club),[world,club])
+  const [editing,link]=useState<Saved>()
   const [selected,select]=useState('s1')
   const [tab,open]=useState<typeof tabs[number]>('Format')
   const [tools,expand]=useState(false)
   const [advanced,mode]=useState(false)
-  const [undo,remember]=useState<Template[]>([])
+  const [undo,remember]=useState<{t:Template;editing?:Saved}[]>([])
   const [files,list]=useState<Awaited<ReturnType<typeof library>>>({templates:[],history:[]})
   const [record,view]=useState<Archive>()
   const [error,fail]=useState('')
@@ -47,7 +50,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
   const input=useRef<HTMLInputElement>(null)
   const heading=useRef<HTMLHeadingElement>(null)
   const source=[national?world.scenarioName+' · '+world.currentYear:'National teams · 2026',club&&club.name+' · '+club.date].filter(Boolean).join(' / ')
-  const history=files.history.filter(h=>!local||!!timelineId&&h.source.national===timelineId||!!club&&h.source.club===club.id)
+  const history=files.history.filter(h=>!local||(!timelineId&&!club)||!!timelineId&&h.source.national===timelineId||!!club&&h.source.club===club.id)
   const trophies=new Map<string,{name:string;count:number}>()
   for(const h of history)for(const title of h.trophies){
     const team=trophies.get(title.id)??{name:title.name,count:0}
@@ -59,10 +62,18 @@ export function Workshop({national,timelineId,club:original,close}:Props){
     const template=archivedFinals(x,teams)
     return template?[template]:[]
   }),[world,teams,tab])
+  function validateDraft(draft:Template){
+    const steps=plan(draft,teams)
+    // Capacity alone cannot prove that the actual seeded qualifiers will
+    // satisfy protected draws. Check those editions on a detached snapshot.
+    const needsCheck=draft.stages.some(s=>s.paths.length&&(s.separate||s.avoid?.length||s.draw==='pots'))
+    const verified=needsCheck?simulate(draft,snapshot(draft,world,club)):undefined
+    return {steps,error:'',verified}
+  }
   const preview=useMemo(()=>{
-    try{return {steps:plan(t,teams),error:''}}
-    catch(e){return {steps:[] as Step[],error:message(e)}}
-  },[t,teams])
+    try{return validateDraft(t)}
+    catch(e){return {steps:[] as Step[],error:message(e),verified:undefined}}
+  },[t,teams,world,club])
   const {steps}=preview
   const matches=steps.reduce((sum,x)=>sum+x.matches,0)
   const max=steps.reduce((sum,x)=>sum+x.maximum,0)
@@ -80,12 +91,12 @@ export function Workshop({national,timelineId,club:original,close}:Props){
   function edit(change:(draft:Template)=>void){
     const draft=structuredClone(t)
     change(draft)
-    remember([...undo.slice(-29),t])
+    remember([...undo.slice(-29),{t,editing}])
     set(draft);fail('');status('')
   }
-  function load(template:Template,id?:string){
+  function load(template:Template,id?:Saved){
     set(structuredClone(template));select(template.stages[0].id);link(id)
-    open('Format');remember([]);fail('');status(id?'Editing a saved template.':'New draft. Save to keep this template.')
+    open('Format');remember([...undo.slice(-29),{t,editing}]);fail('');status(id?'Editing a saved template.':'New draft. Save to keep this template.')
     heading.current?.scrollIntoView({block:'start'})
   }
   function save(copy=false){
@@ -93,8 +104,10 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       plan(t,teams)
       const draft=copy?{...t,name:t.name.slice(0,72)+' · Copy'}:t
       if(copy) plan(draft,teams)
-      const id=await saveTemplate(draft,copy?undefined:editing)
-      link(String(id));set(draft);list(await library());status(copy?'Duplicate saved.':'Template saved.')
+      const saved=await saveTemplate(draft,copy?undefined:editing)
+      link(saved)
+      remember(copy?[...undo.slice(-29),{t,editing}]:undo.map(step=>editing&&step.editing===editing?{...step,editing:saved}:step))
+      set(draft);list(await library());status(copy?'Duplicate saved.':'Template saved.')
     })
   }
   function download(){
@@ -109,7 +122,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       view(saved)
       status('Edition saved in Library.')
     }catch(e){
-      view({id:crypto.randomUUID(),source:origin,season,name:season.template.name,start:season.template.start,updated:Date.now(),trophies:[]})
+      view({id:'temporary-'+Date.now(),source:origin,season,name:season.template.name,start:season.template.start,updated:Date.now(),trophies:[]})
       fail('Edition played but could not be saved. Keep this page open. '+message(e))
       open('Results')
       heading.current?.scrollIntoView({block:'start'})
@@ -131,7 +144,10 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       <div className="cw-row">
         <nav aria-label="Workshop sections" className="cw-row">
           {tabs.filter(x=>x!=='Results'||record).map(x=><button key={x} aria-pressed={tab===x} className="fm-btn" disabled={x==='Results'&&!record}
-            onClick={()=>{open(x);fail('');status('')}}>{x}</button>)}
+            onClick={()=>{
+              open(x);fail('');status('')
+              if(x==='Library')run(async()=>list(await library()))
+            }}>{x}</button>)}
         </nav>
         {editor&&<div className="cw-row" role="group" aria-label="Editing mode">
           <button className="fm-btn" aria-pressed={!advanced} onClick={()=>mode(false)}>Guided</button>
@@ -144,6 +160,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
     </div>
     {editor&&<div className="cw-layout">
       <aside className="cw-section">
+        {editing&&<p>Editing {editing.template.name} · Duplicate to keep the original.</p>}
         <label>Competition name<input className="fm-control" maxLength={80} value={t.name} onChange={e=>edit(d=>d.name=e.target.value)}/></label>
         {saves.length>0&&<Choice label="Club timeline" options={{'':'National teams only',...Object.fromEntries(saves.map(s=>[s.id,s.name+' · '+s.date]))}}
           value={club?.id??''} set={id=>run(async()=>{setClub(id?await (await import('../club/saves')).resume(id):undefined)})}/>}
@@ -151,23 +168,25 @@ export function Workshop({national,timelineId,club:original,close}:Props){
           <strong>{t.teams.length} teams · {t.stages.length} stages</strong>
           {preview.error?<p role="alert">{preview.error}</p>:<>
             <h3>{matches}{max>matches?'–'+max:''} fixtures</h3>
-            <p className="cw-dates">{steps[0].start} → {steps.at(-1)!.end}</p>
+            <p className="cw-dates">{steps.map(x=>x.start).sort()[0]} → {steps.map(x=>x.end).sort().at(-1)}</p>
             {steps.map(x=><p className="cw-breakdown" key={x.stage.id}>{x.stage.name} · {x.stage.kind==='groups'?x.sizes.join(' / '):x.size} teams</p>)}
           </>}
         </div>
+        {steps.length>0&&<CalendarPreview t={t} steps={steps} teams={teams} occupied={occupied}/>}
         <div className="cw-row cw-actions">
           <Button primary disabled={!!preview.error} onClick={()=>run(async()=>{
             const hasNations=t.teams.some(e=>e.id.startsWith('n:'))
             const hasClubs=t.teams.some(e=>e.id.startsWith('c:'))
             const label=hasNations&&hasClubs?source:hasClubs?club!.name+' · '+club!.date:world.scenarioName+' · '+world.currentYear
             const origin={label,national:hasNations?timelineId:undefined,club:hasClubs?club?.id:undefined}
-            await finish(simulate(t,snapshot(t,world,club)),origin)
+            await finish(preview.verified??simulate(t,snapshot(t,world,club)),origin)
           })}><Play size={14}/>Simulate</Button>
           <Button disabled={!!preview.error} onClick={()=>save()}><Save size={14}/>{editing?'Save changes':'Save template'}</Button>
-          <Button disabled={!undo.length} onClick={()=>{set(undo.at(-1)!);remember(undo.slice(0,-1));fail('');status('')}}><Undo2 size={14}/>Undo</Button>
+          <Button disabled={!undo.length} onClick={()=>{const last=undo.at(-1)!;set(last.t);link(last.editing);remember(undo.slice(0,-1));fail('');status('')}}><Undo2 size={14}/>Undo</Button>
         </div>
         <button className="cw-more fm-btn" aria-expanded={tools} onClick={()=>expand(!tools)}>Template tools</button>
         <div className={'cw-row cw-tools'+(tools?' cw-open':'')}>
+          <Button onClick={()=>load(starter())}>New template</Button>
           <Button disabled={!!preview.error} onClick={()=>save(true)}>Duplicate</Button>
           <Button disabled={!!preview.error} onClick={download}><Download size={14}/>Export JSON</Button>
           <Button onClick={()=>input.current?.click()}><Upload size={14}/>Import JSON</Button>
@@ -176,7 +195,13 @@ export function Workshop({national,timelineId,club:original,close}:Props){
               const f=e.target.files?.[0];e.target.value=''
               if(f)run(async()=>{
                 if(f.size>limits.bytes)throw new Error('Use a template no larger than 64 KiB.')
-                load(importTemplate(await f.text(),teams))
+                const bytes=await f.arrayBuffer()
+                let raw:string
+                try{raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+                catch{throw new Error('Choose a UTF-8 JSON template.')}
+                const draft=importTemplate(raw,teams)
+                validateDraft(draft)
+                load(draft)
               })
             }}/>
         </div>
@@ -184,14 +209,14 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       </aside>
       <div className="cw-stack">
         {tab==='Format'&&<Format {...settings} steps={steps} selected={selected} select={select}/>}
-        {tab==='Teams'&&<Teams {...settings}/>}
+        {tab==='Teams'&&<Teams key={club?.id} {...settings}/>}
         {tab==='Rules'&&<Rules {...settings}/>}
         {!advanced&&<div className="cw-row">
           <Button onClick={()=>{
             open(tab==='Format'?'Teams':tab==='Teams'?'Rules':'Format')
             heading.current?.scrollIntoView({block:'start'})
           }}>{tab==='Format'?'Next · Choose teams':tab==='Teams'?'Next · Set rules':'Review format'}</Button>
-          {preview.error&&<p role="alert">{preview.error}</p>}
+          {preview.error&&<p>{preview.error}</p>}
         </div>}
       </div>
     </div>}
@@ -214,10 +239,10 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         {!files.templates.length&&<p>Save a template in Format to reuse it here.</p>}
         {files.templates.map(f=><div className="cw-row cw-file" key={f.id}>
           <strong>{f.template.name} · {f.template.teams.length} teams</strong>
-          <Button onClick={()=>load(f.template,f.id)}>Edit</Button>
+          <Button onClick={()=>load(f.template,f)}>Edit</Button>
           <Button onClick={()=>load({...f.template,name:f.template.name.slice(0,72)+' · Copy'})}>Copy</Button>
           <Button onClick={()=>{if(confirm('Delete this saved template?'))run(async()=>{
-            await remove(f.id,false);if(editing===f.id)link(undefined);list(await library())
+            await deleteTemplate(f);if(editing?.id===f.id)link(undefined);list(await library())
           })}}>Delete</Button>
         </div>)}
       </div>
@@ -234,7 +259,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
             <p>{h.trophies.map(x=>x.stage+' — '+x.name).join(' · ')}</p></div>
           <Button onClick={()=>run(async()=>{const item=await restore(h.id);if(!item)throw new Error('Edition unavailable.');view(item);open('Results')})}>Open edition</Button>
           <Button onClick={()=>{if(confirm('Delete this edition and its results?'))run(async()=>{
-            await remove(h.id,true);if(record?.id===h.id)view(undefined);list(await library())
+            await deleteEdition(h.id);if(record?.id===h.id)view(undefined);list(await library())
           })}}>Delete</Button>
         </div>)}
       </div>

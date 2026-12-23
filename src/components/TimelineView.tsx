@@ -1,3 +1,4 @@
+import {WorkshopHistory} from '../workshop/Entry'
 import React from 'react';
 import { Trophy, ScrollText, Eye } from 'lucide-react';
 import { CompetitionType, TimelineState } from '../types';
@@ -5,13 +6,14 @@ import { COMPETITION_META } from '../engine/simulator';
 import { NationFlag } from './NationFlag';
 
 interface TimelineViewProps {
+  timelineId?: string;
   state: TimelineState;
   onInspectNation: (nationId: string) => void;
   onInspectTournament: (tournamentId: string) => void;
 }
 
 export const TimelineView: React.FC<TimelineViewProps> = ({
-  state,
+  state, timelineId,
   onInspectNation,
   onInspectTournament,
 }) => {
@@ -34,6 +36,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
   return (
     <div className="space-y-4 p-4 lg:p-5">
+      <WorkshopHistory kind="national" id={timelineId}/>
       <section className="rounded-lg border border-line bg-surface p-4">
         <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
           <div className="flex items-center gap-2">

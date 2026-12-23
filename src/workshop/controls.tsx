@@ -14,5 +14,5 @@ export function Tick({label,value,set}:{label:string;value:boolean;set:(v:boolea
   return <label className="cw-check"><input type="checkbox" checked={value} onChange={e=>set(e.target.checked)}/>{label}</label>
 }
 export function Button({children,onClick,primary=false,disabled=false,title}:{children:ReactNode;onClick:()=>void;primary?:boolean;disabled?:boolean;title?:string}){
-  return <button type="button" className={'fm-btn'+(primary?' fm-btn-primary':'')} onClick={onClick} disabled={disabled} title={title}>{children}</button>
+  return <button type="button" aria-label={title} className={'fm-btn'+(primary?' fm-btn-primary':'')} onClick={onClick} disabled={disabled} title={title}>{children}</button>
 }

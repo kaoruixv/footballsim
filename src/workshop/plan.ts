@@ -1,3 +1,4 @@
+import {fixtureDate,roundLoads} from './calendar'
 import {day} from '../engine/club/calendar'
 import {check,shuffle} from '../engine/club/match'
 import {assertShape,decode,distinct,knockout,limits,type Template,type Stage,type Path} from './schema'
@@ -6,18 +7,21 @@ export type Team = {id:string; name:string; association:string; elo:number}
 export type Pool = Record<string,Team>
 export type Step = {stage:Stage; size:number; sizes:number[]; start:string; end:string; matches:number; maximum:number; draw?:string[][]}
 export const opening=(n:number)=>2**Math.ceil(Math.log2(n)-1)
-export const pools=(s:Stage,n:number)=>s.kind==='groups'?s.groups:s.kind==='playoff'?n/2:knockout(s)?opening(n):1
+export const pools=(s:Stage,n:number)=>s.kind==='groups'?s.groups:s.kind==='playoff'?Math.ceil(n/2):knockout(s)?opening(n):1
 const range=(n:number)=>Array.from({length:n},(_,i)=>i)
 export function draw(t:Template,s:Stage,ids:string[],teams:Pool){
   const entries=new Map(t.teams.map((e,i)=>[e.id,{...e,i}]))
+  const priorities=new Map(s.positions?.map((id,i)=>[id,i]))
+  const position=(id:string)=>priorities.get(id)??limits.teams+entries.get(id)!.i
+  const barred=new Set((s.avoid??[]).flatMap(([a,b])=>[a+'/'+b,b+'/'+a]))
   const region=(id:string)=>entries.get(id)!.region.trim().toLowerCase()||teams[id].association.toLowerCase()
   const pot=(id:string)=>entries.get(id)!.pot
   const count=pools(s,ids.length)
   const groups=range(count).map(()=>[] as string[])
   const capacity=groups.map((_,i)=>Math.floor(ids.length/count)+Number(i<ids.length%count))
-  const order=shuffle(ids,t.seed,s.id+'/draw')
+  const order=s.draw==='qualified'?ids.slice():shuffle(ids,t.seed,s.id+'/draw')
   if(s.draw==='seeded')order.sort((a,b)=>teams[b].elo-teams[a].elo)
-  if(s.draw==='manual'||s.draw==='ranked')order.sort((a,b)=>entries.get(a)!.i-entries.get(b)!.i)
+  if(s.draw==='manual'||s.draw==='ranked')order.sort((a,b)=>position(a)-position(b))
   if(s.draw==='regional')order.sort((a,b)=>region(a)<region(b)?-1:region(a)>region(b)?1:0)
   if(s.draw==='pots'){
     order.sort((a,b)=>pot(a)-pot(b))
@@ -30,7 +34,7 @@ export function draw(t:Template,s:Stage,ids:string[],teams:Pool){
   if(s.draw==='regional'||(s.draw==='manual'&&knockout(s)))slots.sort((a,b)=>a-b)
   // In a seeded bracket the first seeds receive the byes. Keep the best
   // remaining seeds apart and reverse the unseeded half.
-  if(knockout(s)&&(s.draw==='seeded'||s.draw==='ranked')){
+  if(knockout(s)&&(s.draw==='seeded'||s.draw==='ranked'||s.draw==='qualified')){
     const pairs=ids.length-count
     slots.splice(0,slots.length,...range(count-pairs).map(i=>i+pairs),...range(pairs),...range(pairs).reverse())
   }
@@ -41,20 +45,27 @@ export function draw(t:Template,s:Stage,ids:string[],teams:Pool){
     const id=order[i]
     for(let j=0;j<(s.draw==='manual'?1:count);j++){
       const k=(slots[i]+j)%count,group=groups[k]
-      if(group.length>=capacity[k] || group.some(b=>s.separate&&region(id)===region(b)||s.draw==='pots'&&pot(id)===pot(b)))continue
+      if(group.length>=capacity[k] || group.some(b=>barred.has(id+'/'+b)||s.separate&&region(id)===region(b)||s.draw==='pots'&&pot(id)===pot(b)))continue
       group.push(id)
       if(place(i+1))return true
       group.pop()
     }
     return false
   }
-  check(place(0),s.name+': impossible draw. Change pots, regions or manual order.')
+  check(place(0),s.name+': impossible draw. Change protected pairs, pots, regions or manual order.')
   return groups
 }
 
 // Slots name a unique place in a source's cross-group ranking. Using the
 // same ordering for every outgoing edge makes overlaps detectable before play.
 export function slots(p:Path,sizes:number[]){
+  if(p.group!==undefined){
+    check(sizes.length>1&&p.group<=sizes.length,'Choose an existing source group.')
+    check(p.through>=p.rank && p.through<=sizes[p.group-1],'Rank range exceeds group '+p.group+'.')
+    const count=p.through-p.rank+1
+    check(p.skip<count&&p.take+p.skip<=count,'Too few qualifiers in group '+p.group+'.')
+    return range(p.take||count-p.skip).map(i=>(p.rank+p.skip+i)+'/g'+p.group)
+  }
   const all:string[]=[]
   check(p.through>=p.rank && p.through<=Math.max(...sizes),'Rank range is outside the source standings.')
   for(let rank=p.rank;rank<=p.through;rank++){
@@ -85,14 +96,23 @@ export function plan(t:Template,teams:Pool):Step[] {
     sorted.push(next)
     pending.delete(next.id)
   }
+  const booked=new Map<string,string>()
+  const ready=new Map<string,string>()
+  const rankSources=new Map<string,boolean>()
   let earliest=t.start,total=0
   for(const s of sorted){
     const direct=t.teams.filter(e=>e.entry===s.id).map(e=>e.id)
-    let n=direct.length
+    let n=direct.length,after=t.start
     for(const p of s.paths){
       const source=done.get(p.from)!
+      if(ready.get(p.from)!>after)after=ready.get(p.from)!
       const selected=slots(p,source.sizes)
       for(const place of selected){
+        const rankKey=p.from+'/'+place.split('/')[0]
+        const specific=p.group!==undefined
+        check(!rankSources.has(rankKey)||rankSources.get(rankKey)===specific,
+          source.stage.name+': a group-specific place could also qualify by cross-group rank. Use one method per rank.')
+        rankSources.set(rankKey,specific)
         const id=p.from+'/'+place
         check(!used.has(id),source.stage.name+': the same finishing place qualifies twice. Adjust ranks or skip.')
         used.add(id)
@@ -103,9 +123,9 @@ export function plan(t:Template,teams:Pool):Step[] {
     require(n>=2&&n<=limits.teams,'needs 2–128 teams, currently '+n+'.')
     const ko=knockout(s),count=pools(s,n)
     if(s.kind==='groups')require(n>=count*2,'each group needs at least two teams.')
-    if(s.kind==='phase')require(n%2===0 && s.games%2===0 && s.games<n && s.legs===1 && s.draw==='random',
-      'choose an even field and an even number of games below the team count. League phases use a random single schedule.')
-    if(s.kind==='playoff')require(n%2===0,'a single playoff round needs an even field.')
+    if(s.kind==='phase')require(s.games<n && n*s.games%2===0 && s.legs===1 && s.draw==='random',
+      'games must be below the field size. An odd field needs an even number of games. Use one leg and a random draw.')
+    require(!s.avoid?.length||count>1,'protected pairs require multiple groups or opening ties.')
     require(!s.third||s.kind==='cup'&&n>=4,'third place needs a knockout with at least four teams.')
     require(!s.replay||ko&&s.legs===1,'replays need single-leg ties.')
     require(!s.awayGoals||ko&&s.legs===2,'away goals need two legs.')
@@ -134,21 +154,30 @@ export function plan(t:Template,teams:Pool):Step[] {
       if(s.draw==='pots')require(capacity(e=>e.pot)>=n,'not enough pots among possible qualifiers.')
     }
     const sizes=ko?[n]:range(count).map(i=>Math.floor(n/count)+Number(i<n%count))
-    const matches=ko?((s.kind==='cup'?n-1:n/2)+Number(s.third))*s.legs:s.kind==='phase'?n*s.games/2:
+    const matches=ko?((s.kind==='cup'?n-1:Math.floor(n/2))+Number(s.third))*s.legs:s.kind==='phase'?n*s.games/2:
       sizes.reduce((v,k)=>v+k*(k-1)/2*s.legs,0)
     const maximum=matches*(s.replay?2:1)
     total+=maximum
     require(total<=limits.fixtures,'reduce the schedule to at most '+limits.fixtures+' fixtures including possible replays.')
-    const rounds=ko?(s.kind==='cup'?Math.ceil(Math.log2(n)):1)*(s.legs+Number(s.replay)):
-      s.kind==='phase'?s.games:Math.max(...sizes.map(k=>k-1+k%2))*s.legs
+    const loads=roundLoads(s,sizes)
     const start=s.offset<0?earliest:day(t.start,s.offset)
-    require(start>=earliest,'schedule conflict. Start on or after '+earliest+' or choose automatic dates.')
-    const busyDay=s.kind==='playoff'?n/2:ko?Math.max(n-opening(n),s.kind==='cup'?Math.floor(opening(n)/2):0,s.third?2:1):
-      sizes.reduce((sum,k)=>sum+Math.floor(k/2),0)
-    const stagger=t.venues.length?Math.floor((busyDay-1)/t.venues.length):0
-    require(stagger<t.interval,'venue conflict. Add grounds or allow at least '+(stagger+1)+' days per round.')
-    const end=day(start,(rounds-1)*t.interval+stagger)
-    earliest=day(start,rounds*t.interval)
+    require(start>=after,'schedule conflict. Start on or after '+after+' to allow qualification, or use automatic dates.')
+    const venueCount=t.venues.length
+    const needed=venueCount?Math.ceil(Math.max(...loads)/venueCount):1
+    require(needed<=t.interval,'venue conflict. Add grounds or allow at least '+needed+' days per round.')
+    if(venueCount)loads.forEach((load,round)=>{
+      for(let slot=0;slot<load;slot++){
+        const date=fixtureDate(start,round,t.interval,slot,venueCount)
+        const venue=t.venues[slot%venueCount]
+        const key=date+'/'+venue
+        require(!booked.has(key),'venue conflict at '+venue+' on '+date+' with '+booked.get(key)+'.')
+        booked.set(key,s.name)
+      }
+    })
+    const end=fixtureDate(start,loads.length-1,t.interval,loads.at(-1)!-1,venueCount)
+    const next=day(start,loads.length*t.interval)
+    ready.set(s.id,next)
+    if(next>earliest)earliest=next
     const step={stage:s,size:n,sizes,start,end,matches,maximum,draw:!s.paths.length?draw(t,s,direct,teams):undefined}
     out.push(step)
     done.set(s.id,step)

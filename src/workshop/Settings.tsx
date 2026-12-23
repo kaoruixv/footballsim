@@ -1,5 +1,7 @@
 import {useState} from 'react'
 import {Button,Choice,Num,Tick,type Editor} from './controls'
+import {pools} from './plan'
+import {resizeGuided} from './presets'
 import {criteria,entry} from './schema'
 import type {catalog} from './sources'
 
@@ -8,7 +10,20 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   const [q,query]=useState('')
   const [filter,choose]=useState(t.teams[0]?.id.startsWith('c:')?'clubs':'nations')
   const [size,count]=useState(t.teams.length)
-  const [destination,target]=useState(t.stages[0].id)
+  const [stageId,target]=useState(t.stages[0].id)
+  const destination=advanced&&t.stages.some(s=>s.id===stageId)?stageId:t.stages[0].id
+  function field(update:Parameters<Editor['edit']>[0]){
+    edit(d=>{
+      update(d)
+      const selected=new Set(d.teams.map(e=>e.id))
+      for(const s of d.stages){
+        if(s.avoid)s.avoid=s.avoid.filter(pair=>pair.every(id=>selected.has(id)))
+        if(s.positions)s.positions=s.positions.filter(id=>selected.has(id))
+      }
+      d.hosts=d.hosts.filter(id=>selected.has(id))
+      if(!advanced)resizeGuided(t,d)
+    })
+  }
   const [region,area]=useState('')
   const labels=Object.fromEntries(t.stages.map(s=>[s.id,s.name]))
   const available=Object.values(teams).filter(team=>filter==='all'||(filter==='clubs'?team.id.startsWith('c:'):
@@ -16,7 +31,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   const filtered=available.filter(team=>(!region||team.association===region)&&team.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>b.elo-a.elo)
   const selected=new Set(t.teams.map(e=>e.id))
-  const remove=(id:string)=>edit(d=>{
+  const remove=(id:string)=>field(d=>{
     d.teams=d.teams.filter(x=>x.id!==id)
     d.hosts=d.hosts.filter(h=>h!==id)
   })
@@ -32,21 +47,22 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
           value={filter} set={v=>{choose(v);area('')}}/>
         <Choice label="Association" value={region} set={area} options={{'':'All associations',...Object.fromEntries(available.map(x=>[x.association,x.association]))}}/>
         <label>Search teams<input className="fm-control" type="search" value={q} onChange={e=>query(e.target.value)}/></label>
-        <Choice label="Enter at" options={labels} value={destination} set={target}/>
+        {advanced&&<Choice label="Enter at" options={labels} value={destination} set={target}/>}
       </div>
       <div className="cw-row">
         <Num label="Field size" min={2} value={size} set={count}/>
         <Button disabled={size<2||size>128||size>filtered.length||!Number.isInteger(size)}
-          onClick={()=>edit(d=>{
+          onClick={()=>field(d=>{
             d.teams=filtered.slice(0,size).map(x=>entry(x.id,destination))
             d.hosts=d.hosts.filter(id=>d.teams.some(x=>x.id===id))
           })}>Replace with top {size}</Button>
         <span>{filtered.length} available</span>
       </div>
+      {!filtered.length&&<p role="status">{filter==='clubs'&&!packs.length?'Select a saved club timeline to add clubs.':'No teams match these filters.'}</p>}
       <div className="cw-picker" aria-label="Available teams">
         {filtered.map(x=><button className="fm-btn" key={x.id} aria-pressed={selected.has(x.id)}
           disabled={!selected.has(x.id)&&selected.size>=128}
-          onClick={()=>selected.has(x.id)?remove(x.id):edit(d=>d.teams.push(entry(x.id,destination)))}>
+          onClick={()=>selected.has(x.id)?remove(x.id):field(d=>d.teams.push(entry(x.id,destination)))}>
           {selected.has(x.id)?'✓':'+'} {x.name}{managed.has(x.id)?' ★':''} · {Math.round(x.elo)}</button>)}
       </div>
     </div>
@@ -54,12 +70,21 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
       <h3>Participants · {selected.size} / 128</h3>
       <p>Manual draws use this list from top to bottom. Choose a position to move a team. A blank region uses its association.</p>
       <div className="cw-row">
+        {t.stages.filter(s=>s.draw==='pots'&&!s.paths.length).map(s=>{
+          const field=t.teams.filter(e=>e.entry===s.id)
+          const n=field.length
+          const size=pools(s,n)
+          return <Button key={s.id} disabled={!size} onClick={()=>edit(d=>{
+            const ranked=d.teams.filter(e=>e.entry===s.id).sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0))
+            ranked.forEach((e,j)=>e.pot=1+Math.floor(j/size))
+          })}>Fill pots by Elo · {s.name}</Button>
+        })}
         <Button onClick={()=>edit(d=>d.teams.sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0)))}>Sort by Elo</Button>
-        <Button onClick={()=>edit(d=>{d.teams=[];d.hosts=[]})}>Clear field</Button>
+        <Button onClick={()=>field(d=>{d.teams=[];d.hosts=[]})}>Clear field</Button>
       </div>
       {t.teams.map((e,i)=>{
         const team=teams[e.id],name=team?.name??e.id+' (missing)'
-        return <div className="cw-entry" key={e.id}>
+        return <div className="cw-entry" key={e.id} role="group" aria-label={name}>
           <div><strong>{name}{managed.has(e.id)?' ★':''}</strong><p>{team?.association} · {team?Math.round(team.elo):'Unavailable'}</p></div>
           <label>Position<select className="fm-control" aria-label={'Position of '+name} value={i} onChange={ev=>move(i,Number(ev.target.value))}>
             {t.teams.map((_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label>
@@ -102,12 +127,12 @@ export function Rules({t,edit,advanced,teams}:Editor&Catalog){
       <div className="cw-grid">{['Win','Draw','Loss'].map((label,i)=><Num key={label} label={label} value={t.points[i]}
         min={-10} max={20} set={n=>edit(d=>d.points[i]=n)}/>)}</div>
       <p>Points come first. Remaining ties use this order, then seeded lots. Head-to-head applies within a table.</p>
-      {t.order.map((key,i)=><div className="cw-row" key={key}><strong>{i+1}. {criteria[key]}</strong>
+      {t.order.map((key,i)=><div className="cw-row" key={key} role="group" aria-label={criteria[key]}><strong>{i+1}. {criteria[key]}</strong>
         <Button disabled={i===0} onClick={()=>edit(d=>d.order.splice(i-1,0,...d.order.splice(i,1)))}>Move up</Button>
         <Button onClick={()=>edit(d=>d.order.splice(i,1))}>Remove</Button></div>)}
       <div className="cw-row"><Choice label="Next criterion" options={criteria} value={item} set={setItem}/>
         <Button disabled={t.order.includes(item)} onClick={()=>edit(d=>d.order.push(item))}>Add criterion</Button></div>
-      {advanced&&<p>Dates reserve every possible replay. Each stage follows the last, including independent divisions. Set offsets in Format to leave a break.</p>}
+      {advanced&&<p>Automatic dates reserve possible replays and follow all earlier stages. Set a start day in Format to run independent stages together or leave a break.</p>}
     </div>
   </>
 }

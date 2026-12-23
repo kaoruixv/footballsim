@@ -1168,6 +1168,7 @@ export default function App() {
 
           {activeScreen === 'TIMELINE' && (
             <TimelineView
+              timelineId={timeline.summary?.id}
               state={state}
               onInspectNation={(id) => setSelectedNationId(id)}
               onInspectTournament={(id) => setArchiveTournamentId(id)}

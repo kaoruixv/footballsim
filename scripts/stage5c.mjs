@@ -1,11 +1,12 @@
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},appType:'custom'})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const json=x=>JSON.parse(JSON.stringify(x))
 try {
-  const [{build,recipes},{plan,importTemplate},{simulate,nextEdition},{stage,path},{randomFor},{snapshot,catalog},world,ctx,clubs]=await Promise.all([
+  const [{build,recipes},{plan,importTemplate},{simulate,nextEdition},{stage,path},{randomFor},{snapshot,catalog,sourceDates},world,ctx,clubs]=await Promise.all([
     'workshop/presets','workshop/plan','workshop/simulate','workshop/schema','engine/club/match','workshop/sources',
     'engine/worldBuilder','engine/simulationContext','club/saves'
   ].map(load))
@@ -13,6 +14,29 @@ try {
   const ids=Array.from({length:128},(_,i)=>'n:team'+i)
   const start='2028-02-29'
   const teams=Object.fromEntries(ids.map((id,i)=>[id,{id,name:id,elo:1200+rand(900),association:'A'+i%8}]))
+  // Complete serialized edition digests captured from the original 11d4f1c.
+  const legacy={
+    groups:'391f1f85804e2ddc8c097cfd614ff00f5d232ca4b4a587d4c717b7ee0f71097d',
+    cup:'1c1dc7674c104471041eaa4db4a99b5f0e62056528825c7f1a1a9134b426fb33',
+    league:'b3ed558788cbdef809d1b07b7b025452189e0d69f8c2c3038a4637b3e8f9a651',
+    phase:'8d6e020ff5ff6ba1df1caa97822517931e7bc1a05737af3820c3b5fa2a4da22b',
+    split:'34cc14e6e613bbf1bd58ed6ab0b04ba550a8bddc3b76e00dc1170956ed824c59',
+    divisions:'13859ac4aaef8ab94de498ff0a2ad92c7791526fd9a1cc712445affbea39d60c',
+    qualifying:'4885999541dab85917f9ad60eae8282aefd6c997574704d000077eff5ecbfbdd'
+  }
+  const oldIds=Array.from({length:16},(_,i)=>'n:t'+i)
+  const oldTeams=Object.fromEntries(oldIds.map((id,i)=>[id,{id,name:id,association:'A'+i%4,elo:1400+i}]))
+  for(const [key,digest] of Object.entries(legacy)){
+    const t=build(key,oldIds,start)
+    for(const stage of t.stages){
+      delete stage.reseed
+      if(stage.draw==='qualified')stage.draw='seeded'
+      stage.offset=-1
+    }
+    const played=simulate(importTemplate(JSON.stringify(t),oldTeams),{teams:oldTeams,plans:{},forms:{}})
+    assert.equal(createHash('sha256').update(JSON.stringify(played)).digest('hex'),digest,key)
+  }
+  console.log('All seven 11d4f1c edition digests matched.')
   const context={teams,plans:{},forms:{}}
   const preset=(recipe,n)=>build(recipe,ids.slice(0,n),start)
   const restore=t=>importTemplate(JSON.stringify(t),teams)
@@ -47,9 +71,32 @@ try {
   assert.throws(()=>importTemplate(' '.repeat(65537),teams),/64 KiB/)
   assert.throws(()=>importTemplate('{',teams),/valid JSON/)
   invalid(()=>{},/4096/,preset('league',128))
-  invalid(()=>{},/even field/,preset('phase',15))
+  invalid(t=>t.stages[0].games=3,/odd field/,preset('phase',15))
   invalid(t=>t.interval=30,/overlaps/,preset('divisions',32))
   invalid(t=>t.swaps.push({upper:'s2',lower:'s1',count:1}),/Circular/,preset('divisions',16))
+
+  const raw=JSON.stringify(preset('cup',4))
+  for(const key of ['seed','se\\u0065d'])assert.throws(()=>importTemplate('{"'+key+'":25,'+raw.slice(1),teams),/Duplicate JSON/)
+  invalid(t=>t.stages[0].avoid=[[ids[0],ids[0]]],/different participants/)
+  invalid(t=>t.stages[0].positions=[ids[0],ids[0]],/Duplicate/)
+  const parallel=preset('divisions',15)
+  const same=plan(parallel,teams)
+  assert.equal(same[0].start,same[1].start)
+  invalid(t=>{t.neutral=true;t.venues=['North','South']},/venue conflict/,parallel)
+  const paired=preset('cup',8)
+  Object.assign(paired.stages[0],{draw:'manual',positions:[ids[5],ids[2]]})
+  assert.deepEqual(plan(paired,teams)[0].draw[0],[ids[5],ids[2]])
+  invalid(t=>t.stages[0].avoid=[[ids[5],ids[2]]],/impossible draw/,paired)
+  const routes=preset('groups',17)
+  routes.stages[1].paths=[1,3].map(group=>({...path('s1',1,2),group}))
+  routes.stages.push(stage('s3','cup','Other half',[2,4].map(group=>({...path('s1',1,2),group}))))
+  const byGroup=simulate(restore(routes),context)
+  for(const [i,result] of byGroup.results.slice(1).entries()){
+    assert.deepEqual(result.field,[i,i+2].flatMap(j=>byGroup.results[0].tables[j].slice(0,2).map(r=>r.club)))
+  }
+  invalid(t=>t.stages[1].paths[0].group=4,/qualifies twice/,routes)
+  invalid(t=>delete t.stages[1].paths[0].group,/cross-group/,routes)
+  invalid(t=>t.stages[1].paths[0].group=5,/existing source group/,routes)
 
   const manual=preset('groups',19)
   manual.stages[0].draw='manual'
@@ -59,6 +106,14 @@ try {
   const bracket=plan(ranked,teams)[0].draw
   assert.deepEqual(bracket.find(g=>g.length===1),[ids[0]])
   assert.deepEqual(bracket[0],[ids[1],ids[6]])
+  const seeded=simulate(ranked,context)
+  const openingWinners=seeded.results[0].games.slice(0,3).map(x=>x.winner)
+  const semi=seeded.results[0].games[3]
+  assert.equal(semi.home,ids[0])
+  const originalName=ranked.name
+  ranked.name='Changed after simulation'
+  assert.equal(seeded.template.name,originalName)
+  assert.equal(semi.away,openingWinners.sort((a,b)=>ids.indexOf(b)-ids.indexOf(a))[0])
   const protectedField=preset('groups',32)
   protectedField.teams.forEach((e,i)=>{e.pot=1+Math.floor(i/8)})
   Object.assign(protectedField.stages[0],{draw:'pots',separate:true})
@@ -99,11 +154,60 @@ try {
     assert.equal(bracket.games.length,n-1)
     assert.equal(bracket.champion,bracket.games.at(-1).winner)
   }
-  const formats=Object.keys(recipes),total=3000
+  const {phaseSchedule,scheduledRounds,fixtureDate}=await load('workshop/calendar')
+  for(const recipe of ['league','groups','phase','cup','divisions','split','qualifying']){
+    const t=preset(recipe,17)
+    const steps=plan(t,teams)
+    const season=simulate(t,context)
+    for(const step of steps)if(step.draw){
+      const matches=season.results.find(r=>r.id===step.stage.id).games
+      let i=0
+      for(const [r,round] of scheduledRounds(step.stage,step.draw,t.seed).entries()){
+        for(const [slot,pair] of round.entries()){
+          const game=matches[i++]
+          assert.equal(pair.home,game.home)
+          assert.equal(pair.away,game.away)
+          assert.equal(game.date,fixtureDate(step.start,r,t.interval,slot,t.venues.length))
+        }
+      }
+    }
+  }
+  let schedules=0
+  for(let n=2;n<=128;n++){
+    const odd=preset('cup',n)
+    odd.stages[0].kind='playoff'
+    const r=simulate(odd,context).results[0]
+    assert.equal(r.games.length,Math.floor(n/2))
+    assert.deepEqual(r.places.flat().sort(),ids.slice(0,n).sort())
+    if(n>=3)plan(preset('phase',n),teams)
+    for(const games of new Set([1,2,3,4,7,8,n-2,n-1])){
+      if(games<1||games>=n||(games*n)%2||n*games>8192)continue
+      const rounds=phaseSchedule(ids.slice(0,n),games,823,'phase')
+      const pairs=new Set(),counts=new Map(ids.slice(0,n).map(id=>[id,[0,0]]))
+      for(const round of rounds){
+        const busy=new Set()
+        for(const {home,away} of round){
+          assert(!busy.has(home)&&!busy.has(away))
+          busy.add(home);busy.add(away)
+          pairs.add([home,away].sort().join('/'))
+          counts.get(home)[0]++
+          counts.get(away)[1]++
+        }
+      }
+      assert.equal(pairs.size,n*games/2)
+      for(const [home,away] of counts.values()){
+        assert.equal(home+away,games)
+        assert(Math.abs(home-away)<=1)
+      }
+      schedules++
+    }
+  }
+  console.log(schedules,'balanced phase schedules and 127 playoff sizes passed')
+  const formats=Object.keys(recipes),total=4000
   let games=0,away=0,kicks=0,replays=0,extra=0
   for(let i=0;i<total;i++){
     const key=formats[rand(formats.length)]
-    const count=key==='phase'?6+2*rand(16):key==='cup'?2+rand(127):key==='league'?2+rand(25):4+rand(33)
+    const count=key==='phase'?6+rand(32):key==='cup'?2+rand(127):key==='league'?2+rand(25):4+rand(33)
     const t=preset(key,count)
     t.seed=rand(0xffffffff)
     t.points=[2+rand(4),1,rand(2)-1]
@@ -188,8 +292,32 @@ try {
     const p=JSON.parse(readFileSync('public/clubs/c0-5/2026-01-01/core/'+code+'.json'))
     const timeline=clubs.create('Copy','2026-01-01',[p],{[code]:'detailed'},51)
     const copied=await clubFormat(catalog(national,timeline).packs[0],timeline.start,timeline.date)
-    assert.equal(simulate(copied,snapshot(copied,national,timeline)).results.flatMap(x=>x.games).length,expected)
+    const results=simulate(copied,snapshot(copied,national,timeline)).results
+    assert.equal(results.flatMap(x=>x.games).length,expected)
+    if(code.startsWith('UEFA.')){
+      const direct=new Set(results[0].places.slice(0,8).flat())
+      for(const g of results[2].games)assert.notEqual(direct.has(g.home),direct.has(g.away))
+    }
   }
+  const previewCalendar=sourceDates(national,{snapshot:{packs:[{scheduled:[{date:start,home:'a',away:'b'}]}]}})
+  assert(previewCalendar.has(start+'/c:a')&&previewCalendar.has(start+'/c:b'))
+  let copiedPacks=0,copyGames=0
+  for(const date of ['2026-01-01','2026-07-01']){
+    const dir='public/clubs/c0-5/'+date+'/core/'
+    for(const file of readdirSync(dir).filter(name=>name.endsWith('.json'))){
+      const pack=JSON.parse(readFileSync(dir+file))
+      const timeline={snapshot:{packs:[pack]}}
+      const pool=catalog(national,timeline)
+      const copy=await clubFormat(pool.packs[0],date,date)
+      const context=snapshot(copy,national,timeline)
+      const results=simulate(importTemplate(JSON.stringify(copy),context.teams),context).results
+      assert(results.some(r=>r.champion),file)
+      copiedPacks++
+      copyGames+=results.flatMap(r=>r.games).length
+    }
+  }
+  assert.equal(copiedPacks,433)
+  console.log({copiedPacks,copyGames})
   const july='2026-07-01'
   const read=p=>JSON.parse(readFileSync('public/clubs/c0-5/'+july+'/'+p+'.json'))
   const p=read('core/ENG.1'),id=Object.keys(p.clubs)[0]

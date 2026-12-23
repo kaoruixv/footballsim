@@ -1,3 +1,4 @@
+import {getAllTournamentMatches} from '../engine/simulator'
 import type {TimelineState} from '../types'
 import type {Timeline} from '../club/saves'
 import {getSquadForNation} from '../engine/squads'
@@ -52,4 +53,26 @@ export function snapshot(t:Template,world:TimelineState,club?:Timeline):Context 
     }
   }
   return structuredClone(context)
+}
+
+// Only known, dated fixtures in live source competitions can be compared.
+// A clash is advisory because workshop commands never advance those calendars.
+export function sourceDates(world:TimelineState,club?:Timeline){
+  const dates=new Set<string>()
+  function add(date:string|undefined,prefix:string,home:string|null,away:string|null){
+    if(!date)return
+    for(const id of [home,away])if(id)dates.add(date+'/'+prefix+id)
+  }
+  for(const t of [world.activeTournament,...world.ongoingTournaments??[]]){
+    if(t)for(const f of getAllTournamentMatches(t))if(!f.played)add(f.fixtureDate,'n:',f.homeId,f.awayId)
+  }
+  const state=club?.snapshot.simulation?.state
+  if(state){
+    for(const edition of state.editions)if(!edition.complete){
+      for(const f of edition.fixtures)if(!f.score)add(f.date,'c:',f.home,f.away)
+    }
+  }else if(club){
+    for(const p of club.snapshot.packs)for(const f of p.scheduled??[])add(f.date,'c:',f.home,f.away)
+  }
+  return dates
 }

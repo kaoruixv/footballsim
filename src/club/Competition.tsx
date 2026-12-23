@@ -1,4 +1,4 @@
-import {Workshop} from '../workshop/Entry'
+import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
@@ -79,6 +79,7 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
       {tab==='Clubs' && <Clubs state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;

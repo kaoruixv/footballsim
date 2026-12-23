@@ -34,16 +34,43 @@ async function transaction<T>(stores:string[],write:boolean,task:(tx:IDBTransact
 }
 export async function library(){
   const templates:Saved[]=await transaction(['templates'],false,tx=>tx.objectStore('templates').getAll())
-  const history:RecordLine[]=await transaction(['history'],false,tx=>tx.objectStore('history').getAll())
+  const history=await summaries()
   return {templates:templates.sort((a,b)=>b.updated-a.updated),history:history.sort((a,b)=>b.updated-a.updated)}
 }
-export function saveTemplate(template:Template,id:string=crypto.randomUUID()){
-  return transaction(['templates'],true,tx=>tx.objectStore('templates').put({id,updated:Date.now(),template}))
+export function summaries():Promise<RecordLine[]>{
+  return transaction(['history'],false,tx=>tx.objectStore('history').getAll())
 }
-export function remove(id:string,season:boolean){
-  return transaction(season?['history','seasons']:['templates'],true,tx=>{
-    if(season)tx.objectStore('seasons').delete(id)
-    return tx.objectStore(season?'history':'templates').delete(id)
+
+// Check the version in the same write transaction. An old tab cannot
+// replace someone else's edits or recreate a deleted template.
+export async function saveTemplate(template:Template,previous?:Saved):Promise<Saved>{
+  const next={id:previous?.id??crypto.randomUUID(),updated:Math.max(Date.now(),(previous?.updated??0)+1),template}
+  if(previous)await replace(previous,next)
+  else await transaction(['templates'],true,tx=>tx.objectStore('templates').add(next))
+  return next
+}
+async function replace(previous:Saved,next?:Saved){
+  const db=await open()
+  try{
+    await new Promise<void>((resolve,reject)=>{
+      const tx=db.transaction('templates','readwrite')
+      const store=tx.objectStore('templates')
+      const read=store.get(previous.id)
+      tx.onabort=()=>reject(tx.error??new Error('This template changed in another tab. Duplicate your draft or reopen it from Library.'))
+      tx.oncomplete=()=>resolve()
+      read.onsuccess=()=>{
+        if(read.result?.updated!==previous.updated){tx.abort();return}
+        if(next)store.put(next)
+        else store.delete(previous.id)
+      }
+    })
+  }finally{db.close()}
+}
+export const deleteTemplate=(saved:Saved)=>replace(saved)
+export function deleteEdition(id:string){
+  return transaction(['history','seasons'],true,tx=>{
+    tx.objectStore('seasons').delete(id)
+    return tx.objectStore('history').delete(id)
   })
 }
 export async function archive(season:Season,source:Origin){

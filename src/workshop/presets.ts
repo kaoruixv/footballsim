@@ -27,17 +27,17 @@ export function build(recipe:Recipe,ids:string[],start:string,name:string=recipe
     case 'cup':t.stages=[stage('s1','cup','Cup')];break
     case 'league':
       t.neutral=false
-      t.stages=[{...stage('s1','league'),legs:2}]
+      t.stages=[{...stage('s1','league'),legs:n>64?1:2}]
       break
     case 'phase':{
-      const byes=n>=24?8:n>=12?4:2
+      const byes=n>=24?8:n>=12?4:n>=4?2:1
       const field=Math.min(n-byes,byes*2)
       const phase=stage('s1','phase')
       phase.draw='random'
-      phase.games=Math.min(8,2*Math.floor((n-1)/2))
+      phase.games=Math.min(8,Math.max(1,2*Math.floor((n-1)/2)))
       t.neutral=false
-      t.stages=[phase,{...stage('s2','playoff','Playoffs',[path('s1',byes+1,byes+field)]),legs:2},
-        stage('s3','cup','Knockout',[path('s1',1,byes),path('s2',1,Math.floor(field/2))])]
+      t.stages=[phase,{...stage('s2','playoff','Playoffs',[path('s1',byes+1,byes+field)]),draw:'qualified',legs:2},
+        {...stage('s3','cup','Knockout',[path('s1',1,byes),path('s2',1,Math.ceil(field/2))]),draw:'qualified'}]
       break
     }
     case 'split':{
@@ -52,7 +52,7 @@ export function build(recipe:Recipe,ids:string[],start:string,name:string=recipe
       t.neutral=false
       t.frequency=1
       t.teams.slice(Math.ceil(n/2)).forEach(e=>e.entry='s2')
-      t.stages=[stage('s1','league','First division'),stage('s2','league','Second division')]
+      t.stages=[stage('s1','league','First division'),{...stage('s2','league','Second division'),offset:0}]
       t.swaps=[{upper:'s1',lower:'s2',count:n>=12?2:1}]
       break
     }
@@ -83,4 +83,31 @@ export function copyFinals(source:CustomTournamentTemplate,pool:Pool){
   t.rated=source.affectRatings!==false
   t.hosts=(source.manualHostIds??[]).map(id=>'n:'+id).filter(id=>ids.includes(id))
   return t
+}
+
+// Resize only an unmodified guided structure. Never overwrite hand-wired
+// paths, group counts, custom entries or advancement choices.
+export function resizeGuided(previous:Template,draft:Template){
+  const structure=(t:Template)=>JSON.stringify([
+    t.stages.map(s=>[s.id,s.kind,s.groups,s.paths]),t.swaps
+  ])
+  for(const recipe of Object.keys(recipes) as Recipe[]){
+    const before=build(recipe,previous.teams.map(e=>e.id),previous.start)
+    if(structure(before)!==structure(previous))continue
+    const original=new Map(before.teams.map(e=>[e.id,e.entry]))
+    if(!previous.teams.every(e=>original.get(e.id)===e.entry))continue
+    const next=build(recipe,draft.teams.map(e=>e.id),draft.start)
+    draft.stages.forEach((s,i)=>{
+      const old=before.stages[i],fresh=next.stages[i]
+      s.paths=fresh.paths
+      s.groups=fresh.groups
+      if(s.games===old.games)s.games=fresh.games
+      if(s.third===old.third)s.third=fresh.third
+      if(s.legs===old.legs)s.legs=fresh.legs
+    })
+    draft.teams.forEach((e,i)=>e.entry=next.teams[i].entry)
+    draft.swaps=next.swaps
+    return true
+  }
+  return false
 }

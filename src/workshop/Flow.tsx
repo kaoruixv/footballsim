@@ -59,7 +59,7 @@ export function Flow({t,steps,current,select,labels}:Props){
         const count=t.teams.filter(e=>e.entry===x.id).length
         return <button key={x.id} type="button" data-stage={x.id} aria-pressed={x===current} onClick={()=>select(x.id)}>
           <span>{count>0&&<small>{count} direct entries</small>}
-            {x.paths.map((p,j)=><small key={j}>↳ {labels[p.from]} · #{p.rank}{p.rank!==p.through?'–'+p.through:''}{p.skip?' · skip '+p.skip:''}{p.take?' · take '+p.take:''}</small>)}</span>
+            {x.paths.map((p,j)=><small key={j}>↳ {labels[p.from]}{p.group?' · Group '+p.group:''} · #{p.rank}{p.rank!==p.through?'–'+p.through:''}{p.skip?' · skip '+p.skip:''}{p.take?' · take '+p.take:''}</small>)}</span>
           <strong>{x.name}</strong>
           <span>{kinds[x.kind]}{info?' · '+info.size+' teams · '+info.matches+' games':''}</span>
           {info&&<span>{info.start} → {info.end}</span>}

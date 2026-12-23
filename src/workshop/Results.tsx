@@ -1,17 +1,25 @@
-import {useState} from 'react'
+import {useMemo,useState} from 'react'
+import {playerTotals} from '../engine/management'
 import {Trophy} from 'lucide-react'
 import {MatchSheets} from '../components/TeamEditor'
 import {Button,Choice} from './controls'
 import type {Archive} from './library'
 
-export function Results({record,next,replay,load}:{record:Archive;next:()=>void;replay:()=>void;load:()=>void}){
+export function Results({record,next,replay,load}:{record:Archive;next?:()=>void;replay?:()=>void;load?:()=>void}){
   const {template:t,initial,final,results,movements}=record.season
   const teams=final.teams
-  const [id,select]=useState(results.at(-1)!.id)
+  const [id,select]=useState(results.find(x=>x.champion)?.id??results.at(-1)!.id)
+  const [team,watch]=useState('')
   const [limit,show]=useState(50)
   const r=results.find(x=>x.id===id)!
   const names=Object.fromEntries(t.stages.map(s=>[s.id,s.name]))
-  const games=results.flatMap(x=>x.games)
+  const games=useMemo(()=>results.flatMap(x=>x.games),[results])
+  const reports=useMemo(()=>games.flatMap(g=>g.players?[g.players]:[]),[games])
+  const participants=[...new Set(reports.flatMap(report=>Object.keys(report.lineups)))]
+  const [playerTeam,pick]=useState(participants[0]??'')
+  const players=useMemo(()=>playerTotals(playerTeam,reports),[playerTeam,reports])
+  const fixtures=team?r.games.filter(g=>g.home===team||g.away===team):r.games
+  const outgoing=results.flatMap(other=>other.qualifiers.filter(q=>q.from===id).map(q=>({to:other.id,ids:q.ids})))
   const stats=Object.values(teams).sort((a,b)=>b.elo-a.elo).map(team=>{
     let wins=0,draws=0,losses=0,goals=0,against=0
     for(const g of games)if(g.home===team.id||g.away===team.id){
@@ -32,31 +40,43 @@ export function Results({record,next,replay,load}:{record:Archive;next:()=>void;
       {results.map(x=>x.champion&&<h3 key={x.id}><Trophy size={18}/>{names[x.id]} · {teams[x.champion].name}</h3>)}
       <p>{games.length} matches · {stats.reduce((a,b)=>a+b.goals,0)} goals · {games.filter(g=>g.score?.kicks).length} shootouts</p>
       {movements.map(m=><p key={m.id}>{m.up?'↑ Promoted':'↓ Relegated'} · {teams[m.id].name} → {names[m.to]}</p>)}
-      <div className="cw-row">
+      {next&&replay&&load&&<div className="cw-row">
         {!!t.frequency&&<Button primary onClick={next}>Simulate next edition</Button>}
         <Button onClick={replay}>Replay seed</Button>
         <Button onClick={load}>Copy to editor</Button>
-      </div>
+      </div>}
+      {reports.length>0&&<details><summary>Player statistics · {reports.length} tracked matches</summary>
+        <p>Player totals cover matches with an active plan on at least one side.</p>
+        <Choice label="Player statistics team" options={Object.fromEntries(participants.map(id=>[id,teams[id].name]))} value={playerTeam} set={pick}/>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Player totals"><table>
+          <thead><tr>{['Player','Apps','Starts','Min','Goals','Assists','YC','RC','Awards'].map(key=><th key={key}>{key}</th>)}</tr></thead>
+          <tbody>{players.map((row,i)=><tr key={i}><td>{row.name}</td><td>{row.apps}</td><td>{row.starts}</td><td>{row.minutes}</td>
+            <td>{row.goals}</td><td>{row.assists}</td><td>{row.yellow}</td><td>{row.red}</td><td>{row.awards}</td></tr>)}</tbody>
+        </table></div>
+      </details>}
       <details><summary>Team statistics & Elo</summary>
         <p>Match scores before penalties. Elo is local to this series.</p>
-        <div className="cw-scroll"><table><thead><tr>{['Team','W','D','L','GF','GA','Elo','±'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Team totals"><table><thead><tr>{['Team','W','D','L','GF','GA','Elo','±'].map(h=><th key={h}>{h}</th>)}</tr></thead>
           <tbody>{stats.map(x=><tr key={x.id}><td>{x.name}</td><td>{x.wins}</td><td>{x.draws}</td><td>{x.losses}</td>
             <td>{x.goals}</td><td>{x.against}</td><td>{Math.round(x.elo)}</td><td>{Math.round(x.elo-initial.teams[x.id].elo)}</td></tr>)}</tbody></table></div>
       </details>
     </section>
     <section className="cw-section">
-      <Choice label="Stage results" value={id} options={names} set={v=>{select(v);show(50)}}/>
+      <Choice label="Stage results" value={id} options={names} set={v=>{select(v);show(50);watch('')}}/>
       {r.qualifiers.map((q,i)=><p key={i}>From {names[q.from]} · {q.ids.map(id=>teams[id].name).join(', ')}</p>)}
+      {outgoing.map((q,i)=><p key={i}>Advance to {names[q.to]} · {q.ids.map(id=>teams[id].name).join(', ')}</p>)}
       {r.tables.map((table,i)=><div key={i}>
         {r.tables.length>1&&<h3>Group {i+1}</h3>}
-        <div className="cw-scroll"><table><thead><tr>{['Team','P','W','D','L','GF','GA','GD','Carry','Pts'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label={names[id]+' table '+(i+1)}><table><thead><tr>{['Team','P','W','D','L','GF','GA','GD','Carry','Pts'].map(h=><th key={h}>{h}</th>)}</tr></thead>
           <tbody>{table.map(x=><tr key={x.club}><td>{x.rank}. {teams[x.club].name}</td><td>{x.played}</td><td>{x.won}</td><td>{x.drawn}</td>
             <td>{x.lost}</td><td>{x.gf}</td><td>{x.ga}</td><td>{x.gd}</td><td>{x.adjustment}</td><td><strong>{x.points}</strong></td></tr>)}</tbody></table></div>
       </div>)}
       {r.tables.length!==1&&<details><summary>{r.tables.length?'Cross-group order':'Finishing order'}</summary>
         {r.places.map((ids,j)=><p key={j}>#{j+1} · {ids.map(id=>teams[id].name).join(' · ')}</p>)}</details>}
-      <h3>Fixtures · {r.games.length}</h3>
-      {r.games.slice(0,limit).map(g=>{
+      <h3>Fixtures · {fixtures.length}</h3>
+      <Choice label="Show fixtures for" value={team} set={v=>{watch(v);show(50)}}
+        options={{'':'All teams',...Object.fromEntries(r.field.map(id=>[id,teams[id].name]))}}/>
+      {fixtures.slice(0,limit).map(g=>{
         const score=g.score!,first=g.firstLeg?r.games.find(x=>x.id===g.firstLeg)?.score:undefined
         return <div key={g.id} className="cw-game">
           <p>{g.date} · {g.label}{g.tie&&t.stages.find(s=>s.id===r.id)?.legs===2?' · Leg '+g.leg:''} · {g.ground}</p>
@@ -66,7 +86,7 @@ export function Results({record,next,replay,load}:{record:Archive;next:()=>void;
           {g.players&&<MatchSheets report={g.players} names={teams}/>}
         </div>
       })}
-      {r.games.length>limit&&<Button onClick={()=>show(limit+50)}>More fixtures</Button>}
+      {fixtures.length>limit&&<Button onClick={()=>show(limit+50)}>More fixtures</Button>}
     </section>
   </>
 }

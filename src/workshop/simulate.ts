@@ -1,5 +1,5 @@
-import {day} from '../engine/club/calendar'
-import {leaguePhase,roundRobin,standings} from '../engine/club/formats'
+import {fixtureDate,scheduledRounds} from './calendar'
+import {standings} from '../engine/club/formats'
 import {check,playMatch,randomFor} from '../engine/club/match'
 import type {Fixture,Row} from '../engine/club/types'
 import type {ClubPlan} from '../engine/club/players'
@@ -29,6 +29,7 @@ export function simulate(template:Template,initial:Context):Season {
       const sizes=steps.find(x=>x.stage.id===p.from)!.sizes
       const ids=slots(p,sizes).map(slot=>{
         const [rank,index]=slot.split('/').map(Number)
+        if(p.group)return source(p.from).tables[p.group-1][rank-1].club
         return places[rank-1][index]
       })
       return {from:p.from,ids}
@@ -42,16 +43,13 @@ export function simulate(template:Template,initial:Context):Season {
       result.places=bracket(s,groups,play,final.teams).map(id=>[id])
     }else{
       const prior=s.carry==='reset'?[]:source(s.paths[0].from).tables[0]
-      const schedules=groups.map(ids=>s.kind==='phase'?leaguePhase(ids,s.games,template.seed,s.id):roundRobin(ids,s.legs))
       const games=groups.map(()=>[] as Game[])
-      for(let r=0;r<Math.max(...schedules.map(list=>list.length));r++){
-        schedules.forEach((rounds,i)=>{
-          for(const pair of rounds[r]??[]){
-            const title=(groups.length>1?'Group '+(i+1)+' · ':'')+'Matchday '+(r+1)
-            games[i].push(play(pair.home,pair.away,r,title))
-          }
-        })
-      }
+      scheduledRounds(s,groups,template.seed).forEach((round,r)=>{
+        for(const {table,home,away} of round){
+          const title=(groups.length>1?'Group '+(table+1)+' · ':'')+'Matchday '+(r+1)
+          games[table].push(play(home,away,r,title))
+        }
+      })
       result.tables=groups.map((ids,i)=>{
         const adjustments=Object.fromEntries(prior.filter(row=>ids.includes(row.club)).map(row=>
           [row.club,s.carry==='half'?Math.floor(row.points/2):row.points]))
@@ -66,7 +64,7 @@ export function simulate(template:Template,initial:Context):Season {
     ...source(m.upper).places.slice(-m.count).map(([id])=>({id,to:m.lower,up:false})),
     ...source(m.lower).places.slice(0,m.count).map(([id])=>({id,to:m.upper,up:true}))
   ])
-  return {template,initial,results,final,movements}
+  return {template:structuredClone(template),initial:structuredClone(initial),results,final,movements}
 }
 
 export function nextEdition(season:Season){
@@ -99,7 +97,7 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
     const slot=usage.get(round)??0
     usage.set(round,slot+1)
     const venue=t.venues[slot%t.venues.length]
-    const date=day(step.start,round*t.interval+(venue?Math.floor(slot/t.venues.length):0))
+    const date=fixtureDate(step.start,round,t.interval,slot,t.venues.length)
     const home=a,away=b
     const id=s.id+'-'+(games.length+1)
     const advantage=s.neutral?0:t.neutral?Number(t.hosts.includes(a))-Number(t.hosts.includes(b)):1
@@ -142,6 +140,13 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
 
 function bracket(s:Stage,opening:string[][],play:ReturnType<typeof matchRunner>,teams:Pool){
   let pairs=opening,round=0
+  // Opening byes occupy the last slots. Restore seed order before folding
+  // the bracket, otherwise seed 1 can meet seed 2 immediately after a bye.
+  const seeded=s.reseed&&['ranked','seeded','qualified'].includes(s.draw)
+  const order=[...opening.filter(g=>g.length===1).flat(),
+    ...opening.filter(g=>g.length===2).map(g=>g[0]),
+    ...opening.filter(g=>g.length===2).reverse().map(g=>g[1])]
+  const rank=new Map(order.map((id,index)=>[id,index]))
   const eliminated:string[]=[]
   let bronze:string[]=[]
   while(pairs.length){
@@ -173,6 +178,7 @@ function bracket(s:Stage,opening:string[][],play:ReturnType<typeof matchRunner>,
     if(s.kind==='playoff')return [...winners,...losers]
     if(winners.length===2&&s.third)bronze=losers
     else eliminated.unshift(...losers.sort((a,b)=>teams[b].elo-teams[a].elo))
+    if(seeded)winners.sort((a,b)=>rank.get(a)!-rank.get(b)!)
     pairs=Array.from({length:winners.length/2},(_,i)=>[winners[i],winners[winners.length-1-i]])
     round++
   }

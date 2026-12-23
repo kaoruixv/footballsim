@@ -1,3 +1,4 @@
+import {DrawOptions} from './DrawOptions'
 import {Flow} from './Flow'
 import {useState} from 'react'
 import {ArrowDown,ArrowUp,Plus,Trash2,GitBranch} from 'lucide-react'
@@ -28,7 +29,11 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
   function add(link:boolean){
     let index=t.stages.length+1
     while(t.stages.some(x=>x.id==='s'+index))index++
-    const x=stage('s'+index,kind,kinds[kind]+' '+index,link?[path(s.id,1,2)]:[])
+    const assigned=t.stages.flatMap(x=>x.paths.filter(p=>p.from===s.id))
+    let first=1
+    while(assigned.some(p=>p.rank<=first&&p.through>=first))first++
+    const last=s.kind==='groups'&&s.groups>1?first:first+1
+    const x=stage('s'+index,kind,kinds[kind]+' '+index,link?[path(s.id,first,last)]:[])
     if(kind==='phase')x.draw='random'
     edit(d=>d.stages.push(x))
     select(x.id)
@@ -52,9 +57,10 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
     <div className="cw-section">
       <h3>Choose a format</h3>
       <p>Apply a fresh stage layout to your {t.teams.length} teams. You can undo this change.</p>
-      {!advanced&&<p>After changing the field size, choose a format again to resize groups and qualification paths.</p>}
+      {!advanced&&<p>Guided layouts resize with your field. Custom paths stay as you set them. Split leagues, divisions and qualifiers need at least four teams.</p>}
       <div className="cw-row">{(Object.keys(recipes) as Recipe[]).map(k=>
-        <Button key={k} onClick={()=>recipe(k)}>{recipes[k]}</Button>)}</div>
+        <Button key={k} disabled={t.teams.length<({cup:2,league:2,groups:2,phase:3,split:4,divisions:4,qualifying:4})[k]}
+          onClick={()=>recipe(k)}>{recipes[k]}</Button>)}</div>
     </div>
     <div className="cw-section">
       <h3><GitBranch size={17}/> Stage flow</h3>
@@ -89,7 +95,9 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
         {advanced&&s.kind!=='playoff'&&(s.kind!=='groups'||s.groups===1)&&!t.stages.some(x=>x.paths.some(p=>p.from===s.id))&&
           <Tick label="Award trophy" value={s.trophy} set={trophy=>change({trophy})}/>}
         {ko&&<>
-          <Tick label="Extra time" value={s.extra} set={extra=>change({extra})}/>
+          {advanced&&s.kind==='cup'&&['ranked','qualified','seeded'].includes(s.draw)&&
+            <Tick label="Reseed after each round" value={!!s.reseed} set={reseed=>change({reseed})}/>}
+          <Tick label="Extra time"  value={s.extra} set={extra=>change({extra})}/>
           <Tick label="Penalties" value={s.penalties} set={penalties=>change({penalties})}/>
           {s.legs===2?<Tick label="Away goals after 90′" value={s.awayGoals} set={awayGoals=>change({awayGoals})}/>:
             <Tick label="Replay draws once" value={s.replay} set={replay=>change({replay})}/>}
@@ -97,9 +105,13 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
         </>}
         {advanced&&(ko||s.kind==='groups')&&<Tick label="Separate regions in opening draw" value={s.separate} set={separate=>change({separate})}/>}
       </div>
+      {s.kind==='phase'&&<p>Each team plays different opponents. Odd fields need an even game count. Home and away totals differ by at most one.</p>}
+      {s.kind==='playoff'&&<p>A single round advances the winners, including one bye for an odd field.</p>}
+      {advanced&&(ko||s.kind==='groups')&&<DrawOptions t={t} s={s} teams={teams} change={change}/>}
       {ko&&!s.penalties&&<p>Remaining ties go to the higher pre-match Elo, then the home side.</p>}
+      {s.draw==='qualified'&&<p>Direct entrants come first, then qualifiers in path order. Higher seeds face lower seeds.</p>}
       {s.draw==='ranked'&&<p>Set seeds by list position in Teams. The first teams receive any byes.</p>}
-      {s.draw==='manual'&&<p>Set order in Teams. {ko?'Adjacent teams face each other. Byes come last.':'Teams go to groups 1, 2, 3 and back to 1 in turn.'}</p>}
+      {s.draw==='manual'&&<p>Set order in Teams or override it for this stage in Advanced mode. {ko?'Adjacent teams face each other. Byes come last.':'Teams go to groups 1, 2, 3 and back to 1 in turn.'}</p>}
       {s.draw==='pots'&&<p>Assign pots in Teams. At most one member of each pot per opening tie or group.</p>}
       {s.draw==='regional'&&<p>Teams from the same region are placed together where space allows.</p>}
       {step?.draw&&(ko||s.kind==='groups')&&<details><summary>Preview opening draw</summary>
@@ -110,8 +122,21 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
         <p>{direct} direct entries. Rank ranges apply to each group. Compare equal ranks by points per game, then tiebreakers per game. Skip the first results or take the best few. Take 0 for all remaining teams.</p>
         {s.paths.map((p,j)=>{
           const set=(patch:Partial<typeof p>)=>edit(d=>Object.assign(d.stages[i].paths[j],patch))
-          return <div key={j} className="cw-path">
-            <Choice label="From stage" value={p.from} options={labels} set={from=>set({from})}/>
+          const source=t.stages.find(x=>x.id===p.from)
+          const count=source?.kind==='groups'?Math.min(64,Math.max(0,source.groups)):0
+          return <div key={j} role="group" aria-label={'Path '+(j+1)+' into '+s.name} className="cw-path">
+            <Choice label="From stage" value={p.from} options={labels} set={from=>edit(d=>{
+              const route=d.stages[i].paths[j]
+              route.from=from
+              delete route.group
+            })}/>
+            {(count>1||p.group!==undefined)&&<Choice label="Source group" value={String(p.group??0)}
+              options={{0:'All groups',...Object.fromEntries(Array.from({length:count},(_,k)=>[k+1,'Group '+(k+1)]))}}
+              set={v=>edit(d=>{
+                const route=d.stages[i].paths[j]
+                if(Number(v))route.group=Number(v)
+                else delete route.group
+              })}/>}
             <Num label="First rank" min={1} value={p.rank} set={rank=>set({rank})}/>
             <Num label="Last rank" min={1} value={p.through} set={through=>set({through})}/>
             <Num label="Skip" value={p.skip} set={skip=>set({skip})}/>
@@ -120,7 +145,7 @@ export function Format({t,edit,advanced,steps,teams,selected,select}:Props){
           </div>
         })}
         {t.stages.length>1&&<Button onClick={()=>change({paths:[...s.paths,path(t.stages.find(x=>x!==s)!.id)]})}>Add qualification path</Button>}
-        <p>Example for four best thirds — first and last rank 3, skip 0, take 4. Playoff winners occupy the first half of the places in draw order.</p>
+        <p>Choose a source group for a fixed place, or all groups for wildcards. Example for four best thirds — first and last rank 3, skip 0, take 4. Playoff winners and byes come first in draw order.</p>
       </>}
     </section>
     {advanced&&<Movement t={t} edit={edit} advanced={advanced}/>}

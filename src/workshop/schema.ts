@@ -2,15 +2,18 @@ import {check} from '../engine/club/match'
 import {validDate} from '../engine/club/calendar'
 
 export const kinds = {groups:'Group stage', league:'Round robin', phase:'League phase', cup:'Knockout', playoff:'Playoff round'}
-export const draws = {seeded:'Seed by Elo', ranked:'Seed by list position', random:'Random', manual:'Manual order', pots:'Custom pots', regional:'Regional'}
+export const draws = {seeded:'Seed by Elo', ranked:'Seed by list position', qualified:'Seed by entry path', random:'Random', manual:'Manual order', pots:'Custom pots', regional:'Regional'}
 export const criteria = {gd:'Goal difference', gf:'Goals scored', won:'Wins', headPoints:'Head-to-head points',
   headAwayGoals:'Head-to-head away goals',awayWins:'Away wins',headGd:'Head-to-head difference', headGoals:'Head-to-head goals', awayGoals:'Away goals', oppPoints:'Opponent points'}
 export const limits = {teams:128, stages:12, fixtures:4096, bytes:65536}
 export type Kind = keyof typeof kinds
 export type Entry = {id:string; entry:string; pot:number; region:string}
-export type Path = {from:string; rank:number; through:number; skip:number; take:number}
+export type Path = {from:string; group?:number; rank:number; through:number; skip:number; take:number}
 export type Swap = {upper:string; lower:string; count:number}
 export type Stage = {
+  reseed?:boolean
+  avoid?:[string,string][]
+  positions?:string[]
   id:string; name:string; kind:Kind; paths:Path[]; groups:number; games:number
   legs:1|2; draw:keyof typeof draws; separate:boolean; awayGoals:boolean
   trophy:boolean; neutral:boolean; third:boolean; replay:boolean; extra:boolean; penalties:boolean
@@ -36,11 +39,12 @@ const list=(rule:Rule,min:number,max:number):Rule=>(v,p)=>{
   check(Array.isArray(v) && v.length>=min && v.length<=max,p+' requires '+min+'–'+max+' entries.')
   v.forEach((item,i)=>rule(item,p+'['+(i+1)+']'))
 }
-function record<T>(fields:Record<keyof T,Rule>):Rule {
+function record<T>(fields:Record<keyof T,Rule>,optional:(keyof T)[]=[]):Rule {
   return (v,p)=>{
     check(v && typeof v==='object' && Object.getPrototypeOf(v)===Object.prototype,p+' must be an object.')
     for(const k of Object.keys(v))check(Object.hasOwn(fields,k),p+' contains an unsupported field.')
     for(const k in fields){
+      if(optional.includes(k)&&!Object.hasOwn(v,k))continue
       check(Object.hasOwn(v,k),p+' is missing '+k+'.')
       fields[k]((v as T)[k],p+'.'+k)
     }
@@ -56,8 +60,9 @@ const shape=record<Template>({
     id:key,name:label(48),kind:oneOf(Object.keys(kinds)),groups:integer(1,64),games:size,legs:oneOf([1,2]),
     draw:oneOf(Object.keys(draws)),separate:flag,awayGoals:flag,trophy:flag,neutral:flag,third:flag,replay:flag,extra:flag,penalties:flag,
     offset:integer(-1,5000),carry:oneOf(['reset','half','full']),
-    paths:list(record<Path>({from:key,rank:size,through:size,skip:integer(0,127),take:integer(0,128)}),0,24)
-  }),1,limits.stages),
+    reseed:flag,avoid:list(list(key,2,2),0,128),positions:list(key,0,limits.teams),
+    paths:list(record<Path>({from:key,group:integer(1,64),rank:size,through:size,skip:integer(0,127),take:integer(0,128)},['group']),0,24)
+  },['avoid','positions','reseed']),1,limits.stages),
   swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11)
 })
 export function distinct(values:string[],label:string){
@@ -73,6 +78,17 @@ export function assertShape(value:unknown):asserts value is Template {
   distinct(t.venues.map(v=>v.trim().toLowerCase()),'venue')
   distinct(t.hosts,'host')
   distinct(t.order,'tiebreaker')
+  const members=new Set(t.teams.map(e=>e.id))
+  for(const s of t.stages){
+    if(s.positions){
+      distinct(s.positions,'draw position')
+      check(s.positions.every(id=>members.has(id)),s.name+' has a draw position for a missing participant.')
+    }
+    if(s.avoid?.length){
+      distinct(s.avoid.map(pair=>pair.slice().sort().join('/')),'protected pairing')
+      check(s.avoid.every(([a,b])=>a!==b&&members.has(a)&&members.has(b)),s.name+' requires two different participants in each protected pair.')
+    }
+  }
   check(t.hosts.every(id=>t.teams.some(e=>e.id===id)),'Each host must be a participant.')
   check(t.neutral || (!t.hosts.length && !t.venues.length),'Choose central grounds to use hosts or named venues.')
   check(t.points[0]>t.points[1] && t.points[1]>=t.points[2],'Win points must exceed draw points. Draws cannot earn less than losses.')
@@ -81,13 +97,26 @@ export function decode(raw:string):Template {
   check(new TextEncoder().encode(raw).length<=limits.bytes,'Use a template no larger than 64 KiB.')
   let value:unknown
   try { value=JSON.parse(raw) } catch {throw new Error('This file is not valid JSON.')}
+  // JSON.parse keeps only the last occurrence. Inspect the original member
+  // names too, including escaped spellings, before accepting the definition.
+  const objects:Set<string>[]=[]
+  for(const token of raw.matchAll(/"(?:\\.|[^"\\])*"(\s*:)?|[{}]/g)){
+    if(token[0]==='{')objects.push(new Set())
+    else if(token[0]==='}')objects.pop()
+    else if(token[1]){
+      const name=JSON.parse(token[0].slice(0,-token[1].length))
+      const seen=objects.at(-1)!
+      check(!seen.has(name),'Duplicate JSON field. Each property must occur only once.')
+      seen.add(name)
+    }
+  }
   assertShape(value)
   return value
 }
 export const knockout=(s:Stage)=>s.kind==='cup'||s.kind==='playoff'
 export const entry=(id:string,stage='s1'):Entry=>({id,entry:stage,pot:1,region:''})
 export function stage(id:string,kind:Kind,name=kinds[kind],paths:Path[]=[]):Stage {
-  return {id,name,kind,paths,groups:2,games:4,legs:1,draw:'seeded',separate:false,awayGoals:false,trophy:true,neutral:false,third:false,
+  return {id,name,kind,paths,groups:2,games:4,legs:1,draw:'seeded',reseed:true,separate:false,awayGoals:false,trophy:true,neutral:false,third:false,
     replay:false,extra:true,penalties:true,carry:'reset',offset:-1}
 }
 export const path=(from:string,rank=1,through=rank,take=0,skip=0):Path=>({from,rank,through,take,skip})
