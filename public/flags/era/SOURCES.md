@@ -67,3 +67,20 @@ Drawings distributed by [Hata](https://github.com/johnmorrisdotca/hata). Individ
 - pt-kingdom.svg — [Portuguese monarchy, blue and white with crowned arms](https://github.com/SuperHeraut/Sw2ka2-gxi3cw2/blob/12650b770a9b988c07f8d7a9bd1eb1cb6d33614b/img/flags/pt/pt_1830.svg).
 - bj-peoples.svg — [Flag Heritage Foundation, Benin](https://www.flagheritagefoundation.org/download/signa_mundi/english/africa_west/Benin.pdf), 1975–1990.
 - sd-independence.svg — [Sudan, 1956–1970](https://commons.wikimedia.org/wiki/File:Flag_of_Sudan_(1956-1970).svg).
+
+## Additional historical artwork
+
+The Wikimedia Commons SVGs below are public domain except for the credited 1967 Bulgarian drawing.
+
+- Afghanistan, October 1978 to April 1980, 1980–1987, and 1987–1992. [Khalq flag](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%281978%E2%80%931980%29.svg), [Democratic Republic flag](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%281980%E2%80%931987%29.svg), [Republic flag](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%281987%E2%80%931992%29.svg), [Encyclopaedia Iranica](https://www.iranicaonline.org/articles/flags-ii/)
+- Albania, 1946–1992. [People's Republic flag](https://commons.wikimedia.org/wiki/File:Flag_of_Albania_%281946%E2%80%931992%29.svg)
+- Angola uses the same independence flag from 1975 onward. [Artwork](https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg), [Angolan national symbols](https://www.angola.org/en/angola/simbolos-nacionais)
+- Bulgaria, 1948–1967, 1967–1971, and 1971–1990. The 1967 drawing is by Scroch and is distributed unmodified under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [1948 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria_%281948%E2%80%931967%2C_3-2%29.svg), [1967 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria_%281967%E2%80%931971%29.svg), [1971 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria_%281971%E2%80%931990%2C_3-2%29.svg)
+- Congo-Brazzaville, 1970–1991. [People's Republic flag](https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_the_Congo.svg), [1991 official gazette](https://www.sgg.cg/JO/1991/congo-jo-1991-01-sp.pdf#page=9)
+- East Germany uses its emblem flag as a team identifier from 1949. The emblem was officially added to the national flag in October 1959. [1959 East German statute](https://www.gvoon.de/art/dokumente/1959/gesetzblatt-gbl-ddr-teil-1-1959/pdf/gesetzblatt-gbl-ddr-teil-1-1959-seite_691.pdf#page=1)
+- Gold Coast uses the colonial Blue Ensign with the elephant and palm badge. [Artwork](https://commons.wikimedia.org/wiki/File:Flag_of_the_Gold_Coast_%281877%E2%80%931957%29.svg), [Flag Institute reference](https://flaginstitute.org/wp-content/uploads/2022/11/ICV27-D5-Poels.pdf#page=3)
+- Hungary shows the Rákosi flag for the full 1956 season because it was in use for most of that year. The plain tricolour returns from 1957. [Flags of the World](https://www.crwflags.com/fotw/flags/hu_h.html)
+- Mongolia, 1945–1992. [People's Republic flag](https://commons.wikimedia.org/wiki/File:Flag_of_the_Mongolian_People%27s_Republic_%281945%E2%80%931992%29.svg)
+- Mozambique, 1975 to April 1983. [Independence flag](https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique_%281975%E2%80%931983%29.svg)
+- Romania, 1948–1952, 1952–1965, and 1965–1989. [1948 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Romania_%281948%E2%80%931952%29.svg), [1952 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Romania_%281952%E2%80%931965%29.svg), [1965 flag](https://commons.wikimedia.org/wiki/File:Flag_of_Romania_%281965%E2%80%931989%29.svg)
+- Suriname under Dutch rule uses the Netherlands tricolour before 1959. The white field with five stars was adopted in December 1959 and replaced at independence in 1975. [Artwork by Mysid](https://commons.wikimedia.org/wiki/File:Flag_of_Suriname_%281959%E2%80%931975%29.svg), [1959 Surinamese flag law](https://www.sris.sr/wp-content/uploads/2025/10/Wet-van-8-december-1959-tot-vaststelling-en-bescherming-van-de-vlag-van-Suriname-G.B.-1959-no.-105.pdf#page=1)

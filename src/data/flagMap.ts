@@ -222,4 +222,7 @@ export const FIFA_ISO_MAP: Record<string, string> = {
   american_samoa: 'as',
   cook_islands: 'ck',
   tonga: 'to',
+
+  // Flag flown in Dutch Guiana before the local design was adopted in 1959.
+  dutch_guiana: 'nl',
 };

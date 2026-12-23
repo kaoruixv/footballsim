@@ -55,8 +55,12 @@ function renderCustomSvg(
     return <img className="block h-full w-full object-contain" src={import.meta.env.BASE_URL+'flags/'+name+'.svg'} alt="" />;
   }
   if (id === 'china' && year !== undefined && year < 1912) return artwork('qing');
-  if (id === 'hungary' && year !== undefined && year <= 1956)
-    return artwork(year<=1945 ? 'hungary' : year>=1949 && year<1956 ? 'rakosi' : 'kossuth');
+  if (id === 'hungary' && year !== undefined && year < 1957) {
+    if (year < 1946) return artwork('hungary');
+    if (year < 1949) return artwork('kossuth');
+    // The Rákosi emblem remained in use for most of the 1956 season.
+    return artwork('rakosi');
+  }
   if (id === 'italy' && year !== undefined && year <= 1945) return artwork('savoy');
   if (id === 'spain' && year !== undefined && year >= 1931 && year <= 1939) {
     // Second Spanish Republic (Red-Yellow-Murrey)
@@ -274,8 +278,6 @@ function renderCustomSvg(
           <rect width="60" height="13.34" y="26.66" fill="#ffce00" />
         </svg>
       );
-    case 'east_germany':
-      return year !== undefined && year < 1959 ? artwork('era/frg') : artwork('gdr');
     case 'saarland':
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -390,17 +392,6 @@ function renderCustomSvg(
           <rect width="38" height="20" x="22" y="20" fill="#e8112d" />
         </svg>
       );
-    case 'gold_coast':
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="40" fill="#012169" />
-          <rect width="26" height="18" fill="#012169" />
-          <path d="M0 0L26 18M26 0L0 18" stroke="#ffffff" strokeWidth="3" />
-          <path d="M13 0v18M0 9h26" stroke="#ffffff" strokeWidth="4.5" />
-          <path d="M13 0v18M0 9h26" stroke="#c8102e" strokeWidth="2.5" />
-          <circle cx="44" cy="20" r="6" fill="#fcd116" />
-        </svg>
-      );
     case 'tanganyika':
       return (
         <svg viewBox="0 0 60 40" className="h-full w-full">
@@ -420,18 +411,6 @@ function renderCustomSvg(
           <circle cx="30" cy="16" r="1.4" fill="#ffffff" />
           <circle cx="26" cy="23" r="1.4" fill="#ffffff" />
           <circle cx="34" cy="23" r="1.4" fill="#ffffff" />
-        </svg>
-      );
-    case 'dutch_guiana':
-      return (
-        <svg viewBox="0 0 60 40" className="h-full w-full">
-          <rect width="60" height="40" fill="#ffffff" />
-          <ellipse cx="30" cy="20" rx="18" ry="11" fill="none" stroke="#111827" strokeWidth="1.2" />
-          <circle cx="16" cy="20" r="2.2" fill="#111827" />
-          <circle cx="23" cy="15" r="2.2" fill="#dc2626" />
-          <circle cx="30" cy="20" r="2.2" fill="#facc15" />
-          <circle cx="37" cy="15" r="2.2" fill="#854d0e" />
-          <circle cx="44" cy="20" r="2.2" fill="#2563eb" />
         </svg>
       );
     case 'gran_colombia':
