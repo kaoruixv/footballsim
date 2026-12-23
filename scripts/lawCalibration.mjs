@@ -50,6 +50,6 @@ for(const [i,[date,h,a,host,city,kind,type,stage,hg,ag,et,edition]] of [...world
  const y=et?1:result(hg,ag),p=tally.map(n=>(n+.5)/(trials+1.5))
  const brier=tally.reduce((sum,n,k)=>sum+(n/trials-+(y===k))**2-n/trials*(1-n/trials)/(trials-1),0)
  console.log(JSON.stringify({i,year,edition,kind,type,preset,region,gap,hostSide:h===host?0:a===host?2:1,city:!!exact&&!exact.id.startsWith('nat_ground_'),
-  scores:!ko&&!(wc&&year===1954),hg,ag,y,p,brier,loss:-Math.log(p[y]),goals:goals/trials,nil:nil/trials,one:one/trials,tail:tail/trials,drift:drift/trials}))
+  scores:!et&&!ko&&!(wc&&year===1954),hg,ag,y,p,brier,loss:-Math.log(p[y]),goals:goals/trials,nil:nil/trials,one:one/trials,tail:tail/trials,drift:drift/trials}))
 }
 }finally{Math.random=rnd;await v.close()}

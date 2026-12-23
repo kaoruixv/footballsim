@@ -75,7 +75,8 @@ async function simulateSlice(shard) {
         played:false,homeScore:null,awayScore:null};
       const ko=kind==='World Cup knockout';
       // ET flags reveal the regulation outcome, but not the regulation goal total.
-      row.compareGoals=!ko && !(year===1954 && kind==='World Cup group');
+      row.legacyGoals=!ko && !(year===1954 && kind==='World Cup group');
+      row.compareGoals=row.legacyGoals && !et;
       for(const model of ['engine','stronger']) {
         Math.random=random(Math.imul(index+7,2654435761));
         const options={...settings,matchModel:'classic',hostAdvantage:model==='engine'?settings.hostAdvantage:96};
@@ -83,8 +84,10 @@ async function simulateSlice(shard) {
         for(let n=0;n<trials;n++) {
           const {updatedMatch:m}=withWorld(world,()=>simulateMatch(fixture,nations,[host],year,options,ko,preset));
           assert.ok(m.played && Number.isInteger(m.homeScore) && Number.isInteger(m.awayScore));
-          tally[m.wentToExtraTime ? 1 : outcome(m.homeScore,m.awayScore)]++;
-          goals+=m.homeScore+m.awayScore;
+          const [regHome,regAway]=m.regulation;
+          assert.equal(outcome(regHome,regAway),m.wentToExtraTime?1:outcome(m.homeScore,m.awayScore));
+          tally[outcome(regHome,regAway)]++;
+          goals+=regHome+regAway;
         }
         row[model]=tally.map(t=>(t+0.5)/(trials+1.5));
         row[model+'Goals']=goals/trials;
@@ -112,6 +115,9 @@ if(process.send) {
 } else {
   const all=(await Promise.all([0,1,2,3].map(runWorker))).flat().sort((a,b)=>a.year-b.year);
   const held=all.filter(m=>m.year>=1920);
+  assert(held.every(m=>!m.compareGoals||m.regulation!=='Draw inferred, goals unavailable'));
+  assert.equal(held.filter(m=>m.kind==='Friendly').length,2844);
+  assert.equal(held.filter(m=>m.competition==='WORLD_CUP').length,2180);
   for(const decade of new Set(held.map(m=>m.decade))) {
     const train=all.filter(m=>m.year<decade);
     const {bonus,k}=fit(train);
@@ -129,7 +135,7 @@ if(process.send) {
     dirty=git('status','--porcelain','--','src','scripts','package-lock.json');
   }catch{ /* The standalone source archive still reports input checksums. */ }
   console.log('Game revision `'+version+'`'+(dirty?' with local changes':'')+' · benchmark 2.\n');
-  console.log('The forecast covers 90 minutes. World Cup extra-time flags establish a regulation draw. Other ledgers supply recorded scores that may include extra time. Goal comparisons retain the original exclusions for knockouts and 1954 World Cup groups.\n');
+  console.log('The forecast covers 90 minutes. World Cup extra-time flags establish a regulation draw. Other ledgers supply recorded scores that may include extra time. Goal comparisons exclude known extra-time scores, knockouts and 1954 World Cup groups.\n');
   console.log('Each decade uses earlier training dates only. Repeated runs on these same test decades are regression checks. Reserve new dates or competitions for independent tuning decisions.\n');
   console.log('Classic · records through '+records.at(-1)[0]+' · Node '+process.version+' · '+process.platform+' '+process.arch+' · LCG v1, seed (row index + 7) × 2654435761.\n');
   console.log('SHA-256 checksums for reproducibility\n');
@@ -141,12 +147,12 @@ if(process.send) {
   console.log('');
   console.log(held.length+' test fixtures, '+new Set(held.flatMap(m=>[m.h,m.a])).size+' teams, '+trials+
     ' runs per fixture and setting ('+(held.length*trials*2).toLocaleString('en-US')+' simulations). '+held.filter(m=>m.city).length+' fixtures have a host-city stadium match.\n');
-  function table(entries) {
+  function table(entries,legacy=false) {
     console.log('| Slice | Matches | Engine Brier | Stronger home Brier | Elo Brier | Draws actual / engine | Goals actual / engine |');
     console.log('|---|---:|---:|---:|---:|---:|---:|');
     for(const [label,group] of entries) {
       if(!group.length) continue;
-      const g=group.filter(m=>m.compareGoals);
+      const g=group.filter(m=>legacy?m.legacyGoals:m.compareGoals);
       console.log('| '+[label,group.length,...['engine','stronger','elo'].map(model=>n(mean(group.map(m=>m[model+'Brier'])))),
         n(mean(group.map(m=>Number(m.y===1))))+' / '+n(mean(group.map(m=>m.engine[1]))),
         g.length ? n(mean(g.map(m=>m.goals)))+' / '+n(mean(g.map(m=>m.engineGoals))) : '—'].join(' | ')+' |');
@@ -173,8 +179,8 @@ if(process.send) {
   console.log('## Model preset by match category and stage\n');
   table(split(m=>m.kind+' · '+m.preset+' / '+m.stage));
   console.log('## Legacy model presets\n');
-  console.log('The WORLD_CUP preset includes friendlies, qualifiers and finals. Friendlies use the group match model. This table preserves the original aggregation for comparison.\n');
-  table(split(m=>m.preset));
+  console.log('The WORLD_CUP preset includes friendlies, qualifiers and finals. Friendlies use the group match model. Only this table retains the original inclusion of the 1958 Northern Ireland–Czechoslovakia extra-time score for comparison.\n');
+  table(split(m=>m.preset),true);
   console.log('## Venue and strength\n');
   table([...split(m=>m.adv===0 ? 'Neutral' : 'Host is a participant'),...split(m=>m.region===m.other ? 'Same region' : 'Cross-region'),
     ...split(m=>Math.abs(m.gap)<100 ? 'Elo gap under 100' : Math.abs(m.gap)<300 ? 'Elo gap 100–299' : 'Elo gap 300+')]);
