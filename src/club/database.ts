@@ -1,5 +1,7 @@
 import {starts, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
 
+import {cupEntries} from '../engine/club'
+
 export const databaseVersion = 'c0-2';
 
 // The July research catalogue has no published FA Cup draw. A selectable
@@ -8,9 +10,14 @@ export const julyCup = {
   competition:'ENG.FA',season:'2026-27',title:'FA Cup',tier:null,status:'generated',
   teams:0,results:0,elo:0,ties:0
 } as const;
-function generatedCup():Pack {
-  const {competition,season,title,tier,status}=julyCup;
-  return {competition,season,title,tier,status,start:'2026-07-01',releaseReady:false,
+export function generatedEntries(start:Start) {
+  return [...cupEntries(start), ...(start==='2026-07-01'?[julyCup]:[])];
+}
+function generatedCup(start:Start, code:string):Pack | undefined {
+  const entry=generatedEntries(start).find(e=>e.competition===code);
+  if (!entry) return;
+  const {competition,season,title,tier,status}=entry;
+  return {competition,season,title,tier,status,start,releaseReady:false,
     source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]};
 }
 
@@ -34,7 +41,7 @@ export function check(value:unknown, message='Invalid club data.'): asserts valu
 export function validatePack(p:Pack, start:Start, code:string) {
   check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
     p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
-  if(p.status==='generated') check(start==='2026-07-01' && code===julyCup.competition &&
+  if(p.status==='generated') check(generatedCup(start,code)?.season===p.season && p.source==='simulation' &&
     !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
   const ids = new Set<string>();
   const member = (id:string) => validClub(id) && Object.hasOwn(p.clubs,id);
@@ -128,8 +135,7 @@ export class ClubDatabase {
     // Bound concurrent requests when a whole pyramid is selected.
     for (let i=0; i<codes.length; i+=8) {
       packs.push(...await Promise.all(codes.slice(i,i+8).map(async code =>
-        validatePack(start==='2026-07-01' && code===julyCup.competition?
-          generatedCup():await this.json<Pack>(start,'core/'+code),start,code))));
+        validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code),start,code))));
     }
     return packs;
   }

@@ -39,7 +39,7 @@ export function validate(t:Timeline) {
   for (const [id,score] of Object.entries(edits)) check(editable.has(id) && validScore(score));
   if (simulation) {
     check(!Object.keys(edits).length,'Unexpected preview edits after simulation began.');
-    check(engine.version===simulation.version,'This timeline needs its matching club engine.');
+    check(simulation.state.version===simulation.version,'This timeline needs its matching club engine.');
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
@@ -51,7 +51,7 @@ export function validate(t:Timeline) {
 // Simulations never depend on database files after this transaction.
 export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>):Promise<Timeline> {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const missing=requiredBackground(t.settings);
+  const missing=requiredBackground(t.settings,t.start);
   const settings={...t.settings,...missing};
   const [extra,reserve]=await Promise.all([
     Object.keys(missing).length ? db.load(t.start,missing) : [],
@@ -71,9 +71,9 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
   } else if (action.type==='begin') {
     snapshot=begin(snapshot,t.seed,settings,action.reserve);
   } else if (snapshot.simulation) {
-    check(engine && engine.version===snapshot.simulation.version);
+    check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);
-    snapshot={...snapshot,simulation:{version:engine.version,state}};
+    snapshot={...snapshot,simulation:{version:state.version,state}};
     date=engine.date(state);
   } else {
     check(action.type==='edit','Start the competition engine first.');

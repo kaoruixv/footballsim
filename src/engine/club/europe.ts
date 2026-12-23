@@ -11,7 +11,7 @@ type Competitions = Map<string, Edition>
 
 // 2026 pilot quotas. A titleholder already in the higher competition never
 // enters twice. Cup places pass down to the next eligible league finisher.
-export function qualify(previous: Competitions, sweden?: Edition): Access {
+export function qualify(previous: Competitions, sweden?: Edition, conferenceInChampions = false): Access {
   const routes: Access = {}
   const taken = new Set<string>()
   function award(source: Edition | undefined, slot: string, club = source?.champion) {
@@ -29,7 +29,7 @@ export function qualify(previous: Competitions, sweden?: Edition): Access {
   award(previous.get('UEFA.el'), 'cl.direct')
   const swe = sweden?.complete ? sweden.table!.map(r => r.club) : []
   award(sweden, 'cl.Q2C', swe[0])
-  award(previous.get('UEFA.co'), 'el.direct')
+  if (!conferenceInChampions) award(previous.get('UEFA.co'), 'el.direct')
   const next = () => ranked.find(id => !taken.has(id))
   award(pl, 'el.direct', next())
   if (!award(previous.get('ENG.FA'), 'el.direct')) award(pl, 'el.direct', next())
@@ -40,7 +40,7 @@ export function qualify(previous: Competitions, sweden?: Edition): Access {
 
 // Fill only uncovered access slots, keeping the research draw immutable.
 // A supplied reserve is preferable to a named synthetic participant.
-function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boolean) {
+function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boolean, covered: Set<string>) {
   const used = new Set(unique([...editions.flatMap(e => Object.keys(e.clubs)), ...Object.values(routes).flat()], 'UEFA access'))
   // Browsing another association's records must not change qualifying.
   // Only the start's reserve and its original UEFA entrants can fill gaps.
@@ -49,7 +49,8 @@ function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boole
     ...cal.input.packs.filter(p => p.competition.startsWith('UEFA.')).flatMap(p => Object.keys(p.clubs))
   ] : Object.keys(cal.clubs))
   const pool = [...available].map(id => cal.clubs[id])
-    .filter(c => !used.has(c.id) && !['ENG', 'SWE'].includes(c.association) && !c.placeholder)
+    .filter(c => !used.has(c.id) && !['ENG', 'SWE'].includes(c.association) &&
+      !(cal.input.options.domesticVersion && (c.association === 'RUS' || covered.has(c.association))) && !c.placeholder)
     .sort((a, b) => strength(b) - strength(a) || (a.id < b.id ? -1 : 1))
   let serial = 0
   function fill(slot: string, n: number) {
@@ -84,9 +85,9 @@ function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boole
 }
 
 type Path = { win: string[]; lose: string[] }
-function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pack[], routes: Access) {
+function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pack[], routes: Access, covered = new Set<string>()) {
   const drawn = packs.length > 0
-  const a = access(cal, editions, routes, drawn)
+  const a = access(cal, editions, routes, drawn, covered)
   const outcomes = new Map<string, Outcome>()
   const publishedIds = new Set<string>()
   if (drawn) for (const p of packs) {
@@ -233,7 +234,7 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
   e.champion = winners[0]
 }
 
-export function europe(cal: Calendar, year: number, active: string[], packs: Pack[], routes: Access) {
+export function europe(cal: Calendar, year: number, active: string[], packs: Pack[], routes: Access, covered = new Set<string>()) {
   const editions: Edition[] = []
   for (const [i, code] of codes.entries()) {
     if (!active.includes(code)) continue
@@ -247,6 +248,6 @@ export function europe(cal: Calendar, year: number, active: string[], packs: Pac
     for (const e of editions) warning(e, 'All three UEFA competitions are required for linked qualifying.')
     return
   }
-  const fields = qualifying(cal, year, editions, packs, routes)
+  const fields = qualifying(cal, year, editions, packs, routes, covered)
   if (fields) editions.forEach((e, i) => finals(cal, e, year, fields[i]))
 }

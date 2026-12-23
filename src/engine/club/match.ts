@@ -78,17 +78,18 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     validateScore(fixed)
     score = structuredClone(fixed)
     const reg = score.regulation
-    if (reg) check(f.deciding && !f.directKicks && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
+    if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
   } else {
     const [hg, ag] = sampleDixonColesScores(h, a, rho, random)
     score = { hg, ag }
-    if (f.deciding && !f.directKicks && hg - ag + carry === 0) {
+    if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
       score.regulation = [hg, ag]
       score.hg += samplePoisson(h * .31, random)
       score.ag += samplePoisson(a * .31, random)
     }
   }
   let margin = score.hg - score.ag + carry
+  if (f.deciding && !margin && f.drawWinner) margin = f.drawWinner === f.home ? 1 : -1
   if (f.deciding && !margin) {
     score.kicks ??= shootout(randomFor(seed, key + '/kicks'))
     margin = score.kicks[0] - score.kicks[1]

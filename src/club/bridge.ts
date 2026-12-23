@@ -1,14 +1,25 @@
-import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
 import {check, validScore} from './database';
 
 // This import stays inside the lazy ClubApp chunk. Let TypeScript check
 // the adapter against the actual engine whenever either contract changes.
-import {clubEngine, pilotRules, type State} from '../engine/club'
+import {clubEngine, pilotRules, domesticRules, cupDefinition, type State} from '../engine/club'
 export const engine:ClubEngine<State> = clubEngine;
 const definitions = new Set([...Object.keys(pilotRules(2026)), 'ENG.FA','ENG.EFL','UEFA.cl','UEFA.el','UEFA.co']);
-export const hasFormat = (code:string)=>definitions.has(code);
+const additional = {
+  '2026-01-01':domesticRules('2026-01-01',2025),
+  '2026-07-01':domesticRules('2026-07-01',2026)
+}
+export const hasFormat = (code:string,start?:Start,legacy=false)=>definitions.has(code) || !legacy && (
+  !!cupDefinition(code,start) ||
+  (start ? !!additional[start][code] : Object.values(additional).some(rules=>!!rules[code])));
 
-export function requiredBackground(settings:Settings):Settings {
+export function opensLater(start:Start, season:string, results:number, code:string) {
+  return !results && (!!additional[start][code] || !!cupDefinition(code,start)) &&
+    (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
+}
+
+export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
   const uefa=['UEFA.cl','UEFA.el','UEFA.co'];
   if (uefa.some(code=>settings[code])) for(const code of uefa) {
@@ -17,6 +28,27 @@ export function requiredBackground(settings:Settings):Settings {
   if (settings['ENG.EFL'] && !settings['ENG.1']) extra['ENG.1']='background';
   if (settings['ENG.FA'] && !Object.keys(settings).some(code=>/^ENG\.[1-5]$/.test(code))) {
     extra['ENG.1']='background';
+  }
+  const rules=additional[start];
+  const pending=Object.keys(settings);
+  function link(code:string) {
+    if(!settings[code] && !extra[code] && (rules[code] || definitions.has(code))) {
+      extra[code]='background';
+      pending.push(code);
+    }
+  }
+  for(const code of pending) {
+    const cup=cupDefinition(code,start);
+    if(cup) {
+      const host=code.split('.')[0];
+      if(cup.from) cup.from.forEach(link);
+      else link(host+'.1');
+      if(cup.previousTop) for(const division of Object.keys(rules)) {
+        if(division.startsWith(host+'.') && Number(division.split('.')[1])<=cup.previousTop.length) link(division);
+      }
+    }
+    const route=rules[code]?.promotion;
+    if(route) link(route.to);
   }
   return extra;
 }
@@ -78,8 +110,8 @@ export function editPreview(snapshot:Snapshot, pack:Pack, id:string, score:Score
 
 export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[]):Snapshot {
   check(!snapshot.simulation,'Simulation already started.');
-  check(Object.keys(settings).some(hasFormat),'No playable competitions selected.');
-  check(!Object.keys(requiredBackground(settings)).length,'Load the linked competitions before starting.');
+  check(snapshot.packs.some(p=>hasFormat(p.competition,p.start)),'No playable competitions selected.');
+  check(!Object.keys(requiredBackground(settings,snapshot.packs[0].start)).length,'Load the linked competitions before starting.');
   let state = engine.create(snapshot.packs,seed,settings,{reserve});
   for (const pack of snapshot.packs) {
     for (const original of pack.results) {

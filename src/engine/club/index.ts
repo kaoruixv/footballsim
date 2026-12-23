@@ -1,16 +1,27 @@
 import { Calendar, day, editionKey, matchKey, season, validDate, warning } from './calendar'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
+import { domesticRules } from './catalogue'
+import { allocations, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
+import { cupDefinition } from './cups'
 import { unique } from './formats'
 import { check, strength, validateScore } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
+export { domesticRules, cupDefinition, domesticAccess }
+export { allocations }
+export { cupEntries } from './cups'
 export type * from './types'
 export { standings, roundRobin, leaguePhase, resolveSlot, europeanOrder } from './formats'
 export { playMatch } from './match'
 export { pilotRules } from './domestic'
 
-const version = 'club-c2.1'
+const version = 'club-c3b.1'
+// Preserve the C2 projection for existing timelines, including competitions
+// that were only browsable when the user created the save.
+function versionFor(options: Options) {
+  return options.domesticVersion === undefined ? 'club-c2.1' : version
+}
 function checkSettings(packs: Pack[], settings: Settings) {
   check(Object.keys(settings).length === packs.length && packs.every(p =>
     ['background', 'detailed'].includes(settings[p.competition])), 'Settings must cover exactly the selected competitions')
@@ -30,10 +41,14 @@ function project(input: Inputs): State {
   const codes = unique(packs.map(p => p.competition), 'competition list')
   const cal = new Calendar({ ...input, packs })
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
-  const domestic = packs.filter(p => options.cups?.[p.competition] || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
+  check(options.domesticVersion === undefined || options.domesticVersion === 1, 'Unsupported domestic rules')
+  const rulesFor = (year: number) => ({ ...pilotRules(year), ...(options.domesticVersion ? domesticRules(start, year) : {}), ...options.leagues })
+  const cupRule = (code: string) => options.cups?.[code] ?? (options.domesticVersion ? cupDefinition(code, start) : undefined)
+  const domestic = packs.filter(p => cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
   const initialWinter = start === '2026-01-01' ? 2025 : 2026
+  const opening = rulesFor(initialWinter)
   const fields = new Map<string, string[]>()
-  const bySeason = new Map<string, Edition>()
+  const summers = new Map<number, Map<string, Edition>>()
   let previous = new Map<string, Edition>()
   for (const p of packs) {
     check(!p.drawn || p.drawn <= start, 'Future draw')
@@ -41,7 +56,7 @@ function project(input: Inputs): State {
       const drawn = (tie as { drawn?: string }).drawn
       check(!drawn || drawn <= start, 'Future tie')
     }
-    const rule = options.leagues?.[p.competition] ?? pilotRules(initialWinter)[p.competition]
+    const rule = opening[p.competition] ?? cupRule(p.competition)
     if (!rule && !continental.includes(p) && !domestic.includes(p)) {
       const e = cal.open(p.competition, p.title, p.season, Object.keys(p.clubs), p)
       warning(e, 'No competition definition. Historical records only.')
@@ -52,7 +67,7 @@ function project(input: Inputs): State {
   }
 
   for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
-    const rules = { ...pilotRules(y), ...options.leagues }
+    const rules = rulesFor(y)
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -63,35 +78,59 @@ function project(input: Inputs): State {
         if (rule?.calendar !== calendar || !ids?.length) continue
         const e = league(cal, code, p.title, ids, y, rule, first ? p : undefined)
         leagues.set(code, e)
-        bySeason.set(editionKey(e), e)
       }
-      for (const [code, ids] of exchange(cal, leagues, rules, y)) fields.set(code, ids)
-      if (summer) continue
+      for (const [code, ids] of exchange(cal, leagues, rules, y)) {
+        if (!leagues.get(code)?.deferred) fields.set(code, ids)
+      }
+      const priorSummer = summers.get(y - 1)
+      if (summer) {
+        for (const p of domestic) {
+          const rule = cupRule(p.competition)
+          if (rule?.calendar === 'summer') leagues.set(p.competition, definedCup(cal, p, y, leagues, rule, priorSummer))
+        }
+        summers.set(y, leagues)
+        continue
+      }
 
-      const sweden = bySeason.get('SWE.1/' + (y - 1))
-      const routes = qualify(previous, sweden)
+      const sweden = priorSummer?.get('SWE.1')
+      const priorEditions = new Map([...previous, ...(priorSummer ?? [])])
+      const conferenceInChampions = !!options.domesticVersion &&
+        hasChampionsPlace(priorEditions, cal.clubs, previous.get('UEFA.co')?.champion)
+      const routes = qualify(previous, sweden, conferenceInChampions)
+      const covered = options.domesticVersion ? domesticAccess(routes, priorEditions, cal.clubs) : new Set<string>()
       // July packs include only qualifying draws. Never consult another
       // start to infer the missing direct entrants or Swedish finishers.
+      const published = new Set(first ? continental.flatMap(p => Object.keys(p.clubs)) : [])
       const provisional = (code: string, slots: string[]) => {
         const pack = packs.find(p => p.competition === code)
-        if (!pack) return
+        if (!pack || !slots.length) return
         const taken = new Set(Object.values(routes).flat())
-        const ranked = Object.values(pack.clubs).filter(c => !taken.has(c.id)).sort((a, b) => strength(cal.clubs[b.id]) - strength(cal.clubs[a.id]) || (a.id < b.id ? -1 : 1))
+        const ranked = Object.values(pack.clubs).filter(c => !taken.has(c.id) && !published.has(c.id) && (!options.domesticVersion || c.association !== 'LIE')).sort((a, b) => strength(cal.clubs[b.id]) - strength(cal.clubs[a.id]) || (a.id < b.id ? -1 : 1))
         slots.forEach((slot, i) => { if (ranked[i]) (routes[slot] ??= []).push(ranked[i].id) })
       }
       if (continental.length === 3 && y === 2026) {
-        if (first) provisional('ENG.1', ['cl.direct', 'cl.direct', 'cl.direct', 'cl.direct', 'el.direct', 'el.direct', 'co.PM'])
-        else if (!sweden) provisional('SWE.1', ['cl.Q2C', 'el.Q2', 'co.Q2M', 'co.Q2M'])
+        if (first) {
+          provisional('ENG.1', ['cl.direct', 'cl.direct', 'cl.direct', 'cl.direct', 'el.direct', 'el.direct', 'co.PM'])
+          // Only later entry rounds are missing from the published draw.
+          if (options.domesticVersion) for (const [host, plan] of Object.entries(allocations)) {
+            const slots = [...plan.champions, plan.cup, ...plan.league].filter(slot => !/\.Q[12]/.test(slot))
+            provisional(host + '.1', slots)
+          }
+        } else if (!sweden) provisional('SWE.1', ['cl.Q2C', 'el.Q2', 'co.Q2M', 'co.Q2M'])
       }
       for (const p of domestic) {
-        if (!first && !previous.get(p.competition)?.complete) continue
-        const rule = options.cups?.[p.competition]
-        const e = rule ? definedCup(cal, p, y, leagues, rule) :
+        const rule = cupRule(p.competition)
+        if (rule?.calendar === 'summer') continue
+        const prior = previous.get(p.competition)
+        if (!first && !prior?.complete && !prior?.deferred) continue
+        const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
+        const e = rule ? definedCup(cal, p, y, field, rule, previous) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
         leagues.set(p.competition, e)
       }
+      if (options.domesticVersion) continentalPlayoffs(cal, leagues, y)
       const before = cal.editions.length
-      europe(cal, y, codes, first ? continental : [], routes)
+      europe(cal, y, codes, first ? continental : [], routes, covered)
       for (const e of cal.editions.slice(before)) {
         if (y === 2026) warning(e, 'Missing prior-season domestic qualifiers approximated by starting strength.')
         leagues.set(e.competition, e)
@@ -102,7 +141,7 @@ function project(input: Inputs): State {
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
   const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.keys.has(k))
   return {
-    ...input, version, editions: cal.editions, invalidated,
+    ...input, version: versionFor(options), editions: cal.editions, invalidated,
     played: input.played.filter(k => cal.keys.has(k)),
     edits: Object.fromEntries(Object.entries(input.edits).filter(([k]) => cal.keys.has(k)))
   }
@@ -110,7 +149,7 @@ function project(input: Inputs): State {
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  const input = structuredClone({ packs, seed, settings, options: { restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 1 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
   return project(input)
 }
 
@@ -120,11 +159,12 @@ export function current(state: State, code: string) {
   return e
 }
 export function history(state: State) {
-  return state.editions.filter(e => e.complete && e !== current(state, e.competition))
+  const latest = new Map(state.editions.map(e => [e.competition, e]))
+  return state.editions.filter(e => e.complete && e !== latest.get(e.competition))
 }
 
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
-  check(state.version === version, 'Unsupported engine version')
+  check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   const input: Inputs = { packs, seed, start, date, options, played, edits, settings: { ...settings } }
   if (command.type === 'advance') {
@@ -142,7 +182,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       check(input.date > date, 'Competition cannot progress with the available data')
       const next = project(input)
       check(current(next, e.competition).season !== e.season &&
-        history(next).some(old => editionKey(old) === editionKey(e)), 'Incomplete edition or missing next field')
+        (e.deferred || history(next).some(old => editionKey(old) === editionKey(e))), 'Incomplete edition or missing next field')
       return next
     }
     const f = e.fixtures.find(g => g.id === command.match)
@@ -172,7 +212,7 @@ export function apply(state: State, command: Command, settings: Settings = state
 
 function validate(value: unknown, start: Start, settings: Settings): asserts value is State {
   const state = value as State
-  check(state?.version === version && state.start === start, 'Invalid club engine snapshot')
+  check(state?.options && state.version === versionFor(state.options) && state.start === start, 'Invalid club engine snapshot')
   const { packs, seed, date, options, played, edits } = state
   checkSettings(packs, settings) // C1 can toggle detail between engine commands.
   check(Array.isArray(state.invalidated) && state.invalidated.every(id => typeof id === 'string'), 'Invalid correction list')

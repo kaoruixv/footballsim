@@ -35,12 +35,13 @@ export const matchId = (edition:string, id:string) => edition + '/' + id;
 
 export type Fixture = {
   id:string; home:string; away:string; date?:string; counts:boolean;
-  stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; detail?:{possession:number; xg:[number,number]};
+  stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; detail?:{possession:number; xg:[number,number]};
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';
 };
-export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string};
+export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string; entry?:string};
 export type Edition = {
   transfers?:{club:string; target:string; stage:string}[];
+  splits?:string[][]; periods?:(Row & {club:string})[][]; continentalWinner?:string;
   complete?:boolean; champion?:string; warnings?:string[];
   competition:string; season:string; clubs:Record<string,Club>; fixtures:Fixture[];
   table?: (Row & {club:string})[]; movements:Movement[];
