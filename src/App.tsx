@@ -95,6 +95,14 @@ export default function App() {
   const [showStartPage, setShowStartPage] = useState(true);
   const [preview,setPreview]=useState(false);
   const timeline=useTimeline(()=>{
+    setSelectedNationId(null);
+    setArchiveTournamentId(null);
+    setMapFocusTournamentId(null);
+    setCustomModalPreselectedIds(undefined);
+    setShowCustomModal(false);
+    setPreview(false);
+    setReviewExit(false);
+    setToast(null);
     setScenarioModalOpen(false);
     setLatestHostVote(null);
     setShowStartPage(false);
@@ -150,17 +158,17 @@ export default function App() {
     setToast({id:++toastId.current,text:msg});
   };
 
-  const handleSelectScenario = (preset: ScenarioPreset, customSettings?: SimSettings) => {
+  const handleSelectScenario = async (preset: ScenarioPreset, customSettings?: SimSettings) => {
     const base = startTimeline(()=>createInitialState(preset));
     base.customStadiums??=[];
     base.ongoingTournaments??=[];
     base.customTemplates=state.customTemplates??loadGlobalCustomTemplates();
-    setState(
+    if(!await timeline.launch(
       customSettings
         ? { ...base, settings: { ...base.settings, ...customSettings },
             events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
-    );
+    ))return;
 
     setShowStartPage(false);
     setLatestHostVote(null);
@@ -168,7 +176,7 @@ export default function App() {
     showToast(`Loaded scenario: ${preset.name}`);
   };
 
-  const handleStartCustomYear = (
+  const handleStartCustomYear = async (
     year: number,
     all211Immediate: boolean,
     customSettings?: SimSettings
@@ -178,12 +186,12 @@ export default function App() {
     base.customStadiums??=[];
     base.ongoingTournaments??=[];
     base.customTemplates=state.customTemplates??loadGlobalCustomTemplates();
-    setState(
+    if(!await timeline.launch(
       customSettings
         ? { ...base, settings: { ...base.settings, ...customSettings },
             events: base.events.map(e => e.id === 'm_ww2_1940' ? { ...e, enabled: !customSettings.ignoreWw2Pause } : e) }
         : base
-    );
+    ))return;
 
     setShowStartPage(false);
     setLatestHostVote(null);
@@ -191,7 +199,6 @@ export default function App() {
     showToast(`Started custom timeline in ${clamped}`);
   };
 
-  const [rebuilding,setRebuilding]=useState(false);
   const handleChangeYear = async (year:number) => {
     if(!Number.isInteger(year)||year<1904||year>MAX_TIMELINE_YEAR||year===state.currentYear) return;
     if(year>state.currentYear){
@@ -202,9 +209,8 @@ export default function App() {
       });
       return;
     }
-    if(timeline.saving||timeline.error||rebuilding) return showToast('Finish saving before rebuilding the timeline.');
-    const count=state.tournaments.length+(state.abandonedTournaments?.length??0)+(state.ongoingTournaments?.length??0)+Number(!!state.activeTournament);
-    if(!window.confirm(`Rebuild the world in ${year}? This replaces ${count} tournaments, the chronicle, nation edits and player ratings with a new historical start. Settings, custom cups and stadiums are kept. Save keeps the previous revision until your next change.`)) return;
+    if(timeline.saving||timeline.error) return showToast('Finish saving before rebuilding the timeline.');
+    if(!window.confirm(`Start a separate world in ${year}? This keeps your current timeline and copies your settings, custom cups and stadiums. To replay a saved position instead, use Timelines.`)) return;
     const rebuilt=startTimeline(()=>createCustomYearState(year,{
       all211Immediate:state.all211Immediate??(state.scenarioName.includes('All-211')||state.scenarioId==='modern_2026'),
       disableWw2:state.settings.ignoreWw2Pause
@@ -212,14 +218,8 @@ export default function App() {
     // Retain custom identities referenced by templates and stadiums without carrying future trophies.
     for(const [id,n] of Object.entries(state.nations)) if(!rebuilt.nations[id])
       rebuilt.nations[id]={...n,active:false,titles:emptyTitles(),tempPrestigeBoost:0};
-    setRebuilding(true);
-    try{
-      if(await timeline.checkpoint({...rebuilt,settings:state.settings,customTemplates:state.customTemplates,customStadiums:state.customStadiums})){
-        setLatestHostVote(null);
-        setActiveScreen('TOURNAMENT');
-        showToast('Rebuilt the timeline in '+year);
-      }
-    }finally{setRebuilding(false)}
+    if(await timeline.launch({...rebuilt,settings:state.settings,customTemplates:state.customTemplates,customStadiums:state.customStadiums}))
+      showToast('Started a separate timeline in '+year);
   };
 
   const handleUpdateSettings = (partial: Partial<SimSettings>) => {
@@ -1007,7 +1007,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-heading lg:flex-row">
+    <div key={timeline.summary?.id??'original'} className="flex min-h-screen flex-col bg-canvas text-heading lg:flex-row">
       <Sidebar
         activeScreen={activeScreen}
         setActiveScreen={setActiveScreen}
@@ -1038,10 +1038,9 @@ export default function App() {
             </div>
           </div>
         </Modal>}
-        {rebuilding&&<Modal title="Rebuilding timeline" onClose={()=>{}}><p className="sheet p-5">Saving rebuilt timeline…</p></Modal>}
         {preview&&<FastForward state={state} checkpoint={timeline.checkpoint} error={timeline.error} saving={timeline.saving}
           close={notice=>{setPreview(false);if(notice)showToast(notice)}}/>}
-        <TopBar
+        <TopBar timelineName={timeline.summary?.name}
           state={state}
           activeScreen={activeScreen}
           onOpenStartPage={() => {
