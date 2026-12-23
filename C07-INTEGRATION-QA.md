@@ -80,3 +80,137 @@ release candidate.
 
 Browser coverage used desktop Chrome and mobile emulation. Physical-device and
 screen-reader coverage remain unverified.
+
+## Next local candidate — shared calendar + national careers + C0.9
+
+Planning handoff, 23 December 2026. No application merge, data import, or new
+gameplay/browser acceptance is claimed by this plan.
+
+### Inputs and order
+
+| Input | Verified location | Candidate status |
+| --- | --- | --- |
+| C0.7 integrated runtime and browser acceptance | `fe6e2a4` on `codex/c07-latest-integration` (tested code `b87259e`) | Already present; preserve as rollback and replay reference |
+| Shared calendar | `7de1f2f` on `codex/combined-start-calendar`, based on `b87259e` | Tested handoff; pending integration |
+| National careers | `7a5f35e` on `codex/national-player-careers` | Latest delta pending; predecessor `4883310` is already present as cherry-pick `8f99db6` |
+| C0.9 database | `../club-c0-9/FootballSim-C0.9-UEFA-2026.zip`, `VALIDATION.json` and private staged runtime | Offline/importer validation passed; gameplay and save migration pending |
+
+Use the existing `codex/c07-latest-integration` worktree (`work/qa-cycle7`).
+Keep `fe6e2a4` as the immutable accepted rollback point. On implementation
+authorization, merge the **local** shared-calendar commit `7de1f2f` into
+this branch and cherry-pick **only** `7a5f35e` with `-x`. Reconcile shared
+type changes, preserving calendar fields and national eligibility/provenance.
+Do not merge the national-career branch's unrelated ancestry. Checkpoint the
+combined code on C0.7 and pass the combined and national-career suites before
+switching data. The target candidate then uses this code plus a pinned private
+C0.9 runtime under the same engine rule versions. Record its eventual commit,
+data fingerprints and test receipt here. No merge to main, push, or deploy.
+
+### C0.8 upgrade decision
+
+Skip a separate C0.8 **application integration** for this candidate. Its data
+is cumulative in C0.9, and the C0.8 and C0.9 validation receipts report
+byte-identical offline rebuilds. Their baseline SHA-256 chain matches the
+archives:
+
+- C0.7: `aade5b617c3287d74d1ac9c50ac0e7fe7a1d5af98a7be3b097b90ea434d18430`
+- C0.8: `3bb19c1a973d210d1917356383b020588280483cecddf5df514020344ff9bbb5`
+- C0.9: `a50cc8f10e3ac230aa634a3ca78ed06bf5159d97c35c679daa53c6add6e14399`
+
+Read-only comparison of the producer's staged core packs in this handoff
+found zero lost competition codes, club memberships, historical result IDs,
+or changed existing result bodies at either cutoff, for both C0.7→C0.8
+and C0.8→C0.9. The C0.7/8/9 archives passed their ZIP checksum checks.
+
+| Snapshot | Packs | C0.7 results | C0.8 results | C0.9 results | C0.9 detail files |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-01-01 | 245 | 10,012 | 11,054 | 11,319 | 1,418 |
+| 2026-07-01 | 188 | 3,311 | 3,546 | 3,546 | 1,072 |
+| Total | 433 | 13,323 | 14,600 | 14,865 | 2,490 |
+
+C0.9 keeps 2,162 crests. Do not treat the cumulative result counts as a
+guarantee of playable formats or complete squad registrations. Preserve the
+C0.8 archive for reproducibility. Before omitting C0.8 legacy loader support,
+confirm no real C0.8-labelled preview/save was created or exported by a test
+checkout; if one exists, stage and pin C0.8 core/reserve inputs and test its
+migration too. Never rewrite an older save's database or engine version to
+make it pass validation.
+
+Adapt the **integration** importer rather than installing the producer
+manifest directly: retain its C0.6 Elo precedence correction (published
+provider rating wins over conflicting dated estimates), include C0.2–C0.7
+legacy core/reserve mappings and preserved C0.6/C0.7 supplemental reserve
+behavior, and compare against the reviewed C0.9 producer output. The C0.9
+producer manifest only includes legacy C0.2–C0.4. Pin expected differences
+and independently verify regeneration. C0.9 reviewed dated detail files are
+the projection; do not reappend the superseded C0.8 Albanian hypotheses or
+use `c09_prior` context as current-season table points. Keep private assets
+outside the public build. C0.8 remains a useful comparison input, not a
+required application install.
+
+### Calendar semantics and minimum acceptance
+
+The only real club-data snapshots are **1 January and 1 July 2026**.
+A **1 January 2027** combined start is a **simulated lead-in from 2026**:
+club data anchors at 1 July 2026 and the seeded club engine advances through
+31 December 2026. The national world initializes in January 2026 and runs
+its own scheduled simulation up to the same first-unplayed-day cursor.
+There is no observed 2027 squad, Elo or result snapshot. Explicitly display
+the source snapshot date, simulated lead-in and simulated results in the
+preview. Do not present the selected date as a historical data cutoff.
+The handoff shares a date and commits both worlds together; it does not
+implement a transfer market or establish a new seasonal Elo-update policy.
+
+Run these minimum gates on the C0.7 combined-code checkpoint, then repeat
+on the C0.9 candidate (adjust hard-coded pack paths and legacy tests as
+part of the upgrade):
+
+1. **Combined calendar** — `npm run test:combined`; exact Jan/July anchors,
+   June/July boundary selection, non-anchor date, January 2027 simulated
+   lead-in, and an advance across the March 2027 international window.
+   Verify the same seed with one-step and split advances, inclusive through
+   date vs first-unplayed-day convention, both engines advance atomically,
+   published UEFA fixture preservation, year rollover, no duplicate team/date
+   bookings or future match results, fork immutability, and rejected
+   out-of-sync saves. Include detailed England and background linked UEFA
+   competitions, and standalone national/club modes unaffected.
+2. **Career eligibility** — `node scripts/careerAudit.mjs`, `npm run test:engine`,
+   `npm run test:editions`, `npm run test:timelines`, `npm run replay`.
+   Check debut/final-cap bounds, verified cap years, uncapped squad selections,
+   aliases and incomplete careers without inventing caps. Confirm newer
+   evidence does not mutate stored past national match results.
+3. **Database, gameplay and saves** — `npm run clubs:prepare`, `npm run clubs:coverage`,
+   `npm run test:clubs`, `npm run test:clubs:c45`, `npm run test:clubs:expansion`,
+   `npm run test:clubs:catalogue-long`, `npm run test:5b`, `npm run test:5c`.
+   Confirm both full catalogues (433 packs, 14,865 historical results) and
+   2,490 detail files with date/identity/evidence validation, historical score
+   retention, promotion/relegation, UEFA routes and Gibraltar Workshop copies
+   (125/135 fixtures). Preserve all original C0.5, C0.6 and C0.7 pinned replay
+   workloads with explicit database/ruleset selectors; C0.9 needs independent
+   reference runs for new pins, not a blanket replacement of previous digests.
+   Run `npm run test:c5a:determinism` and `npm run test:c5a:legacy` after extending
+   the version-aware harness. Run `scripts/clubMigration.mjs` against each
+   preserved C0.2–C0.7 staged runtime (C0.8 if required), including linked
+   reserve inputs and a C0.7 preview loaded under the new release. Resume
+   already-started club and national timelines, import/export and advance an
+   already-started combined C0.7 calendar, verify unchanged snapshot/seed/
+   checkpoints, and JSON-replay equality with the original engine and
+   data. Preserve old stored national facts even if future selection uses
+   newly verified career data. Explicitly document any intentional future
+   projection change from the new career evidence.
+4. **Browser and packaging** — `npm run build`, `npm run build:private` and
+   `npm run test:c5a:release` plus all 13 suites in C07-BROWSER-QA.md and the
+   new `npm run test:combined:browser` (320 and 1280 px, add 390 px).
+   Create January 2027 combined save, confirm simulated lead-in disclosure,
+   switch club/national views, advance, reload, reopen, fork, export/import
+   and resume from IndexedDB on real desktop/mobile-emulated Chrome; check
+   no overflow, console errors, requests for wrong snapshot, or cross-mode
+   mutation. Exercise stale tabs/quota rollback and absent-data public
+   startup. Check HTTP catalogue/core/detail/squad/crest/legacy access in
+   private mode and absence in public mode. Browser EPERM in the integration
+   sandbox is not a pass; use the independently permitted local runner used
+   for C0.7. Log exact candidate commit and runtime fingerprints.
+
+All of these are pending for the combined C0.9 candidate. Browser passes for
+`b87259e` are evidence for the baseline only. Hold public release until the
+combined tests pass and the public asset bundle is approved for distribution.
