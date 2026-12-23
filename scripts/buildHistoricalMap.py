@@ -71,7 +71,7 @@ for f in atlas['features']:
         g = atlas_geometry(f['geometry'])
         if key == 'france':
             g = g.intersection(box(-6, 41, 10, 52))
-        modern[key] = g
+        modern[key] = g if key not in modern else clean(modern[key].union(g))
 
 soviet = 'russia ukraine belarus moldova estonia latvia lithuania georgia armenia azerbaijan kazakhstan kyrgyzstan tajikistan turkmenistan uzbekistan'.split()
 balkans = 'slovenia croatia bosnia serbia kosovo montenegro north_macedonia'.split()
@@ -273,7 +273,8 @@ for year in (1918,1919,1920,1922,1923,1935):
 
 for year in (1947,1949,1957):
     members = {'germany','france'}
-    claims = [('france',modern['france']),('germany',modern['germany'])] if year<1949 else [('france',modern['france']),*source('1960').items()]
+    german_regions = [('germany', modern['germany'])] if year < 1949 else list(source('1960').items())
+    claims = [*german_regions, ('france', modern['france'])]
     if year<1957:
         claims.append(('saarland',extra['saar']))
     edition(str(year),members,claims,{'germany':'west_germany'} if year>=1949 else {})

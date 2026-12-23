@@ -76,7 +76,7 @@ const ISO_NUM_TO_NATION: Record<string, string> = {
   '212': 'dominica', '214': 'dominican_rep', '218': 'ecuador', '818': 'egypt',
   '222': 'el_salvador', '226': 'equatorial_guinea', '232': 'eritrea', '233': 'estonia',
   '748': 'eswatini', '231': 'ethiopia', '234': 'faroe_islands', '242': 'fiji',
-  '246': 'finland', '250': 'france', '258': 'tahiti', '266': 'gabon',
+  '246': 'finland', '248': 'finland', '250': 'france', '258': 'tahiti', '266': 'gabon',
   '270': 'gambia', '268': 'georgia', '276': 'germany', '288': 'ghana',
   '292': 'gibraltar', '300': 'greece', '308': 'grenada', '316': 'guam',
   '320': 'guatemala', '324': 'guinea', '624': 'guinea_bissau', '328': 'guyana',
@@ -412,14 +412,15 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         || (sup.id === 'rus_emp' && mapYear < 1918)) continue;
       const members = expandConstituents(sup.id);
       const supGeoms: (typeof geoms)[number][] = [];
-      const supIsos: string[] = [];
+      const supIsos = new Set<string>();
       for (const mId of members) {
         for (const iso of isosByNation.get(mId) ?? []) {
-          if (consumedIsos.has(iso)) continue;
+          // A historical association and its constituent can share an atlas feature.
+          if (consumedIsos.has(iso) || supIsos.has(iso)) continue;
           const g = geomByIso.get(iso);
           if (g) {
             supGeoms.push(g);
-            supIsos.push(iso);
+            supIsos.add(iso);
           }
         }
       }
@@ -450,6 +451,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       ['dutch_east_indies', ['360'], year < 1945 || Boolean(mapNations.dutch_east_indies?.active)],
       ['uar',year < 1961 ? ['818','760'] : ['818'],year >= 1958 && year < 1971],
       ['cyprus', ['196', 'NCY'], true],
+      ['finland', ['246', '248'], true],
       ['pakistan', ['586', '050'], year >= 1947 && year < 1971],
       ['sudan', ['729', '728'], year < 2011],
       ['ethiopia', ['231', '232'], year >= 1952 && year < 1993],
@@ -509,7 +511,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       for (const shape of shapes) if (members.has(shape.nationId)) shape.nationId = sup.id;
     }
 
-    // 4. Small island / microstate pins for active FIFA nations without a polygon
+    // 4. Explicit small-territory pins and fallback pins for unmapped historical teams.
     const renderedNationIds = new Set(shapes.map((s) => s.nationId));
     const pins: Array<{ nationId: string; x: number; y: number }> = [];
     for (const nat of Object.values(mapNations)) {
@@ -615,6 +617,13 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   const hoveredNation = hovered ? mapNations[hovered.nationId] : null;
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const pinRadius = Math.max(1.4, 4.5 / Math.sqrt(zoom));
+  const macaoPin = mapShapes.pins.find(pin => pin.nationId === 'macau');
+  const hongKongPin = mapShapes.pins.find(pin => pin.nationId === 'hong_kong');
+  // Keep both Pearl River Delta markers clickable at every zoom level.
+  const deltaPinOffset = macaoPin && hongKongPin
+    ? Math.max(0, (2 * pinRadius + 2 / Math.sqrt(zoom) - (hongKongPin.x - macaoPin.x)) / 2)
+    : 0;
 
   return (
     <div className="space-y-3 p-3.5 lg:p-4">
@@ -926,21 +935,28 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
             {mapShapes.pins.map((p) => {
               const isSel = selectedSet.has(p.nationId);
+              const x = p === macaoPin ? p.x - deltaPinOffset : p === hongKongPin ? p.x + deltaPinOffset : p.x;
               return (
-                <circle
-                  key={`pin_${p.nationId}`}
-                  cx={p.x}
-                  cy={p.y}
-                  r={Math.max(1.4, 4.5 / Math.sqrt(zoom))}
-                  fill={getFillColor(p.nationId)}
-                  stroke={isSel ? '#22d3ee' : '#ffffff'}
-                  strokeWidth={0.8 / Math.sqrt(zoom)}
-                  onMouseMove={(e) => setHovered({ nationId: p.nationId, x: e.clientX, y: e.clientY })}
-                  onClick={() => {
-                    if (dragRef.current.moved) return;
-                    handleNationClick(p.nationId);
-                  }}
-                />
+                <g key={`pin_${p.nationId}`}>
+                  {x !== p.x && (
+                    <line x1={p.x} x2={x} y1={p.y} y2={p.y} stroke="#ffffff"
+                      strokeWidth={0.8 / Math.sqrt(zoom)} pointerEvents="none" />
+                  )}
+                  <circle
+                    data-map-pin={p.nationId}
+                    cx={x}
+                    cy={p.y}
+                    r={pinRadius}
+                    fill={getFillColor(p.nationId)}
+                    stroke={isSel ? '#22d3ee' : '#ffffff'}
+                    strokeWidth={0.8 / Math.sqrt(zoom)}
+                    onMouseMove={(e) => setHovered({ nationId: p.nationId, x: e.clientX, y: e.clientY })}
+                    onClick={() => {
+                      if (dragRef.current.moved) return;
+                      handleNationClick(p.nationId);
+                    }}
+                  />
+                </g>
               );
             })}
 
@@ -1076,6 +1092,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       </div>
       <p className="text-[10px] text-muted">{mapYear} football associations · European frontiers use regional period snapshots.
         {' '}<a className="underline" href="./boundaries/SOURCES.txt" target="_blank" rel="noreferrer">Map sources and dates</a>
+        {mapYear >= 1949 && mapYear < 1990 && (
+          <> · German borders © <a className="underline" href="https://www.bkg.bund.de" target="_blank" rel="noreferrer">BKG</a> 2026,
+            {' '}<a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>,
+            simplified and fitted to the atlas.</>
+        )}
       </p>
     </div>
   );

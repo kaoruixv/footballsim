@@ -36,6 +36,7 @@ export function checkMapProjection() {
     ownerAt([27.60,47.16], 'romania'); // Iași
     ownerAt([23.59,46.77], year < 1918 ? 'hungary' : 'romania'); // Cluj
     ownerAt([28.84,47.00], year < 1918 ? 'rus_emp' : 'romania'); // Chișinău
+    ownerAt([19.94,60.15], 'finland'); // Åland
     ownerAt([29.48,46.83], year < 1918 ? 'rus_emp' : 'romania'); // Bender, right bank
     ownerAt([29.64,46.84], year < 1918 ? 'rus_emp' : year < 1923 ? 'ukraine' : 'ussr'); // Tiraspol
     ownerAt([20.48,53.78], 'germany'); // Allenstein
@@ -53,4 +54,17 @@ export function checkMapProjection() {
     }
   }
 
+  for (const year of [1949, 1957]) {
+    const regions = Object.entries(data.editions[year].regions);
+    const ownerAt = xy => regions
+      .filter(([, i]) => geoContains({type:'MultiPolygon', coordinates:data.coordinates[i]}, xy))
+      .map(([id]) => id);
+    for (const xy of [[12.10,54.09], [13.40,54.45], [13.38,54.095]]) {
+      assert.deepEqual(ownerAt(xy), ['east_germany']); // Rostock, Rügen, Greifswald
+    }
+    for (const xy of [[10.687,53.866], [11.16,54.45], [7.10,50.74]]) {
+      assert.deepEqual(ownerAt(xy), ['west_germany']); // Lübeck, Fehmarn, Bonn
+    }
+    assert.deepEqual(ownerAt([7.00,49.24]), [year === 1949 ? 'saarland' : 'west_germany']);
+  }
 }
