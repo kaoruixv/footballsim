@@ -40,11 +40,14 @@ squad registrations.
 - Exact historical seeded Estonia team outcomes use the original C0.5 inputs.
   Current C0.7 runs use general competition integrity and rollover checks.
 
-## Remaining release limitation
+## Browser acceptance and release limitation
 
-The C0.6 integrated revision has a successful report for all 13 browser
-suites, including the mobile Workshop widths and IndexedDB. All 13 attempted
-browser suites on this C0.7 worktree encountered sandbox EPERM opening a
-loopback listener. Live browser acceptance on C0.7 remains pending.
+The initial browser attempts in this restricted worktree encountered EPERM.
+Independent local browser verification subsequently passed all 13 suites on
+the exact C0.7 candidate b87259e, including mobile and IndexedDB. The additional
+C4.5.3 Gibraltar checks and public/private HTTP asset checks also passed. See
+[C07-BROWSER-QA.md](C07-BROWSER-QA.md) for the detailed receipt. The public
+build intentionally excludes private club data; public redistribution still
+requires a cleared data and asset bundle.
 No private data is committed, and no changes are pushed, deployed or merged
 into main.
