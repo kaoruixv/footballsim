@@ -117,6 +117,19 @@ try{
   assert(roster.length&&roster.every(p=>p.isReal))
   const manage=(s,p)=>club.apply(s,{type:'manage',club:id,enabled:true,selection:{roster,plan:p}})
   const advance=(s,through)=>club.apply(s,{type:'advance',through})
+  // C0.5 evidence-only club on the C4 calendar, without an FC squad.
+  const bul=read('core/BUL.1')
+  const observedId='774e170cd2d513145bf5'
+  assert(!bul.clubs[observedId].profile.squad)
+  const observedRoster=adapter.observedPlayers(read('detail/'+observedId))
+  assert(observedRoster.length>=11)
+  const levels={'BUL.1':'detailed'}
+  const bulManaged=club.apply(club.create([bul],51,levels),{type:'manage',club:observedId,
+    enabled:true,selection:{roster:observedRoster,plan:{formation:'4-3-3'}}})
+  const observedState=advance(bulManaged,'2026-11-30')
+  assert(coach.clubHistory(observedState,observedId).reports.length>0)
+  club.clubEngine.validate(json(observedState),start,levels)
+  assert.deepEqual(json(observedState),json(advance(json(bulManaged),'2026-11-30')))
   const a=manage(initial,{formation:'3-5-2'})
   const b=advance(a,'2026-10-31')
   const history=s=>coach.clubHistory(s,id)

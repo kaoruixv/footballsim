@@ -129,10 +129,14 @@ export class Calendar {
         }
         const league=/^[A-Z]{3}\.1$/.test(e.competition) && (stage==='league'||stage.startsWith('split-'))
         const blocked=(d:string)=>busy(d)||league && international(d)
+        // Summer leagues can leave two qualifying opponents with disjoint
+        // rest days for over 60 days. Search up to the actual edition boundary.
+        const end=(Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
         let available=''
         for (const gap of [3,2]) {
-          for (let i=0;i<=(gap===3?2:60);i++) {
+          for (let i=0;gap===2 || i<=2;i++) {
             const d=i?day(date,i):date
+            if (d>=end) break
             if (blocked(d)) continue
             if (busy(day(d,-1))||busy(day(d,1))) continue
             if (gap>2 && (busy(day(d,-2))||busy(day(d,2)))) continue
@@ -144,7 +148,8 @@ export class Calendar {
             break
           }
         }
-        check(available && available < (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01'), 'No date within season '+key)
+        check(available, 'No date within season '+key)
+        if (available>day(plan.date,14)) warning(e,'Fixture delayed over two weeks due to congestion.')
         date=available
         for (const id of [home,away]) latest.set(id,date)
       } else while (busy(date)) date=day(date,1)

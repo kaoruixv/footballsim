@@ -112,6 +112,17 @@ for (const [id,date] of [['one','2026-09-01'],['two','2026-09-08'],['three','202
   cal.game(league,{home:'x',away:'y',date,id,stage:'league'})
 assert.deepEqual(league.fixtures.map(f=>f.date),['2026-09-07','2026-09-10','2026-10-07'])
 
+// Two summer schedules can block all common rest days beyond the former 60-day cutoff.
+const congested=new Calendar({options:{domesticVersion:2},packs:[{start:july,clubs,results:[],
+  scheduled:Array.from({length:22},(_,i)=>({home:'x',away:'y',
+    date:new Date(Date.UTC(2026,6,1+3*i)).toISOString().slice(0,10)}))}],
+  played:[],edits:{},date:july,start:july})
+const qualifier=congested.open('UEFA.co','Qualifier','2026-27',['x','y'])
+const delayed=congested.game(qualifier,{home:'x',away:'y',date:july,stage:'Q1'})
+assert.equal(delayed.date,'2026-09-04')
+assert.equal(delayed.originalDate,july)
+assert.throws(()=>congested.game(qualifier,{home:'y',away:'x',date:'2027-07-01',stage:'Q2'}),/No date within season/)
+
 function startState(start,requested,options={}) {
   const levels={...settings(requested),...requiredBackground(settings(requested),start)}
   const packs=Object.keys(levels).map(code=>{
