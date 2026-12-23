@@ -30,7 +30,7 @@ export function catalog(world:TimelineState,club?:Timeline){
       ids.push(id)
       if(coaching?.enabled&&coaching.teams[c.id]&&!coaching.teams[c.id].inactive)managed.add(id)
     }
-    return {title:p.title,code:p.competition,league:!!p.tier,ids}
+    return {title:p.title,code:p.competition,season:current?.season??p.season,league:!!p.tier,ids}
   })
   return {teams,managed,packs}
 }

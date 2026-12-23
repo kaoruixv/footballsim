@@ -164,6 +164,10 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <label>Competition name<input className="fm-control" maxLength={80} value={t.name} onChange={e=>edit(d=>d.name=e.target.value)}/></label>
         {saves.length>0&&<Choice label="Club timeline" options={{'':'National teams only',...Object.fromEntries(saves.map(s=>[s.id,s.name+' · '+s.date]))}}
           value={club?.id??''} set={id=>run(async()=>{setClub(id?await (await import('../club/saves')).resume(id):undefined)})}/>}
+        {t.copiedFrom&&<div className="cw-preview" aria-label="Copied format details">
+          <strong>Copied from {t.copiedFrom.name} · {t.copiedFrom.version}</strong>
+          <p>Omitted rules and details include {t.copiedFrom.omissions.join(', ')}.</p>
+        </div>}
         <div aria-live="polite" className="cw-preview">
           <strong>{t.teams.length} teams · {t.stages.length} stages</strong>
           {preview.error?<p role="alert">{preview.error}</p>:<>
@@ -227,7 +231,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <div className="cw-row">
           {([24,32,48] as const).map(n=><Button key={n} onClick={()=>load(build('groups',Object.keys(teams).filter(id=>id.startsWith('n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,n),start,n+'-team finals'))}>{n}-team finals</Button>)}
           {nationalFormats.map(f=><Button key={f.id} onClick={()=>load(copyFinals(f,teams))}>{f.name}</Button>)}
-          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!.start,start)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
+          {club&&pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club,start)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
         </div>
         {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>
           <option value="">Select a supported edition</option>

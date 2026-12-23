@@ -339,14 +339,15 @@ async function audit(){
       if(width===320){
         await click(p,'Club timelines');
         await p.getByText(/280 of 280/).waitFor();
-        await p.getByLabel('Search competitions').fill('WAL.1');
-        await click(p,/^Add WAL\.1 /);
+        // C0.6 supplies results for WAL.1. Use a membership-only pack.
+        await p.getByLabel('Search competitions').fill('WAL.2.cymru-north');
+        await click(p,/^Add WAL\.2\.cymru-north /);
         await click(p,'Create club timeline');
         await saved(p,1);
         await p.getByText(/No league table is available for this edition/).waitFor();
         await fits(p);
         await p.getByRole('navigation',{name:'Competition views'}).getByRole('button',{name:'Clubs'}).click();
-        await p.getByText('Cardiff Metropolitan University FC',{exact:true}).waitFor();
+        await p.getByText('Llandudno FC',{exact:true}).waitFor();
         await fits(p);
       }
       assert.deepEqual(errors,[]);

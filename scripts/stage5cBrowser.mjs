@@ -1,7 +1,133 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {preview} from 'vite'
+import {createServer,preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
+const base='http://127.0.0.1:8797/'
+const gibraltarPath='clubs/c0-6/2026-07-01/core/GIB.1.json'
+
+async function sourceTimelines(){
+  const pack=JSON.parse(await readFile('public/'+gibraltarPath,'utf8'))
+  const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+  try {
+    const saves=await vite.ssrLoadModule('/src/club/saves.ts')
+    const engine=await vite.ssrLoadModule('/src/engine/club/index.ts')
+    return [2,3].map(domesticVersion=>{
+      const settings={'GIB.1':'detailed'}
+      const name=domesticVersion===2?'Gibraltar C4':'Gibraltar C4.5'
+      const timeline=saves.create(name,pack.start,[pack],settings,51)
+      const state=engine.create([pack],timeline.seed,settings,{domesticVersion})
+      timeline.snapshot.simulation={version:state.version,state}
+      saves.validate(timeline)
+      return {...timeline,revision:1,saved:Date.UTC(2026,6,1)}
+    })
+  } finally {await vite.close()}
+}
+
+async function clubRecords(page,timelines){
+  return page.evaluate(async timelines=>{
+    const db=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open('chronicle_pitch_clubs',1)
+      req.onupgradeneeded=()=>{
+        req.result.createObjectStore('list',{keyPath:'id'})
+        req.result.createObjectStore('timelines',{keyPath:'id'})
+      }
+      req.onsuccess=()=>resolve(req.result)
+      req.onerror=()=>reject(req.error)
+    })
+    try {
+      const stores=['list','timelines']
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction(stores,timelines?'readwrite':'readonly')
+        for(const timeline of timelines??[]){
+          const {kind,schema,database,snapshot,...summary}=timeline
+          tx.objectStore('list').add(summary)
+          tx.objectStore('timelines').add(timeline)
+        }
+        const records=stores.map(store=>tx.objectStore(store).getAll())
+        tx.oncomplete=()=>resolve(records.map(record=>record.result))
+        tx.onabort=()=>reject(tx.error)
+      })
+    } finally {db.close()}
+  },timelines)
+}
+
+async function verifyClubCopies(browser,width,timelines){
+  const phone=width<500
+  const context=await browser.newContext({viewport:{width,height:850},isMobile:phone,hasTouch:phone})
+  try {
+    const page=await context.newPage()
+    page.setDefaultTimeout(6000)
+    const errors=[]
+    page.on('pageerror',error=>errors.push(error.message))
+    await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort())
+    const button=name=>page.getByRole('button',{name,exact:true}).first()
+    const click=async name=>phone?button(name).tap():button(name).click()
+    const selectSource=id=>page.getByLabel('Club timeline').selectOption(id)
+    const sourceDetails=page.locator('[aria-label="Copied format details"]')
+    const cases=timelines.map((timeline,index)=>({timeline,total:index===0?125:135,stages:index===0?2:3}))
+    await page.goto(base)
+    const packResponse=await page.request.get(base+gibraltarPath)
+    assert.equal(packResponse.status(),200)
+    assert.equal(Object.keys((await packResponse.json()).clubs).length,11)
+    const before=await clubRecords(page,timelines)
+    await click('Competition Workshop')
+    for(const {timeline,total,stages} of cases){
+      await selectSource(timeline.id)
+      await click('Library')
+      const clubFormat=page.getByRole('button',{name:/^GIB\.1 · .+ \(11\)$/})
+      if(phone)await clubFormat.tap()
+      else await clubFormat.and(page.locator(':enabled')).press('Enter')
+      await page.getByRole('heading',{name:total+' fixtures',exact:true}).waitFor()
+      await page.getByText('11 teams · '+stages+' stages',{exact:true}).waitFor()
+      await sourceDetails.getByText(new RegExp(timeline.snapshot.simulation.version.replaceAll('.','\\.'))).waitFor()
+      assert.equal((await sourceDetails.textContent()).includes('Rock Cup dependencies'),stages===3)
+      const sizes=await page.locator('.cw').evaluate(el=>[innerWidth,document.documentElement.scrollWidth,el.clientWidth,el.scrollWidth])
+      assert(sizes[1]<=sizes[0]+1&&sizes[3]<=sizes[2]+1,JSON.stringify(sizes))
+      await page.getByLabel('Competition name').fill(timeline.name)
+      if(phone&&await button('Export JSON').isHidden())await click('Template tools')
+      const download=page.waitForEvent('download')
+      await click('Export JSON')
+      await page.getByLabel('Import template file').setInputFiles(await (await download).path())
+      await page.getByText('New draft. Save to keep this template.',{exact:true}).waitFor()
+      assert((await sourceDetails.textContent()).includes(timeline.snapshot.simulation.version))
+      await click('Save template')
+      await page.getByText('Template saved.',{exact:true}).waitFor()
+      await click('Simulate')
+      await page.getByText(new RegExp('^'+total+' matches ·')).waitFor()
+      await page.getByRole('heading',{name:/^Championship ·/}).waitFor()
+      assert.equal(await page.getByRole('heading',{name:/^Lower pool ·/}).count(),0)
+      const stage=page.getByLabel('Stage results')
+      await stage.selectOption('s1')
+      await page.getByRole('heading',{name:'Fixtures · 110',exact:true}).waitFor()
+      await stage.selectOption('s2')
+      await page.getByRole('heading',{name:'Fixtures · 15',exact:true}).waitFor()
+      if(stages===3){
+        await stage.selectOption('s3')
+        await page.getByRole('heading',{name:'Fixtures · 10',exact:true}).waitFor()
+      }
+      await click('Replay seed')
+      await page.getByText('Replay matches the saved edition.',{exact:true}).waitFor()
+      await click('Copy to editor')
+    }
+    assert.deepEqual(await clubRecords(page),before)
+    await page.reload()
+    await click('Competition Workshop')
+    for(const {timeline,total} of cases){
+      await selectSource(timeline.id)
+      await click('Library')
+      const saved=page.locator('.cw-file').filter({hasText:timeline.name+' · 11 teams'})
+      await saved.getByRole('button',{name:'Edit',exact:true}).click()
+      await page.getByRole('heading',{name:total+' fixtures',exact:true}).waitFor()
+      await sourceDetails.getByText('Copied from', {exact:false}).waitFor()
+      assert((await sourceDetails.textContent()).includes(timeline.snapshot.simulation.version))
+    }
+    assert.deepEqual(await clubRecords(page),before)
+    assert.deepEqual(errors,[])
+    console.log(width,'px · Gibraltar C4 (125) and C4.5 (135) fixtures, JSON round trip, reopened disclosures, replay and source save isolation passed')
+  } finally {await context.close()}
+}
+
+const timelines=await sourceTimelines()
 const server=await preview({mode:'private',preview:{host:'127.0.0.1',port:8797,strictPort:true}})
 let browser
 try{
@@ -26,7 +152,7 @@ try{
       assert(sizes[1]<=sizes[0]+1&&sizes[3]<=sizes[2]+1,JSON.stringify(sizes))
     }
     const file=page.locator('input[aria-label="Import template file"]')
-    await page.goto('http://127.0.0.1:8797/')
+    await page.goto(base)
     await button('Competition Workshop').waitFor()
     assert.equal(chunks.length,0)
     await click('Competition Workshop')
@@ -184,5 +310,6 @@ try{
     assert.deepEqual(errors,[])
     await context.close()
     console.log(width,'px · lazy chunk, validation, mixed cup, restart, JSON, awards and division rollover passed')
+    await verifyClubCopies(browser,width,timelines)
   }
 }finally{await browser?.close();server.httpServer.close()}

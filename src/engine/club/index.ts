@@ -24,10 +24,22 @@ export { playMatch } from './match'
 export { pilotRules } from './domestic'
 
 const version = 'club-c45.1'
+export const defaultDomesticVersion = 3 as const
 // Preserve the C2 projection for existing timelines, including competitions
 // that were only browsable when the user created the save.
-function versionFor(options: Options) {
+export function versionFor(options: Options) {
   return options.domesticVersion === undefined ? 'club-c2.1' : options.domesticVersion===1?'club-c3b.1':options.domesticVersion===2?'club-c4.1':version
+}
+export function leagueRulesFor(start: Start, year: number, options: Options) {
+  const c45 = options.domesticVersion === 3
+  const c4 = c45 || options.domesticVersion === 2
+  const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}), ...options.leagues }
+  for (const [code,rule] of Object.entries(rules)) {
+    const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
+    const override = c45 ? options.regulations?.[code+'/'+label]?.league : undefined
+    if (override) rules[code] = {...rule,...override}
+  }
+  return rules
 }
 function checkSettings(packs: Pack[], settings: Settings) {
   check(Object.keys(settings).length === packs.length && packs.every(p =>
@@ -61,15 +73,7 @@ function build(input: Inputs,play=playMatch): State {
   }
   check(c4 || options.domesticVersion === undefined || options.domesticVersion === 1, 'Unsupported domestic rules')
   const initialWinter = start === '2026-01-01' ? 2025 : 2026
-  const rulesFor = (year: number) => {
-    const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,cal.c45) : {}), ...options.leagues }
-    for (const [code,rule] of Object.entries(rules)) {
-      const label=rule.calendar==='summer'?String(Math.max(2026,year)):season(year)
-      const override=cal.regulation(code,label)?.league
-      if (override) rules[code]={...rule,...override}
-    }
-    return rules
-  }
+  const rulesFor = (year: number) => leagueRulesFor(start,year,options)
   const cupRule = (code: string, year=initialWinter) => {
     const rule=options.cups?.[code] ?? (options.domesticVersion ? cupDefinition(code,start,c4) : undefined)
     const label=rule?.calendar==='summer'?String(Math.max(2026,year)):season(year)
@@ -217,7 +221,7 @@ function build(input: Inputs,play=playMatch): State {
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 3 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: defaultDomesticVersion, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
   return project(input)
 }
 

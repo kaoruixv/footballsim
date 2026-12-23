@@ -24,6 +24,7 @@ export type Template = {
   teams:Entry[]; hosts:string[]; venues:string[]; neutral:boolean
   points:[number,number,number]; order:(keyof typeof criteria)[]; rated:boolean
   stages:Stage[]; swaps:Swap[]
+  copiedFrom?:{name:string;version:string;omissions:string[]}
 }
 
 type Rule = (v:unknown, path:string)=>void
@@ -63,8 +64,11 @@ const shape=record<Template>({
     reseed:flag,avoid:list(list(key,2,2),0,128),positions:list(key,0,limits.teams),
     paths:list(record<Path>({from:key,group:integer(1,64),rank:size,through:size,skip:integer(0,127),take:integer(0,128)},['group']),0,24)
   },['avoid','positions','reseed']),1,limits.stages),
-  swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11)
-})
+  swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11),
+  copiedFrom:record<NonNullable<Template['copiedFrom']>>({
+    name:label(120),version:label(32),omissions:list(label(400),1,16)
+  })
+},['copiedFrom'])
 export function distinct(values:string[],label:string){
   check(new Set(values).size===values.length,'Duplicate '+label+'.')
 }

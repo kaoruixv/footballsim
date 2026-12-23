@@ -1,5 +1,5 @@
 import type {Tournament} from '../types'
-import type {Start} from '../engine/club/types'
+import type {Timeline} from '../club/saves'
 import {criteria,path,stage} from './schema'
 import {build} from './presets'
 import type {catalog} from './sources'
@@ -28,11 +28,18 @@ export function archivedFinals(x:Tournament,pool:Pool){
   return t
 }
 
-export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number],start:Start,date:string){
-  const {code,ids,title}=pack
-  const name=title.slice(0,70)+' · Copy'
+export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number],source:Pick<Timeline,'start'|'snapshot'>,date:string){
+  const {code,ids,title,season}=pack
+  const {defaultDomesticVersion,leagueRulesFor,versionFor}=await import('../engine/club')
+  const state=source.snapshot.simulation?.state
+  const options=state?.options??{domesticVersion:defaultDomesticVersion}
+  const name=title.trim().slice(0,70)+' · Copy'
+  const omissions=['official calendar restrictions']
+  const copiedFrom={name:title.trim().slice(0,120),version:state?.version??versionFor(options),omissions}
   if(code.startsWith('UEFA.')&&ids.length===36){
     const t=build('phase',ids,date,name)
+    t.copiedFrom=copiedFrom
+    omissions.push('official seeding and draw restrictions','qualification and transfers between competitions')
     t.stages[0].games=code==='UEFA.co'?6:8
     const round=t.stages[2]
     round.kind='playoff'
@@ -44,14 +51,30 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
     return t
   }
   const t=build(pack.league?'league':'cup',ids,date,name)
-  if(!pack.league)return t
-  const {domesticRules,pilotRules}=await import('../engine/club')
-  const year=start==='2026-01-01'?2025:2026
-  const rules=pilotRules(year)[code]??domesticRules(start,year)[code]
-  if(!rules)return t
-  if(rules.points)t.points=[...rules.points]
-  if(rules.order)t.order=rules.order.filter((key):key is keyof typeof criteria=>Object.hasOwn(criteria,key))
+  t.copiedFrom=copiedFrom
+  if(!pack.league){
+    omissions.push('official entry rounds, draw rules and bracket exceptions')
+    return t
+  }
+  const rules=leagueRulesFor(source.start,Number(season.slice(0,4)),options)[code]
+  if(!rules){
+    omissions.push('source league rules. This draft uses a standard round robin')
+    return t
+  }
+  const c45=options.domesticVersion===3
+  const ranking={...rules,...options.rankings?.[code],...(c45?options.regulations?.[code+'/'+season]?.ranking:undefined)}
+  if(ranking.points)t.points=[...ranking.points]
+  if(ranking.order){
+    t.order=ranking.order.filter((key):key is keyof typeof criteria=>Object.hasOwn(criteria,key))
+    const unsupported=ranking.order.filter(key=>!Object.hasOwn(criteria,key))
+    if(unsupported.length)omissions.push('ranking criteria ('+unsupported.map(key=>key==='headWins'?'head-to-head wins':key).join(', ')+')')
+  }
+  if(ranking.twoClubOrder||ranking.priorHeadOnly||ranking.headGames)omissions.push('special head-to-head ranking conditions')
+  if(rules.championship||rules.relegationTie||rules.interzone||rules.playout)omissions.push('additional championship, placement or relegation stages')
+  if(rules.promotion)omissions.push('promotion, relegation and linked divisions')
+  if(code==='GIB.1'&&c45&&ids.length===11)omissions.push('European qualification playoffs','Rock Cup dependencies')
   if(rules.legs===1)t.stages[0].legs=1
+  if(rules.legs&&rules.legs>2)omissions.push('additional regular season meetings')
   const split=rules.split
   if(split&&!split.positions&&split.sizes.reduce((a,b)=>a+b)===ids.length){
     let first=1
@@ -60,7 +83,7 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
       const carry=Array.isArray(split.carry)?split.carry[i]:split.carry
       const knockout=split.knockout===i
       if(legs||knockout){
-        const s=stage('s'+(i+2),knockout?'cup':'league',i?'Pool '+(i+1):'Championship',[path('s1',first,first+n-1)])
+        const s=stage('s'+(i+2),knockout?'cup':'league',i===0?'Championship':split.sizes.length===2?'Lower pool':'Pool '+(i+1),[path('s1',first,first+n-1)])
         s.legs=legs===2?2:1
         s.carry=knockout||carry==='reset'?'reset':carry==='full'?'full':'half'
         s.trophy=i===0
@@ -68,6 +91,15 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
       }
       first+=n
     }
+    if(t.stages.length>1){
+      t.stages[0].name='Regular season'
+      t.stages[0].trophy=false
+    }
+    const carries=Array.isArray(split.carry)?split.carry:[split.carry]
+    if(carries.some(carry=>carry==='half'||carry==='meetings-half'))omissions.push('official split point adjustments and rounding')
+    if(split.chanceLiga||split.regularRank||split.knockout!==undefined)omissions.push('special split scheduling, seeding or ranking rules')
+  }else if(split){
+    omissions.push('the source split could not be copied for these participants')
   }
   return t
 }

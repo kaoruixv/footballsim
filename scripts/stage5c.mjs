@@ -291,7 +291,7 @@ try {
   for(const [code,expected] of [['UEFA.cl',189],['UEFA.co',153],['ENG.1',380],['AUT.1',192]]){
     const p=JSON.parse(readFileSync('public/clubs/c0-6/2026-01-01/core/'+code+'.json'))
     const timeline=clubs.create('Copy','2026-01-01',[p],{[code]:'detailed'},51)
-    const copied=await clubFormat(catalog(national,timeline).packs[0],timeline.start,timeline.date)
+    const copied=await clubFormat(catalog(national,timeline).packs[0],timeline,timeline.date)
     const results=simulate(copied,snapshot(copied,national,timeline)).results
     assert.equal(results.flatMap(x=>x.games).length,expected)
     if(code.startsWith('UEFA.')){
@@ -299,6 +299,39 @@ try {
       for(const g of results[2].games)assert.notEqual(direct.has(g.home),direct.has(g.away))
     }
   }
+  const julyGibraltarPack=JSON.parse(readFileSync('public/clubs/c0-6/2026-07-01/core/GIB.1.json'))
+  const clubEngine=await load('engine/club/index')
+  for(const [domesticVersion,counts] of [[undefined,[110]],[1,[110,15]],[2,[110,15]],[3,[110,15,10]]]){
+    const settings={'GIB.1':'detailed'}
+    const timeline=clubs.create('Gibraltar',julyGibraltarPack.start,[julyGibraltarPack],settings,51)
+    const state=clubEngine.create([julyGibraltarPack],timeline.seed,settings,{domesticVersion})
+    timeline.snapshot.simulation={version:state.version,state}
+    clubs.validate(timeline)
+    const beforeCopy=structuredClone(timeline)
+    const pool=catalog(national,timeline)
+    const copy=await clubFormat(pool.packs[0],timeline,timeline.date)
+    const context=snapshot(copy,national,timeline)
+    const restored=importTemplate(JSON.stringify(copy),context.teams)
+    const season=simulate(copy,context)
+    assert.deepEqual(season.results.map(r=>r.games.length),counts)
+    assert.deepEqual(copy.stages.slice(1).map(s=>s.carry),counts.slice(1).map(()=> 'full'))
+    const regularPoints=new Map(season.results[0].tables[0].map(row=>[row.club,row.points]))
+    for(const split of season.results.slice(1)){
+      for(const row of split.tables[0])assert.equal(row.adjustment,regularPoints.get(row.club))
+    }
+    assert.deepEqual(season.results.filter(r=>r.champion).map(r=>r.id),[counts.length===1?'s1':'s2'])
+    assert.equal(copy.copiedFrom.version,state.version)
+    assert.equal(copy.copiedFrom.omissions.includes('Rock Cup dependencies'),domesticVersion===3)
+    assert.deepEqual(restored.copiedFrom,copy.copiedFrom)
+    assert.deepEqual(simulate(restored,context),season)
+    assert.deepEqual(timeline,beforeCopy)
+  }
+  const lithuania=JSON.parse(readFileSync('public/clubs/c0-6/2026-01-01/core/LTU.4.json'))
+  const lithuaniaTimeline=clubs.create('Lithuania',lithuania.start,[lithuania],{'LTU.4':'detailed'},51)
+  const lithuaniaCopy=await clubFormat(catalog(national,lithuaniaTimeline).packs[0],lithuaniaTimeline,lithuaniaTimeline.date)
+  assert(lithuaniaCopy.copiedFrom.omissions.some(line=>line.includes('head-to-head wins')&&line.includes('discipline')))
+  assert(!lithuaniaCopy.order.includes('headWins'))
+  console.log('Gibraltar C2, C3B, C4 and C4.5 copies, source isolation and Lithuanian omission notices passed.')
   const previewCalendar=sourceDates(national,{snapshot:{packs:[{scheduled:[{date:start,home:'a',away:'b'}]}]}})
   assert(previewCalendar.has(start+'/c:a')&&previewCalendar.has(start+'/c:b'))
   let copiedPacks=0,copyGames=0
@@ -306,9 +339,9 @@ try {
     const dir='public/clubs/c0-6/'+date+'/core/'
     for(const file of readdirSync(dir).filter(name=>name.endsWith('.json'))){
       const pack=JSON.parse(readFileSync(dir+file))
-      const timeline={snapshot:{packs:[pack]}}
+      const timeline={start:date,snapshot:{packs:[pack]}}
       const pool=catalog(national,timeline)
-      const copy=await clubFormat(pool.packs[0],date,date)
+      const copy=await clubFormat(pool.packs[0],timeline,date)
       const context=snapshot(copy,national,timeline)
       const results=simulate(importTemplate(JSON.stringify(copy),context.teams),context).results
       assert(results.some(r=>r.champion),file)
