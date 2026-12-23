@@ -75,6 +75,36 @@ try{
   assert.equal(revised.nations.france.workloads.length,2)
   assert.equal(revised.nations.france.workloads[1].key,played.workloadKey)
   assert.equal(bannedState.nations.france.workloads.length,1)
+  // Combined 0.8.0 regression: earlier edits retain the other managed fixtures
+  // and rebuild workload entries once, including calendar-projected dates.
+  const franceGroup=source.activeTournament.groups.findIndex(g=>g.nationIds.includes('france'))
+  const groupState=json(cmd.applyFixture(source,{mode:'group',group:franceGroup}).state)
+  const groupBefore=groupState.activeTournament.groups[franceGroup].matches
+  const targetGroupMatch=groupBefore.find(m=>m.played&&m.sheets)
+  assert(targetGroupMatch)
+  targetGroupMatch.fixtureDate='2024-06-16'
+  targetGroupMatch.projectedFixtureDate=true
+  targetGroupMatch.originalFixtureDate='2024-06-15'
+  const groupSnapshot=JSON.stringify(groupState)
+  const changedGroup=edits.changeResult(groupState,targetGroupMatch.id,{score:[9,0]})
+  assert.equal(JSON.stringify(groupState),groupSnapshot)
+  const groupAfter=changedGroup.activeTournament.groups[franceGroup].matches
+  for(const previous of groupBefore.filter(m=>m.played)){
+    const actual=groupAfter.find(m=>m.id===previous.id)
+    assert(actual?.played)
+    if(previous.id!==targetGroupMatch.id)assert.deepEqual([actual.homeScore,actual.awayScore],[previous.homeScore,previous.awayScore])
+    else {
+      assert.equal(actual.projectedFixtureDate,true)
+      assert.equal(actual.originalFixtureDate,previous.originalFixtureDate)
+      assert.equal(actual.fixtureDate,previous.fixtureDate)
+    }
+  }
+  const managedKeys=groupAfter.filter(m=>m.sheets&&[m.homeId,m.awayId].includes('france')).map(m=>m.workloadKey)
+  const workloadKeys=changedGroup.nations.france.workloads.map(w=>w.key)
+  assert.deepEqual([...workloadKeys].sort(),[...managedKeys].sort())
+  assert.equal(new Set(workloadKeys).size,workloadKeys.length)
+  assert.deepEqual(json(changedGroup),json(edits.changeResult(json(groupState),targetGroupMatch.id,{score:[9,0]})))
+  console.log('0.8.0 managed group correction preserves completed scores, calendar fields and unique workloads')
   const original=JSON.stringify(source)
   const play=s=>cmd.applyFixture(s,{mode:'instant'}).state
   const result=play(source)
