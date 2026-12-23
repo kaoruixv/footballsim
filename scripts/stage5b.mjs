@@ -104,11 +104,15 @@ try{
   assert.throws(()=>validate.validateTimeline(malformed))
   console.log('National migration, timeline independence, deterministic play, rollback and totals passed')
   const start='2026-07-01'
-  const read=p=>JSON.parse(readFileSync('public/clubs/c0-4/'+start+'/'+p+'.json'))
+  const read=p=>JSON.parse(readFileSync('public/clubs/c0-5/'+start+'/'+p+'.json'))
   const packs=[read('core/ENG.1')]
   const settings={'ENG.1':'detailed'}
   const initial=club.create(packs,51,settings)
   const id=Object.keys(packs[0].clubs)[0]
+  const row={player:'Test',source:'Transfermarkt',lastSeen:'2025-12-01',providerId:'25',position:'Goalkeeper',laterMove:false}
+  const fallback=adapter.observedPlayers({asOf:start,evidence:[row,row,{...row,providerId:'26',laterMove:true},
+    {...row,providerId:'27',lastSeen:start},{...row,providerId:'28',source:'Match report'}]})
+  assert.deepEqual(fallback.map(p=>[p.id,p.position]),[['tm/25','GK']])
   const roster=adapter.referencePlayers(id,read('squad/'+id))
   assert(roster.length&&roster.every(p=>p.isReal))
   const manage=(s,p)=>club.apply(s,{type:'manage',club:id,enabled:true,selection:{roster,plan:p}})
@@ -132,7 +136,7 @@ try{
   club.clubEngine.validate(json(corrected),start,settings)
   assert.equal(history(corrected).reports.length,history(c).reports.length)
   assert.equal(history(corrected).reports[0].goals.length,5)
-  console.log('C0.4 embedded squad, detailed replay, edits, switching and background passed')
+  console.log('C0.5 embedded squad, detailed replay, edits, switching and background passed')
   const both={...settings,'ENG.EFL':'detailed'}
   const linked=club.create([...packs,read('core/ENG.EFL')],51,both)
   const multi=advance(manage(linked,{formation:'4-3-3'}),'2027-06-01')

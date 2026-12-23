@@ -1,4 +1,4 @@
-// node scripts/clubCompetitions.mjs [path to private C0.4 build]
+// node scripts/clubCompetitions.mjs [path to private C0.5 build]
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -9,7 +9,7 @@ const api = await server.ssrLoadModule('/src/engine/club/index.ts')
 await server.close()
 const { clubEngine: engine, roundRobin, leaguePhase, standings, playMatch, resolveSlot } = api
 const { current, history, create, apply } = engine
-const data = resolve(process.argv[2] ?? 'public/clubs/c0-4')
+const data = resolve(process.argv[2] ?? 'public/clubs/c0-5')
 const copy = x => JSON.parse(JSON.stringify(x))
 const modes = (packs, level = 'background') => Object.fromEntries(packs.map(p => [p.competition, level]))
 const advance = (s, through, levels = s.settings) => apply(s, { type: 'advance', through }, levels)
@@ -260,8 +260,8 @@ assert(europe.editions.some(e => e.warnings.some(w => w.includes('synthetic'))))
 console.log('Custom cups, invalidated edits, promotion, generated UEFA fields and season history passed.')
 
 if (!existsSync(data)) {
-  if (process.argv[2]) throw Error('C0.4 build not found')
-  console.log('Private C0.4 data unavailable. Pass its build path to run historical checks.')
+  if (process.argv[2]) throw Error('C0.5 build not found')
+  console.log('Private C0.5 data unavailable. Pass its build path to run historical checks.')
 } else for (const start of ['2026-01-01', '2026-07-01']) {
   const read = path => JSON.parse(readFileSync(resolve(data, start, path), 'utf8'))
   const january = start === '2026-01-01'
@@ -330,5 +330,5 @@ if (!existsSync(data)) {
   assert(details > 10000)
   assert.deepEqual(detailed.editions, full.editions)
   for (const seed of [0, 1, 0xffffffff]) audit(advance(create(packs, seed, settings), through))
-  console.log(start, history(full).length, 'archived editions,', details, 'simulated scores; four seeds, both detail levels and C0.4 routes passed.')
+  console.log(start, history(full).length, 'archived editions,', details, 'simulated scores; four seeds, both detail levels and C0.5 routes passed.')
 }

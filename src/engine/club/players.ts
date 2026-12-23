@@ -26,6 +26,25 @@ export function referencePlayers(club:string,data?:{gameDatabase?:{players:{id:s
   })
 }
 
+// Only one scoped provider can supply fallback identities. Never join lists by name.
+export function observedPlayers(data:import('../../club/contract').Evidence):ActivePlayer[] {
+  const seen=new Set<string>()
+  const players:ActivePlayer[]=[]
+  for(const row of data.evidence){
+    if(row.source!=='Transfermarkt'||row.laterMove!==false||!row.providerId||
+       !/^\d+$/.test(row.providerId)||seen.has(row.providerId)||row.lastSeen>=data.asOf)continue
+    seen.add(row.providerId)
+    const id='tm/'+row.providerId
+    const role=row.position??''
+    const pos=/keeper/i.test(role)?'GK':/back|defen[cd]er/i.test(role)?'DF':
+      /midfield/i.test(role)?'MF':/wing|forward|striker|attack/i.test(role)?'FW':
+      position(['GK','CB','CM','ST','RB','CM','LW','LB','DM','CB','RW'][players.length%11])
+    players.push({id,name:row.player,position:pos,rating:Math.round(63+variation(id)*19),
+      isReal:true,source:'reconstructed'})
+  }
+  return players
+}
+
 export function clubPlayers(f:Fixture,input:Preparation,base:number[],random:()=>number) {
   const ids=[f.home,f.away]
   const plans=ids.map(id=>{

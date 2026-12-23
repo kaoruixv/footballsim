@@ -28,7 +28,7 @@ export type Pack = Entry & {
   ties?: unknown[]; estimates: Record<string,number>; details: string[];
 };
 export type Evidence = {asOf: Start; club: string; registrationVerified: false;
-  evidence: {player: string; lastSeen: string; position: string|null; source: string}[]};
+  evidence: {player: string; lastSeen: string; providerId?:string; laterMove?:boolean; position: string|null; source: string}[]};
 
 export const seasonId = (code:string, season:string) => code + '/' + season;
 export const matchId = (edition:string, id:string) => edition + '/' + id;

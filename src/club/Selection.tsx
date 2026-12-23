@@ -151,7 +151,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
           <label className="grid gap-1 text-xs">Simulation seed<input className="fm-control" type="number" min="0" max="4294967295"
             required value={seed} onChange={e=>setSeed(e.target.value)}/></label>
           <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy}>Create club timeline</button>
-          <p className="text-xs text-muted">C0.4 is incomplete. Membership lists may be retrospective. Missing scores remain unknown.</p>
+          <p className="text-xs text-muted">C0.5 is incomplete. Membership lists may be retrospective. Missing scores remain unknown.</p>
         </form>
       </div>
     </fieldset>

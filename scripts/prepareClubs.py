@@ -1,5 +1,6 @@
-"""Stage the private C0.4 research build for local use. Never copy raw inputs."""
+"""Stage the private C0.5 research build for local use. Never copy raw inputs."""
 import csv
+import sqlite3
 import hashlib
 import json
 import re
@@ -45,7 +46,7 @@ def records(name):
 
 def check(ok, where):
     if not ok:
-        raise ValueError(f'Invalid or out-of-period C0.4 data in {where}')
+        raise ValueError(f'Invalid or out-of-period C0.5 data in {where}')
 
 
 def before(day, cutoff):
@@ -96,7 +97,35 @@ def squads(start, clubs):
 
 crests = unique((r['club'], r) for r in records('crest-assets.csv'))
 review = {r[k] for r in records('crest-identity-review.csv') for k in ('requestedClub', 'linkedClub')}
+badges = unique((r['club_id'], r) for r in records('c05-badge.csv'))
+db = sqlite3.connect((src / 'club-c0.sqlite3').as_uri() + '?mode=ro', uri=True)
+db.row_factory = sqlite3.Row
 copied = set()
+
+
+def evidence(start, clubs):
+    result, seen = {}, set()
+    def add(club, player, day, source, **extra):
+        check(club in clubs and before(day, start) and player.strip(), (club, day))
+        result.setdefault(club, []).append(dict(player=player, lastSeen=day, position=None,
+                                                source=source, **extra))
+
+    for a in db.execute('''SELECT * FROM c05_history WHERE start=? AND edition_status='member'
+                           ORDER BY club_id,tm_player''', (start,)):
+        ident = a['tm_player']
+        check(ident.isdigit() and ident not in seen and a['decision']=='latest', ident)
+        seen.add(ident)
+        add(a['club_id'], a['player'], a['played_on'], 'Transfermarkt', providerId=ident,
+            matchId=a['game_id'], laterMove=bool(a['later_move_reference']))
+        result[a['club_id']][-1]['position'] = a['position']
+    for a in db.execute('SELECT * FROM c05_efl WHERE start=? ORDER BY club_id,category,entry_no', (start,)):
+        add(a['club_id'], a['player'], a['issued'],
+            'EFL senior list' if a['category']=='senior' else 'EFL U21 contract')
+    for a in db.execute('''SELECT * FROM c05_official WHERE start=? AND kind!='discipline_only'
+                           ORDER BY club_id,evidence_date,player''', (start,)):
+        add(a['club_id'], a['player'], a['evidence_date'], 'Match report')
+    print(start, len(seen), 'dated domestic player observations')
+    return result
 
 
 def profile(row, start, squad):
@@ -110,6 +139,15 @@ def profile(row, start, squad):
         info['squad'] = squad
     if club in review:
         info['identityReview'] = True
+    elif club in badges and not row['crest']:
+        if club not in copied:
+            content = (src.parent / 'c05/evidence/badges' / (club+'.png')).read_bytes()
+            check(hashlib.sha256(content).hexdigest() == badges[club]['sha256'], club)
+            target = out / 'crests' / (club+'.png')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+            copied.add(club)
+        info['crest'] = 'png'
     elif row['crest']:
         asset = crests[club]
         ext = asset['format']
@@ -134,22 +172,23 @@ for start in ('2026-01-01', '2026-07-01'):
     enrichment = read(f'{start}/club-enrichment.json')
     check(enrichment['start'] == start and not enrichment['productionEnabled'], start)
     rows = unique((r['club'], r) for r in enrichment['clubs'])
-    appearances = read(f'{start}/appearances.json')
-    check(appearances['registrationVerified'] is False, start)
-    seen, observations = set(), {}
-    for a in appearances['rows']:
-        club, player = a['club_id'], a['tm_player_id']
-        check(club in rows and a['start'] == start and a['decision'] == 'latest_observed'
-              and before(a['played_on'], start) and a['player'].strip()
-              and player.isdigit() and player not in seen, (club, player))
-        seen.add(player)
-        observations.setdefault(club, []).append(dict(player=a['player'], lastSeen=a['played_on'],
-            position=None, source='Transfermarkt', providerId=player, matchId=a['tm_match_id']))
+    observations = evidence(start, rows)
+    additions = unique((a['club_id'], a) for a in records('c05-clubelo.csv') if a['start']==start)
+    strength = unique((a['club_id'], a) for a in db.execute('SELECT * FROM c05_strength WHERE start=?', (start,)))
+    for club, a in strength.items():
+        row = rows[club]
+        if a['ef_post'] is not None:
+            check(before(a['ef_date'], start), club)
+            row.update(elofootballDate=a['ef_date'], elofootballNative=a['ef_post'],
+                       datedScaleEstimate=a['estimated_clubelo'])
+        if club in additions:
+            check(before(additions[club]['observed_date'], start) and int(additions[club]['elo'])==a['clubelo_close'], club)
+            row.update(datedScaleEstimate=None, seasonScaleEstimate=None, simulationSeed=None, seedMethod=None)
     available = squads(start, rows)
     seasonal = unique((r['club'], int(r['estimatedElo'])) for r in estimates if r['start'] == start)
     ratings, members, result_ids = {}, set(), set()
     for ident, row in rows.items():
-        check(re.fullmatch('[a-f0-9]{20}', ident) and seasonal.get(ident) == row['seasonScaleEstimate'], ident)
+        check(re.fullmatch('[a-f0-9]{20}', ident) and (ident in additions or seasonal.get(ident) == row['seasonScaleEstimate']), ident)
         if row['providerRating'] is None:
             for key in ('datedScaleEstimate', 'seasonScaleEstimate', 'simulationSeed'):
                 if row[key] is not None:
@@ -185,6 +224,10 @@ for start in ('2026-01-01', '2026-07-01'):
                 review.add(club)
             check(all(clubs[club].get(k) == row[v] for k,v in [ ('elo','providerRating'),
                   ('eloDate','providerDate'), ('eloSource','providerSource')]), path)
+            if club in additions:
+                item = additions[club]
+                clubs[club].update(elo=int(item['elo']), eloDate=item['observed_date'],
+                                   eloSource='clubelo_previous_close', eloLabel=item['label'], eloMarker='')
             members.add(club)
             clubs[club]['profile'] = profile(row, start, available.get(club))
             observed = f'{start}/detail/{club}.json'
@@ -201,6 +244,7 @@ for start in ('2026-01-01', '2026-07-01'):
         if pack['tier'] == 1 and not code.startswith(('ENG.', 'SWE.')):
             for ident, club in clubs.items():
                 reserve[ident] = dict(club, estimate=ratings[ident]) if ident in ratings else club
+        entry['elo'] = sum(c['elo'] is not None for c in clubs.values())
         write(path, pack)
         entries[code] = {k: entry[k] for k in (*fields[:-1], 'teams', 'results', 'ties', 'elo')}
     check(members == rows.keys() and seasonal.keys() <= members, start)
@@ -211,7 +255,7 @@ for start in ('2026-01-01', '2026-07-01'):
 
 # A saved preview can still need earlier background packs or UEFA reserves.
 # Keep those inputs separate from new starts and exclude duplicate media.
-for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a')]:
+for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa')]:
     base = root.parent / folder / 'public' / 'clubs' / legacy
     if len(sys.argv) > 2:
         base = Path(sys.argv[2]) / legacy

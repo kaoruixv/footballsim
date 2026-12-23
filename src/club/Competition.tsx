@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
-import {referencePlayers} from '../engine/club/players'
+import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
 import type {State} from '../engine/club'
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
@@ -277,26 +277,29 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
         {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
         {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
-      {state&&detailed&&manager===c.id&&<ClubEditor club={c} db={db} state={state} pack={pack} settings={settings} act={act}/>}
+      {state&&detailed&&manager===c.id&&<ClubEditor index={index} club={c} db={db} state={state} pack={pack} settings={settings} act={act}/>}
       {open?.club.id===c.id && (error?<p role="alert">{error}</p>:data?.club===c.id?
-        'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen} · {p.source}</li>)}</ul>:
+        'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen} · {p.source}{p.laterMove?' · Move reported':''}</li>)}</ul>:
         <SquadLists data={data}/>:<p role="status">Loading player data…</p>)}
     </div>)}
   </div>;
 }
 
-function ClubEditor({club,db,state,pack,settings,act}:{club:Club;db:ClubDatabase;state:State;pack:Pack;settings:Settings;act:Act}){
+function ClubEditor({index,club,db,state,pack,settings,act}:{index:ReturnType<typeof evidenceIndex>;club:Club;db:ClubDatabase;state:State;pack:Pack;settings:Settings;act:Act}){
   const coach=state.options.coaching
   const selected=coach?.teams[club.id]
-  const [data,set]=useState<Squad|null>()
+  const [data,set]=useState<Squad|Evidence|null>()
+  const available=club.profile?.squad||index.details.includes(club.id)
   useEffect(()=>{
-    if(selected||!club.profile?.squad)return
+    if(selected||!available)return
     let live=true
-    db.squad(pack.start,club,pack.competition,settings).then(v=>{if(live)set(v)},()=>{if(live)set(null)})
+    const request=club.profile?.squad?db.squad(pack.start,club,pack.competition,settings):
+      db.evidence(index,club.id,settings)
+    request.then(v=>{if(live)set(v)},()=>{if(live)set(null)})
     return ()=>{live=false}
-  },[club,db,pack,settings,selected])
-  if(!selected&&club.profile?.squad&&data===undefined)return <p role="status">Loading squad…</p>
-  const roster=selected?.roster??referencePlayers(club.id,data??undefined)
+  },[club,db,pack,settings,selected,index,available])
+  if(!selected&&available&&data===undefined)return <p role="status">Loading squad…</p>
+  const roster=selected?.roster??(data&&'evidence' in data?observedPlayers(data):referencePlayers(club.id,data??undefined))
   const source=roster.length?'Dated reference players · registration unverified. Ratings and missing positions are estimated.':
     'No usable squad data. Generated players will cover all positions.'
   return <div className="mt-3 max-w-2xl">

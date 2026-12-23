@@ -62,7 +62,7 @@ for(const start of starts){
 }
 const lines=[
   '# C3B domestic competition coverage','',
-  'The matrix covers all domestic entries in either C0.4 start and the generated options. Each regional group counts separately. The three C2 UEFA competitions are excluded. See [the handoff](C3B-HANDOFF.md) for research, assumptions and tests.','',
+  'The matrix covers all domestic entries in either C0.5 start and the generated options. Each regional group counts separately. The three C2 UEFA competitions are excluded. See [the handoff](C3B-HANDOFF.md) for research, assumptions and tests.','',
   '**Fully implemented — 0 certified.** All playable entries have at least one provisional element. Completing a simulation tests progression, not official rule accuracy.','',
   '| Start | Associations with a playable edition | Partial leagues | Partial cups | Playable at opening | Playable next season | Historical only |',
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
