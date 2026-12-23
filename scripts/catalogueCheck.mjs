@@ -74,6 +74,10 @@ try {
   }
   const roster=(id,year,competition)=>getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===id),year,competition)
   for(const [id,team,first,last] of [
+    ['wc_uruguay_P-58801_1970','uruguay',1964,1964],['wc_kuwait_P-39423_1982','kuwait',1982,1989],
+    ['wc_south_korea_P-05606_1954','south_korea',1949,1954],['wc_north_korea_P-92121_2010','north_korea',2008,2011],
+    ['m26_alg_mandi','algeria',2014,2026],['m26_civ_fofana_s','ivory_coast',2017,2026],
+    ['fcaf_zam_2','zambia',2008,2024],
     ['wc_new_zealand_P-84524_2010','new_zealand',2010,2024],['tun_skhiri','tunisia',2018,2026],
     ['wc_el_salvador_P-70115_1970','el_salvador',1970,1983],['wc_sweden_P-92190_1934','sweden',1930,1932],
     ['wc_tunisia_P-69793_2018','tunisia',2016,2025],['glb_tri_molino','trinidad_tobago',2010,2025],
@@ -107,7 +111,18 @@ try {
   assert.equal(roster('san_marino',2024).find(p=>p.id==='fu_smr_1')?.internationalCareer?.debutYear,2024)
   const shabalala=roster('eswatini',2025).find(p=>p.id==='fcaf_swz_1')
   assert.equal(shabalala?.lastRecordedCapYear,2025)
-  assert.equal(shabalala.internationalCareer,undefined)
+  assert(!roster('eswatini',2022).some(p=>p.id==='fcaf_swz_1'))
+  assert.equal(shabalala.internationalCareer.debutYear,2023)
+  assert.equal(shabalala.internationalCareer.finalCapYear,undefined)
+  const tokoto=roster('cameroon',1972).find(p=>p.id==='wc_cameroon_P-34300_1982')
+  assert.equal(tokoto?.lastRecordedCapYear,1982)
+  assert.equal(tokoto.internationalCareer,undefined)
+  assert(!roster('cameroon',1971).some(p=>p.id===tokoto.id))
+  assert.equal(careerEvidence['wc_north_korea_P-47780_2010'].debutYear,2007)
+  assert.equal(careerEvidence['wc_north_korea_P-56547_2010'].debutYear,2004)
+  assert(!roster('uruguay',1970).some(p=>p.id==='wc_uruguay_P-58801_1970'))
+  assert(roster('uruguay',1970,'WORLD_CUP').some(p=>p.id==='wc_uruguay_P-58801_1970'))
+  assert(byPlayerId.get('wc_south_korea_P-18924_1986').uncapped)
   assert.equal(byPlayerId.get('wc_scotland_P-76869_1958').birthDate,'1936-11-22')
   assert.equal(byPlayerId.get('fcaf_mtn_3').nationId,'guinea_bissau')
   assert.equal(roster('papua_new_guinea',2022).filter(p=>p.name==='Alwin Komolong').length,1)

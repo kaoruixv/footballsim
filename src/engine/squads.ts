@@ -34,6 +34,11 @@ export function setActivePlayerRatingOffsets(offsets: Record<string, number> = {
   activePlayerRatingOffsets = offsets;
 }
 
+// A recorded appearance can predate the estimated window without proving a debut.
+function careerStart(player: HistoricalPlayer): number {
+  return player.internationalCareer?.debutYear ?? Math.min(player.eraStart, player.capYears?.[0] ?? player.eraStart);
+}
+
 function careerEnd(player: HistoricalPlayer): number {
   return player.internationalCareer?.finalCapYear ?? Math.max(
     player.eraEnd, player.internationalCareer?.debutYear ?? player.eraStart,
@@ -42,7 +47,7 @@ function careerEnd(player: HistoricalPlayer): number {
 }
 
 function isWithinCareer(player: HistoricalPlayer, year: number): boolean {
-  return !player.uncapped && year >= (player.internationalCareer?.debutYear ?? player.eraStart) && year <= careerEnd(player);
+  return !player.uncapped && year >= careerStart(player) && year <= careerEnd(player);
 }
 
 export function computeAnnualPlayerRatingUpdates(
@@ -122,7 +127,7 @@ function createRng(seedStr: string): () => number {
 }
 
 export function computeCareerCurveRating(hp: HistoricalPlayer, year: number): number {
-  const start = hp.internationalCareer?.debutYear ?? hp.eraStart;
+  const start = careerStart(hp);
   const span = careerEnd(hp) - start;
   if (span < 6) return hp.rating;
   const t = Math.max(0, Math.min(1, (year - start) / span));

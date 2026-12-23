@@ -24,6 +24,10 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'FIX',text:'Score changes recalculate dependent fixtures, standings, ratings and discipline without discarding unrelated scores. Annual advancement completes saved competitions without replaying completed matches.'},
     {tag:'UI',text:'Fork and compare independent national timelines, optionally manage squads and tactics, and build competitions in the Workshop.'},
   ]},
+  {version:'Beta 0.7.39',date:'Dec 2026',title:'More precise national team careers',highlights:[
+    {tag:'DATA',text:'Added 20 senior debuts and 13 final caps. Francisco Cámera played for Uruguay in 1964 and was also selected for the 1970 World Cup.'},
+    {tag:'FIX',text:'A recorded appearance can now put a player in the squad before his estimated debut. Jean-Pierre Tokoto is available to Cameroon in 1972.'},
+  ]},
   {version:'Beta 0.7.38',date:'Dec 2026',title:'National team appearances and retirements',highlights:[
     {tag:'DATA',text:'More national squads follow recorded senior careers. Matteo Zavoli debuts for San Marino in 2024, and Naïm Sliti plays his last match for Tunisia in 2025.'},
     {tag:'FIX',text:'Jamal Al-Khorabi now represents North Yemen in 1989 and unified Yemen from 1990 through 1997.'},

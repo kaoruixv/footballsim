@@ -1,5 +1,8 @@
 playerId,nationId,source,additionalSource
 cls_par_erico,paraguay,https://www.national-football-teams.com/player/94219/Arsenio_Erico.html,https://it.wikipedia.org/wiki/Special:PermanentLink/151429129
+fcaf_mtn_1,mauritania,https://ffrim.org/joueurs/76,https://www.11v11.com/matches/mauritania-v-mali-24-january-2023-377898/
+fcon_aru_1,aruba,https://www.transfermarkt.com/jahmani-eisden/profil/spieler/975615,https://fbref.com/en/players/78414163/matchlogs/nat_tm/summary/Jahmani-Eisden-Match-Logs
+fcon_skn_1,st_kitts,https://www.national-football-teams.com/player/100117/Zaykeese_Smith.html,https://www.national-football-teams.com/country/154/2025/Saint%20Kitts%20%26%20Nevis_A_M_194.html
 wc_argentina_P-02358_1934,argentina,https://it.wikipedia.org/wiki/Special:PermanentLink/151490013,https://ru.wikipedia.org/wiki/Special:PermanentLink/146994696
 wc_argentina_P-05772_1934,argentina,https://fr.wikipedia.org/wiki/Special:PermanentLink/202823918,https://ru.wikipedia.org/wiki/Special:PermanentLink/146964103
 wc_argentina_P-15632_1990,argentina,https://en.wikipedia.org/wiki/Special:PermanentLink/1383195387,https://fr.wikipedia.org/wiki/Special:PermanentLink/235731004
@@ -20,6 +23,7 @@ wc_belgium_P-62963_1970,belgium,https://it.wikipedia.org/wiki/Special:PermanentL
 wc_belgium_P-65653_1954,belgium,https://it.wikipedia.org/wiki/Special:PermanentLink/151472693,https://ru.wikipedia.org/wiki/Special:PermanentLink/156224020
 wc_belgium_P-81829_1934,belgium,https://it.wikipedia.org/wiki/Special:PermanentLink/151477455,https://fr.wikipedia.org/wiki/Special:PermanentLink/242599359
 wc_belgium_P-88961_1954,belgium,https://it.wikipedia.org/wiki/Special:PermanentLink/151475101,https://fr.wikipedia.org/wiki/Special:PermanentLink/235873716
+wc_bolivia_P-35684_1930,bolivia,https://ru.wikipedia.org/wiki/Special:PermanentLink/155848546,https://de.wikipedia.org/wiki/Luis_Reyes_%28Fu%C3%9Fballspieler%2C_1911%29
 wc_bolivia_P-46561_1950,bolivia,https://it.wikipedia.org/wiki/Special:PermanentLink/151489168,https://fr.wikipedia.org/wiki/Special:PermanentLink/232005017
 wc_bolivia_P-71503_1950,bolivia,https://it.wikipedia.org/wiki/Special:PermanentLink/151483473,https://fr.wikipedia.org/wiki/Special:PermanentLink/173262397
 wc_bolivia_P-92838_1930,bolivia,https://fr.wikipedia.org/wiki/Special:PermanentLink/237352109,https://ru.wikipedia.org/wiki/Special:PermanentLink/155848321
@@ -101,6 +105,7 @@ wc_netherlands_P-71910_1938,netherlands,https://ru.wikipedia.org/wiki/Special:Pe
 wc_netherlands_P-92587_1938,netherlands,https://it.wikipedia.org/wiki/Special:PermanentLink/150456359,https://fr.wikipedia.org/wiki/Special:PermanentLink/238883953
 wc_norway_P-39938_1938,norway,https://it.wikipedia.org/wiki/Special:PermanentLink/151475430,https://fr.wikipedia.org/wiki/Special:PermanentLink/224920505
 wc_paraguay_P-02863_1950,paraguay,https://it.wikipedia.org/wiki/Special:PermanentLink/151502002,https://fr.wikipedia.org/wiki/Special:PermanentLink/161052286
+wc_paraguay_P-04417_1930,paraguay,https://fr.wikipedia.org/wiki/Special:PermanentLink/192659157,https://fbref.com/en/squads/d2043442/1930/Paraguay-Men-Stats
 wc_paraguay_P-33494_1950,paraguay,https://it.wikipedia.org/wiki/Special:PermanentLink/153202200,https://fr.wikipedia.org/wiki/Special:PermanentLink/236979247
 wc_paraguay_P-39480_1950,paraguay,https://it.wikipedia.org/wiki/Special:PermanentLink/151506784,https://fr.wikipedia.org/wiki/Special:PermanentLink/210894261
 wc_paraguay_P-51301_1930,paraguay,https://it.wikipedia.org/wiki/Special:PermanentLink/151470822,https://fr.wikipedia.org/wiki/Special:PermanentLink/192829017
@@ -124,6 +129,7 @@ wc_serbia_montenegro_P-46403_2006,serbia_montenegro,https://en.wikipedia.org/wik
 wc_slovenia_P-46048_2010,slovenia,https://en.wikipedia.org/wiki/Special:PermanentLink/1391832758,https://www.uefa.com/european-qualifiers/news/01e6-0f85f44b27c6-9474766b0ab3-1000--kek-unveils-slovenia-selection/
 wc_south_africa_P-54426_1998,south_africa,https://en.wikipedia.org/wiki/Special:PermanentLink/1382909136,https://it.wikipedia.org/wiki/Special:PermanentLink/152978138
 wc_south_africa_P-61610_2010,south_africa,https://www.sabcnews.com/sabcnews/walters-turns-to-coaching-after-hanging-up-his-boots/,
+wc_south_korea_P-18924_1986,south_korea,https://www.kfa.or.kr/archive/player_record.php?act=detail_view&player_idx=60653,https://www.national-football-teams.com/player/88572/Deuk_Soo_Kang.html
 wc_spain_P-53344_1934,spain,https://it.wikipedia.org/wiki/Special:PermanentLink/151868035,https://en.wikipedia.org/wiki/Special:PermanentLink/1392600265
 wc_sweden_P-33341_1938,sweden,https://www.svenskfotboll.se/48ff19/globalassets/svff/dokumentdokumentblock/historia-och-statistik/hlandslagsmn1908-2.pdf,https://www.iksleipner.se/sida/27783/vm-i-frankrike-1938
 wc_sweden_P-35817_1950,sweden,https://it.wikipedia.org/wiki/Special:PermanentLink/152911904,https://fr.wikipedia.org/wiki/Special:PermanentLink/238806446

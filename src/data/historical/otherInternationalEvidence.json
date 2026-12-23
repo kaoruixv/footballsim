@@ -1,6 +1,9 @@
 {
   "uncapped": [
     "cls_par_erico",
+    "fcaf_mtn_1",
+    "fcon_aru_1",
+    "fcon_skn_1",
     "wc_argentina_P-02358_1934",
     "wc_argentina_P-05772_1934",
     "wc_argentina_P-15632_1990",
@@ -21,6 +24,7 @@
     "wc_belgium_P-65653_1954",
     "wc_belgium_P-81829_1934",
     "wc_belgium_P-88961_1954",
+    "wc_bolivia_P-35684_1930",
     "wc_bolivia_P-46561_1950",
     "wc_bolivia_P-71503_1950",
     "wc_bolivia_P-92838_1930",
@@ -102,6 +106,7 @@
     "wc_netherlands_P-92587_1938",
     "wc_norway_P-39938_1938",
     "wc_paraguay_P-02863_1950",
+    "wc_paraguay_P-04417_1930",
     "wc_paraguay_P-33494_1950",
     "wc_paraguay_P-39480_1950",
     "wc_paraguay_P-51301_1930",
@@ -125,6 +130,7 @@
     "wc_slovenia_P-46048_2010",
     "wc_south_africa_P-54426_1998",
     "wc_south_africa_P-61610_2010",
+    "wc_south_korea_P-18924_1986",
     "wc_spain_P-53344_1934",
     "wc_sweden_P-33341_1938",
     "wc_sweden_P-35817_1950",
@@ -161,30 +167,24 @@
     "wc_yugoslavia_P-70887_1950"
   ],
   "recordedCaps": {
-    "f12x_ssd_2": [
-      2019,
-      2022
+    "glb_tan_tenge": [
+      1974
     ],
-    "fafc_kuw_4": [
+    "glb_van_sablan": [
       2024
-    ],
-    "fcaf_swz_1": [
-      2023,
-      2025
     ],
     "glb_zim_shaya": [
       1969
     ],
     "wc_cameroon_P-34300_1982": [
+      1972,
+      1975,
       1981,
       1982
     ],
-    "wc_egypt_P-17075_1934": [
+    "wc_egypt_P-62813_1934": [
       1934,
       1936
-    ],
-    "wc_egypt_P-62813_1934": [
-      1934
     ],
     "wc_egypt_P-82850_1934": [
       1934
@@ -194,17 +194,6 @@
     ],
     "wc_el_salvador_P-86181_1970": [
       1970
-    ],
-    "wc_north_korea_P-11641_1966": [
-      1965,
-      1966
-    ],
-    "wc_north_korea_P-50323_1966": [
-      1965,
-      1966
-    ],
-    "wc_north_korea_P-88081_1966": [
-      1965
     ],
     "wc_zaire_P-01597_1974": [
       1972,
