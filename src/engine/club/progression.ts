@@ -3,6 +3,7 @@ import { check } from './match'
 import { roundRobin, standings, unique } from './formats'
 import type { Edition, LeagueRule, Promotion } from './types'
 
+import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
@@ -128,6 +129,11 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
 export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
   const route = rule.promotion
   if (!route) return true
+  if(cal.input.options.domesticVersion===4 && estonianBoundary(e.competition,route)) {
+    // Eligibility depends on the result of the higher division's playoff.
+    e.promoted=[]
+    return true
+  }
   const { automatic: n, playoff, ladder, ladderLegs = 1 } = route
   if(cal.c45 && e.competition==='LTU.4' && route.to==='LTU.3') {
     const admitted=new Set<string>()
@@ -209,6 +215,16 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   if(cal.c45) ordered.sort(([a],[b])=>Number(a.split('.')[1])-Number(b.split('.')[1]))
   for (const [target, feeders] of ordered) {
     const upper = leagues.get(target)!
+    const feeder=feeders[0]
+    if(cal.c45 && feeders.length===1 && estonianBoundary(feeder.competition,rules[feeder.competition].promotion!)) {
+      // Keep every successful C4.5.1 projection. At the previously
+      // impossible draw there is no recorded playoff to invalidate.
+      if(cal.input.options.domesticVersion===4 ||
+        !feeder.table!.some(r=>!feeder.promoted!.includes(r.club) && promotable(cal,feeder,r.club,target))) {
+        estonianExchange(cal,feeder,upper,fields)
+        continue
+      }
+    }
     const bottom = upper.table!.map(r => r.club).reverse()
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target)

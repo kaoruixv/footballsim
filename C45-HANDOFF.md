@@ -6,10 +6,23 @@ Local branch `codex/club-c45` in the new `work/club-c45` worktree starts at `093
 
 | Start | Verified regulations | Partially verified | Provisional | Historical only | Absent |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| January 2026 | 0 | 110 | 161 | 9 | 3 |
-| July 2026 | 0 | 111 | 104 | 8 | 60 |
+| January 2026 | 0 | 112 | 159 | 9 | 3 |
+| July 2026 | 0 | 113 | 102 | 8 | 60 |
 
 January has 231 modeled domestic leagues and 37 cups. Of these, 100 can open immediately and 168 defer the opening edition. July has 176 leagues and 36 cups, 186 immediate and 26 deferred. Each start also loads all three UEFA competitions. Deferral carries supplied membership forward without inventing an opening champion or filling unknown scores. Compared with C4, ten more domestic codes have progression in January and five more in July. The two sets overlap.
+
+## Follow-up to 585b442 · Estonian playoff
+
+Reproduced the original full January 2026 run with all 280 entries and seed 19. At the 2039 EST.3 → EST.2 exchange the generic reserve filter skipped eight U21 sides, promoted the only two independents (second and seventh), and left eighth-placed JK Tabasalu with no challenger. A third team had previously reached Esiliiga. The error was a reserve eligibility failure.
+
+[Estonian FA rules and limits](C45-SOURCES.md#estonia--esiliiga-b-to-esiliiga) support promotion of eligible U21s below their parent. The simulation projects the 2027 admission rules forward. Resolve Premium membership first, pass direct rights only through fourth, pass playoff rights through sixth, and apply the U21 cap and reserve matchups. In the original draw third-placed Kalev U21 cannot join its parent. Fourth-placed Trans U21 plays Tabasalu at home on 23 November 2039 and away on 30 November. No synthetic entrant or seventh-place fallback. Where eligible teams run out, the simulator warns and keeps the remaining incumbents by rank, subject in reality to federation confirmation. The eight C0.5 parent mappings can be overridden. Unloaded parents and lower reserve cascades still limit accuracy.
+
+| January 2026, seed 19 through 30 June 2040 | Fixtures | Completed archives | Movements | Qualifying games | Delays over 14 days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C4.5.1 replay with blocked draw recovered | 944,407 | 3,844 | 9,408 | 6,008 | 0 |
+| New C4.5.2 simulation | 944,449 | 3,844 | 9,397 | 6,008 | 0 |
+
+Both runs finish the 2039 playoffs and enter 2040 with ten clubs in each division. New timelines produce different standings, including two reserve ties and one other tie in EST.3 that year. The full regression also exposed a 15-day Newcastle–Red Star delay in January 2034 on seed 729. New timelines put the EFL semifinal return leg in the published early-February window, freeing the January UEFA matchday. The January 2026 historical bracket stays fixed.
 
 ## Calendar and replay
 
@@ -30,7 +43,7 @@ Qualifiers must fit within two days of target or fail explicitly. For other fixt
 
 ## Configuration and compatibility
 
-New saves use `club-c45.1` with `domesticVersion: 3`. Omission in a saved input continues to mean C2, value 1 means C3B and value 2 means C4. No in-place upgrades. Older saves retain their original schedules. A version mismatch is rejected. The optional inputs live in [types.ts](src/engine/club/types.ts) and are copied into the simulation. For example, the following fourth argument to `clubEngine.create` shows the syntax with illustrative values.
+New saves use `club-c45.2` with `domesticVersion: 4`. Omission in a saved input continues to mean C2, value 1 means C3B, value 2 means C4, and value 3 means C4.5.1. C4.5.1 uses the corrected exchange only at the previously impossible Estonian draw. No in-place upgrades. Older saves retain their original schedules. A version mismatch is rejected. The optional inputs live in [types.ts](src/engine/club/types.ts) and are copied into the simulation. For example, the following fourth argument to `clubEngine.create` shows the syntax with illustrative values.
 
 ```ts
 {
@@ -53,12 +66,12 @@ Full C0.5 catalogue, all selectable and records-only competitions together, thro
 
 | Start | Seed | Completed archives | Fixtures | Movements | Qualifying games checked | Delays over 14 days | Longest delay |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| January | 19 | 2,760 | 694,968 | 6,761 | 4,284 | 0 | 14 days |
-| January | 729 | 2,760 | 695,006 | 6,756 | 4,288 | 0 | 14 days |
-| July | 19 | 2,124 | 535,014 | 5,981 | 4,272 | 0 | 14 days |
-| July | 729 | 2,124 | 534,947 | 6,041 | 4,264 | 0 | 14 days |
+| January | 19 | 2,760 | 694,980 | 6,748 | 4,286 | 0 | 14 days |
+| January | 729 | 2,760 | 695,010 | 6,752 | 4,282 | 0 | 14 days |
+| July | 19 | 2,124 | 535,028 | 5,972 | 4,280 | 0 | 14 days |
+| July | 729 | 2,124 | 534,927 | 6,035 | 4,270 | 0 | 14 days |
 
-Across 2,459,935 fixtures, 25,539 movements and 17,108 qualifying games the catalogue checks passed. These include a two-day minimum for games on or after the cutoff, unique entrants, opposition and round quotas, prohibited pairs, pot limits, transfer chronology, table arithmetic, archived result stability, cup elimination, FA replays, recovery and season boundaries. The two seeds do not bound every possible save or custom calendar.
+Across 2,459,945 fixtures, 25,507 movements and 17,118 qualifying games the catalogue checks passed. These include a two-day minimum for games on or after the cutoff, unique entrants, opposition and round quotas, prohibited pairs, pot limits, transfer chronology, table arithmetic, archived result stability, cup elimination, FA replays, recovery and season boundaries. The two seeds do not bound every possible save or custom calendar.
 
 Independent examples include the July field of 237 unique European entrants, Shakhtar's direct berth, Paris as first seed, Karviná and Torreense entry stages, England and Spain's performance spots, 112 FA first qualifying ties, the 2026/27 Czech home allocation, national deductions and the Lithuanian exclusion. One held-out Champions League fixture was recovered with its original sides and venue. Removing two withheld progression. The test compares opponents and orientation, without requiring a guessed kickoff date to match. Synthetic cases cover unusual holders, a non-league cup winner, reserve exclusion, withdrawals, blocked qualifiers, shared grounds, title ties and partial selections.
 
@@ -71,9 +84,13 @@ npm run clubs:coverage
 npm run build
 npm run test:clubs
 npm run test:clubs:c4
-npm run test:clubs:c45 -- ../verified-c05
+baseline=$(mktemp -d)
+git archive 585b442 src | tar -xf - -C "$baseline"
+npm run test:clubs:c45 -- ../verified-c05 "$baseline"
 npm run test:clubs:expansion
 npm run test:clubs:catalogue-long
+node scripts/clubExpansion.mjs --estonia-legacy
+node scripts/clubExpansion.mjs --estonia
 npm run test:clubs:long
 npm run test:5b
 npm run test:engine
@@ -84,7 +101,7 @@ npm run replay
 
 - Passed the build and the listed suites. Coverage regenerates the C4.5 matrix and leaves the C4 baseline intact. The evidence list in [clubEvidence.mjs](scripts/clubEvidence.mjs) is independent of test completion. Build chunk warnings and the Node localStorage warning remain.
 - The pilot ran five seeds per start through June 2036 (0, 42, 405, 729, 4294967295). Club integration checked 32 English league selection combinations per start, with 6,793 January and 2,485 July pre-cutoff results in the C0.5 foundation checks.
-- The optional parent parameter in the C4.5 check loads the separate engine from 0939534. C2, C3B and C4 snapshots generated there at June 2028 were JSON-restored, validated and advanced through 29 June 2029. Serialized editions matched the parent in all six comparisons. This samples the earlier formats, without claiming an exhaustive archive of user saves. Ran `node scripts/clubMigration.mjs <prepared-directory>` separately for c0-2, c0-3 and c0-4 on both starts.
+- The first optional path in the C4.5 check loads the separate engine from 0939534. C2, C3B and C4 snapshots generated there at June 2028 were JSON-restored, validated and advanced through 29 June 2029. Serialized editions matched the parent in all six comparisons. Passing a second checkout at `585b442` to the same test also matched C4.5.1 on both dates. These replay samples include all three Estonian divisions. This samples the earlier formats, without claiming an exhaustive archive of user saves. Ran `node scripts/clubMigration.mjs <prepared-directory>` separately for c0-2, c0-3 and c0-4 on both starts.
 - Managed UEFA play produced player reports and form data. Resuming after July gave the same August editions as uninterrupted progression. Stage 5B passed workload, replay and 5,000 managed final cases. Headless Chrome passed the club and managed browser scripts at 360 and 1280 pixels. The default preview port was occupied, so local copies used loopback ports 19785 and 19796. No browser runner changes were included.
 
 ## Remaining work and optional C0.6 inputs

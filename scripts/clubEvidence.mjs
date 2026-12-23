@@ -46,6 +46,7 @@ const checks=[
  ['MDA.3.*','Two ten-club zones, 18 rounds in 2025/26','Projected membership and joint second tier'],
  ['MLT.3 MLT.4','2025/26 double rounds and two promotion places','Membership retained across missing transition'],
  ['LTU.1','Withdrawal and excluded matches','Replacement field and future size'],
+ ['EST.2 EST.3','Esiliiga exchanges, U21 eligibility and fourth/sixth replacement limits','EJL rulings, licences, overlapping reserve drops and Teine liiga'],
  ['EST.4 EST.5.se','2026 division and zone fields','Regional exchanges and eligibility'],
  ['ALB.1','Final Four title route','Seed rights, European order and dates'],
  ['FRO.2 GEO.1','Published regular game counts','Reserve, playoff and ranking exceptions'],

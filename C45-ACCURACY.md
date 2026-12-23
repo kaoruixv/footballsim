@@ -4,8 +4,8 @@ One row for every competition code across both C0.5 starts. See [season evidence
 
 | Start | Verified regulations | Partially verified | Provisional | Historical only |
 | --- | ---: | ---: | ---: | ---: |
-| 2026-01-01 | 0 | 110 | 161 | 9 |
-| 2026-07-01 | 0 | 111 | 104 | 8 |
+| 2026-01-01 | 0 | 112 | 159 | 9 |
+| 2026-07-01 | 0 | 113 | 102 | 8 |
 
 **Verified regulations** requires a complete edition rulebook, inputs and independent checks for all material paths. No whole competition meets that threshold. **Partially verified** has at least one identified official check. **Provisional** has a playable model with insufficient edition evidence. **Historical only** retains records without simulated progression. A dash means absent. A dagger means the first incomplete edition is deferred.
 
@@ -108,8 +108,8 @@ The regular table column shows implemented criteria after points. H2H uses mutua
 | ESP.Cup | Partially verified † | Partially verified | cross-year | Generated knockout, two-leg SF, tier, super at R32 | — | — | Four delayed Copa entrants and four-team Supercopa | Preliminary field, hosting and pairings |
 | ESP.Supercup | Partially verified † | Partially verified | cross-year | Four qualifiers, neutral SF and final | — | — | Four delayed Copa entrants and four-team Supercopa | Preliminary field, hosting and pairings |
 | EST.1 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | — | EST pack and model only | Format, exchanges and tie order need season checks |
-| EST.2 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → EST.1 | EST pack and model only | Format, exchanges and tie order need season checks |
-| EST.3 | Provisional | Provisional † | annual | 10 clubs × 4 meetings per pairing | GD, GF | 2 automatic + 1 survival tie → EST.2 | EST pack and model only | Format, exchanges and tie order need season checks |
+| EST.2 | Partially verified | Partially verified | annual | 10 clubs × 4 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → EST.1 | Esiliiga exchanges, U21 eligibility and fourth/sixth replacement limits | EJL rulings, licences, overlapping reserve drops and Teine liiga |
+| EST.3 | Partially verified | Partially verified † | annual | 10 clubs × 4 meetings per pairing | GD, GF | 2 automatic + 1 survival tie → EST.2 | Esiliiga exchanges, U21 eligibility and fourth/sixth replacement limits | EJL rulings, licences, overlapping reserve drops and Teine liiga |
 | EST.4 | Partially verified | Partially verified † | annual | 16 clubs × 2 meetings per pairing | GD, GF | — | 2026 division and zone fields | Regional exchanges and eligibility |
 | EST.5.nw | Historical only | Historical only | annual | — | — | — | Membership retained | 13 recorded versus 14 announced |
 | EST.5.se | Partially verified | Partially verified † | annual | 14 clubs × 2 meetings per pairing | GD, GF | — | 2026 division and zone fields | Regional exchanges and eligibility |

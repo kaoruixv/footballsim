@@ -108,6 +108,59 @@ assert(promotable(reserve,lower,'c','GER.3'))
 owner.movements.push({kind:'relegation',club:'a',target:'GER.3'})
 assert(!promotable(reserve,lower,'c','GER.3'))
 
+// EJL 2027 arts. 12 and 17. Exercise the actual 2039 eligibility
+// pattern independently of random standings in the full catalogue.
+function estonianRanks({blocked=[],quota=false,eligibleParent=true,version=4}={}) {
+  const first=['parent','narva',...Array.from({length:8},(_,i)=>'p'+i)]
+  const second=['kalev','s1','s2','s3','s4','s5','s6','incumbent','s8','s9']
+  const third=['champion U21','independent','kalev U21','narva U21','third U19','sixth','seventh','b7','b8','b9']
+  if(quota) for(const i of [2,3,4,5,7]) second[i]+=' U21'
+  if(!eligibleParent) [first[0],second[1]]=[second[1],first[0]]
+  const reserveParents={'champion U21':'parent','kalev U21':'kalev','narva U21':'narva'}
+  for(const [i,id] of second.entries()) if(id.endsWith(' U21')) reserveParents[id]='p'+i
+  const options={domesticVersion:version,reserveParents,reserve:[...first,...second,...third].map(id=>club(id,'EST')),
+    regulations:{'EST.3/2039':{excluded:blocked}}}
+  const cal=new Calendar({...input,settings:levels(['EST.1','EST.2','EST.3']),date:'2039-12-31',options})
+  const divisions=new Map([first,second,third].map((ids,i)=>{
+    const code='EST.'+(i+1),e=cal.open(code,code,'2039',ids)
+    e.complete=true
+    e.table=ids.map((club,i)=>({club,rank:i+1}))
+    return [code,e]
+  }))
+  const rules={'EST.1':{},'EST.2':{},'EST.3':{calendar:'summer',provisional:true,promotion:{to:'EST.2',automatic:2,challenge:true}}}
+  const e=divisions.get('EST.3')
+  assert(promotion(cal,e,rules['EST.3'],'2039-11-09'))
+  const fields=exchange(cal,divisions,rules,2039)
+  assert.equal(new Set([...fields.values()].flat()).size,30)
+  assert.deepEqual([...fields.values()].map(ids=>ids.length),[10,10,10])
+  return e
+}
+const normal=estonianRanks()
+assert.deepEqual(normal.promoted,['champion U21','independent'])
+assert.deepEqual(normal.fixtures.map(f=>[f.home,f.away]),[['narva U21','incumbent'],['incumbent','narva U21']])
+const fourth=estonianRanks({eligibleParent:false})
+assert.deepEqual(fourth.promoted,['independent','narva U21'])
+assert.equal(fourth.fixtures[0].home,'sixth')
+const exhausted=estonianRanks({blocked:['narva U21','sixth']})
+assert(!exhausted.fixtures.length && exhausted.warnings.some(w=>w.includes('12.12')))
+assert(!exhausted.movements.some(m=>m.club==='seventh'))
+const none=estonianRanks({blocked:['champion U21','independent','narva U21','sixth']})
+assert.equal(none.movements.length,0)
+const capped=estonianRanks({quota:true})
+assert.deepEqual(capped.fixtures.filter(f=>f.leg===1).map(f=>[f.home,f.away]),
+  [['champion U21','incumbent U21'],['narva U21','s5 U21']])
+
+// The EFL semifinal return week must leave January to UEFA.
+const eflCodes=['ENG.1','ENG.2','ENG.3','ENG.4','ENG.EFL']
+const eflPacks=eflCodes.map(code=>read(july,'core/'+code))
+for(const [domesticVersion,target] of [[3,'2027-01-20'],[4,'2027-02-03']]) {
+  const s=engine.create(eflPacks,19,levels(eflCodes),{domesticVersion})
+  const cup=engine.current(advance(s,'2027-04-01'),'ENG.EFL')
+  const returns=cup.fixtures.filter(f=>f.stage==='SF' && f.leg===2)
+  assert.equal(returns.length,2)
+  assert(returns.every(f=>(f.originalDate??f.date)===target))
+}
+
 // LFF II B §§9–10. A two-way tie goes straight to a neutral
 // decider, three leaders need three pool games. Replacements stop at sixth.
 for(const count of [2,3]) {
@@ -190,13 +243,14 @@ for(const holders of [['GIB1','EST1','ALB2'],['ENG9','ENG8','ENG7'],['ITA1','GER
   assert(holders.slice(0,2).every(id=>routes['cl.direct'].includes(id)))
 }
 
-if(process.argv[2]) {
-  const old=await server(resolve(process.argv[2]))
+for(const directory of process.argv.slice(2)) {
+  const old=await server(resolve(directory))
   const {clubEngine:base}=await old.ssrLoadModule('/src/engine/club/index.ts')
   await old.close()
-  assert.equal(base.version,'club-c4.1')
-  for(const start of [january,july]) for(const domesticVersion of [undefined,1,2]) {
-    const codes=['ENG.1','ENG.2','ENG.EFL','SWE.1','SWE.2','GER.1','LVA.4.central',...europe]
+  assert(['club-c4.1','club-c45.1'].includes(base.version))
+  const versions=base.version==='club-c45.1'?[3]:[undefined,1,2]
+  for(const start of [january,july]) for(const domesticVersion of versions) {
+    const codes=['ENG.1','ENG.2','ENG.EFL','SWE.1','SWE.2','GER.1','LVA.4.central','EST.1','EST.2','EST.3',...europe]
     const settings=levels(codes)
     const initial=base.create(codes.map(code=>read(start,'core/'+code)),45,settings,{domesticVersion,reserve:read(start,'reserve').clubs})
     const snapshot=copy(base.apply(initial,{type:'advance',through:'2028-06-29'}))

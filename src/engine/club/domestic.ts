@@ -414,8 +414,12 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
       entrants.sort((a,b)=>Number(byes.includes(a))-Number(byes.includes(b)) ||
         Number(division(1).includes(b))-Number(division(1).includes(a)))
     }
+    // EFL 2026/27 semifinal return week follows both January UEFA
+    // matchdays. A seven-day interval would consume the first of them.
+    const returnDate=cal.input.options.domesticVersion===4 && !fa && depth===2 && year>=2026
+      ? winter+'-02-03' : undefined
     const winners = cal.round(e, stage, (!fa && depth===6 ? section : pairs)(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
-      !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2)
+      !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2, returnDate)
     if (!winners) return e
     pool = [...entrants.slice(n), ...winners]
   }

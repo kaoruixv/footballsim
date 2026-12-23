@@ -27,7 +27,7 @@ export class Calendar {
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
   private readonly europeanDates = new Map<string,string>()
   private readonly played: Set<string>
-  get c45() { return this.input.options.domesticVersion===3 }
+  get c45() { return this.input.options.domesticVersion===3 || this.input.options.domesticVersion===4 }
   get modern() { return this.c45 || this.input.options.domesticVersion===2 }
   regulation(code:string,label:string) {
     return this.c45 ? this.input.options.regulations?.[code+'/'+label] : undefined
@@ -270,10 +270,10 @@ export class Calendar {
     }, first)
     if (last.winner) return { winner: last.winner, loser: last.winner === home ? away : home }
   }
-  round(e: Edition, stage: string, pairs: Pairing[], date: string, legs = 1, neutral = false, directKicks = false) {
+  round(e: Edition, stage: string, pairs: Pairing[], date: string, legs = 1, neutral = false, directKicks = false, returnDate?:string) {
     unique(pairs.flatMap(p => [p.home, p.away]), stage)
     const results = pairs.map(({ home, away }, i) => this.tie(e, stage, home, away, date, legs, neutral,
-      stage + '.' + (i + 1), day(date, 7), directKicks))
+      stage + '.' + (i + 1), returnDate, directKicks))
     if (results.every(r => !!r)) return results.map(r => r!.winner)
   }
 }
