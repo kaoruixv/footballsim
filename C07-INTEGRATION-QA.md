@@ -63,6 +63,8 @@ and results for each suite.
 
 This checklist records the baseline candidate `b87259e` and the independent
 verification of the shared-calendar change at `40e9270` detailed below.
+The [C0.9 acceptance checks](#independent-verification-of-2fbd219) are
+recorded separately against their own candidate.
 
 - [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
 - [x] Build both production packages and pass the public package check with the
@@ -175,6 +177,34 @@ direct replay.
   125 and 135 fixtures in Chrome at 320, 390 and 1280 CSS px.
 - Both production builds passed. The private club bundle matched the staged
   runtime byte for byte. The public package contained zero private club files.
+
+### Independent verification of `2fbd219`
+
+Verified `2fbd2197b54b585e3ff4a63b56fe79df7f2618d7` from a clean archive
+with the staged C0.9 runtime. The tests used headless Chrome 159 in isolated
+profiles on loopback.
+
+- [x] **Combined engine and browser reload.** `npm run test:combined` passed
+  with 118 published qualifying ties and all three UEFA editions. The
+  full-scope browser suite created, advanced and reopened all 70 selections
+  at 320 and 1280 CSS px. The April save retained the shared date and
+  completed rounds of 16, and the standalone Club picker stayed separate.
+- [x] **C0.7 combined save migration.** Created saves in the C0.7 browser build
+  from `034aaf8`, then opened them on the same origin under C0.9 with their
+  original IndexedDB records. The January snapshot was exercised at 320 px
+  and the July snapshot at 1280 px. Both saves retained their original
+  database and engine labels and their embedded packs. After advancement,
+  the club and national payloads matched the corresponding continuations
+  in C0.7 and matched again after reloading under C0.9. Deferred squads and
+  player observations used the legacy C0.7 endpoints. The standalone
+  C0.7 migration script also passed for both snapshots.
+- [x] **Private asset exclusion.** Both production builds and the public
+  package check passed with both C0.7 and C0.9 inputs staged. The public build
+  contained zero club files. The private build copied all 11,660 files of
+  the C0.9 runtime, including nested C0.7 data, byte for byte. A local HTTP
+  test confirmed that 11 sampled catalogue, core, reserve, squad, detail
+  and crest payloads were available only in the private preview. The
+  standalone C0.7 asset root was excluded from both builds.
 
 ## Next local candidate — national careers on C0.9
 
