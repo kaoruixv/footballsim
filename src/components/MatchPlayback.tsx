@@ -69,12 +69,12 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
   const award=stats.manOfTheMatch;
   const rows=liveMatchStats(match,Math.min(end,tick),end);
   if(tick>=end&&Number.isFinite(stats.homeXg)&&Number.isFinite(stats.awayXg))
-    rows.splice(1,0,{label:'Expected goals',home:stats.homeXg,away:stats.awayXg});
+    rows.splice(1,0,{label:'Derived xG',home:stats.homeXg,away:stats.awayXg});
   return <section className="match-numbers" aria-label="Live match statistics">
     <header><span>{nations[match.homeId!]?.code}</span>Match stats<span>{nations[match.awayId!]?.code}</span></header>
     {rows.map(({home,away,label})=>{
       const total=(home??0)+(away??0);
-      const format=(n:number|null)=>n==null?'—':label==='Expected goals'?n.toFixed(2):n+(label==='Possession %'?'%':'');
+      const format=(n:number|null)=>n==null?'—':label==='Derived xG'?n.toFixed(2):n+(label==='Possession %'?'%':'');
       return <div className="comparison" key={label}>
         <div><b>{format(home)}</b><HelpText>{label.replace(' %','')}</HelpText><b>{format(away)}</b></div>
         <div aria-hidden="true">{total>0&&<><i style={{width:(home??0)/total*100+'%'}}/><i style={{width:(away??0)/total*100+'%'}}/></>}</div>

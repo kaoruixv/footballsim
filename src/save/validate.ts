@@ -78,6 +78,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   const cfg=s.settings;
   if(cfg!==undefined){
     check(object(cfg),'settings');
+    if(cfg.matchModel!==undefined)check(['classic','calibrated','neutral'].includes(cfg.matchModel),'match model');
     const rules=(r:Record<number,string>)=>object(r)&&Object.entries(r).every(([y,m])=>year(Number(y))&&drawMode(m));
     if(cfg.competitionFormats!==undefined) check(object(cfg.competitionFormats)&&Object.entries(cfg.competitionFormats).every(([c,r])=>Object.hasOwn(COMPETITION_META,c)&&rules(r)),'competition formats');
     if(cfg.editionRules!==undefined) check(rules(cfg.editionRules),'edition rules');
@@ -99,10 +100,29 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     s.currentYear<s.forward.end&&s.forward.end-s.forward.start<=12&&count(s.forward.seed)&&
     [s.forward.allEnabled,s.forward.background].every(x=>x===undefined||typeof x==='boolean'),'fast-forward checkpoint');
   for(const t of s.customTemplates??[]) validateTemplate(t,s.nations,false);
+  function shootout(m:Match,pools:Match['shootoutPools'],kicks:Match['shootout']){
+    if(pools===undefined)return; // Older saves have totals or kicks only.
+    check(Array.isArray(pools)&&pools.length===2&&Array.isArray(kicks),'shootout record');
+    for(const [i,p] of pools.entries()){
+      check(p?.teamId===(i?m.awayId:m.homeId)&&Array.isArray(p.order)&&Array.isArray(p.excluded)&&
+        p.order.length>0&&p.order.length<=11&&p.order.length===pools[0].order.length&&p.order.includes(p.keeperId)&&
+        [...p.order,...p.excluded].every(text)&&unique([...p.order,...p.excluded]),'shootout pool');
+      const final=m.stats?.lineups?.[p.teamId]?.filter(a=>a.off==null);
+      if(final?.length&&final.every(a=>a.playerId)){
+        check(final.length===p.order.length+p.excluded.length&&final.every(a=>p.order.includes(a.playerId!)||p.excluded.includes(a.playerId!)),'shootout eligibility');
+      }
+    }
+    check(kicks!.every((k,i)=>k?.teamId===pools[i%2].teamId&&k.keeperId===pools[1-i%2].keeperId&&
+      k.takerId===pools[i%2].order[Math.floor(i/2)%pools[0].order.length]&&['scored','saved','missed'].includes(k.outcome)),'shootout order');
+  }
   function fixture(m:Match){
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.matchModel!=null)check(['classic','neutral','calibrated'].includes(m.matchModel),'fixture model');
+    if(m.strengthBreakdown!==undefined)check(Array.isArray(m.strengthBreakdown)&&m.strengthBreakdown.length===2&&
+      m.strengthBreakdown.every((r,i)=>r?.teamId===(i?m.awayId:m.homeId)&&[r.anchor,r.squad,r.venue,r.effective,r.intensity].every(Number.isFinite)),'match strength');
+    shootout(m,m.shootoutPools,m.shootout);
     if(m.lotWinnerId!=null) check([m.homeId,m.awayId].includes(m.lotWinnerId),'lot winner');
     if(m.replay!=null){
       const r=m.replay;
@@ -141,6 +161,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
         const shoot=g.rankingShootout,m=g.matches.find(x=>x.id===shoot.matchId);
         check(m?.played&&count(shoot.home)&&count(shoot.away)&&shoot.home!==shoot.away&&
           shoot.winnerId===(shoot.home>shoot.away?m.homeId:m.awayId),'group shootout');
+        if(m)shootout(m,shoot.pools,shoot.kicks);
       }
       if(g.cancelledPlayoffFixture) fixture(g.cancelledPlayoffFixture);
       if(g.walkoverWinnerId) check(team(g.walkoverWinnerId),'walkover team');

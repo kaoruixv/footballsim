@@ -20,11 +20,13 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
       let seed=year*100+idx*2+Number(qual)+i
       Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
       const {nations,settings}=w.createCustomYearState(year)
+      if(process.env.MATCH_MODEL)settings.matchModel=process.env.MATCH_MODEL
       count++
       try{
         const res=s.runFullTournamentInstant(year,type,nations,settings,undefined,qual,[],mode)
         assert(res,'null result')
         const t=res.tournament,m=s.getAllTournamentMatches(t)
+        if(process.env.MATCH_MODEL)assert(m.every(match=>!match.strengthBreakdown||match.matchModel===process.env.MATCH_MODEL))
         assert(t.championId&&t.status==='FINISHED','unfinished')
         const records=m.filter(v=>v.played&&v.homeId&&v.awayId&&v.homeScore!=null&&v.awayScore!=null)
         const {teamStats,topScorers}=s.computeTournamentLeaderboards(t,true)

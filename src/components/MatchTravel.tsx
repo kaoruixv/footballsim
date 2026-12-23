@@ -2,7 +2,7 @@ import { venueLabel, getStadiumDisplayName } from '../data/stadiums';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import land from 'world-atlas/land-110m.json';
-import { computeDistanceKm, getNationGeography } from '../data/geography';
+import { baseEvidence, computeDistanceKm, getNationGeography } from '../data/geography';
 import { matchVenue } from '../engine/matchVenue';
 import type { Match, Nation } from '../types';
 
@@ -37,10 +37,21 @@ export function MatchTravel({match, year, hosts, nations, strength}: {
       <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map(k=><th key={k}>{k}</th>)}</tr></thead>
       <tbody>{teams.map((team,i)=>{
         const e = i===0 ? venue.home : venue.away;
-        const km = Math.round(computeDistanceKm(getNationGeography(team),stadium));
-        return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>{km.toLocaleString()}</td>
+        const km = 10*Math.round(computeDistanceKm(getNationGeography(team),stadium)/10);
+        return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>≈{km.toLocaleString()}</td>
           {[-e.travelPenalty,-e.climatePenalty,-e.altitudePenalty,e.crowd,e.net].map((v,j)=><td key={j}>{v>0?'+'+v:v}</td>)}</tr>;
       })}</tbody></table>
+    <p className="mb-2 text-muted">Base locations · {teams.map(n=>n.code+' '+baseEvidence(n)).join(' · ')}. These are fixed proxies across eras.</p>
+    {match.strengthBreakdown?.length===2&&<details className="mb-2">
+      <summary className="cursor-pointer font-semibold">Match strength · {match.matchModel==='calibrated'?'Experimental calibration':match.matchModel==='neutral'?'Roster-neutral':'Classic'}</summary>
+      <div className="overflow-x-auto"><table className="my-2 w-full text-right">
+        <thead><tr>{['Team','Elo','Anchor','Squad','Venue','Other','Final'].map(k=><th key={k}>{k}</th>)}</tr></thead>
+        <tbody>{match.strengthBreakdown.map((s,i)=><tr key={s.teamId}><th>{teams[i].code}</th>
+          {[i?match.ratingContext?.away:match.ratingContext?.home,s.anchor,s.squad,s.venue,s.effective-s.anchor-s.squad-s.venue,s.effective].map((n,j)=><td key={j}>{n==null?'—':Number(n.toFixed(1))}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+      <p>Final strength starts from the tournament anchor including recent form. Other adjustments include prestige and competition rules.</p>
+    </details>}
     <p className="text-ink">Estimated direct distances from team bases. {match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>
   </details>;
 }

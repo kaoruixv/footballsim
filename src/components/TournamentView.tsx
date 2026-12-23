@@ -1,3 +1,4 @@
+import {MatchModel} from './MatchModel';
 import {exceptions,cancellation,editionKey,ecuador59} from '../engine/editionCalendar';
 import {recordedField} from '../engine/competitionFormats';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
@@ -2012,6 +2013,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </p>
             </div>
 
+            <MatchModel value={state.settings.matchModel} change={matchModel=>onUpdateSettings({matchModel})}/>
             <div>
               <div className="mb-1 flex justify-between text-xs">
                 <span className="text-ink"><HelpText>Chaos / Upset Factor</HelpText></span>
@@ -5130,7 +5132,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <span className="font-mono-num text-[11px] text-muted">
                           {g.minute}&apos;
                         </span>
-                        <span className="font-semibold">{g.scorerName}</span>
+                        <span className="font-semibold">{g.scorerName}{g.isOwnGoal?' (OG)':''}</span>
                         {g.isPenalty && <span className="text-[10px] text-amber-ink">(P)</span>}
                         {g.assistName && (
                           <span className="text-[10px] text-muted">
@@ -5154,6 +5156,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {liveEditingMatch.played && liveEditingMatch.stats &&
                 <MatchNumbers match={liveEditingMatch} nations={nations}/>}
 
+              {liveEditingMatch.shootoutPools?.map(pool=>{
+                const name=(id:string)=>liveEditingMatch.stats?.lineups?.[pool.teamId]?.find(a=>a.playerId===id)?.name??id;
+                return <details key={pool.teamId} className="text-xs text-ink">
+                  <summary className="cursor-pointer font-semibold">{nations[pool.teamId]?.name} · {pool.order.length} eligible kickers</summary>
+                  <p className="my-1">Keeper · {name(pool.keeperId)}</p>
+                  {!!pool.excluded.length&&<p>Excluded to equalise numbers · {pool.excluded.map(name).join(', ')}</p>}
+                  <p className="mt-1">{pool.order.map(name).join(' → ')}</p>
+                </details>;
+              })}
               {([['Penalties', liveEditingMatch.penalties], ['Shootout', liveEditingMatch.shootout]] as const).map(([label,kicks]) =>
                 kicks && kicks.length > 0 && <section key={label} className="fm-card rounded-md p-3">
                   <h4 className="fm-section-title">{label}</h4>
@@ -5319,7 +5330,7 @@ const BracketMatchCard: React.FC<{
         <div className="border-t border-line bg-canvas px-2 py-1 text-[9px] text-muted">
           {match.goals
             .slice(0, 3)
-            .map((g) => `${g.minute}' ${g.scorerName}`)
+            .map((g) => `${g.minute}' ${g.scorerName}${g.isOwnGoal?' (OG)':''}`)
             .join(' · ')}
           {match.goals.length > 3 ? ` +${match.goals.length - 3}` : ''}
         </div>

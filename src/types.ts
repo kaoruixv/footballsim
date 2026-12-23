@@ -44,7 +44,13 @@ export type NamePoolId =
 
 export type PlayerPosition = 'GK' | 'DF' | 'MF' | 'FW';
 
+export type PlayerSource = 'documented'|'reconstructed'|'placeholder'|'generated';
 export interface HistoricalPlayer {
+  source?:PlayerSource;
+  birthDate?:string;
+  observations?:Record<string,PlayerPosition>;
+  olympicExclusions?:number[];
+  sourceId?:string;
   id: string;
   name: string;
   nationId: string;
@@ -56,6 +62,10 @@ export interface HistoricalPlayer {
 }
 
 export interface ActivePlayer {
+  source?:PlayerSource;
+  birthDate?:string;
+  sourceId?:string;
+  overAge?:boolean;
   id: string;
   name: string;
   position: PlayerPosition;
@@ -70,6 +80,7 @@ export interface PenaltyKick {
   takerId?: string;
   isReal?: boolean;
   keeper: string;
+  keeperId?:string;
   outcome: 'scored' | 'saved' | 'missed';
   minute?: number;
 }
@@ -79,6 +90,8 @@ export interface GoalEvent {
   scorerName: string;
   scorerId?: string;
   assistName?: string;
+  assistId?:string;
+  responsibleTeamId?:string;
   teamId: string;
   isReal?: boolean;
   isPenalty?: boolean;
@@ -86,6 +99,8 @@ export interface GoalEvent {
 }
 
 export interface CardEvent {
+  emergencyKeeper?:string;
+  playerId?:string;
   banLength?:number;
   minute: number;
   playerName: string;
@@ -95,11 +110,18 @@ export interface CardEvent {
 }
 
 export interface Appearance {
+  playerId?:string;
+  keeperFrom?:number;
   name:string;
   on:number;
   off?:number;
 }
 export interface MatchIncident {
+  playerId?:string;
+  replacementId?:string;
+  forcedExit?:boolean;
+  opportunity?:'window'|'interval'|'extra';
+  emergencyKeeper?:string;
   minute:number;
   teamId:string;
   kind:'substitution'|'corner'|'wide'|'injury';
@@ -107,7 +129,7 @@ export interface MatchIncident {
   replacement?:string;
 }
 export interface MatchStats {
-  savedShots?: {minute: number; teamId: string; player?:string}[];
+  savedShots?: {playerId?:string;minute: number; teamId: string; player?:string}[];
   incidents?: MatchIncident[];
   possessionSequence?: string;
   lineups?: Record<string,Appearance[]>;
@@ -126,7 +148,7 @@ export interface MatchStats {
   homeReds: number;
   awayReds: number;
   attendance: number;
-  manOfTheMatch?: { name: string; teamId: string; rating: number; reason?: string };
+  manOfTheMatch?: { playerId?:string;name: string; teamId: string; rating: number; reason?: string };
 }
 
 export type TournamentSize = 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 | 96 | 128;
@@ -311,6 +333,9 @@ export interface Match {
   unrated?: boolean;
   penalties?: PenaltyKick[];
   shootout?: PenaltyKick[];
+  shootoutPools?:{teamId:string;order:string[];excluded:string[];keeperId:string}[];
+  strengthBreakdown?:{teamId:string;anchor:number;squad:number;venue:number;effective:number;intensity:number}[];
+  matchModel?:SimSettings['matchModel'];
   id: string;
   awardedScore?: [number, number];
   seeded1954?: boolean;
@@ -371,7 +396,7 @@ export interface TournamentGroup {
   drawLots?: Record<string,number>;
   ranking?: Record<string,number>;
   rankLabel?: string;
-  rankingShootout?: {matchId:string; home:number; away:number; winnerId:string};
+  rankingShootout?: {kicks?:PenaltyKick[];pools?:Match['shootoutPools'];matchId:string; home:number; away:number; winnerId:string};
   officialTable?: GroupStanding[];
   rankingMode?: CustomTiebreakerMode;
   annulAfter?: Record<string,number>;
@@ -649,6 +674,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  matchModel?:'classic'|'calibrated'|'neutral';
   forcedEntries?: string[];
   cancelledFixtureKeys?: string[]; // Opt in to individual historical fixture cancellations
   competitionFormats?: Partial<Record<CompetitionType, Record<number, DrawMode>>>;

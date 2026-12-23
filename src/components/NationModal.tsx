@@ -46,7 +46,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   if (!nation) return null;
 
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
-  const realCount = squad.filter((p) => p.isReal).length;
+  const recordedCount=squad.filter(p=>p.source==='documented').length;
   const totalTitles = (Object.values(nation.titles) as number[]).reduce((a, b) => a + b, 0);
   const record = computeNationAllTimeRecord(nation.id, career, null);
   const winPct = record.played > 0 ? Math.round((record.won / record.played) * 100) : 0;
@@ -346,23 +346,13 @@ export const NationModal: React.FC<NationModalProps> = ({
               {year} National Squad ({squad.length} {squad.length === 1 ? 'Player' : 'Players'})
             </div>
             <span className="text-[11px] text-muted">
-              {realCount === squad.length && realCount > 0 ? (
-                <span className="inline-flex items-center gap-1 text-amber-ink">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-ink" />
-                  {year < NEWGEN_START_YEAR
-                    ? `${realCount} Real Players`
-                    : `${realCount} Real Stars`}
-                </span>
-              ) : realCount > 0 && realCount < squad.length ? (
-                <span className="inline-flex items-center gap-1 text-amber-ink">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-ink" />
-                  {realCount} Real · {squad.length - realCount} Newgens
-                </span>
-              ) : (
-                `Newgen Squad (${year})`
-              )}
+              {recordedCount} documented this year · {squad.length-recordedCount} estimated or generated
             </span>
           </div>
+          <details className="mb-2 text-xs text-muted">
+            <summary className="cursor-pointer">How squad records are classified</summary>
+            <p className="mt-1">Documented players have a squad or match record for this year. Reconstructed players use estimated career windows. Placeholders are database fillers. Generated players cover vacancies. Ratings are estimates.</p>
+          </details>
 
           <div className="grid gap-1.5 sm:grid-cols-2">
             {squad.map((pl) => {
@@ -371,7 +361,7 @@ export const NationModal: React.FC<NationModalProps> = ({
                 <div
                   key={pl.id}
                   className={`flex items-center justify-between rounded-md border px-2.5 py-1.5 text-xs ${
-                    pl.isReal
+                    pl.source==='documented'
                       ? 'border-amber-500/35 bg-surface'
                       : 'border-line bg-inset'
                   }`}
@@ -382,8 +372,11 @@ export const NationModal: React.FC<NationModalProps> = ({
                     >
                       {pl.position}
                     </span>
-                    <span className="truncate font-semibold text-heading">{pl.name}</span>
-                    {pl.isReal && <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-ink" />}
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-heading">{pl.name}</span>
+                      <small className="block text-muted capitalize">{pl.source}{pl.birthDate?' · '+pl.birthDate.slice(0,4):''}</small>
+                    </span>
+                    {pl.source==='documented' && <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-ink" />}
                     {origin && <NationFlag nation={origin} year={year} size="xs" />}
                   </div>
                   <span

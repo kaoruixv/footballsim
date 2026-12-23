@@ -36,4 +36,13 @@ export async function checkVenues(server) {
     {id:'final',stage:'FINAL',homeId:'brazil',awayId:'germany'});
   assert.equal(final.recordedGround,'S-127');
   assert.equal(venue(final,2002,hosts).stadium.city,'Yokohama');
+  for(const mode of ['classic','calibrated','neutral']){
+    const fixture={...final,homeId:'south_korea',awayId:'japan',matchModel:mode};
+    const normal=matchVenue(fixture,nations,hosts,2002,48);
+    assert.equal(normal.home.crowd,0);
+    assert.equal(normal.away.crowd,mode==='calibrated'?94:48);
+    const zero=matchVenue(fixture,nations,hosts,2002,0);
+    assert.equal(zero.home.net,0);
+    assert.equal(zero.away.net,0);
+  }
 }

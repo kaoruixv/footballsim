@@ -18,7 +18,7 @@ const hints:Record<string,string>={
   'fifa affiliation':'First year of membership in the simulator’s association records.',
   'all titles':'Titles credited to the association across competitions.',wc:'World Cup titles.',
   ovr:'Overall player ability in the selected era. Squad estimates fill gaps in the historical record.',
-  xg:'Expected goals estimate the quality of scoring chances. A team can score more or fewer than expected.',
+  xg:'Derived chance estimate using scoring intensity and the final score. This is a match summary, independent of how extra time is simulated.',
   possession:'Share of simulated possession so far. The split can swing sharply early in the game.',
   shots:'Attempts on goal, including attempts that missed the target.',
   'on target':'Shots that scored or were stopped by the goalkeeper.',
@@ -74,6 +74,7 @@ const hints:Record<string,string>={
   'fixed league phase':'Every team plays the same number of matches. Opponents are drawn before the first game.',
 };
 hints['expected goals']=hints.xg;
+hints['derived xg']=hints.xg;
 hints['host boost']=hints['host advantage'];
 hints['goal pace']=hints['goal scoring rate'];
 hints['annual rating drift']=hints['annual elo drift'];

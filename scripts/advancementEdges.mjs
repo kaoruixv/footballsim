@@ -34,6 +34,15 @@ try{
   const [after]=s.resolveFinalsGroupPlayoffs([shoot],{type:'EUROS',year:2024},nations,settings)
   assert.equal(rank(after)[0],after.rankingShootout.winnerId)
   assert.equal(after.matches.length,6)
+  const match=shoot.matches.find(m=>m.id===after.rankingShootout.matchId)
+  const lineup=await load('engine/squads')
+  const plans=[match.homeId,match.awayId].map((id,i)=>lineup.planLineup(nations[id],2024,'EUROS',i))
+  match.stats={lineups:{[match.homeId]:plans[0].appearances,[match.awayId]:plans[1].appearances}}
+  const [uneven]=s.resolveFinalsGroupPlayoffs([shoot],{type:'EUROS',year:2024},nations,settings)
+  const pools=uneven.rankingShootout.pools
+  assert.equal(pools[0].order.length,pools[1].order.length)
+  assert(pools[1].order.length<=10)
+  for(const [i,pool] of pools.entries())assert(pool.order.every(id=>lineup.onPitch(plans[i],90).some(p=>p.id===id)))
   for(const preset of p.SCENARIO_PRESETS.slice(-4)){
     const timeline=s.createInitialState(preset)
     for(const [id,elo] of Object.entries(preset.eloOverrides))assert.equal(timeline.nations[id]?.elo,elo,id)

@@ -930,7 +930,9 @@ wc_brazil_P-27005_1958,Dida,brazil,FW,1956,1959,84,1958
 wc_brazil_P-27277_1970,Everaldo,brazil,DF,1968,1971,86,1970
 wc_brazil_P-27402_2010,Heurelho Gomes,brazil,GK,2008,2011,84,2010
 wc_brazil_P-28745_1930,Velloso,brazil,GK,1928,1931,79,1930
+wc_brazil_P-28983_1950,Danilo,brazil,MF,1948,1951,84,1950
 wc_brazil_P-29075_2010,Júlio Baptista,brazil,MF,2008,2011,84,2010
+wc_brazil_P-29601_2002,Júnior,brazil,DF,2000,2003,85,2002
 wc_brazil_P-29865_1930,Hermógenes,brazil,DF,1928,1931,79,1930
 wc_brazil_P-30363_2006,Gilberto,brazil,DF,2004,2011,84,2006|2010
 wc_brazil_P-30573_1986,Edivaldo,brazil,FW,1984,1987,83,1986
@@ -4036,6 +4038,7 @@ wc_mexico_P-92547_1998,Jesús Arellano,mexico,MF,1996,2007,79,1998|2002|2006
 wc_mexico_P-92848_1958,Salvador Reyes,mexico,FW,1956,1967,78,1958|1962|1966
 wc_mexico_P-92882_1950,José Antonio Roca,mexico,DF,1948,1959,77,1950|1954|1958
 wc_mexico_P-92932_1998,Oswaldo Sánchez,mexico,GK,1996,2007,79,1998|2002|2006
+wc_mexico_P-93110_1986,Javier Hernández,mexico,MF,1984,1987,79,1986
 wc_mexico_P-93217_1994,Missael Espinoza,mexico,MF,1992,1995,79,1994
 wc_mexico_P-93728_1966,Luis Regueiro,mexico,MF,1964,1967,78,1966
 wc_mexico_P-94135_1930,Juan Carreño,mexico,FW,1928,1931,72,1930
@@ -5796,6 +5799,7 @@ wc_south_africa_P-92802_1998,Mark Fish,south_africa,DF,1996,1999,77,1998
 wc_south_africa_P-94009_2010,Siboniso Gaxa,south_africa,DF,2008,2011,75,2010
 wc_south_africa_P-94478_1998,Willem Jackson,south_africa,DF,1996,1999,77,1998
 wc_south_africa_P-97369_1998,Paul Evans,south_africa,GK,1996,1999,77,1998
+wc_south_africa_P-99521_2002,Teboho Mokoena,south_africa,MF,2000,2003,77,2002
 wc_south_korea_P-00390_1954,Jae-seung Park,south_korea,DF,1952,1955,72,1954
 wc_south_korea_P-02609_2018,Min-woo Kim,south_korea,DF,2016,2019,79,2018
 wc_south_korea_P-02853_1998,Do-hoon Kim,south_korea,FW,1996,1999,78,1998
@@ -6156,6 +6160,7 @@ wc_spain_P-80682_1950,Gabriel Alonso,spain,DF,1948,1951,80,1950
 wc_spain_P-80697_1994,Paco Camarasa,spain,DF,1992,1995,82,1994
 wc_spain_P-81270_1990,Francisco Villarroya,spain,MF,1988,1991,81,1990
 wc_spain_P-81297_2006,Cesc Fàbregas,spain,MF,2004,2015,84,2006|2010|2014
+wc_spain_P-81323_1962,Rodri,spain,DF,1960,1963,81,1962
 wc_spain_P-81427_2022,Pablo Sarabia,spain,FW,2020,2023,83,2022
 wc_spain_P-82150_1962,Feliciano Rivilla,spain,DF,1960,1967,81,1962|1966
 wc_spain_P-82189_1990,Alberto Górriz,spain,DF,1988,1991,81,1990

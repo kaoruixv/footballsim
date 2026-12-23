@@ -87,14 +87,18 @@ function refreshStats(t:Tournament,m:Match,nations:TimelineState['nations']){
   const plans=[home,away].map(n=>{
     const squad=getSquadForNation(n,year,t.type);
     const appearances=m.stats?.lineups?.[n.id];
-    if(!appearances?.length||appearances.some(a=>!squad.some(p=>p.name===a.name)))
-      throw new Error('Original lineup unavailable. Use full regeneration to replace this result.');
+    if(!appearances?.length) throw new Error('Original lineup unavailable. Use full regeneration to replace this result.');
+    // Preserve previously recorded names even if career windows have since been corrected.
+    for(const a of appearances){
+      if(!squad.some(p=>p.name===a.name))squad.push({name:a.name,id:a.playerId??n.id+'::'+a.name,
+        position:a.keeperFrom==null?'MF':'GK',rating:65,isReal:false,source:'reconstructed'});
+    }
     return {squad,appearances,cards:m.cards?.filter(c=>c.teamId===n.id)??[],
       incidents:m.stats?.incidents?.filter(e=>e.teamId===n.id&&e.kind!=='wide'&&e.kind!=='corner')??[]};
   });
   const goals=structuredClone(m.goals??[]);
   const stats=generateMatchStats(home,away,m.homeScore!,m.awayScore!,m.ratingContext?.effectiveHome??home.elo,
-    m.ratingContext?.effectiveAway??away.elo,m.stats?.homeXg??1,m.stats?.awayXg??1,year,goals,t.type,undefined,
+    m.ratingContext?.effectiveAway??away.elo,m.strengthBreakdown?.[0]?.intensity??m.stats?.homeXg??1,m.strengthBreakdown?.[1]?.intensity??m.stats?.awayXg??1,year,goals,t.type,undefined,
     [...m.penalties??[],...m.shootout??[]],undefined,matchDuration(m),plans);
   stats.attendance=m.stats?.attendance??stats.attendance;
   return replaceFixtures(t,x=>x===m?{...m,stats,goals,synthetic:true}:x);
@@ -125,7 +129,7 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
     if(!nations[side]) throw new Error('Unknown team.');
     nations[side]={...nations[side]};
   }
-  const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext};
+  const target={...clearResult(m),venueId:m.venueId,recordedGround:m.recordedGround,ratingContext:m.ratingContext,strengthBreakdown:m.strengthBreakdown,matchModel:m.matchModel};
   let t=replaceFixtures(input,x=>x===m?target:!affected.has(x)?x:
     finalGroup&&x.stage==='PLAYOFF'?null:clearResult(x));
   // A changed group result invalidates any deciding kicks from the old table.

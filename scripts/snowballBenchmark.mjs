@@ -8,7 +8,9 @@ try {
   const seedList=process.argv.slice(2).map(Number);
   for (const startSeed of seedList.length?seedList:[3,17,101]) {
     let seed=startSeed; Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    let s=createCustomYearState(start);s.forward={start,end,seed:startSeed};
+    let s=createCustomYearState(start);
+    if(process.env.MATCH_MODEL)s.settings.matchModel=process.env.MATCH_MODEL;
+    s.forward={start,end,seed:startSeed};
     let peak=s.nations.tunisia.elo, extremeYears=0;
     while(s.currentYear<end){
       s=advanceSeason(s);peak=Math.max(peak,s.nations.tunisia.elo);

@@ -643,7 +643,7 @@ arg_passarella,Daniel Passarella,argentina,DF,1976,1986,92
 arg_maradona,Diego Maradona,argentina,MF,1977,1994,98
 cls_arg_burruchaga,Jorge Burruchaga,argentina,MF,1983,1990,88
 cls_arg_rugeri,Oscar Ruggeri,argentina,DF,1983,1994,87
-fcls_arg_pumpido,Nery Pumpido,argentina,GK,1983,1990,86
+fcls_arg_pumpido,Nery Pumpido,argentina,GK,1982,1990,86
 db_argentina_1983_0,Ignacio Torres,argentina,GK,1983,1998,81
 db_argentina_1983_6,Lucas Rodríguez,argentina,MF,1983,1998,81
 db_argentina_1983_4,Mateo Hernández,argentina,DF,1983,1998,78
@@ -6012,7 +6012,7 @@ fra_ribery,Franck Ribéry,france,MF,2006,2014,90
 cls_fra_benzema,Karim Benzema,france,FW,2007,2022,91
 fra_lloris,Hugo Lloris,france,GK,2009,2022,88
 fra_pogba,Paul Pogba,france,MF,2013,2022,89
-fra_griezmann,Antoine Griezmann,france,FW,2014,2025,91
+fra_griezmann,Antoine Griezmann,france,FW,2014,2024,91
 db_france_2014_1,Henri Laurent,france,DF,2014,2024,85
 db_france_2014_2,Mathieu Dupont,france,DF,2014,2024,82
 db_france_2014_3,Adrien Lemaire,france,DF,2014,2024,80
@@ -13048,7 +13048,7 @@ db_portugal_1999_2,Henrique Carvalho,portugal,DF,1999,2013,77
 db_portugal_1999_6,Diogo Mendes,portugal,MF,1999,2013,77
 db_portugal_1999_9,Diogo Carvalho,portugal,FW,1999,2013,77
 db_portugal_1999_7,Rafael Rodrigues,portugal,MF,1999,2013,76
-por_cronaldo,Cristiano Ronaldo,portugal,FW,2003,2027,92
+por_cronaldo,Cristiano Ronaldo,portugal,FW,2003,2026,92
 cls_por_deco,Deco,portugal,MF,2003,2010,89
 cls_por_carvalho_r,Ricardo Carvalho,portugal,DF,2003,2016,88
 por_pepe,Pepe,portugal,DF,2007,2024,90

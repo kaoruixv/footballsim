@@ -1,6 +1,6 @@
 // Keep the engine and worked examples on the same functions. Random inputs are
 // explicit to prevent the guide from consuming the simulation's random stream.
-export const modelVersion = '0.7.26';
+export const modelVersion = '0.7.30';
 export const gapScale = (chaos:number) => 1 - chaos / 100 * 0.30;
 export const formNoise = (chaos:number) => 0.04 + chaos / 100 * 0.10;
 export function scoringShare(gap:number, chaos:number, importance:number) {

@@ -1,3 +1,4 @@
+import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
 import {Brand,PitchArt} from './Brand';
@@ -811,6 +812,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   />
                 </div>
 
+                <MatchModel value={settings.matchModel} change={model=>updateSetting('matchModel',model)}/>
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
                     <span className="font-semibold text-ink">

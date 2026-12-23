@@ -129,7 +129,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
                   {g.scorerName}
                 </span>{' '}
                 <span className="font-mono-num text-muted">
-                  {g.minute}&apos;{g.isPenalty ? '(P)' : ''}
+                  {g.minute}&apos;{g.isPenalty ? '(P)' : g.isOwnGoal?' (OG)':''}
                 </span>
               </div>
             ))}
@@ -138,7 +138,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
             {awayGoals.map((g, idx) => (
               <div key={idx} className="truncate">
                 <span className="font-mono-num text-muted">
-                  {g.minute}&apos;{g.isPenalty ? '(P)' : ''}
+                  {g.minute}&apos;{g.isPenalty ? '(P)' : g.isOwnGoal?' (OG)':''}
                 </span>{' '}
                 <span className={g.isReal ? 'font-semibold text-sky-ink' : 'text-ink'}>
                   {g.scorerName}

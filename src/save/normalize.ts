@@ -42,6 +42,7 @@ export function normalizeTimelineState(raw: TimelineState): TimelineState {
       useHistoricalSize: s.useHistoricalSize ?? true,
       autoJoinByFifaYear: s.autoJoinByFifaYear ?? true,
       historicalDrift: typeof s.historicalDrift === 'number' ? s.historicalDrift : 35,
+      ...(s.matchModel?{matchModel:s.matchModel}:{}),
       eraDisparityScaling: s.eraDisparityScaling ?? true,
       qualificationFormatMode: s.qualificationFormatMode ?? 'ERA_AUTO',
       strictCompetitionCycles: s.strictCompetitionCycles ?? true,

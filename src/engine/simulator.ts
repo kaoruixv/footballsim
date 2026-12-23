@@ -1,3 +1,4 @@
+import {scoringExposure} from './scoringExposure';
 import {secondCopa59} from '../data/historical/continentalDraws';
 import {registered,cancellation,ecuador59} from './editionCalendar';
 import {finalsYear as editionFinalsYear,editionKnockouts,bronze,thirdPlaceSlots,ofcSeries} from './editionRules';
@@ -68,7 +69,7 @@ import {
 import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
-import { estimatedSkill, penaltyKick, planLineup, onPitch, generateMatchGoals, generateMatchStats, getSquadForNation } from './squads';
+import { estimatedSkill, extraTimeChange, kickOrder, pickWeightedPlayer, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
   attachPotMeta,
@@ -764,7 +765,17 @@ export function squadEloAdjustment(elo: number, overall: number, coverage: numbe
   return Math.max(0, Math.min(1, coverage)) * Math.max(-24, Math.min(24, (squadElo - elo) * 0.30));
 }
 
-export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[]): [number,number] {
+export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[], pools:NonNullable<Match['shootoutPools']>=[]): [number,number] {
+  const ordered=squads.map(kickOrder);
+  const size=Math.min(...ordered.map(s=>s.length));
+  squads=ordered.map((players,i)=>{
+    const keeper=players.find(p=>p.position==='GK');
+    if(!keeper||new Set(players.map(p=>p.id)).size!==players.length)throw new Error('Invalid shootout lineup');
+    const chosen=players.filter(p=>p!==keeper).slice(0,size-1);
+    const eligible=kickOrder([...chosen,keeper]);
+    pools.push({teamId:teams[i],order:eligible.map(p=>p.id),keeperId:keeper.id,excluded:players.filter(p=>!eligible.includes(p)).map(p=>p.id)});
+    return eligible;
+  });
   const scores:[number,number] = [0,0];
   for (let round=0; ;round++) {
     for (const side of [0,1]) {
@@ -1063,11 +1074,14 @@ export function simulateMatch(
   const era = getEraMatchProfile(effYear);
   const rules = decider.rules;
   const useDisparity = settings.eraDisparityScaling ?? true;
-  const scoringMult = useDisparity ? era.baseScoringMult : 1.0;
+  const model=(fixed&&match.matchModel)||settings.matchModel||'classic';
+  const calibrated=model==='calibrated';
+  const scoringMult = !useDisparity?1:!calibrated?era.baseScoringMult:
+    effYear<1960?1.51:effYear<1970?1.22:effYear<1980?1:effYear<1990?.91:1;
 
   const chaosCompression = gapScale(settings.chaosLevel);
   const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
-  const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage);
+  const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage,model);
   const stadium = venue.stadium;
   const homeHostBonus = venue.home.net;
   const awayHostBonus = venue.away.net;
@@ -1109,13 +1123,13 @@ export function simulateMatch(
     const attack = fwAvg * 0.55 + mfAvg * 0.45;
     return {
       overall,
-      coverage: top11.filter(p=>p.isReal).length / top11.length,
+      coverage: top11.filter(p=>calibrated?p.source==="documented":p.isReal).length / top11.length,
       attackTilt: attack - overall,
       defenseTilt: defense - overall,
     };
   };
-  const hProf = computeSquadProfile(home);
-  const aProf = computeSquadProfile(away);
+  const hProf = model==="neutral"?null:computeSquadProfile(home);
+  const aProf = model==="neutral"?null:computeSquadProfile(away);
   const blendStrength = (elo:number, profile:typeof hProf) =>
     elo + (profile ? squadEloAdjustment(elo, profile.overall, profile.coverage) : 0);
   const effHomeBase = blendStrength(homeMatchElo,hProf) + homeHostBonus + homePrestigeBonus;
@@ -1177,7 +1191,7 @@ export function simulateMatch(
   let totalGoalsMean = 2.52 * scoringMult * settings.goalRateMultiplier * stageTightness;
 
   // Elo win-expectancy share scaled by match importance (realistic 100-250 Elo games, firm 500+ mismatches)
-  let shareHome = scoringShare(rawGap,settings.chaosLevel,importance.gapMultiplier);
+  let shareHome = scoringShare(calibrated?rawGap*.9:rawGap,settings.chaosLevel,importance.gapMultiplier);
 
   if (useDisparity && absRaw > 380) {
     const excess = (absRaw - 380) * chaosCompression * era.disparityMult;
@@ -1188,7 +1202,7 @@ export function simulateMatch(
   // Gentle mismatch multiplier: suppresses 400+ Elo underdog flukes without blowing up scores to 8-0
   let homeMismatchMult = 1;
   let awayMismatchMult = 1;
-  if (absRaw > 280) {
+  if (absRaw > 280 && !calibrated) {
     const mismatchRatio = Math.min(1.4, ((absRaw - 280) * chaosCompression) / 300);
     const favMult = 1 + Math.min(0.32, mismatchRatio * 0.23);
     const dogMult = Math.max(0.24, 1 - mismatchRatio * 0.50);
@@ -1240,36 +1254,30 @@ export function simulateMatch(
   const preAwayRed = Math.random() < 0.015 ? 1 : 0;
   const lineups=[planLineup(home,effYear,competitionType,preHomeRed,suspendedKeys),
     planLineup(away,effYear,competitionType,preAwayRed,suspendedKeys)];
-  let adjLambdaHome = lambdaHome;
-  let adjLambdaAway = lambdaAway;
-  if (preHomeRed > 0) {
-    adjLambdaHome *= 0.86;
-    adjLambdaAway *= 1.14;
-  }
-  if (preAwayRed > 0) {
-    adjLambdaAway *= 0.86;
-    adjLambdaHome *= 1.14;
-  }
-
+  const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
+  const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
+  const [extraHome,extraAway]=exposure.extra;
   const baseRho = isKnockout ? -0.10 : -0.09;
-  const dcRho = absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
-  let [homeScore, awayScore] = sampleDixonColesScores(
-    adjLambdaHome,
-    adjLambdaAway,
-    dcRho
-  );
-  const penalties: PenaltyKick[] = [];
-  if(!fixed) for (const [attacker,red] of [[home,preAwayRed],[away,preHomeRed]] as const) {
-    if (Math.random() >= .10 + red*.20) continue;
-    const minute=1+Math.floor(Math.random()*90);
-    const side=attacker===home?0:1;
-    const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0);
-    kick.minute=minute;
-    penalties.push(kick);
-    if (kick.outcome==='scored') {
-      if (attacker===home) homeScore++; else awayScore++;
+  const dcRho = calibrated?(effYear<1960?0:-.12):absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
+  let [homeScore,awayScore]=sampleDixonColesScores(adjLambdaHome,adjLambdaAway,dcRho);
+  const penalties:PenaltyKick[]=[];
+  if(!fixed)for(const [side,attacker] of [home,away].entries()){
+    const sendOff=lineups[1-side].cards.find(c=>c.type==='RED'&&!c.secondYellow);
+    const times:number[]=[];
+    if(Math.random()<(calibrated?.13:.10)){
+      times.push(1+Math.floor(Math.random()*90));
+      if(calibrated&&Math.random()<.07) times.push(1+Math.floor(Math.random()*90));
+    }
+    if(sendOff&&Math.random()<.2&&!times.includes(sendOff.minute))times.push(sendOff.minute);
+    for(const minute of new Set(times)){
+      const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0);
+      penalties.push({...kick,minute});
+      if(kick.outcome==='scored'){
+        if(side===0)homeScore++;else awayScore++;
+      }
     }
   }
+  penalties.sort((a,b)=>a.minute!-b.minute!);
   if(fixed) [homeScore,awayScore]=fixed.regulation??fixed.score;
   const regulationHome = homeScore;
   const regulationAway = awayScore;
@@ -1277,19 +1285,27 @@ export function simulateMatch(
   let homePen: number | null = null;
   let awayPen: number | null = null;
   const shootout: PenaltyKick[] = [];
+  const pools:NonNullable<Match['shootoutPools']>=[];
+  let silverFirst:[number,number]|undefined;
+  const enterExtraTime=()=>lineups.forEach((p,i)=>extraTimeChange(p,i?away.id:home.id,effYear,competitionType));
   let decidedBy: MatchDeciderType = 'REGULAR';
   let replayScore: string | undefined;
   let overrideWinnerId: string | null = null;
 
   if (!fixed && !isKnockout && competitionType === 'WORLD_CUP' && (match.seeded1954 ?? (effYear === 1954 && !match.timelineGroup)) && match.stage === 'GROUP' && homeScore === awayScore) {
     wentToExtraTime = true;
-    homeScore += samplePoisson(lambdaHome / 3);
-    awayScore += samplePoisson(lambdaAway / 3);
+    enterExtraTime();
+    homeScore += samplePoisson(extraHome / 3);
+    awayScore += samplePoisson(extraAway / 3);
     decidedBy = 'AET';
   }
   if(fixed){
     [homeScore,awayScore]=fixed.score;
     wentToExtraTime=!decider.directKicks&&!!(fixed.regulation||fixed.kicks||fixed.replay||decider.groupExtra&&homeScore===awayScore);
+    if(wentToExtraTime){
+      enterExtraTime();
+      if(rules.knockoutDecider==='SILVER_GOAL')silverFirst=[0,0];
+    }
     if(decider.directLots&&fixed.lots&&homeScore===awayScore){
       decidedBy='LOTS';
       wentToExtraTime=true;
@@ -1305,49 +1321,51 @@ export function simulateMatch(
     }else if(wentToExtraTime) decidedBy=rules.knockoutDecider==='GOLDEN_GOAL'?'GOLDEN_GOAL':'AET';
   }else if (isKnockout && decider.margin(homeScore,awayScore)===0) {
     wentToExtraTime = !decider.directKicks;
+    if(wentToExtraTime)enterExtraTime();
     if(decider.directKicks){
-      [homePen,awayPen]=playShootout([home.id,away.id],lineups.map(p=>onPitch(p,90)),shootout);
+      [homePen,awayPen]=playShootout([home.id,away.id],lineups.map(p=>onPitch(p,90)),shootout,pools);
       decidedBy='PENS';
     }else if (rules.knockoutDecider === 'GOLDEN_GOAL') {
-      const etTotal = (lambdaHome + lambdaAway) * 0.30;
+      const etTotal = (extraHome + extraAway) * 0.30;
       const pGoalInEt = 1 - Math.exp(-etTotal);
       if (Math.random() < pGoalInEt) {
-        if (Math.random() < lambdaHome / Math.max(0.05, lambdaHome + lambdaAway)) {
+        if (Math.random() < extraHome / Math.max(0.05, extraHome + extraAway)) {
           homeScore += 1;
         } else {
           awayScore += 1;
         }
         decidedBy = 'GOLDEN_GOAL';
       } else {
-        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
+        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout,pools);
         homePen = hp;
         awayPen = ap;
         decidedBy = 'PENS';
       }
     } else if (rules.knockoutDecider === 'SILVER_GOAL') {
-      const h1 = samplePoisson(lambdaHome * 0.16);
-      const a1 = samplePoisson(lambdaAway * 0.16);
+      const h1 = samplePoisson(extraHome * 0.16);
+      const a1 = samplePoisson(extraAway * 0.16);
+      silverFirst=[h1,a1];
       homeScore += h1;
       awayScore += a1;
       if (decider.margin(homeScore,awayScore)!==0) {
         decidedBy = 'SILVER_GOAL';
       } else {
-        const h2 = samplePoisson(lambdaHome * 0.16);
-        const a2 = samplePoisson(lambdaAway * 0.16);
+        const h2 = samplePoisson(extraHome * 0.16);
+        const a2 = samplePoisson(extraAway * 0.16);
         homeScore += h2;
         awayScore += a2;
         if (decider.margin(homeScore,awayScore)!==0) {
           decidedBy = 'AET';
         } else {
-          const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
+          const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout,pools);
           homePen = hp;
           awayPen = ap;
           decidedBy = 'PENS';
         }
       }
     } else if (rules.knockoutDecider === 'REPLAY') {
-      const etH = samplePoisson(lambdaHome * 0.31);
-      const etA = samplePoisson(lambdaAway * 0.31);
+      const etH = samplePoisson(extraHome * 0.31);
+      const etA = samplePoisson(extraAway * 0.31);
       homeScore += etH;
       awayScore += etA;
       if (decider.margin(homeScore,awayScore)!==0) {
@@ -1362,14 +1380,14 @@ export function simulateMatch(
         overrideWinnerId = (rH===rA ? Math.random()<0.5 : rH>rA) ? home.id : away.id;
       }
     } else {
-      const etHome = samplePoisson(lambdaHome * 0.31);
-      const etAway = samplePoisson(lambdaAway * 0.31);
+      const etHome = samplePoisson(extraHome * 0.31);
+      const etAway = samplePoisson(extraAway * 0.31);
       homeScore += etHome;
       awayScore += etAway;
       if (decider.margin(homeScore,awayScore)!==0) {
         decidedBy = 'AET';
       } else {
-        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout);
+        const [hp, ap] = playShootout([home.id,away.id],lineups.map(p=>onPitch(p,120)),shootout,pools);
         homePen = hp;
         awayPen = ap;
         decidedBy = 'PENS';
@@ -1382,21 +1400,26 @@ export function simulateMatch(
     // Later victories cannot keep collecting points at an outdated expectation.
     liveGapCorrection: (home.elo-homeMatchElo)-(away.elo-awayMatchElo)
   };
-  const goals = generateMatchGoals(
-    home,
-    away,
-    regulationHome - penalties.filter(k=>k.teamId===home.id && k.outcome==="scored").length,
-    regulationAway - penalties.filter(k=>k.teamId===away.id && k.outcome==="scored").length,
-    false,
-    effYear,
-    competitionType, suspendedKeys
-  );
-  if (homeScore > regulationHome || awayScore > regulationAway) {
-    goals.push(...generateMatchGoals(home,away,homeScore-regulationHome,awayScore-regulationAway,false,effYear,competitionType,suspendedKeys)
-      .map(g=>({...g,minute:91+Math.floor(Math.random()*(decidedBy==='SILVER_GOAL'?15:30))})));
+  const goals:NonNullable<Match['goals']>=[];
+  const teams=[home,away];
+  for(const [side,team] of teams.entries()){
+    const regulation=side?regulationAway:regulationHome;
+    const open=regulation-penalties.filter(k=>k.teamId===team.id&&k.outcome==='scored').length;
+    const extra=(side?awayScore:homeScore)-regulation;
+    for(let n=-open;n<extra;n++){
+      const minute=n<0?exposure.minute(side):silverFirst?
+        (n<silverFirst[side]?91:106)+Math.floor(Math.random()*15):91+Math.floor(Math.random()*30);
+      const own=!fixed&&Math.random()<.017;
+      const available=onPitch(lineups[own?1-side:side],minute);
+      const scorer=own?available[Math.floor(Math.random()*available.length)]:pickWeightedPlayer(available,'SCORER');
+      const assist=!own&&Math.random()<.76?pickWeightedPlayer(available,'ASSISTER',scorer.name):undefined;
+      goals.push({teamId:team.id,minute,scorerName:scorer.name,scorerId:scorer.id,isReal:scorer.isReal,
+        isOwnGoal:own||undefined,responsibleTeamId:own?teams[1-side].id:undefined,assistName:assist?.name,assistId:assist?.id});
+    }
   }
   goals.push(...penalties.filter(k=>k.outcome==='scored').map(k=>({minute:k.minute!,scorerName:k.taker,scorerId:k.takerId,isReal:k.isReal,teamId:k.teamId,isPenalty:true})));
   goals.sort((a,b)=>a.minute-b.minute);
+  const duration=matchDuration({goals,decidedBy,wentToExtraTime});
   const stats = generateMatchStats(
     home,
     away,
@@ -1404,12 +1427,12 @@ export function simulateMatch(
     awayScore,
     effHome,
     effAway,
-    adjLambdaHome,
-    adjLambdaAway,
+    adjLambdaHome+extraHome*(duration-90)/90,
+    adjLambdaAway+extraAway*(duration-90)/90,
     effYear,
     goals,
     competitionType,
-    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, matchDuration({goals,decidedBy,wentToExtraTime}), lineups
+    { home: preHomeRed, away: preAwayRed }, [...penalties,...shootout], suspendedKeys, duration, lineups
   );
 
   const cards=lineups.flatMap(p=>p.cards).sort((a,b)=>a.minute-b.minute);
@@ -1461,6 +1484,11 @@ export function simulateMatch(
       homePen,
       awayPen,
       shootout,
+      shootoutPools:pools.length?pools:undefined,
+      matchModel:model,
+      strengthBreakdown:fixed&&match.strengthBreakdown?match.strengthBreakdown:[
+        {teamId:home.id,anchor:homeMatchElo,squad:effHomeBase-homeHostBonus-homePrestigeBonus-homeMatchElo,venue:homeHostBonus,effective:effHome,intensity:lambdaHome},
+        {teamId:away.id,anchor:awayMatchElo,squad:effAwayBase-awayHostBonus-awayPrestigeBonus-awayMatchElo,venue:awayHostBonus,effective:effAway,intensity:lambdaAway}],
       wentToExtraTime,
       decidedBy,
       replayScore,
@@ -10631,8 +10659,22 @@ export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournam
         if(!h||!a||h.points!==a.points||h.gf!==a.gf||h.ga!==a.ga||table.filter(r=>r.points===h.points).length!==2) continue;
         if(g.rankingShootout?.matchId===m.id) return g;
         const ids=[m.homeId,m.awayId];
-        const [home,away]=playShootout(ids,ids.map(id=>getSquadForNation(nations[id],t.year,t.type)),[]);
-        return {...g,rankingShootout:{matchId:m.id,home,away,winnerId:ids[Number(away>home)]}};
+        const kicks:PenaltyKick[]=[], pools:NonNullable<Match['shootoutPools']>=[];
+        const squads=ids.map(id=>{
+          const squad=getSquadForNation(nations[id],m.matchYear??t.year,t.type);
+          const appearances=m.stats?.lineups?.[id];
+          if(!appearances?.length)return squad; // A legacy score may have no lineup.
+          const players=appearances.filter(a=>a.off==null).map(a=>{
+            const known=squad.find(p=>p.id===a.playerId)??squad.find(p=>p.name===a.name);
+            return known??{id:a.playerId??id+'::'+a.name,name:a.name,position:'MF' as const,rating:65,isReal:false};
+          });
+          const keeper=appearances.find(a=>a.keeperFrom!=null&&a.off==null);
+          if(keeper)return players.map(p=>p.name===keeper.name?{...p,position:'GK' as const}:p);
+          if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
+          return players;
+        });
+        const [home,away]=playShootout(ids,squads,kicks,pools);
+        return {...g,rankingShootout:{matchId:m.id,home,away,kicks,pools,winnerId:ids[Number(away>home)]}};
       }
       return clean;
     }

@@ -29,7 +29,8 @@ export async function checkMatchday(server,createState) {
     for(let i=0;i<30;i++){
       const plan=planLineup(modern.nations.italy,2026,'WORLD_CUP',1);
       assert.equal(onPitch(plan,0).length,11);
-      assert.equal(onPitch(plan,120).length,10);
+      const short=plan.incidents.filter(e=>e.forcedExit&&!plan.incidents.some(s=>s.kind==='substitution'&&s.playerId===e.playerId)).length;
+      assert.equal(onPitch(plan,120).length,10-short);
       const dismissal=plan.cards.find(c=>c.type==='RED');
       assert.ok(!onPitch(plan,dismissal.minute).some(p=>p.name===dismissal.playerName));
       if(dismissal.secondYellow){
@@ -55,7 +56,7 @@ export async function checkMatchday(server,createState) {
       const active=(team,name,minute)=>stats.lineups[team].some(p=>p.name===name && p.on<=minute && (p.off??121)>minute);
       for(const shot of stats.savedShots) assert.ok(active(shot.teamId,shot.player,shot.minute));
       for(const goal of m.goals){
-        assert.ok(active(goal.teamId,goal.scorerName,goal.minute));
+        assert.ok(active(goal.responsibleTeamId??goal.teamId,goal.scorerName,goal.minute));
         if(goal.assistName) assert.ok(active(goal.teamId,goal.assistName,goal.minute));
       }
       for(const e of stats.incidents.filter(e=>e.kind==='wide'||e.kind==='corner')) assert.ok(active(e.teamId,e.player,e.minute));

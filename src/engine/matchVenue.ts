@@ -5,7 +5,7 @@ import type { Match, Nation, Stadium } from '../types';
 import { computeEnvironmentDeltaForVenue, getNationGeography } from '../data/geography';
 import { getActiveCustomStadiums, HISTORICAL_STADIUMS, pickStadiumForMatch, unconfirmedGround } from '../data/stadiums';
 
-export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: string[], year: number, strength: number) {
+export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: string[], year: number, strength: number, model=match.matchModel) {
   const home = nations[match.homeId!];
   const away = nations[match.awayId!];
   const qualifier = (!!match.leg&&!match.centralVenue) || match.stage === 'QUAL' || match.id.startsWith('UNL_') || (match.stage === 'QF' && match.matchday !== undefined && /^QF_(first_)?[0-3]$/.test(match.id));
@@ -39,7 +39,9 @@ export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: 
   const oceanicGroup = stadium.oceanicGroup ?? getNationGeography(nations[stadium.nationId] ?? venueNation).oceanicGroup;
   function effect(team: Nation) {
     const penalties = computeEnvironmentDeltaForVenue(team, {...stadium,oceanicGroup}, year, strength);
-    const crowd = stadium.nationId === team.id ? Math.round(strength * (qualifier ? 0.75 : 1)) : 0;
+    // Halfway to the training estimate of 140, without strengthening travel penalties.
+    const multiplier=model==='calibrated'?94/48:qualifier?.75:1;
+    const crowd = stadium.nationId === team.id ? Math.round(strength * multiplier) : 0;
     return {...penalties, crowd, net: crowd - penalties.totalPenalty};
   }
   return {stadium, home: effect(home), away: effect(away)};

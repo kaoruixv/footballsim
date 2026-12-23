@@ -163,6 +163,12 @@ const NAMEPOOL_CLIMATE_HINTS: Partial<Record<NamePoolId, { climate: ClimateZone;
   PACIFIC_CARIBBEAN: { climate: 'TROPICAL_HUMID', lat: 15.0, lng: -68.0 },
 };
 
+export function baseEvidence(nation:Nation){
+  if(GEO_OVERRIDES[nation.id])return 'association estimate';
+  if(baseLocations.has(nation.id))return 'modern venue proxy';
+  return nation.confederation!=='UEFA'&&NAMEPOOL_CLIMATE_HINTS[nation.namePool]?'regional name-pool proxy':'confederation proxy';
+}
+
 export function knownNationLocation(id: string): [number, number] | undefined {
   const profile = GEO_OVERRIDES[id];
   return profile && [profile.lng, profile.lat];

@@ -26,7 +26,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
       'Soft Ceiling (>1940 Elo): gains by highly rated teams and the opponent’s corresponding losses scale down together, preserving the match rating pool.',
       'Annual mean reversion: teams far above or below their era strength move gradually toward it every year. Pullback is mild inside the era band and stronger outside it, allowing alternate golden generations. Default annual strength drift is 60%. The band widens after 2026.',
       'Match rating expectation accounts for live Elo changes even when pitch strength is held near the tournament-start snapshot.',
-      'Squad quality contributes a maximum ±24 Elo, weighted by genuine recorded-player coverage. Synthetic placeholders cannot override historical team strength.',
+      'Squad quality contributes a maximum ±24 Elo, scaled by named player coverage in Classic and documented coverage in the experimental model. Synthetic placeholders cannot override historical team strength.',
       'Shootout results count as 0.75 (winner) / 0.25 (loser) in Expected vs. Actual.',
     ],
     liveSettingNote: (s) =>
@@ -83,7 +83,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     details:[
       'Scoreless xG = max(0.05, 0.65λ + 0.25u). With goals, xG = clamp(0.25, 6.4, min(0.88G + 0.35, 0.62λ + 0.92√G + 0.32u)). Round to two decimals.',
       'With a 200 point gap, λ = 1.5, two goals and both draws at 0.5, possession is '+possession(200,0.5)+'% and xG is '+estimatedXg(2,1.5,0.5).toFixed(2)+'.',
-      'Shots start at round(6.4λ + 0.08 × possession + 5u), with a floor for goals and penalty attempts. Shots on target include goals and saved penalties.',
+      'Shots start at round(6.4λ + 0.08 × possession + 8u − 3). Goals from shots and penalty attempts set the minimum. Own goals add no shots. Extra time uses match intensity and remaining players.',
       'Awarded scores count for official goals. Each performance metric uses only matches with that measurement. A dash means no sample.'
     ],
   },
@@ -105,7 +105,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     category: 'PLAYERS',
     name: 'Man of the Match (MOTM), Golden Boot & Golden Ball',
     range: 'MOTM: 6.0 – 9.9',
-    formula: 'Match rating starts at 6. Goals, assists, estimated saves, penalty stops and team defending contribute to the award. Goals conceded reduce the goalkeeper’s score.',
+    formula: 'Match rating starts at 6. Goals, assists, estimated saves, penalty stops and time-weighted team defending contribute to the award. Goals conceded reduce the goalkeeper’s score.',
     summary:
       'Players from both teams can earn Man of the Match. Keeper saves use opposing shots on target less goals conceded.',
     details: [

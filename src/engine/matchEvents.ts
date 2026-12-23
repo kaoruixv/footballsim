@@ -10,12 +10,13 @@ export function matchHighlights(match:Match) {
   for(const g of match.goals??[]) events.push({minute:g.minute,teamId:g.teamId,kind:'goal',
     label:g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal',player:g.scorerName,detail:g.assistName?'Assist · '+g.assistName:undefined});
   for(const c of match.cards??[]) events.push({minute:c.minute,teamId:c.teamId,kind:c.type==='RED'||c.secondYellow?'red':'yellow',
-    label:c.secondYellow?'Second yellow · Sent off':c.type==='RED'?'Red card':'Yellow card',player:c.playerName});
+    label:c.secondYellow?'Second yellow · Sent off':c.type==='RED'?'Red card':'Yellow card',player:c.playerName,detail:c.emergencyKeeper?'Emergency goalkeeper · '+c.emergencyKeeper:undefined});
   for(const k of match.penalties??[]) if(k.minute!==undefined&&k.outcome!=='scored')
     events.push({minute:k.minute,teamId:k.teamId,kind:'penalty',label:'Penalty '+k.outcome,player:k.taker,detail:k.outcome==='saved'?'Save · '+k.keeper:undefined});
   for(const s of match.stats?.savedShots??[]) events.push({...s,kind:'save',label:'Shot saved'});
   for(const e of match.stats?.incidents??[]) events.push({...e,label:e.kind==='substitution'?'Substitution':e.kind==='corner'?'Corner':e.kind==='injury'?'Injury':'Shot off target',
-    player:e.kind==='substitution'?e.replacement:e.player,detail:e.kind==='substitution'?'Off · '+e.player:undefined});
+    player:e.kind==='substitution'?e.replacement:e.player,detail:e.kind==='substitution'?'Off · '+e.player+(e.opportunity==='interval'?' · Interval':e.opportunity==='extra'?' · Extra change':''):
+      e.kind==='injury'&&e.forcedExit!==undefined?(e.forcedExit?'Forced off':'Continues')+(e.emergencyKeeper?' · Emergency goalkeeper · '+e.emergencyKeeper:''):undefined});
   return events.sort((a,b)=>a.minute-b.minute).map(e=>({
     ...e, text:[e.label,e.player,e.detail].filter(Boolean).join(' · '),
   }));
@@ -29,7 +30,7 @@ export function liveMatchStats(match:Match,minute:number,end:number) {
     const cards=(match.cards ?? []).filter(c=>c.teamId===id && c.minute<=minute);
     const kicks=(match.penalties ?? []).filter(k=>k.teamId===id && k.minute!==undefined && k.minute<=minute);
     const incidents=(stats.incidents ?? []).filter(e=>e.teamId===id && e.minute<=minute);
-    const onTarget=(match.goals ?? []).filter(g=>g.teamId===id && g.minute<=minute).length+
+    const onTarget=(match.goals ?? []).filter(g=>!g.isOwnGoal && g.teamId===id && g.minute<=minute).length+
       (stats.savedShots ?? []).filter(s=>s.teamId===id && s.minute<=minute).length+kicks.filter(k=>k.outcome==='saved').length;
     return complete ? [i?stats.awayShots:stats.homeShots,i?stats.awayShotsOnTarget:stats.homeShotsOnTarget,
       i?stats.awayCorners:stats.homeCorners,i?stats.awayYellows:stats.homeYellows,i?stats.awayReds:stats.homeReds]

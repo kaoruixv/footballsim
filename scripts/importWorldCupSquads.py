@@ -5,12 +5,7 @@ import csv, collections, pathlib, re, sys, unicodedata
 root=pathlib.Path(__file__).resolve().parents[1]
 src=root/'src/data'
 def read(path): return list(csv.DictReader(path.open()))
-def norm(name): return ''.join(c for c in unicodedata.normalize('NFKD',name.casefold()) if c.isalnum())
-codes={}
-for file in (src/'nations').glob('*.ts'):
-    if file.name=='historical.ts': continue
-    for id,code in re.findall(r"mkNation\('([^']+)',\s*'[^']+',\s*'([^']+)'",file.read_text()): codes[code]=id
-codes.update({'DEU':'germany','CSK':'czechoslovakia','DDR':'east_germany','SUN':'ussr','YUG':'yugoslavia','SCG':'serbia_montenegro','IDN':'dutch_east_indies','COD':'zaire','BGR':'bulgaria','CHE':'switzerland','DNK':'denmark','DZA':'algeria','HRV':'croatia','IRL':'ireland','NLD':'netherlands','PRT':'portugal','PRY':'paraguay','ROU':'romania','SAU':'saudi_arabia','SLV':'el_salvador','SVK':'slovakia','SVN':'slovenia','URY':'uruguay','TTO':'trinidad_tobago','ZAF':'south_africa','ARE':'uae','CRI':'costa_rica','HND':'honduras','GRC':'greece','HTI':'haiti','NGA':'nigeria','TUN':'tunisia','JPN':'japan','CZE':'czechia','CHN':'china','KOR':'south_korea','PRK':'north_korea','TUR':'turkey'})
+from worldCupAssociations import norm,codes
 existing=read(src/'player_database.csv')
 curated={(p['nationId'],norm(p['name'])) for p in existing if not p['id'].startswith('db_')}
 elo={r['id']:r for r in read(src/'elo_history.csv')}
@@ -21,7 +16,9 @@ for row in read(pathlib.Path(sys.argv[1])/'squads.csv'):
     if not nation:
         raise ValueError((row['team_code'],row['team_name'],nation))
     name=' '.join(x for x in [row['given_name'],row['family_name']] if x and x!='not applicable')
-    if (nation,norm(name)) in curated: continue
+    # These names match curated players from different generations.
+    namesakes={'P-28983','P-93110','P-29601','P-99521','P-81323'}
+    if row['player_id'] not in namesakes and (nation,norm(name)) in curated: continue
     y=int(row['tournament_id'].split('-')[1])
     data[nation,row['player_id'],name].append((y,row['position_code']))
 out=[]
