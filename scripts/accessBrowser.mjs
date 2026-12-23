@@ -166,9 +166,12 @@ try{
   const decrease=button('-50 Elo for American Samoa')
   const rating=decrease.locator('..').getByRole('status')
   const before=Number(await rating.innerText())
-  assert(before<900&&before>=800)
-  await decrease.click()
-  assert.equal(Number(await rating.innerText()),800)
+  assert(Math.abs(before-910)<=12)
+  // Exercise every decrement and one additional click after reaching the floor.
+  for(let i=1;i<=Math.ceil((before-800)/50)+1;i++){
+    await decrease.click()
+    assert.equal(Number(await rating.innerText()),Math.max(800,before-50*i))
+  }
   console.log('2027 low Elo edit respects the rating floor')
   const phone=await page({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
   await phone.goto(url,{waitUntil:'domcontentloaded'})

@@ -35,6 +35,30 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
   const [full,setFull]=useState(false);
   const allSaveTournaments=useMemo(()=>careerEditions(state),[state.tournaments,state.activeTournament,state.abandonedTournaments,state.ongoingTournaments]);
 
+  // Index only the current archive snapshot. A result edit replaces its edition.
+  const archive=useMemo(()=>{
+    const counts=new Map<Tournament,number>();
+    const byTeam=new Map<string,{t:Tournament;m:Match}[]>();
+    const played:{t:Tournament;m:Match}[]=[];
+    for(const t of allSaveTournaments){
+      let count=0;
+      for(const m of getAllTournamentMatches(t)){
+        if(!m.played) continue;
+        count++;
+        const entry={t,m};
+        played.push(entry);
+        for(const id of [m.homeId,m.awayId]){
+          if(!id) continue;
+          const list=byTeam.get(id)??[];
+          list.push(entry);
+          byTeam.set(id,list);
+        }
+      }
+      counts.set(t,count);
+    }
+    return {counts,byTeam,played};
+  },[allSaveTournaments]);
+
   const careerScorers = useMemo(() => {
     const map = new Map<
       string,
@@ -47,27 +71,25 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
       cur[field] += 1;
       map.set(key, cur);
     };
-    for (const t of allSaveTournaments) {
-      for (const m of getAllTournamentMatches(t)) {
-        if (!m.played || m.awardedScore) continue;
-        for (const g of m.goals ?? []) {
-          if(g.isOwnGoal) continue;
-          bump(g.teamId, g.scorerName, 'goals');
-          if (g.assistName) bump(g.teamId, g.assistName, 'assists');
-        }
-        if (m.stats?.manOfTheMatch?.teamId && m.stats.manOfTheMatch.name) {
-          bump(m.stats.manOfTheMatch.teamId, m.stats.manOfTheMatch.name, 'motm');
-        }
+    for (const {m} of archive.played) {
+      if (m.awardedScore) continue;
+      for (const g of m.goals ?? []) {
+        if(g.isOwnGoal) continue;
+        bump(g.teamId, g.scorerName, 'goals');
+        if (g.assistName) bump(g.teamId, g.assistName, 'assists');
+      }
+      if (m.stats?.manOfTheMatch?.teamId && m.stats.manOfTheMatch.name) {
+        bump(m.stats.manOfTheMatch.teamId, m.stats.manOfTheMatch.name, 'motm');
       }
     }
     return [...map.values()]
       .sort((a, b) => b.goals - a.goals || b.assists - a.assists || b.motm - a.motm)
       ;
-  }, [allSaveTournaments]);
+  }, [archive]);
 
   const term=playerSearch.trim().toLowerCase();
-  const players=careerScorers.map((p,i)=>({...p,rank:i+1})).filter(p=>
-    !term || [p.name,nations[p.nationId]?.name,nations[p.nationId]?.code].some(v=>v?.toLowerCase().includes(term)));
+  const players=useMemo(()=>careerScorers.map((p,i)=>({...p,rank:i+1})).filter(p=>
+    !term || [p.name,nations[p.nationId]?.name,nations[p.nationId]?.code].some(v=>v?.toLowerCase().includes(term))),[careerScorers,nations,term]);
   const pages=Math.max(1,Math.ceil(players.length/50));
   const current=Math.min(page,pages-1);
   const nationList = useMemo(
@@ -85,25 +107,23 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
     let wB = 0;
     let gfA = 0;
     let gfB = 0;
-    for (const t of allSaveTournaments) {
-      for (const m of getAllTournamentMatches(t)) {
-        if (!m.played || m.homeScore === null || m.awayScore === null) continue;
-        const isDirect = m.homeId === h2hHomeId && m.awayId === h2hAwayId;
-        const isFlipped = m.homeId === h2hAwayId && m.awayId === h2hHomeId;
-        if (!isDirect && !isFlipped) continue;
-        meetings.push({ t, m });
-        const sA = isDirect ? m.homeScore : m.awayScore;
-        const sB = isDirect ? m.awayScore : m.homeScore;
-        gfA += sA;
-        gfB += sB;
-        if (sA > sB) wA++;
-        else if (sB > sA) wB++;
-        else d++;
-      }
+    for (const {t,m} of archive.byTeam.get(h2hHomeId)??[]) {
+      if (!m.played || m.homeScore === null || m.awayScore === null) continue;
+      const isDirect = m.homeId === h2hHomeId && m.awayId === h2hAwayId;
+      const isFlipped = m.homeId === h2hAwayId && m.awayId === h2hHomeId;
+      if (!isDirect && !isFlipped) continue;
+      meetings.push({ t, m });
+      const sA = isDirect ? m.homeScore : m.awayScore;
+      const sB = isDirect ? m.awayScore : m.homeScore;
+      gfA += sA;
+      gfB += sB;
+      if (sA > sB) wA++;
+      else if (sB > sA) wB++;
+      else d++;
     }
     meetings.sort((a, b) => (b.m.matchYear ?? b.t.year) - (a.m.matchYear ?? a.t.year));
     return { meetings, wA, d, wB, gfA, gfB };
-  }, [allSaveTournaments, h2hHomeId, h2hAwayId]);
+  }, [archive, h2hHomeId, h2hAwayId]);
 
   const availableTypes = useMemo(() => {
     const set = new Set<CompetitionType>();
@@ -335,7 +355,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
               const hostIds = getTournamentHostIds(t);
               const champ = t.championId ? nations[t.championId] : null;
               const runnerUp = t.runnerUpId ? nations[t.runnerUpId] : null;
-              const totalMatches = getAllTournamentMatches(t, true).filter(m=>m.played).length;
+              const totalMatches = archive.counts.get(t)??0;
 
               return (
                 <div

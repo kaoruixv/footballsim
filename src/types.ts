@@ -225,6 +225,7 @@ export interface CompletedQualRound {
 }
 
 export interface HostBidRound {
+  lot?: {tiedBidIds:string[]; selectedBidId:string; purpose:'winner'|'elimination'};
   round: number;
   votes: {
     nationId: string;

@@ -397,10 +397,21 @@ export function runHostVote(
       .sort((a, b) => b.votes - a.votes);
 
     const totalVotes = sorted.reduce((s, x) => s + x.votes, 0);
-    if (sorted[0].votes > totalVotes / 2 || remaining.length === 2) {
+    const final=sorted[0].votes > totalVotes / 2 || remaining.length === 2;
+    const target=final?0:sorted.length-1;
+    const tied=sorted.filter(v=>v.votes===sorted[target].votes);
+    let lot:HostBidRound['lot'];
+    if(tied.length>1){
+      const selected=tied[Math.floor(simulationRandom()*tied.length)];
+      lot={purpose:final?'winner':'elimination',tiedBidIds:tied.map(v=>v.bidId),selectedBidId:selected.bidId};
+      // Preserve the legacy display convention of winner first and elimination last.
+      sorted.splice(sorted.indexOf(selected),1);
+      sorted.splice(target,0,selected);
+    }
+    if (final) {
       winnerOpt = remaining.find((o) => o.id === sorted[0].bidId) ?? remaining[0];
       rounds.push({
-        round: roundNum,
+        round: roundNum, lot,
         votes: sorted,
       });
       break;
@@ -408,7 +419,7 @@ export function runHostVote(
 
     const eliminatedBidId = sorted[sorted.length - 1].bidId;
     rounds.push({
-      round: roundNum,
+      round: roundNum, lot,
       votes: sorted.map((v) => ({
         ...v,
         eliminated: v.bidId === eliminatedBidId,
@@ -470,6 +481,9 @@ export function runHostVote(
     }),
     rounds,
     wasHistoricalOutcome,
-    summary,
+    summary:summary+rounds.filter(r=>r.lot).map(r=>{
+      const selected=r.votes.find(v=>v.bidId===r.lot!.selectedBidId)!;
+      return ` Round ${r.round} tie decided by lot. ${selected.label} ${r.lot!.purpose==='winner'?'won':'was eliminated'}.`;
+    }).join(''),
   };
 }

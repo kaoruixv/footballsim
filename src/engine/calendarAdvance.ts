@@ -7,7 +7,7 @@ import {wartimeCancellation} from './wartime';
 import {editionKey} from './editionCalendar';
 import {getScheduledActivitiesForYear,isCompetitionEnabledInSettings,resolveWorldCupSizeForYear} from './schedule';
 import {computeAnnualPlayerRatingUpdates} from './squads';
-import {createCustomTournamentFromTemplate,completeEdition,applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear} from './simulator';
+import {createCustomTournamentFromTemplate,completeEdition,applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,createEdition,competitionSupportsQualifiersInYear} from './simulator';
 
 export const processEventsUpToYear = (draft: TimelineState, targetYear: number): TimelineState => {
   const previousYear = draft.lastDriftYear ?? draft.currentYear;
@@ -109,19 +109,21 @@ export function calendar(cur:TimelineState,y:number,allEnabled=false){
   return calendarPlan(cur,y,allEnabled).filter(a=>!a.reason).map(a=>a.type);
 }
 
-export function advanceSeason(input:TimelineState){
+type SeasonProgress=(activity:string,played:number)=>void;
+
+export function advanceSeason(input:TimelineState,progress?:SeasonProgress){
   const y=input.currentYear;
   if(input.activeTournament||input.ongoingTournaments?.length||!input.forward||y>=input.forward.end)
     throw new Error('Cannot advance this timeline.');
-  const next=runSeason(input,()=>simulateCalendarYear(input,input.forward?.allEnabled));
+  const next=runSeason(input,()=>simulateCalendarYear(input,input.forward?.allEnabled,progress));
   return {...next,forward:next.currentYear===input.forward.end?undefined:input.forward};
 }
 
-export function simulateCalendarYear(input:TimelineState, allEnabled=false):TimelineState {
+export function simulateCalendarYear(input:TimelineState, allEnabled=false,progress?:SeasonProgress):TimelineState {
   return continueTimeline(input,prev=>{
     const y=prev.currentYear;
     const cur=processEventsUpToYear(prev,y);
-    return withWorld(cur,()=>runCalendar(cur,y,allEnabled));
+    return withWorld(cur,()=>runCalendar(cur,y,allEnabled,false,progress));
   });
 }
 
@@ -135,7 +137,7 @@ export function simulateBackgroundYears(draft:TimelineState,fromYear:number,toYe
   return cur;
 }
 
-function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnly=false){
+function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnly=false,progress?:SeasonProgress){
 
   for(const activity of calendarPlan(cur,y,allEnabled,backgroundOnly?true:cur.forward?.background)){
     if(activity.reason || backgroundOnly && activity.enabled) continue;
@@ -148,31 +150,25 @@ function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnl
         ? resolveWorldCupSizeForYear(y, activeCount, cur.settings)
         : undefined;
     const template=cur.customTemplates?.find(x=>x.id===activity.customTemplateId);
-    function custom(){
-      if(!template) return null;
-      const t=createCustomTournamentFromTemplate(y,template,cur.nations,cur.settings,cur.tournaments);
-      return completeEdition(t,cur.nations,cur.settings,cur.tournaments);
-    }
-    const res = comp==='CUSTOM'?custom():runFullTournamentInstant(
-      y,
-      comp,
-      cur.nations,
-      cur.settings,
-      undefined,
-      competitionSupportsQualifiersInYear(comp, y),
-      recentHosts,
-      competitionMode(cur,comp,y,'SEEDED_POTS'),
-      explicitSz,
-      [],
-      cur.tournaments,activity.editionId
-    );
+    const res=withWorld(cur,()=>{
+      const t=comp==='CUSTOM'
+        ? template?createCustomTournamentFromTemplate(y,template,cur.nations,cur.settings,cur.tournaments):null
+        : createEdition({year:y,type:comp,nations:cur.nations,settings:cur.settings,
+          withQualifications:competitionSupportsQualifiersInYear(comp,y),recentHostIds:recentHosts,
+          drawMode:competitionMode(cur,comp,y,'SEEDED_POTS'),explicitSize:explicitSz,guestIds:[],
+          completedTournaments:cur.tournaments,editionId:activity.editionId});
+      if(!t) return null;
+      progress?.(t.name,0);
+      return completeEdition(t,cur.nations,cur.settings,cur.tournaments,
+        progress?played=>progress(t.name,played):undefined);
+    });
     if(!res){
       if(backgroundOnly) continue;
       cur={...cur,chronicle:[...cur.chronicle,{id:'skip_'+activity.key,year:y,kind:'MILESTONE',
         title:(activity.customName??comp)+' skipped',summary:'No complete tournament could be generated with the available field and rules.'}]};
       continue;
     }
-    cur=recordEdition(cur,res.tournament,res.updatedNations,enabledInCal);
+    cur=recordEdition({...cur,customStadiums:res.allCustomStadiums},res.tournament,res.updatedNations,enabledInCal);
   }
   return backgroundOnly?cur:processEventsUpToYear({...cur,currentYear:y+1},y+1);
 }

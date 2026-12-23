@@ -18,15 +18,11 @@ import { TournamentView } from './components/TournamentView';
 import { HostVotingView } from './components/HostVotingView';
 import { TimelineView } from './components/TimelineView';
 import { WorldRankingsView } from './components/WorldRankingsView';
-import { WorldEditorView } from './components/WorldEditorView';
-import { MetricsGuideView } from './components/MetricsGuideView';
 import { ScenarioModal } from './components/ScenarioModal';
 import { StartPage } from './components/StartPage';
 import { NationModal } from './components/NationModal';
 import { TournamentArchiveModal } from './components/TournamentArchiveModal';
-import { ArchiveGamesView } from './components/ArchiveGamesView';
 import { UpdateLogModal } from './components/UpdateLogModal';
-import { WorldMapView } from './components/WorldMapView';
 import {
   CustomTournamentModal,
   loadGlobalCustomTemplates,
@@ -77,6 +73,13 @@ import {
 } from './engine/schedule';
 import { getHistoricalQualifyingDraw, getHistoricalFinalsDraw } from './data/historicalDraws';
 import { createCustomYearState } from './engine/worldBuilder';
+
+import {deferredView} from './components/deferredView';
+
+const WorldMapView=deferredView(()=>import('./components/WorldMapView').then(m=>m.WorldMapView));
+const MetricsGuideView=deferredView(()=>import('./components/MetricsGuideView').then(m=>m.MetricsGuideView));
+const WorldEditorView=deferredView(()=>import('./components/WorldEditorView').then(m=>m.WorldEditorView));
+const ArchiveGamesView=deferredView(()=>import('./components/ArchiveGamesView').then(m=>m.ArchiveGamesView));
 
 function downloadText(filename: string, content: string, mime = 'text/plain') {
   const blob = new Blob([content], { type: mime });
@@ -271,7 +274,7 @@ export default function App() {
     hostIdOrIds?: string | string[],
     size?: TournamentSize | 'AUTO',
     withQualifications = false,
-    _hostVote?: HostVoteResult,
+    hostVote?: HostVoteResult,
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
@@ -291,15 +294,14 @@ export default function App() {
         drawMode,
         explicitSize,
         guestIds,
-        withEvents.tournaments
+        withEvents.tournaments, undefined, hostVote
       ); } catch(error) {showToast(String(error)); return prev;}
       if (!res) {
         showToast('Not enough active nations for this competition.');
         return withEvents;
       }
       const { tournament, updatedNations } = res;
-      const exp = prepareVenues(withEvents,tournament,updatedNations);
-      const recordedState=recordEdition({...withEvents,customStadiums:exp.allCustomStadiums,
+      const recordedState=recordEdition({...withEvents,customStadiums:res.allCustomStadiums,
         activeTournament:null},tournament,updatedNations);
       showToast(`${tournament.year}: ${tournament.headline}`);
       return recordedState;

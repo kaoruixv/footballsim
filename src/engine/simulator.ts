@@ -1,6 +1,6 @@
 import {createFixtureEngine} from './fixtures';
 export {knockoutStages,type FixtureCommand} from './fixtures';
-import {simulationRandom,simulationId,simulationRules} from './simulationContext';
+import {simulationRandom,simulationId,simulationRules,withWorld} from './simulationContext';
 import {scoringExposure} from './scoringExposure';
 import {secondCopa59} from '../data/historical/continentalDraws';
 import {registered,cancellation,ecuador59} from './editionCalendar';
@@ -53,7 +53,7 @@ import {
 } from '../data/historicalDraws';
 import { getHistoricalHostIds } from '../data/historicalHosts';
 import { drawInvitationHost, selectEarlyInvitedParticipants } from '../data/geography';
-import { getStadiumDisplayName } from '../data/stadiums';
+import { getStadiumDisplayName, getActiveCustomStadiums, ensureHostExpansionStadiums } from '../data/stadiums';
 import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
 import {
   computeNationPrestige,
@@ -72,7 +72,7 @@ import {
 import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
-import { estimatedSkill, extraTimeChange, kickOrder, pickWeightedPlayer, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
+import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, pickWeightedPlayer, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
   attachPotMeta,
@@ -1106,8 +1106,10 @@ export function simulateMatch(
   const awayMatchElo = getMatchStrengthElo(away);
 
   // Squad-strength residual impact (±24 Elo max) relative to Elo baseline + positional GK/DF/FW/MF profile
-  const computeSquadProfile = (nat: Nation) => {
-    const sq = getSquadForNation(nat, effYear, competitionType, undefined, suspendedKeys);
+  // Only share selection within this match. The next match may have different bans or ratings.
+  const roster=(nat:Nation)=>getSquadForNation(nat,effYear,competitionType,undefined,suspendedKeys);
+  const homeRoster=roster(home), awayRoster=roster(away);
+  const computeSquadProfile = (sq:Readonly<typeof homeRoster>) => {
     if (sq.length < 7) return null;
     const top11 = [...sq].sort((a, b) => b.rating - a.rating).slice(0, 11);
     const overall = top11.reduce((s, pl) => s + pl.rating, 0) / top11.length;
@@ -1131,8 +1133,8 @@ export function simulateMatch(
       defenseTilt: defense - overall,
     };
   };
-  const hProf = model==="neutral"?null:computeSquadProfile(home);
-  const aProf = model==="neutral"?null:computeSquadProfile(away);
+  const hProf = model==="neutral"?null:computeSquadProfile(homeRoster);
+  const aProf = model==="neutral"?null:computeSquadProfile(awayRoster);
   const blendStrength = (elo:number, profile:typeof hProf) =>
     elo + (profile ? squadEloAdjustment(elo, profile.overall, profile.coverage) : 0);
   const effHomeBase = blendStrength(homeMatchElo,hProf) + homeHostBonus + homePrestigeBonus;
@@ -1255,8 +1257,8 @@ export function simulateMatch(
 
   const preHomeRed = simulationRandom() < 0.015 ? 1 : 0;
   const preAwayRed = simulationRandom() < 0.015 ? 1 : 0;
-  const lineups=[planLineup(home,effYear,competitionType,preHomeRed,suspendedKeys),
-    planLineup(away,effYear,competitionType,preAwayRed,suspendedKeys)];
+  const lineups=[planLineup(home,effYear,competitionType,preHomeRed,suspendedKeys,homeRoster),
+    planLineup(away,effYear,competitionType,preAwayRed,suspendedKeys,awayRoster)];
   const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
   const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
   const [extraHome,extraAway]=exposure.extra;
@@ -3285,6 +3287,12 @@ export function createTournament(
     austriaWithdraws, chosenField, pinnedFormat, leagueFormatYear, second
   );
   if (!t) return null;
+  // Some recorded stages lock the host even when the setup screen held an earlier vote.
+  if(t.hostVote){
+    const hosts=getTournamentHostIds(t);
+    const winners=t.hostVote.winnerIds??[t.hostVote.winnerId];
+    if(hosts.length!==winners.length||winners.some(id=>!hosts.includes(id))) t.hostVote=undefined;
+  }
   if (type === 'WORLD_CUP' && year === 1938 && drawMode === 'HISTORICAL_DRAW') t.austriaWithdraws = austriaWithdraws;
   if (!withQualifications && type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
     const entrant = enforced.some(d=>d.team==='yugoslavia') ? 'denmark' : 'yugoslavia';
@@ -3569,6 +3577,10 @@ function createTournamentImpl(
   const validPreferred = rawPreferred;
   if (hostVote && (hostVote.year !== year || hostVote.competition !== type ||
     !qualified(hostVote.winnerIds ?? [hostVote.winnerId]))) hostVote = undefined;
+  if(hostVote && validPreferred.length){
+    const winners=hostVote.winnerIds??[hostVote.winnerId];
+    if(winners.length!==validPreferred.length||winners.some(id=>!validPreferred.includes(id))) hostVote=undefined;
+  }
   const eligibleBidWinner = () => runHostVote(year,type,nations,recentHostIds,historicalDrift,
     undefined,undefined,disableWw2,bidSize);
 
@@ -3580,7 +3592,7 @@ function createTournamentImpl(
         : null;
 
     if (drawMode === 'TIMELINE') {
-      const vote = hostVote ?? eligibleBidWinner();
+      const vote = hostVote ?? (validPreferred.length ? undefined : eligibleBidWinner());
       hostVote = vote ?? undefined;
       const host = validPreferred[0] ?? vote?.winnerId;
       if (!host) return null;
@@ -4005,6 +4017,7 @@ function createTournamentImpl(
 
   let resolvedVote = hostVote;
   let hostIds = [...new Set(validPreferred)].slice(0,teamCount);
+  if(!hostIds.length && hostVote) hostIds=[...(hostVote.winnerIds??[hostVote.winnerId])];
   let invitationHostMode:Tournament['invitationHostMode'];
   if(drawMode==='INVITATIONS'){
     const voted=hostVote?.year===year&&hostVote.competition===type?
@@ -12261,9 +12274,9 @@ export function runFullTournamentInstant(
   drawMode: DrawMode = 'SEEDED_POTS',
   explicitSize?: TournamentSize | 'AUTO',
   guestIds: string[] = [],
-  completedTournaments: Tournament[] = [], editionId?:string
-): { tournament: Tournament; updatedNations: Record<string, Nation> } | null {
-  const t=createEdition({year,type,nations,settings,preferredHostIdOrIds,withQualifications,
+  completedTournaments: Tournament[] = [], editionId?:string, hostVote?:HostVoteResult
+) {
+  const t=createEdition({year,type,nations,settings,preferredHostIdOrIds,withQualifications,hostVote,
     recentHostIds,drawMode,explicitSize,guestIds,completedTournaments,editionId});
   return completeEdition(t,nations,settings,completedTournaments);
 }
@@ -12314,13 +12327,22 @@ export function createEdition({year,type,nations,settings,preferredHostIdOrIds,w
 }
 
 export function completeEdition(t:Tournament|null,nations:TimelineState['nations'],settings:SimSettings,
-  completedTournaments:Tournament[]){
+  completedTournaments:Tournament[],onProgress?:(played:number)=>void){
   if (!t) return null;
 
-  const {updatedTournament:tournament,updatedNations}=runFixtures(t,nations,settings,{mode:'instant',history:completedTournaments});
+  const world={settings:{...settings,tiebreakerOverride:simulationRules()?.ranking??activeTiebreakerOverride},
+    customStadiums:getActiveCustomStadiums(),playerRatingOffsets:getActivePlayerRatingOffsets()};
+  const {allCustomStadiums}=withWorld(world,()=>prepareVenues({...world,nations},t));
+  const result=withWorld({...world,customStadiums:allCustomStadiums},()=>
+    runFixtures(t,nations,settings,{mode:'instant',history:completedTournaments,onProgress}));
+  const {updatedTournament:tournament,updatedNations}=result;
   if(tournament.status!=='FINISHED') return null;
   creditTitle(tournament,updatedNations);
-  return {tournament,updatedNations};
+  return {tournament,updatedNations,allCustomStadiums};
+}
+
+export function prepareVenues(state:Pick<TimelineState,'nations'|'customStadiums'>,t:Tournament,nations=state.nations){
+  return ensureHostExpansionStadiums(getTournamentHostIds(t),t.type,t.year,t.teamCount,nations,state.customStadiums??[]);
 }
 
 export function exportChronicleMarkdown(state: TimelineState): string {

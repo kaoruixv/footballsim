@@ -5,6 +5,7 @@ import {clampElo} from '../data/historicalStrengths';
 const modes=['group','day','zone','all','window','instant','round','playoffs'] as const;
 export type FixtureCommand={
   mode:typeof modes[number];
+  onProgress?:(played:number)=>void;
   zone?:number; group?:number; id?:string; day?:number; maxYear?:number; history?:Tournament[];
 };
 export const knockoutStages:Match['stage'][]=['R128','R64','R32','R16','QF','SF','THIRD','FINAL'];
@@ -112,7 +113,7 @@ export function createFixtureEngine({
     }
     function commit(m:Match,g?:TournamentGroup,conf?:Confederation){
       const result=playFixture(t,m,nations,settings,g,conf);
-      if(result.match.played) playedCount++;
+      if(result.match.played){playedCount++;cmd.onProgress?.(playedCount)}
       t=result.t;
       return result.match;
     }

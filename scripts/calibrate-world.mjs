@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {fork} from 'node:child_process';
+import {execFileSync,fork} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
@@ -44,6 +44,10 @@ async function simulateSlice(shard) {
     for (const [index,record] of records.entries()) {
       if(index%4!==shard) continue;
       const [date,h,a,host,city,kind,competition,stage,hg,ag,et]=record;
+      assert.equal(competition==='FRIENDLY',kind==='Friendly');
+      const preset=competition==='FRIENDLY'?'WORLD_CUP':competition;
+      const finals=kind.startsWith('World Cup ');
+      const regulation=finals?(et?'Draw inferred, goals unavailable':'Score available'):'Recorded score, regulation unverified';
       const year=Number(date.slice(0,4)),decade=year-year%10;
       const epoch=EPOCH_YEARS.findLastIndex(e=>e<year);
       assert.ok(epoch>=0 && h!==a);
@@ -55,7 +59,7 @@ async function simulateSlice(shard) {
         assert.ok(Number.isFinite(nations[id].elo));
       }
       const conf=getEffectiveConfederation(nations[h],year);
-      const row={year,decade,kind,competition,h,a,region:conf,other:getEffectiveConfederation(nations[a],year),
+      const row={year,decade,kind,competition,preset,stage,regulation,h,a,region:conf,other:getEffectiveConfederation(nations[a],year),
         adv:Number(host===h)-Number(host===a),gap:nations[h].elo-nations[a].elo,y:et ? 1 : outcome(hg,ag),goals:hg+ag};
       rows.push(row);
       if(year<1920) continue;
@@ -77,7 +81,7 @@ async function simulateSlice(shard) {
         const options={...settings,matchModel:'classic',hostAdvantage:model==='engine'?settings.hostAdvantage:96};
         const tally=[0,0,0];let goals=0;
         for(let n=0;n<trials;n++) {
-          const {updatedMatch:m}=withWorld(world,()=>simulateMatch(fixture,nations,[host],year,options,ko,competition));
+          const {updatedMatch:m}=withWorld(world,()=>simulateMatch(fixture,nations,[host],year,options,ko,preset));
           assert.ok(m.played && Number.isInteger(m.homeScore) && Number.isInteger(m.awayScore));
           tally[m.wentToExtraTime ? 1 : outcome(m.homeScore,m.awayScore)]++;
           goals+=m.homeScore+m.awayScore;
@@ -118,11 +122,21 @@ if(process.send) {
   }
   const n=x=>x.toFixed(3);
   console.log('# Worldwide calibration results\n');
+  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+  let version='unversioned source',dirty='';
+  try {
+    version=git('rev-parse','HEAD');
+    dirty=git('status','--porcelain','--','src','scripts','package-lock.json');
+  }catch{ /* The standalone source archive still reports input checksums. */ }
+  console.log('Game revision `'+version+'`'+(dirty?' with local changes':'')+' · benchmark 2.\n');
+  console.log('The forecast covers 90 minutes. World Cup extra-time flags establish a regulation draw. Other ledgers supply recorded scores that may include extra time. Goal comparisons retain the original exclusions for knockouts and 1954 World Cup groups.\n');
+  console.log('Each decade uses earlier training dates only. Repeated runs on these same test decades are regression checks. Reserve new dates or competitions for independent tuning decisions.\n');
   console.log('Classic · records through '+records.at(-1)[0]+' · Node '+process.version+' · '+process.platform+' '+process.arch+' · LCG v1, seed (row index + 7) × 2654435761.\n');
   console.log('SHA-256 checksums for reproducibility\n');
   for(const file of ['scripts/fixtures/calibration-world.jsonl','src/data/elo_history.csv','src/data/player_database.csv',
     'src/data/historical/worldCupSquadPlayers.csv','src/data/historical/extraSquadPlayers.csv','src/data/historical/playerEvidence.json',
-    'src/data/modernGrounds.json','src/data/stadiums.ts','package-lock.json','scripts/calibrate-world.mjs'])
+    'src/data/modernGrounds.json','src/data/stadiums.ts','src/engine/simulator.ts','src/engine/squads.ts',
+    'scripts/prepare-world-calibration.py','package-lock.json','scripts/calibrate-world.mjs'])
     console.log('- '+file+' `'+digest(file)+'`');
   console.log('');
   console.log(held.length+' test fixtures, '+new Set(held.flatMap(m=>[m.h,m.a])).size+' teams, '+trials+
@@ -150,8 +164,18 @@ if(process.send) {
   };
   table([['All',held],...split(m=>m.decade+'s')]);
   table(split(m=>m.region));
+  console.log('## Match category\n');
   table(split(m=>m.kind));
+  console.log('## Competition identity\n');
   table(split(m=>m.competition));
+  console.log('## Regulation evidence\n');
+  table(split(m=>m.regulation));
+  console.log('## Model preset by match category and stage\n');
+  table(split(m=>m.kind+' · '+m.preset+' / '+m.stage));
+  console.log('## Legacy model presets\n');
+  console.log('The WORLD_CUP preset includes friendlies, qualifiers and finals. Friendlies use the group match model. This table preserves the original aggregation for comparison.\n');
+  table(split(m=>m.preset));
+  console.log('## Venue and strength\n');
   table([...split(m=>m.adv===0 ? 'Neutral' : 'Host is a participant'),...split(m=>m.region===m.other ? 'Same region' : 'Cross-region'),
     ...split(m=>Math.abs(m.gap)<100 ? 'Elo gap under 100' : Math.abs(m.gap)<300 ? 'Elo gap 100–299' : 'Elo gap 300+')]);
   const hosts=held.filter(m=>m.adv);

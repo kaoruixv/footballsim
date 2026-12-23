@@ -16,9 +16,22 @@ type Props={
   close:(notice?:string)=>void;
 };
 
+function Activity({detail}:{detail:string}){
+  const [started]=useState(()=>performance.now());
+  const [elapsed,setElapsed]=useState(0);
+  useEffect(()=>{
+    const timer=setInterval(()=>setElapsed(performance.now()-started),200);
+    return ()=>clearInterval(timer);
+  },[started]);
+  return <p className="text-sm text-muted" data-forward-activity>{detail} · {(elapsed/1000).toFixed(1)} s elapsed</p>;
+}
+
 export function FastForward({state,checkpoint,saving,error,close}:Props){
 
   const worker=useRef<Worker|null>(null);
+  const committing=useRef(false);
+  const pause=useRef(false);
+  const [detail,setDetail]=useState('');
   const [running,setRunning]=useState(false);
   const [allEnabled,setAll]=useState(state.forward?.allEnabled??false);
   const [background,setBackground]=useState(state.forward?.background??state.settings.autoSimDisabledToArchive!==false);
@@ -38,8 +51,23 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
     setRunning(false);
   }
 
+  async function saveYear(next:TimelineState){
+    committing.current=true;
+    try{
+      const saved=await checkpoint(next);
+      if(!saved||pause.current){
+        stop();
+        close();
+        return false;
+      }
+      return true;
+    }finally{committing.current=false}
+  }
+
   async function run(){
     if(worker.current||blocked.length||error||saving) return;
+    pause.current=false;
+    setDetail('Preparing calendar');
     setRunning(true);
     setProblem('');
     try{
@@ -51,16 +79,27 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
       let last=state;
       if(!last.forward){
         last=runCommand(last,prev=>({...prev,forward:{start,end,allEnabled,background,seed:Math.floor(simulationRandom()*4294967296)}}));
-        if(!await checkpoint(last)){stop();close();return}
+        if(!await saveYear(last)) return;
       }
       if(worker.current!==w) return;
       w.onmessage=async({data})=>{
         if(worker.current!==w) return;
         if(data.error) return fail(data.error);
+        if(data.progress){
+          setDetail(data.progress.activity+' · '+data.progress.played+' fixtures played');
+          return;
+        }
         try{
-          const next:TimelineState={...data.body,tournaments:[...last.tournaments,...data.added.map((part:string)=>JSON.parse(part))]};
+          const tournaments=[...last.tournaments];
+          for(const part of data.added){
+            tournaments.push(JSON.parse(part));
+            if(part.length>500000) await new Promise(resolve=>setTimeout(resolve,0));
+            if(worker.current!==w) return;
+          }
+          const next:TimelineState={...data.body,tournaments};
           if(next.currentYear!==last.currentYear+1) throw new Error('Unexpected season.');
-          if(!await checkpoint(next)){stop();close();return}
+          if(!await saveYear(next)) return;
+          setDetail('Updating calendar');
           last=next;
           if(worker.current!==w) return;
           if(!next.forward){
@@ -70,7 +109,8 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         }catch(e){fail(String(e))}
       };
       w.postMessage({initial:{...last,tournaments:[]}});
-      for(const t of last.tournaments){
+      for(const [index,t] of last.tournaments.entries()){
+        setDetail('Loading archive · '+(index+1)+' / '+last.tournaments.length);
         if(worker.current!==w) return;
         w.postMessage({edition:JSON.stringify(t)});
         await new Promise(resolve=>setTimeout(resolve,0));
@@ -79,7 +119,11 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
     }catch(e){stop();setProblem(String(e))}
   }
   function exit(){
-    if(saving) return;
+    if(committing.current){
+      pause.current=true;
+      setDetail('Pausing after this save');
+      return;
+    }
     stop();
     close();
   }
@@ -92,6 +136,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         start===end?<p>You’ve reached the last supported year.</p>:<>
         <progress aria-label="Years completed" className="w-full" value={state.currentYear-start} max={end-start}/>
         <p role="status">{running?(saving?'Saving checkpoint…':'Simulating '+state.currentYear+'…'):state.forward?'Paused at '+state.currentYear:'Review the upcoming calendar.'} Each year saves before the next begins.</p>
+        {running&&<Activity detail={detail}/>}
         {!running&&<fieldset disabled={!!state.forward} className="space-y-2">
           <legend>Calendar coverage</legend>
           <label className="block"><input type="checkbox" checked={allEnabled} onChange={e=>setAll(e.target.checked)}/> All enabled cups and custom templates</label>
@@ -112,7 +157,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         {error&&<p role="alert">Resolve the save warning before advancing.</p>}
         {!running&&<button className="fm-btn fm-btn-primary" disabled={saving||!!error} onClick={run}>{state.forward?'Resume':'Start fast-forward'}</button>}
       </>}
-      <button data-initial-focus className="fm-btn" disabled={saving} onClick={exit}>{running?<><Pause size={16}/>Pause at checkpoint</>:'Back to timeline'}</button>
+      <button data-initial-focus className="fm-btn" onClick={exit}>{running?<><Pause size={16}/>Pause at checkpoint</>:'Back to timeline'}</button>
     </div>
   </Modal>;
 }

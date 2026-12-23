@@ -22,6 +22,10 @@ export const NEWGEN_START_YEAR = 2027;
 
 let activePlayerRatingOffsets: Record<string, number> = {};
 
+export function getActivePlayerRatingOffsets(){
+  return simulationRules()?.ratings ?? activePlayerRatingOffsets;
+}
+
 export function setActivePlayerRatingOffsets(offsets: Record<string, number> = {}): void {
   activePlayerRatingOffsets = offsets;
 }
@@ -127,18 +131,23 @@ const TARGET_QUOTAS: Record<PlayerPosition, number> = {
 
 export const olympicCutoff=(year:number)=>year===1992?'1969-08-01':String((year===2021?2020:year)-23)+'-01-01';
 
+// Keep source-order ties stable even for unions that list one member twice.
+const playerOrder=new Map(HISTORICAL_PLAYERS.map((player,i)=>[player,i]));
+function playerPool(nation:Nation){
+  if(!nation.constituentIds?.length) return playersByNation.get(nation.id) ?? [];
+  const members=new Set([nation.id,...nation.constituentIds]);
+  return Array.from(members).flatMap(id=>playersByNation.get(id)??[])
+    .sort((a,b)=>playerOrder.get(a)!-playerOrder.get(b)!);
+}
+
 export function getSquadForNation(
   nation: Nation,
   year: number,
   competitionType?: CompetitionType,
-  ratingOffsets: Record<string, number> = simulationRules()?.ratings ?? activePlayerRatingOffsets,
+  ratingOffsets: Record<string, number> = getActivePlayerRatingOffsets(),
   suspendedKeys?: Set<string>
 ): ActivePlayer[] {
-  const constituentSet = new Set<string>(nation.constituentIds ?? []);
-  // Preserve original ordering when merging historical associations.
-  const nationPool = !constituentSet.size ? playersByNation.get(nation.id) ?? [] : HISTORICAL_PLAYERS.filter(
-    (p) => p.nationId === nation.id || constituentSet.has(p.nationId)
-  );
+  const nationPool=playerPool(nation);
   const recorded=(p:HistoricalPlayer)=>!!p.observations?.[year];
   const matchingRealRaw=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
@@ -526,8 +535,9 @@ export function extraTimeChange(plan:MatchLineup,teamId:string,year:number,type:
   if(outgoing && bench.length)substitute(plan,teamId,91,outgoing,bench.find(p=>p.position===outgoing.position)??bench[0],used===rule.limit?'extra':'interval');
 }
 
-export function planLineup(nation:Nation, year:number, competition:CompetitionType|undefined, red:number, suspended?:Set<string>):MatchLineup {
-  const squad=getSquadForNation(nation,year,competition,undefined,suspended).slice().sort((a,b)=>b.rating-a.rating);
+export function planLineup(nation:Nation, year:number, competition:CompetitionType|undefined, red:number, suspended?:Set<string>,
+  roster:readonly ActivePlayer[]=getSquadForNation(nation,year,competition,undefined,suspended)):MatchLineup {
+  const squad=roster.slice().sort((a,b)=>b.rating-a.rating);
   const starters:ActivePlayer[]=[];
   for(const [position,count] of [['GK',1],['DF',4],['MF',4],['FW',2]] as const)
     starters.push(...squad.filter(p=>p.position===position).slice(0,count));

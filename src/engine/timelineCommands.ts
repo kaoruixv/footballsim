@@ -1,4 +1,4 @@
-import {ensureHostExpansionStadiums} from '../data/stadiums';
+export {prepareVenues} from './simulator';
 import type {CompetitionType,TimelineState,Tournament} from '../types';
 import {runFixtures,creditTitle,getTournamentHostIds,COMPETITION_META,type FixtureCommand} from './simulator';
 import {runCommand,simulationId,streamFor} from './simulationContext';
@@ -46,10 +46,6 @@ export function holdVote(state:TimelineState,competition:CompetitionType,bids?:s
     summary:vote.summary,hostId:vote.winnerId,hostIds:vote.winnerIds??[vote.winnerId],
   }]};
   return {state:next,vote};
-}
-
-export function prepareVenues(state:TimelineState,t:Tournament,nations=state.nations){
-  return ensureHostExpansionStadiums(getTournamentHostIds(t),t.type,t.year,t.teamCount,nations,state.customStadiums??[]);
 }
 
 export function nextTemplateId(state:TimelineState){

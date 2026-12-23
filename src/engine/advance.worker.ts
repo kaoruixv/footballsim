@@ -12,7 +12,13 @@ self.onmessage=({data})=>{
     }
     if(data.edition){timeline.tournaments.push(JSON.parse(data.edition));return}
     const before=timeline.tournaments.length;
-    timeline=advanceSeason(timeline);
+    let lastUpdate=0;
+    timeline=advanceSeason(timeline,(activity,played)=>{
+      const now=performance.now();
+      if(played && now-lastUpdate<150) return;
+      lastUpdate=now;
+      self.postMessage({progress:{activity,played}});
+    });
     const {tournaments,...body}=timeline;
     self.postMessage({body,added:tournaments.slice(before).map(t=>JSON.stringify(t))});
   }catch(e){self.postMessage({error:String(e)})}

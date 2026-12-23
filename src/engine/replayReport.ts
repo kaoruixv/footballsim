@@ -47,6 +47,7 @@ const europeanGroups = [
 ];
 const scoreFromColumns = ([h,a,x,y]:string[]):Score => [h,a,Number(x),Number(y)];
 const records2022 = worldCup.trim().split(/\r?\n/).map(line => scoreFromColumns(line.split(',')));
+const recordOrder=new Map(records2022.map((record,i)=>[record,i]));
 const teamsIn = (scores:Score[]) => [...new Set(scores.flatMap(([h,a]) => [h,a]))];
 
 function reference(competition:CompetitionType, year:number, zone:QualificationZone):ReferenceGroup[] {
@@ -154,11 +155,23 @@ export function qualifyingReplayReport(competition:CompetitionType,year:number,z
     const fixtures = entries.flatMap(ref => ref.scores.map(record => ({ref,record})));
     // Dated samples use historical dates. Undated rounds use reference group and file order.
     fixtures.sort((a,b) => (a.record[4] ?? '').localeCompare(b.record[4] ?? '') ||
-      records2022.indexOf(a.record) - records2022.indexOf(b.record));
+      (recordOrder.get(a.record)??-1) - (recordOrder.get(b.record)??-1));
+    // Consume repeated pairings in fixture order within each round and group.
+    const queues=new Map<TournamentGroup,Map<string,TournamentGroup['matches']>>();
+    for(const group of new Set(matched.values())){
+      const pairs=new Map<string,TournamentGroup['matches']>();
+      for(const m of group.matches){
+        const key=JSON.stringify([m.homeId,m.awayId]);
+        const queue=pairs.get(key)??[];
+        queue.push(m);
+        pairs.set(key,queue);
+      }
+      queues.set(group,pairs);
+    }
     const used = new Set<object>();
     for (const {ref,record:[h,a,x,y,date]} of fixtures) {
       const group = matched.get(ref)!;
-      const m = group.matches.find(m => !used.has(m) && m.homeId===h && m.awayId===a);
+      const m = queues.get(group)?.get(JSON.stringify([h,a]))?.shift();
       if (m) used.add(m);
       if (m && !m.played) {result.pending++; continue;}
       if (!m || m.homeScore!==x || m.awayScore!==y) {

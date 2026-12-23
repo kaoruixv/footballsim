@@ -51,7 +51,7 @@ for m in csv.DictReader(open(sys.argv[1])):
     date=m['date']; tour=m['tournament']
     if not m['home_score'].isdigit() or not m['away_score'].isdigit(): continue
     h,a,host=[team(m[k],date) for k in ('home_team','away_team','country')]
-    if tour=='Friendly': kind,comp,stage='Friendly','WORLD_CUP','GROUP'
+    if tour=='Friendly': kind,comp,stage='Friendly','FRIENDLY','GROUP'
     elif tour=='British Home Championship': kind,comp,stage='Regional league','BRITISH_HOME','GROUP'
     elif tour.endswith(' qualification') and tour[:-14] in qualifiers:
         comp=qualifiers[tour[:-14]]; kind='World qualifier' if comp=='WORLD_CUP' else 'Continental qualifier'; stage='QUAL'
@@ -93,7 +93,11 @@ for row in sorted(rows):
     cell=(int(date[:3]),region(h),kind,host not in (h,a),region(h)!=region(a))
     cells[cell].append(row)
 def priority(row):
-    return hashlib.sha256('|'.join(row[:8]).encode()).digest()
+    # Freeze the original sampling key so the classifier change cannot move a
+    # fixture into or out of a held-out decade or change its simulation seed.
+    legacy_key = row[:8]
+    if row[5] == 'Friendly': legacy_key[6] = 'WORLD_CUP'
+    return hashlib.sha256('|'.join(legacy_key).encode()).digest()
 selected=sorted(finals+[r for group in cells.values() for r in sorted(group,key=priority)[:18]])
 assert len(set((r[0],r[1],r[2]) for r in selected))==len(selected)
 out=root/'scripts/fixtures/calibration-world.jsonl'

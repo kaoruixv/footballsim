@@ -40,6 +40,8 @@ The exploratory team offsets ranged from −71 for Peru to +42 for Argentina. As
 
 ## Worldwide comparison
 
+The seventh field of the bundled rows identifies the competition. Friendly matches use `FRIENDLY` and run with the World Cup group simulation preset. Sampling still uses the original friendly key so the selected fixtures and trial seeds stay fixed. The report lists competition identity, category, stage, regulation evidence and a separate legacy preset comparison. Keep these test decades out of parameter selection and reserve independent data for new tuning decisions.
+
 Run `npm run calibrate:world` to reproduce the [worldwide results](world-calibration-results.md) from the bundled fixtures. Four local workers run 96 trials for each of two settings per test match. A fixed seed gives both settings the same initial random stream per fixture. The game default is 48 and the candidate is 96. This comparison runs offline.
 
 - **Sampling.** Include all 964 men's World Cup finals matches from 1930 through 2022. For other internationals, sample up to 18 per combination of decade, home-listed confederation, match category, neutral venue and cross-confederation status. Rank fixture identifiers by a stable hash independent of the score. Requiring known teams and host countries excludes some historical associations. Group-stage openers outside the World Cup require both teams to be making their first appearance of the calendar year in that competition. The sample deliberately gives smaller regions and older competitions representation. Its pooled statistics describe these fixtures.

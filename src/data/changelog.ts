@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.31';
+export const CURRENT_APP_VERSION = 'Beta 0.7.32';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.32',date:'Dec 2026',title:'Quicker starts and consistent hosting',highlights:[
+    {tag:'UI',text:'The map, editor, archive and guide load when opened. You can retry a failed download without leaving your timeline.'},
+    {tag:'FIX',text:'Instant tournaments keep the ballot and build host stadiums before kick-off. A tied ballot records the draw of lots.'},
+    {tag:'ENGINE',text:'Squads are selected once per fixture. Fast-forward shows ongoing activity and pauses at a saved checkpoint.'},
+  ]},
   {version:'Beta 0.7.31',date:'Dec 2026',title:'Repeatable timelines',highlights:[
     {tag:'ENGINE',text:'Saves remember the next random draw. Repeating the same actions from a backup reproduces the same simulation.'},
     {tag:'FIX',text:'Switch timelines without carrying over player ratings, stadiums or tiebreakers.'},

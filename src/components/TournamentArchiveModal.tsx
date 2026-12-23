@@ -101,6 +101,12 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
               </span>
             </div>
             <h2 className="mt-1 text-xl font-extrabold text-heading">{t.name}</h2>
+            {t.hostVote && <details className="mt-1 max-h-32 overflow-auto text-xs text-muted">
+              <summary className="cursor-pointer">Host ballot · {t.hostVote.winnerLabel??nations[t.hostVote.winnerId]?.name}</summary>
+              <p>{t.hostVote.summary}</p>
+              {t.hostVote.rounds.map(r=><p key={r.round}>Round {r.round} · {r.votes.map(v=>
+                (v.label??nations[v.nationId]?.name??v.nationId)+' '+v.votes+(v.eliminated?' (out)':'')).join(' · ')}</p>)}
+            </details>}
             {t.procedureNote && (
               <p className="mt-1 text-[11px] text-muted">{t.procedureNote}</p>
             )}

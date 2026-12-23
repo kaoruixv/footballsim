@@ -193,6 +193,37 @@ async function recovery(){
   console.log('template batch / duplicate / legacy defaults')
 }
 
+async function instantBallot(){
+  await open()
+  await launch(2024)
+  const notices=p.locator('dialog[open][aria-label$=" format"]')
+  await notices.first().waitFor()
+  while(await notices.count()) await notices.last().getByRole('button',{name:'Close',exact:true}).click()
+  await btn('UEFA European Championship')
+  await btn('Hold Congress Host Vote')
+  const host=p.getByLabel('Select host',{exact:true})
+  const first=await host.inputValue()
+  assert(first)
+  await host.selectOption('')
+  assert.equal(await host.inputValue(),'')
+  await btn('Hold Congress Host Vote')
+  const selected=await host.inputValue()
+  assert(selected)
+  await btn('Instant Sim')
+  await waitCommit()
+  await reload()
+  await p.getByRole('button',{name:'UEFA European Championship',exact:true}).waitFor()
+  await notices.first().waitFor({timeout:1500}).catch(()=>{})
+  while(await notices.count()) await notices.last().getByRole('button',{name:'Close',exact:true}).click()
+  const data=await save()
+  const cup=data.tournaments.find(t=>t.year===2024&&t.type==='EUROS')
+  assert.equal(cup.hostId,selected)
+  assert.equal(cup.hostVote.winnerId,selected)
+  assert(cup.hostVote.rounds.length)
+  assert.equal(cup.hostVote.summary,data.chronicle.filter(x=>x.kind==='HOST_VOTE').at(-1).summary)
+  console.log('Instant EURO retains the selected ballot, rounds and hosts after reload')
+}
+
 async function stress(){
   await open(390)
   await importFile(read('large'))
@@ -246,9 +277,28 @@ async function stress(){
   assert.deepEqual(snap,await save())
   await p.evaluate(()=>{window.tasks=[];new PerformanceObserver(list=>window.tasks.push(...list.getEntries().map(o=>o.duration))).observe({type:"longtask"})})
   await btn('Resume fast-forward')
+  await p.evaluate(()=>{
+    let last=performance.now(),previous='';
+    window.progressGaps=[];
+    window.observer=new MutationObserver(()=>{
+      const text=document.querySelector('[data-forward-activity]')?.textContent;
+      if(text && text!==previous){
+        const now=performance.now();
+        window.progressGaps.push(now-last);
+        last=now;previous=text;
+      }
+    });
+    window.observer.observe(document.body,{subtree:true,characterData:true,childList:true});
+  })
   await btn('Resume')
   await p.locator('dialog[aria-label="Fast-forward"]').waitFor({state:'hidden',timeout:90000})
-  console.log('Main-thread long tasks during resume (ms)',await p.evaluate(()=>window.tasks))
+  const timing=await p.evaluate(()=>{
+    window.observer.disconnect()
+    return {tasks:window.tasks,updates:window.progressGaps.length,maxGap:Math.max(...window.progressGaps)}
+  })
+  console.log('Resume timing in ms',JSON.stringify(timing))
+  assert.ok(timing.updates>1)
+  if(process.env.CHECK_PERFORMANCE) assert.ok(timing.maxGap<=500&&Math.max(0,...timing.tasks)<=200)
   let finish=await save()
   console.log('finish',finish.currentYear,finish.tournaments.length,JSON.stringify(finish).length)
   assert.equal(finish.currentYear,2034)
@@ -403,6 +453,7 @@ async function editing(){
 try {
   if(process.argv.includes('--smoke')) await stress()
   else {
+    await instantBallot();
     await earlyDraw();
     await editing();
     await recovery();

@@ -711,10 +711,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   }, [t?.id]);
 
   // Live lookup of currently inspected/edited match so Regen updates the modal immediately in-place
-  const liveEditingMatch =
-    t && editingMatchId
-      ? getAllTournamentMatches(t, true).find((m) => m.id === editingMatchId) ?? null
-      : null;
+  const fixtures=React.useMemo(()=>{
+    const matches=t?getAllTournamentMatches(t,true):[];
+    return {matches,byId:new Map(matches.map(m=>[m.id,m]))};
+  },[t]);
+  const liveEditingMatch=editingMatchId?fixtures.byId.get(editingMatchId)??null:null;
 
   const fixtureZone=t?.qualificationZones?.findIndex(z=>z.groups.some(g=>g.matches.some(m=>m.id===editingMatchId))) ?? -1;
   const fixtureGroup=t?.groups.some(g=>g.matches.some(m=>m.id===editingMatchId)) && t.status==='GROUPS';
@@ -1341,6 +1342,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     value={selectedHosts[0] ?? ''}
                     onChange={(e) => {
                       const val = e.target.value;
+                      setInlineVote(null);
                       setSelectedHosts(val ? [val] : []);
                       setCoHostToAdd('');
                     }}
@@ -1371,9 +1373,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           <span>{nations[hid]?.code}</span>
                           <button
                             type="button"
-                            onClick={() =>
-                              setSelectedHosts((prev) => prev.filter((id) => id !== hid))
-                            }
+                            onClick={() => {
+                              setInlineVote(null);
+                              setSelectedHosts((prev) => prev.filter((id) => id !== hid));
+                            }}
                             className="ml-0.5 text-ink hover:text-heading"
                             aria-label={`Remove host ${nations[hid]?.name ?? hid}`}
                           >
@@ -1388,6 +1391,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           onChange={(e) => {
                             const id = e.target.value;
                             if (id && !selectedHosts.includes(id)) {
+                              setInlineVote(null);
                               setSelectedHosts((prev) => [...prev, id].slice(0, 4));
                             }
                             setCoHostToAdd('');
@@ -2314,7 +2318,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
   const thirdPlaceMatch = t.knockoutMatches.find((m) => m.stage === 'THIRD');
 
-  const allMatches = getAllTournamentMatches(t, true).filter(m=>!m.resolution);
+  const allMatches = fixtures.matches.filter(m=>!m.resolution);
   const playedMatches = allMatches.filter((m) => m.played);
   const hasCurrentYearWindowMatches =
     t.status === 'QUALIFYING'
@@ -2756,7 +2760,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <summary className="cursor-pointer">Historical replay report</summary>
               {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>
                 <ReplayReport tournament={t} zone={activeZone} nations={nations} onInspect={id=>{
-                  const match=getAllTournamentMatches(t,true).find(m=>m.id===id);
+                  const match=fixtures.byId.get(id);
                   if(match) openMatchEditor(match);
                 }}/>
               </Suspense>}
