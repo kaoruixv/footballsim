@@ -34,6 +34,7 @@ jobs:
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser/node_modules/playwright-core/index.mjs"
           export CHROME_BIN="$(command -v google-chrome)"
           npm run test:mobile
+          npm run test:5c:public -- --no-private-input
       - name: Check that the release leaves the source tree clean
         run: |
           git status --short

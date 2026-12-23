@@ -7,7 +7,7 @@ import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 
 const clubs='clubs/'+release.version+'/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
-assert(existsSync('public/'+pack),'Prepare the active private packs before testing exclusion')
+if(!process.argv.includes('--no-private-input'))assert(existsSync('public/'+pack),'Prepare the active private packs before testing exclusion')
 assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html'])
 for(const path of readdirSync('dist',{recursive:true})){
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
