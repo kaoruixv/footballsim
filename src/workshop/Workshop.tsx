@@ -16,7 +16,7 @@ import {archive,library,restore,deleteEdition,deleteTemplate,saveTemplate,type A
 import {Button,Choice,Tick} from './controls'
 import {Format} from './Format'
 import {Rules,Teams} from './Settings'
-import {Results} from './Results'
+import {CopyNotice,Results} from './Results'
 import './workshop.css'
 
 const tabs=['Format','Teams','Rules','Library','Results'] as const
@@ -154,6 +154,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
           <button className="fm-btn" aria-pressed={advanced} onClick={()=>mode(true)}>Advanced</button>
         </div>}
       </div>
+      <CopyNotice copy={editor?t.clubCopy:undefined} selected={club?.snapshot.simulation?.version}/>
       {busy&&<p role="status">Working…</p>}
       {note&&<p role="status">{note}</p>}
       {error&&<p role="alert">{error}</p>}
@@ -227,7 +228,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <div className="cw-row">
           {([24,32,48] as const).map(n=><Button key={n} onClick={()=>load(build('groups',Object.keys(teams).filter(id=>id.startsWith('n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,n),start,n+'-team finals'))}>{n}-team finals</Button>)}
           {nationalFormats.map(f=><Button key={f.id} onClick={()=>load(copyFinals(f,teams))}>{f.name}</Button>)}
-          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!.start,start)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
+          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
         </div>
         {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>
           <option value="">Select a supported edition</option>

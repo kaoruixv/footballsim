@@ -291,7 +291,7 @@ try {
   for(const [code,expected] of [['UEFA.cl',189],['UEFA.co',153],['ENG.1',380],['AUT.1',192]]){
     const p=JSON.parse(readFileSync('public/clubs/c0-5/2026-01-01/core/'+code+'.json'))
     const timeline=clubs.create('Copy','2026-01-01',[p],{[code]:'detailed'},51)
-    const copied=await clubFormat(catalog(national,timeline).packs[0],timeline.start,timeline.date)
+    const copied=await clubFormat(catalog(national,timeline).packs[0],timeline)
     const results=simulate(copied,snapshot(copied,national,timeline)).results
     assert.equal(results.flatMap(x=>x.games).length,expected)
     if(code.startsWith('UEFA.')){
@@ -306,9 +306,9 @@ try {
     const dir='public/clubs/c0-5/'+date+'/core/'
     for(const file of readdirSync(dir).filter(name=>name.endsWith('.json'))){
       const pack=JSON.parse(readFileSync(dir+file))
-      const timeline={snapshot:{packs:[pack]}}
+      const timeline={start:date,date,snapshot:{packs:[pack]}}
       const pool=catalog(national,timeline)
-      const copy=await clubFormat(pool.packs[0],date,date)
+      const copy=await clubFormat(pool.packs[0],timeline)
       const context=snapshot(copy,national,timeline)
       const results=simulate(importTemplate(JSON.stringify(copy),context.teams),context).results
       assert(results.some(r=>r.champion),file)

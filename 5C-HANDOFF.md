@@ -1,6 +1,52 @@
 # Stage 5C · Competition Workshop
 
-Local branch `codex/stage-5c` starts at `0939534b08e862e163a643be6670243c41b43665` on `codex/club-c05-c4-5b-verified`. The new worktree is `work/stage-5c`. Keep the local C0.5 packs, badges and production build private. No release or deployment is part of this stage.
+Local branch `codex/stage-5c` starts at `0939534b08e862e163a643be6670243c41b43665` on `codex/club-c05-c4-5b-verified`. The new worktree is `work/stage-5c`. Keep the local C0.5 packs, badges and `dist-private/` build private. No release or deployment is part of this stage.
+
+## Compatibility follow-up to 78a4646
+
+The standalone branch still ships the verified C4 engine. It has no new official competition definitions and does not upgrade saves. The same Workshop was tested with the separate C4.5 engine in `work/club-c45` (engine unchanged between `368b78a` and `9f9896e`). An older executable still needs a compatible engine to open newer timelines.
+
+**Copy behavior.** Choose the club timeline and open **Library → Copy a format**. The editor reads the current edition’s season and the running save’s domestic rules. A preview without a simulation uses the installed engine. C2 omits the domestic catalogue, C3B uses version 1, C4 uses 2 and C4.5 uses 3, 4 or 5. C4 explicitly disables the new catalogue switch under C4.5. The adapter reads supported league, ranking and edition overrides into detached values. It never writes the club database. The competition view also keeps records-only entries such as LTU.4 and LVA.4.central from offering **Next season** in a C4 save under C4.5.
+
+**What survives a copy.** An accessible notice identifies the competition, season, source version and omitted rules. It stays with the draft, exported template, saved template and archived report. Selecting another timeline preserves edits and warns when its engine version differs. Copy again to adopt that timeline’s format. The notice describes the original adaptation. Later manual edits can change the format. Generic competition copies remain approximations. Split tables carry points and start fresh match statistics. Special final pools, nonstandard ranking rules and external qualification are outside the copied format.
+
+### Acceptance results
+
+With the 1 July 2026 C0.5 packs, seed 45 and identical participants, both the preview and played editions produced the following results.
+
+| Gibraltar National League, GIB.1 | C4 | C4.5.1, C4.5.2 and C4.5.3 |
+| --- | ---: | ---: |
+| Clubs | 11 | 11 |
+| Double round robin | 110 | 110 |
+| Championship pool, places 1–6 | 15 | 15 |
+| Lower pool, places 7–11 | 0 | 10 |
+| Total fixtures | 125 | 135 |
+
+- Both formats passed full points carry, correct pool membership, one championship trophy, JSON round-trip and deterministic replay. The C4.5 copy explicitly omits European qualification playoffs and Rock Cup dependencies. LTU.4 identifies omitted head-to-head wins and disciplinary tiebreakers. Invalid version IDs, omission codes, duplicates, extra fields and unsafe identifiers are rejected.
+- A JSON-restored C4 save advanced under C4.5 matched the original C4 engine’s entire serialized state through 29 June 2027. Separate tests exercised per-edition points and tiebreaker overrides without mutating their source.
+- Chrome at 320, 390 and 1280 CSS pixels loaded private July data, alternated between source versions, saved and reopened drafts, exported and imported JSON, simulated, replayed, reloaded and resumed the original timelines. Both complete `chronicle_pitch_clubs` stores (`list` and `timelines`) matched the initial snapshots. Tests use new isolated browser contexts.
+- Both builds passed. The default preview excluded club packs with private inputs present, and a national Workshop simulation replayed without requesting any club data. Startup used two scripts totaling 1,097,134 gzip bytes. Vite still warns about large chunks.
+
+### Reproduction and integration
+
+Prepare C0.5 data as described in `C05-C4-5B-QA.md`. Browser tests use the existing `PLAYWRIGHT_MODULE` and `CHROME_BIN` settings, headless Chrome and localhost. Run from the Stage 5C worktree.
+
+```sh
+npm run build
+npm run test:5c:public
+npm run build:private
+npm run test:5c:browser
+npm run test:clubs:browser
+npm run test:5b:browser
+npm run test:5c:compat
+npm run test:5c:compat -- ../club-c45
+```
+
+The last command points Vite’s test resolver at a local checkout supplying the C4.5 club engine. It runs the unchanged Stage 5C UI against that engine with a temporary private build. Only the engine directory is redirected. The comparison checkout stays read-only. Append `--engine-only` to skip the browser. Without a checkout argument the suite tests the bundled engine. After integration the regular command should exercise both saved rule families.
+
+The Vite configuration, ignored private output and existing club and tactics previews match C5A `2e21222`. The default build allows public reference assets only. Club-dependent previews explicitly use private mode. Keep both branches’ npm scripts when resolving package.json. After integration rerun C5A’s full `test:c5a:release` and `test:c5a:browser` checks, including its lazy competition view and projection worker. Those components belong to C5A. This test setup does not include that branch’s application code.
+
+Additional passing regressions in this follow-up included `test:5c`, `test:clubs`, `test:clubs:c4`, `test:clubs:expansion`, `test:5b`, `test:engine`, `test:editions`, `test:timelines`, `test:timelines:browser`, `test:mobile` and `node scripts/performanceBrowser.mjs`. The standalone Workshop suite matched seven legacy digests, replayed 4,000 templates and 663,741 fixtures, and adapted 433 club packs for 101,481 fixtures. Placement brackets in compatible league splits now use two legs.
 
 ## Using the workshop
 
@@ -57,6 +103,8 @@ The exact type and closed runtime schema live in `src/workshop/schema.ts`. Expor
 
 The following extensions preserve reads of original v1 templates and archives. Older workshop builds with a closed schema will reject definitions containing the new fields.
 
+- Optional `clubCopy` holds `code`, `season`, `version` and `omitted`. Version IDs are limited to the supported C2, C3B, C4 and C4.5 engine revisions in `copyVersions`. The nonempty omission list accepts unique keys from `omissions`. This metadata is descriptive only. It cannot select an engine, load a save or supply executable rules. Add new supported version IDs and acceptance cases together.
+
 - A path may provide `group`, a one-based source group. Omit it to compare all groups. Use one selection method per source rank. With a specific group, the rank range, skip and take refer to places within that group.
 - A stage may provide `positions`, an ordered subset of participant IDs used for manual or ranked draws. Remaining teams follow the main participant order. The optional `avoid` array accepts up to 128 unique pairs of distinct participant IDs. Restrictions apply when both teams enter the opening draw.
 - The `qualified` draw option seeds by entry path. The optional boolean `reseed` orders remaining teams by initial seed before each new seeded cup round. Omission retains the original bracket behavior and replay stream.
@@ -71,7 +119,7 @@ Equal ranks across groups use points and comparable criteria per game, then seed
 - Managed matches use the shared modern player adapter and its generated cover for unmanaged opponents. Historical national match laws, career aging, transfers, injuries in unrelated competitions and future political events are not re-simulated. Mixed Elo scales are approximate. Squad evidence stays in local saves.
 - The workshop database is per browser and origin. Conflicting writes are rejected. There is no automatic merging or cross-device sync. Only saved drafts survive closing the editor. Mobile testing used Chromium emulation. Physical devices and screen readers remain unverified.
 
-## Verification
+## Earlier verification at 78a4646
 
 Used the locked dependencies and the verified checkout’s ignored C0.5 assets locally. See `C05-C4-5B-QA.md` to prepare them. Browser scripts use a loopback production preview and the existing `PLAYWRIGHT_MODULE` and `CHROME_BIN` variables. Loopback and Chrome required execution outside the default sandbox.
 

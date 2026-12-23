@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
-const server=await preview({preview:{host:'127.0.0.1',port:8797,strictPort:true}})
+const server=await preview({mode:'private',preview:{host:'127.0.0.1',port:8797,strictPort:true}})
 let browser
 try{
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN})

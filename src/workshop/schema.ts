@@ -19,7 +19,29 @@ export type Stage = {
   trophy:boolean; neutral:boolean; third:boolean; replay:boolean; extra:boolean; penalties:boolean
   carry:'reset'|'half'|'full'; offset:number
 }
+export const omissions = {
+  calendar:'official calendar and venue restrictions',
+  access:'official qualification and protected draws',
+  gibraltar:'European qualification playoffs and Rock Cup dependencies',
+  cup:'special cup rounds and entry rules',
+  records:'official progression (records only, using a generic league)',
+  split:'the original split format',
+  carry:'special rounding and points carry rules',
+  totals:'regular-season match statistics in split tables (points carry over)',
+  meetings:'additional round-robin meetings',
+  headWins:'head-to-head wins', discipline:'disciplinary tiebreakers',
+  rankings:'special ranking criteria', title:'title deciders', movement:'promotion and relegation rules',
+  regional:'cross-group matches and playoffs'
+}
+export const copyVersions = {
+  'club-c2.1':'C2', 'club-c3b.1':'C3B', 'club-c4.1':'C4',
+  'club-c45.1':'C4.5.1', 'club-c45.2':'C4.5.2', 'club-c45.3':'C4.5.3'
+}
+export type ClubCopy = {
+  code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
+}
 export type Template = {
+  clubCopy?:ClubCopy
   version:1; name:string; seed:number; start:string; interval:number; frequency:number
   teams:Entry[]; hosts:string[]; venues:string[]; neutral:boolean
   points:[number,number,number]; order:(keyof typeof criteria)[]; rated:boolean
@@ -52,6 +74,8 @@ function record<T>(fields:Record<keyof T,Rule>,optional:(keyof T)[]=[]):Rule {
 }
 const size=integer(1,limits.teams)
 const shape=record<Template>({
+  clubCopy:record<ClubCopy>({code:key,season:label(16),version:oneOf(Object.keys(copyVersions)),
+    omitted:list(oneOf(Object.keys(omissions)),1,Object.keys(omissions).length)}),
   version:oneOf([1]),name:label(80),seed:integer(0,0xffffffff),start:label(10),interval:integer(1,30),frequency:integer(0,10),
   teams:list(record<Entry>({id:key,entry:key,pot:size,region:label(32,true)}),2,limits.teams),
   hosts:list(key,0,limits.teams),venues:list(label(60),0,64),neutral:flag,rated:flag,
@@ -64,7 +88,7 @@ const shape=record<Template>({
     paths:list(record<Path>({from:key,group:integer(1,64),rank:size,through:size,skip:integer(0,127),take:integer(0,128)},['group']),0,24)
   },['avoid','positions','reseed']),1,limits.stages),
   swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11)
-})
+},['clubCopy'])
 export function distinct(values:string[],label:string){
   check(new Set(values).size===values.length,'Duplicate '+label+'.')
 }
@@ -78,6 +102,7 @@ export function assertShape(value:unknown):asserts value is Template {
   distinct(t.venues.map(v=>v.trim().toLowerCase()),'venue')
   distinct(t.hosts,'host')
   distinct(t.order,'tiebreaker')
+  if(t.clubCopy)distinct(t.clubCopy.omitted,'omission')
   const members=new Set(t.teams.map(e=>e.id))
   for(const s of t.stages){
     if(s.positions){

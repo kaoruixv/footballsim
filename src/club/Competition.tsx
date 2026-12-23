@@ -6,7 +6,7 @@ import {clubHistory} from '../engine/club/coaching'
 import type {State} from '../engine/club'
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, hasFormat, requiredBackground, view} from './bridge';
+import {engine, hasFormat, requiredBackground, rulesFamily, view} from './bridge';
 import {databaseVersion, evidenceIndex, validClub, type ClubDatabase} from './database';
 import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
@@ -18,7 +18,8 @@ const tabs=['Table','Matches','Clubs','History'] as const;
 
 export function Competition({national,timelineId,timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
-  const legacy=simulation?.version==='club-c3b.1'?'c3b':simulation?.version==='club-c2.1';
+  const family=rulesFamily(simulation);
+  const legacy=family==='C4' && family!==rulesFamily()?'c4':family==='C3B'?'c3b':family==='C2';
   const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [workshop,setWorkshop]=useState(false)
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
@@ -57,7 +58,7 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
     </div>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
-    {legacy && <p className="text-xs text-amber-ink">This save uses {legacy==='c3b'?'C3B':'C2'} rules. Start a new timeline for expanded competitions.</p>}
+    {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
