@@ -65,7 +65,7 @@ async function fixtures(){
         const draft=await clubFormat(catalog(world,overridden).packs[0],overridden)
         assert.deepEqual(draft.points,[2,1,0])
         assert.deepEqual(draft.order,['won','gd'])
-        assert(draft.clubCopy.omitted.includes('headWins'))
+        assert(draft.copiedFrom.omissions.includes('head-to-head wins'))
         draft.points[0]=7
         assert.equal(custom.options.regulations['GIB.1/2026-27'].ranking.points[0],2)
       }
@@ -77,8 +77,8 @@ async function fixtures(){
       const before=structuredClone(timeline)
       const {teams,packs:available}=catalog(world,timeline)
       const copy=await clubFormat(available[0],timeline)
-      assert.equal(copy.clubCopy.version,version)
-      assert.equal(copy.clubCopy.omitted.includes('gibraltar'),modern)
+      assert.equal(copy.copiedFrom.version,version)
+      assert.equal(copy.copiedFrom.omissions.includes('European qualification playoffs and Rock Cup dependencies'),modern)
       assert.equal(copy.teams.length,11)
       assert.deepEqual(copy.stages.slice(1).map(s=>s.carry),modern?['full','full']:['full'])
       const counts=modern?[110,15,10]:[110,15]
@@ -99,15 +99,19 @@ async function fixtures(){
       const restored=importTemplate(JSON.stringify(copy),teams)
       assert.deepEqual(restored,copy)
       assert.deepEqual(simulate(restored,clone(data)),season)
+      const {copiedFrom,...plain}=copy
+      const clubCopy={code:'GIB.1',season:'2026-27',version,omitted:['calendar']}
+      const old={...plain,clubCopy}
+      assert.deepEqual(importTemplate(JSON.stringify(old),teams),old)
       for(const invalid of [{version:'future'},{omitted:['unknown']},{omitted:['calendar','calendar']},{snapshot:{}},{code:'__proto__'}]){
-        assert.throws(()=>importTemplate(JSON.stringify({...copy,clubCopy:{...copy.clubCopy,...invalid}}),teams))
+        assert.throws(()=>importTemplate(JSON.stringify({...plain,clubCopy:{...clubCopy,...invalid}}),teams))
       }
       const lithuania=await clubFormat(available[1],timeline)
       if(modern){
-        assert(lithuania.clubCopy.omitted.includes('headWins'))
-        assert(lithuania.clubCopy.omitted.includes('discipline'))
+        assert(lithuania.copiedFrom.omissions.includes('head-to-head wins'))
+        assert(lithuania.copiedFrom.omissions.includes('disciplinary tiebreakers'))
         assert.deepEqual(lithuania.order,['headPoints','headGd','headGoals','gd','gf','won'])
-      }else assert(lithuania.clubCopy.omitted.includes('records'))
+      }else assert(lithuania.copiedFrom.omissions.some(s=>s.includes('records only')))
       copy.points[0]=10
       copy.teams.pop()
       assert.deepEqual(timeline,before)

@@ -1,7 +1,7 @@
 import type {Tournament} from '../types'
 import type {LeagueRule,Options,Ranking} from '../engine/club/types'
 import type {Timeline} from '../club/saves'
-import {copyVersions,criteria,path,stage,type ClubCopy} from './schema'
+import {copyVersions,criteria,path,sharedTemplate,stage,type ClubCopy} from './schema'
 import {build} from './presets'
 import type {catalog} from './sources'
 import type {Pool} from './plan'
@@ -59,13 +59,13 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
     t.stages.push({...stage('s4','playoff','Quarterfinals',[path('s3',1,8)]),legs:2},
       {...stage('s5','playoff','Semifinals',[path('s4',1,4)]),legs:2},
       {...stage('s6','cup','Final',[path('s5',1,2)]),neutral:true})
-    return t
+    return sharedTemplate(t)
   }
   const t=build(pack.league?'league':'cup',ids,date,name)
   t.clubCopy=info
   if(!pack.league){
     omit('cup')
-    return t
+    return sharedTemplate(t)
   }
   const {pilotRules}=await import('../engine/club')
   const year=Number(season.slice(0,4))
@@ -77,7 +77,7 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
   const base=options?.leagues?.[code]??domestic??pilotRules(year,modern)[code]
   if(!base){
     omit('records')
-    return t
+    return sharedTemplate(t)
   }
   const rules={...base,...override?.league,...options?.rankings?.[code],...override?.ranking}
   if(c45 && code==='GIB.1' && ids.length===11)omit('gibraltar')
@@ -116,5 +116,5 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
       first+=n
     }
   }else if(split)omit('split')
-  return t
+  return sharedTemplate(t)
 }

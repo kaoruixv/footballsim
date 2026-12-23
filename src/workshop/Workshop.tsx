@@ -10,7 +10,7 @@ import {archivedFinals,clubFormat} from './copies'
 import {CalendarPreview} from './CalendarPreview'
 import {catalog,snapshot,sourceDates} from './sources'
 import {plan,importTemplate,type Step} from './plan'
-import {limits,type Template} from './schema'
+import {limits,sharedTemplate,type Template} from './schema'
 import {simulate,nextEdition,type Season} from './simulate'
 import {archive,library,restore,deleteEdition,deleteTemplate,saveTemplate,type Archive,type Saved} from './library'
 import {Button,Choice,Tick} from './controls'
@@ -107,12 +107,12 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       const saved=await saveTemplate(draft,copy?undefined:editing)
       link(saved)
       remember(copy?[...undo.slice(-29),{t,editing}]:undo.map(step=>editing&&step.editing===editing?{...step,editing:saved}:step))
-      set(draft);list(await library());status(copy?'Duplicate saved.':'Template saved.')
+      set(saved.template);list(await library());status(copy?'Duplicate saved.':'Template saved.')
     })
   }
-  function download(){
+  async function download(){
     const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(t)],{type:'application/json'}))
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(sharedTemplate(t))],{type:'application/json'}))
     a.download='competition-v1.json';a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   }
@@ -154,7 +154,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
           <button className="fm-btn" aria-pressed={advanced} onClick={()=>mode(true)}>Advanced</button>
         </div>}
       </div>
-      <CopyNotice copy={editor?t.clubCopy:undefined} selected={club?.snapshot.simulation?.version}/>
+      <CopyNotice template={editor?t:undefined} selected={club?.snapshot.simulation?.version}/>
       {busy&&<p role="status">Working…</p>}
       {note&&<p role="status">{note}</p>}
       {error&&<p role="alert">{error}</p>}
@@ -189,7 +189,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <div className={'cw-row cw-tools'+(tools?' cw-open':'')}>
           <Button onClick={()=>load(starter())}>New template</Button>
           <Button disabled={!!preview.error} onClick={()=>save(true)}>Duplicate</Button>
-          <Button disabled={!!preview.error} onClick={download}><Download size={14}/>Export JSON</Button>
+          <Button disabled={!!preview.error} onClick={()=>run(download)}><Download size={14}/>Export JSON</Button>
           <Button onClick={()=>input.current?.click()}><Upload size={14}/>Import JSON</Button>
           <input type="file" accept=".json,application/json" hidden ref={input} aria-label="Import template file"
             onChange={e=>{

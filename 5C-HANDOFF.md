@@ -2,6 +2,54 @@
 
 Local branch `codex/stage-5c` starts at `0939534b08e862e163a643be6670243c41b43665` on `codex/club-c05-c4-5b-verified`. The new worktree is `work/stage-5c`. Keep the local C0.5 packs, badges and `dist-private/` build private. No release or deployment is part of this stage.
 
+## C0.7 copy metadata compatibility
+
+The Workshop reads both existing template v1 representations. Fresh club copies, downloaded JSON, saved drafts and newly archived editions use the C0.7 `copiedFrom` representation. Templates without copy metadata stay unchanged. The IndexedDB database `chronicle-pitch-workshop` stays at version 1. No bulk migration, new store, engine change or club save update is required.
+
+### Migration handoff for the integration owner
+
+| Stage 5C at `b913b2d` | C0.7 at `034aaf8` | Conversion on a new write |
+| --- | --- | --- |
+| `clubCopy.version` | `copiedFrom.version` | Preserve the exact engine identifier. A friendly version label is for display only. |
+| `clubCopy.code` and `clubCopy.season` | `copiedFrom.name` | Keep both values in the display name, for example `GIB.1 · 2026-27`. The code cannot contain the separator. C0.7 does not store separate code and season fields. A title alone cannot recover either value reliably. |
+| `clubCopy.omitted` | `copiedFrom.omissions` | Expand each known ID to its full English label in source order. Keep the original archive’s identifiers intact. Free text has no general inverse mapping. |
+| Existing C0.7 name, version and omission text | Same fields | Preserve the original strings, punctuation, Unicode, order and repeated entries. Never discard an unknown description, infer an ID from a partial match or split descriptions on commas. |
+
+Read and validate the original template before conversion. Reject dual metadata objects, unknown fields, invalid types, duplicate JSON property names and sizes above 64 KiB. Expanding labels can push a valid legacy draft above 64 KiB. In that case the Workshop explains the limit and leaves the original intact. Reading the old edition still works.
+
+**Replay policy.** Leave `templates`, `history` and `seasons` untouched on read. Use `copyDetails` for display only. Replay with the archived template, including its original property order, and its archived initial context. Compare the complete serialized season including the template. Do not normalize the stored edition, discard metadata during comparison, look up live teams or recompute its qualification paths from current official rules. Conversion applies only to a new write via `sharedTemplate`. A saved edit updates the chosen draft through the existing revision check. The original archived season stays unchanged.
+
+**Compatibility boundary.** The unmodified C0.7 reader still rejects raw `clubCopy` records. Use the patched Workshop to re-export a legacy template before importing it there. The integration owner should include the dual reader before opening shared histories on C0.7. For a legacy archive that must remain accessible on both versions, keep its original record and use a separately verified compatible copy. The original `b913b2d` binary cannot open `copiedFrom` records. Metadata compatibility does not make newer club timeline or player databases loadable by an older club engine.
+
+### Reproducible acceptance records
+
+The tests create temporary records from the two pinned Git snapshots using the same July 2026 C0.5 Gibraltar pack, eleven clubs and club seed 45. Each row identifies both a saved template and an archived edition in a fresh test browser. These checks use the real copy builders, validators and simulators.
+
+| Template and archive ID | Producer | Metadata | Expected matches |
+| --- | --- | --- | ---: |
+| `Gibraltar 5C` | `b913b2d`, C4 | `clubCopy` | 125 (110 regular and 15 championship) |
+| `Gibraltar C07` | `034aaf8`, C4.5.3 | `copiedFrom` | 135 (110 regular, 15 championship and 10 lower pool) |
+
+1. Read each original template, open each archived edition and replay before selecting a source save. Require exact season equality. Reopen the library after reload.
+2. Download each template, import the download into the pinned C0.7 reader and verify its disclosures. Import both original files into the patched reader, then simulate and save new records. Require the C0.7 runtime to replay both newly saved editions exactly.
+3. Compare both original template records, history summaries and complete seasons with their pre-test copies. Compare the entire club `list` and `timelines` stores, including both source saves. All must remain identical.
+
+Run from the Stage 5C worktree with both commit objects locally available, prepared C0.5 assets and the browser settings below. The cross-version test extracts sources into temporary directories and removes them on exit. It needs no integration checkout.
+
+```sh
+npm run test:5c
+npm run test:5c:metadata
+npm run build:private
+npm run test:5c:metadata -- --browser
+npm run test:5c:compat -- ../club-c45
+npm run test:5c:browser
+npm run test:clubs:browser
+npm run build
+npm run test:5c:public
+```
+
+All checks above passed. Metadata-specific Chrome coverage used 320 and 1280 CSS pixels. Both archived seasons replayed exactly, both import directions passed and the original IndexedDB records were unchanged. The four-version compatibility suite also passed at 390 px. The standalone suite replayed 4,000 randomized templates and 663,741 fixtures, matched all seven legacy digests and exercised 433 club packs. Vite still reports large chunks.
+
 ## Compatibility follow-up to 78a4646
 
 The standalone branch still ships the verified C4 engine. It has no new official competition definitions and does not upgrade saves. The same Workshop was tested with the separate C4.5 engine in `work/club-c45` (engine unchanged between `368b78a` and `9f9896e`). An older executable still needs a compatible engine to open newer timelines.
@@ -104,7 +152,7 @@ The exact type and closed runtime schema live in `src/workshop/schema.ts`. Expor
 The following extensions preserve reads of original v1 templates and archives. Older workshop builds with a closed schema will reject definitions containing the new fields.
 
 - Optional `clubCopy` holds `code`, `season`, `version` and `omitted`. Version IDs are limited to the supported C2, C3B, C4 and C4.5 engine revisions in `copyVersions`. The nonempty omission list accepts unique keys from `omissions`. This metadata is descriptive only. It cannot select an engine, load a save or supply executable rules. Add new supported version IDs and acceptance cases together.
-
+- Optional `copiedFrom` contains exactly `name` (1–120 characters), `version` (1–32 characters) and `omissions` (1–16 plain text entries, each 1–400 characters). The version string is descriptive and does not select a rules engine. A template can contain either copy object or neither. New writes use this representation.
 - A path may provide `group`, a one-based source group. Omit it to compare all groups. Use one selection method per source rank. With a specific group, the rank range, skip and take refer to places within that group.
 - A stage may provide `positions`, an ordered subset of participant IDs used for manual or ranked draws. Remaining teams follow the main participant order. The optional `avoid` array accepts up to 128 unique pairs of distinct participant IDs. Restrictions apply when both teams enter the opening draw.
 - The `qualified` draw option seeds by entry path. The optional boolean `reseed` orders remaining teams by initial seed before each new seeded cup round. Omission retains the original bracket behavior and replay stream.

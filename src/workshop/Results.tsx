@@ -4,13 +4,16 @@ import {Trophy} from 'lucide-react'
 import {MatchSheets} from '../components/TeamEditor'
 import {Button,Choice} from './controls'
 import type {Archive} from './library'
-import {copyVersions,omissions,type ClubCopy} from './schema'
+import {copyDetails,copyVersions,type Template} from './schema'
 
-export function CopyNotice({copy,selected}:{copy?:ClubCopy;selected?:string}){
+export function CopyNotice({template,selected}:{template?:Template;selected?:string}){
+  const copy=template&&copyDetails(template)
+  const version=copy&&Object.hasOwn(copyVersions,copy.version)
+    ?copyVersions[copy.version as keyof typeof copyVersions]:copy?.version
   return <div role="status" aria-atomic="true" className="cw-copy">
     {copy&&<>
-      <strong>Copied from {copy.code} · {copy.season} · {copyVersions[copy.version]}</strong>
-      <p>This copy omits {copy.omitted.map(key=>omissions[key]).join(', ')}.</p>
+      <strong>Copied from {copy.name} · {version}</strong>
+      <p>This copy omits {copy.omissions.join(', ')}.</p>
       {selected&&selected!==copy.version&&<p>The selected timeline uses different rules. Copy again from Library to use its format.</p>}
     </>}
   </div>
@@ -48,7 +51,7 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
     <section className="cw-section">
       <p>{record.source.label} · {record.start} · Seed {t.seed}</p>
       <h2>{record.name}</h2>
-      <CopyNotice copy={t.clubCopy}/>
+      <CopyNotice template={t}/>
       {results.map(x=>x.champion&&<h3 key={x.id}><Trophy size={18}/>{names[x.id]} · {teams[x.champion].name}</h3>)}
       <p>{games.length} matches · {stats.reduce((a,b)=>a+b.goals,0)} goals · {games.filter(g=>g.score?.kicks).length} shootouts</p>
       {movements.map(m=><p key={m.id}>{m.up?'↑ Promoted':'↓ Relegated'} · {teams[m.id].name} → {names[m.to]}</p>)}

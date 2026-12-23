@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 
 // Runs inside an isolated Playwright context. Seed once, then take read-only
 // snapshots of both complete club stores, including all revision metadata.
-async function records(seed){
+export async function records(seed){
   const request=req=>new Promise((resolve,reject)=>{
     req.onsuccess=()=>resolve(req.result)
     req.onerror=()=>reject(req.error)
@@ -85,7 +85,7 @@ export async function checkCopies(base,timelines){
         await hit('Export JSON')
         const path=await (await downloading).path()
         const json=JSON.parse(await readFile(path,'utf8'))
-        assert.equal(json.clubCopy.version,t.snapshot.simulation.version)
+        assert.equal(json.copiedFrom.version,t.snapshot.simulation.version)
         assert.equal(json.stages.length,modern?3:2)
         await hit('New template')
         await page.getByText('New draft. Save to keep this template.').waitFor()

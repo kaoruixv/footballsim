@@ -30,6 +30,7 @@
     "test:clubs:expansion": "node scripts/clubExpansion.mjs",
     "build:private": "tsc -b && vite build --mode private",
     "preview:private": "vite preview --mode private",
+    "test:5c:metadata": "node scripts/stage5cMetadata.mjs",
     "test:5c:compat": "node scripts/stage5cCompatibility.mjs",
     "test:5c:public": "node scripts/stage5cPublic.mjs",
     "test:5c": "node scripts/stage5c.mjs",
