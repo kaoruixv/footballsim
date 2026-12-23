@@ -33,6 +33,10 @@ jobs:
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser/node_modules/playwright-core/index.mjs"
           export CHROME_BIN="$(command -v google-chrome)"
           npm run test:mobile
+      - name: Check that the release leaves the source tree clean
+        run: |
+          git status --short
+          test -z "$(git status --porcelain --untracked-files=normal)"
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
