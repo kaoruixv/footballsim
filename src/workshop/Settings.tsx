@@ -5,6 +5,7 @@ import {resizeGuided} from './presets'
 import {criteria,entry} from './schema'
 import type {catalog} from './sources'
 
+const allowClubs=import.meta.env.MODE==='private'||import.meta.env.DEV
 type Catalog=ReturnType<typeof catalog>
 export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   const [q,query]=useState('')
@@ -41,9 +42,9 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   return <>
     <div className="cw-section">
       <h3>Find teams</h3>
-      <p>Create a timeline in club mode, then select it here to include clubs. Add from both lists for a mixed field. ★ marks an active squad plan.</p>
+      <p>{allowClubs?'Create a timeline in club mode, then select it here to include clubs. Add from both lists for a mixed field. ':''}★ marks an active squad plan.</p>
       <div className="cw-grid">
-        <Choice label="Team pool" options={{nations:'National teams',clubs:'Clubs',all:'All teams',...Object.fromEntries(packs.map(p=>[p.code,p.title]))}}
+        <Choice label="Team pool" options={{nations:'National teams',...(allowClubs?{clubs:'Clubs',all:'All teams',...Object.fromEntries(packs.map(p=>[p.code,p.title]))}:{})}}
           value={filter} set={v=>{choose(v);area('')}}/>
         <Choice label="Association" value={region} set={area} options={{'':'All associations',...Object.fromEntries(available.map(x=>[x.association,x.association]))}}/>
         <label>Search teams<input className="fm-control" type="search" value={q} onChange={e=>query(e.target.value)}/></label>

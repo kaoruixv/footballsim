@@ -36,9 +36,11 @@ import {
 } from '../types';
 import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
 
+const allowClubs = import.meta.env.MODE === 'private' || import.meta.env.DEV;
 const ClubApp = deferredView(()=>import('../club/ClubApp').then(m=>m.ClubApp));
 const clubKey = 'chronicle_pitch_clubs_enabled';
 function clubsEnabled() {
+  if(!allowClubs) return false;
   try {return localStorage.getItem(clubKey)==='1'} catch {return false}
 }
 
@@ -215,8 +217,8 @@ export const StartPage: React.FC<StartPageProps> = ({
   const clubChoice=<nav aria-label="Game mode" className="mb-4 flex flex-wrap items-center gap-2">
     <button className={`fm-btn ${!clubs?'fm-btn-primary':''}`} aria-pressed={!clubs}
       onClick={()=>setClubs(false)}><Globe2 size={16}/>National teams</button>
-    <button className={`fm-btn ${clubs&&!combined?'fm-btn-primary':''}`} aria-pressed={clubs&&!combined}
-      onClick={()=>{setCombined(false);if(enabled)setClubs(true);else toggleClubs(true)}}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>
+    {allowClubs&&<button className={`fm-btn ${clubs&&!combined?'fm-btn-primary':''}`} aria-pressed={clubs&&!combined}
+      onClick={()=>{setCombined(false);if(enabled)setClubs(true);else toggleClubs(true)}}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>}
     {enabled&&<button className={`fm-btn ${clubs&&combined?'fm-btn-primary':''}`} aria-pressed={clubs&&combined}
       onClick={()=>{setCombined(true);setClubs(true)}}>Club + National</button>}
     {!clubs&&<button className="fm-btn" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>}
@@ -230,7 +232,7 @@ export const StartPage: React.FC<StartPageProps> = ({
       <Workshop national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId} close={()=>setWorkshop(false)}/>
     </div>
   </div>;
-  if(enabled && clubs) return <div className="launch-page min-h-screen text-heading">
+  if(allowClubs && enabled && clubs) return <div className="launch-page min-h-screen text-heading">
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
       {clubChoice}

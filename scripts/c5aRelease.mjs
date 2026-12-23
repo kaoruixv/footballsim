@@ -28,7 +28,7 @@ const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   return {file:f,bytes:contents.length,gzip:gzipSync(contents).length};
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));
-assert(chunks.some(x=>x.file.startsWith('Competition-')));
+assert(!chunks.some(x=>/^(ClubApp|Competition)-/.test(x.file)), 'Public build includes club UI chunks');
 assert(chunks.some(x=>x.file.startsWith('projection.worker-')));
 const html=readFileSync(join(dir,'index.html'),'utf8');
 const entry=[...html.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map(m=>m[1]);

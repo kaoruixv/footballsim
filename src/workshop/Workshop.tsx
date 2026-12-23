@@ -19,11 +19,12 @@ import {Rules,Teams} from './Settings'
 import {CopyNotice,Results} from './Results'
 import './workshop.css'
 
+const allowClubs=import.meta.env.MODE==='private'||import.meta.env.DEV
 const tabs=['Format','Teams','Rules','Library','Results'] as const
 const message=(e:unknown)=>e instanceof Error?e.message:'Could not complete this action.'
 type Props={national?:TimelineState;timelineId?:string;club?:Timeline;close?:()=>void}
 export function Workshop({national:originalWorld,timelineId:originalId,club:original,close}:Props){
-  const [club,setClub]=useState(original)
+  const [club,setClub]=useState(allowClubs?original:undefined)
   // A shared calendar owns both sides of a mixed field, including when
   // selected here after opening the Workshop from the start screen.
   const national=club?.national?.world??originalWorld
@@ -84,7 +85,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
   useEffect(()=>{
     let active=true
     library().then(data=>{if(active)list(data)},e=>{if(active)fail(message(e))})
-    import('../club/saves').then(m=>m.list()).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
+    if(allowClubs)import('../club/saves').then(m=>m.list()).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
     return ()=>{active=false}
   },[])
   async function run(task:()=>Promise<void>){
@@ -235,7 +236,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
     {tab==='Library'&&<>
       <div className="cw-section">
         <h3>Copy a format</h3>
-        <p>National copies reserve manual hosts, then fill places by eligible team rating. They use Workshop draws and dates. Qualifiers, regional quotas, host votes and official pairing restrictions are omitted. Club copies use supported ranking rules, splits and standard brackets.</p>
+        <p>National copies reserve manual hosts, then fill places by eligible team rating. They use Workshop draws and dates. Qualifiers, regional quotas, host votes and official pairing restrictions are omitted. {allowClubs&&'Club copies use supported ranking rules, splits and standard brackets.'}</p>
         <div className="cw-row">
           {([24,32,48] as const).map(n=><Button key={n} onClick={()=>run(async()=>{
             load(build('groups',nationalField(world,Number(start.slice(0,4)),n),start,n+'-team finals'))
