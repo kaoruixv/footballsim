@@ -1,6 +1,7 @@
-import type {HistoricalPlayer,PlayerPosition} from '../types';
+import type {HistoricalPlayer,PlayerPosition,SeniorInternationalCareer} from '../types';
 import {readSheet,register,requireNation} from './catalogue';
 import evidence from './historical/playerEvidence.json';
+import internationalCareers from './historical/internationalPlayerCareers.json';
 import base from './player_database.csv?raw';
 import world from './historical/worldCupSquadPlayers.csv?raw';
 import extra from './historical/extraSquadPlayers.csv?raw';
@@ -9,6 +10,8 @@ const header='id,name,nationId,position,eraStart,eraEnd,rating';
 const positions=new Set(['GK','DF','MF','FW']);
 type Evidence=[string,string|null,Record<string,PlayerPosition>,number[]];
 const observations=evidence as unknown as Record<string,Evidence>;
+type CareerEvidence = SeniorInternationalCareer & { capYears?: number[]; birthDate?: string };
+const careers: Partial<Record<string, CareerEvidence>> = internationalCareers;
 
 export function playerIndex(files:readonly [string,string,boolean][]){
   const players:HistoricalPlayer[]=[],ids=new Set<string>();
@@ -24,9 +27,13 @@ export function playerIndex(files:readonly [string,string,boolean][]){
         years?.split('|').some(y=>!/^\d{4}$/.test(y)||+y<eraStart||+y>eraEnd))
         throw new Error(at+' invalid position, era or rating for '+id);
       const record=Object.hasOwn(observations,id)?observations[id]:undefined;
+      const career=Object.hasOwn(careers,id)?careers[id]:undefined;
+      const {debutYear,finalCapYear,capYears,birthDate}=career??{};
       const player:HistoricalPlayer={
         observations:record?.[2] ?? (years?Object.fromEntries(years.split('|').map(y=>[y,pos as PlayerPosition])):undefined),
-        birthDate:record?.[1]??undefined,sourceId:record?.[0],olympicExclusions:record?.[3],
+        birthDate:record?.[1]??birthDate,sourceId:record?.[0],olympicExclusions:record?.[3],
+        internationalCareer:debutYear===undefined?undefined:{debutYear,finalCapYear},
+        capYears,
         source:id.startsWith('db_')?'placeholder':'reconstructed',
         id,name,nationId,position:pos as PlayerPosition,eraStart,eraEnd,rating,isLegend:false,
       };

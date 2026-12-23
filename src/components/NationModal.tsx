@@ -4,9 +4,9 @@ import {formFrom,matchDay,type Management} from '../engine/management'
 import {getAllTournamentMatches,tournamentFixture} from '../engine/simulator'
 import {Modal} from './Modal';
 import React from 'react';
-import { X, Users, Star, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
-import { CompetitionType, Nation, PlayerPosition, Tournament, RankingSnapshot } from '../types';
-import { getSquadForNation, NEWGEN_START_YEAR } from '../engine/squads';
+import { X, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
+import { CompetitionType, Nation, Tournament, RankingSnapshot } from '../types';
+import { getSquadForNation } from '../engine/squads';
 import {
   COMPETITION_META,
   computeNationAllTimeRecord,
@@ -16,6 +16,7 @@ import {
 import { NationRankingChart } from './NationRankingChart';
 import { makeRankingSnapshot } from '../engine/rankingHistory';
 import { NationFlag } from './NationFlag';
+import { NationalSquad } from './NationalSquad';
 import { getNationTournamentRecordSummary } from '../data/historicalTitles';
 import { getActiveStadiumsForNation, getPreviouslyRecordedGrounds, getStadiumDisplayName, venueLabel } from '../data/stadiums';
 
@@ -34,13 +35,6 @@ interface NationModalProps {
   onClose: () => void;
 }
 
-const POS_BADGE: Record<PlayerPosition, string> = {
-  GK: 'bg-amber-500/20 text-amber-ink border-amber-500/30',
-  DF: 'bg-sky-500/20 text-sky-ink border-sky-500/30',
-  MF: 'bg-emerald-500/20 text-emerald-ink border-emerald-500/30',
-  FW: 'bg-rose-500/20 text-rose-ink border-rose-500/30',
-};
-
 export const NationModal: React.FC<NationModalProps> = ({
   nation,
   year,
@@ -57,7 +51,6 @@ export const NationModal: React.FC<NationModalProps> = ({
   if (!nation) return null;
 
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
-  const recordedCount=squad.filter(p=>p.source==='documented').length;
   const totalTitles = (Object.values(nation.titles) as number[]).reduce((a, b) => a + b, 0);
   const record = computeNationAllTimeRecord(nation.id, career, null);
   const winPct = record.played > 0 ? Math.round((record.won / record.played) * 100) : 0;
@@ -372,62 +365,7 @@ export const NationModal: React.FC<NationModalProps> = ({
           )}
         </div>
 
-        <div className="mt-4">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
-              <Users className="h-3.5 w-3.5 text-accent-ink" />
-              {year} National Squad ({squad.length} {squad.length === 1 ? 'Player' : 'Players'})
-            </div>
-            <span className="text-[11px] text-muted">
-              {recordedCount} documented this year · {squad.length-recordedCount} estimated or generated
-            </span>
-          </div>
-          <details className="mb-2 text-xs text-muted">
-            <summary className="cursor-pointer">How squad records are classified</summary>
-            <p className="mt-1">Documented players have a squad or match record for this year. Reconstructed players use estimated career windows. Placeholders are database fillers. Generated players cover vacancies. Ratings are estimates.</p>
-          </details>
-
-          <div className="grid gap-1.5 sm:grid-cols-2">
-            {squad.map((pl) => {
-              const origin = pl.originNationId ? allNations[pl.originNationId] : null;
-              return (
-                <div
-                  key={pl.id}
-                  className={`flex items-center justify-between rounded-md border px-2.5 py-1.5 text-xs ${
-                    pl.source==='documented'
-                      ? 'border-amber-500/35 bg-surface'
-                      : 'border-line bg-inset'
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span
-                      className={`w-7 shrink-0 rounded border py-0.5 text-center font-mono-num text-[10px] font-bold ${POS_BADGE[pl.position]}`}
-                    >
-                      {pl.position}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-semibold text-heading">{pl.name}</span>
-                      <small className="block text-muted capitalize">{pl.source}{pl.birthDate?' · '+pl.birthDate.slice(0,4):''}</small>
-                    </span>
-                    {pl.source==='documented' && <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-ink" />}
-                    {origin && <NationFlag nation={origin} year={year} size="xs" />}
-                  </div>
-                  <span
-                    className={`ml-2 font-mono-num text-xs font-bold ${
-                      pl.rating >= 90
-                        ? 'text-amber-ink'
-                        : pl.rating >= 80
-                          ? 'text-emerald-ink'
-                          : 'text-muted'
-                    }`}
-                  >
-                    {pl.rating}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <NationalSquad squad={squad} year={year} allNations={allNations} />
 
         <div className="mt-5">
           {(() => {

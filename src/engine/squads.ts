@@ -30,6 +30,17 @@ export function setActivePlayerRatingOffsets(offsets: Record<string, number> = {
   activePlayerRatingOffsets = offsets;
 }
 
+function careerEnd(player: HistoricalPlayer): number {
+  return player.internationalCareer?.finalCapYear ?? Math.max(
+    player.eraEnd, player.internationalCareer?.debutYear ?? player.eraStart,
+    player.capYears?.at(-1) ?? player.eraEnd,
+  );
+}
+
+function isWithinCareer(player: HistoricalPlayer, year: number): boolean {
+  return year >= (player.internationalCareer?.debutYear ?? player.eraStart) && year <= careerEnd(player);
+}
+
 export function computeAnnualPlayerRatingUpdates(
   tournaments: Tournament[],
   year: number,
@@ -68,14 +79,14 @@ export function computeAnnualPlayerRatingUpdates(
 
   const nextOffsets: Record<string, number> = { ...prevOffsets };
   for (const hp of HISTORICAL_PLAYERS) {
-    if (year < hp.eraStart || year > hp.eraEnd) continue;
+    if (!isWithinCareer(hp, year)) continue;
     const key = `${hp.nationId}::${hp.name.trim().toLowerCase()}`;
     const perf = (perfByKey.get(hp.id)??0)+(perfByKey.get(key)??0);
     const cur = nextOffsets[hp.id] ?? 0;
     let delta = 0;
     if (perf >= 4.0) delta = 2;
     else if (perf >= 1.5) delta = 1;
-    else if (year >= hp.eraEnd - 1 && perf === 0 && cur > -2) delta = -1;
+    else if (year >= careerEnd(hp) - 1 && perf === 0 && cur > -2) delta = -1;
 
     if (delta !== 0) {
       const clamped = Math.max(-5, Math.min(5, cur + delta));
@@ -107,9 +118,10 @@ function createRng(seedStr: string): () => number {
 }
 
 export function computeCareerCurveRating(hp: HistoricalPlayer, year: number): number {
-  const span = hp.eraEnd - hp.eraStart;
+  const start = hp.internationalCareer?.debutYear ?? hp.eraStart;
+  const span = careerEnd(hp) - start;
   if (span < 6) return hp.rating;
-  const t = Math.max(0, Math.min(1, (year - hp.eraStart) / span));
+  const t = Math.max(0, Math.min(1, (year - start) / span));
   let earlyPenalty = 0;
   if (t < 0.2) {
     earlyPenalty = Math.round(((0.2 - t) / 0.2) * Math.min(7, span * 0.35));
@@ -148,13 +160,21 @@ export function getSquadForNation(
   suspendedKeys?: Set<string>
 ): ActivePlayer[] {
   const nationPool=playerPool(nation);
-  const recorded=(p:HistoricalPlayer)=>!!p.observations?.[year];
+  const worldCupSquad=(p:HistoricalPlayer)=>p.observations?.[year];
+  const capped=(p:HistoricalPlayer)=>p.capYears?.includes(year) ||
+    p.internationalCareer?.debutYear===year || p.internationalCareer?.finalCapYear===year;
+  const rosterEvidence=(p:HistoricalPlayer)=>(competitionType==='WORLD_CUP'&&worldCupSquad(p)?2:0)+
+    (competitionType!=='OLYMPICS'&&capped(p)?1:0);
+  // Olympic selection has its own age and amateur rules. Senior caps do not bound it.
+  const available=(p:HistoricalPlayer)=>competitionType==='OLYMPICS'
+    ? p.eraStart<=year && year<=p.eraEnd
+    : isWithinCareer(p,year) || (competitionType==='WORLD_CUP' && worldCupSquad(p));
   const matchingRealRaw=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
-    ((p.eraStart<=year && year<=p.eraEnd) || (competitionType==='WORLD_CUP' && recorded(p))) &&
+    available(p) &&
     !suspendedKeys?.has(nation.id+'::'+p.name) && !suspendedKeys?.has(p.nationId+'::'+p.name)
   ).sort((a,b)=>Number(b.source!=='placeholder')-Number(a.source!=='placeholder') ||
-    (competitionType==='WORLD_CUP'?Number(recorded(b))-Number(recorded(a)):0) ||
+    rosterEvidence(b)-rosterEvidence(a) ||
     computeCareerCurveRating(b,year)-computeCareerCurveRating(a,year));
   const olRule=competitionType==='OLYMPICS'?getOlympicEligibilityRule(year):null;
   const cutoff=olympicCutoff(year);
@@ -191,7 +211,7 @@ export function getSquadForNation(
     usedNames.add(hp.name);
     canonicalNames.add(nameKey(hp.name));
     if(overAge(hp))wildcards++;
-    const position=competitionType==='WORLD_CUP'?hp.observations?.[year]??hp.position:hp.position;
+    const position=competitionType==='WORLD_CUP'?worldCupSquad(hp)??hp.position:hp.position;
     counts[position]++;
     const dynOffset = ratingOffsets[hp.id] ?? 0;
     const curvedRating = computeCareerCurveRating(hp, year);
@@ -200,7 +220,8 @@ export function getSquadForNation(
       id: hp.id,
       name: hp.name,
       position, birthDate:hp.birthDate, sourceId:hp.sourceId, overAge:overAge(hp),
-      source:recorded(hp)?'documented':hp.source,
+      internationalCareer:hp.internationalCareer,
+      source:worldCupSquad(hp)||capped(hp)?'documented':hp.source,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
       // Bulk db_ rows are synthetic squad fillers, not verified historical players.
       isReal: !hp.id.startsWith('db_'),
@@ -211,7 +232,7 @@ export function getSquadForNation(
 
   for (const hp of matchingReal) {
     if (squad.length >= 25) break;
-    const pos = competitionType==='WORLD_CUP'?hp.observations?.[year]??hp.position:hp.position;
+    const pos = competitionType==='WORLD_CUP'?worldCupSquad(hp)??hp.position:hp.position;
     const cap = pos === 'GK' ? 3 : 9;
     if (counts[pos] < cap && (pos==='GK'||squad.length<25-Math.max(0,2-counts.GK))) {
       pushRealPlayer(hp);

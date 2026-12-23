@@ -14,7 +14,7 @@ try{
  const squad=(id,y,c,susp)=>sq.getSquadForNation(state(y).nations[id],y,c,{},susp)
  for(const y of [2025,2026,2027,2028,2040,2100]){
   assert.equal(squad('portugal',y).some(p=>p.id==='por_cronaldo'),y<=2026)
-  assert.equal(squad('argentina',y).some(p=>p.id==='arg_messi'),y<=2027)
+  assert.equal(squad('argentina',y).some(p=>p.id==='arg_messi'),y<=2026)
   assert(!squad('france',y).some(p=>p.id==='fra_griezmann'))
  }
  assert(squad('france',2024).some(p=>p.id==='fra_griezmann'))
