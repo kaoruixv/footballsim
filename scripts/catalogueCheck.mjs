@@ -66,6 +66,31 @@ try {
     const player=byPlayerId.get(id)
     assert(player?.uncapped && !player.capYears && !careerEvidence[id],id)
   }
+  // Release career coverage: estimated endpoints stay distinct from sourced caps,
+  // and the published gap ledger must cover every open career exactly once.
+  const documented=p.HISTORICAL_PLAYERS.filter(player=>player.source!=='placeholder')
+  const closed=documented.filter(player=>player.internationalCareer?.finalCapYear!==undefined)
+  const open=documented.filter(player=>player.internationalCareer&&player.internationalCareer.finalCapYear===undefined)
+  const estimated=documented.filter(player=>!player.internationalCareer&&!player.uncapped)
+  const noCaps=documented.filter(player=>player.uncapped)
+  const gaps=new Map()
+  // The ledger permits two empty date fields; the shared parser requires nonempty fields.
+  const gapLedger=read('../../docs/international-career-gaps.csv').replace(/,(\d{4})?,(\d{4})?,([^,\r\n]+)$/gm,(_,debut,latest,id)=>','+(debut??'-')+','+(latest??'-')+','+id)
+  c.readSheet('international-career-gaps.csv',gapLedger,
+    'missing,nation,player,debutYear,latestKnownCapYear,playerId',([missing,nation,name,debut,latest,id],at)=>{
+      const player=byPlayerId.get(id)
+      assert(player && player.source!=='placeholder' && !player.uncapped && !gaps.has(id),at)
+      assert.equal(name,player.name,at)
+      assert.equal(debut,String(player.internationalCareer?.debutYear??'-'),at)
+      assert.equal(latest,String(player.capYears?.at(-1)??player.internationalCareer?.debutYear??'-'),at)
+      assert.equal(missing,debut!=='-'?'Final cap':'Debut and final cap',at)
+      gaps.set(id,missing)
+    })
+  assert.deepEqual([...gaps.keys()].sort(),[...open,...estimated].map(player=>player.id).sort())
+  assert.deepEqual([closed.length,open.length,estimated.length,noCaps.length],[8300,2838,34,170])
+  assert.equal(estimated.filter(player=>player.capYears?.length).length,3)
+  console.log('Career coverage verified:',{closed:closed.length,open:open.length,estimated:estimated.length,
+    recordedAppearances:estimated.filter(player=>player.capYears?.length).length,uncapped:noCaps.length})
   const aliases=JSON.parse(read('historical/internationalPlayerAliases.json'))
   for(const [alias,id] of Object.entries(aliases)){
     assert(playerIds.has(alias)&&playerIds.has(id)&&!aliases[id],alias)
