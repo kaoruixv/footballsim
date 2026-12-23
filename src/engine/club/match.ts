@@ -1,3 +1,5 @@
+import {clubPlayers,type Preparation} from './players'
+import {possessionShift} from '../management'
 import { sampleDixonColesScores, samplePoisson } from '../goalSampling'
 import { estimatedXg, formNoise, possession, scoringShare } from '../metrics'
 import { scoreLimit } from '../resultRules'
@@ -58,7 +60,7 @@ export function validateScore(score: Score) {
 }
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
-  options: MatchOptions = {}, detailed = false, first?: Fixture, fixed?: Score): Fixture {
+  options: MatchOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
   const { homeAdvantage = 60, chaos = 35, goalRate = 1 } = options
   check(Number.isFinite(homeAdvantage) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
   check(f.home !== f.away && clubs[f.home] && clubs[f.away], 'Invalid pairing')
@@ -71,21 +73,25 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const share = scoringShare(gap, chaos, 1)
   const total = 2.52 * goalRate * (f.tie ? .90 : .95) + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
   const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
-  const h = rate(share), a = rate(1 - share)
+  const base=[rate(share),rate(1-share)]
+  const players=preparation?clubPlayers(f,preparation,base,randomFor(seed,key+'/players')):undefined
+  const [h,a]=players?.exposure.regulation??base
   const rho = (f.tie ? -.10 : -.09) * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
   let score: Score
   if (fixed) {
     validateScore(fixed)
     score = structuredClone(fixed)
     const reg = score.regulation
+    if(reg)players?.extra()
     if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
   } else {
     const [hg, ag] = sampleDixonColesScores(h, a, rho, random)
     score = { hg, ag }
     if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
       score.regulation = [hg, ag]
-      score.hg += samplePoisson(h * .31, random)
-      score.ag += samplePoisson(a * .31, random)
+      const extra=players?.extra()??[h,a]
+      score.hg += samplePoisson(extra[0] * .31, random)
+      score.ag += samplePoisson(extra[1] * .31, random)
     }
   }
   let margin = score.hg - score.ag + carry
@@ -97,12 +103,14 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   } else check(score.kicks === undefined, 'Unexpected shootout')
   const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
   if (f.deciding) result.winner = margin > 0 ? f.home : f.away
-  if (detailed) {
+  if (detailed || players) {
     const roll = randomFor(seed, key + '/detail')
     const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
-      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? 1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
+      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
     }))).sort((a, b) => a.minute - b.minute)
-    result.detail = { possession: possession(gap, roll()), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
+    if(players)result.players=players.finish(goals,score.regulation?120:90)
+    const share=possession(gap,roll())+(players?possessionShift(players.sheets):0)
+    result.detail = { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
   }
   return result
 }

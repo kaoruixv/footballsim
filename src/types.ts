@@ -110,6 +110,8 @@ export interface CardEvent {
 }
 
 export interface Appearance {
+  role?:string;
+  generated?:boolean;
   playerId?:string;
   keeperFrom?:number;
   name:string;
@@ -129,7 +131,7 @@ export interface MatchIncident {
   replacement?:string;
 }
 export interface MatchStats {
-  savedShots?: {playerId?:string;minute: number; teamId: string; player?:string}[];
+  savedShots?: {keeper?:string;keeperId?:string;playerId?:string;minute: number; teamId: string; player?:string}[];
   incidents?: MatchIncident[];
   possessionSequence?: string;
   lineups?: Record<string,Appearance[]>;
@@ -281,6 +283,7 @@ export interface Stadium {
 }
 
 export interface Nation {
+  workloads?:import('./engine/management').Workload[];
   id: string;
   name: string;
   code: string;
@@ -316,6 +319,8 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  workloadKey?:string;
+  sheets?:Record<string,import('./engine/management').Sheet>;
   leg?: 1|2;
   firstLegId?: string;
   centralVenue?: boolean;
@@ -675,6 +680,7 @@ export interface ChronicleEntry {
 }
 
 export interface SimSettings {
+  management?:import('./engine/management').Management;
   matchModel?:'classic'|'calibrated'|'neutral';
   forcedEntries?: string[];
   cancelledFixtureKeys?: string[]; // Opt in to individual historical fixture cancellations

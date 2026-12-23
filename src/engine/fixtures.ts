@@ -1,5 +1,7 @@
 import type {Confederation,Match,QualificationZone,SimSettings,TimelineState,Tournament,TournamentGroup} from '../types';
 import {fixtureTie,tieFor,type FixedResult} from './resultRules';
+import {workload,matchDay,type PlayerReport} from './management'
+import {matchDuration} from './matchDuration'
 import {clampElo} from '../data/historicalStrengths';
 
 const modes=['group','day','zone','all','window','instant','round','playoffs'] as const;
@@ -57,6 +59,23 @@ type Operations=Pick<typeof import('./simulator'),
   'updateLeagueMovement' |
   'finalizeTournamentSummary'>;
 
+export function nationalReport(m:Match):PlayerReport {
+  return {lineups:m.stats?.lineups??{},sheets:m.sheets,goals:m.goals,cards:m.cards,incidents:m.stats?.incidents,
+    award:m.stats?.manOfTheMatch?.playerId,duration:matchDuration(m)}
+}
+
+export function recordWorkload(t:Tournament,m:Match,nations:TimelineState['nations']){
+  if(!m.sheets||!m.stats?.lineups)return
+  const key=t.id+'/'+m.id
+  m.workloadKey=key
+  for(const id of [m.homeId!,m.awayId!]){
+    const n=nations[id]
+    const log=n.workloads??[]
+    const day=matchDay(m.matchYear??t.year,m.fixtureDate,log.at(-1)?.day)
+    n.workloads=[...log,workload(key,day,id,nationalReport(m))]
+  }
+}
+
 export function createFixtureEngine({
   simulateMatch, tournamentFixture, getTournamentHostIds, applyMatchPrestigeBoost,
   getAllTournamentMatches, applyDisciplinaryCardUpdates, resolveFinalsGroupPlayoffs,
@@ -77,6 +96,7 @@ export function createFixtureEngine({
     const {updatedMatch:match}=simulateMatch(tournamentFixture(t,m),nations,getTournamentHostIds(t),t.year,settings,
       !m.replayOf&&knockout,t.type,bans,t.strengthSnapshot,m.replayOf?{}:tie,fixed);
     if(!match.played||match.awardedScore) return {t,match};
+    recordWorkload(t,match,nations)
     const h=home.elo,a=away.elo,hp=home.tempPrestigeBoost??0,ap=away.tempPrestigeBoost??0;
     home.elo=clampElo(h+(match.eloDeltaHome??0));
     away.elo=clampElo(a+(match.eloDeltaAway??0));

@@ -1,3 +1,4 @@
+import {recordWorkload} from './fixtures'
 import {continueTimeline} from './simulationContext';
 import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
@@ -147,7 +148,13 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   // A corrected shootout or replay changes advancement, not the preceding match.
   if(fixed&&(fixed.kicks||fixed.replay)&&m.played&&m.homeScore===fixed.score[0]&&m.awayScore===fixed.score[1]&&
       (m.regulation??fixed.score).join()===(fixed.regulation??fixed.score).join()){
-    result.match={...result.match,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
+    for(const id of [m.homeId!,m.awayId!]){
+      const n=nations[id]
+      if(n.workloads)n.workloads=n.workloads.filter(w=>w.key!==result.match.workloadKey&&w.key!==result.match.replay?.workloadKey)
+    }
+    result.match={...result.match,sheets:m.sheets,workloadKey:m.workloadKey,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
+    recordWorkload(t,result.match,nations)
+    if(result.match.replay)recordWorkload(t,result.match.replay,nations)
     // Discard the newly generated bookings along with the synthetic lineups.
     result.t=restoreDiscipline(replaceFixtures(result.t,x=>x===target?result.match:x));
     t=result.t;

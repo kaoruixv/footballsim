@@ -1,3 +1,7 @@
+import {TeamButton,TeamEditor} from './TeamEditor'
+import {nationalReport} from '../engine/fixtures'
+import {formFrom,matchDay,type Management} from '../engine/management'
+import {getAllTournamentMatches,tournamentFixture} from '../engine/simulator'
 import {Modal} from './Modal';
 import React from 'react';
 import { X, Users, Star, Trophy, Calendar, Shield, BarChart2, Award, Globe } from 'lucide-react';
@@ -16,6 +20,9 @@ import { getNationTournamentRecordSummary } from '../data/historicalTitles';
 import { getActiveStadiumsForNation, getPreviouslyRecordedGrounds, getStadiumDisplayName, venueLabel } from '../data/stadiums';
 
 interface NationModalProps {
+  active?:Tournament|null;
+  management?:Management;
+  configure?:(value:Management)=>void;
   nation: Nation | null;
   year: number;
   allNations: Record<string, Nation>;
@@ -42,9 +49,11 @@ export const NationModal: React.FC<NationModalProps> = ({
   career,
   customStadiums,
   playerRatingOffsets,
-  rankingHistory = [],
+  rankingHistory = [],active,management,configure,
   onClose,
 }) => {
+  const [editing,edit]=React.useState(false)
+  React.useEffect(()=>edit(false),[nation?.id])
   if (!nation) return null;
 
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
@@ -130,6 +139,28 @@ export const NationModal: React.FC<NationModalProps> = ({
             )}
           </div>
         )}
+
+        {configure&&<div className="mt-3 grid min-w-0 grid-cols-1 gap-2">
+          <TeamButton open={editing} toggle={()=>edit(!editing)}/>
+          {editing&&(()=>{
+            const id=nation.id
+            const game=active&&getAllTournamentMatches(active).find(m=>!m.played&&(m.homeId===id||m.awayId===id))
+            const fixture=active&&game?tournamentFixture(active,game):undefined
+            const y=fixture?.matchYear??active?.year??year
+            const bans=new Set(Object.entries(active?.suspendedPlayerKeys??{}).filter(([,n])=>n>0).map(([key])=>key))
+            const reports=career.flatMap(t=>getAllTournamentMatches(t)).filter(m=>!m.sharedFrom&&m.stats?.lineups?.[id]).map(nationalReport)
+            return <TeamEditor key={id} id={id} name={nation.name} enabled={!!management?.enabled}
+              saved={management?.teams[id]} roster={getSquadForNation(nation,y,active?.type,playerRatingOffsets)}
+              form={formFrom(nation.workloads)} day={matchDay(y,fixture?.fixtureDate,nation.workloads?.at(-1)?.day)}
+              bans={bans} reports={reports} note={(active?.name??String(y))+' · Selection follows competition eligibility.'}
+              save={(enabled,plan)=>{
+                const teams={...management?.teams}
+                if(plan)teams[id]=plan
+                else delete teams[id]
+                configure({enabled,teams})
+              }}/>
+          })()}
+        </div>}
 
         {/* Prestige & Historical Pedigree Breakdown */}
         <div className="mt-4 rounded-md border border-line bg-inset p-3">

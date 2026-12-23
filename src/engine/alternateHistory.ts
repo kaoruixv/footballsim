@@ -84,7 +84,7 @@ export function teamRecords(state:TimelineState){
 
 export type PlayerRecord={
   team:string;name:string;apps:number;minutes:number;goals:number;assists:number;motm:number;
-  yellow:number;red:number;achievements:string[];
+  starts:number;clean:number;injuries:number;yellow:number;red:number;achievements:string[];
 };
 
 // Share only identity evidence between comparisons. Older rows have names but
@@ -119,7 +119,7 @@ export function playerRecords(worlds:TimelineState[]){
       const ids=aliases.get(fallback);
       const known=id||(ids?.size===1?[...ids][0]:undefined);
       const key=known?JSON.stringify([team,'id',known]):fallback;
-      if(!players.has(key))players.set(key,{team,name,apps:0,minutes:0,goals:0,assists:0,motm:0,yellow:0,red:0,achievements:[]});
+      if(!players.has(key))players.set(key,{team,name,apps:0,starts:0,clean:0,injuries:0,minutes:0,goals:0,assists:0,motm:0,yellow:0,red:0,achievements:[]});
       return players.get(key)!;
     };
     for(const {t,matches} of data){
@@ -129,7 +129,11 @@ export function playerRecords(worlds:TimelineState[]){
         for(const [team,list] of Object.entries(m.stats?.lineups??{}))for(const a of list){
           const p=get(team,a.name,a.playerId);
           p.apps++;
-          p.minutes+=Math.max(0,(a.off??matchDuration(m))-a.on);
+          const minutes=Math.max(0,(a.off??matchDuration(m))-a.on)
+          p.minutes+=minutes
+          p.starts+=Number(a.on===0)
+          if(minutes>=60 && m.goals && !m.goals.some(g=>g.teamId!==team&&g.minute>=a.on&&g.minute<(a.off??Infinity)))p.clean++
+          if(m.stats?.incidents?.some(e=>e.kind==='injury'&&e.teamId===team&&(e.playerId??e.player)===(a.playerId??a.name)))p.injuries++
           if(team===t.championId&&m.stage!=='QUAL'&&m.stage!=='PLAYOFF') champions.add(p);
         }
         for(const g of m.goals??[]){
@@ -139,7 +143,11 @@ export function playerRecords(worlds:TimelineState[]){
         }
         const star=m.stats?.manOfTheMatch;
         if(star)get(star.teamId,star.name,star.playerId).motm++;
-        for(const c of m.cards??[])get(c.teamId,c.playerName,c.playerId)[c.type==='RED'?'red':'yellow']++;
+        for(const c of m.cards??[]){
+          const p=get(c.teamId,c.playerName,c.playerId)
+          p[c.type==='RED'?'red':'yellow']++
+          if(c.secondYellow)p.yellow++
+        }
       }
       if(t.status!=='FINISHED')continue;
       for(const p of champions)p.achievements.push(t.name+' · Winner');

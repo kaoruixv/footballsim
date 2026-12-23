@@ -1,3 +1,4 @@
+import {managedProjection,configure} from './coaching'
 import { Calendar, day, editionKey, matchKey, season, validDate, warning } from './calendar'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
@@ -5,7 +6,7 @@ import { domesticRules } from './catalogue'
 import { allocations, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import { unique } from './formats'
-import { check, strength, validateScore } from './match'
+import { check, playMatch, strength, validateScore } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 export { domesticRules, cupDefinition, domesticAccess }
@@ -27,7 +28,11 @@ function checkSettings(packs: Pack[], settings: Settings) {
     ['background', 'detailed'].includes(settings[p.competition])), 'Settings must cover exactly the selected competitions')
 }
 
-function project(input: Inputs): State {
+function project(input:Inputs,previous?:State):State {
+  return input.options.coaching?managedProjection(input,previous,build):build(input)
+}
+
+function build(input: Inputs,play=playMatch): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
@@ -39,7 +44,7 @@ function project(input: Inputs): State {
   checkSettings(packs, settings)
   check(packs.length, 'Empty club snapshot')
   const codes = unique(packs.map(p => p.competition), 'competition list')
-  const cal = new Calendar({ ...input, packs })
+  const cal = new Calendar({ ...input, packs },play)
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
   check(options.domesticVersion === undefined || options.domesticVersion === 1, 'Unsupported domestic rules')
   const rulesFor = (year: number) => ({ ...pilotRules(year), ...(options.domesticVersion ? domesticRules(start, year) : {}), ...options.leagues })
@@ -167,6 +172,7 @@ export function apply(state: State, command: Command, settings: Settings = state
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   const input: Inputs = { packs, seed, start, date, options, played, edits, settings: { ...settings } }
+  if(command.type==='manage')return configure(state,command)
   if (command.type === 'advance') {
     validDate(command.through)
     input.date = day(command.through, 1)
@@ -180,7 +186,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       const year = Number(e.season.slice(0, 4))
       input.date = (year + 1) + (e.season.length === 4 ? '-01-01' : '-07-01')
       check(input.date > date, 'Competition cannot progress with the available data')
-      const next = project(input)
+      const next = project(input,state)
       check(current(next, e.competition).season !== e.season &&
         (e.deferred || history(next).some(old => editionKey(old) === editionKey(e))), 'Incomplete edition or missing next field')
       return next
@@ -207,7 +213,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       input.played = [...played, key]
     }
   }
-  return project(input)
+  return project(input,state)
 }
 
 function validate(value: unknown, start: Start, settings: Settings): asserts value is State {

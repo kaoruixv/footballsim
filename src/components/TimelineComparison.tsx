@@ -155,8 +155,8 @@ function Stats({state,other,names,players}:{players:boolean}&Pair){
         {players?careers.map(({players},i)=>{
           const p=players.get(id);
           return <td key={i}>{p?<><strong>{p.goals} goals · {p.assists} assists</strong>
-            <small>{p.apps} apps · {p.minutes} min · {p.motm} POTM</small>
-            <small>{p.yellow} yellow · {p.red} red</small>
+            <small>{p.apps} apps · {p.starts} starts · {p.minutes} min · {p.motm} POTM</small>
+            <small>{p.yellow} yellow · {p.red} red · {p.injuries} injuries · {p.clean} clean sheets</small>
             {p.achievements.length>0&&<details><summary>Awards ({p.achievements.length})</summary>
               {p.achievements.map((a,j)=><p key={j}>{a}</p>)}</details>}</>:'—'}</td>;
         }):teams.map((map,i)=>{

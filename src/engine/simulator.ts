@@ -73,6 +73,7 @@ import {
 import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamentSize, getQualificationMatchYear } from './schedule';
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
+import {selectTeam,formFrom,matchDay} from './management'
 import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, pickWeightedPlayer, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
@@ -1049,7 +1050,10 @@ export function simulateMatch(
 
   // Squad-strength residual impact (±24 Elo max) relative to Elo baseline + positional GK/DF/FW/MF profile
   // Only share selection within this match. The next match may have different bans or ratings.
-  const roster=(nat:Nation)=>getSquadForNation(nat,effYear,competitionType,undefined,suspendedKeys);
+  const teamsManaged=settings.management?.enabled?settings.management.teams:undefined
+  const advanced=teamsManaged&&(teamsManaged[home.id]||teamsManaged[away.id])
+  // Keep player IDs stable across suspensions. Filter after building the eligible age pool.
+  const roster=(nat:Nation)=>getSquadForNation(nat,effYear,competitionType,undefined,advanced?undefined:suspendedKeys);
   const homeRoster=roster(home), awayRoster=roster(away);
   const computeSquadProfile = (sq:Readonly<typeof homeRoster>) => {
     if (sq.length < 7) return null;
@@ -1199,11 +1203,15 @@ export function simulateMatch(
 
   const preHomeRed = simulationRandom() < 0.015 ? 1 : 0;
   const preAwayRed = simulationRandom() < 0.015 ? 1 : 0;
-  const lineups=[planLineup(home,effYear,competitionType,preHomeRed,suspendedKeys,homeRoster),
-    planLineup(away,effYear,competitionType,preAwayRed,suspendedKeys,awayRoster)];
+  const lineups=[home,away].map((n,i)=>{
+    const players=i?awayRoster:homeRoster
+    const selection=advanced?selectTeam(n.id,players,teamsManaged[n.id],
+      matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys):undefined
+    return planLineup(n,effYear,competitionType,i?preAwayRed:preHomeRed,suspendedKeys,players,selection)
+  });
   const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
   const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
-  const [extraHome,extraAway]=exposure.extra;
+  let [extraHome,extraAway]=exposure.extra;
   const baseRho = isKnockout ? -0.10 : -0.09;
   const dcRho = calibrated?(effYear<1960?0:-.12):absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
   let [homeScore,awayScore]=sampleDixonColesScores(adjLambdaHome,adjLambdaAway,dcRho);
@@ -1234,7 +1242,10 @@ export function simulateMatch(
   const shootout: PenaltyKick[] = [];
   const pools:NonNullable<Match['shootoutPools']>=[];
   let silverFirst:[number,number]|undefined;
-  const enterExtraTime=()=>lineups.forEach((p,i)=>extraTimeChange(p,i?away.id:home.id,effYear,competitionType));
+  const enterExtraTime=()=>{
+    lineups.forEach((p,i)=>extraTimeChange(p,i?away.id:home.id,effYear,competitionType))
+    if(advanced)[extraHome,extraAway]=exposure.extra
+  };
   let decidedBy: MatchDeciderType = 'REGULAR';
   let replayScore: string | undefined;
   let overrideWinnerId: string | null = null;
@@ -1421,6 +1432,7 @@ export function simulateMatch(
     updatedMatch: {
       ...match,
       penalties,
+      ...(advanced?{sheets:{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}}:{}),
       synthetic:fixed?true:undefined,
       effects:undefined,
       regulation:[regulationHome,regulationAway],
@@ -12338,6 +12350,9 @@ export function revertMatchEloForReset(matches:Match[], nations:Record<string,Na
     changes.set(id,{elo:total.elo+elo,prestige:total.prestige+prestige});
   }
   for(const m of new Set(matches.flatMap(withReplay))){
+    if(m.workloadKey)for(const id of [m.homeId,m.awayId]){
+      if(id&&nations[id]?.workloads)nations[id]={...nations[id],workloads:nations[id].workloads!.filter(w=>w.key!==m.workloadKey)}
+    }
     if(!m.played||m.awardedScore||m.unrated) continue;
     include(m.homeId,m.effects?.home??m.eloDeltaHome??0,m.effects?.homePrestige??0);
     include(m.awayId,m.effects?.away??m.eloDeltaAway??0,m.effects?.awayPrestige??0);

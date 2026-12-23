@@ -1,26 +1,65 @@
-import {simulationRandom} from './simulationContext';
-import type {MatchLineup} from './squads';
+import {simulationRandom} from './simulationContext'
+import {onPitch,type MatchLineup} from './lineups'
+import {tacticsAt,intensity} from './management'
+import type {PlayerPosition} from '../types'
 
-// Piecewise Poisson exposure. Condition regulation goal times on the same
-// intervals used for the count, preserving the joint low-score correction.
-export function scoringExposure(plans:MatchLineup[], base:number[]) {
-  const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!));
-  const starts=[...new Set([1,...exits.flat()])].sort((a,b)=>a-b);
-  const segments=starts.map((start,i)=>{
-    const duration=(starts[i+1]??91)-start;
-    const short=exits.map(times=>times.filter(m=>m<=start).length);
-    const rates=base.map((value,side)=>value*.86**short[side]*1.14**short[1-side]);
-    return {start,duration,rates};
-  });
-  const regulation=base.map((_,side)=>segments.reduce((n,s)=>n+s.rates[side]*s.duration/90,0));
-  function minute(side:number){
-    let target=simulationRandom()*regulation[side]*90;
-    for(const s of segments){
-      const weight=s.duration*s.rates[side];
-      if(target<weight)return s.start+Math.floor(target/s.rates[side]);
-      target-=weight;
-    }
-    return 90;
+function units(plan:MatchLineup,minute:number){
+  const selection=plan.selection!
+  const {sheet,reference}=selection
+  const t=tacticsAt(sheet,minute)
+  const score={GK:0,DF:0,MF:0,FW:0},count={...score}
+  for(const p of onPitch(plan,minute)){
+    const pos:PlayerPosition=p.position
+    const natural=(p as typeof selection.squad[number]).natural
+    const elapsed=minute-plan.appearances.find(a=>a.playerId===p.id)!.on
+    const fatigue=Math.max(0,elapsed-40)*.085*intensity(sheet,minute)
+    score[pos]+=p.rating-reference[pos]-(natural===pos?0:pos==='GK'?32:12)-fatigue
+    count[pos]++
   }
-  return {regulation,minute,extra:segments[segments.length-1].rates};
+  const avg=(pos:PlayerPosition)=>Math.max(-25,Math.min(10,score[pos]/(count[pos]||1)))
+  return {t,attack:.006*avg('FW')+.004*avg('MF'),defense:.006*avg('DF')+.004*avg('GK'),
+    shape:(count.FW-2)*.029-(count.DF-4)*.024,mid:count.MF-4}
+}
+
+function modifiers(plans:MatchLineup[],minute:number){
+  const sides=plans.map(p=>units(p,minute))
+  return sides.map(({t,attack,shape,mid},i)=>{
+    const rival=sides[1-i],o=rival.t
+    // More bodies forward and quicker play open both ends. The value of
+    // pressure, possession and counter runs depends on the opposing setup.
+    const openness=.065*(t.mentality+o.mentality)+.035*(t.tempo+o.tempo)+shape+rival.shape
+      -.018*(t.possession+o.possession)-.014*(t.counter+o.counter)
+    const matchup=.042*(t.counter*o.line-o.counter*t.line)+.028*(t.pressing*o.possession-o.pressing*t.possession)
+      +.018*(t.width*rival.mid-o.width*mid)+.013*(t.possession*mid-o.possession*rival.mid)
+      +.017*(t.line+o.line)+.014*(t.width+o.width)+.018*(t.pressing+o.pressing)
+    return Math.max(.55,Math.min(1.55,1+attack-rival.defense+openness+matchup))
+  })
+}
+
+// Condition goal times on the same intervals used for the joint score.
+export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom) {
+  const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!))
+  const advanced=!!plans[0].selection
+  const changes=advanced?plans.flatMap(p=>[46,76,p.selection!.sheet.switchAt??1,...p.appearances.map(a=>a.on)]):[]
+  const starts=[...new Set([1,...exits.flat(),...changes])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
+  function ratesAt(minute:number) {
+    const short=exits.map(times=>times.filter(m=>m<=minute).length)
+    const mult=advanced?modifiers(plans,minute):[1,1]
+    return base.map((value,side)=>value*.86**short[side]*1.14**short[1-side]*mult[side])
+  }
+  const segments=starts.map((start,i)=>{
+    const duration=(starts[i+1]??91)-start
+    return {start,duration,rates:ratesAt(start+Math.floor((duration-1)/2))}
+  })
+  const regulation=base.map((_,side)=>segments.reduce((n,s)=>n+s.rates[side]*s.duration/90,0))
+  function minute(side:number){
+    let target=random()*regulation[side]*90
+    for(const s of segments){
+      const weight=s.duration*s.rates[side]
+      if(target<weight)return s.start+Math.floor(target/s.rates[side])
+      target-=weight
+    }
+    return 90
+  }
+  return {regulation,minute,get extra(){return advanced?ratesAt(105):segments[segments.length-1].rates}}
 }

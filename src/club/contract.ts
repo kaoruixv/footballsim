@@ -34,6 +34,7 @@ export const seasonId = (code:string, season:string) => code + '/' + season;
 export const matchId = (edition:string, id:string) => edition + '/' + id;
 
 export type Fixture = {
+  players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; date?:string; counts:boolean;
   stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; detail?:{possession:number; xg:[number,number]};
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';

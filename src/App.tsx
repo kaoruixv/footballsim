@@ -217,7 +217,7 @@ export default function App() {
     }));
     // Retain custom identities referenced by templates and stadiums without carrying future trophies.
     for(const [id,n] of Object.entries(state.nations)) if(!rebuilt.nations[id])
-      rebuilt.nations[id]={...n,active:false,titles:emptyTitles(),tempPrestigeBoost:0};
+      rebuilt.nations[id]={...n,workloads:undefined,active:false,titles:emptyTitles(),tempPrestigeBoost:0};
     if(await timeline.launch({...rebuilt,settings:state.settings,customTemplates:state.customTemplates,customStadiums:state.customStadiums}))
       showToast('Started a separate timeline in '+year);
   };
@@ -1223,6 +1223,9 @@ export default function App() {
       />
 
       <NationModal
+        active={state.activeTournament}
+        management={state.settings.management}
+        configure={management=>handleUpdateSettings({management})}
         nation={selectedNationId ? state.nations[selectedNationId] ?? null : null}
         year={state.currentYear}
         allNations={state.nations}

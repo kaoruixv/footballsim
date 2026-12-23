@@ -1,3 +1,4 @@
+import {validPlan} from '../engine/management'
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
@@ -56,6 +57,8 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   const team=(id:string)=>text(id)&&Object.hasOwn(s.nations,id);
   const teams=(ids:string[])=>Array.isArray(ids)&&ids.every(team);
   for(const [id,n] of Object.entries(s.nations)){
+    if(n?.workloads!==undefined)check(Array.isArray(n.workloads)&&n.workloads.every(w=>text(w?.key)&&Number.isInteger(w.day)&&
+      Array.isArray(w.players)&&w.players.every(p=>Array.isArray(p)&&p.length===6&&text(p[0])&&p.slice(1).every(v=>Number.isInteger(v)&&Number(v)>=0&&Number(v)<=120))),'player workloads')
     check(n?.id===id&&text(n.name)&&text(n.code)&&typeof n.active==='boolean'&&confs.includes(n.confederation)&&
       [n.elo,n.attackBias,n.defenseBias,n.fifaJoinYear].every(Number.isFinite)&&object(n.titles)&&
       Object.values(n.titles).every(count)&&Array.isArray(n.colors)&&n.colors.length===2&&
@@ -78,6 +81,8 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
   const cfg=s.settings;
   if(cfg!==undefined){
     check(object(cfg),'settings');
+    if(cfg.management!==undefined)check(object(cfg.management)&&typeof cfg.management.enabled==='boolean'&&
+      object(cfg.management.teams)&&Object.values(cfg.management.teams).every(validPlan),'team plans');
     if(cfg.matchModel!==undefined)check(['classic','calibrated','neutral'].includes(cfg.matchModel),'match model');
     const rules=(r:Record<number,string>)=>object(r)&&Object.entries(r).every(([y,m])=>year(Number(y))&&drawMode(m));
     if(cfg.competitionFormats!==undefined) check(object(cfg.competitionFormats)&&Object.entries(cfg.competitionFormats).every(([c,r])=>Object.hasOwn(COMPETITION_META,c)&&rules(r)),'competition formats');
@@ -124,6 +129,10 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.sheets!==undefined)check(object(m.sheets)&&[m.homeId,m.awayId].every(id=>{
+      const sheet=id&&m.sheets?.[id]
+      return id&&sheet&&validPlan(sheet)&&text(sheet.captain)&&m.stats?.lineups?.[id]?.some(a=>!a.on&&a.playerId===sheet.captain)
+    }),'match team sheets')
     if(m.matchModel!=null)check(['classic','neutral','calibrated'].includes(m.matchModel),'fixture model');
     if(m.strengthBreakdown!==undefined)check(Array.isArray(m.strengthBreakdown)&&m.strengthBreakdown.length===2&&
       m.strengthBreakdown.every((r,i)=>r?.teamId===(i?m.awayId:m.homeId)&&[r.anchor,r.squad,r.venue,r.effective,r.intensity].every(Number.isFinite)),'match strength');

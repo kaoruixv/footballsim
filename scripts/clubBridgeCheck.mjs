@@ -11,7 +11,7 @@ let server
 try {
   cpSync(c1 + '/src/club', root + '/src/club', { recursive: true })
   cpSync('src/engine/club', root + '/src/engine/club', { recursive: true })
-  for (const name of ['metrics', 'goalSampling', 'resultRules', 'rules'])
+  for (const name of ['metrics', 'goalSampling', 'resultRules', 'rules', 'management', 'lineups', 'scoringExposure', 'simulationContext'])
     cpSync('src/engine/' + name + '.ts', root + '/src/engine/' + name + '.ts')
   server = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false } })
   const saves = await server.ssrLoadModule('/src/club/saves.ts')

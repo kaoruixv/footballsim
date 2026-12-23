@@ -1,4 +1,8 @@
 import {useEffect, useMemo, useState} from 'react';
+import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
+import {referencePlayers} from '../engine/club/players'
+import {clubHistory} from '../engine/club/coaching'
+import type {State} from '../engine/club'
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
 import {engine, hasFormat, requiredBackground, view} from './bridge';
@@ -70,7 +74,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
-      {tab==='Clubs' && <Clubs key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='Clubs' && <Clubs state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;
@@ -191,6 +195,7 @@ export function Matches({edition:e,detailed,act,playable}:{edition:Edition;detai
       {f.drawWinner && <p className="text-xs text-muted">{e.clubs[f.drawWinner]?.name} advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
       {f.winner && <p className="text-xs text-accent-ink">Tie winner · {e.clubs[f.winner]?.name}</p>}
       {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
+      {f.players&&<MatchSheets report={f.players} names={e.clubs}/>}
       {act && f.counts && (f.score?editing===f.id?
         <ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
         <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>Edit result</button>:
@@ -239,7 +244,8 @@ function SquadLists({data}:{data:Squad}) {
   </div>;
 }
 
-function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings}) {
+function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings}) {
+  const [manager,manage]=useState('')
   const [open,setOpen]=useState<{club:Club;kind:'squad'|'observations'}>();
   const [data,setData]=useState<Evidence|Squad>();
   const [error,setError]=useState('');
@@ -267,12 +273,35 @@ function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:P
           {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':
             c.profile?.squad?'Game reference only':'No dated squad available'}</p>}
         </div></div>
+        {detailed&&state&&<TeamButton open={manager===c.id} toggle={()=>manage(manager===c.id?'':c.id)}/>}
         {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
         {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
+      {state&&detailed&&manager===c.id&&<ClubEditor club={c} db={db} state={state} pack={pack} settings={settings} act={act}/>}
       {open?.club.id===c.id && (error?<p role="alert">{error}</p>:data?.club===c.id?
         'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen} · {p.source}</li>)}</ul>:
         <SquadLists data={data}/>:<p role="status">Loading player data…</p>)}
     </div>)}
   </div>;
+}
+
+function ClubEditor({club,db,state,pack,settings,act}:{club:Club;db:ClubDatabase;state:State;pack:Pack;settings:Settings;act:Act}){
+  const coach=state.options.coaching
+  const selected=coach?.teams[club.id]
+  const [data,set]=useState<Squad|null>()
+  useEffect(()=>{
+    if(selected||!club.profile?.squad)return
+    let live=true
+    db.squad(pack.start,club,pack.competition,settings).then(v=>{if(live)set(v)},()=>{if(live)set(null)})
+    return ()=>{live=false}
+  },[club,db,pack,settings,selected])
+  if(!selected&&club.profile?.squad&&data===undefined)return <p role="status">Loading squad…</p>
+  const roster=selected?.roster??referencePlayers(club.id,data??undefined)
+  const source=roster.length?'Dated reference players · registration unverified. Ratings and missing positions are estimated.':
+    'No usable squad data. Generated players will cover all positions.'
+  return <div className="mt-3 max-w-2xl">
+    <TeamEditor id={club.id} name={club.name} roster={roster} {...clubHistory(state,club.id)}
+      enabled={!!coach?.enabled} saved={selected?.inactive?undefined:selected?.plan}
+      note={source+' Detailed competitions only.'} save={(enabled,plan)=>act({type:'manage',club:club.id,enabled,selection:plan?{plan,roster}:undefined})}/>
+  </div>
 }

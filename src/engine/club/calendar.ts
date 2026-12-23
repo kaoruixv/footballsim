@@ -24,7 +24,7 @@ export class Calendar {
   private readonly booked = new Set<string>()
   private readonly fixed = new Set<string>()
   private readonly played: Set<string>
-  constructor(readonly input: Inputs) {
+  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch) {
     this.played = new Set(input.played)
     const register = (c: Club, estimate?: number) => {
       unique([c.id])
@@ -109,7 +109,7 @@ export class Calendar {
     const due = date < this.input.date || this.played.has(key) || edit
     const ready = !f.firstLeg || first?.score
     const result = ready && (edit || (!f.score && due)) ?
-      playMatch(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed', first, edit) : f
+      this.play(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed', first, edit) : f
     e.fixtures.push(result)
     return result
   }

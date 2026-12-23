@@ -22,6 +22,7 @@ export type Fixture = Pairing & {
   id: string; stage: string; date: string; counts: boolean; round?: number; neutral?: boolean
   tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; drawWinner?: string; noExtraTime?: boolean
   score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
+  players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
 }
 export type Row = {
@@ -58,6 +59,7 @@ export type Edition = {
   continentalWinner?: string; periods?: Row[][]; challenger?: string; deferred?: boolean; splits?: string[][]; promoted?: string[]; field?: string[]
 }
 export type Command =
+  | { type:'manage'; club:string; enabled:boolean; selection?:import('./players').ClubPlan }
   | { type: 'edit'; competition: string; season?: string; match: string; score: Score }
   | { type: 'simulate'; competition: string; match: string }
   | { type: 'advance'; through: string }
@@ -69,6 +71,7 @@ export type CupRule = {
   rounds: { on: string; legs: 1 | 2; neutral?: boolean; directKicks?: boolean }[]
 }
 export type Options = MatchOptions & {
+  coaching?:import('./players').Coaching
   domesticVersion?: 1
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>

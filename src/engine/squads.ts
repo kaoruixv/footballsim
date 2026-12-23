@@ -1,10 +1,10 @@
+import {possessionShift} from './management'
+import {onPitch, buildLineup, addExtra, type MatchLineup} from './lineups'
+export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
 import {estimatedXg, possession as possessionShare} from './metrics';
 import {
   ActivePlayer,
-  CardEvent,
-  Appearance,
-  MatchIncident,
   PenaltyKick,
   CompetitionType,
   GoalEvent,
@@ -402,7 +402,8 @@ export function generateMatchStats(
   kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
 ): MatchStats {
   const diff = effHome - effAway;
-  const homePossession = possessionShare(diff, simulationRandom());
+  const shift=lineups?.[0].selection?possessionShift(lineups.map(p=>p.selection?.sheet)):0
+  const homePossession = Math.max(18,Math.min(82,possessionShare(diff, simulationRandom())+shift));
   const awayPossession = 100 - homePossession;
 
   const attempts=(id:string,outcome:'missed'|'saved')=>kicks.filter(k=>k.minute!==undefined && k.teamId===id && k.outcome===outcome).length;
@@ -457,7 +458,10 @@ export function generateMatchStats(
     for(const kind of ['saved','wide','corner'] as const) for(let n=0;n<counts[kind];n++){
       const minute=1+Math.floor(simulationRandom()*minutes);
       const {name:player,id:playerId}=pickWeightedPlayer(onPitch(plan,minute),kind==='corner'?'ASSISTER':'SCORER');
-      if(kind==='saved') savedShots.push({minute,teamId:team.id,player,playerId});
+      if(kind==='saved'){
+        const keeper=plan.selection?onPitch(plans[1-i],minute).find(p=>p.position==='GK'):undefined
+        savedShots.push({minute,teamId:team.id,player,playerId,...keeper?{keeper:keeper.name,keeperId:keeper.id}:{}})
+      }
       else incidents.push({minute,teamId:team.id,kind,player,playerId});
     }
     return {id:team.id,lineup:plan,minutes,squad:plan.squad.filter(p=>plan.appearances.some(a=>a.name===p.name)),
@@ -497,127 +501,11 @@ export function generateMatchStats(
   };
 }
 
-export interface MatchLineup {
-  squad:ActivePlayer[];
-  appearances:Appearance[];
-  incidents:MatchIncident[];
-  cards:CardEvent[];
-}
-
-export function onPitch(lineup:MatchLineup, minute:number) {
-  const names=new Set(lineup.appearances.filter(p=>p.on<=minute && (p.off===undefined || minute<p.off)).map(p=>p.name));
-  const keeper=lineup.appearances.find(a=>names.has(a.name)&&a.keeperFrom!==undefined&&a.keeperFrom<=minute);
-  return lineup.squad.filter(p=>names.has(p.name)).map(p=>p.name===keeper?.name && p.position!=='GK'?{...p,position:'GK' as const}:p);
-}
-
-export function changeRules(year:number, competition?:CompetitionType) {
-  const modern=year>=2020;
-  const extra=modern || (competition==='WORLD_CUP' && year===2018);
-  return {limit:year<1970?0:year<1995?2:modern?5:3, windows:modern?3:Infinity,extra,
-    reserveKeeper:year===1994 && competition==='WORLD_CUP'};
-}
-
-const pick=<T,>(list:T[])=>list[Math.floor(simulationRandom()*list.length)];
-function substitute(plan:MatchLineup,teamId:string,minute:number,out:ActivePlayer,incoming:ActivePlayer,opportunity:MatchIncident['opportunity']){
-  plan.appearances.find(a=>a.playerId===out.id)!.off=minute;
-  plan.appearances.push({name:incoming.name,playerId:incoming.id,on:minute,keeperFrom:incoming.position==='GK'?minute:undefined});
-  plan.incidents.push({minute,teamId,kind:'substitution',player:out.name,playerId:out.id,replacement:incoming.name,replacementId:incoming.id,opportunity});
-}
-
-// The change belongs to the interval after the ninetieth minute. Never schedule
-// a late change before knowing whether a golden or silver goal ends play.
 export function extraTimeChange(plan:MatchLineup,teamId:string,year:number,type:CompetitionType) {
-  const rule=changeRules(year,type);
-  const used=plan.incidents.filter(e=>e.kind==='substitution').length;
-  if(used>=rule.limit+Number(rule.extra)||simulationRandom()>.60)return;
-  const bench=plan.squad.filter(p=>p.position!=='GK'&&!plan.appearances.some(a=>a.playerId===p.id));
-  const outgoing=pick(onPitch(plan,91).filter(p=>p.position!=='GK'));
-  if(outgoing && bench.length)substitute(plan,teamId,91,outgoing,bench.find(p=>p.position===outgoing.position)??bench[0],used===rule.limit?'extra':'interval');
+  addExtra(plan,teamId,year,type,simulationRandom)
 }
 
 export function planLineup(nation:Nation, year:number, competition:CompetitionType|undefined, red:number, suspended?:Set<string>,
-  roster:readonly ActivePlayer[]=getSquadForNation(nation,year,competition,undefined,suspended)):MatchLineup {
-  const squad=roster.slice().sort((a,b)=>b.rating-a.rating);
-  const starters:ActivePlayer[]=[];
-  for(const [position,count] of [['GK',1],['DF',4],['MF',4],['FW',2]] as const)
-    starters.push(...squad.filter(p=>p.position===position).slice(0,count));
-  starters.push(...squad.filter(p=>p.position!=='GK' && !starters.includes(p)).slice(0,11-starters.length));
-  const bench=squad.filter(p=>!starters.includes(p));
-  const plan:MatchLineup={squad,appearances:starters.map(p=>({name:p.name,playerId:p.id,on:0,keeperFrom:p.position==='GK'?0:undefined})),incidents:[],cards:[]};
-  const teamId=nation.id;
-  const booked=new Set<string>();
-  const second=year>=1970 && red && simulationRandom()<0.55;
-  const dismissal=red?30+Math.floor(simulationRandom()*59):0;
-  const first=second?5+Math.floor(simulationRandom()*(dismissal-5)):0;
-  let protectedId:string|undefined;
-  const rule=changeRules(year,competition);
-  const count=Math.min(rule.limit,2+Math.floor(simulationRandom()*4));
-  const injury=simulationRandom()<.12?12+Math.floor(simulationRandom()*78):0;
-  const forced=!!injury&&simulationRandom()<.55;
-  const windows=new Set<number>();
-  while(windows.size<Math.min(count,rule.windows)){
-    const minute=50+Math.floor(simulationRandom()*38);
-    // Linear probing keeps deterministic test streams from stalling.
-    let slot=minute;
-    while(windows.has(slot))slot=50+(slot-49)%38;
-    windows.add(slot);
-  }
-  const slots=[...windows];
-  const subs=Array.from({length:count},(_,i)=>slots[i%slots.length]);
-  if(count && simulationRandom()<.12)subs[0]=46;
-  const used=new Set<number>();
-  let changes=0,keeperException=false;
-  const bookings=year<1970?[]:Array.from({length:Math.floor(simulationRandom()*4)},()=>8+Math.floor(simulationRandom()*80));
-  for(const minute of [...new Set([first,dismissal,injury,...subs,...bookings])].filter(Boolean).sort((a,b)=>a-b)){
-    const available=()=>onPitch(plan,minute).filter(p=>plan.appearances.some(a=>a.playerId===p.id && a.on<minute));
-    const change=(out:ActivePlayer,keeper=false)=>{
-      const reserve=keeper&&rule.reserveKeeper&&!keeperException;
-      if((changes>=rule.limit&&!reserve)||(minute!==46&&!used.has(minute)&&used.size>=rule.windows))return false;
-      const incoming=bench.find(p=>p.position===(keeper?'GK':out.position))??(!keeper?bench.find(p=>p.position!=='GK'):undefined);
-      if(!incoming)return false;
-      bench.splice(bench.indexOf(incoming),1);
-      substitute(plan,teamId,minute,out,incoming,minute===46?'interval':'window');
-      if(minute!==46)used.add(minute);
-      if(reserve)keeperException=true;else changes++;
-      return true;
-    };
-    const ensureKeeper=(incident:MatchIncident|CardEvent)=>{
-      const field=onPitch(plan,minute);
-      if(field.some(p=>p.position==='GK'))return;
-      const replacement=field.find(p=>p.id!==protectedId)!;
-      plan.appearances.find(a=>a.playerId===replacement.id)!.keeperFrom=minute;
-      incident.emergencyKeeper=replacement.name;
-    };
-    const caution=()=>{
-      const p=pick(available().filter(p=>!booked.has(p.id)));
-      if(p){booked.add(p.id);plan.cards.push({minute,teamId,playerName:p.name,playerId:p.id,type:'YELLOW'});}
-      return p?.id;
-    };
-    if(first===minute)protectedId=caution();
-    if(dismissal===minute){
-      const p=available().find(p=>p.id===protectedId)??pick(available());
-      const card:CardEvent={minute,teamId,playerName:p.name,playerId:p.id,type:'RED',secondYellow:!!protectedId};
-      plan.cards.push(card);
-      plan.appearances.find(a=>a.playerId===p.id)!.off=minute;
-      if(p.position==='GK'){
-        change(pick(available()),true);
-        ensureKeeper(card);
-      }
-    }
-    for(const _ of bookings.filter(m=>m===minute))caution();
-    const injured=minute===injury?pick(available().filter(p=>p.id!==protectedId)):undefined;
-    if(injured){
-      const event:MatchIncident={minute,teamId,kind:'injury',player:injured.name,playerId:injured.id,forcedExit:forced};
-      plan.incidents.push(event);
-      if(forced&&!change(injured,injured.position==='GK')){
-        plan.appearances.find(a=>a.playerId===injured.id)!.off=minute;
-        ensureKeeper(event);
-      }
-    }
-    for(const _ of subs.filter(m=>m===minute)){
-      const outgoing=pick(available().filter(p=>p.position!=='GK'&&p.id!==protectedId));
-      if(outgoing)change(outgoing);
-    }
-  }
-  return plan;
+  roster:readonly ActivePlayer[]=getSquadForNation(nation,year,competition,undefined,suspended),selection?:import('./management').Selection):MatchLineup {
+  return buildLineup(nation.id,year,competition,red,roster,simulationRandom,selection)
 }
