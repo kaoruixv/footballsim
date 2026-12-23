@@ -40,14 +40,43 @@ squad registrations.
 - Exact historical seeded Estonia team outcomes use the original C0.5 inputs.
   Current C0.7 runs use general competition integrity and rollover checks.
 
-## Browser acceptance and release limitation
+## Browser acceptance
 
-The initial browser attempts in this restricted worktree encountered EPERM.
-Independent local browser verification subsequently passed all 13 suites on
-the exact C0.7 candidate b87259e, including mobile and IndexedDB. The additional
-C4.5.3 Gibraltar checks and public/private HTTP asset checks also passed. See
-[C07-BROWSER-QA.md](C07-BROWSER-QA.md) for the detailed receipt. The public
-build intentionally excludes private club data; public redistribution still
-requires a cleared data and asset bundle.
-No private data is committed, and no changes are pushed, deployed or merged
-into main.
+All 13 browser suites passed in headless Chrome 159 on the exact C0.7 candidate
+`b87259e`. The independent run used an approved loopback preview and isolated
+browser profiles after the original sandbox listener returned `EPERM`.
+[C07-BROWSER-QA.md](C07-BROWSER-QA.md) records the tested commit, environment,
+and results for each suite.
+
+- At 320, 390 and 1280 CSS px, the Gibraltar Workshop copy produced 125 fixtures
+  from `club-c4.1` and 135 from `club-c45.1` and the current `club-c45.3`. JSON
+  round trips, saved template reload, and seeded replay passed. The source club
+  saves stayed unchanged.
+- Mobile import, reload and replay passed. The full save suite restored 36
+  editions on mobile. IndexedDB checks passed for stale-tab conflicts, 12 club
+  branches, worker retry, quota rollback, and national archive recovery.
+- Both production previews started without downloading club data. The public
+  build contained zero private club files. All six sampled catalogue, core,
+  player, crest, and legacy payloads were served only by the private preview.
+
+## Release-readiness checklist
+
+This checklist applies to the tested candidate `b87259e`. The later shared
+start-date change at `40e9270` needs separate verification if included in a
+release candidate.
+
+- [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
+- [x] Build both production packages and pass the public package check with the
+  private inputs staged locally.
+- [x] Pass all nine versioned replay checks, legacy save migrations, and the
+  national engine and edition regressions.
+- [x] Pass the pilot and all-catalogue club simulation checks through June 2036.
+- [x] Pass all 13 Chrome browser suites, including Gibraltar Workshop copies,
+  mobile save replay and IndexedDB recovery.
+- [x] Verify the public/private asset boundary in the packaged files and through
+  both local production previews.
+- [ ] Obtain clearance before redistributing the private club database and crest
+  assets publicly.
+
+Browser coverage used desktop Chrome and mobile emulation. Physical-device and
+screen-reader coverage remain unverified.
