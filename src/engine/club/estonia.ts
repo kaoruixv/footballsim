@@ -57,7 +57,11 @@ export function estonianExchange(cal:Calendar,lower:Edition,upper:Edition,fields
   // U21. Never use the same incumbent twice or reprieve a forced drop.
   const opponents=incumbents.filter(id=>youth(id)&&!forced.has(id))
   const ties:{home:string;away:string}[]=[]
-  if(restricted) for(const home of reserves.slice(0,2)) {
+  // Article 12.8 takes precedence over optional U21 ties. A parent
+  // coming down creates a compulsory vacancy, never a survival match
+  // the reserve could win and thereby join its parent.
+  const mandatory=cal.c453 ? automatic.slice(0,forced.size) : []
+  if(restricted) for(const home of reserves.slice(0,2).filter(id=>!mandatory.includes(id))) {
     const away=opponents.shift()
     if(away) ties.push({home,away})
   }

@@ -17,7 +17,7 @@ const {cardPoints}=await load('discipline')
 const {regionalPairs,italianRound}=await load('cupDraw')
 const {finishOrder,exchange,czechPlaces,promotion}=await load('progression')
 const {clubHistory}=await load('coaching')
-const {promotable}=await load('eligibility')
+const {promotable,senior}=await load('eligibility')
 await vite.close()
 const january='2026-01-01', july='2026-07-01'
 const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-5/'+start+'/'+code+'.json'))
@@ -110,7 +110,7 @@ assert(!promotable(reserve,lower,'c','GER.3'))
 
 // EJL 2027 arts. 12 and 17. Exercise the actual 2039 eligibility
 // pattern independently of random standings in the full catalogue.
-function estonianRanks({blocked=[],quota=false,eligibleParent=true,version=4}={}) {
+function estonianRanks({blocked=[],quota=false,eligibleParent=true,forced=false,version=5}={}) {
   const first=['parent','narva',...Array.from({length:8},(_,i)=>'p'+i)]
   const second=['kalev','s1','s2','s3','s4','s5','s6','incumbent','s8','s9']
   const third=['champion U21','independent','kalev U21','narva U21','third U19','sixth','seventh','b7','b8','b9']
@@ -118,6 +118,7 @@ function estonianRanks({blocked=[],quota=false,eligibleParent=true,version=4}={}
   if(!eligibleParent) [first[0],second[1]]=[second[1],first[0]]
   const reserveParents={'champion U21':'parent','kalev U21':'kalev','narva U21':'narva'}
   for(const [i,id] of second.entries()) if(id.endsWith(' U21')) reserveParents[id]='p'+i
+  if(forced) reserveParents[second[7]]='s1'
   const options={domesticVersion:version,reserveParents,reserve:[...first,...second,...third].map(id=>club(id,'EST')),
     regulations:{'EST.3/2039':{excluded:blocked}}}
   const cal=new Calendar({...input,settings:levels(['EST.1','EST.2','EST.3']),date:'2039-12-31',options})
@@ -149,6 +150,51 @@ assert.equal(none.movements.length,0)
 const capped=estonianRanks({quota:true})
 assert.deepEqual(capped.fixtures.filter(f=>f.leg===1).map(f=>[f.home,f.away]),
   [['champion U21','incumbent U21'],['narva U21','s5 U21']])
+
+// A U21 with its parent in the destination tier must leave even
+// when the reserve ceiling would normally turn direct places into ties.
+const mandatory=estonianRanks({quota:true,forced:true})
+assert(!mandatory.fixtures.some(f=>[f.home,f.away].includes('incumbent U21')))
+assert(mandatory.promoted.includes('champion U21'))
+assert.equal(mandatory.fixtures.length,2)
+
+for(const [name,association] of [
+  ['FK Astana-2','KAZ'],['Polissya-2 Zhytomyr','UKR'],['BATE-2 (Barýsaŭ)','BLR'],
+  ['BKMA-2 (Yerevan)','ARM'],['Pyunik Academy (Yerevan)','ARM'],['ŁKS II Łódź','POL']
+]) {
+  const side=club(name,association)
+  assert(senior(side,true))
+  assert(!senior(side,true,true))
+}
+for(const [name,association] of [['FC Sluck-2024','BLR'],['Willem II Tilburg','NED']])
+  assert(senior(club(name,association),true,true))
+const polis=new Calendar({...input,options:{domesticVersion:5,reserve:[club('ŁKS II Łódź','POL'),club('ŁKS Łódź','POL')]}})
+const feeder=polis.open('POL.3','II liga','2026-27',['ŁKS II Łódź'])
+for(const tier of ['POL.1','POL.2']) {
+  const fields=new Map([[tier,['ŁKS Łódź']]])
+  assert.equal(promotable(polis,feeder,'ŁKS II Łódź','POL.2',fields),tier==='POL.1')
+  assert(!promotable(polis,feeder,'ŁKS II Łódź','POL.1',fields))
+}
+
+// Run the real three-division dependency chain. A direct vacancy
+// cannot be awarded to fifth, but fifth may contest the playoff.
+for(const [start,year] of [[january,'2032'],[july,'2038']]){
+  const codes=['EST.1','EST.2','EST.3']
+  const state=advance(engine.create(codes.map(c=>read(start,'core/'+c)),19,levels(codes)),'2040-06-30')
+  const edition=(code,season=year)=>state.editions.find(e=>e.competition===code && e.season===season)
+  const names=e=>e.table.map(r=>e.clubs[r.club].name)
+  if(start===january) {
+    assert(names(edition('EST.2','2033')).includes('JK Trans Narva'))
+    assert(names(edition('EST.3','2033')).includes('Trans U21 (Narva)'))
+  } else {
+    const lower=edition('EST.3')
+    assert(lower.warnings.some(w=>w.includes('12.12')))
+    assert.deepEqual(lower.promoted.map(id=>lower.clubs[id].name),['Phoenix (Jõhvi)'])
+    const first=lower.fixtures.find(f=>f.stage==='survival' && f.leg===1)
+    assert.equal(lower.clubs[first.home].name,'Tammeka U21 (Tartu)')
+    assert.equal(names(edition('EST.2','2039')).length,10)
+  }
+}
 
 // The EFL semifinal return week must leave January to UEFA.
 const eflCodes=['ENG.1','ENG.2','ENG.3','ENG.4','ENG.EFL']
@@ -228,13 +274,19 @@ for(const holders of [['GIB1','EST1','ALB2'],['ENG9','ENG8','ENG7'],['ITA1','GER
     })
     prior.set(host+'.1',{competition:host+'.1',table,complete:true,movements:[]})
   }
+  teams.SMR1.name='San Marino Academy U-22'
+  teams.KAZ1.name='FK Astana-2'
   teams.wild=club('wild','ENG')
   prior.set('ENG.FA',{competition:'ENG.FA',champion:'wild',movements:[],complete:true})
   holders.forEach((champion,i)=>prior.set(europe[i],{competition:europe[i],champion,movements:[],complete:true}))
-  const entryCal=new Calendar({...input,options:{...input.options,reserve:Object.values(teams),regulations:{'UEFA/2027-28':{excluded:['ESP1']}}}})
+  const entryCal=new Calendar({...input,options:{...input.options,domesticVersion:5,reserve:Object.values(teams),regulations:{'UEFA/2027-28':{excluded:['ESP1']}}}})
   const {routes}=pathways(entryCal,prior,[{year:2026,associations:{ENG:22,ESP:19},clubs:{}}],2027)
   const all=Object.values(routes).flat()
   assert(!all.includes('ESP1'))
+  for(const host of ['SMR','KAZ']){
+    assert(!all.includes(host+'1'))
+    assert(all.includes(host+'2'))
+  }
   assert(routes['el.direct'].includes('wild'))
   assert.equal(new Set(all).size,all.length)
   assert.equal(routes['cl.direct'].length,29)
@@ -247,10 +299,10 @@ for(const directory of process.argv.slice(2)) {
   const old=await server(resolve(directory))
   const {clubEngine:base}=await old.ssrLoadModule('/src/engine/club/index.ts')
   await old.close()
-  assert(['club-c4.1','club-c45.1'].includes(base.version))
-  const versions=base.version==='club-c45.1'?[3]:[undefined,1,2]
+  const versions={'club-c4.1':[undefined,1,2],'club-c45.1':[3],'club-c45.2':[4]}[base.version]
+  assert(versions,'Unexpected baseline '+base.version)
   for(const start of [january,july]) for(const domesticVersion of versions) {
-    const codes=['ENG.1','ENG.2','ENG.EFL','SWE.1','SWE.2','GER.1','LVA.4.central','EST.1','EST.2','EST.3',...europe]
+    const codes=['ENG.1','ENG.2','ENG.EFL','SWE.1','SWE.2','GER.1','LVA.4.central','EST.1','EST.2','EST.3','POL.1','POL.2','POL.3','KAZ.1','KAZ.2','SMR.1',...europe]
     const settings=levels(codes)
     const initial=base.create(codes.map(code=>read(start,'core/'+code)),45,settings,{domesticVersion,reserve:read(start,'reserve').clubs})
     const snapshot=copy(base.apply(initial,{type:'advance',through:'2028-06-29'}))

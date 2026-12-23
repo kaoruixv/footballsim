@@ -23,12 +23,12 @@ export { standings, roundRobin, leaguePhase, resolveSlot, europeanOrder } from '
 export { playMatch } from './match'
 export { pilotRules } from './domestic'
 
-const version = 'club-c45.2'
+const version = 'club-c45.3'
 // Preserve the C2 projection for existing timelines, including competitions
 // that were only browsable when the user created the save.
 function versionFor(options: Options) {
   return options.domesticVersion === undefined ? 'club-c2.1' : options.domesticVersion===1?'club-c3b.1':options.domesticVersion===2?'club-c4.1':
-    options.domesticVersion===3?'club-c45.1':version
+    options.domesticVersion===3?'club-c45.1':options.domesticVersion===4?'club-c45.2':version
 }
 function checkSettings(packs: Pack[], settings: Settings) {
   check(Object.keys(settings).length === packs.length && packs.every(p =>
@@ -218,7 +218,7 @@ function build(input: Inputs,play=playMatch): State {
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 4 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 5 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
   return project(input)
 }
 

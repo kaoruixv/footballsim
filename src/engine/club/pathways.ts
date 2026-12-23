@@ -78,7 +78,9 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
   const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
-  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host && senior(clubs[id],true) && !cal.input.options.reserveParents?.[id]
+  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
+    senior(clubs[id],true,cal.c453) && !cal.input.options.reserveParents?.[id] &&
+    !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
   function ranked(host:string) {

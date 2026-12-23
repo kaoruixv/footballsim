@@ -126,10 +126,15 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
 // In a challenge the bracket winner still has to beat a higher-tier club.
 // A ladder gives the best league finisher the last bye (France, Norway,
 // Scottish Championship). No interdivision tie runs without its opponent.
-export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
+export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string, fields?:Map<string,string[]>) {
   const route = rule.promotion
   if (!route) return true
-  if(cal.input.options.domesticVersion===4 && estonianBoundary(e.competition,route)) {
+  if(!fields && cal.c453 && ['GEO.3','GEO.4','POL.3'].includes(e.competition)) {
+    // Re-evaluate against the settled upper divisions, including any
+    // promotion or relegation of the parent. No playoff before then.
+    return true
+  }
+  if(cal.c452 && estonianBoundary(e.competition,route)) {
     // Eligibility depends on the result of the higher division's playoff.
     e.promoted=[]
     return true
@@ -153,7 +158,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     if(admitted.size<n) warning(e,'No further eligible replacement in the top six. Vacancy retained above.')
     return true
   }
-  const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to))
+  const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to,fields))
   check(Number.isInteger(n) && n >= 0 && n <= ids.length, 'Invalid promotion places')
   e.promoted = ids.slice(0, n)
   if ((rule.provisional && !cal.input.settings[route.to]) || route.includeIncumbent) return true
@@ -219,9 +224,17 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     if(cal.c45 && feeders.length===1 && estonianBoundary(feeder.competition,rules[feeder.competition].promotion!)) {
       // Keep every successful C4.5.1 projection. At the previously
       // impossible draw there is no recorded playoff to invalidate.
-      if(cal.input.options.domesticVersion===4 ||
+      if(cal.c452 ||
         !feeder.table!.some(r=>!feeder.promoted!.includes(r.club) && promotable(cal,feeder,r.club,target))) {
         estonianExchange(cal,feeder,upper,fields)
+        continue
+      }
+    }
+    if(cal.c453 && feeders.length===1 && ['GEO.3','GEO.4','POL.3'].includes(feeder.competition)) {
+      const rule=rules[feeder.competition]
+      const close=(rule.calendar==='summer'?year:year+1)+'-'+(rule.closes??(rule.calendar==='summer'?'11-05':'05-01'))
+      if(!upper.complete || !promotion(cal,feeder,rule,day(close,4),fields)) {
+        feeder.complete=false
         continue
       }
     }
@@ -279,7 +292,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       // any survival playoff loser. Replay must reproduce that exact sequence.
       if (cal.input.options.domesticVersion === undefined) down.reverse()
       automatic += vacancies(e)
-      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && ((!rule.provisional && !cal.c45) || promotable(cal,e,id,target)))
+      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && ((!rule.provisional && !cal.c45) || promotable(cal,e,id,target,fields)))
       const count = route.challenges ?? Number(!!(route.challenge || route.includeIncumbent || e.challenger))
       const czech=rules[target].split?.chanceLiga && count===2
       const outcomes:{winner:string;loser:string}[]=[]

@@ -30,6 +30,13 @@ The [2026 Esiliiga B overview](https://jalgpall.ee/voistlused/esiliiga-b/esiliig
 - Article 12.11 limits Esiliiga to five U21 teams. When the cap or a U21 incumbent in the playoff position triggers special ties, the first two entitled reserves face the lowest and next-lowest U21 incumbents. All three may advance only in the specified top-three and bottom-two exception. Overlapping automatic, compulsory and reserve drops still require judgment. The model reserves distinct opponents and uses table order for remaining seats.
 - Article 12.12 limits direct replacements to fourth and playoff replacements to sixth. If rights are exhausted the federation uses overall ranking, with final approval under 12.15. Retaining unmatched seats by incumbent rank is an explicit simulation assumption pending that decision. It never grants seventh a discretionary place. Club licensing decisions, reserve renaming, missing affiliations and the lower Teine liiga cascade remain open.
 
+## Eligibility review through 2040
+
+- The [San Marino federation announcement](https://www.fsgc.sm/it/notizia/lunedi-i-sorteggi-di-campionato-bkn301-e-coppa-titano-bkn301/670) distinguishes the Academy's right to win domestically from eligibility for Europe. C4.5.3 carries the 2023/24 exclusion forward for generated access. Renew this check for later regulations.
+- The [Śląsk reserve promotion discussion](https://www.slasknet.com/news/rezerwy-czy-slask-jest-gotowy-na-walke-o-baraze-i-ewentualny-awans-65597) illustrates a dependency on the first team's promotion. The implementation uses the parent's settled division. The [Georgian federation competition site](https://liga.gff.ge/game/4855-sm2-arg) records reserve participation in the lower tiers. C4.5.3 models separation at Georgian boundaries with loaded parent teams. Precise licensing, exceptional relegations and the timing of decisions remain provisional.
+- The C0.5 second-team naming conventions for Armenia, Belarus, Georgia, Kazakhstan, Poland and Ukraine feed the existing senior-only checks. These are model and identity corrections. They do not establish a complete federation rulebook, prove every parent mapping or change a regulatory grade.
+- In Estonia, the C4.5.3 exchange first covers compulsory demotions under article 12.8, then reserves opponents for article 12.11 ties. The precedence is a modeling decision to avoid retaining a reserve alongside its relegated parent.
+
 ## Further domestic evidence
 
 | Association | Check and remaining work |

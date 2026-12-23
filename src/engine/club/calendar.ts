@@ -27,7 +27,9 @@ export class Calendar {
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
   private readonly europeanDates = new Map<string,string>()
   private readonly played: Set<string>
-  get c45() { return this.input.options.domesticVersion===3 || this.input.options.domesticVersion===4 }
+  get c453() { return this.input.options.domesticVersion===5 }
+  get c452() { return this.c453 || this.input.options.domesticVersion===4 }
+  get c45() { return this.c452 || this.input.options.domesticVersion===3 }
   get modern() { return this.c45 || this.input.options.domesticVersion===2 }
   regulation(code:string,label:string) {
     return this.c45 ? this.input.options.regulations?.[code+'/'+label] : undefined
