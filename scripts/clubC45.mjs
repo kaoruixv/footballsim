@@ -25,11 +25,27 @@ const levels=(codes,level='background')=>Object.fromEntries(codes.map(c=>[c,leve
 
 // Gibraltar recorded the same host in both legs. Keep both without a third game.
 const gib=read(january,'core/GIB.1')
-const opened=engine.current(engine.create([gib],19,levels(['GIB.1'])),'GIB.1')
-const pair=opened.fixtures.filter(f=>f.stage==='league' &&
-  [f.home,f.away].sort().join('/')==='58347d2eec2dd5190a73/ed21ce8e7d0c86f7d61f')
-assert.equal(pair.length,2)
-assert(pair.every(f=>f.source==='historical' && f.home==='ed21ce8e7d0c86f7d61f'))
+const gibraltarSettings=levels(['GIB.1'])
+const pairing=({home,away})=>[home,away].sort().join('/')
+const magpiesManchester='58347d2eec2dd5190a73/ed21ce8e7d0c86f7d61f'
+const recorded=gib.results.filter(f=>pairing(f)===magpiesManchester).sort((a,b)=>a.date.localeCompare(b.date))
+assert.equal(recorded.length,2)
+assert(recorded.every(f=>f.home==='ed21ce8e7d0c86f7d61f'))
+for(const domesticVersion of [2,3]) {
+  const state=engine.create([gib],19,gibraltarSettings,{domesticVersion})
+  const league=engine.current(state,'GIB.1').fixtures.filter(f=>f.stage==='league')
+  const pair=league.filter(f=>pairing(f)===magpiesManchester)
+  assert.deepEqual(pair.map(({id,date,home,away,source,score})=>({id,date,home,away,source,score})),
+    recorded.map(({id,date,home,away,hg,ag})=>({id,date,home,away,source:'historical',score:{hg,ag}})))
+  const counts=new Map()
+  for(const match of league) counts.set(pairing(match),(counts.get(pairing(match))??0)+1)
+  assert.equal(counts.size,66)
+  assert([...counts.values()].every(count=>count===2))
+  engine.validate(JSON.parse(JSON.stringify(state)),january,gibraltarSettings)
+}
+const thirdMeeting={...recorded[0],id:'third-gibraltar-meeting',date:'2025-08-24'}
+assert.throws(()=>engine.create([{...gib,results:[...gib.results,thirdMeeting]}],19,gibraltarSettings,{domesticVersion:2}),
+  /Historical pairing outside format GIB\.1\/2025-26/)
 const advance=(s,through)=>engine.apply(s,{type:'advance',through})
 const copy=s=>JSON.parse(JSON.stringify(s))
 const club=(id,association='TST')=>({id,name:id,association,elo:1500})

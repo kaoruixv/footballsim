@@ -50,7 +50,7 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
   })).filter(r => r.length)
   // A recorded venue reversal (e.g. GIB.1 in 2025-26) uses one
   // remaining meeting. Preserve the actual hosts, dates and results.
-  if (cal.c45 && [...historical.values()].some(Boolean)) {
+  if (cal.modern && [...historical.values()].some(Boolean)) {
     remaining = remaining.map(round => round.filter(({home,away}) => {
       const reverse = JSON.stringify([away,home])
       const count = historical.get(reverse) ?? 0
