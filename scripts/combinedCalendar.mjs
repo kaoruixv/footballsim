@@ -75,13 +75,18 @@ try {
   const originalFetch=globalThis.fetch;
   globalThis.fetch=async url=>{
     const path=new URL(url,'https://local.invalid').pathname;
-    assert(path.startsWith('/clubs/'+databaseVersion+'/'+start+'/'));
+    assert(path.startsWith('/clubs/'+databaseVersion+'/'+start+'/') ||
+      path.startsWith('/clubs/'+databaseVersion+'/legacy/c0-7/'+start+'/'));
     return new Response(readFileSync('public'+path),{headers:{'content-type':'application/json'}});
   };
   try {
     const catalogue=await db.index(start);
     const selection=[...catalogue.competitions,...generatedEntries(start)].filter(combinedCompetition);
     const selectedSettings=Object.fromEntries(selection.map(entry=>[entry.competition,'background']));
+    const previousVersion='c0-7';
+    const previousCatalogue=await db.index(start,previousVersion);
+    const previousSelection=[...previousCatalogue.competitions,...generatedEntries(start)].filter(combinedCompetition);
+    assert.deepEqual(selection.map(entry=>entry.competition).sort(),previousSelection.map(entry=>entry.competition).sort());
     const topFlights=selection.filter(entry=>entry.tier===1);
     const additionalTiers=selection.filter(entry=>entry.tier===2||entry.tier===3);
     assert.equal(new Set(topFlights.map(entry=>entry.competition.split('.')[0])).size,54);
@@ -90,9 +95,15 @@ try {
     const uefaCodes=['UEFA.cl','UEFA.el','UEFA.co'];
     assert.deepEqual(selection.filter(entry=>entry.competition.startsWith('UEFA.')).map(entry=>entry.competition).sort(),[...uefaCodes].sort());
     const packs=await db.load(start,selectedSettings);
+    const previousPacks=await db.load(start,selectedSettings,previousVersion);
+    for(const code of uefaCodes){
+      const published=entries=>entries.find(entry=>entry.competition===code).ties;
+      assert.deepEqual(published(packs),published(previousPacks));
+    }
     const prepared=await prepareSimulation(create('January 2027 integration',start,packs,selectedSettings,19),db);
     const january=changeCombined(prepared.timeline,{type:'beginCombined',date:'2027-01-01',reserve:prepared.reserve});
     validate(savedState(january));
+    assert.equal(january.database,databaseVersion);
     assert.equal(january.date,'2027-01-01');
     assert.equal(january.national.world.currentYear,2027);
     assert.equal(january.snapshot.packs.length,70);
@@ -138,6 +149,23 @@ try {
     }
     console.log('January 2027 full selection: 67 domestic leagues, all 3 UEFA competitions and 118 published qualifying ties passed.');
     console.log('All three UEFA competitions advanced through March. Both calendars validated and replayed the January cutoff.');
+
+    const legacySettings={...officialSettings,'ENG.1':'detailed'};
+    const legacyPacks=previousPacks.filter(pack=>Object.hasOwn(legacySettings,pack.competition));
+    const legacyPreview={...create('C0.7 combined save',start,legacyPacks,legacySettings,19),database:previousVersion};
+    const legacy=await prepareSimulation(legacyPreview,db);
+    const prior=changeCombined(legacy.timeline,{type:'beginCombined',date:'2027-01-01',reserve:legacy.reserve});
+    const reopened=savedState(prior);
+    validate(reopened);
+    const resumed=changeCombined(reopened,{type:'advance',through:'2027-03-31'});
+    validate(resumed);
+    assert.equal(resumed.database,previousVersion);
+    assert.equal(resumed.date,'2027-04-01');
+    assert.deepEqual(resumed.snapshot.packs,reopened.snapshot.packs);
+    const oneStep=changeCombined(legacy.timeline,{type:'beginCombined',date:'2027-04-01',reserve:legacy.reserve});
+    assert(isDeepStrictEqual(savedState(resumed.snapshot),savedState(oneStep.snapshot)),'C0.7 club replay differs');
+    assert(isDeepStrictEqual(savedState(resumed.national),savedState(oneStep.national)),'C0.7 national replay differs');
+    console.log('A C0.7 combined save resumed with its original database and matched a direct replay.');
   }finally{
     db.close();
     globalThis.fetch=originalFetch;

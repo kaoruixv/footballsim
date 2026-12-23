@@ -1,4 +1,5 @@
 // Regulation examples and edge cases. Requires the same private input as test:clubs.
+import release from '../src/club/release.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
@@ -15,7 +16,7 @@ const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
 await server.close()
 
 const july='2026-07-01', january='2026-01-01'
-const read=(start,path)=>JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/'+path+'.json'))
+const read=(start,path)=>JSON.parse(readFileSync('public/clubs/'+release.version+'/'+start+'/'+path+'.json'))
 const settings=codes=>Object.fromEntries(codes.map(code=>[code,'background']))
 const advance=(state,through)=>engine.apply(state,{type:'advance',through})
 const club=(id,association)=>({id,name:id,association,elo:1500})

@@ -1,5 +1,6 @@
 // Exercise the integrated application boundary with prepared same-start packs.
 // No listener, external network requests or real browser storage are required.
+import release from '../src/club/release.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createElement as h } from 'react'
@@ -14,7 +15,7 @@ const requests = []
 globalThis.fetch = async (url,{signal}) => {
   signal.throwIfAborted()
   const path = new URL(url,'https://local.invalid/').pathname
-  assert.match(path,/^\/clubs\/c0-7\/2026-(01|07)-01\//)
+  assert(path.startsWith('/clubs/'+release.version+'/'))
   requests.push(path)
   return new Response(readFileSync('public'+path),{headers:{'content-type':'application/json'}})
 }

@@ -55,6 +55,7 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
         <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
         <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
+        {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?' · Simulated lead-in':''}</p>}
       </div>
       {simulation?<div className="flex flex-wrap gap-2">
         <button className="fm-btn fm-btn-primary" disabled={combined&&t.date>=lastCombinedDate}
@@ -100,7 +101,7 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
-      {tab==='Clubs' && <Clubs state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='Clubs' && <Clubs state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={t.database==='c0-7'?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
@@ -290,7 +291,7 @@ function SquadLists({data}:{data:Squad}) {
   </div>;
 }
 
-function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings}) {
+function Clubs({db,pack,packs,clubs,settings,state,act,version}:{state?:State;act:Act;db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings;version:string}) {
   const [manager,manage]=useState('')
   const [open,setOpen]=useState<{club:Club;kind:'squad'|'observations'}>();
   const [data,setData]=useState<Evidence|Squad>();
@@ -305,11 +306,11 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
   useEffect(()=>{
     if(!open || !detailed) return;
     let active=true;
-    const request=open.kind==='squad'?db.squad(pack.start,open.club,pack.competition,settings):
-      db.evidence(index,open.club.id,settings);
+    const request=open.kind==='squad'?db.squad(pack.start,open.club,pack.competition,settings,version):
+      db.evidence(index,open.club.id,settings,version);
     request.then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[db,index,open,settings,pack,detailed,attempt]);
+  },[db,index,open,settings,pack,detailed,attempt,version]);
   const sorted=useMemo(()=>Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)),[clubs]);
   const clubDetails=useMemo(()=>new Set(index.details),[index]);
   return <div className="p-4">
@@ -326,7 +327,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
         {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
         {detailed && clubDetails.has(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
-      {state&&detailed&&manager===c.id&&<ClubEditor index={index} club={c} db={db} state={state} pack={pack} settings={settings} act={act}/>}
+      {state&&detailed&&manager===c.id&&<ClubEditor index={index} club={c} db={db} state={state} pack={pack} settings={settings} act={act} version={version}/>}
       {open?.club.id===c.id && (error?<div role="alert" className="mt-2 flex flex-wrap items-center gap-2">
         {error}<button className="fm-btn" onClick={()=>{setError('');retry(n=>n+1)}}>Retry player data</button>
       </div>:data?.club===c.id?
@@ -336,7 +337,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
   </div>;
 }
 
-function ClubEditor({index,club,db,state,pack,settings,act}:{index:ReturnType<typeof evidenceIndex>;club:Club;db:ClubDatabase;state:State;pack:Pack;settings:Settings;act:Act}){
+function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:ReturnType<typeof evidenceIndex>;club:Club;db:ClubDatabase;state:State;pack:Pack;settings:Settings;act:Act;version:string}){
   const coach=state.options.coaching
   const selected=coach?.teams[club.id]
   const [data,set]=useState<Squad|Evidence|null>()
@@ -346,11 +347,11 @@ function ClubEditor({index,club,db,state,pack,settings,act}:{index:ReturnType<ty
   useEffect(()=>{
     if(selected||!available)return
     let live=true
-    const request=club.profile?.squad?db.squad(pack.start,club,pack.competition,settings):
-      db.evidence(index,club.id,settings)
+    const request=club.profile?.squad?db.squad(pack.start,club,pack.competition,settings,version):
+      db.evidence(index,club.id,settings,version)
     request.then(v=>{if(live)set(v)},e=>{if(live)setError(e.message)})
     return ()=>{live=false}
-  },[club,db,pack,settings,selected,index,available,attempt])
+  },[club,db,pack,settings,selected,index,available,attempt,version])
   const history=useMemo(()=>clubHistory(state,club.id),[state,club.id])
   const roster=useMemo(()=>selected?.roster??(data&&'evidence' in data?observedPlayers(data):referencePlayers(club.id,data??undefined)),[selected,data,club.id])
   if(!selected&&error)return <div role="alert" className="mt-2 flex flex-wrap items-center gap-2">

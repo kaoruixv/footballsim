@@ -1,5 +1,6 @@
 // Run against private C0.6. Optional second checkout provides an independent
 // engine for replay of pre-C4.5 snapshots. No database fixtures are written.
+import release from '../src/club/release.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -21,7 +22,7 @@ const {clubHistory}=await load('coaching')
 const {promotable,senior}=await load('eligibility')
 await vite.close()
 const january='2026-01-01', july='2026-07-01'
-const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/'+code+'.json'))
+const read=(start,code)=>JSON.parse(readFileSync('public/clubs/'+release.version+'/'+start+'/'+code+'.json'))
 const levels=(codes,level='background')=>Object.fromEntries(codes.map(c=>[c,level]))
 
 // Gibraltar recorded the same host in both legs. Keep both without a third game.
@@ -240,7 +241,7 @@ const estCodes=['EST.1','EST.2','EST.3']
 
 // Projected partial vacancies. These check the provisional fallback.
 for(const [start,seed,year] of [[january,19,2032],[july,19,2038],[july,42,2043]]){
-  const state=advance(engine.create(estCodes.map(c=>JSON.parse(readFileSync('public/clubs/c0-7/legacy/c0-5/'+start+'/core/'+c+'.json'))),seed,levels(estCodes)),Math.max(2040,year+1)+'-06-30')
+  const state=advance(engine.create(estCodes.map(c=>JSON.parse(readFileSync('public/clubs/'+release.version+'/legacy/c0-5/'+start+'/core/'+c+'.json'))),seed,levels(estCodes)),Math.max(2040,year+1)+'-06-30')
   const edition=(code,season=year)=>state.editions.find(e=>e.competition===code && e.season===String(season))
   const names=e=>e.table.map(r=>e.clubs[r.club].name)
   const next=names(edition('EST.2',year+1))

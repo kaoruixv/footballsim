@@ -1,4 +1,5 @@
 // Test states produced by the original engine code against the current loader.
+import release from '../src/club/release.json' with {type:'json'}
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -20,7 +21,7 @@ for(const [root,engineVersion,database] of [
   for(const start of ['2026-01-01','2026-07-01']){
     const settings={'ENG.1':'background','ENG.2':'detailed'};
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync(
-      'public/clubs/c0-7/legacy/'+database+'/'+start+'/core/'+code+'.json')));
+      'public/clubs/'+release.version+'/legacy/'+database+'/'+start+'/core/'+code+'.json')));
     const seed=45;
     const state=clubEngine.apply(clubEngine.create(packs,seed,settings),{type:'advance',through:'2028-06-29'});
     const original=current.create('Legacy round trip',start,packs,settings,seed);

@@ -26,14 +26,17 @@ async function loadEngine(){
     try {await server?.close()} finally {rmSync(cacheDir,{recursive:true,force:true})}
   }
 }
-const {engine,ClubDatabase,generatedEntries,databaseVersion}=await loadEngine();
+const {engine,ClubDatabase,generatedEntries,databaseVersion,supportsDatabase}=await loadEngine();
 
 const database=flags.find(arg=>arg.startsWith('--database='))?.split('=')[1]??databaseVersion;
 const requestedVersion=flags.find(arg=>arg.startsWith('--domestic-version='))?.split('=')[1];
-assert(database===databaseVersion || ['c0-5','c0-6'].includes(database),'Expected the current database, --database=c0-5 or --database=c0-6');
+assert(database===databaseVersion || ['c0-5','c0-6','c0-7'].includes(database),'Expected the current database or a C0.5–C0.7 replay input');
 assert(requestedVersion===undefined || ['2','3','4','5'].includes(requestedVersion),'Expected --domestic-version=2, 3, 4 or 5');
-const cataloguePath='/clubs/'+databaseVersion+'/'+start+'/';
-const dataPath=database===databaseVersion?cataloguePath:'/clubs/'+databaseVersion+'/legacy/'+database+'/'+start+'/';
+// Keep the complete C0.7 catalogue order for the original nine replay workloads.
+const catalogueVersion=database!==databaseVersion && supportsDatabase?.('c0-7')?'c0-7':databaseVersion;
+const datePath=version=>'/clubs/'+databaseVersion+'/'+(version===databaseVersion?'':'legacy/'+version+'/')+start+'/';
+const cataloguePath=datePath(catalogueVersion);
+const dataPath=datePath(database);
 const db=new ClubDatabase();
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async url=>{
@@ -43,7 +46,7 @@ globalThis.fetch=async url=>{
 };
 let settings,packs,reserve;
 try {
-  const entries=[...(await db.index(start)).competitions,...generatedEntries(start)];
+  const entries=[...(await db.index(start,catalogueVersion)).competitions,...generatedEntries(start)];
   settings=Object.fromEntries(entries.map(p=>[p.competition,level]));
   packs=await db.load(start,settings,database);
   reserve=await db.reserve(start,settings,database);

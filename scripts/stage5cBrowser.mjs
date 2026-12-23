@@ -1,13 +1,15 @@
+import release from '../src/club/release.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer,preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 const base='http://127.0.0.1:8797/'
-const gibraltarPath='clubs/c0-7/2026-07-01/core/GIB.1.json'
+const gibraltarPath='clubs/'+release.version+'/2026-07-01/core/GIB.1.json'
 
 async function sourceTimelines(){
   const pack=JSON.parse(await readFile('public/'+gibraltarPath,'utf8'))
-  const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+  const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},
+    appType:'custom',optimizeDeps:{noDiscovery:true}})
   try {
     const saves=await vite.ssrLoadModule('/src/club/saves.ts')
     const engine=await vite.ssrLoadModule('/src/engine/club/index.ts')

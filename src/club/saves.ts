@@ -1,6 +1,6 @@
 import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
 import {begin, editPreview, engine, requiredBackground, type Snapshot} from './bridge';
-import {type ClubDatabase, check, databaseVersion, validDate, validScore, validatePack} from './database';
+import {type ClubDatabase, check, databaseVersion, supportsDatabase, validDate, validScore, validatePack} from './database';
 import type {CombinedNational} from '../engine/combinedNational';
 
 export type Summary = {
@@ -25,7 +25,7 @@ export function branch(source:Timeline, name:string):Timeline {
 }
 
 export function validate(t:Timeline) {
-  check(t.kind==='club' && t.schema===1 && (t.database===databaseVersion || t.database==='c0-5' || t.database==='c0-6' || t.database==='c0-4' || t.database==='c0-3' || t.database==='c0-2') && starts.includes(t.start),
+  check(t.kind==='club' && t.schema===1 && supportsDatabase(t.database) && starts.includes(t.start),
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);

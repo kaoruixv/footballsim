@@ -23,7 +23,7 @@
     "calibrate": "node scripts/calibrate.mjs",
     "calibrate:world": "node scripts/calibrate-world.mjs",
     "clubs:prepare": "python3 scripts/prepareClubs.py",
-    "test:clubs": "node scripts/clubFoundation.mjs && node scripts/clubCompetitions.mjs public/clubs/c0-7 && node scripts/clubBridgeCheck.mjs && node scripts/clubIntegration.mjs",
+    "test:clubs": "node scripts/clubFoundation.mjs && node scripts/clubCompetitions.mjs && node scripts/clubBridgeCheck.mjs && node scripts/clubIntegration.mjs",
     "test:clubs:long": "node scripts/clubIntegration.mjs --long",
     "test:clubs:browser": "node scripts/clubBrowser.mjs",
     "test:clubs:c4": "node scripts/clubC4.mjs",
@@ -38,7 +38,7 @@
     "test:c5a:release": "node scripts/c5aRelease.mjs",
     "bench:c5a": "node --expose-gc scripts/c5aBench.mjs",
     "test:c5a:browser": "node scripts/c5aBrowser.mjs",
-    "test:c5a:determinism": "node --expose-gc scripts/c5aBench.mjs --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --domestic-version=5 --check",
+    "test:c5a:determinism": "node --expose-gc scripts/c5aBench.mjs --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs --database=c0-7 --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-7 --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-7 --domestic-version=5 --check",
     "test:c5a:legacy": "node scripts/c5aLegacy.mjs"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-"""Stage the private C0.7 research build for local use. Never copy raw inputs."""
+"""Stage the private club research build for local use. Never copy raw inputs."""
 import csv
 import sqlite3
 import hashlib
@@ -46,7 +46,7 @@ def records(name):
 
 def check(ok, where):
     if not ok:
-        raise ValueError(f'Invalid or out-of-period C0.7 data in {where}')
+        raise ValueError(f'Invalid or out-of-period {version} data in {where}')
 
 
 def before(day, cutoff):
@@ -258,7 +258,10 @@ for start in ('2026-01-01', '2026-07-01'):
 
 # A saved preview can still need earlier background packs or UEFA reserves.
 # Keep those inputs separate from new starts and exclude duplicate media.
-for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa'), ('c0-5', 'verified-c05'), ('c0-6', 'qa-cycle6')]:
+legacy_folders = {'c0-2': 'club-integration', 'c0-3': 'club-c3a', 'c0-4': 'combined-qa',
+                  'c0-5': 'verified-c05', 'c0-6': 'qa-cycle6', 'c0-7': 'qa-cycle7'}
+for legacy, expected in manifest['legacy'].items():
+    folder = legacy_folders[legacy]
     base = root.parent / folder / 'public' / 'clubs' / legacy
     if len(sys.argv) > 2:
         base = Path(sys.argv[2]) / legacy
@@ -266,14 +269,19 @@ for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-
         # Re-use a previously verified legacy cache on subsequent imports.
         base = release / 'legacy' / legacy
     if not base.exists():
-        raise FileNotFoundError(f'Provide a prepared {legacy} directory for legacy saves. See COMBINED-QA.md.')
+        raise FileNotFoundError(f'Provide a prepared {legacy} directory for legacy saves. See C07-INTEGRATION-QA.md.')
     for start in ('2026-01-01', '2026-07-01'):
         source = base / start
-        for path in [source / 'reserve.json', *sorted((source / 'core').glob('*.json'))]:
+        if legacy == 'c0-7':
+            # C0.7 saves also retain their catalogue and on-demand player evidence.
+            paths = sorted(p for p in source.rglob('*.json') if p.is_file())
+        else:
+            paths = [source / 'reserve.json', *sorted((source / 'core').glob('*.json'))]
+        for path in paths:
             target = out / 'legacy' / legacy / path.relative_to(base)
             target.parent.mkdir(exist_ok=True, parents=True)
             target.write_bytes(path.read_bytes())
-    check(fingerprint(out / 'legacy' / legacy) == manifest['legacy'][legacy], legacy)
+    check(fingerprint(out / 'legacy' / legacy) == expected, legacy)
 
 # Pin the complete reviewed output, including club/player joins and omitted files.
 actual = {d.name: fingerprint(d) for d in sorted(out.iterdir()) if d.name != 'legacy'}

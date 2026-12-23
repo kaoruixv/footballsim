@@ -5,7 +5,7 @@ import release from './release.json';
 import {cupEntries} from '../engine/club'
 
 export const databaseVersion = release.version;
-
+export const supportsDatabase = (version:string) => version===databaseVersion || Object.hasOwn(release.legacy,version);
 
 // The July research catalogue has no published FA Cup draw. A selectable
 // definition keeps generated fixtures separate from historical evidence.
@@ -173,19 +173,19 @@ export class ClubDatabase {
       throw error;
     }
   }
-  async squad(start:Start,club:Club,competition:string,settings:Settings) {
+  async squad(start:Start,club:Club,competition:string,settings:Settings,version=databaseVersion) {
     check(settings[competition]==='detailed' && validClub(club.id) && club.profile?.squad,
       'No dated squad for this club.');
     const path='squad/'+club.id;
-    return this.cached(start+'/'+path,async()=>{
-      const data=validateSquad(await this.json<Squad>(start,path),start,club.id);
+    return this.cached(version+'/'+start+'/'+path,async()=>{
+      const data=validateSquad(await this.json<Squad>(start,path,version),start,club.id);
       check(!!data.seniorRegistrations===(club.profile?.squad==='senior'));
       return data;
     });
   }
   private async json<T>(start:Start, path:string, version=databaseVersion):Promise<T> {
     check(starts.includes(start), 'Unsupported club start date.');
-    check(version===databaseVersion || version==='c0-2' || version==='c0-3' || version==='c0-4' || version==='c0-5' || version==='c0-6');
+    check(supportsDatabase(version));
     const prefix=version===databaseVersion?'':'legacy/'+version+'/';
     const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+prefix+start+'/'+path+'.json',
       {signal:this.abort.signal});
@@ -193,9 +193,9 @@ export class ClubDatabase {
       'Club data unavailable. Prepare the private '+version+' packs and retry.');
     return res.json();
   }
-  async index(start:Start) {
-    return this.cached(start+'/index',async()=>{
-      const data = await this.json<Catalogue>(start,'index');
+  async index(start:Start,version=databaseVersion) {
+    return this.cached(version+'/'+start+'/index',async()=>{
+      const data = await this.json<Catalogue>(start,'index',version);
       check(data.start===start && data.competitions.every(e=>validCode(e.competition) && e.title && e.season)
         && new Set(data.competitions.map(e=>e.competition)).size===data.competitions.length);
       return data;
@@ -219,7 +219,7 @@ export class ClubDatabase {
       (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
     check(new Set(result.clubs.map(c=>c.id)).size===result.clubs.length);
     for(const c of result.clubs) validateProfile(c,start);
-    if (version!==databaseVersion && version!=='c0-6') return result.clubs
+    if (version!==databaseVersion && version!=='c0-7' && version!=='c0-6') return result.clubs
     // These leagues are excluded from reserve.json or supply a cross-border
     // or second-tier cup entrant. Only read the original release and date.
     const sources=['ENG.1','SWE.1',...(start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2'])].filter(code=>!settings[code])
@@ -232,11 +232,11 @@ export class ClubDatabase {
     }
     return [...clubs.values()];
   }
-  async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings) {
+  async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings,version=databaseVersion) {
     check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),
       'No detailed evidence for this club.');
-    return this.cached(pack.start+'/detail/'+club,async()=>{
-      const data = await this.json<Evidence>(pack.start,'detail/'+club);
+    return this.cached(version+'/'+pack.start+'/detail/'+club,async()=>{
+      const data = await this.json<Evidence>(pack.start,'detail/'+club,version);
       check(data.asOf===pack.start && data.club===club && data.registrationVerified===false &&
         data.evidence.every(p=>p.player && validDate(p.lastSeen) && p.lastSeen<pack.start));
       return data;

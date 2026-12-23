@@ -135,10 +135,51 @@ standalone club starts.
   payloads while the source stayed at its earlier revision. An injected quota
   failure preserved both calendars and the save summary, and retry succeeded.
 
-## Next local candidate — shared calendar + national careers + C0.9
+## Shared Club + National calendar on C0.9
 
-Planning handoff, 23 December 2026. The shared calendar is verified on C0.7.
-The national-career delta and C0.9 candidate are pending.
+The local branch uses C0.9 for new timelines. Run `npm run clubs:prepare`
+with the extracted `../club-c0-9/club-c0/build` and the prepared C0.2–C0.7
+inputs. The importer also accepts the research build path and a directory
+containing the prepared legacy versions. It reuses the verified legacy cache
+on subsequent runs if the original directories are unavailable.
+
+| Source snapshot | Competition packs | Recorded results | Player observation files |
+| --- | ---: | ---: | ---: |
+| 1 January 2026 | 245 | 11,319 | 1,418 |
+| 1 July 2026 | 188 | 3,546 | 1,072 |
+
+Independent offline reconstruction reproduced all 4,238 files in the research
+build. The app importer preserved the integration branch's rating precedence.
+Compared with the producer's runtime, it removed duplicate Elo estimates from
+28 January and 32 July files where published ratings already existed. All
+other dated data and crest files matched. The integration fingerprints are
+recorded in [`src/club/release.json`](src/club/release.json). The private package includes
+the dated C0.7 inputs for existing saves, including their player evidence and
+reserve clubs.
+
+The 1 January 2027 save used the July 2026 C0.9 snapshot and the same 70
+competition codes as the C0.7 check. It retained the same 118 published
+qualifying ties. The seed 19 lead-in produced 108 played league-phase games in
+each UEFA competition. The Champions League and Europa League had 36 league
+fixtures remaining each. The Conference League league phase was complete.
+By 1 April each competition had completed 16 round-of-16 legs and scheduled
+eight quarter-final legs. Both calendars matched the direct January start
+when replayed in steps, and a C0.7 combined save also resumed and matched its
+direct replay.
+
+- `npm run test:combined:browser -- --full-scope` passed in Chrome at 320 and
+  1280 CSS px. The browser loaded the July C0.9 packs, showed the source
+  snapshot and simulated lead-in, and reopened the combined save at 1 April.
+- The nine C0.5–C0.7 pinned replays and both snapshots for each supported
+  legacy database passed. The C4 and C4.5 Gibraltar Workshop tests produced
+  125 and 135 fixtures in Chrome at 320, 390 and 1280 CSS px.
+- Both production builds passed. The private club bundle matched the staged
+  runtime byte for byte. The public package contained zero private club files.
+
+## Next local candidate — national careers on C0.9
+
+The national-career delta is a separate candidate. Use the shared-calendar
+checks on C0.7 and C0.9 as replay baselines.
 
 ### Inputs and order
 
@@ -147,17 +188,16 @@ The national-career delta and C0.9 candidate are pending.
 | C0.7 integrated runtime and browser acceptance | `fe6e2a4` on `codex/c07-latest-integration` (tested code `b87259e`) | Already present; preserve as rollback and replay reference |
 | Shared calendar | `40e9270` on `codex/c07-latest-integration`, from `7de1f2f` | Integrated and verified with C0.7 |
 | National careers | `7a5f35e` on `codex/national-player-careers` | Latest delta pending; predecessor `4883310` is already present as cherry-pick `8f99db6` |
-| C0.9 database | `../club-c0-9/FootballSim-C0.9-UEFA-2026.zip`, `VALIDATION.json` and private staged runtime | Offline/importer validation passed; gameplay and save migration pending |
+| C0.9 database | `../club-c0-9/FootballSim-C0.9-UEFA-2026.zip`, `VALIDATION.json` and private staged runtime | Integrated locally and verified with the shared calendar |
 
 Use the existing `codex/c07-latest-integration` worktree (`work/qa-cycle7`).
 Keep `fe6e2a4` as the immutable accepted rollback point. When authorized to
 prepare the next candidate, cherry-pick **only** `7a5f35e` with `-x`. Reconcile shared
 type changes, preserving calendar fields and national eligibility/provenance.
-Do not merge the national-career branch's unrelated ancestry. Checkpoint the
-combined code on C0.7 and pass the combined and national-career suites before
-switching data. The target candidate then uses this code plus a pinned private
-C0.9 runtime under the same engine rule versions. Record its eventual commit,
-data fingerprints and test receipt here. No merge to main, push, or deploy.
+Cherry-picking keeps the national-career branch's unrelated ancestry out of the
+candidate. Run the combined-calendar and national-career suites on the pinned
+private C0.9 runtime under the same engine rule versions. Record the candidate
+commit, data fingerprints and test receipt here. Keep the candidate local.
 
 ### C0.8 upgrade decision
 
@@ -189,17 +229,10 @@ checkout; if one exists, stage and pin C0.8 core/reserve inputs and test its
 migration too. Never rewrite an older save's database or engine version to
 make it pass validation.
 
-Adapt the **integration** importer rather than installing the producer
-manifest directly: retain its C0.6 Elo precedence correction (published
-provider rating wins over conflicting dated estimates), include C0.2–C0.7
-legacy core/reserve mappings and preserved C0.6/C0.7 supplemental reserve
-behavior, and compare against the reviewed C0.9 producer output. The C0.9
-producer manifest only includes legacy C0.2–C0.4. Pin expected differences
-and independently verify regeneration. C0.9 reviewed dated detail files are
-the projection; do not reappend the superseded C0.8 Albanian hypotheses or
-use `c09_prior` context as current-season table points. Keep private assets
-outside the public build. C0.8 remains a useful comparison input, not a
-required application install.
+The integration importer preserves C0.2–C0.7 and the C0.6/C0.7 supplemental
+reserve inputs. C0.9 uses the reviewed dated detail files and keeps
+`c09_prior` as context for future editions. The C0.8 research archive remains
+available for comparison.
 
 ### Calendar semantics and minimum acceptance
 
@@ -214,9 +247,7 @@ preview. Do not present the selected date as a historical data cutoff.
 The handoff shares a date and commits both worlds together; it does not
 implement a transfer market or establish a new seasonal Elo-update policy.
 
-Run these minimum gates on the C0.7 combined-code checkpoint, then repeat
-on the C0.9 candidate (adjust hard-coded pack paths and legacy tests as
-part of the upgrade):
+Run these gates on the next candidate that includes the national-career delta:
 
 1. **Combined calendar** — `npm run test:combined`; exact Jan/July anchors,
    June/July boundary selection, non-anchor date, January 2027 simulated
@@ -264,6 +295,5 @@ part of the upgrade):
    sandbox is not a pass; use the independently permitted local runner used
    for C0.7. Log exact candidate commit and runtime fingerprints.
 
-All of these are pending for the combined C0.9 candidate. Browser passes for
-`b87259e` are evidence for the baseline only. Hold public release until the
-combined tests pass and the public asset bundle is approved for distribution.
+These gates apply to the candidate that includes the national-career delta.
+The C0.9 database and January 2027 checks are recorded above.
