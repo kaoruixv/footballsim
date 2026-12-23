@@ -42,7 +42,14 @@ export function qualify(previous: Competitions, sweden?: Edition): Access {
 // A supplied reserve is preferable to a named synthetic participant.
 function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boolean) {
   const used = new Set(unique([...editions.flatMap(e => Object.keys(e.clubs)), ...Object.values(routes).flat()], 'UEFA access'))
-  const pool = Object.values(cal.clubs).filter(c => !used.has(c.id) && !['ENG', 'SWE'].includes(c.association) && !c.placeholder)
+  // Browsing another association's records must not change qualifying.
+  // Only the start's reserve and its original UEFA entrants can fill gaps.
+  const available = new Set(cal.input.options.restrictReserve ? [
+    ...(cal.input.options.reserve ?? []).map(c => c.id),
+    ...cal.input.packs.filter(p => p.competition.startsWith('UEFA.')).flatMap(p => Object.keys(p.clubs))
+  ] : Object.keys(cal.clubs))
+  const pool = [...available].map(id => cal.clubs[id])
+    .filter(c => !used.has(c.id) && !['ENG', 'SWE'].includes(c.association) && !c.placeholder)
     .sort((a, b) => strength(b) - strength(a) || (a.id < b.id ? -1 : 1))
   let serial = 0
   function fill(slot: string, n: number) {

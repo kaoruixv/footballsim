@@ -1,15 +1,27 @@
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings} from './contract';
 import {check, validScore} from './database';
 
-// Optional on the isolated C1 branch. Eager only inside the lazy club chunk.
-const modules = import.meta.glob<{clubEngine:ClubEngine<unknown>;pilotRules:(year:number)=>Record<string,unknown>}>('../engine/club/index.ts', {eager:true});
-const integration = modules['../engine/club/index.ts'];
-export const engine:ClubEngine<unknown>|undefined = integration?.clubEngine;
-const definitions = new Set(Object.keys(integration?.pilotRules(2026)??{}));
-export const hasFormat = (code:string)=>!!engine && (definitions.has(code) ||
-  ['ENG.FA','ENG.EFL','UEFA.cl','UEFA.el','UEFA.co'].includes(code));
+// This import stays inside the lazy ClubApp chunk. Let TypeScript check
+// the adapter against the actual engine whenever either contract changes.
+import {clubEngine, pilotRules, type State} from '../engine/club'
+export const engine:ClubEngine<State> = clubEngine;
+const definitions = new Set([...Object.keys(pilotRules(2026)), 'ENG.FA','ENG.EFL','UEFA.cl','UEFA.el','UEFA.co']);
+export const hasFormat = (code:string)=>definitions.has(code);
 
-export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:unknown}};
+export function requiredBackground(settings:Settings):Settings {
+  const extra:Settings={};
+  const uefa=['UEFA.cl','UEFA.el','UEFA.co'];
+  if (uefa.some(code=>settings[code])) for(const code of uefa) {
+    if (!settings[code]) extra[code]='background';
+  }
+  if (settings['ENG.EFL'] && !settings['ENG.1']) extra['ENG.1']='background';
+  if (settings['ENG.FA'] && !Object.keys(settings).some(code=>/^ENG\.[1-5]$/.test(code))) {
+    extra['ENG.1']='background';
+  }
+  return extra;
+}
+
+export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:State}};
 
 // A C0 table is provisional. For a pack without engine support show the source
 // totals with only the user's changes applied. Never infer fixtures or awards.
@@ -65,7 +77,9 @@ export function editPreview(snapshot:Snapshot, pack:Pack, id:string, score:Score
 }
 
 export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[]):Snapshot {
-  check(engine && !snapshot.simulation,'Club competition engine unavailable.');
+  check(!snapshot.simulation,'Simulation already started.');
+  check(Object.keys(settings).some(hasFormat),'No playable competitions selected.');
+  check(!Object.keys(requiredBackground(settings)).length,'Load the linked competitions before starting.');
   let state = engine.create(snapshot.packs,seed,settings,{reserve});
   for (const pack of snapshot.packs) {
     for (const original of pack.results) {
@@ -79,14 +93,14 @@ export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve
   }
   // Share the immutable source packs with C2 inside the saved object graph.
   // IndexedDB structured clone preserves shared references.
-  return {packs:(state as {packs:Pack[]}).packs,edits:{},simulation:{version:engine.version,state}};
+  return {packs:state.packs as Pack[],edits:{},simulation:{version:engine.version,state}};
 }
 
 // C2 may include an edition without a verified format. Retain the C0 totals
 // and overlay the engine's edited historical scores for these read-only formats.
 export function view(snapshot:Snapshot, pack:Pack) {
   if(!snapshot.simulation) return preview(pack,snapshot.edits);
-  const e=engine!.current(snapshot.simulation.state,pack.competition);
+  const e=engine.current(snapshot.simulation.state,pack.competition);
   if(e.table || !pack.standings || e.season!==pack.season) return e;
   const edits:Record<string,Score>={};
   for(const f of e.fixtures) if(f.source==='edited' && f.score) {

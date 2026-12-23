@@ -1,11 +1,11 @@
-// Optional local C1 contract check. Load its adapter against C2 in a scratch
+// Local C1 contract check. Load its adapter against C2 in a scratch
 // Vite root, without merging, changing either checkout or opening IndexedDB.
 import assert from 'node:assert/strict'
 import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { createServer } from 'vite'
-const c1 = resolve(process.argv[2] ?? '../club-c1')
+const c1 = resolve(process.argv[2] ?? '.')
 const root = mkdtempSync(resolve(tmpdir(), 'c2-check-'))
 let server
 try {

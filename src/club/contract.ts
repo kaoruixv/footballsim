@@ -1,14 +1,9 @@
+import type {Club, Command, Score, Settings} from '../engine/club'
+export type {Club, Command, Score, Settings} from '../engine/club'
 // The historical clock is fixed at creation. The engine calendar can move independently.
 export const starts = ['2026-01-01', '2026-07-01'] as const;
 export type Start = typeof starts[number];
-export type Level = 'background' | 'detailed';
-export type Settings = Record<string, Level>;
-export type Score = {hg: number; ag: number; kicks?:[number,number]; regulation?:[number,number]};
-export type Club = {
-  id: string; name: string; association: string; elo: number | null;
-  eloSource?: 'clubelo_previous_close' | 'archive_snapshot';
-  eloMarker?: string; eloDate?: string; estimate?:number; placeholder?:boolean;
-};
+export type Level = Settings[string];
 export type Result = Score & {
   id: string; home: string; away: string; date: string; counts: boolean; round?: number;
 };
@@ -18,7 +13,7 @@ export type Row = {
 };
 export type Entry = {
   competition: string; title: string; tier: number | null; season: string;
-  status: 'provisional_results' | 'retrospective_membership_only' | 'published_draw' | 'league_phase' | 'qualifying_draw';
+  status: 'provisional_results' | 'retrospective_membership_only' | 'published_draw' | 'league_phase' | 'qualifying_draw' | 'generated';
 };
 export type Catalogue = {
   start: Start; associations: Record<string,string>;
@@ -40,7 +35,7 @@ export const matchId = (edition:string, id:string) => edition + '/' + id;
 
 export type Fixture = {
   id:string; home:string; away:string; date?:string; counts:boolean;
-  stage?:string; detail?:{possession:number; xg:[number,number]};
+  stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; detail?:{possession:number; xg:[number,number]};
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';
 };
 export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string};
@@ -50,12 +45,6 @@ export type Edition = {
   competition:string; season:string; clubs:Record<string,Club>; fixtures:Fixture[];
   table?: (Row & {club:string})[]; movements:Movement[];
 };
-export type Command =
-  | {type:'edit'; competition:string; season?:string; match:string; score:Score}
-  | {type:'simulate'; competition:string; match:string}
-  | {type:'advance'; through:string}
-  | {type:'rollover'; competition:string};
-
 // The bridge maps C2's native state to these views. Snapshot data must be JSON safe.
 export interface ClubEngine<S> {
   version:string;

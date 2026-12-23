@@ -1,6 +1,6 @@
 import {starts, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
-import {begin, editPreview, engine, type Snapshot} from './bridge';
-import {check, databaseVersion, validDate, validScore, validatePack} from './database';
+import {begin, editPreview, engine, requiredBackground, type Snapshot} from './bridge';
+import {type ClubDatabase, check, databaseVersion, validDate, validScore, validatePack} from './database';
 
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
@@ -38,12 +38,28 @@ export function validate(t:Timeline) {
   }
   for (const [id,score] of Object.entries(edits)) check(editable.has(id) && validScore(score));
   if (simulation) {
-    check(engine && engine.version===simulation.version,'This timeline needs its matching club engine.');
+    check(!Object.keys(edits).length,'Unexpected preview edits after simulation began.');
+    check(engine.version===simulation.version,'This timeline needs its matching club engine.');
     engine.validate(simulation.state,t.start,t.settings);
-    const input=simulation.state as {seed:number; packs:Pack[]};
+    const input=simulation.state;
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
     check(t.date===engine.date(simulation.state));
   } else check(t.date===t.start);
+}
+
+// Load only at the original start and leave the preview intact on error.
+// Simulations never depend on database files after this transaction.
+export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>):Promise<Timeline> {
+  check(!t.snapshot.simulation,'Simulation already started.');
+  const missing=requiredBackground(t.settings);
+  const settings={...t.settings,...missing};
+  const [extra,reserve]=await Promise.all([
+    Object.keys(missing).length ? db.load(t.start,missing) : [],
+    db.reserve(t.start,settings)
+  ]);
+  const packs=[...t.snapshot.packs,...extra];
+  const preview={...t,settings,snapshot:{...t.snapshot,packs}};
+  return change(preview,{type:'begin',reserve});
 }
 
 export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[]} | {type:'level';competition:string;level:Level}):Timeline {

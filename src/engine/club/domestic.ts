@@ -194,15 +194,24 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
       if (!winners) return e
       pool = [...winners, ...division(1)]
     }
-    if (fa && division(1).length + division(2).length === 44 && pool.length >= 84) {
-      pool = pool.slice(44)
-      for (const [stage, target, date] of [['R1', 40, '-11-01'], ['R2', 20, '-12-01']] as const) {
-        const entrants = draw(pool, stage), n = 2 * (pool.length - target)
-        const winners = cal.round(e, stage, pairs(entrants.slice(0, n)), year + date)
+    if (fa && pool.length > 64) {
+      // Only selected divisions enter. Reduce to the December/January
+      // bracket size before inserting clubs with third-round byes.
+      const late = [...division(1), ...division(2)]
+      const target = 64 - late.length
+      pool = pool.slice(late.length)
+      if (pool.length > 2 * target) {
+        const entrants = draw(pool, 'R1')
+        const n = 2 * (pool.length - 2 * target)
+        const winners = cal.round(e, 'R1', pairs(entrants.slice(0, n)), year + '-11-01')
         if (!winners) return e
         pool = [...entrants.slice(n), ...winners]
       }
-      pool.push(...division(1), ...division(2))
+      const entrants = draw(pool, 'R2')
+      const n = 2 * (pool.length - target)
+      const winners = cal.round(e, 'R2', pairs(entrants.slice(0, n)), year + '-12-01')
+      if (!winners) return e
+      pool = [...entrants.slice(n), ...winners, ...late]
     }
   }
   const dates = fa ? ['01-10', '02-08', '03-05', '04-04', '04-25', '05-23'] : ['08-12', '08-26', '09-23', '10-28', '12-16', '01-13', '03-21']
@@ -213,7 +222,7 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
     check(d, 'Cup too large')
     const n = 2 * (pool.length - 2 ** (depth - 1))
     // Give byes to this season's European entrants first.
-    const byes = !fa && depth === 6 ? division(1).filter(id => european.has(id)).slice(0, pool.length - n) : []
+    const byes = !fa && depth === 6 ? division(1).filter(id => pool.includes(id) && european.has(id)).slice(0, pool.length - n) : []
     const entrants = [...draw(pool.filter(id => !byes.includes(id)), stage), ...byes]
     const winners = cal.round(e, stage, pairs(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
       !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2)

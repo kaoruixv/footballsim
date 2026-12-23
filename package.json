@@ -16,7 +16,8 @@
     "calibrate": "node scripts/calibrate.mjs",
     "calibrate:world": "node scripts/calibrate-world.mjs",
     "clubs:prepare": "python3 scripts/prepareClubs.py",
-    "test:clubs": "node scripts/clubFoundation.mjs",
+    "test:clubs": "node scripts/clubFoundation.mjs && node scripts/clubCompetitions.mjs public/clubs/c0-2 && node scripts/clubBridgeCheck.mjs && node scripts/clubIntegration.mjs",
+    "test:clubs:long": "node scripts/clubIntegration.mjs --long",
     "test:clubs:browser": "node scripts/clubBrowser.mjs"
   },
   "dependencies": {

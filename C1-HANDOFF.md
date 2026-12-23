@@ -1,6 +1,6 @@
 # Club Mode Foundation · C1 handoff
 
-The local C1 branch is `codex/club-c1` in `work/club-c1`. Its base is `a63ce7f`, the completed 4B checkout shared with `codex/club-c2`. Keep the research build local. No changes to main, deployment, national save schema, national engine or legacy keys are part of C1.
+See [CLUB-INTEGRATION.md](CLUB-INTEGRATION.md) for the integrated build and test status. The local C1 branch is `codex/club-c1` in `work/club-c1`. Its base is `a63ce7f`, the completed 4B checkout shared with `codex/club-c2`. Keep the research build local. No changes to main, deployment, national save schema, national engine or legacy keys are part of C1.
 
 ## Running locally
 
@@ -15,11 +15,11 @@ npm run dev
 
 Open **Enable club mode**, choose 1 January or 1 July 2026, select competitions and set their levels. Create a timeline. A new timeline starts in historical preview so that incomplete leagues can still be inspected and scores can be corrected. **Start simulation** appears when the C2 module is present and the selection has supported formats. C1 alone provides the picker, scores, tables, evidence, settings, saves and branches.
 
-For the winter pilot use January, England’s first two divisions and the FA Cup. For summer use July and both Swedish divisions. Select adjacent divisions for promotion and relegation. Select all three UEFA competitions for linked qualifying. Group buttons add supported competitions without changing existing levels. The current C2 pilot covers English tiers 1–5, Swedish tiers 1–2, the available English cups and three UEFA tournaments. Some draws, missing ratings and access slots require estimates. Other competitions are records only. Membership without results does not imply a verified table.
+For the winter pilot use January, England’s first two divisions and the FA Cup. For summer use July and both Swedish divisions. Select adjacent divisions for promotion and relegation. Selecting one UEFA competition automatically adds the other two in the background when starting simulation. Group buttons add supported competitions without changing existing levels. The current C2 pilot covers English tiers 1–5, Swedish tiers 1–2, the available English cups and three UEFA tournaments. Some draws, missing ratings and access slots require estimates. Other competitions are records only. Membership without results does not imply a verified table.
 
 ## Integration boundary
 
-C1 owns `src/club/contract.ts` and `src/club/bridge.ts`. C2 owns the competition logic in `src/engine/club/`. Combine the branches in a separate integration worktree. Vite resolves the optional entry at build time inside the deferred ClubApp chunk. Restart Vite after adding the module. The expected named exports from `src/engine/club/index.ts` are `clubEngine` and `pilotRules(year)`. The adapter accepts C2's structural types without a runtime dependency in the opposite direction.
+C1 owns `src/club/contract.ts` and `src/club/bridge.ts`. C2 owns the competition logic in `src/engine/club/`. The integration branch imports the typed engine inside the deferred ClubApp chunk. The expected named exports from `src/engine/club/index.ts` are `clubEngine` and `pilotRules(year)`. The adapter accepts C2's structural types without a runtime dependency in the opposite direction.
 
 | API | Contract |
 | --- | --- |
@@ -51,7 +51,7 @@ C0.2 marks packs private and releaseReady false. Generated files under `public/c
 
 The index spans 55 UEFA associations, including Liechtenstein’s Swiss affiliation. January has 239 packs with 6,027 results including UEFA. July has 173 packs with 2,485 results. Date-only results must precede the start. Scheduled pairings cannot contain scores. C1 reconciles standings totals with counting results, validates draw and adjustment dates and keeps estimates separate from sourced Elo. Same-day archive snapshots have uncertain timing. A default engine strength is labelled as an estimate for a missing rating. Historical player observations do not verify registration.
 
-Only selected cores load, at most eight requests at a time. Player observations load on demand for a detailed club. All three UEFA cups together request a same-start top-flight reserve when simulation starts. Resuming a timeline reads its snapshot. The selection screen reads summaries without loading saved seasons.
+Selected cores and any announced dependencies load in batches of up to eight. Player observations load on demand for a detailed club. All three UEFA cups together request a same-start top-flight reserve when simulation starts. Resuming a timeline reads its snapshot. The selection screen reads summaries without loading saved seasons.
 
 ## Regression checks
 
@@ -62,12 +62,10 @@ npm run test:engine
 npm run replay
 npm run test:editions
 npm run build
-# With C2 present
-node scripts/clubBridgeCheck.mjs ../club-c1
-node scripts/clubCompetitions.mjs ../club-c0-2/build
+npm run test:clubs:long
 # With Playwright installed or PLAYWRIGHT_MODULE and CHROME_BIN configured
 npm run test:mobile
 npm run test:clubs:browser
 ```
 
-The foundation suite runs with and without C2. It includes React server rendering, a transaction double, date and data guards, isolated branches, settings and cross-mode validation. With C2 it exercises deterministic score replay, two season calendars, English movement decisions and UEFA completion. The browser suite separately checks actual IndexedDB, reloads, mobile overflow and network requests. Browser execution is still outstanding in this environment because the local preview server cannot bind a port and the browser blocks local file previews.
+The integration branch runs the foundation suite with C2 required. It includes React server rendering, a transaction double, date and data guards, isolated branches, settings and cross-mode validation. With C2 it exercises deterministic score replay, two season calendars, English movement decisions and UEFA completion. The browser suite separately checks actual IndexedDB, reloads, mobile overflow and network requests. Browser execution is still outstanding in this environment because the local preview server cannot bind a port and the browser blocks local file previews.

@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {ClubDatabase} from './database';
-import {branch, change, commit, create, list, resume, type Summary, type Timeline} from './saves';
+import {branch, change, commit, create, list, resume, startSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
 import {Competition} from './Competition';
 
@@ -51,8 +51,8 @@ export function ClubApp() {
       back={()=>{setTimeline(undefined);setError('');window.scrollTo(0,0)}}
       fork={name=>run(()=>commit(branch(timeline,name)))}
       act={action=>run(async()=>{
-        if(action.type==='begin') action={...action,reserve:await db.reserve(timeline.start,timeline.settings)};
-        return commit(change(timeline,action));
+        const next=action.type==='begin'?await startSimulation(timeline,db):change(timeline,action);
+        return commit(next);
       })}/>:
       <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>resume(id))}
         launch={(name,start,settings,seed)=>run(async()=>{

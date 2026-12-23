@@ -110,7 +110,7 @@ function project(input: Inputs): State {
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  const input = structuredClone({ packs, seed, settings, options, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
   return project(input)
 }
 

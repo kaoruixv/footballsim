@@ -1,8 +1,8 @@
 import {useEffect, useMemo, useState} from 'react';
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, hasFormat, view} from './bridge';
-import type {ClubDatabase} from './database';
+import {engine, hasFormat, requiredBackground, view} from './bridge';
+import {evidenceIndex, type ClubDatabase} from './database';
 import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Fixture, type Pack, type Score, type Settings} from './contract';
 
@@ -19,7 +19,8 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
   const level=t.settings[code];
-  const invalidated=(simulation?.state as {invalidated?:string[]}|undefined)?.invalidated?.length??0;
+  const invalidated=simulation?.state.invalidated.length??0;
+  const linked=simulation?[]:Object.keys(requiredBackground(t.settings));
   const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
   return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
@@ -42,9 +43,10 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       {simulation?<div className="flex flex-wrap gap-2">
         <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'advance',through})}><Play size={14}/>Play 7 days</button>
         <button className="fm-btn" disabled={!hasFormat(code)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
-      </div>:engine && packs.some(p=>hasFormat(p.competition))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
-        <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. {engine?'No season rules are available for this selection.':'Match simulation and season progression require C2.'}</p>}
+      </div>:packs.some(p=>hasFormat(p.competition))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
+        <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>}
     </div>
+    {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
@@ -66,8 +68,8 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
-      {tab==='Clubs' && <Clubs key={level} db={db} pack={pack} clubs={current.clubs} settings={t.settings}/>}
-      {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine!.history(simulation.state).filter(e=>e.competition===code):[]}/>}
+      {tab==='Clubs' && <Clubs key={level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;
 }
@@ -76,6 +78,7 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
   const [full,setFull]=useState(false);
   return <>
     {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">Champion · {e.clubs[e.champion]?.name}</p>}
+    {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
     {e.table?.length?<div className="overflow-auto">
       <button className="fm-btn m-2 sm:hidden" onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <table className={'fm-data w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+4):nth-child(-n+8)]:hidden')}>
@@ -87,7 +90,7 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
           <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td>
         </tr>)}</tbody>
       </table>
-    </div>:<p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
+    </div>:!!Object.keys(e.clubs).length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
       {e.clubs[route.club]?.name??route.club} → {route.target} · {route.stage}</p>)}
     {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
@@ -111,23 +114,52 @@ function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:bo
   </div>)}</>;
 }
 
-function ScoreEditor({fixture:f,save,cancel}:{fixture:Fixture;save:(s:Score)=>void;cancel:()=>void}) {
+export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first?:Score;save:(s:Score)=>void;cancel:()=>void}) {
+  const score=f.score!;
+  const [hg,setHome]=useState(String(score.hg));
+  const [ag,setAway]=useState(String(score.ag));
+  const tied=f.deciding && Number(hg)-Number(ag)+(first?first.ag-first.hg:0)===0;
+  const [error,setError]=useState('');
   return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
     e.preventDefault();
     const data=new FormData(e.currentTarget);
-    save({hg:Number(data.get('hg')),ag:Number(data.get('ag'))});
+    const next:Score={hg:Number(hg),ag:Number(ag)};
+    const unchanged=next.hg===score.hg && next.ag===score.ag;
+    if (unchanged && score.regulation) next.regulation=score.regulation;
+    if(tied) {
+      const h=data.get('homeKicks'), a=data.get('awayKicks');
+      if(h || a){
+        if(!h || !a || Number(h)===Number(a)) {
+          setError('Enter two different shootout scores or leave both blank.');
+          return;
+        }
+        next.kicks=[Number(h),Number(a)];
+      }
+    }
+    if (unchanged && String(next.kicks)===String(score.kicks)) return cancel();
+    save(next);
   }}>
-    {(['hg','ag'] as const).map(key=><input key={key} type="number" inputMode="numeric" name={key}
-      aria-label={key==='hg'?'Home goals':'Away goals'} className="fm-control w-20" min={0} max={99} required defaultValue={f.score![key]}/>)}
+    <input type="number" inputMode="numeric" name="hg" aria-label="Home goals" className="fm-control w-20"
+      min={0} max={99} required value={hg} onChange={e=>{setHome(e.target.value);setError('')}}/>
+    <input type="number" inputMode="numeric" name="ag" aria-label="Away goals" className="fm-control w-20"
+      min={0} max={99} required value={ag} onChange={e=>{setAway(e.target.value);setError('')}}/>
+    {tied && <fieldset className="w-full space-x-2">
+      <legend className="mb-1 w-full text-xs text-muted">Shootout · Leave both blank to simulate</legend>
+      {['homeKicks','awayKicks'].map((name,i)=><input key={name} name={name} type="number"
+        aria-label={i?'Away shootout goals':'Home shootout goals'} inputMode="numeric" min={0} max={99}
+        className="fm-control w-20" defaultValue={score.kicks?.[i]} onChange={()=>setError('')}/>)}
+    </fieldset>}
+    {error && <p role="alert" className="w-full text-red-ink">{error}</p>}
     <button className="fm-btn fm-btn-primary">Save score</button>
     <button type="button" className="fm-btn" onClick={cancel}>Cancel</button>
   </form>;
 }
 
-function Matches({edition:e,detailed,act,playable}:{edition:Edition;detailed:boolean;act?:Act;playable:boolean}) {
+export function Matches({edition:e,detailed,act,playable}:{edition:Edition;detailed:boolean;act?:Act;playable:boolean}) {
   const [editing,setEditing]=useState('');
   const [filter,setFilter]=useState('all');
   const [limit,setLimit]=useState(40);
+  const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const matches=e.fixtures.filter(f=>filter==='all'||(filter==='upcoming'?!f.score:filter==='played'?f.score:f.source==='edited'))
     .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
   return <div className="p-3">
@@ -135,19 +167,25 @@ function Matches({edition:e,detailed,act,playable}:{edition:Edition;detailed:boo
       <option value="all">All matches</option><option value="played">Results</option><option value="upcoming">Upcoming</option><option value="edits">Edited results</option>
     </select>
     {!matches.length && <p className="py-2">No matching fixtures available.</p>}
-    {matches.slice(0,limit).map(f=><div className="border-t border-line py-3 text-center" key={f.id}>
-      <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}</p>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+    {matches.slice(0,limit).map(f=>{
+      const first=f.firstLeg?legs.get(f.firstLeg)?.score:undefined;
+      const blocked=!!f.firstLeg && !first;
+      return <div className="border-t border-line py-3 text-center" key={f.id}>
+      <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}{f.leg && (f.leg===2 || !f.deciding) ? ' · Leg '+f.leg : ''}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 break-words">
         <span className="text-right">{e.clubs[f.home]?.name}</span>
         <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>
         <span className="text-left">{e.clubs[f.away]?.name}</span>
       </div>
+      {f.score?.regulation && <p className="text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
+      {first && f.score && <p className="text-xs font-semibold">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
+      {f.winner && <p className="text-xs text-accent-ink">Tie winner · {e.clubs[f.winner]?.name}</p>}
       {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
       {act && f.counts && (f.score?editing===f.id?
-        <ScoreEditor fixture={f} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
+        <ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
         <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>Edit result</button>:
-        playable && <button className="fm-btn mt-2" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>)}
-    </div>)}
+        playable && (blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>))}
+    </div>})}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
   </div>;
 }
@@ -158,24 +196,25 @@ export function rating(c:Club,p:Pack) {
   return c.estimate!=null?'Missing rating · simulation estimate '+c.estimate:'Missing rating';
 }
 
-function Clubs({db,pack,clubs,settings}:{db:ClubDatabase;pack:Pack;clubs:Record<string,Club>;settings:Settings}) {
+function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings}) {
   const [id,setId]=useState('');
   const [data,setData]=useState<Evidence>();
   const [error,setError]=useState('');
   const detailed=settings[pack.competition]==='detailed';
+  const index=useMemo(()=>detailed?evidenceIndex(pack,packs):pack,[pack,packs,detailed]);
   useEffect(()=>{
     if(!id) return;
     let active=true;
     setData(undefined);setError('');
-    db.evidence(pack,id,settings).then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
+    db.evidence(index,id,settings).then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[db,pack,id,settings]);
+  },[db,index,id,settings]);
   return <div className="p-4">
     <p className="mb-2 text-xs text-muted">Opening ratings · {detailed?'Player observations are incomplete and do not verify registration.':'Background mode skips player data.'}</p>
     {Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><strong>{c.name}</strong> · {c.association}<p className="text-xs text-muted">{rating(c,pack)}</p></div>
-        {detailed && pack.details.includes(c.id) && <button className="fm-btn" aria-expanded={id===c.id} onClick={()=>setId(id===c.id?'':c.id)}>Player observations</button>}
+        {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={id===c.id} onClick={()=>setId(id===c.id?'':c.id)}>Player observations</button>}
       </div>
       {id===c.id && (error?<p role="alert">{error}</p>:data?.club===id?
         <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen}</li>)}</ul>:

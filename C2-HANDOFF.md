@@ -1,10 +1,10 @@
 # C2 · Club competition engine
 
-Local branch `codex/club-c2` in `work/club-c2` starts at the completed 4B revision `a63ce7f`. No deployment or main merge. The only shared engine change extracts the existing Poisson and Dixon–Coles samplers into `src/engine/goalSampling.ts`. The national simulator supplies its original random source. C2 supplies a fixture-specific one. No national UI, storage or timeline dependencies are required by the club engine.
+See [CLUB-INTEGRATION.md](CLUB-INTEGRATION.md) for the integrated build and test status. Local branch `codex/club-c2` in `work/club-c2` starts at the completed 4B revision `a63ce7f`. No deployment or main merge. The only shared engine change extracts the existing Poisson and Dixon–Coles samplers into `src/engine/goalSampling.ts`. The national simulator supplies its original random source. C2 supplies a fixture-specific one. No national UI, storage or timeline dependencies are required by the club engine.
 
 ## Connecting C1
 
-C1's lazy bridge can discover the named `clubEngine` export from `src/engine/club/index.ts`. Types are in `src/engine/club/types.ts`. Keep both files inside the club chunk. C1 owns the picker, database adapter, saving, branching, rendering and optional squad evidence. C2 performs no I/O. Pass a single start's core packs including original IDs, dates, counts, deductions, ties, leg windows, scheduled fixtures and separate estimates. Preserve the full versioned state and input pack order. No July load is needed on a January timeline.
+The integrated lazy bridge imports the named `clubEngine` export from `src/engine/club/index.ts`. Types are in `src/engine/club/types.ts`. Keep both files inside the club chunk. C1 owns the picker, database adapter, saving, branching, rendering and optional squad evidence. C2 performs no I/O. Pass a single start's core packs including original IDs, dates, counts, deductions, ties, leg windows, scheduled fixtures and separate estimates. Preserve the full versioned state and input pack order. No July load is needed on a January timeline.
 
 ```ts
 import { clubEngine as engine } from './src/engine/club/index'
@@ -65,7 +65,7 @@ Run from the repository root with dependencies installed.
 
 ```sh
 node scripts/clubCompetitions.mjs ../club-c0-2/build
-node scripts/clubBridgeCheck.mjs ../club-c1
+node scripts/clubBridgeCheck.mjs
 npm run test:engine
 npm run replay
 npm run test:editions
@@ -76,4 +76,4 @@ Without a path the first command runs synthetic tests and discovers the adjacent
 
 The C0.2 tests advance both starts through 30 June 2029 with seeds 0, 1, 729 and 4294967295. The seed 729 reserve runs compare 14,559 January-start and 12,447 July-start simulated scores across detail levels. They archive 46 and 33 editions respectively. Tests also cover all published qualifying slots, edited winners, aggregate reversals, fixture collisions, splits, malformed data, incomplete tables, archive corrections, title routes and balanced division sizes.
 
-The local combined build and C1 foundation tests passed against C1 revision `7961577` in scratch copies, including server rendering, storage test doubles and national-save isolation. The national engine, replay, edition and production build checks passed, including 625 audit scenarios, 273 curated editions and 100,000 match-law simulations. The browser check remains outstanding. This workspace denied the preview listener and headless Chrome exited before testing. Run C1's browser suite before release. Nothing was merged or published.
+The local combined build and C1 foundation tests passed against C1 revision `7961577` in scratch copies, including server rendering, storage test doubles and national-save isolation. The national engine, replay, edition and production build checks passed, including 625 audit scenarios, 273 curated editions and 100,000 match-law simulations. The browser check remains outstanding. This workspace denied the preview listener and headless Chrome exited before testing. Run C1's browser suite before release. The subsequent integration merge is local to the separate QA branch.

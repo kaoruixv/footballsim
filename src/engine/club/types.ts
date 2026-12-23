@@ -61,6 +61,8 @@ export type Options = MatchOptions & {
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>
   rankings?: Record<string, Ranking>
+  // Pre-integration snapshots without this flag used every loaded club.
+  restrictReserve?: boolean
 }
 export type Inputs = {
   start: Start; seed: number; packs: Pack[]; options: Options; settings: Settings

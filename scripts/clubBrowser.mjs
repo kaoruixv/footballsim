@@ -69,16 +69,14 @@ try {
     await p.getByLabel('Branch name').fill('Alternative');
     await click('Save as new timeline');
     await p.getByRole('heading',{name:'Alternative'}).waitFor();
-    if(await p.getByRole('button',{name:'Start simulation'}).count()){
-      await click('Start simulation');
-      await click('Next season');
-      await p.getByText('Saved · Revision 3').waitFor();
-      await click('History');
-      await click(/^2025-26/);
-    }
+    await click('Start simulation');
+    await click('Next season');
+    await p.getByText('Saved · Revision 3').waitFor();
+    await click('History');
+    await click(/^2025-26/);
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/173 of 173/).waitFor();
+    await p.getByText(/174 of 174/).waitFor();
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
     await p.getByRole('heading',{name:/Allsvenskan/}).waitFor();

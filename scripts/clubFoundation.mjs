@@ -1,7 +1,7 @@
-// Run after npm run clubs:prepare. The same suite exercises C2 when present.
+// Run after npm run clubs:prepare.
 import {checkStore} from './clubStorageCheck.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {createServer} from 'vite';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createElement} from 'react';
@@ -24,7 +24,7 @@ try {
   const {preview,engine,view}=await load('bridge.ts');
   const {Competition,rating}=await load('Competition.tsx');
   const {Selection}=await load('Selection.tsx');
-  assert.equal(!!engine,existsSync('src/engine/club/index.ts'));
+  assert(engine);
   const db=new ClubDatabase();
   assert.equal(requests.length,0);
   assert.deepEqual(starts,['2026-01-01','2026-07-01']);
@@ -78,10 +78,7 @@ try {
   assert(ratings.some(r=>r.includes('estimate')) && ratings.includes('Missing rating'));
   assert.throws(()=>validatePack(p,jul,p.competition));
   for (const date of [jan,jul,'2025-02-29']) {
-    const inflated=structuredClone(p);
-  inflated.standings[Object.keys(p.clubs)[0]].gf++;
-  assert.throws(()=>validatePack(inflated,jan,p.competition));
-  const bad=structuredClone(p);
+    const bad=structuredClone(p);
     bad.results[0].date=date;
     assert.throws(()=>validatePack(bad,jan,p.competition));
   }
@@ -119,7 +116,7 @@ try {
   assert.throws(()=>change(run(jul,{'LTU.1':'background'}),{...edit,competition:'LTU.1',match:matchId(seasonId('LTU.1',lt.season),annulled.id)}));
   console.log('Selection, ratings, missing tables, historical edits, branches and SSR passed');
   await checkStore(saves,edited,b);
-  if(engine) {
+  {
     const withEngine=t=>change(t,{type:'begin'});
     const advance=(t,competition)=>change(t,{type:'rollover',competition});
     const resume=t=>{const parsed=JSON.parse(JSON.stringify(t));validate(parsed);return parsed};

@@ -1,6 +1,26 @@
 import {starts, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
 
 export const databaseVersion = 'c0-2';
+
+// The July research catalogue has no published FA Cup draw. A selectable
+// definition keeps generated fixtures separate from historical evidence.
+export const julyCup = {
+  competition:'ENG.FA',season:'2026-27',title:'FA Cup',tier:null,status:'generated',
+  teams:0,results:0,elo:0,ties:0
+} as const;
+function generatedCup():Pack {
+  const {competition,season,title,tier,status}=julyCup;
+  return {competition,season,title,tier,status,start:'2026-07-01',releaseReady:false,
+    source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]};
+}
+
+// Only the selected, same-start packs may supply observations for clubs
+// that moved divisions or entered a cup after the opening draw.
+export function evidenceIndex(pack:Pack, packs:Pack[]):Pick<Pack,'competition'|'start'|'details'> {
+  const details = new Set(packs.filter(p=>p.start===pack.start).flatMap(p=>p.details));
+  return {competition:pack.competition,start:pack.start,details:[...details]};
+}
+
 export const validCode = (code:string) => /^[A-Z]{3,4}(?:\.[\w-]+)+$/.test(code);
 export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id);
 export const validDate = (d:string) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
@@ -14,6 +34,8 @@ export function check(value:unknown, message='Invalid club data.'): asserts valu
 export function validatePack(p:Pack, start:Start, code:string) {
   check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
     p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
+  if(p.status==='generated') check(start==='2026-07-01' && code===julyCup.competition &&
+    !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
   const ids = new Set<string>();
   const member = (id:string) => validClub(id) && Object.hasOwn(p.clubs,id);
   for (const [id,c] of Object.entries(p.clubs)) {
@@ -106,7 +128,8 @@ export class ClubDatabase {
     // Bound concurrent requests when a whole pyramid is selected.
     for (let i=0; i<codes.length; i+=8) {
       packs.push(...await Promise.all(codes.slice(i,i+8).map(async code =>
-        validatePack(await this.json<Pack>(start,'core/'+code),start,code))));
+        validatePack(start==='2026-07-01' && code===julyCup.competition?
+          generatedCup():await this.json<Pack>(start,'core/'+code),start,code))));
     }
     return packs;
   }
@@ -117,7 +140,7 @@ export class ClubDatabase {
       (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
     return result.clubs;
   }
-  async evidence(pack:Pack, club:string, settings:Settings) {
+  async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings) {
     check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),
       'No detailed evidence for this club.');
     const data = await this.json<Evidence>(pack.start,'detail/'+club);
