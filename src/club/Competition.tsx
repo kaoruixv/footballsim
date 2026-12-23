@@ -1,3 +1,4 @@
+import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
@@ -12,13 +13,14 @@ import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixtu
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
-type Props = {timeline:Timeline;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
+type Props = {national?:import('../types').TimelineState;timelineId?:string;timeline:Timeline;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
 const tabs=['Table','Matches','Clubs','History'] as const;
 
-export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
+export function Competition({national,timelineId,timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const legacy=simulation?.version==='club-c3b.1'?'c3b':simulation?.version==='club-c2.1';
   const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
+  const [workshop,setWorkshop]=useState(false)
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
@@ -27,9 +29,11 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const invalidated=simulation?.state.invalidated.length??0;
   const linked=simulation?[]:Object.keys(requiredBackground(t.settings,t.start));
   const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
+  if(workshop)return <Workshop national={national} timelineId={timelineId} club={t} close={()=>setWorkshop(false)}/>
   return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>Club timelines</button>
+      <button className="fm-btn" onClick={()=>setWorkshop(true)}>Competition Workshop</button>
       <span className="ml-auto text-xs text-muted" role="status">Saved · Revision {t.revision}</span>
       <details className="fm-disclosure">
         <summary>Branch timeline</summary>
@@ -75,6 +79,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
       {tab==='Clubs' && <Clubs state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;

@@ -16,6 +16,7 @@ import {
 import { formatVersionBadge } from '../data/changelog';
 
 export type NavScreen =
+  | 'WORKSHOP'
   | 'TOURNAMENT'
   | 'HOST_VOTE'
   | 'ARCHIVE'
@@ -84,6 +85,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'EDITOR',
       label: 'World & What-If',
       icon: <Globe2 className="h-4 w-4" />,
+    },
+    {
+      id: 'WORKSHOP',
+      label: 'Competition Workshop',
+      icon: <Trophy className="h-4 w-4" />,
     },
     {
       id: 'WORLD_MAP',

@@ -1,3 +1,4 @@
+import {Workshop} from './workshop/Entry'
 import {applyFixture,recordEdition,finishTournament,holdVote,prepareVenues,nextTemplateId} from './engine/timelineCommands';
 import {simulationId,runCommand,startTimeline} from './engine/simulationContext';
 import { MAX_TIMELINE_YEAR } from './data/timelineYears';
@@ -965,7 +966,7 @@ export default function App() {
     return (
       <>
         {timeline.controls}
-        <StartPage saveButton={timeline.trigger}
+        <StartPage timelineId={timeline.summary?.id} saveButton={timeline.trigger}
           showSummary={hasUnreadUpdates&&!updatesLater&&!timeline.error&&timeline.ready}
           onLater={()=>setUpdatesLater(true)} onMarkRead={handleAcknowledgeUpdates}
           existingState={state}
@@ -1062,6 +1063,7 @@ export default function App() {
           <button className="fm-btn" onClick={()=>setState(prev=>({...prev,forward:undefined}))}>End run here</button>
         </div>}
         <main className="flex-1 pb-12">
+          {activeScreen === 'WORKSHOP' && <Workshop national={state} timelineId={timeline.summary?.id}/>}
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}
@@ -1166,6 +1168,7 @@ export default function App() {
 
           {activeScreen === 'TIMELINE' && (
             <TimelineView
+              timelineId={timeline.summary?.id}
               state={state}
               onInspectNation={(id) => setSelectedNationId(id)}
               onInspectTournament={(id) => setArchiveTournamentId(id)}
