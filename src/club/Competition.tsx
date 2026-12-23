@@ -1,4 +1,5 @@
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
+import {deferredView} from '../components/deferredView';
 import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
@@ -7,20 +8,24 @@ import type {State} from '../engine/club'
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
 import {engine, hasFormat, requiredBackground, view} from './bridge';
-import {databaseVersion, evidenceIndex, validClub, type ClubDatabase} from './database';
+import {databaseVersion, evidenceIndex, validClub, validDate, type ClubDatabase} from './database';
 import type {change, Timeline} from './saves';
-import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {lastCombinedDate, seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {day} from '../engine/club/calendar';
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
 type Props = {national?:import('../types').TimelineState;timelineId?:string;timeline:Timeline;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
 const tabs=['Table','Matches','Clubs','History'] as const;
+const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
 export function Competition({national,timelineId,timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const legacy=simulation?.version==='club-c3b.1'?'c3b':simulation?.version==='club-c2.1';
   const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [workshop,setWorkshop]=useState(false)
+  const [showNations,setShowNations]=useState(false);
+  const [target,setTarget]=useState('');
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
@@ -29,8 +34,9 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
   const linked=useMemo(()=>simulation?[]:Object.keys(requiredBackground(t.settings,t.start)),[simulation,t.settings,t.start]);
-  const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
-  if(workshop)return <Workshop national={national} timelineId={timelineId} club={t} close={()=>setWorkshop(false)}/>
+  const through=day(t.date,6);
+  const combined=!!t.national;
+  if(workshop)return <Workshop national={t.national?.world??national} timelineId={t.national?undefined:timelineId} club={t} close={()=>setWorkshop(false)}/>
   return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>Club timelines</button>
@@ -46,20 +52,35 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
     </div>
     <div className="fm-panel calendar-head flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
-        <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · Club football</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
-        <p className="text-xs text-muted">Started {label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
+        <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
       </div>
       {simulation?<div className="flex flex-wrap gap-2">
-        <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'advance',through})}><Play size={14}/>Play 7 days</button>
-        <button className="fm-btn" disabled={!hasFormat(code,t.start,legacy)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
+        <button className="fm-btn fm-btn-primary" disabled={combined&&t.date>=lastCombinedDate}
+          onClick={()=>act({type:'advance',through:combined&&through>=lastCombinedDate?day(lastCombinedDate,-1):through})}><Play size={14}/>Play 7 days</button>
+        {combined?<form className="flex flex-wrap items-end gap-2" onSubmit={e=>{
+          e.preventDefault();
+          if(validDate(target)&&target>t.date&&target<=lastCombinedDate)act({type:'advance',through:day(target,-1)});
+        }}>
+          <label className="grid gap-1 text-xs">Advance to date
+            <input className="fm-control" type="date" min={day(t.date,1)} max={lastCombinedDate} required
+              value={target} onChange={e=>setTarget(e.target.value)}/>
+          </label>
+          <button className="fm-btn" disabled={!validDate(target)||target<=t.date||target>lastCombinedDate}>Advance calendar</button>
+        </form>:<button className="fm-btn" disabled={!hasFormat(code,t.start,legacy)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>}
       </div>:packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>}
     </div>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {legacy==='c3b'?'C3B':'C2'} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
+    {simulation && <p className="text-xs text-muted">{combined?'The shared date is the first unplayed day. Club fixtures use recorded dates where available and account for congestion.':'The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.'}</p>}
+    {combined&&<nav className="flex flex-wrap gap-2" aria-label="Shared calendar views">
+      <button className="fm-btn" aria-pressed={!showNations} onClick={()=>setShowNations(false)}>Club competitions</button>
+      <button className="fm-btn" aria-pressed={showNations} onClick={()=>setShowNations(true)}>National competitions</button>
+    </nav>}
+    {showNations&&t.national?<CombinedNationalView calendar={t.national} date={t.date}/>:<>
     <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Competition" className="fm-control min-w-0 max-w-full grow" value={code}
         onChange={e=>{setCode(e.target.value);setTab('Table')}}>
@@ -83,6 +104,7 @@ export function Competition({national,timelineId,timeline:t,db,busy,back,fork,ac
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
+    </>}
   </fieldset>;
 }
 

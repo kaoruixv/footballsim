@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X} from 'lucide-react';
-import {starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
-import {generatedEntries, type ClubDatabase} from './database';
+import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
+import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, requiredBackground} from './bridge';
 import {PitchArt} from '../components/Brand';
 import type {Summary} from './saves';
@@ -11,6 +11,11 @@ export const coverage = (e:Entry)=>({
   generated:'Generated draw', retrospective_membership_only:'Membership only', provisional_results:'Provisional results',
   qualifying_draw:'Qualifying draw', published_draw:'Cup draw', league_phase:'League phase',
 })[e.status];
+const majorLeagues=new Set(['ENG','FRA','GER','ITA','ESP']);
+function combinedCompetition({competition,tier}:Entry){
+  return competition.startsWith('UEFA.') || tier===1 ||
+    (tier===2||tier===3)&&majorLeagues.has(competition.split('.')[0]);
+}
 
 export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change:(level:Level)=>void}) {
   return <select className="fm-control" aria-label={entry.title+' simulation level'} value={value}
@@ -19,9 +24,12 @@ export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change
   </select>;
 }
 
-export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Summary[];
-  open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,seed:number)=>void; busy:boolean}) {
+export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
+  open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,seed:number,date?:string)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
+  const [date,setDate]=useState<string>(starts[1]);
+  const anchor=combined?catalogueForDate(date):start;
+  const dateValid=!combined||validDate(date)&&date>=starts[0]&&date<=lastCombinedDate;
   const [name,setName]=useState('');
   const [seed,setSeed]=useState(()=>String(crypto.getRandomValues(new Uint32Array(1))[0]));
   const [data,setData]=useState<Catalogue>();
@@ -34,20 +42,22 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
   useEffect(()=>{
     let live=true;
     setError('');
-    db.index(start).then(index=>{if(live)setData(index)},e=>{if(live)setError(e.message)});
+    db.index(anchor).then(index=>{if(live)setData(index)},e=>{if(live)setError(e.message)});
     return ()=>{live=false};
-  },[start,retry,db]);
+  },[anchor,retry,db]);
 
   const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
-    if(data?.start!==start) return [];
-    return [...data.competitions,...generatedEntries(start)].map(entry=>({
+    if(data?.start!==anchor) return [];
+    let catalogue=[...data.competitions,...generatedEntries(anchor)];
+    if(combined)catalogue=catalogue.filter(combinedCompetition);
+    return catalogue.map(entry=>({
       ...entry,
-      playable:hasFormat(entry.competition,start),
-      deferred:opensLater(start,entry.season,entry.results,entry.competition),
+      playable:hasFormat(entry.competition,anchor),
+      deferred:opensLater(anchor,entry.season,entry.results,entry.competition),
     })).sort((a,b)=>Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
       || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
-  },[data,start]);
+  },[data,anchor,combined]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   function select(code:string, level?:Level) {
     const next={...settings};
@@ -55,7 +65,8 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     else delete next[code];
     setSettings(next);
   }
-  const linked=useMemo(()=>Object.keys(requiredBackground(settings,start)),[settings,start]);
+  const linked=useMemo(()=>Object.keys(requiredBackground(settings,anchor)),[settings,anchor]);
+  const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
   function addGroup(prefix:string) {
     const next={...settings};
     for (const {competition:code,playable} of entries) {
@@ -74,8 +85,8 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
   return <>
     <section className="start-hero"><PitchArt/><div>
       <small>European club football · Research preview</small>
-      <h1>Club timelines</h1>
-      <p>Start with the results recorded before kickoff day. Each save has its own calendar, seed and league settings.</p>
+      <h1>{combined?'Club + National timelines':'Club timelines'}</h1>
+      <p>{combined?'Choose one start date for club leagues and national competitions. Select UEFA top flights, tiers 2 and 3 in England, France, Germany, Italy and Spain, or continental competitions.':'Start with the results recorded before kickoff day. Each save has its own calendar, seed and league settings.'}</p>
     </div></section>
     {!!saves.length && <section className="mb-5">
       <h2 className="mb-2 font-bold">Continue a timeline</h2>
@@ -91,11 +102,17 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="fm-panel min-w-0">
           <div className="fm-header-bar flex flex-wrap items-center gap-2 px-4">
-            <label className="font-bold">Start date <select className="fm-control ml-1" value={start}
+            {combined?<label className="font-bold">Start date <input className="fm-control ml-1" type="date"
+              value={date} min={starts[0]} max={lastCombinedDate} required
+              onChange={e=>{
+                const next=e.target.value;
+                if(next&&catalogueForDate(next)!==anchor){setSettings({});setData(undefined)}
+                setDate(next);
+              }}/></label>:<label className="font-bold">Start date <select className="fm-control ml-1" value={start}
               onChange={e=>{setStart(e.target.value as Start);setSettings({});setData(undefined)}}>
               {starts.map(d=><option key={d} value={d}>{label(d)}</option>)}
-            </select></label>
-            <span className="text-xs text-muted">Changing dates clears the selection.</span>
+            </select></label>}
+            <span className="text-xs text-muted">{combined?'Club data snapshot · '+label(anchor):'Changing dates clears the selection.'}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
             <span className="text-xs text-muted">Add linked competitions</span>
@@ -141,13 +158,16 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             })}
           </div>
         </section>
-        <form className="fm-panel grid min-w-0 gap-3 p-4" onSubmit={e=>{e.preventDefault();launch(name.trim()||'Clubs · '+label(start),start,settings,Number(seed))}}>
+        <form className="fm-panel grid min-w-0 gap-3 p-4" onSubmit={e=>{
+          e.preventDefault();
+          if(dateValid&&(!combined||selected.some(entry=>entry.playable)))launch(name.trim()||defaultName,anchor,settings,Number(seed),combined?date:undefined);
+        }}>
           <h2 className="font-bold">Selected competitions · {selected.length}</h2>
           <p className="text-xs text-muted">Both levels keep results, standings and supported progression. Add adjacent divisions for promotion and relegation. Some lower leagues automatically include the division above. Detailed mode unlocks available squads and player observations.</p>
           {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some opening editions lack scores or draws. Use Next season to start those competitions with the same membership.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.join(', ')} in the background for cup entry and progression.</p>}
-          {start==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}
+          {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}
           <div className="max-h-64 overflow-auto">
             {!selected.length && <p className="text-sm">Select a league or cup to begin.</p>}
             {selected.map(e=><div className="flex flex-wrap items-center gap-2 border-b border-line py-2" key={e.competition}>
@@ -157,11 +177,13 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             </div>)}
           </div>
           <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
-            placeholder={'Clubs · '+label(start)} value={name} onChange={e=>setName(e.target.value)}/></label>
+            placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
           <label className="grid gap-1 text-xs">Simulation seed<input className="fm-control" type="number" min="0" max="4294967295"
             required value={seed} onChange={e=>setSeed(e.target.value)}/></label>
-          <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy}>Create club timeline</button>
-          <p className="text-xs text-muted">C0.7 is incomplete. Membership lists may be retrospective. Missing scores remain unknown.</p>
+          <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy || !dateValid || combined&&!selected.some(entry=>entry.playable)}>
+            {combined?'Create Club + National timeline':'Create club timeline'}
+          </button>
+          <p className="text-xs text-muted">{combined?'Recorded club results and available published fixtures come from the selected snapshot. The lead-in, national results and unsourced fixture dates are simulated.':'C0.7 is incomplete. Membership lists may be retrospective. Missing scores remain unknown.'}</p>
         </form>
       </div>
     </fieldset>

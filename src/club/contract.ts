@@ -3,6 +3,10 @@ export type {Command, Score, Settings} from '../engine/club'
 // The historical clock is fixed at creation. The engine calendar can move independently.
 export const starts = ['2026-01-01', '2026-07-01'] as const;
 export type Start = typeof starts[number];
+export const lastCombinedDate = '9998-12-31';
+export function catalogueForDate(date:string):Start {
+  return date>=starts[1]?starts[1]:starts[0];
+}
 export type Level = Settings[string];
 export type Result = Score & {
   id: string; home: string; away: string; date: string; counts: boolean; round?: number;

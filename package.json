@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test:combined": "node scripts/combinedCalendar.mjs",
+    "test:combined:browser": "node scripts/combinedCalendarBrowser.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",

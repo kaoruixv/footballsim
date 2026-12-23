@@ -9,6 +9,7 @@ export type FixtureCommand={
   mode:typeof modes[number];
   onProgress?:(played:number)=>void;
   zone?:number; group?:number; id?:string; day?:number; maxYear?:number; history?:Tournament[];
+  calendar?: {through:string; dateFor:(t:Tournament,m:Match)=>string; onPlayed:(m:Match)=>void};
 };
 export const knockoutStages:Match['stage'][]=['R128','R64','R32','R16','QF','SF','THIRD','FINAL'];
 
@@ -125,15 +126,24 @@ export function createFixtureEngine({
     const nations=Object.fromEntries(Object.entries(source).map(([id,n])=>[id,{...n,titles:{...n.titles}}]));
     let t=input,playedCount=0;
     const {mode,history=[]}=cmd;
-    const due=(m:Match)=>fixtureDue(m,t.year,cmd);
+    const calendar=cmd.calendar;
+    const due=(m:Match)=>fixtureDue(m,t.year,cmd)&&(!calendar||calendar.dateFor(t,m)<=calendar.through);
     function play(m:Match,g?:TournamentGroup,conf?:Confederation){
       if(!due(m)) return m;
       if(!canPlayLeg(t,m)) return m;
       return commit(m,g,conf);
     }
     function commit(m:Match,g?:TournamentGroup,conf?:Confederation){
+      if(calendar){
+        const date=calendar.dateFor(t,m);
+        if(date>calendar.through) return m;
+        const matchYear=Number(date.slice(0,4));
+        if(m.fixtureDate!==date)m={...m,fixtureDate:date,matchYear,projectedFixtureDate:true,
+          originalFixtureDate:m.originalFixtureDate??(m.projectedFixtureDate?undefined:m.fixtureDate)};
+        else if(m.matchYear!==matchYear||m.projectedFixtureDate===undefined)m={...m,matchYear,projectedFixtureDate:false};
+      }
       const result=playFixture(t,m,nations,settings,g,conf);
-      if(result.match.played){playedCount++;cmd.onProgress?.(playedCount)}
+      if(result.match.played){playedCount++;calendar?.onPlayed(result.match);cmd.onProgress?.(playedCount)}
       t=result.t;
       return result.match;
     }

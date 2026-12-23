@@ -334,6 +334,8 @@ export interface Match {
   firstLegId?: string;
   centralVenue?: boolean;
   fixtureDate?: string;
+  projectedFixtureDate?: boolean;
+  originalFixtureDate?: string;
   resolution?: 'WALKOVER'|'BYE';
   replay?: Match;
   replayOf?: string;

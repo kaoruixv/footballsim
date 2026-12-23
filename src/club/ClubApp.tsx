@@ -1,12 +1,13 @@
 import {useEffect, useRef, useState} from 'react';
 import {ClubDatabase} from './database';
-import {branch, change, commit, create, list, resume, startSimulation, type Summary, type Timeline} from './saves';
+import {branch, change, commit, create, list, prepareSimulation, resume, startSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
 import {deferredView} from '../components/deferredView';
+import type {CombinedAction} from './combinedSaves';
 
 const Competition=deferredView(()=>import('./Competition').then(m=>m.Competition));
 
-export function ClubApp({national,timelineId}:{national?:import('../types').TimelineState;timelineId?:string}) {
+export function ClubApp({national,timelineId,combined=false}:{national?:import('../types').TimelineState;timelineId?:string;combined?:boolean}) {
   const [db,setDB]=useState<ClubDatabase>();
   const [saves,setSaves]=useState<Summary[]>([]);
   const [timeline,setTimeline]=useState<Timeline>();
@@ -25,9 +26,9 @@ export function ClubApp({national,timelineId}:{national?:import('../types').Time
   useEffect(()=>{
     if (timeline) return;
     let active=true;
-    list().then(rows=>{if(active)setSaves(rows)},e=>{if(active)setError(e.message)});
+    list().then(rows=>{if(active)setSaves(rows.filter(row=>Boolean(row.combinedStart)===combined))},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[timeline]);
+  },[timeline,combined]);
 
   // Publish only after the transaction commits. A failed operation leaves the
   // last good edition, clock and random seed visible together.
@@ -47,9 +48,11 @@ export function ClubApp({national,timelineId}:{national?:import('../types').Time
       setBusy(false);
     }
   }
-  function project(timeline:Timeline, action:Parameters<typeof change>[1]) {
+  function project(timeline:Timeline, action:CombinedAction) {
     return new Promise<Timeline>((resolve,reject)=>{
-      const worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});
+      const worker=timeline.national||action.type==='beginCombined'
+        ?new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'})
+        :new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});
       function close() {
         worker.terminate();
         cancelProjection.current=undefined;
@@ -91,10 +94,20 @@ export function ClubApp({national,timelineId}:{national?:import('../types').Time
           change(timeline,action);
         return commit(next);
       })}/>:
-      <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>resume(id))}
-        launch={(name,start,settings,seed)=>run(async()=>{
+      <Selection db={db} saves={saves} busy={busy} open={id=>run(async()=>{
+        const saved=await resume(id);
+        if(saved.national){
+          const {validateTimeline}=await import('../save/validate');
+          validateTimeline(saved.national.world);
+        }
+        return saved;
+      })} combined={combined}
+        launch={(name,start,settings,seed,date)=>run(async()=>{
           const packs=await db.load(start,settings);
-          return commit(create(name,start,packs,settings,seed));
+          const initial=create(name,start,packs,settings,seed);
+          if(date===undefined)return commit(initial);
+          const {timeline,reserve}=await prepareSimulation(initial,db);
+          return commit(await project(timeline,{type:'beginCombined',date,reserve}));
         })}/>}
   </main>;
 }

@@ -1,12 +1,14 @@
-import {starts, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
+import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
 import {begin, editPreview, engine, requiredBackground, type Snapshot} from './bridge';
 import {type ClubDatabase, check, databaseVersion, validDate, validScore, validatePack} from './database';
+import type {CombinedNational} from '../engine/combinedNational';
 
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
+  combinedStart?:string;
 };
-export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot};
+export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
 
 export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
@@ -28,6 +30,13 @@ export function validate(t:Timeline) {
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
   const {packs,edits,simulation} = t.snapshot;
+  if(t.combinedStart!==undefined){
+    check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
+      catalogueForDate(t.combinedStart)===t.start && t.date<=lastCombinedDate && simulation && t.national,
+      'Invalid shared timeline date.');
+    const year=Number(t.date.slice(0,4));
+    check(t.national.calendarYear===year && t.national.world?.currentYear===year,'National calendar is out of sync.');
+  } else check(!t.national,'Unexpected national calendar.');
   const keys = new Set(Object.keys(t.settings));
   check(keys.size && keys.size===packs.length);
   const editable = new Set<string>();
@@ -49,7 +58,7 @@ export function validate(t:Timeline) {
 
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
-export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>):Promise<Timeline> {
+export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>) {
   check(!t.snapshot.simulation,'Simulation already started.');
   const missing=requiredBackground(t.settings,t.start);
   const settings={...t.settings,...missing};
@@ -58,8 +67,12 @@ export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'r
     db.reserve(t.start,settings,t.database)
   ]);
   const packs=[...t.snapshot.packs,...extra];
-  const preview={...t,settings,snapshot:{...t.snapshot,packs}};
-  return change(preview,{type:'begin',reserve});
+  return {timeline:{...t,settings,snapshot:{...t.snapshot,packs}},reserve};
+}
+
+export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>):Promise<Timeline> {
+  const {timeline,reserve}=await prepareSimulation(t,db);
+  return change(timeline,{type:'begin',reserve});
 }
 
 export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[]} | {type:'level';competition:string;level:Level}):Timeline {
@@ -124,7 +137,7 @@ export async function commit(t:Timeline) {
       const tx=db.transaction(['list','timelines'],'readwrite',{durability:'strict'});
       const index=tx.objectStore('list');
       const next={...t,revision:t.revision+1,saved:Date.now()};
-      const {kind,schema,database,snapshot,...summary}=next;
+      const {kind,schema,database,snapshot,national,...summary}=next;
       const req=index.get(t.id);
       tx.oncomplete=()=>resolve(next);
       let failure:unknown;

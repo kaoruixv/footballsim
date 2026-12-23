@@ -120,6 +120,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   const [enabled,setEnabled]=useState(clubsEnabled);
   const [workshop,setWorkshop]=useState(false);
   const [clubs,setClubs]=useState(false);
+  const [combined,setCombined]=useState(false);
   const [preferenceError,setPreferenceError]=useState(false);
   function toggleClubs(value:boolean) {
     setEnabled(value);
@@ -214,8 +215,10 @@ export const StartPage: React.FC<StartPageProps> = ({
   const clubChoice=<nav aria-label="Game mode" className="mb-4 flex flex-wrap items-center gap-2">
     <button className={`fm-btn ${!clubs?'fm-btn-primary':''}`} aria-pressed={!clubs}
       onClick={()=>setClubs(false)}><Globe2 size={16}/>National teams</button>
-    <button className={`fm-btn ${clubs?'fm-btn-primary':''}`} aria-pressed={clubs}
-      onClick={()=>enabled?setClubs(true):toggleClubs(true)}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>
+    <button className={`fm-btn ${clubs&&!combined?'fm-btn-primary':''}`} aria-pressed={clubs&&!combined}
+      onClick={()=>{setCombined(false);if(enabled)setClubs(true);else toggleClubs(true)}}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>
+    {enabled&&<button className={`fm-btn ${clubs&&combined?'fm-btn-primary':''}`} aria-pressed={clubs&&combined}
+      onClick={()=>{setCombined(true);setClubs(true)}}>Club + National</button>}
     {!clubs&&<button className="fm-btn" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>}
     {enabled && <button className="fm-btn ml-auto" onClick={()=>toggleClubs(false)}>Disable club mode</button>}
     {preferenceError && <p role="alert">This preference is only available in this tab.</p>}
@@ -231,7 +234,8 @@ export const StartPage: React.FC<StartPageProps> = ({
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
       {clubChoice}
-      <ClubApp national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
+      <ClubApp key={combined?'combined':'clubs'} combined={combined}
+        national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
     </div>
   </div>;
 
