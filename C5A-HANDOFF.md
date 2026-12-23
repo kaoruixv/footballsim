@@ -60,6 +60,36 @@ The complete editions and options matched by SHA-256 in all 15 completed pairs. 
 
 The baseline CPU profile put calendar date work and booking lookups among the largest costs. The six annual commands on January seed 19 grew from 1.01 s to 3.99 s on C5A because each command builds the history again. The result grew to 119 MB of edition JSON and 139 MiB of live heap. The July 2050 snapshot occupied 335 MB as edition JSON and about 344 MiB of post-GC heap versus 352 MiB on the baseline. Peak RSS in that run rose from about 1.37 to 1.52 GiB. In a separate July 2029 validation run on the same 50.9 MB edition snapshot, validation took 2,409 → 2,106 ms and process peak RSS was about 903 → 511 MiB. Browser worker messages still copy the snapshot, and the full-catalogue 2050 runs were engine benchmarks.
 
+## C4.5 reference comparison
+
+The C4 reference check requires `--domestic-version=2` and verifies that the engine identifies the state as `club-c4.1`. The original `0939534` digests remain the pass criteria. The benchmark also reports separate hashes of the selected C0.5 inputs and projected editions, so an edition change is visible even when a rule change already changes the options in the combined hash.
+
+The comparison used `585b442` in the existing `../club-c45` checkout. The harness read that checkout's engine and prepared packs with Vite caching in a temporary directory. The version 3 values serve as integration evidence for that commit. C4.5 calendar and progression changes are handled by their integration tracks.
+
+All three C4 workloads passed on C5A and C4.5 in version 2, including C4.5 replay validation. The edition hashes matched across both checkouts. The C0.5 input hash for each workload matched across the version 2 and version 3 runs. Explicit version 3 passed replay validation in all three cases and produced different edition hashes and fixture counts. A second run using the checkout default selected version 3 and reproduced each explicit-version digest. All three workloads completed at their listed horizons.
+
+| Reference workload | Editions completed, v2 → v3 | Fixtures scheduled or scored, v2 → v3 | Managed fixtures, v2 → v3 |
+| --- | ---: | ---: | ---: |
+| January seed 19, background through 30 June 2029 | 833 → 863 | 253,039 → 258,336 | 0 → 0 |
+| July seed 729, background through 30 June 2029 | 609 → 619 | 188,017 → 189,838 | 0 → 0 |
+| January seed 19, detailed with management through 30 June 2028 | 572 → 592 | 192,015 → 195,999 | 127 → 128 |
+
+Version 3 edition SHA-256 values, in the table's order.
+
+- January background · `a218e1f272d58565ec3467e8a74f4c2fb8fb09597365ba6078a2b1814051afda`
+- July background · `c0f88fbef5dc5d353e672185b2ea8a3451a7d6f6cfa9123d8662f828bf759eae`
+- January managed · `1bc086051c39f7a57bc7dc2acd9e48a5e26315b87b879756d53060e83fdd6099`
+
+Run the version 3 projections and replay checks from this worktree.
+
+```sh
+npm run bench:c5a -- ../club-c45 2026-01-01 19 2029-06-30 background automatic one --domestic-version=3 --validate
+npm run bench:c5a -- ../club-c45 2026-07-01 729 2029-06-30 background automatic one --domestic-version=3 --validate
+npm run bench:c5a -- ../club-c45 2026-01-01 19 2028-06-30 detailed enabled one --domestic-version=3 --validate
+```
+
+For the compatibility run, use `--domestic-version=2 --check --validate` in the same commands. Omit the version flag to observe the comparison checkout's own default.
+
 ## Browser compatibility and recovery
 
 The standard sandbox returned loopback listen `EPERM`. An approved local preview and isolated headless browsers ran the suites with external page requests blocked.

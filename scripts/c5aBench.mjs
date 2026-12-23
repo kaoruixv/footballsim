@@ -1,7 +1,8 @@
 // Run with node --expose-gc. Pass a checkout root to compare the same workload.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {createServer} from 'vite';
 
@@ -9,10 +10,29 @@ const flags=process.argv.slice(2).filter(arg=>arg.startsWith('--'));
 const [rootArg='.', start='2026-01-01', seedArg='19', through='2029-06-30', level='background', management='automatic', cadence='one'] = process.argv.slice(2).filter(arg=>!arg.startsWith('--'));
 const root=resolve(rootArg);
 const seed=Number(seedArg);
-const server=await createServer({root,server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
-const {clubEngine:engine}=await server.ssrLoadModule('/src/engine/club/index.ts');
-const {ClubDatabase,generatedEntries,databaseVersion}=await server.ssrLoadModule('/src/club/database.ts');
-await server.close();
+const versionArgs=flags.filter(arg=>arg.startsWith('--domestic-version'));
+assert(versionArgs.length<=1,'Supply at most one domestic version');
+const requestedVersion=versionArgs[0]?.split('=')[1];
+assert(!versionArgs.length || ['--domestic-version=2','--domestic-version=3'].includes(versionArgs[0]),
+  'Expected --domestic-version=2 or --domestic-version=3');
+if(flags.includes('--check')) assert.equal(requestedVersion,'2','C4 references require --domestic-version=2');
+
+async function loadEngine(){
+  const cacheDir=mkdtempSync(join(tmpdir(),'footballsim-c5a-bench-'));
+  let server;
+  try {
+    // A comparison checkout is an input. Keep all Vite cache writes in scratch space.
+    server=await createServer({root,cacheDir,configFile:false,envFile:false,base:'./',
+      server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',
+      optimizeDeps:{noDiscovery:true,include:[]}});
+    const {clubEngine:engine}=await server.ssrLoadModule('/src/engine/club/index.ts');
+    const database=await server.ssrLoadModule('/src/club/database.ts');
+    return {engine,...database};
+  } finally {
+    try {await server?.close()} finally {rmSync(cacheDir,{recursive:true,force:true})}
+  }
+}
+const {engine,ClubDatabase,generatedEntries,databaseVersion}=await loadEngine();
 
 const db=new ClubDatabase();
 const originalFetch=globalThis.fetch;
@@ -31,7 +51,17 @@ try {
   globalThis.fetch=originalFetch;
   db.close();
 }
-let state=engine.create(packs,seed,settings,{reserve});
+const options=requestedVersion?{reserve,domesticVersion:Number(requestedVersion)}:{reserve};
+let state=engine.create(packs,seed,settings,options);
+const {version:engineVersion,options:{domesticVersion}}=state;
+if(requestedVersion){
+  assert.equal(domesticVersion,Number(requestedVersion));
+  assert.equal(engineVersion,requestedVersion==='2'?'club-c4.1':'club-c45.1');
+}
+
+const inputs=createHash('sha256').update(JSON.stringify({databaseVersion,start,seed,settings,reserve}));
+for(const pack of packs) inputs.update(JSON.stringify(pack));
+const inputDigest=inputs.digest('hex');
 if(management!=='automatic'){
   const club=Object.keys(engine.current(state,'ENG.1').clubs).sort()[0];
   state=engine.apply(state,{type:'manage',club,enabled:management==='enabled',selection:{roster:[],plan:{}}});
@@ -52,10 +82,12 @@ for(const date of steps){
 }
 const finalHeap=heap();
 const hash=createHash('sha256').update(JSON.stringify(state.options));
+const editions=createHash('sha256');
 let fixtures=0, simulated=0, managed=0, completed=0, bytes=0;
 for(const edition of state.editions){
   const json=JSON.stringify(edition);
   hash.update(json);
+  editions.update(json);
   bytes+=Buffer.byteLength(json);
   completed+=Number(edition.complete);
   fixtures+=edition.fixtures.length;
@@ -87,6 +119,7 @@ if(flags.includes('--validate')){
   engine.validate(state,start,settings);
   validation={ms:Math.round(performance.now()-before),maxRssKiB:process.resourceUsage().maxRSS};
 }
-console.log(JSON.stringify({start,seed,through,level,management,cadence,competitions:packs.length,completed,fixtures,simulated,managed,
+console.log(JSON.stringify({engineVersion,domesticVersion,databaseVersion,inputDigest,editionDigest:editions.digest('hex'),
+  start,seed,through,level,management,cadence,competitions:packs.length,completed,fixtures,simulated,managed,
   ms:elapsed.reduce((n,v)=>n+v,0),stepsMs:elapsed,initialHeap,finalHeap,editionJsonBytes:bytes,
   maxRssKiB,digest,validation}));
