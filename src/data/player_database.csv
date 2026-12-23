@@ -14893,7 +14893,8 @@ db_south_yemen_1965_10,Faisal Mansour,south_yemen,MF,1965,1982,52
 db_south_yemen_1965_14,Tariq Al-Harbi,south_yemen,FW,1965,1982,52
 glb_sym_al_mass,Abubakar Al-Mass,south_yemen,FW,1975,1990,72
 glb_sym_al_hariri,Abdullah Al-Hariri,south_yemen,DF,1975,1989,70
-glb_sym_al_khorabi,Jamal Al-Khorabi,south_yemen,MF,1978,1990,70
+glb_nye_al_khorabi,Jamal Al-Khorabi,north_yemen,MF,1989,1989,70
+glb_sym_al_khorabi,Jamal Al-Khorabi,yemen,MF,1990,1997,70
 db_south_yemen_1983_7,Tariq Al-Qahtani,south_yemen,MF,1983,1998,61
 db_south_yemen_1983_10,Ali Al-Dawsari,south_yemen,MF,1983,1998,61
 db_south_yemen_1983_6,Youssef Al-Dosari,south_yemen,DF,1983,1998,60

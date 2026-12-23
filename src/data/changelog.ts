@@ -24,6 +24,10 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'FIX',text:'Score changes recalculate dependent fixtures, standings, ratings and discipline without discarding unrelated scores. Annual advancement completes saved competitions without replaying completed matches.'},
     {tag:'UI',text:'Fork and compare independent national timelines, optionally manage squads and tactics, and build competitions in the Workshop.'},
   ]},
+  {version:'Beta 0.7.38',date:'Dec 2026',title:'National team appearances and retirements',highlights:[
+    {tag:'DATA',text:'More national squads follow recorded senior careers. Matteo Zavoli debuts for San Marino in 2024, and Naïm Sliti plays his last match for Tunisia in 2025.'},
+    {tag:'FIX',text:'Jamal Al-Khorabi now represents North Yemen in 1989 and unified Yemen from 1990 through 1997.'},
+  ]},
   {version:'Beta 0.7.37',date:'Dec 2026',title:'Senior debuts and final caps',highlights:[
     {tag:'DATA',text:'More squads use the first and last senior appearances on record. Joe Allen stays eligible for Wales through 2025 after returning from international retirement.'},
     {tag:'FIX',text:'Corrected the national teams for Houboulang Mendes, Alwin Komolong and Karel Koželuh. Linked duplicate player records in Brunei and Papua New Guinea.'},

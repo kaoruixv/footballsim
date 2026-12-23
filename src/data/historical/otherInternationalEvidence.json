@@ -71,6 +71,7 @@
     "wc_haiti_P-19426_1974",
     "wc_hungary_P-01410_1962",
     "wc_hungary_P-01726_1938",
+    "wc_hungary_P-09142_1934",
     "wc_hungary_P-32482_1954",
     "wc_hungary_P-55970_1982",
     "wc_hungary_P-72757_1978",
@@ -83,6 +84,8 @@
     "wc_mexico_P-33321_1930",
     "wc_mexico_P-45918_1954",
     "wc_mexico_P-70795_1962",
+    "wc_mexico_P-81432_1954",
+    "wc_mexico_P-87807_1962",
     "wc_n_ireland_P-33683_1958",
     "wc_n_ireland_P-50213_1982",
     "wc_n_ireland_P-72502_1958",
@@ -113,17 +116,21 @@
     "wc_portugal_P-74248_1966",
     "wc_portugal_P-94871_1986",
     "wc_romania_P-91529_1938",
+    "wc_romania_P-96839_1938",
     "wc_scotland_P-13330_1958",
     "wc_scotland_P-52450_1954",
     "wc_scotland_P-95817_1954",
+    "wc_senegal_P-66635_2022",
     "wc_serbia_montenegro_P-46403_2006",
     "wc_slovenia_P-46048_2010",
     "wc_south_africa_P-54426_1998",
     "wc_south_africa_P-61610_2010",
     "wc_spain_P-53344_1934",
+    "wc_sweden_P-33341_1938",
     "wc_sweden_P-35817_1950",
     "wc_sweden_P-37296_1958",
     "wc_switzerland_P-36812_1962",
+    "wc_switzerland_P-38800_2022",
     "wc_switzerland_P-94058_1934",
     "wc_turkey_P-72128_1954",
     "wc_uruguay_P-00618_1950",
@@ -142,6 +149,7 @@
     "wc_ussr_P-68478_1958",
     "wc_wales_P-01974_1958",
     "wc_wales_P-08736_1958",
+    "wc_wales_P-10948_1958",
     "wc_west_germany_P-45615_1958",
     "wc_west_germany_P-55399_1966",
     "wc_yugoslavia_P-10089_1958",
@@ -153,76 +161,55 @@
     "wc_yugoslavia_P-70887_1950"
   ],
   "recordedCaps": {
-    "wc_cameroon_P-34300_1982": [
-      1981,
-      1982
-    ],
-    "wc_el_salvador_P-33258_1970": [
-      1970
-    ],
-    "wc_el_salvador_P-54377_1970": [
-      1970
-    ],
-    "wc_el_salvador_P-86181_1970": [
-      1970
-    ],
-    "wc_el_salvador_P-98965_1970": [
-      1970
-    ],
-    "wc_haiti_P-93412_1974": [
-      1974
-    ],
-    "wc_honduras_P-91620_1982": [
-      1982
-    ],
-    "wc_north_korea_P-92121_2010": [
-      2010
-    ],
-    "wc_zaire_P-01597_1974": [
-      1974
-    ],
-    "fcon_bah_3": [
+    "f12x_ssd_2": [
       2019,
-      2021,
-      2024
-    ],
-    "fcon_bah_1": [
-      2024,
-      2025
-    ],
-    "fafc_tpe_4": [
-      2023
-    ],
-    "fcaf_swz_1": [
-      2023
-    ],
-    "fafc_prk_3": [
-      2023,
-      2024
-    ],
-    "fafc_prk_4": [
-      2024
-    ],
-    "glb_tls_junildo": [
-      2022,
-      2025
+      2022
     ],
     "fafc_kuw_4": [
       2024
     ],
-    "wc_cameroon_P-39692_1982": [
-      1983,
-      1985
+    "fcaf_swz_1": [
+      2023,
+      2025
     ],
-    "wc_el_salvador_P-70115_1970": [
-      1983
+    "glb_zim_shaya": [
+      1969
     ],
-    "wc_honduras_P-26353_1982": [
-      1984,
-      1985
-    ],
-    "wc_honduras_P-06835_1982": [
+    "wc_cameroon_P-34300_1982": [
+      1981,
       1982
+    ],
+    "wc_egypt_P-17075_1934": [
+      1934,
+      1936
+    ],
+    "wc_egypt_P-62813_1934": [
+      1934
+    ],
+    "wc_egypt_P-82850_1934": [
+      1934
+    ],
+    "wc_egypt_P-96789_1934": [
+      1934
+    ],
+    "wc_el_salvador_P-86181_1970": [
+      1970
+    ],
+    "wc_north_korea_P-11641_1966": [
+      1965,
+      1966
+    ],
+    "wc_north_korea_P-50323_1966": [
+      1965,
+      1966
+    ],
+    "wc_north_korea_P-88081_1966": [
+      1965
+    ],
+    "wc_zaire_P-01597_1974": [
+      1972,
+      1974,
+      1976
     ]
   }
 }

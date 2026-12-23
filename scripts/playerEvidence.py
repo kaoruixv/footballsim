@@ -51,6 +51,8 @@ for id,years in sorted(obs.items()):
     evidence[id]=[pid,birth.get(pid),{y:pos for _,y,pos in years},barred]
 # Preserve the original curated Brazilian ID for new events and old offsets.
 evidence['bra_ronaldo']=evidence['fcls_bra_ronaldo']
+# Smith went to the 2026 World Cup without adding a cap. Source in docs/database-coverage.md.
+evidence['wc_new_zealand_P-84524_2010'][2][2026]='DF'
 out=src/'historical/playerEvidence.json'
 out.write_text(json.dumps(evidence,separators=(',',':'))+'\n')
 print(len(rows),'unique records,',len(evidence),'links,',sum(bool(e[1]) for e in evidence.values()),'birth dates')
