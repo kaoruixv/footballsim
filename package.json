@@ -14,7 +14,10 @@
     "replay": "node scripts/replay.mjs",
     "replay:report": "node scripts/replayReport.mjs",
     "calibrate": "node scripts/calibrate.mjs",
-    "calibrate:world": "node scripts/calibrate-world.mjs"
+    "calibrate:world": "node scripts/calibrate-world.mjs",
+    "clubs:prepare": "python3 scripts/prepareClubs.py",
+    "test:clubs": "node scripts/clubFoundation.mjs",
+    "test:clubs:browser": "node scripts/clubBrowser.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

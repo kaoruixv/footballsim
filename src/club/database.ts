@@ -1,0 +1,111 @@
+import {starts, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
+
+export const databaseVersion = 'c0-2';
+export const validCode = (code:string) => /^[A-Z]{3,4}(?:\.[\w-]+)+$/.test(code);
+export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id);
+export const validDate = (d:string) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
+  && new Date(d).toISOString().slice(0,10) === d;
+export const validScore = (s:Score) => [s.hg,s.ag].every(n=>Number.isSafeInteger(n) && n>=0 && n<=99);
+
+export function check(value:unknown, message='Invalid club data.'): asserts value {
+  if (!value) throw new Error(message);
+}
+
+export function validatePack(p:Pack, start:Start, code:string) {
+  check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
+    p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
+  const ids = new Set<string>();
+  const member = (id:string) => validClub(id) && Object.hasOwn(p.clubs,id);
+  for (const [id,c] of Object.entries(p.clubs)) {
+    check(validClub(id) && c.id===id && !!c.name);
+    if (c.elo!==null) {
+      check(Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) &&
+        (c.eloSource==='clubelo_previous_close' && c.eloDate<start ||
+         c.eloSource==='archive_snapshot' && c.eloDate===start));
+    }
+  }
+  for (const [id,estimate] of Object.entries(p.estimates)) {
+    check(member(id) && p.clubs[id].elo===null && Number.isFinite(estimate));
+  }
+  check(p.details.every(member));
+  for (const r of p.results) {
+    check(validDate(r.date) && r.date<start, 'Rejected historical result on or after the start date.');
+    check(member(r.home) && member(r.away) && r.home!==r.away && validScore(r)
+      && typeof r.counts==='boolean' && validClub(r.id) && !ids.has(r.id));
+    ids.add(r.id);
+  }
+  for (const g of p.scheduled??[]) {
+    check(validDate(g.date) && g.date>=start && member(g.home) && member(g.away) &&
+      Object.keys(g).every(k=>['home','away','date','round'].includes(k)), 'Invalid future fixture.');
+  }
+  for (const pair of p.remainingPairs??[]) check(pair.length===2 && pair.every(member));
+  if (p.drawn) check(validDate(p.drawn) && p.drawn<start);
+  for (const d of p.deductions??[]) check(member(d.club) && validDate(d.knownBy) && d.knownBy<start && Number.isInteger(d.delta));
+  for (const tie of p.ties??[]) {
+    if (Array.isArray(tie)) {
+      check(tie.length===2 && tie.every(member));
+      continue;
+    }
+    const draw=tie as {drawn?:string; first:unknown; second:unknown; id:string};
+    check(draw.id && (!draw.drawn || validDate(draw.drawn) && draw.drawn<start));
+    check(Object.keys(draw).every(k=>['id','round','path','drawn','first','second'].includes(k)));
+    for (const slot of [draw.first,draw.second]) {
+      const s=slot as {club?:string; tie?:string; take?:string};
+      check(s.club?member(s.club):s.tie && (s.take==='winner'||s.take==='loser'));
+    }
+  }
+  if (p.status==='retrospective_membership_only') check(!p.results.length && !p.standings);
+  if (p.standings) {
+    check(p.results.length && Object.keys(p.standings).length===Object.keys(p.clubs).length);
+    for (const [id,row] of Object.entries(p.standings)) {
+      check(member(id) && Number.isInteger(row.adjustment) && row.points===3*row.won+row.drawn+row.adjustment);
+    }
+  }
+  return p;
+}
+
+// One instance per open club workspace. No eager glob, prefetch or global pack cache.
+export class ClubDatabase {
+  private abort = new AbortController();
+  close() { this.abort.abort() }
+  private async json<T>(start:Start, path:string):Promise<T> {
+    check(starts.includes(start), 'Unsupported club start date.');
+    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+start+'/'+path+'.json',
+      {signal:this.abort.signal});
+    check(res.ok && res.headers.get('content-type')?.includes('json'),
+      'Club data unavailable. Prepare the private C0.2 packs and retry.');
+    return res.json();
+  }
+  async index(start:Start) {
+    const data = await this.json<Catalogue>(start,'index');
+    check(data.start===start && data.competitions.every(e=>validCode(e.competition) && e.title && e.season)
+      && new Set(data.competitions.map(e=>e.competition)).size===data.competitions.length);
+    return data;
+  }
+  async load(start:Start, settings:Settings) {
+    const codes = Object.keys(settings).sort();
+    check(codes.length && codes.every(validCode), 'Select at least one competition.');
+    const packs:Pack[] = [];
+    // Bound concurrent requests when a whole pyramid is selected.
+    for (let i=0; i<codes.length; i+=8) {
+      packs.push(...await Promise.all(codes.slice(i,i+8).map(async code =>
+        validatePack(await this.json<Pack>(start,'core/'+code),start,code))));
+    }
+    return packs;
+  }
+  async reserve(start:Start, settings:Settings) {
+    if (!['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code])) return [];
+    const result=await this.json<{start:Start;clubs:Club[]}>(start,'reserve');
+    check(result.start===start && result.clubs.every(c=>validClub(c.id) && c.name &&
+      (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
+    return result.clubs;
+  }
+  async evidence(pack:Pack, club:string, settings:Settings) {
+    check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),
+      'No detailed evidence for this club.');
+    const data = await this.json<Evidence>(pack.start,'detail/'+club);
+    check(data.asOf===pack.start && data.club===club && data.registrationVerified===false &&
+      data.evidence.every(p=>p.player && validDate(p.lastSeen) && p.lastSeen<pack.start));
+    return data;
+  }
+}

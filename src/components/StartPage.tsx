@@ -1,3 +1,4 @@
+import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
@@ -33,6 +34,12 @@ import {
   WorldCupSizeMode,
 } from '../types';
 import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
+
+const ClubApp = deferredView(()=>import('../club/ClubApp').then(m=>m.ClubApp));
+const clubKey = 'chronicle_pitch_clubs_enabled';
+function clubsEnabled() {
+  try {return localStorage.getItem(clubKey)==='1'} catch {return false}
+}
 
 interface StartPageProps {
   saveButton: React.ReactNode;
@@ -108,6 +115,27 @@ export const StartPage: React.FC<StartPageProps> = ({
   hasUnreadUpdates, showSummary, onLater, onMarkRead,
   currentVersion,
 }) => {
+  const [enabled,setEnabled]=useState(clubsEnabled);
+  const [clubs,setClubs]=useState(false);
+  const [preferenceError,setPreferenceError]=useState(false);
+  function toggleClubs(value:boolean) {
+    setEnabled(value);
+    setClubs(value);
+    try {
+      localStorage.setItem(clubKey,value?'1':'0');
+      setPreferenceError(false);
+    } catch {setPreferenceError(true)}
+  }
+  React.useEffect(()=>{
+    function sync(event:StorageEvent) {
+      if(event.key!==clubKey && event.key!==null) return;
+      const active=clubsEnabled();
+      setEnabled(active);
+      if(!active) setClubs(false);
+    }
+    window.addEventListener('storage',sync);
+    return ()=>window.removeEventListener('storage',sync);
+  },[]);
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
   const [customYear, setCustomYear] = useState<number>(2026);
   const [all211Immediate, setAll211Immediate] = useState<boolean>(false);
@@ -180,6 +208,23 @@ export const StartPage: React.FC<StartPageProps> = ({
     ? Object.values(existingState.nations).filter((n) => n.active).length
     : 0;
 
+  const clubChoice=<nav aria-label="Game mode" className="mb-4 flex flex-wrap items-center gap-2">
+    <button className={`fm-btn ${!clubs?'fm-btn-primary':''}`} aria-pressed={!clubs}
+      onClick={()=>setClubs(false)}><Globe2 size={16}/>National teams</button>
+    <button className={`fm-btn ${clubs?'fm-btn-primary':''}`} aria-pressed={clubs}
+      onClick={()=>enabled?setClubs(true):toggleClubs(true)}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>
+    {enabled && <button className="fm-btn ml-auto" onClick={()=>toggleClubs(false)}>Disable club mode</button>}
+    {preferenceError && <p role="alert">This preference is only available in this tab.</p>}
+  </nav>;
+
+  if(enabled && clubs) return <div className="launch-page min-h-screen text-heading">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
+      {clubChoice}
+      <ClubApp/>
+    </div>
+  </div>;
+
   return (
     <div className="launch-page min-h-screen text-heading">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -198,6 +243,7 @@ export const StartPage: React.FC<StartPageProps> = ({
             </label>
           </div>
         </header>
+        {clubChoice}
         {showSummary&&<aside aria-label="New update" className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs">
           <span className="mr-auto">{UPDATE_LOGS[0].title}</span>
           <button className="fm-btn" onClick={onOpenUpdateLogs}>View updates</button>

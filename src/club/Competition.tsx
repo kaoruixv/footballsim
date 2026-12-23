@@ -1,0 +1,171 @@
+import {useEffect, useMemo, useState} from 'react';
+import {ArrowLeft, GitBranch, Play} from 'lucide-react';
+import {DetailLevel, coverage, label} from './Selection';
+import {engine, view} from './bridge';
+import type {ClubDatabase} from './database';
+import type {change, Timeline} from './saves';
+import {seasonId, type Club, type Edition, type Evidence, type Fixture, type Pack, type Score, type Settings} from './contract';
+
+type Action = Parameters<typeof change>[1];
+type Act = (action:Action)=>void;
+type Props = {timeline:Timeline;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
+const tabs=['Table','Matches','Clubs','History'] as const;
+
+export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
+  const {packs,simulation}=t.snapshot;
+  const [code,setCode]=useState(packs[0].competition);
+  const [tab,setTab]=useState<typeof tabs[number]>('Table');
+  const [branchName,setBranchName]=useState('');
+  const pack=packs.find(p=>p.competition===code)!;
+  const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
+  const level=t.settings[code];
+  const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
+  return <fieldset disabled={busy} className="grid min-w-0 gap-4">
+    <div className="flex flex-wrap items-center gap-2">
+      <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>Club timelines</button>
+      <span className="ml-auto text-xs text-muted" role="status">Saved · Revision {t.revision}</span>
+      <details className="fm-disclosure">
+        <summary>Branch timeline</summary>
+        <form className="mt-2 flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();if(branchName.trim())fork(branchName.trim())}}>
+          <input className="fm-control" required maxLength={64} aria-label="Branch name" placeholder="Branch name" value={branchName} onChange={e=>setBranchName(e.target.value)}/>
+          <button className="fm-btn" disabled={!branchName.trim()}><GitBranch size={16}/>Save as new timeline</button>
+        </form>
+      </details>
+    </div>
+    <div className="fm-panel calendar-head flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0">
+        <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · Club football</span>
+        <h1 className="my-1 break-words text-2xl font-bold text-heading">{t.name}</h1>
+        <p className="text-xs text-muted">Started {label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
+      </div>
+      {simulation?<div className="flex flex-wrap gap-2">
+        <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'advance',through})}><Play size={14}/>Play 7 days</button>
+        <button className="fm-btn" onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
+      </div>:engine?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
+        <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. Match simulation and season progression require C2.</p>}
+    </div>
+    {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
+    <div className="flex flex-wrap items-center gap-2">
+      <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
+        onChange={e=>{setCode(e.target.value);setTab('Table')}}>
+        {packs.map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}
+      </select>
+      <DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>
+    </div>
+    <section className="fm-panel" key={code}>
+      <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
+        <div><h2 className="font-bold text-heading">{pack.title} · {current.season}</h2>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {current.fixtures.filter(f=>f.score).length} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
+        </div>
+        <nav className="flex flex-wrap gap-1" aria-label="Competition views">
+          {tabs.map(name=><button key={name} className={'fm-btn '+(tab===name?'fm-btn-primary':'')} aria-pressed={tab===name} onClick={()=>setTab(name)}>{name}</button>)}
+        </nav>
+      </div>
+      {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
+      {tab==='Table' && <Table edition={current} preview={!simulation}/>}
+      {tab==='Matches' && <Matches edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
+      {tab==='Clubs' && <Clubs key={level} db={db} pack={pack} clubs={current.clubs} settings={t.settings}/>}
+      {tab==='History' && <History editions={simulation?engine!.history(simulation.state).filter(e=>e.competition===code):[]}/>}
+    </section>
+  </fieldset>;
+}
+
+function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
+  return <>
+    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">Champion · {e.clubs[e.champion]?.name}</p>}
+    {e.table?.length?<div className="overflow-auto">
+      <table className="fm-data w-full text-right text-xs sm:text-sm">
+        <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':'Standings'} Point adjustments are included.</caption>
+        <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map((h,i)=><th className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
+        <tbody>{e.table.map((row,i)=><tr key={row.club}>
+          <td className="text-muted">{i+1}</td><th scope="row" className="min-w-32 text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">{e.clubs[row.club]?.name}</span></th>
+          {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
+          <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>:<p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
+    {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
+      {e.clubs[m.club]?.name??m.club} · {m.kind} → {m.target}</p>)}
+  </>;
+}
+
+function History({editions}:{editions:Edition[]}) {
+  if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
+  return <>{editions.map(e=><details key={seasonId(e.competition,e.season)} className="border-b border-line">
+    <summary className="p-4 font-semibold">{e.season} {e.champion && '· '+e.clubs[e.champion]?.name}</summary>
+    <Table edition={e}/><Matches edition={e} detailed={false} playable={false}/>
+  </details>)}</>;
+}
+
+function ScoreEditor({fixture:f,save,cancel}:{fixture:Fixture;save:(s:Score)=>void;cancel:()=>void}) {
+  return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    save({hg:Number(data.get('hg')),ag:Number(data.get('ag'))});
+  }}>
+    {(['hg','ag'] as const).map(key=><input key={key} type="number" inputMode="numeric" name={key}
+      aria-label={key==='hg'?'Home goals':'Away goals'} className="fm-control w-20" min={0} max={99} required defaultValue={f.score![key]}/>)}
+    <button className="fm-btn fm-btn-primary">Save score</button>
+    <button type="button" className="fm-btn" onClick={cancel}>Cancel</button>
+  </form>;
+}
+
+function Matches({edition:e,detailed,act,playable}:{edition:Edition;detailed:boolean;act?:Act;playable:boolean}) {
+  const [editing,setEditing]=useState('');
+  const [filter,setFilter]=useState('all');
+  const [limit,setLimit]=useState(40);
+  const matches=e.fixtures.filter(f=>filter==='all'||(filter==='upcoming'?!f.score:filter==='played'?f.score:f.source==='edited'))
+    .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
+  return <div className="p-3">
+    <select aria-label="Match filter" className="fm-control mb-2" value={filter} onChange={event=>{setFilter(event.target.value);setLimit(40)}}>
+      <option value="all">All matches</option><option value="played">Results</option><option value="upcoming">Upcoming</option><option value="edits">Edited results</option>
+    </select>
+    {!matches.length && <p className="py-2">No matching fixtures available.</p>}
+    {matches.slice(0,limit).map(f=><div className="border-t border-line py-3 text-center" key={f.id}>
+      <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}</p>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <span className="text-right">{e.clubs[f.home]?.name}</span>
+        <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>
+        <span className="text-left">{e.clubs[f.away]?.name}</span>
+      </div>
+      {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
+      {act && f.counts && (f.score?editing===f.id?
+        <ScoreEditor fixture={f} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
+        <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>Edit result</button>:
+        playable && <button className="fm-btn mt-2" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>)}
+    </div>)}
+    {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
+  </div>;
+}
+
+export function rating(c:Club,p:Pack) {
+  if(c.elo!==null) return c.elo+' · '+(c.eloSource==='archive_snapshot'?'Archive snapshot · timing uncertain':'ClubElo'+(c.eloMarker?' · provisional':''))+' · '+c.eloDate;
+  if(p.estimates[c.id]!=null) return p.estimates[c.id]+' · C0 estimate';
+  return c.estimate!=null?'Missing rating · simulation estimate '+c.estimate:'Missing rating';
+}
+
+function Clubs({db,pack,clubs,settings}:{db:ClubDatabase;pack:Pack;clubs:Record<string,Club>;settings:Settings}) {
+  const [id,setId]=useState('');
+  const [data,setData]=useState<Evidence>();
+  const [error,setError]=useState('');
+  const detailed=settings[pack.competition]==='detailed';
+  useEffect(()=>{
+    if(!id) return;
+    let active=true;
+    setData(undefined);setError('');
+    db.evidence(pack,id,settings).then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
+    return ()=>{active=false};
+  },[db,pack,id,settings]);
+  return <div className="p-4">
+    <p className="mb-2 text-xs text-muted">Opening ratings · {detailed?'Player observations are incomplete and do not verify registration.':'Background mode skips player data.'}</p>
+    {Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)).map(c=><div key={c.id} className="border-t border-line py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><strong>{c.name}</strong> · {c.association}<p className="text-xs text-muted">{rating(c,pack)}</p></div>
+        {detailed && pack.details.includes(c.id) && <button className="fm-btn" aria-expanded={id===c.id} onClick={()=>setId(id===c.id?'':c.id)}>Player observations</button>}
+      </div>
+      {id===c.id && (error?<p role="alert">{error}</p>:data?.club===id?
+        <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen}</li>)}</ul>:
+        <p role="status">Loading observations…</p>)}
+    </div>)}
+  </div>;
+}
