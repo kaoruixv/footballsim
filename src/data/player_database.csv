@@ -1777,7 +1777,7 @@ db_bohemia_1904_10,David Coufal,bohemia,MF,1904,1925,70
 db_bohemia_1904_12,Patrik Škriniar,bohemia,FW,1904,1925,70
 db_bohemia_1904_5,Jakub Novák,bohemia,DF,1904,1925,69
 glb_boh_belka,Josef Bělka,bohemia,FW,1906,1912,81
-glb_boh_kozeluh,Karel Koželuh,bohemia,MF,1906,1914,80
+glb_boh_kozeluh,Karel Koželuh,czechoslovakia,MF,1923,1923,80
 db_bolivia_1926_9,Nicolás Ramírez,bolivia,MF,1926,1945,69
 db_bolivia_1926_1,Carlos Vargas,bolivia,GK,1926,1945,68
 db_bolivia_1926_7,Diego Pérez,bolivia,MF,1926,1945,68
@@ -10416,7 +10416,7 @@ glb_mtn_niass,Babacar Niasse,mauritania,GK,2022,2030,68
 fcaf_mtn_2,Ibrahima Keita,mauritania,DF,2022,2033,66
 fcaf_mtn_1,Mamoudou Mbodj,mauritania,GK,2022,2031,64
 glb_mtn_koita,Aboubakary Koïta,mauritania,FW,2023,2031,72
-fcaf_mtn_3,Houboulang Mendes,mauritania,DF,2023,2031,68
+fcaf_mtn_3,Houboulang Mendes,guinea_bissau,DF,2023,2031,68
 fcaf_mtn_7,Omare Ngom,mauritania,MF,2024,2035,67
 db_mauritania_2025_2,Ziad Al-Dawsari,mauritania,MF,2025,2029,65
 db_mauritania_2025_0,Ali Nassar,mauritania,DF,2025,2029,64
@@ -14535,7 +14535,7 @@ db_solomon_islands_2014_4,Tevita Pritchard,solomon_islands,MF,2014,2024,55
 db_solomon_islands_2014_7,Atkin Kaltack,solomon_islands,FW,2014,2024,55
 db_solomon_islands_2014_3,Tui Matanisiga,solomon_islands,DF,2014,2024,52
 sol_lealafa,Micah Lea'alafa,solomon_islands,MF,2016,2027,68
-glb_sol_komolong,Alwin Komolong,solomon_islands,DF,2016,2027,65
+glb_sol_komolong,Alwin Komolong,papua_new_guinea,DF,2016,2027,65
 glb_sol_mango,Phillip Mango,solomon_islands,GK,2016,2027,64
 fco_sol_5,Atkin Kaua,solomon_islands,MF,2016,2029,60
 f12_sol_1,Philip Mango,solomon_islands,GK,2016,2030,60
