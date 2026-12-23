@@ -27,7 +27,9 @@
     "test:clubs:c4": "node scripts/clubC4.mjs",
     "test:clubs:catalogue-long": "node scripts/clubExpansion.mjs --long",
     "clubs:coverage": "node scripts/clubCoverage.mjs",
-    "test:clubs:expansion": "node scripts/clubExpansion.mjs"
+    "test:clubs:expansion": "node scripts/clubExpansion.mjs",
+    "test:5c": "node scripts/stage5c.mjs",
+    "test:5c:browser": "node scripts/stage5cBrowser.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

@@ -4,7 +4,7 @@ import {branch, change, commit, create, list, resume, startSimulation, type Summ
 import {Selection} from './Selection';
 import {Competition} from './Competition';
 
-export function ClubApp() {
+export function ClubApp({national,timelineId}:{national?:import('../types').TimelineState;timelineId?:string}) {
   const [db,setDB]=useState<ClubDatabase>();
   const [saves,setSaves]=useState<Summary[]>([]);
   const [timeline,setTimeline]=useState<Timeline>();
@@ -47,7 +47,7 @@ export function ClubApp() {
       {error}<button className="fm-btn" onClick={()=>setError('')}>Dismiss</button>
     </div>}
     {busy && <div role="status" className="fixed bottom-4 right-4 z-10 rounded-lg bg-raised p-3">Updating timeline…</div>}
-    {timeline?<Competition key={timeline.id} db={db} timeline={timeline} busy={busy}
+    {timeline?<Competition national={national} timelineId={timelineId} key={timeline.id} db={db} timeline={timeline} busy={busy}
       back={()=>{setTimeline(undefined);setError('');window.scrollTo(0,0)}}
       fork={name=>run(()=>commit(branch(timeline,name)))}
       act={action=>run(async()=>{

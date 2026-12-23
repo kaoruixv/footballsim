@@ -13,6 +13,7 @@ import { TimelineState } from '../types';
 import { NavScreen } from './Sidebar';
 
 const SCREEN_TITLES: Record<NavScreen, string> = {
+  WORKSHOP: 'Competition Workshop',
   TOURNAMENT: 'Tournament Hub',
   HOST_VOTE: 'Host Bidding',
   ARCHIVE: 'Archive Games & Fixtures',

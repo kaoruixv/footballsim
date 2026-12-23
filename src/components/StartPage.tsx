@@ -1,3 +1,4 @@
+import {Workshop} from '../workshop/Entry'
 import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
@@ -43,6 +44,7 @@ function clubsEnabled() {
 
 interface StartPageProps {
   saveButton: React.ReactNode;
+  timelineId?: string;
   existingState: TimelineState | null;
   hasSavedSession: boolean;
   onContinueExisting: () => void;
@@ -105,7 +107,7 @@ const DEFAULT_START_SETTINGS: SimSettings = {
 
 export const StartPage: React.FC<StartPageProps> = ({
   saveButton,
-  existingState,
+  timelineId,existingState,
   hasSavedSession,
   onContinueExisting,
   onLaunchScenario,
@@ -116,6 +118,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   currentVersion,
 }) => {
   const [enabled,setEnabled]=useState(clubsEnabled);
+  const [workshop,setWorkshop]=useState(false);
   const [clubs,setClubs]=useState(false);
   const [preferenceError,setPreferenceError]=useState(false);
   function toggleClubs(value:boolean) {
@@ -213,15 +216,22 @@ export const StartPage: React.FC<StartPageProps> = ({
       onClick={()=>setClubs(false)}><Globe2 size={16}/>National teams</button>
     <button className={`fm-btn ${clubs?'fm-btn-primary':''}`} aria-pressed={clubs}
       onClick={()=>enabled?setClubs(true):toggleClubs(true)}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>
+    {!clubs&&<button className="fm-btn" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>}
     {enabled && <button className="fm-btn ml-auto" onClick={()=>toggleClubs(false)}>Disable club mode</button>}
     {preferenceError && <p role="alert">This preference is only available in this tab.</p>}
   </nav>;
 
+  if(workshop) return <div className="launch-page min-h-screen text-heading">
+    <div className="mx-auto max-w-7xl px-3 py-5">
+      <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
+      <Workshop national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId} close={()=>setWorkshop(false)}/>
+    </div>
+  </div>;
   if(enabled && clubs) return <div className="launch-page min-h-screen text-heading">
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
       {clubChoice}
-      <ClubApp/>
+      <ClubApp national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
     </div>
   </div>;
 

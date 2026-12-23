@@ -1,0 +1,250 @@
+import {useEffect,useMemo,useRef,useState} from 'react'
+import {Download,Play,Save,Undo2,Upload,Workflow} from 'lucide-react'
+import type {TimelineState} from '../types'
+import type {Timeline,Summary} from '../club/saves'
+import {createCustomYearState} from '../engine/worldBuilder'
+import {startTimeline} from '../engine/simulationContext'
+import {STARTER_CUSTOM_TEMPLATES} from '../components/CustomTournamentModal'
+import {build,copyFinals} from './presets'
+import {archivedFinals,clubFormat} from './copies'
+import {catalog,snapshot} from './sources'
+import {plan,importTemplate,type Step} from './plan'
+import {limits,type Template} from './schema'
+import {simulate,nextEdition,type Season} from './simulate'
+import {archive,library,restore,remove,saveTemplate,type Archive} from './library'
+import {Button,Choice,Tick} from './controls'
+import {Format} from './Format'
+import {Rules,Teams} from './Settings'
+import {Results} from './Results'
+import './workshop.css'
+
+const tabs=['Format','Teams','Rules','Library','Results'] as const
+const message=(e:unknown)=>e instanceof Error?e.message:'Could not complete this action.'
+type Props={national?:TimelineState;timelineId?:string;club?:Timeline;close?:()=>void}
+export function Workshop({national,timelineId,club:original,close}:Props){
+  const world=useMemo(()=>national??startTimeline(()=>createCustomYearState(2026),2026),[national])
+  const [club,setClub]=useState(original)
+  const [saves,setSaves]=useState<Summary[]>([])
+  const pool=useMemo(()=>catalog(world,club),[world,club])
+  const {teams}=pool
+  const start=club?.date??world.currentYear+'-06-01'
+  const [t,set]=useState(()=>{
+    const ids=Object.keys(teams).filter(id=>id.startsWith(club?'c:':'n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,16)
+    return build(ids.length>=4?'groups':'cup',ids,start,'My championship')
+  })
+  const [editing,link]=useState<string>()
+  const [selected,select]=useState('s1')
+  const [tab,open]=useState<typeof tabs[number]>('Format')
+  const [tools,expand]=useState(false)
+  const [advanced,mode]=useState(false)
+  const [undo,remember]=useState<Template[]>([])
+  const [files,list]=useState<Awaited<ReturnType<typeof library>>>({templates:[],history:[]})
+  const [record,view]=useState<Archive>()
+  const [error,fail]=useState('')
+  const [note,status]=useState('')
+  const [local,filter]=useState(false)
+  const [busy,lock]=useState(false)
+  const input=useRef<HTMLInputElement>(null)
+  const heading=useRef<HTMLHeadingElement>(null)
+  const source=[national?world.scenarioName+' · '+world.currentYear:'National teams · 2026',club&&club.name+' · '+club.date].filter(Boolean).join(' / ')
+  const history=files.history.filter(h=>!local||!!timelineId&&h.source.national===timelineId||!!club&&h.source.club===club.id)
+  const trophies=new Map<string,{name:string;count:number}>()
+  for(const h of history)for(const title of h.trophies){
+    const team=trophies.get(title.id)??{name:title.name,count:0}
+    team.count++
+    trophies.set(title.id,team)
+  }
+  const nationalFormats=[...new Map([...STARTER_CUSTOM_TEMPLATES,...world.customTemplates??[]].map(f=>[f.id,f])).values()]
+  const finals=useMemo(()=>tab!=='Library'?[]:world.tournaments.flatMap(x=>{
+    const template=archivedFinals(x,teams)
+    return template?[template]:[]
+  }),[world,teams,tab])
+  const preview=useMemo(()=>{
+    try{return {steps:plan(t,teams),error:''}}
+    catch(e){return {steps:[] as Step[],error:message(e)}}
+  },[t,teams])
+  const {steps}=preview
+  const matches=steps.reduce((sum,x)=>sum+x.matches,0)
+  const max=steps.reduce((sum,x)=>sum+x.maximum,0)
+  useEffect(()=>{
+    let active=true
+    library().then(data=>{if(active)list(data)},e=>{if(active)fail(message(e))})
+    import('../club/saves').then(m=>m.list()).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
+    return ()=>{active=false}
+  },[])
+  async function run(task:()=>Promise<void>){
+    if(busy)return
+    lock(true);fail('');status('')
+    try{await task()}catch(e){fail(message(e))}finally{lock(false)}
+  }
+  function edit(change:(draft:Template)=>void){
+    const draft=structuredClone(t)
+    change(draft)
+    remember([...undo.slice(-29),t])
+    set(draft);fail('');status('')
+  }
+  function load(template:Template,id?:string){
+    set(structuredClone(template));select(template.stages[0].id);link(id)
+    open('Format');remember([]);fail('');status(id?'Editing a saved template.':'New draft. Save to keep this template.')
+    heading.current?.scrollIntoView({block:'start'})
+  }
+  function save(copy=false){
+    run(async()=>{
+      plan(t,teams)
+      const draft=copy?{...t,name:t.name.slice(0,72)+' · Copy'}:t
+      if(copy) plan(draft,teams)
+      const id=await saveTemplate(draft,copy?undefined:editing)
+      link(String(id));set(draft);list(await library());status(copy?'Duplicate saved.':'Template saved.')
+    })
+  }
+  function download(){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(t)],{type:'application/json'}))
+    a.download='competition-v1.json';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  }
+  async function finish(season:Season,origin:Archive['source']){
+    try{
+      const saved=await archive(season,origin)
+      view(saved)
+      status('Edition saved in Library.')
+    }catch(e){
+      view({id:crypto.randomUUID(),source:origin,season,name:season.template.name,start:season.template.start,updated:Date.now(),trophies:[]})
+      fail('Edition played but could not be saved. Keep this page open. '+message(e))
+      open('Results')
+      heading.current?.scrollIntoView({block:'start'})
+      return
+    }
+    open('Results')
+    heading.current?.scrollIntoView({block:'start'})
+    list(await library())
+  }
+  const settings={t,edit,advanced,...pool}
+  const editor=tab!=='Library'&&tab!=='Results'
+  return <fieldset disabled={busy} className="cw" aria-label="Competition Workshop">
+    <div className="cw-head">
+      <div className="cw-row">
+        <h2 ref={heading}><Workflow size={21}/>Competition Workshop</h2>
+        {close&&<Button onClick={close}>Back to simulator</Button>}
+      </div>
+      <p>{source} · Workshop history and Elo stay separate from your source saves.</p>
+      <div className="cw-row">
+        <nav aria-label="Workshop sections" className="cw-row">
+          {tabs.filter(x=>x!=='Results'||record).map(x=><button key={x} aria-pressed={tab===x} className="fm-btn" disabled={x==='Results'&&!record}
+            onClick={()=>{open(x);fail('');status('')}}>{x}</button>)}
+        </nav>
+        {editor&&<div className="cw-row" role="group" aria-label="Editing mode">
+          <button className="fm-btn" aria-pressed={!advanced} onClick={()=>mode(false)}>Guided</button>
+          <button className="fm-btn" aria-pressed={advanced} onClick={()=>mode(true)}>Advanced</button>
+        </div>}
+      </div>
+      {busy&&<p role="status">Working…</p>}
+      {note&&<p role="status">{note}</p>}
+      {error&&<p role="alert">{error}</p>}
+    </div>
+    {editor&&<div className="cw-layout">
+      <aside className="cw-section">
+        <label>Competition name<input className="fm-control" maxLength={80} value={t.name} onChange={e=>edit(d=>d.name=e.target.value)}/></label>
+        {saves.length>0&&<Choice label="Club timeline" options={{'':'National teams only',...Object.fromEntries(saves.map(s=>[s.id,s.name+' · '+s.date]))}}
+          value={club?.id??''} set={id=>run(async()=>{setClub(id?await (await import('../club/saves')).resume(id):undefined)})}/>}
+        <div aria-live="polite" className="cw-preview">
+          <strong>{t.teams.length} teams · {t.stages.length} stages</strong>
+          {preview.error?<p role="alert">{preview.error}</p>:<>
+            <h3>{matches}{max>matches?'–'+max:''} fixtures</h3>
+            <p className="cw-dates">{steps[0].start} → {steps.at(-1)!.end}</p>
+            {steps.map(x=><p className="cw-breakdown" key={x.stage.id}>{x.stage.name} · {x.stage.kind==='groups'?x.sizes.join(' / '):x.size} teams</p>)}
+          </>}
+        </div>
+        <div className="cw-row cw-actions">
+          <Button primary disabled={!!preview.error} onClick={()=>run(async()=>{
+            const hasNations=t.teams.some(e=>e.id.startsWith('n:'))
+            const hasClubs=t.teams.some(e=>e.id.startsWith('c:'))
+            const label=hasNations&&hasClubs?source:hasClubs?club!.name+' · '+club!.date:world.scenarioName+' · '+world.currentYear
+            const origin={label,national:hasNations?timelineId:undefined,club:hasClubs?club?.id:undefined}
+            await finish(simulate(t,snapshot(t,world,club)),origin)
+          })}><Play size={14}/>Simulate</Button>
+          <Button disabled={!!preview.error} onClick={()=>save()}><Save size={14}/>{editing?'Save changes':'Save template'}</Button>
+          <Button disabled={!undo.length} onClick={()=>{set(undo.at(-1)!);remember(undo.slice(0,-1));fail('');status('')}}><Undo2 size={14}/>Undo</Button>
+        </div>
+        <button className="cw-more fm-btn" aria-expanded={tools} onClick={()=>expand(!tools)}>Template tools</button>
+        <div className={'cw-row cw-tools'+(tools?' cw-open':'')}>
+          <Button disabled={!!preview.error} onClick={()=>save(true)}>Duplicate</Button>
+          <Button disabled={!!preview.error} onClick={download}><Download size={14}/>Export JSON</Button>
+          <Button onClick={()=>input.current?.click()}><Upload size={14}/>Import JSON</Button>
+          <input type="file" accept=".json,application/json" hidden ref={input} aria-label="Import template file"
+            onChange={e=>{
+              const f=e.target.files?.[0];e.target.value=''
+              if(f)run(async()=>{
+                if(f.size>limits.bytes)throw new Error('Use a template no larger than 64 KiB.')
+                load(importTemplate(await f.text(),teams))
+              })
+            }}/>
+        </div>
+        <p className="cw-help">{advanced?'Use Teams for pots, regions and direct entries. Use Format to link stages.':'Choose a format, then select teams and rules. Open Library for more starting formats.'}</p>
+      </aside>
+      <div className="cw-stack">
+        {tab==='Format'&&<Format {...settings} steps={steps} selected={selected} select={select}/>}
+        {tab==='Teams'&&<Teams {...settings}/>}
+        {tab==='Rules'&&<Rules {...settings}/>}
+        {!advanced&&<div className="cw-row">
+          <Button onClick={()=>{
+            open(tab==='Format'?'Teams':tab==='Teams'?'Rules':'Format')
+            heading.current?.scrollIntoView({block:'start'})
+          }}>{tab==='Format'?'Next · Choose teams':tab==='Teams'?'Next · Set rules':'Review format'}</Button>
+          {preview.error&&<p role="alert">{preview.error}</p>}
+        </div>}
+      </div>
+    </div>}
+    {tab==='Library'&&<>
+      <div className="cw-section">
+        <h3>Copy a format</h3>
+        <p>Start a new draft from the highest-rated eligible teams. Copies cover the finals format only. League copies use supported ranking rules and splits. Cup copies use standard brackets. Official exceptions and dates are omitted.</p>
+        <div className="cw-row">
+          {([24,32,48] as const).map(n=><Button key={n} onClick={()=>load(build('groups',Object.keys(teams).filter(id=>id.startsWith('n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,n),start,n+'-team finals'))}>{n}-team finals</Button>)}
+          {nationalFormats.map(f=><Button key={f.id} onClick={()=>load(copyFinals(f,teams))}>{f.name}</Button>)}
+          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!.start,start)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
+        </div>
+        {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>
+          <option value="">Select a supported edition</option>
+          {finals.map((x,i)=><option key={i} value={i}>{x.start.slice(0,4)} · {x.name}</option>)}
+        </select></label>}
+      </div>
+      <div className="cw-section">
+        <h3>My templates</h3>
+        {!files.templates.length&&<p>Save a template in Format to reuse it here.</p>}
+        {files.templates.map(f=><div className="cw-row cw-file" key={f.id}>
+          <strong>{f.template.name} · {f.template.teams.length} teams</strong>
+          <Button onClick={()=>load(f.template,f.id)}>Edit</Button>
+          <Button onClick={()=>load({...f.template,name:f.template.name.slice(0,72)+' · Copy'})}>Copy</Button>
+          <Button onClick={()=>{if(confirm('Delete this saved template?'))run(async()=>{
+            await remove(f.id,false);if(editing===f.id)link(undefined);list(await library())
+          })}}>Delete</Button>
+        </div>)}
+      </div>
+      <div className="cw-section">
+        <h3>Edition history & trophies</h3>
+        {(timelineId||club)&&<Tick label="Only editions linked to the current timelines" value={local} set={filter}/>}
+        {!history.length&&<p>No matching editions. Simulations are saved here automatically.</p>}
+        {trophies.size>0&&<details><summary>Workshop trophy totals</summary>
+          {[...trophies].sort((a,b)=>b[1].count-a[1].count).map(([key,team])=>
+            <p key={key}>{team.name} · {team.count}</p>)}
+        </details>}
+        {history.map(h=><div className="cw-row cw-file" key={h.id}>
+          <div><strong>{h.start} · {h.name}</strong><p>{h.source.label}</p>
+            <p>{h.trophies.map(x=>x.stage+' — '+x.name).join(' · ')}</p></div>
+          <Button onClick={()=>run(async()=>{const item=await restore(h.id);if(!item)throw new Error('Edition unavailable.');view(item);open('Results')})}>Open edition</Button>
+          <Button onClick={()=>{if(confirm('Delete this edition and its results?'))run(async()=>{
+            await remove(h.id,true);if(record?.id===h.id)view(undefined);list(await library())
+          })}}>Delete</Button>
+        </div>)}
+      </div>
+    </>}
+    {tab==='Results'&&record&&<Results key={record.id} record={record} load={()=>load(record.season.template)}
+      next={()=>run(()=>finish(nextEdition(record.season),record.source))}
+      replay={()=>run(async()=>{
+        const rerun=simulate(record.season.template,record.season.initial)
+        if(JSON.stringify(rerun)!==JSON.stringify(record.season))throw new Error('Replay differs from the saved edition. The original is preserved.')
+        view({...record,season:rerun});status('Replay matches the saved edition.')
+      })}/>}
+  </fieldset>
+}
