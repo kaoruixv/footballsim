@@ -87,7 +87,7 @@ try {
     assert.equal(clubs.size,start===jan?473:474);
     const providers=new Set();
     for(const id of new Set(Object.values(pool[start]).flatMap(pack=>pack.details))) {
-      const raw=JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/detail/'+id+'.json','utf8'));
+      const raw=JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/detail/'+id+'.json','utf8'));
       assert.equal(raw.club,id);
       assert.equal(raw.asOf,start);
       for(const row of raw.evidence) {
@@ -101,7 +101,7 @@ try {
     assert.equal(providers.size,start===jan?16044:9709);
     let senior=0;
     for(const [id,club] of clubs) {
-      const raw=JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/squad/'+id+'.json','utf8'));
+      const raw=JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/squad/'+id+'.json','utf8'));
       const squad=validateSquad(raw,start,id);
       assert.equal(!!squad.seniorRegistrations,club.profile.squad==='senior');
       senior+=squad.seniorRegistrations?.players.length??0;
@@ -144,7 +144,7 @@ try {
   const run=(start,settings)=>create('Test',start,Object.keys(settings).sort().map(k=>pool[start][k]),settings,405);
   const a=run(jan,settings);
   const b=run(jul,settingsFor(['SWE.1','SWE.2']));
-  assert.equal(a.database,'c0-6');
+  assert.equal(a.database,'c0-7');
   const legacy=structuredClone(run(jan,settingsFor(['ENG.EFL'])));
   legacy.database='c0-2';
   for(const c of Object.values(legacy.snapshot.packs[0].clubs)) delete c.profile;

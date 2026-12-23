@@ -9,7 +9,7 @@ const api = await server.ssrLoadModule('/src/engine/club/index.ts')
 await server.close()
 const { clubEngine: engine, roundRobin, leaguePhase, standings, playMatch, resolveSlot } = api
 const { current, history, create, apply } = engine
-const data = resolve(process.argv[2] ?? 'public/clubs/c0-6')
+const data = resolve(process.argv[2] ?? 'public/clubs/c0-7')
 const copy = x => JSON.parse(JSON.stringify(x))
 const modes = (packs, level = 'background') => Object.fromEntries(packs.map(p => [p.competition, level]))
 const advance = (s, through, levels = s.settings) => apply(s, { type: 'advance', through }, levels)

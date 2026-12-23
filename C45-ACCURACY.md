@@ -4,8 +4,8 @@ One row for every competition code across both C0.6 starts. See [season evidence
 
 | Start | Verified regulations | Partially verified | Provisional | Historical only |
 | --- | ---: | ---: | ---: | ---: |
-| 2026-01-01 | 0 | 110 | 161 | 9 |
-| 2026-07-01 | 0 | 111 | 104 | 8 |
+| 2026-01-01 | 0 | 112 | 159 | 9 |
+| 2026-07-01 | 0 | 113 | 102 | 8 |
 
 **Verified regulations** requires a complete edition rulebook, inputs and independent checks for all material paths. No whole competition meets that threshold. **Partially verified** has at least one identified official check. **Provisional** has a playable model with insufficient edition evidence. **Historical only** retains records without simulated progression. A dash means absent. A dagger means the first incomplete edition is deferred.
 
@@ -60,9 +60,9 @@ The regular table column shows implemented criteria after points. H2H uses mutua
 | CRO.3 | Provisional | — | cross-year | 16 clubs × 2 meetings per pairing | H2H points, H2H GD, GD, GF | 1 automatic → CRO.2 | CRO pack and model only | Format, exchanges and tie order need season checks |
 | CRO.Cup | Provisional † | Provisional | cross-year | Generated knockout | — | — | Generated field | Entry, draw and deciders need season rules |
 | CYP.1 | Provisional | Provisional | cross-year | 14 clubs × 2 meetings per pairing, groups 6/8 × 2/1 (full) | GD, GF | — | CYP pack and model only | Format, exchanges and tie order need season checks |
-| CYP.2 | Partially verified † | Partially verified | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 2 (full) | GD, GF | — then 3 automatic → CYP.1 | Single round, two pools, three places from 2026/27 | Third-tier link and licences |
-| CYP.3 | Partially verified † | — | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 2 (full) | GD, GF | — then 3 automatic → CYP.2 | Single round, two pools, three places from 2026/27 | Third-tier link and licences |
-| CYP.4 | Partially verified † | — | cross-year | 16 clubs × 2 meetings per pairing | GD, GF | 3 automatic → CYP.3 | 16 entrants, double round and three promoted | Unloaded amateur feeder and four drops |
+| CYP.2 | Partially verified | Partially verified | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 2 (full) | GD, GF | — then 3 automatic → CYP.1 | Single round, two pools, three places from 2026/27 | Third-tier link and licences |
+| CYP.3 | Partially verified | — | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 2 (full) | GD, GF | — then 3 automatic → CYP.2 | Single round, two pools, three places from 2026/27 | Third-tier link and licences |
+| CYP.4 | Partially verified | — | cross-year | 16 clubs × 2 meetings per pairing | GD, GF | 3 automatic → CYP.3 | 16 entrants, double round and three promoted | Unloaded amateur feeder and four drops |
 | CZE.1 | Partially verified | Partially verified | cross-year | 16 clubs × 2 meetings per pairing, groups 6/4/6 × 1/0/1 (full), placement knockout → 16 clubs × 2 meetings per pairing, groups 6/4/6 × 1/0/1 (full), seeded split, placement knockout | GD, GF | — | 2026/27 seeded split and survival ties, vacancy order | Fair play, cup bye and legacy season |
 | CZE.2 | Partially verified | Partially verified | cross-year | 16 clubs × 2 meetings per pairing | GD, GF | 1 automatic + 2 survival ties → CZE.1 | 2026/27 seeded split and survival ties, vacancy order | Fair play, cup bye and legacy season |
 | CZE.3.a | Provisional † | — | cross-year | 17 clubs × 2 meetings per pairing | GD, GF | — | CZE pack and model only | Regional exchanges, ties and eligibility |
@@ -108,8 +108,8 @@ The regular table column shows implemented criteria after points. H2H uses mutua
 | ESP.Cup | Partially verified † | Partially verified | cross-year | Generated knockout, two-leg SF, tier, super at R32 | — | — | Four delayed Copa entrants and four-team Supercopa | Preliminary field, hosting and pairings |
 | ESP.Supercup | Partially verified † | Partially verified | cross-year | Four qualifiers, neutral SF and final | — | — | Four delayed Copa entrants and four-team Supercopa | Preliminary field, hosting and pairings |
 | EST.1 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | — | EST pack and model only | Format, exchanges and tie order need season checks |
-| EST.2 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → EST.1 | EST pack and model only | Format, exchanges and tie order need season checks |
-| EST.3 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | 2 automatic + 1 survival tie → EST.2 | EST pack and model only | Format, exchanges and tie order need season checks |
+| EST.2 | Partially verified | Partially verified | annual | 10 clubs × 4 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → EST.1 | Esiliiga exchanges, U21 eligibility and fourth/sixth replacement limits | EJL rulings, licences, overlapping reserve drops and Teine liiga |
+| EST.3 | Partially verified | Partially verified | annual | 10 clubs × 4 meetings per pairing | GD, GF | 2 automatic + 1 survival tie → EST.2 | Esiliiga exchanges, U21 eligibility and fourth/sixth replacement limits | EJL rulings, licences, overlapping reserve drops and Teine liiga |
 | EST.4 | Partially verified | Partially verified | annual | 16 clubs × 2 meetings per pairing | GD, GF | — | 2026 division and zone fields | Regional exchanges and eligibility |
 | EST.5.nw | Historical only | Historical only | annual | — | — | — | Membership retained | 13 recorded versus 14 announced |
 | EST.5.se | Partially verified | Partially verified | annual | 14 clubs × 2 meetings per pairing | GD, GF | — | 2026 division and zone fields | Regional exchanges and eligibility |
@@ -191,15 +191,15 @@ The regular table column shows implemented criteria after points. H2H uses mutua
 | LIE.Cup | Provisional † | — | cross-year | Generated knockout | — | — | Generated field | Entry, draw and deciders need season rules |
 | LTU.1 | Partially verified | Partially verified | annual | 10 clubs × 4 meetings per pairing, exclude withdrawals | GD, GF | — | Withdrawal and excluded matches | Replacement field and future size |
 | LTU.2 | Provisional | Provisional | annual | 16 clubs × 2 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → LTU.1 | LTU pack and model only | Format, exchanges and tie order need season checks |
-| LTU.3 | Provisional | Provisional † | annual | 15 clubs × 2 meetings per pairing | GD, GF | — | LTU pack and model only | Format, exchanges and tie order need season checks |
+| LTU.3 | Provisional | Provisional | annual | 15 clubs × 2 meetings per pairing | GD, GF | — | LTU pack and model only | Format, exchanges and tie order need season checks |
 | LTU.4 | Partially verified | Partially verified | annual | 15 clubs × 2 meetings per pairing, neutral title decider or title pool | H2H points, H2H GD, H2H goals, H2H wins, GD, GF, wins, discipline | 3 automatic → LTU.3 | Double rounds, mutual results, title tiebreak and top-six replacements | 15 in upper pack versus 16 announced, reserve links and card totals |
 | LTU.Cup | Provisional | Provisional † | annual | Generated knockout | — | — | Generated field | Entry, draw and deciders need season rules |
 | LUX.1 | Provisional | Provisional | cross-year | 16 clubs × 2 meetings per pairing | GD, GF | — | LUX pack and model only | Format, exchanges and tie order need season checks |
 | LUX.2 | Partially verified † | Partially verified | cross-year | 16 clubs × 2 meetings per pairing | GD, GF | 2 automatic + 2 survival ties → LUX.1 | Survival match with shootout | Full exchange order and exceptions |
 | LVA.1 | Provisional | Provisional | annual | 10 clubs × 4 meetings per pairing | GD, GF | — | LVA pack and model only | Format, exchanges and tie order need season checks |
 | LVA.2 | Provisional | Provisional | annual | 14 clubs × 2 meetings per pairing | GD, GF | 1 automatic + 1 survival tie → LVA.1 | LVA pack and model only | Format, exchanges and tie order need season checks |
-| LVA.3.a | Partially verified | Partially verified † | annual | 10 clubs × 2 meetings per pairing, top two per zone into joint pool, mutual scores retained | H2H points, H2H GD, GD, GF, discipline | — | Two zones, retained mutual results and final pool | Promotion eligibility and withdrawals |
-| LVA.3.b | Partially verified | Partially verified † | annual | 10 clubs × 2 meetings per pairing, top two per zone into joint pool, mutual scores retained | H2H points, H2H GD, GD, GF, discipline | — | Two zones, retained mutual results and final pool | Promotion eligibility and withdrawals |
+| LVA.3.a | Partially verified | Partially verified | annual | 10 clubs × 2 meetings per pairing, top two per zone into joint pool, mutual scores retained | H2H points, H2H GD, GD, GF, discipline | — | Two zones, retained mutual results and final pool | Promotion eligibility and withdrawals |
+| LVA.3.b | Partially verified | Partially verified | annual | 10 clubs × 2 meetings per pairing, top two per zone into joint pool, mutual scores retained | H2H points, H2H GD, GD, GF, discipline | — | Two zones, retained mutual results and final pool | Promotion eligibility and withdrawals |
 | LVA.4.central | Partially verified | Partially verified | annual | 12 clubs × 2 meetings per pairing | H2H points, H2H GD, GD, GF, discipline | Top two → national finals with all groups | Top two, protected quarters, two-leg semis and placement ties | Zone meeting counts, rotation and promotion |
 | LVA.4.east | Partially verified | Partially verified | annual | 8 clubs × 2 meetings per pairing | H2H points, H2H GD, GD, GF, discipline | Top two → national finals with all groups | Top two, protected quarters, two-leg semis and placement ties | Zone meeting counts, rotation and promotion |
 | LVA.4.north | Partially verified | Partially verified | annual | 10 clubs × 2 meetings per pairing | H2H points, H2H GD, GD, GF, discipline | Top two → national finals with all groups | Top two, protected quarters, two-leg semis and placement ties | Zone meeting counts, rotation and promotion |
@@ -213,9 +213,9 @@ The regular table column shows implemented criteria after points. H2H uses mutua
 | MKD.1 | Provisional | Provisional | cross-year | 12 clubs × 3 meetings per pairing or 10 clubs × 4 meetings per pairing | GD, GF | — | MKD pack and model only | Format, exchanges and tie order need season checks |
 | MKD.2 | Provisional † | Provisional | cross-year | 15 clubs × 2 meetings per pairing or 14 clubs × 2 meetings per pairing | GD, GF | 2 automatic + 1 survival tie → MKD.1 | MKD pack and model only | Format, exchanges and tie order need season checks |
 | MLT.1 | Provisional † | Provisional | cross-year | Two periods of 11 + 5 games, conditional deciders | H2H points, H2H GD, H2H goals, GD, GF | — | MLT pack and model only | Format, exchanges and tie order need season checks |
-| MLT.2 | Provisional † | Provisional | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 1 (full) | GD, GF | 2 automatic → MLT.1 | MLT pack and model only | Format, exchanges and tie order need season checks |
-| MLT.3 | Partially verified † | — | cross-year | 14 clubs × 2 meetings per pairing | GD, GF | 2 automatic → MLT.2 | 2025/26 double rounds and two promotion places | Membership retained across missing transition |
-| MLT.4 | Partially verified † | — | cross-year | 12 clubs × 2 meetings per pairing | GD, GF | 2 automatic → MLT.3 | 2025/26 double rounds and two promotion places | Membership retained across missing transition |
+| MLT.2 | Provisional | Provisional | cross-year | 16 clubs × 1 meeting per pairing, groups 8/8 × 1 (full) | GD, GF | 2 automatic → MLT.1 | MLT pack and model only | Format, exchanges and tie order need season checks |
+| MLT.3 | Partially verified | — | cross-year | 14 clubs × 2 meetings per pairing | GD, GF | 2 automatic → MLT.2 | 2025/26 double rounds and two promotion places | Membership retained across missing transition |
+| MLT.4 | Partially verified | — | cross-year | 12 clubs × 2 meetings per pairing | GD, GF | 2 automatic → MLT.3 | 2025/26 double rounds and two promotion places | Membership retained across missing transition |
 | MNE.1 | Provisional | Provisional | cross-year | 10 clubs × 4 meetings per pairing | GD, GF | — | MNE pack and model only | Format, exchanges and tie order need season checks |
 | MNE.2 | Partially verified † | Partially verified | cross-year | 10 clubs × 4 meetings per pairing | GD, GF | 1 automatic + 2 survival ties → MNE.1 | July participation and field size | Earlier field, licensing and exchanges |
 | NED.1 | Partially verified | Partially verified | cross-year | 18 clubs × 2 meetings per pairing | GD, GF, H2H points, H2H GD | — | Period places and European playoff | Substitutions and licence decisions |

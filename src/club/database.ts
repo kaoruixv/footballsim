@@ -185,7 +185,7 @@ export class ClubDatabase {
   }
   private async json<T>(start:Start, path:string, version=databaseVersion):Promise<T> {
     check(starts.includes(start), 'Unsupported club start date.');
-    check(version===databaseVersion || version==='c0-2' || version==='c0-3' || version==='c0-4' || version==='c0-5');
+    check(version===databaseVersion || version==='c0-2' || version==='c0-3' || version==='c0-4' || version==='c0-5' || version==='c0-6');
     const prefix=version===databaseVersion?'':'legacy/'+version+'/';
     const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+prefix+start+'/'+path+'.json',
       {signal:this.abort.signal});
@@ -219,7 +219,7 @@ export class ClubDatabase {
       (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
     check(new Set(result.clubs.map(c=>c.id)).size===result.clubs.length);
     for(const c of result.clubs) validateProfile(c,start);
-    if (version!==databaseVersion) return result.clubs
+    if (version!==databaseVersion && version!=='c0-6') return result.clubs
     // These leagues are excluded from reserve.json or supply a cross-border
     // or second-tier cup entrant. Only read the original release and date.
     const sources=['ENG.1','SWE.1',...(start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2'])].filter(code=>!settings[code])

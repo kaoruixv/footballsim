@@ -104,7 +104,7 @@ try{
   assert.throws(()=>validate.validateTimeline(malformed))
   console.log('National migration, timeline independence, deterministic play, rollback and totals passed')
   const start='2026-07-01'
-  const read=p=>JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/'+p+'.json'))
+  const read=p=>JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/'+p+'.json'))
   const packs=[read('core/ENG.1')]
   const settings={'ENG.1':'detailed'}
   const initial=club.create(packs,51,settings)

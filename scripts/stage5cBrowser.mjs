@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {createServer,preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 const base='http://127.0.0.1:8797/'
-const gibraltarPath='clubs/c0-6/2026-07-01/core/GIB.1.json'
+const gibraltarPath='clubs/c0-7/2026-07-01/core/GIB.1.json'
 
 async function sourceTimelines(){
   const pack=JSON.parse(await readFile('public/'+gibraltarPath,'utf8'))

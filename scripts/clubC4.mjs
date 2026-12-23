@@ -15,7 +15,7 @@ const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
 await server.close()
 
 const july='2026-07-01', january='2026-01-01'
-const read=(start,path)=>JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/'+path+'.json'))
+const read=(start,path)=>JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/'+path+'.json'))
 const settings=codes=>Object.fromEntries(codes.map(code=>[code,'background']))
 const advance=(state,through)=>engine.apply(state,{type:'advance',through})
 const club=(id,association)=>({id,name:id,association,elo:1500})

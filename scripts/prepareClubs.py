@@ -1,4 +1,4 @@
-"""Stage the private C0.6 research build for local use. Never copy raw inputs."""
+"""Stage the private C0.7 research build for local use. Never copy raw inputs."""
 import csv
 import sqlite3
 import hashlib
@@ -46,7 +46,7 @@ def records(name):
 
 def check(ok, where):
     if not ok:
-        raise ValueError(f'Invalid or out-of-period C0.6 data in {where}')
+        raise ValueError(f'Invalid or out-of-period C0.7 data in {where}')
 
 
 def before(day, cutoff):
@@ -258,7 +258,7 @@ for start in ('2026-01-01', '2026-07-01'):
 
 # A saved preview can still need earlier background packs or UEFA reserves.
 # Keep those inputs separate from new starts and exclude duplicate media.
-for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa'), ('c0-5', 'verified-c05')]:
+for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a'), ('c0-4', 'combined-qa'), ('c0-5', 'verified-c05'), ('c0-6', 'qa-cycle6')]:
     base = root.parent / folder / 'public' / 'clubs' / legacy
     if len(sys.argv) > 2:
         base = Path(sys.argv[2]) / legacy

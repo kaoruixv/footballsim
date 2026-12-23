@@ -97,7 +97,7 @@ async function metrics(){
       await quiet(p);
       const clubMs=Math.round(performance.now()-t);
       const clubResources=clear();
-      assert.deepEqual(clubResources.filter(f=>f.includes('/clubs/')),['/clubs/c0-6/2026-01-01/index.json']);
+      assert.deepEqual(clubResources.filter(f=>f.includes('/clubs/')),['/clubs/c0-7/2026-01-01/index.json']);
       const clubHeap=await heap();
       const press=performance.now();
       await click(p,/^Add ENG\.1 /);
@@ -107,7 +107,7 @@ async function metrics(){
       await quiet(p);
       const createMs=Math.round(performance.now()-press);
       const createResources=clear();
-      assert.deepEqual(createResources.filter(f=>f.includes('/clubs/')),['/clubs/c0-6/2026-01-01/core/ENG.1.json']);
+      assert.deepEqual(createResources.filter(f=>f.includes('/clubs/')),['/clubs/c0-7/2026-01-01/core/ENG.1.json']);
       const retained=[await heap()], renders=[];
       for(let n=0;n<5;n++){
         const before=performance.now();
@@ -194,7 +194,7 @@ async function audit(){
       if(width<600) await create.tap(); else await create.click();
       await saved(p,1);
       await fits(p);
-      assert.deepEqual(requests.filter(f=>f.includes('/core/')),['/clubs/c0-6/2026-01-01/core/ENG.1.json']);
+      assert.deepEqual(requests.filter(f=>f.includes('/core/')),['/clubs/c0-7/2026-01-01/core/ENG.1.json']);
       assert(!requests.some(f=>/\/(crests|squad|detail)\//.test(f)));
       await click(p,'Start simulation');
       await saved(p,2);

@@ -20,7 +20,7 @@ const {clubHistory}=await load('coaching')
 const {promotable,senior}=await load('eligibility')
 await vite.close()
 const january='2026-01-01', july='2026-07-01'
-const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-6/'+start+'/'+code+'.json'))
+const read=(start,code)=>JSON.parse(readFileSync('public/clubs/c0-7/'+start+'/'+code+'.json'))
 const levels=(codes,level='background')=>Object.fromEntries(codes.map(c=>[c,level]))
 
 // Gibraltar recorded the same host in both legs. Keep both without a third game.
@@ -188,7 +188,7 @@ for(const tier of ['POL.1','POL.2']) {
 // cannot be awarded to fifth, but fifth may contest the playoff.
 for(const [start,year] of [[january,'2032'],[july,'2038']]){
   const codes=['EST.1','EST.2','EST.3']
-  const state=advance(engine.create(codes.map(c=>read(start,'core/'+c)),19,levels(codes)),'2040-06-30')
+  const state=advance(engine.create(codes.map(c=>JSON.parse(readFileSync('public/clubs/c0-7/legacy/c0-5/'+start+'/core/'+c+'.json'))),19,levels(codes)),'2040-06-30')
   const edition=(code,season=year)=>state.editions.find(e=>e.competition===code && e.season===season)
   const names=e=>e.table.map(r=>e.clubs[r.club].name)
   if(start===january) {
