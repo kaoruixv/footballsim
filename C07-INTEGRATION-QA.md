@@ -61,9 +61,8 @@ and results for each suite.
 
 ## Release-readiness checklist
 
-This checklist applies to the tested candidate `b87259e`. The later shared
-start-date change at `40e9270` needs separate verification if included in a
-release candidate.
+This checklist records the baseline candidate `b87259e`. The shared-calendar
+change at `40e9270` has its own acceptance results below.
 
 - [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
 - [x] Build both production packages and pass the public package check with the
@@ -81,24 +80,50 @@ release candidate.
 Browser coverage used desktop Chrome and mobile emulation. Physical-device and
 screen-reader coverage remain unverified.
 
+## Shared Club + National calendar on C0.7
+
+The local integration branch includes `40e9270`, cherry-picked from
+`7de1f2f`. The January 2027 test used seed 19 and covered all 54 UEFA
+domestic top flights, 13 tier-two and tier-three entries across England,
+France, Germany, Italy and Spain, and the three UEFA club competitions.
+The 1 January start uses the July 2026 C0.7 snapshot. The engine preserved
+118 published UEFA qualifying ties and simulated the missing results and
+subsequent rounds.
+
+| 2026–27 competition | League matches played at 1 January | League matches remaining at 1 January |
+| --- | ---: | ---: |
+| Champions League | 108 | 36 |
+| Europa League | 108 | 36 |
+| Conference League | 108 | 0 |
+
+- `npm run test:combined` passed. Both calendars produced the same January
+  state whether started directly or replayed from October. Advancing through
+  March completed all three rounds of 16 and left eight quarter-final legs
+  scheduled in each competition.
+- `npm run test:combined:browser -- --full-scope` passed at 320 and 1280 CSS px.
+  Both runs selected all 70 competitions, opened each UEFA match view and
+  resumed the combined save at 1 April 2027. The standalone Club list kept
+  its separate saves.
+- The C4.5 checks, all nine pinned replays, both production builds and the
+  public package exclusion check passed.
+
 ## Next local candidate — shared calendar + national careers + C0.9
 
-Planning handoff, 23 December 2026. No application merge, data import, or new
-gameplay/browser acceptance is claimed by this plan.
+Planning handoff, 23 December 2026. The shared calendar is verified on C0.7.
+The national-career delta and C0.9 candidate are pending.
 
 ### Inputs and order
 
 | Input | Verified location | Candidate status |
 | --- | --- | --- |
 | C0.7 integrated runtime and browser acceptance | `fe6e2a4` on `codex/c07-latest-integration` (tested code `b87259e`) | Already present; preserve as rollback and replay reference |
-| Shared calendar | `7de1f2f` on `codex/combined-start-calendar`, based on `b87259e` | Tested handoff; pending integration |
+| Shared calendar | `40e9270` on `codex/c07-latest-integration`, from `7de1f2f` | Integrated and verified with C0.7 |
 | National careers | `7a5f35e` on `codex/national-player-careers` | Latest delta pending; predecessor `4883310` is already present as cherry-pick `8f99db6` |
 | C0.9 database | `../club-c0-9/FootballSim-C0.9-UEFA-2026.zip`, `VALIDATION.json` and private staged runtime | Offline/importer validation passed; gameplay and save migration pending |
 
 Use the existing `codex/c07-latest-integration` worktree (`work/qa-cycle7`).
-Keep `fe6e2a4` as the immutable accepted rollback point. On implementation
-authorization, merge the **local** shared-calendar commit `7de1f2f` into
-this branch and cherry-pick **only** `7a5f35e` with `-x`. Reconcile shared
+Keep `fe6e2a4` as the immutable accepted rollback point. When authorized to
+prepare the next candidate, cherry-pick **only** `7a5f35e` with `-x`. Reconcile shared
 type changes, preserving calendar fields and national eligibility/provenance.
 Do not merge the national-career branch's unrelated ancestry. Checkpoint the
 combined code on C0.7 and pass the combined and national-career suites before

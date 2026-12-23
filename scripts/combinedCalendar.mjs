@@ -6,11 +6,11 @@ import {createServer} from 'vite';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
 try {
   const load=name=>server.ssrLoadModule('/src/'+name+'.ts');
-  const [{create,change,validate,branch},{catalogueForDate},{getAllTournamentMatches}]=await Promise.all([
+  const [{create,change,validate,branch,prepareSimulation},{catalogueForDate,combinedCompetition},{getAllTournamentMatches}]=await Promise.all([
     load('club/saves'),load('club/contract'),load('engine/simulator'),
   ]);
   const {changeCombined}=await load('club/combinedSaves');
-  const {databaseVersion}=await load('club/database');
+  const {ClubDatabase,databaseVersion,generatedEntries}=await load('club/database');
   const pack=(start,code)=>JSON.parse(readFileSync('public/clubs/'+databaseVersion+'/'+start+'/core/'+code+'.json','utf8'));
   const settings={'ENG.1':'detailed'};
   const start=catalogueForDate('2027-01-01');
@@ -70,4 +70,76 @@ try {
     assert.equal(Boolean(match?.score),scheduled.date<projected.date);
   }
   console.log('Custom starts, published UEFA fixtures, shared date cutoffs, replay, branches and legacy club starts passed.');
+
+  const db=new ClubDatabase();
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=async url=>{
+    const path=new URL(url,'https://local.invalid').pathname;
+    assert(path.startsWith('/clubs/'+databaseVersion+'/'+start+'/'));
+    return new Response(readFileSync('public'+path),{headers:{'content-type':'application/json'}});
+  };
+  try {
+    const catalogue=await db.index(start);
+    const selection=[...catalogue.competitions,...generatedEntries(start)].filter(combinedCompetition);
+    const selectedSettings=Object.fromEntries(selection.map(entry=>[entry.competition,'background']));
+    const topFlights=selection.filter(entry=>entry.tier===1);
+    const additionalTiers=selection.filter(entry=>entry.tier===2||entry.tier===3);
+    assert.equal(new Set(topFlights.map(entry=>entry.competition.split('.')[0])).size,54);
+    assert.equal(additionalTiers.length,13);
+    assert.deepEqual([...new Set(additionalTiers.map(entry=>entry.competition.split('.')[0]))].sort(),['ENG','ESP','FRA','GER','ITA']);
+    const uefaCodes=['UEFA.cl','UEFA.el','UEFA.co'];
+    assert.deepEqual(selection.filter(entry=>entry.competition.startsWith('UEFA.')).map(entry=>entry.competition).sort(),[...uefaCodes].sort());
+    const packs=await db.load(start,selectedSettings);
+    const prepared=await prepareSimulation(create('January 2027 integration',start,packs,selectedSettings,19),db);
+    const january=changeCombined(prepared.timeline,{type:'beginCombined',date:'2027-01-01',reserve:prepared.reserve});
+    validate(savedState(january));
+    assert.equal(january.date,'2027-01-01');
+    assert.equal(january.national.world.currentYear,2027);
+    assert.equal(january.snapshot.packs.length,70);
+    const spring=changeCombined(savedState(january),{type:'advance',through:'2027-03-31'});
+    validate(spring);
+    assert.equal(spring.date,'2027-04-01');
+    const clubState=timeline=>timeline.snapshot.simulation.state;
+    const october=changeCombined(prepared.timeline,{type:'beginCombined',date:'2026-10-01',reserve:prepared.reserve});
+    const replay=changeCombined(savedState(october),{type:'advance',through:'2026-12-31'});
+    assert(JSON.stringify(january.snapshot)===JSON.stringify(replay.snapshot),'Full-scope club replay differs');
+    assert(isDeepStrictEqual(savedState(january.national),savedState(replay.national)),'Full-scope national replay differs');
+    for(const timeline of [january,spring]){
+      assert(clubState(timeline).editions.flatMap(edition=>edition.fixtures).every(fixture=>!fixture.score||fixture.date<timeline.date));
+      assert(nationalMatches(timeline).every(fixture=>!fixture.played||!fixture.fixtureDate||fixture.fixtureDate<timeline.date));
+    }
+    const uefaEdition=(timeline,code)=>clubState(timeline).editions.find(edition=>
+      edition.competition===code&&edition.season==='2026-27');
+    const publishedTies=new Map();
+    for(const code of uefaCodes){
+      const edition=uefaEdition(january,code);
+      const league=edition.fixtures.filter(fixture=>fixture.stage==='league');
+      assert.equal(league.filter(fixture=>fixture.score).length,108,code+' league scores at the cutoff');
+      assert.equal(league.filter(fixture=>!fixture.score).length,code==='UEFA.co'?0:36,code+' remaining league fixtures');
+      const after=uefaEdition(spring,code);
+      assert.equal(after.fixtures.filter(fixture=>fixture.stage==='R16'&&fixture.score).length,16,code+' March round-of-16 results');
+      assert.equal(after.fixtures.filter(fixture=>fixture.stage==='QF'&&!fixture.score).length,8,code+' scheduled quarter-finals');
+      const fixturesById=new Map(after.fixtures.map(fixture=>[fixture.id,fixture]));
+      for(const fixture of edition.fixtures.filter(fixture=>fixture.score)){
+        assert(isDeepStrictEqual(savedState(fixturesById.get(fixture.id)),savedState(fixture)),code+' changed an already played fixture');
+      }
+      for(const tie of packs.find(entry=>entry.competition===code).ties){
+        const first=edition.fixtures.find(fixture=>fixture.tie===tie.id&&fixture.leg===1);
+        const second=edition.fixtures.find(fixture=>fixture.tie===tie.id&&fixture.leg===2);
+        assert(first?.score&&second?.score&&second.winner,tie.id+' has both simulated legs');
+        assert.deepEqual([second.home,second.away],[first.away,first.home],tie.id+' leg orientation');
+        publishedTies.set(tie.id,{tie,first,winner:second.winner,loser:second.winner===first.home?first.away:first.home});
+      }
+    }
+    assert.equal(publishedTies.size,118);
+    for(const {tie,first} of publishedTies.values()){
+      const entrant=slot=>slot.club??publishedTies.get(slot.tie)?.[slot.take];
+      assert.deepEqual([first.home,first.away],[entrant(tie.first),entrant(tie.second)],tie.id+' published entrant order');
+    }
+    console.log('January 2027 full selection: 67 domestic leagues, all 3 UEFA competitions and 118 published qualifying ties passed.');
+    console.log('All three UEFA competitions advanced through March. Both calendars validated and replayed the January cutoff.');
+  }finally{
+    db.close();
+    globalThis.fetch=originalFetch;
+  }
 }finally{await server.close()}

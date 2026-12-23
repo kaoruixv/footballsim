@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X} from 'lucide-react';
-import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
+import {catalogueForDate, combinedCompetition, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, requiredBackground} from './bridge';
 import {PitchArt} from '../components/Brand';
@@ -11,12 +11,6 @@ export const coverage = (e:Entry)=>({
   generated:'Generated draw', retrospective_membership_only:'Membership only', provisional_results:'Provisional results',
   qualifying_draw:'Qualifying draw', published_draw:'Cup draw', league_phase:'League phase',
 })[e.status];
-const majorLeagues=new Set(['ENG','FRA','GER','ITA','ESP']);
-function combinedCompetition({competition,tier}:Entry){
-  return competition.startsWith('UEFA.') || tier===1 ||
-    (tier===2||tier===3)&&majorLeagues.has(competition.split('.')[0]);
-}
-
 export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change:(level:Level)=>void}) {
   return <select className="fm-control" aria-label={entry.title+' simulation level'} value={value}
     onChange={e=>change(e.target.value as Level)}>
