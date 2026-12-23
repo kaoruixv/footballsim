@@ -61,7 +61,7 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
     omissions.push('source league rules. This draft uses a standard round robin')
     return t
   }
-  const c45=options.domesticVersion===3
+  const c45=(options.domesticVersion??0)>=3
   const ranking={...rules,...options.rankings?.[code],...(c45?options.regulations?.[code+'/'+season]?.ranking:undefined)}
   if(ranking.points)t.points=[...ranking.points]
   if(ranking.order){

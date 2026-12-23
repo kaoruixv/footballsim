@@ -23,15 +23,14 @@ export { standings, roundRobin, leaguePhase, resolveSlot, europeanOrder } from '
 export { playMatch } from './match'
 export { pilotRules } from './domestic'
 
-const version = 'club-c45.1'
-export const defaultDomesticVersion = 3 as const
-// Preserve the C2 projection for existing timelines, including competitions
-// that were only browsable when the user created the save.
+const version = 'club-c45.3'
+export const defaultDomesticVersion = 5 as const
 export function versionFor(options: Options) {
-  return options.domesticVersion === undefined ? 'club-c2.1' : options.domesticVersion===1?'club-c3b.1':options.domesticVersion===2?'club-c4.1':version
+  return options.domesticVersion === undefined ? 'club-c2.1' : options.domesticVersion===1?'club-c3b.1':options.domesticVersion===2?'club-c4.1':
+    options.domesticVersion===3?'club-c45.1':options.domesticVersion===4?'club-c45.2':version
 }
 export function leagueRulesFor(start: Start, year: number, options: Options) {
-  const c45 = options.domesticVersion === 3
+  const c45 = (options.domesticVersion ?? 0) >= 3
   const c4 = c45 || options.domesticVersion === 2
   const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}), ...options.leagues }
   for (const [code,rule] of Object.entries(rules)) {

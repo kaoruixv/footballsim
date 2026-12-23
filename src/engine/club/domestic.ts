@@ -426,8 +426,12 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
       entrants.sort((a,b)=>Number(byes.includes(a))-Number(byes.includes(b)) ||
         Number(division(1).includes(b))-Number(division(1).includes(a)))
     }
+    // EFL 2026/27 semifinal return week follows both January UEFA
+    // matchdays. A seven-day interval would consume the first of them.
+    const returnDate=cal.c452 && !fa && depth===2 && year>=2026
+      ? winter+'-02-03' : undefined
     const winners = cal.round(e, stage, (!fa && depth===6 ? section : pairs)(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
-      !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2)
+      !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2, returnDate)
     if (!winners) return e
     pool = [...entrants.slice(n), ...winners]
   }
@@ -445,7 +449,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const host = p.competition.split('.')[0]
   const eligible = (code: string, source: Map<string, Edition>) =>
     source.get(code)?.table?.map(r => r.club).filter(id => !rule.generated ||
-      senior(cal.clubs[id],cal.modern) &&
+      senior(cal.clubs[id],cal.modern,cal.c453) &&
       !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
   const from = rule.generated && !rule.from ? [...leagues.keys()].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from

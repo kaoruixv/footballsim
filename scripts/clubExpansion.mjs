@@ -13,11 +13,59 @@ const levels=(codes,mode='background')=>Object.fromEntries(codes.map(c=>[c,mode]
 const advance=(s,through,settings=s.settings)=>engine.apply(s,{type:'advance',through},settings)
 const copy=x=>JSON.parse(JSON.stringify(x))
 const key=e=>e.competition+'/'+e.season
-const horizon=process.argv.includes('--long')?2036:2029
+const legacyEstonia=process.argv.includes('--estonia-legacy')
+const estonia=legacyEstonia || process.argv.includes('--estonia')
+const extended=process.argv.includes('--2040')
+const horizon=estonia || extended?2040:process.argv.includes('--long')?2036:2029
 const busy=new Set()
+// Independent checks on the projected field, even when a warning or an
+// apparently balanced exchange masked a reserve winning a compulsory drop.
+const estParents={
+  Flora:'FC Flora Tallinn',Levadia:'FC Levadia Tallinn','Nõmme United':'FC Nõmme United',
+  'Nõmme Kalju':'JK Nõmme Kalju',Kalev:'Kalev Tallinn',Trans:'JK Trans Narva',
+  Tammeka:'JK Tammeka Tartu',Vaprus:'Pärnu JK Vaprus'
+}
+function verifyMembership(e,index,incoming,next){
+  const label=key(e)
+  const names=code=>index.get(code+'/'+e.season)?.table?.map(r=>e.clubs[r.club]?.name ??
+    index.get(code+'/'+e.season).clubs[r.club].name)??[]
+  if(e.competition==='EST.2'){
+    const youth=names('EST.2').filter(n=>n.includes(' U21'))
+    assert(youth.length<=5,label+' U21 ceiling')
+    for(const n of youth) assert(names('EST.1').includes(estParents[n.split(' U21')[0]]),label+' '+n)
+    assert(!names('EST.2').some(n=>n.includes(' U19')),label)
+  }
+  if(!e.complete) return 0
+  assert(!e.warnings.some(w=>/mandatory demotions|Forced relegations exceed/.test(w)),label)
+  const dest=index.get(e.competition+'/'+next)
+  if(!dest?.table) return 0
+  const expected=new Set(e.table.map(r=>r.club))
+  for(const m of e.movements) if(m.kind!=='qualification')
+    assert(expected.delete(m.club),label+' duplicate or invalid departure')
+  for(const id of incoming.get(label)??[]) {
+    assert(!expected.has(id),label+' duplicate admission')
+    expected.add(id)
+  }
+  assert.deepEqual(new Set(dest.table.map(r=>r.club)),expected,label+' missing or unexplained admission')
+  return 1
+}
+function verifySenior(club,source){
+  const n=club.name
+  if(['ARM','KAZ','BLR','UKR','GEO','LVA'].includes(club.association))
+    assert(!/-2(?:$|[ /])/.test(n),source+' '+n)
+  assert(!['ŁKS II Łódź','Śląsk II Wrocław','Pyunik Academy (Yerevan)','Deportivo Fabril'].includes(n),source+' '+n)
+  assert(!/ U-?(?:19|21|23)(?: |$)/.test(n),source+' '+n)
+}
 function audit(s,opening,rules){
   const index=new Map(s.editions.map(e=>[key(e),e]))
   assert.equal(index.size,s.editions.length)
+  const incoming=new Map()
+  let checked=0
+  for(const e of s.editions) for(const m of e.movements) if(m.kind!=='qualification'){
+    const target=m.target+'/'+e.season
+    if(!incoming.has(target)) incoming.set(target,[])
+    incoming.get(target).push(m.club)
+  }
   busy.clear()
   let fixtures=0,routes=0,delays=0,maxDelay=0,qualifiers=0
   const day=86400000
@@ -39,6 +87,7 @@ function audit(s,opening,rules){
     if(year<horizon) assert(e.complete && e.champion,'Unfinished '+key(e))
     if(rule){
       assert(e.table && e.table.length===(code==='LTU.1'&&s.start==='2026-07-01'?9:rule.size),key(e))
+      if(!estonia) checked+=verifyMembership(e,index,incoming,next)
       assert.equal(new Set(e.table.map(r=>r.club)).size,e.table.length,key(e))
       for(const [i,r] of e.table.entries()){
         assert.equal(r.rank,i+1,key(e))
@@ -100,6 +149,10 @@ function audit(s,opening,rules){
         if(e.pots) {
           const entrants=fields.flatMap(g=>Object.values(g.entries).flat())
           assert.equal(entrants.length,new Set(entrants).size)
+          if(!estonia) for(const g of fields) for(const id of Object.values(g.entries).flat()) {
+            verifySenior(g.clubs[id],key(g))
+            assert.notEqual(g.clubs[id].name,'San Marino Academy U-22',key(g))
+          }
           assert.equal(e.performanceSpots.length,2)
         }
       }
@@ -163,7 +216,10 @@ function audit(s,opening,rules){
     for(const f of e.fixtures){
       fixtures++
       const delay=f.originalDate?(Date.parse(f.date)-Date.parse(f.originalDate))/day:0
-      if(delay>14) delays++
+      if(delay>14) {
+        delays++
+        console.log('Late fixture',key(e),f.stage,f.originalDate,f.date,e.clubs[f.home].name,e.clubs[f.away].name)
+      }
       maxDelay=Math.max(maxDelay,delay)
       if(code.startsWith('UEFA.') && e.pots && (f.stage==='league' || /^(Q[123]|PO)/.test(f.stage))){
         const a=e.clubs[f.home].association,b=e.clubs[f.away].association
@@ -189,6 +245,7 @@ function audit(s,opening,rules){
     }
     for(const m of e.movements){
       routes++
+      if(!estonia && m.kind==='promotion' && m.target.endsWith('.1')) verifySenior(e.clubs[m.club],key(e))
       const label=m.kind==='qualification'?String(year+1)+'-'+String(year+2).slice(-2):next
       const dest=index.get(m.target+'/'+label)
       if(m.kind==='qualification'){
@@ -202,7 +259,7 @@ function audit(s,opening,rules){
     }
   }
   assert.equal(delays,0,'Full catalogue fixture delayed over 14 days')
-  console.log(s.start,s.seed,engine.history(s).length,'completed archives,',fixtures,'fixtures,',routes,'routes,',qualifiers,'qualifying games,',delays,'delays >14 days, maximum',maxDelay)
+  console.log(s.start,s.seed,engine.history(s).length,'completed archives,',fixtures,'fixtures,',routes,'routes,',qualifiers,'qualifying games,',delays,'delays >14 days, maximum',maxDelay,checked,'verified league rollovers')
 }
 const testClubs=Object.fromEntries('abcdefgh'.split('').map(id=>[id,{id,name:id,association:'GER',elo:1500}]))
 for(const winner of ['b','h']){
@@ -226,6 +283,7 @@ const root=process.argv.slice(2).find(x=>!x.startsWith("--"))??join('public','cl
 const original=globalThis.fetch
 try {
   for(const start of ['2026-01-01','2026-07-01']){
+    if(estonia && start!=='2026-01-01') continue
     globalThis.fetch=async url=>{
       const path=new URL(url,'https://local.invalid/').pathname
       const base='/clubs/'+databaseVersion+'/'
@@ -247,8 +305,9 @@ try {
       assert.deepEqual(requiredBackground({[code]:'detailed',...linked},start),{})
     }
     const reserve=await db.reserve(start,settings)
-    for(const seed of [19,729]){
-      const s=engine.create(packs,seed,settings,{reserve})
+    for(const seed of estonia?[19]:extended?[19,729,42]:[19,729]){
+      if(extended) assert.equal(codes.length,start==='2026-01-01'?280:223)
+      const s=engine.create(packs,seed,settings,estonia?{reserve,domesticVersion:legacyEstonia?3:4}:{reserve})
       for(const item of entries){
         const e=engine.current(s,item.competition)
         assert.equal(!!e.deferred,opensLater(start,item.season,item.results,item.competition),item.competition)
@@ -257,6 +316,22 @@ try {
       const step=advance(s,'2027-05-19')
       const full=advance(step,horizon+'-06-30')
       audit(full,step.editions,rules)
+      if(estonia) {
+        assert.equal(codes.length,280)
+        for(const code of ['EST.2','EST.3']) {
+          const division=year=>full.editions.find(e=>e.competition===code && e.season===year)
+          const closed=division('2039'),next=division('2040')
+          assert(closed.complete && next.table.length===10)
+          const games=closed.fixtures.filter(f=>f.stage.startsWith('survival'))
+          assert(games.length>=2 && games.every(f=>f.score))
+          if(legacyEstonia && code==='EST.3') {
+            assert.deepEqual(games.map(f=>[closed.clubs[f.home].name,closed.clubs[f.away].name]),[
+              ['Trans U21 (Narva)','JK Tabasalu'],['JK Tabasalu','Trans U21 (Narva)']
+            ])
+          }
+          console.log(s.version,code,closed.season,games.length,'playoff legs and 2040 rollover passed')
+        }
+      }
       const last=code=>full.editions.findLast(e=>e.competition===code&&e.complete)
       const first=code=>full.editions.find(e=>e.competition===code)
       assert.equal(last('ITA.Cup').fixtures.filter(f=>f.stage.startsWith('round-')).length,44)

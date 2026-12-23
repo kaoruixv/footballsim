@@ -83,7 +83,7 @@ export type Options = MatchOptions & {
   reserveParents?: Record<string,string>
   regions?: Record<string,string>
   postponements?: Record<string,string>
-  domesticVersion?: 1 | 2 | 3
+  domesticVersion?: 1 | 2 | 3 | 4 | 5
   // Edition keys use competition/season. Omitted fields inherit the catalogue.
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
