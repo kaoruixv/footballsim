@@ -51,21 +51,21 @@ export async function checkNationProfiles(server, createState) {
   }
   for (const [id, year, expectedFlag] of [
     ['hungary', 1948, '/kossuth.svg'], ['hungary', 1949, '/rakosi.svg'],
-    ['hungary', 1956, '/rakosi.svg'], ['hungary', 1957, 'fi-hu'],
+    ['hungary', 1956, '/rakosi.svg'], ['hungary', 1957, '/hu.svg'],
     ['east_germany', 1949, '/ddde.svg'], ['west_germany', 1949, '/frg.svg'],
     ['afghanistan', 1978, '/af--khalq.svg'], ['afghanistan', 1980, '/af--democratic-republic.svg'],
-    ['afghanistan', 1987, '/af--republic-1987.svg'], ['afghanistan', 1992, 'fi-af'],
-    ['albania', 1946, '/al--peoples-republic.svg'], ['albania', 1992, 'fi-al'],
+    ['afghanistan', 1987, '/af--republic-1987.svg'], ['afghanistan', 1992, '/af.svg'],
+    ['albania', 1946, '/al--peoples-republic.svg'], ['albania', 1992, '/al.svg'],
     ['bulgaria', 1948, '/bg--peoples-republic-1948.svg'], ['bulgaria', 1967, '/bg--peoples-republic-1967.svg'],
-    ['bulgaria', 1971, '/bg--peoples-republic-1971.svg'], ['bulgaria', 1990, 'fi-bg'],
+    ['bulgaria', 1971, '/bg--peoples-republic-1971.svg'], ['bulgaria', 1990, '/bg.svg'],
     ['romania', 1948, '/ro--peoples-republic-1948.svg'], ['romania', 1952, '/ro--peoples-republic-1952.svg'],
-    ['romania', 1965, '/ro--socialist-republic.svg'], ['romania', 1989, 'fi-ro'],
+    ['romania', 1965, '/ro--socialist-republic.svg'], ['romania', 1989, '/ro.svg'],
     ['angola', 1975, '/ao--independence.svg'], ['congo', 1970, '/cg--peoples-republic.svg'],
-    ['congo', 1991, 'fi-cg'], ['dr_congo', 1970, 'fi-cd'],
+    ['congo', 1991, '/cg.svg'], ['dr_congo', 1970, '/cd.svg'],
     ['mongolia', 1991, '/mn--peoples-republic.svg'], ['mozambique', 1982, '/mz--independence.svg'],
-    ['mozambique', 1983, 'fi-mz'], ['gold_coast', 1956, '/gold-coast.svg'],
-    ['dutch_guiana', 1958, 'fi-nl'], ['dutch_guiana', 1959, '/sr--dutch-guiana.svg'],
-    ['suriname', 1975, 'fi-sr'],
+    ['mozambique', 1983, '/mz.svg'], ['gold_coast', 1956, '/gold-coast.svg'],
+    ['dutch_guiana', 1958, '/nl.svg'], ['dutch_guiana', 1959, '/sr--dutch-guiana.svg'],
+    ['suriname', 1975, '/sr.svg'],
   ]) {
     const markup = renderToStaticMarkup(createElement(NationFlag, { nation: modern.nations[id], year }));
     assert.ok(markup.includes(expectedFlag), `${id} in ${year} should render ${expectedFlag}`);
