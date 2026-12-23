@@ -6,10 +6,13 @@
     "wc_argentina_P-15632_1990",
     "wc_argentina_P-21951_1934",
     "wc_argentina_P-32516_1934",
+    "wc_argentina_P-33940_1934",
+    "wc_argentina_P-42498_1934",
     "wc_argentina_P-49151_1930",
     "wc_argentina_P-60343_1958",
     "wc_argentina_P-64307_1986",
     "wc_argentina_P-87458_1994",
+    "wc_australia_P-69601_1974",
     "wc_austria_P-89866_1954",
     "wc_belgium_P-02344_1954",
     "wc_belgium_P-14373_1954",
@@ -25,16 +28,30 @@
     "wc_bolivia_P-97354_1930",
     "wc_brazil_P-07398_1934",
     "wc_brazil_P-30679_1930",
+    "wc_brazil_P-46849_1954",
     "wc_brazil_P-48079_1934",
+    "wc_brazil_P-70909_1978",
     "wc_brazil_P-77114_1934",
     "wc_brazil_P-93990_1934",
     "wc_chile_P-32614_1930",
     "wc_chile_P-74519_1998",
     "wc_chile_P-88235_1930",
     "wc_costa_rica_P-39680_1990",
+    "wc_croatia_P-02919_2014",
+    "wc_czechoslovakia_P-14432_1990",
     "wc_czechoslovakia_P-33048_1938",
     "wc_czechoslovakia_P-48049_1938",
+    "wc_czechoslovakia_P-62981_1962",
     "wc_czechoslovakia_P-95129_1954",
+    "wc_dutch_east_indies_P-03175_1938",
+    "wc_dutch_east_indies_P-16278_1938",
+    "wc_dutch_east_indies_P-37048_1938",
+    "wc_dutch_east_indies_P-38536_1938",
+    "wc_dutch_east_indies_P-51934_1938",
+    "wc_dutch_east_indies_P-72195_1938",
+    "wc_dutch_east_indies_P-89666_1938",
+    "wc_dutch_east_indies_P-92120_1938",
+    "wc_east_germany_P-01760_1974",
     "wc_england_P-03147_1954",
     "wc_england_P-29849_1954",
     "wc_england_P-66723_1954",
@@ -47,24 +64,38 @@
     "wc_france_P-68817_1930",
     "wc_france_P-81510_1958",
     "wc_france_P-94935_1958",
+    "wc_germany_P-74210_1934",
     "wc_germany_P-92333_1934",
+    "wc_ghana_P-29011_2010",
+    "wc_greece_P-84614_2010",
     "wc_haiti_P-19426_1974",
+    "wc_hungary_P-01410_1962",
     "wc_hungary_P-01726_1938",
     "wc_hungary_P-32482_1954",
     "wc_hungary_P-55970_1982",
+    "wc_hungary_P-72757_1978",
+    "wc_hungary_P-78802_1958",
     "wc_hungary_P-91386_1958",
     "wc_italy_P-07254_1938",
     "wc_italy_P-09916_1938",
+    "wc_italy_P-77995_1934",
     "wc_italy_P-80654_1934",
     "wc_mexico_P-33321_1930",
+    "wc_mexico_P-45918_1954",
     "wc_mexico_P-70795_1962",
+    "wc_n_ireland_P-33683_1958",
     "wc_n_ireland_P-50213_1982",
+    "wc_n_ireland_P-72502_1958",
     "wc_n_ireland_P-82907_1958",
     "wc_n_ireland_P-87803_1958",
+    "wc_netherlands_P-01561_1938",
     "wc_netherlands_P-21727_1938",
     "wc_netherlands_P-29879_1938",
+    "wc_netherlands_P-44945_1974",
     "wc_netherlands_P-55197_1998",
+    "wc_netherlands_P-60379_1938",
     "wc_netherlands_P-69466_1934",
+    "wc_netherlands_P-71910_1938",
     "wc_netherlands_P-92587_1938",
     "wc_norway_P-39938_1938",
     "wc_paraguay_P-02863_1950",
@@ -77,41 +108,54 @@
     "wc_peru_P-19170_1930",
     "wc_peru_P-41536_1930",
     "wc_peru_P-45407_1930",
+    "wc_poland_P-35230_1938",
+    "wc_portugal_P-34980_1986",
+    "wc_portugal_P-74248_1966",
+    "wc_portugal_P-94871_1986",
     "wc_romania_P-91529_1938",
     "wc_scotland_P-13330_1958",
     "wc_scotland_P-52450_1954",
+    "wc_scotland_P-95817_1954",
     "wc_serbia_montenegro_P-46403_2006",
+    "wc_slovenia_P-46048_2010",
     "wc_south_africa_P-54426_1998",
+    "wc_south_africa_P-61610_2010",
+    "wc_spain_P-53344_1934",
     "wc_sweden_P-35817_1950",
     "wc_sweden_P-37296_1958",
     "wc_switzerland_P-36812_1962",
     "wc_switzerland_P-94058_1934",
     "wc_turkey_P-72128_1954",
+    "wc_uruguay_P-00618_1950",
     "wc_uruguay_P-18230_2014",
     "wc_uruguay_P-47453_1930",
     "wc_uruguay_P-54124_1950",
+    "wc_usa_P-26508_1950",
+    "wc_usa_P-37867_1934",
     "wc_usa_P-46121_1930",
+    "wc_usa_P-49855_1930",
+    "wc_usa_P-51225_1934",
     "wc_usa_P-57295_1934",
+    "wc_usa_P-65974_1934",
     "wc_usa_P-81517_1950",
+    "wc_ussr_P-08071_1986",
+    "wc_ussr_P-68478_1958",
     "wc_wales_P-01974_1958",
     "wc_wales_P-08736_1958",
+    "wc_west_germany_P-45615_1958",
     "wc_west_germany_P-55399_1966",
     "wc_yugoslavia_P-10089_1958",
     "wc_yugoslavia_P-50470_1990",
+    "wc_yugoslavia_P-52170_1958",
+    "wc_yugoslavia_P-55273_1930",
+    "wc_yugoslavia_P-60319_1950",
+    "wc_yugoslavia_P-63357_1950",
     "wc_yugoslavia_P-70887_1950"
   ],
   "recordedCaps": {
-    "wc_bulgaria_P-26899_1966": [
-      1970
-    ],
-    "wc_bulgaria_P-92893_1966": [
-      1970
-    ],
     "wc_cameroon_P-34300_1982": [
+      1981,
       1982
-    ],
-    "wc_cameroon_P-49445_1994": [
-      1994
     ],
     "wc_el_salvador_P-33258_1970": [
       1970
@@ -125,53 +169,60 @@
     "wc_el_salvador_P-98965_1970": [
       1970
     ],
-    "wc_haiti_P-83389_1974": [
-      1974
-    ],
     "wc_haiti_P-93412_1974": [
       1974
-    ],
-    "wc_honduras_P-29948_1982": [
-      1982
     ],
     "wc_honduras_P-91620_1982": [
       1982
     ],
-    "wc_iran_P-56998_2006": [
-      2006
-    ],
-    "wc_iran_P-64311_1978": [
-      1978
-    ],
-    "wc_morocco_P-48556_1970": [
-      1970
-    ],
-    "wc_morocco_P-75161_1970": [
-      1970
-    ],
-    "wc_morocco_P-92676_1986": [
-      1986
-    ],
-    "wc_morocco_P-93911_1970": [
-      1970
-    ],
-    "wc_north_korea_P-08049_2010": [
-      2010
-    ],
     "wc_north_korea_P-92121_2010": [
       2010
-    ],
-    "wc_saudi_arabia_P-21753_2006": [
-      2006
     ],
     "wc_zaire_P-01597_1974": [
       1974
     ],
-    "wc_zaire_P-38620_1974": [
-      1974
+    "fcon_bah_3": [
+      2019,
+      2021,
+      2024
     ],
-    "wc_zaire_P-57731_1974": [
-      1974
+    "fcon_bah_1": [
+      2024,
+      2025
+    ],
+    "fafc_tpe_4": [
+      2023
+    ],
+    "fcaf_swz_1": [
+      2023
+    ],
+    "fafc_prk_3": [
+      2023,
+      2024
+    ],
+    "fafc_prk_4": [
+      2024
+    ],
+    "glb_tls_junildo": [
+      2022,
+      2025
+    ],
+    "fafc_kuw_4": [
+      2024
+    ],
+    "wc_cameroon_P-39692_1982": [
+      1983,
+      1985
+    ],
+    "wc_el_salvador_P-70115_1970": [
+      1983
+    ],
+    "wc_honduras_P-26353_1982": [
+      1984,
+      1985
+    ],
+    "wc_honduras_P-06835_1982": [
+      1982
     ]
   }
 }

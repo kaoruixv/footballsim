@@ -45,10 +45,20 @@ try {
   const {getSquadForNation}=await server.ssrLoadModule('/src/engine/squads.ts')
   const byPlayerId=new Map(p.HISTORICAL_PLAYERS.map(player=>[player.id,player]))
   const {uncapped,recordedCaps}=JSON.parse(read('historical/otherInternationalEvidence.json'))
+  const individualCaps=new Map()
+  c.readSheet('individual-cap-sources.csv',read('../../docs/individual-cap-sources.csv'),
+    'playerId,nationId,years,source',([id,nation,years,url],at)=>{
+      assert.equal(byPlayerId.get(id)?.nationId,nation,at)
+      assert(!individualCaps.has(id) && new URL(url).protocol==='https:',at)
+      const dates=years.split('|').map(Number)
+      assert(dates.every(y=>recordedCaps[id]?.includes(y)),at)
+      individualCaps.set(id,dates)
+    })
   for(const [id,years] of Object.entries(recordedCaps)){
     const player=byPlayerId.get(id)
     assert(player && !player.uncapped && !player.internationalCareer,id)
-    assert(years.length && years.every(y=>player.observations?.[y]),id)
+    assert(years.length && years.every((y,i)=>Number.isInteger(y) && (!i||y>years[i-1]) &&
+      (player.observations?.[y] || individualCaps.get(id)?.includes(y))),id)
     assert.deepEqual(player.capYears,years,id)
   }
   assert.equal(uncapped.length,new Set(uncapped).size)
@@ -64,6 +74,8 @@ try {
   }
   const roster=(id,year,competition)=>getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===id),year,competition)
   for(const [id,team,first,last] of [
+    ['wc_wales_P-92761_2022','wales',2009,2025],['fafc_lbn_3','lebanon',2014,2025],
+    ['wc_scotland_P-76869_1958','scotland',1956,1966],['glb_png_gunemba','papua_new_guinea',2012,2025],
     ['wal_giggs','wales',1991,2007],['fcls_eng_walker','england',2011,2025],
     ['wc_france_P-43681_2006','france',2006,2006],['wc_russia_P-85559_2014','russia',2011,2011],
   ]){
@@ -73,6 +85,16 @@ try {
     assert(roster(team,last).some(p=>p.id===id),id)
     assert(!roster(team,last+1).some(p=>p.id===id),id)
   }
+  const cabrera=roster('el_salvador',1983).find(p=>p.id==='wc_el_salvador_P-70115_1970')
+  assert.equal(cabrera?.lastRecordedCapYear,1983)
+  assert.equal(cabrera.internationalCareer,undefined)
+  assert.equal(byPlayerId.get('wc_scotland_P-76869_1958').birthDate,'1936-11-22')
+  assert.equal(byPlayerId.get('fcaf_mtn_3').nationId,'guinea_bissau')
+  assert.equal(roster('papua_new_guinea',2022).filter(p=>p.name==='Alwin Komolong').length,1)
+  assert(!roster('solomon_islands',2022).some(p=>p.name==='Alwin Komolong'))
+  assert.equal(roster('brunei',2026).filter(p=>p.name.includes('Nyaring')).length,1)
+  assert(!roster('czechoslovakia',1962).some(p=>p.name==='Vladimír Kos'))
+  assert(roster('czechoslovakia',1962,'WORLD_CUP').some(p=>p.uncapped && p.name==='Vladimír Kos'))
   assert(roster('russia',2014,'WORLD_CUP').some(p=>p.id==='wc_russia_P-85559_2014'))
   assert(!roster('argentina',1990).some(p=>p.uncapped))
   assert(roster('argentina',1990,'WORLD_CUP').some(p=>p.uncapped && p.name==='Fabián Cancelarich'))

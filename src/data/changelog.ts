@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.36';
+export const CURRENT_APP_VERSION = 'Beta 0.7.37';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.37',date:'Dec 2026',title:'Senior debuts and final caps',highlights:[
+    {tag:'DATA',text:'More squads use the first and last senior appearances on record. Joe Allen stays eligible for Wales through 2025 after returning from international retirement.'},
+    {tag:'FIX',text:'Corrected the national teams for Houboulang Mendes, Alwin Komolong and Karel Koželuh. Linked duplicate player records in Brunei and Papua New Guinea.'},
+  ]},
   {version:'Beta 0.7.36',date:'Dec 2026',title:'More accurate international careers',highlights:[
     {tag:'DATA',text:'More historical squads use sourced senior debuts and final appearances. Players can still appear in a documented World Cup squad even if they never earned a cap for that team.'},
     {tag:'FIX',text:'Linked alternate names for players including Neymar so they can only take one squad place.'},
