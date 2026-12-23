@@ -1,3 +1,6 @@
+import { phaseDraw, protectedDraw, seededOrder, type RankingList } from './draw'
+import { europeanDates } from './windows'
+export type Seeding = { scores:RankingList; eps:string[]; holder?:string }
 import { Calendar, editionKey, season, warning } from './calendar'
 import { pairs } from './domestic'
 import { europeanOrder, leaguePhase, resolveSlot, standings, unique, type Outcome } from './formats'
@@ -85,9 +88,22 @@ function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boole
 }
 
 type Path = { win: string[]; lose: string[] }
-function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pack[], routes: Access, covered = new Set<string>()) {
+function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pack[], routes: Access, covered = new Set<string>(), seed?:Seeding) {
   const drawn = packs.length > 0
-  const a = access(cal, editions, routes, drawn, covered)
+  const a = seed ? routes : access(cal, editions, routes, drawn, covered)
+  if (seed) {
+    unique([...editions.flatMap(e=>Object.keys(e.clubs)),...Object.values(a).flat()], 'UEFA entry')
+    for (const e of editions) {
+      e.entries=Object.fromEntries(Object.entries(a).filter(([slot])=>slot.startsWith(e.competition.slice(5)+'.')))
+      for (const id of Object.values(e.entries).flat()) cal.add(e,id)
+      if (e.competition==='UEFA.cl') e.performanceSpots=seed.eps
+      warning(e,drawn?'Published opening ties. Later entrants and relative seeds reflect the July cutoff.':
+        'Projected access. Missing leagues use same-association reserves. Coefficients cover simulated seasons only.')
+    }
+  }
+  // Q2, Q3 and PO draws precede the resolution of the previous ties.
+  // The winner proxy uses the higher coefficient, a transfer the lower.
+  const proxies:RankingList = {...seed?.scores}
   const outcomes = new Map<string, Outcome>()
   const publishedIds = new Set<string>()
   if (drawn) for (const p of packs) {
@@ -96,7 +112,14 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     for (const tie of p.ties as Draw[]) {
       check(tie.id.startsWith(p.competition.slice(5) + '.Q' + tie.round + '.') && !publishedIds.has(tie.id), 'Invalid draw ID')
       publishedIds.add(tie.id)
-      for (const slot of [tie.first, tie.second]) if ('club' in slot) direct.push(slot.club)
+      const entries=editions.find(e=>e.competition===p.competition)?.entries
+      const suffix=tie.round===1 || p.competition==='UEFA.el' ? '' :
+        tie.path==='champions'?'C':tie.path==='league'?'L':'M'
+      const route=p.competition.slice(5)+'.Q'+tie.round+suffix
+      for (const slot of [tie.first, tie.second]) if ('club' in slot) {
+        direct.push(slot.club)
+        if (entries) (entries[route]??=[]).push(slot.club)
+      }
     }
     check(unique(direct, p.competition).length === Object.keys(p.clubs).length, 'Incomplete direct entries')
   }
@@ -124,9 +147,12 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
         return resolveSlot(slot, outcomes)
       }
       return { id: t.id, home: club(t.first), away: club(t.second) }
-    }) : pairs(shuffle(unique(ids, stage).slice().sort(), cal.input.seed, editionKey(e) + stage))
+    }) : (seed ? protectedDraw(ids,cal.clubs,proxies,cal.input.seed,editionKey(e)+stage)
+      : pairs(shuffle(unique(ids, stage).slice().sort(), cal.input.seed, editionKey(e) + stage)))
       .map((pair, i) => ({ ...pair, id: code.slice(5) + '.' + stage + '.' + (i + 1) }))
-    if (expected[stage]) check(draw.length === expected[stage][editions.indexOf(e)], 'Incomplete draw ' + code + ' ' + stage)
+    if (seed && !published && draw.some(g=>cal.clubs[g.home].association===cal.clubs[g.away].association))
+      warning(e,'Country protection relaxed in '+stage+' due to the available draw.')
+    if ((drawn || !seed) && expected[stage]) check(draw.length === expected[stage][editions.indexOf(e)], 'Incomplete draw ' + code + ' ' + stage)
     unique(draw.flatMap(g => [g.home, g.away]), stage)
     const dates = code === 'UEFA.cl' ? ['07-07', '07-14', '07-21', '07-28', '08-04', '08-11', '08-18', '08-25'] :
       ['07-09', '07-16', '07-23', '07-30', '08-06', '08-13', '08-20', '08-27']
@@ -135,7 +161,16 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     for (const t of draw) {
       check(!outcomes.has(t.id), 'Duplicate tie ' + t.id)
       const result = cal.tie(e, stage, t.home, t.away, when(2 * r - 2), 2, false, t.id, when(2 * r - 1))
-      if (result) { outcomes.set(t.id, result); win.push(result.winner); lose.push(result.loser) }
+      if (result) {
+        outcomes.set(t.id,result)
+        win.push(result.winner)
+        lose.push(result.loser)
+        if (seed) {
+          const a=seed.scores[t.home]??0, b=seed.scores[t.away]??0
+          proxies[result.winner]=Math.max(a,b)
+          proxies[result.loser]=Math.min(a,b)
+        }
+      }
       else pending = true
     }
     return { win, lose }
@@ -147,11 +182,13 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
   const cc = path(cl, 'Q2C', 2, [...c1.win, ...a['cl.Q2C'] ?? []], 'champions')
   const lc = path(cl, 'Q2L', 2, a['cl.Q2L'], 'league')
   const e2 = path(el, 'Q2', 2, [...e1.win, ...a['el.Q2'] ?? []])
-  const fc = path(co, 'Q2C', 2, c1.lose.slice(2), 'champions')
+  const byeCount=seed && !drawn ? 16-c1.lose.length : 2
+  const losers=seed && !drawn ? shuffle(c1.lose,cal.input.seed,editionKey(co)+'/byes') : c1.lose
+  const fc = path(co, 'Q2C', 2, losers.slice(byeCount), 'champions')
   const fm = path(co, 'Q2M', 2, [...f1.win, ...e1.lose, ...a['co.Q2M'] ?? []])
   const byes = drawn ? [...outcomes].filter(([id]) => id.startsWith('cl.Q1.') && !consumed.has(id + '/loser'))
-    .map(([, v]) => v.loser) : c1.lose.slice(0, 2)
-  check(byes.length === 2, 'Incorrect Conference byes')
+    .map(([, v]) => v.loser) : losers.slice(0, byeCount)
+  check(byes.length === byeCount, 'Incorrect Conference byes')
   transfer(cl, co, 'Q2C', c1.lose.filter(id => !byes.includes(id)))
   transfer(cl, co, 'Q3C', byes)
   transfer(el, co, 'Q2M', e1.lose)
@@ -187,17 +224,26 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
   return fields
 }
 
-function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pack) {
+function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pack, seed?:Seeding) {
+  const windows=europeanDates(e.competition,year)
   const key = editionKey(e), games = e.competition === 'UEFA.co' ? 6 : 8
   const n = year + 1
-  check(unique(field).length === 36, 'Invalid league phase field')
+  check(unique(field).length === 36, 'Invalid league phase field '+key+' '+field.length)
   e.field = field.slice().sort()
   if (p) {
     for (const g of p.scheduled ?? []) cal.game(e, { ...g, stage: 'league' }, undefined, true)
   } else {
-    const dates = games === 6 ? ['10-02', '10-23', '11-06', '11-27', '12-11', '12-18'] :
+    const dates = seed ? windows.league : games === 6 ? ['10-02', '10-23', '11-06', '11-27', '12-11', '12-18'] :
       ['09-16', '10-01', '10-22', '11-05', '11-26', '12-10', '01-20', '01-28']
-    leaguePhase(field, games, cal.input.seed, key).forEach((round, i) => {
+    const draw = seed && phaseDraw(seededOrder(field,seed.scores,cal.input.seed,key,
+      e.competition==='UEFA.cl'?seed.holder:undefined),cal.clubs,games===6,cal.input.seed,key)
+    if (draw) {
+      e.pots=draw.pots
+      if (draw.adjusted) warning(e,'Pot boundary adjusted because the country limits were mathematically impossible.')
+      if (draw.penalty) warning(e,'Country constraints relaxed for the league draw.')
+    }
+    const rounds=draw?.games ?? leaguePhase(field,games,cal.input.seed,key)
+    rounds.forEach((round, i) => {
       for (const g of round) cal.game(e, { ...g, stage: 'league', round: i + 1, date: (i < 6 ? year : n) + '-' + dates[i] })
     })
   }
@@ -210,37 +256,43 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
     return
   }
   const rules = cal.input.options.rankings?.[e.competition]
-  e.table = standings(field, phase, {}, { order: europeanOrder, ...rules }, cal.input.seed, key)
+  e.table = standings(field, phase, {}, { order: europeanOrder, coefficient:seed?.scores, ...rules }, cal.input.seed, key)
   if (phase.some(g => !g.score)) return
-  if (!rules?.discipline || !rules.coefficient) warning(e, 'Unavailable discipline or coefficients omitted. Residual ties use seeded lots.')
+  if (seed && !rules?.discipline) warning(e,'Discipline unavailable. Residual ties use seeded lots.')
+  else if (!seed && (!rules?.discipline || !rules.coefficient)) warning(e, 'Unavailable discipline or coefficients omitted. Residual ties use seeded lots.')
   const ranked = e.table.map(row => row.club)
   // Rank bands 9/10 meet 23/24, 11/12 meet 21/22, etc. The best
   // eight receive byes and host the returns against the opposite bands.
   const band = (i: number) => shuffle(ranked.slice(i, i + 2), cal.input.seed, key + '/band/' + i)
   const play: Pairing[] = []
   for (let i = 8; i < 16; i += 2) band(i).forEach((away, j) => play.push({ home: band(30 - i)[j], away }))
-  const survivors = cal.round(e, 'knockout-playoff', play, n + '-02-15', 2)
+  const survivors = cal.round(e, 'knockout-playoff', play, seed?windows.knockout[0]:n + '-02-15', 2)
   if (!survivors) return
   const last16: Pairing[] = []
   for (let i = 0; i < 8; i += 2) band(i).forEach((away, j) => last16.push({ home: survivors[6 - i + j], away }))
-  let winners = cal.round(e, 'R16', last16, n + '-03-07', 2)
+  let winners = cal.round(e, 'R16', last16, seed?windows.knockout[1]:n + '-03-07', 2)
   if (!winners) return
   for (const [stage, date] of [['QF', '04-06'], ['SF', '04-28'], ['final', '05-27']] as const) {
-    const matches = pairs(winners).map(({ home, away }) => ({ home: away, away: home }))
-    winners = cal.round(e, stage, matches, n + '-' + date, stage === 'final' ? 1 : 2, stage === 'final')
+    // R16 positions are [1/2 left,right, 3/4 left,right, 5/6 ..., 7/8 ...].
+    // Keep each side intact and carry the seed's return leg through upsets.
+    const field = winners
+    const matches = seed ? (stage==='final' ? [{home:field[0],away:field[1]}] :
+      field.slice(0,field.length/2).map((away,i)=>({home:field[field.length-2-i+2*(i%2)],away}))) :
+      pairs(winners).map(({ home, away }) => ({ home: away, away: home }))
+    winners = cal.round(e, stage, matches, seed?windows.knockout[stage==='QF'?2:stage==='SF'?3:4]:n + '-' + date, stage === 'final' ? 1 : 2, stage === 'final')
     if (!winners) return
   }
   e.complete = true
   e.champion = winners[0]
 }
 
-export function europe(cal: Calendar, year: number, active: string[], packs: Pack[], routes: Access, covered = new Set<string>()) {
+export function europe(cal: Calendar, year: number, active: string[], packs: Pack[], routes: Access, covered = new Set<string>(), seed?:Seeding) {
   const editions: Edition[] = []
   for (const [i, code] of codes.entries()) {
     if (!active.includes(code)) continue
     const p = packs.find(p => p.competition === code)
     const e = cal.open(code, titles[i], season(year), p ? Object.keys(p.clubs) : [], p)
-    if (p?.status === 'league_phase') finals(cal, e, year, Object.keys(p.clubs), p)
+    if (p?.status === 'league_phase') finals(cal, e, year, Object.keys(p.clubs), p, seed)
     else editions.push(e)
   }
   if (!editions.length) return
@@ -248,6 +300,6 @@ export function europe(cal: Calendar, year: number, active: string[], packs: Pac
     for (const e of editions) warning(e, 'All three UEFA competitions are required for linked qualifying.')
     return
   }
-  const fields = qualifying(cal, year, editions, packs, routes, covered)
-  if (fields) editions.forEach((e, i) => finals(cal, e, year, fields[i]))
+  const fields = qualifying(cal, year, editions, packs, routes, covered, seed)
+  if (fields) editions.forEach((e, i) => finals(cal, e, year, fields[i], undefined, seed))
 }

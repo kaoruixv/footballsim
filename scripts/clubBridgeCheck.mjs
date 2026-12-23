@@ -31,7 +31,10 @@ try {
     const p = packs.find(p => p.results.length)
     const result = p.results[0]
     act({ type: 'edit', competition: p.competition, match: p.competition + '/' + p.season + '/' + result.id, score: { hg: 9, ag: 0 } })
-    act({ type: 'begin', reserve: read('reserve').clubs })
+    const supplement=start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2']
+    const extra=supplement.flatMap(c=>Object.values(read('core/'+c).clubs))
+      .filter(c=>c.association==='LIE'||/Torreense|Karviná/.test(c.name))
+    act({ type: 'begin', reserve: [...read('reserve').clubs,...extra] })
     assert.equal(view(timeline.snapshot, p).fixtures.find(f => f.id === result.id).score.hg, 9)
     const competition = 'ENG.1'
     const pl = packs.find(p => p.competition === competition)

@@ -111,3 +111,31 @@ export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>
     }
   }
 }
+
+// The bottom group supplies a challenger even if its best club has
+// already secured the cup berth. Remove that club before picking seeds.
+export function splitPlayoffs(cal:Calendar, leagues:Map<string,Edition>, year:number, places:Record<string,number>) {
+  for (const host of ['AUT',...(year===2025?['BEL']:[])]) {
+    const e=leagues.get(host+'.1'), cup=leagues.get(host+'.Cup')
+    if (!e?.complete || !e.table) continue
+    e.complete=false
+    if (cup && !cup.complete && !cup.deferred) continue
+    const all=e.table.map(r=>r.club)
+    const first=all.slice(0,6).filter(id=>id!==cup?.champion)
+    const challenger=all.slice(6,12).find(id=>id!==cup?.champion)!
+    const n=Math.min(places[host],first.length)
+    const start=year+1+'-05-27'
+    const top=first[n-2]
+    let result
+    if (host==='AUT') {
+      const opponent=first[n-1]
+      const semi=cal.tie(e,'europe-SF',challenger,opponent,start)
+      if (!semi) continue
+      result=cal.tie(e,'europe-final',semi.winner,top,day(start,4),2)
+    } else result=cal.tie(e,'europe-final',top,challenger,start)
+    if (result) {
+      e.continentalWinner=result.winner
+      e.complete=true
+    }
+  }
+}

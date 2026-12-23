@@ -270,6 +270,9 @@ if (!existsSync(data)) {
   const packs = selected.map(c => read('core/' + c + '.json'))
   const reserve = read('index.json').competitions.filter(p => p.tier === 1 && !selected.includes(p.competition))
     .flatMap(p => Object.values(read('core/' + p.competition + '.json').clubs))
+  reserve.push(...Object.values(read('core/'+(january?'SUI.2':'POR.2')+'.json').clubs)
+    .filter(c=>c.association==='LIE'||c.name.includes('Torreense')))
+  if(!january) reserve.push(...Object.values(read('core/CZE.2.json').clubs).filter(c=>c.name.includes('Karviná')))
   const settings = modes(packs)
   const s = create(packs, 729, settings, { reserve })
   for (const p of packs) {

@@ -104,9 +104,12 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
   }
   // Rebuild a mini-table only for clubs still tied at a head-to-head criterion.
   let groups = [[...rows.values()]]
-  for (const criterion of ['points' as const, ...(rules.order ?? ['gd', 'gf'] as Criterion[])]) {
+  const criteria = rules.order ?? ['gd','gf'] as Criterion[]
+  for (let step=-1;step<criteria.length;step++) {
     groups = groups.flatMap(group => {
       if (group.length < 2) return [group]
+      const criterion=step<0?'points':group.length===2 && rules.twoClubOrder ? rules.twoClubOrder[step] : criteria[step]
+      if (!criterion) return [group]
       const members = new Set(group.map(r => r.club))
       // Carrying a row must not discard earlier head-to-head results or
       // add those goals to the overall totals a second time.
@@ -115,7 +118,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
       if (criterion.startsWith('head') && rules.headGames &&
         meetings.length < group.length * (group.length - 1) * rules.headGames / 2) return [group]
       const mini = criterion.startsWith('head') ? standings([...members], meetings, {}, { points, order: [] }) : []
-      function value(row: Row) {
+      const value = (row: Row) => {
         switch (criterion) {
           case 'headPoints': return mini.find(r => r.club === row.club)!.points
           case 'headAwayGoals': return mini.find(r => r.club === row.club)!.awayGoals

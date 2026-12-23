@@ -144,7 +144,7 @@ try {
       const before=requests.length
       const t=await startSimulation(solo,db)
       const after=requests.length
-      assert.equal(after-before,code.startsWith('UEFA.')?3:1)
+      assert.equal(after-before,code.startsWith('UEFA.')?(start==='2026-01-01'?6:7):1)
       assert.deepEqual(Object.keys(solo.settings),[code])
       assert.equal(view(t.snapshot,solo.snapshot.packs[0]).competition,code)
       const next=advance(t,seasonEnd)

@@ -1,3 +1,4 @@
+import { specialEntries, specialRule } from './specialCups'
 import type { CupRule, Start } from './types'
 import { season } from './calendar'
 
@@ -42,19 +43,27 @@ const templates: Record<string, Template> = {
 }
 
 export function cupEntries(start: Start) {
-  return Object.entries(templates).filter(([, t]) => !t.start || t.start === start).map(([host, { title, summer }]) => ({
+  return [...specialEntries(start),...Object.entries(templates).filter(([, t]) => !t.start || t.start === start).map(([host, { title, summer }]) => ({
     competition: host + '.Cup', title, season: summer ? '2026' : season(start === '2026-01-01' ? 2025 : 2026),
     status: 'generated' as const, tier: null, teams: 0, results: 0, elo: 0, ties: 0
-  }))
+  }))]
 }
-export function cupDefinition(code: string, start?: Start): CupRule | undefined {
+const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
+  GER:{draw:'pots'}, ITA:{draw:'bracket'},
+  ESP:{draw:'tier',late:{round:32,source:'super'}},
+  FRA:{minHostGap:2,late:{round:64,source:'top'}},
+  POR:{draw:'tier',late:{round:64,source:'top'}},
+  SCO:{late:{round:32,source:'top'}}
+}
+export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if (c4 && specialRule(code,start)) return specialRule(code,start)
   const [host, name] = code.split('.')
   const t = templates[host]
   if (!t || (start && t.start && t.start !== start) || name !== 'Cup' || code !== host + '.Cup') return
   const dates = t.summer ? ['03-16','04-10','05-06','06-04','07-14','08-06','09-02','10-17']
     : ['07-20','08-12','09-17','10-28','12-03','02-05','04-02','05-23']
   return {
-    generated: true, calendar: t.summer ? 'summer' : 'winter',
+    ...(c4?policies[host]:{}), generated: true, calendar: t.summer ? 'summer' : 'winter',
     from: t.from, byesToLast16: t.byesToLast16, previousTop: t.previousTop,
     rounds: dates.map((on, i) => ({
       on: t.dates?.[i] ?? on,

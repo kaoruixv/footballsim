@@ -1,4 +1,4 @@
-// Integration checks for C3B. Uses the same private packs as test:clubs.
+// Integration checks for C4. Uses the same private packs as test:clubs.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -13,6 +13,7 @@ const levels=(codes,mode='background')=>Object.fromEntries(codes.map(c=>[c,mode]
 const advance=(s,through,settings=s.settings)=>engine.apply(s,{type:'advance',through},settings)
 const copy=x=>JSON.parse(JSON.stringify(x))
 const key=e=>e.competition+'/'+e.season
+const horizon=process.argv.includes('--long')?2036:2029
 const busy=new Set()
 function audit(s,opening,rules){
   const index=new Map(s.editions.map(e=>[key(e),e]))
@@ -32,7 +33,7 @@ function audit(s,opening,rules){
       assert(index.has(code+'/'+next),key(e))
       continue
     }
-    if(year<2029) assert(e.complete && e.champion,'Unfinished '+key(e))
+    if(year<horizon) assert(e.complete && e.champion,'Unfinished '+key(e))
     if(rule){
       assert(e.table && e.table.length===(code==='LTU.1'&&s.start==='2026-07-01'?9:rule.size),key(e))
       assert.equal(e.table.reduce((n,r)=>n+r.gd,0),0,key(e))
@@ -51,6 +52,64 @@ function audit(s,opening,rules){
             assert.equal(r.played,regular+(split?legs*(split.sizes[i]-1):0),key(e))
           }
         }
+      }
+    }
+    if(code.startsWith('UEFA.') && e.complete) {
+      const count=code==='UEFA.co'?6:8
+      assert.equal(new Set(e.field).size,36)
+      assert.equal(e.fixtures.filter(f=>f.stage==='league').length,18*count)
+      if(e.pots) {
+        assert.equal(e.pots.length, count===6?6:4)
+        if(e.warnings.some(w=>w.includes('relaxed'))) console.log(key(e),e.pots.map(p=>p.map(id=>e.clubs[id].association).join(',')))
+        assert(!e.warnings.some(w=>w.includes('relaxed')),key(e)+' '+e.warnings.join(' '))
+        for(const id of e.field) {
+          const games=e.fixtures.filter(f=>f.stage==='league' && [f.home,f.away].includes(id))
+          assert.equal(new Set(games.map(g=>g.round)).size,count)
+          const foes=games.map(g=>g.home===id?g.away:g.home)
+          assert.equal(new Set(foes).size,count)
+          const hosts=foes.map(o=>e.clubs[o].association)
+          assert(!hosts.includes(e.clubs[id].association),key(e))
+          assert(hosts.every(h=>hosts.filter(other=>other===h).length<=2))
+          for(const [p,pot] of e.pots.entries()) {
+            assert.equal(foes.filter(o=>pot.includes(o)).length,count===6?1:2)
+            const paired=count===6?[...pot,...e.pots[p^1]]:pot
+            assert.equal(games.filter(g=>g.home===id && paired.includes(g.away)).length,1)
+          }
+        }
+      }
+      for(const t of e.transfers??[]) {
+        const dest=index.get(t.target+'/'+e.season)
+        const previous=e.fixtures.filter(g=>[g.home,g.away].includes(t.club)).at(-1)
+        const arrival=dest.fixtures.find(g=>g.stage===t.stage && [g.home,g.away].includes(t.club))
+        assert(arrival && previous.date<arrival.date,key(e))
+      }
+      if(code==='UEFA.cl') {
+        const fields=['cl','el','co'].map(c=>index.get('UEFA.'+c+'/'+e.season))
+        assert.equal(new Set(fields.flatMap(g=>g.field)).size,108)
+        assert(e.coefficients)
+        if(e.pots) {
+          const entrants=fields.flatMap(g=>Object.values(g.entries).flat())
+          assert.equal(entrants.length,new Set(entrants).size)
+          assert.equal(e.performanceSpots.length,2)
+        }
+      }
+    }
+    if(code==='LVA.3.a' && e.complete) {
+      assert.equal(e.finalPool.length,4)
+      assert(e.finalPool.every(row=>row.played===6))
+      assert.equal(e.fixtures.filter(f=>f.stage==='final-pool').length,8)
+      assert.equal(e.poolWinner,e.finalPool[0].club)
+    }
+    if(code==='SCO.LeagueCup' && e.complete) {
+      assert.equal(e.fixtures.length,95)
+      assert(e.table.every(r=>r.played===4))
+      assert.equal(e.table.reduce((n,r)=>n+r.points,0),240)
+    }
+    if(code==='ENG.FA' && e.complete) {
+      for(const f of e.fixtures.filter(f=>/^(preliminary|Q[1-4])$/.test(f.stage))) {
+        const replay=e.fixtures.find(g=>g.stage===f.stage+'-replay'&&g.home===f.away&&g.away===f.home)
+        assert.equal(!!replay,f.score.hg===f.score.ag)
+        if(replay)assert(replay.winner && replay.date>f.date)
       }
     }
     if(code.endsWith('.Cup') && e.complete){
@@ -109,7 +168,7 @@ assert.equal(standings(['a','b'],[],{},{order:['headPoints']},1,'',[],[meeting])
 
 // Optional read-only contract test with another prepared release. This
 // substitutes files only in the in-memory fixture loader, never in the app.
-const root=process.argv[2]??join('public','clubs',databaseVersion)
+const root=process.argv.slice(2).find(x=>!x.startsWith("--"))??join('public','clubs',databaseVersion)
 const original=globalThis.fetch
 try {
   for(const start of ['2026-01-01','2026-07-01']){
@@ -126,7 +185,7 @@ try {
     const settings=levels(codes)
     const packs=await db.load(start,settings)
     const pool=new Map(packs.map(p=>[p.competition,p]))
-    for(const [code,rule] of Object.entries(rules)) assert.equal(Object.keys(pool.get(code).clubs).length,rule.size,code)
+    for(const [code,rule] of Object.entries({...rules,...domesticRules(start,start==='2026-01-01'?2025:2026)})) assert.equal(Object.keys(pool.get(code).clubs).length,rule.size,code)
     for(const code of codes){
       const linked=requiredBackground({[code]:'detailed'},start)
       assert(!linked[code])
@@ -142,7 +201,7 @@ try {
         assert.equal(e.fixtures.filter(f=>f.score).length,item.results)
       }
       const step=advance(s,'2027-05-19')
-      const full=advance(step,'2029-06-30')
+      const full=advance(step,horizon+'-06-30')
       audit(full,step.editions,rules)
       const last=code=>full.editions.findLast(e=>e.competition===code&&e.complete)
       const first=code=>full.editions.find(e=>e.competition===code)
@@ -156,11 +215,11 @@ try {
       }
       assert.equal(last('TUR.2').fixtures.filter(f=>f.stage!=='league').length,5)
       assert.equal(last('SCO.1').table[0].played,38)
-      assert.equal(last('BEL.1').table[0].played,start==='2026-01-01'?30:34)
+      assert.equal(last('BEL.1').table[0].played,34)
       for (const [code,n,lastDay,restart] of [['GER.1',14,'12-20','01-08'],['GER.2',16,'12-20','01-15'],['FRA.1',14,'12-13','01-02']]){
         const games=last(code).fixtures.filter(f=>f.stage==='league')
-        assert.equal(games.filter(f=>f.date<='2028-'+lastDay).length,n*9)
-        assert.equal(games[n*9].date,'2029-'+restart)
+        assert.equal(games.filter(f=>f.date<=(horizon-1)+'-'+lastDay).length,n*9)
+        assert.equal(games[n*9].date,horizon+'-'+restart)
       }
       assert.equal(last('GER.2').fixtures.filter(f=>f.stage==='survival').length,2)
       assert(last('NED.1').continentalWinner)

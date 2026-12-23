@@ -1,8 +1,14 @@
+import { interzone } from './regional'
+import { specialCup } from './specialCups'
+import { julyEntries, julySeeding } from './july'
+import { allocation, associationOrder, pathways } from './pathways'
+import { seasonScores, type SeasonScores } from './coefficients'
+import type { Seeding } from './europe'
 import { Calendar, day, editionKey, matchKey, season, validDate, warning } from './calendar'
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
-import { allocations, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
+import { allocations, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import { unique } from './formats'
 import { check, strength, validateScore } from './match'
@@ -16,11 +22,11 @@ export { standings, roundRobin, leaguePhase, resolveSlot, europeanOrder } from '
 export { playMatch } from './match'
 export { pilotRules } from './domestic'
 
-const version = 'club-c3b.1'
+const version = 'club-c4.1'
 // Preserve the C2 projection for existing timelines, including competitions
 // that were only browsable when the user created the save.
 function versionFor(options: Options) {
-  return options.domesticVersion === undefined ? 'club-c2.1' : version
+  return options.domesticVersion === undefined ? 'club-c2.1' : options.domesticVersion===1?'club-c3b.1':version
 }
 function checkSettings(packs: Pack[], settings: Settings) {
   check(Object.keys(settings).length === packs.length && packs.every(p =>
@@ -41,9 +47,11 @@ function project(input: Inputs): State {
   const codes = unique(packs.map(p => p.competition), 'competition list')
   const cal = new Calendar({ ...input, packs })
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
-  check(options.domesticVersion === undefined || options.domesticVersion === 1, 'Unsupported domestic rules')
-  const rulesFor = (year: number) => ({ ...pilotRules(year), ...(options.domesticVersion ? domesticRules(start, year) : {}), ...options.leagues })
-  const cupRule = (code: string) => options.cups?.[code] ?? (options.domesticVersion ? cupDefinition(code, start) : undefined)
+  const c4=options.domesticVersion===2
+  const history:SeasonScores[]=[]
+  check(c4 || options.domesticVersion === undefined || options.domesticVersion === 1, 'Unsupported domestic rules')
+  const rulesFor = (year: number) => ({ ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start, year, c4) : {}), ...options.leagues })
+  const cupRule = (code: string) => options.cups?.[code] ?? (options.domesticVersion ? cupDefinition(code, start, c4) : undefined)
   const domestic = packs.filter(p => cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
   const initialWinter = start === '2026-01-01' ? 2025 : 2026
   const opening = rulesFor(initialWinter)
@@ -68,6 +76,11 @@ function project(input: Inputs): State {
 
   for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
     const rules = rulesFor(y)
+    if (c4 && start==='2026-01-01' && y>=2026 && fields.get('BEL.1')?.length!==18) {
+      // The expansion needs both fields. A closed boundary cannot create two clubs.
+      rules['BEL.1'].size=16
+      rules['BEL.2'].size=17
+    }
     for (const calendar of ['summer', 'winter'] as const) {
       const summer = calendar === 'summer'
       if (summer ? y < 2026 : date < y + '-07-01') continue
@@ -79,6 +92,7 @@ function project(input: Inputs): State {
         const e = league(cal, code, p.title, ids, y, rule, first ? p : undefined)
         leagues.set(code, e)
       }
+      if (c4) interzone(cal,leagues,rules)
       for (const [code, ids] of exchange(cal, leagues, rules, y)) {
         if (!leagues.get(code)?.deferred) fields.set(code, ids)
       }
@@ -96,8 +110,8 @@ function project(input: Inputs): State {
       const priorEditions = new Map([...previous, ...(priorSummer ?? [])])
       const conferenceInChampions = !!options.domesticVersion &&
         hasChampionsPlace(priorEditions, cal.clubs, previous.get('UEFA.co')?.champion)
-      const routes = qualify(previous, sweden, conferenceInChampions)
-      const covered = options.domesticVersion ? domesticAccess(routes, priorEditions, cal.clubs) : new Set<string>()
+      let routes:Record<string,string[]> = c4 ? {} : qualify(previous, sweden, conferenceInChampions)
+      const covered = !c4 && options.domesticVersion ? domesticAccess(routes, priorEditions, cal.clubs) : new Set<string>()
       // July packs include only qualifying draws. Never consult another
       // start to infer the missing direct entrants or Swedish finishers.
       const published = new Set(first ? continental.flatMap(p => Object.keys(p.clubs)) : [])
@@ -108,7 +122,20 @@ function project(input: Inputs): State {
         const ranked = Object.values(pack.clubs).filter(c => !taken.has(c.id) && !published.has(c.id) && (!options.domesticVersion || c.association !== 'LIE')).sort((a, b) => strength(cal.clubs[b.id]) - strength(cal.clubs[a.id]) || (a.id < b.id ? -1 : 1))
         slots.forEach((slot, i) => { if (ranked[i]) (routes[slot] ??= []).push(ranked[i].id) })
       }
-      if (continental.length === 3 && y === 2026) {
+      let seeding:Seeding|undefined
+      if (c4) {
+        seeding={scores:{},eps:[]}
+        if (first && y===2026 && (continental.length===3 || codes.includes('ENG.EFL'))) {
+          routes=julyEntries(cal.clubs,published)
+          seeding.scores=julySeeding(routes,continental)
+          seeding.eps=['ENG','ESP']
+          seeding.holder=routes['cl.direct'].find(id=>cal.clubs[id].name.includes('Paris Saint-Germain'))
+        } else if (!first) {
+          const list=pathways(cal,priorEditions,history,y)
+          routes=list.routes
+          seeding={scores:list.scores,eps:list.eps,holder:previous.get('UEFA.cl')?.champion}
+        }
+      } else if (continental.length === 3 && y === 2026) {
         if (first) {
           provisional('ENG.1', ['cl.direct', 'cl.direct', 'cl.direct', 'cl.direct', 'el.direct', 'el.direct', 'co.PM'])
           // Only later entry rounds are missing from the published draw.
@@ -124,16 +151,30 @@ function project(input: Inputs): State {
         const prior = previous.get(p.competition)
         if (!first && !prior?.complete && !prior?.deferred) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const e = rule ? definedCup(cal, p, y, field, rule, previous) :
+        const e = rule?.special ? specialCup(cal,p,y,field,previous,new Set([...Object.values(routes).flat(),...published])) : rule ? definedCup(cal, p, y, field, rule, previous) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
         leagues.set(p.competition, e)
       }
       if (options.domesticVersion) continentalPlayoffs(cal, leagues, y)
+      if (c4) {
+        const order=associationOrder(history,y+1)
+        const quota=(host:string)=>{
+          const plan=allocation(order.indexOf(host)+1)
+          return plan.slots.length+1+plan.league.length
+        }
+        splitPlayoffs(cal,leagues,y,{AUT:quota('AUT'),BEL:quota('BEL')})
+      }
       const before = cal.editions.length
-      europe(cal, y, codes, first ? continental : [], routes, covered)
+      europe(cal, y, codes, first ? continental : [], routes, covered, seeding)
       for (const e of cal.editions.slice(before)) {
-        if (y === 2026) warning(e, 'Missing prior-season domestic qualifiers approximated by starting strength.')
+        if (!c4 && y === 2026) warning(e, 'Missing prior-season domestic qualifiers approximated by starting strength.')
         leagues.set(e.competition, e)
+      }
+      const european=cal.editions.slice(before)
+      if (c4 && european.length===3 && european.every(e=>e.complete)) {
+        const results=seasonScores(y,european)
+        history.push(results)
+        european[0].coefficients=results
       }
       previous = leagues
     }
@@ -149,7 +190,7 @@ function project(input: Inputs): State {
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
-  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 1 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
+  const input = structuredClone({ packs, seed, settings, options: { domesticVersion: 2 as const, restrictReserve: true, ...options }, start: packs[0].start, date: packs[0].start, played: [], edits: {} })
   return project(input)
 }
 

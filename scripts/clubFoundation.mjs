@@ -215,7 +215,7 @@ try {
     const european=settingsFor(['UEFA.cl','UEFA.el','UEFA.co']);
     const reserve=await db.reserve(jul,european);
     const linked=change(run(jul,european),{type:'begin',reserve});
-    const end=change(linked,{type:'advance',through:'2027-06-01'});
+    const end=change(linked,{type:'advance',through:'2027-06-10'});
     for(const code in european) assert(engine.current(resume(end).snapshot.simulation.state,code).champion);
     console.log(engine.version,'determinism, replay, English & Swedish rollover, UEFA progression and save validation passed');
   }

@@ -10,7 +10,8 @@ const additional = {
   '2026-01-01':domesticRules('2026-01-01',2025),
   '2026-07-01':domesticRules('2026-07-01',2026)
 }
-export const hasFormat = (code:string,start?:Start,legacy=false)=>definitions.has(code) || !legacy && (
+export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'=false)=>definitions.has(code) ||
+  (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
   !!cupDefinition(code,start) ||
   (start ? !!additional[start][code] : Object.values(additional).some(rules=>!!rules[code])));
 
@@ -32,7 +33,7 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
   const rules=additional[start];
   const pending=Object.keys(settings);
   function link(code:string) {
-    if(!settings[code] && !extra[code] && (rules[code] || definitions.has(code))) {
+    if(!settings[code] && !extra[code] && (rules[code] || definitions.has(code) || cupDefinition(code,start))) {
       extra[code]='background';
       pending.push(code);
     }
@@ -47,6 +48,8 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
         if(division.startsWith(host+'.') && Number(division.split('.')[1])<=cup.previousTop.length) link(division);
       }
     }
+    const zone=rules[code]?.interzone;
+    if(zone) link(zone);
     const route=rules[code]?.promotion;
     if(route) link(route.to);
   }
