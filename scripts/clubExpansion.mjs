@@ -15,8 +15,9 @@ const copy=x=>JSON.parse(JSON.stringify(x))
 const key=e=>e.competition+'/'+e.season
 const legacyEstonia=process.argv.includes('--estonia-legacy')
 const estonia=legacyEstonia || process.argv.includes('--estonia')
-const extended=process.argv.includes('--2040')
-const horizon=estonia || extended?2040:process.argv.includes('--long')?2036:2029
+const horizon=estonia?2040:process.argv.includes('--2050')?2050:
+  process.argv.includes('--2040')?2040:process.argv.includes('--long')?2036:2029
+const extended=horizon>=2040
 const busy=new Set()
 // Independent checks on the projected field, even when a warning or an
 // apparently balanced exchange masked a reserve winning a compulsory drop.
@@ -38,7 +39,27 @@ function verifyMembership(e,index,incoming,next){
   if(!e.complete) return 0
   assert(!e.warnings.some(w=>/mandatory demotions|Forced relegations exceed/.test(w)),label)
   const dest=index.get(e.competition+'/'+next)
-  if(!dest?.table) return 0
+  assert(dest?.table,label+' missing next-season table')
+  if(e.competition==='EST.3'){
+    const ranks=new Map(e.table.map(r=>[r.club,r.rank]))
+    const upper=index.get('EST.2/'+e.season).table
+    const entrants=new Set(e.promoted)
+    for(const club of entrants) assert(ranks.get(club)<=4,label+' direct place below fourth')
+    const opponents=new Set()
+    const promoted=new Set(entrants)
+    for(const leg of e.fixtures.filter(f=>f.stage.startsWith('survival') && f.leg===1)){
+      assert(ranks.get(leg.home)<=6 && !entrants.has(leg.home),label+' invalid challenger')
+      assert(upper.some(r=>r.club===leg.away) && !opponents.has(leg.away),label+' invalid incumbent')
+      entrants.add(leg.home)
+      opponents.add(leg.away)
+      const second=e.fixtures.find(f=>f.firstLeg===leg.id)
+      assert(second?.home===leg.away && second.away===leg.home &&
+        [leg.home,leg.away].includes(second.winner),label+' unresolved survival tie')
+      if(second.winner===leg.home) promoted.add(leg.home)
+    }
+    assert.deepEqual(new Set(e.movements.filter(m=>m.kind==='promotion').map(m=>m.club)),promoted,label)
+    assert.equal(e.warnings.some(w=>w.includes('12.12')),entrants.size<3,label+' vacancy notice')
+  }
   const expected=new Set(e.table.map(r=>r.club))
   for(const m of e.movements) if(m.kind!=='qualification')
     assert(expected.delete(m.club),label+' duplicate or invalid departure')
@@ -315,6 +336,10 @@ try {
       }
       const step=advance(s,'2027-05-19')
       const full=advance(step,horizon+'-06-30')
+      assert.equal(full.date,horizon+'-07-01')
+      if(horizon===2050) for(const e of full.editions) for(const w of e.warnings)
+        if(/eligibility exhausted|mandatory demotions|Forced relegations|eligible replacement|eligible candidates/i.test(w))
+          console.log(start,seed,key(e),w)
       audit(full,step.editions,rules)
       if(estonia) {
         assert.equal(codes.length,280)
