@@ -10,21 +10,25 @@ import {archivedFinals,clubFormat} from './copies'
 import {CalendarPreview} from './CalendarPreview'
 import {catalog,snapshot,sourceDates} from './sources'
 import {plan,importTemplate,type Step} from './plan'
-import {limits,type Template} from './schema'
+import {limits,sharedTemplate,type Template} from './schema'
 import {simulate,nextEdition,type Season} from './simulate'
 import {archive,library,restore,deleteEdition,deleteTemplate,saveTemplate,type Archive,type Saved} from './library'
 import {Button,Choice,Tick} from './controls'
 import {Format} from './Format'
 import {Rules,Teams} from './Settings'
-import {Results} from './Results'
+import {CopyNotice,Results} from './Results'
 import './workshop.css'
 
 const tabs=['Format','Teams','Rules','Library','Results'] as const
 const message=(e:unknown)=>e instanceof Error?e.message:'Could not complete this action.'
 type Props={national?:TimelineState;timelineId?:string;club?:Timeline;close?:()=>void}
-export function Workshop({national,timelineId,club:original,close}:Props){
-  const world=useMemo(()=>national??startTimeline(()=>createCustomYearState(2026),2026),[national])
+export function Workshop({national:originalWorld,timelineId:originalId,club:original,close}:Props){
   const [club,setClub]=useState(original)
+  // A shared calendar owns both sides of a mixed field, including when
+  // selected here after opening the Workshop from the start screen.
+  const national=club?.national?.world??originalWorld
+  const timelineId=club?.national?undefined:originalId
+  const world=useMemo(()=>national??startTimeline(()=>createCustomYearState(2026),2026),[national])
   const [saves,setSaves]=useState<Summary[]>([])
   const pool=useMemo(()=>catalog(world,club),[world,club])
   const {teams}=pool
@@ -107,12 +111,12 @@ export function Workshop({national,timelineId,club:original,close}:Props){
       const saved=await saveTemplate(draft,copy?undefined:editing)
       link(saved)
       remember(copy?[...undo.slice(-29),{t,editing}]:undo.map(step=>editing&&step.editing===editing?{...step,editing:saved}:step))
-      set(draft);list(await library());status(copy?'Duplicate saved.':'Template saved.')
+      set(saved.template);list(await library());status(copy?'Duplicate saved.':'Template saved.')
     })
   }
-  function download(){
+  async function download(){
     const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(t)],{type:'application/json'}))
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(sharedTemplate(t))],{type:'application/json'}))
     a.download='competition-v1.json';a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   }
@@ -154,6 +158,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
           <button className="fm-btn" aria-pressed={advanced} onClick={()=>mode(true)}>Advanced</button>
         </div>}
       </div>
+      <CopyNotice template={editor?t:undefined} selected={club?.snapshot.simulation?.version}/>
       {busy&&<p role="status">Working…</p>}
       {note&&<p role="status">{note}</p>}
       {error&&<p role="alert">{error}</p>}
@@ -163,11 +168,14 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         {editing&&<p>Editing {editing.template.name} · Duplicate to keep the original.</p>}
         <label>Competition name<input className="fm-control" maxLength={80} value={t.name} onChange={e=>edit(d=>d.name=e.target.value)}/></label>
         {saves.length>0&&<Choice label="Club timeline" options={{'':'National teams only',...Object.fromEntries(saves.map(s=>[s.id,s.name+' · '+s.date]))}}
-          value={club?.id??''} set={id=>run(async()=>{setClub(id?await (await import('../club/saves')).resume(id):undefined)})}/>}
-        {t.copiedFrom&&<div className="cw-preview" aria-label="Copied format details">
-          <strong>Copied from {t.copiedFrom.name} · {t.copiedFrom.version}</strong>
-          <p>Omitted rules and details include {t.copiedFrom.omissions.join(', ')}.</p>
-        </div>}
+          value={club?.id??''} set={id=>run(async()=>{
+            const selected=id?await (await import('../club/saves')).resume(id):undefined
+            if(selected?.national){
+              const {validateTimeline}=await import('../save/validate')
+              validateTimeline(selected.national.world)
+            }
+            setClub(selected)
+          })}/>}
         <div aria-live="polite" className="cw-preview">
           <strong>{t.teams.length} teams · {t.stages.length} stages</strong>
           {preview.error?<p role="alert">{preview.error}</p>:<>
@@ -181,8 +189,8 @@ export function Workshop({national,timelineId,club:original,close}:Props){
           <Button primary disabled={!!preview.error} onClick={()=>run(async()=>{
             const hasNations=t.teams.some(e=>e.id.startsWith('n:'))
             const hasClubs=t.teams.some(e=>e.id.startsWith('c:'))
-            const label=hasNations&&hasClubs?source:hasClubs?club!.name+' · '+club!.date:world.scenarioName+' · '+world.currentYear
-            const origin={label,national:hasNations?timelineId:undefined,club:hasClubs?club?.id:undefined}
+            const label=hasNations&&(hasClubs||club?.national)?source:hasClubs?club!.name+' · '+club!.date:world.scenarioName+' · '+world.currentYear
+            const origin={label,national:hasNations?timelineId:undefined,club:hasClubs||club?.national?club?.id:undefined}
             await finish(preview.verified??simulate(t,snapshot(t,world,club)),origin)
           })}><Play size={14}/>Simulate</Button>
           <Button disabled={!!preview.error} onClick={()=>save()}><Save size={14}/>{editing?'Save changes':'Save template'}</Button>
@@ -192,7 +200,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <div className={'cw-row cw-tools'+(tools?' cw-open':'')}>
           <Button onClick={()=>load(starter())}>New template</Button>
           <Button disabled={!!preview.error} onClick={()=>save(true)}>Duplicate</Button>
-          <Button disabled={!!preview.error} onClick={download}><Download size={14}/>Export JSON</Button>
+          <Button disabled={!!preview.error} onClick={()=>run(download)}><Download size={14}/>Export JSON</Button>
           <Button onClick={()=>input.current?.click()}><Upload size={14}/>Import JSON</Button>
           <input type="file" accept=".json,application/json" hidden ref={input} aria-label="Import template file"
             onChange={e=>{
@@ -231,7 +239,7 @@ export function Workshop({national,timelineId,club:original,close}:Props){
         <div className="cw-row">
           {([24,32,48] as const).map(n=><Button key={n} onClick={()=>load(build('groups',Object.keys(teams).filter(id=>id.startsWith('n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,n),start,n+'-team finals'))}>{n}-team finals</Button>)}
           {nationalFormats.map(f=><Button key={f.id} onClick={()=>load(copyFinals(f,teams))}>{f.name}</Button>)}
-          {club&&pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club,start)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
+          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
         </div>
         {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>
           <option value="">Select a supported edition</option>

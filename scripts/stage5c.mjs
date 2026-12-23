@@ -78,6 +78,42 @@ try {
 
   const raw=JSON.stringify(preset('cup',4))
   for(const key of ['seed','se\\u0065d'])assert.throws(()=>importTemplate('{"'+key+'":25,'+raw.slice(1),teams),/Duplicate JSON/)
+  // Both v1 shapes are closed. Preserve display text exactly, including
+  // unfamiliar or repeated C0.7 disclosures. It must never supply rules.
+  const {sharedTemplate,omissions}=await load('workshop/schema')
+  const metadataBase=preset('cup',4)
+  const clubCopy={code:'GIB.1',season:'2026-27',version:'club-c4.1',omitted:Object.keys(omissions)}
+  const copiedFrom={name:'A'.repeat(120),version:'v'.repeat(32),omissions:Array(16).fill('界'.repeat(400))}
+  const oldCopy={...metadataBase,clubCopy}
+  const freeText={...metadataBase,copiedFrom}
+  assert.deepEqual(sharedTemplate(restore(freeText)),freeText)
+  assert.deepEqual(restore(oldCopy),oldCopy)
+  assert.deepEqual(sharedTemplate(oldCopy).copiedFrom.omissions,Object.values(omissions))
+  assert.deepEqual(sharedTemplate(metadataBase),metadataBase)
+  invalid(t=>t.clubCopy=clubCopy,/only one copy/,freeText)
+  for(const patch of [{name:''},{name:'a'.repeat(121)},{name:'x\u202ey'},{version:2},{version:'v'.repeat(33)},
+    {omissions:[]},{omissions:Array(17).fill('a')},{omissions:['a'.repeat(401)]},{omissions:['a\nb']},
+    {omissions:[null]},{omissions:[{id:'calendar'}]},{snapshot:{}},JSON.parse('{"__proto__":{}}')]){
+    invalid(t=>t.copiedFrom={...copiedFrom,...patch},/copiedFrom|unsupported/,freeText)
+  }
+  const nested=JSON.stringify(freeText).replace('"copiedFrom":{','"copiedFrom":{"n\\u0061me":"duplicate",')
+  assert.throws(()=>importTemplate(nested,teams),/Duplicate JSON/)
+  // A near-limit legacy template can still be read even if expanding all
+  // the omission labels would make a new export too large.
+  const longIds=Array.from({length:100},(_,i)=>'team'+String(i).padStart(76,'0'))
+  const largePool=Object.fromEntries(longIds.map((id,i)=>[id,{...teams[ids[i]],id}]))
+  const full={...oldCopy,teams:longIds.map((id,i)=>({id,entry:'z'+(i%10),pot:1,region:''})),
+    stages:Array.from({length:10},(_,i)=>({...stage('z'+i,'league'),draw:'manual',positions:[]}))}
+  let bytes=Buffer.byteLength(JSON.stringify(full))
+  for(const s of full.stages)for(const id of longIds){
+    if(bytes>=65400)break
+    bytes+=id.length+(s.positions.length?3:2)
+    s.positions.push(id)
+  }
+  const large=JSON.stringify(full)
+  const accepted=importTemplate(large,largePool)
+  assert.throws(()=>sharedTemplate(accepted),/64 KiB/)
+  assert.equal(JSON.stringify(accepted),large)
   invalid(t=>t.stages[0].avoid=[[ids[0],ids[0]]],/different participants/)
   invalid(t=>t.stages[0].positions=[ids[0],ids[0]],/Duplicate/)
   const parallel=preset('divisions',15)
@@ -322,7 +358,7 @@ try {
     }
     assert.deepEqual(season.results.filter(r=>r.champion).map(r=>r.id),[counts.length===1?'s1':'s2'])
     assert.equal(copy.copiedFrom.version,state.version)
-    assert.equal(copy.copiedFrom.omissions.includes('Rock Cup dependencies'),(domesticVersion??0)>=3)
+    assert.equal(copy.copiedFrom.omissions.some(line=>line.includes('Rock Cup dependencies')),(domesticVersion??0)>=3)
     assert.deepEqual(restored.copiedFrom,copy.copiedFrom)
     assert.deepEqual(simulate(restored,context),season)
     assert.deepEqual(timeline,beforeCopy)
@@ -330,7 +366,8 @@ try {
   const lithuania=JSON.parse(readFileSync('public/clubs/'+release.version+'/2026-01-01/core/LTU.4.json'))
   const lithuaniaTimeline=clubs.create('Lithuania',lithuania.start,[lithuania],{'LTU.4':'detailed'},51)
   const lithuaniaCopy=await clubFormat(catalog(national,lithuaniaTimeline).packs[0],lithuaniaTimeline,lithuaniaTimeline.date)
-  assert(lithuaniaCopy.copiedFrom.omissions.some(line=>line.includes('head-to-head wins')&&line.includes('discipline')))
+  assert(lithuaniaCopy.copiedFrom.omissions.includes('head-to-head wins'))
+  assert(lithuaniaCopy.copiedFrom.omissions.includes('disciplinary tiebreakers'))
   assert(!lithuaniaCopy.order.includes('headWins'))
   console.log('Gibraltar C2, C3B, C4 and C4.5 copies, source isolation and Lithuanian omission notices passed.')
   const previewCalendar=sourceDates(national,{snapshot:{packs:[{scheduled:[{date:start,home:'a',away:'b'}]}]}})
@@ -346,11 +383,17 @@ try {
       const context=snapshot(copy,national,timeline)
       const results=simulate(importTemplate(JSON.stringify(copy),context.teams),context).results
       assert(results.some(r=>r.champion),file)
+      if(pack.competition==='CZE.1'){
+        assert.deepEqual(results.map(r=>r.games.length),[240,15,6,15])
+        assert.equal(copy.stages[2].legs,2)
+      }
+      if(['ENG.5','SWE.1'].includes(pack.competition))assert.deepEqual(copy.order,['gd','gf'])
       copiedPacks++
       copyGames+=results.flatMap(r=>r.games).length
     }
   }
   assert.equal(copiedPacks,433)
+  assert.equal(copyGames,101491)
   console.log({copiedPacks,copyGames})
   const july='2026-07-01'
   const read=p=>JSON.parse(readFileSync('public/clubs/'+release.version+'/'+july+'/'+p+'.json'))

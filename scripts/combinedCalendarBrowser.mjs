@@ -1,3 +1,4 @@
+import {records} from './stage5cCopyBrowser.mjs';
 import assert from 'node:assert/strict';
 import {preview} from 'vite';
 import release from '../src/club/release.json' with {type:'json'};
@@ -97,6 +98,29 @@ try {
         assert.equal(clubPacks.size,70);
         assert([...clubPacks].every(path=>path.startsWith(core)));
       }
+      if(!fullScope){
+        // The national field and draft date follow the live shared timeline.
+        // A Workshop run must not advance either side of the source save.
+        const before=await page.evaluate(records);
+        await page.locator('fieldset').getByRole('button',{name:'Competition Workshop'}).first().click();
+        await page.locator('.cw-head').getByText(/2027 .* January combined test · 2027-01-01/).waitFor();
+        await click('Library');
+        await click(/^ENG\.1 ·/);
+        await page.getByRole('heading',{name:'380 fixtures',exact:true}).waitFor();
+        assert((await page.locator('.cw-dates').textContent()).startsWith('2027-01-01'));
+        await click('Teams');
+        await page.getByLabel('Team pool').selectOption('nations');
+        await page.getByLabel('Search teams').fill('France');
+        await page.locator('.cw-picker button').first().click();
+        await click('Format');
+        await click('Knockout cup');
+        await click('Simulate');
+        await click('Replay seed');
+        await page.getByText('Replay matches the saved edition.').waitFor();
+        assert.deepEqual(await page.evaluate(records),before);
+        await click('Back to simulator');
+        console.log(width+'px · Shared league copy, mixed knockout and replay left both club stores unchanged.');
+      }
       await click('National competitions');
       assert.equal(await button('National competitions').getAttribute('aria-pressed'),'true');
       await page.getByLabel('National competition',{exact:true}).waitFor();
@@ -109,6 +133,19 @@ try {
       await page.getByText('Saved · Revision 2',{exact:true}).waitFor();
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();
       await page.reload();
+      if(!fullScope){
+        // Selecting a combined save from the home screen must also switch
+        // its national year. Returning to the default must not change the save.
+        const stored=await page.evaluate(records);
+        await click('Competition Workshop');
+        const source=page.getByRole('combobox',{name:'Club timeline',exact:true});
+        await source.selectOption(stored[1][0].id);
+        await page.locator('.cw-head').getByText(/2027 .* January combined test · 2027-04-01/).waitFor();
+        await source.selectOption('');
+        await page.locator('.cw-head').getByText(/^National teams · 2026/).waitFor();
+        assert.deepEqual(await page.evaluate(records),stored);
+        await click('Back to simulator');
+      }
       await shared.click();
       await click(/^January combined test/);
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();

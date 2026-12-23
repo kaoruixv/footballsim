@@ -127,3 +127,10 @@
 @media(max-width:700px) {
   .cw summary { min-height:30px; padding-block:4px; }
 }
+
+.cw .cw-copy:empty { position: absolute; }
+.cw .cw-copy:not(:empty) {
+  padding: 10px 12px;
+  border-inline-start: 3px solid currentColor;
+  color: var(--color-amber-ink);
+}

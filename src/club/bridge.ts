@@ -5,12 +5,27 @@ import {check, validScore} from './database';
 // the adapter against the actual engine whenever either contract changes.
 import {clubEngine, pilotRules, domesticRules, cupDefinition, type State} from '../engine/club'
 export const engine:ClubEngine<State> = clubEngine;
+// Format availability must follow the saved rules even on a newer engine.
+export function rulesFamily(simulation?:Snapshot['simulation']) {
+  if (!simulation) return 'C4.5';
+  const version=simulation.state.options.domesticVersion;
+  if (version===undefined) return 'C2';
+  if (version===1) return 'C3B';
+  if (version===2) return 'C4';
+  return 'C4.5';
+}
+
 const definitions = new Set([...Object.keys(pilotRules(2026)), 'ENG.FA','ENG.EFL','UEFA.cl','UEFA.el','UEFA.co']);
 const additional = {
   '2026-01-01':domesticRules('2026-01-01',2025),
   '2026-07-01':domesticRules('2026-07-01',2026)
 }
-export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'=false)=>definitions.has(code) ||
+const c4 = {
+  '2026-01-01':domesticRules('2026-01-01',2025,true,false),
+  '2026-07-01':domesticRules('2026-07-01',2026,true,false)
+}
+export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=false)=>definitions.has(code) ||
+  (legacy==='c4' && !!start && (!!cupDefinition(code,start,true) || !!c4[start][code])) ||
   (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
   !!cupDefinition(code,start) ||
   (start ? !!additional[start][code] : Object.values(additional).some(rules=>!!rules[code])));

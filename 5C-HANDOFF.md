@@ -1,6 +1,111 @@
-# Stage 5C · Competition Workshop
+# Stage 5C — Competition Workshop
 
-Local branch `codex/stage-5c` starts at `0939534b08e862e163a643be6670243c41b43665` on `codex/club-c05-c4-5b-verified`. The new worktree is `work/stage-5c`. Keep the local C0.5 packs, badges and production build private. No release or deployment is part of this stage.
+## Integrated candidate
+
+The local branch `codex/c07-stage-5c-integration` in `work/c07-stage-5c` combines `adfef91` (C0.7 integration with the C0.9 database) and `db5fe72` (Stage 5C). The original Stage 5C branch started at `0939534`. No official domestic or UEFA definitions, match engine code or club save schemas changed in this integration.
+
+- **Rules and dates.** The Workshop uses `leagueRulesFor` with the source season, domestic version and edition overrides. A draft starts on the timeline’s live date, which can differ from the database snapshot. Selecting a shared calendar also selects and validates its national world. Workshop reports link to the shared save without advancing the calendar or writing back results, ratings or player condition.
+- **Format corrections.** Both dated CZE.1 copies use two legs in each placement semifinal and final, for six placement fixtures per edition. ENG.5 and SWE.1 follow the engine’s default goal difference and goals scored tiebreakers. These changes affect fresh copies. Existing archived editions replay their own saved stages and ranking order.
+- **Release boundaries.** The integration branch’s Vite configuration and private scripts remain in place. The default build uses the public allowlist. The private build includes only the active release under `clubs/` with its nested legacy data. Keep the prepared inputs, private build and local browser profiles out of Git.
+
+### Regression results
+
+| Area | Verified result |
+| --- | --- |
+| Workshop | 4,000 seeded templates, 663,741 matches, seven baseline digests, 683 league-phase schedules and 127 playoff sizes passed. |
+| All club copies | 245 January and 188 July packs produced 101,491 matches. All 433 packs passed complete import and archived replay in every direction between `db5fe72`, `adfef91` and this build. |
+| Shared calendars | At 320 and 1280 CSS pixels, a 2027 English league copy previewed 380 fixtures. Adding France and running a mixed knockout left both club stores unchanged. Switching sources after reload restored the correct national year. The 70-competition test advanced all three UEFA paths and reopened in April. |
+| National teams and squads | Engine, editions, replay, national timeline, mobile save and 5B management suites passed. The edition integrity run completed 273 editions with zero failures. |
+| Clubs and legacy saves | C4, C4.5, foundation, integration, expansion and both long suites passed through their respective horizons, including 2036. Both snapshots passed migration for every original release from C0.2 through C0.7. Five archived engine builds matched their resumed states through June 2029. |
+| Release and browser | Both production builds, C5A release checks, nine pinned determinism cases, performance and browser suites passed. The full save, accessibility, edition, laws, playback and table tests also passed. Chrome coverage spanned 320–1440 CSS pixels across suites. The public build had zero club files. All 11,660 private files matched the prepared C0.9 tree byte for byte. |
+
+Vite still warns about large chunks, including workers and national reference data. The release budget checks passed. The private build loads the Workshop editor separately at 21.54 kB gzip. Browser tests used headless Chrome with emulated mobile viewports. Physical-device and other-browser coverage remains open.
+
+### Reproduction
+
+Use locked dependencies and the prepared private C0.9 tree with C0.2–C0.7 legacy inputs. See the C0.9 section of [the integration QA notes](C07-INTEGRATION-QA.md). This run used a local copy of the prepared assets and dependencies. Set `PLAYWRIGHT_MODULE` and `CHROME_BIN` if Playwright and Chrome are outside the project. Run previews on loopback. Keep the historical Git objects `b913b2d`, `034aaf8`, `db5fe72` and `adfef91` available for the metadata suite. It extracts temporary source trees and cleans them up on exit.
+
+```sh
+npm run build
+npm run test:c5a:release
+npm run test:5c:public
+npm run build:private
+npm run test:5c
+npm run test:5c:metadata -- --catalogue
+npm run test:5c:metadata -- --browser
+npm run test:5c:compat
+npm run test:5c:browser
+npm run test:combined
+npm run test:combined:browser
+npm run test:combined:browser -- --full-scope
+```
+
+`test:5c:compat` now runs the integrated engine and private build directly. Use `-- --engine-only` to skip the browser. The previous external-engine argument is no longer needed. The metadata suite also advances a real C4 source through June 2027 and compares the whole state with the original engine.
+
+Run the remaining npm suites with `npm run` followed by the script name.
+
+- National and management coverage includes `test:engine`, `test:editions`, `replay`, `test:timelines`, `test:timelines:browser`, `test:5b`, `test:5b:browser`, `test:mobile` and `test:performance`.
+- Club coverage includes `test:clubs`, `test:clubs:c4`, `test:clubs:c45`, `test:clubs:expansion`, `test:clubs:long`, `test:clubs:catalogue-long` and `test:clubs:browser`.
+- C5A coverage includes `test:c5a:browser`, `test:c5a:determinism` and `test:c5a:legacy`. The last accepts five source roots in order. This run used temporary archives of `55572aa`, `49d5727`, `7d76f57`, `0939534` and `352a5bf` with the locked dependencies available.
+- For additional production browser coverage, run `node scripts/<name>Browser.mjs` with `save`, `access`, `edition`, `laws`, `playback` and `tables`.
+- Run `node scripts/clubMigration.mjs <prepared-release-directory>` once per original release, with the directory named `c0-2` through `c0-7`. Use the full original catalogues for this comparison. The compact C0.2–C0.6 runtime directories omit `index.json` and cannot serve as the reference inputs.
+
+## C0.7 copy metadata compatibility
+
+The Workshop reads both existing template v1 representations. Fresh club copies, downloaded JSON, saved drafts and newly archived editions use the C0.7 `copiedFrom` representation. Templates without copy metadata stay unchanged. The IndexedDB database `chronicle-pitch-workshop` stays at version 1. No bulk migration, new store, engine change or club save update is required.
+
+### Migration handoff for the integration owner
+
+| Stage 5C at `b913b2d` | C0.7 at `034aaf8` | Conversion on a new write |
+| --- | --- | --- |
+| `clubCopy.version` | `copiedFrom.version` | Preserve the exact engine identifier. A friendly version label is for display only. |
+| `clubCopy.code` and `clubCopy.season` | `copiedFrom.name` | Keep both values in the display name, for example `GIB.1 · 2026-27`. The code cannot contain the separator. C0.7 does not store separate code and season fields. A title alone cannot recover either value reliably. |
+| `clubCopy.omitted` | `copiedFrom.omissions` | Expand each known ID to its full English label in source order. Keep the original archive’s identifiers intact. Free text has no general inverse mapping. |
+| Existing C0.7 name, version and omission text | Same fields | Preserve the original strings, punctuation, Unicode, order and repeated entries. Never discard an unknown description, infer an ID from a partial match or split descriptions on commas. |
+
+Read and validate the original template before conversion. Reject dual metadata objects, unknown fields, invalid types, duplicate JSON property names and sizes above 64 KiB. Expanding labels can push a valid legacy draft above 64 KiB. In that case the Workshop explains the limit and leaves the original intact. Reading the old edition still works.
+
+**Replay policy.** Leave `templates`, `history` and `seasons` untouched on read. Use `copyDetails` for display only. Replay with the archived template, including its original property order, and its archived initial context. Compare the complete serialized season including the template. Do not normalize the stored edition, discard metadata during comparison, look up live teams or recompute its qualification paths from current official rules. Conversion applies only to a new write via `sharedTemplate`. A saved edit updates the chosen draft through the existing revision check. The original archived season stays unchanged.
+
+**Compatibility boundary.** The unmodified C0.7 reader still rejects raw `clubCopy` records. Use the patched Workshop to re-export a legacy template before importing it there. For a legacy archive that must remain accessible on both versions, keep its original record and use a separately verified compatible copy. The original `b913b2d` binary cannot open `copiedFrom` records. Metadata compatibility does not make newer club timeline or player databases loadable by an older club engine.
+
+### Reproducible acceptance records
+
+The tests create records from each producer’s July 2026 Gibraltar pack with eleven clubs and seed 45. The browser seeds the first two templates and their archived editions in a clean profile. The engine tests also cover both parents and this build. These checks use the real copy builders, validators and simulators.
+
+| Template and archive ID | Producer | Metadata | Expected matches |
+| --- | --- | --- | ---: |
+| `Gibraltar 5C` | `b913b2d`, C0.5 and C4 | `clubCopy` | 125 (110 regular and 15 championship) |
+| `Gibraltar C07` | `034aaf8`, C0.7 and C4.5.3 | `copiedFrom` | 135 (110 regular, 15 championship and 10 lower pool) |
+| `Gibraltar patched` | `db5fe72`, C0.5 and C4 | `copiedFrom` | 125 |
+| `Gibraltar integration` | `adfef91`, C0.9 and C4.5.3 | `copiedFrom` | 135 |
+| `Gibraltar current` | Integrated build, C0.9 and C4.5.3 | `copiedFrom` | 135 |
+
+1. Read each original template, open each archived edition and replay before selecting a source save. Require exact season equality. Reopen the library after reload.
+2. Download each template, import the download into the pinned C0.7 reader and verify its disclosures. Import both original files into the patched reader, then simulate and save new records. Require the C0.7 runtime to replay both newly saved editions exactly.
+3. Compare both original template records, history summaries and complete seasons with their pre-test copies. Compare the entire club `list` and `timelines` stores, including both source saves. All must remain identical.
+
+### Copy behavior
+
+Choose the club timeline and open **Library → Copy a format**. The editor reads the current edition’s season and the running save’s domestic rules. A preview without a simulation uses the installed engine. C2 omits the domestic catalogue, C3B uses version 1, C4 uses 2 and C4.5 uses 3, 4 or 5. C4 explicitly disables the new catalogue switch under C4.5. The adapter reads supported league, ranking and edition overrides into detached values. It never writes the club database. The competition view also keeps records-only entries such as LTU.4 and LVA.4.central from offering **Next season** in a C4 save under C4.5.
+
+**What survives a copy.** An accessible notice identifies the competition, season, source version and omitted rules. It stays with the draft, exported template, saved template and archived report. Selecting another timeline preserves edits and warns when its engine version differs. Copy again to adopt that timeline’s format. The notice describes the original adaptation. Later manual edits can change the format. Generic competition copies remain approximations. Split tables carry points and start fresh match statistics. Special final pools, nonstandard ranking rules and external qualification are outside the copied format.
+
+### Acceptance results
+
+With the 1 July 2026 C0.9 packs, seed 45 and identical participants, both the preview and played editions produced the following results.
+
+| Gibraltar National League, GIB.1 | C4 | C4.5.1, C4.5.2 and C4.5.3 |
+| --- | ---: | ---: |
+| Clubs | 11 | 11 |
+| Double round robin | 110 | 110 |
+| Championship pool, places 1–6 | 15 | 15 |
+| Lower pool, places 7–11 | 0 | 10 |
+| Total fixtures | 125 | 135 |
+
+- Both formats passed full points carry, correct pool membership, one championship trophy, JSON round-trip and deterministic replay. The C4.5 copy explicitly omits European qualification playoffs and Rock Cup dependencies. LTU.4 identifies omitted head-to-head wins and disciplinary tiebreakers. Invalid version IDs, omission codes, duplicates, extra fields and unsafe identifiers are rejected.
+- A JSON-restored C4 save advanced under C4.5 matched the original C4 engine’s entire serialized state through 29 June 2027. Separate tests exercised per-edition points and tiebreaker overrides without mutating their source.
+- Chrome at 320, 390 and 1280 CSS pixels loaded private July data, alternated between source versions, saved and reopened drafts, exported and imported JSON, simulated, replayed, reloaded and resumed the original timelines. Both complete `chronicle_pitch_clubs` stores (`list` and `timelines`) matched the initial snapshots. Tests use new isolated browser contexts.
 
 ## Using the workshop
 
@@ -57,6 +162,8 @@ The exact type and closed runtime schema live in `src/workshop/schema.ts`. Expor
 
 The following extensions preserve reads of original v1 templates and archives. Older workshop builds with a closed schema will reject definitions containing the new fields.
 
+- Optional `clubCopy` holds `code`, `season`, `version` and `omitted`. Version IDs are limited to the supported C2, C3B, C4 and C4.5 engine revisions in `copyVersions`. The nonempty omission list accepts unique keys from `omissions`. This metadata is descriptive only. It cannot select an engine, load a save or supply executable rules. Add new supported version IDs and acceptance cases together.
+- Optional `copiedFrom` contains exactly `name` (1–120 characters), `version` (1–32 characters) and `omissions` (1–16 plain text entries, each 1–400 characters). The version string is descriptive and does not select a rules engine. A template can contain either copy object or neither. New writes use this representation.
 - A path may provide `group`, a one-based source group. Omit it to compare all groups. Use one selection method per source rank. With a specific group, the rank range, skip and take refer to places within that group.
 - A stage may provide `positions`, an ordered subset of participant IDs used for manual or ranked draws. Remaining teams follow the main participant order. The optional `avoid` array accepts up to 128 unique pairs of distinct participant IDs. Restrictions apply when both teams enter the opening draw.
 - The `qualified` draw option seeds by entry path. The optional boolean `reseed` orders remaining teams by initial seed before each new seeded cup round. Omission retains the original bracket behavior and replay stream.
@@ -71,7 +178,7 @@ Equal ranks across groups use points and comparable criteria per game, then seed
 - Managed matches use the shared modern player adapter and its generated cover for unmanaged opponents. Historical national match laws, career aging, transfers, injuries in unrelated competitions and future political events are not re-simulated. Mixed Elo scales are approximate. Squad evidence stays in local saves.
 - The workshop database is per browser and origin. Conflicting writes are rejected. There is no automatic merging or cross-device sync. Only saved drafts survive closing the editor. Mobile testing used Chromium emulation. Physical devices and screen readers remain unverified.
 
-## Verification
+## Earlier verification at 78a4646
 
 Used the locked dependencies and the verified checkout’s ignored C0.5 assets locally. See `C05-C4-5B-QA.md` to prepare them. Browser scripts use a loopback production preview and the existing `PLAYWRIGHT_MODULE` and `CHROME_BIN` variables. Loopback and Chrome required execution outside the default sandbox.
 

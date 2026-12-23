@@ -19,12 +19,37 @@ export type Stage = {
   trophy:boolean; neutral:boolean; third:boolean; replay:boolean; extra:boolean; penalties:boolean
   carry:'reset'|'half'|'full'; offset:number
 }
+export const omissions = {
+  calendar:'official calendar and venue restrictions',
+  access:'official qualification and protected draws',
+  gibraltar:'European qualification playoffs and Rock Cup dependencies',
+  cup:'special cup rounds and entry rules',
+  records:'official progression (records only, using a generic league)',
+  split:'the original split format',
+  carry:'special rounding and points carry rules',
+  totals:'regular-season match statistics in split tables (points carry over)',
+  meetings:'additional round-robin meetings',
+  headWins:'head-to-head wins', discipline:'disciplinary tiebreakers',
+  rankings:'special ranking criteria', title:'title deciders', movement:'promotion and relegation rules',
+  regional:'cross-group matches and playoffs'
+}
+export const copyVersions = {
+  'club-c2.1':'C2', 'club-c3b.1':'C3B', 'club-c4.1':'C4',
+  'club-c45.1':'C4.5.1', 'club-c45.2':'C4.5.2', 'club-c45.3':'C4.5.3'
+}
+export type ClubCopy = {
+  code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
+}
+// The two v1 producers used different, mutually exclusive descriptions.
+// C0.7 text is display-only and can describe rules with no local identifier.
+export type CopiedFrom = {name:string; version:string; omissions:string[]}
 export type Template = {
+  clubCopy?:ClubCopy
+  copiedFrom?:CopiedFrom
   version:1; name:string; seed:number; start:string; interval:number; frequency:number
   teams:Entry[]; hosts:string[]; venues:string[]; neutral:boolean
   points:[number,number,number]; order:(keyof typeof criteria)[]; rated:boolean
   stages:Stage[]; swaps:Swap[]
-  copiedFrom?:{name:string;version:string;omissions:string[]}
 }
 
 type Rule = (v:unknown, path:string)=>void
@@ -53,6 +78,11 @@ function record<T>(fields:Record<keyof T,Rule>,optional:(keyof T)[]=[]):Rule {
 }
 const size=integer(1,limits.teams)
 const shape=record<Template>({
+  copiedFrom:record<CopiedFrom>({
+    name:label(120),version:label(32),omissions:list(label(400),1,16)
+  }),
+  clubCopy:record<ClubCopy>({code:key,season:label(16),version:oneOf(Object.keys(copyVersions)),
+    omitted:list(oneOf(Object.keys(omissions)),1,Object.keys(omissions).length)}),
   version:oneOf([1]),name:label(80),seed:integer(0,0xffffffff),start:label(10),interval:integer(1,30),frequency:integer(0,10),
   teams:list(record<Entry>({id:key,entry:key,pot:size,region:label(32,true)}),2,limits.teams),
   hosts:list(key,0,limits.teams),venues:list(label(60),0,64),neutral:flag,rated:flag,
@@ -64,11 +94,8 @@ const shape=record<Template>({
     reseed:flag,avoid:list(list(key,2,2),0,128),positions:list(key,0,limits.teams),
     paths:list(record<Path>({from:key,group:integer(1,64),rank:size,through:size,skip:integer(0,127),take:integer(0,128)},['group']),0,24)
   },['avoid','positions','reseed']),1,limits.stages),
-  swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11),
-  copiedFrom:record<NonNullable<Template['copiedFrom']>>({
-    name:label(120),version:label(32),omissions:list(label(400),1,16)
-  })
-},['copiedFrom'])
+  swaps:list(record<Swap>({upper:key,lower:key,count:size}),0,11)
+},['clubCopy','copiedFrom'])
 export function distinct(values:string[],label:string){
   check(new Set(values).size===values.length,'Duplicate '+label+'.')
 }
@@ -82,6 +109,8 @@ export function assertShape(value:unknown):asserts value is Template {
   distinct(t.venues.map(v=>v.trim().toLowerCase()),'venue')
   distinct(t.hosts,'host')
   distinct(t.order,'tiebreaker')
+  check(!(t.clubCopy && t.copiedFrom),'Use only one copy description, clubCopy or copiedFrom.')
+  if(t.clubCopy)distinct(t.clubCopy.omitted,'omission')
   const members=new Set(t.teams.map(e=>e.id))
   for(const s of t.stages){
     if(s.positions){
@@ -97,6 +126,26 @@ export function assertShape(value:unknown):asserts value is Template {
   check(t.neutral || (!t.hosts.length && !t.venues.length),'Choose central grounds to use hosts or named venues.')
   check(t.points[0]>t.points[1] && t.points[1]>=t.points[2],'Win points must exceed draw points. Draws cannot earn less than losses.')
 }
+function describe(copy:ClubCopy):CopiedFrom {
+  return {name:copy.code+' · '+copy.season,version:copy.version,omissions:copy.omitted.map(key=>omissions[key])}
+}
+export function copyDetails(t:Template):CopiedFrom|undefined {
+  return t.clubCopy?describe(t.clubCopy):t.copiedFrom
+}
+
+// Convert only for new writes. Decoding and replay must preserve the original
+// template, including property order, for the complete archived-season check.
+export function sharedTemplate(t:Template):Template {
+  assertShape(t)
+  if(!t.clubCopy)return t
+  const {clubCopy,...rest}=t
+  const shared={...rest,copiedFrom:describe(clubCopy)}
+  assertShape(shared)
+  check(new TextEncoder().encode(JSON.stringify(shared)).length<=limits.bytes,
+    'The copy description makes this template exceed 64 KiB. Shorten the draft before sharing.')
+  return shared
+}
+
 export function decode(raw:string):Template {
   check(new TextEncoder().encode(raw).length<=limits.bytes,'Use a template no larger than 64 KiB.')
   let value:unknown

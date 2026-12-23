@@ -1,5 +1,5 @@
 import type {Season} from './simulate'
-import type {Template} from './schema'
+import {sharedTemplate,type Template} from './schema'
 
 export type Saved = {id:string; updated:number; template:Template}
 export type Origin = {label:string; national?:string; club?:string}
@@ -44,7 +44,7 @@ export function summaries():Promise<RecordLine[]>{
 // Check the version in the same write transaction. An old tab cannot
 // replace someone else's edits or recreate a deleted template.
 export async function saveTemplate(template:Template,previous?:Saved):Promise<Saved>{
-  const next={id:previous?.id??crypto.randomUUID(),updated:Math.max(Date.now(),(previous?.updated??0)+1),template}
+  const next={id:previous?.id??crypto.randomUUID(),updated:Math.max(Date.now(),(previous?.updated??0)+1),template:sharedTemplate(template)}
   if(previous)await replace(previous,next)
   else await transaction(['templates'],true,tx=>tx.objectStore('templates').add(next))
   return next
@@ -79,7 +79,7 @@ export async function archive(season:Season,source:Origin){
     id:r.champion,name:season.final.teams[r.champion].name,stage:season.template.stages.find(s=>s.id===r.id)!.name
   }]:[])
   const summary={id:crypto.randomUUID(),updated:Date.now(),source,name,start,trophies}
-  const payload={...summary,season}
+  const payload={...summary,season:{...season,template:sharedTemplate(season.template)}}
   await transaction(['history','seasons'],true,tx=>{
     tx.objectStore('history').add(summary)
     return tx.objectStore('seasons').add(payload)
