@@ -31,6 +31,29 @@ try {
     assert(playerIds.has(id),at)
     for(const [year,pos] of Object.entries(record[2]))assert(/^\d{4}$/.test(year)&&['GK','DF','MF','FW'].includes(pos),at)
   }
+  const careerEvidence=JSON.parse(read('historical/internationalPlayerCareers.json'))
+  for(const [id,{debutYear,finalCapYear,capYears,birthDate}] of Object.entries(careerEvidence)){
+    const at='internationalPlayerCareers.json '+id
+    assert(playerIds.has(id)&&!id.startsWith('db_'),at)
+    assert(Number.isInteger(debutYear)&&debutYear>=1800,at)
+    assert(finalCapYear===undefined||(Number.isInteger(finalCapYear)&&finalCapYear>=debutYear),at)
+    assert(!birthDate||(/^\d{4}-\d{2}-\d{2}$/.test(birthDate)&&+birthDate.slice(0,4)<debutYear),at)
+    assert((capYears??[]).every((year,i,years)=>Number.isInteger(year)&&year>=debutYear&&
+      year<=(finalCapYear??Infinity)&&(i===0||year>years[i-1])),at)
+  }
+  const {getSquadForNation}=await server.ssrLoadModule('/src/engine/squads.ts')
+  const russia=n.ALL_NATION_LIST.find(team=>team.id==='russia')
+  const russia2004=getSquadForNation(russia,2004)
+  assert(russia2004.length>=23&&russia2004.every(player=>player.source==='documented'&&player.internationalCareer))
+  assert.deepEqual(russia2004.find(player=>player.id==='cls_rus_akinfeev')?.internationalCareer,{debutYear:2004,finalCapYear:2018})
+  assert(russia2004.some(player=>player.id==='wc_russia_P-04731_2002')) // Legacy estimates ended in 2003.
+  assert(russia2004.some(player=>player.id==='rus_onopko'))
+  assert(!getSquadForNation(russia,2005).some(player=>player.id==='rus_onopko'))
+  assert(!getSquadForNation(russia,2003).some(player=>player.id==='cls_rus_akinfeev'))
+  assert(!getSquadForNation(russia,2019,'WORLD_CUP').some(player=>player.id==='cls_rus_akinfeev'))
+  const argentina=n.ALL_NATION_LIST.find(team=>team.id==='argentina')
+  assert(getSquadForNation(argentina,2026).some(player=>player.id==='arg_messi'))
+  assert(!getSquadForNation(argentina,2027).some(player=>player.id==='arg_messi'))
   const draw=d.getAllCuratedFinalsDraws()[0]
   assert.throws(()=>c.validateDraw({...draw,hostIds:['unknown']},'draw.ts:4'),/draw.ts:4 hosts unknown nation/)
   for(const change of [{lat:91},{lng:NaN},{city:' '},{nationId:'bad'},{capacity:-1}])

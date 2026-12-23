@@ -45,10 +45,17 @@ export type NamePoolId =
 export type PlayerPosition = 'GK' | 'DF' | 'MF' | 'FW';
 
 export type PlayerSource = 'documented'|'reconstructed'|'placeholder'|'generated';
+export interface SeniorInternationalCareer {
+  debutYear: number;
+  finalCapYear?: number;
+}
+
 export interface HistoricalPlayer {
   source?:PlayerSource;
   birthDate?:string;
   observations?:Record<string,PlayerPosition>;
+  internationalCareer?: SeniorInternationalCareer;
+  capYears?: number[];
   olympicExclusions?:number[];
   sourceId?:string;
   id: string;
@@ -64,6 +71,7 @@ export interface HistoricalPlayer {
 export interface ActivePlayer {
   source?:PlayerSource;
   birthDate?:string;
+  internationalCareer?: SeniorInternationalCareer;
   sourceId?:string;
   overAge?:boolean;
   id: string;

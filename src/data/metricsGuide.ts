@@ -122,7 +122,7 @@ export const METRICS_GUIDE: MetricDoc[] = [
     summary:
       'Squad size varies by era. Generated players fill gaps around recorded players.',
     details: [
-      'Recorded players use eligibility windows that may be estimated (eraStart <= year <= eraEnd).',
+      'Verified senior international debut and final-cap years bound player eligibility. Incomplete records use estimated years for the missing dates.',
       'Multi-nation states and user-merged unions (e.g., Yugoslavia, USSR, Czechoslovakia, Iberian Union) automatically inherit real players from their constituentIds.',
       'Procedural players regenerate smoothly every 8-year epoch using 18 cultural name pools.',
     ],
