@@ -30,7 +30,14 @@
     "clubs:coverage": "node scripts/clubCoverage.mjs",
     "test:clubs:expansion": "node scripts/clubExpansion.mjs",
     "test:5c": "node scripts/stage5c.mjs",
-    "test:5c:browser": "node scripts/stage5cBrowser.mjs"
+    "test:5c:browser": "node scripts/stage5cBrowser.mjs",
+    "build:private": "tsc -b && vite build --mode private",
+    "preview:private": "vite preview --mode private",
+    "test:c5a:release": "node scripts/c5aRelease.mjs",
+    "bench:c5a": "node --expose-gc scripts/c5aBench.mjs",
+    "test:c5a:browser": "node scripts/c5aBrowser.mjs",
+    "test:c5a:determinism": "node --expose-gc scripts/c5aBench.mjs --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --check",
+    "test:c5a:legacy": "node scripts/c5aLegacy.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

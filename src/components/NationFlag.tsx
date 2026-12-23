@@ -3,6 +3,10 @@ import { flagEras } from '../data/flagEras';
 import { Nation } from '../types';
 import { FIFA_ISO_MAP } from '../data/flagMap';
 
+const flags=import.meta.glob<string>('/node_modules/flag-icons/flags/4x3/*.svg', {
+  query:'?url&no-inline', import:'default', eager:true,
+});
+
 interface NationFlagProps {
   nation?: Nation | null;
   year?: number;
@@ -507,11 +511,11 @@ export const NationFlag: React.FC<NationFlagProps> = ({
   }
 
   const iso = nation.id === 'great_britain' || nation.id === 'gb_united' ? 'gb' : FIFA_ISO_MAP[nation.id];
-  if (iso) {
+  const flag=flags[`/node_modules/flag-icons/flags/4x3/${iso}.svg`];
+  if (flag) {
     return (
-      <span
-        className={`fi fi-${iso} inline-block shrink-0 rounded-[2px] border border-white/15 bg-cover bg-center ${sizeClass} ${className}`}
-        style={{ width: undefined, lineHeight: 'normal' }}
+      <img alt="" src={flag} decoding="async"
+        className={`inline-block shrink-0 rounded-[2px] border border-white/15 object-cover ${sizeClass} ${className}`}
         title={nation.name}
       />
     );

@@ -222,9 +222,11 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
 }
 
 export function current(state: State, code: string) {
-  const e = state.editions.slice().reverse().find(e => e.competition === code)
-  check(e, 'No edition for ' + code)
-  return e
+  for (let i=state.editions.length-1;i>=0;i--) {
+    const edition=state.editions[i]
+    if (edition.competition===code) return edition
+  }
+  throw new Error('No edition for '+code)
 }
 export function history(state: State) {
   const latest = new Map(state.editions.map(e => [e.competition, e]))
@@ -288,7 +290,8 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')
   for (const score of Object.values(edits)) validateScore(score)
   const replay = project({ packs, seed, start, date, options, played, edits, settings: state.settings })
-  check(!replay.invalidated.length && JSON.stringify(replay.editions) === JSON.stringify(state.editions),
+  check(!replay.invalidated.length && Array.isArray(state.editions) && replay.editions.length===state.editions.length &&
+    replay.editions.every((edition,i)=>JSON.stringify(edition)===JSON.stringify(state.editions[i])),
     'Inconsistent club results or progression')
 }
 

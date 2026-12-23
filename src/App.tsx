@@ -15,14 +15,8 @@ import { entryDecisions } from './data/participation';
 import React, { useEffect, useState } from 'react';
 import { Sidebar, NavScreen } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
-import { TournamentView } from './components/TournamentView';
-import { HostVotingView } from './components/HostVotingView';
-import { TimelineView } from './components/TimelineView';
-import { WorldRankingsView } from './components/WorldRankingsView';
 import { ScenarioModal } from './components/ScenarioModal';
 import { StartPage } from './components/StartPage';
-import { NationModal } from './components/NationModal';
-import { TournamentArchiveModal } from './components/TournamentArchiveModal';
 import { UpdateLogModal } from './components/UpdateLogModal';
 import {
   CustomTournamentModal,
@@ -77,6 +71,12 @@ import { createCustomYearState } from './engine/worldBuilder';
 
 import {deferredView} from './components/deferredView';
 
+const TournamentView=deferredView(()=>import('./components/TournamentView').then(m=>m.TournamentView));
+const HostVotingView=deferredView(()=>import('./components/HostVotingView').then(m=>m.HostVotingView));
+const TimelineView=deferredView(()=>import('./components/TimelineView').then(m=>m.TimelineView));
+const WorldRankingsView=deferredView(()=>import('./components/WorldRankingsView').then(m=>m.WorldRankingsView));
+const NationModal=deferredView(()=>import('./components/NationModal').then(m=>m.NationModal));
+const TournamentArchiveModal=deferredView(()=>import('./components/TournamentArchiveModal').then(m=>m.TournamentArchiveModal));
 const WorldMapView=deferredView(()=>import('./components/WorldMapView').then(m=>m.WorldMapView));
 const MetricsGuideView=deferredView(()=>import('./components/MetricsGuideView').then(m=>m.MetricsGuideView));
 const WorldEditorView=deferredView(()=>import('./components/WorldEditorView').then(m=>m.WorldEditorView));
@@ -1225,7 +1225,7 @@ export default function App() {
         onImportJson={handleImportJson}
       />
 
-      <NationModal
+      {selectedNationId && <NationModal
         active={state.activeTournament}
         management={state.settings.management}
         configure={management=>handleUpdateSettings({management})}
@@ -1238,14 +1238,14 @@ export default function App() {
         playerRatingOffsets={state.playerRatingOffsets}
         rankingHistory={state.rankingHistory}
         onClose={() => setSelectedNationId(null)}
-      />
+      />}
 
-      <TournamentArchiveModal
+      {archiveTournament && <TournamentArchiveModal
         tournament={archiveTournament}
         nations={state.nations}
         onClose={() => setArchiveTournamentId(null)}
         onInspectNation={(id) => setSelectedNationId(id)}
-      />
+      />}
 
       <CustomTournamentModal
         open={showCustomModal}

@@ -3,8 +3,8 @@ import {readdirSync,statSync} from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const bytes=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).reduce((sum,f)=>
   sum+(f.isFile()?statSync(f.parentPath+'/'+f.name).size:0),0);
-console.log({dist:bytes('dist'),clubs:bytes('dist/clubs'),assets:bytes('dist/assets')});
-const server=await preview({preview:{host:'127.0.0.1',port:8793,strictPort:true}});
+console.log({dist:bytes('dist-private'),clubs:bytes('dist-private/clubs'),assets:bytes('dist-private/assets')});
+const server=await preview({mode:'private',preview:{host:'127.0.0.1',port:8793,strictPort:true}});
 let browser;
 try {
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
@@ -24,7 +24,7 @@ try {
     const home=await measure(t);
     const start=performance.now();
     await enable.click();
-    await p.getByText(/239 of 239/).waitFor();
+    await p.getByText(/280 of 280/).waitFor();
     const index=await measure(start);
     await p.getByRole('button',{name:/^Add ENG\.1 /}).first().click();
     await p.getByLabel('Timeline name').fill('Benchmark');

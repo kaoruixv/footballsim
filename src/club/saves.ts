@@ -121,17 +121,30 @@ export async function commit(t:Timeline) {
   const db=await open();
   try {
     return await new Promise<Timeline>((resolve,reject)=>{
-      const tx=db.transaction(['list','timelines'],'readwrite');
+      const tx=db.transaction(['list','timelines'],'readwrite',{durability:'strict'});
       const index=tx.objectStore('list');
       const next={...t,revision:t.revision+1,saved:Date.now()};
       const {kind,schema,database,snapshot,...summary}=next;
       const req=index.get(t.id);
       tx.oncomplete=()=>resolve(next);
-      tx.onabort=()=>reject(tx.error??new Error('This save changed in another tab. Reopen it from Club timelines.'));
+      let failure:unknown;
+      tx.onabort=()=>{
+        const cause=failure??tx.error;
+        if (cause instanceof DOMException && cause.name==='QuotaExceededError') {
+          reject(new Error('Club save storage is full. The last saved revision is still available.'));
+        } else reject(cause??new Error('The club save was interrupted. Retry the action.'));
+      };
       req.onsuccess=()=>{
-        if ((req.result?.revision??0)!==t.revision) return tx.abort();
-        index.put(summary);
-        tx.objectStore('timelines').put(next);
+        try {
+          if ((req.result?.revision??0)!==t.revision || (req.result && t.revision===0)) {
+            throw new Error('This save changed in another tab. Reopen it from Club timelines.');
+          }
+          index.put(summary);
+          tx.objectStore('timelines').put(next);
+        } catch(error) {
+          failure=error;
+          tx.abort();
+        }
       };
     });
   } finally {db.close()}
