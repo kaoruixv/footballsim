@@ -36,7 +36,7 @@
     "test:c5a:release": "node scripts/c5aRelease.mjs",
     "bench:c5a": "node --expose-gc scripts/c5aBench.mjs",
     "test:c5a:browser": "node scripts/c5aBrowser.mjs",
-    "test:c5a:determinism": "node --expose-gc scripts/c5aBench.mjs --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --domestic-version=2 --check",
+    "test:c5a:determinism": "node --expose-gc scripts/c5aBench.mjs --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-5 --domestic-version=2 --check && node --expose-gc scripts/c5aBench.mjs --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --database=c0-6 --domestic-version=3 --check && node --expose-gc scripts/c5aBench.mjs --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-07-01 729 --domestic-version=5 --check && node --expose-gc scripts/c5aBench.mjs . 2026-01-01 19 2028-06-30 detailed enabled --domestic-version=5 --check",
     "test:c5a:legacy": "node scripts/c5aLegacy.mjs"
   },
   "dependencies": {

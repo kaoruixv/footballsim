@@ -61,7 +61,7 @@ try {
       }
       if(edition.table) assert.equal(edition.table.reduce((n,r)=>n+r.played,0),2*p.results.filter(r=>r.counts).length);
     }
-    assert.equal(matches,start===jan?9501:3051);
+    assert.equal(matches,start===jan?10012:3311);
     console.log(start,packs.length,'packs,',matches,'cutoff-safe results');
   }
   assert(!requests.some(r=>r.includes('/detail/')));
