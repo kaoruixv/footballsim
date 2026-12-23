@@ -63,8 +63,9 @@ and results for each suite.
 
 This checklist records the baseline candidate `b87259e` and the independent
 verification of the shared-calendar change at `40e9270` detailed below.
-The [C0.9 acceptance checks](#independent-verification-of-2fbd219) are
-recorded separately against their own candidate.
+The [C0.9 calendar checks](#independent-verification-of-2fbd219) and the
+[final career-integrated checks](#career-integrated-c09-candidate) are recorded
+against their respective candidates.
 
 - [x] Reproduce the prepared C0.7 runtime and preserve C0.2–C0.6 migration inputs.
 - [x] Build both production packages and pass the public package check with the
@@ -80,6 +81,14 @@ recorded separately against their own candidate.
 - [x] Verify combined timeline creation, advance, IndexedDB reload, branch
   isolation and quota rollback in Chrome at 320 and 1280 CSS px. Cover both
   C0.7 snapshot anchors and the January 2027 run with 70 competitions.
+- [x] Pass the final regression on `a80dd0d`, including 57 checks and 20 Chrome
+  runs covering Workshop, +1 Year, and the 70-competition calendar.
+- [x] Check all 11,341 career records by evidence category, with focused checks
+  for final-cap boundaries, documented exceptions, aliases and suspensions.
+- [x] Open and continue a combined `a2dd5c0` save with its IDs and 326 played
+  fixtures intact. Replay both calendars on `a80dd0d` and verify reload.
+- [x] Match all nine legacy club replay pins and verify both production builds
+  and the public/private asset boundary on the career-integrated candidate.
 - [ ] Obtain clearance before redistributing the private club database and crest
   assets publicly.
 
@@ -206,28 +215,47 @@ profiles on loopback.
   and crest payloads were available only in the private preview. The
   standalone C0.7 asset root was excluded from both builds.
 
-## Next local candidate — national careers on C0.9
+## Career-integrated C0.9 candidate
 
-The national-career delta is a separate candidate. Use the shared-calendar
-checks on C0.7 and C0.9 as replay baselines.
+The final regression tested `a80dd0d5e60ae721b05d817a8fc6344bd8e5f9f0` on
+`codex/c09-careers-0737`. It includes career commits `2fb7d87` from
+`7a5f35e` and `a80dd0d` from `bdc0ea8` over the verified `a2dd5c0`
+Workshop and shared-calendar base. Both builds used the same prepared C0.9
+data. The [career QA receipt](C09-CAREERS-FINAL-QA.md) records 57 passed
+checks, including 20 Chrome runs, with exact commands and log paths. The
+[Workshop baseline receipt](C09-WORKSHOP-FINAL-QA.md) records the checks at
+`a2dd5c0`.
 
-### Inputs and order
+| Career evidence | Records |
+| --- | ---: |
+| Verified debut and final cap | 8,251 |
+| Debut with open end | 2,821 |
+| Uncapped for the association | 151 |
+| Estimated window without verified debut | 118 |
+| **Total non-placeholder records** | **11,341** |
 
-| Input | Verified location | Candidate status |
-| --- | --- | --- |
-| C0.7 integrated runtime and browser acceptance | `fe6e2a4` on `codex/c07-latest-integration` (tested code `b87259e`) | Already present; preserve as rollback and replay reference |
-| Shared calendar | `40e9270` on `codex/c07-latest-integration`, from `7de1f2f` | Integrated and verified with C0.7 |
-| National careers | `7a5f35e` on `codex/national-player-careers` | Latest delta pending; predecessor `4883310` is already present as cherry-pick `8f99db6` |
-| C0.9 database | `../club-c0-9/FootballSim-C0.9-UEFA-2026.zip`, `VALIDATION.json` and private staged runtime | Integrated locally and verified with the shared calendar |
+- A combined save created by `a2dd5c0` reopened in the same IndexedDB
+  profile. Continuing it preserved the timeline ID, database and engine
+  labels, and every stored match payload for the 10 played club fixtures
+  and 316 played national fixtures. The club continuation matched the base.
+  Candidate replays matched each other in both calendars, including after
+  reload.
+- Future national selections and scores changed with the revised career
+  evidence. For example, Burundi's 2026 lineup used Bonfils-Caleb Bimenyimana
+  in the candidate after Saido Berahino's final cap was recorded as 2025.
+  These future fixtures replayed deterministically on the candidate.
+  All nine pinned club digests matched the baseline.
+- The three national Workshop copies produced 30, 112 and 16 fixtures,
+  and both Gibraltar archive formats replayed. The `+1Y` test completed
+  the saved World Cup once, and the 70-competition shared calendar reopened
+  after advancing to April.
+- Both production builds passed. The public package contained zero club
+  files and served none of the sampled private payloads. The private
+  package matched the staged C0.9 runtime and its nested legacy data.
 
-Use the existing `codex/c07-latest-integration` worktree (`work/qa-cycle7`).
-Keep `fe6e2a4` as the immutable accepted rollback point. When authorized to
-prepare the next candidate, cherry-pick **only** `7a5f35e` with `-x`. Reconcile shared
-type changes, preserving calendar fields and national eligibility/provenance.
-Cherry-picking keeps the national-career branch's unrelated ancestry out of the
-candidate. Run the combined-calendar and national-career suites on the pinned
-private C0.9 runtime under the same engine rule versions. Record the candidate
-commit, data fingerprints and test receipt here. Keep the candidate local.
+The final run covers Chrome desktop and mobile emulation. Native Safari,
+physical devices, screen readers, and independent re-sourcing of every
+career record remain outside this receipt.
 
 ### C0.8 upgrade decision
 
@@ -277,7 +305,7 @@ preview. Do not present the selected date as a historical data cutoff.
 The handoff shares a date and commits both worlds together; it does not
 implement a transfer market or establish a new seasonal Elo-update policy.
 
-Run these gates on the next candidate that includes the national-career delta:
+Use these regression gates when retesting a career-integrated candidate:
 
 1. **Combined calendar** — `npm run test:combined`; exact Jan/July anchors,
    June/July boundary selection, non-anchor date, January 2027 simulated
@@ -302,8 +330,8 @@ Run these gates on the next candidate that includes the national-career delta:
    (125/135 fixtures). Preserve all original C0.5, C0.6 and C0.7 pinned replay
    workloads with explicit database/ruleset selectors; C0.9 needs independent
    reference runs for new pins, not a blanket replacement of previous digests.
-   Run `npm run test:c5a:determinism` and `npm run test:c5a:legacy` after extending
-   the version-aware harness. Run `scripts/clubMigration.mjs` against each
+   Run `npm run test:c5a:determinism` and `npm run test:c5a:legacy` with the
+   version-aware harness. Run `scripts/clubMigration.mjs` against each
    preserved C0.2–C0.7 staged runtime (C0.8 if required), including linked
    reserve inputs and a C0.7 preview loaded under the new release. Resume
    already-started club and national timelines, import/export and advance an
@@ -325,5 +353,4 @@ Run these gates on the next candidate that includes the national-career delta:
    sandbox is not a pass; use the independently permitted local runner used
    for C0.7. Log exact candidate commit and runtime fingerprints.
 
-These gates apply to the candidate that includes the national-career delta.
-The C0.9 database and January 2027 checks are recorded above.
+The candidate-specific C0.9 results above identify the checks run and their coverage.
