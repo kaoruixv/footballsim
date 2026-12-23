@@ -1,4 +1,4 @@
-// Optional cross-release check against the prepared C0.2, C0.3, C0.4 or C0.5 directory.
+// Optional cross-release check against the prepared C0.2, C0.3, C0.4, C0.5 or C0.6 directory.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {basename,join} from 'node:path';
@@ -28,7 +28,18 @@ try {
     preview.database=version;
     const baseline={
       load:async(_,settings)=>Object.keys(settings).sort().map(code=>read('core/'+code)),
-      reserve:async()=>read('reserve').clubs
+      reserve:async(_,settings)=>{
+        const original=read('reserve').clubs;
+        if(version!=='c0-6') return original;
+        const clubs=new Map(original.map(c=>[c.id,c]));
+        const extras=['ENG.1','SWE.1',...(start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2'])].filter(code=>!settings[code]).sort();
+        for(const code of extras){
+          const pack=read('core/'+code);
+          for(const c of Object.values(pack.clubs)) if(pack.tier===1||c.association==='LIE'||/Torreense|Karviná/.test(c.name))
+            clubs.set(c.id,c.elo===null?{...c,estimate:pack.estimates?.[c.id]}:c);
+        }
+        return [...clubs.values()];
+      }
     };
     const expected=await saves.startSimulation(preview,baseline);
     const actual=await saves.startSimulation(preview,db);
