@@ -1,6 +1,7 @@
 import {simulationRandom} from './simulationContext';
 import type {Match,Nation} from '../types';
 
+export const leagueTarget=(size:number)=>Math.min(size-1,6);
 export const leagueCutoff=(size:number)=>size>=96?64:size>=48?32:size>=24?16:size>=12?8:4;
 
 // Only whole, conflict-free rounds can be selected. Among equally long draws
@@ -11,7 +12,7 @@ export function fixedLeague(teams:Nation[],blocked:(a:string,b:string)=>boolean)
     throw new Error('The fixed league needs an even field of at least four distinct teams.');
   type Round=[number,number][];
   let best:Round[]=[],cost=Infinity;
-  const target=Math.min(n-1,6);
+  const target=leagueTarget(n);
   const indices=teams.map((_,i)=>i);
   for(let attempt=0;attempt<48;attempt++){
     const circle=[...indices];

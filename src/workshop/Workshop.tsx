@@ -5,7 +5,7 @@ import type {Timeline,Summary} from '../club/saves'
 import {createCustomYearState} from '../engine/worldBuilder'
 import {startTimeline} from '../engine/simulationContext'
 import {STARTER_CUSTOM_TEMPLATES} from '../components/CustomTournamentModal'
-import {build,copyFinals} from './presets'
+import {build,copyFinals,nationalField} from './presets'
 import {archivedFinals,clubFormat} from './copies'
 import {CalendarPreview} from './CalendarPreview'
 import {catalog,snapshot,sourceDates} from './sources'
@@ -235,10 +235,12 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
     {tab==='Library'&&<>
       <div className="cw-section">
         <h3>Copy a format</h3>
-        <p>Start a new draft from the highest-rated eligible teams. Copies cover the finals format only. League copies use supported ranking rules and splits. Cup copies use standard brackets. Official exceptions and dates are omitted.</p>
+        <p>National copies reserve manual hosts, then fill places by eligible team rating. They use Workshop draws and dates. Qualifiers, regional quotas, host votes and official pairing restrictions are omitted. Club copies use supported ranking rules, splits and standard brackets.</p>
         <div className="cw-row">
-          {([24,32,48] as const).map(n=><Button key={n} onClick={()=>load(build('groups',Object.keys(teams).filter(id=>id.startsWith('n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,n),start,n+'-team finals'))}>{n}-team finals</Button>)}
-          {nationalFormats.map(f=><Button key={f.id} onClick={()=>load(copyFinals(f,teams))}>{f.name}</Button>)}
+          {([24,32,48] as const).map(n=><Button key={n} onClick={()=>run(async()=>{
+            load(build('groups',nationalField(world,Number(start.slice(0,4)),n),start,n+'-team finals'))
+          })}>{n}-team finals</Button>)}
+          {nationalFormats.map(f=><Button key={f.id} onClick={()=>run(async()=>load(copyFinals(f,world)))}>{f.name}</Button>)}
           {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
         </div>
         {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>

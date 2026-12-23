@@ -12880,14 +12880,13 @@ export function redrawFinalsGroups(
   };
 }
 
-export function createCustomTournamentFromTemplate(
+// Reuse the national field rules without running a host vote, draw or simulation.
+export function eligibleCustomNations(
   year: number,
-  template: CustomTournamentTemplate,
+  template: Pick<CustomTournamentTemplate, 'eligibilityMode' | 'allowedConfederations' | 'customNationIds'>,
   nations: Record<string, Nation>,
-  settings: SimSettings,
-  completedTournaments: Tournament[] = [],
-  onError?: (message:string)=>void
-): Tournament | null {
+  settings: SimSettings
+): Nation[] {
   const ignoreBans = Boolean(settings.ignoreHistoricalBans);
   const allActive = Object.values(nations)
     .filter((n) => n.active && n.id !== 'great_britain' && (ignoreBans || !n.bannedUntilYear || n.bannedUntilYear <= year))
@@ -12901,7 +12900,18 @@ export function createCustomTournamentFromTemplate(
     const idSet = new Set(template.customNationIds ?? []);
     eligible = allActive.filter((n) => idSet.has(n.id));
   }
+  return eligible;
+}
 
+export function createCustomTournamentFromTemplate(
+  year: number,
+  template: CustomTournamentTemplate,
+  nations: Record<string, Nation>,
+  settings: SimSettings,
+  completedTournaments: Tournament[] = [],
+  onError?: (message:string)=>void
+): Tournament | null {
+  const eligible = eligibleCustomNations(year,template,nations,settings);
   const fail=(reason:string)=>{onError?.(reason);return null;};
   const size=template.teamCount;
   if (![4,8,12,16,24,32,48,64,96,128].includes(size) || eligible.length < size)

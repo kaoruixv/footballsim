@@ -1,8 +1,9 @@
 import release from '../src/club/release.json' with {type:'json'}
 // Run against the default production build with private inputs present.
 import assert from 'node:assert/strict'
-import {existsSync,readdirSync} from 'node:fs'
-import {preview} from 'vite'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {createServer,preview} from 'vite'
+import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 
 const clubs='clubs/'+release.version+'/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
@@ -11,6 +12,68 @@ assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets',
 for(const path of readdirSync('dist',{recursive:true})){
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
 }
+async function nationalCopies(browser,base){
+  const vite=await createServer({configFile:false,server:{middlewareMode:true,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},appType:'custom'})
+  let world
+  try{world=await nationalWorld(name=>vite.ssrLoadModule('/src/'+name+'.ts'))}
+  finally{await vite.close()}
+  for(const width of [320,1280]){
+    const mobile=width===320
+    const page=await browser.newPage({viewport:{width,height:910},isMobile:mobile,hasTouch:mobile})
+    page.setDefaultTimeout(12000)
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.route('**/*',r=>{
+      const url=r.request().url()
+      if(url.includes('/clubs/'))errors.push(url)
+      return url.startsWith(base)?r.continue():r.abort()
+    })
+    const button=name=>page.getByRole('button',{name,exact:true}).first()
+    const click=name=>mobile?button(name).tap():button(name).click()
+    await page.goto(base)
+    await page.getByTitle('Save and recovery').waitFor()
+    await page.locator('input[type=file]').first().setInputFiles({
+      name:'national.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(world))
+    })
+    await click('Open timeline')
+    await page.locator('dialog[aria-label="Save and recovery"]').waitFor({state:'hidden'})
+    const format=page.getByRole('dialog',{name:/ format$/}).first()
+    await format.waitFor()
+    await page.keyboard.press('Escape')
+    await format.waitFor({state:'hidden'})
+    if(mobile)await click('Menu')
+    await click('Competition Workshop')
+    for(const test of cases){
+      const name='QA '+test.teamCount
+      const total=test.matches.reduce((sum,n)=>sum+n,0)
+      await click('Library')
+      await click(name)
+      await page.getByRole('heading',{name:total+' fixtures',exact:true}).waitFor()
+      assert(await button('Simulate').isEnabled())
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+      if(await button('Export JSON').isHidden())await click('Template tools')
+      const download=page.waitForEvent('download')
+      await click('Export JSON')
+      const path=await (await download).path()
+      checkDefinition(JSON.parse(readFileSync(path,'utf8')),test)
+      // Clear the draft so a failed import cannot pass by simulating the copy.
+      await click('New template')
+      await page.getByLabel('Competition name').fill('Before import')
+      await page.getByLabel('Import template file').setInputFiles(path)
+      await page.getByRole('heading',{name:total+' fixtures',exact:true}).waitFor()
+      assert.equal(await page.getByLabel('Competition name').inputValue(),name+' · Copy')
+      await click('Simulate')
+      await page.getByText(new RegExp('^'+total+' matches ·')).waitFor()
+      await click('Replay seed')
+      await page.getByText('Replay matches the saved edition.').waitFor()
+    }
+    assert.deepEqual(errors,[])
+    await page.context().close()
+    console.log(width,'px · three national copies, eligibility, hosts, export, import, simulation and replay passed')
+  }
+}
+
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 let browser
 const server=await preview({preview:{host:'127.0.0.1',port:8798,strictPort:true}})
@@ -41,4 +104,5 @@ try {
   assert.deepEqual(errors,[])
   assert.deepEqual(requests,[])
   console.log('Public build excludes club files, serves no private JSON and supports national Workshop replay.')
+  await nationalCopies(browser,base)
 }finally{await browser?.close();server.httpServer.close()}

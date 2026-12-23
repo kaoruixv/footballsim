@@ -1,6 +1,8 @@
 import {entry,path,stage,type Template} from './schema'
-import type {CustomTournamentTemplate} from '../types'
-import type {Pool} from './plan'
+import type {CustomTournamentTemplate,TimelineState} from '../types'
+import {eligibleCustomNations} from '../engine/simulator'
+import {leagueCutoff,leagueTarget} from '../engine/fixedLeague'
+import {check} from '../engine/club/match'
 
 export const recipes={
   groups:'Groups & knockout',cup:'Knockout cup',league:'Round robin',phase:'League phase & playoffs',
@@ -68,20 +70,65 @@ export function build(recipe:Recipe,ids:string[],start:string,name:string=recipe
   return t
 }
 
-export function copyFinals(source:CustomTournamentTemplate,pool:Pool){
-  const ids=Object.keys(pool).filter(id=>id.startsWith('n:')&&(
-    source.eligibilityMode==='ALL_FIFA'||(source.eligibilityMode==='CUSTOM_NATIONS'?
-    source.customNationIds?.includes(id.slice(2)):source.allowedConfederations?.some(c=>c===pool[id].association))))
-    .sort((a,b)=>pool[b].elo-pool[a].elo).slice(0,source.teamCount)
-  const recipe=source.finalsFormat==='SWISS_LEAGUE'?'phase':source.finalsFormat==='STRAIGHT_KNOCKOUT'?'cup':'groups'
-  const t=build(recipe,ids,source.firstYear+'-06-01',source.name.slice(0,72)+' · Copy')
-  if(recipe==='groups'&&source.groupSize&&source.groupSize!==4){
-    t.stages[0].groups=Math.ceil(ids.length/source.groupSize)
-    t.stages[1].paths=[path('s1',1,2)]
-  }
+// Limit eligibility to the initial selection. The Teams editor can still
+// add any active nation to an alternate-history or mixed competition.
+export function nationalField(world:TimelineState,year:number,size:number,source?:CustomTournamentTemplate){
+  const eligible=eligibleCustomNations(year,source??{eligibilityMode:'ALL_FIFA'},world.nations,world.settings)
+  const manual=source?.hostMode==='MANUAL'
+  const hosts=manual?source.manualHostIds??[]:[]
+  const reserved=new Set(hosts)
+  check(!manual||hosts.length>0&&hosts.length<size&&hosts.length===reserved.size,
+    'Choose distinct manual hosts and leave room for other teams.')
+  for(const id of hosts)check(eligible.some(n=>n.id===id),
+    (world.nations[id]?.name??id)+' is not an eligible host in '+year+'. Check the source timeline and host selection.')
+  check(eligible.length>=size,'Only '+eligible.length+' teams are eligible in '+year+'. This format needs '+size+'.')
+  const field=[...eligible.filter(n=>reserved.has(n.id)),...eligible.filter(n=>!reserved.has(n.id))]
+  return field.slice(0,size).map(n=>'n:'+n.id)
+}
+
+export function copyFinals(source:CustomTournamentTemplate,world:TimelineState){
+  const ids=nationalField(world,source.firstYear,source.teamCount,source)
+  const t=build('cup',ids,source.firstYear+'-06-01',source.name.slice(0,72)+' · Copy')
   t.frequency=source.cycleYears??0
-  t.rated=source.affectRatings!==false
-  t.hosts=(source.manualHostIds??[]).map(id=>'n:'+id).filter(id=>ids.includes(id))
+  t.rated=source.affectRatings===true
+  if(source.hostMode==='MANUAL')t.hosts=source.manualHostIds!.map(id=>'n:'+id)
+  const cup=t.stages[0]
+  cup.third=true
+  if(source.finalsFormat==='STRAIGHT_KNOCKOUT')return t
+
+  cup.id='s2'
+  cup.name='Knockout'
+  cup.draw='qualified'
+  if(source.finalsFormat==='SWISS_LEAGUE'){
+    const phase=stage('s1','phase')
+    phase.draw='random'
+    phase.games=leagueTarget(ids.length)
+    cup.paths=[path(phase.id,1,leagueCutoff(ids.length))]
+    t.stages=[phase,cup]
+    return t
+  }
+
+  const groupSize=source.groupSize??4
+  const groups=stage('s1','groups','Group stage')
+  groups.groups=ids.length/groupSize
+  check(Number.isInteger(groups.groups),'Choose a group size that divides the field evenly.')
+  if(groups.groups===1){
+    // There are no semifinal losers. The table supplies both medal games.
+    const bronze=stage('s2','cup','Third place',[path(groups.id,3,4)])
+    bronze.trophy=false
+    cup.id='s3'
+    cup.name='Final'
+    cup.third=false
+    cup.paths=[path(groups.id,1,2)]
+    t.stages=[groups,bronze,cup]
+  }else{
+    const perGroup=groups.groups===16&&groupSize>=6?4:2
+    const automatic=groups.groups*perGroup
+    const wildcards=2**Math.ceil(Math.log2(automatic))-automatic
+    cup.paths=[path(groups.id,1,perGroup)]
+    if(wildcards)cup.paths.push(path(groups.id,perGroup+1,perGroup+1,wildcards))
+    t.stages=[groups,cup]
+  }
   return t
 }
 

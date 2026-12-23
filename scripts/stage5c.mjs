@@ -1,3 +1,4 @@
+import {checkNationalCopies} from './stage5cNational.mjs'
 import release from '../src/club/release.json' with {type:'json'}
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -408,4 +409,5 @@ try {
   assert.equal(JSON.stringify(trained),beforePlay)
   console.log('Archived finals, club copies and managed club snapshot passed.')
   console.log('Mixed field, managed lineup, isolation, save and deterministic replay passed.')
+  await checkNationalCopies(load)
 }finally{await server.close()}
