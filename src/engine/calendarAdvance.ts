@@ -1,11 +1,13 @@
+import {simulationId,runSeason,withWorld,continueTimeline} from './simulationContext';
+import {recordEdition} from './timelineCommands';
 import {recordRankingYear} from './rankingHistory';
 import type {TimelineState,CompetitionType} from '../types';
 import {competitionMode} from './competitionFormats';
 import {wartimeCancellation} from './wartime';
 import {editionKey} from './editionCalendar';
 import {getScheduledActivitiesForYear,isCompetitionEnabledInSettings,resolveWorldCupSizeForYear} from './schedule';
-import {computeAnnualPlayerRatingUpdates,setActivePlayerRatingOffsets} from './squads';
-import {createCustomTournamentFromTemplate,runFixtures,creditTitle,applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear,getTournamentHostIds} from './simulator';
+import {computeAnnualPlayerRatingUpdates} from './squads';
+import {createCustomTournamentFromTemplate,completeEdition,applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear} from './simulator';
 
 export const processEventsUpToYear = (draft: TimelineState, targetYear: number): TimelineState => {
   const previousYear = draft.lastDriftYear ?? draft.currentYear;
@@ -48,7 +50,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
     const extra =
       synced.newlyJoined.length > 6 ? ` +${synced.newlyJoined.length - 6} more` : '';
     chronicle.push({
-      id: `fifa_join_${targetYear}_${Date.now()}`,
+      id: `fifa_join_${targetYear}_${simulationId()}`,
       year: targetYear,
       kind: 'MILESTONE',
       title: `${synced.newlyJoined.length} Nation${synced.newlyJoined.length > 1 ? 's' : ''} Join FIFA`,
@@ -77,7 +79,7 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
         playerRatingOffsets
       );
     }
-    setActivePlayerRatingOffsets(playerRatingOffsets);
+
   }
 
   return { ...draft, rankingHistory, nations, events, chronicle, lastDriftYear: targetYear, playerRatingOffsets,ratingBaseline };
@@ -111,32 +113,45 @@ export function advanceSeason(input:TimelineState){
   const y=input.currentYear;
   if(input.activeTournament||input.ongoingTournaments?.length||!input.forward||y>=input.forward.end)
     throw new Error('Cannot advance this timeline.');
-  const next=simulateCalendarYear(input,input.forward.allEnabled);
+  const next=runSeason(input,()=>simulateCalendarYear(input,input.forward?.allEnabled));
   return {...next,forward:next.currentYear===input.forward.end?undefined:input.forward};
 }
 
 export function simulateCalendarYear(input:TimelineState, allEnabled=false):TimelineState {
-  const y=input.currentYear;
-  let cur=processEventsUpToYear(input,y);
-  for(const activity of calendarPlan(cur,y,allEnabled,input.forward?.background)){
-    if(activity.reason) continue;
+  return continueTimeline(input,prev=>{
+    const y=prev.currentYear;
+    const cur=processEventsUpToYear(prev,y);
+    return withWorld(cur,()=>runCalendar(cur,y,allEnabled));
+  });
+}
+
+export function simulateBackgroundYears(draft:TimelineState,fromYear:number,toYearInclusive:number){
+  let cur=draft;
+  for(let y=fromYear;y<=toYearInclusive;y++){
+    cur=processEventsUpToYear({...cur,currentYear:y},y);
+    if(cur.settings.autoSimDisabledToArchive!==false)
+      cur=withWorld(cur,()=>runCalendar(cur,y,false,true));
+  }
+  return cur;
+}
+
+function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnly=false){
+
+  for(const activity of calendarPlan(cur,y,allEnabled,backgroundOnly?true:cur.forward?.background)){
+    if(activity.reason || backgroundOnly && activity.enabled) continue;
     const comp=activity.type;
     const enabledInCal=isCompetitionEnabledInSettings(comp,cur.settings);
     const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
     const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
     const explicitSz =
-      comp === 'WORLD_CUP'
+      !backgroundOnly && comp === 'WORLD_CUP'
         ? resolveWorldCupSizeForYear(y, activeCount, cur.settings)
         : undefined;
     const template=cur.customTemplates?.find(x=>x.id===activity.customTemplateId);
     function custom(){
       if(!template) return null;
       const t=createCustomTournamentFromTemplate(y,template,cur.nations,cur.settings,cur.tournaments);
-      if(!t) return null;
-      const {updatedTournament:tournament,updatedNations}=runFixtures(t,cur.nations,cur.settings,{mode:'instant',history:cur.tournaments});
-      if(tournament.status!=='FINISHED') return null;
-      creditTitle(tournament,updatedNations);
-      return {tournament,updatedNations};
+      return completeEdition(t,cur.nations,cur.settings,cur.tournaments);
     }
     const res = comp==='CUSTOM'?custom():runFullTournamentInstant(
       y,
@@ -152,34 +167,12 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false):Time
       cur.tournaments,activity.editionId
     );
     if(!res){
+      if(backgroundOnly) continue;
       cur={...cur,chronicle:[...cur.chronicle,{id:'skip_'+activity.key,year:y,kind:'MILESTONE',
         title:(activity.customName??comp)+' skipped',summary:'No complete tournament could be generated with the available field and rules.'}]};
       continue;
     }
-    cur = {
-        ...cur,
-        nations: res.updatedNations,
-        tournaments: [...cur.tournaments, res.tournament],
-        chronicle: enabledInCal
-          ? [
-              ...cur.chronicle,
-              {
-                id: `t_log_${res.tournament.id}`,
-                year: res.tournament.year,
-                kind: 'TOURNAMENT',
-                title: res.tournament.name,
-                summary: res.tournament.headline,
-                tournamentId: res.tournament.id,
-                competitionType: res.tournament.type,
-                championId: res.tournament.championId ?? undefined,
-                runnerUpId: res.tournament.runnerUpId ?? undefined,
-                hostId: res.tournament.hostId,
-                hostIds: getTournamentHostIds(res.tournament),
-                highlights: res.tournament.highlights,
-              },
-            ]
-          : cur.chronicle,
-      };
+    cur=recordEdition(cur,res.tournament,res.updatedNations,enabledInCal);
   }
-  return processEventsUpToYear({...cur,currentYear:y+1},y+1);
+  return backgroundOnly?cur:processEventsUpToYear({...cur,currentYear:y+1},y+1);
 }

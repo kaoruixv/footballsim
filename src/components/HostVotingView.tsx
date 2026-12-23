@@ -6,13 +6,13 @@ import { COMPETITION_META, getEligibleNations } from '../engine/simulator';
 import { getNextCompetitionYear, isCompetitionScheduledInYear } from '../engine/schedule';
 import { getHistoricalHostIds } from '../data/historicalHosts';
 import { getHostVenueRequirements } from '../data/stadiums';
-import { runHostVote, qualifiesHostBid } from '../engine/hostVoting';
+import { qualifiesHostBid } from '../engine/hostVoting';
 import { NationFlag } from './NationFlag';
 
 interface HostVotingViewProps {
   state: TimelineState;
   latestVote: HostVoteResult | null;
-  onVoteComplete: (vote: HostVoteResult) => void;
+  onVoteComplete: (competition:CompetitionType,bids?:string[]) => HostVoteResult|null;
   onUpdateDrift: (drift: number) => void;
   onLaunchTournamentWithHost: (type: CompetitionType, hostIdOrIds: string | string[]) => void;
 }
@@ -30,7 +30,7 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
   const [candSearch, setCandSearch] = useState('');
 
   const eligible = getEligibleNations(state.nations, competition, state.currentYear, [], false, state.settings.ignoreWw2Pause)
-    .filter(n => qualifiesHostBid([n.id],competition,state.currentYear,state.nations));
+    .filter(n => qualifiesHostBid([n.id],competition,state.currentYear,state.nations,undefined,state.customStadiums??[]));
   const eligibleIdSet = new Set(eligible.map((n) => n.id));
   const validCustomBids = customBids.filter((id) => eligibleIdSet.has(id));
   const filteredCandidates = eligible
@@ -55,17 +55,8 @@ export const HostVotingView: React.FC<HostVotingViewProps> = ({
   };
 
   const handleHoldVote = () => {
-    const recentHosts = state.tournaments.slice(-4).map((t) => t.hostId);
-    const result = runHostVote(
-      state.currentYear,
-      competition,
-      state.nations,
-      recentHosts,
-      state.settings.historicalDrift,
-      validCustomBids.length > 0 ? validCustomBids : undefined, undefined, state.settings.ignoreWw2Pause
-    );
+    const result=onVoteComplete(competition,validCustomBids.length?validCustomBids:undefined);
     setVoteMessage(result ? '' : 'No qualified bids for this edition.');
-    if (result) onVoteComplete(result);
   };
 
   return (

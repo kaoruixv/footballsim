@@ -1,3 +1,4 @@
+import {validateDraw,requireNation} from './catalogue';
 import { CompetitionType } from '../types';
 import {
   HistoricalDrawSpec,
@@ -8,7 +9,7 @@ import {
   HistoricalQualZoneSpec,
 } from './historical/types';
 import { WORLD_CUP_QUALIFYING_DRAWS } from './historical/worldCupQualifiers';
-import { EURO_QUALIFYING_DRAWS } from './historical/euroQualifiers';
+import { EURO_2028_QUARTERS, EURO_QUALIFYING_DRAWS } from './historical/euroQualifiers';
 import {
   CONTINENTAL_FINALS_DRAWS,
   CONTINENTAL_QUALIFYING_DRAWS,
@@ -800,6 +801,25 @@ const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
   ...EXTRA_CONTINENTAL_FINALS_DRAWS,
   ...REGIONAL_FINALS_DRAWS,
 ];
+
+// Report the source collection and one-based record, including indirect slots.
+const sources:[string,HistoricalDrawSpec[]][]=[
+  ['worldCupQualifiers',WORLD_CUP_QUALIFYING_DRAWS],
+  ['euroQualifiers',EURO_QUALIFYING_DRAWS],
+  ['continentalDraws',CONTINENTAL_QUALIFYING_DRAWS],
+  ['continentalDraws',CONTINENTAL_FINALS_DRAWS],
+  ['extraContinentalDraws',EXTRA_CONTINENTAL_QUALIFYING_DRAWS],
+  ['extraContinentalDraws',EXTRA_CONTINENTAL_FINALS_DRAWS],
+  ['regionalDraws',REGIONAL_QUALIFYING_DRAWS],
+  ['regionalDraws',REGIONAL_FINALS_DRAWS],
+];
+for(const [i,pair] of EURO_2028_QUARTERS.entries())
+  for(const id of pair) requireNation(id,'euroQualifiers.ts:'+(i+1)+' quarter-final');
+for(const [i,draw] of [...CURATED_FINALS_DRAWS,...CURATED_QUALIFYING_DRAWS].entries()){
+  const source=sources.find(([,records])=>records.includes(draw));
+  validateDraw(draw,(source?source[0]+'.ts:'+(source[1].indexOf(draw)+1):'historicalDraws.ts:'+(i+1))+
+    ' '+draw.year+' '+draw.competition+' '+draw.mode);
+}
 
 export function getHistoricalQualifyingDraw(
   competition: CompetitionType,

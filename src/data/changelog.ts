@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.30';
+export const CURRENT_APP_VERSION = 'Beta 0.7.31';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.31',date:'Dec 2026',title:'Repeatable timelines',highlights:[
+    {tag:'ENGINE',text:'Saves remember the next random draw. Repeating the same actions from a backup reproduces the same simulation.'},
+    {tag:'FIX',text:'Switch timelines without carrying over player ratings, stadiums or tiebreakers.'},
+    {tag:'DATA',text:'Squads use one player catalogue. Checks flag invalid players, venues and historical entrants before release.'},
+  ]},
   {version:'Beta 0.7.30',date:'Dec 2026',title:'Match laws and player eligibility',highlights:[
     {tag:'ENGINE',text:'Substitutions share legal windows. Dismissals affect the remaining minutes, short-handed sides can use an emergency goalkeeper and shootouts use equal pools.'},
     {tag:'DATA',text:'Check squad sources, Olympic eligibility and recorded tournament positions. Cristiano Ronaldo leaves Portugal after 2026.'},

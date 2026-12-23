@@ -1,3 +1,5 @@
+import {readSheet,register,requireNation} from './catalogue';
+import {simulationRandom} from '../engine/simulationContext';
 import { openingElo2027 } from './elo2027';
 import { Nation, SimSettings } from '../types';
 import { createBaseNations } from './nations';
@@ -12,45 +14,17 @@ export const EPOCH_YEARS = [
   1982, 1986, 1990, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026,
 ] as const;
 
-function parseCsvLine(line: string): string[] {
-  const out: string[] = [];
-  let cur = '';
-  let inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (ch === '"') {
-      if (inQuotes && line[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
-    } else if (ch === ',' && !inQuotes) {
-      out.push(cur);
-      cur = '';
-    } else {
-      cur += ch;
-    }
-  }
-  out.push(cur);
-  return out;
-}
-
-function parseEloHistoryCsv(raw: string): Record<string, readonly number[]> {
+export function parseEloHistoryCsv(raw: string): Record<string, readonly number[]> {
   const anchors: Record<string, readonly number[]> = {};
-  const lines = raw.split(/\r?\n/);
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-    const cols = parseCsvLine(line);
-    const id = cols[0]?.trim();
-    if (!id) continue;
-    // Columns: id, name, confederation, followed by the epoch Elo numbers
-    const nums = cols.slice(3, 3 + EPOCH_YEARS.length).map((v) => Number(v.trim()));
-    if (nums.length === EPOCH_YEARS.length && nums.every((n) => Number.isFinite(n))) {
-      anchors[id] = nums;
-    }
-  }
+  const ids=new Set<string>();
+  readSheet('elo_history.csv',raw,['id','name','confederation',...EPOCH_YEARS].join(','),(fields,at)=>{
+    const id=fields[0];
+    register(ids,id,at);
+    requireNation(id,at);
+    const values=fields.slice(3).map(Number);
+    if(!values.every(n=>Number.isFinite(n)&&n>0)) throw new Error(at+' invalid Elo for '+id);
+    anchors[id]=values;
+  });
   return anchors;
 }
 
@@ -211,7 +185,7 @@ export function applyStartSaveEloSwing(
   if (maxSwing <= 0) return;
   for (const nat of Object.values(nations)) {
     // Triangular distribution around 0 (most swings within ±3..±8, max ±maxSwing)
-    const swing = Math.round((((Math.random() + Math.random()) / 2) * 2 - 1) * maxSwing);
+    const swing = Math.round((((simulationRandom() + simulationRandom()) / 2) * 2 - 1) * maxSwing);
     nat.elo = clampElo(nat.elo + swing);
   }
 }
@@ -283,19 +257,19 @@ export function applyAnnualEloDrift(
 
     // 3. Mild annual generational cycle wave
     const jitterAmp = 2 + 4.5 * driftIntensity;
-    delta += (Math.random() * 2 - 1) * jitterAmp;
+    delta += (simulationRandom() * 2 - 1) * jitterAmp;
 
     // 4. Occasional Golden Generation surge or Post-Golden Rebuild dip
-    const eventRoll = Math.random();
+    const eventRoll = simulationRandom();
     if (eventRoll < 0.011 * driftIntensity) {
-      if (elo >= 1940 || (elo >= 1860 && Math.random() < 0.48)) {
-        const dip = 12 + Math.round(Math.random() * 12);
+      if (elo >= 1940 || (elo >= 1860 && simulationRandom() < 0.48)) {
+        const dip = 12 + Math.round(simulationRandom() * 12);
         delta -= dip;
         if (headlineShifts.length < 2) {
           headlineShifts.push(`${nat.name} enter a generational rebuild (-${dip} Elo).`);
         }
       } else if (elo >= 1640 && elo < 1930 && rawBase >= 1640) {
-        const boost = 12 + Math.round(Math.random() * 12);
+        const boost = 12 + Math.round(simulationRandom() * 12);
         delta += boost;
         if (headlineShifts.length < 2) {
           headlineShifts.push(`${nat.name} spark a new Golden Generation (+${boost} Elo).`);

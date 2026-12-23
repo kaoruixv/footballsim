@@ -1,3 +1,4 @@
+import {simulationRandom} from './simulationContext';
 import type {Match,Nation} from '../types';
 
 export const leagueCutoff=(size:number)=>size>=96?64:size>=48?32:size>=24?16:size>=12?8:4;
@@ -15,7 +16,7 @@ export function fixedLeague(teams:Nation[],blocked:(a:string,b:string)=>boolean)
   for(let attempt=0;attempt<48;attempt++){
     const circle=[...indices];
     if(attempt) for(let i=n-1;i>0;i--){
-      const j=Math.floor(Math.random()*(i+1));
+      const j=Math.floor(simulationRandom()*(i+1));
       [circle[i],circle[j]]=[circle[j],circle[i]];
     }
     const rounds:Round[]=[];

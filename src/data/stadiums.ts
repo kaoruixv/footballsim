@@ -1,3 +1,5 @@
+import {simulationRandom,simulationRules} from '../engine/simulationContext';
+import {validateVenue,requireNation} from './catalogue';
 import modernGrounds from './modernGrounds.json';
 import {ALL_NATION_LIST} from './nations';
 import { qualifierGroundsByNation } from './qualifierVenues';
@@ -11,7 +13,7 @@ export function setActiveCustomStadiums(list: Stadium[]): void {
 }
 
 export function getActiveCustomStadiums(): Stadium[] {
-  return activeCustomStadiums;
+  return simulationRules()?.venues ?? activeCustomStadiums;
 }
 
 type S = Stadium;
@@ -472,14 +474,18 @@ export const HISTORICAL_STADIUMS: Stadium[] = [
 
 // The pool begins in 2026. This is a simulation availability date, not a construction date.
 const nationIndex=new Map(ALL_NATION_LIST.map(n=>[n.id,n]));
-for(const {exact,...ground} of modernGrounds){
+const originalCount=HISTORICAL_STADIUMS.length;
+for(const [row,{exact,...ground}] of modernGrounds.entries()){
+  requireNation(ground.nationId,'modernGrounds.json:'+(row+1));
   const nation=nationIndex.get(ground.nationId);
   if(nation) HISTORICAL_STADIUMS.push({...getNationGeography(nation),...ground,openedYear:2026,
     estimatedCoordinates:!exact,coordinateBasis:exact?undefined:'city'});
 }
 const stadiumIndex=new Map<string,Stadium[]>();
 const byId=new Map(HISTORICAL_STADIUMS.map(s=>[s.id,s]));
-for(const ground of HISTORICAL_STADIUMS){
+const venueIds=new Set<string>();
+for(const [row,ground] of HISTORICAL_STADIUMS.entries()){
+  validateVenue(ground,row<originalCount?'stadiums.ts:'+(row+1):'modernGrounds.json:'+(row-originalCount+1),venueIds);
   const group=stadiumIndex.get(ground.nationId)??[];
   group.push(ground);
   stadiumIndex.set(ground.nationId,group);
@@ -532,7 +538,7 @@ export function getActiveStadiumsForNation(
   nation: Nation,
   year: number,
   allNations?: Record<string, Nation>,
-  extraStadiums: Stadium[] = activeCustomStadiums
+  extraStadiums: Stadium[] = getActiveCustomStadiums()
 ): Stadium[] {
   const targetNationIds = new Set<string>([nation.id]);
   const directIds = new Set<string>();
@@ -656,7 +662,7 @@ export function evaluateBidVenueReadiness(
   year: number,
   nations: Record<string, Nation>,
   teamCount?: number,
-  extraStadiums: Stadium[] = activeCustomStadiums
+  extraStadiums: Stadium[] = getActiveCustomStadiums()
 ): {
   qualifiedVenues: number;
   requiredVenues: number;
@@ -726,7 +732,7 @@ export function ensureHostExpansionStadiums(
     const latOffset = ((i * 7) % 5 - 2) * 0.45;
     const lngOffset = ((i * 11) % 5 - 2) * 0.55;
     newStadiums.push({
-      id: `exp_${hostNat.id}_${year}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+      id: `exp_${hostNat.id}_${year}_${i}_${simulationRandom().toString(36).slice(2, 6)}`,
       name: isFlagshipBuild
         ? `${hostNat.name} ${year} National Arena`
         : `${citySuffix} ${year} Stadium`,
@@ -745,7 +751,7 @@ export function ensureHostExpansionStadiums(
   }
 
   const allCustomStadiums = [...existingCustom, ...newStadiums];
-  setActiveCustomStadiums(allCustomStadiums);
+  if(!simulationRules()) setActiveCustomStadiums(allCustomStadiums);
   return { newStadiums, allCustomStadiums };
 }
 

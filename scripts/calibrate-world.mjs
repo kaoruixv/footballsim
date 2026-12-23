@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {fork} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -6,7 +7,10 @@ import {createServer} from 'vite';
 
 const trials=Number(process.argv[2] ?? 96);
 assert.ok(Number.isSafeInteger(trials) && trials>=16,'Use at least 16 trials per setting.');
-const records=readFileSync(new URL('./fixtures/calibration-world.jsonl',import.meta.url),'utf8').trim().split('\n').map(JSON.parse);
+const input=readFileSync(new URL('./fixtures/calibration-world.jsonl',import.meta.url));
+const records=input.toString().trim().split('\n').map(JSON.parse);
+const hash=data=>createHash('sha256').update(data).digest('hex');
+const digest=path=>hash(readFileSync(new URL('../'+path,import.meta.url)));
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
 const outcome=(h,a)=>h>a ? 0 : h===a ? 1 : 2;
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -34,7 +38,8 @@ async function simulateSlice(shard) {
     const {simulateMatch,getEffectiveConfederation}=await load('engine/simulator');
     const {createCustomYearState}=await load('engine/worldBuilder');
     const {HISTORICAL_ERA_ANCHORS,EPOCH_YEARS}=await load('data/historicalStrengths');
-    const {getActiveStadiumsForNation,setActiveCustomStadiums}=await load('data/stadiums');
+    const {withWorld}=await load('engine/simulationContext');
+    const {getActiveStadiumsForNation}=await load('data/stadiums');
     const stateCache=new Map(), rows=[];
     for (const [index,record] of records.entries()) {
       if(index%4!==shard) continue;
@@ -60,7 +65,7 @@ async function simulateSlice(shard) {
       // Historical associations can share a modern successor's venue; crowd
       // advantage belongs to the association hosting this particular match.
       const stadium=catalog.nationId===host ? catalog : {...catalog,id:'cal_'+catalog.id,nationId:host};
-      setActiveCustomStadiums([stadium]); // Make even synthetic national grounds resolvable by venueId.
+      const world={settings,customStadiums:[stadium]};
       row.city=Boolean(exact && !stadium.id.startsWith('nat_ground_'));
       const fixture={id:'cal_'+index,stage,matchYear:year,homeId:h,awayId:a,venueId:stadium.id,
         played:false,homeScore:null,awayScore:null};
@@ -69,10 +74,10 @@ async function simulateSlice(shard) {
       row.compareGoals=!ko && !(year===1954 && kind==='World Cup group');
       for(const model of ['engine','stronger']) {
         Math.random=random(Math.imul(index+7,2654435761));
-        const options=model==='engine' ? settings : {...settings,hostAdvantage:96};
+        const options={...settings,matchModel:'classic',hostAdvantage:model==='engine'?settings.hostAdvantage:96};
         const tally=[0,0,0];let goals=0;
         for(let n=0;n<trials;n++) {
-          const {updatedMatch:m}=simulateMatch(fixture,nations,[host],year,options,ko,competition);
+          const {updatedMatch:m}=withWorld(world,()=>simulateMatch(fixture,nations,[host],year,options,ko,competition));
           assert.ok(m.played && Number.isInteger(m.homeScore) && Number.isInteger(m.awayScore));
           tally[m.wentToExtraTime ? 1 : outcome(m.homeScore,m.awayScore)]++;
           goals+=m.homeScore+m.awayScore;
@@ -113,6 +118,13 @@ if(process.send) {
   }
   const n=x=>x.toFixed(3);
   console.log('# Worldwide calibration results\n');
+  console.log('Classic · records through '+records.at(-1)[0]+' · Node '+process.version+' · '+process.platform+' '+process.arch+' · LCG v1, seed (row index + 7) × 2654435761.\n');
+  console.log('SHA-256 checksums for reproducibility\n');
+  for(const file of ['scripts/fixtures/calibration-world.jsonl','src/data/elo_history.csv','src/data/player_database.csv',
+    'src/data/historical/worldCupSquadPlayers.csv','src/data/historical/extraSquadPlayers.csv','src/data/historical/playerEvidence.json',
+    'src/data/modernGrounds.json','src/data/stadiums.ts','package-lock.json','scripts/calibrate-world.mjs'])
+    console.log('- '+file+' `'+digest(file)+'`');
+  console.log('');
   console.log(held.length+' test fixtures, '+new Set(held.flatMap(m=>[m.h,m.a])).size+' teams, '+trials+
     ' runs per fixture and setting ('+(held.length*trials*2).toLocaleString('en-US')+' simulations). '+held.filter(m=>m.city).length+' fixtures have a host-city stadium match.\n');
   function table(entries) {

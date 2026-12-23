@@ -18,7 +18,7 @@ try{
  for(const qual of [true,false])for(const {year,competition} of qual?draws.getAllCuratedQualifyingDraws():draws.getAllCuratedFinalsDraws()){
   const state=createCustomYearState(year);
   const cup=sim.createTournament(year,competition,state.nations,'AUTO',undefined,qual,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
-  if(!cup)continue;
+  assert(cup,'Missing '+competition+' '+year+' qualifying='+qual);
   try{
    const res=sim.runFixtures(cup,state.nations,state.settings,{mode:'instant'});
    const t=res.updatedTournament;

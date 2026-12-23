@@ -735,7 +735,15 @@ export interface RankingSnapshot {
   ranks: Record<string, number>;
 }
 
+export interface SimulationStream {
+  version: 1;
+  seed: number;
+  cursor: number;
+  sequence: number;
+}
+
 export interface TimelineState {
+  simulation?: SimulationStream;
   rankingHistory?: RankingSnapshot[];
   all211Immediate?:boolean;
   forward?: { start:number; end:number; seed:number; allEnabled?:boolean; background?:boolean };

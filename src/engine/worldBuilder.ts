@@ -1,3 +1,4 @@
+import {simulationId} from './simulationContext';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import { GeopoliticalEvent, Nation, TimelineState } from '../types';
 import { createBaseNations, syncEraNationNames } from '../data/nations';
@@ -665,7 +666,7 @@ export function createCustomYearState(
     activeTournament: null,
     chronicle: [
       {
-        id: `init_custom_${startYear}_${Date.now()}`,
+        id: `init_custom_${startYear}_${simulationId()}`,
         year: startYear,
         kind: 'MILESTONE',
         title: `Custom Timeline Started in ${startYear}`,

@@ -1,0 +1,30 @@
+name: Nightly competition checks
+on:
+  schedule:
+    - cron: '27 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [classic, neutral, calibrated]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run test:editions
+        if: matrix.model == 'classic'
+      - run: node scripts/advancement.mjs 2
+        env:
+          ALL_SEEDS: '1'
+          MATCH_MODEL: ${{ matrix.model }}

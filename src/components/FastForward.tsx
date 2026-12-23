@@ -1,3 +1,4 @@
+import {runCommand,simulationRandom} from '../engine/simulationContext';
 import {Modal} from './Modal';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {useEffect,useRef,useState} from 'react';
@@ -49,7 +50,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
       w.onmessageerror=()=>fail('Could not read season results.');
       let last=state;
       if(!last.forward){
-        last={...last,forward:{start,end,allEnabled,background,seed:crypto.getRandomValues(new Uint32Array(1))[0]}};
+        last=runCommand(last,prev=>({...prev,forward:{start,end,allEnabled,background,seed:Math.floor(simulationRandom()*4294967296)}}));
         if(!await checkpoint(last)){stop();close();return}
       }
       if(worker.current!==w) return;

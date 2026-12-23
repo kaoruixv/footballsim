@@ -200,6 +200,28 @@ async function stress(){
   let a=await save(),before=JSON.parse(read('large'))
   for(const k of Object.keys(before))if(k!=='settings') assert.deepEqual(a[k],before[k])
   console.log('2026 mobile import reload export OK',a.backupRevision)
+  if(process.argv.includes('--smoke')){
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)
+    await btn('Return to Starting Page')
+    await importFile(read('small'))
+    await btn('Sim Matchday')
+    await p.getByText(/^Saved \d/).first().waitFor({state:'attached'})
+    const first=await save()
+    assert.equal(first.simulation.version,1)
+    await reload()
+    assert.deepEqual((await save()).simulation,first.simulation)
+    await btn('Sim Matchday')
+    const second=await save()
+    await btn('Return to Starting Page')
+    await importFile(JSON.stringify(first))
+    await btn('Sim Matchday')
+    const branch=await save()
+    assert.deepEqual(branch.simulation,second.simulation)
+    assert.deepEqual(branch.activeTournament,second.activeTournament)
+    assert.deepEqual(branch.nations,second.nations)
+    console.log('Mobile replay after reload and JSON import matched exactly')
+    return
+  }
   await btn('Return to Starting Page')
   await importFile(read('small'))
   await btn('Sim Matchday')
@@ -379,11 +401,14 @@ async function editing(){
 }
 
 try {
-  await earlyDraw();
-  await editing();
-  await recovery();
-  await stress();
-  await layouts();
+  if(process.argv.includes('--smoke')) await stress()
+  else {
+    await earlyDraw();
+    await editing();
+    await recovery();
+    await stress();
+    await layouts();
+  }
   assert.deepEqual(errors,[]);
 } finally {
   await browser.close();

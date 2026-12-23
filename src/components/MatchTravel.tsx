@@ -3,6 +3,7 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import land from 'world-atlas/land-110m.json';
 import { baseEvidence, computeDistanceKm, getNationGeography } from '../data/geography';
+import {withWorld} from '../engine/simulationContext';
 import { matchVenue } from '../engine/matchVenue';
 import type { Match, Nation } from '../types';
 
@@ -11,10 +12,11 @@ const path = geoPath(projection);
 const coastline = path(feature(land as never,land.objects.land as never)) ?? '';
 const colors = ['var(--color-sky-ink)','var(--color-amber-ink)'];
 
-export function MatchTravel({match, year, hosts, nations, strength}: {
+export function MatchTravel({match, year, hosts, nations, strength,world}: {
+  world:import('../types').TimelineState;
   match: Match; year: number; hosts: string[]; nations: Record<string,Nation>; strength: number;
 }) {
-  const venue = matchVenue(match,nations,hosts,year,match.travelStrength ?? strength);
+  const venue = withWorld(world,()=>matchVenue(match,nations,hosts,year,match.travelStrength ?? strength));
   const stadium = venue.stadium;
   const destination: [number,number] = [stadium.lng,stadium.lat];
   const pin = projection(destination)!;

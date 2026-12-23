@@ -1,3 +1,4 @@
+import {continueTimeline} from './simulationContext';
 import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
@@ -112,6 +113,10 @@ export function sameScore(m:Match,f:FixedResult){
 }
 
 export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,regenerate=false):TimelineState{
+  return continueTimeline(state,prev=>editFixture(prev,id,fixed,regenerate));
+}
+
+function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,regenerate:boolean):TimelineState{
   const input=state.activeTournament;
   if(!input) throw new Error('No active tournament.');
   const matches=getAllTournamentMatches(input).filter(x=>x.id===id);

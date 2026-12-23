@@ -1,3 +1,4 @@
+import {simulationRandom} from './simulationContext';
 import type {MatchLineup} from './squads';
 
 // Piecewise Poisson exposure. Condition regulation goal times on the same
@@ -13,7 +14,7 @@ export function scoringExposure(plans:MatchLineup[], base:number[]) {
   });
   const regulation=base.map((_,side)=>segments.reduce((n,s)=>n+s.rates[side]*s.duration/90,0));
   function minute(side:number){
-    let target=Math.random()*regulation[side]*90;
+    let target=simulationRandom()*regulation[side]*90;
     for(const s of segments){
       const weight=s.duration*s.rates[side];
       if(target<weight)return s.start+Math.floor(target/s.rates[side]);

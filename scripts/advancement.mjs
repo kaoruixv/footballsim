@@ -7,6 +7,8 @@ const types=Object.keys(s.COMPETITION_META).filter(t=>t!=='CUSTOM')
 const original=Math.random
 let count=0,errors=0,starts=0,italyOut=0,matches=0,draws=0
 const seeds=Number(process.argv[2]??1)
+assert(Number.isSafeInteger(seeds)&&seeds>0)
+const allSeeds=process.env.ALL_SEEDS==='1'
 const unique=ids=>assert.equal(new Set(ids).size,ids.length,'Duplicate '+ids.filter((x,i)=>ids.indexOf(x)!==i))
 try {
 for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
@@ -16,7 +18,7 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
   for(const qual of [false,true]){
     if(qual&&!h&&!s.competitionSupportsQualifiersInYear(type,year))continue
     const mode=(qual?h:f)?'HISTORICAL_DRAW':year<1930&&type==='WORLD_CUP'?'INVITATIONS':'SEEDED_POTS'
-    for (let i=0;i<(qual&&h?seeds:1);i++){
+    for (let i=0;i<(allSeeds||qual&&h?seeds:1);i++){
       let seed=year*100+idx*2+Number(qual)+i
       Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
       const {nations,settings}=w.createCustomYearState(year)
@@ -27,6 +29,7 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
         assert(res,'null result')
         const t=res.tournament,m=s.getAllTournamentMatches(t)
         if(process.env.MATCH_MODEL)assert(m.every(match=>!match.strengthBreakdown||match.matchModel===process.env.MATCH_MODEL))
+        assert(m.every(v=>(!v.homeId||nations[v.homeId])&&(!v.awayId||nations[v.awayId])),'unknown team')
         assert(t.championId&&t.status==='FINISHED','unfinished')
         const records=m.filter(v=>v.played&&v.homeId&&v.awayId&&v.homeScore!=null&&v.awayScore!=null)
         const {teamStats,topScorers}=s.computeTournamentLeaderboards(t,true)
@@ -75,6 +78,7 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
 console.log({count,types:types.length,draws,starts,matches,seeds,italyOut,errors})
 assert.equal(errors,0)
 assert.equal(draws,d.getAllCuratedQualifyingDraws().length)
+assert(count>=1318 && types.length>=19,'edition coverage dropped')
 assert.equal(starts,16)
 // Force an upset as its probability can be too low to occur in a 20-seed sample.
 const state=w.createCustomYearState(1934)

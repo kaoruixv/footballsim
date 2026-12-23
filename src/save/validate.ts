@@ -96,6 +96,11 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(cfg.cancelledFixtureKeys!==undefined) check(Array.isArray(cfg.cancelledFixtureKeys)&&cfg.cancelledFixtureKeys.every(text),'fixture cancellations');
     if(cfg.forcedEntries!==undefined) check(Array.isArray(cfg.forcedEntries)&&cfg.forcedEntries.every(text),'entries');
   }
+  if(s.simulation!==undefined){
+    const value=s.simulation;
+    check(object(value) && value.version===1 && [value.seed,value.cursor].every(x=>count(x)&&x<=0xffffffff)
+      && count(value.sequence) && Number.isSafeInteger(value.seed*1000000+value.sequence+1),'simulation stream');
+  }
   if(s.forward!==undefined) check(object(s.forward)&&year(s.forward.start)&&year(s.forward.end)&&s.forward.start<=s.currentYear&&
     s.currentYear<s.forward.end&&s.forward.end-s.forward.start<=12&&count(s.forward.seed)&&
     [s.forward.allEnabled,s.forward.background].every(x=>x===undefined||typeof x==='boolean'),'fast-forward checkpoint');

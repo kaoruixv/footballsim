@@ -1,3 +1,4 @@
+import {simulationRandom} from '../engine/simulationContext';
 import { InvitationCandidate, Confederation, NamePoolId, Nation } from '../types';
 
 export type AltitudeTier = 'NONE' | 'MODERATE' | 'HIGH' | 'EXTREME';
@@ -346,7 +347,7 @@ const byAssociation=(a:Nation,b:Nation)=>a.id.localeCompare(b.id);
 export function drawInvitationHost(eligible:Nation[],previous:string[]){
   const fresh=eligible.filter(n=>!previous.includes(n.id));
   const pool=(fresh.length?fresh:[...eligible]).sort(byAssociation);
-  return pool[Math.floor(Math.random()*pool.length)].id;
+  return pool[Math.floor(simulationRandom()*pool.length)].id;
 }
 
 export function selectEarlyInvitedParticipants(
@@ -361,13 +362,13 @@ export function selectEarlyInvitedParticipants(
     const overseas=origin.oceanicGroup!==destination.oceanicGroup;
     // Gameplay assumptions. The individual interest roll is independent of
     // team strength. Long travel and ocean crossings reduce acceptance.
-    const willingness=0.5+Math.random()*0.5;
+    const willingness=0.5+simulationRandom()*0.5;
     const weight=willingness/(1+distanceKm/2000)*(overseas&&year<=1930?0.45:1);
     return {id:n.id,distanceKm,overseas,willingness,weight,invited:false};
   });
   const participants=[...hosts];
   while(pool.length&&participants.length<teamCount){
-    let ticket=Math.random()*pool.reduce((sum,row)=>sum+row.weight,0);
+    let ticket=simulationRandom()*pool.reduce((sum,row)=>sum+row.weight,0);
     let index=0;
     while(index<pool.length-1&&ticket>=pool[index].weight) ticket-=pool[index++].weight;
     const [picked]=pool.splice(index,1);

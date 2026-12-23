@@ -108,7 +108,7 @@ import {
   getHistoricalQualifyingDraw,
   supportsHistoricalMode,
 } from '../data/historicalDraws';
-import { runHostVote, qualifiesHostBid } from '../engine/hostVoting';
+import { qualifiesHostBid } from '../engine/hostVoting';
 import { stageOptions } from '../engine/simulator';
 import { rankCards } from '../engine/cardRankings';
 import { CompetitionFormatNotice } from './CompetitionFormatNotice';
@@ -193,7 +193,7 @@ interface TournamentViewProps {
   onUpdateSettings: (partial: Partial<SimSettings>) => void;
   onInspectNation: (nationId: string) => void;
   onInspectTournament: (tournamentId: string) => void;
-  onRecordHostVote: (vote: HostVoteResult) => void;
+  onRecordHostVote: (competition:CompetitionType,bids?:string[]) => HostVoteResult|null;
   onParkTournament: () => void;
   onResumeOngoingTournament: (tournamentId: string) => void;
   onStartCalendarActivity: (activity: ScheduledCalendarActivity) => void;
@@ -819,18 +819,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     </div>;
 
   const handleRunInlineHostVote = () => {
-    const recentHosts = state.tournaments.slice(-4).map((x) => x.hostId);
-    const vote = runHostVote(
-      state.currentYear,
-      selectedComp,
-      nations,
-      recentHosts,
-      state.settings.historicalDrift, undefined, undefined, state.settings.ignoreWw2Pause
-    );
+    const vote=onRecordHostVote(selectedComp);
     if (vote) {
       setInlineVote(vote);
       setSelectedHosts(vote.winnerIds ?? [vote.winnerId]);
-      onRecordHostVote(vote);
     } else {
       setInlineVote(null);
       setCommandError("No qualified host bids for this edition.");
@@ -953,7 +945,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       && selectedComp==='EUROS' && state.currentYear>=1980 && state.currentYear!==2020 ? curatedQual.hostIds.length : 0;
     const wrongHostCount=hostPlaces>0 && selectedHosts.length>0 && selectedHosts.length!==hostPlaces;
     const hostQualified = !selectedHosts.length ||
-      qualifiesHostBid(selectedHosts,selectedComp,state.currentYear,nations,effectiveSize);
+      qualifiesHostBid(selectedHosts,selectedComp,state.currentYear,nations,effectiveSize,state.customStadiums??[]);
     const selectedPlayable = isCompPlayable(selectedComp) && !wrongHostCount && hostQualified;
     const anyPlayableThisYear = (Object.keys(COMPETITION_META) as CompetitionType[]).some((c) =>
       isCompPlayable(c)
@@ -1499,7 +1491,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <select className="rounded bg-raised p-2" value={selectedHosts[0]??''}
                   onChange={e=>{setSelectedHosts(e.target.value?[e.target.value]:[]);setInlineVote(null)}}>
                   <option value="">Random eligible host</option>
-                  {eligibleForComp.filter(n=>qualifiesHostBid([n.id],selectedComp,state.currentYear,nations,effectiveSize)).sort((a,b)=>a.name.localeCompare(b.name)).map(n=><option key={n.id} value={n.id}>{n.name}</option>)}
+                  {eligibleForComp.filter(n=>qualifiesHostBid([n.id],selectedComp,state.currentYear,nations,effectiveSize,state.customStadiums??[])).sort((a,b)=>a.name.localeCompare(b.name)).map(n=><option key={n.id} value={n.id}>{n.name}</option>)}
                 </select>
               </label>
               <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. Only qualified hosts enter the draw. It skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
@@ -5011,7 +5003,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {!liveEditingMatch.played && <button className="fm-btn" disabled={locked} onClick={()=>runFixture(false)}>Simulate fixture</button>}
               {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
-              <MatchTravel match={tournamentFixture(t,liveEditingMatch)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
+              <MatchTravel world={state} match={tournamentFixture(t,liveEditingMatch)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
             {!liveEditingMatch.played&&!manualEditor&&locked&&<p role="alert">{plan?.reason}</p>}
             {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
               <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>

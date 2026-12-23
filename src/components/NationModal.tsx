@@ -21,6 +21,7 @@ interface NationModalProps {
   allNations: Record<string, Nation>;
   tournaments: Tournament[];
   career: Tournament[];
+  customStadiums?: import("../types").Stadium[];
   playerRatingOffsets?: Record<string, number>;
   rankingHistory?: RankingSnapshot[];
   onClose: () => void;
@@ -39,6 +40,7 @@ export const NationModal: React.FC<NationModalProps> = ({
   allNations,
   tournaments,
   career,
+  customStadiums,
   playerRatingOffsets,
   rankingHistory = [],
   onClose,
@@ -398,7 +400,7 @@ export const NationModal: React.FC<NationModalProps> = ({
 
         <div className="mt-5">
           {(() => {
-            const stadiums = getActiveStadiumsForNation(nation, year, allNations);
+            const stadiums = getActiveStadiumsForNation(nation, year, allNations,customStadiums??[]);
             const pastGrounds = getPreviouslyRecordedGrounds(nation,year,stadiums);
             const namedCount = stadiums.filter(s => !s.id.startsWith('nat_ground_') && !s.id.startsWith('city_')).length;
             return (

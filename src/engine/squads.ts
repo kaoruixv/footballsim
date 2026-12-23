@@ -1,3 +1,4 @@
+import {simulationRandom,simulationRules} from './simulationContext';
 import {estimatedXg, possession as possessionShare} from './metrics';
 import {
   ActivePlayer,
@@ -13,69 +14,9 @@ import {
   PlayerPosition,
   Tournament,
 } from '../types';
-import evidence from '../data/historical/playerEvidence.json';
-import playerDatabaseCsv from '../data/player_database.csv?raw';
-import worldCupSquadCsv from '../data/historical/worldCupSquadPlayers.csv?raw';
-import extraSquadCsv from '../data/historical/extraSquadPlayers.csv?raw';
+import {HISTORICAL_PLAYERS,playersByNation} from '../data/players';
 import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
-
-function parseCsvRow(line: string): string[] {
-  const out: string[] = [];
-  let cur = '';
-  let inQ = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (ch === '"') {
-      if (inQ && line[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else {
-        inQ = !inQ;
-      }
-    } else if (ch === ',' && !inQ) {
-      out.push(cur);
-      cur = '';
-    } else {
-      cur += ch;
-    }
-  }
-  out.push(cur);
-  return out;
-}
-
-const HISTORICAL_PLAYERS: HistoricalPlayer[] = (() => {
-  const list: HistoricalPlayer[] = [];
-  const lines = [...playerDatabaseCsv.split(/\r?\n/), ...worldCupSquadCsv.split(/\r?\n/).slice(1), ...extraSquadCsv.split(/\r?\n/).slice(1)];
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-    const cols = parseCsvRow(line);
-    if (cols.length < 7) continue;
-    const [id, name, nationId, pos, startStr, endStr, ratingStr] = cols;
-    const eraStart = Number(startStr);
-    const eraEnd = Number(endStr);
-    const rating = Number(ratingStr);
-    if (!id || !name || !nationId || !Number.isFinite(eraStart) || !Number.isFinite(eraEnd) || !Number.isFinite(rating)) {
-      continue;
-    }
-    const record = (evidence as unknown as Record<string,[string,string|null,Record<string,PlayerPosition>,number[]]>)[id];
-    const observed = record?.[2] ?? (cols[7] ? Object.fromEntries(cols[7].split('|').map(y=>[y,pos])) : undefined);
-    list.push({
-      observations:observed, birthDate:record?.[1]??undefined, sourceId:record?.[0], olympicExclusions:record?.[3],
-      source:id.startsWith('db_')?'placeholder':'reconstructed',
-      id,
-      name,
-      nationId,
-      position: pos as PlayerPosition,
-      eraStart,
-      eraEnd,
-      rating,
-      isLegend: false,
-    });
-  }
-  return list;
-})();
 
 export const NEWGEN_START_YEAR = 2027;
 
@@ -184,20 +125,13 @@ const TARGET_QUOTAS: Record<PlayerPosition, number> = {
   FW: 6,
 };
 
-const playersByNation = new Map<string,HistoricalPlayer[]>();
-for (const player of HISTORICAL_PLAYERS) {
-  const pool = playersByNation.get(player.nationId) ?? [];
-  pool.push(player);
-  playersByNation.set(player.nationId, pool);
-}
-
 export const olympicCutoff=(year:number)=>year===1992?'1969-08-01':String((year===2021?2020:year)-23)+'-01-01';
 
 export function getSquadForNation(
   nation: Nation,
   year: number,
   competitionType?: CompetitionType,
-  ratingOffsets: Record<string, number> = activePlayerRatingOffsets,
+  ratingOffsets: Record<string, number> = simulationRules()?.ratings ?? activePlayerRatingOffsets,
   suspendedKeys?: Set<string>
 ): ActivePlayer[] {
   const constituentSet = new Set<string>(nation.constituentIds ?? []);
@@ -353,7 +287,7 @@ export function pickWeightedPlayer(
     return posMult * ratingMult * starBoost;
   });
   const total = weights.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total;
+  let r = simulationRandom() * total;
   for (let i = 0; i < list.length; i++) {
     r -= weights[i];
     if (r <= 0) return list[i];
@@ -379,8 +313,8 @@ export function generateMatchGoals(
   const pushGoals = (count: number, squad: ActivePlayer[], teamId: string) => {
     for (let i = 0; i < count; i++) {
       const scorer = pickWeightedPlayer(squad, 'SCORER');
-      const minute = Math.max(1, Math.min(maxMin, Math.floor(Math.random() * maxMin) + 1));
-      const hasAssist = squad.length > 1 && Math.random() < 0.76;
+      const minute = Math.max(1, Math.min(maxMin, Math.floor(simulationRandom() * maxMin) + 1));
+      const hasAssist = squad.length > 1 && simulationRandom() < 0.76;
       const assister = hasAssist ? pickWeightedPlayer(squad, 'ASSISTER', scorer.name) : undefined;
       goals.push({
         minute,
@@ -415,9 +349,9 @@ export function penaltyKick(teamId: string, attackers: ActivePlayer[], defenders
   const keeper = defenders.find(p=>p.position==='GK');
   if(!keeper||!taker)throw new Error('Missing eligible kicker or goalkeeper');
   const accuracy = estimatedSkill(taker,'penalties');
-  const onTarget = Math.random() < Math.min(.98,.91 + (accuracy-75)*.002);
+  const onTarget = simulationRandom() < Math.min(.98,.91 + (accuracy-75)*.002);
   const saveChance = Math.max(.05,Math.min(.48,.17 + (estimatedSkill(keeper,'saving')-accuracy)*.007));
-  return {teamId,taker:taker.name,takerId:taker.id,isReal:taker.isReal,keeper:keeper.name,keeperId:keeper.id,outcome:!onTarget?'missed':Math.random()<saveChance?'saved':'scored'};
+  return {teamId,taker:taker.name,takerId:taker.id,isReal:taker.isReal,keeper:keeper.name,keeperId:keeper.id,outcome:!onTarget?'missed':simulationRandom()<saveChance?'saved':'scored'};
 }
 
 export function matchAward(sides: {id:string; squad:ActivePlayer[]; shotsFaced:number; conceded:number; lineup?:MatchLineup; minutes?:number}[], goals: GoalEvent[], kicks:PenaltyKick[] = []) {
@@ -459,7 +393,7 @@ export function generateMatchStats(
   kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
 ): MatchStats {
   const diff = effHome - effAway;
-  const homePossession = possessionShare(diff, Math.random());
+  const homePossession = possessionShare(diff, simulationRandom());
   const awayPossession = 100 - homePossession;
 
   const attempts=(id:string,outcome:'missed'|'saved')=>kicks.filter(k=>k.minute!==undefined && k.teamId===id && k.outcome===outcome).length;
@@ -470,31 +404,31 @@ export function generateMatchStats(
   awayScore-=goals.filter(g=>g.teamId===away.id&&g.isOwnGoal).length;
   const homeShots = Math.max(
     homeScore + homeSaved+homeMissed,
-    Math.round(lambdaHome * 6.4 + homePossession * 0.08 + Math.random() * 8 - 3)
+    Math.round(lambdaHome * 6.4 + homePossession * 0.08 + simulationRandom() * 8 - 3)
   );
   const awayShots = Math.max(
     awayScore + awaySaved+awayMissed,
-    Math.round(lambdaAway * 6.4 + awayPossession * 0.08 + Math.random() * 8 - 3)
+    Math.round(lambdaAway * 6.4 + awayPossession * 0.08 + simulationRandom() * 8 - 3)
   );
 
   const homeShotsOnTarget = Math.min(
     homeShots-homeMissed,
-    Math.max(homeScore+homeSaved, Math.round(homeShots * (0.32 + Math.random() * 0.16)))
+    Math.max(homeScore+homeSaved, Math.round(homeShots * (0.32 + simulationRandom() * 0.16)))
   );
   const awayShotsOnTarget = Math.min(
     awayShots-awayMissed,
-    Math.max(awayScore+awaySaved, Math.round(awayShots * (0.32 + Math.random() * 0.16)))
+    Math.max(awayScore+awaySaved, Math.round(awayShots * (0.32 + simulationRandom() * 0.16)))
   );
 
   // Diminishing xG curve: routs (e.g. 10-0) do not require 10+ xG; clinical finishing & big-chance conversion keep xG realistic (~3.8-5.8 on 10-0).
-  const homeXg = estimatedXg(homeScore, lambdaHome, Math.random());
-  const awayXg = estimatedXg(awayScore, lambdaAway, Math.random());
+  const homeXg = estimatedXg(homeScore, lambdaHome, simulationRandom());
+  const awayXg = estimatedXg(awayScore, lambdaAway, simulationRandom());
 
-  const homeCorners = Math.max(0, Math.round(homeShots * 0.34 + Math.random() * 4 - 2));
-  const awayCorners = Math.max(0, Math.round(awayShots * 0.34 + Math.random() * 4 - 2));
+  const homeCorners = Math.max(0, Math.round(homeShots * 0.34 + simulationRandom() * 4 - 2));
+  const awayCorners = Math.max(0, Math.round(awayShots * 0.34 + simulationRandom() * 4 - 2));
 
   const plans=lineups ?? [home,away].map((team,i)=>planLineup(team,year,competitionType,
-    (i===0?forcedReds?.home:forcedReds?.away) ?? Number(Math.random()<0.015),suspendedKeys));
+    (i===0?forcedReds?.home:forcedReds?.away) ?? Number(simulationRandom()<0.015),suspendedKeys));
   const savedShots:NonNullable<MatchStats['savedShots']>=[];
   const incidents=plans.flatMap(p=>p.incidents);
   const sides=[home,away].map((team,i)=>{
@@ -512,7 +446,7 @@ export function generateMatchStats(
     const counts={saved:target-(i===0?homeScore+homeSaved:awayScore+awaySaved),
       wide:total-target-(i===0?homeMissed:awayMissed), corner:i===0?homeCorners:awayCorners};
     for(const kind of ['saved','wide','corner'] as const) for(let n=0;n<counts[kind];n++){
-      const minute=1+Math.floor(Math.random()*minutes);
+      const minute=1+Math.floor(simulationRandom()*minutes);
       const {name:player,id:playerId}=pickWeightedPlayer(onPitch(plan,minute),kind==='corner'?'ASSISTER':'SCORER');
       if(kind==='saved') savedShots.push({minute,teamId:team.id,player,playerId});
       else incidents.push({minute,teamId:team.id,kind,player,playerId});
@@ -523,12 +457,12 @@ export function generateMatchStats(
   const [homeYellows,awayYellows]=plans.map(p=>p.cards.filter(c=>c.type==='YELLOW'||c.secondYellow).length);
   const [homeReds,awayReds]=plans.map(p=>p.cards.filter(c=>c.type==='RED').length);
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
-  const attendance = Math.round(baseAttendance + Math.random() * 28000);
+  const attendance = Math.round(baseAttendance + simulationRandom() * 28000);
   const award=matchAward(sides,goals,kicks);
   // Store equal-duration possession samples so playback sums to the recorded percentage.
   const possession:string[]=Array.from({length:100},(_,i)=>i<homePossession?'H':'A');
   for(let i=possession.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
+    const j=Math.floor(simulationRandom()*(i+1));
     [possession[i],possession[j]]=[possession[j],possession[i]];
   }
   return {
@@ -574,7 +508,7 @@ export function changeRules(year:number, competition?:CompetitionType) {
     reserveKeeper:year===1994 && competition==='WORLD_CUP'};
 }
 
-const pick=<T,>(list:T[])=>list[Math.floor(Math.random()*list.length)];
+const pick=<T,>(list:T[])=>list[Math.floor(simulationRandom()*list.length)];
 function substitute(plan:MatchLineup,teamId:string,minute:number,out:ActivePlayer,incoming:ActivePlayer,opportunity:MatchIncident['opportunity']){
   plan.appearances.find(a=>a.playerId===out.id)!.off=minute;
   plan.appearances.push({name:incoming.name,playerId:incoming.id,on:minute,keeperFrom:incoming.position==='GK'?minute:undefined});
@@ -586,7 +520,7 @@ function substitute(plan:MatchLineup,teamId:string,minute:number,out:ActivePlaye
 export function extraTimeChange(plan:MatchLineup,teamId:string,year:number,type:CompetitionType) {
   const rule=changeRules(year,type);
   const used=plan.incidents.filter(e=>e.kind==='substitution').length;
-  if(used>=rule.limit+Number(rule.extra)||Math.random()>.60)return;
+  if(used>=rule.limit+Number(rule.extra)||simulationRandom()>.60)return;
   const bench=plan.squad.filter(p=>p.position!=='GK'&&!plan.appearances.some(a=>a.playerId===p.id));
   const outgoing=pick(onPitch(plan,91).filter(p=>p.position!=='GK'));
   if(outgoing && bench.length)substitute(plan,teamId,91,outgoing,bench.find(p=>p.position===outgoing.position)??bench[0],used===rule.limit?'extra':'interval');
@@ -602,17 +536,17 @@ export function planLineup(nation:Nation, year:number, competition:CompetitionTy
   const plan:MatchLineup={squad,appearances:starters.map(p=>({name:p.name,playerId:p.id,on:0,keeperFrom:p.position==='GK'?0:undefined})),incidents:[],cards:[]};
   const teamId=nation.id;
   const booked=new Set<string>();
-  const second=year>=1970 && red && Math.random()<0.55;
-  const dismissal=red?30+Math.floor(Math.random()*59):0;
-  const first=second?5+Math.floor(Math.random()*(dismissal-5)):0;
+  const second=year>=1970 && red && simulationRandom()<0.55;
+  const dismissal=red?30+Math.floor(simulationRandom()*59):0;
+  const first=second?5+Math.floor(simulationRandom()*(dismissal-5)):0;
   let protectedId:string|undefined;
   const rule=changeRules(year,competition);
-  const count=Math.min(rule.limit,2+Math.floor(Math.random()*4));
-  const injury=Math.random()<.12?12+Math.floor(Math.random()*78):0;
-  const forced=!!injury&&Math.random()<.55;
+  const count=Math.min(rule.limit,2+Math.floor(simulationRandom()*4));
+  const injury=simulationRandom()<.12?12+Math.floor(simulationRandom()*78):0;
+  const forced=!!injury&&simulationRandom()<.55;
   const windows=new Set<number>();
   while(windows.size<Math.min(count,rule.windows)){
-    const minute=50+Math.floor(Math.random()*38);
+    const minute=50+Math.floor(simulationRandom()*38);
     // Linear probing keeps deterministic test streams from stalling.
     let slot=minute;
     while(windows.has(slot))slot=50+(slot-49)%38;
@@ -620,10 +554,10 @@ export function planLineup(nation:Nation, year:number, competition:CompetitionTy
   }
   const slots=[...windows];
   const subs=Array.from({length:count},(_,i)=>slots[i%slots.length]);
-  if(count && Math.random()<.12)subs[0]=46;
+  if(count && simulationRandom()<.12)subs[0]=46;
   const used=new Set<number>();
   let changes=0,keeperException=false;
-  const bookings=year<1970?[]:Array.from({length:Math.floor(Math.random()*4)},()=>8+Math.floor(Math.random()*80));
+  const bookings=year<1970?[]:Array.from({length:Math.floor(simulationRandom()*4)},()=>8+Math.floor(simulationRandom()*80));
   for(const minute of [...new Set([first,dismissal,injury,...subs,...bookings])].filter(Boolean).sort((a,b)=>a-b)){
     const available=()=>onPitch(plan,minute).filter(p=>plan.appearances.some(a=>a.playerId===p.id && a.on<minute));
     const change=(out:ActivePlayer,keeper=false)=>{

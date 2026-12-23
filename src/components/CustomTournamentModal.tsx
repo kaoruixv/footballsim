@@ -111,6 +111,7 @@ interface CustomTournamentModalProps {
   currentYear: number;
   nations: Record<string, Nation>;
   savedTemplates: CustomTournamentTemplate[];
+  nextId: () => string;
   initialCustomNationIds?: string[];
   onClose: () => void;
   onLaunchTemplate: (template: CustomTournamentTemplate) => void;
@@ -124,6 +125,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   currentYear,
   nations,
   savedTemplates,
+  nextId,
   initialCustomNationIds,
   onClose,
   onLaunchTemplate,
@@ -193,7 +195,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
   if (!open) return null;
 
   const buildDraftTemplate = (): CustomTournamentTemplate => ({
-    id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    id: nextId(),
     name: name.trim() || 'Custom Tournament',
     shortLabel: (shortLabel.trim().toUpperCase() || 'CUST').slice(0, 6),
     teamCount,
@@ -261,7 +263,7 @@ export const CustomTournamentModal: React.FC<CustomTournamentModalProps> = ({
       for(const [i,item] of rows.entries()){
         try {
           const t={firstYear:currentYear, enabled:true, cycleYears:null, ...item,
-            id:item?.id??'imported_'+Date.now()+'_'+i};
+            id:item?.id??'imported_'+nextId()+'_'+savedTemplates.length+'_'+i};
           validateTemplate(t,nations,true,currentYear);
           if(ids.has(t.id)) throw new Error('Duplicate ID '+t.id);
           ids.add(t.id);

@@ -1,3 +1,4 @@
+import {simulationRandom} from './simulationContext';
 import {
   CompetitionType,
   HostBidRound,
@@ -88,15 +89,15 @@ const JOINT_BID_TEMPLATES: Partial<Record<CompetitionType, string[][]>> = {
 // A recorded appointment demonstrates that the exact bid hosted this edition,
 // even where the historical stadium register is incomplete.
 export function qualifiesHostBid(ids: string[], competition: CompetitionType, year: number,
-  nations: Record<string, Nation>, teamCount?: number): boolean {
+  nations: Record<string, Nation>, teamCount?: number, venues?:import("../types").Stadium[]): boolean {
   if (!ids.length || new Set(ids).size !== ids.length || ids.some(id => !nations[id])) return false;
   const recorded = getHistoricalHostIds(competition, year, nations);
   const entry = HISTORICAL_HOSTS[competition]?.[year];
   const recordedSize = Array.isArray(entry) ? entry.length : entry ? 1 : 0;
   if (recordedSize === recorded.length && recorded.length === ids.length && recorded.every(id => ids.includes(id))) return true;
-  const ready = evaluateBidVenueReadiness(ids, competition, year, nations, teamCount);
+  const ready = evaluateBidVenueReadiness(ids, competition, year, nations, teamCount, venues);
   if (ready.shortfall || ready.needsFlagship) return false;
-  if (ids.length > 1 && ids.some(id => !evaluateBidVenueReadiness([id], competition, year, nations, teamCount).qualifiedVenues)) return false;
+  if (ids.length > 1 && ids.some(id => !evaluateBidVenueReadiness([id], competition, year, nations, teamCount, venues).qualifiedVenues)) return false;
   return competition !== 'WORLD_CUP' || year < 1930 || ids.some(id => computeNationPrestige(nations[id], year) >= 8);
 }
 
@@ -208,7 +209,7 @@ export function pickBidOptions(
       const repScore = computeNationPrestige(n, year) * 4;
       return {
         nation: n,
-        score: n.elo + repScore + recentlyHostedPenalty + rotationBonus + venueBonus + Math.random() * 140,
+        score: n.elo + repScore + recentlyHostedPenalty + rotationBonus + venueBonus + simulationRandom() * 140,
       };
     })
     .sort((a, b) => b.score - a.score);
@@ -304,7 +305,7 @@ export function runHostVote(
 
   const campaignMomentum = new Map<string, number>();
   for (const opt of options) {
-    campaignMomentum.set(opt.id, (Math.random() - 0.5) * (0.4 + driftNorm * 1.4));
+    campaignMomentum.set(opt.id, (simulationRandom() - 0.5) * (0.4 + driftNorm * 1.4));
   }
 
   let remaining = [...options];
@@ -361,7 +362,7 @@ export function runHostVote(
                 : 0
             : 0;
         const lobby = campaignMomentum.get(opt.id) ?? 0;
-        const voterNoise = (Math.random() - 0.5) * (1.35 + driftNorm * 1.1);
+        const voterNoise = (simulationRandom() - 0.5) * (1.35 + driftNorm * 1.1);
 
         const utility =
           sameConf +

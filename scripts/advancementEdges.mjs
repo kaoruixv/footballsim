@@ -183,5 +183,7 @@ try{
       valid++
     }
   }
+  assert.equal(valid,42)
+  assert.equal(rejected,4)
   console.log({valid,rejected},'custom shapes. Rankings, shootouts, 1990 runners, playoff exclusions, scenarios, BHC and slot failures passed.')
 }finally{Math.random=original;await server.close()}
