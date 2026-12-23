@@ -23,7 +23,7 @@ export function branch(source:Timeline, name:string):Timeline {
 }
 
 export function validate(t:Timeline) {
-  check(t.kind==='club' && t.schema===1 && (t.database===databaseVersion || t.database==='c0-2') && starts.includes(t.start),
+  check(t.kind==='club' && t.schema===1 && (t.database===databaseVersion || t.database==='c0-3' || t.database==='c0-2') && starts.includes(t.start),
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
@@ -54,29 +54,9 @@ export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'r
   const missing=requiredBackground(t.settings,t.start);
   const settings={...t.settings,...missing};
   const [extra,reserve]=await Promise.all([
-    Object.keys(missing).length ? db.load(t.start,missing) : [],
-    db.reserve(t.start,settings)
+    Object.keys(missing).length ? db.load(t.start,missing,t.database) : [],
+    db.reserve(t.start,settings,t.database)
   ]);
-  // The C0.2 core is unchanged. Restore its seasonal-only estimates for
-  // dependencies that were not yet embedded when an old preview was saved.
-  if(t.database==='c0-2') {
-    for(const p of extra) {
-      if(!Object.values(p.clubs).some(c=>c.profile)) continue;
-      p.estimates={};
-      for(const club of Object.values(p.clubs)) {
-        const value=club.profile?.seasonScaleEstimate;
-        if(value!==undefined) p.estimates[club.id]=value;
-        delete club.profile;
-      }
-    }
-    for(const club of reserve) {
-      if(!club.profile) continue;
-      const value=club.profile?.seasonScaleEstimate;
-      if(value===undefined) delete club.estimate;
-      else club.estimate=value;
-      delete club.profile;
-    }
-  }
   const packs=[...t.snapshot.packs,...extra];
   const preview={...t,settings,snapshot:{...t.snapshot,packs}};
   return change(preview,{type:'begin',reserve});

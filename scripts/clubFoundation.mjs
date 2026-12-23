@@ -43,7 +43,7 @@ try {
   for(const start of starts) {
     const index=await db.index(start);
     assert.equal(Object.keys(index.associations).length,55);
-    assert.equal(index.competitions.length,start===jan?239:173);
+    assert.equal(index.competitions.length,start===jan?245:188);
     const packs=await db.load(start,settingsFor(index.competitions.map(p=>p.competition)));
     pool[start]=Object.fromEntries(packs.map(p=>[p.competition,p]));
     let matches=0;
@@ -61,7 +61,7 @@ try {
       }
       if(edition.table) assert.equal(edition.table.reduce((n,r)=>n+r.played,0),2*p.results.filter(r=>r.counts).length);
     }
-    assert.equal(matches,start===jan?6027:2485);
+    assert.equal(matches,start===jan?6793:2485);
     console.log(start,packs.length,'packs,',matches,'cutoff-safe results');
   }
   assert(!requests.some(r=>r.includes('/detail/')));
@@ -74,7 +74,7 @@ try {
   assert(evidence.evidence.every(x=>x.lastSeen<jan));
   assert.match(rating(Object.values(p.clubs)[0],p),/ClubElo/);
   const alb=pool[jan]['ALB.1'];
-  const ratings=Object.values(alb.clubs).map(c=>rating(c,alb));
+  const ratings=Object.values(pool[jan]).flatMap(pack=>Object.values(pack.clubs).map(c=>rating(c,pack)));
   assert(ratings.some(r=>r.includes('estimate')) && ratings.some(r=>r.includes('low confidence')));
   assert.equal(rating({id:'missing',elo:null},alb),'Missing rating');
   assert(!requests.some(path=>path.includes('/squad/')));
@@ -85,9 +85,22 @@ try {
       for(const club of Object.values(pack.clubs)) if(club.profile.squad) clubs.set(club.id,club);
     }
     assert.equal(clubs.size,start===jan?473:474);
+    const providers=new Set();
+    for(const id of new Set(Object.values(pool[start]).flatMap(pack=>pack.details))) {
+      const raw=JSON.parse(readFileSync('public/clubs/c0-4/'+start+'/detail/'+id+'.json','utf8'));
+      assert.equal(raw.club,id);
+      assert.equal(raw.asOf,start);
+      for(const row of raw.evidence) {
+        assert(row.lastSeen<start);
+        if(row.source!=='Transfermarkt') continue;
+        assert(row.providerId && row.matchId && !providers.has(row.providerId));
+        providers.add(row.providerId);
+      }
+    }
+    assert.equal(providers.size,start===jan?7600:6458);
     let senior=0;
     for(const [id,club] of clubs) {
-      const raw=JSON.parse(readFileSync('public/clubs/c0-3/'+start+'/squad/'+id+'.json','utf8'));
+      const raw=JSON.parse(readFileSync('public/clubs/c0-4/'+start+'/squad/'+id+'.json','utf8'));
       const squad=validateSquad(raw,start,id);
       assert.equal(!!squad.seniorRegistrations,club.profile.squad==='senior');
       senior+=squad.seniorRegistrations?.players.length??0;
@@ -130,7 +143,7 @@ try {
   const run=(start,settings)=>create('Test',start,Object.keys(settings).sort().map(k=>pool[start][k]),settings,405);
   const a=run(jan,settings);
   const b=run(jul,settingsFor(['SWE.1','SWE.2']));
-  assert.equal(a.database,'c0-3');
+  assert.equal(a.database,'c0-4');
   const legacy=structuredClone(run(jan,settingsFor(['ENG.EFL'])));
   legacy.database='c0-2';
   for(const c of Object.values(legacy.snapshot.packs[0].clubs)) delete c.profile;

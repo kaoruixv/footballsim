@@ -36,7 +36,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Enable club mode');
-    await p.getByText(/270 of 270/).waitFor();
+    await p.getByText(/276 of 276/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     await click(/^Add ENG\.1 /);
@@ -87,14 +87,14 @@ try {
     await click(/^2025-26/);
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/204 of 204/).waitFor();
+    await p.getByText(/219 of 219/).waitFor();
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
     await p.getByRole('heading',{name:/Allsvenskan/}).waitFor();
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/204 of 204/).waitFor();
+    await p.getByText(/219 of 219/).waitFor();
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
     await p.getByText(/Starting simulation adds GER\.1/).waitFor();

@@ -2,8 +2,9 @@ import {starts, type Squad, type Catalogue, type Club, type Evidence, type Pack,
 
 import release from './release.json';
 
-export const databaseVersion = release.version;
 import {cupEntries} from '../engine/club'
+
+export const databaseVersion = release.version;
 
 
 // The July research catalogue has no published FA Cup draw. A selectable
@@ -182,12 +183,14 @@ export class ClubDatabase {
       return data;
     });
   }
-  private async json<T>(start:Start, path:string):Promise<T> {
+  private async json<T>(start:Start, path:string, version=databaseVersion):Promise<T> {
     check(starts.includes(start), 'Unsupported club start date.');
-    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+start+'/'+path+'.json',
+    check(version===databaseVersion || version==='c0-2' || version==='c0-3');
+    const prefix=version===databaseVersion?'':'legacy/'+version+'/';
+    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+databaseVersion+'/'+prefix+start+'/'+path+'.json',
       {signal:this.abort.signal});
     check(res.ok && res.headers.get('content-type')?.includes('json'),
-      'Club data unavailable. Prepare the private C0.3 packs and retry.');
+      'Club data unavailable. Prepare the private '+version+' packs and retry.');
     return res.json();
   }
   async index(start:Start) {
@@ -198,20 +201,20 @@ export class ClubDatabase {
       return data;
     });
   }
-  async load(start:Start, settings:Settings) {
+  async load(start:Start, settings:Settings, version=databaseVersion) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs:Pack[] = [];
     // Bound concurrent requests when a whole pyramid is selected.
     for (let i=0; i<codes.length; i+=8) {
       packs.push(...await Promise.all(codes.slice(i,i+8).map(async code =>
-        validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code),start,code))));
+        validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code))));
     }
     return packs;
   }
-  async reserve(start:Start, settings:Settings) {
+  async reserve(start:Start, settings:Settings, version=databaseVersion) {
     if (!['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code])) return [];
-    const result=await this.json<{start:Start;clubs:Club[]}>(start,'reserve');
+    const result=await this.json<{start:Start;clubs:Club[]}>(start,'reserve',version);
     check(result.start===start && result.clubs.every(c=>validClub(c.id) && c.name &&
       (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
     check(new Set(result.clubs.map(c=>c.id)).size===result.clubs.length);

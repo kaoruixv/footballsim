@@ -1,13 +1,13 @@
 # C3B domestic competition coverage
 
-The matrix covers all domestic entries in either C0.2 start and the generated options. Each regional group counts separately. The three C2 UEFA competitions are excluded. See [the handoff](C3B-HANDOFF.md) for research, assumptions and tests.
+The matrix covers all domestic entries in either C0.4 start and the generated options. Each regional group counts separately. The three C2 UEFA competitions are excluded. See [the handoff](C3B-HANDOFF.md) for research, assumptions and tests.
 
 **Fully implemented — 0 certified.** All playable entries have at least one provisional element. Completing a simulation tests progression, not official rule accuracy.
 
 | Start | Associations with a playable edition | Partial leagues | Partial cups | Playable at opening | Playable next season | Historical only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-01-01 | 55 | 213 | 33 | 84 | 162 | 21 |
-| 2026-07-01 | 54 | 157 | 32 | 174 | 15 | 12 |
+| 2026-01-01 | 55 | 213 | 33 | 89 | 157 | 27 |
+| 2026-07-01 | 54 | 157 | 32 | 174 | 15 | 27 |
 
 **Partial** starts with the recorded results or a fresh field. **Partial next** retains an incomplete opening edition without inventing results. Use Next season to begin a simulated edition. **Historical** permits inspection and historical edits only. A dash in a date column means the pack is absent.
 
@@ -24,9 +24,9 @@ The last column describes promotion to a selected higher division. Relegation mi
 | ALB.4.a | Historical | — | cross-year | — | — |
 | ALB.4.b | Historical | — | cross-year | — | — |
 | AND.1 | Partial next | Partial | cross-year | 9 clubs × 3 meetings per pairing or 10 clubs × 3 meetings per pairing | — |
-| AND.2 | Partial next | — | cross-year | 8 clubs × 3 meetings per pairing | 1 automatic + 1 survival tie → AND.1 |
+| AND.2 | Partial next | Historical | cross-year | 8 clubs × 3 meetings per pairing | 1 automatic + 1 survival tie → AND.1 |
 | ARM.1 | Partial | Partial | cross-year | 10 clubs × 3 meetings per pairing or 12 clubs × 3 meetings per pairing | — |
-| ARM.2 | Partial | — | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic → ARM.1 |
+| ARM.2 | Partial | Historical | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic → ARM.1 |
 | AUT.1 | Partial | Partial | cross-year | 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (floor) → 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) or 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) | — |
 | AUT.2 | Partial next | Partial | cross-year | 15 clubs × 2 meetings per pairing or 16 clubs × 2 meetings per pairing | 1 automatic → AUT.1 |
 | AUT.3.mitte | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
@@ -34,13 +34,13 @@ The last column describes promotion to a selected higher division. Relegation mi
 | AUT.3.west | Partial next | — | cross-year | 17 clubs × 2 meetings per pairing | — |
 | AUT.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | AZE.1 | Partial | Partial | cross-year | 12 clubs × 3 meetings per pairing | — |
-| AZE.2 | Partial | — | cross-year | 10 clubs × 3 meetings per pairing | 1 automatic → AZE.1 |
+| AZE.2 | Partial | Historical | cross-year | 10 clubs × 3 meetings per pairing | 1 automatic → AZE.1 |
 | AZE.3 | Partial next | — | cross-year | 12 clubs × 2 meetings per pairing | 1 automatic → AZE.2 |
 | BEL.1 | Partial | Partial | cross-year | 16 clubs × 2 meetings per pairing, groups 6/6/4 × 2 (half/half/full) → 16 clubs × 2 meetings per pairing or 18 clubs × 2 meetings per pairing | — |
-| BEL.2 | Partial next | Partial | cross-year | 17 clubs × 2 meetings per pairing or 15 clubs × 2 meetings per pairing | 1 automatic + 4-team playoff → BEL.1 |
+| BEL.2 | Partial | Partial | cross-year | 17 clubs × 2 meetings per pairing or 15 clubs × 2 meetings per pairing | 1 automatic + 4-team playoff → BEL.1 |
 | BEL.Cup | Partial next | Partial | cross-year | Generated knockout, two-leg SF | — |
 | BIH.1 | Partial next | Partial | cross-year | 10 clubs × 4 meetings per pairing | — |
-| BIH.2.fbih | Partial next | — | cross-year | 14 clubs × 2 meetings per pairing | 1 automatic → BIH.1 |
+| BIH.2.fbih | Partial next | Historical | cross-year | 14 clubs × 2 meetings per pairing | 1 automatic → BIH.1 |
 | BIH.2.rs | Partial next | — | cross-year | 13 clubs × 2 meetings per pairing | 1 automatic → BIH.1 |
 | BIH.3.fbih-centar | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
 | BIH.3.fbih-jug | Partial next | — | cross-year | 15 clubs × 2 meetings per pairing | — |
@@ -62,18 +62,19 @@ The last column describes promotion to a selected higher division. Relegation mi
 | CRO.3 | Partial | — | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic → CRO.2 |
 | CRO.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | CYP.1 | Partial next | Partial | cross-year | 14 clubs × 2 meetings per pairing, groups 6/8 × 2/1 (full) | — |
-| CYP.2 | Partial next | — | cross-year | 16 clubs × 1 meetings per pairing, groups 8/8 × 2 (full) | — |
+| CYP.2 | Partial next | Historical | cross-year | 16 clubs × 1 meetings per pairing, groups 8/8 × 2 (full) | — |
 | CYP.3 | Partial next | — | cross-year | 16 clubs × 1 meetings per pairing, groups 8/8 × 2 (full) | — |
 | CYP.4 | Historical | — | cross-year | — | — |
 | CZE.1 | Partial | Partial | cross-year | 16 clubs × 2 meetings per pairing, groups 6/4/6 × 1/0/1 (full), placement knockout | — |
-| CZE.2 | Partial next | Partial | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic + 2 survival ties → CZE.1 |
+| CZE.2 | Partial | Partial | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic + 2 survival ties → CZE.1 |
 | CZE.3.a | Partial next | — | cross-year | 17 clubs × 2 meetings per pairing | — |
 | CZE.3.b | Partial next | — | cross-year | 17 clubs × 2 meetings per pairing | — |
 | CZE.3.msfl | Partial next | — | cross-year | 18 clubs × 2 meetings per pairing | — |
 | CZE.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | DEN.1 | Partial | Partial | cross-year | 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) | — |
 | DEN.2 | Partial next | Partial | cross-year | 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) | 2 automatic → DEN.1 |
-| DEN.3 | — | Partial | cross-year | 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) | 2 automatic → DEN.2 |
+| DEN.3 | Historical | Partial | cross-year | 12 clubs × 2 meetings per pairing, groups 6/6 × 2 (full) | — |
+| DEN.4 | Historical | Historical | cross-year | — | — |
 | DEN.Cup | Partial next | Partial | cross-year | Generated knockout, two-leg SF, two-leg QF | — |
 | ENG.1 | Partial | Partial | cross-year | 20 clubs × 2 meetings per pairing | — |
 | ENG.2 | Partial | Partial | cross-year | 24 clubs × 2 meetings per pairing | 2 automatic + playoff (4 teams in 2025/26, then 6) → ENG.1 |
@@ -114,10 +115,14 @@ The last column describes promotion to a selected higher division. Relegation mi
 | EST.5.se | Partial | Partial next | annual | 14 clubs × 2 meetings per pairing | — |
 | FIN.1 | Partial | Partial | annual | 12 clubs × 2 meetings per pairing, groups 6/6 × 2/1 (full) | — |
 | FIN.2 | Partial | Partial | annual | 10 clubs × 3 meetings per pairing | 1 automatic + 1 survival tie → FIN.1 |
+| FIN.3 | Historical | Historical | annual | — | — |
+| FIN.4.a | Historical | Historical | annual | — | — |
+| FIN.4.b | Historical | Historical | annual | — | — |
+| FIN.4.c | Historical | Historical | annual | — | — |
 | FIN.Cup | Partial | Partial next | annual | Generated knockout | — |
 | FRA.1 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
 | FRA.2 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 3-team ladder + 1 survival tie → FRA.1 |
-| FRA.3 | Partial next | Partial | cross-year | 17 clubs × 2 meetings per pairing or 18 clubs × 2 meetings per pairing | 2 automatic + 1 survival tie → FRA.2 |
+| FRA.3 | Partial | Partial | cross-year | 17 clubs × 2 meetings per pairing or 18 clubs × 2 meetings per pairing | 2 automatic + 1 survival tie → FRA.2 |
 | FRA.4.a | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
 | FRA.4.b | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
 | FRA.4.c | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
@@ -180,7 +185,7 @@ The last column describes promotion to a selected higher division. Relegation mi
 | KAZ.3.ne | Historical | Historical | annual | — | — |
 | KAZ.3.sw | Historical | Historical | annual | — | — |
 | KOS.1 | Partial next | Partial | cross-year | 10 clubs × 4 meetings per pairing | — |
-| KOS.2 | Partial next | — | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic → KOS.1 |
+| KOS.2 | Partial next | Historical | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic → KOS.1 |
 | KOS.3 | Partial next | — | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic → KOS.2 |
 | LIE.Cup | Partial next | — | cross-year | Generated knockout | — |
 | LTU.1 | Partial | Partial | annual | 10 clubs × 4 meetings per pairing, exclude withdrawals | — |
@@ -211,7 +216,7 @@ The last column describes promotion to a selected higher division. Relegation mi
 | MLT.3 | Historical | — | cross-year | — | — |
 | MLT.4 | Historical | — | cross-year | — | — |
 | MNE.1 | Partial next | Partial | cross-year | 10 clubs × 4 meetings per pairing | — |
-| MNE.2 | Partial next | — | cross-year | 10 clubs × 4 meetings per pairing | 1 automatic + 2 survival ties → MNE.1 |
+| MNE.2 | Partial next | Historical | cross-year | 10 clubs × 4 meetings per pairing | 1 automatic + 2 survival ties → MNE.1 |
 | NED.1 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
 | NED.2 | Partial next | Partial | cross-year | 20 clubs × 2 meetings per pairing | 2 automatic + 6-team playoff + 1 survival tie → NED.1 |
 | NED.3 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
@@ -228,7 +233,7 @@ The last column describes promotion to a selected higher division. Relegation mi
 | NOR.3.2 | Partial | Partial | annual | 14 clubs × 2 meetings per pairing | 1 automatic → NOR.2 |
 | NOR.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | POL.1 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
-| POL.2 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 4-team playoff → POL.1 |
+| POL.2 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 4-team playoff → POL.1 |
 | POL.3 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 4-team playoff → POL.2 |
 | POL.4.1 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
 | POL.4.2 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | — |
@@ -243,7 +248,7 @@ The last column describes promotion to a selected higher division. Relegation mi
 | ROU.1 | Partial next | Partial | cross-year | 16 clubs × 2 meetings per pairing, groups 6/10 × 2/1 (half) | — |
 | ROU.2 | Partial next | Partial | cross-year | 22 clubs × 1 meetings per pairing, groups 6/8/8 × 2/1/1 (full) | 2 automatic + 2 survival ties → ROU.1 |
 | RUS.1 | Partial | Partial | cross-year | 16 clubs × 2 meetings per pairing | — |
-| RUS.2 | Partial next | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 2 survival ties → RUS.1 |
+| RUS.2 | Partial | Partial | cross-year | 18 clubs × 2 meetings per pairing | 2 automatic + 2 survival ties → RUS.1 |
 | SCO.1 | Partial | Partial | cross-year | 12 clubs × 3 meetings per pairing, groups 6/6 × 1 (full) | — |
 | SCO.2 | Partial | Partial | cross-year | 10 clubs × 4 meetings per pairing | 1 automatic + 3-team ladder + 1 survival tie → SCO.1 |
 | SCO.3 | Partial | Partial | cross-year | 10 clubs × 4 meetings per pairing | 1 automatic + 4-team playoff with incumbent → SCO.2 |
@@ -271,9 +276,9 @@ The last column describes promotion to a selected higher division. Relegation mi
 | SVK.3.zapad | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | — |
 | SVK.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | SVN.1 | Partial next | Partial | cross-year | 10 clubs × 4 meetings per pairing | — |
-| SVN.2 | Partial next | — | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic + 1 survival tie → SVN.1 |
-| SVN.3.vzhod | Partial next | — | cross-year | 13 clubs × 2 meetings per pairing | — |
-| SVN.3.zahod | Partial next | — | cross-year | 14 clubs × 2 meetings per pairing | — |
+| SVN.2 | Partial next | Historical | cross-year | 16 clubs × 2 meetings per pairing | 1 automatic + 1 survival tie → SVN.1 |
+| SVN.3.vzhod | Partial next | Historical | cross-year | 13 clubs × 2 meetings per pairing | — |
+| SVN.3.zahod | Partial next | Historical | cross-year | 14 clubs × 2 meetings per pairing | — |
 | SVN.Cup | Partial next | Partial | cross-year | Generated knockout | — |
 | SWE.1 | Partial | Partial | annual | 16 clubs × 2 meetings per pairing | — |
 | SWE.2 | Partial | Partial | annual | 16 clubs × 2 meetings per pairing | 2 automatic + 2-team ladder + 1 survival tie → SWE.1 |

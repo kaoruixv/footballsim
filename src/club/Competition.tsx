@@ -258,7 +258,7 @@ function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:P
     return ()=>{active=false};
   },[db,index,open,settings,pack,detailed]);
   return <div className="p-4">
-    <p className="mb-2 text-xs text-muted">Opening ratings · {pack.start} · {detailed?'Player observations are incomplete and do not verify registration.':'Background mode skips player data.'} Crest dates unverified.</p>
+    <p className="mb-2 text-xs text-muted">Opening ratings · {pack.start} · {detailed?'Observations may overlap across sources, are incomplete and do not verify registration.':'Background mode skips player data.'} Crest dates unverified.</p>
     {Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2"><Crest club={c}/><div><strong>{c.name}</strong> · {c.association}
@@ -271,7 +271,7 @@ function Clubs({db,pack,packs,clubs,settings}:{db:ClubDatabase;pack:Pack;packs:P
         {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
       {open?.club.id===c.id && (error?<p role="alert">{error}</p>:data?.club===c.id?
-        'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen}</li>)}</ul>:
+        'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen} · {p.source}</li>)}</ul>:
         <SquadLists data={data}/>:<p role="status">Loading player data…</p>)}
     </div>)}
   </div>;

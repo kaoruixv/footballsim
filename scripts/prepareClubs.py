@@ -1,4 +1,4 @@
-"""Stage the private C0.3 research build for local use. Never copy raw inputs."""
+"""Stage the private C0.4 research build for local use. Never copy raw inputs."""
 import csv
 import hashlib
 import json
@@ -13,7 +13,7 @@ manifest = json.loads((root / 'src/club/release.json').read_text())
 version = manifest['version']
 if not re.fullmatch('c[0-9]+-[0-9]+', version):
     raise ValueError('Invalid release name')
-src = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / f'club-{version}' / 'build'
+src = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root.parent / f'club-{version}' / 'club-c0' / 'build'
 release = root / 'public' / 'clubs' / version
 release.parent.mkdir(parents=True, exist_ok=True)
 stage = tempfile.TemporaryDirectory(dir=release.parent)
@@ -45,7 +45,7 @@ def records(name):
 
 def check(ok, where):
     if not ok:
-        raise ValueError(f'Invalid or out-of-period C0.3 data in {where}')
+        raise ValueError(f'Invalid or out-of-period C0.4 data in {where}')
 
 
 def before(day, cutoff):
@@ -134,6 +134,17 @@ for start in ('2026-01-01', '2026-07-01'):
     enrichment = read(f'{start}/club-enrichment.json')
     check(enrichment['start'] == start and not enrichment['productionEnabled'], start)
     rows = unique((r['club'], r) for r in enrichment['clubs'])
+    appearances = read(f'{start}/appearances.json')
+    check(appearances['registrationVerified'] is False, start)
+    seen, observations = set(), {}
+    for a in appearances['rows']:
+        club, player = a['club_id'], a['tm_player_id']
+        check(club in rows and a['start'] == start and a['decision'] == 'latest_observed'
+              and before(a['played_on'], start) and a['player'].strip()
+              and player.isdigit() and player not in seen, (club, player))
+        seen.add(player)
+        observations.setdefault(club, []).append(dict(player=a['player'], lastSeen=a['played_on'],
+            position=None, source='Transfermarkt', providerId=player, matchId=a['tm_match_id']))
     available = squads(start, rows)
     seasonal = unique((r['club'], int(r['estimatedElo'])) for r in estimates if r['start'] == start)
     ratings, members, result_ids = {}, set(), set()
@@ -165,13 +176,22 @@ for start in ('2026-01-01', '2026-07-01'):
         for club in clubs:
             check(re.fullmatch('[a-f0-9]{20}', club) and clubs[club]['id'] == club, path)
             row = rows[club]
-            check(all(clubs[club].get(k) == row[v] for k,v in [('name','name'), ('elo','providerRating'),
+            # Two July packs use a competition-specific display name for the same ID.
+            aliases = {('ARM.2','7777ed98f77c33fa22ad'): ('FC Avshar/Ararat','Araks (Ararat)'),
+                       ('AZE.2','6dcee64debd99f818dea'): ('Gäncäbasar (Gäncä)','FC Cäbrayıl')}
+            names = (clubs[club]['name'], row['name'])
+            if names[0] != names[1]:
+                check(start == '2026-07-01' and aliases.get((code, club)) == names, path)
+                review.add(club)
+            check(all(clubs[club].get(k) == row[v] for k,v in [ ('elo','providerRating'),
                   ('eloDate','providerDate'), ('eloSource','providerSource')]), path)
             members.add(club)
             clubs[club]['profile'] = profile(row, start, available.get(club))
             observed = f'{start}/detail/{club}.json'
-            if club not in details and (src / observed).is_file():
-                data = read(observed)
+            if club not in details and ((src / observed).is_file() or club in observations):
+                data = read(observed) if (src / observed).is_file() else dict(
+                    asOf=start, club=club, registrationVerified=False, evidence=[])
+                data['evidence'].extend(observations.get(club, []))
                 check(data['asOf'] == start and data['club'] == club and not data['registrationVerified']
                       and all(before(p['lastSeen'], start) for p in data['evidence']), observed)
                 write(observed, data)
@@ -184,13 +204,32 @@ for start in ('2026-01-01', '2026-07-01'):
         write(path, pack)
         entries[code] = {k: entry[k] for k in (*fields[:-1], 'teams', 'results', 'ties', 'elo')}
     check(members == rows.keys() and seasonal.keys() <= members, start)
-    check(details == {f.stem for f in (src/start/'detail').glob('*.json')}, start)
+    check(details == {f.stem for f in (src/start/'detail').glob('*.json')} | set(observations), start)
     write(f'{start}/reserve.json', dict(start=start, clubs=list(reserve.values())))
     write(f'{start}/index.json', dict(start=start, associations=associations, competitions=list(entries.values())))
     print(start, len(entries), 'competitions,', len(details), 'detail files')
 
+# A saved preview can still need earlier background packs or UEFA reserves.
+# Keep those inputs separate from new starts and exclude duplicate media.
+for legacy, folder in [('c0-2', 'club-integration'), ('c0-3', 'club-c3a')]:
+    base = root.parent / folder / 'public' / 'clubs' / legacy
+    if len(sys.argv) > 2:
+        base = Path(sys.argv[2]) / legacy
+    if not base.exists():
+        # Re-use a previously verified legacy cache on subsequent imports.
+        base = release / 'legacy' / legacy
+    if not base.exists():
+        raise FileNotFoundError(f'Provide a prepared {legacy} directory for legacy saves. See COMBINED-QA.md.')
+    for start in ('2026-01-01', '2026-07-01'):
+        source = base / start
+        for path in [source / 'reserve.json', *sorted((source / 'core').glob('*.json'))]:
+            target = out / 'legacy' / legacy / path.relative_to(base)
+            target.parent.mkdir(exist_ok=True, parents=True)
+            target.write_bytes(path.read_bytes())
+    check(fingerprint(out / 'legacy' / legacy) == manifest['legacy'][legacy], legacy)
+
 # Pin the complete reviewed output, including club/player joins and omitted files.
-actual = {d.name: fingerprint(d) for d in sorted(out.iterdir())}
+actual = {d.name: fingerprint(d) for d in sorted(out.iterdir()) if d.name != 'legacy'}
 if actual != manifest['sha256']:
     raise ValueError('Release differs from reviewed manifest: ' + json.dumps(actual))
 
