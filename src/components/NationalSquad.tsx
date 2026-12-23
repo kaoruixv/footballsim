@@ -12,7 +12,12 @@ const positions = [
 function careerLabel(player: ActivePlayer): string {
   const career = player.internationalCareer;
   if (!career) return 'Career dates unverified';
-  if (career.finalCapYear === undefined) return `Debut ${career.debutYear}`;
+  if (career.finalCapYear === undefined) {
+    const latest = player.lastRecordedCapYear;
+    return latest && latest > career.debutYear
+      ? `Debut ${career.debutYear} · Last recorded cap ${latest}`
+      : `Debut ${career.debutYear}`;
+  }
   if (career.debutYear === career.finalCapYear) return String(career.debutYear);
   return `${career.debutYear}–${career.finalCapYear}`;
 }
@@ -98,7 +103,7 @@ export function NationalSquad({ squad, year, allNations }: {
       <details className="mt-2 text-xs text-muted">
         <summary className="cursor-pointer">How squad records are classified</summary>
         <p className="mt-1">
-          Career dates run from the first to the final senior international cap. A single debut label means the end year is unverified.
+          Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
           A match appearance or a tournament squad listing confirms a player for that year. Eligibility uses estimates where career records are incomplete. Ratings are simulated.
         </p>
       </details>

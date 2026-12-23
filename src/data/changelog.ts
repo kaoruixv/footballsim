@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.34';
+export const CURRENT_APP_VERSION = 'Beta 0.7.35';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.35',date:'Dec 2026',title:'International career coverage for every national team',highlights:[
+    {tag:'DATA',text:'All 211 current national teams now have sourced senior debuts and later appearances. Verified final caps guide squad eligibility.'},
+    {tag:'UI',text:'Player cards show the most recent recorded cap when the end of an international career is still unverified.'},
+  ]},
   {version:'Beta 0.7.34',date:'Dec 2026',title:'Senior international player careers',highlights:[
     {tag:'DATA',text:'Verified senior international debut and final-cap years guide national squad eligibility. Russia’s 2004 player pool includes all 32 players capped that year.'},
     {tag:'UI',text:'Nation profiles group the squad by position and show career years, records for the selected year and simulation fillers.'},
