@@ -69,7 +69,7 @@ try {
   const load = name => server.ssrLoadModule('/src/club/'+name)
   const { ClubDatabase, evidenceIndex } = await load('database.ts')
   const { create, change, validate, startSimulation, branch } = await load('saves.ts')
-  const { engine, requiredBackground, view } = await load('bridge.ts')
+  const { engine, requiredBackground, hasFormat, view } = await load('bridge.ts')
   const { Competition, Matches, ScoreEditor } = await load('Competition.tsx')
   const db = new ClubDatabase()
   const state = t => t.snapshot.simulation.state
@@ -160,10 +160,13 @@ try {
     validate(candidate)
 
     const full=advance(await startSimulation(timeline(allCodes),db),seasonEnd)
+    const records=allCodes.filter(code=>!hasFormat(code,start))
+    assert(records.length)
+    const isolated=advance(await startSimulation(timeline([...pilot,...records]),db),seasonEnd)
     const sample=advance(await startSimulation(timeline(pilot),db),seasonEnd)
     for(const code of pilot) {
       const byCode=t=>state(t).editions.filter(e=>e.competition===code)
-      assert.deepEqual(byCode(full),byCode(sample),'Records-only selection affected '+code)
+      assert.deepEqual(byCode(isolated),byCode(sample),'Records-only selection affected '+code)
     }
     validate(copy(full))
     const invalid=copy(sample)
@@ -173,8 +176,8 @@ try {
     assert.throws(()=>validate(invalid),/Unexpected preview edits/)
     const recorded=pool.get(start==='2026-01-01'?'ESP.1':'LTU.1')
     const row=recorded.results.find(g=>g.counts)
-    const revised=change(branch(full,'Correct'),{type:'edit',competition:recorded.competition,match:row.id,score:{hg:9,ag:0}})
-    const table=t=>view(t.snapshot,recorded).table.find(r=>r.club===row.home)
+    const revised=change(branch(full,'Correct'),{type:'edit',competition:recorded.competition,season:recorded.season,match:row.id,score:{hg:9,ag:0}})
+    const table=t=>archive(t,recorded.competition)[0].table.find(r=>r.club===row.home)
     assert.equal(table(revised).gf-table(full).gf,9-row.hg)
     assert.deepEqual(get(revised,'ENG.1'),get(full,'ENG.1'))
     validate(copy(revised))

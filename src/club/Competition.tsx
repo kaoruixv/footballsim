@@ -13,14 +13,15 @@ const tabs=['Table','Matches','Clubs','History'] as const;
 
 export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
-  const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition))??packs[0]).competition);
+  const legacy=simulation?.version==='club-c2.1';
+  const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
-  const linked=simulation?[]:Object.keys(requiredBackground(t.settings));
+  const linked=simulation?[]:Object.keys(requiredBackground(t.settings,t.start));
   const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
   return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
@@ -42,12 +43,13 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       </div>
       {simulation?<div className="flex flex-wrap gap-2">
         <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'advance',through})}><Play size={14}/>Play 7 days</button>
-        <button className="fm-btn" disabled={!hasFormat(code)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
-      </div>:packs.some(p=>hasFormat(p.competition))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
+        <button className="fm-btn" disabled={!hasFormat(code,t.start,legacy)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
+      </div>:packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>}
     </div>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
+    {legacy && <p className="text-xs text-amber-ink">This save uses C2 rules. Start a new timeline for expanded competitions.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
@@ -66,7 +68,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
         </nav>
       </div>
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
-      {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code)}/>}
+      {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
       {tab==='Clubs' && <Clubs key={t.id+pack.competition+level+current.season} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
@@ -78,13 +80,20 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
   const [full,setFull]=useState(false);
   return <>
     {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">Champion · {e.clubs[e.champion]?.name}</p>}
+    {!e.fixtures.length && e.competition.endsWith('.Cup') && !e.warnings?.length && <p className="p-4">Generated cup draws use available domestic divisions at the next opening date.</p>}
     {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
+    {e.continentalWinner && <p className="px-4 pt-2 text-sm">European playoff winner · {e.clubs[e.continentalWinner]?.name}</p>}
+    {e.splits && <p className="px-4 pt-2 text-xs text-muted">Split groups · {e.splits.map(group=>group.length).join(' / ')} clubs. Positions stay within each group.</p>}
+    {e.periods?.map((rows,i)=><details className="px-4 pt-2" key={i}>
+      <summary>{i?'Closing':'Opening'} round standings</summary>
+      <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:[],table:rows,movements:[]}}/>
+    </details>)}
     {e.table?.length?<div className="overflow-auto">
       <button className="fm-btn m-2 sm:hidden" onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <table className={'fm-data w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+4):nth-child(-n+8)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':'Standings'} Point adjustments are included.</caption>
         <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map((h,i)=><th className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
-        <tbody>{e.table.map((row,i)=><tr key={row.club}>
+        <tbody>{e.table.map((row,i)=><tr key={row.club} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
           <td className="text-muted">{i+1}</td><th scope="row" className="min-w-32 text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">{e.clubs[row.club]?.name}</span></th>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
           <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td>
@@ -94,7 +103,7 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
       {e.clubs[route.club]?.name??route.club} → {route.target} · {route.stage}</p>)}
     {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
-      {e.clubs[m.club]?.name??m.club} · {m.kind} → {m.target}</p>)}
+      {e.clubs[m.club]?.name??m.club} · {m.kind} → {m.target}{m.entry && ' · '+m.entry.split('.')[1]}</p>)}
   </>;
 }
 
@@ -118,7 +127,7 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
   const score=f.score!;
   const [hg,setHome]=useState(String(score.hg));
   const [ag,setAway]=useState(String(score.ag));
-  const tied=f.deciding && Number(hg)-Number(ag)+(first?first.ag-first.hg:0)===0;
+  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+(first?first.ag-first.hg:0)===0;
   const [error,setError]=useState('');
   return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
     e.preventDefault();
@@ -179,6 +188,7 @@ export function Matches({edition:e,detailed,act,playable}:{edition:Edition;detai
       </div>
       {f.score?.regulation && <p className="text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
       {first && f.score && <p className="text-xs font-semibold">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
+      {f.drawWinner && <p className="text-xs text-muted">{e.clubs[f.drawWinner]?.name} advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
       {f.winner && <p className="text-xs text-accent-ink">Tie winner · {e.clubs[f.winner]?.name}</p>}
       {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
       {act && f.counts && (f.score?editing===f.id?

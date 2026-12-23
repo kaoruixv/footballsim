@@ -65,7 +65,7 @@ export const europeanOrder: Criterion[] = ['gd', 'gf', 'awayGoals', 'won', 'away
 
 type Game = Pick<Fixture, 'home' | 'away' | 'score' | 'counts'>
 export function standings(ids: string[], fixtures: Game[], adjustments: Record<string, number> = {},
-  rules: Ranking = {}, seed = 0, key = '', carried: Row[] = []): Row[] {
+  rules: Ranking = {}, seed = 0, key = '', carried: Row[] = [], priorMeetings: Game[] = []): Row[] {
   const points = rules.points ?? [3, 1, 0]
   check(points.length === 3 && points.every(Number.isFinite), 'Invalid league points')
   const rows = new Map<string, Row>()
@@ -108,13 +108,20 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
     groups = groups.flatMap(group => {
       if (group.length < 2) return [group]
       const members = new Set(group.map(r => r.club))
-      const mini = criterion.startsWith('head') ? standings([...members],
-        played.filter(g => members.has(g.home) && members.has(g.away)), {}, { points, order: [] }) : []
+      // Carrying a row must not discard earlier head-to-head results or
+      // add those goals to the overall totals a second time.
+      const meetings = criterion.startsWith('head') ? [...priorMeetings, ...played].filter(g =>
+        g.score && g.counts && members.has(g.home) && members.has(g.away)) : []
+      if (criterion.startsWith('head') && rules.headGames &&
+        meetings.length < group.length * (group.length - 1) * rules.headGames / 2) return [group]
+      const mini = criterion.startsWith('head') ? standings([...members], meetings, {}, { points, order: [] }) : []
       function value(row: Row) {
         switch (criterion) {
           case 'headPoints': return mini.find(r => r.club === row.club)!.points
           case 'headAwayGoals': return mini.find(r => r.club === row.club)!.awayGoals
           case 'headGd': return mini.find(r => r.club === row.club)!.gd
+          case 'headGoals': return mini.find(r => r.club === row.club)!.gf
+          case 'rounding': return rules.rounding?.[row.club] ?? 0
           case 'discipline': return -(rules.discipline?.[row.club] ?? 0)
           case 'coefficient': return rules.coefficient?.[row.club] ?? 0
           default: return row[criterion]

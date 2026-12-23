@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
 import {Plus, X} from 'lucide-react';
 import {starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
-import {julyCup, type ClubDatabase} from './database';
-import {hasFormat, requiredBackground} from './bridge';
+import {generatedEntries, type ClubDatabase} from './database';
+import {hasFormat, opensLater, requiredBackground} from './bridge';
 import {PitchArt} from '../components/Brand';
 import type {Summary} from './saves';
 
@@ -40,7 +40,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
 
   const associations={...data?.associations, UEFA:'UEFA'} as Record<string,string>;
   const entries=data?.start===start?[...data.competitions]:[];
-  if (entries.length && start==='2026-07-01') entries.push(julyCup);
+  if (entries.length) entries.push(...generatedEntries(start));
   const selected=entries.filter(e=>settings[e.competition]);
   function select(code:string, level?:Level) {
     const next={...settings};
@@ -48,11 +48,11 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     else delete next[code];
     setSettings(next);
   }
-  const linked=Object.keys(requiredBackground(settings));
+  const linked=Object.keys(requiredBackground(settings,start));
   function addGroup(prefix:string) {
     const next={...settings};
     for (const {competition:code} of entries) {
-      if (code.startsWith(prefix+'.') && hasFormat(code)) next[code]??='background';
+      if (code.startsWith(prefix+'.') && hasFormat(code,start)) next[code]??='background';
     }
     setSettings(next);
   }
@@ -60,7 +60,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     const code=e.competition.split('.')[0];
     return (!host || host===code) && (filter==='all' || (filter==='scores'?e.results>0:filter==='cups'?e.tier===null:e.tier===1))
       && [code,associations[code],e.title,e.competition].join(' ').toLowerCase().includes(query.trim().toLowerCase());
-  }).sort((a,b)=>Number(hasFormat(b.competition))-Number(hasFormat(a.competition)) || Number(!a.results)-Number(!b.results) || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
+  }).sort((a,b)=>Number(hasFormat(b.competition,start))-Number(hasFormat(a.competition,start)) || Number(!a.results)-Number(!b.results) || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
   return <>
     <section className="start-hero"><PitchArt/><div>
       <small>European club football · Research preview</small>
@@ -91,6 +91,9 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             <span className="text-xs text-muted">Add linked competitions</span>
             {['ENG','SWE','UEFA'].map((prefix,i)=><button key={prefix} className="fm-btn" disabled={!data}
               onClick={()=>addGroup(prefix)}><Plus size={14}/>{['England','Sweden','UEFA'][i]}</button>)}
+            {host && !['ENG','SWE','UEFA'].includes(host) && <button className="fm-btn" type="button"
+              disabled={!entries.some(e=>e.competition.startsWith(host+'.') && hasFormat(e.competition,start))}
+              onClick={()=>addGroup(host)}><Plus size={14}/>{associations[host]}</button>}
           </div>
           <div className="flex flex-wrap gap-2 p-4">
             <input type="search" className="fm-control min-w-0 grow" placeholder="Search leagues or countries" aria-label="Search competitions"
@@ -106,7 +109,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
           </div>
           {error?<p role="alert" className="p-4">{error} <button className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
             !data?<p role="status" className="p-4">Loading competitions…</p>:
-            <p className="px-4 pb-3 text-xs text-muted" role="status">{host==='LIE'?'Liechtenstein clubs play in the Swiss pyramid. Select Switzerland.':
+            <p className="px-4 pb-3 text-xs text-muted" role="status">{host==='LIE'?'Liechtenstein clubs play in the Swiss pyramid. The partial cup needs two eligible clubs and is available from the January start.':
               visible.length+' of '+entries.length+' competitions · '+Object.keys(data.associations).length+' UEFA associations'}</p>}
           <div className="max-h-[52vh] overflow-y-auto" key={[start,query,host,filter].join('/')}>
             {visible.map(e=>{
@@ -117,10 +120,10 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
                 onClick={()=>select(id,active?undefined:'background')}>
                 <span className="min-w-0 grow">
                   <small className="block text-xs text-muted">{associations[id.split('.')[0]]} {e.tier?'· Tier '+e.tier:''} · {e.season}
-                    <span className={hasFormat(id)?'text-accent-ink':''}>{hasFormat(id)?' · Simulation':' · Records only'}</span>
+                    <span className={hasFormat(id,start)?'text-accent-ink':''}>{hasFormat(id,start)?opensLater(start,e.season,e.results,id)?' · Simulation next season':' · Partial simulation':' · Records only'}</span>
                   </small>
                   <strong className="block text-sm">{e.title}</strong>
-                  <span className="text-xs text-muted">{e.status==='generated'?'Selected English divisions':e.teams+' clubs · '+e.elo+' sourced ratings'} · </span>
+                  <span className="text-xs text-muted">{e.status==='generated'?'Selected domestic divisions':e.teams+' clubs · '+e.elo+' sourced ratings'} · </span>
                   <span className={'text-xs '+(e.results?'text-accent-ink':'text-amber-ink')}>{e.results?e.results+' results':coverage(e)}</span>
                 </span>
                 {active?<X aria-hidden size={18}/>:<Plus aria-hidden size={18}/>}
@@ -130,7 +133,9 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
         </section>
         <form className="fm-panel grid gap-3 p-4" onSubmit={e=>{e.preventDefault();launch(name.trim()||'Clubs · '+label(start),start,settings,Number(seed))}}>
           <h2 className="font-bold">Selected competitions · {selected.length}</h2>
-          <p className="text-xs text-muted">Both levels keep results, standings and supported progression. Select adjacent divisions for promotion and relegation. Detailed mode unlocks available squads and player observations.</p>
+          <p className="text-xs text-muted">Both levels keep results, standings and supported progression. Add adjacent divisions for promotion and relegation. Some lower leagues automatically include the division above. Detailed mode unlocks available squads and player observations.</p>
+          {selected.some(e=>opensLater(start,e.season,e.results,e.competition)) && <p className="text-xs text-amber-ink">Some opening editions lack scores or draws. Use Next season to start those competitions with the same membership.</p>}
+          {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.join(', ')} in the background for cup entry and progression.</p>}
           {start==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}
           <div className="max-h-64 overflow-auto">
