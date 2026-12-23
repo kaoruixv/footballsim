@@ -17,6 +17,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
 }
 
 export function branch(source:Timeline, name:string):Timeline {
+  check(name.trim() && name.trim().length<=64,'Enter a branch name of up to 64 characters.');
   return {...structuredClone(source), id:crypto.randomUUID(), name:name.trim(), saved:0, revision:0,
     parent:{id:source.id,revision:source.revision}};
 }
@@ -40,7 +41,7 @@ export function validate(t:Timeline) {
     check(engine && engine.version===simulation.version,'This timeline needs its matching club engine.');
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state as {seed:number; packs:Pack[]};
-    check(input.seed===t.seed && JSON.stringify(input.packs)===JSON.stringify(packs),'Mismatched simulation origin.');
+    check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
     check(t.date===engine.date(simulation.state));
   } else check(t.date===t.start);
 }
@@ -49,6 +50,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
+    check(action.level==='background'||action.level==='detailed','Unknown simulation level.');
     settings={...settings,[action.competition]:action.level};
   } else if (action.type==='begin') {
     snapshot=begin(snapshot,t.seed,settings,action.reserve);
@@ -74,9 +76,10 @@ function open() {
       req.result.createObjectStore('list',{keyPath:'id'});
       req.result.createObjectStore('timelines',{keyPath:'id'});
     };
-    req.onblocked=()=>reject(new Error('Close older tabs to unlock club saves.'));
+    let blocked=false;
+    req.onblocked=()=>{blocked=true;reject(new Error('Close older tabs to unlock club saves.'))};
     req.onerror=()=>reject(req.error);
-    req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result)};
+    req.onsuccess=()=>{if(blocked)return req.result.close();req.result.onversionchange=()=>req.result.close();resolve(req.result)};
   });
 }
 async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T> {

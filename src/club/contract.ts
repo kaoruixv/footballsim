@@ -45,12 +45,13 @@ export type Fixture = {
 };
 export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string};
 export type Edition = {
+  transfers?:{club:string; target:string; stage:string}[];
   complete?:boolean; champion?:string; warnings?:string[];
   competition:string; season:string; clubs:Record<string,Club>; fixtures:Fixture[];
   table?: (Row & {club:string})[]; movements:Movement[];
 };
 export type Command =
-  | {type:'edit'; competition:string; match:string; score:Score}
+  | {type:'edit'; competition:string; season?:string; match:string; score:Score}
   | {type:'simulate'; competition:string; match:string}
   | {type:'advance'; through:string}
   | {type:'rollover'; competition:string};

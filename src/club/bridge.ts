@@ -2,8 +2,12 @@ import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixtur
 import {check, validScore} from './database';
 
 // Optional on the isolated C1 branch. Eager only inside the lazy club chunk.
-const modules = import.meta.glob<{clubEngine:ClubEngine<unknown>}>('../engine/club/index.ts', {eager:true});
-export const engine:ClubEngine<unknown>|undefined = modules['../engine/club/index.ts']?.clubEngine;
+const modules = import.meta.glob<{clubEngine:ClubEngine<unknown>;pilotRules:(year:number)=>Record<string,unknown>}>('../engine/club/index.ts', {eager:true});
+const integration = modules['../engine/club/index.ts'];
+export const engine:ClubEngine<unknown>|undefined = integration?.clubEngine;
+const definitions = new Set(Object.keys(integration?.pilotRules(2026)??{}));
+export const hasFormat = (code:string)=>!!engine && (definitions.has(code) ||
+  ['ENG.FA','ENG.EFL','UEFA.cl','UEFA.el','UEFA.co'].includes(code));
 
 export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:unknown}};
 
@@ -73,7 +77,9 @@ export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve
       state=engine.apply(state,{type:'edit',competition:pack.competition,match:match.id,score},settings);
     }
   }
-  return {...snapshot,simulation:{version:engine.version,state}};
+  // Share the immutable source packs with C2 inside the saved object graph.
+  // IndexedDB structured clone preserves shared references.
+  return {packs:(state as {packs:Pack[]}).packs,edits:{},simulation:{version:engine.version,state}};
 }
 
 // C2 may include an edition without a verified format. Retain the C0 totals

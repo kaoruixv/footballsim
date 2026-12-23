@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {ArrowLeft, GitBranch, Play} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, view} from './bridge';
+import {engine, hasFormat, view} from './bridge';
 import type {ClubDatabase} from './database';
 import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Fixture, type Pack, type Score, type Settings} from './contract';
@@ -13,14 +13,15 @@ const tabs=['Table','Matches','Clubs','History'] as const;
 
 export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
-  const [code,setCode]=useState(packs[0].competition);
+  const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition))??packs[0]).competition);
   const [tab,setTab]=useState<typeof tabs[number]>('Table');
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
   const level=t.settings[code];
+  const invalidated=(simulation?.state as {invalidated?:string[]}|undefined)?.invalidated?.length??0;
   const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
-  return <fieldset disabled={busy} className="grid min-w-0 gap-4">
+  return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>Club timelines</button>
       <span className="ml-auto text-xs text-muted" role="status">Saved · Revision {t.revision}</span>
@@ -40,10 +41,11 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
       </div>
       {simulation?<div className="flex flex-wrap gap-2">
         <button className="fm-btn fm-btn-primary" onClick={()=>act({type:'advance',through})}><Play size={14}/>Play 7 days</button>
-        <button className="fm-btn" onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
-      </div>:engine?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
-        <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. Match simulation and season progression require C2.</p>}
+        <button className="fm-btn" disabled={!hasFormat(code)} onClick={()=>act({type:'rollover',competition:code})}>Next season</button>
+      </div>:engine && packs.some(p=>hasFormat(p.competition))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
+        <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. {engine?'No season rules are available for this selection.':'Match simulation and season progression require C2.'}</p>}
     </div>
+    {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
@@ -62,19 +64,21 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
         </nav>
       </div>
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
-      {tab==='Table' && <Table edition={current} preview={!simulation}/>}
-      {tab==='Matches' && <Matches edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
+      {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code)}/>}
+      {tab==='Matches' && <Matches key={current.season} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
       {tab==='Clubs' && <Clubs key={level} db={db} pack={pack} clubs={current.clubs} settings={t.settings}/>}
-      {tab==='History' && <History editions={simulation?engine!.history(simulation.state).filter(e=>e.competition===code):[]}/>}
+      {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine!.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>
   </fieldset>;
 }
 
 function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
+  const [full,setFull]=useState(false);
   return <>
     {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">Champion · {e.clubs[e.champion]?.name}</p>}
     {e.table?.length?<div className="overflow-auto">
-      <table className="fm-data w-full text-right text-xs sm:text-sm">
+      <button className="fm-btn m-2 sm:hidden" onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
+      <table className={'fm-data w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+4):nth-child(-n+8)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':'Standings'} Point adjustments are included.</caption>
         <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map((h,i)=><th className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
         <tbody>{e.table.map((row,i)=><tr key={row.club}>
@@ -84,17 +88,27 @@ function Table({edition:e,preview=false}:{edition:Edition;preview?:boolean}) {
         </tr>)}</tbody>
       </table>
     </div>:<p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
+    {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
+      {e.clubs[route.club]?.name??route.club} → {route.target} · {route.stage}</p>)}
     {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
       {e.clubs[m.club]?.name??m.club} · {m.kind} → {m.target}</p>)}
   </>;
 }
 
-function History({editions}:{editions:Edition[]}) {
+function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:boolean}) {
+  const [selected,setSelected]=useState('');
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
-  return <>{editions.map(e=><details key={seasonId(e.competition,e.season)} className="border-b border-line">
-    <summary className="p-4 font-semibold">{e.season} {e.champion && '· '+e.clubs[e.champion]?.name}</summary>
-    <Table edition={e}/><Matches edition={e} detailed={false} playable={false}/>
-  </details>)}</>;
+  return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
+    <button className="fm-btn m-3" aria-expanded={selected===e.season} onClick={()=>setSelected(selected===e.season?'':e.season)}>
+      {e.season} {e.champion && '· '+e.clubs[e.champion]?.name}</button>
+    {selected===e.season && <>
+      <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
+      <Table edition={e}/>
+      <Matches edition={e} detailed={detailed} playable={false} act={action=>{
+        if(action.type==='edit') act({...action,season:e.season});
+      }}/>
+    </>}
+  </div>)}</>;
 }
 
 function ScoreEditor({fixture:f,save,cancel}:{fixture:Fixture;save:(s:Score)=>void;cancel:()=>void}) {

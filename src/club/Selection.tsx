@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {Plus, X} from 'lucide-react';
 import {starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import type {ClubDatabase} from './database';
+import {engine, hasFormat} from './bridge';
 import {PitchArt} from '../components/Brand';
 import type {Summary} from './saves';
 
@@ -46,11 +47,19 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     else delete next[code];
     setSettings(next);
   }
+  const linked=selected.filter(p=>p.competition.startsWith('UEFA.')).length;
+  function addGroup(prefix:string) {
+    const next={...settings};
+    for (const {competition:code} of entries) {
+      if (code.startsWith(prefix+'.') && hasFormat(code)) next[code]??='background';
+    }
+    setSettings(next);
+  }
   const visible=entries.filter(e=>{
     const code=e.competition.split('.')[0];
     return (!host || host===code) && (filter==='all' || (filter==='scores'?e.results>0:filter==='cups'?e.tier===null:e.tier===1))
       && [code,associations[code],e.title,e.competition].join(' ').toLowerCase().includes(query.trim().toLowerCase());
-  }).sort((a,b)=>Number(!a.results)-Number(!b.results) || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
+  }).sort((a,b)=>Number(hasFormat(b.competition))-Number(hasFormat(a.competition)) || Number(!a.results)-Number(!b.results) || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
   return <>
     <section className="start-hero"><PitchArt/><div>
       <small>European club football · Research preview</small>
@@ -68,7 +77,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     </section>}
     <fieldset disabled={busy} className="min-w-0">
       <legend className="mb-3 text-lg font-bold">New club timeline</legend>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="fm-panel">
           <div className="fm-header-bar flex flex-wrap items-center gap-2 px-4">
             <label className="font-bold">Start date <select className="fm-control ml-1" value={start}
@@ -77,6 +86,11 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             </select></label>
             <span className="text-xs text-muted">Changing dates clears the selection.</span>
           </div>
+          {engine && <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
+            <span className="text-xs text-muted">Add linked competitions</span>
+            {['ENG','SWE','UEFA'].map((prefix,i)=><button key={prefix} className="fm-btn" disabled={!data}
+              onClick={()=>addGroup(prefix)}><Plus size={14}/>{['England','Sweden','UEFA'][i]}</button>)}
+          </div>}
           <div className="flex flex-wrap gap-2 p-4">
             <input type="search" className="fm-control min-w-0 grow" placeholder="Search leagues or countries" aria-label="Search competitions"
               value={query} onChange={e=>setQuery(e.target.value)}/>
@@ -101,7 +115,9 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
                 className={'flex w-full items-center gap-3 border-t border-line px-4 py-3 text-left hover:bg-raised '+(active?'bg-accent/15':'')}
                 onClick={()=>select(id,active?undefined:'background')}>
                 <span className="min-w-0 grow">
-                  <small className="block text-xs text-muted">{associations[id.split('.')[0]]} {e.tier?'· Tier '+e.tier:''} · {e.season}</small>
+                  <small className="block text-xs text-muted">{associations[id.split('.')[0]]} {e.tier?'· Tier '+e.tier:''} · {e.season}
+                    {engine && <span className={hasFormat(id)?'text-accent-ink':''}>{hasFormat(id)?' · Simulation':' · Records only'}</span>}
+                  </small>
                   <strong className="block text-sm">{e.title}</strong>
                   <span className="text-xs text-muted">{e.teams} clubs · {e.elo} sourced ratings · </span>
                   <span className={'text-xs '+(e.results?'text-accent-ink':'text-amber-ink')}>{e.results?e.results+' results':coverage(e)}</span>
@@ -113,7 +129,8 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
         </section>
         <form className="fm-panel grid gap-3 p-4" onSubmit={e=>{e.preventDefault();launch(name.trim()||'Clubs · '+label(start),start,settings,Number(seed))}}>
           <h2 className="font-bold">Selected competitions · {selected.length}</h2>
-          <p className="text-xs text-muted">Both levels keep results, standings and progression. Detailed adds match statistics and available player observations.</p>
+          <p className="text-xs text-muted">{engine?'Both levels keep results, standings and supported progression. Select adjacent divisions for promotion and relegation.':'Historical preview. Season simulation requires the C2 engine.'} Detailed mode unlocks available player observations.</p>
+          {engine && linked>0 && linked<3 && <p className="text-xs text-amber-ink">Select all three UEFA cups for linked qualifying.</p>}
           <div className="max-h-64 overflow-auto">
             {!selected.length && <p className="text-sm">Select a league or cup to begin.</p>}
             {selected.map(e=><div className="flex flex-wrap items-center gap-2 border-b border-line py-2" key={e.competition}>

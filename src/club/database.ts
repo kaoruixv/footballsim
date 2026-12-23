@@ -28,11 +28,24 @@ export function validatePack(p:Pack, start:Start, code:string) {
     check(member(id) && p.clubs[id].elo===null && Number.isFinite(estimate));
   }
   check(p.details.every(member));
+  const totals=new Map(Object.keys(p.clubs).map(id=>[id,{played:0,won:0,drawn:0,gf:0,ga:0}]));
+  function count(id:string,gf:number,ga:number) {
+    const row=totals.get(id)!;
+    row.played++;
+    row.won+=Number(gf>ga);
+    row.drawn+=Number(gf===ga);
+    row.gf+=gf;
+    row.ga+=ga;
+  }
   for (const r of p.results) {
     check(validDate(r.date) && r.date<start, 'Rejected historical result on or after the start date.');
     check(member(r.home) && member(r.away) && r.home!==r.away && validScore(r)
       && typeof r.counts==='boolean' && validClub(r.id) && !ids.has(r.id));
     ids.add(r.id);
+    if (r.counts) {
+      count(r.home,r.hg,r.ag);
+      count(r.away,r.ag,r.hg);
+    }
   }
   for (const g of p.scheduled??[]) {
     check(validDate(g.date) && g.date>=start && member(g.home) && member(g.away) &&
@@ -48,7 +61,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     }
     const draw=tie as {drawn?:string; first:unknown; second:unknown; id:string};
     check(draw.id && (!draw.drawn || validDate(draw.drawn) && draw.drawn<start));
-    check(Object.keys(draw).every(k=>['id','round','path','drawn','first','second'].includes(k)));
+    check(Object.keys(draw).every(k=>['id','round','path','drawn','loserTo','first','second'].includes(k)));
     for (const slot of [draw.first,draw.second]) {
       const s=slot as {club?:string; tie?:string; take?:string};
       check(s.club?member(s.club):s.tie && (s.take==='winner'||s.take==='loser'));
@@ -58,7 +71,11 @@ export function validatePack(p:Pack, start:Start, code:string) {
   if (p.standings) {
     check(p.results.length && Object.keys(p.standings).length===Object.keys(p.clubs).length);
     for (const [id,row] of Object.entries(p.standings)) {
-      check(member(id) && Number.isInteger(row.adjustment) && row.points===3*row.won+row.drawn+row.adjustment);
+      const sum=totals.get(id);
+      check(sum && row.played===sum.played && row.won===sum.won && row.drawn===sum.drawn &&
+        row.lost===sum.played-sum.won-sum.drawn && row.gf===sum.gf && row.ga===sum.ga &&
+        row.gd===sum.gf-sum.ga && Number.isInteger(row.adjustment) && row.points===3*sum.won+sum.drawn+row.adjustment,
+        'Standings disagree with recorded results in '+code);
     }
   }
   return p;
