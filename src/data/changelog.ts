@@ -40,7 +40,9 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'DATA',text:'Verified senior international debut and final-cap years guide national squad eligibility. Russia’s 2004 player pool includes all 32 players capped that year.'},
     {tag:'UI',text:'Nation profiles group the squad by position and show career years, records for the selected year and simulation fillers.'},
   ]},
-
+  {version:'Beta 0.7.33',date:'Dec 2026',title:'Edit a score and keep playing',highlights:[
+    {tag:'FIX',text:'Editing a match now updates standings, ratings and suspensions automatically. Later group results stay in place.'},
+    {tag:'ENGINE',text:'Return legs keep their regulation scores. If an edit changes who qualifies, completed matches with new opponents are simulated automatically.'},
   ]},
   {version:'Beta 0.7.32',date:'Dec 2026',title:'Quicker starts and consistent hosting',highlights:[
     {tag:'UI',text:'The map, editor, archive and guide load when opened. You can retry a failed download without leaving your timeline.'},
