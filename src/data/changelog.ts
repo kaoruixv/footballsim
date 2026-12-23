@@ -24,6 +24,10 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'FIX',text:'Score changes recalculate dependent fixtures, standings, ratings and discipline without discarding unrelated scores. Annual advancement completes saved competitions without replaying completed matches.'},
     {tag:'UI',text:'Fork and compare independent national timelines, optionally manage squads and tactics, and build competitions in the Workshop.'},
   ]},
+  {version:'Beta 0.7.40',date:'Dec 2026',title:'Historical caps and World Cup reserves',highlights:[
+    {tag:'DATA',text:'Added seven senior debuts and identified five uncapped players. World Cup reserves remain eligible for their recorded tournament.'},
+    {tag:'FIX',text:'Four Egypt players now remain eligible through 1936. Mongolia captain Norjmoogiin Tsedenbal plays his last international in 2021.'},
+  ]},
   {version:'Beta 0.7.39',date:'Dec 2026',title:'More precise national team careers',highlights:[
     {tag:'DATA',text:'Added 20 senior debuts and 13 final caps. Francisco Cámera played for Uruguay in 1964 and was also selected for the 1970 World Cup.'},
     {tag:'FIX',text:'A recorded appearance can now put a player in the squad before his estimated debut. Jean-Pierre Tokoto is available to Cameroon in 1972.'},

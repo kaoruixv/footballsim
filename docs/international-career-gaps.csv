@@ -9,15 +9,9 @@ Debut and final cap,Belgium,René Simons,,,wc_belgium_P-87214_1934
 Debut and final cap,Cameroon,Jean-Pierre Tokoto,,1982,wc_cameroon_P-34300_1982
 Debut and final cap,Cameroon,Simon Tchobang,,,wc_cameroon_P-11668_1982
 Debut and final cap,Congo,Rabbi Nzingoula,,,glb_cgo_nzingoula
-Debut and final cap,Cuba,Carlos Oliveira,,,wc_cuba_P-43737_1938
 Debut and final cap,Czechoslovakia,Bohumil Pospíšil,,,fcls_tch_pospisil
-Debut and final cap,Egypt,Ali El-Kaf,,1936,wc_egypt_P-62813_1934
-Debut and final cap,Egypt,Aziz Fahmy,,1934,wc_egypt_P-82850_1934
 Debut and final cap,Egypt,Kamel Mosaoud,,,wc_egypt_P-12336_1934
 Debut and final cap,Egypt,Mahmoud El-Nigero,,,wc_egypt_P-76014_1934
-Debut and final cap,Egypt,Mostafa Taha,,1934,wc_egypt_P-96789_1934
-Debut and final cap,Egypt,Yacout El-Soury,,,wc_egypt_P-96407_1934
-Debut and final cap,El Salvador,Genaro Sarmeno,,1970,wc_el_salvador_P-86181_1970
 Debut and final cap,Eritrea,Deyben Gebretsadik,,,f12x_eri_2
 Debut and final cap,Eritrea,Eseyas Bereket,,,fcaf_eri_3
 Debut and final cap,Eswatini,Bongani Dlamini,,,f12x_swz_2
@@ -27,9 +21,7 @@ Debut and final cap,North Korea,Chang-kil Ryoo,,,wc_north_korea_P-27004_1966
 Debut and final cap,North Korea,Chi-an Li,,,wc_north_korea_P-74112_1966
 Debut and final cap,North Korea,Se-bok An,,,wc_north_korea_P-03861_1966
 Debut and final cap,North Korea,Seung-woon Ke,,,wc_north_korea_P-70204_1966
-Debut and final cap,Peru,Julio Quintana,,,wc_peru_P-08526_1930
 Debut and final cap,Somalia,Ayman Mohamed,,,fcaf_som_4
-Debut and final cap,South Sudan,Goodwill Yoosuk,,,fcaf_ssd_1
 Debut and final cap,South Yemen,Abdullah Al-Hariri,,,glb_sym_al_hariri
 Debut and final cap,Sri Lanka,Samdurson Kamal,,,glb_sri_kamal
 Debut and final cap,St. Kitts & Nevis,Malian Roberts,,,fcon_skn_5
@@ -40,11 +32,7 @@ Debut and final cap,Tahiti,Kévin Tissot,,,fco_tah_4
 Debut and final cap,Tanzania,Gibson Sembuli,,1974,glb_tan_tenge
 Debut and final cap,Turks & Caicos,Peterson Saint-Louis,,,fcon_tca_1
 Debut and final cap,US Virgin Islands,Orion McGregory,,,fcon_vir_5
-Debut and final cap,United States,Gino Gardassanich,,,wc_usa_P-85649_1950
-Debut and final cap,Vanuatu,James Chilia,,2024,glb_van_sablan
-Debut and final cap,Yugoslavia,Bozidar Marković,,,wc_yugoslavia_P-10671_1930
 Debut and final cap,Zaire,Kilasu Massamba,,1976,wc_zaire_P-01597_1974
-Debut and final cap,Zimbabwe,George Shaya,,1969,glb_zim_shaya
 Final cap,Afghanistan,Amredin Sharifi,2013,2023,fafc_afg_8
 Final cap,Afghanistan,Faisal Hamidi,2019,2026,fafc_afg_1
 Final cap,Afghanistan,Jabar Sharza,2017,2023,glb_afg_musawi
@@ -864,13 +852,15 @@ Final cap,Egypt,Mostafa Mohamed,2019,2026,m26_egy_mohamed_m
 Final cap,Egypt,Omar Marmoush,2021,2026,egy_marmoush
 Final cap,Egypt,Ramy Rabia,2012,2026,fcaf_egy_2
 Final cap,Egypt,Trézéguet,2014,2026,m26_egy_trezeguet
+Final cap,Egypt,Yacout El-Soury,1928,1928,wc_egypt_P-96407_1934
 Final cap,Egypt,Zizo,2019,2026,fcaf_egy_4
 Final cap,El Salvador,Alexander Larín,2012,2025,fcon_slv_5
 Final cap,El Salvador,Brayan Gil,2022,2026,glb_slv_gil_b
 Final cap,El Salvador,Bryan Tamacas,2016,2025,fcon_slv_4
 Final cap,El Salvador,Christian Martínez,2021,2025,fcon_slv_7
 Final cap,El Salvador,Darwin Cerén,2012,2025,glb_slv_ceren
-Final cap,El Salvador,Elmer Acevedo,1968,1969,wc_el_salvador_P-28429_1970
+Final cap,El Salvador,Elmer Acevedo,1968,1970,wc_el_salvador_P-28429_1970
+Final cap,El Salvador,Genaro Sarmeno,1969,1970,wc_el_salvador_P-86181_1970
 Final cap,El Salvador,Jairo Henríquez,2015,2024,fcon_slv_8
 Final cap,El Salvador,Jorge Cruz,2023,2023,fcon_slv_3
 Final cap,El Salvador,Julio Sibrián,2021,2021,fcon_slv_2
@@ -1685,7 +1675,6 @@ Final cap,Mongolia,Mönkh-Erdene Enkhtaivan,2017,2024,f12_mng_1
 Final cap,Mongolia,Mönkh-Orgil Orkhon,2017,2026,fafc_mng_2
 Final cap,Mongolia,Naranbold Nyam-Osor,2014,2024,f12_mng_5
 Final cap,Mongolia,Narmandakh Artag,2018,2023,f12_mng_4
-Final cap,Mongolia,Norjmoogiin Tsedenbal,2009,2021,glb_mng_tsedenbal
 Final cap,Mongolia,Nyam-Osor Naranbold,2014,2024,glb_mng_naranbold
 Final cap,Mongolia,Temüülen Uuganbat,2023,2026,fafc_mng_6
 Final cap,Mongolia,Tsend-Ayuush Khürelbaatar,2007,2013,fafc_mng_5
@@ -2801,6 +2790,7 @@ Final cap,Vanuatu,Alex Saniel,2017,2026,fco_van_7
 Final cap,Vanuatu,Bong Kalo,2015,2024,fco_van_6
 Final cap,Vanuatu,Brian Kaltak,2011,2024,glb_van_kaltak
 Final cap,Vanuatu,Dgen Leo,2024,2024,fco_van_1
+Final cap,Vanuatu,James Chilia,2024,2024,glb_van_sablan
 Final cap,Vanuatu,Jared Clark,2022,2026,fco_van_4
 Final cap,Vanuatu,Jason Thomas,2015,2026,fco_van_2
 Final cap,Vanuatu,Jeffrey Tasso,2022,2024,fco_van_3

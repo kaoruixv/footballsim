@@ -74,6 +74,11 @@ try {
   }
   const roster=(id,year,competition)=>getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===id),year,competition)
   for(const [id,team,first,last] of [
+    ['glb_mng_tsedenbal','mongolia',2009,2021],['glb_zim_shaya','rhodesia',1969,1969],
+    ['wc_egypt_P-62813_1934','egypt',1932,1936],['wc_egypt_P-82850_1934','egypt',1934,1934],
+    ['wc_egypt_P-96789_1934','egypt',1934,1936],['wc_egypt_P-13156_1934','egypt',1934,1936],
+    ['wc_egypt_P-18819_1934','egypt',1934,1936],['wc_egypt_P-44834_1934','egypt',1934,1936],
+    ['wc_egypt_P-78354_1934','egypt',1934,1936],['wc_egypt_P-48383_1934','egypt',1932,1934],
     ['wc_uruguay_P-58801_1970','uruguay',1964,1964],['wc_kuwait_P-39423_1982','kuwait',1982,1989],
     ['wc_south_korea_P-05606_1954','south_korea',1949,1954],['wc_north_korea_P-92121_2010','north_korea',2008,2011],
     ['m26_alg_mandi','algeria',2014,2026],['m26_civ_fofana_s','ivory_coast',2017,2026],
@@ -93,15 +98,32 @@ try {
     assert(roster(team,last).some(p=>p.id===id),id)
     assert(!roster(team,last+1).some(p=>p.id===id),id)
   }
-  for(const [team,id] of [['switzerland','wc_switzerland_P-38800_2022'],['senegal','wc_senegal_P-66635_2022']]){
-    assert(!roster(team,2022).some(p=>p.id===id),id)
+  for(const [team,id,year] of [
+    ['switzerland','wc_switzerland_P-38800_2022',2022],['senegal','wc_senegal_P-66635_2022',2022],
+    ['yugoslavia','wc_yugoslavia_P-10671_1930',1930],['peru','wc_peru_P-08526_1930',1930],
+    ['cuba','wc_cuba_P-43737_1938',1938],['usa','wc_usa_P-85649_1950',1950],
+  ]){
+    assert(!roster(team,year).some(p=>p.id===id),id)
     // A documented reserve is eligible even if higher-ranked players fill the available slots.
-    const starters=roster(team,2022,'WORLD_CUP').filter(p=>p.position===byPlayerId.get(id).position && p.id!==id)
+    const starters=roster(team,year,'WORLD_CUP').filter(p=>p.position===byPlayerId.get(id).position && p.id!==id)
     const suspended=new Set(starters.map(p=>team+'::'+p.name))
-    const reserves=getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===team),2022,'WORLD_CUP',{},suspended)
+    const reserves=getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===team),year,'WORLD_CUP',{},suspended)
     assert(reserves.some(p=>p.id===id && p.uncapped),id)
   }
-  assert.equal(roster('rhodesia',1969).find(p=>p.id==='glb_zim_shaya')?.lastRecordedCapYear,1969)
+  const shaya=roster('rhodesia',1969).find(p=>p.id==='glb_zim_shaya')
+  assert.equal(shaya?.lastRecordedCapYear,1969)
+  assert.equal(shaya.internationalCareer.capNationId,'rhodesia')
+  assert(!roster('south_sudan',2025).some(p=>p.id==='fcaf_ssd_1'))
+  for(const [team,id,debut,latest] of [
+    ['vanuatu','glb_van_sablan',2024,2024],['egypt','wc_egypt_P-96407_1934',1928,1928],
+    ['el_salvador','wc_el_salvador_P-86181_1970',1969,1970],['el_salvador','wc_el_salvador_P-28429_1970',1968,1970],
+  ]){
+    assert(!roster(team,debut-1).some(p=>p.id===id),id)
+    const player=roster(team,debut).find(p=>p.id===id)
+    assert.equal(player?.internationalCareer?.debutYear,debut,id)
+    assert.equal(player.lastRecordedCapYear,latest,id)
+    assert.equal(player.internationalCareer.finalCapYear,undefined,id)
+  }
   const smith='wc_new_zealand_P-84524_2010'
   assert(!roster('new_zealand',2026).some(p=>p.id===smith))
   assert.equal(roster('new_zealand',2026,'WORLD_CUP').find(p=>p.id===smith)?.lastRecordedCapYear,2024)

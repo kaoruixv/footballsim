@@ -2,6 +2,7 @@
   "uncapped": [
     "cls_par_erico",
     "fcaf_mtn_1",
+    "fcaf_ssd_1",
     "fcon_aru_1",
     "fcon_skn_1",
     "wc_argentina_P-02358_1934",
@@ -42,6 +43,7 @@
     "wc_chile_P-88235_1930",
     "wc_costa_rica_P-39680_1990",
     "wc_croatia_P-02919_2014",
+    "wc_cuba_P-43737_1938",
     "wc_czechoslovakia_P-14432_1990",
     "wc_czechoslovakia_P-33048_1938",
     "wc_czechoslovakia_P-48049_1938",
@@ -113,6 +115,7 @@
     "wc_paraguay_P-54557_1930",
     "wc_paraguay_P-61392_1930",
     "wc_paraguay_P-96339_1950",
+    "wc_peru_P-08526_1930",
     "wc_peru_P-19170_1930",
     "wc_peru_P-41536_1930",
     "wc_peru_P-45407_1930",
@@ -151,6 +154,7 @@
     "wc_usa_P-57295_1934",
     "wc_usa_P-65974_1934",
     "wc_usa_P-81517_1950",
+    "wc_usa_P-85649_1950",
     "wc_ussr_P-08071_1986",
     "wc_ussr_P-68478_1958",
     "wc_wales_P-01974_1958",
@@ -159,6 +163,7 @@
     "wc_west_germany_P-45615_1958",
     "wc_west_germany_P-55399_1966",
     "wc_yugoslavia_P-10089_1958",
+    "wc_yugoslavia_P-10671_1930",
     "wc_yugoslavia_P-50470_1990",
     "wc_yugoslavia_P-52170_1958",
     "wc_yugoslavia_P-55273_1930",
@@ -170,30 +175,11 @@
     "glb_tan_tenge": [
       1974
     ],
-    "glb_van_sablan": [
-      2024
-    ],
-    "glb_zim_shaya": [
-      1969
-    ],
     "wc_cameroon_P-34300_1982": [
       1972,
       1975,
       1981,
       1982
-    ],
-    "wc_egypt_P-62813_1934": [
-      1934,
-      1936
-    ],
-    "wc_egypt_P-82850_1934": [
-      1934
-    ],
-    "wc_egypt_P-96789_1934": [
-      1934
-    ],
-    "wc_el_salvador_P-86181_1970": [
-      1970
     ],
     "wc_zaire_P-01597_1974": [
       1972,

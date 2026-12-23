@@ -1,6 +1,7 @@
 playerId,nationId,source,additionalSource
 cls_par_erico,paraguay,https://www.national-football-teams.com/player/94219/Arsenio_Erico.html,https://it.wikipedia.org/wiki/Special:PermanentLink/151429129
 fcaf_mtn_1,mauritania,https://ffrim.org/joueurs/76,https://www.11v11.com/matches/mauritania-v-mali-24-january-2023-377898/
+fcaf_ssd_1,south_sudan,https://www.transfermarkt.co.uk/godwill-yogusuk/profil/spieler/1111644,https://fbref.com/en/players/3ea44105/matchlogs/nat_tm/keeper/Godwill-Yogusuk-Match-Logs
 fcon_aru_1,aruba,https://www.transfermarkt.com/jahmani-eisden/profil/spieler/975615,https://fbref.com/en/players/78414163/matchlogs/nat_tm/summary/Jahmani-Eisden-Match-Logs
 fcon_skn_1,st_kitts,https://www.national-football-teams.com/player/100117/Zaykeese_Smith.html,https://www.national-football-teams.com/country/154/2025/Saint%20Kitts%20%26%20Nevis_A_M_194.html
 wc_argentina_P-02358_1934,argentina,https://it.wikipedia.org/wiki/Special:PermanentLink/151490013,https://ru.wikipedia.org/wiki/Special:PermanentLink/146994696
@@ -41,6 +42,7 @@ wc_chile_P-74519_1998,chile,https://it.wikipedia.org/wiki/Special:PermanentLink/
 wc_chile_P-88235_1930,chile,https://en.wikipedia.org/wiki/Special:PermanentLink/1381795640,https://it.wikipedia.org/wiki/Special:PermanentLink/151469354
 wc_costa_rica_P-39680_1990,costa_rica,https://futbolboricua.co/termino-el-sueno-pero-empezo-la-leyenda/,https://es.wikipedia.org/wiki/Miguel_Segura_%28futbolista_costarricense%29
 wc_croatia_P-02919_2014,croatia,https://www.24sata.hr/sport/kapetan-u-suzama-kalinic-zbog-ozljede-nece-igrati-cak-do-ljeta-870397,https://www.yahoo.com/news/soccer-world-penpix-croatia-squad-world-cup-finals-010130747--sow.html
+wc_cuba_P-43737_1938,cuba,https://www.rsssf.org/tablesc/cuba-intres-det30.html,https://fbref.com/en/players/70809b51/matchlogs/nat_tm/Carlos-Oliveira-Match-Logs
 wc_czechoslovakia_P-14432_1990,czechoslovakia,https://isport.blesk.cz/clanek/fotbal-reprezentace/423849/hasek-straka-a-spol-co-dnes-delaji-hrdinove-z-ms-1990-treneri-zivot-v-kanade-i-bolavy-pad.html,
 wc_czechoslovakia_P-33048_1938,czechoslovakia,https://it.wikipedia.org/wiki/Special:PermanentLink/152444194,https://fr.wikipedia.org/wiki/Special:PermanentLink/152821740
 wc_czechoslovakia_P-48049_1938,czechoslovakia,https://it.wikipedia.org/wiki/Special:PermanentLink/151451113,https://fr.wikipedia.org/wiki/Special:PermanentLink/241770620
@@ -112,6 +114,7 @@ wc_paraguay_P-51301_1930,paraguay,https://it.wikipedia.org/wiki/Special:Permanen
 wc_paraguay_P-54557_1930,paraguay,https://fr.wikipedia.org/wiki/Special:PermanentLink/202986249,https://pl.wikipedia.org/wiki/Special:PermanentLink/72499158
 wc_paraguay_P-61392_1930,paraguay,https://fr.wikipedia.org/wiki/Special:PermanentLink/192828468,https://pl.wikipedia.org/wiki/Special:PermanentLink/72499163
 wc_paraguay_P-96339_1950,paraguay,https://it.wikipedia.org/wiki/Special:PermanentLink/151490157,https://fr.wikipedia.org/wiki/Special:PermanentLink/209467634
+wc_peru_P-08526_1930,peru,https://elcomercio.pe/deporte-total/futbol-peruano/mundial-1930-el-plantel-completo-de-peru-con-manguera-villanueva-y-el-primer-extranjero-noticia/,https://www.rsssf.org/tablesp/peru-intres.html
 wc_peru_P-19170_1930,peru,https://fr.wikipedia.org/wiki/Special:PermanentLink/239750612,https://pl.wikipedia.org/wiki/Special:PermanentLink/72169041
 wc_peru_P-41536_1930,peru,https://fr.wikipedia.org/wiki/Special:PermanentLink/208876207,https://ru.wikipedia.org/wiki/Special:PermanentLink/155848818
 wc_peru_P-45407_1930,peru,https://en.wikipedia.org/wiki/Special:PermanentLink/1382830590,https://fr.wikipedia.org/wiki/Special:PermanentLink/208871165
@@ -150,6 +153,7 @@ wc_usa_P-51225_1934,usa,https://ru.wikipedia.org/wiki/Special:PermanentLink/1348
 wc_usa_P-57295_1934,usa,https://fr.wikipedia.org/wiki/Special:PermanentLink/226806852,https://ru.wikipedia.org/wiki/Special:PermanentLink/155847598
 wc_usa_P-65974_1934,usa,https://pl.wikipedia.org/wiki/Special:PermanentLink/72840906,https://www.rsssf.org/tablesu/usa-intres-det69.html
 wc_usa_P-81517_1950,usa,https://ru.wikipedia.org/wiki/Special:PermanentLink/146526626,https://pl.wikipedia.org/wiki/Special:PermanentLink/75078058
+wc_usa_P-85649_1950,usa,https://www.rsssf.org/tablesu/usa-intres-det69.html,https://www.ussoccerhistory.org/national-soccer-hall-of-fame-biographies/national-soccer-hall-of-fame-player-biographies/gino-gard/
 wc_ussr_P-08071_1986,ussr,https://pl.wikipedia.org/wiki/Special:PermanentLink/74747566,https://en.wikipedia.org/wiki/Special:PermanentLink/1382559285
 wc_ussr_P-68478_1958,ussr,https://it.wikipedia.org/wiki/Special:PermanentLink/151477657,https://en.wikipedia.org/wiki/Special:PermanentLink/1382896148
 wc_wales_P-01974_1958,wales,https://en.wikipedia.org/wiki/Special:PermanentLink/1382994480,https://it.wikipedia.org/wiki/Special:PermanentLink/151477039
@@ -158,6 +162,7 @@ wc_wales_P-10948_1958,wales,https://nation.cymru/sport/the-greatest-cymru-team-t
 wc_west_germany_P-45615_1958,west_germany,https://en.wikipedia.org/wiki/Special:PermanentLink/1383016649,https://www.justapedia.org/Hermann_Nuber
 wc_west_germany_P-55399_1966,west_germany,https://en.wikipedia.org/wiki/Special:PermanentLink/1383115754,https://it.wikipedia.org/wiki/Special:PermanentLink/153819475
 wc_yugoslavia_P-10089_1958,yugoslavia,https://en.wikipedia.org/wiki/Special:PermanentLink/1382773842,https://it.wikipedia.org/wiki/Special:PermanentLink/153134108
+wc_yugoslavia_P-10671_1930,yugoslavia,https://www.politika.rs/sr/clanak/530339/sport/mundijal-debitanti,https://fotman.co.uk/uruguay-1930/teams/yugoslavia/
 wc_yugoslavia_P-50470_1990,yugoslavia,https://en.wikipedia.org/wiki/Alen_Bok%C5%A1i%C4%87,https://fbref.com/en/players/480438da/matchlogs/nat_tm/Alen-Boksic-Match-Logs
 wc_yugoslavia_P-52170_1958,yugoslavia,https://it.wikipedia.org/wiki/Special:PermanentLink/151452757,https://en.wikipedia.org/wiki/Special:PermanentLink/1383305905
 wc_yugoslavia_P-55273_1930,yugoslavia,https://ru.wikipedia.org/wiki/Special:PermanentLink/155847519,https://www.wikidata.org/w/index.php?oldid=2561399476
