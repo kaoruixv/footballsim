@@ -8,7 +8,7 @@ import { getActiveCustomStadiums, HISTORICAL_STADIUMS, pickStadiumForMatch, unco
 export function matchVenue(match: Match, nations: Record<string,Nation>, hosts: string[], year: number, strength: number) {
   const home = nations[match.homeId!];
   const away = nations[match.awayId!];
-  const qualifier = match.stage === 'QUAL' || match.id.startsWith('UNL_') || (match.stage === 'QF' && match.matchday !== undefined && /^QF_(first_)?[0-3]$/.test(match.id));
+  const qualifier = (!!match.leg&&!match.centralVenue) || match.stage === 'QUAL' || match.id.startsWith('UNL_') || (match.stage === 'QF' && match.matchday !== undefined && /^QF_(first_)?[0-3]$/.test(match.id));
   const venueNation = qualifier ? home : nations[hosts[0]] ?? home;
   const savedId = match.venueId;
   let saved: Stadium | undefined;

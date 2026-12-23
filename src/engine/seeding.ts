@@ -92,7 +92,7 @@ export function collectTournamentMatchesForNation(t: Tournament, nationId: strin
       }
     }
   }
-  return out;
+  return out.filter(m=>!m.resolution&&!m.sharedFrom).flatMap(m=>m.replay?[m,m.replay]:[m]);
 }
 
 function collectZoneMatchesForNation(zone: QualificationZone, nationId: string): Match[] {

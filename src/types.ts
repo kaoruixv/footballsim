@@ -287,11 +287,21 @@ export type MatchDeciderType =
   | 'GOLDEN_GOAL'
   | 'SILVER_GOAL'
   | 'PENS'
-  | 'REPLAY';
+  | 'REPLAY'
+  | 'LOTS';
 
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  leg?: 1|2;
+  firstLegId?: string;
+  centralVenue?: boolean;
+  fixtureDate?: string;
+  resolution?: 'WALKOVER'|'BYE';
+  replay?: Match;
+  replayOf?: string;
+  sharedFrom?: string;
+  lotWinnerId?: string;
   regulation?: [number,number];
   tieWinnerId?: string;
   synthetic?: boolean;
@@ -526,6 +536,9 @@ export interface QualificationRoute {
 }
 
 export interface Tournament {
+  editionId?: string;
+  ruleVersion?: number;
+  editionNote?: string;
   automaticHostIds?: string[];
   homeChampionshipIds?: string[];
   qualificationRoutes?: QualificationRoute[];
@@ -681,6 +694,7 @@ export interface ScenarioPreset {
 }
 
 export interface ScheduledCalendarActivity {
+  editionId?: string;
   type: CompetitionType;
   finalsYear: number;
   phase: 'QUALIFYING' | 'LEAGUE_PHASE' | 'FINALS';
@@ -698,7 +712,7 @@ export interface RankingSnapshot {
 export interface TimelineState {
   rankingHistory?: RankingSnapshot[];
   all211Immediate?:boolean;
-  forward?: { start:number; end:number; seed:number };
+  forward?: { start:number; end:number; seed:number; allEnabled?:boolean; background?:boolean };
   scenarioId: string;
   scenarioName: string;
   startYear?: number;

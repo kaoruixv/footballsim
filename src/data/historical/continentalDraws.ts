@@ -1,5 +1,13 @@
 import { HistoricalFinalsSpec, HistoricalQualifyingSpec } from './types';
 
+function copa(year:number,host:string,field='argentina brazil chile uruguay'):HistoricalFinalsSpec{
+  const nationIds=field.split(' ');
+  return {mode:'FINALS',competition:'COPA_AMERICA',year,label:year+' South American Championship · '+host,
+    description:'Each team plays every opponent once in a single table.',hostIds:[host],teamCount:nationIds.length,
+    finalsFormat:'FINAL_GROUP_STAGE',groups:[{name:'Final Table',nationIds}]};
+}
+export const secondCopa59=copa(1959,'ecuador','argentina brazil ecuador paraguay uruguay');
+
 // CAF preliminary and group draws. Each simulated winner inherits its tie's seat.
 export const afcon2027Winners = ['south_sudan','burundi','somalia','lesotho','eritrea','ethiopia'];
 export const afcon2027Groups = [
@@ -611,6 +619,11 @@ export const CONTINENTAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
       { name: 'Final Table', nationIds: ['uruguay', 'argentina', 'brazil', 'chile'] },
     ],
   },
+
+  copa(1917,'uruguay'),copa(1919,'brazil'),copa(1920,'chile'),
+  copa(1921,'argentina','argentina brazil paraguay uruguay'),
+  copa(1922,'brazil','argentina brazil chile paraguay uruguay'),
+  copa(1959,'argentina','argentina bolivia brazil chile paraguay peru uruguay'),
 
   // === AFCON FINALS ===
   {

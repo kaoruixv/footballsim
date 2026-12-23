@@ -2,9 +2,10 @@ import {recordRankingYear} from './rankingHistory';
 import type {TimelineState,CompetitionType} from '../types';
 import {competitionMode} from './competitionFormats';
 import {wartimeCancellation} from './wartime';
-import {getScheduledCompetitionsForYear,isCompetitionEnabledInSettings,resolveWorldCupSizeForYear} from './schedule';
+import {editionKey} from './editionCalendar';
+import {getScheduledActivitiesForYear,isCompetitionEnabledInSettings,resolveWorldCupSizeForYear} from './schedule';
 import {computeAnnualPlayerRatingUpdates,setActivePlayerRatingOffsets} from './squads';
-import {applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear,getTournamentHostIds} from './simulator';
+import {createCustomTournamentFromTemplate,runFixtures,creditTitle,applyGeopoliticalEvent,syncFifaAffiliations,applyAnnualEloDrift,runFullTournamentInstant,competitionSupportsQualifiersInYear,getTournamentHostIds} from './simulator';
 
 export const processEventsUpToYear = (draft: TimelineState, targetYear: number): TimelineState => {
   const previousYear = draft.lastDriftYear ?? draft.currentYear;
@@ -84,29 +85,42 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
 
 const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
 
-export function calendar(cur:TimelineState,y:number,allEnabled=false){
+export function calendarPlan(cur:TimelineState,y:number,allEnabled=false,background=cur.settings.autoSimDisabledToArchive!==false){
   const war=cur.events.some(e=>e.type==='WAR_PAUSE' && e.id!=='m_ww2_1940' && e.enabled && y>=e.year && y<=e.year+4);
-  const existing=[...cur.tournaments,...cur.ongoingTournaments??[],...cur.activeTournament?[cur.activeTournament]:[]];
-  const scheduled=getScheduledCompetitionsForYear(y,cur.scenarioId,Boolean(cur.settings.disableNationsLeague),
-    cur.startYear,cur.settings.ignoreWw2Pause,cur.events.some(e=>e.id==='m_ww1_1914'&&!e.enabled));
-  return [...new Set(scheduled)].filter(c=>
-    (!war || (y===1914 && c==='WORLD_CUP')) && !wartimeCancellation(c,y,cur.settings.ignoreWw2Pause) &&
-    (isCompetitionEnabledInSettings(c,cur.settings)?(allEnabled||automatic.has(c)):cur.settings.autoSimDisabledToArchive!==false) &&
-    !existing.some(t=>t.year===y&&t.type===c));
+  const existing=new Set([...cur.tournaments,...cur.ongoingTournaments??[],...cur.activeTournament?[cur.activeTournament]:[]].map(editionKey));
+  const scheduled=getScheduledActivitiesForYear(y,cur.scenarioId,Boolean(cur.settings.disableNationsLeague),{
+    startYear:cur.startYear,disableWw2:cur.settings.ignoreWw2Pause,disableWw1:cur.events.some(e=>e.id==='m_ww1_1914'&&!e.enabled),
+    customTemplates:cur.customTemplates
+  });
+  return scheduled.map(activity=>{
+    const {type,finalsYear:year}=activity;
+    const key=editionKey({...activity,year});
+    const enabled=isCompetitionEnabledInSettings(type,cur.settings);
+    const reason=existing.has(key)?'already in timeline':
+      (war&&!(y===1914&&type==='WORLD_CUP'))||wartimeCancellation(type,y,cur.settings.ignoreWw2Pause)?'suspended':
+      !enabled&&!background?'disabled':enabled&&!allEnabled&&!automatic.has(type)?'outside majors':
+      activity.phase!=='FINALS'?'included in '+year:'';
+    return {...activity,key,enabled,reason};
+  });
+}
+export function calendar(cur:TimelineState,y:number,allEnabled=false){
+  return calendarPlan(cur,y,allEnabled).filter(a=>!a.reason).map(a=>a.type);
 }
 
 export function advanceSeason(input:TimelineState){
   const y=input.currentYear;
   if(input.activeTournament||input.ongoingTournaments?.length||!input.forward||y>=input.forward.end)
     throw new Error('Cannot advance this timeline.');
-  const next=simulateCalendarYear(input);
+  const next=simulateCalendarYear(input,input.forward.allEnabled);
   return {...next,forward:next.currentYear===input.forward.end?undefined:input.forward};
 }
 
 export function simulateCalendarYear(input:TimelineState, allEnabled=false):TimelineState {
   const y=input.currentYear;
   let cur=processEventsUpToYear(input,y);
-  for(const comp of calendar(cur,y,allEnabled)){
+  for(const activity of calendarPlan(cur,y,allEnabled,input.forward?.background)){
+    if(activity.reason) continue;
+    const comp=activity.type;
     const enabledInCal=isCompetitionEnabledInSettings(comp,cur.settings);
     const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
     const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
@@ -114,7 +128,17 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false):Time
       comp === 'WORLD_CUP'
         ? resolveWorldCupSizeForYear(y, activeCount, cur.settings)
         : undefined;
-    const res = runFullTournamentInstant(
+    const template=cur.customTemplates?.find(x=>x.id===activity.customTemplateId);
+    function custom(){
+      if(!template) return null;
+      const t=createCustomTournamentFromTemplate(y,template,cur.nations,cur.settings,cur.tournaments);
+      if(!t) return null;
+      const {updatedTournament:tournament,updatedNations}=runFixtures(t,cur.nations,cur.settings,{mode:'instant',history:cur.tournaments});
+      if(tournament.status!=='FINISHED') return null;
+      creditTitle(tournament,updatedNations);
+      return {tournament,updatedNations};
+    }
+    const res = comp==='CUSTOM'?custom():runFullTournamentInstant(
       y,
       comp,
       cur.nations,
@@ -125,11 +149,14 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false):Time
       competitionMode(cur,comp,y,'SEEDED_POTS'),
       explicitSz,
       [],
-      cur.tournaments
+      cur.tournaments,activity.editionId
     );
-    if (res) {
-
-      cur = {
+    if(!res){
+      cur={...cur,chronicle:[...cur.chronicle,{id:'skip_'+activity.key,year:y,kind:'MILESTONE',
+        title:(activity.customName??comp)+' skipped',summary:'No complete tournament could be generated with the available field and rules.'}]};
+      continue;
+    }
+    cur = {
         ...cur,
         nations: res.updatedNations,
         tournaments: [...cur.tournaments, res.tournament],
@@ -153,8 +180,6 @@ export function simulateCalendarYear(input:TimelineState, allEnabled=false):Time
             ]
           : cur.chronicle,
       };
-    }
-
   }
   return processEventsUpToYear({...cur,currentYear:y+1},y+1);
 }

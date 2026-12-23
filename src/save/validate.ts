@@ -96,12 +96,22 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(cfg.forcedEntries!==undefined) check(Array.isArray(cfg.forcedEntries)&&cfg.forcedEntries.every(text),'entries');
   }
   if(s.forward!==undefined) check(object(s.forward)&&year(s.forward.start)&&year(s.forward.end)&&s.forward.start<=s.currentYear&&
-    s.currentYear<s.forward.end&&s.forward.end-s.forward.start<=12&&count(s.forward.seed),'fast-forward checkpoint');
+    s.currentYear<s.forward.end&&s.forward.end-s.forward.start<=12&&count(s.forward.seed)&&
+    [s.forward.allEnabled,s.forward.background].every(x=>x===undefined||typeof x==='boolean'),'fast-forward checkpoint');
   for(const t of s.customTemplates??[]) validateTemplate(t,s.nations,false);
   function fixture(m:Match){
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.lotWinnerId!=null) check([m.homeId,m.awayId].includes(m.lotWinnerId),'lot winner');
+    if(m.replay!=null){
+      const r=m.replay;
+      check(!m.replayOf&&m.played&&m.decidedBy==='REPLAY'&&!r.replay&&r.played&&r.replayOf===m.id&&r.id===m.id+'__replay'&&
+        r.homeId===m.homeId&&r.awayId===m.awayId&&r.stage===m.stage&&
+        m.replayScore===r.homeScore+'-'+r.awayScore+(r.homeScore===r.awayScore?' (lots)':'')&&
+        (r.homeScore!==r.awayScore||!!r.lotWinnerId&&r.lotWinnerId===(m.tieWinnerId??m.winnerId)),'replay');
+      fixture(r);
+    }
     if(m.effects!=null) check(object(m.effects)&&count(m.effects.order)&&
       [m.effects.home,m.effects.away,m.effects.homePrestige,m.effects.awayPrestige].every(Number.isFinite),'match effects');
     if(m.ratingContext!=null) check(object(m.ratingContext)&&typeof m.ratingContext.reversion==='boolean'&&

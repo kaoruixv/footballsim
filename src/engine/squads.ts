@@ -102,9 +102,9 @@ export function computeAnnualPlayerRatingUpdates(
       ...(t.firstStageGroups ?? []).flatMap((g) => g.matches),
       ...t.groups.flatMap((g) => g.matches),
       ...t.knockoutMatches,
-    ];
+    ].flatMap(m=>m.replay?[m,m.replay]:[m]);
     for (const m of allMatches) {
-      if (!m.played || (m.matchYear ?? t.year) !== year) continue;
+      if (!m.played || m.sharedFrom || (m.matchYear ?? t.year) !== year) continue;
       for (const g of m.goals ?? []) {
         addPerf(g.teamId, g.scorerName, 1.0);
         if (g.assistName) addPerf(g.teamId, g.assistName, 0.6);

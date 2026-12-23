@@ -157,7 +157,7 @@ const COPA_AMERICA_WINNERS: WinRecord[] = [
   [1955, 'argentina'],
   [1956, 'uruguay'],
   [1957, 'argentina'],
-  [1959, 'argentina'],
+  [1959, 'argentina'], [1959, 'uruguay'],
   [1963, 'bolivia'],
   [1967, 'uruguay'],
   [1975, 'peru'],
@@ -360,7 +360,7 @@ const CONTINENTAL_RUNNERS_UP: Partial<Record<CompetitionType, WinRecord[]>> = {
     [1935, 'argentina'], [1937, 'brazil'], [1939, 'uruguay'], [1941, 'uruguay'],
     [1942, 'argentina'], [1945, 'brazil'], [1946, 'brazil'], [1947, 'paraguay'],
     [1949, 'paraguay'], [1953, 'brazil'], [1955, 'chile'], [1956, 'chile'],
-    [1957, 'brazil'], [1959, 'brazil'], [1963, 'paraguay'], [1967, 'argentina'],
+    [1957, 'brazil'], [1959, 'brazil'], [1959, 'argentina'], [1963, 'paraguay'], [1967, 'argentina'],
     [1975, 'colombia'], [1979, 'chile'], [1983, 'brazil'], [1987, 'chile'],
     [1989, 'uruguay'], [1991, 'brazil'], [1993, 'mexico'], [1995, 'brazil'],
     [1997, 'bolivia'], [1999, 'uruguay'], [2001, 'mexico'], [2004, 'argentina'],
@@ -949,7 +949,7 @@ export function getNationTournamentRecordSummary(
   // Simulated finish rank helper
   const getSimFinishRank = (tr: Tournament, entityId: string): number => {
     if (tr.championId === entityId) return 7;
-    const fin = tr.knockoutMatches.find((m) => m.stage === 'FINAL');
+    const fin = tr.knockoutMatches.find((m) => m.stage === 'FINAL'&&m.leg!==1);
     if (fin && (fin.homeId === entityId || fin.awayId === entityId)) return 6;
     const third = tr.knockoutMatches.find((m) => m.stage === 'THIRD');
     if (third?.winnerId === entityId) return 5;

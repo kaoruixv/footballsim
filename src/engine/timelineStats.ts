@@ -14,7 +14,7 @@ export const resultScope = 'All recorded results, including parked and abandoned
 export function matchTotals(matches:Match[]) {
   let official=0, goals=0, played=0, fieldGoals=0;
   for(const match of matches) {
-    if(!match.played || match.homeScore==null || match.awayScore==null) continue;
+    if(match.resolution || !match.played || match.homeScore==null || match.awayScore==null) continue;
     official++;
     const total=match.homeScore+match.awayScore;
     goals+=total;

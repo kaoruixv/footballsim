@@ -1,3 +1,5 @@
+import {exceptions,cancellation,editionKey,ecuador59} from '../engine/editionCalendar';
+import {recordedField} from '../engine/competitionFormats';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {careerEditions,matchTotals,finalsOutcome} from '../engine/timelineStats';
 import {HelpText} from './FeatureHelp';
@@ -627,6 +629,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     if (getEligibleNations(nations, comp, state.currentYear, [], state.settings.ignoreHistoricalBans, state.settings.ignoreWw2Pause).length < minReq) return false;
     if (wartimeCancellation(comp, state.currentYear, state.settings.ignoreWw2Pause)) return false;
     if (!strictCycles) return true;
+    if(comp==='COPA_AMERICA'&&state.currentYear===1959)
+      return ![...state.tournaments,...state.ongoingTournaments??[]].some(x=>editionKey(x)==='COPA_AMERICA-1959');
     return (
       isCompetitionScheduledInYear(comp, state.currentYear, state.scenarioId, false, state.startYear, state.settings.ignoreWw2Pause, ww1Disabled) &&
       !playedThisYear.has(comp)
@@ -742,7 +746,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     setExtra(!!liveEditingMatch.wentToExtraTime&&!!liveEditingMatch.regulation);
     setRegHome(String(liveEditingMatch.regulation?.[0]??''));
     setRegAway(String(liveEditingMatch.regulation?.[1]??''));
-    setLots(liveEditingMatch.replayScore?.includes('lots')?liveEditingMatch.tieWinnerId??liveEditingMatch.winnerId??'':'');
+    setLots(liveEditingMatch.lotWinnerId??(liveEditingMatch.replayScore?.includes('lots')?liveEditingMatch.tieWinnerId??liveEditingMatch.winnerId??'':''));
     setEditHome(String(liveEditingMatch.homeScore ?? 1));
     setEditAway(String(liveEditingMatch.awayScore ?? 0));
     if(liveEditingMatch.replayScore){
@@ -788,7 +792,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const score:Pair=[number(editHome),number(editAway)];
   const need=plan?.rules.required(...score);
   const decider:Pair=[number(editHomePen),number(editAwayPen)];
-  const drawnReplay=need==='Replay'&&decider[0]===decider[1];
+  const drawnReplay=need==='Lots'||need==='Replay'&&decider[0]===decider[1];
   const fixed:FixedResult={score,
     regulation:extra?[number(regHome),number(regAway)]:undefined,
     kicks:need==='Shootout'?decider:undefined,replay:need==='Replay'?decider:undefined,
@@ -913,7 +917,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const rulesPicker = (type:CompetitionType, year:number, fallback:DrawMode, autoOpen=false) =>
       type !== 'CUSTOM' && !(type === 'WORLD_CUP' && year === 1930) &&
       <CompetitionFormatNotice key={type+year} type={type} year={year} state={state} fallback={fallback}
-        autoOpen={autoOpen&&!state.forward} onChoose={mode=>saveFormat(type,year,mode)}/>;
+        autoOpen={autoOpen&&!state.forward&&!(type==='COPA_AMERICA'&&year===1959)} onChoose={mode=>saveFormat(type,year,mode)}/>;
     const activeDrawMode = competitionMode(state,selectedComp,state.currentYear,canHistoricalMode ? drawMode : 'SEEDED_POTS');
     const effectiveSize: number = fieldSize(activeDrawMode) ?? (activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
@@ -1098,6 +1102,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {(() => {
               const ongoingList = state.ongoingTournaments ?? [];
+              const year=state.currentYear;
+              const alternate:ScheduledCalendarActivity[]=exceptions.filter(x=>x.year===year&&isCompetitionEnabledInSettings(x.type,state.settings))
+                .map(({type})=>({type,phase:'FINALS',finalsYear:year,spanLabel:'Fictional edition',windowLabel:cancellation(type,year)!}));
               const calendarActivities = getScheduledActivitiesForYear(
                 state.currentYear,
                 state.scenarioId,
@@ -1109,23 +1116,23 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   disableWw1: ww1Disabled,
                   customTemplates: state.customTemplates,
                 }
-              ).filter((act) => {
+              ).concat(alternate).filter((act) => {
                 const alreadyOngoing = ongoingList.some(
                   (ot) =>
-                    ot.type === act.type &&
+                    editionKey(ot)===editionKey({...act,year:act.finalsYear}) &&
                     ot.year === act.finalsYear &&
                     (!act.customTemplateId || ot.customTemplateId === act.customTemplateId)
                 );
                 const alreadyFinished = state.tournaments.some(
                   (ft) =>
-                    ft.type === act.type &&
+                    editionKey(ft)===editionKey({...act,year:act.finalsYear}) &&
                     ft.year === act.finalsYear &&
                     (!act.customTemplateId || ft.customTemplateId === act.customTemplateId)
                 );
                 return !alreadyOngoing && !alreadyFinished;
               });
               const futureMultiYearActivities = calendarActivities.filter(
-                (act) => act.phase === 'QUALIFYING' || act.phase === 'LEAGUE_PHASE'
+                (act) => act.phase !== 'FINALS'||!!cancellation(act.type,year)||act.type==='COPA_AMERICA'&&year===1959
               );
 
               if (ongoingList.length === 0 && futureMultiYearActivities.length === 0) {
@@ -1176,7 +1183,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                   {futureMultiYearActivities.map((act) => (
                     <div
-                      key={`${act.type}_${act.customTemplateId ?? 'std'}_${act.finalsYear}_${act.phase}`}
+                      key={`${act.type}_${act.customTemplateId ?? act.editionId ?? 'std'}_${act.finalsYear}_${act.phase}`}
                       className="fm-card rounded-md p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -1184,21 +1191,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           {act.finalsYear} {act.customName ?? COMPETITION_META[act.type].shortLabel}
                         </span>
                         <span className="rounded bg-accent/20 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-accent-ink">
-                          {act.phase === 'LEAGUE_PHASE' ? 'UNL' : 'QUALS'}
+                          {act.phase === 'FINALS'?'FINALS':act.phase === 'LEAGUE_PHASE' ? 'UNL' : 'QUALS'}
                         </span>
                       </div>
                       <p className="mt-0.5 text-[10px] text-muted">
-                        {act.windowLabel} · {act.spanLabel}
+                        {act.phase==='FINALS'&&act.type==='COPA_AMERICA'&&!act.editionId?'March–April · Argentina':act.windowLabel} · {act.spanLabel}
                       </p>
-                      {entryPicker(act.type,act.finalsYear)}
-                      {rulesPicker(act.type,act.finalsYear,getHistoricalQualifyingDraw(act.type,act.finalsYear)?'HISTORICAL_DRAW':'SEEDED_POTS',true)}
+                      {act.phase!=='FINALS'&&entryPicker(act.type,act.finalsYear)}
+                      {act.phase!=='FINALS'&&rulesPicker(act.type,act.finalsYear,getHistoricalQualifyingDraw(act.type,act.finalsYear)?'HISTORICAL_DRAW':'SEEDED_POTS',true)}
                       <button
                         type="button"
                         onClick={() => onStartCalendarActivity(act)}
                         className="fm-btn-primary mt-2 flex w-full items-center justify-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-bold text-white"
                       >
                         <Play className="h-3 w-3 fill-current" />
-                        Start {act.phase === 'LEAGUE_PHASE' ? 'League Phase' : 'Qualifiers'}
+                        Start {act.phase==='FINALS'?act.editionId===ecuador59?'Ecuador finals':cancellation(act.type,year)?'fictional edition':'Argentina finals':act.phase === 'LEAGUE_PHASE' ? 'League Phase' : 'Qualifiers'}
                       </button>
                     </div>
                   ))}
@@ -1247,7 +1254,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <div className="max-h-72 space-y-2 overflow-y-auto pr-0.5">
                     {doneList.map((ft) => {
                       const champ = ft.championId ? nations[ft.championId] : null;
-                      const matchCount = getAllTournamentMatches(ft, true).length;
+                      const matchCount = getAllTournamentMatches(ft, true).filter(m=>!m.resolution).length;
                       return (
                         <div key={ft.id} className="fm-card rounded-md p-2.5">
                           <div className="flex items-center justify-between gap-2">
@@ -2313,7 +2320,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   ).filter((st) => t.knockoutMatches.some((m) => m.stage === st));
   const thirdPlaceMatch = t.knockoutMatches.find((m) => m.stage === 'THIRD');
 
-  const allMatches = getAllTournamentMatches(t, true);
+  const allMatches = getAllTournamentMatches(t, true).filter(m=>!m.resolution);
   const playedMatches = allMatches.filter((m) => m.played);
   const hasCurrentYearWindowMatches =
     t.status === 'QUALIFYING'
@@ -2373,6 +2380,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
             <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
+            {t.editionNote&&<p className="mb-1 text-xs text-muted">{t.editionNote}</p>}
+            {t.drawMode==='HISTORICAL_DRAW'&&!t.hasQualifications&&t.editionId!==ecuador59&&
+              <p className="mb-1 text-xs text-muted">Recorded field · {recordedField(t.type,t.year)?.note??t.teamCount+' teams'}</p>}
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
               {!t.name.includes(String(t.year))&&<span className="rounded bg-accent/20 px-2 py-0.5 font-mono-num font-bold text-accent-ink">
                 {t.year}
@@ -4774,6 +4784,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <BracketMatchCard
                           key={m.id}
                           match={m}
+                          first={m.firstLegId?t.knockoutMatches.find(x=>x.id===m.firstLegId):undefined}
                           nations={nations}
                           year={t.year}
                           isFinal={stage === 'FINAL'}
@@ -4991,6 +5002,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </button>
             </div>
 
+            {plan?.rules.directKicks&&<p className="text-xs">Tied after 90 minutes · straight to penalties</p>}
+            {liveEditingMatch.fixtureDate&&<p className="text-xs">{liveEditingMatch.fixtureDate} · {liveEditingMatch.groupName??liveEditingMatch.stage}</p>}
             <div className="sticky top-0 z-10 flex flex-wrap gap-2 bg-surface py-2">
               <button className="fm-btn fm-btn-primary" disabled={locked&&!liveEditingMatch.played} onClick={()=>{if (!liveEditingMatch.played) runFixture(false);setWatching(true)}}><Play size={14}/>{liveEditingMatch.played ? 'Replay fixture' : 'Watch fixture'}</button>
               {!liveEditingMatch.played && <button className="fm-btn" disabled={locked} onClick={()=>runFixture(false)}>Simulate fixture</button>}
@@ -5061,11 +5074,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
               {plan?.tie.first&&<p className="text-xs">First leg · {nations[plan.tie.first.homeId!]?.code} {plan.tie.first.homeScore}–{plan.tie.first.awayScore} {nations[plan.tie.first.awayId!]?.code} · {plan.rules.rules.awayGoalsRule?'Away goals apply':'No away goals'}</p>}
               {liveEditingMatch.tieWinnerId&&<p className="text-xs">{liveEditingMatch.narrative}</p>}
+              {liveEditingMatch.lotWinnerId&&<p className="text-xs">{nations[liveEditingMatch.lotWinnerId]?.name} won the draw of lots.</p>}
+              {liveEditingMatch.replayScore&&!liveEditingMatch.replay&&<p className="text-xs">This save contains only the replay score.</p>}
               {liveEditingMatch.synthetic&&<p className="text-xs text-muted">Edited result · generated match details</p>}
               {!locked&&<>
-                {(plan?.knockout||plan?.rules.groupExtra)&&<label className="flex gap-2 text-xs"><input type="checkbox" checked={extra} onChange={e=>setExtra(e.target.checked)}/> Enter the 90-minute score separately</label>}
+                {((plan?.knockout&&!plan.rules.directKicks)||plan?.rules.groupExtra)&&<label className="flex gap-2 text-xs"><input type="checkbox" checked={extra} onChange={e=>setExtra(e.target.checked)}/> Enter the 90-minute score separately</label>}
                 {extra&&pairInputs('At 90 minutes',regHome,regAway,setRegHome,setRegAway)}
-                {need&&pairInputs(need,editHomePen,editAwayPen,setEditHomePen,setEditAwayPen)}
+                {need&&need!=='Lots'&&pairInputs(need,editHomePen,editAwayPen,setEditHomePen,setEditAwayPen)}
                 {drawnReplay&&<select className="bg-inset p-2 text-sm" aria-label="Winner by lots" value={lots} onChange={e=>setLots(e.target.value)}>
                   <option value="">Select winner by lots</option>
                   {[liveEditingMatch.homeId,liveEditingMatch.awayId].map(id=><option key={id} value={id}>{nations[id]?.name}</option>)}
@@ -5239,8 +5254,9 @@ const BracketMatchCard: React.FC<{
   nations: Record<string, Nation>;
   year: number;
   isFinal?: boolean;
+  first?: Match;
   onClick: () => void;
-}> = ({ match, nations, year, isFinal, onClick }) => {
+}> = ({ match, first, nations, year, isFinal, onClick }) => {
   const h = match.homeId ? nations[match.homeId] : null;
   const a = match.awayId ? nations[match.awayId] : null;
   const homeWon = match.played && match.winnerId === match.homeId;
@@ -5258,6 +5274,10 @@ const BracketMatchCard: React.FC<{
             : 'border-line bg-inset hover:border-accent'
       } disabled:cursor-default disabled:opacity-60`}
     >
+      {(match.fixtureDate||match.leg||match.resolution)&&<div className="px-2.5 py-1 text-[10px] text-muted">
+        {[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution].filter(Boolean).join(' · ')}
+        {first?.played&&match.played&&<div>Aggregate {first.awayScore!+match.homeScore!}–{first.homeScore!+match.awayScore!} · {nations[match.tieWinnerId!]?.code} advance</div>}
+      </div>}
       <div
         className={`flex items-center justify-between border-b border-line px-2.5 py-1.5 text-xs ${
           homeWon ? 'bg-emerald-500/10 font-bold text-heading' : 'text-ink'
@@ -5292,7 +5312,7 @@ const BracketMatchCard: React.FC<{
       </div>
       {match.played && match.decidedBy && match.decidedBy !== 'REGULAR' && (
         <div className="px-2.5 py-1 text-[10px] text-amber-ink">
-          {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}` : match.decidedBy.replace(/_/g, ' ')}
+          {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}${match.replay?'':' · score only'}` : match.decidedBy.replace(/_/g, ' ')}
         </div>
       )}
       {match.played && match.goals && match.goals.length > 0 && (

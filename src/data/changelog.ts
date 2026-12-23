@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.7.28';
+export const CURRENT_APP_VERSION = 'Beta 0.7.29';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.7.29',date:'Dec 2026',title:'Edition rules and historical calendars',highlights:[
+    {tag:'ENGINE',text:'Group positions now feed edition-specific knockout paths. Two-leg ties advance on aggregate and new replays have their own match reports.'},
+    {tag:'DATA',text:'Play both South American championships in 1959. See regional entrants, cancelled events and finals that cross into January.'},
+    {tag:'UI',text:'Preview major competitions or the full calendar, including recurring custom tournaments and background archives.'},
+  ]},
   {version:'Beta 0.7.28',date:'Dec 2026',title:'Keyboard controls, draw details and 2027 ratings',highlights:[
     {tag:'UI',text:'Choose countries from a searchable map list, inspect draw pots and jump to a replay discrepancy.'},
     {tag:'FIX',text:'Dialogs return keyboard focus, score edits are protected and the latest branch selection takes priority.'},

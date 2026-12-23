@@ -48,7 +48,7 @@ export function planChange(t:Tournament,m:Match){
   const playoff=t.playoffMatches?.includes(m);
   const editable=ko||finalGroup&&t.status==='GROUPS'||
     t.status==='QUALIFYING'&&(playoff||zone&&!['ACTIVE','DONE'].includes(t.playoffPhase??''));
-  const reason=!editable?'This round has already fed a later draw. Open an earlier save to change it.':
+  const reason=m.sharedFrom?'Shared 2004 Nations Cup and World Cup qualifier. Ratings were recorded once.':m.replayOf?'Edit the replay score from the original match.':!editable?'This round has already fed a later draw. Open an earlier save to change it.':
     !m.homeId||!m.awayId?'Waiting for both teams.':m.awardedScore?'Administrative awards are read-only.':
     rules.blocked?'Play the first leg before the return fixture.':'';
   const affected=new Set<Match>([m]);
@@ -58,7 +58,7 @@ export function planChange(t:Tournament,m:Match){
   const order=(x:Match)=>x.effects?.order??(pool.indexOf(x)-pool.length);
   for(const x of [...pool].sort((a,b)=>order(a)-order(b))){
     if(!m.played||x===m||!x.played) continue;
-    const later=m.id.startsWith('UNL_')?m.matchday===1&&x.id===m.id.replace(/_1$/,'_2'):ko?x.id===m.id.replace('QF_first_','QF_')||knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
+    const later=m.id.startsWith('UNL_')?m.matchday===1&&x.id===m.id.replace(/_1$/,'_2'):ko?x.firstLegId===m.id||x.id===m.id.replace('QF_first_','QF_')||knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
       playoff?x.id===m.id.replace(/^PS_/,'PF_'):order(x)>order(m);
     if(later&&(sides.has(x.homeId)||sides.has(x.awayId)||finalGroup&&x.stage==='PLAYOFF')){
       affected.add(x);
@@ -71,7 +71,7 @@ export function planChange(t:Tournament,m:Match){
 
 function clearResult(m:Match):Match{
   const {id,homeId,awayId,stage,matchYear,matchday,slotIndex,groupName,zoneName,seeded1954,timelineGroup,unrated,awardedScore}=m;
-  return {id,homeId,awayId,stage,matchYear,matchday,slotIndex,groupName,zoneName,seeded1954,timelineGroup,unrated,awardedScore,
+  return {centralVenue:m.centralVenue,leg:m.leg,firstLegId:m.firstLegId,fixtureDate:m.fixtureDate,id,homeId,awayId,stage,matchYear,matchday,slotIndex,groupName,zoneName,seeded1954,timelineGroup,unrated,awardedScore,
     homeScore:null,awayScore:null,played:false};
 }
 
@@ -161,7 +161,7 @@ export function changeResult(state:TimelineState,id:string,fixed?:FixedResult,re
   if(ko){
     const bracket=propagateKnockoutWinners(t.knockoutMatches);
     t=updateLeagueMovement(restoreDiscipline({...t,knockoutMatches:bracket}));
-    if(bracket.some(x=>x.stage==='FINAL'&&x.played)&&!bracket.some(x=>(x.stage==='THIRD'||x.stage==='PLAYOFF')&&!x.played))
+    if(bracket.some(x=>x.stage==='FINAL'&&x.leg!==1&&x.played)&&!bracket.some(x=>(x.stage==='THIRD'||x.stage==='PLAYOFF')&&!x.played))
       t=finalizeTournamentSummary(t,nations);
   }
   return reconcilePlayerRatings({...state,nations,activeTournament:t});

@@ -3,9 +3,9 @@ import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {useEffect,useRef,useState} from 'react';
 import {FastForward as Forward,Pause} from 'lucide-react';
 import type {TimelineState} from '../types';
-import {calendar} from '../engine/calendarAdvance';
+import {calendarPlan} from '../engine/calendarAdvance';
 import {COMPETITION_META} from '../engine/simulator';
-import {isCompetitionEnabledInSettings} from '../engine/schedule';
+import {ecuador59} from '../engine/editionCalendar';
 
 type Props={
   state:TimelineState;
@@ -19,6 +19,8 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
 
   const worker=useRef<Worker|null>(null);
   const [running,setRunning]=useState(false);
+  const [allEnabled,setAll]=useState(state.forward?.allEnabled??false);
+  const [background,setBackground]=useState(state.forward?.background??state.settings.autoSimDisabledToArchive!==false);
   const [problem,setProblem]=useState('');
   const [initialCount]=useState(state.tournaments.length);
   const start=state.forward?.start??state.currentYear;
@@ -47,7 +49,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
       w.onmessageerror=()=>fail('Could not read season results.');
       let last=state;
       if(!last.forward){
-        last={...last,forward:{start,end,seed:crypto.getRandomValues(new Uint32Array(1))[0]}};
+        last={...last,forward:{start,end,allEnabled,background,seed:crypto.getRandomValues(new Uint32Array(1))[0]}};
         if(!await checkpoint(last)){stop();close();return}
       }
       if(worker.current!==w) return;
@@ -89,10 +91,21 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         start===end?<p>You’ve reached the last supported year.</p>:<>
         <progress aria-label="Years completed" className="w-full" value={state.currentYear-start} max={end-start}/>
         <p role="status">{running?(saving?'Saving checkpoint…':'Simulating '+state.currentYear+'…'):state.forward?'Paused at '+state.currentYear:'Review the upcoming calendar.'} Each year saves before the next begins.</p>
+        {!running&&<fieldset disabled={!!state.forward} className="space-y-2">
+          <legend>Calendar coverage</legend>
+          <label className="block"><input type="checkbox" checked={allEnabled} onChange={e=>setAll(e.target.checked)}/> All enabled cups and custom templates</label>
+          <label className="block"><input type="checkbox" checked={background} onChange={e=>setBackground(e.target.checked)}/> Archive disabled competitions in the background</label>
+          <p>Default coverage includes major tournaments and the Home Championship. Qualifying and league windows run with their finals. Parked campaigns must finish first.</p>
+        </fieldset>}
         {!running&&<div className="calendar-list">{Array.from({length:end-state.currentYear},(_,i)=>{
           const y=state.currentYear+i;
-          const cups=calendar(state,y);
-          return <div key={y}><b>{y}</b><span>{cups.map(c=>COMPETITION_META[c].shortLabel+(isCompetitionEnabledInSettings(c,state.settings)?'':' (archive)')).join(' · ')||'Annual updates'}</span></div>;
+          const plan=calendarPlan(state,y,allEnabled,background);
+          const label=(a:typeof plan[number])=>(a.customName??COMPETITION_META[a.type].shortLabel)+
+            (a.editionId===ecuador59?' (Ecuador)':a.type==='COPA_AMERICA'&&y===1959?' (Argentina)':'');
+          const excluded=plan.filter(a=>a.reason);
+          return <div key={y}><b>{y}</b><span>{plan.filter(a=>!a.reason).map(a=>label(a)+(a.enabled?'':' (archive)')).join(' · ')||'Annual updates'}
+            {!!excluded.length&&<details><summary>Other windows and exclusions ({excluded.length})</summary>
+              {excluded.map(a=>label(a)+' · '+a.reason).join(' / ')}</details>}</span></div>;
         })}</div>}
         {problem&&<p role="alert">{problem}</p>}
         {error&&<p role="alert">Resolve the save warning before advancing.</p>}

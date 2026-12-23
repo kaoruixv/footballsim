@@ -1,6 +1,7 @@
+import {ecuador59} from '../engine/editionCalendar';
 import {Modal} from './Modal';
 import {useEffect, useState} from 'react';
-import {competitionMode, describeField, fieldMode, historicalField, leagueEra, savedFormat, type Field} from '../engine/competitionFormats';
+import {recordedField,competitionMode, describeField, fieldMode, historicalField, leagueEra, savedFormat, type Field} from '../engine/competitionFormats';
 import {isCompetitionScheduledInYear} from '../engine/schedule';
 import {COMPETITION_META,getEligibleNations} from '../engine/simulator';
 import type {CompetitionType,DrawMode,FinalsFormatType,TimelineState} from '../types';
@@ -35,7 +36,8 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   const saved=savedFormat(state,type,year);
   const effective=competitionMode(state,type,year,fallback);
   const current=saved ? describeField(effective,type,year,eligible) :
-    previous ? {size:previous.teamCount,format:(previous.type==='WORLD_CUP' && previous.year===1954 && !previous.pinnedFinals && previous.drawMode!=='TIMELINE' ? 'SEEDED_GROUPS_1954' : previous.finalsFormat) ?? 'STANDARD_GROUPS' as const} :
+    previous ? {size:previous.drawMode==='HISTORICAL_DRAW'&&!previous.hasQualifications&&previous.editionId!==ecuador59?
+      recordedField(type,previous.year)?.capacity??previous.teamCount:previous.teamCount,format:(previous.type==='WORLD_CUP' && previous.year===1954 && !previous.pinnedFinals && previous.drawMode!=='TIMELINE' ? 'SEEDED_GROUPS_1954' : previous.finalsFormat) ?? 'STANDARD_GROUPS' as const} :
     !saved && prior==='SEEDED_POTS' && state.settings.useHistoricalSize===false ?
       {size:state.settings.worldCupSize,format:'STANDARD_GROUPS' as const} :
     describeField(prior,type,Math.max(1904,priorYear),eligible);
@@ -83,7 +85,7 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
     {open&&<Modal onClose={()=>setOpen(false)} title={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
       <div className="mb-4 flex items-center justify-between gap-2"><h3 className="font-bold">{year} {label} · Format</h3>
         <button type="button" className={button} onClick={()=>setOpen(false)}>Close</button></div>
-      <div className="grid grid-cols-2 gap-2"><FieldCard label="Current format" field={current} note={league?leagueNote(currentEra):invitations?'Invitations · open groups':undefined}/><FieldCard label="Edition proposal" field={proposed} note={league?leagueNote(leagueEra(year)):invitations?'Invitations · open groups':undefined}/></div>
+      <div className="grid grid-cols-2 gap-2"><FieldCard label="Current format" field={current} note={league?leagueNote(currentEra):invitations?'Invitations · open groups':undefined}/><FieldCard label="Edition proposal" field={proposed} note={league?leagueNote(leagueEra(year)):invitations?'Invitations · open groups':recordedField(type,year)?.note}/></div>
       {fixed ? <p className="mt-3 text-sm">This competition has a fixed field and structure.</p> :
       <><p className="my-3 text-sm">{invitations?'Your invitation format carries forward through 1926.':`Your selection carries forward for the ${label}.`} You can change it before a later edition starts.</p>
       <div className="flex flex-wrap gap-2">

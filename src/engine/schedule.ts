@@ -85,6 +85,8 @@ export function editionMode(state: Pick<import('../types').TimelineState,'settin
   return state.settings.editionRules?.[year] ?? (worldCup1930Mode(state) === 'INVITATIONS' ? 'TIMELINE' : 'HISTORICAL_DRAW');
 }
 
+import {cancellation,ecuador59} from './editionCalendar';
+
 export function isCompetitionScheduledInYear(
   type: CompetitionType,
   year: number,
@@ -94,6 +96,8 @@ export function isCompetitionScheduledInYear(
   disableWw2 = false,
   disableWw1 = false
 ): boolean {
+  if(cancellation(type,year)) return false;
+  if(type==='BALTIC_CUP'&&(year===1994||year===1996)) return true;
   if (type === 'WORLD_CUP' && year === 1918 && !disableWw1) return false;
   if (wartimeCancellation(type, year, disableWw2)) return false;
   if (type === 'NATIONS_LEAGUE' && disableNationsLeague) return false;
@@ -449,6 +453,9 @@ export function getScheduledActivitiesForYear(
     }
   }
 
+  if(year===1959&&!disabledSet.has('COPA_AMERICA')){
+    out.push({type:'COPA_AMERICA',phase:'FINALS',finalsYear:year,editionId:ecuador59,spanLabel:'1959',windowLabel:'December · Ecuador'});
+  }
   const seenUpcoming = new Set<CompetitionType>();
   for (let futureY = year + 1; futureY <= year + 4; futureY++) {
     for (const comp of ALL_COMPETITIONS) {

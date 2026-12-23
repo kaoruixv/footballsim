@@ -10,6 +10,26 @@ export function leagueEra(year:number):2019|2021|2025 {
   return year<=2019 ? 2019 : year<2025 ? 2021 : 2025;
 }
 
+export function recordedField(type:CompetitionType,year:number){
+  const spec=getHistoricalFinalsDraw(type,year);
+  if(!spec) return;
+  const pairs=spec.initialKnockoutPairs??[];
+  const field=[...spec.groups.flatMap(g=>g.nationIds),...pairs.flatMap(p=>[p.homeId,p.awayId])];
+  if(!field.length) return;
+  const entrants=new Set(field.filter(Boolean)).size;
+  const active=new Set([...spec.groups.flatMap(g=>g.nationIds),...pairs.flatMap(p=>[
+    p.walkoverWinner==='AWAY'?'':p.homeId,p.walkoverWinner==='HOME'?'':p.awayId])].filter(Boolean)).size;
+  const slots=pairs.length*2;
+  // Older teamCount values are often rounded to a size supported by the editor.
+  // A vacant place does not shrink the structure carried to the next edition.
+  const withdrawn=type==='OFC_CUP'&&year===2024;
+  const capacity=withdrawn?8:Math.max(entrants,slots);
+  const note=[entrants+' entrants',active+' active',slots?slots+' bracket slots':'',
+    active<entrants?'Withdrawal or walkover':withdrawn?'8 places · New Caledonia withdrew':
+    type==='OFC_CUP'&&year===2004?'Top two play a two-leg final':''].filter(Boolean).join(' · ');
+  return {entrants,active,slots,capacity,note};
+}
+
 export function historicalField(type:CompetitionType, year:number, eligible = 128): Field {
   const recorded = getHistoricalFinalsDraw(type,year);
   if (type==='WORLD_CUP' && year===1954) return {size:16,format:'SEEDED_GROUPS_1954'};
@@ -17,7 +37,8 @@ export function historicalField(type:CompetitionType, year:number, eligible = 12
     const size=recorded?.groups[0]?.nationIds.length ?? (year<2012?3:4);
     return {size,format:size<=3?'FINAL_GROUP_STAGE':'STRAIGHT_KNOCKOUT'};
   }
-  const size = recorded?.teamCount ?? (type === 'FINALISSIMA' ? 2 : type === 'NATIONS_LEAGUE' ? eligible :
+  const facts=recordedField(type,year);
+  const size = facts?.capacity ?? recorded?.teamCount ?? (type === 'FINALISSIMA' ? 2 : type === 'NATIONS_LEAGUE' ? eligible :
     getHistoricalTournamentSize(type,year,eligible));
   const format = recorded?.finalsFormat ?? (type === 'FINALISSIMA' ? 'STRAIGHT_KNOCKOUT' :
     getHistoricalFinalsFormat(type,year,size).finalsFormat);

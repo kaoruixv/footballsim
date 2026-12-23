@@ -5,11 +5,10 @@ import type {FixedResult} from './engine/resultRules';
 import {careerEditions} from './engine/timelineStats';
 import {runFixtures, type FixtureCommand, advanceReviewedZone,pendingReview,startRecordedUnlKnockouts,startFinalRounds,creditTitle,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
 import {Modal} from './components/Modal';
-import {processEventsUpToYear,simulateCalendarYear} from './engine/calendarAdvance';
+import {calendarPlan,processEventsUpToYear,simulateCalendarYear} from './engine/calendarAdvance';
 import {competitionMode} from './engine/competitionFormats';
 import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
-import { wartimeCancellation } from './engine/wartime';
 import React, { useEffect, useState } from 'react';
 import { Sidebar, NavScreen } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
@@ -78,9 +77,7 @@ import {
 } from './engine/simulator';
 import {
   getScheduledActivitiesForYear,
-  getScheduledCompetitionsForYear,
 
-  isCompetitionEnabledInSettings,
   resolveWorldCupSizeForYear,
 } from './engine/schedule';
 import { getHistoricalQualifyingDraw, getHistoricalFinalsDraw } from './data/historicalDraws';
@@ -400,31 +397,9 @@ export default function App() {
     for (let y = fromYear; y <= toYearInclusive; y++) {
       cur = processEventsUpToYear({ ...cur, currentYear: y }, y);
       if (cur.settings.autoSimDisabledToArchive === false) continue;
-      const warActive = cur.events.some(
-          (e) => e.type === 'WAR_PAUSE' && e.id !== 'm_ww2_1940' && e.enabled && y >= e.year && y <= e.year + 4
-        );
-      if (warActive && y !== 1914) continue;
-      
-      const scheduled = getScheduledCompetitionsForYear(
-        y,
-        cur.scenarioId,
-        Boolean(cur.settings.disableNationsLeague),
-        cur.startYear, cur.settings.ignoreWw2Pause, cur.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false)
-      ).filter(
-        (c) =>
-          !isCompetitionEnabledInSettings(c, cur.settings) &&
-          !wartimeCancellation(c, y, cur.settings.ignoreWw2Pause)
-      );
-
-      for (const comp of scheduled) {
-          if (warActive && comp !== 'WORLD_CUP') continue;
-        if (
-          cur.tournaments.some((tr) => tr.year === y && tr.type === comp) ||
-          (cur.ongoingTournaments ?? []).some((tr) => tr.year === y && tr.type === comp) ||
-          (cur.activeTournament?.year === y && cur.activeTournament?.type === comp)
-        ) {
-          continue;
-        }
+      for (const activity of calendarPlan(cur,y)) {
+        if(activity.reason||activity.enabled) continue;
+        const comp=activity.type;
         const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
         const res = runFullTournamentInstant(
           y,
@@ -437,7 +412,7 @@ export default function App() {
           competitionMode(cur,comp,y,'SEEDED_POTS'),
           undefined,
           [],
-          cur.tournaments
+          cur.tournaments,activity.editionId
         );
         if (res) {
           cur = {
@@ -623,6 +598,7 @@ export default function App() {
       const existing = (prev.ongoingTournaments ?? []).find(
         (o) =>
           o.type === activity.type &&
+          (!activity.editionId || o.editionId===activity.editionId) &&
           o.year === activity.finalsYear &&
           (!activity.customTemplateId || o.customTemplateId === activity.customTemplateId)
       );
@@ -696,7 +672,7 @@ export default function App() {
         withEvents.settings.finalsFormatOverride ?? 'ERA_DEFAULT',
         Boolean(withEvents.settings.disableNationsLeague),
         Boolean(withEvents.settings.ignoreHistoricalBans),
-        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries, withEvents.settings.cancelledFixtureKeys
+        Boolean(withEvents.settings.ignoreWw2Pause), withEvents.settings.forcedEntries, withEvents.settings.cancelledFixtureKeys,activity.editionId
       );
       if (!created) {
         showToast('Not enough active nations for this competition.');
