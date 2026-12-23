@@ -1,0 +1,132 @@
+import { check, playMatch, validateScore } from './match'
+import { unique, type Outcome } from './formats'
+import type { Club, Edition, Fixture, Inputs, Pack, Pairing } from './types'
+
+export const day = (date: string, n = 0) => new Date(Date.parse(date) + 86400000 * n).toISOString().slice(0, 10)
+export function validDate(date: string) {
+  check(/^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) && day(date) === date, 'Invalid date ' + date)
+}
+export const season = (year: number) => year + '-' + String(year + 1).slice(-2)
+export const editionKey = (e: Edition) => e.competition + '/' + e.season
+export const matchKey = (e: Edition, id: string) => editionKey(e) + '/' + id
+export function warning(e: Edition, message: string) {
+  if (!e.warnings.includes(message)) e.warnings.push(message)
+}
+
+type Plan = Pairing & Pick<Fixture, 'stage' | 'date'> & Partial<Fixture>
+
+// One temporary builder per projection. Neither a cursor nor a mutable cache
+// survives the command. Recorded dates take priority over generated windows.
+export class Calendar {
+  readonly clubs: Record<string, Club> = {}
+  readonly editions: Edition[] = []
+  readonly keys = new Set<string>()
+  private readonly booked = new Set<string>()
+  private readonly fixed = new Set<string>()
+  private readonly played: Set<string>
+  constructor(readonly input: Inputs) {
+    this.played = new Set(input.played)
+    const register = (c: Club, estimate?: number) => {
+      unique([c.id])
+      if (c.eloDate) {
+        validDate(c.eloDate)
+        check(c.eloDate <= input.start && (c.eloSource !== 'clubelo_previous_close' || c.eloDate < input.start), 'Future rating')
+      }
+      check(c.elo === null || Number.isFinite(c.elo), 'Invalid Elo')
+      const previous = this.clubs[c.id]
+      if (previous?.elo != null && c.elo != null) check(previous.elo === c.elo, 'Conflicting Elo for ' + c.id)
+      if (!previous || previous.elo === null) {
+        const value = input.options.estimates?.[c.id] ?? estimate ?? c.estimate ?? previous?.estimate ?? 1450
+        check(Number.isFinite(value), 'Invalid estimate')
+        this.clubs[c.id] = c.elo == null ? { ...c, estimate: value } : c
+      }
+    }
+    for (const p of input.packs) {
+      check(p.start === input.start, 'Mixed historical starts')
+      for (const [id, c] of Object.entries(p.clubs)) {
+        check(id === c.id, 'Club ID mismatch')
+        register(c, p.estimates?.[id])
+      }
+      for (const g of p.scheduled ?? []) {
+        check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
+      }
+      for (const g of [...p.results, ...p.scheduled ?? []]) {
+        validDate(g.date)
+        check(g.home !== g.away && p.clubs[g.home] && p.clubs[g.away], 'Invalid historical clubs')
+        check(('hg' in g) === (g.date < input.start), 'Historical cutoff violation')
+        for (const club of [g.home, g.away]) this.fixed.add(g.date + '/' + club)
+      }
+    }
+    for (const c of input.options.reserve ?? []) register(c)
+  }
+  add(e: Edition, id: string) {
+    const c = this.clubs[id]
+    check(c && Object.hasOwn(this.clubs, id), 'Unknown entrant ' + id)
+    e.clubs[id] = c
+    if (c.eloSource === 'archive_snapshot' || c.eloMarker) warning(e, 'Includes provisional or archive-snapshot Elo observations.')
+    if (c.elo === null) warning(e, 'Unrated clubs use separate estimates (default 1450).')
+    if (c.placeholder) warning(e, 'Missing access-list entrants represented by synthetic clubs.')
+  }
+  open(code: string, title: string, label: string, ids: string[], pack?: Pack, stage = 'league') {
+    const e: Edition = { competition: code, title, season: label, clubs: {}, fixtures: [], movements: [], complete: false, warnings: [] }
+    this.editions.push(e)
+    for (const id of unique(ids, code).slice().sort()) this.add(e, id)
+    if (pack) {
+      if (pack.status === 'retrospective_membership_only') warning(e, 'Retrospective membership only. No verified results.')
+      if (pack.status === 'provisional_results') warning(e, 'Provisional results. Unrecorded pairings scheduled as simulations.')
+      for (const g of pack.results) {
+        validateScore(g)
+        check(typeof g.counts === 'boolean' && !!g.id, 'Invalid historical fixture')
+        const f: Fixture = {
+          id: g.id, stage, date: g.date, home: g.home, away: g.away, counts: g.counts,
+          source: 'historical', score: { hg: g.hg, ag: g.ag }
+        }
+        if (g.round != null) f.round = g.round
+        this.game(e, f, undefined, true)
+      }
+    }
+    return e
+  }
+  game(e: Edition, plan: Plan, first?: Fixture, recorded = false) {
+    const { home, away, stage } = plan
+    check(home !== away, 'Self fixture')
+    this.add(e, home)
+    this.add(e, away)
+    const id = plan.id ?? [stage, plan.round ?? '', plan.leg ?? '', home, away].map(encodeURIComponent).join(':')
+    const key = matchKey(e, id)
+    check(!this.keys.has(key), 'Duplicate match ' + key)
+    this.keys.add(key)
+    let date = plan.date
+    validDate(date)
+    if (recorded && !plan.score) check(date >= this.input.start, 'Pre-start schedule without result')
+    if (!recorded) {
+      check(date >= this.input.start, 'Cannot invent pre-start fixtures')
+      while ([home, away].some(c => this.fixed.has(date + '/' + c) || this.booked.has(date + '/' + c))) date = day(date, 1)
+    }
+    for (const c of [home, away]) this.booked.add(date + '/' + c)
+    const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date }
+    const edit = this.input.edits[key]
+    const due = date < this.input.date || this.played.has(key) || edit
+    const ready = !f.firstLeg || first?.score
+    const result = ready && (edit || (!f.score && due)) ?
+      playMatch(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed', first, edit) : f
+    e.fixtures.push(result)
+    return result
+  }
+  tie(e: Edition, stage: string, home: string, away: string, date: string, legs = 1, neutral = false,
+    ref = stage, returnDate = day(date, 7), directKicks = false): Outcome | undefined {
+    check(legs === 1 || (legs === 2 && returnDate > date && !directKicks), 'Invalid legs or return date')
+    const first = this.game(e, { home, away, stage, tie: ref, date, leg: 1, neutral, deciding: legs === 1, directKicks })
+    const last = legs === 1 ? first : this.game(e, {
+      home: away, away: home, stage, tie: ref,
+      date: returnDate > first.date ? returnDate : day(first.date, 1), leg: 2, firstLeg: first.id, deciding: true
+    }, first)
+    if (last.winner) return { winner: last.winner, loser: last.winner === home ? away : home }
+  }
+  round(e: Edition, stage: string, pairs: Pairing[], date: string, legs = 1, neutral = false, directKicks = false) {
+    unique(pairs.flatMap(p => [p.home, p.away]), stage)
+    const results = pairs.map(({ home, away }, i) => this.tie(e, stage, home, away, date, legs, neutral,
+      stage + '.' + (i + 1), day(date, 7), directKicks))
+    if (results.every(r => !!r)) return results.map(r => r!.winner)
+  }
+}
