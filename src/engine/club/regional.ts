@@ -111,3 +111,98 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
     warning(other,'The joint final table and cross-zone games appear in '+code+'.')
   }
 }
+
+// FA NLS regulations, Steps 2–4. Play the shared boundary only when the
+// entire feeder pool is present. Assign explicit destinations before using
+// opening groups and, finally, the remaining vacancies in stable order.
+export function englishPyramid(cal:Calendar, leagues:Map<string,Edition>, fields:Map<string,string[]>) {
+  const groups=(tier:number)=>[...leagues.values()].filter(e=>e.competition.startsWith('ENG.'+tier+'.'))
+  for(const tier of [7,8]) {
+    const lower=groups(tier), upper=groups(tier-1)
+    if(!lower.length) continue
+    if(lower.length!==2**(tier-5) || upper.length*2!==lower.length ||
+      [...lower,...upper].some(e=>!e.complete)) {
+      for(const e of lower) warning(e,'Regional exchange requires every completed group on both sides.')
+      continue
+    }
+    const moves:{club:string;source:Edition;kind:'promotion'|'relegation'}[]=[]
+    const slots:Edition[]=[]
+    let pending=false
+    for(const e of lower) {
+      const policy=cal.regulation(e.competition,e.season)
+      const eligible=e.table!.slice(0,7).map(r=>r.club).filter(id=>
+        !policy?.excluded?.includes(id) && !policy?.forceDown?.includes(id) && !cal.input.options.reserveParents?.[id])
+      const [champion,...seeds]=eligible.slice(0,5)
+      if(seeds.length<2) { warning(e,'Insufficient licensed playoff entrants.'); pending=true; continue }
+      const start=day(e.fixtures.map(f=>f.date).sort().at(-1)!,4)
+      const byes=4-seeds.length
+      const ties=seeds.slice(byes)
+      const winners=cal.round(e,'promotion-SF',ties.slice(0,ties.length/2).map((home,i)=>({home,away:ties[ties.length-1-i]})),start)
+      const finalists=winners && [...seeds.slice(0,byes),...winners].sort((a,b)=>seeds.indexOf(a)-seeds.indexOf(b))
+      const winner=finalists && cal.tie(e,'promotion-final',finalists[0],finalists[1],day(start,7))?.winner
+      if(!winner) { pending=true; e.complete=false; continue }
+      e.promoted=[champion,winner]
+      for(const club of e.promoted) { moves.push({club,source:e,kind:'promotion'}); slots.push(e) }
+    }
+    if(pending) continue
+    for(const e of upper) {
+      const forced=cal.regulation(e.competition,e.season)?.forceDown??[]
+      const bottom=e.table!.slice().reverse().sort((a,b)=>Number(forced.includes(b.club))-Number(forced.includes(a.club)))
+      for(const {club} of bottom.slice(0,4)) { moves.push({club,source:e,kind:'relegation'}); slots.push(e) }
+    }
+    const region=(club:string)=>cal.input.options.regions?.[club]
+    const original=new Map<string,string>()
+    for(const p of cal.input.packs) if(/^ENG\.[678]\./.test(p.competition))
+      for(const id of Object.keys(p.clubs)) original.set(id,p.competition)
+    const priority=(club:string)=>region(club)?2:original.has(club)?1:0
+    moves.sort((a,b)=>priority(b.club)-priority(a.club))
+    for(const {source,club,kind} of moves) {
+      const destinations=kind==='promotion'?upper:lower
+      let i=slots.findIndex(g=>destinations.includes(g)&&g.competition===(region(club)??original.get(club)))
+      if(i<0) {
+        i=slots.findIndex(g=>destinations.includes(g))
+        warning(source,'Regional destination estimated from available vacancies.')
+      }
+      const target=slots.splice(i,1)[0].competition
+      fields.set(source.competition,fields.get(source.competition)!.filter(id=>id!==club))
+      fields.get(target)!.push(club)
+      source.movements.push({club,kind,target})
+    }
+  }
+}
+
+// LFF 3. līga §3.3. Zone tables remain independent. The central edition
+// owns the shared ties and records the winner separately from its champion.
+export function latvianFinals(cal:Calendar,leagues:Map<string,Edition>) {
+  const zones=['central','east','north','west'].flatMap(z=>leagues.get('LVA.4.'+z)??[])
+  if(!zones.length) return
+  if(zones.length!==4) {
+    for(const e of zones) warning(e,'The national finals require all four regional tables.')
+    return
+  }
+  if(zones.some(e=>!e.complete)) return
+  const e=zones[0], key=editionKey(e)
+  const draw=(ids:string[],stage:string)=>shuffle(ids,cal.input.seed,key+'/'+stage)
+  const order=draw(zones.map(g=>g.competition),'zones').map(code=>leagues.get(code)!)
+  const shift=1+cal.input.seed%3
+  const quarters=order.map((g,i)=>({
+    home:order[(i+shift)%4].table![1].club,away:g.table![0].club
+  }))
+  const d=(md:string)=>e.season+'-'+md
+  const winners=cal.round(e,'national-QF',quarters,d('10-01'),2)
+  if(!winners) { e.complete=false; return }
+  const losers=quarters.flatMap(p=>[p.home,p.away]).filter(id=>!winners.includes(id))
+  function semi(ids:string[],stage:string) {
+    const field=draw(ids,stage)
+    return cal.round(e,stage,[{home:field[0],away:field[1]},{home:field[2],away:field[3]}],d('10-15'),2)
+  }
+  const top=semi(winners,'national-SF'), lower=semi(losers,'placement-SF')
+  if(!top||!lower) { e.complete=false; return }
+  const third=winners.filter(id=>!top.includes(id))
+  const final=cal.tie(e,'national-final',top[0],top[1],d('11-07'),1,true)
+  const bronze=cal.tie(e,'national-third',third[0],third[1],d('11-07'),1,true)
+  const fifth=cal.tie(e,'national-fifth',lower[0],lower[1],d('11-01'))
+  e.complete=!!(final && bronze && fifth)
+  e.poolWinner=final?.winner
+  for(const zone of zones) warning(zone,'National finals in LVA.4.central. Zone schedules estimated. Promotion needs rotation and licence decisions.')
+}

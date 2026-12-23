@@ -1,19 +1,33 @@
+import {review} from './clubEvidence.mjs'
 // Publish only competition codes and rule summaries, never private club data.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}})
-const {domesticRules,pilotRules,cupDefinition}=await server.ssrLoadModule('/src/engine/club/index.ts')
+const {domesticRules,pilotRules,cupDefinition,europeanOrder}=await server.ssrLoadModule('/src/engine/club/index.ts')
 const {generatedEntries,databaseVersion}=await server.ssrLoadModule('/src/club/database.ts')
 const {hasFormat,opensLater}=await server.ssrLoadModule('/src/club/bridge.ts')
 await server.close()
 const starts=['2026-01-01','2026-07-01']
 const totals=[],matrix=new Map()
+const tieNames={gd:'GD',gf:'GF',won:'wins',awayGoals:'away goals',awayWins:'away wins',
+  headPoints:'H2H points',headGd:'H2H GD',headGoals:'H2H goals',headAwayGoals:'H2H away goals',headWins:'H2H wins',
+  oppPoints:'opponents’ points',oppGd:'opponents’ GD',oppGf:'opponents’ GF'}
+const order=criteria=>(criteria??['gd','gf']).filter(Boolean).map(c=>tieNames[c]??c).join(', ')
+function tieOrder(rule){
+  return order(rule.order)+(rule.twoClubOrder?' (two clubs use '+order(rule.twoClubOrder)+')':'')
+}
+function describe(values,separator) {
+  if(values.length===2 && values[0].endsWith(separator+values[1])) return values[0]
+  return values.join(' or ')||'—'
+}
 function format(rule){
   if(rule.championship==='periods')return 'Two periods of 11 + 5 games, conditional deciders'
   const s=rule.split
-  const parts=[rule.size+' clubs × '+(rule.legs??2)+' meetings per pairing']
+  const parts=[rule.size+' clubs × '+(rule.legs??2)+(rule.legs===1?' meeting':' meetings')+' per pairing']
   if(s) parts.push('groups '+s.sizes.join('/')+' × '+[s.legs].flat().join('/')+' ('+[s.carry].flat().join('/')+')')
+  if(s?.chanceLiga) parts.push('seeded split')
   if(s?.knockout!=null) parts.push('placement knockout')
+  if(rule.championship==='titlePool')parts.push('neutral title decider or title pool')
   if(rule.championship==='four')parts.push('final four')
   if(rule.championship==='tie')parts.push('title and relegation deciders')
   if(s?.positions)parts.push('seeded lower groups')
@@ -67,14 +81,17 @@ for(const start of starts){
     if(code.startsWith('UEFA.'))continue
     const status=!hasFormat(code,start)?'history':opensLater(start,e.season,e.results,code)?'later':'now'
     stats[status]++
-    const rule=rules[code],cup=cupDefinition(code)
+    const rule=rules[code],cup=cupDefinition(code,start)
     if(status!=='history'){
       hosts.add(code.split('.')[0])
       stats[rule?'leagues':'cups']++
     }
-    const row=matrix.get(code)??{calendar:e.season.length===4?'annual':'cross-year',formats:[],routes:[]}
+    const row=matrix.get(code)??{calendar:e.season.length===4?'annual':'cross-year',formats:[],routes:[],criteria:[]}
     row[start]=({now:'Partial',later:'Partial next',history:'Historical'})[status]
     if(rule){
+      const criteria=tieOrder(rule), nextCriteria=tieOrder(later[code])
+      const ranking=criteria===nextCriteria?criteria:criteria+' → '+nextCriteria
+      if(!row.criteria.includes(ranking))row.criteria.push(ranking)
       const f=format(rule), next=format(later[code])
       const label=f===next?f:f+' → '+next
       if(!row.formats.includes(label))row.formats.push(label)
@@ -88,28 +105,35 @@ for(const start of starts){
   }
   totals.push([start,hosts.size,stats.leagues,stats.cups,stats.now,stats.later,stats.history].join(' | '))
 }
+const classes=['Verified regulations','Partially verified','Provisional','Historical only']
+const rows=[...matrix.keys()].sort().map(code=>{
+  const row=matrix.get(code)
+  const ratings=starts.map(start=>row[start] && review(code,row[start],start))
+  const description=ratings.filter(Boolean).sort((a,b)=>classes.indexOf(a[0])-classes.indexOf(b[0]))[0]
+  const grade=ratings.map((item,i)=>item?item[0]+(row[starts[i]]==='Partial next'?' †':''):'—')
+  const path=/^ENG\.[78]\./.test(code)?'1 + 4-team playoff → tier '+(Number(code[4])-1)+' with all groups':
+    code.startsWith('LVA.4.')?'Top two → national finals with all groups':describe(row.routes,' then ')
+  const gaps=[...new Set(ratings.filter(Boolean).filter(r=>r===description||r[0]==='Historical only').map(r=>r[2]))].join('. ')
+  return [code,...grade,row.calendar,describe(row.formats,' → '),describe(row.criteria,' → '),path,description[1],gaps]
+})
+for(const [name,phase,path] of [
+  ['cl','8 games, four pots','29 direct + 5 champions + 2 league'],
+  ['el','8 games, four pots','13 direct + 12 playoff + 11 transfers'],
+  ['co','6 games, six pots','5 champions + 19 main + 12 transfers']
+]) rows.push(['UEFA.'+name,classes[1],classes[1],'cross-year','36 clubs, '+phase,order(europeanOrder),path,
+  'Access, seed bands, transfers, Art 18 and Annex D','Pre-start coefficients, January cards, venue and TV declarations'])
+const summary=starts.map((start,i)=>[start,...classes.map(grade=>rows.filter(row=>row[i+1].startsWith(grade)).length)])
 const lines=[
-  '# C4 competition coverage','',
-  'The matrix covers all domestic entries in either C0.5 start and the generated options. Each regional group counts separately. The following totals exclude the three UEFA competitions. See [source notes](C4-SOURCES.md) for the scope of verification and [the handoff](C4-HANDOFF.md) for tests and limitations.','',
-  '**Fully implemented — 0 certified.** All playable entries have at least one provisional element. Completing a simulation tests progression, not official rule accuracy.','',
-  '| UEFA | January 2026 | July 2026 and generated seasons | League phase |',
-  '| --- | --- | --- | --- |',
-  '| Champions League | Partial, ongoing | Partial, 29 direct + 5 champions path + 2 league path | 36 × 8, 4 pots |',
-  '| Europa League | Partial, ongoing | Partial, 13 direct + 12 playoff winners + 11 CL transfers | 36 × 8, 4 pots |',
-  '| Conference League | Partial, ongoing | Partial, 5 champions path + 19 main path + 12 EL transfers | 36 × 6, 6 pots |','',
-  'Generated draws apply country limits. In all three competitions places 1–8 advance, 9–24 play off and there is no drop-down after the league phase. Access and seeding use approximate historical baselines.','',
-  '| Start | Associations with a playable edition | Partial leagues | Partial cups | Playable at opening | Playable next season | Historical only |',
-  '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
-  ...totals.map(s=>'| '+s+' |'),'',
-  '**Partial** starts with the recorded results or a fresh field. **Partial next** retains an incomplete opening edition without inventing results. Use Next season to begin a simulated edition. **Historical** permits inspection and historical edits only. A dash in a date column means the pack is absent.','',
-  'Annual editions turn over on 1 January and cross-year editions on 1 July. The format and route columns list January first where starts differ. An arrow between formats or “then” within a route marks a season change. Belgian expansion requires both divisions. Multipliers count meetings per opponent. Group sizes and meeting counts follow table order. Half rounds up, floor rounds down, and meetings-half uses only games between qualifiers. Zero means no further league games for that group.','',
-  'The last column describes promotion to a selected higher division. Relegation mirrors successful promotions. Read the feeder rows to find the exchanges for a top flight. A dash means no upward exchange. Cup fields use the loaded eligible divisions and omit missing paths. Regional destinations, byes, reserve eligibility, tie criteria and generated fixture dates are approximate.','',
-  '| Competition | January | July | Calendar | Simulated format | Upward route |',
-  '| --- | --- | --- | --- | --- | --- |',
-  ...[...matrix.keys()].sort().map(code=>{
-    const row=matrix.get(code)
-    return '| '+[code,...starts.map(s=>row[s]??'—'),row.calendar,row.formats.join(' or ')||'—',row.routes.join(' or ')||'—'].join(' | ')+' |'
-  }),''
+  '# C4.5 competition accuracy matrix','',
+  'One row for every competition code across both C0.5 starts. See [season evidence](C45-SOURCES.md) by association and [test results](C45-HANDOFF.md). Grades refer to documented regulations, independent of simulation completion.','',
+  '| Start | '+classes.join(' | ')+' |','| --- | ---: | ---: | ---: | ---: |',
+  ...summary.map(row=>'| '+row.join(' | ')+' |'),'',
+  '**Verified regulations** requires a complete edition rulebook, inputs and independent checks for all material paths. No whole competition meets that threshold. **Partially verified** has at least one identified official check. **Provisional** has a playable model with insufficient edition evidence. **Historical only** retains records without simulated progression. A dash means absent. A dagger means the first incomplete edition is deferred.','',
+  'Read January before July where formats differ. An arrow marks a modeled change. The check column names the strongest documented scope across starts and applies only to partially verified dates. Unlisted rules, later seasons, licences and projected dates remain provisional. Before the split each club plays the meeting count multiplied by the number of other clubs. Odd fields have byes. Read lower-tier rows for relegations. Exchanges require loaded divisions.','',
+  'The regular table column shows implemented criteria after points. H2H uses mutual results, GD is goal difference and GF is goals scored. Missing discipline or coefficient inputs can leave a tie unresolved. Split rules, playoffs and seeded lots can change the final order. Distinct alternatives follow start order.', '',
+  '| Code | January 2026 | July 2026 | Calendar | Modeled field and phases | Regular table tiebreaks | Upward or entry route | Evidence scope | Open issue |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  ...rows.map(row=>'| '+row.join(' | ')+' |'),''
 ]
-writeFileSync('C4-COVERAGE.md',lines.join('\n'))
-console.log(matrix.size,'distinct domestic codes',totals)
+writeFileSync('C45-ACCURACY.md',lines.join('\n'))
+console.log(rows.length,'distinct codes',summary,totals)

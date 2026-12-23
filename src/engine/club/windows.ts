@@ -16,7 +16,29 @@ const breaks:Record<number,string[][]>={
   2027:[['03-22','03-30'],['06-07','06-15'],['09-20','10-05'],['11-08','11-16']],
   2028:[['03-20','03-28'],['09-18','10-03'],['11-13','11-21']]
 }
-export function international(date:string) {
+export function international(date:string,project=false):boolean {
   const md=date.slice(5)
-  return breaks[Number(date.slice(0,4))]?.some(([start,end])=>md>=start&&md<=end)??false
+  const year=Number(date.slice(0,4))
+  // Continue the last spring and autumn pattern as a projection.
+  if (project && year>2028) return international('2028-'+md)||md>='06-05'&&md<='06-13'
+  return breaks[year]?.some(([start,end])=>md>=start&&md<=end)??false
+}
+
+// The midweek shared by the Tuesday and Thursday paths is a fallback for
+// either side of a transfer. Reserve it before drawing any opponents, so a
+// later result can never move an already simulated domestic fixture.
+export function protectedDates(year:number,phaseOnly=false) {
+  const dates = new Set<string>()
+  const mark=(iso:string,offset=0)=>dates.add(new Date(Date.parse(iso)+86400000*offset).toISOString().slice(0,10))
+  if(!phaseOnly) for(let i=0;i<8;i++) mark(year+'-07-08',7*i)
+  for(const code of ['UEFA.cl','UEFA.el','UEFA.co']) {
+    const windows=europeanDates(code,year)
+    if(year>=2026) for(const md of windows.league) mark((md<'07'?year+1:year)+'-'+md,code==='UEFA.cl'?0:-1)
+    if(!phaseOnly) windows.knockout.forEach((date,i)=>{
+      const shift=i===4?0:code==='UEFA.cl'?1:-1
+      mark(date,shift)
+      if(i<4) mark(date,shift+7)
+    })
+  }
+  return dates
 }

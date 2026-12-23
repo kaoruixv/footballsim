@@ -203,7 +203,7 @@ add('SVN.3.zahod', [14, 0])
 for (const g of ['norra', 'sodra']) lower('SWE.3.' + g, 16, 1, challenge)
 for (const g of ['north', 'south']) lower('WAL.2.cymru-' + g, 16, 1)
 
-export function domesticRules(start: Start, year: number, c4=true) {
+export function domesticRules(start: Start, year: number, c4=true, c45=c4) {
   const rules: Record<string, LeagueRule> = {}
   for (const [code, { size, format }] of Object.entries(definitions)) {
     const host = code.split('.')[0]
@@ -238,6 +238,24 @@ export function domesticRules(start: Start, year: number, c4=true) {
       rules[code]={ calendar:summer.has(code.split('.')[0])?'summer':'winter', size, provisional:true,
         order:['gd','gf'], ...format }
     }
+    if(c45) {
+      if(year>=2026) {
+        Object.assign(rules['CZE.1'],{opens:'07-25',splitOn:'04-25',closes:'05-30',
+          winterBreak:{after:18,last:'12-13',resume:'01-30'}})
+        rules['CZE.1'].split={...rules['CZE.1'].split!,chanceLiga:true}
+      }
+      if(start==='2026-07-01') extend('GIB.1',11,{...split([6,5],1),closes:'04-26'})
+      else {
+        for(const zone of ['nord','sud']) extend('MDA.3.'+zone,10)
+        extend('MLT.3',14,{promotion:{to:'MLT.2',automatic:2}})
+        extend('CYP.4',16,{promotion:{to:'CYP.3',automatic:3}})
+        extend('MLT.4',12,{promotion:{to:'MLT.3',automatic:2}})
+      }
+      extend('LTU.4',15,{order:['headPoints','headGd','headGoals','headWins','gd','gf','won','discipline'],
+        championship:'titlePool',promotion:{to:'LTU.3',automatic:3}})
+      for(const [zone,n] of Object.entries({central:12,east:8,north:10,west:6}))
+        extend('LVA.4.'+zone,n,{opens:'04-18',closes:'09-27',order:[...head,'discipline']})
+    }
     extend('DEN.3',12,{...sixes,promotion:{to:'DEN.2',automatic:2}})
     extend('DEN.4',12,{...sixes,promotion:{to:'DEN.3',automatic:2}})
     for(const zone of ['a','b']) extend('LVA.3.'+zone,10,{
@@ -253,6 +271,11 @@ export function domesticRules(start: Start, year: number, c4=true) {
       extend('CYP.2',16,split([8,8],2,'full',1))
       extend('SVN.2',16,{promotion:{to:'SVN.1',automatic:1,challenge:true}})
       for (const region of ['vzhod','zahod']) extend('SVN.3.'+region,14)
+    }
+    if(c45 && year>=2026) {
+      if(rules['CYP.3']) rules['CYP.3'].promotion={to:'CYP.2',automatic:3}
+      rules['CYP.2'].promotion={to:'CYP.1',automatic:3}
+      for(const zone of ['vzhod','zahod']) rules['SVN.3.'+zone].promotion={to:'SVN.2',automatic:1}
     }
     rules['ROU.2'].split={...rules['ROU.2'].split!,positions:[
       [1,2,3,4,5,6],[7,10,11,14,15,18,19,22],[8,9,12,13,16,17,20,21]

@@ -1,4 +1,4 @@
-import { Calendar, day } from './calendar'
+import { Calendar, day, warning } from './calendar'
 import type { Club, Edition } from './types'
 
 // Frozen 2026/27 access bands. Ordered by competition priority. A domestic
@@ -138,4 +138,31 @@ export function splitPlayoffs(cal:Calendar, leagues:Map<string,Edition>, year:nu
       e.complete=true
     }
   }
+}
+
+// GFL 2026/27 §§3–4. A missing Rock Cup cannot be treated as evidence
+// that the champion won both competitions.
+export function gibraltarPlayoff(cal:Calendar, leagues:Map<string,Edition>,year:number,places:number) {
+  const e=leagues.get('GIB.1'), cup=leagues.get('GIB.Cup')
+  if(!e?.complete || e.table?.length!==11) return
+  if(!cup?.champion) { warning(e,'Rock Cup result unavailable. European playoff withheld.'); return }
+  const ids=e.table.map(r=>r.club), winner=cup.champion
+  const date=(md:string)=>year+1+'-'+md
+  let field:string[]
+  if(places===3) {
+    if(!ids.slice(0,2).includes(winner)) return
+    e.complete=false
+    const play=cal.tie(e,'play-in',ids[5],ids[6],date('05-01'))
+    if(!play) return
+    field=[...ids.slice(2,5),play.winner]
+  } else if(places===4) {
+    field=[...ids.slice(2,6).filter(id=>id!==winner).slice(-3),ids[6]]
+    if(field.includes(winner)) { warning(e,'Challenge winner also won the cup. Ruling required.'); return }
+    e.complete=false
+  } else return
+  const winners=cal.round(e,'europe-SF',[{home:field[0],away:field[3]},{home:field[1],away:field[2]}],date('05-08'))
+  if(!winners) return
+  const final=cal.tie(e,'europe-final',winners[0],winners[1],date('05-15'))
+  e.continentalWinner=final?.winner
+  e.complete=!!final
 }

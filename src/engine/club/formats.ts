@@ -113,7 +113,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
       const members = new Set(group.map(r => r.club))
       // Carrying a row must not discard earlier head-to-head results or
       // add those goals to the overall totals a second time.
-      const meetings = criterion.startsWith('head') ? [...priorMeetings, ...played].filter(g =>
+      const meetings = criterion.startsWith('head') ? [...priorMeetings, ...(rules.priorHeadOnly?[]:played)].filter(g =>
         g.score && g.counts && members.has(g.home) && members.has(g.away)) : []
       if (criterion.startsWith('head') && rules.headGames &&
         meetings.length < group.length * (group.length - 1) * rules.headGames / 2) return [group]
@@ -123,6 +123,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
           case 'headPoints': return mini.find(r => r.club === row.club)!.points
           case 'headAwayGoals': return mini.find(r => r.club === row.club)!.awayGoals
           case 'headGd': return mini.find(r => r.club === row.club)!.gd
+          case 'headWins': return mini.find(r => r.club === row.club)!.won
           case 'headGoals': return mini.find(r => r.club === row.club)!.gf
           case 'rounding': return rules.rounding?.[row.club] ?? 0
           case 'discipline': return -(rules.discipline?.[row.club] ?? 0)

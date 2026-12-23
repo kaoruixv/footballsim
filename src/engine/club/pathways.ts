@@ -1,5 +1,5 @@
-import { type Calendar } from './calendar'
-import { rolling, type SeasonScores } from './coefficients'
+import { season, type Calendar } from './calendar'
+import { clubRanks, rolling, type SeasonScores } from './coefficients'
 import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
@@ -22,11 +22,11 @@ export function allocation(rank:number) {
   return {slots,cup,league}
 }
 
-export function associationOrder(history:SeasonScores[], year:number) {
+export function associationOrder(history:SeasonScores[], year:number, fullFrom=2026) {
   // Access uses the list closed two seasons before entry. Avoid treating
   // the January partial edition as a complete reference year.
   const end=year-2
-  const complete=history.filter(s=>s.year>=2026 && s.year<=end).slice(-5)
+  const complete=history.filter(s=>s.year>=fullFrom && s.year>end-5 && s.year<=end).slice(-5)
   if (complete.length<5) return baseline.slice()
   const totals=rolling(complete,end,{}).associations
   return baseline.slice().sort((a,b)=>{
@@ -71,13 +71,14 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
 
 export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
   const { clubs }=cal
-  const order=associationOrder(history,year)
-  const scores=rolling(history,year-1,clubs).scores
+  const order=associationOrder(history,year,cal.c45 && cal.input.start==='2026-07-01'?0:2026)
+  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
   const last=history.at(-1)?.associations??{}
   const eps=history.length===0 ? [] : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
-  const eligible=(id:string,host:string)=>clubs[id]?.association===host && senior(clubs[id],true) && !cal.input.options.reserveParents?.[id]
+  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
+  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host && senior(clubs[id],true) && !cal.input.options.reserveParents?.[id]
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
   function ranked(host:string) {
@@ -122,7 +123,7 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
     const existing=awards.find(a=>a.id===id)
     const vacancy=existing && (existing.slot===direct || europa && existing.slot.startsWith('cl.'))
-    if (vacancy) {
+    if (vacancy || cal.c45 && (!id || !eligible(id,clubs[id].association))) {
       const pool=awards.filter(a=>{
         if (a.slot===direct || !a.slot.startsWith(direct.slice(0,3))) return false
         if (code==='UEFA.cl') return a.rank===0
@@ -141,13 +142,14 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const league=prior.get(host+'.1')
     const ids=teams.get(host)!
     const winner=ids.find(id=>!awards.some(a=>a.id===id && a.slot==='cl.direct')) ?? next(host)
-    const displaced=awards.filter(a=>a.host===host && a.slot!=='cl.direct' && a.rank>=ids.indexOf(winner) && a.rank<100)
+    const displaced=awards.filter(a=>a.host===host && (!cal.c45 || a.id===winner ||
+      (!a.source?.competition.startsWith('UEFA.') && a.source?.competition!=='ENG.EFL')) && a.slot!=='cl.direct' && a.rank>=ids.indexOf(winner) && a.rank<100)
       .sort((a,b)=>a.rank-b.rank)
     const extra=next(host)
     if (displaced[0]?.id===winner) {
       for (const [i,a] of displaced.entries()) {
-        if (i && a.cup) continue
-        const following=displaced.slice(i+1).find(b=>!b.cup)
+        if (i && a.cup && (!cal.c45 || a.source!==league)) continue
+        const following=displaced.slice(i+1).find(b=>!b.cup || cal.c45 && b.source===league)
         a.id=following?.id??extra
         a.source=league?.complete?league:undefined
       }

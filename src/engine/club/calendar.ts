@@ -1,4 +1,4 @@
-import { international } from './windows'
+import { international, protectedDates } from './windows'
 import { check, playMatch, validateScore } from './match'
 import { unique, type Outcome } from './formats'
 import type { Club, Edition, Fixture, Inputs, Pack, Pairing } from './types'
@@ -27,13 +27,97 @@ export class Calendar {
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
   private readonly europeanDates = new Map<string,string>()
   private readonly played: Set<string>
+  get c45() { return this.input.options.domesticVersion===3 }
+  get modern() { return this.c45 || this.input.options.domesticVersion===2 }
+  regulation(code:string,label:string) {
+    return this.c45 ? this.input.options.regulations?.[code+'/'+label] : undefined
+  }
+  private readonly cupDates=new Set<string>()
+  private readonly grounds=new Set<string>()
+  private readonly phaseDays=new Set<string>()
+  private readonly protected=new Set<string>()
+  private readonly pauses=new WeakMap<Edition,[string,string][]>()
+  pause(e:Edition,after:string,before:string) {
+    this.pauses.set(e,[[day(after,1),day(before,-1)]])
+  }
+  private arrange(e:Edition,plan:Plan,key:string) {
+    const {home,away,stage,date}=plan
+    const europe=e.competition.startsWith('UEFA.')
+    const qualifying=europe && /^(Q[123]|PO)/.test(stage)
+    const latest=europe?this.europeanDates:this.latest.get(e)??new Map<string,string>()
+    this.latest.set(e,latest)
+    const delay=this.input.options.postponements?.[key]
+    if(delay) {
+      validDate(delay)
+      check(delay>=date && delay<=day(date,14),'Postponement outside rescheduling window')
+    }
+    const year=Number(e.season.slice(0,4)), annual=e.season.length===4
+    const end=(year+1)+(annual?'-01-01':'-07-01')
+    const league=stage==='league'||stage.startsWith('split-')
+    const top=league && /^[A-Z]{3}\.1$/.test(e.competition)
+    const previous=[latest.get(home)??'',latest.get(away)??''].sort()[1]
+    const floor=[this.input.start,year+(annual?'-01-01':'-07-01'),delay??'',previous?day(previous,2):''].sort().at(-1)!
+    const venue=!plan.neutral && this.input.options.venues?.[home]
+    const breaks=this.regulation(e.competition,e.season)?.breaks
+    const busy=(d:string)=>this.fixed.has(d+'/'+home)||this.fixed.has(d+'/'+away)||
+      this.booked.has(d+'/'+home)||this.booked.has(d+'/'+away)
+    // Try nearby alternatives in both directions. A domestic knockout
+    // may move across the weekend, a qualifier must stay in its own week.
+    const early=qualifying?2:europe?3:league?0:5
+    // Align generated league matchdays around a common weekend. This leaves
+    // both opponents the same spare date for a domestic cup or a rearrangement.
+    const summerWindow=league && !europe && this.protected.size && date.slice(5)>='07-06' && date.slice(5)<='08-27'
+    const anchor=summerWindow ? (Date.parse(date)-Date.parse(year+'-07-11'))/86400000 : 0
+    const target=delay??(summerWindow?day(date,7*Math.round(anchor/7)-anchor):date)
+    const last=qualifying?day(date,2):end
+    let fallback='', preferred=false
+    for(let i=0;;i++) {
+      const forward=i?day(target,i):target
+      if((forward>=end || forward>last) && (i>early || delay)) break
+      for(const d of i && i<=early && !delay ? [forward,day(target,-i)] : [forward]) {
+        if(d<floor || d>=end || d>last || (top && international(d,true)) || busy(d)) continue
+        if(league && (this.cupDates.has(d+'/'+home)||this.cupDates.has(d+'/'+away))) continue
+        if(breaks?.some(([a,b])=>d>=a&&d<=b) || league && this.pauses.get(e)?.some(([a,b])=>d>=a&&d<=b)) continue
+        const before=day(d,-1), after=day(d,1)
+        if(busy(before)||busy(after)) continue
+        if(venue && [d,before,after].some(v=>this.grounds.has(v+'/'+venue))) continue
+        const clash=!europe && (this.protected.has(d)||this.protected.has(before)||this.protected.has(after))
+        if(clash && d.slice(5)>='07-07' && d.slice(5)<='08-27') continue
+        const short=busy(day(d,-2))||busy(day(d,2))
+        if(!clash && !short) return accept(d)
+        if(!fallback || (!clash && !preferred)) {
+          fallback=d
+          preferred=!clash
+        }
+      }
+      if(fallback && i>=(preferred?2:this.phaseDays.has(fallback)?9:4)) break
+    }
+    check(fallback,'No compatible date within '+(qualifying?'qualifying window ':'season ')+key)
+    if(busy(day(fallback,-2))||busy(day(fallback,2))) warning(e,'Congestion reduced the target three-day gap between games.')
+    return accept(fallback)
+    function accept(d:string) {
+      for(const id of [home,away]) latest.set(id,d)
+      if(d>day(date,14)) warning(e,'Fixture delayed over two weeks due to congestion.')
+      return d
+    }
+  }
   constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch) {
+    if(this.c45 && input.packs.some(p=>p.competition?.startsWith('UEFA.'))) {
+      for(let y=2025;y<=Number(input.date.slice(0,4));y++) {
+        for(const d of protectedDates(y)) this.protected.add(d)
+        for(const d of protectedDates(y,true)) for(const n of [-1,0,1]) this.phaseDays.add(day(d,n))
+      }
+    }
+    if(this.c45) for(const p of input.packs) {
+      if(p.competition==='ENG.FA' && p.ties?.length) for(const id of Object.keys(p.clubs))
+        for(const offset of [-1,0,1]) this.cupDates.add(day('2026-01-10',offset)+'/'+id)
+    }
     this.played = new Set(input.played)
     const register = (c: Club, estimate?: number) => {
       unique([c.id])
       // UEFA eligibility follows the participating association. Preserve
       // geographic affiliations on the original pack and on older saves.
-      if (input.options.domesticVersion===2) {
+      if (this.modern) {
         if (c.association==='NIR' && c.name==='Derry City FC') c={...c,association:'IRL'}
         if (c.association==='WAL' && ['Cardiff City FC','Swansea City AFC','Wrexham AFC','Newport County AFC'].includes(c.name))
           c={...c,association:'ENG'}
@@ -64,6 +148,8 @@ export class Calendar {
         validDate(g.date)
         check(g.home !== g.away && p.clubs[g.home] && p.clubs[g.away], 'Invalid historical clubs')
         check(('hg' in g) === (g.date < input.start), 'Historical cutoff violation')
+        const venue=this.c45 && input.options.venues?.[g.home]
+        if(venue) this.grounds.add(g.date+'/'+venue)
         for (const club of [g.home, g.away]) this.fixed.add(g.date + '/' + club)
       }
     }
@@ -112,7 +198,8 @@ export class Calendar {
     if (!recorded) {
       check(date >= this.input.start, 'Cannot invent pre-start fixtures')
       const busy=(d:string)=>[home,away].some(c=>this.fixed.has(d+'/'+c)||this.booked.has(d+'/'+c))
-      if (this.input.options.domesticVersion===2) {
+      if (this.c45) date=this.arrange(e,plan,key)
+      else if (this.input.options.domesticVersion===2) {
         const latest=e.competition.startsWith('UEFA.') ? this.europeanDates :
           this.latest.get(e)??new Map<string,string>()
         this.latest.set(e,latest)
@@ -154,9 +241,14 @@ export class Calendar {
         for (const id of [home,away]) latest.set(id,date)
       } else while (busy(date)) date=day(date,1)
     }
+    const ground=this.c45 && !plan.neutral && this.input.options.venues?.[home]
+    if(ground) this.grounds.add(date+'/'+ground)
     for (const c of [home, away]) this.booked.add(date + '/' + c)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date }
-    if (this.input.options.domesticVersion===2 && plan.date!==date) f.originalDate=plan.date
+    if(this.c45 && recorded && e.competition.startsWith('UEFA.')) for(const id of [home,away]) {
+      if(date>(this.europeanDates.get(id)??'')) this.europeanDates.set(id,date)
+    }
+    if (this.modern && plan.date!==date) f.originalDate=plan.date
     const edit = this.input.edits[key]
     const due = date < this.input.date || this.played.has(key) || edit
     const ready = !f.firstLeg || first?.score

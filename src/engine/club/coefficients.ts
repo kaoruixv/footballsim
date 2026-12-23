@@ -58,3 +58,25 @@ export function rolling(history:SeasonScores[], end:number, clubs:Record<string,
   }
   return {associations,scores}
 }
+
+// D.8 is ordinal. Keep these values separate from earned points so a tie
+// breaker can never inflate a five-year coefficient or a national divisor.
+export function clubRanks(history:SeasonScores[], end:number, clubs:Record<string,Club>, prior:Map<string,Edition>) {
+  const {scores,associations}=rolling(history,end,clubs)
+  const seasons=history.filter(s=>s.year>end-5 && s.year<=end).sort((a,b)=>b.year-a.year)
+  const positions=new Map<string,number>()
+  for(const [code,e] of prior) if(e.complete && /^[A-Z]{3}\.1$/.test(code))
+    for(const r of e.table??[]) positions.set(r.club,r.rank)
+  const compare=(a:string,b:string)=>{
+    for(const list of [scores,...seasons.map(s=>s.clubs)]) {
+      const d=(list[a]??0)-(list[b]??0)
+      if(d) return d
+    }
+    return (associations[clubs[a].association]??0)-(associations[clubs[b].association]??0) ||
+      (positions.get(b)??999)-(positions.get(a)??999)
+  }
+  const ranks:RankingList={}
+  const ids=Object.keys(clubs).sort(compare)
+  ids.forEach((id,i)=>ranks[id]=i && !compare(id,ids[i-1])?ranks[ids[i-1]]:i+1)
+  return ranks
+}

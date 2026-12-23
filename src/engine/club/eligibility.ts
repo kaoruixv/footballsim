@@ -13,20 +13,33 @@ export function parent(cal:Calendar,id:string) {
   const mapped=cal.input.options.reserveParents?.[id]
   if (mapped) return mapped
   const club=cal.clubs[id]
+  if(cal.c45 && club.name==='Deportivo Fabril') return Object.values(cal.clubs).find(c=>c.name==='RCD La Coruña')?.id
   if (senior(club,true)) return
   const name=club.name.replace(/ \([^)]*\)$/,'').replace(/ (B|II|III|U23|NG)$/,'')
     .replace('Real Madrid Castilla','Real Madrid').replace('RC Celta Fortuna','RC Celta Vigo')
     .replace('Bilbao Athletic','Athletic Club Bilbao').replace('Betis Deportivo','Real Betis')
     .replace('Atlético de Madrid','Atlético Madrid').replace(/^Inter$/,'FC Internazionale Milano')
     .replace(/^Atalanta$/,'Atalanta Bergamo')
+  if(cal.c45 && club.association==='GER') {
+    const clean=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(?:FC|SC|SV|TSG|SpVgg|1899|1\.|VfB)\s+/g,'').trim()
+    const found=Object.values(cal.clubs).filter(c=>c.association==='GER' && senior(c,true) && clean(c.name)===clean(name))
+    if(found.length===1) return found[0].id
+  }
   return Object.values(cal.clubs).find(c=>c.id!==id && c.association===club.association && c.name===name)?.id
 }
 
 export function promotable(cal:Calendar,e:Edition,id:string,to:string) {
-  if (cal.input.options.domesticVersion!==2) return senior(e.clubs[id])
-  if (senior(e.clubs[id],true) && !cal.input.options.reserveParents?.[id]) return true
+  if ((cal.input.options.domesticVersion??0)<2) return senior(e.clubs[id])
+  if(cal.c45) {
+    const admin=cal.regulation(e.competition,e.season)
+    if(admin?.excluded?.includes(id)||admin?.forceDown?.includes(id)) return false
+  }
+  if (!(cal.c45 && e.clubs[id].name==='Deportivo Fabril') && senior(e.clubs[id],true) && !cal.input.options.reserveParents?.[id]) return true
   const owner=parent(cal,id)
   if (!owner || !['ESP.2','ITA.2','GER.3'].includes(to)) return false
+  if(cal.c45 && to==='GER.3') return cal.editions.some(g=>g.season===e.season &&
+    ['GER.1','GER.2'].includes(g.competition) && g.table?.some(r=>r.club===owner) &&
+    !g.movements.some(m=>m.club===owner && m.target==='GER.3'))
   const league=cal.editions.find(g=>g.season===e.season && g.competition===to.slice(0,4)+'1')
   return !!league?.table?.some(r=>r.club===owner) && !league.movements.some(m=>m.club===owner && m.kind==='relegation')
 }

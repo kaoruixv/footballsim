@@ -1,13 +1,40 @@
 import { Calendar, day, warning } from './calendar'
 import { check } from './match'
-import { standings, unique } from './formats'
+import { roundRobin, standings, unique } from './formats'
 import type { Edition, LeagueRule, Promotion } from './types'
 
-import { parent, promotable } from './eligibility'
-import { regionalPlayoffs } from './regional'
+import { parent, promotable, senior } from './eligibility'
+import { regionalPlayoffs,englishPyramid } from './regional'
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
   const rows = e.table!
+  if(rule.championship==='titlePool') {
+    // LFF II B §§9.8–9.9. These matches determine places without
+    // changing the original points, goal totals or promotion cut.
+    const leaders=rows.filter(r=>r.points===rows[0].points)
+    let ranked=leaders
+    let decider=date
+    if(leaders.length>2) {
+      const ids=leaders.map(r=>r.club)
+      const rounds=roundRobin(ids,1)
+      const games=rounds.flatMap((pairs,i)=>pairs.map(pair=>cal.game(e,{
+        ...pair,stage:'title-pool',round:i+1,date:day(date,i*3)
+      })))
+      if(games.some(g=>!g.score)) return false
+      ranked=standings(ids,games,{},rule,cal.input.seed,e.competition+e.season)
+      decider=day(date,rounds.length*3)
+    }
+    for(let i=0;i<ranked.length;) {
+      const count=ranked.filter(r=>r.points===ranked[i].points).length
+      if(count===2) {
+        const result=cal.tie(e,'title',ranked[i].club,ranked[i+1].club,decider,1,true)
+        if(!result) return false
+        if(result.winner!==ranked[i].club) [ranked[i],ranked[i+1]]=[ranked[i+1],ranked[i]]
+      } else if(count>2) warning(e,'Unresolved multi-way title pool tie. Regular ranking criteria applied.')
+      i+=count
+    }
+    rows.splice(0,leaders.length,...ranked.map(r=>leaders.find(l=>l.club===r.club)!))
+  }
   if (rule.championship === 'four') {
     const winners = cal.round(e, 'title-SF', [0, 1].map(i => ({ home: rows[i].club, away: rows[3-i].club })), date, 1, true)
     if (!winners) return false
@@ -26,6 +53,19 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
       if (!result) return false
       if (result.winner===low.club) [rows[cut-1],rows[cut]]=[low,high]
     }
+  }
+  // Premier League single-game decider for otherwise inseparable pairs
+  // at the title or relegation cut. Larger ties require a separate ruling.
+  if(cal.c45 && e.competition==='ENG.1') for(const cut of [1,rows.length-3]) {
+    const a=rows[cut-1], b=rows[cut]
+    const same=rows.filter(r=>r.points===a.points && r.gd===a.gd && r.gf===a.gf)
+    if(same.length!==2 || !same.includes(b)) continue
+    const ids=[a.club,b.club]
+    const mutual=standings(ids,e.fixtures.filter(g=>g.stage==='league' && ids.includes(g.home)&&ids.includes(g.away)))
+    if(mutual[0].points!==mutual[1].points || mutual[0].awayGoals!==mutual[1].awayGoals) continue
+    const result=cal.tie(e,cut===1?'title':'relegation',a.club,b.club,date,1,true)
+    if(!result) return false
+    if(result.winner===b.club) [rows[cut-1],rows[cut]]=[b,a]
   }
   const cuts = []
   if (rule.championship === 'tie') cuts.push(1)
@@ -89,7 +129,25 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
   const route = rule.promotion
   if (!route) return true
   const { automatic: n, playoff, ladder, ladderLegs = 1 } = route
-  const ids = e.table!.map(r => r.club).filter(c => !rule.provisional || promotable(cal,e,c,route.to))
+  if(cal.c45 && e.competition==='LTU.4' && route.to==='LTU.3') {
+    const admitted=new Set<string>()
+    const upper=cal.editions.find(g=>g.competition===route.to && g.season===e.season)
+    const policy=cal.regulation(e.competition,e.season)
+    for(const {club,rank} of e.table!.slice(0,6)) {
+      if(admitted.size===n) break
+      if(policy?.excluded?.includes(club)||policy?.forceDown?.includes(club)) continue
+      const owner=parent(cal,club)
+      if(!senior(e.clubs[club],true) || owner) {
+        if(rank>3 || !upper || owner && (upper.clubs[owner] || admitted.has(owner))) continue
+        if(!owner) warning(e,'Reserve promotion assumes no unrecorded affiliate in division A.')
+      }
+      admitted.add(club)
+    }
+    e.promoted=[...admitted]
+    if(admitted.size<n) warning(e,'No further eligible replacement in the top six. Vacancy retained above.')
+    return true
+  }
+  const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to))
   check(Number.isInteger(n) && n >= 0 && n <= ids.length, 'Invalid promotion places')
   e.promoted = ids.slice(0, n)
   if ((rule.provisional && !cal.input.settings[route.to]) || route.includeIncumbent) return true
@@ -143,9 +201,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     if (!boundaries.has(route.to)) boundaries.set(route.to, [])
     boundaries.get(route.to)!.push(e)
   }
+  if(cal.c45) for(const [code,e] of leagues) if(e.complete && !boundaries.has(code) &&
+    cal.regulation(code,e.season)?.forceDown?.length) warning(e,'No loaded feeder for an administrative relegation.')
   const sizes=new Map([...fields].map(([code,ids])=>[code,ids.length]))
-  const modern=cal.input.options.domesticVersion===2
-  for (const [target, feeders] of boundaries) {
+  const modern=cal.modern
+  const ordered=[...boundaries]
+  if(cal.c45) ordered.sort(([a],[b])=>Number(a.split('.')[1])-Number(b.split('.')[1]))
+  for (const [target, feeders] of ordered) {
     const upper = leagues.get(target)!
     const bottom = upper.table!.map(r => r.club).reverse()
     if (modern) {
@@ -161,12 +223,21 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       // A senior side coming down cannot share its new tier with a reserve.
       // Force the reserve into one of the relegation places, saving the
       // highest placed club that would otherwise have gone down.
-      if (feeders.some(g=>rules[g.competition].promotion!.combined)) {
+      if (cal.c45 || feeders.some(g=>rules[g.competition].promotion!.combined)) {
         const incoming=fields.get(target)!
         const forced=new Set(bottom.filter(id=>{
           const owner=parent(cal,id)
           return owner && incoming.includes(owner)
         }))
+        if(cal.c45) {
+          for(const id of cal.regulation(target,upper.season)?.forceDown??[]) {
+            check(bottom.includes(id),'Unknown administrative relegation')
+            forced.add(id)
+          }
+          if(forced.size>feeders.reduce((n,g)=>n+g.promoted!.length-(rules[g.competition].promotion!.expansion??0),0))
+            warning(upper,'Forced relegations exceed available feeder vacancies.')
+          if(target==='GER.3' && forced.size) warning(upper,'German reserve demotion stops at the lowest loaded tier. Oberliga unavailable.')
+        }
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
       }
     }
@@ -192,8 +263,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       // any survival playoff loser. Replay must reproduce that exact sequence.
       if (cal.input.options.domesticVersion === undefined) down.reverse()
       automatic += vacancies(e)
-      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && (!rule.provisional || promotable(cal,e,id,target)))
+      const candidates = e.table!.map(r => r.club).filter(id => !up.includes(id) && ((!rule.provisional && !cal.c45) || promotable(cal,e,id,target)))
       const count = route.challenges ?? Number(!!(route.challenge || route.includeIncumbent || e.challenger))
+      const czech=rules[target].split?.chanceLiga && count===2
+      const outcomes:{winner:string;loser:string}[]=[]
       let pending = false
       for (let i = 0; i < count; i++) {
         const incumbent = bottom[contested++], challenger = e.challenger ?? candidates[i]
@@ -204,6 +277,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         const date = rule.provisional || route.ladder || route.playoff ? day([last(e), last(upper)].sort()[1], 5)
           : summer ? year + '-11-13' : (year + 1) + '-05-13'
         let winner: string | undefined
+        if(czech) {
+          const [a,b]=i?[challenger,incumbent]:[incumbent,challenger]
+          const result=cal.tie(e,'survival-'+(i+1),a,b,(year+1)+'-06-03',2,false,undefined,(year+1)+'-06-06')
+          if(result) outcomes.push(result)
+          else pending=true
+          continue
+        }
         if (route.includeIncumbent) winner = bracket(cal, e, route, [incumbent, ...candidates.slice(0, 3)], date)
         else {
           const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
@@ -214,6 +294,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         else if (winner !== incumbent) { up.push(winner); down.push(incumbent) }
       }
       if (pending) { e.complete = false; continue }
+      if(czech) {
+        const withdrawn=cal.regulation(target,upper.season)?.withdrawnWinners??[]
+        const high=[bottom[2],bottom[1]]
+        const keep=czechPlaces(high,candidates,outcomes,withdrawn)
+        up.push(...candidates.slice(0,2).filter(id=>keep.includes(id)))
+        down.push(...high.filter(id=>!keep.includes(id)))
+      }
       if (route.expansion) {
         sizes.set(target,sizes.get(target)!+route.expansion)
         sizes.set(code,sizes.get(code)!-route.expansion)
@@ -226,7 +313,17 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
     }
   }
+  if(cal.c45) englishPyramid(cal,leagues,fields)
   unique([...fields.values()].flat(), 'domestic pyramid')
   for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === sizes.get(code), 'Unbalanced exchange')
   return fields
+}
+
+// A declined or unlicensed winner's place passes to the best-ranked loser
+// of either tie, in the league's express priority order.
+export function czechPlaces(incumbents:string[],challengers:string[],ties:{winner:string;loser:string}[],withdrawn:string[]) {
+  const priority=[incumbents[0],challengers[0],challengers[1],incumbents[1]]
+  const keep=ties.map(t=>t.winner).filter(id=>!withdrawn.includes(id))
+  const losers=priority.filter(id=>ties.some(t=>t.loser===id))
+  return [...keep,...losers].slice(0,2)
 }

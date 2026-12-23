@@ -30,10 +30,10 @@ export type Row = {
   gf: number; ga: number; gd: number; points: number; adjustment: number
   awayGoals: number; awayWins: number; oppPoints: number; oppGd: number; oppGf: number
 }
-export type Criterion = Exclude<keyof Row, 'club' | 'rank'> | 'headPoints' | 'headAwayGoals' | 'headGd' | 'headGoals' | 'rounding' | 'discipline' | 'coefficient'
+export type Criterion = Exclude<keyof Row, 'club' | 'rank'> | 'headPoints' | 'headAwayGoals' | 'headGd' | 'headGoals' | 'headWins' | 'rounding' | 'discipline' | 'coefficient'
 export type Ranking = {
   twoClubOrder?: (Criterion|null)[]; points?: [number, number, number]; order?: Criterion[]
-  headGames?: number; rounding?: Record<string, number>
+  priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
 export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half'
@@ -47,8 +47,8 @@ export type Promotion = {
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
-  split?: { regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
-  provisional?: boolean; championship?: 'four' | 'tie' | 'periods'; relegationTie?: number
+  split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
+  provisional?: boolean; championship?: 'four' | 'tie' | 'periods' | 'titlePool'; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion
@@ -58,6 +58,7 @@ export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
   finalPool?: Row[]; poolWinner?:string
+  discipline?: Record<string,number>
   pots?: string[][]; entries?: Record<string,string[]>; performanceSpots?: string[]
   coefficients?: { year:number; clubs:Record<string,number>; associations:Record<string,number> }
   transfers?: { club: string; target: string; stage: string }[]
@@ -82,7 +83,16 @@ export type Options = MatchOptions & {
   reserveParents?: Record<string,string>
   regions?: Record<string,string>
   postponements?: Record<string,string>
-  domesticVersion?: 1 | 2
+  domesticVersion?: 1 | 2 | 3
+  // Edition keys use competition/season. Omitted fields inherit the catalogue.
+  regulations?: Record<string, {
+    league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
+    withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
+    prohibited?: [string,string][]
+  }>
+  venues?: Record<string,string>
+  cupRegions?: Record<string,string>
+  coefficientHistory?: NonNullable<Edition['coefficients']>[]
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>
   rankings?: Record<string, Ranking>

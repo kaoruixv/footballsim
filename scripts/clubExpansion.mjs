@@ -1,4 +1,4 @@
-// Integration checks for C4. Uses the same private packs as test:clubs.
+// Integration checks for C4.5. Uses the same private packs as test:clubs.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -19,7 +19,10 @@ function audit(s,opening,rules){
   const index=new Map(s.editions.map(e=>[key(e),e]))
   assert.equal(index.size,s.editions.length)
   busy.clear()
-  let fixtures=0,routes=0
+  let fixtures=0,routes=0,delays=0,maxDelay=0,qualifiers=0
+  const day=86400000
+  const restricted=['ARM/AZE','GIB/ESP','KOS/BIH','KOS/SRB','KOS/RUS','UKR/RUS','UKR/BLR']
+  const generated=new Set()
   for(const e of s.editions){
     const code=e.competition, rule=e.season==='2025-26' ? (domesticRules(s.start,2025)[code]??rules[code]) : rules[code]
     const year=Number(e.season.slice(0,4))
@@ -36,6 +39,13 @@ function audit(s,opening,rules){
     if(year<horizon) assert(e.complete && e.champion,'Unfinished '+key(e))
     if(rule){
       assert(e.table && e.table.length===(code==='LTU.1'&&s.start==='2026-07-01'?9:rule.size),key(e))
+      assert.equal(new Set(e.table.map(r=>r.club)).size,e.table.length,key(e))
+      for(const [i,r] of e.table.entries()){
+        assert.equal(r.rank,i+1,key(e))
+        assert.equal(r.played,r.won+r.drawn+r.lost,key(e))
+        assert.equal(r.gd,r.gf-r.ga,key(e))
+        assert.equal(r.points,r.won*3+r.drawn+r.adjustment,key(e))
+      }
       assert.equal(e.table.reduce((n,r)=>n+r.gd,0),0,key(e))
       if(e.complete) {
         assert.equal(e.champion,e.table[0].club)
@@ -103,9 +113,28 @@ function audit(s,opening,rules){
     if(code==='SCO.LeagueCup' && e.complete) {
       assert.equal(e.fixtures.length,95)
       assert(e.table.every(r=>r.played===4))
+      assert.equal(new Set(e.table.map(r=>r.club)).size,e.table.length,key(e))
+      for(const [i,r] of e.table.entries()){
+        assert.equal(r.rank,i%5+1,key(e))
+        assert.equal(r.played,r.won+r.drawn+r.lost,key(e))
+        assert.equal(r.gd,r.gf-r.ga,key(e))
+        assert.equal(r.points,r.won*3+r.drawn+r.adjustment,key(e))
+      }
       assert.equal(e.table.reduce((n,r)=>n+r.points,0),240)
     }
+    if(year>=2026 && e.complete) {
+      const promoted=e.movements.filter(m=>m.kind==='promotion')
+      if(/^CYP\.[234]$/.test(code)) assert.equal(promoted.length,3,key(e))
+      if(code.startsWith('SVN.3.')) assert.equal(promoted.length,1,key(e))
+      if(code==='CZE.2') assert.equal(e.fixtures.filter(f=>f.stage.startsWith('survival-')).length,4,key(e))
+      if(code==='CZE.1') for(const group of [e.splits[0],e.splits[2]]) {
+        const games=e.fixtures.filter(f=>f.stage.startsWith('split-') && group.includes(f.home))
+        assert.deepEqual(group.map(id=>games.filter(f=>f.home===id).length),[3,3,3,2,2,2],key(e))
+        assert.equal(new Set(games.map(f=>[f.home,f.away].sort().join('/'))).size,15,key(e))
+      }
+    }
     if(code==='ENG.FA' && e.complete) {
+      if(year>=2026) assert.equal(e.fixtures.filter(f=>f.stage==='Q1').length,112,key(e))
       for(const f of e.fixtures.filter(f=>/^(preliminary|Q[1-4])$/.test(f.stage))) {
         const replay=e.fixtures.find(g=>g.stage===f.stage+'-replay'&&g.home===f.away&&g.away===f.home)
         assert.equal(!!replay,f.score.hg===f.score.ag)
@@ -121,10 +150,29 @@ function audit(s,opening,rules){
       assert.equal(knockedOut.size,Object.keys(e.clubs).length-1)
       assert(!knockedOut.has(e.champion))
     }
+    if(e.complete && code==='LVA.4.central'){
+      assert(e.poolWinner)
+      assert.equal(e.fixtures.filter(f=>f.stage!=='league').length,19)
+    }
+    if(e.complete && /^ENG\.[78]\./.test(code)){
+      assert.equal(e.movements.filter(m=>m.kind==='promotion').length,2,key(e))
+      if(code.startsWith('ENG.7.')) assert.equal(e.movements.filter(m=>m.kind==='relegation').length,4,key(e))
+    }
     const games=new Map(e.fixtures.map(f=>[f.id,f]))
     for(const f of opening.find(old=>key(old)===key(e))?.fixtures??[]) if(f.score) assert.deepEqual(games.get(f.id),f)
     for(const f of e.fixtures){
       fixtures++
+      const delay=f.originalDate?(Date.parse(f.date)-Date.parse(f.originalDate))/day:0
+      if(delay>14) delays++
+      maxDelay=Math.max(maxDelay,delay)
+      if(code.startsWith('UEFA.') && e.pots && (f.stage==='league' || /^(Q[123]|PO)/.test(f.stage))){
+        const a=e.clubs[f.home].association,b=e.clubs[f.away].association
+        assert(a!==b && !restricted.includes(a+'/'+b) && !restricted.includes(b+'/'+a),key(e)+' '+a+'/'+b)
+        if(f.stage!=='league'){
+          qualifiers++
+          assert(Math.abs(delay)<=2 && f.date<year+'-09-01',key(e)+' '+f.date)
+        }
+      }
       assert(f.date>=s.date||f.score,key(e))
       assert(f.date<next.slice(0,4)+(next.length===4?'-01-01':'-07-01'),key(e)+' spill '+f.date)
       if(f.firstLeg)assert(games.get(f.firstLeg).date<f.date)
@@ -132,6 +180,11 @@ function audit(s,opening,rules){
         const booked=id+'/'+f.date
         assert(!busy.has(booked),'Double booking '+key(e)+' '+booked)
         busy.add(booked)
+        if(f.date>=s.start){
+          const t=Date.parse(f.date)/day
+          assert(!generated.has(id+'/'+(t-1))&&!generated.has(id+'/'+(t+1)),key(e)+' recovery '+f.date)
+          generated.add(id+'/'+t)
+        }
       }
     }
     for(const m of e.movements){
@@ -148,7 +201,8 @@ function audit(s,opening,rules){
       }
     }
   }
-  console.log(s.start,s.seed,engine.history(s).length,'completed archives,',fixtures,'fixtures,',routes,'routes')
+  assert.equal(delays,0,'Full catalogue fixture delayed over 14 days')
+  console.log(s.start,s.seed,engine.history(s).length,'completed archives,',fixtures,'fixtures,',routes,'routes,',qualifiers,'qualifying games,',delays,'delays >14 days, maximum',maxDelay)
 }
 const testClubs=Object.fromEntries('abcdefgh'.split('').map(id=>[id,{id,name:id,association:'GER',elo:1500}]))
 for(const winner of ['b','h']){

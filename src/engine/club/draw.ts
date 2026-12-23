@@ -3,6 +3,13 @@ import type { Club, Pairing } from './types'
 import { unique } from './formats'
 
 export type RankingList = Record<string, number>
+export const barredPairs:[string,string][]=[
+  ['ARM','AZE'],['GIB','ESP'],['KOS','BIH'],['KOS','SRB'],['KOS','RUS'],['UKR','RUS'],['UKR','BLR']
+]
+function conflicts(pairs:[string,string][]) {
+  const banned=new Set(pairs.flatMap(([a,b])=>[a+'/'+b,b+'/'+a]))
+  return (a:string,b:string)=>a===b || banned.has(a+'/'+b)
+}
 const country = (club: Club) => club.association === 'UNK' ? club.id : club.association
 export function seededOrder(ids: string[], scores: RankingList, seed: number, key: string, holder?: string) {
   return shuffle(unique(ids).slice().sort(), seed, key).sort((a,b) =>
@@ -10,7 +17,8 @@ export function seededOrder(ids: string[], scores: RankingList, seed: number, ke
 }
 
 // Augmenting paths preserve seeding even when a greedy last pairing is illegal.
-export function protectedDraw(ids: string[], clubs: Record<string, Club>, scores: RankingList, seed: number, key: string) {
+export function protectedDraw(ids: string[], clubs: Record<string, Club>, scores: RankingList, seed: number, key: string, banned?:[string,string][]) {
+  const clash=conflicts(banned??[])
   check(ids.length % 2 === 0, 'Odd qualifying path')
   const ordered = seededOrder(ids, scores, seed, key)
   const high = shuffle(ordered.slice(0, ids.length/2), seed, key+'/high')
@@ -18,7 +26,7 @@ export function protectedDraw(ids: string[], clubs: Record<string, Club>, scores
   const matches = new Map<string,string>()
   function place(a: string, seen: Set<string>): boolean {
     for (const b of low) {
-      if (seen.has(b) || country(clubs[a]) === country(clubs[b])) continue
+      if (seen.has(b) || clash(country(clubs[a]),country(clubs[b]))) continue
       seen.add(b)
       if (!matches.has(b) || place(matches.get(b)!, seen)) {
         matches.set(b,a)
@@ -27,7 +35,10 @@ export function protectedDraw(ids: string[], clubs: Record<string, Club>, scores
     }
     return false
   }
-  for (const id of high) if (!place(id, new Set())) matches.set(low.find(b => !matches.has(b))!, id)
+  for (const id of high) if (!place(id, new Set())) {
+    check(!banned,'No compatible seeded draw for '+key)
+    matches.set(low.find(b => !matches.has(b))!, id)
+  }
   const random = randomFor(seed,key+'/venue')
   return low.map(b => {
     const a = matches.get(b)!
@@ -97,7 +108,8 @@ const layouts = [layout(false), layout(true)]
 
 // Permute only within pots. Every candidate already satisfies all matchday,
 // opponent and venue counts. Minimise country conflicts with seeded restarts.
-export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string) {
+export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string, banned?:[string,string][]) {
+  const clash=conflicts(banned??[])
   check(unique(ordered).length === 36, 'Expected 36 league-phase clubs')
   const rounds = layouts[Number(conference)], size = conference ? 6 : 9
   const neighbours: number[][] = ordered.map(()=>[])
@@ -137,7 +149,7 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
       let n = 0
       for (const j of neighbours[i]) {
         const h = hosts[j]
-        if (hosts[i] === h) n+=4
+        if (clash(hosts[i],h)) n+=4
         const count = (seen.get(h) ?? 0)+1
         seen.set(h,count)
         if (count>2) n++
@@ -169,5 +181,7 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
     }
   }
   const games: Pairing[][] = shuffle(rounds,seed,key+'/dates').map(r=>r.map(([a,b])=>({home:best[a],away:best[b]})))
+  if(banned) check(!games.flat().some(g=>clash(country(clubs[g.home]),country(clubs[g.away]))),
+    'Unresolved association conflict in '+key)
   return { games, pots, penalty, adjusted }
 }

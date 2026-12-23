@@ -25,6 +25,7 @@
     "test:clubs:long": "node scripts/clubIntegration.mjs --long",
     "test:clubs:browser": "node scripts/clubBrowser.mjs",
     "test:clubs:c4": "node scripts/clubC4.mjs",
+    "test:clubs:c45": "node scripts/clubC45.mjs",
     "test:clubs:catalogue-long": "node scripts/clubExpansion.mjs --long",
     "clubs:coverage": "node scripts/clubCoverage.mjs",
     "test:clubs:expansion": "node scripts/clubExpansion.mjs"

@@ -1,4 +1,6 @@
-import { phaseDraw, protectedDraw, seededOrder, type RankingList } from './draw'
+import { recoverScheduled } from './reconstruction'
+import { discipline } from './discipline'
+import { barredPairs, phaseDraw, protectedDraw, seededOrder, type RankingList } from './draw'
 import { europeanDates } from './windows'
 export type Seeding = { scores:RankingList; eps:string[]; holder?:string }
 import { Calendar, editionKey, season, warning } from './calendar'
@@ -7,6 +9,7 @@ import { europeanOrder, leaguePhase, resolveSlot, standings, unique, type Outcom
 import { check, shuffle, strength } from './match'
 import type { Draw, Edition, Pack, Pairing } from './types'
 
+const restrictions=(cal:Calendar,e:Edition)=>cal.regulation(e.competition,e.season)?.prohibited ?? (cal.c45?barredPairs:undefined)
 const codes = ['UEFA.cl', 'UEFA.el', 'UEFA.co'] as const
 const titles = ['Champions League', 'Europa League', 'Conference League']
 type Access = Record<string, string[]>
@@ -147,7 +150,7 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
         return resolveSlot(slot, outcomes)
       }
       return { id: t.id, home: club(t.first), away: club(t.second) }
-    }) : (seed ? protectedDraw(ids,cal.clubs,proxies,cal.input.seed,editionKey(e)+stage)
+    }) : (seed ? protectedDraw(ids,cal.clubs,proxies,cal.input.seed,editionKey(e)+stage,restrictions(cal,e))
       : pairs(shuffle(unique(ids, stage).slice().sort(), cal.input.seed, editionKey(e) + stage)))
       .map((pair, i) => ({ ...pair, id: code.slice(5) + '.' + stage + '.' + (i + 1) }))
     if (seed && !published && draw.some(g=>cal.clubs[g.home].association===cal.clubs[g.away].association))
@@ -231,12 +234,14 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
   check(unique(field).length === 36, 'Invalid league phase field '+key+' '+field.length)
   e.field = field.slice().sort()
   if (p) {
-    for (const g of p.scheduled ?? []) cal.game(e, { ...g, stage: 'league' }, undefined, true)
+    const recovered=cal.c45 && recoverScheduled(cal,e,p,field,games)
+    const schedule=recovered ? [...p.scheduled??[],recovered].sort((a,b)=>a.round-b.round) : p.scheduled??[]
+    for (const g of schedule) cal.game(e, { ...g, stage: 'league' }, undefined, g!==recovered)
   } else {
     const dates = seed ? windows.league : games === 6 ? ['10-02', '10-23', '11-06', '11-27', '12-11', '12-18'] :
       ['09-16', '10-01', '10-22', '11-05', '11-26', '12-10', '01-20', '01-28']
     const draw = seed && phaseDraw(seededOrder(field,seed.scores,cal.input.seed,key,
-      e.competition==='UEFA.cl'?seed.holder:undefined),cal.clubs,games===6,cal.input.seed,key)
+      e.competition==='UEFA.cl'?seed.holder:undefined),cal.clubs,games===6,cal.input.seed,key,restrictions(cal,e))
     if (draw) {
       e.pots=draw.pots
       if (draw.adjusted) warning(e,'Pot boundary adjusted because the country limits were mathematically impossible.')
@@ -250,15 +255,23 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
   const phase = e.fixtures.filter(f => f.stage === 'league' && f.counts)
   if (field.some(id => {
     const played = phase.filter(g => g.home === id || g.away === id)
+    if(cal.c45 && (new Set(played.map(f=>f.round)).size!==games ||
+      played.filter(f=>f.home===id).length!==games/2)) return true
     return played.length !== games || new Set(played.map(g => g.home === id ? g.away : g.home)).size !== games
   })) {
     warning(e, 'Incomplete league phase. Progression withheld.')
     return
   }
-  const rules = cal.input.options.rankings?.[e.competition]
+  const configured=cal.input.options.rankings?.[e.competition]
+  const rules=cal.c45?{...configured,...cal.regulation(e.competition,e.season)?.ranking}:configured
+  if(cal.c45 && rules) {
+    e.discipline=rules.discipline=discipline(cal,e,phase,field,rules.discipline)
+    if(e.discipline && !configured?.discipline && !cal.regulation(e.competition,e.season)?.ranking?.discipline)
+      warning(e,'League discipline uses player reports and estimated cards where reports are absent.')
+  }
   e.table = standings(field, phase, {}, { order: europeanOrder, coefficient:seed?.scores, ...rules }, cal.input.seed, key)
   if (phase.some(g => !g.score)) return
-  if (seed && !rules?.discipline) warning(e,'Discipline unavailable. Residual ties use seeded lots.')
+  if (seed && !rules?.discipline) warning(e,cal.c45?'Discipline unavailable. Coefficient then lots resolve residual ties.':'Discipline unavailable. Residual ties use seeded lots.')
   else if (!seed && (!rules?.discipline || !rules.coefficient)) warning(e, 'Unavailable discipline or coefficients omitted. Residual ties use seeded lots.')
   const ranked = e.table.map(row => row.club)
   // Rank bands 9/10 meet 23/24, 11/12 meet 21/22, etc. The best

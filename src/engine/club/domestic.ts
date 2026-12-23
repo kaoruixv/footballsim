@@ -1,3 +1,4 @@
+import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
 import { senior } from './eligibility'
@@ -59,8 +60,8 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
   function window(from: string, to: string, offset: number, count: number) {
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
     check(!count || span >= count - 1, 'Insufficient matchdays')
-    const available = cal.input.options.domesticVersion===2 && /^[A-Z]{3}\.1$/.test(e.competition) ?
-      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!international(d)) : undefined
+    const available = cal.modern && /^[A-Z]{3}\.1$/.test(e.competition) ?
+      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!international(d,cal.c45)) : undefined
     for (let i = 0; i < count; i++) {
       const t = i / Math.max(1,count-1)
       const date = available?.[Math.floor((available.length-1)*t)] ?? day(from,Math.floor(span*i/Math.max(1,count-1)))
@@ -68,6 +69,7 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
     }
   }
   if (pause && !historical.size && pause.after < slots.length) {
+    if(cal.c45) cal.pause(e,start.slice(0,5)+pause.last,end.slice(0,5)+pause.resume)
     window(start, start.slice(0, 5) + pause.last, 0, pause.after)
     window(end.slice(0, 5) + pause.resume, end, pause.after, slots.length - pause.after)
   } else window(start, end, 0, slots.length)
@@ -97,6 +99,18 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     ids = ids.filter(id => !voided.has(id) || active.has(id))
     warning(e, 'Clubs with only annulled matches are excluded from future fixtures and standings.')
   }
+  // Known unplayed fixtures consume the same directed pairing quota as
+  // recorded results. Only the residual schedule is generated.
+  if(cal.c45 && p?.scheduled?.length) {
+    const dates=new Set<string>()
+    for(const g of p.scheduled) {
+      for(const id of [g.home,g.away]) {
+        check(!dates.has(g.date+'/'+id),'Duplicate scheduled league booking')
+        dates.add(g.date+'/'+id)
+      }
+      cal.game(e,{...g,stage:'league'},undefined,true)
+    }
+  }
   const adjustments: Record<string, number> = {}
   for (const d of p?.deductions ?? []) {
     validDate(d.knownBy)
@@ -112,7 +126,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const split = rule.split
   const cutoff = rule.splitOn ? finish + '-' + rule.splitOn : split ? day(closed, -Math.floor((Date.parse(closed) - Date.parse(start)) / 259200000)) : closed
   schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
-  const ranking = { ...rule, ...cal.input.options.rankings?.[code] }
+  const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e))
   if (e.fixtures.some(f => !f.score)) return e
   if (split) {
@@ -130,22 +144,36 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       const legs = Array.isArray(split.legs) ? split.legs[i] : split.legs
       const policy = Array.isArray(split.carry) ? split.carry[i] : split.carry
       check(Number.isInteger(legs) && legs >= 0 && !!policy, 'Invalid split group')
+      const splitStart=day(cutoff,split.chanceLiga?6:4)
       if (split.knockout === i) {
         check(size === 4, 'Expected four clubs in placement bracket')
-        const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), day(cutoff, 4), 2)
+        const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
         if (!winners) return group
-        const result = cal.tie(e, stage + '-final', winners[1], winners[0], day(cutoff, 18), 2)
+        if(split.chanceLiga) winners.sort((a,b)=>members.indexOf(a)-members.indexOf(b))
+        const result = cal.tie(e, stage + '-final', winners[1], winners[0], day(splitStart,14), 2)
         if (!result) return group
         return [result.winner, result.loser, ...members.filter(id => !winners.includes(id))]
           .map((id, j) => ({ ...group.find(r => r.club === id)!, rank: offset - size + j + 1 }))
       }
-      if (legs) schedule(cal, e, members, legs, stage, day(cutoff, 4), closed)
       const rankingHere = { ...ranking }
+      if(split.chanceLiga) {
+        check(size===6 && legs===1,'Invalid Czech split')
+        // Both groups use the same relative seeding. First three host
+        // three matches. Head-to-heads use the regular season alone.
+        const draw=['243561','453612','561423','516234','132546']
+        draw.forEach((pairs,i)=>{
+          for(let j=0;j<6;j+=2) cal.game(e,{stage,round:i+1,date:day(splitStart,7*i),
+            home:members[Number(pairs[j])-1],away:members[Number(pairs[j+1])-1]})
+        })
+        rankingHere.order=['coefficient','headPoints','headGd','headGoals','gd','gf','discipline']
+        rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,r.points]))
+        rankingHere.priorHeadOnly=true
+      } else if (legs) schedule(cal,e,members,legs,stage,splitStart,closed)
       if (split.regularRank) {
         rankingHere.order=['coefficient']
         rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,-r.rank]))
       }
-      if (cal.input.options.domesticVersion===2 && policy!=='full')
+      if (cal.modern && policy!=='full')
         warning(e,'Split points include the carry adjustment. Played and goal totals include the regular season.')
       const prior = policy === 'reset' ? [] : e.fixtures.filter(g =>
         g.stage === 'league' && members.includes(g.home) && members.includes(g.away))
@@ -160,7 +188,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
         for (const row of carry) {
           const half = row.points / 2
           row.points = policy === 'floor' ? Math.floor(half) : Math.ceil(half)
-          if (cal.input.options.domesticVersion===2) row.adjustment=row.points-3*row.won-row.drawn
+          if (cal.modern) row.adjustment=row.points-3*row.won-row.drawn
           rankingHere.rounding[row.club] = half - row.points
         }
       }
@@ -259,7 +287,7 @@ export function pairs(ids: string[]): Pairing[] {
 }
 
 export function cup(cal: Calendar, code: string, title: string, year: number, leagues: Map<string, Edition>, p?: Pack, european = new Set<string>()) {
-  const modern=cal.input.options.domesticVersion===2
+  const modern=cal.modern
   const fa = code === 'ENG.FA', winter = year + 1
   const division = (tier: number) => leagues.get('ENG.' + tier)?.table?.map(r => r.club).sort() ?? []
   const eligible = [1, 2, 3, 4, ...(fa ? [5] : [])].flatMap(division)
@@ -269,6 +297,10 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
   if (qualifying) eligible.push(...nonLeague(6),...nonLeague(7),...nonLeague(8))
   const e = cal.open(code, title, season(year), p?.ties?.length ? Object.keys(p.clubs) : eligible, p)
   const draw = (ids: string[], stage: string) => shuffle(unique(ids).slice().sort(), cal.input.seed, editionKey(e) + stage)
+  const section=(ids:string[])=>cal.c45 && (!fa || cal.input.options.cupRegions || cal.input.options.regions)
+    ?regionalPairs(cal,ids,!fa):pairs(ids)
+  if(cal.c45 && !fa && !Array.isArray(p?.ties?.[0]))
+    warning(e,'Generated early League Cup sections use approximate north and south assignments.')
   let pool: string[] = []
   if (p?.ties?.length && Array.isArray(p.ties[0])) {
     check(p.ties.length === (fa ? 32 : 2), 'Incomplete opening cup draw')
@@ -315,7 +347,7 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
         early=draw([...early.filter(id=>!prelim.includes(id)),...results],'R1')
       }
       const n=2*(early.length-target)
-      const winners = cal.round(e, 'R1', pairs(early.slice(0,n)), year + '-08-12', 1, false, true)
+      const winners = cal.round(e, 'R1', section(early.slice(0,n)), year + '-08-12', 1, false, true)
       if (!winners) return e
       pool = [...winners, ...early.slice(n), ...division(1)]
     }
@@ -324,7 +356,7 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
       // drawing only the ties needed to supply 32 non-league qualifiers.
       let field=nonLeague(8)
       const rounds:[string,string,number][]=[
-        ['preliminary','08-22',104],['Q1','09-05',112],['Q2','09-19',80],['Q3','10-03',40],['Q4','10-17',32]
+        ['preliminary','08-22',cal.c45?136:104],['Q1','09-05',112],['Q2','09-19',80],['Q3','10-03',40],['Q4','10-17',32]
       ]
       for (const [stage,md,target] of rounds) {
         if (stage==='Q1') field.push(...nonLeague(7))
@@ -334,11 +366,11 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
         if (!count) continue
         const entrants=draw(field,stage)
         const date=year+'-'+md
-        const winners=pairs(entrants.slice(0,count*2)).map(pair=>{
+        const winners=section(entrants.slice(0,count*2)).map(pair=>{
           const match=cal.game(e,{...pair,date,stage})
           if (!match.score) return
           if (match.score.hg===match.score.ag)
-            return cal.tie(e,stage+'-replay',pair.away,pair.home,day(date,4))?.winner
+            return cal.tie(e,stage+'-replay',pair.away,pair.home,day(cal.c45?match.date:date,4))?.winner
           match.winner=match.score.hg>match.score.ag?pair.home:pair.away
           return match.winner
         })
@@ -382,7 +414,7 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
       entrants.sort((a,b)=>Number(byes.includes(a))-Number(byes.includes(b)) ||
         Number(division(1).includes(b))-Number(division(1).includes(a)))
     }
-    const winners = cal.round(e, stage, pairs(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
+    const winners = cal.round(e, stage, (!fa && depth===6 ? section : pairs)(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
       !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2)
     if (!winners) return e
     pool = [...entrants.slice(n), ...winners]
@@ -401,8 +433,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const host = p.competition.split('.')[0]
   const eligible = (code: string, source: Map<string, Edition>) =>
     source.get(code)?.table?.map(r => r.club).filter(id => !rule.generated ||
-      senior(cal.clubs[id],cal.input.options.domesticVersion===2) &&
-      !(cal.input.options.domesticVersion===2 && cal.input.options.reserveParents?.[id]) &&
+      senior(cal.clubs[id],cal.modern) &&
+      !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
   const from = rule.generated && !rule.from ? [...leagues.keys()].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
   let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
@@ -423,6 +455,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
       return Array.from({ length: limit }, (_, rank) => groups.flatMap(g => g.slice(rank, rank + 1))).flat().slice(0, limit)
     })
   }
+  const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
+  if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril')
   const e = cal.open(p.competition, p.title, summer ? String(year) : season(year), ids)
   if (rule.generated) {
     warning(e, 'Partial cup. Generated draw, byes and dates from available senior divisions. Regional and preliminary qualifying omitted.')
@@ -448,12 +482,14 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const depth=late.length ? entryDepth+Math.ceil(Math.log2((ids.length-late.length)/(entry-late.length))) : Math.ceil(Math.log2(ids.length))
   const rounds = rule.generated ? rule.rounds.slice(-depth) : rule.rounds
   check(rounds.length === depth, 'Provide a round definition for each knockout stage ' + p.competition + ' ' + ids.length)
+  const fixed=cal.c45 && rule.draw==='bracket' && ids.length===44
+  const slots=new Map(ids.map((id,i)=>[id,i]))
   let field = ids.filter(id=>!late.includes(id))
   let earliest = year + (summer ? '-01-01' : '-07-01')
   for (const [index, round] of rounds.entries()) {
     const date = (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
     validDate(date)
-    check(cal.input.options.domesticVersion===2 || date >= earliest, 'Cup rounds overlap')
+    check(cal.modern || date >= earliest, 'Cup rounds overlap')
     if (first && date < cal.input.start) {
       warning(e, 'Earlier cup results unavailable. Progression withheld.')
       return e
@@ -462,10 +498,18 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     if (remaining===entryDepth) field.push(...late)
     const target=remaining>entryDepth && late.length ? (entry-late.length)*2**(remaining-entryDepth-1) : 2**(remaining-1)
     const n = 2 * (field.length - target)
+    const stage = field.length === 2 ? 'final' : 'round-' + (index + 1)
+    if(fixed) {
+      const {byes,games}=italianRound(ids,field,slots,n)
+      const winners=cal.round(e,stage,games,date,round.legs,round.neutral,round.directKicks)
+      if(!winners) return e
+      games.forEach(({home,away},i)=>slots.set(winners[i],Math.min(slots.get(home)!,slots.get(away)!)))
+      field=[...byes,...winners]
+      continue
+    }
     const draw = index === 0 && rule.byesToLast16 && late.length ? field.slice(-n) : field
     const entrants = shuffle(draw.slice().sort(), cal.input.seed, editionKey(e) + '/' + index)
     if (draw !== field) entrants.push(...field.slice(0, -n))
-    const stage = field.length === 2 ? 'final' : 'round-' + (index + 1)
     const tier=(id:string)=>tiers.get(id)??3
     const classOf=(id:string)=>rule.draw==='pots' ? Number(index===0?ids.indexOf(id)>=32:tier(id)>2) :
       rule.draw==='bracket' ? ids.indexOf(id) : tier(id)-(late.includes(id)?1:0)
@@ -473,7 +517,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     // In Spain the Supercopa entrants face the lowest available tier.
     if (rule.draw && (rule.draw!=='pots'||index<2) && (rule.draw!=='tier'||remaining>=5))
       entrants.sort((a,b)=>classOf(b)-classOf(a))
-    const matches=pairs(entrants.slice(0,n))
+    const matches=cal.c45 && cal.input.options.cupRegions && !rule.draw && remaining>=6 ?
+      regionalPairs(cal,entrants.slice(0,n),false) : pairs(entrants.slice(0,n))
     for (const g of matches) {
       if ((rule.minHostGap && tier(g.away)-tier(g.home)>=rule.minHostGap) ||
           (rule.draw==='bracket' && round.legs===1 && ids.indexOf(g.home)>ids.indexOf(g.away)) ||
