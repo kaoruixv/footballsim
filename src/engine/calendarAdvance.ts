@@ -1,4 +1,5 @@
 import {simulationId,runSeason,withWorld,continueTimeline} from './simulationContext';
+import {reconcilePlayerRatings} from './matchChanges';
 import {recordEdition} from './timelineCommands';
 import {recordRankingYear} from './rankingHistory';
 import type {TimelineState,CompetitionType} from '../types';
@@ -88,8 +89,17 @@ export const processEventsUpToYear = (draft: TimelineState, targetYear: number):
 const automatic=new Set<CompetitionType>(['WORLD_CUP','EUROS','COPA_AMERICA','AFCON','ASIAN_CUP','GOLD_CUP','OFC_CUP','NATIONS_LEAGUE','OLYMPICS','BRITISH_HOME']);
 
 export function calendarPlan(cur:TimelineState,y:number,allEnabled=false,background=cur.settings.autoSimDisabledToArchive!==false){
+  // Preview and shared-calendar callers only want editions they can create.
+  const existing=new Set([...cur.tournaments,...pendingEditions(cur)].map(editionKey));
+  return planYear(cur,y,allEnabled,background,existing);
+}
+
+function pendingEditions(cur:TimelineState){
+  return [...cur.ongoingTournaments??[],...cur.activeTournament?[cur.activeTournament]:[]];
+}
+
+function planYear(cur:TimelineState,y:number,allEnabled:boolean,background:boolean,existing:Set<string>){
   const war=cur.events.some(e=>e.type==='WAR_PAUSE' && e.id!=='m_ww2_1940' && e.enabled && y>=e.year && y<=e.year+4);
-  const existing=new Set([...cur.tournaments,...cur.ongoingTournaments??[],...cur.activeTournament?[cur.activeTournament]:[]].map(editionKey));
   const scheduled=getScheduledActivitiesForYear(y,cur.scenarioId,Boolean(cur.settings.disableNationsLeague),{
     startYear:cur.startYear,disableWw2:cur.settings.ignoreWw2Pause,disableWw1:cur.events.some(e=>e.id==='m_ww1_1914'&&!e.enabled),
     customTemplates:cur.customTemplates
@@ -139,10 +149,19 @@ export function simulateBackgroundYears(draft:TimelineState,fromYear:number,toYe
 
 function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnly=false,progress?:SeasonProgress){
 
-  for(const activity of calendarPlan(cur,y,allEnabled,backgroundOnly?true:cur.forward?.background)){
+  // A saved draw replaces generation in its finals year. Older saves may
+  // already be past that year. Catch up only those draws, never past calendars.
+  const pending=new Map(pendingEditions(cur).map(t=>[editionKey(t),t]));
+  const archived=new Set(cur.tournaments.map(editionKey));
+  const background=backgroundOnly || (cur.forward?.background ?? cur.settings.autoSimDisabledToArchive!==false);
+  const overdue=backgroundOnly?[]:[...new Set([...pending.values()].map(t=>t.year).filter(year=>year<y))];
+  const activities=[...overdue.sort((a,b)=>a-b),y].flatMap(year=>
+    planYear(cur,year,allEnabled,background,archived).filter(a=>year===y||pending.has(a.key)));
+  for(const activity of activities){
     if(activity.reason || backgroundOnly && activity.enabled) continue;
+    const saved=pending.get(activity.key);
+    if(saved && backgroundOnly) continue;
     const comp=activity.type;
-    const enabledInCal=isCompetitionEnabledInSettings(comp,cur.settings);
     const recentHosts = cur.tournaments.slice(-4).map((x) => x.hostId);
     const activeCount = Object.values(cur.nations).filter((n) => n.active).length;
     const explicitSz =
@@ -151,24 +170,32 @@ function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnl
         : undefined;
     const template=cur.customTemplates?.find(x=>x.id===activity.customTemplateId);
     const res=withWorld(cur,()=>{
-      const t=comp==='CUSTOM'
+      const t=saved??(comp==='CUSTOM'
         ? template?createCustomTournamentFromTemplate(y,template,cur.nations,cur.settings,cur.tournaments):null
         : createEdition({year:y,type:comp,nations:cur.nations,settings:cur.settings,
           withQualifications:competitionSupportsQualifiersInYear(comp,y),recentHostIds:recentHosts,
           drawMode:competitionMode(cur,comp,y,'SEEDED_POTS'),explicitSize:explicitSz,guestIds:[],
-          completedTournaments:cur.tournaments,editionId:activity.editionId});
+          completedTournaments:cur.tournaments,editionId:activity.editionId}));
       if(!t) return null;
       progress?.(t.name,0);
       return completeEdition(t,cur.nations,cur.settings,cur.tournaments,
         progress?played=>progress(t.name,played):undefined);
     });
     if(!res){
+      if(saved) throw new Error('Could not finish '+saved.name+'. Resume the campaign to review it.');
       if(backgroundOnly) continue;
       cur={...cur,chronicle:[...cur.chronicle,{id:'skip_'+activity.key,year:y,kind:'MILESTONE',
         title:(activity.customName??comp)+' skipped',summary:'No complete tournament could be generated with the available field and rules.'}]};
       continue;
     }
-    cur=recordEdition({...cur,customStadiums:res.allCustomStadiums},res.tournament,res.updatedNations,enabledInCal);
+    if(saved){
+      cur={...cur,activeTournament:cur.activeTournament?.id===saved.id?null:cur.activeTournament,
+        ongoingTournaments:cur.ongoingTournaments?.filter(t=>t.id!==saved.id)};
+    }
+    // completeEdition already credited the title. Move the draw to the archive
+    // before annual rankings and player updates read the tournament lists.
+    cur=recordEdition({...cur,customStadiums:res.allCustomStadiums},res.tournament,res.updatedNations,activity.enabled);
+    if(saved && cur.ratingBaseline && cur.ratingBaseline.year<y) cur=reconcilePlayerRatings(cur);
   }
   return backgroundOnly?cur:processEventsUpToYear({...cur,currentYear:y+1},y+1);
 }

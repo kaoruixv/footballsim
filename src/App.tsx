@@ -312,11 +312,15 @@ export default function App() {
   const handleAdvanceYear = (delta:number) => {
     const nextYear=Math.min(MAX_TIMELINE_YEAR,state.currentYear+delta);
     if(!Number.isInteger(nextYear)||nextYear<=state.currentYear) return;
-    setState(prev=>{
-      let next=prev;
-      while(next.currentYear<nextYear) next=simulateCalendarYear(next,true);
-      return next;
-    });
+    try {
+      setState(prev=>{
+        let next=prev;
+        while(next.currentYear<nextYear) next=simulateCalendarYear(next,true);
+        return next;
+      });
+    } catch(error) {
+      showToast('Year unchanged. '+(error instanceof Error?error.message:String(error)));
+    }
   };
 
   const handleJumpToNextEvent = () => {

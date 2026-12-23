@@ -3059,7 +3059,9 @@ export function stampZoneMatchYears(
       }
       return {
         ...g,
-        matches: g.matches.map((m) => m.played&&m.fixtureDate&&m.projectedFixtureDate!==undefined?m:({
+        // Drawing the finals stamps the zones again. A played qualifier can
+        // have a recorded year different from the generic round schedule.
+        matches: g.matches.map((m) => m.played ? m : ({
           ...m,
           matchYear: zone.zoneStageType==='AFCON_2027' ? (round===1 || (m.matchday??1)<=4 ? 2026 : 2027) : type === 'WORLD_CUP' && finalsYear === 1934 && zone.id === 'zone_UEFA' &&
             (g.name === 'Group 1' || g.name === 'Group 5' || (g.name === 'Group 6' && (m.matchday ?? 1) <= 2))

@@ -71,6 +71,40 @@ const durable=async()=>p.evaluate(async()=>{
 const upload=async(data)=>p.locator('input[type=file]').first().setInputFiles(fields(data))
 const waitCommit=async()=>p.getByText(/^Saved \d/).first().waitFor()
 
+async function advanceParkedCup(){
+  await open()
+  await launch(1906)
+  await btn('Start 1906 WC')
+  await btn('Sim Matchday')
+  await btn('Park to Calendar')
+  await p.getByRole('button',{name:'Resume Campaign'}).waitFor()
+  await p.getByTitle('Save and recovery').filter({hasText:/Saved \d/}).waitFor()
+  await reload()
+  const before=await save()
+  const [parked]=before.ongoingTournaments
+  const played=parked.groups.flatMap(g=>g.matches).filter(m=>m.played)
+  assert.equal(played.length,4)
+  await btn('Next Year (+1Y)')
+  await p.getByTitle('Jump to year').filter({hasText:'1907'}).waitFor()
+  await p.getByTitle('Save and recovery').filter({hasText:/Saved \d/}).waitFor()
+  await reload()
+  const after=await save()
+  assert.equal(after.currentYear,1907)
+  assert.equal(after.activeTournament,null)
+  assert.equal(after.ongoingTournaments.length,0)
+  const cups=after.tournaments.filter(t=>t.type==='WORLD_CUP'&&t.year===1906)
+  assert.equal(cups.length,1)
+  const [cup]=cups
+  assert.equal(cup.id,parked.id)
+  assert.equal(cup.status,'FINISHED')
+  assert.equal(after.nations[cup.championId].titles.WORLD_CUP,(before.nations[cup.championId].titles.WORLD_CUP??0)+1)
+  assert.equal(after.chronicle.filter(e=>e.tournamentId===cup.id).length,1)
+  const games=cup.groups.flatMap(g=>g.matches)
+  for(const match of played)assert.deepEqual(games.filter(m=>m.id===match.id),[match])
+  assert.equal(await p.getByRole('button',{name:'Resume Campaign'}).count(),0)
+  console.log('Parked World Cup completed once with saved results after +1Y and reload')
+}
+
 async function recovery(){
   await open()
   assert.equal(await durable(),null)
@@ -451,11 +485,13 @@ async function editing(){
 }
 
 try {
-  if(process.argv.includes('--smoke')) await stress()
+  if(process.argv.includes('--year')) await advanceParkedCup()
+  else if(process.argv.includes('--smoke')) await stress()
   else {
     await instantBallot();
     await earlyDraw();
     await editing();
+    await advanceParkedCup();
     await recovery();
     await stress();
     await layouts();
