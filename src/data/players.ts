@@ -2,6 +2,7 @@ import type {HistoricalPlayer,PlayerPosition,SeniorInternationalCareer} from '..
 import {readSheet,register,requireNation} from './catalogue';
 import evidence from './historical/playerEvidence.json';
 import internationalCareers from './historical/internationalPlayerCareers.json';
+import otherEvidence from './historical/otherInternationalEvidence.json';
 import base from './player_database.csv?raw';
 import world from './historical/worldCupSquadPlayers.csv?raw';
 import extra from './historical/extraSquadPlayers.csv?raw';
@@ -11,6 +12,8 @@ const positions=new Set(['GK','DF','MF','FW']);
 type Evidence=[string,string|null,Record<string,PlayerPosition>,number[]];
 const observations=evidence as unknown as Record<string,Evidence>;
 type CareerEvidence = SeniorInternationalCareer & { capYears?: number[]; birthDate?: string };
+const uncapped = new Set(otherEvidence.uncapped);
+const recordedCaps = new Map(Object.entries(otherEvidence.recordedCaps));
 const careers: Partial<Record<string, CareerEvidence>> = internationalCareers;
 
 export function playerIndex(files:readonly [string,string,boolean][]){
@@ -28,12 +31,13 @@ export function playerIndex(files:readonly [string,string,boolean][]){
         throw new Error(at+' invalid position, era or rating for '+id);
       const record=Object.hasOwn(observations,id)?observations[id]:undefined;
       const career=Object.hasOwn(careers,id)?careers[id]:undefined;
-      const {debutYear,finalCapYear,capYears,birthDate}=career??{};
+      const {debutYear,finalCapYear,capNationId,capYears,birthDate}=career??{};
       const player:HistoricalPlayer={
         observations:record?.[2] ?? (years?Object.fromEntries(years.split('|').map(y=>[y,pos as PlayerPosition])):undefined),
         birthDate:record?.[1]??birthDate,sourceId:record?.[0],olympicExclusions:record?.[3],
-        internationalCareer:debutYear===undefined?undefined:{debutYear,finalCapYear},
-        capYears,
+        internationalCareer:debutYear===undefined?undefined:{debutYear,finalCapYear,...(capNationId && {capNationId})},
+        uncapped:uncapped.has(id)||undefined,
+        capYears:capYears ?? recordedCaps.get(id),
         source:id.startsWith('db_')?'placeholder':'reconstructed',
         id,name,nationId,position:pos as PlayerPosition,eraStart,eraEnd,rating,isLegend:false,
       };

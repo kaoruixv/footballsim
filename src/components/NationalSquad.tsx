@@ -10,10 +10,11 @@ const positions = [
 ] satisfies [PlayerPosition, string, string][];
 
 function careerLabel(player: ActivePlayer): string {
+  if (player.uncapped) return 'No senior caps for this team';
   const career = player.internationalCareer;
-  if (!career) return 'Career dates unverified';
+  const latest = player.lastRecordedCapYear;
+  if (!career) return latest ? `Cap recorded in ${latest} · Career dates unverified` : 'Career dates unverified';
   if (career.finalCapYear === undefined) {
-    const latest = player.lastRecordedCapYear;
     return latest && latest > career.debutYear
       ? `Debut ${career.debutYear} · Last recorded cap ${latest}`
       : `Debut ${career.debutYear}`;
@@ -61,6 +62,7 @@ export function NationalSquad({ squad, year, allNations }: {
               </h4>
               <ul className="grid gap-1.5 sm:grid-cols-2">
                 {players.map(player => {
+                  const capNation = player.internationalCareer?.capNationId;
                   const origin = player.originNationId ? allNations[player.originNationId] : undefined;
                   return (
                     <li key={player.id} className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-line bg-inset px-2.5 py-2 text-xs">
@@ -71,6 +73,7 @@ export function NationalSquad({ squad, year, allNations }: {
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[11px] text-muted">
                           <span className="font-mono-num">{careerLabel(player)}</span>
+                          {capNation && <span>{allNations[capNation]?.name}</span>}
                           {player.source === 'documented' && <span className="font-semibold text-accent-ink">Recorded in {year}</span>}
                         </div>
                       </div>
@@ -104,7 +107,7 @@ export function NationalSquad({ squad, year, allNations }: {
         <summary className="cursor-pointer">How squad records are classified</summary>
         <p className="mt-1">
           Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
-          A match appearance or a tournament squad listing confirms a player for that year. Eligibility uses estimates where career records are incomplete. Ratings are simulated.
+          A tournament squad listing can include players who never earned a senior cap for that team. They are eligible for that World Cup only. Olympic selection follows separate rules. Eligibility uses estimates where career records are incomplete. Ratings are simulated.
         </p>
       </details>
     </section>

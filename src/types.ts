@@ -48,6 +48,7 @@ export type PlayerSource = 'documented'|'reconstructed'|'placeholder'|'generated
 export interface SeniorInternationalCareer {
   debutYear: number;
   finalCapYear?: number;
+  capNationId?: string;
 }
 
 export interface HistoricalPlayer {
@@ -55,6 +56,7 @@ export interface HistoricalPlayer {
   birthDate?:string;
   observations?:Record<string,PlayerPosition>;
   internationalCareer?: SeniorInternationalCareer;
+  uncapped?: boolean;
   capYears?: number[];
   olympicExclusions?:number[];
   sourceId?:string;
@@ -72,6 +74,7 @@ export interface ActivePlayer {
   source?:PlayerSource;
   birthDate?:string;
   internationalCareer?: SeniorInternationalCareer;
+  uncapped?: boolean;
   lastRecordedCapYear?: number;
   sourceId?:string;
   overAge?:boolean;

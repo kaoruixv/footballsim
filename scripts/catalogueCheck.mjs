@@ -32,9 +32,10 @@ try {
     for(const [year,pos] of Object.entries(record[2]))assert(/^\d{4}$/.test(year)&&['GK','DF','MF','FW'].includes(pos),at)
   }
   const careerEvidence=JSON.parse(read('historical/internationalPlayerCareers.json'))
-  for(const [id,{debutYear,finalCapYear,capYears,birthDate}] of Object.entries(careerEvidence)){
+  for(const [id,{debutYear,finalCapYear,capYears,birthDate,capNationId}] of Object.entries(careerEvidence)){
     const at='internationalPlayerCareers.json '+id
     assert(playerIds.has(id)&&!id.startsWith('db_'),at)
+    assert(!capNationId || known.has(capNationId),at)
     assert(Number.isInteger(debutYear)&&debutYear>=1800,at)
     assert(finalCapYear===undefined||(Number.isInteger(finalCapYear)&&finalCapYear>=debutYear),at)
     assert(!birthDate||(/^\d{4}-\d{2}-\d{2}$/.test(birthDate)&&+birthDate.slice(0,4)<debutYear),at)
@@ -42,6 +43,50 @@ try {
       year<=(finalCapYear??Infinity)&&(i===0||year>years[i-1])),at)
   }
   const {getSquadForNation}=await server.ssrLoadModule('/src/engine/squads.ts')
+  const byPlayerId=new Map(p.HISTORICAL_PLAYERS.map(player=>[player.id,player]))
+  const {uncapped,recordedCaps}=JSON.parse(read('historical/otherInternationalEvidence.json'))
+  for(const [id,years] of Object.entries(recordedCaps)){
+    const player=byPlayerId.get(id)
+    assert(player && !player.uncapped && !player.internationalCareer,id)
+    assert(years.length && years.every(y=>player.observations?.[y]),id)
+    assert.deepEqual(player.capYears,years,id)
+  }
+  assert.equal(uncapped.length,new Set(uncapped).size)
+  for(const id of uncapped){
+    const player=byPlayerId.get(id)
+    assert(player?.uncapped && !player.capYears && !careerEvidence[id],id)
+  }
+  const aliases=JSON.parse(read('historical/internationalPlayerAliases.json'))
+  for(const [alias,id] of Object.entries(aliases)){
+    assert(playerIds.has(alias)&&playerIds.has(id)&&!aliases[id],alias)
+    assert.equal(careerEvidence[alias].debutYear,careerEvidence[id].debutYear,alias)
+    assert.equal(careerEvidence[alias].finalCapYear,careerEvidence[id].finalCapYear,alias)
+  }
+  const roster=(id,year,competition)=>getSquadForNation(n.ALL_NATION_LIST.find(t=>t.id===id),year,competition)
+  for(const [id,team,first,last] of [
+    ['wal_giggs','wales',1991,2007],['fcls_eng_walker','england',2011,2025],
+    ['wc_france_P-43681_2006','france',2006,2006],['wc_russia_P-85559_2014','russia',2011,2011],
+  ]){
+    assert.equal(careerEvidence[id].debutYear,first,id)
+    assert.equal(careerEvidence[id].finalCapYear,last,id)
+    assert(!roster(team,first-1).some(p=>p.id===id),id)
+    assert(roster(team,last).some(p=>p.id===id),id)
+    assert(!roster(team,last+1).some(p=>p.id===id),id)
+  }
+  assert(roster('russia',2014,'WORLD_CUP').some(p=>p.id==='wc_russia_P-85559_2014'))
+  assert(!roster('argentina',1990).some(p=>p.uncapped))
+  assert(roster('argentina',1990,'WORLD_CUP').some(p=>p.uncapped && p.name==='Fabián Cancelarich'))
+  assert.equal(roster('brazil',2026).filter(p=>p.name.startsWith('Neymar')).length,1)
+  assert(!roster('brazil',2027).some(p=>p.name.startsWith('Neymar')))
+  assert.equal(roster('brazil',2022,'WORLD_CUP').filter(p=>p.name.startsWith('Neymar'))[0]?.sourceId,'P-87008')
+  const brazil=n.ALL_NATION_LIST.find(team=>team.id==='brazil')
+  const suspendedNeymar=new Set(['brazil::Neymar Jr.'])
+  assert(!getSquadForNation(brazil,2022,'WORLD_CUP',{},suspendedNeymar).some(p=>p.name.startsWith('Neymar')))
+  assert.equal(careerEvidence['wc_uruguay_P-47386_2018'].debutYear,2018)
+  assert.equal(careerEvidence['wc_yugoslavia_P-48250_1998'].finalCapYear,2002)
+  assert.equal(careerEvidence['wc_serbia_montenegro_P-48250_2006'].debutYear,2003)
+  assert(byPlayerId.get('wc_yugoslavia_P-50470_1990').uncapped)
+  assert.equal(careerEvidence['wc_croatia_P-50470_2002'].debutYear,1993)
   const russia=n.ALL_NATION_LIST.find(team=>team.id==='russia')
   const russia2004=getSquadForNation(russia,2004)
   assert(russia2004.length>=23&&russia2004.every(player=>player.source==='documented'&&player.internationalCareer))
