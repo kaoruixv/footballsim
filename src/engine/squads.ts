@@ -14,9 +14,13 @@ import {
   PlayerPosition,
   Tournament,
 } from '../types';
+import aliases from '../data/historical/internationalPlayerAliases.json';
 import {HISTORICAL_PLAYERS,playersByNation} from '../data/players';
 import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
+
+// The first selected spelling wins, preserving World Cup priority and the original save IDs.
+const playerAliases = new Map(Object.entries(aliases));
 
 export const NEWGEN_START_YEAR = 2027;
 
@@ -38,7 +42,7 @@ function careerEnd(player: HistoricalPlayer): number {
 }
 
 function isWithinCareer(player: HistoricalPlayer, year: number): boolean {
-  return year >= (player.internationalCareer?.debutYear ?? player.eraStart) && year <= careerEnd(player);
+  return !player.uncapped && year >= (player.internationalCareer?.debutYear ?? player.eraStart) && year <= careerEnd(player);
 }
 
 export function computeAnnualPlayerRatingUpdates(
@@ -169,10 +173,19 @@ export function getSquadForNation(
   const available=(p:HistoricalPlayer)=>competitionType==='OLYMPICS'
     ? p.eraStart<=year && year<=p.eraEnd
     : isWithinCareer(p,year) || (competitionType==='WORLD_CUP' && worldCupSquad(p));
+  // A suspension applies to every spelling of the same player, including World Cup IDs.
+  const suspendedIds = new Set<string>();
+  if (suspendedKeys?.size) {
+    for (const p of nationPool) {
+      if (suspendedKeys.has(nation.id+'::'+p.name) || suspendedKeys.has(p.nationId+'::'+p.name)) {
+        suspendedIds.add(playerAliases.get(p.id) ?? p.id);
+      }
+    }
+  }
   const matchingRealRaw=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
     available(p) &&
-    !suspendedKeys?.has(nation.id+'::'+p.name) && !suspendedKeys?.has(p.nationId+'::'+p.name)
+    (!suspendedIds.size || !suspendedIds.has(playerAliases.get(p.id) ?? p.id))
   ).sort((a,b)=>Number(b.source!=='placeholder')-Number(a.source!=='placeholder') ||
     rosterEvidence(b)-rosterEvidence(a) ||
     computeCareerCurveRating(b,year)-computeCareerCurveRating(a,year));
@@ -204,10 +217,10 @@ export function getSquadForNation(
   const nameKey = (name:string) => name.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 
   const pushRealPlayer = (hp: HistoricalPlayer) => {
-    if (suspendedKeys?.has(nation.id+'::'+hp.name) || suspendedKeys?.has(hp.nationId+'::'+hp.name)) return false;
     if(overAge(hp)&&wildcards>=olRule!.maxSeniorStars)return false;
-    if (usedIds.has(hp.id) || canonicalNames.has(nameKey(hp.name)) || squad.length >= 25) return false;
-    usedIds.add(hp.id);
+    const identity = playerAliases.get(hp.id) ?? hp.id;
+    if (usedIds.has(identity) || canonicalNames.has(nameKey(hp.name)) || squad.length >= 25) return false;
+    usedIds.add(identity);
     usedNames.add(hp.name);
     canonicalNames.add(nameKey(hp.name));
     if(overAge(hp))wildcards++;
@@ -221,6 +234,7 @@ export function getSquadForNation(
       name: hp.name,
       position, birthDate:hp.birthDate, sourceId:hp.sourceId, overAge:overAge(hp),
       internationalCareer:hp.internationalCareer,
+      uncapped:hp.uncapped,
       lastRecordedCapYear:hp.capYears?.at(-1),
       source:worldCupSquad(hp)||capped(hp)?'documented':hp.source,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
