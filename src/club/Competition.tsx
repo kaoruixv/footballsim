@@ -23,9 +23,10 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
+  const results=useMemo(()=>current.fixtures.reduce((n,f)=>n+Number(!!f.score),0),[current]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
-  const linked=simulation?[]:Object.keys(requiredBackground(t.settings,t.start));
+  const linked=useMemo(()=>simulation?[]:Object.keys(requiredBackground(t.settings,t.start)),[simulation,t.settings,t.start]);
   const through=new Date(Date.parse(t.date)+6*86400000).toISOString().slice(0,10);
   return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="flex flex-wrap items-center gap-2">
@@ -42,7 +43,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
     <div className="fm-panel calendar-head flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
         <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · Club football</span>
-        <h1 className="my-1 break-words text-2xl font-bold text-heading">{t.name}</h1>
+        <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
         <p className="text-xs text-muted">Started {label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
       </div>
       {simulation?<div className="flex flex-wrap gap-2">
@@ -56,7 +57,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
     {legacy && <p className="text-xs text-amber-ink">This save uses {legacy==='c3b'?'C3B':'C2'} rules. Start a new timeline for expanded competitions.</p>}
     {simulation && <p className="text-xs text-muted">The calendar advances all selected competitions together. Next season uses the selected competition’s calendar.</p>}
     <div className="flex flex-wrap items-center gap-2">
-      <select aria-label="Competition" className="fm-control min-w-0 grow" value={code}
+      <select aria-label="Competition" className="fm-control min-w-0 max-w-full grow" value={code}
         onChange={e=>{setCode(e.target.value);setTab('Table')}}>
         {packs.map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}
       </select>
@@ -65,7 +66,7 @@ export function Competition({timeline:t,db,busy,back,fork,act}:Props) {
     <section className="fm-panel" key={code}>
       <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="font-bold text-heading">{pack.title} · {current.season}</h2>
-          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {current.fixtures.filter(f=>f.score).length} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
         <nav className="flex flex-wrap gap-1" aria-label="Competition views">
           {tabs.map(name=><button key={name} className={'fm-btn '+(tab===name?'fm-btn-primary':'')} aria-pressed={tab===name} onClick={()=>setTab(name)}>{name}</button>)}
@@ -267,6 +268,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
   const [open,setOpen]=useState<{club:Club;kind:'squad'|'observations'}>();
   const [data,setData]=useState<Evidence|Squad>();
   const [error,setError]=useState('');
+  const [attempt,retry]=useState(0);
   const detailed=settings[pack.competition]==='detailed';
   const index=useMemo(()=>detailed?evidenceIndex(pack,packs):pack,[pack,packs,detailed]);
   function toggle(club:Club,kind:'squad'|'observations') {
@@ -280,12 +282,14 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
       db.evidence(index,open.club.id,settings);
     request.then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[db,index,open,settings,pack,detailed]);
+  },[db,index,open,settings,pack,detailed,attempt]);
+  const sorted=useMemo(()=>Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)),[clubs]);
+  const clubDetails=useMemo(()=>new Set(index.details),[index]);
   return <div className="p-4">
     <p className="mb-2 text-xs text-muted">Opening ratings · {pack.start} · {detailed?'Observations may overlap across sources, are incomplete and do not verify registration.':'Background mode skips player data.'} Crest dates unverified.</p>
-    {Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)).map(c=><div key={c.id} className="border-t border-line py-3">
+    {sorted.map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2"><Crest club={c}/><div><strong>{c.name}</strong> · {c.association}
+        <div className="flex min-w-0 items-center gap-2"><Crest club={c}/><div className="min-w-0 [overflow-wrap:anywhere]"><strong>{c.name}</strong> · {c.association}
           <p className="text-xs text-muted">{rating(c,pack)}</p>
           {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}
           {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':
@@ -293,10 +297,12 @@ function Clubs({db,pack,packs,clubs,settings,state,act}:{state?:State;act:Act;db
         </div></div>
         {detailed&&state&&<TeamButton open={manager===c.id} toggle={()=>manage(manager===c.id?'':c.id)}/>}
         {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
-        {detailed && index.details.includes(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
+        {detailed && clubDetails.has(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
       {state&&detailed&&manager===c.id&&<ClubEditor index={index} club={c} db={db} state={state} pack={pack} settings={settings} act={act}/>}
-      {open?.club.id===c.id && (error?<p role="alert">{error}</p>:data?.club===c.id?
+      {open?.club.id===c.id && (error?<div role="alert" className="mt-2 flex flex-wrap items-center gap-2">
+        {error}<button className="fm-btn" onClick={()=>{setError('');retry(n=>n+1)}}>Retry player data</button>
+      </div>:data?.club===c.id?
         'evidence' in data?<ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{data.evidence.map((p,i)=><li key={i}>{p.player} · {p.lastSeen} · {p.source}{p.laterMove?' · Move reported':''}</li>)}</ul>:
         <SquadLists data={data}/>:<p role="status">Loading player data…</p>)}
     </div>)}
@@ -307,21 +313,29 @@ function ClubEditor({index,club,db,state,pack,settings,act}:{index:ReturnType<ty
   const coach=state.options.coaching
   const selected=coach?.teams[club.id]
   const [data,set]=useState<Squad|Evidence|null>()
+  const [error,setError]=useState('')
+  const [attempt,retry]=useState(0)
   const available=club.profile?.squad||index.details.includes(club.id)
   useEffect(()=>{
     if(selected||!available)return
     let live=true
     const request=club.profile?.squad?db.squad(pack.start,club,pack.competition,settings):
       db.evidence(index,club.id,settings)
-    request.then(v=>{if(live)set(v)},()=>{if(live)set(null)})
+    request.then(v=>{if(live)set(v)},e=>{if(live)setError(e.message)})
     return ()=>{live=false}
-  },[club,db,pack,settings,selected,index,available])
+  },[club,db,pack,settings,selected,index,available,attempt])
+  const history=useMemo(()=>clubHistory(state,club.id),[state,club.id])
+  const roster=useMemo(()=>selected?.roster??(data&&'evidence' in data?observedPlayers(data):referencePlayers(club.id,data??undefined)),[selected,data,club.id])
+  if(!selected&&error)return <div role="alert" className="mt-2 flex flex-wrap items-center gap-2">
+    {error}
+    <button className="fm-btn" onClick={()=>{setError('');retry(n=>n+1)}}>Retry squad</button>
+    <button className="fm-btn" onClick={()=>{setError('');set(null)}}>Use generated players</button>
+  </div>
   if(!selected&&available&&data===undefined)return <p role="status">Loading squad…</p>
-  const roster=selected?.roster??(data&&'evidence' in data?observedPlayers(data):referencePlayers(club.id,data??undefined))
   const source=roster.length?'Dated reference players · registration unverified. Ratings and missing positions are estimated.':
     'No usable squad data. Generated players will cover all positions.'
   return <div className="mt-3 max-w-2xl">
-    <TeamEditor id={club.id} name={club.name} roster={roster} {...clubHistory(state,club.id)}
+    <TeamEditor id={club.id} name={club.name} roster={roster} {...history}
       enabled={!!coach?.enabled} saved={selected?.inactive?undefined:selected?.plan}
       note={source+' Detailed competitions only.'} save={(enabled,plan)=>act({type:'manage',club:club.id,enabled,selection:plan?{plan,roster}:undefined})}/>
   </div>

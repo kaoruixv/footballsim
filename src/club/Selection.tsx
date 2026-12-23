@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {Plus, X} from 'lucide-react';
 import {starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, type ClubDatabase} from './database';
@@ -38,29 +38,39 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     return ()=>{live=false};
   },[start,retry,db]);
 
-  const associations={...data?.associations, UEFA:'UEFA'} as Record<string,string>;
-  const entries=data?.start===start?[...data.competitions]:[];
-  if (entries.length) entries.push(...generatedEntries(start));
-  const selected=entries.filter(e=>settings[e.competition]);
+  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
+  const entries=useMemo(()=>{
+    if(data?.start!==start) return [];
+    return [...data.competitions,...generatedEntries(start)].map(entry=>({
+      ...entry,
+      playable:hasFormat(entry.competition,start),
+      deferred:opensLater(start,entry.season,entry.results,entry.competition),
+    })).sort((a,b)=>Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
+      || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
+  },[data,start]);
+  const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   function select(code:string, level?:Level) {
     const next={...settings};
     if (level) next[code]=level;
     else delete next[code];
     setSettings(next);
   }
-  const linked=Object.keys(requiredBackground(settings,start));
+  const linked=useMemo(()=>Object.keys(requiredBackground(settings,start)),[settings,start]);
   function addGroup(prefix:string) {
     const next={...settings};
-    for (const {competition:code} of entries) {
-      if (code.startsWith(prefix+'.') && hasFormat(code,start)) next[code]??='background';
+    for (const {competition:code,playable} of entries) {
+      if (code.startsWith(prefix+'.') && playable) next[code]??='background';
     }
     setSettings(next);
   }
-  const visible=entries.filter(e=>{
-    const code=e.competition.split('.')[0];
-    return (!host || host===code) && (filter==='all' || (filter==='scores'?e.results>0:filter==='cups'?e.tier===null:e.tier===1))
-      && [code,associations[code],e.title,e.competition].join(' ').toLowerCase().includes(query.trim().toLowerCase());
-  }).sort((a,b)=>Number(hasFormat(b.competition,start))-Number(hasFormat(a.competition,start)) || Number(!a.results)-Number(!b.results) || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
+  const visible=useMemo(()=>{
+    const search=query.trim().toLowerCase();
+    return entries.filter(e=>{
+      const code=e.competition.split('.')[0];
+      return (!host || host===code) && (filter==='all' || (filter==='scores'?e.results>0:filter==='cups'?e.tier===null:e.tier===1))
+        && [code,associations[code],e.title,e.competition].join(' ').toLowerCase().includes(search);
+    });
+  },[entries,host,filter,query,associations]);
   return <>
     <section className="start-hero"><PitchArt/><div>
       <small>European club football · Research preview</small>
@@ -79,7 +89,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
     <fieldset disabled={busy} className="min-w-0">
       <legend className="mb-3 text-lg font-bold">New club timeline</legend>
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="fm-panel">
+        <section className="fm-panel min-w-0">
           <div className="fm-header-bar flex flex-wrap items-center gap-2 px-4">
             <label className="font-bold">Start date <select className="fm-control ml-1" value={start}
               onChange={e=>{setStart(e.target.value as Start);setSettings({});setData(undefined)}}>
@@ -92,13 +102,13 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             {['ENG','SWE','UEFA'].map((prefix,i)=><button key={prefix} className="fm-btn" disabled={!data}
               onClick={()=>addGroup(prefix)}><Plus size={14}/>{['England','Sweden','UEFA'][i]}</button>)}
             {host && !['ENG','SWE','UEFA'].includes(host) && <button className="fm-btn" type="button"
-              disabled={!entries.some(e=>e.competition.startsWith(host+'.') && hasFormat(e.competition,start))}
+              disabled={!entries.some(e=>e.competition.startsWith(host+'.') && e.playable)}
               onClick={()=>addGroup(host)}><Plus size={14}/>{associations[host]}</button>}
           </div>
           <div className="flex flex-wrap gap-2 p-4">
             <input type="search" className="fm-control min-w-0 grow" placeholder="Search leagues or countries" aria-label="Search competitions"
               value={query} onChange={e=>setQuery(e.target.value)}/>
-            <select className="fm-control" value={host} aria-label="Association" onChange={e=>setHost(e.target.value)}>
+            <select className="fm-control max-w-full" value={host} aria-label="Association" onChange={e=>setHost(e.target.value)}>
               <option value="">All associations</option>
               {Object.entries(associations).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select>
@@ -120,7 +130,7 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
                 onClick={()=>select(id,active?undefined:'background')}>
                 <span className="min-w-0 grow">
                   <small className="block text-xs text-muted">{associations[id.split('.')[0]]} {e.tier?'· Tier '+e.tier:''} · {e.season}
-                    <span className={hasFormat(id,start)?'text-accent-ink':''}>{hasFormat(id,start)?opensLater(start,e.season,e.results,id)?' · Simulation next season':' · Partial simulation':' · Records only'}</span>
+                    <span className={e.playable?'text-accent-ink':''}>{e.playable?e.deferred?' · Simulation next season':' · Partial simulation':' · Records only'}</span>
                   </small>
                   <strong className="block text-sm">{e.title}</strong>
                   <span className="text-xs text-muted">{e.status==='generated'?'Selected domestic divisions':e.teams+' clubs · '+e.elo+' sourced ratings'} · </span>
@@ -131,10 +141,10 @@ export function Selection({db,saves,open,launch,busy}:{db:ClubDatabase;saves:Sum
             })}
           </div>
         </section>
-        <form className="fm-panel grid gap-3 p-4" onSubmit={e=>{e.preventDefault();launch(name.trim()||'Clubs · '+label(start),start,settings,Number(seed))}}>
+        <form className="fm-panel grid min-w-0 gap-3 p-4" onSubmit={e=>{e.preventDefault();launch(name.trim()||'Clubs · '+label(start),start,settings,Number(seed))}}>
           <h2 className="font-bold">Selected competitions · {selected.length}</h2>
           <p className="text-xs text-muted">Both levels keep results, standings and supported progression. Add adjacent divisions for promotion and relegation. Some lower leagues automatically include the division above. Detailed mode unlocks available squads and player observations.</p>
-          {selected.some(e=>opensLater(start,e.season,e.results,e.competition)) && <p className="text-xs text-amber-ink">Some opening editions lack scores or draws. Use Next season to start those competitions with the same membership.</p>}
+          {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some opening editions lack scores or draws. Use Next season to start those competitions with the same membership.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.join(', ')} in the background for cup entry and progression.</p>}
           {start==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}

@@ -1,0 +1,87 @@
+// Run with node --expose-gc. Pass a checkout root to compare the same workload.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
+import {createServer} from 'vite';
+
+const flags=process.argv.slice(2).filter(arg=>arg.startsWith('--'));
+const [rootArg='.', start='2026-01-01', seedArg='19', through='2029-06-30', level='background', management='automatic', cadence='one'] = process.argv.slice(2).filter(arg=>!arg.startsWith('--'));
+const root=resolve(rootArg);
+const seed=Number(seedArg);
+const server=await createServer({root,server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
+const {clubEngine:engine}=await server.ssrLoadModule('/src/engine/club/index.ts');
+const {ClubDatabase,generatedEntries,databaseVersion}=await server.ssrLoadModule('/src/club/database.ts');
+await server.close();
+
+const db=new ClubDatabase();
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>{
+  const path=new URL(url,'https://local.invalid/').pathname;
+  assert(path.startsWith('/clubs/'+databaseVersion+'/'+start+'/'));
+  return new Response(readFileSync(join(root,'public',path)),{headers:{'content-type':'application/json'}});
+};
+let settings,packs,reserve;
+try {
+  const entries=[...(await db.index(start)).competitions,...generatedEntries(start)];
+  settings=Object.fromEntries(entries.map(p=>[p.competition,level]));
+  packs=await db.load(start,settings);
+  reserve=await db.reserve(start,settings);
+} finally {
+  globalThis.fetch=originalFetch;
+  db.close();
+}
+let state=engine.create(packs,seed,settings,{reserve});
+if(management!=='automatic'){
+  const club=Object.keys(engine.current(state,'ENG.1').clubs).sort()[0];
+  state=engine.apply(state,{type:'manage',club,enabled:management==='enabled',selection:{roster:[],plan:{}}});
+}
+
+const heap=()=>{
+  global.gc?.();
+  return process.memoryUsage().heapUsed;
+};
+const initialHeap=heap();
+const steps=cadence==='annual'?
+  Array.from({length:Number(through.slice(0,4))-2027},(_,i)=>(2027+i)+'-06-30').concat(through):[through];
+const elapsed=[];
+for(const date of steps){
+  const before=performance.now();
+  state=engine.apply(state,{type:'advance',through:date});
+  elapsed.push(Math.round(performance.now()-before));
+}
+const finalHeap=heap();
+const hash=createHash('sha256').update(JSON.stringify(state.options));
+let fixtures=0, simulated=0, managed=0, completed=0, bytes=0;
+for(const edition of state.editions){
+  const json=JSON.stringify(edition);
+  hash.update(json);
+  bytes+=Buffer.byteLength(json);
+  completed+=Number(edition.complete);
+  fixtures+=edition.fixtures.length;
+  for(const f of edition.fixtures){
+    simulated+=Number(f.source==='simulated');
+    managed+=Number(!!f.players);
+  }
+}
+const digest=hash.digest('hex');
+const maxRssKiB=process.resourceUsage().maxRSS;
+if(flags.includes('--check')){
+  const reference={
+    '2026-01-01/19/2029-06-30/background/automatic/one':'f6d7c3ded9fac4f2cb8f9551cbdbcf43c1d5ff428a7daf3b24eb4a2418305773',
+    '2026-01-01/19/2028-06-30/detailed/enabled/one':'deb53abb0d17c84ccc6df580b3b7c81b79bd6025370357478aa0fd38da1c5a2f',
+    '2026-07-01/729/2029-06-30/background/automatic/one':'11b5a11a244f8f2a763bf4443185843db5c4eec86dc7bacae26ddb65be6a97d8',
+  };
+  const expected=reference[[start,seed,through,level,management,cadence].join('/')];
+  assert(expected,'No pinned 0939534 digest for this workload');
+  assert.equal(digest,expected);
+}
+let validation;
+if(flags.includes('--validate')){
+  const before=performance.now();
+  engine.validate(state,start,settings);
+  validation={ms:Math.round(performance.now()-before),maxRssKiB:process.resourceUsage().maxRSS};
+}
+console.log(JSON.stringify({start,seed,through,level,management,cadence,competitions:packs.length,completed,fixtures,simulated,managed,
+  ms:elapsed.reduce((n,v)=>n+v,0),stepsMs:elapsed,initialHeap,finalHeap,editionJsonBytes:bytes,
+  maxRssKiB,digest,validation}));

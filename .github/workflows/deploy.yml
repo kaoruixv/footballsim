@@ -27,6 +27,7 @@ jobs:
       - run: npm run test:engine
       - run: npm run replay
       - run: npm run build
+      - run: npm run test:c5a:release
       - name: Check mobile import, reload and branch replay
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1

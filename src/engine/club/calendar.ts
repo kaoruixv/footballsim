@@ -25,6 +25,7 @@ export class Calendar {
   private readonly booked = new Set<string>()
   private readonly fixed = new Set<string>()
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
+  private readonly adjacentDates = new Map<string, [string, string, string, string]>()
   private readonly europeanDates = new Map<string,string>()
   private readonly played: Set<string>
   constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch) {
@@ -111,7 +112,10 @@ export class Calendar {
     if (recorded && !plan.score) check(date >= this.input.start, 'Pre-start schedule without result')
     if (!recorded) {
       check(date >= this.input.start, 'Cannot invent pre-start fixtures')
-      const busy=(d:string)=>[home,away].some(c=>this.fixed.has(d+'/'+c)||this.booked.has(d+'/'+c))
+      const busy=(d:string)=>{
+        const h=d+'/'+home, a=d+'/'+away
+        return this.fixed.has(h)||this.booked.has(h)||this.fixed.has(a)||this.booked.has(a)
+      }
       if (this.input.options.domesticVersion===2) {
         const latest=e.competition.startsWith('UEFA.') ? this.europeanDates :
           this.latest.get(e)??new Map<string,string>()
@@ -138,8 +142,15 @@ export class Calendar {
             const d=i?day(date,i):date
             if (d>=end) break
             if (blocked(d)) continue
-            if (busy(day(d,-1))||busy(day(d,1))) continue
-            if (gap>2 && (busy(day(d,-2))||busy(day(d,2)))) continue
+            // Many competitions test the same rest windows. Cache only dates,
+            // never bookings, within this projection.
+            let adjacent=this.adjacentDates.get(d)
+            if (!adjacent) {
+              adjacent=[day(d,-1),day(d,1),day(d,-2),day(d,2)]
+              this.adjacentDates.set(d,adjacent)
+            }
+            if (busy(adjacent[0])||busy(adjacent[1])) continue
+            if (gap>2 && (busy(adjacent[2])||busy(adjacent[3]))) continue
             available=d
             break
           }
