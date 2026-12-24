@@ -71,7 +71,7 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
     setRunning(true);
     setProblem('');
     try{
-      const w=new Worker(new URL('../engine/advance.worker.ts',import.meta.url),{type:'module'});
+      const w=new Worker(new URL('../engine/timeline.worker.ts',import.meta.url),{type:'module'});
       worker.current=w;
       const fail=(msg:string)=>{if(worker.current===w){stop();setProblem(msg)}};
       w.onerror=e=>fail(e.message||'Worker failed to load. Retry to continue.');

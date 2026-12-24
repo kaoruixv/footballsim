@@ -68,6 +68,15 @@ async function play(mode){
   await saved();
   const initial=await digest();
   root=current;
+  if(mode==='stalled') await page.addInitScript(()=>{
+    // Simulate a worker which accepts its first job but never replies.
+    const schedule=window.setTimeout.bind(window);
+    window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===120000 && typeof fn==='function' && !fn.name?250:ms,...args);
+    window.Worker=class {
+      postMessage(){window.workerStalled=true}
+      terminate(){}
+    };
+  });
   if(mode==='control') await page.addInitScript(()=>{window.Worker=undefined});
   if(mode==='fallback') await page.addInitScript(()=>{
     window.Worker=class {constructor(){throw new Error('Worker blocked')}};
@@ -89,6 +98,7 @@ async function play(mode){
     console.log(mode,String(name),timing);
     results.push(await digest());
   }
+  if(mode==='stalled') assert(await page.evaluate(()=>window.workerStalled));
   if(mode==='worker') assert(page.workers().some(worker=>worker.url().includes('timeline.worker-')));
   await page.context().close();
   return results;
@@ -96,7 +106,7 @@ async function play(mode){
 try{
   const control=await play('control');
   assert.equal(new Set(control).size,control.length);
-  for(const mode of ['worker','fallback']) assert.deepEqual(await play(mode),control,mode+' journal diverged');
+  for(const mode of ['worker','fallback','stalled']) assert.deepEqual(await play(mode),control,mode+' journal diverged');
   assert.deepEqual(errors,[]);
-  console.log('Existing qualifying save, playoffs, finals and group results matched in all three runs.');
+  console.log('Existing qualifying save, playoffs, finals and group results matched in all four runs.');
 }finally{await browser.close()}

@@ -25,7 +25,7 @@ try {
     assert.equal(anchors[id]?.length,e.EPOCH_YEARS.length,team.id)
   }
   const known=new Set(n.ALL_NATION_LIST.map(n=>n.id))
-  const playerIds=new Set(p.HISTORICAL_PLAYERS.map(player=>player.id))
+  const playerIds=new Set(p.getPlayerIndex().players.map(player=>player.id))
   for(const [i,[id,record]] of Object.entries(JSON.parse(read('historical/playerEvidence.json'))).entries()){
     const at='playerEvidence.json:'+(i+1)+' '+id
     assert(playerIds.has(id),at)
@@ -46,7 +46,7 @@ try {
       year<=(finalCapYear??Infinity)&&(i===0||year>years[i-1])),at)
   }
   const {getSquadForNation}=await server.ssrLoadModule('/src/engine/squads.ts')
-  const byPlayerId=new Map(p.HISTORICAL_PLAYERS.map(player=>[player.id,player]))
+  const byPlayerId=new Map(p.getPlayerIndex().players.map(player=>[player.id,player]))
   const {uncapped,worldCupOnly,recordedCaps}=JSON.parse(read('historical/otherInternationalEvidence.json'))
   const individualCaps=new Map()
   c.readSheet('individual-cap-sources.csv',read('../../docs/individual-cap-sources.csv'),
@@ -71,7 +71,7 @@ try {
   }
   // Release career coverage: estimated endpoints stay distinct from sourced caps,
   // and the published gap ledger must cover every open career exactly once.
-  const documented=p.HISTORICAL_PLAYERS.filter(player=>player.source!=='placeholder')
+  const documented=p.getPlayerIndex().players.filter(player=>player.source!=='placeholder')
   const closed=documented.filter(player=>player.internationalCareer?.debutYear!==undefined&&player.internationalCareer?.finalCapYear!==undefined)
   const open=documented.filter(player=>player.internationalCareer?.debutYear!==undefined&&player.internationalCareer?.finalCapYear===undefined)
   const finalOnly=documented.filter(player=>player.internationalCareer?.debutYear===undefined&&player.internationalCareer?.finalCapYear!==undefined)
@@ -116,7 +116,7 @@ try {
       assert(first && player.name===replacement && player.nationId===team && player.position===pos,at)
       assert(new URL(url).protocol==='https:' && kind===(next.startsWith('intl_')?'new':'existing'),at)
       const nation=n.ALL_NATION_LIST.find(t=>t.id===team)
-      const otherPlayers=p.HISTORICAL_PLAYERS.filter(x=>x.nationId===team && x.position===pos)
+      const otherPlayers=p.getPlayerIndex().players.filter(x=>x.nationId===team && x.position===pos)
       const isolate=target=>new Set(otherPlayers.filter(x=>x.id!==target).map(x=>team+'::'+x.name))
       assert(!roster(team,first-1).some(x=>x.id===next),at)
       assert(getSquadForNation(nation,first,undefined,{},isolate(next)).some(x=>x.id===next),at)
@@ -270,7 +270,7 @@ try {
   const argentina=n.ALL_NATION_LIST.find(team=>team.id==='argentina')
   assert(getSquadForNation(argentina,2026).some(player=>player.id==='arg_messi'))
   assert(!getSquadForNation(argentina,2027).some(player=>player.id==='arg_messi'))
-  const nationsWithDatedCareers=new Set(p.HISTORICAL_PLAYERS.filter(player=>{
+  const nationsWithDatedCareers=new Set(p.getPlayerIndex().players.filter(player=>{
     const career=player.internationalCareer
     return career&&(career.finalCapYear??player.capYears?.at(-1)??career.debutYear)>career.debutYear
   }).map(player=>player.nationId))

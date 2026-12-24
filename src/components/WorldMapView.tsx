@@ -239,6 +239,17 @@ function computeTournamentOutcomes(t: Tournament, nations: TimelineState['nation
 const W = 960;
 const H = 500;
 
+// Retain just the last projected geography across tab changes. Never cache
+// nation records, tournament results, colours or selection state.
+type GeometryCache = {
+  key:string;
+  shapes:{key:string; nationId:string; d:string; centroid:[number,number]|null}[];
+  pins:{nationId:string; x:number; y:number}[];
+  territoryLabels:Map<string,string>;
+  landPath:string;
+};
+let recentGeometry:GeometryCache|undefined;
+
 export const WorldMapView: React.FC<WorldMapViewProps> = ({
   state,
   initialTournamentId,
@@ -335,6 +346,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
   // Build dynamic GeoJSON paths for current borders (merging active unions/historical empires & splitting UK/Germany/Yemen)
   const mapShapes = useMemo(() => {
+    const key=mapYear+'/'+Boolean(state.settings.ignoreWw2Pause)+'/'+geography;
+    if(recentGeometry?.key===key) return recentGeometry;
     const topo = worldAtlasRaw as unknown as {
       type: 'Topology';
       objects: { countries: { type: 'GeometryCollection'; geometries: Array<{ type: string; arcs: number[][][]; id?: string; properties?: { name?: string } }> } };
@@ -563,7 +576,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     // omitted islands on land without drawing modern borders through old states.
     const atlasLand=(worldAtlasRaw as unknown as {objects:{land:Parameters<typeof feature>[1]}}).objects.land;
     const landPath=pathGen(feature(topo as never,atlasLand) as never) ?? '';
-    return { shapes, pins, territoryLabels, landPath };
+    return recentGeometry={ key, shapes, pins, territoryLabels, landPath };
   }, [geography, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {

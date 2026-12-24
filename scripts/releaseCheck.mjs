@@ -29,7 +29,7 @@ const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));
 assert(!chunks.some(x=>/^(ClubApp|Competition)-/.test(x.file)), 'Public build includes club UI chunks');
-assert.equal(chunks.filter(x=>x.file.startsWith('timeline.worker-')).length,1);
+assert.deepEqual(chunks.filter(x=>x.file.includes('.worker-')).map(x=>x.file.split('.worker-')[0]),['timeline']);
 for(const source of ['src/club','src/engine/club','src/engine/combinedNational.ts']){
   assert(!existsSync(source),'Private source in release: '+source);
 }

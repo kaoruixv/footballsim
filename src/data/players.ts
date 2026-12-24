@@ -55,8 +55,13 @@ export function playerIndex(files:readonly [string,string,boolean][]){
 }
 
 // Keep source order stable for merged associations and tied selection ratings.
-export const {players:HISTORICAL_PLAYERS,byNation:playersByNation}=playerIndex([
-  ['player_database.csv',base,false],
-  ['historical/worldCupSquadPlayers.csv',world,true],
-  ['historical/extraSquadPlayers.csv',extra,true],
-]);
+// The menu, map and save validation need no rosters. Parse only in a realm
+// that actually asks for a player, and only once in that realm.
+let index:ReturnType<typeof playerIndex>|undefined;
+export function getPlayerIndex(){
+  return index??=playerIndex([
+    ['player_database.csv',base,false],
+    ['historical/worldCupSquadPlayers.csv',world,true],
+    ['historical/extraSquadPlayers.csv',extra,true],
+  ]);
+}

@@ -40,22 +40,35 @@ async function send(active:Worker,task:Task){
   // freeze the page. Send new editions individually with a chance to paint.
   if(task.state && archive && archive.length>1 &&
     (task.kind==='simulate'||task.keys.filter(k=>k===null).length>1)){
-    for(const edition of archive){
+    // Send all unchanged archive headers together. A long-running save may
+    // have hundreds of these but only two new editions at a checkpoint.
+    const headers:Tournament[]=[];
+    let staged=0;
+    for(const [index,edition] of archive.entries()){
+      if(task.kind==='encode' && task.keys[index]!==null){
+        headers.push(edition);
+        continue;
+      }
       if(worker!==active) return;
       active.postMessage({kind:'edition',edition});
+      staged++;
       await new Promise(resolve=>setTimeout(resolve,0));
     }
     if(worker!==active) return;
-    active.postMessage({...task,state:{...task.state,tournaments:[]},staged:archive.length});
+    active.postMessage({...task,state:{...task.state,tournaments:headers},staged});
   }else active.postMessage(task);
 }
 
 async function request(task:Task):Promise<Reply|undefined>{
   if(unavailable || typeof Worker==='undefined') return;
   window.clearTimeout(idle);
+  let timeout:number|undefined;
   try{
     const active=getWorker();
     return await new Promise<Reply>((resolve,reject)=>{
+      // A stalled worker must never strand a save or the simulation dialog.
+      // No request can write storage until its caller receives a reply.
+      timeout=window.setTimeout(()=>reject(new Error('Worker timed out')),120000);
       active.onmessage=({data})=>resolve(data);
       active.onerror=e=>{e.preventDefault(); reject(e)};
       active.onmessageerror=reject;
@@ -67,6 +80,7 @@ async function request(task:Task):Promise<Reply|undefined>{
     release();
     unavailable=true;
   }finally{
+    window.clearTimeout(timeout);
     if(worker){
       worker.onmessage=worker.onerror=worker.onmessageerror=null;
       idle=window.setTimeout(release,120000);

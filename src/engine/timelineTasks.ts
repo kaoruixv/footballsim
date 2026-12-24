@@ -57,6 +57,7 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
 // Null entries require a new archive record. Known editions are still checked
 // for valid identity and duplicate IDs, exactly as on the synchronous save path.
 export function encodeTimeline(state:TimelineState, keys:(string|null)[]){
+  if(state.tournaments.length!==keys.length) throw new Error('Incomplete archive keys.');
   const known=new Set(state.tournaments.filter((_,i)=>keys[i]!==null));
   validateTimeline(state,t=>known.has(t));
   const additions=new Map<number,string>();

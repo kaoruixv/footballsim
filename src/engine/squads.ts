@@ -9,13 +9,14 @@ import {
   CompetitionType,
   GoalEvent,
   HistoricalPlayer,
+  Match,
   MatchStats,
   Nation,
   PlayerPosition,
   Tournament,
 } from '../types';
 import aliases from '../data/historical/internationalPlayerAliases.json';
-import {HISTORICAL_PLAYERS,playersByNation} from '../data/players';
+import {getPlayerIndex} from '../data/players';
 import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
 
@@ -52,6 +53,35 @@ function isWithinCareer(player: HistoricalPlayer, year: number): boolean {
   return !player.worldCupOnly && !player.uncapped && year >= careerStart(player) && year <= careerEnd(player);
 }
 
+// Completed editions are immutable snapshots. A corrected result produces
+// a new object. Index actual fixture years (including spillovers and replays)
+// without changing their iteration order or retaining old timelines.
+const archivedMatches = new WeakMap<Tournament,Map<number, Match[]>>();
+function ratingMatches(t:Tournament,year:number){
+  const cached=archivedMatches.get(t);
+  if(cached) return cached.get(year)??[];
+  const allMatches = [
+    ...(t.qualificationZones ?? []).flatMap((z) => [
+      ...(z.completedRounds ?? []).flatMap((r) => r.groups.flatMap((g) => g.matches)),
+      ...z.groups.flatMap((g) => g.matches),
+    ]),
+    ...(t.playoffMatches ?? []),
+    ...(t.firstStageGroups ?? []).flatMap((g) => g.matches),
+    ...t.groups.flatMap((g) => g.matches),
+    ...t.knockoutMatches,
+  ].flatMap(m=>m.replay?[m,m.replay]:[m]);
+  if(t.status!=='FINISHED') return allMatches;
+  const years=new Map<number,Match[]>();
+  for(const match of allMatches){
+    const y=match.matchYear??t.year;
+    const list=years.get(y);
+    if(list) list.push(match);
+    else years.set(y,[match]);
+  }
+  archivedMatches.set(t,years);
+  return years.get(year)??[];
+}
+
 export function computeAnnualPlayerRatingUpdates(
   tournaments: Tournament[],
   year: number,
@@ -65,17 +95,7 @@ export function computeAnnualPlayerRatingUpdates(
   };
 
   for (const t of tournaments) {
-    const allMatches = [
-      ...(t.qualificationZones ?? []).flatMap((z) => [
-        ...(z.completedRounds ?? []).flatMap((r) => r.groups.flatMap((g) => g.matches)),
-        ...z.groups.flatMap((g) => g.matches),
-      ]),
-      ...(t.playoffMatches ?? []),
-      ...(t.firstStageGroups ?? []).flatMap((g) => g.matches),
-      ...t.groups.flatMap((g) => g.matches),
-      ...t.knockoutMatches,
-    ].flatMap(m=>m.replay?[m,m.replay]:[m]);
-    for (const m of allMatches) {
+    for (const m of ratingMatches(t,year)) {
       if (!m.played || m.sharedFrom || (m.matchYear ?? t.year) !== year) continue;
       for (const g of m.goals ?? []) {
         if(g.isOwnGoal) continue;
@@ -89,7 +109,7 @@ export function computeAnnualPlayerRatingUpdates(
   }
 
   const nextOffsets: Record<string, number> = { ...prevOffsets };
-  for (const hp of HISTORICAL_PLAYERS) {
+  for (const hp of getPlayerIndex().players) {
     if (!isWithinCareer(hp, year)) continue;
     const key = `${hp.nationId}::${hp.name.trim().toLowerCase()}`;
     const perf = (perfByKey.get(hp.id)??0)+(perfByKey.get(key)??0);
@@ -155,12 +175,14 @@ const TARGET_QUOTAS: Record<PlayerPosition, number> = {
 export const olympicCutoff=(year:number)=>year===1992?'1969-08-01':String((year===2021?2020:year)-23)+'-01-01';
 
 // Keep source-order ties stable even for unions that list one member twice.
-const playerOrder=new Map(HISTORICAL_PLAYERS.map((player,i)=>[player,i]));
+let playerOrder:Map<HistoricalPlayer,number>|undefined;
 function playerPool(nation:Nation){
+  const {players,byNation:playersByNation}=getPlayerIndex();
   if(!nation.constituentIds?.length) return playersByNation.get(nation.id) ?? [];
+  const order=playerOrder??=new Map(players.map((player,i)=>[player,i]));
   const members=new Set([nation.id,...nation.constituentIds]);
   return Array.from(members).flatMap(id=>playersByNation.get(id)??[])
-    .sort((a,b)=>playerOrder.get(a)!-playerOrder.get(b)!);
+    .sort((a,b)=>order.get(a)!-order.get(b)!);
 }
 
 // Cache the ordered candidates only. Build a fresh squad using the caller's

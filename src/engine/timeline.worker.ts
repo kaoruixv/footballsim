@@ -1,3 +1,4 @@
+import {handleSeason,type SeasonRequest} from './advance.worker';
 import type {TimelineState, Tournament} from '../types';
 import {encodeTimeline, simulateTimeline, type Task, type Reply} from './timelineTasks';
 
@@ -26,14 +27,24 @@ function run(task:Task):Reply {
 
 let staged:Tournament[]=[];
 type Message = (Task & {staged?:number}) | {kind:'edition'; edition:Tournament};
-self.onmessage=({data}:MessageEvent<Message>)=>{
+self.onmessage=({data}:MessageEvent<Message|SeasonRequest>)=>{
+  // Separate worker instances share a single cached script and historical data.
+  if(!('kind' in data)) return handleSeason(data);
   if(data.kind==='edition'){
     staged.push(data.edition);
     return;
   }
   try {
     if(staged.length!==(data.staged??0)) throw new Error('Incomplete tournament transfer.');
-    if(data.staged && data.state) data.state.tournaments=staged;
+    if(data.staged && data.state){
+      if(data.kind==='simulate') data.state.tournaments=staged;
+      else {
+        const headers=data.state.tournaments;
+        let old=0, fresh=0;
+        data.state.tournaments=data.keys.map(key=>key===null?staged[fresh++]:headers[old++]);
+        if(old!==headers.length || fresh!==staged.length) throw new Error('Invalid archive transfer.');
+      }
+    }
     staged=[];
     self.postMessage(run(data));
   }

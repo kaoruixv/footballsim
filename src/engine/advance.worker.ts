@@ -4,13 +4,14 @@ import {advanceSeason} from './calendarAdvance';
 let timeline:TimelineState;
 // This worker owns its random stream. Restarting an uncommitted season
 // consumes the same sequence without changing the interactive simulator.
-self.onmessage=({data})=>{
+export type SeasonRequest={initial:TimelineState}|{edition:string}|{advance:true};
+export function handleSeason(data:SeasonRequest){
   try {
-    if(data.initial){
+    if('initial' in data){
       timeline=data.initial;
       return;
     }
-    if(data.edition){timeline.tournaments.push(JSON.parse(data.edition));return}
+    if('edition' in data){timeline.tournaments.push(JSON.parse(data.edition));return}
     const before=timeline.tournaments.length;
     let lastUpdate=0;
     timeline=advanceSeason(timeline,(activity,played)=>{
