@@ -283,5 +283,22 @@ try{
     }
     paths++
   }
+  // Returning players can displace generated slots in the current squad.
+  // An earlier fixture must keep its recorded keeper and outfield player IDs.
+  const {getSquadForNation}=await load('engine/squads')
+  const sides=['italy','france']
+  const displaced=id=>getSquadForNation(nations[id],2024,'EUROS').find(p=>p.position==='MF').id
+  const lineups=Object.fromEntries(sides.map(id=>[id,[
+    {name:'Recorded keeper',playerId:displaced(id),on:0,keeperFrom:0},
+    {name:'Recorded substitute',playerId:id+'-sub',on:74},
+    {name:'Replaced player',playerId:id+'-off',on:0,off:74},
+  ]]))
+  const [tied]=s.resolveFinalsGroupPlayoffs([{name:'Group A',nationIds:sides,matches:[
+    {id:'last',matchday:3,homeId:sides[0],awayId:sides[1],played:true,homeScore:0,awayScore:0,stats:{lineups}}
+  ]}],{type:'EUROS',year:2024},nations,wc26.settings)
+  for(const pool of tied.rankingShootout.pools){
+    assert.equal(pool.keeperId,displaced(pool.teamId))
+    assert.deepEqual(pool.order.sort(),[displaced(pool.teamId),pool.teamId+'-sub'].sort())
+  }
   console.log({paths})
 }finally{Math.random=original;await server.close()}

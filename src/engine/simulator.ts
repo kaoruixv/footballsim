@@ -10674,12 +10674,16 @@ export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournam
           const squad=getSquadForNation(nations[id],m.matchYear??t.year,t.type);
           const appearances=m.stats?.lineups?.[id];
           if(!appearances?.length)return squad; // A legacy score may have no lineup.
-          const players=appearances.filter(a=>a.off==null).map(a=>{
-            const known=squad.find(p=>p.id===a.playerId)??squad.find(p=>p.name===a.name);
-            return known??{id:a.playerId??id+'::'+a.name,name:a.name,position:'MF' as const,rating:65,isReal:false};
+          // Suspensions can shift generated squad slots. Keep the actual final
+          // lineup's names, identities and keeper when resolving a group tie.
+          const active = appearances.filter(a => a.off == null);
+          const keeper = active.find(a => a.keeperFrom != null);
+          const players = active.map(a => {
+            const known = squad.find(p => p.name === a.name);
+            const position = a === keeper ? 'GK' : keeper && known?.position === 'GK' ? 'MF' : known?.position ?? 'MF';
+            return { id: a.playerId ?? known?.id ?? id+'::'+a.name, name: a.name,
+              position, rating: known?.rating ?? 65, isReal: known?.isReal ?? false };
           });
-          const keeper=appearances.find(a=>a.keeperFrom!=null&&a.off==null);
-          if(keeper)return players.map(p=>p.name===keeper.name?{...p,position:'GK' as const}:p);
           if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
           return players;
         });
