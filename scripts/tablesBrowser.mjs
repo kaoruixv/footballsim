@@ -8,6 +8,7 @@ const errors=[]
 const path=process.env.QA_DIR||'/private/tmp'
 try{
   const p=await browser.newPage({viewport:{width:1440,height:980}})
+  await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(6000)
   const button=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first()

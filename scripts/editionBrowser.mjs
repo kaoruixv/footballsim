@@ -5,6 +5,7 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
 const server=await preview({preview:{host:'127.0.0.1',port:8779,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const p=await browser.newPage({viewport:{width:1440,height:940}})
+await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
 const errors=[]
 p.setDefaultTimeout(9000)
 p.on('pageerror',e=>errors.push(e.message))

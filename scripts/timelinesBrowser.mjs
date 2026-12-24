@@ -15,6 +15,7 @@ try{
 const server=await preview({preview:{host:'127.0.0.1',port:8794,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const context=await browser.newContext({viewport:{width:1360,height:940}})
+await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
 const p=await context.newPage()
 const errors=[]
 context.on('weberror',e=>errors.push(e.error().message))

@@ -52,6 +52,7 @@ const errors=[]
 async function open(w=1440,script){
 if(p) await p.context().close()
 p=await (await browser.newContext({viewport:{width:w,height:900},isMobile:w<500,hasTouch:w<500})).newPage();p.setDefaultTimeout(20000)
+await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
 p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)})
 if(script) await p.addInitScript(script)
 await p.goto(url,{waitUntil:'domcontentloaded'})

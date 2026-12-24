@@ -8,6 +8,7 @@ const errors=[]
 try{
  for(const year of [2026,2027]){
   const p=await browser.newPage({viewport:{width:1440,height:940}})
+  await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   p.setDefaultTimeout(15000)
   p.on('pageerror',e=>errors.push(e.message))
   const button=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first()

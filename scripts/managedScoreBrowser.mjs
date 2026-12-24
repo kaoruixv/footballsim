@@ -152,7 +152,13 @@ async function edit(scenario,width){
     // The seeded semifinal can go to extra time. The replacement score
     // is a regulation win, so clear the separate 90-minute score first.
     const extra=page.getByLabel('Enter the 90-minute score separately');
-    const hadExtra=await extra.isVisible()&&await extra.isChecked();
+    // The editor initializes the regulation fields after the tile click.
+    // Wait for that state before editing a result decided in extra time.
+    const hadExtra=!!target.wentToExtraTime&&!!target.regulation;
+    if(hadExtra){
+      await page.getByLabel('At 90 minutes home',{exact:true}).waitFor();
+      assert(await extra.isChecked());
+    }
     await page.getByLabel('Home Score',{exact:true}).fill(String(scenario.score[0]));
     await page.getByLabel('Away Score',{exact:true}).fill(String(scenario.score[1]));
     if(hadExtra){

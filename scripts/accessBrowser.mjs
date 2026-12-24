@@ -9,6 +9,7 @@ const url='http://127.0.0.1:8775/'
 const errors=[]
 const page=async options=>{
   const p=await browser.newPage(options)
+  await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   p.setDefaultTimeout(10000)
   p.on('pageerror',e=>errors.push(e.message))
   return p

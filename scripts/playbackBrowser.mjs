@@ -7,6 +7,7 @@ const errors=[]
 const path=process.env.QA_DIR||'/private/tmp'
 try{
   const p=await browser.newPage({viewport:{width:1440,height:980}})
+  await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(6000)
   const button=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first()
@@ -115,6 +116,7 @@ try{
   await p.getByText(/Pacific Rising/i).first().waitFor()
   console.log('Both palettes, 1928 BHC and Danzig, help and scenario launch passed')
   const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  await phone.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   phone.setDefaultTimeout(7000)
   phone.on('pageerror',e=>errors.push(e.message))
   await phone.goto('http://127.0.0.1:8768/')
@@ -125,6 +127,7 @@ try{
   await phone.locator('.standings .help-term').filter({hasText:/^Pts$/}).first().tap()
   await phone.getByRole('tooltip').waitFor()
   await tap('Sim Group A')
+  await phone.getByRole('button',{name:'Sim Group A',exact:true}).waitFor({state:'detached'})
   await phone.getByRole('button',{name:'Sim Group B',exact:true}).waitFor()
   await phone.screenshot({path:path+'/group-mobile.png'})
   assert.equal(await phone.getByRole('button',{name:'Sim Group A',exact:true}).count(),0)
