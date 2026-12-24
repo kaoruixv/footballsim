@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.8.0';
+export const CURRENT_APP_VERSION = 'Beta 0.8.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.8.1',date:'Dec 2026',title:'Qualifying and the finals draw',highlights:[
+    {tag:'FIX',text:'After qualifying, finals draws and redraws seed the teams that earned a place. Skipping qualifying still lets you play the historical draw.'},
+    {tag:'UI',text:'Open Qualified teams to see who has secured a place in the finals and how they qualified.'},
+  ]},
   {version:'Beta 0.8.0',date:'Dec 2026',title:'International football and alternate histories',highlights:[
     {tag:'FIX',text:'Score changes recalculate dependent fixtures, standings, ratings and discipline without discarding unrelated scores. Annual advancement completes saved competitions without replaying completed matches.'},
     {tag:'UI',text:'Fork and compare independent national timelines, optionally manage squads and tactics, and build competitions in the Workshop.'},

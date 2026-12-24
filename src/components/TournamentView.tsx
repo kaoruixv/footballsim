@@ -67,6 +67,7 @@ import {
   COMPETITION_META,
   competitionSupportsQualifiersInYear,
   computeGroupStandings,
+  groupClinchCheck,
   afcThirdRoundEntrants, placeRows, is1990RunnerComparison,
   computeNormalizedPlaceRanking,
   extractZoneSlotOutcomes,
@@ -115,6 +116,7 @@ import { CompetitionFormatNotice } from './CompetitionFormatNotice';
 import { competitionMode, savedFormat } from '../engine/competitionFormats';
 import { MatchPlayback } from './MatchPlayback';
 import { MatchCard } from './MatchCard';
+import { QualifiedTeams } from './QualifiedTeams';
 import { NationFlag } from './NationFlag';
 import { KnockoutTiesTable } from './KnockoutTiesTable';
 
@@ -161,7 +163,6 @@ interface TournamentViewProps {
   onExportDecisionBranch: (zoneIndex: number) => void;
   onSetFixtureCancellation: (zoneIndex: number, key: string, cancel: boolean) => void;
   onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
-  onSetFinalDraw:(enabled:boolean)=>void;
   onConfigureRound:(index:number,round:number,historical:boolean,start:boolean)=>void;
   onAdvanceQualZoneRound: (zoneIndex: number) => void;
   onSimQualZone: (zoneIndex: number) => void;
@@ -522,7 +523,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onExportDecisionBranch,
   onSetFixtureCancellation,
   onSetPlayoffDecision,
-  onSetFinalDraw,
   onConfigureRound,
   onAdvanceQualZoneRound,
   onSimQualZone,
@@ -1503,8 +1503,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   saveFormat(selectedComp,state.currentYear,mode);
                   if(e.target.checked && curatedQual){setWithQualifications(true);setSkipHistoricalYear(undefined);}
                 }}/>
-                Use historical draws
-                <span className="text-xs text-muted">{curatedQual && curatedFinals?'Qualifiers and finals available':curatedQual?'Qualifiers only':'Finals only'}</span>
+                {useQualsNow ? 'Use historical draws for qualifying' : 'Use historical draws'}
+                <span className="text-xs text-muted">{useQualsNow ? 'Finals are drawn from the teams that qualify.' : curatedQual && curatedFinals ? 'Qualifiers and finals available' : curatedQual ? 'Qualifiers only' : 'Finals only'}</span>
               </label>
             )}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
@@ -2398,7 +2398,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </span>
               {t.drawMode === 'HISTORICAL_DRAW' && (
                 <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-ink">
-                  Historical Draw
+                  {t.hasQualifications ? 'Historical qualifying draw' : 'Historical Draw'}
                 </span>
               )}
               {(t.autoQualifiedIds?.length ?? 0) > 0 && (
@@ -2738,10 +2738,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
                 Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
               </button>}
-            {t.drawMode==='HISTORICAL_DRAW' && getHistoricalFinalsDraw(t.type,t.year) && <label className="fm-control">
-              <input type="checkbox" checked={t.useRecordedFinals ?? (t.type==='WORLD_CUP' && [1934,1938].includes(t.year))}
-                onChange={e=>onSetFinalDraw(e.target.checked)}/> Use historical finals draw after qualifying
-            </label>}
             {activeZone && t.drawMode==='HISTORICAL_DRAW' && stageOptions(activeZone,t.year).map(round=>{
               const historical=activeZone.historicalDraws?.[round] ?? (activeZone.zoneStageType!=='AFC_WC_32' || round!==3);
               return <div key={round} className="fm-control">
@@ -2799,6 +2795,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </button>
           </div>
         )}
+
+        {t.hasQualifications && <QualifiedTeams key={t.id} tournament={t} nations={nations} />}
 
         {/* Live Tournament Pulse Strip */}
         <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-line pt-2.5 text-[11px] text-muted">
@@ -3576,22 +3574,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     const groupDone = group.matches.every((m) => m.played);
                     const ptsPerWin = getEraCompetitionRules(t.type, t.year, zone.confederation).pointsPerWin;
-                    const maxPtsByTeam = new Map<string, number>();
-                    for (const row of standings) {
-                      const rem = group.matches.filter(
-                        (m) => !m.played && (m.homeId === row.nationId || m.awayId === row.nationId)
-                      ).length;
-                      maxPtsByTeam.set(row.nationId, row.points + rem * ptsPerWin);
-                    }
-                    const isClinchedForTop = (nationId: string, idx: number, cutoff: number): boolean => {
-                      if (idx >= cutoff) return false;
-                      if (groupDone) return true;
-                      const myPts = standings[idx]?.points ?? 0;
-                      const challengers = standings.filter(
-                        (o, j) => j !== idx && (maxPtsByTeam.get(o.nationId) ?? 0) >= myPts
-                      ).length;
-                      return challengers < cutoff;
-                    };
+                    const isClinchedForTop = groupClinchCheck(group, standings, ptsPerWin);
 
                     const bestRunnerUpSlots = isBestRunnerUpFormat ? directCount % gCount : 0;
                     const bestRunnerUpSet = new Set<string>();
@@ -3707,7 +3690,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       const inQualSpot =
                         !afcMixedRound && !inspectedEntry && qualSet.size > 0
                           ? qualSet.has(nationId)
-                          : isClinchedForTop(nationId, idx, groupDirectCutoff);
+                          : isClinchedForTop(idx, groupDirectCutoff);
                       if (inQualSpot) {
                         return {
                           kind: 'DIRECT',
@@ -3719,7 +3702,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       if (
                         groupPlayoffCutoff > groupDirectCutoff &&
                         idx >= groupDirectCutoff &&
-                        isClinchedForTop(nationId, idx, groupPlayoffCutoff)
+                        isClinchedForTop(idx, groupPlayoffCutoff)
                       ) {
                         if (isBestRunnerUpFormat) {
                           if (allZoneGroupsDone) {
@@ -3740,7 +3723,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       if (
                         groupIcCutoff > groupPlayoffCutoff &&
                         idx >= groupPlayoffCutoff &&
-                        isClinchedForTop(nationId, idx, groupIcCutoff)
+                        isClinchedForTop(idx, groupIcCutoff)
                       ) {
                         return { kind: 'BUBBLE', label: 'Inter-confederation play-offs' };
                       }
@@ -4250,7 +4233,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
               {showFinalsPots && t.finalsDrawPots && (
-                <PotGrid method={t.finalsDrawMethodLabel} original={getHistoricalFinalsDraw(t.type,t.year)?.pots} pots={t.finalsDrawPots} state={state} year={t.year}/>
+                <PotGrid method={t.finalsDrawMethodLabel} original={t.hasQualifications ? undefined : getHistoricalFinalsDraw(t.type,t.year)?.pots} pots={t.finalsDrawPots} state={state} year={t.year}/>
               )}
             </div>
           )}

@@ -188,31 +188,74 @@ try{
     const template=draws.getHistoricalFinalsDraw('WORLD_CUP',year).groups.map(g=>g.nationIds)
     assert.equal(s.fitRecordedGroups(template,template.flat(),state(year).nations,'WORLD_CUP',year)?.size,0,String(year))
   }
-  let paths=0,alternatives=0
-  for(const {competition:type,year} of draws.getAllCuratedQualifyingDraws()){
-    const record=draws.getHistoricalFinalsDraw(type,year)
-    if(!record?.groups.length) continue
-    const universe=start(type,year,[],true)
-    universe.activeTournament.useRecordedFinals=true
-    const t=finish(universe)
-    paths++
-    if(!t.finalsDrawMethodLabel?.startsWith('Historical finals groups')){
-      alternatives++
-      console.log(type,year,t.finalsDrawMethodLabel)
-      assert(t.finalsDrawMethodLabel?.startsWith('Alternative draw'),type+' '+year)
-      continue
+  const {qualifiedTeams}=await load('engine/qualifiedTeams')
+  const wc26=start('WORLD_CUP',2026,[],true)
+  let draw=wc26.activeTournament, nations=wc26.nations
+  const confirmed=()=>qualifiedTeams(draw,nations).map(r=>r.nationId)
+  const play=cmd=>({updatedTournament:draw,updatedNations:nations}=s.runFixtures(draw,nations,wc26.settings,cmd))
+  assert.deepEqual(confirmed().sort(),['canada','mexico','usa'])
+  const uefa=draw.qualificationZones.findIndex(z=>z.confederation==='UEFA')
+  const afc=draw.qualificationZones.findIndex(z=>z.confederation==='AFC')
+  play({mode:'group',zone:afc,group:0})
+  assert.equal(confirmed().length,3,'AFC preliminary winner only advances a round')
+  play({mode:'group',zone:uefa,group:0})
+  const winner=s.computeGroupStandings(draw.qualificationZones[uefa].groups[0],nations,2026,'WORLD_CUP','UEFA')[0].nationId
+  assert.equal(confirmed().length,4)
+  assert(confirmed().includes(winner))
+  play({mode:'zone',zone:uefa})
+  assert.equal(confirmed().length,15)
+  play({mode:'all'})
+  assert.equal(confirmed().length,46)
+  draw=s.drawQualificationPlayoffs(draw,nations)
+  play({mode:'round'})
+  assert.equal(confirmed().length,46,'playoff semifinals do not award finals places')
+  play({mode:'round'})
+  assert.equal(confirmed().length,48)
+  const field=confirmed().sort()
+  draw=s.finalizeQualificationsAndDrawFinals({...draw,useRecordedFinals:true},nations)
+  for(const cup of [draw,s.redrawFinalsGroups(draw,nations).updatedTournament]){
+    assert.deepEqual(cup.groups.flatMap(g=>g.nationIds).sort(),field)
+    assert.deepEqual(cup.finalsDrawPots.flatMap(p=>p.nationIds).sort(),field)
+    assert(cup.finalsDrawPots.every(p=>p.seedMetricLabel && p.nationIds.length===12))
+    for(const g of cup.groups)for(const p of cup.finalsDrawPots)
+      assert.equal(g.nationIds.filter(id=>p.nationIds.includes(id)).length,1)
+    assert.deepEqual(qualifiedTeams(cup,nations).map(r=>r.nationId).sort(),field)
+  }
+  // Reproduce an alternate field with Italy qualifying in Jordan's place.
+  const actual=draws.getHistoricalFinalsDraw('WORLD_CUP',2026).groups.flatMap(g=>g.nationIds)
+  const alternate=actual.map(id=>id==='jordan'?'italy':id)
+  const testNations={...wc26.nations,italy:{...wc26.nations.italy,elo:2500}}
+  for(const drawMode of ['HISTORICAL_POTS','HISTORICAL_DRAW']){
+    const cup=s.finalizeQualificationsAndDrawFinals({...wc26.activeTournament,drawMode,
+      playoffSlots:0,playoffPhase:'NONE',useRecordedFinals:true,
+      qualificationZones:[{id:'direct',name:'Direct',slots:45,groups:[],qualifiedIds:[],
+        lockedQualifiedIds:alternate.filter(id=>!wc26.activeTournament.hostIds.includes(id))}]},testNations)
+    for(const result of [cup,s.redrawFinalsGroups(cup,testNations).updatedTournament]){
+      assert(result.finalsDrawPots[0].nationIds.includes('italy'))
+      assert.deepEqual(result.groups.flatMap(g=>g.nationIds).sort(),[...alternate].sort())
     }
+  }
+  console.log('Live qualification, playoffs and seeded redraw passed')
+  let paths=0
+  for(const {competition:type,year} of draws.getAllCuratedQualifyingDraws()){
+    const universe=start(type,year,[],true)
+    universe.activeTournament.useRecordedFinals=true // legacy save
+    const t=finish(universe)
+    assert.equal(t.useRecordedFinals,false,t.name)
+    assert.doesNotMatch(t.finalsDrawMethodLabel,/Historical finals|Historical knockout|replacement/i)
     const pools=t.firstStageGroups??t.groups
-    for(const [i,group] of pools.entries()){
-      for(const id of record.groups[i].nationIds.filter(id=>t.participantIds.includes(id))) assert(group.nationIds.includes(id),type+' '+year+' '+id)
-      for(const [j,id] of group.nationIds.entries()){
-        assert(!group.nationIds.slice(j+1).some(other=>s.areTeamsDrawRestricted(id,other,year)))
+    if(pools.length){
+      assert.deepEqual(pools.flatMap(g=>g.nationIds).sort(),[...t.participantIds].sort(),t.name)
+      assert(t.finalsDrawPots.every(p=>p.seedMetricLabel),t.name)
+      for(const {nationIds:ids} of pools)for(const [i,id] of ids.entries()){
+        assert(!ids.slice(i+1).some(other=>s.areTeamsDrawRestricted(id,other,year)),t.name)
         if(type==='WORLD_CUP'&&year>=1982){
           const conf=x=>x==='australia'&&year===2006?'OFC':s.getEffectiveConfederation(universe.nations[x],year)
-          assert(group.nationIds.filter(x=>conf(x)===conf(id)).length<=(conf(id)==='UEFA'?(year<=1994?3:2):1))
+          assert(ids.filter(x=>conf(x)===conf(id)).length<=(conf(id)==='UEFA'?(year<=1994?3:2):1),t.name)
         }
       }
     }
+    paths++
   }
-  console.log({paths,alternatives})
+  console.log({paths})
 }finally{Math.random=original;await server.close()}
