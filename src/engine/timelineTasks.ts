@@ -1,0 +1,76 @@
+import type {CompetitionType, DrawMode, HostVoteResult, TimelineState, TournamentSize} from '../types';
+import {validateTimeline} from '../save/validate';
+import {processEventsUpToYear, simulateBackgroundYears, simulateCalendarYear} from './calendarAdvance';
+import {changeResult} from './matchChanges';
+import type {FixedResult} from './resultRules';
+import {runCommand} from './simulationContext';
+import {runFullTournamentInstant, type FixtureCommand} from './simulator';
+import {applyFixture, recordEdition} from './timelineCommands';
+
+export type Simulation =
+  | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'>}
+  | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean}
+  | {kind:'advance'; year:number}
+  | {kind:'skip'; year:number}
+  | {kind:'instant'; type:CompetitionType; hosts?:string|string[]; size?:TournamentSize|'AUTO';
+      qualifying:boolean; vote?:HostVoteResult; draw:DrawMode; guests?:string[]};
+
+export type Outcome = {state:TimelineState; playedCount:number; notice?:string};
+
+// Use the same transaction and random stream in the worker and offline fallback.
+// Only a completed command is published. A no-op must keep the original reference.
+export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
+  let playedCount=0;
+  let notice:string|undefined;
+  let state:TimelineState;
+  if(job.kind==='fixtures'){
+    ({state,playedCount}=applyFixture(input,job.command));
+  }else{
+    state=runCommand(input,prev=>{
+      if(job.kind==='edit') return changeResult(prev,job.id,job.result,job.regenerate);
+      if(job.kind==='advance'){
+        let next=prev;
+        while(next.currentYear<job.year) next=simulateCalendarYear(next,true);
+        return next;
+      }
+      if(job.kind==='skip'){
+        const skipped=simulateBackgroundYears(prev,prev.currentYear,job.year-1);
+        return processEventsUpToYear({...skipped,currentYear:job.year},job.year);
+      }
+      const world=processEventsUpToYear(prev,prev.currentYear);
+      const recent=world.tournaments.slice(-4).map(t=>t.hostId);
+      const result=runFullTournamentInstant(world.currentYear,job.type,world.nations,world.settings,
+        job.hosts,job.qualifying,recent,job.draw,job.size,job.guests,world.tournaments,undefined,job.vote);
+      if(!result){
+        notice='Not enough active nations for this competition.';
+        return world;
+      }
+      notice=result.tournament.year+': '+result.tournament.headline;
+      return recordEdition({...world,customStadiums:result.allCustomStadiums,activeTournament:null},
+        result.tournament,result.updatedNations);
+    });
+  }
+  if(input.forward && state!==input) state={...state,forward:undefined};
+  return {state,playedCount,notice};
+}
+
+// Null entries require a new archive record. Known editions are still checked
+// for valid identity and duplicate IDs, exactly as on the synchronous save path.
+export function encodeTimeline(state:TimelineState, keys:(string|null)[]){
+  const known=new Set(state.tournaments.filter((_,i)=>keys[i]!==null));
+  validateTimeline(state,t=>known.has(t));
+  const additions=new Map<number,string>();
+  state.tournaments.forEach((t,i)=>{
+    if(keys[i]===null) additions.set(i,JSON.stringify(t));
+  });
+  return {body:JSON.stringify({...state,tournaments:undefined}),additions};
+}
+
+export type SaveData = ReturnType<typeof encodeTimeline>;
+export type Task =
+  | {kind:'simulate'; job:Simulation; state?:TimelineState; prefix:number}
+  | {kind:'encode'; state?:TimelineState; keys:(string|null)[]};
+export type Reply =
+  | {kind:'simulated'; outcome:Outcome; unchanged:boolean}
+  | {kind:'encoded'; save:SaveData}
+  | {kind:'error'; message:string};

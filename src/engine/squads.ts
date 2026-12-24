@@ -1,5 +1,5 @@
 import {possessionShift} from './management'
-import {onPitch, buildLineup, addExtra, type MatchLineup} from './lineups'
+import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
 import {estimatedXg, possession as possessionShare} from './metrics';
@@ -34,20 +34,22 @@ export function setActivePlayerRatingOffsets(offsets: Record<string, number> = {
   activePlayerRatingOffsets = offsets;
 }
 
-// A recorded appearance can predate the estimated window without proving a debut.
+// If the debut is unknown, bound selection by recorded appearances without claiming a debut.
 function careerStart(player: HistoricalPlayer): number {
-  return player.internationalCareer?.debutYear ?? Math.min(player.eraStart, player.capYears?.[0] ?? player.eraStart);
+  return player.internationalCareer?.debutYear ?? player.capYears?.[0] ?? player.eraStart;
 }
 
 function careerEnd(player: HistoricalPlayer): number {
-  return player.internationalCareer?.finalCapYear ?? Math.max(
+  if (player.internationalCareer?.finalCapYear !== undefined) return player.internationalCareer.finalCapYear;
+  if (!player.internationalCareer?.debutYear && player.capYears?.length) return player.capYears.at(-1)!;
+  return Math.max(
     player.eraEnd, player.internationalCareer?.debutYear ?? player.eraStart,
     player.capYears?.at(-1) ?? player.eraEnd,
   );
 }
 
 function isWithinCareer(player: HistoricalPlayer, year: number): boolean {
-  return !player.uncapped && year >= careerStart(player) && year <= careerEnd(player);
+  return !player.worldCupOnly && !player.uncapped && year >= careerStart(player) && year <= careerEnd(player);
 }
 
 export function computeAnnualPlayerRatingUpdates(
@@ -161,13 +163,13 @@ function playerPool(nation:Nation){
     .sort((a,b)=>playerOrder.get(a)!-playerOrder.get(b)!);
 }
 
-export function getSquadForNation(
-  nation: Nation,
-  year: number,
-  competitionType?: CompetitionType,
-  ratingOffsets: Record<string, number> = getActivePlayerRatingOffsets(),
-  suspendedKeys?: Set<string>
-): ActivePlayer[] {
+// Cache the ordered candidates only. Build a fresh squad using the caller's
+// suspensions, ratings, Olympic rules and generated replacements each time.
+const candidates = new Map<string, {eligible: HistoricalPlayer[]; identities: Map<string, string[]>}>();
+function squadCandidates(nation: Nation, year: number, competitionType?: CompetitionType) {
+  const key = JSON.stringify([nation.id, nation.constituentIds, year, competitionType]);
+  const cached = candidates.get(key);
+  if (cached) return cached;
   const nationPool=playerPool(nation);
   const worldCupSquad=(p:HistoricalPlayer)=>p.observations?.[year];
   const capped=(p:HistoricalPlayer)=>p.capYears?.includes(year) ||
@@ -175,25 +177,52 @@ export function getSquadForNation(
   const rosterEvidence=(p:HistoricalPlayer)=>(competitionType==='WORLD_CUP'&&worldCupSquad(p)?2:0)+
     (competitionType!=='OLYMPICS'&&capped(p)?1:0);
   // Olympic selection has its own age and amateur rules. Senior caps do not bound it.
-  const available=(p:HistoricalPlayer)=>competitionType==='OLYMPICS'
-    ? p.eraStart<=year && year<=p.eraEnd
-    : isWithinCareer(p,year) || (competitionType==='WORLD_CUP' && worldCupSquad(p));
-  // A suspension applies to every spelling of the same player, including World Cup IDs.
-  const suspendedIds = new Set<string>();
-  if (suspendedKeys?.size) {
-    for (const p of nationPool) {
-      if (suspendedKeys.has(nation.id+'::'+p.name) || suspendedKeys.has(p.nationId+'::'+p.name)) {
-        suspendedIds.add(playerAliases.get(p.id) ?? p.id);
-      }
-    }
-  }
-  const matchingRealRaw=nationPool.filter(p=>
+  const available=(p:HistoricalPlayer)=>{
+    if (competitionType==='WORLD_CUP' && worldCupSquad(p)) return true;
+    if (competitionType==='OLYMPICS') return !p.worldCupOnly && p.eraStart<=year && year<=p.eraEnd;
+    return isWithinCareer(p,year);
+  };
+  const eligible=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
-    available(p) &&
-    (!suspendedIds.size || !suspendedIds.has(playerAliases.get(p.id) ?? p.id))
+    available(p)
   ).sort((a,b)=>Number(b.source!=='placeholder')-Number(a.source!=='placeholder') ||
     rosterEvidence(b)-rosterEvidence(a) ||
     computeCareerCurveRating(b,year)-computeCareerCurveRating(a,year));
+  const identities = new Map<string, string[]>();
+  for (const p of nationPool) {
+    const id = playerAliases.get(p.id) ?? p.id;
+    for (const team of p.nationId === nation.id ? [nation.id] : [nation.id, p.nationId]) {
+      const name = team + '::' + p.name;
+      const ids = identities.get(name);
+      if (ids) ids.push(id);
+      else identities.set(name, [id]);
+    }
+  }
+  const result = {eligible, identities};
+  if (candidates.size >= 768) candidates.clear();
+  candidates.set(key, result);
+  return result;
+}
+
+export function getSquadForNation(
+  nation: Nation,
+  year: number,
+  competitionType?: CompetitionType,
+  ratingOffsets: Record<string, number> = getActivePlayerRatingOffsets(),
+  suspendedKeys?: Set<string>
+): ActivePlayer[] {
+  const worldCupSquad=(p:HistoricalPlayer)=>p.observations?.[year];
+  const capped=(p:HistoricalPlayer)=>p.capYears?.includes(year) ||
+    p.internationalCareer?.debutYear===year || p.internationalCareer?.finalCapYear===year;
+  const {eligible, identities} = squadCandidates(nation, year, competitionType);
+  // Include aliases even when a suspended spelling falls outside this year's pool.
+  const suspendedIds = new Set<string>();
+  for (const key of suspendedKeys ?? []) {
+    for (const id of identities.get(key) ?? []) suspendedIds.add(id);
+  }
+  const matchingRealRaw = suspendedIds.size
+    ? eligible.filter(p => !suspendedIds.has(playerAliases.get(p.id) ?? p.id))
+    : eligible;
   const olRule=competitionType==='OLYMPICS'?getOlympicEligibilityRule(year):null;
   const cutoff=olympicCutoff(year);
   const youth=olRule?.mode==='U23_ONLY'||olRule?.mode==='U23_PLUS_3';
@@ -224,10 +253,11 @@ export function getSquadForNation(
   const pushRealPlayer = (hp: HistoricalPlayer) => {
     if(overAge(hp)&&wildcards>=olRule!.maxSeniorStars)return false;
     const identity = playerAliases.get(hp.id) ?? hp.id;
-    if (usedIds.has(identity) || canonicalNames.has(nameKey(hp.name)) || squad.length >= 25) return false;
+    const canonical = nameKey(hp.name);
+    if (usedIds.has(identity) || canonicalNames.has(canonical) || squad.length >= 25) return false;
     usedIds.add(identity);
     usedNames.add(hp.name);
-    canonicalNames.add(nameKey(hp.name));
+    canonicalNames.add(canonical);
     if(overAge(hp))wildcards++;
     const position=competitionType==='WORLD_CUP'?worldCupSquad(hp)??hp.position:hp.position;
     counts[position]++;
@@ -240,7 +270,9 @@ export function getSquadForNation(
       position, birthDate:hp.birthDate, sourceId:hp.sourceId, overAge:overAge(hp),
       internationalCareer:hp.internationalCareer,
       uncapped:hp.uncapped,
+      worldCupOnly:hp.worldCupOnly,
       lastRecordedCapYear:hp.capYears?.at(-1),
+      recordedYearsWithoutDebut:hp.internationalCareer?.debutYear===undefined ? hp.capYears : undefined,
       source:worldCupSquad(hp)||capped(hp)?'documented':hp.source,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
       // Bulk db_ rows are synthetic squad fillers, not verified historical players.
@@ -319,8 +351,9 @@ export function pickWeightedPlayer(
   mode: 'SCORER' | 'ASSISTER',
   excludeName?: string
 ): ActivePlayer {
-  const candidates = squad.filter((p) => p.name !== excludeName && p.position !== 'GK');
-  const list = candidates.length > 0 ? candidates : squad;
+  const candidates = outfieldPlayers(squad).filter(p=>p.name!==excludeName);
+  if(!candidates.length)throw new Error('No eligible outfield player')
+  const list = candidates;
   const weights = list.map((p) => {
     const posMult =
       mode === 'SCORER'
@@ -402,15 +435,39 @@ export function kickOrder(players:ActivePlayer[]) {
   return [...out,...(keeper?[keeper]:[])].sort((a,b)=>estimatedSkill(b,'penalties')-estimatedSkill(a,'penalties'));
 }
 
-export function penaltyKick(teamId: string, attackers: ActivePlayer[], defenders: ActivePlayer[], index: number): PenaltyKick {
-  const order=kickOrder(attackers);
-  const taker = order[index % order.length];
+// A separate regular-penalty model: overall ability is only one input; the
+// deterministic specialist variation and positional prior are modeled, not sourced.
+export function regularPenaltySkill(player:ActivePlayer) {
+  const natural=('natural' in player ? player.natural : player.position) as PlayerPosition;
+  const prior=natural==='FW'?6:natural==='MF'?3:natural==='GK'?-12:0;
+  const variation=createRng(player.id+'/regular-penalties')()*20-10;
+  return Math.max(1,Math.min(99,70+(player.rating-70)*.5+prior+variation));
+}
+
+export function regularPenaltyTaker(attackers:ActivePlayer[], designated?:string) {
+  const explicit=designated?attackers.find(p=>p.id===designated):undefined;
+  if(explicit)return explicit;
+  return outfieldPlayers(attackers).sort((a,b)=>regularPenaltySkill(b)-regularPenaltySkill(a))[0];
+}
+
+export function penaltyKick(teamId: string, attackers: ActivePlayer[], defenders: ActivePlayer[], index: number,
+  regular?:{designated?:string}): PenaltyKick {
+  const order=regular?[]:kickOrder(attackers);
+  const taker = regular?regularPenaltyTaker(attackers,regular.designated):order[index % order.length];
+  return takePenalty(teamId,taker,defenders,undefined,regular!==undefined);
+}
+
+export function takePenalty(teamId:string,taker:ActivePlayer,defenders:ActivePlayer[],convert?:boolean,regular=false):PenaltyKick{
   const keeper = defenders.find(p=>p.position==='GK');
   if(!keeper||!taker)throw new Error('Missing eligible kicker or goalkeeper');
-  const accuracy = estimatedSkill(taker,'penalties');
-  const onTarget = simulationRandom() < Math.min(.98,.91 + (accuracy-75)*.002);
+  const accuracy = regular?regularPenaltySkill(taker):estimatedSkill(taker,'penalties');
+  const onTarget = Math.min(.98,.91 + (accuracy-75)*.002);
   const saveChance = Math.max(.05,Math.min(.48,.17 + (estimatedSkill(keeper,'saving')-accuracy)*.007));
-  return {teamId,taker:taker.name,takerId:taker.id,isReal:taker.isReal,keeper:keeper.name,keeperId:keeper.id,outcome:!onTarget?'missed':simulationRandom()<saveChance?'saved':'scored'};
+  // For a fixed non-goal, sample saved versus wide using their relative probabilities.
+  const outcome=convert===undefined
+    ?simulationRandom()>=onTarget?'missed':simulationRandom()<saveChance?'saved':'scored'
+    :convert?'scored':simulationRandom()*(1-onTarget+onTarget*saveChance)<1-onTarget?'missed':'saved';
+  return {teamId,taker:taker.name,takerId:taker.id,isReal:taker.isReal,keeper:keeper.name,keeperId:keeper.id,outcome};
 }
 
 export function matchAward(sides: {id:string; squad:ActivePlayer[]; shotsFaced:number; conceded:number; lineup?:MatchLineup; minutes?:number}[], goals: GoalEvent[], kicks:PenaltyKick[] = []) {
@@ -497,10 +554,10 @@ export function generateMatchStats(
     const total=i===0?homeShots:awayShots, target=i===0?homeShotsOnTarget:awayShotsOnTarget;
     for(const g of goals.filter(g=>g.teamId===team.id&&!g.isOwnGoal)) {
       const available=onPitch(plan,g.minute);
-      if(!available.some(p=>p.name===g.scorerName)){
+      if(!available.some(p=>p.name===g.scorerName&&(g.isPenalty||p.position!=='GK'))){
         const scorer=pickWeightedPlayer(available,'SCORER');g.scorerName=scorer.name;g.scorerId=scorer.id;g.isReal=scorer.isReal;
       }
-      if(g.assistName && (g.assistName===g.scorerName || !available.some(p=>p.name===g.assistName)))
+      if(g.assistName && (g.assistName===g.scorerName || !available.some(p=>p.name===g.assistName&&p.position!=='GK')))
         g.assistName=pickWeightedPlayer(available,'ASSISTER',g.scorerName).name;
       g.assistId=available.find(p=>p.name===g.assistName)?.id;
     }

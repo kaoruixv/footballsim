@@ -1,38 +1,6 @@
 missing,nation,player,debutYear,latestKnownCapYear,playerId
-Debut and final cap,American Samoa,Pati Feaunati,,,fco_asa_8
-Debut and final cap,Anguilla,Kapil Beke,,,glb_aia_gumbs
-Debut and final cap,Antigua & Barbuda,Shahoi Morgan,,,fcon_atg_1
-Debut and final cap,Argentina,Francisco Pérez,,,wc_argentina_P-16377_1934
-Debut and final cap,Aruba,Isaiah Mohamed,,,fcon_aru_7
-Debut and final cap,Bangladesh,Rana Mia,,,f12x_ban_1
-Debut and final cap,Belgium,René Simons,,,wc_belgium_P-87214_1934
-Debut and final cap,Cameroon,Jean-Pierre Tokoto,,1982,wc_cameroon_P-34300_1982
-Debut and final cap,Cameroon,Simon Tchobang,,,wc_cameroon_P-11668_1982
-Debut and final cap,Congo,Rabbi Nzingoula,,,glb_cgo_nzingoula
-Debut and final cap,Czechoslovakia,Bohumil Pospíšil,,,fcls_tch_pospisil
-Debut and final cap,Egypt,Kamel Mosaoud,,,wc_egypt_P-12336_1934
-Debut and final cap,Egypt,Mahmoud El-Nigero,,,wc_egypt_P-76014_1934
-Debut and final cap,Eritrea,Deyben Gebretsadik,,,f12x_eri_2
-Debut and final cap,Eritrea,Eseyas Bereket,,,fcaf_eri_3
-Debut and final cap,Eswatini,Bongani Dlamini,,,f12x_swz_2
-Debut and final cap,Morocco,Abdelkader Ouaraghli,,,wc_morocco_P-99251_1970
-Debut and final cap,Morocco,Hadi Dahane,,,wc_morocco_P-45711_1970
-Debut and final cap,North Korea,Chang-kil Ryoo,,,wc_north_korea_P-27004_1966
-Debut and final cap,North Korea,Chi-an Li,,,wc_north_korea_P-74112_1966
-Debut and final cap,North Korea,Se-bok An,,,wc_north_korea_P-03861_1966
-Debut and final cap,North Korea,Seung-woon Ke,,,wc_north_korea_P-70204_1966
-Debut and final cap,Somalia,Ayman Mohamed,,,fcaf_som_4
-Debut and final cap,South Yemen,Abdullah Al-Hariri,,,glb_sym_al_hariri
-Debut and final cap,Sri Lanka,Samdurson Kamal,,,glb_sri_kamal
-Debut and final cap,St. Kitts & Nevis,Malian Roberts,,,fcon_skn_5
-Debut and final cap,Sweden,Carl Johnsson,,,wc_sweden_P-01918_1934
-Debut and final cap,São Tomé & Príncipe,Iniesta Monteiro,,,f12_stp_4
-Debut and final cap,São Tomé & Príncipe,Iniesta Semedo,,,fcaf_stp_5
-Debut and final cap,Tahiti,Kévin Tissot,,,fco_tah_4
-Debut and final cap,Tanzania,Gibson Sembuli,,1974,glb_tan_tenge
-Debut and final cap,Turks & Caicos,Peterson Saint-Louis,,,fcon_tca_1
-Debut and final cap,US Virgin Islands,Orion McGregory,,,fcon_vir_5
 Debut and final cap,Zaire,Kilasu Massamba,,1976,wc_zaire_P-01597_1974
+Debut,Cameroon,Jean-Pierre Tokoto,,1982,wc_cameroon_P-34300_1982
 Final cap,Afghanistan,Amredin Sharifi,2013,2023,fafc_afg_8
 Final cap,Afghanistan,Faisal Hamidi,2019,2026,fafc_afg_1
 Final cap,Afghanistan,Jabar Sharza,2017,2023,glb_afg_musawi
@@ -80,6 +48,7 @@ Final cap,American Samoa,Puni Samuelu,2019,2019,fco_asa_4
 Final cap,American Samoa,Roy Ledoux,2018,2024,fco_asa_1
 Final cap,American Samoa,Tala Fereti,2023,2023,f12_asm_4
 Final cap,American Samoa,Ueli Tualaulelei,2019,2024,fco_asa_5
+Final cap,American Samoa,Vaha Tua,2024,2026,intl_american_samoa_95634
 Final cap,American Samoa,Walter Pati,2019,2019,fco_asa_6
 Final cap,Andorra,Berto Rosas,2021,2026,glb_and_rosas
 Final cap,Andorra,Christian García,2020,2026,fu_and_2
@@ -111,6 +80,7 @@ Final cap,Anguilla,Kieron Lake-Bryan,2022,2022,f12_aia_2
 Final cap,Anguilla,Kyle Lake-Bryan,2019,2024,fcon_aia_6
 Final cap,Anguilla,Lamar Carpenter,2021,2021,glb_aia_bryan
 Final cap,Anguilla,Luke Paris,2019,2026,fcon_aia_3
+Final cap,Anguilla,Marley Ipinson-Fabien,2018,2025,intl_anguilla_71811
 Final cap,Anguilla,Vershawn Hodge,2012,2023,f12x_aia_2
 Final cap,Antigua & Barbuda,D'Andre Bishop,2019,2024,fcon_atg_8
 Final cap,Antigua & Barbuda,Javorn Stevens,2015,2024,fcon_atg_9
@@ -120,6 +90,7 @@ Final cap,Antigua & Barbuda,Kieron Richards,2023,2024,fcon_atg_3
 Final cap,Antigua & Barbuda,Mahlon Romeo,2015,2023,fcon_atg_4
 Final cap,Antigua & Barbuda,Nick Townsend,2022,2024,glb_atg_martin
 Final cap,Antigua & Barbuda,Quinton Griffith,2009,2024,fcon_atg_6
+Final cap,Antigua & Barbuda,Shahoi Dorsett,2025,2026,intl_antigua_barbuda_100066
 Final cap,Antigua & Barbuda,TJ Bramble,2018,2024,fcon_atg_7
 Final cap,Antigua & Barbuda,Zaine Francis-Angol,2012,2023,fcon_atg_2
 Final cap,Argentina,Alejandro Garnacho,2023,2024,m26_arg_garnacho
@@ -158,6 +129,7 @@ Final cap,Armenia,Vahan Bichakhchyan,2020,2026,fu_arm_7
 Final cap,Aruba,Darryl Bäly,2021,2024,fcon_aru_3
 Final cap,Aruba,Diederick Luydens,2021,2025,fcon_aru_4
 Final cap,Aruba,Dimaggio Senchi,2024,2026,fcon_aru_5
+Final cap,Aruba,Jaybriën Romano,2023,2026,intl_aruba_92215
 Final cap,Aruba,Matthew Lentink,2014,2026,glb_aru_lent
 Final cap,Aruba,Nickenson Paul,2014,2024,fcon_aru_2
 Final cap,Aruba,Rovien Ostiana,2023,2026,glb_aru_ostiana
@@ -239,6 +211,7 @@ Final cap,Bangladesh,Anisur Rahman Zico,2020,2023,glb_ban_marma
 Final cap,Bangladesh,Bishwanath Ghosh,2018,2018,fafc_ban_4
 Final cap,Bangladesh,Jamal Bhuyan,2013,2026,glb_ban_bhuyan
 Final cap,Bangladesh,Mitul Marma,2023,2026,fafc_ban_1
+Final cap,Bangladesh,Mohammad Rahmat Mia,2018,2026,intl_bangladesh_70906
 Final cap,Bangladesh,Mohammad Ridoy,2021,2026,fafc_ban_7
 Final cap,Bangladesh,Rakib Hossain,2020,2026,glb_ban_hossain_r
 Final cap,Bangladesh,Saad Uddin,2018,2026,fafc_ban_5
@@ -318,7 +291,6 @@ Final cap,Bermuda,Kane Crichlow,2021,2025,fcon_ber_9
 Final cap,Bermuda,Luke Robinson,2021,2024,fcon_ber_3
 Final cap,Bermuda,Nahki Wells,2007,2026,glb_ber_wells
 Final cap,Bermuda,Reese Jones Jr.,2021,2025,fcon_ber_4
-Final cap,Bermuda,Reggie Lambe,2007,2025,fcon_ber_5
 Final cap,Bermuda,Roger Lee,2008,2025,fcon_ber_7
 Final cap,Bermuda,Zeiko Lewis,2011,2026,fcon_ber_6
 Final cap,Bhutan,Chencho Gyeltshen,2011,2026,glb_bhu_gyeltshen
@@ -852,7 +824,7 @@ Final cap,Egypt,Mostafa Mohamed,2019,2026,m26_egy_mohamed_m
 Final cap,Egypt,Omar Marmoush,2021,2026,egy_marmoush
 Final cap,Egypt,Ramy Rabia,2012,2026,fcaf_egy_2
 Final cap,Egypt,Trézéguet,2014,2026,m26_egy_trezeguet
-Final cap,Egypt,Yacout El-Soury,1928,1928,wc_egypt_P-96407_1934
+Final cap,Egypt,Yacout El-Soury,1928,1932,wc_egypt_P-96407_1934
 Final cap,Egypt,Zizo,2019,2026,fcaf_egy_4
 Final cap,El Salvador,Alexander Larín,2012,2025,fcon_slv_5
 Final cap,El Salvador,Brayan Gil,2022,2026,glb_slv_gil_b
@@ -905,9 +877,11 @@ Final cap,Eritrea,Abdulahi Abdurahman,2013,2013,fcaf_eri_1
 Final cap,Eritrea,Abel Okray,2019,2019,f12x_eri_1
 Final cap,Eritrea,Ali Sulaiman,2019,2026,f12_eri_4
 Final cap,Eritrea,Ali Sulieman,2019,2019,fcaf_eri_4
+Final cap,Eritrea,Eyob Ghmirmay,2019,2019,intl_eritrea_75216
 Final cap,Eritrea,Filmon Tumzghi,2019,2019,fcaf_eri_2
 Final cap,Eritrea,Kibrom Solomon,2019,2026,glb_eri_hagos
 Final cap,Eritrea,Robel Teklemichael,2019,2020,glb_eri_seium
+Final cap,Eritrea,Victor Fors,2026,2026,intl_eritrea_104160
 Final cap,Eritrea,Yonatan Solomon,2011,2013,fcaf_eri_6
 Final cap,Estonia,Henri Anier,2011,2025,fu_est_9
 Final cap,Estonia,Joonas Tamm,2011,2026,fu_est_2
@@ -929,6 +903,7 @@ Final cap,Eswatini,Mzwandile Mabelesa,2019,2025,fcaf_swz_5
 Final cap,Eswatini,Ncamiso Dlamini,2019,2024,glb_swz_ginindza
 Final cap,Eswatini,Philani Mkhontfo,2022,2022,f12x_swz_3
 Final cap,Eswatini,Sabelo Ndzinisa,2012,2025,glb_swz_mamba
+Final cap,Eswatini,Sandile Gamedze,2018,2024,intl_eswatini_71013
 Final cap,Eswatini,Sandile Ginindza,2010,2019,f12x_swz_1
 Final cap,Eswatini,Siboniso Ngwenya,2018,2024,fcaf_swz_3
 Final cap,Ethiopia,Abubeker Nassir,2019,2025,fcaf_eth_7
@@ -1018,7 +993,6 @@ Final cap,Gambia,Ebou Adams,2018,2026,fcaf_gam_4
 Final cap,Gambia,Hamza Barry,2012,2024,fcaf_gam_5
 Final cap,Gambia,James Gomez,2021,2025,fcaf_gam_2
 Final cap,Gambia,Mahmudu Bajo,2024,2026,fcaf_gam_6
-Final cap,Gambia,Modou Jobe,2007,2023,glb_gam_jobe
 Final cap,Gambia,Muhammed Sanneh,2021,2025,fcaf_gam_3
 Final cap,Gambia,Musa Barrow,2018,2026,glb_gam_barrow
 Final cap,Gambia,Omar Colley,2012,2026,glb_gam_colley
@@ -1117,7 +1091,6 @@ Final cap,Grenada,Trishawn Thomas,2022,2026,fcon_grn_1
 Final cap,Guam,Devan Mendiola,2019,2021,fafc_gum_6
 Final cap,Guam,Isiah Lagutang,2018,2023,fafc_gum_3
 Final cap,Guam,Jason Cunliffe,2006,2026,glb_gum_cunliffe
-Final cap,Guam,John Matkin,2011,2023,fafc_gum_5
 Final cap,Guam,Josiah Jones,2026,2026,fafc_gum_1
 Final cap,Guam,Leon Morimoto,2021,2024,fafc_gum_4
 Final cap,Guam,Marcus Lopez,2012,2023,glb_gum_matkin
@@ -2338,6 +2311,7 @@ Final cap,Somalia,Abdirahman Jama,2022,2025,glb_som_hussein_a
 Final cap,Somalia,Abdulsamed Abdullahi,2019,2025,glb_som_abdi_m
 Final cap,Somalia,Abel Gigli,2019,2025,fcaf_som_2
 Final cap,Somalia,Ahmed Ali,2012,2022,f12_som_2
+Final cap,Somalia,Anis Nuur,2022,2022,intl_somalia_87118
 Final cap,Somalia,Anwar Shakunda,2019,2019,fcaf_som_6
 Final cap,Somalia,Farhan Ahmed,2019,2025,f12_som_4
 Final cap,Somalia,Hussein Mohamed,2019,2023,f12_som_5
@@ -2438,6 +2412,7 @@ Final cap,Spain,Yeremy Pino,2021,2026,wc_spain_P-46898_2022
 Final cap,Spain,Álvaro Morata,2014,2025,m26_esp_morata
 Final cap,Sri Lanka,Adhavan Rajamohan,2023,2026,fafc_sri_5
 Final cap,Sri Lanka,Anujan Rajendram,2024,2026,fafc_sri_3
+Final cap,Sri Lanka,Barath Suresh,2023,2026,intl_sri_lanka_92503
 Final cap,Sri Lanka,Charitha Rathnayake,2013,2023,f12_sri_2
 Final cap,Sri Lanka,Claudio Kammerknecht,2024,2026,fafc_sri_4
 Final cap,Sri Lanka,Dillon De Silva,2021,2026,f12_sri_5
@@ -2452,6 +2427,7 @@ Final cap,St. Kitts & Nevis,Harry Panayiotou,2014,2026,glb_skn_panayiotou
 Final cap,St. Kitts & Nevis,Jameel Ible,2015,2024,fcon_skn_4
 Final cap,St. Kitts & Nevis,Julani Archibald,2008,2026,glb_skn_archibald
 Final cap,St. Kitts & Nevis,Lois Maynard,2015,2025,fcon_skn_3
+Final cap,St. Kitts & Nevis,Malique Roberts,2021,2026,intl_st_kitts_82087
 Final cap,St. Kitts & Nevis,Omari Sterling-James,2017,2026,fcon_skn_7
 Final cap,St. Kitts & Nevis,Rowan Liburd,2019,2023,fcon_skn_9
 Final cap,St. Kitts & Nevis,Tiquanny Williams,2021,2026,fcon_skn_8
@@ -2538,12 +2514,15 @@ Final cap,São Tomé & Príncipe,Fehér Mendes,2024,2024,fcaf_stp_1
 Final cap,São Tomé & Príncipe,Gilberto d'Almeida,2023,2026,f12x_stp_1
 Final cap,São Tomé & Príncipe,Ivonaldo Viegas,2014,2014,fcaf_stp_2
 Final cap,São Tomé & Príncipe,Joel Neves,2020,2020,fcaf_stp_4
+Final cap,São Tomé & Príncipe,Jokceleny Fernandes Carvalho,2017,2026,intl_sao_tome_68888
 Final cap,São Tomé & Príncipe,Luís Leal,2012,2024,glb_stp_leal
+Final cap,São Tomé & Príncipe,Marcos Barbeiro,2016,2026,intl_sao_tome_64658
 Final cap,São Tomé & Príncipe,Pedro Mateus,2023,2023,glb_stp_silva_p
 Final cap,São Tomé & Príncipe,Ronaldo Afonso,2017,2026,fcaf_stp_6
 Final cap,Tahiti,Alvin Tehau,2010,2024,glb_tah_tehau_a
 Final cap,Tahiti,Benoît Mathon,2024,2025,fco_tah_9
 Final cap,Tahiti,Eddy Kaspard,2022,2025,f12_tah_4
+Final cap,Tahiti,François Hapipi,2022,2025,intl_tahiti_86854
 Final cap,Tahiti,Heimano Bourebare,2011,2023,fco_tah_7
 Final cap,Tahiti,Kevin Barbe,2019,2024,fco_tah_3
 Final cap,Tahiti,Matatia Paama,2016,2024,fco_tah_2
@@ -2567,6 +2546,7 @@ Final cap,Tanzania,Ally Salim,2024,2024,fcaf_tan_1
 Final cap,Tanzania,Bakari Mwamnyeto,2019,2026,fcaf_tan_2
 Final cap,Tanzania,Clement Mzize,2023,2025,fcaf_tan_8
 Final cap,Tanzania,Feisal Salum,2018,2026,fcaf_tan_6
+Final cap,Tanzania,Gibson Sembuli,1974,1974,glb_tan_tenge
 Final cap,Tanzania,Himid Mao,2013,2024,fcaf_tan_5
 Final cap,Tanzania,Ibrahim Bacca,2023,2023,fcaf_tan_3
 Final cap,Tanzania,Mbwana Samatta,2011,2026,glb_tan_samatta
@@ -2665,6 +2645,7 @@ Final cap,Turks & Caicos,Kristen Howell,2022,2024,fcon_tca_3
 Final cap,Turks & Caicos,Ledson Jerome,2018,2026,fcon_tca_2
 Final cap,Turks & Caicos,Mackenson Cadet,2018,2024,fcon_tca_4
 Final cap,Turks & Caicos,Pendieno Brooks,2018,2022,f12x_tca_1
+Final cap,Turks & Caicos,Peterson St. Fleurant,2023,2024,intl_turks_caicos_88010
 Final cap,Turks & Caicos,Sebastian Turbyfield,2021,2024,glb_tca_brooks
 Final cap,Turks & Caicos,Widlin Calixte,2015,2023,f12x_tca_2
 Final cap,Türkiye,Abdülkerim Bardakcı,2023,2026,m26_tur_bardakci
@@ -2680,6 +2661,7 @@ Final cap,Türkiye,Orkun Kökçü,2020,2026,tur_kokcu
 Final cap,Türkiye,Uğurcan Çakır,2019,2026,m26_tur_cakir
 Final cap,Türkiye,Yunus Akgün,2022,2026,fu_tur_4
 Final cap,Türkiye,İsmail Yüksek,2022,2026,fu_tur_3
+Final cap,US Virgin Islands,Andrew Shaffer,2023,2026,intl_us_virgin_92899
 Final cap,US Virgin Islands,Carmelo Rodriguez,2008,2025,fcon_vir_4
 Final cap,US Virgin Islands,Dylan Ramos,2023,2023,fcon_vir_1
 Final cap,US Virgin Islands,Jimson St. Louis,2019,2026,f12_vir_5

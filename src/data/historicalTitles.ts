@@ -531,6 +531,167 @@ const MAJOR_CONTINENTAL_COMPS = new Set<CompetitionType>([
   'GOLD_CUP',
 ]);
 
+// Only the historical component of a match is shared. Titles, Elo and
+// temporary boosts can change between fixtures. Archive views also have
+// timeline-specific replacements for historical editions and bypass this cache.
+const historyCache = new Map<string, ReturnType<typeof calculateHistory>>();
+function prestigeHistory(nationId: string, year: number, tournaments: Tournament[]) {
+  if (tournaments.length) return calculateHistory(nationId, year, tournaments);
+  const key = year + '/' + nationId;
+  const cached = historyCache.get(key);
+  if (cached) return cached;
+  const result = calculateHistory(nationId, year, tournaments);
+  if (historyCache.size >= 2048) historyCache.clear();
+  historyCache.set(key, result);
+  return result;
+}
+
+function calculateHistory(nationId: string, year: number, tournaments: Tournament[]) {
+  // Skip historical years that have already been simulated/re-played in this timeline
+  const finishedTournaments = tournaments.filter((tr) => tr.status === 'FINISHED');
+  const simYearsByComp = new Set<string>();
+  for (const tr of finishedTournaments) {
+    simYearsByComp.add(`${tr.type}_${tr.year}`);
+  }
+
+  // 2. World Cup Appearances & Deep Runs (Historical < year + Simulated FINISHED)
+  const histApps = getHistoricalFinalsAppearancesBeforeYear(nationId, year, simYearsByComp);
+  let wcApps = histApps.worldCup;
+  let euroApps = histApps.euros;
+  let wcFinals = 0;
+  let wcSemis = 0;
+  let wcQuarters = 0;
+  let contFinals = 0;
+  let simOtherContApps = 0;
+
+  for (const [rYear, id] of WORLD_CUP_RUNNERS_UP) {
+    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nationId)) {
+      wcFinals += 1;
+    }
+  }
+  for (const [rYear, id] of WORLD_CUP_SEMIFINALISTS) {
+    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nationId)) {
+      wcSemis += 1;
+    }
+  }
+  for (const [rYear, id] of WORLD_CUP_QUARTERFINALISTS) {
+    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nationId)) {
+      wcQuarters += 1;
+    }
+  }
+  for (const [comp, rows] of Object.entries(CONTINENTAL_RUNNERS_UP)) {
+    if (!rows) continue;
+    for (const [rYear, id] of rows) {
+      if (rYear < year && !simYearsByComp.has(`${comp}_${rYear}`) && matchesHistoricalPredecessor(id, nationId)) {
+        contFinals += 1;
+      }
+    }
+  }
+
+  for (const tr of finishedTournaments) {
+    const isParticipant = tr.participantIds.includes(nationId);
+    if (tr.type === 'WORLD_CUP') {
+      if (isParticipant) wcApps += 1;
+      if (tr.runnerUpId === nationId) {
+        wcFinals += 1;
+      } else {
+        // Detect SF vs QF losers from knockout bracket
+        const sfMatches = tr.knockoutMatches.filter((m) => m.stage === 'SF' && m.played);
+        const lostInSf = sfMatches.some(
+          (m) =>
+            (m.homeId === nationId || m.awayId === nationId) &&
+            m.winnerId !== null &&
+            m.winnerId !== nationId
+        );
+        if (lostInSf || tr.thirdPlaceId === nationId) {
+          wcSemis += 1;
+        } else {
+          const qfMatches = tr.knockoutMatches.filter((m) => m.stage === 'QF' && m.played);
+          const lostInQf = qfMatches.some(
+            (m) =>
+              (m.homeId === nationId || m.awayId === nationId) &&
+              m.winnerId !== null &&
+              m.winnerId !== nationId
+          );
+          if (lostInQf) wcQuarters += 1;
+        }
+      }
+    } else if (tr.type === 'EUROS') {
+      if (isParticipant) euroApps += 1;
+      if (tr.runnerUpId === nationId) contFinals += 1;
+    } else if (MAJOR_CONTINENTAL_COMPS.has(tr.type)) {
+      if (isParticipant) simOtherContApps += 1;
+      if (tr.runnerUpId === nationId) contFinals += 1;
+    }
+  }
+
+  // Note: Champion is included in Finals count ONLY via runner-up + champion titles? Wait:
+  // `wcFinals` tracks non-winning Finals (or total Finals? Let's display Runner-Up separately from Champion trophies,
+  // and award Finals score for Runner-Up finishes while Champion trophies already earn TrophyPts).
+  const wcAppPts = Math.min(16, wcApps * 1.25);
+  const wcDeepPts = Math.min(18, wcFinals * 6.0 + wcSemis * 4.0 + wcQuarters * 2.0);
+  const wcPedigreePts = Math.min(32, Math.round((wcAppPts + wcDeepPts) * 10) / 10);
+
+  // 3. Continental Pedigree (max 11)
+  const rawContPts = Math.min(7, euroApps * 0.7) + Math.min(6, contFinals * 1.5) + simOtherContApps * 0.5;
+  const continentalPts = Math.min(11, Math.round(rawContPts * 10) / 10);
+
+  // 4. Hosting Renown (max 3 — modest nod with diminishing returns)
+  let wcHosted = 0;
+  let wcSoloCount = 0;
+  let wcJointCount = 0;
+  let contHostCount = 0;
+
+  for (const [comp, hostMap] of Object.entries(HISTORICAL_HOSTS)) {
+    const cType = comp as CompetitionType;
+    if (!hostMap) continue;
+    for (const [yStr, rawHosts] of Object.entries(hostMap)) {
+      const hYear = Number(yStr);
+      if (hYear >= year) continue;
+      if (simYearsByComp.has(`${cType}_${hYear}`)) continue;
+      const hostList = Array.isArray(rawHosts) ? rawHosts : [rawHosts];
+      const matched = hostList.some((hid) => matchesHistoricalPredecessor(hid, nationId));
+      if (!matched) continue;
+      if (cType === 'WORLD_CUP') {
+        wcHosted += 1;
+        if (hostList.length > 1) wcJointCount += 1;
+        else wcSoloCount += 1;
+      } else if (MAJOR_CONTINENTAL_COMPS.has(cType)) {
+        contHostCount += 1;
+      }
+    }
+  }
+
+  for (const tr of finishedTournaments) {
+    const hList = tr.hostIds && tr.hostIds.length > 0 ? tr.hostIds : tr.hostId ? [tr.hostId] : [];
+    if (!hList.includes(nationId)) continue;
+    if (tr.type === 'WORLD_CUP') {
+      wcHosted += 1;
+      if (hList.length > 1) wcJointCount += 1;
+      else wcSoloCount += 1;
+    } else if (MAJOR_CONTINENTAL_COMPS.has(tr.type)) {
+      contHostCount += 1;
+    }
+  }
+
+  let wcHostPts = 0;
+  if (wcHosted > 0) {
+    if (wcSoloCount > 0) {
+      wcHostPts = 1.4 + (wcSoloCount - 1) * 0.35 + wcJointCount * 0.2;
+    } else {
+      wcHostPts = 0.85 + Math.max(0, wcJointCount - 1) * 0.2;
+    }
+  }
+  const contHostPts = contHostCount > 0 ? 0.3 + Math.max(0, contHostCount - 1) * 0.1 : 0;
+
+  const hostPts = Math.min(
+    3,
+    Math.round((Math.min(2.3, wcHostPts) + Math.min(0.7, contHostPts)) * 10) / 10
+  );
+
+  return { wcApps, wcFinals, wcSemis, wcQuarters, wcHosted, euroApps, contFinals, wcPedigreePts, continentalPts, hostPts };
+}
+
 /**
  * Computes a transparent 0–100 National Team Prestige Index combining 5 pillars:
  * 1. Trophies (major global & continental silverware with soft caps)
@@ -608,147 +769,8 @@ export function computeNationPrestigeBreakdown(
     Math.round((wcTrophyPts + euroCopaPts + regionalCupPts + ofcPts + olyPts + secPts + bhcPts) * 10) / 10
   );
 
-  // Skip historical years that have already been simulated/re-played in this timeline
-  const finishedTournaments = tournaments.filter((tr) => tr.status === 'FINISHED');
-  const simYearsByComp = new Set<string>();
-  for (const tr of finishedTournaments) {
-    simYearsByComp.add(`${tr.type}_${tr.year}`);
-  }
-
-  // 2. World Cup Appearances & Deep Runs (Historical < year + Simulated FINISHED)
-  const histApps = getHistoricalFinalsAppearancesBeforeYear(nation.id, year, simYearsByComp);
-  let wcApps = histApps.worldCup;
-  let euroApps = histApps.euros;
-  let wcFinals = 0;
-  let wcSemis = 0;
-  let wcQuarters = 0;
-  let contFinals = 0;
-  let simOtherContApps = 0;
-
-  for (const [rYear, id] of WORLD_CUP_RUNNERS_UP) {
-    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nation.id)) {
-      wcFinals += 1;
-    }
-  }
-  for (const [rYear, id] of WORLD_CUP_SEMIFINALISTS) {
-    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nation.id)) {
-      wcSemis += 1;
-    }
-  }
-  for (const [rYear, id] of WORLD_CUP_QUARTERFINALISTS) {
-    if (rYear < year && !simYearsByComp.has(`WORLD_CUP_${rYear}`) && matchesHistoricalPredecessor(id, nation.id)) {
-      wcQuarters += 1;
-    }
-  }
-  for (const [comp, rows] of Object.entries(CONTINENTAL_RUNNERS_UP)) {
-    if (!rows) continue;
-    for (const [rYear, id] of rows) {
-      if (rYear < year && !simYearsByComp.has(`${comp}_${rYear}`) && matchesHistoricalPredecessor(id, nation.id)) {
-        contFinals += 1;
-      }
-    }
-  }
-
-  for (const tr of finishedTournaments) {
-    const isParticipant = tr.participantIds.includes(nation.id);
-    if (tr.type === 'WORLD_CUP') {
-      if (isParticipant) wcApps += 1;
-      if (tr.runnerUpId === nation.id) {
-        wcFinals += 1;
-      } else {
-        // Detect SF vs QF losers from knockout bracket
-        const sfMatches = tr.knockoutMatches.filter((m) => m.stage === 'SF' && m.played);
-        const lostInSf = sfMatches.some(
-          (m) =>
-            (m.homeId === nation.id || m.awayId === nation.id) &&
-            m.winnerId !== null &&
-            m.winnerId !== nation.id
-        );
-        if (lostInSf || tr.thirdPlaceId === nation.id) {
-          wcSemis += 1;
-        } else {
-          const qfMatches = tr.knockoutMatches.filter((m) => m.stage === 'QF' && m.played);
-          const lostInQf = qfMatches.some(
-            (m) =>
-              (m.homeId === nation.id || m.awayId === nation.id) &&
-              m.winnerId !== null &&
-              m.winnerId !== nation.id
-          );
-          if (lostInQf) wcQuarters += 1;
-        }
-      }
-    } else if (tr.type === 'EUROS') {
-      if (isParticipant) euroApps += 1;
-      if (tr.runnerUpId === nation.id) contFinals += 1;
-    } else if (MAJOR_CONTINENTAL_COMPS.has(tr.type)) {
-      if (isParticipant) simOtherContApps += 1;
-      if (tr.runnerUpId === nation.id) contFinals += 1;
-    }
-  }
-
-  // Note: Champion is included in Finals count ONLY via runner-up + champion titles? Wait:
-  // `wcFinals` tracks non-winning Finals (or total Finals? Let's display Runner-Up separately from Champion trophies,
-  // and award Finals score for Runner-Up finishes while Champion trophies already earn TrophyPts).
-  const wcAppPts = Math.min(16, wcApps * 1.25);
-  const wcDeepPts = Math.min(18, wcFinals * 6.0 + wcSemis * 4.0 + wcQuarters * 2.0);
-  const wcPedigreePts = Math.min(32, Math.round((wcAppPts + wcDeepPts) * 10) / 10);
-
-  // 3. Continental Pedigree (max 11)
-  const rawContPts = Math.min(7, euroApps * 0.7) + Math.min(6, contFinals * 1.5) + simOtherContApps * 0.5;
-  const continentalPts = Math.min(11, Math.round(rawContPts * 10) / 10);
-
-  // 4. Hosting Renown (max 3 — modest nod with diminishing returns)
-  let wcHosted = 0;
-  let wcSoloCount = 0;
-  let wcJointCount = 0;
-  let contHostCount = 0;
-
-  for (const [comp, hostMap] of Object.entries(HISTORICAL_HOSTS)) {
-    const cType = comp as CompetitionType;
-    if (!hostMap) continue;
-    for (const [yStr, rawHosts] of Object.entries(hostMap)) {
-      const hYear = Number(yStr);
-      if (hYear >= year) continue;
-      if (simYearsByComp.has(`${cType}_${hYear}`)) continue;
-      const hostList = Array.isArray(rawHosts) ? rawHosts : [rawHosts];
-      const matched = hostList.some((hid) => matchesHistoricalPredecessor(hid, nation.id));
-      if (!matched) continue;
-      if (cType === 'WORLD_CUP') {
-        wcHosted += 1;
-        if (hostList.length > 1) wcJointCount += 1;
-        else wcSoloCount += 1;
-      } else if (MAJOR_CONTINENTAL_COMPS.has(cType)) {
-        contHostCount += 1;
-      }
-    }
-  }
-
-  for (const tr of finishedTournaments) {
-    const hList = tr.hostIds && tr.hostIds.length > 0 ? tr.hostIds : tr.hostId ? [tr.hostId] : [];
-    if (!hList.includes(nation.id)) continue;
-    if (tr.type === 'WORLD_CUP') {
-      wcHosted += 1;
-      if (hList.length > 1) wcJointCount += 1;
-      else wcSoloCount += 1;
-    } else if (MAJOR_CONTINENTAL_COMPS.has(tr.type)) {
-      contHostCount += 1;
-    }
-  }
-
-  let wcHostPts = 0;
-  if (wcHosted > 0) {
-    if (wcSoloCount > 0) {
-      wcHostPts = 1.4 + (wcSoloCount - 1) * 0.35 + wcJointCount * 0.2;
-    } else {
-      wcHostPts = 0.85 + Math.max(0, wcJointCount - 1) * 0.2;
-    }
-  }
-  const contHostPts = contHostCount > 0 ? 0.3 + Math.max(0, contHostCount - 1) * 0.1 : 0;
-
-  const hostPts = Math.min(
-    3,
-    Math.round((Math.min(2.3, wcHostPts) + Math.min(0.7, contHostPts)) * 10) / 10
-  );
+  const { wcApps, wcFinals, wcSemis, wcQuarters, wcHosted, euroApps, contFinals, wcPedigreePts, continentalPts, hostPts } =
+    prestigeHistory(nation.id, year, tournaments);
 
   // 5. Global Standing / Elo Stature (max 18)
   const currentEloPts = Math.max(0, Math.min(12, (nation.elo - 1350) / 52));

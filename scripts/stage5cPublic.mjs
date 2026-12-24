@@ -1,13 +1,10 @@
-import release from '../src/club/release.json' with {type:'json'}
-// Run against the default production build with private inputs present.
 import assert from 'node:assert/strict'
-import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import {createServer,preview} from 'vite'
 import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 
-const clubs='clubs/'+release.version+'/'
+const clubs='clubs/c0-9/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
-if(!process.argv.includes('--no-private-input'))assert(existsSync('public/'+pack),'Prepare the active private packs before testing exclusion')
 assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html'])
 for(const path of readdirSync('dist',{recursive:true})){
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
@@ -98,11 +95,12 @@ try {
   await page.addInitScript(()=>localStorage.setItem('chronicle_pitch_clubs_enabled','1'))
   await page.goto(base)
   const tap=name=>page.getByRole('button',{name,exact:true}).first().tap()
-  await page.getByRole('button',{name:'National teams',exact:true}).waitFor()
+  await page.getByRole('heading',{name:'Start an international timeline',exact:true}).waitFor()
   assert.equal(await page.getByRole('button',{name:/club/i}).count(),0)
   await tap('Competition Workshop')
   await tap('Teams')
-  assert.deepEqual(await page.getByLabel('Team pool').locator('option').allTextContents(),['National teams'])
+  assert.equal(await page.getByLabel('Team pool').count(),0)
+  await page.getByLabel('Search teams').waitFor()
   assert.equal(await page.getByLabel('Club timeline').count(),0)
   await tap('Format')
   await tap('Simulate')

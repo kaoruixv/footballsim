@@ -100,7 +100,7 @@ try{
   assert(await active(button('Keep playing')))
   await press('Escape')
   assert(await active(button('Cancel')))
-  await enter('Park to Calendar',true)
+  await enter('Pause and return to timeline',true)
   await enter('Resume Campaign')
   const data=await save()
   assert(data.activeTournament.groups.flatMap(g=>g.matches).some(m=>m.homeScore===13))

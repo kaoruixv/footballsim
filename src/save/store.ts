@@ -1,11 +1,23 @@
 import {checkName,describe,originalId,readLibrary,type Library,type NationalSummary,type Origin,type Point} from './nationalLibrary';
-import {validateTimeline} from './validate';
+import {prepareSave} from '../engine/timelineClient';
 import type {TimelineState,Tournament} from '../types';
 
 export const LEGACY_KEY = 'chronicle_pitch_state_v6';
 type Snapshot = {rev:number; saved:number; body:string; editions:string[]};
 type Journal = {version:1; current:Snapshot; previous?:Snapshot};
 export type Receipt = Pick<Snapshot,'rev'|'saved'> & {previous?:number;summary?:NationalSummary};
+// Compare the stored strings directly instead of escaping two generations of
+// JSON twice inside the transaction. Check both revisions and ordered keys.
+function sameJournal(actual:Journal|undefined,expected:Journal){
+  function same(a?:Snapshot,b?:Snapshot){
+    if(!a||!b) return a===b;
+    return a.rev===b.rev && a.saved===b.saved && a.body===b.body &&
+      Array.isArray(a.editions) && a.editions.length===b.editions.length &&
+      b.editions.every((key,i)=>a.editions[i]===key);
+  }
+  return actual?.version===expected.version && same(actual.current,expected.current)
+    && same(actual.previous,expected.previous);
+}
 const receipt = (j:Journal):Receipt => ({rev:j.current.rev,saved:j.current.saved,previous:j.previous?.rev});
 const yieldFrame = () => new Promise<void>(resolve=>setTimeout(resolve,0));
 const get = <T>(request:IDBRequest<T>) => new Promise<T>((resolve,reject)=>{
@@ -194,22 +206,13 @@ export class TimelineStore {
   }
 
   async commit(state:TimelineState,expected:number,origin?:Origin):Promise<Receipt>{
-    validateTimeline(state,t=>this.current.has(this.keys.get(t)??''));
-    const additions=new Map<string,string>();
-    const rev=expected+1;
-    const editions:string[]=[];
-    for(const [i,t] of state.tournaments.entries()){
+    const keys=state.tournaments.map(t=>{
       const key=this.keys.get(t);
-      if(key && this.current.has(key)) editions.push(key);
-      else {
-        const id='cup/'+(this.id===originalId?'':this.id+'/')+rev+'/'+i;
-        const json=JSON.stringify(t);
-        additions.set(id,json);
-        editions.push(id);
-        if(json.length>500000) await yieldFrame();
-      }
-    }
-    const body=JSON.stringify({...state,tournaments:undefined});
+      return key && this.current.has(key) ? key : null;
+    });
+    const {body,additions}=await prepareSave(state,keys);
+    const rev=expected+1;
+    const editions=keys.map((key,i)=>key??'cup/'+(this.id===originalId?'':this.id+'/')+rev+'/'+i);
     const result=await write(async(records,lib)=>{
       const key=journalKey(this.id);
       const prior=await get<Journal|undefined>(records.get(key));
@@ -240,12 +243,13 @@ export class TimelineStore {
       lib.entries=lib.entries.filter(e=>e!==row).concat(summary);
       const keep=new Set([...editions,...prior?.current.editions??[]]);
       for(const k of prior?.previous?.editions??[]) if(!keep.has(k)&&!pins.has(k)) records.delete(k);
-      for(const [k,json] of additions){
+      for(const [i,json] of additions){
+        const k=editions[i];
         records.add(json,k);
         if(await get(records.get(k))!==json) throw new Error('Tournament verification failed.');
       }
       records.put(next,key);
-      if(JSON.stringify(await get(records.get(key)))!==JSON.stringify(next)) throw new Error('Save verification failed.');
+      if(!sameJournal(await get<Journal>(records.get(key)),next)) throw new Error('Save verification failed.');
       return {...receipt(next),summary};
     });
     this.current=new Set(editions);

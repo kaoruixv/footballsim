@@ -16,6 +16,7 @@ import {
 import { NationRankingChart } from './NationRankingChart';
 import { makeRankingSnapshot } from '../engine/rankingHistory';
 import { NationFlag } from './NationFlag';
+import {EditionRecords} from './EditionRecords';
 import { NationalSquad } from './NationalSquad';
 import { getNationTournamentRecordSummary } from '../data/historicalTitles';
 import { getActiveStadiumsForNation, getPreviouslyRecordedGrounds, getStadiumDisplayName, venueLabel } from '../data/stadiums';
@@ -48,6 +49,7 @@ export const NationModal: React.FC<NationModalProps> = ({
 }) => {
   const [editing,edit]=React.useState(false)
   React.useEffect(()=>edit(false),[nation?.id])
+  const [records,setRecords]=React.useState(false);
   if (!nation) return null;
 
   const squad = getSquadForNation(nation, year, undefined, playerRatingOffsets);
@@ -109,6 +111,11 @@ export const NationModal: React.FC<NationModalProps> = ({
           </button>
         </div>
 
+        <nav className="mt-3 flex flex-wrap gap-2" aria-label="Nation profile sections">
+          {['Squad','Timeline record','Tournament history'].map(section=><button className="fm-btn" key={section}
+            onClick={event=>event.currentTarget.closest('dialog')?.querySelector<HTMLElement>('[data-section="'+section+'"]')?.focus()}>{section}</button>)}
+        </nav>
+
         {(nation.note || (nation.constituentIds && nation.constituentIds.length > 0)) && (
           <div className="mt-3.5 space-y-2 rounded-md border border-line bg-inset p-3 text-xs">
             {nation.note && <p className="text-ink">{nation.note}</p>}
@@ -142,7 +149,7 @@ export const NationModal: React.FC<NationModalProps> = ({
             const y=fixture?.matchYear??active?.year??year
             const bans=new Set(Object.entries(active?.suspendedPlayerKeys??{}).filter(([,n])=>n>0).map(([key])=>key))
             const reports=career.flatMap(t=>getAllTournamentMatches(t)).filter(m=>!m.sharedFrom&&m.stats?.lineups?.[id]).map(nationalReport)
-            return <TeamEditor key={id} id={id} name={nation.name} enabled={!!management?.enabled}
+            return <TeamEditor key={id} id={id} name={nation.name} year={y} regularPenalties enabled={!!management?.enabled}
               saved={management?.teams[id]} roster={getSquadForNation(nation,y,active?.type,playerRatingOffsets)}
               form={formFrom(nation.workloads)} day={matchDay(y,fixture?.fixtureDate,nation.workloads?.at(-1)?.day)}
               bans={bans} reports={reports} note={(active?.name??String(y))+' · Selection follows competition eligibility.'}
@@ -211,8 +218,7 @@ export const NationModal: React.FC<NationModalProps> = ({
 
         <NationRankingChart key={nation.id} history={rankingHistory} current={makeRankingSnapshot(allNations, year, tournaments)} nationId={nation.id} />
 
-        {/* All-Time Timeline Record */}
-        <div className="mt-4 rounded-md border border-line bg-inset p-3">
+        <div data-section="Timeline record" tabIndex={-1} className="mt-4 rounded-md border border-line bg-inset p-3">
           <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
             <BarChart2 className="h-3.5 w-3.5 text-accent-ink" />
             All-Time Record in This Timeline
@@ -221,7 +227,7 @@ export const NationModal: React.FC<NationModalProps> = ({
           {record.played === 0 ? (
             <p className="text-xs text-muted">No competitive matches played in this timeline yet.</p>
           ) : (
-            <div className="grid grid-cols-5 gap-2 text-center">
+            <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
               <div className="rounded bg-surface p-2">
                 <div className="text-[10px] text-muted">Played</div>
                 <div className="font-mono-num text-sm font-bold text-heading">{record.played}</div>
@@ -250,11 +256,18 @@ export const NationModal: React.FC<NationModalProps> = ({
               </div>
             </div>
           )}
+          {!!record.played&&<details className="mt-3 text-xs" onToggle={event=>setRecords(event.currentTarget.open)}>
+            <summary className="font-semibold text-accent-ink">Results by competition</summary>
+            {records&&<EditionRecords rows={[...career].sort((a,b)=>b.year-a.year).map(t=>({
+              key:t.id,name:t.name,...computeNationAllTimeRecord(nation.id,[t],null)
+            }))}/>}
+          </details>}
         </div>
 
+        <section data-section="Tournament history" tabIndex={-1} aria-label="Tournament history">
         {(() => {
           const historySections = getNationTournamentRecordSummary(nation, year, tournaments, allNations);
-          if (historySections.length === 0) return null;
+          if (historySections.length === 0) return <p className="mt-3 text-xs text-muted">No major tournament appearances recorded.</p>;
           return (
             <div className="mt-4 fm-card rounded-md p-3">
               <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
@@ -365,7 +378,8 @@ export const NationModal: React.FC<NationModalProps> = ({
           )}
         </div>
 
-        <NationalSquad squad={squad} year={year} allNations={allNations} />
+        </section>
+        <NationalSquad key={nation.id+year} squad={squad} year={year} allNations={allNations} />
 
         <div className="mt-5">
           {(() => {

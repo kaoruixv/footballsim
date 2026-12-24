@@ -1,9 +1,17 @@
 import type {ActivePlayer,Appearance,CardEvent,CompetitionType,MatchIncident} from '../types'
-import {intensity,type Selection} from './management'
+import {intensity,automaticFormation,roles,position,type Formation,type Selection} from './management'
 type Random=()=>number
 
+// Keep the active goalkeeper (including an emergency replacement) out of
+// automatic scoring and regular penalty pools. Shootouts use their own rules.
+export function outfieldPlayers<T extends Pick<ActivePlayer,'position'>>(players:readonly T[]):T[] {
+  return players.filter(p=>p.position!=='GK')
+}
+
 export interface MatchLineup {
+  naturalOnly?:boolean;
   selection?:Selection;
+  formation?:Formation;
   squad:ActivePlayer[];
   appearances:Appearance[];
   incidents:MatchIncident[];
@@ -28,8 +36,8 @@ function substitute(plan:MatchLineup,teamId:string,minute:number,out:ActivePlaye
   const previous=plan.appearances.find(a=>a.playerId===out.id)!
   previous.off=minute
   const role=incoming.position==='GK'?'GK':previous.role
-  if(plan.selection && incoming.position!=='GK')incoming.position=out.position
-  plan.appearances.push({...(plan.selection?{role,generated:!incoming.isReal}:{}),name:incoming.name,playerId:incoming.id,on:minute,keeperFrom:incoming.position==='GK'?minute:undefined});
+  if(previous.role && incoming.position!=='GK')incoming.position=out.position
+  plan.appearances.push({...(previous.role?{role,generated:!incoming.isReal}:{}),name:incoming.name,playerId:incoming.id,on:minute,keeperFrom:incoming.position==='GK'?minute:undefined});
   plan.incidents.push({minute,teamId,kind:'substitution',player:out.name,playerId:out.id,replacement:incoming.name,replacementId:incoming.id,opportunity});
 }
 
@@ -42,25 +50,37 @@ export function addExtra(plan:MatchLineup,teamId:string,year:number,type:Competi
   if(used>=rule.limit+Number(rule.extra)||random()>.60)return;
   const bench=plan.squad.filter(p=>p.position!=='GK'&&!plan.appearances.some(a=>a.playerId===p.id));
   const outgoing=pick(onPitch(plan,91).filter(p=>p.position!=='GK'));
-  if(outgoing && bench.length)substitute(plan,teamId,91,outgoing,bench.find(p=>p.position===outgoing.position)??bench[0],used===rule.limit?'extra':'interval');
+  const incoming=bench.find(p=>p.position===outgoing?.position)??(plan.naturalOnly?undefined:bench[0])
+  if(outgoing && incoming)substitute(plan,teamId,91,outgoing,incoming,used===rule.limit?'extra':'interval');
 }
 
 export function buildLineup(teamId:string,year:number,competition:CompetitionType|undefined,red:number,
-  roster:readonly ActivePlayer[],random:Random,selection?:Selection):MatchLineup {
+  roster:readonly ActivePlayer[],random:Random,selection?:Selection,naturalOnly=true):MatchLineup {
   const pick=<T,>(list:T[])=>list[Math.floor(random()*list.length)]
-  const squad=selection?.squad.map(p=>({...p}))??roster.slice().sort((a,b)=>b.rating-a.rating);
+  const squad=selection?.squad.map(p=>({...p}))??roster.map(p=>({...p,natural:p.position})).sort((a,b)=>b.rating-a.rating);
+  const formation=selection?.sheet.formation??automaticFormation(teamId,year,roster);
+  const shape=selection?.slots??roles(formation);
   const starters:ActivePlayer[]=selection?squad.slice(0,11):[];
   if(!selection){
-    for(const [position,count] of [['GK',1],['DF',4],['MF',4],['FW',2]] as const)
-      starters.push(...squad.filter(p=>p.position===position).slice(0,count));
-    starters.push(...squad.filter(p=>p.position!=='GK' && !starters.includes(p)).slice(0,11-starters.length));
+    const used=new Set<string>();
+    // Reserve natural fits across every unit before filling missing slots.
+    shape.forEach((role,i)=>{
+      const p=squad.find(p=>!used.has(p.id)&&p.position===position(role));
+      if(p){starters[i]=p;used.add(p.id)}
+    });
+    shape.forEach((role,i)=>{
+      if(starters[i])return;
+      const p=squad.find(p=>!used.has(p.id)&&(p.position==='GK')===(role==='GK'));
+      if(p){starters[i]=p;used.add(p.id)}
+    });
+    // Sparse historical squads may not fit any era template. Keep the
+    // intended shape but report the actual unit instead of relabelling players.
+    starters.forEach((p,i)=>{if(p.position!==position(shape[i]))shape[i]=p.position});
   }
   const bench=squad.filter(p=>!starters.includes(p));
-  const plan:MatchLineup={squad,appearances:starters.map(p=>({name:p.name,playerId:p.id,on:0,keeperFrom:p.position==='GK'?0:undefined})),incidents:[],cards:[]};
-  if(selection){
-    plan.selection=selection
-    plan.appearances.forEach((a,i)=>{a.role=selection.slots[i];a.generated=!starters[i].isReal})
-  }
+  const plan:MatchLineup={naturalOnly,squad,formation,appearances:starters.flatMap((p,i)=>p?[{name:p.name,playerId:p.id,on:0,
+    keeperFrom:p.position==='GK'?0:undefined,role:shape[i],generated:!p.isReal}]:[]),incidents:[],cards:[]};
+  if(selection)plan.selection=selection;
   const booked=new Set<string>();
   const second=year>=1970 && red && random()<0.55;
   const dismissal=red?30+Math.floor(random()*59):0;
@@ -99,8 +119,8 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
       if(!out)return false
       const reserve=keeper&&rule.reserveKeeper&&!keeperException;
       if((changes>=rule.limit&&!reserve)||(minute!==46&&!used.has(minute)&&used.size>=rule.windows))return false;
-      const incoming=requested?bench.find(p=>p.id===requested && (p.position==='GK')===keeper):
-        bench.find(p=>p.position===(keeper?'GK':out.position)&&(!request||minute>=request.minute||p.id!==request.in))??(!keeper?bench.find(p=>p.position!=='GK'):undefined);
+      const incoming=requested?bench.find(p=>p.id===requested && (naturalOnly?p.position===out.position:(p.position==='GK')===keeper)):
+        bench.find(p=>p.position===(keeper?'GK':out.position)&&(!request||minute>=request.minute||p.id!==request.in))??(!naturalOnly&&!keeper?bench.find(p=>p.position!=='GK'):undefined);
       if(!incoming)return false;
       bench.splice(bench.indexOf(incoming),1);
       substitute(plan,teamId,minute,out,incoming,minute===46?'interval':'window');
@@ -147,6 +167,7 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
     }
     for(const _ of subs.filter(m=>m===minute).slice(request?.minute===minute?1:0)){
       const options=available().filter(p=>p.position!=='GK'&&p.id!==protectedId&&
+        (!naturalOnly||bench.some(b=>b.position===p.position&&(!request||minute>=request.minute||b.id!==request.in)))&&
         (!request||minute>=request.minute||p.id!==request.out))
       const outgoing=selection?options.sort((a,b)=>a.rating-b.rating)[0]:pick(options);
       if(outgoing)change(outgoing);

@@ -10,7 +10,8 @@ import {formNoise, gapScale, scoringShare} from './metrics';
 import {matchTotals} from './timelineStats';
 import { unl2027Standings, unl2027Scores } from '../data/historical/unl2027';
 import { EURO_2028_QUARTERS, EURO_2028_HOSTS } from '../data/historical/euroQualifiers';
-import {decision,fixtureTie,tieFor,type Tie,type FixedResult} from './resultRules';
+import {shootoutFinished,shootoutPlan} from './shootout';
+import {decision,fixtureTie,tieFor,type Tie,type FixedResult,type Pair} from './resultRules';
 import {fixedLeague,leagueCutoff} from './fixedLeague';
 import {rankGroup, comparePlaces, stableLot} from './standings';
 import {qualifyingVenue} from '../data/qualifierVenues';
@@ -74,7 +75,7 @@ import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamen
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
 import {selectTeam,formFrom,matchDay} from './management'
-import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, openPlayGoal, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
+import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, openPlayGoal, penaltyKick, takePenalty, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
   attachPotMeta,
@@ -711,7 +712,16 @@ export function squadEloAdjustment(elo: number, overall: number, coverage: numbe
   return Math.max(0, Math.min(1, coverage)) * Math.max(-24, Math.min(24, (squadElo - elo) * 0.30));
 }
 
-export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[], pools:NonNullable<Match['shootoutPools']>=[], recorded?:PenaltyKick[]): [number,number] {
+export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[], pools:NonNullable<Match['shootoutPools']>=[], target?:Pair): Pair {
+  // Some totals (e.g. 3–5) are possible only when the visitors kick first.
+  let first=0;
+  let plan=target&&shootoutPlan(target);
+  if(target&&!plan){
+    first=1;
+    plan=shootoutPlan([target[1],target[0]]);
+  }
+  // Legacy editors allowed unreachable totals. Keep those as a score only.
+  if(target&&!plan)return target;
   const ordered=squads.map(kickOrder);
   const size=Math.min(...ordered.map(s=>s.length));
   squads=ordered.map((players,i)=>{
@@ -719,21 +729,23 @@ export function playShootout(teams:string[], squads:ReturnType<typeof getSquadFo
     if(!keeper||new Set(players.map(p=>p.id)).size!==players.length)throw new Error('Invalid shootout lineup');
     const chosen=players.filter(p=>p!==keeper).slice(0,size-1);
     const eligible=kickOrder([...chosen,keeper]);
+    // Vary the opening order among the strongest five on a manual reroll.
+    if(plan)for(let j=Math.min(5,eligible.length)-1;j>0;j--){
+      const k=Math.floor(simulationRandom()*(j+1));
+      [eligible[j],eligible[k]]=[eligible[k],eligible[j]];
+    }
     pools.push({teamId:teams[i],order:eligible.map(p=>p.id),keeperId:keeper.id,excluded:players.filter(p=>!eligible.includes(p)).map(p=>p.id)});
     return eligible;
   });
   const scores:[number,number] = [0,0];
   for (let round=0; ;round++) {
-    for (const side of [0,1]) {
-      const kick = penaltyKick(teams[side],squads[side],squads[1-side],round);
-      // A regenerated dismissal or substitution can change who is eligible.
-      // Reassign the recorded outcomes to the new final players in kick order.
-      if(recorded?.[kicks.length])kick.outcome=recorded[kicks.length].outcome;
+    for (const side of [first,1-first]) {
+      const taker=squads[side][round%size];
+      const kick=takePenalty(teams[side],taker,squads[1-side],plan?.[kicks.length]);
       kicks.push(kick);
-      if (kick.outcome==='scored') scores[side]++;
-      if (round<5 && (scores[0]>scores[1]+5-round-side || scores[1]>scores[0]+4-round)) return scores;
+      if(kick.outcome==='scored')scores[side]++;
+      if(shootoutFinished(kicks.length,scores[first],scores[1-first]))return scores;
     }
-    if (round>=4 && scores[0]!==scores[1]) return scores;
   }
 }
 
@@ -1211,7 +1223,7 @@ export function simulateMatch(
   const lineups=[home,away].map((n,i)=>{
     const players=i?awayRoster:homeRoster
     const selection=advanced?selectTeam(n.id,players,teamsManaged[n.id],
-      matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys):undefined
+      matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys,effYear):undefined
     return planLineup(n,effYear,competitionType,i?preAwayRed:preHomeRed,suspendedKeys,players,selection)
   });
   const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
@@ -1232,7 +1244,8 @@ export function simulateMatch(
     if(sendOff&&simulationRandom()<.2&&!times.includes(sendOff.minute))times.push(sendOff.minute);
     let converted=0;
     for(const minute of new Set(times)){
-      const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0);
+      const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0,
+        {designated:lineups[side].selection?.penaltyTaker});
       // A converted kick consumes one of the fixed regulation goals. Saved
       // and missed kicks remain possible even when the side scored none.
       if(kick.outcome==='scored'&&penaltyLimit&&converted>=penaltyLimit[side])continue;
@@ -1283,8 +1296,8 @@ export function simulateMatch(
       overrideWinnerId=fixed.lots;
     }else if(fixed.kicks){
       [homePen,awayPen]=fixed.kicks;
-      if(fixed.regenerate&&match.shootout?.length){
-        playShootout([home.id,away.id],lineups.map(p=>onPitch(p,wentToExtraTime?120:90)),shootout,pools,match.shootout);
+      if(fixed.regenerate){
+        playShootout([home.id,away.id],lineups.map(p=>onPitch(p,wentToExtraTime?120:90)),shootout,pools,fixed.kicks);
       }
       decidedBy='PENS';
     }else if(fixed.replay){
@@ -1445,6 +1458,7 @@ export function simulateMatch(
     updatedMatch: {
       ...match,
       penalties,
+      formations:{[home.id]:lineups[0].formation!,[away.id]:lineups[1].formation!},
       ...(advanced?{sheets:{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}}:{}),
       synthetic:fixed||regulationOnly?true:undefined,
       effects:undefined,
@@ -1538,23 +1552,25 @@ export function applyMatchPrestigeBoost(
 export function applyDisciplinaryCardUpdates(
   tournament: Tournament,
   match: Match,
-  opts?: { confederation?: Confederation }
+  opts?: { confederation?: Confederation; ledgers?: WeakSet<object> }
 ): Tournament {
   if(match.awardedScore||match.played===false) return tournament;
-  const activeTeams = new Set<string>();
-  if (match.homeId) activeTeams.add(match.homeId);
-  if (match.awayId) activeTeams.add(match.awayId);
-
-  const nextSuspended: Record<string, number> = {};
-  for (const [key, rem] of Object.entries(tournament.suspendedPlayerKeys ?? {})) {
-    const teamId = key.split('::')[0];
-    if (activeTeams.has(teamId)) {
-      if (rem - 1 > 0) nextSuspended[key] = rem - 1;
-    } else if (rem > 0) {
-      nextSuspended[key] = rem;
-    }
+  // Never mutate the incoming save or an earlier command's result. Within
+  // a batch, only change the entries affected by this fixture.
+  const writable = (source?: Record<string, number>) => {
+    if (source && opts?.ledgers?.has(source)) return source;
+    const copy = {...source};
+    opts?.ledgers?.add(copy);
+    return copy;
+  };
+  const nextSuspended = writable(tournament.suspendedPlayerKeys);
+  for (const key of Object.keys(nextSuspended)) {
+    const team = key.split('::', 1)[0];
+    const served = (match.homeId && team === match.homeId) || (match.awayId && team === match.awayId);
+    if (served) nextSuspended[key]--;
+    if (nextSuspended[key] <= 0) delete nextSuspended[key];
   }
-  const yellowCounts: Record<string, number> = { ...(tournament.yellowCardCounts ?? {}) };
+  const yellowCounts = writable(tournament.yellowCardCounts);
   const effYear = match.matchYear ?? tournament.year;
   const isQualifying = match.stage === 'QUAL' || match.stage === 'PLAYOFF';
   const disc = getEraDisciplinaryRules(
@@ -10703,7 +10719,7 @@ export function advanceFinalsSecondGroupStage(
   });
 }
 
-export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>,recorded?:PenaltyKick[]){
+export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>,target?:Pair){
   const ids=[m.homeId!,m.awayId!];
   const kicks:PenaltyKick[]=[], pools:NonNullable<Match['shootoutPools']>=[];
   const squads=ids.map(id=>{
@@ -10723,8 +10739,8 @@ export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>
     if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
     return players;
   });
-  const [home,away]=playShootout(ids,squads,kicks,pools,recorded);
-  return {matchId:m.id,home,away,kicks,pools,winnerId:ids[Number(away>home)]};
+  const [home,away]=playShootout(ids,squads,kicks,pools,target);
+  return {matchId:m.id,home,away,kicks,pools:pools.length?pools:undefined,winnerId:ids[Number(away>home)]};
 }
 
 export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournament, nations: Record<string, Nation>, settings: SimSettings,play?:(m:Match)=>Match): TournamentGroup[] {

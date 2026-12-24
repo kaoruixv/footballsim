@@ -1,13 +1,13 @@
 import {fixtureDate,scheduledRounds} from './calendar'
-import {standings} from '../engine/club/formats'
-import {check,playMatch,randomFor} from '../engine/club/match'
-import type {Fixture,Row} from '../engine/club/types'
-import type {ClubPlan} from '../engine/club/players'
+import {standings} from '../engine/workshop/formats'
+import {check,playMatch,randomFor} from '../engine/workshop/match'
+import type {Fixture,Row} from '../engine/workshop/types'
+import type {SquadPlan} from '../engine/workshop/players'
 import {dateDay,applyLoad,workload,type Form} from '../engine/management'
 import {knockout,type Stage,type Template} from './schema'
 import {anniversary,draw,plan,slots,type Pool,type Step} from './plan'
 
-export type Context = {teams:Pool; plans:Record<string,ClubPlan>; forms:Record<string,Form>}
+export type Context = {lineupPolicy?:2; teams:Pool; plans:Record<string,SquadPlan>; forms:Record<string,Form>}
 export type Game = Fixture & {ground:string; label:string; decision?:string}
 export type Result = {
   id:string; field:string[]; games:Game[]; tables:Row[][]; places:string[][]
@@ -104,7 +104,7 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
     const f:Fixture={id,stage:s.id,home,away,date,counts:!tie,round:round+1,source:'scheduled',
       tie,leg:tie?first?2:1:undefined,firstLeg:first?.id,deciding,neutral:!advantage,noExtraTime:!s.extra}
     const now=dateDay(date)
-    const prep=plans[a]||plans[b]?{teams:plans,forms,day:now}:undefined
+    const prep=plans[a]||plans[b]?{teams:plans,forms,day:now,legacy:context.lineupPolicy===undefined}:undefined
     const run=()=>playMatch(f,teams,t.seed,id,{homeAdvantage:60*advantage},false,first,undefined,prep)
     // The modern engine ignores away goals. Probe regulation on its own
     // deterministic stream, then request extra time only if still level.

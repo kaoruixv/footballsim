@@ -316,7 +316,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
           <Archive className="mb-3 h-10 w-10 text-muted" />
           <h3 className="text-sm font-bold text-heading">No Archived Tournaments Yet</h3>
           <p className="mt-1 max-w-md text-xs text-muted">
-            Finish a tournament in the Tournament Hub or advance time with <strong className="text-amber-ink">+12Y</strong> / <strong className="text-heading">Next Year</strong> to record completed tournaments and all their fixtures here.
+            Complete a tournament or advance a year on the international timeline to archive fixtures here.
           </p>
         </div>
       ) : (

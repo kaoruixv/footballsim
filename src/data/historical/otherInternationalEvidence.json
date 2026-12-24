@@ -5,6 +5,7 @@
     "fcaf_ssd_1",
     "fcon_aru_1",
     "fcon_skn_1",
+    "glb_cgo_nzingoula",
     "wc_argentina_P-02358_1934",
     "wc_argentina_P-05772_1934",
     "wc_argentina_P-15632_1990",
@@ -24,6 +25,7 @@
     "wc_belgium_P-62963_1970",
     "wc_belgium_P-65653_1954",
     "wc_belgium_P-81829_1934",
+    "wc_belgium_P-87214_1934",
     "wc_belgium_P-88961_1954",
     "wc_bolivia_P-35684_1930",
     "wc_bolivia_P-46561_1950",
@@ -38,6 +40,7 @@
     "wc_brazil_P-70909_1978",
     "wc_brazil_P-77114_1934",
     "wc_brazil_P-93990_1934",
+    "wc_cameroon_P-11668_1982",
     "wc_chile_P-32614_1930",
     "wc_chile_P-74519_1998",
     "wc_chile_P-88235_1930",
@@ -171,18 +174,20 @@
     "wc_yugoslavia_P-63357_1950",
     "wc_yugoslavia_P-70887_1950"
   ],
+  "worldCupOnly": [
+    "wc_egypt_P-12336_1934",
+    "wc_egypt_P-76014_1934",
+    "wc_morocco_P-45711_1970",
+    "wc_morocco_P-99251_1970",
+    "wc_north_korea_P-03861_1966",
+    "wc_north_korea_P-27004_1966",
+    "wc_north_korea_P-70204_1966",
+    "wc_north_korea_P-74112_1966"
+  ],
   "recordedCaps": {
-    "glb_tan_tenge": [
-      1974
-    ],
-    "wc_cameroon_P-34300_1982": [
-      1972,
-      1975,
-      1981,
-      1982
-    ],
     "wc_zaire_P-01597_1974": [
       1972,
+      1973,
       1974,
       1976
     ]

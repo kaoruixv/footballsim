@@ -25,7 +25,7 @@ function message(e:unknown){
   return e instanceof Error?e.message:'Browser storage is unavailable.';
 }
 
-export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
+export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void,simulating=false){
   const [state,publish]=useState<TimelineState>(()=>createInitialState(SCENARIO_PRESETS[1]));
   const [hasSession,setSession]=useState(false);
   const storeRef=useRef(new TimelineStore());
@@ -148,11 +148,11 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
   },[ready,state]);
 
   useEffect(()=>{
-    if(!saving&&!(error&&hasSession)) return;
+    if(!simulating&&!saving&&!(error&&hasSession)) return;
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=true};
     window.addEventListener('beforeunload',warn);
     return ()=>window.removeEventListener('beforeunload',warn);
-  },[saving,error,hasSession]);
+  },[simulating,saving,error,hasSession]);
 
   function adopt(session:NationalSession){
     ++request.current;
@@ -261,8 +261,8 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void){
     return true;
   }
   // A render with a new state precedes the effect that queues its write.
-  const savingCurrent=saving||(ready&&state!==seen.current);
-  const status=error?'Unsaved':savingCurrent?'Saving…':receipt.saved?'Saved '+new Date(receipt.saved).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'No save yet';
+  const savingCurrent=simulating||saving||(ready&&state!==seen.current);
+  const status=error?'Unsaved':simulating?'Simulating…':savingCurrent?'Saving…':receipt.saved?'Saved '+new Date(receipt.saved).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'No save yet';
   const trigger=<>
   {summary&&<button className="fm-btn timeline-trigger" aria-label="Timelines" title={'Timelines · '+summary.name}
     disabled={savingCurrent||!!error||!!busy} onClick={()=>setBrowsing(true)}>

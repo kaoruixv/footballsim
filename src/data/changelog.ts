@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.8.3';
+export const CURRENT_APP_VERSION = '0.9.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,14 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'International football · Formations and match reports',highlights:[
+    {tag:'ENGINE',text:'National teams choose formations that fit their era and available players. Move outfield positions on the pitch grid, choose a penalty taker and review the starting shape in match reports.'},
+    {tag:'FIX',text:'Automatic penalty takers are outfield players. You can still designate a goalkeeper. Shootouts use the players who finished the match.'},
+    {tag:'DATA',text:'Corrected international careers and squad records keep selection within documented playing years.'},
+    {tag:'SEEDING',text:'Follow qualification on the map, then seed the finals from actual qualifiers or choose a historical draw where available.'},
+    {tag:'UI',text:'Regenerate goals, assists, cards, penalties, shootout kicks and match statistics while keeping the score and shootout result. Review national records and navigate tournament sections from the timeline.'},
+    {tag:'ENGINE',text:'Simulation and autosave preparation run in the background on supported browsers.'},
+  ]},
   {version:'Beta 0.8.3',date:'Dec 2026',title:'Choose the draw before each stage',highlights:[
     {tag:'UI',text:'Choose a historical draw beside Start, Advance or Draw Finals when a recorded draw is available. Finals default to fresh seeding. Turn on the historical draw to keep returning teams in their original places and fill vacancies with new qualifiers.'},
   ]},

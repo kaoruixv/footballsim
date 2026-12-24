@@ -4,7 +4,7 @@ import {deferredView} from '../components/deferredView'
 export const Workshop=deferredView(()=>import('./Workshop').then(m=>m.Workshop))
 
 const Records=deferredView(()=>import('./TimelineRecords').then(m=>m.TimelineRecords))
-export function WorkshopHistory({kind,id}:{kind:'national'|'club';id?:string}){
+export function WorkshopHistory({kind,id}:{kind:'national';id?:string}){
   const [open,show]=useState(false)
   if(!id)return null
   return <details className="fm-disclosure" onToggle={e=>show(e.currentTarget.open)}>

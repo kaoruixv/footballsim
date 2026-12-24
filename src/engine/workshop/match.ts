@@ -1,0 +1,116 @@
+import {preparePlayers,type Preparation} from './players'
+import {possessionShift} from '../management'
+import { sampleDixonColesScores, samplePoisson } from '../goalSampling'
+import { estimatedXg, formNoise, possession, scoringShare } from '../metrics'
+import { scoreLimit } from '../resultRules'
+import type { Team, Fixture, MatchOptions, Score } from './types'
+
+export function check(value: unknown, message: string): asserts value {
+  if (!value) throw new Error(message)
+}
+
+// Each fixture, draw and optional detail record owns a disjoint deterministic stream.
+export function randomFor(seed: number, key: string) {
+  let n = seed ^ 2166136261
+  for (let i = 0; i < key.length; i++) n = Math.imul(n ^ key.charCodeAt(i), 16777619)
+  return () => {
+    n = (n + 0x6d2b79f5) | 0
+    let x = Math.imul(n ^ (n >>> 15), 1 | n)
+    x ^= x + Math.imul(x ^ (x >>> 7), 61 | x)
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296
+  }
+}
+export function shuffle<T>(input: T[], seed: number, key: string) {
+  const values = input.slice(), random = randomFor(seed, key)
+  for (let i = values.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const value = values[i]
+    values[i] = values[j]
+    values[j] = value
+  }
+  return values
+}
+
+export function strength(team: Team) {
+  const value = team.elo
+  check(Number.isFinite(value), 'Missing strength for ' + team.id)
+  return value!
+}
+
+function shootout(random: () => number): [number, number] {
+  let h = 0, a = 0
+  for (let i = 1; i <= 5; i++) {
+    h += Number(random() < .76)
+    if (h - a > 6 - i || a - h > 5 - i) break
+    a += Number(random() < .76)
+    if (Math.abs(h - a) > 5 - i) break
+  }
+  while (h === a) {
+    h += Number(random() < .76)
+    a += Number(random() < .76)
+  }
+  return [h, a]
+}
+
+export function validateScore(score: Score) {
+  const valid = (n: number) => Number.isInteger(n) && n >= 0 && n <= scoreLimit
+  check(score && valid(score.hg) && valid(score.ag), 'Invalid score')
+  for (const p of [score.kicks, score.regulation]) if (p !== undefined)
+    check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
+}
+
+export function playMatch(f: Fixture, teams: Record<string, Team>, seed: number, key: string,
+  options: MatchOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
+  const { homeAdvantage = 60, chaos = 35, goalRate = 1 } = options
+  check(Number.isFinite(homeAdvantage) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
+  check(f.home !== f.away && teams[f.home] && teams[f.away], 'Invalid pairing')
+  if (f.firstLeg || first) check(first?.score && first.id === f.firstLeg && first.home === f.away &&
+    first.away === f.home && first.tie === f.tie, 'Invalid or unfinished first leg')
+  // Reverse the first leg to the return venue. Away goals never break a tie here.
+  const carry = first?.score ? first.score.ag - first.score.hg : 0
+  const gap = strength(teams[f.home]) - strength(teams[f.away]) + (f.neutral ? 0 : homeAdvantage)
+  const random = randomFor(seed, key + '/score')
+  const share = scoringShare(gap, chaos, 1)
+  const total = 2.52 * goalRate * (f.tie ? .90 : .95) + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
+  const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
+  const base=[rate(share),rate(1-share)]
+  const players=preparation?preparePlayers(f,preparation,base,randomFor(seed,key+'/players')):undefined
+  const [h,a]=players?.exposure.regulation??base
+  const rho = (f.tie ? -.10 : -.09) * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
+  let score: Score
+  if (fixed) {
+    validateScore(fixed)
+    score = structuredClone(fixed)
+    const reg = score.regulation
+    if(reg)players?.extra()
+    if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
+  } else {
+    const [hg, ag] = sampleDixonColesScores(h, a, rho, random)
+    score = { hg, ag }
+    if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
+      score.regulation = [hg, ag]
+      const extra=players?.extra()??[h,a]
+      score.hg += samplePoisson(extra[0] * .31, random)
+      score.ag += samplePoisson(extra[1] * .31, random)
+    }
+  }
+  let margin = score.hg - score.ag + carry
+  if (f.deciding && !margin && f.drawWinner) margin = f.drawWinner === f.home ? 1 : -1
+  if (f.deciding && !margin) {
+    score.kicks ??= shootout(randomFor(seed, key + '/kicks'))
+    margin = score.kicks[0] - score.kicks[1]
+    check(margin, 'Shootout must decide the tie')
+  } else check(score.kicks === undefined, 'Unexpected shootout')
+  const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
+  if (f.deciding) result.winner = margin > 0 ? f.home : f.away
+  if (detailed || players) {
+    const roll = randomFor(seed, key + '/detail')
+    const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
+      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
+    }))).sort((a, b) => a.minute - b.minute)
+    if(players)result.players=players.finish(goals,score.regulation?120:90)
+    const share=possession(gap,roll())+(players?possessionShift(players.sheets):0)
+    result.detail = { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
+  }
+  return result
+}

@@ -3,7 +3,7 @@ import {restore,summaries,type Archive,type RecordLine} from './library'
 import {Results} from './Results'
 import './workshop.css'
 
-export function TimelineRecords({kind,id}:{kind:'national'|'club';id:string}){
+export function TimelineRecords({kind,id}:{kind:'national';id:string}){
   const [history,setHistory]=useState<RecordLine[]>()
   const [current,select]=useState('')
   const [record,view]=useState<Archive>()

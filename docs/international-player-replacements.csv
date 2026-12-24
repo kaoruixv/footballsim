@@ -1,0 +1,27 @@
+playerId,player,nationId,position,worldCupYear,replacementId,replacement,kind,source
+f12_stp_4,Iniesta Monteiro,sao_tome,MF,-,intl_sao_tome_68888,Jokceleny Fernandes Carvalho,new,https://www.national-football-teams.com/player/68888/Jokceleny_Fernandes.html
+f12x_ban_1,Rana Mia,bangladesh,DF,-,intl_bangladesh_70906,Mohammad Rahmat Mia,new,https://www.national-football-teams.com/player/70906/Mohammad_Rahmat_Mia.html
+f12x_eri_2,Deyben Gebretsadik,eritrea,DF,-,intl_eritrea_75216,Eyob Ghmirmay,new,https://www.national-football-teams.com/player/75216/Eyob_Ghmirmay.html
+f12x_swz_2,Bongani Dlamini,eswatini,MF,-,intl_eswatini_71013,Sandile Gamedze,new,https://www.national-football-teams.com/player/71013/Sandile_Gamedze.html
+fcaf_eri_3,Eseyas Bereket,eritrea,DF,-,intl_eritrea_104160,Victor Fors,new,https://www.national-football-teams.com/player/104160/Victor_Fors.html
+fcaf_som_4,Ayman Mohamed,somalia,MF,-,intl_somalia_87118,Anis Nuur,new,https://www.national-football-teams.com/player/87118/Anis_Nuur.html
+fcaf_stp_5,Iniesta Semedo,sao_tome,MF,-,intl_sao_tome_64658,Marcos Barbeiro,new,https://www.national-football-teams.com/player/64658/Marcos_Barbeiro.html
+fcls_tch_pospisil,Bohumil Pospíšil,czechoslovakia,DF,-,intl_czechoslovakia_38832,Štefan Matlák,new,https://national-football-teams.com/player/38832/Stefan_Matlak.html
+fco_asa_8,Pati Feaunati,american_samoa,FW,-,intl_american_samoa_95634,Vaha Tua,new,https://www.national-football-teams.com/player/95634/Vaha_Tua.html
+fco_tah_4,Kévin Tissot,tahiti,DF,-,intl_tahiti_86854,François Hapipi,new,https://www.national-football-teams.com/player/86854/Francois_Hapipi.html
+fcon_aru_7,Isaiah Mohamed,aruba,MF,-,intl_aruba_92215,Jaybriën Romano,new,https://www.national-football-teams.com/player/92215/Jaybrien_Romano.html
+fcon_atg_1,Shahoi Morgan,antigua_barbuda,GK,-,intl_antigua_barbuda_100066,Shahoi Dorsett,new,https://www.national-football-teams.com/player/100066/Shahoi_Dorsett.html
+fcon_skn_5,Malian Roberts,st_kitts,DF,-,intl_st_kitts_82087,Malique Roberts,new,https://www.national-football-teams.com/player/82087/Malique_Roberts.html
+fcon_tca_1,Peterson Saint-Louis,turks_caicos,GK,-,intl_turks_caicos_88010,Peterson St. Fleurant,new,https://www.national-football-teams.com/player/88010/Peterson_St_Fleurant.html
+fcon_vir_5,Orion McGregory,us_virgin,MF,-,intl_us_virgin_92899,Andrew Shaffer,new,https://www.national-football-teams.com/player/92899/Andrew_Shaffer.html
+glb_aia_gumbs,Kapil Beke,anguilla,DF,-,intl_anguilla_71811,Marley Ipinson-Fabien,new,https://www.national-football-teams.com/player/71811/Marley_Ipinson_Fabien.html
+glb_sri_kamal,Samdurson Kamal,sri_lanka,DF,-,intl_sri_lanka_92503,Barath Suresh,new,https://www.national-football-teams.com/player/92503/Barath_Suresh.html
+glb_sym_al_hariri,Abdullah Al-Hariri,south_yemen,DF,-,intl_south_yemen_19734,Ahmed Ahmed Saeed,new,https://www.national-football-teams.com/player/19734/Ahmed_Ahmed_Saeed.html
+wc_egypt_P-12336_1934,Kamel Mosaoud,egypt,FW,1934,intl_egypt_99497,El-Sayed Marei,new,https://www.national-football-teams.com/player/99497/El_Sayed_Marei.html
+wc_egypt_P-76014_1934,Mahmoud El-Nigero,egypt,FW,1934,intl_egypt_102384,Hassan Abdin,new,https://www.national-football-teams.com/player/102384/Hassan_Abdin.html
+wc_morocco_P-45711_1970,Hadi Dahane,morocco,MF,1970,intl_morocco_78517,Abdallah Tazi,new,https://www.national-football-teams.com/player/78517/Abdallah_Tazi.html
+wc_morocco_P-99251_1970,Abdelkader Ouaraghli,morocco,GK,1970,intl_morocco_99569,Mohamed Khalidi,new,https://www.national-football-teams.com/player/99569/Mohamed_Khalidi.html
+wc_north_korea_P-03861_1966,Se-bok An,north_korea,MF,1966,wc_north_korea_P-00480_1966,Seung-hwi Im,existing,https://www.fifa.com/en/articles/portugal-korea-dpr-eusebio-england-1966
+wc_north_korea_P-27004_1966,Chang-kil Ryoo,north_korea,DF,1966,wc_north_korea_P-06724_1966,Jung-won Ha,existing,https://www.fifa.com/en/articles/portugal-korea-dpr-eusebio-england-1966
+wc_north_korea_P-70204_1966,Seung-woon Ke,north_korea,MF,1966,wc_north_korea_P-50323_1966,Bong-zin Han,existing,https://www.fifa.com/en/articles/portugal-korea-dpr-eusebio-england-1966
+wc_north_korea_P-74112_1966,Chi-an Li,north_korea,FW,1966,wc_north_korea_P-59059_1966,Seung-kook Yang,existing,https://www.fifa.com/en/articles/portugal-korea-dpr-eusebio-england-1966

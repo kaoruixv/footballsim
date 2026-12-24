@@ -5,11 +5,9 @@ import {resizeGuided} from './presets'
 import {criteria,entry} from './schema'
 import type {catalog} from './sources'
 
-const allowClubs=import.meta.env.MODE==='private'||import.meta.env.DEV
 type Catalog=ReturnType<typeof catalog>
-export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
+export function Teams({t,edit,advanced,teams,managed}:Editor&Catalog){
   const [q,query]=useState('')
-  const [filter,choose]=useState(t.teams[0]?.id.startsWith('c:')?'clubs':'nations')
   const [size,count]=useState(t.teams.length)
   const [stageId,target]=useState(t.stages[0].id)
   const destination=advanced&&t.stages.some(s=>s.id===stageId)?stageId:t.stages[0].id
@@ -27,8 +25,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   }
   const [region,area]=useState('')
   const labels=Object.fromEntries(t.stages.map(s=>[s.id,s.name]))
-  const available=Object.values(teams).filter(team=>filter==='all'||(filter==='clubs'?team.id.startsWith('c:'):
-    filter==='nations'?team.id.startsWith('n:'):packs.find(p=>p.code===filter)?.ids.includes(team.id)))
+  const available=Object.values(teams)
   const filtered=available.filter(team=>(!region||team.association===region)&&team.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>b.elo-a.elo)
   const selected=new Set(t.teams.map(e=>e.id))
@@ -42,10 +39,8 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   return <>
     <div className="cw-section">
       <h3>Find teams</h3>
-      <p>{allowClubs?'Create a timeline in club mode, then select it here to include clubs. Add from both lists for a mixed field. ':''}★ marks an active squad plan.</p>
+      <p>★ marks an active squad plan.</p>
       <div className="cw-grid">
-        <Choice label="Team pool" options={{nations:'National teams',...(allowClubs?{clubs:'Clubs',all:'All teams',...Object.fromEntries(packs.map(p=>[p.code,p.title]))}:{})}}
-          value={filter} set={v=>{choose(v);area('')}}/>
         <Choice label="Association" value={region} set={area} options={{'':'All associations',...Object.fromEntries(available.map(x=>[x.association,x.association]))}}/>
         <label>Search teams<input className="fm-control" type="search" value={q} onChange={e=>query(e.target.value)}/></label>
         {advanced&&<Choice label="Enter at" options={labels} value={destination} set={target}/>}
@@ -59,7 +54,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
           })}>Replace with top {size}</Button>
         <span>{filtered.length} available</span>
       </div>
-      {!filtered.length&&<p role="status">{filter==='clubs'&&!packs.length?'Select a saved club timeline to add clubs.':'No teams match these filters.'}</p>}
+      {!filtered.length&&<p role="status">No teams match these filters.</p>}
       <div className="cw-picker" aria-label="Available teams">
         {filtered.map(x=><button className="fm-btn" key={x.id} aria-pressed={selected.has(x.id)}
           disabled={!selected.has(x.id)&&selected.size>=128}

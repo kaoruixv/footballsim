@@ -1,12 +1,12 @@
 import {simulationRandom} from './simulationContext'
 import {onPitch,type MatchLineup} from './lineups'
-import {tacticsAt,intensity} from './management'
+import {tacticsAt,intensity,gridFeatures} from './management'
 import type {PlayerPosition} from '../types'
 
 function units(plan:MatchLineup,minute:number){
   const selection=plan.selection!
   const {sheet,reference}=selection
-  const t=tacticsAt(sheet,minute)
+  const t=tacticsAt(sheet,minute),geometry=gridFeatures(sheet.grid,sheet.formation)
   const score={GK:0,DF:0,MF:0,FW:0},count={...score}
   for(const p of onPitch(plan,minute)){
     const pos:PlayerPosition=p.position
@@ -17,13 +17,13 @@ function units(plan:MatchLineup,minute:number){
     count[pos]++
   }
   const avg=(pos:PlayerPosition)=>Math.max(-25,Math.min(10,score[pos]/(count[pos]||1)))
-  return {t,attack:.006*avg('FW')+.004*avg('MF'),defense:.006*avg('DF')+.004*avg('GK'),
+  return {t,geometry,attack:.006*avg('FW')+.004*avg('MF'),defense:.006*avg('DF')+.004*avg('GK'),
     shape:(count.FW-2)*.029-(count.DF-4)*.024,mid:count.MF-4}
 }
 
 function modifiers(plans:MatchLineup[],minute:number){
   const sides=plans.map(p=>units(p,minute))
-  return sides.map(({t,attack,shape,mid},i)=>{
+  return sides.map(({t,attack,shape,mid,geometry},i)=>{
     const rival=sides[1-i],o=rival.t
     // More bodies forward and quicker play open both ends. The value of
     // pressure, possession and counter runs depends on the opposing setup.
@@ -32,7 +32,9 @@ function modifiers(plans:MatchLineup[],minute:number){
     const matchup=.042*(t.counter*o.line-o.counter*t.line)+.028*(t.pressing*o.possession-o.pressing*t.possession)
       +.018*(t.width*rival.mid-o.width*mid)+.013*(t.possession*mid-o.possession*rival.mid)
       +.017*(t.line+o.line)+.014*(t.width+o.width)+.018*(t.pressing+o.pressing)
-    return Math.max(.55,Math.min(1.55,1+attack-rival.defense+openness+matchup))
+    return Math.max(.55,Math.min(1.55,1+attack-rival.defense+openness+matchup
+      +.045*geometry.width+.08*geometry.depth-.07*rival.geometry.cover+.04*geometry.central
+      +.04*(geometry.depth+rival.geometry.depth)))
   })
 }
 

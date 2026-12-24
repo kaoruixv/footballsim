@@ -5,12 +5,133 @@ export const shapes = {
   '4-3-3': ['GK','LB CB CB RB','CM DM CM','LW ST RW'],
   '4-2-3-1': ['GK','LB CB CB RB','DM DM','LM AM RM','ST'],
   '3-5-2': ['GK','CB CB CB','LM CM DM CM RM','ST ST'],
-  '5-3-2': ['GK','LB CB CB CB RB','CM CM CM','ST ST']
+  '5-3-2': ['GK','LB CB CB CB RB','CM CM CM','ST ST'],
+  '3-4-3': ['GK','CB CB CB','LM CM CM RM','LW ST RW'],
+  '2-3-5': ['GK','CB CB','LM CM RM','LW ST ST ST RW'],
+  '3-2-2-3': ['GK','LB CB RB','DM DM','AM AM','LW ST RW'],
+  '4-2-4': ['GK','LB CB CB RB','CM CM','LW ST ST RW']
 }
 export type Formation = keyof typeof shapes
 export const roles = (formation:Formation) => shapes[formation].flatMap(row=>row.split(' '))
 export function position(role:string):PlayerPosition {
+  if(role==='DF'||role==='MF'||role==='FW')return role
   return role==='GK'?'GK':/B$/.test(role)?'DF':/M$/.test(role)?'MF':'FW'
+}
+
+// Pitch coordinates: 5 columns, 7 rows, attacking upwards. Each entry
+// belongs to a stable XI slot, not a player ID; slot zero is always GK.
+export const gridColumns=5,gridRows=7,keeperCell=32
+export const presetGrids:Record<Formation,readonly number[]>={
+  '4-4-2':[32,25,26,28,29,15,16,18,19,1,3],
+  '4-3-3':[32,25,26,28,29,16,17,18,0,2,4],
+  '4-2-3-1':[32,25,26,28,29,21,23,10,12,14,2],
+  '3-5-2':[32,26,27,28,15,16,17,18,19,1,3],
+  '5-3-2':[32,25,26,27,28,29,16,17,18,1,3],
+  '3-4-3':[32,26,27,28,15,16,18,19,0,2,4],
+  '2-3-5':[32,26,28,15,17,19,0,1,2,3,4],
+  '3-2-2-3':[32,25,27,29,21,23,11,13,0,2,4],
+  '4-2-4':[32,25,26,28,29,16,18,0,1,3,4]
+}
+export function validGrid(grid:unknown):grid is number[]{
+  return Array.isArray(grid)&&grid.length===11&&grid[0]===keeperCell&&
+    [...grid].every((c,i)=>Number.isInteger(c)&&(i===0||c>=0&&c<30))&&new Set(grid).size===11
+}
+export function gridRole(cell:number):string{
+  if(cell===keeperCell)return 'GK'
+  const row=Math.floor(cell/5),col=cell%5
+  if(row===5)return col===0?'LB':col===4?'RB':'CB'
+  if(row===4)return col===0?'LWB':col===4?'RWB':'DM'
+  if(row===3)return col===0?'LM':col===4?'RM':'CM'
+  if(row===2)return col===0?'LM':col===4?'RM':'AM'
+  return col===0?'LW':col===4?'RW':row===1?'CF':'ST'
+}
+export function moveGrid(grid:readonly number[],slot:number,cell:number):number[]{
+  const next=[...grid]
+  if(!validGrid(next)||!Number.isInteger(slot)||slot<1||slot>10||!Number.isInteger(cell)||cell<0||cell>=30)return next
+  const occupied=next.indexOf(cell)
+  if(occupied>=0)next[occupied]=next[slot]
+  next[slot]=cell
+  return next
+}
+export function formationName(sheet:{formation:Formation;grid?:number[]}){
+  if(!sheet.grid)return sheet.formation
+  const lines=Array.from({length:6},(_,i)=>sheet.grid!.filter(c=>Math.floor(c/5)===5-i).length)
+  return 'Custom · '+lines.filter(Boolean).join('-')
+}
+// Measure a custom layout relative to its starting preset. Merely entering
+// custom mode without moving a slot has no gameplay effect. Old sheets get zero.
+export function gridFeatures(grid:number[]|undefined,formation:Formation='4-4-2'){
+  if(!grid)return {width:0,depth:0,cover:0,central:0}
+  function measure(cells:readonly number[]){
+    const out=cells.slice(1),cols=out.map(c=>c%5)
+    const back=out.filter(c=>c>=20)
+    return {width:(Math.max(...cols)-Math.min(...cols))/4,
+      depth:out.reduce((n,c)=>n+(5-Math.floor(c/5))/5,0)/10,
+      cover:new Set(back.map(c=>c%5)).size/5,
+      central:out.filter(c=>c>=10&&c<25&&c%5>0&&c%5<4).length/10}
+  }
+  const a=measure(grid),b=measure(presetGrids[formation])
+  return {width:a.width-b.width,depth:a.depth-b.depth,cover:a.cover-b.cover,central:a.central-b.central}
+}
+
+// Era priors are broad modeled tendencies, not claims about a specific
+// historical team's formation. User-selected shapes remain unrestricted.
+export function eraFormations(year:number):readonly Formation[] {
+  if(year<1925)return ['2-3-5']
+  if(year<1935)return ['2-3-5','3-2-2-3']
+  if(year<1955)return ['3-2-2-3','2-3-5']
+  if(year<1970)return ['4-2-4','4-3-3','3-2-2-3','4-4-2']
+  if(year<1990)return ['4-4-2','4-3-3','3-5-2','5-3-2','4-2-4']
+  if(year<2005)return ['4-4-2','3-5-2','4-3-3','5-3-2','4-2-3-1']
+  return ['4-3-3','4-2-3-1','4-4-2','3-5-2','3-4-3','5-3-2']
+}
+
+const positionCounts=Object.fromEntries(Object.keys(shapes).map(f=>{
+  const counts={GK:0,DF:0,MF:0,FW:0}
+  for(const role of roles(f as Formation))counts[position(role)]++
+  return [f,counts]
+})) as Record<Formation,Record<PlayerPosition,number>>
+
+export function supportsFormation(roster:readonly ActivePlayer[],formation:Formation){
+  const counts=positionCounts[formation]
+  return (Object.keys(counts) as PlayerPosition[]).every(pos=>
+    roster.filter(p=>p.position===pos).length>=counts[pos])
+}
+
+// Evaluate actual eligible positional depth, rather than generating cover first.
+// Score the best natural players in each unit; fill any shortage with a penalized
+// out-of-position estimate. A stable team preference breaks close decisions.
+export function automaticFormation<T extends ActivePlayer>(team:string,year:number,roster:readonly T[],
+  ability:(p:T)=>number=p=>p.rating,naturalOnly=true):Formation {
+  const candidates=eraFormations(year)
+  const groups={DF:[] as number[],MF:[] as number[],FW:[] as number[]}
+  for(const p of roster)if(p.position!=='GK')groups[p.position].push(ability(p)-(p.isReal?0:4))
+  const units=['DF','MF','FW'] as const
+  for(const pos of units)groups[pos].sort((a,b)=>b-a)
+  const strengths=units.flatMap(pos=>groups[pos])
+  const fallback=(strengths.length?strengths.reduce((a,b)=>a+b,0)/strengths.length:65)-18
+  let best=candidates[0],bestScore=-Infinity,bestMissing=Infinity
+  candidates.forEach((formation,i)=>{
+    const counts=positionCounts[formation]
+    let score=0,missing=0
+    const surplus:number[]=[]
+    for(const pos of units){
+      const natural=groups[pos].slice(0,counts[pos])
+      score+=natural.reduce((a,b)=>a+b,0)
+      missing+=counts[pos]-natural.length
+      surplus.push(...groups[pos].slice(counts[pos]))
+    }
+    surplus.sort((a,b)=>b-a)
+    for(let j=0;j<missing;j++)score+=surplus[j]===undefined?fallback:surplus[j]-18
+    // Up to 12 aggregate points of stable variation without consuming RNG.
+    score+=Math.max(0,8-i*2)+variation(team+'/shape/'+formation)*12
+    // No rating or era bonus can displace a fully staffed shape.
+    const shortage=naturalOnly?missing:0
+    if(shortage<bestMissing||(shortage===bestMissing&&score>bestScore)){
+      bestMissing=shortage;bestScore=score;best=formation
+    }
+  })
+  return best
 }
 
 export const choices = {
@@ -25,10 +146,12 @@ export const choices = {
 export type Tactics = Partial<Record<keyof typeof choices,number>>
 export type TeamPlan = {
   formation?:Formation
+  grid?:number[]
   starters?:string[]
   bench?:string[]
   omitted?:string[]
   captain?:string
+  penaltyTaker?:string
   tactics?:Tactics
   switchAt?:number
   late?:Tactics
@@ -41,7 +164,7 @@ export function validPlan(p:TeamPlan) {
   const ids=(list:string[]|undefined,n:number)=>list===undefined || Array.isArray(list)&&list.length<=n&&list.every(x=>typeof x==='string')
   const minute=(n:number)=>Number.isInteger(n)&&n>=1&&n<=89
   return !!p && typeof p==='object' && !Array.isArray(p) && (p.formation===undefined||Object.hasOwn(shapes,p.formation)) &&
-    ids(p.starters,11)&&ids(p.bench,9)&&ids(p.omitted,200)&&(!p.captain||typeof p.captain==='string')&&tactics(p.tactics)&&tactics(p.late)&&
+    (p.grid===undefined||validGrid(p.grid))&&ids(p.starters,11)&&ids(p.bench,9)&&ids(p.omitted,200)&&(!p.captain||typeof p.captain==='string')&&(p.penaltyTaker===undefined||typeof p.penaltyTaker==='string'&&p.penaltyTaker.length>0)&&tactics(p.tactics)&&tactics(p.late)&&
     (p.switchAt===undefined||minute(p.switchAt))&&(!p.substitution||minute(p.substitution.minute)&&
       typeof p.substitution.out==='string'&&typeof p.substitution.in==='string')
 }
@@ -86,11 +209,11 @@ export function variation(id:string) {
   return (n>>>0)/4294967296
 }
 export type Selection = ReturnType<typeof selectTeam>
-export type Sheet = {formation:Formation;captain:string;tactics?:Tactics;switchAt?:number;late?:Tactics}
+export type Sheet = {formation:Formation;grid?:number[];penaltyTaker?:string;captain:string;tactics?:Tactics;switchAt?:number;late?:Tactics}
 export type Candidate = ActivePlayer & {condition:Condition;reason:string}
-export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamPlan={},day=0,form:Form={},bans?:Set<string>){
-  const formation=plan.formation??'4-4-2'
-  const slots=roles(formation)
+export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamPlan={},day=0,form:Form={},bans?:Set<string>,
+  year=2026,legacyFormation=false,allowGenerated=true,naturalOnly=!legacyFormation){
+  const adjusted=(p:Candidate)=>p.rating-(100-p.condition.fitness)*.32+(p.condition.sharpness-85)*.07
   const pool:Candidate[]=[], names=new Set<string>(), ids=new Set<string>()
   function add(p:ActivePlayer){
     if(ids.has(p.id)||names.has(p.name))return
@@ -100,11 +223,17 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
     pool.push({...p,condition,reason})
     names.add(p.name);ids.add(p.id)
   }
-  for(const p of roster)add(p)
+  for(const p of roster)if(allowGenerated||p.isReal)add(p)
+  // Old manual-XI saves without a formation used fixed 4-4-2 slot indices.
+  const formation=plan.formation??(legacyFormation||plan.starters?.length?'4-4-2':
+    automaticFormation(team,year,pool.filter(p=>!p.reason),adjusted,naturalOnly))
+  const grid=validGrid(plan.grid)?[...plan.grid]:undefined
+  const slots=grid?grid.map(gridRole):roles(formation)
   const mean=roster.length?roster.reduce((s,p)=>s+p.rating,0)/roster.length:68
   // Add cover only where an eligible position group is short.
-  for(const [pos,n] of [['GK',2],['DF',6],['MF',6],['FW',4]] as const){
-    let need=n-pool.filter(p=>!p.reason&&p.position===pos).length
+  if(allowGenerated)for(const [pos,n] of [['GK',2],['DF',6],['MF',6],['FW',4]] as const){
+    const target=legacyFormation?n:Math.max(n,slots.filter(role=>position(role)===pos).length+1)
+    let need=target-pool.filter(p=>!p.reason&&p.position===pos).length
     for(let i=1;need>0;i++){
       const id=team+'/cover/'+pos+i
       const count=pool.length
@@ -114,16 +243,20 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
   }
   const available=pool.filter(p=>!p.reason)
   const t=plan.tactics??{}
-  const adjusted=(p:Candidate)=>p.rating-(100-p.condition.fitness)*.32+(p.condition.sharpness-85)*.07
   const value=(p:Candidate,role:string)=>adjusted(p)+(p.position===position(role)?0:-12)+
     (variation(p.id+'/pace')-.5)*((t.tempo??0)+(t.pressing??0)+(t.counter??0))*2+
     (variation(p.id+'/pass')-.5)*(t.possession??0)*4
   const starters:Candidate[]=[],used=new Set<string>()
-  const allowed=(p:Candidate,role:string)=>(role==='GK')===(p.position==='GK')
+  const allowed=(p:Candidate,role:string)=>naturalOnly?p.position===position(role):(role==='GK')===(p.position==='GK')
   // Reserve every valid manual pick before filling holes left by bans or retirements.
   slots.forEach((role,i)=>{
     const p=available.find(p=>p.id===plan.starters?.[i])
     if(p&&!used.has(p.id)&&allowed(p,role)){starters[i]=p;used.add(p.id)}
+  })
+  if(!legacyFormation)slots.forEach((role,i)=>{
+    if(starters[i])return
+    const list=available.filter(p=>!used.has(p.id)&&p.position===position(role))
+    if(list.length){const p=list.reduce((a,b)=>value(a,role)>=value(b,role)?a:b);starters[i]=p;used.add(p.id)}
   })
   slots.forEach((role,i)=>{
     if(starters[i])return
@@ -138,16 +271,16 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
   for(const pos of ['GK','DF','MF','FW'])if(!bench.some(p=>p.position===pos))take(rest.find(p=>p.position===pos))
   rest.forEach(take)
   const captain=starters.find(p=>p.id===plan.captain)??starters.reduce((a,b)=>a.rating>=b.rating?a:b)
-  const sheet:Sheet={formation,captain:captain.id,tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
+  const sheet:Sheet={formation,...grid?{grid}:{},captain:captain.id,penaltyTaker:plan.penaltyTaker,tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
   const squad=[...starters,...bench].map((p,i)=>({...p,rating:adjusted(p),
     position:i<11?position(slots[i]):p.position,natural:p.position}))
   // Compare to this same roster's fresh regulars by unit, independent of team Elo.
   const reference={} as Record<PlayerPosition,number>
   for(const pos of ['GK','DF','MF','FW'] as const){
     const group=pool.filter(p=>p.position===pos).sort((a,b)=>b.rating-a.rating).slice(0,{GK:1,DF:4,MF:4,FW:2}[pos])
-    reference[pos]=group.reduce((s,p)=>s+p.rating,0)/group.length
+    reference[pos]=group.length?group.reduce((s,p)=>s+p.rating,0)/group.length:mean
   }
-  return {pool,starters,bench,squad,slots,sheet,reference,substitution:plan.substitution}
+  return {pool,starters,bench,squad,slots,sheet,reference,substitution:plan.substitution,penaltyTaker:plan.penaltyTaker}
 }
 
 export function tacticsAt(sheet:Sheet|undefined,minute:number) {
@@ -166,20 +299,20 @@ export function possessionShift(sheets:(Sheet|undefined)[]){
     const early=(s?.switchAt??91)-1
     return (early*at(1)+(90-early)*at(90))/90
   }
-  return Math.round(share(sheets[0])-share(sheets[1]))
+  return Math.round(share(sheets[0])-share(sheets[1])+4*(gridFeatures(sheets[0]?.grid,sheets[0]?.formation).central-gridFeatures(sheets[1]?.grid,sheets[1]?.formation).central))
 }
 export type PlayerReport = {
-  lineups:Record<string,Appearance[]>;sheets?:Record<string,Sheet>;goals?:GoalEvent[];cards?:CardEvent[]
+  lineups:Record<string,Appearance[]>;sheets?:Record<string,Sheet>;formations?:Record<string,Formation>;goals?:GoalEvent[];cards?:CardEvent[]
   incidents?:MatchIncident[];award?:string;duration:number
 }
-export function workload(key:string,day:number,id:string,r:PlayerReport,club=false):Workload {
+export function workload(key:string,day:number,id:string,r:PlayerReport,includeDiscipline=false):Workload {
   const sheet=r.sheets![id]
   return {key,day,players:r.lineups[id].map(a=>{
     const end=a.off??r.duration,minutes=end-a.on
     const early=Math.max(0,Math.min(end,sheet.switchAt??end)-a.on)
     const effort=early*intensity(sheet,1)+(minutes-early)*intensity(sheet,90)
     const injury=r.incidents?.find(e=>e.kind==='injury'&&e.teamId===id&&e.playerId===a.playerId)
-    const cards=club?r.cards?.filter(c=>c.teamId===id&&c.playerId===a.playerId):undefined
+    const cards=includeDiscipline?r.cards?.filter(c=>c.teamId===id&&c.playerId===a.playerId):undefined
     const red=cards?.find(c=>c.type==='RED')
     return [a.playerId!,Math.round(effort*(a.keeperFrom===a.on ? .16 : .34)),minutes,
       injury?.forcedExit?5+Math.floor(variation(key+a.playerId)*24):injury?2:0,

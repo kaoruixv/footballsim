@@ -1,6 +1,6 @@
-import {day} from '../engine/club/calendar'
-import {leaguePhase,roundRobin} from '../engine/club/formats'
-import {shuffle} from '../engine/club/match'
+import {day} from '../engine/workshop/calendar'
+import {leaguePhase,roundRobin} from '../engine/workshop/formats'
+import {shuffle} from '../engine/workshop/match'
 import {knockout,type Stage} from './schema'
 
 // An odd field needs a bye in every round. Keep complete distance classes

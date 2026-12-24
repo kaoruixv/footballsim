@@ -317,7 +317,7 @@ fco_asa_4,Puni Samuelu,american_samoa,DF,2019,2030,52
 fco_asa_5,Ueli Tualaulelei,american_samoa,DF,2019,2030,52
 fco_asa_7,Austin Kaleopa,american_samoa,MF,2019,2031,52
 f12_asm_4,Tala Fereti,american_samoa,FW,2023,2034,57
-fco_asa_8,Pati Feaunati,american_samoa,FW,2023,2033,53
+intl_american_samoa_95634,Vaha Tua,american_samoa,FW,2024,2033,53
 fco_asa_2,Matthew Taga'i,american_samoa,GK,2023,2033,51
 db_american_samoa_2025_0,Raymond Waqa,american_samoa,GK,2025,2029,50
 db_american_samoa_2025_3,Raphael Gunemba,american_samoa,DF,2025,2029,49
@@ -482,7 +482,7 @@ db_anguilla_2014_10,Levi Charles,anguilla,FW,2014,2024,49
 db_anguilla_2014_5,Michail Molino,anguilla,MF,2014,2024,48
 db_anguilla_2014_9,Leon Bateau,anguilla,FW,2014,2024,48
 db_anguilla_2014_8,Shamar Antonio,anguilla,FW,2014,2024,47
-glb_aia_gumbs,Kapil Beke,anguilla,DF,2015,2027,57
+intl_anguilla_71811,Marley Ipinson-Fabien,anguilla,DF,2018,2027,57
 f12x_aia_2,Vershawn Hodge,anguilla,MF,2018,2030,52
 fcon_aia_3,Luke Paris,anguilla,DF,2019,2031,51
 glb_aia_bryan,Lamar Carpenter,anguilla,FW,2021,2032,58
@@ -558,7 +558,7 @@ fcon_atg_8,D'Andre Bishop,antigua_barbuda,MF,2019,2034,63
 fcon_atg_3,Kieron Richards,antigua_barbuda,DF,2019,2031,62
 fcon_atg_5,Kendukar Challenger,antigua_barbuda,DF,2019,2031,61
 glb_atg_martin,Nick Townsend,antigua_barbuda,GK,2022,2030,68
-fcon_atg_1,Shahoi Morgan,antigua_barbuda,GK,2023,2033,61
+intl_antigua_barbuda_100066,Shahoi Dorsett,antigua_barbuda,GK,2025,2033,61
 db_antigua_barbuda_2025_3,Kemar Molino,antigua_barbuda,FW,2025,2029,62
 db_antigua_barbuda_2025_0,Tyrone Joseph,antigua_barbuda,DF,2025,2029,61
 db_antigua_barbuda_2025_1,Dwayne Decordova-Reid,antigua_barbuda,MF,2025,2029,60
@@ -801,7 +801,7 @@ fcon_aru_3,Darryl Bäly,aruba,DF,2021,2031,54
 fcon_aru_4,Diederick Luydens,aruba,DF,2022,2033,54
 glb_aru_ostiana,Rovien Ostiana,aruba,MF,2023,2032,60
 fcon_aru_5,Dimaggio Senchi,aruba,MF,2023,2033,53
-fcon_aru_7,Isaiah Mohamed,aruba,MF,2023,2035,53
+intl_aruba_92215,Jaybriën Romano,aruba,MF,2023,2035,53
 fcon_aru_1,Jahmani Eisden,aruba,GK,2024,2036,52
 db_aruba_2025_0,Sem Vos,aruba,DF,2025,2029,52
 db_aruba_2025_2,Niels Hendriks,aruba,FW,2025,2029,52
@@ -1253,7 +1253,7 @@ db_bangladesh_2014_7,Tariq Islam,bangladesh,FW,2014,2024,54
 fafc_ban_4,Bishwanath Ghosh,bangladesh,DF,2018,2029,59
 fafc_ban_5,Saad Uddin,bangladesh,DF,2018,2031,59
 glb_ban_marma,Anisur Rahman Zico,bangladesh,GK,2019,2029,65
-f12x_ban_1,Rana Mia,bangladesh,DF,2019,2030,61
+intl_bangladesh_70906,Mohammad Rahmat Mia,bangladesh,DF,2018,2030,61
 glb_ban_hossain_r,Rakib Hossain,bangladesh,FW,2021,2031,66
 fafc_ban_3,Tariq Kazi,bangladesh,DF,2021,2032,60
 fafc_ban_7,Mohammad Ridoy,bangladesh,MF,2021,2034,59
@@ -4250,7 +4250,7 @@ fcls_tch_tichy,Jiří Tichý,czechoslovakia,DF,1957,1964,85
 fhist_tch_popluhar,Ján Popluhár,czechoslovakia,DF,1958,1967,88
 fcls_tch_scherer,Adolf Scherer,czechoslovakia,FW,1958,1964,87
 fcls_tch_kadraba,Josef Kadraba,czechoslovakia,FW,1958,1963,85
-fcls_tch_pospisil,Bohumil Pospíšil,czechoslovakia,DF,1958,1964,84
+intl_czechoslovakia_38832,Štefan Matlák,czechoslovakia,DF,1959,1964,84
 fcls_tch_kvasnak,Andrej Kvašňák,czechoslovakia,MF,1960,1970,88
 fcls_tch_jelinek,Josef Jelínek,czechoslovakia,FW,1961,1962,84
 db_czechoslovakia_1965_0,Pavel Černý,czechoslovakia,DF,1965,1982,78
@@ -5374,10 +5374,10 @@ fcaf_eri_5,Mohammed Saeid,eritrea,MF,2019,2027,61
 f12_eri_4,Ali Sulaiman,eritrea,FW,2019,2031,60
 fcaf_eri_4,Ali Sulieman,eritrea,FW,2019,2032,59
 f12x_eri_1,Abel Okray,eritrea,MF,2019,2030,58
-f12x_eri_2,Deyben Gebretsadik,eritrea,DF,2019,2030,58
+intl_eritrea_75216,Eyob Ghmirmay,eritrea,DF,2019,2030,58
 fcaf_eri_2,Filmon Tumzghi,eritrea,DF,2019,2030,56
 fcaf_eri_1,Abdulahi Abdurahman,eritrea,GK,2019,2029,55
-fcaf_eri_3,Eseyas Bereket,eritrea,DF,2021,2032,56
+intl_eritrea_104160,Victor Fors,eritrea,DF,2026,2032,56
 db_eritrea_2025_0,Abubeker Panom,eritrea,MF,2025,2029,56
 db_eritrea_2025_2,Suleman Hamid,eritrea,MF,2025,2029,54
 db_eritrea_2025_1,Dawa Tesfaye,eritrea,MF,2025,2029,53
@@ -5556,7 +5556,7 @@ db_eswatini_2014_4,Deon Daka,eswatini,MF,2014,2024,57
 f12x_swz_1,Sandile Ginindza,eswatini,GK,2015,2027,61
 glb_swz_ginindza,Ncamiso Dlamini,eswatini,GK,2018,2029,66
 fcaf_swz_2,Lindo Mkhonta,eswatini,DF,2018,2029,63
-f12x_swz_2,Bongani Dlamini,eswatini,MF,2018,2029,61
+intl_eswatini_71013,Sandile Gamedze,eswatini,MF,2018,2029,61
 fcaf_swz_6,Justice Figuareido,eswatini,FW,2019,2031,65
 fcaf_swz_5,Mzwandile Mabelesa,eswatini,MF,2019,2030,63
 f12x_swz_3,Philani Mkhontfo,eswatini,FW,2019,2030,62
@@ -13734,8 +13734,8 @@ db_sao_tome_2014_0,Matheus Oliveira,sao_tome,GK,2014,2024,52
 db_sao_tome_2014_6,Bruno Ribeiro,sao_tome,MF,2014,2024,52
 glb_stp_iniesta,Harramiz,sao_tome,FW,2015,2026,67
 fcaf_stp_2,Ivonaldo Viegas,sao_tome,DF,2015,2028,59
-f12_stp_4,Iniesta Monteiro,sao_tome,MF,2017,2029,60
-fcaf_stp_5,Iniesta Semedo,sao_tome,MF,2017,2029,59
+intl_sao_tome_68888,Jokceleny Fernandes Carvalho,sao_tome,MF,2017,2029,60
+intl_sao_tome_64658,Marcos Barbeiro,sao_tome,MF,2016,2029,59
 fcaf_stp_4,Joel Neves,sao_tome,MF,2019,2030,59
 f12x_stp_1,Gilberto d'Almeida,sao_tome,GK,2019,2030,57
 f12_stp_3,Adjakson Ramos,sao_tome,DF,2021,2032,59
@@ -14631,7 +14631,7 @@ f12_som_3,Mohamud Ali,somalia,DF,2019,2030,58
 fcaf_som_3,Yonis Farah,somalia,DF,2019,2031,57
 fcaf_som_6,Anwar Shakunda,somalia,FW,2019,2031,57
 f12_som_4,Farhan Ahmed,somalia,FW,2019,2030,57
-fcaf_som_4,Ayman Mohamed,somalia,MF,2022,2034,56
+intl_somalia_87118,Anis Nuur,somalia,MF,2022,2034,56
 glb_som_ibrahim_y,Yusuf Ali,somalia,MF,2023,2033,63
 fcaf_som_5,Sak Hassan,somalia,MF,2023,2034,57
 db_somalia_2025_0,Robel Bekele,somalia,DF,2025,2029,51
@@ -14892,7 +14892,7 @@ db_south_yemen_1965_1,Ziad Khoury,south_yemen,GK,1965,1982,52
 db_south_yemen_1965_10,Faisal Mansour,south_yemen,MF,1965,1982,52
 db_south_yemen_1965_14,Tariq Al-Harbi,south_yemen,FW,1965,1982,52
 glb_sym_al_mass,Abubakar Al-Mass,south_yemen,FW,1975,1990,72
-glb_sym_al_hariri,Abdullah Al-Hariri,south_yemen,DF,1975,1989,70
+intl_south_yemen_19734,Ahmed Ahmed Saeed,south_yemen,DF,1982,1985,70
 glb_nye_al_khorabi,Jamal Al-Khorabi,north_yemen,MF,1989,1989,70
 glb_sym_al_khorabi,Jamal Al-Khorabi,yemen,MF,1990,1997,70
 db_south_yemen_1983_7,Tariq Al-Qahtani,south_yemen,MF,1983,1998,61
@@ -15113,7 +15113,7 @@ db_sri_lanka_2014_11,Kiran Gurung,sri_lanka,FW,2014,2024,50
 f12x_sri_1,Kavindu Ishan,sri_lanka,FW,2015,2028,59
 f12_sri_2,Charitha Rathnayake,sri_lanka,DF,2015,2029,57
 glb_sri_raseek,Waseem Razeek,sri_lanka,FW,2019,2028,64
-glb_sri_kamal,Samdurson Kamal,sri_lanka,DF,2021,2030,62
+intl_sri_lanka_92503,Barath Suresh,sri_lanka,DF,2023,2030,62
 f12_sri_5,Dillon De Silva,sri_lanka,FW,2021,2033,60
 fafc_sri_1,Kaveesh Fernando,sri_lanka,GK,2022,2032,54
 fafc_sri_5,Adhavan Rajamohan,sri_lanka,MF,2023,2030,58
@@ -15173,7 +15173,7 @@ fcon_skn_6,Tyquan Terrell,st_kitts,MF,2019,2032,64
 fcon_skn_9,Rowan Liburd,st_kitts,FW,2019,2028,63
 fcon_skn_2,Andre Burley,st_kitts,DF,2021,2032,64
 fcon_skn_8,Tiquanny Williams,st_kitts,FW,2021,2034,64
-fcon_skn_5,Malian Roberts,st_kitts,DF,2022,2034,62
+intl_st_kitts_82087,Malique Roberts,st_kitts,DF,2021,2034,62
 fcon_skn_1,Zaykeese Smith,st_kitts,GK,2023,2034,62
 db_st_kitts_2025_2,Andre Joseph,st_kitts,MF,2025,2029,64
 db_st_kitts_2025_1,Levi Nicholson,st_kitts,MF,2025,2029,62
@@ -15855,7 +15855,7 @@ fco_tah_3,Kevin Barbe,tahiti,DF,2019,2030,60
 fco_tah_1,Teave Teamotuaitau,tahiti,GK,2021,2031,60
 f12_tah_4,Eddy Kaspard,tahiti,FW,2022,2033,63
 fco_tah_8,Roonui Tinirauarii,tahiti,MF,2022,2032,61
-fco_tah_4,Kévin Tissot,tahiti,DF,2022,2031,59
+intl_tahiti_86854,François Hapipi,tahiti,DF,2022,2031,59
 fco_tah_9,Benoît Mathon,tahiti,FW,2024,2031,60
 db_tahiti_2025_0,Benoît Lambert,tahiti,GK,2025,2029,58
 db_tahiti_2025_1,Nicolas Rousseau,tahiti,DF,2025,2029,57
@@ -16711,7 +16711,7 @@ glb_tca_paul,Junior Paul,turks_caicos,FW,2019,2030,58
 glb_tca_brooks,Sebastian Turbyfield,turks_caicos,GK,2021,2031,56
 fcon_tca_3,Kristen Howell,turks_caicos,DF,2021,2033,50
 fcon_tca_6,Emmanuel Martin,turks_caicos,FW,2023,2036,51
-fcon_tca_1,Peterson Saint-Louis,turks_caicos,GK,2023,2035,49
+intl_turks_caicos_88010,Peterson St. Fleurant,turks_caicos,GK,2023,2035,49
 db_turks_caicos_2025_1,Liam Molino,turks_caicos,DF,2025,2029,48
 db_turks_caicos_2025_0,Levi Bailey,turks_caicos,DF,2025,2029,45
 db_turks_caicos_2025_2,Dwayne Lawrence,turks_caicos,MF,2025,2029,45
@@ -17170,7 +17170,7 @@ fcon_vir_3,Quinn Farrell,us_virgin,DF,2021,2034,50
 fcon_vir_2,Karson Kendall,us_virgin,DF,2021,2033,49
 fcon_vir_6,Naqwan Henry,us_virgin,FW,2022,2035,50
 fcon_vir_4,Carmelo Rodriguez,us_virgin,MF,2023,2035,49
-fcon_vir_5,Orion McGregory,us_virgin,MF,2023,2035,49
+intl_us_virgin_92899,Andrew Shaffer,us_virgin,MF,2023,2035,49
 fcon_vir_1,Dylan Ramos,us_virgin,GK,2023,2035,48
 db_us_virgin_2025_0,Ryan Garcia,us_virgin,DF,2025,2029,46
 db_us_virgin_2025_1,Kieron Blake,us_virgin,MF,2025,2029,46
@@ -18154,3 +18154,7 @@ rus_bulykin,Dmitri Bulykin,russia,FW,2003,2004,80
 rus_karyaka,Andrei Karyaka,russia,MF,2001,2005,79
 rus_kirichenko,Dmitri Kirichenko,russia,FW,2003,2006,78
 rus_panov,Aleksandr Panov,russia,FW,1998,2004,76
+intl_egypt_99497,El-Sayed Marei,egypt,FW,1934,1934,76
+intl_egypt_102384,Hassan Abdin,egypt,FW,1936,1936,76
+intl_morocco_99569,Mohamed Khalidi,morocco,GK,1969,1969,76
+intl_morocco_78517,Abdallah Tazi,morocco,MF,1968,1978,76

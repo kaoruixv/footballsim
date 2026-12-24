@@ -13,6 +13,7 @@ type Evidence=[string,string|null,Record<string,PlayerPosition>,number[]];
 const observations=evidence as unknown as Record<string,Evidence>;
 type CareerEvidence = SeniorInternationalCareer & { capYears?: number[]; birthDate?: string };
 const uncapped = new Set(otherEvidence.uncapped);
+const worldCupOnly = new Set(otherEvidence.worldCupOnly);
 const recordedCaps = new Map(Object.entries(otherEvidence.recordedCaps));
 const careers: Partial<Record<string, CareerEvidence>> = internationalCareers;
 
@@ -32,11 +33,14 @@ export function playerIndex(files:readonly [string,string,boolean][]){
       const record=Object.hasOwn(observations,id)?observations[id]:undefined;
       const career=Object.hasOwn(careers,id)?careers[id]:undefined;
       const {debutYear,finalCapYear,capNationId,capYears,birthDate}=career??{};
+      const association=capNationId ? {capNationId} : {};
       const player:HistoricalPlayer={
         observations:record?.[2] ?? (years?Object.fromEntries(years.split('|').map(y=>[y,pos as PlayerPosition])):undefined),
         birthDate:record?.[1]??birthDate,sourceId:record?.[0],olympicExclusions:record?.[3],
-        internationalCareer:debutYear===undefined?undefined:{debutYear,finalCapYear,...(capNationId && {capNationId})},
+        internationalCareer:debutYear!==undefined ? {debutYear,finalCapYear,...association}
+          : finalCapYear!==undefined ? {finalCapYear,...association} : undefined,
         uncapped:uncapped.has(id)||undefined,
+        worldCupOnly:worldCupOnly.has(id)||undefined,
         capYears:capYears ?? recordedCaps.get(id),
         source:id.startsWith('db_')?'placeholder':'reconstructed',
         id,name,nationId,position:pos as PlayerPosition,eraStart,eraEnd,rating,isLegend:false,

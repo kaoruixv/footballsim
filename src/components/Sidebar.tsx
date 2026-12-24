@@ -55,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }[] = [
     {
       id: 'TOURNAMENT',
-      label: 'Tournament Hub',
+      label: hasActiveTournament ? 'Tournament Hub' : 'International timeline',
       icon: <Trophy className="h-4 w-4" />,
       badge: hasActiveTournament ? 'LIVE' : undefined,
     },

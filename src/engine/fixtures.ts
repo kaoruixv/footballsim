@@ -61,7 +61,7 @@ type Operations=Pick<typeof import('./simulator'),
   'finalizeTournamentSummary'>;
 
 export function nationalReport(m:Match):PlayerReport {
-  return {lineups:m.stats?.lineups??{},sheets:m.sheets,goals:m.goals,cards:m.cards,incidents:m.stats?.incidents,
+  return {lineups:m.stats?.lineups??{},sheets:m.sheets,formations:m.formations,goals:m.goals,cards:m.cards,incidents:m.stats?.incidents,
     award:m.stats?.manOfTheMatch?.playerId,duration:matchDuration(m)}
 }
 
@@ -87,7 +87,7 @@ export function createFixtureEngine({
 }:Operations){
   // Only mutate the transaction's detached nation records. Journal actual
   // changes after caps, so score corrections can reverse them precisely.
-  function recordFixture(t:Tournament,match:Match,nations:TimelineState['nations'],conf?:Confederation):Tournament{
+  function recordFixture(t:Tournament,match:Match,nations:TimelineState['nations'],conf?:Confederation,ledgers?:WeakSet<object>):Tournament{
     const home=nations[match.homeId!],away=nations[match.awayId!];
     recordWorkload(t,match,nations)
     const h=home.elo,a=away.elo,hp=home.tempPrestigeBoost??0,ap=away.tempPrestigeBoost??0;
@@ -98,12 +98,12 @@ export function createFixtureEngine({
     match.effects={order,home:home.elo-h,away:away.elo-a,homePrestige:(home.tempPrestigeBoost??0)-hp,awayPrestige:(away.tempPrestigeBoost??0)-ap};
     const initialDiscipline=t.initialDiscipline??(!t.resultSequence&&!getAllTournamentMatches(t).some(x=>x.played&&x.homeId&&x.awayId&&!x.awardedScore)?
       {suspendedPlayerKeys:{...t.suspendedPlayerKeys},yellowCardCounts:{...t.yellowCardCounts}}:undefined);
-    const next=applyDisciplinaryCardUpdates(t,match,{confederation:conf});
+    const next=applyDisciplinaryCardUpdates(t,match,{confederation:conf,ledgers});
     return {...next,resultSequence:order,initialDiscipline};
   }
 
   function playFixture(t:Tournament,m:Match,nations:TimelineState['nations'],settings:SimSettings,
-    group?:TournamentGroup,conf?:Confederation,fixed?:FixedResult,regulationOnly?:FixedResult['score']):{t:Tournament;match:Match}{
+    group?:TournamentGroup,conf?:Confederation,fixed?:FixedResult,regulationOnly?:FixedResult['score'],ledgers?:WeakSet<object>):{t:Tournament;match:Match}{
     if(m.played||!m.homeId||!m.awayId) return {t,match:m};
     const home=nations[m.homeId],away=nations[m.awayId];
     if(!home||!away) return {t,match:m};
@@ -112,12 +112,12 @@ export function createFixtureEngine({
     const {updatedMatch:match}=simulateMatch(tournamentFixture(t,m),nations,getTournamentHostIds(t),t.year,settings,
       !m.replayOf&&knockout,t.type,bans,t.strengthSnapshot,m.replayOf?{}:tie,fixed,regulationOnly);
     if(!match.played||match.awardedScore) return {t,match};
-    const updated=recordFixture(t,match,nations,conf);
+    const updated=recordFixture(t,match,nations,conf,ledgers);
     if(!m.replayOf&&match.decidedBy==='REPLAY'&&match.replayScore){
       const [rh,ra]=match.replayScore.split(' ')[0].split('-').map(Number);
       const replay:Match={id:m.id+'__replay',stage:m.stage,replayOf:m.id,groupName:'Replay · '+(m.groupName??m.stage),
         homeId:m.homeId,awayId:m.awayId,matchYear:match.matchYear,played:false,homeScore:null,awayScore:null,unrated:m.unrated};
-      const result=playFixture(updated,replay,nations,settings,undefined,conf,{score:[rh,ra]});
+      const result=playFixture(updated,replay,nations,settings,undefined,conf,{score:[rh,ra]},undefined,ledgers);
       match.replay=result.match;
       match.replay.synthetic=fixed?true:undefined;
       if(rh===ra) match.replay.lotWinnerId=match.tieWinnerId??match.winnerId??undefined;
@@ -128,6 +128,9 @@ export function createFixtureEngine({
 
   function runFixtures(input:Tournament,source:TimelineState['nations'],settings:SimSettings,cmd:FixtureCommand){
     validateCommand(input,cmd);
+    // Private to this command, including replays. A new stage can replace
+    // either ledger, so track ownership by identity instead of match number.
+    const ledgers = new WeakSet<object>();
     const nations=Object.fromEntries(Object.entries(source).map(([id,n])=>[id,{...n,titles:{...n.titles}}]));
     let t=input,playedCount=0;
     const {mode,history=[]}=cmd;
@@ -147,7 +150,7 @@ export function createFixtureEngine({
           originalFixtureDate:m.originalFixtureDate??(m.projectedFixtureDate?undefined:m.fixtureDate)};
         else if(m.matchYear!==matchYear||m.projectedFixtureDate===undefined)m={...m,matchYear,projectedFixtureDate:false};
       }
-      const result=playFixture(t,m,nations,settings,g,conf);
+      const result=playFixture(t,m,nations,settings,g,conf,undefined,undefined,ledgers);
       if(result.match.played){playedCount++;calendar?.onPlayed(result.match);cmd.onProgress?.(playedCount)}
       t=result.t;
       return result.match;

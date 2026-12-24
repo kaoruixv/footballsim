@@ -180,8 +180,8 @@ interface TournamentViewProps {
   onSimKnockoutRound: (fixtureId?:string) => void;
   onSimTournamentToEnd: () => void;
   onFinishTournament: () => void;
-  onOverrideMatch:(id:string,result:FixedResult,regenerate?:boolean)=>boolean;
-  onResimMatch:(id:string)=>boolean;
+  onOverrideMatch:(id:string,result:FixedResult,regenerate?:boolean)=>Promise<boolean>;
+  onResimMatch:(id:string)=>Promise<boolean>;
   onAbandonTournament: () => void;
   onSwapQualTeams: (zoneIndex: number, slotA: QualSwapSlot, slotB: QualSwapSlot) => void;
   onRedrawQualZone: (zoneIndex: number) => void;
@@ -575,6 +575,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [showQualPots, setShowQualPots] = useState(false);
   const [showFinalsPots, setShowFinalsPots] = useState(false);
   const [inspectFirstStage, setInspectFirstStage] = useState(false);
+  const [fixtureStatus,setFixtureStatus]=useState('all');
   const [matchSearch, setMatchSearch] = useState('');
   const [stageFilter, setStageFilter] = useState<'ALL' | 'QUAL' | 'GROUP' | 'KO'>('ALL');
   const [cardSort,setCardSort]=useState<'yellow'|'red'|'ban'>('yellow');
@@ -737,6 +738,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [regAway,setRegAway]=useState('');
   const [lots,setLots]=useState('');
   const plan=t&&liveEditingMatch?planChange(t,liveEditingMatch):undefined;
+  const groupDecider=plan?.finalGroup?.rankingShootout;
+  const rankingKicks=groupDecider&&groupDecider.matchId===editingMatchId?groupDecider:undefined;
+  const shootout=rankingKicks?.kicks??liveEditingMatch?.shootout;
+  const shootoutHome=rankingKicks?.home??liveEditingMatch?.homePen;
+  const shootoutAway=rankingKicks?.away??liveEditingMatch?.awayPen;
   const locked=!!plan?.reason;
   const dependent=(plan?.affected.size??1)-1;
   const [dirtyScore,setDirtyScore]=useState(false);
@@ -802,9 +808,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     lots:drawnReplay?lots:undefined};
   let editError=plan?.reason;
   if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
-  function submitEdit(action:'save'|'stats'|'full'){
+  async function submitEdit(action:'save'|'stats'|'full'){
     if(!liveEditingMatch||locked||action!=='full'&&editError) return;
-    const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
+    const ok=await (action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats'));
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
     setStatsRefreshes(count=>ok&&action==='stats'?count+1:0);
     if(ok) setDirtyScore(false);
@@ -972,7 +978,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               Season {state.currentYear}
             </div>
             <div className="text-sm font-bold text-heading">
-              International calendar
+              Choose a competition
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -986,18 +992,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 Custom Cups
               </button>
             )}
-            {[1, 2, 4].map((d) => (
+            {[2, 4].map((d) => (
               <button
                 key={d}
                 disabled={state.currentYear+d>MAX_TIMELINE_YEAR} onClick={() => onAdvanceYear(d)}
-                className="fm-card rounded px-3 py-1.5 font-mono-num text-xs font-semibold text-ink hover:border-accent hover:text-heading"
+                className="fm-btn"
               >
-                +{d}Y
+                Play {d} years
               </button>
             ))}
           </div>
         </div>
 
+        <p className="text-xs text-muted">Start or resume a competition to play its fixtures. Advancing the year simulates remaining scheduled matches, including paused campaigns.</p>
+        <nav aria-label="International timeline sections" className="flex flex-wrap gap-2">
+          {!!state.ongoingTournaments?.length&&<a className="fm-btn fm-btn-primary" href="#campaigns">Paused campaigns ({state.ongoingTournaments.length})</a>}
+          <a className="fm-btn" href="#competition-setup">Set up {meta.label}</a>
+          {!!state.tournaments.length&&<a className="fm-btn" href="#completed-tournaments">Completed tournaments ({state.tournaments.length})</a>}
+        </nav>
         {upcomingEvents.length > 0 && (
           <div className="rounded-lg border border-amber-500/35 bg-gradient-to-b from-amber-500/[0.09] to-amber-500/[0.03] p-3 shadow-md">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-ink">
@@ -1023,6 +1035,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           {/* LEFT COLUMN: Competitions + Active Multi-Year Windows */}
           <div className="space-y-3.5 xl:col-span-4">
             <div className="competition-list fm-panel space-y-3 rounded-lg p-3.5">
+              <p className="text-xs text-muted">Select a competition to change the setup. Years show the next scheduled edition.</p>
               {compGroups.map((grp) => (
                 <div key={grp.title}>
                   <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">
@@ -1079,7 +1092,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                 active ? 'text-accent-ink' : 'text-muted'
                               }`}
                             />
-                            <span className="truncate text-[11px] font-semibold">{m.shortLabel}</span>
+                            <span className="text-[11px] font-semibold [overflow-wrap:anywhere]">{m.label}</span>
                           </span>
                           {!compEnabled ? (
                             <span className="shrink-0 rounded bg-raised px-1 py-0.5 font-mono-num text-[9px] text-muted">
@@ -1091,11 +1104,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             </span>
                           ) : !inCycle && strictCycles ? (
                             <span className="shrink-0 font-mono-num text-[9px] text-muted">
-                              {nextYear ? `${nextYear}` : 'End'}
+                              {nextYear ? `${nextYear}` : 'Off cycle'}
                             </span>
                           ) : (
                             <span className="shrink-0 font-mono-num text-[10px] text-muted">
-                              {count}
+                              {disabled?'Unavailable':count+' teams'}
                             </span>
                           )}
                         </button>
@@ -1146,11 +1159,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               }
 
               return (
-                <div className="fm-panel space-y-2.5 rounded-lg border-accent/40 p-3.5">
+                <div id="campaigns" tabIndex={-1} className="fm-panel space-y-2.5 rounded-lg border-accent/40 p-3.5">
                   <div className="flex items-center gap-2 border-b border-line pb-2">
                     <Calendar className="h-3.5 w-3.5 text-accent-ink" />
                     <span className="text-[11px] font-bold uppercase tracking-wider text-accent-ink">
-                      Active in {state.currentYear} · Windows &amp; Campaigns
+                      Campaigns in {state.currentYear}
                     </span>
                   </div>
 
@@ -1234,12 +1247,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   );
                 });
               return (
-                <div className="fm-panel space-y-2.5 rounded-lg p-3.5">
+                <div id="completed-tournaments" tabIndex={-1} className="fm-panel space-y-2.5 rounded-lg p-3.5">
                   <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
                     <div className="flex items-center gap-2">
                       <Trophy className="h-3.5 w-3.5 text-amber-ink" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-ink">
-                        Done Tournaments ({state.tournaments.length})
+                        Completed tournaments ({state.tournaments.length})
                       </span>
                     </div>
                     <span className="text-[10px] text-muted">Fixtures &amp; Results</span>
@@ -1304,7 +1317,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           {/* CENTER COLUMN: Host, Format, Draw Mode, Launch & Friendlies */}
-          <div className="fm-panel space-y-3.5 rounded-lg p-4 xl:col-span-5">
+          <div id="competition-setup" tabIndex={-1} className="fm-panel space-y-3.5 rounded-lg p-4 xl:col-span-5">
             <div className="fm-header-bar -mx-4 -mt-4 mb-1 flex items-center justify-between rounded-t-lg px-4 py-2.5">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-accent-ink">
@@ -2386,6 +2399,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const tiedScorers=pulseBoards.topScorers.filter(s=>s!==pulseTopScorer && s.goals===pulseTopScorer.goals).length;
 
   const filteredAllMatches = allMatches.filter((m) => {
+    if(fixtureStatus==='played'&&!m.played||fixtureStatus==='upcoming'&&m.played)return false;
     if (stageFilter === 'QUAL' && m.stage !== 'QUAL' && m.stage !== 'PLAYOFF') return false;
     if (stageFilter === 'GROUP' && m.stage !== 'GROUP') return false;
     if (stageFilter === 'KO' && (m.stage === 'QUAL' || m.stage === 'PLAYOFF' || m.stage === 'GROUP')) return false;
@@ -2716,14 +2730,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   className="flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  Sim Next Round
+                  Play next round
                 </button>
                 <button
                   onClick={onSimTournamentToEnd}
                   className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-ink hover:bg-amber-500/20"
                 >
                   <FastForward className="h-3.5 w-3.5" />
-                  Sim To Final
+                  Simulate to final
                 </button>
               </>
             )}
@@ -2744,10 +2758,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   type="button"
                   onClick={onParkTournament}
                   className="flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-2 text-xs font-semibold text-accent-ink hover:bg-accent/20"
-                  title="Save progress to the Multi-Year Calendar and return to Launchpad without losing fixtures"
+                  title="Pause this competition and return to the international timeline"
                 >
                   <Pause className="h-3.5 w-3.5" />
-                  Park to Calendar
+                  Pause and return to timeline
                 </button>
                 <button
                   type="button"
@@ -2834,7 +2848,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-ink">
             <span>
               Current calendar year is <strong className="font-mono-num">{state.currentYear}</strong>; Finals take place in{' '}
-              <strong className="font-mono-num">{t.year}</strong>. Park this campaign to advance the calendar year or jump straight to Finals now.
+              <strong className="font-mono-num">{t.year}</strong>. Pause this campaign before advancing the year, or jump straight to the finals.
             </span>
             <button
               type="button"
@@ -2842,7 +2856,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               className="flex items-center gap-1 rounded bg-amber-500 px-3 py-1 text-[11px] font-bold text-slate-950 hover:bg-amber-400"
             >
               <Pause className="h-3 w-3" />
-              Park Until {t.year}
+              Pause campaign
             </button>
           </div>
         )}
@@ -4856,7 +4870,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               ).map(([k, label]) => (
                 <button
                   key={k}
-                  onClick={() => setStageFilter(k)}
+                  aria-pressed={stageFilter===k} onClick={() => setStageFilter(k)}
                   className={`rounded px-2.5 py-1 text-xs font-semibold ${
                     stageFilter === k
                       ? 'bg-accent text-white'
@@ -4868,6 +4882,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               ))}
             </div>
 
+            <select className="fm-control" value={fixtureStatus} aria-label="Fixture status" onChange={event=>setFixtureStatus(event.target.value)}>
+              <option value="all">All matches</option><option value="upcoming">Upcoming</option><option value="played">Results</option>
+            </select>
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
               <input aria-label="Search nation or scorer"
@@ -4881,6 +4898,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
 
           <div className="grid gap-2.5 md:grid-cols-2">
+            {!filteredAllMatches.length&&<button className="fm-btn" onClick={()=>{setMatchSearch('');setFixtureStatus('all');setStageFilter('ALL')}}>No matching fixtures · Clear filters</button>}
             {filteredAllMatches.map((m) => (
               <MatchCard
                 key={m.id}
@@ -5177,7 +5195,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {liveEditingMatch.played && liveEditingMatch.stats &&
                 <MatchNumbers match={liveEditingMatch} nations={nations}/>}
 
-              {liveEditingMatch.shootoutPools?.map(pool=>{
+              {(rankingKicks?.pools??liveEditingMatch.shootoutPools)?.map(pool=>{
                 const name=(id:string)=>liveEditingMatch.stats?.lineups?.[pool.teamId]?.find(a=>a.playerId===id)?.name??id;
                 return <details key={pool.teamId} className="text-xs text-ink">
                   <summary className="cursor-pointer font-semibold">{nations[pool.teamId]?.name} · {pool.order.length} eligible kickers</summary>
@@ -5186,12 +5204,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   <p className="mt-1">{pool.order.map(name).join(' → ')}</p>
                 </details>;
               })}
-              {([['Penalties', liveEditingMatch.penalties], ['Shootout', liveEditingMatch.shootout]] as const).map(([label,kicks]) =>
+              {([['Penalties', liveEditingMatch.penalties], ['Shootout', shootout]] as const).map(([label,kicks]) =>
                 kicks && kicks.length > 0 && <section key={label} className="fm-card rounded-md p-3">
-                  <h4 className="fm-section-title">{label}</h4>
+                  <h4 className="fm-section-title">{label}{label==='Shootout'&&` · ${shootoutHome}–${shootoutAway}`}</h4>
                   <ul className="mt-1 divide-y divide-line">
                     {kicks.map((kick,i)=><li key={i} className="flex items-center gap-2 py-1.5 text-xs">
-                      <span className="font-mono-num text-muted">{kick.minute ? kick.minute+'′' : '#'+(i+1)}</span>
+                      <span className="font-mono-num text-muted">{kick.minute ? kick.minute+'′' : '#'+(i+1)+' · '+nations[kick.teamId]?.code}</span>
                       <span className="min-w-0 flex-1"><strong>{kick.taker}</strong> <span className="text-muted">vs {kick.keeper}</span></span>
                       <span className={'rounded px-2 py-1 font-semibold capitalize '+(kick.outcome==='scored'?'bg-emerald-500/10 text-emerald-ink':'bg-amber-500/10 text-amber-ink')}>{kick.outcome}</span>
                     </li>)}
@@ -5201,6 +5219,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {statsRefreshes>0&&liveEditingMatch.stats&&<p role="status" className="text-xs font-semibold text-emerald-ink">
                 Stats regenerated for {liveEditingMatch.homeScore}–{liveEditingMatch.awayScore} · Shots {liveEditingMatch.stats.homeShots}–{liveEditingMatch.stats.awayShots} · xG {liveEditingMatch.stats.homeXg.toFixed(2)}–{liveEditingMatch.stats.awayXg.toFixed(2)}
                 {' · '}Cards {liveEditingMatch.cards?.length??0} · Penalties {liveEditingMatch.penalties?.length??0}
+                {shootoutHome!=null&&` · Shootout ${shootoutHome}–${shootoutAway} (${shootout?.length?shootout.length+' kicks':'score only'})`}
                 {statsRefreshes>1&&` (×${statsRefreshes})`}
               </p>}
               {/* Explicit Regeneration & Save Controls */}

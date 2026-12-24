@@ -443,3 +443,40 @@ dialog::backdrop{background:#010c19c9;backdrop-filter:blur(6px)}
   .command-bar .page-name{flex-basis:100px}
   .command-bar .session-actions{gap:0}
 }
+
+/* Lock conflicting commands immediately, avoid flashing a sheet on short steps. */
+dialog.simulation-progress {
+  margin: auto;
+  padding: .75rem 1.25rem;
+  border-radius: .6rem;
+  background: var(--color-surface);
+  color: var(--color-heading);
+  border: 1px solid var(--color-line);
+  animation: simulation-arrival .12s .15s backwards;
+}
+dialog.simulation-progress::backdrop {background: transparent; backdrop-filter: none}
+@keyframes simulation-arrival {from {opacity: 0} to {opacity: 1}}
+
+@media(max-width:600px){
+  .timeline-tools{gap:6px}
+  .timeline-tools .fm-btn,.timeline-tools .fm-disclosure{font-size:12px;padding-inline:7px}
+  .timeline-tools .fm-disclosure{padding-block:0}
+  .timeline-tools .fm-disclosure summary{padding-block:12px;min-height:42px}
+  .timeline-tools .fm-disclosure[open]{padding-bottom:10px}
+  .timeline-tools .fm-disclosure:last-child{order:3}
+  .timeline-tools [role=status]{order:4}
+  .selection-row>span{flex-basis:100%}
+  .selection-row select{flex:1}
+  .launch-page aside[aria-label="New update"]{gap:6px}
+  .launch-page aside[aria-label="New update"] button{padding-inline:7px}
+  .launch-page aside[aria-label="New update"] span{flex-basis:100%}
+  .launch-page main .fm-btn,.launch-page main .fm-control{min-height:44px}
+  .launch-page main .fm-data :is(td,th){padding-inline:5px}
+}
+#competition-setup,#completed-tournaments,#campaigns{scroll-margin-top:9rem}
+.competition-list button{flex-wrap:wrap;align-content:center;min-height:44px}
+.competition-list button>span:last-child{padding-left:18px}
+@media(max-width:700px){
+  #competition-setup,#completed-tournaments,#campaigns{scroll-margin-top:12px}
+  nav[aria-label="International timeline sections"] .fm-btn{min-height:44px}
+}

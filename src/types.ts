@@ -45,11 +45,11 @@ export type NamePoolId =
 export type PlayerPosition = 'GK' | 'DF' | 'MF' | 'FW';
 
 export type PlayerSource = 'documented'|'reconstructed'|'placeholder'|'generated';
-export interface SeniorInternationalCareer {
-  debutYear: number;
-  finalCapYear?: number;
-  capNationId?: string;
-}
+// Either endpoint can be documented independently of the other.
+export type SeniorInternationalCareer = { capNationId?: string } & (
+  | { debutYear: number; finalCapYear?: number }
+  | { debutYear?: undefined; finalCapYear: number }
+);
 
 export interface HistoricalPlayer {
   source?:PlayerSource;
@@ -57,6 +57,7 @@ export interface HistoricalPlayer {
   observations?:Record<string,PlayerPosition>;
   internationalCareer?: SeniorInternationalCareer;
   uncapped?: boolean;
+  worldCupOnly?: boolean;
   capYears?: number[];
   olympicExclusions?:number[];
   sourceId?:string;
@@ -75,7 +76,9 @@ export interface ActivePlayer {
   birthDate?:string;
   internationalCareer?: SeniorInternationalCareer;
   uncapped?: boolean;
+  worldCupOnly?: boolean;
   lastRecordedCapYear?: number;
+  recordedYearsWithoutDebut?: readonly number[];
   sourceId?:string;
   overAge?:boolean;
   id: string;
@@ -333,6 +336,7 @@ export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 export interface Match {
   workloadKey?:string;
   sheets?:Record<string,import('./engine/management').Sheet>;
+  formations?:Record<string,import('./engine/management').Formation>;
   leg?: 1|2;
   firstLegId?: string;
   centralVenue?: boolean;

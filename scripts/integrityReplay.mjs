@@ -79,6 +79,26 @@ export async function checkIntegrity(server){
     for(const bad of [-1,NaN,Infinity,0.3,100,null,'1']) assert.throws(()=>changeResult(changed,final.id,{score:[bad,0]}));
     for(const kicks of [undefined,[-1,1],[2,2],[4,3.5]])assert.throws(()=>changeResult(changed,final.id,{score:[0,0],kicks}));
     assert.throws(()=>changeResult(changed,final.id,{score:[1,1],regulation:[0,1],kicks:[4,3]}));
+    function checkShootout(match,target){
+      const ids=[match.homeId,match.awayId],made=[0,0],taken=[0,0];
+      assert.deepEqual([match.homePen,match.awayPen],target);
+      assert.equal(match.winnerId,ids[Number(target[1]>target[0])]);
+      assert.ok(match.shootout.length);
+      const first=ids.indexOf(match.shootout[0].teamId);
+      for(const [i,k] of match.shootout.entries()){
+        const side=(first+i)%2,pool=match.shootoutPools[side];
+        assert.equal(k.teamId,ids[side]);
+        assert.equal(k.keeperId,match.shootoutPools[1-side].keeperId);
+        assert.equal(k.takerId,pool.order[taken[side]%pool.order.length]);
+        taken[side]++;
+        if(k.outcome==='scored')made[side]++;
+        const done=i<10?made[0]>made[1]+5-taken[1]||made[1]>made[0]+5-taken[0]:
+          taken[0]===taken[1]&&made[0]!==made[1];
+        assert.equal(done,i===match.shootout.length-1);
+      }
+      assert.deepEqual(made,target);
+    }
+    const sequences=new Set();
     for(let i=0;i<64;i++){
       const f={score:[2,2],regulation:[1,1],kicks:[3,4]};
       const edited=changeResult(changed,final.id,f);
@@ -95,8 +115,10 @@ export async function checkIntegrity(server){
       }
       const refreshed=changeResult(edited,m.id,f,true);
       const fresh=refreshed.activeTournament.knockoutMatches.find(x=>x.id===m.id);
-      for(const key of ['effects','venueId','ratingContext','winnerId','regulation','homePen','awayPen','shootout'])assert.deepEqual(fresh[key],m[key]);
+      for(const key of ['effects','venueId','ratingContext','winnerId','regulation','homePen','awayPen'])assert.deepEqual(fresh[key],m[key]);
       assert.deepEqual(sim.restoreDiscipline(refreshed.activeTournament).suspendedPlayerKeys,refreshed.activeTournament.suspendedPlayerKeys);
+      checkShootout(fresh,f.kicks);
+      sequences.add(fresh.shootout.map(k=>k.outcome).join());
       assert.notDeepEqual(fresh.goals,m.goals);
       assert.notDeepEqual(fresh.stats,m.stats);
       for(const id of [m.homeId,m.awayId]){
@@ -112,6 +134,21 @@ export async function checkIntegrity(server){
       assert.deepEqual(refreshed.activeTournament.goldenBoot,sim.finalizeTournamentSummary(refreshed.activeTournament,refreshed.nations).goldenBoot);
       assert.equal(refreshed.nations,edited.nations);
     }
+    assert(sequences.size>1);
+    for(const kicks of [[3,0],[1,4],[5,3],[3,5],[5,4],[7,8],[13,12]]){
+      const fixed={score:[1,1],regulation:[1,1],kicks};
+      const getFinal=x=>x.activeTournament.knockoutMatches.find(m=>m.id===final.id);
+      const initial=changeResult(changed,final.id,fixed,true);
+      const snapshot=JSON.stringify(initial);
+      const rerolled=changeResult(initial,final.id,fixed,true);
+      assert.equal(JSON.stringify(initial),snapshot);
+      checkShootout(getFinal(initial),kicks);
+      checkShootout(getFinal(rerolled),kicks);
+      assert.notDeepEqual(getFinal(initial).shootout,getFinal(rerolled).shootout);
+      assert.equal(changeResult(rerolled,final.id,fixed),rerolled);
+      validateTimeline(JSON.parse(JSON.stringify(rerolled)));
+    }
+    console.log('Fixed shootout totals, regenerated kick logs, early finishes, sudden death and goalkeeper eligibility passed.');
     console.log('Automatic semifinal correction, final and third place, protected rounds, validation and 64 shootout timelines passed.');
     const groups=run(base,world.nations,'all');
     const redraw=sim.redrawFinalsGroups(groups.updatedTournament,groups.updatedNations);

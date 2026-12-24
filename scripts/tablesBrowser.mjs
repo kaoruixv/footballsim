@@ -92,7 +92,7 @@ try{
     assert.equal(after.filter((x,i)=>JSON.stringify(x)!==JSON.stringify(before[i])).length,1)
     console.log('Automatic recalculation without dialogs, all 12 results saved, exactly one score changed')
     await click('Sim Zone')
-    await click('Park to Calendar')
+    await click('Pause and return to timeline')
     await click(/Archive Games/)
     await click(/All-Time Scorers/)
     await fit('career','.career-scroll')

@@ -1,5 +1,4 @@
 import {Workshop} from '../workshop/Entry'
-import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
@@ -35,14 +34,6 @@ import {
   WorldCupSizeMode,
 } from '../types';
 import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
-
-const allowClubs = import.meta.env.MODE === 'private' || import.meta.env.DEV;
-const ClubApp = deferredView(()=>import('../club/ClubApp').then(m=>m.ClubApp));
-const clubKey = 'chronicle_pitch_clubs_enabled';
-function clubsEnabled() {
-  if(!allowClubs) return false;
-  try {return localStorage.getItem(clubKey)==='1'} catch {return false}
-}
 
 interface StartPageProps {
   saveButton: React.ReactNode;
@@ -119,29 +110,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   hasUnreadUpdates, showSummary, onLater, onMarkRead,
   currentVersion,
 }) => {
-  const [enabled,setEnabled]=useState(clubsEnabled);
   const [workshop,setWorkshop]=useState(false);
-  const [clubs,setClubs]=useState(false);
-  const [combined,setCombined]=useState(false);
-  const [preferenceError,setPreferenceError]=useState(false);
-  function toggleClubs(value:boolean) {
-    setEnabled(value);
-    setClubs(value);
-    try {
-      localStorage.setItem(clubKey,value?'1':'0');
-      setPreferenceError(false);
-    } catch {setPreferenceError(true)}
-  }
-  React.useEffect(()=>{
-    function sync(event:StorageEvent) {
-      if(event.key!==clubKey && event.key!==null) return;
-      const active=clubsEnabled();
-      setEnabled(active);
-      if(!active) setClubs(false);
-    }
-    window.addEventListener('storage',sync);
-    return ()=>window.removeEventListener('storage',sync);
-  },[]);
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
   const [customYear, setCustomYear] = useState<number>(2026);
   const [all211Immediate, setAll211Immediate] = useState<boolean>(false);
@@ -214,33 +183,12 @@ export const StartPage: React.FC<StartPageProps> = ({
     ? Object.values(existingState.nations).filter((n) => n.active).length
     : 0;
 
-  const clubChoice=<nav aria-label="Game mode" className="mb-4 flex flex-wrap items-center gap-2">
-    <button className={`fm-btn ${!clubs?'fm-btn-primary':''}`} aria-pressed={!clubs}
-      onClick={()=>setClubs(false)}><Globe2 size={16}/>National teams</button>
-    {allowClubs&&<button className={`fm-btn ${clubs&&!combined?'fm-btn-primary':''}`} aria-pressed={clubs&&!combined}
-      onClick={()=>{setCombined(false);if(enabled)setClubs(true);else toggleClubs(true)}}><Shield size={16}/>{enabled?'Clubs':'Enable club mode'}</button>}
-    {enabled&&<button className={`fm-btn ${clubs&&combined?'fm-btn-primary':''}`} aria-pressed={clubs&&combined}
-      onClick={()=>{setCombined(true);setClubs(true)}}>Club + National</button>}
-    {!clubs&&<button className="fm-btn" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>}
-    {enabled && <button className="fm-btn ml-auto" onClick={()=>toggleClubs(false)}>Disable club mode</button>}
-    {preferenceError && <p role="alert">This preference is only available in this tab.</p>}
-  </nav>;
-
   if(workshop) return <div className="launch-page min-h-screen text-heading">
     <div className="mx-auto max-w-7xl px-3 py-5">
       <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
       <Workshop national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId} close={()=>setWorkshop(false)}/>
     </div>
   </div>;
-  if(allowClubs && enabled && clubs) return <div className="launch-page min-h-screen text-heading">
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
-      {clubChoice}
-      <ClubApp key={combined?'combined':'clubs'} combined={combined}
-        national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
-    </div>
-  </div>;
-
   return (
     <div className="launch-page min-h-screen text-heading">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -252,14 +200,13 @@ export const StartPage: React.FC<StartPageProps> = ({
               <Sparkles size={15}/>Updates · {currentVersion&&formatVersionBadge(currentVersion)}{hasUnreadUpdates&&<i/>}
             </button>}
             {saveButton}
-            <label className="fm-btn relative">
+            <label className="fm-btn relative focus-within:outline-2 focus-within:outline-accent">
               <Upload size={15}/> Import save
               <input type="file" accept=".json" className="absolute inset-0 w-full opacity-0 cursor-pointer"
                 onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f) onImportJson(f)}}/>
             </label>
           </div>
         </header>
-        {clubChoice}
         {showSummary&&<aside aria-label="New update" className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs">
           <span className="mr-auto">{UPDATE_LOGS[0].title}</span>
           <button className="fm-btn" onClick={onOpenUpdateLogs}>View updates</button>
@@ -269,9 +216,10 @@ export const StartPage: React.FC<StartPageProps> = ({
         <section className="start-hero">
           <PitchArt/>
           <div>
-            <small>International football simulator</small>
-            <h1 tabIndex={-1}>{launchMode==='PRESET'?selectedPreset.name:'Start a new timeline'}</h1>
+            <small>National teams</small>
+            <h1 tabIndex={-1}>{launchMode==='PRESET'?selectedPreset.name:'Start an international timeline'}</h1>
             <p>{previewData.count} active nations · {launchMode==='PRESET'?selectedPreset.startYear:clampedYear}</p>
+            <p className="mt-2">Choose a tournament, play individual fixtures or simulate whole seasons.</p>
             <button onClick={handleLaunch}><Play size={16} fill="currentColor"/>Launch {launchMode==='PRESET'?selectedPreset.startYear:clampedYear} Simulation</button>
           </div>
         </section>
@@ -314,6 +262,7 @@ export const StartPage: React.FC<StartPageProps> = ({
           </div>
         )}
 
+        <button className="fm-btn mb-4" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>
         {/* Main Setup Grid */}
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left Column (7 cols): Launch Date & Scenarios */}
@@ -328,7 +277,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 <div className="flex gap-1 rounded bg-canvas p-0.5">
                   <button
                     type="button"
-                    onClick={() => setLaunchMode('CUSTOM')}
+                    aria-pressed={launchMode==='CUSTOM'} onClick={() => setLaunchMode('CUSTOM')}
                     className={`rounded px-2.5 py-1 text-[11px] font-bold transition ${
                       launchMode === 'CUSTOM'
                         ? 'bg-accent text-white'
@@ -339,7 +288,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setLaunchMode('PRESET')}
+                    aria-pressed={launchMode==='PRESET'} onClick={() => setLaunchMode('PRESET')}
                     className={`rounded px-2.5 py-1 text-[11px] font-bold transition ${
                       launchMode === 'PRESET'
                         ? 'bg-accent text-white'
@@ -368,12 +317,12 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-inset p-3">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                    <label htmlFor="launch-year" className="text-[11px] font-bold uppercase tracking-wider text-muted">
                       Launch Year
                     </label>
                     <input
                       type="number"
-                      aria-label="Launch Year"
+                      id="launch-year" aria-label="Launch Year"
                       min={1904}
                       max={2027}
                       value={customYear}
@@ -505,10 +454,10 @@ export const StartPage: React.FC<StartPageProps> = ({
                     }
                     className="w-full rounded-md border border-line bg-inset px-2.5 py-2 text-xs font-semibold text-heading focus:border-accent focus:outline-none"
                   >
-                    <option value="ERA_AUTO">Historical Era Auto</option>
+                    <option value="ERA_AUTO">Use the rules for this era</option>
                     <option value="KNOCKOUT_TIES">Two-Legged Knockout Ties</option>
-                    <option value="MINI_GROUPS">Early Mini-Groups (3T)</option>
-                    <option value="CLASSIC_DOUBLE_RR">Classic Home &amp; Away (4T)</option>
+                    <option value="MINI_GROUPS">Three-team groups</option>
+                    <option value="CLASSIC_DOUBLE_RR">Four teams, home and away</option>
                     <option value="MODERN_PLAYOFFS">Modern Groups + Playoff Path</option>
                   </select>
                 </div>
@@ -755,7 +704,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   />
                   <div>
                     <div className="font-semibold text-heading">
-                      Disable WWII Tournament Pause (1940–1946)
+                      Allow wartime tournaments (1940–1946)
                     </div>
                     <div className="text-[11px] text-muted">
                       Alternate history: hold 1942 &amp; 1946 World Cups and wartime Olympics.
@@ -774,7 +723,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   />
                   <div>
                     <div className="font-semibold text-heading">
-                      Disable Historical Bans &amp; Forfeits
+                      Ignore historical bans and forfeits
                     </div>
                     <div className="text-[11px] text-muted">
                       Keep banned/withdrawn nations (e.g. Russia, South Africa, Eritrea) active.
@@ -792,7 +741,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       }
                       className="accent-[#7c5cff]"
                     />
-                    <span>No Nations League</span>
+                    <span>Skip Nations League</span>
                   </label>
 
                   <label className="flex cursor-pointer items-center gap-2 rounded-md border border-line bg-inset p-2.5 text-[11px] font-semibold text-heading hover:border-accent/50">
@@ -804,7 +753,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                       }
                       className="accent-[#7c5cff]"
                     />
-                    <span>64-Team WC 2030+</span>
+                    <span>64-team World Cup from 2030</span>
                   </label>
                 </div>
               </div>

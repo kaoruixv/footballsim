@@ -2,7 +2,7 @@ import {entry,path,stage,type Template} from './schema'
 import type {CustomTournamentTemplate,TimelineState} from '../types'
 import {eligibleCustomNations} from '../engine/simulator'
 import {leagueCutoff,leagueTarget} from '../engine/fixedLeague'
-import {check} from '../engine/club/match'
+import {check} from '../engine/workshop/match'
 
 export const recipes={
   groups:'Groups & knockout',cup:'Knockout cup',league:'Round robin',phase:'League phase & playoffs',

@@ -25,16 +25,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:engine
+      - run: npm run test:tactics
       - run: npm run replay
       - run: npm run build
-      - run: npm run test:c5a:release
+      - run: npm run test:release
       - name: Check mobile import, reload and branch replay
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser/node_modules/playwright-core/index.mjs"
           export CHROME_BIN="$(command -v google-chrome)"
           npm run test:mobile
-          npm run test:5c:public -- --no-private-input
+          npm run test:5c:public
       - name: Check that the release leaves the source tree clean
         run: |
           git status --short

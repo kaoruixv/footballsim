@@ -10,16 +10,18 @@ try {
   const {ALL_NATION_LIST}=await server.ssrLoadModule('/src/data/nations.ts')
   const names=new Map(ALL_NATION_LIST.map(team=>[team.id,team.name]))
   const lines=['missing,nation,player,debutYear,latestKnownCapYear,playerId']
-  const counts={complete:0,uncapped:0,missingDebut:0,missingFinalCap:0}
+  const counts={complete:0,uncapped:0,worldCupOnly:0,missingDebut:0,missingFinalCap:0}
   for(const player of HISTORICAL_PLAYERS){
     if(player.source==='placeholder')continue
     const career=player.internationalCareer
+    if(player.worldCupOnly){counts.worldCupOnly++;continue}
     if(player.uncapped){counts.uncapped++;continue}
-    if(career?.finalCapYear){counts.complete++;continue}
+    if(career?.debutYear && career.finalCapYear){counts.complete++;continue}
     const debut=career?.debutYear
-    const latest=player.capYears?.at(-1)??debut
+    const latest=career?.finalCapYear??player.capYears?.at(-1)??debut
+    const missing=debut?'Final cap':career?.finalCapYear?'Debut':'Debut and final cap'
     counts[debut?'missingFinalCap':'missingDebut']++
-    lines.push([debut?'Final cap':'Debut and final cap',names.get(career?.capNationId??player.nationId),
+    lines.push([missing,names.get(career?.capNationId??player.nationId),
       player.name,debut??'',latest??'',player.id].map(csv).join(','))
   }
   const output=lines[0]+'\n'+lines.slice(1).sort().join('\n')+'\n'

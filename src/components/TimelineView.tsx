@@ -50,8 +50,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
         {trophyLeaders.length === 0 ? (
           <div className="rounded-md border border-dashed border-line py-8 text-center text-xs text-muted">
-            No trophies lifted yet. Simulate a tournament in Tournament Hub or click{' '}
-            <strong className="text-amber-ink">+12Y</strong> in the top bar.
+            Complete a tournament or advance a year on the international timeline to see trophy winners here.
           </div>
         ) : (
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

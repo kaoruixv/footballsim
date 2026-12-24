@@ -40,7 +40,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
     [state.nations, state.currentYear, state.tournaments]
   );
 
-  const nations = Object.values(state.nations);
+  const nations = useMemo(() => Object.values(state.nations), [state.nations]);
   const query=search.trim().toLowerCase();
   const rankedNations = useMemo(() => {
     const list = nations

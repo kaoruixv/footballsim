@@ -1,45 +1,37 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {Download,Play,Save,Undo2,Upload,Workflow} from 'lucide-react'
 import type {TimelineState} from '../types'
-import type {Timeline,Summary} from '../club/saves'
 import {createCustomYearState} from '../engine/worldBuilder'
 import {startTimeline} from '../engine/simulationContext'
 import {STARTER_CUSTOM_TEMPLATES} from '../components/CustomTournamentModal'
 import {build,copyFinals,nationalField} from './presets'
-import {archivedFinals,clubFormat} from './copies'
+import {archivedFinals} from './copies'
 import {CalendarPreview} from './CalendarPreview'
 import {catalog,snapshot,sourceDates} from './sources'
 import {plan,importTemplate,type Step} from './plan'
 import {limits,sharedTemplate,type Template} from './schema'
 import {simulate,nextEdition,type Season} from './simulate'
 import {archive,library,restore,deleteEdition,deleteTemplate,saveTemplate,type Archive,type Saved} from './library'
-import {Button,Choice,Tick} from './controls'
+import {Button,Tick} from './controls'
 import {Format} from './Format'
 import {Rules,Teams} from './Settings'
 import {CopyNotice,Results} from './Results'
 import './workshop.css'
 
-const allowClubs=import.meta.env.MODE==='private'||import.meta.env.DEV
 const tabs=['Format','Teams','Rules','Library','Results'] as const
 const message=(e:unknown)=>e instanceof Error?e.message:'Could not complete this action.'
-type Props={national?:TimelineState;timelineId?:string;club?:Timeline;close?:()=>void}
-export function Workshop({national:originalWorld,timelineId:originalId,club:original,close}:Props){
-  const [club,setClub]=useState(allowClubs?original:undefined)
-  // A shared calendar owns both sides of a mixed field, including when
-  // selected here after opening the Workshop from the start screen.
-  const national=club?.national?.world??originalWorld
-  const timelineId=club?.national?undefined:originalId
+type Props={national?:TimelineState;timelineId?:string;close?:()=>void}
+export function Workshop({national,timelineId,close}:Props){
   const world=useMemo(()=>national??startTimeline(()=>createCustomYearState(2026),2026),[national])
-  const [saves,setSaves]=useState<Summary[]>([])
-  const pool=useMemo(()=>catalog(world,club),[world,club])
+  const pool=useMemo(()=>catalog(world),[world])
   const {teams}=pool
-  const start=club?.date??world.currentYear+'-06-01'
+  const start=world.currentYear+'-06-01'
   function starter(){
-    const ids=Object.keys(teams).filter(id=>id.startsWith(club?'c:':'n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,16)
+    const ids=Object.keys(teams).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,16)
     return build(ids.length>=4?'groups':'cup',ids,start,'My championship')
   }
   const [t,set]=useState(starter)
-  const occupied=useMemo(()=>sourceDates(world,club),[world,club])
+  const occupied=useMemo(()=>sourceDates(world),[world])
   const [editing,link]=useState<Saved>()
   const [selected,select]=useState('s1')
   const [tab,open]=useState<typeof tabs[number]>('Format')
@@ -54,8 +46,8 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
   const [busy,lock]=useState(false)
   const input=useRef<HTMLInputElement>(null)
   const heading=useRef<HTMLHeadingElement>(null)
-  const source=[national?world.scenarioName+' · '+world.currentYear:'National teams · 2026',club&&club.name+' · '+club.date].filter(Boolean).join(' / ')
-  const history=files.history.filter(h=>!local||(!timelineId&&!club)||!!timelineId&&h.source.national===timelineId||!!club&&h.source.club===club.id)
+  const source=national?world.scenarioName+' · '+world.currentYear:'National teams · 2026'
+  const history=files.history.filter(h=>!local||!timelineId||h.source.national===timelineId)
   const trophies=new Map<string,{name:string;count:number}>()
   for(const h of history)for(const title of h.trophies){
     const team=trophies.get(title.id)??{name:title.name,count:0}
@@ -72,20 +64,19 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
     // Capacity alone cannot prove that the actual seeded qualifiers will
     // satisfy protected draws. Check those editions on a detached snapshot.
     const needsCheck=draft.stages.some(s=>s.paths.length&&(s.separate||s.avoid?.length||s.draw==='pots'))
-    const verified=needsCheck?simulate(draft,snapshot(draft,world,club)):undefined
+    const verified=needsCheck?simulate(draft,snapshot(draft,world)):undefined
     return {steps,error:'',verified}
   }
   const preview=useMemo(()=>{
     try{return validateDraft(t)}
     catch(e){return {steps:[] as Step[],error:message(e),verified:undefined}}
-  },[t,teams,world,club])
+  },[t,teams,world])
   const {steps}=preview
   const matches=steps.reduce((sum,x)=>sum+x.matches,0)
   const max=steps.reduce((sum,x)=>sum+x.maximum,0)
   useEffect(()=>{
     let active=true
     library().then(data=>{if(active)list(data)},e=>{if(active)fail(message(e))})
-    if(allowClubs)import('../club/saves').then(m=>m.list()).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
     return ()=>{active=false}
   },[])
   async function run(task:()=>Promise<void>){
@@ -159,7 +150,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
           <button className="fm-btn" aria-pressed={advanced} onClick={()=>mode(true)}>Advanced</button>
         </div>}
       </div>
-      <CopyNotice template={editor?t:undefined} selected={club?.snapshot.simulation?.version}/>
+      <CopyNotice template={editor?t:undefined}/>
       {busy&&<p role="status">Working…</p>}
       {note&&<p role="status">{note}</p>}
       {error&&<p role="alert">{error}</p>}
@@ -168,15 +159,6 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
       <aside className="cw-section">
         {editing&&<p>Editing {editing.template.name} · Duplicate to keep the original.</p>}
         <label>Competition name<input className="fm-control" maxLength={80} value={t.name} onChange={e=>edit(d=>d.name=e.target.value)}/></label>
-        {saves.length>0&&<Choice label="Club timeline" options={{'':'National teams only',...Object.fromEntries(saves.map(s=>[s.id,s.name+' · '+s.date]))}}
-          value={club?.id??''} set={id=>run(async()=>{
-            const selected=id?await (await import('../club/saves')).resume(id):undefined
-            if(selected?.national){
-              const {validateTimeline}=await import('../save/validate')
-              validateTimeline(selected.national.world)
-            }
-            setClub(selected)
-          })}/>}
         <div aria-live="polite" className="cw-preview">
           <strong>{t.teams.length} teams · {t.stages.length} stages</strong>
           {preview.error?<p role="alert">{preview.error}</p>:<>
@@ -188,11 +170,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
         {steps.length>0&&<CalendarPreview t={t} steps={steps} teams={teams} occupied={occupied}/>}
         <div className="cw-row cw-actions">
           <Button primary disabled={!!preview.error} onClick={()=>run(async()=>{
-            const hasNations=t.teams.some(e=>e.id.startsWith('n:'))
-            const hasClubs=t.teams.some(e=>e.id.startsWith('c:'))
-            const label=hasNations&&(hasClubs||club?.national)?source:hasClubs?club!.name+' · '+club!.date:world.scenarioName+' · '+world.currentYear
-            const origin={label,national:hasNations?timelineId:undefined,club:hasClubs||club?.national?club?.id:undefined}
-            await finish(preview.verified??simulate(t,snapshot(t,world,club)),origin)
+            await finish(preview.verified??simulate(t,snapshot(t,world)),{label:source,national:timelineId})
           })}><Play size={14}/>Simulate</Button>
           <Button disabled={!!preview.error} onClick={()=>save()}><Save size={14}/>{editing?'Save changes':'Save template'}</Button>
           <Button disabled={!undo.length} onClick={()=>{const last=undo.at(-1)!;set(last.t);link(last.editing);remember(undo.slice(0,-1));fail('');status('')}}><Undo2 size={14}/>Undo</Button>
@@ -222,7 +200,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
       </aside>
       <div className="cw-stack">
         {tab==='Format'&&<Format {...settings} steps={steps} selected={selected} select={select}/>}
-        {tab==='Teams'&&<Teams key={club?.id} {...settings}/>}
+        {tab==='Teams'&&<Teams {...settings}/>}
         {tab==='Rules'&&<Rules {...settings}/>}
         {!advanced&&<div className="cw-row">
           <Button onClick={()=>{
@@ -236,13 +214,12 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
     {tab==='Library'&&<>
       <div className="cw-section">
         <h3>Copy a format</h3>
-        <p>National copies reserve manual hosts, then fill places by eligible team rating. They use Workshop draws and dates. Qualifiers, regional quotas, host votes and official pairing restrictions are omitted. {allowClubs&&'Club copies use supported ranking rules, splits and standard brackets.'}</p>
+        <p>National copies reserve manual hosts, then fill places by eligible team rating. They use Workshop draws and dates. Qualifiers, regional quotas, host votes and official pairing restrictions are omitted.</p>
         <div className="cw-row">
           {([24,32,48] as const).map(n=><Button key={n} onClick={()=>run(async()=>{
             load(build('groups',nationalField(world,Number(start.slice(0,4)),n),start,n+'-team finals'))
           })}>{n}-team finals</Button>)}
           {nationalFormats.map(f=><Button key={f.id} onClick={()=>run(async()=>load(copyFinals(f,world)))}>{f.name}</Button>)}
-          {pool.packs.map(p=><Button key={p.code} disabled={p.ids.length>128||p.ids.length<2} onClick={()=>run(async()=>load(await clubFormat(p,club!)))}>{p.code} · {p.title} ({p.ids.length})</Button>)}
         </div>
         {finals.length>0&&<label>Copy archived finals<select className="fm-control" value="" onChange={e=>{if(e.target.value)load(finals[Number(e.target.value)])}}>
           <option value="">Select a supported edition</option>
@@ -263,7 +240,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
       </div>
       <div className="cw-section">
         <h3>Edition history & trophies</h3>
-        {(timelineId||club)&&<Tick label="Only editions linked to the current timelines" value={local} set={filter}/>}
+        {timelineId&&<Tick label="Only editions linked to the current timeline" value={local} set={filter}/>}
         {!history.length&&<p>No matching editions. Simulations are saved here automatically.</p>}
         {trophies.size>0&&<details><summary>Workshop trophy totals</summary>
           {[...trophies].sort((a,b)=>b[1].count-a[1].count).map(([key,team])=>

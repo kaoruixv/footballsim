@@ -43,6 +43,16 @@ try{
   assert.equal(pools[0].order.length,pools[1].order.length)
   assert(pools[1].order.length<=10)
   for(const [i,pool] of pools.entries())assert(pool.order.every(id=>lineup.onPitch(plans[i],90).some(p=>p.id===id)))
+  // A replacement may share a display name with a player in the fresh
+  // national pool. Every finisher must retain the recorded fixture ID.
+  const changed=structuredClone(shoot)
+  const finishers=changed.matches.find(m=>m.id===match.id).stats.lineups[match.homeId].filter(a=>a.off==null)
+  const keeper=finishers.find(a=>a.keeperFrom!=null)
+  keeper.playerId='recorded-keeper'
+  const [replayed]=s.resolveFinalsGroupPlayoffs([changed],{type:'EUROS',year:2024},nations,settings)
+  const pool=replayed.rankingShootout.pools[0]
+  assert.equal(pool.keeperId,keeper.playerId)
+  assert.deepEqual([...pool.order,...pool.excluded].sort(),finishers.map(a=>a.playerId).sort())
   for(const preset of p.SCENARIO_PRESETS.slice(-4)){
     const timeline=s.createInitialState(preset)
     for(const [id,elo] of Object.entries(preset.eloOverrides))assert.equal(timeline.nations[id]?.elo,elo,id)

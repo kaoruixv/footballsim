@@ -1,14 +1,16 @@
 import {Workshop} from './workshop/Entry'
-import {applyFixture,recordEdition,finishTournament,holdVote,prepareVenues,nextTemplateId} from './engine/timelineCommands';
+import {runSimulation,warmSimulation} from './engine/timelineClient';
+import type {Simulation} from './engine/timelineTasks';
+import {finishTournament,holdVote,prepareVenues,nextTemplateId} from './engine/timelineCommands';
 import {simulationId,runCommand,startTimeline} from './engine/simulationContext';
 import { MAX_TIMELINE_YEAR } from './data/timelineYears';
 import {emptyTitles} from './data/nations';
-import {abandonWithRecord,reconcilePlayerRatings,changeResult,rollbackTournament,resetPreview} from './engine/matchChanges';
+import {abandonWithRecord,reconcilePlayerRatings,rollbackTournament,resetPreview} from './engine/matchChanges';
 import type {FixedResult} from './engine/resultRules';
 import {careerEditions} from './engine/timelineStats';
 import {type FixtureCommand, advanceReviewedZone,pendingReview,startRecordedUnlKnockouts,startFinalRounds,restoreDiscipline,getAllTournamentMatches} from './engine/simulator';
 import {Modal} from './components/Modal';
-import {simulateBackgroundYears,processEventsUpToYear,simulateCalendarYear} from './engine/calendarAdvance';
+import {processEventsUpToYear} from './engine/calendarAdvance';
 import {competitionMode} from './engine/competitionFormats';
 import { forkRussiaPlayoff, setEligibilityDecision } from './engine/decisionBranch';
 import { entryDecisions } from './data/participation';
@@ -57,7 +59,6 @@ import {
   type QualSwapSlot,
   redrawFinalsGroups,
   redrawQualificationZone,
-  runFullTournamentInstant,
   swapFinalsGroupTeams,
   swapQualificationZoneTeams,
 } from './engine/simulator';
@@ -71,13 +72,17 @@ import { createCustomYearState } from './engine/worldBuilder';
 
 import {deferredView} from './components/deferredView';
 
-const TournamentView=deferredView(()=>import('./components/TournamentView').then(m=>m.TournamentView));
+// These views receive the timeline and callbacks bound to that snapshot.
+// Save receipts, progress and toast updates don't change their content.
+const TournamentView=React.memo(deferredView(()=>import('./components/TournamentView').then(m=>m.TournamentView)),
+  (before,after)=>before.state===after.state);
 const HostVotingView=deferredView(()=>import('./components/HostVotingView').then(m=>m.HostVotingView));
 const TimelineView=deferredView(()=>import('./components/TimelineView').then(m=>m.TimelineView));
 const WorldRankingsView=deferredView(()=>import('./components/WorldRankingsView').then(m=>m.WorldRankingsView));
 const NationModal=deferredView(()=>import('./components/NationModal').then(m=>m.NationModal));
 const TournamentArchiveModal=deferredView(()=>import('./components/TournamentArchiveModal').then(m=>m.TournamentArchiveModal));
-const WorldMapView=deferredView(()=>import('./components/WorldMapView').then(m=>m.WorldMapView));
+const WorldMapView=React.memo(deferredView(()=>import('./components/WorldMapView').then(m=>m.WorldMapView)),
+  (before,after)=>before.state===after.state && before.initialTournamentId===after.initialTournamentId);
 const MetricsGuideView=deferredView(()=>import('./components/MetricsGuideView').then(m=>m.MetricsGuideView));
 const WorldEditorView=deferredView(()=>import('./components/WorldEditorView').then(m=>m.WorldEditorView));
 const ArchiveGamesView=deferredView(()=>import('./components/ArchiveGamesView').then(m=>m.ArchiveGamesView));
@@ -95,6 +100,7 @@ function downloadText(filename: string, content: string, mime = 'text/plain') {
 export default function App() {
   const [showStartPage, setShowStartPage] = useState(true);
   const [preview,setPreview]=useState(false);
+  const [simulating,setSimulating]=useState(false);
   const timeline=useTimeline(()=>{
     setSelectedNationId(null);
     setArchiveTournamentId(null);
@@ -108,7 +114,7 @@ export default function App() {
     setLatestHostVote(null);
     setShowStartPage(false);
     setActiveScreen('TOURNAMENT');
-  },()=>handleExportMarkdown());
+  },()=>handleExportMarkdown(),simulating);
   const {state,hasSession:hasSavedSession,restore:handleImportJson}=timeline;
   // Manual edits start a new branch from the last committed year.
   const setState:React.Dispatch<React.SetStateAction<TimelineState>>=action=>timeline.setState(previous=>{
@@ -159,6 +165,33 @@ export default function App() {
     setToast({id:++toastId.current,text:msg});
   };
 
+  useEffect(()=>{if(!showStartPage) warmSimulation()},[showStartPage]);
+  const inFlight=React.useRef(false);
+  async function perform(job:Simulation){
+    if(inFlight.current) return;
+    inFlight.current=true;
+    setSimulating(true);
+    try{
+      const outcome=await runSimulation(state,job);
+      // Never publish over a newer state or a timeline switch.
+      let applied=false;
+      timeline.setState(current=>{
+        if(current!==state) return current;
+        applied=true;
+        return outcome.state;
+      });
+      if(!applied) return;
+      if(outcome.notice) showToast(outcome.notice);
+      return outcome;
+    }catch(error){
+      const prefix=job.kind==='advance'?'Year unchanged. ':'';
+      showToast(prefix+(error instanceof Error?error.message:String(error)));
+    }finally{
+      inFlight.current=false;
+      setSimulating(false);
+    }
+  }
+
   const handleSelectScenario = async (preset: ScenarioPreset, customSettings?: SimSettings) => {
     const base = startTimeline(()=>createInitialState(preset));
     base.customStadiums??=[];
@@ -204,10 +237,7 @@ export default function App() {
     if(!Number.isInteger(year)||year<1904||year>MAX_TIMELINE_YEAR||year===state.currentYear) return;
     if(year>state.currentYear){
       if(!window.confirm(`Advance to ${year}? Keep the current world and tournaments. Apply calendar events and annual rating changes. Enabled competitions will be skipped.`)) return;
-      setState(prev=>{
-        const skipped=simulateBackgroundYears(prev,prev.currentYear,year-1);
-        return processEventsUpToYear({...skipped,currentYear:year},year);
-      });
+      await perform({kind:'skip',year});
       return;
     }
     if(timeline.saving||timeline.error) return showToast('Finish saving before rebuilding the timeline.');
@@ -279,101 +309,59 @@ export default function App() {
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
-    setState((prev) => {
-      const withEvents = processEventsUpToYear(prev, prev.currentYear);
-      const recentHosts = withEvents.tournaments.slice(-4).map((x) => x.hostId);
-      const explicitSize: TournamentSize | 'AUTO' | undefined = size;
-      let res;
-      try { res = runFullTournamentInstant(
-        withEvents.currentYear,
-        type,
-        withEvents.nations,
-        withEvents.settings,
-        hostIdOrIds,
-        withQualifications,
-        recentHosts,
-        drawMode,
-        explicitSize,
-        guestIds,
-        withEvents.tournaments, undefined, hostVote
-      ); } catch(error) {showToast(String(error)); return prev;}
-      if (!res) {
-        showToast('Not enough active nations for this competition.');
-        return withEvents;
-      }
-      const { tournament, updatedNations } = res;
-      const recordedState=recordEdition({...withEvents,customStadiums:res.allCustomStadiums,
-        activeTournament:null},tournament,updatedNations);
-      showToast(`${tournament.year}: ${tournament.headline}`);
-      return recordedState;
-    });
+    void perform({kind:'instant',type,hosts:hostIdOrIds,size,qualifying:withQualifications,
+      vote:hostVote,draw:drawMode,guests:guestIds});
   };
 
   const handleAdvanceYear = (delta:number) => {
     const nextYear=Math.min(MAX_TIMELINE_YEAR,state.currentYear+delta);
     if(!Number.isInteger(nextYear)||nextYear<=state.currentYear) return;
-    try {
-      setState(prev=>{
-        let next=prev;
-        while(next.currentYear<nextYear) next=simulateCalendarYear(next,true);
-        return next;
-      });
-    } catch(error) {
-      showToast('Year unchanged. '+(error instanceof Error?error.message:String(error)));
-    }
+    void perform({kind:'advance',year:nextYear});
   };
 
-  const handleJumpToNextEvent = () => {
-    let landedYear: number | null = null;
-    setState((prev) => {
-      const maxSearch = Math.min(MAX_TIMELINE_YEAR, prev.currentYear + 20);
-      let targetY: number | null = null;
-      for (let y = prev.currentYear + 1; y <= maxSearch; y++) {
-        const acts = getScheduledActivitiesForYear(
-          y,
-          prev.scenarioId,
-          Boolean(prev.settings.disableNationsLeague),
-          {
-            startYear: prev.startYear,
-            disabledCompetitions: prev.settings.disabledCompetitions,
-            disableWw2: prev.settings.ignoreWw2Pause,
-            disableWw1: prev.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false),
-            customTemplates: prev.customTemplates,
-          }
-        );
-        if (acts.length > 0) {
-          targetY = y;
-          break;
+  const handleJumpToNextEvent = async () => {
+    const maxSearch = Math.min(MAX_TIMELINE_YEAR, state.currentYear + 20);
+    let targetY: number | null = null;
+    for (let y = state.currentYear + 1; y <= maxSearch; y++) {
+      const acts = getScheduledActivitiesForYear(
+        y,
+        state.scenarioId,
+        Boolean(state.settings.disableNationsLeague),
+        {
+          startYear: state.startYear,
+          disabledCompetitions: state.settings.disabledCompetitions,
+          disableWw2: state.settings.ignoreWw2Pause,
+          disableWw1: state.events.some(e => e.id === 'm_ww1_1914' && e.enabled === false),
+          customTemplates: state.customTemplates,
         }
+      );
+      if (acts.length > 0) {
+        targetY = y;
+        break;
       }
-      if (targetY === null) return prev;
-      landedYear = targetY;
-      const simmed = simulateBackgroundYears(prev, prev.currentYear, targetY - 1);
-      return processEventsUpToYear({ ...simmed, currentYear: targetY }, targetY);
-    });
-    if (landedYear !== null) {
-      showToast(`Jumped to ${landedYear} next scheduled event`);
-    } else {
+    }
+    if (targetY === null) {
       showToast('No enabled scheduled competitions in the next 20 years.');
+    } else if(await perform({kind:'skip',year:targetY})) {
+      showToast(`Jumped to ${targetY} next scheduled event`);
     }
   };
 
-  const simulate=(cmd:FixtureCommand)=>{
+  const simulate=async(cmd:FixtureCommand)=>{
     const t=state.activeTournament;
     if(!t) return;
-    try{
-      const {state:next,playedCount}=applyFixture(state,cmd);
-      setState(next);
-      const updatedTournament=next.activeTournament!;
-      if(updatedTournament.qualificationZones?.some(pendingReview))
-        showToast('Review UEFA playoff eligibility before advancing.');
-      else if(cmd.mode==='group'&&cmd.group!==undefined){
-        const groups=cmd.zone===undefined?t.groups:t.qualificationZones?.[cmd.zone]?.groups;
-        showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
-      }
-      else if(cmd.mode==='window') showToast(`${playedCount} fixtures played through ${state.currentYear}.`);
-      else if(cmd.id&&!playedCount) showToast('Complete the preceding fixture first.');
-    }catch(e){showToast(String(e))}
+    const outcome=await perform({kind:'fixtures',command:cmd});
+    if(!outcome) return;
+    const {state:next,playedCount}=outcome;
+    const updatedTournament=next.activeTournament!;
+    if(updatedTournament.qualificationZones?.some(pendingReview))
+      showToast('Review UEFA playoff eligibility before advancing.');
+    else if(cmd.mode==='group'&&cmd.group!==undefined){
+      const groups=cmd.zone===undefined?t.groups:t.qualificationZones?.[cmd.zone]?.groups;
+      showToast(`${groups?.[cmd.group]?.name} · ${playedCount} fixture${playedCount===1?'':'s'} played`);
+    }
+    else if(cmd.mode==='window') showToast(`${playedCount} fixtures played through ${state.currentYear}.`);
+    else if(cmd.id&&!playedCount) showToast('Complete the preceding fixture first.');
   };
   const handleSimQualMatchday=(zone:number,id?:string,day?:number)=>simulate({mode:'day',zone,id,day});
   const handleSimQualZone=(zone:number)=>simulate({mode:'zone',zone});
@@ -567,12 +555,8 @@ export default function App() {
     });
   };
 
-  const handleOverrideMatch=(id:string,result?:FixedResult,regenerate=false)=>{
-    try{
-      setState(prev=>changeResult(prev,id,result,regenerate));
-      return true;
-    }catch(e){showToast(String(e));return false}
-  };
+  const handleOverrideMatch=async(id:string,result?:FixedResult,regenerate=false)=>
+    !!await perform({kind:'edit',id,result,regenerate});
   const handleResimMatch=(id:string)=>handleOverrideMatch(id);
 
   const handleToggleEvent = (eventId: string) => {
@@ -930,13 +914,13 @@ export default function App() {
       const allQualsDone = zones.every((z) => isZoneQualifyingDone(z));
       if (readyToAdvanceIdx !== -1) {
         continueAction = () => handleAdvanceQualZoneRound(readyToAdvanceIdx);
-        continueLabel = pendingReview(zones[readyToAdvanceIdx])?'Review eligibility':'Next Qual Round';
+        continueLabel = pendingReview(zones[readyToAdvanceIdx])?'Review eligibility':'Next qualifying round';
       } else if (allQualsDone && t.playoffPhase === 'PENDING') {
         continueAction = handleDrawQualPlayoffs;
         continueLabel = 'Draw Playoffs';
       } else if (t.playoffPhase === 'ACTIVE') {
         continueAction = handleSimAllPlayoffs;
-        continueLabel = 'Sim Playoffs';
+        continueLabel = 'Play playoffs';
       } else {
         continueAction = allQualsDone ? handleAdvanceQualToFinals : handleSimAllQualifiers;
         continueLabel = allQualsDone ? 'Draw Finals' : 'Sim all qualifiers';
@@ -955,14 +939,14 @@ export default function App() {
         : 'Sim all groups ('+t.groups.flatMap(g=>g.matches).filter(m=>!m.played).length+')';
     } else if (t.status === 'KNOCKOUT') {
       continueAction = handleSimKnockoutRound;
-      continueLabel = 'Sim Round';
+      continueLabel = 'Play next round';
     } else if (t.status === 'FINISHED') {
       continueAction = handleFinishTournament;
-      continueLabel = 'Continue';
+      continueLabel = 'Record tournament';
     }
   } else if(state.currentYear<MAX_TIMELINE_YEAR){
     continueAction = () => handleAdvanceYear(1);
-    continueLabel = 'Next Year (+1Y)';
+    continueLabel = 'Play 1 year';
   }
 
   if(!timeline.ready) return <div className="loading-screen" role="status">Opening timeline…</div>;
@@ -1026,6 +1010,9 @@ export default function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {timeline.controls}
+        {simulating&&<Modal title="Simulating" className="simulation-progress" onClose={()=>{}}>
+          <span role="status">Simulating…</span>
+        </Modal>}
         {reviewExit&&state.activeTournament&&<Modal title="Leave tournament" onClose={()=>setReviewExit(false)}>
           <div className="sheet">
             <div className="sheet-title"><h2>Leave {state.activeTournament.name}?</h2></div>

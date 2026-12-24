@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import { Users } from 'lucide-react';
 import type { ActivePlayer, Nation, PlayerPosition } from '../types';
 import { NationFlag } from './NationFlag';
@@ -10,10 +11,15 @@ const positions = [
 ] satisfies [PlayerPosition, string, string][];
 
 function careerLabel(player: ActivePlayer): string {
+  if (player.worldCupOnly) return 'World Cup squad · Caps unverified';
   if (player.uncapped) return 'No senior caps for this team';
   const career = player.internationalCareer;
   const latest = player.lastRecordedCapYear;
-  if (!career) return latest ? `Cap recorded in ${latest} · Career dates unverified` : 'Career dates unverified';
+  if (career?.debutYear === undefined) {
+    const years = player.recordedYearsWithoutDebut?.join(', ') ?? latest;
+    const status = career ? `Final cap ${career.finalCapYear} · Debut unverified` : 'Career dates unverified';
+    return years ? `Caps in ${years} · ${status}` : status;
+  }
   if (career.finalCapYear === undefined) {
     return latest && latest > career.debutYear
       ? `Debut ${career.debutYear} · Last recorded cap ${latest}`
@@ -28,12 +34,15 @@ export function NationalSquad({ squad, year, allNations }: {
   year: number;
   allNations: Record<string, Nation>;
 }) {
-  const realPlayers = squad.filter(player => player.isReal);
-  const fillers = squad.filter(player => !player.isReal);
-  const recorded = realPlayers.filter(player => player.source === 'documented').length;
+  const [query,setQuery]=useState('');
+  const [unit,setUnit]=useState('');
+  const matches=squad.filter(p=>(!unit||p.position===unit)&&p.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const realPlayers = matches.filter(player => player.isReal);
+  const fillers = matches.filter(player => !player.isReal);
+  const recorded = squad.filter(player=>player.isReal).filter(player => player.source === 'documented').length;
 
   return (
-    <section aria-label={`${year} national squad`} className="mt-5 border-t border-line pt-4">
+    <section data-section="Squad" tabIndex={-1} aria-label={`${year} national squad`} className="mt-5 border-t border-line pt-4">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold text-heading">
@@ -47,7 +56,15 @@ export function NationalSquad({ squad, year, allNations }: {
         </p>
       </div>
 
-      {realPlayers.length === 0 && <p className="mt-2 text-xs text-muted">No historical players available for this year.</p>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <input className="fm-control min-w-0 grow" type="search" placeholder="Find a player" aria-label="Find a player" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <select className="fm-control" aria-label="Squad position" value={unit} onChange={e=>setUnit(e.target.value)}>
+          <option value="">All positions</option>
+          {positions.map(([code,label])=><option key={code} value={code}>{label}</option>)}
+        </select>
+      </div>
+      {(unit||query)&&<p className="mt-2 text-xs text-muted" role="status">{matches.length} matching players · {fillers.length} simulation fillers</p>}
+      {!squad.some(p=>p.isReal) && <p className="mt-2 text-xs text-muted">No historical players available for this year.</p>}
       <div className="mt-3 space-y-3">
         {positions.map(([position, label, badge]) => {
           const players = realPlayers.filter(player => player.position === position);
@@ -107,7 +124,7 @@ export function NationalSquad({ squad, year, allNations }: {
         <summary className="cursor-pointer">How squad records are classified</summary>
         <p className="mt-1">
           Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
-          A tournament squad listing can include players who never earned a senior cap for that team. They are eligible for that World Cup only. Olympic selection follows separate rules. Eligibility uses estimates where career records are incomplete. Ratings are simulated.
+          A World Cup squad listing alone does not confirm a cap. Players with only that evidence are eligible for the recorded tournament. When the debut is unknown, regular selection starts with the first recorded cap. An open career can have a projected end. Olympic selection follows separate rules. Ratings are simulated.
         </p>
       </details>
     </section>

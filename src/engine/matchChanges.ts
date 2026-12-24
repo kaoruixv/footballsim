@@ -108,9 +108,9 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
     const {updatedMatch:report}=simulateMatch(old,atKickoff,getTournamentHostIds(t),t.year,settings,
       !old.replayOf&&knockout,t.type,bans,t.strengthSnapshot,tie,{...recordedScore(old),regenerate:true});
     // Scores, deciders, venues and rating effects are already committed.
-    const {goals,cards,penalties,shootout,shootoutPools,sheets,stats}=report;
+    const {goals,cards,penalties,shootout,shootoutPools,sheets,formations,stats}=report;
     if(stats&&old.stats)stats.attendance=old.stats.attendance;
-    const match={...old,goals,cards,penalties,shootout,shootoutPools,sheets,stats,synthetic:true};
+    const match={...old,goals,cards,penalties,shootout,shootoutPools,sheets,formations,stats,synthetic:true};
     revised.set(old,match);
     for(const id of ids){
       affectedTeams.add(id);
@@ -129,9 +129,9 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
   });
   for(const g of updated.groups){
     const tie=g.rankingShootout;
-    if(!tie?.kicks?.length)continue;
+    if(!tie)continue;
     const match=g.matches.find(m=>m.id===tie.matchId);
-    if(match&&[...revised.values()].includes(match))g.rankingShootout=groupShootout(match,t,nations,tie.kicks);
+    if(match&&[...revised.values()].includes(match))g.rankingShootout=groupShootout(match,t,nations,[tie.home,tie.away]);
   }
   const activeTournament=t.status==='FINISHED'?finalizeTournamentSummary(updated,nations):updated;
   return reconcilePlayerRatings({...state,nations,activeTournament});
@@ -262,7 +262,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
       const n=nations[id]
       if(n.workloads)n.workloads=n.workloads.filter(w=>w.key!==result.match.workloadKey&&w.key!==result.match.replay?.workloadKey)
     }
-    result.match={...result.match,sheets:m.sheets,workloadKey:m.workloadKey,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
+    result.match={...result.match,sheets:m.sheets,formations:m.formations,workloadKey:m.workloadKey,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
     recordWorkload(t,result.match,nations)
     if(result.match.replay)recordWorkload(t,result.match.replay,nations)
     // Discard the newly generated bookings along with the synthetic lineups.

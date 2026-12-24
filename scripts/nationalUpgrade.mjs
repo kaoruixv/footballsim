@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createServer } from 'vite';
+// Pass an extracted public 0.8.3 tree with its dependencies available.
+assert(process.argv[2],'Supply the path to the prior public release');
+const baseline=path.resolve(process.argv[2]);
+const old=await createServer({root:baseline,configFile:false,server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+const current=await createServer({root:process.cwd(),configFile:false,server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+try {
+  const sim=await current.ssrLoadModule('/src/engine/simulator.ts');
+  const load=(server,name)=>server.ssrLoadModule('/src/'+name+'.ts');
+  const {validateTimeline}=await load(current,'save/validate');
+  const {normalizeTimelineState}=await load(current,'save/normalize');
+  const {checkNationalCopies}=await import('./stage5cNational.mjs');
+  await checkNationalCopies(name=>load(current,name));
+  const [oldWorld,oldCtx,oldSim,oldCommands,newCommands]=await Promise.all([
+    old.ssrLoadModule('/src/engine/worldBuilder.ts'),old.ssrLoadModule('/src/engine/simulationContext.ts'),
+    old.ssrLoadModule('/src/engine/simulator.ts'),old.ssrLoadModule('/src/engine/timelineCommands.ts'),
+    current.ssrLoadModule('/src/engine/timelineCommands.ts')
+  ]);
+  for(const year of [1934,2026]){
+    const started=oldCtx.startTimeline(()=>{
+      const state=oldWorld.createCustomYearState(year);
+      const edition=oldSim.createTournament(year,'WORLD_CUP',state.nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW',[],[],'ERA_DEFAULT',false,false,false,[]);
+      return {...state,activeTournament:edition};
+    },19);
+    const zone=started.activeTournament.qualificationZones.findIndex(z=>z.groups.length>0);
+    const partial=JSON.parse(JSON.stringify(oldCommands.applyFixture(started,{mode:'group',zone,group:0}).state));
+    const playedQualifiers=oldSim.getAllTournamentMatches(partial.activeTournament).filter(m=>m.played&&m.stage==='QUAL');
+    assert(playedQualifiers.length>0,year+' old partially played qualifier fixture');
+    const restored=normalizeTimelineState(structuredClone(partial));
+    validateTimeline(restored);
+    const result=newCommands.applyFixture(restored,{mode:'instant'}).state.activeTournament;
+    const second=newCommands.applyFixture(structuredClone(restored),{mode:'instant'}).state;
+    validateTimeline(JSON.parse(JSON.stringify(second)));
+    assert.deepEqual(result,second.activeTournament);
+    assert.equal(result.status,'FINISHED');
+    assert.equal(result.useRecordedFinals,false);
+    assert.doesNotMatch(result.finalsDrawMethodLabel,/Historical finals|Historical knockout/i);
+    for(const match of playedQualifiers)
+      assert.deepEqual(sim.getAllTournamentMatches(result).find(m=>m.id===match.id),match,year+' already played qualifier '+match.id);
+    console.log(year+' standalone legacy qualifiers: '+playedQualifiers.length+' existing matches unchanged, current finals policy applied.');
+  }
+
+  const legacy=oldCtx.startTimeline(()=>oldWorld.createCustomYearState(2024),124);
+  legacy.settings.management={enabled:true,teams:{france:{formation:'4-3-3'},italy:{}}};
+  legacy.activeTournament=oldSim.createEdition({type:'EUROS',year:2024,drawMode:'HISTORICAL_DRAW',
+    withQualifications:false,nations:legacy.nations,settings:legacy.settings,completedTournaments:[]});
+  const group=legacy.activeTournament.groups.findIndex(g=>g.nationIds.includes('france'));
+  const partial=oldCommands.applyFixture(legacy,{mode:'group',group}).state;
+  const before=JSON.parse(JSON.stringify(partial));
+  const resumed=normalizeTimelineState(structuredClone(before));
+  validateTimeline(resumed);
+  const completed=newCommands.applyFixture(resumed,{mode:'instant'}).state;
+  validateTimeline(JSON.parse(JSON.stringify(completed)));
+  const prior=oldSim.getAllTournamentMatches(before.activeTournament).filter(m=>m.played);
+  assert(prior.some(m=>m.sheets?.france));
+  for(const game of prior)assert.deepEqual(sim.getAllTournamentMatches(completed.activeTournament).find(m=>m.id===game.id),game);
+  console.log('Managed EURO upgrade retained',prior.length,'played fixtures and their team sheets.');
+  const {build}=await load(old,'workshop/presets');
+  const {snapshot}=await load(old,'workshop/sources');
+  const {simulate}=await load(old,'workshop/simulate');
+  const workshop=await load(current,'workshop/simulate');
+  const definition=build('league',['n:france','n:italy','n:spain','n:england'],'2024-06-01','Replay');
+  const archived=simulate(definition,snapshot(definition,legacy));
+  assert.equal(JSON.stringify(workshop.simulate(archived.template,archived.initial)),JSON.stringify(archived));
+  const {assertShape}=await load(current,'workshop/schema');
+  const foreign=structuredClone(definition);
+  foreign.teams[0].id='c:private';
+  assert.throws(()=>assertShape(foreign),/national teams/);
+  console.log('Managed Workshop archive replayed exactly.');
+} finally {await Promise.all([old.close(),current.close()])}

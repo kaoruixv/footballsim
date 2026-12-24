@@ -327,6 +327,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     return Object.fromEntries(Object.values(state.nations).map(n=>[n.id,{...n,active:members.has(n.id)}]));
   }, [archived,mapYear,state.nations,state.rankingHistory,state.settings.ignoreWw2Pause,tournamentOutcomes]);
 
+  // Ratings, standings and hover state change colours, never borders. Preserve
+  // entry order because overlapping historical unions consume regions in order.
+  const geography = useMemo(() => JSON.stringify(Object.values(mapNations).map(n =>
+    [n.id, n.active, n.isHistorical, n.constituentIds]
+  )), [mapNations]);
+
   // Build dynamic GeoJSON paths for current borders (merging active unions/historical empires & splitting UK/Germany/Yemen)
   const mapShapes = useMemo(() => {
     const topo = worldAtlasRaw as unknown as {
@@ -558,7 +564,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     const atlasLand=(worldAtlasRaw as unknown as {objects:{land:Parameters<typeof feature>[1]}}).objects.land;
     const landPath=pathGen(feature(topo as never,atlasLand) as never) ?? '';
     return { shapes, pins, territoryLabels, landPath };
-  }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
+  }, [geography, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
     if(mapShapes.territoryLabels.has(nationId)) return qualifying ? '#435168' : '#465269';

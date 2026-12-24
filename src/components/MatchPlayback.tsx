@@ -86,7 +86,7 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
       <Award size={22}/><div>Player of the match<b>{award.name} · {nations[award.teamId]?.code}</b>
       <small>{award.reason}</small></div><strong>{award.rating}</strong>
     </div>}
-    {match.sheets&&tick>=end&&<MatchSheets report={nationalReport(match)} names={nations}/>}
+    {(match.sheets||match.formations)&&tick>=end&&<MatchSheets report={nationalReport(match)} names={nations}/>}
     {stats.attendance>0&&!match.venueId?.startsWith('nat_ground_')&&<small>Attendance · {stats.attendance.toLocaleString()}</small>}
   </section>;
 }

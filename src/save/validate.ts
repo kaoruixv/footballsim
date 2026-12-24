@@ -1,4 +1,4 @@
-import {validPlan} from '../engine/management'
+import {validPlan,shapes,gridRole} from '../engine/management'
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {CustomTournamentTemplate as Template, TimelineState, Tournament, Match, TournamentGroup} from '../types';
 import {COMPETITION_META,getEffectiveConfederation} from '../engine/simulator';
@@ -122,16 +122,23 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
         check(final.length===p.order.length+p.excluded.length&&final.every(a=>p.order.includes(a.playerId!)||p.excluded.includes(a.playerId!)),'shootout eligibility');
       }
     }
-    check(kicks!.every((k,i)=>k?.teamId===pools[i%2].teamId&&k.keeperId===pools[1-i%2].keeperId&&
-      k.takerId===pools[i%2].order[Math.floor(i/2)%pools[0].order.length]&&['scored','saved','missed'].includes(k.outcome)),'shootout order');
+    const first=kicks![0]?.teamId===m.awayId?1:0;
+    check(kicks!.every((k,i)=>{
+      const side=(first+i)%2;
+      return k?.teamId===pools[side].teamId&&k.keeperId===pools[1-side].keeperId&&
+        k.takerId===pools[side].order[Math.floor(i/2)%pools[side].order.length]&&['scored','saved','missed'].includes(k.outcome);
+    }),'shootout order');
   }
   function fixture(m:Match){
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
+    if(m.formations!==undefined)check(object(m.formations)&&Object.keys(m.formations).length===2&&[m.homeId,m.awayId].every(id=>id&&Object.hasOwn(shapes,m.formations![id])),'match formations')
     if(m.sheets!==undefined)check(object(m.sheets)&&[m.homeId,m.awayId].every(id=>{
       const sheet=id&&m.sheets?.[id]
-      return id&&sheet&&validPlan(sheet)&&text(sheet.captain)&&m.stats?.lineups?.[id]?.some(a=>!a.on&&a.playerId===sheet.captain)
+      const xi=id?m.stats?.lineups?.[id]?.filter(a=>!a.on):undefined
+      return id&&sheet&&validPlan(sheet)&&text(sheet.captain)&&xi?.some(a=>a.playerId===sheet.captain)&&
+        (!sheet.grid||xi.length===11&&xi.every((a,i)=>a.role===gridRole(sheet.grid![i])))
     }),'match team sheets')
     if(m.matchModel!=null)check(['classic','neutral','calibrated'].includes(m.matchModel),'fixture model');
     if(m.strengthBreakdown!==undefined)check(Array.isArray(m.strengthBreakdown)&&m.strengthBreakdown.length===2&&

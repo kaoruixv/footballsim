@@ -22,7 +22,7 @@ try{
   await closeNotice()
   await button('Start Argentina finals').click()
   await p.getByRole('heading',{name:/March.*Argentina/}).waitFor()
-  await button('Park to Calendar').click()
+  await button('Pause and return to timeline').click()
   await button('Start Ecuador finals').waitFor()
   await closeNotice()
   assert.equal(await button('Start Argentina finals').count(),0)

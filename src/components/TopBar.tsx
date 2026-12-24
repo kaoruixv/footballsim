@@ -66,7 +66,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   return <header className="command-bar">
     <div className="page-name">
       <p title={state.scenarioName}>{timelineName&&timelineName!==state.scenarioName?timelineName+' · ':''}{state.scenarioName} · {activeNationsCount} nations</p>
-      <h1 tabIndex={-1}>{SCREEN_TITLES[activeScreen]}</h1>
+      <h1 tabIndex={-1}>{activeScreen==='TOURNAMENT'&&!state.activeTournament?'International timeline':SCREEN_TITLES[activeScreen]}</h1>
     </div>
     <div className="session-actions">
       <ThemeToggle compact/>
@@ -82,11 +82,11 @@ export const TopBar: React.FC<TopBarProps> = ({
       </form>:<button className="fm-btn year-btn" aria-label={'Jump to year · '+state.currentYear} title="Jump to year" onClick={()=>{setYearInput(String(state.currentYear));setEditingYear(true)}}>
         {state.currentYear} <Edit3 size={13}/>
       </button>}
-      {onJumpToNextEvent&&<button className="fm-btn" title="Jump to next event" onClick={onJumpToNextEvent}>Next event</button>}
+      {onJumpToNextEvent&&<button className="fm-btn" title="Advance to the next scheduled event" onClick={onJumpToNextEvent}>Next event</button>}
       <button className="fm-btn" title="Simulate next 12 years automatically" aria-label="Fast-forward 12 years" disabled={state.currentYear>=MAX_TIMELINE_YEAR} onClick={onSimDecade}>
-        <FastForward size={15}/> +12Y
+        <FastForward size={15}/> 12 years
       </button>
-      {onContinueAction&&continueLabel&&<button className={bulk?'fm-btn bulk-action':'fm-btn fm-btn-primary'} onClick={onContinueAction}>
+      {onContinueAction&&continueLabel&&(!state.activeTournament||activeScreen!=='TOURNAMENT'||continueLabel==='Review eligibility'||continueLabel==='Next qualifying round')&&<button className={bulk?'fm-btn bulk-action':'fm-btn fm-btn-primary'} onClick={onContinueAction}>
         {bulk&&<FastForward size={15}/>}{continueLabel}{!bulk&&<ChevronRight size={16}/>}
       </button>}
     </div>
