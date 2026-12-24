@@ -71,6 +71,13 @@ try{
   const played=sim.getAllTournamentMatches(one.activeTournament).find(m=>m.id===firstFixture.id)
   assert(!played.stats.lineups.france.some(a=>a.playerId===keeper.id||a.playerId===forward.id))
   assert(!one.activeTournament.suspendedPlayerKeys['france::'+keeper.name])
+  const refreshed=edits.changeResult(one,played.id,{score:[played.homeScore,played.awayScore]},true)
+  const replacementReport=sim.getAllTournamentMatches(refreshed.activeTournament).find(m=>m.id===played.id)
+  assert.deepEqual(replacementReport.sheets,played.sheets)
+  assert.equal(refreshed.nations.france.workloads.length,2)
+  const loadEntry=refreshed.nations.france.workloads[1]
+  assert.deepEqual(loadEntry,mg.workload(played.workloadKey,loadEntry.day,'france',fixtures.nationalReport(replacementReport)))
+  validate.validateTimeline(json(refreshed))
   const revised=edits.changeResult(one,played.id,{score:[7,2]})
   assert.equal(revised.nations.france.workloads.length,2)
   assert.equal(revised.nations.france.workloads[1].key,played.workloadKey)

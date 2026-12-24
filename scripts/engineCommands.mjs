@@ -67,10 +67,76 @@ try {
       if(m.goals.length)assert.notDeepEqual(m.goals,old.goals)
       const table=s=>[s.homePossession,s.homeXg,s.awayXg,s.homeShots,s.awayShots,s.homeCorners,s.awayCorners]
       assert.notDeepEqual(table(m.stats),table(old.stats))
-      assert.deepEqual(m.stats.lineups,old.stats.lineups)
+      for(const id of [m.homeId,m.awayId]){
+        const starters=x=>x.stats.lineups[id].filter(a=>!a.on).map(a=>a.playerId)
+        assert.deepEqual(starters(m),starters(old))
+      }
       assert.equal(prev.nations,current.nations)
       assert.equal(edits.changeResult(current,m.id,{score}),current)
     }
+    let state=again
+    const outcomes=new Set(),bookings=new Set()
+    for(let i=0;i<160;i++){
+      state=regen(state)
+      const m=report(state),t=state.activeTournament
+      assert.deepEqual([m.homeScore,m.awayScore],score)
+      const restored=s.restoreDiscipline(t)
+      assert.deepEqual(t.suspendedPlayerKeys,restored.suspendedPlayerKeys)
+      assert.deepEqual(t.yellowCardCounts,restored.yellowCardCounts)
+      const active=(id,minute)=>m.stats.lineups[id].filter(a=>a.on<=minute&&minute<(a.off??121))
+      for(const [side,id] of [m.homeId,m.awayId].entries()){
+        const goals=m.goals.filter(g=>g.teamId===id)
+        assert.equal(goals.length,score[side])
+        const cards=m.cards.filter(c=>c.teamId===id)
+        const prefix=side?'away':'home'
+        assert.equal(m.stats[prefix+'Yellows'],cards.filter(c=>c.type==='YELLOW'||c.secondYellow).length)
+        assert.equal(m.stats[prefix+'Reds'],cards.filter(c=>c.type==='RED').length)
+        for(const c of cards){
+          bookings.add(c.type)
+          if(c.type==='RED'){
+            assert(!active(id,c.minute).some(a=>a.playerId===c.playerId))
+            assert.equal(t.suspendedPlayerKeys[id+'::'+c.playerName],c.banLength)
+          }
+        }
+        const kicks=m.penalties.filter(k=>k.teamId===id)
+        assert.equal(kicks.filter(k=>k.outcome==='scored').length,goals.filter(g=>g.isPenalty).length)
+        for(const k of kicks){
+          outcomes.add(k.outcome)
+          assert(active(id,k.minute).some(a=>a.playerId===k.takerId))
+          assert(active(side?m.homeId:m.awayId,k.minute).some(a=>a.playerId===k.keeperId&&a.keeperFrom<=k.minute))
+          if(k.outcome==='scored')assert(goals.some(g=>g.isPenalty&&g.minute===k.minute&&g.scorerId===k.takerId))
+        }
+      }
+    }
+    assert(bookings.has('YELLOW')&&bookings.has('RED'))
+    assert.equal(outcomes.has('scored'),score[0]>0)
+    assert(outcomes.has('missed')||outcomes.has('saved'))
+  }
+  // A new dismissal in an earlier game must keep that player out of the
+  // next game without changing its score or charging its rating effect twice.
+  {
+    const played=play(first)
+    const games=x=>x.activeTournament.groups[0].matches.filter(m=>m.played)
+    const results=x=>games(x).map(m=>[m.id,m.homeScore,m.awayScore,m.effects])
+    const snapshot=JSON.stringify(played)
+    let checked=false
+    for(let seed=1;seed<=300&&!checked;seed++){
+      const result=edits.changeResult({...played,simulation:ctx.stream(seed)},fixture.id,
+        {score:[fixture.homeScore,fixture.awayScore]},true)
+      const game=games(result).find(m=>m.id===fixture.id)
+      for(const card of game.cards.filter(c=>c.type==='RED')){
+        const later=games(played).find(m=>m.id!==fixture.id&&m.stats.lineups[card.teamId]?.some(a=>a.name===card.playerName))
+        if(!later)continue
+        const updated=games(result).find(m=>m.id===later.id)
+        assert(!updated.stats.lineups[card.teamId].some(a=>a.name===card.playerName))
+        assert.deepEqual(results(result),results(played))
+        assert.equal(result.nations,played.nations)
+        save.validateTimeline(json(result))
+        checked=true
+      }
+    }
+    assert(checked)
+    assert.equal(JSON.stringify(played),snapshot)
   }
   console.log('Repeated fixed-score and goalless regeneration, saved reports and seeded replay passed.')
   const edit=state=>runCommand(state,x=>edits.changeResult(x,fixture.id,{score:[fixture.homeScore?0:1,0]}))

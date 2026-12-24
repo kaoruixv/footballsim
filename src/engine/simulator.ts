@@ -711,7 +711,7 @@ export function squadEloAdjustment(elo: number, overall: number, coverage: numbe
   return Math.max(0, Math.min(1, coverage)) * Math.max(-24, Math.min(24, (squadElo - elo) * 0.30));
 }
 
-export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[], pools:NonNullable<Match['shootoutPools']>=[]): [number,number] {
+export function playShootout(teams:string[], squads:ReturnType<typeof getSquadForNation>[], kicks:PenaltyKick[], pools:NonNullable<Match['shootoutPools']>=[], recorded?:PenaltyKick[]): [number,number] {
   const ordered=squads.map(kickOrder);
   const size=Math.min(...ordered.map(s=>s.length));
   squads=ordered.map((players,i)=>{
@@ -726,6 +726,9 @@ export function playShootout(teams:string[], squads:ReturnType<typeof getSquadFo
   for (let round=0; ;round++) {
     for (const side of [0,1]) {
       const kick = penaltyKick(teams[side],squads[side],squads[1-side],round);
+      // A regenerated dismissal or substitution can change who is eligible.
+      // Reassign the recorded outcomes to the new final players in kick order.
+      if(recorded?.[kicks.length])kick.outcome=recorded[kicks.length].outcome;
       kicks.push(kick);
       if (kick.outcome==='scored') scores[side]++;
       if (round<5 && (scores[0]>scores[1]+5-round-side || scores[1]>scores[0]+4-round)) return scores;
@@ -1218,7 +1221,8 @@ export function simulateMatch(
   const dcRho = calibrated?(effYear<1960?0:-.12):absRaw >= 360 ? 0 : baseRho * Math.max(0, 1 - Math.max(0, absRaw - 180) / 180);
   let [homeScore,awayScore]=sampleDixonColesScores(adjLambdaHome,adjLambdaAway,dcRho);
   const penalties:PenaltyKick[]=[];
-  if(!fixed&&!regulationOnly)for(const [side,attacker] of [home,away].entries()){
+  const penaltyLimit=fixed?.regulation??fixed?.score;
+  if((!fixed||fixed.regenerate)&&!regulationOnly)for(const [side,attacker] of [home,away].entries()){
     const sendOff=lineups[1-side].cards.find(c=>c.type==='RED'&&!c.secondYellow);
     const times:number[]=[];
     if(simulationRandom()<(calibrated?.13:.10)){
@@ -1226,10 +1230,15 @@ export function simulateMatch(
       if(calibrated&&simulationRandom()<.07) times.push(1+Math.floor(simulationRandom()*90));
     }
     if(sendOff&&simulationRandom()<.2&&!times.includes(sendOff.minute))times.push(sendOff.minute);
+    let converted=0;
     for(const minute of new Set(times)){
       const kick=penaltyKick(attacker.id,onPitch(lineups[side],minute),onPitch(lineups[1-side],minute),0);
+      // A converted kick consumes one of the fixed regulation goals. Saved
+      // and missed kicks remain possible even when the side scored none.
+      if(kick.outcome==='scored'&&penaltyLimit&&converted>=penaltyLimit[side])continue;
       penalties.push({...kick,minute});
       if(kick.outcome==='scored'){
+        converted++;
         if(side===0)homeScore++;else awayScore++;
       }
     }
@@ -1265,7 +1274,8 @@ export function simulateMatch(
     wentToExtraTime=!decider.directKicks&&!!(fixed.regulation||fixed.kicks||fixed.replay||decider.groupExtra&&homeScore===awayScore);
     if(wentToExtraTime){
       enterExtraTime();
-      if(rules.knockoutDecider==='SILVER_GOAL')silverFirst=[0,0];
+      if(rules.knockoutDecider==='SILVER_GOAL')silverFirst=match.decidedBy==='SILVER_GOAL'
+        ?[homeScore-regulationHome,awayScore-regulationAway]:[0,0];
     }
     if(decider.directLots&&fixed.lots&&homeScore===awayScore){
       decidedBy='LOTS';
@@ -1273,6 +1283,9 @@ export function simulateMatch(
       overrideWinnerId=fixed.lots;
     }else if(fixed.kicks){
       [homePen,awayPen]=fixed.kicks;
+      if(fixed.regenerate&&match.shootout?.length){
+        playShootout([home.id,away.id],lineups.map(p=>onPitch(p,wentToExtraTime?120:90)),shootout,pools,match.shootout);
+      }
       decidedBy='PENS';
     }else if(fixed.replay){
       const [h,a]=fixed.replay;
@@ -10690,6 +10703,30 @@ export function advanceFinalsSecondGroupStage(
   });
 }
 
+export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>,recorded?:PenaltyKick[]){
+  const ids=[m.homeId!,m.awayId!];
+  const kicks:PenaltyKick[]=[], pools:NonNullable<Match['shootoutPools']>=[];
+  const squads=ids.map(id=>{
+    const squad=getSquadForNation(nations[id],m.matchYear??t.year,t.type);
+    const appearances=m.stats?.lineups?.[id];
+    if(!appearances?.length)return squad; // A legacy score may have no lineup.
+    // Suspensions can shift generated squad slots. Keep the actual final
+    // lineup's names, identities and keeper when resolving a group tie.
+    const active = appearances.filter(a => a.off == null);
+    const keeper = active.find(a => a.keeperFrom != null);
+    const players = active.map(a => {
+      const known = squad.find(p => p.name === a.name);
+      const position = a === keeper ? 'GK' : keeper && known?.position === 'GK' ? 'MF' : known?.position ?? 'MF';
+      return { id: a.playerId ?? known?.id ?? id+'::'+a.name, name: a.name,
+        position, rating: known?.rating ?? 65, isReal: known?.isReal ?? false };
+    });
+    if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
+    return players;
+  });
+  const [home,away]=playShootout(ids,squads,kicks,pools,recorded);
+  return {matchId:m.id,home,away,kicks,pools,winnerId:ids[Number(away>home)]};
+}
+
 export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournament, nations: Record<string, Nation>, settings: SimSettings,play?:(m:Match)=>Match): TournamentGroup[] {
   return groups.map(g => {
     if(t.type==='EUROS' && t.year>=2004 && (g.rankingMode?? simulationRules()?.ranking ?? activeTiebreakerOverride)==='ERA_AUTO' && g.matches.every(m=>m.played)){
@@ -10701,27 +10738,7 @@ export function resolveFinalsGroupPlayoffs(groups: TournamentGroup[], t: Tournam
         const h=table.find(r=>r.nationId===m.homeId),a=table.find(r=>r.nationId===m.awayId);
         if(!h||!a||h.points!==a.points||h.gf!==a.gf||h.ga!==a.ga||table.filter(r=>r.points===h.points).length!==2) continue;
         if(g.rankingShootout?.matchId===m.id) return g;
-        const ids=[m.homeId,m.awayId];
-        const kicks:PenaltyKick[]=[], pools:NonNullable<Match['shootoutPools']>=[];
-        const squads=ids.map(id=>{
-          const squad=getSquadForNation(nations[id],m.matchYear??t.year,t.type);
-          const appearances=m.stats?.lineups?.[id];
-          if(!appearances?.length)return squad; // A legacy score may have no lineup.
-          // Suspensions can shift generated squad slots. Keep the actual final
-          // lineup's names, identities and keeper when resolving a group tie.
-          const active = appearances.filter(a => a.off == null);
-          const keeper = active.find(a => a.keeperFrom != null);
-          const players = active.map(a => {
-            const known = squad.find(p => p.name === a.name);
-            const position = a === keeper ? 'GK' : keeper && known?.position === 'GK' ? 'MF' : known?.position ?? 'MF';
-            return { id: a.playerId ?? known?.id ?? id+'::'+a.name, name: a.name,
-              position, rating: known?.rating ?? 65, isReal: known?.isReal ?? false };
-          });
-          if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
-          return players;
-        });
-        const [home,away]=playShootout(ids,squads,kicks,pools);
-        return {...g,rankingShootout:{matchId:m.id,home,away,kicks,pools,winnerId:ids[Number(away>home)]}};
+        return {...g,rankingShootout:groupShootout(m,t,nations)};
       }
       return clean;
     }
@@ -12192,7 +12209,7 @@ export function advanceReviewedZone(z:QualificationZone,t:Tournament,nations:Tim
 
 function withReplay(m:Match){return m.replay?[m,m.replay]:[m]}
 
-export function restoreDiscipline(t:Tournament){
+export function restoreDiscipline(t:Tournament, revise?:(before:Tournament,fixture:Match)=>Match){
   let next={...t,suspendedPlayerKeys:{...t.initialDiscipline?.suspendedPlayerKeys},yellowCardCounts:{...t.initialDiscipline?.yellowCardCounts}} as Tournament;
   const confs=new Map<Match,Confederation|undefined>();
   for(const zone of t.qualificationZones??[]){
@@ -12202,9 +12219,11 @@ export function restoreDiscipline(t:Tournament){
   function replay(fixtures:Match[]){
     const played=fixtures.flatMap(withReplay).filter(m=>m.played&&!m.sharedFrom&&m.homeId&&m.awayId&&!m.awardedScore).sort((a,b)=>(a.effects?.order??0)-(b.effects?.order??0));
     for(const m of played){
+      const updated=revise?.(next,m)??m;
       // Old saves have no violent-conduct roll. Use the standard suspension
       // for those records only, without mutating the imported fixture.
-      next=applyDisciplinaryCardUpdates(next,{...m,cards:m.cards?.map(c=>({...c,banLength:c.banLength??1}))},{confederation:confs.get(m)});
+      const report=updated===m?{...m,cards:m.cards?.map(c=>({...c,banLength:c.banLength??1}))}:updated;
+      next=applyDisciplinaryCardUpdates(next,report,{confederation:confs.get(m)});
     }
   }
   replay([...confs.keys(),...t.playoffMatches??[]]);

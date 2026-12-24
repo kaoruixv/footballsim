@@ -95,8 +95,8 @@ export async function checkIntegrity(server){
       }
       const refreshed=changeResult(edited,m.id,f,true);
       const fresh=refreshed.activeTournament.knockoutMatches.find(x=>x.id===m.id);
-      for(const key of ['effects','cards','venueId','ratingContext','winnerId','regulation','homePen','awayPen','shootout'])assert.deepEqual(fresh[key],m[key]);
-      assert.deepEqual(fresh.stats.lineups,m.stats.lineups);
+      for(const key of ['effects','venueId','ratingContext','winnerId','regulation','homePen','awayPen','shootout'])assert.deepEqual(fresh[key],m[key]);
+      assert.deepEqual(sim.restoreDiscipline(refreshed.activeTournament).suspendedPlayerKeys,refreshed.activeTournament.suspendedPlayerKeys);
       assert.notDeepEqual(fresh.goals,m.goals);
       assert.notDeepEqual(fresh.stats,m.stats);
       for(const id of [m.homeId,m.awayId]){

@@ -5200,6 +5200,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {commandError&&<p role="alert" className="text-sm text-amber-ink">{commandError}</p>}
               {statsRefreshes>0&&liveEditingMatch.stats&&<p role="status" className="text-xs font-semibold text-emerald-ink">
                 Stats regenerated for {liveEditingMatch.homeScore}–{liveEditingMatch.awayScore} · Shots {liveEditingMatch.stats.homeShots}–{liveEditingMatch.stats.awayShots} · xG {liveEditingMatch.stats.homeXg.toFixed(2)}–{liveEditingMatch.stats.awayXg.toFixed(2)}
+                {' · '}Cards {liveEditingMatch.cards?.length??0} · Penalties {liveEditingMatch.penalties?.length??0}
                 {statsRefreshes>1&&` (×${statsRefreshes})`}
               </p>}
               {/* Explicit Regeneration & Save Controls */}

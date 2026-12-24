@@ -1,4 +1,4 @@
-import {possessionShift,type Sheet} from './management'
+import {possessionShift} from './management'
 import {onPitch, buildLineup, addExtra, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
@@ -449,11 +449,10 @@ export function generateMatchStats(
   goals: GoalEvent[],
   competitionType?: CompetitionType,
   forcedReds?: { home: number; away: number },
-  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[],
-  recordedSheets?: Record<string,Sheet>
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
 ): MatchStats {
   const diff = effHome - effAway;
-  const sheets=recordedSheets ? [recordedSheets[home.id],recordedSheets[away.id]] : lineups?.map(p=>p.selection?.sheet);
+  const sheets=lineups?.map(p=>p.selection?.sheet);
   const shift=sheets?.[0]?possessionShift(sheets):0;
   const homePossession = Math.max(18,Math.min(82,possessionShare(diff, simulationRandom())+shift));
   const awayPossession = 100 - homePossession;

@@ -1,13 +1,12 @@
-import {recordWorkload} from './fixtures'
-import {scoringExposure} from './scoringExposure';
-import {continueTimeline,simulationRandom} from './simulationContext';
+import {nationalReport,recordWorkload} from './fixtures'
+import {workload} from './management';
+import {continueTimeline} from './simulationContext';
 import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
-import {matchDuration} from './matchDuration';
-import {computeAnnualPlayerRatingUpdates,generateMatchStats,getSquadForNation,onPitch,openPlayGoal} from './squads';
+import {computeAnnualPlayerRatingUpdates} from './squads';
 import {computeMatchEloAndNarrative,recordFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
   propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
-  restoreDiscipline,revertMatchEloForReset} from './simulator';
+  groupShootout,getTournamentHostIds,simulateMatch,restoreDiscipline,revertMatchEloForReset} from './simulator';
 
 export function resetPreview(fixtures:Match[]){
   const played=fixtures.filter(m=>m.played&&m.homeId&&m.awayId&&!m.awardedScore);
@@ -85,47 +84,57 @@ function replaceFixtures(t:Tournament,replace:(m:Match)=>Match|null):Tournament{
     playoffMatches:t.playoffMatches&&map(t.playoffMatches),knockoutMatches:map(t.knockoutMatches)};
 }
 
-function refreshStats(t:Tournament,m:Match,nations:TimelineState['nations']){
-  const home=nations[m.homeId!],away=nations[m.awayId!],year=m.matchYear??t.year;
-  const plans=[home,away].map(n=>{
-    const squad=getSquadForNation(n,year,t.type);
-    const appearances=m.stats?.lineups?.[n.id];
-    if(!appearances?.length) throw new Error('Original lineup unavailable. Use full regeneration to replace this result.');
-    // Preserve previously recorded names even if career windows have since been corrected.
-    for(const a of appearances){
-      if(!squad.some(p=>p.name===a.name))squad.push({name:a.name,id:a.playerId??n.id+'::'+a.name,
-        position:a.keeperFrom==null?'MF':'GK',rating:65,isReal:false,source:'reconstructed'});
+// Rebuild reports in fixture order so the new cards replace the old bans.
+// Only a newly ineligible lineup needs a fresh report in a later match.
+function refreshStats(state:TimelineState,t:Tournament,target:Match){
+  const revised=new Map<Match,Match>();
+  const affectedTeams=new Set<string>();
+  let nations=state.nations;
+  const discipline=restoreDiscipline(t,(before,old)=>{
+    const ids=[old.homeId!,old.awayId!];
+    if(old!==target&&(!ids.some(id=>affectedTeams.has(id))||!lineupConflict(before,old)))return old;
+    const bans=new Set(Object.keys(before.suspendedPlayerKeys??{}));
+    const {tie,knockout}=fixtureTie(t,old);
+    // Use the recorded team sheets and fitness at kickoff, not today's team plan.
+    const atKickoff={...nations};
+    const teams:import('./management').Management['teams']={};
+    for(const id of ids){
+      const side=nations[id];
+      const index=side.workloads?.findIndex(w=>w.key===old.workloadKey)??-1;
+      if(index>=0)atKickoff[id]={...side,workloads:side.workloads!.slice(0,index)};
+      if(old.sheets)teams[id]={...old.sheets[id],starters:old.stats?.lineups?.[id]?.filter(a=>!a.on).map(a=>a.playerId!)};
     }
-    return {squad,appearances,cards:m.cards?.filter(c=>c.teamId===n.id)??[],
-      incidents:m.stats?.incidents?.filter(e=>e.teamId===n.id&&e.kind!=='wide'&&e.kind!=='corner')??[]};
+    const settings={...state.settings,management:old.sheets?{enabled:true,teams}:undefined};
+    const {updatedMatch:report}=simulateMatch(old,atKickoff,getTournamentHostIds(t),t.year,settings,
+      !old.replayOf&&knockout,t.type,bans,t.strengthSnapshot,tie,{...recordedScore(old),regenerate:true});
+    // Scores, deciders, venues and rating effects are already committed.
+    const {goals,cards,penalties,shootout,shootoutPools,sheets,stats}=report;
+    if(stats&&old.stats)stats.attendance=old.stats.attendance;
+    const match={...old,goals,cards,penalties,shootout,shootoutPools,sheets,stats,synthetic:true};
+    revised.set(old,match);
+    for(const id of ids){
+      affectedTeams.add(id);
+      const side=nations[id];
+      if(!old.workloadKey||!side.workloads||!sheets)continue;
+      if(nations===state.nations)nations={...nations};
+      nations[id]={...side,workloads:side.workloads.map(w=>w.key===old.workloadKey
+        ?workload(w.key,w.day,id,nationalReport(match)):w)};
+    }
+    return match;
   });
-  // Generate a new fixed-score report using the recorded players and exits.
-  // Keep the 90-minute split and the end of a golden/silver goal match intact.
-  const duration=matchDuration(m);
-  const rates=[m.strengthBreakdown?.[0]?.intensity??m.stats?.homeXg??1,
-    m.strengthBreakdown?.[1]?.intensity??m.stats?.awayXg??1];
-  const exposure=scoringExposure(plans,rates);
-  // A converted penalty must still match its kick in the event log.
-  const goals:NonNullable<Match['goals']>=(m.penalties??[]).filter(k=>k.outcome==='scored').map(k=>({
-    teamId:k.teamId,minute:k.minute!,scorerName:k.taker,scorerId:k.takerId,isReal:k.isReal,isPenalty:true
-  }));
-  for(const [side,team] of [home,away].entries()){
-    const total=side?m.awayScore!:m.homeScore!;
-    const regulation=m.regulation?.[side]??total;
-    const converted=goals.filter(g=>g.teamId===team.id).length;
-    for(let i=converted;i<total;i++){
-      const minute=i<regulation?exposure.minute(side):m.decidedBy==='GOLDEN_GOAL'?duration:
-        91+Math.floor(simulationRandom()*(duration-90));
-      goals.push(openPlayGoal(team.id,minute,onPitch(plans[side],minute)));
-    }
+  if(!revised.has(target))throw new Error('Could not regenerate this fixture.');
+  const updated=replaceFixtures(discipline,old=>{
+    const match=revised.get(old)??old;
+    return old.replay&&revised.has(old.replay)?{...match,replay:revised.get(old.replay)}:match;
+  });
+  for(const g of updated.groups){
+    const tie=g.rankingShootout;
+    if(!tie?.kicks?.length)continue;
+    const match=g.matches.find(m=>m.id===tie.matchId);
+    if(match&&[...revised.values()].includes(match))g.rankingShootout=groupShootout(match,t,nations,tie.kicks);
   }
-  goals.sort((a,b)=>a.minute-b.minute);
-  const stats=generateMatchStats(home,away,m.homeScore!,m.awayScore!,m.ratingContext?.effectiveHome??home.elo,
-    m.ratingContext?.effectiveAway??away.elo,rates[0],rates[1],year,goals,t.type,undefined,
-    [...m.penalties??[],...m.shootout??[]],undefined,duration,plans,m.sheets);
-  stats.attendance=m.stats?.attendance??stats.attendance;
-  const updated=replaceFixtures(t,x=>x===m?{...m,stats,goals,synthetic:true}:x);
-  return t.status==='FINISHED'?finalizeTournamentSummary(updated,nations):updated;
+  const activeTournament=t.status==='FINISHED'?finalizeTournamentSummary(updated,nations):updated;
+  return reconcilePlayerRatings({...state,nations,activeTournament});
 }
 
 export function sameScore(m:Match,f:FixedResult){
@@ -222,7 +231,8 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   if(reason) throw new Error(reason);
   if(fixed){
     rules.validate(fixed);
-    if(sameScore(m,fixed)) return regenerate?reconcilePlayerRatings({...state,activeTournament:refreshStats(input,m,state.nations)}):state;
+    if(sameScore(m,fixed)) return regenerate?refreshStats(state,input,m):state;
+    if(regenerate)fixed={...fixed,regenerate:true};
   }
   const nations=Object.fromEntries(Object.entries(state.nations).map(([id,n])=>[id,{...n}]));
   revertMatchEloForReset([...affected],nations);

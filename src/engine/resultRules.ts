@@ -2,7 +2,7 @@ import type {CompetitionType,Confederation,Match,Tournament,TournamentGroup} fro
 import {getEraCompetitionRules} from './rules';
 
 export type Pair=[number,number];
-export type FixedResult={score:Pair; kicks?:Pair; replay?:Pair; regulation?:Pair; lots?:string};
+export type FixedResult={score:Pair; regenerate?:boolean; kicks?:Pair; replay?:Pair; regulation?:Pair; lots?:string};
 export type Tie={first?:Match; confederation?:Confederation};
 export const scoreLimit=99;
 
