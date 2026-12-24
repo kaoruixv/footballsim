@@ -2796,7 +2796,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
         )}
 
-        {t.hasQualifications && <QualifiedTeams key={t.id} tournament={t} nations={nations} />}
+        {t.hasQualifications && <QualifiedTeams key={t.id} tournament={t} state={state} onInspectNation={onInspectNation} />}
 
         {/* Live Tournament Pulse Strip */}
         <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-line pt-2.5 text-[11px] text-muted">

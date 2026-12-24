@@ -5001,6 +5001,48 @@ export function isZoneQualifyingDone(zone: QualificationZone): boolean {
   return cur >= total && zone.groups.every((g) => g.matches.every((m) => m.played));
 }
 
+export function nationsLeaguePriority(zone: QualificationZone, linkedUNL: NationsLeagueStandings | undefined, year: number) {
+  let ids: string[] = [];
+  let sourceLabel = 'UEFA Standings';
+  if (zone.disableUnl) return { ids, sourceLabel };
+  if (linkedUNL) {
+    sourceLabel = `${linkedUNL.year} Nations League`;
+    ids = [
+      ...linkedUNL.leagueGroupWinners.A,
+      ...linkedUNL.leagueGroupWinners.B,
+      ...linkedUNL.leagueGroupWinners.C,
+      ...linkedUNL.leagueGroupWinners.D,
+      ...linkedUNL.overallRanking,
+    ];
+  } else if (year >= 2025) {
+    sourceLabel = '2024–25 UNL Pathway';
+    ids = [
+      'spain', 'germany', 'portugal', 'france',
+      'england', 'norway', 'wales', 'czechia',
+      'romania', 'sweden', 'n_ireland', 'north_macedonia',
+      'san_marino', 'moldova',
+    ];
+  } else if (year >= 2023) {
+    sourceLabel = '2022–23 UNL Pathway';
+    ids = [
+      'croatia', 'spain', 'italy', 'netherlands',
+      'scotland', 'israel', 'bosnia', 'serbia',
+      'turkey', 'greece', 'kazakhstan', 'georgia',
+      'latvia', 'estonia',
+    ];
+  } else if (year >= 2020) {
+    sourceLabel = 'UNL Group Winners';
+    ids = [
+      'france', 'belgium', 'italy', 'spain',
+      'austria', 'czechia', 'hungary', 'wales',
+      'montenegro', 'armenia', 'slovenia', 'albania',
+      'faroe_islands', 'gibraltar',
+    ];
+  }
+
+  return { ids, sourceLabel };
+}
+
 function pickUnlPlayoffTeams(
   zone: QualificationZone,
   count: number,
@@ -5024,44 +5066,8 @@ function pickUnlPlayoffTeams(
     }
   };
 
-  let sourceLabel = 'UEFA Standings';
-  if (zone.disableUnl) {
-    tryPushList(fallbackRanked);
-  } else if (linkedUNL) {
-    sourceLabel = `${linkedUNL.year} Nations League`;
-    tryPushList([
-      ...linkedUNL.leagueGroupWinners.A,
-      ...linkedUNL.leagueGroupWinners.B,
-      ...linkedUNL.leagueGroupWinners.C,
-      ...linkedUNL.leagueGroupWinners.D,
-      ...linkedUNL.overallRanking,
-    ]);
-  } else if (year >= 2025) {
-    sourceLabel = '2024–25 UNL Pathway';
-    tryPushList([
-      'spain', 'germany', 'portugal', 'france',
-      'england', 'norway', 'wales', 'czechia',
-      'romania', 'sweden', 'n_ireland', 'north_macedonia',
-      'san_marino', 'moldova',
-    ]);
-  } else if (year >= 2023) {
-    sourceLabel = '2022–23 UNL Pathway';
-    tryPushList([
-      'croatia', 'spain', 'italy', 'netherlands',
-      'scotland', 'israel', 'bosnia', 'serbia',
-      'turkey', 'greece', 'kazakhstan', 'georgia',
-      'latvia', 'estonia',
-    ]);
-  } else if (year >= 2020) {
-    sourceLabel = 'UNL Group Winners';
-    tryPushList([
-      'france', 'belgium', 'italy', 'spain',
-      'austria', 'czechia', 'hungary', 'wales',
-      'montenegro', 'armenia', 'slovenia', 'albania',
-      'faroe_islands', 'gibraltar',
-    ]);
-  }
-
+  const { ids, sourceLabel } = nationsLeaguePriority(zone, linkedUNL, year);
+  tryPushList(ids);
   tryPushList(fallbackRanked);
   tryPushList(rankStandingsOfGroups(zone.groups,nations,year,'EUROS','UEFA'));
   if (picked.length !== count) throw new Error('Insufficient eligible teams for the UEFA playoff draw. Check withdrawals and direct places.');

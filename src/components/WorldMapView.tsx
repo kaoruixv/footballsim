@@ -33,14 +33,21 @@ import {
   getEffectiveConfederation,
   getTournamentHostIds,
 } from '../engine/simulator';
+import { qualificationStatus, type QualificationStatus } from '../engine/qualificationStatus';
 import { NationFlag } from './NationFlag';
 
 export type MapLens = 'CONFEDERATIONS' | 'ELO' | 'TITLES' | 'TOURNAMENT';
 
-interface WorldMapViewProps {
+type WorldMapViewProps = {
   state: TimelineState;
   initialTournamentId?: string | null;
   onInspectNation: (nationId: string) => void;
+} & ({
+  qualificationOnly: true;
+  onMergeNations?: never;
+  onCreateCustomCupWithNations?: never;
+} | {
+  qualificationOnly?: false;
   onMergeNations: (
     targetIds: string[],
     name: string,
@@ -49,7 +56,7 @@ interface WorldMapViewProps {
     confederation: Confederation
   ) => void;
   onCreateCustomCupWithNations: (nationIds: string[]) => void;
-}
+});
 
 function historicalPartition(year: number, ignoreWw2 = false) {
   if (year < 1904 || (year >= 1945 && year < 1947) || year >= 1990) return undefined;
@@ -170,7 +177,15 @@ function getEloHeatColor(elo: number): string {
   return `rgb(${channels.join(' ')})`;
 }
 
+const QUAL_LABELS = {
+  QUALIFIED: 'Qualified',
+  CONTENDING: 'In contention',
+  ELIMINATED: 'Eliminated',
+  DNE: 'Not entered',
+} as const;
+
 type TournamentOutcome =
+  | QualificationStatus
   | 'CHAMPION'
   | 'RUNNER_UP'
   | 'THIRD_PLACE' | 'FOURTH_PLACE' | 'SEMI_FINAL'
@@ -180,6 +195,7 @@ type TournamentOutcome =
   | 'DNE';
 
 const OUTCOME_COLORS: Record<TournamentOutcome, string> = {
+  QUALIFIED: '#22c590', CONTENDING: '#f4bd49', ELIMINATED: '#e46b78',
   CHAMPION: '#8edcff',
   RUNNER_UP: '#b68aff',
   THIRD_PLACE: '#c18451', FOURTH_PLACE: '#377fab', SEMI_FINAL: '#16b8a0',
@@ -226,6 +242,7 @@ const H = 500;
 export const WorldMapView: React.FC<WorldMapViewProps> = ({
   state,
   initialTournamentId,
+  qualificationOnly,
   onInspectNation,
   onMergeNations,
   onCreateCustomCupWithNations,
@@ -239,8 +256,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       ''
   );
   const [outcomeFilter,setOutcomeFilter]=useState<TournamentOutcome|null>(null);
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [focusId, setFocusId] = useState('');
+  const regionId = qualificationOnly && state.activeTournament && COMP_TO_REGION[state.activeTournament.type];
+  const region = REGION_VIEWS.find(r => r.id === regionId);
+  const [zoom, setZoom] = useState(region?.zoom ?? 1);
+  const [pan, setPan] = useState({ x: region?.panX ?? 0, y: region?.panY ?? 0 });
   const [hovered, setHovered] = useState<{ nationId: string; x: number; y: number } | null>(null);
   const [search, setSearch] = useState('');
   const [selectMode, setSelectMode] = useState(false);
@@ -264,23 +284,23 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const pathGen = useMemo(() => geoPath(projection), [projection]);
 
   const allTournaments = useMemo(() => {
-    const list = [...state.tournaments];
+    const list = [...state.tournaments, ...(state.ongoingTournaments ?? [])];
     if (state.activeTournament) list.push(state.activeTournament);
     return list.reverse();
-  }, [state.tournaments, state.activeTournament]);
+  }, [state.tournaments, state.activeTournament, state.ongoingTournaments]);
 
   const activeMapTournament = useMemo(
     () => allTournaments.find((t) => t.id === selectedTournId) ?? allTournaments[0] ?? null,
     [allTournaments, selectedTournId]
   );
 
-  const tournamentOutcomes = useMemo(
-    () =>
-      activeMapTournament
-        ? computeTournamentOutcomes(activeMapTournament,state.nations)
-        : new Map<string, TournamentOutcome>(),
-    [activeMapTournament,state.nations]
-  );
+  const qualifying = lens === 'TOURNAMENT' && (qualificationOnly || activeMapTournament?.status === 'QUALIFYING');
+  const tournamentOutcomes = useMemo<Map<string, TournamentOutcome>>(() => {
+    if (!activeMapTournament || lens !== 'TOURNAMENT') return new Map();
+    return qualifying ? qualificationStatus(activeMapTournament, state.nations)
+      : computeTournamentOutcomes(activeMapTournament, state.nations);
+  }, [qualifying, lens, activeMapTournament, state.nations]);
+  const statusLabel = (id: string) => QUAL_LABELS[(tournamentOutcomes.get(id) ?? 'DNE') as keyof typeof QUAL_LABELS];
 
   const mapYear = lens === 'TOURNAMENT' && activeMapTournament ? activeMapTournament.year : state.currentYear;
   const archived = mapYear !== state.currentYear;
@@ -541,11 +561,13 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   }, [mapNations, mapYear, state.settings.ignoreWw2Pause, pathGen, projection]);
 
   const getFillColor = (nationId: string): string => {
-    if(mapShapes.territoryLabels.has(nationId)) return '#465269';
+    if(mapShapes.territoryLabels.has(nationId)) return qualifying ? '#435168' : '#465269';
     const nat = mapNations[nationId];
     if (lens === 'TOURNAMENT' && activeMapTournament) {
       const outcome = tournamentOutcomes.get(nationId) ?? 'DNE';
-      return outcomeFilter && outcome!==outcomeFilter ? '#252d40' : OUTCOME_COLORS[outcome];
+      if (outcomeFilter && outcome !== outcomeFilter) return '#252d40';
+      if (qualifying && outcome === 'DNE') return '#435168';
+      return OUTCOME_COLORS[outcome];
     }
     if (wartimeAbsence(nationId, mapYear, state.settings.ignoreWw2Pause)) return '#1a2030';
     if (!nat?.active) return '#465269';
@@ -576,6 +598,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const handleNationClick = (nationId: string) => {
     const nat = state.nations[nationId];
     if (!nat) return;
+    if (qualificationOnly) {
+      if (outcomeFilter && tournamentOutcomes.get(nationId) !== outcomeFilter) setOutcomeFilter(null);
+      setFocusId(nationId);
+      return;
+    }
     if (selectMode) {
       if (!nat.active) return;
       setSelectedIds((prev) =>
@@ -591,6 +618,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const searchMatches=useMemo(()=>{
     const ids=new Set([...mapShapes.shapes,...mapShapes.pins].map(s=>s.nationId));
     for(const n of Object.values(mapNations)) if(n.active) ids.add(n.id);
+    if (qualifying) for (const id of tournamentOutcomes.keys()) ids.add(id);
     const q=search.trim().toLowerCase();
     const seen=new Set<string>();
     return [...ids].map(id=>{
@@ -599,7 +627,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       const name=territory??n?.name??id;
       const available=!!n && !!state.nations[id]?.active;
       const rating=archived?activeMapTournament?.strengthSnapshot?.[id]:n?.elo;
-      const detail=!n?'Map only':!n.active?'Inactive':rating==null?n.code:n.code+' · '+Math.round(rating);
+      const detail=!n?'Map only':qualifying?statusLabel(id):!n.active?'Inactive':rating==null?n.code:n.code+' · '+Math.round(rating);
       return {id,name,detail,available,inspect:!!n,code:n?.code??''};
     }).sort((a,b)=>Number(b.inspect)-Number(a.inspect)||a.name.localeCompare(b.name))
       .filter(row=>{
@@ -607,7 +635,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         seen.add(row.name);
         return (row.name+' '+row.code+' '+row.id).toLowerCase().includes(q);
       });
-  },[search,mapShapes,mapNations,state.nations,archived,activeMapTournament]);
+  },[search,mapShapes,mapNations,state.nations,archived,activeMapTournament,qualifying,tournamentOutcomes]);
   const current=searchMatches.find(n=>n.id===cursor)??searchMatches[0];
   const canAct=current && (selectMode?current.available:current.inspect);
   function actOnChoice(){
@@ -623,7 +651,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   );
 
   const hoveredNation = hovered ? mapNations[hovered.nationId] : null;
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const selectedSet = useMemo(() => new Set(qualificationOnly ? [focusId] : selectedIds), [qualificationOnly, focusId, selectedIds]);
+  const counts = {QUALIFIED: 0, CONTENDING: 0, ELIMINATED: 0};
+  if (qualifying) for (const outcome of tournamentOutcomes.values()) counts[outcome as QualificationStatus]++;
   const pinRadius = Math.max(1.4, 4.5 / Math.sqrt(zoom));
   const macaoPin = mapShapes.pins.find(pin => pin.nationId === 'macau');
   const hongKongPin = mapShapes.pins.find(pin => pin.nationId === 'hong_kong');
@@ -633,8 +663,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     : 0;
 
   return (
-    <div className="space-y-3 p-3.5 lg:p-4">
-      {/* Controls Bar */}
+    <div className={qualificationOnly ? "space-y-2" : "space-y-3 p-3.5 lg:p-4"}>
+      {!qualificationOnly && <>
       <div className="fm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <Globe2 className="h-4 w-4 text-accent-ink" />
@@ -745,6 +775,30 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </div>
         </div>
       </section>
+      </>}
+      {qualifying && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div role="group" aria-label="Highlight qualification status" className="flex flex-wrap gap-1.5">
+            {(Object.keys(counts) as QualificationStatus[]).map(status => (
+              <button type="button" key={status} aria-pressed={outcomeFilter === status}
+                onClick={() => { setOutcomeFilter(prev => prev === status ? null : status); setFocusId(''); }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-2 font-medium text-heading hover:border-accent aria-pressed:ring-2 aria-pressed:ring-accent">
+                <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: OUTCOME_COLORS[status] }} />
+                {QUAL_LABELS[status]} <strong className="font-mono-num">{counts[status]}</strong>
+              </button>
+            ))}
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-muted"><span className="h-3 w-3 rounded-sm bg-[#435168]" />Not entered</span>
+          <span className="text-amber-ink">★ Host</span>
+          {qualificationOnly && <select aria-label="Find team by qualification status" value={focusId}
+            className="min-w-0 max-w-full rounded-md border border-line bg-surface px-2 py-2 text-heading sm:ml-auto"
+            onChange={e => setFocusId(e.target.value)}>
+            <option value="">Find a team…</option>
+            {searchMatches.filter(row => row.inspect && (!outcomeFilter || row.id === focusId || tournamentOutcomes.get(row.id) === outcomeFilter))
+              .map(row => <option key={row.id} value={row.id}>{row.name} · {row.detail}</option>)}
+          </select>}
+        </div>
+      )}
       {/* Region Quick-Zoom + Zoom Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
@@ -792,7 +846,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       </div>
 
       {/* Multi-Select Action Bar */}
-      {selectMode && (
+      {!qualificationOnly && selectMode && (
         <div className="rounded-lg border border-cyan-500/40 bg-cyan-500/[0.07] p-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -878,11 +932,15 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       )}
 
       {/* Map Canvas */}
-      <div className="relative overflow-hidden rounded-lg border border-line bg-canvas">
+      <div className="relative overflow-hidden rounded-lg border border-line bg-[#0b0e18]">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-[58vh] min-h-[400px] w-full cursor-grab select-none active:cursor-grabbing"
+          aria-label={qualifying ? 'Qualification status by country' : 'World map'}
+          className={qualificationOnly
+            ? "block min-h-48 max-h-[55vh] w-full cursor-grab touch-none select-none active:cursor-grabbing"
+            : "h-[58vh] min-h-[400px] w-full cursor-grab select-none active:cursor-grabbing"}
           onWheel={(e) => {
+            if (qualificationOnly) return;
             e.preventDefault();
             const factor = e.deltaY < 0 ? 1.18 : 0.85;
             setZoom((z) => Math.max(1, Math.min(10, Number((z * factor).toFixed(2)))));
@@ -897,9 +955,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragRef.current.moved = true;
             dragRef.current.x = e.clientX;
             dragRef.current.y = e.clientY;
+            const scale = e.currentTarget.getScreenCTM()?.a || 1;
             setPan((p) => ({
-              x: p.x + dx / zoom,
-              y: p.y + dy / zoom,
+              x: p.x + dx / (zoom * scale),
+              y: p.y + dy / (zoom * scale),
             }));
           }}
           onPointerUp={() => {
@@ -915,7 +974,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           >
             <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#0b0e18" />
 
-            <path d={mapShapes.landPath} fill="#465269" pointerEvents="none" />
+            <path d={mapShapes.landPath} fill={qualifying ? "#435168" : "#465269"} pointerEvents="none" />
             {mapShapes.shapes.map((s) => {
               const isSel = selectedSet.has(s.nationId);
               const mapOnly = mapShapes.territoryLabels.has(s.nationId);
@@ -1025,7 +1084,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               <p className="mt-1 text-xs text-red-ink">{[...state.events,...MASTER_HISTORICAL_EVENTS].find(e=>e.type==='BAN_NATION' && e.targetIds?.includes(hoveredNation.id) && e.year<=mapYear && e.year+(e.banYears ?? 4)>mapYear)?.description.split(' Toggle')[0] ?? 'Suspended from international competition in this timeline.'}</p>}
             {lens === 'TOURNAMENT' && activeMapTournament && (
               <div className="mt-0.5 text-[10px] font-semibold text-sky-ink">
-                {activeMapTournament.year}: {(tournamentOutcomes.get(hoveredNation.id) ?? 'DNE').replace('DNE','DNE · Did not participate').replace('_', ' ')}
+                {activeMapTournament.year}: {qualifying ? statusLabel(hoveredNation.id) : (tournamentOutcomes.get(hoveredNation.id) ?? 'DNE').replace('DNE','DNE · Did not participate').replace('_', ' ')}
                 {hostSet.has(hoveredNation.id) ? ' · HOST ★' : ''}
               </div>
             )}
@@ -1033,8 +1092,15 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         )}
       </div>
 
+      {qualificationOnly && focusId && mapNations[focusId] && (
+        <div role="status" className="flex flex-wrap items-center gap-2 text-xs text-heading">
+          <NationFlag nation={mapNations[focusId]} year={mapYear} size="xs" />
+          <strong>{mapNations[focusId].name}</strong> · {statusLabel(focusId)}
+          <button type="button" className="font-semibold text-accent-ink" onClick={() => onInspectNation(focusId)}>View nation</button>
+        </div>
+      )}
       {/* Legend Bar */}
-      <div className="fm-panel flex flex-wrap items-center gap-3 rounded-lg px-4 py-2 text-[11px]">
+      {!qualifying && <div className="fm-panel flex flex-wrap items-center gap-3 rounded-lg px-4 py-2 text-[11px]">
         {lens === 'CONFEDERATIONS' &&
           (Object.entries(CONF_COLORS) as [Confederation, string][]).map(([c, col]) => (
             <span key={c} className="inline-flex items-center gap-1.5 text-ink">
@@ -1096,7 +1162,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             </span>
           </>
         )}
-      </div>
+      </div>}
       <p className="text-[10px] text-muted">{mapYear} football associations · European frontiers use regional period snapshots.
         {' '}<a className="underline" href="./boundaries/SOURCES.txt" target="_blank" rel="noreferrer">Map sources and dates</a>
         {mapYear >= 1949 && mapYear < 1990 && (
