@@ -191,6 +191,23 @@ try{
   const {qualifiedTeams}=await load('engine/qualifiedTeams')
   const {qualificationStatus}=await load('engine/qualificationStatus')
   const wc26=start('WORLD_CUP',2026,[],true)
+  // A simulated preliminary winner takes the place drawn for that tie.
+  const asia=wc26.activeTournament.qualificationZones.find(z=>z.zoneStageType==='AFC_2026')
+  const winners=asia.groups.map(g=>g.nationIds.includes("laos")?"laos":g.nationIds[0])
+  const preliminary={...asia,groups:asia.groups.map((g,i)=>({...g,matches:g.matches.map(m=>({
+    ...m,played:true,homeScore:m.homeId===winners[i]?2:0,awayScore:m.awayId===winners[i]?2:0
+  }))}))}
+  const advance=(zone,round,historical)=>s.advanceQualificationZoneRound({
+    ...zone,historicalDraws:{...zone.historicalDraws,[round]:historical}
+  },wc26.nations,2026)
+  const second=advance(preliminary,2,true)
+  assert.deepEqual(second.groups[7].nationIds,['uae','bahrain','yemen','laos'])
+  assert.deepEqual(second.groups[6].nationIds,['saudi_arabia','jordan','tajikistan','cambodia'])
+  assert.deepEqual(second.groups.flatMap(g=>g.nationIds).sort(),[...asia.byeTeamIds,...winners].sort())
+  assert.equal(second.groups.flatMap(g=>g.matches).length,108)
+  assert.equal(second.completedRounds.length,1)
+  assert.doesNotMatch(advance(preliminary,2,false).drawMethodLabel,/Historical/)
+  assert.doesNotMatch(s.advanceQualificationZoneRound(preliminary,wc26.nations,2026).drawMethodLabel,/Historical/)
   let draw=wc26.activeTournament, nations=wc26.nations
   const confirmed=()=>qualifiedTeams(draw,nations).map(r=>r.nationId)
   const play=cmd=>({updatedTournament:draw,updatedNations:nations}=s.runFixtures(draw,nations,wc26.settings,cmd))

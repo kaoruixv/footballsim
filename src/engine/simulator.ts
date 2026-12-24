@@ -5266,6 +5266,63 @@ function buildSingleLegPlayoffPathFinals(
   };
 }
 
+// AFC 2026 groups in pot order. Round 2 was drawn before the preliminary
+// ties finished, so each playoff place belongs to the winner of that tie.
+const asianGroups2026: Record<number, string[][]> = {
+  2: [
+    ['qatar', 'india', 'kuwait', 'afghanistan'],
+    ['japan', 'syria', 'north_korea', 'myanmar'],
+    ['south_korea', 'china', 'thailand', 'singapore'],
+    ['oman', 'kyrgyzstan', 'malaysia', 'chinese_taipei'],
+    ['iran', 'uzbekistan', 'turkmenistan', 'hong_kong'],
+    ['iraq', 'vietnam', 'philippines', 'indonesia'],
+    ['saudi_arabia', 'jordan', 'tajikistan', 'pakistan'],
+    ['uae', 'bahrain', 'yemen', 'nepal'],
+    ['australia', 'palestine', 'lebanon', 'bangladesh'],
+  ],
+  3: [
+    ['iran', 'qatar', 'uzbekistan', 'uae', 'kyrgyzstan', 'north_korea'],
+    ['south_korea', 'iraq', 'jordan', 'oman', 'palestine', 'kuwait'],
+    ['japan', 'australia', 'saudi_arabia', 'bahrain', 'china', 'indonesia'],
+  ],
+  4: [['qatar', 'uae', 'oman'], ['saudi_arabia', 'iraq', 'indonesia']],
+};
+
+function drawAsianGroups2026(zone: QualificationZone, pool: Nation[], nations: Record<string, Nation>,
+  year: number, seeding: SeedingResult, baseKey: string) {
+  const round = (zone.currentRound ?? 1) + 1;
+  const template = asianGroups2026[round];
+  const doubleLeg = round !== 4;
+  const key = baseKey + '_r' + round;
+  const historical = year === 2026 && zone.historicalDraws?.[round] === true;
+  if (historical) {
+    const ids = pool.map(team => team.id);
+    const field = new Set(ids);
+    const slots = template.map(group => group.map(id => {
+      if (round !== 2) return id;
+      const tie = zone.groups.find(g => g.nationIds.includes(id));
+      return tie?.nationIds.find(team => field.has(team)) ?? id;
+    }));
+    const fill = fitRecordedGroups(slots, ids, nations, 'QUAL', year);
+    if (fill) {
+      const groups = slots.map((row, i) => {
+        const name = 'Group ' + String.fromCharCode(65 + i);
+        const nationIds = row.map(id => fill.get(id) ?? id);
+        return {name, nationIds, matches: buildRoundRobinMatches(nationIds, 'q_' + key + '_' + i, 'QUAL', name, zone.name, doubleLeg)};
+      });
+      const drawPots = namedPots(template[0].map((_, i) => groups.map(g => g.nationIds[i])));
+      const changed = groups.some((g, i) => g.nationIds.some((id, j) => id !== template[i][j]));
+      return {groups, drawPots, drawMethodLabel: changed ? 'Historical draw · simulated qualifiers' : 'Official Historical Draw'};
+    }
+  }
+  const size = template[0].length;
+  const count = round === 4 ? 2 : Math.max(2, Math.round(pool.length / size));
+  const label = round === 4 ? 'Round 4 Playoff' : 'Round ' + round;
+  const draw = drawSeededGroups(pool, key, zone.name + ' (' + label + ')', size, doubleLeg, false, year, count, 'Group', seeding);
+  if (historical) draw.drawMethodLabel = 'Historical field incompatible · ' + draw.drawMethodLabel;
+  return draw;
+}
+
 const asianGroups2022 = [
   ['syria','china','philippines','maldives','guam'],['australia','kuwait','jordan','nepal','chinese_taipei'],
   ['iran','iraq','bahrain','hong_kong','cambodia'],['saudi_arabia','uzbekistan','palestine','singapore','yemen'],
@@ -5511,18 +5568,7 @@ function advanceQualificationZoneRoundImpl(
       const tieWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
       const r2Pool = toNations([...(zone.byeTeamIds ?? []), ...tieWinners]);
       const gCount = Math.max(2, Math.round(r2Pool.length / 4));
-      const drawn = drawSeededGroups(
-        r2Pool,
-        `${baseKey}_r2`,
-        `${zone.name} (Round 2)`,
-        4,
-        true,
-        false,
-        year,
-        gCount,
-        'Group',
-        nextRoundSeeding
-      );
+      const drawn = drawAsianGroups2026(zone, r2Pool, nations, year, nextRoundSeeding, baseKey);
       return {
         ...zone,
         currentRound: 2,
@@ -5542,18 +5588,7 @@ function advanceQualificationZoneRoundImpl(
       );
       const r3Pool = toNations(topTwoEach).slice(0, 18);
       const gCount = r3Pool.length >= 15 ? 3 : Math.max(2, Math.round(r3Pool.length / 6));
-      const drawn = drawSeededGroups(
-        r3Pool,
-        `${baseKey}_r3`,
-        `${zone.name} (Round 3)`,
-        6,
-        true,
-        false,
-        year,
-        gCount,
-        'Group',
-        nextRoundSeeding
-      );
+      const drawn = drawAsianGroups2026(zone, r3Pool, nations, year, nextRoundSeeding, baseKey);
       return {
         ...zone,
         currentRound: 3,
@@ -5574,18 +5609,7 @@ function advanceQualificationZoneRoundImpl(
         s.slice(2, 4).map((row) => row.nationId)
       );
       const r4Pool = toNations(r4Contenders);
-      const drawn = drawSeededGroups(
-        r4Pool,
-        `${baseKey}_r4`,
-        `${zone.name} (Round 4 Playoff)`,
-        3,
-        false,
-        false,
-        year,
-        2,
-        'Group',
-        nextRoundSeeding
-      );
+      const drawn = drawAsianGroups2026(zone, r4Pool, nations, year, nextRoundSeeding, baseKey);
       return {
         ...zone,
         currentRound: 4,
@@ -12582,7 +12606,7 @@ function regionalLimit(region:Confederation,year:number){
 
 // Preserve returning teams in their recorded seats. Only the unresolved
 // vacancies participate in the search, with the most constrained seat first.
-export function fitRecordedGroups(template:string[][],ids:string[],nations:Record<string,Nation>,type:CompetitionType,year:number){
+export function fitRecordedGroups(template:string[][],ids:string[],nations:Record<string,Nation>,type:CompetitionType | 'QUAL',year:number){
   const original=template.flat();
   if(original.length!==ids.length||new Set(original).size!==ids.length||new Set(ids).size!==ids.length||ids.some(x=>!nations[x])) return;
   const available=new Set(ids.filter(id=>!original.includes(id)).sort());

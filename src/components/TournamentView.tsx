@@ -2321,18 +2321,20 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       activeZoneMatchesDone &&
       (activeZone.currentRound ?? 1) < (activeZone.totalRounds ?? 1)
   );
+  const nextRound = (activeZone?.currentRound ?? 1) + 1;
+  const asianDraw = activeZone?.zoneStageType === 'AFC_2026' && t.year === 2026 && nextRound <= 4;
   const roundOptions = t.status === 'QUALIFYING' && activeZone
-    ? stageOptions(activeZone, t.year)
+    ? asianDraw ? [nextRound] : stageOptions(activeZone, t.year)
     : [];
-  const advancingRound = canAdvanceActiveZoneRound ? (activeZone?.currentRound ?? 1) + 1 : undefined;
+  const advancingRound = canAdvanceActiveZoneRound ? nextRound : undefined;
   const roundChoice = (round: number) => {
     if (!activeZone) return null;
-    const canSkip = t.drawMode === 'HISTORICAL_DRAW' && !activeZone.completedRounds?.length &&
+    const canSkip = !asianDraw && t.drawMode === 'HISTORICAL_DRAW' && !activeZone.completedRounds?.length &&
       activeZone.groups.every(g => g.matches.every(m => !m.played));
     const canChoose = activeZone.zoneStageType !== 'CONCACAF_1934';
     if (!canSkip && !canChoose) return null;
     const historical = activeZone.historicalDraws?.[round] ?? (round === 2 ? activeZone.historicalRound2 : undefined)
-      ?? (activeZone.zoneStageType !== 'AFC_WC_32' || round !== 3);
+      ?? (!asianDraw && (activeZone.zoneStageType !== 'AFC_WC_32' || round !== 3));
     return <div key={round} className="fm-control flex-wrap">
       {canChoose && <label className="flex cursor-pointer items-center gap-2">
         <input type="checkbox" checked={historical} onChange={e => onConfigureRound(safeZoneIdx, round, e.target.checked, false)}/>

@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '0.9.0';
+export const CURRENT_APP_VERSION = '0.9.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'International football · Formations and match reports',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'2026 Asian qualifying draws',highlights:[
+    {tag:'UI',text:'Choose a historical draw beside Advance for AFC Rounds 2, 3 and 4. Each round defaults to fresh seeding and uses the teams that advanced in your campaign.'},
+  ]},
+  {version:'0.9.0',date:'Dec 2026',title:'International football · Formations and match reports',highlights:[
     {tag:'ENGINE',text:'National teams choose formations that fit their era and available players. Move outfield positions on the pitch grid, choose a penalty taker and review the starting shape in match reports.'},
     {tag:'FIX',text:'Automatic penalty takers are outfield players. You can still designate a goalkeeper. Shootouts use the players who finished the match.'},
     {tag:'DATA',text:'Corrected international careers and squad records keep selection within documented playing years.'},
