@@ -1,3 +1,4 @@
+import { recordedStage, recordedPlayoffRoutes, recordedPathHosts } from '../data/historical/qualifyingStages';
 import {samplePoisson as poisson, sampleDixonColesScores as dixonColes} from './goalSampling';
 import {createFixtureEngine} from './fixtures';
 export {knockoutStages,type FixtureCommand} from './fixtures';
@@ -3146,7 +3147,7 @@ export function stampZoneMatchYears(
             m.matchday ?? 1,
             maxMd
           ),
-          ...(type === 'WORLD_CUP' && zone.useRecordedVenues && zone.historicalDraws?.[round] !== false ? qualifyingVenue(m,finalsYear) : {}),
+          ...(type === 'WORLD_CUP' && zone.useRecordedVenues && (round === 1 || wantsRecordedRound(zone,round)) ? qualifyingVenue(m,finalsYear) : {}),
         })),
       };
     }),
@@ -3356,7 +3357,6 @@ export function createTournament(
         .filter(d => d.competition === type && d.year === year && cancelledFixtureKeys.includes(fixtureCancellationKey(d)))
         .map(fixtureCancellationKey);
     }
-    if (zone.zoneStageType==='AFC_WC_32' && [2018,2022].includes(year) && drawMode==='HISTORICAL_DRAW') zone.historicalDraws={3:true};
     zone.roundWithdrawals = enforced.filter(d => d.phase === 'WITHDRAWN' && d.round && d.afterMatches === undefined)
       .map(d => ({team:d.team, round:d.round!}));
     zone.fixtureAwardIds = enforced.filter(d => d.phase === 'FIXTURE_AWARD').map(d => d.team);
@@ -5237,7 +5237,7 @@ function buildSingleLegPlayoffPathFinals(
   standings: GroupStanding[][],
   baseKey: string,
   zoneName: string,
-  prefix = 'Path'
+  hostSlots?: number[]
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const semiWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
@@ -5248,9 +5248,10 @@ function buildSingleLegPlayoffPathFinals(
     const rawA = semiWinners[i * 2 + 1];
     if (!rawH || !rawA) continue;
     // Draw home advantage for the single-leg Path Final
-    const [h, a] = simulationRandom() < 0.5 ? [rawH, rawA] : [rawA, rawH];
+    const firstHosts = hostSlots ? hostSlots[i] === 1 : simulationRandom() < 0.5;
+    const [h, a] = firstHosts ? [rawH, rawA] : [rawA, rawH];
     const pathLetter = letters[i] ?? String(i + 1);
-    const gName = `${prefix} ${pathLetter} · Final`;
+    const gName = `Path ${pathLetter} · Final`;
     groups.push({
       name: gName,
       nationIds: [h, a],
@@ -5262,7 +5263,7 @@ function buildSingleLegPlayoffPathFinals(
   return {
     groups,
     drawPots: [{ potNumber: 1, label: 'Play-Off Path Finalists', nationIds: semiWinners }],
-    drawMethodLabel: `Single-Leg Play-Off Path Finals (${groups.length} Spots · Host Drawn)`,
+    drawMethodLabel: `Single-Leg Play-Off Path Finals (${groups.length} Spots · ${hostSlots ? 'Historical host draw' : 'Host Drawn'})`,
   };
 }
 
@@ -5294,7 +5295,7 @@ function drawAsianGroups2026(zone: QualificationZone, pool: Nation[], nations: R
   const template = asianGroups2026[round];
   const doubleLeg = round !== 4;
   const key = baseKey + '_r' + round;
-  const historical = year === 2026 && zone.historicalDraws?.[round] === true;
+  const historical = year === 2026 && wantsRecordedRound(zone, round);
   if (historical) {
     const ids = pool.map(team => team.id);
     const field = new Set(ids);
@@ -5365,7 +5366,7 @@ export function stageOptions(zone:QualificationZone,year:number) {
 import {afcon2027Winners,afcon2027Groups} from '../data/historical/continentalDraws';
 
 export function recordedSecondRound(zone: QualificationZone, year: number): string[] | undefined {
-  if (zone.drawMethodLabel !== 'Official Historical Draw' || zone.currentRound !== 1) return;
+  if (zone.currentRound !== 1) return;
   if (zone.zoneStageType==='AFCON_2027') return afcon2027Winners;
   if (year===2006 && zone.zoneStageType==='CAF_KO_TO_5GROUPS') return caf2006.flatMap(g=>g.standings);
   if (year===1990 && zone.zoneStageType==='CAF_1990') return ['angola','zimbabwe','zambia','malawi','libya','liberia','tunisia','gabon'];
@@ -5380,7 +5381,7 @@ export function startRecordedStage(zone:QualificationZone,nations:Record<string,
     return stampZoneMatchYears(next,competition,year);
   }
   if (zone.zoneStageType==='AFC_WC_32' && target===3) {
-    return stampZoneMatchYears({...asianFinalRound(zone,nations,(year===2018?asianFinalGroups2018:asianFinalGroups2022).flat(),zone.historicalDraws?.[3]!==false,year),completedRounds:[]},competition,year);
+    return stampZoneMatchYears({...asianFinalRound(zone,nations,(year===2018?asianFinalGroups2018:asianFinalGroups2022).flat(),wantsRecordedRound(zone,3),year),completedRounds:[]},competition,year);
   }
   if (!['AFCON_2015','CONCACAF_1934','AFRO_ASIA_1958'].includes(zone.zoneStageType ?? '')) return startRecordedSecondRound(zone,nations,year);
   const qualifiers=zone.zoneStageType==='AFRO_ASIA_1958' ? [
@@ -5395,7 +5396,7 @@ export function startRecordedStage(zone:QualificationZone,nations:Record<string,
     const r=next.currentRound ?? 1;
     const winners=qualifiers[r-1];
     // Reconstruct skipped draws in recorded order so each next feeder is known.
-    const options={...next.historicalDraws,[r+1]:r+1===target ? zone.historicalDraws?.[target]!==false : true};
+    const options={...next.historicalDraws,[r+1]:r+1===target ? wantsRecordedRound(zone,target) : true};
     next=stampZoneMatchYears(advanceQualificationZoneRoundImpl({...next,historicalDraws:options},nations,year,competition,undefined,[],winners),competition,year);
     if (next.currentRound===r) return zone;
   }
@@ -5412,6 +5413,50 @@ export function startRecordedSecondRound(zone: QualificationZone, nations: Recor
   return stampZoneMatchYears(next,competition,year);
 }
 
+// Stage shortcuts reconstruct prior results. A draw switch only changes
+// the next fixtures and always keeps the campaign's actual entrants.
+export function roundDrawOptions(zone: QualificationZone, year: number, type: CompetitionType) {
+  const next = (zone.currentRound ?? 1) + 1;
+  const rounds = stageOptions(zone, year);
+  if (type === 'WORLD_CUP' && year === 2026 && zone.zoneStageType === 'AFC_2026' && asianGroups2026[next]) return [next];
+  if (recordedStage(type, year, zone) || recordedPathHosts(type,year,zone)) return [next];
+  return rounds;
+}
+
+export function wantsRecordedRound(zone: QualificationZone, round: number) {
+  return (zone.historicalDraws?.[round] ?? (round === 2 ? zone.historicalRound2 : undefined)) === true;
+}
+
+function applyRecordedStage(previous: QualificationZone, next: QualificationZone, template: string[][],
+  nations: Record<string, Nation>, year: number) {
+  const field = next.groups.flatMap(g => g.nationIds);
+  const recordedField = new Set(template.flat());
+  const slots = template.map(row => row.map(id => {
+    // A seat assigned to a preliminary tie follows its simulated winner.
+    const tie = previous.currentRound === 1 && previous.isKnockoutTies
+      ? previous.groups.find(g => g.nationIds.length === 2 && g.nationIds.includes(id)) : undefined;
+    if (!tie || tie.nationIds.every(team => recordedField.has(team))) return id;
+    return tie.nationIds.find(team => field.includes(team)) ?? id;
+  }));
+  const fill = fitRecordedGroups(slots, field, nations, 'QUAL', year);
+  if (!fill || slots.length !== next.groups.length || slots.some((row,i) => row.length !== next.groups[i].nationIds.length)) {
+    return {...next,drawMethodLabel:'Historical field incompatible · ' + next.drawMethodLabel};
+  }
+  const groups = next.groups.map((g,i) => {
+    const nationIds = slots[i].map(id => fill.get(id) ?? id);
+    const slotsByTeam = new Map(g.nationIds.map((id,j) => [id, nationIds[j]]));
+    const replace = (id: string | null) => id ? slotsByTeam.get(id) ?? id : null;
+    const matches = g.matches
+      .map(m => ({...m, homeId:replace(m.homeId), awayId:replace(m.awayId)}));
+    return {...g,nationIds,matches};
+  });
+  const changed = groups.some((g,i) => g.nationIds.some((id,j) => id !== template[i][j]));
+  const drawPots = next.isKnockoutTies && next.drawPots?.every(p=>p.nationIds.length===groups.length)
+    && next.drawPots.length===2 && groups.every(g=>g.nationIds.length===2)
+    ? namedPots([groups.map(g=>g.nationIds[0]), groups.map(g=>g.nationIds[1])]) : [];
+  return {...next,groups,drawPots,drawMethodLabel:changed ? 'Historical draw · simulated qualifiers' : 'Official Historical Draw'};
+}
+
 export function advanceQualificationZoneRound(
   zone: QualificationZone,
   nations: Record<string, Nation>,
@@ -5420,18 +5465,21 @@ export function advanceQualificationZoneRound(
   linkedNationsLeague?: NationsLeagueStandings,
   completedTournaments: Tournament[] = []
 ): QualificationZone {
-  return stampZoneMatchYears(
-    advanceQualificationZoneRoundImpl(
-      zone,
-      nations,
-      year,
-      competitionType,
-      linkedNationsLeague,
-      completedTournaments
-    ),
-    competitionType,
-    year
-  );
+  const next = advanceQualificationZoneRoundImpl(zone, nations, year, competitionType, linkedNationsLeague, completedTournaments);
+  if (next === zone) return zone;
+  const template = wantsRecordedRound(zone, next.currentRound ?? 1) && recordedStage(competitionType, year, zone);
+  const result = template ? applyRecordedStage(zone,next,template,nations,year) : next;
+  // Eligibility applies to the actual fixture, including its recorded opponent.
+  if (result.zoneStageType === 'UEFA_WC_32' && year === 2022 && result.currentRound === 2) {
+    const excluded = zone.playoffExclusions ?? [];
+    for (const g of result.groups) {
+      if (!g.nationIds.some(id=>excluded.includes(id))) continue;
+      g.walkoverWinnerId=g.nationIds.find(id=>!excluded.includes(id));
+      g.cancelledPlayoffFixture = g.matches[0];
+      g.matches=[];
+    }
+  }
+  return stampZoneMatchYears(result, competitionType, year);
 }
 
 function advanceQualificationZoneRoundImpl(
@@ -5462,12 +5510,13 @@ function advanceQualificationZoneRoundImpl(
   const completedRounds = recordedWinners ? [] : [...(zone.completedRounds ?? []), completedEntry];
   const stageType = zone.zoneStageType ?? 'STANDARD';
   const nextRound = curRound + 1;
+  const hostSlots = wantsRecordedRound(zone,nextRound) ? recordedPathHosts(competitionType,year,zone) : undefined;
   const baseKey = zone.id.replace('zone_', '').toLowerCase();
   const toNations = (ids: string[]) =>
     [...new Set(ids)].map((id) => nations[id]).filter(Boolean);
   if (stageType==='AFCON_2027' && curRound===1) {
     const winners=standings.map(table=>table[0].nationId);
-    const recorded=zone.historicalDraws?.[2]!==false && zone.drawMethodLabel==='Official Historical Draw';
+    const recorded=wantsRecordedRound(zone,2);
     const draw=recorded ? undefined : drawSeededGroups(toNations([...(zone.byeTeamIds??[]),...winners]),baseKey+'_r2',zone.name,4,true,false,year,12);
     const groups=draw?.groups ?? afcon2027Groups.map((pool,i)=>{
       const name='Group '+String.fromCharCode(65+i);
@@ -5482,7 +5531,7 @@ function advanceQualificationZoneRoundImpl(
     const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
     const pools = curRound === 1 ? [[winners[0],'china'],['israel','turkey'],['egypt','cyprus'],['sudan','syria']]
       : curRound === 2 ? [[winners[0],winners[1]],[winners[2],winners[3]]] : [winners];
-    if (zone.historicalDraws?.[nextRound]===false) {
+    if (!wantsRecordedRound(zone,nextRound)) {
       const pool=toNations(pools.flat().filter((id):id is string=>Boolean(id)));
       if (pool.length>=2) {
         const draw=drawSeededGroups(pool,baseKey+nextRound,zone.name,2,true,true,year,pools.length,'Tie');
@@ -5519,7 +5568,7 @@ function advanceQualificationZoneRoundImpl(
     else pools=[['nigeria','south_africa','sudan',winners[3]],['algeria','mali','ethiopia',winners[4]],
       ['gabon','burkina_faso','angola',winners[5]],['ivory_coast','cameroon','dr_congo',winners[1]],
       ['ghana','guinea','togo',winners[2]],['cape_verde','zambia','niger',winners[6]],['tunisia','senegal','egypt',winners[0]]];
-    if (zone.historicalDraws?.[nextRound]===false) {
+    if (!wantsRecordedRound(zone,nextRound)) {
       const draw=drawSeededGroups(toNations(pools.flat()),baseKey+nextRound,zone.name,pools[0].length,true,nextRound<4,year,pools.length);
       return {...zone,...draw,currentRound:nextRound,completedRounds,isKnockoutTies:nextRound<4,roundLabel:'Round '+nextRound};
     }
@@ -5875,7 +5924,7 @@ function advanceQualificationZoneRoundImpl(
       };
     }
     if (curRound === 2) {
-      const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
+      const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name,hostSlots);
       return {
         ...zone,
         currentRound: 3,
@@ -6029,12 +6078,6 @@ function advanceQualificationZoneRoundImpl(
         year,
         unlPick.ids
       );
-      for (const g of poSemis.groups) {
-        if (!g.nationIds.some(id=>excluded.includes(id))) continue;
-        g.walkoverWinnerId=g.nationIds.find(id=>!excluded.includes(id));
-        g.cancelledPlayoffFixture = g.matches[0];
-        g.matches=[];
-      }
       return {
         ...zone,
         currentRound: 2,
@@ -6090,7 +6133,7 @@ function advanceQualificationZoneRoundImpl(
   }
 
   if (stageType === 'UEFA_WC_32' && year===2022 && curRound === 2 && zone.isKnockoutTies) {
-    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
+    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name,hostSlots);
     return {
       ...zone,
       currentRound: 3,
@@ -6110,8 +6153,9 @@ function advanceQualificationZoneRoundImpl(
     if (curRound === 1) {
       const tieWinners = standings.map((s) => s[0]?.nationId).filter(Boolean) as string[];
       const r2Pool = toNations([...(zone.byeTeamIds ?? []), ...tieWinners]);
-      if (year===2022 && zone.drawMethodLabel==='Official Historical Draw' && zone.historicalRound2!==false && tieWinners.length===6) {
-        const real=['mongolia','sri_lanka','bangladesh','malaysia','cambodia','guam'];
+      const real=['mongolia','sri_lanka','bangladesh','malaysia','cambodia','guam'];
+      if (year===2022 && wantsRecordedRound(zone,2) && tieWinners.length===6 &&
+          real.every((id,i)=>zone.groups[i].nationIds.includes(id))) {
         const groups=asianGroups2022.map((ids,i)=>{
           const nationIds=ids.map(id=>real.includes(id)?tieWinners[real.indexOf(id)]:id);
           const name='Group '+'ABCDEFGH'[i];
@@ -6119,7 +6163,7 @@ function advanceQualificationZoneRoundImpl(
         });
         return {...zone,groups,completedRounds,byeTeamIds:[],currentRound:2,isDoubleLeg:true,isKnockoutTies:false,roundLabel:'Round 2 · eight groups'};
       }
-      if (year === 2018 && zone.historicalRound2 !== false && zone.drawMethodLabel === 'Official Historical Draw' && tieWinners.length === 6 &&
+      if (year === 2018 && wantsRecordedRound(zone,2) && tieWinners.length === 6 &&
           ['india','yemen','timor_leste','cambodia','chinese_taipei','sri_lanka'].every((id,i) => zone.groups[i].nationIds.includes(id))) {
         const [india,yemen,timor,cambodia,taiwan,bhutan] = tieWinners;
         const pools = [
@@ -6618,7 +6662,7 @@ function advanceQualificationZoneRoundImpl(
   }
 
   if (stageType === 'EURO_PLAYOFF_24' && curRound === 2 && zone.isKnockoutTies) {
-    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name);
+    const finals = buildSingleLegPlayoffPathFinals(standings.map((rows,i)=>zone.groups[i].walkoverWinnerId ? rows.filter(r=>r.nationId===zone.groups[i].walkoverWinnerId) : rows), baseKey, zone.name,hostSlots);
     return {
       ...zone,
       currentRound: 3,
@@ -6943,7 +6987,7 @@ function advanceQualificationZoneRoundImpl(
     const pool = toNations([...(zone.byeTeamIds ?? []), ...tieWinners]);
     if (nextRound === totalRounds) {
       const winners = recordedWinners ?? standings.flatMap(rows=>rows.slice(0,1).map(r=>r.nationId));
-      if (zone.historicalDraws?.[3]!==false && winners.length===4) {
+      if (wantsRecordedRound(zone,3) && winners.length===4) {
         const groups=[[winners[0],winners[1]],[winners[2],winners[3]]].map((nationIds,i)=>{
           const name='Final tie '+(i+1);
           return {name,nationIds,matches:buildRoundRobinMatches(nationIds,baseKey+'_final_'+i,'QUAL',name,zone.name,true)};
@@ -6976,7 +7020,7 @@ function advanceQualificationZoneRoundImpl(
         isKnockoutTies: true,
       };
     }
-    if (year === 1990 && curRound === 1 && zone.historicalRound2 !== false && zone.drawMethodLabel === 'Official Historical Draw') {
+    if (year === 1990 && curRound === 1 && wantsRecordedRound(zone,2)) {
       const pools = [['algeria','ivory_coast',tieWinners[1],tieWinners[4]],
         ['egypt','kenya',tieWinners[3],tieWinners[5]], ['cameroon','nigeria',tieWinners[0],tieWinners[7]],
         ['morocco',zone.byeTeamIds![7],tieWinners[2],tieWinners[6]]];
@@ -7742,7 +7786,7 @@ function advanceQualificationZoneRoundImpl(
   if (stageType === 'CAF_KO_TO_5GROUPS' && curRound === 1) {
     const winners = standings.map(rows => rows.find(r => !zone.postTieWithdrawals?.includes(r.nationId))?.nationId).filter(Boolean) as string[];
     const pool = toNations([...(zone.byeTeamIds ?? []), ...winners]);
-    if (year === 2006 && zone.historicalRound2 !== false && zone.drawMethodLabel === 'Official Historical Draw' && winners.length === 21) {
+    if (year === 2006 && wantsRecordedRound(zone,2) && winners.length === 21) {
       // Each preliminary tie supplies its winner to the recorded group berth.
       const pools = [
         [winners[4], 'senegal', winners[2], winners[14], winners[0], winners[18]],
@@ -10355,6 +10399,25 @@ export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
   return copy;
 }
 
+function matchPlayoffRoutes<T extends {route: string; nationId: string}>(paths: string[][], entrants: T[]) {
+  // CONCACAF has two berths in 2026. Preserve both qualifiers' paths if
+  // they return, even if they finish in a different order in the simulation.
+  const remaining = [...entrants];
+  const preference = (id: string) => id === 'jamaica' ? -1 : id === 'suriname' ? 1 : 0;
+  remaining.sort((a,b) => preference(a.nationId) - preference(b.nationId));
+  const bracket: T[][] = [];
+  for (const path of paths) {
+    const row: T[] = [];
+    for (const confed of path) {
+      const index = remaining.findIndex(e => e.route === confed);
+      if (index < 0) return;
+      row.push(remaining.splice(index, 1)[0]);
+    }
+    bracket.push(row);
+  }
+  if (!remaining.length) return bracket;
+}
+
 export function drawQualificationPlayoffs(
   tournament: Tournament,
   nations: Record<string, Nation>,
@@ -10375,7 +10438,7 @@ export function drawQualificationPlayoffs(
     currentTournament: tournament,
   });
 
-  const entrants: { nationId: string; zoneName: string; seedScore: number }[] = [];
+  const entrants: { nationId: string; zoneName: string; route: string; seedScore: number }[] = [];
   const updatedZones = tournament.qualificationZones.map((zone) => {
     const outcomes = extractZoneSlotOutcomes(zone, nations, tournament.year, tournament.type);
     const directIds = outcomes.directIds;
@@ -10384,6 +10447,7 @@ export function drawQualificationPlayoffs(
       entrants.push({
         nationId: id,
         zoneName: zone.name,
+        route: zone.confederation ?? zone.id.replace('zone_', ''),
         seedScore: poSeeding.scores[id] ?? nations[id]?.elo ?? 1500,
       });
     }
@@ -10401,13 +10465,15 @@ export function drawQualificationPlayoffs(
   const sortedByElo = [...entrants].sort((a, b) => b.seedScore - a.seedScore);
   const playoffMatches: Match[] = [];
 
+  const paths = tournament.pendingHistoricalPlayoffs === true ? recordedPlayoffRoutes(tournament) : undefined;
+  const bracket = paths && matchPlayoffRoutes(paths, entrants);
   if (sortedByElo.length === slots * 3) {
     // Two-round seeded bracket (e.g., FIFA 2026 6-team IC Playoff for 2 spots)
-    const seeded = sortedByElo.slice(0, slots);
+    const seeded = bracket ? bracket.map(path => path[2]) : sortedByElo.slice(0, slots);
     const unseeded = sortedByElo.slice(slots);
     for (let i = 0; i < slots; i++) {
-      const h = unseeded[i];
-      const a = unseeded[unseeded.length - 1 - i];
+      const h = bracket ? bracket[i][0] : unseeded[i];
+      const a = bracket ? bracket[i][1] : unseeded[unseeded.length - 1 - i];
       playoffMatches.push({
         id: `PS_${i}`,
         stage: 'PLAYOFF',
@@ -10453,8 +10519,8 @@ export function drawQualificationPlayoffs(
         slotIndex: i,
         groupName: `Playoff Final ${i + 1}`,
         zoneName: 'Qualification Playoffs',
-        homeId: topHalf[i].nationId,
-        awayId: botHalf[i].nationId,
+        homeId: bracket?.[i][0]?.nationId ?? topHalf[i].nationId,
+        awayId: bracket?.[i][1]?.nationId ?? botHalf[i].nationId,
         homeScore: null,
         awayScore: null,
         played: false,
@@ -10465,6 +10531,8 @@ export function drawQualificationPlayoffs(
   return stampTournamentMatchYears({
     ...tournament,
     qualificationZones: updatedZones,
+    pendingHistoricalPlayoffs: undefined,
+    usedHistoricalPlayoffs: Boolean(bracket),
     playoffMatches,
     playoffPhase: playoffMatches.length > 0 ? 'ACTIVE' : 'NONE',
   });

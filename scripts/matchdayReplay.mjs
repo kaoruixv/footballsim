@@ -95,7 +95,7 @@ export async function checkMatchday(server,createState) {
     const {nations}=createState(year);
     const cup=sim.createTournament(year,'WORLD_CUP',nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
     const zone=cup.qualificationZones.find(z=>z.id==='zone_'+id);
-    const direct=sim.startRecordedSecondRound(zone,nations,year);
+    const direct=sim.startRecordedSecondRound({...zone,historicalDraws:{2:true}},nations,year);
     assert.equal(direct.currentRound,2,year);
     assert.equal(direct.completedRounds.length,0);
     assert.ok(direct.groups.every(g=>g.matches.every(m=>!m.played)));
@@ -112,7 +112,7 @@ export async function checkMatchday(server,createState) {
       for(const m of g.matches) Object.assign(m,{played:true,homeScore:Number(m.homeId===winner),awayScore:Number(m.awayId===winner),winnerId:winner});
     }
     assert.ok(from && to);
-    const played=sim.advanceQualificationZoneRound(zone,nations,year);
+    const played=sim.advanceQualificationZoneRound({...zone,historicalDraws:{2:true}},nations,year);
     assert.deepEqual(played.groups.map(g=>g.nationIds),expected.map(ids=>ids.map(id=>id===from?to:id)));
   }
   for(const [year,competition,zoneType,targets] of [
@@ -124,7 +124,7 @@ export async function checkMatchday(server,createState) {
     const cup=sim.createTournament(year,competition,nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
     const zone=cup.qualificationZones.find(z=>z.zoneStageType===zoneType);
     for(const target of targets) {
-      const next=sim.startRecordedStage(zone,nations,year,target,competition);
+      const next=sim.startRecordedStage({...zone,historicalDraws:{[target]:true}},nations,year,target,competition);
       assert.equal(next.currentRound,target);
       assert.equal(next.completedRounds.length,0);
       assert.ok(next.groups.flatMap(g=>g.nationIds).every(id=>nations[id]));

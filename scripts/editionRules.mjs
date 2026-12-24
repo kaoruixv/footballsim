@@ -245,6 +245,15 @@ try{
   assert.equal(confirmed().length,46)
   checkMap(6)
   assert.equal(map().get(loser),'ELIMINATED','Prior round exits remain on the map')
+  const {recordedPlayoffRoutes,recordedStage}=await load('data/historical/qualifyingStages')
+  assert.deepEqual(recordedPlayoffRoutes(draw),[['OFC','CONCACAF','CAF'],['CONMEBOL','CONCACAF','AFC']])
+  const bracket2026=s.drawQualificationPlayoffs({...draw,pendingHistoricalPlayoffs:true},nations)
+  const route=id=>draw.qualificationZones.find(z=>s.extractZoneSlotOutcomes(z,nations,2026).icPoIds.includes(id))?.confederation
+  assert.deepEqual(bracket2026.playoffMatches.map(m=>[route(m.homeId),route(m.awayId)]),
+    [['OFC','CONCACAF'],['CONMEBOL','CONCACAF'],['CAF',undefined],['AFC',undefined]])
+  assert.equal(bracket2026.pendingHistoricalPlayoffs,undefined)
+  assert.equal(bracket2026.usedHistoricalPlayoffs,true)
+  assert.equal(s.drawQualificationPlayoffs({...draw,pendingHistoricalPlayoffs:false},nations).usedHistoricalPlayoffs,false)
   draw=s.drawQualificationPlayoffs(draw,nations)
   checkMap(6)
   play({mode:'round'})
@@ -321,6 +330,43 @@ try{
     }
     paths++
   }
+  // Check each archived later-round layout with simulated winners. Confirm
+  // that selecting a draw changes places without admitting eliminated teams.
+  let layouts=0, playoffEditions=0
+  for(const {competition:type,year} of draws.getAllCuratedQualifyingDraws()){
+    const universe=start(type,year,[],true)
+    const cup=universe.activeTournament
+    for(const z of cup.qualificationZones){
+      for(let r=2;r<=z.totalRounds;r++)assert.equal(s.wantsRecordedRound(z,r),false,year+' '+z.name)
+      z.historicalDraws={2:true,3:true,4:true}
+    }
+    const route=recordedPlayoffRoutes(cup)
+    cup.pendingHistoricalPlayoffs=true
+    const result=finish(universe)
+    if(route){
+      assert.equal(result.usedHistoricalPlayoffs,true,year)
+      playoffEditions++
+    }
+    for(const zone of result.qualificationZones) {
+      for(const [index,entry] of [...(zone.completedRounds??[]),zone].entries()){
+        if(!index)continue
+        const before={...zone,currentRound:index}
+        const template=recordedStage(type,year,before)
+        if(!template)continue
+        assert(s.roundDrawOptions(before,year,type).includes(index+1))
+        const ids=entry.groups.flatMap(g=>g.nationIds)
+        assert.equal(new Set(ids).size,template.flat().length,year+' '+zone.name)
+        assert.equal(ids.length,template.flat().length)
+        for(const [i,row] of template.entries()){
+          const g=entry.groups[i]
+          for(const id of row)if(ids.includes(id))assert(g.nationIds.includes(id),year+' '+zone.name+' '+id)
+          assert(g.matches.every(m=>g.nationIds.includes(m.homeId)&&g.nationIds.includes(m.awayId)))
+        }
+        layouts++
+      }
+    }
+  }
+  console.log({layouts,playoffEditions})
   // Returning players can displace generated slots in the current squad.
   // An earlier fixture must keep its recorded keeper and outfield player IDs.
   const {getSquadForNation}=await load('engine/squads')

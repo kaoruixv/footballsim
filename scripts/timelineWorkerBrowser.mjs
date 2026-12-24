@@ -61,6 +61,7 @@ async function play(mode){
   await click('Launch 2026 Simulation');
   await page.getByRole('dialog',{name:/ format$/}).first().waitFor();
   await page.keyboard.press('Escape');
+  await page.getByRole('checkbox',{name:/Use historical draws for qualifying/}).first().check()
   await click('Start 2026 Historical Qualifiers');
   await saved();
   await click(/UEFA .*direct/);

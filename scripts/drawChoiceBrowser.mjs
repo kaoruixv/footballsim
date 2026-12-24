@@ -32,7 +32,7 @@ try{
     await p.keyboard.press('Escape')
     await p.waitForTimeout(90)
  }
- assert(await launch.isChecked())
+ assert.equal(await launch.isChecked(),false)
  await launch.uncheck()
  await btn('Start '+year+' Qualifiers').waitFor()
  if(mode==='historical')await click('Start '+year+' Qualifiers')
@@ -51,18 +51,38 @@ try{
    await click('Sim Matchday')
    await click('Sim Matchday')
    await btn(/Advance AFC .*Round 2/).waitFor()
-   assert(await two.isChecked())
+   assert.equal(await two.isChecked(),false)
+   await two.check()
    await two.uncheck()
-   assert(await three.isChecked())
+   assert.equal(await three.isChecked(),false)
    await click(/Advance AFC .*Round 2/)
    await two.waitFor({state:'hidden'})
-   assert(await three.isChecked())
+   assert.equal(await three.isChecked(),false)
    console.log((await p.locator('.cup-header').innerText()).slice(0,350))
  }else{
+   if(mode==='seeded'){
+     // Check the four regions with a new draw after their opening stage.
+     for(const [code,round] of [['AFC',2],['CONCACAF',2],['UEFA',2],['OFC',3]]){
+       await click(new RegExp(code+' .*direct'))
+       if(code==='OFC')await click('Sim Zone')
+       const control=cb('Use historical Round '+round+' draw')
+       await control.waitFor()
+       assert.equal(await control.isChecked(),false,code)
+       await control.check()
+       await control.uncheck()
+     }
+   }
    await click('Sim All Qualifiers')
    await btn(/Draw Qualification Playoffs/).waitFor()
    {
+     const paths=cb(/Use historical intercontinental playoff draw/)
+     await paths.waitFor()
+     assert.equal(await paths.isChecked(),false)
+     await paths.check()
+     if(mode==='seeded')await paths.uncheck()
      await click(/Draw Qualification Playoffs/)
+     assert.equal(await paths.count(),0)
+     assert.equal(await p.getByText('Historical paths ·',{exact:true}).count(),mode==='historical'?1:0)
      assert.equal(await option.count(),0)
      await click('Sim All Playoffs')
    }

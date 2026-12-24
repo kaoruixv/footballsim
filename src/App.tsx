@@ -449,7 +449,7 @@ export default function App() {
     });
   };
 
-  const handleStartCalendarActivity = (activity: ScheduledCalendarActivity) => {
+  const handleStartCalendarActivity = (activity: ScheduledCalendarActivity, dMode: DrawMode) => {
     setState((prev) => {
       const existing = (prev.ongoingTournaments ?? []).find(
         (o) =>
@@ -494,10 +494,6 @@ export default function App() {
         return withEvents;
       }
       const withQuals = activity.phase === 'QUALIFYING';
-      const hasHistorical = withQuals
-        ? Boolean(getHistoricalQualifyingDraw(activity.type, activity.finalsYear))
-        : Boolean(getHistoricalFinalsDraw(activity.type, activity.finalsYear));
-      const dMode: DrawMode = competitionMode(withEvents,activity.type,activity.finalsYear,hasHistorical ? 'HISTORICAL_DRAW' : 'SEEDED_POTS');
       const activeCount = Object.values(withEvents.nations).filter((n) => n.active).length;
       const wcSize =
         activity.type === 'WORLD_CUP' && dMode !== 'HISTORICAL_DRAW'
@@ -1061,6 +1057,11 @@ export default function App() {
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
+              onConfigurePlayoffs={historical => setState(prev => {
+                const cup = prev.activeTournament;
+                if (cup?.playoffPhase !== 'PENDING') return prev;
+                return {...prev, activeTournament: {...cup, pendingHistoricalPlayoffs: historical}};
+              })}
               onConfigureFinals={historical => setState(prev => {
                 const cup = prev.activeTournament;
                 if (cup?.status !== 'QUALIFYING') return prev;

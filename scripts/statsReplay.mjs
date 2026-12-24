@@ -85,7 +85,7 @@ try{
   assert.deepEqual(af.hostIds,['kenya','tanzania','uganda'])
   assert.equal(z.groups.length,6)
   assert.equal(z.byeTeamIds.length,42)
-  const groups=s.startRecordedStage(z,state.nations,2027,2,'AFCON')
+  const groups=s.startRecordedStage({...z,historicalDraws:{2:true}},state.nations,2027,2,'AFCON')
   assert.deepEqual(groups.groups.map(g=>g.nationIds),draws.afcon2027Groups)
   assert.equal(groups.groups.flatMap(g=>g.matches).length,144)
   assert.equal(groups.groups.flatMap(g=>g.matches).filter(m=>m.matchYear===2027).length,48)
@@ -93,7 +93,7 @@ try{
     const id=g.nationIds.includes('chad')?'chad':g.nationIds.find(id=>draws.afcon2027Winners.includes(id))
     Object.assign(match,{played:true,homeScore:match.homeId===id?1:0,awayScore:match.awayId===id?1:0,winnerId:id})
   }
-  const changed=s.advanceQualificationZoneRound(z,state.nations,2027,'AFCON')
+  const changed=s.advanceQualificationZoneRound({...z,historicalDraws:{2:true}},state.nations,2027,'AFCON')
   assert.deepEqual(changed.groups[8].nationIds,['algeria','zambia','togo','chad'])
   const seeded=s.advanceQualificationZoneRound({...z,historicalDraws:{2:false}},state.nations,2027,'AFCON')
   assert.notDeepEqual(seeded.groups.map(g=>g.nationIds),draws.afcon2027Groups)

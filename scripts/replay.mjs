@@ -76,7 +76,7 @@ try {
         awayScore:recorded?.[3] ?? Number(!homeWins)});
     }
   }
-  const cafZone = advanceQualificationZoneRound(cafPrelim,cafNations,2006);
+  const cafZone = advanceQualificationZoneRound({...cafPrelim,historicalDraws:{2:true}},cafNations,2006);
   for (const ref of cafArchive) {
     const group = cafZone.groups.find(g => g.name===ref.name);
     assert.deepEqual([...group.nationIds].sort(),[...ref.standings].sort());
@@ -123,7 +123,7 @@ try {
   replay(uefa);
   const report = z => qualifyingReplayReport('WORLD_CUP',2022,z,nations);
   assert.equal(report(uefa).finding,undefined);
-  const paths = advanceQualificationZoneRound(uefa,nations,2022);
+  const paths = advanceQualificationZoneRound({...uefa,historicalDraws:{2:true}},nations,2022);
   const same = (actual, expected) => assert.deepEqual([...actual].sort(),expected.split(' ').sort());
   same(paths.qualifiedIds,'serbia spain switzerland france belgium denmark netherlands croatia england germany');
   same(paths.drawPots[0].nationIds,'portugal scotland italy russia sweden wales');
@@ -140,16 +140,10 @@ try {
   assert.deepEqual(other.groups.find(g=>g.nationIds.includes('russia')).matches,
     [paths.groups.find(g=>g.nationIds.includes('russia')).cancelledPlayoffFixture]);
   assert.deepEqual(forkRussiaPlayoff(fork.branch,0).branch,checkpoint);
-  // Supply the recorded draw after checking that the simulator produced its entrants and seeds.
-  const pairs = [['wales','austria'],['scotland','ukraine'],['russia','poland'],
-    ['sweden','czechia'],['italy','north_macedonia'],['portugal','turkey']];
-  for (const [index, ids] of pairs.entries()) {
-    const g = paths.groups[index];
-    g.nationIds = ids;
-    const [homeId,awayId] = ids;
-    g.walkoverWinnerId = homeId === 'russia' ? 'poland' : undefined;
-    g.matches = g.walkoverWinnerId ? [] : [{homeId,awayId,stage:'QUAL'}];
-  }
+  assert.deepEqual(paths.groups.map(g=>g.nationIds),[
+    ['wales','austria'],['scotland','ukraine'],['russia','poland'],
+    ['sweden','czechia'],['italy','north_macedonia'],['portugal','turkey']
+  ])
   replay(paths);
   assert.equal(report(paths).finding,undefined);
   const drawn = structuredClone(paths);
@@ -159,12 +153,8 @@ try {
   earlier.homeScore += 1;
   assert.equal(report(drawn).finding.kind,'Fixture');
   assert.match(report(drawn).finding.location,/Round 1/);
-  const finals = advanceQualificationZoneRound(paths,nations,2022);
-  const finalists = [['wales','ukraine'],['poland','sweden'],['portugal','north_macedonia']];
-  finals.groups.forEach((g,i) => {
-    same(g.nationIds,finalists[i].join(' '));
-    [g.matches[0].homeId,g.matches[0].awayId] = finalists[i];
-  });
+  const finals = advanceQualificationZoneRound({...paths,historicalDraws:{2:true,3:true}},nations,2022)
+  assert.deepEqual(finals.groups.map(g=>g.nationIds),[['wales','ukraine'],['poland','sweden'],['portugal','north_macedonia']])
   replay(finals);
   assert.equal(report(finals).finding,undefined);
   same(finals.groups.map(g=>computeGroupStandings(g,nations,2022)[0].nationId),'wales poland portugal');

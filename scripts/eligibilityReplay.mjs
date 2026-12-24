@@ -7,6 +7,7 @@ export function checkEligibility(engine, createState) {
     const cup = engine.createTournament(year,'WORLD_CUP',nations,'AUTO',undefined,true,undefined,[],35,
       'ERA_AUTO','HISTORICAL_DRAW',[],[],'ERA_DEFAULT',false,false,false,reverse.map(id => 'WORLD_CUP/'+year+'/'+id));
     let zone = cup.qualificationZones.find(z => z.id === zoneId);
+    zone.historicalDraws={2:true,3:true,4:true};
     return {
       get zone() {return zone;},
       report() {return engine.qualifyingReplayReport('WORLD_CUP',year,zone,nations);},
