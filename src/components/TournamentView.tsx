@@ -110,7 +110,7 @@ import {
   supportsHistoricalMode,
 } from '../data/historicalDraws';
 import { qualifiesHostBid } from '../engine/hostVoting';
-import { stageOptions } from '../engine/simulator';
+import { recordedFinalsOption, stageOptions } from '../engine/simulator';
 import { rankCards } from '../engine/cardRankings';
 import { CompetitionFormatNotice } from './CompetitionFormatNotice';
 import { competitionMode, savedFormat } from '../engine/competitionFormats';
@@ -163,6 +163,7 @@ interface TournamentViewProps {
   onExportDecisionBranch: (zoneIndex: number) => void;
   onSetFixtureCancellation: (zoneIndex: number, key: string, cancel: boolean) => void;
   onSetPlayoffDecision: (zoneIndex:number, suspend:boolean, team?:string)=>void;
+  onConfigureFinals: (historical: boolean) => void;
   onConfigureRound:(index:number,round:number,historical:boolean,start:boolean)=>void;
   onAdvanceQualZoneRound: (zoneIndex: number) => void;
   onSimQualZone: (zoneIndex: number) => void;
@@ -523,6 +524,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onExportDecisionBranch,
   onSetFixtureCancellation,
   onSetPlayoffDecision,
+  onConfigureFinals,
   onConfigureRound,
   onAdvanceQualZoneRound,
   onSimQualZone,
@@ -910,6 +912,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       type !== 'CUSTOM' && !(type === 'WORLD_CUP' && year === 1930) &&
       <CompetitionFormatNotice key={type+year} type={type} year={year} state={state} fallback={fallback}
         autoOpen={autoOpen&&!state.forward&&!(type==='COPA_AMERICA'&&year===1959)} onChoose={mode=>saveFormat(type,year,mode)}/>;
+    const calendarDrawChoice = (act: ScheduledCalendarActivity) => {
+      if (act.phase === 'FINALS') return;
+      const recorded = act.phase === 'QUALIFYING' ? getHistoricalQualifyingDraw(act.type, act.finalsYear)
+        : getHistoricalFinalsDraw(act.type, act.finalsYear);
+      if (!recorded) return;
+      const mode = competitionMode(state, act.type, act.finalsYear, 'HISTORICAL_DRAW');
+      return <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs">
+        <input type="checkbox" checked={mode === 'HISTORICAL_DRAW'}
+          onChange={e => saveFormat(act.type, act.finalsYear, e.target.checked ? 'HISTORICAL_DRAW' : 'SEEDED_POTS')}/>
+        Use historical {act.finalsYear} {act.phase === 'QUALIFYING' ? 'qualifying' : 'league'} draw
+      </label>;
+    };
     const activeDrawMode = competitionMode(state,selectedComp,state.currentYear,canHistoricalMode ? drawMode : 'SEEDED_POTS');
     const effectiveSize: number = fieldSize(activeDrawMode) ?? (activeDrawMode === 'TIMELINE' ? 16 : choose1930 ? (activeDrawMode === 'HISTORICAL_DRAW' ? 13 : 16) : earlyCup ? invitationLimit(state.currentYear) :
       activeDrawMode === 'HISTORICAL_DRAW' || useAutoSize
@@ -1191,6 +1205,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </p>
                       {act.phase!=='FINALS'&&entryPicker(act.type,act.finalsYear)}
                       {act.phase!=='FINALS'&&rulesPicker(act.type,act.finalsYear,getHistoricalQualifyingDraw(act.type,act.finalsYear)?'HISTORICAL_DRAW':'SEEDED_POTS',true)}
+                      {calendarDrawChoice(act)}
                       <button
                         type="button"
                         onClick={() => onStartCalendarActivity(act)}
@@ -1498,18 +1513,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </label>
               <p className="mt-2 text-xs text-muted">The host gets one of {effectiveSize} places. Only qualified hosts enter the draw. It skips the previous World Cup host when possible. Guest invitations depend on willingness and travel. Elo has no effect.</p>
             </div>}
-            {canHistoricalMode && (curatedQual || curatedFinals) && !choose1930 && (
-              <label className="fm-control flex flex-wrap items-center gap-2">
-                <input type="checkbox" checked={activeDrawMode==='HISTORICAL_DRAW'} onChange={e=>{
-                  const mode=e.target.checked?'HISTORICAL_DRAW':'SEEDED_POTS';
-                  setDrawMode(mode);
-                  saveFormat(selectedComp,state.currentYear,mode);
-                  if(e.target.checked && curatedQual){setWithQualifications(true);setSkipHistoricalYear(undefined);}
-                }}/>
-                {useQualsNow ? 'Use historical draws for qualifying' : 'Use historical draws'}
-                <span className="text-xs text-muted">{useQualsNow ? 'Finals are drawn from the teams that qualify.' : curatedQual && curatedFinals ? 'Qualifiers and finals available' : curatedQual ? 'Qualifiers only' : 'Finals only'}</span>
-              </label>
-            )}
             {canHistoricalMode && !earlyCup && !choose1930 && !chooseEdition && (
               <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1837,6 +1840,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
             )}
 
+            {canHistoricalMode && (curatedQual || curatedFinals) && !choose1930 && (
+              <label className="fm-control flex flex-wrap items-center gap-2">
+                <input type="checkbox" checked={activeDrawMode==='HISTORICAL_DRAW'} onChange={e=>{
+                  const mode=e.target.checked?'HISTORICAL_DRAW':'SEEDED_POTS';
+                  setDrawMode(mode);
+                  saveFormat(selectedComp,state.currentYear,mode);
+                  if(e.target.checked && curatedQual){setWithQualifications(true);setSkipHistoricalYear(undefined);}
+                }}/>
+                {useQualsNow ? 'Use historical draws for qualifying' : 'Use historical draws'}
+                {useQualsNow && <span className="text-xs text-muted">
+                  {curatedFinals && curatedFinals.teamCount === effectiveSize
+                    ? 'Choose the finals draw after qualifying.' : 'Finals use fresh seeding.'}
+                </span>}
+              </label>
+            )}
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 disabled={!selectedPlayable}
@@ -2290,6 +2308,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       activeZoneMatchesDone &&
       (activeZone.currentRound ?? 1) < (activeZone.totalRounds ?? 1)
   );
+  const roundOptions = t.status === 'QUALIFYING' && activeZone
+    ? stageOptions(activeZone, t.year)
+    : [];
+  const advancingRound = canAdvanceActiveZoneRound ? (activeZone?.currentRound ?? 1) + 1 : undefined;
+  const roundChoice = (round: number) => {
+    if (!activeZone) return null;
+    const canSkip = t.drawMode === 'HISTORICAL_DRAW' && !activeZone.completedRounds?.length &&
+      activeZone.groups.every(g => g.matches.every(m => !m.played));
+    const canChoose = activeZone.zoneStageType !== 'CONCACAF_1934';
+    if (!canSkip && !canChoose) return null;
+    const historical = activeZone.historicalDraws?.[round] ?? (round === 2 ? activeZone.historicalRound2 : undefined)
+      ?? (activeZone.zoneStageType !== 'AFC_WC_32' || round !== 3);
+    return <div key={round} className="fm-control flex-wrap">
+      {canChoose && <label className="flex cursor-pointer items-center gap-2">
+        <input type="checkbox" checked={historical} onChange={e => onConfigureRound(safeZoneIdx, round, e.target.checked, false)}/>
+        Use historical Round {round} draw
+      </label>}
+      {canSkip && <button className="fm-btn" onClick={() => onConfigureRound(safeZoneIdx, round, historical, true)}>
+        Start in Round {round}
+      </button>}
+    </div>;
+  };
   const allQualsDone =
     (t.qualificationZones ?? []).length > 0 &&
     (t.qualificationZones ?? []).every((z) => isZoneQualifyingDone(z));
@@ -2404,6 +2444,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   {t.hasQualifications ? 'Historical qualifying draw' : 'Historical Draw'}
                 </span>
               )}
+              {t.hasQualifications && t.status !== 'QUALIFYING' && t.useRecordedFinals &&
+                <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-ink">Historical finals draw</span>}
               {(t.autoQualifiedIds?.length ?? 0) > 0 && (
                 <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-ink">
                   <span>
@@ -2473,6 +2515,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             }}><Play size={14}/>Watch next fixture</button>}
             {t.status === 'QUALIFYING' && !allQualsDone && (
               <>
+                {advancingRound && roundOptions.includes(advancingRound) && roundChoice(advancingRound)}
                 {canAdvanceActiveZoneRound ? (
                   <button
                     onClick={() => {
@@ -2564,16 +2607,29 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {t.status === 'QUALIFYING' &&
               allQualsDone &&
               (t.playoffPhase === 'NONE' || t.playoffPhase === 'DONE' || !t.playoffPhase) && (
-                <button
-                  onClick={() => {
-                    onAdvanceQualToFinals();
-                    setSubTab('GROUPS');
-                  }}
-                  className="flex items-center gap-1.5 rounded-md bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
-                >
-                  <Trophy className="h-4 w-4" />
-                  Draw {t.teamCount}-Team Finals
-                </button>
+                <>
+                  {recordedFinalsOption(t) && (
+                    <label className="fm-control cursor-pointer gap-2">
+                      <input type="checkbox" aria-label="Use historical finals draw" checked={t.pendingHistoricalFinals === true}
+                        onChange={e => onConfigureFinals(e.target.checked)}/>
+                      <span>Use historical finals draw
+                        <span className="block text-[11px] font-normal text-muted">
+                          {t.pendingHistoricalFinals ? 'New qualifiers fill vacant places where possible.' : 'Seed all qualified teams from scratch.'}
+                        </span>
+                      </span>
+                    </label>
+                  )}
+                  <button
+                    onClick={() => {
+                      onAdvanceQualToFinals();
+                      setSubTab('GROUPS');
+                    }}
+                    className="flex items-center gap-1.5 rounded-md bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                  >
+                    <Trophy className="h-4 w-4" />
+                    Draw {t.teamCount}-Team Finals
+                  </button>
+                </>
               )}
 
             {t.status === 'GROUPS' && !allGroupsDone && (
@@ -2741,15 +2797,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <button className="fm-btn" onClick={() => onExportDecisionBranch(safeZoneIdx)}>
                 Export branch · Russia {activeZone.playoffExclusions?.includes('russia') ? 'plays' : 'suspended'}
               </button>}
-            {activeZone && t.drawMode==='HISTORICAL_DRAW' && stageOptions(activeZone,t.year).map(round=>{
-              const historical=activeZone.historicalDraws?.[round] ?? (activeZone.zoneStageType!=='AFC_WC_32' || round!==3);
-              return <div key={round} className="fm-control">
-                {activeZone.zoneStageType!=='CONCACAF_1934' && <label><input type="checkbox" checked={historical}
-                  onChange={e=>onConfigureRound(safeZoneIdx,round,e.target.checked,false)}/> Use historical Round {round} draw</label>}
-                {!activeZone.completedRounds?.length && activeZone.groups.every(g=>g.matches.every(m=>!m.played)) &&
-                  <button className="fm-btn ml-2" onClick={()=>onConfigureRound(safeZoneIdx,round,historical,true)}>Start in Round {round}</button>}
-              </div>;
-            })}
+            {roundOptions.filter(round => round !== advancingRound).map(roundChoice)}
             {activeZone && <details className="fm-disclosure" onToggle={e => setReportOpen(e.currentTarget.open)}>
               <summary className="cursor-pointer">Historical replay report</summary>
               {reportOpen && <Suspense fallback={<p>Loading historical results…</p>}>

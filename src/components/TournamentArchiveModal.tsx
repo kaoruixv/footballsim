@@ -90,7 +90,12 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 <span>· {allMatches.length} Total Matches</span>
                 {t.drawMode === 'HISTORICAL_DRAW' && (
                   <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-ink">
-                    Historical Draw
+                    {t.hasQualifications ? 'Historical qualifying draw' : 'Historical Draw'}
+                  </span>
+                )}
+                {t.hasQualifications && t.useRecordedFinals && (
+                  <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-ink">
+                    Historical finals draw
                   </span>
                 )}
                 {(t.rulesetSummary ?? getEraCompetitionRules(t.type, t.year).summaryLabel) && (

@@ -602,6 +602,8 @@ export interface Tournament {
   hostVote?: HostVoteResult;
   drawMode?: DrawMode;
   austriaWithdraws?: boolean;
+  // Old saves can carry useRecordedFinals. Only an explicit pending choice opts in.
+  pendingHistoricalFinals?: boolean;
   useRecordedFinals?: boolean;
   finalsDrawPots?: DrawPot[];
   finalsDrawMethodLabel?: string;

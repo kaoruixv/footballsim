@@ -1074,6 +1074,11 @@ export default function App() {
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}
+              onConfigureFinals={historical => setState(prev => {
+                const cup = prev.activeTournament;
+                if (cup?.status !== 'QUALIFYING') return prev;
+                return {...prev, activeTournament: {...cup, pendingHistoricalFinals: historical}};
+              })}
               onConfigureRound={(index,round,historical,start) => setState(prev=>{
                 const cup=prev.activeTournament;
                 if (!cup?.qualificationZones) return prev;

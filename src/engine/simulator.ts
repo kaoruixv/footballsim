@@ -5270,7 +5270,7 @@ export function stageOptions(zone:QualificationZone,year:number) {
   const round=zone.currentRound ?? 1;
   const stages:number[]=recordedSecondRound(zone,year)?[2]:[];
   if (zone.zoneStageType==='AFC_WC_32' && [2018,2022].includes(year) && round<3) stages.push(3);
-  if (zone.zoneStageType==='CAF_1990' && year===1990 && round<3) stages.push(3);
+  if (zone.zoneStageType==='CAF_1990' && year===1990 && zone.totalRounds===3 && round<3) stages.push(3);
   if (zone.zoneStageType==='AFCON_2015' || zone.zoneStageType==='AFRO_ASIA_1958') return [2,3,4].filter(r=>r>round);
   if (zone.zoneStageType==='CONCACAF_1934') return [2,3].filter(r=>r>round);
   return stages;
@@ -10417,6 +10417,41 @@ export function drawQualificationPlayoffs(
   });
 }
 
+export function recordedFinalsOption(t: Tournament) {
+  const spec = getHistoricalFinalsDraw(t.type, t.year);
+  if (!spec || t.drawMode === 'TIMELINE' || t.finalsFormat === 'SWISS_LEAGUE') return;
+  const slots = spec.initialKnockoutPairs ? spec.initialKnockoutPairs.length * 2
+    : spec.groups.reduce((count, group) => count + group.nationIds.length, 0);
+  if (slots !== t.teamCount || (!spec.initialKnockoutPairs && spec.groups.length < 2)) return;
+  const format = t.pinnedFinals || (t.finalsFormat && t.finalsFormat !== 'STANDARD_GROUPS')
+    ? t.finalsFormat : getHistoricalFinalsFormat(t.type, t.year, slots).finalsFormat;
+  if (!!spec.initialKnockoutPairs !== (format === 'STRAIGHT_KNOCKOUT')) return;
+  return spec;
+}
+
+function fitHistoricalFinals(t: Tournament, ids: string[], nations: Record<string, Nation>) {
+  const spec = recordedFinalsOption(t);
+  if (!spec) return;
+  const resolve = (id: string) => resolveHistoricalId(id, nations) ?? id;
+  const slots = spec.initialKnockoutPairs?.map(p => [p.homeId, p.awayId]) ?? spec.groups.map(g => g.nationIds);
+  const fill = fitRecordedGroups(slots.map(row => row.map(resolve)), ids, nations, t.type, t.year);
+  if (!fill) return;
+  const team = (id: string) => fill.get(resolve(id)) ?? resolve(id);
+  const pairs = spec.initialKnockoutPairs?.map(p => ({
+    stage: p.stage, homeId: team(p.homeId), awayId: team(p.awayId),
+  }));
+  const groups = spec.groups.map((g, i) => {
+    const nationIds = g.nationIds.map(team);
+    return {...g, nationIds, matches: buildRoundRobinMatches(nationIds, 'recorded_finals_' + i, 'GROUP', g.name)};
+  });
+  const pots = spec.pots?.map(row => row.map(team));
+  const listed = pots?.flat() ?? [];
+  const drawPots = pots && listed.length === ids.length && ids.every(id => listed.includes(id)) ? namedPots(pots) : [];
+  const drawMethodLabel = (pairs ? 'Historical knockout draw' : 'Historical finals groups') +
+    (fill.size ? ' · ' + fill.size + (fill.size === 1 ? ' replacement' : ' replacements') : '');
+  return { pairs, groups, drawPots, drawMethodLabel };
+}
+
 export function finalizeQualificationsAndDrawFinals(
   tournament: Tournament,
   nations: Record<string, Nation>,
@@ -10470,7 +10505,10 @@ export function finalizeQualificationsAndDrawFinals(
   const bad = finalIds.find((id,i) => !nations[id] || finalIds.indexOf(id) !== i);
   if (bad) throw problem('Duplicate or missing association ' + bad + '. Check the qualification routes.');
   if (routes.length !== tournament.teamCount) throw problem(routes.length + ' qualifying routes for ' + tournament.teamCount + ' places.');
-  tournament = {...tournament,qualificationRoutes:routes,useRecordedFinals:false};
+  const requested = tournament.pendingHistoricalFinals === true;
+  const recorded = requested ? fitHistoricalFinals(tournament, finalIds, nations) : undefined;
+  const fallback = requested && !recorded ? 'Historical draw incompatible · ' : '';
+  tournament = {...tournament, qualificationRoutes: routes, pendingHistoricalFinals: undefined, useRecordedFinals: !!recorded};
   for (const [i,z] of updatedZones.entries()) updatedZones[i]={...z,groups:z.groups.map(g=>({...g,
     officialTable:computeGroupStandings(g,nations,tournament.year,tournament.type,z.confederation)}))};
   const participants = finalIds.map(id => nations[id]);
@@ -10491,7 +10529,8 @@ export function finalizeQualificationsAndDrawFinals(
 
   if (histFmt.finalsFormat === 'STRAIGHT_KNOCKOUT') {
     tournament=applyStageTransitionCardAmnesty(tournament,'QUALS_TO_FINALS');
-    const ko = buildStraightKnockoutFromParticipants(participants);
+    const ko = recorded?.pairs ? buildStraightKnockoutFromPairs(recorded.pairs, nations).knockoutMatches
+      : buildStraightKnockoutFromParticipants(participants);
     // A withdrawal still gives the newly drawn opponent a bye.
     if (tournament.austriaWithdraws && finalIds.includes('austria')) {
       const tie = ko.find(m => m.homeId === 'austria' || m.awayId === 'austria')!;
@@ -10510,17 +10549,14 @@ export function finalizeQualificationsAndDrawFinals(
       procedureNote: histFmt.procedureNote,
       participantIds: entrants,
       teamCount: entrants.length,
-      finalsDrawMethodLabel: 'Era Straight Knockout Bracket',
+      finalsDrawMethodLabel: recorded?.drawMethodLabel ?? fallback + 'Era Straight Knockout Bracket',
       groups: [],
       knockoutMatches: propagateKnockoutWinners(ko),
       status: 'KNOCKOUT',
     });
   }
 
-  // Historical qualifying draws describe the path to the finals only.
-  // Seed the entire field together, including teams absent from the recorded draw.
-  const drawn =
-    histFmt.finalsFormat === 'SWISS_LEAGUE'
+  const drawn = recorded ?? (histFmt.finalsFormat === 'SWISS_LEAGUE'
       ? buildSwissLeagueFromParticipants(participants, hostIds, tournament.year)
       : buildFinalsGroupsFromParticipants(
           participants,
@@ -10531,7 +10567,7 @@ export function finalizeQualificationsAndDrawFinals(
           tournament,
           tournament.linkedNationsLeague,
           nations
-        );
+        ));
 
   freezeRanking({...tournament,status:'GROUPS',groups:drawn.groups,qualificationZones:updatedZones},nations,completedTournaments);
   return applyStageTransitionCardAmnesty(
@@ -10544,7 +10580,7 @@ export function finalizeQualificationsAndDrawFinals(
       participantIds: participants.map((p) => p.id),
       teamCount: participants.length,
       finalsDrawPots: drawn.drawPots,
-      finalsDrawMethodLabel: drawn.drawMethodLabel,
+      finalsDrawMethodLabel: fallback + drawn.drawMethodLabel,
       groups: drawn.groups,
       status: 'GROUPS',
     }),
@@ -12912,6 +12948,7 @@ export function redrawFinalsGroups(
   return {
     updatedTournament: restoreDiscipline(stampTournamentMatchYears({
       ...tournament,
+      useRecordedFinals: false,
       groups: drawn.groups,
       finalsDrawPots: drawn.drawPots,
       finalsDrawMethodLabel: `${historical && !fixed && drawn.drawPots.length?'Simulated · ':''}${drawn.drawMethodLabel} (Redrawn)`,

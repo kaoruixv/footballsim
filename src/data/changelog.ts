@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = 'Beta 0.8.2';
+export const CURRENT_APP_VERSION = 'Beta 0.8.3';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,6 +20,9 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
+  {version:'Beta 0.8.3',date:'Dec 2026',title:'Choose the draw before each stage',highlights:[
+    {tag:'UI',text:'Choose a historical draw beside Start, Advance or Draw Finals when a recorded draw is available. Finals default to fresh seeding. Turn on the historical draw to keep returning teams in their original places and fill vacancies with new qualifiers.'},
+  ]},
   {version:'Beta 0.8.2',date:'Dec 2026',title:'Live qualification map',highlights:[
     {tag:'UI',text:'Open Qualification map beside Qualified teams to see who has qualified, who is still in contention and who is out. Select a status to highlight teams or pick a country to check its progress.'},
   ]},

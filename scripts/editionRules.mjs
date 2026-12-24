@@ -251,14 +251,35 @@ try{
   const actual=draws.getHistoricalFinalsDraw('WORLD_CUP',2026).groups.flatMap(g=>g.nationIds)
   const alternate=actual.map(id=>id==='jordan'?'italy':id)
   const testNations={...wc26.nations,italy:{...wc26.nations.italy,elo:2500}}
-  for(const drawMode of ['HISTORICAL_POTS','HISTORICAL_DRAW']){
-    const cup=s.finalizeQualificationsAndDrawFinals({...wc26.activeTournament,drawMode,
+  for(const drawMode of ['HISTORICAL_POTS','HISTORICAL_DRAW','SEEDED_POTS']){
+    const ready={...wc26.activeTournament,drawMode,
       playoffSlots:0,playoffPhase:'NONE',useRecordedFinals:true,
       qualificationZones:[{id:'direct',name:'Direct',slots:45,groups:[],qualifiedIds:[],
-        lockedQualifiedIds:alternate.filter(id=>!wc26.activeTournament.hostIds.includes(id))}]},testNations)
+        lockedQualifiedIds:alternate.filter(id=>!wc26.activeTournament.hostIds.includes(id))}]}
+    const cup=s.finalizeQualificationsAndDrawFinals(ready,testNations)
     for(const result of [cup,s.redrawFinalsGroups(cup,testNations).updatedTournament]){
       assert(result.finalsDrawPots[0].nationIds.includes('italy'))
       assert.deepEqual(result.groups.flatMap(g=>g.nationIds).sort(),[...alternate].sort())
+    }
+    const choice=JSON.parse(JSON.stringify({...ready,pendingHistoricalFinals:true}))
+    const historical=s.finalizeQualificationsAndDrawFinals(choice,testNations)
+    assert.equal(historical.useRecordedFinals,true)
+    assert.equal(historical.pendingHistoricalFinals,undefined)
+    assert.deepEqual(historical.groups.flatMap(g=>g.nationIds),alternate)
+    assert(historical.finalsDrawPots[3].nationIds.includes('italy'))
+    assert.deepEqual(historical.qualificationRoutes,cup.qualificationRoutes)
+    assert.equal(s.redrawFinalsGroups(historical,testNations).updatedTournament.useRecordedFinals,false)
+    assert.equal(s.finalizeQualificationsAndDrawFinals({...choice,pendingHistoricalFinals:false},testNations).useRecordedFinals,false)
+    assert.equal(s.recordedFinalsOption({...ready,teamCount:32}),undefined)
+  }
+  for(const year of [1934,1938]){
+    const st=start('WORLD_CUP',year,[],true)
+    st.activeTournament.pendingHistoricalFinals=true
+    const cup=finish(st)
+    assert.equal(cup.useRecordedFinals,true)
+    const pairs=draws.getHistoricalFinalsDraw('WORLD_CUP',year).initialKnockoutPairs
+    for(const [i,pair] of pairs.entries())for(const side of ['homeId','awayId']){
+      if(cup.participantIds.includes(pair[side]))assert.equal(cup.knockoutMatches[i][side],pair[side])
     }
   }
   console.log('Live qualification, playoffs and seeded redraw passed')
