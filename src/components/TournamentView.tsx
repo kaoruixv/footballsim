@@ -729,6 +729,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     else if (t?.status==='KNOCKOUT') onSimKnockoutRound(id);
   };
   const [commandError,setCommandError]=useState('');
+  const [statsRefreshes,setStatsRefreshes]=useState(0);
   const [extra,setExtra]=useState(false);
   const [regHome,setRegHome]=useState('');
   const [regAway,setRegAway]=useState('');
@@ -779,6 +780,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const openMatchEditor = (match: Match) => {
     if (!match.homeId || !match.awayId) return;
     setManualEditor(false);
+    setStatsRefreshes(0);
     setWatching(false);
     setEditingMatchId(match.id);
     setEditHome(String(match.homeScore ?? 1));
@@ -802,6 +804,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     if(!liveEditingMatch||locked||action!=='full'&&editError) return;
     const ok=action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats');
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
+    setStatsRefreshes(count=>ok&&action==='stats'?count+1:0);
     if(ok) setDirtyScore(false);
     if(ok&&action==='save') setEditingMatchId(null);
   }
@@ -4994,6 +4997,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
               <button className="fm-btn" onClick={()=>setManualEditor(true)}>Enter a score manually</button>
             </div> : <div className="space-y-4" onChangeCapture={e=>{
+              setStatsRefreshes(0);
               if((e.target as HTMLElement).id!=='reset-preference') setDirtyScore(true);
             }}>
               <div className="grid grid-cols-2 gap-3">
@@ -5146,6 +5150,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   </ul>
                 </section>)}
               {commandError&&<p role="alert" className="text-sm text-amber-ink">{commandError}</p>}
+              {statsRefreshes>0&&liveEditingMatch.stats&&<p role="status" className="text-xs font-semibold text-emerald-ink">
+                Stats regenerated for {liveEditingMatch.homeScore}–{liveEditingMatch.awayScore} · Shots {liveEditingMatch.stats.homeShots}–{liveEditingMatch.stats.awayShots} · xG {liveEditingMatch.stats.homeXg.toFixed(2)}–{liveEditingMatch.stats.awayXg.toFixed(2)}
+                {statsRefreshes>1&&` (×${statsRefreshes})`}
+              </p>}
               {/* Explicit Regeneration & Save Controls */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-2">

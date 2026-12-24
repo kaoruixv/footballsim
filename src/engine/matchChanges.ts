@@ -1,9 +1,10 @@
 import {recordWorkload} from './fixtures'
-import {continueTimeline} from './simulationContext';
+import {scoringExposure} from './scoringExposure';
+import {continueTimeline,simulationRandom} from './simulationContext';
 import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
 import {matchDuration} from './matchDuration';
-import {computeAnnualPlayerRatingUpdates,generateMatchStats,getSquadForNation} from './squads';
+import {computeAnnualPlayerRatingUpdates,generateMatchStats,getSquadForNation,onPitch,openPlayGoal} from './squads';
 import {computeMatchEloAndNarrative,recordFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
   propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
   restoreDiscipline,revertMatchEloForReset} from './simulator';
@@ -98,12 +99,33 @@ function refreshStats(t:Tournament,m:Match,nations:TimelineState['nations']){
     return {squad,appearances,cards:m.cards?.filter(c=>c.teamId===n.id)??[],
       incidents:m.stats?.incidents?.filter(e=>e.teamId===n.id&&e.kind!=='wide'&&e.kind!=='corner')??[]};
   });
-  const goals=structuredClone(m.goals??[]);
+  // Generate a new fixed-score report using the recorded players and exits.
+  // Keep the 90-minute split and the end of a golden/silver goal match intact.
+  const duration=matchDuration(m);
+  const rates=[m.strengthBreakdown?.[0]?.intensity??m.stats?.homeXg??1,
+    m.strengthBreakdown?.[1]?.intensity??m.stats?.awayXg??1];
+  const exposure=scoringExposure(plans,rates);
+  // A converted penalty must still match its kick in the event log.
+  const goals:NonNullable<Match['goals']>=(m.penalties??[]).filter(k=>k.outcome==='scored').map(k=>({
+    teamId:k.teamId,minute:k.minute!,scorerName:k.taker,scorerId:k.takerId,isReal:k.isReal,isPenalty:true
+  }));
+  for(const [side,team] of [home,away].entries()){
+    const total=side?m.awayScore!:m.homeScore!;
+    const regulation=m.regulation?.[side]??total;
+    const converted=goals.filter(g=>g.teamId===team.id).length;
+    for(let i=converted;i<total;i++){
+      const minute=i<regulation?exposure.minute(side):m.decidedBy==='GOLDEN_GOAL'?duration:
+        91+Math.floor(simulationRandom()*(duration-90));
+      goals.push(openPlayGoal(team.id,minute,onPitch(plans[side],minute)));
+    }
+  }
+  goals.sort((a,b)=>a.minute-b.minute);
   const stats=generateMatchStats(home,away,m.homeScore!,m.awayScore!,m.ratingContext?.effectiveHome??home.elo,
-    m.ratingContext?.effectiveAway??away.elo,m.strengthBreakdown?.[0]?.intensity??m.stats?.homeXg??1,m.strengthBreakdown?.[1]?.intensity??m.stats?.awayXg??1,year,goals,t.type,undefined,
-    [...m.penalties??[],...m.shootout??[]],undefined,matchDuration(m),plans);
+    m.ratingContext?.effectiveAway??away.elo,rates[0],rates[1],year,goals,t.type,undefined,
+    [...m.penalties??[],...m.shootout??[]],undefined,duration,plans,m.sheets);
   stats.attendance=m.stats?.attendance??stats.attendance;
-  return replaceFixtures(t,x=>x===m?{...m,stats,goals,synthetic:true}:x);
+  const updated=replaceFixtures(t,x=>x===m?{...m,stats,goals,synthetic:true}:x);
+  return t.status==='FINISHED'?finalizeTournamentSummary(updated,nations):updated;
 }
 
 export function sameScore(m:Match,f:FixedResult){
@@ -224,7 +246,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   if(m.played) t=restoreDiscipline(t);
   const result=playFixture(t,target,nations,state.settings,group,zone?.confederation,fixed);
   // A corrected shootout or replay changes advancement, not the preceding match.
-  if(fixed&&(fixed.kicks||fixed.replay)&&m.played&&m.homeScore===fixed.score[0]&&m.awayScore===fixed.score[1]&&
+  if(!regenerate&&fixed&&(fixed.kicks||fixed.replay)&&m.played&&m.homeScore===fixed.score[0]&&m.awayScore===fixed.score[1]&&
       (m.regulation??fixed.score).join()===(fixed.regulation??fixed.score).join()){
     for(const id of [m.homeId!,m.awayId!]){
       const n=nations[id]

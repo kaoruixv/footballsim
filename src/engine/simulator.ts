@@ -74,7 +74,7 @@ import { fieldSize, invitationLimit, clampTournamentSize, getHistoricalTournamen
 import caf2006 from "../../scripts/fixtures/caf2006.json";
 import type { PenaltyKick } from "../types";
 import {selectTeam,formFrom,matchDay} from './management'
-import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, pickWeightedPlayer, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
+import { getActivePlayerRatingOffsets, estimatedSkill, extraTimeChange, kickOrder, openPlayGoal, penaltyKick, planLineup, onPitch, generateMatchStats, getSquadForNation } from './squads';
 import { runHostVote, qualifiesHostBid } from './hostVoting';
 import {
   attachPotMeta,
@@ -1372,10 +1372,7 @@ export function simulateMatch(
         (n<silverFirst[side]?91:106)+Math.floor(simulationRandom()*15):91+Math.floor(simulationRandom()*30);
       const own=!fixed&&simulationRandom()<.017;
       const available=onPitch(lineups[own?1-side:side],minute);
-      const scorer=own?available[Math.floor(simulationRandom()*available.length)]:pickWeightedPlayer(available,'SCORER');
-      const assist=!own&&simulationRandom()<.76?pickWeightedPlayer(available,'ASSISTER',scorer.name):undefined;
-      goals.push({teamId:team.id,minute,scorerName:scorer.name,scorerId:scorer.id,isReal:scorer.isReal,
-        isOwnGoal:own||undefined,responsibleTeamId:own?teams[1-side].id:undefined,assistName:assist?.name,assistId:assist?.id});
+      goals.push(openPlayGoal(team.id,minute,available,own?teams[1-side].id:undefined));
     }
   }
   goals.push(...penalties.filter(k=>k.outcome==='scored').map(k=>({minute:k.minute!,scorerName:k.taker,scorerId:k.takerId,isReal:k.isReal,teamId:k.teamId,isPenalty:true})));

@@ -95,7 +95,21 @@ export async function checkIntegrity(server){
       }
       const refreshed=changeResult(edited,m.id,f,true);
       const fresh=refreshed.activeTournament.knockoutMatches.find(x=>x.id===m.id);
-      for(const key of ['effects','cards','venueId','ratingContext','goals','winnerId'])assert.deepEqual(fresh[key],m[key]);
+      for(const key of ['effects','cards','venueId','ratingContext','winnerId','regulation','homePen','awayPen','shootout'])assert.deepEqual(fresh[key],m[key]);
+      assert.deepEqual(fresh.stats.lineups,m.stats.lineups);
+      assert.notDeepEqual(fresh.goals,m.goals);
+      assert.notDeepEqual(fresh.stats,m.stats);
+      for(const id of [m.homeId,m.awayId]){
+        const goals=fresh.goals.filter(g=>g.teamId===id);
+        assert.equal(goals.length,2);
+        assert.equal(goals.filter(g=>g.minute<=90).length,1);
+        for(const goal of goals){
+          const active=fresh.stats.lineups[id].filter(a=>a.on<=goal.minute&&goal.minute<(a.off??121));
+          assert.ok(active.some(a=>a.playerId===goal.scorerId));
+          if(goal.assistId)assert.ok(active.some(a=>a.playerId===goal.assistId&&goal.assistId!==goal.scorerId));
+        }
+      }
+      assert.deepEqual(refreshed.activeTournament.goldenBoot,sim.finalizeTournamentSummary(refreshed.activeTournament,refreshed.nations).goldenBoot);
       assert.equal(refreshed.nations,edited.nations);
     }
     console.log('Automatic semifinal correction, final and third place, protected rounds, validation and 64 shootout timelines passed.');

@@ -1,4 +1,4 @@
-import {possessionShift} from './management'
+import {possessionShift,type Sheet} from './management'
 import {onPitch, buildLineup, addExtra, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
@@ -347,6 +347,13 @@ export function pickWeightedPlayer(
   return list[list.length - 1];
 }
 
+export function openPlayGoal(teamId:string, minute:number, available:ActivePlayer[], ownGoalBy?:string):GoalEvent {
+  const scorer=ownGoalBy?available[Math.floor(simulationRandom()*available.length)]:pickWeightedPlayer(available,'SCORER');
+  const assist=!ownGoalBy&&simulationRandom()<.76?pickWeightedPlayer(available,'ASSISTER',scorer.name):undefined;
+  return {teamId,minute,scorerName:scorer.name,scorerId:scorer.id,isReal:scorer.isReal,
+    isOwnGoal:ownGoalBy?true:undefined,responsibleTeamId:ownGoalBy,assistName:assist?.name,assistId:assist?.id};
+}
+
 export function generateMatchGoals(
   homeNation: Nation,
   awayNation: Nation,
@@ -442,10 +449,12 @@ export function generateMatchStats(
   goals: GoalEvent[],
   competitionType?: CompetitionType,
   forcedReds?: { home: number; away: number },
-  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[]
+  kicks: PenaltyKick[] = [], suspendedKeys?: Set<string>, minutes = 90, lineups?: MatchLineup[],
+  recordedSheets?: Record<string,Sheet>
 ): MatchStats {
   const diff = effHome - effAway;
-  const shift=lineups?.[0].selection?possessionShift(lineups.map(p=>p.selection?.sheet)):0
+  const sheets=recordedSheets ? [recordedSheets[home.id],recordedSheets[away.id]] : lineups?.map(p=>p.selection?.sheet);
+  const shift=sheets?.[0]?possessionShift(sheets):0;
   const homePossession = Math.max(18,Math.min(82,possessionShare(diff, simulationRandom())+shift));
   const awayPossession = 100 - homePossession;
 
@@ -502,7 +511,7 @@ export function generateMatchStats(
       const minute=1+Math.floor(simulationRandom()*minutes);
       const {name:player,id:playerId}=pickWeightedPlayer(onPitch(plan,minute),kind==='corner'?'ASSISTER':'SCORER');
       if(kind==='saved'){
-        const keeper=plan.selection?onPitch(plans[1-i],minute).find(p=>p.position==='GK'):undefined
+        const keeper=sheets?.[i]?onPitch(plans[1-i],minute).find(p=>p.position==='GK'):undefined
         savedShots.push({minute,teamId:team.id,player,playerId,...keeper?{keeper:keeper.name,keeperId:keeper.id}:{}})
       }
       else incidents.push({minute,teamId:team.id,kind,player,playerId});

@@ -52,6 +52,27 @@ try {
   assert.throws(()=>cmd.applyFixture(first,{mode:'window',maxYear:NaN}),/year/)
   assert.equal(runCommand(first,v=>{simulationRandom();return v}),first)
   const fixture=first.activeTournament.groups[0].matches.find(m=>m.played)
+  for(const score of [[3,1],[0,0]]){
+    const regen=state=>runCommand(state,x=>edits.changeResult(x,fixture.id,{score},true))
+    const report=state=>state.activeTournament.groups[0].matches.find(m=>m.id===fixture.id)
+    const start=regen(first),snapshot=JSON.stringify(start)
+    const next=regen(start),again=regen(next)
+    assert.equal(JSON.stringify(start),snapshot)
+    assert.deepEqual(json(next),json(regen(json(start))))
+    save.validateTimeline(json(again))
+    for(const [prev,current] of [[start,next],[next,again]]){
+      const old=report(prev),m=report(current)
+      assert.deepEqual([m.homeScore,m.awayScore],score)
+      assert.equal(m.goals.length,score[0]+score[1])
+      if(m.goals.length)assert.notDeepEqual(m.goals,old.goals)
+      const table=s=>[s.homePossession,s.homeXg,s.awayXg,s.homeShots,s.awayShots,s.homeCorners,s.awayCorners]
+      assert.notDeepEqual(table(m.stats),table(old.stats))
+      assert.deepEqual(m.stats.lineups,old.stats.lineups)
+      assert.equal(prev.nations,current.nations)
+      assert.equal(edits.changeResult(current,m.id,{score}),current)
+    }
+  }
+  console.log('Repeated fixed-score and goalless regeneration, saved reports and seeded replay passed.')
   const edit=state=>runCommand(state,x=>edits.changeResult(x,fixture.id,{score:[fixture.homeScore?0:1,0]}))
   const changed=edit(first)
   assert.deepEqual(changed,edits.changeResult(first,fixture.id,{score:[fixture.homeScore?0:1,0]}))
