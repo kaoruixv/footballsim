@@ -53,6 +53,7 @@ run(){
 run build npm run build
 if (( failed )); then exit 1; fi
 run public-package npm run test:release
+run club-ui node scripts/clubUi.mjs
 run season-recovery node scripts/seasonRecovery.mjs
 run combined-catalogue node scripts/combinedFullCatalogue.mjs
 run national-shared-session node scripts/combinedNationalSession.mjs

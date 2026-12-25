@@ -54,10 +54,9 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 ## Club Elo UI visibility hotfix · 2026-12-25
 - Base `eea95891`, branch `codex/club-elo-v5-release`. Renamed the public navigation to UEFA coefficients, club tab/search to Club coefficients, retained both actual coefficient tables. Removed Workshop club/mixed rating-ordered lists and explicit rating-sort/pot shortcuts; club pots remain manually assignable. New club Workshop starters retain the selected field but list it alphabetically. Engine, data, national-only ratings and existing save schema untouched.
 - Build, `node scripts/clubUi.mjs` (including new coefficient and Workshop visibility assertions), public package gate and diff check passed. Browser attempt failed at localhost bind EPERM before starting; logs /tmp/club-elo-privacy-{build,ui,package,browser}.log.
-- Run full host QA without --resume before publishing. No deployment authorized or performed. This is UI hiding only: client-side simulation data and backups necessarily still contain ratings; actual access control needs private server-side simulation and a private data repository.
+- Club Elo remains hidden in the public UI; client-side data is not access-controlled.
 
-## Combined full modes · 2026-12-25
-- Private branch codex/combined-full-modes, based on 90eb2e8e. See [combined handoff](COMBINED-FULL-MODES.md). Shared national session and full catalogue; UEFA linked all playable feeders and three competitions. No deployment.
-- Application candidate dfdad68b. Complete release runner attempted on that commit: 12/25 gates passed (build, package, recovery, catalogue, national session, UEFA, both historical audits, provisional/v4/v5 Elo and full pyramid). All 13 other gates blocked before browser assertions by localhost EPERM or Chrome launch/kill EPERM. Receipt: ../qa-club-elo-table/browser-oc4MzA/summary.txt.
-- UEFA linked regression through 2032–33 (15 seasons across both starts), eligible lower-tier cup winner, 469,654 simulated club matches through July 2030. Historical audit kept 15,184 sourced scores unchanged. Full-pyramid Node RSS reached 2,717 MiB; actual device memory remains unverified.
-- Next: from this worktree run bash scripts/clubIntegratedBrowserQa.sh (without --deploy or --resume) on host. New shared national UI path, desktop/mobile rendering and persistence must pass before release.
+## Integrated 1.3.1 release candidate · 2026-12-25
+- Branch `codex/release-131-integrated`; merged combined full modes `a340863d` (host receipt: 25/25 PASS, ../qa-club-elo-table/browser-WCCPU5/summary.txt) with Settings/developer-mode 1.3.1 `bc660e12`. Both source branches unchanged. Remote main verified at ancestor `149bdb60`.
+- Full national interface, domestic cup routes, linked UEFA competitions, club settings, hidden club Elo and local-only developer inspector retained. Duplicate league names are disambiguated by competition code. Version 1.3.1.
+- Full integrated runner (26 gates, adds club SSR UI regression) required; run without --resume. See root STATUS.md for exact candidate and actual QA receipt. No deployment performed.

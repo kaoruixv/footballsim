@@ -24,7 +24,13 @@ try{
  }
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
- for(const label of ['Club competitions','UEFA coefficients','League settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ for(const label of ['Club competitions','UEFA coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ const {ClubSettings}=await server.ssrLoadModule('/src/club/ClubSettings.tsx');
+ const settingsHtml=element(ClubSettings,{timeline,fork(){},change(){}});
+ for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
+ assert(!html.includes('Developer mode: Club Elo inspector'));
+ const {DeveloperElo}=await server.ssrLoadModule('/src/club/DeveloperElo.tsx');
+ assert(element(DeveloperElo,{packs:[pack]}).includes('Developer mode: Club Elo inspector'));
  const {ClubRankings}=await server.ssrLoadModule('/src/club/Coefficients.tsx');
  const coefficients=element(ClubRankings,{packs:[pack],open(){}});
  for(const label of ['UEFA coefficients','Club coefficients','Search club coefficients','UEFA coefficient','Association rankings &amp; access'])assert(coefficients.includes(label),label);

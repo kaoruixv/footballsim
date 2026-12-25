@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.3.0';
+export const CURRENT_APP_VERSION = '1.3.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,13 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Competition logos',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club + National integration',highlights:[
+    {tag:'UI',text:'Club + National now uses the full national football interface, including rankings and maps.'},
+    {tag:'ENGINE',text:'European competitions progress together with domestic leagues and cups supplying eligible qualifiers.'},
+    {tag:'UI',text:'Club football navigation now opens UEFA club and association coefficients. Internal club simulation ratings are not shown in the public interface.'},
+    {tag:'UI',text:'Club settings now group appearance, competition simulation levels and timeline management in one place.'},
+  ]},
+  {version:'1.3.0',date:'Dec 2026',title:'Competition logos',highlights:[
     {tag:'UI',text:'Find leagues and cups by their logos in setup, the season calendar and competition views. Search UCL, UEL or UECL to jump to a European competition.'},
     {tag:'UI',text:'International tournament badges appear in setup, live tournaments and archives.'},
   ]},

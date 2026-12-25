@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {Moon,Palette,Sun,X} from 'lucide-react';
 import {Modal} from './Modal';
 
@@ -72,7 +72,12 @@ try{
 }catch{ /* Browser preferences are optional. */ }
 
 export function ThemeToggle({compact=false}:{compact?:boolean}){
-  const [light,setLight]=useState(()=>document.documentElement.dataset.theme==='light');
+  const [light,setLight]=useState(()=>typeof document!=='undefined'&&document.documentElement.dataset.theme==='light');
+  useEffect(()=>{
+    const sync=()=>setLight(document.documentElement.dataset.theme==='light');
+    window.addEventListener('footballsim-theme-changed',sync);
+    return ()=>window.removeEventListener('footballsim-theme-changed',sync);
+  },[]);
   const [draft,setDraft]=useState<string[]|null>(null);
   const [warning,setWarning]=useState(false);
   const Icon=light?Moon:Sun;
@@ -83,6 +88,7 @@ export function ThemeToggle({compact=false}:{compact?:boolean}){
     stored=colors;
     const theme=document.documentElement.dataset.theme!;
     setLight(theme==='light');
+    window.dispatchEvent(new Event('footballsim-theme-changed'));
     setDraft(null);
     try{
       if(colors) localStorage.setItem(colorsKey,JSON.stringify(colors));

@@ -93,6 +93,14 @@ try {
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
       await page.getByText('Club data snapshot · 1 July 2026 · Verified history only',{exact:true}).waitFor();
       await page.locator('.schedule-row .club-crest img').first().waitFor();
+      await click('Settings');
+      await page.getByRole('heading',{name:'Simulation settings'}).waitFor();
+      await page.getByLabel('Search simulation settings').fill('Premier League');
+      await page.getByRole('group',{name:'Premier League · ENG.1',exact:true}).getByLabel('Premier League simulation level',{exact:true}).waitFor();
+      assert.equal(await page.getByRole('button',{name:/Developer mode/}).count(),0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await click('Season timeline');
+      await page.locator('.schedule-row .club-crest img').first().waitFor();
       if(fullScope){
         const initial=await savedUefaFixtures(page,name);
         assert.equal(initial.date,'2027-01-01');
