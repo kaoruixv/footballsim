@@ -86,9 +86,15 @@ try {
   for(const result of updated.results)for(const game of result.games)
     for(const app of Object.values(game.players?.lineups??{}).flat())
       assert(!app.generated&&!/^(gen_|db_)|\/cover\//.test(app.playerId));
-  const {assertShape}=await load(current,'workshop/schema');
+  const {plan}=await load(current,'workshop/plan');
+  const {catalog}=await load(current,'workshop/sources');
   const foreign=structuredClone(definition);
-  foreign.teams[0].id='c:private';
-  assert.throws(()=>assertShape(foreign),/national teams/);
+  // Mixed templates are public, but an old national save cannot supply clubs.
+  const id='c:0123456789abcdef0123';
+  foreign.teams[0].id=id;
+  const {teams}=catalog(legacy);
+  assert.throws(()=>plan(foreign,teams),/is unavailable. Open its source timeline/);
+  const club={id,name:'Workshop FC',association:'ENG',elo:1500};
+  assert.doesNotThrow(()=>plan(foreign,{...teams,[id]:club}));
   console.log('Managed Workshop resimulation deterministic. Original archive unchanged.');
 } finally {await Promise.all([old.close(),current.close()])}
