@@ -79,7 +79,7 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
     <div className="club-clock-primary">
       <button className="fm-btn fm-btn-primary" disabled={!first||first.date>=lastCombinedDate}
         onClick={()=>first&&advance(day(first.date,1))}><Play size={14}/>Play next matchday{first&&' · '+readable(first.date)}</button>
-      {!combined&&<button className="fm-btn" disabled={!rollover} onClick={rollover}>Next season</button>}
+      <button className="fm-btn" disabled={!rollover||!seasonBoundary||seasonBoundary<=date||seasonBoundary>lastCombinedDate} onClick={rollover}>+1 Season</button>
       <details className="fm-disclosure club-advance-options">
         <summary>Simulate / advance <ChevronDown size={14}/></summary>
         <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -96,12 +96,6 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
         </form>
       </details>
     </div>
-    <form className="flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(allowed)advance(target)}}>
-      <label className="flex flex-wrap items-center gap-2 text-xs font-semibold">Advance to date
-        <input className="fm-control" type="date" min={day(date,1)} max={lastCombinedDate} value={target} required onChange={e=>setTarget(e.target.value)}/>
-      </label>
-      <button className="fm-btn" disabled={!allowed}>Advance calendar</button>
-    </form>
-    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}These calendar controls advance all competitions together. Use Matches to play one competition independently. Play includes the day shown. Advance stops before kickoff.{!combined&&' Next season follows the selected competition.'}</p>
+    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}These calendar controls advance all competitions together. Use Matches to play one competition independently. Play includes the day shown. Advance stops before kickoff. {seasonBoundary&&<>+1 Season advances {combined?'clubs and national teams':'all clubs'} to {readable(seasonBoundary)}.</>}</p>
   </section>
 }

@@ -40,6 +40,10 @@ try{
  const hidden=element(Matches,{edition:{...edition,fixtures:[unknown]},detailed:false,playable:true,act(){}});
  assert(!hidden.includes('Play match')&&!hidden.includes('Edit result')&&hidden.includes('missing results remain unknown'));
  const edited=change(timeline,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:12,ag:0}});validate(edited);
+ const begun=change(edited,{type:'begin'});
+ const playing=element(Competition,{timeline:begun,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
+ assert(playing.includes('+1 Season')&&playing.includes('Play next round'));
+ assert.equal(playing.match(/Advance to date/g).length,1);
  const after=view(edited.snapshot,pack);assert.equal(after.fixtures.find(x=>x.id===f.id).score.hg,12);
  const fake={...f,source:'simulated',score:{hg:1,ag:0},players:{duration:90,lineups:{},goals:[{teamId:f.home,minute:24,scorerName:'Test'}],incidents:[{teamId:f.away,minute:40,kind:'substitution',player:'Off',replacement:'On'}]}};
  const match=replayMatch(fake);assert(match);assert.equal(match.stats,undefined);

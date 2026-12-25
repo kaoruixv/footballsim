@@ -17,7 +17,7 @@ try{
   const api=await server.ssrLoadModule('/src/engine/club/index.ts')
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
-  const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
+  const {baseline,allocation,associationOrder}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
@@ -154,6 +154,20 @@ try{
     const before=performance.now()
     const initial=await open(start,{'UEFA.cl':'background'},seed)
     stats.startMs=Math.round(performance.now()-before)
+    const {clubFormat}=await server.ssrLoadModule('/src/workshop/copies.ts')
+    const {catalog,snapshot}=await server.ssrLoadModule('/src/workshop/sources.ts')
+    const {simulate}=await server.ssrLoadModule('/src/workshop/simulate.ts')
+    const {importTemplate}=await server.ssrLoadModule('/src/workshop/plan.ts')
+    const world={settings:{},nations:{}}
+    const {packs,teams}=catalog(world,initial)
+    const copySource=JSON.stringify(initial)
+    const template=await clubFormat(packs.find(p=>p.code==='ENG.1'),initial)
+    const restored=importTemplate(JSON.stringify(template),teams)
+    const context=snapshot(restored,world,initial)
+    const result=simulate(restored,context)
+    assert.equal(result.results[0].games.length,380)
+    assert.deepEqual(simulate(template,context),result)
+    assert.equal(JSON.stringify(initial),copySource)
     assert(!requests.some(p=>/slices|roster|squad|detail/.test(p)))
     assert.deepEqual(state(initial).options.realRosters,{})
     stats.packs=initial.snapshot.packs.length
@@ -170,7 +184,9 @@ try{
     const preview=api.qualifiedClubs(finished,year+1)
     assert.equal(count(preview.map(a=>a.club)),preview.length)
     if(!january){
-      for(const [i,host] of baseline.entries()){
+      const order=associationOrder(finished.options.coefficientHistory,year+1,0)
+      assert(order.indexOf('POR')<order.indexOf('NED'))
+      for(const [i,host] of order.entries()){
         const plan=allocation(i+1)
         const group=preview.filter(a=>a.association===host)
         assert.equal(group.length,plan.slots.length+1+plan.league.length,host)
@@ -213,7 +229,20 @@ try{
     timed(stats,'replayMs',()=>saves.validate(advanced))
     console.log(JSON.stringify(stats))
     const cutoff=january?'2026-06-30':'2027-01-01'
-    const late=api.create(s.packs,seed,s.settings,{domesticPolicy:'background-v1',historicalCutoff:cutoff,reserve:s.options.reserve})
+    const lateOptions={domesticPolicy:'background-v1',historicalCutoff:cutoff,reserve:s.options.reserve}
+    // The pre-linked policy preserved provisional access for delayed starts.
+    const late=api.create(s.packs,seed,s.settings,{...lateOptions,uefaPolicy:undefined,coefficientHistory:undefined})
+    const linked=api.create(s.packs,seed,s.settings,lateOptions)
+    const blocked=api.apply(linked,{type:'advance',through:(year+1)+'-06-30'})
+    const cl=api.current(blocked,'UEFA.cl')
+    if(!january && cl.entries) auditAccess(blocked,year+1)
+    else {
+      assert(!cl.entries && !cl.fixtures.length)
+      assert(cl.warnings.some(w=>w.includes('Access withheld')))
+      const before=JSON.stringify(linked)
+      assert.throws(()=>api.apply(linked,{type:'advanceSeason',competition:'UEFA.cl',season:api.current(linked,'UEFA.cl').season}),/Unresolved|UEFA access/)
+      assert.equal(JSON.stringify(linked),before)
+    }
     const later=api.apply(late,{type:'advance',through:(year+2)+'-06-30'})
     assert(later.editions.some(e=>e.fixtures.some(f=>f.historicalUnknown)))
     for(const e of later.editions)for(const f of e.fixtures){

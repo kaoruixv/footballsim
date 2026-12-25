@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {createServer} from 'vite'
+
+const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+const original=globalThis.fetch
+const requests=[]
+// Exercise ClubDatabase's release validation, generated packs and roster
+// slicing. Only replace the HTTP transport with the checked-in catalogue.
+globalThis.fetch=async url=>{
+  const path=String(url).split('/clubs/')[1]
+  assert(path&&!path.includes('..'),url)
+  requests.push(path)
+  return new Response(await readFile(new URL('../club-data/'+path,import.meta.url)),{headers:{'Content-Type':'application/json'}})
+}
+try{
+  const api=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const saves=await server.ssrLoadModule('/src/club/saves.ts')
+  const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
+  const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
+  const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
+  const db=new ClubDatabase()
+  const state=t=>t.snapshot.simulation.state
+  const run=(t,action)=>{
+    const job=projectionJob(t,action)
+    return job.restore(saves.change(job.timeline,job.action))
+  }
+  const open=async(start,settings,seed)=>{
+    const packs=await db.load(start,settings)
+    const initial=saves.create('Domestic QA',start,packs,settings,seed,'half-year-v1')
+    return saves.startSimulation(initial,db,true)
+  }
+  const count=list=>new Set(list).size
+  const auditAccess=(s,year)=>{
+    const awards=api.qualifiedClubs(s,year)
+    assert(awards.length)
+    assert.equal(count(awards.map(a=>a.club)),awards.length)
+    assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE']))
+    const known=new Set(s.packs.flatMap(p=>Object.keys(p.clubs)))
+    for(const a of awards){
+      assert(known.has(a.club),JSON.stringify(a))
+      assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
+      assert.equal(a.stage,'access')
+    }
+    const byCompetition=['UEFA.cl','UEFA.el','UEFA.co'].map(c=>awards.filter(a=>a.competition===c).length)
+    return {year,entrants:awards.length,byCompetition,hosts:count(awards.map(a=>a.association)),sources:awards.filter(a=>a.source).length}
+  }
+  function auditHistory(s){
+    let historical=0,simulated=0
+    const source=new Map(s.packs.flatMap(p=>p.results.map(f=>[p.competition+'/'+p.season+'/'+f.id,f])))
+    for(const e of s.editions){
+      assert(!Object.values(e.clubs).some(c=>c.placeholder))
+      for(const f of e.fixtures){
+        assert(!f.players&&!f.detail)
+        if(f.source==='simulated'){assert(f.date>=s.start);simulated++}
+        if(f.source!=='historical')continue
+        const key=e.competition+'/'+e.season+'/'+f.id
+        const r=source.get(key)
+        assert(r,key)
+        assert.deepEqual([f.date,f.home,f.away,f.score.hg,f.score.ag,f.counts],[r.date,r.home,r.away,r.hg,r.ag,r.counts])
+        historical++
+      }
+    }
+    assert.equal(historical,source.size)
+    return {historical,simulated}
+  }
+  function auditSeason(s,year){
+    const summary=api.domesticSeason(s,year)
+    assert.deepEqual(summary.pending,[])
+    const leagues=Object.keys(summary.standings)
+    const clubs=Object.values(summary.standings).flatMap(rows=>rows.map(r=>r.club))
+    assert.equal(count(clubs),clubs.length)
+    for(const [code,rows] of Object.entries(summary.standings)){
+      assert.equal(rows,api.finalStandings(s,code,year))
+      for(const r of rows){
+        assert.equal(r.played,r.won+r.drawn+r.lost)
+        assert.equal(r.gf-r.ga,r.gd)
+      }
+    }
+    let checked=0
+    for(const m of summary.movements){
+      const next=s.editions.find(e=>e.competition===m.target&&parseInt(e.season)===year+1)
+      if(next){
+        assert(next.table?.some(r=>r.club===m.club),JSON.stringify(m))
+        assert(!s.editions.find(e=>e.competition===m.source&&parseInt(e.season)===year+1)?.table?.some(r=>r.club===m.club),JSON.stringify(m))
+        checked++
+      }
+    }
+    return {year,leagues:leagues.length,top:leagues.filter(c=>/^[A-Z]{3}\.1$/.test(c)).length,clubs:clubs.length,
+      cups:Object.keys(summary.winners).length,deferred:summary.deferred.length,movements:summary.movements.length,checked}
+  }
+  for(const start of ['2026-01-01','2026-07-01']){
+    let t=await open(start,{'UEFA.cl':'background'},19)
+    const competition='ENG.1'
+    const command=()=>({type:'advanceSeason',competition,season:api.current(state(t),competition).season})
+    const first=command()
+    const f=api.competitionProgress(api.current(state(t),competition)).ready.at(-1)
+    t=run(t,{type:'edit',competition,match:f.id,score:{hg:9,ag:2}})
+    t=run(t,{...first,type:'simulateCompetition'})
+    t=run(t,{type:'simulateCompetition',competition:'UEFA.co',season:first.season})
+    const allocations=new Set()
+    while(t.date<'2035-07-01'){
+      const before=performance.now()
+      t=run(t,command())
+      const s=state(t),year=parseInt(t.date)
+      const elapsed=Math.round(performance.now()-before)
+      const access=auditAccess(s,year)
+      const season=auditSeason(s,year-1)
+      const awards=api.qualifiedClubs(s,year)
+      allocations.add(baseline.map(host=>awards.filter(a=>a.association===host).length).join(','))
+      const finished=s.editions.filter(e=>e.coefficients)
+      assert.equal(finished.length,year-parseInt(first.season))
+      assert.equal(s.ratingHistory.length,(year-2026)*2+Number(start.endsWith('01-01')))
+      assert.equal(count(s.ratingHistory.map(r=>r.date)),s.ratingHistory.length)
+      assert.equal(s.editions.find(e=>e.competition===competition&&e.season===first.season).fixtures.find(m=>m.id===f.id).score.hg,9)
+      assert.throws(()=>run(t,first),/already advanced/)
+      console.log(start,t.date,elapsed,'ms',Math.round(process.memoryUsage().rss/1048576),'MiB',access.entrants,'entries',season.checked,'moves')
+      if(year===2027){
+        const copy=JSON.parse(JSON.stringify(saves.storageCopy(t)))
+        saves.validate(copy)
+        t=copy
+      }
+    }
+    assert(allocations.size>1)
+    console.log(start,allocations.size,'distinct allocations',auditHistory(state(t)))
+    saves.validate(t)
+  }
+  db.close()
+}finally{globalThis.fetch=original;await server.close()}

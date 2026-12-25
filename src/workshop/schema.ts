@@ -34,6 +34,10 @@ export const omissions = {
   regional:'cross-group matches and playoffs'
 }
 export const copyVersions = {
+  'club-c45.5-real1-background-v1-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.6 Linked seasons with real rosters',
+  'club-c45.5-background-v1-linked-v1-final-parent-v1-played-fixture-v1':'C6.6 Linked seasons',
+  'club-c45.5-real1-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.4 UEFA with real rosters',
+  'club-c45.5-linked-v1-final-parent-v1-played-fixture-v1':'C6.4 UEFA',
   'club-c45.5-real1-background-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.3 Domestic seasons with real rosters',
   'club-c45.5-background-v1-final-parent-v1-played-fixture-v1':'C6.3 Domestic seasons',
   'club-c2.1':'C2', 'club-c3b.1':'C3B', 'club-c4.1':'C4',

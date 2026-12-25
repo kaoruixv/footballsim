@@ -348,6 +348,10 @@ export function history(state: State) {
   return state.editions.filter(e => e.complete && e !== latest.get(e.competition))
 }
 
+export function seasonBoundary(e:Pick<Edition,'season'>) {
+  return (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
+}
+
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
@@ -371,9 +375,39 @@ export function apply(state: State, command: Command, settings: Settings = state
       state.editions.find(x => x.competition === command.competition && x.season === command.season) :
       current(state, command.competition)
     check(e, 'Unknown edition')
+    if (command.type === 'advanceSeason') {
+      check(command.season===e.season,'This season has already advanced')
+      const boundary=seasonBoundary(e)
+      check(boundary>date && boundary<='9998-12-31','Season boundary unavailable')
+      // Use the same dependency-ordered projection as calendar catch-up. Only
+      // publish after checking both the outgoing results and incoming fields.
+      const next=apply(state,{type:'advance',through:day(boundary,-1)},settings)
+      const editions=new Map(next.editions.map(x=>[editionKey(x),x]))
+      check(!next.invalidated.length,'Season advancement would invalidate played matches')
+      for(const old of state.editions){
+        const after=editions.get(editionKey(old))
+        check(after,'Missing edition '+editionKey(old))
+        if(seasonBoundary(old)>date && seasonBoundary(old)<=boundary &&
+          !old.warnings?.includes('No competition definition. Historical records only.')){
+          check(after.complete||after.deferred,'Unresolved results in '+editionKey(old))
+          check(current(next,old.competition).season!==old.season,'Missing next season for '+old.competition)
+        }
+        const scores=new Map(after.fixtures.map(f=>[f.id,f]))
+        for(const f of old.fixtures)if(f.score){
+          const kept=scores.get(f.id)
+          check(kept?.home===f.home&&kept.away===f.away&&JSON.stringify(kept.score)===JSON.stringify(f.score),
+            'Season advancement would change '+matchKey(old,f.id))
+        }
+      }
+      check(current(next,e.competition).season!==e.season,'Next season unavailable')
+      for(const code of ['UEFA.cl','UEFA.el','UEFA.co'])if(options.uefaPolicy&&settings[code]){
+        const incoming=current(next,code)
+        check(incoming.fixtures.length>0,'UEFA access requires completed domestic and European results')
+      }
+      return next
+    }
     if (command.type === 'rollover') {
-      const year = Number(e.season.slice(0, 4))
-      input.date = (year + 1) + (e.season.length === 4 ? '-01-01' : '-07-01')
+      input.date = seasonBoundary(e)
       check(input.date > date, 'Competition cannot progress with the available data')
       const next = project(input,state)
       check(current(next, e.competition).season !== e.season &&

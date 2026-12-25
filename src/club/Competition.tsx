@@ -5,7 +5,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
-import {current as currentEdition,type State} from '../engine/club'
+import {current as currentEdition,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {recentForm} from './recentForm';
@@ -61,6 +61,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
   const invalidated=simulation?.state.invalidated.length??0;
   const linked=useMemo(()=>simulation?[]:Object.keys((t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start)),[simulation,t.settings,t.start]);
   const nextFixture=fixtures?.nextClub;
+  const nextRound=useMemo(()=>simulation?competitionProgress(currentEdition(simulation.state,code)).rounds[0]:undefined,[simulation,code]);
   const combined=!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={t.calendar?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
   const hubView=!['Timeline','National','Rankings','Settings'].includes(tab);
@@ -108,8 +109,8 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?(Number(current.season.slice(0,4))+1)+(current.season.length===4?'-01-01':'-07-01'):undefined}
-      rollover={hasFormat(code,t.start,legacy)?()=>act({type:'rollover',competition:code}):undefined}/>}
+    {simulation&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
+      rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
     {tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
     tab==='Settings'?<section className="fm-panel"><div className="fm-header-bar px-4"><h2 className="font-bold">League settings</h2></div><p className="p-3 text-xs text-muted">Background keeps results and standings. Detailed enables available squad and match reports.</p>{packs.map(p=><div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition}><span>{p.title}</span><DetailLevel entry={p} value={t.settings[p.competition]} change={level=>act({type:'level',level,competition:p.competition})}/></div>)}</section>:
@@ -133,7 +134,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
         <div><h2 className="font-bold text-heading">{pack.title} · {current.season}</h2>
           <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
-        {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button><button className="fm-btn fm-btn-primary" title="Advance all competitions through the next fixture date" onClick={()=>act({type:'advance',through:nextFixture.date})}>Play competition matchday</button></div>}
+        {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
@@ -142,7 +143,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       {tab==='Stats'&&<ClubStats edition={current}/>}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} seasonal={!!simulation?.state.options.eloPolicy} busy={busy}/>}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
       {tab==='Clubs' && <Clubs profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
@@ -287,7 +288,7 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
   </form>;
 }
 
-export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;seasonal?:boolean;busy?:boolean}) {
+export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
   const [editing,setEditing]=useState('');
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
   const [filter,setFilter]=useState('all');

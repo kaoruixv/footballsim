@@ -181,7 +181,7 @@ try {
       background[c]='background'
       packs.push(read('core/'+c))
     }
-    const s=apply(create(packs,19,background,{reserve:read('reserve').clubs}),{type:'advance',through:'2029-06-30'})
+    const s=apply(create(packs,19,background,{domesticPolicy:'background-v1',reserve:read('reserve').clubs}),{type:'advance',through:'2029-06-30'})
     for(const year of [2026,2027,2028]){
       const group=codes.map(c=>s.editions.find(x=>parseInt(x.season)===year && x.competition===c))
       assert(group.every(e=>e.complete))

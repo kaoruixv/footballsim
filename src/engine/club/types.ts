@@ -73,6 +73,7 @@ export type Command =
   | { type:'simulateQualifying'; competition:string; season:string }
   | { type:'simulateCompetition'; competition:string; season:string }
   | { type: 'advance'; through: string }
+  | { type: 'advanceSeason'; competition: string; season: string }
   | { type: 'rollover'; competition: string }
 
 export type MatchOptions = { extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }

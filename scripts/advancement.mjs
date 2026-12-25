@@ -38,7 +38,7 @@ for(let year=1904;year<=2100;year++)for(const [idx,type] of types.entries()){
         assert.equal(total('onField'),records.filter(v=>!v.awardedScore).length*2)
         assert.equal(total('gf'),records.reduce((n,v)=>n+v.homeScore+v.awayScore,0))
         assert.equal(total('gf'),total('ga'))
-        assert.equal(topScorers.reduce((n,r)=>n+r.goals,0),records.reduce((n,v)=>n+(v.awardedScore?0:v.goals?.filter(g=>!g.isOwnGoal).length??0),0))
+        assert.equal(topScorers.reduce((n,r)=>n+r.goals,0),records.reduce((n,v)=>n+(v.awardedScore?0:v.goals?.filter(g=>!g.teamOnly&&!g.isOwnGoal).length??0),0))
         for(const row of teamStats){
           assert(row.shotSamples<=row.onField && row.possessionSamples<=row.onField && row.xgSamples<=row.onField)
           assert.equal(row.avgPossession==null,row.possessionSamples===0)

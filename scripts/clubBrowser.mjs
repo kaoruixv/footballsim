@@ -119,8 +119,35 @@ try {
     await p.getByRole('button',{name:'Play match',exact:true}).first().waitFor();
     await fits();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
-    await click('Next season');
+    // Drop the completed projection before the UI can commit it. A reload
+    // must recover revision 5 with the same date and explicit results.
+    await p.evaluate(()=>{
+      window.Worker=class extends Worker{
+        constructor(...args){
+          super(...args);
+          this.addEventListener('message',event=>{
+            if(event.data?.timeline?.date==='2026-07-01'){
+              event.stopImmediatePropagation();
+              window.pendingSeason=true;
+            }
+          });
+        }
+      };
+    });
+    await click('+1 Season');
+    await p.waitForFunction(()=>window.pendingSeason);
+    await p.reload();
+    await click('Clubs');
+    await p.getByText(/^Continue a timeline/).click();
+    await click(/^Alternative/);
+    await p.getByText('Saved · Revision 5').waitFor();
+    await p.getByText('2026-01-01 · Club football',{exact:true}).waitFor();
+    await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
+    await click('Matches');
+    await p.getByText('Competition complete',{exact:true}).waitFor();
+    await click('+1 Season');
     await p.getByText('Saved · Revision 6').waitFor();
+    await p.getByText('2026-07-01 · Club football',{exact:true}).waitFor();
     await click('History');
     await click(/^2025-26/);
     // Only ENG.1 and ENG.2 were picked. The linked third division
@@ -129,7 +156,7 @@ try {
     await click('History');
     await click(/^2025-26/);
     await p.getByLabel('Match filter').waitFor();
-    await p.getByText(/· simulated/).first().waitFor();
+    await p.locator('.club-fixture-tile').getByText('simulated',{exact:true}).first().waitFor();
     await p.getByRole('button',{name:'Edit result',exact:true}).first().waitFor();
     assert(!requests.some(url=>url.includes('/slices/')||url.includes('/real-rosters/')));
     await p.getByText('Saved · Revision 6').waitFor();
@@ -151,7 +178,7 @@ try {
     await click('Start simulation');
     await click('Table');
     await p.getByRole('heading',{name:/DFB-Pokal/}).waitFor();
-    await click('Next season');
+    await click('+1 Season');
     await p.getByRole('heading',{name:/DFB-Pokal · 2027-28/}).waitFor();
     await click('History');
     await click(/^2026-27/);
