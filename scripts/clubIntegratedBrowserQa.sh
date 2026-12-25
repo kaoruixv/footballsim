@@ -13,19 +13,10 @@ for arg in "$@"; do
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
-# The exact host receipt from the failed full-save gate. Reuse only suites
-# unaffected by the narrowly scoped FastForward protocol repair.
-prior=4d00db5abc2079825e52f3baf94d6bb146177131
-receipt="$PWD/../qa-club-elo-table/browser-mHnHmz"
+# This is a different simulation policy; prior receipts are not reusable.
 if (( resume )); then
-  git merge-base --is-ancestor "$prior" "$candidate"
-  test -r "$receipt/summary.txt"
-  while IFS= read -r path; do
-    case "$path" in
-      src/components/FastForward.tsx|src/engine/advance.worker.ts|scripts/saveBrowser.mjs|scripts/seasonRecovery.mjs|scripts/clubIntegratedBrowserQa.sh|STATUS.md) ;;
-      *) echo "Unexpected change since receipt: $path. Run full QA without --resume." >&2; exit 1 ;;
-    esac
-  done < <(git diff --name-only "$prior" "$candidate")
+  echo 'New reserve and Elo policies require full QA; omit --resume.' >&2
+  exit 1
 fi
 if [[ -n "$(git status --porcelain)" ]]; then
   echo 'Working tree is not clean. Refusing to test or deploy.' >&2
@@ -61,35 +52,19 @@ run uefa-linked node scripts/clubUefa.mjs
 run historical-club node scripts/allHistoricalClubFixtures.mjs
 run historical-national node scripts/strictHistoricalFixtures.mjs
 run elo-provisional node scripts/clubEloProvisional.mjs
+run club-reserve-rules node scripts/clubReserveRules.mjs
+run elo-v6-replay node scripts/clubEloV2.mjs half-year-v6
 run elo-v5-replay node scripts/clubEloV2.mjs half-year-v5
 run elo-v4-replay node scripts/clubEloV2.mjs half-year-v4
 run elo-save-archive node scripts/clubEloArchiveBrowser.mjs
+run elo-v6-full-pyramid node scripts/clubAdvance.mjs half-year-v6 2030-07-01
 run elo-v5-full-pyramid node scripts/clubAdvance.mjs half-year-v5 2030-07-01
-reuse_or_run(){
-  local name=$1
-  shift
-  if (( resume )) && grep -Fxq "PASS $name" "$receipt/summary.txt" && [[ -s "$receipt/$name.log" ]]; then
-    echo "REUSED PASS $name ($prior · $receipt)" | tee -a "$logs/summary.txt"
-  else
-    run "$name" "$@"
-  fi
-}
-if (( resume )); then
-  # The worker source changes are type-only. Verify the emitted worker
-  # is identical before relying on prior worker/competition QA.
-  old_worker=$(grep -oE 'dist/assets/timeline\.worker-[^[:space:]]+\.js' "$receipt/build.log" | head -1)
-  new_worker=$(grep -oE 'dist/assets/timeline\.worker-[^[:space:]]+\.js' "$logs/build.log" | head -1)
-  if [[ -z "$old_worker" || "$old_worker" != "$new_worker" || ! -f "$new_worker" ]]; then
-    echo 'Worker output changed; run full QA without --resume.' >&2
-    exit 1
-  fi
-fi
 for suite in clubUiBrowser clubBrowser combinedCalendarBrowser; do
-  reuse_or_run "$suite" node "scripts/$suite.mjs"
+  run "$suite" node "scripts/$suite.mjs"
 done
-reuse_or_run combined-full node scripts/combinedCalendarBrowser.mjs --full-scope
+run combined-full node scripts/combinedCalendarBrowser.mjs --full-scope
 for suite in international:browser national:browser timelines:browser 5c:public worker; do
-  reuse_or_run "${suite//:/-}" npm run "test:$suite"
+  run "${suite//:/-}" npm run "test:$suite"
 done
 run mobile npm run test:mobile
 run performance npm run test:performance

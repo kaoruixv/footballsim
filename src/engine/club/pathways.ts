@@ -3,6 +3,7 @@ import { clubRanks, rolling, type SeasonScores } from './coefficients'
 import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
+import {reserveRulesEnabled,reserveTeam} from './reserveRules'
 import type { Edition } from './types'
 
 // Effective 2026/27 association order with suspended Russia removed.
@@ -78,7 +79,7 @@ export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:stri
   const teams=new Map<string,string[]>()
   const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
   const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
-    senior(clubs[id],true,cal.c453) && !cal.input.options.reserveParents?.[id] &&
+    (reserveRulesEnabled(cal.input.options)?!reserveTeam(clubs[id],cal.input.options):senior(clubs[id],true,cal.c453)) && !cal.input.options.reserveParents?.[id] &&
     !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])

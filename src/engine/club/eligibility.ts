@@ -1,5 +1,6 @@
 import type { Calendar } from './calendar'
 import type { Club, Edition } from './types'
+import {reserveRulesEnabled,reserveTeam,reserveOwner,reservePromotion} from './reserveRules'
 
 // Association-specific C0.5 aliases. Never interpret the II in Willem II,
 // or the initial digits of a founding year, as a reserve suffix.
@@ -27,6 +28,7 @@ export function senior(c: Club, modern=false, expanded=false) {
 export function parent(cal:Calendar,id:string) {
   const mapped=cal.input.options.reserveParents?.[id]
   if (mapped) return mapped
+  if(reserveRulesEnabled(cal.input.options))return reserveOwner(cal,id)
   const club=cal.clubs[id]
   if(cal.c45 && club.name==='Deportivo Fabril') return Object.values(cal.clubs).find(c=>c.name==='RCD La Coruña')?.id
   if(cal.c453 && secondTeam(club)) {
@@ -52,6 +54,10 @@ export function promotable(cal:Calendar,e:Edition,id:string,to:string,fields?:Ma
   if(cal.c45) {
     const admin=cal.regulation(e.competition,e.season)
     if(admin?.excluded?.includes(id)||admin?.forceDown?.includes(id)) return false
+  }
+  if(reserveRulesEnabled(cal.input.options)) {
+    if(!reserveTeam(e.clubs[id],cal.input.options))return true
+    return reservePromotion(cal,e,id,to,fields)
   }
   if(cal.c453 && secondTeam(e.clubs[id])) {
     if(!fields || !['POL.2','GEO.2','GEO.3'].includes(to)) return false

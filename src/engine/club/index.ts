@@ -13,6 +13,7 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import {reserveRulesEnabled} from './reserveRules'
 import { allocations, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import { unique } from './formats'
@@ -75,7 +76,7 @@ function checkSettings(packs: Pack[], settings: Settings) {
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
@@ -195,7 +196,11 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
       for (const p of packs) {
         const code = p.competition, rule = rules[code], ids = fields.get(code)
         if (rule?.calendar !== calendar || !ids?.length) continue
-        const e = league(cal, code, p.title, ids, y, rule, first ? p : undefined)
+        const vacant=reserveRulesEnabled(options)&&!first&&
+          (code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3')&&
+          !!rule.size&&ids.length!==rule.size&&ids.length>=2
+        const e = league(cal, code, p.title, ids, y, vacant?{...rule,size:ids.length}:rule, first ? p : undefined)
+        if(vacant)warning(e,'Adjusted league field: reserve replacement unavailable in the database.')
         leagues.set(code, e)
       }
       if (cal.c45 && summer) latvianFinals(cal,leagues)
@@ -328,7 +333,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
   // Moderate short-term match variance for the new policy; persisted with the save.
-  if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5')&&options.chaos===undefined)options={...options,chaos:55}
+  if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
     ['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]))
     options={uefaPolicy:'linked-v1',coefficientHistory:startingHistory(packs[0].start),...options}

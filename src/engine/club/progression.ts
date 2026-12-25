@@ -5,6 +5,8 @@ import type { Edition, LeagueRule, Promotion } from './types'
 
 import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
+import {dutchReserveExchange} from './dutchReserves'
+import {minimumReserveTier,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
@@ -126,6 +128,12 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
 // In a challenge the bracket winner still has to beat a higher-tier club.
 // A ladder gives the best league finisher the last bye (France, Norway,
 // Scottish Championship). No interdivision tie runs without its opponent.
+// A reserve which could legally move up needs the final parent location,
+// not the order in which the user happened to simulate competitions.
+function pendingReserveEligibility(cal:Calendar,e:Edition,to:string) {
+  return reserveRulesEnabled(cal.input.options)&&e.competition!=='LTU.4'&&
+    e.table!.some(r=>reserveTeam(e.clubs[r.club],cal.input.options)&&reserveTierAllowed(e.clubs[r.club],to,cal.input.options))
+}
 export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string, fields?:Map<string,string[]>) {
   const route = rule.promotion
   if (!route) return true
@@ -139,6 +147,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     e.promoted=[]
     return true
   }
+  if(!fields&&pendingReserveEligibility(cal,e,route.to)){e.promoted=[];return true}
   const { automatic: n, playoff, ladder, ladderLegs = 1 } = route
   if(cal.c45 && e.competition==='LTU.4' && route.to==='LTU.3') {
     const admitted=new Set<string>()
@@ -237,7 +246,29 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         continue
       }
     }
-    if(cal.c453 && feeders.length===1 && ['GEO.3','GEO.4','POL.3'].includes(feeder.competition)) {
+    const pendingReserve=feeders.filter(g=>pendingReserveEligibility(cal,g,target))
+    if(pendingReserve.length) {
+      const parentUnsettled=pendingReserve.some(g=>g.table!.some(r=>{
+        if(!reserveTeam(g.clubs[r.club],cal.input.options))return false
+        const owner=parent(cal,r.club)
+        if(!owner)return false
+        const location=[...fields].find(([code,ids])=>code.startsWith(g.competition.slice(0,4))&&ids.includes(owner))
+        if(!location||tierNumber(location[0])>tierNumber(target))return false
+        const ownerLeague=leagues.get(location[0])
+        if(ownerLeague&&!ownerLeague.complete&&!ownerLeague.deferred)return true
+        const upper=rules[location[0]]?.promotion?.to
+        return !!upper&&!!leagues.get(upper)&&!leagues.get(upper)!.complete&&!leagues.get(upper)!.deferred
+      }))
+      if(parentUnsettled){for(const g of feeders)g.complete=false;continue}
+      let pending=false
+      for(const g of pendingReserve) {
+        const rule=rules[g.competition]
+        const close=(rule.calendar==='summer'?year:year+1)+'-'+(rule.closes??(rule.calendar==='summer'?'11-05':'05-01'))
+        if(!promotion(cal,g,rule,day(close,4),fields)){g.complete=false;pending=true}
+      }
+      if(pending)continue
+    }
+    if(cal.c453 && feeders.length===1 && ['GEO.3','GEO.4','POL.3'].includes(feeder.competition) && !pendingReserve.includes(feeder)) {
       const rule=rules[feeder.competition]
       const close=(rule.calendar==='summer'?year:year+1)+'-'+(rule.closes??(rule.calendar==='summer'?'11-05':'05-01'))
       if(!upper.complete || !promotion(cal,feeder,rule,day(close,4),fields)) {
@@ -247,7 +278,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
     const bottom = upper.table!.map(r => r.club).reverse()
     if (modern) {
-      const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target)
+      const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {
         const n=rules[g.competition].promotion!.automatic
         g.promoted=g.table!.filter(r=>allowed(g,r.club)).slice(0,n).map(r=>r.club)
@@ -263,7 +294,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         const incoming=fields.get(target)!
         const forced=new Set(bottom.filter(id=>{
           const owner=parent(cal,id)
-          return owner && incoming.includes(owner)
+          if(!owner)return false
+          if(reserveRulesEnabled(cal.input.options)) {
+            const division=[...fields].find(([code,ids])=>code.startsWith(target.slice(0,4))&&ids.includes(owner))
+            const min=division?minimumReserveTier(target.slice(0,3),tierNumber(division[0]),/\bIII\b/.test(cal.clubs[id].name)):undefined
+            if(min!==undefined&&tierNumber(target)<min)return true
+          }
+          return incoming.includes(owner)
         }))
         if(cal.c45) {
           for(const id of cal.regulation(target,upper.season)?.forceDown??[]) {
@@ -272,7 +309,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           }
           if(forced.size>feeders.reduce((n,g)=>n+g.promoted!.length-(rules[g.competition].promotion!.expansion??0),0))
             warning(upper,'Forced relegations exceed available feeder vacancies.')
-          if(target==='GER.3' && forced.size) warning(upper,'German reserve demotion stops at the lowest loaded tier. Oberliga unavailable.')
+          if(target==='GER.3' && forced.size && !reserveRulesEnabled(cal.input.options)) warning(upper,'German reserve demotion stops at the lowest loaded tier. Oberliga unavailable.')
         }
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
       }
@@ -350,6 +387,29 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   if(cal.c45) englishPyramid(cal,leagues,fields)
+  if(reserveRulesEnabled(cal.input.options)) {
+    dutchReserveExchange(cal,leagues,fields,sizes)
+    // Oberliga is not in C0.18. Record the mandated real destination
+    // and leave a vacancy rather than placing the reserve illegally in
+    // Regionalliga or inventing a replacement club from an unknown tier.
+    for(const [code,ids] of fields)if((code==='GER.3'||code.startsWith('GER.4.'))&&leagues.get(code)?.complete) {
+      const illegal=ids.filter(id=>{
+        const owner=parent(cal,id)
+        if(!owner)return false
+        const location=[...fields].find(([league,members])=>league.startsWith('GER.')&&members.includes(owner)&&leagues.get(league)?.complete)
+        return !!location&&(minimumReserveTier('GER',tierNumber(location[0]))??0)>tierNumber(code)
+      })
+      if(!illegal.length)continue
+      for(const id of illegal){
+        const prior=[...leagues.values()].flatMap(e=>e.movements).find(m=>m.club===id&&m.kind==='relegation'&&m.target===code)
+        if(prior)prior.target='GER.5'
+        else leagues.get(code)!.movements.push({club:id,kind:'relegation',target:'GER.5'})
+      }
+      fields.set(code,ids.filter(id=>!illegal.includes(id)))
+      sizes.set(code,sizes.get(code)!-illegal.length)
+      warning(leagues.get(code)!,'Reserve relegated to Oberliga; its unmodelled replacement leaves a league vacancy.')
+    }
+  }
   unique([...fields.values()].flat(), 'domestic pyramid')
   for (const [code, e] of leagues) if (e.table) check(fields.get(code)!.length === sizes.get(code), 'Unbalanced exchange')
   return fields

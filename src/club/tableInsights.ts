@@ -1,3 +1,4 @@
+import {reserveRulesEnabled,reserveTeam,reserveTierAllowed} from '../engine/club/reserveRules'
 import {rolling, type SeasonScores} from '../engine/club/coefficients'
 import {startingHistory} from '../engine/club/uefaHistory'
 import {allocation, associationOrder} from '../engine/club/pathways'
@@ -143,7 +144,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       const plan=access.modern?allocation(access.rank!):allocations[host]
       if(plan){
         const slots='slots' in plan?plan.slots:plan.champions
-        const eligible=e.table.filter(r=>e.clubs[r.club]?.association===host&&!state?.options.reserveParents?.[r.club]&&!state?.options.regulations?.['UEFA/'+(year+1)+'-'+String(year+2).slice(-2)]?.excluded?.includes(r.club))
+        const eligible=e.table.filter(r=>e.clubs[r.club]?.association===host&&(!state||!reserveRulesEnabled(state.options)||!reserveTeam(e.clubs[r.club],state.options))&&!state?.options.reserveParents?.[r.club]&&!state?.options.regulations?.['UEFA/'+(year+1)+'-'+String(year+2).slice(-2)]?.excluded?.includes(r.club))
         ;[...slots,...plan.league].forEach((slot,i)=>{if(eligible[i])put(eligible[i].club,europeanMark(slot,true))})
       }
     }
@@ -157,7 +158,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const simple=(r:typeof rules[string]['promotion'])=>r&&!r.combined&&!r.challenge&&!r.challenges&&!r.includeIncumbent&&!r.expansion&&!r.periods
     const route=rules[e.competition]?.promotion
     if(simple(route)&&available.includes(route!.to)){
-      e.table.slice(0,route!.automatic).forEach(r=>put(r.club,{label:'P',title:'Provisional automatic promotion position',kind:'up',provisional:true}))
+      e.table.filter(r=>!state||!reserveRulesEnabled(state.options)||reserveTierAllowed(e.clubs[r.club],route!.to,state.options)).slice(0,route!.automatic).forEach(r=>put(r.club,{label:'P',title:'Provisional automatic promotion position',kind:'up',provisional:true}))
     }
     if(feeders.length===1&&simple(rules[feeders[0]]?.promotion)){
       const r=rules[feeders[0]].promotion!

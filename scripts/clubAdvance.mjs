@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 
 const policy=process.argv[2]??'half-year-v1'
 const through=process.argv[3]??'2035-07-01'
-assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5'].includes(policy))
+assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(policy))
 assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch

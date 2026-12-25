@@ -1,0 +1,135 @@
+import type { Club, Options, Edition } from './types'
+import type { Calendar } from './calendar'
+
+// The 2026 association rules are separate from the rank/points system.
+// A missing entry means no newly inferred reserve promotion (legacy
+// federation-specific exchanges remain authoritative).
+const ceilings:Record<string,number> = {
+  GER:3, ESP:2, ITA:2, POR:2, AUT:2, BEL:2, NED:2, CZE:2,
+  FRA:4, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2,
+}
+export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'
+const brand:Record<string,string> = {
+  'Real Madrid Castilla':'Real Madrid','RC Celta Fortuna':'RC Celta Vigo',
+  'Bilbao Athletic':'Athletic Club Bilbao','Betis Deportivo (Sevilla)':'Real Betis',
+  'Betis Deportivo':'Real Betis','Deportivo Fabril':'RCD La Coruña',
+  'Atlético de Madrid B':'Atlético Madrid','CA Osasuna B (Pamplona)':'CA Osasuna',
+  'Osasuna B':'CA Osasuna','Racing B':'Real Racing Santander','Espanyol B':'RCD Espanyol',
+  'Alavés B':'Deportivo Alavés','Girona B':'Girona FC','Elche B':'Elche CF',
+  'Getafe B':'Getafe CF','Las Palmas B':'UD Las Palmas',
+  'Bayern Munich II':'Bayern München','Bayern Munchen B':'Bayern München',
+  'TSG Hoffenheim II':'TSG 1899 Hoffenheim','B. MGladbach B':'Bor. Mönchengladbach',
+  'Borussia Mönchengladbach II':'Bor. Mönchengladbach','E. Frankfurt B':'Eintracht Frankfurt',
+  'HSV B':'Hamburger SV','Koln B':'1. FC Köln','Freiburg B':'SC Freiburg',
+  'Dortmund B':'Borussia Dortmund','Kaiserslautern B':'1. FC Kaiserslautern',
+  'Paderborn B':'SC Paderborn 07','SC Paderborn II':'SC Paderborn 07',
+  'Mainz 05 B':'1. FSV Mainz 05','Magdeburg B':'1. FC Magdeburg',
+  'Juventus NG':'Juventus','Atalanta B':'Atalanta Bergamo','Inter U23':'FC Internazionale Milano',
+  'Jong Ajax':'Ajax Amsterdam','Jong PSV':'PSV Eindhoven','Jong FC Utrecht':'FC Utrecht',
+  'Jong Sparta':'Sparta Rotterdam','Jong Sparta Rotterdam':'Sparta Rotterdam',
+  'Jong Almere City FC':'Almere City FC','Almere City B':'Almere City FC',
+  'Club Brugge NXT':'Club Brugge','Club NXT (Brugge)':'Club Brugge',
+  'RSCA Futures (Brussel)':'RSC Anderlecht','Anderlecht U23':'RSC Anderlecht',
+  'Jong Gent':'KAA Gent','Jong KAA Gent':'KAA Gent','Jong Genk':'KRC Genk','Jong KRC Genk':'KRC Genk',
+  'Young Violets Austria Wien':'FK Austria Wien','Sturm Graz B':'SK Sturm Graz',
+  'Austria Wien B':'FK Austria Wien','Rapid Wien B':'SK Rapid Wien',
+  'FC do Porto B':'FC Porto','Sporting de Braga B':'SC Braga',
+  'Vitória SC (Guimarães) B':'Vitória de Guimarães','Vitória S.C. B':'Vitória de Guimarães',
+  'Slavia Prague B':'SK Slavia Praha','Banik Ostrava B':'FC Baník Ostrava',
+  'FC Viktoria Plzeň B':'Viktoria Plzeň','Bohemians Praha 1905 B':'FC Bohemians 1905 Praha',
+  'Klubi 04':'HJK Helsinki','SJK Akatemia':'SJK Seinäjoki','SJK Akatemia/2':'SJK Seinäjoki',
+  'KuPS Akatemia':'KuPS Kuopio','VPS Akatemia':'Vaasan Palloseura','FC Inter/2':'FC Inter Turku','Ilves/2':'FC Ilves',
+  'Slask Wroclaw II':'WKS Śląsk Wrocław','Śląsk II Wrocław':'WKS Śląsk Wrocław',
+  'Legia II':'Legia Warszawa','Legia Warsaw II':'Legia Warszawa','ŁKS II Łódź':'ŁKS Łódź',
+  'Lech Poznań II':'KKS Lech Poznań','Cracovia II':'KS Cracovia',
+  'Olympiakos B':'Olympiacos Piraeus FC','PAOK B':'PAOK FC','Asteras Tripolis B':'Asteras Tripolis FC',
+  'FC Basel 1893 U-21':'FC Basel','FC St. Gallen 1879 U-21':'FC St. Gallen',
+  'Grasshopper Club ZH U-21':'Grasshoppers Zürich','FK DAC 1904 Dunajská Streda B':'FC DAC 1904',
+  'MFK Dukla Banská Bystrica B':'Dukla Banská Bystrica',
+  'Eibar B':'SD Eibar','Castellon B':'CD Castellón','Almería B':'UD Almería',
+  'Tenerife B':'CD Tenerife','Albacete B':'Albacete Balompié',
+  'SK Dynamo Č. Budějovice B':'SK Dynamo České Budějovice',
+  'Levadia U19 (Tallinn)':'FC Levadia Tallinn','Flora U19 (Tallinn)':'FC Flora Tallinn',
+  'Flora U18 (Tallinn)':'FC Flora Tallinn','Welco II (Tartu)':'Welco (Tartu)',
+  'Paide LM U21':'Paide Linnameeskond','Paide LM III':'Paide Linnameeskond',
+  'Tulevik U21 (Viljandi)':'JK Tulevik Viljandi','Kalev U21 (Tartu)':'Kalev (Tartu)',
+  'Kalev III (Tallinn)':'Kalev Tallinn','Vaprus U19 (Pärnu)':'Pärnu JK Vaprus',
+  'WIT Georgia-2 (Tbilisi)':'WIT Georgia (Tbilisi)','Lokomotivi-2 (Tbilisi)':'Lokomotivi (Tbilisi)',
+  'Aragvi-2 (Dusheti)':'Aragvi (Dusheti)','Merani-2 (Martvili)':'Merani (Martvili)',
+  'Žalgiris B (Vilnius)':'VMFD Žalgiris','Žalgiris B (Kaunas)':'FK Kauno Žalgiris',
+  'Dainava B (Alytus)':'Dainava (Alytus)','Neptūnas B (Klaipėda)':'Neptūnas (Klaipėda)',
+  'Minija B (Kretinga)':'Minija (Kretinga)','Babrungas B (Plungė)':'Babrungas (Plungė)',
+  'Atmosfera B (Mažeikiai)':'Atmosfera (Mažeikiai)',
+  'Iberia 1999-2 (Tbilisi)':'FC Iberia 1999 Tbilisi','Dinamo-2 (Tbilisi)':'FC Dinamo Tbilisi',
+  'Gagra GU-2 (Tbilisi)':'Gagra GU','Samgurali-2 (Cqaltubo)':'FC Samgurali',
+  'Torpedo-2 (Kutaisi)':'FC Torpedo Kutaisi','Kolxeti-2 (Photi)':'Kolxeti 1913 (Photi)',
+  'Flora U21 (Tallinn)':'FC Flora Tallinn','Levadia U21 (Tallinn)':'FC Levadia Tallinn',
+  'Nõmme United U21 (Tallinn)':'FC Nõmme United','Nõmme Kalju U21 (Tallinn)':'JK Nõmme Kalju',
+  'Kalev U21 (Tallinn)':'Kalev Tallinn','Trans U21 (Narva)':'JK Trans Narva',
+  'Tammeka U21 (Tartu)':'JK Tammeka Tartu','Vaprus U21 (Pärnu)':'Pärnu JK Vaprus',
+
+}
+export function reserveTeam(c:Club|undefined, options?:Options) {
+  if(!c)return false
+  if(options?.reserveParents?.[c.id])return true
+  // Willem II and similar founding names are not reserve suffixes.
+  if(c.association==='NED'&&/^Willem II(?: Tilburg)?$/i.test(c.name))return false
+  return Object.hasOwn(brand,c.name)||/^Jong /i.test(c.name)||
+    /(?:\b(?:B|II|III|U-?2[013]|U-?19|U-?18|NXT|Futures|Akatemia|NG)|\/2)(?: \([^)]*\))?$/i.test(c.name)||
+    (['BLR','ARM','GEO','KAZ','UKR','LVA','MDA'].includes(c.association)&&/-2(?: |$|\/)/.test(c.name))||
+    (c.association==='ARM'&&c.name==='Pyunik Academy (Yerevan)')
+}
+function norm(name:string) {
+  return name.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+    .replace(/\b(?:fc|fk|cf|sc|sv|sk|ks|jk|tsg|vfb|vfl|spvgg|1|1899)\b/g,'')
+    .replace(/[^a-z0-9]/g,'')
+}
+const ownerCache=new WeakMap<Calendar,Map<string,string|undefined>>()
+export function reserveOwner(cal:Calendar,id:string) {
+  const explicit=cal.input.options.reserveParents?.[id]
+  if(explicit)return explicit
+  const club=cal.clubs[id]
+  if(!reserveTeam(club,cal.input.options))return
+  let cache=ownerCache.get(cal)
+  if(!cache){cache=new Map();ownerCache.set(cal,cache)}
+  if(cache.has(id))return cache.get(id)
+  const raw=brand[club.name]??club.name.replace(/ \([^)]*\)$/,'')
+    .replace(/(?:\s+(?:II|III|B|U-?2[013]|U-?19|U-?18|NG|Akatemia)|-2|\/2)$/i,'').replace(/^Jong /i,'')
+  const key=norm(raw)
+  const matches=Object.values(cal.clubs).filter(c=>c.id!==id&&c.association===club.association&&
+    !reserveTeam(c,cal.input.options)&&norm(c.name)===key)
+  // Prefer the actual competition ID if duplicate source aliases exist.
+  const active=matches.filter(c=>cal.input.packs.some(p=>p.tier!==null&&Object.hasOwn(p.clubs,c.id)))
+  const owner=active.length===1?active[0].id:matches.length===1?matches[0].id:undefined
+  cache.set(id,owner)
+  return owner
+}
+export const tierNumber=(code:string)=>Number(code.split('.')[1])
+export function reserveTierAllowed(c:Club,to:string,options?:Options) {
+  if(!reserveTeam(c,options))return true
+  const limit=ceilings[c.association]
+  return !!limit&&tierNumber(to)>=limit&&to.startsWith(c.association+'.')
+}
+export function minimumReserveTier(association:string,ownerTier:number,third=false) {
+  const limit=ceilings[association]
+  if(!limit)return undefined
+  // German third-tier first teams cannot field a reserve in Regionalliga.
+  const ceiling=association==='GER'&&ownerTier===3?5:limit
+  return Math.max(ceiling,ownerTier+(third?2:1))
+}
+export function reservePromotion(cal:Calendar,e:Edition,id:string,to:string,fields?:Map<string,string[]>) {
+  const club=e.clubs[id]
+  if(!reserveTeam(club,cal.input.options))return true
+  if(!reserveTierAllowed(club,to,cal.input.options))return false
+  const owner=reserveOwner(cal,id)
+  if(!owner)return false
+  const a=club.association
+  const locations=fields?[...fields]:cal.editions.filter(g=>g.season===e.season&&g.table).map(g=>[g.competition,g.table!.map(r=>r.club)] as const)
+  const location=locations.find(([code,ids])=>code.startsWith(a+'.')&&Number.isInteger(tierNumber(code))&&ids.includes(owner))
+  if(!location)return false
+  const min=minimumReserveTier(a,tierNumber(location[0]),/\bIII\b/.test(club.name))
+  // French N2 admission requires a separately verified training licence;
+  // do not grant it from affiliation alone.
+  if(a==='FRA')return false
+  return min!==undefined&&tierNumber(to)>=min
+}
