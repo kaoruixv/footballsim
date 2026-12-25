@@ -1,4 +1,4 @@
-import type { Club, Edition } from './types'
+import type { Club, Edition, State } from './types'
 import type { RankingList } from './draw'
 
 export type SeasonScores = { year:number; clubs:RankingList; associations:RankingList }
@@ -10,10 +10,14 @@ export function placeBonus(code:string, rank:number) {
 
 // Annex D. A transferred club only counts once in the divisor. Match
 // points in the knockout play-offs count for associations alone.
-export function seasonScores(year:number, editions:Edition[]): SeasonScores {
-  const clubs:RankingList = {}, associations:RankingList = {}
+export function seasonScores(year:number, editions:Edition[], opening?:typeof import('./uefaHistory').januaryOpening): SeasonScores {
+  const clubs:RankingList = {...opening?.eliminated}, associations:RankingList = {}
+  for(const [host,[,points]] of Object.entries(opening?.qualifying??{})) associations[host]=points
   const members = new Map<string,Set<string>>()
-  for (const e of editions) {
+  // A projection can replace an earlier revision of an edition. One
+  // authoritative revision per competition participates in settlement.
+  const latest=new Map(editions.map(e=>[e.competition,e]))
+  for (const e of latest.values()) {
     const code = e.competition
     const bonus = code==='UEFA.cl'?1.5:code==='UEFA.el'?1:.5
     const league:RankingList = {}
@@ -43,12 +47,29 @@ export function seasonScores(year:number, editions:Edition[]): SeasonScores {
     const floor = code==='UEFA.el'?3:code==='UEFA.co'?2.5:0
     for (const [id,total] of Object.entries(league)) add(id,0,Math.max(0,floor-total))
   }
-  for (const [host,ids] of members) associations[host]=truncate(associations[host]/ids.size)
+  for (const host of Object.keys(associations)) {
+    const divisor=opening?.qualifying[host]?.[0] ?? members.get(host)!.size
+    associations[host]=truncate(associations[host]/divisor)
+  }
   return { year, clubs, associations }
 }
 
+function referenceSeasons(history:SeasonScores[],end:number) {
+  const byYear=new Map(history.map(s=>[s.year,s]))
+  return [...byYear.values()].filter(s=>s.year<=end && s.year>end-5).sort((a,b)=>a.year-b.year)
+}
+
+// Read-only query. Use year-1 for seeding, year-2 for association access.
+// Both inputs survive save/load and are replaced by replay after edits.
+export function uefaCoefficients(state:State,end:number) {
+  const history=[...state.options.coefficientHistory??[],...state.editions.flatMap(e=>e.coefficients??[])]
+  const clubs=Object.assign({},Object.fromEntries((state.options.reserve??[]).map(c=>[c.id,c])),
+    ...state.editions.map(e=>e.clubs))
+  return {seasons:referenceSeasons(history,end).map(s=>s.year),...rolling(history,end,clubs)}
+}
+
 export function rolling(history:SeasonScores[], end:number, clubs:Record<string,Club>) {
-  const years = history.filter(s=>s.year<=end && s.year>end-5)
+  const years = referenceSeasons(history,end)
   const associations:RankingList = {}, scores:RankingList = {}
   for (const s of years) for (const [host,points] of Object.entries(s.associations))
     associations[host]=truncate((associations[host]??0)+points)
@@ -63,7 +84,7 @@ export function rolling(history:SeasonScores[], end:number, clubs:Record<string,
 // breaker can never inflate a five-year coefficient or a national divisor.
 export function clubRanks(history:SeasonScores[], end:number, clubs:Record<string,Club>, prior:Map<string,Edition>) {
   const {scores,associations}=rolling(history,end,clubs)
-  const seasons=history.filter(s=>s.year>end-5 && s.year<=end).sort((a,b)=>b.year-a.year)
+  const seasons=referenceSeasons(history,end).reverse()
   const positions=new Map<string,number>()
   for(const [code,e] of prior) if(e.complete && /^[A-Z]{3}\.1$/.test(code))
     for(const r of e.table??[]) positions.set(r.club,r.rank)

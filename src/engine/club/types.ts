@@ -69,6 +69,7 @@ export type Command =
   | { type: 'edit'; competition: string; season?: string; match: string; score: Score }
   | { type: 'simulate'; competition: string; match: string }
   | { type:'simulateRound'; competition:string; season:string; group:import('./season').Round }
+  | { type:'simulateQualifying'; competition:string; season:string }
   | { type:'simulateCompetition'; competition:string; season:string }
   | { type: 'advance'; through: string }
   | { type: 'rollover'; competition: string }
@@ -99,6 +100,7 @@ export type Options = MatchOptions & {
   }>
   venues?: Record<string,string>
   cupRegions?: Record<string,string>
+  uefaPolicy?: 'linked-v1'
   coefficientHistory?: NonNullable<Edition['coefficients']>[]
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>

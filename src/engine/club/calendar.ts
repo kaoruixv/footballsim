@@ -108,7 +108,7 @@ export class Calendar {
       return d
     }
   }
-  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:string) {
+  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:ReadonlySet<string>) {
     if(this.c45 && input.packs.some(p=>p.competition?.startsWith('UEFA.'))) {
       for(let y=2025;y<=Number(input.date.slice(0,4));y++) {
         for(const d of protectedDates(y)) this.protected.add(d)
@@ -273,7 +273,9 @@ export class Calendar {
     if (this.modern && plan.date!==date) f.originalDate=plan.date
     const edit = this.input.edits[key]
     const ready = !f.firstLeg || first?.score
-    if(this.finish&&this.finish===editionKey(e)&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
+    const selected=this.finish?.has(editionKey(e)) || (this.finish?.has('UEFA/qualifying/'+e.season) &&
+      e.competition.startsWith('UEFA.') && /^(Q[123]|PO)/.test(stage))
+    if(selected&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
       this.played.add(key)
     const due = date < this.input.date || this.played.has(key) || edit
     const result = ready && !unknown && (edit || (!f.score && due)) ?

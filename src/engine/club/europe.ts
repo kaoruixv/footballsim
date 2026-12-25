@@ -90,6 +90,14 @@ function access(cal: Calendar, editions: Edition[], routes: Access, drawn: boole
   return routes
 }
 
+// Q1/Q2 sizes vary with the holder vacancies. Check the fixed
+// boundaries independently of the draw implementation.
+const fieldSizes:Record<string,Record<string,number>>={
+  'UEFA.cl':{Q2C:24,Q3C:12,Q3L:8,'PO-C':10,'PO-L':4},
+  'UEFA.el':{Q3C:12,Q3M:14,PO:24},
+  'UEFA.co':{Q3C:8,Q3M:52,'PO-C':10,'PO-M':38}
+}
+
 type Path = { win: string[]; lose: string[] }
 function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pack[], routes: Access, covered = new Set<string>(), seed?:Seeding) {
   const drawn = packs.length > 0
@@ -100,7 +108,10 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
       e.entries=Object.fromEntries(Object.entries(a).filter(([slot])=>slot.startsWith(e.competition.slice(5)+'.')))
       for (const id of Object.values(e.entries).flat()) cal.add(e,id)
       if (e.competition==='UEFA.cl') e.performanceSpots=seed.eps
-      warning(e,drawn?'Published opening ties. Later entrants and relative seeds reflect the July cutoff.':
+      if(cal.input.options.uefaPolicy) {
+        warning(e,drawn?'Published opening ties. Later entries reflect the July cutoff.':
+          'Projected access. Missing leagues use same-association reserves.')
+      } else warning(e,drawn?'Published opening ties. Later entrants and relative seeds reflect the July cutoff.':
         'Projected access. Missing leagues use same-association reserves. Coefficients cover simulated seasons only.')
     }
   }
@@ -156,7 +167,12 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
     if (seed && !published && draw.some(g=>cal.clubs[g.home].association===cal.clubs[g.away].association))
       warning(e,'Country protection relaxed in '+stage+' due to the available draw.')
     if ((drawn || !seed) && expected[stage]) check(draw.length === expected[stage][editions.indexOf(e)], 'Incomplete draw ' + code + ' ' + stage)
-    unique(draw.flatMap(g => [g.home, g.away]), stage)
+    const entrants=unique(draw.flatMap(g => [g.home, g.away]), stage)
+    if(cal.input.options.uefaPolicy) {
+      const required=fieldSizes[code][stage]
+      if(required) check(entrants.length===required,'Incorrect field '+code+' '+stage)
+      if(!published) check(entrants.length===ids.length,'Incomplete draw '+code+' '+stage)
+    }
     const dates = code === 'UEFA.cl' ? ['07-07', '07-14', '07-21', '07-28', '08-04', '08-11', '08-18', '08-25'] :
       ['07-09', '07-16', '07-23', '07-30', '08-06', '08-13', '08-20', '08-27']
     const when = (i: number) => (published && p.legWindows?.[i]?.[0]) || year + '-' + dates[i]
@@ -195,6 +211,12 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
   transfer(cl, co, 'Q2C', c1.lose.filter(id => !byes.includes(id)))
   transfer(cl, co, 'Q3C', byes)
   transfer(el, co, 'Q2M', e1.lose)
+  if(drawn && cal.input.options.uefaPolicy) {
+    for(const id of outcomes.keys()) if(id.includes('.Q1.')) {
+      check(consumed.has(id+'/winner'),'Unassigned qualifying winner '+id)
+      if(id.startsWith('el.')) check(consumed.has(id+'/loser'),'Unassigned Europa loser '+id)
+    }
+  }
   if (pending) return
   transfer(cl, el, 'Q3C', cc.lose)
   transfer(cl, el, 'Q3M', lc.lose)
@@ -234,7 +256,7 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
   check(unique(field).length === 36, 'Invalid league phase field '+key+' '+field.length)
   e.field = field.slice().sort()
   if (p) {
-    const recovered=cal.c45 && recoverScheduled(cal,e,p,field,games)
+    const recovered=!cal.input.options.uefaPolicy && cal.c45 && recoverScheduled(cal,e,p,field,games)
     const schedule=recovered ? [...p.scheduled??[],recovered].sort((a,b)=>a.round-b.round) : p.scheduled??[]
     for (const g of schedule) cal.game(e, { ...g, stage: 'league' }, undefined, g!==recovered)
   } else {

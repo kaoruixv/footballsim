@@ -26,7 +26,8 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
   // Access uses the list closed two seasons before entry. Avoid treating
   // the January partial edition as a complete reference year.
   const end=year-2
-  const complete=history.filter(s=>s.year>=fullFrom && s.year>end-5 && s.year<=end).slice(-5)
+  const complete=[...new Map(history.map(s=>[s.year,s])).values()]
+    .filter(s=>s.year>=fullFrom && s.year>end-5 && s.year<=end).sort((a,b)=>a.year-b.year)
   if (complete.length<5) return baseline.slice()
   const totals=rolling(complete,end,{}).associations
   return baseline.slice().sort((a,b)=>{
@@ -69,12 +70,10 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
   fill('co.Q1','co.Q2M',2*(third-second/2)-count('el.Q1')/2)
 }
 
-export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
-  const { clubs }=cal
-  const order=associationOrder(history,year,cal.c45 && cal.input.start==='2026-07-01'?0:2026)
-  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
-  const last=history.at(-1)?.associations??{}
-  const eps=history.length===0 ? [] : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
+// The C6.3 boundary consumes completed edition projections, including
+// background tables. It never plays a domestic fixture.
+export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:string[],year:number,preview=false){
+  const {clubs}=cal
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
   const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
@@ -95,6 +94,7 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const ids=teams.get(host)!
     const id=ids.find(id=>!awards.some(a=>a.id===id))
     if (id) return id
+    check(!preview,'No eligible domestic entrant for '+host)
     const vacant='c4-reserve-'+host+'-'+ids.length
     clubs[vacant]={id:vacant,name:host+' unconfirmed '+(ids.length+1),association:host,elo:null,estimate:1450,placeholder:true}
     ids.push(vacant)
@@ -102,14 +102,17 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
   }
   for (const [i,host] of [...order,'LIE'].entries()) {
     const plan=allocation(i+1), league=prior.get(host+'.1')
+    const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
+    const pending=(e?:Edition)=>e&&!e.complete&&!e.deferred
+    if(preview && (host==='LIE'?!cup?.complete:!league?.complete||pending(cup)||host==='ENG'&&pending(prior.get('ENG.EFL'))))continue
     const ids=ranked(host)
     function award(slot:string, source?:Edition, winner?:string, cup=false) {
-      const valid=winner && eligible(winner,host) && !awards.some(a=>a.id===winner)
+      const valid=winner && (!cal.input.options.uefaPolicy || source?.complete) && eligible(winner,host) && !awards.some(a=>a.id===winner)
+      if(preview&&!valid&&ids.every(id=>awards.some(a=>a.id===id)))return
       const id=valid?winner!:next(host)
       const rank=ids.indexOf(id)
       awards.push({id,host,slot,cup,rank:rank<0?100:rank,source:valid?source:league?.complete?league:undefined})
     }
-    const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
     if (host==='LIE') { award('co.Q2M',cup,cup?.champion,true); continue }
     for (const slot of plan.slots) award(slot)
     award(plan.cup,cup,cup?.champion,true)
@@ -120,6 +123,20 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     }
   }
 
+  return {awards,teams,eligible,next}
+}
+
+export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
+  const { clubs }=cal
+  const linked=cal.input.options.uefaPolicy
+  const includeArchive=linked || (cal.c45 && cal.input.start==='2026-07-01')
+  const order=associationOrder(history,year,includeArchive?0:2026)
+  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
+  const previous=linked?history.find(s=>s.year===year-1):history.at(-1)
+  check(!linked || previous,'Previous UEFA season is unresolved')
+  const last=previous?.associations??{}
+  const eps=history.length===0 ? [] : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
+  const {awards,teams,eligible,next}=domesticAwards(cal,prior,order,year)
   for (const code of ['UEFA.cl','UEFA.el','UEFA.co']) {
     const source=prior.get(code), id=source?.champion
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
@@ -147,8 +164,8 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const displaced=awards.filter(a=>a.host===host && (!cal.c45 || a.id===winner ||
       (!a.source?.competition.startsWith('UEFA.') && a.source?.competition!=='ENG.EFL')) && a.slot!=='cl.direct' && a.rank>=ids.indexOf(winner) && a.rank<100)
       .sort((a,b)=>a.rank-b.rank)
-    const extra=next(host)
     if (displaced[0]?.id===winner) {
+      const extra=next(host)
       for (const [i,a] of displaced.entries()) {
         if (i && a.cup && (!cal.c45 || a.source!==league)) continue
         const following=displaced.slice(i+1).find(b=>!b.cup || cal.c45 && b.source===league)
