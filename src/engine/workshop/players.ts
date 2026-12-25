@@ -8,13 +8,15 @@ export type SquadPlan={plan:TeamPlan;roster:ActivePlayer[]}
 export type Preparation={teams:Record<string,SquadPlan>;day:number;legacy:boolean;forms:Record<string,Form>}
 export function preparePlayers(f:Fixture,input:Preparation,base:number[],random:()=>number) {
   const ids=[f.home,f.away]
-  const plans=ids.map(id=>{
+  const plans:ReturnType<typeof buildLineup>[]=[]
+  for(const id of ids){
     const side=input.teams[id]
     // Unversioned Workshop archives used fixed 4-4-2 and unrestricted outfield changes.
     const selected=selectTeam(id,side?.roster??[],side?.plan,input.day,input.forms[id],undefined,
       Number(f.date.slice(0,4)),input.legacy)
-    return buildLineup(id,2026,undefined,Number(random()<.015),[],random,selected,!input.legacy)
-  })
+    if(!selected.starters.length)return undefined
+    plans.push(buildLineup(id,Number(f.date.slice(0,4)),undefined,Number(random()<.015),[],random,selected,!input.legacy))
+  }
   const exposure=scoringExposure(plans,base,random)
   function extra(){
     plans.forEach((p,i)=>addExtra(p,ids[i],2026,undefined,random))

@@ -103,7 +103,7 @@ export function playerRecords(worlds:TimelineState[]){
     };
     for(const [team,list] of Object.entries(m.stats?.lineups??{}))for(const p of list)register(team,p.name,p.playerId);
     for(const g of m.goals??[]){
-      if(g.isOwnGoal)continue;
+      if(g.teamOnly||g.isOwnGoal)continue;
       register(g.teamId,g.scorerName,g.scorerId);
       if(g.assistName)register(g.teamId,g.assistName,g.assistId);
     }
@@ -137,7 +137,7 @@ export function playerRecords(worlds:TimelineState[]){
           if(team===t.championId&&m.stage!=='QUAL'&&m.stage!=='PLAYOFF') champions.add(p);
         }
         for(const g of m.goals??[]){
-          if(g.isOwnGoal)continue;
+          if(g.teamOnly||g.isOwnGoal)continue;
           get(g.teamId,g.scorerName,g.scorerId).goals++;
           if(g.assistName)get(g.teamId,g.assistName,g.assistId).assists++;
         }

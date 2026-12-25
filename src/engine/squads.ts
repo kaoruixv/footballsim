@@ -1,4 +1,5 @@
-import {possessionShift} from './management'
+import {additionalPlayers} from '../data/selections'
+import {FIRST_GENERATED_YEAR,hasStartingXI,possessionShift} from './management'
 import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
@@ -23,7 +24,7 @@ import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rul
 // The first selected spelling wins, preserving World Cup priority and the original save IDs.
 const playerAliases = new Map(Object.entries(aliases));
 
-export const NEWGEN_START_YEAR = 2027;
+export const NEWGEN_START_YEAR = FIRST_GENERATED_YEAR;
 
 let activePlayerRatingOffsets: Record<string, number> = {};
 
@@ -98,7 +99,7 @@ export function computeAnnualPlayerRatingUpdates(
     for (const m of ratingMatches(t,year)) {
       if (!m.played || m.sharedFrom || (m.matchYear ?? t.year) !== year) continue;
       for (const g of m.goals ?? []) {
-        if(g.isOwnGoal) continue;
+        if(g.teamOnly||g.isOwnGoal) continue;
         addPerf(g.teamId, g.scorerName, 1.0,g.scorerId);
         if (g.assistName) addPerf(g.teamId, g.assistName, 0.6,g.assistId);
       }
@@ -192,7 +193,9 @@ function squadCandidates(nation: Nation, year: number, competitionType?: Competi
   const key = JSON.stringify([nation.id, nation.constituentIds, year, competitionType]);
   const cached = candidates.get(key);
   if (cached) return cached;
-  const nationPool=playerPool(nation);
+  const historical=playerPool(nation)
+  const nationPool=[...historical,...additionalPlayers(
+    [...new Set([nation.id,...nation.constituentIds??[]])],year,competitionType==='OLYMPICS')];
   const worldCupSquad=(p:HistoricalPlayer)=>p.observations?.[year];
   const capped=(p:HistoricalPlayer)=>p.capYears?.includes(year) ||
     p.internationalCareer?.debutYear===year || p.internationalCareer?.finalCapYear===year;
@@ -200,6 +203,8 @@ function squadCandidates(nation: Nation, year: number, competitionType?: Competi
     (competitionType!=='OLYMPICS'&&capped(p)?1:0);
   // Olympic selection has its own age and amateur rules. Senior caps do not bound it.
   const available=(p:HistoricalPlayer)=>{
+    if(p.source==='placeholder'||p.id.startsWith('db_'))return false
+    if('years' in p)return true
     if (competitionType==='WORLD_CUP' && worldCupSquad(p)) return true;
     if (competitionType==='OLYMPICS') return !p.worldCupOnly && p.eraStart<=year && year<=p.eraEnd;
     return isWithinCareer(p,year);
@@ -207,7 +212,9 @@ function squadCandidates(nation: Nation, year: number, competitionType?: Competi
   const eligible=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
     available(p)
-  ).sort((a,b)=>Number(b.source!=='placeholder')-Number(a.source!=='placeholder') ||
+  ).sort((a,b)=>Number('years' in a)-Number('years' in b) ||
+    Number('years' in b && Array.isArray(b.years) && b.years.includes(year))-
+    Number('years' in a && Array.isArray(a.years) && a.years.includes(year)) ||
     rosterEvidence(b)-rosterEvidence(a) ||
     computeCareerCurveRating(b,year)-computeCareerCurveRating(a,year));
   const identities = new Map<string, string[]>();
@@ -254,16 +261,19 @@ export function getSquadForNation(
   let idPrefix='gen';
   if(olRule?.mode==='AMATEUR_ONLY'){
     if(!olRule.easternBlocStateAmateur||!EASTERN_BLOC_STATE_AMATEUR_IDS.has(nation.id)){
-      matchingReal=[];ratingOffset=-7;idPrefix='amateur';
+      matchingReal=matchingRealRaw.filter(p=>p.id.startsWith('ol'+year+'_'));ratingOffset=-7;idPrefix='amateur';
     }
   } else if(olRule?.mode==='NON_WC_PROS' && ['UEFA','CONMEBOL'].includes(nation.confederation)){
-    matchingReal=matchingRealRaw.filter(p=>p.sourceId && !p.olympicExclusions?.includes(year));
+    matchingReal=matchingRealRaw.filter(p=>p.id.startsWith('ol'+year+'_')||p.sourceId && !p.olympicExclusions?.includes(year));
     ratingOffset=-5;idPrefix='olpro';
   } else if(youth){
     // Unknown ages cannot qualify as youth, including through bench selection.
     matchingReal=matchingRealRaw.filter(p=>p.birthDate && (!overAge(p)||olRule!.maxSeniorStars>0));
     ratingOffset=year===1992?-6:-5;idPrefix=year===1992?'u23':'u23oa';
   }
+
+  // The recorded Olympic roster has priority over hypothetical selections.
+  if(olRule)matchingReal=[...matchingReal].sort((a,b)=>Number(b.id.startsWith('ol'+year+'_'))-Number(a.id.startsWith('ol'+year+'_')))
 
   const squad: ActivePlayer[] = [];
   const counts: Record<PlayerPosition, number> = { GK: 0, DF: 0, MF: 0, FW: 0 };
@@ -295,7 +305,7 @@ export function getSquadForNation(
       worldCupOnly:hp.worldCupOnly,
       lastRecordedCapYear:hp.capYears?.at(-1),
       recordedYearsWithoutDebut:hp.internationalCareer?.debutYear===undefined ? hp.capYears : undefined,
-      source:worldCupSquad(hp)||capped(hp)?'documented':hp.source,
+      source:worldCupSquad(hp)||capped(hp)||('years' in hp && Array.isArray(hp.years) && hp.years.includes(year))?'documented':hp.source,
       rating: Math.max(45, Math.min(97, baseRating + dynOffset)),
       // Bulk db_ rows are synthetic squad fillers, not verified historical players.
       isReal: !hp.id.startsWith('db_'),
@@ -305,6 +315,8 @@ export function getSquadForNation(
   };
 
   for (const hp of matchingReal) {
+    // Supplements fill actual gaps. Leave established full historical selections intact.
+    if(!olRule && 'years' in hp && squad.length>=23 && counts.GK>=2 && squad.length-counts.GK>=10)break
     if (squad.length >= 25) break;
     const recordedPosition = competitionType === 'WORLD_CUP' ? worldCupSquad(hp) : undefined;
     const pos = recordedPosition ?? hp.position;
@@ -321,6 +333,8 @@ export function getSquadForNation(
       if (order[a.position] !== order[b.position]) return order[a.position] - order[b.position];
       return b.rating - a.rating;
     });
+
+  if(year<NEWGEN_START_YEAR)return sortSquad(squad)
 
   const epoch = Math.floor(year / 8);
   const rng = createRng(`${nation.id}_${epoch}_${idPrefix}`);
@@ -421,6 +435,7 @@ export function generateMatchGoals(
 ): GoalEvent[] {
   const homeSquad = getSquadForNation(homeNation, year, competitionType,undefined,suspendedKeys);
   const awaySquad = getSquadForNation(awayNation, year, competitionType,undefined,suspendedKeys);
+  if(!hasStartingXI(homeSquad)||!hasStartingXI(awaySquad))return []
   const goals: GoalEvent[] = [];
   const maxMin = wentToExtraTime ? 120 : 90;
 
@@ -570,8 +585,9 @@ export function generateMatchStats(
   const plans=lineups ?? [home,away].map((team,i)=>planLineup(team,year,competitionType,
     (i===0?forcedReds?.home:forcedReds?.away) ?? Number(simulationRandom()<0.015),suspendedKeys));
   const savedShots:NonNullable<MatchStats['savedShots']>=[];
-  const incidents=plans.flatMap(p=>p.incidents);
-  const sides=[home,away].map((team,i)=>{
+  const complete=plans.every(p=>p.appearances.length)
+  const incidents=complete?plans.flatMap(p=>p.incidents):[];
+  const sides=!complete?[]:[home,away].map((team,i)=>{
     const plan=plans[i];
     const total=i===0?homeShots:awayShots, target=i===0?homeShotsOnTarget:awayShotsOnTarget;
     for(const g of goals.filter(g=>g.teamId===team.id&&!g.isOwnGoal)) {
@@ -610,8 +626,9 @@ export function generateMatchStats(
   }
   return {
     possessionSequence:possession.join(''),
-    lineups:{[home.id]:plans[0].appearances,[away.id]:plans[1].appearances},
-    savedShots,incidents,
+    teamOnly:!complete||undefined,
+    lineups:complete?{[home.id]:plans[0].appearances,[away.id]:plans[1].appearances}:undefined,
+    savedShots:complete?savedShots:undefined,incidents:complete?incidents:undefined,
     homePossession,
     awayPossession,
     homeShots,

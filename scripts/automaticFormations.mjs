@@ -13,7 +13,8 @@ try {
    assert.equal(count(formation,'GK'),1)
    const numbers=formation.split('-').map(Number)
    assert.equal(numbers.reduce((a,b)=>a+b),10)
-   const pick=mg.selectTeam('t',[],{formation})
+   assert.equal(mg.selectTeam('t',[],{formation},0,{},undefined,2030).pool.length,0)
+   const pick=mg.selectTeam('t',[],{formation},0,{},undefined,2031)
    assert.equal(pick.starters.length,11)
    assert.equal(new Set(pick.starters.map(p=>p.id)).size,11)
  }
@@ -56,6 +57,10 @@ try {
      const shape=mg.automaticFormation(n.id,year,players)
      assert(mg.eraFormations(year).includes(shape))
      const line=lu.buildLineup(n.id,year,undefined,0,players,Math.random)
+     if(!mg.hasStartingXI(players)){
+       assert.deepEqual(line.appearances,[])
+       continue
+     }
      assert.equal(line.formation,shape)
      assert.equal(JSON.stringify(players),before)
      const xi=line.appearances.filter(a=>a.on===0)
@@ -78,7 +83,7 @@ try {
    distributions[year]=dist
  }
  assert(Object.keys(distributions[2026]).length>=4)
- assert((distributions[1910]['2-3-5']??0)>0)
+ assert((distributions[1930]['2-3-5']??0)>0)
  console.log('National selections:',selections,JSON.stringify(distributions))
 
  const national=world.createCustomYearState(2026)
@@ -92,7 +97,7 @@ try {
  }
  // Actual managed national matches must use the fixture's era, not a
  // modern UI default. Manual overrides must still take precedence.
- for(const year of [1930,1958,1974,2026]){
+ for(const year of [1938,1958,1974,2026]){
    const state=world.createCustomYearState(year)
    for(let i=0;i<20;i++){
      const explicit=i%2===1

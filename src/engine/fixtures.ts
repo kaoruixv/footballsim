@@ -1,6 +1,6 @@
 import type {Confederation,Match,QualificationZone,SimSettings,TimelineState,Tournament,TournamentGroup} from '../types';
 import {fixtureTie,tieFor,type FixedResult} from './resultRules';
-import {workload,matchDay,type PlayerReport} from './management'
+import {fixtureYear,workload,matchDay,type PlayerReport} from './management'
 import {matchDuration} from './matchDuration'
 import {clampElo} from '../data/historicalStrengths';
 
@@ -72,7 +72,7 @@ export function recordWorkload(t:Tournament,m:Match,nations:TimelineState['natio
   for(const id of [m.homeId!,m.awayId!]){
     const n=nations[id]
     const log=n.workloads??[]
-    const day=matchDay(m.matchYear??t.year,m.fixtureDate,log.at(-1)?.day)
+    const day=matchDay(fixtureYear(m,t.year),m.fixtureDate,log.at(-1)?.day)
     n.workloads=[...log,workload(key,day,id,nationalReport(m))]
   }
 }

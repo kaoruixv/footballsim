@@ -18,10 +18,15 @@ try{
   for(const formation of Object.keys(mg.shapes)){
     for(const incomplete of [[],pool.slice(0,4),pool.filter(p=>p.position!=='GK'),pool]){
       const pick=selectTeam('x',incomplete,{formation,starters:['invalid','missing','missing']},matchDay(1906))
+      if(incomplete!==pool){
+        assert.equal(pick.starters.length,0)
+        assert.ok(pick.pool.every(p=>p.isReal && !p.id.includes('/cover/')))
+        continue
+      }
       assert.equal(pick.starters.length,11)
       assert.equal(new Set(pick.squad.map(p=>p.id)).size,pick.squad.length)
       assert.equal(pick.starters[0].position,'GK')
-      assert(pick.bench.length>=7)
+      assert.equal(pick.bench.length,Math.min(9,pool.length-11))
     }
   }
   const keeper=first.starters[0],forward=first.starters.at(-1),replacement=first.bench.find(p=>p.position==='FW')
@@ -44,7 +49,7 @@ try{
   const lineup=lu.buildLineup('france',2024,'EUROS',0,pool,()=>.6,selection)
   assert(lineup.incidents.some(e=>e.minute===46&&e.replacementId===replacement.id&&e.playerId===forward.id))
   assert.equal(selection.sheet.captain,forward.id)
-  const side=(tactics,other={})=>lu.buildLineup('x',2026,undefined,0,[],()=>.6,selectTeam('x',[],{tactics,...other}))
+  const side=(tactics,other={})=>lu.buildLineup('x',2026,undefined,0,pool,()=>.6,selectTeam('x',pool,{tactics,...other}))
   const rates=(a,b)=>exp.scoringExposure([a,b],[1,1]).regulation
   const even=side({})
   const base=rates(even,even)

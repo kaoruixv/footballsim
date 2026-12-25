@@ -1,7 +1,7 @@
 {
   "name": "alt-football-sim",
   "private": true,
-  "version": "0.9.2",
+  "version": "0.9.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "test:5b": "node scripts/stage5b.mjs",
     "test:timelines": "node scripts/nationalTimelines.mjs",
     "test:timelines:browser": "node scripts/timelinesBrowser.mjs",
-    "test:engine": "node scripts/catalogueCheck.mjs && node scripts/engineCommands.mjs && node scripts/calendarAdvance.mjs && node scripts/hosting.mjs && node scripts/advancementEdges.mjs",
+    "test:engine": "node scripts/realRosters2030.mjs && node scripts/catalogueCheck.mjs && node scripts/engineCommands.mjs && node scripts/calendarAdvance.mjs && node scripts/hosting.mjs && node scripts/advancementEdges.mjs",
     "test:editions": "node scripts/auditInputs.mjs && node scripts/editionIntegrity.mjs && node scripts/editionRules.mjs && node scripts/editionViews.mjs && node scripts/statsReplay.mjs && node scripts/matchLaws.mjs",
     "test:performance": "node scripts/profile.mjs && node scripts/performanceBrowser.mjs",
     "test:mobile": "node scripts/saveBrowser.mjs --smoke",

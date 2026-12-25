@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 
 const dir=process.argv[2]??'dist';
-const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html'];
+const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html','national-rosters.txt'];
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
 let files=0,bytes=0;
 function walk(path){

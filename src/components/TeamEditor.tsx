@@ -30,6 +30,12 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
   const [message,status]=useState('')
   function update(partial:TeamPlan){set({...plan,...partial});status('Unsaved changes')}
   const {slots,sheet,starters,bench,pool}=selectTeam(id,roster,plan,day,form,bans,year)
+  if(!starters.length)return <section className="team-editor p-3 text-xs">
+    <strong>{name} · Incomplete squad</strong>
+    <p>A starting XI requires an eligible goalkeeper and ten outfield players. Matches use team scores only until both sides can field an XI.</p>
+    {plan.omitted?.length?<button type="button" className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
+    {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled,{})}}>Clear team plan</button>}
+  </section>
   const xi=ids(starters),reserves=ids(bench)
   const picked=[...xi,...reserves]
   const sub=plan.substitution
@@ -90,7 +96,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
       <label className="flex items-center gap-2"><input type="checkbox" checked={enabled}
         onChange={e=>save(e.target.checked,saved)}/>Enable management across this timeline</label>
     </div>
-    <p className="text-muted">{note} Plans apply to future matches. Saving a plan enables management.</p>
+    <p className="text-muted"> {note} Plans apply to future matches. Saving a plan enables management.</p>
     <div className="flex flex-wrap gap-1">{['Lineup','Bench','Tactics','Players'].map(tab=>
       <button key={tab} type="button" className={'fm-btn '+(tab===page?'fm-btn-primary':'')} aria-pressed={page===tab} onClick={()=>show(tab)}>{tab}</button>)}</div>
     {page==='Lineup'&&<>
@@ -112,7 +118,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
         {plan.penaltyTaker&&!picked.includes(plan.penaltyTaker)&&<option value={plan.penaltyTaker}>Saved selection (unavailable)</option>}
         {[...starters,...bench].map(p=><option key={p.id} value={p.id}>{p.name}{p.position==='GK'?' · GK':''}</option>)}
       </select></label>}
-      <p>{custom?'Select an outfield slot and tap an empty cell to move it, or choose a destination below to swap positions. The goalkeeper stays fixed.':'Choose a position to assign a player. Select Custom grid to move positions.'} G marks generated cover.</p>
+      <p>{custom?'Select an outfield slot and tap an empty cell to move it, or choose a destination below to swap positions. The goalkeeper stays fixed.':'Choose a position to assign a player. Select Custom grid to move positions.'} {year>=2031&&'G marks generated cover.'}</p>
       <div className="squad-pitch" aria-label="Pitch, attacking upwards">{pitch}</div>
       {custom&&<label>Move selected position<select className="fm-control" disabled={slot===0} value={grid[slot]}
         onChange={e=>move(+e.target.value)}>
@@ -126,6 +132,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
       </div>
     </>}
     {page==='Bench'&&<>
+      {!bench.length&&<p>No eligible substitutes available.</p>}
       <p>Swap a reserve with any eligible player. Injury replacements and automatic changes follow the match rules.</p>
       <div className="grid gap-2 sm:grid-cols-2">{bench.map((p,i)=><label key={i}>Reserve {i+1}
         <select className="fm-control" value={p.id} onChange={e=>assign(i+11,e.target.value)}>{options(i+11)}</select>
@@ -133,6 +140,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
       <label><input type="checkbox" disabled={!reserve} checked={!!sub} onChange={e=>update({substitution:e.target.checked?
         {minute:60,out:defaultOut!.id,in:reserve!.id}:undefined})}/> Plan a substitution</label>
       {unavailable&&<p role="status">The saved pairing is unavailable. Clear the planned substitution to choose another.</p>}
+      {!bench.length&&<p>No eligible substitutes available.</p>}
       {sub&&!unavailable&&<div className="grid gap-2 sm:grid-cols-3">
         <label>Minute<select className="fm-control" value={sub.minute} onChange={e=>update({substitution:{...sub,minute:+e.target.value}})}>
           {[30,46,55,60,65,70,75,80,85].map(m=><option key={m}>{m}</option>)}</select></label>
@@ -202,7 +210,7 @@ export function MatchSheets({report,names}:{report:PlayerReport;names:Record<str
           {apps.map(a=><p className="border-t border-line py-1" key={a.playerId}>
             {a.role} · {a.name}{a.generated?' (generated)':''}{a.playerId===sheet?.captain?' (C)':''} · {a.on}–{a.off??report.duration}′
             {a.playerId===report.award?' · Player of the match':''}</p>)}
-          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ Goal · {g.scorerName}{g.isOwnGoal?' (OG)':''}{g.assistName?' · Assist '+g.assistName:''}</p>)}
+          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ Goal · {g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}{g.assistName?' · Assist '+g.assistName:''}</p>)}
           {report.cards?.filter(c=>c.teamId===id).map((c,i)=><p key={i}>{c.minute}′ {c.type} · {c.playerName}</p>)}
           {report.incidents?.filter(e=>e.teamId===id&&['injury','substitution'].includes(e.kind)).map((e,i)=>
             <p key={i}>{e.minute}′ {e.kind} · {e.player}{e.replacement?' → '+e.replacement:''}</p>)}

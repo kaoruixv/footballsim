@@ -75,7 +75,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
       if (m.awardedScore) continue;
       for (const g of m.goals ?? []) {
         if(g.isOwnGoal) continue;
-        bump(g.teamId, g.scorerName, 'goals');
+        if(!g.teamOnly)bump(g.teamId, g.scorerName, 'goals');
         if (g.assistName) bump(g.teamId, g.assistName, 'assists');
       }
       if (m.stats?.manOfTheMatch?.teamId && m.stats.manOfTheMatch.name) {

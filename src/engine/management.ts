@@ -208,6 +208,21 @@ export function variation(id:string) {
   for(const c of id)n=Math.imul(n^c.charCodeAt(0),16777619)
   return (n>>>0)/4294967296
 }
+export const FIRST_GENERATED_YEAR=2031
+export function fixtureYear(match:{fixtureDate?:string;matchYear?:number},edition:number){
+  return Number(match.fixtureDate?.slice(0,4))||match.matchYear||edition
+}
+export function hasStartingXI(players:readonly ActivePlayer[]){
+  return players.some(p=>p.position==='GK') && players.filter(p=>p.position!=='GK').length>=10
+}
+export function syntheticId(id?:string){
+  return typeof id==='string' && /^(db_|gen_|amateur_|olpro_|u23(?:oa)?_)|\/cover\//.test(id)
+}
+export function eligibleIdentity(p:ActivePlayer){
+  return p.isReal && p.source!=='placeholder' && p.source!=='generated' &&
+    !syntheticId(p.id)
+}
+
 export type Selection = ReturnType<typeof selectTeam>
 export type Sheet = {formation:Formation;grid?:number[];penaltyTaker?:string;captain:string;tactics?:Tactics;switchAt?:number;late?:Tactics}
 export type Candidate = ActivePlayer & {condition:Condition;reason:string}
@@ -223,13 +238,14 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
     pool.push({...p,condition,reason})
     names.add(p.name);ids.add(p.id)
   }
-  for(const p of roster)if(allowGenerated||p.isReal)add(p)
+  allowGenerated=allowGenerated && year>=FIRST_GENERATED_YEAR
+  for(const p of roster)if(allowGenerated||eligibleIdentity(p))add(p)
   // Old manual-XI saves without a formation used fixed 4-4-2 slot indices.
   const formation=plan.formation??(legacyFormation||plan.starters?.length?'4-4-2':
     automaticFormation(team,year,pool.filter(p=>!p.reason),adjusted,naturalOnly))
   const grid=validGrid(plan.grid)?[...plan.grid]:undefined
   const slots=grid?grid.map(gridRole):roles(formation)
-  const mean=roster.length?roster.reduce((s,p)=>s+p.rating,0)/roster.length:68
+  const mean=pool.length?pool.reduce((s,p)=>s+p.rating,0)/pool.length:68
   // Add cover only where an eligible position group is short.
   if(allowGenerated)for(const [pos,n] of [['GK',2],['DF',6],['MF',6],['FW',4]] as const){
     const target=legacyFormation?n:Math.max(n,slots.filter(role=>position(role)===pos).length+1)
@@ -242,6 +258,16 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
     }
   }
   const available=pool.filter(p=>!p.reason)
+  if(!allowGenerated){
+    if(!hasStartingXI(available)){
+      return {pool,starters:[] as Candidate[],bench:[] as Candidate[],squad:[],slots,
+        sheet:{formation,captain:''} as Sheet,reference:{GK:0,DF:0,MF:0,FW:0},substitution:undefined,penaltyTaker:undefined}
+    }
+    // Preserve the requested shape. Ten real outfielders can cover a thin
+    // unit, but an outfielder cannot start in goal or vice versa.
+    if(!slots.every(role=>available.filter(p=>p.position===position(role)).length>=
+      slots.filter(s=>position(s)===position(role)).length))naturalOnly=false
+  }
   const t=plan.tactics??{}
   const value=(p:Candidate,role:string)=>adjusted(p)+(p.position===position(role)?0:-12)+
     (variation(p.id+'/pace')-.5)*((t.tempo??0)+(t.pressing??0)+(t.counter??0))*2+
@@ -271,7 +297,7 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
   for(const pos of ['GK','DF','MF','FW'])if(!bench.some(p=>p.position===pos))take(rest.find(p=>p.position===pos))
   rest.forEach(take)
   const captain=starters.find(p=>p.id===plan.captain)??starters.reduce((a,b)=>a.rating>=b.rating?a:b)
-  const sheet:Sheet={formation,...grid?{grid}:{},captain:captain.id,penaltyTaker:plan.penaltyTaker,tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
+  const sheet:Sheet={formation,...grid?{grid}:{},captain:captain.id,penaltyTaker:starters.find(p=>p.id===plan.penaltyTaker)?.id,tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
   const squad=[...starters,...bench].map((p,i)=>({...p,rating:adjusted(p),
     position:i<11?position(slots[i]):p.position,natural:p.position}))
   // Compare to this same roster's fresh regulars by unit, independent of team Elo.
@@ -280,7 +306,8 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
     const group=pool.filter(p=>p.position===pos).sort((a,b)=>b.rating-a.rating).slice(0,{GK:1,DF:4,MF:4,FW:2}[pos])
     reference[pos]=group.length?group.reduce((s,p)=>s+p.rating,0)/group.length:mean
   }
-  return {pool,starters,bench,squad,slots,sheet,reference,substitution:plan.substitution,penaltyTaker:plan.penaltyTaker}
+  return {pool,starters,bench,squad,slots,sheet,reference,substitution:plan.substitution&&starters.some(p=>p.id===plan.substitution!.out)&&bench.some(p=>p.id===plan.substitution!.in)?plan.substitution:undefined,
+    penaltyTaker:squad.find(p=>p.id===plan.penaltyTaker)?.id}
 }
 
 export function tacticsAt(sheet:Sheet|undefined,minute:number) {

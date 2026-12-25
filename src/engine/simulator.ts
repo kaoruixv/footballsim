@@ -1,4 +1,5 @@
 import { recordedStage, recordedPlayoffRoutes, recordedPathHosts } from '../data/historical/qualifyingStages';
+import {FIRST_GENERATED_YEAR,hasStartingXI,fixtureYear,syntheticId} from './management'
 import {samplePoisson as poisson, sampleDixonColesScores as dixonColes} from './goalSampling';
 import {createFixtureEngine} from './fixtures';
 export {knockoutStages,type FixtureCommand} from './fixtures';
@@ -723,6 +724,15 @@ export function playShootout(teams:string[], squads:ReturnType<typeof getSquadFo
   }
   // Legacy editors allowed unreachable totals. Keep those as a score only.
   if(target&&!plan)return target;
+  if(squads.some(players=>!players.length)){
+    if(target)return target
+    // Score-only shootout. No fictional kickers, keepers or eligibility pools.
+    const scores:Pair=[0,0]
+    for(let i=0;;i++){
+      if(simulationRandom()<.75)scores[i%2]++
+      if(shootoutFinished(i+1,scores[0],scores[1]))return scores
+    }
+  }
   const ordered=squads.map(kickOrder);
   const size=Math.min(...ordered.map(s=>s.length));
   squads=ordered.map((players,i)=>{
@@ -1033,7 +1043,7 @@ export function simulateMatch(
     return { updatedMatch: match, eloDeltaHome: 0, eloDeltaAway: 0 };
   }
 
-  const effYear = match.matchYear ?? year;
+  const effYear = fixtureYear(match,year);
   const hostSet = new Set(Array.isArray(hostIdOrIds) ? hostIdOrIds : [hostIdOrIds]);
   const era = getEraMatchProfile(effYear);
   const rules = decider.rules;
@@ -1227,6 +1237,12 @@ export function simulateMatch(
       matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys,effYear):undefined
     return planLineup(n,effYear,competitionType,i?preAwayRed:preHomeRed,suspendedKeys,players,selection)
   });
+  // The result and team statistics remain simulatable even without a legal XI.
+  const teamOnly=lineups.some(p=>!p.appearances.length)
+  if(teamOnly)for(const plan of lineups){
+    plan.appearances=[];plan.incidents=[];plan.cards=[];plan.squad=[]
+    plan.selection=undefined
+  }
   const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
   const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
   let [extraHome,extraAway]=exposure.extra;
@@ -1235,7 +1251,7 @@ export function simulateMatch(
   let [homeScore,awayScore]=sampleDixonColesScores(adjLambdaHome,adjLambdaAway,dcRho);
   const penalties:PenaltyKick[]=[];
   const penaltyLimit=fixed?.regulation??fixed?.score;
-  if((!fixed||fixed.regenerate)&&!regulationOnly)for(const [side,attacker] of [home,away].entries()){
+  if(!teamOnly&&(!fixed||fixed.regenerate)&&!regulationOnly)for(const [side,attacker] of [home,away].entries()){
     const sendOff=lineups[1-side].cards.find(c=>c.type==='RED'&&!c.secondYellow);
     const times:number[]=[];
     if(simulationRandom()<(calibrated?.13:.10)){
@@ -1270,7 +1286,7 @@ export function simulateMatch(
   let silverFirst:[number,number]|undefined;
   const enterExtraTime=()=>{
     lineups.forEach((p,i)=>extraTimeChange(p,i?away.id:home.id,effYear,competitionType))
-    if(advanced)[extraHome,extraAway]=exposure.extra
+    if(advanced&&!teamOnly)[extraHome,extraAway]=exposure.extra
   };
   let decidedBy: MatchDeciderType = 'REGULAR';
   let replayScore: string | undefined;
@@ -1397,6 +1413,10 @@ export function simulateMatch(
     for(let n=-open;n<extra;n++){
       const minute=n<0?exposure.minute(side):silverFirst?
         (n<silverFirst[side]?91:106)+Math.floor(simulationRandom()*15):91+Math.floor(simulationRandom()*30);
+      if(teamOnly){
+        goals.push({teamId:team.id,minute,scorerName:'',teamOnly:true})
+        continue
+      }
       const own=!fixed&&simulationRandom()<.017;
       const available=onPitch(lineups[own?1-side:side],minute);
       goals.push(openPlayGoal(team.id,minute,available,own?teams[1-side].id:undefined));
@@ -1459,8 +1479,8 @@ export function simulateMatch(
     updatedMatch: {
       ...match,
       penalties,
-      formations:{[home.id]:lineups[0].formation!,[away.id]:lineups[1].formation!},
-      ...(advanced?{sheets:{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}}:{}),
+      formations:teamOnly?undefined:{[home.id]:lineups[0].formation!,[away.id]:lineups[1].formation!},
+      sheets:advanced&&!teamOnly?{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}:undefined,
       synthetic:fixed||regulationOnly?true:undefined,
       effects:undefined,
       regulation:[regulationHome,regulationAway],
@@ -1572,7 +1592,7 @@ export function applyDisciplinaryCardUpdates(
     if (nextSuspended[key] <= 0) delete nextSuspended[key];
   }
   const yellowCounts = writable(tournament.yellowCardCounts);
-  const effYear = match.matchYear ?? tournament.year;
+  const effYear = fixtureYear(match,tournament.year);
   const isQualifying = match.stage === 'QUAL' || match.stage === 'PLAYOFF';
   const disc = getEraDisciplinaryRules(
     tournament.type,
@@ -10815,19 +10835,22 @@ export function groupShootout(m:Match,t:Tournament,nations:Record<string,Nation>
   const ids=[m.homeId!,m.awayId!];
   const kicks:PenaltyKick[]=[], pools:NonNullable<Match['shootoutPools']>=[];
   const squads=ids.map(id=>{
-    const squad=getSquadForNation(nations[id],m.matchYear??t.year,t.type);
+    const squad=getSquadForNation(nations[id],fixtureYear(m,t.year),t.type);
     const appearances=m.stats?.lineups?.[id];
-    if(!appearances?.length)return squad; // A legacy score may have no lineup.
+    if(!appearances?.length)return !m.stats?.teamOnly&&hasStartingXI(squad)?squad:[]; // A legacy score may have no lineup.
     // Suspensions can shift generated squad slots. Keep the actual final
     // lineup's names, identities and keeper when resolving a group tie.
+    if(fixtureYear(m,t.year)<FIRST_GENERATED_YEAR&&appearances.some(a=>a.generated||syntheticId(a.playerId)))return []
     const active = appearances.filter(a => a.off == null);
     const keeper = active.find(a => a.keeperFrom != null);
     const players = active.map(a => {
-      const known = squad.find(p => p.name === a.name);
+      const known = squad.find(p => p.id===a.playerId&&p.name===a.name)??
+        (a.playerId==null?squad.find(p=>p.name===a.name):undefined);
       const position = a === keeper ? 'GK' : keeper && known?.position === 'GK' ? 'MF' : known?.position ?? 'MF';
       return { id: a.playerId ?? known?.id ?? id+'::'+a.name, name: a.name,
-        position, rating: known?.rating ?? 65, isReal: known?.isReal ?? false };
+        position, rating: known?.rating ?? 65, isReal: known?.isReal ?? a.generated===false };
     });
+    if(!players.length||fixtureYear(m,t.year)<FIRST_GENERATED_YEAR&&players.some(p=>!p.isReal))return []
     if(!players.some(p=>p.position==='GK'))players[0]={...players[0],position:'GK'};
     return players;
   });
@@ -11865,7 +11888,7 @@ export function computeTournamentLeaderboards(tournament:Tournament,includeQuali
     }
     if(m.awardedScore) continue;
     for(const g of m.goals??[]){
-      if(g.isOwnGoal) continue;
+      if(g.teamOnly||g.isOwnGoal) continue;
       const name=g.teamId+'::'+g.scorerName;
       const key=name+'::'+(g.scorerId??identities.get(name)??'legacy');
       const scorer=scorers.get(key);

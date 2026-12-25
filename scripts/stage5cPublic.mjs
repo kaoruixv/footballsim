@@ -5,7 +5,7 @@ import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 
 const clubs='clubs/c0-9/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
-assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html'])
+assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html','national-rosters.txt'])
 for(const path of readdirSync('dist',{recursive:true})){
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
 }

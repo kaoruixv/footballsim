@@ -164,7 +164,7 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     if(m.stats!=null) check(object(m.stats)&&[m.stats.homePossession,m.stats.awayPossession,m.stats.homeShots,m.stats.awayShots,
       m.stats.homeShotsOnTarget,m.stats.awayShotsOnTarget,m.stats.homeXg,m.stats.awayXg,m.stats.attendance].every(n=>n==null||Number.isFinite(n))&&(!m.stats.possessionSequence||typeof m.stats.possessionSequence==='string')&&
       (!m.stats.lineups||Object.values(m.stats.lineups).every(Array.isArray)),'match statistics');
-    if(m.goals!=null) check(Array.isArray(m.goals)&&m.goals.every(g=>text(g?.scorerName)&&count(g.minute)),'goal');
+    if(m.goals!=null) check(Array.isArray(m.goals)&&m.goals.every(g=>(g?.teamOnly===true?g.scorerName===''&&!g.scorerId&&!g.assistName&&!g.assistId:text(g?.scorerName))&&count(g.minute)),'goal');
     if(m.cards!=null) check(Array.isArray(m.cards)&&m.cards.every(c=>text(c?.playerName)&&['RED','YELLOW'].includes(c.type)&&count(c.minute)&&(c.banLength==null||[1,2].includes(c.banLength))),'card');
     for(const list of [m.goals,m.cards,m.penalties,m.shootout,m.stats?.incidents,m.stats?.savedShots]){
       if(list!=null) check(Array.isArray(list)&&list.every(e=>object(e)&&team(e.teamId)&&(e.minute==null||count(e.minute))),'match events '+m.id);

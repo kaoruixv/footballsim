@@ -1,3 +1,4 @@
+import {hasStartingXI,eligibleIdentity,FIRST_GENERATED_YEAR} from './management'
 import type {ActivePlayer,Appearance,CardEvent,CompetitionType,MatchIncident} from '../types'
 import {intensity,automaticFormation,roles,position,type Formation,type Selection} from './management'
 type Random=()=>number
@@ -57,8 +58,13 @@ export function addExtra(plan:MatchLineup,teamId:string,year:number,type:Competi
 export function buildLineup(teamId:string,year:number,competition:CompetitionType|undefined,red:number,
   roster:readonly ActivePlayer[],random:Random,selection?:Selection,naturalOnly=true):MatchLineup {
   const pick=<T,>(list:T[])=>list[Math.floor(random()*list.length)]
+  if(year<FIRST_GENERATED_YEAR){
+    if(selection?.squad.some(p=>!eligibleIdentity(p)))selection=undefined
+    roster=roster.filter(eligibleIdentity)
+  }
   const squad=selection?.squad.map(p=>({...p}))??roster.map(p=>({...p,natural:p.position})).sort((a,b)=>b.rating-a.rating);
   const formation=selection?.sheet.formation??automaticFormation(teamId,year,roster);
+  if(!hasStartingXI(squad))return {squad:[],appearances:[],cards:[],incidents:[]}
   const shape=selection?.slots??roles(formation);
   const starters:ActivePlayer[]=selection?squad.slice(0,11):[];
   if(!selection){

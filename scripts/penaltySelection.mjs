@@ -27,7 +27,9 @@ try{
   assert(mg.validPlan({penaltyTaker:keeper.id}))
   assert(!mg.validPlan({penaltyTaker:42}))
   assert(!mg.validPlan({penaltyTaker:''}))
-  assert.equal(mg.selectTeam('h',attackers,{penaltyTaker:keeper.id}).penaltyTaker,keeper.id)
+  const fullPool=[...attackers,...Array.from({length:8},(_,i)=>player('defender'+i,'DF',65))]
+  assert.equal(mg.selectTeam('h',attackers,{penaltyTaker:keeper.id}).starters.length,0)
+  assert.equal(mg.selectTeam('h',fullPool,{penaltyTaker:keeper.id}).penaltyTaker,keeper.id)
   // An outfielder serving as emergency keeper must be ineligible too.
   const emergency={squad:attackers,appearances:[{name:striker.name,playerId:striker.id,on:0,keeperFrom:50},{name:midfielder.name,playerId:midfielder.id,on:0}],incidents:[],cards:[]}
   assert.equal(sq.regularPenaltyTaker(lu.onPitch(emergency,51)).id,midfielder.id)

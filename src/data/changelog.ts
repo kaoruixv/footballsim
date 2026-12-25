@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '0.9.2';
+export const CURRENT_APP_VERSION = '0.9.3';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Optional historical draws',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Real national squads through 2030',highlights:[
+    {tag:'FIX',text:'Only real players can start or come off the bench through 2030. Short squads keep a smaller bench. When an XI is unavailable, the match records the team result without individual credits.'},
+    {tag:'DATA',text:'Additional national team sheets and tournament squads expand selection across eras. Future selections through 2030 project known internationals.'},
+  ]},
+  {version:'0.9.2',date:'Dec 2026',title:'Optional historical draws',highlights:[
     {tag:'UI',text:'Choose a recorded draw before advancing a qualifying round or drawing intercontinental playoffs. Each draw starts unchecked and uses the teams in your campaign.'},
   ]},
   {version:'0.9.1',date:'Dec 2026',title:'2026 Asian qualifying draws',highlights:[

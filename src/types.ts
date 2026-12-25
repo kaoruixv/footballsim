@@ -101,6 +101,7 @@ export interface PenaltyKick {
 }
 
 export interface GoalEvent {
+  teamOnly?:true;
   minute: number;
   scorerName: string;
   scorerId?: string;
@@ -146,6 +147,7 @@ export interface MatchIncident {
   replacement?:string;
 }
 export interface MatchStats {
+  teamOnly?:true;
   savedShots?: {keeper?:string;keeperId?:string;playerId?:string;minute: number; teamId: string; player?:string}[];
   incidents?: MatchIncident[];
   possessionSequence?: string;

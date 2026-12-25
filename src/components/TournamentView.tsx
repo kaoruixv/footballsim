@@ -5201,7 +5201,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <span className="font-mono-num text-[11px] text-muted">
                           {g.minute}&apos;
                         </span>
-                        <span className="font-semibold">{g.scorerName}{g.isOwnGoal?' (OG)':''}</span>
+                        <span className="font-semibold">{g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}</span>
                         {g.isPenalty && <span className="text-[10px] text-amber-ink">(P)</span>}
                         {g.assistName && (
                           <span className="text-[10px] text-muted">
@@ -5405,7 +5405,7 @@ const BracketMatchCard: React.FC<{
         <div className="border-t border-line bg-canvas px-2 py-1 text-[9px] text-muted">
           {match.goals
             .slice(0, 3)
-            .map((g) => `${g.minute}' ${g.scorerName}${g.isOwnGoal?' (OG)':''}`)
+            .map((g) => `${g.minute}' ${g.teamOnly?'Team goal':g.scorerName}${g.isOwnGoal?' (OG)':''}`)
             .join(' · ')}
           {match.goals.length > 3 ? ` +${match.goals.length - 3}` : ''}
         </div>

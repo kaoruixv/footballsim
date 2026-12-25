@@ -11,7 +11,7 @@ export function matchHighlights(match:Match) {
     if(sheet.switchAt)events.push({minute:sheet.switchAt,teamId,kind:'tactics',label:'Tactical change'})
   }
   for(const g of match.goals??[]) events.push({minute:g.minute,teamId:g.teamId,kind:'goal',
-    label:g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal',player:g.scorerName,detail:g.assistName?'Assist · '+g.assistName:undefined});
+    label:g.teamOnly?'Team goal':g.isPenalty?'Penalty goal':g.isOwnGoal?'Own goal':'Goal',player:g.scorerName,detail:g.assistName?'Assist · '+g.assistName:undefined});
   for(const c of match.cards??[]) events.push({minute:c.minute,teamId:c.teamId,kind:c.type==='RED'||c.secondYellow?'red':'yellow',
     label:c.secondYellow?'Second yellow · Sent off':c.type==='RED'?'Red card':'Yellow card',player:c.playerName,detail:c.emergencyKeeper?'Emergency goalkeeper · '+c.emergencyKeeper:undefined});
   for(const k of match.penalties??[]) if(k.minute!==undefined&&k.outcome!=='scored')

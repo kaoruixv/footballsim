@@ -71,7 +71,7 @@ try{
   assert.notDeepEqual(e.scoringExposure([side(narrow),side()], [1,1]).regulation,e.scoringExposure([side(wider),side()], [1,1]).regulation)
   console.log('9 presets, invalid cells, swaps, 500 randomized shapes and spatial effect passed')
   Math.random=roll
-  for(const year of [1930,1958,1974,2026]){
+  for(const year of [1938,1958,1974,2026]){
     const state=world.createCustomYearState(year)
     for(let i=0;i<25;i++){
       const grid=i%2?custom:wide

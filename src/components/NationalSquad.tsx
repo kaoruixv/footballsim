@@ -11,6 +11,11 @@ const positions = [
 ] satisfies [PlayerPosition, string, string][];
 
 function careerLabel(player: ActivePlayer): string {
+  if(/^y(17|20)_/.test(player.id))return 'U-'+player.id.slice(1,3)+' World Cup squad · '+player.id.slice(4,8)
+  if(player.id.startsWith('bh_'))return 'Early international team sheets'
+  if(/^ol\d{4}_/.test(player.id))return 'Olympic squad · '+player.id.slice(2,6)
+  if(/^[a-z]{2}\d{4}_/.test(player.id))return 'Tournament squad · '+player.id.slice(2,6)
+  if(/^nt\d+$/.test(player.id))return 'International match records'
   if (player.worldCupOnly) return 'World Cup squad · Caps unverified';
   if (player.uncapped) return 'No senior caps for this team';
   const career = player.internationalCareer;
@@ -52,7 +57,7 @@ export function NationalSquad({ squad, year, allNations }: {
           <p className="mt-1 text-xs text-muted">Senior international years · Simulation squad</p>
         </div>
         <p className="text-xs text-muted">
-          {squad.length} players · <span className="font-semibold text-heading">{recorded} recorded in {year}</span>
+          {year>=2027&&year<=2030&&'Projected selection · '}{squad.length} players · <span className="font-semibold text-heading">{recorded} recorded in {year}</span>
         </p>
       </div>
 
@@ -63,7 +68,7 @@ export function NationalSquad({ squad, year, allNations }: {
           {positions.map(([code,label])=><option key={code} value={code}>{label}</option>)}
         </select>
       </div>
-      {(unit||query)&&<p className="mt-2 text-xs text-muted" role="status">{matches.length} matching players · {fillers.length} simulation fillers</p>}
+      {(unit||query)&&<p className="mt-2 text-xs text-muted" role="status">{matches.length} matching players{fillers.length>0&&' · '+fillers.length+' simulation fillers'}</p>}
       {!squad.some(p=>p.isReal) && <p className="mt-2 text-xs text-muted">No historical players available for this year.</p>}
       <div className="mt-3 space-y-3">
         {positions.map(([position, label, badge]) => {
@@ -122,8 +127,9 @@ export function NationalSquad({ squad, year, allNations }: {
 
       <details className="mt-2 text-xs text-muted">
         <summary className="cursor-pointer">How squad records are classified</summary>
+        <a className="underline" href={import.meta.env.BASE_URL+'national-rosters.txt'} target="_blank" rel="noreferrer">National roster sources and selection rules</a>
         <p className="mt-1">
-          Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
+          Squad lists record selection, not necessarily a cap. When records are incomplete, the simulation can select real players from within two years of a recorded squad. Recent internationals can be projected through 2030. Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
           A World Cup squad listing alone does not confirm a cap. Players with only that evidence are eligible for the recorded tournament. When the debut is unknown, regular selection starts with the first recorded cap. An open career can have a projected end. Olympic selection follows separate rules. Ratings are simulated.
         </p>
       </details>
