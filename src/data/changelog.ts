@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.1.0';
+export const CURRENT_APP_VERSION = '1.1.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club timelines',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'New club timelines',highlights:[
+    {tag:'ENGINE',text:'Start a new Clubs or Club + National timeline with the same settings to simulate a different season. Team strength and competition rules still shape the results.'},
+  ]},
+  {version:'1.1.0',date:'Dec 2026',title:'Club timelines',highlights:[
     {tag:'UI',text:'Choose Clubs for a separate career or Club + National to play both on a shared calendar.'},
     {tag:'ENGINE',text:'Select competitions, set their simulation detail and save a new timeline from January or July 2026.'},
   ]},

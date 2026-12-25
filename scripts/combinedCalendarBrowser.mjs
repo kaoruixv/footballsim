@@ -87,7 +87,7 @@ try {
         await click(/^Add ENG.1 /);
       }
       await page.getByLabel('Timeline name').fill(name);
-      await page.getByLabel('Simulation seed').fill('19');
+      assert.equal(await page.getByLabel('Simulation seed').count(),0);
       await click('Create Club + National timeline');
       await page.getByText('Saved · Revision 1',{exact:true}).waitFor();
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();

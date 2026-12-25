@@ -78,7 +78,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       <div className="min-w-0">
         <span aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
-        <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)} · Seed {t.seed}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
+        <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
         {simulation?.state.options.eloPolicy&&<a className="text-xs text-accent-ink hover:underline" href="#elo-checkpoint" onClick={event=>{
           event.preventDefault();navigate('Timeline');requestAnimationFrame(()=>document.getElementById('elo-checkpoint')?.focus());
         }}>Next Elo update · {nextRatingBoundary(t.date)} →</a>}

@@ -133,8 +133,9 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         return commit(next);
       })}/>:
       <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>combined?shared({kind:'open',id}):background({id}))} combined={combined}
-        launch={(name,start,settings,seed,date)=>run(async()=>{
+        launch={(name,start,settings,date)=>run(async()=>{
           const packs=await db.load(start,settings);
+          const seed=crypto.getRandomValues(new Uint32Array(1))[0];
           const initial=create(name,start,packs,settings,seed,'half-year-v1');
           if(date===undefined)return commit(initial);
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);

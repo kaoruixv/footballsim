@@ -50,6 +50,7 @@ try {
     assert(!requests.some(r=>r.includes('/core/')));
     await click(/^Add ENG\.1 /);
     await click(/^Add ENG\.2 /);
+    assert.equal(await p.getByLabel('Simulation seed').count(),0);
     await p.getByLabel('Timeline name').fill('Winter');
     await click('Create club timeline');
     await p.getByText('Saved · Revision 1').waitFor();

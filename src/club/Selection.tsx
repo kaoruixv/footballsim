@@ -19,13 +19,12 @@ export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change
 }
 
 export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
-  open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,seed:number,date?:string)=>void; busy:boolean; combined?:boolean}) {
+  open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
   const [date,setDate]=useState<string>(starts[1]);
   const anchor=combined?catalogueForDate(date):start;
   const dateValid=!combined||validDate(date)&&date>=starts[0]&&date<=lastCombinedDate;
   const [name,setName]=useState('');
-  const [seed,setSeed]=useState(()=>String(crypto.getRandomValues(new Uint32Array(1))[0]));
   const [data,setData]=useState<Catalogue>();
   const [error,setError]=useState('');
   const [retry,setRetry]=useState(0);
@@ -170,7 +169,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
         </section>
         <form className="fm-panel grid min-w-0 gap-3 p-4" onSubmit={e=>{
           e.preventDefault();
-          if(dateValid&&selected.length&&(!combined||selected.some(entry=>entry.playable)))launch(name.trim()||defaultName,anchor,settings,Number(seed),combined?date:undefined);
+          if(dateValid&&selected.length&&(!combined||selected.some(entry=>entry.playable)))launch(name.trim()||defaultName,anchor,settings,combined?date:undefined);
         }}>
           <h2 id="selection-review" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
           <p className="text-xs text-muted"><strong>Background</strong> tracks results and standings. <strong>Detailed</strong> adds available squads, tactics and match reports. You can change levels later.</p>
@@ -195,9 +194,6 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
           </div>
           <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
-          <label className="grid gap-1 text-xs">Simulation seed<input className="fm-control" type="number" min="0" max="4294967295"
-            required value={seed} onChange={e=>setSeed(e.target.value)}/></label>
-          <p className="text-xs text-muted">Keep the random seed or reuse it to repeat the same setup.</p>
           {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
           <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy || !dateValid || combined&&!selected.some(entry=>entry.playable)}>
             {combined?'Create Club + National timeline':'Create club timeline'}
