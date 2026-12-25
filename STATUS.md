@@ -58,4 +58,6 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 
 ## Combined full modes · 2026-12-25
 - Private branch codex/combined-full-modes, based on 90eb2e8e. See [combined handoff](COMBINED-FULL-MODES.md). Shared national session and full catalogue; UEFA linked all playable feeders and three competitions. No deployment.
-- Initial build, catalogue, national session and historical pack audit passed; full browser attempt rejected localhost (EPERM). Fresh release gate required on this exact candidate.
+- Application candidate dfdad68b. Complete release runner attempted on that commit: 12/25 gates passed (build, package, recovery, catalogue, national session, UEFA, both historical audits, provisional/v4/v5 Elo and full pyramid). All 13 other gates blocked before browser assertions by localhost EPERM or Chrome launch/kill EPERM. Receipt: ../qa-club-elo-table/browser-oc4MzA/summary.txt.
+- UEFA linked regression through 2032–33 (15 seasons across both starts), eligible lower-tier cup winner, 469,654 simulated club matches through July 2030. Historical audit kept 15,184 sourced scores unchanged. Full-pyramid Node RSS reached 2,717 MiB; actual device memory remains unverified.
+- Next: from this worktree run bash scripts/clubIntegratedBrowserQa.sh (without --deploy or --resume) on host. New shared national UI path, desktop/mobile rendering and persistence must pass before release.
