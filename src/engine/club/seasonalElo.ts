@@ -91,10 +91,12 @@ export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
   const first=history[0].date
   return (input,play=playMatch)=>build(input,(...args)=>{
     const [f,clubs,...rest]=args
-    if(f.date<first)return play(...args)
+    // An explicitly played fixture retains the rating window available at kickoff.
+    const asOf=input.ratingAsOf?.[args[3]]??f.date
+    if(asOf<first)return play(...args)
     const pair:Record<string,Club>=Object.create(null)
     for(const id of [f.home,f.away]){
-      const c=clubs[id],value=lookup(c,f.date)
+      const c=clubs[id],value=lookup(c,asOf)
       pair[id]=strength(c)===value?c:c.elo===null?{...c,estimate:value}:{...c,elo:value}
     }
     return play(f,pair,...rest)

@@ -27,7 +27,7 @@ export class Calendar {
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
   private readonly adjacentDates = new Map<string, [string, string, string, string]>()
   private readonly europeanDates = new Map<string,string>()
-  private readonly played: Set<string>
+  readonly played: Set<string>
   get c455() { return this.input.options.domesticVersion===7 }
   get c454() { return this.c455 || this.input.options.domesticVersion===6 }
   get c453() { return this.c454 || this.input.options.domesticVersion===5 }
@@ -108,7 +108,7 @@ export class Calendar {
       return d
     }
   }
-  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch) {
+  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:string) {
     if(this.c45 && input.packs.some(p=>p.competition?.startsWith('UEFA.'))) {
       for(let y=2025;y<=Number(input.date.slice(0,4));y++) {
         for(const d of protectedDates(y)) this.protected.add(d)
@@ -272,8 +272,10 @@ export class Calendar {
     }
     if (this.modern && plan.date!==date) f.originalDate=plan.date
     const edit = this.input.edits[key]
-    const due = date < this.input.date || this.played.has(key) || edit
     const ready = !f.firstLeg || first?.score
+    if(this.finish&&this.finish===editionKey(e)&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
+      this.played.add(key)
+    const due = date < this.input.date || this.played.has(key) || edit
     const result = ready && !unknown && (edit || (!f.score && due)) ?
       this.play(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed' && (this.input.options.realRosters===undefined||date>=this.input.start), first, edit) : f
     e.fixtures.push(result)

@@ -17,6 +17,9 @@ import { unique } from './formats'
 import { check, playMatch, strength, validateScore } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
+import {competitionProgress,sameRound} from './season'
+export {competitionProgress}
+export type {Round as CompetitionRound} from './season'
 export { domesticRules, cupDefinition, domesticAccess }
 export { allocations }
 export { cupEntries } from './cups'
@@ -64,7 +67,8 @@ function checkSettings(packs: Pack[], settings: Settings) {
     ['background', 'detailed'].includes(settings[p.competition])), 'Settings must cover exactly the selected competitions')
 }
 
-function project(input:Inputs,previous?:State,verify?:State['ratingHistory']):State {
+function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:string):State {
+  const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||input.options.eloPolicy==='half-year-v1','Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
@@ -106,7 +110,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory']):St
   throw new Error('Seasonal club Elo replay did not converge')
 }
 
-function build(input: Inputs,play=playMatch): State {
+function buildEditions(input: Inputs,play=playMatch,finish?:string): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
@@ -119,7 +123,7 @@ function build(input: Inputs,play=playMatch): State {
   checkSettings(packs, settings)
   check(packs.length, 'Empty club snapshot')
   const codes = unique(packs.map(p => p.competition), 'competition list')
-  const cal = new Calendar({ ...input, packs },play)
+  const cal = new Calendar({ ...input, packs },play,finish)
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
   const c4=cal.modern
   const history:SeasonScores[]=cal.c45 && continental.length===3 ? [...options.coefficientHistory??[]] : []
@@ -269,9 +273,21 @@ function build(input: Inputs,play=playMatch): State {
   }
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
   const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.keys.has(k))
+  const played=[...cal.played].filter(k=>cal.keys.has(k))
+  const ratingAsOf:Record<string,string>={}
+  if(options.eloPolicy&&played.length){
+    const boundary=nextRatingBoundary(date)
+    for(const e of cal.editions)for(const f of e.fixtures){
+      const key=matchKey(e,f.id)
+      if(!cal.played.has(key))continue
+      if(input.ratingAsOf?.[key])ratingAsOf[key]=input.ratingAsOf[key]
+      else if(f.date>=boundary)ratingAsOf[key]=date
+    }
+  }
+  const {ratingAsOf:_,...base}=input
   return {
-    ...input, version: versionFor(options), editions: cal.editions, invalidated,
-    played: input.played.filter(k => cal.keys.has(k)),
+    ...base,...(Object.keys(ratingAsOf).length?{ratingAsOf}:{}), version: versionFor(options), editions: cal.editions, invalidated,
+    played,
     edits: Object.fromEntries(Object.entries(input.edits).filter(([k]) => cal.keys.has(k)))
   }
 }
@@ -300,7 +316,7 @@ export function history(state: State) {
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
-  const input: Inputs = { packs, seed, start, date, options, played, edits, settings: { ...settings } }
+  const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
   if (command.type === 'advance') {
     validDate(command.through)
@@ -320,6 +336,18 @@ export function apply(state: State, command: Command, settings: Settings = state
         (e.deferred || history(next).some(old => editionKey(old) === editionKey(e))), 'Incomplete edition or missing next field')
       return next
     }
+    if(command.type==='simulateRound'||command.type==='simulateCompetition'){
+      check(e.season===command.season,'Stale competition season')
+      const {ready}=competitionProgress(e)
+      if(command.type==='simulateCompetition'){
+        if(!ready.length)return state
+        return project(input,state,undefined,editionKey(e))
+      }
+      const group=ready.filter(f=>sameRound(f,command.group))
+      if(!group.length)return state
+      input.played=[...played,...group.map(f=>matchKey(e,f.id))]
+      return project(input,state)
+    }
     const f = e.fixtures.find(g => g.id === command.match)
     check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
     check(!f.firstLeg || e.fixtures.some(first => first.id === f.firstLeg && first.score), 'Play the first leg first')
@@ -338,13 +366,9 @@ export function apply(state: State, command: Command, settings: Settings = state
         }
       }
     } else {
-      check(command.type === 'simulate' && !f.score && !f.historicalUnknown, 'Expected a playable unplayed match')
-      if(options.eloPolicy){
-        // Playing a future match in a seasonal timeline advances the whole
-        // shared date through that game, rather than pre-playing a future epoch.
-        input.date=day(f.date,1)
-        check(input.date>=date,'Cannot play an overdue match outside the calendar')
-      }else input.played = [...played, key]
+      check(command.type==='simulate','Expected a match command')
+      if(f.score)return state
+      input.played = [...played, key]
     }
   }
   return project(input,state)
@@ -367,7 +391,12 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
       Number.isFinite(p.rating)&&p.rating>0&&p.rating<=100)&&new Set(roster.map(p=>p.id)).size===roster.length,'Invalid real roster')
   }
   if(options.eloPolicy)check(Array.isArray(state.ratingHistory),'Invalid seasonal club Elo history')
-  const replay = project({ packs, seed, start, date, options, played, edits, settings: state.settings },undefined,state.ratingHistory)
+  for(const asOf of Object.values(state.ratingAsOf??{})){
+    validDate(asOf)
+    check(asOf>=start&&asOf<=date,'Invalid play window')
+  }
+  const replay = project({ packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: state.settings },undefined,state.ratingHistory)
+  check(JSON.stringify(replay.ratingAsOf)===JSON.stringify(state.ratingAsOf),'Invalid explicit rating windows')
   check(JSON.stringify(replay.ratingHistory)===JSON.stringify(state.ratingHistory),'Invalid seasonal club Elo history')
   check(!replay.invalidated.length && Array.isArray(state.editions) && replay.editions.length===state.editions.length &&
     replay.editions.every((edition,i)=>JSON.stringify(edition)===JSON.stringify(state.editions[i])),

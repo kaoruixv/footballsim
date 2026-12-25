@@ -68,6 +68,8 @@ export type Command =
   | { type:'manage'; club:string; enabled:boolean; selection?:import('./players').ClubPlan }
   | { type: 'edit'; competition: string; season?: string; match: string; score: Score }
   | { type: 'simulate'; competition: string; match: string }
+  | { type:'simulateRound'; competition:string; season:string; group:import('./season').Round }
+  | { type:'simulateCompetition'; competition:string; season:string }
   | { type: 'advance'; through: string }
   | { type: 'rollover'; competition: string }
 
@@ -106,6 +108,7 @@ export type Options = MatchOptions & {
 }
 export type Inputs = {
   start: Start; seed: number; packs: Pack[]; options: Options; settings: Settings
+  ratingAsOf?: Record<string,string>
   date: string; played: string[]; edits: Record<string, Score>
 }
 export type State = Inputs & { version: string; editions: Edition[]; invalidated: string[]; ratingHistory?:RatingSettlement[] }

@@ -5,7 +5,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor,MatchSheets} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
-import type {State} from '../engine/club'
+import {current as currentEdition,type State} from '../engine/club'
 import {ArrowLeft, GitBranch} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
 import {engine, hasFormat, requiredBackground, rulesFamily, view} from './bridge';
@@ -15,6 +15,7 @@ import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
 import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls';
 import {Crest,CrestVersion} from './Crest';
+import {SeasonActions} from './SeasonActions'
 import {SeasonTimeline} from './SeasonTimeline';
 import {nextRatingBoundary,ratingLookup} from '../engine/club/seasonalElo';
 
@@ -122,7 +123,8 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       </div>
       {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} seasonal={!!simulation?.state.options.eloPolicy}/>}
+      {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation}/>}
       {tab==='Clubs' && <Clubs profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
@@ -205,7 +207,7 @@ function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:bo
 }
 
 export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first?:Score;save:(s:Score)=>void;cancel:()=>void}) {
-  const score=f.score!;
+  const score:Score=f.score??{hg:0,ag:0};
   const [hg,setHome]=useState(String(score.hg));
   const [ag,setAway]=useState(String(score.ag));
   const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+(first?first.ag-first.hg:0)===0;
@@ -226,7 +228,7 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
         next.kicks=[Number(h),Number(a)];
       }
     }
-    if (unchanged && String(next.kicks)===String(score.kicks)) return cancel();
+    if (f.score && unchanged && String(next.kicks)===String(score.kicks)) return cancel();
     save(next);
   }}>
     <input type="number" inputMode="numeric" name="hg" aria-label="Home goals" className="fm-control w-20"
@@ -245,7 +247,7 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
   </form>;
 }
 
-export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;seasonal?:boolean}) {
+export function Matches({edition:e,detailed,act,playable,focus}:{focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean}) {
   const [editing,setEditing]=useState('');
   const [filter,setFilter]=useState('all');
   const [limit,setLimit]=useState(40);
@@ -267,7 +269,6 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
     </select>
     <span className="text-xs text-muted" role="status">{matches.length} fixtures</span></div>}
     {e.fixtures.some(f=>f.historicalUnknown)&&<p className="mb-2 text-xs text-muted">Historical fixture information is incomplete. Unsourced pairings and dates are hidden; missing results remain unknown.</p>}
-    {seasonal&&playable&&matches.some(m=>!m.score)&&<p className="mb-2 text-xs text-amber-ink">Playing a match advances every competition through that date.</p>}
     {!matches.length && <p className="py-2">No matching fixtures available.</p>}
     {matches.slice(0,limit).map(f=>{
       const first=f.firstLeg?legs.get(f.firstLeg)?.score:undefined;
@@ -286,10 +287,14 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
       {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
       {f.players&&<MatchSheets report={f.players} names={e.clubs}/>}
       {detailed&&f.score&&!f.players&&<p className="text-xs text-muted">Team-level result · No individual match report available.</p>}
-      {act && f.counts && !f.historicalUnknown && (f.score?editing===f.id?
+      {act && f.counts && !f.historicalUnknown && (f.score||playable) && (blocked?
+        <p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:
+        editing===f.id?
         <ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
-        <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>Edit result</button>:
-        playable && (blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})} title={seasonal?'Advance all competitions through this fixture date':undefined}>Play match</button>))}
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
+          {!f.score&&<button className="fm-btn" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>}
+          <button className="fm-btn" onClick={()=>setEditing(f.id)}>{f.score?'Edit result':'Enter result'}</button>
+        </div>)}
     </div>})}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
   </div>;

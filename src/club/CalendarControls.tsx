@@ -90,6 +90,6 @@ export function CalendarControls({state,first,act,rollover,combined}:{
       </label>
       <button className="fm-btn" disabled={!allowed}>Advance calendar</button>
     </form>
-    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}All competitions advance together. Play includes the day shown. Advance stops before kickoff.{!combined&&' Next season follows the selected competition.'}</p>
+    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}These calendar controls advance all competitions together. Use Matches to play one competition independently. Play includes the day shown. Advance stops before kickoff.{!combined&&' Next season follows the selected competition.'}</p>
   </section>
 }
