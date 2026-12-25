@@ -1,4 +1,5 @@
 import type {TimelineState} from '../types';
+import {prepareSelections} from '../data/selectionSource'
 import {normalizeTimelineState} from './normalize';
 import {manage,TimelineStore,Conflict,type Receipt} from './store';
 import {checkName,type NationalSummary,type Point,type Origin} from './nationalLibrary';
@@ -11,6 +12,7 @@ export async function readSession(row:NationalSummary,point?:Point):Promise<Nati
   const store=new TimelineStore(row.id);
   const saved=await store.read(false,point);
   if(!saved||saved.receipt.rev!==row.revision) throw new Conflict();
+  await prepareSelections();
   const state=normalizeTimelineState(await saved.decode());
   return {store,state,receipt:saved.receipt,summary:row};
 }

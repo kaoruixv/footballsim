@@ -73,6 +73,14 @@ assert.deepEqual(chunks.filter(x=>x.file.includes('.worker-')).map(x=>x.file.spl
 const html=readFileSync(join(dir,'index.html'),'utf8');
 const entry=[...html.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map(m=>m[1]);
 assert(entry.length>1 && entry.every(f=>assets.includes(f)));
+const selections=assets.filter(f=>/^national-selections-.*\.js$/.test(f));
+assert.equal(selections.length,1);
+assert(!entry.includes(selections[0]),'Squad evidence must load on demand');
+const source=readFileSync('src/data/historical/nationalSelections.csv','utf8');
+const built=await import(new URL('../dist/assets/'+selections[0],import.meta.url));
+assert(built.default===source,'Deferred selection evidence differs from source');
+const initialGzip=chunks.filter(c=>entry.includes(c.file)).reduce((sum,c)=>sum+c.gzip,0);
+assert(initialGzip>0 && initialGzip<=1873284*.75,'Initial JS exceeds the browser budget');
 assert(entry.every(f=>!(/ClubApp-|Competition-|projection\.worker-/.test(f))));
 const css=entry.filter(f=>f.endsWith('.css')).map(f=>readFileSync(join(dir,'assets',f)));
 assert(css.reduce((n,f)=>n+gzipSync(f).length,0)<25000,'Initial CSS exceeded 25 kB gzip');

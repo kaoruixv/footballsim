@@ -6,6 +6,7 @@ import {Modal} from '../components/Modal';
 import {useEffect,useRef,useState} from 'react';
 import {ArchiveRestore,CircleCheck,Download,History,Save,Upload,X} from 'lucide-react';
 import {library,TimelineStore,LEGACY_KEY,Conflict,backup,type Receipt} from './store';
+import {prepareSelections} from '../data/selectionSource'
 import {normalizeTimelineState} from './normalize';
 import type {TimelineState} from '../types';
 import {createInitialState} from '../engine/simulator';
@@ -115,6 +116,8 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void,simulating=f
         if(!record&&legacy===null) return;
         const parsed=record?await record.decode():JSON.parse(legacy!);
         if(cancelled) return;
+        await prepareSelections();
+        if(cancelled)return;
         const restored=normalizeTimelineState(parsed);
         if(record){
           const row=selected??await storeRef.current.register(restored,record.receipt.rev);
@@ -185,7 +188,14 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void,simulating=f
     }finally{changing.current=false;setBusy('')}
   }
   async function launch(next:TimelineState){
-    if(!hasSession&&!receipt.rev){setState(next);return true}
+    if(!hasSession&&!receipt.rev){
+      if(changing.current)return false;
+      changing.current=true;
+      setBusy('Loading national squads…');
+      try{await prepareSelections();setState(next);return true}
+      catch{setRecovery({reason:'Could not load national squads. Check your connection and launch again.'});setMenu(true);return false}
+      finally{changing.current=false;setBusy('')}
+    }
     try{await startSeparate(next);return true}
     catch(e){setRecovery({reason:message(e)});setMenu(true);return false}
   }
@@ -211,6 +221,8 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void,simulating=f
       raw=raw??previous?.raw();
       const parsed=file?JSON.parse(await file.text()):await previous?.decode();
       if(token!==request.current) return;
+      await prepareSelections();
+      if(token!==request.current)return;
       const timeline=normalizeTimelineState(parsed);
       const rev=previous?.rev??parsed.backupRevision;
       const source=(file?.name??'Previous save')+(Number.isSafeInteger(rev)?' · Revision '+rev:' · Legacy save');

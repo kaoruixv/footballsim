@@ -1,7 +1,8 @@
+import {prepareSelections} from '../data/selectionSource'
 import {useState} from 'react'
 import {deferredView} from '../components/deferredView'
 
-export const Workshop=deferredView(()=>import('./Workshop').then(m=>m.Workshop))
+export const Workshop=deferredView(()=>Promise.all([import('./Workshop'),prepareSelections()]).then(([m])=>m.Workshop))
 
 const Records=deferredView(()=>import('./TimelineRecords').then(m=>m.TimelineRecords))
 export function WorkshopHistory({kind,id}:{kind:'national'|'club';id?:string}){

@@ -139,7 +139,9 @@ try {
         console.log(width+'px · Shared league copy, mixed knockout and replay left both club stores unchanged.');
       }
       await click('National competitions');
-      assert.equal(await button('National competitions').getAttribute('aria-pressed'),'true');
+      const nav=page.getByRole('navigation',{name:'Club navigation'});
+      await nav.getByRole('button',{name:'National competitions',exact:true}).and(page.locator('[aria-current="page"]')).waitFor();
+      assert.equal(await nav.locator('[aria-current="page"]').count(),1);
       await page.getByLabel('National competition',{exact:true}).waitFor();
       const national=page.getByLabel('National competition',{exact:true});
       await national.selectOption({label:'2026 FIFA World Cup · Complete'});

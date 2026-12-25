@@ -30,6 +30,17 @@ export default defineConfig(({ command }) => {
     base: './',
     publicDir: command === 'build' ? false : 'public',
     plugins: [
+      // Only the interactive browser entry has asynchronous loading gates.
+      // Worker builds have their own plugin pipeline and keep synchronous data.
+      {
+        name: 'defer-national-selections',
+        enforce: 'pre',
+        apply: 'build',
+        resolveId(source,importer,options) {
+          if(!options.ssr && importer && /(?:^|\/)selectionSource$/.test(source))
+            return fileURLToPath(new URL('src/data/selectionSource.browser.ts',import.meta.url))
+        }
+      },
       react(),
       tailwindcss(),
       {
@@ -83,6 +94,7 @@ export default defineConfig(({ command }) => {
         output: {
           // Keep reference records reusable when UI and engine code change.
           manualChunks(id) {
+            if(id.endsWith('/nationalSelections.csv?raw'))return 'national-selections'
             if ((id.endsWith('.csv?raw') && id.includes('/src/data/')) || /\/historical\/(playerEvidence|internationalPlayerCareers|internationalPlayerAliases|otherInternationalEvidence)\.json$/.test(id)) {
               return 'national-reference'
             }

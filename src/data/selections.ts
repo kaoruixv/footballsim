@@ -1,6 +1,6 @@
 import {nationalBirth} from './nationalBirth'
 import type {HistoricalPlayer,PlayerPosition} from '../types'
-import records from './historical/nationalSelections.csv?raw'
+import {selectionRecords} from './selectionSource'
 import {readSheet,requireNation} from './catalogue'
 
 // Supplemental squad records are separate from the verified senior career index.
@@ -18,7 +18,7 @@ let index:Map<string,Observation[]>|undefined
 function load(){
   const ids=new Set<string>()
   const groups=new Map<string,Observation[]>()
-  readSheet('nationalSelections.csv',records,'nation,id,name,position,birth,years,appearances',
+  readSheet('nationalSelections.csv',selectionRecords(),'nation,id,name,position,birth,years,appearances',
     ([nationId,id,name,unit,dob,dates,games],at)=>{
       requireNation(nationId,at)
       const years=dates.split('|').map(Number)
