@@ -48,7 +48,8 @@ Existing coaching logs remain authoritative for managed plans.
 
 - Background leagues use settings[code] = 'background' and the same finish command.
   Read edition.table, champion, promoted and movements after projection. Load packs
-  and requiredBackground dependencies first. No automatic generation for absent leagues.
+  and requiredBackground dependencies first. [C6.3](C63-DOMESTIC.md) adds automatic
+  preparation for new timelines and a domestic completion command.
 - European qualification uses the existing pathways projection on season creation.
   Read movements, entries, transfers and coefficients from the returned editions.
   Never append qualification rows after edits. The three UEFA competitions can wait

@@ -45,7 +45,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/280 of 280/).waitFor();
+    await p.getByText(/302 of 302/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     await p.getByLabel('Search competitions').fill('Arsenal');
@@ -105,6 +105,7 @@ try {
     await p.getByText('Saved · Revision 2').waitFor();
     await click('Matches');
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
+    await click('Matches');
     await click('Play match');
     await p.getByText('Saved · Revision 3').waitFor();
     await click('Play round');
@@ -114,6 +115,7 @@ try {
     await p.getByText('Competition complete',{exact:true}).waitFor();
     await p.getByText('2026-01-01 · Club football',{exact:true}).waitFor();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.2');
+    await click('Matches');
     await p.getByRole('button',{name:'Play match',exact:true}).first().waitFor();
     await fits();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
@@ -121,16 +123,26 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('History');
     await click(/^2025-26/);
+    // Only ENG.1 and ENG.2 were picked. The linked third division
+    // already has a full season, including simulated results, on first open.
+    await p.getByLabel('Competition',{exact:true}).selectOption('ENG.3');
+    await click('History');
+    await click(/^2025-26/);
+    await p.getByLabel('Match filter').waitFor();
+    await p.getByText(/· simulated/).first().waitFor();
+    await p.getByRole('button',{name:'Edit result',exact:true}).first().waitFor();
+    assert(!requests.some(url=>url.includes('/slices/')||url.includes('/real-rosters/')));
+    await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/223 of 223/).waitFor();
+    await p.getByText(/246 of 246/).waitFor();
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
     await p.getByRole('heading',{name:/Allsvenskan/}).waitFor();
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/223 of 223/).waitFor();
+    await p.getByText(/246 of 246/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);

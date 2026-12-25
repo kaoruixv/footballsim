@@ -99,7 +99,7 @@ try {
         assert.equal(initial.database,release.version);
         assert.equal(initial.start,'2026-07-01');
         assert.equal(initial.nationalYear,2027);
-        assert.equal(initial.competitions,70);
+        assert.equal(initial.competitions,234);
         assert.equal(initial.fabricated,0);
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
@@ -112,7 +112,7 @@ try {
           await page.getByLabel('Match filter').waitFor();
         }
         for(const code of ['POR.2','CZE.2'])assert(clubPacks.delete(core+code+'.json'));
-        assert.equal(clubPacks.size,70);
+        assert.equal(clubPacks.size,178);
         assert([...clubPacks].every(path=>path.startsWith(core)));
       }
       if(!fullScope){
@@ -173,7 +173,7 @@ try {
         assert.equal(resumed.date,'2027-04-01');
         assert.equal(resumed.database,release.version);
         assert.equal(resumed.nationalYear,2027);
-        assert.equal(resumed.competitions,70);
+        assert.equal(resumed.competitions,234);
         assert.equal(Object.keys(resumed.uefa).length,3);
         assert.equal(resumed.fabricated,0);
       }
@@ -185,7 +185,7 @@ try {
       assert.equal(await page.getByRole('button',{name:/^January combined test/}).count(),0);
       if(!fullScope)await checkCombinedWorker(page,name);
       assert.deepEqual(errors,[]);
-      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 70 competitions and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
+      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 70 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
     } finally {await context.close();}
   }
 } finally {
