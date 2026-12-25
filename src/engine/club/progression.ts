@@ -6,7 +6,7 @@ import type { Edition, LeagueRule, Promotion } from './types'
 import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
 import {dutchReserveExchange} from './dutchReserves'
-import {minimumReserveTier,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
+import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
@@ -252,12 +252,15 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         if(!reserveTeam(g.clubs[r.club],cal.input.options))return false
         const owner=parent(cal,r.club)
         if(!owner)return false
-        const location=[...fields].find(([code,ids])=>code.startsWith(g.competition.slice(0,4))&&ids.includes(owner))
-        if(!location||tierNumber(location[0])>tierNumber(target))return false
-        const ownerLeague=leagues.get(location[0])
-        if(ownerLeague&&!ownerLeague.complete&&!ownerLeague.deferred)return true
-        const upper=rules[location[0]]?.promotion?.to
-        return !!upper&&!!leagues.get(upper)&&!leagues.get(upper)!.complete&&!leagues.get(upper)!.deferred
+        const level=reserveLevel(g.clubs[r.club],cal.input.options)
+        return [...fields].some(([code,ids])=>{
+          if(!code.startsWith(g.competition.slice(0,4))||tierNumber(code)>tierNumber(target))return false
+          if(!ids.some(id=>id===owner||(reserveLevel(cal.clubs[id],cal.input.options)<level&&parent(cal,id)===owner)))return false
+          const ownerLeague=leagues.get(code)
+          if(ownerLeague&&!ownerLeague.complete&&!ownerLeague.deferred)return true
+          const upper=rules[code]?.promotion?.to
+          return !!upper&&!!leagues.get(upper)&&!leagues.get(upper)!.complete&&!leagues.get(upper)!.deferred
+        })
       }))
       if(parentUnsettled){for(const g of feeders)g.complete=false;continue}
       let pending=false
@@ -296,8 +299,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           const owner=parent(cal,id)
           if(!owner)return false
           if(reserveRulesEnabled(cal.input.options)) {
-            const division=[...fields].find(([code,ids])=>code.startsWith(target.slice(0,4))&&ids.includes(owner))
-            const min=division?minimumReserveTier(target.slice(0,3),tierNumber(division[0]),/\bIII\b/.test(cal.clubs[id].name)):undefined
+            const min=reserveMinimumTier(cal,id,fields)
             if(min!==undefined&&tierNumber(target)<min)return true
           }
           return incoming.includes(owner)
@@ -397,7 +399,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         const owner=parent(cal,id)
         if(!owner)return false
         const location=[...fields].find(([league,members])=>league.startsWith('GER.')&&members.includes(owner)&&leagues.get(league)?.complete)
-        return !!location&&(minimumReserveTier('GER',tierNumber(location[0]))??0)>tierNumber(code)
+        return !!location&&(reserveMinimumTier(cal,id,fields)??0)>tierNumber(code)
       })
       if(!illegal.length)continue
       for(const id of illegal){
@@ -408,6 +410,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       fields.set(code,ids.filter(id=>!illegal.includes(id)))
       sizes.set(code,sizes.get(code)!-illegal.length)
       warning(leagues.get(code)!,'Reserve relegated to Oberliga; its unmodelled replacement leaves a league vacancy.')
+    }
+  }
+  if(reserveRulesEnabled(cal.input.options))for(const [code,ids] of fields)if(leagues.get(code)?.complete){
+    for(const id of ids)if(reserveTeam(cal.clubs[id],cal.input.options)){
+      const min=reserveMinimumTier(cal,id,fields)
+      if(min!==undefined&&tierNumber(code)<min)
+        warning(leagues.get(code)!,'Reserve hierarchy requires a further relegation; verified replacement or lower division unavailable.')
     }
   }
   unique([...fields.values()].flat(), 'domestic pyramid')

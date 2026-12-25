@@ -70,3 +70,29 @@ archive. `scripts/clubAdvance.mjs half-year-v6 2030-07-01`: both starts.
 The CSV itself is retained in the workspace/Library. SHA-256:
 `5219cf976d754333bd0fdabc7dc96234f52ea315c0703189043b755409e670f4`.
 Import using `python3 scripts/importClubEloV6.py <edited CSV>`.
+
+## Integrated 1.3.1 catalogue audit
+
+Both 2026 starts are checked by `scripts/clubReserveCatalogue.mjs`.
+`CLUB-RESERVE-CATALOGUE.json` lists all 55 associations, including
+Liechtenstein (no independent domestic league), and every available
+league pack, with each identified reserve's ordinal and resolved parent.
+A C/III side cannot move above or alongside the B/II side, even if the
+first team is several divisions higher. D/IV, numbered and youth aliases
+are checked too. Senior names ending in accented letters or founding
+names are not mistaken for reserve suffixes. Unknown parent identities
+block new promotions. Existing membership is retained; when a verified
+forced relegation cannot be represented at the loaded boundary it is
+reported instead of inventing a replacement.
+
+Additional federation evidence: [BFU 2025/26 rulebook, article 8](https://bfunion.bg/uploads/2025-08-08/naredba-2025-2026-final-final-27062025.pdf)
+passes third-tier reserve promotion places to eligible independent teams;
+existing tier-two B teams are not automatically excluded.
+[HNS decision](https://hns.family/vijesti/29060/odluke-izvrsnog-odbora-hns-a/)
+allows Croatian second teams as high as the second level.
+[EPO 2025 B-team regulations](https://www.epo.gr/sites/default/files/file-content-card/2025-09/Kanonismos_%CE%92_Omadwn_2025.pdf)
+exclude Greek B teams from Super League 1 and require separate admission
+to Super League 2. Administrative licensing and unmodeled tiers remain
+limitations. For other associations without confirmed new-promotion rules,
+the conservative restriction remains; catalogue coverage is not a claim
+of complete federation-rulebook verification.

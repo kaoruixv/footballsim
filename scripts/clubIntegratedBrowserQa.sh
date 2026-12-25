@@ -52,6 +52,7 @@ run uefa-linked node scripts/clubUefa.mjs
 run historical-club node scripts/allHistoricalClubFixtures.mjs
 run historical-national node scripts/strictHistoricalFixtures.mjs
 run elo-provisional node scripts/clubEloProvisional.mjs
+run reserve-catalogue node scripts/clubReserveCatalogue.mjs
 run club-reserve-rules node scripts/clubReserveRules.mjs
 run elo-v6-replay node scripts/clubEloV2.mjs half-year-v6
 run elo-v5-replay node scripts/clubEloV2.mjs half-year-v5

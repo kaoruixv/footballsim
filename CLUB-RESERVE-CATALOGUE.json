@@ -1,0 +1,5122 @@
+[
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.3.a",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.3.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.4.a",
+    "teams": [
+      {
+        "name": "KF Tirana B",
+        "level": 2,
+        "owner": "KF Tirana"
+      },
+      {
+        "name": "KF Vllaznia Shkodër B",
+        "level": 2,
+        "owner": "KF Vllaznia"
+      },
+      {
+        "name": "FC Dinamo City Tiranë B",
+        "level": 2,
+        "owner": "FC Dinamo City"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ALB",
+    "league": "ALB.4.b",
+    "teams": [
+      {
+        "name": "FK Apolonia Fier B",
+        "level": 2,
+        "owner": "FK Apolonia Fier"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AND",
+    "league": "AND.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AND",
+    "league": "AND.2",
+    "teams": [
+      {
+        "name": "FC Santa Coloma B",
+        "level": 2,
+        "owner": "FC Santa Coloma"
+      },
+      {
+        "name": "UE Santa Coloma B",
+        "level": 2,
+        "owner": "UE Santa Coloma"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ARM",
+    "league": "ARM.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ARM",
+    "league": "ARM.2",
+    "teams": [
+      {
+        "name": "Van-2 (Charencavan)",
+        "level": 2,
+        "owner": "FC Van"
+      },
+      {
+        "name": "Shirak-2 (Gyumri)",
+        "level": 2,
+        "owner": "FC Shirak"
+      },
+      {
+        "name": "BKMA-2 (Yerevan)",
+        "level": 2,
+        "owner": "BKMA"
+      },
+      {
+        "name": "Ararat-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Ararat Yerevan"
+      },
+      {
+        "name": "Ararat-Armenia-2 (Yerevan)",
+        "level": 2,
+        "owner": "Ararat-Armenia FC"
+      },
+      {
+        "name": "Noah-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Noah"
+      },
+      {
+        "name": "Urartu-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Urartu"
+      },
+      {
+        "name": "Pyunik Academy (Yerevan)",
+        "level": 2,
+        "owner": "FC Pyunik"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AUT",
+    "league": "AUT.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AUT",
+    "league": "AUT.2",
+    "teams": [
+      {
+        "name": "Young Violets Austria Wien",
+        "level": 2,
+        "owner": "FK Austria Wien"
+      },
+      {
+        "name": "SK Sturm Graz II",
+        "level": 2,
+        "owner": "SK Sturm Graz"
+      },
+      {
+        "name": "SK Rapid Wien II",
+        "level": 2,
+        "owner": "SK Rapid Wien"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AUT",
+    "league": "AUT.3.mitte",
+    "teams": [
+      {
+        "name": "SV Ried II",
+        "level": 2,
+        "owner": "SV Ried"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AUT",
+    "league": "AUT.3.ost",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AUT",
+    "league": "AUT.3.west",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AZE",
+    "league": "AZE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AZE",
+    "league": "AZE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "AZE",
+    "league": "AZE.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BEL",
+    "league": "BEL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BEL",
+    "league": "BEL.2",
+    "teams": [
+      {
+        "name": "RSCA Futures (Brussel)",
+        "level": 2,
+        "owner": "RSC Anderlecht"
+      },
+      {
+        "name": "Club NXT (Brugge)",
+        "level": 2,
+        "owner": "Club Brugge"
+      },
+      {
+        "name": "Jong KAA Gent",
+        "level": 2,
+        "owner": "KAA Gent"
+      },
+      {
+        "name": "Jong Genk",
+        "level": 2,
+        "owner": "KRC Genk"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.2.fbih",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.2.rs",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.fbih-centar",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.fbih-jug",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.fbih-sjever",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.fbih-zapad",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.rs-istok",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BIH",
+    "league": "BIH.3.rs-zapad",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BLR",
+    "league": "BLR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BLR",
+    "league": "BLR.2",
+    "teams": [
+      {
+        "name": "FC Minsk-2",
+        "level": 2,
+        "owner": "FC Minsk"
+      },
+      {
+        "name": "FC Hómieĺ-2",
+        "level": 2,
+        "owner": "Homiel"
+      },
+      {
+        "name": "BATE-2 (Barýsaŭ)",
+        "level": 2,
+        "owner": "FC BATE Borisov"
+      },
+      {
+        "name": "Dynáma-2 (Minsk)",
+        "level": 2,
+        "owner": "FC Dinamo Minsk"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.2",
+    "teams": [
+      {
+        "name": "Ludogorets 1945 II (Razgrad)",
+        "level": 2,
+        "owner": "PFC Ludogorets Razgrad"
+      },
+      {
+        "name": "CSKA-Sofia II (Sofija)",
+        "level": 2,
+        "owner": "PFC CSKA Sofia"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.3.ne",
+    "teams": [
+      {
+        "name": "Spartak 1918 II (Varna)",
+        "level": 2,
+        "owner": "FC Spartak Varna"
+      },
+      {
+        "name": "Fratriya II (Benkovski)",
+        "level": 2,
+        "owner": "Fratriya (Benkovski)"
+      },
+      {
+        "name": "Ludogorets 1945 III (Razgrad)",
+        "level": 3,
+        "owner": "PFC Ludogorets Razgrad"
+      },
+      {
+        "name": "Cherno more II (Varna)",
+        "level": 2,
+        "owner": "PFC Cherno More Varna"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.3.nw",
+    "teams": [
+      {
+        "name": "Etar VT II (Veliko Tarnovo)",
+        "level": 2,
+        "owner": "Etar VT (Veliko Tarnovo)"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.3.se",
+    "teams": [
+      {
+        "name": "Lokomotiv 1926 II (Plovdiv)",
+        "level": 2,
+        "owner": "PFC Lokomotiv Plovdiv"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "BUL",
+    "league": "BUL.3.sw",
+    "teams": [
+      {
+        "name": "Levski II (Sofija)",
+        "level": 2,
+        "owner": "PFC Levski Sofia"
+      },
+      {
+        "name": "CSKA-Sofia III (Sofija)",
+        "level": 3,
+        "owner": "PFC CSKA Sofia"
+      },
+      {
+        "name": "Slavija 1913 II (Sofija)",
+        "level": 2,
+        "owner": "PFC Slavia Sofia"
+      },
+      {
+        "name": "Septemvri II (Sofija)",
+        "level": 2,
+        "owner": "Septemvri Sofia"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CRO",
+    "league": "CRO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CRO",
+    "league": "CRO.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CRO",
+    "league": "CRO.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CYP",
+    "league": "CYP.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CYP",
+    "league": "CYP.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CYP",
+    "league": "CYP.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CYP",
+    "league": "CYP.4",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CZE",
+    "league": "CZE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CZE",
+    "league": "CZE.2",
+    "teams": [
+      {
+        "name": "SK Slavia Praha B",
+        "level": 2,
+        "owner": "SK Slavia Praha"
+      },
+      {
+        "name": "FC Baník Ostrava B",
+        "level": 2,
+        "owner": "FC Baník Ostrava"
+      },
+      {
+        "name": "AC Sparta Praha B",
+        "level": 2,
+        "owner": "AC Sparta Praha"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CZE",
+    "league": "CZE.3.a",
+    "teams": [
+      {
+        "name": "Bohemians Praha 1905 B",
+        "level": 2,
+        "owner": "FC Bohemians 1905 Praha"
+      },
+      {
+        "name": "SK Slavia Praha C",
+        "level": 3,
+        "owner": "SK Slavia Praha"
+      },
+      {
+        "name": "SK Dynamo Č. Budějovice B",
+        "level": 2,
+        "owner": "SK Dynamo České Budějovice"
+      },
+      {
+        "name": "FK Příbram B",
+        "level": 2,
+        "owner": "FK Příbram"
+      },
+      {
+        "name": "FK Dukla Praha B",
+        "level": 2,
+        "owner": "FK Dukla Praha"
+      },
+      {
+        "name": "FC Viktoria Plzeň B",
+        "level": 2,
+        "owner": "Viktoria Plzeň"
+      },
+      {
+        "name": "FC Táborsko B",
+        "level": 2,
+        "owner": "FC Táborsko"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CZE",
+    "league": "CZE.3.b",
+    "teams": [
+      {
+        "name": "FK Jablonec B",
+        "level": 2,
+        "owner": "FK Jablonec"
+      },
+      {
+        "name": "FK Teplice B",
+        "level": 2,
+        "owner": "FK Teplice"
+      },
+      {
+        "name": "FK Mladá Boleslav B",
+        "level": 2,
+        "owner": "FK Mladá Boleslav"
+      },
+      {
+        "name": "FK Pardubice B",
+        "level": 2,
+        "owner": "FK Pardubice"
+      },
+      {
+        "name": "FC Hradec Králové B",
+        "level": 2,
+        "owner": "FC Hradec Králové"
+      },
+      {
+        "name": "FC Slovan Liberec B",
+        "level": 2,
+        "owner": "FC Slovan Liberec"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "CZE",
+    "league": "CZE.3.msfl",
+    "teams": [
+      {
+        "name": "SK Sigma Olomouc B",
+        "level": 2,
+        "owner": "SK Sigma Olomouc"
+      },
+      {
+        "name": "FC Zlín B",
+        "level": 2,
+        "owner": "FC Zlín"
+      },
+      {
+        "name": "FC Zbrojovka Brno B",
+        "level": 2,
+        "owner": "FC Zbrojovka Brno"
+      },
+      {
+        "name": "1. FC Slovácko B",
+        "level": 2,
+        "owner": "1. FC Slovácko"
+      },
+      {
+        "name": "MFK Karviná B",
+        "level": 2,
+        "owner": "MFK Karviná"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "DEN",
+    "league": "DEN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "DEN",
+    "league": "DEN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "DEN",
+    "league": "DEN.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "DEN",
+    "league": "DEN.4",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.4",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.5",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.6.national-league-north",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.6.national-league-south",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.7.isthmian",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.7.northern-premier-league",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.7.southern-central",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.7.southern-south",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-north",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-south-central",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-south-east",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-east",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-midlands",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-west",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.southern-central",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ENG",
+    "league": "ENG.8.southern-south",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.2",
+    "teams": [
+      {
+        "name": "Real Sociedad B",
+        "level": 2,
+        "owner": "Real Sociedad"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.3.1",
+    "teams": [
+      {
+        "name": "CA Osasuna B (Pamplona)",
+        "level": 2,
+        "owner": "CA Osasuna"
+      },
+      {
+        "name": "RC Celta Fortuna",
+        "level": 2,
+        "owner": "RC Celta Vigo"
+      },
+      {
+        "name": "Bilbao Athletic",
+        "level": 2,
+        "owner": "Athletic Club Bilbao"
+      },
+      {
+        "name": "Real Madrid Castilla",
+        "level": 2,
+        "owner": "Real Madrid"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.3.2",
+    "teams": [
+      {
+        "name": "Atlético de Madrid B",
+        "level": 2,
+        "owner": "Atlético Madrid"
+      },
+      {
+        "name": "Sevilla FC B",
+        "level": 2,
+        "owner": "Sevilla FC"
+      },
+      {
+        "name": "Betis Deportivo (Sevilla)",
+        "level": 2,
+        "owner": "Real Betis"
+      },
+      {
+        "name": "Villarreal CF B",
+        "level": 2,
+        "owner": "Villarreal CF"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.4.1",
+    "teams": [
+      {
+        "name": "Deportivo Fabril",
+        "level": 2,
+        "owner": "RCD La Coruña"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.4.2",
+    "teams": [
+      {
+        "name": "Alavés B",
+        "level": 2,
+        "owner": "Deportivo Alavés"
+      },
+      {
+        "name": "Eibar B",
+        "level": 2,
+        "owner": "SD Eibar"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.4.3",
+    "teams": [
+      {
+        "name": "Girona B",
+        "level": 2,
+        "owner": "Girona FC"
+      },
+      {
+        "name": "Castellon B",
+        "level": 2,
+        "owner": "CD Castellón"
+      },
+      {
+        "name": "Espanyol B",
+        "level": 2,
+        "owner": "RCD Espanyol"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.4.4",
+    "teams": [
+      {
+        "name": "Almería B",
+        "level": 2,
+        "owner": "UD Almería"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ESP",
+    "league": "ESP.4.5",
+    "teams": [
+      {
+        "name": "Rayo Vallecano B",
+        "level": 2,
+        "owner": "Rayo Vallecano"
+      },
+      {
+        "name": "Real Madrid C",
+        "level": 3,
+        "owner": "Real Madrid"
+      },
+      {
+        "name": "Getafe B",
+        "level": 2,
+        "owner": "Getafe CF"
+      },
+      {
+        "name": "Tenerife B",
+        "level": 2,
+        "owner": "CD Tenerife"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.2",
+    "teams": [
+      {
+        "name": "Flora U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Nõmme United U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Nõmme United"
+      },
+      {
+        "name": "Nõmme Kalju U21 (Tallinn)",
+        "level": 2,
+        "owner": "JK Nõmme Kalju"
+      },
+      {
+        "name": "Levadia U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Levadia Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.3",
+    "teams": [
+      {
+        "name": "Kalev U21 (Tallinn)",
+        "level": 2,
+        "owner": "Kalev Tallinn"
+      },
+      {
+        "name": "Vaprus U21 (Pärnu)",
+        "level": 2,
+        "owner": "Pärnu JK Vaprus"
+      },
+      {
+        "name": "Trans U21 (Narva)",
+        "level": 2,
+        "owner": "JK Trans Narva"
+      },
+      {
+        "name": "Tammeka U21 (Tartu)",
+        "level": 2,
+        "owner": "JK Tammeka Tartu"
+      },
+      {
+        "name": "Levadia U19 (Tallinn)",
+        "level": 3,
+        "owner": "FC Levadia Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.4",
+    "teams": [
+      {
+        "name": "FC Kuressaare U21",
+        "level": 2,
+        "owner": "FC Kuressaare"
+      },
+      {
+        "name": "Welco II (Tartu)",
+        "level": 2,
+        "owner": "Welco (Tartu)"
+      },
+      {
+        "name": "Flora U19 (Tallinn)",
+        "level": 3,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Viimsi JK U21",
+        "level": 2,
+        "owner": "Viimsi JK"
+      },
+      {
+        "name": "Paide LM U21",
+        "level": 2,
+        "owner": "Paide Linnameeskond"
+      },
+      {
+        "name": "Kalev U21 (Tartu)",
+        "level": 2,
+        "owner": "Kalev (Tartu)"
+      },
+      {
+        "name": "Harju U21 (Laagri)",
+        "level": 2,
+        "owner": "Harju"
+      },
+      {
+        "name": "FC Tallinn U21",
+        "level": 2,
+        "owner": "FC Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.5.nw",
+    "teams": [
+      {
+        "name": "JK Tabasalu U21",
+        "level": 2,
+        "owner": "JK Tabasalu"
+      },
+      {
+        "name": "Nõmme Kalju III (Tallinn)",
+        "level": 3,
+        "owner": "JK Nõmme Kalju"
+      },
+      {
+        "name": "Vaprus U19 (Pärnu)",
+        "level": 3,
+        "owner": "Pärnu JK Vaprus"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "EST",
+    "league": "EST.5.se",
+    "teams": [
+      {
+        "name": "Flora U18 (Tallinn)",
+        "level": 4,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Paide LM III",
+        "level": 3,
+        "owner": "Paide Linnameeskond"
+      },
+      {
+        "name": "Tulevik U21 (Viljandi)",
+        "level": 2,
+        "owner": "JK Tulevik Viljandi"
+      },
+      {
+        "name": "FC Elva U21",
+        "level": 2,
+        "owner": "FC Elva"
+      },
+      {
+        "name": "Kalev III (Tallinn)",
+        "level": 3,
+        "owner": "Kalev Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.2",
+    "teams": [
+      {
+        "name": "Klubi 04",
+        "level": 2,
+        "owner": "HJK Helsinki"
+      },
+      {
+        "name": "SJK Akatemia",
+        "level": 2,
+        "owner": "SJK Seinäjoki"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.3",
+    "teams": [
+      {
+        "name": "FC Inter/2",
+        "level": 2,
+        "owner": "FC Inter Turku"
+      },
+      {
+        "name": "KuPS Akatemia",
+        "level": 2,
+        "owner": "KuPS Kuopio"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.4.a",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.4.b",
+    "teams": [
+      {
+        "name": "Ilves/2",
+        "level": 2,
+        "owner": "FC Ilves"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FIN",
+    "league": "FIN.4.c",
+    "teams": [
+      {
+        "name": "VPS Akatemia",
+        "level": 2,
+        "owner": "Vaasan Palloseura"
+      },
+      {
+        "name": "SJK Akatemia/2",
+        "level": 3,
+        "owner": "SJK Seinäjoki"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.4.a",
+    "teams": [
+      {
+        "name": "Lorient B",
+        "level": 2,
+        "owner": "FC Lorient"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.4.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRA",
+    "league": "FRA.4.c",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRO",
+    "league": "FRO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRO",
+    "league": "FRO.2",
+    "teams": [
+      {
+        "name": "B36 II",
+        "level": 2,
+        "owner": "B36 Tórshavn"
+      },
+      {
+        "name": "HB II",
+        "level": 2,
+        "owner": "HB Tórshavn"
+      },
+      {
+        "name": "EB/Streymur II",
+        "level": 2,
+        "owner": "EB/Streymur"
+      },
+      {
+        "name": "NSÍ II",
+        "level": 2,
+        "owner": "NSÍ Runavík"
+      },
+      {
+        "name": "Víkingur II",
+        "level": 2,
+        "owner": "Víkingur Gøta"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "FRO",
+    "league": "FRO.3",
+    "teams": [
+      {
+        "name": "07 Vestur II",
+        "level": 2,
+        "owner": "07 Vestur"
+      },
+      {
+        "name": "ÍF II",
+        "level": 2,
+        "owner": "ÍF Fuglafjørdur"
+      },
+      {
+        "name": "B68 II",
+        "level": 2,
+        "owner": "B68 Toftir"
+      },
+      {
+        "name": "NSÍ III",
+        "level": 3,
+        "owner": "NSÍ Runavík"
+      },
+      {
+        "name": "Víkingur III",
+        "level": 3,
+        "owner": "Víkingur Gøta"
+      },
+      {
+        "name": "B71 II",
+        "level": 2,
+        "owner": "B71 Sandoy"
+      },
+      {
+        "name": "AB II",
+        "level": 2,
+        "owner": "AB Argir"
+      },
+      {
+        "name": "FC Suðuroy II",
+        "level": 2,
+        "owner": "FC Suðuroy"
+      },
+      {
+        "name": "KÍ II",
+        "level": 2,
+        "owner": "KÍ Klaksvík"
+      },
+      {
+        "name": "Skála II",
+        "level": 2,
+        "owner": "Skála ÍF"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GEO",
+    "league": "GEO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GEO",
+    "league": "GEO.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GEO",
+    "league": "GEO.3",
+    "teams": [
+      {
+        "name": "Iberia 1999-2 (Tbilisi)",
+        "level": 2,
+        "owner": "FC Iberia 1999 Tbilisi"
+      },
+      {
+        "name": "Dinamo-2 (Tbilisi)",
+        "level": 2,
+        "owner": "FC Dinamo Tbilisi"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GEO",
+    "league": "GEO.4",
+    "teams": [
+      {
+        "name": "WIT Georgia-2 (Tbilisi)",
+        "level": 2,
+        "owner": "WIT Georgia (Tbilisi)"
+      },
+      {
+        "name": "Lokomotivi-2 (Tbilisi)",
+        "level": 2,
+        "owner": "Lokomotivi (Tbilisi)"
+      },
+      {
+        "name": "Kolxeti-2 (Photi)",
+        "level": 2,
+        "owner": "Kolxeti 1913 (Photi)"
+      },
+      {
+        "name": "Torpedo-2 (Kutaisi)",
+        "level": 2,
+        "owner": "FC Torpedo Kutaisi"
+      },
+      {
+        "name": "Aragvi-2 (Dusheti)",
+        "level": 2,
+        "owner": "Aragvi (Dusheti)"
+      },
+      {
+        "name": "Samgurali-2 (Cqaltubo)",
+        "level": 2,
+        "owner": "FC Samgurali"
+      },
+      {
+        "name": "Gagra GU-2 (Tbilisi)",
+        "level": 2,
+        "owner": "Gagra GU"
+      },
+      {
+        "name": "Merani-2 (Martvili)",
+        "level": 2,
+        "owner": "Merani (Martvili)"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.3",
+    "teams": [
+      {
+        "name": "TSG Hoffenheim II",
+        "level": 2,
+        "owner": "TSG 1899 Hoffenheim"
+      },
+      {
+        "name": "VfB Stuttgart II",
+        "level": 2,
+        "owner": "VfB Stuttgart"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.4.bayern",
+    "teams": [
+      {
+        "name": "SpVgg Greuther Fürth II",
+        "level": 2,
+        "owner": "SpVgg Greuther Fürth"
+      },
+      {
+        "name": "FC Augsburg II",
+        "level": 2,
+        "owner": "FC Augsburg"
+      },
+      {
+        "name": "1. FC Nürnberg II",
+        "level": 2,
+        "owner": "1. FC Nürnberg"
+      },
+      {
+        "name": "Bayern Munich II",
+        "level": 2,
+        "owner": "Bayern München"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.4.nord",
+    "teams": [
+      {
+        "name": "Hamburger SV II",
+        "level": 2,
+        "owner": "Hamburger SV"
+      },
+      {
+        "name": "FC St. Pauli II",
+        "level": 2,
+        "owner": "FC St. Pauli"
+      },
+      {
+        "name": "Hannover 96 II",
+        "level": 2,
+        "owner": "Hannover 96"
+      },
+      {
+        "name": "Werder Bremen II",
+        "level": 2,
+        "owner": "Werder Bremen"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.4.nordost",
+    "teams": [
+      {
+        "name": "1. FC Magdeburg II",
+        "level": 2,
+        "owner": "1. FC Magdeburg"
+      },
+      {
+        "name": "Hertha BSC II",
+        "level": 2,
+        "owner": "Hertha BSC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.4.sudwest",
+    "teams": [
+      {
+        "name": "SC Freiburg II",
+        "level": 2,
+        "owner": "SC Freiburg"
+      },
+      {
+        "name": "1. FSV Mainz 05 II",
+        "level": 2,
+        "owner": "1. FSV Mainz 05"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GER",
+    "league": "GER.4.west",
+    "teams": [
+      {
+        "name": "Borussia Dortmund II",
+        "level": 2,
+        "owner": "Borussia Dortmund"
+      },
+      {
+        "name": "1. FC Köln II",
+        "level": 2,
+        "owner": "1. FC Köln"
+      },
+      {
+        "name": "VfL Bochum II",
+        "level": 2,
+        "owner": "VfL Bochum"
+      },
+      {
+        "name": "Borussia Mönchengladbach II",
+        "level": 2,
+        "owner": "Bor. Mönchengladbach"
+      },
+      {
+        "name": "Fortuna Düsseldorf II",
+        "level": 2,
+        "owner": "Fortuna Düsseldorf"
+      },
+      {
+        "name": "SC Paderborn II",
+        "level": 2,
+        "owner": "SC Paderborn 07"
+      },
+      {
+        "name": "Schalke 04 II",
+        "level": 2,
+        "owner": "FC Schalke 04"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GIB",
+    "league": "GIB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GRE",
+    "league": "GRE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GRE",
+    "league": "GRE.2.a",
+    "teams": [
+      {
+        "name": "Asteras Tripolis B",
+        "level": 2,
+        "owner": "Asteras Tripolis FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "GRE",
+    "league": "GRE.2.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.3.ne",
+    "teams": [
+      {
+        "name": "Kisvárda FC II",
+        "level": 2,
+        "owner": "Kisvárda FC"
+      },
+      {
+        "name": "Diósgyőri VTK II",
+        "level": 2,
+        "owner": "Diósgyőri VTK"
+      },
+      {
+        "name": "Nyíregyháza Spartacus II",
+        "level": 2,
+        "owner": "Nyíregyháza Spartacus"
+      },
+      {
+        "name": "Debreceni Vasutas SC II",
+        "level": 2,
+        "owner": "Debreceni VSC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.3.nw",
+    "teams": [
+      {
+        "name": "Újpest FC II",
+        "level": 2,
+        "owner": "Újpest FC"
+      },
+      {
+        "name": "Puskás Akadémia FC II",
+        "level": 2,
+        "owner": "Puskás Akadémia FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.3.se",
+    "teams": [
+      {
+        "name": "Budapest Honvéd-MFA II",
+        "level": 2,
+        "owner": "Budapesti Honvéd"
+      },
+      {
+        "name": "Békéscsabai Előre 1912 II",
+        "level": 2,
+        "owner": "Békéscsabai Előre 1912 SE"
+      },
+      {
+        "name": "Vasas FC II",
+        "level": 2,
+        "owner": "Vasas FC"
+      },
+      {
+        "name": "Szeged-Cs. Grosics Ak. II",
+        "level": 2,
+        "owner": "Szeged-Csanád Grosics Ak."
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "HUN",
+    "league": "HUN.3.sw",
+    "teams": [
+      {
+        "name": "MTK Budapest II",
+        "level": 2,
+        "owner": "MTK Budapest"
+      },
+      {
+        "name": "Paksi FC II",
+        "level": 2,
+        "owner": "Paksi SE"
+      },
+      {
+        "name": "Ferencvárosi TC II",
+        "level": 2,
+        "owner": "Ferencvárosi TC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "IRL",
+    "league": "IRL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "IRL",
+    "league": "IRL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ISL",
+    "league": "ISL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ISL",
+    "league": "ISL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ISR",
+    "league": "ISR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ISR",
+    "league": "ISR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.3.a",
+    "teams": [
+      {
+        "name": "Inter U23",
+        "level": 2,
+        "owner": "FC Internazionale Milano"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.3.b",
+    "teams": [
+      {
+        "name": "Juventus NG",
+        "level": 2,
+        "owner": "Juventus"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.3.c",
+    "teams": [
+      {
+        "name": "Atalanta B",
+        "level": 2,
+        "owner": "Atalanta Bergamo"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.a",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.c",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.d",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.e",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.f",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.g",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.h",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ITA",
+    "league": "ITA.4.i",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KAZ",
+    "league": "KAZ.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KAZ",
+    "league": "KAZ.2",
+    "teams": [
+      {
+        "name": "FK Aqtöbe-2",
+        "level": 2,
+        "owner": "Aqtobe"
+      },
+      {
+        "name": "Qayrat-2 (Almatı)",
+        "level": 2,
+        "owner": "FC Kairat Almaty"
+      },
+      {
+        "name": "FK Astana-2",
+        "level": 2,
+        "owner": "FC Astana"
+      },
+      {
+        "name": "Tobıl-2 (Qostanay)",
+        "level": 2,
+        "owner": "FC Tobol"
+      },
+      {
+        "name": "Elimay-2 (Semey)",
+        "level": 2,
+        "owner": "FC Elimai Semei"
+      },
+      {
+        "name": "Kaspiy-2 (Aqtaw)",
+        "level": 2,
+        "owner": "Kaspii"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KAZ",
+    "league": "KAZ.3.ne",
+    "teams": [
+      {
+        "name": "Ertıs-2 (Pavlodar)",
+        "level": 2,
+        "owner": "Ertis"
+      },
+      {
+        "name": "Oqjetpes-2 (Kökşetau)",
+        "level": 2,
+        "owner": "Oqjetpes"
+      },
+      {
+        "name": "Ūlytau-2 (Jezqazğan)",
+        "level": 2,
+        "owner": "Ulytau"
+      },
+      {
+        "name": "Qyzyljar-2 (Petropavl)",
+        "level": 2,
+        "owner": "Qyzyljar"
+      },
+      {
+        "name": "Jeñıs-2 (Astana)",
+        "level": 2,
+        "owner": "Jenis"
+      },
+      {
+        "name": "Altai-2 (Öskemen)",
+        "level": 2,
+        "owner": "Altai"
+      },
+      {
+        "name": "Şahtör-2 (Qarağandy)",
+        "level": 2,
+        "owner": "Şahtör (Qarağandı)"
+      },
+      {
+        "name": "Jetısu-2 (Taldyqorğan)",
+        "level": 2,
+        "owner": "Jetisu"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KAZ",
+    "league": "KAZ.3.sw",
+    "teams": [
+      {
+        "name": "Tūran-2 (Türkıstan)",
+        "level": 2,
+        "owner": "Turan (Türkistan)"
+      },
+      {
+        "name": "Qaisar-2 (Qyzylorda)",
+        "level": 2,
+        "owner": "Qaisar"
+      },
+      {
+        "name": "Han Täñırı-2 (Almaty)",
+        "level": 2,
+        "owner": null
+      },
+      {
+        "name": "Ordabasy-2 (Şymkent)",
+        "level": 2,
+        "owner": "FC Ordabasy Shymkent"
+      },
+      {
+        "name": "FK Taraz-2",
+        "level": 2,
+        "owner": "FK Taraz"
+      },
+      {
+        "name": "FK Atyrau-2",
+        "level": 2,
+        "owner": "FC Atyrau"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KOS",
+    "league": "KOS.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KOS",
+    "league": "KOS.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "KOS",
+    "league": "KOS.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LIE",
+    "league": null,
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LTU",
+    "league": "LTU.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LTU",
+    "league": "LTU.2",
+    "teams": [
+      {
+        "name": "Žalgiris B (Vilnius)",
+        "level": 2,
+        "owner": "VMFD Žalgiris"
+      },
+      {
+        "name": "FA Šiauliai B",
+        "level": 2,
+        "owner": "FA Šiauliai"
+      },
+      {
+        "name": "TransInvest B (Galinė)",
+        "level": 2,
+        "owner": "FK TransINVEST"
+      },
+      {
+        "name": "Žalgiris B (Kaunas)",
+        "level": 2,
+        "owner": "FK Kauno Žalgiris"
+      },
+      {
+        "name": "Hegelmann B (Žemaitkiemis)",
+        "level": 2,
+        "owner": "FC Hegelmann"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LTU",
+    "league": "LTU.3",
+    "teams": [
+      {
+        "name": "Sūduva B (Marijampolė)",
+        "level": 2,
+        "owner": "FK Sūduva"
+      },
+      {
+        "name": "FK Panevėžys B",
+        "level": 2,
+        "owner": "Panevėžys"
+      },
+      {
+        "name": "Dainava B (Alytus)",
+        "level": 2,
+        "owner": "Dainava (Alytus)"
+      },
+      {
+        "name": "Banga B (Gargždai)",
+        "level": 2,
+        "owner": "FK Banga"
+      },
+      {
+        "name": "Neptūnas B (Klaipėda)",
+        "level": 2,
+        "owner": "Neptūnas (Klaipėda)"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LTU",
+    "league": "LTU.4",
+    "teams": [
+      {
+        "name": "Babrungas B (Plungė)",
+        "level": 2,
+        "owner": "Babrungas (Plungė)"
+      },
+      {
+        "name": "Minija B (Kretinga)",
+        "level": 2,
+        "owner": "Minija (Kretinga)"
+      },
+      {
+        "name": "Atmosfera B (Mažeikiai)",
+        "level": 2,
+        "owner": "Atmosfera (Mažeikiai)"
+      },
+      {
+        "name": "Džiugas B (Telšiai)",
+        "level": 2,
+        "owner": "FC Džiugas"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LUX",
+    "league": "LUX.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LUX",
+    "league": "LUX.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.2",
+    "teams": [
+      {
+        "name": "Rīga FC-2",
+        "level": 2,
+        "owner": "Rīga FC"
+      },
+      {
+        "name": "RFS-2 (Rīga)",
+        "level": 2,
+        "owner": "FK RFS"
+      },
+      {
+        "name": "Super Nova-2 (Rīga)",
+        "level": 2,
+        "owner": "Super Nova"
+      },
+      {
+        "name": "FK Tukums-2/TSS",
+        "level": 2,
+        "owner": "Tukums"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.3.a",
+    "teams": [
+      {
+        "name": "FS Jelgava-2",
+        "level": 2,
+        "owner": "FK Jelgava"
+      },
+      {
+        "name": "FK Liepāja-2/LFS",
+        "level": 2,
+        "owner": "FK Liepāja"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.3.b",
+    "teams": [
+      {
+        "name": "BFC Daugavpils-2",
+        "level": 2,
+        "owner": "BFC Daugavpils"
+      },
+      {
+        "name": "JDFS Alberts-2 (Rīga)",
+        "level": 2,
+        "owner": "JDFS Alberts (Rīga)"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.4.central",
+    "teams": [
+      {
+        "name": "SC Mārupes-2 / MNSS",
+        "level": 2,
+        "owner": "SC Mārupe"
+      },
+      {
+        "name": "Ogre United-2",
+        "level": 2,
+        "owner": "Ogre Utd"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.4.east",
+    "teams": [
+      {
+        "name": "FA Rēzekne-2",
+        "level": 2,
+        "owner": "FA Rēzekne"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.4.north",
+    "teams": [
+      {
+        "name": "FK Cēsis/CPSS-2",
+        "level": 2,
+        "owner": "FK Cēsis"
+      },
+      {
+        "name": "FK Smiltene/BJSS-2",
+        "level": 2,
+        "owner": "FK Smiltene/BJSS"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "LVA",
+    "league": "LVA.4.west",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MDA",
+    "league": "MDA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MDA",
+    "league": "MDA.2.a",
+    "teams": [
+      {
+        "name": "Sheriff-2 (Tiraspol)",
+        "level": 2,
+        "owner": "FC Sheriff Tiraspol"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MDA",
+    "league": "MDA.2.b",
+    "teams": [
+      {
+        "name": "Zimbru-2 (Chișinău)",
+        "level": 2,
+        "owner": "FC Zimbru Chișinău"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MDA",
+    "league": "MDA.3.nord",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MDA",
+    "league": "MDA.3.sud",
+    "teams": [
+      {
+        "name": "FCM Ungheni-2",
+        "level": 2,
+        "owner": "FCM Ungheni"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MKD",
+    "league": "MKD.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MKD",
+    "league": "MKD.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MLT",
+    "league": "MLT.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MLT",
+    "league": "MLT.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MLT",
+    "league": "MLT.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MLT",
+    "league": "MLT.4",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MNE",
+    "league": "MNE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "MNE",
+    "league": "MNE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NED",
+    "league": "NED.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NED",
+    "league": "NED.2",
+    "teams": [
+      {
+        "name": "AZ Alkmaar II",
+        "level": 2,
+        "owner": "AZ Alkmaar"
+      },
+      {
+        "name": "Jong PSV",
+        "level": 2,
+        "owner": "PSV Eindhoven"
+      },
+      {
+        "name": "Jong FC Utrecht",
+        "level": 2,
+        "owner": "FC Utrecht"
+      },
+      {
+        "name": "Jong Ajax",
+        "level": 2,
+        "owner": "Ajax Amsterdam"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NED",
+    "league": "NED.3",
+    "teams": [
+      {
+        "name": "Jong Sparta Rotterdam",
+        "level": 2,
+        "owner": "Sparta Rotterdam"
+      },
+      {
+        "name": "Jong Almere City FC",
+        "level": 2,
+        "owner": "Almere City FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NED",
+    "league": "NED.4.a",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NED",
+    "league": "NED.4.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NIR",
+    "league": "NIR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NIR",
+    "league": "NIR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NIR",
+    "league": "NIR.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NOR",
+    "league": "NOR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NOR",
+    "league": "NOR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NOR",
+    "league": "NOR.3.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "NOR",
+    "league": "NOR.3.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.3",
+    "teams": [
+      {
+        "name": "ŁKS II Łódź",
+        "level": 2,
+        "owner": "ŁKS Łódź"
+      },
+      {
+        "name": "Śląsk II Wrocław",
+        "level": 2,
+        "owner": "WKS Śląsk Wrocław"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.4.1",
+    "teams": [
+      {
+        "name": "Legia Warsaw II",
+        "level": 2,
+        "owner": "Legia Warszawa"
+      },
+      {
+        "name": "Jagiellonia Białystok II",
+        "level": 2,
+        "owner": "Jagiellonia Białystok"
+      },
+      {
+        "name": "Wisła Płock II",
+        "level": 2,
+        "owner": "Wisła Płock"
+      },
+      {
+        "name": "Widzew Łódź II",
+        "level": 2,
+        "owner": "Widzew Łódź"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.4.2",
+    "teams": [
+      {
+        "name": "Lech Poznań II",
+        "level": 2,
+        "owner": "KKS Lech Poznań"
+      },
+      {
+        "name": "Pogoń Szczecin II",
+        "level": 2,
+        "owner": "Pogoń Szczecin"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.4.3",
+    "teams": [
+      {
+        "name": "Górnik Zabrze II",
+        "level": 2,
+        "owner": "Górnik Zabrze"
+      },
+      {
+        "name": "Miedź Legnica II",
+        "level": 2,
+        "owner": "Miedź Legnica"
+      },
+      {
+        "name": "Zagłębie Lubin II",
+        "level": 2,
+        "owner": "Zagłębie Lubin"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POL",
+    "league": "POL.4.4",
+    "teams": [
+      {
+        "name": "Korona Kielce II",
+        "level": 2,
+        "owner": "Korona Kielce"
+      },
+      {
+        "name": "Wisła Kraków II",
+        "level": 2,
+        "owner": "Wisła Kraków"
+      },
+      {
+        "name": "Cracovia II",
+        "level": 2,
+        "owner": "KS Cracovia"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POR",
+    "league": "POR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POR",
+    "league": "POR.2",
+    "teams": [
+      {
+        "name": "FC do Porto B",
+        "level": 2,
+        "owner": "FC Porto"
+      },
+      {
+        "name": "Sporting CP B",
+        "level": 2,
+        "owner": "Sporting CP"
+      },
+      {
+        "name": "SL Benfica B",
+        "level": 2,
+        "owner": "SL Benfica"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POR",
+    "league": "POR.3.a",
+    "teams": [
+      {
+        "name": "Vitória SC (Guimarães) B",
+        "level": 2,
+        "owner": "Vitória de Guimarães"
+      },
+      {
+        "name": "Sporting de Braga B",
+        "level": 2,
+        "owner": "SC Braga"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "POR",
+    "league": "POR.3.b",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ROU",
+    "league": "ROU.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "ROU",
+    "league": "ROU.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "RUS",
+    "league": "RUS.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "RUS",
+    "league": "RUS.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.3",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.4",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.5.highland",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SCO",
+    "league": "SCO.5.lowland",
+    "teams": [
+      {
+        "name": "Heart of Midlothian B",
+        "level": 2,
+        "owner": "Heart of Midlothian FC"
+      },
+      {
+        "name": "Celtic B",
+        "level": 2,
+        "owner": "Celtic FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SMR",
+    "league": "SMR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SRB",
+    "league": "SRB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SRB",
+    "league": "SRB.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.3",
+    "teams": [
+      {
+        "name": "FC Zürich U-21",
+        "level": 2,
+        "owner": "FC Zürich"
+      },
+      {
+        "name": "FC Lugano U-21",
+        "level": 2,
+        "owner": "FC Lugano"
+      },
+      {
+        "name": "FC Luzern U-21",
+        "level": 2,
+        "owner": "FC Luzern"
+      },
+      {
+        "name": "BSC Young Boys U-21",
+        "level": 2,
+        "owner": "BSC Young Boys"
+      },
+      {
+        "name": "FC Basel 1893 U-21",
+        "level": 2,
+        "owner": "FC Basel"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.4.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.4.2",
+    "teams": [
+      {
+        "name": "Grasshopper Club ZH U-21",
+        "level": 2,
+        "owner": "Grasshoppers Zürich"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SUI",
+    "league": "SUI.4.3",
+    "teams": [
+      {
+        "name": "FC St. Gallen 1879 U-21",
+        "level": 2,
+        "owner": "FC St. Gallen"
+      },
+      {
+        "name": "FC Winterthur U-21",
+        "level": 2,
+        "owner": "FC Winterthur"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVK",
+    "league": "SVK.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVK",
+    "league": "SVK.2",
+    "teams": [
+      {
+        "name": "ŠK Slovan Bratislava B",
+        "level": 2,
+        "owner": "ŠK Slovan Bratislava"
+      },
+      {
+        "name": "MŠK Žilina B",
+        "level": 2,
+        "owner": "MŠK Žilina"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVK",
+    "league": "SVK.3.stred",
+    "teams": [
+      {
+        "name": "MFK Ružomberok B",
+        "level": 2,
+        "owner": "MFK Ružomberok"
+      },
+      {
+        "name": "MFK Dukla Banská Bystrica B",
+        "level": 2,
+        "owner": "Dukla Banská Bystrica"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVK",
+    "league": "SVK.3.vychod",
+    "teams": [
+      {
+        "name": "FC Košice B",
+        "level": 2,
+        "owner": "FC Košice"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVK",
+    "league": "SVK.3.zapad",
+    "teams": [
+      {
+        "name": "KFC Komárno B",
+        "level": 2,
+        "owner": "KFC Komárno"
+      },
+      {
+        "name": "FK DAC 1904 Dunajská Streda B",
+        "level": 2,
+        "owner": "FC DAC 1904"
+      },
+      {
+        "name": "FC Petržalka B",
+        "level": 2,
+        "owner": "FC Petržalka"
+      },
+      {
+        "name": "AS Trenčín B",
+        "level": 2,
+        "owner": "AS Trenčín"
+      }
+    ]
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVN",
+    "league": "SVN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVN",
+    "league": "SVN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVN",
+    "league": "SVN.3.vzhod",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SVN",
+    "league": "SVN.3.zahod",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SWE",
+    "league": "SWE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SWE",
+    "league": "SWE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SWE",
+    "league": "SWE.3.norra",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "SWE",
+    "league": "SWE.3.sodra",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "TUR",
+    "league": "TUR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "TUR",
+    "league": "TUR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "UKR",
+    "league": "UKR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "UKR",
+    "league": "UKR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "WAL",
+    "league": "WAL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "WAL",
+    "league": "WAL.2.cymru-north",
+    "teams": []
+  },
+  {
+    "date": "2026-01-01",
+    "association": "WAL",
+    "league": "WAL.2.cymru-south",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ALB",
+    "league": "ALB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ALB",
+    "league": "ALB.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AND",
+    "league": "AND.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AND",
+    "league": "AND.2",
+    "teams": [
+      {
+        "name": "FC Santa Coloma B",
+        "level": 2,
+        "owner": "FC Santa Coloma"
+      },
+      {
+        "name": "UE Santa Coloma B",
+        "level": 2,
+        "owner": null
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ARM",
+    "league": "ARM.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ARM",
+    "league": "ARM.2",
+    "teams": [
+      {
+        "name": "Sardarapat-2 (Armavir)",
+        "level": 2,
+        "owner": "Sardarapat"
+      },
+      {
+        "name": "Shirak-2 (Gyumri)",
+        "level": 2,
+        "owner": "FC Shirak"
+      },
+      {
+        "name": "BKMA-2 (Yerevan)",
+        "level": 2,
+        "owner": "BKMA"
+      },
+      {
+        "name": "Ararat-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Ararat Yerevan"
+      },
+      {
+        "name": "Ararat-Armenia-2 (Yerevan)",
+        "level": 2,
+        "owner": "Ararat-Armenia FC"
+      },
+      {
+        "name": "Noah-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Noah"
+      },
+      {
+        "name": "Urartu-2 (Yerevan)",
+        "level": 2,
+        "owner": "FC Urartu"
+      },
+      {
+        "name": "Pyunik Academy (Yerevan)",
+        "level": 2,
+        "owner": "FC Pyunik"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AUT",
+    "league": "AUT.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AUT",
+    "league": "AUT.2",
+    "teams": [
+      {
+        "name": "Sturm Graz B",
+        "level": 2,
+        "owner": "SK Sturm Graz"
+      },
+      {
+        "name": "Austria Wien B",
+        "level": 2,
+        "owner": "FK Austria Wien"
+      },
+      {
+        "name": "Rapid Wien B",
+        "level": 2,
+        "owner": "SK Rapid Wien"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AZE",
+    "league": "AZE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "AZE",
+    "league": "AZE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BEL",
+    "league": "BEL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BEL",
+    "league": "BEL.2",
+    "teams": [
+      {
+        "name": "Anderlecht U23",
+        "level": 2,
+        "owner": "RSC Anderlecht"
+      },
+      {
+        "name": "Club Brugge NXT",
+        "level": 2,
+        "owner": "Club Brugge"
+      },
+      {
+        "name": "Jong Gent",
+        "level": 2,
+        "owner": "KAA Gent"
+      },
+      {
+        "name": "Jong KRC Genk",
+        "level": 2,
+        "owner": "KRC Genk"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BIH",
+    "league": "BIH.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BIH",
+    "league": "BIH.2.fbih",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BLR",
+    "league": "BLR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BLR",
+    "league": "BLR.2",
+    "teams": [
+      {
+        "name": "FC Minsk-2",
+        "level": 2,
+        "owner": "FC Minsk"
+      },
+      {
+        "name": "FC Hómieĺ-2",
+        "level": 2,
+        "owner": "Homiel"
+      },
+      {
+        "name": "BATE-2 (Barýsaŭ)",
+        "level": 2,
+        "owner": "FC BATE Borisov"
+      },
+      {
+        "name": "Dynáma-2 (Minsk)",
+        "level": 2,
+        "owner": "FC Dinamo Minsk"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BUL",
+    "league": "BUL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "BUL",
+    "league": "BUL.2",
+    "teams": [
+      {
+        "name": "Ludogorets B",
+        "level": 2,
+        "owner": "PFC Ludogorets Razgrad"
+      },
+      {
+        "name": "CSKA Sofia B",
+        "level": 2,
+        "owner": "PFC CSKA Sofia"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CRO",
+    "league": "CRO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CRO",
+    "league": "CRO.2",
+    "teams": [
+      {
+        "name": "Dinamo Zagreb B",
+        "level": 2,
+        "owner": "GNK Dinamo Zagreb"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CYP",
+    "league": "CYP.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CYP",
+    "league": "CYP.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CZE",
+    "league": "CZE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "CZE",
+    "league": "CZE.2",
+    "teams": [
+      {
+        "name": "Banik Ostrava B",
+        "level": 2,
+        "owner": "FC Baník Ostrava"
+      },
+      {
+        "name": "Slavia Prague B",
+        "level": 2,
+        "owner": "SK Slavia Praha"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "DEN",
+    "league": "DEN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "DEN",
+    "league": "DEN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "DEN",
+    "league": "DEN.3",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "DEN",
+    "league": "DEN.4",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.3",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.4",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.5",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.6.national-league-north",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.6.national-league-south",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.7.isthmian",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.7.northern-premier-league",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.7.southern-central",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.7.southern-south",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-north",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-south-central",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.isthmian-south-east",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-east",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-midlands",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.northern-west",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.southern-central",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ENG",
+    "league": "ENG.8.southern-south",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.2",
+    "teams": [
+      {
+        "name": "RC Celta Fortuna",
+        "level": 2,
+        "owner": "RC Celta Vigo"
+      },
+      {
+        "name": "Real Sociedad B",
+        "level": 2,
+        "owner": "Real Sociedad"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.3.1",
+    "teams": [
+      {
+        "name": "Deportivo Fabril",
+        "level": 2,
+        "owner": "RCD La Coruña"
+      },
+      {
+        "name": "Bilbao Athletic",
+        "level": 2,
+        "owner": "Athletic Club Bilbao"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.3.2",
+    "teams": [
+      {
+        "name": "Atlético de Madrid B",
+        "level": 2,
+        "owner": "Atlético Madrid"
+      },
+      {
+        "name": "Villarreal CF B",
+        "level": 2,
+        "owner": "Villarreal CF"
+      },
+      {
+        "name": "Real Madrid Castilla",
+        "level": 2,
+        "owner": "Real Madrid"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.4.1",
+    "teams": [
+      {
+        "name": "Alavés B",
+        "level": 2,
+        "owner": "Deportivo Alavés"
+      },
+      {
+        "name": "Eibar B",
+        "level": 2,
+        "owner": "SD Eibar"
+      },
+      {
+        "name": "Racing B",
+        "level": 2,
+        "owner": "Real Racing Santander"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.4.2",
+    "teams": [
+      {
+        "name": "UD Logrones B",
+        "level": 2,
+        "owner": "UD Logroñés"
+      },
+      {
+        "name": "Girona B",
+        "level": 2,
+        "owner": "Girona FC"
+      },
+      {
+        "name": "Osasuna B",
+        "level": 2,
+        "owner": "CA Osasuna"
+      },
+      {
+        "name": "FC Barcelona B",
+        "level": 2,
+        "owner": "FC Barcelona"
+      },
+      {
+        "name": "Espanyol B",
+        "level": 2,
+        "owner": "RCD Espanyol"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.4.3",
+    "teams": [
+      {
+        "name": "Real Murcia B",
+        "level": 2,
+        "owner": "Real Murcia CF"
+      },
+      {
+        "name": "Elche B",
+        "level": 2,
+        "owner": "Elche CF"
+      },
+      {
+        "name": "Castellon B",
+        "level": 2,
+        "owner": "CD Castellón"
+      },
+      {
+        "name": "RCD Mallorca B",
+        "level": 2,
+        "owner": "RCD Mallorca"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.4.4",
+    "teams": [
+      {
+        "name": "Las Palmas B",
+        "level": 2,
+        "owner": "UD Las Palmas"
+      },
+      {
+        "name": "Sevilla FC B",
+        "level": 2,
+        "owner": "Sevilla FC"
+      },
+      {
+        "name": "Tenerife B",
+        "level": 2,
+        "owner": "CD Tenerife"
+      },
+      {
+        "name": "Real Betis B",
+        "level": 2,
+        "owner": "Real Betis"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ESP",
+    "league": "ESP.4.5",
+    "teams": [
+      {
+        "name": "Albacete B",
+        "level": 2,
+        "owner": "Albacete Balompié"
+      },
+      {
+        "name": "Real Madrid C",
+        "level": 3,
+        "owner": "Real Madrid"
+      },
+      {
+        "name": "Getafe B",
+        "level": 2,
+        "owner": "Getafe CF"
+      },
+      {
+        "name": "Atletico Madrid C",
+        "level": 3,
+        "owner": "Atlético Madrid"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.2",
+    "teams": [
+      {
+        "name": "Flora U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Nõmme United U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Nõmme United"
+      },
+      {
+        "name": "Nõmme Kalju U21 (Tallinn)",
+        "level": 2,
+        "owner": "JK Nõmme Kalju"
+      },
+      {
+        "name": "Levadia U21 (Tallinn)",
+        "level": 2,
+        "owner": "FC Levadia Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.3",
+    "teams": [
+      {
+        "name": "Kalev U21 (Tallinn)",
+        "level": 2,
+        "owner": "Kalev Tallinn"
+      },
+      {
+        "name": "Vaprus U21 (Pärnu)",
+        "level": 2,
+        "owner": "Pärnu JK Vaprus"
+      },
+      {
+        "name": "Trans U21 (Narva)",
+        "level": 2,
+        "owner": "JK Trans Narva"
+      },
+      {
+        "name": "Tammeka U21 (Tartu)",
+        "level": 2,
+        "owner": "JK Tammeka Tartu"
+      },
+      {
+        "name": "Levadia U19 (Tallinn)",
+        "level": 3,
+        "owner": "FC Levadia Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.4",
+    "teams": [
+      {
+        "name": "FC Kuressaare U21",
+        "level": 2,
+        "owner": "FC Kuressaare"
+      },
+      {
+        "name": "Welco II (Tartu)",
+        "level": 2,
+        "owner": "Welco (Tartu)"
+      },
+      {
+        "name": "Flora U19 (Tallinn)",
+        "level": 3,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Viimsi JK U21",
+        "level": 2,
+        "owner": "Viimsi JK"
+      },
+      {
+        "name": "Paide LM U21",
+        "level": 2,
+        "owner": "Paide Linnameeskond"
+      },
+      {
+        "name": "Kalev U21 (Tartu)",
+        "level": 2,
+        "owner": "Kalev (Tartu)"
+      },
+      {
+        "name": "Harju U21 (Laagri)",
+        "level": 2,
+        "owner": "Harju"
+      },
+      {
+        "name": "FC Tallinn U21",
+        "level": 2,
+        "owner": "FC Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.5.nw",
+    "teams": [
+      {
+        "name": "JK Tabasalu U21",
+        "level": 2,
+        "owner": "JK Tabasalu"
+      },
+      {
+        "name": "Nõmme Kalju III (Tallinn)",
+        "level": 3,
+        "owner": "JK Nõmme Kalju"
+      },
+      {
+        "name": "Vaprus U19 (Pärnu)",
+        "level": 3,
+        "owner": "Pärnu JK Vaprus"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "EST",
+    "league": "EST.5.se",
+    "teams": [
+      {
+        "name": "Flora U18 (Tallinn)",
+        "level": 4,
+        "owner": "FC Flora Tallinn"
+      },
+      {
+        "name": "Paide LM III",
+        "level": 3,
+        "owner": "Paide Linnameeskond"
+      },
+      {
+        "name": "Tulevik U21 (Viljandi)",
+        "level": 2,
+        "owner": "JK Tulevik Viljandi"
+      },
+      {
+        "name": "FC Elva U21",
+        "level": 2,
+        "owner": "FC Elva"
+      },
+      {
+        "name": "Kalev III (Tallinn)",
+        "level": 3,
+        "owner": "Kalev Tallinn"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.2",
+    "teams": [
+      {
+        "name": "Klubi 04",
+        "level": 2,
+        "owner": "HJK Helsinki"
+      },
+      {
+        "name": "SJK Akatemia",
+        "level": 2,
+        "owner": "SJK Seinäjoki"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.3",
+    "teams": [
+      {
+        "name": "FC Inter/2",
+        "level": 2,
+        "owner": "FC Inter Turku"
+      },
+      {
+        "name": "KuPS Akatemia",
+        "level": 2,
+        "owner": "KuPS Kuopio"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.4.a",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.4.b",
+    "teams": [
+      {
+        "name": "Ilves/2",
+        "level": 2,
+        "owner": "FC Ilves"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FIN",
+    "league": "FIN.4.c",
+    "teams": [
+      {
+        "name": "VPS Akatemia",
+        "level": 2,
+        "owner": "Vaasan Palloseura"
+      },
+      {
+        "name": "SJK Akatemia/2",
+        "level": 3,
+        "owner": "SJK Seinäjoki"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRA",
+    "league": "FRA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRA",
+    "league": "FRA.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRA",
+    "league": "FRA.3",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRO",
+    "league": "FRO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRO",
+    "league": "FRO.2",
+    "teams": [
+      {
+        "name": "B36 II",
+        "level": 2,
+        "owner": "B36 Tórshavn"
+      },
+      {
+        "name": "HB II",
+        "level": 2,
+        "owner": "HB Tórshavn"
+      },
+      {
+        "name": "EB/Streymur II",
+        "level": 2,
+        "owner": "EB/Streymur"
+      },
+      {
+        "name": "NSÍ II",
+        "level": 2,
+        "owner": "NSÍ Runavík"
+      },
+      {
+        "name": "Víkingur II",
+        "level": 2,
+        "owner": "Víkingur Gøta"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "FRO",
+    "league": "FRO.3",
+    "teams": [
+      {
+        "name": "07 Vestur II",
+        "level": 2,
+        "owner": "07 Vestur"
+      },
+      {
+        "name": "ÍF II",
+        "level": 2,
+        "owner": "ÍF Fuglafjørdur"
+      },
+      {
+        "name": "B68 II",
+        "level": 2,
+        "owner": "B68 Toftir"
+      },
+      {
+        "name": "NSÍ III",
+        "level": 3,
+        "owner": "NSÍ Runavík"
+      },
+      {
+        "name": "Víkingur III",
+        "level": 3,
+        "owner": "Víkingur Gøta"
+      },
+      {
+        "name": "B71 II",
+        "level": 2,
+        "owner": "B71 Sandoy"
+      },
+      {
+        "name": "AB II",
+        "level": 2,
+        "owner": "AB Argir"
+      },
+      {
+        "name": "FC Suðuroy II",
+        "level": 2,
+        "owner": "FC Suðuroy"
+      },
+      {
+        "name": "KÍ II",
+        "level": 2,
+        "owner": "KÍ Klaksvík"
+      },
+      {
+        "name": "Skála II",
+        "level": 2,
+        "owner": "Skála ÍF"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GEO",
+    "league": "GEO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GEO",
+    "league": "GEO.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GEO",
+    "league": "GEO.3",
+    "teams": [
+      {
+        "name": "Iberia 1999-2 (Tbilisi)",
+        "level": 2,
+        "owner": "FC Iberia 1999 Tbilisi"
+      },
+      {
+        "name": "Dinamo-2 (Tbilisi)",
+        "level": 2,
+        "owner": "FC Dinamo Tbilisi"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GEO",
+    "league": "GEO.4",
+    "teams": [
+      {
+        "name": "WIT Georgia-2 (Tbilisi)",
+        "level": 2,
+        "owner": "WIT Georgia (Tbilisi)"
+      },
+      {
+        "name": "Lokomotivi-2 (Tbilisi)",
+        "level": 2,
+        "owner": "Lokomotivi (Tbilisi)"
+      },
+      {
+        "name": "Kolxeti-2 (Photi)",
+        "level": 2,
+        "owner": "Kolxeti 1913 (Photi)"
+      },
+      {
+        "name": "Torpedo-2 (Kutaisi)",
+        "level": 2,
+        "owner": "FC Torpedo Kutaisi"
+      },
+      {
+        "name": "Aragvi-2 (Dusheti)",
+        "level": 2,
+        "owner": "Aragvi (Dusheti)"
+      },
+      {
+        "name": "Samgurali-2 (Cqaltubo)",
+        "level": 2,
+        "owner": "FC Samgurali"
+      },
+      {
+        "name": "Gagra GU-2 (Tbilisi)",
+        "level": 2,
+        "owner": "Gagra GU"
+      },
+      {
+        "name": "Merani-2 (Martvili)",
+        "level": 2,
+        "owner": "Merani (Martvili)"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.3",
+    "teams": [
+      {
+        "name": "TSG Hoffenheim II",
+        "level": 2,
+        "owner": "TSG 1899 Hoffenheim"
+      },
+      {
+        "name": "VfB Stuttgart II",
+        "level": 2,
+        "owner": "VfB Stuttgart"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.4.bayern",
+    "teams": [
+      {
+        "name": "Bayern Munchen B",
+        "level": 2,
+        "owner": "Bayern München"
+      },
+      {
+        "name": "Greuther Furth B",
+        "level": 2,
+        "owner": "SpVgg Greuther Fürth"
+      },
+      {
+        "name": "Augsburg B",
+        "level": 2,
+        "owner": "FC Augsburg"
+      },
+      {
+        "name": "Nurnberg B",
+        "level": 2,
+        "owner": "1. FC Nürnberg"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.4.nord",
+    "teams": [
+      {
+        "name": "Hannover 96 B",
+        "level": 2,
+        "owner": "Hannover 96"
+      },
+      {
+        "name": "Werder Bremen B",
+        "level": 2,
+        "owner": "Werder Bremen"
+      },
+      {
+        "name": "HSV B",
+        "level": 2,
+        "owner": "Hamburger SV"
+      },
+      {
+        "name": "St. Pauli B",
+        "level": 2,
+        "owner": "FC St. Pauli"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.4.nordost",
+    "teams": [
+      {
+        "name": "Hertha BSC B",
+        "level": 2,
+        "owner": "Hertha BSC"
+      },
+      {
+        "name": "Magdeburg B",
+        "level": 2,
+        "owner": "1. FC Magdeburg"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.4.sudwest",
+    "teams": [
+      {
+        "name": "Kaiserslautern B",
+        "level": 2,
+        "owner": "1. FC Kaiserslautern"
+      },
+      {
+        "name": "E. Frankfurt B",
+        "level": 2,
+        "owner": "Eintracht Frankfurt"
+      },
+      {
+        "name": "Mainz 05 B",
+        "level": 2,
+        "owner": "1. FSV Mainz 05"
+      },
+      {
+        "name": "Freiburg B",
+        "level": 2,
+        "owner": "SC Freiburg"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GER",
+    "league": "GER.4.west",
+    "teams": [
+      {
+        "name": "Bochum B",
+        "level": 2,
+        "owner": "VfL Bochum"
+      },
+      {
+        "name": "Schalke 04 B",
+        "level": 2,
+        "owner": "FC Schalke 04"
+      },
+      {
+        "name": "Paderborn B",
+        "level": 2,
+        "owner": "SC Paderborn 07"
+      },
+      {
+        "name": "B. MGladbach B",
+        "level": 2,
+        "owner": "Bor. Mönchengladbach"
+      },
+      {
+        "name": "Dortmund B",
+        "level": 2,
+        "owner": "Borussia Dortmund"
+      },
+      {
+        "name": "Koln B",
+        "level": 2,
+        "owner": "1. FC Köln"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GIB",
+    "league": "GIB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GRE",
+    "league": "GRE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "GRE",
+    "league": "GRE.2",
+    "teams": [
+      {
+        "name": "Asteras Tripolis B",
+        "level": 2,
+        "owner": "Asteras Tripolis FC"
+      },
+      {
+        "name": "Olympiakos B",
+        "level": 2,
+        "owner": "Olympiacos Piraeus FC"
+      },
+      {
+        "name": "PAOK B",
+        "level": 2,
+        "owner": "PAOK FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "HUN",
+    "league": "HUN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "HUN",
+    "league": "HUN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "IRL",
+    "league": "IRL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "IRL",
+    "league": "IRL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ISL",
+    "league": "ISL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ISL",
+    "league": "ISL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ISR",
+    "league": "ISR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ISR",
+    "league": "ISR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ITA",
+    "league": "ITA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ITA",
+    "league": "ITA.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ITA",
+    "league": "ITA.3.a",
+    "teams": [
+      {
+        "name": "Juventus NG",
+        "level": 2,
+        "owner": "Juventus"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ITA",
+    "league": "ITA.3.b",
+    "teams": [
+      {
+        "name": "Atalanta B",
+        "level": 2,
+        "owner": "Atalanta Bergamo"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ITA",
+    "league": "ITA.3.c",
+    "teams": [
+      {
+        "name": "Inter U23",
+        "level": 2,
+        "owner": "FC Internazionale Milano"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KAZ",
+    "league": "KAZ.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KAZ",
+    "league": "KAZ.2",
+    "teams": [
+      {
+        "name": "FK Aqtöbe-2",
+        "level": 2,
+        "owner": "Aqtobe"
+      },
+      {
+        "name": "Qayrat-2 (Almatı)",
+        "level": 2,
+        "owner": "FC Kairat Almaty"
+      },
+      {
+        "name": "FK Astana-2",
+        "level": 2,
+        "owner": "FC Astana"
+      },
+      {
+        "name": "Tobıl-2 (Qostanay)",
+        "level": 2,
+        "owner": "FC Tobol"
+      },
+      {
+        "name": "Elimay-2 (Semey)",
+        "level": 2,
+        "owner": "FC Elimai Semei"
+      },
+      {
+        "name": "Kaspiy-2 (Aqtaw)",
+        "level": 2,
+        "owner": "Kaspii"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KAZ",
+    "league": "KAZ.3.ne",
+    "teams": [
+      {
+        "name": "Ertıs-2 (Pavlodar)",
+        "level": 2,
+        "owner": "Ertis"
+      },
+      {
+        "name": "Oqjetpes-2 (Kökşetau)",
+        "level": 2,
+        "owner": "Oqjetpes"
+      },
+      {
+        "name": "Ūlytau-2 (Jezqazğan)",
+        "level": 2,
+        "owner": "Ulytau"
+      },
+      {
+        "name": "Qyzyljar-2 (Petropavl)",
+        "level": 2,
+        "owner": "Qyzyljar"
+      },
+      {
+        "name": "Jeñıs-2 (Astana)",
+        "level": 2,
+        "owner": "Jenis"
+      },
+      {
+        "name": "Altai-2 (Öskemen)",
+        "level": 2,
+        "owner": "Altai"
+      },
+      {
+        "name": "Şahtör-2 (Qarağandy)",
+        "level": 2,
+        "owner": "Şahtör (Qarağandı)"
+      },
+      {
+        "name": "Jetısu-2 (Taldyqorğan)",
+        "level": 2,
+        "owner": "Jetisu"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KAZ",
+    "league": "KAZ.3.sw",
+    "teams": [
+      {
+        "name": "Tūran-2 (Türkıstan)",
+        "level": 2,
+        "owner": "Turan (Türkistan)"
+      },
+      {
+        "name": "Qaisar-2 (Qyzylorda)",
+        "level": 2,
+        "owner": "Qaisar"
+      },
+      {
+        "name": "Han Täñırı-2 (Almaty)",
+        "level": 2,
+        "owner": null
+      },
+      {
+        "name": "Ordabasy-2 (Şymkent)",
+        "level": 2,
+        "owner": "FC Ordabasy Shymkent"
+      },
+      {
+        "name": "FK Taraz-2",
+        "level": 2,
+        "owner": "FK Taraz"
+      },
+      {
+        "name": "FK Atyrau-2",
+        "level": 2,
+        "owner": "FC Atyrau"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KOS",
+    "league": "KOS.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "KOS",
+    "league": "KOS.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LIE",
+    "league": null,
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LTU",
+    "league": "LTU.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LTU",
+    "league": "LTU.2",
+    "teams": [
+      {
+        "name": "Žalgiris B (Vilnius)",
+        "level": 2,
+        "owner": "VMFD Žalgiris"
+      },
+      {
+        "name": "FA Šiauliai B",
+        "level": 2,
+        "owner": "FA Šiauliai"
+      },
+      {
+        "name": "TransInvest B (Galinė)",
+        "level": 2,
+        "owner": "FK TransINVEST"
+      },
+      {
+        "name": "Žalgiris B (Kaunas)",
+        "level": 2,
+        "owner": "FK Kauno Žalgiris"
+      },
+      {
+        "name": "Hegelmann B (Žemaitkiemis)",
+        "level": 2,
+        "owner": "FC Hegelmann"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LTU",
+    "league": "LTU.3",
+    "teams": [
+      {
+        "name": "Sūduva B (Marijampolė)",
+        "level": 2,
+        "owner": "FK Sūduva"
+      },
+      {
+        "name": "FK Panevėžys B",
+        "level": 2,
+        "owner": "Panevėžys"
+      },
+      {
+        "name": "Dainava B (Alytus)",
+        "level": 2,
+        "owner": "Dainava (Alytus)"
+      },
+      {
+        "name": "Banga B (Gargždai)",
+        "level": 2,
+        "owner": "FK Banga"
+      },
+      {
+        "name": "Neptūnas B (Klaipėda)",
+        "level": 2,
+        "owner": "Neptūnas (Klaipėda)"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LTU",
+    "league": "LTU.4",
+    "teams": [
+      {
+        "name": "Babrungas B (Plungė)",
+        "level": 2,
+        "owner": "Babrungas (Plungė)"
+      },
+      {
+        "name": "Minija B (Kretinga)",
+        "level": 2,
+        "owner": "Minija (Kretinga)"
+      },
+      {
+        "name": "Atmosfera B (Mažeikiai)",
+        "level": 2,
+        "owner": "Atmosfera (Mažeikiai)"
+      },
+      {
+        "name": "Džiugas B (Telšiai)",
+        "level": 2,
+        "owner": "FC Džiugas"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LUX",
+    "league": "LUX.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LUX",
+    "league": "LUX.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.2",
+    "teams": [
+      {
+        "name": "Rīga FC-2",
+        "level": 2,
+        "owner": "Rīga FC"
+      },
+      {
+        "name": "RFS-2 (Rīga)",
+        "level": 2,
+        "owner": "FK RFS"
+      },
+      {
+        "name": "Super Nova-2 (Rīga)",
+        "level": 2,
+        "owner": "Super Nova"
+      },
+      {
+        "name": "FK Tukums-2/TSS",
+        "level": 2,
+        "owner": "Tukums"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.3.a",
+    "teams": [
+      {
+        "name": "FS Jelgava-2",
+        "level": 2,
+        "owner": "FK Jelgava"
+      },
+      {
+        "name": "FK Liepāja-2/LFS",
+        "level": 2,
+        "owner": "FK Liepāja"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.3.b",
+    "teams": [
+      {
+        "name": "BFC Daugavpils-2",
+        "level": 2,
+        "owner": "BFC Daugavpils"
+      },
+      {
+        "name": "JDFS Alberts-2 (Rīga)",
+        "level": 2,
+        "owner": "JDFS Alberts (Rīga)"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.4.central",
+    "teams": [
+      {
+        "name": "SC Mārupes-2 / MNSS",
+        "level": 2,
+        "owner": "SC Mārupe"
+      },
+      {
+        "name": "Ogre United-2",
+        "level": 2,
+        "owner": "Ogre Utd"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.4.east",
+    "teams": [
+      {
+        "name": "FA Rēzekne-2",
+        "level": 2,
+        "owner": "FA Rēzekne"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.4.north",
+    "teams": [
+      {
+        "name": "FK Cēsis/CPSS-2",
+        "level": 2,
+        "owner": "FK Cēsis"
+      },
+      {
+        "name": "FK Smiltene/BJSS-2",
+        "level": 2,
+        "owner": "FK Smiltene/BJSS"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "LVA",
+    "league": "LVA.4.west",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MDA",
+    "league": "MDA.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MDA",
+    "league": "MDA.2.a",
+    "teams": [
+      {
+        "name": "Zimbru-2 (Chișinău)",
+        "level": 2,
+        "owner": "FC Zimbru Chișinău"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MDA",
+    "league": "MDA.2.b",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MKD",
+    "league": "MKD.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MKD",
+    "league": "MKD.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MLT",
+    "league": "MLT.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MLT",
+    "league": "MLT.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MNE",
+    "league": "MNE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "MNE",
+    "league": "MNE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NED",
+    "league": "NED.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NED",
+    "league": "NED.2",
+    "teams": [
+      {
+        "name": "AZ Alkmaar II",
+        "level": 2,
+        "owner": "AZ Alkmaar"
+      },
+      {
+        "name": "Jong PSV",
+        "level": 2,
+        "owner": "PSV Eindhoven"
+      },
+      {
+        "name": "Jong FC Utrecht",
+        "level": 2,
+        "owner": "FC Utrecht"
+      },
+      {
+        "name": "Jong Ajax",
+        "level": 2,
+        "owner": "Ajax Amsterdam"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NED",
+    "league": "NED.3",
+    "teams": [
+      {
+        "name": "Jong Sparta",
+        "level": 2,
+        "owner": "Sparta Rotterdam"
+      },
+      {
+        "name": "Almere City B",
+        "level": 2,
+        "owner": "Almere City FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NIR",
+    "league": "NIR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NIR",
+    "league": "NIR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NOR",
+    "league": "NOR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NOR",
+    "league": "NOR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NOR",
+    "league": "NOR.3.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "NOR",
+    "league": "NOR.3.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.3",
+    "teams": [
+      {
+        "name": "Slask Wroclaw II",
+        "level": 2,
+        "owner": "WKS Śląsk Wrocław"
+      },
+      {
+        "name": "Legia II",
+        "level": 2,
+        "owner": "Legia Warszawa"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.4.1",
+    "teams": [
+      {
+        "name": "ŁKS Łódź II",
+        "level": 2,
+        "owner": "ŁKS Łódź"
+      },
+      {
+        "name": "Jagiellonia Białystok II",
+        "level": 2,
+        "owner": "Jagiellonia Białystok"
+      },
+      {
+        "name": "Wisła Płock II",
+        "level": 2,
+        "owner": "Wisła Płock"
+      },
+      {
+        "name": "Widzew Łódź II",
+        "level": 2,
+        "owner": "Widzew Łódź"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.4.2",
+    "teams": [
+      {
+        "name": "Lech Poznań II",
+        "level": 2,
+        "owner": "KKS Lech Poznań"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.4.3",
+    "teams": [
+      {
+        "name": "Miedź Legnica II",
+        "level": 2,
+        "owner": "Miedź Legnica"
+      },
+      {
+        "name": "Raków Częstochowa II",
+        "level": 2,
+        "owner": "Raków Częstochowa"
+      },
+      {
+        "name": "Zagłębie Lubin II",
+        "level": 2,
+        "owner": "Zagłębie Lubin"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POL",
+    "league": "POL.4.4",
+    "teams": [
+      {
+        "name": "Korona Kielce II",
+        "level": 2,
+        "owner": "Korona Kielce"
+      },
+      {
+        "name": "Wieczysta Kraków II",
+        "level": 2,
+        "owner": "Wieczysta Kraków"
+      },
+      {
+        "name": "Wisła Kraków II",
+        "level": 2,
+        "owner": "Wisła Kraków"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POR",
+    "league": "POR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POR",
+    "league": "POR.2",
+    "teams": [
+      {
+        "name": "FC do Porto B",
+        "level": 2,
+        "owner": "FC Porto"
+      },
+      {
+        "name": "Sporting CP B",
+        "level": 2,
+        "owner": "Sporting CP"
+      },
+      {
+        "name": "SL Benfica B",
+        "level": 2,
+        "owner": "SL Benfica"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POR",
+    "league": "POR.3.a",
+    "teams": [
+      {
+        "name": "Vitória S.C. B",
+        "level": 2,
+        "owner": "Vitória de Guimarães"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "POR",
+    "league": "POR.3.b",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ROU",
+    "league": "ROU.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "ROU",
+    "league": "ROU.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "RUS",
+    "league": "RUS.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "RUS",
+    "league": "RUS.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.3",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.4",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.5.highland",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.5.lowland-east",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SCO",
+    "league": "SCO.5.lowland-west",
+    "teams": [
+      {
+        "name": "Celtic B",
+        "level": 2,
+        "owner": "Celtic FC"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SMR",
+    "league": "SMR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SRB",
+    "league": "SRB.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SRB",
+    "league": "SRB.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SUI",
+    "league": "SUI.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SUI",
+    "league": "SUI.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVK",
+    "league": "SVK.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVK",
+    "league": "SVK.2",
+    "teams": [
+      {
+        "name": "Žilina B",
+        "level": 2,
+        "owner": "MŠK Žilina"
+      },
+      {
+        "name": "Slovan Bratislava B",
+        "level": 2,
+        "owner": "ŠK Slovan Bratislava"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVN",
+    "league": "SVN.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVN",
+    "league": "SVN.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVN",
+    "league": "SVN.3.vzhod",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SVN",
+    "league": "SVN.3.zahod",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SWE",
+    "league": "SWE.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SWE",
+    "league": "SWE.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SWE",
+    "league": "SWE.3.norra",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "SWE",
+    "league": "SWE.3.sodra",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "TUR",
+    "league": "TUR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "TUR",
+    "league": "TUR.2",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "UKR",
+    "league": "UKR.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "UKR",
+    "league": "UKR.2",
+    "teams": [
+      {
+        "name": "Polissya-2 Zhytomyr",
+        "level": 2,
+        "owner": "Polissya Zhytomyr"
+      },
+      {
+        "name": "Kolos-2 Kovalivka",
+        "level": 2,
+        "owner": "Kolos Kovalivka"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-01",
+    "association": "WAL",
+    "league": "WAL.1",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "WAL",
+    "league": "WAL.2.cymru-north",
+    "teams": []
+  },
+  {
+    "date": "2026-07-01",
+    "association": "WAL",
+    "league": "WAL.2.cymru-south",
+    "teams": []
+  }
+]
