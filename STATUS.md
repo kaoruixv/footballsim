@@ -27,7 +27,6 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 
 ## C6 browser QA · 2026-12-25
 
-- codex/c66-browser-qa, 1dbba25d → e708867e. Guidelines 514dd999 present via equivalent 0aa2b817. Independent of 67479be7.
-- Runs browser-fcCRsK and browser-lStoYL passed 7/11 browser suites including both combined scopes. International, Norway, worker and performance failed. The loading lock discarded the requested year. Release the lock before publishing and synchronize dialog checks.
-- scripts/launchTimeline.mjs reproduced 1910 for all three years on the old hook. Corrected hook passed 1906, 2022, 2026 and duplicate guard. Build, release check, profile and syntax passed. Logs in work/qa-c66/lock-* and launch-test.log.
-- Browser rerun blocked locally by EPERM and Chrome exit. Run work/qa-c66/run-browser.sh on host. No deployment.
+- Verified 1.3.0 candidate 1029e2f9 on codex/c66-browser-qa after launch fix e708867e. Guidelines 514dd999 applied via equivalent 0aa2b817.
+- Host run work/qa-c66/browser-wx40Q6 passed the build and all 11 browser suites. See [C66-INTEGRATION-QA.md](C66-INTEGRATION-QA.md) and PERFORMANCE.md.
+- No browser failures outstanding on that revision. Physical-device storage pressure remains untested. Separate memory change 67479be7 requires its own validation if integrated. No publication.

@@ -36,6 +36,8 @@ b9d9a473 → 786b78e6, Node 26.15.0, Vite production, same Mac. Reproduce with n
 
 - Initial JS gzip 2,605,475 → 1,269,862 bytes (−51.3%). Budget unchanged at 1,404,963. New timelines load the deferred squad CSV on launch. Existing saves load it before validation. Workers retain synchronous data. Package checks compare the built CSV with its original.
 - Five seeded samples per scenario. England median 57 → 57 ms (56–61 → 55–62). Union 56 → 57 ms (56–58 → 55–82). Both checksums identical.
-- Candidate numbers measure static entry and Node simulation only. Cold browser timing, retained heap, recovery and first-launch network cost await Chromium. No peak-memory improvement inferred.
+- Candidate numbers measure static entry and Node simulation only. See the later Chromium run below. First-launch network cost was not isolated. No peak-memory improvement inferred.
 
-Launch fix e708867e. Browser run fcCRsK on 1dbba25d measured 1,269,862 bytes for all three cold starts before navigation failed. Fixed build static initial gzip 1,269,867 bytes. England and union medians 57 and 58 ms, unchanged checksums. Browser heap and retry remain unverified.
+Launch fix e708867e. Browser run fcCRsK on 1dbba25d measured 1,269,862 bytes for all three cold starts before navigation failed. Fixed build static initial gzip 1,269,867 bytes. England and union medians 57 and 58 ms, unchanged checksums.
+
+Chromium host run browser-wx40Q6 at 1029e2f9 passed. Three cold start screen measurements at 1440 × 900 were 184, 151 and 150 ms (median 151 ms). Initial JS gzip was 1,269,867 bytes each time. Post-GC heap after six map/archive cycles was 44,710, 39,118, 39,177, 39,340, 39,542 and 39,565 KiB. Lazy-view failure, offline backup and retry passed. These samples do not measure peak memory in long club saves.

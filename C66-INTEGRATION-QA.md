@@ -1,6 +1,6 @@
 # C6.5–C6.6 integration QA · 25 December 2026
 
-**Local candidate. Browser sign-off outstanding.** Branch `codex/c65-c66-integration` in work/club-c66. Executable revision `f0308b3c8a0f652dcb07efaf0bed9d4df7b69944`. No version bump, push, main merge or deployment.
+**Browser QA passed on 1.3.0 candidate 1029e2f9**, branch `codex/c66-browser-qa`. The earlier engine and 2035 results below were measured on f0308b3c. No push or deployment.
 
 ## Provenance and rollback
 
@@ -12,7 +12,7 @@ All four inputs were clean at inspection and verified as ancestors. The branch b
 | C6.1–2 | 2ee13c7adf5f3cc6902febc8d07f5b0e0820fe1f | C6-SEASONS.md and local two-start and release logs |
 | C6.3 | 8241c25568de7f301c3da54f8079756b85f45b38 | C63-DOMESTIC.md and local release and club browser logs |
 | C6.4 | 6bd3453dddc4acd6d2cea4b08fefdf1f6b1e52c5 | C64-UEFA.md records standalone engine coverage only |
-| GUI | 87e3670517a51cbcb04cb6b797ae65565c1f870c | CLUB-UI-REMAKE-QA.md and build, release and render logs. Browser work outstanding |
+| GUI | 87e3670517a51cbcb04cb6b797ae65565c1f870c | CLUB-UI-REMAKE-QA.md and build, release and render logs. Browser work was outstanding at intake |
 
 ## Behavior and limitations
 
@@ -77,9 +77,16 @@ July validation was 116 ms slower in the median. The ranges overlap. Long-histor
 | 2026-07-01 | 2034-07-01 | 10350 | 2684 | 237 | 356 |
 | 2026-07-01 | 2035-07-01 | 13521 | 2410 | 237 | 366 |
 
-## Release gates still open
+## Browser verification · 1029e2f907e30e76b504c655ab1c5fca0ebbd38e
 
-The sandbox denied loopback listeners with EPERM. Chrome also exited before a worker browser test could open. No integrated browser suite is counted as passed. This affects desktop and mobile layouts, touch controls, playback, IndexedDB interruption and recovery, actual file transfer, shared-calendar Workshop and browser performance. The standalone browser script includes a new interruption before commit and a reload/retry check. JSON round trips exercised data only. Full-detail multi-season device memory remains unmeasured.
+The host runner recorded a successful production build and **11/11 suites passed** in work/qa-c66/browser-wx40Q6. Both combined scopes, club UI, club saves, international, national, timelines, Workshop, worker, mobile and performance passed.
+
+- Club checks covered 320, 360, 390, 1280 and 1440 CSS pixels across suites. Interrupted season projection, reload and retry passed.
+- Shared calendars advanced and reopened at 320 and 1280 px with 70 selected competitions, linked background leagues and all three UEFA pathways. Workshop replay preserved source stores.
+- Mobile JSON import, reload, export and replay passed. Cold start median was 151 ms with 1,269,867 gzipped JS bytes. See PERFORMANCE.md.
+- The host results supersede the earlier sandbox launch failures for this revision. Physical-phone storage pressure remains untested. The separate memory optimization 67479be7 is outside this candidate. Repeat affected QA if it is incorporated.
+
+## Reproduction
 
 After building, run with PLAYWRIGHT_MODULE and CHROME_BIN configured on a browser-capable machine. Run each separately so a failed launch does not hide other results.
 
@@ -96,5 +103,3 @@ npm run test:worker
 npm run test:mobile
 npm run test:performance
 ```
-
-Inspect 320, 360, 390, 1280 and 1440 px. Verify on-device recovery under storage pressure and profile a long full-scope save before release. Logs and local benchmark output are in work/qa-c66 outside the tracked worktree.
