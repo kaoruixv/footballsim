@@ -145,6 +145,7 @@ try {
       await national.selectOption({label:'2026 FIFA World Cup · Complete'});
       await page.getByText(/^Champion ·/).waitFor();
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.locator('.club-advance-options summary').click();
       await page.getByLabel('Advance to date',{exact:true}).fill('2027-04-01');
       await click('Advance calendar');
       await page.getByText('Saved · Revision 2',{exact:true}).waitFor();

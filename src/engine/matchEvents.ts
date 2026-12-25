@@ -5,7 +5,7 @@ export type MatchHighlight={
   kind:'goal'|'yellow'|'red'|'penalty'|'save'|'corner'|'wide'|'substitution'|'injury'|'period'|'shootout'|'tactics';
 };
 
-export function matchHighlights(match:Match) {
+export function matchHighlights(match:Match, incidents=match.stats?.incidents) {
   const events:MatchHighlight[]=[];
   for(const [teamId,sheet] of Object.entries(match.sheets??{})){
     if(sheet.switchAt)events.push({minute:sheet.switchAt,teamId,kind:'tactics',label:'Tactical change'})
@@ -17,7 +17,7 @@ export function matchHighlights(match:Match) {
   for(const k of match.penalties??[]) if(k.minute!==undefined&&k.outcome!=='scored')
     events.push({minute:k.minute,teamId:k.teamId,kind:'penalty',label:'Penalty '+k.outcome,player:k.taker,detail:k.outcome==='saved'?'Save · '+k.keeper:undefined});
   for(const s of match.stats?.savedShots??[]) events.push({...s,kind:'save',label:'Shot saved',detail:s.keeper?'Save · '+s.keeper:undefined});
-  for(const e of match.stats?.incidents??[]) events.push({...e,label:e.kind==='substitution'?'Substitution':e.kind==='corner'?'Corner':e.kind==='injury'?'Injury':'Shot off target',
+  for(const e of incidents??[]) events.push({...e,label:e.kind==='substitution'?'Substitution':e.kind==='corner'?'Corner':e.kind==='injury'?'Injury':'Shot off target',
     player:e.kind==='substitution'?e.replacement:e.player,detail:e.kind==='substitution'?'Off · '+e.player+(e.opportunity==='interval'?' · Interval':e.opportunity==='extra'?' · Extra change':''):
       e.kind==='injury'&&e.forcedExit!==undefined?(e.forcedExit?'Forced off':'Continues')+(e.emergencyKeeper?' · Emergency goalkeeper · '+e.emergencyKeeper:''):undefined});
   return events.sort((a,b)=>a.minute-b.minute).map(e=>({

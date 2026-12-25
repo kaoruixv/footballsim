@@ -1,0 +1,48 @@
+.club-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:start;border:0;padding:0;margin:0}
+.club-main{min-width:0}
+.club-nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:5px;background:#102333;color:#d1e0e9;border-radius:12px;padding:14px 9px}
+.club-nav-heading{padding:12px 9px 5px;font-size:10px;font-weight:750;letter-spacing:.1em;color:#93adbf}
+.club-nav-item{display:flex;min-height:43px;align-items:center;gap:9px;padding:9px;border-radius:7px;text-align:left;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.club-nav-item svg{flex:none}
+.club-nav-item:hover,.club-nav-item[aria-current=page]{background:#16444a;color:#8ef8dc}
+.club-shortcuts{display:flex;gap:6px;overflow:auto;max-width:100%;width:100%;padding-bottom:2px}
+.club-shortcuts button{white-space:nowrap;flex:none;font-size:12px}
+.club-picker select{max-width:100%;min-width:0}
+.club-view-tabs{width:100%;overflow-x:auto;flex-wrap:nowrap!important;justify-content:flex-start}
+.club-view-tabs .fm-btn{flex:none!important;white-space:nowrap}
+.club-overview{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.club-overview-results{border-left:1px solid var(--color-line);display:grid;align-content:start;gap:8px}
+.club-form{display:inline-flex;gap:3px;white-space:nowrap}
+.club-form>span{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-size:10px;font-weight:800;color:white}
+.club-form .W{background:#16816d}.club-form .D{background:#63778a}.club-form .L{background:#b63c52}
+.club-form .unknown{background:var(--color-inset);color:var(--color-muted);border:1px solid var(--color-line)}
+.club-table-name{min-width:114px;white-space:normal;overflow-wrap:anywhere}
+.club-fixture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:10px;margin-top:10px}
+.club-fixture-tile .club-side{flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;font-size:12px;line-height:1.25}
+.club-fixture-tile .fixture-score{white-space:nowrap}
+.club-match-centre .match-layout>.p-3{overflow:auto;min-height:0}
+.club-match-centre .scores>div span.club-crest{width:44px!important;height:44px!important;border-radius:50%}
+.club-match-centre .scores>div:nth-child(2){min-width:0;max-width:180px}
+.club-match-centre .scores small{overflow-wrap:anywhere}
+.club-match-centre .feed-switch{position:static;overflow:auto;gap:14px;padding-inline:4px}
+.club-match-centre .feed-switch button:nth-child(3){display:block}
+.club-match-centre footer{flex-wrap:wrap}
+@media(max-width:1150px){.club-overview{grid-template-columns:minmax(0,1fr)}.club-overview-results{border-left:0;border-top:1px solid var(--color-line)}}
+@media(max-width:680px){
+ .club-shell{display:block;padding-bottom:86px}
+ .club-nav{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:9;flex-direction:row;gap:2px;overflow-x:auto;max-width:100vw;border-radius:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0003}
+ .club-nav-heading{display:none}.club-nav-item{flex:1 0 70px;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;gap:3px;line-height:1.2;padding:5px 3px;min-height:54px}
+ .club-view-tabs .fm-btn{padding-inline:9px;font-size:12px}
+ .club-table-name{min-width:86px}.club-standings th,.club-standings td{padding:8px 4px;font-size:11px}
+ .club-form{gap:2px}.club-form>span{width:15px;height:17px;font-size:9px}
+ .club-standings .club-crest{max-width:18px;max-height:18px}.club-standings .club-table-name .flex{gap:4px}
+ .club-match-centre .scores{gap:5px;padding:12px 8px}.club-match-centre .scores>div:nth-child(2){max-width:95px}.club-match-centre .scores strong{font-size:26px}
+ .club-match-centre .feed-switch{gap:12px}.club-match-centre .feed-switch button{white-space:nowrap;font-size:12px}
+}
+.club-clock{padding:10px 12px;display:grid;gap:6px}
+.club-clock-primary{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.club-advance-options{min-width:0;max-width:100%}
+.club-advance-options summary{display:flex;align-items:center;gap:6px;cursor:pointer}
+.club-advance-options[open]{width:100%}
+.club-advance-options input{max-width:100%}
+@media(max-width:680px){.club-clock-primary>.fm-btn:first-child{flex:1 0 100%}.club-clock-primary>.fm-btn{flex:1}.club-advance-options{flex:1}.club-advance-options[open]{flex:1 0 100%}}

@@ -1,0 +1,70 @@
+// Production-build desktop and mobile interaction regression.
+// Requires PLAYWRIGHT_MODULE and CHROME_BIN when Playwright is not installed locally.
+import assert from 'node:assert/strict';
+import {preview} from 'vite';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+const server=await preview({preview:{host:'127.0.0.1',port:8791,strictPort:true}});
+let browser;
+try{
+ browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
+ for(const width of [320,390,1280,1440]){
+  const context=await browser.newContext({viewport:{width,height:860},isMobile:width<600,hasTouch:width<600});
+  try {
+   const p=await context.newPage();p.setDefaultTimeout(45000);
+   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   await p.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+   const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click();
+   const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px page overflow');
+   await p.goto('http://127.0.0.1:8791/');
+   await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click();
+   await p.getByLabel('Search competitions').fill('Arsenal');
+   await click(/^Add ENG\.1 /);
+   await p.getByLabel('Timeline name').fill('Club UI QA');
+   await click('Create club timeline');await p.getByText('Saved · Revision 1',{exact:true}).waitFor();
+   const nav=p.getByRole('navigation',{name:'Club navigation'});
+   assert(await nav.isVisible());await fits();
+   assert.equal(await p.locator('.club-standings tbody tr').count(),10);
+   assert.equal(await p.locator('.club-standings tbody tr').first().locator('.club-form > span').count(),5);
+   await p.waitForFunction(()=>[...document.querySelectorAll('.club-standings img')].some(m=>m.naturalWidth>0));
+   const tab=p.getByRole('navigation',{name:'Competition views'});
+   await tab.getByRole('button',{name:'Table',exact:true}).click();
+   assert.equal(await p.locator('.club-standings tbody tr').count(),20);await fits();
+   await tab.getByRole('button',{name:'Matches',exact:true}).click();
+   await p.locator('.club-fixture-tile').first().click();
+   const centre=p.getByRole('dialog',{name:'Club match centre'});
+   await centre.waitFor();await fits();
+   await centre.getByRole('button',{name:'Lineups',exact:true}).click();
+   await centre.getByText('Lineups unavailable.',{exact:true}).waitFor();
+   await centre.getByRole('button',{name:'Stats',exact:true}).click();
+   await centre.getByText('Match statistics unavailable.',{exact:true}).waitFor();
+   assert.equal(await centre.getByRole('button',{name:'Watch replay'}).count(),0);
+   await centre.getByRole('button',{name:'Edit result'}).click();
+   await p.getByLabel('Home goals').fill('12');await p.getByRole('button',{name:'Save score'}).click();
+   await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
+   await nav.getByRole('button',{name:'Club rankings'}).click();await p.getByLabel('Search club rankings').fill('Arsenal');
+   assert.equal(await p.locator('tbody tr').count(),1);await fits();
+   await nav.getByRole('button',{name:'League settings'}).click();
+   await p.getByLabel('Premier League simulation level').selectOption('detailed');
+   await p.getByText('Saved · Revision 3',{exact:true}).waitFor();
+   await nav.getByRole('button',{name:'Club competitions'}).click();
+   await click('Start simulation');await p.getByText('Saved · Revision 4',{exact:true}).waitFor();
+   await nav.getByRole('button',{name:'Season timeline'}).click();await p.locator('.schedule-row').first().waitFor();
+   await p.locator('.schedule-row').first().click();
+   await centre.waitFor();await fits();
+   await centre.getByRole('button',{name:'Play match',exact:true}).click();
+   await p.getByText('Saved · Revision 5',{exact:true}).waitFor();
+   // Complete player reports can use the same playback as national teams.
+   const watch=centre.getByRole('button',{name:'Watch replay'});
+   if(await watch.count()){
+     await watch.click();const replay=p.getByRole('dialog',{name:'Fixture playback'});
+     await replay.waitFor();await replay.getByRole('button',{name:'Skip to result'}).click();
+     await replay.getByRole('button',{name:'Match report'}).click();
+   }
+   await centre.getByRole('button',{name:'Close match centre'}).click();
+   await p.locator('.club-advance-options summary').click();
+   await p.getByLabel('Advance to date',{exact:true}).waitFor();await fits();
+   assert.deepEqual(errors,[]);
+   console.log(width+'px · club shell, form, crests, match centre, edit, rankings, settings, schedule and playback passed');
+  }finally{await context.close()}
+ }
+}finally{await browser?.close();server.httpServer.close()}
