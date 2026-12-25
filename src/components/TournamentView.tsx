@@ -1,3 +1,4 @@
+import {nationalFixtureDate} from '../engine/nationalFixtureDates';
 import {CompetitionLogo} from './CompetitionLogo';
 import { recordedPathHosts, recordedPlayoffRoutes } from '../data/historical/qualifyingStages';
 import {MatchModel} from './MatchModel';
@@ -140,6 +141,8 @@ function GroupActions({group, simulate, viewing, open}:{
 }
 
 interface TournamentViewProps {
+  sharedFixtures?:boolean;
+  sharedCutoff?:string;
   state: TimelineState;
   onStartTournament: (
     type: CompetitionType,
@@ -547,6 +550,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onFinishTournament,
   onOverrideMatch,
   onResimMatch,
+  sharedFixtures,
+  sharedCutoff,
   onAbandonTournament,
   onSwapQualTeams,
   onRedrawQualZone,
@@ -716,6 +721,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     return {matches,byId:new Map(matches.map(m=>[m.id,m]))};
   },[t]);
   const liveEditingMatch=editingMatchId?fixtures.byId.get(editingMatchId)??null:null;
+  const historicalLocked=!!(sharedCutoff&&t&&liveEditingMatch&&nationalFixtureDate(t,liveEditingMatch)<sharedCutoff);
 
   const fixtureZone=t?.qualificationZones?.findIndex(z=>z.groups.some(g=>g.matches.some(m=>m.id===editingMatchId))) ?? -1;
   const fixtureGroup=t?.groups.some(g=>g.matches.some(m=>m.id===editingMatchId)) && t.status==='GROUPS';
@@ -806,7 +812,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   let editError=plan?.reason;
   if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
   async function submitEdit(action:'save'|'stats'|'full'){
-    if(!liveEditingMatch||locked||action!=='full'&&editError) return;
+    if(!liveEditingMatch||locked||historicalLocked||sharedFixtures&&liveEditingMatch.played&&action!=='save'||action!=='full'&&editError) return;
     const ok=await (action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats'));
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
     setStatsRefreshes(count=>ok&&action==='stats'?count+1:0);
@@ -5125,7 +5131,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <div className="flex items-center gap-2">
                 <Edit3 className="h-4 w-4 text-accent-ink" />
                 <h3 className="text-sm font-bold text-heading">
-                  {liveEditingMatch.played || manualEditor ? 'Match Report & Score Editor' : 'Matchday fixture'}
+                  {historicalLocked?'Historical match report':liveEditingMatch.played || manualEditor ? 'Match Report & Score Editor' : 'Matchday fixture'}
                 </h3>
               </div>
               <button
@@ -5312,11 +5318,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 {statsRefreshes>1&&` (×${statsRefreshes})`}
               </p>}
               {/* Explicit Regeneration & Save Controls */}
+              {historicalLocked&&<p className="text-muted text-xs">Recorded before the shared start date · read-only.</p>}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={locked} onClick={()=>submitEdit('full')}
+                    disabled={locked||historicalLocked||!!sharedFixtures&&liveEditingMatch.played} onClick={()=>submitEdit('full')}
                     className="flex items-center gap-1.5 rounded-md border border-line bg-raised px-3 py-2 text-xs font-semibold text-heading hover:bg-raised"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
@@ -5324,7 +5331,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    disabled={!!editError} onClick={()=>submitEdit('stats')}
+                    disabled={!!editError||historicalLocked||!!sharedFixtures&&liveEditingMatch.played} onClick={()=>submitEdit('stats')}
                     className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-ink hover:bg-amber-500/20"
                   >
                     <Shield className="h-3.5 w-3.5" />
@@ -5334,7 +5341,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                 <button
                   type="button"
-                  disabled={!!editError} onClick={()=>submitEdit('save')}
+                  disabled={!!editError||historicalLocked} onClick={()=>submitEdit('save')}
                   className="rounded-md bg-accent px-4 py-2 text-xs font-bold text-white hover:bg-accent-hover"
                 >
                   Save Score &amp; Stats

@@ -28,17 +28,18 @@ import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} fro
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
-type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;openNational:()=>void;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
+type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;openNational:(edition?:string)=>void;closeNational:()=>void;nationalContent?:React.ReactNode;playNational:(competition:string,match:string)=>void;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
 const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
-export function Competition({modes,national,timelineId,timeline:t,openNational,loadWorkshop,db,busy,back,fork,act}:Props) {
+export function Competition({modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const family=rulesFamily(simulation);
   const legacy=family==='C4'?'c4':family==='C3B'?'c3b':family==='C2';
   const [code,setCode]=useState(()=>(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
   const [workshop,setWorkshop]=useState<Timeline>()
-  type Tab=typeof tabs[number]|'Timeline'|'National'|'Rankings'|'Settings';
+  type Tab=typeof tabs[number]|'Timeline'|'National'|'FullNational'|'Rankings'|'Settings';
+  const [returnTab,setReturnTab]=useState<Tab>('Overview');
   const [tab,setTab]=useState<Tab>(simulation&&t.calendar?'Timeline':'Overview');
   const [game,setGame]=useState<ScheduledGame>();
   const [profile,setProfile]=useState('');
@@ -49,6 +50,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
   const fixtures=useMemo(()=>simulation?schedule(simulation.state,t.calendar,code,inTimeline?scope:'all',
     inTimeline?query:'',inTimeline?limit:1):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
   function navigate(to:Tab,competition=code,fixture?:ScheduledGame,club='') {
+    if(nationalContent&&to!=='FullNational')closeNational();
     setGame(fixture);
     setProfile(club);
     setCode(competition);
@@ -56,6 +58,9 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
     if(fixture||club)requestAnimationFrame(()=>document.getElementById('competition-detail')?.focus());
   }
   const nationalView=tab==='National';
+  const fullNational=tab==='FullNational';
+  useEffect(()=>{if(fullNational&&!nationalContent&&!busy)setTab(returnTab)},[fullNational,nationalContent,busy,returnTab]);
+  const showNational=(edition?:string)=>{if(fullNational)return;setReturnTab(tab==='National'?'National':'Overview');setTab('FullNational');openNational(edition)};
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
@@ -66,15 +71,15 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
   const linked=useMemo(()=>simulation?[]:Object.keys((t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start)),[simulation,t.settings,t.start]);
   const nextFixture=fixtures?.nextClub;
   const nextRound=useMemo(()=>simulation?competitionProgress(currentEdition(simulation.state,code)).rounds[0]:undefined,[simulation,code]);
-  const combined=!!t.calendar;
-  if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={t.calendar?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
-  const hubView=!['Timeline','National','Rankings','Settings'].includes(tab);
+  const combined=!!t.combinedStart||!!t.calendar;
+  if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={combined?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
+  const hubView=!['Timeline','National','FullNational','Rankings','Settings'].includes(tab);
   return <CrestVersion.Provider value={t.database}><fieldset disabled={busy} className="club-shell min-w-0">
     <nav className="club-nav" aria-label="Club navigation">
       <div className="club-nav-heading">CLUB FOOTBALL</div>
       <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/><span>Club competitions</span></button>
       {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/><span>Season timeline</span></button>}
-      {combined&&<button className="club-nav-item" onClick={openNational}><Globe2 size={17}/><span>National competitions</span></button>}
+      {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/><span>National competitions</span></button>}
       {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/><span>National calendar</span></button>}
       <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/><span>UEFA coefficients</span></button>
       <div className="club-nav-heading">RECORDS & RULES</div>
@@ -90,7 +95,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
         <div className="mt-2">{modes}</div>
       </details>
       <span className="ml-auto text-xs text-muted" role="status">Saved · Revision {t.revision}</span>
-      {tab!=='Settings'&&<details className="fm-disclosure">
+      {tab!=='Settings'&&!fullNational&&<details className="fm-disclosure">
         <summary>Branch timeline</summary>
         <form className="mt-2 flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();if(branchName.trim())fork(branchName.trim())}}>
           <input className="fm-control" required maxLength={64} aria-label="Branch name" placeholder="Branch name" value={branchName} onChange={e=>setBranchName(e.target.value)}/>
@@ -111,12 +116,12 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation&&tab!=='Settings'&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
+    {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
       rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
-    {tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
+    {fullNational?nationalContent??<p className="p-4 text-muted">Opening national competitions…</p>:tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
-    nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game}/>:<>
+    nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
       {hubView&&<div className="club-shortcuts">{packs.slice(0,6).map(p=><button className="fm-btn" key={p.competition} aria-pressed={code===p.competition} onClick={()=>navigate('Overview',p.competition)}>{p.title}</button>)}</div>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
@@ -205,7 +210,7 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
               {openClub?<button className="min-w-0 text-left hover:underline [overflow-wrap:anywhere]" onClick={()=>openClub(row.club)}>{e.clubs[row.club]?.name}</button>:e.clubs[row.club]?.name}
             </span>
           </span>
-          {e.champion===row.club&&<small className="block text-amber-ink">Winner</small>}
+          {marks.get(row.club)?.some(m=>m.kind==='champion')&&<small className="block text-amber-ink">{e.champion===row.club?'Winner':'Title secured'}</small>}
           {e.movements.filter(m=>m.club===row.club).map(m=><small key={m.kind+m.target} className={'block normal-case '+(m.kind==='relegation'?'text-red-ink':'text-accent-ink')}>{m.kind} → {m.target}</small>)}</th>
           <td><span className="club-inf">{marks.get(row.club)?.map(m=><span key={m.kind} className={'club-mark '+m.kind+(m.provisional?' provisional':'')} title={m.title} aria-label={m.title}>{m.label}{m.provisional?'*':''}</span>)}</span></td>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}

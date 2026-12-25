@@ -1,6 +1,6 @@
 import {reserveRulesEnabled,reserveTeam,reserveTierAllowed} from '../engine/club/reserveRules'
-import {rolling, type SeasonScores} from '../engine/club/coefficients'
-import {startingHistory} from '../engine/club/uefaHistory'
+import {rolling, seasonScores, type SeasonScores} from '../engine/club/coefficients'
+import {startingHistory,januaryOpening} from '../engine/club/uefaHistory'
 import {allocation, associationOrder} from '../engine/club/pathways'
 import {leagueRulesFor, defaultDomesticVersion, type State} from '../engine/club'
 import {qualifiedClubs} from '../engine/club/domesticSeason'
@@ -22,7 +22,14 @@ export function coefficientView(packs:Pack[],state?:State) {
   for(const p of packs)Object.assign(clubs,p.clubs)
   for(const e of state?.editions??[])Object.assign(clubs,e.clubs)
   const scores=end===undefined?{scores:{},associations:{}}:rolling(displayHistory,end,clubs)
-  return {history,displayHistory,end,archiveOnly:!history.length&&!!displayHistory.length,...scores}
+  const clockYear=state?Number(state.date.slice(0,4))-(state.date.slice(5,7)<'07'?1:0):(start==='2026-01-01'?2025:2026)
+  const currentYear=Math.max(clockYear,...state?.editions.filter(e=>e.competition.startsWith('UEFA.')&&e.entries).map(e=>seasonYear(e.season))??[])
+  const annual=new Map(displayHistory.map(s=>[s.year,s]))
+  const currentEditions=state?.editions.filter(e=>e.competition.startsWith('UEFA.')&&seasonYear(e.season)===currentYear&&e.entries)??[]
+  const current=annual.get(currentYear)??(currentEditions.length?seasonScores(currentYear,currentEditions,state?.start==='2026-01-01'&&currentYear===2025?januaryOpening:undefined,true):undefined)
+  const earned:Record<string,number>={}
+  for(const s of annual.values())if(end!==undefined&&s.year<=end&&s.year>end-5)for(const [id,n] of Object.entries(s.clubs))earned[id]=(earned[id]??0)+n
+  return {history,displayHistory,end,currentYear,annual,current,earned,archiveOnly:!history.length&&!!displayHistory.length,...scores}
 }
 export function accessView(history:SeasonScores[],entryYear:number,state?:State) {
   const modern=!state||!!state.options.uefaPolicy||!!state.options.domesticPolicy||(state.options.domesticVersion??0)>=2
@@ -113,6 +120,34 @@ export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious
   return snapshots
 }
 
+// A conservative mathematical proof: ties are always treated as potentially
+// lost. Only a complete ordinary league schedule with fixed points is eligible.
+export function clinchedRanks(e:Edition,pack:Pack,state?:State){
+  const ranks=new Map<string,{best:number;worst:number}>()
+  if(!state||!e.table?.length||pack.tier===null)return ranks
+  const rules=leagueRulesFor(state.start,seasonYear(e.season),state.options)
+  const rule=rules[e.competition]
+  if(!rule||rule.provisional||rule.split||rule.championship||rule.interzone||rule.playout||rule.relegationTie||e.splits||e.periods)return ranks
+  const points=state.options.regulations?.[e.competition+'/'+e.season]?.ranking?.points??state.options.rankings?.[e.competition]?.points??rule.points??[3,1,0]
+  if(points[2]!==0||points[1]<0||points[0]<=0||points[0]<points[1])return ranks
+  const ids=new Set(e.table.map(r=>r.club)),counts=new Map<string,number>(),remaining=new Map<string,number>()
+  const games=e.fixtures.filter(f=>f.counts&&(!f.stage||f.stage==='league'))
+  if(games.some(f=>f.historicalUnknown||!ids.has(f.home)||!ids.has(f.away)))return ranks
+  for(const f of games)for(const id of [f.home,f.away]){
+    counts.set(id,(counts.get(id)??0)+1)
+    if(!f.score)remaining.set(id,(remaining.get(id)??0)+1)
+  }
+  if(rule.size&&rule.size!==ids.size)return ranks
+  const total=(ids.size-1)*(rule.legs??2)
+  if(e.table.some(r=>counts.get(r.club)!==total||r.played+(remaining.get(r.club)??0)!==total))return ranks
+  const max=(r:NonNullable<Edition['table']>[number])=>r.points+points[0]*(remaining.get(r.club)??0)
+  for(const r of e.table)ranks.set(r.club,{
+    best:1+e.table.filter(o=>o.club!==r.club&&o.points>max(r)).length,
+    worst:1+e.table.filter(o=>o.club!==r.club&&max(o)>=r.points).length
+  })
+  return ranks
+}
+
 export type TableMark={label:string;title:string;kind:'ucl'|'uel'|'uecl'|'up'|'down'|'champion';provisional?:boolean}
 const europeanMark=(entry:string,provisional=false):TableMark=>{
   const label=competitionLabel(entry)
@@ -122,7 +157,9 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   const marks=new Map<string,TableMark[]>()
   const put=(id:string,m:TableMark)=>{
     const list=marks.get(id)??[]
-    if(!list.some(x=>x.kind===m.kind)){list.push(m);marks.set(id,list)}
+    const existing=list.findIndex(x=>x.kind===m.kind)
+    if(existing<0){list.push(m);marks.set(id,list)}
+    else if(list[existing].provisional&&!m.provisional)list[existing]=m
   }
   const year=seasonYear(e.season)
   const finalAccess=!!state?.editions.some(x=>x.competition.startsWith('UEFA.')&&seasonYear(x.season)===year+1&&x.entries)
@@ -134,6 +171,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     }else put(m.club,{label:m.kind==='promotion'?'P':'R',title:m.kind==='promotion'?'Promoted':'Relegated',kind:m.kind==='promotion'?'up':'down'})
   }
   if(!pack||pack.tier===null||!e.table?.length)return marks
+  const clinched=clinchedRanks(e,pack,state)
+  if(!e.champion)for(const [id,r] of clinched)if(r.worst===1)put(id,{label:'C',title:'Champion · mathematically secured',kind:'champion'})
   if(state&&(finalAccess||e.complete&&state.options.domesticPolicy)&&pack.tier===1){
     for(const q of qualifiedClubs(state,year+1))if(e.clubs[q.club])
       put(q.club,{...europeanMark(q.competition,q.stage==='domestic'),title:q.stage==='domestic'?'Domestic nomination, pending final UEFA access':'Confirmed UEFA entry'})
@@ -141,7 +180,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   const hasEuropean=[...marks.values()].some(list=>list.some(m=>m.kind==='ucl'||m.kind==='uel'||m.kind==='uecl'))
   // A completed league may still be waiting for cups, UEFA access or the
   // lower division. Do not erase its provisional zones while those settle.
-  if(pack.tier===1&&!hasEuropean&&!finalAccess){
+  if(pack.tier===1&&!finalAccess){
     const host=e.competition.split('.')[0]
     const access=accessView(history,year+1,state).find(a=>a.host===host)
     if(access&&host!=='LIE'){
@@ -151,7 +190,17 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       if(plan){
         const slots='slots' in plan?plan.slots:plan.champions
         const eligible=e.table.filter(r=>e.clubs[r.club]?.association===host&&(!state||!reserveRulesEnabled(state.options)||!reserveTeam(e.clubs[r.club],state.options))&&!state?.options.reserveParents?.[r.club]&&!state?.options.regulations?.['UEFA/'+(year+1)+'-'+String(year+2).slice(-2)]?.excluded?.includes(r.club))
-        ;[...slots,...plan.league].forEach((slot,i)=>{if(eligible[i])put(eligible[i].club,europeanMark(slot,true))})
+        const routes=[...slots,...plan.league]
+        routes.forEach((slot,i)=>{
+          const row=eligible[i]
+          if(!row)return
+          const rank=clinched.get(row.club)
+          const settledAllocation=access.referenceComplete||!!state&&!state.packs.some(p=>p.competition.startsWith('UEFA.'))
+          const guaranteed=settledAllocation&&rank&&rank.worst<=routes.filter(s=>competitionLabel(s)===competitionLabel(slot)).length+routes.findIndex(s=>competitionLabel(s)===competitionLabel(slot))
+          const marker=europeanMark(slot,!guaranteed)
+          if(guaranteed)marker.title='Mathematically secured at least '+competitionLabel(slot)+' through league position; entry round pending'
+          if(!hasEuropean||guaranteed&&marks.get(row.club)?.some(m=>m.kind===marker.kind))put(row.club,marker)
+        })
       }
     }
   }
@@ -164,12 +213,21 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const simple=(r:typeof rules[string]['promotion'])=>r&&!r.combined&&!r.challenge&&!r.challenges&&!r.includeIncumbent&&!r.expansion&&!r.periods
     const route=rules[e.competition]?.promotion
     if(!e.movements.some(m=>m.kind==='promotion')&&simple(route)&&available.includes(route!.to)){
-      e.table.filter(r=>!state||!reserveRulesEnabled(state.options)||reserveTierAllowed(e.clubs[r.club],route!.to,state.options)).slice(0,route!.automatic).forEach(r=>put(r.club,{label:'P',title:'Provisional automatic promotion position',kind:'up',provisional:true}))
+      const regulation=state?.options.regulations?.[e.competition+'/'+e.season]
+      e.table.filter(r=>!state||!reserveRulesEnabled(state.options)||reserveTierAllowed(e.clubs[r.club],route!.to,state.options)).slice(0,route!.automatic).forEach(r=>{
+        const safe=(!state||!reserveRulesEnabled(state.options)||!reserveTeam(e.clubs[r.club],state.options))&&
+          !regulation?.excluded?.includes(r.club)&&!regulation?.forceDown?.includes(r.club)
+        const confirmed=safe&&(clinched.get(r.club)?.worst??Infinity)<=route!.automatic
+        put(r.club,{label:'P',title:confirmed?'Mathematically secured automatic promotion position':'Provisional automatic promotion position',kind:'up',provisional:!confirmed})
+      })
     }
     if(!e.movements.some(m=>m.kind==='relegation')&&feeders.length===1&&simple(rules[feeders[0]]?.promotion)){
       const r=rules[feeders[0]].promotion!
       const count=r.automatic+Number(!!r.playoff)
-      if(count>0)e.table.slice(-count).forEach(row=>put(row.club,{label:'R',title:'Provisional relegation position',kind:'down',provisional:true}))
+      const safeBoundary=!rules[feeders[0]].provisional&&!rules[e.competition]?.provisional&&
+        !state?.options.regulations?.[e.competition+'/'+e.season]?.forceDown?.length&&
+        (!state||!reserveRulesEnabled(state.options)||!Object.values(e.clubs).some(c=>reserveTeam(c,state.options)))
+      if(count>0)e.table.slice(-count).forEach(row=>put(row.club,{label:'R',title:safeBoundary&&(clinched.get(row.club)?.best??0)>e.table!.length-count?'Mathematically secured relegation position':'Provisional relegation position',kind:'down',provisional:!(safeBoundary&&(clinched.get(row.club)?.best??0)>e.table!.length-count)}))
     }
   }
   return marks

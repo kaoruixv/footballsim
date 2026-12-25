@@ -55,3 +55,14 @@
 .club-standings tr[data-zone=uecl]>td:first-child,.club-standings tr[data-zone=up]>td:first-child{box-shadow:inset 3px 0 #167655}
 .club-standings tr[data-zone=down]>td:first-child{box-shadow:inset 3px 0 #a92c48}
 .club-position{white-space:nowrap;font-weight:700}
+
+/* Keep the national controls inside the club workspace rather than nesting
+   a second full-height navigation rail in the competition content. */
+.club-embedded-national>div{flex-direction:column;min-height:0;min-width:0}
+.club-embedded-national .side-rail{position:relative;flex:none;height:auto;border:0;z-index:1;border-radius:8px;max-width:100%}
+.club-embedded-national .rail-head{display:none}
+.club-embedded-national .side-rail nav,.club-embedded-national .side-rail[data-open=false] nav{display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:6px}
+.club-embedded-national .side-rail nav small{display:none}
+.club-embedded-national .side-rail nav button{flex:none;white-space:nowrap;padding:8px}
+.club-embedded-national .side-rail .updates-link{margin:0}
+.club-embedded-national .command-bar{position:relative;z-index:1}

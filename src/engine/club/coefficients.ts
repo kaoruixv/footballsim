@@ -10,7 +10,7 @@ export function placeBonus(code:string, rank:number) {
 
 // Annex D. A transferred club only counts once in the divisor. Match
 // points in the knockout play-offs count for associations alone.
-export function seasonScores(year:number, editions:Edition[], opening?:typeof import('./uefaHistory').januaryOpening): SeasonScores {
+export function seasonScores(year:number, editions:Edition[], opening?:typeof import('./uefaHistory').januaryOpening,inProgress=false): SeasonScores {
   const clubs:RankingList = {...opening?.eliminated}, associations:RankingList = {}
   for(const [host,[,points]] of Object.entries(opening?.qualifying??{})) associations[host]=points
   const members = new Map<string,Set<string>>()
@@ -29,7 +29,13 @@ export function seasonScores(year:number, editions:Edition[], opening?:typeof im
       associations[host]=(associations[host]??0)+national
       clubs[id]=(clubs[id]??0)+individual
     }
-    for (const row of e.table??[]) add(row.club,placeBonus(code,row.rank))
+    // Live views use the full known entrant divisor, not just teams which
+    // have already played, and do not award unsettled league-position bonuses.
+    if(inProgress)for(const id of new Set(Object.values(e.entries??{}).flat()))if(e.clubs[id])add(id,0,0)
+    const leagueGames=e.fixtures.filter(f=>f.stage==='league')
+    const leagueSettled=!inProgress||e.complete||leagueGames.length>0&&leagueGames.every(f=>!!f.score)&&!!e.table?.length
+    if(leagueSettled)for (const row of e.table??[]) add(row.club,placeBonus(code,row.rank))
+    else if(code==='UEFA.cl'&&leagueGames.length)for(const row of e.table??[])add(row.club,6)
     for (const f of e.fixtures) {
       if (!f.counts || !f.score) continue
       const qualifier = /^(Q[123]|PO)/.test(f.stage)
@@ -45,7 +51,7 @@ export function seasonScores(year:number, editions:Edition[], opening?:typeof im
       }
     }
     const floor = code==='UEFA.el'?3:code==='UEFA.co'?2.5:0
-    for (const [id,total] of Object.entries(league)) add(id,0,Math.max(0,floor-total))
+    if(leagueSettled)for (const [id,total] of Object.entries(league)) add(id,0,Math.max(0,floor-total))
   }
   for (const host of Object.keys(associations)) {
     const divisor=opening?.qualifying[host]?.[0] ?? members.get(host)!.size

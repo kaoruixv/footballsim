@@ -1,64 +1,16 @@
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
 import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
-import {day} from './club/calendar';
-import {finalsYear} from './editionRules';
+import {day} from './dateMath';
+import {nationalFixtureDate} from './nationalFixtureDates';
+export {nationalFixtureDate} from './nationalFixtureDates';
 import {canPlayLeg} from './fixtures';
-import {afconMarchWindow,applyPublishedGroups,editionRecords,publishedFixtureDate,historicalResult} from '../data/historical/combinedFixtureRecords';
+import {applyPublishedGroups,editionRecords,publishedFixtureDate,historicalResult} from '../data/historical/combinedFixtureRecords';
 import {continueTimeline,startTimeline,withWorld,withLegacyQualificationDraws} from './simulationContext';
 import {createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
 import {recordEdition} from './timelineCommands';
 import {createCustomYearState} from './worldBuilder';
 
 export type CombinedNational = {world:TimelineState; calendarYear?:number;qualificationDrawPolicy?:'seeded-v1';historicalCutoff?:string};
-
-const finalsStart:Partial<Record<CompetitionType,string>>={
-  WORLD_CUP:'06-11',EUROS:'06-14',COPA_AMERICA:'06-20',GOLD_CUP:'06-14',
-  AFCON:'01-13',ASIAN_CUP:'01-12',OLYMPICS:'07-24',NATIONS_LEAGUE:'06-04',
-  EAFF_CUP:'07-08',AFF_CUP:'12-08',ARAB_CUP:'12-01',GULF_CUP:'12-21',
-  OFC_CUP:'06-15',
-};
-const rounds:Partial<Record<Match['stage'],number>>={R128:12,R64:15,R32:18,R16:22,QF:26,SF:30,THIRD:33,FINAL:34};
-const qualificationWindows=['03-23','03-27','06-08','06-12','09-22','09-26','10-03','10-06','11-12','11-16'];
-const autumn=['09-24','09-27','10-01','10-04','11-12','11-15'];
-const afconQualifiers=['2026-09-24','2026-09-28','2026-11-12','2026-11-16','2027-03-25','2027-03-29'];
-// Dated edition windows. Pairings and dates within the windows can diverge.
-const publishedFinals:Record<string,{opening:string; stages:Partial<Record<Match['stage'],number>>}>={
-  // FIFA World Cup 26: 11 June to 19 July 2026.
-  'WORLD_CUP/2026':{opening:'2026-06-11',stages:{R32:17,R16:23,QF:28,SF:33,THIRD:37,FINAL:38}},
-  // CAF PAMOJA 2027 qualifiers and finals: 19 June to 17 July 2027.
-  'AFCON/2027':{opening:'2027-06-19',stages:{R16:14,QF:19,SF:24,THIRD:27,FINAL:28}},
-  // AFC rescheduled the 2027 edition to 23 December 2027 to 21 January 2028.
-  'ASIAN_CUP/2027':{opening:'2027-12-23',stages:{R16:14,QF:19,SF:24,FINAL:29}},
-  // UEFA 2026/27 Nations League finals window: 9 to 13 June 2027.
-  'NATIONS_LEAGUE/2027':{opening:'2027-06-09',stages:{SF:0,THIRD:4,FINAL:4}},
-};
-
-export function nationalFixtureDate(t:Tournament,m:Match) {
-  if(m.played&&m.fixtureDate)return m.fixtureDate;
-  const official=publishedFixtureDate(t,m);
-  if(official)return official;
-  const marchWindow=afconMarchWindow(t,m);
-  if(marchWindow)return marchWindow;
-  if(m.fixtureDate)return m.fixtureDate;
-  const matchday=Math.max(0,(m.matchday??1)-1);
-  if(m.stage==='QUAL'){
-    if(t.type==='AFCON'&&t.year===2027) return afconQualifiers[Math.min(matchday,afconQualifiers.length-1)];
-    const year=m.matchYear??t.year-1;
-    const window=qualificationWindows[Math.min(matchday,qualificationWindows.length-1)];
-    return day(year+'-'+window,3*Math.max(0,matchday-qualificationWindows.length+1));
-  }
-  if(m.stage==='GROUP'&&t.type==='NATIONS_LEAGUE'){
-    return (m.matchYear??t.year-1)+'-'+autumn[Math.min(matchday,autumn.length-1)];
-  }
-  const year=m.matchYear??finalsYear(t.type,t.year);
-  if(m.stage==='PLAYOFF'&&t.status==='QUALIFYING') return day(year+'-03-24',matchday*5);
-  if(t.type==='NATIONS_LEAGUE'&&(m.stage==='QF'||m.stage==='PLAYOFF')) return day(year+'-03-25',matchday*4);
-  const published=publishedFinals[t.type+'/'+t.year];
-  const start=published?.opening??year+'-'+(finalsStart[t.type]??'06-15');
-  const offset=m.stage==='GROUP'?4*matchday+(t.firstStageGroups?.length?12:0):
-    m.stage==='PLAYOFF'?13:published?.stages[m.stage]??rounds[m.stage]??0;
-  return day(start,offset+(m.leg===2?4:0));
-}
 
 export function activeNationalFixtures(t:Tournament):Match[]{
   if(t.historicalIncomplete)return [];
@@ -96,11 +48,12 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
 function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:string) {
   let next=world;
   let floor=from;
-  const lastPlayed=new Map<string,string>();
+  const playedDates=new Map<string,Set<string>>();
+  const earliestRelevant=day(from,-1);
   function recordDate(match:Match){
-    if(!match.played||!match.fixtureDate)return;
+    if(!match.played||!match.fixtureDate||match.fixtureDate<earliestRelevant)return;
     for(const id of [match.homeId,match.awayId]){
-      if(id&&match.fixtureDate>(lastPlayed.get(id)??''))lastPlayed.set(id,match.fixtureDate);
+      if(id){const dates=playedDates.get(id)??new Set<string>();dates.add(match.fixtureDate);playedDates.set(id,dates);}
     }
   }
   for(const t of [...world.tournaments,...world.ongoingTournaments??[]]){
@@ -113,11 +66,20 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
       return published&&historicalResult(t,m,historicalCutoff)?published:to;
     }
     if(publishedFixtureDate(t,m))return date;
-    for(const id of [m.homeId,m.awayId]){
-      const last=id?lastPlayed.get(id):undefined;
-      if(last&&last>=day(date,-1))date=day(last,2);
+    // A manually played future fixture must not push every earlier
+    // projected fixture past it. Only dates inside the rest window conflict.
+    // For ordinary chronological advancement this is the same two-day rule.
+    if(date<floor)date=floor;
+    for(;;){
+      const before=date;
+      const lower=day(date,-1),upper=day(date,1);
+      for(const id of [m.homeId,m.awayId]){
+        const dates=id?playedDates.get(id):undefined;
+        const conflict=dates?.has(upper)?upper:dates?.has(before)?before:dates?.has(lower)?lower:undefined;
+        if(conflict&&day(conflict,2)>date)date=day(conflict,2);
+      }
+      if(date===before)return date;
     }
-    return date;
   }
   for(;;){
     let earliest=to;

@@ -3,7 +3,8 @@ import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
- const {coefficientView,accessView,positionSnapshots,tableMarks}=await server.ssrLoadModule('/src/club/tableInsights.ts')
+ const {coefficientView,accessView,positionSnapshots,tableMarks,clinchedRanks}=await server.ssrLoadModule('/src/club/tableInsights.ts')
+ const {seasonScores}=await server.ssrLoadModule('/src/engine/club/coefficients.ts')
  const {baseline}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
  const {preview}=await server.ssrLoadModule('/src/club/bridge.ts')
  const pack=JSON.parse(await readFile('club-data/c0-18/2026-01-01/core/ENG.1.json','utf8'))
@@ -36,6 +37,45 @@ try{
  const accessState={start:'2026-01-01',options:{domesticPolicy:'season'},editions:[{competition:'UEFA.cl',season:'2032-33',entries:{'cl.direct':[winner]},clubs:e.clubs}]}
  const actual=tableMarks({...e,season:'2031-32',complete:true,movements:[{club:winner,kind:'qualification',target:'UEFA.el'}]},pack,[pack],history,accessState)
  assert.deepEqual(actual.get(winner).filter(m=>['UCL','UEL','UECL'].includes(m.label)).map(m=>[m.label,!!m.provisional]),[['UCL',false]])
+ // Matchday 37: use a full double round robin, only one game left per side.
+ const fullIds=e.table.map(r=>r.club)
+ const fixtures=fullIds.flatMap((home,i)=>fullIds.filter(away=>away!==home).map(away=>({
+   id:home+'-'+away,home,away,stage:'league',date:'2027-05-01',counts:true,source:'simulated',
+   score:i%2===0&&away===fullIds[i+1]?undefined:{hg:1,ag:0}
+ })))
+ const points=[90,86,75,70,60,58,56,54,52,50,48,46,44,42,40,38,36,10,8,5]
+ const late={...e,season:'2026-27',complete:false,fixtures,table:e.table.map((r,i)=>({...r,played:37,points:points[i]}))}
+ const lateState={start:pack.start,date:'2027-05-01',seed:42,packs:[pack,{competition:'ENG.2'}],editions:[],options:{domesticVersion:2}}
+ const early=tableMarks(late,pack,lateState.packs,data.history,lateState)
+ assert.equal(clinchedRanks(late,pack,lateState).get(fullIds[0]).worst,1)
+ assert(early.get(fullIds[0]).some(m=>m.label==='C'&&!m.provisional))
+ assert(early.get(fullIds[3]).some(m=>m.label==='UCL'&&!m.provisional))
+ assert(early.get(fullIds[19]).some(m=>m.label==='R'&&!m.provisional))
+ const tied={...late,table:late.table.map((r,i)=>i===1?{...r,points:87}:r)}
+ assert(!tableMarks(tied,pack,lateState.packs,data.history,lateState).get(fullIds[0]).some(m=>m.label==='C'))
+ const missing={...late,fixtures:late.fixtures.slice(1)}
+ assert.equal(clinchedRanks(missing,pack,lateState).size,0)
+ const lowerPack=JSON.parse(await readFile('club-data/c0-18/2026-01-01/core/ENG.2.json','utf8'))
+ const lower=preview(lowerPack,{})
+ const lowerIds=lower.table.map(r=>r.club)
+ const lowerFixtures=lowerIds.flatMap((home,i)=>lowerIds.filter(away=>away!==home).map(away=>({
+   id:home+'-'+away,home,away,stage:'league',date:'2027-05-01',counts:true,source:'simulated',
+   score:i%2===0&&away===lowerIds[i+1]?undefined:{hg:1,ag:0}
+ })))
+ const lowerLate={...lower,season:'2026-27',complete:false,fixtures:lowerFixtures,
+   table:lower.table.map((r,i)=>({...r,played:45,points:i===0?110:i===1?97:80-i}))}
+ const promoted=tableMarks(lowerLate,lowerPack,[pack,lowerPack],data.history,{...lateState,packs:[pack,lowerPack]})
+ assert(promoted.get(lowerIds[1]).some(m=>m.label==='P'&&!m.provisional))
+ // Live association gain uses both known English entrants, not only the one that played.
+ const clubs={a:{association:'ENG'},b:{association:'ENG'},c:{association:'ITA'}}
+ const live=seasonScores(2026,[{competition:'UEFA.cl',clubs,entries:{'cl.direct':['a','b','c']},table:[{club:'a',rank:1},{club:'b',rank:2},{club:'c',rank:3}],
+   fixtures:[{stage:'league',home:'a',away:'c',counts:true,score:{hg:1,ag:0}},{stage:'league',home:'b',away:'c',counts:true}]}],undefined,true)
+ assert.equal(live.associations.ENG,7)
+ assert.equal(live.clubs.a,8)
+ assert.equal(live.clubs.b,6)
+ const july=coefficientView([{...pack,start:'2026-07-01'}])
+ assert.equal(july.currentYear,2026)
+ assert.equal(july.annual.get(2025).associations.ENG>0,true)
  const c=e.table.at(-1).club
  const confirmed=tableMarks({...e,complete:true,movements:[{club:c,kind:'relegation',target:'ENG.2'}]},pack,[pack],history)
  assert.equal(confirmed.get(c)[0].label,'R')

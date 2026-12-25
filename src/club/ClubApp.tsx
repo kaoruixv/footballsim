@@ -112,6 +112,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     });
   }
 
+  const active=timeline??nationalSession;
+  const closeNational=()=>{
+    if(nationalSession)run(()=>shared({kind:'open',id:nationalSession.id}),next=>{setTimeline(next);setNationalSession(undefined)});
+  };
   if(!db) return null;
   return <>{!timeline&&!nationalSession&&modes}<main className="text-sm text-ink">
     {error && <div role="alert" className="sticky top-2 z-10 mb-3 flex items-center justify-between gap-2 rounded-lg border border-red-ink bg-surface p-3">
@@ -123,19 +127,34 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     </div>}
     {timeline?.snapshot.simulation&&timeline.snapshot.simulation.state.options.realRosters===undefined&&
       <p className="mb-3 rounded-lg border border-line bg-surface p-3">Legacy timeline: previously generated player records are preserved for replay. Start a new club timeline to use dated real rosters only.</p>}
-    {nationalSession?<FullNationalMode source={nationalSession} busy={busy} error={error}
-      back={()=>run(()=>shared({kind:'open',id:nationalSession.id}),next=>{setTimeline(next);setNationalSession(undefined)})}
-      update={world=>run(()=>shared({kind:'nationalChange',id:nationalSession.id,revision:nationalSession.revision,world}),setNationalSession)}
-      advance={year=>{
-        if(year<=Number(nationalSession.date.slice(0,4))||year>9998)return;
-        run(()=>shared({kind:'nationalAdvance',id:nationalSession.id,revision:nationalSession.revision,through:day(year+'-01-01',-1)}),setNationalSession);
-      }}/>:timeline?<Competition modes={modes} national={national} timelineId={timelineId} key={timeline.id+String(!!timeline.snapshot.simulation)} db={db} timeline={timeline} busy={busy}
-      openNational={()=>run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),next=>{setNationalSession(next);setTimeline(undefined)})}
-      loadWorkshop={show=>run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),show)}
-      back={()=>{setTimeline(undefined);setError('');window.scrollTo(0,0)}}
-      fork={name=>run(()=>timeline.combinedStart?
-        shared({kind:'fork',id:timeline.id,revision:timeline.revision,name,destination:crypto.randomUUID()}):commit(branch(timeline,name)))}
+    {active?<Competition modes={modes} national={national} timelineId={timelineId} key={active.id+String(!!active.snapshot.simulation)} db={db} timeline={active} busy={busy}
+      nationalContent={nationalSession?<FullNationalMode source={nationalSession} busy={busy} error={error}
+        back={closeNational}
+        update={world=>run(()=>shared({kind:'nationalChange',id:nationalSession.id,revision:nationalSession.revision,world}),setNationalSession)}
+        advance={year=>{
+          if(year<=Number(nationalSession.date.slice(0,4))||year>9998)return;
+          run(()=>shared({kind:'nationalAdvance',id:nationalSession.id,revision:nationalSession.revision,through:day(year+'-01-01',-1)}),setNationalSession);
+        }}/>:undefined}
+      closeNational={closeNational}
+      playNational={(competition,match)=>run(()=>shared({kind:'change',id:active.id,revision:active.revision,action:{type:'nationalFixture',competition,match}}))}
+      openNational={edition=>{
+        if(nationalSession||!timeline)return;
+        run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),next=>{
+          const world=next.national!.world;
+          const selected=world.ongoingTournaments?.find(t=>t.id===edition);
+          if(selected){
+            next={...next,national:{...next.national!,world:{...world,activeTournament:selected,
+              ongoingTournaments:[...world.ongoingTournaments!.filter(t=>t.id!==edition),...world.activeTournament?[world.activeTournament]:[]]}}};
+          }
+          setNationalSession(next);setTimeline(undefined);
+        })
+      }}
+      loadWorkshop={show=>run(()=>shared({kind:'workshop',id:active.id,revision:active.revision}),show)}
+      back={()=>{setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0)}}
+      fork={name=>run(()=>active.combinedStart?
+        shared({kind:'fork',id:active.id,revision:active.revision,name,destination:crypto.randomUUID()}):commit(branch(active,name)))}
       act={action=>run(async()=>{
+        const timeline=active;
         if(action.type==='level')action=await prepareLevel(timeline,action,db);
         if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
         // Fetch and validate the immutable opening packs on the caller, then

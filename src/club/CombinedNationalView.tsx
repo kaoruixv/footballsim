@@ -1,3 +1,4 @@
+import {lastCombinedDate} from './contract';
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {useState} from 'react';
 import type {CalendarView} from './calendarView';
@@ -7,7 +8,7 @@ import {NationModal} from '../components/NationModal';
 import {QualificationRoutes} from '../components/QualificationRoutes';
 import type {ScheduledGame} from './CalendarControls';
 
-export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:CalendarView;loadHistory:(show:(source:Timeline)=>void)=>void;date:string;game?:ScheduledGame}){
+export function CombinedNationalView({calendar,date,game,loadHistory,openCompetition,playMatch,playThrough}:{calendar:CalendarView;loadHistory:(show:(source:Timeline)=>void)=>void;date:string;game?:ScheduledGame;openCompetition:(id:string)=>void;playMatch:(competition:string,match:string)=>void;playThrough:(date:string)=>void}){
   const {names,editions}=calendar;
   const [selected,setSelected]=useState(game?.competition??'');
   const [focus,setFocus]=useState(game?.id);
@@ -41,6 +42,7 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
     <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
       <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={edition.type} size={26}/>National competitions</h2>
         <p className="text-xs text-muted">{played} of {dates.length} fixtures played · Dates may change after draws and rest days.</p></div>
+      {edition.active&&!edition.historicalIncomplete&&<button className="fm-btn fm-btn-primary" onClick={()=>openCompetition(edition.id)}>Open competition controls</button>}
       <label className="grid min-w-0 gap-1 text-xs">National competition
         <select className="fm-control min-w-0" aria-label="National competition" value={edition.id} onChange={e=>{setSelected(e.target.value);reset()}}>
           {editions.map(t=><option key={t.id} value={t.id}>{t.name}{t.status==='FINISHED'?' · Complete':''}</option>)}
@@ -75,14 +77,15 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
     </div>
     {!visible.length&&<p className="p-4 text-muted">{dates.length?'No matching fixtures.':edition.historicalIncomplete?'Historical fixtures unknown.':'Fixtures appear once the draw is ready.'}</p>}
     <ul className="divide-y divide-line">
-      {visible.map(({match,date:fixtureDate,publishedDate,publishedPairing})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+      {visible.map(({match,date:fixtureDate,publishedDate,publishedPairing,scheduled})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
         <span className="text-xs text-muted">{fixtureDate}
           {match.originalFixtureDate?<span className="block">Moved from {match.originalFixtureDate}</span>:
             (!publishedDate&&(!match.fixtureDate||match.projectedFixtureDate))&&<span className="block">Estimated date</span>}
         </span>
         <span>{team(match.homeId)} · {team(match.awayId)}{!publishedPairing&&<span className="block text-xs text-muted">Simulated pairing</span>}</span>
         <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):edition.historicalIncomplete?'Unknown / not simulated':'Scheduled'}
-          {match.homePen!=null&&' ('+match.homePen+'–'+match.awayPen+' pens)'}</strong>
+          {match.homePen!=null&&' ('+match.homePen+'–'+match.awayPen+' pens)'}
+          {scheduled&&!match.played&&edition.active&&!edition.historicalIncomplete&&fixtureDate<lastCombinedDate&&<span className="flex flex-wrap gap-1 pt-1"><button className="fm-btn" onClick={()=>playMatch(edition.id,match.id)}>Play match</button><button className="fm-btn" title="Advance the shared calendar and play all due fixtures through this date" onClick={()=>playThrough(fixtureDate<date?date:fixtureDate)}>Play through date</button></span>}</strong>
       </li>)}
     </ul>
     {visible.length<matching.length&&<div className="p-4"><button type="button" className="fm-btn" onClick={()=>setLimit(limit+40)}>Show more national fixtures</button></div>}

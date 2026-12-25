@@ -154,6 +154,7 @@ try {
       const national=page.getByLabel('National competition',{exact:true});
       await national.selectOption({label:'2026 FIFA World Cup · Complete'});
       await page.getByText(/^Champion ·/).waitFor();
+      assert.equal(await page.getByRole('button',{name:'Play match',exact:true}).count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await page.locator('.club-advance-options summary').click();
       await page.getByLabel('Advance to date',{exact:true}).fill('2027-04-01');
@@ -202,6 +203,8 @@ try {
         const nationalBefore=await standalone();
         await click('National competitions');
         const sidebar=page.getByRole('navigation',{name:'Simulator'});
+        await page.getByRole('navigation',{name:'Club navigation'}).waitFor();
+        await sidebar.waitFor();
         async function nationalNav(name){
           if(mobile&&!(await sidebar.isVisible()))await page.locator('.rail-toggle').click();
           await sidebar.getByRole('button',{name}).click();

@@ -1,3 +1,5 @@
+import {nationalFixtureDate} from './nationalFixtureDates';
+import {publishedFixtureDate} from '../data/historical/combinedFixtureRecords';
 import type {SharedQualifiers} from './qualificationTransfer';
 import type {CompetitionType, DrawMode, HostVoteResult, TimelineState, TournamentSize} from '../types';
 import {validateTimeline} from '../save/validate';
@@ -9,7 +11,7 @@ import {runFullTournamentInstant, type FixtureCommand} from './simulator';
 import {applyFixture, recordEdition} from './timelineCommands';
 
 export type Simulation =
-  | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'>}
+  | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'>;sharedCalendar?:{cutoff?:string}}
   | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean}
   | {kind:'advance'; year:number}
   | {kind:'skip'; year:number}
@@ -25,7 +27,16 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
   let notice:string|undefined;
   let state:TimelineState;
   if(job.kind==='fixtures'){
-    ({state,playedCount}=applyFixture(input,job.command));
+    const shared=job.sharedCalendar;
+    const calendar:FixtureCommand['calendar']=shared?{
+      through:'9998-12-31',
+      dateFor:(t,m)=>{
+        const date=nationalFixtureDate(t,m);
+        return shared.cutoff&&date<shared.cutoff?'9999-12-31':date;
+      },
+      publishedDate:publishedFixtureDate,onPlayed:()=>{}
+    }:undefined;
+    ({state,playedCount}=applyFixture(input,{...job.command,calendar}));
   }else{
     state=runCommand(input,prev=>{
       if(job.kind==='edit') return changeResult(prev,job.id,job.result,job.regenerate);

@@ -1,3 +1,4 @@
+import {nationalFixtureDate} from './engine/nationalFixtureDates';
 import {Workshop} from './workshop/Entry'
 import {runSimulation,warmSimulation} from './engine/timelineClient';
 import type {Simulation} from './engine/timelineTasks';
@@ -182,7 +183,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     inFlight.current=true;
     setSimulating(true);
     try{
-      const outcome=await runSimulation(state,job);
+      const outcome=await runSimulation(state,shared&&job.kind==='fixtures'?{...job,sharedCalendar:{cutoff:shared.club?.national?.historicalCutoff}}:job);
       // Never publish over a newer state or a timeline switch.
       let applied=false;
       timeline.setState(current=>{
@@ -298,6 +299,12 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
+    if(shared){
+      const existing=state.ongoingTournaments?.find(o=>o.type===type&&o.status!=='FINISHED'&&!o.historicalIncomplete);
+      if(existing)handleResumeOngoingTournament(existing.id);
+      else showToast('Use an open competition from the shared national calendar. Recorded editions cannot be restarted.');
+      return;
+    }
     setState((prev) => {
       const withEvents = processEventsUpToYear(prev, prev.currentYear);
       const t=createEdition({year:withEvents.currentYear,type,nations:withEvents.nations,settings:withEvents.settings,
@@ -324,6 +331,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     drawMode: DrawMode = 'SEEDED_POTS',
     guestIds?: string[]
   ) => {
+    if(shared){showToast('Open the existing competition and simulate its remaining fixtures.');return;}
     void perform({kind:'instant',type,hosts:hostIdOrIds,size,qualifying:withQualifications,
       vote:hostVote,draw:drawMode,guests:guestIds});
   };
@@ -481,6 +489,10 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           ongoingTournaments: prev.activeTournament ? [...remaining, prev.activeTournament] : remaining,
         };
       }
+      if(shared&&activity.type!=='CUSTOM'){
+        showToast('Advance the shared calendar to open this competition.');
+        return prev;
+      }
       const withEvents = processEventsUpToYear(prev, prev.currentYear);
 
       if (activity.type === 'CUSTOM' && activity.customTemplateId) {
@@ -566,8 +578,20 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     });
   };
 
-  const handleOverrideMatch=async(id:string,result?:FixedResult,regenerate=false)=>
-    !!await perform({kind:'edit',id,result,regenerate});
+  const handleOverrideMatch=async(id:string,result?:FixedResult,regenerate=false)=>{
+    const edition=state.activeTournament;
+    const fixture=edition&&getAllTournamentMatches(edition).find(m=>m.id===id);
+    if(shared&&edition&&fixture){
+      const cutoff=shared.club?.national?.historicalCutoff;
+      if(cutoff&&nationalFixtureDate(edition,fixture)<cutoff){
+        showToast('Recorded pre-start fixtures are read-only.');return false;
+      }
+      if(fixture.played&&(!result||regenerate)){
+        showToast('Only remaining fixtures can be simulated.');return false;
+      }
+    }
+    return !!await perform({kind:'edit',id,result,regenerate});
+  };
   const handleResimMatch=(id:string)=>handleOverrideMatch(id);
 
   const handleToggleEvent = (eventId: string) => {
@@ -1067,6 +1091,8 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}
+              sharedFixtures={!!shared}
+              sharedCutoff={shared?.club?.national?.historicalCutoff}
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}
               onAdvanceYear={handleAdvanceYear}

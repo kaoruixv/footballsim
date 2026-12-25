@@ -22,7 +22,7 @@ export function FullNationalMode({source,busy,error,back,advance,update}:Props){
     saving:busy,error,launch:async()=>false,restore:async()=>{},checkpoint:async()=>false,
     trigger:<button className="fm-btn" onClick={back} disabled={busy}>Return to club competitions</button>,
     controls:<p className="px-4 py-2 text-xs text-muted">Shared save · {source.date} · Revision {source.revision}</p>};
-  return <Session.Provider value={session}><div inert={busy||undefined}>
+  return <Session.Provider value={session}><div className="club-embedded-national min-w-0" inert={busy||undefined}>
     <App useSession={useSharedSession} shared={{back,advance,club:source}}/>
   </div></Session.Provider>;
 }

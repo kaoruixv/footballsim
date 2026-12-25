@@ -1,12 +1,15 @@
-import {advanceCombinedNational, startCombinedNational, nationalFixtureDate} from '../engine/combinedNational';
+import {advanceCombinedNational, startCombinedNational, nationalFixtureDate,activeNationalFixtures} from '../engine/combinedNational';
 import {day} from '../engine/club/calendar';
 import {validateTimeline} from '../save/validate';
 import {catalogueForDate, lastCombinedDate, type Club} from './contract';
 import {check, validDate} from './database';
 import {change, type Timeline} from './saves';
 import type {TimelineState} from '../types';
-import {getAllTournamentMatches} from '../engine/simulator';
-import {publishedPairing} from '../data/historical/combinedFixtureRecords';
+import {canPlayLeg} from '../engine/fixtures';
+import {runCommand,withWorld,withLegacyQualificationDraws} from '../engine/simulationContext';
+import {recordEdition} from '../engine/timelineCommands';
+import {getAllTournamentMatches,runFixtures,creditTitle} from '../engine/simulator';
+import {publishedPairing,publishedFixtureDate} from '../data/historical/combinedFixtureRecords';
 
 // Manual national commands commit to the same revision as club commands.
 export function changeNational(t:Timeline,world:TimelineState):Timeline {
@@ -16,7 +19,24 @@ export function changeNational(t:Timeline,world:TimelineState):Timeline {
   const editions=(s:TimelineState)=>[...s.tournaments,...s.ongoingTournaments??[],...s.activeTournament?[s.activeTournament]:[]];
   const before=new Map(editions(t.national.world).map(e=>[e.id,e]));
   const cutoff=t.national.historicalCutoff;
-  const after=new Set(editions(world).map(e=>e.id));
+  const afterEditions=new Map(editions(world).map(e=>[e.id,e]));
+  const after=new Set(afterEditions.keys());
+  // A historical opening result is immutable in the shared save. It may
+  // move between active/parked/archive views, but never be replayed or erased.
+  if(cutoff)for(const old of before.values()){
+    if(old.type==='CUSTOM')continue;
+    const historical=getAllTournamentMatches(old).filter(m=>m.played&&nationalFixtureDate(old,m)<cutoff);
+    if(!historical.length)continue;
+    const updated=afterEditions.get(old.id);
+    check(updated,'Recorded pre-start national results must be preserved.');
+    const matches=new Map(getAllTournamentMatches(updated).map(m=>[m.id,m]));
+    for(const m of historical){
+      const next=matches.get(m.id);
+      check(next?.played&&next.homeId===m.homeId&&next.awayId===m.awayId&&next.homeScore===m.homeScore&&next.awayScore===m.awayScore&&
+        next.homePen===m.homePen&&next.awayPen===m.awayPen&&nationalFixtureDate(updated,next)===nationalFixtureDate(old,m),
+        'Recorded pre-start national results cannot be replayed or edited.');
+    }
+  }
   for(const old of before.values())if(old.historicalIncomplete)check(after.has(old.id),'Incomplete historical editions must be preserved.');
   for(const e of editions(world)){
     const old=before.get(e.id);
@@ -36,7 +56,36 @@ export function changeNational(t:Timeline,world:TimelineState):Timeline {
 }
 
 
-export type CombinedAction = Parameters<typeof change>[1] | {type:'beginCombined';date:string;reserve:Club[];realRosters?:import('../engine/club/realRosters').RealRosters};
+// Run exactly the selected ready fixture through the same national fixture
+// engine and seeded transaction used by automatic calendar advancement.
+export function playSharedNationalFixture(t:Timeline,competition:string,match:string):Timeline{
+  check(t.national,'Shared calendar unavailable.');
+  const national=t.national;
+  const naturalOnly=t.snapshot.simulation?.state.options.realRosters===undefined||t.snapshot.simulation?.state.options.naturalPositions===true;
+  const world=runCommand(national.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(national.qualificationDrawPolicy!=='seeded-v1',()=>{
+    const active=initial.activeTournament?.id===competition;
+    const edition=active?initial.activeTournament:initial.ongoingTournaments?.find(e=>e.id===competition);
+    check(edition&&!edition.historicalIncomplete,'This national edition is not playable.');
+    const fixture=activeNationalFixtures(edition).find(m=>m.id===match);
+    check(fixture&&!fixture.played&&fixture.homeId&&fixture.awayId&&canPlayLeg(edition,fixture),'Only remaining ready national fixtures can be played.');
+    const date=nationalFixtureDate(edition,fixture);
+    check(!national.historicalCutoff||date>=national.historicalCutoff,'Pre-start national fixtures cannot be replayed.');
+    const result=runFixtures(edition,initial.nations,initial.settings,{mode:'instant',id:match,history:initial.tournaments,
+      calendar:{through:date,dateFor:nationalFixtureDate,onPlayed:()=>{},publishedDate:publishedFixtureDate}});
+    check(result.playedCount>0,'The national fixture could not be played.');
+    const updated=result.updatedTournament;
+    const others=(initial.ongoingTournaments??[]).filter(e=>e.id!==competition);
+    if(updated.status==='FINISHED'){
+      creditTitle(updated,result.updatedNations);
+      return recordEdition({...initial,activeTournament:active?null:initial.activeTournament,ongoingTournaments:others},updated,result.updatedNations);
+    }
+    return {...initial,nations:result.updatedNations,activeTournament:active?updated:initial.activeTournament,
+      ongoingTournaments:active?others:(initial.ongoingTournaments??[]).map(e=>e.id===competition?updated:e)};
+  }),naturalOnly));
+  return changeNational(t,world);
+}
+
+export type CombinedAction = Parameters<typeof change>[1] | {type:'nationalFixture';competition:string;match:string} | {type:'beginCombined';date:string;reserve:Club[];realRosters?:import('../engine/club/realRosters').RealRosters};
 
 export function changeCombined(t:Timeline,action:CombinedAction):Timeline {
   if(action.type==='beginCombined'){
@@ -49,6 +98,7 @@ export function changeCombined(t:Timeline,action:CombinedAction):Timeline {
     validateTimeline(national.world);
     return {...ready,combinedStart:date,national};
   }
+  if(action.type==='nationalFixture')return playSharedNationalFixture(t,action.competition,action.match);
   check(t.national,'Shared calendar unavailable.');
   const next=change(t,action);
   if(next.date===t.date)return next;
