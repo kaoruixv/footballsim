@@ -33,7 +33,7 @@ export function shuffle<T>(input: T[], seed: number, key: string) {
 }
 
 export function strength(club: Club) {
-  const value = club.elo ?? club.estimate
+  const value = club.simulationElo ?? club.elo ?? club.estimate
   check(Number.isFinite(value), 'Missing strength for ' + club.id)
   return value!
 }

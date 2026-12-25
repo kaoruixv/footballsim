@@ -1,3 +1,4 @@
+import {openingRatingSettlement,ratingSwing} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check} from './match'
 
@@ -15,6 +16,8 @@ export function ratingExpectation(home:number,away:number,advantage:number) {
 export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
+  const v2=state.options.eloPolicy==='half-year-v2'
+  const european=v2?new WeakSet<State['editions'][number]['fixtures'][number]>():undefined
   const bases=new Map<string,number>()
   const games=new Map<string,State['editions'][number]['fixtures']>()
   // A catalogue repeats the same match dates across leagues. Resolve each
@@ -33,10 +36,13 @@ export function settleRatings(state:State):RatingSettlement[] {
         byDay.set(f.date,list)
       }
       list.push(f)
+      if(e.competition.startsWith('UEFA.'))european?.add(f)
     }
   }
   const current=new Map(bases)
-  const result:RatingSettlement[]=[]
+  const result:RatingSettlement[]=v2?[openingRatingSettlement(state)]:[]
+  for(const [id,c] of Object.entries(result[0]?.changes??{}))current.set(id,c.after)
+  const leagueCodes=v2?new Set(state.packs.filter(p=>p.tier!==null).map(p=>p.competition)):undefined
   for(let date=nextRatingBoundary(state.start);date<=state.date;date=nextRatingBoundary(date)){
     const totals=new Map<string,{delta:number;played:number}>()
     const record=(id:string,change:number)=>{
@@ -52,14 +58,47 @@ export function settleRatings(state:State):RatingSettlement[] {
       check(Number.isFinite(h)&&Number.isFinite(a),'Missing settlement club rating')
       const {hg,ag}=f.score!
       const actual=hg>ag?1:hg<ag?0:.5
-      const change=Math.round(1200*(actual-ratingExpectation(h,a,f.neutral?0:state.options.homeAdvantage??60)))
-      record(f.home,change)
-      record(f.away,-change)
+      const isEurope=european?.has(f)??false
+      const raw=(isEurope?1800:1200)*(actual-ratingExpectation(h,a,f.neutral?0:state.options.homeAdvantage??60))
+      const winner=raw>=0?h:a
+      // Club elite gains are damped, not suppressed; both sides share the transfer.
+      const factor=v2?Math.max(.65,1-Math.max(0,winner-1930)/600):1
+      const change=Math.round(raw*factor)
+      const bonus=isEurope?Math.round(Math.abs(change)*.15):0
+      record(f.home,change+(change>0?bonus:0))
+      record(f.away,-change+(change<0?bonus:0))
+    }
+    // Use the league occupied during the settled window, not next season's
+    // promoted/relegated membership. Regional groups remain separate.
+    const targets=new Map<string,number>()
+    if(v2){
+      for(const e of state.editions){
+        if(!leagueCodes?.has(e.competition)||!e.table?.length)continue
+        const year=Number(e.season.slice(0,4))
+        const from=year+(e.season.length===4?'-01-01':'-07-01')
+        const until=(year+1)+(e.season.length===4?'-01-01':'-07-01')
+        if(date<=from||date>until)continue
+        const ids=e.table.map(r=>r.club).filter(id=>current.has(id)&&!e.clubs[id]?.placeholder)
+        if(!ids.length)continue
+        const mean=ids.reduce((sum,id)=>sum+current.get(id)!,0)/ids.length
+        for(const id of ids)if(!targets.has(id))targets.set(id,mean)
+      }
     }
     const changes:RatingSettlement['changes']={}
-    for(const id of [...totals.keys()].sort()){
-      const {delta,played}=totals.get(id)!
-      const before=current.get(id)!,after=round(before+delta/100)
+    for(const id of [...new Set([...totals.keys(),...targets.keys(),...Object.keys(v2?result[0].changes:{})])].sort()){
+      const {delta,played}=totals.get(id)??{delta:0,played:0}
+      const before=current.get(id)!
+      let after=before+delta/100
+      if(v2){
+        const base=bases.get(id)??before
+        const gap=base-after
+        // Very weak long-term anchor, beyond a 100-point freedom band.
+        const anchor=Math.sign(gap)*Math.min(5,Math.max(0,Math.abs(gap)-100)*.025)
+        const league=targets.get(id)
+        const pull=league===undefined?0:Math.max(-12,Math.min(12,(league-after)*.04))
+        after=Math.max(350,Math.min(2400,after+anchor+pull+ratingSwing(state.seed,id,date,26)))
+      }
+      after=round(after)
       changes[id]={before,after,played}
       current.set(id,after)
     }
@@ -97,7 +136,7 @@ export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
     const pair:Record<string,Club>=Object.create(null)
     for(const id of [f.home,f.away]){
       const c=clubs[id],value=lookup(c,asOf)
-      pair[id]=strength(c)===value?c:c.elo===null?{...c,estimate:value}:{...c,elo:value}
+      pair[id]=strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
     }
     return play(f,pair,...rest)
   })

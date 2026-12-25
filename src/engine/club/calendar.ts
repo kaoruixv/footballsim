@@ -1,3 +1,4 @@
+import {calibratedClub} from './eloCalibration'
 import { international, protectedDates } from './windows'
 import { check, playMatch, validateScore } from './match'
 import { unique, type Outcome } from './formats'
@@ -172,7 +173,8 @@ export class Calendar {
       if (!previous || previous.elo === null) {
         const value = input.options.estimates?.[c.id] ?? estimate ?? c.estimate ?? previous?.estimate ?? 1450
         check(Number.isFinite(value), 'Invalid estimate')
-        this.clubs[c.id] = c.elo == null ? { ...c, estimate: value } : c
+        const entry=c.elo == null ? { ...c, estimate: value } : c
+        this.clubs[c.id] = input.options.eloPolicy==='half-year-v2'?calibratedClub(entry,input.start):entry
       }
     }
     for (const p of input.packs) {

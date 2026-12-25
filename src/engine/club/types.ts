@@ -3,7 +3,7 @@ export type Settings = Record<string, 'background' | 'detailed'>
 export type Club = {
   id: string; name: string; association: string; elo: number | null
   eloDate?: string; eloSource?: 'clubelo_previous_close' | 'archive_snapshot'; eloMarker?: string
-  estimate?: number; placeholder?: boolean
+  estimate?: number; placeholder?: boolean; simulationElo?:number
 }
 export type Score = { hg: number; ag: number; regulation?: [number, number]; kicks?: [number, number] }
 export type Pairing = { home: string; away: string }
@@ -89,7 +89,7 @@ export type Options = MatchOptions & {
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
-  eloPolicy?:'half-year-v1'
+  eloPolicy?:'half-year-v1'|'half-year-v2'
   coaching?:import('./players').Coaching
   reserveParents?: Record<string,string>
   regions?: Record<string,string>
