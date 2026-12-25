@@ -98,11 +98,14 @@ function downloadText(filename: string, content: string, mime = 'text/plain') {
   URL.revokeObjectURL(url);
 }
 
-export default function App() {
-  const [showStartPage, setShowStartPage] = useState(true);
+export type NationalSession=Omit<ReturnType<typeof useTimeline>,'summary'> & {summary?:{id?:string;name:string}};
+type AppProps={useSession?:(...args:Parameters<typeof useTimeline>)=>NationalSession;
+  shared?:{back:()=>void;advance:(year:number)=>void;club?:import('./club/saves').Timeline}};
+export default function App({useSession=useTimeline,shared}:AppProps={}) {
+  const [showStartPage, setShowStartPage] = useState(!shared);
   const [preview,setPreview]=useState(false);
   const [simulating,setSimulating]=useState(false);
-  const timeline=useTimeline(()=>{
+  const timeline=useSession(()=>{
     setSelectedNationId(null);
     setArchiveTournamentId(null);
     setMapFocusTournamentId(null);
@@ -170,6 +173,12 @@ export default function App() {
   const inFlight=React.useRef(false);
   async function perform(job:Simulation){
     if(inFlight.current) return;
+    if(shared&&('year' in job)&&(job.kind==='advance'||job.kind==='skip')){
+      shared.advance(job.year);return;
+    }
+    if(shared&&state.activeTournament?.historicalIncomplete){
+      return showToast('Historical fixtures are incomplete. Unsourced matches remain unknown.');
+    }
     inFlight.current=true;
     setSimulating(true);
     try{
@@ -236,6 +245,11 @@ export default function App() {
 
   const handleChangeYear = async (year:number) => {
     if(!Number.isInteger(year)||year<1904||year>MAX_TIMELINE_YEAR||year===state.currentYear) return;
+    if(shared){
+      if(year>state.currentYear)shared.advance(year);
+      else showToast('Branch your shared save before changing its starting date.');
+      return;
+    }
     if(year>state.currentYear){
       if(!window.confirm(`Advance to ${year}? Keep the current world and tournaments. Apply calendar events and annual rating changes. Enabled competitions will be skipped.`)) return;
       await perform({kind:'skip',year});
@@ -1032,14 +1046,12 @@ export default function App() {
         <TopBar timelineName={timeline.summary?.name}
           state={state}
           activeScreen={activeScreen}
-          onOpenStartPage={() => {
-
-            setShowStartPage(true);
-          }}
-          onOpenScenarios={() => setScenarioModalOpen(true)}
+          onOpenStartPage={shared?shared.back:()=>setShowStartPage(true)}
+          homeLabel={shared?"Return to clubs":undefined}
+          onOpenScenarios={shared?undefined:()=>setScenarioModalOpen(true)}
           onChangeYear={handleChangeYear}
           onJumpToNextEvent={handleJumpToNextEvent}
-          onSimDecade={()=>setPreview(true)}
+          onSimDecade={()=>shared?shared.advance(Math.min(MAX_TIMELINE_YEAR,state.currentYear+12)):setPreview(true)}
           onContinueAction={continueAction}
           continueLabel={continueLabel}
           saveButton={timeline.trigger}
@@ -1051,7 +1063,7 @@ export default function App() {
           <button className="fm-btn" onClick={()=>setState(prev=>({...prev,forward:undefined}))}>End run here</button>
         </div>}
         <main className="flex-1 pb-12">
-          {activeScreen === 'WORKSHOP' && <Workshop national={state} timelineId={timeline.summary?.id}/>}
+          {activeScreen === 'WORKSHOP' && <Workshop national={state} timelineId={timeline.summary?.id} club={shared?.club}/>}
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}

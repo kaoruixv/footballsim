@@ -167,7 +167,10 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
 export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string):CombinedNational {
   let calendarYear=state.calendarYear;
   const world=continueTimeline(state.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(state.qualificationDrawPolicy!=='seeded-v1',()=>{
-    let next=initial;
+    // The full national interface can leave a tournament selected. Park it
+    // before the shared clock processes all pending competitions.
+    let next=initial.activeTournament?{...initial,activeTournament:null,
+      ongoingTournaments:[...initial.ongoingTournaments??[],initial.activeTournament]}:initial;
     let cursor=from;
     const targetYear=Number(to.slice(0,4));
     for(let year=Number(from.slice(0,4));year<=targetYear;year++){

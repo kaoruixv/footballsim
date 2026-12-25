@@ -9,7 +9,7 @@ import {computeGroupStandings,getAllTournamentMatches} from '../engine/simulator
 // history in IndexedDB and fetch a validated full source for Workshop only.
 export function calendarView({world,historicalCutoff}:CombinedNational) {
   const names=Object.fromEntries(Object.values(world.nations).map(n=>[n.id,n.name]));
-  const editions=[...world.ongoingTournaments??[],...world.tournaments.slice().reverse()].map(t=>{
+  const editions=[...world.activeTournament?[world.activeTournament]:[],...world.ongoingTournaments??[],...world.tournaments.slice().reverse()].map(t=>{
     const active=new Set(activeNationalFixtures(t).filter(m=>!m.played&&m.homeId&&m.awayId&&canPlayLeg(t,m)).map(m=>m.id));
     const groups=t.status==='QUALIFYING'?(t.qualificationZones??[]).flatMap(zone=>
       zone.isKnockoutTies?[]:zone.groups.map(group=>({group,zone}))):t.groups.map(group=>({group,zone:undefined}));
@@ -35,7 +35,7 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
     }
     return {
       historicalIncomplete:!!t.historicalIncomplete,
-      active:!!world.ongoingTournaments?.includes(t),
+      active:world.activeTournament===t||!!world.ongoingTournaments?.includes(t),
       teamCount:t.teamCount,qualificationRoutes:t.historicalIncomplete?undefined:t.qualificationRoutes,
       qualificationZones:t.qualificationZones?.map(({id,name})=>({id,name})),
       groups:(t.historicalIncomplete?[]:groups).map(({group,zone})=>({

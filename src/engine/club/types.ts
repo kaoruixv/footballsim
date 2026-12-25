@@ -71,6 +71,7 @@ export type Command =
   | { type: 'simulate'; competition: string; match: string }
   | { type:'simulateRound'; competition:string; season:string; group:import('./season').Round }
   | { type:'simulateQualifying'; competition:string; season:string }
+  | { type:'simulateUefa'; competition:string; season:string }
   | { type:'simulateCompetition'; competition:string; season:string }
   | { type: 'advance'; through: string }
   | { type: 'advanceSeason'; competition: string; season: string }

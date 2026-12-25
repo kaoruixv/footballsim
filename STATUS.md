@@ -55,3 +55,7 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 - Base `eea95891`, branch `codex/club-elo-v5-release`. Renamed the public navigation to UEFA coefficients, club tab/search to Club coefficients, retained both actual coefficient tables. Removed Workshop club/mixed rating-ordered lists and explicit rating-sort/pot shortcuts; club pots remain manually assignable. New club Workshop starters retain the selected field but list it alphabetically. Engine, data, national-only ratings and existing save schema untouched.
 - Build, `node scripts/clubUi.mjs` (including new coefficient and Workshop visibility assertions), public package gate and diff check passed. Browser attempt failed at localhost bind EPERM before starting; logs /tmp/club-elo-privacy-{build,ui,package,browser}.log.
 - Run full host QA without --resume before publishing. No deployment authorized or performed. This is UI hiding only: client-side simulation data and backups necessarily still contain ratings; actual access control needs private server-side simulation and a private data repository.
+
+## Combined full modes · 2026-12-25
+- Private branch codex/combined-full-modes, based on 90eb2e8e. See [combined handoff](COMBINED-FULL-MODES.md). Shared national session and full catalogue; UEFA linked all playable feeders and three competitions. No deployment.
+- Initial build, catalogue, national session and historical pack audit passed; full browser attempt rejected localhost (EPERM). Fresh release gate required on this exact candidate.

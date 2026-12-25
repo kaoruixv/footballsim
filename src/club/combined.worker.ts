@@ -1,12 +1,14 @@
 import {extractReports} from '../engine/archiveStats';
 import {calendarView} from './calendarView';
 import {validateTimeline} from '../save/validate';
-import {changeCombined, type CombinedAction} from './combinedSaves';
+import {changeCombined, changeNational, type CombinedAction} from './combinedSaves';
 import {branchFromRead,commit,resume,type Timeline} from './saves';
 
 export type CombinedJob =
   | {kind:'create';timeline:Timeline;action:Extract<CombinedAction,{type:'beginCombined'}>}
   | {kind:'workshop';id:string;revision:number}
+  | {kind:'nationalChange';id:string;revision:number;world:import('../types').TimelineState}
+  | {kind:'nationalAdvance';id:string;revision:number;through:string}
   | {kind:'open';id:string}
   | {kind:'change';id:string;revision:number;action:Exclude<CombinedAction,{type:'beginCombined'}>}
   | {kind:'fork';id:string;revision:number;name:string;destination:string};
@@ -32,6 +34,8 @@ async function execute(job:CombinedJob) {
     if(!job.destination||job.destination===source.id)throw new Error('Invalid branch destination.');
     return save(branchFromRead(source,job.name,job.destination));
   }
+  if(job.kind==='nationalChange')return save(changeNational(source,job.world));
+  if(job.kind==='nationalAdvance')return save(changeCombined(source,{type:'advance',through:job.through}));
   return save(changeCombined(source,job.action));
 }
 
@@ -43,7 +47,7 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
     const state=timeline.snapshot.simulation!.state;
     const national=timeline.national!;
     const competitionCount=national.world.tournaments.length+(national.world.ongoingTournaments?.length??0);
-    if(data.kind==='workshop'){
+    if(data.kind==='workshop'||data.kind==='nationalChange'||data.kind==='nationalAdvance'){
       const world=national.world;
       const {tournaments,ongoingTournaments}=world;
       world.tournaments=[];
@@ -64,7 +68,7 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
     state.editions=[];
     for(let i=0;i<editions.length;i+=20)
       self.postMessage({editions:editions.slice(i,i+20)});
-    self.postMessage({timeline,competitionCount,editionCount:editions.length});
+    self.postMessage({timeline,competitionCount:competitionCount+(data.kind!=='workshop'&&data.kind!=='nationalChange'&&data.kind!=='nationalAdvance'&&national.world.activeTournament?1:0),editionCount:editions.length});
   } catch(error) {
     self.postMessage({error:error instanceof Error?error.message:'Shared calendar simulation failed.'});
   }

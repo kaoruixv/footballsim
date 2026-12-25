@@ -8,13 +8,16 @@ import {branch, change, commit, create, list, currentEloPolicy, readClubBackup, 
 import {Selection} from './Selection';
 import {deferredView} from '../components/deferredView';
 import type {CombinedAction} from './combinedSaves';
+import {day} from '../engine/club/calendar';
 
+const FullNationalMode=deferredView(()=>import('./FullNationalMode').then(m=>m.FullNationalMode));
 const Competition=deferredView(()=>import('./Competition').then(m=>m.Competition));
 
 export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;combined?:boolean}) {
   const [db,setDB]=useState<ClubDatabase>();
   const [saves,setSaves]=useState<Summary[]>([]);
   const [timeline,setTimeline]=useState<ClubView>();
+  const [nationalSession,setNationalSession]=useState<Timeline>();
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const [slowJob,setSlowJob]=useState<AbortController>();
@@ -29,11 +32,11 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     };
   },[]);
   useEffect(()=>{
-    if (timeline) return;
+    if (timeline||nationalSession) return;
     let active=true;
     list().then(rows=>{if(active)setSaves(rows.filter(row=>Boolean(row.combinedStart)===combined))},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
-  },[timeline,combined]);
+  },[timeline,nationalSession,combined]);
 
   // Finish in a separate render so the previous render no longer retains
   // a complete second set of editions and fixtures after a successful save.
@@ -110,7 +113,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   }
 
   if(!db) return null;
-  return <>{!timeline&&modes}<main className="text-sm text-ink">
+  return <>{!timeline&&!nationalSession&&modes}<main className="text-sm text-ink">
     {error && <div role="alert" className="sticky top-2 z-10 mb-3 flex items-center justify-between gap-2 rounded-lg border border-red-ink bg-surface p-3">
       {error}<button className="fm-btn" onClick={()=>setError('')}>Dismiss</button>
     </div>}
@@ -120,7 +123,14 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     </div>}
     {timeline?.snapshot.simulation&&timeline.snapshot.simulation.state.options.realRosters===undefined&&
       <p className="mb-3 rounded-lg border border-line bg-surface p-3">Legacy timeline: previously generated player records are preserved for replay. Start a new club timeline to use dated real rosters only.</p>}
-    {timeline?<Competition modes={modes} national={national} timelineId={timelineId} key={timeline.id+String(!!timeline.snapshot.simulation)} db={db} timeline={timeline} busy={busy}
+    {nationalSession?<FullNationalMode source={nationalSession} busy={busy} error={error}
+      back={()=>run(()=>shared({kind:'open',id:nationalSession.id}),next=>{setTimeline(next);setNationalSession(undefined)})}
+      update={world=>run(()=>shared({kind:'nationalChange',id:nationalSession.id,revision:nationalSession.revision,world}),setNationalSession)}
+      advance={year=>{
+        if(year<=Number(nationalSession.date.slice(0,4))||year>9998)return;
+        run(()=>shared({kind:'nationalAdvance',id:nationalSession.id,revision:nationalSession.revision,through:day(year+'-01-01',-1)}),setNationalSession);
+      }}/>:timeline?<Competition modes={modes} national={national} timelineId={timelineId} key={timeline.id+String(!!timeline.snapshot.simulation)} db={db} timeline={timeline} busy={busy}
+      openNational={()=>run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),next=>{setNationalSession(next);setTimeline(undefined)})}
       loadWorkshop={show=>run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),show)}
       back={()=>{setTimeline(undefined);setError('');window.scrollTo(0,0)}}
       fork={name=>run(()=>timeline.combinedStart?

@@ -8,6 +8,7 @@ class LostReply extends Error {}
 // Keep each incomplete reply private. A terminated worker can disappear
 // without emitting an error, even after its strict transaction completes.
 function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
+  const full=job.kind==='workshop'||job.kind==='nationalChange'||job.kind==='nationalAdvance';
   return new Promise<ClubView>((resolve,reject)=>{
     signal.throwIfAborted();
     const worker=new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});
@@ -50,13 +51,13 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
         close();
         reject(new Error(data.error));
       }else if(data.names){
-        if(calendar||job.kind==='workshop')return lost();
+        if(calendar||full)return lost();
         calendar={names:data.names,editions:[]};
       }else if(data.competition){
         if(!calendar)return lost();
         calendar.editions.push(data.competition);
       }else if(data.national){
-        if(national||job.kind!=='workshop'||!Array.isArray(data.national.world?.tournaments))return lost();
+        if(national||!full||!Array.isArray(data.national.world?.tournaments))return lost();
         national=data.national;
       }else if(data.tournament){
         if(!national)return lost();
@@ -91,10 +92,10 @@ export async function combinedRequest(job:CombinedJob,signal:AbortSignal,stop:Ab
     // Never replay a mutation on an ambiguous outcome. Use the same ID even
     // for a fork, and read the index after the interrupted transaction settles.
     const id=job.kind==='create'?job.timeline.id:job.kind==='fork'?job.destination:job.id;
-    const previous=job.kind==='change'?job.revision:0;
+    const previous=job.kind==='change'||job.kind==='nationalChange'||job.kind==='nationalAdvance'?job.revision:0;
     const saved=(await list()).find(row=>row.id===id);
     if(!saved||saved.revision<=previous)
       throw new Error('The calendar update was interrupted. No new revision was found. Retry the action.');
-    return request({kind:'open',id},signal);
+    return request(job.kind==='nationalChange'||job.kind==='nationalAdvance'?{kind:'workshop',id,revision:saved.revision}:{kind:'open',id},signal);
   }
 }

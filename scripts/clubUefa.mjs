@@ -102,6 +102,10 @@ try {
     const partial=apply(first,{...command,type:'simulateCompetition'})
     assert(current(partial,competition).fixtures.every(f=>f.stage==='Q1'&&f.score))
     const draw=apply(partial,command)
+    const simultaneous=apply(first,{...command,type:'simulateUefa'})
+    assert(codes.every(c=>current(simultaneous,c).complete),'All three linked UEFA editions must finish together')
+    assert.equal(simultaneous.date,first.date)
+
     assert.equal(draw.date,first.date)
     assert.equal(apply(draw,command),draw)
     const trio=s=>codes.map(c=>current(s,c))
@@ -158,6 +162,11 @@ try {
     const preview=domesticAwards(cal,prior,baseline,2027,true)
     assert.equal(preview.awards.length,7)
     assert(preview.awards.some(a=>a.id===ids[12]&&a.cup))
+    const lower=Object.values(packs[4].clubs).find(c=>c.association==='ENG'&&!ids.includes(c.id));
+    assert(lower);
+    const lowerCup={...cup,champion:lower.id};
+    const lowerAwards=domesticAwards(cal,new Map([['ENG.1',league],['ENG.FA',lowerCup]]),baseline,2027,true);
+    assert(lowerAwards.awards.some(a=>a.id===lower.id&&a.cup),'A lower-division domestic cup winner must qualify for Europe');
     for(const [i,c] of codes.entries())prior.set(c,{competition:c,complete:true,champion:ids[[0,10,11][i]],movements:[]})
     const {routes}=pathways(cal,prior,history,2026)
     assert(routes['cl.direct'].includes(ids[10])&&routes['el.direct'].includes(ids[11]))

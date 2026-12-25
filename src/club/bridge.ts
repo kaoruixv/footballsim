@@ -3,7 +3,7 @@ import {check, validScore} from './database';
 
 // This import stays inside the lazy ClubApp chunk. Let TypeScript check
 // the adapter against the actual engine whenever either contract changes.
-import {clubEngine, defaultDomesticVersion, leagueRulesFor, pilotRules, domesticRules, cupDefinition, type State} from '../engine/club'
+import {clubEngine, defaultDomesticVersion, leagueRulesFor, pilotRules, domesticRules, cupDefinition, cupEntries, type State} from '../engine/club'
 export const engine:ClubEngine<State> = clubEngine;
 // Format availability must follow the saved rules even on a newer engine.
 export function rulesFamily(simulation?:Snapshot['simulation']) {
@@ -93,6 +93,7 @@ export function seasonBackground(settings:Settings,start:Start):Settings {
     }else if(cupDefinition(host+'.Cup',start))include(host+'.Cup')
   }
   if(all||hosts.has('SUI'))include('LIE.Cup')
+  if(all)for(const entry of cupEntries(start))include(entry.competition)
   return extra
 }
 

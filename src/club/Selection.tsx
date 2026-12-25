@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
-import {catalogueForDate, combinedCompetition, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
+import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, seasonBackground} from './bridge';
 import {Crest} from './Crest';
@@ -72,8 +72,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
-    let catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor)];
-    if(combined)catalogue=catalogue.filter(combinedCompetition);
+    const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor)];
     return catalogue.map(entry=>({
       rank:featured.indexOf(entry.competition)<0?featured.length:featured.indexOf(entry.competition),
       ...entry,

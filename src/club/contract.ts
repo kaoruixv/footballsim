@@ -21,11 +21,8 @@ export type Entry = {
   competition: string; title: string; tier: number | null; season: string;
   status: 'provisional_results' | 'retrospective_membership_only' | 'published_draw' | 'league_phase' | 'qualifying_draw' | 'generated';
 };
-const majorLeagues=new Set(['ENG','FRA','GER','ITA','ESP']);
-export function combinedCompetition({competition,tier}:Entry){
-  return competition.startsWith('UEFA.') || tier===1 ||
-    (tier===2||tier===3)&&majorLeagues.has(competition.split('.')[0]);
-}
+// Combined and standalone club saves use the same selectable catalogue.
+export function combinedCompetition(_entry:Entry){return true;}
 export type Catalogue = {
   start: Start; associations: Record<string,string>;
   competitions: (Entry & {teams: number; results: number; elo: number; ties: number})[];

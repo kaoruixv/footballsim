@@ -27,11 +27,11 @@ import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} fro
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
-type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
+type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;timeline:ClubView;openNational:()=>void;loadWorkshop:(show:(source:Timeline)=>void)=>void;db:ClubDatabase;busy:boolean;back:()=>void;fork:(name:string)=>void;act:Act};
 const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
-export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,db,busy,back,fork,act}:Props) {
+export function Competition({modes,national,timelineId,timeline:t,openNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const family=rulesFamily(simulation);
   const legacy=family==='C4'?'c4':family==='C3B'?'c3b':family==='C2';
@@ -73,7 +73,8 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       <div className="club-nav-heading">CLUB FOOTBALL</div>
       <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/><span>Club competitions</span></button>
       {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/><span>Season timeline</span></button>}
-      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/><span>National competitions</span></button>}
+      {combined&&<button className="club-nav-item" onClick={openNational}><Globe2 size={17}/><span>National competitions</span></button>}
+      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/><span>National calendar</span></button>}
       <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/><span>UEFA coefficients</span></button>
       <div className="club-nav-heading">RECORDS & RULES</div>
       <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/><span>Archive & trophies</span></button>

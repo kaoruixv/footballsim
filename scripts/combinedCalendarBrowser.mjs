@@ -78,10 +78,10 @@ try {
       await shared.click();
       await page.getByLabel('Start date',{exact:true}).fill('2027-01-01');
       if(fullScope){
-        await page.getByText(/^70 of 70 competitions/).waitFor();
+        await page.getByText(/^246 of 246 competitions/).waitFor();
         await click('Filters');
-        await click(/^Add playable competitions \(70\)/);
-        await page.getByRole('heading',{name:'Selected competitions · 70',exact:true}).waitFor();
+        await click(/^Add playable competitions \(238\)/);
+        await page.getByRole('heading',{name:'Selected competitions · 238',exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
         await click(/^Add ENG.1 /);
@@ -99,7 +99,7 @@ try {
         assert.equal(initial.database,release.version);
         assert.equal(initial.start,'2026-07-01');
         assert.equal(initial.nationalYear,2027);
-        assert.equal(initial.competitions,234);
+        assert.equal(initial.competitions,238);
         assert.equal(initial.fabricated,0);
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
@@ -138,9 +138,9 @@ try {
         await click('Back to simulator');
         console.log(width+'px · Shared league copy, mixed knockout and replay left both club stores unchanged.');
       }
-      await click('National competitions');
+      await click('National calendar');
       const nav=page.getByRole('navigation',{name:'Club navigation'});
-      await nav.getByRole('button',{name:'National competitions',exact:true}).and(page.locator('[aria-current="page"]')).waitFor();
+      await nav.getByRole('button',{name:'National calendar',exact:true}).and(page.locator('[aria-current="page"]')).waitFor();
       assert.equal(await nav.locator('[aria-current="page"]').count(),1);
       await page.getByLabel('National competition',{exact:true}).waitFor();
       const national=page.getByLabel('National competition',{exact:true});
@@ -176,19 +176,61 @@ try {
         assert.equal(resumed.date,'2027-04-01');
         assert.equal(resumed.database,release.version);
         assert.equal(resumed.nationalYear,2027);
-        assert.equal(resumed.competitions,234);
+        assert.equal(resumed.competitions,238);
         assert.equal(Object.keys(resumed.uefa).length,3);
         assert.equal(resumed.fabricated,0);
       }
-      await click('National competitions');
+      await click('National calendar');
       await page.getByLabel('National competition',{exact:true}).waitFor();
+      if(!fullScope){
+        const before=await page.evaluate(records);
+        const standalone=()=>page.evaluate(async()=>{
+          const request=indexedDB.open('chronicle_pitch_timelines');
+          const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});
+          try{return await Promise.all([...db.objectStoreNames].map(name=>new Promise((resolve,reject)=>{
+            const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+          })))}finally{db.close()}
+        });
+        const nationalBefore=await standalone();
+        await click('National competitions');
+        const sidebar=page.getByRole('navigation',{name:'Simulator'});
+        async function nationalNav(name){
+          if(mobile&&!(await sidebar.isVisible()))await page.locator('.rail-toggle').click();
+          await sidebar.getByRole('button',{name}).click();
+        }
+        await nationalNav(/World Rankings/);
+        await page.getByLabel('Search rankings by nation or code').fill('France');
+        await page.getByRole('button',{name:'View profile for France'}).waitFor();
+        await nationalNav(/World Map/);
+        await page.getByLabel('World map',{exact:true}).waitFor();
+        await nationalNav(/World & What-If/);
+        await page.getByLabel('Search nation or code',{exact:true}).fill('France');
+        const plus=page.getByLabel('+50 Elo for France',{exact:true});
+        await plus.click();
+        await page.getByText('Shared save · 2027-04-01 · Revision 3',{exact:true}).waitFor();
+        await click('Return to club competitions');
+        await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+        const after=await page.evaluate(records);
+        const previous=before[1].find(t=>t.name===name),next=after[1].find(t=>t.name===name);
+        assert.equal(next.revision,previous.revision+1);
+        assert.deepEqual(next.snapshot,previous.snapshot,'National edits must preserve the entire club snapshot');
+        const france=world=>Object.values(world.nations).find(n=>n.name==='France');
+        assert.equal(france(next.national.world).elo,france(previous.national.world).elo+50);
+        assert.deepEqual(await standalone(),nationalBefore);
+        await click('National competitions');
+        await nationalNav(/World Rankings/);
+        await page.getByLabel('Search rankings by nation or code').fill('France');
+        await page.getByRole('button',{name:'View profile for France'}).waitFor();
+        await click('Return to club competitions');
+        await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+      }
       await page.getByText('Switch mode',{exact:true}).click();
       await mode.getByRole('button',{name:'Clubs',exact:true}).click();
       await page.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
       assert.equal(await page.getByRole('button',{name:/^January combined test/}).count(),0);
       if(!fullScope)await checkCombinedWorker(page,name);
       assert.deepEqual(errors,[]);
-      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 70 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
+      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 238 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
     } finally {await context.close();}
   }
 } finally {

@@ -417,6 +417,13 @@ export function apply(state: State, command: Command, settings: Settings = state
         (e.deferred || history(next).some(old => editionKey(old) === editionKey(e))), 'Incomplete edition or missing next field')
       return next
     }
+    if(command.type==='simulateUefa'){
+      check(e.season===command.season && e.competition.startsWith('UEFA.'),'Stale or invalid UEFA edition')
+      const linked=state.editions.filter(x=>x.season===e.season && x.competition.startsWith('UEFA.'))
+      check(linked.length===3,'Missing linked UEFA competition')
+      if(!linked.some(x=>competitionProgress(x).ready.length))return state
+      return project(input,state,undefined,new Set(linked.map(editionKey)))
+    }
     if(command.type==='simulateQualifying'){
       check(e.season===command.season && e.competition.startsWith('UEFA.'),'Stale or invalid UEFA edition')
       const linked=state.editions.filter(x=>x.season===e.season && x.competition.startsWith('UEFA.'))

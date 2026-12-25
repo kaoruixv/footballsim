@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'vite';
+const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+try {
+ const {startCombinedNational,advanceCombinedNational}=await server.ssrLoadModule('/src/engine/combinedNational.ts');
+ const {changeNational}=await server.ssrLoadModule('/src/club/combinedSaves.ts');
+ const {calendarView}=await server.ssrLoadModule('/src/club/calendarView.ts');
+ const {validateTimeline}=await server.ssrLoadModule('/src/save/validate.ts');
+ const {runCommand}=await server.ssrLoadModule('/src/engine/simulationContext.ts');
+ const date='2026-07-01',national=startCombinedNational(date,date,42);
+ const input={date,national,snapshot:{clubSentinel:true},revision:7};
+ const france=Object.values(national.world.nations).find(n=>n.name==='France');
+ assert(france);
+ const edited=runCommand(national.world,w=>({...w,nations:{...w.nations,[france.id]:{...france,elo:france.elo+50}}}));
+ const saved=changeNational(input,edited);
+ assert.equal(saved.national.world.nations[france.id].elo,france.elo+50);
+ assert.equal(input.national.world.nations[france.id].elo,france.elo);
+ assert.equal(saved.snapshot,input.snapshot);
+ assert.equal(saved.revision,input.revision);
+ assert.throws(()=>changeNational(input,{...edited,currentYear:2027}),/shared calendar/);
+ const incomplete=national.world.ongoingTournaments.find(t=>t.historicalIncomplete);
+ assert(incomplete);
+ assert.throws(()=>changeNational(input,{...edited,ongoingTournaments:edited.ongoingTournaments.filter(t=>t.id!==incomplete.id)}),/must be preserved/);
+ const parked=edited.ongoingTournaments.find(t=>!t.historicalIncomplete);
+ assert(parked);
+ const active=changeNational(saved,{...edited,activeTournament:parked,ongoingTournaments:edited.ongoingTournaments.filter(t=>t.id!==parked.id)});
+ assert(calendarView(active.national).editions.some(e=>e.id===parked.id&&e.active));
+ const advanced=advanceCombinedNational(active.national,date,'2026-07-03');
+ validateTimeline(advanced.world);
+ assert.equal(advanced.world.activeTournament,null);
+ assert.equal([...advanced.world.tournaments,...advanced.world.ongoingTournaments].filter(e=>e.id===parked.id).length,1);
+ const reopened=JSON.parse(JSON.stringify(advanced));
+ assert.deepEqual(calendarView(reopened),calendarView(advanced));
+ console.log('Shared national edit, isolated club snapshot, year guard, incomplete-history protection, active fixture projection, advance and replay passed.');
+}finally{await server.close()}

@@ -29,7 +29,8 @@ interface TopBarProps {
   state: TimelineState;
   activeScreen: NavScreen;
   onOpenStartPage?: () => void;
-  onOpenScenarios: () => void;
+  homeLabel?:string;
+  onOpenScenarios?: () => void;
   onChangeYear: (newYear: number) => void;
   onJumpToNextEvent?: () => void;
   onSimDecade: () => void;
@@ -41,7 +42,7 @@ interface TopBarProps {
 export const TopBar: React.FC<TopBarProps> = ({
   state,
   activeScreen,
-  onOpenStartPage,
+  onOpenStartPage, homeLabel="Return to Starting Page",
   onOpenScenarios,
   onChangeYear,
   onJumpToNextEvent,
@@ -74,8 +75,8 @@ export const TopBar: React.FC<TopBarProps> = ({
     </div>
     <div className="session-actions">
       <ThemeToggle compact/>
-      {onOpenStartPage&&<button className="fm-btn" onClick={onOpenStartPage} aria-label="Return to Starting Page" title="Return to Starting Page"><Home size={16}/></button>}
-      <button className="fm-btn" onClick={onOpenScenarios} aria-label="Scenarios" title="Scenarios"><RotateCcw size={15}/><span>Scenarios</span></button>
+      {onOpenStartPage&&<button className="fm-btn" onClick={onOpenStartPage} aria-label={homeLabel} title={homeLabel}><Home size={16}/></button>}
+      {onOpenScenarios&&<button className="fm-btn" onClick={onOpenScenarios} aria-label="Scenarios" title="Scenarios"><RotateCcw size={15}/><span>Scenarios</span></button>}
       {saveButton}
     </div>
     <div className="time-actions">
