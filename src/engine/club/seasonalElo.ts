@@ -1,0 +1,102 @@
+import type {Club, Inputs, State, RatingSettlement} from './types'
+import {strength,playMatch,check} from './match'
+
+/** The calendar date is the first unplayed day. January/July 1 settle the
+ * preceding six months, including the final day, before any new games. */
+export function nextRatingBoundary(date:string) {
+  const year=Number(date.slice(0,4))
+  return date.slice(5)<'07-01'?year+'-07-01':(year+1)+'-01-01'
+}
+const round=(n:number)=>Math.round(n*100)/100
+export function ratingExpectation(home:number,away:number,advantage:number) {
+  return 1/(1+10**((away-home-advantage)/400))
+}
+
+export function settleRatings(state:State):RatingSettlement[] {
+  // Source packs/edition clubs must remain immutable. Synthetic access-list
+  // entrants use their model estimate just like other unrated clubs.
+  const bases=new Map<string,number>()
+  const games=new Map<string,State['editions'][number]['fixtures']>()
+  // A catalogue repeats the same match dates across leagues. Resolve each
+  // date once per projection and keep references only until settlement.
+  const byDay=new Map<string,State['editions'][number]['fixtures']>()
+  for(const e of state.editions){
+    for(const c of Object.values(e.clubs)) if(!bases.has(c.id))bases.set(c.id,strength(c))
+    for(const f of e.fixtures){
+      if(!f.score||!f.counts||f.date<state.start||f.date>=state.date)continue
+      let list=byDay.get(f.date)
+      if(!list){
+        const boundary=nextRatingBoundary(f.date)
+        if(boundary>state.date)continue
+        list=games.get(boundary)??[]
+        games.set(boundary,list)
+        byDay.set(f.date,list)
+      }
+      list.push(f)
+    }
+  }
+  const current=new Map(bases)
+  const result:RatingSettlement[]=[]
+  for(let date=nextRatingBoundary(state.start);date<=state.date;date=nextRatingBoundary(date)){
+    const totals=new Map<string,{delta:number;played:number}>()
+    const record=(id:string,change:number)=>{
+      const previous=totals.get(id)
+      if(previous){previous.delta+=change;previous.played++}
+      else totals.set(id,{delta:change,played:1})
+    }
+    const list=games.get(date)??[]
+    // Use integer hundredths for each zero-sum adjustment. Every game is
+    // evaluated against the same opening ratings, not a moving daily rating.
+    for(const f of list){
+      const h=current.get(f.home)!,a=current.get(f.away)!
+      check(Number.isFinite(h)&&Number.isFinite(a),'Missing settlement club rating')
+      const {hg,ag}=f.score!
+      const actual=hg>ag?1:hg<ag?0:.5
+      const change=Math.round(1200*(actual-ratingExpectation(h,a,f.neutral?0:state.options.homeAdvantage??60)))
+      record(f.home,change)
+      record(f.away,-change)
+    }
+    const changes:RatingSettlement['changes']={}
+    for(const id of [...totals.keys()].sort()){
+      const {delta,played}=totals.get(id)!
+      const before=current.get(id)!,after=round(before+delta/100)
+      changes[id]={before,after,played}
+      current.set(id,after)
+    }
+    result.push({date,matches:list.length,changes})
+  }
+  return result
+}
+
+export function ratingLookup(history:RatingSettlement[]=[]){
+  const index=new Map<string,{date:string;rating:number}[]>()
+  for(const period of history)for(const [id,c] of Object.entries(period.changes)){
+    const points=index.get(id)??[]
+    points.push({date:period.date,rating:c.after})
+    index.set(id,points)
+  }
+  return (club:Club,date:string)=>{
+    const points=index.get(club.id)
+    if(points)for(let i=points.length-1;i>=0;i--)if(points[i].date<=date)return points[i].rating
+    return strength(club)
+  }
+}
+
+// Apply date-specific ratings before *any* match calculation, including
+// managed-player exposure. Only the two fixture clubs need a transient clone.
+type Builder=(input:Inputs,play?:typeof playMatch)=>State
+export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
+  if(!history.length)return build
+  const lookup=ratingLookup(history)
+  const first=history[0].date
+  return (input,play=playMatch)=>build(input,(...args)=>{
+    const [f,clubs,...rest]=args
+    if(f.date<first)return play(...args)
+    const pair:Record<string,Club>=Object.create(null)
+    for(const id of [f.home,f.away]){
+      const c=clubs[id],value=lookup(c,f.date)
+      pair[id]=strength(c)===value?c:c.elo===null?{...c,estimate:value}:{...c,elo:value}
+    }
+    return play(f,pair,...rest)
+  })
+}

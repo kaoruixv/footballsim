@@ -1,8 +1,8 @@
 import {fixtureDate,scheduledRounds} from './calendar'
-import {standings} from '../engine/workshop/formats'
-import {check,playMatch,randomFor} from '../engine/workshop/match'
-import type {Fixture,Row} from '../engine/workshop/types'
-import type {SquadPlan,Preparation} from '../engine/workshop/players'
+import {standings} from '../engine/club/formats'
+import {check,playMatch,randomFor} from '../engine/club/match'
+import type {Fixture,Row} from '../engine/club/types'
+import type {ClubPlan,Preparation} from '../engine/club/players'
 import {dateDay,applyLoad,workload,type Form} from '../engine/management'
 import {knockout,type Stage,type Template} from './schema'
 import {anniversary,draw,plan,slots,type Pool,type Step} from './plan'
@@ -11,7 +11,7 @@ import {getSquadForNation} from '../engine/squads'
 import type {Nation} from '../types'
 import {ALL_NATION_LIST} from '../data/nations'
 type NationalTeam=Pick<Nation,'id'|'confederation'|'elo'|'constituentIds'|'namePool'>
-export type Context = {lineupPolicy?:2; national?:Record<string,NationalTeam>; teams:Pool; plans:Record<string,SquadPlan>; forms:Record<string,Form>}
+export type Context = {lineupPolicy?:2; national?:Record<string,NationalTeam>; teams:Pool; plans:Record<string,ClubPlan>; forms:Record<string,Form>}
 export type Game = Fixture & {legacyDetailsUnavailable?:true;ground:string; label:string; decision?:string}
 export type Result = {
   id:string; field:string[]; games:Game[]; tables:Row[][]; places:string[][]
@@ -118,7 +118,7 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
       const squad=n?.id===key?getSquadForNation(n as Nation,year,undefined,{}):[]
       dated[id]={plan:plans[id]?.plan??{},roster:squad}
     }
-    const prep:Preparation|undefined=dated[a]||dated[b]?{teams:dated,forms,day:now,legacy:context.lineupPolicy===undefined}:undefined
+    const prep:Preparation|undefined=dated[a]||dated[b]?{teams:dated,forms,day:now,workshopPolicy:context.lineupPolicy??1,naturalOnly:context.lineupPolicy===2}:undefined
     const run=()=>playMatch(f,teams,t.seed,id,{homeAdvantage:60*advantage},false,first,undefined,prep)
     // The modern engine ignores away goals. Probe regulation on its own
     // deterministic stream, then request extra time only if still level.

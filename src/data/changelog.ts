@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.0.0';
+export const CURRENT_APP_VERSION = '1.1.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Real national squads through 2030',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club timelines',highlights:[
+    {tag:'UI',text:'Choose Clubs for a separate career or Club + National to play both on a shared calendar.'},
+    {tag:'ENGINE',text:'Select competitions, set their simulation detail and save a new timeline from January or July 2026.'},
+  ]},
+  {version:'1.0.0',date:'Dec 2026',title:'Real national squads through 2030',highlights:[
     {tag:'ENGINE',text:'Senior teams use the 2026 player pool through 2030. Injuries, suspensions and recorded career endings still affect selection.'},
     {tag:'FIX',text:'Qualifiers and Workshop fixtures use their match year. Older saves retain scores when individual reports cannot be verified.'},
   ]},
@@ -40,7 +44,11 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'DATA',text:'Added optional groups and knockout ties for African, Asian, North American and Oceanian World Cup qualifying, early European Championships and the 1986 Africa Cup of Nations.'},
     {tag:'FIX',text:'Restored missing byes in Africa in 1974 and 1982. Simulated winners inherit their qualifying slots when the historical draw is selected.'},
   ]},
-  {version:'0.9.3',date:'Dec 2026',title:'Real national squads through 2030',highlights:[
+  {version:'0.9.3',date:'Dec 2026',title:'Club timelines',highlights:[
+    {tag:'UI',text:'Choose Clubs for a separate career or Club + National to play both on a shared calendar.'},
+    {tag:'ENGINE',text:'Select competitions, set their simulation detail and save a new timeline from January or July 2026.'},
+  ]},
+  {version:'1.0.0',date:'Dec 2026',title:'Real national squads through 2030',highlights:[
     {tag:'FIX',text:'Only real players can start or come off the bench through 2030. Short squads keep a smaller bench. When an XI is unavailable, the match records the team result without individual credits.'},
     {tag:'DATA',text:'Additional national team sheets and tournament squads expand selection across eras. Future selections through 2030 project known internationals.'},
   ]},

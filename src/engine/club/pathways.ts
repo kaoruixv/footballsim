@@ -1,0 +1,170 @@
+import { season, type Calendar } from './calendar'
+import { clubRanks, rolling, type SeasonScores } from './coefficients'
+import { type Access } from './access'
+import { check, strength } from './match'
+import { senior } from './eligibility'
+import type { Edition } from './types'
+
+// Effective 2026/27 association order with suspended Russia removed.
+// Liechtenstein retains its single cup route outside the league bands.
+export const baseline = ('ENG ITA ESP GER FRA NED POR BEL CZE TUR NOR GRE AUT SCO POL DEN SUI ISR CYP SWE CRO SRB UKR HUN ROU '+
+  'SVK SVN BUL AZE IRL MDA ISL BIH ARM LVA KOS FIN KAZ FRO MLT NIR LTU EST ALB MNE LUX WAL GEO MKD BLR AND GIB SMR').split(' ')
+type Award = { id:string; host:string; slot:string; rank:number; source?:Edition; cup?:boolean }
+export function allocation(rank:number) {
+  const slots = [rank<=10?'cl.direct':rank<=14?'cl.PC':rank<=23?'cl.Q2C':'cl.Q1']
+  if (rank<=15) slots.push(rank<=6?'cl.direct':rank<=9?'cl.Q3L':'cl.Q2L')
+  if (rank<=6) slots.push(rank<=5?'cl.direct':'cl.Q3L')
+  if (rank<=5) slots.push(rank<=4?'cl.direct':'cl.Q3L')
+  const cup=rank<=7?'el.direct':rank<=12?'el.P':rank<=15?'el.Q3M':rank===16?'el.Q2':
+    rank<=32?'el.Q1':rank<=42?'co.Q2M':'co.Q1'
+  const league=[rank<=5?'el.direct':rank<=12?'el.Q2':rank<=32?'co.Q2M':'co.Q1']
+  if (rank<=48) league.push(rank<=5?'co.PM':rank<=28?'co.Q2M':'co.Q1')
+  return {slots,cup,league}
+}
+
+export function associationOrder(history:SeasonScores[], year:number, fullFrom=2026) {
+  // Access uses the list closed two seasons before entry. Avoid treating
+  // the January partial edition as a complete reference year.
+  const end=year-2
+  const complete=history.filter(s=>s.year>=fullFrom && s.year>end-5 && s.year<=end).slice(-5)
+  if (complete.length<5) return baseline.slice()
+  const totals=rolling(complete,end,{}).associations
+  return baseline.slice().sort((a,b)=>{
+    for (const list of [totals,...complete.slice().reverse().map(s=>s.associations)]) {
+      const diff=(list[b]??0)-(list[a]??0)
+      if (diff) return diff
+    }
+    return 0
+  })
+}
+
+export function rebalance(awards:Award[], scores:Record<string,number>, order:string[]) {
+  const count=(slot:string)=>awards.filter(a=>a.slot===slot).length
+  function lift(from:string,to:string,n:number) {
+    const pool=awards.filter(a=>a.slot===from)
+    const cupPath=!from.startsWith('cl.')
+    const ranked=(a:Award,b:Award)=>order.indexOf(a.host)-order.indexOf(b.host)
+    pool.sort((a,b)=>(cupPath?Number(!!b.cup)-Number(!!a.cup):0) ||
+      (from==='el.Q1'||from.startsWith('co.')?ranked(a,b):0) ||
+      (scores[b.id]??0)-(scores[a.id]??0) || ranked(a,b))
+    check(n>=0 && n<=pool.length && Number.isInteger(n),'Cannot rebalance '+from+' to '+to+' by '+n)
+    for (const place of pool.slice(0,n)) place.slot=to
+  }
+  // Work backwards from seven CL, twelve EL play-off winners. Moving
+  // one club forward also removes it from the previous round's draw.
+  function fill(early:string,late:string,target:number) {
+    lift(early,late,2*(target-count(late))-count(early))
+  }
+  lift('cl.Q2C','cl.PC',4-count('cl.PC'))
+  fill('cl.Q1','cl.Q2C',24)
+  fill('cl.Q2L','cl.Q3L',8)
+  lift('el.P','el.direct',13-count('el.direct'))
+  lift('el.Q3M','el.P',5-count('el.P'))
+  lift('el.Q2','el.Q3M',2*(3-count('el.Q3M')))
+  const main=7
+  const second=2*(2*main-count('el.Q3M')-count('cl.Q2L')/2)
+  fill('el.Q1','el.Q2',second)
+  lift('co.Q2M','co.PM',5-count('co.PM'))
+  const third=52
+  fill('co.Q1','co.Q2M',2*(third-second/2)-count('el.Q1')/2)
+}
+
+export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
+  const { clubs }=cal
+  const order=associationOrder(history,year,cal.c45 && cal.input.start==='2026-07-01'?0:2026)
+  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
+  const last=history.at(-1)?.associations??{}
+  const eps=history.length===0 ? [] : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
+  const awards:Award[]=[]
+  const teams=new Map<string,string[]>()
+  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
+  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
+    senior(clubs[id],true,cal.c453) && !cal.input.options.reserveParents?.[id] &&
+    !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
+  const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
+    ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
+  function ranked(host:string) {
+    const league=prior.get(host+'.1')
+    const table=league?.complete?league.table:undefined
+    const ids=table ? table.map(r=>r.club).filter(id=>eligible(id,host)) :
+      [...pool].filter(id=>eligible(id,host)).sort((a,b)=>strength(clubs[b])-strength(clubs[a])||(a<b?-1:1))
+    teams.set(host,ids)
+    return ids
+  }
+  function next(host:string) {
+    const ids=teams.get(host)!
+    const id=ids.find(id=>!awards.some(a=>a.id===id))
+    if (id) return id
+    const vacant='c4-reserve-'+host+'-'+ids.length
+    clubs[vacant]={id:vacant,name:host+' unconfirmed '+(ids.length+1),association:host,elo:null,estimate:1450,placeholder:true}
+    ids.push(vacant)
+    return vacant
+  }
+  for (const [i,host] of [...order,'LIE'].entries()) {
+    const plan=allocation(i+1), league=prior.get(host+'.1')
+    const ids=ranked(host)
+    function award(slot:string, source?:Edition, winner?:string, cup=false) {
+      const valid=winner && eligible(winner,host) && !awards.some(a=>a.id===winner)
+      const id=valid?winner!:next(host)
+      const rank=ids.indexOf(id)
+      awards.push({id,host,slot,cup,rank:rank<0?100:rank,source:valid?source:league?.complete?league:undefined})
+    }
+    const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
+    if (host==='LIE') { award('co.Q2M',cup,cup?.champion,true); continue }
+    for (const slot of plan.slots) award(slot)
+    award(plan.cup,cup,cup?.champion,true)
+    for (const [j,slot] of plan.league.entries()) {
+      const source=host==='ENG'?prior.get('ENG.EFL'):league
+      const winner=host==='ENG'?source?.champion:league?.continentalWinner
+      award(slot,source,j===plan.league.length-1 && slot.startsWith('co.')?winner:undefined)
+    }
+  }
+
+  for (const code of ['UEFA.cl','UEFA.el','UEFA.co']) {
+    const source=prior.get(code), id=source?.champion
+    const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
+    const existing=awards.find(a=>a.id===id)
+    const vacancy=existing && (existing.slot===direct || europa && existing.slot.startsWith('cl.'))
+    if (vacancy || cal.c45 && (!id || !eligible(id,clubs[id].association))) {
+      const pool=awards.filter(a=>{
+        if (a.slot===direct || !a.slot.startsWith(direct.slice(0,3))) return false
+        if (code==='UEFA.cl') return a.rank===0
+        if (europa && a.cup) return true
+        return !awards.some(b=>b.host===a.host && b.rank<a.rank && b.slot.startsWith(direct.slice(0,3)) && b.slot!==direct)
+      })
+      pool.sort((a,b)=>(scores[b.id]??0)-(scores[a.id]??0))
+      pool[0].slot=direct
+    } else if (id) {
+      if (existing) awards.splice(awards.indexOf(existing),1)
+      awards.push({id,host:clubs[id].association,slot:direct,source,rank:existing?.rank??100})
+    }
+  }
+  if (history.length) rebalance(awards,scores,order)
+  for (const host of eps) {
+    const league=prior.get(host+'.1')
+    const ids=teams.get(host)!
+    const winner=ids.find(id=>!awards.some(a=>a.id===id && a.slot==='cl.direct')) ?? next(host)
+    const displaced=awards.filter(a=>a.host===host && (!cal.c45 || a.id===winner ||
+      (!a.source?.competition.startsWith('UEFA.') && a.source?.competition!=='ENG.EFL')) && a.slot!=='cl.direct' && a.rank>=ids.indexOf(winner) && a.rank<100)
+      .sort((a,b)=>a.rank-b.rank)
+    const extra=next(host)
+    if (displaced[0]?.id===winner) {
+      for (const [i,a] of displaced.entries()) {
+        if (i && a.cup && (!cal.c45 || a.source!==league)) continue
+        const following=displaced.slice(i+1).find(b=>!b.cup || cal.c45 && b.source===league)
+        a.id=following?.id??extra
+        a.source=league?.complete?league:undefined
+      }
+    }
+    awards.push({host,id:winner,rank:ids.indexOf(winner),slot:'cl.direct',source:league?.complete?league:undefined})
+  }
+  const routes:Access={}
+  for (const slot of ['cl.Q1','cl.Q2C','cl.Q2L','cl.Q3L','cl.PC','cl.direct','el.Q1','el.Q2',
+    'el.Q3M','el.P','el.direct','co.Q1','co.Q2M','co.PM']) routes[slot]=[]
+  check(new Set(awards.map(a=>a.id)).size===awards.length,'Duplicate European award')
+  for (const {slot,id,source} of awards) {
+    ;(routes[slot]??=[]).push(id)
+    source?.movements.push({club:id,kind:'qualification',entry:slot,target:'UEFA.'+slot.split('.')[0]})
+  }
+  return {routes,scores,eps}
+}

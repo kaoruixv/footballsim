@@ -2,6 +2,7 @@ import { cpSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import release from './src/club/release.json'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -19,6 +20,11 @@ export default defineConfig(({ command }) => {
         name: 'footballsim-release-assets',
         apply: 'build',
         writeBundle({ dir }) {
+          const clubs = 'clubs/' + release.version
+          const data = fileURLToPath(new URL('club-data/' + release.version, import.meta.url))
+          for (const part of ['2026-01-01', '2026-07-01', 'crests', 'real-rosters', 'slices']) {
+            cpSync(resolve(data, part), resolve(dir ?? outDir, clubs, part), { recursive: true })
+          }
           for (const asset of publicAssets) {
             const source = fileURLToPath(new URL('public/' + asset, import.meta.url))
             cpSync(source, resolve(dir ?? outDir, asset), { recursive: true })
@@ -33,6 +39,7 @@ export default defineConfig(({ command }) => {
         },
       },
     ],
+    worker: { format: 'es' },
     build: {
       outDir,
       rollupOptions: {

@@ -82,7 +82,9 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome)"
           npm run test:national:browser
           npm run test:mobile
-          npm run test:5c:public -- --no-private-input
+          npm run test:5c:public
+          node scripts/clubBrowser.mjs
+          node scripts/combinedCalendarBrowser.mjs
       - name: Check that the release leaves the source tree clean
         run: |
           git status --short

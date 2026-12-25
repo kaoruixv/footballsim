@@ -1,0 +1,100 @@
+import {restoreReports} from '../engine/archiveStats';
+import type {CombinedJob} from './combined.worker';
+import type {CalendarView,ClubView} from './calendarView';
+import {list,type Timeline} from './saves';
+
+class LostReply extends Error {}
+
+// Keep each incomplete reply private. A terminated worker can disappear
+// without emitting an error, even after its strict transaction completes.
+function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
+  return new Promise<ClubView>((resolve,reject)=>{
+    signal.throwIfAborted();
+    const worker=new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});
+    let timer:number;
+    let committed=false;
+    let national:Timeline['national'];
+    let calendar:CalendarView|undefined;
+    const editions:NonNullable<Timeline['snapshot']['simulation']>['state']['editions']=[];
+    function close(){
+      clearTimeout(timer);
+      signal.removeEventListener('abort',cancel);
+      stop?.removeEventListener('abort',lost);
+      worker.terminate();
+    }
+    function cancel(){
+      close();
+      reject(new Error('Club simulation was closed.'));
+    }
+    function lost(){
+      close();
+      reject(new LostReply('Calendar communication stopped. Reopen the timeline from Club timelines.'));
+    }
+    function watch(ms:number){
+      clearTimeout(timer);
+      timer=window.setTimeout(lost,ms);
+    }
+    signal.addEventListener('abort',cancel);
+    stop?.addEventListener('abort',lost);
+    // Allow long synchronous simulations. Once storage or streaming starts,
+    // measure silence between replies, never total transfer duration.
+    watch(180000);
+    worker.onerror=lost;
+    worker.onmessageerror=lost;
+    worker.onmessage=({data})=>{
+      if(data.saving){watch(30000);return}
+      if(data.committed)committed=true;
+      watch(4000);
+      if(data.error){
+        if(committed)return lost();
+        close();
+        reject(new Error(data.error));
+      }else if(data.names){
+        if(calendar||job.kind==='workshop')return lost();
+        calendar={names:data.names,editions:[]};
+      }else if(data.competition){
+        if(!calendar)return lost();
+        calendar.editions.push(data.competition);
+      }else if(data.national){
+        if(national||job.kind!=='workshop'||!Array.isArray(data.national.world?.tournaments))return lost();
+        national=data.national;
+      }else if(data.tournament){
+        if(!national)return lost();
+        try{restoreReports(data.reports)}
+        catch{return lost()}
+        national.world.tournaments.push(data.tournament);
+      }else if(data.ongoing){
+        if(!national?.world.ongoingTournaments)return lost();
+        national.world.ongoingTournaments.push(data.ongoing);
+      }else if(data.editions)editions.push(...data.editions);
+      else if(data.timeline){
+        const result:ClubView=data.timeline;
+        const count=national?national.world.tournaments.length+(national.world.ongoingTournaments?.length??0)
+          :calendar?.editions.length;
+        if(!result.snapshot?.simulation||count===undefined||count!==data.competitionCount||editions.length!==data.editionCount)return lost();
+        result.snapshot.simulation.state.editions=editions;
+        if(national)result.national=national;
+        if(calendar)result.calendar=calendar;
+        close();
+        resolve(result);
+      }
+    };
+    try{worker.postMessage(job)}
+    catch{close();reject(new Error('Could not send this timeline to the simulation worker.'))}
+  });
+}
+
+export async function combinedRequest(job:CombinedJob,signal:AbortSignal,stop:AbortSignal){
+  try{return await request(job,signal,stop)}
+  catch(error){
+    if(!(error instanceof LostReply)||job.kind==='open'||job.kind==='workshop')throw error;
+    // Never replay a mutation on an ambiguous outcome. Use the same ID even
+    // for a fork, and read the index after the interrupted transaction settles.
+    const id=job.kind==='create'?job.timeline.id:job.kind==='fork'?job.destination:job.id;
+    const previous=job.kind==='change'?job.revision:0;
+    const saved=(await list()).find(row=>row.id===id);
+    if(!saved||saved.revision<=previous)
+      throw new Error('The calendar update was interrupted. No new revision was found. Retry the action.');
+    return request({kind:'open',id},signal);
+  }
+}

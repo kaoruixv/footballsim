@@ -1,0 +1,602 @@
+import { regionalPairs,italianRound } from './cupDraw'
+import { spanishSeeds } from './specialCups'
+import { international } from './windows'
+import { senior } from './eligibility'
+import { finishOrder, promotion } from './progression'
+import { Calendar, day, editionKey, season, validDate, warning } from './calendar'
+import { resolveSlot, roundRobin, standings, unique, type Outcome } from './formats'
+import { check, shuffle } from './match'
+import type { CupRule, Draw, Edition, LeagueRule, Pack, Pairing } from './types'
+
+export { exchange } from './progression'
+
+export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
+  const rules:Record<string,LeagueRule>={
+    'ENG.1': { calendar: 'winter', size: 20, order: ['gd', 'gf', 'headPoints', 'headAwayGoals'] },
+    'ENG.2': { calendar: 'winter', size: 24, promotion: { to: 'ENG.1', automatic: 2, playoff: year >= 2026 ? 6 : 4 } },
+    'ENG.3': { calendar: 'winter', size: 24, promotion: { to: 'ENG.2', automatic: 2, playoff: 4 } },
+    'ENG.4': { calendar: 'winter', size: 24, promotion: { to: 'ENG.3', automatic: 3, playoff: 4 } },
+    'ENG.5': { calendar: 'winter', size: 24, promotion: { to: 'ENG.4', automatic: 1, playoff: 6, semiLegs: 1 } },
+    'SWE.1': { calendar: 'summer', size: 16 },
+    'SWE.2': { calendar: 'summer', size: 16, promotion: { to: 'SWE.1', automatic: 2, challenge: true } }
+  }
+  if (c4) {
+    for (const tier of [2,3,4]) rules['ENG.'+tier].order=['gd','gf','headPoints','headGd','headGoals','won','awayGoals','discipline']
+    Object.assign(rules['ENG.1'],year===2025?{closes:'05-24'}:{opens:'08-21',closes:'05-30'})
+  }
+  return rules
+}
+
+function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak']) {
+  const historical = new Map<string, number>()
+  for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
+    const k = JSON.stringify([g.home, g.away])
+    historical.set(k, (historical.get(k) ?? 0) + 1)
+  }
+  const rounds = roundRobin(shuffle(ids.slice().sort(), cal.input.seed, editionKey(e) + stage), legs)
+  // With an odd number of meetings the extra home fixture may already
+  // have been played at the other venue (notably FIN.2 and FRO.1).
+  if (legs % 2 && historical.size) {
+    for (const round of rounds.slice(-rounds.length / legs)) for (const g of round) {
+      if ((historical.get(JSON.stringify([g.away, g.home])) ?? 0) > Math.floor(legs / 2))
+        [g.home, g.away] = [g.away, g.home]
+    }
+  }
+  let remaining = rounds.map(r => r.filter(({ home, away }) => {
+    const k = JSON.stringify([home, away])
+    if (!historical.get(k)) return true
+    historical.set(k, historical.get(k)! - 1)
+    return false
+  })).filter(r => r.length)
+  // A recorded venue reversal (e.g. GIB.1 in 2025-26) uses one
+  // remaining meeting. Preserve the actual hosts, dates and results.
+  if (cal.modern && [...historical.values()].some(Boolean)) {
+    remaining = remaining.map(round => round.filter(({home,away}) => {
+      const reverse = JSON.stringify([away,home])
+      const count = historical.get(reverse) ?? 0
+      if (!count) return true
+      historical.set(reverse,count-1)
+      warning(e,'Historical home assignments differ from the balanced fixture list.')
+      return false
+    })).filter(round=>round.length)
+  }
+  check(![...historical.values()].some(Boolean), 'Historical pairing outside format '+editionKey(e))
+  // An incomplete season leaves holes in many matchdays. Pack compatible
+  // games together without scheduling any club twice in one round.
+  const slots: { busy: Set<string>; games: Pairing[] }[] = []
+  for (const g of remaining.flat()) {
+    let slot = slots.find(s => !s.busy.has(g.home) && !s.busy.has(g.away))
+    if (!slot) { slot = { busy: new Set(), games: [] }; slots.push(slot) }
+    slot.busy.add(g.home); slot.busy.add(g.away); slot.games.push(g)
+  }
+  function window(from: string, to: string, offset: number, count: number) {
+    const span = (Date.parse(to) - Date.parse(from)) / 86400000
+    check(!count || span >= count - 1, 'Insufficient matchdays')
+    const available = cal.modern && /^[A-Z]{3}\.1$/.test(e.competition) ?
+      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!international(d,cal.c45)) : undefined
+    for (let i = 0; i < count; i++) {
+      const t = i / Math.max(1,count-1)
+      const date = available?.[Math.floor((available.length-1)*t)] ?? day(from,Math.floor(span*i/Math.max(1,count-1)))
+      for (const g of slots[offset + i].games) cal.game(e, { ...g, date, stage, round: offset + i + 1 })
+    }
+  }
+  if (pause && !historical.size && pause.after < slots.length) {
+    if(cal.c45) cal.pause(e,start.slice(0,5)+pause.last,end.slice(0,5)+pause.resume)
+    window(start, start.slice(0, 5) + pause.last, 0, pause.after)
+    window(end.slice(0, 5) + pause.resume, end, pause.after, slots.length - pause.after)
+  } else window(start, end, 0, slots.length)
+}
+
+export function league(cal: Calendar, code: string, title: string, ids: string[], year: number, rule: LeagueRule, p?: Pack) {
+  const summer = rule.calendar === 'summer', finish = summer ? year : year + 1
+  const label = summer ? String(year) : season(year)
+  const e = cal.open(code, title, label, ids, p)
+  const opening = year + '-' + (rule.opens ?? (summer ? '04-01' : '08-03'))
+  const closed = finish + '-' + (rule.closes ?? (summer ? '11-05' : '05-01'))
+  if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
+  const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
+  const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)
+  if (missing && !wrongSize && rule.provisional) {
+    e.deferred = true
+    warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
+    return e
+  }
+  if (wrongSize || missing) {
+    warning(e, 'Incomplete membership or missing mid-season results. Table and progression unavailable.')
+    return e
+  }
+  if (rule.excludeAnnulled && p?.results.some(r => !r.counts)) {
+    const active = new Set(p.results.filter(r => r.counts).flatMap(r => [r.home, r.away]))
+    const voided = new Set(p.results.filter(r => !r.counts).flatMap(r => [r.home, r.away]))
+    ids = ids.filter(id => !voided.has(id) || active.has(id))
+    warning(e, 'Clubs with only annulled matches are excluded from future fixtures and standings.')
+  }
+  // Known unplayed fixtures consume the same directed pairing quota as
+  // recorded results. Only the residual schedule is generated.
+  if(cal.c45 && p?.scheduled?.length) {
+    const dates=new Set<string>()
+    for(const g of p.scheduled) {
+      for(const id of [g.home,g.away]) {
+        check(!dates.has(g.date+'/'+id),'Duplicate scheduled league booking')
+        dates.add(g.date+'/'+id)
+      }
+      cal.game(e,{...g,stage:'league'},undefined,true)
+    }
+  }
+  const adjustments: Record<string, number> = {}
+  for (const d of p?.deductions ?? []) {
+    validDate(d.knownBy)
+    check(d.knownBy <= cal.input.start && Number.isInteger(d.delta) && !!e.clubs[d.club], 'Invalid deduction')
+    adjustments[d.club] = (adjustments[d.club] ?? 0) + d.delta
+  }
+  if (!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
+  warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
+  const start = opening < cal.input.start ? cal.input.start : opening
+  if (rule.championship === 'periods') {
+    return periodLeague(cal, e, ids, rule, opening, closed, adjustments)
+  }
+  const split = rule.split
+  const cutoff = rule.splitOn ? finish + '-' + rule.splitOn : split ? day(closed, -Math.floor((Date.parse(closed) - Date.parse(start)) / 259200000)) : closed
+  schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
+  const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
+  e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e))
+  if (e.fixtures.some(f => !f.score)) return e
+  if (split) {
+    check(split.sizes.every(n => Number.isInteger(n) && n >= 2) && split.sizes.reduce((a, b) => a + b, 0) === ids.length, 'Bad split')
+    if (split.positions) check(split.positions.length===split.sizes.length &&
+      split.positions.every((g,i)=>g.length===split.sizes[i] && g.every(r=>Number.isInteger(r)&&r>=1&&r<=ids.length)) &&
+      new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
+    let offset = 0
+    e.splits = []
+    e.table = split.sizes.flatMap((size, i) => {
+      const group = split.positions?.[i]?.map(rank=>e.table![rank-1]) ?? e.table!.slice(offset, offset + size)
+      offset += size
+      const members = group.map(r => r.club), stage = 'split-' + (i + 1)
+      e.splits!.push(members)
+      const legs = Array.isArray(split.legs) ? split.legs[i] : split.legs
+      const policy = Array.isArray(split.carry) ? split.carry[i] : split.carry
+      check(Number.isInteger(legs) && legs >= 0 && !!policy, 'Invalid split group')
+      const splitStart=day(cutoff,split.chanceLiga?6:4)
+      if (split.knockout === i) {
+        check(size === 4, 'Expected four clubs in placement bracket')
+        const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
+        if (!winners) return group
+        if(split.chanceLiga) winners.sort((a,b)=>members.indexOf(a)-members.indexOf(b))
+        const result = cal.tie(e, stage + '-final', winners[1], winners[0], day(splitStart,14), 2)
+        if (!result) return group
+        return [result.winner, result.loser, ...members.filter(id => !winners.includes(id))]
+          .map((id, j) => ({ ...group.find(r => r.club === id)!, rank: offset - size + j + 1 }))
+      }
+      const rankingHere = { ...ranking }
+      if(split.chanceLiga) {
+        check(size===6 && legs===1,'Invalid Czech split')
+        // Both groups use the same relative seeding. First three host
+        // three matches. Head-to-heads use the regular season alone.
+        const draw=['243561','453612','561423','516234','132546']
+        draw.forEach((pairs,i)=>{
+          for(let j=0;j<6;j+=2) cal.game(e,{stage,round:i+1,date:day(splitStart,7*i),
+            home:members[Number(pairs[j])-1],away:members[Number(pairs[j+1])-1]})
+        })
+        rankingHere.order=['coefficient','headPoints','headGd','headGoals','gd','gf','discipline']
+        rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,r.points]))
+        rankingHere.priorHeadOnly=true
+      } else if (legs) schedule(cal,e,members,legs,stage,splitStart,closed)
+      if (split.regularRank) {
+        rankingHere.order=['coefficient']
+        rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,-r.rank]))
+      }
+      if (cal.modern && policy!=='full')
+        warning(e,'Split points include the carry adjustment. Played and goal totals include the regular season.')
+      const prior = policy === 'reset' ? [] : e.fixtures.filter(g =>
+        g.stage === 'league' && members.includes(g.home) && members.includes(g.away))
+      const carry = policy === 'reset' ? [] : group.map(r => ({ ...r }))
+      if (policy === 'meetings-half') {
+        const mutual = standings(members, prior, {}, ranking, cal.input.seed, editionKey(e))
+        for (const row of carry) row.points = mutual.find(r => r.club === row.club)!.points
+      }
+      if (policy === 'half' || policy === 'floor' || policy === 'meetings-half') {
+        rankingHere.order = ['rounding', ...(rankingHere.order ?? ['gd', 'gf'] as const)]
+        rankingHere.rounding = {}
+        for (const row of carry) {
+          const half = row.points / 2
+          row.points = policy === 'floor' ? Math.floor(half) : Math.ceil(half)
+          if (cal.modern) row.adjustment=row.points-3*row.won-row.drawn
+          rankingHere.rounding[row.club] = half - row.points
+        }
+      }
+      return standings(members, e.fixtures.filter(g => g.stage === stage), {}, rankingHere, cal.input.seed, editionKey(e), carry, prior)
+        .map(row => ({ ...row, rank: offset - size + row.rank }))
+    })
+    if (e.fixtures.some(f => !f.score)) return e
+  }
+  if (!finishOrder(cal, e, rule, day(closed, 4))) return e
+  e.champion = e.table[0].club
+  e.complete = promotion(cal, e, rule, day(closed, 4))
+  return e
+}
+
+// Two independent single-round seasons, each with a top/bottom split.
+// Preserve both tables and use only league games in the aggregate records.
+function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule,
+  opening: string, closed: string, adjustments: Record<string, number>) {
+  const year = Number(opening.slice(0, 4))
+  const key = editionKey(e)
+  const ranking = { ...rule, ...cal.input.options.rankings?.[e.competition] }
+  e.periods = []
+  for (const [stage, start, stop, end] of [
+    ['opening', opening, year + '-11-01', year + '-12-22'],
+    ['closing', (year+1) + '-01-05', (year+1) + '-03-17', closed]
+  ]) {
+    schedule(cal, e, ids, 1, stage, start, stop)
+    const games = e.fixtures.filter(f => f.stage === stage)
+    const table = standings(ids, games, stage === 'opening' ? adjustments : {}, ranking, cal.input.seed, key + stage)
+    e.table = table
+    if (games.some(g => !g.score)) return e
+    e.table = [0, 6].flatMap(offset => {
+      const group = table.slice(offset, offset + 6), members = group.map(r => r.club)
+      const name = stage + (offset ? '-bottom' : '-top')
+      schedule(cal, e, members, 1, name, day(stop, 5), end)
+      return standings(members, e.fixtures.filter(g => g.stage === name), {}, ranking, cal.input.seed, key + name, group, games)
+        .map(r => ({ ...r, rank: offset + r.rank }))
+    })
+    if (e.fixtures.some(g => !g.score)) return e
+    e.periods.push(e.table)
+  }
+  const total = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, key)
+  const [first, second] = e.periods.map(rows => rows.map(r => r.club))
+  const [a, b] = first, [c, d] = second
+  const top = new Set([a, b, c, d])
+  const ordered = total.map(r => r.club)
+  const bottom = first.slice(-2), other = second.slice(-2)
+  const relegated = bottom.filter(id => other.includes(id))
+  const candidates = [...new Set([...bottom, ...other])].filter(id => !top.has(id) && !relegated.includes(id))
+  const date = day(closed, 5)
+  const malta = cal.c455 && e.competition === 'MLT.1'
+  // MFA 7(I)D(c). Only the two unsplit rounds count for unassigned places.
+  // Keep all 32 league matches in the displayed statistical records.
+  const regular = malta ? standings(ids, e.fixtures.filter(f => f.stage === 'opening' || f.stage === 'closing'),
+    adjustments, ranking, cal.input.seed, key).map(row => row.club) : ordered
+  const survivors: string[] = []
+  if (malta && relegated.length === 1) {
+    // D(b)(ii). The repeat finisher is always 12th, even with a bye.
+    if (candidates.length === 2) {
+      const result = cal.tie(e, 'relegation-2', candidates[0], candidates[1], date, 1, true)
+      if (!result) return e
+      survivors.push(result.winner)
+      relegated.unshift(result.loser)
+    } else if (candidates.length === 1) {
+      relegated.unshift(candidates[0])
+    } else {
+      // Both opponents are protected. D(b)(ii) names no replacement.
+      // Project the last unassigned club under D(c) pending a ruling.
+      warning(e, 'Too few eligible relegation candidates. Both opponents protected. Using pre-split order pending Malta FA ruling.')
+      relegated.unshift(regular.filter(id => !top.has(id) && !relegated.includes(id)).at(-1)!)
+    }
+  } else if (malta && !relegated.length && candidates.length < 4) {
+    // D(b)(iii). Protection in a four-club field replaces both playoffs.
+    const eligible = regular.filter(id => candidates.includes(id))
+    if (eligible.length < 2) {
+      warning(e, 'Too few eligible relegation candidates. Using pre-split order pending Malta FA ruling.')
+      eligible.unshift(...regular.filter(id => !top.has(id) && !eligible.includes(id)).slice(eligible.length - 2))
+    }
+    relegated.push(...eligible.slice(-2))
+  } else {
+    // The bye and fallback logic here is for legacy draws. In C4.5.5
+    // Malta reaches this branch with zero or four unprotected candidates.
+    const places = 2 - relegated.length
+    if (candidates.length < places) {
+      warning(e, 'Too few eligible relegation candidates. Remaining places use aggregate order.')
+      for (const id of ordered.slice().reverse()) {
+        if (candidates.length === places) break
+        if (!top.has(id) && !relegated.includes(id) && !candidates.includes(id)) candidates.push(id)
+      }
+    }
+    while (candidates.length < 2 * (2 - relegated.length)) relegated.push(candidates.shift()!)
+    while (candidates.length) {
+      const result = cal.tie(e, 'relegation-' + (relegated.length+1), candidates.shift()!, candidates.pop()!, date, 1, true)
+      if (!result) return e
+      if (malta) survivors.push(result.winner)
+      relegated.push(result.loser)
+    }
+    if (malta) {
+      // Within each pair include split games only for two Bottom 6 regulars.
+      for (const pair of [survivors, relegated]) {
+        const order = pair.every(id => first.indexOf(id) >= 6 && second.indexOf(id) >= 6) ? ordered : regular
+        pair.sort((x,y) => order.indexOf(x) - order.indexOf(y))
+      }
+    }
+  }
+  let leaders: string[]
+  if (a === c) leaders = [a, ...ordered.filter(id => id === b || id === d)]
+  else {
+    let finalists = [a, c]
+    if (top.size === 4) {
+      const winners = cal.round(e, 'title-SF', [{ home:a, away:d }, { home:c, away:b }], date, 1, true)
+      if (!winners) return e
+      finalists = winners
+    } else if (top.size === 3 && b !== d) {
+      const bye = a === d ? a : c
+      const [h, v] = [...top].filter(id => id !== bye)
+      const semi = cal.tie(e, 'title-SF', h, v, date, 1, true)
+      if (!semi) return e
+      finalists = [bye, semi.winner]
+    }
+    const final = cal.tie(e, 'title-final', finalists[0], finalists[1], day(date, 7), 1, true)
+    if (!final) return e
+    leaders = [final.winner, final.loser, ...ordered.filter(id => top.has(id) && !finalists.includes(id))]
+  }
+  const middle = regular.filter(id => !leaders.includes(id) && !relegated.includes(id) && !survivors.includes(id))
+  e.table = unique([...leaders, ...middle, ...survivors, ...relegated]).map((club, i) => ({ ...total.find(r => r.club === club)!, rank: i+1 }))
+  e.complete = true
+  e.champion = leaders[0]
+  return e
+}
+
+export function pairs(ids: string[]): Pairing[] {
+  check(ids.length % 2 === 0, 'Odd draw')
+  return ids.slice(0, ids.length / 2).map((home, i) => ({ home, away: ids[ids.length - 1 - i] }))
+}
+
+export function cup(cal: Calendar, code: string, title: string, year: number, leagues: Map<string, Edition>, p?: Pack, european = new Set<string>()) {
+  const modern=cal.modern
+  const fa = code === 'ENG.FA', winter = year + 1
+  const division = (tier: number) => leagues.get('ENG.' + tier)?.table?.map(r => r.club).sort() ?? []
+  const eligible = [1, 2, 3, 4, ...(fa ? [5] : [])].flatMap(division)
+  const nonLeague=(tier:number)=>[...leagues.entries()].filter(([id])=>id.startsWith('ENG.'+tier+'.'))
+    .flatMap(([,g])=>g.table?.map(r=>r.club)??[]).sort()
+  const qualifying=modern && fa && !p?.ties?.length && division(5).length===24 && nonLeague(6).length===48
+  if (qualifying) eligible.push(...nonLeague(6),...nonLeague(7),...nonLeague(8))
+  const e = cal.open(code, title, season(year), p?.ties?.length ? Object.keys(p.clubs) : eligible, p)
+  const draw = (ids: string[], stage: string) => shuffle(unique(ids).slice().sort(), cal.input.seed, editionKey(e) + stage)
+  const section=(ids:string[])=>cal.c45 && (!fa || cal.input.options.cupRegions || cal.input.options.regions)
+    ?regionalPairs(cal,ids,!fa):pairs(ids)
+  if(cal.c45 && !fa && !Array.isArray(p?.ties?.[0]))
+    warning(e,'Generated early League Cup sections use approximate north and south assignments.')
+  let pool: string[] = []
+  if (p?.ties?.length && Array.isArray(p.ties[0])) {
+    check(p.ties.length === (fa ? 32 : 2), 'Incomplete opening cup draw')
+    const stage = p.round ?? (fa ? 'R3' : 'SF')
+    const games = (p.ties as string[][]).map(([home, away]) => ({ home, away }))
+    const winners = cal.round(e, stage, games, winter + (fa ? '-01-10' : '-01-13'), p.legs ?? (fa ? 1 : 2))
+    if (!winners) return e
+    pool = winners
+  } else if (p?.ties?.length) {
+    const ties = p.ties as Draw[], outcomes = new Map<string, Outcome>()
+    check(ties.length === 37 && new Set(ties.map(t => t.id)).size === 37, 'Incomplete League Cup draw')
+    for (const stage of ['PRE', 'R1']) {
+      const games = ties.filter(t => t.round === stage).sort((a, b) => a.id < b.id ? -1 : 1)
+      const used: string[] = []
+      for (const t of games) {
+        const h = resolveSlot(t.first, outcomes), a = resolveSlot(t.second, outcomes)
+        used.push(h, a)
+        const result = cal.tie(e, stage, h, a, year + (stage === 'PRE' ? '-08-01' : modern?'-08-08':'-08-11'), 1, false, t.id, undefined, true)
+        if (result) outcomes.set(t.id, result)
+      }
+      unique(used, stage)
+      if (!games.every(g => outcomes.has(g.id))) return e
+      if (stage === 'R1') pool = games.map(g => outcomes.get(g.id)!.winner)
+    }
+    if (!division(1).length) { warning(e, 'Missing Premier League entrants.'); return e }
+    pool.push(...division(1))
+  } else {
+    if (eligible.length < 2) { warning(e, 'No cup field available.'); return e }
+    warning(e, 'Generated domestic cup field from available divisions only.')
+    pool = eligible
+    if (!fa && pool.length === 92) {
+      let early = draw(pool.slice(20), 'R1')
+      const exempt=division(1).filter(id=>european.has(id)).length
+      // R3 must comprise 32 clubs, including all European byes.
+      const target=modern && exempt ? 44-exempt : 36
+      if (target<36) {
+        const number=2*(72-target*2)
+        const low=division(4)
+        const previous=cal.editions.find(g=>g.competition==='ENG.4'&&g.season===season(year-1))
+        const ranked=previous?.table?.map(r=>r.club)??[]
+        const prelim=low.sort((a,b)=>(ranked.includes(b)?ranked.indexOf(b):99)-(ranked.includes(a)?ranked.indexOf(a):99)).slice(0,number)
+        const results=cal.round(e,'PRE',pairs(draw(prelim,'PRE')),year+'-08-01',1,false,true)
+        if (!results) return e
+        early=draw([...early.filter(id=>!prelim.includes(id)),...results],'R1')
+      }
+      const n=2*(early.length-target)
+      const winners = cal.round(e, 'R1', section(early.slice(0,n)), year + '-08-12', 1, false, true)
+      if (!winners) return e
+      pool = [...winners, ...early.slice(n), ...division(1)]
+    }
+    if (qualifying) {
+      // Replays end with fourth qualifying. Trim a partial pyramid by
+      // drawing only the ties needed to supply 32 non-league qualifiers.
+      let field=nonLeague(8)
+      const rounds:[string,string,number][]=[
+        ['preliminary','08-22',cal.c45?136:104],['Q1','09-05',112],['Q2','09-19',80],['Q3','10-03',40],['Q4','10-17',32]
+      ]
+      for (const [stage,md,target] of rounds) {
+        if (stage==='Q1') field.push(...nonLeague(7))
+        if (stage==='Q2') field.push(...nonLeague(6))
+        if (stage==='Q4') field.push(...division(5))
+        const count=Math.max(0,field.length-target)
+        if (!count) continue
+        const entrants=draw(field,stage)
+        const date=year+'-'+md
+        const winners=section(entrants.slice(0,count*2)).map(pair=>{
+          const match=cal.game(e,{...pair,date,stage})
+          if (!match.score) return
+          if (match.score.hg===match.score.ag)
+            return cal.tie(e,stage+'-replay',pair.away,pair.home,day(cal.c45?match.date:date,4))?.winner
+          match.winner=match.score.hg>match.score.ag?pair.home:pair.away
+          return match.winner
+        })
+        if (winners.some(id=>!id)) return e
+        field=[...entrants.slice(2*count),...winners as string[]]
+      }
+      pool=[...[1,2,3,4].flatMap(division),...field]
+    }
+    if (fa && pool.length > 64) {
+      // Only selected divisions enter. Reduce to the December/January
+      // bracket size before inserting clubs with third-round byes.
+      const late = [...division(1), ...division(2)]
+      const target = 64 - late.length
+      pool = pool.slice(late.length)
+      if (pool.length > 2 * target) {
+        const entrants = draw(pool, 'R1')
+        const n = 2 * (pool.length - 2 * target)
+        const winners = cal.round(e, 'R1', pairs(entrants.slice(0, n)), year + (modern?'-11-07':'-11-01'))
+        if (!winners) return e
+        pool = [...entrants.slice(n), ...winners]
+      }
+      const entrants = draw(pool, 'R2')
+      const n = 2 * (pool.length - target)
+      const winners = cal.round(e, 'R2', pairs(entrants.slice(0, n)), year + (modern?'-12-05':'-12-01'))
+      if (!winners) return e
+      pool = [...entrants.slice(n), ...winners, ...late]
+    }
+  }
+  const dates = fa && modern && year>=2026 ? ['01-09','02-13','03-06','04-03','04-24','05-22'] : fa ? ['01-10', '02-08', '03-05', '04-04', '04-25', '05-23'] : ['08-12', '08-26', '09-23', '10-28', '12-16', '01-13', '03-21']
+  while (pool.length > 1) {
+    const depth = Math.ceil(Math.log2(pool.length))
+    const stage = depth === 1 ? 'final' : depth === 2 ? 'SF' : depth === 3 ? 'QF' : 'last-' + 2 ** depth
+    const d = dates[dates.length - depth]
+    check(d, 'Cup too large')
+    const n = 2 * (pool.length - 2 ** (depth - 1))
+    // Give byes to this season's European entrants first.
+    const byes = !fa && depth === 6 ? division(1).filter(id => pool.includes(id) && european.has(id)).slice(0, pool.length - n) : []
+    const entrants = [...draw(pool.filter(id => !byes.includes(id)), stage), ...byes]
+    if (modern && !fa && depth===6 && byes.length<pool.length-n) {
+      // Fill remaining byes with first-round survivors before new entrants.
+      entrants.sort((a,b)=>Number(byes.includes(a))-Number(byes.includes(b)) ||
+        Number(division(1).includes(b))-Number(division(1).includes(a)))
+    }
+    // EFL 2026/27 semifinal return week follows both January UEFA
+    // matchdays. A seven-day interval would consume the first of them.
+    const returnDate=cal.c452 && !fa && depth===2 && year>=2026
+      ? winter+'-02-03' : undefined
+    const winners = cal.round(e, stage, (!fa && depth===6 ? section : pairs)(entrants.slice(0, n)), (fa || depth <= 2 ? winter : year) + '-' + d,
+      !fa && depth === 2 ? 2 : 1, depth === 1 || fa && depth === 2, !fa && depth > 2, returnDate)
+    if (!winners) return e
+    pool = [...entrants.slice(n), ...winners]
+  }
+  check(pool.length === 1, 'Empty cup')
+  e.champion = pool[0]; e.complete = true
+  return e
+}
+
+// A reusable knockout definition for other associations. The first draw
+// trims to a power of two. Later rounds always use the surviving field.
+export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
+  previous = new Map<string, Edition>()) {
+  const first = year === Number(p.season.slice(0, 4))
+  const summer = rule.calendar === 'summer'
+  const host = p.competition.split('.')[0]
+  const eligible = (code: string, source: Map<string, Edition>) =>
+    source.get(code)?.table?.map(r => r.club).filter(id => !rule.generated ||
+      senior(cal.clubs[id],cal.modern,cal.c453) &&
+      !(cal.modern && cal.input.options.reserveParents?.[id]) &&
+      cal.clubs[id].association === host) ?? []
+  const from = rule.generated && !rule.from ? [...leagues.keys()].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
+  let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
+  const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
+  if (rule.previousTop && from) {
+    // Coppa Italia §2(c). Lega Pro can nominate extra Serie C clubs to
+    // complete the 44 when Serie A/B places are unavailable. Only count
+    // vacancies in loaded divisions, preserving partial and custom fields.
+    const replenish=cal.c454 && p.competition==='ITA.Cup' && rule.generated &&
+      rule.draw==='bracket' && rule.previousTop.join(',')==='20,20,4'
+    let vacancies=0
+    ids = rule.previousTop.flatMap((quota, i) => {
+      const limit=quota+(i===2?vacancies:0)
+      const codes = from.filter(code => Number(code.split('.')[1]) === i + 1)
+      const groups = codes.map(code => {
+        const pool=eligible(code,leagues).filter(id=>!replenish || !excluded?.includes(id))
+        const current=shuffle(pool.sort(),cal.input.seed,code+year+'/entrants')
+        if (rule.draw!=='bracket') return previous.get(code)?.complete?eligible(code,previous):current
+        // Coppa Italia admits this season's A and B plus four C clubs.
+        // Prior placings determine seeding, not membership.
+        const ranking=from.flatMap(c=>previous.get(c)?.complete?eligible(c,previous):[])
+        const holder=previous.get(p.competition)?.champion
+        const rank=(id:string)=>id===holder?-1:ranking.includes(id)?ranking.indexOf(id):Infinity
+        return current.sort((a,b)=>rank(a)-rank(b))
+      })
+      // Interleave parallel group finishers before applying a tier quota.
+      const selected=Array.from({ length: limit }, (_, rank) => groups.flatMap(g => g.slice(rank, rank + 1))).flat().slice(0, limit)
+      if(replenish && i<2 && codes.length===1 && leagues.get(codes[0])?.table?.length===quota)
+        vacancies+=quota-selected.length
+      return selected
+    })
+  }
+  if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril')
+  const e = cal.open(p.competition, p.title, summer ? String(year) : season(year), ids)
+  if (rule.generated) {
+    warning(e, 'Partial cup. Generated draw, byes and dates from available senior divisions. Regional and preliminary qualifying omitted.')
+    if (first && (summer ? cal.input.start.endsWith('07-01') : cal.input.start.endsWith('01-01'))) {
+      e.deferred = true
+      warning(e, 'Opening draw unavailable. The first simulated cup starts next season.')
+      return e
+    }
+  }
+  if ((!rule.generated && from?.some(code => !leagues.get(code)?.table)) || ids.length < 2) {
+    warning(e, 'Incomplete entrant list. Knockout bracket unavailable.')
+    return e
+  }
+  const entry=rule.late?.round??16
+  let late=rule.byesToLast16 && ids.length>16 ? ids.slice(0,rule.byesToLast16) : []
+  const tiers=new Map<string,number>()
+  for (const code of from??[]) for (const id of eligible(code,leagues)) tiers.set(id,Number(code.split('.')[1]))
+  if (rule.late && ids.length>entry) {
+    const entitled=rule.late.source==='super'?spanishSeeds(cal,year,leagues,previous):eligible(host+'.1',leagues)
+    late=entitled.filter(id=>ids.includes(id))
+  }
+  const entryDepth=Math.log2(entry)
+  const depth=late.length ? entryDepth+Math.ceil(Math.log2((ids.length-late.length)/(entry-late.length))) : Math.ceil(Math.log2(ids.length))
+  const rounds = rule.generated ? rule.rounds.slice(-depth) : rule.rounds
+  check(rounds.length === depth, 'Provide a round definition for each knockout stage ' + p.competition + ' ' + ids.length)
+  const fixed=cal.c45 && rule.draw==='bracket' && ids.length===44
+  const slots=new Map(ids.map((id,i)=>[id,i]))
+  let field = ids.filter(id=>!late.includes(id))
+  let earliest = year + (summer ? '-01-01' : '-07-01')
+  for (const [index, round] of rounds.entries()) {
+    const date = (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
+    validDate(date)
+    check(cal.modern || date >= earliest, 'Cup rounds overlap')
+    if (first && date < cal.input.start) {
+      warning(e, 'Earlier cup results unavailable. Progression withheld.')
+      return e
+    }
+    const remaining = depth - index
+    if (remaining===entryDepth) field.push(...late)
+    const target=remaining>entryDepth && late.length ? (entry-late.length)*2**(remaining-entryDepth-1) : 2**(remaining-1)
+    const n = 2 * (field.length - target)
+    const stage = field.length === 2 ? 'final' : 'round-' + (index + 1)
+    if(fixed) {
+      const {byes,games}=italianRound(ids,field,slots,n)
+      const winners=cal.round(e,stage,games,date,round.legs,round.neutral,round.directKicks)
+      if(!winners) return e
+      games.forEach(({home,away},i)=>slots.set(winners[i],Math.min(slots.get(home)!,slots.get(away)!)))
+      field=[...byes,...winners]
+      continue
+    }
+    const draw = index === 0 && rule.byesToLast16 && late.length ? field.slice(-n) : field
+    const entrants = shuffle(draw.slice().sort(), cal.input.seed, editionKey(e) + '/' + index)
+    if (draw !== field) entrants.push(...field.slice(0, -n))
+    const tier=(id:string)=>tiers.get(id)??3
+    const classOf=(id:string)=>rule.draw==='pots' ? Number(index===0?ids.indexOf(id)>=32:tier(id)>2) :
+      rule.draw==='bracket' ? ids.indexOf(id) : tier(id)-(late.includes(id)?1:0)
+    // First two German rounds separate the two pots until one empties.
+    // In Spain the Supercopa entrants face the lowest available tier.
+    if (rule.draw && (rule.draw!=='pots'||index<2) && (rule.draw!=='tier'||remaining>=5))
+      entrants.sort((a,b)=>classOf(b)-classOf(a))
+    const matches=cal.c45 && cal.input.options.cupRegions && !rule.draw && remaining>=6 ?
+      regionalPairs(cal,entrants.slice(0,n),false) : pairs(entrants.slice(0,n))
+    for (const g of matches) {
+      if ((rule.minHostGap && tier(g.away)-tier(g.home)>=rule.minHostGap) ||
+          (rule.draw==='bracket' && round.legs===1 && ids.indexOf(g.home)>ids.indexOf(g.away)) ||
+          (rule.draw==='pots' && index>0 && tier(g.away)>2 && tier(g.home)<=2) ||
+          (rule.draw==='tier' && tier(g.away)>tier(g.home))) [g.home,g.away]=[g.away,g.home]
+    }
+    const winners = cal.round(e, stage, matches, date, round.legs, round.neutral, round.directKicks)
+    if (!winners) return e
+    earliest = day(e.fixtures.reduce((max, f) => max > f.date ? max : f.date, date), 1)
+    field = [...entrants.slice(n), ...winners]
+  }
+  e.complete = true
+  e.champion = field[0]
+  return e
+}

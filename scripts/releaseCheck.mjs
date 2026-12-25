@@ -1,11 +1,13 @@
 // Run after the public build, including on a checkout with private data present.
 import assert from 'node:assert/strict';
-import {existsSync,readdirSync,readFileSync,statSync} from 'node:fs';
+import release from '../src/club/release.json' with {type:'json'};
+import {readdirSync,readFileSync,statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 
 const dir=process.argv[2]??'dist';
-const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html','national-rosters.txt'];
+const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','flags','index.html','national-rosters.txt'];
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
 let files=0,bytes=0;
 function walk(path){
@@ -14,29 +16,43 @@ function walk(path){
     if(item.isDirectory()) walk(name);
     else {
       assert(item.isFile(),'Unexpected package entry '+name);
-      assert(item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
+      assert(name.startsWith(join(dir,'clubs')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
       files++;
       bytes+=statSync(name).size;
     }
   }
 }
 walk(dir);
-assert(!existsSync(join(dir,'clubs')));
+assert.deepEqual(readdirSync(join(dir,'clubs')),[release.version]);
+const root=join(dir,'clubs',release.version);
+assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','crests','real-rosters','slices']);
+const sha256=data=>createHash('sha256').update(data).digest();
+for(const [folder,expected] of Object.entries(release.sha256)){
+  const path=join(root,folder);
+  const digest=createHash('sha256');
+  for(const name of readdirSync(path,{recursive:true}).sort()){
+    const file=join(path,name);
+    if(statSync(file).isFile())digest.update(name).update('\0').update(sha256(readFileSync(file)));
+  }
+  assert.equal(digest.digest('hex'),expected,folder+' release checksum');
+}
+for(const start of ['2026-01-01','2026-07-01']){
+  const roster=readFileSync(join(root,'real-rosters',start+'.json'));
+  assert.equal(sha256(roster).toString('hex'),release.rosters[release.version][start]);
+  const index=JSON.parse(readFileSync(join(root,start,'index.json')));
+  assert.equal(index.start,start);
+  for(const {competition} of index.competitions){
+    assert(statSync(join(root,start,'core',competition+'.json')).size>0);
+  }
+}
 const assets=readdirSync(join(dir,'assets'));
 const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   const contents=readFileSync(join(dir,'assets',f));
   return {file:f,bytes:contents.length,gzip:gzipSync(contents).length};
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));
-assert(!chunks.some(x=>/^(ClubApp|Competition)-/.test(x.file)), 'Public build includes club UI chunks');
-assert.deepEqual(chunks.filter(x=>x.file.includes('.worker-')).map(x=>x.file.split('.worker-')[0]),['timeline']);
-for(const source of ['src/club','src/engine/club','src/engine/combinedNational.ts']){
-  assert(!existsSync(source),'Private source in release: '+source);
-}
-for(const {file} of chunks){
-  const js=readFileSync(join(dir,'assets',file),'utf8');
-  assert(!/projection\.worker|combined\.worker|chronicle_pitch_clubs_enabled|Enable club mode|Club \+ National|\/clubs\/|club-c45|Club timeline/i.test(js),file+' contains a private mode');
-}
+assert(chunks.some(x=>x.file.startsWith('ClubApp-')));
+assert.deepEqual(chunks.filter(x=>x.file.includes('.worker-')).map(x=>x.file.split('.worker-')[0]).sort(),['combined','projection','timeline']);
 const html=readFileSync(join(dir,'index.html'),'utf8');
 const entry=[...html.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map(m=>m[1]);
 assert(entry.length>1 && entry.every(f=>assets.includes(f)));

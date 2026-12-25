@@ -1,0 +1,215 @@
+import {reviewNationalHistory} from '../save/nationalIdentities';
+import {combinedCompetition, starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
+import {begin, editPreview, engine, requiredBackground, type Snapshot} from './bridge';
+import {type ClubDatabase, check, databaseVersion, rosterDatabase, supportsDatabase, validDate, validScore, validatePack} from './database';
+import type {RealRosters} from '../engine/club/realRosters';
+import type {CombinedNational} from '../engine/combinedNational';
+
+export type Summary = {
+  id:string; name:string; start:Start; date:string; seed:number; revision:number;
+  parent?:{id:string; revision:number}; settings:Settings; saved:number;
+  combinedStart?:string;
+};
+export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational; eloPolicy?:'half-year-v1'};
+
+export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy']):Timeline {
+  const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
+    name:name.trim(), start, date:start, revision:0, saved:0, seed,
+    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{})};
+  validate(timeline);
+  return timeline;
+}
+
+export function branch(source:Timeline, name:string):Timeline {
+  return branchFromRead(structuredClone(source), name, crypto.randomUUID());
+}
+
+// The worker's IndexedDB read is already detached from both the parent
+// record and the UI. Transfer that single-use copy directly to the child.
+export function branchFromRead(source:Timeline, name:string, destination:string):Timeline {
+  check(name.trim() && name.trim().length<=64,'Enter a branch name of up to 64 characters.');
+  return {...source, id:destination, name:name.trim(), saved:0, revision:0,
+    parent:{id:source.id,revision:source.revision}};
+}
+
+export function validate(t:Timeline) {
+  check(t.kind==='club' && t.schema===1 && supportsDatabase(t.database) && starts.includes(t.start),
+    'Unsupported club save or database version.');
+  check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
+    && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
+  check(t.eloPolicy===undefined||t.eloPolicy==='half-year-v1','Unsupported club Elo policy.');
+  const {packs,edits,simulation} = t.snapshot;
+  if(t.combinedStart!==undefined){
+    check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
+      catalogueForDate(t.combinedStart)===t.start && t.date<=lastCombinedDate && simulation && t.national,
+      'Invalid shared timeline date.');
+    const year=Number(t.date.slice(0,4));
+    check(t.national.calendarYear===year && t.national.world?.currentYear===year,'National calendar is out of sync.');
+    check(t.national.qualificationDrawPolicy===undefined||t.national.qualificationDrawPolicy==='seeded-v1','Unsupported national qualification policy.');
+  } else check(!t.national,'Unexpected national calendar.');
+  const keys = new Set(Object.keys(t.settings));
+  check(keys.size && keys.size===packs.length);
+  const editable = new Set<string>();
+  for (const p of packs) {
+    check(keys.delete(p.competition) && ['background','detailed'].includes(t.settings[p.competition]));
+    validatePack(p,t.start,p.competition);
+    for (const r of p.results) if (r.counts) editable.add(matchId(seasonId(p.competition,p.season),r.id));
+  }
+  for (const [id,score] of Object.entries(edits)) check(editable.has(id) && validScore(score));
+  if (simulation) {
+    check(!Object.keys(edits).length,'Unexpected preview edits after simulation began.');
+    check(simulation.state.version===simulation.version,'This timeline needs its matching club engine.');
+    engine.validate(simulation.state,t.start,t.settings);
+    const input=simulation.state;
+    check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
+    check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
+    check(t.date===engine.date(simulation.state));
+  } else check(t.date===t.start);
+}
+
+// Load only at the original start and leave the preview intact on error.
+// Simulations never depend on database files after this transaction.
+export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
+  check(!t.snapshot.simulation,'Simulation already started.');
+  const missing=requiredBackground(t.settings,t.start);
+  const settings={...t.settings,...missing};
+  const strict=realOnly&&rosterDatabase(t.database);
+  if(strict)check(db.realRosters,'Real roster index unavailable');
+  const selected=t.snapshot.packs.filter(p=>p.source!=='simulation');
+  const simple=!Object.keys(missing).length&&t.database===databaseVersion;
+  const continental=['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]);
+  const keys=simple&&selected.length&&!continental&&selected.length<=8?selected.map(p=>p.competition)
+    :simple&&selected.every(p=>combinedCompetition(p))?['combined']:undefined;
+  const [extra,reserve,source]=await Promise.all([
+    Object.keys(missing).length ? db.load(t.start,missing,t.database) : [],
+    db.reserve(t.start,settings,t.database),
+    strict?db.realRosters!(t.start,t.database,keys):undefined
+  ]);
+  const packs=[...t.snapshot.packs,...extra];
+  let realRosters:RealRosters|undefined;
+  if(source){
+    const ids=new Set([...packs.flatMap(p=>Object.keys(p.clubs)),...reserve.map(c=>c.id)]);
+    realRosters=Object.fromEntries(Object.entries(source).filter(([id])=>ids.has(id)));
+  }
+  return {timeline:{...t,settings,snapshot:{...t.snapshot,packs}},reserve,realRosters};
+}
+
+export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>,realOnly=false):Promise<Timeline> {
+  const {timeline,reserve,realRosters}=await prepareSimulation(t,db,realOnly);
+  return change(timeline,{type:'begin',reserve,realRosters});
+}
+
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters} | {type:'level';competition:string;level:Level}):Timeline {
+  let {snapshot,settings,date}=t;
+  if ('competition' in action) check(Object.hasOwn(settings,action.competition));
+  if (action.type==='level') {
+    check(action.level==='background'||action.level==='detailed','Unknown simulation level.');
+    settings={...settings,[action.competition]:action.level};
+  } else if (action.type==='begin') {
+    const adaptive=t.database==='c0-17'||t.database===databaseVersion;
+    snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
+      adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
+      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined);
+  } else if (snapshot.simulation) {
+    check(snapshot.simulation.state.version===snapshot.simulation.version);
+    const state=engine.apply(snapshot.simulation.state,action,settings);
+    snapshot={...snapshot,simulation:{version:state.version,state}};
+    date=engine.date(state);
+  } else {
+    check(action.type==='edit','Start the competition engine first.');
+    const pack=snapshot.packs.find(p=>p.competition===action.competition)!;
+    snapshot=editPreview(snapshot,pack,action.match,action.score);
+  }
+  return {...t,date,settings,snapshot};
+}
+
+// Keep the picker cheap even for a long history. Both stores commit atomically.
+// A stale tab must never overwrite a later save or silently re-create a timeline.
+function open() {
+  return new Promise<IDBDatabase>((resolve,reject)=>{
+    const req=indexedDB.open('chronicle_pitch_clubs',1);
+    req.onupgradeneeded=()=>{
+      req.result.createObjectStore('list',{keyPath:'id'});
+      req.result.createObjectStore('timelines',{keyPath:'id'});
+    };
+    let blocked=false;
+    req.onblocked=()=>{blocked=true;reject(new Error('Close older tabs to unlock club saves.'))};
+    req.onerror=()=>reject(req.error);
+    req.onsuccess=()=>{if(blocked)return req.result.close();req.result.onversionchange=()=>req.result.close();resolve(req.result)};
+  });
+}
+async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T> {
+  const db=await open();
+  try {
+    return await new Promise<T>((resolve,reject)=>{
+      const req=query(db.transaction(store).objectStore(store));
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  } finally {db.close()}
+}
+export async function list() {
+  return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
+}
+export async function resume(id:string) {
+  const t=await read<Timeline>('timelines',s=>s.get(id));
+  check(t,'Club save unavailable. Reopen the timeline list.');
+  // Restore independently editable scorelines after reading shared storage.
+  for(const edition of t.snapshot.simulation?.state.editions??[])
+    for(const f of edition.fixtures)if(f.source==='simulated'&&f.score)f.score={...f.score};
+  validate(t);
+  if(t.national)t.national.world=reviewNationalHistory(t.national.world);
+  return t;
+}
+// IndexedDB preserves shared references. Pool plain scorelines only in the
+// storage copy, keeping live match objects, aggregate ties and edits independent.
+export function storageCopy(t:Timeline):Timeline {
+  const simulation=t.snapshot.simulation;
+  if(!simulation)return t;
+  const state=simulation.state;
+  const scores=new Map<string,ScoreLine>();
+  type ScoreLine=NonNullable<(typeof state.editions)[number]['fixtures'][number]['score']>;
+  const editions=state.editions.map(e=>({...e,fixtures:e.fixtures.map(f=>{
+    const s=f.score;
+    if(!s||f.source!=='simulated'||Object.keys(s).length!==2)return f;
+    const key=s.hg+':'+s.ag;
+    const shared=scores.get(key);
+    if(shared)return {...f,score:shared};
+    scores.set(key,s);
+    return f;
+  })}));
+  return {...t,snapshot:{...t.snapshot,simulation:{...simulation,state:{...state,editions}}}};
+}
+
+export async function commit(t:Timeline) {
+  const db=await open();
+  try {
+    return await new Promise<Timeline>((resolve,reject)=>{
+      const tx=db.transaction(['list','timelines'],'readwrite',{durability:'strict'});
+      const index=tx.objectStore('list');
+      const next={...t,revision:t.revision+1,saved:Date.now()};
+      const {kind,schema,database,snapshot,national,...summary}=next;
+      const req=index.get(t.id);
+      tx.oncomplete=()=>resolve(next);
+      let failure:unknown;
+      tx.onabort=()=>{
+        const cause=failure??tx.error;
+        if (cause instanceof DOMException && cause.name==='QuotaExceededError') {
+          reject(new Error('Club save storage is full. The last saved revision is still available.'));
+        } else reject(cause??new Error('The club save was interrupted. Retry the action.'));
+      };
+      req.onsuccess=()=>{
+        try {
+          if ((req.result?.revision??0)!==t.revision || (req.result && t.revision===0)) {
+            throw new Error('This save changed in another tab. Reopen it from Club timelines.');
+          }
+          index.put(summary);
+          tx.objectStore('timelines').put(storageCopy(next));
+        } catch(error) {
+          failure=error;
+          tx.abort();
+        }
+      };
+    });
+  } finally {db.close()}
+}

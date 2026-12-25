@@ -1,0 +1,144 @@
+import {combinedRequest} from './combinedClient';
+import type {ClubView} from './calendarView';
+import type {CombinedJob} from './combined.worker';
+import {projectionJob} from './projectionJob';
+import {useEffect, useRef, useState} from 'react';
+import {ClubDatabase} from './database';
+import {branch, change, commit, create, list, prepareSimulation, startSimulation, type Summary, type Timeline} from './saves';
+import {Selection} from './Selection';
+import {deferredView} from '../components/deferredView';
+import type {CombinedAction} from './combinedSaves';
+
+const Competition=deferredView(()=>import('./Competition').then(m=>m.Competition));
+
+export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.ReactNode;national?:import('../types').TimelineState;timelineId?:string;combined?:boolean}) {
+  const [db,setDB]=useState<ClubDatabase>();
+  const [saves,setSaves]=useState<Summary[]>([]);
+  const [timeline,setTimeline]=useState<ClubView>();
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [slowJob,setSlowJob]=useState<AbortController>();
+  const locked=useRef(false);
+  const cancelProjection=useRef<(()=>void)|undefined>(undefined);
+  useEffect(()=>{
+    const database=new ClubDatabase();
+    setDB(database);
+    return ()=>{
+      database.close();
+      cancelProjection.current?.();
+    };
+  },[]);
+  useEffect(()=>{
+    if (timeline) return;
+    let active=true;
+    list().then(rows=>{if(active)setSaves(rows.filter(row=>Boolean(row.combinedStart)===combined))},e=>{if(active)setError(e.message)});
+    return ()=>{active=false};
+  },[timeline,combined]);
+
+  // Finish in a separate render so the previous render no longer retains
+  // a complete second set of editions and fixtures after a successful save.
+  useEffect(()=>{
+    if(timeline){
+      locked.current=false;
+      setBusy(false);
+    }
+  },[timeline]);
+
+  // Publish only after the transaction commits. A failed operation leaves the
+  // last good edition, clock and random seed visible together.
+  async function run(task:()=>Promise<ClubView>,showWorkshop?:(source:Timeline)=>void) {
+    if (locked.current) return;
+    locked.current=true;
+    setBusy(true);
+    setError('');
+    try {
+      const next=await task();
+      if(showWorkshop)showWorkshop(next);
+      else {
+        if (next.id!==timeline?.id) window.scrollTo(0,0);
+        setTimeline(next);
+        return;
+      }
+    } catch (e) {
+      setError(e instanceof Error?e.message:'Could not save this club timeline.');
+    }
+    locked.current=false;
+    setBusy(false);
+  }
+  function project(timeline:Timeline, action:CombinedAction) {
+    const job=projectionJob(timeline,action);
+    return background({timeline:job.timeline,action:job.action}).then(job.restore);
+  }
+  function shared(job:CombinedJob) {
+    const controller=new AbortController();
+    const stop=new AbortController();
+    const timer=window.setTimeout(()=>setSlowJob(stop),8000);
+    cancelProjection.current=()=>controller.abort();
+    return combinedRequest(job,controller.signal,stop.signal).finally(()=>{
+      clearTimeout(timer);
+      setSlowJob(undefined);
+      cancelProjection.current=undefined;
+    });
+  }
+  function background(job:{id:string}|{timeline:Timeline;action:CombinedAction}) {
+    return new Promise<Timeline>((resolve,reject)=>{
+      const worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});
+      function close() {
+        worker.terminate();
+        cancelProjection.current=undefined;
+      }
+      function failure(message:string) {
+        close();
+        reject(new Error(message));
+      }
+      cancelProjection.current=()=>failure('Club simulation was closed.');
+      worker.onmessage=({data})=>{
+        if ('error' in data) failure(data.error);
+        else {
+          close();
+          resolve(data.timeline);
+        }
+      };
+      worker.onerror=()=>failure('The club simulation worker failed to start. Retry the action.');
+      worker.onmessageerror=()=>failure('The club simulation result could not be read. Retry the action.');
+      try {
+        worker.postMessage(job);
+      } catch {
+        failure('Could not send this timeline to the simulation worker.');
+      }
+    });
+  }
+
+  if(!db) return null;
+  return <>{!timeline&&modes}<main className="text-sm text-ink">
+    {error && <div role="alert" className="sticky top-2 z-10 mb-3 flex items-center justify-between gap-2 rounded-lg border border-red-ink bg-surface p-3">
+      {error}<button className="fm-btn" onClick={()=>setError('')}>Dismiss</button>
+    </div>}
+    {busy && <div role="status" className="fixed bottom-4 right-4 z-10 rounded-lg bg-raised p-3">
+      <span>Updating timeline…</span>
+      {slowJob&&<button className="fm-btn ml-2" onClick={()=>{slowJob.abort();setSlowJob(undefined)}}>Stop and check save</button>}
+    </div>}
+    {timeline?.snapshot.simulation&&timeline.snapshot.simulation.state.options.realRosters===undefined&&
+      <p className="mb-3 rounded-lg border border-line bg-surface p-3">Legacy timeline: previously generated player records are preserved for replay. Start a new club timeline to use dated real rosters only.</p>}
+    {timeline?<Competition modes={modes} national={national} timelineId={timelineId} key={timeline.id+String(!!timeline.snapshot.simulation)} db={db} timeline={timeline} busy={busy}
+      loadWorkshop={show=>run(()=>shared({kind:'workshop',id:timeline.id,revision:timeline.revision}),show)}
+      back={()=>{setTimeline(undefined);setError('');window.scrollTo(0,0)}}
+      fork={name=>run(()=>timeline.combinedStart?
+        shared({kind:'fork',id:timeline.id,revision:timeline.revision,name,destination:crypto.randomUUID()}):commit(branch(timeline,name)))}
+      act={action=>run(async()=>{
+        if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
+        const next=action.type==='begin'?await startSimulation(timeline,db,true):
+          timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
+          change(timeline,action);
+        return commit(next);
+      })}/>:
+      <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>combined?shared({kind:'open',id}):background({id}))} combined={combined}
+        launch={(name,start,settings,seed,date)=>run(async()=>{
+          const packs=await db.load(start,settings);
+          const initial=create(name,start,packs,settings,seed,'half-year-v1');
+          if(date===undefined)return commit(initial);
+          const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
+          return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters}});
+        })}/>}
+  </main></>;
+}

@@ -1,0 +1,91 @@
+import {useState} from 'react';
+import type {CalendarView} from './calendarView';
+import type {Timeline} from './saves';
+import {careerEditions} from '../engine/timelineStats';
+import {NationModal} from '../components/NationModal';
+import {QualificationRoutes} from '../components/QualificationRoutes';
+import type {ScheduledGame} from './CalendarControls';
+
+export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:CalendarView;loadHistory:(show:(source:Timeline)=>void)=>void;date:string;game?:ScheduledGame}){
+  const {names,editions}=calendar;
+  const [selected,setSelected]=useState(game?.competition??'');
+  const [focus,setFocus]=useState(game?.id);
+  const [filter,setFilter]=useState('all');
+  const [query,setQuery]=useState('');
+  const [profile,setProfile]=useState<{nation:string;world:import('../types').TimelineState}>();
+  const [limit,setLimit]=useState(24);
+  const edition=editions.find(t=>t.id===selected)??editions[0];
+  if(!edition)return <section className="fm-panel p-4">
+    <h2 className="font-bold">National competitions</h2>
+    <p className="mt-2 text-muted">No national competition is open on this calendar date.</p>
+  </section>;
+
+  const name=(id:string|null)=>id?names[id]??id:'To be determined';
+  const team=(id:string|null)=>id&&names[id]?<button className="font-semibold text-accent-ink hover:underline"
+    onClick={()=>loadHistory(source=>setProfile({nation:id,world:source.national!.world}))}>{name(id)}</button>:name(id);
+  const dates=edition.dates;
+  const played=dates.filter(d=>d.match.played).length;
+  const matching=dates.filter(({match:m})=>
+    (!focus||m.id===focus)&&(filter==='all'||m.played===(filter==='played'))&&
+    (name(m.homeId)+' '+name(m.awayId)).toLowerCase().includes(query.trim().toLowerCase()));
+  const current=matching.findIndex(entry=>!entry.match.played&&entry.date>=date);
+  const offset=current<0?Math.max(0,matching.length-12):Math.max(0,current-6);
+  const from=Math.max(0,offset-(limit-24));
+  const visible=matching.slice(from,offset+limit);
+  function reset(){
+    setLimit(24);setFocus(undefined);setQuery('');setFilter('all');
+  }
+  const groups=edition.groups;
+  return <section className="fm-panel min-w-0">
+    <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
+      <div><h2 className="font-bold text-heading">National competitions</h2>
+        <p className="text-xs text-muted">{played} of {dates.length} fixtures played · Dates may change after draws and rest days.</p></div>
+      <label className="grid min-w-0 gap-1 text-xs">National competition
+        <select className="fm-control min-w-0" aria-label="National competition" value={edition.id} onChange={e=>{setSelected(e.target.value);reset()}}>
+          {editions.map(t=><option key={t.id} value={t.id}>{t.name}{t.status==='FINISHED'?' · Complete':''}</option>)}
+        </select>
+      </label>
+    </div>
+    {edition.championId&&<p className="p-4 font-bold">Champion · {name(edition.championId)}</p>}
+    <QualificationRoutes t={edition} nations={Object.fromEntries(Object.entries(names).map(([id,name])=>[id,{name}]))}/>
+    {!!groups.length&&<details className="p-4" key={edition.id}>
+      <summary className="font-bold">Group standings · {groups.length}</summary>
+      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {groups.map(({name,zone,rows},i)=><div className="overflow-auto" key={i}>
+          <table className="fm-data w-full text-right text-xs">
+            <caption className="text-left font-bold py-2">{zone&&zone+' · '}{name}</caption>
+            <thead><tr><th className="text-left">Team</th><th>Played</th><th>GD</th><th>Pts</th></tr></thead>
+            <tbody>{rows.map(row=>
+              <tr key={row.nationId}><th scope="row" className="text-left">{team(row.nationId)}</th>
+                <td>{row.played}</td><td>{row.gd}</td><td className="font-bold">{row.points}</td></tr>)}</tbody>
+          </table>
+        </div>)}
+      </div>
+    </details>}
+    <div className="flex flex-wrap gap-2 p-3">
+      {focus?<button className="fm-btn" onClick={reset}>Show all matches</button>:<>
+        <select className="fm-control" aria-label="National match filter" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(24)}}>
+          <option value="all">All matches</option><option value="upcoming">Upcoming</option><option value="played">Results</option>
+        </select>
+        <input className="fm-control grow min-w-0" type="search" aria-label="Search national fixtures" placeholder="Find a national team"
+          value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}}/>
+      </>}
+    </div>
+    {!visible.length&&<p className="p-4 text-muted">{dates.length?'No matching fixtures.':'Fixtures appear once the draw is ready.'}</p>}
+    <ul className="divide-y divide-line">
+      {visible.map(({match,date:fixtureDate})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+        <span className="text-xs text-muted">{fixtureDate}
+          {match.originalFixtureDate?<span className="block">Moved from {match.originalFixtureDate}</span>:
+            (!match.fixtureDate||match.projectedFixtureDate)&&<span className="block">Projected date</span>}
+        </span>
+        <span>{team(match.homeId)} · {team(match.awayId)}</span>
+        <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):'Scheduled'}
+          {match.homePen!=null&&' ('+match.homePen+'–'+match.awayPen+' pens)'}</strong>
+      </li>)}
+    </ul>
+    {visible.length<matching.length&&<div className="p-4"><button type="button" className="fm-btn" onClick={()=>setLimit(limit+40)}>Show more national fixtures</button></div>}
+    {profile&&<NationModal nation={profile.world.nations[profile.nation]} year={profile.world.currentYear} career={careerEditions(profile.world)}
+      tournaments={profile.world.tournaments} allNations={profile.world.nations} rankingHistory={profile.world.rankingHistory}
+      customStadiums={profile.world.customStadiums} onClose={()=>setProfile(undefined)}/>}
+  </section>;
+}

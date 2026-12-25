@@ -1,0 +1,291 @@
+import {validRoles} from '../engine/roleAssignment'
+import {starts, type Squad, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
+
+import release from './release.json';
+
+import {cupEntries} from '../engine/club'
+
+export const databaseVersion = release.version;
+export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
+export const rosterDatabase = (version:string) => version===databaseVersion || previousDatabase(version);
+export const supportsDatabase = (version:string) => rosterDatabase(version) || Object.hasOwn(release.legacy,version);
+
+// The July research catalogue has no published FA Cup draw. A selectable
+// definition keeps generated fixtures separate from historical evidence.
+export const julyCup = {
+  competition:'ENG.FA',season:'2026-27',title:'FA Cup',tier:null,status:'generated',
+  teams:0,results:0,elo:0,ties:0
+} as const;
+export function generatedEntries(start:Start) {
+  return [...cupEntries(start), ...(start==='2026-07-01'?[julyCup]:[])];
+}
+function generatedCup(start:Start, code:string):Pack | undefined {
+  const entry=generatedEntries(start).find(e=>e.competition===code);
+  if (!entry) return;
+  const {competition,season,title,tier,status}=entry;
+  return {competition,season,title,tier,status,start,releaseReady:false,
+    source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]};
+}
+
+// Only the selected, same-start packs may supply observations for clubs
+// that moved divisions or entered a cup after the opening draw.
+export function evidenceIndex(pack:Pack, packs:Pack[]):Pick<Pack,'competition'|'start'|'details'> {
+  const details = new Set(packs.filter(p=>p.start===pack.start).flatMap(p=>p.details));
+  return {competition:pack.competition,start:pack.start,details:[...details]};
+}
+
+export const validCode = (code:string) => /^[A-Z]{3,4}(?:\.[\w-]+)+$/.test(code);
+export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id);
+export const validDate = (d:string) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
+  && new Date(d).toISOString().slice(0,10) === d;
+export const validScore = (s:Score) => [s.hg,s.ag].every(n=>Number.isSafeInteger(n) && n>=0 && n<=99);
+
+export function check(value:unknown, message='Invalid club data.'): asserts value {
+  if (!value) throw new Error(message);
+}
+
+function validateProfile(c:Club,start:Start) {
+  const info=c.profile;
+  if(!info) return;
+  check(typeof info==='object' && (!info.identityReview || !info.crest));
+  if(info.simulationSeed!==undefined) check(info.seedMethod==='tier_prior_only' || info.seedMethod==='results_adjusted_prior');
+  check(!info.crest || info.crest==='png' || info.crest==='svg');
+  check(!info.squad || info.squad==='senior' || info.squad==='reference');
+  for(const value of [info.datedScaleEstimate,info.seasonScaleEstimate,info.simulationSeed]) {
+    if(value!==undefined) check(c.elo===null && Number.isFinite(value));
+  }
+  if(info.elofootballNative!==undefined || info.datedScaleEstimate!==undefined || info.elofootballDate) {
+    check(Number.isFinite(info.elofootballNative) && info.elofootballDate &&
+      validDate(info.elofootballDate) && info.elofootballDate<start);
+  }
+}
+
+export function validateSquad(data:Squad,start:Start,club:string) {
+  check(starts.includes(start) && validClub(club) && data.start===start && data.club===club &&
+    (data.seniorRegistrations || data.gameDatabase));
+  if(data.seniorRegistrations) check(data.seniorRegistrations.date===
+    (start==='2026-01-01'?'2025-09-12':'2026-02-05'));
+  if(data.gameDatabase) check(data.gameDatabase.date==='2025-09-19');
+  for(const list of [data.seniorRegistrations,data.gameDatabase]) {
+    if(list) check(validDate(list.date) && list.date<start && list.source && list.players.length &&
+      list.players.every(p=>p.player.trim()), 'Invalid or out-of-period squad list.');
+  }
+  const ids=new Set<string>();
+  for(const p of data.gameDatabase?.players??[]) {
+    check(typeof p.id==='string' && /^\d+$/.test(p.id) && !ids.has(p.id) &&
+      validDate(p.birthDate) && p.birthDate<data.gameDatabase!.date);
+    ids.add(p.id);
+  }
+  for(const p of data.seniorRegistrations?.players??[]) check(typeof p.homegrown==='boolean');
+  return data;
+}
+
+export function validatePack(p:Pack, start:Start, code:string) {
+  check(starts.includes(start) && p.start===start && p.competition===code && validCode(code) &&
+    p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
+  if(p.status==='generated') check(generatedCup(start,code)?.season===p.season && p.source==='simulation' &&
+    !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
+  const ids = new Set<string>();
+  const member = (id:string) => validClub(id) && Object.hasOwn(p.clubs,id);
+  for (const [id,c] of Object.entries(p.clubs)) {
+    check(validClub(id) && c.id===id && !!c.name);
+    validateProfile(c,start);
+    if(c.profile) check(p.estimates[id]===(c.profile.datedScaleEstimate ??
+      c.profile.seasonScaleEstimate ?? c.profile.simulationSeed));
+    if (c.elo!==null) {
+      check(Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) &&
+        (c.eloSource==='clubelo_previous_close' && c.eloDate<start ||
+         c.eloSource==='archive_snapshot' && c.eloDate===start));
+    }
+  }
+  for (const [id,estimate] of Object.entries(p.estimates)) {
+    check(member(id) && p.clubs[id].elo===null && Number.isFinite(estimate));
+  }
+  check(p.details.every(member) && new Set(p.details).size===p.details.length);
+  const totals=new Map(Object.keys(p.clubs).map(id=>[id,{played:0,won:0,drawn:0,gf:0,ga:0}]));
+  function count(id:string,gf:number,ga:number) {
+    const row=totals.get(id)!;
+    row.played++;
+    row.won+=Number(gf>ga);
+    row.drawn+=Number(gf===ga);
+    row.gf+=gf;
+    row.ga+=ga;
+  }
+  for (const r of p.results) {
+    check(validDate(r.date) && r.date<start, 'Rejected historical result on or after the start date.');
+    check(member(r.home) && member(r.away) && r.home!==r.away && validScore(r)
+      && typeof r.counts==='boolean' && validClub(r.id) && !ids.has(r.id));
+    ids.add(r.id);
+    if (r.counts) {
+      count(r.home,r.hg,r.ag);
+      count(r.away,r.ag,r.hg);
+    }
+  }
+  for (const g of p.scheduled??[]) {
+    check(validDate(g.date) && g.date>=start && member(g.home) && member(g.away) &&
+      Object.keys(g).every(k=>['home','away','date','round'].includes(k)), 'Invalid future fixture.');
+  }
+  for (const pair of p.remainingPairs??[]) check(pair.length===2 && pair.every(member));
+  if (p.drawn) check(validDate(p.drawn) && p.drawn<start);
+  for (const d of p.deductions??[]) check(member(d.club) && validDate(d.knownBy) && d.knownBy<start && Number.isInteger(d.delta));
+  for (const tie of p.ties??[]) {
+    if (Array.isArray(tie)) {
+      check(tie.length===2 && tie.every(member));
+      continue;
+    }
+    const draw=tie as {drawn?:string; first:unknown; second:unknown; id:string};
+    check(draw.id && (!draw.drawn || validDate(draw.drawn) && draw.drawn<start));
+    check(Object.keys(draw).every(k=>['id','round','path','drawn','loserTo','first','second'].includes(k)));
+    for (const slot of [draw.first,draw.second]) {
+      const s=slot as {club?:string; tie?:string; take?:string};
+      check(s.club?member(s.club):s.tie && (s.take==='winner'||s.take==='loser'));
+    }
+  }
+  if (p.status==='retrospective_membership_only') check(!p.results.length && !p.standings);
+  if (p.standings) {
+    check(p.results.length && Object.keys(p.standings).length===Object.keys(p.clubs).length);
+    for (const [id,row] of Object.entries(p.standings)) {
+      const sum=totals.get(id);
+      check(sum && row.played===sum.played && row.won===sum.won && row.drawn===sum.drawn &&
+        row.lost===sum.played-sum.won-sum.drawn && row.gf===sum.gf && row.ga===sum.ga &&
+        row.gd===sum.gf-sum.ga && Number.isInteger(row.adjustment) && row.points===3*sum.won+sum.drawn+row.adjustment,
+        'Standings disagree with recorded results in '+code);
+    }
+  }
+  return p;
+}
+
+// One instance per open club workspace. No eager glob, prefetch or global pack cache.
+export class ClubDatabase {
+  private abort = new AbortController();
+  private cache=new Map<string,Promise<unknown>>();
+  close() { this.abort.abort(); this.cache.clear() }
+
+  // Keep only validated catalogue and detail responses. Timelines own their core packs.
+  private async cached<T>(key:string, load:()=>Promise<T>, retain=true):Promise<T> {
+    this.abort.signal.throwIfAborted();
+    let entry=this.cache.get(key) as Promise<T>|undefined;
+    if(!entry) {
+      entry=load();
+      this.cache.set(key,entry);
+      if(this.cache.size>32) this.cache.delete(this.cache.keys().next().value!);
+    }
+    try { return await entry }
+    catch(error) {
+      if(this.cache.get(key)===entry) this.cache.delete(key);
+      throw error;
+    } finally {
+      if(!retain&&this.cache.get(key)===entry)this.cache.delete(key);
+    }
+  }
+  async squad(start:Start,club:Club,competition:string,settings:Settings,version=databaseVersion) {
+    check(settings[competition]==='detailed' && validClub(club.id) && club.profile?.squad,
+      'No dated squad for this club.');
+    const path='squad/'+club.id;
+    return this.cached(version+'/'+start+'/'+path,async()=>{
+      const data=validateSquad(await this.json<Squad>(start,path,version),start,club.id);
+      check(!!data.seniorRegistrations===(club.profile?.squad==='senior'));
+      return data;
+    });
+  }
+  private async json<T>(start:Start, path:string, version=databaseVersion):Promise<T> {
+    check(starts.includes(start), 'Unsupported club start date.');
+    check(supportsDatabase(version));
+    const prefix=rosterDatabase(version)?'':'legacy/'+version+'/';
+    const root=previousDatabase(version)?version:databaseVersion;
+    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+root+'/'+prefix+start+'/'+path+'.json',
+      {signal:this.abort.signal});
+    check(res.ok && res.headers.get('content-type')?.includes('json'),
+      'Club data unavailable. Reload the page and try again.');
+    return res.json();
+  }
+  async realRosters(start:Start,version=databaseVersion,keys?:string[]):Promise<import('../engine/club/realRosters').RealRosters> {
+    check(starts.includes(start)&&rosterDatabase(version),'Real roster index requires C0.16 or later.');
+    if(keys?.length&&version===databaseVersion){
+      check(keys.every(k=>validCode(k)||k==='combined'),'Invalid roster selection');
+      const slices=await Promise.all(keys.map(key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
+        const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/slices/'+start+'/'+key+'.json',{signal:this.abort.signal});
+        check(res.ok&&res.headers.get('content-type')?.includes('json'),'Selected roster unavailable. Reload the page and try again.');
+        const data=await res.json();
+        check(data.start===start&&data.key===key,'Incorrect roster selection');
+        return this.checkedRosters(data.rosters);
+      },false)));
+      if(slices.length===1)return slices[0];
+      // Match the canonical dated index order even if selections arrived in a different order.
+      return Object.fromEntries(slices.flatMap(s=>Object.entries(s)).sort(([a],[b])=>a<b?-1:a>b?1:0));
+    }
+    return this.cached(version+'/'+start+'/real-rosters',async()=>{
+      const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/real-rosters/'+start+'.json',{signal:this.abort.signal});
+      check(res.ok && res.headers.get('content-type')?.includes('json'),'Real roster index unavailable. Reload the page and try again.');
+      const data=await res.json();
+      check(data.start===start);
+      return this.checkedRosters(data.rosters);
+    },false);
+  }
+  private checkedRosters(rosters:import('../engine/club/realRosters').RealRosters){
+    check(rosters&&typeof rosters==='object'&&!Array.isArray(rosters));
+    for(const [id,roster] of Object.entries(rosters)){
+      check(validClub(id)&&Array.isArray(roster)&&roster.every(p=>p.isReal===true&&validRoles(p)&&typeof p.id==='string'&&p.id&&typeof p.name==='string'&&p.name&&
+        ['GK','DF','MF','FW'].includes(p.position)&&Number.isFinite(p.rating)&&p.rating>0&&p.rating<=100),'Invalid real roster index');
+    }
+    return rosters;
+  }
+  async index(start:Start,version=databaseVersion) {
+    return this.cached(version+'/'+start+'/index',async()=>{
+      const data = await this.json<Catalogue>(start,'index',version);
+      check(data.start===start && data.competitions.every(e=>validCode(e.competition) && e.title && e.season)
+        && new Set(data.competitions.map(e=>e.competition)).size===data.competitions.length);
+      return data;
+    });
+  }
+  async load(start:Start, settings:Settings, version=databaseVersion) {
+    const codes = Object.keys(settings).sort();
+    check(codes.length && codes.every(validCode), 'Select at least one competition.');
+    const packs:Pack[] = [];
+    // Bound concurrent requests when a whole pyramid is selected.
+    let cursor=0;
+    const loadNext=async()=>{
+      while(cursor<codes.length){
+        const i=cursor++,code=codes[i];
+        try {
+          packs[i]=validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code);
+        } catch(error) {
+          cursor=codes.length;
+          throw error;
+        }
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(8,codes.length)},loadNext));
+    return packs;
+  }
+  async reserve(start:Start, settings:Settings, version=databaseVersion) {
+    if (!['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code])) return [];
+    const result=await this.json<{start:Start;clubs:Club[]}>(start,'reserve',version);
+    check(result.start===start && result.clubs.every(c=>validClub(c.id) && c.name &&
+      (c.elo===null || Number.isFinite(c.elo) && c.eloDate && validDate(c.eloDate) && c.eloDate<=start)));
+    check(new Set(result.clubs.map(c=>c.id)).size===result.clubs.length);
+    for(const c of result.clubs) validateProfile(c,start);
+    if (!rosterDatabase(version) && !['c0-6','c0-7','c0-9'].includes(version)) return result.clubs
+    // These leagues are excluded from reserve.json or supply a cross-border
+    // or second-tier cup entrant. Only read the original release and date.
+    const sources=['ENG.1','SWE.1',...(start==='2026-01-01'?['SUI.2']:['POR.2','CZE.2'])].filter(code=>!settings[code])
+    if (!sources.length) return result.clubs
+    const extras=await this.load(start,Object.fromEntries(sources.map(code=>[code,'background'])),version)
+    const clubs=new Map(result.clubs.map(c=>[c.id,c]))
+    for (const pack of extras) for (const c of Object.values(pack.clubs)) {
+      if (pack.tier===1 || c.association==='LIE' || /Torreense|Karviná/.test(c.name))
+        clubs.set(c.id,c.elo===null?{...c,estimate:pack.estimates?.[c.id]}:c)
+    }
+    return [...clubs.values()];
+  }
+  async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings,version=databaseVersion) {
+    check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),
+      'No detailed evidence for this club.');
+    return this.cached(version+'/'+pack.start+'/detail/'+club,async()=>{
+      const data = await this.json<Evidence>(pack.start,'detail/'+club,version);
+      check(data.asOf===pack.start && data.club===club && data.registrationVerified===false &&
+        data.evidence.every(p=>p.player && validDate(p.lastSeen) && p.lastSeen<pack.start));
+      return data;
+    });
+  }
+}

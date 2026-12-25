@@ -457,7 +457,33 @@ dialog.simulation-progress {
 dialog.simulation-progress::backdrop {background: transparent; backdrop-filter: none}
 @keyframes simulation-arrival {from {opacity: 0} to {opacity: 1}}
 
+/* Timeline navigation and fixtures */
+.mode-switch{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.launch-page header~.mode-switch,.launch-page .mode-switch[aria-label="Game mode"]{margin-bottom:16px}
+.mode-switch button[aria-pressed=true]{color:var(--color-accent-ink);background:color-mix(in srgb,var(--color-accent) 14%,var(--color-surface));border-color:var(--color-accent-ink)}
+.clock-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px}
+.clock-panel p{width:100%}
+.season-overview{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(20rem,1fr);align-items:start;gap:16px}
+.season-overview aside,#competition-detail{min-width:0;grid-template-columns:minmax(0,1fr)}
+.schedule-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;width:100%;padding:12px 16px;overflow-wrap:anywhere;text-align:left;border-bottom:1px solid var(--color-line)}
+.schedule-row span:last-child{grid-row:1/3;grid-column:2;align-self:center;color:var(--color-accent-ink)}
+.schedule-row:hover{background:var(--color-raised)}
+.schedule-row:focus-visible{outline-offset:-3px}
+[data-section],#selection-review,#competition-detail{scroll-margin:16px}
+@media(max-width:850px){
+  .season-overview{grid-template-columns:minmax(0,1fr)}
+  .season-overview>section{max-height:70dvh;overflow:auto}
+  .season-overview aside{scroll-margin:12px}
+}
 @media(max-width:600px){
+  .mode-switch button,.clock-panel button,.clock-panel form,.clock-panel label,.clock-panel input{flex:auto}
+  .clock-panel,.calendar-head.club-heading{padding:12px}
+  .clock-panel>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
+  .clock-panel>div button{padding-inline:4px;font-size:12px}
+  .clock-panel>div button:first-child,.clock-panel>div button:nth-child(n+5){grid-column:1/-1}
+  .club-heading .mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .club-heading .mode-switch .fm-btn{font-size:12px;padding-inline:2px;overflow-wrap:anywhere}
+  .club-heading .mode-switch button:only-child{grid-column:1/-1}
   .timeline-tools{gap:6px}
   .timeline-tools .fm-btn,.timeline-tools .fm-disclosure{font-size:12px;padding-inline:7px}
   .timeline-tools .fm-disclosure{padding-block:0}
@@ -470,7 +496,7 @@ dialog.simulation-progress::backdrop {background: transparent; backdrop-filter: 
   .launch-page aside[aria-label="New update"]{gap:6px}
   .launch-page aside[aria-label="New update"] button{padding-inline:7px}
   .launch-page aside[aria-label="New update"] span{flex-basis:100%}
-  .launch-page main .fm-btn,.launch-page main .fm-control{min-height:44px}
+  .launch-page main .fm-btn,.launch-page main .fm-control,.mode-switch button{min-height:44px}
   .launch-page main .fm-data :is(td,th){padding-inline:5px}
 }
 #competition-setup,#completed-tournaments,#campaigns{scroll-margin-top:9rem}

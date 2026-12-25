@@ -4,14 +4,18 @@ import {Trophy} from 'lucide-react'
 import {MatchSheets} from '../components/TeamEditor'
 import {Button,Choice} from './controls'
 import type {Archive} from './library'
-import {copyDetails,type Template} from './schema'
+import {copyDetails,copyVersions,type Template} from './schema'
 
-export function CopyNotice({template}:{template?:Template}){
+export function CopyNotice({template,selected}:{template?:Template;selected?:string}){
   const copy=template&&copyDetails(template)
+  const version=copy&&Object.hasOwn(copyVersions,copy.version)
+    ?copyVersions[copy.version as keyof typeof copyVersions]:copy?.version
   return <div role="status" aria-atomic="true" aria-label="Copied format details" className="cw-copy">
     {copy&&<>
-      <strong>Copied from {copy.name} · {copy.version}</strong>
+      <strong>Copied from {copy.name} · {version}</strong>
+      {copy.version!==version&&<small> ({copy.version})</small>}
       <p>This copy omits {copy.omissions.join(', ')}.</p>
+      {selected&&selected!==copy.version&&<p>The selected timeline uses different rules. Copy again from Library to use its format.</p>}
     </>}
   </div>
 }

@@ -1,4 +1,5 @@
 import {Workshop} from '../workshop/Entry'
+import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import {HelpText} from './FeatureHelp';
@@ -35,6 +36,7 @@ import {
 } from '../types';
 import { DEFAULT_CUSTOM_WC_EXPANSION } from '../engine/schedule';
 
+const ClubApp = deferredView(()=>import('../club/ClubApp').then(m=>m.ClubApp));
 interface StartPageProps {
   saveButton: React.ReactNode;
   timelineId?: string;
@@ -111,6 +113,8 @@ export const StartPage: React.FC<StartPageProps> = ({
   currentVersion,
 }) => {
   const [workshop,setWorkshop]=useState(false);
+  const [clubs,setClubs]=useState(false);
+  const [combined,setCombined]=useState(false);
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
   const [customYear, setCustomYear] = useState<number>(2026);
   const [all211Immediate, setAll211Immediate] = useState<boolean>(false);
@@ -183,12 +187,34 @@ export const StartPage: React.FC<StartPageProps> = ({
     ? Object.values(existingState.nations).filter((n) => n.active).length
     : 0;
 
+  function chooseClubs(shared:boolean) {
+    setCombined(shared);
+    setClubs(true);
+  }
+  const clubChoice=<nav aria-label="Game mode" className="mode-switch">
+      <button className="fm-btn" aria-pressed={!clubs} onClick={()=>setClubs(false)}>
+        <Globe2 size={16}/>National teams</button>
+      <button className="fm-btn" aria-pressed={clubs&&combined} onClick={()=>chooseClubs(true)}>
+        <Calendar size={16}/>Club + National</button>
+      <button className="fm-btn" aria-pressed={clubs&&!combined} onClick={()=>chooseClubs(false)}>
+        <Shield size={16}/>Clubs</button>
+    {!clubs&&<button className="fm-btn ml-auto" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>}
+  </nav>;
+
   if(workshop) return <div className="launch-page min-h-screen text-heading">
     <div className="mx-auto max-w-7xl px-3 py-5">
       <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
       <Workshop national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId} close={()=>setWorkshop(false)}/>
     </div>
   </div>;
+  if(clubs) return <div className="launch-page min-h-screen text-heading">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
+      <ClubApp modes={clubChoice} key={combined?'combined':'clubs'} combined={combined}
+        national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
+    </div>
+  </div>;
+
   return (
     <div className="launch-page min-h-screen text-heading">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -262,7 +288,8 @@ export const StartPage: React.FC<StartPageProps> = ({
           </div>
         )}
 
-        <button className="fm-btn mb-4" onClick={()=>setWorkshop(true)}><Trophy size={16}/>Competition Workshop</button>
+        <p className="mb-2 text-xs text-muted">Optional clubs · Play on a shared calendar or keep a separate club save.</p>
+        {clubChoice}
         {/* Main Setup Grid */}
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left Column (7 cols): Launch Date & Scenarios */}

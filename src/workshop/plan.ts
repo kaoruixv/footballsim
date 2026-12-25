@@ -1,6 +1,6 @@
 import {fixtureDate,roundLoads} from './calendar'
-import {day} from '../engine/workshop/calendar'
-import {check,shuffle} from '../engine/workshop/match'
+import {day} from '../engine/club/calendar'
+import {check,shuffle} from '../engine/club/match'
 import {assertShape,decode,distinct,knockout,limits,type Template,type Stage,type Path} from './schema'
 
 export type Team = {id:string; name:string; association:string; elo:number}

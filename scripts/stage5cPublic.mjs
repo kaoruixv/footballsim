@@ -3,10 +3,12 @@ import {readFileSync,readdirSync} from 'node:fs'
 import {createServer,preview} from 'vite'
 import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 
-const clubs='clubs/c0-9/'
+import release from '../src/club/release.json' with {type:'json'}
+const clubs='clubs/'+release.version+'/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
-assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','flags','index.html','national-rosters.txt'])
+assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','flags','index.html','national-rosters.txt'])
 for(const path of readdirSync('dist',{recursive:true})){
+  if(path==='clubs'||path==='clubs/'+release.version||path.startsWith(clubs))continue
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
 }
 async function nationalCopies(browser,base){
@@ -78,7 +80,8 @@ try {
   const base='http://127.0.0.1:8798/'
   const home=await (await fetch(base)).text()
   assert(home.includes('id="root"'))
-  for(const path of [pack,clubs+'2026-07-01/index.json',clubs+'legacy/c0-5/2026-07-01/core/GIB.1.json']){
+  assert.equal((await (await fetch(base+pack)).json()).competition,'GIB.1')
+  for(const path of ['clubs/c0-9/2026-07-01/index.json',clubs+'legacy/c0-5/2026-07-01/core/GIB.1.json']){
     const res=await fetch(base+path)
     // SPA previews may answer unknown routes with the public entry page.
     assert(res.status===404 || res.status===200 && await res.text()===home,'Public preview exposed '+path)
@@ -92,14 +95,14 @@ try {
     if(url.includes('/clubs/'))requests.push(url)
     return url.startsWith(base)?route.continue():route.abort()
   })
-  await page.addInitScript(()=>localStorage.setItem('chronicle_pitch_clubs_enabled','1'))
   await page.goto(base)
   const tap=name=>page.getByRole('button',{name,exact:true}).first().tap()
   await page.getByRole('heading',{name:'Start an international timeline',exact:true}).waitFor()
-  assert.equal(await page.getByRole('button',{name:/club/i}).count(),0)
+  await page.getByRole('button',{name:'Clubs',exact:true}).waitFor()
+  await page.getByRole('button',{name:'Club + National',exact:true}).waitFor()
   await tap('Competition Workshop')
   await tap('Teams')
-  assert.equal(await page.getByLabel('Team pool').count(),0)
+  assert.equal(await page.getByLabel('Team pool').count(),1)
   await page.getByLabel('Search teams').waitFor()
   assert.equal(await page.getByLabel('Club timeline').count(),0)
   await tap('Format')
@@ -108,6 +111,6 @@ try {
   await page.getByText('Replay matches the saved edition.').waitFor()
   assert.deepEqual(errors,[])
   assert.deepEqual(requests,[])
-  console.log('Public build excludes club files, serves no private JSON and supports national Workshop replay.')
+  console.log('Club modes available. National Workshop replay passed without loading club data.')
   await nationalCopies(browser,base)
 }finally{await browser?.close();server.httpServer.close()}

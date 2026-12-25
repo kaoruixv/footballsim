@@ -2,12 +2,12 @@ import {simulate,type Season} from './simulate'
 import {sharedTemplate,type Template} from './schema'
 
 export type Saved = {id:string; updated:number; template:Template}
-export type Origin = {label:string; national?:string}
+export type Origin = {label:string; national?:string; club?:string}
 type Title = {id:string; name:string; stage:string}
 export type RecordLine = {id:string; updated:number; source:Origin; name:string; start:string; trophies:Title[]}
 export type Archive = RecordLine & {season:Season}
 
-// The workshop is independent of the timeline database. Read
+// The workshop is independent of the two existing save databases. Read
 // summaries without deserializing every fixture in a long-running archive.
 function open(){
   return new Promise<IDBDatabase>((resolve,reject)=>{
@@ -35,11 +35,10 @@ async function transaction<T>(stores:string[],write:boolean,task:(tx:IDBTransact
 export async function library(){
   const templates:Saved[]=await transaction(['templates'],false,tx=>tx.objectStore('templates').getAll())
   const history=await summaries()
-  return {templates:templates.filter(row=>row.template.teams.every(e=>e.id.startsWith("n:"))).sort((a,b)=>b.updated-a.updated),history:history.sort((a,b)=>b.updated-a.updated)}
+  return {templates:templates.sort((a,b)=>b.updated-a.updated),history:history.sort((a,b)=>b.updated-a.updated)}
 }
-export async function summaries():Promise<RecordLine[]>{
-  const rows:RecordLine[]=await transaction(['history'],false,tx=>tx.objectStore('history').getAll())
-  return rows.filter(row=>!('club' in row.source && row.source.club))
+export function summaries():Promise<RecordLine[]>{
+  return transaction(['history'],false,tx=>tx.objectStore('history').getAll())
 }
 
 // Check the version in the same write transaction. An old tab cannot

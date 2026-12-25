@@ -1,0 +1,74 @@
+import { specialEntries, specialRule } from './specialCups'
+import type { CupRule, Start } from './types'
+import { season } from './calendar'
+
+// Generated brackets are deliberately distinct from sourced draws. Each
+// association contributes one senior cup. A missing first half is skipped.
+type Template = Pick<CupRule, 'from' | 'previousTop' | 'byesToLast16'> & {
+  title: string; summer?: boolean; semi?: boolean; quarter?: boolean; penaltiesBefore?: number
+  neutralSemi?: boolean; dates?: Record<number, string>; start?: Start
+}
+const templates: Record<string, Template> = {
+  LIE: { title: 'Liechtensteiner Cup', start: '2026-01-01', from: ['SUI.1', 'SUI.2', 'SUI.3', 'SUI.4.3'] },
+  GER: { title: 'DFB-Pokal', previousTop: [18, 18, 4], dates: { 2: '08-21', 7: '05-29' } },
+  FRA: { title: 'Coupe de France', penaltiesBefore: 7 },
+  ESP: { title: 'Copa del Rey', semi: true },
+  ITA: { title: 'Coppa Italia', semi: true, previousTop: [20, 20, 4], byesToLast16: 8, penaltiesBefore: 6 },
+  POR: { title: 'Taça de Portugal', semi: true },
+  NED: { title: 'KNVB Beker' },
+  BEL: { title: 'Croky Cup', semi: true },
+  SCO: { title: 'Scottish Cup', neutralSemi: true },
+  SUI: { title: 'Schweizer Cup' },
+  AUT: { title: 'ÖFB-Cup', dates: { 7: '05-01' } },
+  DEN: { title: 'DBU Pokalen', semi: true, quarter: true },
+  CZE: { title: 'MOL Cup' },
+  POL: { title: 'Puchar Polski' },
+  CRO: { title: 'Hrvatski nogometni kup' },
+  HUN: { title: 'Magyar Kupa' },
+  NOR: { title: 'NM menn' },
+  IRL: { title: 'FAI Cup', summer: true, dates: { 7: '11-08' } },
+  FIN: { title: 'Suomen Cup', summer: true, penaltiesBefore: 7 },
+  ISL: { title: 'Bikarkeppni', summer: true },
+  WAL: { title: 'Welsh Cup' },
+  NIR: { title: 'Irish Cup' },
+  SVK: { title: 'Slovnaft Cup' },
+  SVN: { title: 'Pokal Slovenije' },
+  SRB: { title: 'Kup Srbije' },
+  UKR: { title: 'Ukrainian Cup' },
+  BUL: { title: 'Bulgarian Cup', semi: true },
+  GEO: { title: 'Georgian Cup', summer: true },
+  LVA: { title: 'Latvijas kauss', summer: true },
+  LTU: { title: 'LFF taurė', summer: true },
+  FRO: { title: 'Løgmanssteypið', summer: true, semi: true }
+}
+
+export function cupEntries(start: Start) {
+  return [...specialEntries(start),...Object.entries(templates).filter(([, t]) => !t.start || t.start === start).map(([host, { title, summer }]) => ({
+    competition: host + '.Cup', title, season: summer ? '2026' : season(start === '2026-01-01' ? 2025 : 2026),
+    status: 'generated' as const, tier: null, teams: 0, results: 0, elo: 0, ties: 0
+  }))]
+}
+const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
+  GER:{draw:'pots'}, ITA:{draw:'bracket'},
+  ESP:{draw:'tier',late:{round:32,source:'super'}},
+  FRA:{minHostGap:2,late:{round:64,source:'top'}},
+  POR:{draw:'tier',late:{round:64,source:'top'}},
+  SCO:{late:{round:32,source:'top'}}
+}
+export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if (c4 && specialRule(code,start)) return specialRule(code,start)
+  const [host, name] = code.split('.')
+  const t = templates[host]
+  if (!t || (start && t.start && t.start !== start) || name !== 'Cup' || code !== host + '.Cup') return
+  const dates = t.summer ? ['03-16','04-10','05-06','06-04','07-14','08-06','09-02','10-17']
+    : ['07-20','08-12','09-17','10-28','12-03','02-05','04-02','05-23']
+  return {
+    ...(c4?policies[host]:{}), generated: true, calendar: t.summer ? 'summer' : 'winter',
+    from: t.from, byesToLast16: t.byesToLast16, previousTop: t.previousTop,
+    rounds: dates.map((on, i) => ({
+      on: t.dates?.[i] ?? on,
+      legs: (i === 6 && t.semi) || (i === 5 && t.quarter) ? 2 : 1,
+      neutral: i === 7 || !!t.neutralSemi && i === 6, directKicks: i < (t.penaltiesBefore ?? 0)
+    }))
+  }
+}

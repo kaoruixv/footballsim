@@ -1,16 +1,18 @@
 import {useState} from 'react'
 import {Users,ChevronDown} from 'lucide-react'
 import type {ActivePlayer} from '../types'
-import {choices,playerTotals,selectTeam,shapes,presetGrids,moveGrid,gridRole,keeperCell,formationName,type Candidate,type Formation,type Form,
+import {fallbackShapes,choices,playerTotals,arrangeTeam,selectTeam,shapes,roleGrids,presetGrids,moveGrid,gridRole,keeperCell,formationName,type Candidate,type Formation,type Form,
   type PlayerReport,type Tactics,type TeamPlan} from '../engine/management'
 import './teamEditor.css'
+import {fitsRole} from '../engine/roleAssignment'
+import {enoughRealPlayers,resolveRealPlan} from '../engine/club/realRosters'
 
 type Props={
-  id:string; name:string; roster:ActivePlayer[]; form:Form; day:number; bans?:Set<string>
+  id:string; name:string; roster:ActivePlayer[]; adaptive?:boolean; club?:boolean; extended?:boolean; realOnly?:boolean; naturalOnly?:boolean; form:Form; day:number; bans?:Set<string>
   reports:PlayerReport[]; saved?:TeamPlan; enabled:boolean; note:string; regularPenalties?:boolean; year?:number
   save:(enabled:boolean,plan?:TeamPlan)=>void
 }
-const label=(p:Candidate)=>p.name+' · '+p.position+' '+p.rating+' · '+
+const label=(p:Candidate)=>p.name+' · '+(p.recordedRoles?.join('/')??p.position)+' '+p.rating+' · '+
   (p.reason||Math.round(p.condition.fitness)+'% fit')+' · '+(p.isReal?p.source??'Record':'Generated')
 const ids=(players:Candidate[])=>players.map(p=>p.id)
 function Instructions({value,set}:{value:Tactics;set:(t:Tactics)=>void}){
@@ -23,25 +25,31 @@ function Instructions({value,set}:{value:Tactics;set:(t:Tactics)=>void}){
     </label>)}
   </div>
 }
-export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,note,save,regularPenalties,year=2026}:Props){
+export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,note,save,regularPenalties,year=2026,realOnly=false,adaptive=false,club=false,extended=false,naturalOnly=true}:Props){
   const [plan,set]=useState<TeamPlan>(saved??{})
   const [slot,focus]=useState(9)
   const [page,show]=useState('Lineup')
   const [message,status]=useState('')
   function update(partial:TeamPlan){set({...plan,...partial});status('Unsaved changes')}
-  const {slots,sheet,starters,bench,pool}=selectTeam(id,roster,plan,day,form,bans,year)
+  const resolved=realOnly?resolveRealPlan(roster,plan,day,form,year,naturalOnly,adaptive,extended):plan
+  if(!resolved)return <section className="team-editor p-3 text-xs">
+    <strong>{name} · Real squad unavailable</strong><p>Not enough eligible players with recorded positions for a full XI. Matches use team-level simulation instead of invented players.</p>
+    <button className="fm-btn" onClick={()=>set({})}>Reset lineup exclusions</button>
+    {plan.omitted?.length?<button className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
+  </section>
+  const {slots,sheet,starters,bench,pool}= (club?arrangeTeam:selectTeam)(id,roster,resolved,day,form,bans,year,false,!realOnly,naturalOnly,extended)
   if(!starters.length)return <section className="team-editor p-3 text-xs">
     <strong>{name} · Incomplete squad</strong>
-    <p>A starting XI requires an eligible goalkeeper and ten outfield players. Until this team has an XI, its goals count toward the team score only.</p>
+    <p>A starting XI requires an eligible goalkeeper and ten outfield players in a supported formation. Matches use team scores only until both sides can field an XI.</p>
     {plan.omitted?.length?<button type="button" className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
-    {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled,{})}}>Clear team plan</button>}
+    {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled)}}>Clear team plan</button>}
   </section>
   const xi=ids(starters),reserves=ids(bench)
   const picked=[...xi,...reserves]
   const sub=plan.substitution
   const omitted=plan.omitted??[]
   const replacements=(out:string)=>bench.filter(p=>p.position!=='GK'&&
-    (p.position===starters.find(s=>s.id===out)?.position))
+    (!naturalOnly||fitsRole(p,slots[xi.indexOf(out)])))
   const outgoing=starters.slice(1).filter(p=>replacements(p.id).length)
   const defaultOut=outgoing.at(-1)
   const reserve=defaultOut&&replacements(defaultOut.id)[0]
@@ -50,24 +58,30 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
     const previous=picked.indexOf(value)
     if(previous>=0)picked[previous]=picked[index]
     picked[index]=value
-    update({formation:sheet.formation,starters:picked.slice(0,11),bench:picked.slice(11),substitution:undefined})
+    update({formation:sheet.formation,grid:sheet.grid,starters:picked.slice(0,11),bench:picked.slice(11),substitution:undefined})
   }
   function options(index:number){
     return pool.map(p=>{
       const current=xi.indexOf(p.id)
-      const mismatch=(index<11?p.position!==starters[index].position:
-        current>=0&&p.position!==bench[index-11].position)
+      const mismatch=naturalOnly&&(
+        (index<11&&!fitsRole(p,slots[index]))||
+        (current>=0&&!fitsRole(index<11?starters[index]:bench[index-11],slots[current])))
       const blocked=p.reason||mismatch||index<11&&((index===0)!==(p.position==='GK'))||
         index>=11&&current>=0&&((current===0)!==(bench[index-11].position==='GK'))
       return <option key={p.id} disabled={!!blocked} value={p.id}>{label(p)}{current>=0?' · XI':reserves.includes(p.id)?' · Bench':''}</option>
     })
   }
-  const grid=sheet.grid??presetGrids[sheet.formation]
+  const grid=sheet.grid??(realOnly&&naturalOnly?roleGrids:presetGrids)[sheet.formation]
   const custom=!!sheet.grid
   const cellLabel=(cell:number)=>gridRole(cell)+' · row '+(Math.floor(cell/5)+1)+', column '+(cell%5+1)
   function move(cell:number){
     if(!custom||slot===0)return
-    update({grid:moveGrid(grid,slot,cell),starters:xi,bench:reserves})
+    const next=moveGrid(grid,slot,cell)
+    if(realOnly&&!enoughRealPlayers(roster,{...plan,grid:next},day,form,year,naturalOnly,extended)){
+      status('No eligible XI for this layout. Try another position.')
+      return
+    }
+    update({formation:sheet.formation,grid:next,starters:xi,bench:reserves,substitution:undefined})
   }
   const pitch=Array.from({length:7},(_,row)=><div key={row} className="pitch-line">
     {Array.from({length:5},(_,col)=>{
@@ -81,11 +95,18 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
         title={label(p)} aria-label={role+' '+(i+1)+' '+label(p)+(sheet.captain===p.id?' captain':'')}>
         <strong>{role} {sheet.captain===p.id?'ⓒ':p.rating}</strong>
         <span>{p.name.split(' ').at(-1)}</span>
-        <small>{Math.round(p.condition.fitness)}%{!p.isReal?' · G':''}</small>
+        <small>{Math.round(p.condition.fitness)}%{!p.isReal?' · G':p.recordedRoles&&p.recordedRoles[0]!==role?' · 2nd':''}</small>
       </button>
     })}
   </div>)
   function commit(active:boolean,draft?:TeamPlan){
+    if(draft&&regularPenalties){
+      const valid=(id:string)=>pool.some(p=>p.id===id)
+      draft={...draft,starters:draft.starters?xi:undefined,bench:draft.bench?reserves:undefined,
+        omitted:draft.omitted?.filter(valid),captain:draft.captain&&xi.includes(draft.captain)?draft.captain:undefined,
+        penaltyTaker:draft.penaltyTaker&&picked.includes(draft.penaltyTaker)?draft.penaltyTaker:undefined,
+        substitution:unavailable?undefined:draft.substitution}
+    }
     save(active,draft)
     set(draft??{})
     status(draft?'Team plan applied':'Team returned to automatic selection')
@@ -97,17 +118,21 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
         onChange={e=>save(e.target.checked,saved)}/>Enable management across this timeline</label>
     </div>
     <p className="text-muted"> {note} Plans apply to future matches. Saving a plan enables management.</p>
+    {bench.length<9&&<p role="status">{bench.length} of 9 substitutes available.</p>}
+    {(plan.formation&&plan.formation!==sheet.formation||plan.grid&&!custom)&&<p role="status">
+      Using {sheet.formation} because the requested shape lacks eligible players.
+    </p>}
     <div className="flex flex-wrap gap-1">{['Lineup','Bench','Tactics','Players'].map(tab=>
       <button key={tab} type="button" className={'fm-btn '+(tab===page?'fm-btn-primary':'')} aria-pressed={page===tab} onClick={()=>show(tab)}>{tab}</button>)}</div>
     {page==='Lineup'&&<>
       <div className="grid grid-cols-2 gap-2">
-        <label>Formation<select className="fm-control" value={custom?'custom':plan.formation??(plan.starters?.length?'4-4-2':'')} onChange={e=>{
+        <label>Formation<select className="fm-control" value={plan.grid?'custom':plan.formation??(plan.starters?.length?'4-4-2':'')} onChange={e=>{
           const value=e.target.value
           if(value==='custom'){
             update({formation:sheet.formation,grid:[...grid]})
           }else update({formation:(value||undefined) as Formation|undefined,grid:undefined,
             starters:undefined,bench:undefined,substitution:undefined})
-        }}><option value="">Automatic{!custom?' · '+sheet.formation:''}</option>{Object.keys(shapes).map(s=><option key={s}>{s}</option>)}
+        }}><option value="">Automatic{!custom?' · '+sheet.formation:''}</option>{Object.keys(shapes).filter(s=>extended||!fallbackShapes.includes(s as Formation)).map(s=><option key={s} disabled={realOnly&&!enoughRealPlayers(roster,{...plan,grid:undefined,formation:s as Formation},day,form,year,naturalOnly,extended)}>{s}</option>)}
           <option value="custom">{custom?formationName(sheet):'Custom grid'}</option></select></label>
         <label>Captain<select className="fm-control" value={sheet.captain} onChange={e=>update({captain:e.target.value})}>
           {starters.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
@@ -118,7 +143,9 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
         {plan.penaltyTaker&&!picked.includes(plan.penaltyTaker)&&<option value={plan.penaltyTaker}>Saved selection (unavailable)</option>}
         {[...starters,...bench].map(p=><option key={p.id} value={p.id}>{p.name}{p.position==='GK'?' · GK':''}</option>)}
       </select></label>}
-      <p>{custom?'Select an outfield slot and tap an empty cell to move it, or choose a destination below to swap positions. The goalkeeper stays fixed.':'Choose a position to assign a player. Select Custom grid to move positions.'} {year>=2031&&'G marks generated cover.'}</p>
+      {custom&&!plan.grid&&<p>Automatic grid adapted to the available roles. Move a slot to save a custom layout.</p>}
+      {pool.some(p=>p.recordedRoles)&&<p>Recorded positions appear primary first. A unit alone means the exact role is unknown. Moving a slot can reassign players to eligible roles.</p>}
+      <p>{custom?'Select an outfield slot and tap an empty cell to move it, or choose a destination below to swap positions. The goalkeeper stays fixed.':'Choose a position to assign a player. Select Custom grid to move positions.'} {year>=2031&&!realOnly&&'G marks generated cover.'}</p>
       <div className="squad-pitch" aria-label="Pitch, attacking upwards">{pitch}</div>
       {custom&&<label>Move selected position<select className="fm-control" disabled={slot===0} value={grid[slot]}
         onChange={e=>move(+e.target.value)}>
@@ -132,7 +159,6 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
       </div>
     </>}
     {page==='Bench'&&<>
-      {!bench.length&&<p>No eligible substitutes available.</p>}
       <p>Swap a reserve with any eligible player. Injury replacements and automatic changes follow the match rules.</p>
       <div className="grid gap-2 sm:grid-cols-2">{bench.map((p,i)=><label key={i}>Reserve {i+1}
         <select className="fm-control" value={p.id} onChange={e=>assign(i+11,e.target.value)}>{options(i+11)}</select>
@@ -140,7 +166,6 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
       <label><input type="checkbox" disabled={!reserve} checked={!!sub} onChange={e=>update({substitution:e.target.checked?
         {minute:60,out:defaultOut!.id,in:reserve!.id}:undefined})}/> Plan a substitution</label>
       {unavailable&&<p role="status">The saved pairing is unavailable. Clear the planned substitution to choose another.</p>}
-      {!bench.length&&<p>No eligible substitutes available.</p>}
       {sub&&!unavailable&&<div className="grid gap-2 sm:grid-cols-3">
         <label>Minute<select className="fm-control" value={sub.minute} onChange={e=>update({substitution:{...sub,minute:+e.target.value}})}>
           {[30,46,55,60,65,70,75,80,85].map(m=><option key={m}>{m}</option>)}</select></label>
