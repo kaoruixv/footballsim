@@ -29,3 +29,11 @@
 | No new measurements collected for this documentation change | — | — | — | Profile the highest-priority user-reported slowdown |
 
 Do not claim speedups without comparable measurements. No invented values or thresholds; retain existing release budgets and assertions.
+
+## C6 browser QA · 2026-12-25
+
+b9d9a473 → 786b78e6, Node 26.15.0, Vite production, same Mac. Reproduce with npm run build, node scripts/profile.mjs and npm run test:release. Baseline log in work/qa-c66/browser-cqIo4u/performance.log, candidate in work/qa-c66/lazyprofile3 and lazyrelease3.
+
+- Initial JS gzip 2,605,475 → 1,269,862 bytes (−51.3%). Budget unchanged at 1,404,963. New timelines load the deferred squad CSV on launch. Existing saves load it before validation. Workers retain synchronous data. Package checks compare the built CSV with its original.
+- Five seeded samples per scenario. England median 57 → 57 ms (56–61 → 55–62). Union 56 → 57 ms (56–58 → 55–82). Both checksums identical.
+- Candidate numbers measure static entry and Node simulation only. Cold browser timing, retained heap, recovery and first-launch network cost await Chromium. No peak-memory improvement inferred.
