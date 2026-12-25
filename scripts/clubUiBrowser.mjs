@@ -54,7 +54,15 @@ try{
    assert.equal(await p.getByText('Elo',{exact:true}).count(),0);
    assert.equal(await p.getByRole('button',{name:/Developer mode/}).count(),0);
    assert.equal(await nav.getByRole('button',{name:/club rankings|club elo/i}).count(),0);
-   await nav.getByRole('button',{name:'League settings'}).click();
+   await nav.getByRole('button',{name:'Settings',exact:true}).click();
+   assert.equal(await p.getByRole('button',{name:/Developer mode/}).count(),0);
+   await p.getByLabel('Search simulation settings').fill('nonexistent-league');await p.getByText('No competitions match.').waitFor();
+   await p.getByLabel('Search simulation settings').fill('Premier League');
+   await p.getByLabel('Filter simulation settings').selectOption('detailed');await p.getByText('No competitions match.').waitFor();
+   await p.getByLabel('Filter simulation settings').selectOption('all');await fits();
+   const theme=p.getByRole('button',{name:/Switch to (light|dark) mode/}).last();
+   const label=await theme.getAttribute('aria-label');await theme.click();
+   assert.equal(await p.getByRole('button',{name:label,exact:true}).count(),0);await theme.click();
    await p.getByLabel('Premier League simulation level').selectOption('detailed');
    await p.getByText('Saved · Revision 3',{exact:true}).waitFor();
    await nav.getByRole('button',{name:'Club competitions'}).click();

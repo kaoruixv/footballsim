@@ -23,7 +23,7 @@ import {Crest,CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
 import {SeasonTimeline} from './SeasonTimeline';
 import {ClubRankings,LeagueAccess} from './Coefficients';
-import {DeveloperElo} from './DeveloperElo';
+import {ClubSettings} from './ClubSettings';
 import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} from './tableInsights';
 
 type Action = Parameters<typeof change>[1];
@@ -78,7 +78,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/><span>UEFA coefficients</span></button>
       <div className="club-nav-heading">RECORDS & RULES</div>
       <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/><span>Archive & trophies</span></button>
-      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/><span>League settings</span></button>
+      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/><span>Settings</span></button>
       <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/><span>Competition Workshop</span></button>
     </nav>
     <div className="club-main grid min-w-0 gap-3">
@@ -89,13 +89,13 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
         <div className="mt-2">{modes}</div>
       </details>
       <span className="ml-auto text-xs text-muted" role="status">Saved · Revision {t.revision}</span>
-      <details className="fm-disclosure">
+      {tab!=='Settings'&&<details className="fm-disclosure">
         <summary>Branch timeline</summary>
         <form className="mt-2 flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();if(branchName.trim())fork(branchName.trim())}}>
           <input className="fm-control" required maxLength={64} aria-label="Branch name" placeholder="Branch name" value={branchName} onChange={e=>setBranchName(e.target.value)}/>
           <button className="fm-btn" disabled={!branchName.trim()}><GitBranch size={16}/>Save as new timeline</button>
         </form>
-      </details>
+      </details>}
     </div>
     <div className="fm-panel calendar-head club-heading flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
@@ -110,11 +110,11 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
+    {simulation&&tab!=='Settings'&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
       rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
-    {tab==='Rankings'?<><ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>{import.meta.env.DEV&&<DeveloperElo packs={packs} state={simulation?.state}/>}</>:
-    tab==='Settings'?<section className="fm-panel"><div className="fm-header-bar px-4"><h2 className="font-bold">League settings</h2></div><p className="p-3 text-xs text-muted">Background keeps results and standings. Detailed enables available squad and match reports.</p>{packs.map(p=><div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition}><span>{p.title}</span><DetailLevel entry={p} value={t.settings[p.competition]} change={level=>act({type:'level',level,competition:p.competition})}/></div>)}</section>:
+    {tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
+    tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
       {hubView&&<div className="club-shortcuts">{packs.slice(0,6).map(p=><button className="fm-btn" key={p.competition} aria-pressed={code===p.competition} onClick={()=>navigate('Overview',p.competition)}>{p.title}</button>)}</div>}
