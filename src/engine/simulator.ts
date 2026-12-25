@@ -1,3 +1,4 @@
+import { hexOpening, hexSteps, isRoute } from '../data/historical/concacafHex';
 import { recordedStage, recordedPlayoffRoutes, recordedPathHosts } from '../data/historical/qualifyingStages';
 import {FIRST_GENERATED_YEAR,hasStartingXI,fixtureYear,syntheticId} from './management'
 import {samplePoisson as poisson, sampleDixonColesScores as dixonColes} from './goalSampling';
@@ -3336,6 +3337,20 @@ export function createTournament(
     austriaWithdraws, chosenField, pinnedFormat, leagueFormatYear, second
   );
   if (!t) return null;
+  if (type==='WORLD_CUP' && drawMode==='SEEDED_POTS' && !chosenField && hexSteps(year)) {
+    const zone=t.qualificationZones?.find(z=>z.zoneStageType==='CONCACAF_WC_32');
+    if (zone) {
+      const field=[...zone.groups.flatMap(g=>g.nationIds),...zone.byeTeamIds??[]];
+      const active=field.filter(id=>!enforced.some(d=>d.team===id && !d.round &&
+        (d.phase==='WITHDRAWN' || d.phase==='QUALIFYING_SUSPENSION')));
+      const opening=seededHexOpening(zone,year,active,nations);
+      if (opening) {
+        opening.roundWithdrawals=enforced.filter(d=>d.phase==='WITHDRAWN' && d.round && active.includes(d.team))
+          .map(d=>({team:d.team,round:d.round!}));
+        Object.assign(zone,stampZoneMatchYears(opening,type,year));
+      }
+    }
+  }
   // Some recorded stages lock the host even when the setup screen held an earlier vote.
   if(t.hostVote){
     const hosts=getTournamentHostIds(t);
@@ -3828,6 +3843,9 @@ function createTournamentImpl(
           ? redrawQualificationZone(zone, nations, year, type, completedTournaments, linkedUNL, true).updatedZone
           : zone)
         : curatedZones;
+      if (drawMode === 'HISTORICAL_POTS') {
+        allZones = allZones.map(z=>z.zoneStageType==='CONCACAF_HEX' ? freshHexOpening(z,year) : z);
+      }
       if (qSpec.supplementRemainingZones) {
         const eraPlan = buildEraQualificationPlan(
           year,
@@ -5435,10 +5453,60 @@ export function startRecordedSecondRound(zone: QualificationZone, nations: Recor
 
 // Stage shortcuts reconstruct prior results. A draw switch only changes
 // the next fixtures and always keeps the campaign's actual entrants.
+// Keep the regional paths and late entry rounds when drawing new opponents.
+// The two Central American groups in 2002 play alongside the Caribbean ties.
+function seededHexOpening(zone:QualificationZone,year:number,field:string[],nations:Record<string,Nation>) {
+  const opening=hexOpening(year);
+  const waiting=opening.byeTeamIds ?? [];
+  const active=new Set(field);
+  const pick=(slot:string)=> {
+    const id=resolveHistoricalId(slot,nations) ?? slot;
+    if (active.delete(id)) return id;
+    return undefined;
+  };
+  // Respect the selected hosts and active associations in a fresh campaign.
+  // Extra entrants contest preliminary ties for the first late-entry seats.
+  const seeds=waiting.map(pick);
+  const rows=opening.groups.map(g=>g.nationIds.map(id=>pick(id)));
+  const reserves=[...active].sort((a,b)=>nations[b].elo-nations[a].elo);
+  const byes=seeds.map(id=>id ?? reserves.shift());
+  const entrants=rows.map(row=>row.map(id=>id ?? reserves.pop()).filter((id):id is string=>!!id));
+  if (entrants.some(row=>!row.length) || byes.some(id=>!id) || reserves.length>byes.length) return;
+  const delayed=byes.filter((id):id is string=>!!id);
+  while (reserves.length) entrants.push([delayed.shift()!,reserves.pop()!]);
+  const groups=entrants.map((nationIds,i)=>({
+    name:opening.groups[i]?.name ?? 'Preliminary tie '+(i+1),nationIds,matches:[],
+  }));
+  return freshHexOpening({...zone,groups,byeTeamIds:delayed,zoneStageType:'CONCACAF_HEX',
+    currentRound:1,totalRounds:opening.totalRounds,roundLabel:opening.roundLabel,formatLabel:opening.formatLabel,
+    isKnockoutTies:opening.isKnockoutTies,isDoubleLeg:true,drawPots:[]},year);
+}
+
+function freshHexOpening(zone:QualificationZone,year:number) {
+  const rows=freshHexDraw(zone.groups.map(g=>g.nationIds),year,1);
+  const groups=zone.groups.map((g,i)=>{
+    const nationIds=rows[i];
+    const matches=buildRoundRobinMatches(nationIds,'q_hex_r1_'+i,'QUAL',g.name,zone.name,!hexSteps(year)[0].singles?.includes(i+1));
+    return {...g,nationIds,matches};
+  });
+  return {...zone,groups,drawMethodLabel:'Fresh preliminary draw'};
+}
+
+function freshHexDraw(rows:string[][], year:number, round:number) {
+  const regions = year===2002 && round===1 ? [rows.slice(0,2),rows.slice(2)] :
+    year===1998 && round===2 ? [rows.slice(0,8),rows.slice(8)] :
+    year===2002 && round===2 ? [rows.slice(0,2),rows.slice(2,4),rows.slice(4)] : [rows];
+  return regions.flatMap(region=>{
+    const pool=shuffle(region.flat());
+    return region.map(row=>pool.splice(0,row.length));
+  });
+}
+
 export function roundDrawOptions(zone: QualificationZone, year: number, type: CompetitionType) {
   const next = (zone.currentRound ?? 1) + 1;
   // The African group winners had three drawn ties before the 1966 boycott.
   if (zone.zoneStageType === 'AFRO_ASIA_1966' && next === 2 && zone.groups.slice(0,6).every(g=>g.nationIds.length)) return [2];
+  if (zone.zoneStageType === 'CONCACAF_HEX') return next <= hexSteps(year).length ? [next] : [];
   const rounds = stageOptions(zone, year);
   if (type === 'WORLD_CUP' && year === 2026 && zone.zoneStageType === 'AFC_2026' && asianGroups2026[next]) return [next];
   if (recordedStage(type, year, zone) || recordedPathHosts(type,year,zone)) return [next];
@@ -6380,6 +6448,56 @@ function advanceQualificationZoneRoundImpl(
         isKnockoutTies: true,
       };
     }
+  }
+
+  if (stageType === 'CONCACAF_HEX') {
+    const steps = hexSteps(year);
+    const step = steps[curRound];
+    const byes = [...(zone.byeTeamIds ?? [])];
+    if (curRound === 1) {
+      const extras = standings.slice(steps[0].rows.length).map(table=>table[0].nationId);
+      byes.unshift(...extras);
+    }
+    const historical = Boolean(step && wantsRecordedRound(zone,nextRound));
+    const remaining = new Set(byes);
+    const reserved = steps[curRound-1].carry?.split(' ').length ?? 0;
+    // Named entrants join in the same slot order as the initial bye list.
+    // In a customised field a swapped entrant inherits that seat.
+    const entering = byes.slice(reserved);
+
+    const seat = (slot:string) => {
+      if (!isRoute(slot)) {
+        const id = entering.shift();
+        if (!id || !remaining.delete(id)) throw new Error('Missing CONCACAF entrant: '+slot);
+        return id;
+      }
+      const i = Number(slot.slice(1))-1;
+      if (slot.startsWith('b')) {
+        const id = byes[i];
+        if (!remaining.delete(id)) throw new Error('Missing CONCACAF bye: '+slot);
+        return id;
+      }
+      const id = standings[i]?.[slot.startsWith('l') ? 1 : 0]?.nationId;
+      if (!id) throw new Error('Undecided CONCACAF route: '+slot);
+      return id;
+    };
+    const pools = step ? step.rows.map(row=>row.split(' ').map(seat)) :
+      [standings.flatMap(table=>table.slice(0,2).map(r=>r.nationId))];
+    const carry = step?.carry?.split(' ').map(seat) ?? [];
+    const semis = nextRound === totalRounds-1;
+    const ties = Boolean(step && !semis && !(year===2014 && nextRound===2));
+    const names = step?.names;
+    const label = step?.label ?? 'Hexagonal · six teams, home and away';
+    const rows = step ? historical ? pools : freshHexDraw(pools,year,nextRound) : pools;
+    const groups = rows.map((nationIds,i)=>{
+      const name = !step ? 'CONCACAF Hexagonal' : names?.[i] ?? (ties ? 'Tie '+(i+1) : 'Group '+String.fromCharCode(65+i));
+      const matches = buildRoundRobinMatches(nationIds,baseKey+'_r'+nextRound+'_'+i,'QUAL',name,zone.name,true);
+      return {name,nationIds,matches,ruleHint:semis?'Top two advance to the Hexagonal':step?'Winner advances':undefined};
+    });
+    return {...zone, groups, completedRounds,currentRound:nextRound,
+      roundLabel:'Round '+nextRound+' · '+label,isDoubleLeg:true,isKnockoutTies:ties,
+      byeTeamIds:[...carry,...remaining],drawPots:[],
+      drawMethodLabel:!step?'Top two from each semifinal group':historical?'Historical draw · simulated qualifiers':'Fresh draw'};
   }
 
   if (stageType === 'CONCACAF_WC_32') {
@@ -12689,7 +12807,7 @@ export function swapQualificationZoneTeams(
       'QUAL',
       g.name,
       zone.name,
-      isDouble
+      zone.zoneStageType === 'CONCACAF_HEX' ? g.matches.length !== 1 : isDouble
     );
   }
 
@@ -12832,6 +12950,16 @@ export function redrawQualificationZone(
     revertMatchEloForReset(g.matches, updatedNations);
   }
 
+  if (zone.zoneStageType === 'CONCACAF_HEX') {
+    const first = zone.currentRound === 1;
+    const rows = freshHexDraw(zone.groups.map(g=>g.nationIds),year,zone.currentRound ?? 1);
+    const groups = zone.groups.map((g,i)=>{
+      const nationIds=rows[i];
+      const matches=buildRoundRobinMatches(nationIds,'q_hex_redraw_'+zone.currentRound+'_'+i,'QUAL',g.name,zone.name,g.matches.length!==1);
+      return {...g,nationIds,matches};
+    });
+    return {updatedZone:stampZoneMatchYears({...zone,groups,drawMethodLabel:first?'Fresh preliminary draw':'Fresh draw'},competitionType,year),updatedNations};
+  }
   const record=historical ? getHistoricalQualifyingDraw(competitionType,year)?.zones.find(
     z=>z.id===zone.id && z.currentRound===(zone.currentRound ?? 1)
   ) : undefined;

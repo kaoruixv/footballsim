@@ -34,6 +34,11 @@ function contentionCutoff(t: Tournament, z: QualificationZone, g: TournamentGrou
   if (z.zoneStageType === 'AFC_1998' || z.zoneStageType === 'AFC_2002') return round === 1 ? 1 : 2;
   if (z.zoneStageType === 'UEFA_2026' && round === 1) return 2;
   if (z.zoneStageType === 'CAF_2026' && round === 1) return 2;
+  if (z.zoneStageType === 'CONCACAF_HEX') {
+    if (round === (z.totalRounds ?? 1)-1) return 2;
+    if (t.year === 2002 && (round === 3 || (round === 1 && g.nationIds.length === 3))) return 2;
+    return 1;
+  }
   if (z.zoneStageType === 'CONCACAF_2026' && round === 2) return 2;
   if (z.zoneStageType === 'AFC_2026') return [0, 1, 2, 4, 2][round];
   if (z.zoneStageType === 'OFC_2026' && round === 3) return 2;

@@ -503,6 +503,7 @@ export interface QualificationZone {
     | 'UEFA_WC_32'
     | 'AFC_WC_32'
     | 'CAF_WC_32'
+    | 'CONCACAF_HEX'
     | 'CONCACAF_WC_32'
     | 'OFC_WC_32'
     | 'EURO_QF_TIES'

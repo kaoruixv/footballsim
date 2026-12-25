@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '0.9.4';
+export const CURRENT_APP_VERSION = '0.9.5';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'More historical qualifying draws',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'CONCACAF World Cup qualifying, 1998–2018',highlights:[
+    {tag:'ENGINE',text:'All six editions now follow their preliminary rounds, three semifinal groups and the Hexagonal. The 2002 campaign includes separate regional paths and interzonal playoffs.'},
+    {tag:'UI',text:'Choose a historical draw before each eligible round. Each box starts unchecked. The winners in your campaign inherit the recorded places.'},
+  ]},
+  {version:'0.9.4',date:'Dec 2026',title:'More historical qualifying draws',highlights:[
     {tag:'DATA',text:'Added optional groups and knockout ties for African, Asian, North American and Oceanian World Cup qualifying, early European Championships and the 1986 Africa Cup of Nations.'},
     {tag:'FIX',text:'Restored missing byes in Africa in 1974 and 1982. Simulated winners inherit their qualifying slots when the historical draw is selected.'},
   ]},

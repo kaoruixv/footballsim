@@ -10,6 +10,7 @@ import {checkMatchday} from "./matchdayReplay.mjs";
 import {checkHistory} from './historyReplay.mjs';
 import {checkQualifyingStandings} from './qualifyingStandingsReplay.mjs';
 import {checkEligibility} from './eligibilityReplay.mjs';
+import {checkHexagonal} from './concacafHex.mjs';
 import {checkFormats} from './formatReplay.mjs';
 import { checkEuros } from './euroReplay.mjs';
 import assert from 'node:assert/strict';
@@ -57,6 +58,7 @@ try {
   await checkQualifyingStandings(server, {createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes}, createCustomYearState);
   checkEligibility({roundDrawOptions:fixtureEngine.roundDrawOptions,qualifyingReplayReport,simulateMatch,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes,computeGroupStandings},createCustomYearState);
   const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
+  checkHexagonal(fixtureEngine,createCustomYearState);
   checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
   checkEuros({qualifyingReplayReport,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);
   // Advance the historical entrants through the normal draw, then replay all 150 group fixtures.

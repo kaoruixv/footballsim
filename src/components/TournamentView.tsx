@@ -3223,7 +3223,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     </span>
                     {(displayByes?.length ?? 0) > 0 && (
                       <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-ink">
-                        {displayByes!.length} Top Seeds Bye to Next Round
+                        {displayByes!.length} {zone.zoneStageType === 'CONCACAF_HEX' ? 'teams enter later' : 'Top Seeds Bye to Next Round'}
                       </span>
                     )}
                     {!inspectedEntry && zone.drawMethodLabel && (
@@ -3563,6 +3563,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       groupDirectCutoff = 1;
                       groupPlayoffCutoff = 2;
                       groupRuleHint = '1st direct · 2nd to Play-Off';
+                    } else if (stType === 'CONCACAF_HEX' && t.year === 2014 && displayedRound === 2) {
+                      groupDirectCutoff = 1;
+                      groupPlayoffCutoff = 0;
+                      groupRuleHint = 'Group winner advances to the semifinals';
+                    } else if (stType === 'CONCACAF_HEX' && displayedRound === totalRoundNum-1) {
+                      groupDirectCutoff = 2;
+                      groupPlayoffCutoff = 0;
+                      groupRuleHint = 'Top two advance to the Hexagonal';
+                    } else if (stType === 'CONCACAF_HEX' && t.year === 2002 && displayedRound === 1 && group.nationIds.length === 3) {
+                      groupDirectCutoff = 1;
+                      groupPlayoffCutoff = 2;
+                      groupRuleHint = '1st to semifinals · 2nd to interzonal playoffs';
                     } else if (stType === 'CONCACAF_1994' && displayedRound === totalRoundNum - 1) {
                       groupDirectCutoff = 2;
                       groupPlayoffCutoff = 0;

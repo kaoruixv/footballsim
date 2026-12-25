@@ -23,7 +23,7 @@ Where both qualifying and finals records exist, the launch screen also offers a 
 
 Coverage depends on complete entrant and draw records. Partial replay samples do not establish an entire historical stage. Edited scorelines lack a kick-by-kick history, and the playback clock presents recorded highlights rather than simulating individual possessions.
 
-## Later qualifying draws by confederation (0.9.4)
+## Later qualifying draws by confederation (0.9.5)
 
 Select the active zone and check **Use historical Round … draw** before **Advance**. The box starts unchecked for each new draw. A team that wins a preliminary tie can take the recorded berth even if the historical winner lost in your save. Starting in a later round is a separate action that reconstructs earlier results.
 
@@ -33,7 +33,7 @@ This audit covers the later stages of the game's curated editions. Round 1 is se
 | --- | --- | --- |
 | AFC | 1958 Afro-Asian R2–4, 1986 R2–3, 1998 and 2002 R2, 2006–2022 R2–3, 2026 R2–4 | Remaining stages lead to a single pool or tie. The game combines some Asian preliminary rounds. |
 | CAF | 1966 African R2 if all six group winners are restored, 1970 R2, 1974 and 1978 R2–3, 1982 and 1986 R2–4, 1990 R2–3, 1994–2006 R2, 2010–2022 R2–3 | The 1966 boycott removes the African ties by default. In 2010 the simulator keeps host South Africa outside the field. The 2026 semifinal follows seeding. |
-| CONCACAF | 1970, 1986, 1994 and 2022 R2, 2026 R2–3 | 1998, 2002, 2006, 2010, 2014 and 2018 R2 combine different real stages into six groups. See below. |
+| CONCACAF | 1970, 1986, 1994 and 2022 R2, 1998 R2–4, 2002 R2–5, 2006–2014 R2–3, 2018 R2–4, 2026 R2–3 | The six-team Hexagonal takes the top two from each semifinal group. |
 | CONMEBOL | 1986 R2 | The other modeled later stages are a single pool or one final tie. |
 | OFC | 1998 and 2014 R2, 2018 R2–3, 2026 R3 | The simulator takes two regional winners straight through in 1998. The 2022 and 2026 semifinals use fixed crossovers. |
 | UEFA | 1998–2018 R2, 2022 and 2026 R2 and R3 host choice | The 1986 playoff has one possible pairing. |
@@ -42,7 +42,20 @@ Other added competitions include Euro 1960 R2, Euro 1964 R2–3 and AFCON 1986 R
 
 ### CONCACAF formats
 
-The simulated R2 has 22 teams in 1998, 21 in 2014 and 24 in the other four editions. It advances six group winners directly to the Hexagonal. The historical semifinal draw took 12 entrants in three groups, with two qualifiers per group. Applying that draw to the existing R2 would discard teams or introduce byes that the campaign has already played through. See [1998](https://www.rsssf.org/tables/98q.html), [2002](https://www.rsssf.org/tables/2002q.html), [2006](https://www.rsssf.org/tables/2006q.html), [2010](https://www.rsssf.org/tables/2010q.html), [2014](https://www.rsssf.org/tables/2014q.html) and [2018](https://www.rsssf.org/tables/2018q.html).
+New World Cup campaigns use the following paths. Each later draw is independent and starts unchecked. A recorded berth follows the winner of its tie, including an upset. The last six play each other home and away. Existing saves keep their original competition format.
+
+| Edition | Route before the three semifinal groups of four |
+| --- | --- |
+| 1998 | Caribbean preliminaries, Caribbean and Central American ties, Caribbean finals. The two Central American winners wait for the semifinals. |
+| 2002 | Two Central American groups alongside Caribbean ties. Three Caribbean winners and the two Central American winners advance directly. The three Caribbean runners-up play Canada and the two Central American runners-up for three more places. |
+| 2006 | Ten preliminary ties, then 12 ties including the 14 late entrants. |
+| 2010 | Eight two-leg and three single-match preliminary ties, then 12 two-leg ties. |
+| 2014 | Five preliminary ties, then six group winners join the six highest seeds. The Bahamas withdrawal applies in Round 2 only if they advance and the decision is enabled. |
+| 2018 | Seven ties, then ten, then six. The six remaining seeds join for the semifinal groups. |
+
+In a fresh campaign the active field and host can vary. Extra entrants play preliminary ties for reserved seats. The historical opening uses the recorded field with your eligibility settings.
+
+See [1998](https://www.rsssf.org/tables/98q.html), [2002](https://www.rsssf.org/tables/2002q.html), [2006](https://www.rsssf.org/tables/2006q.html), [2010](https://www.rsssf.org/tables/2010q.html), [2014](https://www.rsssf.org/tables/2014q.html) and [2018](https://www.rsssf.org/tables/2018q.html).
 
 ### Records for the additional layouts
 

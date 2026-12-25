@@ -50,6 +50,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
   const rules = getEraCompetitionRules(competitionType, year, confederation);
   const ruleSummary = describeTwoLegTiebreakers(competitionType, year, confederation);
   const qualSet = qualifiedIds ? new Set(qualifiedIds) : null;
+  const mixedLegs = groups.some(g=>g.matches.length===1) && groups.some(g=>g.matches.length===2);
   const isSingleLegRound = groups.length > 0 && groups.every((g) => g.matches.length === 1 || Boolean(g.walkoverWinnerId));
 
   return (
@@ -58,11 +59,11 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
         <div className="flex items-center gap-2 text-accent-ink">
           <Scale className="h-3.5 w-3.5 shrink-0 text-accent-ink" />
           <span className="font-bold uppercase tracking-wider text-[10px]">
-            {isSingleLegRound ? `Single-Leg Knockout Rules (${year})` : `Two-Legged Tiebreakers (${year})`}
+            {mixedLegs ? 'Single matches and two-legged ties' : isSingleLegRound ? `Single-Leg Knockout Rules (${year})` : `Two-Legged Tiebreakers (${year})`}
           </span>
         </div>
         <span className="font-medium text-ink">
-          {isSingleLegRound ? 'Single Match · Extra Time + Penalties if level' : ruleSummary}
+          {mixedLegs ? 'Single matches are decided on the day. '+ruleSummary : isSingleLegRound ? 'Single Match · Extra Time + Penalties if level' : ruleSummary}
         </span>
       </div>
 
@@ -99,7 +100,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
               const leg2Played = Boolean(
                 leg2?.played && leg2.homeScore !== null && leg2.awayScore !== null
               );
-              const bothPlayed = isSingleLegRound ? leg1Played : leg1Played && leg2Played;
+              const bothPlayed = !leg2 ? leg1Played : leg1Played && leg2Played;
 
               // Orient all scores as Team 1 - Team 2 so left + left = Agg left
               const leg1T1 = leg1Played ? (leg1!.homeScore ?? 0) : null;
@@ -315,7 +316,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
 
                   {!isSingleLegRound && (
                     <td className="border-l border-line px-2 py-2 text-center font-mono-num">
-                      {leg2 && onSelectMatch ? (
+                      {!leg2 ? 'Single match' : onSelectMatch ? (
                         <button
                           type="button"
                           onClick={() => onSelectMatch(leg2)}
@@ -371,7 +372,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
                     >
                       <span
                         className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"
-                        title="Bye to Next Round"
+                        title="Bye"
                       />
                       <span className="font-bold text-heading">{nat?.name ?? nid}</span>
                       <NationFlag nation={nat} year={year} size="xs" />
