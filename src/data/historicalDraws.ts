@@ -1,3 +1,4 @@
+import { expandRegionalDraw } from './historical/regionalPaths';
 import {validateDraw,requireNation} from './catalogue';
 import { CompetitionType } from '../types';
 import {
@@ -39,7 +40,7 @@ const CURATED_QUALIFYING_DRAWS: HistoricalQualifyingSpec[] = [
   ...CONTINENTAL_QUALIFYING_DRAWS,
   ...EXTRA_CONTINENTAL_QUALIFYING_DRAWS,
   ...REGIONAL_QUALIFYING_DRAWS,
-];
+].map(expandRegionalDraw);
 
 const CURATED_FINALS_DRAWS: HistoricalFinalsSpec[] = [
   // === FIFA WORLD CUP FINALS (ALL 23 EDITIONS: 1930–2026) ===

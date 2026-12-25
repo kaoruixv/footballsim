@@ -15,6 +15,7 @@ export function checkFormats(engine, createState, specs) {
     const zone = cup.qualificationZones.find(z => z.id === zoneId);
     assert.equal(zone.zoneStageType,format);
     const group = zone.groups.find(g => g.name === name);
+    assert.ok(group,year+' '+zoneId+' '+name+' '+zone.groups[0]?.name);
     for (const [h,a,x,y,date] of records) {
       const match = group.matches.find(m => !m.played && m.homeId === h && m.awayId === a);
       assert.ok(match, year+' '+name+' '+date+' '+h+' v '+a);

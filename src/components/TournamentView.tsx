@@ -3476,7 +3476,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const displayedRound = inspectedEntry ? inspectedEntry.round : activeRoundNum;
                     const stType = zone.zoneStageType ?? 'STANDARD';
 
-                    const legacyAfcFinalGroups = displayedRound === 3 &&
+                    const regionalAfc = stType === 'REGIONAL_PATH' && t.type === 'WORLD_CUP' &&
+                      zone.confederation === 'AFC' && [2010, 2014].includes(t.year);
+                    const legacyAfcFinalGroups = regionalAfc ? displayedRound === 4 : displayedRound === 3 &&
                       ['AFC_2006', 'AFC_2010_14', 'AFC_WC_32'].includes(stType);
                     const afcMixedRound = legacyAfcFinalGroups ||
                       (stType === 'AFC_2026' && [3, 4].includes(displayedRound));
@@ -3484,7 +3486,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const concacafRunnerRace = stType === 'CONCACAF_2026' && displayedRound === 3;
                     const playoffDestination = cafRunnerRace ? 'Advance to CAF playoff'
                       : concacafRunnerRace ? 'Advance to intercontinental playoff'
-                      : legacyAfcFinalGroups ? 'Advance to AFC Round 4 playoff'
+                      : legacyAfcFinalGroups ? `Advance to AFC Round ${displayedRound + 1} playoff`
                       : afcMixedRound ? `Advance to AFC Round ${displayedRound + 1}` : 'Advance to play-offs';
 
                     const afcRunnerUpRace = stType === 'AFC_WC_32' && displayedRound === 2 && gCount === 8;
@@ -3529,6 +3531,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       groupPlayoffCutoff = 2;
                       groupRuleHint = '1st direct · Best 2nds PO';
                     } else if (
+                      (regionalAfc && displayedRound === 3) ||
                       (stType === 'AFC_2010_14' && displayedRound === 2) ||
                       (stType === 'AFC_2026' && displayedRound === 2) ||
                       (stType === 'CONCACAF_2026' && displayedRound === 2) ||
@@ -3546,7 +3549,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     } else if (legacyAfcFinalGroups) {
                       groupDirectCutoff = stType === 'AFC_WC_32' ? Math.max(1, Math.floor(directCount / 2)) : 2;
                       groupPlayoffCutoff = groupDirectCutoff + 1;
-                      groupRuleHint = `Top ${groupDirectCutoff} qualify for World Cup · Next place to AFC Round 4 playoff`;
+                      groupRuleHint = `Top ${groupDirectCutoff} qualify for World Cup · Next place to AFC Round ${displayedRound + 1} playoff`;
                     } else if (stType === 'AFC_2026' && displayedRound === 3) {
                       groupDirectCutoff = 2;
                       groupPlayoffCutoff = 4;

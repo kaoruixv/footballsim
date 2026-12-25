@@ -338,7 +338,7 @@ try{
     const cup=universe.activeTournament
     for(const z of cup.qualificationZones){
       for(let r=2;r<=z.totalRounds;r++)assert.equal(s.wantsRecordedRound(z,r),false,year+' '+z.name)
-      z.historicalDraws={2:true,3:true,4:true}
+      z.historicalDraws=Object.fromEntries(Array.from({length:z.totalRounds-1},(_,i)=>[i+2,true]))
     }
     const route=recordedPlayoffRoutes(cup)
     cup.pendingHistoricalPlayoffs=true

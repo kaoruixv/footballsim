@@ -1,3 +1,4 @@
+import {regionalPath} from './regionalPaths';
 import type { CompetitionType, QualificationZone, Tournament } from '../../types';
 
 // Each row is a group or a tie. Consecutive semifinals feed one path final.
@@ -54,6 +55,10 @@ const recordedStages: Record<string, string[]> = {
   WORLD_CUP_2014_OFC_2: ['tahiti new_caledonia vanuatu samoa','new_zealand solomon_islands fiji papua_new_guinea'],
   WORLD_CUP_2018_OFC_2: ['papua_new_guinea new_caledonia tahiti samoa','new_zealand solomon_islands fiji vanuatu'],
   // RSSSF 60e, 64e and 86a: European Nations' Cup and African Cup of Nations.
+  EUROS_1960_UEFA_1: [
+    'ussr hungary','france greece','romania turkey','norway austria',
+    'yugoslavia bulgaria','east_germany portugal','poland spain','denmark czechoslovakia',
+  ],
   EUROS_1960_UEFA_2: ['ussr spain','romania czechoslovakia','france austria','portugal yugoslavia'],
   EUROS_1964_UEFA_2: [
     'spain n_ireland','austria ireland','bulgaria france','east_germany hungary',
@@ -182,7 +187,10 @@ export function recordedPathHosts(type: CompetitionType, year: number, zone: Qua
 export function recordedStage(type: CompetitionType, year: number, zone: QualificationZone) {
   const round = (zone.currentRound ?? 1) + 1;
   if (round > (zone.totalRounds ?? 1)) return;
-  const key = [type, year, zone.confederation, round].join('_');
+  const path = regionalPath(type,year,zone);
+  const target = path?.steps[round-1].archiveRound;
+  if (path && !target) return;
+  const key = [type, year, zone.confederation, target ?? round].join('_');
   const groups = recordedStages[key]?.map(row => row.split(' '));
   if (!groups) return;
   if (key === 'WORLD_CUP_2010_CAF_2' && zone.byeTeamIds?.includes('eritrea')) groups[10].push('eritrea');

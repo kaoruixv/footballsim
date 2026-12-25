@@ -1,3 +1,4 @@
+import { regionalPath, asianByes2010, asianSeeds2010, routeId, type RegionalPath } from '../data/historical/regionalPaths';
 import { hexOpening, hexSteps, isRoute } from '../data/historical/concacafHex';
 import { recordedStage, recordedPlayoffRoutes, recordedPathHosts } from '../data/historical/qualifyingStages';
 import {FIRST_GENERATED_YEAR,hasStartingXI,fixtureYear,syntheticId} from './management'
@@ -3646,11 +3647,16 @@ function createTournamentImpl(
     undefined,undefined,disableWw2,bidSize);
 
   // Historical Draw mode: load curated real draws OR historical host/size/multi-stage era draw
-  if (drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
-    let qSpec =
-      withQualifications && competitionSupportsQualifiersInYear(type, year, drawMode)
-        ? getHistoricalQualifyingDraw(type, year)
-        : null;
+  const curated = withQualifications && competitionSupportsQualifiersInYear(type, year, drawMode)
+    ? getHistoricalQualifyingDraw(type,year) : null;
+  // An era-format campaign can keep the original entrants and byes while
+  // drawing new opponents. Custom fields and host votes use the era planner.
+  const regionalSeason = drawMode==='SEEDED_POTS' && qualificationFormatMode==='ERA_AUTO' &&
+    (desiredSize==='AUTO' || desiredSize===curated?.teamCount) && !chosenField && !hostVote &&
+    validPreferred.every(id=>curated?.hostIds.includes(id)) && finalsFormatOverride==='ERA_DEFAULT' &&
+    curated?.zones.some(z=>z.zoneStageType==='REGIONAL_PATH');
+  if (regionalSeason || drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
+    let qSpec = curated;
 
     if (drawMode === 'TIMELINE') {
       const vote = hostVote ?? (validPreferred.length ? undefined : eligibleBidWinner());
@@ -3842,7 +3848,13 @@ function createTournamentImpl(
           : zone)
         : curatedZones;
       if (drawMode === 'HISTORICAL_POTS') {
-        allZones = allZones.map(z=>z.zoneStageType==='CONCACAF_HEX' ? freshHexOpening(z,year) : z);
+        allZones = allZones.map(z=>{
+          if(z.zoneStageType==='CONCACAF_HEX') return freshHexOpening(z,year);
+          return z.zoneStageType==='REGIONAL_PATH' && !z.drawPots?.length ? freshRegionalOpening(z,year) : z;
+        });
+      }
+      if (regionalSeason) {
+        allZones=allZones.map(z=>freshRegionalOpening(z,year));
       }
       if (qSpec.supplementRemainingZones) {
         const eraPlan = buildEraQualificationPlan(
@@ -5480,6 +5492,151 @@ function seededHexOpening(zone:QualificationZone,year:number,field:string[],nati
     isKnockoutTies:opening.isKnockoutTies,isDoubleLeg:true,drawPots:[]},year);
 }
 
+
+function asianCupRoute(zone:QualificationZone, tables:GroupStanding[][], nations:Record<string,Nation>,
+  year:number, round:number, layout:string[], locked:string[]) {
+  const waiting=zone.byeTeamIds??[];
+  const winners=tables.map(t=>t[0].nationId);
+  const losers=tables.map(t=>t.at(-1)!.nationId);
+  let field:string[];
+  let carry:string[]=[];
+  if(round===2){
+    const rank=(place:number)=>computeNormalizedPlaceRanking(zone.groups,place,nations,year,'ASIAN_CUP','AFC');
+    const order=[...winners,...[1,2,3,4].flatMap(rank)].filter(id=>!zone.groups.some(g=>g.annulAfter?.[id]));
+    const host=zone.automaticIds?.[0] ?? (year===2019?'uae':'qatar');
+    const available=order.filter(id=>id!==host);
+    // Qatar also occupied a direct berth through joint qualifying. The host
+    // seat is always separate from the places played for in the final groups.
+    const count=year===2019?11:12;
+    locked.push(...available.splice(0,count));
+    // The lowest ranked entrant in 2019 waits for playoff II. With
+    // reinstated North Korea, play an extra tie for the last 2023 place.
+    const places=year===2019?16:available.length===27?21:22;
+    if(year===2023 && available.length===27) layout=[...layout,'x x'];
+    carry=available.splice(0,places);
+    if (year===2019) carry.push(available.pop()!);
+    field=available;
+  } else if(year===2019 && round===3){
+    field=[...losers,...waiting.slice(-1)];
+    carry=[...waiting.slice(0,-1),...winners];
+  } else {
+    field=[...waiting,...winners];
+    if(year===2019){
+      // Kuwait's suspension and Guam's withdrawal opened two berths for
+      // the Solidarity Cup finalists. A team already through cannot re-enter.
+      const vacancies=field.filter(id=>id==='kuwait'||id==='guam').length;
+      const replacements=['nepal','macau',...losers,...zone.completedRounds?.[0]?.groups.flatMap(g=>g.nationIds)??[]];
+      const used=new Set([...field,...locked,'uae']);
+      const reserves=[...new Set(replacements)].filter(id=>!used.has(id)&&nations[id]);
+      if(reserves.length>=vacancies)field=field.map(id=>id==='kuwait'||id==='guam'?reserves.shift()!:id);
+    }
+  }
+  return {rows:partitionRoute(field,layout),carry,layout};
+}
+
+function advanceRegionalRoute(zone:QualificationZone, route:RegionalPath,
+  completedRounds:NonNullable<QualificationZone['completedRounds']>, tables:GroupStanding[][],
+  nations:Record<string,Nation>, year:number, competition:CompetitionType):QualificationZone {
+  const round=zone.currentRound ?? 1;
+  const step=route.steps[round];
+  const recorded=!!step.draw && wantsRecordedRound(zone,round+1);
+  const incoming=zone.byeTeamIds??[];
+  const waiting=new Set(incoming);
+  const slotFor=(id:string)=>{
+    const index=Number(id.slice(1))-1;
+    if (routeId(id)){
+      if (id.startsWith('b'))return incoming[index];
+      const table=tables[index];
+      return table?.[id[0]==='l'?table.length-1:id[0]==='r'?1:id[0]==='t'?2:0]?.nationId;
+    }
+    return resolveHistoricalId(id,nations) ?? id;
+  };
+  const consume=(id:string)=>{
+    const actual=slotFor(id);
+    waiting.delete(actual);
+    return actual;
+  };
+  const held=step.carry?.split(' ').map(consume) ?? [];
+  let layout=step.rows;
+  let rows=layout.map(line=>line.split(' ').map(consume));
+  const locked=[...zone.lockedQualifiedIds??[]];
+  const winners=tables.map(t=>t[0]?.nationId).filter(Boolean);
+  if (competition==='WORLD_CUP' && zone.confederation==='AFC' && (year===2010 || year===2014)){
+    if (year===2010 && round===1){
+      // Eleven highest-ranked first-round winners skip the four return ties.
+      const seeded=[...winners].sort((a,b)=>asianSeeds2010.indexOf(a)-asianSeeds2010.indexOf(b));
+      const exempt=seeded.slice(0,11);
+      const pool=seeded.slice(11);
+      const seen=new Set(rows.flat().filter(id=>pool.includes(id)));
+      const alternates=pool.filter(id=>!seen.has(id));
+      rows=rows.map(row=>row.map(id=>seen.has(id)?id:alternates.shift()!));
+      held.push(...exempt);
+    }
+    if(round===2) rows=partitionRoute([...winners,...waiting],step.rows);
+    if(round===3) rows=partitionRoute(tables.flatMap(table=>table.slice(0,2).map(row=>row.nationId)),step.rows);
+    if(round===4)locked.push(...tables.flatMap(table=>table.slice(0,2).map(r=>r.nationId)));
+    if(round===2)waiting.clear();
+  }
+  if(competition==='ASIAN_CUP' && round>=2){
+    const playoff=asianCupRoute(zone,tables,nations,year,round,step.rows,locked);
+    rows=playoff.rows;
+    layout=playoff.layout;
+    held.push(...playoff.carry);
+    waiting.clear();
+  }
+  if (competition==='ASIAN_CUP' && recorded && round>=2 && !step.archiveRound) {
+    const ids=rows.flat();
+    rows=layout.map(line=>line.split(' '));
+    const vacancies=ids.filter(id=>!rows.flat().includes(id));
+    rows=rows.map(pool=>pool.map(id=>ids.includes(id)?id:vacancies.shift()!));
+  }
+  if (step.draw && !recorded){
+    // Keep teams in the regions that staged their qualifying matches.
+    const regions=step.drawRegions ?? [rows.map((_,index)=>index+1)];
+    for(const indices of regions){
+      const pool=shuffle(indices.flatMap(i=>rows[i-1]));
+      for(const i of indices)rows[i-1]=pool.splice(0,rows[i-1].length);
+    }
+  }
+  const groups=rows.map((nationIds,i)=>{
+    const name=step.names?.[i] ?? (nationIds.length===2?'Tie '+(i+1):'Group '+String.fromCharCode(65+i));
+    const double=step.doubleRows?.includes(i+1) || !(step.single || step.singleRows?.includes(i+1));
+    const matches=buildRoundRobinMatches(nationIds,'q_'+zone.id+'_r'+(round+1)+'_'+i,'QUAL',name,zone.name,double);
+    const slot=step.slots?.[i];
+    return {name,nationIds,matches,directSlots:slot?.directSlots,playoffSlots:slot?.playoffSlots,
+      interconfedPlayoffSlots:slot?.interconfedPlayoffSlots,ruleHint:slot?.ruleHint};
+  });
+  const active=groups.flatMap(g=>g.nationIds);
+  const byes=[...held,...waiting].filter(id=>!active.includes(id)&&!locked.includes(id));
+  if(active.some(id=>!nations[id])||new Set(active).size!==active.length)throw new Error(zone.name+' · invalid entrants for '+step.label);
+  return {...zone,groups,completedRounds,byeTeamIds:byes,lockedQualifiedIds:locked,qualifiedIds:locked,
+    currentRound:round+1,roundLabel:'Round '+(round+1)+' · '+step.label,isDoubleLeg:!step.single,
+    isKnockoutTies:groups.every(g=>g.nationIds.length<=2),drawPots:[],
+    drawMethodLabel:step.draw ? recorded?'Historical draw · simulated qualifiers':'Fresh draw':'Advancement by qualifying position'};
+}
+
+function partitionRoute(ids:string[],rows:string[]) {
+  const pool=ids.slice();
+  const result=rows.map(row=>pool.splice(0,row.split(' ').length));
+  if (pool.length || result.some((g,i)=>g.length!==rows[i].split(' ').length))
+    throw new Error('Regional qualifying draw has an unexpected number of entrants');
+  return result;
+}
+
+// Preserve uneven fields, single-site schedules and recorded byes. A fresh
+// draw changes the entrants in each fixture slot, including home/away order.
+function freshRegionalOpening(zone:QualificationZone,year:number) {
+  if(zone.zoneStageType==='CONCACAF_HEX') return freshHexOpening(zone,year);
+  const pool=shuffle(zone.groups.flatMap(g=>g.nationIds));
+  const groups=zone.groups.map(g=>{
+    const nationIds=pool.splice(0,g.nationIds.length);
+    const ids=new Map(g.nationIds.map((id,j)=>[id,nationIds[j]]));
+    const matches=g.matches.map(m=>({...m,homeId:ids.get(m.homeId!)!,awayId:ids.get(m.awayId!)!}));
+    return {...g,nationIds,matches};
+  });
+  return {...zone,groups,drawPots:[],drawMethodLabel:'Fresh qualifying draw'};
+}
+
 function freshHexOpening(zone:QualificationZone,year:number) {
   const rows=freshHexDraw(zone.groups.map(g=>g.nationIds),year,1);
   const groups=zone.groups.map((g,i)=>{
@@ -5504,6 +5661,8 @@ export function roundDrawOptions(zone: QualificationZone, year: number, type: Co
   const next = (zone.currentRound ?? 1) + 1;
   // The African group winners had three drawn ties before the 1966 boycott.
   if (zone.zoneStageType === 'AFRO_ASIA_1966' && next === 2 && zone.groups.slice(0,6).every(g=>g.nationIds.length)) return [2];
+  const path=regionalPath(type,year,zone);
+  if (path) return path.steps[next-1]?.draw ? [next] : [];
   if (zone.zoneStageType === 'CONCACAF_HEX') return next <= hexSteps(year).length ? [next] : [];
   const rounds = stageOptions(zone, year);
   if (type === 'WORLD_CUP' && year === 2026 && zone.zoneStageType === 'AFC_2026' && asianGroups2026[next]) return [next];
@@ -6448,6 +6607,8 @@ function advanceQualificationZoneRoundImpl(
     }
   }
 
+  const route=regionalPath(competitionType,year,zone);
+  if (route) return advanceRegionalRoute(zone, route, completedRounds, standings, nations,year,competitionType);
   if (stageType === 'CONCACAF_HEX') {
     const steps = hexSteps(year);
     const step = steps[curRound];

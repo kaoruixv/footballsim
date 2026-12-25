@@ -34,6 +34,25 @@ function contentionCutoff(t: Tournament, z: QualificationZone, g: TournamentGrou
   if (z.zoneStageType === 'AFC_1998' || z.zoneStageType === 'AFC_2002') return round === 1 ? 1 : 2;
   if (z.zoneStageType === 'UEFA_2026' && round === 1) return 2;
   if (z.zoneStageType === 'CAF_2026' && round === 1) return 2;
+  if (z.zoneStageType === 'REGIONAL_PATH') {
+    const index=z.groups.indexOf(g);
+    if(t.type==='ASIAN_CUP'){
+      if(round===2 || (t.year===2019 && round===3)) return;
+      return 1;
+    }
+    if(z.confederation==='OFC'){
+      if(t.year===1998 && round===1) return index===0?2:1;
+      if(t.year===2010 && round<=3) return round===3 && index===1 ? 1 : 2;
+    }
+    if(z.confederation==='AFC'){
+      if([2010,2014].includes(t.year)) return [0,1,1,2,3][round];
+      if([1974,1982].includes(t.year) && round===1) return 2;
+      if(t.year===1974 && round===2 && index<2) return 2;
+      if(t.year===1982 && round===2 && index>=3) return 2;
+      if(t.year===1978 && round===1 && index===0) return 2;
+    }
+    return 1;
+  }
   if (z.zoneStageType === 'CONCACAF_HEX') {
     if (round === (z.totalRounds ?? 1)-1) return 2;
     if (t.year === 2002 && (round === 3 || (round === 1 && g.nationIds.length === 3))) return 2;

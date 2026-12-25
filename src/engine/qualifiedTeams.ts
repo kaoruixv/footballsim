@@ -19,6 +19,9 @@ function guaranteedPlaces(t: Tournament, z: QualificationZone, g: TournamentGrou
     return Math.floor(seats / z.groups.length);
   }
   switch (z.zoneStageType) {
+    case 'REGIONAL_PATH':
+      if (t.type==='WORLD_CUP' && z.confederation==='AFC' && round===4 && [2010,2014].includes(t.year)) return 2;
+      return 0;
     case 'UEFA_2026':
     case 'CAF_2026':
     case 'UEFA_WC_32':

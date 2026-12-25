@@ -39,9 +39,11 @@ try {
     }
     // Exercise edits separately from the unmodified historical simulation.
     const entry=state.activeTournament
-    const zone=entry.status==='QUALIFYING'?entry.qualificationZones.findIndex(z=>z.groups.some(g=>g.nationIds.length>2)):undefined
+    // A restored preliminary round can consist entirely of two-leg ties.
+    const editable=(g,z)=>g.nationIds.length>=(z?.zoneStageType==='REGIONAL_PATH'?2:3) && g.matches.some(m=>!m.played&&!m.awardedScore)
+    const zone=entry.status==='QUALIFYING'?entry.qualificationZones.findIndex(z=>z.groups.some(g=>editable(g,z))):undefined
     const groups=zone===undefined?entry.groups:entry.qualificationZones[zone]?.groups
-    const group=groups?.findIndex(g=>g.nationIds.length>2&&g.matches.some(m=>!m.played&&!m.awardedScore))
+    const group=groups?.findIndex(g=>editable(g,zone===undefined?undefined:entry.qualificationZones[zone]))
     if(group>=0&&['GROUPS','QUALIFYING'].includes(entry.status)){
       const sample=cmd.applyFixture(state,{mode:'group',group,zone}).state
       const fixtures=x=>(zone===undefined?x.groups:x.qualificationZones[zone].groups)[group].matches

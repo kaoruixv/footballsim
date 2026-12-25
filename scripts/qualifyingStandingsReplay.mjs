@@ -11,7 +11,7 @@ export async function checkQualifyingStandings(server, engine, createState) {
     const cup = engine.createTournament(year, 'WORLD_CUP', state.nations, 'AUTO', undefined, true,
       undefined, [], 35, 'ERA_AUTO', 'HISTORICAL_DRAW');
     let zone = cup.qualificationZones.find(z => z.confederation === 'AFC');
-    while (zone.currentRound <= (year === 2026 ? 4 : 3)) {
+    while (zone.currentRound <= ([2010, 2014, 2026].includes(year) ? 4 : 3)) {
       if (year === 2022 && zone.currentRound === 3) {
         // Install the historical draw at this checkpoint, then replay all 60 results.
         const scores = JSON.parse(readFileSync(new URL('./fixtures/afc2022-third-round.json', import.meta.url)));
@@ -47,7 +47,7 @@ export async function checkQualifyingStandings(server, engine, createState) {
         assert.equal(marked.length, entrants.length);
         for (const id of entrants) assert.ok(marked.some(row => row.includes('data-nation-id="' + id + '"')), year + ' ' + id);
       }
-      if (zone.currentRound >= 3) {
+      if (zone.currentRound >= ([2010,2014].includes(year) ? 4 : 3)) {
         state.activeTournament = {...cup, qualificationZones: [zone]};
         const html = renderToStaticMarkup(createElement(TournamentView, {state}));
         const direct = new Set(next.lockedQualifiedIds.filter(id => !zone.lockedQualifiedIds?.includes(id)));
