@@ -2443,8 +2443,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   return (
     <div className="space-y-4 p-4 lg:p-5">
       {/* Header */}
-      <div className="cup-header rounded-lg border border-line bg-surface p-4">
-        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+      <div className="cup-header rounded-lg border border-line bg-surface p-4" data-phase={t.status}>
+        <div className="cup-overview flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
             <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
             {t.editionNote&&<p className="mb-1 text-xs text-muted">{t.editionNote}</p>}
@@ -2534,7 +2534,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="cup-actions flex flex-wrap items-center gap-2">
             {nextFixture && <div id="next-matchday" role="status" className="w-full text-xs font-semibold text-muted">
               {activeZone&&t.status==='QUALIFYING'&&activeZone.name+' · '}Matchday {nextFixture.matchday??1} · {dayCount} scheduled fixture{dayCount===1?'':'s'}
             </div>}
@@ -2791,7 +2791,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   title="Pause this competition and return to the international timeline"
                 >
                   <Pause className="h-3.5 w-3.5" />
-                  Pause and return to timeline
+                  <span>Pause<span className="pause-detail"> and return to timeline</span></span>
                 </button>
                 <button
                   type="button"
@@ -2908,7 +2908,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </strong>
           </span>
           {pulseTopScorer && (
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex flex-wrap items-center gap-1.5">
               <span>Top Scorer:</span>
               <NationFlag
                 nation={nations[pulseTopScorer.nationId]}
@@ -4888,10 +4888,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">
-          <div className="max-h-[78vh] overflow-x-auto overflow-y-auto rounded-lg border border-line bg-surface p-4">
-            <div className="flex min-w-[780px] gap-4">
+          <div className="bracket-panel max-h-[78vh] overflow-auto rounded-lg border border-line bg-surface p-3">
+            <div className="bracket-rounds">
               {stagesPresent.map((stage) => {
                 const stageMatches = t.knockoutMatches.filter((m) => m.stage === stage);
+                const returnLegs = new Map(stageMatches.filter(m => m.firstLegId).map(m => [m.firstLegId, m]));
+                const ties = stageMatches.filter(m => !m.firstLegId || !fixtures.byId.has(m.firstLegId));
                 const label =
                   stage === 'R128'
                     ? 'Round of 128'
@@ -4907,22 +4909,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               ? 'Semi-Finals'
                               : 'Final';
                 return (
-                  <div key={stage} className="flex min-w-[180px] flex-1 flex-col">
+                  <div key={stage} className="bracket-round">
                     <div className="mb-2.5 border-b border-line pb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-muted">
                       {label}
                     </div>
-                    <div className="flex flex-1 flex-col justify-around gap-2.5">
-                      {stageMatches.map((m) => (
-                        <BracketMatchCard
-                          key={m.id}
-                          match={m}
-                          first={m.firstLegId?t.knockoutMatches.find(x=>x.id===m.firstLegId):undefined}
-                          nations={nations}
-                          year={t.year}
-                          isFinal={stage === 'FINAL'}
-                          onClick={() => openMatchEditor(m)}
-                        />
-                      ))}
+                    <div className="flex flex-1 flex-col justify-around gap-3">
+                      {ties.map(m => {
+                        const second = returnLegs.get(m.id);
+                        return second ? (
+                          <BracketTie key={m.id} first={m} second={second} nations={nations}
+                            year={t.year} onOpen={openMatchEditor}/>
+                        ) : (
+                          <BracketMatchCard key={m.id} match={m} nations={nations} year={t.year}
+                            isFinal={stage === 'FINAL'} onClick={() => openMatchEditor(m)}/>
+                        );
+                      })}
                     </div>
                   </div>
                 );
@@ -5396,14 +5397,72 @@ const PodiumCard: React.FC<{
   );
 };
 
+function BracketTie({ first, second, nations, year, onOpen }: {
+  first: Match;
+  second: Match;
+  nations: Record<string, Nation>;
+  year: number;
+  onOpen: (match: Match) => void;
+}) {
+  const winner = second.tieWinnerId && nations[second.tieWinnerId];
+  const homeTotal = (second.homeScore ?? 0) + (first.awayScore ?? 0);
+  const awayTotal = (second.awayScore ?? 0) + (first.homeScore ?? 0);
+  const winnerAtHome = second.tieWinnerId === second.homeId;
+  const result = second.decidedBy === 'PENS' ? 'on penalties'
+    : second.decidedBy === 'REPLAY' ? 'after a replay'
+    : second.decidedBy === 'LOTS' ? 'by lot'
+    : homeTotal === awayTotal ? 'on away goals' : 'on aggregate';
+
+  return (
+    <div className={`overflow-hidden rounded-md border bg-inset ${second.stage === 'FINAL' ? 'border-amber-500/60' : 'border-line'}`}>
+      {first.played && second.played && winner && (
+        <div className="flex flex-wrap items-center gap-x-2 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-ink">
+          <NationFlag nation={winner} year={year} size="xs"/>
+          <span>{winner.name} {second.stage === 'FINAL' ? 'win' : 'advance'} {result}</span>
+          <span className="ml-auto">
+            {winnerAtHome ? homeTotal : awayTotal}–{winnerAtHome ? awayTotal : homeTotal} agg.
+          </span>
+        </div>
+      )}
+      {[first, second].map(leg => (
+        <button key={leg.id} disabled={!leg.homeId || !leg.awayId} onClick={() => onOpen(leg)}
+          className="block w-full border-line px-3 py-2 text-left text-xs not-first:border-t enabled:hover:bg-raised focus-visible:-outline-offset-2 disabled:cursor-default disabled:opacity-60">
+          <span className="mb-1 flex justify-between text-[11px] text-muted">
+            <span>Leg {leg.leg}</span>
+            {leg.fixtureDate}
+          </span>
+          <span className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-heading">
+            {[leg.homeId, leg.awayId].map((id, index) => (
+              <React.Fragment key={index}>
+                {index === 1 && <strong className="min-w-12 text-center text-sm tabular-nums">
+                  {leg.played ? `${leg.homeScore}–${leg.awayScore}` : 'vs'}
+                </strong>}
+                <span className={`flex items-center gap-1.5 wrap-anywhere ${index ? 'flex-row-reverse text-right' : ''}`}>
+                  <NationFlag nation={id ? nations[id] : null} year={year} size="xs"/>
+                  {id ? nations[id]?.name : 'TBD'}
+                </span>
+              </React.Fragment>
+            ))}
+          </span>
+          {leg.played && leg.decidedBy && leg.decidedBy !== 'REGULAR' && (
+            <span className="mt-1 block text-center text-[11px] text-amber-ink">
+              {leg.decidedBy === 'PENS' ? `Penalties ${leg.homePen}–${leg.awayPen}` : leg.decidedBy.replace(/_/g, ' ')} {leg.replayScore}
+            </span>
+          )}
+          <BracketGoals match={leg}/>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const BracketMatchCard: React.FC<{
   match: Match;
   nations: Record<string, Nation>;
   year: number;
   isFinal?: boolean;
-  first?: Match;
   onClick: () => void;
-}> = ({ match, first, nations, year, isFinal, onClick }) => {
+}> = ({ match, nations, year, isFinal, onClick }) => {
   const h = match.homeId ? nations[match.homeId] : null;
   const a = match.awayId ? nations[match.awayId] : null;
   const homeWon = match.played && match.winnerId === match.homeId;
@@ -5423,7 +5482,6 @@ const BracketMatchCard: React.FC<{
     >
       {(match.fixtureDate||match.leg||match.resolution)&&<div className="px-2.5 py-1 text-[10px] text-muted">
         {[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution].filter(Boolean).join(' · ')}
-        {first?.played&&match.played&&<div>Aggregate {first.awayScore!+match.homeScore!}–{first.homeScore!+match.awayScore!} · {nations[match.tieWinnerId!]?.code} advance</div>}
       </div>}
       <div
         className={`flex items-center justify-between border-b border-line px-2.5 py-1.5 text-xs ${
@@ -5462,15 +5520,19 @@ const BracketMatchCard: React.FC<{
           {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}${match.replay?'':' · score only'}` : match.decidedBy.replace(/_/g, ' ')}
         </div>
       )}
-      {match.played && match.goals && match.goals.length > 0 && (
-        <div className="border-t border-line bg-canvas px-2 py-1 text-[9px] text-muted">
-          {match.goals
-            .slice(0, 3)
-            .map((g) => `${g.minute}' ${g.teamOnly?'Team goal':g.scorerName}${g.isOwnGoal?' (OG)':''}`)
-            .join(' · ')}
-          {match.goals.length > 3 ? ` +${match.goals.length - 3}` : ''}
-        </div>
-      )}
+      <BracketGoals match={match} className="border-t border-line bg-canvas px-2 py-1"/>
     </button>
   );
 };
+
+function BracketGoals({ match, className = 'mt-1' }: { match: Match; className?: string }) {
+  if (!match.played || !match.goals?.length) return null;
+  return (
+    <span className={`block text-[11px] text-muted ${className}`}>
+      {match.goals.slice(0, 3)
+        .map(g => `${g.minute}' ${g.teamOnly ? 'Team goal' : g.scorerName}${g.isOwnGoal ? ' (OG)' : ''}`)
+        .join(' · ')}
+      {match.goals.length > 3 ? ` +${match.goals.length - 3}` : ''}
+    </span>
+  );
+}

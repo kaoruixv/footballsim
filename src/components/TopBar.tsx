@@ -63,9 +63,13 @@ export const TopBar: React.FC<TopBarProps> = ({
     setEditingYear(false);
   };
 
+  const timelineLabel = timelineName || state.scenarioName;
+  const showScenario = timelineLabel.replace(/ \(\d+\)$/, '') !== state.scenarioName;
+  const context = [timelineLabel, showScenario && state.scenarioName, activeNationsCount + ' nations'].filter(Boolean).join(' · ');
+
   return <header className="command-bar">
     <div className="page-name">
-      <p title={state.scenarioName}>{timelineName&&timelineName!==state.scenarioName?timelineName+' · ':''}{state.scenarioName} · {activeNationsCount} nations</p>
+      <p title={context}>{context}</p>
       <h1 tabIndex={-1}>{activeScreen==='TOURNAMENT'&&!state.activeTournament?'International timeline':SCREEN_TITLES[activeScreen]}</h1>
     </div>
     <div className="session-actions">
