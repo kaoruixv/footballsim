@@ -65,6 +65,7 @@ for(const start of ['2026-01-01','2026-07-01']){
 const assets=readdirSync(join(dir,'assets'));
 const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   const contents=readFileSync(join(dir,'assets',f));
+  assert(!contents.includes('Developer mode: Club Elo inspector')&&!contents.includes('Search developer club Elo'),'Developer UI leaked in '+f);
   return {file:f,bytes:contents.length,gzip:gzipSync(contents).length};
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));

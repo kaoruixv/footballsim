@@ -23,6 +23,7 @@ import {Crest,CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
 import {SeasonTimeline} from './SeasonTimeline';
 import {ClubRankings,LeagueAccess} from './Coefficients';
+import {DeveloperElo} from './DeveloperElo';
 import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} from './tableInsights';
 
 type Action = Parameters<typeof change>[1];
@@ -112,7 +113,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
     {simulation&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
       rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
-    {tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
+    {tab==='Rankings'?<><ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>{import.meta.env.DEV&&<DeveloperElo packs={packs} state={simulation?.state}/>}</>:
     tab==='Settings'?<section className="fm-panel"><div className="fm-header-bar px-4"><h2 className="font-bold">League settings</h2></div><p className="p-3 text-xs text-muted">Background keeps results and standings. Detailed enables available squad and match reports.</p>{packs.map(p=><div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition}><span>{p.title}</span><DetailLevel entry={p} value={t.settings[p.competition]} change={level=>act({type:'level',level,competition:p.competition})}/></div>)}</section>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">

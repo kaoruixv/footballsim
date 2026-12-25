@@ -53,6 +53,7 @@ run(){
 run build npm run build
 if (( failed )); then exit 1; fi
 run public-package npm run test:release
+run club-ui node scripts/clubUi.mjs
 run season-recovery node scripts/seasonRecovery.mjs
 run elo-provisional node scripts/clubEloProvisional.mjs
 run elo-v5-replay node scripts/clubEloV2.mjs half-year-v5

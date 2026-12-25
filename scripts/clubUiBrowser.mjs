@@ -52,6 +52,7 @@ try{
    await p.getByRole('button',{name:'Association rankings & access'}).click();
    assert(await p.locator('tbody tr').count()>45);await fits();
    assert.equal(await p.getByText('Elo',{exact:true}).count(),0);
+   assert.equal(await p.getByRole('button',{name:/Developer mode/}).count(),0);
    assert.equal(await nav.getByRole('button',{name:/club rankings|club elo/i}).count(),0);
    await nav.getByRole('button',{name:'League settings'}).click();
    await p.getByLabel('Premier League simulation level').selectOption('detailed');
