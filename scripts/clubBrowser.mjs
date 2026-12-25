@@ -48,7 +48,12 @@ try {
     await p.getByText(/280 of 280/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
-    await click(/^Add ENG\.1 /);
+    await p.getByLabel('Search competitions').fill('Arsenal');
+    const premier=p.getByRole('button',{name:/^Add ENG\.1 .*Arsenal/});
+    await premier.waitFor();
+    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-pick img')].some(img=>img.naturalWidth>0));
+    await premier.click();
+    await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
     assert.equal(await p.getByLabel('Simulation seed').count(),0);
     await p.getByLabel('Timeline name').fill('Winter');
@@ -56,7 +61,9 @@ try {
     await p.getByText('Saved · Revision 1').waitFor();
     await fits();
     assert.equal(requests.filter(r=>r.includes('/core/')).length,2);
+    await p.locator('table .club-crest img').first().waitFor();
     await click('Matches');
+    await p.locator('.club-side img').first().waitFor();
     await click('Edit result');
     await p.getByLabel('Home goals').fill('12');
     await click('Save score');
@@ -85,6 +92,7 @@ try {
     await p.getByText('Saved · Revision 4').waitFor();
     await p.reload();
     await click('Clubs');
+    await p.getByText(/^Continue a timeline/).click();
     await click(/^Winter/);
     await click('Matches');
     await p.getByLabel('Match filter').selectOption('edits');
@@ -108,6 +116,7 @@ try {
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
     await p.getByText(/223 of 223/).waitFor();
+    await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
     await p.getByText(/Starting simulation adds GER\.1/).waitFor();

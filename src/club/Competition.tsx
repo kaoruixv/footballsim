@@ -9,11 +9,12 @@ import type {State} from '../engine/club'
 import {ArrowLeft, GitBranch} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
 import {engine, hasFormat, requiredBackground, rulesFamily, view} from './bridge';
-import {databaseVersion, previousDatabase, evidenceIndex, validClub, type ClubDatabase} from './database';
+import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
 import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls';
+import {Crest,CrestVersion} from './Crest';
 import {SeasonTimeline} from './SeasonTimeline';
 import {nextRatingBoundary,ratingLookup} from '../engine/club/seasonalElo';
 
@@ -57,7 +58,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
   const nextFixture=fixtures?.nextClub;
   const combined=!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={t.calendar?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
-  return <fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
+  return <CrestVersion.Provider value={t.database}><fieldset disabled={busy} className="grid min-w-0 grid-cols-1 gap-4">
     <div className="timeline-tools flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>{combined?'Shared timelines':'Club timelines'}</button>
       <details className="fm-disclosure">
@@ -128,7 +129,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
     </section>}
     </>}
     </div>
-  </fieldset>;
+  </fieldset></CrestVersion.Provider>;
 }
 
 function Table({edition:e,preview=false,openClub}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void}) {
@@ -138,7 +139,7 @@ function Table({edition:e,preview=false,openClub}:{edition:Edition;preview?:bool
       <summary>Joint final table{e.poolWinner && ' · '+e.clubs[e.poolWinner].name}</summary>
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:[],table:e.finalPool,movements:[]}}/>
     </details>}
-    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · {e.clubs[e.champion]?.name}</p>}
+    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · <Crest club={e.clubs[e.champion]}/> {e.clubs[e.champion]?.name}</p>}
     {!e.fixtures.length && e.competition.endsWith('.Cup') && !e.warnings?.length && <p className="p-4">Generated cup draws use available domestic divisions at the next opening date.</p>}
     {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
     {!!e.performanceSpots?.length && <p className="px-4 pt-2 text-sm">European Performance Spots · {e.performanceSpots.join(' and ')}</p>}
@@ -168,7 +169,10 @@ function Table({edition:e,preview=false,openClub}:{edition:Edition;preview?:bool
         <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
         <tbody>{e.table.map((row,i)=><tr key={row.club} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):i+1}</td><th scope="row" className="min-w-32 text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
-            {openClub?<button className="text-left hover:underline" onClick={()=>openClub(row.club)}>{e.clubs[row.club]?.name}</button>:e.clubs[row.club]?.name}
+            <span className="flex items-center gap-2">
+              <Crest club={e.clubs[row.club]}/>
+              {openClub?<button className="min-w-0 text-left hover:underline [overflow-wrap:anywhere]" onClick={()=>openClub(row.club)}>{e.clubs[row.club]?.name}</button>:e.clubs[row.club]?.name}
+            </span>
           </span>
           {e.champion===row.club&&<small className="block text-amber-ink">Winner</small>}
           {e.movements.filter(m=>m.club===row.club).map(m=><small key={m.kind+m.target} className={'block normal-case '+(m.kind==='relegation'?'text-red-ink':'text-accent-ink')}>{m.kind} → {m.target}</small>)}</th>
@@ -189,7 +193,7 @@ function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:bo
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
   return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
     <button className="fm-btn m-3" aria-expanded={selected===e.season} onClick={()=>setSelected(selected===e.season?'':e.season)}>
-      {e.season} {e.champion && '· '+e.clubs[e.champion]?.name}</button>
+      {e.season} {e.champion && <><Crest club={e.clubs[e.champion]}/>{e.clubs[e.champion]?.name}</>}</button>
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table edition={e}/>
@@ -270,10 +274,10 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
       const blocked=!!f.firstLeg && !first;
       return <div className="border-t border-line py-3 text-center" key={f.id}>
       <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'}{f.originalDate && ' (moved from '+f.originalDate+')'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}{f.leg && (f.leg===2 || !f.deciding) ? ' · Leg '+f.leg : ''}</p>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 break-words">
-        <span className="text-right">{e.clubs[f.home]?.name}</span>
+      <div className="match-pair club-pair">
+        <span className="club-side home-side"><span>{e.clubs[f.home]?.name}</span><Crest club={e.clubs[f.home]}/></span>
         <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:f.historicalUnknown?'Unknown':'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>
-        <span className="text-left">{e.clubs[f.away]?.name}</span>
+        <span className="club-side"><Crest club={e.clubs[f.away]}/><span>{e.clubs[f.away]?.name}</span></span>
       </div>
       {f.score?.regulation && <p className="text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
       {first && f.score && <p className="text-xs font-semibold">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
@@ -300,17 +304,6 @@ export function rating(c:Club,p:Pack) {
     (info.seedMethod==='tier_prior_only'?'league prior':'results-adjusted prior');
   if(p.estimates[c.id]!=null) return p.estimates[c.id]+' · C0 estimate';
   return c.estimate!=null?'Missing rating · simulation estimate '+c.estimate:'Missing rating';
-}
-
-function Crest({club,version}:{club:Club;version:string}) {
-  const [failed,setFailed]=useState(false);
-  const ext=club.profile?.crest;
-  if(!failed && validClub(club.id) && (ext==='svg'||ext==='png')) {
-    return <img alt="" loading="lazy" decoding="async" width="32" height="32" className="size-8 shrink-0 object-contain"
-      src={import.meta.env.BASE_URL+'clubs/'+(previousDatabase(version)?version:databaseVersion)+'/crests/'+club.id+'.'+ext} onError={()=>setFailed(true)}/>;
-  }
-  return <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-xs">
-    {club.name.slice(0,2).toUpperCase()}</span>;
 }
 
 function SquadLists({data}:{data:Squad}) {
@@ -372,7 +365,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition}:
     {!selected&&!sorted.some(c=>c.name.toLowerCase().includes(query.trim().toLowerCase()))&&<p>No clubs found.</p>}
     {sorted.filter(c=>selected?c.id===selected:c.name.toLowerCase().includes(query.trim().toLowerCase())).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2"><Crest club={c} version={version}/><div className="min-w-0 [overflow-wrap:anywhere]"><strong>{c.name}</strong> · {c.association}
+        <div className="flex min-w-0 items-center gap-2"><Crest club={c} size={36}/><div className="min-w-0 [overflow-wrap:anywhere]"><strong>{c.name}</strong> · {c.association}
           <p className="text-xs text-muted">{rating(c,pack)}</p>
           {state?.options.eloPolicy&&<p className="text-xs font-semibold text-accent-ink">Simulation Elo · {lookup(c,state.date).toFixed(1)}</p>}
           {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}

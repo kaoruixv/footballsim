@@ -3,6 +3,7 @@ import {Play} from 'lucide-react'
 import {day} from '../engine/club/calendar'
 import {nextRatingBoundary} from '../engine/club/seasonalElo'
 import type {CalendarView} from './calendarView'
+import type {Club} from './contract'
 import type {State,Command} from '../engine/club'
 import {lastCombinedDate} from './contract'
 import {validDate} from './database'
@@ -11,7 +12,7 @@ export const readable=(d:string)=>new Date(d+'T00:00:00Z').toLocaleDateString('e
 
 export type ScheduledGame={
   date:string; id:string; competition:string; title:string; home:string; away:string;
-  national:boolean; projected:boolean; projectedPairing?:boolean
+  national:boolean; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club
 }
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
@@ -43,7 +44,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     competitions.set(e.competition,e.title)
     for(const f of e.fixtures) {
       if(f.historicalUnknown||f.score||!f.counts||!f.date||f.date<state.date)continue
-      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!!state.options.historicalCutoff&&!f.publishedDate,projectedPairing:!!state.options.historicalCutoff&&!f.publishedDate,
+      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!!state.options.historicalCutoff&&!f.publishedDate,projectedPairing:!!state.options.historicalCutoff&&!f.publishedDate,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],
         home:e.clubs[f.home]?.name??f.home,away:e.clubs[f.away]?.name??f.away})
     }
   }

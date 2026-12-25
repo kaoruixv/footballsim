@@ -52,6 +52,8 @@ jobs:
       - run: python3 scripts/nationalSourceCheck.py
       - run: python3 scripts/nationalAliases.py
       - run: node scripts/verifiedFixtureCalendar.mjs
+      - run: node scripts/strictHistoricalFixtures.mjs
+      - run: node scripts/allHistoricalClubFixtures.mjs
       - run: npm run test:engine
       - run: npm run test:editions
       - run: npm run test:tactics

@@ -14,7 +14,9 @@ try {
    for(const t of [...s.world.tournaments,...s.world.ongoingTournaments??[]]){
      for(const m of getAllTournamentMatches(t).filter(m=>m.played&&m.homeId&&m.awayId)){
        assert(m.fixtureDate&&m.fixtureDate<cutoff&&!m.projectedFixtureDate,JSON.stringify([t.type,m.id,m.fixtureDate]));
-       assert(historicalResult(t,{...m,played:false},cutoff),JSON.stringify([t.type,m.id]));
+       const record=historicalResult(t,{...m,played:false},cutoff);
+       assert(record,JSON.stringify([t.type,m.id]));
+       assert.deepEqual([m.homeScore,m.awayScore],record.score,JSON.stringify([t.type,m.id]));
        count++;
      }
      if(t.historicalIncomplete)assert.equal(activeNationalFixtures(t).length,0);

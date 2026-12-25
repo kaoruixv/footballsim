@@ -193,7 +193,9 @@ export class ClubDatabase {
     check(supportsDatabase(version));
     const prefix=rosterDatabase(version)?'':'legacy/'+version+'/';
     const root=previousDatabase(version)?version:databaseVersion;
-    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+root+'/'+prefix+start+'/'+path+'.json',
+    const file=path==='index'&&version===databaseVersion
+      ?'catalogue/'+start:prefix+start+'/'+path;
+    const res = await fetch(import.meta.env.BASE_URL+'clubs/'+root+'/'+file+'.json',
       {signal:this.abort.signal});
     check(res.ok && res.headers.get('content-type')?.includes('json'),
       'Club data unavailable. Reload the page and try again.');

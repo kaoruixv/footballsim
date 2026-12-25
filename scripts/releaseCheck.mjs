@@ -25,7 +25,7 @@ function walk(path){
 walk(dir);
 assert.deepEqual(readdirSync(join(dir,'clubs')),[release.version]);
 const root=join(dir,'clubs',release.version);
-assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','crests','real-rosters','slices']);
+assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','catalogue','crests','real-rosters','slices']);
 const sha256=data=>createHash('sha256').update(data).digest();
 for(const [folder,expected] of Object.entries(release.sha256)){
   const path=join(root,folder);
@@ -39,10 +39,17 @@ for(const [folder,expected] of Object.entries(release.sha256)){
 for(const start of ['2026-01-01','2026-07-01']){
   const roster=readFileSync(join(root,'real-rosters',start+'.json'));
   assert.equal(sha256(roster).toString('hex'),release.rosters[release.version][start]);
-  const index=JSON.parse(readFileSync(join(root,start,'index.json')));
+  const index=JSON.parse(readFileSync(join(root,'catalogue',start+'.json')));
+  const original=JSON.parse(readFileSync(join(root,start,'index.json')));
+  assert.deepEqual(index.competitions.map(c=>c.competition),original.competitions.map(c=>c.competition));
   assert.equal(index.start,start);
-  for(const {competition} of index.competitions){
-    assert(statSync(join(root,start,'core',competition+'.json')).size>0);
+  for(const {competition,members} of index.competitions){
+    const pack=JSON.parse(readFileSync(join(root,start,'core',competition+'.json')));
+    assert.equal(members.length,Object.keys(pack.clubs).length);
+    for(const {id,name,crest} of members){
+      assert.equal(pack.clubs[id].name,name);
+      if(crest)assert(statSync(join(root,'crests',id+'.'+crest)).size>0);
+    }
   }
 }
 const assets=readdirSync(join(dir,'assets'));

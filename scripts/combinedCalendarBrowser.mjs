@@ -27,6 +27,7 @@ async function savedUefaFixtures(page,name) {
         start:timeline.start,
         nationalYear:timeline.national.world.currentYear,
         competitions:timeline.snapshot.packs.length,
+        fabricated:timeline.snapshot.simulation.state.editions.flatMap(e=>e.fixtures).filter(f=>f.date<timeline.combinedStart&&f.score&&f.source!=='historical'||f.historicalUnknown&&f.score).length,
         uefa:Object.fromEntries(editions.map(edition=>[edition.competition,{
           played:edition.fixtures.filter(fixture=>fixture.stage==='league'&&fixture.score).length,
           remaining:edition.fixtures.filter(fixture=>fixture.stage==='league'&&!fixture.score).length,
@@ -78,9 +79,8 @@ try {
       await page.getByLabel('Start date',{exact:true}).fill('2027-01-01');
       if(fullScope){
         await page.getByText(/^70 of 70 competitions/).waitFor();
-        const candidates=/^Add [A-Z]{3,4}\./;
-        assert.equal(await page.getByRole('button',{name:candidates}).count(),70);
-        for(let i=0;i<70;i++)await click(candidates);
+        await click('Filters');
+        await click(/^Add playable competitions \(70\)/);
         await page.getByRole('heading',{name:'Selected competitions · 70',exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
@@ -91,15 +91,17 @@ try {
       await click('Create Club + National timeline');
       await page.getByText('Saved · Revision 1',{exact:true}).waitFor();
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
-      await page.getByText('Club data snapshot · 1 July 2026 · Simulated lead-in',{exact:true}).waitFor();
+      await page.getByText('Club data snapshot · 1 July 2026 · Verified history only',{exact:true}).waitFor();
+      await page.locator('.schedule-row .club-crest img').first().waitFor();
       if(fullScope){
-        assert.deepEqual(await savedUefaFixtures(page,name),{
-          date:'2027-01-01',database:release.version,start:'2026-07-01',nationalYear:2027,competitions:70,uefa:{
-            'UEFA.cl':{played:108,remaining:36,roundOf16:0},
-            'UEFA.el':{played:108,remaining:36,roundOf16:0},
-            'UEFA.co':{played:108,remaining:0,roundOf16:0},
-          },
-        });
+        const initial=await savedUefaFixtures(page,name);
+        assert.equal(initial.date,'2027-01-01');
+        assert.equal(initial.database,release.version);
+        assert.equal(initial.start,'2026-07-01');
+        assert.equal(initial.nationalYear,2027);
+        assert.equal(initial.competitions,70);
+        assert.equal(initial.fabricated,0);
+        assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
         const competition=page.getByLabel('Competition',{exact:true});
         const core='/clubs/'+release.version+'/2026-07-01/core/';
@@ -163,6 +165,7 @@ try {
         await click('Back to simulator');
       }
       await shared.click();
+      await page.getByText(/^Continue a timeline/).click();
       await click(/^January combined test/);
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();
       if(fullScope){
@@ -172,7 +175,7 @@ try {
         assert.equal(resumed.nationalYear,2027);
         assert.equal(resumed.competitions,70);
         assert.equal(Object.keys(resumed.uefa).length,3);
-        assert(Object.values(resumed.uefa).every(edition=>edition.remaining===0&&edition.roundOf16===16));
+        assert.equal(resumed.fabricated,0);
       }
       await click('National competitions');
       await page.getByLabel('National competition',{exact:true}).waitFor();

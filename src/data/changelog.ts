@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.1.2';
+export const CURRENT_APP_VERSION = '1.2.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,9 +20,14 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'2026 World Cup fixture calendar',highlights:[
-    {tag:'DATA',text:'New shared timelines use the published 2026 World Cup match dates and recorded scores before the chosen start date.'},
-    {tag:'FIX',text:'Knockout fixtures use their actual match slots instead of scheduling a whole round on one day. Future results still follow the simulated timeline.'},
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Verified historical fixtures',highlights:[
+    {tag:'DATA',text:'New shared timelines replay only sourced pre-start results across national and club competitions.'},
+    {tag:'FIX',text:'Unsourced historical matches remain unknown. Incomplete qualifying rounds pause rather than inventing outcomes.'},
+    {tag:'UI',text:'Published fixtures are distinguished from projected dates and simulated pairings.'},
+  ]},
+  {version:'1.2.0',date:'Dec 2026',title:'Build a timeline around your clubs',highlights:[
+    {tag:'UI',text:'Search by club, country or league. Add competitions in one tap and review your selection before starting.'},
+    {tag:'UI',text:'Club crests now appear in setup, tables, match results and the shared calendar.'},
   ]},
   {version:'1.1.1',date:'Dec 2026',title:'New club timelines',highlights:[
     {tag:'ENGINE',text:'Start a new Clubs or Club + National timeline with the same settings to simulate a different season. Team strength and competition rules still shape the results.'},
