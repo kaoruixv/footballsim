@@ -303,11 +303,33 @@ async function stress(){
   await open()
   await launch(2022)
   await p.evaluate(()=>{window.tasks=[];new PerformanceObserver(list=>window.tasks.push(...list.getEntries().map(o=>o.duration))).observe({type:'longtask'})})
+  // Hold the fourth season request (after three committed checkpoints) so
+  // even a very fast machine pauses at the same real, durable year.
+  // Reload restores the original Worker API before testing actual continuation.
+  await p.evaluate(()=>{
+    let seasons=0;
+    const post=Worker.prototype.postMessage;
+    Worker.prototype.postMessage=function(data,...rest){
+      if(data?.advance===true && ++seasons===4){window.heldSeason=true;return}
+      return post.call(this,data,...rest)
+    }
+  })
   await btn('Fast-forward 12 years')
   await btn('Start fast-forward')
-  await p.waitForFunction(()=>/Simulating 202[3-9]/.test(document.body.innerText))
+  const forwardDialog=p.getByRole('dialog',{name:'Fast-forward',exact:true})
+  const forwardAlert=forwardDialog.getByRole('alert')
+  try{
+    await p.waitForFunction(()=>window.heldSeason||!!document.querySelector('dialog[aria-label="Fast-forward"] [role="alert"]'),{},{timeout:90000})
+    assert.equal(await forwardAlert.count(),0,'Fast-forward error: '+await forwardAlert.allTextContents())
+    assert.equal(await p.evaluate(()=>window.heldSeason),true)
+  }catch(error){
+    throw new Error('Fast-forward did not commit three seasons: '+await forwardDialog.innerText().catch(()=>'(dialog closed)'),{cause:error})
+  }
   await btn('Pause at checkpoint')
   let snap=await save()
+  assert.equal(snap.currentYear,2025)
+  assert.equal(snap.forward?.start,2022)
+  assert.equal(snap.forward?.end,2034)
   console.log('paused',snap.currentYear,snap.forward)
   await reload()
   assert.deepEqual(snap,await save())

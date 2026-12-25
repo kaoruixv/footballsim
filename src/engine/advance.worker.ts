@@ -7,6 +7,8 @@ let timeline:TimelineState;
 // This worker owns its random stream. Restarting an uncommitted season
 // consumes the same sequence without changing the interactive simulator.
 export type SeasonRequest={initial:TimelineState}|{edition:Uint8Array}|{advance:true};
+export type SeasonReply={progress:{activity:string;played:number}}|{error:string}|
+  {body:Omit<TimelineState,'tournaments'>;save:{body:string;additions:Map<number,Uint8Array>}};
 export function handleSeason(data:SeasonRequest){
   try {
     if('initial' in data){
@@ -24,7 +26,7 @@ export function handleSeason(data:SeasonRequest){
       const now=performance.now();
       if(played && now-lastUpdate<150) return;
       lastUpdate=now;
-      self.postMessage({progress:{activity,played}});
+      self.postMessage({progress:{activity,played}} satisfies SeasonReply);
     });
     const {tournaments,...body}=timeline;
     // Every earlier season has already committed. Validate new editions in
@@ -38,7 +40,7 @@ export function handleSeason(data:SeasonRequest){
       additions.set(index,encoder.encode(part));
       save.additions.delete(index);
     }
-    self.postMessage({body,save:{body:save.body,additions}},
+    self.postMessage({body,save:{body:save.body,additions}} satisfies SeasonReply,
       {transfer:Array.from(additions.values(),bytes=>bytes.buffer)});
-  }catch(e){self.postMessage({error:String(e)})}
+  }catch(e){self.postMessage({error:String(e)} satisfies SeasonReply)}
 };

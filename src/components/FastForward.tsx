@@ -1,3 +1,6 @@
+import {parseArchivedEdition} from '../engine/archiveStats';
+import {stageSeason,suspendSimulationWorker} from '../engine/timelineClient';
+import type {SeasonRequest,SeasonReply} from '../engine/advance.worker';
 import {runCommand,simulationRandom} from '../engine/simulationContext';
 import {Modal} from './Modal';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
@@ -81,23 +84,35 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
         last=runCommand(last,prev=>({...prev,forward:{start,end,allEnabled,background,seed:Math.floor(simulationRandom()*4294967296)}}));
         if(!await saveYear(last)) return;
       }
+      await suspendSimulationWorker();
       if(worker.current!==w) return;
-      w.onmessage=async({data})=>{
+      w.onmessage=async({data}:MessageEvent<SeasonReply>)=>{
         if(worker.current!==w) return;
-        if(data.error) return fail(data.error);
-        if(data.progress){
+        if('error' in data) return fail(data.error);
+        if('progress' in data){
           setDetail(data.progress.activity+' · '+data.progress.played+' fixtures played');
           return;
         }
         try{
+          // The last message owns the complete checkpoint, even if its
+          // commit needs a retry. Release the worker before decoding it.
+          if(!data.body.forward)w.terminate();
+          const decoder=new TextDecoder('utf-8',{fatal:true});
           const tournaments=[...last.tournaments];
-          for(const part of data.added){
-            tournaments.push(JSON.parse(part));
+          const additions=new Map<number,string>();
+          const parts:Map<number,Uint8Array>=data.save.additions;
+          for(const [index,bytes] of parts){
+            const part=decoder.decode(bytes);
+            parts.delete(index);
+            additions.set(index,part);
+            if(index!==tournaments.length) throw new Error('Unexpected tournament order.');
+            tournaments.push(parseArchivedEdition(part));
             if(part.length>500000) await new Promise(resolve=>setTimeout(resolve,0));
             if(worker.current!==w) return;
           }
           const next:TimelineState={...data.body,tournaments};
           if(next.currentYear!==last.currentYear+1) throw new Error('Unexpected season.');
+          stageSeason(next,{body:data.save.body,additions});
           if(!await saveYear(next)) return;
           setDetail('Updating calendar');
           last=next;
@@ -105,17 +120,19 @@ export function FastForward({state,checkpoint,saving,error,close}:Props){
           if(!next.forward){
             stop();
             close('Reached '+end+' · '+(next.tournaments.length-initialCount)+' new tournaments');
-          }else w.postMessage({advance:true});
+          }else w.postMessage({advance:true} satisfies SeasonRequest);
         }catch(e){fail(String(e))}
       };
-      w.postMessage({initial:{...last,tournaments:[]}});
+      w.postMessage({initial:{...last,tournaments:[]}} satisfies SeasonRequest);
+      const encoder=new TextEncoder();
       for(const [index,t] of last.tournaments.entries()){
         setDetail('Loading archive · '+(index+1)+' / '+last.tournaments.length);
         if(worker.current!==w) return;
-        w.postMessage({edition:JSON.stringify(t)});
+        const edition=encoder.encode(JSON.stringify(t));
+        w.postMessage({edition} satisfies SeasonRequest,[edition.buffer]);
         await new Promise(resolve=>setTimeout(resolve,0));
       }
-      if(worker.current===w) w.postMessage({advance:true});
+      if(worker.current===w) w.postMessage({advance:true} satisfies SeasonRequest);
     }catch(e){stop();setProblem(String(e))}
   }
   function exit(){

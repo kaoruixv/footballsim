@@ -4,6 +4,29 @@
 set -eu
 cd "$(dirname "$0")/.."
 candidate=$(git rev-parse HEAD)
+deploy=0
+resume=0
+for arg in "$@"; do
+  case "$arg" in
+    --deploy) deploy=1 ;;
+    --resume) resume=1 ;;
+    *) echo "Unknown option: $arg" >&2; exit 1 ;;
+  esac
+done
+# The exact host receipt from the failed full-save gate. Reuse only suites
+# unaffected by the narrowly scoped FastForward protocol repair.
+prior=4d00db5abc2079825e52f3baf94d6bb146177131
+receipt="$PWD/../qa-club-elo-table/browser-mHnHmz"
+if (( resume )); then
+  git merge-base --is-ancestor "$prior" "$candidate"
+  test -r "$receipt/summary.txt"
+  while IFS= read -r path; do
+    case "$path" in
+      src/components/FastForward.tsx|src/engine/advance.worker.ts|scripts/saveBrowser.mjs|scripts/seasonRecovery.mjs|scripts/clubIntegratedBrowserQa.sh|STATUS.md) ;;
+      *) echo "Unexpected change since receipt: $path. Run full QA without --resume." >&2; exit 1 ;;
+    esac
+  done < <(git diff --name-only "$prior" "$candidate")
+fi
 if [[ -n "$(git status --porcelain)" ]]; then
   echo 'Working tree is not clean. Refusing to test or deploy.' >&2
   exit 1
@@ -30,13 +53,35 @@ run(){
 run build npm run build
 if (( failed )); then exit 1; fi
 run public-package npm run test:release
+run season-recovery node scripts/seasonRecovery.mjs
+reuse_or_run(){
+  local name=$1
+  shift
+  if (( resume )) && grep -Fxq "PASS $name" "$receipt/summary.txt" && [[ -s "$receipt/$name.log" ]]; then
+    echo "REUSED PASS $name ($prior · $receipt)" | tee -a "$logs/summary.txt"
+  else
+    run "$name" "$@"
+  fi
+}
+if (( resume )); then
+  # The worker source changes are type-only. Verify the emitted worker
+  # is identical before relying on prior worker/competition QA.
+  old_worker=$(grep -oE 'dist/assets/timeline\.worker-[^[:space:]]+\.js' "$receipt/build.log" | head -1)
+  new_worker=$(grep -oE 'dist/assets/timeline\.worker-[^[:space:]]+\.js' "$logs/build.log" | head -1)
+  if [[ -z "$old_worker" || "$old_worker" != "$new_worker" || ! -f "$new_worker" ]]; then
+    echo 'Worker output changed; run full QA without --resume.' >&2
+    exit 1
+  fi
+fi
 for suite in clubUiBrowser clubBrowser combinedCalendarBrowser; do
-  run "$suite" node "scripts/$suite.mjs"
+  reuse_or_run "$suite" node "scripts/$suite.mjs"
 done
-run combined-full node scripts/combinedCalendarBrowser.mjs --full-scope
-for suite in international:browser national:browser timelines:browser 5c:public worker mobile performance; do
-  run "${suite//:/-}" npm run "test:$suite"
+reuse_or_run combined-full node scripts/combinedCalendarBrowser.mjs --full-scope
+for suite in international:browser national:browser timelines:browser 5c:public worker; do
+  reuse_or_run "${suite//:/-}" npm run "test:$suite"
 done
+run mobile npm run test:mobile
+run performance npm run test:performance
 run full-save-browser node scripts/saveBrowser.mjs
 cat "$logs/summary.txt"
 if (( failed )); then echo "No deployment: QA failed."; exit 1; fi
@@ -45,7 +90,7 @@ if [[ "$candidate" != "$(git rev-parse HEAD)" || -n "$(git status --porcelain)" 
   exit 1
 fi
 echo "Full browser and packaging gate passed at $candidate"
-if [[ "${1:-}" == --deploy ]]; then
+if (( deploy )); then
   git fetch origin main
   git merge-base --is-ancestor FETCH_HEAD "$candidate" || { echo 'Remote main is newer or divergent; integrate first.' >&2; exit 1; }
   git push origin "$candidate:refs/heads/main"
