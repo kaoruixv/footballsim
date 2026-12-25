@@ -39,6 +39,11 @@ try{
       assert.equal(started.snapshot.simulation.state.options.eloPolicy,'half-year-v4')
       assert.equal(started.snapshot.simulation.state.ratingHistory.length,1)
       assert.equal(t.snapshot.simulation,undefined)
+      if(fixture){
+        const edited=started.snapshot.simulation.state.editions.find(e=>e.competition==='ENG.1').fixtures
+          .find(f=>f.source==='edited'&&f.home===fixture.home&&f.away===fixture.away&&f.date===fixture.date)
+        assert.deepEqual(edited?.score,{hg:12,ag:0})
+      }
       assert.deepEqual(started,saves.change(prepared.timeline,action))
       saves.validate(saves.storageCopy(started))
       const first=started.snapshot.simulation.state.editions.find(e=>e.competition==='ENG.1').fixtures.find(f=>!f.score&&!f.historicalUnknown&&f.date)
