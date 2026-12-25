@@ -69,12 +69,10 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
   fill('co.Q1','co.Q2M',2*(third-second/2)-count('el.Q1')/2)
 }
 
-export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
-  const { clubs }=cal
-  const order=associationOrder(history,year,cal.c45 && cal.input.start==='2026-07-01'?0:2026)
-  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
-  const last=history.at(-1)?.associations??{}
-  const eps=history.length===0 ? [] : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
+// Shared by the domestic season query and the existing UEFA entry
+// boundary. A preview waits for live competitions and never creates clubs.
+export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:string[],year:number,preview=false){
+  const {clubs}=cal
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
   const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
@@ -95,21 +93,28 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const ids=teams.get(host)!
     const id=ids.find(id=>!awards.some(a=>a.id===id))
     if (id) return id
+    check(!preview && !cal.input.options.domesticPolicy,'No eligible domestic entrant for '+host)
     const vacant='c4-reserve-'+host+'-'+ids.length
     clubs[vacant]={id:vacant,name:host+' unconfirmed '+(ids.length+1),association:host,elo:null,estimate:1450,placeholder:true}
     ids.push(vacant)
     return vacant
   }
+  const pending=(e?:Edition)=>e&&!e.complete&&!e.deferred
   for (const [i,host] of [...order,'LIE'].entries()) {
     const plan=allocation(i+1), league=prior.get(host+'.1')
+    const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
+    if(preview){
+      if(host==='LIE' ? !cup?.complete : !league?.complete||pending(cup))continue
+      if(host==='ENG'&&pending(prior.get('ENG.EFL')))continue
+    }
     const ids=ranked(host)
     function award(slot:string, source?:Edition, winner?:string, cup=false) {
       const valid=winner && eligible(winner,host) && !awards.some(a=>a.id===winner)
+      if(preview&&!valid&&ids.every(id=>awards.some(a=>a.id===id)))return
       const id=valid?winner!:next(host)
       const rank=ids.indexOf(id)
       awards.push({id,host,slot,cup,rank:rank<0?100:rank,source:valid?source:league?.complete?league:undefined})
     }
-    const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
     if (host==='LIE') { award('co.Q2M',cup,cup?.champion,true); continue }
     for (const slot of plan.slots) award(slot)
     award(plan.cup,cup,cup?.champion,true)
@@ -120,6 +125,19 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     }
   }
 
+  return {awards,teams,eligible,next}
+}
+
+export function pathways(cal: Calendar, prior:Map<string,Edition>, history:SeasonScores[], year:number) {
+  const { clubs }=cal
+  const order=associationOrder(history,year,cal.c45 && cal.input.start==='2026-07-01'?0:2026)
+  const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
+  const last=history.at(-1)?.associations??{}
+  // A late shared start can leave the entire preceding European season
+  // unresolved. Fill the two performance places provisionally from the
+  // frozen association order without inventing coefficients or matches.
+  const eps=history.length===0 ? (cal.input.options.domesticPolicy?order.slice(0,2):[]) : order.slice().sort((a,b)=>(last[b]??0)-(last[a]??0)).slice(0,2)
+  const {awards,teams,eligible,next}=domesticAwards(cal,prior,order,year)
   for (const code of ['UEFA.cl','UEFA.el','UEFA.co']) {
     const source=prior.get(code), id=source?.champion
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
@@ -139,7 +157,7 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
       awards.push({id,host:clubs[id].association,slot:direct,source,rank:existing?.rank??100})
     }
   }
-  if (history.length) rebalance(awards,scores,order)
+  if (history.length || cal.input.options.domesticPolicy) rebalance(awards,scores,order)
   for (const host of eps) {
     const league=prior.get(host+'.1')
     const ids=teams.get(host)!

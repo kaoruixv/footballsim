@@ -486,12 +486,20 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const first = year === Number(p.season.slice(0, 4))
   const summer = rule.calendar === 'summer'
   const host = p.competition.split('.')[0]
+  const policy=cal.input.options.domesticPolicy
+  const midSeason=first && (summer ? cal.input.start.endsWith('07-01') : cal.input.start.endsWith('01-01'))
+  const opening=policy && midSeason && rule.generated
+  // No pre-start bracket is implied. When a winter cup overlaps a missing
+  // summer season or a deferred league, use only same-anchor membership.
+  const membership=new Map<string,string[]>()
+  if(opening)for(const pack of cal.input.packs)if(pack.tier && (rule.from?.includes(pack.competition) ?? pack.competition.startsWith(host+'.')))
+    membership.set(pack.competition,Object.keys(pack.clubs).sort())
   const eligible = (code: string, source: Map<string, Edition>) =>
-    source.get(code)?.table?.map(r => r.club).filter(id => !rule.generated ||
+    (source.get(code)?.table?.map(r => r.club) ?? (source===leagues?membership.get(code):undefined))?.filter(id => !rule.generated ||
       senior(cal.clubs[id],cal.modern,cal.c453) &&
       !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
-  const from = rule.generated && !rule.from ? [...leagues.keys()].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
+  const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
   let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
   const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
   if (rule.previousTop && from) {
@@ -522,15 +530,22 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
       return selected
     })
   }
-  if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril')
+  if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril' &&
+    !(policy && host==='SMR' && cal.clubs[id].name==='San Marino Academy U-22'))
   const e = cal.open(p.competition, p.title, summer ? String(year) : season(year), ids)
   if (rule.generated) {
     warning(e, 'Partial cup. Generated draw, byes and dates from available senior divisions. Regional and preliminary qualifying omitted.')
-    if (first && (summer ? cal.input.start.endsWith('07-01') : cal.input.start.endsWith('01-01'))) {
+    if (!policy && midSeason) {
       e.deferred = true
       warning(e, 'Opening draw unavailable. The first simulated cup starts next season.')
       return e
     }
+  }
+  if(policy && host==='LIE' && ids.length===1){
+    warning(e,'Only one eligible Liechtenstein club in the database. Cup place assigned by bye, no match simulated.')
+    e.complete=true
+    e.champion=ids[0]
+    return e
   }
   if ((!rule.generated && from?.some(code => !leagues.get(code)?.table)) || ids.length < 2) {
     warning(e, 'Incomplete entrant list. Knockout bracket unavailable.')
@@ -548,12 +563,13 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const depth=late.length ? entryDepth+Math.ceil(Math.log2((ids.length-late.length)/(entry-late.length))) : Math.ceil(Math.log2(ids.length))
   const rounds = rule.generated ? rule.rounds.slice(-depth) : rule.rounds
   check(rounds.length === depth, 'Provide a round definition for each knockout stage ' + p.competition + ' ' + ids.length)
+  if(opening)warning(e,'Simulated cup from the start date using available clubs. No historical draw reconstructed.')
   const fixed=cal.c45 && rule.draw==='bracket' && ids.length===44
   const slots=new Map(ids.map((id,i)=>[id,i]))
   let field = ids.filter(id=>!late.includes(id))
   let earliest = year + (summer ? '-01-01' : '-07-01')
   for (const [index, round] of rounds.entries()) {
-    const date = (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
+    const date = opening ? day(cal.input.start,14+index*18) : (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
     validDate(date)
     check(cal.modern || date >= earliest, 'Cup rounds overlap')
     if (first && date < cal.input.start) {

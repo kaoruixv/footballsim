@@ -34,6 +34,8 @@ export const omissions = {
   regional:'cross-group matches and playoffs'
 }
 export const copyVersions = {
+  'club-c45.5-real1-background-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.3 Domestic seasons with real rosters',
+  'club-c45.5-background-v1-final-parent-v1-played-fixture-v1':'C6.3 Domestic seasons',
   'club-c2.1':'C2', 'club-c3b.1':'C3B', 'club-c4.1':'C4',
   'club-c45.1':'C4.5.1', 'club-c45.2':'C4.5.2', 'club-c45.3':'C4.5.3', 'club-c45.4':'C4.5.4', 'club-c45.5':'C4.5.5','club-c45.5-real1':'C4.5.5 Real rosters','club-c45.5-real1-starter-first-v1':'C4.5.5 Real rosters (starter-first)','club-c45.5-final-parent-v1':'C4.5.5 Final parent eligibility','club-c45.5-real1-final-parent-v1':'C4.5.5 Real rosters (final eligibility)','club-c45.5-real1-starter-first-v1-final-parent-v1':'C4.5.5 Real rosters (starter-first, final eligibility)',
   'club-c45.5-real1-starter-first-v1-final-parent-v1-extended-shapes-v1':'C4.5.5 Real rosters (starter-first, final eligibility, recovery shapes)',

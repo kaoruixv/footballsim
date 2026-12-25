@@ -3,13 +3,26 @@ import type { CupRule, Start } from './types'
 import { season } from './calendar'
 
 // Generated brackets are deliberately distinct from sourced draws. Each
-// association contributes one senior cup. A missing first half is skipped.
+// association contributes one senior cup. Legacy seasons defer a missing opening draw.
 type Template = Pick<CupRule, 'from' | 'previousTop' | 'byesToLast16'> & {
   title: string; summer?: boolean; semi?: boolean; quarter?: boolean; penaltiesBefore?: number
   neutralSemi?: boolean; dates?: Record<number, string>; start?: Start
 }
 const templates: Record<string, Template> = {
-  LIE: { title: 'Liechtensteiner Cup', start: '2026-01-01', from: ['SUI.1', 'SUI.2', 'SUI.3', 'SUI.4.3'] },
+  LIE: { title: 'Liechtensteiner Cup', from: ['SUI.1', 'SUI.2', 'SUI.3', 'SUI.4.3'] },
+  // Qualification cups with no sourced bracket use the common knockout
+  // model. A winter cup can draw its field from a calendar-year league.
+  ALB: { title:'Albanian Cup' }, AND: { title:'Andorran Cup' },
+  ARM: { title:'Armenian Cup' }, AZE: { title:'Azerbaijan Cup' },
+  BIH: { title:'Bosnia and Herzegovina Cup' }, BLR: { title:'Belarusian Cup' },
+  CYP: { title:'Cypriot Cup' }, EST: { title:'Estonian Cup' },
+  GIB: { title:'Rock Cup' }, GRE: { title:'Greek Cup' },
+  ISR: { title:'State Cup' }, KAZ: { title:'Kazakhstan Cup', summer:true },
+  KOS: { title:'Kosovo Cup' }, LUX: { title:'Luxembourg Cup' },
+  MDA: { title:'Moldovan Cup' }, MKD: { title:'Macedonian Cup' },
+  MLT: { title:'FA Trophy' }, MNE: { title:'Montenegrin Cup' },
+  ROU: { title:'Romanian Cup' }, SMR: { title:'Coppa Titano' },
+  SWE: { title:'Svenska Cupen' }, TUR: { title:'Turkish Cup' },
   GER: { title: 'DFB-Pokal', previousTop: [18, 18, 4], dates: { 2: '08-21', 7: '05-29' } },
   FRA: { title: 'Coupe de France', penaltiesBefore: 7 },
   ESP: { title: 'Copa del Rey', semi: true },
@@ -64,7 +77,7 @@ export function cupDefinition(code: string, start?: Start, c4=true): CupRule | u
     : ['07-20','08-12','09-17','10-28','12-03','02-05','04-02','05-23']
   return {
     ...(c4?policies[host]:{}), generated: true, calendar: t.summer ? 'summer' : 'winter',
-    from: t.from, byesToLast16: t.byesToLast16, previousTop: t.previousTop,
+    from: host==='LIE' && start==='2026-07-01' ? ['SUI.1','SUI.2'] : t.from, byesToLast16: t.byesToLast16, previousTop: t.previousTop,
     rounds: dates.map((on, i) => ({
       on: t.dates?.[i] ?? on,
       legs: (i === 6 && t.semi) || (i === 5 && t.quarter) ? 2 : 1,

@@ -4,7 +4,7 @@ import {managedProjection,configure} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
-import { allocation, associationOrder, pathways } from './pathways'
+import { allocation, associationOrder, domesticAwards, pathways } from './pathways'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
 import { Calendar, day, editionKey, matchKey, season, validDate, warning } from './calendar'
@@ -41,7 +41,8 @@ export function versionFor(options: Options) {
   // Beta.4/5 and Alpha.8/9 used distinct automatic XIs with the same
   // underlying database. Replay the saved policy, including its omission.
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  const suffix=[options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.domesticPolicy===undefined||options.domesticPolicy==='background-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  const suffix=[options.domesticPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -67,7 +68,7 @@ function checkSettings(packs: Pack[], settings: Settings) {
     ['background', 'detailed'].includes(settings[p.competition])), 'Settings must cover exactly the selected competitions')
 }
 
-function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:string):State {
+function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||input.options.eloPolicy==='half-year-v1','Unsupported club Elo policy')
@@ -110,7 +111,19 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
   throw new Error('Seasonal club Elo replay did not converge')
 }
 
-function buildEditions(input: Inputs,play=playMatch,finish?:string): State {
+// No continental calendar in this save. Publish only earned domestic
+// movements instead of synthesizing unrelated UEFA entrants and holders.
+function localRoutes(cal:Calendar,prior:Map<string,Edition>,year:number){
+  const {awards}=domesticAwards(cal,prior,associationOrder([],year),year,true)
+  const routes:Record<string,string[]>={}
+  for(const {id,source,slot} of awards){
+    (routes[slot]??=[]).push(id)
+    source?.movements.push({club:id,kind:'qualification',entry:slot,target:'UEFA.'+slot.split('.')[0]})
+  }
+  return {routes,scores:{},eps:[]}
+}
+
+function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
@@ -222,7 +235,9 @@ function buildEditions(input: Inputs,play=playMatch,finish?:string): State {
           seeding.eps=['ENG','ESP']
           seeding.holder=routes['cl.direct'].find(id=>cal.clubs[id].name.includes('Paris Saint-Germain'))
         } else if (!first) {
-          const list=pathways(cal,priorEditions,history,y)
+          const list=options.domesticPolicy && continental.length===0
+            ? localRoutes(cal,priorEditions,y)
+            : pathways(cal,priorEditions,history,y)
           routes=list.routes
           seeding={scores:list.scores,eps:list.eps,holder:previous.get('UEFA.cl')?.champion}
         }
@@ -240,7 +255,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:string): State {
         const rule = cupRule(p.competition,y)
         if (rule?.calendar === 'summer') continue
         const prior = previous.get(p.competition)
-        if (!first && !prior?.complete && !prior?.deferred) continue
+        if (!first && !prior?.complete && !prior?.deferred &&
+          !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
         const e = rule?.special ? specialCup(cal,p,y,field,previous,new Set([...Object.values(routes).flat(),...published])) : rule ? definedCup(cal, p, y, field, rule, previous) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
@@ -260,6 +276,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:string): State {
       europe(cal, y, codes, first ? continental : [], routes, covered, seeding)
       for (const e of cal.editions.slice(before)) {
         if (!c4 && y === 2026) warning(e, 'Missing prior-season domestic qualifiers approximated by starting strength.')
+        if(options.domesticPolicy&&!first&&!history.length)
+          warning(e,'Previous European season incomplete. Provisional performance places follow the baseline association order.')
         leagues.set(e.competition, e)
       }
       const european=cal.editions.slice(before)
@@ -318,6 +336,15 @@ export function apply(state: State, command: Command, settings: Settings = state
   const { packs, seed, start, date, options, played, edits } = state
   const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
+  if(command.type==='completeDomesticSeason'){
+    const editions=state.editions.filter(e=>!e.competition.startsWith('UEFA.') &&
+      Number(e.season.slice(0,4))===command.year && (!command.backgroundOnly||settings[e.competition]==='background'))
+    check(editions.length,'No domestic editions for that year')
+    if(!editions.some(e=>competitionProgress(e).ready.length))return state
+    // Include blocked editions too. New draws and cross-division playoffs
+    // may become playable during this same dependency-ordered projection.
+    return project(input,state,undefined,new Set(editions.map(editionKey)))
+  }
   if (command.type === 'advance') {
     validDate(command.through)
     input.date = day(command.through, 1)
@@ -341,7 +368,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       const {ready}=competitionProgress(e)
       if(command.type==='simulateCompetition'){
         if(!ready.length)return state
-        return project(input,state,undefined,editionKey(e))
+        return project(input,state,undefined,new Set([editionKey(e)]))
       }
       const group=ready.filter(f=>sameRound(f,command.group))
       if(!group.length)return state
@@ -402,5 +429,11 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
     replay.editions.every((edition,i)=>JSON.stringify(edition)===JSON.stringify(state.editions[i])),
     'Inconsistent club results or progression')
 }
+
+export function completeDomesticSeason(state:State,year:number,backgroundOnly=false):State {
+  return apply(state,{type:'completeDomesticSeason',year,backgroundOnly})
+}
+export {finalStandings,cupWinners,qualifiedClubs,domesticSeason} from './domesticSeason'
+export type {Qualification} from './domesticSeason'
 
 export const clubEngine = { version, create, apply, current, history, date: (state: State) => state.date, validate }

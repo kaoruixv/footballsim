@@ -2,7 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, Trophy, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, combinedCompetition, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
-import {hasFormat, opensLater, requiredBackground} from './bridge';
+import {hasFormat, opensLater, seasonBackground} from './bridge';
 import {Crest} from './Crest';
 import './selection.css';
 import type {Summary} from './saves';
@@ -84,7 +84,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
     else delete next[code];
     setSettings(next);
   }
-  const linked=useMemo(()=>Object.keys(requiredBackground(settings,anchor)),[settings,anchor]);
+  const linked=useMemo(()=>Object.keys(seasonBackground(settings,anchor)),[settings,anchor]);
   const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
   function inGroup(prefix:string,code:string) {
     return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
@@ -252,10 +252,10 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
         <div className="setup-notes">
           {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
-          {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Include adjacent divisions for promotion and relegation.</p>}
+          {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Linked divisions and domestic cups run in the background.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
-          {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.join(', ')} in the background for cup entry and progression.</p>}
-          {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}
+          {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
+          {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the available English divisions.</p>}
           <p>{combined?'Pre-start fixtures and results are recorded only where sourced. Missing history remains unknown; dependent rounds may be paused.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
         </div>
       </form>

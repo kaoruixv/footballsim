@@ -3,7 +3,21 @@ import { check, playMatch, validateScore } from './match'
 import { unique, type Outcome } from './formats'
 import type { Club, Edition, Fixture, Inputs, Pack, Pairing } from './types'
 
-export const day = (date: string, n = 0) => new Date(Date.parse(date) + 86400000 * n).toISOString().slice(0, 10)
+// Tens of thousands of fixtures share the same small set of dates. Cache
+// pure date arithmetic only, never bookings, results or club identities.
+const offsets=new Map<string,Map<number,string>>()
+export function day(date:string,n=0){
+  let days=offsets.get(date)
+  if(!days){
+    if(offsets.size>=4096)offsets.clear()
+    offsets.set(date,days=new Map())
+  }
+  const cached=days.get(n)
+  if(cached)return cached
+  const result=new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10)
+  days.set(n,result)
+  return result
+}
 export function validDate(date: string) {
   check(/^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) && day(date) === date, 'Invalid date ' + date)
 }
@@ -108,7 +122,7 @@ export class Calendar {
       return d
     }
   }
-  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:string) {
+  constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:ReadonlySet<string>) {
     if(this.c45 && input.packs.some(p=>p.competition?.startsWith('UEFA.'))) {
       for(let y=2025;y<=Number(input.date.slice(0,4));y++) {
         for(const d of protectedDates(y)) this.protected.add(d)
@@ -273,7 +287,7 @@ export class Calendar {
     if (this.modern && plan.date!==date) f.originalDate=plan.date
     const edit = this.input.edits[key]
     const ready = !f.firstLeg || first?.score
-    if(this.finish&&this.finish===editionKey(e)&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
+    if(this.finish?.has(editionKey(e))&&ready&&f.counts&&!unknown&&!f.score&&!edit&&date>=this.input.date)
       this.played.add(key)
     const due = date < this.input.date || this.played.has(key) || edit
     const result = ready && !unknown && (edit || (!f.score && due)) ?

@@ -3,7 +3,7 @@ import {check, validScore} from './database';
 
 // This import stays inside the lazy ClubApp chunk. Let TypeScript check
 // the adapter against the actual engine whenever either contract changes.
-import {clubEngine, pilotRules, domesticRules, cupDefinition, type State} from '../engine/club'
+import {clubEngine, defaultDomesticVersion, leagueRulesFor, pilotRules, domesticRules, cupDefinition, type State} from '../engine/club'
 export const engine:ClubEngine<State> = clubEngine;
 // Format availability must follow the saved rules even on a newer engine.
 export function rulesFamily(simulation?:Snapshot['simulation']) {
@@ -31,7 +31,7 @@ export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=fal
   (start ? !!additional[start][code] : Object.values(additional).some(rules=>!!rules[code])));
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
-  return !results && (!!additional[start][code] || !!cupDefinition(code,start)) &&
+  return !results && (!!additional[start][code] || !!cupDefinition(code,start)?.special) &&
     (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
 }
 
@@ -69,6 +69,31 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
     if(route) link(route.to);
   }
   return extra;
+}
+
+// Expand only when starting a simulation. Preview and old replay logs
+// retain their original pack lists. UEFA needs the complete domestic field,
+// while a local save needs only the selected associations and linked pyramids.
+export function seasonBackground(settings:Settings,start:Start):Settings {
+  const extra=requiredBackground(settings,start)
+  const hosts=new Set([...Object.keys(settings),...Object.keys(extra)].map(c=>c.split('.')[0]))
+  const all=hosts.has('UEFA')
+  const include=(code:string)=>{
+    if(!settings[code])extra[code]='background'
+  }
+  const leagues=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+  for(const code of Object.keys(leagues)){
+    const host=code.split('.')[0]
+    if(!all&&!hosts.has(host))continue
+    include(code)
+    if(code!==host+'.1')continue
+    if(host==='ENG'){
+      include('ENG.FA')
+      include('ENG.EFL')
+    }else if(cupDefinition(host+'.Cup',start))include(host+'.Cup')
+  }
+  if(all||hosts.has('SUI'))include('LIE.Cup')
+  return extra
 }
 
 export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:State}};
@@ -126,11 +151,11 @@ export function editPreview(snapshot:Snapshot, pack:Pack, id:string, score:Score
   return {...snapshot,edits};
 }
 
-export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string):Snapshot {
+export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string,domesticPolicy?:State['options']['domesticPolicy']):Snapshot {
   check(!snapshot.simulation,'Simulation already started.');
   check(snapshot.packs.some(p=>hasFormat(p.competition,p.start)),'No playable competitions selected.');
   check(!Object.keys(requiredBackground(settings,snapshot.packs[0].start)).length,'Load the linked competitions before starting.');
-  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
+  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(domesticPolicy?{domesticPolicy}:{}),...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
   for (const pack of snapshot.packs) {
     for (const original of pack.results) {
       const score = snapshot.edits[matchId(seasonId(pack.competition,pack.season),original.id)];

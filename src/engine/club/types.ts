@@ -65,6 +65,7 @@ export type Edition = {
   continentalWinner?: string; periods?: Row[][]; challenger?: string; deferred?: boolean; splits?: string[][]; promoted?: string[]; field?: string[]
 }
 export type Command =
+  | { type:'completeDomesticSeason'; year:number; backgroundOnly?:boolean }
   | { type:'manage'; club:string; enabled:boolean; selection?:import('./players').ClubPlan }
   | { type: 'edit'; competition: string; season?: string; match: string; score: Score }
   | { type: 'simulate'; competition: string; match: string }
@@ -82,6 +83,7 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
+  domesticPolicy?: 'background-v1'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'

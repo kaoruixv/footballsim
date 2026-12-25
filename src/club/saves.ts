@@ -1,6 +1,7 @@
+import {day} from '../engine/club/calendar';
 import {reviewNationalHistory} from '../save/nationalIdentities';
-import {combinedCompetition, starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
-import {begin, editPreview, engine, requiredBackground, type Snapshot} from './bridge';
+import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
+import {begin, editPreview, engine, requiredBackground, seasonBackground, type Snapshot} from './bridge';
 import {type ClubDatabase, check, databaseVersion, rosterDatabase, supportsDatabase, validDate, validScore, validatePack} from './database';
 import type {RealRosters} from '../engine/club/realRosters';
 import type {CombinedNational} from '../engine/combinedNational';
@@ -69,29 +70,43 @@ export function validate(t:Timeline) {
   } else check(t.date===t.start);
 }
 
+// Generated cups have no roster slice of their own.
+function rosterKeys(packs:Pack[],detailed:Pack[]){
+  const keys=new Set<string>();
+  for(const p of detailed){
+    if(p.source!=='simulation')keys.add(p.competition);
+    else {
+      const host=p.competition==='LIE.Cup'?'SUI':p.competition.split('.')[0];
+      for(const league of packs)if(league.tier&&league.competition.startsWith(host+'.'))keys.add(league.competition);
+    }
+  }
+  return [...keys].sort();
+}
+
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
 export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const missing=requiredBackground(t.settings,t.start);
+  const missing=(t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start);
   const settings={...t.settings,...missing};
   const strict=realOnly&&rosterDatabase(t.database);
-  if(strict)check(db.realRosters,'Real roster index unavailable');
-  const selected=t.snapshot.packs.filter(p=>p.source!=='simulation');
-  const simple=!Object.keys(missing).length&&t.database===databaseVersion;
-  const continental=['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]);
-  const keys=simple&&selected.length&&!continental&&selected.length<=8?selected.map(p=>p.competition)
-    :simple&&selected.every(p=>combinedCompetition(p))?['combined']:undefined;
-  const [extra,reserve,source]=await Promise.all([
+
+  const [extra,reserve]=await Promise.all([
     Object.keys(missing).length ? db.load(t.start,missing,t.database) : [],
-    db.reserve(t.start,settings,t.database),
-    strict?db.realRosters!(t.start,t.database,keys):undefined
+    db.reserve(t.start,settings,t.database)
   ]);
   const packs=[...t.snapshot.packs,...extra];
   let realRosters:RealRosters|undefined;
-  if(source){
-    const ids=new Set([...packs.flatMap(p=>Object.keys(p.clubs)),...reserve.map(c=>c.id)]);
-    realRosters=Object.fromEntries(Object.entries(source).filter(([id])=>ids.has(id)));
+  if(strict){
+    // An empty index retains real-only scoring without downloading players.
+    const detailed=packs.filter(p=>settings[p.competition]==='detailed');
+    const keys=rosterKeys(packs,detailed);
+    if(keys.length)check(db.realRosters,'Real roster index unavailable');
+    realRosters=!keys.length?{}:await db.realRosters!(t.start,t.database,keys);
+    if(t.database!==databaseVersion){
+      const ids=new Set([...packs.flatMap(p=>Object.keys(p.clubs)),...reserve.map(c=>c.id)]);
+      realRosters=Object.fromEntries(Object.entries(realRosters).filter(([id])=>ids.has(id)));
+    }
   }
   return {timeline:{...t,settings,snapshot:{...t.snapshot,packs}},reserve,realRosters};
 }
@@ -101,17 +116,54 @@ export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'r
   return change(timeline,{type:'begin',reserve,realRosters});
 }
 
-export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | {type:'level';competition:string;level:Level}):Timeline {
+type LevelChange={type:'level';competition:string;level:Level;rosters?:RealRosters};
+
+// Opening a background table needs no I/O. An explicit detail upgrade can
+// request the dated slices for its current field, including promoted clubs.
+export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDatabase,'realRosters'>):Promise<LevelChange>{
+  const state=t.snapshot.simulation?.state;
+  if(action.level!=='detailed'||!state?.options.domesticPolicy||!state.options.realRosters)return action;
+  const ids=new Set(Object.keys(engine.current(state,action.competition).clubs)
+    .filter(id=>!state.options.realRosters![id]));
+  const keys:string[]=[];
+  const packs=t.snapshot.packs.slice().sort((a,b)=>Number(b.competition===action.competition)-Number(a.competition===action.competition));
+  for(const pack of packs){
+    const members=Object.keys(pack.clubs).filter(id=>ids.has(id));
+    if(!members.length)continue;
+    keys.push(pack.competition);
+    for(const id of members)ids.delete(id);
+  }
+  if(!keys.length)return action;
+  const source=await db.realRosters(t.start,t.database,keys);
+  const clubs=engine.current(state,action.competition).clubs;
+  return {...action,rosters:Object.fromEntries(Object.entries(source).filter(([id])=>Object.hasOwn(clubs,id)))};
+}
+
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | LevelChange):Timeline {
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
     check(action.level==='background'||action.level==='detailed','Unknown simulation level.');
     settings={...settings,[action.competition]:action.level};
+    const sim=snapshot.simulation;
+    if(action.rosters&&sim&&Object.keys(action.rosters).length){
+      const {options}=sim.state;
+      check(action.level==='detailed'&&options.domesticPolicy&&options.realRosters,'Unexpected roster upgrade');
+      const realRosters={...action.rosters,...options.realRosters};
+      let state:typeof sim.state={...sim.state,options:{...options,realRosters}};
+      // A team also playing in another detailed competition can now have
+      // reports there. Reconcile those reports against the original settings.
+      if(state.editions.some(e=>state.settings[e.competition]==='detailed'&&
+        Object.keys(e.clubs).some(id=>action.rosters![id]&&!options.realRosters![id])))
+        state=engine.apply(state,{type:'advance',through:day(date,-1)},state.settings);
+      snapshot={...snapshot,simulation:{...sim,state}};
+    }
   } else if (action.type==='begin') {
     const adaptive=t.database==='c0-17'||t.database===databaseVersion;
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
-      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff);
+      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
+      t.database===databaseVersion?'background-v1':undefined);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);

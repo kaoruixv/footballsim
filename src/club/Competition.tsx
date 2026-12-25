@@ -8,7 +8,7 @@ import {clubHistory} from '../engine/club/coaching'
 import {current as currentEdition,type State} from '../engine/club'
 import {ArrowLeft, GitBranch} from 'lucide-react';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, hasFormat, requiredBackground, rulesFamily, view} from './bridge';
+import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, view} from './bridge';
 import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
@@ -55,7 +55,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
   const results=useMemo(()=>current.fixtures.reduce((n,f)=>n+Number(!!f.score),0),[current]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
-  const linked=useMemo(()=>simulation?[]:Object.keys(requiredBackground(t.settings,t.start)),[simulation,t.settings,t.start]);
+  const linked=useMemo(()=>simulation?[]:Object.keys((t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start)),[simulation,t.settings,t.start]);
   const nextFixture=fixtures?.nextClub;
   const combined=!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={t.calendar?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
@@ -93,7 +93,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       </nav>:packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>}
     </div>
-    {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.join(', ')} in the background for cup entry and progression.</p>}
+    {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
     {simulation&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined}
