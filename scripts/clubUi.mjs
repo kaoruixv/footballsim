@@ -24,7 +24,22 @@ try{
  }
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
- for(const label of ['Club competitions','Club rankings','League settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ for(const label of ['Club competitions','UEFA coefficients','League settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ const {ClubRankings}=await server.ssrLoadModule('/src/club/Coefficients.tsx');
+ const coefficients=element(ClubRankings,{packs:[pack],open(){}});
+ for(const label of ['UEFA coefficients','Club coefficients','Search club coefficients','UEFA coefficient','Association rankings &amp; access'])assert(coefficients.includes(label),label);
+ assert(!/Club rankings|Club Elo|>Elo</.test(coefficients));
+ const {Teams}=await server.ssrLoadModule('/src/workshop/Settings.tsx');
+ const {build}=await server.ssrLoadModule('/src/workshop/presets.ts');
+ const teams={'c:a':{id:'c:a',name:'Alpha Club',association:'ENG',elo:1437},'c:z':{id:'c:z',name:'Zulu Club',association:'ENG',elo:1987},'n:a':{id:'n:a',name:'National A',association:'UEFA',elo:1777},'n:z':{id:'n:z',name:'National Z',association:'UEFA',elo:1888}};
+ const renderTeams=ids=>element(Teams,{t:build('groups',ids,'2026-01-01'),edit(){},advanced:false,teams,managed:new Set(),packs:[]});
+ const clubTeams=renderTeams(['c:a','c:z']);
+ assert(!/1437|1987|Sort by Elo|Sort by strength|Fill pots by Elo|Replace with top/.test(clubTeams));
+ assert(clubTeams.indexOf('Alpha Club')<clubTeams.indexOf('Zulu Club'));
+ const mixedTeams=renderTeams(['n:a','c:z']);
+ assert(!/1987|Sort by Elo|Sort by strength|Fill pots by Elo/.test(mixedTeams));
+ const nationalTeams=renderTeams(['n:a','n:z']);
+ assert(nationalTeams.includes('Sort by Elo')&&nationalTeams.includes('1888')&&nationalTeams.includes('1777'));
  const fixtureHtml=element(ClubFixtureCard,{fixture:f,clubs:edition.clubs,select(){}});
  assert(fixtureHtml.includes('club-crest')&&fixtureHtml.includes('Team score only'));
  const centre=element(ClubMatchCentre,{fixture:f,edition,close(){},blocked:false});

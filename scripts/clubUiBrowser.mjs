@@ -47,11 +47,12 @@ try{
    await centre.getByRole('button',{name:'Edit result'}).click();
    await p.getByLabel('Home goals').fill('12');await p.getByRole('button',{name:'Save score'}).click();
    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
-   await nav.getByRole('button',{name:'Club rankings'}).click();await p.getByLabel('Search club rankings').fill('Arsenal');
+   await nav.getByRole('button',{name:'UEFA coefficients'}).click();await p.getByLabel('Search club coefficients').fill('Arsenal');
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
    await p.getByRole('button',{name:'Association rankings & access'}).click();
    assert(await p.locator('tbody tr').count()>45);await fits();
    assert.equal(await p.getByText('Elo',{exact:true}).count(),0);
+   assert.equal(await nav.getByRole('button',{name:/club rankings|club elo/i}).count(),0);
    await nav.getByRole('button',{name:'League settings'}).click();
    await p.getByLabel('Premier League simulation level').selectOption('detailed');
    await p.getByText('Saved · Revision 3',{exact:true}).waitFor();

@@ -29,7 +29,8 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
   const available=Object.values(teams).filter(team=>filter==='all'||(filter==='clubs'?team.id.startsWith('c:'):
     filter==='nations'?team.id.startsWith('n:'):packs.find(p=>p.code===filter)?.ids.includes(team.id)))
   const filtered=available.filter(team=>(!region||team.association===region)&&team.name.toLowerCase().includes(q.toLowerCase()))
-    .sort((a,b)=>b.elo-a.elo)
+    .sort((a,b)=>a.id.startsWith('c:')||b.id.startsWith('c:')?
+      Number(a.id.startsWith('c:'))-Number(b.id.startsWith('c:'))||a.name.localeCompare(b.name)||a.id.localeCompare(b.id):b.elo-a.elo)
   const selected=new Set(t.teams.map(e=>e.id))
   const remove=(id:string)=>field(d=>{
     d.teams=d.teams.filter(x=>x.id!==id)
@@ -55,7 +56,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
           onClick={()=>field(d=>{
             d.teams=filtered.slice(0,size).map(x=>entry(x.id,destination))
             d.hosts=d.hosts.filter(id=>d.teams.some(x=>x.id===id))
-          })}>Replace with top {size}</Button>
+          })}>Replace with {filtered.some(x=>x.id.startsWith('c:'))?'first':'top'} {size}</Button>
         <span>{filtered.length} available</span>
       </div>
       {!filtered.length&&<p role="status">{filter==='clubs'&&!packs.length?'Select a saved club timeline to add clubs.':'No teams match these filters.'}</p>}
@@ -70,16 +71,16 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
       <h3>Participants · {selected.size} / 128</h3>
       <p>Manual draws use this list from top to bottom. Choose a position to move a team. A blank region uses its association.</p>
       <div className="cw-row">
-        {t.stages.filter(s=>s.draw==='pots'&&!s.paths.length).map(s=>{
+        {!t.teams.some(e=>e.id.startsWith('c:'))&&t.stages.filter(s=>s.draw==='pots'&&!s.paths.length).map(s=>{
           const field=t.teams.filter(e=>e.entry===s.id)
           const n=field.length
           const size=pools(s,n)
           return <Button key={s.id} disabled={!size} onClick={()=>edit(d=>{
             const ranked=d.teams.filter(e=>e.entry===s.id).sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0))
             ranked.forEach((e,j)=>e.pot=1+Math.floor(j/size))
-          })}>Fill pots by {t.teams.some(e=>e.id.startsWith('c:'))?'strength':'Elo'} · {s.name}</Button>
+          })}>Fill pots by Elo · {s.name}</Button>
         })}
-        <Button onClick={()=>edit(d=>d.teams.sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0)))}>Sort by {t.teams.some(e=>e.id.startsWith('c:'))?'strength':'Elo'}</Button>
+        {!t.teams.some(e=>e.id.startsWith('c:'))&&<Button onClick={()=>edit(d=>d.teams.sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0)))}>Sort by Elo</Button>}
         <Button onClick={()=>field(d=>{d.teams=[];d.hosts=[]})}>Clear field</Button>
       </div>
       {t.teams.map((e,i)=>{

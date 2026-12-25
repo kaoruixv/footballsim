@@ -36,7 +36,8 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
   const players=useMemo(()=>playerTotals(playerTeam,reports),[playerTeam,reports])
   const fixtures=team?r.games.filter(g=>g.home===team||g.away===team):r.games
   const outgoing=results.flatMap(other=>other.qualifiers.filter(q=>q.from===id).map(q=>({to:other.id,ids:q.ids})))
-  const stats=Object.values(teams).sort((a,b)=>b.elo-a.elo).map(team=>{
+  const stats=Object.values(teams).sort((a,b)=>a.id.startsWith('c:')||b.id.startsWith('c:')?
+    Number(a.id.startsWith('c:'))-Number(b.id.startsWith('c:'))||a.name.localeCompare(b.name)||a.id.localeCompare(b.id):b.elo-a.elo).map(team=>{
     let wins=0,draws=0,losses=0,goals=0,against=0
     for(const g of games)if(g.home===team.id||g.away===team.id){
       const {ag,hg}=g.score!

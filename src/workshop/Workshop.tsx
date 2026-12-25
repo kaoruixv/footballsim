@@ -35,6 +35,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
   const start=club?.date??world.currentYear+'-06-01'
   function starter(){
     const ids=Object.keys(teams).filter(id=>id.startsWith(club?'c:':'n:')).sort((a,b)=>teams[b].elo-teams[a].elo).slice(0,16)
+    if(club)ids.sort((a,b)=>teams[a].name.localeCompare(teams[b].name)||a.localeCompare(b))
     return build(ids.length>=4?'groups':'cup',ids,start,'My championship')
   }
   const [t,set]=useState(starter)
