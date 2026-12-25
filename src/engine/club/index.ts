@@ -304,8 +304,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
     }
   }
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
-  const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.keys.has(k))
-  const played=[...cal.played].filter(k=>cal.keys.has(k))
+  const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.hasMatch(k))
+  const played=[...cal.played].filter(k=>cal.hasMatch(k))
   const ratingAsOf:Record<string,string>={}
   if(options.eloPolicy&&played.length){
     const boundary=nextRatingBoundary(date)
@@ -320,7 +320,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
   return {
     ...base,...(Object.keys(ratingAsOf).length?{ratingAsOf}:{}), version: versionFor(options), editions: cal.editions, invalidated,
     played,
-    edits: Object.fromEntries(Object.entries(input.edits).filter(([k]) => cal.keys.has(k)))
+    edits: Object.fromEntries(Object.entries(input.edits).filter(([k]) => cal.hasMatch(k)))
   }
 }
 

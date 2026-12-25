@@ -30,14 +30,33 @@ export function warning(e: Edition, message: string) {
 
 type Plan = Pairing & Pick<Fixture, 'stage' | 'date'> & Partial<Fixture>
 
+// Index existing club IDs by day instead of retaining two concatenated
+// date/club strings for every fixture across the entire timeline.
+class DateMembership {
+  private readonly days=new Map<string,Set<string>>()
+  has(date:string,id:string){return this.days.get(date)?.has(id)??false}
+  add(date:string,id:string){
+    let ids=this.days.get(date)
+    if(!ids)this.days.set(date,ids=new Set())
+    ids.add(id)
+  }
+}
+
 // One temporary builder per projection. Neither a cursor nor a mutable cache
 // survives the command. Recorded dates take priority over generated windows.
 export class Calendar {
   readonly clubs: Record<string, Club> = {}
   readonly editions: Edition[] = []
-  readonly keys = new Set<string>()
-  private readonly booked = new Set<string>()
-  private readonly fixed = new Set<string>()
+  private readonly fixtureIds = new Map<string,Set<string>>()
+  private readonly booked = new DateMembership()
+  private readonly fixed = new DateMembership()
+  // Edition and fixture IDs already exist in the projection. Avoid retaining
+  // a second full compound key for each fixture merely to validate edits.
+  hasMatch(key:string){
+    const separator=key.indexOf('/',key.indexOf('/')+1)
+    if(separator<0)return false
+    return this.fixtureIds.get(key.slice(0,separator))?.has(key.slice(separator+1))??false
+  }
   private readonly latest = new WeakMap<Edition,Map<string,string>>()
   private readonly adjacentDates = new Map<string, [string, string, string, string]>()
   private readonly europeanDates = new Map<string,string>()
@@ -78,8 +97,8 @@ export class Calendar {
     const floor=[this.input.start,year+(annual?'-01-01':'-07-01'),delay??'',previous?day(previous,2):''].sort().at(-1)!
     const venue=!plan.neutral && this.input.options.venues?.[home]
     const breaks=this.regulation(e.competition,e.season)?.breaks
-    const busy=(d:string)=>this.fixed.has(d+'/'+home)||this.fixed.has(d+'/'+away)||
-      this.booked.has(d+'/'+home)||this.booked.has(d+'/'+away)
+    const busy=(d:string)=>this.fixed.has(d,home)||this.fixed.has(d,away)||
+      this.booked.has(d,home)||this.booked.has(d,away)
     // Try nearby alternatives in both directions. A domestic knockout
     // may move across the weekend, a qualifier must stay in its own week.
     // A generated domestic final has no next round to displace. Check
@@ -171,7 +190,7 @@ export class Calendar {
         check(('hg' in g) === (g.date < input.start), 'Historical cutoff violation')
         const venue=this.c45 && input.options.venues?.[g.home]
         if(venue) this.grounds.add(g.date+'/'+venue)
-        for (const club of [g.home, g.away]) this.fixed.add(g.date + '/' + club)
+        for (const club of [g.home, g.away]) this.fixed.add(g.date,club)
       }
     }
     for (const c of input.options.reserve ?? []) register(c)
@@ -211,16 +230,18 @@ export class Calendar {
     this.add(e, away)
     const id = plan.id ?? [stage, plan.round ?? '', plan.leg ?? '', home, away].map(encodeURIComponent).join(':')
     const key = matchKey(e, id)
-    check(!this.keys.has(key), 'Duplicate match ' + key)
-    this.keys.add(key)
+    const edition=editionKey(e)
+    let ids=this.fixtureIds.get(edition)
+    if(!ids)this.fixtureIds.set(edition,ids=new Set())
+    check(!ids.has(id),'Duplicate match '+key)
+    ids.add(id)
     let date = plan.date
     validDate(date)
     if (recorded && !plan.score) check(date >= this.input.start, 'Pre-start schedule without result')
     if (!recorded) {
       check(date >= this.input.start, 'Cannot invent pre-start fixtures')
       const busy=(d:string)=>{
-        const h=d+'/'+home, a=d+'/'+away
-        return this.fixed.has(h)||this.booked.has(h)||this.fixed.has(a)||this.booked.has(a)
+        return this.fixed.has(d,home)||this.booked.has(d,home)||this.fixed.has(d,away)||this.booked.has(d,away)
       }
       if (this.c45) date=this.arrange(e,plan,key)
       else if (this.input.options.domesticVersion===2) {
@@ -274,7 +295,7 @@ export class Calendar {
     }
     const ground=this.c45 && !plan.neutral && this.input.options.venues?.[home]
     if(ground) this.grounds.add(date+'/'+ground)
-    for (const c of [home, away]) this.booked.add(date + '/' + c)
+    for (const c of [home, away]) this.booked.add(date,c)
     const cutoff=this.input.options.historicalCutoff
     const unknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
