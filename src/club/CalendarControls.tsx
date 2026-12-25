@@ -52,10 +52,10 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     for(const t of editions) {
       if(!t.active)continue
       competitions.set(t.id,t.name)
-      for(const {match:m,date,scheduled} of t.dates) {
+      for(const {match:m,date,scheduled,publishedDate} of t.dates) {
         if(!scheduled||!m.homeId||!m.awayId)continue
         include({date:date<state.date?state.date:date,id:m.id,competition:t.id,title:t.name,national:true,
-          projected:!m.fixtureDate||!!m.projectedFixtureDate||date<state.date,
+          projected:(!publishedDate&&(!m.fixtureDate||!!m.projectedFixtureDate))||date<state.date,
           home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId})
       }
     }

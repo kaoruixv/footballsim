@@ -73,10 +73,10 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
     </div>
     {!visible.length&&<p className="p-4 text-muted">{dates.length?'No matching fixtures.':'Fixtures appear once the draw is ready.'}</p>}
     <ul className="divide-y divide-line">
-      {visible.map(({match,date:fixtureDate})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+      {visible.map(({match,date:fixtureDate,publishedDate})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
         <span className="text-xs text-muted">{fixtureDate}
           {match.originalFixtureDate?<span className="block">Moved from {match.originalFixtureDate}</span>:
-            (!match.fixtureDate||match.projectedFixtureDate)&&<span className="block">Projected date</span>}
+            (!publishedDate&&(!match.fixtureDate||match.projectedFixtureDate))&&<span className="block">Estimated date</span>}
         </span>
         <span>{team(match.homeId)} · {team(match.awayId)}</span>
         <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):'Scheduled'}

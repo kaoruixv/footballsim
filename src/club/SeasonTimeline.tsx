@@ -40,11 +40,11 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
           value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}}/>
         {(scope!=='all'||query)&&<button className="fm-btn" onClick={()=>{setQuery('');setScope('all');setLimit(24)}}>Clear filters</button>}
       </div>
-      {combined&&<p className="px-4 pb-3 text-xs text-muted">Projected dates may move after draws or rest days. Play next matchday follows your filters.</p>}
+      {combined&&<p className="px-4 pb-3 text-xs text-muted">Matches follow this save’s actual draws and results. Estimated dates may move; they are not official schedules. Play next matchday follows your filters.</p>}
       {shown.map((f,i)=><div key={f.competition+'/'+f.id}>
         {shown[i-1]?.date!==f.date&&<h3 className="bg-inset px-4 py-2 text-xs font-bold text-accent-ink">{readable(f.date)}</h3>}
         <button className="schedule-row" onClick={()=>open(f)}>
-          <span className="text-xs text-muted">{f.national?'International':'Club'} · {f.title}{f.projected?' · Projected':''}</span>
+          <span className="text-xs text-muted">{f.national?'International':'Club'} · {f.title}{f.projected?' · Estimated date':''}</span>
           <strong>{f.home} <span className="text-muted font-normal">vs</span> {f.away}</strong>
           <span aria-hidden>→</span>
         </button>

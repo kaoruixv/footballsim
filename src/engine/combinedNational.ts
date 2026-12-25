@@ -3,6 +3,7 @@ import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
 import {day} from './club/calendar';
 import {finalsYear} from './editionRules';
 import {canPlayLeg} from './fixtures';
+import {worldCup2026Date,worldCup2026Recorded} from '../data/historical/worldCup2026Results';
 import {continueTimeline,startTimeline,withWorld,withLegacyQualificationDraws} from './simulationContext';
 import {createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures} from './simulator';
 import {recordEdition} from './timelineCommands';
@@ -34,6 +35,8 @@ const publishedFinals:Record<string,{opening:string; stages:Partial<Record<Match
 
 export function nationalFixtureDate(t:Tournament,m:Match) {
   if(m.fixtureDate) return m.fixtureDate;
+  const official=worldCup2026Date(t,m);
+  if(official)return official;
   const matchday=Math.max(0,(m.matchday??1)-1);
   if(m.stage==='QUAL'){
     if(t.type==='AFCON'&&t.year===2027) return afconQualifiers[Math.min(matchday,afconQualifiers.length-1)];
@@ -80,7 +83,7 @@ function openYear(world:TimelineState,year:number) {
   return next;
 }
 
-function playBefore(world:TimelineState,from:string,to:string) {
+function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:string) {
   let next=world;
   let floor=from;
   const lastPlayed=new Map<string,string>();
@@ -95,6 +98,7 @@ function playBefore(world:TimelineState,from:string,to:string) {
   }
   function dateAfterRest(t:Tournament,m:Match){
     let date=nationalFixtureDate(t,m);
+    if(historicalCutoff&&worldCup2026Date(t,m))return date;
     for(const id of [m.homeId,m.awayId]){
       const last=id?lastPlayed.get(id):undefined;
       if(last&&last>=day(date,-1))date=day(last,2);
@@ -119,7 +123,7 @@ function playBefore(world:TimelineState,from:string,to:string) {
     let played=0;
     const waiting:Tournament[]=[];
     const hasPublishedGame=(t:Tournament)=>activeNationalFixtures(t).some(m=>
-      !m.played&&m.homeId&&m.awayId&&m.fixtureDate===onDate&&!m.projectedFixtureDate);
+      !m.played&&m.homeId&&m.awayId&&(m.fixtureDate===onDate&&!m.projectedFixtureDate||worldCup2026Date(t,m)===onDate));
     const priority=ongoing.map(t=>({t,published:hasPublishedGame(t)}))
       .sort((a,b)=>Number(b.published)-Number(a.published));
     for(const {t} of priority){
@@ -128,7 +132,7 @@ function playBefore(world:TimelineState,from:string,to:string) {
         continue;
       }
       const result=withWorld(next,()=>runFixtures(t,next.nations,next.settings,{
-        mode:'instant',history:next.tournaments,calendar:{through:onDate,dateFor,onPlayed:recordDate},
+        mode:'instant',history:next.tournaments,calendar:{through:onDate,dateFor,onPlayed:recordDate,publishedDate:worldCup2026Date,recordedResult:historicalCutoff?(t,m)=>worldCup2026Recorded(t,m,historicalCutoff):undefined},
       }));
       played+=result.playedCount;
       if(result.updatedTournament.status==='FINISHED'){
@@ -146,7 +150,7 @@ function playBefore(world:TimelineState,from:string,to:string) {
 }
 
 // The shared date is the first unplayed day. The two engines commit together.
-export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true):CombinedNational {
+export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string):CombinedNational {
   let calendarYear=state.calendarYear;
   const world=continueTimeline(state.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(state.qualificationDrawPolicy!=='seeded-v1',()=>{
     let next=initial;
@@ -158,7 +162,7 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
         calendarYear=year;
       }
       const end=year===targetYear?to:(year+1)+'-01-01';
-      next=playBefore(next,cursor,end);
+      next=playBefore(next,cursor,end,historicalCutoff);
       cursor=end;
     }
     return next;
@@ -169,5 +173,5 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
 export function startCombinedNational(anchor:string,start:string,seed:number):CombinedNational {
   const year=Number(anchor.slice(0,4));
   const world=startTimeline(()=>createCustomYearState(year),seed);
-  return advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1'},year+'-01-01',start);
+  return advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1'},year+'-01-01',start,true,start);
 }

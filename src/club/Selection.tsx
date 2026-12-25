@@ -198,7 +198,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
           <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy || !dateValid || combined&&!selected.some(entry=>entry.playable)}>
             {combined?'Create Club + National timeline':'Create club timeline'}
           </button>
-          <p className="text-xs text-muted">{combined?'Recorded club results and available published fixtures come from the selected snapshot. The lead-in, national results and unsourced fixture dates are simulated.':'Membership lists may be retrospective. Missing scores remain unknown.'}</p>
+          <p className="text-xs text-muted">{combined?'Recorded club results and available published fixtures come from the selected snapshot. The 2026 World Cup uses published dates and recorded pre-start results. Other unsourced lead-in results and fixture dates are simulated.':'Membership lists may be retrospective. Missing scores remain unknown.'}</p>
         </form>
       </div>
     </fieldset>

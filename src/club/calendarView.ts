@@ -2,6 +2,7 @@ import type {Timeline} from './saves';
 import type {CombinedNational} from '../engine/combinedNational';
 import {canPlayLeg} from '../engine/fixtures';
 import {activeNationalFixtures,nationalFixtureDate} from '../engine/combinedNational';
+import {worldCup2026Date} from '../data/historical/worldCup2026Results';
 import {computeGroupStandings,getAllTournamentMatches} from '../engine/simulator';
 
 // The calendar never edits a saved world. Leave reports, squads and replay
@@ -24,6 +25,7 @@ export function calendarView({world}:CombinedNational) {
       id:t.id,name:t.name,status:t.status,championId:t.championId,
       dates:getAllTournamentMatches(t).filter(m=>m.homeId&&m.awayId).map(m=>({
         date:nationalFixtureDate(t,m),scheduled:active.has(m.id),
+        publishedDate:!!worldCup2026Date(t,m)&&(!m.fixtureDate||m.fixtureDate===worldCup2026Date(t,m)),
         match:{id:m.id,homeId:m.homeId,awayId:m.awayId,played:m.played,homeScore:m.homeScore,
           awayScore:m.awayScore,homePen:m.homePen,awayPen:m.awayPen,originalFixtureDate:m.originalFixtureDate,fixtureDate:m.fixtureDate,
           projectedFixtureDate:m.projectedFixtureDate},

@@ -9,7 +9,7 @@ export type FixtureCommand={
   mode:typeof modes[number];
   onProgress?:(played:number)=>void;
   zone?:number; group?:number; id?:string; day?:number; maxYear?:number; history?:Tournament[];
-  calendar?: {through:string; dateFor:(t:Tournament,m:Match)=>string; onPlayed:(m:Match)=>void};
+  calendar?: {through:string; dateFor:(t:Tournament,m:Match)=>string; onPlayed:(m:Match)=>void; publishedDate?:(t:Tournament,m:Match)=>string|undefined; recordedResult?:(t:Tournament,m:Match)=>FixedResult|undefined};
 };
 export const knockoutStages:Match['stage'][]=['R128','R64','R32','R16','QF','SF','THIRD','FINAL'];
 
@@ -147,11 +147,11 @@ export function createFixtureEngine({
         const date=calendar.dateFor(t,m);
         if(date>calendar.through) return m;
         const matchYear=Number(date.slice(0,4));
-        if(m.fixtureDate!==date)m={...m,fixtureDate:date,matchYear,projectedFixtureDate:true,
+        if(m.fixtureDate!==date)m={...m,fixtureDate:date,matchYear,projectedFixtureDate:calendar.publishedDate?.(t,m)!==date,
           originalFixtureDate:m.originalFixtureDate??(m.projectedFixtureDate?undefined:m.fixtureDate)};
         else if(m.matchYear!==matchYear||m.projectedFixtureDate===undefined)m={...m,matchYear,projectedFixtureDate:false};
       }
-      const result=playFixture(t,m,nations,settings,g,conf,undefined,undefined,ledgers);
+      const result=playFixture(t,m,nations,settings,g,conf,calendar?.recordedResult?.(t,m),undefined,ledgers);
       if(result.match.played){playedCount++;calendar?.onPlayed(result.match);cmd.onProgress?.(playedCount)}
       t=result.t;
       return result.match;
