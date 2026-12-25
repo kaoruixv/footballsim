@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '0.9.6';
+export const CURRENT_APP_VERSION = '0.9.7';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'More historical starting lineups',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Restored regional qualifying rounds',highlights:[
+    {tag:'ENGINE',text:'Play the preliminary ties, allocation matches and regional playoffs in 21 qualifying paths across the World Cup, Euro, AFCON and Asian Cup.'},
+    {tag:'UI',text:'Draws start fresh. Select the historical draw beside Advance to use the recorded pairings with your simulated qualifiers.'},
+  ]},
+  {version:'0.9.6',date:'Dec 2026',title:'More historical starting lineups',highlights:[
     {tag:'DATA',text:'Annual national squads, international match sheets and regional tournament lists bring more real players into historical scenarios. Early starts can use documented players from the domestic game before senior internationals began.'},
     {tag:'FIX',text:'When only one team can field an XI, its lineup, substitutions and goals now appear in the report. The side with a short squad keeps its score without fictional player credits.'},
   ]},

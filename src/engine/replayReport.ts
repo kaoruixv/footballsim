@@ -114,9 +114,13 @@ function reference(competition:CompetitionType, year:number, zone:QualificationZ
     }
     return groups;
   }
+  // These reference scores are for the first round after a newly restored
+  // preliminary stage. Older campaigns still open at the sampled round.
+  const sampleRound=zone.zoneStageType==='REGIONAL_PATH' &&
+    ((competition==='AFCON' && year===1986) || (competition==='WORLD_CUP' && year===2022 && zone.id==='zone_OFC')) ? 2 : 1;
   const sampledGroups:ReferenceGroup[] = (samples as [string,number,string,string,string,Score[]][]).filter(([c,y,,id]) =>
     c===competition && y===year && id===zone.id).map(([,,,,name,scores]) =>
-      ({round:1,name,teams:teamsIn(scores),scores}));
+      ({round:sampleRound,name,teams:teamsIn(scores),scores}));
   if (competition === 'WORLD_CUP' && year === 2006 && zone.id === 'zone_CAF') {
     for (const {name,standings,scores} of caf2006) {
       sampledGroups.push({round:2,name,standings,teams:standings,scores:scores as Score[],

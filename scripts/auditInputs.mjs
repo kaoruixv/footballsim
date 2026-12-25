@@ -48,9 +48,16 @@ try {
       const sample=cmd.applyFixture(state,{mode:'group',group,zone}).state
       const fixtures=x=>(zone===undefined?x.groups:x.qualificationZones[zone].groups)[group].matches
       const before=fixtures(sample.activeTournament)
-      const target=before.find(m=>m.played&&m.stage!=='PLAYOFF'&&!planChange(sample.activeTournament,m).reason)
+      // Editing the first leg can legitimately resimulate the second.
+      // Select the return leg to test that the first result is retained.
+      const ordered=groups[group].nationIds.length===2?[...before].reverse():before
+      const target=ordered.find(m=>m.played&&m.stage!=='PLAYOFF'&&!planChange(sample.activeTournament,m).reason)
       if(target){
-        const corrected=changeResult(sample,target.id,{score:target.homeScore?[0,1]:[1,0]})
+        const margin=before.filter(m=>m!==target).reduce((sum,m)=>sum+Math.abs(m.homeScore-m.awayScore),0)
+        const score=groups[group].nationIds.length===2
+          ? [margin+1+(target.homeScore===margin+1?1:0),0]
+          : target.homeScore?[0,1]:[1,0]
+        const corrected=changeResult(sample,target.id,{score})
         validateTimeline(corrected)
         const after=fixtures(corrected.activeTournament)
         for(const m of before.filter(x=>x.stage!=='PLAYOFF'&&x!==target)){

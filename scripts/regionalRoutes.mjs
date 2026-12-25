@@ -8,10 +8,10 @@ const fields = {
     CAF:{1978:[4,19,12,6,3]},
     AFC:{1970:[3,4,2],1974:[6,15,6,2,2],1978:[17,2,5],1982:[6,20,4,2,4],
       2010:[36,8,20,10,2],2014:[16,30,20,10,2]},
-    OFC:{1998:[6,2,6,2],2010:[9,4,4,4]},
+    OFC:{1998:[6,2,6,2],2010:[9,4,4,4],2022:[1,7,4,2]},
   },
   EUROS:{UEFA:{1960:[2,16,8]}},
-  AFCON:{CAF:{2019:[6,48],2021:[8,48],2023:[11,46],2025:[8,48]}},
+  AFCON:{CAF:{1986:[16,23,12],2019:[6,48],2021:[8,48],2023:[11,46],2025:[8,48]}},
   ASIAN_CUP:{AFC:{2019:[12,39,10,6,24],2023:[12,40,4,24]}},
 }
 
@@ -74,6 +74,6 @@ export function checkRegionalRoutes(engine,createState,specs){
       }
     }
   }
-  assert.equal(paths,19)
+  assert.equal(paths,21)
   console.log(paths+' regional paths passed with alternate winners, fresh draws and archived draws.')
 }

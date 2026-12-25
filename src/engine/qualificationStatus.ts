@@ -41,6 +41,7 @@ function contentionCutoff(t: Tournament, z: QualificationZone, g: TournamentGrou
       return 1;
     }
     if(z.confederation==='OFC'){
+      if(t.year===2022 && round===2) return 2;
       if(t.year===1998 && round===1) return index===0?2:1;
       if(t.year===2010 && round<=3) return round===3 && index===1 ? 1 : 2;
     }

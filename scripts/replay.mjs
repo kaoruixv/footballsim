@@ -61,7 +61,7 @@ try {
   const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
   checkHexagonal(fixtureEngine,createCustomYearState);
   checkRegionalRoutes(fixtureEngine,createCustomYearState,getAllCuratedQualifyingDraws());
-  checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
+  checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings,advanceQualificationZoneRound},createCustomYearState,getAllCuratedQualifyingDraws());
   checkEuros({qualifyingReplayReport,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);
   // Advance the historical entrants through the normal draw, then replay all 150 group fixtures.
   const cafArchive = JSON.parse(readFileSync(new URL('./fixtures/caf2006.json',import.meta.url)));
@@ -179,7 +179,10 @@ try {
   const table = computeGroupStandings(sa.groups[0],nations,2022,'WORLD_CUP','CONMEBOL');
   same(table.slice(0,sa.directSlots).map(r=>r.nationId),'brazil argentina uruguay ecuador');
   assert.equal(table[sa.directSlots].nationId,'peru');
-  const oceania = zone('OFC');
+  const islandTie = zone('OFC');
+  assert.deepEqual(islandTie.groups[0].withdrawnIds,['tonga']);
+  assert.equal(islandTie.groups[0].matches.length,0);
+  const oceania = advanceQualificationZoneRound({...islandTie,historicalDraws:{2:true}},nations,2022);
   const ofcResults = [
     ['cook_islands','solomon_islands',0,2], ['solomon_islands','tahiti',3,1],
     ['papua_new_guinea','new_zealand',0,1], ['fiji','new_caledonia',2,1],

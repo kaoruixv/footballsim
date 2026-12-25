@@ -51,6 +51,9 @@ const recordedStages: Record<string, string[]> = {
     'honduras el_salvador suriname','canada guatemala haiti','costa_rica usa trinidad_tobago',
   ],
   WORLD_CUP_1994_CONCACAF_2: ['mexico honduras costa_rica st_vincent','el_salvador canada jamaica bermuda'],
+  WORLD_CUP_2022_OFC_2: [
+    'solomon_islands tahiti vanuatu cook_islands','new_zealand papua_new_guinea fiji new_caledonia',
+  ],
   WORLD_CUP_1998_OFC_2: ['australia solomon_islands tahiti','new_zealand fiji papua_new_guinea'],
   WORLD_CUP_2014_OFC_2: ['tahiti new_caledonia vanuatu samoa','new_zealand solomon_islands fiji papua_new_guinea'],
   WORLD_CUP_2018_OFC_2: ['papua_new_guinea new_caledonia tahiti samoa','new_zealand solomon_islands fiji vanuatu'],

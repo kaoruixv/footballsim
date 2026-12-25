@@ -12,7 +12,17 @@ export function checkFormats(engine, createState, specs) {
   for (const [competition,year,format,zoneId,name,records] of cases) {
     const {nations} = createState(year);
     const cup = engine.createTournament(year,competition,nations,'AUTO',undefined,true,undefined,[],35,'ERA_AUTO','HISTORICAL_DRAW');
-    const zone = cup.qualificationZones.find(z => z.id === zoneId);
+    let zone = cup.qualificationZones.find(z => z.id === zoneId);
+    if(year===1986 && competition==='AFCON'){
+      const winners=['sierra_leone','mauritania','mali','mozambique','kenya','tanzania','zaire','zimbabwe']
+      for(const [i,g] of zone.groups.entries())for(const m of g.matches){
+        Object.assign(m,{played:true,homeScore:Number(m.homeId===winners[i]),awayScore:Number(m.awayId===winners[i])})
+      }
+      zone=engine.advanceQualificationZoneRound({...zone,historicalDraws:{2:true}},nations,year,competition)
+    }
+    if(year===2022 && zoneId==='zone_OFC'){
+      zone=engine.advanceQualificationZoneRound({...zone,historicalDraws:{2:true}},nations,year)
+    }
     assert.equal(zone.zoneStageType,format);
     const group = zone.groups.find(g => g.name === name);
     assert.ok(group,year+' '+zoneId+' '+name+' '+zone.groups[0]?.name);

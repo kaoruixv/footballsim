@@ -3633,6 +3633,43 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       const hosts=group.nationIds.filter(id=>t.hostIds?.includes(id)).length;
                       groupRuleHint=hosts ? 'Hosts qualify automatically · '+(2-hosts)+' non-host place' : 'Top two qualify';
                     }
+                    if(stType==='REGIONAL_PATH' && displayedRound<totalRoundNum){
+                      if(t.type==='ASIAN_CUP' && displayedRound===2){
+                        groupDirectCutoff=1;
+                        groupPlayoffCutoff=2;
+                        groupRuleHint='Winners and best runners-up qualify · other teams enter groups or playoffs';
+                      } else if(t.type==='ASIAN_CUP' && t.year===2019 && displayedRound===3){
+                        groupRuleHint='Winner joins final groups · loser enters playoff II';
+                      } else if(zone.confederation==='OFC'){
+                        if(t.year===1998 && displayedRound===1 && displayGroups[0]===group){
+                          groupDirectCutoff=1;
+                          groupPlayoffCutoff=2;
+                          groupRuleHint='Winner advances · second enters island playoff';
+                        }
+                        if(t.year===2010 && displayedRound<=3){
+                          const bronze=displayedRound===3 && displayGroups[1]===group;
+                          groupDirectCutoff=bronze?1:2;
+                          groupRuleHint=bronze?'Winner advances':displayedRound===1?'Top two reach semifinals':
+                            displayedRound===2?'Winner plays for gold · loser plays for bronze':'Both finalists advance';
+                        }
+                        if(t.year===2022 && displayedRound===2){
+                          groupDirectCutoff=2;
+                          groupRuleHint='Top two reach semifinals';
+                        }
+                      } else if(zone.confederation==='AFC' && !regionalAfc){
+                        const index=displayGroups.indexOf(group);
+                        if([1974,1982].includes(t.year) && displayedRound===1){
+                          groupDirectCutoff=2;
+                          groupRuleHint='Result assigns both teams to groups';
+                        } else if(displayedRound===2 && ((t.year===1974 && index<2) || (t.year===1982 && index>=3))){
+                          groupDirectCutoff=2;
+                          groupRuleHint='Top two reach semifinals';
+                        } else if(t.year===1978 && displayedRound===1 && index===0){
+                          groupDirectCutoff=2;
+                          groupRuleHint='Top two play for the final group place';
+                        }
+                      }
+                    }
                     if(belfastGroups) groupRuleHint='Winner and eight best runners-up qualify directly';
                     const unlPoSet = new Set<string>();
                     const allZoneGroupsDone = displayGroups.every((zg) => zg.matches.every((zm) => zm.played));

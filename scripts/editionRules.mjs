@@ -376,7 +376,7 @@ try{
       }
     }
   }
-  assert(layouts>=68, 'Missing qualifying round templates: '+layouts)
+  assert(layouts>=70, 'Missing qualifying round templates: '+layouts)
   console.log({layouts,playoffEditions})
   // Returning players can displace generated slots in the current squad.
   // An earlier fixture must keep its recorded keeper and outfield player IDs.

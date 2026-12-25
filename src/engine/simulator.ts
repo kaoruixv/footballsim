@@ -5685,7 +5685,9 @@ function applyRecordedStage(previous: QualificationZone, next: QualificationZone
   for (const group of previous.groups) {
     const seats = group.nationIds.filter(id=>recordedField.has(id));
     const survivors = group.nationIds.filter(id=>field.includes(id));
-    if (seats.length === 1 && survivors.length === 1) routes.set(seats[0],survivors[0]);
+    if (seats.length === 1 && survivors.length === 1 && !recordedField.has(survivors[0])) {
+      routes.set(seats[0],survivors[0]);
+    }
   }
   const slots = template.map(row => row.map(id => routes.get(id) ?? id));
   const fill = fitRecordedGroups(slots, field, nations, 'QUAL', year);

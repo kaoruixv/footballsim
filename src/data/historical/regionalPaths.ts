@@ -66,6 +66,15 @@ function plan(type:CompetitionType,y:number,z:HistoricalQualZoneSpec):RegionalPa
     const groups=dest.rows.map(row=>row.split(' ').map(id=>slots.includes(id)?'w'+(slots.indexOf(id)+1):id).join(' '));
     return sequence([prelim(first),{...dest,rows:groups},...rest],waiting);
   }
+  if(type==='AFCON' && y===1986){
+    return prefix([
+      'gambia sierra_leone','liberia mauritania','mali benin','mauritius mozambique',
+      'somalia kenya','tanzania uganda','zaire gabon','zimbabwe eswatini',
+    ],['sierra_leone','mauritania','mali','mozambique','kenya','tanzania','zaire','zimbabwe'],
+    stage('First round'),[
+      {...ties('Second round · six finals places',['w3 w4','w2 w1','w10 w9','w5 w6','w11 w12','w8 w7']),draw:true,archiveRound:2},
+    ]);
+  }
   if (type==='AFCON' && afcon[y]){
     const winners:Record<number,string[]>={
       2019:['madagascar','comoros','south_sudan'],2021:['chad','south_sudan','sao_tome','gambia'],
@@ -120,12 +129,20 @@ function plan(type:CompetitionType,y:number,z:HistoricalQualZoneSpec):RegionalPa
     r1.draw=true;
     const field=r1.rows.flatMap(row=>row.split(' ')).filter(id=>!routeId(id));
     return sequence([prelim(['sierra_leone niger','upper_volta mauritania']),{...r1,carry:held.join(' ')},
-
       {...ties('Second round',['w1 w2','w7 w6','w3 b1','w10 w8','w9 w4','b2 w5']),draw:true,archiveRound:2},
       {...ties('Third round',['w2 w1','w3 w4','w5 w6']),draw:true,archiveRound:3},
       league('Final group',['w1 w2 w3'])], [...field,...held]);
   }
   if(z.confederation==='OFC'){
+    if(y===2022){
+      const route=prefix(['tonga cook_islands'],['cook_islands'],{...stage('Qatar groups'),archiveRound:2},[
+        {...ties('Oceania semifinals',['w1 r2','w2 r1']),single:true},
+        {...ties('Oceania final',['w2 w1']),single:true},
+      ]);
+      route.steps[0].single=true;
+      route.steps[0].label='Preliminary playoff · Tonga vs Cook Islands';
+      return route;
+    }
     if(y===1998)return sequence([stage('Melanesian and Polynesian groups'),
       ties('Island playoff · Polynesian winner vs Melanesian runner-up',['w2 r1'],'w1'),
       {...league('Two groups · winners advance',['australia w1 tahiti','new_zealand fiji b1']),archiveRound:2},
@@ -190,5 +207,7 @@ export function expandRegionalDraw(spec:HistoricalQualifyingSpec){
       byeTeamIds:route.byes,isDoubleLeg:!first.single,isKnockoutTies:teams.every(row=>row.length===2),
       groups:teams.map((nationIds,i)=>({fixtures:first.slots?.[i]?.fixtures ?? (first.singleRows?.includes(i+1)?[[0,1] as [number,number]]:undefined),name:first.names?.[i]??'Preliminary tie '+(i+1),nationIds}))};
   });
-  return {...spec,zones};
+  const expanded=zones.filter(z=>z.zoneStageType==='REGIONAL_PATH');
+  if(!expanded.length)return spec;
+  return {...spec,zones,description:expanded.map(z=>z.name+' · '+z.formatLabel).join(' · ')};
 }
