@@ -55,7 +55,7 @@ try {
   await checkMatchday(server,createCustomYearState);
   await checkHistory(server, createCustomYearState);
   await checkQualifyingStandings(server, {createTournament, advanceQualificationZoneRound, extractZoneSlotOutcomes}, createCustomYearState);
-  checkEligibility({qualifyingReplayReport,simulateMatch,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes,computeGroupStandings},createCustomYearState);
+  checkEligibility({roundDrawOptions:fixtureEngine.roundDrawOptions,qualifyingReplayReport,simulateMatch,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes,computeGroupStandings},createCustomYearState);
   const {getAllCuratedQualifyingDraws} = await server.ssrLoadModule('/src/data/historicalDraws.ts');
   checkFormats({qualifyingReplayReport,createTournament,computeGroupStandings},createCustomYearState,getAllCuratedQualifyingDraws());
   checkEuros({qualifyingReplayReport,createTournament,advanceQualificationZoneRound,extractZoneSlotOutcomes},createCustomYearState);

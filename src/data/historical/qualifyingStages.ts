@@ -3,6 +3,66 @@ import type { CompetitionType, QualificationZone, Tournament } from '../../types
 // Each row is a group or a tie. Consecutive semifinals feed one path final.
 // The template is matched only against the teams that earned this round.
 const recordedStages: Record<string, string[]> = {
+  // Match records: https://www.rsssf.org/tables/YYq.html (YYYYq from 2002).
+  // Round numbers follow the simulator. The groups use the edition's nation IDs.
+  WORLD_CUP_1970_CAF_2: ['tunisia morocco','ethiopia sudan','nigeria ghana'],
+  WORLD_CUP_1974_CAF_2: [
+    'guinea morocco','tunisia ivory_coast','mauritius kenya',
+    'ethiopia zambia','nigeria ghana','cameroon zaire',
+  ],
+  WORLD_CUP_1974_CAF_3: ['ivory_coast morocco','zambia kenya','ghana zaire'],
+  WORLD_CUP_1978_CAF_2: [
+    'tunisia algeria','togo guinea','nigeria zaire','ivory_coast congo','kenya egypt','uganda zambia',
+  ],
+  WORLD_CUP_1978_CAF_3: ['guinea tunisia','nigeria ivory_coast','egypt zambia'],
+  WORLD_CUP_1982_CAF_2: [
+    'cameroon zimbabwe','morocco zambia','madagascar zaire','nigeria tanzania',
+    'liberia guinea','algeria sudan','niger togo','egypt libya',
+  ],
+  WORLD_CUP_1982_CAF_3: ['algeria niger','guinea nigeria','morocco egypt','zaire cameroon'],
+  WORLD_CUP_1982_CAF_4: ['nigeria algeria','morocco cameroon'],
+  WORLD_CUP_1986_CAF_2: [
+    'zambia cameroon','morocco malawi','angola algeria','kenya nigeria',
+    'egypt madagascar','guinea tunisia','sudan libya','ivory_coast ghana',
+  ],
+  WORLD_CUP_1986_CAF_3: ['algeria zambia','nigeria tunisia','ghana libya','egypt morocco'],
+  WORLD_CUP_1986_CAF_4: ['tunisia algeria','morocco libya'],
+  WORLD_CUP_1998_CAF_2: [
+    'nigeria guinea kenya burkina_faso','tunisia egypt liberia namibia','south_africa congo zambia dr_congo',
+    'cameroon angola zimbabwe togo','morocco sierra_leone ghana gabon',
+  ],
+  WORLD_CUP_2002_CAF_2: [
+    'cameroon angola zambia togo libya','nigeria liberia sudan ghana sierra_leone',
+    'senegal morocco egypt algeria namibia','tunisia ivory_coast dr_congo madagascar congo',
+    'south_africa zimbabwe burkina_faso malawi guinea',
+  ],
+  // South Africa is already qualified as host. Eritrea withdrew from Group 11.
+  WORLD_CUP_2010_CAF_2: [
+    'cameroon cape_verde tanzania mauritius','guinea kenya zimbabwe namibia','benin angola uganda niger',
+    'nigeria sierra_leone equatorial_guinea','ghana gabon libya lesotho','algeria gambia senegal liberia',
+    'ivory_coast mozambique madagascar botswana','morocco rwanda mauritania ethiopia',
+    'burkina_faso tunisia burundi seychelles','mali sudan congo chad','zambia togo eswatini','egypt malawi dr_congo djibouti',
+  ],
+  WORLD_CUP_1986_AFC_2: ['uae iraq','bahrain syria','south_korea indonesia','japan hong_kong'],
+  WORLD_CUP_1986_AFC_3: ['syria iraq','japan south_korea'],
+  WORLD_CUP_1970_CONCACAF_2: ['haiti usa','honduras el_salvador'],
+  WORLD_CUP_1986_CONCACAF_2: [
+    'honduras el_salvador suriname','canada guatemala haiti','costa_rica usa trinidad_tobago',
+  ],
+  WORLD_CUP_1994_CONCACAF_2: ['mexico honduras costa_rica st_vincent','el_salvador canada jamaica bermuda'],
+  WORLD_CUP_1998_OFC_2: ['australia solomon_islands tahiti','new_zealand fiji papua_new_guinea'],
+  WORLD_CUP_2014_OFC_2: ['tahiti new_caledonia vanuatu samoa','new_zealand solomon_islands fiji papua_new_guinea'],
+  WORLD_CUP_2018_OFC_2: ['papua_new_guinea new_caledonia tahiti samoa','new_zealand solomon_islands fiji vanuatu'],
+  // RSSSF 60e, 64e and 86a: European Nations' Cup and African Cup of Nations.
+  EUROS_1960_UEFA_2: ['ussr spain','romania czechoslovakia','france austria','portugal yugoslavia'],
+  EUROS_1964_UEFA_2: [
+    'spain n_ireland','austria ireland','bulgaria france','east_germany hungary',
+    'denmark albania','netherlands luxembourg','yugoslavia sweden','ussr italy',
+  ],
+  EUROS_1964_UEFA_3: ['spain ireland','france hungary','luxembourg denmark','sweden ussr'],
+  AFCON_1986_CAF_2: [
+    'ivory_coast ghana','kenya algeria','libya mozambique','morocco zaire','nigeria zambia','zimbabwe senegal',
+  ],
   WORLD_CUP_2026_CONCACAF_2: [
     'honduras antigua_barbuda cuba bermuda cayman_islands',
     'costa_rica trinidad_tobago st_kitts grenada bahamas',
@@ -122,7 +182,16 @@ export function recordedPathHosts(type: CompetitionType, year: number, zone: Qua
 export function recordedStage(type: CompetitionType, year: number, zone: QualificationZone) {
   const round = (zone.currentRound ?? 1) + 1;
   if (round > (zone.totalRounds ?? 1)) return;
-  return recordedStages[[type, year, zone.confederation, round].join('_')]?.map(row => row.split(' '));
+  const key = [type, year, zone.confederation, round].join('_');
+  const groups = recordedStages[key]?.map(row => row.split(' '));
+  if (!groups) return;
+  if (key === 'WORLD_CUP_2010_CAF_2' && zone.byeTeamIds?.includes('eritrea')) groups[10].push('eritrea');
+  // Older saves can still have the smaller preliminary fields from before the bye corrections.
+  if (round === 2 && zone.isKnockoutTies && ['CAF_KO_FINAL_GROUP','CAF_KO_4ROUND','CAF_2010'].includes(zone.zoneStageType ?? '')) {
+    const places = zone.groups.length + (zone.byeTeamIds?.length ?? 0);
+    if (places !== groups.flat().length) return;
+  }
+  return groups;
 }
 
 // Slots are routes, not a list of real-world winners. Each row gives the two

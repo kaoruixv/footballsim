@@ -234,6 +234,7 @@ export type FieldMode = `FIELD_${TournamentSize}` | `FIELD_${number}/${FinalsFor
 export type DrawMode = `LEAGUE_${2019 | 2021 | 2025}` | FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
+  drawMethodLabel?: string;
   round: number;
   label: string;
   customTemplateId?: string;

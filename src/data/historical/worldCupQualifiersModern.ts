@@ -817,13 +817,13 @@ export const WORLD_CUP_QUALIFYING_MODERN: HistoricalQualifyingSpec[] = [
           'mali', 'angola', 'togo', 'zambia', 'dr_congo', 'algeria', 'burkina_faso', 'benin', 'libya',
           'kenya', 'gabon', 'congo', 'zimbabwe', 'uganda', 'cape_verde', 'sudan', 'rwanda', 'mozambique',
           'malawi', 'botswana', 'ethiopia', 'tanzania', 'gambia', 'equatorial_guinea', 'namibia',
-          'liberia', 'burundi', 'niger', 'mauritania', 'chad', 'lesotho', 'mauritius', 'eritrea', 'madagascar',
+          'liberia', 'burundi', 'niger', 'mauritania', 'chad', 'lesotho', 'mauritius', 'eritrea', 'eswatini',
           'seychelles',
         ],
         groups: [
           { name: 'R1 Tie 1', nationIds: ['sierra_leone', 'guinea_bissau'] },
-          { name: 'R1 Tie 2', nationIds: ['somalia', 'eswatini'] },
-          { name: 'R1 Tie 3', nationIds: ['sao_tome', 'central_african_rep'] },
+          { name: 'R1 Tie 2', nationIds: ['somalia', 'djibouti'] },
+          { name: 'R1 Tie 3', nationIds: ['madagascar', 'comoros'] },
         ],
       },
       {

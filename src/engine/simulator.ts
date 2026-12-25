@@ -5437,6 +5437,8 @@ export function startRecordedSecondRound(zone: QualificationZone, nations: Recor
 // the next fixtures and always keeps the campaign's actual entrants.
 export function roundDrawOptions(zone: QualificationZone, year: number, type: CompetitionType) {
   const next = (zone.currentRound ?? 1) + 1;
+  // The African group winners had three drawn ties before the 1966 boycott.
+  if (zone.zoneStageType === 'AFRO_ASIA_1966' && next === 2 && zone.groups.slice(0,6).every(g=>g.nationIds.length)) return [2];
   const rounds = stageOptions(zone, year);
   if (type === 'WORLD_CUP' && year === 2026 && zone.zoneStageType === 'AFC_2026' && asianGroups2026[next]) return [next];
   if (recordedStage(type, year, zone) || recordedPathHosts(type,year,zone)) return [next];
@@ -5451,19 +5453,28 @@ function applyRecordedStage(previous: QualificationZone, next: QualificationZone
   nations: Record<string, Nation>, year: number) {
   const field = next.groups.flatMap(g => g.nationIds);
   const recordedField = new Set(template.flat());
-  const slots = template.map(row => row.map(id => {
-    // A seat assigned to a preliminary tie follows its simulated winner.
-    const tie = previous.currentRound === 1 && previous.isKnockoutTies
-      ? previous.groups.find(g => g.nationIds.length === 2 && g.nationIds.includes(id)) : undefined;
-    if (!tie || tie.nationIds.every(team => recordedField.has(team))) return id;
-    return tie.nationIds.find(team => field.includes(team)) ?? id;
-  }));
+  // A tie winner or sole group winner inherits the berth of that route.
+  // With a fresh preceding draw, two recorded qualifiers can share a group.
+  // In that case preserve any qualifiers still present and fit the open seats.
+  const routes = new Map<string,string>();
+  for (const group of previous.groups) {
+    const seats = group.nationIds.filter(id=>recordedField.has(id));
+    const survivors = group.nationIds.filter(id=>field.includes(id));
+    if (seats.length === 1 && survivors.length === 1) routes.set(seats[0],survivors[0]);
+  }
+  const slots = template.map(row => row.map(id => routes.get(id) ?? id));
   const fill = fitRecordedGroups(slots, field, nations, 'QUAL', year);
-  if (!fill || slots.length !== next.groups.length || slots.some((row,i) => row.length !== next.groups[i].nationIds.length)) {
+  if (!fill || slots.length !== next.groups.length) {
     return {...next,drawMethodLabel:'Historical field incompatible · ' + next.drawMethodLabel};
   }
   const groups = next.groups.map((g,i) => {
     const nationIds = slots[i].map(id => fill.get(id) ?? id);
+    // Withdrawals can leave smaller pools in different positions (CAF 2010).
+    // Generate the complete schedule before applying suspensions or awards.
+    if (nationIds.length !== g.nationIds.length) {
+      const matches = buildRoundRobinMatches(nationIds, `q_${next.id}_r${next.currentRound}_${i}`, 'QUAL', g.name, next.name, next.isDoubleLeg);
+      return {...g,nationIds,matches};
+    }
     const slotsByTeam = new Map(g.nationIds.map((id,j) => [id, nationIds[j]]));
     const replace = (id: string | null) => id ? slotsByTeam.get(id) ?? id : null;
     const matches = g.matches
@@ -5524,6 +5535,7 @@ function advanceQualificationZoneRoundImpl(
     round: curRound,
     label: zone.roundLabel ?? `Round ${curRound}`,
     groups: zone.groups.map((g,i)=>recordedWinners?g:{...g,officialTable:standings[i]}),
+    drawMethodLabel: zone.drawMethodLabel,
     drawPots: zone.drawPots,
     byeTeamIds: zone.byeTeamIds && zone.byeTeamIds.length > 0 ? [...zone.byeTeamIds] : undefined,
   };
@@ -5549,13 +5561,20 @@ function advanceQualificationZoneRoundImpl(
   }
   if (stageType === 'AFRO_ASIA_1958') {
     const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
-    const pools = curRound === 1 ? [[winners[0],'china'],['israel','turkey'],['egypt','cyprus'],['sudan','syria']]
+    let pools = curRound === 1 ? [[winners[0],'china'],['israel','turkey'],['egypt','cyprus'],['sudan','syria']]
       : curRound === 2 ? [[winners[0],winners[1]],[winners[2],winners[3]]] : [winners];
     if (!wantsRecordedRound(zone,nextRound)) {
       const pool=toNations(pools.flat().filter((id):id is string=>Boolean(id)));
       if (pool.length>=2) {
         const draw=drawSeededGroups(pool,baseKey+nextRound,zone.name,2,true,true,year,pools.length,'Tie');
-        return {...zone,...draw,currentRound:nextRound,completedRounds,roundLabel:'Afro-Asian round '+(nextRound-1)};
+        // Two withdrawals in the same seeded tie would leave the next
+        // bracket without a winner. Give the available sides separate byes.
+        const withdrawn = new Set(zone.roundWithdrawals?.filter(d=>d.round===nextRound).map(d=>d.team));
+        if (draw.groups.every(g=>g.nationIds.some(id=>!withdrawn.has(id)))) {
+          return {...zone,...draw,currentRound:nextRound,completedRounds,roundLabel:'Afro-Asian round '+(nextRound-1)};
+        }
+        const ids = draw.groups.flatMap(g=>g.nationIds).filter(id=>!withdrawn.has(id));
+        pools = draw.groups.map((_,i)=>[ids[i],ids[i+draw.groups.length]]);
       }
     }
     const groups = pools.map((pool,i) => {
@@ -5567,6 +5586,12 @@ function advanceQualificationZoneRoundImpl(
   }
   if (stageType === 'AFRO_ASIA_1966') {
     const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
+    const africa = winners.slice(0,6).filter((id):id is string=>Boolean(id));
+    if (curRound === 1 && africa.length === 6 && !wantsRecordedRound(zone,2)) {
+      const draw = drawSeededGroups(toNations(africa),baseKey+'_r2',zone.name,2,true,true,year,3,'Tie');
+      return {...zone,...draw,currentRound:2,completedRounds,byeTeamIds:winners[6] ? [winners[6]] : [],
+        isKnockoutTies:true,roundLabel:'African second-round ties'};
+    }
     const pools = curRound === 1 ? [[winners[0],winners[4]], [winners[1],winners[3]], [winners[2],winners[5]]]
       : [[...(zone.byeTeamIds ?? []), ...winners]];
     const groups = pools.map((pool,i) => {
@@ -6976,7 +7001,9 @@ function advanceQualificationZoneRoundImpl(
         isKnockoutTies: false,
       };
     }
-    const tieCount = Math.max(3, Math.floor(pool.length / 2));
+    // Carry the unpaired team forward in older saves with an odd field.
+    const bye = pool.length % 2 ? pool.pop()?.id : undefined;
+    const tieCount = pool.length / 2;
     const drawn = drawSeededGroups(
       pool.slice(0, tieCount * 2),
       `${baseKey}_r${nextRound}`,
@@ -6992,7 +7019,7 @@ function advanceQualificationZoneRoundImpl(
       ...zone,
       currentRound: nextRound,
       roundLabel: `Round ${nextRound}: ${tieCount} Two-Legged Knockout Ties (${pool.length} Teams)`,
-      byeTeamIds: [],
+      byeTeamIds: bye ? [bye] : [],
       completedRounds,
       groups: drawn.groups,
       drawPots: drawn.drawPots,

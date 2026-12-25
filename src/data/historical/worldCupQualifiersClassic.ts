@@ -124,8 +124,8 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
           { name: 'R1 Tie 1', nationIds: ['el_salvador', 'nicaragua'] },
           { name: 'R1 Tie 2', nationIds: ['costa_rica', 'panama'] },
           { name: 'R1 Tie 3', nationIds: ['honduras', 'guatemala'] },
-          { name: 'R1 Tie 4', nationIds: ['jamaica', 'puerto_rico'] },
-          { name: 'R1 Tie 5', nationIds: ['trinidad_tobago', 'barbados'] },
+          { name: 'R1 Tie 4', nationIds: ['jamaica', 'trinidad_tobago'] },
+          { name: 'R1 Tie 5', nationIds: ['bermuda', 'antigua_barbuda'] },
           { name: 'R1 Tie 6', nationIds: ['st_vincent', 'suriname'] },
         ],
       },
@@ -533,7 +533,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 4,
         roundLabel: 'Round 1: Two-Legged Knockouts',
-        byeTeamIds: ['egypt', 'ghana', 'liberia', 'madagascar', 'sudan', 'togo'],
+        byeTeamIds: ['egypt', 'zimbabwe', 'liberia', 'madagascar', 'sudan', 'togo'],
         groups: [
           { name: 'CAF R1 Tie 1', nationIds: ['senegal', 'morocco'] },
           { name: 'CAF R1 Tie 2', nationIds: ['zaire', 'mozambique'] },
@@ -663,7 +663,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 4,
         roundLabel: 'Round 1: Two-Legged Knockout Ties (2 Top Seeds Bye)',
-        byeTeamIds: ['zaire', 'ivory_coast'],
+        byeTeamIds: ['zaire', 'uganda'],
         groups: [
           { name: 'R1 Tie 1', nationIds: ['morocco', 'tunisia'] },
           { name: 'R1 Tie 2', nationIds: ['algeria', 'libya'] },
@@ -674,7 +674,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
           { name: 'R1 Tie 7', nationIds: ['senegal', 'togo'] },
           { name: 'R1 Tie 8', nationIds: ['congo', 'cameroon'] },
           { name: 'R1 Tie 9', nationIds: ['kenya', 'sudan'] },
-          { name: 'R1 Tie 10', nationIds: ['upper_volta', 'mauritania'] },
+          { name: 'R1 Tie 10', nationIds: ['upper_volta', 'ivory_coast'] },
         ],
       },
       {
@@ -794,6 +794,7 @@ export const WORLD_CUP_QUALIFYING_CLASSIC: HistoricalQualifyingSpec[] = [
         currentRound: 1,
         totalRounds: 4,
         roundLabel: 'Round 1: Two-Legged Knockout Ties',
+        byeTeamIds: ['mauritius'],
         groups: [
           { name: 'R1 Tie 1', nationIds: ['morocco', 'senegal'] },
           { name: 'R1 Tie 2', nationIds: ['zaire', 'togo'] },

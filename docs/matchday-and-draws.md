@@ -22,3 +22,29 @@ For a named feeder tie, its winner inherits the slot regardless of the result. C
 Where both qualifying and finals records exist, the launch screen also offers a direct finals start. During qualifying, the historical finals draw option keeps returning teams in recorded groups when field sizes match. Other teams fill the vacancies in strength order. Straight knockout editions with recorded pairs use bracket order for vacant slots. Other field sizes use the normal finals draw.
 
 Coverage depends on complete entrant and draw records. Partial replay samples do not establish an entire historical stage. Edited scorelines lack a kick-by-kick history, and the playback clock presents recorded highlights rather than simulating individual possessions.
+
+## Later qualifying draws by confederation (0.9.4)
+
+Select the active zone and check **Use historical Round … draw** before **Advance**. The box starts unchecked for each new draw. A team that wins a preliminary tie can take the recorded berth even if the historical winner lost in your save. Starting in a later round is a separate action that reconstructs earlier results.
+
+This audit covers the later stages of the game's curated editions. Round 1 is selected at launch. Round numbers follow the simulator, which sometimes combines preliminary stages. A single final group, a lone tie, or a fixed crossover has no choice of opponents. UEFA playoff final host draws are included where the bracket records that choice.
+
+| World Cup zone | Later recorded rounds or paths | Remaining limits |
+| --- | --- | --- |
+| AFC | 1958 Afro-Asian R2–4, 1986 R2–3, 1998 and 2002 R2, 2006–2022 R2–3, 2026 R2–4 | Remaining stages lead to a single pool or tie. The game combines some Asian preliminary rounds. |
+| CAF | 1966 African R2 if all six group winners are restored, 1970 R2, 1974 and 1978 R2–3, 1982 and 1986 R2–4, 1990 R2–3, 1994–2006 R2, 2010–2022 R2–3 | The 1966 boycott removes the African ties by default. In 2010 the simulator keeps host South Africa outside the field. The 2026 semifinal follows seeding. |
+| CONCACAF | 1970, 1986, 1994 and 2022 R2, 2026 R2–3 | 1998, 2002, 2006, 2010, 2014 and 2018 R2 combine different real stages into six groups. See below. |
+| CONMEBOL | 1986 R2 | The other modeled later stages are a single pool or one final tie. |
+| OFC | 1998 and 2014 R2, 2018 R2–3, 2026 R3 | The simulator takes two regional winners straight through in 1998. The 2022 and 2026 semifinals use fixed crossovers. |
+| UEFA | 1998–2018 R2, 2022 and 2026 R2 and R3 host choice | The 1986 playoff has one possible pairing. |
+
+Other added competitions include Euro 1960 R2, Euro 1964 R2–3 and AFCON 1986 R2. Future editions such as Euro 2028 have no recorded qualifying playoff field yet. The intercontinental draw is independent and appears before the playoff matches are generated. Its paths are listed in [qualifyingStages.ts](../src/data/historical/qualifyingStages.ts).
+
+### CONCACAF formats
+
+The simulated R2 has 22 teams in 1998, 21 in 2014 and 24 in the other four editions. It advances six group winners directly to the Hexagonal. The historical semifinal draw took 12 entrants in three groups, with two qualifiers per group. Applying that draw to the existing R2 would discard teams or introduce byes that the campaign has already played through. See [1998](https://www.rsssf.org/tables/98q.html), [2002](https://www.rsssf.org/tables/2002q.html), [2006](https://www.rsssf.org/tables/2006q.html), [2010](https://www.rsssf.org/tables/2010q.html), [2014](https://www.rsssf.org/tables/2014q.html) and [2018](https://www.rsssf.org/tables/2018q.html).
+
+### Records for the additional layouts
+
+- World Cup knockout pairings, byes and groups — [1966 scheduled paths](https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_qualification_%28Africa%2C_Asia_and_Oceania%29), [1970](https://www.rsssf.org/tables/70q.html), [1974](https://www.rsssf.org/tables/74q.html), [1978](https://www.rsssf.org/tables/78q.html), [1982](https://www.rsssf.org/tables/82q.html), [1986](https://www.rsssf.org/tables/86q.html), [1994](https://www.rsssf.org/tables/94q.html), [1998](https://www.rsssf.org/tables/98q.html), [2002](https://www.rsssf.org/tables/2002q.html), [2010](https://www.rsssf.org/tables/2010q.html), [2014](https://www.rsssf.org/tables/2014q.html), [2018](https://www.rsssf.org/tables/2018q.html).
+- Continental qualifying ties — [European Nations' Cup 1960](https://www.rsssf.org/tables/60e.html), [European Nations' Cup 1964](https://www.rsssf.org/tables/64e.html), [Africa Cup of Nations 1986](https://www.rsssf.org/tables/86a.html).

@@ -350,28 +350,40 @@ try{
     for(const zone of result.qualificationZones) {
       for(const [index,entry] of [...(zone.completedRounds??[]),zone].entries()){
         if(!index)continue
-        const before={...zone,currentRound:index}
+        const before={...zone,...zone.completedRounds[index-1],currentRound:index}
         const template=recordedStage(type,year,before)
         if(!template)continue
         assert(s.roundDrawOptions(before,year,type).includes(index+1))
-        const ids=entry.groups.flatMap(g=>g.nationIds)
+        // Withdrawals are applied after the draw (e.g. Eritrea, CAF 2010).
+        const ids=entry.groups.flatMap(g=>[...g.nationIds,...g.withdrawnIds??[]])
+        assert.match(entry.drawMethodLabel,/Historical draw/i,year+' '+zone.name+' R'+(index+1))
         assert.equal(new Set(ids).size,template.flat().length,year+' '+zone.name)
         assert.equal(ids.length,template.flat().length)
         for(const [i,row] of template.entries()){
           const g=entry.groups[i]
-          for(const id of row)if(ids.includes(id))assert(g.nationIds.includes(id),year+' '+zone.name+' '+id)
+          for(const id of row)if(ids.includes(id))assert(g.nationIds.includes(id)||g.withdrawnIds?.includes(id),year+' '+zone.name+' '+id)
+          if(type==='WORLD_CUP' && year===2010 && zone.confederation==='CAF' && index===1){
+            // Ethiopia played four games before its results were annulled.
+            const active=g.nationIds.filter(id=>!g.annulAfter?.[id])
+            const schedule=g.matches.filter(m=>active.includes(m.homeId)&&active.includes(m.awayId))
+            assert.equal(schedule.length,active.length*(active.length-1))
+            assert.equal(new Set(schedule.map(m=>m.homeId+' '+m.awayId)).size,schedule.length)
+            if(g.nationIds.includes('ethiopia'))assert.equal(g.annulAfter?.ethiopia,4)
+          }
           assert(g.matches.every(m=>g.nationIds.includes(m.homeId)&&g.nationIds.includes(m.awayId)))
         }
         layouts++
       }
     }
   }
+  assert(layouts>=68, 'Missing qualifying round templates: '+layouts)
   console.log({layouts,playoffEditions})
   // Returning players can displace generated slots in the current squad.
   // An earlier fixture must keep its recorded keeper and outfield player IDs.
   const {getSquadForNation}=await load('engine/squads')
+  // The simulated substitute is only eligible after the real-player era.
   const sides=['italy','france']
-  const displaced=id=>getSquadForNation(nations[id],2024,'EUROS').find(p=>p.position==='MF').id
+  const displaced=id=>getSquadForNation(nations[id],2032,'EUROS').find(p=>p.position==='MF').id
   const lineups=Object.fromEntries(sides.map(id=>[id,[
     {name:'Recorded keeper',playerId:displaced(id),on:0,keeperFrom:0},
     {name:'Recorded substitute',playerId:id+'-sub',on:74},
@@ -379,7 +391,7 @@ try{
   ]]))
   const [tied]=s.resolveFinalsGroupPlayoffs([{name:'Group A',nationIds:sides,matches:[
     {id:'last',matchday:3,homeId:sides[0],awayId:sides[1],played:true,homeScore:0,awayScore:0,stats:{lineups}}
-  ]}],{type:'EUROS',year:2024},nations,wc26.settings)
+  ]}],{type:'EUROS',year:2032},nations,wc26.settings)
   for(const pool of tied.rankingShootout.pools){
     assert.equal(pool.keeperId,displaced(pool.teamId))
     assert.deepEqual(pool.order.sort(),[displaced(pool.teamId),pool.teamId+'-sub'].sort())

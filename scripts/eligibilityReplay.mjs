@@ -35,6 +35,14 @@ export function checkEligibility(engine, createState) {
   alternate.advance();
   assert.deepEqual(alternate.zone.groups[0].nationIds,['north_korea','ghana']);
 
+  const restored = edition(1966,'zone_ASIA_OFC',['ghana','sudan','tunisia','morocco','ethiopia','egypt']);
+  assert.deepEqual(engine.roundDrawOptions(restored.zone,1966,'WORLD_CUP'),[2]);
+  for(const g of restored.zone.groups)for(const m of g.matches){
+    Object.assign(m,{homeScore:1,awayScore:0,played:true});
+  }
+  restored.advance();
+  assert.deepEqual(restored.zone.groups.map(g=>g.nationIds),[['ghana','ethiopia'],['sudan','morocco'],['tunisia','uar']]);
+
   const israel = edition(1958,'zone_AFRO_ASIAN');
   israel.advance();
   const [east,,,west] = israel.zone.groups;
