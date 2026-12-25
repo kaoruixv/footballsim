@@ -84,7 +84,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
   useEffect(()=>{
     let active=true
     library().then(data=>{if(active)list(data)},e=>{if(active)fail(message(e))})
-    import('../club/saves').then(m=>m.list()).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
+    import('../club/saves').then(async m=>(await m.list()).filter(m.playableClubSave)).then(data=>{if(active)setSaves(data)},e=>{if(active)fail(message(e))})
     return ()=>{active=false}
   },[])
   async function run(task:()=>Promise<void>){

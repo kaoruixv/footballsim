@@ -6,7 +6,7 @@ import {hasFormat, opensLater, seasonBackground} from './bridge';
 import {Crest} from './Crest';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import './selection.css';
-import type {Summary} from './saves';
+import {playableClubSave,type Summary} from './saves';
 
 export const label = (start:Start)=>start===starts[0]?'1 January 2026':'1 July 2026';
 export const coverage = (e:Entry)=>({
@@ -40,8 +40,8 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   </span>;
 }
 
-export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
-  open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string)=>void; busy:boolean; combined?:boolean}) {
+export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
+  open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
   const [date,setDate]=useState<string>(starts[1]);
   const anchor=combined?catalogueForDate(date):start;
@@ -128,12 +128,13 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
         <p>{combined?'Play leagues, cups and international tournaments on one calendar.':'Pick a league or cup to start. Add more to simulate them together.'}</p>
       </div>
       {!!saves.length&&<details className="saved-clubs">
-        <summary className="fm-btn">Continue a timeline ({saves.length}) <ChevronDown size={15}/></summary>
+        <summary className="fm-btn">Continue a timeline ({saves.filter(playableClubSave).length}) <ChevronDown size={15}/></summary>
         <div>
-        {saves.map(t=><button key={t.id} className="resume-club" disabled={busy} onClick={()=>open(t.id)}>
+        {saves.some(t=>!playableClubSave(t))&&<p className="p-2 text-xs text-muted">Previous club timelines are archived after the Elo correction. Start a new timeline; backups remain available.</p>}
+        {saves.map(t=>playableClubSave(t)?<button key={t.id} className="resume-club" disabled={busy} onClick={()=>open(t.id)}>
           <strong className="block break-words text-accent-ink">{t.name}</strong>
           <span className="text-xs text-muted">{t.date} · {Object.keys(t.settings).length} competitions · Save {t.revision}</span>
-        </button>)}
+        </button>:<div key={t.id} className="resume-club"><strong className="block break-words">{t.name}</strong><span className="text-xs text-muted">{t.date} · Archived (old Elo)</span><button className="fm-btn mt-1" disabled={busy} onClick={()=>backup(t.id)}>Download backup</button></div>)}
         </div>
       </details>}
     </header>

@@ -10,9 +10,9 @@ import type {CombinedNational} from '../engine/combinedNational';
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
-  combinedStart?:string;
+  combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
-export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational; eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'};
+export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
 
 export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy']):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
@@ -39,7 +39,7 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
@@ -206,9 +206,16 @@ async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Pr
 export async function list() {
   return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
 }
-export async function resume(id:string) {
+export const currentEloPolicy='half-year-v5' as const;
+export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy;
+export async function readClubBackup(id:string) {
   const t=await read<Timeline>('timelines',s=>s.get(id));
   check(t,'Club save unavailable. Reopen the timeline list.');
+  return t;
+}
+export async function resume(id:string) {
+  const t=await readClubBackup(id);
+  check(playableClubSave(t),'This timeline uses superseded club Elo ratings. Download its backup and start a new timeline.');
   // Restore independently editable scorelines after reading shared storage.
   for(const edition of t.snapshot.simulation?.state.editions??[])
     for(const f of edition.fixtures)if(f.source==='simulated'&&f.score)f.score={...f.score};

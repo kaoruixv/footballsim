@@ -4,7 +4,7 @@ import type {CombinedJob} from './combined.worker';
 import {projectionJob} from './projectionJob';
 import {useEffect, useRef, useState} from 'react';
 import {ClubDatabase} from './database';
-import {branch, change, commit, create, list, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
+import {branch, change, commit, create, list, currentEloPolicy, readClubBackup, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
 import {deferredView} from '../components/deferredView';
 import type {CombinedAction} from './combinedSaves';
@@ -141,10 +141,16 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         return commit(next);
       })}/>:
       <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>combined?shared({kind:'open',id}):background({id}))} combined={combined}
+        backup={async(id)=>{try{
+          const raw=await readClubBackup(id);
+          const url=URL.createObjectURL(new Blob([JSON.stringify(raw)],{type:'application/json'}));
+          const a=document.createElement('a');a.href=url;a.download='footballsim-club-backup-'+id+'.json';a.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }catch(e){setError(e instanceof Error?e.message:'Could not download backup.')}}}
         launch={(name,start,settings,date)=>run(async()=>{
           const packs=await db.load(start,settings);
           const seed=crypto.getRandomValues(new Uint32Array(1))[0];
-          const initial=create(name,start,packs,settings,seed,'half-year-v4');
+          const initial=create(name,start,packs,settings,seed,currentEloPolicy);
           if(date===undefined)return commit(initial);
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
           return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters}});

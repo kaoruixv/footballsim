@@ -1,12 +1,15 @@
 import ratings from './eloRatingsV2.json'
+import corrections from './eloRatingsV5.json'
 import type {Club,Inputs,RatingSettlement,Start,Options} from './types'
 import {randomFor,strength} from './match'
 
 const table=ratings as unknown as Record<string,[number,number,boolean,boolean]>
-export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'
+const v5=corrections as unknown as Record<string,[number|null,number|null]>
+export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'
 // Versioned adjustments preserve the exact previous candidate's replay.
 export const calibratedRating=(id:string,start:Start,policy:Options['eloPolicy']='half-year-v2')=>
-  (policy==='half-year-v3'||policy==='half-year-v4')&&start==='2026-07-01'&&id==='7675657a08058bfbef22'?1830:table[id]?.[start==='2026-01-01'?0:1]
+  (policy==='half-year-v5'?v5[id]?.[start==='2026-01-01'?0:1]:undefined)??(
+  (policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5')&&start==='2026-07-01'&&id==='7675657a08058bfbef22'?1830:table[id]?.[start==='2026-01-01'?0:1])
 const estimated=(id:string,start:Start)=>table[id]?.[start==='2026-01-01'?2:3]??true
 export const roundRating=(n:number)=>Math.round(n*100)/100
 export function ratingSwing(seed:number,id:string,date:string,max:number){
@@ -31,7 +34,7 @@ export function openingRatingSettlement(input:Inputs):RatingSettlement {
     if(c.placeholder)continue
     const before=strength(c)
     const wide=input.options.eloPolicy==='half-year-v3'
-    const max=input.options.eloPolicy==='half-year-v4'?20:estimated(id,input.start)?(wide?55:45):(wide?40:12)
+    const max=(input.options.eloPolicy==='half-year-v4'||input.options.eloPolicy==='half-year-v5')?20:estimated(id,input.start)?(wide?55:45):(wide?40:12)
     changes[id]={before,after:roundRating(before+ratingSwing(input.seed,id,input.start,max)),played:0}
   }
   return {date:input.start,matches:0,changes}
