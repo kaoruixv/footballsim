@@ -1,5 +1,7 @@
 # Project State: Football Sim
 
+> Historical snapshot: for current branch status, use STATUS.md. For current development and release policy, follow AGENTS.md; older publishing instructions below are superseded.
+
 **Last Updated:** 2026-12-19 | **Phase:** Historical accuracy and gameplay refinement
 
 ## 1. Objective
@@ -10,7 +12,7 @@ Build a playable alternate-history international football simulator spanning ear
 
 - **Stack / Tools:** React 19, TypeScript, Vite 6, Tailwind 4, d3-geo, TopoJSON and world-atlas. Run `npm run build` for TypeScript and production validation.
 - **Style / Conventions:** Focused changes, readable code, preserve existing saves and caller behavior. Verify specialized historical claims against sources. Keep approximate geography identified in `public/boundaries/SOURCES.txt`.
-- **Publishing:** User explicitly authorized automatic publishing of completed, verified game updates. Follow `AGENTS.md`, commit and push to `main` on `kaoruixv/footballsim`, then verify Pages deployment and the served build. Never publish unrelated local changes.
+- **Publishing:** Follow `AGENTS.md`. Deployment, merge, and push to `main` require explicit approval for the current release; never publish unrelated local changes.
 - **Do NOT:** Refactor unrelated files, treat every withdrawal as a ban, invent historical certainty, or claim an exhaustive historical audit.
 
 ## 3. Settled Decisions (Source of Truth)
@@ -30,7 +32,7 @@ Build a playable alternate-history international football simulator spanning ear
 
 Paths below are relative to the Git checkout.
 
-- `AGENTS.md` — standing automatic publishing instruction
+- `AGENTS.md` — current development efficiency and release instructions
 - `src/App.tsx` — application state and actions
 - `src/types.ts` — shared simulation/save types
 - `src/engine/simulator.ts` — qualifying progression and simulation

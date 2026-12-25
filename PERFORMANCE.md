@@ -1,0 +1,31 @@
+# Performance workflow and benchmark register
+
+## Use existing instrumentation
+- `npm run build`, then `npm run test:performance` runs `scripts/profile.mjs` and `scripts/performanceBrowser.mjs`.
+- profile.mjs measures gzipped initial JS and seeded match simulation timing/checksum (warm-up + repeated samples). It asserts stable results across samples.
+- performanceBrowser.mjs measures cold startup and loaded script bytes, repeated map/archive heap behavior, and lazy-view recovery. It uses production preview, Chromium and the existing assertions.
+- Check branch-specific club, combined, projection, Workshop and mobile benchmark runners before creating new ones.
+- Test both club snapshots (Jan/Jul 2026) when affected.
+
+## Before changing anything
+1. Reproduce the slow action on the requested baseline. Measure on the same machine, browser, seeded save/settings and build type.
+2. Separate startup/load, match/round execution, calendar advancement, UI rendering, save/reopen and retained versus peak memory. Profile the actual issue first.
+3. Select the top measured bottleneck. Reuse existing worker/lazy-loading/store patterns wherever compatible; avoid speculative rewrites.
+4. Compare repeated samples (median and range, peak memory where measurable). Check seeded results, save compatibility, qualification and UI behavior as applicable.
+5. Record the result, then move to the next bottleneck only if needed.
+
+## Initial backlog: candidates to measure, not confirmed bottlenecks
+| Scenario | Metric |
+|---|---|
+| Cold startup and mode selection | Initial gzip bytes / elapsed time |
+| Both 2026 starts and save reopening | Time / peak heap |
+| Long international/shared calendar and club seasons | Time / peak heap / deterministic state |
+| Workshop and archive navigation | Retained heap after repeated cycles / interaction time |
+| Low-width mobile and repeated state edits | Responsiveness / memory / correctness |
+
+## Benchmark record (keep latest useful results)
+| Commit / scenario / environment | Before | After | Correctness proof | Next step |
+|---|---|---|---|---|
+| No new measurements collected for this documentation change | — | — | — | Profile the highest-priority user-reported slowdown |
+
+Do not claim speedups without comparable measurements. No invented values or thresholds; retain existing release budgets and assertions.
