@@ -8,7 +8,7 @@ try {
   const start='2026-07-01',code='ENG.1',settings={[code]:'background'}
   const pack=validatePack(JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/core/'+code+'.json',import.meta.url))),start,code)
   const count=Number(process.argv[2]??48)
-  const policy=process.argv[3]??'half-year-v3'
+  const policy=process.argv[3]??'half-year-v4'
   const firstSeed=Number(process.argv[4]??1)
   const chaos=process.argv[5]===undefined?undefined:Number(process.argv[5])
   const summaries={}

@@ -4,14 +4,15 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try {
   const {create,apply,clubEngine,current}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const {ratingLookup,settleRatings}=await server.ssrLoadModule('/src/engine/club/seasonalElo.ts')
+  const {ratingLookup,settleRatings,performanceSwing,ratingExpectation}=await server.ssrLoadModule('/src/engine/club/seasonalElo.ts')
   const {calibratedRating,ratingSwing}=await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
   const seed=402
   const policy=process.argv[2]??'half-year-v2'
-  const v3=policy==='half-year-v3'
+  const v4=policy==='half-year-v4'
+  const v3=policy==='half-year-v3'||v4
   for(const start of ['2026-01-01','2026-07-01']){
     const settings={'ENG.1':'background','ENG.2':'background','ENG.5':'background','SCO.3':'background','SCO.4':'background'}
     Object.assign(settings,requiredBackground(settings,start))
@@ -24,8 +25,9 @@ try {
     const forest=Object.values(current(fresh,'ENG.1').clubs).find(c=>c.name==='Nottingham Forest FC')
     assert.equal(fresh.ratingHistory[0].changes[spurs.id].before,start.endsWith('01-01')?1840:v3?1830:1814)
     assert.equal(fresh.ratingHistory[0].changes[forest.id].before,start.endsWith('01-01')?1772:1816)
-    assert(Math.abs(fresh.ratingHistory[0].changes[spurs.id].after-fresh.ratingHistory[0].changes[spurs.id].before)<=(v3?40:12))
+    assert(Math.abs(fresh.ratingHistory[0].changes[spurs.id].after-fresh.ratingHistory[0].changes[spurs.id].before)<=(v4?20:v3?40:12))
     assert.equal(fresh.options.chaos,v3?55:undefined)
+    if(v4)assert(Object.values(fresh.ratingHistory[0].changes).every(c=>Math.abs(c.after-c.before)<=20))
     const arsenal=Object.values(current(fresh,'ENG.1').clubs).find(c=>c.name==='Arsenal FC')
     assert.equal(calibratedRating(arsenal.id,start),start.endsWith('01-01')?2013:2017)
     assert.equal(fresh.ratingHistory[0].changes[arsenal.id].before,calibratedRating(arsenal.id,start))
@@ -92,10 +94,39 @@ try {
   drift.editions=[{competition:'ENG.1',season:'2025-26',clubs:leagueClubs,table:[{club:'a'},{club:'b'}],fixtures:[]}]
   const ledger=settleRatings(drift)
   const [open,settlement]=ledger
-  const movement=id=>settlement.changes[id].after-open.changes[id].after-ratingSwing(seed,id,settlement.date,v3?35:26)
+  const movement=id=>settlement.changes[id].after-open.changes[id].after-(v4?0:ratingSwing(seed,id,settlement.date,v3?35:26))
   assert(movement('a')<0&&movement('b')>0)
   assert(Math.abs(movement('a'))<=12&&Math.abs(movement('b'))<=12)
   console.log('League mean drift is bounded and moves clubs in both directions')
+  if(v4){
+    const date='2027-01-01',n=19
+    const expected=n*ratingExpectation(2000,1770,0)
+    assert.equal(performanceSwing(seed,'city',date,15-expected,n),0)
+    const above=performanceSwing(seed,'city',date,15-10,n)
+    const below=performanceSwing(seed,'city',date,7-expected,n)
+    assert(above>0&&above<=35);assert(below<0&&below>=-35)
+    assert.equal(performanceSwing(seed,'city',date,0,0),0)
+    assert.equal(performanceSwing(seed,'city',date,15-expected,n),0)
+    assert(Math.abs(performanceSwing(seed,'city',date,.5,1))<Math.abs(performanceSwing(seed,'city',date,9.5,19)))
+    // Full settlement, not just the standalone helper: 19 neutral matches
+    // between a 2000 and a 1770 club, with the favourite winning 15.
+    const fixtureState=make('ENG.1')
+    fixtureState.editions[0].clubs={a:{...clubs.a,elo:2000},b:{...clubs.b,elo:1770}}
+    fixtureState.editions[0].fixtures=Array.from({length:n},(_,i)=>({
+      home:'a',away:'b',date:'2026-02-'+String(i+1).padStart(2,'0'),score:{hg:i<15?1:0,ag:i<15?0:1},counts:true,neutral:true
+    }))
+    const expectedActual=ratingExpectation(2000,1770,0)
+    const regular=15*Math.round(1200*(1-expectedActual)*(1-(2000-1930)/600))+4*Math.round(1200*(-expectedActual))
+    const settled=settleRatings(fixtureState)[1].changes.a
+    assert.equal(settled.after,Math.round((2000+regular/100)*100)/100)
+    assert.equal(settled.played,19)
+    console.log('15/19 expected wins => zero extra bonus; genuine over/underperformance =>',above,below)
+    // With no fixtures, no development bonus is awarded to reserve/idle clubs.
+    const idle=make('UEFA.cl');idle.packs=[{competition:'UEFA.cl',tier:null,clubs}];idle.editions[0].fixtures=[]
+    const idleLedger=settleRatings(idle)
+    assert.equal(idleLedger[1].changes.a.before,idleLedger[1].changes.a.after)
+    assert.equal(idleLedger[1].changes.b.before,idleLedger[1].changes.b.after)
+  }
   // First-season title diversity from the edited July snapshot. No promise of
   // exact future championship frequencies from this small sample.
   const start='2026-07-01',code='ENG.1',settings={[code]:'background'}

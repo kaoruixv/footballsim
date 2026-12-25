@@ -12,7 +12,7 @@ export type Summary = {
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
   combinedStart?:string;
 };
-export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational; eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'};
+export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational; eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'};
 
 export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy']):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
@@ -39,7 +39,7 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&

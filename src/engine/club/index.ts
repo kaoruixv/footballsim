@@ -75,7 +75,7 @@ function checkSettings(packs: Pack[], settings: Settings) {
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
@@ -328,7 +328,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
   // Moderate short-term match variance for the new policy; persisted with the save.
-  if(options.eloPolicy==='half-year-v3'&&options.chaos===undefined)options={...options,chaos:55}
+  if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
     ['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]))
     options={uefaPolicy:'linked-v1',coefficientHistory:startingHistory(packs[0].start),...options}

@@ -89,7 +89,7 @@ export type Options = MatchOptions & {
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
-  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'
+  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'
   coaching?:import('./players').Coaching
   reserveParents?: Record<string,string>
   regions?: Record<string,string>
