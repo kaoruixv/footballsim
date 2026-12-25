@@ -78,9 +78,8 @@ try {
       await page.getByLabel('Start date',{exact:true}).fill('2027-01-01');
       if(fullScope){
         await page.getByText(/^70 of 70 competitions/).waitFor();
-        const candidates=/^Add [A-Z]{3,4}\./;
-        assert.equal(await page.getByRole('button',{name:candidates}).count(),70);
-        for(let i=0;i<70;i++)await click(candidates);
+        await click('Filters');
+        await click(/^Add playable competitions \(70\)/);
         await page.getByRole('heading',{name:'Selected competitions · 70',exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
@@ -92,6 +91,7 @@ try {
       await page.getByText('Saved · Revision 1',{exact:true}).waitFor();
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
       await page.getByText('Club data snapshot · 1 July 2026 · Simulated lead-in',{exact:true}).waitFor();
+      await page.locator('.schedule-row .club-crest img').first().waitFor();
       if(fullScope){
         assert.deepEqual(await savedUefaFixtures(page,name),{
           date:'2027-01-01',database:release.version,start:'2026-07-01',nationalYear:2027,competitions:70,uefa:{
@@ -163,6 +163,7 @@ try {
         await click('Back to simulator');
       }
       await shared.click();
+      await page.getByText(/^Continue a timeline/).click();
       await click(/^January combined test/);
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();
       if(fullScope){

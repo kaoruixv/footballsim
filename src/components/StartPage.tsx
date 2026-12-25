@@ -239,6 +239,7 @@ export const StartPage: React.FC<StartPageProps> = ({
           <button className="fm-btn" onClick={onLater}>Later</button>
           <button className="fm-btn" onClick={onMarkRead}>Mark read</button>
         </aside>}
+        {clubChoice}
         <section className="start-hero">
           <PitchArt/>
           <div>
@@ -288,8 +289,6 @@ export const StartPage: React.FC<StartPageProps> = ({
           </div>
         )}
 
-        <p className="mb-2 text-xs text-muted">Optional clubs · Play on a shared calendar or keep a separate club save.</p>
-        {clubChoice}
         {/* Main Setup Grid */}
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left Column (7 cols): Launch Date & Scenarios */}

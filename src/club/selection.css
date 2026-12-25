@@ -1,0 +1,115 @@
+/* Shared club identity, from the competition picker through the season. */
+.club-crest{
+  display:inline-grid;place-items:center;vertical-align:middle;flex:none;
+  overflow:hidden;border-radius:50%;background:#f7fafc;color:#143244;
+  box-shadow:inset 0 0 0 1px #11253d16;
+}
+.club-crest img{width:100%;height:100%;object-fit:contain;padding:9%}
+.club-crest span{font-size:10px;line-height:1;font-weight:800}
+.club-side{display:flex;min-width:0;align-items:center;gap:8px;overflow-wrap:anywhere;text-align:left}
+.home-side{justify-content:flex-end;text-align:right}
+.club-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.schedule-row:has(.club-pair)>span:first-child{grid-column:1/-1}
+.schedule-row:has(.club-pair)>span:last-child{grid-row:2}
+.schedule-row .club-pair{margin-top:5px}
+@media(max-width:480px){
+  .match-pair{font-size:13px;gap:6px}
+  .match-pair .club-side{flex-direction:column;text-align:center;line-height:1.3;gap:4px}
+  .match-pair .home-side{flex-direction:column-reverse}
+}
+.club-setup{--gutter:18px}
+.setup-intro,.setup-dates,.setup-date,.catalogue-count,.picker-search,.setup-launch,.competition-presets,.setup-filters{
+  display:flex;align-items:center;gap:10px
+}
+.setup-intro{justify-content:space-between;flex-wrap:wrap;margin:24px 0 18px}
+.setup-intro h1{font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:760;letter-spacing:-.04em;color:var(--color-heading)}
+.setup-intro p{margin-top:6px;color:var(--color-muted)}
+.saved-clubs{position:relative}
+.saved-clubs summary{cursor:pointer}
+.saved-clubs summary::-webkit-details-marker{display:none}
+.saved-clubs[open] summary svg{transform:rotate(180deg)}
+.saved-clubs>div{position:absolute;top:calc(100% + 6px);right:0;z-index:5;width:min(340px,90vw);border:1px solid var(--color-line);border-radius:12px;background:var(--color-surface);max-height:50dvh;overflow:auto;box-shadow:var(--panel-shadow)}
+.resume-club{display:grid;gap:3px;width:100%;padding:14px;text-align:left;border-bottom:1px solid var(--color-line)}
+.resume-club:hover{background:var(--color-raised)}
+.setup-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:18px;align-items:start;min-width:0}
+.setup-layout :is(input,select){min-width:0;max-width:100%}
+.competition-picker{min-width:0;overflow:hidden}
+.picker-controls{display:grid;gap:12px;padding:var(--gutter) var(--gutter) 10px}
+.setup-dates{justify-content:space-between;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--color-line)}
+.setup-dates>span{color:var(--color-muted);font-size:12px}
+.setup-date{font-weight:700;color:var(--color-heading)}
+.setup-date .fm-control{font-weight:600}
+.picker-search label{flex:1;min-width:0;position:relative}
+.picker-search label svg{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:var(--color-muted)}
+.picker-search input{width:100%;padding-left:38px;font-weight:400;background:var(--color-inset)}
+.picker-search :is(button,input){min-height:44px}
+.setup-filters[hidden]{display:none}
+.setup-filters select{flex:1}
+.competition-presets{gap:6px;flex-wrap:wrap}
+.competition-presets button.fm-btn{font-size:12px;padding:6px 10px;gap:4px}
+.competition-presets svg{color:var(--color-accent-ink)}
+.catalogue-count{flex-wrap:wrap;justify-content:space-between;font-size:12px;color:var(--color-muted);gap:4px 10px}
+.catalogue-count button{color:var(--color-accent-ink);min-height:32px;font-weight:600;text-align:left}
+.catalogue-count button:hover{text-decoration:underline}
+.competition-pick{
+  width:100%;border-top:1px solid var(--color-line);display:flex;align-items:center;text-align:left;
+  gap:16px;padding:13px var(--gutter);scroll-margin-bottom:90px
+}
+.competition-pick:hover{background:var(--color-raised)}
+.competition-pick:focus-visible{outline-offset:-3px}
+.competition-pick[aria-pressed=true]{background:color-mix(in srgb,var(--color-accent) 13%,var(--color-surface));box-shadow:inset 3px 0 var(--color-accent-ink)}
+.competition-label{display:grid;gap:3px;flex:1;min-width:0;font-size:12px;color:var(--color-muted);overflow-wrap:anywhere}
+.competition-label strong{font-size:15px;line-height:1.3;color:var(--color-heading)}
+.crest-stack{display:flex;align-items:center;justify-content:center;width:82px;flex:none;color:var(--color-muted)}
+.crest-stack .club-crest{box-shadow:0 0 0 2px var(--color-surface)}
+.crest-stack .club-crest+.club-crest{margin-left:-7px}
+.pick-icon{height:30px;width:30px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--color-line);color:var(--color-muted)}
+.competition-pick[aria-pressed=true] .pick-icon{color:#052e2b;background:var(--color-accent-ink);border:0}
+.setup-summary{position:sticky;top:12px;display:grid;gap:14px;padding:var(--gutter);grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 24px);overflow:auto}
+.setup-summary h2{font-size:16px;color:var(--color-heading);scroll-margin-top:24px}
+.setup-summary label input{width:100%}
+.setup-summary label{font-weight:600}
+.selection-list{max-height:clamp(150px,33dvh,390px);overflow:auto}
+.selection-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;font-size:13px;border-bottom:1px solid var(--color-line);padding-block:9px}
+.selection-row .fm-btn{padding-inline:8px}
+.selection-row select{padding-inline:6px}
+.setup-launch .fm-btn-primary{min-height:46px;font-size:14px;flex:1}
+.setup-launch .setup-review{display:none}
+.setup-notes{font-size:12px;display:grid;gap:7px;color:var(--color-muted);overflow-wrap:anywhere}
+@media(max-width:950px){
+  .setup-layout{grid-template-columns:minmax(0,1fr);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .setup-summary{position:static;max-height:none;overflow:visible}
+  .setup-launch{position:fixed;bottom:0;left:0;right:0;z-index:9;border-top:1px solid var(--color-line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--color-surface);box-shadow:0 -6px 20px #0002}
+  .setup-launch .setup-review{display:inline-flex;min-height:46px}
+  .setup-layout{scroll-padding-bottom:90px}
+  .setup-summary input{scroll-margin-bottom:120px}
+  .club-setup :is(input,select,button){scroll-margin-bottom:110px;touch-action:manipulation}
+  .saved-clubs{width:100%}
+  .saved-clubs>div{position:static;margin-top:6px;width:100%}
+  .selection-row select{width:auto}
+}
+@media(max-width:600px){
+  .club-setup{--gutter:12px}
+  .setup-intro{margin:14px 0 12px;gap:8px}
+  .setup-intro p{font-size:13px}
+  .setup-dates{gap:5px;padding-bottom:8px}
+  .setup-date{width:100%;justify-content:space-between;min-width:0}
+  .setup-date .fm-control{flex:1}
+  .setup-filters{flex-direction:column;align-items:stretch}
+  .picker-controls{gap:9px;padding-bottom:6px}
+  .competition-presets{display:grid;grid-template-columns:1fr 1fr}
+  .competition-presets .fm-btn{min-height:44px!important}
+  .competition-pick{gap:10px;padding-block:12px}
+  .competition-label strong{font-size:14px}
+  .crest-stack{width:64px}
+  .crest-stack .club-crest{width:26px!important;height:26px!important}
+  .setup-launch .fm-btn{font-size:12px;padding-inline:8px;gap:5px}
+  .setup-launch .fm-btn-primary{min-width:0}
+  .setup-launch{gap:8px}
+  .selection-row>span{grid-column:1/-1}
+  .selection-row{grid-template-columns:minmax(0,1fr) auto}
+  .club-side{gap:5px}
+  .club-pair{gap:6px;font-size:12px}
+  .club-side .club-crest{max-width:24px;max-height:24px}
+  .setup-layout :is(input,select){font-size:16px}
+}

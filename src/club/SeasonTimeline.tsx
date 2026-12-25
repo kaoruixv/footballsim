@@ -1,3 +1,4 @@
+import {Crest} from './Crest'
 import {useMemo,useState} from 'react'
 import {Clock,TrendingUp} from 'lucide-react'
 import {nextRatingBoundary,ratingLookup} from '../engine/club/seasonalElo'
@@ -16,7 +17,7 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
   const {shown,total,available,competitions}=fixtures
   const history=state.ratingHistory??[]
   const settlement=history.find(p=>p.date===period)??last
-  const names=useMemo(()=>new Map(state.editions.flatMap(e=>Object.values(e.clubs).map(c=>[c.id,c.name] as const))),[state.editions])
+  const clubs=useMemo(()=>new Map(state.editions.flatMap(e=>Object.values(e.clubs).map(c=>[c.id,c] as const))),[state.editions])
   const lookup=useMemo(()=>ratingLookup(history),[state.ratingHistory])
   const movers=settlement?Object.entries(settlement.changes).sort((a,b)=>Math.abs(b[1].after-b[1].before)-Math.abs(a[1].after-a[1].before)||a[0].localeCompare(b[0])).slice(0,12):[]
   const opening=date.slice(0,4)+(date.slice(5)<'07-01'?'-01-01':'-07-01')
@@ -45,7 +46,11 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
         {shown[i-1]?.date!==f.date&&<h3 className="bg-inset px-4 py-2 text-xs font-bold text-accent-ink">{readable(f.date)}</h3>}
         <button className="schedule-row" onClick={()=>open(f)}>
           <span className="text-xs text-muted">{f.national?'International':'Club'} · {f.title}{f.projected?' · Projected':''}</span>
-          <strong>{f.home} <span className="text-muted font-normal">vs</span> {f.away}</strong>
+          <strong className="club-pair">
+            <span className="club-side home-side"><span>{f.home}</span><Crest club={f.homeClub}/></span>
+            <span className="font-normal text-muted">vs</span>
+            <span className="club-side"><Crest club={f.awayClub}/><span>{f.away}</span></span>
+          </strong>
           <span aria-hidden>→</span>
         </button>
       </div>)}
@@ -70,12 +75,12 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
       </div>
       {settlement?<><p className="px-3 pt-3 text-xs text-muted">{settlement.matches} matches · {Object.keys(settlement.changes).length} clubs · Largest changes</p>
         <div className="overflow-x-auto"><table className="fm-data w-full text-xs text-right"><thead><tr><th className="text-left">Club</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>
-          {movers.map(([id,c])=><tr key={id}><th scope="row" className="text-left">{names.get(id)??id}</th><td>{c.before.toFixed(1)}</td><td>{c.after.toFixed(1)}</td><td className={c.after>=c.before?'text-accent-ink':'text-red-ink'}>{c.after>=c.before?'+':''}{(c.after-c.before).toFixed(1)}</td></tr>)}
+          {movers.map(([id,c])=><tr key={id}><th scope="row" className="text-left"><span className="club-side"><Crest club={clubs.get(id)} size={20}/>{clubs.get(id)?.name??id}</span></th><td>{c.before.toFixed(1)}</td><td>{c.after.toFixed(1)}</td><td className={c.after>=c.before?'text-accent-ink':'text-red-ink'}>{c.after>=c.before?'+':''}{(c.after-c.before).toFixed(1)}</td></tr>)}
         </tbody></table></div></>:<p className="p-3 text-sm text-muted">No window has settled yet. Your starting Elo remains active.</p>}
       <details className="p-3 text-xs"><summary className="cursor-pointer">How ratings are calculated</summary><p className="mt-2">K = 12 per competitive result, using each club's opening rating and home advantage. A penalty shootout does not turn a drawn match into an Elo win. Only matches on or after the save's starting date count.</p></details>
     </section>}
     {active&&<details className="rounded-lg border border-line p-3"><summary className="font-bold cursor-pointer">{combined?'Club ratings · '+selected:'Current selected competition ratings'}</summary>
-      <div className="mt-2 grid gap-1">{Object.values([...state.editions].reverse().find(e=>e.competition===selected)?.clubs??{}).map(c=><div className="flex justify-between gap-2 text-xs" key={c.id}><span>{c.name}</span><strong>{lookup(c,date).toFixed(1)}</strong></div>)}</div>
+      <div className="mt-2 grid gap-1">{Object.values([...state.editions].reverse().find(e=>e.competition===selected)?.clubs??{}).map(c=><div className="flex justify-between gap-2 text-xs" key={c.id}><span className="club-side"><Crest club={c} size={20}/>{c.name}</span><strong>{lookup(c,date).toFixed(1)}</strong></div>)}</div>
     </details>}
     </aside>
   </div>

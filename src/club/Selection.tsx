@@ -1,9 +1,10 @@
 import {useEffect, useMemo, useState} from 'react';
-import {Plus, X} from 'lucide-react';
+import {Plus, X, Check, Search, SlidersHorizontal, Trophy, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, combinedCompetition, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, requiredBackground} from './bridge';
-import {PitchArt} from '../components/Brand';
+import {Crest} from './Crest';
+import './selection.css';
 import type {Summary} from './saves';
 
 export const label = (start:Start)=>start===starts[0]?'1 January 2026':'1 July 2026';
@@ -18,6 +19,22 @@ export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change
   </select>;
 }
 
+const featured=['ENG.1','ESP.1','GER.1','ITA.1','FRA.1','UEFA.cl','ENG.2','SWE.1','POR.1','NED.1','UEFA.el','UEFA.co'];
+const major=new Set(featured.slice(0,5));
+function normalize(text:string) {
+  return text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+}
+
+function Crests({entry,match}:{entry:Entry;match?:string}) {
+  const members=entry.members??[];
+  const featuredClub=members.find(c=>c.id===match);
+  const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
+  if(featuredClub)sample.unshift(featuredClub);
+  return <span className="crest-stack" aria-hidden>
+    {sample.length?sample.map(c=><Crest key={c.id} club={c} size={32}/>):<Trophy size={22}/>}
+  </span>;
+}
+
 export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
   open:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string)=>void; busy:boolean; combined?:boolean}) {
   const [start,setStart]=useState<Start>(starts[0]);
@@ -30,9 +47,11 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
   const [retry,setRetry]=useState(0);
   const [query,setQuery]=useState('');
   const [host,setHost]=useState('');
+  const [filtersOpen,setFiltersOpen]=useState(false);
+  const [limit,setLimit]=useState(14);
   const [filter,setFilter]=useState('all');
   const [selections,setSelections]=useState<Partial<Record<Start,Settings>>>({});
-  const settings=selections[anchor]??{};
+  const settings=useMemo(()=>selections[anchor]??{},[selections,anchor]);
   function setSettings(next:Settings) {
     setSelections(previous=>({...previous,[anchor]:next}));
   }
@@ -44,16 +63,18 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
     return ()=>{live=false};
   },[anchor,retry,db]);
 
+  useEffect(()=>setLimit(14),[query,host,filter,anchor]);
   const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
-    let catalogue=[...data.competitions,...generatedEntries(anchor)];
+    let catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor)];
     if(combined)catalogue=catalogue.filter(combinedCompetition);
     return catalogue.map(entry=>({
+      rank:featured.indexOf(entry.competition)<0?featured.length:featured.indexOf(entry.competition),
       ...entry,
       playable:hasFormat(entry.competition,anchor),
       deferred:opensLater(anchor,entry.season,entry.results,entry.competition),
-    })).sort((a,b)=>Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
+    })).sort((a,b)=>a.rank-b.rank || Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
       || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
   },[data,anchor,combined]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
@@ -65,65 +86,79 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
   }
   const linked=useMemo(()=>Object.keys(requiredBackground(settings,anchor)),[settings,anchor]);
   const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
+  function inGroup(prefix:string,code:string) {
+    return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
+  }
   function addGroup(prefix:string) {
     const next={...settings};
     for (const {competition:code,playable} of entries) {
-      if (code.startsWith(prefix+'.') && playable) next[code]??='background';
+      if (inGroup(prefix,code) && playable) next[code]??='background';
     }
     setSettings(next);
   }
+  const search=normalize(query);
   const visible=useMemo(()=>{
-    const search=query.trim().toLowerCase();
-    return entries.filter(e=>{
+    const found=[];
+    for(const e of entries){
       const code=e.competition.split('.')[0];
-      return (!host || host===code) && (filter==='all' || (filter==='playable'?e.playable:filter==='scores'?e.results>0:filter==='cups'?e.tier===null:e.tier===1))
-        && [code,associations[code],e.title,e.competition].join(' ').toLowerCase().includes(search);
-    });
-  },[entries,host,filter,query,associations]);
+      if(host&&host!==code)continue;
+      if(filter==='playable'&&!e.playable || filter==='scores'&&!e.results ||
+        filter==='cups'&&e.tier!==null || filter==='first'&&e.tier!==1)continue;
+      const club=search?e.members?.find(c=>normalize(c.name).includes(search)):undefined;
+      if(!club&&!normalize([code,associations[code],e.title,e.competition].join(' ')).includes(search))continue;
+      found.push({...e,club});
+    }
+    return found;
+  },[entries,host,filter,search,associations]);
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
-  return <>
-    <section className="start-hero"><PitchArt/><div>
-      <small>European clubs · C0.18</small>
-      <h1>{combined?'Club + National timelines':'Club timelines'}</h1>
-      <p>{combined?'International tournaments run automatically. Add club competitions to the same calendar and advance both together.':'Choose leagues or cups, review the opening results, then start the simulation.'}</p>
-    </div></section>
-    {!!saves.length && <section className="mb-5">
-      <h2 className="mb-2 font-bold">Continue a timeline</h2>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {saves.map(t=><button key={t.id} className="fm-panel p-4 text-left hover:border-accent" disabled={busy} onClick={()=>open(t.id)}>
+  const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
+  const filtered=!!(search||host||filter!=='all');
+  const groups=[['major','Big five leagues'],['ENG','England'],['SWE','Sweden'],['UEFA','UEFA']];
+  if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
+  const reset=()=>{setQuery('');setHost('');setFilter('all')};
+  return <div className="club-setup">
+    <header className="setup-intro">
+      <div>
+        <h1>{combined?'Club + National timelines':'Club timelines'}</h1>
+        <p>{combined?'Play leagues, cups and international tournaments on one calendar.':'Pick a league or cup to start. Add more to simulate them together.'}</p>
+      </div>
+      {!!saves.length&&<details className="saved-clubs">
+        <summary className="fm-btn">Continue a timeline ({saves.length}) <ChevronDown size={15}/></summary>
+        <div>
+        {saves.map(t=><button key={t.id} className="resume-club" disabled={busy} onClick={()=>open(t.id)}>
           <strong className="block break-words text-accent-ink">{t.name}</strong>
           <span className="text-xs text-muted">{t.date} · {Object.keys(t.settings).length} competitions · Save {t.revision}</span>
         </button>)}
-      </div>
-    </section>}
-    <fieldset disabled={busy} className="min-w-0">
-      <legend className="mb-3 text-lg font-bold">{combined?'New shared timeline':'New club timeline'}</legend>
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="fm-panel min-w-0">
-          <div className="fm-header-bar flex flex-wrap items-center gap-2 px-4">
-            {combined?<label className="font-bold">Start date <input className="fm-control ml-1" type="date"
+        </div>
+      </details>}
+    </header>
+    <fieldset disabled={busy} className="setup-layout">
+      <legend className="sr-only">{combined?'New shared timeline':'New club timeline'}</legend>
+      <section className="fm-panel competition-picker">
+        <div className="picker-controls">
+          <div className="setup-dates">
+            {combined?<label className="setup-date">Start date <input className="fm-control" type="date"
               value={date} min={starts[0]} max={lastCombinedDate} required
               onChange={e=>{
                 const next=e.target.value;
                 if(catalogueForDate(next)!==anchor)setData(undefined);
                 setDate(next);
-              }}/></label>:<label className="font-bold">Start date <select className="fm-control ml-1" value={start}
+              }}/></label>:<label className="setup-date">Start date <select className="fm-control" value={start}
               onChange={e=>{setStart(e.target.value as Start);setData(undefined)}}>
               {starts.map(d=><option key={d} value={d}>{label(d)}</option>)}
             </select></label>}
-            <span className="text-xs text-muted">{combined?'Club data snapshot · '+label(anchor):'Each start date has its own selection.'}</span>
+            <span>{combined?'Club data from '+label(anchor):'January starts mid-season in most leagues.'}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
-            <span className="text-xs text-muted">Quick add · Background</span>
-            {['ENG','SWE','UEFA'].map((prefix,i)=><button key={prefix} className="fm-btn" disabled={!data}
-              onClick={()=>addGroup(prefix)}><Plus size={14}/>{['England','Sweden','UEFA'][i]}</button>)}
-            {host && !['ENG','SWE','UEFA'].includes(host) && <button className="fm-btn" type="button"
-              disabled={!entries.some(e=>e.competition.startsWith(host+'.') && e.playable)}
-              onClick={()=>addGroup(host)}><Plus size={14}/>{associations[host]}</button>}
+          <div className="picker-search">
+            <label>
+              <Search size={17}/>
+              <input type="search" className="fm-control" placeholder="Club or league" aria-label="Search competitions" title="Search by club, league, competition code or country"
+                value={query} onChange={e=>setQuery(e.target.value)}/>
+            </label>
+            <button type="button" className="fm-btn" aria-expanded={filtersOpen} aria-controls="competition-filters"
+              onClick={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={16}/>Filters{(host||filter!=='all')?' •':''}</button>
           </div>
-          <div className="flex flex-wrap gap-2 p-4">
-            <input type="search" className="fm-control min-w-0 grow" placeholder="Search leagues or countries" aria-label="Search competitions"
-              value={query} onChange={e=>setQuery(e.target.value)}/>
+          <div className="setup-filters" hidden={!filtersOpen} id="competition-filters">
             <select className="fm-control max-w-full" value={host} aria-label="Association" onChange={e=>setHost(e.target.value)}>
               <option value="">All associations</option>
               {Object.entries(associations).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=><option key={k} value={k}>{v}</option>)}
@@ -133,74 +168,97 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
               <option value="first">Top flights</option><option value="cups">Cups & UEFA</option>
             </select>
           </div>
-          {error?<p role="alert" className="p-4">{error} <button className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
-            !data?<p role="status" className="p-4">Loading competitions…</p>:
-            <p className="px-4 pb-3 text-xs text-muted" role="status">{host==='LIE'?'Liechtenstein clubs play in the Swiss pyramid. The partial cup needs two eligible clubs and is available from the January start.':
-              visible.length+' of '+entries.length+' competitions · '+Object.keys(data.associations).length+' UEFA associations'}</p>}
-          <div className="flex flex-wrap items-center gap-2 px-4 pb-2">
-            {(query||host||filter!=='all')&&<button className="fm-btn" onClick={()=>{setQuery('');setHost('');setFilter('all')}}>Clear filters</button>}
-            <button type="button" className="fm-btn" disabled={!additions.length} onClick={()=>{
-              const next={...settings};
-              for(const entry of additions)next[entry.competition]='background';
-              setSettings(next);
-            }}>Add playable competitions ({additions.length})</button>
-            <a className="text-sm text-accent-ink underline" href="#selection-review">Review selection ({selected.length})</a>
+          {!search&&filter==='all'&&<div className="competition-presets">
+            {groups.filter(([code])=>!host||code===host).map(([code,title])=><button type="button" key={code} className="fm-btn"
+              title={code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
+              disabled={!entries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition))}
+              onClick={()=>addGroup(code)}><Plus size={14}/>{title}</button>)}
+          </div>}
+          {error?<p role="alert">{error} <button type="button" className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
+            !data?<p role="status">Loading competitions…</p>:
+            <div className="catalogue-count">
+              <span role="status">{visible.length} of {entries.length} competitions</span>
+              {filtered&&<button type="button" onClick={reset}>Clear filters</button>}
+              {(filtersOpen||filtered)&&additions.length>0&&<button type="button" onClick={()=>{
+                const next={...settings};
+                for(const entry of additions)next[entry.competition]='background';
+                setSettings(next);
+              }}>Add playable competitions ({additions.length})</button>}
+            </div>}
+          {host==='LIE'&&<p className="text-xs text-muted">Liechtenstein clubs play in the Swiss pyramid. The cup needs two eligible clubs and a January start.</p>}
+        </div>
+        {!!data&&!visible.length&&<p role="status" className="p-4 text-muted">No competitions found. Try another club or clear the filters.</p>}
+        <div className="picker-rows">
+          {visible.slice(0,limit).map(e=>{
+            const id=e.competition;
+            const active=!!settings[id];
+            const association=associations[id.split('.')[0]];
+            const status=!e.playable?'Records only':e.deferred?'Starts next season':'';
+            return <button key={id} type="button" aria-pressed={active}
+              aria-label={(active?'Remove ':'Add ')+id+' '+e.title+' · '+association+(e.club?' · '+e.club.name:'')+(status?' · '+status:'')}
+              title={e.status==='generated'?coverage(e):e.elo+' sourced ratings · '+e.results+' results · '+coverage(e)}
+              className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
+              <Crests entry={e} match={e.club?.id}/>
+              <span className="competition-label">
+                <strong>{e.title}</strong>
+                <span>{association} · {e.season} · {e.status==='generated'?'Generated draw':e.teams+' clubs'}</span>
+                {e.club&&<span className="text-accent-ink">{e.club.name}</span>}
+                {status&&<span className="text-amber-ink">{status}</span>}
+              </span>
+              <span className="pick-icon">{active?<Check size={17}/>:<Plus size={17}/>}</span>
+            </button>;
+          })}
+        </div>
+        {visible.length>limit&&<button type="button" className="fm-btn w-full" onClick={()=>setLimit(limit+30)}>
+          Show more competitions ({visible.length-limit}) <ChevronDown size={16}/></button>}
+      </section>
+      <form className="fm-panel setup-summary" onSubmit={e=>{
+        e.preventDefault();
+        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,settings,combined?date:undefined);
+      }}>
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="selection-review" aria-live="polite" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
+          {!!selected.length&&<button type="button" className="text-xs text-accent-ink" onClick={()=>setSettings({})}>Clear all</button>}
+        </div>
+        {!selected.length&&<p className="text-sm text-muted">Tap a competition or add a group of leagues to get started.</p>}
+        {!!selected.length&&<>
+          <div className="selection-list">
+            {selected.map(e=><div className="selection-row" key={e.competition}>
+              <span className="club-side"><Crest club={e.members?.[0]}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
+              <DetailLevel entry={e} value={settings[e.competition]} change={level=>select(e.competition,level)}/>
+              <button type="button" className="fm-btn" aria-label={'Deselect '+e.competition} onClick={()=>select(e.competition)}><X size={15}/></button>
+            </div>)}
           </div>
-          {!!data&&!visible.length&&<p className="p-4 text-muted">No competitions match. Clear the filters to browse all leagues and cups.</p>}
-          <div className="max-h-[52vh] overflow-y-auto" key={[start,query,host,filter].join('/')}>
-            {visible.map(e=>{
-              const id=e.competition;
-              const active=!!settings[id];
-              return <button key={id} aria-pressed={active} aria-label={(active?'Remove ':'Add ')+id+' '+e.title}
-                className={'flex w-full items-center gap-3 border-t border-line px-4 py-3 text-left hover:bg-raised '+(active?'bg-accent/15':'')}
-                onClick={()=>select(id,active?undefined:'background')}>
-                <span className="min-w-0 grow">
-                  <small className="block text-xs text-muted">{associations[id.split('.')[0]]} {e.tier?'· Tier '+e.tier:''} · {e.season}
-                    <span className={e.playable?'text-accent-ink':''}>{e.playable?e.deferred?' · Simulation next season':' · Partial simulation':' · Records only'}</span>
-                  </small>
-                  <strong className="block text-sm">{e.title}</strong>
-                  <span className="text-xs text-muted">{e.status==='generated'?'Selected domestic divisions':e.teams+' clubs · '+e.elo+' sourced ratings'} · </span>
-                  <span className={'text-xs '+(e.results?'text-accent-ink':'text-amber-ink')}>{e.results?e.results+' results':coverage(e)}</span>
-                </span>
-                {active?<X aria-hidden size={18}/>:<Plus aria-hidden size={18}/>}
-              </button>;
-            })}
-          </div>
-        </section>
-        <form className="fm-panel grid min-w-0 gap-3 p-4" onSubmit={e=>{
-          e.preventDefault();
-          if(dateValid&&selected.length&&(!combined||selected.some(entry=>entry.playable)))launch(name.trim()||defaultName,anchor,settings,combined?date:undefined);
-        }}>
-          <h2 id="selection-review" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
-          <p className="text-xs text-muted"><strong>Background</strong> tracks results and standings. <strong>Detailed</strong> adds available squads, tactics and match reports. You can change levels later.</p>
           {selected.length>1&&<div className="flex flex-wrap gap-2">
             {(['background','detailed'] as const).map(level=><button type="button" className="fm-btn" key={level}
               disabled={selected.every(e=>settings[e.competition]===level)}
               onClick={()=>setSettings(Object.fromEntries(selected.map(e=>[e.competition,level])))}>All {level}</button>)}
           </div>}
+          <p className="text-xs text-muted"><strong>Background</strong> tracks results and tables. <strong>Detailed</strong> adds available squads, tactics and match reports.</p>
+        </>}
+        <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
+            placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
+        {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
+        <div className="setup-launch">
+          <button className="fm-btn setup-review" type="button" disabled={!selected.length} onClick={()=>{
+            const review=document.getElementById('selection-review');
+            review?.focus({preventScroll:true});
+            review?.scrollIntoView({block:'start'});
+          }}>Review ({selected.length})</button>
+          <button className="fm-btn fm-btn-primary" disabled={!canStart||busy}>
+            {busy?'Loading…':combined?'Create Club + National timeline':'Create club timeline'}<ArrowRight size={16}/>
+          </button>
+        </div>
+        <div className="setup-notes">
           {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Include adjacent divisions for promotion and relegation.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.join(', ')} in the background for cup entry and progression.</p>}
           {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the selected English divisions.</p>}
-          <div className="max-h-64 overflow-auto">
-            {!selected.length && <p className="text-sm">Select a league or cup to begin.</p>}
-            {selected.map(e=><div className="selection-row flex flex-wrap items-center gap-2 border-b border-line py-2" key={e.competition}>
-              <span className="min-w-24 flex-1 text-xs">{e.competition} · {e.title}</span>
-              <DetailLevel entry={e} value={settings[e.competition]} change={level=>select(e.competition,level)}/>
-              <button type="button" className="fm-btn" aria-label={'Deselect '+e.competition} onClick={()=>select(e.competition)}><X size={14}/></button>
-            </div>)}
-          </div>
-          <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
-            placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
-          {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
-          <button className="fm-btn fm-btn-primary" disabled={!selected.length || busy || !dateValid || combined&&!selected.some(entry=>entry.playable)}>
-            {combined?'Create Club + National timeline':'Create club timeline'}
-          </button>
-          <p className="text-xs text-muted">{combined?'Recorded club results and available published fixtures come from the selected snapshot. The lead-in, national results and unsourced fixture dates are simulated.':'Membership lists may be retrospective. Missing scores remain unknown.'}</p>
-        </form>
-      </div>
+          <p>{combined?'National results and the lead-in to your date are simulated. Clubs use recorded results and published fixtures where available.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
+        </div>
+      </form>
     </fieldset>
-  </>;
+  </div>;
 }

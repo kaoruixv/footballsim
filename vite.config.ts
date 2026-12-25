@@ -1,4 +1,4 @@
-import { cpSync } from 'node:fs'
+import { cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
@@ -7,6 +7,22 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const publicAssets = ['THIRD-PARTY-NOTICES.txt', 'boundaries', 'flags', 'national-rosters.txt']
+
+const clubs = 'clubs/' + release.version
+const data = fileURLToPath(new URL('club-data/' + release.version, import.meta.url))
+const snapshots = ['2026-01-01', '2026-07-01']
+
+// Build a searchable directory without transferring match or squad packs at setup.
+function catalogue(start: string) {
+  const read = (part: string) => JSON.parse(readFileSync(resolve(data, start, part + '.json'), 'utf8'))
+  const index = read('index')
+  for (const entry of index.competitions) {
+    const clubs = Object.values(read('core/' + entry.competition).clubs) as import('./src/club/contract').Club[]
+    entry.members = clubs.sort((a,b) => (b.elo ?? 0) - (a.elo ?? 0))
+      .map(({id,name,profile}) => ({id,name,crest:profile?.crest}))
+  }
+  return JSON.stringify(index)
+}
 
 export default defineConfig(({ command }) => {
   const outDir = 'dist'
@@ -20,10 +36,13 @@ export default defineConfig(({ command }) => {
         name: 'footballsim-release-assets',
         apply: 'build',
         writeBundle({ dir }) {
-          const clubs = 'clubs/' + release.version
-          const data = fileURLToPath(new URL('club-data/' + release.version, import.meta.url))
-          for (const part of ['2026-01-01', '2026-07-01', 'crests', 'real-rosters', 'slices']) {
+          for (const part of [...snapshots, 'crests', 'real-rosters', 'slices']) {
             cpSync(resolve(data, part), resolve(dir ?? outDir, clubs, part), { recursive: true })
+          }
+          const target = resolve(dir ?? outDir, clubs, 'catalogue')
+          mkdirSync(target, { recursive:true })
+          for (const start of snapshots) {
+            writeFileSync(resolve(target, start + '.json'), catalogue(start))
           }
           for (const asset of publicAssets) {
             const source = fileURLToPath(new URL('public/' + asset, import.meta.url))
@@ -33,6 +52,24 @@ export default defineConfig(({ command }) => {
       },
       {
         name: 'footballsim-local-html',
+        configureServer(server) {
+          server.middlewares.use((req,res,next) => {
+            const url=req.url?.split('?')[0]
+            if (!url?.startsWith('/' + clubs + '/')) return next()
+            const part=url.slice(clubs.length + 2)
+            const snapshot=snapshots.find(date=>part==='catalogue/'+date+'.json')
+            if (snapshot) {
+              res.setHeader('Content-Type','application/json')
+              res.end(catalogue(snapshot))
+              return
+            }
+            if (part.startsWith('crests/') || snapshots.some(date=>part.startsWith(date+'/')) ||
+              part.startsWith('real-rosters/') || part.startsWith('slices/')) {
+              req.url='/club-data/'+release.version+'/'+part
+            }
+            next()
+          })
+        },
         transformIndexHtml(html) {
           if (command === 'build') return html
           return html.replace(/^.*<script async src="https:\/\/www\.googletagmanager\.com.*<\/script>.*\n/m, '')
