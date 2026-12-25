@@ -85,6 +85,7 @@ function find(t:Tournament,m:Match):RecordRow|undefined{
   return byNumber.get(slots[m.stage]?.[m.slotIndex??-1]??0);
 }
 export function worldCup2026Date(t:Tournament,m:Match){return find(t,m)?.date;}
+export function worldCup2026Pairing(t:Tournament,m:Match){const row=find(t,m);return !!row&&sameTeams(row,m);}
 export function worldCup2026Recorded(t:Tournament,m:Match,cutoff:string):FixedResult|undefined{
   if(!applies(t))return;
   const row=find(t,m);

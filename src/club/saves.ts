@@ -43,6 +43,8 @@ export function validate(t:Timeline) {
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
       catalogueForDate(t.combinedStart)===t.start && t.date<=lastCombinedDate && simulation && t.national,
       'Invalid shared timeline date.');
+    check(t.national.historicalCutoff===undefined||t.national.historicalCutoff===t.combinedStart,'Invalid historical cutoff');
+    check(simulation.state.options.historicalCutoff===undefined||simulation.state.options.historicalCutoff===t.combinedStart,'Invalid club historical cutoff');
     const year=Number(t.date.slice(0,4));
     check(t.national.calendarYear===year && t.national.world?.currentYear===year,'National calendar is out of sync.');
     check(t.national.qualificationDrawPolicy===undefined||t.national.qualificationDrawPolicy==='seeded-v1','Unsupported national qualification policy.');
@@ -99,7 +101,7 @@ export async function startSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'r
   return change(timeline,{type:'begin',reserve,realRosters});
 }
 
-export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters} | {type:'level';competition:string;level:Level}):Timeline {
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | {type:'level';competition:string;level:Level}):Timeline {
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
@@ -109,7 +111,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     const adaptive=t.database==='c0-17'||t.database===databaseVersion;
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
-      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined);
+      adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);

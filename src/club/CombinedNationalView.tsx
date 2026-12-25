@@ -46,6 +46,7 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
         </select>
       </label>
     </div>
+    {edition.historicalIncomplete&&<p className="p-4 text-sm text-muted">Historical records are incomplete. Unsourced fixtures and results are unknown; dependent rounds are paused.</p>}
     {edition.championId&&<p className="p-4 font-bold">Champion · {name(edition.championId)}</p>}
     <QualificationRoutes t={edition} nations={Object.fromEntries(Object.entries(names).map(([id,name])=>[id,{name}]))}/>
     {!!groups.length&&<details className="p-4" key={edition.id}>
@@ -71,15 +72,15 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
           value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}}/>
       </>}
     </div>
-    {!visible.length&&<p className="p-4 text-muted">{dates.length?'No matching fixtures.':'Fixtures appear once the draw is ready.'}</p>}
+    {!visible.length&&<p className="p-4 text-muted">{dates.length?'No matching fixtures.':edition.historicalIncomplete?'Historical fixtures unknown.':'Fixtures appear once the draw is ready.'}</p>}
     <ul className="divide-y divide-line">
-      {visible.map(({match,date:fixtureDate,publishedDate})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+      {visible.map(({match,date:fixtureDate,publishedDate,publishedPairing})=><li key={match.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
         <span className="text-xs text-muted">{fixtureDate}
           {match.originalFixtureDate?<span className="block">Moved from {match.originalFixtureDate}</span>:
             (!publishedDate&&(!match.fixtureDate||match.projectedFixtureDate))&&<span className="block">Estimated date</span>}
         </span>
-        <span>{team(match.homeId)} · {team(match.awayId)}</span>
-        <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):'Scheduled'}
+        <span>{team(match.homeId)} · {team(match.awayId)}{!publishedPairing&&<span className="block text-xs text-muted">Simulated pairing</span>}</span>
+        <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):edition.historicalIncomplete?'Unknown / not simulated':'Scheduled'}
           {match.homePen!=null&&' ('+match.homePen+'–'+match.awayPen+' pens)'}</strong>
       </li>)}
     </ul>

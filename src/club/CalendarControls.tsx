@@ -11,7 +11,7 @@ export const readable=(d:string)=>new Date(d+'T00:00:00Z').toLocaleDateString('e
 
 export type ScheduledGame={
   date:string; id:string; competition:string; title:string; home:string; away:string;
-  national:boolean; projected:boolean
+  national:boolean; projected:boolean; projectedPairing?:boolean
 }
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
@@ -42,8 +42,8 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
   for(const e of latest.values()) {
     competitions.set(e.competition,e.title)
     for(const f of e.fixtures) {
-      if(f.score||!f.counts||!f.date||f.date<state.date)continue
-      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:false,
+      if(f.historicalUnknown||f.score||!f.counts||!f.date||f.date<state.date)continue
+      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!!state.options.historicalCutoff&&!f.publishedDate,projectedPairing:!!state.options.historicalCutoff&&!f.publishedDate,
         home:e.clubs[f.home]?.name??f.home,away:e.clubs[f.away]?.name??f.away})
     }
   }
@@ -52,9 +52,10 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     for(const t of editions) {
       if(!t.active)continue
       competitions.set(t.id,t.name)
-      for(const {match:m,date,scheduled,publishedDate} of t.dates) {
+      for(const {match:m,date,scheduled,publishedDate,publishedPairing} of t.dates) {
         if(!scheduled||!m.homeId||!m.awayId)continue
         include({date:date<state.date?state.date:date,id:m.id,competition:t.id,title:t.name,national:true,
+          projectedPairing:!publishedPairing,
           projected:(!publishedDate&&(!m.fixtureDate||!!m.projectedFixtureDate))||date<state.date,
           home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId})
       }

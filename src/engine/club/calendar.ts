@@ -261,7 +261,12 @@ export class Calendar {
     const ground=this.c45 && !plan.neutral && this.input.options.venues?.[home]
     if(ground) this.grounds.add(date+'/'+ground)
     for (const c of [home, away]) this.booked.add(date + '/' + c)
-    const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date }
+    const cutoff=this.input.options.historicalCutoff
+    const unknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
+    const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
+      ...(cutoff&&recorded?{publishedDate:true as const}:{}),
+      ...(unknown?{historicalUnknown:true as const}:{}) }
+    if(unknown)warning(e,'Historical fixtures/results are incomplete; unsourced matches are not simulated.')
     if(this.c45 && recorded && e.competition.startsWith('UEFA.')) for(const id of [home,away]) {
       if(date>(this.europeanDates.get(id)??'')) this.europeanDates.set(id,date)
     }
@@ -269,7 +274,7 @@ export class Calendar {
     const edit = this.input.edits[key]
     const due = date < this.input.date || this.played.has(key) || edit
     const ready = !f.firstLeg || first?.score
-    const result = ready && (edit || (!f.score && due)) ?
+    const result = ready && !unknown && (edit || (!f.score && due)) ?
       this.play(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed' && (this.input.options.realRosters===undefined||date>=this.input.start), first, edit) : f
     e.fixtures.push(result)
     return result

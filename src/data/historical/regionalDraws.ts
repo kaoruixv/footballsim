@@ -170,6 +170,9 @@ export const REGIONAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
   },
 
   // === BALTIC CUP ===
+  {mode:'FINALS',competition:'BALTIC_CUP',year:2026,label:'2026 Baltic Cup',description:'Recorded semi-final draw.',
+    hostIds:['lithuania','estonia'],teamCount:4,finalsFormat:'STRAIGHT_KNOCKOUT',groups:[],
+    initialKnockoutPairs:[{stage:'SF',homeId:'lithuania',awayId:'latvia'},{stage:'SF',homeId:'estonia',awayId:'faroe_islands'}]},
   {
     mode: 'FINALS',
     competition: 'BALTIC_CUP',
@@ -254,6 +257,10 @@ export const REGIONAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
   },
 
   // === AFF / ASEAN CHAMPIONSHIP ===
+  {mode:'FINALS',competition:'AFF_CUP',year:2026,label:'2026 ASEAN Championship',description:'Recorded group draw.',
+    hostIds:['vietnam'],teamCount:8,groups:[
+      {name:'Group A',nationIds:['vietnam','singapore','indonesia','cambodia','timor_leste']},
+      {name:'Group B',nationIds:['thailand','malaysia','philippines','myanmar','laos']}]},
   {
     mode: 'FINALS',
     competition: 'AFF_CUP',
@@ -321,6 +328,10 @@ export const REGIONAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
   },
 
   // === ARABIAN GULF CUP ===
+  {mode:'FINALS',competition:'GULF_CUP',year:2026,label:'2026 Arabian Gulf Cup',description:'Recorded group draw.',
+    hostIds:['saudi_arabia'],teamCount:8,groups:[
+      {name:'Group A',nationIds:['iraq','oman','saudi_arabia','kuwait']},
+      {name:'Group B',nationIds:['uae','yemen','qatar','bahrain']}]},
   {
     mode: 'FINALS',
     competition: 'GULF_CUP',

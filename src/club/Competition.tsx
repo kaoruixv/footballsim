@@ -82,7 +82,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
         {simulation?.state.options.eloPolicy&&<a className="text-xs text-accent-ink hover:underline" href="#elo-checkpoint" onClick={event=>{
           event.preventDefault();navigate('Timeline');requestAnimationFrame(()=>document.getElementById('elo-checkpoint')?.focus());
         }}>Next Elo update · {nextRatingBoundary(t.date)} →</a>}
-        {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?' · Simulated lead-in':''}</p>}
+        {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
       </div>
       {simulation?<nav className="mode-switch" aria-label="Shared calendar views">
         <button className="fm-btn" aria-pressed={tab==='Timeline'} onClick={()=>navigate('Timeline')}>Season timeline</button>
@@ -249,7 +249,7 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
   const [single,setSingle]=useState(focus);
   const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const focused=single&&legs.has(single);
-  const matches=e.fixtures.filter(f=>!focused||f.id===single).filter(f=>!team||f.home===team||f.away===team)
+  const matches=e.fixtures.filter(f=>!f.historicalUnknown||f.publishedDate).filter(f=>!focused||f.id===single).filter(f=>!team||f.home===team||f.away===team)
     .filter(f=>filter==='all'||(filter==='upcoming'?!f.score:filter==='played'?f.score:f.source==='edited'))
     .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
   return <div className="p-3">
@@ -262,6 +262,7 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
       <option value="all">All matches</option><option value="played">Results</option><option value="upcoming">Upcoming</option><option value="edits">Edited results</option>
     </select>
     <span className="text-xs text-muted" role="status">{matches.length} fixtures</span></div>}
+    {e.fixtures.some(f=>f.historicalUnknown)&&<p className="mb-2 text-xs text-muted">Historical fixture information is incomplete. Unsourced pairings and dates are hidden; missing results remain unknown.</p>}
     {seasonal&&playable&&matches.some(m=>!m.score)&&<p className="mb-2 text-xs text-amber-ink">Playing a match advances every competition through that date.</p>}
     {!matches.length && <p className="py-2">No matching fixtures available.</p>}
     {matches.slice(0,limit).map(f=>{
@@ -271,7 +272,7 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
       <p className="mb-1 text-xs text-muted">{f.date??'Date unknown'}{f.originalDate && ' (moved from '+f.originalDate+')'} · {f.counts?f.source:'Annulled'} {f.stage && '· '+f.stage}{f.leg && (f.leg===2 || !f.deciding) ? ' · Leg '+f.leg : ''}</p>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 break-words">
         <span className="text-right">{e.clubs[f.home]?.name}</span>
-        <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>
+        <span className="font-bold text-heading">{f.score?f.score.hg+' – '+f.score.ag:f.historicalUnknown?'Unknown':'vs'}{f.score?.kicks && ' ('+f.score.kicks.join('–')+' pens)'}</span>
         <span className="text-left">{e.clubs[f.away]?.name}</span>
       </div>
       {f.score?.regulation && <p className="text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
@@ -281,7 +282,7 @@ export function Matches({edition:e,detailed,act,playable,seasonal=false,focus}:{
       {detailed && f.detail && <p className="mt-1 text-xs text-muted">Possession {f.detail.possession}% · xG {f.detail.xg.join(' – ')}</p>}
       {f.players&&<MatchSheets report={f.players} names={e.clubs}/>}
       {detailed&&f.score&&!f.players&&<p className="text-xs text-muted">Team-level result · No individual match report available.</p>}
-      {act && f.counts && (f.score?editing===f.id?
+      {act && f.counts && !f.historicalUnknown && (f.score?editing===f.id?
         <ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
         <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>Edit result</button>:
         playable && (blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act({type:'simulate',competition:e.competition,match:f.id})} title={seasonal?'Advance all competitions through this fixture date':undefined}>Play match</button>))}

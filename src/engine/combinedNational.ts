@@ -3,13 +3,13 @@ import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
 import {day} from './club/calendar';
 import {finalsYear} from './editionRules';
 import {canPlayLeg} from './fixtures';
-import {worldCup2026Date,worldCup2026Recorded} from '../data/historical/worldCup2026Results';
+import {afconMarchWindow,applyPublishedGroups,editionRecords,publishedFixtureDate,historicalResult} from '../data/historical/combinedFixtureRecords';
 import {continueTimeline,startTimeline,withWorld,withLegacyQualificationDraws} from './simulationContext';
-import {createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures} from './simulator';
+import {createEdition,creditTitle,getAllTournamentMatches,prepareVenues,runFixtures,startRecordedUnlKnockouts} from './simulator';
 import {recordEdition} from './timelineCommands';
 import {createCustomYearState} from './worldBuilder';
 
-export type CombinedNational = {world:TimelineState; calendarYear?:number;qualificationDrawPolicy?:'seeded-v1'};
+export type CombinedNational = {world:TimelineState; calendarYear?:number;qualificationDrawPolicy?:'seeded-v1';historicalCutoff?:string};
 
 const finalsStart:Partial<Record<CompetitionType,string>>={
   WORLD_CUP:'06-11',EUROS:'06-14',COPA_AMERICA:'06-20',GOLD_CUP:'06-14',
@@ -34,9 +34,12 @@ const publishedFinals:Record<string,{opening:string; stages:Partial<Record<Match
 };
 
 export function nationalFixtureDate(t:Tournament,m:Match) {
-  if(m.fixtureDate) return m.fixtureDate;
-  const official=worldCup2026Date(t,m);
+  if(m.played&&m.fixtureDate)return m.fixtureDate;
+  const official=publishedFixtureDate(t,m);
   if(official)return official;
+  const marchWindow=afconMarchWindow(t,m);
+  if(marchWindow)return marchWindow;
+  if(m.fixtureDate)return m.fixtureDate;
   const matchday=Math.max(0,(m.matchday??1)-1);
   if(m.stage==='QUAL'){
     if(t.type==='AFCON'&&t.year===2027) return afconQualifiers[Math.min(matchday,afconQualifiers.length-1)];
@@ -58,6 +61,7 @@ export function nationalFixtureDate(t:Tournament,m:Match) {
 }
 
 export function activeNationalFixtures(t:Tournament):Match[]{
+  if(t.historicalIncomplete)return [];
   if(t.status==='QUALIFYING'){
     return [...(t.qualificationZones??[]).flatMap(zone=>zone.groups.flatMap(group=>group.matches)),
       ...(t.playoffMatches??[])];
@@ -66,17 +70,23 @@ export function activeNationalFixtures(t:Tournament):Match[]{
   return t.status==='KNOCKOUT'?t.knockoutMatches:[];
 }
 
-function openYear(world:TimelineState,year:number) {
+function openYear(world:TimelineState,year:number,strictHistory=false) {
   let next=processEventsUpToYear({...world,currentYear:year},year);
   for(const activity of calendarPlan(next,year,true)){
     if(activity.reason&&!activity.reason.startsWith('included in '))continue;
     if(activity.type==='CUSTOM')continue;
-    const t=withWorld(next,()=>createEdition({
+    const edition=withWorld(next,()=>createEdition({
       year:activity.finalsYear,type:activity.type,nations:next.nations,settings:next.settings,
       withQualifications:activity.phase==='QUALIFYING',drawMode:'HISTORICAL_DRAW',
       completedTournaments:next.tournaments,editionId:activity.editionId,
     }));
-    if(!t)continue;
+    if(!edition)continue;
+    let t=applyPublishedGroups(edition);
+    // These real qualification pathways are not supported by the current
+    // historical formats. Do not generate imaginary qualifying fixtures.
+    if(strictHistory&&t.year===2027&&['ASIAN_CUP','GOLD_CUP','EAFF_CUP'].includes(t.type))
+      t={...t,historicalIncomplete:true};
+
     const {allCustomStadiums}=withWorld(next,()=>prepareVenues(next,t));
     next={...next,customStadiums:allCustomStadiums,ongoingTournaments:[...next.ongoingTournaments??[],t]};
   }
@@ -98,7 +108,11 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
   }
   function dateAfterRest(t:Tournament,m:Match){
     let date=nationalFixtureDate(t,m);
-    if(historicalCutoff&&worldCup2026Date(t,m))return date;
+    if(historicalCutoff){
+      const published=publishedFixtureDate(t,m);
+      return published&&historicalResult(t,m,historicalCutoff)?published:to;
+    }
+    if(publishedFixtureDate(t,m))return date;
     for(const id of [m.homeId,m.awayId]){
       const last=id?lastPlayed.get(id):undefined;
       if(last&&last>=day(date,-1))date=day(last,2);
@@ -118,12 +132,12 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
     const onDate=earliest;
     const dateFor=(t:Tournament,m:Match)=>{
       const target=dateAfterRest(t,m);
-      return target<onDate?onDate:target;
+      return historicalCutoff?target:target<onDate?onDate:target;
     };
     let played=0;
     const waiting:Tournament[]=[];
     const hasPublishedGame=(t:Tournament)=>activeNationalFixtures(t).some(m=>
-      !m.played&&m.homeId&&m.awayId&&(m.fixtureDate===onDate&&!m.projectedFixtureDate||worldCup2026Date(t,m)===onDate));
+      !m.played&&m.homeId&&m.awayId&&(m.fixtureDate===onDate&&!m.projectedFixtureDate||publishedFixtureDate(t,m)===onDate));
     const priority=ongoing.map(t=>({t,published:hasPublishedGame(t)}))
       .sort((a,b)=>Number(b.published)-Number(a.published));
     for(const {t} of priority){
@@ -132,7 +146,7 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
         continue;
       }
       const result=withWorld(next,()=>runFixtures(t,next.nations,next.settings,{
-        mode:'instant',history:next.tournaments,calendar:{through:onDate,dateFor,onPlayed:recordDate,publishedDate:worldCup2026Date,recordedResult:historicalCutoff?(t,m)=>worldCup2026Recorded(t,m,historicalCutoff):undefined},
+        mode:'instant',history:next.tournaments,calendar:{through:onDate,dateFor,onPlayed:recordDate,publishedDate:publishedFixtureDate,recordedResult:historicalCutoff?(t,m)=>historicalResult(t,m,historicalCutoff):undefined},
       }));
       played+=result.playedCount;
       if(result.updatedTournament.status==='FINISHED'){
@@ -158,7 +172,7 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
     const targetYear=Number(to.slice(0,4));
     for(let year=Number(from.slice(0,4));year<=targetYear;year++){
       if(calendarYear!==year){
-        next=openYear(next,year);
+        next=openYear(next,year,!!state.historicalCutoff);
         calendarYear=year;
       }
       const end=year===targetYear?to:(year+1)+'-01-01';
@@ -173,5 +187,24 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
 export function startCombinedNational(anchor:string,start:string,seed:number):CombinedNational {
   const year=Number(anchor.slice(0,4));
   const world=startTimeline(()=>createCustomYearState(year),seed);
-  return advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1'},year+'-01-01',start,true,start);
+  const state=advanceCombinedNational({world,qualificationDrawPolicy:'seeded-v1',historicalCutoff:start},year+'-01-01',start,true,start);
+  // A missing historical result leaves the qualification/bracket unresolved.
+  // Never let an overdue placeholder become a simulated fixture after kickoff.
+  const ongoingTournaments=state.world.ongoingTournaments?.map(original=>{
+    let t=original;
+    // The official Nations League draw is available once its league phase
+    // has been replayed. Use the actual draw instead of ranking-derived ties.
+    if(t.type==='NATIONS_LEAGUE'&&t.year===2027&&t.status==='KNOCKOUT'&&
+      t.groups.every(g=>g.matches.every(m=>m.played))&&!t.knockoutMatches.some(m=>m.played)){
+      const drawn=startRecordedUnlKnockouts({...t,status:'GROUPS',groups:t.groups.map(g=>({...g,matches:g.matches.map(m=>({...m,played:false}))}))});
+      t={...drawn,groups:t.groups};
+    }
+    const matches=getAllTournamentMatches(t);
+    const missing=activeNationalFixtures(t).some(m=>!m.played&&m.homeId&&m.awayId&&nationalFixtureDate(t,m)<start);
+    const missingRecord=editionRecords(t).some(r=>r.date<start&&!(t.type==='AFF_CUP'&&r.date<'2026-07-01')&&!matches.some(m=>m.played&&m.fixtureDate===r.date&&
+      (m.homeId===r.home&&m.awayId===r.away||m.homeId===r.away&&m.awayId===r.home)));
+    return missing||missingRecord?{...t,historicalIncomplete:true as const}:t;
+  });
+  return {...state,world:{...state.world,ongoingTournaments}};
+
 }

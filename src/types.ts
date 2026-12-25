@@ -595,6 +595,8 @@ export interface QualificationRoute {
 }
 
 export interface Tournament {
+  // Combined historical starts never resolve missing historical results by simulation.
+  historicalIncomplete?: true;
   editionId?: string;
   ruleVersion?: number;
   editionNote?: string;

@@ -12,7 +12,7 @@ export function changeCombined(t:Timeline,action:CombinedAction):Timeline {
     const {date,reserve,realRosters}=action;
     check(validDate(date) && date>=t.start && date<=lastCombinedDate && catalogueForDate(date)===t.start,
       'Choose a date supported by the club catalogue.');
-    let ready=change(t,{type:'begin',reserve,realRosters});
+    let ready=change(t,{type:'begin',reserve,realRosters,historicalCutoff:date});
     if(date>t.start)ready=change(ready,{type:'advance',through:day(date,-1)});
     const national=startCombinedNational(t.start,date,t.seed);
     validateTimeline(national.world);

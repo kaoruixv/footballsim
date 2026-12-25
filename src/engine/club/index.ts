@@ -110,6 +110,7 @@ function build(input: Inputs,play=playMatch): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
+  if(options.historicalCutoff){validDate(options.historicalCutoff);check(options.historicalCutoff>=start,'Invalid historical cutoff')}
   const packs = input.packs.slice().sort((a, b) => a.competition < b.competition ? -1 : 1)
   check(start === '2026-01-01' || start === '2026-07-01', 'Unsupported historical start')
   validDate(date)
@@ -320,7 +321,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       return next
     }
     const f = e.fixtures.find(g => g.id === command.match)
-    check(f?.counts, 'Unknown or annulled match')
+    check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
     check(!f.firstLeg || e.fixtures.some(first => first.id === f.firstLeg && first.score), 'Play the first leg first')
     const key = matchKey(e, f.id)
     if (command.type === 'edit') {
@@ -337,7 +338,7 @@ export function apply(state: State, command: Command, settings: Settings = state
         }
       }
     } else {
-      check(command.type === 'simulate' && !f.score, 'Expected unplayed match')
+      check(command.type === 'simulate' && !f.score && !f.historicalUnknown, 'Expected a playable unplayed match')
       if(options.eloPolicy){
         // Playing a future match in a seasonal timeline advances the whole
         // shared date through that game, rather than pre-playing a future epoch.
