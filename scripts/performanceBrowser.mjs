@@ -24,6 +24,7 @@ try {
     const click=name=>p.getByRole('button',{name,exact:true}).first().click();
     await p.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill('2022');
     await click('Launch 2022 Simulation');
+    await p.getByRole('button',{name:'World Map',exact:true}).first().waitFor();
     await p.keyboard.press('Escape');
     const session=await p.context().newCDPSession(p);
     const heap=[];

@@ -192,9 +192,14 @@ export function useTimeline(onOpen:()=>void,exportMarkdown:()=>void,simulating=f
       if(changing.current)return false;
       changing.current=true;
       setBusy('Loading national squads…');
-      try{await prepareSelections();setState(next);return true}
+      try{await prepareSelections()}
       catch{setRecovery({reason:'Could not load national squads. Check your connection and launch again.'});setMenu(true);return false}
       finally{changing.current=false;setBusy('')}
+      // setState rejects writes during a session change. Publish only after
+      // releasing that lock, and only into the store that requested launch.
+      if(store!==storeRef.current)return false;
+      setState(next);
+      return true;
     }
     try{await startSeparate(next);return true}
     catch(e){setRecovery({reason:message(e)});setMenu(true);return false}

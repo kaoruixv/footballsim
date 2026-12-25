@@ -17,7 +17,7 @@ try{
  await p.goto('http://127.0.0.1:'+port+'/')
  await p.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill('2026')
  await click('Launch 2026 Simulation')
- await p.locator('dialog[open]').first().waitFor()
+ await p.getByRole('dialog',{name:'FIFA World Cup format'}).waitFor()
  for(const d of await p.locator('dialog[open]').all())await p.keyboard.press('Escape')
  if(qualifier)await click(/^Start 2026 (Historical )?Qualifiers$/)
  await click(/World Rankings/)
