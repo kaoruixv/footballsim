@@ -1,3 +1,4 @@
+import {CompetitionLogo} from './CompetitionLogo';
 import {careerEditions,resultScope} from '../engine/timelineStats';
 import React, { useMemo, useState } from 'react';
 import { Archive, Trophy, Search, Eye, Award, Sparkles, Calendar, Users, Swords } from 'lucide-react';
@@ -381,7 +382,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="mt-2 text-sm font-extrabold text-heading">{t.name}</h3>
+                    <h3 className="mt-2 text-sm font-extrabold text-heading"><CompetitionLogo code={t.type} size={22}/>{t.name}</h3>
 
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
                       <span>{hostIds.length > 1 ? 'Co-Hosts:' : 'Host:'}</span>

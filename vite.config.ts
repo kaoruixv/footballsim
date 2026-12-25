@@ -6,7 +6,7 @@ import release from './src/club/release.json'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-const publicAssets = ['THIRD-PARTY-NOTICES.txt', 'boundaries', 'flags', 'national-rosters.txt']
+const publicAssets = ['THIRD-PARTY-NOTICES.txt', 'boundaries', 'competition-logos', 'flags', 'national-rosters.txt']
 
 const clubs = 'clubs/' + release.version
 const data = fileURLToPath(new URL('club-data/' + release.version, import.meta.url))

@@ -43,7 +43,7 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
         rows:computeGroupStandings(group,world.nations,t.year,t.type,zone?.confederation)
           .map(({nationId,played,gd,points})=>({nationId,played,gd,points})),
       })),
-      id:t.id,name:t.name,status:t.status,championId:t.championId,
+      id:t.id,type:t.type,name:t.name,status:t.status,championId:t.championId,
       dates:dates.sort((a,b)=>a.date.localeCompare(b.date)||a.match.id.localeCompare(b.match.id)),
     };
   });
