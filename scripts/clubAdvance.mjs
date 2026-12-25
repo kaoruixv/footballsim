@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 
+const policy=process.argv[2]??'half-year-v1'
+const through=process.argv[3]??'2035-07-01'
+assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4'].includes(policy))
+assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
 const requests=[]
@@ -27,7 +31,7 @@ try{
   }
   const open=async(start,settings,seed)=>{
     const packs=await db.load(start,settings)
-    const initial=saves.create('Domestic QA',start,packs,settings,seed,'half-year-v1')
+    const initial=saves.create('Domestic QA',start,packs,settings,seed,policy)
     return saves.startSimulation(initial,db,true)
   }
   const count=list=>new Set(list).size
@@ -99,7 +103,7 @@ try{
     t=run(t,{...first,type:'simulateCompetition'})
     t=run(t,{type:'simulateCompetition',competition:'UEFA.co',season:first.season})
     const allocations=new Set()
-    while(t.date<'2035-07-01'){
+    while(t.date<through){
       const before=performance.now()
       t=run(t,command())
       const s=state(t),year=parseInt(t.date)
@@ -110,7 +114,7 @@ try{
       allocations.add(baseline.map(host=>awards.filter(a=>a.association===host).length).join(','))
       const finished=s.editions.filter(e=>e.coefficients)
       assert.equal(finished.length,year-parseInt(first.season))
-      assert.equal(s.ratingHistory.length,(year-2026)*2+Number(start.endsWith('01-01')))
+      assert.equal(s.ratingHistory.length,(year-2026)*2+Number(start.endsWith('01-01'))+Number(policy!=='half-year-v1'))
       assert.equal(count(s.ratingHistory.map(r=>r.date)),s.ratingHistory.length)
       assert.equal(s.editions.find(e=>e.competition===competition&&e.season===first.season).fixtures.find(m=>m.id===f.id).score.hg,9)
       assert.throws(()=>run(t,first),/already advanced/)
