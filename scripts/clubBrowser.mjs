@@ -52,12 +52,13 @@ try {
     if(width===360){
       // Generated cups are included here, alongside the packaged catalogue.
       const more=p.getByRole('button',{name:/^Show more competitions/});
-      for(const [start,count] of [['2026-07-01',223],['2026-01-01',280]]){
+      for(const [start,count,logoCount] of [['2026-07-01',246,224],['2026-01-01',302,280]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         while(await more.count())await more.click();
         const rows=p.locator('.competition-pick .competition-logo');
-        assert.equal(await rows.count(),count);
+        assert.equal(await p.locator('.competition-pick').count(),count);
+        assert.equal(await rows.count(),logoCount);
         await rows.evaluateAll(images=>Promise.all(images.map(img=>{
           img.loading='eager';
           return img.decode();
