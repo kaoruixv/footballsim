@@ -18,6 +18,18 @@ try {
     old.ssrLoadModule('/src/engine/simulator.ts'),old.ssrLoadModule('/src/engine/timelineCommands.ts'),
     current.ssrLoadModule('/src/engine/timelineCommands.ts')
   ]);
+  let redacted=0;
+  function verifyResult(tournament,original){
+    const game=sim.getAllTournamentMatches(tournament).find(m=>m.id===original.id);
+    assert(game);
+    if(!game.legacyDetailsUnavailable)return assert.deepEqual(game,original);
+    redacted++;
+    for(const key of ['stage','matchYear','fixtureDate','homeId','awayId','homeScore','awayScore','homePen','awayPen','winnerId','played','extraTime','eloChange'])
+      assert.deepEqual(game[key],original[key],original.id+' '+key);
+    assert(!game.sheets&&!game.cards?.length&&!game.shootout?.length&&!game.penalties?.length);
+    assert(!game.stats||game.stats.teamOnly&&!game.stats.manOfTheMatch&&!game.stats.lineups);
+    assert(game.goals.every(g=>g.teamOnly&&!g.scorerName&&!g.assistName));
+  }
   for(const year of [1934,2026]){
     const started=oldCtx.startTimeline(()=>{
       const state=oldWorld.createCustomYearState(year);
@@ -28,7 +40,9 @@ try {
     const partial=JSON.parse(JSON.stringify(oldCommands.applyFixture(started,{mode:'group',zone,group:0}).state));
     const playedQualifiers=oldSim.getAllTournamentMatches(partial.activeTournament).filter(m=>m.played&&m.stage==='QUAL');
     assert(playedQualifiers.length>0,year+' old partially played qualifier fixture');
-    const restored=normalizeTimelineState(structuredClone(partial));
+    const backup=JSON.stringify(partial);
+    const restored=normalizeTimelineState(partial);
+    assert.equal(JSON.stringify(partial),backup);
     validateTimeline(restored);
     const result=newCommands.applyFixture(restored,{mode:'instant'}).state.activeTournament;
     const second=newCommands.applyFixture(structuredClone(restored),{mode:'instant'}).state;
@@ -38,8 +52,8 @@ try {
     assert.equal(result.useRecordedFinals,false);
     assert.doesNotMatch(result.finalsDrawMethodLabel,/Historical finals|Historical knockout/i);
     for(const match of playedQualifiers)
-      assert.deepEqual(sim.getAllTournamentMatches(result).find(m=>m.id===match.id),match,year+' already played qualifier '+match.id);
-    console.log(year+' standalone legacy qualifiers: '+playedQualifiers.length+' existing matches unchanged, current finals policy applied.');
+      verifyResult(result,match);
+    console.log(year+' standalone legacy qualifiers: '+playedQualifiers.length+' existing results retained, current finals policy applied.');
   }
 
   const legacy=oldCtx.startTimeline(()=>oldWorld.createCustomYearState(2024),124);
@@ -55,18 +69,26 @@ try {
   validateTimeline(JSON.parse(JSON.stringify(completed)));
   const prior=oldSim.getAllTournamentMatches(before.activeTournament).filter(m=>m.played);
   assert(prior.some(m=>m.sheets?.france));
-  for(const game of prior)assert.deepEqual(sim.getAllTournamentMatches(completed.activeTournament).find(m=>m.id===game.id),game);
-  console.log('Managed EURO upgrade retained',prior.length,'played fixtures and their team sheets.');
+  for(const game of prior)verifyResult(completed.activeTournament,game);
+  console.log('Managed EURO upgrade retained',prior.length,'results. Legacy reports unavailable across all upgrades',redacted);
+  if(process.argv[3]==='--expect-intact')assert.equal(redacted,0);
+  else assert(redacted>0);
   const {build}=await load(old,'workshop/presets');
   const {snapshot}=await load(old,'workshop/sources');
   const {simulate}=await load(old,'workshop/simulate');
   const workshop=await load(current,'workshop/simulate');
   const definition=build('league',['n:france','n:italy','n:spain','n:england'],'2024-06-01','Replay');
   const archived=simulate(definition,snapshot(definition,legacy));
-  assert.equal(JSON.stringify(workshop.simulate(archived.template,archived.initial)),JSON.stringify(archived));
+  const backup=JSON.stringify(archived);
+  const updated=workshop.simulate(archived.template,archived.initial);
+  assert.deepEqual(updated,workshop.simulate(archived.template,structuredClone(archived.initial)));
+  assert.equal(JSON.stringify(archived),backup);
+  for(const result of updated.results)for(const game of result.games)
+    for(const app of Object.values(game.players?.lineups??{}).flat())
+      assert(!app.generated&&!/^(gen_|db_)|\/cover\//.test(app.playerId));
   const {assertShape}=await load(current,'workshop/schema');
   const foreign=structuredClone(definition);
   foreign.teams[0].id='c:private';
   assert.throws(()=>assertShape(foreign),/national teams/);
-  console.log('Managed Workshop archive replayed exactly.');
+  console.log('Managed Workshop resimulation deterministic. Original archive unchanged.');
 } finally {await Promise.all([old.close(),current.close()])}

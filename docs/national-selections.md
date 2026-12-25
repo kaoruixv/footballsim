@@ -228,8 +228,10 @@ The game uses verified senior careers first. Supplemental records favor the near
 
 Olympic squads through 1988 can supplement short senior squads. Youth World Cup lists supply Olympic candidates only, with a known birth date, from the recorded edition through five years later. Olympic age, amateur and overage rules still apply. The game simulates starting places, roles, fitness and ratings. A lineup shows a scenario selection. It does not establish a cap or reproduce a specific historical match.
 
-Through 2030 each side needs one eligible goalkeeper and ten distinct outfield players. When only one side qualifies, that team keeps its lineup and player credits. The short side keeps its team score. Generated players become eligible in 2031.
+Through 2030 both teams need an eligible goalkeeper and ten distinct outfield players in a supported formation. A short bench is allowed. If either team lacks a legal XI, the match records a team-only result with no individual credits. Age-restricted selections require a verified birth date. Senior selections can use verified identities with unknown dates where age is unrestricted. Selections for 2027–30 are projections. Generated players become eligible in 2031.
 
 ## Additional evidence register
 
 The [national roster register](../public/national-rosters.txt) lists the additional sources by association and year.
+
+The [supplemental index](national-supplement.csv) links player IDs to the association and observation years in that register. Multiple pages can cover a season. The birth reference column supplies separate evidence for dates added to existing tournament rows. The [additional date index](national-birth-evidence.csv) lists dates applied at lookup time.

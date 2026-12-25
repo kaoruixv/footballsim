@@ -46,3 +46,22 @@ for link in links:
     assert datetime.date.fromisoformat(link['birth']).isoformat()==link['birth']
     assert 'https://' in link['references']
 print(len(links),'additional birth dates linked to the original player and sources')
+
+# Join supplemental rows to the public association/year source register.
+register=Path('public/national-rosters.txt').read_text().split('nation,year,url\n',1)[1]
+references={(r[0],r[1]) for r in csv.reader(register.splitlines()) if len(r)==3 and r[2].startswith('https://')}
+supplement={}
+for row in csv.DictReader(open('docs/national-supplement.csv')):
+    i=row['id']
+    assert i not in supplement and records[i]['nation']==row['association'],i
+    supplement[i]=row
+    assert row['observations'] or row['birthReference']
+    if row['birthReference']:
+        assert row['birthReference'].startswith('https://') and records[i]['birth']!='-',i
+    if row['observations']:
+        for year in row['observations'].split('|'):
+            assert year in records[i]['years'].split('|') and (row['association'],year) in references,i
+for i in records:
+    if re.match(r'^(ns\d+_|rg_|pr_|rs_|cs_|eaXI_)',i):
+        assert i in supplement,i
+print(len(supplement),'supplemental records linked to annual sources or birth references')

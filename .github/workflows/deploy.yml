@@ -54,6 +54,14 @@ jobs:
       - run: npm run test:engine
       - run: npm run test:editions
       - run: npm run test:tactics
+      - name: Check legacy saves against public 0.8.3
+        run: |
+          prior=dbb5accdd74d3a5db13a4c86ce1e540394df4a0b
+          git fetch --depth=1 origin "$prior"
+          mkdir "$RUNNER_TEMP/legacy"
+          git archive "$prior" | tar -x -C "$RUNNER_TEMP/legacy"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/legacy/node_modules"
+          npm run test:upgrade -- "$RUNNER_TEMP/legacy"
       - run: npm run test:national:resume
       - run: node scripts/nationalImports.mjs
       - run: node scripts/sonRegression.mjs
