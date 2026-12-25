@@ -42,7 +42,18 @@ try{
   const before=audit(state);
   state=apply(state,{type:'advance',through:later});
   const after=audit(state);
-  assert(after.simulated>0);
+  if(anchor==='2026-01-01'){
+    // The June cutoff leaves the 2025/26 titleholders unresolved. July
+    // cannot draw from provisional results. Check the same calendar with
+    // January's future matches playable as a positive control.
+    const opening=s=>s.editions.filter(e=>e.competition.startsWith('UEFA.')&&e.season==='2026-27');
+    assert.equal(opening(state).length,3);
+    assert(opening(state).every(e=>!e.fixtures.length&&!e.entries));
+    const playable=apply(create(selected,42,settings,{reserve,historicalCutoff:anchor}),
+      {type:'advance',through:later});
+    assert.equal(opening(playable).length,3);
+    assert(opening(playable).every(e=>e.fixtures.some(f=>f.source==='simulated')));
+  }else assert(after.simulated>0);
   assert.equal(before.historical,after.historical);
   console.log(JSON.stringify({anchor,cutoff,validatedPacks:packs.length,selected:selected.length,before,after}));
  }

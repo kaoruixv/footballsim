@@ -83,14 +83,14 @@ export function domesticAccess(routes: Access, prior: Map<string, Edition>, club
 
 // Resolve the last Conference place before the domestic season ends. If
 // there is no cup draw, reserve the corresponding spot for the next team.
-export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>, year: number) {
+export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>, year: number, planFor?:(host:string)=>{slots:string[],league:string[]}) {
   for (const [host, fieldSize] of [['NED', 4], ['DEN', 2]] as const) {
     const league = leagues.get(host + '.1')
     if (!league?.complete || !league.table) continue
     const cup = leagues.get(host + '.Cup')
-    const plan = allocations[host]
+    const plan = planFor?.(host) ?? allocations[host]
     const ranked = league.table.map(r => r.club)
-    const pool = ranked.slice(plan.champions.length)
+    const pool = ranked.slice('slots' in plan ? plan.slots.length : plan.champions.length)
     const reserved = cup?.champion && pool.includes(cup.champion) ? cup.champion :
       !cup?.champion || ranked.includes(cup.champion) ? pool[0] : undefined
     const open = pool.filter(id => id !== reserved).slice(plan.league.length - 1)

@@ -6,6 +6,8 @@ export function SeasonActions({edition,act}:{edition:Edition;act:(command:Comman
   const [selection,select]=useState('')
   const group=rounds.find(r=>JSON.stringify(r)===selection)??rounds[0]
   return <div className="flex flex-wrap items-center gap-2 p-3">
+    {competition.startsWith('UEFA.') && edition.entries && !edition.field &&
+      <button className="fm-btn" onClick={()=>act({type:'simulateQualifying',competition,season})}>Play all UEFA qualifying</button>}
     {group?<><select aria-label="Competition round" className="fm-control min-w-0 max-w-full"
       value={JSON.stringify(group)} onChange={event=>select(event.target.value)}>
       {rounds.map(r=><option key={JSON.stringify(r)} value={JSON.stringify(r)}>
