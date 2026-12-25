@@ -61,3 +61,7 @@ Chromium desktop initial JS gzip stayed at 1,269,867 bytes. Median of three cold
 | Jul 2026 | 567.6 → 481.3 | 118.0 → 41.9 | 2,483 → 2,248 | 10,305 → 8,953 |
 
 One fresh process per build and start using node --expose-gc ../qa-c66-memory/long.mjs YYYY-MM-DD from each checkout. The scripts/clubAdvance.mjs sequence edits an ENG.1 match, finishes England and Conference League, then advances season by season. During final validation retain the last Calendar.open fixture, booked and fixed indexes. Measure heapUsed after two GCs, clear those indexes in the probe only and repeat to estimate their contribution. Season-end RSS samples exclude between-season spikes. SHA-256 over serialized editions and rating history matched per start across builds in both scenarios.
+
+## Integrated club simulation initialization (2026-12-25)
+- Reproduce with `node scripts/clubEloBegin.mjs` in the RC. Ten edited/forked ENG.1/ENG.2 starts (five seeds each Jan/Jul 2026); actual local packs and roster metadata with file-backed fetch.
+- Direct pre-change prepare + begin: 22–48 ms; worker-payload structured-clone + begin and return clone: 26–51 ms. Logs `../club-elo-table-begin.log` and `../club-elo-table-begin-after.log`. This is not browser wall-clock or peak-memory evidence; no speedup claimed. The worker keeps synchronous projection off the UI thread. Actual IndexedDB/Chrome cold-start timing remains a host release gate. Replay equality and pre-start edit preservation asserted.
