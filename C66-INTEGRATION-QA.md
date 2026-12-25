@@ -1,6 +1,14 @@
 # C6.5–C6.6 integration QA · 25 December 2026
 
-**Browser QA passed on 1.3.0 candidate 1029e2f9**, branch `codex/c66-browser-qa`. The earlier engine and 2035 results below were measured on f0308b3c. No push or deployment.
+## Memory integration · 425a907e89ecdcb16e4fd08da248c0d5830abc15
+
+Applied 67479be7fc9337fac3e4f4b8cdc8b6fed2c61a01 on codex/c66-memory-rc. Only club calendar and engine index code changed. Local rollback 5024601d, pre-release main 3bb4dd7f. Version remains 1.3.0. Earlier sections below retain their original revision scope.
+
+- Local work/qa-c66-memory/status recorded 26 successful commands covering build, release, international engine, editions, historical sources, tactics, replay, legacy saves, upgrades, timelines, club UI, domestic and UEFA competition rules. Advancement checked 136,404 matches with zero errors. National matrix covered 9,379 years and 1,526,591 checks.
+- National batch status verified 170/170 receipts, 5,901,153 fixtures, 1,527,864 team-only records and zero failures.
+- January and July 2026 starts through July 2035 preserved 11,808 and 3,376 historical results and simulated 585,679 and 447,079 matches respectively. Observed 10 and 9 distinct association allocation patterns. Tests included manual edits, independent competitions, stale commands, movement, qualification and Elo checkpoints. See [PERFORMANCE.md](PERFORMANCE.md) for comparisons and limitations.
+- Host browser-mjs8ur passed build and 11/11 suites covering club UI, club saves, both shared-calendar scopes, international, national, timelines, Workshop, worker, mobile and performance. Mobile coverage used browser emulation. Physical-device storage pressure remains untested.
+
 
 ## Provenance and rollback
 
@@ -84,7 +92,7 @@ The host runner recorded a successful production build and **11/11 suites passed
 - Club checks covered 320, 360, 390, 1280 and 1440 CSS pixels across suites. Interrupted season projection, reload and retry passed.
 - Shared calendars advanced and reopened at 320 and 1280 px with 70 selected competitions, linked background leagues and all three UEFA pathways. Workshop replay preserved source stores.
 - Mobile JSON import, reload, export and replay passed. Cold start median was 151 ms with 1,269,867 gzipped JS bytes. See PERFORMANCE.md.
-- The host results supersede the earlier sandbox launch failures for this revision. Physical-phone storage pressure remains untested. The separate memory optimization 67479be7 is outside this candidate. Repeat affected QA if it is incorporated.
+- The host results supersede the earlier sandbox launch failures for this revision. Physical-phone storage pressure remains untested. The memory follow-up above supersedes this candidate.
 
 ## Reproduction
 

@@ -25,8 +25,8 @@ Keep one current entry per workstream; replace stale entries instead of growing 
 
 Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not infer current branch status from old documentation.
 
-## C6 browser QA · 2026-12-25
+## C6 memory integration · 2026-12-25
 
-- Verified 1.3.0 candidate 1029e2f9 on codex/c66-browser-qa after launch fix e708867e. Guidelines 514dd999 applied via equivalent 0aa2b817.
-- Host run work/qa-c66/browser-wx40Q6 passed the build and all 11 browser suites. See [C66-INTEGRATION-QA.md](C66-INTEGRATION-QA.md) and PERFORMANCE.md.
-- No browser failures outstanding on that revision. Physical-device storage pressure remains untested. Separate memory change 67479be7 requires its own validation if integrated. No publication.
+- Verified 425a907e on codex/c66-memory-rc. Ported 67479be7 to 5024601d, the documented 1029e2f9 build. Guidelines 514dd999 were applied via equivalent 0aa2b817.
+- All 26 local checks, 11 browser suites and 170 historical batches passed. See [C66-INTEGRATION-QA.md](C66-INTEGRATION-QA.md) and [PERFORMANCE.md](PERFORMANCE.md). Both 2035 replays matched. Live heap fell 15–18%. Short-run maxRSS increased.
+- Deployment requested. Connector write denied (403), sandbox Git DNS unavailable. Verify main and Pages after host push. Physical-device storage pressure remains untested.
