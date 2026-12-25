@@ -59,7 +59,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
-  const coefficients=useMemo(()=>tab==='Overview'||tab==='Table'||tab==='Clubs'?coefficientView(packs,simulation?.state):undefined,[packs,simulation,tab]);
+  const coefficients=useMemo(()=>tab==='Overview'||tab==='Table'||tab==='Clubs'||tab==='History'?coefficientView(packs,simulation?.state):undefined,[packs,simulation,tab]);
   const results=useMemo(()=>current.fixtures.reduce((n,f)=>n+Number(!!f.score),0),[current]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
@@ -152,7 +152,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,l
       {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
       {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
-      {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
+      {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>}
     </>}
     </div>
@@ -227,7 +227,7 @@ function ClubStats({edition:e}:{edition:Edition}){
   return <div className="p-3"><p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals; unavailable historical data excluded.</p>{rows.length?<div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['Player','Club','Apps','Goals','Assists'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td><td><span className="flex items-center gap-1"><Crest club={r.club}/>{r.club.name}</span></td><td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td></tr>)}</tbody></table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}</div>;
 }
 
-function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:boolean}) {
+function History({editions,act,detailed,pack,packs,state,coefficients}:{editions:Edition[];act:Act;detailed:boolean;pack:Pack;packs:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [selected,setSelected]=useState('');
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
   return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
@@ -235,7 +235,7 @@ function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:bo
       <CompetitionLogo code={e.competition} size={20}/>{e.season} {e.champion && <><Crest club={e.clubs[e.champion]}/>{e.clubs[e.champion]?.name}</>}</button>
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
-      <Table edition={e}/>
+      <Table edition={e} pack={pack} packs={packs} state={state} coefficients={coefficients}/>
       <Matches edition={e} detailed={detailed} playable={false} act={action=>{
         if(action.type==='edit') act({...action,season:e.season});
       }}/>

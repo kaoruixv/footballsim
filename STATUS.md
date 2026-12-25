@@ -60,3 +60,7 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 - Branch `codex/release-131-integrated`; merged combined full modes `a340863d` (host receipt: 25/25 PASS, ../qa-club-elo-table/browser-WCCPU5/summary.txt) with Settings/developer-mode 1.3.1 `bc660e12`. Both source branches unchanged. Remote main verified at ancestor `149bdb60`.
 - Full national interface, domestic cup routes, linked UEFA competitions, club settings, hidden club Elo and local-only developer inspector retained. Duplicate league names are disambiguated by competition code. Version 1.3.1.
 - Full integrated runner (26 gates, adds club SSR UI regression) required; run without --resume. See root STATUS.md for exact candidate and actual QA receipt. No deployment performed.
+
+## Completed-table INF badges · 2026-12-25
+- Base `2f9a3874` on `codex/release-131-v6-reserves`. Keep ordinary European and promotion/relegation zones visible as provisional when a league is complete but linked competitions/exchanges are pending. Actual UEFA entries override stale league nominations; archive tables use the same context. No simulation or save changes.
+- Table-insights regression, SSR club UI, build and public package passed; browser UI blocked before launch by localhost EPERM (logs /tmp/club-label-*.log). Added table-insights regression to host gate (31 checks). Full release gate still required; not deployed.

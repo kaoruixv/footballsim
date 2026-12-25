@@ -124,18 +124,24 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const list=marks.get(id)??[]
     if(!list.some(x=>x.kind===m.kind)){list.push(m);marks.set(id,list)}
   }
+  const year=seasonYear(e.season)
+  const finalAccess=!!state?.editions.some(x=>x.competition.startsWith('UEFA.')&&seasonYear(x.season)===year+1&&x.entries)
   if(e.champion)put(e.champion,{label:'C',title:'Champion',kind:'champion'})
   for(const m of e.movements){
-    if(m.kind==='qualification')put(m.club,europeanMark(m.target,!!state?.options.domesticPolicy&&!state.editions.some(x=>x.competition===m.target&&seasonYear(x.season)===seasonYear(e.season)+1&&x.entries)))
-    else put(m.club,{label:m.kind==='promotion'?'P':'R',title:m.kind==='promotion'?'Promoted':'Relegated',kind:m.kind==='promotion'?'up':'down'})
+    if(m.kind==='qualification'){
+      // Actual entry lists supersede domestic nominations, including cup and EPS adjustments.
+      if(!finalAccess||pack?.tier!==1)put(m.club,europeanMark(m.target,!!state?.options.domesticPolicy&&!state.editions.some(x=>x.competition===m.target&&seasonYear(x.season)===year+1&&x.entries)))
+    }else put(m.club,{label:m.kind==='promotion'?'P':'R',title:m.kind==='promotion'?'Promoted':'Relegated',kind:m.kind==='promotion'?'up':'down'})
   }
   if(!pack||pack.tier===null||!e.table?.length)return marks
-  const year=seasonYear(e.season)
-  if(state&&e.complete&&state.options.domesticPolicy&&pack.tier===1){
+  if(state&&(finalAccess||e.complete&&state.options.domesticPolicy)&&pack.tier===1){
     for(const q of qualifiedClubs(state,year+1))if(e.clubs[q.club])
       put(q.club,{...europeanMark(q.competition,q.stage==='domestic'),title:q.stage==='domestic'?'Domestic nomination, pending final UEFA access':'Confirmed UEFA entry'})
   }
-  if(pack.tier===1&&!e.movements.some(m=>m.kind==='qualification')&&!e.complete){
+  const hasEuropean=[...marks.values()].some(list=>list.some(m=>m.kind==='ucl'||m.kind==='uel'||m.kind==='uecl'))
+  // A completed league may still be waiting for cups, UEFA access or the
+  // lower division. Do not erase its provisional zones while those settle.
+  if(pack.tier===1&&!hasEuropean&&!finalAccess){
     const host=e.competition.split('.')[0]
     const access=accessView(history,year+1,state).find(a=>a.host===host)
     if(access&&host!=='LIE'){
@@ -151,16 +157,16 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   }
   // For ordinary loaded promotion boundaries, show the provisional zones.
   // Complex regional/administrative exchanges are marked only on settlement.
-  if(!e.complete&&!e.movements.some(m=>m.kind==='relegation'||m.kind==='promotion')){
+  if(!e.movements.some(m=>m.kind==='relegation')||!e.movements.some(m=>m.kind==='promotion')){
     const rules=leagueRulesFor(state?.start??pack.start,year,state?.options??{domesticVersion:defaultDomesticVersion})
     const available=state?packs.map(p=>p.competition):Object.keys(rules)
     const feeders=available.filter(code=>rules[code]?.promotion?.to===e.competition)
     const simple=(r:typeof rules[string]['promotion'])=>r&&!r.combined&&!r.challenge&&!r.challenges&&!r.includeIncumbent&&!r.expansion&&!r.periods
     const route=rules[e.competition]?.promotion
-    if(simple(route)&&available.includes(route!.to)){
+    if(!e.movements.some(m=>m.kind==='promotion')&&simple(route)&&available.includes(route!.to)){
       e.table.filter(r=>!state||!reserveRulesEnabled(state.options)||reserveTierAllowed(e.clubs[r.club],route!.to,state.options)).slice(0,route!.automatic).forEach(r=>put(r.club,{label:'P',title:'Provisional automatic promotion position',kind:'up',provisional:true}))
     }
-    if(feeders.length===1&&simple(rules[feeders[0]]?.promotion)){
+    if(!e.movements.some(m=>m.kind==='relegation')&&feeders.length===1&&simple(rules[feeders[0]]?.promotion)){
       const r=rules[feeders[0]].promotion!
       const count=r.automatic+Number(!!r.playoff)
       if(count>0)e.table.slice(-count).forEach(row=>put(row.club,{label:'R',title:'Provisional relegation position',kind:'down',provisional:true}))

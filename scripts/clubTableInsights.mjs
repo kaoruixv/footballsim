@@ -25,6 +25,17 @@ try{
  assert.equal([...marks.values()].flat().filter(m=>m.label==='UCL').length,2)
  assert.equal([...marks.values()].flat().filter(m=>m.label==='R').length,3)
  assert(marks.get(e.table[0].club).some(m=>m.label==='UCL'&&m.provisional))
+ // Finished league with no linked cup or feeder settlement still shows its zones.
+ const pending=tableMarks({...e,season:'2031-32',complete:true,champion:e.table[0].club},pack,[pack],history)
+ assert.equal([...pending.values()].flat().filter(m=>m.label==='UCL').length,2)
+ assert.equal([...pending.values()].flat().filter(m=>m.label==='R').length,3)
+ assert(pending.get(e.table[0].club).some(m=>m.label==='UCL'&&m.provisional))
+ assert(pending.get(e.table.at(-1).club).some(m=>m.label==='R'&&m.provisional))
+ // The actual entry list overrides an old nomination, including an upgraded EPS slot.
+ const winner=e.table[0].club
+ const accessState={start:'2026-01-01',options:{domesticPolicy:'season'},editions:[{competition:'UEFA.cl',season:'2032-33',entries:{'cl.direct':[winner]},clubs:e.clubs}]}
+ const actual=tableMarks({...e,season:'2031-32',complete:true,movements:[{club:winner,kind:'qualification',target:'UEFA.el'}]},pack,[pack],history,accessState)
+ assert.deepEqual(actual.get(winner).filter(m=>['UCL','UEL','UECL'].includes(m.label)).map(m=>[m.label,!!m.provisional]),[['UCL',false]])
  const c=e.table.at(-1).club
  const confirmed=tableMarks({...e,complete:true,movements:[{club:c,kind:'relegation',target:'ENG.2'}]},pack,[pack],history)
  assert.equal(confirmed.get(c)[0].label,'R')
