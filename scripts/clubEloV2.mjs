@@ -10,20 +10,28 @@ try {
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
   const seed=402
+  const policy=process.argv[2]??'half-year-v2'
+  const v3=policy==='half-year-v3'
   for(const start of ['2026-01-01','2026-07-01']){
     const settings={'ENG.1':'background','ENG.2':'background','ENG.5':'background','SCO.3':'background','SCO.4':'background'}
     Object.assign(settings,requiredBackground(settings,start))
     const packs=await Promise.all(Object.keys(settings).map(async code=>validatePack(JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/core/'+code+'.json',import.meta.url))),start,code)))
     const before=JSON.stringify(packs)
-    const fresh=create(packs,seed,settings,{eloPolicy:'half-year-v2'})
+    const fresh=create(packs,seed,settings,{eloPolicy:policy})
     assert.equal(fresh.ratingHistory.length,1)
     assert.equal(fresh.ratingHistory[0].date,start)
+    const spurs=Object.values(current(fresh,'ENG.1').clubs).find(c=>c.name==='Tottenham Hotspur FC')
+    const forest=Object.values(current(fresh,'ENG.1').clubs).find(c=>c.name==='Nottingham Forest FC')
+    assert.equal(fresh.ratingHistory[0].changes[spurs.id].before,start.endsWith('01-01')?1840:v3?1830:1814)
+    assert.equal(fresh.ratingHistory[0].changes[forest.id].before,start.endsWith('01-01')?1772:1816)
+    assert(Math.abs(fresh.ratingHistory[0].changes[spurs.id].after-fresh.ratingHistory[0].changes[spurs.id].before)<=(v3?40:12))
+    assert.equal(fresh.options.chaos,v3?55:undefined)
     const arsenal=Object.values(current(fresh,'ENG.1').clubs).find(c=>c.name==='Arsenal FC')
     assert.equal(calibratedRating(arsenal.id,start),start.endsWith('01-01')?2013:2017)
     assert.equal(fresh.ratingHistory[0].changes[arsenal.id].before,calibratedRating(arsenal.id,start))
     assert.equal(ratingLookup(fresh.ratingHistory)(arsenal,start),fresh.ratingHistory[0].changes[arsenal.id].after)
-    assert.deepEqual(create(packs,seed,settings,{eloPolicy:'half-year-v2'}),fresh)
-    assert.notDeepEqual(create(packs,seed+1,settings,{eloPolicy:'half-year-v2'}).ratingHistory,fresh.ratingHistory)
+    assert.deepEqual(create(packs,seed,settings,{eloPolicy:policy}),fresh)
+    assert.notDeepEqual(create(packs,seed+1,settings,{eloPolicy:policy}).ratingHistory,fresh.ratingHistory)
     assert.equal(JSON.stringify(packs),before)
     const old=create(packs,seed,settings,{eloPolicy:'half-year-v1'})
     assert.equal(old.ratingHistory.length,0)
@@ -31,12 +39,26 @@ try {
     const through=start.endsWith('01-01')?'2026-06-30':'2026-12-31'
     const done=apply(fresh,{type:'advance',through})
     assert.equal(done.ratingHistory.length,2)
+    assert.equal(done.ratingHistory[1].date,start.endsWith('01-01')?'2026-07-01':'2027-01-01')
     assert(done.ratingHistory[1].matches>0)
     assert.deepEqual(settleRatings(done),done.ratingHistory)
     clubEngine.validate(JSON.parse(JSON.stringify(done)),start,settings)
     const half=apply(fresh,{type:'advance',through:start.endsWith('01-01')?'2026-03-31':'2026-09-30'})
     assert.deepEqual(apply(half,{type:'advance',through}),done)
-    const save=saves.create('Elo V2',start,packs,settings,seed,'half-year-v2')
+    if(start==='2026-07-01'&&v3){
+      const edition=current(fresh,'ENG.1')
+      const future=edition.fixtures.find(f=>f.date>='2027-01-01'&&!f.score)
+      assert(future)
+      const manual=apply(fresh,{type:'simulate',competition:'ENG.1',match:future.id})
+      const score=current(manual,'ENG.1').fixtures.find(f=>f.id===future.id).score
+      assert(score)
+      const advanced=apply(manual,{type:'advance',through:'2026-12-31'})
+      assert.equal(advanced.ratingHistory.at(-1).date,'2027-01-01')
+      assert.deepEqual(current(advanced,'ENG.1').fixtures.find(f=>f.id===future.id).score,score)
+      clubEngine.validate(JSON.parse(JSON.stringify(advanced)),start,settings)
+      console.log('January settlement preserves an explicitly simulated future result')
+    }
+    const save=saves.create('Elo V2',start,packs,settings,seed,policy)
     const stored=saves.storageCopy(saves.change(save,{type:'begin'}))
     saves.validate(structuredClone(stored))
     assert.equal(stored.snapshot.simulation.state.ratingHistory[0].date,start)
@@ -48,7 +70,7 @@ try {
     const settings=Object.fromEntries(['UEFA.cl','UEFA.el','UEFA.co','ENG.1','ENG.2','SWE.1'].map(c=>[c,'background']))
     const packs=await Promise.all(Object.keys(settings).map(c=>fs('core/'+c)))
     const reserve=(await fs('reserve')).clubs
-    const initial=create(packs,1701,settings,{eloPolicy:'half-year-v2',reserve})
+    const initial=create(packs,1701,settings,{eloPolicy:policy,reserve})
     const through=start.endsWith('01-01')?'2026-06-30':'2026-12-31'
     const advanced=apply(initial,{type:'advance',through})
     assert(advanced.ratingHistory.at(-1).matches>0)
@@ -58,7 +80,7 @@ try {
   }
   // Compare identical synthetic match evidence under domestic and European weighting.
   const clubs={a:{id:'a',name:'A',association:'ENG',elo:1500},b:{id:'b',name:'B',association:'ENG',elo:1500}}
-  const make=competition=>({start:'2026-01-01',date:'2026-07-01',seed,options:{eloPolicy:'half-year-v2'},packs:[],settings:{},played:[],edits:{},editions:[{competition,clubs,fixtures:[{home:'a',away:'b',date:'2026-02-01',score:{hg:1,ag:0},counts:true,neutral:true}]}]})
+  const make=competition=>({start:'2026-01-01',date:'2026-07-01',seed,options:{eloPolicy:policy},packs:[],settings:{},played:[],edits:{},editions:[{competition,clubs,fixtures:[{home:'a',away:'b',date:'2026-02-01',score:{hg:1,ag:0},counts:true,neutral:true}]}]})
   const domestic=settleRatings(make('ENG.1'))[1].changes
   const european=settleRatings(make('UEFA.cl'))[1].changes
   assert(european.a.after>domestic.a.after)
@@ -70,7 +92,7 @@ try {
   drift.editions=[{competition:'ENG.1',season:'2025-26',clubs:leagueClubs,table:[{club:'a'},{club:'b'}],fixtures:[]}]
   const ledger=settleRatings(drift)
   const [open,settlement]=ledger
-  const movement=id=>settlement.changes[id].after-open.changes[id].after-ratingSwing(seed,id,settlement.date,26)
+  const movement=id=>settlement.changes[id].after-open.changes[id].after-ratingSwing(seed,id,settlement.date,v3?35:26)
   assert(movement('a')<0&&movement('b')>0)
   assert(Math.abs(movement('a'))<=12&&Math.abs(movement('b'))<=12)
   console.log('League mean drift is bounded and moves clubs in both directions')
@@ -80,7 +102,7 @@ try {
   const pack=validatePack(JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/core/'+code+'.json',import.meta.url))),start,code)
   const champs=[]
   for(let i=1;i<=12;i++){
-    const state=create([pack],i,settings,{eloPolicy:'half-year-v2'})
+    const state=create([pack],i,settings,{eloPolicy:policy})
     const season=current(state,code).season
     const finished=apply(state,{type:'simulateCompetition',competition:code,season})
     champs.push(current(finished,code).clubs[current(finished,code).champion].name)
@@ -88,7 +110,7 @@ try {
   assert(new Set(champs).size>1)
   console.log('12 seeded Premier League champions:',champs.join(', '))
   for(const i of [1,2,3]){
-    const initial=create([pack],i,settings,{eloPolicy:'half-year-v2'})
+    const initial=create([pack],i,settings,{eloPolicy:policy})
     const long=apply(initial,{type:'advance',through:'2031-06-30'})
     console.log('Premier League 2026–31 seed',i,long.editions.filter(e=>e.competition===code&&e.champion).map(e=>e.clubs[e.champion].name).join(', '))
   }

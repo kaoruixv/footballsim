@@ -1,4 +1,4 @@
-import {openingRatingSettlement,ratingSwing} from './eloCalibration'
+import {openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check} from './match'
 
@@ -16,7 +16,7 @@ export function ratingExpectation(home:number,away:number,advantage:number) {
 export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
-  const v2=state.options.eloPolicy==='half-year-v2'
+  const v2=usesCalibratedElo(state.options.eloPolicy)
   const european=v2?new WeakSet<State['editions'][number]['fixtures'][number]>():undefined
   const bases=new Map<string,number>()
   const games=new Map<string,State['editions'][number]['fixtures']>()
@@ -96,7 +96,7 @@ export function settleRatings(state:State):RatingSettlement[] {
         const anchor=Math.sign(gap)*Math.min(5,Math.max(0,Math.abs(gap)-100)*.025)
         const league=targets.get(id)
         const pull=league===undefined?0:Math.max(-12,Math.min(12,(league-after)*.04))
-        after=Math.max(350,Math.min(2400,after+anchor+pull+ratingSwing(state.seed,id,date,26)))
+        after=Math.max(350,Math.min(2400,after+anchor+pull+ratingSwing(state.seed,id,date,state.options.eloPolicy==='half-year-v3'?35:26)))
       }
       after=round(after)
       changes[id]={before,after,played}

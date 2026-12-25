@@ -1,4 +1,4 @@
-import {openingRatingSettlement} from './eloCalibration'
+import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
 import {managedProjection,configure} from './coaching'
@@ -75,14 +75,14 @@ function checkSettings(packs: Pack[], settings: Settings) {
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
   // A split or single advance must converge to the same result from the seed.
   // Validation uses the candidate only as a prediction. Rebuild every match
   // and independently settle the resulting ledger before accepting it.
-  let history=verify??previous?.ratingHistory??(input.options.eloPolicy==='half-year-v2'?[openingRatingSettlement(input)]:[])
+  let history=verify??previous?.ratingHistory??(usesCalibratedElo(input.options.eloPolicy)?[openingRatingSettlement(input)]:[])
   // During a long automatic advance, predict only the next missing half-year.
   // Never publish partial results. The final full projection must still agree
   // with every effective settlement, including after a split advance.
@@ -327,6 +327,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
+  // Moderate short-term match variance for the new policy; persisted with the save.
+  if(options.eloPolicy==='half-year-v3'&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
     ['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]))
     options={uefaPolicy:'linked-v1',coefficientHistory:startingHistory(packs[0].start),...options}
