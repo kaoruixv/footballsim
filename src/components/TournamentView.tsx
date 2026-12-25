@@ -103,7 +103,7 @@ import {
   invitationLimit,
   resolveWorldCupSizeForYear,
 } from '../engine/schedule';
-import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getHistoricalHostIds, awardedHostIds } from '../data/historicalHosts';
 import { getEraDisciplinaryRules } from '../engine/rules';
 import {
   getHistoricalFinalsDraw,
@@ -926,7 +926,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       const mode = competitionMode(state, type, year, fallback);
       const choice = launchChoices[type + year];
       if (choice) return choice;
-      if (mode === 'HISTORICAL_DRAW' && !(type === 'WORLD_CUP' && year === 1930) &&
+      if (mode === 'HISTORICAL_DRAW' && !(type === 'AFCON' && year === 2027 && awardedHostIds(type,year,state.startYear,nations).length) && !(type === 'WORLD_CUP' && year === 1930) &&
           (getHistoricalQualifyingDraw(type, year) || getHistoricalFinalsDraw(type, year))) return 'SEEDED_POTS';
       return mode;
     };
@@ -962,8 +962,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
     const canSkipQualifying = curatedQual && curatedFinals && activeDrawMode === 'HISTORICAL_DRAW';
     const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(canSkipQualifying && skipHistoricalYear === state.currentYear);
-    const fixedAfconHosts = selectedComp==='AFCON' && state.currentYear===2027 && useQualsNow &&
-      (activeDrawMode==='HISTORICAL_DRAW'||activeDrawMode==='HISTORICAL_POTS');
+    const fixedAfconHosts = selectedComp==='AFCON' && state.currentYear===2027 &&
+      (awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length>0 ||
+      useQualsNow && (activeDrawMode==='HISTORICAL_DRAW'||activeDrawMode==='HISTORICAL_POTS'));
     const activeCuratedSpec =
       activeDrawMode === 'HISTORICAL_DRAW'
         ? useQualsNow
@@ -1350,7 +1351,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </span>
             </div>
 
-            {fixedAfconHosts && <p className="text-sm">Recorded hosts · Kenya, Tanzania and Uganda. Choose seeded pots to change hosts.</p>}
+            {fixedAfconHosts && <p className="text-sm">Recorded hosts · Kenya, Tanzania and Uganda. Host selection is independent of the qualifying draw.</p>}
             {!fixedAfconHosts && !earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -3301,6 +3302,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                     {!inspectedEntry && (
                       <>
+                        {t.type==='AFCON' && t.year===2027 && zone.zoneStageType==='AFCON_2027' &&
+                          zone.currentRound===2 && !zone.groups.some(g=>g.matches.some(m=>m.played)) &&
+                          <button type="button" className="fm-btn" onClick={()=>onConfigureRound(safeZoneIdx,2,true,false)}>
+                            Historical Draw
+                          </button>}
                         <button
                           type="button"
                           onClick={() => {
@@ -3631,6 +3637,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     const belfastGroups = t.type==='EUROS' && t.year===2028 && displayedRound===1 && gCount===12;
                     if(zone.zoneStageType==='AFCON_2027' && displayedRound===2){
                       const hosts=group.nationIds.filter(id=>t.hostIds?.includes(id)).length;
+                      groupDirectCutoff=2;
+                      groupPlayoffCutoff=0;
+                      isBestRunnerUpFormat=false;
                       groupRuleHint=hosts ? 'Hosts qualify automatically · '+(2-hosts)+' non-host place' : 'Top two qualify';
                     }
                     if(stType==='REGIONAL_PATH' && displayedRound<totalRoundNum){

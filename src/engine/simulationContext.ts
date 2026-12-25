@@ -1,9 +1,10 @@
 import type {TimelineState,SimulationStream} from '../types';
 
-type World = Pick<TimelineState,'settings'|'customStadiums'|'playerRatingOffsets'>;
-function rules(world?:World,naturalOnly=true,legacyQualificationDraws=false) {
+type World = Pick<TimelineState,'settings'|'customStadiums'|'playerRatingOffsets'|'startYear'>;
+function rules(world?:World,naturalOnly=true,legacyQualificationDraws=false,startYear=world?.startYear) {
   return Object.freeze({
     naturalOnly,
+    startYear,
     legacyQualificationDraws,
     ranking:world?.settings.tiebreakerOverride ?? 'ERA_AUTO',
     venues:world?.customStadiums ?? [],
@@ -32,7 +33,7 @@ function scoped<T>(context:Context, operation:()=>T):T {
 // Refresh rule inputs after a calendar change while continuing the same stream.
 export function withWorld<T>(world:World,operation:()=>T,naturalOnly=current?.rules.naturalOnly??true):T {
   return scoped({random:current?.random??Math.random,identifier:current?.identifier??Date.now,
-    rules:rules(world,naturalOnly,current?.rules.legacyQualificationDraws??false)},operation);
+    rules:rules(world,naturalOnly,current?.rules.legacyQualificationDraws??false,world.startYear??current?.rules.startYear)},operation);
 }
 
 // Pin the previously recorded shared qualification behavior per command.

@@ -43,6 +43,7 @@ import {
 } from './types';
 import {
   startRecordedStage,
+  restoreAfcon2027Draw,
   applyGeopoliticalEvent,
   clampElo,
   COMPETITION_META,
@@ -1073,6 +1074,8 @@ export default function App() {
                 const qualificationZones=cup.qualificationZones.map((z,i)=>{
                   if (i!==index) return z;
                   const configured={...z,historicalRound2:round===2?historical:z.historicalRound2,historicalDraws:{...z.historicalDraws,[round]:historical}};
+                  if (historical && round===2 && z.currentRound===2 && cup.type==='AFCON' && cup.year===2027)
+                    return restoreAfcon2027Draw(z,prev.nations,cup.year);
                   return start ? startRecordedStage(configured,prev.nations,cup.year,round,cup.type) : configured;
                 });
                 return {...prev,activeTournament:{...cup,qualificationZones}};

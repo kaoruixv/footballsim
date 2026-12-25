@@ -366,3 +366,13 @@ export function getHistoricalHostId(
 ): string | undefined {
   return getHistoricalHostIds(competition, year, nations)[0];
 }
+
+// Annual timelines begin on January 1. The September 2023 CAF award is
+// already part of history in a 2024-or-later start, not a new election.
+// https://www.cafonline.com/en/news/tanzania-uganda-kenya-to-host-2027-totalenergies-caf-africa-cup-of-nations/
+export function awardedHostIds(competition: CompetitionType, year: number,
+  startYear: number | undefined, nations: Record<string, { active: boolean }>): string[] {
+  if (competition !== 'AFCON' || year !== 2027 || (startYear ?? 0) < 2024) return [];
+  const ids = getHistoricalHostIds(competition, year, nations);
+  return ids.length === 3 ? ids : [];
+}

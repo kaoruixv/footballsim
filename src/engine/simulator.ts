@@ -58,7 +58,7 @@ import {
   HistoricalFinalsSpec,
   HistoricalKnockoutPairSpec,
 } from '../data/historicalDraws';
-import { getHistoricalHostIds } from '../data/historicalHosts';
+import { getHistoricalHostIds, awardedHostIds } from '../data/historicalHosts';
 import { drawInvitationHost, selectEarlyInvitedParticipants } from '../data/geography';
 import { getStadiumDisplayName, getActiveCustomStadiums, ensureHostExpansionStadiums } from '../data/stadiums';
 import { applyAnnualEloDrift, applyStartSaveEloSwing, calibrateNationsForYear, clampElo, getCalibratedEloForYear } from '../data/historicalStrengths';
@@ -3653,8 +3653,10 @@ function createTournamentImpl(
   const bidSize = chosenField ?? resolveTournamentSize(type, eligible.length, desiredSize, year);
   const qualified = (ids: string[]) => ids.every(id => eligibleSet.has(id)) &&
     qualifiesHostBid(ids, type, year, nations, bidSize);
-  if (rawPreferred.length && !qualified(rawPreferred)) return null;
-  const validPreferred = rawPreferred;
+  const awarded = awardedHostIds(type,year,simulationRules()?.startYear,nations);
+  const validPreferred = awarded.length ? awarded : rawPreferred;
+  if (validPreferred.length && !qualified(validPreferred)) return null;
+  if (awarded.length) hostVote = undefined;
   if (hostVote && (hostVote.year !== year || hostVote.competition !== type ||
     !qualified(hostVote.winnerIds ?? [hostVote.winnerId]))) hostVote = undefined;
   if(hostVote && validPreferred.length){
@@ -3673,7 +3675,10 @@ function createTournamentImpl(
     (desiredSize==='AUTO' || desiredSize===curated?.teamCount) && !chosenField && !hostVote &&
     validPreferred.every(id=>curated?.hostIds.includes(id)) && finalsFormatOverride==='ERA_DEFAULT' &&
     curated?.zones.some(z=>z.zoneStageType==='REGIONAL_PATH');
-  if (regionalSeason || drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
+  const afconSeason = type==='AFCON' && year===2027 && awarded.length===3 &&
+    drawMode==='SEEDED_POTS' && qualificationFormatMode==='ERA_AUTO' &&
+    (desiredSize==='AUTO' || desiredSize===24) && !chosenField;
+  if (afconSeason || regionalSeason || drawMode === 'TIMELINE' || drawMode === 'HISTORICAL_DRAW' || drawMode === 'HISTORICAL_POTS') {
     let qSpec = curated;
 
     if (drawMode === 'TIMELINE') {
@@ -3873,6 +3878,11 @@ function createTournamentImpl(
       }
       if (regionalSeason) {
         allZones=allZones.map(z=>freshRegionalOpening(z,year));
+      }
+      if (afconSeason) {
+        allZones=allZones.map(z=>redrawQualificationZone(z,nations,year,type).updatedZone);
+      } else if (type==='AFCON' && year===2027 && drawMode==='HISTORICAL_DRAW' && awarded.length) {
+        allZones=allZones.map(z=>({...z,historicalDraws:{2:true}}));
       }
       if (qSpec.supplementRemainingZones) {
         const eraPlan = buildEraQualificationPlan(
@@ -5683,6 +5693,35 @@ export function roundDrawOptions(zone: QualificationZone, year: number, type: Co
   return rounds;
 }
 
+// Only unplayed AFCON 2027 groups can be restored without rolling back results.
+export function restoreAfcon2027Draw(zone:QualificationZone,nations:Record<string,Nation>,year:number) {
+  if (year!==2027 || zone.zoneStageType!=='AFCON_2027' || zone.currentRound!==2 ||
+    zone.groups.some(g=>g.matches.some(m=>m.played))) return zone;
+  const previous=zone.completedRounds?.find(r=>r.round===1);
+  const restored=applyRecordedStage({...zone,groups:previous?.groups??[]},zone,afcon2027Groups,nations,year);
+  return stampZoneMatchYears({...restored,historicalDraws:{...zone.historicalDraws,2:true}},'AFCON',year);
+}
+
+// Keep three co-hosts in separate pools even in fresh seeded draws. Swap
+// within the same pot so the seeding and the two-place group quota survive.
+function separateAfconHosts(zone:QualificationZone):QualificationZone {
+  const hosts=['kenya','tanzania','uganda'];
+  const rows=zone.groups.map(g=>[...g.nationIds]);
+  for (let i=0;i<rows.length;i++) {
+    while (rows[i].filter(id=>hosts.includes(id)).length>1) {
+      const id=rows[i].filter(id=>hosts.includes(id)).at(-1)!;
+      const pot=zone.drawPots?.find(p=>p.nationIds.includes(id));
+      const j=rows.findIndex(r=>!r.some(x=>hosts.includes(x)) && r.some(x=>pot?.nationIds.includes(x)));
+      if(j<0) break;
+      const k=rows[j].findIndex(x=>pot?.nationIds.includes(x));
+      const l=rows[i].indexOf(id);
+      [rows[i][l],rows[j][k]]=[rows[j][k],rows[i][l]];
+    }
+  }
+  return {...zone,groups:zone.groups.map((g,i)=>rows[i].every((id,j)=>id===g.nationIds[j]) ? g : {...g,nationIds:rows[i],
+    matches:buildRoundRobinMatches(rows[i],'q_afcon_r2_'+i,'QUAL',g.name,zone.name,true)})};
+}
+
 export function wantsRecordedRound(zone: QualificationZone, round: number) {
   const choice=zone.historicalDraws?.[round] ?? (round===2 ? zone.historicalRound2 : undefined);
   if(choice!==undefined)return choice;
@@ -5808,15 +5847,10 @@ function advanceQualificationZoneRoundImpl(
   if (stageType==='AFCON_2027' && curRound===1) {
     const winners=standings.map(table=>table[0].nationId);
     const recorded=wantsRecordedRound(zone,2);
-    const draw=recorded ? undefined : drawSeededGroups(toNations([...(zone.byeTeamIds??[]),...winners]),baseKey+'_r2',zone.name,4,true,false,year,12);
-    const groups=draw?.groups ?? afcon2027Groups.map((pool,i)=>{
-      const name='Group '+String.fromCharCode(65+i);
-      const nationIds=pool.map(id=>winners[zone.groups.findIndex(g=>g.nationIds.includes(id))]??id);
-      return {name,nationIds,matches:buildRoundRobinMatches(nationIds,baseKey+'_r2_'+i,'QUAL',name,zone.name,true)};
-    });
-    return {...zone,currentRound:2,completedRounds,roundLabel:'Twelve groups of four',byeTeamIds:[],
-      drawMethodLabel:draw?.drawMethodLabel??'Official Historical Draw',drawPots:draw?.drawPots,
-      groups:groups.map(g=>({...g,directSlots:2})),isDoubleLeg:true,isKnockoutTies:false};
+    const draw=drawSeededGroups(toNations([...(zone.byeTeamIds??[]),...winners]),baseKey+'_r2',zone.name,4,true,false,year,12);
+    const next={...zone,...draw,currentRound:2,completedRounds,roundLabel:'Twelve groups of four',byeTeamIds:[],
+      groups:draw.groups.map(g=>({...g,directSlots:2})),isDoubleLeg:true,isKnockoutTies:false};
+    return recorded ? applyRecordedStage(zone,next,afcon2027Groups,nations,year) : separateAfconHosts(next);
   }
   if (stageType === 'AFRO_ASIA_1958') {
     const winners = standings.map((rows,i) => rows.find(r => zone.groups[i].nationIds.includes(r.nationId))?.nationId);
@@ -13221,6 +13255,13 @@ export function redrawQualificationZone(
     revertMatchEloForReset(g.matches, updatedNations);
   }
 
+  if (zone.zoneStageType==='AFCON_2027' && year===2027 && zone.currentRound===2) {
+    const teams=zone.groups.flatMap(g=>g.nationIds).map(id=>updatedNations[id]);
+    const draw=drawSeededGroups(teams,'afcon_redraw_'+simulationId(),zone.name,4,true,false,year,12);
+    const redrawn=separateAfconHosts({...zone,...draw,historicalDraws:{...zone.historicalDraws,2:false},
+      groups:draw.groups.map(g=>({...g,directSlots:2}))});
+    return {updatedNations,updatedZone:stampZoneMatchYears(redrawn,competitionType,year)};
+  }
   if (zone.zoneStageType === 'CONCACAF_HEX') {
     const first = zone.currentRound === 1;
     const rows = freshHexDraw(zone.groups.map(g=>g.nationIds),year,zone.currentRound ?? 1);
