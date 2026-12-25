@@ -1,3 +1,4 @@
+import {CompetitionLogo} from './CompetitionLogo';
 import {WorkshopHistory} from '../workshop/Entry'
 import React from 'react';
 import { Trophy, ScrollText, Eye } from 'lucide-react';
@@ -164,7 +165,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
                             ? COMPETITION_META[entry.competitionType].shortLabel
                             : 'Timeline'}
                     </span>
-                    <h3 className="text-xs font-bold text-heading">{entry.title}</h3>
+                    <h3 className="text-xs font-bold text-heading"><CompetitionLogo code={entry.competitionType} size={20}/>{entry.title}</h3>
                   </div>
                   {champ && (
                     <button

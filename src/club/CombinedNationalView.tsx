@@ -1,3 +1,4 @@
+import {CompetitionLogo} from '../components/CompetitionLogo'
 import {useState} from 'react';
 import type {CalendarView} from './calendarView';
 import type {Timeline} from './saves';
@@ -38,7 +39,7 @@ export function CombinedNationalView({calendar,date,game,loadHistory}:{calendar:
   const groups=edition.groups;
   return <section className="fm-panel min-w-0">
     <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
-      <div><h2 className="font-bold text-heading">National competitions</h2>
+      <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={edition.type} size={26}/>National competitions</h2>
         <p className="text-xs text-muted">{played} of {dates.length} fixtures played · Dates may change after draws and rest days.</p></div>
       <label className="grid min-w-0 gap-1 text-xs">National competition
         <select className="fm-control min-w-0" aria-label="National competition" value={edition.id} onChange={e=>{setSelected(e.target.value);reset()}}>

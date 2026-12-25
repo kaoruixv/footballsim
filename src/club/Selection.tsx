@@ -1,9 +1,10 @@
 import {useEffect, useMemo, useState} from 'react';
-import {Plus, X, Check, Search, SlidersHorizontal, Trophy, ArrowRight, ChevronDown} from 'lucide-react';
+import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, combinedCompetition, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, requiredBackground} from './bridge';
 import {Crest} from './Crest';
+import {CompetitionLogo} from '../components/CompetitionLogo';
 import './selection.css';
 import type {Summary} from './saves';
 
@@ -20,6 +21,7 @@ export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change
 }
 
 const featured=['ENG.1','ESP.1','GER.1','ITA.1','FRA.1','UEFA.cl','ENG.2','SWE.1','POR.1','NED.1','UEFA.el','UEFA.co'];
+const aliases:Record<string,string>={'UEFA.cl':'UEFA Champions League UCL','UEFA.el':'UEFA Europa League UEL','UEFA.co':'UEFA Conference League UECL'};
 const major=new Set(featured.slice(0,5));
 function normalize(text:string) {
   return text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
@@ -30,8 +32,11 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   const featuredClub=members.find(c=>c.id===match);
   const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
   if(featuredClub)sample.unshift(featuredClub);
-  return <span className="crest-stack" aria-hidden>
-    {sample.length?sample.map(c=><Crest key={c.id} club={c} size={32}/>):<Trophy size={22}/>}
+  return <span className="competition-art" aria-hidden>
+    <CompetitionLogo code={entry.competition} size={42}/>
+    {!!sample.length&&<span className="crest-stack">
+      {sample.map(c=><Crest key={c.id} club={c} size={24}/>)}
+    </span>}
   </span>;
 }
 
@@ -105,7 +110,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
       if(filter==='playable'&&!e.playable || filter==='scores'&&!e.results ||
         filter==='cups'&&e.tier!==null || filter==='first'&&e.tier!==1)continue;
       const club=search?e.members?.find(c=>normalize(c.name).includes(search)):undefined;
-      if(!club&&!normalize([code,associations[code],e.title,e.competition].join(' ')).includes(search))continue;
+      if(!club&&!normalize([code,associations[code],e.title,e.competition,aliases[e.competition]].join(' ')).includes(search))continue;
       found.push({...e,club});
     }
     return found;
@@ -152,7 +157,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
           <div className="picker-search">
             <label>
               <Search size={17}/>
-              <input type="search" className="fm-control" placeholder="Club or league" aria-label="Search competitions" title="Search by club, league, competition code or country"
+              <input type="search" className="fm-control" placeholder="Club, league or cup" aria-label="Search competitions" title="Search by club, league, cup, country or code (e.g. UCL)"
                 value={query} onChange={e=>setQuery(e.target.value)}/>
             </label>
             <button type="button" className="fm-btn" aria-expanded={filtersOpen} aria-controls="competition-filters"
@@ -224,7 +229,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
         {!!selected.length&&<>
           <div className="selection-list">
             {selected.map(e=><div className="selection-row" key={e.competition}>
-              <span className="club-side"><Crest club={e.members?.[0]}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
+              <span className="club-side"><CompetitionLogo code={e.competition} size={28}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
               <DetailLevel entry={e} value={settings[e.competition]} change={level=>select(e.competition,level)}/>
               <button type="button" className="fm-btn" aria-label={'Deselect '+e.competition} onClick={()=>select(e.competition)}><X size={15}/></button>
             </div>)}

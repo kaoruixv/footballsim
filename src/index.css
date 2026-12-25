@@ -535,3 +535,11 @@ dialog.simulation-progress::backdrop {background: transparent; backdrop-filter: 
   #competition-setup,#completed-tournaments,#campaigns{scroll-margin-top:12px}
   nav[aria-label="International timeline sections"] .fm-btn{min-height:44px}
 }
+
+/* Keep organizer artwork readable in every colour scheme. */
+.competition-logo{
+  display:inline-block;flex:none;vertical-align:middle;object-fit:contain;
+  padding:3px;border-radius:5px;background:#fff;margin-inline-end:7px;
+}
+.fixture-title{display:flex;align-items:center}
+.fixture-title .competition-logo{margin-right:6px}

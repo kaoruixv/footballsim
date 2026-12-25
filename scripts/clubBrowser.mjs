@@ -1,6 +1,7 @@
 // Run after the production build with the same browser variables as test:mobile.
 import assert from 'node:assert/strict';
 import {preview} from 'vite';
+import logos from '../src/data/competitionLogos.json' with {type:'json'};
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const server=await preview({preview:{host:'127.0.0.1',port:8785,strictPort:true}});
 let browser;
@@ -48,10 +49,33 @@ try {
     await p.getByText(/280 of 280/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
+    if(width===360){
+      // Generated cups are included here, alongside the packaged catalogue.
+      const more=p.getByRole('button',{name:/^Show more competitions/});
+      for(const [start,count] of [['2026-07-01',223],['2026-01-01',280]]){
+        await p.locator('.setup-date select').selectOption(start);
+        await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
+        while(await more.count())await more.click();
+        const rows=p.locator('.competition-pick .competition-logo');
+        assert.equal(await rows.count(),count);
+        await rows.evaluateAll(images=>Promise.all(images.map(img=>{
+          img.loading='eager';
+          return img.decode();
+        })));
+      }
+    }
+    for(const [query,code] of [['UCL','UEFA.cl'],['FA Cup','ENG.FA'],['Premier League','ENG.1']]){
+      await p.getByLabel('Search competitions').fill(query);
+      const row=p.locator('.competition-pick[aria-label^="Add '+code+' "]');
+      const logo=row.locator('.competition-logo');
+      await logo.scrollIntoViewIfNeeded();
+      await logo.evaluate(img=>img.decode());
+      assert((await logo.getAttribute('src')).endsWith('/competition-logos/'+logos[code]));
+    }
     await p.getByLabel('Search competitions').fill('Arsenal');
     const premier=p.getByRole('button',{name:/^Add ENG\.1 .*Arsenal/});
     await premier.waitFor();
-    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-pick img')].some(img=>img.naturalWidth>0));
+    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-pick .club-crest img')].some(img=>img.naturalWidth>0));
     await premier.click();
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
@@ -62,6 +86,7 @@ try {
     await fits();
     assert.equal(requests.filter(r=>r.includes('/core/')).length,2);
     await p.locator('table .club-crest img').first().waitFor();
+    await p.locator('h2 .competition-logo').first().waitFor();
     await click('Matches');
     await p.locator('.club-side img').first().waitFor();
     await click('Edit result');

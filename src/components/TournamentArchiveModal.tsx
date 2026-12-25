@@ -1,3 +1,4 @@
+import {CompetitionLogo} from './CompetitionLogo';
 import {finalsOutcome} from '../engine/timelineStats';
 import {QualificationRoutes} from './QualificationRoutes';
 import {Modal} from './Modal';
@@ -105,7 +106,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                 )}
               </span>
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-heading">{t.name}</h2>
+            <h2 className="mt-1 text-xl font-extrabold text-heading"><CompetitionLogo code={t.type} size={32}/>{t.name}</h2>
             {t.hostVote && <details className="mt-1 max-h-32 overflow-auto text-xs text-muted">
               <summary className="cursor-pointer">Host ballot · {t.hostVote.winnerLabel??nations[t.hostVote.winnerId]?.name}</summary>
               <p>{t.hostVote.summary}</p>

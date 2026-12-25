@@ -1,3 +1,4 @@
+import {CompetitionLogo} from './CompetitionLogo';
 import { recordedPathHosts, recordedPlayoffRoutes } from '../data/historical/qualifyingStages';
 import {MatchModel} from './MatchModel';
 import {exceptions,cancellation,editionKey,ecuador59} from '../engine/editionCalendar';
@@ -1106,11 +1107,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-1.5">
-                            <Trophy
-                              className={`h-3 w-3 shrink-0 ${
-                                active ? 'text-accent-ink' : 'text-muted'
-                              }`}
-                            />
+                            <CompetitionLogo code={comp} size={22}/>
                             <span className="text-[11px] font-semibold [overflow-wrap:anywhere]">{m.label}</span>
                           </span>
                           {!compEnabled ? (
@@ -1195,7 +1192,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     return (
                       <div key={ot.id} className="fm-card rounded-md border-emerald-500/35 p-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-heading">{ot.name}</span>
+                          <span className="text-xs font-bold text-heading"><CompetitionLogo code={ot.type} size={21}/>{ot.name}</span>
                           <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-emerald-ink">
                             Finals {ot.year}
                           </span>
@@ -1343,7 +1340,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   Competition Setup
                 </div>
                 <div className="text-sm font-bold text-heading">
-                  {state.currentYear} {meta.label}
+                  <CompetitionLogo code={selectedComp} size={26}/>{state.currentYear} {meta.label}
                 </div>
               </div>
               <span className="rounded bg-canvas px-2 py-0.5 font-mono-num text-[11px] font-semibold text-ink">
@@ -2446,7 +2443,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       <div className="cup-header rounded-lg border border-line bg-surface p-4" data-phase={t.status}>
         <div className="cup-overview flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div>
-            <h2 className="mb-2 text-xl font-extrabold text-heading">{t.name}</h2>
+            <h2 className="mb-2 text-xl font-extrabold text-heading"><CompetitionLogo code={t.type} size={32}/>{t.name}</h2>
             {t.editionNote&&<p className="mb-1 text-xs text-muted">{t.editionNote}</p>}
             {t.drawMode==='HISTORICAL_DRAW'&&!t.hasQualifications&&t.editionId!==ecuador59&&
               <p className="mb-1 text-xs text-muted">Recorded field · {recordedField(t.type,t.year)?.note??t.teamCount+' teams'}</p>}

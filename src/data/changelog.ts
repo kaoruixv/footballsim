@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.2.1';
+export const CURRENT_APP_VERSION = '1.3.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Verified historical fixtures',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Competition logos',highlights:[
+    {tag:'UI',text:'Find leagues and cups by their logos in setup, the season calendar and competition views. Search UCL, UEL or UECL to jump to a European competition.'},
+    {tag:'UI',text:'International tournament badges appear in setup, live tournaments and archives.'},
+  ]},
+  {version:'1.2.1',date:'Dec 2026',title:'Verified historical fixtures',highlights:[
     {tag:'DATA',text:'New shared timelines replay only sourced pre-start results across national and club competitions.'},
     {tag:'FIX',text:'Unsourced historical matches remain unknown. Incomplete qualifying rounds pause rather than inventing outcomes.'},
     {tag:'UI',text:'Published fixtures are distinguished from projected dates and simulated pairings.'},

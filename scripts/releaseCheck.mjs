@@ -5,9 +5,10 @@ import {readdirSync,readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
+import logos from '../src/data/competitionLogos.json' with {type:'json'};
 
 const dir=process.argv[2]??'dist';
-const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','flags','index.html','national-rosters.txt'];
+const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','competition-logos','flags','index.html','national-rosters.txt'];
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
 let files=0,bytes=0;
 function walk(path){
@@ -16,13 +17,21 @@ function walk(path){
     if(item.isDirectory()) walk(name);
     else {
       assert(item.isFile(),'Unexpected package entry '+name);
-      assert(name.startsWith(join(dir,'clubs')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
+      assert(name.startsWith(join(dir,'clubs')+'/') || name.startsWith(join(dir,'competition-logos')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
       files++;
       bytes+=statSync(name).size;
     }
   }
 }
 walk(dir);
+const logoDir=join(dir,'competition-logos');
+const logoFiles=[...new Set(Object.values(logos))].sort();
+assert.deepEqual(readdirSync(logoDir).sort(),logoFiles,'Competition logo manifest and public files differ');
+for(const name of logoFiles){
+  const data=readFileSync(join(logoDir,name));
+  assert(name.endsWith('.svg') ? data.toString().includes('<svg') :
+    data.subarray(0,8).toString('hex')==='89504e470d0a1a0a','Invalid competition logo '+name);
+}
 assert.deepEqual(readdirSync(join(dir,'clubs')),[release.version]);
 const root=join(dir,'clubs',release.version);
 assert.deepEqual(readdirSync(root).sort(),['2026-01-01','2026-07-01','catalogue','crests','real-rosters','slices']);
@@ -44,6 +53,7 @@ for(const start of ['2026-01-01','2026-07-01']){
   assert.deepEqual(index.competitions.map(c=>c.competition),original.competitions.map(c=>c.competition));
   assert.equal(index.start,start);
   for(const {competition,members} of index.competitions){
+    assert(Object.hasOwn(logos,competition),competition+' missing its logo');
     const pack=JSON.parse(readFileSync(join(root,start,'core',competition+'.json')));
     assert.equal(members.length,Object.keys(pack.clubs).length);
     for(const {id,name,crest} of members){

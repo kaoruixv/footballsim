@@ -1,3 +1,4 @@
+import {CompetitionLogo} from './CompetitionLogo';
 import {Workshop} from '../workshop/Entry'
 import {deferredView} from './deferredView';
 import {MatchModel} from './MatchModel';
@@ -266,7 +267,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   </span>
                   {existingState.activeTournament && (
                     <span className="rounded bg-accent/25 px-2 py-0.5 text-[10px] font-bold text-accent-ink">
-                      Live: {existingState.activeTournament.name}
+                      <CompetitionLogo code={existingState.activeTournament.type} size={22}/>Live: {existingState.activeTournament.name}
                     </span>
                   )}
                 </div>

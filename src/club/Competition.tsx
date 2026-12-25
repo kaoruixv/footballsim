@@ -1,3 +1,4 @@
+import {CompetitionLogo} from '../components/CompetitionLogo'
 import {EditionRecords} from '../components/EditionRecords'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
@@ -100,10 +101,13 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
     {nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="flex flex-wrap items-center gap-2">
-      <select aria-label="Competition" className="fm-control min-w-0 max-w-full grow" value={code}
-        onChange={e=>{navigate(inTimeline?'Timeline':'Table',e.target.value);setLimit(24)}}>
-        {packs.map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}
-      </select>
+      <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
+        <CompetitionLogo code={code} size={32}/>
+        <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}
+          onChange={e=>{navigate(inTimeline?'Timeline':'Table',e.target.value);setLimit(24)}}>
+          {packs.map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}
+        </select>
+      </div>
       <DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>
       <nav className="mode-switch" aria-label="Competition views">
         {tabs.map(name=><button key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
@@ -114,7 +118,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
       open={f=>navigate(f.national?'National':'Matches',f.national?code:f.competition,f)}/>:
     <section className="fm-panel" key={code}>
       <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
-        <div><h2 className="font-bold text-heading">{pack.title} · {current.season}</h2>
+        <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
           <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>
@@ -193,7 +197,7 @@ function History({editions,act,detailed}:{editions:Edition[];act:Act;detailed:bo
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
   return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
     <button className="fm-btn m-3" aria-expanded={selected===e.season} onClick={()=>setSelected(selected===e.season?'':e.season)}>
-      {e.season} {e.champion && <><Crest club={e.clubs[e.champion]}/>{e.clubs[e.champion]?.name}</>}</button>
+      <CompetitionLogo code={e.competition} size={20}/>{e.season} {e.champion && <><Crest club={e.clubs[e.champion]}/>{e.clubs[e.champion]?.name}</>}</button>
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table edition={e}/>

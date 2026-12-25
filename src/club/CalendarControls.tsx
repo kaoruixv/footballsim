@@ -12,7 +12,7 @@ export const readable=(d:string)=>new Date(d+'T00:00:00Z').toLocaleDateString('e
 
 export type ScheduledGame={
   date:string; id:string; competition:string; title:string; home:string; away:string;
-  national:boolean; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club
+  national:boolean; nationalType?:import('../types').CompetitionType; projected:boolean; projectedPairing?:boolean; homeClub?:Club; awayClub?:Club
 }
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
@@ -55,7 +55,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
       competitions.set(t.id,t.name)
       for(const {match:m,date,scheduled,publishedDate,publishedPairing} of t.dates) {
         if(!scheduled||!m.homeId||!m.awayId)continue
-        include({date:date<state.date?state.date:date,id:m.id,competition:t.id,title:t.name,national:true,
+        include({date:date<state.date?state.date:date,id:m.id,competition:t.id,title:t.name,national:true,nationalType:t.type,
           projectedPairing:!publishedPairing,
           projected:(!publishedDate&&(!m.fixtureDate||!!m.projectedFixtureDate))||date<state.date,
           home:names[m.homeId]??m.homeId,away:names[m.awayId]??m.awayId})
