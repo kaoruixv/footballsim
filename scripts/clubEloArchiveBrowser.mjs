@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 const server=await preview({preview:{host:'127.0.0.1',port:8795,strictPort:true}})
@@ -40,7 +41,12 @@ try{
     assert.equal(await p.getByRole('button',{name:/Old Elo QA/}).count(),0)
     const download=p.waitForEvent('download')
     await p.getByRole('button',{name:'Download backup'}).click()
-    assert.equal((await download).suggestedFilename(),'footballsim-club-backup-legacy-qa.json')
+    const file=await download
+    assert.equal(file.suggestedFilename(),'footballsim-club-backup-legacy-qa.json')
+    const archived=JSON.parse(await readFile(await file.path(),'utf8'))
+    assert.equal(archived.id,'legacy-qa')
+    assert.equal(archived.eloPolicy,'half-year-v4')
+    assert.equal(archived.name,'Old Elo QA')
     await p.getByRole('button',{name:/New Elo QA/}).click()
     await p.getByText('Saved · Revision 1',{exact:true}).waitFor()
     await context.close()

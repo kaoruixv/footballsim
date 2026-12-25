@@ -54,6 +54,11 @@ run build npm run build
 if (( failed )); then exit 1; fi
 run public-package npm run test:release
 run season-recovery node scripts/seasonRecovery.mjs
+run elo-provisional node scripts/clubEloProvisional.mjs
+run elo-v5-replay node scripts/clubEloV2.mjs half-year-v5
+run elo-v4-replay node scripts/clubEloV2.mjs half-year-v4
+run elo-save-archive node scripts/clubEloArchiveBrowser.mjs
+run elo-v5-full-pyramid node scripts/clubAdvance.mjs half-year-v5 2030-07-01
 reuse_or_run(){
   local name=$1
   shift
