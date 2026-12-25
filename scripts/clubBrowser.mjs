@@ -127,8 +127,22 @@ try {
     await p.getByLabel('Branch name').fill('Alternative');
     await click('Save as new timeline');
     await p.getByRole('heading',{name:'Alternative'}).waitFor();
+    const startTime=Date.now();
     await click('Start simulation');
-    await p.getByText('Saved · Revision 2').waitFor();
+    // Cold pack downloads and IndexedDB transactions need a bounded but
+    // realistic budget. Fail immediately on an application error; do not just
+    // accept any completed spinner or silently suppress a save failure.
+    const saved=p.getByText('Saved · Revision 2',{exact:true});
+    const error=p.locator('main > [role="alert"]');
+    try {
+      await saved.or(error).first().waitFor({timeout:45000});
+      if(await error.isVisible())assert.fail('Start simulation failed: '+await error.innerText());
+      await saved.waitFor({timeout:1000});
+      console.log(width+'px · branched simulation initialized in '+(Date.now()-startTime)+'ms');
+    } catch (e) {
+      const status=await p.getByRole('status').allTextContents();
+      throw new Error('Branched simulation start did not save revision 2; alerts='+JSON.stringify(await error.allTextContents())+'; status='+JSON.stringify(status)+'; page errors='+JSON.stringify(errors),{cause:e});
+    }
     await click('Matches');
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
     await click('Matches');

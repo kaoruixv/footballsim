@@ -4,7 +4,7 @@ import type {CombinedJob} from './combined.worker';
 import {projectionJob} from './projectionJob';
 import {useEffect, useRef, useState} from 'react';
 import {ClubDatabase} from './database';
-import {branch, change, commit, create, list, prepareLevel, prepareSimulation, startSimulation, type Summary, type Timeline} from './saves';
+import {branch, change, commit, create, list, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
 import {deferredView} from '../components/deferredView';
 import type {CombinedAction} from './combinedSaves';
@@ -128,8 +128,15 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       act={action=>run(async()=>{
         if(action.type==='level')action=await prepareLevel(timeline,action,db);
         if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
-        const next=action.type==='begin'?await startSimulation(timeline,db,true):
-          timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
+        // Fetch and validate the immutable opening packs on the caller, then
+        // build the new edition in the same worker used for later projections.
+        // Keep the preview save untouched until the completed result commits.
+        if(action.type==='begin'){
+          const prepared=await prepareSimulation(timeline,db,true);
+          const next=await project(prepared.timeline,{type:'begin',reserve:prepared.reserve,realRosters:prepared.realRosters});
+          return commit(next);
+        }
+        const next=timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
           change(timeline,action);
         return commit(next);
       })}/>:
