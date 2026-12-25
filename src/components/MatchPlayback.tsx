@@ -139,7 +139,10 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   const homeGoals=tick>=end?match.homeScore:score(match,match.homeId,tick);
   const awayGoals=tick>=end?match.awayScore:score(match,match.awayId,tick);
   return <Modal title="Fixture playback" onClose={close} className="match-room">
-    {match.stats?.teamOnly&&<p role="status" className="p-3 text-xs">Team score only · One or both sides lack an eligible starting XI.</p>}
+    {match.stats?.teamOnly&&<p role="status" className="p-3 text-xs">
+      {match.stats.lineups?'One lineup available. Goals for the side with an incomplete squad count toward the team score only.':
+        'Team scores only · Neither team has an eligible starting XI.'}
+    </p>}
     <div className="match-layout">
       <header className="scoreboard">
         <div className="competition-line">

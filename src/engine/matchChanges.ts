@@ -102,7 +102,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
       const side=nations[id];
       const index=side.workloads?.findIndex(w=>w.key===old.workloadKey)??-1;
       if(index>=0)atKickoff[id]={...side,workloads:side.workloads!.slice(0,index)};
-      if(old.sheets)teams[id]={...old.sheets[id],starters:old.stats?.lineups?.[id]?.filter(a=>!a.on).map(a=>a.playerId!)};
+      if(old.sheets?.[id])teams[id]={...old.sheets[id],starters:old.stats?.lineups?.[id]?.filter(a=>!a.on).map(a=>a.playerId!)};
     }
     const settings={...state.settings,management:old.sheets?{enabled:true,teams}:undefined};
     const {updatedMatch:report}=simulateMatch(old,atKickoff,getTournamentHostIds(t),t.year,settings,
@@ -115,7 +115,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
     for(const id of ids){
       affectedTeams.add(id);
       const side=nations[id];
-      if(!old.workloadKey||!side.workloads||!sheets)continue;
+      if(!old.workloadKey||!side.workloads||!sheets?.[id])continue;
       if(nations===state.nations)nations={...nations};
       nations[id]={...side,workloads:side.workloads.map(w=>w.key===old.workloadKey
         ?workload(w.key,w.day,id,nationalReport(match)):w)};

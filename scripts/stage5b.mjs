@@ -88,6 +88,25 @@ try{
   // Combined 0.8.0 regression: earlier edits retain the other managed fixtures
   // and rebuild workload entries once, including calendar-projected dates.
   const franceGroup=source.activeTournament.groups.findIndex(g=>g.nationIds.includes('france'))
+  // The missing side cannot erase the opponent's recorded XI, player
+  // events or workloads, including on save import and fixture edit.
+  const depleted=json(source)
+  depleted.settings.management.teams.france={omitted:pool.map(p=>p.id)}
+  const partial=json(cmd.applyFixture(depleted,{mode:'group',group:franceGroup}).state)
+  const scoreOnly=partial.activeTournament.groups[franceGroup].matches.find(m=>m.stats?.teamOnly&&[m.homeId,m.awayId].includes('france'))
+  assert(scoreOnly)
+  const opponent=scoreOnly.homeId==='france'?scoreOnly.awayId:scoreOnly.homeId
+  assert(!scoreOnly.stats.lineups.france&&!scoreOnly.sheets.france)
+  assert.equal(scoreOnly.stats.lineups[opponent].filter(a=>!a.on).length,11)
+  assert(partial.nations[opponent].workloads.some(r=>r.key===scoreOnly.workloadKey))
+  assert(!partial.nations.france.workloads?.some(r=>r.key===scoreOnly.workloadKey))
+  validate.validateTimeline(partial)
+  const reapplied=edits.changeResult(partial,scoreOnly.id,{score:[2,2]},true)
+  const report=reapplied.activeTournament.groups[franceGroup].matches.find(m=>m.id===scoreOnly.id)
+  assert.equal(report.stats.lineups[opponent].filter(a=>!a.on).length,11)
+  assert(report.goals.filter(g=>g.teamId===opponent).every(g=>g.isReal&&g.scorerId))
+  assert(report.goals.filter(g=>g.teamId==='france').every(g=>g.teamOnly&&!g.scorerId))
+  validate.validateTimeline(json(reapplied))
   const groupState=json(cmd.applyFixture(source,{mode:'group',group:franceGroup}).state)
   const groupBefore=groupState.activeTournament.groups[franceGroup].matches
   const targetGroupMatch=groupBefore.find(m=>m.played&&m.sheets)

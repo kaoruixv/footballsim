@@ -5,6 +5,10 @@ import {readSheet,requireNation} from './catalogue'
 // Supplemental squad records are separate from the verified senior career index.
 // A team sheet is evidence of selection, never an inferred debut or retirement.
 type Observation=HistoricalPlayer & {years:number[], olympic:boolean}
+export function observationDistance(p:HistoricalPlayer,year:number){
+  if(!('years' in p)||!Array.isArray(p.years))return 0
+  return Math.min(...p.years.map((y:number)=>Math.abs(y-year)))
+}
 let index:Map<string,Observation[]>|undefined
 function load(){
   const groups=new Map<string,Observation[]>()
@@ -12,7 +16,9 @@ function load(){
     ([nationId,id,name,unit,dob,dates,games],at)=>{
       requireNation(nationId,at)
       const years=dates.split('|').map(Number)
-      if(!['GK','DF','MF','FW'].includes(unit)||!years.every(Number.isInteger)||!name)
+      if(!['GK','DF','MF','FW'].includes(unit)||!name||!id||
+        !years.every((y,i)=>Number.isInteger(y)&&y>=1900&&y<=2030&&(!i||y>years[i-1]))||
+        !Number.isInteger(+games)||+games<0||dob!=='-'&&!/^\d{4}-\d{2}-\d{2}$/.test(dob))
         throw new Error('Invalid squad evidence '+at)
       const olympic=id.startsWith('ol')
       const pool=groups.get(nationId)??[]
@@ -32,13 +38,20 @@ export function additionalPlayers(members:string[],year:number,olympic:boolean){
       return olympic&&year>=1992&&year>=p.eraStart&&year-p.eraStart<=5&&!!p.birthDate&&
         year-Number(p.birthDate.slice(0,4))>=16
     }
-    if(olympic&&p.olympic)return p.years.includes(year)
-    // Modern Olympics may draw age-eligible senior internationals. Unknown
-    // dates cannot prove U23 eligibility. Earlier amateur rules stay separate.
+    if(p.olympic){
+      // A genuine amateur or youth selection can support a neighbouring
+      // simulated Olympic edition. Age restrictions are applied by the caller.
+      if(olympic){
+        if(p.years.includes(year))return true
+        if(year>=1992)return p.eraStart>=1992&&!!p.birthDate&&year>p.eraStart&&year-p.eraStart<=4
+        return p.eraStart<1992&&Math.abs(year-p.eraStart)<=2
+      }
+      // Before the U23 era these were adult representatives. Their names
+      // can fill a senior simulation shortage without implying a senior cap.
+      if(p.eraEnd>=1992)return false
+    }
+    // A senior record does not prove amateur status or a youth birth date.
     if(olympic&&(year<1992||!p.birthDate))return false
-    // Early Olympic teams provide national selections before the World Cup.
-    // Later amateur and age-restricted squads stay in their own competition.
-    if(p.olympic&&p.eraEnd>1928)return false
     if(p.years.includes(year))return true
     if(p.birthDate){
       const age=year-Number(p.birthDate.slice(0,4))
@@ -48,7 +61,9 @@ export function additionalPlayers(members:string[],year:number,olympic:boolean){
       const recent=p.eraEnd>=2024 || p.eraEnd===2023&&year<=2026
       return recent&&year>=p.eraStart
     }
-    // Project only from nearby editions or within a recorded national career.
-    return p.years.some(y=>Math.abs(y-year)<=2)
-  }).sort((a,b)=>Number(b.years.includes(year))-Number(a.years.includes(year)))
+    // Bridge dated observations of the same player and association. Longer
+    // extrapolations require a birth date and are lower priority than nearby facts.
+    return year>p.eraStart&&year<p.eraEnd ||
+      p.years.some(y=>Math.abs(y-year)<=(p.birthDate?4:2))
+  })
 }

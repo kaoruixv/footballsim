@@ -32,7 +32,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
   const {slots,sheet,starters,bench,pool}=selectTeam(id,roster,plan,day,form,bans,year)
   if(!starters.length)return <section className="team-editor p-3 text-xs">
     <strong>{name} · Incomplete squad</strong>
-    <p>A starting XI requires an eligible goalkeeper and ten outfield players. Matches use team scores only until both sides can field an XI.</p>
+    <p>A starting XI requires an eligible goalkeeper and ten outfield players. Until this team has an XI, its goals count toward the team score only.</p>
     {plan.omitted?.length?<button type="button" className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
     {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled,{})}}>Clear team plan</button>}
   </section>

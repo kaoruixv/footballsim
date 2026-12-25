@@ -1,4 +1,4 @@
-import {additionalPlayers} from '../data/selections'
+import {additionalPlayers,observationDistance} from '../data/selections'
 import {FIRST_GENERATED_YEAR,hasStartingXI,possessionShift} from './management'
 import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
@@ -199,6 +199,10 @@ function squadCandidates(nation: Nation, year: number, competitionType?: Competi
   const worldCupSquad=(p:HistoricalPlayer)=>p.observations?.[year];
   const capped=(p:HistoricalPlayer)=>p.capYears?.includes(year) ||
     p.internationalCareer?.debutYear===year || p.internationalCareer?.finalCapYear===year;
+  // The representative squads include amateurs and pre-debut club
+  // selections. Never prefer them over an eligible senior international.
+  const evidenceTier=(p:HistoricalPlayer)=>!('years' in p)?0:
+    competitionType!=='OLYMPICS'&&(p.id.startsWith('pr_')||p.id.startsWith('ol'))?2:1
   const rosterEvidence=(p:HistoricalPlayer)=>(competitionType==='WORLD_CUP'&&worldCupSquad(p)?2:0)+
     (competitionType!=='OLYMPICS'&&capped(p)?1:0);
   // Olympic selection has its own age and amateur rules. Senior caps do not bound it.
@@ -212,9 +216,8 @@ function squadCandidates(nation: Nation, year: number, competitionType?: Competi
   const eligible=nationPool.filter(p=>
     p.id!=='fcls_bra_ronaldo' &&
     available(p)
-  ).sort((a,b)=>Number('years' in a)-Number('years' in b) ||
-    Number('years' in b && Array.isArray(b.years) && b.years.includes(year))-
-    Number('years' in a && Array.isArray(a.years) && a.years.includes(year)) ||
+  ).sort((a,b)=>evidenceTier(a)-evidenceTier(b) ||
+    observationDistance(a,year)-observationDistance(b,year) ||
     rosterEvidence(b)-rosterEvidence(a) ||
     computeCareerCurveRating(b,year)-computeCareerCurveRating(a,year));
   const identities = new Map<string, string[]>();
@@ -313,6 +316,13 @@ export function getSquadForNation(
     });
     return true;
   };
+
+  // Reserve one overage place when every eligible keeper needs it.
+  // Otherwise the first three senior outfield picks can strand a full XI.
+  if (youth && olRule.maxSeniorStars && !matchingReal.some(p=>p.position==='GK' && !overAge(p))) {
+    const keeper=matchingReal.find(p=>p.position==='GK');
+    if(keeper)pushRealPlayer(keeper);
+  }
 
   for (const hp of matchingReal) {
     // Supplements fill actual gaps. Leave established full historical selections intact.
@@ -585,10 +595,10 @@ export function generateMatchStats(
   const plans=lineups ?? [home,away].map((team,i)=>planLineup(team,year,competitionType,
     (i===0?forcedReds?.home:forcedReds?.away) ?? Number(simulationRandom()<0.015),suspendedKeys));
   const savedShots:NonNullable<MatchStats['savedShots']>=[];
-  const complete=plans.every(p=>p.appearances.length)
-  const incidents=complete?plans.flatMap(p=>p.incidents):[];
-  const sides=!complete?[]:[home,away].map((team,i)=>{
-    const plan=plans[i];
+  const incidents=plans.flatMap(p=>p.incidents)
+  const sides=[home,away].map((team,i)=>{
+    const plan=plans[i]
+    if(!plan.appearances.length)return
     const total=i===0?homeShots:awayShots, target=i===0?homeShotsOnTarget:awayShotsOnTarget;
     for(const g of goals.filter(g=>g.teamId===team.id&&!g.isOwnGoal)) {
       const available=onPitch(plan,g.minute);
@@ -617,7 +627,9 @@ export function generateMatchStats(
   const [homeReds,awayReds]=plans.map(p=>p.cards.filter(c=>c.type==='RED').length);
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
   const attendance = Math.round(baseAttendance + simulationRandom() * 28000);
-  const award=matchAward(sides,goals,kicks);
+  const availableSides=sides.filter(side=>side!==undefined)
+  const complete=availableSides.length===2
+  const award=complete?matchAward(availableSides,goals,kicks):undefined
   // Store equal-duration possession samples so playback sums to the recorded percentage.
   const possession:string[]=Array.from({length:100},(_,i)=>i<homePossession?'H':'A');
   for(let i=possession.length-1;i>0;i--){
@@ -627,8 +639,8 @@ export function generateMatchStats(
   return {
     possessionSequence:possession.join(''),
     teamOnly:!complete||undefined,
-    lineups:complete?{[home.id]:plans[0].appearances,[away.id]:plans[1].appearances}:undefined,
-    savedShots:complete?savedShots:undefined,incidents:complete?incidents:undefined,
+    lineups:availableSides.length?Object.fromEntries(availableSides.map(s=>[s.id,s.lineup.appearances])):undefined,
+    savedShots:availableSides.length?savedShots:undefined,incidents:availableSides.length?incidents:undefined,
     homePossession,
     awayPossession,
     homeShots,

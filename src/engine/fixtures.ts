@@ -70,6 +70,7 @@ export function recordWorkload(t:Tournament,m:Match,nations:TimelineState['natio
   const key=t.id+'/'+m.id
   m.workloadKey=key
   for(const id of [m.homeId!,m.awayId!]){
+    if(!m.sheets[id]||!m.stats.lineups[id]?.length)continue
     const n=nations[id]
     const log=n.workloads??[]
     const day=matchDay(fixtureYear(m,t.year),m.fixtureDate,log.at(-1)?.day)

@@ -41,7 +41,7 @@ function modifiers(plans:MatchLineup[],minute:number){
 // Condition goal times on the same intervals used for the joint score.
 export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom) {
   const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!))
-  const advanced=!!plans[0].selection
+  const advanced=plans.every(p=>p.selection)
   const changes=advanced?plans.flatMap(p=>[46,76,p.selection!.sheet.switchAt??1,...p.appearances.map(a=>a.on)]):[]
   const starts=[...new Set([1,...exits.flat(),...changes])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
   function ratesAt(minute:number) {

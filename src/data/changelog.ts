@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '0.9.5';
+export const CURRENT_APP_VERSION = '0.9.6';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,11 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'CONCACAF World Cup qualifying, 1998–2018',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'More historical starting lineups',highlights:[
+    {tag:'DATA',text:'Annual national squads, international match sheets and regional tournament lists bring more real players into historical scenarios. Early starts can use documented players from the domestic game before senior internationals began.'},
+    {tag:'FIX',text:'When only one team can field an XI, its lineup, substitutions and goals now appear in the report. The side with a short squad keeps its score without fictional player credits.'},
+  ]},
+  {version:'0.9.5',date:'Dec 2026',title:'CONCACAF World Cup qualifying, 1998–2018',highlights:[
     {tag:'ENGINE',text:'All six editions now follow their preliminary rounds, three semifinal groups and the Hexagonal. The 2002 campaign includes separate regional paths and interzonal playoffs.'},
     {tag:'UI',text:'Choose a historical draw before each eligible round. Each box starts unchecked. The winners in your campaign inherit the recorded places.'},
   ]},

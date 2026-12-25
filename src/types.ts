@@ -147,6 +147,8 @@ export interface MatchIncident {
   replacement?:string;
 }
 export interface MatchStats {
+  // At least one team lacks a starting XI. A recorded opponent can still
+  // have a complete lineup and attributed events.
   teamOnly?:true;
   savedShots?: {keeper?:string;keeperId?:string;playerId?:string;minute: number; teamId: string; player?:string}[];
   incidents?: MatchIncident[];

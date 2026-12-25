@@ -133,8 +133,11 @@ export function validateTimeline(s:TimelineState,known:(t:Tournament)=>boolean=(
     check(object(m)&&text(m.id)&&typeof m.played==='boolean'&&['QUAL','PLAYOFF','GROUP','R128','R64','R32','R16','QF','SF','THIRD','FINAL'].includes(m.stage),'fixture');
     check([m.homeId,m.awayId,m.winnerId].every(id=>id==null||team(id)),'fixture team '+m.id);
     if(m.played && m.homeId && m.awayId) check(count(m.homeScore!)&&count(m.awayScore!),'score '+m.id);
-    if(m.formations!==undefined)check(object(m.formations)&&Object.keys(m.formations).length===2&&[m.homeId,m.awayId].every(id=>id&&Object.hasOwn(shapes,m.formations![id])),'match formations')
-    if(m.sheets!==undefined)check(object(m.sheets)&&[m.homeId,m.awayId].every(id=>{
+    const participants=[m.homeId,m.awayId].filter((id):id is string=>!!id)
+    const covered=participants.filter(id=>!m.stats?.teamOnly||m.stats.lineups?.[id]?.length)
+    if(m.formations!==undefined)check(object(m.formations)&&covered.length>0&&Object.keys(m.formations).length===covered.length&&
+      covered.every(id=>Object.hasOwn(shapes,m.formations![id])),'match formations')
+    if(m.sheets!==undefined)check(object(m.sheets)&&covered.length>0&&Object.keys(m.sheets).length===covered.length&&covered.every(id=>{
       const sheet=id&&m.sheets?.[id]
       const xi=id?m.stats?.lineups?.[id]?.filter(a=>!a.on):undefined
       return id&&sheet&&validPlan(sheet)&&text(sheet.captain)&&xi?.some(a=>a.playerId===sheet.captain)&&

@@ -1,6 +1,6 @@
 # National roster evidence
 
-The data in `src/data/historical/nationalSelections.csv` supplements the existing World Cup and senior career files. It contains selected and normalized player facts, not match results or fictional names. Rows show team, source key, name, positional unit, birth date when available, observed years and a match-sheet count. A dash means no usable birth date. Tournament membership does not establish a cap. A zero in the last column means a list rather than a count of match sheets.
+The data in `src/data/historical/nationalSelections.csv` supplements the existing World Cup and senior career files. It contains selected and normalized player facts, not match results or fictional names. Rows show team, source key, name, positional unit, birth date when available, observed years and a match-sheet count. A dash means no usable birth date. Tournament membership does not establish a cap. A zero means no appearance count is available here.
 
 ## Modern match sheets
 
@@ -8,7 +8,7 @@ The data in `src/data/historical/nationalSelections.csv` supplements the existin
 
 ## Tournament sheets and early internationals
 
-Tournament facts were extracted from the linked squad tables, with positions reduced to four groups, spelling and nation names reconciled and records already in the career database suppressed. Where applicable the Wikipedia tables are credited to the respective page contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with attribution via each page’s revision history. Olympic selections use the recorded edition and association. Through 1928 these squads also supply early national teams. Later Olympic lists are limited to that tournament. Additional facts for Belgium and France come from the [FFF match record](https://www.fff.fr/selection/matchs/452-belgique-france.html). Guam's squad list also corroborates the 2024 selections of Alec Taitague, Kyle Halehale, Anthony Quidachay and Shane Healy.
+Tournament facts were extracted from the linked squad tables, with positions reduced to four groups, spelling and nation names reconciled and records already in the career database suppressed. Where applicable the Wikipedia tables are credited to the respective page contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with attribution via each page’s revision history. Olympic selections use the recorded edition and association. Olympic selections through 1988 can also supplement short senior squads. Additional facts for Belgium and France come from the [FFF match record](https://www.fff.fr/selection/matchs/452-belgique-france.html). Guam's squad list also corroborates the 2024 selections of Alec Taitague, Kyle Halehale, Anthony Quidachay and Shane Healy.
 
 - [af1957](https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations_squads)
 - [af1959](https://en.wikipedia.org/wiki/1959_African_Cup_of_Nations_squads)
@@ -212,6 +212,24 @@ Tournament facts were extracted from the linked squad tables, with positions red
 - [bh — Netherlands, 1905](https://www.national-football-teams.com/country/129/1905/Netherlands.html) National Football Teams
 - [bh — Luxembourg, 1911](https://www.national-football-teams.com/country/109/1911/Luxembourg.html) National Football Teams
 
+## Annual squads and historical match sheets
+
+The source register below indexes the additional records by game association, evidence year and page. Several sources can cover the same season. The years field lists observations. A selection can be simulated for a different year.
+
+- ns keys use the National Football Teams player number followed by the game association. Annual team pages supply roster membership, position, known birth dates and available appearance counts. A listed player can have zero recorded appearances.
+- rs keys use international starting lineups from the RSSSF archives, including the England, Wales and Scotland match series and their opponents. eaXI keys use Far Eastern Championship and Asian Games team sheets. Credit belongs to the individual compilers named on each linked RSSSF record.
+- cs keys use Canada Soccer's published international starters. Where a sheet lists players in formation order alone, the first is treated as goalkeeper. Outfield groups are estimated from the listing order and period.
+- rg keys use regional tournament squad tables. pr keys use domestic and representative records for early scenarios, including the German FA archive, Italian club seasons, Spanish and Swedish finals and the 1906 Copenhagen selection. Domestic evidence establishes a player's activity. The game simulates the call-up.
+- Wikipedia contributors are credited through the revision history of each linked edition under CC BY-SA 4.0. Names, spelling variants, association identifiers, positions and dates were normalized. Matching senior records may retain their original key with additional years. Counts on merged entries describe the original record and can omit later observations.
+
 ## Selection rules
 
-Use the verified career catalogue before supplemental records. Use observed years first. For gaps, allow scenario selections up to two years from a senior or early Olympic listing. Apply ages 16–36 for outfield players and 16–40 for goalkeepers to projections with known birth dates. Youth World Cup lists (y17 and y20) supply Olympic candidates only, from the listing through five years later, with recorded dates of birth. These simulated selections do not establish senior appearances. The U17 and U20 World Cup lists (y17 and y20) provide Olympic candidates only, with verified birth dates, from the listing through five years later. These selections establish no senior caps. From 1992 onward, Olympic teams can draw eligible senior internationals with known birth dates under the edition’s age and overage rules. For the end of the dataset and simulated years through 2030, recent real internationals may be projected forward. These are scenario selections, not recorded future call-ups. No ability, starting place, fitness or simulated match statistic is sourced. Historical gaps, including inactive associations and timelines that precede a country's first recorded match, use team scores only when a goalkeeper and ten outfield players cannot be selected.
+The game uses verified senior careers first. Supplemental records favor the nearest observation. The engine can bridge two recorded seasons with the same association or select a player within two years of a listing. With a known birth date, that window can reach four years. Projections with a birth date require ages 16–36 for outfield players and 16–40 for goalkeepers. Recent internationals observed from 2024 can be projected through 2030. A 2023 listing supports projections through 2026.
+
+Olympic squads through 1988 can supplement short senior squads. Youth World Cup lists supply Olympic candidates only, with a known birth date, from the recorded edition through five years later. Olympic age, amateur and overage rules still apply. The game simulates starting places, roles, fitness and ratings. A lineup shows a scenario selection. It does not establish a cap or reproduce a specific historical match.
+
+Through 2030 each side needs one eligible goalkeeper and ten distinct outfield players. When only one side qualifies, that team keeps its lineup and player credits. The short side keeps its team score. Generated players become eligible in 2031.
+
+## Additional evidence register
+
+The [national roster register](../public/national-rosters.txt) lists the additional sources by association and year.

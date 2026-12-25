@@ -1238,12 +1238,10 @@ export function simulateMatch(
       matchDay(effYear,match.fixtureDate,n.workloads?.at(-1)?.day),formFrom(n.workloads),suspendedKeys,effYear):undefined
     return planLineup(n,effYear,competitionType,i?preAwayRed:preHomeRed,suspendedKeys,players,selection)
   });
-  // The result and team statistics remain simulatable even without a legal XI.
-  const teamOnly=lineups.some(p=>!p.appearances.length)
-  if(teamOnly)for(const plan of lineups){
-    plan.appearances=[];plan.incidents=[];plan.cards=[];plan.squad=[]
-    plan.selection=undefined
-  }
+  // Each association owns its own XI. Incomplete opponents still have
+  // a team score, but they cannot supply named participants for a goal.
+  const recorded=lineups.flatMap((plan,i)=>plan.appearances.length?[{id:i?away.id:home.id,plan}]:[])
+  const teamOnly=recorded.length<2
   const exposure=scoringExposure(lineups,[lambdaHome,lambdaAway]);
   const [adjLambdaHome,adjLambdaAway]=exposure.regulation;
   let [extraHome,extraAway]=exposure.extra;
@@ -1414,11 +1412,11 @@ export function simulateMatch(
     for(let n=-open;n<extra;n++){
       const minute=n<0?exposure.minute(side):silverFirst?
         (n<silverFirst[side]?91:106)+Math.floor(simulationRandom()*15):91+Math.floor(simulationRandom()*30);
-      if(teamOnly){
+      if(!lineups[side].appearances.length){
         goals.push({teamId:team.id,minute,scorerName:'',teamOnly:true})
         continue
       }
-      const own=!fixed&&simulationRandom()<.017;
+      const own=!teamOnly&&!fixed&&simulationRandom()<.017;
       const available=onPitch(lineups[own?1-side:side],minute);
       goals.push(openPlayGoal(team.id,minute,available,own?teams[1-side].id:undefined));
     }
@@ -1480,8 +1478,8 @@ export function simulateMatch(
     updatedMatch: {
       ...match,
       penalties,
-      formations:teamOnly?undefined:{[home.id]:lineups[0].formation!,[away.id]:lineups[1].formation!},
-      sheets:advanced&&!teamOnly?{[home.id]:lineups[0].selection!.sheet,[away.id]:lineups[1].selection!.sheet}:undefined,
+      formations:recorded.length?Object.fromEntries(recorded.map(({id,plan})=>[id,plan.formation!])):undefined,
+      sheets:advanced&&recorded.length?Object.fromEntries(recorded.map(({id,plan})=>[id,plan.selection!.sheet])):undefined,
       synthetic:fixed||regulationOnly?true:undefined,
       effects:undefined,
       regulation:[regulationHome,regulationAway],
