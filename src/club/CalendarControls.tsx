@@ -85,7 +85,7 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
         <div className="flex flex-wrap items-center gap-2 pt-2">
           {[1,7,30].map(n=><button key={n} className="fm-btn" disabled={day(date,n)>lastCombinedDate}
             onClick={()=>advance(day(date,n))}>Play {n} {n===1?'day':'days'}</button>)}
-          {state.options.eloPolicy&&<button className="fm-btn" disabled={next>lastCombinedDate} onClick={()=>advance(next)}>Advance to Elo window</button>}
+          {state.options.eloPolicy&&<button className="fm-btn" disabled={next>lastCombinedDate} onClick={()=>advance(next)}>Advance to next half-season</button>}
           {seasonBoundary&&seasonBoundary>date&&seasonBoundary<=lastCombinedDate&&<button className="fm-btn" title="Advance all competitions to this season boundary" onClick={()=>advance(seasonBoundary)}>Advance to season boundary · {readable(seasonBoundary)}</button>}
         </div>
         <form className="mt-2 flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(allowed)advance(target)}}>

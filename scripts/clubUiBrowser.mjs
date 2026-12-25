@@ -29,6 +29,12 @@ try{
    const tab=p.getByRole('navigation',{name:'Competition views'});
    await tab.getByRole('button',{name:'Table',exact:true}).click();
    assert.equal(await p.locator('.club-standings tbody tr').count(),20);await fits();
+   assert(await p.locator('.club-standings .club-mark.ucl').count()>0);
+   assert(await p.locator('.club-standings .club-position').count()>0);
+   await p.getByText(/^UEFA access ·/).click();await p.getByText('How UEFA coefficients work').click();await fits();
+   await p.locator('.club-standings tbody tr').first().getByRole('button').click();
+   await p.getByText('League season results',{exact:true}).waitFor();
+   await p.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();
    await tab.getByRole('button',{name:'Matches',exact:true}).click();
    await p.locator('.club-fixture-tile').first().click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
@@ -43,6 +49,9 @@ try{
    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
    await nav.getByRole('button',{name:'Club rankings'}).click();await p.getByLabel('Search club rankings').fill('Arsenal');
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
+   await p.getByRole('button',{name:'Association rankings & access'}).click();
+   assert(await p.locator('tbody tr').count()>45);await fits();
+   assert.equal(await p.getByText('Elo',{exact:true}).count(),0);
    await nav.getByRole('button',{name:'League settings'}).click();
    await p.getByLabel('Premier League simulation level').selectOption('detailed');
    await p.getByText('Saved · Revision 3',{exact:true}).waitFor();

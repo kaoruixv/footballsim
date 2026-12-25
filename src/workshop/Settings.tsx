@@ -63,7 +63,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
         {filtered.map(x=><button className="fm-btn" key={x.id} aria-pressed={selected.has(x.id)}
           disabled={!selected.has(x.id)&&selected.size>=128}
           onClick={()=>selected.has(x.id)?remove(x.id):field(d=>d.teams.push(entry(x.id,destination)))}>
-          {selected.has(x.id)?'✓':'+'} {x.name}{managed.has(x.id)?' ★':''} · {Math.round(x.elo)}</button>)}
+          {selected.has(x.id)?'✓':'+'} {x.name}{managed.has(x.id)?' ★':''}{!x.id.startsWith('c:')&&' · '+Math.round(x.elo)}</button>)}
       </div>
     </div>
     <div className="cw-section">
@@ -77,15 +77,15 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
           return <Button key={s.id} disabled={!size} onClick={()=>edit(d=>{
             const ranked=d.teams.filter(e=>e.entry===s.id).sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0))
             ranked.forEach((e,j)=>e.pot=1+Math.floor(j/size))
-          })}>Fill pots by Elo · {s.name}</Button>
+          })}>Fill pots by {t.teams.some(e=>e.id.startsWith('c:'))?'strength':'Elo'} · {s.name}</Button>
         })}
-        <Button onClick={()=>edit(d=>d.teams.sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0)))}>Sort by Elo</Button>
+        <Button onClick={()=>edit(d=>d.teams.sort((a,b)=>(teams[b.id]?.elo??0)-(teams[a.id]?.elo??0)))}>Sort by {t.teams.some(e=>e.id.startsWith('c:'))?'strength':'Elo'}</Button>
         <Button onClick={()=>field(d=>{d.teams=[];d.hosts=[]})}>Clear field</Button>
       </div>
       {t.teams.map((e,i)=>{
         const team=teams[e.id],name=team?.name??e.id+' (missing)'
         return <div className="cw-entry" key={e.id} role="group" aria-label={name}>
-          <div><strong>{name}{managed.has(e.id)?' ★':''}</strong><p>{team?.association} · {team?Math.round(team.elo):'Unavailable'}</p></div>
+          <div><strong>{name}{managed.has(e.id)?' ★':''}</strong><p>{team?.association}{!e.id.startsWith('c:')&&' · '+(team?Math.round(team.elo):'Unavailable')}</p></div>
           <label>Position<select className="fm-control" aria-label={'Position of '+name} value={i} onChange={ev=>move(i,Number(ev.target.value))}>
             {t.teams.map((_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label>
           {advanced&&<Choice label="Entry stage" options={labels} value={e.entry} set={v=>edit(d=>d.teams[i].entry=v)}/>}
@@ -111,7 +111,7 @@ export function Rules({t,edit,advanced,teams}:Editor&Catalog){
         <Num label="Simulation seed" value={t.seed} max={4294967295} set={n=>edit(d=>d.seed=n)}/>
       </div>
       <div className="cw-row">
-        <Tick label="Update workshop Elo" value={t.rated} set={v=>edit(d=>d.rated=v)}/>
+        <Tick label={t.teams.some(e=>e.id.startsWith('c:'))?'Update simulation strength':'Update workshop Elo'} value={t.rated} set={v=>edit(d=>d.rated=v)}/>
         <Tick label="Central grounds" value={t.neutral} set={v=>edit(d=>{d.neutral=v;if(!v){d.hosts=[];d.venues=[]}})}/>
       </div>
       {t.neutral?<><p>Central grounds are neutral unless one team is a host. Leave venues blank for automatic allocation. Named grounds can stage one match per day.</p>

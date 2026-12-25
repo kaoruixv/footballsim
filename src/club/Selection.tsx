@@ -201,7 +201,7 @@ export function Selection({db,saves,open,launch,busy,combined=false}:{db:ClubDat
             const status=!e.playable?'Records only':e.deferred?'Starts next season':'';
             return <button key={id} type="button" aria-pressed={active}
               aria-label={(active?'Remove ':'Add ')+id+' '+e.title+' · '+association+(e.club?' · '+e.club.name:'')+(status?' · '+status:'')}
-              title={e.status==='generated'?coverage(e):e.elo+' sourced ratings · '+e.results+' results · '+coverage(e)}
+              title={e.status==='generated'?coverage(e):e.results+' results · '+coverage(e)}
               className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
               <Crests entry={e} match={e.club?.id}/>
               <span className="competition-label">

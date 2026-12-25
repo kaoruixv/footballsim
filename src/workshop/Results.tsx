@@ -23,6 +23,7 @@ export function CopyNotice({template,selected}:{template?:Template;selected?:str
 export function Results({record,next,replay,load}:{record:Archive;next?:()=>void;replay?:()=>void;load?:()=>void}){
   const {template:t,initial,final,results,movements}=record.season
   const teams=final.teams
+  const showElo=Object.keys(teams).some(id=>!id.startsWith('c:'))
   const [id,select]=useState(results.find(x=>x.champion)?.id??results.at(-1)!.id)
   const [team,watch]=useState('')
   const [limit,show]=useState(50)
@@ -70,11 +71,11 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
             <td>{row.goals}</td><td>{row.assists}</td><td>{row.yellow}</td><td>{row.red}</td><td>{row.awards}</td></tr>)}</tbody>
         </table></div>
       </details>}
-      <details><summary>Team statistics & Elo</summary>
-        <p>Match scores before penalties. Elo is local to this series.</p>
-        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Team totals"><table><thead><tr>{['Team','W','D','L','GF','GA','Elo','±'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <details><summary>Team statistics{showElo?' & Elo':''}</summary>
+        <p>Match scores before penalties.{showElo?' Elo is local to this series.':''}</p>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Team totals"><table><thead><tr>{['Team','W','D','L','GF','GA',...(showElo?['Elo','±']:[])].map(h=><th key={h}>{h}</th>)}</tr></thead>
           <tbody>{stats.map(x=><tr key={x.id}><td>{x.name}</td><td>{x.wins}</td><td>{x.draws}</td><td>{x.losses}</td>
-            <td>{x.goals}</td><td>{x.against}</td><td>{Math.round(x.elo)}</td><td>{Math.round(x.elo-initial.teams[x.id].elo)}</td></tr>)}</tbody></table></div>
+            <td>{x.goals}</td><td>{x.against}</td>{showElo&&<><td>{x.id.startsWith('c:')?'—':Math.round(x.elo)}</td><td>{x.id.startsWith('c:')?'—':Math.round(x.elo-initial.teams[x.id].elo)}</td></>}</tr>)}</tbody></table></div>
       </details>
     </section>
     <section className="cw-section">

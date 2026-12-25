@@ -13,7 +13,7 @@ import {recentForm} from './recentForm';
 import {playerTotals} from '../engine/management';
 import './clubShell.css';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, view} from './bridge';
+import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, view, preview as previewEdition} from './bridge';
 import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
@@ -22,7 +22,8 @@ import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls
 import {Crest,CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
 import {SeasonTimeline} from './SeasonTimeline';
-import {nextRatingBoundary,ratingLookup} from '../engine/club/seasonalElo';
+import {ClubRankings,LeagueAccess} from './Coefficients';
+import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} from './tableInsights';
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
@@ -57,6 +58,7 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
   const [branchName,setBranchName]=useState('');
   const pack=packs.find(p=>p.competition===code)!;
   const current=useMemo(()=>view(t.snapshot,pack),[t.snapshot,pack]);
+  const coefficients=useMemo(()=>tab==='Overview'||tab==='Table'||tab==='Clubs'?coefficientView(packs,simulation?.state):undefined,[packs,simulation,tab]);
   const results=useMemo(()=>current.fixtures.reduce((n,f)=>n+Number(!!f.score),0),[current]);
   const level=t.settings[code];
   const invalidated=simulation?.state.invalidated.length??0;
@@ -99,9 +101,6 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
         <span aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
         <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
-        {simulation?.state.options.eloPolicy&&<a className="text-xs text-accent-ink hover:underline" href="#elo-checkpoint" onClick={event=>{
-          event.preventDefault();navigate('Timeline');requestAnimationFrame(()=>document.getElementById('elo-checkpoint')?.focus());
-        }}>Next Elo update · {nextRatingBoundary(t.date)} →</a>}
         {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
       </div>
       {!simulation&&(packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
@@ -140,15 +139,16 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
-      {current.warnings?.map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
-      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
+      {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
+      {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
+      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>navigate('Matches',code,{id:f.id,date:f.date??t.date,competition:code,title:pack.title,home:current.clubs[f.home]?.name??'',away:current.clubs[f.away]?.name??'',national:false,projected:false})}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
       {tab==='Stats'&&<ClubStats edition={current}/>}
-      {tab==='Table' && <Table edition={current} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
+      {tab==='Table' && <Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
       {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
-      {tab==='Clubs' && <Clubs profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
+      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>}
@@ -158,8 +158,10 @@ export function Competition({modes,national,timelineId,timeline:t,loadWorkshop,d
   </fieldset></CrestVersion.Provider>;
 }
 
-function Table({edition:e,preview=false,openClub,limit}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void;limit?:number}) {
+function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coefficients}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
+  const marks=useMemo(()=>tableMarks(e,pack,packs,coefficients?.history??[],state),[e,pack,packs,coefficients,state]);
+  const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
   const form=useMemo(()=>recentForm(e.fixtures),[e.fixtures]);
   return <>
     {e.finalPool && <details className="p-4">
@@ -191,11 +193,11 @@ function Table({edition:e,preview=false,openClub,limit}:{edition:Edition;preview
     </details>)}
     {e.table?.length?<div className="overflow-auto">
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
-      <table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+4):nth-child(-n+8)]:hidden')}>
+      <table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':'Standings'} Point adjustments are included. Form: last five recorded competition results, oldest to latest.</caption>
-        <thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
-        <tbody>{e.table.slice(0,limit??e.table.length).map((row,i)=><tr key={row.club} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
-          <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):i+1}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
+        <thead><tr>{['#','Club','Inf','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
+        <tbody>{e.table.slice(0,limit??e.table.length).map((row,i)=><tr key={row.club} data-zone={marks.get(row.club)?.find(m=>m.kind!=='champion')?.kind} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
+          <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <Crest club={e.clubs[row.club]}/>
               {openClub?<button className="min-w-0 text-left hover:underline [overflow-wrap:anywhere]" onClick={()=>openClub(row.club)}>{e.clubs[row.club]?.name}</button>:e.clubs[row.club]?.name}
@@ -203,10 +205,12 @@ function Table({edition:e,preview=false,openClub,limit}:{edition:Edition;preview
           </span>
           {e.champion===row.club&&<small className="block text-amber-ink">Winner</small>}
           {e.movements.filter(m=>m.club===row.club).map(m=><small key={m.kind+m.target} className={'block normal-case '+(m.kind==='relegation'?'text-red-ink':'text-accent-ink')}>{m.kind} → {m.target}</small>)}</th>
+          <td><span className="club-inf">{marks.get(row.club)?.map(m=><span key={m.kind} className={'club-mark '+m.kind+(m.provisional?' provisional':'')} title={m.title} aria-label={m.title}>{m.label}{m.provisional?'*':''}</span>)}</span></td>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
           <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
         </tr>)}</tbody>
       </table>
+      {!!marks.size&&<p className="p-3 text-xs text-muted">C champion · UCL / UEL / UECL European entry · P promoted · R relegated · * provisional position or nomination. Arrows compare the previous recorded match date.</p>}
     </div>:!!Object.keys(e.clubs).length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
       {e.clubs[route.club]?.name??route.club} → {route.target} · {route.stage}</p>)}
@@ -215,20 +219,6 @@ function Table({edition:e,preview=false,openClub,limit}:{edition:Edition;preview
   </>;
 }
 
-function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:(competition:string,id:string)=>void}){
-  const [search,setSearch]=useState('');
-  const [limit,setLimit]=useState(200);
-  const rows=useMemo(()=>{
-    const lookup=ratingLookup(state?.ratingHistory),latest=new Map(state?.editions.map(e=>[e.competition,e]));
-    const clubs=new Map<string,{club:Club;competition:string;elo:number|null}>();
-    for(const p of packs)for(const club of Object.values(latest.get(p.competition)?.clubs??p.clubs)){
-      if(clubs.has(club.id))continue;
-      clubs.set(club.id,{club,competition:p.competition,elo:state?.options.eloPolicy?lookup(club,state.date):club.elo});
-    }
-    return Array.from(clubs.values()).sort((a,b)=>(b.elo??-Infinity)-(a.elo??-Infinity)||a.club.name.localeCompare(b.club.name));
-  },[packs,state]);
-  return <section className="fm-panel"><div className="fm-header-bar px-4"><h2 className="font-bold">Club rankings</h2></div><p className="px-4 pt-3 text-xs text-muted">{state?.options.eloPolicy?'Current simulation Elo (includes estimated starting ratings where required).':'Opening sourced Elo — unknown ratings are not ranked.'} Active competitions only.</p><div className="p-3"><input className="fm-control w-full" aria-label="Search club rankings" type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(200)}}/></div><div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>#</th><th>Club</th><th>Elo</th></tr></thead><tbody>{rows.map((r,i)=>({r,i})).filter(({r})=>r.club.name.toLowerCase().includes(search.toLowerCase())).slice(0,limit).map(({r,i})=><tr key={r.club.id}><td>{r.elo==null?'—':i+1}</td><td><button className="flex min-w-0 items-center gap-2 text-left" onClick={()=>open(r.competition,r.club.id)}><Crest club={r.club}/>{r.club.name}</button></td><td>{r.elo==null?'Unknown':r.elo.toFixed(1)}</td></tr>)}</tbody></table></div>{rows.filter(r=>r.club.name.toLowerCase().includes(search.toLowerCase())).length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</section>;
-}
 function ClubStats({edition:e}:{edition:Edition}){
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
   const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
@@ -345,17 +335,6 @@ export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:str
   </div>;
 }
 
-export function rating(c:Club,p:Pack) {
-  if(c.elo!==null) return c.elo+' · '+(c.eloSource==='archive_snapshot'?'Archive snapshot · timing uncertain':'ClubElo'+(c.eloMarker?' · provisional':''))+' · '+c.eloDate;
-  const info=c.profile;
-  if(info?.datedScaleEstimate!=null) return info.datedScaleEstimate+' · calibrated estimate · '+info.elofootballDate;
-  if(info?.seasonScaleEstimate!=null) return info.seasonScaleEstimate+' · seasonal estimate';
-  if(info?.simulationSeed!=null) return info.simulationSeed+' · low confidence · '+
-    (info.seedMethod==='tier_prior_only'?'league prior':'results-adjusted prior');
-  if(p.estimates[c.id]!=null) return p.estimates[c.id]+' · C0 estimate';
-  return c.estimate!=null?'Missing rating · simulation estimate '+c.estimate:'Missing rating';
-}
-
 function SquadLists({data}:{data:Squad}) {
   const senior=data.seniorRegistrations, game=data.gameDatabase;
   const [query,setQuery]=useState('');
@@ -381,7 +360,7 @@ function SquadLists({data}:{data:Squad}) {
   </div>;
 }
 
-function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition}:{profile:string;edition:Edition;state?:State;act:Act;db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings;version:string}) {
+function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition,coefficients}:{coefficients?:ReturnType<typeof coefficientView>;profile:string;edition:Edition;state?:State;act:Act;db:ClubDatabase;pack:Pack;packs:Pack[];clubs:Record<string,Club>;settings:Settings;version:string}) {
   const [manager,manage]=useState('')
   const [query,setQuery]=useState('')
   const [selected,setSelected]=useState(profile)
@@ -403,11 +382,10 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition}:
     request.then(d=>{if(active)setData(d)},e=>{if(active)setError(e.message)});
     return ()=>{active=false};
   },[db,index,open,settings,pack,detailed,attempt,version]);
-  const lookup=useMemo(()=>ratingLookup(state?.ratingHistory),[state?.ratingHistory]);
   const sorted=useMemo(()=>Object.values(clubs).sort((a,b)=>a.name.localeCompare(b.name)),[clubs]);
   const clubDetails=useMemo(()=>new Set(index.details),[index]);
   return <div className="p-4">
-    <p className="mb-2 text-xs text-muted">Opening ratings · {pack.start} · {detailed?'Observations may overlap across sources, are incomplete and do not verify registration.':'Background mode skips player data. Switch to Detailed to see available squads.'} Crest dates unverified.</p>
+    <p className="mb-2 text-xs text-muted">{detailed?'Observations may overlap across sources, are incomplete and do not verify registration.':'Background mode skips player data. Switch to Detailed to see available squads.'} Crest dates unverified.</p>
     <div className="mb-3 flex flex-wrap gap-2">
       {selected?<button className="fm-btn" onClick={()=>setSelected('')}>All clubs</button>:
       <input className="fm-control grow" type="search" placeholder="Search clubs" aria-label="Search clubs" value={query} onChange={event=>setQuery(event.target.value)}/>}
@@ -416,8 +394,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition}:
     {sorted.filter(c=>selected?c.id===selected:c.name.toLowerCase().includes(query.trim().toLowerCase())).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2"><Crest club={c} size={36}/><div className="min-w-0 [overflow-wrap:anywhere]"><strong>{c.name}</strong> · {c.association}
-          <p className="text-xs text-muted">{rating(c,pack)}</p>
-          {state?.options.eloPolicy&&<p className="text-xs font-semibold text-accent-ink">Simulation Elo · {lookup(c,state.date).toFixed(1)}</p>}
+          <p className="text-xs text-muted">UEFA coefficient · {coefficients?.scores[c.id]?.toFixed(3)??'Unknown'}</p>
           {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}
           {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':
             c.profile?.squad?'Game reference only':'No dated squad available'}</p>}
@@ -427,7 +404,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition}:
         {detailed && c.profile?.squad && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='squad'} onClick={()=>toggle(c,'squad')}>Squad</button>}
         {detailed && clubDetails.has(c.id) && <button className="fm-btn" aria-expanded={open?.club.id===c.id && open.kind==='observations'} onClick={()=>toggle(c,'observations')}>Player observations</button>}
       </div>
-      {selected===c.id&&<ClubRecord id={c.id} state={state} current={edition}/>}
+      {selected===c.id&&<ClubRecord id={c.id} state={state} current={edition} packs={packs}/>}
       {state&&detailed&&manager===c.id&&<ClubEditor index={index} club={c} db={db} state={state} pack={pack} settings={settings} act={act} version={version}/>}
       {open?.club.id===c.id && (error?<div role="alert" className="mt-2 flex flex-wrap items-center gap-2">
         {error}<button className="fm-btn" onClick={()=>{setError('');retry(n=>n+1)}}>Retry player data</button>
@@ -471,7 +448,13 @@ function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:Retur
   </div>
 }
 
-function ClubRecord({id,state,current}:{id:string;state?:State;current:Edition}) {
+function ClubRecord({id,state,current,packs}:{id:string;state?:State;current:Edition;packs:Pack[]}) {
+  const leagueEditions=useMemo(()=>(state?.editions??[current,...packs.filter(p=>p.tier!==null&&p.competition!==current.competition&&p.clubs[id]).map(p=>previewEdition(p,{}))]).filter(e=>e.table?.some(r=>r.club===id)&&packs.some(p=>p.competition===e.competition&&p.tier!==null)).sort((a,b)=>b.season.localeCompare(a.season)),[state,current,packs,id]);
+  const [chosen,setChosen]=useState('');
+  const selected=leagueEditions.find(e=>seasonId(e.competition,e.season)===chosen)??leagueEditions[0];
+  const snapshots=useMemo(()=>selected?positionSnapshots(selected,packs.find(p=>p.competition===selected.competition),state):[],[selected,packs,state]);
+  const positions=snapshots.flatMap(s=>s.positions[id]===undefined?[]:[{date:s.date,rank:s.positions[id]}]);
+  const title=(code:string)=>packs.find(p=>p.competition===code)?.title??code;
   const rows=useMemo(()=>(state?.editions??[current]).filter(e=>e.clubs[id]).map(e=>{
     const record={key:seasonId(e.competition,e.season),name:e.season+' · '+e.competition,played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
     for(const f of e.fixtures){
@@ -488,7 +471,12 @@ function ClubRecord({id,state,current}:{id:string;state?:State;current:Edition})
     return record;
   }).sort((a,b)=>b.name.localeCompare(a.name)),[id,state,current]);
   return <section className="mt-3 rounded-lg bg-inset p-3">
-    <h3 className="font-bold">Season record</h3>
+    <h3 className="font-bold">League season results</h3>
+    {leagueEditions.length?<div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Position</th><th>Status</th></tr></thead><tbody>{leagueEditions.map(e=><tr key={seasonId(e.competition,e.season)}><td>{seasonLabel(e.season)}</td><td>{title(e.competition)}</td><td>{e.table!.findIndex(r=>r.club===id)+1}</td><td>{e.complete?'Final':'Provisional'}</td></tr>)}</tbody></table></div>:<p className="text-xs text-muted">No recorded league seasons.</p>}
+    <h3 className="mt-4 font-bold">Position history</h3>
+    {selected&&<select className="fm-control mt-2 max-w-full" aria-label="Position history season" value={seasonId(selected.competition,selected.season)} onChange={e=>setChosen(e.target.value)}>{leagueEditions.map(e=><option key={seasonId(e.competition,e.season)} value={seasonId(e.competition,e.season)}>{seasonLabel(e.season)} · {title(e.competition)}</option>)}</select>}
+    {positions.length>0?<><svg role="img" aria-label="League position by recorded match date" className="mt-2 w-full" viewBox="0 0 320 150"><path d="M28 12 V128 H308" stroke="currentColor" opacity=".35" fill="none"/>{[1,Math.ceil(selected!.table!.length/2),selected!.table!.length].map(n=><g key={n}><text x="4" y={14+(n-1)*112/Math.max(1,selected!.table!.length-1)} fill="currentColor" fontSize="9">{n}</text></g>)}<polyline fill="none" stroke="var(--color-accent)" strokeWidth="2.5" points={positions.map((p,i)=>[28+i*280/Math.max(1,positions.length-1),12+(p.rank-1)*112/Math.max(1,selected!.table!.length-1)].join(',')).join(' ')}/>{positions.map((p,i)=><circle key={p.date} cx={28+i*280/Math.max(1,positions.length-1)} cy={12+(p.rank-1)*112/Math.max(1,selected!.table!.length-1)} r="2.5" fill="var(--color-accent)"><title>{p.date}: {p.rank}</title></circle>)}<text x="28" y="144" fontSize="9" fill="currentColor">{positions[0].date}</text><text x="308" y="144" fontSize="9" textAnchor="end" fill="currentColor">{positions.at(-1)!.date}</text></svg><details className="text-xs"><summary>Recorded positions by date</summary><div className="max-h-52 overflow-auto"><table className="fm-data w-full"><tbody>{positions.map(p=><tr key={p.date}><td>{p.date}</td><td>{p.rank}</td></tr>)}</tbody></table></div></details><p className="mt-2 text-xs text-muted">Reconstructed from recorded results in fixture-date order. Split groups use their carry rules; special period or knockout formats show available regular-phase positions and the authoritative current position.</p></>:<p className="text-xs text-muted">No dated league results available.</p>}
+    <h3 className="mt-4 font-bold">Competition record</h3>
     <p className="text-xs text-muted">Recorded and simulated results across loaded competitions. Level scores count as draws, including shootouts.</p>
     <EditionRecords rows={rows}/>
   </section>;

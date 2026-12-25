@@ -46,3 +46,12 @@
 .club-advance-options[open]{width:100%}
 .club-advance-options input{max-width:100%}
 @media(max-width:680px){.club-clock-primary>.fm-btn:first-child{flex:1 0 100%}.club-clock-primary>.fm-btn{flex:1}.club-advance-options{flex:1}.club-advance-options[open]{flex:1 0 100%}}
+.club-inf{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.club-mark{display:inline-block;padding:2px 4px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap;color:white;background:#63778a}
+.club-mark.ucl{background:#355cc4}.club-mark.uel{background:#a54c00}.club-mark.uecl,.club-mark.up{background:#167655}.club-mark.down{background:#a92c48}.club-mark.champion{background:#8b6914}
+.club-mark.provisional{outline:1px dashed currentColor;outline-offset:-2px}
+.club-standings tr[data-zone=ucl]>td:first-child{box-shadow:inset 3px 0 #355cc4}
+.club-standings tr[data-zone=uel]>td:first-child{box-shadow:inset 3px 0 #a54c00}
+.club-standings tr[data-zone=uecl]>td:first-child,.club-standings tr[data-zone=up]>td:first-child{box-shadow:inset 3px 0 #167655}
+.club-standings tr[data-zone=down]>td:first-child{box-shadow:inset 3px 0 #a92c48}
+.club-position{white-space:nowrap;font-weight:700}
