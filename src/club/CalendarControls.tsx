@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Play} from 'lucide-react'
+import {Play,ChevronDown} from 'lucide-react'
 import {day} from '../engine/club/calendar'
 import {nextRatingBoundary} from '../engine/club/seasonalElo'
 import type {CalendarView} from './calendarView'
@@ -65,8 +65,8 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
   return {shown,total,available,competitions,nextClub}
 }
 
-export function CalendarControls({state,first,act,rollover,combined}:{
-  state:State;first?:ScheduledGame;act:(action:Command)=>void;rollover?:()=>void;combined:boolean
+export function CalendarControls({state,first,act,rollover,combined,seasonBoundary}:{
+  state:State;first?:ScheduledGame;act:(action:Command)=>void;rollover?:()=>void;combined:boolean;seasonBoundary?:string
 }) {
   const [target,setTarget]=useState('')
   const {date}=state
@@ -75,21 +75,27 @@ export function CalendarControls({state,first,act,rollover,combined}:{
     if(to>date&&to<=lastCombinedDate)act({type:'advance',through:day(to,-1)})
   }
   const allowed=validDate(target)&&target>date&&target<=lastCombinedDate
-  return <section className="fm-panel clock-panel" aria-label="Advance timeline">
-    <div className="flex flex-wrap items-center gap-2">
+  return <section className="fm-panel club-clock" aria-label="Advance timeline">
+    <div className="club-clock-primary">
       <button className="fm-btn fm-btn-primary" disabled={!first||first.date>=lastCombinedDate}
         onClick={()=>first&&advance(day(first.date,1))}><Play size={14}/>Play next matchday{first&&' · '+readable(first.date)}</button>
-      {[1,7,30].map(n=><button key={n} className="fm-btn" disabled={day(date,n)>lastCombinedDate}
-        onClick={()=>advance(day(date,n))}>Play {n} {n===1?'day':'days'}</button>)}
-      {state.options.eloPolicy&&<button className="fm-btn" disabled={next>lastCombinedDate} onClick={()=>advance(next)}>Advance to Elo window</button>}
       {!combined&&<button className="fm-btn" disabled={!rollover} onClick={rollover}>Next season</button>}
+      <details className="fm-disclosure club-advance-options">
+        <summary>Simulate / advance <ChevronDown size={14}/></summary>
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          {[1,7,30].map(n=><button key={n} className="fm-btn" disabled={day(date,n)>lastCombinedDate}
+            onClick={()=>advance(day(date,n))}>Play {n} {n===1?'day':'days'}</button>)}
+          {state.options.eloPolicy&&<button className="fm-btn" disabled={next>lastCombinedDate} onClick={()=>advance(next)}>Advance to Elo window</button>}
+          {seasonBoundary&&seasonBoundary>date&&seasonBoundary<=lastCombinedDate&&<button className="fm-btn" title="Advance all competitions to this season boundary" onClick={()=>advance(seasonBoundary)}>Advance to season boundary · {readable(seasonBoundary)}</button>}
+        </div>
+        <form className="mt-2 flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(allowed)advance(target)}}>
+          <label className="flex flex-wrap items-center gap-2 text-xs font-semibold">Advance to date
+            <input className="fm-control" type="date" min={day(date,1)} max={lastCombinedDate} value={target} required onChange={e=>setTarget(e.target.value)}/>
+          </label>
+          <button className="fm-btn" disabled={!allowed}>Advance calendar</button>
+        </form>
+      </details>
     </div>
-    <form className="flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(allowed)advance(target)}}>
-      <label className="flex flex-wrap items-center gap-2 text-xs font-semibold">Advance to date
-        <input className="fm-control" type="date" min={day(date,1)} max={lastCombinedDate} value={target} required onChange={e=>setTarget(e.target.value)}/>
-      </label>
-      <button className="fm-btn" disabled={!allowed}>Advance calendar</button>
-    </form>
-    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}All competitions advance together. Play includes the day shown. Advance stops before kickoff.{!combined&&' Next season follows the selected competition.'}</p>
+    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}All competitions advance together. {!combined&&'Next season follows the selected competition.'}</p>
   </section>
 }

@@ -1,6 +1,7 @@
 import { venueLabel } from '../data/stadiums';
 import React from 'react';
 import { Match, Nation } from '../types';
+import {FixtureScoreline} from './FixtureScoreline';
 import { NationFlag } from './NationFlag';
 
 interface MatchCardProps {
@@ -86,17 +87,14 @@ export const MatchCard: React.FC<MatchCardProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-        <div
+      <FixtureScoreline home={<div
           className={`flex items-center justify-end gap-1.5 truncate text-xs ${
             homeWon ? 'font-bold text-heading' : 'font-medium text-ink'
           }`}
         >
           <span className="truncate">{home?.name ?? 'TBD'}</span>
           <NationFlag nation={home} year={effectiveYear} size="xs" />
-        </div>
-
-        <div className="fixture-score min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading">
+        </div>} score={<div className="fixture-score min-w-[54px] rounded border border-line bg-canvas px-2 py-0.5 text-center font-mono-num text-xs font-extrabold text-heading">
           {match.played ? `${match.homeScore} - ${match.awayScore}` : 'vs'}
           {match.homePen !== null && match.homePen !== undefined && (
             <div className="text-[9px] font-semibold text-amber-ink">
@@ -108,17 +106,14 @@ export const MatchCard: React.FC<MatchCardProps> = ({
               (RPL {match.replayScore})
             </div>
           )}
-        </div>
-
-        <div
+        </div>} away={<div
           className={`flex items-center justify-start gap-1.5 truncate text-xs ${
             awayWon ? 'font-bold text-heading' : 'font-medium text-ink'
           }`}
         >
           <NationFlag nation={away} year={effectiveYear} size="xs" />
           <span className="truncate">{away?.name ?? 'TBD'}</span>
-        </div>
-      </div>
+        </div>}/>
 
       {match.played && !compact && (homeGoals.length > 0 || awayGoals.length > 0) && (
         <div className="mt-2 grid grid-cols-2 gap-3 border-t border-line pt-1.5 text-[10px] text-muted">

@@ -47,7 +47,7 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
         <button className="schedule-row" onClick={()=>open(f)}>
           <span className="text-xs text-muted">{f.national?'International':'Club'} · {f.title}{f.projectedPairing?' · Simulated pairing':''}{f.projected?' · Estimated date':''}</span>
           <strong className="club-pair">
-            <span className="club-side home-side"><span>{f.home}</span><Crest club={f.homeClub}/></span>
+            <span className="club-side home-side"><Crest club={f.homeClub}/><span>{f.home}</span></span>
             <span className="font-normal text-muted">vs</span>
             <span className="club-side"><Crest club={f.awayClub}/><span>{f.away}</span></span>
           </strong>

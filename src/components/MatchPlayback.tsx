@@ -7,19 +7,23 @@ import {matchHighlights,liveMatchStats,type MatchHighlight} from '../engine/matc
 import {matchDuration} from '../engine/matchDuration';
 import {Modal} from './Modal';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import type {Match,Nation} from '../types';
+import type {Match,Nation,MatchIncident} from '../types';
+import type {ReactNode} from 'react';
 import {NationFlag} from './NationFlag';
 
-type Fixture={match:Match; nations:Record<string,Nation>};
+type PlaybackTeam=Pick<Nation,'id'|'name'|'code'>;
+type BadgeRenderer=(team:PlaybackTeam|undefined,size:'xs'|'xl')=>ReactNode;
+type Fixture={match:Match; nations:Record<string,PlaybackTeam>; renderBadge?:BadgeRenderer};
+const badge=(team:PlaybackTeam|undefined,year:number,size:'xs'|'xl',renderBadge?:BadgeRenderer)=>renderBadge?renderBadge(team,size):<NationFlag nation={team&&'flag' in team?team as Nation:undefined} year={year} size={size}/>;
 const score=(m:Match,id:string|null,time:number)=>(m.goals??[]).filter(g=>g.teamId===id&&g.minute<=time).length;
 const important=(event:MatchHighlight)=>!['save','wide','corner'].includes(event.kind);
 
-function highlights(m:Match){
+function highlights(m:Match,incidents?:MatchIncident[]){
   const end=matchDuration(m);
   const events:MatchHighlight[]=[
     {minute:0,label:'Kickoff',kind:'period'},
     {minute:46,label:'Second half',kind:'period'},
-    ...matchHighlights(m),
+    ...matchHighlights(m,incidents),
     {minute:45,label:'Half-time · '+score(m,m.homeId,45)+'–'+score(m,m.awayId,45),kind:'period'},
     {minute:end,label:(m.wentToExtraTime?'After extra time':'Full-time')+' · '+m.homeScore+'–'+m.awayScore,kind:'period'},
   ];
@@ -28,7 +32,7 @@ function highlights(m:Match){
   return events.sort((a,b)=>a.minute-b.minute);
 }
 
-export function MatchFeed({match,nations,year,events=highlights(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
+export function MatchFeed({match,nations,year,renderBadge,events=highlights(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
   const end=matchDuration(match);
   const list=useRef<HTMLOListElement>(null);
   const previous=useRef<{count:number;last?:MatchHighlight}>({count:0});
@@ -37,7 +41,7 @@ export function MatchFeed({match,nations,year,events=highlights(match)}:Fixture&
     const old=previous.current;
     previous.current={count:events.length,last:events[events.length-1]};
     const added=events.length-old.count;
-    if(!old.count||added<=0||old.last!==events[old.count-1]||!feed.closest('.match-room')||
+    if(!old.count||added<=0||old.last!==events[old.count-1]||!feed.closest('.match-body')||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches||!feed.animate) return;
     const rows=Array.from(feed.children) as HTMLElement[];
     // Start from the current position even when two events arrive within 210 ms.
@@ -59,7 +63,7 @@ export function MatchFeed({match,nations,year,events=highlights(match)}:Fixture&
       <time>{e.minute>end?'P'+(e.minute-end):e.minute+'′'}</time>
       {['yellow','red'].includes(e.kind)?<i/>:<Icon size={17}/>}
       <div><b>{e.player}</b> <span>{e.label}</span>{e.detail&&<small>{e.detail}</small>}</div>
-      <span className="team-tag">{nations[e.teamId]?.code}<NationFlag nation={nations[e.teamId]} year={year} size="xs"/></span>
+      <span className="team-tag">{nations[e.teamId]?.code}{badge(nations[e.teamId],year,'xs',renderBadge)}</span>
     </li>;
   })}</ol>;
 }
@@ -91,8 +95,8 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
   </section>;
 }
 
-export function MatchPlayback({match,nations,competition,year,close,remaining}:Fixture&{
-  competition:string;year:number;close:()=>void;remaining?:()=>void;
+export function MatchPlayback({match,nations,competition,year,close,remaining,renderBadge,incidents}:Fixture&{
+  competition:string;year:number;close:()=>void;remaining?:()=>void;incidents?:MatchIncident[];
 }){
 
   const [tick,setTick]=useState(0);
@@ -106,7 +110,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   const [speed,setSpeed]=useState(1);
   const [paused,setPaused]=useState(false);
   const [view,setView]=useState<'Highlights'|'All events'|'Stats'>('Highlights');
-  const events=useMemo(()=>highlights(match),[match]);
+  const events=useMemo(()=>highlights(match,incidents),[match,incidents]);
   const end=matchDuration(match);
   const kicks=match.shootout??[];
   const finish=end+kicks.length;
@@ -152,7 +156,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
         </div>
         <div className="scores">
           {[home,null,away].map((team,i)=>team?
-            <div key={i}><NationFlag nation={team} year={year} size="xl"/><b>{team.name}</b></div>:
+            <div key={i}>{badge(team,year,'xl',renderBadge)}<b>{team.name}</b></div>:
             <div key={i}>
               <strong><em key={'h'+homeGoals}>{homeGoals}</em> <span>–</span> <em key={'a'+awayGoals}>{awayGoals}</em></strong>
               <small aria-live={complete||paused?"polite":"off"}>{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
@@ -175,7 +179,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
           </div>
           <div className="feed-scroll">
             {complete&&match.narrative&&<p>{match.narrative}</p>}
-            <MatchFeed match={match} nations={nations} year={year} events={visible}/>
+            <MatchFeed match={match} nations={nations} year={year} renderBadge={renderBadge} events={visible}/>
           </div>
         </section>
         <MatchNumbers match={match} nations={nations} tick={tick}/>
