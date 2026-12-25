@@ -146,13 +146,13 @@ export const NationModal: React.FC<NationModalProps> = ({
             const id=nation.id
             const game=active&&getAllTournamentMatches(active).find(m=>!m.played&&(m.homeId===id||m.awayId===id))
             const fixture=active&&game?tournamentFixture(active,game):undefined
-            const y=fixtureYear(fixture??{},active?.year??year)
+            const y=fixtureYear(fixture??{},game?active!.year:year)
             const bans=new Set(Object.entries(active?.suspendedPlayerKeys??{}).filter(([,n])=>n>0).map(([key])=>key))
             const reports=career.flatMap(t=>getAllTournamentMatches(t)).filter(m=>!m.sharedFrom&&m.stats?.lineups?.[id]).map(nationalReport)
-            return <TeamEditor key={id} id={id} name={nation.name} year={y} regularPenalties enabled={!!management?.enabled}
+            return <TeamEditor key={id+y} id={id} name={nation.name} year={y} regularPenalties enabled={!!management?.enabled}
               saved={management?.teams[id]} roster={getSquadForNation(nation,y,active?.type,playerRatingOffsets)}
               form={formFrom(nation.workloads)} day={matchDay(y,fixture?.fixtureDate,nation.workloads?.at(-1)?.day)}
-              bans={bans} reports={reports} note={(active?.name??String(y))+' · Selection follows competition eligibility.'}
+              bans={bans} reports={reports} note={(active?active.name+' · ':'')+y+' selection · Selection follows competition eligibility.'}
               save={(enabled,plan)=>{
                 const teams={...management?.teams}
                 if(plan)teams[id]=plan

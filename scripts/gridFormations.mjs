@@ -31,13 +31,13 @@ try{
   }
   const roster=['GK','GK',...Array(6).fill('DF'),...Array(7).fill('MF'),...Array(6).fill('FW')].map((position,i)=>({id:'p'+i,name:'Player '+i,position,rating:70+i/10,isReal:true}))
   const moved=m.moveGrid(base,1,0)
-  const auto=m.selectTeam('x',roster,{grid:moved,formation:'4-4-2'},0,{},undefined,2026,false,false)
+  const auto=m.arrangeTeam('x',roster,{grid:moved,formation:'4-4-2'},0,{},undefined,2026,false,false)
   assert.equal(auto.starters[1].position,'FW')
-  const initial=m.selectTeam('x',roster,{formation:'4-4-2'},0,{},undefined,2026,false,false)
-  const strict=m.selectTeam('x',roster,{grid:moved,formation:'4-4-2',starters:initial.starters.map(p=>p.id)},0,{},undefined,2026,false,false)
+  const initial=m.arrangeTeam('x',roster,{formation:'4-4-2'},0,{},undefined,2026,false,false)
+  const strict=m.arrangeTeam('x',roster,{grid:moved,formation:'4-4-2',starters:initial.starters.map(p=>p.id)},0,{},undefined,2026,false,false)
   assert.equal(strict.starters[1].position,'FW')
   // Legacy timelines must still pin out-of-unit manual picks.
-  const pinned=m.selectTeam('x',roster,{grid:moved,formation:'4-4-2',starters:initial.starters.map(p=>p.id)},0,{},undefined,2026,false,false,false)
+  const pinned=m.arrangeTeam('x',roster,{grid:moved,formation:'4-4-2',starters:initial.starters.map(p=>p.id)},0,{},undefined,2026,false,false,false)
   assert.equal(pinned.starters[1].id,initial.starters[1].id)
   assert.equal(pinned.squad[1].position,'FW')
   assert.equal(pinned.squad[1].natural,'DF')
@@ -47,7 +47,7 @@ try{
     const plan={grid,formation:'4-4-2'}
     assert(m.validPlan(plan))
     const eligible=grid.every(c=>grid.filter(x=>m.position(m.gridRole(x))===m.position(m.gridRole(c))).length<=roster.filter(p=>p.position===m.position(m.gridRole(c))).length)
-    const selected=m.selectTeam('x',roster,plan,0,{},undefined,2026,false,false,eligible)
+    const selected=m.arrangeTeam('x',roster,plan,0,{},undefined,2026,false,false,eligible)
     if(eligible)assert(selected.starters.every((p,i)=>p.position===m.position(selected.slots[i])))
     else assert(grid.some(c=>grid.filter(x=>m.position(m.gridRole(x))===m.position(m.gridRole(c))).length>roster.filter(p=>p.position===m.position(m.gridRole(c))).length))
     assert.deepEqual(selected.sheet.grid,grid)
@@ -55,11 +55,11 @@ try{
     assert.equal(new Set(selected.starters.map(p=>p.id)).size,11)
     assert.equal(selected.starters[0].position,'GK')
     assert(selected.squad.every(p=>p.isReal))
-    const line=l.buildLineup('x',2026,undefined,0,roster,roll,selected)
+    const line=l.buildPreparedLineup('x',2026,undefined,0,roster,roll,selected)
     assert.deepEqual(line.appearances.filter(a=>!a.on).map(a=>a.role),grid.map(m.gridRole))
   }
   const compact=[32,26,27,28,21,16,17,18,12,1,3],wide=[32,25,26,28,29,15,16,18,19,0,4]
-  const side=grid=>l.buildLineup('x',2026,undefined,0,roster,()=>.6,m.selectTeam('x',roster,{formation:'4-4-2',grid}))
+  const side=grid=>l.buildPreparedLineup('x',2026,undefined,0,roster,()=>.6,m.arrangeTeam('x',roster,{formation:'4-4-2',grid}))
   assert.notDeepEqual(e.scoringExposure([side(compact),side()], [1,1]).regulation,e.scoringExposure([side(wide),side()], [1,1]).regulation)
   assert(m.gridFeatures(wide).width>m.gridFeatures(compact).width)
   assert.deepEqual(e.scoringExposure([side(base),side()], [1,1]).regulation,e.scoringExposure([side(),side()], [1,1]).regulation)
@@ -77,8 +77,18 @@ try{
       const grid=i%2?custom:wide
       const settings={...state.settings,management:{enabled:true,teams:{italy:{grid,formation:'4-4-2'}}}}
       const match=sim.simulateMatch({id:'grid',stage:'GROUP',homeId:'italy',awayId:'france'},state.nations,[],year,settings,false,'WORLD_CUP').updatedMatch
-      assert.deepEqual(match.sheets.italy.grid,grid)
-      assert.deepEqual(match.stats.lineups.italy.filter(a=>a.on===0).map(a=>a.role),grid.map(m.gridRole))
+      const roster=rosters.getSquadForNation(state.nations.italy,year,'WORLD_CUP')
+      const opponent=rosters.getSquadForNation(state.nations.france,year,'WORLD_CUP')
+      if(!m.hasStartingXI(roster)||!m.hasStartingXI(opponent)){
+        assert(match.stats.teamOnly&&!match.sheets&&!match.stats.lineups)
+        continue
+      }
+      const units=grid.map(cell=>m.position(m.gridRole(cell)))
+      const fits=units.every(unit=>units.filter(u=>u===unit).length<=roster.filter(p=>p.position===unit).length)
+      const sheet=match.sheets.italy
+      assert.deepEqual(sheet.grid,fits?grid:undefined)
+      if(!fits)assert(m.supportsFormation(roster,sheet.formation))
+      assert.deepEqual(match.stats.lineups.italy.filter(a=>a.on===0).map(a=>a.role),fits?grid.map(m.gridRole):m.roles(sheet.formation))
       assert(!match.sheets.france.grid)
     }
   }
@@ -97,7 +107,7 @@ try{
   const bad=json(played)
   sim.getAllTournamentMatches(bad.activeTournament).find(f=>f.id===fixture.id).sheets.france.grid[1]=32
   assert.throws(()=>validate.validateTimeline(bad))
-  const props={id:'france',name:'France',roster:rosters.getSquadForNation(state.nations.france,2024),form:{},day:0,reports:[],enabled:true,note:'',saved:{grid:custom,formation:'4-4-2'},save(){}}
+  const props={year:2024,regularPenalties:true,id:'france',name:'France',roster:rosters.getSquadForNation(state.nations.france,2024),form:{},day:0,reports:[],enabled:true,note:'',saved:{grid:custom,formation:'4-4-2'},save(){}}
   const markup=renderToStaticMarkup(createElement(ui.TeamEditor,props))
   assert.match(markup,/Move selected position/);assert.match(markup,/Custom ·/)
   assert.equal((markup.match(/class="pitch-line"/g)||[]).length,7)

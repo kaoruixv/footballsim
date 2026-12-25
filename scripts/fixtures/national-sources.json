@@ -1,0 +1,19 @@
+{
+  "docs/individual-cap-sources.csv": "edd0bf57ff53270005b543521f4441895469ff9d486edddae1ee7870143475d1",
+  "docs/international-career-sources.csv": "d501dde9030838ebac09645b2bc56e37b712109d8f09628eb71895dca843b58f",
+  "docs/national-birth-evidence.csv": "6d6303c36e50b68eb5851c6b84b148bd26745a362d5f00f13ce513b80b6cc7c8",
+  "docs/national-identity-links.csv": "be02d881e29f38e921e532cf79f46ff9388c725186608a78ae4049ed395bda8a",
+  "docs/national-name-variants.csv": "386b1aaf82c6845edf3c88ee7e3483f3989fbd1749e369edfd9e748c77ea13b8",
+  "docs/national-rotation-review.csv": "b3618506a005b4da218acbcede24ae257f2e781688550f49b7ac3a00520a9598",
+  "docs/uncapped-players.csv": "2af59cf387041e0de34a924c61c93cf20eae7788c527a104f434c43e28260cd7",
+  "src/data/historical/extraSquadPlayers.csv": "942d98bc23cb86056e6f778776b59463ff83718f94bc44a6cfe069cfc03558bc",
+  "src/data/historical/internationalPlayerAliases.json": "cd2177fc76bc05dba0b3a2d0979aa6e26b2a0fa24640e7b1f848fd437f33c9eb",
+  "src/data/historical/internationalPlayerCareers.json": "ce9107ecb0163e86c80692ac7427ea19a8e92b022a19c73f542e9e1260b1137b",
+  "src/data/historical/nationalAliases.csv": "77c6f74be0030b2cd3bf4ba127cb916c7c5060da3673593a6ee9c5e0361d2405",
+  "src/data/historical/nationalBirths.json": "9b268da858ebb92da0d61147ac48649abb0fbbee935eb04a229e328a21446c48",
+  "src/data/historical/nationalSelections.csv": "9f1f68e6dd4ea94eec291887590d9d8e6cf1f39dacd6eccdf8f61de673a7db94",
+  "src/data/historical/otherInternationalEvidence.json": "b8a8f89b7565bc757a63e9f4f61b7b4f7511c5b9fcbb3ca640abc123a9f07775",
+  "src/data/historical/playerEvidence.json": "d2053a935262d3bad2955997ed586dc9df66b80908a4d05153f4ffcc94719398",
+  "src/data/historical/worldCupSquadPlayers.csv": "a5f8039ae0c9a623e05c4504b28f8cf5f83d2c5907f765703c7f4bb73930612c",
+  "src/data/player_database.csv": "4bfe9ddd7a802e9a62e9b4d41c4cd0932061f9506e3f0f014ca59aa0e97f9712"
+}

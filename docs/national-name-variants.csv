@@ -1,0 +1,87 @@
+nation,birth,id,name,variantId,variantName
+brazil,1912-11-19,cls_bra_domingos,Domingos da Guia,ca1942_brazil_3,Domingos
+france,1937-02-01,fcls_fra_wisnieski,Maryan Wisnieski,eu1960_france_10,Maryan Wisniewski
+saudi_arabia,1999-02-09,fafc_ksa_4,Hassan Al-Tambakti,y20_2017_saudi_arabia_475,Hassan Tambakti
+saudi_arabia,1999-02-09,fafc_ksa_4,Hassan Al-Tambakti,y20_2019_saudi_arabia_404,Hassan Tambakti
+uruguay,1905-01-18,fhist_uru_ballesteros,Enrique Ballesteros,ca1935_uruguay_3,Enrique Ballestrero
+uruguay,1905-01-18,fhist_uru_ballesteros,Enrique Ballesteros,ca1937_uruguay_1,Enrique Ballestrero
+algeria,1988-03-05,wc_algeria_P-98016_2014,Liassine Cadamuro-Bentaïba,af2013_algeria_2,Liassine Cadamuro
+algeria,1988-03-05,wc_algeria_P-98016_2014,Liassine Cadamuro-Bentaïba,nt36548,Liassine Cadamuro
+bolivia,1924-07-28,wc_bolivia_P-52656_1950,Benedicto Godoy Véizaga,ca1949_bolivia_3,Benedicto Godoy
+brazil,1922-08-02,wc_brazil_P-17764_1950,Rui,ca1945_brazil_10,Rui Campos
+brazil,1922-08-02,wc_brazil_P-17764_1950,Rui,ca1946_brazil_11,Rui Campos
+cameroon,1966-05-30,wc_cameroon_P-12458_1990,Émile Mbouh,af1986_cameroon_6,Emile Mbouh-Mbouh
+cameroon,1966-05-30,wc_cameroon_P-12458_1990,Émile Mbouh,af1988_cameroon_4,Emile Mbouh-Mbouh
+cameroon,1967-08-18,wc_cameroon_P-53341_1990,Victor N'Dip,af1986_cameroon_2,Victor Ndip Akem
+cameroon,1967-08-18,wc_cameroon_P-53341_1990,Victor N'Dip,af1988_cameroon_2,Victor Ndip Akem
+chile,1905-05-10,wc_chile_P-07122_1930,Víctor Morales,ol1928_chile_10,Víctor Morales Sálas
+chile,1928-05-23,wc_chile_P-09739_1950,Manuel Álvarez Jiménez,ca1947_chile_2,Manuel Álvarez
+chile,1928-05-23,wc_chile_P-09739_1950,Manuel Álvarez Jiménez,ca1949_chile_1,Manuel Álvarez
+chile,1928-05-23,wc_chile_P-09739_1950,Manuel Álvarez Jiménez,ca1955_chile_2,Manuel Álvarez
+chile,1928-05-23,wc_chile_P-09739_1950,Manuel Álvarez Jiménez,ca1956_chile_2,Manuel Álvarez
+chile,1903-11-05,wc_chile_P-49261_1930,Guillermo Saavedra,ol1928_chile_14,Guillermo Saavedra Tapia
+chile,1930-12-29,wc_chile_P-73717_1950,Guillermo Díaz,ca1955_chile_5,Guillermo Díaz Zambrano
+chile,1897-02-02,wc_chile_P-97943_1930,Ulises Poirier,ca1926_chile_3,Ulises Poirrier
+costa_rica,1987-02-14,gc2009_costa_rica_11,Pablo Herrera,nt70048,Pablo Herrera Barrantes
+costa_rica,1970-08-08,wc_costa_rica_P-74237_1990,Rónald González Brenes,ca1997_costa_rica_1,Rónald González
+costa_rica,1970-08-08,wc_costa_rica_P-74237_1990,Rónald González Brenes,ca2001_costa_rica_1,Rónald González
+costa_rica,1970-08-08,wc_costa_rica_P-74237_1990,Rónald González Brenes,gc1991_costa_rica_1,Rónald González
+egypt,1963-01-19,wc_egypt_P-47911_1990,Alaa Maihoub,af1986_egypt_5,Alaa Mayhoub
+egypt,1991-01-25,af2017_egypt_2,Ahmed Hegazy,ol2012_egypt_6,Ahmed Hegazi
+egypt,1991-01-25,af2017_egypt_2,Ahmed Hegazy,y20_2011_egypt_384,Ahmed Hegazi
+egypt,1991-01-25,y20_2009_egypt_6,Ahmed Hegazy,y20_2011_egypt_384,Ahmed Hegazi
+ghana,1986-04-01,wc_ghana_P-51458_2006,Haminu Draman,af2006_ghana_12,Haminu Dramani
+ghana,1986-04-01,wc_ghana_P-51458_2006,Haminu Draman,af2008_ghana_8,Haminu Dramani
+ghana,1986-04-01,wc_ghana_P-51458_2006,Haminu Draman,af2010_ghana_6,Haminu Dramani
+ghana,2004-03-08,wc_ghana_P-62854_2022,Abdul Fatawu Issahaku,af2021_ghana_3,Abdul Fatawu
+ghana,2004-03-08,wc_ghana_P-62854_2022,Abdul Fatawu Issahaku,wc2026_ghana_4,Abdul Fatawu
+ghana,1989-11-10,wc_ghana_P-79898_2010,Daniel Agyei,af2010_ghana_5,Daniel Adjei
+ghana,1989-11-10,wc_ghana_P-79898_2010,Daniel Agyei,af2012_ghana_1,Daniel Adjei
+iran,1955-06-02,wc_iran_P-36867_1978,Hassan Roshan,as1980_iran_13,Hassan Rowshan
+israel,1940-11-29,wc_israel_P-37385_1970,Danny Shmulevich-Rom,as1968_israel_3,Dani Shmulevich
+ivory_coast,1986-11-28,wc_ivory_coast_P-19422_2010,Benjamin Angoua,ol2008_ivory_coast_5,Angoua Brou Benjamin
+kuwait,1959-04-07,wc_kuwait_P-15273_1982,Jamal Al-Qabendi,as1984_kuwait_2,Jamal Al-Qabandi
+kuwait,1957-08-13,wc_kuwait_P-33410_1982,Faisal Al-Dakhil,as1984_kuwait_5,Faisal Al-Dakheel
+morocco,1989-07-01,wc_morocco_P-54137_2018,Mehdi Carcela,nt5215,Mehdi Carcela-González
+north_korea,1988-10-03,wc_north_korea_P-47780_2010,Nam-Chol Pak,as2011_north_korea_13,Pak Nam-chol II
+saudi_arabia,1973-09-08,as1996_saudi_arabia_4,Khamis Al-Owairan,ol1996_saudi_arabia_16,Khamis Alowairan Al-Dosari
+spain,1994-11-21,wc_spain_P-52837_2018,Saúl,nt3802,Saúl Ñíguez
+tunisia,1952-03-23,wc_tunisia_P-32712_1978,Mokhtar Dhouib,af1978_tunisia_1,Mokhtar Dhouieb
+uae,1967-07-13,wc_uae_P-17799_1990,Zuhair Bakheet,as1992_uae_5,Zuhair Bakhit
+uae,1967-07-13,wc_uae_P-17799_1990,Zuhair Bakheet,as1996_uae_6,Zuhair Bakhit
+uae,1962-01-24,wc_uae_P-27017_1990,Fahad Khamees,as1984_uae_5,Fahad Khamees Mubarak
+uae,1965-07-08,wc_uae_P-50458_1990,Yousuf Hussain,as1992_uae_2,Yousuf Hussain Mohamed
+uae,1958-03-02,wc_uae_P-95570_1990,Abdullah Musa,as1984_uae_1,Abdullah Musa Abdullah
+uruguay,1904-01-05,wc_uruguay_P-76186_1930,Miguel Capuccini,ca1927_uruguay_1,Miguel Cappuccini
+ussr,1931-06-02,wc_ussr_P-49145_1958,Viktor Tsarev,eu1960_ussr_2,Viktor Tsaryov
+ussr,1931-11-29,wc_ussr_P-69088_1958,Yuri Voinov,eu1960_ussr_3,Yuriy Voynov
+zaire,1947-12-27,wc_zaire_P-87506_1974,Jean Kembo Uba-Kembo,af1976_zaire_1,Kembo Uba Kembo
+angola,1987-05-30,af2010_angola_11,Djalma,nt5846,Djalma Campos
+angola,1987-05-30,af2012_angola_5,Djalma,nt5846,Djalma Campos
+angola,1987-05-30,af2013_angola_5,Djalma,nt5846,Djalma Campos
+angola,1987-05-30,af2019_angola_5,Djalma,nt5846,Djalma Campos
+brazil,1987-01-09,ca2011_brazil_1,Lucas Leiva,ol2008_brazil_8,Lucas
+brazil,1987-01-09,nt3875,Lucas Leiva,ol2008_brazil_8,Lucas
+canada,1984-05-16,gc2007_canada_17,Issey Nakajima,gc2009_canada_12,Issey Nakajima-Farran
+canada,1984-05-16,gc2007_canada_17,Issey Nakajima,gc2011_canada_21,Issey Nakajima-Farran
+canada,1984-05-16,gc2007_canada_17,Issey Nakajima,gc2013_canada_12,Issey Nakajima-Farran
+canada,1984-05-16,gc2007_canada_17,Issey Nakajima,nt68419,Issey Nakajima-Farran
+egypt,1989-12-09,ol2012_egypt_16,Ahmed Magdi,y20_2009_egypt_18,Ahmed Magdy
+haiti,1986-01-23,gc2007_haiti_2,Jean Sony Alcénat,nt4928,Jean Sony
+haiti,1986-01-23,gc2015_haiti_1,Jean Sony Alcénat,nt4928,Jean Sony
+iraq,1993-12-19,as2015_iraq_6,Ali Adnan,nt29531,Ali Adnan Kadhim
+iraq,1993-12-19,as2015_iraq_6,Ali Adnan,ol2016_iraq_6,Ali Adnan Kadhim
+iraq,1993-12-19,as2019_iraq_5,Ali Adnan,nt29531,Ali Adnan Kadhim
+iraq,1993-12-19,as2019_iraq_5,Ali Adnan,ol2016_iraq_6,Ali Adnan Kadhim
+iraq,1993-12-19,as2023_iraq_4,Ali Adnan,nt29531,Ali Adnan Kadhim
+iraq,1993-12-19,as2023_iraq_4,Ali Adnan,ol2016_iraq_6,Ali Adnan Kadhim
+kyrgyzstan,2000-01-25,as2023_kyrgyzstan_5,Amantur Shamurzayev,nt21891,Amantur Shamurzaev
+saudi_arabia,1993-06-02,as2015_saudi_arabia_4,Mustafa Al-Bassas,y20_2011_saudi_arabia_330,Mustafa Bassas
+spain,1990-08-28,nt36175,Bojan Krkic,y17_2007_spain_219,Bojan
+turkey,1994-02-26,eu2016_turkey_4,Ahmet Yılmaz Çalık,nt7626,Ahmet Calik
+ukraine,1989-08-03,eu2012_ukraine_13,Yaroslav Rakitskyi,eu2016_ukraine_17,Yaroslav Rakitskiy
+ukraine,1989-08-03,eu2012_ukraine_13,Yaroslav Rakitskyi,nt4072,Yaroslav Rakitskiy
+ukraine,1999-08-26,nt8849,Yukhym Konoplia,y20_2019_ukraine_311,Yukhym Konoplya
+zambia,1987-03-04,af2006_zambia_22,William Njovu,y20_2007_zambia_155,William Njobvu
+zambia,1987-03-04,af2010_zambia_19,William Njovu,y20_2007_zambia_155,William Njobvu
+zambia,1987-03-04,af2013_zambia_14,William Njovu,y20_2007_zambia_155,William Njobvu

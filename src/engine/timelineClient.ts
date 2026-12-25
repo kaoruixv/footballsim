@@ -1,3 +1,4 @@
+import {packQualifiers,restoreQualifiers} from './qualificationTransfer';
 import type {TimelineState, Tournament} from '../types';
 import {encodeTimeline, simulateTimeline, type Outcome, type Reply, type SaveData, type Simulation, type Task} from './timelineTasks';
 
@@ -8,6 +9,7 @@ let idle:number|undefined;
 let unavailable=false;
 
 function release(){
+  if(idle!==undefined)window.clearTimeout(idle);
   worker?.terminate();
   worker=previous=undefined;
 }
@@ -35,6 +37,7 @@ export function warmSimulation(){
 }
 
 async function send(active:Worker,task:Task){
+  if(task.state&&previous)task={...task,...packQualifiers(task.state,previous)};
   const archive=task.state?.tournaments;
   // After a reload, copying a multi-decade history in one postMessage can
   // freeze the page. Send new editions individually with a chance to paint.
@@ -101,6 +104,7 @@ export function runSimulation(input:TimelineState,job:Simulation):Promise<Outcom
       throw new Error(reply.kind==='error'?reply.message:'Simulation interrupted.');
     }
     const {outcome}=reply;
+    if(reply.shared)restoreQualifiers(outcome.state,input,reply.shared);
     const added=outcome.state.tournaments;
     previous=reply.unchanged?input:{...outcome.state,
       tournaments:added.length?input.tournaments.concat(added):input.tournaments};
@@ -108,8 +112,27 @@ export function runSimulation(input:TimelineState,job:Simulation):Promise<Outcom
   });
 }
 
+// A fast-forward worker owns the season until its checkpoint commits. Free
+// the interactive worker's history only after any outstanding save finishes.
+export function suspendSimulationWorker(){
+  return enqueue(async()=>release());
+}
+
+// A season has already gone through encodeTimeline in the calendar worker.
+// Match by snapshot identity and the exact missing journal entries. A retry,
+// fork or switched timeline with different keys takes the normal save path.
+const preparedSeasons=new WeakMap<TimelineState,SaveData>();
+export function stageSeason(snapshot:TimelineState,save:SaveData){
+  preparedSeasons.set(snapshot,save);
+}
+
 export function prepareSave(input:TimelineState,keys:(string|null)[]):Promise<SaveData>{
   return enqueue(async()=>{
+    const season=preparedSeasons.get(input);
+    if(season){
+      preparedSeasons.delete(input);
+      if(keys.length===input.tournaments.length&&keys.every((key,i)=>(key===null)===season.additions.has(i)))return season;
+    }
     // A new, empty timeline should be durable before the engine worker
     // downloads. There are no match reports to validate or serialize yet.
     if(!input.activeTournament && !keys.length &&

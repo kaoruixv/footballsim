@@ -13,7 +13,12 @@ export function register(ids:Set<string>,id:string,at:string){
 
 // The three squad files and Elo sheet contain one record per physical line.
 // Reject truncated fields and invalid quoting before converting any numbers.
-export function readSheet(file:string,raw:string,header:string,visit:(fields:string[],at:string)=>void){
+export function readSheet(...args:Parameters<typeof sheetBatches>){
+  const batches=sheetBatches(...args);
+  while(!batches.next().done){ /* synchronous catalogue validation */ }
+}
+
+export function* sheetBatches(file:string,raw:string,header:string,visit:(fields:string[],at:string)=>void){
   const lines=raw.trimEnd().split(/\r?\n/);
   if(lines[0]!==header) throw new Error(file+':1 unexpected header');
   const width=header.split(',').length;
@@ -38,6 +43,7 @@ export function readSheet(file:string,raw:string,header:string,visit:(fields:str
     if(quoted || fields.length!==width || fields.some(v=>!v.trim()))
       throw new Error(at+' expected '+width+' nonempty fields');
     visit(fields,at);
+    if(i%1024===0)yield;
   }
 }
 

@@ -1,9 +1,12 @@
+import {canonicalPlayerId} from './nationalRoster';
 import {nationalReport,recordWorkload} from './fixtures'
-import {workload} from './management';
+import {fixtureYear,formFrom,matchDay,position,workload} from './management';
+import {reachableShootout} from './shootout';
 import {continueTimeline} from './simulationContext';
 import type {Match,TimelineState,Tournament,TournamentGroup} from '../types';
 import {decision,fixtureTie,type FixedResult} from './resultRules';
-import {computeAnnualPlayerRatingUpdates} from './squads';
+import {matchDuration} from './matchDuration';
+import {computeAnnualPlayerRatingUpdates,getSquadForNation,matchAward} from './squads';
 import {computeMatchEloAndNarrative,recordFixture,updateLeagueMovement,finalizeTournamentSummary,getAllTournamentMatches,knockoutStages,playFixture,
   propagateKnockoutWinners,propagateQualificationPlayoffs,resolveFinalsGroupPlayoffs,
   groupShootout,getTournamentHostIds,simulateMatch,restoreDiscipline,revertMatchEloForReset} from './simulator';
@@ -45,6 +48,12 @@ export function rollbackTournament(state:TimelineState){
 export function planChange(t:Tournament,m:Match){
   const {zone,group,tie,knockout}=fixtureTie(t,m);
   const rules=decision(m,t.type,t.year,knockout,tie);
+  function validateEdit(fixed:FixedResult){
+    rules.validate(fixed);
+    // Keep imported score-only results accessible without inventing kicks.
+    if(fixed.kicks&&!reachableShootout(fixed.kicks)&&!sameScore(m,fixed))
+      throw new Error('This shootout would have ended earlier. Check the kick totals.');
+  }
   const finalGroup=t.groups.find(g=>g.matches.includes(m));
   const ko=t.knockoutMatches.includes(m);
   const playoff=t.playoffMatches?.includes(m);
@@ -68,7 +77,7 @@ export function planChange(t:Tournament,m:Match){
       if(x.awayId) sides.add(x.awayId);
     }
   }
-  return {rules,reason,affected,zone,group,finalGroup,ko,playoff,tie,knockout};
+  return {rules,validateEdit,reason,affected,zone,group,finalGroup,ko,playoff,tie,knockout};
 }
 
 function clearResult(m:Match):Match{
@@ -92,7 +101,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
   let nations=state.nations;
   const discipline=restoreDiscipline(t,(before,old)=>{
     const ids=[old.homeId!,old.awayId!];
-    if(old!==target&&(!ids.some(id=>affectedTeams.has(id))||!lineupConflict(before,old)))return old;
+    if(old!==target&&(!ids.some(id=>affectedTeams.has(id))||!lineupConflict(before,old,nations)))return old;
     const bans=new Set(Object.keys(before.suspendedPlayerKeys??{}));
     const {tie,knockout}=fixtureTie(t,old);
     // Use the recorded team sheets and fitness at kickoff, not today's team plan.
@@ -102,7 +111,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
       const side=nations[id];
       const index=side.workloads?.findIndex(w=>w.key===old.workloadKey)??-1;
       if(index>=0)atKickoff[id]={...side,workloads:side.workloads!.slice(0,index)};
-      if(old.sheets?.[id])teams[id]={...old.sheets[id],starters:old.stats?.lineups?.[id]?.filter(a=>!a.on).map(a=>a.playerId!)};
+      if(old.sheets)teams[id]={...old.sheets[id],starters:old.stats?.lineups?.[id]?.filter(a=>!a.on).map(a=>a.playerId!)};
     }
     const settings={...state.settings,management:old.sheets?{enabled:true,teams}:undefined};
     const {updatedMatch:report}=simulateMatch(old,atKickoff,getTournamentHostIds(t),t.year,settings,
@@ -115,7 +124,7 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
     for(const id of ids){
       affectedTeams.add(id);
       const side=nations[id];
-      if(!old.workloadKey||!side.workloads||!sheets?.[id])continue;
+      if(!old.workloadKey||!side.workloads||!sheets)continue;
       if(nations===state.nations)nations={...nations};
       nations[id]={...side,workloads:side.workloads.map(w=>w.key===old.workloadKey
         ?workload(w.key,w.day,id,nationalReport(match)):w)};
@@ -138,10 +147,12 @@ function refreshStats(state:TimelineState,t:Tournament,target:Match){
 }
 
 export function sameScore(m:Match,f:FixedResult){
+  const implicitExtra=m.wentToExtraTime&&m.regulation&&(f.kicks||f.replay||f.lots||m.seeded1954);
+  const regulation=f.regulation??(implicitExtra?f.score:undefined);
   return m.played&&m.homeScore===f.score[0]&&m.awayScore===f.score[1]&&
     (m.homePen??undefined)===f.kicks?.[0]&&(m.awayPen??undefined)===f.kicks?.[1]&&
     (m.replayScore?.split(' ')[0]??'')===(f.replay?.join('-')??'')&&(!f.lots||f.lots===(m.tieWinnerId??m.winnerId))&&
-    (m.wentToExtraTime?m.regulation?.join()??'':'')===(f.regulation?.join()??'');
+    (m.wentToExtraTime?m.regulation?.join():undefined)===regulation?.join();
 }
 
 // Retain the report, including the original match conditions. Only the live
@@ -160,9 +171,19 @@ function recalculateReport(old:Match,nations:TimelineState['nations']):Match{
   return {...match,eloDeltaHome,eloDeltaAway,isUpset,ratingContext,narrative:old.tieWinnerId?old.narrative:narrative};
 }
 
-function lineupConflict(t:Tournament,m:Match){
-  return Object.entries(m.stats?.lineups??{}).some(([team,players])=>
-    players.some(p=>(t.suspendedPlayerKeys?.[team+'::'+p.name]??0)>0));
+function lineupConflict(t:Tournament,m:Match,nations:TimelineState['nations']){
+  return Object.entries(m.stats?.lineups??{}).some(([team,players])=>{
+    if(players.some(p=>(t.suspendedPlayerKeys?.[team+'::'+p.name]??0)>0))return true;
+    if(!m.sheets||!m.workloadKey)return false;
+    // During a refresh the original workload is still in the log. During
+    // a score correction the affected workloads have already been removed.
+    const log=nations[team].workloads??[];
+    const index=log.findIndex(w=>w.key===m.workloadKey);
+    const prior=index<0?log:log.slice(0,index);
+    const day=index<0?matchDay(fixtureYear(m,t.year),m.fixtureDate,prior.at(-1)?.day):log[index].day;
+    const form=formFrom(prior);
+    return players.some(p=>p.playerId&&form[canonicalPlayerId(p.playerId)]?.until>day);
+  });
 }
 
 function recordedScore(m:Match):FixedResult{
@@ -170,6 +191,33 @@ function recordedScore(m:Match):FixedResult{
     kicks:m.homePen!=null?[m.homePen,m.awayPen!]:undefined,
     replay:m.replayScore?.split(' ')[0].split('-').map(Number) as FixedResult['replay'],
     lots:m.tieWinnerId??m.winnerId??undefined};
+}
+
+// Keep the full-time report intact on a kicks-only correction. Keeper
+// credit in the individual award also depends on stops in the shootout.
+function correctShootout(m:Match,t:Tournament,nations:TimelineState['nations'],kicks:NonNullable<FixedResult['kicks']>){
+  const stats=m.stats;
+  const ids=[m.homeId!,m.awayId!];
+  if(!stats?.lineups||ids.some(id=>!stats.lineups![id]?.length))return {shootout:[],shootoutPools:undefined};
+  const {kicks:shootout,pools:shootoutPools}=groupShootout(m,t,nations,kicks);
+  const stops=(list:Match['shootout'])=>list?.filter(k=>k.outcome==='saved').map(k=>k.keeperId).sort().join();
+  if(!stats.manOfTheMatch||stops(m.shootout)===stops(shootout))return {shootout,shootoutPools};
+  const sides=ids.map((id,i)=>{
+    const appearances=stats.lineups![id];
+    const roster=getSquadForNation(nations[id],fixtureYear(m,t.year),t.type);
+    if(fixtureYear(m,t.year)<2031&&appearances.some(a=>!roster.some(p=>p.id===a.playerId&&p.name===a.name)))return undefined;
+    const squad=appearances.map(a=>{
+      const known=roster.find(p=>p.id===a.playerId&&p.name===a.name);
+      return known??{id:a.playerId??a.name,name:a.name,position:position(a.role??'MF'),rating:65,isReal:false};
+    });
+    const opponent=ids[1-i];
+    return {id,squad,lineup:{appearances},minutes:matchDuration(m),
+      shotsFaced:i?stats.homeShotsOnTarget:stats.awayShotsOnTarget,
+      conceded:(m.goals??[]).filter(g=>g.teamId===opponent&&!g.isOwnGoal).length};
+  });
+  if(!sides[0]||!sides[1])return {shootout,shootoutPools};
+  const manOfTheMatch=matchAward([sides[0],sides[1]],m.goals??[],[...m.penalties??[],...shootout]);
+  return {shootout,shootoutPools,stats:{...stats,manOfTheMatch}};
 }
 
 // Run inside the same transaction as the correction. Never transfer a score
@@ -200,11 +248,11 @@ function recalculateFixture(t:Tournament,slot:Match,old:Match,state:TimelineStat
     }
   }
   // Rebuild a report only when its original lineup is no longer eligible.
-  if(lineupConflict(t,old))
+  if(lineupConflict(t,old,nations))
     return playFixture(t,prepared,nations,state.settings,group,conf,fixed);
   let next=recordFixture(t,match,nations,conf);
   if(old.replay){
-    if(lineupConflict(next,old.replay)){
+    if(lineupConflict(next,old.replay,nations)){
       const replay=playFixture(next,{...clearResult(old.replay),replayOf:old.id},nations,state.settings,
         undefined,conf,recordedScore(old.replay));
       match.replay={...replay.match,lotWinnerId:old.replay.lotWinnerId};
@@ -227,10 +275,10 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
   const matches=getAllTournamentMatches(input).filter(x=>x.id===id);
   if(matches.length!==1) throw new Error('Ambiguous or missing fixture.');
   const m=matches[0];
-  const {rules,reason,affected,group,zone,ko,playoff,finalGroup}=planChange(input,m);
+  const {validateEdit,reason,affected,group,zone,ko,playoff,finalGroup}=planChange(input,m);
   if(reason) throw new Error(reason);
   if(fixed){
-    rules.validate(fixed);
+    validateEdit(fixed);
     if(sameScore(m,fixed)) return regenerate?refreshStats(state,input,m):state;
     if(regenerate)fixed={...fixed,regenerate:true};
   }
@@ -263,6 +311,7 @@ function editFixture(state:TimelineState,id:string,fixed:FixedResult|undefined,r
       if(n.workloads)n.workloads=n.workloads.filter(w=>w.key!==result.match.workloadKey&&w.key!==result.match.replay?.workloadKey)
     }
     result.match={...result.match,sheets:m.sheets,formations:m.formations,workloadKey:m.workloadKey,stats:m.stats,goals:m.goals,penalties:m.penalties,cards:m.cards};
+    if(fixed.kicks)Object.assign(result.match,correctShootout(m,t,nations,fixed.kicks));
     recordWorkload(t,result.match,nations)
     if(result.match.replay)recordWorkload(t,result.match.replay,nations)
     // Discard the newly generated bookings along with the synthetic lineups.

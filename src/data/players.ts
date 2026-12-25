@@ -1,5 +1,6 @@
+import {nationalBirth} from './nationalBirth'
 import type {HistoricalPlayer,PlayerPosition,SeniorInternationalCareer} from '../types';
-import {readSheet,register,requireNation} from './catalogue';
+import {sheetBatches,register,requireNation} from './catalogue';
 import evidence from './historical/playerEvidence.json';
 import internationalCareers from './historical/internationalPlayerCareers.json';
 import otherEvidence from './historical/otherInternationalEvidence.json';
@@ -17,11 +18,11 @@ const worldCupOnly = new Set(otherEvidence.worldCupOnly);
 const recordedCaps = new Map(Object.entries(otherEvidence.recordedCaps));
 const careers: Partial<Record<string, CareerEvidence>> = internationalCareers;
 
-export function playerIndex(files:readonly [string,string,boolean][]){
+function* buildIndex(files:readonly [string,string,boolean][]){
   const players:HistoricalPlayer[]=[],ids=new Set<string>();
   const byNation=new Map<string,HistoricalPlayer[]>();
   for(const [file,raw,dated] of files){
-    readSheet(file,raw,header+(dated?',observedYears':''),(fields,at)=>{
+    yield* sheetBatches(file,raw,header+(dated?',observedYears':''),(fields,at)=>{
       const [id,name,nationId,pos,start,end,skill,years]=fields;
       register(ids,id,at);
       requireNation(nationId,at);
@@ -36,7 +37,7 @@ export function playerIndex(files:readonly [string,string,boolean][]){
       const association=capNationId ? {capNationId} : {};
       const player:HistoricalPlayer={
         observations:record?.[2] ?? (years?Object.fromEntries(years.split('|').map(y=>[y,pos as PlayerPosition])):undefined),
-        birthDate:record?.[1]??birthDate,sourceId:record?.[0],olympicExclusions:record?.[3],
+        birthDate:record?.[1]??birthDate??nationalBirth(id),sourceId:record?.[0],olympicExclusions:record?.[3],
         internationalCareer:debutYear!==undefined ? {debutYear,finalCapYear,...association}
           : finalCapYear!==undefined ? {finalCapYear,...association} : undefined,
         uncapped:uncapped.has(id)||undefined,
@@ -46,6 +47,9 @@ export function playerIndex(files:readonly [string,string,boolean][]){
         id,name,nationId,position:pos as PlayerPosition,eraStart,eraEnd,rating,isLegend:false,
       };
       players.push(player);
+      // A name, rating and estimated era alone are not identity evidence.
+      if(!dated&&!record&&!career&&!player.capYears?.length)return;
+      if(player.source==='placeholder'||/^(gen_|amateur_|olpro_|u23(?:oa)?_)|\/cover\//.test(id))return;
       const pool=byNation.get(nationId)??[];
       pool.push(player);
       byNation.set(nationId,pool);
@@ -54,14 +58,42 @@ export function playerIndex(files:readonly [string,string,boolean][]){
   return {players,byNation};
 }
 
+function finish(batches:ReturnType<typeof buildIndex>){
+  let step=batches.next();
+  while(!step.done)step=batches.next();
+  return step.value;
+}
+
+export function playerIndex(files:Parameters<typeof buildIndex>[0]){
+  return finish(buildIndex(files));
+}
+
 // Keep source order stable for merged associations and tied selection ratings.
-// The menu, map and save validation need no rosters. Parse only in a realm
-// that actually asks for a player, and only once in that realm.
-let index:ReturnType<typeof playerIndex>|undefined;
+const batches=buildIndex([
+  ['player_database.csv',base,false],
+  ['historical/worldCupSquadPlayers.csv',world,true],
+  ['historical/extraSquadPlayers.csv',extra,true],
+]);
+
+let complete:ReturnType<typeof playerIndex>|undefined;
+
+// Synchronous consumers (including replay workers) finish any pending rows.
+// Only publish a fully validated index, even on an immediate national start.
 export function getPlayerIndex(){
-  return index??=playerIndex([
-    ['player_database.csv',base,false],
-    ['historical/worldCupSquadPlayers.csv',world,true],
-    ['historical/extraSquadPlayers.csv',extra,true],
-  ]);
+  return complete??=finish(batches);
+}
+
+export function warmHistoricalIndex(){
+  if(complete)return;
+  const step=batches.next();
+  if(step.done)complete=step.value;
+  else setTimeout(warmHistoricalIndex,0);
+}
+let verified:Map<string,string>|undefined
+export function seniorName(id:string){
+  if(!verified){
+    verified=new Map()
+    for(const pool of getPlayerIndex().byNation.values())for(const row of pool)verified.set(row.id,row.name)
+  }
+  return verified.get(id)
 }

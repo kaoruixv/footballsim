@@ -62,7 +62,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
       } ${onClick ? 'cursor-pointer' : 'cursor-default'}`}
     >
       <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-muted">
-        <span className="truncate font-semibold uppercase tracking-wider">{stageTag}</span>
+        <span className="truncate font-semibold uppercase tracking-wider">{stageTag}</span>{match.legacyDetailsUnavailable?<span>Legacy player details unavailable</span>:match.stats?.teamOnly?<span>Team score only</span>:null}
         <div className="flex shrink-0 items-center gap-1">
           {!match.played && home && away && onClick && <span className="font-semibold text-accent-ink">Watch or sim</span>}
           {(match.decidedBy && match.decidedBy !== 'REGULAR') || match.wentToExtraTime ? (

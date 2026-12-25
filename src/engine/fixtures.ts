@@ -15,7 +15,7 @@ export const knockoutStages:Match['stage'][]=['R128','R64','R32','R16','QF','SF'
 
 
 export function fixtureDue(m:Match,year:number,cmd:FixtureCommand){
-  return !m.played && (!cmd.id||m.id===cmd.id) && (m.matchYear??year)<=(cmd.maxYear??Infinity);
+  return !m.played && (!cmd.id||m.id===cmd.id) && fixtureYear(m,year)<=(cmd.maxYear??Infinity);
 }
 
 export function canPlayLeg(t:Tournament,m:Match){
@@ -94,7 +94,7 @@ export function createFixtureEngine({
     const h=home.elo,a=away.elo,hp=home.tempPrestigeBoost??0,ap=away.tempPrestigeBoost??0;
     home.elo=clampElo(h+(match.eloDeltaHome??0));
     away.elo=clampElo(a+(match.eloDeltaAway??0));
-    applyMatchPrestigeBoost(nations,match,match.matchYear??t.year);
+    applyMatchPrestigeBoost(nations,match,fixtureYear(match,t.year));
     const order=(t.resultSequence??0)+1;
     match.effects={order,home:home.elo-h,away:away.elo-a,homePrestige:(home.tempPrestigeBoost??0)-hp,awayPrestige:(away.tempPrestigeBoost??0)-ap};
     const initialDiscipline=t.initialDiscipline??(!t.resultSequence&&!getAllTournamentMatches(t).some(x=>x.played&&x.homeId&&x.awayId&&!x.awardedScore)?
@@ -117,7 +117,7 @@ export function createFixtureEngine({
     if(!m.replayOf&&match.decidedBy==='REPLAY'&&match.replayScore){
       const [rh,ra]=match.replayScore.split(' ')[0].split('-').map(Number);
       const replay:Match={id:m.id+'__replay',stage:m.stage,replayOf:m.id,groupName:'Replay · '+(m.groupName??m.stage),
-        homeId:m.homeId,awayId:m.awayId,matchYear:match.matchYear,played:false,homeScore:null,awayScore:null,unrated:m.unrated};
+        homeId:m.homeId,awayId:m.awayId,matchYear:fixtureYear(match,t.year),played:false,homeScore:null,awayScore:null,unrated:m.unrated};
       const result=playFixture(updated,replay,nations,settings,undefined,conf,{score:[rh,ra]},undefined,ledgers);
       match.replay=result.match;
       match.replay.synthetic=fixed?true:undefined;

@@ -7,9 +7,18 @@ export function shootoutFinished(taken:number,first:number,second:number){
   return first>second+secondLeft||second>first+firstLeft;
 }
 
+// A side can clinch by three goals through its fourth kick, by two
+// on its fifth, or by one in sudden death. Either team can kick first.
+export function reachableShootout([home,away]:Pair){
+  const high=Math.max(home,away);
+  const gap=Math.abs(home-away);
+  return gap>0&&gap<=(high<=4?3:high===5?2:1);
+}
+
 // Search only the first five pairs. Backtrack if a proposed kick would
 // clinch the shootout before the requested totals can be reached.
 export function shootoutPlan([home,away]:Pair):boolean[]|undefined{
+  if(!reachableShootout([home,away]))return undefined;
   const kicks:boolean[]=[];
   function fill(h:number,a:number):boolean{
     if(h>home||a>away)return false;

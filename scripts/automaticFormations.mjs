@@ -29,20 +29,20 @@ try {
  const uneven=roster(4,6,1)
  uneven.find(p=>p.position==='DF').rating=1
  for(let i=0;i<100;i++)assert.equal(mg.automaticFormation('team'+i,2026,uneven),'4-2-3-1')
- const forced=mg.selectTeam('t',uneven,{formation:'4-2-3-1',starters:['p0',uneven.at(-1).id]},0,{},undefined,2026,false,false)
+ const forced=mg.arrangeTeam('t',uneven,{formation:'4-2-3-1',starters:['p0',uneven.at(-1).id]},0,{},undefined,2026,false,false)
  assert(forced.starters.every((p,i)=>p.position===mg.position(forced.slots[i])))
  const depth=roster(4,5,3)
  for(const p of depth.filter(p=>p.position==='FW'))p.rating=95
  assert.equal(mg.automaticFormation('t',2026,depth),'4-3-3')
  const strong=depth.filter(p=>p.position==='FW')
  const banned=new Set(strong.slice(1).map(p=>'t::'+p.name))
- const reshaped=mg.selectTeam('t',depth,{},0,{},banned,2026)
+ const reshaped=mg.arrangeTeam('t',depth,{},0,{},banned,2026)
  assert.equal(reshaped.sheet.formation,'4-2-3-1')
  const form=Object.fromEntries(strong.slice(1).map(p=>[p.id,{day:0,fitness:100,sharpness:85,until:12,ban:0,yellows:0}]))
- assert.equal(mg.selectTeam('t',depth,{},0,form,undefined,2026).sheet.formation,'4-2-3-1')
- assert.equal(mg.selectTeam('t',depth,{formation:'4-4-2'},0,{},banned,2026).sheet.formation,'4-4-2')
- assert.equal(mg.selectTeam('t',depth,{starters:[depth[0].id]},0,{},undefined,2026).sheet.formation,'4-4-2')
- assert.equal(mg.selectTeam('t',depth,{},0,{},undefined,2026,true).sheet.formation,'4-4-2')
+ assert.equal(mg.arrangeTeam('t',depth,{},0,form,undefined,2026).sheet.formation,'4-2-3-1')
+ assert.equal(mg.arrangeTeam('t',depth,{formation:'4-4-2'},0,{},banned,2026).sheet.formation,'4-4-2')
+ assert.equal(mg.arrangeTeam('t',depth,{starters:[depth[0].id]},0,{},undefined,2026).sheet.formation,'4-4-2')
+ assert.equal(mg.arrangeTeam('t',depth,{},0,{},undefined,2026,true).sheet.formation,'4-4-2')
 
  let seed=17
  Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32)
@@ -61,15 +61,16 @@ try {
        assert.deepEqual(line.appearances,[])
        continue
      }
-     assert.equal(line.formation,shape)
+     if(mg.supportsFormation(players,shape))assert.equal(line.formation,shape)
+     assert(mg.supportsFormation(players,line.formation))
      assert.equal(JSON.stringify(players),before)
      const xi=line.appearances.filter(a=>a.on===0)
      assert.equal(xi.length,11,`${year} ${n.id}`)
      assert.equal(new Set(xi.map(a=>a.playerId)).size,11)
-     const template=mg.roles(shape)
+     const template=mg.roles(line.formation)
      const shortage=f=>['DF','MF','FW'].reduce((sum,pos)=>sum+
        Math.max(0,count(f,pos)-players.filter(p=>p.position===pos).length),0)
-     const unavoidable=Math.min(...mg.eraFormations(year).map(shortage))
+     const unavoidable=Math.min(...Object.keys(mg.shapes).map(shortage))
      assert.equal(xi.filter((a,i)=>a.role!==template[i]).length,unavoidable)
      for(const a of line.appearances){
        const natural=players.find(p=>p.id===a.playerId).position
@@ -77,7 +78,7 @@ try {
        if(a.on===0)assert.equal(a.role,mg.position(template[xi.indexOf(a)])===natural?template[xi.indexOf(a)]:natural)
      }
      assert.equal(lu.onPitch(line,0).filter(p=>p.position==='GK').length,1)
-     dist[shape]=(dist[shape]??0)+1
+     dist[line.formation]=(dist[line.formation]??0)+1
      selections++
    }
    distributions[year]=dist
@@ -103,9 +104,19 @@ try {
      const explicit=i%2===1
      const settings={...state.settings,management:{enabled:true,teams:{italy:explicit?{formation:'4-4-2'}:{}}}}
      const m=sim.simulateMatch({id:'managed-shape',stage:'GROUP',homeId:'italy',awayId:'france'},state.nations,[],year,settings,false,'WORLD_CUP').updatedMatch
+     const covered=['italy','france'].every(id=>mg.hasStartingXI(sq.getSquadForNation(state.nations[id],year,'WORLD_CUP')))
+     if(!covered){
+       assert(m.stats.teamOnly&&!m.sheets&&!m.stats.lineups)
+       continue
+     }
      assert(m.sheets)
-     assert(explicit?m.sheets.italy.formation==='4-4-2':mg.eraFormations(year).includes(m.sheets.italy.formation))
-     assert(mg.eraFormations(year).includes(m.sheets.france.formation))
+     for(const id of ['italy','france']){
+       const available=sq.getSquadForNation(state.nations[id],year,'WORLD_CUP')
+       const fits=f=>mg.supportsFormation(available,f)
+       assert(fits(m.sheets[id].formation))
+       if(id==='italy'&&explicit&&fits('4-4-2'))assert.equal(m.sheets[id].formation,'4-4-2')
+       else if(mg.eraFormations(year).some(fits))assert(mg.eraFormations(year).includes(m.sheets[id].formation))
+     }
      for(const id of [m.homeId,m.awayId]){
        assert.equal(m.formations[id],m.sheets[id].formation)
        assert.deepEqual(m.stats.lineups[id].filter(a=>!a.on).map(a=>a.role),mg.roles(m.formations[id]))

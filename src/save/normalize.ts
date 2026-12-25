@@ -1,4 +1,4 @@
-import {restoreRealPlayers} from './realPlayers'
+import {reviewNationalHistory} from './nationalIdentities';
 import { MAX_TIMELINE_YEAR } from '../data/timelineYears';
 import type {TimelineState,SimSettings} from '../types';
 import {SCENARIO_PRESETS} from '../data/scenarios';
@@ -56,6 +56,5 @@ export function normalizeTimelineState(raw: TimelineState): TimelineState {
     },
   };
   if(!raw.customTemplates&&result.customTemplates?.length) validateTimeline(result);
-  restoreRealPlayers(result);
-  return result;
+  return reviewNationalHistory(result);
 }

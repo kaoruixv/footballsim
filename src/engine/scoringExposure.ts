@@ -1,19 +1,24 @@
 import {simulationRandom} from './simulationContext'
 import {onPitch,type MatchLineup} from './lineups'
 import {tacticsAt,intensity,gridFeatures} from './management'
+import {fitsRole} from './roleAssignment'
 import type {PlayerPosition} from '../types'
 
 function units(plan:MatchLineup,minute:number){
   const selection=plan.selection!
   const {sheet,reference}=selection
-  const t=tacticsAt(sheet,minute),geometry=gridFeatures(sheet.grid,sheet.formation)
+  const t=tacticsAt(sheet,minute),geometry=gridFeatures(sheet.grid,sheet.formation,sheet.roleGrid)
   const score={GK:0,DF:0,MF:0,FW:0},count={...score}
   for(const p of onPitch(plan,minute)){
     const pos:PlayerPosition=p.position
     const natural=(p as typeof selection.squad[number]).natural
-    const elapsed=minute-plan.appearances.find(a=>a.playerId===p.id)!.on
+    const appearance=plan.appearances.find(a=>a.playerId===p.id)!
+    // Pre-role club saves used only the primary unit, even if the pinned
+    // roster already carried observations for a secondary role.
+    const inPosition=natural===pos||(plan.naturalOnly!==false&&pos!=='GK'&&p.recordedRoles&&appearance.role&&fitsRole(p,appearance.role))
+    const elapsed=minute-appearance.on
     const fatigue=Math.max(0,elapsed-40)*.085*intensity(sheet,minute)
-    score[pos]+=p.rating-reference[pos]-(natural===pos?0:pos==='GK'?32:12)-fatigue
+    score[pos]+=p.rating-reference[pos]-(inPosition?0:pos==='GK'?32:12)-fatigue
     count[pos]++
   }
   const avg=(pos:PlayerPosition)=>Math.max(-25,Math.min(10,score[pos]/(count[pos]||1)))
@@ -41,7 +46,7 @@ function modifiers(plans:MatchLineup[],minute:number){
 // Condition goal times on the same intervals used for the joint score.
 export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom) {
   const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!))
-  const advanced=plans.every(p=>p.selection)
+  const advanced=!!plans[0].selection
   const changes=advanced?plans.flatMap(p=>[46,76,p.selection!.sheet.switchAt??1,...p.appearances.map(a=>a.on)]):[]
   const starts=[...new Set([1,...exits.flat(),...changes])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
   function ratesAt(minute:number) {

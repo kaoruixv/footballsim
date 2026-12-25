@@ -2,26 +2,24 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+const server=await createServer({cacheDir:'node_modules/.vite-national-'+process.pid,optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 try{
  const [{createInitialState,simulateMatch},{SCENARIO_PRESETS},{createCustomYearState},{getSquadForNation},{selectTeam},{startTimeline}]=await Promise.all(['engine/simulator','data/scenarios','engine/worldBuilder','engine/squads','engine/management','engine/simulationContext'].map(load))
  const {runCommand}=await load('engine/simulationContext')
  const {getPlayerIndex}=await load('data/players')
- const sources=new Set(getPlayerIndex().players.filter(p=>p.source!=='placeholder').map(p=>p.id))
+ const sources=new Set([...getPlayerIndex().byNation.values()].flat().map(p=>p.id))
  const raw=(await server.ssrLoadModule('/src/data/historical/nationalSelections.csv?raw')).default
  for(const line of raw.trim().split('\n').slice(1)){
    const id=line.split(',',3)[1]
    assert(!sources.has(id),'Duplicate evidence ID '+id)
    sources.add(id)
  }
- const output=process.argv[2]
- const startersByTeam=[]
- const identities=new Map()
- const actual=[]
+ const {canonicalPlayerId}=await load('engine/nationalRoster')
  const rows=[['timeline','year','nation','pool','db_placeholder','generated_names','editor_reserves','generated_XI','generated_bench','real_GK','real_DF','real_MF','real_FW','generated_XI_433','generated_senior_pool_before_editor','generated_olympic_pool_before_editor','xi_size','bench_size']]
+ const coverageFailures=[]
  const totals=[['timeline','year','teams','affected_pool','affected_XI','affected_bench','db_slots','name_slots','reserve_slots','no_legal_XI']]
- const fixtures=[['timeline','year','nation','opponent','competition','managed','both_sides_missing','home_XI','away_XI']]
+ const fixtures=[['timeline','year','nation','opponent','competition','managed','team_score_only']]
  const {hasStartingXI}=await load('engine/management')
 
  function check(label,state){
@@ -42,10 +40,13 @@ try{
      for(const group of [roster,pool,starters,bench,forced.squad,senior,olympic]){
        assert.equal(count(group),0,label+' '+year+' '+n.id)
        assert(group.every(p=>sources.has(p.id)),'Untraceable player in '+n.id+' '+year)
-       assert.equal(new Set(group.map(p=>p.id)).size,group.length)
+       assert.equal(new Set(group.map(p=>canonicalPlayerId(p.id))).size,group.length,n.id+' '+year+' duplicate player')
      }
      assert.equal(starters.length,hasStartingXI(roster)?11:0)
-     if(year>=2009||label==='birth_1904'||label==='early_1910')assert.equal(starters.length,11,label+' '+year+' '+n.id)
+     if(year>=2009||label==='birth_1904'||label==='early_1910'){
+       const expected=11
+       if(starters.length!==expected)coverageFailures.push({label,year,nation:n.id,expected,actual:starters.length,positions})
+     }
      assert.equal(forced.starters.length,starters.length)
      if(starters.length){
        assert.equal(starters[0].position,'GK')
@@ -71,41 +72,27 @@ try{
        return state
      })
      assert.ok(m.played && Number.isInteger(m.homeScore)&&Number.isInteger(m.awayScore))
-     const eligible=[n,rival].filter(side=>hasStartingXI(getSquadForNation(side,year,type,{})))
-     const detailed=eligible.length===2
-     assert.equal(!!m.stats.lineups,eligible.length>0,label+' '+year+' '+n.id)
-     assert.equal(!!m.stats.teamOnly,!detailed)
-     if(label==='all211'&&year===1998&&n.id==='senegal')assert.ok(eligible.includes(n),'Reserve an overage place for the only eligible goalkeeper')
+     const detailed=[n,rival].every(t=>hasStartingXI(getSquadForNation(t,year,type,{})))
+     assert.equal(!!m.stats.lineups,detailed,label+' '+year+' '+n.id)
      for(const side of [n,rival]){
        const records=m.stats.lineups?.[side.id]??[]
-       assert.equal(records.filter(a=>a.on===0).length,eligible.includes(side)?11:0)
+       assert.equal(records.filter(a=>a.on===0).length,detailed?11:0)
        const allowed=new Set(getSquadForNation(side,year,type,{}).map(p=>p.id))
        for(const a of records)assert.ok(!a.generated&&allowed.has(a.playerId))
-       assert.equal(!!m.sheets?.[side.id],managed&&eligible.includes(side))
-       for(const goal of m.goals.filter(g=>g.teamId===side.id)){
-         if(eligible.includes(side))assert.ok(goal.isReal===true&&!goal.teamOnly)
-         else assert(goal.teamOnly&&!goal.scorerId&&!goal.scorerName&&!goal.assistId&&!goal.assistName)
-       }
      }
-     if(!detailed)assert(!m.stats.manOfTheMatch&&!m.penalties.length)
-     if(!eligible.length)assert(!m.sheets&&!m.cards.length)
+     if(!detailed){
+       assert(!m.stats.manOfTheMatch&&!m.sheets&&!m.cards.length&&!m.penalties.length)
+       assert(m.goals.every(g=>g.teamOnly&&!g.scorerId&&!g.scorerName&&!g.assistId&&!g.assistName))
+     }else{
+       assert.ok(m.goals.every(g=>g.isReal===true))
+     }
      for(const event of [...m.goals,...m.cards,...m.penalties,...m.shootout,...m.stats.incidents??[],...m.stats.savedShots??[],m.stats.manOfTheMatch]){
        if(!event)continue
        for(const key of ['scorerId','assistId','playerId','replacementId','takerId','keeperId']){
          if(event[key])assert.ok(sources.has(event[key]),'Untraceable '+key+' '+event[key])
        }
      }
-     if(output){
-       for(const team of [n,rival]){
-         const xi=m.stats.lineups?.[team.id]?.filter(a=>a.on===0)??[]
-         if(xi.length)actual.push([label,year,n.id,team.id,...xi.map(a=>a.playerId)])
-       }
-       for(const person of [...roster,...senior,...olympic]){
-         identities.set(person.id,[person.id,person.name,person.position])
-       }
-       startersByTeam.push([label,year,n.id,...starters.map(p=>p.id)])
-     }
-     fixtures.push([label,year,n.id,rival.id,type,Number(managed),Number(!eligible.length),Number(eligible.includes(n)),Number(eligible.includes(rival))])
+     fixtures.push([label,year,n.id,rival.id,type,Number(managed),Number(!detailed)])
      rows.push([label,year,n.id,pool.length,db,count(roster)-db,reserve,xi,sub,...positions,count(forced.starters),count(senior),count(olympic),starters.length,bench.length])
      const stats=[1,+!!count(pool),+!!xi,+!!sub,db,count(roster)-db,reserve,Number(!starters.length)]
      stats.forEach((v,i)=>sum[i]+=v)
@@ -139,17 +126,13 @@ try{
      state.nations,[],season,depleted,true,'WORLD_CUP',undefined,undefined,{}, {score:[2,2],regulation:[2,2],kicks:[5,4]}).updatedMatch
    assert.equal(!!m.stats.teamOnly,expected)
    if(expected){
-     assert.equal(m.stats.lineups.norway,undefined)
-     assert.equal(m.stats.lineups.france.filter(p=>p.on===0).length,11)
-     assert(m.goals.filter(g=>g.teamId==='france').every(g=>g.scorerId&&g.isReal))
-     assert(m.goals.filter(g=>g.teamId==='norway').every(g=>g.teamOnly&&!g.scorerId))
      assert.equal(m.shootout.length,0)
      assert.equal(m.homePen,5)
      assert.equal(m.goals.length,4)
    }else assert.ok(m.stats.lineups.norway.some(a=>a.generated))
  }
  // Import a pre-upgrade report and a saved plan without modifying the original.
- const {restoreRealPlayers}=await load('save/realPlayers')
+ const {reviewNationalHistory}=await load('save/nationalIdentities')
  const {validateTimeline}=await load('save/validate')
  const oldMatch={id:'legacy',stage:'GROUP',homeId:'norway',awayId:'france',matchYear:2030,
    homeScore:1,awayScore:0,played:true,goals:[{scorerName:'Reserve GK 1',scorerId:'db_123',isReal:false,teamId:'norway',minute:8}],
@@ -157,29 +140,28 @@ try{
  const archive={year:2030,groups:[{matches:[oldMatch]}],knockoutMatches:[],highlights:[]}
  const saved={...state,tournaments:[archive],settings:{...state.settings,management:{enabled:true,teams:{
    norway:{starters:['db_123'],bench:['norway/cover/GK1'],captain:'db_123',formation:'4-3-3'}}}}}
- restoreRealPlayers(saved)
- const restored=saved.tournaments[0].groups[0].matches[0]
+ const reviewed=reviewNationalHistory(saved)
+ const restored=reviewed.tournaments[0].groups[0].matches[0]
  assert.equal(restored.homeScore,1)
  assert.equal(restored.goals[0].teamOnly,true)
  assert.equal(restored.stats.lineups,undefined)
  assert.equal(oldMatch.stats.lineups.norway.length,1)
- assert.deepEqual(saved.settings.management.teams.norway,{formation:'4-3-3',bench:[]})
- validateTimeline({...saved,tournaments:[]})
+ assert.deepEqual(reviewed.settings.management.teams.norway.starters,[''])
+ assert(!JSON.stringify(reviewed).includes('db_123'))
+ assert.equal(saved.settings.management.teams.norway.captain,'db_123')
+ validateTimeline({...reviewed,tournaments:[]})
  assert.equal(totals.length-1,171)
  assert.equal(rows.length-1,23808)
+ const output=process.argv[2]
  if(output){
    mkdirSync(output,{recursive:true})
-   const ids=Array.from({length:11},(_,i)=>'player_'+(i+1))
-   function cell(v){
-     const str=String(v)
-     return /[,"\r\n]/.test(str)?'"'+str.replaceAll('"','""')+'"':str
-   }
-   for(const [name,data] of [['summary',totals],['teams',rows],['fixtures',fixtures],
-     ['players',[['id','player','unit'],...identities.values()]],
-     ['senior-XIs',[['timeline','year','nation',...ids],...startersByTeam.map(r=>r.length===3?[...r,...ids.map(()=>'')]:r)]],
-     ['match-XIs',[['timeline','year','fixture_home','nation',...ids],...actual]]]){
-     writeFileSync(join(output,name+'.csv'),data.map(r=>r.map(cell).join(',')).join('\n')+'\n')
-   }
+   for(const [name,data] of [['summary',totals],['teams',rows],['fixtures',fixtures]])
+     writeFileSync(join(output,name+'.csv'),data.map(r=>r.join(',')).join('\n')+'\n')
  }
- console.log('171 cases passed.',rows.length-1,'teams and fixtures,',fixtures.slice(1).filter(r=>r[6]).length,'team-only matches.')
+ if(coverageFailures.length){
+   if(output)writeFileSync(join(output,'coverage-failures.json'),JSON.stringify(coverageFailures,null,2))
+   console.error('National coverage failures (GK, DF, MF, FW)',JSON.stringify(coverageFailures))
+ }
+ assert.equal(coverageFailures.length,0,'Missing or unexpected legal XIs')
+ console.log('171 cases passed.',rows.length-1,'teams and fixtures,',fixtures.slice(1).filter(r=>r.at(-1)).length,'team-only matches.')
 }finally{await server.close()}

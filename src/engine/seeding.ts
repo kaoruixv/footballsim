@@ -56,43 +56,40 @@ export interface ResolveSeedingParams {
   linkedNationsLeague?: NationsLeagueStandings;
 }
 
-export function collectTournamentMatchesForNation(t: Tournament, nationId: string): Match[] {
-  const out: Match[] = [];
-  const pushFromGroups = (groups?: TournamentGroup[]) => {
-    if (!groups) return;
-    for (const g of groups) {
-      for (const m of g.matches) {
-        if (m.played && (m.homeId === nationId || m.awayId === nationId)) {
-          out.push(m);
-        }
-      }
-    }
-  };
-  if (t.qualificationZones) {
-    for (const z of t.qualificationZones) {
-      for (const cr of z.completedRounds ?? []) {
-        pushFromGroups(cr.groups);
-      }
-      pushFromGroups(z.groups);
+// Rank the field with one traversal per edition instead of rescanning every
+// group for each association. This index lives only for the current calculation.
+function matchesByNation(t:Tournament) {
+  const index=new Map<string,Match[]>();
+  function add(id:string|null,m:Match){
+    if(id==null)return;
+    let list=index.get(id);
+    if(!list)index.set(id,list=[]);
+    list.push(m);
+    if(m.replay) list.push(m.replay);
+  }
+  function record(matches?:Match[]){
+    for(const m of matches??[]){
+      if(!m.played||m.resolution||m.sharedFrom)continue;
+      add(m.homeId,m);
+      if(m.awayId!==m.homeId)add(m.awayId,m);
     }
   }
-  if (t.playoffMatches) {
-    for (const m of t.playoffMatches) {
-      if (m.played && (m.homeId === nationId || m.awayId === nationId)) {
-        out.push(m);
-      }
-    }
+  function groups(list?:TournamentGroup[]){
+    for(const g of list??[])record(g.matches);
   }
-  pushFromGroups(t.firstStageGroups);
-  pushFromGroups(t.groups);
-  if (t.knockoutMatches) {
-    for (const m of t.knockoutMatches) {
-      if (m.played && (m.homeId === nationId || m.awayId === nationId)) {
-        out.push(m);
-      }
-    }
+  for(const z of t.qualificationZones??[]){
+    for(const round of z.completedRounds??[]) groups(round.groups);
+    groups(z.groups);
   }
-  return out.filter(m=>!m.resolution&&!m.sharedFrom).flatMap(m=>m.replay?[m,m.replay]:[m]);
+  record(t.playoffMatches);
+  groups(t.firstStageGroups);
+  groups(t.groups);
+  record(t.knockoutMatches);
+  return index;
+}
+
+export function collectTournamentMatchesForNation(t:Tournament,nationId:string):Match[]{
+  return matchesByNation(t).get(nationId)??[];
 }
 
 function collectZoneMatchesForNation(zone: QualificationZone, nationId: string): Match[] {
@@ -209,32 +206,27 @@ export function computeUefaCoefficient40_40_20(
     ? findPriorCycleTournament(completedTournaments, cycle1Type, cycle1Year)
     : undefined;
 
+  const first=isInCycle?options?.currentTournament:t1Fallback;
+  const firstMatches=first&&!(isInCycle&&options?.currentZone)?matchesByNation(first):undefined;
+  const secondMatches=t2&&matchesByNation(t2);
+  const thirdMatches=t3&&matchesByNation(t3);
   for (const [id, nat] of Object.entries(nations)) {
-    // Cycle 1 (40%)
-    let c1Matches: Match[] = [];
-    if (isInCycle) {
-      if (options?.currentZone) {
-        c1Matches = collectZoneMatchesForNation(options.currentZone, id);
-      } else if (options?.currentTournament) {
-        c1Matches = collectTournamentMatchesForNation(options.currentTournament, id);
-      }
-    } else if (t1Fallback) {
-      c1Matches = collectTournamentMatchesForNation(t1Fallback, id);
-    }
+    const c1Matches=isInCycle&&options?.currentZone
+      ?collectZoneMatchesForNation(options.currentZone,id):firstMatches?.get(id)??[];
     const c1 =
       c1Matches.length > 0
         ? c1Matches.reduce((s, m) => s + getUefaMatchPoints(m, id, cycle1Type), 0) / c1Matches.length
         : synthesizeUefaCycleAvg(nat, cycle1Year);
 
     // Cycle 2 (40%)
-    const c2Matches = t2 ? collectTournamentMatchesForNation(t2, id) : [];
+    const c2Matches = secondMatches?.get(id)??[];
     const c2 =
       c2Matches.length > 0
         ? c2Matches.reduce((s, m) => s + getUefaMatchPoints(m, id, cycle2Type), 0) / c2Matches.length
         : synthesizeUefaCycleAvg(nat, cycle2Year);
 
     // Cycle 3 (20%)
-    const c3Matches = t3 ? collectTournamentMatchesForNation(t3, id) : [];
+    const c3Matches = thirdMatches?.get(id)??[];
     const c3 =
       c3Matches.length > 0
         ? c3Matches.reduce((s, m) => s + getUefaMatchPoints(m, id, cycle3Type), 0) / c3Matches.length
@@ -261,7 +253,8 @@ function computeUefaClassicPpg(
   const priorMajor = completedTournaments
     .filter((t) => (t.type === 'EUROS' || t.type === 'WORLD_CUP') && t.year < year)
     .sort((a, b) => b.year - a.year)
-    .slice(0, 2);
+    .slice(0, 2).map(matchesByNation);
+  const current=!currentZone&&currentTournament?matchesByNation(currentTournament):undefined;
 
   for (const [id, nat] of Object.entries(nations)) {
     let pts = 0;
@@ -280,10 +273,10 @@ function computeUefaClassicPpg(
     };
 
     if (currentZone) addMatches(collectZoneMatchesForNation(currentZone, id));
-    else if (currentTournament) addMatches(collectTournamentMatchesForNation(currentTournament, id));
+    else if (current) addMatches(current.get(id)??[]);
 
     for (const t of priorMajor) {
-      addMatches(collectTournamentMatchesForNation(t, id));
+      addMatches(t.get(id)??[]);
     }
 
     let ppg: number;
@@ -408,15 +401,18 @@ export function computeFifaRankingScores(
   const isSumEra = year >= 2018;
   const recent = completedTournaments.filter((t) => (t.type !== 'CUSTOM' || t.customConfig?.affectRatings !== false) && t.year >= year - 4 && t.year <= year);
 
+  const history=recent.map(t=>{
+    const age=year-t.year;
+    const w=age===0?1:age===1?0.5:age===2?0.3:0.2;
+    return {t,w,byNation:matchesByNation(t)};
+  });
+
   for (const [id, nat] of Object.entries(nations)) {
     let perfSum = 0;
     let weightSum = 0;
-
-    for (const t of recent) {
-      const age = Math.max(0, year - t.year);
-      const w = age === 0 ? 1.0 : age === 1 ? 0.5 : age === 2 ? 0.3 : 0.2;
-      const matches = collectTournamentMatchesForNation(t, id);
-      if (matches.length === 0) continue;
+    for (const {t,w,byNation} of history) {
+      const matches=byNation.get(id);
+      if(!matches)continue;
 
       let tPts = 0;
       for (const m of matches) {

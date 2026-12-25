@@ -1,3 +1,4 @@
+import {packHistory} from './archiveStats';
 import {simulationId,runSeason,withWorld,continueTimeline} from './simulationContext';
 import {reconcilePlayerRatings} from './matchChanges';
 import {recordEdition} from './timelineCommands';
@@ -194,6 +195,7 @@ function runCalendar(cur:TimelineState,y:number,allEnabled:boolean,backgroundOnl
     }
     // completeEdition already credited the title. Move the draw to the archive
     // before annual rankings and player updates read the tournament lists.
+    if(!saved)packHistory(res.tournament);
     cur=recordEdition({...cur,customStadiums:res.allCustomStadiums},res.tournament,res.updatedNations,activity.enabled);
     if(saved && cur.ratingBaseline && cur.ratingBaseline.year<y) cur=reconcilePlayerRatings(cur);
   }

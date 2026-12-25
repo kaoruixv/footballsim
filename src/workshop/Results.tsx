@@ -95,6 +95,7 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
           <div><span>{teams[g.home].name}</span><strong>{score.hg} – {score.ag}</strong><span>{teams[g.away].name}</span></div>
           <p>{score.regulation&&'AET · '}{first&&'Aggregate '+(first.ag+score.hg)+'–'+(first.hg+score.ag)+' · '}
             {score.kicks&&'Pens '+score.kicks.join('–')+' · '}{g.decision&&g.decision+' · '}{g.winner&&teams[g.winner].name+' win'}</p>
+          {!g.players&&<p>Team score only{g.legacyDetailsUnavailable?' · Legacy player details unavailable':''}</p>}
           {g.players&&<MatchSheets report={g.players} names={teams}/>}
         </div>
       })}

@@ -1,7 +1,7 @@
 {
   "name": "alt-football-sim",
   "private": true,
-  "version": "0.9.7",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "test:5b": "node scripts/stage5b.mjs",
     "test:timelines": "node scripts/nationalTimelines.mjs",
     "test:timelines:browser": "node scripts/timelinesBrowser.mjs",
-    "test:engine": "node scripts/realRosters2030.mjs && node scripts/catalogueCheck.mjs && node scripts/engineCommands.mjs && node scripts/calendarAdvance.mjs && node scripts/hosting.mjs && node scripts/advancementEdges.mjs",
+    "test:engine": "node scripts/nationalBoundary.mjs && node scripts/realRosters2030.mjs && node scripts/regenerationAudit.mjs && node scripts/catalogueCheck.mjs && node scripts/engineCommands.mjs && node scripts/calendarAdvance.mjs && node scripts/hosting.mjs && node scripts/advancementEdges.mjs",
     "test:editions": "node scripts/auditInputs.mjs && node scripts/editionIntegrity.mjs && node scripts/editionRules.mjs && node scripts/editionViews.mjs && node scripts/statsReplay.mjs && node scripts/matchLaws.mjs",
     "test:performance": "node scripts/profile.mjs && node scripts/performanceBrowser.mjs",
     "test:mobile": "node scripts/saveBrowser.mjs --smoke",
@@ -23,7 +23,10 @@
     "test:release": "node scripts/releaseCheck.mjs",
     "test:worker": "node scripts/timelineWorkerBrowser.mjs",
     "test:upgrade": "node scripts/nationalUpgrade.mjs",
-    "test:international:browser": "node scripts/accessBrowser.mjs && node scripts/tacticsBrowser.mjs && node scripts/qualifiedTeamsBrowser.mjs && node scripts/qualificationMapBrowser.mjs && node scripts/drawChoiceBrowser.mjs && node scripts/managedScoreBrowser.mjs && node scripts/regenerationBrowser.mjs && node scripts/shootoutBrowser.mjs && node scripts/stage5cPublic.mjs && node scripts/timelineWorkerBrowser.mjs"
+    "test:international:browser": "node scripts/accessBrowser.mjs && node scripts/tacticsBrowser.mjs && node scripts/qualifiedTeamsBrowser.mjs && node scripts/qualificationMapBrowser.mjs && node scripts/drawChoiceBrowser.mjs && node scripts/managedScoreBrowser.mjs && node scripts/regenerationBrowser.mjs && node scripts/shootoutBrowser.mjs && node scripts/stage5cPublic.mjs && node scripts/timelineWorkerBrowser.mjs",
+    "test:national:resume": "node scripts/nationalResume.mjs",
+    "test:national:browser": "node scripts/norwayBrowser.mjs",
+    "test:national:matrix": "node scripts/nationalMatrix.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

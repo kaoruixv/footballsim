@@ -9,15 +9,16 @@ try{
     'engine/simulator','engine/simulationContext','engine/timelineCommands','engine/worldBuilder','save/normalize',
     'engine/matchChanges','engine/fixtures','engine/squads','engine/scoringExposure','save/validate'
   ].map(load))
-  const {selectTeam,applyLoad,playerTotals,formFrom,matchDay}=mg
+  const selectTeam=(team,roster,plan,day,form,bans)=>mg.selectTeam(team,roster,plan,day,form,bans,2024)
+  const {applyLoad,playerTotals,formFrom,matchDay}=mg
   const old=ctx.startTimeline(()=>world.createCustomYearState(2024),124)
   assert(!save.normalizeTimelineState(json(old)).settings.management)
   const nation=old.nations.france
   const pool=squads.getSquadForNation(nation,2024,'EUROS')
-  const first=selectTeam('france',pool)
+  const first=selectTeam('france',pool,{formation:'4-4-2'})
   for(const formation of Object.keys(mg.shapes)){
     for(const incomplete of [[],pool.slice(0,4),pool.filter(p=>p.position!=='GK'),pool]){
-      const pick=selectTeam('x',incomplete,{formation,starters:['invalid','missing','missing']},matchDay(1906))
+      const pick=selectTeam('france',incomplete,{formation,starters:['invalid','missing','missing']},matchDay(1906))
       if(incomplete!==pool){
         assert.equal(pick.starters.length,0)
         assert.ok(pick.pool.every(p=>p.isReal && !p.id.includes('/cover/')))
@@ -30,7 +31,7 @@ try{
     }
   }
   const keeper=first.starters[0],forward=first.starters.at(-1),replacement=first.bench.find(p=>p.position==='FW')
-  const plan={starters:first.starters.map(p=>p.id),bench:first.bench.map(p=>p.id),captain:forward.id,
+  const plan={formation:'4-4-2',starters:first.starters.map(p=>p.id),bench:first.bench.map(p=>p.id),captain:forward.id,
     substitution:{out:forward.id,in:replacement.id,minute:46},switchAt:70,late:{counter:1}}
   assert(mg.validPlan(plan))
   const rested=selectTeam('france',pool,{...plan,omitted:[keeper.id,forward.id]})
@@ -49,7 +50,7 @@ try{
   const lineup=lu.buildLineup('france',2024,'EUROS',0,pool,()=>.6,selection)
   assert(lineup.incidents.some(e=>e.minute===46&&e.replacementId===replacement.id&&e.playerId===forward.id))
   assert.equal(selection.sheet.captain,forward.id)
-  const side=(tactics,other={})=>lu.buildLineup('x',2026,undefined,0,pool,()=>.6,selectTeam('x',pool,{tactics,...other}))
+  const side=(tactics,other={})=>lu.buildLineup('france',2024,undefined,0,pool,()=>.6,selectTeam('france',pool,{formation:'4-4-2',tactics,...other}))
   const rates=(a,b)=>exp.scoringExposure([a,b],[1,1]).regulation
   const even=side({})
   const base=rates(even,even)
@@ -88,24 +89,21 @@ try{
   // Combined 0.8.0 regression: earlier edits retain the other managed fixtures
   // and rebuild workload entries once, including calendar-projected dates.
   const franceGroup=source.activeTournament.groups.findIndex(g=>g.nationIds.includes('france'))
-  // The missing side cannot erase the opponent's recorded XI, player
-  // events or workloads, including on save import and fixture edit.
+  // A team-only fixture credits neither side, including after import and edit.
   const depleted=json(source)
   depleted.settings.management.teams.france={omitted:pool.map(p=>p.id)}
   const partial=json(cmd.applyFixture(depleted,{mode:'group',group:franceGroup}).state)
   const scoreOnly=partial.activeTournament.groups[franceGroup].matches.find(m=>m.stats?.teamOnly&&[m.homeId,m.awayId].includes('france'))
   assert(scoreOnly)
   const opponent=scoreOnly.homeId==='france'?scoreOnly.awayId:scoreOnly.homeId
-  assert(!scoreOnly.stats.lineups.france&&!scoreOnly.sheets.france)
-  assert.equal(scoreOnly.stats.lineups[opponent].filter(a=>!a.on).length,11)
-  assert(partial.nations[opponent].workloads.some(r=>r.key===scoreOnly.workloadKey))
+  assert(!scoreOnly.stats.lineups&&!scoreOnly.sheets)
+  assert(!partial.nations[opponent].workloads?.some(r=>r.key===scoreOnly.workloadKey))
   assert(!partial.nations.france.workloads?.some(r=>r.key===scoreOnly.workloadKey))
   validate.validateTimeline(partial)
   const reapplied=edits.changeResult(partial,scoreOnly.id,{score:[2,2]},true)
   const report=reapplied.activeTournament.groups[franceGroup].matches.find(m=>m.id===scoreOnly.id)
-  assert.equal(report.stats.lineups[opponent].filter(a=>!a.on).length,11)
-  assert(report.goals.filter(g=>g.teamId===opponent).every(g=>g.isReal&&g.scorerId))
-  assert(report.goals.filter(g=>g.teamId==='france').every(g=>g.teamOnly&&!g.scorerId))
+  assert(report.stats.teamOnly&&!report.stats.lineups&&!report.sheets)
+  assert(report.goals.every(g=>g.teamOnly&&!g.scorerId&&!g.assistId))
   validate.validateTimeline(json(reapplied))
   const groupState=json(cmd.applyFixture(source,{mode:'group',group:franceGroup}).state)
   const groupBefore=groupState.activeTournament.groups[franceGroup].matches

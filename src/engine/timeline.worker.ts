@@ -1,12 +1,23 @@
+import {packQualifiers,restoreQualifiers} from './qualificationTransfer';
 import {handleSeason,type SeasonRequest} from './advance.worker';
 import type {TimelineState, Tournament} from '../types';
-import {encodeTimeline, simulateTimeline, type Task, type Reply} from './timelineTasks';
+import {encodeTimeline, simulateTimeline, type Task, type Reply, type SaveData} from './timelineTasks';
 
 let last:TimelineState|undefined;
+// Overlap validation and encoding with rendering the fixture result. Only the
+// very next request for this same snapshot and a fully saved archive can use it.
+let pending:SaveData|undefined;
+let expiry:ReturnType<typeof setTimeout>|undefined;
 function run(task:Task):Reply {
+  const prepared=pending;
+  pending=undefined;
+  clearTimeout(expiry);
+  if(task.shared&&task.state)restoreQualifiers(task.state,last,task.shared);
   if(task.kind==='encode'){
     const state=task.state??last;
     if(!state) throw new Error('Save snapshot unavailable.');
+    if(prepared&&!task.state&&task.keys.length===state.tournaments.length&&task.keys.every(k=>k!==null))
+      return {kind:'encoded',save:prepared};
     return {kind:'encoded',save:encodeTimeline(state,task.keys)};
   }
   const {prefix,job}=task;
@@ -21,8 +32,9 @@ function run(task:Task):Reply {
   // Commands can append completed editions. Leave all previously archived
   // objects in the page so the IndexedDB journal can reuse their keys.
   const added=last.tournaments.slice(state.tournaments.length);
-  return {kind:'simulated',unchanged:last===state,
-    outcome:{...outcome,state:{...last,tournaments:added}}};
+  const packed=packQualifiers({...last,tournaments:added},state);
+  return {kind:'simulated',unchanged:last===state,shared:packed.shared,
+    outcome:{...outcome,state:packed.state}};
 }
 
 let staged:Tournament[]=[];
@@ -46,7 +58,18 @@ self.onmessage=({data}:MessageEvent<Message|SeasonRequest>)=>{
       }
     }
     staged=[];
-    self.postMessage(run(data));
+    const reply=run(data);
+    self.postMessage(reply);
+    if(data.kind==='simulate'&&data.job.kind==='fixtures'&&last?.activeTournament?.qualificationZones
+        &&reply.kind==='simulated'&&!reply.unchanged&&!reply.outcome.state.tournaments.length){
+      try{
+        pending=encodeTimeline(last,last.tournaments.map(()=>'known'));
+        expiry=setTimeout(()=>{pending=undefined},2000);
+      }catch{
+        // Defer validation errors to the actual save request and its retry UI.
+        pending=undefined;
+      }
+    }
   }
   catch(error){
     staged=[];

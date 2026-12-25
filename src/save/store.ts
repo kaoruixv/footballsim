@@ -1,3 +1,4 @@
+import {parseArchivedEdition} from '../engine/archiveStats';
 import {checkName,describe,originalId,readLibrary,type Library,type NationalSummary,type Origin,type Point} from './nationalLibrary';
 import {prepareSave} from '../engine/timelineClient';
 import type {TimelineState,Tournament} from '../types';
@@ -175,7 +176,7 @@ export class TimelineStore {
         const state=JSON.parse(snap.body) as TimelineState;
         state.tournaments=[];
         for(const [i,part] of parts.entries()){
-          const t=JSON.parse(part);
+          const t=parseArchivedEdition(part);
           state.tournaments.push(t);
           if(t && typeof t==='object') this.keys.set(t,snap.editions[i]);
           if(part.length>500000) await yieldFrame();

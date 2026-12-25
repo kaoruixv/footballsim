@@ -1,3 +1,4 @@
+import {nationalBirth} from './nationalBirth'
 import type {HistoricalPlayer,PlayerPosition} from '../types'
 import records from './historical/nationalSelections.csv?raw'
 import {readSheet,requireNation} from './catalogue'
@@ -5,24 +6,33 @@ import {readSheet,requireNation} from './catalogue'
 // Supplemental squad records are separate from the verified senior career index.
 // A team sheet is evidence of selection, never an inferred debut or retirement.
 type Observation=HistoricalPlayer & {years:number[], olympic:boolean}
-export function observationDistance(p:HistoricalPlayer,year:number){
-  if(!('years' in p)||!Array.isArray(p.years))return 0
-  return Math.min(...p.years.map((y:number)=>Math.abs(y-year)))
+let supplemental:Map<string,string>|undefined
+export function supplementalName(id:string){
+  if(!supplemental){
+    supplemental=new Map()
+    for(const pool of (index??=load()).values())for(const row of pool)supplemental.set(row.id,row.name)
+  }
+  return supplemental.get(id)
 }
 let index:Map<string,Observation[]>|undefined
 function load(){
+  const ids=new Set<string>()
   const groups=new Map<string,Observation[]>()
   readSheet('nationalSelections.csv',records,'nation,id,name,position,birth,years,appearances',
     ([nationId,id,name,unit,dob,dates,games],at)=>{
       requireNation(nationId,at)
       const years=dates.split('|').map(Number)
-      if(!['GK','DF','MF','FW'].includes(unit)||!name||!id||
-        !years.every((y,i)=>Number.isInteger(y)&&y>=1900&&y<=2030&&(!i||y>years[i-1]))||
-        !Number.isInteger(+games)||+games<0||dob!=='-'&&!/^\d{4}-\d{2}-\d{2}$/.test(dob))
+      if(!['GK','DF','MF','FW'].includes(unit)||!years.every(Number.isInteger)||!name)
         throw new Error('Invalid squad evidence '+at)
+      if(ids.has(id)||!/^(ns\d+_[a-z_]+|(?:rs|rg|pr|cs|eaXI)_[a-z0-9_]+|nft(?:95624|95626|94470|94578|95758)|nt\d+|bh_[a-z0-9_]+_\d+|y(?:17|20)_\d{4}_[a-z_]+_\d+|(?:ol|af|ca|as|gc|eu|wc|cc|un|ec|ea|ar|pk)\d{4}_(?:[a-z0-9_]+_)?\d+)$/.test(id)||
+        years.some(y=>y<1902||y>2026)||/^[., -]|[0-9?]|^(unknown|reserve |player |tbd$)/i.test(name))
+        throw new Error('Unidentified selection '+id+' at '+at)
+      if(dob!=='-'&&(!/^\d{4}-\d{2}-\d{2}$/.test(dob)||!Number.isFinite(Date.parse(dob))||
+        new Date(dob).toISOString().slice(0,10)!==dob))throw new Error('Invalid birth date at '+at)
+      ids.add(id)
       const olympic=id.startsWith('ol')
       const pool=groups.get(nationId)??[]
-      pool.push({nationId,id,name,position:unit as PlayerPosition,birthDate:dob==='-'?undefined:dob,
+      pool.push({nationId,id,name,position:unit as PlayerPosition,birthDate:dob==='-'?nationalBirth(id):dob,
         years,olympic,eraStart:years[0],eraEnd:years.at(-1)!,
         rating:Math.min(79,57+Math.round(4*Math.log1p(Number(games)))),source:'reconstructed'})
       groups.set(nationId,pool)
@@ -30,6 +40,10 @@ function load(){
   return groups
 }
 
+export function observationDistance(p:HistoricalPlayer,year:number){
+  if(!('years' in p)||!Array.isArray(p.years))return 0
+  return Math.min(...p.years.map((y:number)=>Math.abs(y-year)))
+}
 export function additionalPlayers(members:string[],year:number,olympic:boolean){
   if(year<1904||year>2030)return []
   const groups=index??=load()

@@ -140,8 +140,8 @@ export function MatchPlayback({match,nations,competition,year,close,remaining}:F
   const awayGoals=tick>=end?match.awayScore:score(match,match.awayId,tick);
   return <Modal title="Fixture playback" onClose={close} className="match-room">
     {match.stats?.teamOnly&&<p role="status" className="p-3 text-xs">
-      {match.stats.lineups?'One lineup available. Goals for the side with an incomplete squad count toward the team score only.':
-        'Team scores only · Neither team has an eligible starting XI.'}
+      {match.legacyDetailsUnavailable?'Legacy player details unavailable. Team scores retained.':
+        'Team scores only · An eligible starting XI was unavailable.'}
     </p>}
     <div className="match-layout">
       <header className="scoreboard">

@@ -2764,3 +2764,11 @@ zimbabwe,1992,https://www.national-football-teams.com/country/208/1992/Zimbabwe.
 zimbabwe,1997,https://www.national-football-teams.com/country/208/1997/Zimbabwe.html
 zimbabwe,2001,https://www.national-football-teams.com/country/208/2001/Zimbabwe.html
 zimbabwe,2013,https://en.wikipedia.org/wiki/2013_COSAFA_Cup_squads
+
+## 1.0 selection updates
+
+Switzerland's 1905 half-back line follows the Swiss association match sheet at https://matchcenter.football.ch/Default.aspx?lng=1&oid=1&tg=548168.
+Shanon Carmelia's birth date follows https://www.mlssoccer.com/players/shanon-carmelia/.
+Cook Islands positions and squad records follow https://www.national-football-teams.com/country/45/2024/Cook_Islands.html.
+Additional dates and name cross-references are recorded in docs/national-birth-evidence.csv and docs/national-identity-links.csv.
+Senior selections from 2027 to 2030 use the 2026 pool subject to eligibility and availability. They are projections. Olympic age checks use the year of the Games.

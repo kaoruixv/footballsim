@@ -1,4 +1,9 @@
+import {canonicalPlayerId,catalogueIssuedFor,createRosterRegistry,FIRST_GENERATED_YEAR} from './nationalRoster'
+export {FIRST_GENERATED_YEAR,fixtureYear} from './nationalRoster'
 import type {ActivePlayer, Appearance, CardEvent, GoalEvent, MatchIncident, PlayerPosition} from '../types'
+
+import {assignRoles,position} from './roleAssignment'
+export {position}
 
 export const shapes = {
   '4-4-2': ['GK','LB CB CB RB','LM CM CM RM','ST ST'],
@@ -7,16 +12,17 @@ export const shapes = {
   '3-5-2': ['GK','CB CB CB','LM CM DM CM RM','ST ST'],
   '5-3-2': ['GK','LB CB CB CB RB','CM CM CM','ST ST'],
   '3-4-3': ['GK','CB CB CB','LM CM CM RM','LW ST RW'],
+  '2-4-2-2': ['GK','CB CB','LM CM CM RM','AM AM','ST ST'],
   '2-3-5': ['GK','CB CB','LM CM RM','LW ST ST ST RW'],
   '3-2-2-3': ['GK','LB CB RB','DM DM','AM AM','LW ST RW'],
+  '4-1-1-3-1': ['GK','LB CB CB RB','DM','CM','LW AM RW','ST'],
+  '4-1-3-2': ['GK','LB CB CB RB','DM','LM AM RM','ST ST'],
+  '4-1-4-1': ['GK','LB CB CB RB','DM','LM CM CM RM','ST'],
   '4-2-4': ['GK','LB CB CB RB','CM CM','LW ST ST RW']
 }
 export type Formation = keyof typeof shapes
 export const roles = (formation:Formation) => shapes[formation].flatMap(row=>row.split(' '))
-export function position(role:string):PlayerPosition {
-  if(role==='DF'||role==='MF'||role==='FW')return role
-  return role==='GK'?'GK':/B$/.test(role)?'DF':/M$/.test(role)?'MF':'FW'
-}
+
 
 // Pitch coordinates: 5 columns, 7 rows, attacking upwards. Each entry
 // belongs to a stable XI slot, not a player ID; slot zero is always GK.
@@ -28,9 +34,19 @@ export const presetGrids:Record<Formation,readonly number[]>={
   '3-5-2':[32,26,27,28,15,16,17,18,19,1,3],
   '5-3-2':[32,25,26,27,28,29,16,17,18,1,3],
   '3-4-3':[32,26,27,28,15,16,18,19,0,2,4],
+  '2-4-2-2':[32,26,28,15,16,18,19,11,13,1,3],
   '2-3-5':[32,26,28,15,17,19,0,1,2,3,4],
   '3-2-2-3':[32,25,27,29,21,23,11,13,0,2,4],
+  '4-1-1-3-1':[32,25,26,28,29,22,17,0,12,4,2],
+  '4-1-3-2':[32,25,26,28,29,22,15,12,19,1,3],
+  '4-1-4-1':[32,25,26,28,29,22,15,16,18,19,2],
   '4-2-4':[32,25,26,28,29,16,18,0,1,3,4]
+}
+// Role-aware timelines place the holding midfielder on the DM row.
+// Keep the old geometry for replay of grids saved before Alpha.7.
+export const roleGrids:Record<Formation,readonly number[]>={...presetGrids,
+  '4-3-3':[32,25,26,28,29,16,22,18,0,2,4],
+  '3-5-2':[32,26,27,28,15,16,22,18,19,1,3]
 }
 export function validGrid(grid:unknown):grid is number[]{
   return Array.isArray(grid)&&grid.length===11&&grid[0]===keeperCell&&
@@ -60,7 +76,7 @@ export function formationName(sheet:{formation:Formation;grid?:number[]}){
 }
 // Measure a custom layout relative to its starting preset. Merely entering
 // custom mode without moving a slot has no gameplay effect. Old sheets get zero.
-export function gridFeatures(grid:number[]|undefined,formation:Formation='4-4-2'){
+export function gridFeatures(grid:number[]|undefined,formation:Formation='4-4-2',roleGrid=false){
   if(!grid)return {width:0,depth:0,cover:0,central:0}
   function measure(cells:readonly number[]){
     const out=cells.slice(1),cols=out.map(c=>c%5)
@@ -70,7 +86,7 @@ export function gridFeatures(grid:number[]|undefined,formation:Formation='4-4-2'
       cover:new Set(back.map(c=>c%5)).size/5,
       central:out.filter(c=>c>=10&&c<25&&c%5>0&&c%5<4).length/10}
   }
-  const a=measure(grid),b=measure(presetGrids[formation])
+  const a=measure(grid),b=measure((roleGrid?roleGrids:presetGrids)[formation])
   return {width:a.width-b.width,depth:a.depth-b.depth,cover:a.cover-b.cover,central:a.central-b.central}
 }
 
@@ -86,6 +102,8 @@ export function eraFormations(year:number):readonly Formation[] {
   return ['4-3-3','4-2-3-1','4-4-2','3-5-2','3-4-3','5-3-2']
 }
 
+export const fallbackShapes:readonly Formation[]=['4-1-1-3-1','4-1-3-2','4-1-4-1']
+
 const positionCounts=Object.fromEntries(Object.keys(shapes).map(f=>{
   const counts={GK:0,DF:0,MF:0,FW:0}
   for(const role of roles(f as Formation))counts[position(role)]++
@@ -93,6 +111,7 @@ const positionCounts=Object.fromEntries(Object.keys(shapes).map(f=>{
 })) as Record<Formation,Record<PlayerPosition,number>>
 
 export function supportsFormation(roster:readonly ActivePlayer[],formation:Formation){
+  if(roster.some(p=>p.recordedRoles))return !!assignRoles(roster,roles(formation))
   const counts=positionCounts[formation]
   return (Object.keys(counts) as PlayerPosition[]).every(pos=>
     roster.filter(p=>p.position===pos).length>=counts[pos])
@@ -102,8 +121,21 @@ export function supportsFormation(roster:readonly ActivePlayer[],formation:Forma
 // Score the best natural players in each unit; fill any shortage with a penalized
 // out-of-position estimate. A stable team preference breaks close decisions.
 export function automaticFormation<T extends ActivePlayer>(team:string,year:number,roster:readonly T[],
-  ability:(p:T)=>number=p=>p.rating,naturalOnly=true):Formation {
+  ability:(p:T)=>number=p=>p.rating,naturalOnly=true,extended=false):Formation {
   const candidates=eraFormations(year)
+  if(naturalOnly&&roster.some(p=>p.recordedRoles)){
+    let best:Formation|undefined,score=-Infinity
+    candidates.forEach((formation,i)=>{
+      const match=assignRoles(roster,roles(formation),ability)
+      if(!match)return
+      const total=match.score+Math.max(0,8-i*2)+variation(team+'/shape/'+formation)*12
+      if(total>score){score=total;best=formation}
+    })
+    if(best)return best
+    // Keep the standard era presets ahead of the verified recovery shapes.
+    if(extended&&year>=2005)for(const shape of fallbackShapes)if(supportsFormation(roster,shape))return shape
+    throw new Error('No supported formation for recorded positions')
+  }
   const groups={DF:[] as number[],MF:[] as number[],FW:[] as number[]}
   for(const p of roster)if(p.position!=='GK')groups[p.position].push(ability(p)-(p.isReal?0:4))
   const units=['DF','MF','FW'] as const
@@ -187,9 +219,10 @@ export function recover(c:Condition|undefined,day:number):Condition {
   return {...c,day,fitness:Math.min(100,c.fitness+rest*6),
     sharpness:Math.max(65,c.sharpness-Math.max(0,rest-6)*.65)}
 }
-export function applyLoad(form:Form,load:Workload) {
+export function applyLoad(form:Form,load:Workload,national=false) {
   for(const c of Object.values(form)) if(c.ban)c.ban--
-  for(const [id,cost,minutes,injury,red,yellow] of load.players){
+  for(const [raw,cost,minutes,injury,red,yellow] of load.players){
+    const id=national?canonicalPlayerId(raw):raw
     const c=recover(form[id],load.day)
     const yellows=c.yellows+yellow
     form[id]={...c,fitness:Math.max(20,c.fitness-cost),sharpness:Math.min(100,c.sharpness+minutes/10),
@@ -198,7 +231,7 @@ export function applyLoad(form:Form,load:Workload) {
 }
 export function formFrom(log:Workload[]=[]){
   const form:Form=Object.create(null)
-  for(const record of log)applyLoad(form,record)
+  for(const record of log)applyLoad(form,record,true)
   return form
 }
 
@@ -208,45 +241,52 @@ export function variation(id:string) {
   for(const c of id)n=Math.imul(n^c.charCodeAt(0),16777619)
   return (n>>>0)/4294967296
 }
-export const FIRST_GENERATED_YEAR=2031
-export function fixtureYear(match:{fixtureDate?:string;matchYear?:number},edition:number){
-  return Number(match.fixtureDate?.slice(0,4))||match.matchYear||edition
-}
 export function hasStartingXI(players:readonly ActivePlayer[]){
-  return players.some(p=>p.position==='GK') && players.filter(p=>p.position!=='GK').length>=10
+  if(players.length<11)return false
+  const depth={GK:0,DF:0,MF:0,FW:0}
+  for(const p of players)depth[p.position]++
+  return depth.GK>0&&Object.values(positionCounts).some(n=>depth.DF>=n.DF&&depth.MF>=n.MF&&depth.FW>=n.FW)
 }
-export function syntheticId(id?:string){
-  return typeof id==='string' && /^(db_|gen_|amateur_|olpro_|u23(?:oa)?_)|\/cover\//.test(id)
-}
-export function eligibleIdentity(p:ActivePlayer){
-  return p.isReal && p.source!=='placeholder' && p.source!=='generated' &&
-    !syntheticId(p.id)
-}
+const selectionRegistry=createRosterRegistry()
 
 export type Selection = ReturnType<typeof selectTeam>
-export type Sheet = {formation:Formation;grid?:number[];penaltyTaker?:string;captain:string;tactics?:Tactics;switchAt?:number;late?:Tactics}
+export type Sheet = {formation:Formation;grid?:number[];roleGrid?:true;penaltyTaker?:string;captain:string;tactics?:Tactics;switchAt?:number;late?:Tactics}
 export type Candidate = ActivePlayer & {condition:Condition;reason:string}
 export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamPlan={},day=0,form:Form={},bans?:Set<string>,
-  year=2026,legacyFormation=false,allowGenerated=true,naturalOnly=!legacyFormation){
+  year=2026,legacyFormation=false,allowGenerated=true,naturalOnly=!legacyFormation,extended=false){
+  const trusted=roster.filter(p=>issuedFor(p,team,year))
+  const selected=arrangeTeam(team,trusted,plan,day,form,bans,year,legacyFormation,allowGenerated&&year>=FIRST_GENERATED_YEAR,naturalOnly,extended,true)
+  if(year<FIRST_GENERATED_YEAR&&!selected.penaltyTaker)delete selected.sheet.penaltyTaker
+  selectionRegistry.registerRoster(team,year,selected.squad)
+  return selected
+}
+export function issuedFor(p:ActivePlayer,team:string,year:number){
+  const id=team.startsWith('n:')?team.slice(2):team
+  return catalogueIssuedFor(p,id,year)||selectionRegistry.issuedFor(p,team,year)
+}
+
+export function arrangeTeam(team:string,roster:readonly ActivePlayer[],plan:TeamPlan={},day=0,form:Form={},bans?:Set<string>,
+  year=2026,legacyFormation=false,allowGenerated=false,naturalOnly=!legacyFormation,extended=false,national=false){
   const adjusted=(p:Candidate)=>p.rating-(100-p.condition.fitness)*.32+(p.condition.sharpness-85)*.07
   const pool:Candidate[]=[], names=new Set<string>(), ids=new Set<string>()
   function add(p:ActivePlayer){
     if(ids.has(p.id)||names.has(p.name))return
-    const condition=recover(Object.hasOwn(form,p.id)?form[p.id]:undefined,day)
+    const key=national?canonicalPlayerId(p.id):p.id
+    const condition=recover(Object.hasOwn(form,key)?form[key]:Object.hasOwn(form,p.id)?form[p.id]:undefined,day)
     const reason=condition.ban||bans?.has(team+'::'+p.name)||bans?.has(p.originNationId+'::'+p.name)?'Suspended':
       condition.until>day?'Injured · '+(condition.until-day)+'d':plan.omitted?.includes(p.id)?'Rested':''
     pool.push({...p,condition,reason})
     names.add(p.name);ids.add(p.id)
   }
-  allowGenerated=allowGenerated && year>=FIRST_GENERATED_YEAR
-  for(const p of roster)if(allowGenerated||eligibleIdentity(p))add(p)
+  for(const p of roster)add(p)
   // Old manual-XI saves without a formation used fixed 4-4-2 slot indices.
-  const formation=plan.formation??(legacyFormation||plan.starters?.length?'4-4-2':
-    automaticFormation(team,year,pool.filter(p=>!p.reason),adjusted,naturalOnly))
-  const grid=validGrid(plan.grid)?[...plan.grid]:undefined
-  const slots=grid?grid.map(gridRole):roles(formation)
+  let formation=plan.formation??(legacyFormation||plan.starters?.length?'4-4-2':
+    automaticFormation(team,year,pool.filter(p=>!p.reason),adjusted,naturalOnly,extended))
+  let grid=validGrid(plan.grid)?[...plan.grid]:undefined
+  let slots=grid?grid.map(gridRole):roles(formation)
   const mean=pool.length?pool.reduce((s,p)=>s+p.rating,0)/pool.length:68
   // Add cover only where an eligible position group is short.
+  if(national&&year<FIRST_GENERATED_YEAR&&allowGenerated)throw Error('Early national cover request')
   if(allowGenerated)for(const [pos,n] of [['GK',2],['DF',6],['MF',6],['FW',4]] as const){
     const target=legacyFormation?n:Math.max(n,slots.filter(role=>position(role)===pos).length+1)
     let need=target-pool.filter(p=>!p.reason&&p.position===pos).length
@@ -258,24 +298,34 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
     }
   }
   const available=pool.filter(p=>!p.reason)
-  if(!allowGenerated){
-    if(!hasStartingXI(available)){
-      return {pool,starters:[] as Candidate[],bench:[] as Candidate[],squad:[],slots,
-        sheet:{formation,captain:''} as Sheet,reference:{GK:0,DF:0,MF:0,FW:0},substitution:undefined,penaltyTaker:undefined}
+  const incomplete=()=>({pool,starters:[] as Candidate[],bench:[] as Candidate[],squad:[],slots,
+    sheet:{formation,captain:''} as Sheet,reference:{GK:0,DF:0,MF:0,FW:0},substitution:undefined,penaltyTaker:undefined})
+  if(national&&!allowGenerated){
+    naturalOnly=true
+    const fits=slots.every(role=>available.filter(p=>p.position===position(role)).length>=
+      slots.filter(s=>position(s)===position(role)).length)
+    if(!fits){
+      const fallback=[...eraFormations(year),...Object.keys(shapes) as Formation[]].find(f=>supportsFormation(available,f))
+      if(!fallback)return incomplete()
+      formation=fallback
+      grid=undefined
+      slots=roles(formation)
     }
-    // Preserve the requested shape. Ten real outfielders can cover a thin
-    // unit, but an outfielder cannot start in goal or vice versa.
-    if(!slots.every(role=>available.filter(p=>p.position===position(role)).length>=
-      slots.filter(s=>position(s)===position(role)).length))naturalOnly=false
   }
+  if(!allowGenerated&&(!available.some(p=>p.position==='GK')||available.filter(p=>p.position!=='GK').length<10))
+    return incomplete()
   const t=plan.tactics??{}
-  const value=(p:Candidate,role:string)=>adjusted(p)+(p.position===position(role)?0:-12)+
+  const strength=(p:Candidate)=>adjusted(p)+
     (variation(p.id+'/pace')-.5)*((t.tempo??0)+(t.pressing??0)+(t.counter??0))*2+
     (variation(p.id+'/pass')-.5)*(t.possession??0)*4
-  const starters:Candidate[]=[],used=new Set<string>()
+  const value=(p:Candidate,role:string)=>strength(p)+(p.position===position(role)?0:-12)
+  const detailed=naturalOnly&&available.some(p=>p.recordedRoles)
+  const matched=detailed?assignRoles(available,slots,strength,plan.starters):undefined
+  if(detailed&&!matched)throw new Error('No eligible XI for recorded positions')
+  const starters:Candidate[]=matched?.starters??[],used=new Set(starters.map(p=>p.id))
   const allowed=(p:Candidate,role:string)=>naturalOnly?p.position===position(role):(role==='GK')===(p.position==='GK')
   // Reserve every valid manual pick before filling holes left by bans or retirements.
-  slots.forEach((role,i)=>{
+  if(!matched)slots.forEach((role,i)=>{
     const p=available.find(p=>p.id===plan.starters?.[i])
     if(p&&!used.has(p.id)&&allowed(p,role)){starters[i]=p;used.add(p.id)}
   })
@@ -287,9 +337,11 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
   slots.forEach((role,i)=>{
     if(starters[i])return
     const list=available.filter(p=>!used.has(p.id)&&allowed(p,role))
+    if(!list.length)return
     const p=list.reduce((a,b)=>value(a,role)>=value(b,role)?a:b)
     starters[i]=p;used.add(p.id)
   })
+  if(used.size!==11)return incomplete()
   const rest=available.filter(p=>!used.has(p.id)).sort((a,b)=>adjusted(b)-adjusted(a))
   const bench:Candidate[]=[]
   const take=(p?:Candidate)=>{if(p&&!used.has(p.id)&&bench.length<9){bench.push(p);used.add(p.id)}}
@@ -297,7 +349,9 @@ export function selectTeam(team:string,roster:readonly ActivePlayer[],plan:TeamP
   for(const pos of ['GK','DF','MF','FW'])if(!bench.some(p=>p.position===pos))take(rest.find(p=>p.position===pos))
   rest.forEach(take)
   const captain=starters.find(p=>p.id===plan.captain)??starters.reduce((a,b)=>a.rating>=b.rating?a:b)
-  const sheet:Sheet={formation,...grid?{grid}:{},captain:captain.id,penaltyTaker:starters.find(p=>p.id===plan.penaltyTaker)?.id,tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
+  // IndexedDB preserves undefined own properties. Keep pre-0.9 team sheets
+  // identical when the manager did not designate a penalty taker.
+  const sheet:Sheet={formation,...grid?{grid,...naturalOnly&&!allowGenerated?{roleGrid:true as const}:{}}:{},captain:captain.id,...(plan.penaltyTaker?{penaltyTaker:plan.penaltyTaker}:{}),tactics:plan.tactics,switchAt:plan.switchAt,late:plan.late}
   const squad=[...starters,...bench].map((p,i)=>({...p,rating:adjusted(p),
     position:i<11?position(slots[i]):p.position,natural:p.position}))
   // Compare to this same roster's fresh regulars by unit, independent of team Elo.
@@ -326,20 +380,20 @@ export function possessionShift(sheets:(Sheet|undefined)[]){
     const early=(s?.switchAt??91)-1
     return (early*at(1)+(90-early)*at(90))/90
   }
-  return Math.round(share(sheets[0])-share(sheets[1])+4*(gridFeatures(sheets[0]?.grid,sheets[0]?.formation).central-gridFeatures(sheets[1]?.grid,sheets[1]?.formation).central))
+  return Math.round(share(sheets[0])-share(sheets[1])+4*(gridFeatures(sheets[0]?.grid,sheets[0]?.formation,sheets[0]?.roleGrid).central-gridFeatures(sheets[1]?.grid,sheets[1]?.formation,sheets[1]?.roleGrid).central))
 }
 export type PlayerReport = {
   lineups:Record<string,Appearance[]>;sheets?:Record<string,Sheet>;formations?:Record<string,Formation>;goals?:GoalEvent[];cards?:CardEvent[]
   incidents?:MatchIncident[];award?:string;duration:number
 }
-export function workload(key:string,day:number,id:string,r:PlayerReport,includeDiscipline=false):Workload {
+export function workload(key:string,day:number,id:string,r:PlayerReport,club=false):Workload {
   const sheet=r.sheets![id]
   return {key,day,players:r.lineups[id].map(a=>{
     const end=a.off??r.duration,minutes=end-a.on
     const early=Math.max(0,Math.min(end,sheet.switchAt??end)-a.on)
     const effort=early*intensity(sheet,1)+(minutes-early)*intensity(sheet,90)
     const injury=r.incidents?.find(e=>e.kind==='injury'&&e.teamId===id&&e.playerId===a.playerId)
-    const cards=includeDiscipline?r.cards?.filter(c=>c.teamId===id&&c.playerId===a.playerId):undefined
+    const cards=club?r.cards?.filter(c=>c.teamId===id&&c.playerId===a.playerId):undefined
     const red=cards?.find(c=>c.type==='RED')
     return [a.playerId!,Math.round(effort*(a.keeperFrom===a.on ? .16 : .34)),minutes,
       injury?.forcedExit?5+Math.floor(variation(key+a.playerId)*24):injury?2:0,

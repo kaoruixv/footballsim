@@ -2,13 +2,17 @@ import {fixtureDate,scheduledRounds} from './calendar'
 import {standings} from '../engine/workshop/formats'
 import {check,playMatch,randomFor} from '../engine/workshop/match'
 import type {Fixture,Row} from '../engine/workshop/types'
-import type {SquadPlan} from '../engine/workshop/players'
+import type {SquadPlan,Preparation} from '../engine/workshop/players'
 import {dateDay,applyLoad,workload,type Form} from '../engine/management'
 import {knockout,type Stage,type Template} from './schema'
 import {anniversary,draw,plan,slots,type Pool,type Step} from './plan'
 
-export type Context = {lineupPolicy?:2; teams:Pool; plans:Record<string,SquadPlan>; forms:Record<string,Form>}
-export type Game = Fixture & {ground:string; label:string; decision?:string}
+import {getSquadForNation} from '../engine/squads'
+import type {Nation} from '../types'
+import {ALL_NATION_LIST} from '../data/nations'
+type NationalTeam=Pick<Nation,'id'|'confederation'|'elo'|'constituentIds'|'namePool'>
+export type Context = {lineupPolicy?:2; national?:Record<string,NationalTeam>; teams:Pool; plans:Record<string,SquadPlan>; forms:Record<string,Form>}
+export type Game = Fixture & {legacyDetailsUnavailable?:true;ground:string; label:string; decision?:string}
 export type Result = {
   id:string; field:string[]; games:Game[]; tables:Row[][]; places:string[][]
   qualifiers:{from:string;ids:string[]}[]; champion?:string
@@ -104,7 +108,17 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
     const f:Fixture={id,stage:s.id,home,away,date,counts:!tie,round:round+1,source:'scheduled',
       tie,leg:tie?first?2:1:undefined,firstLeg:first?.id,deciding,neutral:!advantage,noExtraTime:!s.extra}
     const now=dateDay(date)
-    const prep=plans[a]||plans[b]?{teams:plans,forms,day:now,legacy:context.lineupPolicy===undefined}:undefined
+    // Embedded Workshop rosters may predate the rule or belong to an earlier
+    // season. Resolve both sides anew on the actual date, including replays.
+    const dated={...plans}
+    const year=Number(date.slice(0,4))
+    for(const id of [a,b])if(id.startsWith('n:')){
+      const key=id.slice(2)
+      const n=context.national?.[id]??ALL_NATION_LIST.find(x=>x.id===key)
+      const squad=n?.id===key?getSquadForNation(n as Nation,year,undefined,{}):[]
+      dated[id]={plan:plans[id]?.plan??{},roster:squad}
+    }
+    const prep:Preparation|undefined=dated[a]||dated[b]?{teams:dated,forms,day:now,legacy:context.lineupPolicy===undefined}:undefined
     const run=()=>playMatch(f,teams,t.seed,id,{homeAdvantage:60*advantage},false,first,undefined,prep)
     // The modern engine ignores away goals. Probe regulation on its own
     // deterministic stream, then request extra time only if still level.
@@ -125,7 +139,7 @@ function matchRunner(t:Template,step:Step,context:Context,games:Game[]){
     const diff=score.hg-score.ag
     if(deciding&&f.drawWinner&&diff+(first?first.score!.ag-first.score!.hg:0)===0)game.decision=decision??'Higher Elo'
     if(game.players)for(const team of [home,away]){
-      applyLoad(forms[team]??={},workload(id,now,team,game.players,true))
+      applyLoad(forms[team]??={},workload(id,now,team,game.players,true),team.startsWith('n:'))
     }
     if(t.rated){
       const expected=1/(1+10**((teams[b].elo-teams[a].elo-60*advantage)/400))

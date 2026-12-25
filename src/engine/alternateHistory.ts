@@ -1,3 +1,4 @@
+import {canonicalPlayerId} from './nationalRoster';
 import type {TimelineState,Tournament} from '../types';
 import {getHistoricalFinalsDraw} from '../data/historicalDraws';
 import {computeNationPrestige,recordedPodium} from '../data/historicalTitles';
@@ -99,7 +100,7 @@ export function playerRecords(worlds:TimelineState[]){
       if(!name||!id)return;
       const key=alias(team,name);
       if(!aliases.has(key))aliases.set(key,new Set());
-      aliases.get(key)!.add(id);
+      aliases.get(key)!.add(canonicalPlayerId(id));
     };
     for(const [team,list] of Object.entries(m.stats?.lineups??{}))for(const p of list)register(team,p.name,p.playerId);
     for(const g of m.goals??[]){
@@ -118,7 +119,7 @@ export function playerRecords(worlds:TimelineState[]){
       const fallback=alias(team,name);
       const ids=aliases.get(fallback);
       const known=id||(ids?.size===1?[...ids][0]:undefined);
-      const key=known?JSON.stringify([team,'id',known]):fallback;
+      const key=known?JSON.stringify([team,'id',canonicalPlayerId(known)]):fallback;
       if(!players.has(key))players.set(key,{team,name,apps:0,starts:0,clean:0,injuries:0,minutes:0,goals:0,assists:0,motm:0,yellow:0,red:0,achievements:[]});
       return players.get(key)!;
     };

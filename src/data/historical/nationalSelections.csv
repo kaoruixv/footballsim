@@ -1442,7 +1442,7 @@ angola,af2023_angola_17,Inácio Miguel,DF,1995-12-12,2023,0
 angola,af2023_angola_18,Depú,FW,2000-01-08,2023,0
 angola,af2023_angola_19,Chico Banza,FW,1998-12-17,2023,0
 angola,af2023_angola_2,Núrio Fortuna,DF,1995-03-24,2023,0
-angola,af2023_angola_3,Manuel Keliano,MF,2003-01-06,2023,0
+angola,af2023_angola_3,Manuel Keliano,MF,2003-01-16,2023,0
 angola,af2023_angola_4,Quinito,DF,1998-03-13,2023,0
 angola,af2023_angola_5,Gaspar,DF,1997-09-27,2023,0
 angola,af2023_angola_6,Gilberto,FW,2001-03-10,2023,0
@@ -1451,7 +1451,7 @@ angola,af2023_angola_8,Zini,FW,2002-07-03,2023,0
 angola,af2023_angola_9,Felício Milson,FW,1999-10-12,2023,0
 angola,af2025_angola_1,Hugo Marques,GK,1986-01-15,2025,0
 angola,af2025_angola_10,Randy Nteka,MF,1997-12-06,2025,0
-angola,af2025_angola_11,Manuel Keliano,MF,2003-01-06,2025,0
+angola,af2025_angola_11,Manuel Keliano,MF,2003-01-16,2025,0
 angola,af2025_angola_12,Eddie Afonso,DF,1994-03-07,2025,0
 angola,af2025_angola_13,Mário Balbúrdia,MF,1997-08-19,2025,0
 angola,af2025_angola_14,Rui Modesto,DF,1999-10-07,2025,0
@@ -6555,7 +6555,7 @@ belarus,ol2012_belarus_6,Alyaksey Hawrylovich,DF,1990-01-05,2012,0
 belarus,ol2012_belarus_7,Maksim Vitus,DF,1989-02-11,2012,0
 belarus,ol2012_belarus_8,Sergei Kornilenko *,FW,1983-06-14,2012,0
 belarus,ol2012_belarus_9,Uladzimir Khvashchynski,FW,1990-05-10,2012,0
-belgium,bh_belgium_0,Alphonse Six,FW,1890-01-01,1910,0
+belgium,bh_belgium_0,Alphonse Six,FW,-,1910,0
 belgium,bh_belgium_1,Charles Bauwens,DF,1887-06-19,1910,0
 belgium,bh_belgium_10,Marcel Feye,GK,1883-03-08,1910,0
 belgium,bh_belgium_11,Maurice Petit,DF,1888-10-30,1910,0
@@ -13445,7 +13445,6 @@ cape_verde,nt86496,Barros Admilson,MF,-,2012,2
 cape_verde,nt86641,Luis Soares Platini,MF,-,2012,1
 cape_verde,nt86844,Carlos Daniel Silveira da Graca Kay,DF,-,2013|2015,4
 cape_verde,nt86845,Maldini Almeida,DF,-,2013,2
-cape_verde,nt86846,",. Alex",MF,-,2013,2
 cape_verde,nt86847,Armindo Brito,FW,-,2013,3
 cape_verde,nt86848,Carlos Lima,DF,1968-07-04,1998|2013,3
 cape_verde,nt86977,Josimar Jose,GK,-,2013,1
@@ -17188,9 +17187,9 @@ cook_islands,nt77065,Josh Karika,FW,1989-09-15,2015|2023|2024,3
 cook_islands,nt77068,Dalziel Beal,FW,2005-04-26,2023|2026,2
 cook_islands,nt77069,Akiona Tairi,MF,-,2023,2
 cook_islands,nt90159,Tyson Tekeu,GK,-,2024,1
-cook_islands,nt90161,Tupaia Ringi,DF,2003-03-14,2024|2026,1
-cook_islands,nt90162,Oscar Wichman,DF,2005-07-01,2024|2026,1
-cook_islands,nt90164,Tacettin Kumsuz,FW,-,2024,1
+cook_islands,nt90161,Tupaia Ringi,FW,2003-03-14,2024|2026,1
+cook_islands,nt90162,Oscar Wichman,MF,2005-07-01,2024|2026,1
+cook_islands,nt90164,Tacettin Kumsuz,MF,-,2024,1
 costa_rica,ca1997_costa_rica_1,Rónald González,DF,1970-08-08,1997,0
 costa_rica,ca1997_costa_rica_2,Joaquín Guillén,MF,1968-01-12,1997,0
 costa_rica,ca1997_costa_rica_3,Allan Oviedo,FW,1970-11-08,1997,0
@@ -18884,7 +18883,7 @@ curacao,nt60801,Jairzinho Pieter,GK,-,2017|2018|2019,16
 curacao,nt60802,Bryan Anastatia,DF,-,2011|2019|2021|2022,11
 curacao,nt60806,Jafar Arias,FW,-,2018|2019|2023,20
 curacao,nt60807,Roly Bonevacia,MF,1991-10-08,2019|2021|2022|2023,23
-curacao,nt60808,Shanon Carmelia,DF,1989-02-20,2014|2015|2017|2018|2019|2021|2022|2023|2024,41
+curacao,nt60808,Shanon Carmelia,DF,1989-03-20,2014|2015|2017|2018|2019|2021|2022|2023|2024,41
 curacao,nt60810,Zeus de la Paz,GK,-,2015|2019|2021,19
 curacao,nt61209,Ayrton Statie,DF,1994-07-22,2017|2018|2019|2021|2022,27
 curacao,nt61210,Shermaine Martina,DF,-,2018|2019|2021|2022,16
@@ -49369,7 +49368,7 @@ mauritania,af2021_mauritania_12,Mohamed Dellahi Yali,MF,1997-11-01,2021,0
 mauritania,af2021_mauritania_13,Souleymane Doukara,DF,1991-09-29,2021,0
 mauritania,af2021_mauritania_14,Mohamed El Mokhtar,GK,2002-10-10,2021,0
 mauritania,af2021_mauritania_15,Abdallahi Mahmoud,MF,2000-05-04,2021,0
-mauritania,af2021_mauritania_16,Bodda Mouhsine,MF,1994-06-18,2021,0
+mauritania,af2021_mauritania_16,Bodda Mouhsine,MF,1997-07-18,2021,0
 mauritania,af2021_mauritania_17,Ibréhima Coulibaly,FW,1989-08-30,2021,0
 mauritania,af2021_mauritania_18,Houssen Abderrahmane,DF,1995-02-03,2021,0
 mauritania,af2021_mauritania_19,Hassan Houbeib,DF,1993-10-31,2021,0
@@ -74311,10 +74310,10 @@ sweden,y17_2013_sweden_503,Carlos Strandberg,FW,1996-04-14,2013,0
 sweden,y17_2013_sweden_504,Tim Erlandsson,GK,1996-12-25,2013,0
 switzerland,bh_switzerland_1905_66301,Alfred Uster,GK,-,1905,0
 switzerland,bh_switzerland_1905_66302,Fritz Bollinger,DF,1882-08-03,1905,0
-switzerland,bh_switzerland_1905_66303,Jean Forestier,DF,1879-11-23,1905,0
-switzerland,bh_switzerland_1905_66304,Alfred Mégroz,DF,1883-10-05,1905,0
+switzerland,bh_switzerland_1905_66303,Jean Forestier,MF,1879-11-23,1905,0
+switzerland,bh_switzerland_1905_66304,Alfred Mégroz,MF,1883-10-05,1905,0
 switzerland,bh_switzerland_1905_66305,Eric Mory,DF,1879-04-17,1905,0
-switzerland,bh_switzerland_1905_66306,Robert Studer,DF,1879-06-10,1905,0
+switzerland,bh_switzerland_1905_66306,Robert Studer,MF,1879-06-10,1905,0
 switzerland,bh_switzerland_1905_66307,Karl Billeter,FW,1880-01-20,1905,0
 switzerland,bh_switzerland_1905_66308,Eugen Dütscher,FW,-,1905,0
 switzerland,bh_switzerland_1905_66309,Eduard Garonne,FW,1881-06-15,1905,0
@@ -79109,7 +79108,6 @@ turkmenistan,nt84553,Murad Hamreyev,DF,-,2015|2016,2
 turkmenistan,nt84554,Serdaraly Atayew,MF,-,2015|2016,6
 turkmenistan,nt84555,Kuznesov,GK,-,2015,2
 turkmenistan,nt84556,Orazow,MF,-,2015|2016,5
-turkmenistan,nt84557,", Babajanow",FW,-,2015|2016,4
 turkmenistan,nt84744,Umidjan Astanow,MF,1990-08-11,2012|2014|2015|2016,5
 turkmenistan,nt84745,Sarkisou,MF,-,2015,1
 turkmenistan,nt84746,Akmyrat Jumanazarow,FW,1987-11-05,2012|2014|2015|2016,4
@@ -81299,7 +81297,6 @@ uruguay,nt8166,Federico Ricca,DF,1994-12-01,2016|2017,8
 uruguay,nt8311,Marcelo Saracchi,DF,1998-04-23,2018|2019|2024|2025,20
 uruguay,nt8569,Juan Manuel Sanabria,DF,-,2025|2026,14
 uruguay,nt8681,Franco Israel,GK,2000-04-22,2023|2024|2025,28
-uruguay,nt89423,Diego Scotti 2,MF,-,2007,1
 uruguay,nt89440,Diego De Souza,MF,-,2007,1
 uruguay,nt89443,Bruno Ramón Silva,DF,-,2008|2009,10
 uruguay,nt89476,Bruno,DF,-,2008|2009,8
@@ -86374,7 +86371,7 @@ zambia,af2023_zambia_11,Fredrick Mulambia,MF,2002-07-10,2023,0
 zambia,af2023_zambia_12,Dominic Chanda,DF,1996-02-26,2023,0
 zambia,af2023_zambia_13,Rodrick Kabwe,DF,1992-11-30,2023,0
 zambia,af2023_zambia_14,Golden Mafwenta,DF,2001-01-15,2023,0
-zambia,af2023_zambia_15,Kennedy Musonda,FW,1994-12-28,2023,0
+zambia,af2023_zambia_15,Kennedy Musonda,FW,1994-12-22,2023,0
 zambia,af2023_zambia_16,Tandi Mwape,DF,1996-07-20,2023,0
 zambia,af2023_zambia_2,Zephaniah Phiri,DF,1996-11-19,2023,0
 zambia,af2023_zambia_3,Benedict Chepeshi,DF,1996-06-10,2023,0
@@ -86386,7 +86383,7 @@ zambia,af2023_zambia_8,Kelvin Kapumbu,MF,1996-04-06,2023,0
 zambia,af2023_zambia_9,Clatous Chama,MF,1991-06-18,2023,0
 zambia,af2025_zambia_1,Willard Mwanza,GK,1997-06-03,2025,0
 zambia,af2025_zambia_10,Francis Mwansa,GK,2002-07-14,2025,0
-zambia,af2025_zambia_11,Kennedy Musonda,FW,1994-12-28,2025,0
+zambia,af2025_zambia_11,Kennedy Musonda,FW,1994-12-22,2025,0
 zambia,af2025_zambia_12,Dominic Chanda,DF,1996-02-26,2025,0
 zambia,af2025_zambia_13,David Hamansenya,DF,2007-06-24,2025,0
 zambia,af2025_zambia_14,Pascal Phiri,MF,2005-07-17,2025,0
@@ -87192,3 +87189,8 @@ zimbabwe,rg_zimbabwe_b3bd407cd4,Ali Sadiki,MF,1987-12-10,2013,0
 zimbabwe,rg_zimbabwe_bb1d2d0a1b,Nicholas Guyo,MF,1994-08-20,2013,0
 zimbabwe,rg_zimbabwe_c81602b233,Munyaradzi Diya,GK,-,2013,0
 zimbabwe,rg_zimbabwe_f52439ed3e,Maxwell Nyamupanedengu,GK,1984-10-26,2013,0
+cook_islands,nft94470,Nia Remuera,DF,2005-05-01,2024,0
+cook_islands,nft94578,Marcus Gibbens,FW,2003-11-19,2024,0
+cook_islands,nft95758,John Noovao,DF,2004-09-18,2024,0
+cook_islands,nft95624,Tamaiva Mateariki,DF,-,2024,0
+cook_islands,nft95626,Ngametua Tuakana,MF,-,2024,0

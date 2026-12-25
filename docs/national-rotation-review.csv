@@ -1,0 +1,21 @@
+nation,id,name,birth,variantId,variantName,variantBirth
+niger,fcaf_nig_7,Ali Mohamed,1996-10-07,nt86715,Mohamed Ali,-
+south_korea,wc_south_korea_P-10808_1954,Nak-woon Sung,1926-02-02,as1956_south_korea_12,Sung Nak-woon,1930-11-17
+south_korea,wc_south_korea_P-66707_1954,Chung-min Choi,1930-08-30,as1956_south_korea_14,Choi Chung-min,1930-11-17
+south_korea,wc_south_korea_P-68644_1954,Sang-kwon Woo,1926-02-02,as1960_south_korea_12,Woo Sang-kwon,1928-02-02
+south_korea,wc_south_korea_P-83876_1986,Tae-ho Lee,1961-01-29,as1980_south_korea_18,Lee Tae-ho,1961-04-26
+south_korea,wc_south_korea_P-48433_2010,Sung-yueng Ki,1989-01-24,ol2012_south_korea_6,Ki Sung-yueng,1989-04-24
+china,wc_china_P-27445_2002,Haidong Hao,1970-05-09,as1992_china_8,Hao Haidong,1970-08-25
+china,wc_china_P-05845_2002,Maozhen Su,1972-07-30,as1996_china_9,Su Maozhen,1971-10-23
+china,wc_china_P-02177_2002,Jin Jiang,1968-10-07,as2000_china_18,Jiang Jin,1968-10-17
+china,wc_china_P-28870_2002,Tie Li,1977-05-18,as2000_china_5,Li Tie,1977-09-18
+china,wc_china_P-90061_2002,Junzhe Zhao,1979-04-18,as2004_china_12,Zhao Junzhe,1979-04-19
+south_korea,wc_south_korea_P-60562_2002,Eul-yong Lee,1975-09-08,gc2002_south_korea_11,Lee Eul-Yong,1975-08-08
+south_korea,wc_south_korea_P-61649_2010,Beom-seok Oh,1984-07-29,as2007_south_korea_15,Oh Beom-seok,1984-07-09
+south_korea,wc_south_korea_P-75255_1998,Sang-chul Yoo,1971-10-18,as2000_south_korea_6,Yoo Sang-Chul,1971-10-06
+north_korea,wc_north_korea_P-79720_2010,Kwang-hyok Ri,1987-08-17,as2011_north_korea_19,Ri Kwang-hyok,1987-04-17
+north_korea,wc_north_korea_P-84945_2010,Chol-hyok An,1987-06-27,as2011_north_korea_18,An Chol-hyok,1985-06-27
+niger,af2012_niger_9,Talatou Boubacar,1987-12-03,af2013_niger_8,Boubacar Talatou,1987-03-12
+haiti,nt78679,Brunel Fucien,1984-08-26,nt78868,Fucien Brunel,-
+nicaragua,nt78941,Sánchez Wilber,-,nt87998,Wilber Sanchez,1979-10-20
+nicaragua,rg_nicaragua_0358739153,Wilber Sánchez,1979-10-24,nt78941,Sánchez Wilber,-

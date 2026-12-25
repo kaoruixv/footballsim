@@ -72,6 +72,8 @@ export interface HistoricalPlayer {
 }
 
 export interface ActivePlayer {
+  // Dated provider order, primary first. Absent on unit-only and older records.
+  recordedRoles?:readonly string[];
   source?:PlayerSource;
   birthDate?:string;
   internationalCareer?: SeniorInternationalCareer;
@@ -339,6 +341,7 @@ export type MatchDeciderType =
 export type TiebreakerMode = 'GOAL_AVERAGE' | 'GOAL_DIFFERENCE';
 
 export interface Match {
+  legacyDetailsUnavailable?:true;
   workloadKey?:string;
   sheets?:Record<string,import('./engine/management').Sheet>;
   formations?:Record<string,import('./engine/management').Formation>;
@@ -779,6 +782,7 @@ export interface SimulationStream {
 }
 
 export interface TimelineState {
+  nationalPolicy?:1|2;
   simulation?: SimulationStream;
   rankingHistory?: RankingSnapshot[];
   all211Immediate?:boolean;

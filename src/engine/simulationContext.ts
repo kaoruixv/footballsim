@@ -1,8 +1,10 @@
 import type {TimelineState,SimulationStream} from '../types';
 
 type World = Pick<TimelineState,'settings'|'customStadiums'|'playerRatingOffsets'>;
-function rules(world?:World) {
+function rules(world?:World,naturalOnly=true,legacyQualificationDraws=false) {
   return Object.freeze({
+    naturalOnly,
+    legacyQualificationDraws,
     ranking:world?.settings.tiebreakerOverride ?? 'ERA_AUTO',
     venues:world?.customStadiums ?? [],
     ratings:world?.playerRatingOffsets ?? {},
@@ -28,9 +30,15 @@ function scoped<T>(context:Context, operation:()=>T):T {
 }
 
 // Refresh rule inputs after a calendar change while continuing the same stream.
-export function withWorld<T>(world:World,operation:()=>T):T {
+export function withWorld<T>(world:World,operation:()=>T,naturalOnly=current?.rules.naturalOnly??true):T {
   return scoped({random:current?.random??Math.random,identifier:current?.identifier??Date.now,
-    rules:rules(world)},operation);
+    rules:rules(world,naturalOnly,current?.rules.legacyQualificationDraws??false)},operation);
+}
+
+// Pin the previously recorded shared qualification behavior per command.
+export function withLegacyQualificationDraws<T>(legacy:boolean,operation:()=>T):T {
+  return scoped({random:current?.random??Math.random,identifier:current?.identifier??Date.now,
+    rules:Object.freeze({...(current?.rules??rules()),legacyQualificationDraws:legacy})},operation);
 }
 
 export function stream(seed:number):SimulationStream {
@@ -59,7 +67,7 @@ function execute(world:World|undefined,initial:SimulationStream,operation:()=>Ti
     identifier:()=>initial.seed*1000000+(++sequence),
   }),operation);
   if(next===world) return next;
-  return {...next,simulation:{...initial,cursor,sequence}};
+  return {...next,nationalPolicy:2 as const,simulation:{...initial,cursor,sequence}};
 }
 
 export function startTimeline(create:()=>TimelineState,seed=crypto.getRandomValues(new Uint32Array(1))[0]){
@@ -81,5 +89,5 @@ export function continueTimeline(state:TimelineState,operation:(state:TimelineSt
 export function runSeason(state:TimelineState,operation:()=>TimelineState){
   const seed=state.forward!.seed ^ Math.imul(state.currentYear,2654435761);
   const next=execute(state,stream(seed),operation);
-  return {...next,simulation:state.simulation};
+  return {...next,nationalPolicy:2 as const,simulation:state.simulation};
 }

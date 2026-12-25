@@ -1,6 +1,5 @@
 import {getAllTournamentMatches} from '../engine/simulator'
 import type {TimelineState} from '../types'
-import {getSquadForNation} from '../engine/squads'
 import {formFrom} from '../engine/management'
 import type {Context} from './simulate'
 import type {Template} from './schema'
@@ -22,12 +21,13 @@ export function snapshot(t:Template,world:TimelineState):Context {
   const context:Context={lineupPolicy:2,teams:{},plans:{},forms:{}}
   for(const {id} of t.teams){
     context.teams[id]=teams[id]
-    if(!managed.has(id))continue
+
     const key=id.slice(2)
     if(id.startsWith('n:')){
       const n=world.nations[key]
-      context.plans[id]={plan:world.settings.management!.teams[key],
-        roster:getSquadForNation(n,world.currentYear,undefined,world.playerRatingOffsets??{})}
+      context.national??={}
+      context.national[id]={id:n.id,confederation:n.confederation,elo:n.elo,constituentIds:n.constituentIds,namePool:n.namePool}
+      if(managed.has(id))context.plans[id]={plan:world.settings.management!.teams[key],roster:[]}
       context.forms[id]=formFrom(n.workloads)
     }
   }

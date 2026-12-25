@@ -1,0 +1,689 @@
+nation,id,name,variantId,variantName,evidence
+brazil,fcls_bra_bauer,Bauer,ca1949_brazil_1,José Carlos Bauer,birth-subset
+brazil,cls_bra_taffarel,Cláudio Taffarel,gc1998_brazil_1,Taffarel,birth-subset
+brazil,bra_ronaldo,Ronaldo Nazário,fcls_bra_ronaldo,Ronaldo,birth-subset
+burkina_faso,glb_bfa_koffi,Hervé Koffi,af2017_burkina_faso_14,Kouakou Hervé Koffi,birth-subset
+cameroon,cmr_anguissa,André-Frank Zambo Anguissa,nt9193,Frank Anguissa,birth-subset
+chile,m26_chi_brereton,Ben Brereton Díaz,ca2021_chile_13,Ben Brereton,birth-subset
+cyprus,cyp_laifis,Konstantinos Laifis,nt67254,Constantinos Laifis,birth-similar
+ecuador,ecu_pacho,Willian Pacho,wc_ecuador_P-49934_2022,William Pacho,birth-similar
+egypt,m26_egy_trezeguet,Trézéguet,af2017_egypt_7,Mahmoud Trézéguet,birth-subset
+equatorial_guinea,fcaf_eqg_7,Iban Salvador,af2015_equatorial_guinea_13,Ibán,birth-subset
+fiji,fco_fij_3,Gabriele Matanisiga,y20_2015_fiji_452,Gabrieile Matanisiga,birth-similar
+haiti,fcon_hai_8,Derrick Etienne Jr.,gc2019_haiti_7,Derrick Etienne,birth-subset
+india,fafc_ind_6,Jeakson Singh,y17_2017_india_15,Jeakson Singh Thounaojam,birth-subset
+italy,fhist_ita_combi,Gianpiero Combi,ol1928_italy_6,Giampiero Combi,birth-similar
+kyrgyzstan,fafc_kgz_2,Tamirlan Kozubaev,as2023_kyrgyzstan_2,Tamirlan Kozubayev,birth-similar
+kyrgyzstan,glb_kgz_tokotaev,Erzhan Tokotaev,as2023_kyrgyzstan_1,Erzhan Tokotayev,birth-similar
+malaysia,glb_mas_arif,Arif Aiman,as2023_malaysia_6,Arif Aiman Hanapi,birth-subset
+morocco,fcaf_mar_3,Bilal El Khannouss,wc_morocco_P-80656_2022,Bilal El Khannous,birth-similar
+mozambique,fcaf_moz_6,Clésio Baúque,af2023_mozambique_7,Clésio,birth-subset
+panama,glb_pan_murillo,Michael Amir Murillo,nt10213,Amir Murillo,birth-subset
+qatar,fafc_qat_8,Ahmed Fathi,as2019_qatar_1,Ahmed Fatehi,birth-similar
+qatar,fafc_qat_8,Ahmed Fathi,nt57774,Ahmed Fathy,birth-similar
+russia,fu_rus_4,Daler Kuzyayev,nt8190,Daler Kuzyaev,birth-similar
+saudi_arabia,fafc_ksa_3,Ali Al-Bulaihi,nt57669,Ali Al-Bulayhi,birth-similar
+saudi_arabia,fafc_ksa_9,Abdulelah Al-Malki,wc_saudi_arabia_P-20216_2022,Abdulellah Al-Malki,birth-similar
+uae,fafc_uae_4,Khaled Ebraheim,as2023_uae_11,Khaled Ibrahim,birth-similar
+ukraine,m26_ukr_tsygankov,Viktor Tsygankov,eu2020_ukraine_10,Viktor Tsyhankov,birth-similar
+uruguay,uru_andrade,José Leandro Andrade,ol1928_uruguay_1,José Andrade,birth-subset
+ussr,fcls_ussr_bessonov,Volodymyr Bezsonov,eu1988_ussr_1,Volodymyr Bessonov,birth-similar
+uzbekistan,fafc_uzb_4,Rustam Ashurmatov,y17_2013_uzbekistan_233,Rustamjon Ashurmatov,birth-similar
+russia,rus_aldonin,Yevgeni Aldonin,eu2004_russia_1,Evgeni Aldonin,birth-similar
+algeria,wc_algeria_P-98016_2014,Liassine Cadamuro-Bentaïba,af2015_algeria_2,Cadamuro Bentaïba,birth-subset
+angola,wc_angola_P-14307_2006,Paulo Figueiredo,af2006_angola_2,Figueiredo,birth-subset
+angola,wc_angola_P-22865_2006,Mateus,af2012_angola_13,Mateus Galiano,birth-subset
+angola,wc_angola_P-24893_2006,Mário Hipólito,af2008_angola_9,Mário,birth-subset
+angola,wc_angola_P-74131_2006,Mendonça,af2008_angola_7,António Mendonça,birth-subset
+argentina,wc_argentina_P-10231_2022,Papu Gómez,ca2021_argentina_5,"Alejandro ""Papu"" Gómez",birth-subset
+argentina,wc_argentina_P-34056_1990,Sergio Goycochea,ca1987_argentina_7,Sergio Goycoechea,birth-similar
+argentina,wc_argentina_P-82949_1990,Roberto Néstor Sensini,ol1996_argentina_6,Roberto Sensini *,birth-subset
+brazil,wc_brazil_P-07188_1974,Carpegiani,ca1979_brazil_4,Paulo César Carpegiani,birth-subset
+brazil,wc_brazil_P-08966_1954,Julinho,ca1953_brazil_4,Julinho Botelho,birth-subset
+brazil,wc_brazil_P-12049_1986,Paulo Silas,ca1987_brazil_6,Silas,birth-subset
+brazil,wc_brazil_P-20389_2002,Juninho Paulista,ol1996_brazil_9,Juninho,birth-subset
+brazil,wc_brazil_P-20979_1958,De Sordi,ca1956_brazil_4,Nílton de Sordi,birth-subset
+brazil,wc_brazil_P-62375_1990,Carlos Mozer,ca1983_brazil_2,Mozer,birth-subset
+brazil,wc_brazil_P-79283_2002,Kléberson,nt37578,Jose Kleberson,birth-subset
+brazil,wc_brazil_P-93839_1998,Gonçalves,ca1997_brazil_3,Marcelo Gonçalves,birth-subset
+brazil,wc_brazil_P-93949_1954,Alfredo,ca1956_brazil_1,Alfredo Ramos,birth-subset
+cameroon,wc_cameroon_P-03377_1990,Emmanuel Maboang,af1992_cameroon_4,Emmanuel Maboang Kessack,birth-subset
+cameroon,wc_cameroon_P-07577_1998,Michel Pensée,af2000_cameroon_3,Michel Pensée Billong,birth-subset
+cameroon,wc_cameroon_P-86465_2002,Geremi,af2002_cameroon_2,Geremi Njitap,birth-subset
+chile,wc_chile_P-14657_1950,George Robledo,ca1955_chile_10,Jorge Robledo,birth-similar
+colombia,wc_colombia_P-19743_1994,John Harold Lozano,ca1999_colombia_5,Harold Lozano,birth-subset
+colombia,wc_colombia_P-31126_1990,José Ricardo Pérez,ca1987_colombia_2,Ricardo Pérez,birth-subset
+colombia,wc_colombia_P-61178_2014,Juan Camilo Zúñiga,ca2007_colombia_18,Camilo Zúñiga,birth-subset
+ecuador,wc_ecuador_P-99914_2002,Cléber Chalá,ca1993_ecuador_14,Kléber Chalá,birth-similar
+egypt,wc_egypt_P-24653_2018,Kahraba,af2017_egypt_4,Mahmoud Kahraba,birth-subset
+egypt,wc_egypt_P-46343_1934,Mahmoud Mokhtar,ol1928_egypt_15,Mahmoud Mokhtar El-Tetsh,birth-subset
+france,wc_france_P-19907_1998,Frank Leboeuf,eu2000_france_1,Frank Lebœuf,birth-similar
+ghana,wc_ghana_P-94579_2022,Baba Rahman,wc2026_ghana_10,Abdul Rahman Baba,birth-subset
+greece,wc_greece_P-47188_2010,Vangelis Moras,ol2004_greece_4,Evangelos Moras,birth-similar
+greece,wc_greece_P-69064_2010,Nikos Spyropoulos,eu2008_greece_2,Nikos Spiropoulos,birth-similar
+honduras,wc_honduras_P-93922_2010,Boniek García,gc2005_honduras_9,Óscar Boniek García,birth-subset
+iran,wc_iran_P-00315_1998,Parviz Boroumand,as2000_iran_4,Parviz Broumand,birth-similar
+iran,wc_iran_P-70046_2014,Ghasem Haddadifar,as2011_iran_7,Ghasem Hadadifar,birth-similar
+iran,as2015_iran_1,Vouria Ghafouri,as2019_iran_1,Voria Ghafouri,birth-similar
+iraq,wc_iraq_P-34985_1986,Ahmad Jassim,ol1988_iraq_1,Ahmed Jassim,birth-similar
+israel,wc_israel_P-09393_1970,Yitzchak Vissoker,as1964_israel_2,Itzhak Vissoker,birth-similar
+ivory_coast,wc_ivory_coast_P-42905_2014,Jean-Daniel Akpa Akpro,af2015_ivory_coast_4,Akpa Akpro,birth-subset
+ivory_coast,wc_ivory_coast_P-98071_2006,Abdul Kader Keïta,af2008_ivory_coast_2,Kader Keïta,birth-subset
+japan,wc_japan_P-58878_2002,Tomokazu Myojin,ol2000_japan_8,Tomakazu Myojin,birth-similar
+kuwait,wc_kuwait_P-79632_1982,Adam Marjam,as1980_kuwait_3,Adam Marjan,birth-similar
+mexico,wc_mexico_P-11191_2006,Francisco Javier Rodríguez,ol2004_mexico_2,Francisco Rodríguez,birth-subset
+mexico,wc_mexico_P-29705_2014,Miguel Ángel Ponce,ol2012_mexico_16,Miguel Ponce,birth-subset
+mexico,wc_mexico_P-43777_1930,Rafael Garza Gutiérrez,ol1928_mexico_9,Rafael Garza,birth-subset
+mexico,wc_mexico_P-46904_1994,Luis García Postigo,ca1993_mexico_3,Luis García,birth-subset
+mexico,wc_mexico_P-96694_2018,Jesús Manuel Corona,y20_2013_mexico_262,Jesús Corona,birth-subset
+nigeria,wc_nigeria_P-22820_1994,Emmanuel Amunike,af1994_nigeria_1,Emmanuel Amuneke,birth-similar
+north_korea,wc_north_korea_P-56547_2010,Nam-chol Pak,as2011_north_korea_4,Pak Nam-chol I,birth-subset
+paraguay,wc_paraguay_P-50699_2010,Nelson Valdez,wc_paraguay_P-71995_2006,Nelson Haedo Valdez,birth-subset
+peru,wc_peru_P-51887_1982,José González,ca1975_peru_9,José González Ganoza,birth-subset
+portugal,wc_portugal_P-46272_2018,Cédric,nt67235,Cedric Soares,birth-subset
+portugal,wc_portugal_P-98929_2022,Danilo Pereira,eu2016_portugal_1,Danilo,birth-subset
+russia,wc_russia_P-37265_2018,Andrey Lunyov,nt8185,Andrey Lunev,birth-similar
+saudi_arabia,wc_saudi_arabia_P-17941_1998,Khamis Al-Dosari,cc1997_saudi_arabia_2,Khamis Al-Dossari,birth-similar
+saudi_arabia,wc_saudi_arabia_P-50171_1994,Abdullah Sulaiman Zubromawi,ol1996_saudi_arabia_5,Abdullah Zubromawi,birth-subset
+saudi_arabia,as1992_saudi_arabia_4,Hamzah Falatah,ol1996_saudi_arabia_9,Hamza Falatah *,birth-similar
+south_africa,wc_south_africa_P-22393_2002,Siyabonga Nomvethe,af2000_south_africa_8,Siyabonga Nomvete,birth-similar
+south_korea,wc_south_korea_P-68095_2002,Jong-hwan Yoon,as2000_south_korea_8,Yoon Jung-hwan,birth-similar
+spain,wc_spain_P-29275_1934,Ciriaco,ol1928_spain_4,Ciriaco Errasti,birth-subset
+spain,wc_spain_P-72141_1986,Tomás,eu1988_spain_1,Tomás Reñones,birth-subset
+spain,wc_spain_P-91970_1986,Víctor,eu1988_spain_2,Víctor Muñoz,birth-subset
+spain,wc_spain_P-92520_2018,Thiago,nt2800,Thiago Alcantara,birth-subset
+togo,wc_togo_P-22298_2006,Yao Junior Sènaya,af2010_togo_11,Junior Sènaya,birth-subset
+tunisia,wc_tunisia_P-02778_2018,Saber Khalifa,af2012_tunisia_13,Saber Khelifa,birth-similar
+tunisia,wc_tunisia_P-15858_2002,Hassen Gabsi,ol1996_tunisia_9,Hassan Gabsi,birth-similar
+uae,wc_uae_P-23285_1990,Khalil Ghanim,as1984_uae_2,Khalil Ghanim Mubarak,birth-subset
+uae,wc_uae_P-36777_1990,Mubarak Ghanim,as1984_uae_3,Mubarak Ghanim Mubarak,birth-subset
+ukraine,wc_ukraine_P-82307_2006,Oleh Husyev,eu2012_ukraine_7,Oleh Husiev,birth-similar
+uruguay,wc_uruguay_P-50162_1970,Juan Mujica,ca1967_uruguay_9,Juan Mugica,birth-similar
+uruguay,wc_uruguay_P-57352_1930,Peregrino Anselmo,ca1935_uruguay_2,Juan Peregrino Anselmo,birth-subset
+uruguay,ca1927_uruguay_7,Juan Anselmo,ca1935_uruguay_2,Juan Peregrino Anselmo,birth-subset
+uruguay,wc_uruguay_P-63431_1966,José Urruzmendi,ca1967_uruguay_13,José Urrusmendi,birth-similar
+uruguay,wc_uruguay_P-80668_2010,Egidio Arévalo Ríos,ca2015_uruguay_3,Egidio Arévalo,birth-subset
+uruguay,wc_uruguay_P-83931_1970,Julio Montero Castillo,ca1967_uruguay_8,Julio Montero,birth-subset
+zaire,wc_zaire_P-92929_1974,Martin Kamunda Tshinabu,af1974_zaire_3,Kamunda Tshinabu,birth-subset
+algeria,af2000_algeria_7,Nasreddine Kraouche,af2004_algeria_7,Nacereddine Kraouche,birth-similar
+algeria,af2002_algeria_15,Slimane Rahou,af2010_algeria_4,Slimane Raho,birth-similar
+algeria,af2010_algeria_7,Hamer Bouazza,af2013_algeria_3,Hameur Bouazza,birth-similar
+angola,af2008_angola_10,Manucho,af2013_angola_7,Manucho Gonçalves,birth-subset
+angola,af2012_angola_17,Hugo,af2025_angola_1,Hugo Marques,birth-subset
+angola,af2012_angola_18,José Vunguidica,nt2404,José Pierre Vunguidica,birth-subset
+angola,af2023_angola_5,Gaspar,af2025_angola_3,Kialonda Gaspar,birth-subset
+argentina,ca1924_argentina_7,Domingo Tarasconi,ca1929_argentina_2,Domingo Alberto Tarasconi,birth-subset
+argentina,ol2020_argentina_11,Ezequiel Barco,y20_2019_argentina_482,Esequiel Barco,birth-similar
+argentina,y17_2023_argentina_296,Juan Manuel Villalba,y20_2025_argentina_259,Juan Villalba,birth-subset
+bahrain,as2004_bahrain_13,Sayed Mohamed,as2007_bahrain_12,Sayed Mohamed Adnan,birth-subset
+bahrain,as2004_bahrain_14,Hussain Baba,as2007_bahrain_13,Hussain Ali Baba,birth-subset
+bahrain,as2007_bahrain_16,Faouzi Mubarak Aaish,as2011_bahrain_11,Faouzi Aaish,birth-subset
+bahrain,as2015_bahrain_2,Sayed Saeed,as2019_bahrain_3,Sayed Dhiya Saeed,birth-subset
+belgium,ol1920_belgium_16,August Pelsmaeker,ol1924_belgium_16,Auguste Pelsmaeker,birth-similar
+benin,af2004_benin_15,Anicet Adjamossi,af2008_benin_15,Anicet Adjamonsi,birth-similar
+benin,af2004_benin_18,Seydath Tchomogo,af2008_benin_17,Séïdath Tchomogo,birth-similar
+benin,af2004_benin_20,Oladipupo Wassiou,af2008_benin_19,Wassiou Oladipikpo,birth-similar
+benin,af2004_benin_7,Romuald Boco,af2008_benin_7,Romauld Boco,birth-similar
+bolivia,ca1963_bolivia_5,Ramiro Blacutt,ca1967_bolivia_2,Ramiro Blacut,birth-similar
+bolivia,ca1975_bolivia_1,Carlos Jiménez,ca1979_bolivia_2,Carlos Conrado Jiménez,birth-subset
+bolivia,ca1983_bolivia_2,Carlos Arias Torrico,ca1989_bolivia_2,Carlos Arias,birth-subset
+bolivia,ca1989_bolivia_3,Marco Ferrufino,ca1991_bolivia_4,Marcos Ferrufino,birth-similar
+bolivia,ca1993_bolivia_4,Iván Castillo,ca1995_bolivia_7,Iván Sabino Castillo,birth-subset
+bolivia,ca1999_bolivia_1,José Carlos Fernández,cc1999_bolivia_1,José Fernández,birth-subset
+brazil,ca1942_brazil_7,Jaime,ca1945_brazil_5,Jaime de Almeida,birth-subset
+brazil,ca1942_brazil_8,Cláudio Pinho,ca1953_brazil_1,Cláudio,birth-subset
+brazil,ca2024_brazil_6,Rafael,y20_2009_brazil_358,Rafael Pires,birth-subset
+brazil,y17_2013_brazil_43,Marcos,y20_2015_brazil_358,Marcos Felipe,birth-subset
+burkina_faso,af2010_burkina_faso_23,Wilfried Benjamin Balima,af2012_burkina_faso_14,Benjamin Balima,birth-subset
+burkina_faso,af2010_burkina_faso_23,Wilfried Benjamin Balima,af2015_burkina_faso_13,Wilfried Balima,birth-subset
+burkina_faso,af2012_burkina_faso_20,Abdou Razack Traoré,af2015_burkina_faso_19,Abdou Traoré,birth-subset
+cameroon,af1970_cameroon_12,"Jean Manga ""Tête d'Or"" Onguéné",af1972_cameroon_14,Jean Manga Onguéné,birth-subset
+cameroon,af2000_cameroon_1,Timotée Atouba,af2004_cameroon_2,Timothée Atouba,birth-similar
+cameroon,af2004_cameroon_1,Joël Perrier-Doumbé,cc2003_cameroon_1,Jean-Joël Perrier-Doumbé,birth-subset
+cameroon,af2004_cameroon_6,Patrick Tignyemb,ol2008_cameroon_1,Amour Patrick Tignyemb,birth-subset
+cameroon,af2025_cameroon_14,Flavien Enzo Boyomo,nt47006,Enzo Boyomo,birth-subset
+cameroon,y20_2009_cameroon_180,Thierry Tangouantio,y20_2011_cameroon_85,Thierry Tangouatio,birth-similar
+canada,gc2009_canada_3,Michał Klukowski,nt68413,Michael Klukowski,birth-similar
+cape_verde,af2013_cape_verde_16,Ronny,nt4775,Ronny Souto,birth-subset
+cape_verde,af2013_cape_verde_9,Héldon Ramos,af2015_cape_verde_9,Héldon,birth-subset
+cape_verde,af2015_cape_verde_19,Jeffrey Fortes,af2021_cape_verde_17,Jeffry Fortes,birth-similar
+cape_verde,af2021_cape_verde_2,Diney,nt28486,Diney Borges,birth-subset
+chile,ca1987_chile_17,Hugo Rubio,ca1991_chile_6,Hugo Eduardo Rubio,birth-subset
+colombia,ca1979_colombia_10,Hernán Herrera,ca1983_colombia_11,Hernán Darío Herrera,birth-subset
+colombia,ca2001_colombia_11,Jairo Castillo,gc2000_colombia_14,Jairo Fernando Castillo,birth-subset
+colombia,ca2001_colombia_11,Jairo Castillo,gc2003_colombia_15,John Jairo Castillo,birth-subset
+comoros,af2025_comoros_14,Adel Anzimati,nt52257,Adel Anzimati-Aboudou,birth-subset
+congo,af1968_congo_1,"Maxime ""Yachine"" Matsima",af1972_congo_1,Maxime Matsima,birth-subset
+congo,af1968_congo_13,"Jean-Michel ""Sorcier"" M'Bono",af1972_congo_19,Jean-Michel M'Bono,birth-subset
+congo,af1968_congo_2,"Joseph ""Lénine"" Ngassaki",af1972_congo_7,Joseph Ngassaki,birth-subset
+congo,af1968_congo_3,"Paul ""Vieux Paul"" Tandou",af1974_congo_1,Paul Tandou,birth-subset
+costa_rica,ca2011_costa_rica_6,Jorge Castro,y20_2009_costa_rica_387,Jorge Alejandro Castro,birth-subset
+costa_rica,y17_2007_costa_rica_19,Daniel Varela,y20_2009_costa_rica_397,José Daniel Varela,birth-subset
+cuba,gc1998_cuba_1,Alexis Revé Aviles,gc2002_cuba_12,Alexis Revé,birth-subset
+cuba,gc1998_cuba_6,Lázaro Darcourt Martinez,gc2002_cuba_9,Lázaro Darcourt,birth-subset
+cuba,gc2015_cuba_16,Daniel Luís,gc2019_cuba_13,Daniel Luis Sáez,birth-subset
+cuba,gc2019_cuba_9,Yordan Santa Cruz,y20_2013_cuba_92,Jordan Santa Cruz,birth-similar
+cuba,gc2023_cuba_7,Romario Torrez,y20_2025_cuba_306,Romario Torres,birth-similar
+czechoslovakia,ol1920_czechoslovakia_11,Josef Sedláček I,ol1924_czechoslovakia_18,Josef Sedláček,birth-subset
+czechoslovakia,ol1920_czechoslovakia_6,Karel Pešek-Káďa,ol1924_czechoslovakia_15,Karel Pešek,birth-subset
+dr_congo,af1965_dr_congo_11,Pierre Kalala Mukendi,af1968_dr_congo_8,Pierre Kalala,birth-subset
+dr_congo,af1968_dr_congo_1,Robert Kazadi,af1970_dr_congo_1,Robert Kazadi Mwamba,birth-subset
+dr_congo,af1968_dr_congo_4,Albert Mwanza,af1970_dr_congo_2,Albert Mukombo Mwanza,birth-subset
+dr_congo,af2000_dr_congo_13,Michel Dinzey,af2004_dr_congo_14,Michel Dinzey Sinda,birth-subset
+dr_congo,af2002_dr_congo_19,Marcel Mbayo,af2004_dr_congo_18,Marcel Kimemba Mbayo,birth-subset
+dr_congo,af2004_dr_congo_4,Cyrille Mubiala Kitambala,af2006_dr_congo_2,Cyrille Mubiala,birth-subset
+dr_congo,af2023_dr_congo_6,Silas,nt9841,Silas Katompa-Mvumpa,birth-subset
+ecuador,ca1955_ecuador_10,Colón Merizalde,ca1957_ecuador_9,Antonio Colón Merizalde,birth-subset
+ecuador,ca1975_ecuador_10,Miguel Pérez,ca1979_ecuador_7,Miguel Oswaldo Pérez,birth-subset
+ecuador,ca1979_ecuador_2,Milton Rodríguez,ca1983_ecuador_2,Milton Vicente Rodríguez,birth-subset
+ecuador,ca1989_ecuador_1,Carlos Morales,ca1995_ecuador_9,Carlos Luis Morales,birth-subset
+ecuador,ca1989_ecuador_13,Ney Raúl Avíles,ca1991_ecuador_14,Raul Aviles,birth-subset
+ecuador,ca1991_ecuador_16,Ivo Norman Ron,ca1995_ecuador_7,Ivo Ron,birth-subset
+ecuador,y17_2015_ecuador_274,José Cevallos,y20_2017_ecuador_421,José Gabriel Cevallos,birth-subset
+egypt,af1974_egypt_12,Moustafa Abdou,af1976_egypt_14,Mostafa Abdou,birth-similar
+egypt,af1980_egypt_8,Shawky Gharib,af1984_egypt_5,Shawky Ghareeb,birth-similar
+egypt,af1996_egypt_5,Samir Ibrahim Kamouna,af1998_egypt_4,Samir Kamouna,birth-subset
+egypt,af1998_egypt_2,Abdel-Zaher El-Saqqa,af2000_egypt_3,Abdel-Zaher El-Saqua,birth-similar
+egypt,af2000_egypt_9,Abdel Haleem Ali,af2006_egypt_11,Abdel Halim Ali,birth-similar
+egypt,af2006_egypt_7,Emad Moteab,ol2012_egypt_10,Emad Motaeb *,birth-similar
+egypt,af2008_egypt_1,Mahmoud Fathallah,af2010_egypt_1,Mahmoud Fathalla,birth-similar
+egypt,af2017_egypt_3,Kouka,af2023_egypt_4,Koka,birth-similar
+egypt,af2019_egypt_7,Ahmed Hassan Koka,af2023_egypt_4,Koka,birth-subset
+el_salvador,gc1996_el_salvador_18,William Renderos,gc1998_el_salvador_7,Willian Renderos,birth-similar
+el_salvador,gc1996_el_salvador_3,Jaime Vladimir Cubías,gc2002_el_salvador_5,Jaime Cubías,birth-subset
+el_salvador,gc2003_el_salvador_9,William Torres Alegria,gc2009_el_salvador_18,William Torres,birth-subset
+el_salvador,gc2019_el_salvador_9,Marvin Monterrosa,gc2021_el_salvador_6,Marvin Monterroza,birth-similar
+el_salvador,gc2023_el_salvador_5,Brayan Landaverde,gc2025_el_salvador_4,Bryan Landaverde,birth-similar
+ethiopia,af1962_ethiopia_9,Luciano Vassallo,af1970_ethiopia_14,Luciano Vassalo,birth-similar
+ethiopia,af2021_ethiopia_14,Asrat Tunjo,nt51859,Asrat Tonjo,birth-similar
+fiji,nt76139,Isikeli Sevanaia,y20_2023_fiji_146,Isikeli Sevenaia,birth-similar
+gabon,af1996_gabon_2,Jacques Dekousshoud,af2000_gabon_1,Jacques Deckousshoud,birth-similar
+gabon,af2000_gabon_13,Bruno Zita Mbanangoyé,af2010_gabon_11,Bruno Zita,birth-subset
+gabon,af2010_gabon_15,Moïse Brou,af2012_gabon_15,Moïse Brou Apanga,birth-subset
+gabon,af2010_gabon_20,Yves Bitséki Moto,af2015_gabon_18,Yves Bitséki,birth-subset
+gabon,af2012_gabon_10,Henri Junior Ndong,ol2012_gabon_15,Henri Ndong,birth-subset
+gabon,af2021_gabon_2,Alex Moucketou-Moussounda,nt12993,Alex Moussounda,birth-subset
+georgia,eu2024_georgia_12,Saba Lobzhanidze,nt25092,Saba Lobjanidze,birth-similar
+ghana,af1963_ghana_1,Dodoo Ankrah,af1965_ghana_1,Nii Dodoo Ankrah,birth-subset
+ghana,af1982_ghana_7,Opoku Nti,af1992_ghana_11,Samuel Opoku Nti,birth-subset
+ghana,af1994_ghana_7,Afo Dodoo,ol1996_ghana_6,Afo Duodo,birth-similar
+ghana,af1994_ghana_8,Agyeman Duah,af1998_ghana_10,Edward Agyeman-Duah,birth-subset
+ghana,af1998_ghana_9,Emmanuel Osei Kuffour,af2000_ghana_2,Emmanuel Kuffour,birth-subset
+ghana,af2019_ghana_2,Joseph Larweh Attamah,y20_2013_ghana_25,Joseph Attamah,birth-subset
+greece,cc2005_greece_11,Giannis Goumas,eu2008_greece_6,Yannis Goumas,birth-similar
+greece,nt7319,Dimitris Pelkas,y20_2013_greece_280,Dimitrios Pelkas,birth-similar
+guatemala,gc1996_guatemala_11,Miguel Estuardo Coronado,gc2000_guatemala_21,Miguel Coronado,birth-subset
+guatemala,gc1998_guatemala_13,Engelvert Herrera,gc2000_guatemala_2,Engelver Herrera,birth-similar
+guatemala,gc2002_guatemala_3,Pablo Melgar,gc2007_guatemala_3,Pablo Sebastián Melgar,birth-subset
+guatemala,gc2003_guatemala_16,Zacarías Antonio,gc2005_guatemala_18,José Zacarías Antonio,birth-subset
+guinea,af2004_guinea_8,Kanfoury Sylla,af2008_guinea_8,Kanfory Sylla,birth-similar
+guinea,af2006_guinea_20,Ibrahim Yattara,af2012_guinea_11,Ibrahima Yattara,birth-similar
+guinea,af2006_guinea_3,Ibrahima Sory Camara,af2008_guinea_3,Ibrahima Camara,birth-subset
+guinea,af2012_guinea_12,Ibrahima Conte,af2021_guinea_8,Ibrahima Conté I,birth-subset
+guinea_bissau,af2019_guinea_bissau_2,Burá,af2021_guinea_bissau_4,Bura Nogueira,birth-subset
+haiti,gc2000_haiti_10,Pierre Richard Bruny,gc2009_haiti_13,Pierre Bruny,birth-subset
+haiti,gc2019_haiti_18,Isaac Rouaud Simon,gc2021_haiti_17,Isaac Rouaud,birth-subset
+haiti,gc2021_haiti_11,Louicius Don Deedson,gc2025_haiti_5,Louicius Deedson,birth-subset
+haiti,gc2023_haiti_10,Carl Fred Sainté,nt61816,Carl Sainté,birth-subset
+honduras,ca2001_honduras_10,Mario César Rodríguez,gc2007_honduras_10,Mario Rodríguez,birth-subset
+honduras,ca2001_honduras_16,Ninrrol Medina,gc2003_honduras_1,Ninrod Medina,birth-similar
+honduras,ca2001_honduras_4,Samuel Caballero,gc1998_honduras_11,Jorge Samuel Caballero,birth-subset
+honduras,ca2001_honduras_8,Julio César de León,ol2000_honduras_10,Julio de León,birth-subset
+honduras,gc1991_honduras_3,Raúl Sambulá,gc1996_honduras_6,Raúl Martínez Sambulá,birth-subset
+honduras,gc1991_honduras_6,Juan Espinoza,gc1993_honduras_8,Juan Carlos Espinoza,birth-subset
+honduras,gc1996_honduras_14,José Luis Pineda,gc2000_honduras_11,José Pineda,birth-subset
+honduras,gc2003_honduras_11,John Alston Bodden,gc2009_honduras_1,John Bodden,birth-subset
+honduras,gc2005_honduras_10,Mario Ivan Guerrero,gc2007_honduras_12,Iván Guerrero,birth-subset
+honduras,gc2005_honduras_8,Mario René Berríos,gc2013_honduras_7,Mario Berríos,birth-subset
+honduras,gc2019_honduras_5,José Reyes,ol2020_honduras_7,José Alejandro Reyes,birth-subset
+honduras,ol2016_honduras_2,Jonathan Paz,y20_2015_honduras_486,Jhonatan Paz,birth-similar
+honduras,y17_2007_honduras_199,Christian Martínez,y20_2009_honduras_450,Cristian Martínez,birth-similar
+honduras,y17_2007_honduras_204,Ronald Martínez,y20_2009_honduras_454,Ronald Martínez Ponce,birth-subset
+iceland,eu2016_iceland_3,Kolbeinn Sigþórsson,nt4044,Kolbeinn Sigthorsson,birth-similar
+india,as2019_india_10,Udanta Singh,as2023_india_6,Udanta Singh Kumam,birth-subset
+india,as2023_india_9,Lalengmawia Ralte,y17_2017_india_13,Lalengmawia,birth-subset
+indonesia,as1996_indonesia_5,Aples Gideon Tecuari,as2004_indonesia_5,Aples Tecuari,birth-subset
+indonesia,as2004_indonesia_14,Maman Abdurrahman,as2007_indonesia_5,Maman Abdurahman,birth-similar
+iran,as2007_iran_2,Hadi Aghily,as2011_iran_3,Hadi Aghili,birth-similar
+iraq,as2004_iraq_12,Ahmad Mnajed,as2007_iraq_14,Ahmed Mnajed,birth-similar
+iraq,as2011_iraq_19,Ahmed Ibrahim,ol2016_iraq_2,Ahmed Ibrahim Khalaf *,birth-subset
+iraq,as2015_iraq_16,Mahdi Kamel,ol2016_iraq_9,Mahdi Kamil,birth-similar
+iraq,as2015_iraq_17,Mohammed Hameed,ol2016_iraq_12,Mohammed Hameed Farhan,birth-subset
+iraq,as2015_iraq_20,Waleed Salem,as2019_iraq_19,Waleed Salim,birth-similar
+iraq,as2019_iraq_2,Frans Dhia Putros,as2023_iraq_3,Frans Putros,birth-subset
+ivory_coast,af1984_ivory_coast_2,Ignace Guédé,af1988_ivory_coast_15,Ignace Guédé-Gba,birth-subset
+ivory_coast,af1988_ivory_coast_11,Serge Maguy,af1992_ivory_coast_13,Serge-Alain Maguy,birth-subset
+ivory_coast,af1988_ivory_coast_17,Yao Lambert Amani,af1990_ivory_coast_12,Yao Amani,birth-subset
+ivory_coast,af1988_ivory_coast_6,Aka Kouamé,af1990_ivory_coast_4,Basile Aka Kouamé,birth-subset
+ivory_coast,af1988_ivory_coast_7,Rufin Lué,af1990_ivory_coast_7,Ruffin Lué,birth-similar
+ivory_coast,af1988_ivory_coast_7,Rufin Lué,af1996_ivory_coast_10,Rufin Biagne Lue,birth-subset
+ivory_coast,af1992_ivory_coast_8,Sam Abouo,af2000_ivory_coast_15,Dominique Sam Abouo,birth-subset
+ivory_coast,af1994_ivory_coast_10,Aliou Sibi Badra,af1996_ivory_coast_13,Aliou Siby Badra,birth-similar
+ivory_coast,af2010_ivory_coast_2,Vincent Angban,ol2008_ivory_coast_1,Vincent de Paul Angban,birth-subset
+jamaica,gc1991_jamaica_1,Clive Smith,gc1993_jamaica_12,Clave Smith,birth-similar
+jamaica,gc2009_jamaica_1,Eric Vernon,gc2011_jamaica_6,Eric Vernan,birth-similar
+jamaica,gc2009_jamaica_10,Dwayne Kerr,gc2011_jamaica_21,Duwayne Kerr,birth-similar
+japan,as2023_japan_3,Taishi Brandon Nozawa,y17_2019_japan_306,Taishi Nozawa,birth-subset
+japan,nt9522,Leo Brian Kokubo,ol2024_japan_1,Leo Kokubo,birth-subset
+jordan,as2011_jordan_4,Baha' Abdul-Rahman,as2019_jordan_4,Baha' Abdel-Rahman,birth-similar
+jordan,as2015_jordan_15,Mohammad Al-Dawud,wc2026_jordan_15,Mohammad Al-Dawoud,birth-similar
+jordan,as2023_jordan_2,Mohammad Abu Hasheesh,wc2026_jordan_1,Mohammad Abu Hashish,birth-similar
+kenya,af1990_kenya_10,Mike Origi,af1992_kenya_12,Mike Okoth Origi,birth-subset
+kenya,af2019_kenya_2,Aboud Omar,nt26809,Abud Omar,birth-similar
+kuwait,as2000_kuwait_1,Shebab Kankune,ol2000_kuwait_1,Shehab Kankune,birth-similar
+kuwait,as2004_kuwait_1,Shehab Kankoune,ol2000_kuwait_1,Shehab Kankune,birth-similar
+kuwait,as2000_kuwait_6,Husain Al-Khodari,ol2000_kuwait_21,Husain Khodari *,birth-subset
+kuwait,as2011_kuwait_3,Hussain Fadel,as2015_kuwait_3,Hussain Fadhel,birth-similar
+kyrgyzstan,as2019_kyrgyzstan_15,Farhat Musabekov,as2023_kyrgyzstan_14,Farkhat Musabekov,birth-similar
+kyrgyzstan,as2019_kyrgyzstan_3,Aizar Akmatov,as2023_kyrgyzstan_4,Ayzar Akmatov,birth-similar
+libya,af2006_libya_10,Ahmed Saad,af2012_libya_10,Ahmed Saad Osman,birth-subset
+libya,af2006_libya_5,Younes Shibani,af2012_libya_5,Younes Al-Shibani,birth-subset
+mali,af2008_mali_16,Soumaila Diakite,af2010_mali_16,Soumbeïla Diakité,birth-similar
+mali,af2012_mali_19,Sidi Koné,nt34274,Sidy Koné,birth-similar
+mali,af2017_mali_18,Adama Traoré,af2019_mali_16,Adama Traoré II,birth-subset
+mali,af2017_mali_18,Adama Traoré,af2021_mali_13,Adama Noss Traoré,birth-subset
+mali,af2019_mali_10,Adama Traoré I,nt8843,Adama Traoré,birth-subset
+mali,af2021_mali_8,Adama Malouda Traoré,nt8843,Adama Traoré,birth-subset
+mali,ol2024_mali_10,Salam Jiddou*,y17_2017_mali_115,Salam Giddou,birth-similar
+mauritania,af2019_mauritania_13,Mohamed Yali,af2021_mauritania_12,Mohamed Dellahi Yali,birth-subset
+mexico,gc1996_mexico_1,Francisco Javier Sánchez,ol1996_mexico_12,Francisco Sánchez,birth-subset
+mexico,ol2020_mexico_16,José Joaquín Esquivel,y17_2015_mexico_234,Joaquín Esquivel,birth-subset
+morocco,af1972_morocco_2,Larbi Ihardane,af1976_morocco_1,Larbi Ahardane,birth-similar
+morocco,af1972_morocco_2,Larbi Ihardane,af1978_morocco_2,Larbi Aherdane,birth-similar
+morocco,af2002_morocco_1,Abdelilah Bagui,af2008_morocco_22,Abdelillah Bagui,birth-similar
+morocco,af2002_morocco_14,Tarik Chihab,af2004_morocco_20,Tariq Chihab,birth-similar
+morocco,af2002_morocco_7,Faouzi El Brazi,ol2000_morocco_6,Fouzi El Brazi,birth-similar
+morocco,af2004_morocco_19,Youssef Hadji,af2006_morocco_17,Youssouf Hadji,birth-similar
+morocco,af2013_morocco_3,Zakaria Bergdich,nt34220,Zakarya Bergdich,birth-similar
+morocco,nt33132,Monsef Zerka,ol2004_morocco_2,Moncef Zerka,birth-similar
+morocco,y17_2023_morocco_82,Ismaïl Bakhty,y20_2025_morocco_229,Smail Bakhty,birth-similar
+mozambique,af1996_mozambique_1,Luisinho,af1998_mozambique_20,Luisinho Dias,birth-subset
+mozambique,af2023_mozambique_11,Gildo,af2025_mozambique_11,Gildo Vilanculos,birth-subset
+namibia,af2019_namibia_2,Denzil Hoaseb,af2023_namibia_1,Denzil Haoseb,birth-similar
+netherlands,bh_netherlands_1905_66318,Dirk Lotsij,ol1912_netherlands_13,Dirk Lotsy,birth-similar
+new_caledonia,y17_2023_new_caledonia_218,Anthony Levy,y20_2025_new_caledonia_366,Antony Levy,birth-similar
+new_caledonia,y17_2023_new_caledonia_222,Jythrim Upa,y20_2025_new_caledonia_370,Jytrhim Upa,birth-similar
+new_zealand,ol2024_new_zealand_16,Fin Conchie,y20_2023_new_zealand_69,Fin Roa Conchie,birth-subset
+nicaragua,gc2017_nicaragua_5,Luis Copete,gc2019_nicaragua_5,Luis Fernando Copete,birth-subset
+niger,af2012_niger_12,Mohamed Chicoto,af2013_niger_11,Mohamed Chikoto,birth-similar
+nigeria,af1976_nigeria_10,Alloysius Atuegbu,af1978_nigeria_6,Aloysius Atuegbu,birth-similar
+nigeria,af1984_nigeria_1,Yisa Shofoluwe,af1988_nigeria_1,Yisa Sofoluwe,birth-similar
+nigeria,af2025_nigeria_13,Salim Fago Lawal,y20_2023_nigeria_303,Salim Lawal,birth-subset
+north_macedonia,eu2020_north_macedonia_4,Ivan Trichkovski,nt12358,Ivan Trickovski,birth-similar
+oman,as2004_oman_1,Mohammed Rabia Al-Noobi,as2007_oman_2,Mohammed Rabia,birth-subset
+oman,as2004_oman_13,Hassan Mudhafar Al-Gheilani,as2007_oman_15,Hassan Mudhafar,birth-subset
+oman,as2004_oman_17,Ahmed Hadid Al-Mukhaini,as2007_oman_18,Ahmed Hadid,birth-subset
+oman,as2004_oman_3,Said Suwailim Al-Shoon,as2007_oman_4,Said Al-Shoon,birth-subset
+panama,gc2005_panama_12,Luis Alfonso Henriquez,gc2007_panama_11,Luis Henríquez,birth-subset
+panama,gc2007_panama_5,José Luis Garcés,gc2009_panama_5,José Garcés,birth-subset
+paraguay,ca1975_paraguay_12,Luis Torres,ca1979_paraguay_17,Luis Ernesto Torres,birth-subset
+paraguay,ca2004_paraguay_4,Fredy Bareiro,ol2004_paraguay_9,Fredy Barreiro,birth-similar
+paraguay,ca2021_paraguay_10,Ángel Cardozo Lucena,y20_2013_paraguay_302,Ángel Cardozo,birth-subset
+paraguay,ca2021_paraguay_19,Robert Piris Da Motta,y20_2013_paraguay_309,Robert Piris,birth-subset
+peru,ca1995_peru_17,Juan Jayo,gc2000_peru_8,Juan José Jayo,birth-subset
+peru,ca1997_peru_12,Juan Ángel Flores,ca2007_peru_18,Juan Flores,birth-subset
+portugal,eu1996_portugal_11,Hugo Porfírio,ol1996_portugal_16,Porfírio,birth-subset
+portugal,eu1996_portugal_5,Sá Pinto,eu2000_portugal_2,Ricardo Sá Pinto,birth-subset
+portugal,eu1996_portugal_8,Dimas,eu2000_portugal_4,Dimas Teixeira,birth-subset
+portugal,eu2000_portugal_1,José Luís Vidigal,ol1996_portugal_13,Vidigal,birth-subset
+qatar,as1980_qatar_2,Adel Ahmed Malalla,as1992_qatar_5,Adel Malalla,birth-subset
+qatar,as1988_qatar_5,Adel Malallah,as1992_qatar_5,Adel Malalla,birth-similar
+qatar,as1988_qatar_4,Yousef Al-Adsani,as1992_qatar_4,Yousuf Al-Adsani,birth-similar
+qatar,as1988_qatar_7,Adel Khamis,as1992_qatar_7,Adel Mubarak Khamis,birth-subset
+qatar,as2000_qatar_18,Meshal Mubarak Budawood,as2007_qatar_6,Meshal Mubarak,birth-subset
+qatar,as2004_qatar_7,Sayed Ali Bechir,as2007_qatar_9,Sayyed Ali Bechir,birth-similar
+qatar,gc2023_qatar_4,Yousef Aymen,y20_2019_qatar_257,Yousef Ayman,birth-similar
+qatar,nt76958,Youssef Ayman,y20_2019_qatar_257,Yousef Ayman,birth-similar
+qatar,nt75173,Mahmoud Abunada,wc2026_qatar_1,Mahmud Abunada,birth-similar
+russia,cc2017_russia_3,Dmitry Poloz,nt67124,Dmitri Poloz,birth-similar
+russia,cc2017_russia_6,Guilherme,eu2016_russia_5,Guilherme Marinato,birth-subset
+russia,eu2020_russia_5,Yury Dyupin,nt18182,Yuri Dyupin,birth-similar
+senegal,af1986_senegal_3,Mamadou Tew,af1992_senegal_7,Mamadou Teuw,birth-similar
+senegal,af1986_senegal_7,Oumar Sène,af1992_senegal_9,Oumar Gueye Sène,birth-subset
+senegal,af2015_senegal_12,Papa Demba Camara,ol2012_senegal_18,Papa Camara,birth-subset
+senegal,af2025_senegal_10,Mamadou Camara,nt52341,Mamadou Lamine Camara,birth-subset
+south_africa,ol2020_south_africa_3,Katlego Mohamme,y17_2015_south_africa_402,Kateglo Mohamme,birth-similar
+south_korea,y17_2009_south_korea_462,Lee Chang-keun,y20_2013_south_korea_106,Lee Chang-geun,birth-similar
+south_korea,y17_2023_south_korea_383,Kim Myeong-jun,y20_2025_south_korea_137,Kim Myung-jun,birth-similar
+spain,cc2009_spain_3,Dani Güiza,eu2008_spain_4,Daniel Güiza,birth-similar
+spain,eu2024_spain_1,Daniel Vivian,nt10158,Dani Vivian,birth-similar
+spain,ol1920_spain_17,José Samitier,ol1924_spain_16,Josep Samitier,birth-similar
+spain,ol1920_spain_4,José María Belausteguigoitia «Belauste»,ol1924_spain_1,José María Belauste,birth-subset
+sweden,ol1908_sweden_8,Karl Gustafsson,ol1920_sweden_3,Karl «Köping» Gustafsson,birth-subset
+sweden,ol1912_sweden_20,Ragnar Wicksell,ol1920_sweden_11,Ragnar «Ragge» Wicksell,birth-subset
+thailand,as1992_thailand_12,Surachai Jaturapattarapong,as1996_thailand_10,Surachai Jaturapattanapong,birth-similar
+thailand,as2019_thailand_18,Supachai Jaided,as2023_thailand_5,Supachai Chaided,birth-similar
+thailand,as2023_thailand_14,Worachit Kanitsribampen,nt56185,Worachit Kanitsribumphen,birth-similar
+togo,af1998_togo_7,Kossi Miwodeka Noutsoudje,af2002_togo_3,Kossi Noutsoudje,birth-subset
+togo,af2002_togo_1,Abdoul-Gafar Mamah,af2010_togo_5,Abdoul Mamah,birth-subset
+togo,af2013_togo_16,Dakonam Djene,nt24145,Djené,birth-subset
+trinidad_tobago,gc1996_trinidad_tobago_5,Ancil Elcock,gc1998_trinidad_tobago_11,Ansil Elcock,birth-similar
+tunisia,af1963_tunisia_12,Alaya Sassi,af1965_tunisia_10,Aleya Sassi,birth-similar
+tunisia,af2006_tunisia_4,Issam Jemaa,af2008_tunisia_8,Issam Jomaa,birth-similar
+tunisia,af2008_tunisia_13,Mohamed Amine Chermiti,af2010_tunisia_6,Amine Chermiti,birth-subset
+tunisia,af2010_tunisia_4,Hocine Ragued,ol2004_tunisia_6,Houcine Ragued,birth-similar
+tunisia,af2012_tunisia_1,Moez Ben Chrifia,af2013_tunisia_17,Moez Ben Cherifia,birth-similar
+turkey,eu2020_turkey_16,İrfan Kahveci,eu2024_turkey_9,İrfan Can Kahveci,birth-subset
+uae,as1984_uae_10,Mohamed Obaid Al-Zahiri,as1988_uae_1,Mohamed Obaid,birth-subset
+uae,as2004_uae_17,Mohammad Qassim,as2007_uae_20,Mohammed Qassim,birth-similar
+uae,as2007_uae_1,Majed Naser,as2011_uae_1,Majed Nasser,birth-similar
+uae,as2007_uae_14,Mohammad Al Shehhi,as2011_uae_9,Mohamed Al-Shehhi,birth-similar
+uae,as2011_uae_6,Fares Jumaa,as2019_uae_5,Fares Juma,birth-similar
+uae,as2015_uae_4,Habib Fardan,y20_2009_uae_432,Habib Al Fardan,birth-subset
+uae,as2023_uae_10,Abdullah Ramadan,nt57930,Abdalla Ramadan,birth-similar
+uae,nt57467,Ali Khaseif,ol2012_uae_1,Ali Khasif *,birth-similar
+ukraine,eu2016_ukraine_12,Pylyp Budkivskyi,nt21263,Pylyp Budkivskiy,birth-similar
+ukraine,eu2016_ukraine_14,Artem Fedetskyi,nt3351,Artem Fedetskiy,birth-similar
+ukraine,eu2016_ukraine_18,Oleksandr Karavayev,nt8098,Oleksandr Karavaev,birth-similar
+ukraine,eu2020_ukraine_12,Artem Besedin,y20_2015_ukraine_31,Artem Besyedin,birth-similar
+ukraine,eu2020_ukraine_9,Yevhenii Makarenko,nt5306,Yevhen Makarenko,birth-similar
+ukraine,eu2024_ukraine_13,Bohdan Mykhaylichenko,nt9071,Bogdan Mykhaylichenko,birth-similar
+ukraine,eu2024_ukraine_3,Maksym Talovierov,nt15118,Maksym Taloverov,birth-similar
+ukraine,eu2024_ukraine_3,Maksym Talovierov,ol2024_ukraine_4,Maksym Talovyerov *,birth-similar
+uruguay,ca1916_uruguay_14,Alfredo Zibechi,ca1924_uruguay_10,Alfredo Zibecchi,birth-similar
+uruguay,ca1916_uruguay_7,Jorge Germán Pacheco,ca1917_uruguay_5,Jorge Pacheco,birth-subset
+uruguay,ca1917_uruguay_1,José Pedro Benincasa,ca1919_uruguay_1,José Benincasa,birth-subset
+uruguay,ca1919_uruguay_12,Alfredo Zibechi,ca1921_uruguay_10,Alfredo Zibecchi,birth-similar
+uruguay,ca1923_uruguay_8,Humberto Tomassina,ol1924_uruguay_4,Humberto Tomasina,birth-similar
+uruguay,ca1927_uruguay_5,Adhemar Canavessi,ol1928_uruguay_9,Adhemar Canavesi,birth-similar
+uruguay,ca1927_uruguay_8,Juan Pedro Arremón,ol1928_uruguay_4,Juan Arremón,birth-subset
+uruguay,ca1935_uruguay_9,Juan Emilio Píriz,ca1937_uruguay_10,Juan Píriz,birth-subset
+uruguay,ca1953_uruguay_1,Carlos María Carranza,ca1955_uruguay_1,Carlos Carranza,birth-subset
+uruguay,ca1991_uruguay_14,Héctor Rodríguez Peña,ca1993_uruguay_10,Héctor Rodríguez,birth-subset
+uruguay,y20_2017_uruguay_329,Juan Manuel Boselli,y20_2019_uruguay_230,Juan Boselli,birth-subset
+uzbekistan,as1996_uzbekistan_10,Igor Shkvyrin,as2000_uzbekistan_21,Igor Shkvirin,birth-similar
+uzbekistan,as2000_uzbekistan_10,Andrei Akopyants,as2004_uzbekistan_6,Andrey Akopyants,birth-similar
+uzbekistan,as2000_uzbekistan_2,Bakhtier Ashurmatov,as2004_uzbekistan_2,Bakhtiyor Ashurmatov,birth-similar
+uzbekistan,as2004_uzbekistan_12,Aleksandr Geynrikh,as2007_uzbekistan_13,Alexander Geynrikh,birth-similar
+uzbekistan,as2007_uzbekistan_22,Victor Karpenko,as2011_uzbekistan_22,Viktor Karpenko,birth-similar
+uzbekistan,as2007_uzbekistan_4,Aziz Ibrahimov,as2011_uzbekistan_5,Aziz Ibragimov,birth-similar
+uzbekistan,as2007_uzbekistan_6,Azizbek Haydarov,as2011_uzbekistan_7,Aziz Haydarov,birth-similar
+uzbekistan,as2015_uzbekistan_11,Igor Sergeev,as2023_uzbekistan_13,Igor Sergeyev,birth-similar
+uzbekistan,as2015_uzbekistan_20,Islom Tukhtakhodjaev,y20_2009_uzbekistan_335,Islom Tukhtakhujaev,birth-similar
+uzbekistan,as2023_uzbekistan_16,Zafarmurod Abdurakhmatov,nt58094,Zafarmurod Abdirakhmatov,birth-similar
+uzbekistan,y17_2011_uzbekistan_331,Mukhsin Ubaydullaev,y20_2013_uzbekistan_461,Mukhsinjon Ubaydullaev,birth-similar
+venezuela,ca1979_venezuela_4,Pedro Javier Acosta,ca1987_venezuela_4,Pedro Acosta,birth-subset
+venezuela,ca1983_venezuela_1,César Renato Baena,ca1997_venezuela_12,César Baena,birth-subset
+venezuela,ca1983_venezuela_24,Franco Rizzi,ca1987_venezuela_7,Francisco Rizzi,birth-similar
+venezuela,ca1993_venezuela_2,Carlos García,ca1995_venezuela_19,Carlos José García,birth-subset
+venezuela,ca1993_venezuela_7,Leonardo Alberto González,ca1997_venezuela_6,Leonardo González,birth-subset
+zaire,af1988_zaire_3,Mansoni Ngombo,af1992_zaire_5,Danny Mansoni Ngombo,birth-subset
+zaire,af1988_zaire_5,Lemba Basuala,af1994_zaire_7,Basaula Lemba,birth-similar
+zaire,af1988_zaire_9,N'Dinga Mbote,af1996_zaire_13,N'Dinga Mbote Amily,birth-subset
+zaire,af1992_zaire_11,Ekanza Simba,af1994_zaire_14,Ekanza Nsimba,birth-similar
+zaire,af1992_zaire_4,Epangala Lokose,af1994_zaire_4,Epangala Lukose,birth-similar
+zambia,af1998_zambia_18,Roatson Kilambe,af2000_zambia_14,Rotson Kilambe,birth-similar
+zambia,af2000_zambia_2,Laughter Chilembe,af2002_zambia_2,Laughter Chilembi,birth-similar
+zambia,af2000_zambia_5,Elija Tana,af2006_zambia_4,Elijah Tana,birth-similar
+zambia,af2008_zambia_5,Hichani Himoonde,af2010_zambia_5,Hijani Himoonde,birth-similar
+zambia,af2015_zambia_5,Roderick Kabwe,af2023_zambia_13,Rodrick Kabwe,birth-similar
+zimbabwe,af2004_zimbabwe_4,Bekhitemba Ndlovu,af2006_zimbabwe_4,Bekithemba Ndlovu,birth-similar
+argentina,arg_aguero,Sergio Agüero,nt89559,Agüero Sergio,rotation
+cambodia,glb_cam_chan_v,Chan Vathanaka,nt55964,Vathanaka Chan,rotation
+cambodia,fafc_cam_3,Soeuy Visal,nt55957,Visal Soeuy,rotation
+cambodia,glb_cam_keo_s,Keo Soksela,nt55968,Soksela Keo,rotation
+cambodia,fafc_cam_7,Orn Chanpolin,nt56023,Chanpolin Orn,rotation
+cambodia,glb_cam_chanthea,Sieng Chanthea,nt56212,Chanthea Sieng,rotation
+cambodia,f12x_cam_1,Choun Chanchav,nt56214,Chanchav Choun,rotation
+cambodia,fafc_cam_1,Hul Kimhuy,nt56216,Kimhuy Hul,rotation
+chad,fcaf_cha_3,Abderamane Ahmat,f12x_cha_2,Ahmat Abderamane,rotation
+chinese_taipei,glb_tpe_chen_pl,Chen Po-liang,nt59077,Po-Liang Chen,rotation
+chinese_taipei,glb_tpe_wu_c,Wu Chun-ching,nt58609,Chun Ching Wu,rotation
+chinese_taipei,glb_tpe_pan,Pan Wen-chieh,nt73212,Wen-Chieh Pan,rotation
+chinese_taipei,fafc_tpe_2,Chen Wei-chuan,nt73216,Wei-Chuan Chen,rotation
+chinese_taipei,fafc_tpe_3,Wang Chien-ming,nt74113,Chien-Ming Wang,rotation
+chinese_taipei,fafc_tpe_6,Wu Yen-shu,nt58693,Yen-Shu Wu,rotation
+chinese_taipei,fafc_tpe_8,Yu Yao-hsing,nt59082,Yao-Hsing Yu,rotation
+djibouti,fcaf_dji_5,Hamza Abdi Idleh,nt54653,Abdi Idleh Hamza,rotation
+equatorial_guinea,fcaf_eqg_7,Iban Salvador,nt87084,Salvador Iban,rotation
+hong_kong,glb_hkg_yapp,Yapp Hung Fai,nt57944,Hung-Fai Yapp,rotation
+hong_kong,glb_hkg_tan,Tan Chun Lok,nt57949,Chun-Lok Tan,rotation
+hong_kong,f12x_hkg_1,Law Tsz Chun,nt57965,Tsz-Chun Law,rotation
+hong_kong,fafc_hkg_4,Yue Tze Nam,nt57948,Tze-Nam Yue,rotation
+hong_kong,glb_hkg_gerbig,Oliver Gerbig,nt57946,Gerbig Oliver,rotation
+hong_kong,fafc_hkg_1,Tse Ka Wing,nt57956,Ka-Wing Tse,rotation
+macau,glb_mac_ho_mf,Ho Man Fai,nt71170,Man Fai Ho,rotation
+madagascar,fcaf_mad_6,Ibrahim Amada,nt86234,Amada Ibrahim,rotation
+madagascar,glb_mad_andrianari,Melvin Adrien,nt51662,Adrien Melvin,rotation
+malawi,fcaf_mwi_2,Denis Chembezi,nt51898,Chembezi Denis,rotation
+maldives,f12x_mdv_1,Ibrahim Aisam,nt85047,Aisam Ibrahim,rotation
+mali,fcaf_mli_8,Dorgeles Nene,nt9529,Nene Dorgeles,rotation
+mauritania,fcaf_mtn_6,Mouhsine Bodda,af2021_mauritania_16,Bodda Mouhsine,rotation
+mongolia,glb_mng_naranbold,Nyam-Osor Naranbold,f12_mng_5,Naranbold Nyam-Osor,rotation
+mongolia,fafc_mng_4,Ganbayar Ganbold,nt58781,Ganbold Ganbayar,rotation
+north_korea,fafc_prk_7,Kye Tam,nt85372,Tam Kye,rotation
+south_korea,fafc_kor_3,Kim Young-gwon,wc_south_korea_P-07259_2014,Young-gwon Kim,rotation
+south_korea,fafc_kor_1,Kim Seung-gyu,wc_south_korea_P-42523_2014,Seung-gyu Kim,rotation
+south_korea,m26_kor_lee_js,Lee Jae-sung,wc_south_korea_P-93920_2018,Jae-sung Lee,rotation
+south_sudan,f12x_ssd_2,Mutwakil Abdelkarim,nt75048,Abdelkarim Mutwakil,rotation
+south_sudan,fcaf_ssd_5,Ivan Wani,nt53514,Wani Ivan,rotation
+tajikistan,fafc_tjk_7,Shervoni Mabatshoev,nt57888,Mabatshoev Shervoni,rotation
+togo,glb_tog_djene,Djené Dakonam,af2013_togo_16,Dakonam Djene,rotation
+togo,glb_tog_djene,Djené Dakonam,nt54156,Dakonam Djené,rotation
+togo,fcaf_tog_7,Karim Dermane,nt45009,Dermane Karim,rotation
+vanuatu,fco_van_3,Jeffrey Tasso,nt76130,Tasso Jeffrey,rotation
+vietnam,fafc_vie_2,Quế Ngọc Hải,nt55994,Ngoc Hai Que,rotation
+vietnam,fafc_vie_5,Vũ Văn Thanh,nt55996,Van Thanh Vu,rotation
+vietnam,fafc_vie_7,Nguyễn Tuấn Anh,nt71347,Tuan Anh Nguyen,rotation
+vietnam,fafc_vie_1,Đặng Văn Lâm,nt56005,Van Lâm Dang,rotation
+vietnam,fafc_vie_6,Đỗ Hùng Dũng,nt56073,Hung Dung Do,rotation
+vietnam,vie_hoangduc,Nguyễn Hoàng Đức,nt56246,Hoàng Duc Nguyen,rotation
+yemen,glb_yem_al_matari,Abdulwasea Al-Matari,nt58445,Al-Matari Abdulwasea,rotation
+angola,wc_angola_P-91786_2006,Marco Abreu,nt50545,Abreu Marco,rotation
+brazil,wc_brazil_P-01939_2002,Rogério Ceni,nt67622,Ceni Rogerio,rotation
+cameroon,wc_cameroon_P-48097_2010,Georges Mandjeck,nt86431,Mandjeck Georges,rotation
+china,wc_china_P-60686_2002,Wei Du,nt56831,Du Wei,rotation
+egypt,wc_egypt_P-08628_2018,Saad Samir,nt73711,Samir Saad,rotation
+ghana,wc_ghana_P-62854_2022,Abdul Fatawu Issahaku,nt75365,Issahaku Abdul Fatawu,rotation
+ivory_coast,wc_ivory_coast_P-75763_2006,Guy Demel,nt86191,Demel Guy,rotation
+nigeria,wc_nigeria_P-04333_2010,Ayila Yussuf,nt85732,Yussuf Ayila,rotation
+nigeria,wc_nigeria_P-75724_2018,Shehu Abdullahi,nt11803,Abdullahi Shehu,rotation
+north_korea,wc_north_korea_P-01454_2010,Yun-nam Ji,nt69118,Ji Yun-Nam,rotation
+north_korea,wc_north_korea_P-02525_2010,Yong-jun Kim,nt69120,Kim Yong-Jun,rotation
+north_korea,wc_north_korea_P-08049_2010,Kum-il Kim,nt69125,Kim Kum-Il,rotation
+north_korea,wc_north_korea_P-08689_2010,Myong-guk Ri,nt57686,Ri Myong-Guk,rotation
+north_korea,wc_north_korea_P-16478_2010,Yong-hak An,nt69121,An Yong-Hak,rotation
+north_korea,wc_north_korea_P-35746_2010,Chol-jin Pak,nt69117,Pak Chol-Jin,rotation
+north_korea,wc_north_korea_P-40949_2010,Chol-myong Ri,nt68945,Ri Chol-Myong,rotation
+north_korea,wc_north_korea_P-42392_2010,Myong-gil Kim,nt57140,Kim Myong-Gil,rotation
+north_korea,wc_north_korea_P-44308_2010,Jong-hyok Cha,nt69119,Cha Jong-Hyok,rotation
+north_korea,wc_north_korea_P-47780_2010,Nam-Chol Pak,nt57145,Pak Nam-Chol,rotation
+north_korea,wc_north_korea_P-49251_2010,Kyong-il Kim,nt69056,Kim Kyong-Il,rotation
+north_korea,wc_north_korea_P-57041_2010,Yong-jo Hong,nt69124,Hong Yong-Jo,rotation
+north_korea,wc_north_korea_P-66310_2010,Jun-il Ri,nt57146,Ri Jun-Il,rotation
+north_korea,wc_north_korea_P-72474_2010,Kwang-chon Ri,nt69116,Ri Kwang-Chon,rotation
+north_korea,wc_north_korea_P-79720_2010,Kwang-hyok Ri,nt57148,Ri Kwang-Hyok,rotation
+north_korea,wc_north_korea_P-80634_2010,Myong-won Kim,nt68694,Kim Myong-Won,rotation
+north_korea,wc_north_korea_P-84945_2010,Chol-hyok An,nt57159,An Chol-Hyok,rotation
+north_korea,wc_north_korea_P-91408_2010,In-guk Mun,nt69123,Mun In-Guk,rotation
+north_korea,wc_north_korea_P-92121_2010,Kum-chol Choe,nt57158,Choe Kum-Chol,rotation
+north_korea,wc_north_korea_P-98982_2010,Song-chol Nam,nt69115,Nam Song-Chol,rotation
+senegal,wc_senegal_P-66635_2022,Moussa N'Diaye,nt15436,N'Diaye Moussa,rotation
+south_korea,wc_south_korea_P-02609_2018,Min-woo Kim,nt57244,Kim Min-Woo,rotation
+south_korea,wc_south_korea_P-03869_2014,Dae-sung Ha,nt69775,Ha Dae-Sung,rotation
+south_korea,wc_south_korea_P-07494_2010,Jung-soo Lee,nt57114,Lee Jung-Soo,rotation
+south_korea,wc_south_korea_P-09338_2018,Se-jong Ju,nt57615,Ju Se-Jong,rotation
+south_korea,wc_south_korea_P-09632_2014,Seok-ho Hwang,nt69910,Hwang Seok-Ho,rotation
+south_korea,wc_south_korea_P-15736_2014,Shin-wook Kim,nt57120,Kim Shin-Wook,rotation
+south_korea,wc_south_korea_P-15739_2010,Min-soo Kang,nt56896,Kang Min-Soo,rotation
+south_korea,wc_south_korea_P-16580_2010,Yong-hyung Cho,nt57119,Cho Yong-Hyung,rotation
+south_korea,wc_south_korea_P-18598_2018,Young-sun Yun,nt73568,Yun Young-Sun,rotation
+south_korea,wc_south_korea_P-19142_2014,Chang-soo Kim,nt57238,Kim Chang-Soo,rotation
+south_korea,wc_south_korea_P-26051_2018,Ban-suk Oh,nt73897,Oh Ban-Suk,rotation
+south_korea,wc_south_korea_P-26566_2018,Yo-han Go,nt69779,Go Yo-Han,rotation
+south_korea,wc_south_korea_P-28296_2014,Tae-hwi Kwak,nt57115,Kwak Tae-Hwi,rotation
+south_korea,wc_south_korea_P-29447_2014,Kook-young Han,nt57246,Han Kook-Young,rotation
+south_korea,wc_south_korea_P-29757_2018,Jin-hyeon Kim,nt57113,Kim Jin-Hyeon,rotation
+south_korea,wc_south_korea_P-30708_2010,Jae-sung Kim,nt68766,Kim Jae-Sung,rotation
+south_korea,wc_south_korea_P-34018_2018,Seon-min Moon,nt57993,Moon Seon-Min,rotation
+south_korea,wc_south_korea_P-37612_2018,Hyun-soo Jang,nt57241,Jang Hyun-Soo,rotation
+south_korea,wc_south_korea_P-47942_2010,Jung-woo Kim,nt56903,Kim Jung-Woo,rotation
+south_korea,wc_south_korea_P-51785_2002,Nam-il Kim,nt58159,Kim Nam-Il,rotation
+south_korea,wc_south_korea_P-61649_2010,Beom-seok Oh,nt69735,Oh Beom-Seok,rotation
+south_korea,wc_south_korea_P-64718_2014,Yong Lee,nt57607,Lee Yong,rotation
+south_korea,wc_south_korea_P-71373_2014,Jong-woo Park,nt69912,Park Jong-Woo,rotation
+south_korea,wc_south_korea_P-85453_2010,Dong-gook Lee,nt37978,Lee Donggook,rotation
+south_korea,wc_south_korea_P-88939_2010,Sung-ryong Jung,nt56894,Jung Sung-Ryong,rotation
+south_korea,wc_south_korea_P-91889_2018,Chul Hong,nt57612,Hong Chul,rotation
+south_korea,wc_south_korea_P-95122_2002,Woon-jae Lee,nt56892,Lee Woon-Jae,rotation
+south_korea,wc_south_korea_P-96457_2010,Hyung-il Kim,nt68764,Kim Hyung-Il,rotation
+switzerland,wc_switzerland_P-90361_2014,Roman Bürki,nt67157,Burki Roman,rotation
+togo,wc_togo_P-04210_2006,Mohamed Kader,nt50574,Kader Mohamed,rotation
+togo,wc_togo_P-30416_2006,Kossi Agassa,nt32478,Agassa Kossi,rotation
+togo,wc_togo_P-64772_2006,Chérif Touré Mamam,nt33310,Mamam Cherif-Toure,rotation
+trinidad_tobago,wc_trinidad_tobago_P-78050_2006,Cornell Glen,nt88532,Glen Cornell,rotation
+turkey,wc_turkey_P-61478_2002,Rüştü Reçber,nt35346,Recber Rustu,rotation
+turkey,wc_turkey_P-98680_2002,Nihat Kahveci,nt35070,Kahveci Nihat,rotation
+angola,nt52301,Ary Papel,nt54139,Papel Ary,rotation
+angola,af2025_angola_8,Manuel Benson,nt19050,Benson Manuel,rotation
+bahrain,as2015_bahrain_4,Abdulla Yaser,nt57373,Yaser Abdulla,rotation
+bahrain,nt70853,Abdulwahab Ali,nt84366,Ali Abdulwahab,rotation
+benin,af2010_benin_2,Salomon Junior,nt50998,Junior Salomon,rotation
+benin,af2019_benin_12,Mama Séïbou,nt51824,Seibou Mama,rotation
+benin,af2025_benin_3,Attidjikou Samadou,nt52332,Samadou Attidjikou,rotation
+brazil,cc2013_brazil_4,Diego Cavalieri,nt70016,Cavalieri Diego,rotation
+cambodia,nt56209,Sambath Tes,nt76655,Tes Sambath,rotation
+cameroon,af2019_cameroon_1,Banana Yaya,nt28403,Yaya Banana,rotation
+cameroon,nt85647,Enam Alexis,ol2008_cameroon_18,Alexis Enam,rotation
+chad,nt54678,Gabin Allabatna,nt54886,Allabatna Gabin,rotation
+china,as2004_china_17,Yan Song,nt68147,Song Yan,rotation
+china,as2004_china_2,Sun Xiang,nt56830,Xiang Sun,rotation
+china,as2004_china_21,Li Jinyu,nt68151,Jinyu Li,rotation
+china,as2004_china_3,Zhang Yaokun,nt56829,Yaokun Zhang,rotation
+china,as2004_china_7,Zheng Bin,nt56839,Bin Zheng,rotation
+china,as2007_china_22,Zong Lei,nt56828,Lei Zong,rotation
+china,as2007_china_9,Han Peng,nt56841,Peng Han,rotation
+china,as2011_china_12,Liu Jianye,nt57004,Jianye Liu,rotation
+china,as2011_china_13,Wang Song,nt57005,Song Wang,rotation
+china,as2011_china_14,Yu Tao,nt57006,Tao Yu,rotation
+china,as2011_china_21,Zeng Cheng,nt56994,Cheng Zeng,rotation
+china,as2015_china_2,Ren Hang,nt57317,Hang Ren,rotation
+china,as2023_china_4,Tan Long,nt57861,Long Tan,rotation
+comoros,nt54389,Salimo Velonjara,nt64797,Velonjara Salimo,rotation
+comoros,nt64619,Youssouf Bakri,nt64757,Bakri Youssouf,rotation
+congo,nt7380,Dzon Delarge,nt86624,Delarge Dzon,rotation
+dominican_rep,nt61481,Tano Bonnín,nt71646,Bonnin Tano,rotation
+dr_congo,af2006_dr_congo_10,Zola Matumona,nt50589,Matumona Zola,rotation
+dr_congo,nt50589,Matumona Zola,nt51261,Zola Matumona,rotation
+dr_congo,af2006_dr_congo_17,Lelo Mbele,nt50597,Mbele Lelo,rotation
+dr_congo,af2006_dr_congo_18,Gladys Bokese,nt50583,Bokese Gladys,rotation
+dr_congo,af2006_dr_congo_4,Tsholola Tshinyama,nt86193,Tshinyama Tsholola,rotation
+dr_congo,af2006_dr_congo_6,Mutamba Milambo,nt50593,Milambo Mutamba,rotation
+dr_congo,af2013_dr_congo_2,Mpeko Issama,nt51257,Issama Mpeko,rotation
+dr_congo,af2015_dr_congo_20,Lema Mabidi,nt51404,Mabidi Lema,rotation
+dr_congo,af2017_dr_congo_8,Paul-José M'Poku,nt3473,M'Poku Paul-José,rotation
+dr_congo,nt87008,Lomboto Herve,nt87291,Hervé Lomboto,rotation
+equatorial_guinea,af2015_equatorial_guinea_19,Iván Zarandona,nt85715,Zarandona Ivan,rotation
+equatorial_guinea,nt51350,Iván Zarandona,nt85715,Zarandona Ivan,rotation
+eswatini,nt52735,Mathabela Sandanzwe,nt52845,Sandanzwe Mathabela,rotation
+ethiopia,af1959_ethiopia_10,Araya Kiflom,af1962_ethiopia_8,Kiflom Araya,rotation
+ethiopia,af1962_ethiopia_10,Tesfaye Gebremedhin,af1963_ethiopia_7,Gebremedhin Tesfaye,rotation
+ethiopia,af1962_ethiopia_3,Asmelash Berhe,af1963_ethiopia_2,Berhe Asmelash,rotation
+ghana,af1970_ghana_15,Abukari Gariba,ol1972_ghana_7,Gariba Abukari,rotation
+ghana,af2008_ghana_3,Baffour Gyan,nt50722,Gyan Baffour,rotation
+ghana,af2023_ghana_6,Abdul Fatawu Hamidu,nt52240,Hamidu Abdul Fatawu,rotation
+haiti,gc2007_haiti_3,Frantz Gilles,nt68984,Gilles Frantz,rotation
+haiti,nt68984,Gilles Frantz,nt78674,Frantz Gilles,rotation
+haiti,gc2007_haiti_13,Monès Chéry,nt88482,Chery Mones,rotation
+haiti,nt88407,Mones Chery,nt88482,Chery Mones,rotation
+haiti,gc2007_haiti_18,Peterson Occénat,nt68976,Occenat Peterson,rotation
+haiti,gc2009_haiti_7,Brunel Fucien,nt78868,Fucien Brunel,rotation
+haiti,gc2007_haiti_8,Éliphène Cadet,nt78681,Cadet Eliphene,rotation
+haiti,gc2009_haiti_4,Paulin Jean,nt68978,Jean Paulin,rotation
+haiti,gc2009_haiti_8,Judelin Aveska,nt64250,Aveska Judelin,rotation
+haiti,gc2013_haiti_10,Peguero Jean Philippe,nt79082,Jean-Philippe Peguero,rotation
+haiti,nt88405,Yves Marie Clervin,nt88555,Clervin Yves-Marie,rotation
+hong_kong,as2023_hong_kong_13,Sun Ming Him,nt58822,Ming Him Sun,rotation
+hong_kong,nt57958,Sun Ming-Him,nt58822,Ming Him Sun,rotation
+hong_kong,as2023_hong_kong_14,Ju Yingzhi,nt57960,Yingzhi Ju,rotation
+hong_kong,as2023_hong_kong_2,Wu Chun Ming,nt58830,Chun Ming Wu,rotation
+hong_kong,as2023_hong_kong_3,Wong Wai,nt57955,Wai Wong,rotation
+hong_kong,as2023_hong_kong_5,Li Ngai Hoi,nt57945,Ngai Hoi Li,rotation
+hong_kong,nt58828,Kwun Chung Leung,nt71388,Leung Kwun Chung,rotation
+hong_kong,nt58832,Yu Wai Lim,nt85190,Wai-Lim Yu,rotation
+hungary,nt66031,Csaba Feher,nt66367,Feher Csaba,rotation
+india,nt74617,Kiyam Amarjit Singh,y17_2017_india_8,Amarjit Singh Kiyam,rotation
+indonesia,as2004_indonesia_17,Agus Firmansyah,nt55547,Firmansyah Agus,rotation
+iraq,nt57414,Kamil Mahdi,ol2016_iraq_9,Mahdi Kamil,rotation
+ivory_coast,af2015_ivory_coast_1,Roger Assalé,nt87163,Assale Roger,rotation
+jamaica,nt69366,Shavar Thomas,nt69854,Thomas Shavar,rotation
+jordan,nt71407,Yaseen Bakheet,nt84872,Bakheet Yaseen,rotation
+kuwait,nt58478,Ali Al Kandari,nt84244,Kandari Ali Al,rotation
+malaysia,nt55816,Subramaniam Kunanlan,nt71250,Kunanlan Subramaniam,rotation
+maldives,nt71692,Ashad Ali,nt84642,Ali Ashad,rotation
+mongolia,nt71966,Bayarjargal Oyunbat,nt73224,Oyunbat Bayarjargal,rotation
+morocco,af2008_morocco_10,Tarik Sektioui,nt67985,Sektioui Tarik,rotation
+myanmar,nt55524,Kyaw Zin Htet,nt56142,Htet Kyaw Zin,rotation
+namibia,af2008_namibia_19,Pineas Jacob,nt50751,Jacob Pineas,rotation
+new_zealand,cc2017_new_zealand_9,Clayton Lewis,nt63758,Lewis Clayton,rotation
+nicaragua,gc2009_nicaragua_12,Félix Rodríguez,nt78944,Rodríguez Félix,rotation
+nicaragua,gc2009_nicaragua_13,Gabriel Avilés,nt78940,Avilés Gabriel,rotation
+nicaragua,gc2009_nicaragua_18,Vidal Alonso,nt78975,Alonso Vidal,rotation
+nicaragua,gc2009_nicaragua_2,Roger Mejía,nt78934,Mejía Roger,rotation
+nicaragua,gc2009_nicaragua_3,Silvio Avilés,nt78928,Avilés Silvio,rotation
+nicaragua,nt78928,Avilés Silvio,nt87987,Silvio Aviles,rotation
+nicaragua,gc2009_nicaragua_5,Carlos Alonso,nt78929,Alonso Carlos,rotation
+nicaragua,gc2009_nicaragua_7,Rudel Calero,nt78943,Calero Rudel,rotation
+nicaragua,gc2009_nicaragua_8,Wilber Sánchez,nt78941,Sánchez Wilber,rotation
+niger,af2012_niger_1,Saminou Rabo,nt51106,Rabo Saminou,rotation
+niger,af2012_niger_10,Issoufou Alhassane,nt86579,Alhassane Issoufou,rotation
+niger,af2013_niger_3,Kader Amadou,nt51108,Amadou Kader,rotation
+niger,af2012_niger_9,Talatou Boubacar,nt51119,Boubacar Talatou,rotation
+niger,nt52684,Mansour Ibrahim Hassane,nt73202,Ibrahim Hassane Mansour,rotation
+niger,nt53844,Abdoul Aziz Ibrahim,nt75104,Ibrahim Abdoul Aziz,rotation
+nigeria,nt86330,Ajilore Oluwafemi,ol2008_nigeria_11,Oluwafemi Ajilore,rotation
+north_korea,as2011_north_korea_7,Ryang Yong-gi,nt57149,Yong Gi Ryang,rotation
+north_korea,as2015_north_korea_11,Om Chol-song,nt57295,Chol-Song Om,rotation
+north_korea,as2015_north_korea_13,Kye Song-hyok,nt57296,Song-Hyok Kye,rotation
+north_korea,as2015_north_korea_18,Choe Won,nt57297,Won Choe,rotation
+north_korea,as2015_north_korea_19,O Hyok-chol,nt57292,Hyok-Chol O,rotation
+north_korea,nt68689,Yong-il Yun,y20_2007_north_korea_413,Yun Yong-il,rotation
+north_korea,nt68692,Chol Man Choe,nt68879,Choe Chol-Man,rotation
+north_korea,nt84062,Hung-Ryong Ri,y20_2007_north_korea_409,Ri Hung-ryong,rotation
+north_korea,nt84337,Hyong-Mu Ri,y20_2011_north_korea_487,Ri Hyong-mu,rotation
+oman,as2015_oman_19,Sulaiman Al-Buraiki,nt57251,Al Buraiki Sulaiman,rotation
+poland,eu2008_poland_9,Roger Guerreiro,nt65769,Guerreiro Roger,rotation
+qatar,as2015_qatar_3,Almahdi Ali Mukhtar,nt58240,Ali Mukhtar Almahdi,rotation
+senegal,af2006_senegal_1,Guirane N'Daw,nt50710,Ndaw Guirane,rotation
+solomon_islands,nt76916,Petua Junior,y17_2019_solomon_islands_432,Junior Petua,rotation
+south_korea,as2007_south_korea_19,Son Dae-ho,nt56904,Dae-Ho Son,rotation
+south_korea,as2011_south_korea_2,Choi Hyo-jin,nt57117,Hyo-Jin Choi,rotation
+south_korea,nt70112,Sung-Dong Baek,ol2012_south_korea_8,Baek Sung-dong,rotation
+south_korea,nt84124,Young Rok Shin,ol2008_south_korea_9,Shin Young-rok,rotation
+south_korea,nt84169,Kun Hoan Kim,ol2008_south_korea_15,Kim Kun-hoan,rotation
+south_sudan,nt53172,Peter Chol,nt54540,Chol Peter,rotation
+south_sudan,nt53993,Loki Emmanuel,nt54538,Emmanuel Loki,rotation
+sudan,af2012_sudan_5,Ala'a Eldin Yousif,nt51076,Eldin Yousif Alaa,rotation
+syria,as2011_syria_16,Radwan Al Azhar,nt83891,Alazhar Radwan,rotation
+syria,nt83891,Alazhar Radwan,nt84050,Radwan Al-Azhar,rotation
+syria,as2011_syria_5,Feras Esmaeel,nt57065,Esmaeel Feras,rotation
+tanzania,af2023_tanzania_13,Kibu Denis,nt52206,Denis Kibu,rotation
+thailand,as2004_thailand_11,Datsakorn Thonglao,nt55513,Thonglao Datsakorn,rotation
+togo,af2006_togo_7,Kassim Guyazou,nt85911,Guyazou Kassim,rotation
+togo,af2013_togo_15,Donou Kokou,nt51327,Kokou Donou,rotation
+turkey,nt3744,Olcan Adin,nt70400,Adin Olcan,rotation
+us_virgin,nt62125,Joseph Whelan,nt62496,Whelan Joseph,rotation
+vietnam,as2007_vietnam_1,Bùi Quang Huy,nt55735,Quang-Huy Bui,rotation
+vietnam,nt55603,Bui Quang Huy,nt55735,Quang-Huy Bui,rotation
+vietnam,as2007_vietnam_11,Lê Tấn Tài,nt55614,Tan Tai Le,rotation
+vietnam,as2007_vietnam_15,Phan Thanh Bình,nt55621,Thanh Binh Phan,rotation
+vietnam,as2007_vietnam_16,Phan Văn Tài Em,nt55724,Van Tai Em Phan,rotation
+vietnam,as2007_vietnam_2,Phùng Văn Nhiên,nt55609,Van Nhien Phung,rotation
+vietnam,as2007_vietnam_9,Nguyễn Minh Phương,nt55613,Minh Phuong Nguyen,rotation
+vietnam,as2019_vietnam_15,Phan Văn Đức,nt56074,Van Duc Phan,rotation
+vietnam,as2019_vietnam_2,Đoàn Văn Hậu,nt56064,Van Hau Doan,rotation
+vietnam,as2019_vietnam_3,Lương Xuân Trường,nt55999,Xuân Truong Luong,rotation
+vietnam,nt55605,Nguyen Huy Hung,nt55782,Huy Hung Nguyen,rotation
+vietnam,as2019_vietnam_5,Nguyễn Trọng Hoàng,nt56006,Trong Hoàng Nguyen,rotation
+vietnam,as2019_vietnam_6,Nguyễn Văn Toàn,nt56000,Van Toán Nguyen,rotation
+vietnam,nt56000,Van Toán Nguyen,nt56396,Nguyen Van Toan,rotation
+vietnam,as2019_vietnam_7,Nguyễn Công Phượng,nt56002,Công Phuong Nguyen,rotation
+vietnam,nt56002,Công Phuong Nguyen,nt58646,Nguyen Cong Phuong,rotation
+vietnam,as2019_vietnam_9,Nguyễn Phong Hồng Duy,nt56068,Phong Hong Duy Nguyen,rotation
+vietnam,nt56068,Phong Hong Duy Nguyen,nt72304,Nguyen Phong Hong Duy,rotation
+vietnam,nt56004,Le Van Thang,nt58353,Van Thang Le,rotation
+vietnam,nt56011,Pham Thanh Luong,nt71351,Thanh Luong Pham,rotation
+vietnam,nt56063,Dinh Trong Tran,y20_2017_vietnam_398,Trần Đình Trọng,rotation
+vietnam,nt71346,Dinh Hoang Tran,nt84776,Tran Dinh Hoang,rotation
+zambia,af2008_zambia_15,Kampamba Chintu,nt50843,Chintu Kampamba,rotation
+zambia,af2010_zambia_14,Chintu Kampamba,nt51023,Kampamba Chintu,rotation

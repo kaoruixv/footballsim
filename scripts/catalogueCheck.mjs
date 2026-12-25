@@ -25,7 +25,17 @@ try {
     assert.equal(anchors[id]?.length,e.EPOCH_YEARS.length,team.id)
   }
   const known=new Set(n.ALL_NATION_LIST.map(n=>n.id))
-  const playerIds=new Set(p.getPlayerIndex().players.map(player=>player.id))
+  // An immediate national start can interrupt background indexing.
+  p.warmHistoricalIndex()
+  const {players}=p.getPlayerIndex()
+  const ordered=p.playerIndex([
+    ['base',read('player_database.csv'),false],
+    ['world',read('historical/worldCupSquadPlayers.csv'),true],
+    ['extra',read('historical/extraSquadPlayers.csv'),true],
+  ])
+  assert.deepEqual(players,ordered.players)
+  assert.equal(p.getPlayerIndex().players,players)
+  const playerIds=new Set(players.map(player=>player.id))
   for(const [i,[id,record]] of Object.entries(JSON.parse(read('historical/playerEvidence.json'))).entries()){
     const at='playerEvidence.json:'+(i+1)+' '+id
     assert(playerIds.has(id),at)
@@ -100,7 +110,15 @@ try {
   assert.equal(estimated.filter(player=>player.capYears?.length).length,1)
   console.log('Career coverage verified:',{closed:closed.length,open:open.length,finalOnly:finalOnly.length,estimated:estimated.length,uncapped:noCaps.length,editionOnly:editionOnly.length})
   const aliases=JSON.parse(read('historical/internationalPlayerAliases.json'))
+  const {supplementalName}=await load('selections')
   for(const [alias,id] of Object.entries(aliases)){
+    if(alias==='nt77056'){
+      assert.equal(supplementalName(alias),'Orin Ruaine-Prattley')
+      assert.equal(id,'fco_cok_3')
+      assert.equal(byPlayerId.get(id).name,'Orin Prattley')
+      assert(!aliases[id]&&!careerEvidence[alias])
+      continue
+    }
     assert(playerIds.has(alias)&&playerIds.has(id)&&!aliases[id],alias)
     assert.equal(careerEvidence[alias].debutYear,careerEvidence[id].debutYear,alias)
     assert.equal(careerEvidence[alias].finalCapYear,careerEvidence[id].finalCapYear,alias)

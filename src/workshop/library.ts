@@ -1,4 +1,4 @@
-import type {Season} from './simulate'
+import {simulate,type Season} from './simulate'
 import {sharedTemplate,type Template} from './schema'
 
 export type Saved = {id:string; updated:number; template:Template}
@@ -87,6 +87,36 @@ export async function archive(season:Season,source:Origin){
   })
   return payload
 }
-export function restore(id:string):Promise<Archive>{
-  return transaction(['seasons'],false,tx=>tx.objectStore('seasons').get(id))
+export async function restore(id:string):Promise<Archive>{
+  const record=await transaction<Archive>(['seasons'],false,tx=>tx.objectStore('seasons').get(id))
+  if(!record)return record
+  return reviewArchive(record)
+}
+export function reviewArchive(record:Archive){
+  if(!record.season.template.teams.some(team=>team.id.startsWith('n:')))return record
+  record=structuredClone(record)
+  const season=record.season
+  for(const context of [season.initial,season.final]){
+    for(const [id,input] of Object.entries(context.plans)){
+      if(id.startsWith('n:'))input.roster=[]
+    }
+  }
+  // Re-run the versioned inputs to verify full reports, including awards,
+  // substitutions and cards. Never replace a recorded score or a saved row.
+  let reports:Map<string,string>|undefined
+  if(season.initial.national){
+    try{
+      const replay=simulate(season.template,season.initial)
+      reports=new Map(replay.results.flatMap(r=>r.games.map(g=>[g.id,JSON.stringify(g.players)] as const)))
+    }catch{ /* The archived rule set may no longer be reproducible. */ }
+  }
+  for(const result of season.results)for(const game of result.games){
+    if(!game.players||Number(game.date.slice(0,4))>=2031)continue
+    if(![game.home,game.away].some(id=>id.startsWith('n:')))continue
+    if(reports?.get(game.id)!==JSON.stringify(game.players)){
+      delete game.players
+      game.legacyDetailsUnavailable=true
+    }
+  }
+  return record
 }

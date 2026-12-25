@@ -18,6 +18,7 @@ function careerLabel(player: ActivePlayer): string {
   if(/^ns\d+_/.test(player.id))return 'Annual international squad'
   if(player.id.startsWith('rs_'))return 'International starting lineup'
   if(player.id.startsWith('rg_'))return 'Regional tournament squad'
+  if(player.id.startsWith('nft'))return 'International match sheets · 2024'
   if(player.id.startsWith('bh_'))return 'Early international team sheets'
   if(/^ol\d{4}_/.test(player.id))return 'Olympic squad · '+player.id.slice(2,6)
   if(/^[a-z]{2}\d{4}_/.test(player.id))return 'Tournament squad · '+player.id.slice(2,6)
@@ -135,7 +136,7 @@ export function NationalSquad({ squad, year, allNations }: {
         <summary className="cursor-pointer">How squad records are classified</summary>
         <a className="underline" href={import.meta.env.BASE_URL+'national-rosters.txt'} target="_blank" rel="noreferrer">National roster sources and selection rules</a>
         <p className="mt-1">
-          Squad lists record selection, not necessarily a cap. The game prioritizes recorded selections. It can bridge gaps between appearances or draw from up to two years away, extended to four with a verified birth date and age check. Early scenarios may draw on domestic or representative teams before senior fixtures began. Adult Olympic selections through 1988 can fill a short senior squad. Recent internationals can be projected through 2030. Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
+          Squad lists record selection, not necessarily a cap. The game prioritizes recorded selections. It can bridge gaps between appearances or draw from up to two years away, extended to four with a verified birth date and age check. Early scenarios may draw on domestic or representative teams before senior fixtures began. Adult Olympic selections through 1988 can fill a short senior squad. From 2027 through 2030 senior selections use the 2026 pool with closed careers excluded. Olympic age limits follow the year of the Games. Career dates run from the first to the final senior international cap. A last recorded cap marks a known appearance while the end of the career remains unverified.
           A World Cup squad listing alone does not confirm a cap. Players with only that evidence are eligible for the recorded tournament. When the debut is unknown, regular selection starts with the first recorded cap. An open career can have a projected end. Olympic selection follows separate rules. Ratings are simulated.
         </p>
       </details>

@@ -25,8 +25,8 @@ try{
  for(const y of [1936,1984,1988,1992,1996,2020,2021,2024,2028,2100]){
   for(const n of Object.values(state(y).nations).filter(n=>n.active)){
    const players=squad(n.id,y,'OLYMPICS')
-   assert(players.length>=11 && players.some(p=>p.position==='GK'))
-   if(y===1936)assert(players.every(p=>p.source==='generated'))
+   if(y>=2031)assert(players.length>=11 && players.some(p=>p.position==='GK'))
+   else assert(players.every(p=>p.isReal&&p.source!=='generated'))
    if(y>=1992){
     assert(players.every(p=>p.birthDate))
     assert(players.filter(p=>p.birthDate<sq.olympicCutoff(y)).length<=(y===1992?0:3))
@@ -37,7 +37,8 @@ try{
  assert(!squad('argentina',1988,'OLYMPICS').some(p=>p.id==='arg_maradona'))
  const banned=new Set(squad('france',2024).filter(p=>p.position==='GK').map(p=>'france::'+p.name))
  const back=squad('france',2024,undefined,banned)
- assert(back.some(p=>p.position==='GK')&&back.every(p=>!banned.has('france::'+p.name)))
+ assert(back.every(p=>p.isReal&&!banned.has('france::'+p.name)))
+ if(!back.some(p=>p.position==='GK'))assert(!sq.planLineup(state(2024).nations.france,2024,undefined,0,banned).appearances.length)
  const plan=off=>({appearances:off?[{off}]:[],incidents:[]})
  const rates=off=>exposure.scoringExposure([plan(off),plan()],[1,1])
  assert(rates(30).regulation[0]<rates(88).regulation[0])
@@ -75,6 +76,11 @@ try{
   if(r.decidedBy==='SILVER_GOAL'){assert.equal(end,105);counts.silver++}
   if(y===2004&&end>105)assert.equal(law.margin(...ids.map(id=>r.goals.filter(g=>g.teamId===id&&g.minute<=105).length)),0)
   if(r.decidedBy==='GOLDEN_GOAL')assert.equal(r.goals.filter(g=>g.minute>90).length,1)
+  if(stats.teamOnly){
+   assert(!stats.lineups&&!stats.manOfTheMatch&&!r.cards.length&&!r.penalties.length&&!r.shootout.length)
+   assert(r.goals.every(g=>g.teamOnly&&!g.scorerId&&!g.assistId))
+   continue
+  }
   for(const e of [...r.cards,...r.penalties,...r.goals,...stats.savedShots,...stats.incidents])assert(e.minute>=1&&e.minute<=end)
   for(const id of ids){
    const team=stats.lineups[id],pitch=t=>team.filter(p=>p.on<=t&&t<(p.off??121))

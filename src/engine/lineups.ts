@@ -1,6 +1,7 @@
-import {hasStartingXI,eligibleIdentity,FIRST_GENERATED_YEAR} from './management'
+import {issuedFor,supportsFormation,shapes,hasStartingXI} from './management'
 import type {ActivePlayer,Appearance,CardEvent,CompetitionType,MatchIncident} from '../types'
 import {intensity,automaticFormation,roles,position,type Formation,type Selection} from './management'
+import {fitsRole} from './roleAssignment'
 type Random=()=>number
 
 // Keep the active goalkeeper (including an emergency replacement) out of
@@ -10,6 +11,7 @@ export function outfieldPlayers<T extends Pick<ActivePlayer,'position'>>(players
 }
 
 export interface MatchLineup {
+  starterFirst?:boolean;
   naturalOnly?:boolean;
   selection?:Selection;
   formation?:Formation;
@@ -20,9 +22,16 @@ export interface MatchLineup {
 }
 
 export function onPitch(lineup:MatchLineup, minute:number) {
-  const names=new Set(lineup.appearances.filter(p=>p.on<=minute && (p.off===undefined || minute<p.off)).map(p=>p.name));
+  const names=new Set<string>();
+  for(const p of lineup.appearances){
+    if(p.on<=minute&&(p.off===undefined||minute<p.off))names.add(p.name);
+  }
   const keeper=lineup.appearances.find(a=>names.has(a.name)&&a.keeperFrom!==undefined&&a.keeperFrom<=minute);
-  return lineup.squad.filter(p=>names.has(p.name)).map(p=>p.name===keeper?.name && p.position!=='GK'?{...p,position:'GK' as const}:p);
+  const players:ActivePlayer[]=[];
+  for(const p of lineup.squad){
+    if(names.has(p.name))players.push(p.name===keeper?.name&&p.position!=='GK'?{...p,position:'GK'}:p);
+  }
+  return players;
 }
 
 export function changeRules(year:number, competition?:CompetitionType) {
@@ -32,6 +41,12 @@ export function changeRules(year:number, competition?:CompetitionType) {
     reserveKeeper:year===1994 && competition==='WORLD_CUP'};
 }
 
+
+function canReplace(plan:MatchLineup,out:ActivePlayer,incoming:ActivePlayer){
+  if(plan.naturalOnly===false||!incoming.recordedRoles||out.position==='GK')return incoming.position===out.position
+  const role=plan.appearances.find(a=>a.playerId===out.id)?.role
+  return !!role&&fitsRole(incoming,role)
+}
 
 function substitute(plan:MatchLineup,teamId:string,minute:number,out:ActivePlayer,incoming:ActivePlayer,opportunity:MatchIncident['opportunity']){
   const previous=plan.appearances.find(a=>a.playerId===out.id)!
@@ -50,28 +65,36 @@ export function addExtra(plan:MatchLineup,teamId:string,year:number,type:Competi
   const used=plan.incidents.filter(e=>e.kind==='substitution').length;
   if(used>=rule.limit+Number(rule.extra)||random()>.60)return;
   const bench=plan.squad.filter(p=>p.position!=='GK'&&!plan.appearances.some(a=>a.playerId===p.id));
-  const outgoing=pick(onPitch(plan,91).filter(p=>p.position!=='GK'));
-  const incoming=bench.find(p=>p.position===outgoing?.position)??(plan.naturalOnly?undefined:bench[0])
+  const outgoing=pick(onPitch(plan,91).filter(p=>p.position!=='GK'&&
+    (!plan.starterFirst||plan.appearances.some(a=>a.playerId===p.id&&a.on===0)&&bench.some(q=>canReplace(plan,p,q)))));
+  const incoming=bench.find(p=>outgoing&&canReplace(plan,outgoing,p))??(plan.naturalOnly?undefined:bench[0])
   if(outgoing && incoming)substitute(plan,teamId,91,outgoing,incoming,used===rule.limit?'extra':'interval');
 }
 
 export function buildLineup(teamId:string,year:number,competition:CompetitionType|undefined,red:number,
-  roster:readonly ActivePlayer[],random:Random,selection?:Selection,naturalOnly=true):MatchLineup {
+  roster:readonly ActivePlayer[],random:Random,selection?:Selection,naturalOnly=true,starterFirst=false):MatchLineup {
+  if(selection&&selection.squad.some(p=>!issuedFor(p,teamId,year)))return {squad:[],appearances:[],cards:[],incidents:[]}
+  const players=roster.filter(p=>issuedFor(p,teamId,year))
+  if(!selection&&!hasStartingXI(players))return {squad:[],appearances:[],cards:[],incidents:[]}
+  return buildPreparedLineup(teamId,year,competition,red,players,random,selection,naturalOnly,starterFirst)
+}
+
+export function buildPreparedLineup(teamId:string,year:number,competition:CompetitionType|undefined,red:number,
+  roster:readonly ActivePlayer[],random:Random,selection?:Selection,naturalOnly=true,starterFirst=false):MatchLineup {
   const pick=<T,>(list:T[])=>list[Math.floor(random()*list.length)]
-  if(year<FIRST_GENERATED_YEAR){
-    if(selection?.squad.some(p=>!eligibleIdentity(p)))selection=undefined
-    roster=roster.filter(eligibleIdentity)
-  }
   const squad=selection?.squad.map(p=>({...p}))??roster.map(p=>({...p,natural:p.position})).sort((a,b)=>b.rating-a.rating);
-  const formation=selection?.sheet.formation??automaticFormation(teamId,year,roster);
-  if(!hasStartingXI(squad))return {squad:[],appearances:[],cards:[],incidents:[]}
+  let formation=selection?.sheet.formation??automaticFormation(teamId,year,roster,undefined,naturalOnly);
+  if(!selection&&!supportsFormation(roster,formation))
+    formation=(Object.keys(shapes) as Formation[]).find(f=>supportsFormation(roster,f))??formation
+  if(squad.length<11||!squad.some(p=>p.position==='GK')||squad.filter(p=>p.position!=='GK').length<10)return {squad:[],appearances:[],cards:[],incidents:[]}
   const shape=selection?.slots??roles(formation);
   const starters:ActivePlayer[]=selection?squad.slice(0,11):[];
   if(!selection){
     const used=new Set<string>();
     // Reserve natural fits across every unit before filling missing slots.
     shape.forEach((role,i)=>{
-      const p=squad.find(p=>!used.has(p.id)&&p.position===position(role));
+      const unit=position(role);
+      const p=squad.find(p=>p.position===unit&&!used.has(p.id));
       if(p){starters[i]=p;used.add(p.id)}
     });
     shape.forEach((role,i)=>{
@@ -81,10 +104,11 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
     });
     // Sparse historical squads may not fit any era template. Keep the
     // intended shape but report the actual unit instead of relabelling players.
-    starters.forEach((p,i)=>{if(p.position!==position(shape[i]))shape[i]=p.position});
+    if(naturalOnly)starters.forEach((p,i)=>{if(p.position!==position(shape[i]))shape[i]=p.position});
+    else starters.forEach((p,i)=>{p.position=position(shape[i])});
   }
   const bench=squad.filter(p=>!starters.includes(p));
-  const plan:MatchLineup={naturalOnly,squad,formation,appearances:starters.flatMap((p,i)=>p?[{name:p.name,playerId:p.id,on:0,
+  const plan:MatchLineup={starterFirst,naturalOnly,squad,formation,appearances:starters.flatMap((p,i)=>p?[{name:p.name,playerId:p.id,on:0,
     keeperFrom:p.position==='GK'?0:undefined,role:shape[i],generated:!p.isReal}]:[]),incidents:[],cards:[]};
   if(selection)plan.selection=selection;
   const booked=new Set<string>();
@@ -115,6 +139,10 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
     // double change would otherwise leave three earlier windows in use.
     const replace=subs[0]
     for(let i=0;i<subs.length;i++)if(subs[i]===replace)subs[i]=request.minute
+    if(starterFirst&&new Set(subs.filter(m=>m!==46)).size>rule.windows){
+      const move=Math.max(...subs.filter(m=>m!==46&&m!==request.minute))
+      for(let i=0;i<subs.length;i++)if(subs[i]===move)subs[i]=request.minute
+    }
   }
   const used=new Set<number>();
   let changes=0,keeperException=false;
@@ -125,8 +153,8 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
       if(!out)return false
       const reserve=keeper&&rule.reserveKeeper&&!keeperException;
       if((changes>=rule.limit&&!reserve)||(minute!==46&&!used.has(minute)&&used.size>=rule.windows))return false;
-      const incoming=requested?bench.find(p=>p.id===requested && (naturalOnly?p.position===out.position:(p.position==='GK')===keeper)):
-        bench.find(p=>p.position===(keeper?'GK':out.position)&&(!request||minute>=request.minute||p.id!==request.in))??(!naturalOnly&&!keeper?bench.find(p=>p.position!=='GK'):undefined);
+      const incoming=requested?bench.find(p=>p.id===requested && (naturalOnly?canReplace(plan,out,p):(p.position==='GK')===keeper)):
+        bench.find(p=>(keeper?p.position==='GK':canReplace(plan,out,p))&&(!request||minute>=request.minute||p.id!==request.in))??(!naturalOnly&&!keeper?bench.find(p=>p.position!=='GK'):undefined);
       if(!incoming)return false;
       bench.splice(bench.indexOf(incoming),1);
       substitute(plan,teamId,minute,out,incoming,minute===46?'interval':'window');
@@ -173,10 +201,20 @@ export function buildLineup(teamId:string,year:number,competition:CompetitionTyp
     }
     for(const _ of subs.filter(m=>m===minute).slice(request?.minute===minute?1:0)){
       const options=available().filter(p=>p.position!=='GK'&&p.id!==protectedId&&
-        (!naturalOnly||bench.some(b=>b.position===p.position&&(!request||minute>=request.minute||b.id!==request.in)))&&
+        (!naturalOnly||bench.some(b=>canReplace(plan,p,b)&&(!request||minute>=request.minute||b.id!==request.in)))&&
         (!request||minute>=request.minute||p.id!==request.out))
-      const outgoing=selection?options.sort((a,b)=>a.rating-b.rating)[0]:pick(options);
-      if(outgoing)change(outgoing);
+      // Routine changes prefer original starters and reserve the pending
+      // manual player. Alpha.7's recorded-role eligibility still applies.
+      if(starterFirst){
+        const reserves=bench.filter(p=>p.position!=='GK'&&(!request||minute>=request.minute||p.id!==request.in))
+        const original=options.filter(p=>starters.includes(p)).sort((a,b)=>a.rating-b.rating)
+        const outgoing=original.find(p=>reserves.some(q=>canReplace(plan,p,q)))
+        const incoming=outgoing&&reserves.find(q=>canReplace(plan,outgoing,q))
+        if(outgoing&&incoming)change(outgoing,false,incoming.id)
+      }else{
+        const outgoing=selection?options.sort((a,b)=>a.rating-b.rating)[0]:pick(options);
+        if(outgoing)change(outgoing);
+      }
     }
     if(selection)for(const _ of bookings.filter(m=>m===minute))caution();
   }

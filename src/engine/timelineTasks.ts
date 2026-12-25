@@ -1,3 +1,4 @@
+import type {SharedQualifiers} from './qualificationTransfer';
 import type {CompetitionType, DrawMode, HostVoteResult, TimelineState, TournamentSize} from '../types';
 import {validateTimeline} from '../save/validate';
 import {processEventsUpToYear, simulateBackgroundYears, simulateCalendarYear} from './calendarAdvance';
@@ -68,10 +69,10 @@ export function encodeTimeline(state:TimelineState, keys:(string|null)[]){
 }
 
 export type SaveData = ReturnType<typeof encodeTimeline>;
-export type Task =
+export type Task = {shared?:SharedQualifiers} & (
   | {kind:'simulate'; job:Simulation; state?:TimelineState; prefix:number}
-  | {kind:'encode'; state?:TimelineState; keys:(string|null)[]};
+  | {kind:'encode'; state?:TimelineState; keys:(string|null)[]});
 export type Reply =
-  | {kind:'simulated'; outcome:Outcome; unchanged:boolean}
+  | {kind:'simulated'; outcome:Outcome; unchanged:boolean; shared?:SharedQualifiers}
   | {kind:'encoded'; save:SaveData}
   | {kind:'error'; message:string};
