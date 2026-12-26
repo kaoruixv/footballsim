@@ -1,6 +1,6 @@
 import {auditCatalogue} from './r2Catalogue.mjs'
 import assert from 'node:assert/strict'
-import {readFile,readdir} from 'node:fs/promises'
+import {readFile,readdir,writeFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const originalFetch=globalThis.fetch
@@ -32,7 +32,8 @@ try {
   const award=packs.flatMap(p=>p.results).filter(r=>r.id==='1f0a4fe3268ae1facdd5')
   assert.deepEqual(award.map(r=>[r.date,r.hg,r.ag]),jan?[['2025-12-05',0,3]]:[])
   assert.deepEqual(packs.flatMap(p=>p.results).filter(r=>!award.includes(r)),legacy.flatMap(p=>p.results))
-  assert.equal(packs.flatMap(p=>p.results).length,jan?12072:3546)
+  assert.equal(packs.flatMap(p=>p.results).length,jan?12132:3546)
+  assert.equal(packs.find(p=>p.competition==='RUS.Cup').results.length,jan?60:0);
   const domestic=packs.filter(p=>!p.competition.startsWith('UEFA.'))
   const coverage=domestic.map(p=>{
     const slots=p.scheduled?.length??0
@@ -158,7 +159,8 @@ try {
  if(catalogueRows.length){
    const columns=Object.keys(catalogueRows[0])
    const csv=[columns.join(','),...catalogueRows.map(r=>columns.map(c=>r[c]).join(','))].join('\n')+'\n'
-   assert.equal(csv,await readFile(new URL('../R2-COVERAGE.csv',import.meta.url),'utf8'),'R2 coverage ledger differs from simulation')
+   if(process.argv.includes('--write-coverage'))await writeFile(new URL('../R2-COVERAGE.csv',import.meta.url),csv)
+   else assert.equal(csv,await readFile(new URL('../R2-COVERAGE.csv',import.meta.url),'utf8'),'R2 coverage ledger differs from simulation')
    console.log('Verified '+catalogueRows.length+' R2 catalogue rows against both shared-calendar projections.')
  }
 }finally{globalThis.fetch=originalFetch;await server.close()}

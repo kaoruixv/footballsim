@@ -252,6 +252,7 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,ROU.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,37,0,complete
 2026-01-01,RUS.1,2025-26,league,144,0,0,0,0,no imported schedule,96,0,complete
 2026-01-01,RUS.2,2025-26,league,189,0,0,0,0,no imported schedule,121,0,complete
+2026-01-01,RUS.Cup,2025-26,cup,60,0,0,0,0,no imported schedule,16,0,complete
 2026-01-01,SCO.1,2025-26,league,116,0,0,0,0,no imported schedule,112,0,complete
 2026-01-01,SCO.2,2025-26,league,99,0,0,0,0,no imported schedule,87,0,complete
 2026-01-01,SCO.3,2025-26,league,94,0,0,0,0,no imported schedule,92,0,complete
@@ -504,6 +505,7 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,ROU.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,37,0,complete
 2026-07-01,RUS.1,2026-27,league,0,0,0,0,0,no imported schedule,240,0,complete
 2026-07-01,RUS.2,2026-27,league,0,0,0,0,0,no imported schedule,310,0,complete
+2026-07-01,RUS.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,70,88,complete
 2026-07-01,SCO.1,2026-27,league,0,0,0,0,0,no imported schedule,228,0,complete
 2026-07-01,SCO.2,2026-27,league,0,0,0,0,0,no imported schedule,186,0,complete
 2026-07-01,SCO.3,2026-27,league,0,0,0,0,0,no imported schedule,186,0,complete

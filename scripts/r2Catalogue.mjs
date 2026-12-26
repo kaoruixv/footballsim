@@ -10,7 +10,7 @@ export function auditCatalogue({packs,start,reserve,create,apply,hasFormat,leagu
   const settings=Object.fromEntries(playable.map(p=>[p.competition,'background']))
   const initial=create(playable,42,settings,{reserve,historicalCutoff:start,domesticPolicy:'background-v1'})
   const final=apply(initial,{type:'advance',through:start==='2026-01-01'?'2026-12-31':'2027-06-30'})
-  assert.equal(playable.length,start==='2026-01-01'?293:238)
+  assert.equal(playable.length,start==='2026-01-01'?294:239)
   const bookings=new Map()
   for(const e of final.editions)for(const f of e.fixtures){
     if(f.date<start)continue
