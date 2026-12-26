@@ -109,6 +109,11 @@ const layouts = [layout(false), layout(true)]
 // Permute only within pots. Every candidate already satisfies all matchday,
 // opponent and venue counts. Minimise country conflicts with seeded restarts.
 export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string, banned?:[string,string][]) {
+  return drawWithinPots(ordered,clubs,conference,seed,key,banned,false)
+}
+
+function drawWithinPots(ordered:string[],clubs:Record<string,Club>,conference:boolean,seed:number,
+  key:string,banned:[string,string][]|undefined,redistribute:boolean):{games:Pairing[][];pots:string[][];penalty:number;adjusted:boolean} {
   const clash=conflicts(banned??[])
   check(unique(ordered).length === 36, 'Expected 36 league-phase clubs')
   const rounds = layouts[Number(conference)], size = conference ? 6 : 9
@@ -130,9 +135,9 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
         return other.flatMap((id,k)=>{
           const host=country(clubs[id])
           if (host===h || inPot(pot,host)>=limit(host)) return []
-          return [{other,slot,k,distance:Math.abs((j-i)*size+k-slot)}]
+          return [{other,slot,k,crowding:inPot(pot,host),distance:Math.abs((j-i)*size+k-slot)}]
         })
-      }).sort((a,b)=>a.distance-b.distance)
+      }).sort((a,b)=>(redistribute?a.crowding-b.crowding:0)||a.distance-b.distance)
       if (!candidates.length) break
       const {other,slot,k}=candidates[0]
       ;[pot[slot],other[k]]=[other[k],pot[slot]]
@@ -181,7 +186,12 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
     }
   }
   const games: Pairing[][] = shuffle(rounds,seed,key+'/dates').map(r=>r.map(([a,b])=>({home:best[a],away:best[b]})))
-  if(banned) check(!games.flat().some(g=>clash(country(clubs[g.home]),country(clubs[g.away]))),
-    'Unresolved association conflict in '+key)
+  if(banned&&games.flat().some(g=>clash(country(clubs[g.home]),country(clubs[g.away])))){
+    // A mandatory boundary exchange can concentrate another association
+    // in the same pot. Retry only a previously impossible draw, favouring
+    // the least represented replacement before coefficient distance.
+    check(adjusted&&!redistribute,'Unresolved association conflict in '+key)
+    return drawWithinPots(ordered,clubs,conference,seed,key,banned,true)
+  }
   return { games, pots, penalty, adjusted }
 }

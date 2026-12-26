@@ -36,19 +36,19 @@ export type Ranking = {
   shootoutBonus?:boolean; priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
-export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half'
+export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half' | 'meetings-floor'
 export type Promotion = {
-  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'
+  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'|'bulgaria'
   equalFinalExtraTime?: boolean
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
-  challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2
+  challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2; challengeKicks?:boolean
   ladder?: number; ladderLegs?: 1 | 2; includeIncumbent?: boolean
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
   split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
-  provisional?: boolean; championship?: 'four' | 'tie' | 'periods' | 'titlePool'; relegationTie?: number
+  provisional?: boolean; championship?: 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie'; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion
@@ -87,7 +87,7 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
-  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3'
+  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
@@ -100,7 +100,7 @@ export type Options = MatchOptions & {
   // Edition keys use competition/season. Omitted fields inherit the catalogue.
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
-    withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
+    leagueCupWinner?:string; withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
     prohibited?: [string,string][]
   }>
   venues?: Record<string,string>

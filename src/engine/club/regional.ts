@@ -1,3 +1,4 @@
+import {revisedFederations} from './federations'
 import {federationDraw} from './federationDraw'
 import { standings } from './formats'
 import { day, editionKey, warning, type Calendar } from './calendar'
@@ -108,7 +109,7 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
     if (code>link) continue
     if(code==='KAZ.3.ne'){
       const date=day([e,other].flatMap(g=>g.fixtures.map(f=>f.date)).sort().at(-1)!,5)
-      const reverse=cal.input.options.domesticPolicy==='selective-v3'&&other.table![0].points>e.table![0].points
+      const reverse=revisedFederations(cal.input.options.domesticPolicy)&&other.table![0].points>e.table![0].points
       const [home,away]=reverse?[other,e]:[e,other]
       const final=cal.tie(e,'national-final',home.champion!,away.champion!,date,1,true)
       e.complete=other.complete=!!final

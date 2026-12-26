@@ -1,7 +1,7 @@
 import {reserveRulesEnabled,reserveTeam,reserveTierAllowed} from '../engine/club/reserveRules'
 import {rolling, seasonScores, type SeasonScores} from '../engine/club/coefficients'
 import {startingHistory,januaryOpening} from '../engine/club/uefaHistory'
-import {allocation, associationOrder} from '../engine/club/pathways'
+import {allocation, associationOrder, domesticOrder} from '../engine/club/pathways'
 import {leagueRulesFor, defaultDomesticVersion, type State} from '../engine/club'
 import {qualifiedClubs} from '../engine/club/domesticSeason'
 import {standings} from '../engine/club/formats'
@@ -34,7 +34,7 @@ export function coefficientView(packs:Pack[],state?:State) {
 export function accessView(history:SeasonScores[],entryYear:number,state?:State) {
   const modern=!state||!!state.options.uefaPolicy||!!state.options.domesticPolicy||(state.options.domesticVersion??0)>=2
   const fullFrom=!state||state.options.uefaPolicy||state.start==='2026-07-01'?0:2026
-  const order=associationOrder(history,entryYear,fullFrom)
+  const order=state?domesticOrder(state.start,state.options,history,entryYear):associationOrder(history,entryYear,fullFrom)
   const referenceComplete=new Set(history.filter(s=>s.year>=fullFrom&&s.year<=entryYear-2&&s.year>entryYear-7).map(s=>s.year)).size===5
   const totals=rolling(history,entryYear-2,{}).associations
   return [...order,'LIE'].map((host,i)=>{
@@ -93,18 +93,18 @@ export function positionSnapshots(e:Edition,pack?:Pack,state?:State,onlyPrevious
           local.priorHeadOnly=true
         }
         if(split!.regularRank){
-          local.order=['coefficient'];local.coefficient=Object.fromEntries(group.map(r=>[r.club,-r.rank]))
+          local.order=['coefficient'];delete local.twoClubOrder;local.coefficient=Object.fromEntries(group.map(r=>[r.club,-r.rank]))
         }
-        if(policy==='meetings-half'){
+        if((policy==='meetings-half'||policy==='meetings-floor')){
           const mutual=standings(members,prior,{},ranking,state?.seed??0,key)
           for(const r of carry)r.points=mutual.find(x=>x.club===r.club)!.points
         }
-        if(policy==='half'||policy==='floor'||policy==='meetings-half'){
+        if(policy==='half'||policy==='floor'||(policy==='meetings-half'||policy==='meetings-floor')){
           local.order=['rounding',...(local.order??['gd','gf'])]
           local.rounding={}
           for(const r of carry){
             const half=r.points/2
-            r.points=policy==='floor'?Math.floor(half):Math.ceil(half)
+            r.points=policy==='floor'||policy==='meetings-floor'?Math.floor(half):Math.ceil(half)
             local.rounding[r.club]=half-r.points
           }
         }

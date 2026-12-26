@@ -50,6 +50,14 @@ try{
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
     }
+    if(s.options.domesticPolicy==='selective-v4'){
+      const prior=s.editions.filter(e=>parseInt(e.season)===year-1&&e.complete&&e.continentalWinner)
+      for(const e of prior){
+        const winner=e.continentalWinner
+        if(reserveTeam(e.clubs[winner],s.options)||e.clubs[winner].name==='San Marino Academy U-22')continue
+        assert(awards.some(a=>a.club===winner),e.competition+'/'+e.season+' playoff winner missing at access')
+      }
+    }
     const byCompetition=['UEFA.cl','UEFA.el','UEFA.co'].map(c=>awards.filter(a=>a.competition===c).length)
     return {year,entrants:awards.length,byCompetition,hosts:count(awards.map(a=>a.association)),sources:awards.filter(a=>a.source).length}
   }

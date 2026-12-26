@@ -1,10 +1,11 @@
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
+import {startingHistory} from './uefaHistory'
 import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
 import {reserveRulesEnabled,reserveTeam} from './reserveRules'
-import type { Edition } from './types'
+import type { Edition, Options, Start } from './types'
 
 // Effective 2026/27 association order with suspended Russia removed.
 // Liechtenstein retains its single cup route outside the league bands.
@@ -40,6 +41,13 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
   })
 }
 
+// Standalone leagues still know the dated access list. Never use the
+// July coefficient archive for a January season or overwrite live scores.
+export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
+  const scores=options.domesticPolicy==='selective-v4'&&!history.length?startingHistory(start):history
+  return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026)
+}
+
 export function rebalance(awards:Award[], scores:Record<string,number>, order:string[]) {
   const count=(slot:string)=>awards.filter(a=>a.slot===slot).length
   function lift(from:string,to:string,n:number) {
@@ -71,16 +79,22 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
   fill('co.Q1','co.Q2M',2*(third-second/2)-count('el.Q1')/2)
 }
 
+export function domesticEligibility(cal:Calendar,year:number){
+  const {clubs}=cal
+  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
+  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
+    (reserveRulesEnabled(cal.input.options)?!reserveTeam(clubs[id],cal.input.options):senior(clubs[id],true,cal.c453)) && !cal.input.options.reserveParents?.[id] &&
+    !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
+  return eligible
+}
+
 // Shared by the domestic season query and the existing UEFA entry
 // boundary. A preview waits for live competitions and never creates clubs.
 export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:string[],year:number,preview=false){
   const {clubs}=cal
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
-  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
-  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
-    (reserveRulesEnabled(cal.input.options)?!reserveTeam(clubs[id],cal.input.options):senior(clubs[id],true,cal.c453)) && !cal.input.options.reserveParents?.[id] &&
-    !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
+  const eligible=domesticEligibility(cal,year)
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
   function ranked(host:string) {
