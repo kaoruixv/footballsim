@@ -70,6 +70,7 @@ try{
   assert.equal(await compact.locator('tr[class*="bg-rose-"]').count(),0)
   assert.equal(await p.locator('table').filter({hasText:'League D Group'}).locator('tr[class*="bg-emerald-"]').count(),6)
   await button('Open competition controls').click()
+  await button('Finals Groups (14)').click()
   await p.getByRole('button',{name:/^League C \(/}).first().click()
   assert.equal(await p.locator('.standings tr[class*="bg-sky-"]').count(),4)
   console.log('Club + National compact and embedded UNL standings passed')
