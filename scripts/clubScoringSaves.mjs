@@ -57,6 +57,13 @@ try{
     const args=['Scoring',start,packs,settings,seed,'half-year-v6']
     const preview=saves.create(...args)
     assert.equal(preview.scoringPolicy,'club-goals-v5')
+    const newPreview=copy(preview)
+    assert.equal(newPreview.domesticPolicy,'selective-v9')
+    const newSave=saves.change(saves.branch(newPreview,'New rules'),begin)
+    assert.equal(state(newSave).options.domesticPolicy,'selective-v9')
+    saves.validate(copy(newSave))
+    // These previews predate the domestic policy marker.
+    delete preview.domesticPolicy
     const v4={...copy(preview),scoringPolicy:'club-goals-v4'}
     const v3={...copy(preview),scoringPolicy:'club-goals-v3'}
     const v2={...copy(preview),scoringPolicy:'club-goals-v2'}

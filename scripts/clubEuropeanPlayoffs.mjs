@@ -12,7 +12,7 @@ try{
   const {federationPlayoffs}=await load('access')
   const {domesticOrder}=await load('pathways')
   const {phaseDraw,barredPairs}=await load('draw')
-  const options={domesticVersion:7,domesticPolicy:'selective-v4',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const rank=e=>e.table.map(r=>r.club)
   const pair=f=>[f.home,f.away]
@@ -134,6 +134,16 @@ try{
       assert.equal(bracket('ROU',1,[7,8,9,10])('final').length,0)
       assert.equal(bracket('BUL',5)('final')[0][1],6)
       assert(bracket('NIR',1,[],9)('final')[0].includes(9))
+      {
+        const cal=new Calendar({...initial,date:'2027-06-30'})
+        const ids=rank(get('GRE.2')).filter(id=>!get('GRE.2').clubs[id].name.endsWith(' B')).slice(0,3)
+        const e=cal.open('GRE.2','GRE.2',label(2026),ids)
+        const rule=leagueRulesFor(start,2026,options)['GRE.2'],unresolved=[]
+        e.table=standings(ids,[],{[ids[0]]:3},rule,19,'second',[],[],unresolved)
+        assert(finishOrder(cal,e,rule,'2027-05-20',unresolved))
+        assert.equal(stage(e,'promotion-decider').length,1)
+        assert.equal(e.table[1].club,e.fixtures[0].winner)
+      }
       for(const count of [2,3]){
         const cal=new Calendar({...initial,date:'2027-06-30'})
         const ids=rank(get('GRE.2')).slice(0,count)

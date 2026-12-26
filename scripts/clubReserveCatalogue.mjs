@@ -16,7 +16,7 @@ try{
   for(const association of associations){
    const leagues=packs.filter(p=>p.competition.startsWith(association+'.'))
    if(!leagues.length){rows.push({date,association,league:null,teams:[]});continue}
-   const options={domesticPolicy:'selective-v4',domesticVersion:7,eloPolicy:'half-year-v6',reserve:reserves.filter(c=>c.association===association)}
+   const options={domesticPolicy:'selective-v9',domesticVersion:7,eloPolicy:'half-year-v6',reserve:reserves.filter(c=>c.association===association)}
    const cal=new Calendar({start:date,seed:1,packs:leagues,settings:{},options,date,played:[],edits:{}})
    const fields=new Map(leagues.map(p=>[p.competition,Object.keys(p.clubs)]))
    for(const p of leagues){

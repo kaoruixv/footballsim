@@ -21,9 +21,12 @@ const additional = {
   '2026-01-01':domesticRules('2026-01-01',2025),
   '2026-07-01':domesticRules('2026-07-01',2026)
 }
-const latest = (start:Start)=>leagueRulesFor(start,start==='2026-01-01'?2025:2026,
-  {domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v4'})
-const current={'2026-01-01':latest('2026-01-01'),'2026-07-01':latest('2026-07-01')}
+type SelectionPolicy='selective-v4'|'selective-v9'
+const openingRules = (start:Start,domesticPolicy:SelectionPolicy)=>leagueRulesFor(start,start==='2026-01-01'?2025:2026,
+  {domesticVersion:defaultDomesticVersion,domesticPolicy})
+const catalogue=(policy:SelectionPolicy)=>({'2026-01-01':openingRules('2026-01-01',policy),'2026-07-01':openingRules('2026-07-01',policy)})
+const current=catalogue('selective-v9')
+const earlier=catalogue('selective-v4')
 const c4 = {
   '2026-01-01':domesticRules('2026-01-01',2025,true,false),
   '2026-07-01':domesticRules('2026-07-01',2026,true,false)
@@ -78,14 +81,14 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
 // Expand only when starting a simulation. Preview and old replay logs
 // retain their original pack lists. UEFA needs the complete domestic field,
 // while a local save needs only the selected associations and linked pyramids.
-export function fullBackground(settings:Settings,start:Start,federations=false):Settings {
+export function fullBackground(settings:Settings,start:Start,federations=false,policy:SelectionPolicy='selective-v9'):Settings {
   const extra=requiredBackground(settings,start)
   const hosts=new Set([...Object.keys(settings),...Object.keys(extra)].map(c=>c.split('.')[0]))
   const all=hosts.has('UEFA')
   const include=(code:string)=>{
     if(!settings[code])extra[code]='background'
   }
-  const leagues=federations?current[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+  const leagues=federations?(policy==='selective-v9'?current:earlier)[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
     if(!all&&!hosts.has(host))continue
@@ -105,9 +108,9 @@ export const uefaBundle=['UEFA.cl','UEFA.el','UEFA.co'] as const
 
 // Resolve one depth per pyramid. Parallel groups must agree on whether
 // their boundary uses real matches or a pool. Never upgrade to detailed.
-export function resolveSelection(requested:Settings,start:Start):Settings {
-  const settings={...requested,...fullBackground(requested,start,true)}
-  const rules=current[start]
+export function resolveSelection(requested:Settings,start:Start,policy:SelectionPolicy='selective-v9'):Settings {
+  const settings={...requested,...fullBackground(requested,start,true,policy)}
+  const rules=(policy==='selective-v9'?current:earlier)[start]
   const depths=new Map<string,number>()
   const firstPool=new Map<string,number>()
   for(const [code,level] of Object.entries(requested)){
@@ -126,7 +129,7 @@ export function resolveSelection(requested:Settings,start:Start):Settings {
     // Joint draws and statutory reserve playoffs require actual standings.
     // Retain their native builders when they touch the playable boundary.
     while(divisions.some(code=>Number(code.split('.')[1])===active+1 &&
-      (sharedRoute(code) || ['BUL','SRB','MKD'].includes(host) || (host==='ALB'&&start==='2026-01-01') || rules[code].promotion?.combined || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
+      (sharedRoute(code) || ['BUL','SRB','MKD'].includes(host) || (policy==='selective-v9' && (host==='WAL'||['ARM.2','GRE.2'].includes(code)||(start==='2026-01-01'&&['CRO','NIR','GRE'].includes(host)))) || (host==='ALB'&&start==='2026-01-01') || rules[code].promotion?.combined || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
        /^ENG\.[78]\./.test(code)))) active++
     for(const code of divisions) {
       if(Number(code.split('.')[1])>active) settings[code]='database-only'

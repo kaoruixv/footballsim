@@ -4,6 +4,7 @@ import {createServer} from 'vite'
 
 const policy=process.argv[2]??'half-year-v1'
 const selective=process.argv[4]==='selective'
+const legacySelection=process.argv[6]==='selective-v4'
 const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
 assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(policy))
@@ -26,6 +27,7 @@ try{
   const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const {fullBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const {reserveTeam,reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
@@ -36,6 +38,7 @@ try{
   const open=async(start,settings,seed)=>{
     const packs=await db.load(start,settings)
     const initial=saves.create('Domestic QA',start,packs,settings,seed,policy)
+    if(legacySelection)delete initial.domesticPolicy
     return saves.startSimulation(initial,db,true)
   }
   const count=list=>new Set(list).size
@@ -45,12 +48,19 @@ try{
     assert.equal(count(awards.map(a=>a.club)),awards.length)
     assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE']))
     const known=new Set(s.packs.flatMap(p=>Object.keys(p.clubs)))
+    for(const club of Object.values(feederCatalogue(s)).flat(2)){
+      // A registered feeder may also qualify by winning the domestic cup
+      // without ever reaching the top league.
+      if(s.editions.some(e=>parseInt(e.season)<year&&e.clubs[club.id]&&(
+        e.competition===club.association+'.1'||(e.competition===club.association+'.Cup'&&e.champion===club.id)
+      )))known.add(club.id)
+    }
     for(const a of awards){
       assert(known.has(a.club),JSON.stringify(a))
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
     }
-    if(s.options.domesticPolicy==='selective-v4'){
+    if(['selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(s.options.domesticPolicy)){
       const prior=s.editions.filter(e=>parseInt(e.season)===year-1&&e.complete&&e.continentalWinner)
       for(const e of prior){
         const winner=e.continentalWinner
@@ -118,7 +128,8 @@ try{
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen={'UEFA.cl':'background'}
-    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy))},seed)
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
+    if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
     console.log(start,policy,seed,pools,'database-only')
@@ -149,7 +160,7 @@ try{
       if(year===2027){
         // Regression: v8's January seed 19 produces an EL playoff whose
         // standard return-leg window is blocked by real domestic dates.
-        if(policy==='half-year-v8'&&selective&&seed===19&&start==='2026-01-01'){
+        if(policy==='half-year-v8'&&legacySelection&&selective&&seed===19&&start==='2026-01-01'){
           const el=s.editions.find(e=>e.competition==='UEFA.el'&&e.season==='2026-27')
           const match=el.fixtures.find(m=>m.id==='PO::2:774e170cd2d513145bf5:da00341249a5e0f02b21')
           assert(match,'Expected playoff return leg')

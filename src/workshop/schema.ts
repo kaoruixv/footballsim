@@ -47,9 +47,29 @@ const baseCopyVersions = {
   'club-c45.5-real1-selective-v3-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.3 Domestic seasons with real rosters',
   'club-c45.5-selective-v3-final-parent-v1-played-fixture-v1':'R3.3 Domestic seasons',
   'club-c45.5-real1-selective-v4-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.4 Linked seasons with real rosters',
+  'club-c45.5-real1-selective-v5-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.5 Linked seasons with real rosters',
+  'club-c45.5-real1-selective-v6-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.6 Linked seasons with real rosters',
+  'club-c45.5-real1-selective-v7-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.7 Linked seasons with real rosters',
+  'club-c45.5-real1-selective-v8-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.8 Linked seasons with real rosters',
+  'club-c45.5-real1-selective-v9-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.9 Linked seasons with real rosters',
   'club-c45.5-selective-v4-linked-v1-final-parent-v1-played-fixture-v1':'R3.4 Linked seasons',
+  'club-c45.5-selective-v5-linked-v1-final-parent-v1-played-fixture-v1':'R3.5 Linked seasons',
+  'club-c45.5-selective-v6-linked-v1-final-parent-v1-played-fixture-v1':'R3.6 Linked seasons',
+  'club-c45.5-selective-v7-linked-v1-final-parent-v1-played-fixture-v1':'R3.7 Linked seasons',
+  'club-c45.5-selective-v8-linked-v1-final-parent-v1-played-fixture-v1':'R3.8 Linked seasons',
+  'club-c45.5-selective-v9-linked-v1-final-parent-v1-played-fixture-v1':'R3.9 Linked seasons',
   'club-c45.5-real1-selective-v4-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.4 Domestic seasons with real rosters',
+  'club-c45.5-real1-selective-v5-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.5 Domestic seasons with real rosters',
+  'club-c45.5-real1-selective-v6-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.6 Domestic seasons with real rosters',
+  'club-c45.5-real1-selective-v7-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.7 Domestic seasons with real rosters',
+  'club-c45.5-real1-selective-v8-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.8 Domestic seasons with real rosters',
+  'club-c45.5-real1-selective-v9-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3.9 Domestic seasons with real rosters',
   'club-c45.5-selective-v4-final-parent-v1-played-fixture-v1':'R3.4 Domestic seasons',
+  'club-c45.5-selective-v5-final-parent-v1-played-fixture-v1':'R3.5 Domestic seasons',
+  'club-c45.5-selective-v6-final-parent-v1-played-fixture-v1':'R3.6 Domestic seasons',
+  'club-c45.5-selective-v7-final-parent-v1-played-fixture-v1':'R3.7 Domestic seasons',
+  'club-c45.5-selective-v8-final-parent-v1-played-fixture-v1':'R3.8 Domestic seasons',
+  'club-c45.5-selective-v9-final-parent-v1-played-fixture-v1':'R3.9 Domestic seasons',
   'club-c45.5-real1-background-v1-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.6 Linked seasons with real rosters',
   'club-c45.5-background-v1-linked-v1-final-parent-v1-played-fixture-v1':'C6.6 Linked seasons',
   'club-c45.5-real1-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C6.4 UEFA with real rosters',
@@ -77,10 +97,11 @@ const baseCopyVersions = {
 // full identifier for archive comparisons and allow only known rulesets.
 const scoredVersions:Record<string,string>={}
 for(const [version,label] of Object.entries(baseCopyVersions)){
-  if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-')&&!version.includes('-selective-v4-'))continue
+  const recentSelective=/-selective-v[4-9]-/.test(version)
+  if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-')&&!recentSelective)continue
   for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4','club-goals-v5'] as const){
     if(version.includes('-selective-v3-')&&policy!=='club-goals-v4'&&policy!=='club-goals-v5')continue
-    if(version.includes('-selective-v4-')&&policy!=='club-goals-v5')continue
+    if(recentSelective&&policy!=='club-goals-v5')continue
     const key=version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-'+policy)
     scoredVersions[key]=label+' · '+policy
   }

@@ -1,3 +1,4 @@
+import {feederCatalogue} from './feederCatalogue'
 import ratings from './eloRatingsV2.json'
 import corrections from './eloRatingsV5.json'
 import reviewed from './eloRatingsV6.json'
@@ -34,6 +35,7 @@ export function openingRatingSettlement(input:Inputs):RatingSettlement {
   }
   for(const pack of input.packs)for(const c of Object.values(pack.clubs))add(c,pack.estimates?.[c.id])
   for(const c of input.options.reserve??[])add(c)
+  for(const club of Object.values(feederCatalogue(input)).flat(2))add(club)
   const changes:RatingSettlement['changes']={}
   for(const id of [...clubs.keys()].sort()){
     const c=clubs.get(id)!

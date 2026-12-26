@@ -11,6 +11,7 @@ import type {CombinedNational} from '../engine/combinedNational';
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
+  domesticPolicy?:'selective-v9';
   scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
@@ -21,6 +22,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
+    ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
@@ -45,6 +47,7 @@ export function validate(t:Timeline) {
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
   check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
+  check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
@@ -71,6 +74,7 @@ export function validate(t:Timeline) {
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
     check(input.options.scoringPolicy===t.scoringPolicy,'Mismatched club scoring policy.');
+    check(!t.domesticPolicy||input.options.domesticPolicy===t.domesticPolicy,'Mismatched domestic save policy.');
     check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
     check(t.date===engine.date(simulation.state));
@@ -95,11 +99,16 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
 const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||
   (playableClubSave(t)&&(t.scoringPolicy==='club-goals-v4'||t.scoringPolicy===currentScoringPolicy)));
 
+function previewDomesticPolicy(t:Timeline){
+  if(selective(t))return t.domesticPolicy??(t.scoringPolicy==='club-goals-v5'?'selective-v4':'selective-v3');
+  return t.database===databaseVersion?'background-v1':undefined;
+}
+
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
 export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const settings=selective(t)?resolveSelection(t.settings,t.start):
+  const settings=selective(t)?resolveSelection(t.settings,t.start,t.domesticPolicy??'selective-v4'):
     {...t.settings,...(t.database===databaseVersion?fullBackground:requiredBackground)(t.settings,t.start)};
   const missing=Object.fromEntries(Object.entries(settings).filter(([code])=>!t.settings[code]));
   const strict=realOnly&&rosterDatabase(t.database);
@@ -185,7 +194,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      selective(t)?(t.scoringPolicy==='club-goals-v5'?'selective-v4':'selective-v3'):t.database===databaseVersion?'background-v1':undefined,t.scoringPolicy);
+      previewDomesticPolicy(t),t.scoringPolicy);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);

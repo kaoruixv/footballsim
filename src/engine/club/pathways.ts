@@ -1,3 +1,4 @@
+import {regionalPolicy,playoffPolicy} from './federations'
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
 import {startingHistory} from './uefaHistory'
@@ -44,7 +45,7 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
 // Standalone leagues still know the dated access list. Never use the
 // July coefficient archive for a January season or overwrite live scores.
 export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
-  const scores=options.domesticPolicy==='selective-v4'&&!history.length?startingHistory(start):history
+  const scores=playoffPolicy(options.domesticPolicy)&&!history.length?startingHistory(start):history
   return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026)
 }
 
@@ -158,7 +159,12 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const source=prior.get(code), id=source?.champion
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
     const existing=awards.find(a=>a.id===id)
-    const vacancy=existing && (existing.slot===direct || europa && existing.slot.startsWith('cl.'))
+    // A Conference holder outside domestic awards can still take the
+    // performance spot. Release its EL berth before rebalancing draws.
+    const performance=regionalPolicy(cal.input.options.domesticPolicy)&&europa&&id&&!existing&&
+      eps.includes(clubs[id].association)&&teams.get(clubs[id].association)?.find(club=>
+        !awards.some(a=>a.id===club&&a.slot==='cl.direct'))===id
+    const vacancy=performance||existing&&(existing.slot===direct||europa&&existing.slot.startsWith('cl.'))
     if (vacancy || cal.c45 && (!id || !eligible(id,clubs[id].association))) {
       const pool=awards.filter(a=>{
         if (a.slot===direct || !a.slot.startsWith(direct.slice(0,3))) return false

@@ -1,3 +1,4 @@
+import {playoffPolicy} from './federations'
 import { recoverScheduled } from './reconstruction'
 import { discipline } from './discipline'
 import { barredPairs, phaseDraw, protectedDraw, seededOrder, type RankingList } from './draw'
@@ -263,7 +264,7 @@ function finals(cal: Calendar, e: Edition, year: number, field: string[], p?: Pa
     const dates = seed ? windows.league : games === 6 ? ['10-02', '10-23', '11-06', '11-27', '12-11', '12-18'] :
       ['09-16', '10-01', '10-22', '11-05', '11-26', '12-10', '01-20', '01-28']
     const draw = seed && phaseDraw(seededOrder(field,seed.scores,cal.input.seed,key,
-      e.competition==='UEFA.cl'?seed.holder:undefined),cal.clubs,games===6,cal.input.seed,key,restrictions(cal,e),cal.input.options.domesticPolicy==='selective-v4')
+      e.competition==='UEFA.cl'?seed.holder:undefined),cal.clubs,games===6,cal.input.seed,key,restrictions(cal,e),playoffPolicy(cal.input.options.domesticPolicy))
     if (draw) {
       e.pots=draw.pots
       if (draw.adjusted) warning(e,'Pot boundary adjusted because the country limits were mathematically impossible.')

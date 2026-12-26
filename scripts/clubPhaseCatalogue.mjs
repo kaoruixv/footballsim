@@ -5,7 +5,7 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {apply,create,leaguePhases,leagueRulesFor}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const options={domesticVersion:7,domesticPolicy:'selective-v4',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   for(const start of ['2026-01-01','2026-07-01']){
     const read=code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+code+'.json'))
     const year=start==='2026-01-01'?2025:2026
