@@ -24,7 +24,8 @@ try{
    await click('Create club timeline');await p.getByText('Saved · Revision 1',{exact:true}).waitFor();
    const nav=p.getByRole('navigation',{name:'Club navigation'});
    assert(await nav.isVisible());await fits();
-   assert.equal(await p.locator('.club-standings tbody tr').count(),10);
+   assert.equal(await p.locator('.club-standings tbody tr').count(),20);
+   assert(await p.locator('.club-standings tbody tr').last().isVisible());
    assert.equal(await p.locator('.club-standings tbody tr').first().locator('.club-form > span').count(),5);
    await p.waitForFunction(()=>[...document.querySelectorAll('.club-standings img')].some(m=>m.naturalWidth>0));
    const tab=p.getByRole('navigation',{name:'Competition views'});

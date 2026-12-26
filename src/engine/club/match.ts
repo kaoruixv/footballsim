@@ -1,3 +1,5 @@
+import {startingPlan} from './styles'
+import {scoringExposure} from '../scoringExposure'
 import {clubPlayers,type Preparation} from './players'
 import {dateDay} from '../management'
 import {possessionShift} from '../management'
@@ -58,9 +60,9 @@ export function validateScore(score: Score) {
 
 // Fits in scripts/clubScoring{,Refined,Seasons,Margins}.mjs. Absence of a
 // policy is the original scoring contract, including on unstarted previews.
-export const currentScoringPolicy='club-goals-v4' as const
+export const currentScoringPolicy='club-goals-v5' as const
 function usesWinterRates(policy:unknown){
-  return policy==='club-goals-v3'||policy==='club-goals-v4'
+  return policy==='club-goals-v3'||policy==='club-goals-v4'||policy===currentScoringPolicy
 }
 function usesRefinedRates(policy:unknown){
   return policy==='club-goals-v2'||usesWinterRates(policy)
@@ -134,18 +136,18 @@ export function matchRates(f:Sides & {stage?:string},home:number,away:number,see
   const total = mean + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
   const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
   const base=[rate(share),rate(1-share)]
-  const closeGame=options.scoringPolicy==='club-goals-v4'&&winterLeague&&Math.abs(home-away)<=100
+  const closeGame=(options.scoringPolicy==='club-goals-v4'||options.scoringPolicy===currentScoringPolicy)&&winterLeague&&Math.abs(home-away)<=100
   return {gap,base,random,closeGame}
 }
 
 // The on-demand background view uses the same timing, possession and xG draws.
 export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:number,h:number,a:number,
-  players?:ReturnType<typeof clubPlayers>):NonNullable<Fixture['detail']>{
+  players?:ReturnType<typeof clubPlayers>,plans?:import('../management').TeamPlan[]):NonNullable<Fixture['detail']>{
     const roll = randomFor(seed, key + '/detail')
     const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
       club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
     }))).sort((a, b) => a.minute - b.minute)
-    const share=possession(gap,roll())+(players?possessionShift(players.sheets):0)
+    const share=possession(gap,roll())+(players?possessionShift(players.sheets):plans?possessionShift(plans.map(p=>({formation:'4-4-2',captain:'',...p}))):0)
     return { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
 }
 
@@ -159,12 +161,26 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   // Reverse the first leg to the return venue. Away goals never break a modern club tie.
   const carry = first?.score ? first.score.ag - first.score.hg : 0
   const {gap,base,random,closeGame}=matchRates(f,strength(clubs[f.home]),strength(clubs[f.away]),seed,key,options)
-  const prepared=options.realRosters!==undefined
-    ? ((detailed||preparation)&&f.date ? {...(preparation??{teams:{},day:dateDay(f.date),forms:{}}),extended:options.extendedShapes===true,adaptive:options.gridPolicy==='adaptive-v1',naturalOnly:options.naturalPositions===true,realRosters:options.realRosters}:undefined)
+  const modern=options.scoringPolicy===currentScoringPolicy
+  let prepared=options.realRosters!==undefined
+    ? ((modern||detailed||preparation)&&f.date ? {...(preparation??{teams:{},day:dateDay(f.date),forms:{}}),extended:options.extendedShapes===true,adaptive:options.gridPolicy==='adaptive-v1',naturalOnly:options.naturalPositions===true,realRosters:options.realRosters}:undefined)
     : preparation
-  const players=prepared?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
-  const automaticReal=options.realRosters!==undefined&&!preparation
-  const [h,a]=automaticReal?base:players?.exposure.regulation??base
+  const ids=[f.home,f.away]
+  const plans=modern?ids.map(id=>startingPlan(id,prepared?.teams[id]?.plan)):undefined
+  const morale=preparation?.morale??[0,0]
+  if(plans){
+    for(const i of [0,1])base[i]*=1+morale[i]/1000
+    if(prepared){
+      const teams={...prepared.teams}
+      for(const [i,id] of ids.entries())teams[id]={plan:plans[i],roster:teams[id]?.roster??[]}
+      prepared={...prepared,teams}
+    }
+  }
+  const players=prepared&&!prepared.teamOnly?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
+  // Only the original scoring policies skipped automatic lineup modifiers.
+  const legacyAutomatic=!modern&&options.realRosters!==undefined&&!preparation
+  const exposure=players?.exposure??(plans?scoringExposure([],base,randomFor(seed,key+'/players'),plans):undefined)
+  const [h,a]=legacyAutomatic?base:exposure?.regulation??base
   const correlation=f.tie ? -.10 : supportedScoringPolicy(options.scoringPolicy) ? -.07 : -.09
   const rho = correlation * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
   let score: Score
@@ -184,8 +200,8 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     score = { hg, ag }
     if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
       score.regulation = [hg, ag]
-      const extraExposure=players?.extra()
-      const extra=automaticReal?[h,a]:extraExposure??[h,a]
+      const extraExposure=players?.extra()??exposure?.extra
+      const extra=legacyAutomatic?[h,a]:extraExposure??[h,a]
       score.hg += samplePoisson(extra[0] * .31, random)
       score.ag += samplePoisson(extra[1] * .31, random)
     }
@@ -199,8 +215,14 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   } else check(score.kicks === undefined, 'Unexpected shootout')
   const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
   if (f.deciding) result.winner = margin > 0 ? f.home : f.away
+  if(plans){
+    const sheets=plans.map(({tactics,switchAt,late,formation,grid})=>({
+      tactics,...switchAt&&late?{switchAt,late}:{},...formation?{formation}:{},...grid?{grid}:{}
+    }))
+    result.kickoff={morale,plans:sheets,rates:[h,a]}
+  }
   if (detailed || players) {
-    const detail=fixtureDetail(f,score,seed,key,gap,h,a,players)
+    const detail=fixtureDetail(f,score,seed,key,gap,h,a,players,plans)
     if(players)result.players=players.finish(detail.goals,score.regulation?120:90)
     result.detail=detail
   }

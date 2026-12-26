@@ -4,7 +4,7 @@ import type {Pack} from './contract'
 // Frozen releases, never the subsequently revised results feed. Tuples are
 // [calendar day, round (or leg for EFL), home, away, individual date confirmed].
 // Round-only days are simulation slots, not assertions of exact kick-off dates.
-export async function openingPacks(packs:Pack[]):Promise<Pack[]> {
+export async function openingPacks(packs:Pack[],fixtureRevision:NonNullable<Pack['fixtureRevision']>='r2-v2'):Promise<Pack[]> {
   if(!packs.length)return []
   const start=packs[0].start
   const sources:Record<string,string[]>=sourcesByStart[start]
@@ -13,27 +13,29 @@ export async function openingPacks(packs:Pack[]):Promise<Pack[]> {
   return packs.map(p=>{
     if(p.start!==start)throw Error('Mixed opening dates')
     const rows=data[p.competition]
-    const fixtureRevision='r2-v1' as const
-    if(!rows)return {...p,fixtureRevision}
+    const legacy=fixtureRevision==='r2-v1'
+    if(!rows||(legacy&&start==='2026-01-01'&&p.competition==='POR.1'))return {...p,fixtureRevision}
     if(p.scheduled?.length)throw Error('Conflicting opening schedules')
     const provisional:string[]=[]
     const scheduled=rows.map(([date,round,home,away,fixed])=>{
       if(typeof date!=='string'||typeof round!=='number'||typeof home!=='string'||typeof away!=='string'||
         (fixed!==0&&fixed!==1))throw Error('Invalid published pairing')
-      if(!fixed)provisional.push(home+'/'+away)
+      if(!fixed||(legacy&&p.competition==='ENG.1'&&round===38))provisional.push(home+'/'+away)
       return {date,round,home,away}
     })
     const postponed=start==='2026-01-01'&&p.competition==='ESP.1'?
       {home:'ad5ef26411b3c5b8978d',away:'b3ae10641b35f876253c',round:16}:undefined
     if(start==='2026-01-01'&&p.competition==='FRA.2')p=bastiaAward(p)
-    return {...p,fixtureRevision,scheduled,opening:{sources:sources[p.competition],provisional,...(postponed?{postponed}:{})}}
+    const provenance=legacy&&p.competition==='ENG.1'?sources[p.competition].slice(0,3):sources[p.competition]
+    return {...p,fixtureRevision,scheduled,opening:{sources:provenance,provisional,...(postponed?{postponed}:{})}}
   })
 }
 
 // Draw records reference clubs in the same snapshot. Borrowing the validated
 // league entries also preserves the profile and roster workstream's identifiers.
 type CupRelease={roundOnly?:boolean;bracketSource?:string;knownBy:string;source:string;leagues:string[];games:[string,string,string][]}
-export function cupRelease(start:Pack['start'],code:string):CupRelease|undefined {
+export function cupRelease(start:Pack['start'],code:string,revision:Pack['fixtureRevision']='r2-v2'):CupRelease|undefined {
+  if(revision==='r2-v1'&&code==='CZE.Cup')return undefined
   const january:Record<string,CupRelease>={
     'CZE.Cup':{knownBy:'2025-12-05',leagues:['CZE.1'],roundOnly:true,
       source:'https://www.molcup.cz/clanek/675-kompletni-los-ctvrtfinale-mol-cupu',
@@ -124,7 +126,7 @@ export function publishedCup(p:Pack,release:CupRelease,leagues:Pack[]):Pack {
   }
   if(release.knownBy>=p.start||leagues.some(l=>l.start!==p.start))throw Error('Invalid cup cutoff')
   const scheduled=release.games.map(([date,h,a])=>({date,home:resolve(h),away:resolve(a),round:1}))
-  return {...p,source:release.source,status:'published_draw',clubs,estimates,scheduled,fixtureRevision:'r2-v1',
+  return {...p,source:release.source,status:'published_draw',clubs,estimates,scheduled,fixtureRevision:p.fixtureRevision,
     opening:{sources:release.bracketSource?[release.source,release.bracketSource]:[release.source],provisional:release.roundOnly?scheduled.map(g=>g.home+'/'+g.away):[]},ties:scheduled.map(g=>[g.home,g.away]),details:Object.keys(clubs)}
 }
 

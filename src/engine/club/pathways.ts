@@ -1,10 +1,12 @@
+import {regionalPolicy,playoffPolicy} from './federations'
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
+import {startingHistory} from './uefaHistory'
 import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
 import {reserveRulesEnabled,reserveTeam} from './reserveRules'
-import type { Club, Edition, Options } from './types'
+import type { Club, Edition, Options, Start } from './types'
 
 // Effective 2026/27 association order with suspended Russia removed.
 // Liechtenstein retains its single cup route outside the league bands.
@@ -38,6 +40,13 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
     }
     return 0
   })
+}
+
+// Standalone leagues still know the dated access list. Never use the
+// July coefficient archive for a January season or overwrite live scores.
+export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
+  const scores=playoffPolicy(options.domesticPolicy)&&!history.length?startingHistory(start):history
+  return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026)
 }
 
 export function rebalance(awards:Award[], scores:Record<string,number>, order:string[]) {
@@ -77,14 +86,18 @@ export function eligibleForEurope(club:Club|undefined,id:string,host:string,opti
     !(expanded && host==='SMR' && club.name==='San Marino Academy U-22')
 }
 
+export function domesticEligibility(cal:Calendar,year:number){
+  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
+  return (id:string,host:string)=>eligibleForEurope(cal.clubs[id],id,host,cal.input.options,barred,cal.c453)
+}
+
 // Shared by the domestic season query and the existing UEFA entry
 // boundary. A preview waits for live competitions and never creates clubs.
 export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:string[],year:number,preview=false){
   const {clubs}=cal
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
-  const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
-  const eligible=(id:string,host:string)=>eligibleForEurope(clubs[id],id,host,cal.input.options,barred,cal.c453)
+  const eligible=domesticEligibility(cal,year)
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
   function ranked(host:string) {
@@ -146,7 +159,12 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const source=prior.get(code), id=source?.champion
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
     const existing=awards.find(a=>a.id===id)
-    const vacancy=existing && (existing.slot===direct || europa && existing.slot.startsWith('cl.'))
+    // A Conference holder outside domestic awards can still take the
+    // performance spot. Release its EL berth before rebalancing draws.
+    const performance=regionalPolicy(cal.input.options.domesticPolicy)&&europa&&id&&!existing&&
+      eps.includes(clubs[id].association)&&teams.get(clubs[id].association)?.find(club=>
+        !awards.some(a=>a.id===club&&a.slot==='cl.direct'))===id
+    const vacancy=performance||existing&&(existing.slot===direct||europa&&existing.slot.startsWith('cl.'))
     if (vacancy || cal.c45 && (!id || !eligible(id,clubs[id].association))) {
       const pool=awards.filter(a=>{
         if (a.slot===direct || !a.slot.startsWith(direct.slice(0,3))) return false

@@ -61,6 +61,27 @@ export function classify(log){
   return 'test';
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// A direct policy-only commit may retire gates without invalidating unchanged
+// game/fixture/test evidence. No arbitrary commit, command, or toolchain reuse.
+const policyPaths=new Set(['scripts/qaPlan.mjs','scripts/qaReceipt.mjs',
+  'scripts/qaReceiptTest.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md']);
+function policyOnlyReduction(previous,current){
+  if(!previous||!current)return false;
+  const {candidate:before,tree:oldTree,plan:oldPlan,...oldConfig}=previous;
+  const {candidate:after,tree:newTree,plan:newPlan,...newConfig}=current;
+  if(!same(oldConfig,newConfig)||!Array.isArray(oldPlan)||!Array.isArray(newPlan)||
+     !/^[0-9a-f]{40,64}$/.test(before??''))return false;
+  if(!/^[0-9a-f]{40,64}$/.test(after??'')||oldPlan.length<=newPlan.length)return false;
+  const names=new Set(newPlan.map(([name])=>name));
+  if(names.size!==newPlan.length||!same(oldPlan.filter(([name])=>names.has(name)),newPlan))return false;
+  try{
+    if(git('rev-list','--parents','-n','1',after)!==after+' '+before||git('rev-parse',before+'^{tree}')!==oldTree||
+       git('rev-parse',after+'^{tree}')!==newTree||git('rev-parse','HEAD')!==after)return false;
+    const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
+    return changed.includes('scripts/qaPlan.mjs')&&changed.every(path=>policyPaths.has(path));
+  }catch{return false;}
+}
+
 export function result(dir,name,status,extra={}){
   return {status,log:name+'.log',sha256:fileHash(join(dir,name+'.log')),...extra};
 }
@@ -75,7 +96,7 @@ export function reuse(dir,receipt,name,source){
   const prior=join(dirname(dir),source);
   const previous=load(join(prior,'receipt.json'));
   const check=previous?.checks?.[name];
-  if(!same(previous?.identity,receipt.identity)||previous.artifact!==receipt.artifact||
+  if((!same(previous?.identity,receipt.identity)&&!policyOnlyReduction(previous?.identity,receipt.identity))||previous.artifact!==receipt.artifact||
      previous.state==='invalid'||!valid(prior,name,check))return null;
   copyFileSync(join(prior,check.log),join(dir,check.log));
   return {...check,reusedFrom:source};

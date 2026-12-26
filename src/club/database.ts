@@ -160,7 +160,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
   if(p.opening){
     const size=Object.keys(p.clubs).length;
     check(p.opening.sources?.length&&p.opening.sources.every(url=>typeof url==='string'&&url.startsWith('https://')));
-    check(p.fixtureRevision==='r2-v1'&&Array.isArray(p.opening.provisional)&&p.opening.provisional.every(k=>fixtures.has(k)));
+    check((p.fixtureRevision==='r2-v1'||p.fixtureRevision==='r2-v2')&&Array.isArray(p.opening.provisional)&&p.opening.provisional.every(k=>fixtures.has(k)));
     if(p.opening.postponed){
       const {home,away,round}=p.opening.postponed;
       check(member(home)&&member(away)&&home!==away&&Number.isSafeInteger(round)&&round>0&&!fixtures.has(home+'/'+away));
@@ -295,7 +295,7 @@ export class ClubDatabase {
       return data;
     });
   }
-  async load(start:Start, settings:Settings, version=databaseVersion, opening=true) {
+  async load(start:Start, settings:Settings, version=databaseVersion, opening:boolean|NonNullable<Pack['fixtureRevision']>=true) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs:Pack[] = [];
@@ -314,10 +314,11 @@ export class ClubDatabase {
     };
     await Promise.all(Array.from({length:Math.min(8,codes.length)},loadNext));
     if(!opening||version!==databaseVersion)return packs;
-    const loaded=await openingPacks(packs);
+    const revision=opening===true?'r2-v2':opening;
+    const loaded=await openingPacks(packs,revision);
     const index=new Map(loaded.map(p=>[p.competition,p]));
     for(const [i,p] of loaded.entries()){
-      const release=cupRelease(start,p.competition);
+      const release=cupRelease(start,p.competition,revision);
       if(release){
         for(const c of release.leagues)if(!index.has(c))
           index.set(c,validatePack(await this.json<Pack>(start,'core/'+c,version),start,c));

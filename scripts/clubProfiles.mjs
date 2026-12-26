@@ -6,13 +6,29 @@ import {renderToStaticMarkup} from 'react-dom/server';
 const base=new URL('../club-data/profiles/',import.meta.url);
 const json=async path=>JSON.parse(await readFile(new URL(path,base),'utf8'));
 const coverage=await json('coverage.json'),verified=await json('verified-grounds.json');
+const input=JSON.parse(await readFile(new URL('./clubProfileObservations.json',import.meta.url)));
+const reviewed=new Map();
+for(const batch of input.batches)for(const [id,row] of Object.entries(batch.clubs)){
+ const list=reviewed.get(id)??[];list.push({batch,row});reviewed.set(id,list);
+}
 const records={};
 for(const f of await readdir(new URL('records/',base))){
  const shard=await json('records/'+f);
  for(const [id,c] of Object.entries(shard)){
   assert.equal(id,c.id);assert.equal(id.slice(0,2)+'.json',f);assert(!records[id]);records[id]=c;
   assert(!('elo' in c));assert(!('rating' in c));
-  for(const g of c.providerGrounds??[]){assert(g.name&&g.source.startsWith('https://www.transfermarkt.com/'));if(g.capacity)assert(g.capacity>0);}
+  for(const g of c.providerGrounds??[]){
+   assert(g.name);
+   if(g.capacity)assert(Number.isInteger(g.capacity)&&g.capacity>0&&g.capacity<=150000);
+   if(g.referenceSection){
+    const evidence=reviewed.get(id)?.find(({batch,row})=>batch.source===g.source&&batch.section===g.referenceSection&&row.ground?.name===g.name&&row.ground.capacity===g.capacity&&row.ground.city===g.city);
+    assert(evidence,'unmatched reviewed ground '+id);
+   }else assert(g.source.startsWith('https://www.transfermarkt.com/'));
+  }
+  for(const e of c.identityEvidence??[]){
+   assert(['founded','city'].includes(e.field));
+   assert(reviewed.get(id)?.some(({batch,row})=>batch.source===e.url&&batch.section===e.path&&row[e.field]===c[e.field]),'unmatched identity evidence '+id);
+  }
   for(const g of c.grounds??[])assert(verified.venues[g.venue]);
  }
 }
@@ -20,23 +36,63 @@ assert.equal(Object.keys(records).length,4152);
 assert.equal(coverage.providerGroundClubs,Object.values(records).filter(c=>c.providerGrounds?.length).length);
 assert.equal(coverage.providerCapacityClubs,Object.values(records).filter(c=>c.providerGrounds?.some(g=>g.capacity)).length);
 const pack=async(start,code)=>JSON.parse(await readFile(new URL('../club-data/c0-18/'+start+'/core/'+code+'.json',import.meta.url)));
-const ids=new Set();
+const ids=new Set(),topFlight=new Set(),topByCode=new Map();
 for(const start of ['2026-01-01','2026-07-01']){
  const core=new URL('../club-data/c0-18/'+start+'/core/',import.meta.url);
- for(const f of await readdir(core)){const p=await pack(start,f.replace('.json',''));for(const id of Object.keys(p.clubs))ids.add(id);}
+ for(const f of await readdir(core)){const p=await pack(start,f.replace('.json',''));for(const id of Object.keys(p.clubs)){ids.add(id);if(p.tier===1&&p.competition.endsWith('.1')){topFlight.add(id);const members=topByCode.get(p.competition)??new Set();members.add(id);topByCode.set(p.competition,members);}}}
 }
 assert.deepEqual([...ids].sort(),Object.keys(records).sort());
+for(const [id,evidence] of reviewed){
+ for(const {batch,row} of evidence){
+  assert(topByCode.get(batch.competition)?.has(id));
+  assert.equal(records[id].name,row.name);assert.equal(records[id].association,row.association);
+ }
+}
+const hasCapacity=c=>c.providerGrounds?.some(g=>g.capacity)||c.grounds?.some(g=>verified.venues[g.venue].capacity);
+const counts=ids=>{
+ const cs=[...ids].map(id=>records[id]);
+ return {clubs:cs.length,foundingYear:cs.filter(c=>c.founded).length,city:cs.filter(c=>c.city).length,anyStadiumEvidence:cs.filter(c=>c.groundObservation||c.providerGrounds?.length||c.grounds?.length).length,anyCapacity:cs.filter(hasCapacity).length};
+};
+assert.deepEqual(coverage.topFlight,counts(topFlight));
+assert.equal(coverage.anyCapacity,counts(ids).anyCapacity);
+assert.equal(coverage.reviewedObservationClubs,Object.values(records).filter(c=>c.providerGrounds?.some(g=>g.referenceSection)).length);
+assert.equal(coverage.reviewedIdentityClubs,Object.values(records).filter(c=>c.identityEvidence?.length).length);
+const barcelona=records['46d7d20b77a55571276f'];
+assert.equal(barcelona.founded,1899);
+assert(barcelona.providerGrounds.some(g=>g.name==='Spotify Camp Nou'&&g.capacity===62652));
+assert(barcelona.providerGrounds.some(g=>g.name==='Estadi Olímpic Lluís Companys'&&g.capacity===55926));
+assert(!barcelona.grounds?.length,'season observations cannot become confirmed intervals');
+assert.equal(records['7c2ddd92cacee22f728a'].city,'Bournemouth');
+
 const arsenal=records['86a9ae95ecb537448aa5'],spurs=records['7675657a08058bfbef22'];
 assert.equal(arsenal.founded,1886);assert(spurs.grounds.some(g=>g.kind==='temporary'));
 assert.equal(records['074db183ea3f352bdc58'].grounds[0].venue,records['bfbd1dde8e9b89dbe4e9'].grounds[0].venue);
 assert(Object.values(records).some(c=>!c.identitySource&&!c.providerGrounds&&!c.grounds));
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
- const {referenceGround}=await server.ssrLoadModule('/src/club/profiles/data.ts');
+ const {referenceGround,loadProfile}=await server.ssrLoadModule('/src/club/profiles/data.ts');
  const {clubProfileRecord}=await server.ssrLoadModule('/src/club/profiles/model.ts');
  const {create}=await server.ssrLoadModule('/src/club/saves.ts');
  const {ClubProfile}=await server.ssrLoadModule('/src/club/profiles/ClubProfile.tsx');
+ // The expanded observations still arrive in one ID-prefix shard; only
+ // profiles with verified intervals request the additional venue catalogue.
+ const originalFetch=globalThis.fetch,requests=[];
+ try{
+  globalThis.fetch=async url=>{
+   requests.push(String(url));
+   const path=String(url).split('/club-profiles/')[1];
+   assert(path);
+   return new Response(JSON.stringify(await json(path)),{headers:{'content-type':'application/json'}});
+  };
+  const signal=new AbortController().signal;
+  assert.equal((await loadProfile(barcelona.id,signal)).profile.founded,1899);
+  assert.deepEqual(requests.map(url=>url.split('/club-profiles/')[1]),['records/46.json']);
+  requests.length=0;
+  assert.equal((await loadProfile(arsenal.id,signal)).profile.id,arsenal.id);
+  assert.deepEqual(requests.map(url=>url.split('/club-profiles/')[1]),['records/86.json','verified-grounds.json']);
+ }finally{globalThis.fetch=originalFetch}
  assert.equal(referenceGround({profile:arsenal,venues:verified.venues},'2026-01-01').name,'Emirates Stadium');
+ assert.equal(referenceGround({profile:barcelona,venues:verified.venues},'2026-07-01'),undefined);
  assert.equal(referenceGround({profile:spurs,venues:verified.venues},'2017-12-01'),undefined); // season precision only
  assert.equal(referenceGround({profile:{id:'x',name:'X',association:'ENG',providerGrounds:[{name:'Unknown date'}]},venues:{}},'2026-01-01'),undefined);
  for(const start of ['2026-01-01','2026-07-01']){
@@ -51,8 +107,10 @@ try{
    assert(r.rows.length>=1);
    assert.equal(JSON.stringify(t),before,'profile read mutated timeline');
    const html=renderToStaticMarkup(React.createElement(ClubProfile,{club:league.clubs[id],scope:{timeline:t,db:{}}}));
+   const identityHtml=renderToStaticMarkup(React.createElement(ClubProfile,{club:barcelona,scope:{timeline:t,db:{}},data:{data:{profile:barcelona,venues:{}}}}));
+   assert(identityHtml.includes('Founding year source')&&identityHtml.includes('1899')&&!/\bElo\b|rating estimate/.test(identityHtml));
    for(const text of ['Current competition','Recent form','Home ground reference','Stadium','UEFA','Squad','Fixtures','History'])assert(html.includes(text));
    assert(!/\bElo\b|rating estimate/.test(html));
  }
- console.log('PASS: 4,152 IDs, shard coverage, provenance, shared/temporary venues, missing data, both cutoffs, cross-competition records, read-only SSR and rating privacy');
+ console.log('PASS: 4,152 IDs, top-flight coverage, reviewed source mappings, lazy shard loading, provenance, shared/temporary venues, missing data, both cutoffs, cross-competition records, read-only SSR and rating privacy');
 }finally{await server.close()}

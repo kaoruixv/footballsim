@@ -4,9 +4,10 @@ import {createServer} from 'vite'
 
 const policy=process.argv[2]??'half-year-v1'
 const selective=process.argv[4]==='selective'
+const legacySelection=process.argv[6]==='selective-v4'
 const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
-assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(policy))
+assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(policy))
 assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
@@ -26,6 +27,7 @@ try{
   const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const {fullBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const {reserveTeam,reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
@@ -34,8 +36,9 @@ try{
     return job.restore(saves.change(job.timeline,job.action))
   }
   const open=async(start,settings,seed)=>{
-    const packs=await db.load(start,settings)
+    const packs=await db.load(start,settings,undefined,legacySelection?'r2-v1':true)
     const initial=saves.create('Domestic QA',start,packs,settings,seed,policy)
+    if(legacySelection)delete initial.domesticPolicy
     return saves.startSimulation(initial,db,true)
   }
   const count=list=>new Set(list).size
@@ -45,10 +48,25 @@ try{
     assert.equal(count(awards.map(a=>a.club)),awards.length)
     assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE']))
     const known=new Set(s.packs.flatMap(p=>Object.keys(p.clubs)))
+    for(const club of Object.values(feederCatalogue(s)).flat(2)){
+      // A registered feeder may also qualify by winning the domestic cup
+      // without ever reaching the top league.
+      if(s.editions.some(e=>parseInt(e.season)<year&&e.clubs[club.id]&&(
+        e.competition===club.association+'.1'||(e.competition===club.association+'.Cup'&&e.champion===club.id)
+      )))known.add(club.id)
+    }
     for(const a of awards){
       assert(known.has(a.club),JSON.stringify(a))
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
+    }
+    if(['selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(s.options.domesticPolicy)){
+      const prior=s.editions.filter(e=>parseInt(e.season)===year-1&&e.complete&&e.continentalWinner)
+      for(const e of prior){
+        const winner=e.continentalWinner
+        if(reserveTeam(e.clubs[winner],s.options)||e.clubs[winner].name==='San Marino Academy U-22')continue
+        assert(awards.some(a=>a.club===winner),e.competition+'/'+e.season+' playoff winner missing at access')
+      }
     }
     const byCompetition=['UEFA.cl','UEFA.el','UEFA.co'].map(c=>awards.filter(a=>a.competition===c).length)
     return {year,entrants:awards.length,byCompetition,hosts:count(awards.map(a=>a.association)),sources:awards.filter(a=>a.source).length}
@@ -110,7 +128,9 @@ try{
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen={'UEFA.cl':'background'}
-    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,policy==='half-year-v6')},seed)
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
+    assert.equal(state(t).options.fixturePolicy,legacySelection?undefined:'future-template-v1')
+    if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
     console.log(start,policy,seed,pools,'database-only')
@@ -139,6 +159,25 @@ try{
       assert.throws(()=>run(t,first),/already advanced/)
       console.log(start,t.date,elapsed,'ms',Math.round(process.memoryUsage().rss/1048576),'MiB',access.entrants,'entries',season.checked,'moves')
       if(year===2027){
+        // Regression: v8's January seed 19 produces an EL playoff whose
+        // standard return-leg window is blocked by real domestic dates.
+        if(policy==='half-year-v8'&&legacySelection&&selective&&seed===19&&start==='2026-01-01'){
+          const el=s.editions.find(e=>e.competition==='UEFA.el'&&e.season==='2026-27')
+          const match=el.fixtures.find(m=>m.id==='PO::2:774e170cd2d513145bf5:da00341249a5e0f02b21')
+          assert(match,'Expected playoff return leg')
+          assert.equal(match.date,'2026-08-24')
+          const clubs=[match.home,match.away]
+          const fixtures=s.editions.flatMap(e=>e.fixtures)
+          const firstLeg=el.fixtures.find(m=>m.stage==='PO'&&m.tie===match.tie&&m.leg===1)
+          assert(firstLeg&&firstLeg.date<match.date)
+          for(const g of fixtures){
+            if(g===match||!clubs.some(c=>g.home===c||g.away===c))continue
+            assert(Math.abs(Date.parse(g.date)-Date.parse(match.date))>=2*86400000,JSON.stringify(g))
+          }
+          for(const d of ['2026-08-26','2026-08-30']){
+            assert(s.packs.some(p=>p.scheduled?.some(g=>g.date===d&&(g.home===match.away||g.away===match.away))),d)
+          }
+        }
         const copy=JSON.parse(JSON.stringify(saves.storageCopy(t)))
         saves.validate(copy)
         t=copy

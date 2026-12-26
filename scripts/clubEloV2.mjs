@@ -11,7 +11,7 @@ try {
   const {requiredBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
   const seed=402
   const policy=process.argv[2]??'half-year-v2'
-  const v4=policy==='half-year-v4'||policy==='half-year-v5'||policy==='half-year-v6'
+  const v4=policy==='half-year-v4'||policy==='half-year-v5'||policy==='half-year-v6'||policy==='half-year-v7'
   const v3=policy==='half-year-v3'||v4
   for(const start of ['2026-01-01','2026-07-01']){
     const settings={'ENG.1':'background','ENG.2':'background','ENG.5':'background','SCO.3':'background','SCO.4':'background'}

@@ -38,8 +38,13 @@ export function leaguePhases(e:Edition){
     if(e.splits)push('Split',e.splits.map((ids,i)=>{
       const key='split-'+(i+1)
       const rows=(tables.split??e.table!).filter(r=>ids.includes(r.club))
+      if(tables[key+'-SF'])return group('Placement semifinals',tables[key+'-SF'],s=>s===key+'-SF')
       return group('Group '+(i+1),rows,s=>s===key||s.startsWith(key+'-'))
     }))
+    if(tables['split-2-SF']&&stages.has('split-2-final')){
+      const rows=e.table.filter(r=>e.splits![1].includes(r.club))
+      push('Placement final',[group('Places 7–10',rows,s=>s==='split-2-final')])
+    }
   }
   if(stages.has('retention')){
     const pools=[]
@@ -47,6 +52,11 @@ export function leaguePhases(e:Edition){
     pools.push(group('Relegation',tables.retention??[],s=>s==='retention'))
     push('Second phase',pools)
   }
+  for(const stage of ['placement-preliminary','placement-QF','placement-SF']){
+    if(stages.has(stage))push('Placement',[group(stage.slice(10),[],s=>s===stage)])
+  }
+  if(stages.has('placement-final'))
+    push('Placement finals',[group('Places 2–5',e.table??[],s=>s==='placement-final'||s==='placement-fourth')])
   // Parallel deciders share a phase. Its identity must stay stable when
   // playing one side of a draw independently or changing a return leg.
   if(rounds.length&&stages.size){

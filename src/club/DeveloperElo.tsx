@@ -5,7 +5,7 @@ import type {Pack} from './contract'
 import {currentEloPolicy} from './saves'
 
 /** Rendered only by the Vite development build. No production entry point. */
-export function DeveloperElo({packs,state}:{packs:Pack[];state?:State}){
+export function DeveloperElo({packs,state,eloPolicy=currentEloPolicy}:{packs:Pack[];state?:State;eloPolicy?:State['options']['eloPolicy']}){
   const [query,setQuery]=useState('')
   const [limit,setLimit]=useState(100)
   const [open,setOpen]=useState(false)
@@ -16,7 +16,7 @@ export function DeveloperElo({packs,state}:{packs:Pack[];state?:State}){
     for(const entry of state?.ratingHistory??[])for(const [id,change] of Object.entries(entry.changes))settled.set(id,change.after)
     for(const pack of packs)for(const club of Object.values(pack.clubs)){
       if(club.placeholder)continue
-      const rating=settled.get(club.id)??(state?undefined:calibratedRating(club.id,pack.start,currentEloPolicy))??club.simulationElo??club.elo??club.estimate??pack.estimates?.[club.id]
+      const rating=settled.get(club.id)??(state?undefined:calibratedRating(club.id,pack.start,eloPolicy))??club.simulationElo??club.elo??club.estimate??pack.estimates?.[club.id]
       clubs.set(club.id,{id:club.id,name:club.name,association:club.association,rating})
     }
     if(state){
@@ -26,7 +26,7 @@ export function DeveloperElo({packs,state}:{packs:Pack[];state?:State}){
         clubs.set(club.id,{id:club.id,name:club.name,association:club.association,rating:settled.get(club.id)??club.simulationElo??club.elo??club.estimate??clubs.get(club.id)?.rating})
     }
     return [...clubs.values()].sort((a,b)=>(b.rating??-1)-(a.rating??-1)||a.name.localeCompare(b.name))
-  },[open,packs,state])
+  },[open,packs,state,eloPolicy])
   const filtered=rows.filter(row=>[row.name,row.id,row.association].some(value=>value.toLowerCase().includes(query.toLowerCase())))
   return <section className="fm-panel p-3">
     <button className="fm-btn" aria-expanded={open} onClick={()=>setOpen(!open)}>Developer mode: Club Elo inspector</button>

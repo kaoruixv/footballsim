@@ -53,9 +53,18 @@ try{
     assert.deepEqual(reports[0],reports[1])
     console.log(start,code,reports[0].length,'matched reports')
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json')))
-    const args=['Scoring',start,packs,settings,seed,saves.currentEloPolicy]
+    // Fixed v6 baseline for golden hashes captured before Elo v7.
+    const args=['Scoring',start,packs,settings,seed,'half-year-v6']
     const preview=saves.create(...args)
-    assert.equal(preview.scoringPolicy,'club-goals-v4')
+    assert.equal(preview.scoringPolicy,'club-goals-v5')
+    const newPreview=copy(preview)
+    assert.equal(newPreview.domesticPolicy,'selective-v9')
+    const newSave=saves.change(saves.branch(newPreview,'New rules'),begin)
+    assert.equal(state(newSave).options.domesticPolicy,'selective-v9')
+    saves.validate(copy(newSave))
+    // These previews predate the domestic policy marker.
+    delete preview.domesticPolicy
+    const v4={...copy(preview),scoringPolicy:'club-goals-v4'}
     const v3={...copy(preview),scoringPolicy:'club-goals-v3'}
     const v2={...copy(preview),scoringPolicy:'club-goals-v2'}
     const v1={...copy(preview),scoringPolicy:'club-goals-v1'}
@@ -66,13 +75,13 @@ try{
     const middle=start==='2026-01-01'?'2026-03-31':'2026-10-31'
     const end=start==='2026-01-01'?'2026-06-30':'2026-12-31'
     const editions=[]
-    for(const initial of [legacy,v1,v2,v3,preview]){
+    for(const initial of [legacy,v1,v2,v3,v4,preview]){
       const policy=initial.scoringPolicy
       saves.validate(initial)
       const t=saves.change(saves.branch(copy(initial),'New branch'),begin)
       const base=state(t)
       assert.equal(base.options.scoringPolicy,policy)
-      assert.equal(base.options.domesticPolicy,policy==='club-goals-v4'?'selective-v3':'background-v1')
+      assert.equal(base.options.domesticPolicy,policy==='club-goals-v5'?'selective-v4':policy==='club-goals-v4'?'selective-v3':'background-v1')
       assert.equal(homeEdge(base.options),!policy?60:policy===v1.scoringPolicy?40:45)
       assert.equal(base.version.includes(policy??'club-goals-'),!!policy)
       assert.equal(base.version,versionFor(base.options))

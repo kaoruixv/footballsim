@@ -1,4 +1,4 @@
-import {federationPolicy} from './federations'
+import {revisedFederations,federationPolicy} from './federations'
 import type { Club, Options, Edition } from './types'
 import type { Calendar } from './calendar'
 
@@ -9,7 +9,7 @@ const ceilings:Record<string,number> = {
   GER:3, ESP:2, ITA:2, POR:2, AUT:2, BEL:2, NED:2, CZE:2,
   FRA:4, BUL:2, CRO:2, GRE:2, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2,
 }
-export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'
+export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||options.eloPolicy==='half-year-v8'
 const brand:Record<string,string> = {
   'KF Vllaznia Shkodër B':'KF Vllaznia','FC Dinamo City Tiranë B':'FC Dinamo City',
   'Ararat-2 (Yerevan)':'FC Ararat Yerevan','Pyunik Academy (Yerevan)':'FC Pyunik',
@@ -141,7 +141,7 @@ export function reserveOwner(cal:Calendar,id:string) {
 export const tierNumber=(code:string)=>Number(code.split('.')[1])
 export function reserveTierAllowed(c:Club,to:string,options?:Options) {
   if(!reserveTeam(c,options))return true
-  const limit=c.association==='KAZ'&&options?.domesticPolicy==='selective-v3'?2:
+  const limit=c.association==='KAZ'&&revisedFederations(options?.domesticPolicy)?2:
     c.association==='LVA'&&federationPolicy(options?.domesticPolicy)?2:ceilings[c.association]
   // Bulgarian tier-three reserve winners do not inherit the tier-two spot.
   // Greek B participation is separately licensed rather than a sporting promotion.

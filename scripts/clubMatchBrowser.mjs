@@ -23,7 +23,7 @@ try{
           return [timeline.scoringPolicy,timeline.snapshot.simulation?.state.options.scoringPolicy]
         }finally{db.close()}
       })
-      assert.deepEqual(policies,['club-goals-v4',started?'club-goals-v4':undefined])
+      assert.deepEqual(policies,['club-goals-v5',started?'club-goals-v5':undefined])
     }
     const centre=p.getByRole('dialog',{name:'Club match centre'})
     const watch=p.getByRole('dialog',{name:'Fixture playback'})
@@ -66,11 +66,18 @@ try{
       const league=await stats(watch)
       await click('Match report',watch)
       assert.deepEqual(await stats(centre),league)
+      await click('Overview',centre)
+      await centre.getByText(/Kickoff tactics and morale/).waitFor()
+      assert.equal(await centre.getByText(/Morale [−+0-9-]/).count(),2)
       await click('Lineups',centre);await centre.getByText('Lineups & player events').waitFor()
       await click('All events',centre);assert(await centre.locator('[data-event]').count()>0)
       await click('Edit result',centre)
-      await p.getByLabel('Home goals',{exact:true}).fill('5')
-      await p.getByLabel('Away goals',{exact:true}).fill('1')
+      const homeGoals=p.getByLabel('Home goals',{exact:true}),awayGoals=p.getByLabel('Away goals',{exact:true})
+      // A simulated 5–1 is possible; edit to a distinct score so the test
+      // always tests a committed correction, not the intentional no-op path.
+      const editedHome=await homeGoals.inputValue()==='5'&&await awayGoals.inputValue()==='1'?'6':'5'
+      await homeGoals.fill(editedHome)
+      await awayGoals.fill('1')
       await click('Save score');await saved(5)
       await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
       const totals=p.getByRole('table',{name:'Simulated team statistics'})
@@ -92,7 +99,7 @@ try{
       await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
       await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(7);await checkPolicy(true)
       await matches('ENG.1');await filter('edits');await open()
-      assert.equal(await centre.locator('.scores strong').innerText(),'5 – 1')
+      assert.equal(await centre.locator('.scores strong').innerText(),`${editedHome} – 1`)
       await stats(centre);await click('Close',centre)
       await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
       assert.equal(await totals.innerText(),edited)

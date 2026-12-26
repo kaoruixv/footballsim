@@ -1,3 +1,4 @@
+import {auditedPolicy} from './federations'
 import {editionKey, season, warning, type Calendar} from './calendar'
 import {standings} from './formats'
 import {check,randomFor,strength} from './match'
@@ -9,18 +10,18 @@ export type RatingAt=(club:Club,date:string)=>number
 
 // Exponential races sample without replacement. Each club has its own
 // stream so a licence exclusion never changes the order of the others.
-export function poolOrder(cal:Calendar,e:Edition,ids:string[],rating:RatingAt=strength){
+export function poolOrder(cal:Calendar,e:Edition,ids:string[],rating:RatingAt=strength,source=e.competition,stream=source){
   const year=parseInt(e.season)
   const asOf=year+(e.season.length===4?'-01-01':'-07-01')
   const previous=e.season.length===4?String(year-1):season(year-1)
   const down=new Set(cal.editions.filter(g=>g.season===previous).flatMap(g=>
-    g.movements.filter(m=>m.kind==='relegation'&&m.target===e.competition).map(m=>m.club)))
+    g.movements.filter(m=>m.kind==='relegation'&&m.target===source).map(m=>m.club)))
   return ids.map(id=>{
     const club=cal.clubs[id]
     // Opening Elo already includes development from prior settlements.
     // Clamp extreme gaps and expire the relegation bonus after one season.
     const weight=Math.exp(Math.max(-3,Math.min(3,(rating(club,asOf)-1450)/220)))*(down.has(id)?1.45:1)
-    const draw=randomFor(cal.input.seed,editionKey(e)+'/pool/'+id)()
+    const draw=randomFor(cal.input.seed,stream+'/'+e.season+'/pool/'+id)()
     return {id,key:-Math.log(1-draw)/weight}
   }).sort((a,b)=>a.key-b.key||a.id.localeCompare(b.id)).map(r=>r.id)
 }
@@ -50,6 +51,10 @@ export function poolPlaces(cal:Calendar,e:Edition,route:Promotion,fields:Map<str
   const eligible=e.table!.map(r=>r.club).filter(id=>
     promotable(cal,e,id,route.to,fields)&&
     (!reserveTeam(cal.clubs[id],cal.input.options)||reservePromotion(cal,e,id,route.to,fields)))
+  if(e.competition==='NIR.2'&&auditedPolicy(cal.input.options.domesticPolicy)){
+    e.promoted=eligible.includes(e.table![0].club)?[e.table![0].club]:[]
+    return e.table!.slice(1,6).map(r=>r.club).filter(id=>eligible.includes(id))
+  }
   const places=promotionPlaces(route)
   e.promoted=eligible.slice(0,places)
   check(e.promoted.length>=(route.expansion??0),'Insufficient eligible clubs for expansion')

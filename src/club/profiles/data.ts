@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 export type GroundLink={venue:string;from?:string;until?:string;kind:'home'|'shared'|'temporary'|'former'};
 export type Ground={name:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string;source:string};
 export type Profile={id:string;name:string;association:string;crest?:'png'|'svg';founded?:number;city?:string;groundObservation?:string;
-  identitySource?:{url:string;path:string;kind:string};providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
+  identitySource?:{url:string;path:string;kind:string};identityEvidence?:{field:'founded'|'city';url:string;path:string}[];providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
 export type ProfileData={profile?:Profile;venues:Record<string,Ground>};
 async function read<T>(path:string,signal:AbortSignal):Promise<T>{
   const res=await fetch(import.meta.env.BASE_URL+'club-profiles/'+path,{signal});
