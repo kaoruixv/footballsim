@@ -80,8 +80,8 @@ try {
       if(fullScope){
         await page.getByText(/^246 of 246 competitions/).waitFor();
         await click('Filters');
-        await click(/^Add playable competitions \(238\)/);
-        await page.getByRole('heading',{name:'Selected competitions · 238',exact:true}).waitFor();
+        await click(/^Add playable competitions \(243\)/);
+        await page.getByRole('heading',{name:'Selected competitions · 243',exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
         await click(/^Add ENG.1 /);
@@ -107,7 +107,7 @@ try {
         assert.equal(initial.database,release.version);
         assert.equal(initial.start,'2026-07-01');
         assert.equal(initial.nationalYear,2027);
-        assert.equal(initial.competitions,238);
+        assert.equal(initial.competitions,243);
         assert.equal(initial.fabricated,0);
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
@@ -185,7 +185,7 @@ try {
         assert.equal(resumed.date,'2027-04-01');
         assert.equal(resumed.database,release.version);
         assert.equal(resumed.nationalYear,2027);
-        assert.equal(resumed.competitions,238);
+        assert.equal(resumed.competitions,243);
         assert.equal(Object.keys(resumed.uefa).length,3);
         assert.equal(resumed.fabricated,0);
       }
@@ -241,7 +241,7 @@ try {
       assert.equal(await page.getByRole('button',{name:/^January combined test/}).count(),0);
       if(!fullScope)await checkCombinedWorker(page,name);
       assert.deepEqual(errors,[]);
-      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 238 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
+      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 243 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
     } finally {await context.close();}
   }
 } finally {

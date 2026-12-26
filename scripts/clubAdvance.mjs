@@ -110,7 +110,7 @@ try{
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen={'UEFA.cl':'background'}
-    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start)},seed)
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,policy==='half-year-v6')},seed)
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
     console.log(start,policy,seed,pools,'database-only')

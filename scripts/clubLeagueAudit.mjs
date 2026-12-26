@@ -5,15 +5,16 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {resolveSelection,uefaBundle}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {sharedRoute}=await server.ssrLoadModule('/src/engine/club/federations.ts')
   const {defaultDomesticVersion,leagueRulesFor}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const reserves=JSON.parse(await readFile('CLUB-RESERVE-CATALOGUE.json'))
-  const rows=['start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_groups,reserves,unresolved_parents,eligible_by_ceiling,provisional']
+  const rows=['start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_groups,reserves,unresolved_parents,absent_parents,eligible_by_ceiling,provisional']
   for(const start of ['2026-01-01','2026-07-01']){
     const root='club-data/c0-18/'+start+'/'
     const {competitions,associations}=JSON.parse(await readFile(root+'index.json'))
     const leagues=competitions.filter(p=>p.tier!==null)
-    const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+    const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v2'})
     const linked=resolveSelection({'UEFA.cl':'background'},start)
     for(const code of uefaBundle)assert.deepEqual(resolveSelection({[code]:'background'},start),linked)
     assert.deepEqual(resolveSelection(linked,start),linked)
@@ -26,7 +27,7 @@ try{
       if(!field.length){
         assert.equal(host,'LIE')
         assert(linked['LIE.Cup'])
-        rows.push([start,host,'Swiss pyramid',0,'cup only','none','','LIE.Cup','','',0,0,0,''].join(','))
+        rows.push([start,host,'Swiss pyramid',0,'cup only','none','','LIE.Cup','','',0,0,0,0,''].join(','))
       }
       for(const {competition:code,tier,teams:size} of field.sort((a,b)=>a.competition.localeCompare(b.competition,'en'))){
         const rule=rules[code]
@@ -46,8 +47,8 @@ try{
         for(const team of teamsHere){
           const club=Object.values(p.clubs).find(c=>c.name===team.name)
           assert(club)
-          assert(!reserveTierAllowed(club,host+'.1'))
-          if(to&&team.owner&&reserveTierAllowed(club,to))ceiling++
+          assert(!reserveTierAllowed(club,host+'.1',{domesticPolicy:'selective-v2'}))
+          if((to||sharedRoute(code))&&team.owner&&!team.parentAbsent&&reserveTierAllowed(club,to??sharedRoute(code),{domesticPolicy:'selective-v2'}))ceiling++
         }
         const loaded=resolveSelection({[code]:'detailed'},start)
         assert.equal(loaded[code],'detailed')
@@ -66,12 +67,12 @@ try{
           for(const other of same.filter(g=>rules[g.competition]))
             assert.equal(linked[other.competition],linked[code],code)
         }
-        const special=/^ENG\.[78]\./.test(code)?'NLS':code==='NED.3'?'reserve only':code.startsWith('LVA.4.')?'zone finals':undefined
+        const special=sharedRoute(code)??(/^ENG\.[78]\./.test(code)?'NLS':code==='NED.3'?'reserve only':code.startsWith('LVA.4.')?'zone finals':undefined)
         const route=to??special??(tier===1?'top':rule?'closed':'records only')
         const format=!rule?'records only':rule.split?'split '+rule.split.sizes.join('/'):rule.championship??'league'
         rows.push([start,host,code,size,linked[code]??'records only',format,[rule?.split?.carry].flat().join('/'),route,
           rule?.promotion?.combined??rule?.interzone??(group?'regional':''),same.length,teamsHere.length,
-          teamsHere.filter(t=>!t.owner).length,ceiling,rule?.provisional?'yes':''].join(','))
+          teamsHere.filter(t=>!t.owner).length,teamsHere.filter(t=>t.parentAbsent).length,ceiling,rule?.provisional?'yes':''].join(','))
       }
     }
     console.log(start,{associations:55,leagues:leagues.length,regional,recordsOnly:missing,reserves:teams})

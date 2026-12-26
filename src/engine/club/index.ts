@@ -1,3 +1,4 @@
+import {federationRules} from './federations'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
@@ -48,7 +49,7 @@ export function versionFor(options: Options) {
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  check(options.domesticPolicy===undefined||['background-v1','selective-v1'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -62,7 +63,9 @@ export function versionFor(options: Options) {
 export function leagueRulesFor(start: Start, year: number, options: Options) {
   const c45 = (options.domesticVersion ?? 0) >= 3
   const c4 = c45 || options.domesticVersion === 2
-  const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}), ...options.leagues }
+  const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}) }
+  if(options.domesticPolicy==='selective-v2')federationRules(rules,start,year)
+  Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
     const override = c45 ? options.regulations?.[code+'/'+label]?.league : undefined
@@ -145,7 +148,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   const codes = unique(packs.map(p => p.competition), 'competition list')
   const cal = new Calendar({ ...input, packs },play,finish)
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
-  if(options.domesticPolicy==='selective-v1'){
+  if(options.domesticPolicy?.startsWith('selective-')){
     check(!continental.length||continental.length===3&&options.uefaPolicy,'Select the complete linked UEFA bundle')
     for(const p of packs)if(p.tier&&settings[p.competition]!=='database-only'){
       for(const upper of packs)if(upper.tier&&upper.tier<=p.tier&&upper.competition.slice(0,4)===p.competition.slice(0,4))
@@ -183,7 +186,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     const rule = opening[p.competition] ?? cupRule(p.competition)
     if (!rule && !continental.includes(p) && !domestic.includes(p)) {
       const e = cal.open(p.competition, p.title, p.season, Object.keys(p.clubs), p)
-      if(options.domesticPolicy==='selective-v1')e.deferred=true
+      if(options.domesticPolicy?.startsWith('selective-'))e.deferred=true
       warning(e, 'No competition definition. Historical records only.')
     } else {
       check(p.season === (rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
@@ -193,6 +196,15 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
   for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
     const rules = rulesFor(y)
+    if(options.domesticPolicy==='selective-v2'&&start==='2026-01-01'&&y>=2026&&fields.has('ALB.1')){
+      const pyramid=['ALB.1','ALB.2','ALB.3.a','ALB.3.b','ALB.4.a','ALB.4.b']
+      if(!pyramid.every(code=>fields.has(code)&&settings[code]!=='database-only')||
+          (y>=2027&&fields.get('ALB.1')!.length!==12)){
+        // Partial API selections cannot fund the transition.
+        const fallback=domesticRules(start,y,true,true)
+        for(const code of pyramid)rules[code]=fallback[code]
+      }
+    }
     if (c4 && start==='2026-01-01' && y>=2026 && fields.get('BEL.1')?.length!==18) {
       // The expansion needs both fields. A closed boundary cannot create two clubs.
       rules['BEL.1'].size=16

@@ -1,0 +1,72 @@
+import type {LeagueRule, Promotion, Start} from './types'
+
+// Dated pack overlays. Keep the catalogue used by prior engines immutable.
+// See R3-FEDERATIONS.md for the sporting rules and licensing boundaries.
+export function federationRules(rules:Record<string,LeagueRule>,start:Start,year:number) {
+  const january=start==='2026-01-01'
+  function add(code:string,size:number,format:Partial<LeagueRule>={}){
+    const host=code.split('.')[0]
+    rules[code]={calendar:rules[host+'.1'].calendar,size,provisional:true,order:rules[host+'.1'].order,...format}
+  }
+  function link(code:string,to:string,automatic=1,other:Partial<Promotion>={}){
+    if(rules[code]&&rules[to]) rules[code]={...rules[code],promotion:{to,automatic,...other}}
+  }
+  if(year>=2026){
+    // FSHF transition. Only January has the lower pyramid to supply
+    // two additional top-flight places without leaving vacancies.
+    const expanded=january&&year>=2027
+    add('ALB.1',expanded?12:10,{legs:expanded?2:3,
+      split:{sizes:expanded?[6,6]:[6,4],legs:expanded?2:[2,3],carry:'half'}})
+    if(year>=2027)Object.assign(rules['ALB.2'],{legs:2,split:{sizes:[6,6],legs:2,carry:'half'}})
+    link('ALB.2','ALB.1',2,{playoff:4,semiLegs:1,challenge:true,challengeLegs:1,
+      ...(january&&year===2026?{expansion:2}:{})})
+  }
+  add('EST.5.nw',13,{closes:'10-25'})
+  for(const [zone,n] of [['ne',10],['sw',9]] as const)
+    add('KAZ.3.'+zone,n,{legs:3,interzone:zone==='ne'?'KAZ.3.sw':'KAZ.3.ne'})
+  for(const g of ['a','b']){
+    if(january){
+      add('ALB.4.'+g,year<=2026?9:g==='a'?7:8)
+      if(year>=2027&&g==='a')rules['ALB.3.a'].size=12
+      link('ALB.3.'+g,'ALB.2',year===2026?2:1,{playoff:4,semiLegs:1,challenge:true,challengeLegs:1,
+        ...(year===2026?{expansion:1}:{})})
+      add('GRE.2.'+g,10,{split:{sizes:[4,6],legs:2,carry:'half'}})
+      link('GRE.2.'+g,'GRE.1')
+    }
+    add('MDA.2.'+g,!january&&g==='b'?5:6,{legs:3,closes:'02-10'})
+    link('MDA.2.'+g,'MDA.1',0,{combined:'moldova'})
+    link('CZE.3.'+g,'CZE.2',0,{combined:'regionalTie'})
+    link('NED.4.'+g,'NED.3',1,{combined:'dutch'})
+    link('POR.3.'+g,'POR.2',0,{combined:'portugal'})
+    link('LVA.3.'+g,'LVA.2',0,{combined:'latvia'})
+    if(rules['POR.3.'+g])rules['POR.3.'+g].closes='01-31'
+  }
+  link('LTU.3','LTU.2',3)
+  for(const zone of ['nw','se'])link('EST.5.'+zone,'EST.4',1,{combined:'estonia'})
+  link('EST.4','EST.3',2,{challenge:true})
+  link('CYP.2','CYP.1',3)
+  link('CYP.3','CYP.2',3)
+  link('CZE.3.msfl','CZE.2')
+  link('FRO.3','FRO.2',1,{challengeLegs:1})
+  for(const code of Object.keys(rules)){
+    if(code.startsWith('SVN.3.'))link(code,'SVN.2')
+    if(code.startsWith('AUT.3.'))link(code,'AUT.2')
+    if(code.startsWith('FRA.4.'))link(code,'FRA.3')
+    if(code.startsWith('SVK.3.'))link(code,'SVK.2')
+    if(code.startsWith('BIH.3.rs-'))link(code,'BIH.2.rs')
+    if(code.startsWith('BIH.3.fbih-'))link(code,'BIH.2.fbih')
+    if(code.startsWith('HUN.3.'))link(code,'HUN.2',0,{combined:'hungary'})
+    if(code.startsWith('SUI.4.'))link(code,'SUI.3',0,{combined:'swiss'})
+    if(code.startsWith('POL.4.'))link(code,'POL.3',1,{combined:'poland'})
+    if(january&&code.startsWith('SCO.5.'))link(code,'SCO.4',0,{combined:'scotland'})
+  }
+
+}
+
+// Multiple destinations need the complete set of groups on both sides.
+export function sharedRoute(code:string){
+  if(code.startsWith('ESP.4.'))return 'ESP.3'
+  if(code.startsWith('ITA.4.'))return 'ITA.3'
+  if(code.startsWith('ALB.4.'))return 'ALB.3'
+  if(code.startsWith('MDA.3.'))return 'MDA.2'
+}

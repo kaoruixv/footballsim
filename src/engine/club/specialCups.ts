@@ -92,7 +92,7 @@ function leagueCup(cal:Calendar,e:Edition,year:number,current:Editions,previous:
   const byes=july ? named(cal,spfl,['Celtic','Heart of Midlothian','Rangers FC','Motherwell','Hibernian']) :
     [...new Set([...known,...table(previous.get('SCO.1')).filter(id=>spfl.includes(id))])].slice(0,5)
   if (!july) warning(e,'Projected group pots and pyramid invitations. Five European byes modelled.')
-  const invitees=[...spfl.filter(id=>!byes.includes(id)),...pyramid.slice(0,3)]
+  const invitees=[...spfl.filter(id=>!byes.includes(id)),...pyramid.filter(id=>cal.input.options.domesticPolicy!=='selective-v2'||!spfl.includes(id)).slice(0,3)]
   if (byes.length!==5 || invitees.length!==40) {
     e.deferred=true
     warning(e,'Linked SPFL and pyramid entrants required.')
