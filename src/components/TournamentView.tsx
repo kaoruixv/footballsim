@@ -575,6 +575,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   const [selectedGuests, setSelectedGuests] = useState<string[]>([]);
   const [guestToAdd, setGuestToAdd] = useState<string>('');
   const [skipHistoricalYear, setSkipHistoricalYear] = useState<number>();
+  // Several editions can change together. Only the last requested notice
+  // (the selected competition when eligible) should own a modal.
+  const [formatNotice, setFormatNotice] = useState<string | null>(null);
   const [launchChoices, setLaunchChoices] = useState<Record<string, DrawMode>>({});
   const [inlineVote, setInlineVote] = useState<HostVoteResult | null>(null);
   const [withQualifications, setWithQualifications] = useState<boolean>(true);
@@ -921,6 +924,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const rulesPicker = (type:CompetitionType, year:number, fallback:DrawMode, autoOpen=false) =>
       type !== 'CUSTOM' && !(type === 'WORLD_CUP' && year === 1930) &&
       <CompetitionFormatNotice key={type+year} type={type} year={year} state={state} fallback={fallback}
+        activeNotice={formatNotice} setActiveNotice={setFormatNotice}
         autoOpen={autoOpen&&!state.forward&&!(type==='COPA_AMERICA'&&year===1959)} onChoose={mode=>{
           saveFormat(type,year,mode);
           setLaunchChoices(prev => {
