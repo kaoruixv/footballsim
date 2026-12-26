@@ -186,3 +186,24 @@ Each cell lists **observed / v2 / v3**. Shares are percentages. Counts are real 
 The remaining home-win gap varies by season. In the later 2023 subset v2 was already close (42.53% against 42.44%), and v3 rose to 42.90%. Across the seven later samples, v3 still underproduces draws and overproduces margins of three or more (15.96% against 15.04%). For the 2021–23 later samples the mean overshoots by 0.046. No general increase in home advantage or intensity.
 
 Summer check from Estonia's four III liiga regional standings, using the W/D/L and GF/GA fields in each archived table. Wins equal losses and goals for equal goals against per group. Summed goals divided by matches gave [2021](https://en.wikipedia.org/w/index.php?oldid=1385351164#III_liiga) 2,492/463, [2022](https://en.wikipedia.org/w/index.php?oldid=1387109875#III_liiga) 2,641/484 and [2023](https://en.wikipedia.org/w/index.php?oldid=1377390985#III_liiga) 2,276/422. A standalone 5.40 tier-five prior missed [2024](https://en.wikipedia.org/w/index.php?oldid=1377982766#III_liiga) (2,152/420 = 5.124) by more than the existing 4.95. Keep the pooled fallback. These are aggregate checks only, with no inferred fixtures or identities.
+
+## Close league draws and winning margins
+
+Implementation `f6a7eb3c9c3e71fbd98063943dd8296936828cea`. Reproduce with `node scripts/clubScoringMargins.mjs /tmp/r4-independent-Matches.csv` using the [same pinned archive](https://github.com/xgabora/Club-Football-Match-Data/blob/25882a58a736daf7ece3781940eac17ae1117a66/data/Matches.csv) and checks above. The shared loader also excludes the unscored Greek entry on 10 May 2015. No raw data enters the game.
+
+**Diagnosis.** In the seven v3 seasons, 11,737 tier 1–2 winter fixtures with a raw rating difference of at most 100 had too few draws (27.60% vs 28.90%) and too many wins by at least three (12.45% vs 11.33%). Away wins by three or more accounted for 0.93 percentage points of the excess. Across the other 8,038 fixtures draws were already high (22.33% vs 21.29%). The Dixon–Coles low-score adjustment cannot directly correct large margins. Lowering away scoring would compound the 2026 scoring shortfall.
+
+**New saves.** In regular, non-neutral winter league matches in those two tiers within 100 points, v4 subtracts 0.06 from each team's regulation intensity before Dixon–Coles sampling, then adds one shared Poisson count of mean 0.06 to both scores. This preserves each expected rate before numerical safeguards and reduces margin variance. The conservative value limits the increase in scoreless draws seen at larger trial values. Keep v3 rates, xG, home advantage and favourite adjustment. Skip ties, deciders, explicit home advantage, fixed scores and intensities below 0.11. Outside scope, the same inputs must reproduce v3 scores exactly. Later tournament paths may diverge on new saves.
+
+**Independent checks.** Use both pre-match ratings, chaos 55 and 24 paired seeds per fixture. Development uses 3400–3423. Confirmation uses 4400–4423 on the later portion of four unused seasons starting 2011–14 with pre-January results, and separately July–December 2024 with no local results. Each cell lists **observed / v3 / v4**. Shares are percentages. Counts are real matches. The pooled row combines only the first two rows.
+
+| Sample | Draws | Margin ≥3 | Goals/game | Home wins |
+|---|---:|---:|---:|---:|
+| 2011–14 starts, 7,007 close | 28.47 / 27.41 / 28.05 | 11.80 / 12.54 / 11.76 | 2.535 / 2.625 / 2.627 | 44.78 / 41.92 / 41.63 |
+| 2024 start, 1,434 close | 30.54 / 26.50 / 27.76 | 11.44 / 13.33 / 12.46 | 2.581 / 2.714 / 2.712 | 43.24 / 42.27 / 41.80 |
+| Independent pooled, 8,441 | 28.82 / 27.26 / 28.00 | 11.74 / 12.67 / 11.88 | 2.543 / 2.640 / 2.642 | 44.52 / 41.98 / 41.66 |
+| Seven v3 seasons, 19,775 winter tiers 1–2 | 25.81 / 25.46 / 25.91 | 14.96 / 15.87 / 15.41 | 2.678 / 2.689 / 2.688 | 44.72 / 42.51 / 42.38 |
+| 2026 replay, 1,758 close | 28.16 / 27.61 / 28.47 | 12.06 / 12.57 / 11.68 | 2.668 / 2.630 / 2.627 | 42.49 / 42.08 / 41.82 |
+| 2026 replay, all 5,370 | 24.32 / 24.74 / 25.02 | 17.75 / 16.99 / 16.70 | 2.995 / 2.879 / 2.879 | 44.43 / 43.13 / 43.04 |
+
+Pooled residual standard errors clustered by 92 league-seasons are 0.51 points for v4 draws and 0.47 for large margins. Results vary by season. The 2011 start worsened on both measures and the four-season top tier overshot draws. Home wins slipped 0.32 points in the independent pool. In the earlier 2026 comparison, both targeted rates got closer within scope but moved farther away across all competitions. Monitor home wins and draws on further recent data before widening the rule.
