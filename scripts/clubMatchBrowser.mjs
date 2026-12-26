@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import {preview} from 'vite'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
+let browser
+try{
+  browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
+  for(const width of [360,1280]){
+    const context=await browser.newContext({viewport:{width,height:820},hasTouch:width<500,isMobile:width<500})
+    const p=await context.newPage(),errors=[]
+    p.setDefaultTimeout(15000)
+    p.on('pageerror',e=>errors.push(e.message))
+    await p.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort())
+    const button=(name,root=p)=>root.getByRole('button',{name,exact:typeof name==='string'}).first()
+    const click=(name,root)=>button(name,root).click()
+    const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:45000})
+    const centre=p.getByRole('dialog',{name:'Club match centre'})
+    const watch=p.getByRole('dialog',{name:'Fixture playback'})
+    const fits=async root=>{
+      assert(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1),width+'px overflow')
+    }
+    const matches=async code=>{
+      await p.getByLabel('Competition',{exact:true}).selectOption(code)
+      await click('Matches',p.getByRole('navigation',{name:'Competition views'}))
+    }
+    const filter=value=>p.getByLabel('Match filter').selectOption(value)
+    const open=async()=>{await p.locator('.club-fixture-tile').first().click();await centre.waitFor()}
+    const stats=async root=>{
+      if(await button('Stats',root).isVisible())await click('Stats',root)
+      const rows=root.locator('.comparison')
+      await rows.nth(6).waitFor()
+      await fits(root)
+      return rows.allTextContents()
+    }
+    try{
+      await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/')
+      await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
+      for(const [query,code] of [['Arsenal','ENG.1'],['FA Cup','ENG.FA']]){
+        await p.getByLabel('Search competitions').fill(query)
+        await click(new RegExp('^Add '+code+' '))
+      }
+      await p.getByLabel('Timeline name').fill('Match QA')
+      await click('Create club timeline');await saved(1)
+      await matches('ENG.1')
+      await p.getByLabel('Premier League simulation level').selectOption('detailed');await saved(2)
+      await click('Start simulation');await saved(3)
+      await matches('ENG.1');await filter('upcoming');await open()
+      await click('Watch Simulation',centre);await watch.waitFor();await saved(4)
+      await click('Pause',watch)
+      await click('1×',watch);await button('2×',watch).waitFor()
+      if(await button('Stats',watch).isVisible())await click('Stats',watch)
+      await watch.locator('.comparison').first().waitFor()
+      await click('Highlights',watch);await click('Next highlight',watch);await click('Resume',watch)
+      await click('Skip to result',watch)
+      const league=await stats(watch)
+      await click('Match report',watch)
+      assert.deepEqual(await stats(centre),league)
+      await click('Lineups',centre);await centre.getByText('Lineups & player events').waitFor()
+      await click('All events',centre);assert(await centre.locator('[data-event]').count()>0)
+      await click('Edit result',centre)
+      await p.getByLabel('Home goals',{exact:true}).fill('5')
+      await p.getByLabel('Away goals',{exact:true}).fill('1')
+      await click('Save score');await saved(5)
+      await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
+      const totals=p.getByRole('table',{name:'Simulated team statistics'})
+      await totals.waitFor();assert.equal(await totals.locator('tbody tr').count(),2)
+      const edited=await totals.innerText()
+      await matches('ENG.FA');await filter('upcoming');await open()
+      await click('Watch Simulation',centre);await watch.waitFor();await saved(6)
+      await click('Skip to result',watch);await stats(watch);await click('Match report',watch)
+      await click('Edit result',centre)
+      for(const side of ['Home','Away'])await p.getByLabel(side+' goals',{exact:true}).fill('2')
+      await p.getByRole('checkbox',{name:/After extra time/}).check()
+      for(const side of ['Home','Away'])await p.getByLabel(side+' goals at 90 minutes').fill('1')
+      await p.getByLabel('Home goals at 90 minutes').fill('3')
+      await click('Save score');await p.getByText(/The tie must be level/).waitFor()
+      await p.getByLabel('Home goals at 90 minutes').fill('1')
+      await p.getByLabel('Home shootout goals').fill('4')
+      await p.getByLabel('Away shootout goals').fill('3')
+      await click('Save score');await saved(7)
+      await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
+      await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(7)
+      await matches('ENG.1');await filter('edits');await open()
+      assert.equal(await centre.locator('.scores strong').innerText(),'5 – 1')
+      await stats(centre);await click('Close',centre)
+      await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
+      assert.equal(await totals.innerText(),edited)
+      await matches('ENG.FA');await filter('edits');await open()
+      await centre.getByText('Pen. 4–3').waitFor()
+      const cup=await stats(centre)
+      await click('Watch replay',centre);await click('Skip to result',watch)
+      await watch.getByText('After extra time',{exact:true}).waitFor()
+      await watch.getByText('Pen. 4–3').waitFor()
+      assert(await watch.locator('[data-event=shootout]').count()>=7)
+      assert.deepEqual(await stats(watch),cup)
+      assert.deepEqual(errors,[])
+      console.log(width,'PASS · live controls, league, cup, AET, penalties, edit, reload and stats parity')
+    }catch(error){
+      console.error(width,errors,(await p.locator('body').innerText()).slice(-550))
+      throw error
+    }finally{await context.close()}
+  }
+}finally{await browser?.close();await server.close()}

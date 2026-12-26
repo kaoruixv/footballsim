@@ -11,6 +11,13 @@ export function cardPoints(cards:Card[],id:string) {
   return cards.filter(c=>c.teamId===id).reduce((n,c)=>n+(c.type==='YELLOW'?1:c.secondYellow?2:3),0)
 }
 
+export function teamDiscipline(seed:number,key:string,id:string) {
+  const roll=randomFor(seed,key+'/discipline/'+id)
+  let yellow=0
+  for(let i=0;i<10;i++) if(roll()<.2) yellow++
+  return {yellow,red:Number(roll()<.04)}
+}
+
 export function discipline(cal:Calendar,e:Edition,phase:Fixture[],field:string[],override?:Record<string,number>) {
   if(override) {
     check(field.every(id=>Number.isSafeInteger(override[id]) && override[id]>=0),'Incomplete disciplinary totals')
@@ -23,10 +30,8 @@ export function discipline(cal:Calendar,e:Edition,phase:Fixture[],field:string[]
     for(const id of [f.home,f.away]) {
       if(f.players?.cards) totals[id]+=cardPoints(f.players.cards,id)
       else {
-        // Separate from the score stream and independent of display detail.
-        const roll=randomFor(cal.input.seed,editionKey(e)+'/'+f.id+'/discipline/'+id)
-        for(let i=0;i<10;i++) if(roll()<.2) totals[id]++
-        if(roll()<.04) totals[id]+=3
+        const {yellow,red}=teamDiscipline(cal.input.seed,editionKey(e)+'/'+f.id,id)
+        totals[id]+=yellow+3*red
       }
     }
   }

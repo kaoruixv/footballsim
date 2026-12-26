@@ -235,7 +235,7 @@ export function MatchSheets({report,names}:{report:PlayerReport;names:Record<str
           {apps.map(a=><p className="border-t border-line py-1" key={a.playerId}>
             {a.role} · {a.name}{a.generated?' (generated)':''}{a.playerId===sheet?.captain?' (C)':''} · {a.on}–{a.off??report.duration}′
             {a.playerId===report.award?' · Player of the match':''}</p>)}
-          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ Goal · {g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}{g.assistName?' · Assist '+g.assistName:''}</p>)}
+          {report.goals?.filter(g=>g.teamId===id).map((g,i)=><p key={i}>{g.minute}′ {g.isPenalty?'Penalty goal':'Goal'} · {g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}{g.assistName?' · Assist '+g.assistName:''}</p>)}
           {report.cards?.filter(c=>c.teamId===id).map((c,i)=><p key={i}>{c.minute}′ {c.type} · {c.playerName}</p>)}
           {report.incidents?.filter(e=>e.teamId===id&&['injury','substitution'].includes(e.kind)).map((e,i)=>
             <p key={i}>{e.minute}′ {e.kind} · {e.player}{e.replacement?' → '+e.replacement:''}</p>)}

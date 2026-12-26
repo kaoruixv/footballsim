@@ -3,6 +3,7 @@ import {dateDay} from '../management'
 import {possessionShift} from '../management'
 import { sampleDixonColesScores, samplePoisson } from '../goalSampling'
 import { estimatedXg, formNoise, possession, scoringShare } from '../metrics'
+import { shootoutFinished } from '../shootout'
 import { scoreLimit } from '../resultRules'
 import type { Club, Fixture, MatchOptions, Score } from './types'
 
@@ -38,19 +39,14 @@ export function strength(club: Club) {
   return value!
 }
 
-function shootout(random: () => number): [number, number] {
-  let h = 0, a = 0
-  for (let i = 1; i <= 5; i++) {
-    h += Number(random() < .76)
-    if (h - a > 6 - i || a - h > 5 - i) break
-    a += Number(random() < .76)
-    if (Math.abs(h - a) > 5 - i) break
+export function shootout(random: () => number, trace?:boolean[]): [number, number] {
+  const scores:[number,number]=[0,0]
+  for(let i=0;;i++){
+    const scored=random()<.76
+    trace?.push(scored)
+    scores[i%2]+=Number(scored)
+    if(shootoutFinished(i+1,scores[0],scores[1]))return scores
   }
-  while (h === a) {
-    h += Number(random() < .76)
-    a += Number(random() < .76)
-  }
-  return [h, a]
 }
 
 export function validateScore(score: Score) {
@@ -58,6 +54,29 @@ export function validateScore(score: Score) {
   check(score && valid(score.hg) && valid(score.ag), 'Invalid score')
   for (const p of [score.kicks, score.regulation]) if (p !== undefined)
     check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
+}
+
+type Sides=Pick<Fixture,'home'|'away'|'neutral'|'tie'>
+export function matchRates(f:Sides,home:number,away:number,seed:number,key:string,
+  {homeAdvantage=60,chaos=35,goalRate=1}:MatchOptions){
+  const gap = home - away + (f.neutral ? 0 : homeAdvantage)
+  const random = randomFor(seed, key + '/score')
+  const share = scoringShare(gap, chaos, 1)
+  const total = 2.52 * goalRate * (f.tie ? .90 : .95) + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
+  const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
+  const base=[rate(share),rate(1-share)]
+  return {gap,base,random}
+}
+
+// The on-demand background view uses the same timing, possession and xG draws.
+export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:number,h:number,a:number,
+  players?:ReturnType<typeof clubPlayers>):NonNullable<Fixture['detail']>{
+    const roll = randomFor(seed, key + '/detail')
+    const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
+      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
+    }))).sort((a, b) => a.minute - b.minute)
+    const share=possession(gap,roll())+(players?possessionShift(players.sheets):0)
+    return { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
 }
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
@@ -69,12 +88,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     first.away === f.home && first.tie === f.tie, 'Invalid or unfinished first leg')
   // Reverse the first leg to the return venue. Away goals never break a modern club tie.
   const carry = first?.score ? first.score.ag - first.score.hg : 0
-  const gap = strength(clubs[f.home]) - strength(clubs[f.away]) + (f.neutral ? 0 : homeAdvantage)
-  const random = randomFor(seed, key + '/score')
-  const share = scoringShare(gap, chaos, 1)
-  const total = 2.52 * goalRate * (f.tie ? .90 : .95) + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
-  const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
-  const base=[rate(share),rate(1-share)]
+  const {gap,base,random}=matchRates(f,strength(clubs[f.home]),strength(clubs[f.away]),seed,key,options)
   const prepared=options.realRosters!==undefined
     ? ((detailed||preparation)&&f.date ? {...(preparation??{teams:{},day:dateDay(f.date),forms:{}}),extended:options.extendedShapes===true,adaptive:options.gridPolicy==='adaptive-v1',naturalOnly:options.naturalPositions===true,realRosters:options.realRosters}:undefined)
     : preparation
@@ -110,13 +124,9 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
   if (f.deciding) result.winner = margin > 0 ? f.home : f.away
   if (detailed || players) {
-    const roll = randomFor(seed, key + '/detail')
-    const goals = [score.hg, score.ag].flatMap((n, i) => Array.from({ length: n }, (_, j) => ({
-      club: i ? f.away : f.home, minute: j < (score.regulation?.[i] ?? n) ? players?.exposure.minute(i)??1 + Math.floor(90 * roll()) : 91 + Math.floor(30 * roll())
-    }))).sort((a, b) => a.minute - b.minute)
-    if(players)result.players=players.finish(goals,score.regulation?120:90)
-    const share=possession(gap,roll())+(players?possessionShift(players.sheets):0)
-    result.detail = { possession: Math.max(15,Math.min(85,share)), xg: [estimatedXg(score.hg, h, roll()), estimatedXg(score.ag, a, roll())], goals }
+    const detail=fixtureDetail(f,score,seed,key,gap,h,a,players)
+    if(players)result.players=players.finish(detail.goals,score.regulation?120:90)
+    result.detail=detail
   }
   return result
 }
