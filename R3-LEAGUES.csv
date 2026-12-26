@@ -243,7 +243,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,ALB,ALB.1,10,background,split 6/4,half,top,,1,0,0,0,0,yes
 2026-07-01,ALB,ALB.2,12,database-only,league,,ALB.1,,1,0,0,0,0,yes
 2026-07-01,AND,AND.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-07-01,AND,AND.2,7,records only,records only,,records only,,1,2,0,1,0,
+2026-07-01,AND,AND.2,7,database-only,league,,AND.1,,1,2,0,1,0,yes
 2026-07-01,ARM,ARM.1,12,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,ARM,ARM.2,14,records only,records only,,records only,,1,8,0,0,0,
 2026-07-01,AUT,AUT.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
