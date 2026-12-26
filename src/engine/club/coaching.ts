@@ -1,11 +1,10 @@
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
 import {ratingExpectation} from './seasonalElo'
-import {strength,homeEdge,currentScoringPolicy} from './match'
+import {strength,homeEdge,currentScoringPolicy,check,playMatch} from './match'
 import type {Command,Inputs,State,Fixture} from './types'
 import type {Coaching,ClubPlan} from './players'
 import {applyLoad,dateDay,validPlan,workload,type Form} from '../management'
-import {check,playMatch} from './match'
 
 function validateTeam(team:ClubPlan){
   check(validPlan(team.plan)&&Array.isArray(team.roster)&&team.roster.every(p=>
@@ -58,7 +57,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   check(!Array.isArray(oldFormation)&&typeof oldFormation==='object'&&
     Object.entries(oldFormation).every(([key,value])=>Object.hasOwn(old,key)&&value===1),'Invalid formation replay log')
   const alreadyPlayed=new Set<string>()
-  if(previous)for(const e of previous.editions)if(modern||input.settings[e.competition]==='detailed')for(const f of e.fixtures)
+  if(previous&&coach.enabled)for(const e of previous.editions)if(modern||input.settings[e.competition]==='detailed')for(const f of e.fixtures)
     if(f.score)alreadyPlayed.add(e.competition+'/'+e.season+'/'+f.id)
   for(const [id,team] of Object.entries(coach.teams)){
     validateTeam(team)
@@ -84,9 +83,12 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       else if(!plans||!Object.keys(plans).some(id=>id===f.home||id===f.away))return playMatch(...args)
       pending.set(key,{args,plans})
       const hit=cached.get(key)
-      if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date)return hit
+      // Teams can retain their fixture ID while moving to a different tie
+      // slot after a table settles. The two legs must carry the same draw.
+      if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date&&
+        hit.tie===f.tie&&hit.firstLeg===f.firstLeg)return hit
       // Only provisional. A fixed return score may require a different first leg.
-      return playMatch(f,args[1],args[2],key,args[4],detailed,args[6])
+      return playMatch(f,args[1],args[2],key,args[4],detailed,args[6],args[7])
     })
     // The dependency builder visits competitions separately. The replay
     // ledger must interleave them by kickoff date even after an edit.
@@ -129,7 +131,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       }
       const day=dateDay(f.date)
       const ids=[f.home,f.away]
-      const [competition,season]=key.split('/')
+      const [competition,season]=key.split('/',2)
       const morale:[number,number]=[0,0]
       if(modern)for(const [side,id] of ids.entries()){
         morale[side]=moraleAt(confidence.get(id),day)
@@ -137,9 +139,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         if(book)forms[id]=book.prepare(competition,season)
       }
       // A team without squad data still uses its tactical sheet at team level.
-      const named=options.realRosters!==undefined||Object.keys(teams).length>0
+      const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
       const result=playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
-        ...modern?{morale,teamOnly:!named}:{},
+        ...modern?{morale,teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
         legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
       cached.set(key,result)
       if(modern&&result.score){
@@ -171,10 +173,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
 export function clubHistory(state:State,id:string){
   const form:Form=Object.create(null)
   const fixtures=new Map<string,Fixture>()
-  const banService=state.options.suspensionPolicy==='played-fixture-v1'
   const modern=state.options.scoringPolicy===currentScoringPolicy
+  const banService=modern||state.options.suspensionPolicy==='played-fixture-v1'
   for(const e of state.editions)for(const f of e.fixtures)
-    if((f.players||(banService||modern)&&f.score&&serviceable(f,state.start))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
+    if((f.players||banService&&f.score&&serviceable(f,state.start))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
   const reports:NonNullable<Fixture["players"]>[]=[]
   if(modern){
     const book=new Availability(openingGames(state.packs,state.start))
@@ -185,10 +187,11 @@ export function clubHistory(state:State,id:string){
       if(f.players)reports.push(f.players)
     }
     const next=state.editions.flatMap(e=>e.fixtures.filter(f=>!f.score&&f.counts&&!f.historicalUnknown&&
-      (f.home===id||f.away===id)).map(f=>({date:f.date,competition:e.competition,season:e.season})))
+      (f.home===id||f.away===id)).map(f=>({date:f.date,competition:e.competition,season:e.season,stage:f.stage})))
       .sort((a,b)=>a.date.localeCompare(b.date)||a.competition.localeCompare(b.competition))[0]
     return {reports,form:book.prepare(next?.competition??'',next?.season),day:dateDay(next&&next.date>state.date?next.date:state.date),
-      suspensions:book.pending(),nextCompetition:next?.competition}
+      suspensions:book.pending(),nextCompetition:next?.competition,
+      warnings:next?book.warnings(next.competition,next.season,next.stage):[]}
   }
   let day=0
   for(const key of Object.keys(state.options.coaching?.log??{})){

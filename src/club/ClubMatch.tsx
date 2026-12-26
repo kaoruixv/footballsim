@@ -1,4 +1,4 @@
-import {styles} from '../engine/club/styles'
+import {styleName} from '../engine/club/styles'
 import {isRivalry} from '../engine/club/confidence'
 import {useMemo,useState} from 'react';
 import {X,Play} from 'lucide-react';
@@ -79,10 +79,8 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,play,blocked
         {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
           <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
           <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
-            const t=f.kickoff!.tactics[i],m=f.kickoff!.morale[i]
-            const label=Object.keys(styles).find(k=>Object.entries({...styles[k],...t}).every(([field,value])=>
-              (styles[k][field as keyof typeof t]??0)===(t[field as keyof typeof t]??0)))
-            return <p key={id}>{edition.clubs[id]?.name} · {label??'Custom'} · Morale {m>0?'+':''}{m.toFixed(1)}</p>
+            const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i]
+            return <p key={id}>{edition.clubs[id]?.name} · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}</p>
           })}</div>
           <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
         </section>}

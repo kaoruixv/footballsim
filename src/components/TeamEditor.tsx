@@ -1,4 +1,4 @@
-import {clubStyle,styles,startingPlan} from '../engine/club/styles'
+import {clubStyle,styles,startingPlan,styleName,preset} from '../engine/club/styles'
 import {useState} from 'react'
 import {Users,ChevronDown} from 'lucide-react'
 import type {ActivePlayer} from '../types'
@@ -32,11 +32,9 @@ export function TeamEditor({modernClub,id,name,roster,form,day,bans,reports,save
   const [page,show]=useState('Lineup')
   const [message,status]=useState('')
   function update(partial:TeamPlan){set({...plan,...partial});status('Unsaved changes')}
-  const starting=modernClub?startingPlan(id,plan).tactics!:plan.tactics??{}
+  const starting=modernClub?startingPlan(id,plan).tactics:plan.tactics??{}
   const stylePicker=modernClub&&<label>Playing style
-    <select className="fm-control" value={Object.keys(styles).find(k=>Object.keys(choices).every(field=>
-      (styles[k][field as keyof Tactics]??0)===(starting[field as keyof Tactics]??0)))??'Custom'}
-      onChange={e=>update({tactics:Object.fromEntries(Object.keys(choices).map(k=>[k,styles[e.target.value][k as keyof Tactics]??0]))})}>
+    <select className="fm-control" value={styleName(starting)} onChange={e=>update({tactics:preset(e.target.value)})}>
       {Object.keys(styles).map(k=><option key={k} value={k}>{k}{k===clubStyle(id)?' · Team default':''}</option>)}
       <option disabled value="Custom">Custom</option>
     </select>
@@ -45,7 +43,8 @@ export function TeamEditor({modernClub,id,name,roster,form,day,bans,reports,save
   const teamOnly=modernClub&&<div className="mt-2 grid gap-2">
     {stylePicker}
     <Instructions value={starting} set={tactics=>update({tactics})}/>
-    <button type="button" className="fm-btn" onClick={()=>save(true,{tactics:starting})}>Save team tactics</button>
+    <button type="button" className="fm-btn" onClick={()=>{save(true,{...plan,tactics:starting});status("Team tactics applied")}}>Save team tactics</button>
+    {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled)}}>Clear team plan</button>}
     <p role="status">{message}</p>
   </div>
   if(!resolved)return <section className="team-editor p-3 text-xs">
@@ -59,7 +58,7 @@ export function TeamEditor({modernClub,id,name,roster,form,day,bans,reports,save
     <strong>{name} · Incomplete squad</strong>
     <p>A starting XI requires an eligible goalkeeper and ten outfield players in a supported formation. Matches use team scores only until both sides can field an XI.</p>
     {plan.omitted?.length?<button type="button" className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
-    {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled)}}>Clear team plan</button>}
+    {!modernClub&&saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled)}}>Clear team plan</button>}
     {teamOnly}
   </section>
   const xi=ids(starters),reserves=ids(bench)

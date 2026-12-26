@@ -26,7 +26,7 @@ export type Fixture = Pairing & {
   seededClub?:string
   publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
-  kickoff?:{morale:[number,number]; tactics:import('../management').Tactics[]; rates:[number,number]}
+  kickoff?:{morale:[number,number]; plans:Pick<import('../management').TeamPlan,'formation'|'grid'|'switchAt'|'late'|'tactics'>[]; rates:[number,number]}
   players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
 }
@@ -99,6 +99,8 @@ export type Options = MatchOptions & {
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
   eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'
+  // Detail upgrades cannot introduce an XI into a completed team-only match.
+  teamLevelResults?:Record<string,1>
   coaching?:import('./players').Coaching
   reserveParents?: Record<string,string>
   regions?: Record<string,string>

@@ -7,7 +7,7 @@ const load=name=>server.ssrLoadModule('/src/engine/club/'+name+'.ts')
 try{
   const {create,apply,current,competitionProgress,playMatch}=await load('index')
   const {currentScoringPolicy}=await load('match')
-  const {Availability,cautionBan}=await load('availability')
+  const {Availability,cautionBan,openingGames}=await load('availability')
   const {confidenceAfter,moraleAt,isRivalry}=await load('confidence')
   const {startingPlan,clubStyle,styles}=await load('styles')
   const {clubHistory}=await load('coaching')
@@ -64,6 +64,32 @@ try{
   assert(clubHistory(full,f.home).reports.length>1)
   const managedFull=advance(saved,end)
   assert.deepEqual(current(managedFull,'ENG.1').fixtures,current(full,'ENG.1').fixtures)
+  const {clubEngine}=await load('index')
+  clubEngine.validate(JSON.parse(JSON.stringify(managedFull)),start,settings)
+  // Upgrading a background competition cannot retroactively change scores.
+  const saves=await server.ssrLoadModule('/src/club/saves.ts')
+  const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
+  const preview=saves.create('Roster upgrade',start,packs.filter(p=>p.competition==='ENG.1'),
+    {'ENG.1':'background'},1404,saves.currentEloPolicy)
+  const begun=saves.change(preview,{type:'begin',realRosters:{}})
+  const teamOnly=saves.change(begun,command)
+  const snapshot=t=>t.snapshot.simulation.state
+  const upgraded=saves.change(teamOnly,{type:'level',competition:'ENG.1',level:'detailed',rosters})
+  assert.deepEqual(game(snapshot(upgraded)),game(snapshot(teamOnly)))
+  assert.equal(snapshot(upgraded).options.teamLevelResults[key],1)
+  saves.validate(upgraded)
+  const withPlayers=saves.change(upgraded,{type:'advance',through:end})
+  assert.deepEqual(game(snapshot(withPlayers)).score,game(snapshot(teamOnly)).score)
+  assert(!game(snapshot(withPlayers)).players)
+  assert(current(snapshot(withPlayers),'ENG.1').fixtures.some(x=>x.players))
+  const lowered=saves.change(withPlayers,{type:'level',competition:'ENG.1',level:'background'})
+  const job=projectionJob(lowered,{type:'advance',through:'2026-11-15'})
+  assert.deepEqual(job.timeline.snapshot.simulation.state.options.realRosters,rosters)
+  saves.validate(job.restore(saves.change(job.timeline,job.action)))
+  const winter=advance(full,'2027-01-20')
+  const single=advance(initial,'2027-01-20')
+  assert.deepEqual(single,winter)
+  clubEngine.validate(JSON.parse(JSON.stringify(winter)),start,settings)
   const edited=apply(full,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:7,ag:1}})
   assert.deepEqual(game(edited).score,{hg:7,ag:1})
   assert.deepEqual(game(edited).kickoff,game(full).kickoff)
@@ -80,6 +106,12 @@ try{
   assert.equal(cautionBan('ENG.1',10,32),2)
   assert.equal(cautionBan('ENG.1',10,33),0)
   assert.equal(cautionBan('ENG.1',15,38),3)
+  const opening=openingGames([{
+    competition:'ENG.1',season:'2025-26',results:Array.from({length:21},(_,i)=>({
+      home:f.home,away:f.away,counts:i!==19,date:i===20?'2026-01-01':'2025-12-01'
+    }))
+  }],'2026-01-01')
+  assert.equal(opening.get(f.home+'/ENG.1/2025-26'),19)
   const player=game(auto).players.lineups[f.home][0].playerId
   const book=new Availability()
   let day=20000
@@ -90,9 +122,17 @@ try{
     book.record(code+'/'+season+'/'+day,day++,f.home,match)
   }
   const ban=code=>book.prepare(code)[player].ban
-  for(let n=0;n<5;n++)record('ENG.1','YELLOW')
+  for(let n=0;n<4;n++)record('ENG.1','YELLOW')
+  assert.equal(book.warnings('ENG.1','2026-27','league')[0].length,1)
+  assert.equal(book.warnings('ENG.FA','2026-27','R3').length,0)
+  record('ENG.1','YELLOW')
   assert.equal(ban('ENG.1'),1)
   assert.equal(ban('ENG.FA'),0)
+  const xi=code=>playMatch(f,league.clubs,10,key,options,true,undefined,undefined,{
+    day,forms:{[f.home]:book.prepare(code)},teams:{[f.home]:{roster:rosters[f.home],plan:{starters:[player]}}}
+  }).players?.lineups[f.home].map(p=>p.playerId)??[]
+  assert(!xi('ENG.1').includes(player))
+  assert(xi('ENG.FA').includes(player))
   record('ENG.FA')
   record('UEFA.cl')
   assert.equal(ban('ENG.1'),1)
@@ -118,5 +158,34 @@ try{
   assert.equal(ban('UEFA.cl'),0)
   record('ENG.EFL')
   assert.equal(ban('ENG.1'),0)
+  // An unserved European accumulation ban expires at season end.
+  for(let i=0;i<4;i++)record('UEFA.cl','YELLOW','league',1,'2027-28')
+  assert.equal(ban('UEFA.cl'),1)
+  assert.equal(book.prepare('UEFA.cl','2028-29')[player].ban,0)
+  // A late manual edit must reach a later match through the confidence ledger.
+  const future=fixtures.find(x=>x.date>f.date&&(x.home===f.home||x.away===f.home))
+  const alternate=game(full).score.hg>game(full).score.ag?
+    apply(full,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:0,ag:2}}):edited
+  const revised=current(alternate,'ENG.1').fixtures.find(x=>x.id===future.id)
+  assert.notDeepEqual(future.kickoff.morale,revised.kickoff.morale)
+  // A stable pair can move from semi-final 1 to semi-final 2 after
+  // chronological replay changes the last league results.
+  const playoffSettings={'ENG.1':'background','ENG.2':'detailed','ROU.1':'detailed','ENG.EFL':'detailed'}
+  const january=await db.load('2026-01-01',playoffSettings)
+  const pre=create(january,36,playoffSettings,{...options,realRosters:{}})
+  const code='ENG.2'
+  const done=apply(pre,{type:'simulateCompetition',competition:code,season:current(pre,code).season})
+  const finals=current(done,code)
+  assert(finals.complete)
+  const returns=finals.fixtures.filter(m=>m.firstLeg)
+  assert(returns.length>=2)
+  for(const second of returns){
+    const first=finals.fixtures.find(m=>m.id===second.firstLeg)
+    assert(first.score&&second.score)
+    assert.equal(second.tie,first.tie)
+    assert.equal(second.home,first.away)
+    assert.equal(second.away,first.home)
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(done)),'2026-01-01',playoffSettings)
   console.log('PASS · automatic/managed, real XI, fallback, tactics, morale, split/reload, edits, suspension scope and cutoffs',fixtures.length)
 }finally{await server.close()}

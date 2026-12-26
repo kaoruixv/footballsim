@@ -577,6 +577,10 @@ function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:Retur
         {roster.find(p=>p.id===id)?.name??id} · {scope} · {remaining} {remaining===1?'match':'matches'} left · {reason}
       </p>)}
     </section>:null}
+    {history.warnings?.length?<section className="p-2 text-sm">
+      <strong>One booking from suspension · {history.nextCompetition}</strong>
+      {history.warnings.map(({id,total,length})=><p key={id}>{roster.find(p=>p.id===id)?.name??id} · {total} yellows · {length} {length===1?'match':'matches'} at risk</p>)}
+    </section>:null}
     <TeamEditor club modernClub={state.options.scoringPolicy==='club-goals-v5'} extended={!!state.options.extendedShapes} adaptive={state.options.gridPolicy==='adaptive-v1'} naturalOnly={!!state.options.naturalPositions} realOnly={realOnly} id={club.id} name={club.name} roster={roster} year={Number(state.date.slice(0,4))} {...history}
       enabled={!!coach?.enabled} saved={selected?.inactive?undefined:selected?.plan}
       note={source+' Save an automatic or manual team plan to simulate lineups in detailed competitions.'} save={(enabled,plan)=>act({type:'manage',club:club.id,enabled,selection:plan?{plan,roster}:undefined})}/>

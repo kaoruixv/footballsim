@@ -554,6 +554,11 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')
   for (const score of Object.values(edits)) validateScore(score)
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
+  if(options.teamLevelResults!==undefined){
+    check(options.scoringPolicy===currentScoringPolicy&&options.realRosters&&options.teamLevelResults&&
+      typeof options.teamLevelResults==='object'&&!Array.isArray(options.teamLevelResults)&&
+      Object.values(options.teamLevelResults).every(n=>n===1),'Invalid team-level roster history')
+  }
   if(options.realRosters!==undefined){
     check(options.realRosters&&typeof options.realRosters==='object'&&!Array.isArray(options.realRosters),'Invalid real roster index')
     for(const roster of Object.values(options.realRosters))check(Array.isArray(roster)&&roster.every(p=>

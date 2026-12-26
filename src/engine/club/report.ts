@@ -104,7 +104,7 @@ function reportData(f:Fixture,e:Scope,state:Context){
   }
   const {gap,base}=matchRates(f,rating(f.home),rating(f.away),seed,key,reportOptions(state,e.competition))
   const rates=f.kickoff?.rates??base
-  const detail=f.detail??fixtureDetail(f,s,seed,key,gap,rates[0],rates[1],undefined,f.kickoff?.tactics.map(tactics=>({tactics})))
+  const detail=f.detail??fixtureDetail(f,s,seed,key,gap,rates[0],rates[1],undefined,f.kickoff?.plans)
   const duration=s.regulation?120:90
   const goals:GoalEvent[]=p?.goals?.map(g=>({...g}))??detail.goals.map(({minute,club})=>({
     minute,teamId:club,teamOnly:true,scorerName:''

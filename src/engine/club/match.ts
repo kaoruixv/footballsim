@@ -177,9 +177,10 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     }
   }
   const players=prepared&&!prepared.teamOnly?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
-  const automaticReal=!modern&&options.realRosters!==undefined&&!preparation
+  // Only the original scoring policies skipped automatic lineup modifiers.
+  const legacyAutomatic=!modern&&options.realRosters!==undefined&&!preparation
   const exposure=players?.exposure??(plans?scoringExposure([],base,randomFor(seed,key+'/players'),plans):undefined)
-  const [h,a]=automaticReal?base:exposure?.regulation??base
+  const [h,a]=legacyAutomatic?base:exposure?.regulation??base
   const correlation=f.tie ? -.10 : supportedScoringPolicy(options.scoringPolicy) ? -.07 : -.09
   const rho = correlation * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
   let score: Score
@@ -200,7 +201,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
       score.regulation = [hg, ag]
       const extraExposure=players?.extra()??exposure?.extra
-      const extra=automaticReal?[h,a]:extraExposure??[h,a]
+      const extra=legacyAutomatic?[h,a]:extraExposure??[h,a]
       score.hg += samplePoisson(extra[0] * .31, random)
       score.ag += samplePoisson(extra[1] * .31, random)
     }
@@ -214,7 +215,12 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   } else check(score.kicks === undefined, 'Unexpected shootout')
   const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
   if (f.deciding) result.winner = margin > 0 ? f.home : f.away
-  if(plans)result.kickoff={morale,tactics:plans.map(p=>p.tactics!),rates:[h,a]}
+  if(plans){
+    const sheets=plans.map(({tactics,switchAt,late,formation,grid})=>({
+      tactics,...switchAt&&late?{switchAt,late}:{},...formation?{formation}:{},...grid?{grid}:{}
+    }))
+    result.kickoff={morale,plans:sheets,rates:[h,a]}
+  }
   if (detailed || players) {
     const detail=fixtureDetail(f,score,seed,key,gap,h,a,players,plans)
     if(players)result.players=players.finish(detail.goals,score.regulation?120:90)

@@ -1,4 +1,4 @@
-import {variation,type Tactics,type TeamPlan} from '../management'
+import {choices,variation,type Tactics,type TeamPlan} from '../management'
 
 // Simulated identities, stable across seasons and independent of club rating.
 export const styles:Record<string,Tactics>={
@@ -10,9 +10,18 @@ export const styles:Record<string,Tactics>={
   'Wide attack':{mentality:1,width:1,tempo:1}
 }
 const names=Object.keys(styles)
+const controls=Object.keys(choices) as (keyof Tactics)[]
+export function styleName(t:Tactics){
+  return names.find(k=>controls.every(field=>(styles[k][field]??0)===(t[field]??0)))??'Custom'
+}
+
+export function preset(name:string):Tactics{
+  return Object.fromEntries(controls.map(field=>[field,styles[name][field]??0]))
+}
+
 export function clubStyle(id:string){
   return names[Math.floor(variation('club-style/'+id)*names.length)%names.length]
 }
-export function startingPlan(id:string,plan:TeamPlan={}):TeamPlan{
+export function startingPlan(id:string,plan:TeamPlan={}){
   return {...plan,tactics:{...styles[clubStyle(id)],...plan.tactics}}
 }

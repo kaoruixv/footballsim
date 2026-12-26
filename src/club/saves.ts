@@ -165,9 +165,17 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
       check(action.level==='detailed'&&options.domesticPolicy&&options.realRosters,'Unexpected roster upgrade');
       const realRosters={...action.rosters,...options.realRosters};
       let state:typeof sim.state={...sim.state,options:{...options,realRosters}};
-      // A team also playing in another detailed competition can now have
-      // reports there. Reconcile those reports against the original settings.
-      if(state.editions.some(e=>state.settings[e.competition]==='detailed'&&
+      if(t.scoringPolicy===currentScoringPolicy){
+        // Pin only fixtures where the missing roster had previously forced
+        // team-level scoring. Replaying with the new XI would change history.
+        const locked={...options.teamLevelResults}
+        const added=(id:string)=>Object.hasOwn(action.rosters!,id)&&!options.realRosters![id]
+        for(const e of state.editions)for(const f of e.fixtures){
+          if(f.kickoff&&!f.players&&(added(f.home)||added(f.away)))
+            locked[matchId(seasonId(e.competition,e.season),f.id)]=1
+        }
+        if(Object.keys(locked).length)state.options.teamLevelResults=locked
+      }else if(state.editions.some(e=>state.settings[e.competition]==='detailed'&&
         Object.keys(e.clubs).some(id=>action.rosters![id]&&!options.realRosters![id])))
         state=engine.apply(state,{type:'advance',through:day(date,-1)},state.settings);
       snapshot={...snapshot,simulation:{...sim,state}};

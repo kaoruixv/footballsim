@@ -13,6 +13,7 @@ const scopeOf=(code:string)=>europe(code)?'UEFA':english(code)?'English domestic
 // for future editions. Uncovered competitions retain the five-card model.
 export function cautionBan(code:string,total:number,played:number,season='2025-26',stage='league'){
   if(/^ENG\.[1-4]$/.test(code)){
+    if(stage!=='league')return 0
     if(total===5&&played<=19)return 1
     if(total===10&&played<=(code==='ENG.1'?32:37))return 2
     return total===15?3:0
@@ -50,6 +51,7 @@ export class Availability {
   private europeanSeason?:string
   private readonly games=new Map<string,number>()
   private readonly totals=new Map<string,Map<string,number>>()
+  private readonly roundPlayers=new Set<string>()
   private readonly qualifyingRounds=new Map<string,number>()
   private readonly dismissals=new Map<string,number>()
 
@@ -57,6 +59,7 @@ export class Availability {
   // sanction before resolving the real roster or filling a managed lineup.
   prepare(code:string,season?:string){
     if(europe(code)&&season&&season!==this.europeanSeason){
+      this.roundPlayers.clear()
       this.expireCautions()
       this.europeanSeason=season
     }
@@ -67,16 +70,28 @@ export class Availability {
     return this.form
   }
 
+  warnings(code:string,season:string,stage:string){
+    if(europe(code)&&(stage==='final'||stage==='SF'))return []
+    const group=europe(code)?'UEFA':code
+    const edition=group+'/'+season
+    const qualifier=europe(code)&&qualifying(stage)
+    const played=(this.games.get(edition)??0)+1
+    const pool=edition+(qualifier?'/qualifying':'')
+    const totals=this.totals.get(pool)
+    if(!totals)return []
+    return [...totals].flatMap(([id,total])=>{
+      const length=cautionBan(code,total+1,played,season,stage)
+      return length&&!this.form[id]?.ban?[{id,total,length}]:[]
+    })
+  }
+
   pending(){
     return [...this.players].flatMap(([id,p])=>p.pending.map(b=>({id,...b})))
   }
 
   record(key:string,day:number,club:string,f:Fixture){
     const [code,season]=key.split('/')
-    if(europe(code)&&this.europeanSeason!==season){
-      this.expireCautions()
-      this.europeanSeason=season
-    }
+    if(europe(code)&&season!==this.europeanSeason)this.prepare(code,season)
     const scope=scopeOf(code)
     const qualifier=europe(code)&&qualifying(f.stage)
     const group=europe(code)?'UEFA':code
@@ -97,6 +112,7 @@ export class Availability {
       // separately below so an intervening cup cannot consume a league ban.
       applyLoad(this.form,{...load,players:load.players.map(([id,cost,minutes,injury])=>[id,cost,minutes,injury,0,0])})
       for(const [id,,,,red,yellow] of load.players){
+        if(qualifier)this.roundPlayers.add(id)
         if(!red&&!yellow)continue
         let record=this.players.get(id)
         if(!record){record={pending:[]};this.players.set(id,record)}
@@ -116,16 +132,16 @@ export class Availability {
     }
     if(europe(code)&&f.leg===2){
       if(f.stage==='QF')totals.clear()
-      // In the absence of registration lists use recorded squad eligibility.
-      if(qualifier&&f.players){
-        for(const id of totals.keys()){
+      // Use actual qualifying appearances as a proxy for squad registration.
+      if(qualifier){
+        for(const id of this.roundPlayers){
           const token=edition+'/'+id
-          if(!this.form[id]||this.form[id].ban)continue
           const rounds=(this.qualifyingRounds.get(token)??0)+1
           this.qualifyingRounds.set(token,rounds)
-          const total=totals.get(id)!
-          if(rounds%2===0&&total>0&&total!==3&&total!==5&&total!==7)totals.set(id,total-1)
+          const count=totals.get(id)??0
+          if(rounds%2===0&&count>0&&!cautionBan(code,count,played,season,f.stage))totals.set(id,count-1)
         }
+        this.roundPlayers.clear()
       }
       if(f.stage.startsWith('PO')){
         totals.clear()
