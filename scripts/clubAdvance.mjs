@@ -36,7 +36,7 @@ try{
     return job.restore(saves.change(job.timeline,job.action))
   }
   const open=async(start,settings,seed)=>{
-    const packs=await db.load(start,settings)
+    const packs=await db.load(start,settings,undefined,legacySelection?'r2-v1':true)
     const initial=saves.create('Domestic QA',start,packs,settings,seed,policy)
     if(legacySelection)delete initial.domesticPolicy
     return saves.startSimulation(initial,db,true)

@@ -14,7 +14,7 @@ export type Pack = {
   clubs: Record<string, Club>; estimates?: Record<string, number>
   results: (Pairing & Score & { id: string; date: string; counts: boolean; round?: number })[]
   standings?: Record<string, { adjustment: number }>; deductions?: { club: string; delta: number; knownBy: string }[]
-  fixtureRevision?: 'r2-v1'
+  fixtureRevision?: 'r2-v1' | 'r2-v2'
   opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: (Pairing & { date: string; round: number })[]
   ties?: unknown[]; rules?: Record<string, unknown>; round?: string; legs?: number

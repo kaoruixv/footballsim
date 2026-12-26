@@ -114,7 +114,7 @@ export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|
   const strict=realOnly&&rosterDatabase(t.database);
 
   const [extra,reserve]=await Promise.all([
-    Object.keys(missing).length ? db.load(t.start,missing,t.database,t.snapshot.packs[0]?.fixtureRevision==='r2-v1') : [],
+    Object.keys(missing).length ? db.load(t.start,missing,t.database,t.snapshot.packs[0]?.fixtureRevision??false) : [],
     db.reserve(t.start,settings,t.database)
   ]);
   const packs=[...t.snapshot.packs,...extra];

@@ -31,7 +31,7 @@ export type Pack = Entry & {
   start: Start; releaseReady: false; source: string;
   clubs: Record<string, Club>; results: Result[]; standings?: Record<string, Row>;
   rules: Record<string, unknown>; remainingPairs?: [string,string][];
-  fixtureRevision?: 'r2-v1'
+  fixtureRevision?: 'r2-v1' | 'r2-v2'
   opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: {home:string; away:string; date:string; round:number}[];
   drawn?:string; deductions?:{knownBy:string; club:string; delta:number}[];
