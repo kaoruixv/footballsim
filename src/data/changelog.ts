@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.3.1';
+export const CURRENT_APP_VERSION = '1.4.0';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,14 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club + National integration',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club football, expanded',highlights:[
+    {tag:'UI',text:'Choose club competitions by country, with linked European tournaments and automatic higher-division dependencies.'},
+    {tag:'ENGINE',text:'Background leagues and club pools support promotion and qualification without loading every division in detail.'},
+    {tag:'UI',text:'Explore club profiles, stadium information, knockout brackets, league phases and detailed match simulation.'},
+    {tag:'DATA',text:'Opening-season schedules and qualifying draws include additional sourced records; unknown records remain unresolved.'},
+    {tag:'FIX',text:'Improved Nations League movement, qualification playoffs and domestic competition rules.'},
+  ]},
+  {version:'1.3.1',date:'Dec 2026',title:'Club + National integration',highlights:[
     {tag:'UI',text:'Club + National now uses the full national football interface, including rankings and maps.'},
     {tag:'ENGINE',text:'European competitions progress together with domestic leagues and cups supplying eligible qualifiers.'},
     {tag:'UI',text:'Club football navigation now opens UEFA club and association coefficients. Internal club simulation ratings are not shown in the public interface.'},
