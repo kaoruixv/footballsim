@@ -99,10 +99,15 @@
 .crest-stack{flex-wrap:wrap;max-width:84px}
 .pick-icon{height:30px;width:30px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--color-line);color:var(--color-muted)}
 .competition-pick[aria-pressed=true] .pick-icon{color:#052e2b;background:var(--color-accent-ink);border:0}
-.setup-summary{position:sticky;top:12px;display:grid;gap:14px;padding:var(--gutter);grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 24px);overflow:auto}
+/* Keep each summary row at its natural height, including long opt-in labels.
+   The desktop summary scrolls instead of compressing rows into the submit action. */
+.setup-summary{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px;padding:var(--gutter);max-height:calc(100dvh - 24px);overflow:auto}
+.setup-summary>*{flex:none;min-width:0}
 .setup-summary h2{font-size:16px;color:var(--color-heading);scroll-margin-top:24px}
-.setup-summary label input{width:100%}
+.setup-summary label input:not([type=checkbox]){width:100%}
 .setup-summary label{font-weight:600}
+.setup-summary .setup-opt-in{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;overflow-wrap:anywhere}
+.setup-opt-in input[type=checkbox]{width:18px;height:18px;margin:2px 0 0}
 .selection-list{max-height:clamp(150px,33dvh,390px);overflow:auto}
 .selection-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;font-size:13px;border-bottom:1px solid var(--color-line);padding-block:9px}
 .selection-row .fm-btn{padding-inline:8px}

@@ -108,6 +108,16 @@ try {
         for(let node=button;node;node=node.parentElement)if(getComputedStyle(node).position==='fixed')return false
         return true
       }),'Mobile launch must not use a fixed overlay')
+      const russiaOption=p.getByRole('checkbox',{name:/reinstate Russian clubs in UEFA/})
+      assert.equal(await russiaOption.isChecked(),false,'Russia opt-in defaults off')
+      await russiaOption.click()
+      assert(await russiaOption.isChecked(),'Russia opt-in can be selected normally')
+      await russiaOption.click()
+      assert.equal(await russiaOption.isChecked(),false,'Restore default before save checks')
+      assert(await createButton.evaluate(button=>{
+        const option=button.form.querySelector('.setup-opt-in');
+        return option && option.getBoundingClientRect().bottom<=button.getBoundingClientRect().top;
+      }),'Long Russia opt-in label must not overlap the launch button')
       await createButton.click()
       await p.getByText('Saved · Revision 1',{exact:true}).waitFor({timeout:90000})
       if(!shared){
