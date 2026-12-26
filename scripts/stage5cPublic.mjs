@@ -6,11 +6,22 @@ import {cases,checkDefinition,nationalWorld} from './stage5cNational.mjs'
 import release from '../src/club/release.json' with {type:'json'}
 const clubs='clubs/'+release.version+'/'
 const pack=clubs+'2026-07-01/core/GIB.1.json'
-assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','competition-logos','flags','index.html','national-rosters.txt'])
+assert.deepEqual(readdirSync('dist').sort(),['THIRD-PARTY-NOTICES.txt','assets','boundaries','club-profiles','clubs','competition-logos','flags','index.html','national-rosters.txt'])
+// Only the audited public identity shards may accompany the versioned club packs.
+const profiles=new Set(['coverage.json','verified-grounds.json',
+  ...readdirSync('club-data/profiles/records').map(file=>'records/'+file)])
 for(const path of readdirSync('dist',{recursive:true})){
+  if(path.startsWith('club-profiles/')&&path!=='club-profiles/records'){
+    const file=path.slice('club-profiles/'.length)
+    assert(/^(coverage|verified-grounds|records\/[a-f0-9]{2})\.json$/.test(file)&&profiles.has(file),'Unexpected profile asset '+path)
+    profiles.delete(file)
+    assert(readFileSync('dist/'+path).equals(readFileSync('club-data/profiles/'+file)),path)
+    continue
+  }
   if(path==='clubs'||path==='clubs/'+release.version||path.startsWith(clubs))continue
   assert(!/(^|\/)(clubs|crests|squad|detail)(\/|$)|\.json$/i.test(path),'Unexpected private asset '+path)
 }
+assert.equal(profiles.size,0,'Missing public profile files')
 async function nationalCopies(browser,base){
   const vite=await createServer({configFile:false,server:{middlewareMode:true,hmr:false,ws:false},
     optimizeDeps:{noDiscovery:true},appType:'custom'})
@@ -25,7 +36,7 @@ async function nationalCopies(browser,base){
     page.on('pageerror',e=>errors.push(e.message))
     await page.route('**/*',r=>{
       const url=r.request().url()
-      if(url.includes('/clubs/'))errors.push(url)
+      if(/\/(clubs|club-profiles)\//.test(url))errors.push(url)
       return url.startsWith(base)?r.continue():r.abort()
     })
     const button=name=>page.getByRole('button',{name,exact:true}).first()
@@ -92,7 +103,7 @@ try {
   page.on('pageerror',e=>errors.push(e.message))
   await page.route('**/*',route=>{
     const url=route.request().url()
-    if(url.includes('/clubs/'))requests.push(url)
+    if(/\/(clubs|club-profiles)\//.test(url))requests.push(url)
     return url.startsWith(base)?route.continue():route.abort()
   })
   await page.goto(base)
