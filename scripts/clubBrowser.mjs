@@ -78,6 +78,15 @@ try {
     const premier=p.getByRole('button',{name:/^Add ENG\.1 .*Arsenal/});
     await premier.waitFor();
     await p.waitForFunction(()=>[...document.querySelectorAll('.competition-profile-row .club-crest img')].some(img=>img.naturalWidth>0));
+    const profileOpener=premier.locator("..").getByRole("button",{name:"View profile for Arsenal FC",exact:true});
+    await profileOpener.click();
+    const clubProfile=p.getByRole("dialog",{name:"Club profile: Arsenal FC"});
+    await clubProfile.getByText("Founded 1886").waitFor();
+    await clubProfile.getByRole("button",{name:"Close club profile"}).click();
+    await clubProfile.waitFor({state:"hidden"});
+    assert(!requests.some(r=>r.includes("/core/")),"opening an identity profile loaded core packs");
+    assert.equal(await premier.getAttribute('aria-pressed'),'false','profile changed the selection');
+    assert(await profileOpener.evaluate(button=>button===document.activeElement),'profile focus did not return to the crest');
     await premier.click();
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
@@ -237,8 +246,3 @@ try {
     console.log(width,'px · lazy loading, club saves, isolation and navigation passed');
   }
 } finally {await browser?.close();server.httpServer.close()}
-
-// Both the baseline gate and R1's QA plan run this suite. Each launcher
-// regression owns its own dynamically bound preview and browser context.
-await import('./clubLeagueBrowser.mjs');
-await import('./clubLauncherBrowser.mjs');

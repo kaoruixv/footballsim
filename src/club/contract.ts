@@ -46,7 +46,7 @@ export const matchId = (edition:string, id:string) => edition + '/' + id;
 export type Fixture = {
   seededClub?:string
   publishedPairing?:true
-  historicalUnknown?:true; publishedDate?:true;
+  historicalUnknown?:true; publishedDate?:true; neutral?:boolean;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;
   stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; detail?:{possession:number; xg:[number,number]};

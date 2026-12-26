@@ -1,5 +1,6 @@
 import {CompetitionLogo} from '../components/CompetitionLogo'
-import {EditionRecords} from '../components/EditionRecords'
+import {ClubRecord} from './profiles/ClubRecord'
+import {ClubLink,ClubProfileProvider} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
 import {useEffect, useMemo, useState} from 'react';
@@ -13,18 +14,18 @@ import {recentForm} from './recentForm';
 import {playerTotals} from '../engine/management';
 import './clubShell.css';
 import {DetailLevel, coverage, label} from './Selection';
-import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, view, preview as previewEdition} from './bridge';
+import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, view} from './bridge';
 import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
 import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
 import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls';
-import {Crest,CrestVersion} from './Crest';
+import {CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
 import {SeasonTimeline} from './SeasonTimeline';
 import {ClubRankings,LeagueAccess} from './Coefficients';
 import {ClubSettings} from './ClubSettings';
-import {coefficientView,positionSnapshots,tableMarks,seasonYear,seasonLabel} from './tableInsights';
+import {coefficientView,positionSnapshots,tableMarks,seasonYear} from './tableInsights';
 
 type Action = Parameters<typeof change>[1];
 type Act = (action:Action)=>void;
@@ -32,7 +33,9 @@ type Props = {modes:React.ReactNode;national?:import('../types').TimelineState;t
 const tabs=['Overview','Table','Matches','Clubs','Stats','History'] as const;
 const CombinedNationalView=deferredView(()=>import('./CombinedNationalView').then(module=>module.CombinedNationalView));
 
-export function Competition({modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
+export function Competition(props:Props){return <CrestVersion.Provider value={props.timeline.database}><ClubProfileProvider db={props.db} timeline={props.timeline}><CompetitionWorkspace {...props}/></ClubProfileProvider></CrestVersion.Provider>}
+
+function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational,closeNational,nationalContent,playNational,loadWorkshop,db,busy,back,fork,act}:Props) {
   const {packs,simulation}=t.snapshot;
   const family=rulesFamily(simulation);
   const legacy=family==='C4'?'c4':family==='C3B'?'c3b':family==='C2';
@@ -148,11 +151,11 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
       </div>
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
-      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
+      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>navigate('Matches',code,{id:f.id,date:f.date??t.date,competition:code,title:pack.title,home:current.clubs[f.home]?.name??'',away:current.clubs[f.away]?.name??'',national:false,projected:false})}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
       {tab==='Stats'&&<ClubStats edition={current}/>}
-      {tab==='Table' && <Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
+      {tab==='Table' && <Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
       {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
       {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
@@ -165,7 +168,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
   </fieldset></CrestVersion.Provider>;
 }
 
-function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coefficients}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
+function Table({edition:e,preview=false,limit,pack,packs=[],state,coefficients}:{edition:Edition;preview?:boolean;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
   const phases=useMemo(()=>{
     if(!state||!pack?.tier||limit||!state.options.domesticPolicy?.startsWith('selective-'))return []
@@ -184,23 +187,23 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
         {(phase.groups.length>1||phase.label==='Playoffs')&&<h4 className="font-semibold">{g.label}</h4>}
         {!!g.table.length&&g.table!==e.table&&<Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:g.fixtures,table:g.table,movements:[]}} openClub={openClub}/>}
         <details><summary>Results and fixtures ({g.fixtures.length})</summary>
-          <ul className="max-h-60 overflow-auto">{g.fixtures.map(f=><li key={f.id}>{f.date} · {e.clubs[f.home].name} {f.score?f.score.hg+'–'+f.score.ag:'v'} {e.clubs[f.away].name}</li>)}</ul>
+          <ul className="max-h-60 overflow-auto">{g.fixtures.map(f=><li key={f.id}>{f.date} · <ClubLink club={e.clubs[f.home]} crest={false}/> {f.score?f.score.hg+'–'+f.score.ag:'v'} <ClubLink club={e.clubs[f.away]} crest={false}/></li>)}</ul>
         </details>
       </section>)}
     </details>)}
     {e.finalPool && !phases.length && <details className="p-4">
-      <summary>Joint final table{e.poolWinner && ' · '+e.clubs[e.poolWinner].name}</summary>
+      <summary>Joint final table</summary>{e.poolWinner&&<p>Pool winner · <ClubLink club={e.clubs[e.poolWinner]}/></p>}
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:e.finalPool,movements:[]}}/>
     </details>}
-    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · <Crest club={e.clubs[e.champion]}/> {e.clubs[e.champion]?.name}</p>}
+    {e.champion && <p className="px-4 pt-4 font-bold text-accent-ink">{e.competition.startsWith('LVA.3.')?'Zone winner':'Champion'} · <ClubLink club={e.clubs[e.champion]}/></p>}
     {!e.fixtures.length && e.competition.endsWith('.Cup') && !e.warnings?.length && <p className="p-4">Generated cup draws use available domestic divisions at the next opening date.</p>}
     {!e.fixtures.length && e.competition==='ENG.FA' && !Object.keys(e.clubs).length && <p className="p-4">The draw will be generated from the selected English divisions when simulation starts.</p>}
     {!!e.performanceSpots?.length && <p className="px-4 pt-2 text-sm">European Performance Spots · {e.performanceSpots.join(' and ')}</p>}
     {e.entries && <details className="px-4 pt-2 text-sm">
       <summary>Entry rounds {e.pots && 'and league draw pots'}</summary>
       {Object.entries(e.entries).filter(([,ids])=>ids.length).map(([slot,ids])=><p className="mt-2" key={slot}>
-        <strong>{slot.split('.')[1]}</strong> · {ids.map(id=>e.clubs[id].name).join(', ')}</p>)}
-      {e.pots?.map((ids,i)=><p className="mt-2" key={i}><strong>Pot {i+1}</strong> · {ids.map(id=>e.clubs[id].name).join(', ')}</p>)}
+        <strong>{slot.split('.')[1]}</strong> · {ids.map((id,i)=><span key={id}>{i?', ':''}<ClubLink club={e.clubs[id]} crest={false}/></span>)}</p>)}
+      {e.pots?.map((ids,i)=><p className="mt-2" key={i}><strong>Pot {i+1}</strong> · {ids.map((id,i)=><span key={id}>{i?', ':''}<ClubLink club={e.clubs[id]} crest={false}/></span>)}</p>)}
     </details>}
     {e.coefficients && <details className="px-4 pt-2 text-sm">
       <summary>Season association coefficients across all three competitions</summary>
@@ -209,7 +212,7 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
           <span key={host}>{host} · {n.toFixed(3)}</span>)}
       </div>
     </details>}
-    {e.continentalWinner && <p className="px-4 pt-2 text-sm">European playoff winner · {e.clubs[e.continentalWinner]?.name}</p>}
+    {e.continentalWinner && <p className="px-4 pt-2 text-sm">European playoff winner · <ClubLink club={e.clubs[e.continentalWinner]}/></p>}
     {e.splits && <p className="px-4 pt-2 text-xs text-muted">Split groups · {e.splits.map(group=>group.length).join(' / ')} clubs. Positions stay within each group.</p>}
     {!phases.length&&e.periods?.map((rows,i)=><details className="px-4 pt-2" key={i}>
       <summary>{i?'Closing':'Opening'} round standings</summary>
@@ -223,8 +226,7 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
         <tbody>{e.table.slice(0,limit??e.table.length).map((row,i)=><tr key={row.club} data-zone={marks.get(row.club)?.find(m=>m.kind!=='champion')?.kind} className={i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?'border-t-2 border-accent':undefined}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
-              <Crest club={e.clubs[row.club]}/>
-              {openClub?<button className="min-w-0 text-left hover:underline [overflow-wrap:anywhere]" onClick={()=>openClub(row.club)}>{e.clubs[row.club]?.name}</button>:e.clubs[row.club]?.name}
+              <ClubLink club={e.clubs[row.club]}/>
             </span>
           </span>
           {marks.get(row.club)?.some(m=>m.kind==='champion')&&<small className="block text-amber-ink">{e.champion===row.club?'Winner':'Title secured'}</small>}
@@ -237,16 +239,16 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
       {!!marks.size&&<p className="p-3 text-xs text-muted">C champion · UCL / UEL / UECL European entry · P promoted · R relegated · * provisional position or nomination. Arrows compare the previous recorded match date.</p>}
     </div>:!!Object.keys(e.clubs).length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>
-      {e.clubs[route.club]?.name??route.club} → {route.target} · {route.stage}</p>)}
+      <ClubLink club={e.clubs[route.club]} name={route.club}/> → {route.target} · {route.stage}</p>)}
     {e.movements.map(m=><p className="border-t border-line p-3" key={m.club+m.kind+m.target}>
-      {e.clubs[m.club]?.name??m.club} · {m.kind} → {m.target}{m.entry && ' · '+m.entry.split('.')[1]}</p>)}
+      <ClubLink club={e.clubs[m.club]} name={m.club}/> · {m.kind} → {m.target}{m.entry && ' · '+m.entry.split('.')[1]}</p>)}
   </>;
 }
 
 function ClubStats({edition:e}:{edition:Edition}){
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
   const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
-  return <div className="p-3"><p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals; unavailable historical data excluded.</p>{rows.length?<div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['Player','Club','Apps','Goals','Assists'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td><td><span className="flex items-center gap-1"><Crest club={r.club}/>{r.club.name}</span></td><td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td></tr>)}</tbody></table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}</div>;
+  return <div className="p-3"><p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals; unavailable historical data excluded.</p>{rows.length?<div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['Player','Club','Apps','Goals','Assists'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td><td><ClubLink club={r.club}/></td><td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td></tr>)}</tbody></table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}</div>;
 }
 
 function History({editions,act,detailed,pack,packs,state,coefficients}:{editions:Edition[];act:Act;detailed:boolean;pack:Pack;packs:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
@@ -254,7 +256,7 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
   if(!editions.length) return <p className="p-4">Completed seasons will appear here.</p>;
   return <>{editions.map(e=><div key={seasonId(e.competition,e.season)} className="border-b border-line">
     <button className="fm-btn m-3" aria-expanded={selected===e.season} onClick={()=>setSelected(selected===e.season?'':e.season)}>
-      <CompetitionLogo code={e.competition} size={20}/>{e.season} {e.champion && <><Crest club={e.clubs[e.champion]}/>{e.clubs[e.champion]?.name}</>}</button>
+      <CompetitionLogo code={e.competition} size={20}/>{e.season}</button>{e.champion&&<ClubLink club={e.clubs[e.champion]}/>}
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table edition={e} pack={pack} packs={packs} state={state} coefficients={coefficients}/>
@@ -339,9 +341,9 @@ export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:str
       return <div className="fm-card rounded-md border p-2" key={f.id}>
         <ClubFixtureCard fixture={f} clubs={e.clubs} select={()=>setSelectedMatch(f.id)}/>
         {first&&f.score&&<p className="px-2 pt-1 text-xs text-muted">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
-        {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted">{e.clubs[f.drawWinner]?.name} advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
+        {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted"><ClubLink club={e.clubs[f.drawWinner]}/> advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
         {f.score?.regulation&&<p className="px-2 pt-1 text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
-        {f.winner&&<p className="px-2 pt-1 text-xs text-accent-ink">Tie winner · {e.clubs[f.winner]?.name}</p>}
+        {f.winner&&<p className="px-2 pt-1 text-xs text-accent-ink">Tie winner · <ClubLink club={e.clubs[f.winner]}/></p>}
         {editable&&(editing===f.id?<ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act!({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
           <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>{f.score?'Edit result':'Enter result'}</button>)}
         {canPlay&&(blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act!({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>)}
@@ -417,7 +419,7 @@ function Clubs({db,pack,packs,clubs,settings,state,act,version,profile,edition,c
     {!selected&&!sorted.some(c=>c.name.toLowerCase().includes(query.trim().toLowerCase()))&&<p>No clubs found.</p>}
     {sorted.filter(c=>selected?c.id===selected:c.name.toLowerCase().includes(query.trim().toLowerCase())).map(c=><div key={c.id} className="border-t border-line py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2"><Crest club={c} size={36}/><div className="min-w-0 [overflow-wrap:anywhere]"><strong>{c.name}</strong> · {c.association}
+        <div className="flex min-w-0 items-center gap-2"><div className="min-w-0 [overflow-wrap:anywhere]"><strong><ClubLink club={c} size={36}/></strong> · {c.association}
           <p className="text-xs text-muted">UEFA coefficient · {coefficients?.scores[c.id]?.toFixed(3)??'Unknown'}</p>
           {c.profile?.identityReview && <p className="text-xs">Club identity under review</p>}
           {detailed && <p className="text-xs text-muted">{c.profile?.squad==='senior'?'Dated senior list':
@@ -470,38 +472,4 @@ function ClubEditor({index,club,db,state,pack,settings,act,version}:{index:Retur
       enabled={!!coach?.enabled} saved={selected?.inactive?undefined:selected?.plan}
       note={source+' Save an automatic or manual team plan to simulate lineups in detailed competitions.'} save={(enabled,plan)=>act({type:'manage',club:club.id,enabled,selection:plan?{plan,roster}:undefined})}/>
   </div>
-}
-
-function ClubRecord({id,state,current,packs}:{id:string;state?:State;current:Edition;packs:Pack[]}) {
-  const leagueEditions=useMemo(()=>(state?.editions??[current,...packs.filter(p=>p.tier!==null&&p.competition!==current.competition&&p.clubs[id]).map(p=>previewEdition(p,{}))]).filter(e=>e.table?.some(r=>r.club===id)&&packs.some(p=>p.competition===e.competition&&p.tier!==null)).sort((a,b)=>b.season.localeCompare(a.season)),[state,current,packs,id]);
-  const [chosen,setChosen]=useState('');
-  const selected=leagueEditions.find(e=>seasonId(e.competition,e.season)===chosen)??leagueEditions[0];
-  const snapshots=useMemo(()=>selected?positionSnapshots(selected,packs.find(p=>p.competition===selected.competition),state):[],[selected,packs,state]);
-  const positions=snapshots.flatMap(s=>s.positions[id]===undefined?[]:[{date:s.date,rank:s.positions[id]}]);
-  const title=(code:string)=>packs.find(p=>p.competition===code)?.title??code;
-  const rows=useMemo(()=>(state?.editions??[current]).filter(e=>e.clubs[id]).map(e=>{
-    const record={key:seasonId(e.competition,e.season),name:e.season+' · '+e.competition,played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
-    for(const f of e.fixtures){
-      if(!f.counts||!f.score||(f.home!==id&&f.away!==id))continue;
-      const {hg,ag}=f.score;
-      const [gf,ga]=f.home===id?[hg,ag]:[ag,hg];
-      record.played++;
-      record.gf+=gf;
-      record.ga+=ga;
-      if(gf>ga)record.won++;
-      else if(gf<ga)record.lost++;
-      else record.drawn++;
-    }
-    return record;
-  }).sort((a,b)=>b.name.localeCompare(a.name)),[id,state,current]);
-  return <section className="mt-3 rounded-lg bg-inset p-3">
-    <h3 className="font-bold">League season results</h3>
-    {leagueEditions.length?<div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Position</th><th>Status</th></tr></thead><tbody>{leagueEditions.map(e=><tr key={seasonId(e.competition,e.season)}><td>{seasonLabel(e.season)}</td><td>{title(e.competition)}</td><td>{e.table!.findIndex(r=>r.club===id)+1}</td><td>{e.complete?'Final':'Provisional'}</td></tr>)}</tbody></table></div>:<p className="text-xs text-muted">No recorded league seasons.</p>}
-    <h3 className="mt-4 font-bold">Position history</h3>
-    {selected&&<select className="fm-control mt-2 max-w-full" aria-label="Position history season" value={seasonId(selected.competition,selected.season)} onChange={e=>setChosen(e.target.value)}>{leagueEditions.map(e=><option key={seasonId(e.competition,e.season)} value={seasonId(e.competition,e.season)}>{seasonLabel(e.season)} · {title(e.competition)}</option>)}</select>}
-    {positions.length>0?<><svg role="img" aria-label="League position by recorded match date" className="mt-2 w-full" viewBox="0 0 320 150"><path d="M28 12 V128 H308" stroke="currentColor" opacity=".35" fill="none"/>{[1,Math.ceil(selected!.table!.length/2),selected!.table!.length].map(n=><g key={n}><text x="4" y={14+(n-1)*112/Math.max(1,selected!.table!.length-1)} fill="currentColor" fontSize="9">{n}</text></g>)}<polyline fill="none" stroke="var(--color-accent)" strokeWidth="2.5" points={positions.map((p,i)=>[28+i*280/Math.max(1,positions.length-1),12+(p.rank-1)*112/Math.max(1,selected!.table!.length-1)].join(',')).join(' ')}/>{positions.map((p,i)=><circle key={p.date} cx={28+i*280/Math.max(1,positions.length-1)} cy={12+(p.rank-1)*112/Math.max(1,selected!.table!.length-1)} r="2.5" fill="var(--color-accent)"><title>{p.date}: {p.rank}</title></circle>)}<text x="28" y="144" fontSize="9" fill="currentColor">{positions[0].date}</text><text x="308" y="144" fontSize="9" textAnchor="end" fill="currentColor">{positions.at(-1)!.date}</text></svg><details className="text-xs"><summary>Recorded positions by date</summary><div className="max-h-52 overflow-auto"><table className="fm-data w-full"><tbody>{positions.map(p=><tr key={p.date}><td>{p.date}</td><td>{p.rank}</td></tr>)}</tbody></table></div></details><p className="mt-2 text-xs text-muted">Reconstructed from recorded results in fixture-date order. Split groups use their carry rules; special period or knockout formats show available regular-phase positions and the authoritative current position.</p></>:<p className="text-xs text-muted">No dated league results available.</p>}
-    <h3 className="mt-4 font-bold">Competition record</h3>
-    <p className="text-xs text-muted">Recorded and simulated results across loaded competitions. Level scores count as draws, including shootouts.</p>
-    <EditionRecords rows={rows}/>
-  </section>;
 }

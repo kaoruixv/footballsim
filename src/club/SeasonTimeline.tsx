@@ -1,5 +1,5 @@
 import {CompetitionLogo} from '../components/CompetitionLogo'
-import {Crest} from './Crest'
+import {ClubLink} from './profiles/context'
 import {Clock} from 'lucide-react'
 import type {State} from '../engine/club'
 import {readable,type schedule,type ScheduledGame} from './CalendarControls'
@@ -31,15 +31,15 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
       {combined&&<p className="px-4 pb-3 text-xs text-muted">Matches follow this save’s actual draws and results. Estimated dates may move; they are not official schedules. Play next matchday follows your filters.</p>}
       {shown.map((f,i)=><div key={f.competition+'/'+f.id}>
         {shown[i-1]?.date!==f.date&&<h3 className="bg-inset px-4 py-2 text-xs font-bold text-accent-ink">{readable(f.date)}</h3>}
-        <button className="schedule-row" onClick={()=>open(f)}>
+        <div className="schedule-row" onClick={()=>open(f)}>
           <span className="fixture-title text-xs text-muted"><CompetitionLogo code={f.national?f.nationalType:f.competition} size={21}/>{f.national?'International':'Club'} · {f.title}{f.projectedPairing?' · Simulated pairing':''}{f.projected?' · Estimated date':''}</span>
           <strong className="club-pair">
-            <span className="club-side home-side"><Crest club={f.homeClub}/><span>{f.home}</span></span>
+            <ClubLink className="club-side home-side" club={f.homeClub} name={f.home}/>
             <span className="font-normal text-muted">vs</span>
-            <span className="club-side"><Crest club={f.awayClub}/><span>{f.away}</span></span>
+            <ClubLink className="club-side" club={f.awayClub} name={f.away}/>
           </strong>
-          <span aria-hidden>→</span>
-        </button>
+          <span><button type="button" aria-label={'Open fixture: '+f.home+' vs '+f.away} onClick={e=>{e.stopPropagation();open(f)}}>→</button></span>
+        </div>
       </div>)}
       {!shown.length&&<p className="p-4 text-muted">{available?'No fixtures match these filters.':'No fixtures scheduled yet. Play a few days to reach the next draw or season.'}</p>}
       {total>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(limit+24)}>More fixtures ({total-limit})</button>}

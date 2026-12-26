@@ -3,7 +3,7 @@ import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
-import {Crest} from './Crest';
+import {ClubLink,ClubProfileProvider} from './profiles/context';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import {NationFlag} from '../components/NationFlag';
 import {UEFA_NATIONS} from '../data/nations/uefa';
@@ -40,8 +40,8 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
   if(featuredClub)sample.unshift(featuredClub);
   if(!sample.length)return null;
-  return <span className="crest-stack" aria-hidden>
-    {sample.map(c=><Crest key={c.id} club={c} size={24}/>)}
+  return <span className="crest-stack">
+    {sample.map(c=><ClubLink key={c.id} club={c} size={24} iconOnly/>)}
   </span>;
 }
 
@@ -224,7 +224,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </div>
     </div>;
   }
-  return <div className="club-setup">
+  return <ClubProfileProvider db={db} start={anchor} catalogue={data}><div className="club-setup">
     <header className="setup-intro">
       <div>
         <h1>{combined?'Club + National timelines':'Club timelines'}</h1>
@@ -376,5 +376,5 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
       </form>
     </fieldset>
-  </div>;
+  </div></ClubProfileProvider>;
 }
