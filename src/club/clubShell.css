@@ -70,3 +70,6 @@
 .club-embedded-national .side-rail nav button{flex:none;white-space:nowrap;padding:8px}
 .club-embedded-national .side-rail .updates-link{margin:0}
 .club-embedded-national .command-bar{position:relative;z-index:1}
+
+.club-national-exit{position:sticky;top:0;z-index:11;background:var(--color-surface);padding:8px;border:1px solid var(--color-line);border-radius:8px}
+@media(max-width:680px){.club-shell-embedded .club-nav{z-index:35}.club-shell-embedded .club-embedded-national .side-rail{position:relative!important;bottom:auto!important;inset-inline:auto!important}.club-national-exit .fm-btn{width:100%;min-height:44px}}

@@ -356,7 +356,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </details>}
         <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
-        {uefaBundle.every(code=>settings[code])&&<label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={russiaAccess} onChange={e=>setRussiaAccess(e.target.checked)}/><span>Alternate history: reinstate Russian clubs in UEFA from 2027/28. Existing published draws stay unchanged; domestic league places are used until Russian Cup results are supported.</span></label>}
+        {uefaBundle.every(code=>settings[code])&&<label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={russiaAccess} onChange={e=>setRussiaAccess(e.target.checked)}/><span>Alternate history: reinstate Russian clubs in UEFA from 2027/28. Existing published draws stay unchanged; the Russian Cup is included in the background for qualification.</span></label>}
         {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
         <div className="setup-launch">
           <button className="fm-btn setup-review" type="button" disabled={!selected.length} onClick={()=>{

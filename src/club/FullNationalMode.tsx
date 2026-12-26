@@ -20,9 +20,10 @@ export function FullNationalMode({source,busy,error,back,advance,update}:Props){
   };
   const session:NationalSession={state,setState,summary:{name:source.name},ready:true,hasSession:true,
     saving:busy,error,launch:async()=>false,restore:async()=>{},checkpoint:async()=>false,
-    trigger:<button className="fm-btn" onClick={back} disabled={busy}>Return to club competitions</button>,
+    trigger:<></>,
     controls:<p className="px-4 py-2 text-xs text-muted">Shared save · {source.date} · Revision {source.revision}</p>};
   return <Session.Provider value={session}><div className="club-embedded-national min-w-0" inert={busy||undefined}>
+    <div className="club-national-exit"><button className="fm-btn" onClick={back} disabled={busy}>Return to club competitions</button></div>
     <App useSession={useSharedSession} shared={{back,advance,club:source}}/>
   </div></Session.Provider>;
 }

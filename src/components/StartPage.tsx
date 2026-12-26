@@ -114,8 +114,10 @@ export const StartPage: React.FC<StartPageProps> = ({
   currentVersion,
 }) => {
   const [workshop,setWorkshop]=useState(false);
-  const [clubs,setClubs]=useState(false);
-  const [combined,setCombined]=useState(false);
+  const [initialMode]=useState(()=>{try{return sessionStorage.getItem('chronicle_pitch_launcher_mode')}catch{return null}});
+  const [clubs,setClubs]=useState(initialMode==='clubs'||initialMode==='combined');
+  const [combined,setCombined]=useState(initialMode==='combined');
+  function rememberMode(mode:string){try{sessionStorage.setItem('chronicle_pitch_launcher_mode',mode)}catch{/* storage can be disabled */}}
   const [launchMode, setLaunchMode] = useState<'CUSTOM' | 'PRESET'>('CUSTOM');
   const [customYear, setCustomYear] = useState<number>(2026);
   const [all211Immediate, setAll211Immediate] = useState<boolean>(false);
@@ -189,11 +191,12 @@ export const StartPage: React.FC<StartPageProps> = ({
     : 0;
 
   function chooseClubs(shared:boolean) {
+    rememberMode(shared?'combined':'clubs');
     setCombined(shared);
     setClubs(true);
   }
   const clubChoice=<nav aria-label="Game mode" className="mode-switch">
-      <button className="fm-btn" aria-pressed={!clubs} onClick={()=>setClubs(false)}>
+      <button className="fm-btn" aria-pressed={!clubs} onClick={()=>{rememberMode('national');setClubs(false)}}>
         <Globe2 size={16}/>National teams</button>
       <button className="fm-btn" aria-pressed={clubs&&combined} onClick={()=>chooseClubs(true)}>
         <Calendar size={16}/>Club + National</button>

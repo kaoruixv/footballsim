@@ -1,3 +1,4 @@
+import {russianCup,russianCupCode} from './russianCup'
 import {federationPolicy} from './federations'
 import { type Calendar, season, editionKey, warning } from './calendar'
 import { roundRobin, standings, unique } from './formats'
@@ -13,10 +14,11 @@ const shields:Record<string,Template>={
 const scottish='SCO.LeagueCup'
 export function specialEntries(start:Start) {
   return [...Object.entries(shields).map(([competition,t])=>({competition,title:t.title})),
-    {competition:scottish,title:'Premier Sports Cup'}].map(t=>({...t,season:season(start==='2026-01-01'?2025:2026),
+    {competition:scottish,title:'Premier Sports Cup'}, {competition:russianCupCode,title:'Russian Cup'}].map(t=>({...t,season:season(start==='2026-01-01'?2025:2026),
       status:'generated' as const,tier:null,teams:0,results:0,elo:0,ties:0}))
 }
 export function specialRule(code:string,start?:Start):CupRule|undefined {
+  if(code===russianCupCode)return {generated:true,from:['RUS.1','RUS.2'],calendar:'winter',special:true,rounds:[]}
   const from=shields[code]?.sources ?? (code===scottish?['SCO.1','SCO.2','SCO.3','SCO.4','SCO.5.highland',
     ...(start==='2026-01-01'?['SCO.5.lowland']:['SCO.5.lowland-east','SCO.5.lowland-west'])]:undefined)
   if (from) return {generated:true,from,calendar:'winter',special:true,rounds:[]}
@@ -38,6 +40,7 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
+  if(code===russianCupCode)return russianCup(cal,p,year,current,previous)
   const e=cal.open(code,p.title,season(year),[])
   if(p.opening&&p.scheduled&&p.season===e.season){
     const spain=code==='ESP.Supercup'

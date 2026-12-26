@@ -1,5 +1,5 @@
 import {combinedRequest} from './combinedClient';
-import type {ClubView} from './calendarView';
+import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
 import {projectionJob} from './projectionJob';
 import {useEffect, useRef, useState} from 'react';
@@ -86,6 +86,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   function background(job:{id:string}|{timeline:Timeline;action:CombinedAction}) {
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
+      let timer:number;
       try{worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
       catch(error){
         if('id' in job)void resume(job.id).then(resolve,reject);
@@ -93,6 +94,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         return;
       }
       function close() {
+        clearTimeout(timer);
         worker.terminate();
         cancelProjection.current=undefined;
       }
@@ -108,24 +110,35 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           resolve(data.timeline);
         }
       };
-      worker.onerror=()=>{
+      const failedWorker=()=>{
         // A read-only reopen is safe to retry on the main thread if the
         // browser cannot start a module worker. Never replay a mutation.
         if('id' in job){close();void resume(job.id).then(resolve,reject);}
         else failure('The club simulation worker failed to start. Retry the action.');
       };
-      worker.onmessageerror=()=>failure('The club simulation result could not be read. Retry the action.');
+      worker.onerror=failedWorker;
+      worker.onmessageerror=failedWorker;
+      if('id' in job)timer=window.setTimeout(()=>{close();void resume(job.id).then(resolve,reject)},30000);
       try {
         worker.postMessage(job);
       } catch {
-        failure('Could not send this timeline to the simulation worker.');
+        if('id' in job){close();void resume(job.id).then(resolve,reject);}
+        else failure('Could not send this timeline to the simulation worker.');
       }
     });
   }
 
   const active=timeline??nationalSession;
   const closeNational=()=>{
-    if(nationalSession)run(()=>shared({kind:'open',id:nationalSession.id}),next=>{setTimeline(next);setNationalSession(undefined)});
+    if(!nationalSession||locked.current)return;
+    // The full session is already the committed, validated revision. Convert
+    // it locally rather than holding two enormous worlds during another read.
+    const {national,...saved}=nationalSession;
+    if(!national)return;
+    setTimeline({...saved,calendar:calendarView(national)});
+    setNationalSession(undefined);
+    window.scrollTo(0,0);
+
   };
   if(!db) return null;
   return <>{!timeline&&!nationalSession&&modes}<main className="text-sm text-ink">

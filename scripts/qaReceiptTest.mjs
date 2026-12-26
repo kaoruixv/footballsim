@@ -30,7 +30,7 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,56);
+  assert.equal(Object.keys(receipt.checks).length,57);
   assert.equal(optionalLegacyPlan.length,11);
   assert.ok(optionalLegacyPlan.every(([name])=>!plan.some(([id])=>id===name)));
   save(file,receipt);

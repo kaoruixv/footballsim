@@ -212,6 +212,15 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     }
     return marks
   }
+  if(e.competition==='RUS.Cup'){
+    for(const group of e.splits??[]){
+      const rows=e.table.filter(r=>group.includes(r.club));
+      const games=e.fixtures.filter(f=>f.stage?.startsWith('group-')&&group.includes(f.home));
+      const settled=games.length===12&&games.every(f=>f.score);
+      rows.forEach(({club},i)=>put(club,{kind:i<2?'direct':i===2?'playoff':'down',label:i<2?'RPL':i===2?'REG':'OUT',title:i<2?'RPL path playoff':i===2?'Regions path playoff':'Eliminated',provisional:!settled}));
+    }
+    return marks;
+  }
   if(e.competition==='SCO.LeagueCup'){
     const drawn=new Set(e.fixtures.filter(f=>f.stage==='R16').flatMap(f=>[f.home,f.away]))
     for(const group of e.splits??[]){

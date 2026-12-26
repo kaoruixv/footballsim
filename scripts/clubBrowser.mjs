@@ -46,13 +46,13 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/302 of 302/).waitFor();
+    await p.getByText(/303 of 303/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
       // Generated cups are included here, alongside the packaged catalogue.
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count,logoCount] of [['2026-07-01',246,224],['2026-01-01',302,280]]){
+      for(const [start,count,logoCount] of [['2026-07-01',247,224],['2026-01-01',303,280]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
@@ -224,7 +224,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/246 of 246/).waitFor();
+    await p.getByText(/247 of 247/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -232,7 +232,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/246 of 246/).waitFor();
+    await p.getByText(/247 of 247/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);

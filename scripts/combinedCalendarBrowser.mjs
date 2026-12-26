@@ -48,6 +48,7 @@ try {
       const errors=[];
       await page.addInitScript(()=>{
         window.mainTimelineWrites=0;
+        window.combinedWorkers=0;
         const put=IDBObjectStore.prototype.put;
         IDBObjectStore.prototype.put=function(...args){
           if(this.name==='timelines')window.mainTimelineWrites++;
@@ -56,7 +57,7 @@ try {
         window.Worker=class extends Worker{
           constructor(url,options){
             super(url,options);
-            if(String(url).includes('combined.worker-'))window.combinedWorkerUrl=String(url);
+            if(String(url).includes('combined.worker-')){window.combinedWorkerUrl=String(url);window.combinedWorkers++}
           }
         };
       });
@@ -78,10 +79,10 @@ try {
       await shared.click();
       await page.getByLabel('Start date',{exact:true}).fill('2027-01-01');
       if(fullScope){
-        await page.getByText(/^246 of 246 competitions/).waitFor();
+        await page.getByText(/^247 of 247 competitions/).waitFor();
         await click('Filters');
-        await click(/^Add playable competitions \(246\)/);
-        await page.getByRole('heading',{name:'Selected competitions · 246',exact:true}).waitFor();
+        await click(/^Add playable competitions \(247\)/);
+        await page.getByRole('heading',{name:'Selected competitions · 247',exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
         await click(/^Add ENG.1 /);
@@ -107,7 +108,7 @@ try {
         assert.equal(initial.database,release.version);
         assert.equal(initial.start,'2026-07-01');
         assert.equal(initial.nationalYear,2027);
-        assert.equal(initial.competitions,246);
+        assert.equal(initial.competitions,247);
         assert.equal(initial.fabricated,0);
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
@@ -163,7 +164,9 @@ try {
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();
       assert.equal(await page.evaluate(()=>window.mainTimelineWrites),0);
       await page.reload();
+      await page.getByRole('heading',{name:'Club + National timelines',exact:true}).waitFor();
       if(!fullScope){
+        await click('National teams');
         // Selecting a combined save from the home screen must also switch
         // its national year. Returning to the default must not change the save.
         const stored=await page.evaluate(records);
@@ -178,14 +181,16 @@ try {
       }
       await shared.click();
       await page.getByText(/^Continue a timeline/).click();
+      if(!fullScope)await page.evaluate(()=>{window.originalCombinedWorker=window.Worker;window.Worker=class extends window.Worker{constructor(url,options){if(String(url).includes('combined.worker-'))throw new Error('injected read-only worker startup failure');super(url,options)}}});
       await click(/^January combined test/);
       await page.getByText('2027-04-01 · Club + National',{exact:true}).waitFor();
+      if(!fullScope)await page.evaluate(()=>{window.Worker=window.originalCombinedWorker});
       if(fullScope){
         const resumed=await savedUefaFixtures(page,name);
         assert.equal(resumed.date,'2027-04-01');
         assert.equal(resumed.database,release.version);
         assert.equal(resumed.nationalYear,2027);
-        assert.equal(resumed.competitions,246);
+        assert.equal(resumed.competitions,247);
         assert.equal(Object.keys(resumed.uefa).length,3);
         assert.equal(resumed.fabricated,0);
       }
@@ -219,8 +224,10 @@ try {
         const plus=page.getByLabel('+50 Elo for France',{exact:true});
         await plus.click();
         await page.getByText('Shared save · 2027-04-01 · Revision 3',{exact:true}).waitFor();
+        const workers=await page.evaluate(()=>window.combinedWorkers);
         await click('Return to club competitions');
         await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+        assert.equal(await page.evaluate(()=>window.combinedWorkers),workers,'Return must not start another save worker');
         const after=await page.evaluate(records);
         const previous=before[1].find(t=>t.name===name),next=after[1].find(t=>t.name===name);
         assert.equal(next.revision,previous.revision+1);
@@ -232,8 +239,9 @@ try {
         await nationalNav(/World Rankings/);
         await page.getByLabel('Search rankings by nation or code').fill('France');
         await page.getByRole('button',{name:'View profile for France'}).waitFor();
-        await click('Return to club competitions');
+        await click('Club competitions');
         await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+        await page.getByRole('navigation',{name:'Simulator'}).waitFor({state:'detached'});
       }
       await page.getByText('Switch mode',{exact:true}).click();
       await mode.getByRole('button',{name:'Clubs',exact:true}).click();
@@ -241,7 +249,7 @@ try {
       assert.equal(await page.getByRole('button',{name:/^January combined test/}).count(),0);
       if(!fullScope)await checkCombinedWorker(page,name);
       assert.deepEqual(errors,[]);
-      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 246 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
+      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 247 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
     } finally {await context.close();}
   }
 } finally {

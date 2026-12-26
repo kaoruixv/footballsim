@@ -429,7 +429,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       // A known, unfinished feeder is different from an absent pack.
       // Never fabricate titleholders, EPS or domestic finishes across a gap.
       const blocked=linked && !first && (history.at(-1)?.year!==y-1 ||
-        [...priorEditions].some(([code,e])=>/^[A-Z]{3}\.(1|Cup|FA|EFL)$/.test(code) && !e.complete && !e.deferred))
+        [...priorEditions].some(([code,e])=>/^[A-Z]{3}\.(1|Cup|FA|EFL)$/.test(code) && (code!=='RUS.Cup'||!!options.russiaAccess) && !e.complete && !e.deferred))
       let seeding:Seeding|undefined
       if (c4) {
         seeding={scores:{},eps:[]}

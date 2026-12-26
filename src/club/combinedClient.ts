@@ -1,7 +1,8 @@
 import {restoreReports} from '../engine/archiveStats';
 import type {CombinedJob} from './combined.worker';
-import type {CalendarView,ClubView} from './calendarView';
-import {list,type Timeline} from './saves';
+import {calendarView,type CalendarView,type ClubView} from './calendarView';
+import {list,resume,type Timeline} from './saves';
+import {validateTimeline} from '../save/validate';
 
 class LostReply extends Error {}
 
@@ -11,7 +12,8 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
   const full=job.kind==='workshop'||job.kind==='nationalChange'||job.kind==='nationalAdvance';
   return new Promise<ClubView>((resolve,reject)=>{
     signal.throwIfAborted();
-    const worker=new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});
+    let worker:Worker;
+    try{worker=new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});}catch{reject(new LostReply('Shared worker could not start.'));return;}
     let timer:number;
     let committed=false;
     let national:Timeline['national'];
@@ -81,14 +83,25 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
       }
     };
     try{worker.postMessage(job)}
-    catch{close();reject(new Error('Could not send this timeline to the simulation worker.'))}
+    catch{lost()}
   });
 }
 
 export async function combinedRequest(job:CombinedJob,signal:AbortSignal,stop:AbortSignal){
   try{return await request(job,signal,stop)}
   catch(error){
-    if(!(error instanceof LostReply)||job.kind==='open'||job.kind==='workshop')throw error;
+    if(!(error instanceof LostReply))throw error;
+    signal.throwIfAborted();
+    if(job.kind==='open'||job.kind==='workshop'){
+      // A read-only recovery can never repeat a match or overwrite storage.
+      const source=await resume(job.id);
+      signal.throwIfAborted();
+      if(!source.national||job.kind==='workshop'&&source.revision!==job.revision)throw new Error('Shared save changed. Reopen it from the timeline list.');
+      validateTimeline(source.national.world);
+      if(job.kind==='workshop')return source;
+      const {national,...view}=source;
+      return {...view,calendar:calendarView(national)};
+    }
     // Never replay a mutation on an ambiguous outcome. Use the same ID even
     // for a fork, and read the index after the interrupted transaction settles.
     const id=job.kind==='create'?job.timeline.id:job.kind==='fork'?job.destination:job.id;

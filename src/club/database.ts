@@ -1,3 +1,5 @@
+import russianJanuary from '../engine/club/russianCup-2026-01-01.json'
+import russianJuly from '../engine/club/russianCup-2026-07-01.json'
 import {validRoles} from '../engine/roleAssignment'
 import {starts, type Squad, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
 
@@ -17,8 +19,10 @@ export const julyCup = {
   competition:'ENG.FA',season:'2026-27',title:'FA Cup',tier:null,status:'generated',
   teams:0,results:0,elo:0,ties:0
 } as const;
+const russianPack=(start:Start)=>(start===starts[0]?russianJanuary:russianJuly) as unknown as Pack;
 export function generatedEntries(start:Start) {
   return cupTemplates(start).map(e=>{
+    if(e.competition==='RUS.Cup'){const p=russianPack(start);return {...e,status:p.status,teams:start===starts[0]?20:102,results:p.results.length}}
     const draw=cupRelease(start,e.competition);
     return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
   });
@@ -27,6 +31,7 @@ function cupTemplates(start:Start) {
   return [...cupEntries(start), ...(start==='2026-07-01'?[julyCup]:[])];
 }
 function generatedCup(start:Start, code:string):Pack | undefined {
+  if(code==='RUS.Cup')return structuredClone(russianPack(start));
   const entry=cupTemplates(start).find(e=>e.competition===code);
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;

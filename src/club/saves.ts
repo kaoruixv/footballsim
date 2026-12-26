@@ -88,7 +88,7 @@ export function validate(t:Timeline) {
 function rosterKeys(packs:Pack[],detailed:Pack[]){
   const keys=new Set<string>();
   for(const p of detailed){
-    if(p.source!=='simulation'&&!(p.opening&&!p.tier&&!['ENG.FA','ENG.EFL'].includes(p.competition)))keys.add(p.competition);
+    if(p.competition!=='RUS.Cup'&&p.source!=='simulation'&&!(p.opening&&!p.tier&&!['ENG.FA','ENG.EFL'].includes(p.competition)))keys.add(p.competition);
     else {
       const host=p.competition==='LIE.Cup'?'SUI':p.competition.split('.')[0];
       for(const league of packs)if(league.tier&&league.competition.startsWith(host+'.'))keys.add(league.competition);
@@ -111,7 +111,8 @@ function previewDomesticPolicy(t:Timeline){
 // Simulations never depend on database files after this transaction.
 export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const settings=selective(t)?resolveSelection(t.settings,t.start,t.domesticPolicy??'selective-v4'):
+  const requested=t.russiaAccess&&!t.settings['RUS.Cup']?{...t.settings,'RUS.Cup':'background' as const}:t.settings;
+  const settings=selective(t)?resolveSelection(requested,t.start,t.domesticPolicy??'selective-v4'):
     {...t.settings,...(t.database===databaseVersion?fullBackground:requiredBackground)(t.settings,t.start)};
   const missing=Object.fromEntries(Object.entries(settings).filter(([code])=>!t.settings[code]));
   const strict=realOnly&&rosterDatabase(t.database);
@@ -153,6 +154,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   const keys:string[]=[];
   const packs=t.snapshot.packs.slice().sort((a,b)=>Number(b.competition===action.competition)-Number(a.competition===action.competition));
   for(const pack of packs){
+    if(pack.competition==='RUS.Cup')continue;
     const members=Object.keys(pack.clubs).filter(id=>ids.has(id));
     if(!members.length)continue;
     keys.push(pack.competition);

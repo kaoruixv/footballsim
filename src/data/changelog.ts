@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.4.0';
+export const CURRENT_APP_VERSION = '1.4.1';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,13 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club leagues, fixtures and profiles',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Russian Cup, European rankings and save recovery',highlights:[
+    {tag:'ENGINE',text:'Play the linked RPL and Regions paths of the Russian Cup, including group standings, playoff transfers and the final.'},
+    {tag:'UI',text:'UEFA association rankings include flags, five seasons of coefficients, current gains and access ranks.'},
+    {tag:'ENGINE',text:'Choose alternate-history Russian club reinstatement from 2027/28 while preserving the original European draws.'},
+    {tag:'FIX',text:'Improve shared national navigation and read-only timeline recovery.'},
+  ]},
+  {version:'1.4.0',date:'Dec 2026',title:'Club leagues, fixtures and profiles',highlights:[
     {tag:'UI',text:'Choose competitions by country and see which higher divisions and European tournaments are linked to your selection.'},
     {tag:'ENGINE',text:'Run leagues in the background or keep lower divisions in the database as a pool of clubs.'},
     {tag:'DATA',text:'Start with published fixtures and cup draws where available. Match cards identify generated pairings and provisional dates.'},

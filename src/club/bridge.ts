@@ -97,10 +97,10 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
     if(host==='ENG'){
       include('ENG.FA')
       include('ENG.EFL')
-    }else if(cupDefinition(host+'.Cup',start))include(host+'.Cup')
+    }else if(host!=='RUS'&&cupDefinition(host+'.Cup',start))include(host+'.Cup')
   }
   if(all||hosts.has('SUI'))include('LIE.Cup')
-  if(all)for(const entry of cupEntries(start))include(entry.competition)
+  if(all)for(const entry of cupEntries(start))if(entry.competition!=='RUS.Cup')include(entry.competition)
   return extra
 }
 

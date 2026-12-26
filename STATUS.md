@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.1 release candidate
+
+- Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.
+- PASS TypeScript, receipt guard, Russian Cup for both anchors (60 historical RPL/November results; 157/158 simulated 2026/27 season fixtures), combined catalogue 303/247. New browser regressions test failure/reopen and return without a second worker. Full 57-gate QA pending. No deployment.
+
 ## Live 1.4.0 follow-up (2026-12-26)
 
 - Live smoke on deployed 1.4.0: January and July Club and Club + National creation/reload, January Club matchday and both shared matchdays passed; July Club started simulation. 390px mobile viewport had no page-width overflow. January Club first reopen failed to start its worker, then succeeded on retry. Embedded national return/navigation appeared unresponsive once on mobile; hard reload recovered (not diagnosed). Reload opens the default National launcher, with saved timelines retained.
