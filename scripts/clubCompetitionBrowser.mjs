@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict'
+import {preview} from 'vite'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
+let browser
+try{
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN})
+  for(const width of [360,1440]){
+    const context=await browser.newContext({viewport:{width,height:860},isMobile:width<600,hasTouch:width<600})
+    const p=await context.newPage(),errors=[]
+    p.setDefaultTimeout(30000)
+    p.on('pageerror',e=>errors.push(e.message))
+    await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
+    const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click()
+    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px overflow')
+    const picker=p.getByLabel('Competition',{exact:true})
+    const dialog=p.getByRole('dialog',{name:'Club match centre'})
+    const bracket=p.locator('.club-bracket:visible')
+    const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:120000})
+    try{
+      await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/')
+      await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click()
+      for(const code of ['ENG.2','ENG.EFL','ROU.1','UEFA.cl']){
+        await p.getByLabel('Search competitions').fill(code)
+        await click(new RegExp('^Add '+code+' '))
+      }
+      await click('Create club timeline')
+      await saved(1)
+      await click('Start simulation')
+      await saved(2)
+      await picker.selectOption('ENG.1')
+      await fits()
+      await p.locator('.club-standings .ucl.provisional').first().waitFor()
+      const row=p.locator('tr[data-zone=DIRECT]').first()
+      assert(await row.evaluate(r=>getComputedStyle(r).borderLeftWidth==='2px'&&getComputedStyle(r).backgroundColor!=='rgba(0, 0, 0, 0)'))
+      await p.getByText('Head-to-head fixtures',{exact:true}).last().click()
+      await p.locator('[data-fixture]:visible').first().click()
+      await dialog.waitFor()
+      await click('Close match centre')
+      console.log(width,'ordinary league, matrix and match centre passed')
+      await picker.selectOption('ENG.EFL')
+      await fits()
+      await bracket.getByText('Leg 2').first().click()
+      await dialog.waitFor()
+      assert(await dialog.getByRole('button',{name:'Play match'}).isDisabled())
+      await click('Close match centre')
+      await click('Table')
+      await bracket.getByText('Leg 1').first().click()
+      await click('Close match centre')
+      await click('Enter result')
+      await p.getByLabel('Home goals').fill('2')
+      await click('Save score')
+      await saved(3)
+      await click('Table')
+      await bracket.getByText('Leg 2').first().click()
+      await click('Close match centre')
+      await click('Enter result')
+      await p.getByLabel('Home goals').fill('2')
+      await p.getByLabel('Home shootout goals').fill('5')
+      await p.getByLabel('Away shootout goals').fill('4')
+      await click('Save score')
+      await saved(4)
+      await click('Table')
+      await bracket.getByText(/Aggregate .*2–2/).waitFor()
+      await bracket.getByText(/Penalties 5–4/).click()
+      await dialog.getByRole('button',{name:'Edit result'}).waitFor()
+      await click('Close match centre')
+      console.log(width,'cup legs, edit, aggregate and shootout passed')
+      for(const [code,revision,phase] of [['ROU.1',5,'R2 · Split'],['ENG.2',6,'R2 · Playoffs']]){
+        await picker.selectOption(code)
+        await click('Matches')
+        await click('Play competition')
+        await saved(revision)
+        await click('Table')
+        await p.getByText(phase,{exact:true}).click()
+        await fits()
+        if(code==='ENG.2'){
+          await bracket.getByText('Leg 2').first().click()
+          await dialog.waitFor()
+          await click('Close match centre')
+        }else{
+          assert.equal(await p.locator('.club-standings:visible').count(),3)
+          for(const points of await p.locator('.club-standings:visible tbody td:nth-child(11)').allTextContents())assert.match(points,/^-?\d+$/)
+        }
+        console.log(width,code,phase,'passed')
+      }
+      await picker.selectOption('UEFA.cl')
+      await click('Matches')
+      await click('Play all UEFA competitions')
+      await saved(7)
+      await click('Table')
+      const nav=p.getByRole('navigation',{name:'Linked UEFA competitions'})
+      for(const name of ['UCL','UEL','UECL']){
+        await nav.getByRole('button',{name,exact:true}).click()
+        await bracket.getByText('Final',{exact:true}).waitFor()
+        assert.equal(await p.locator('tr[data-zone=PLAYOFF]').count(),16)
+        assert.equal(await bracket.getByText(/^Aggregate/).count(),22)
+        await fits()
+        await bracket.getByText('Leg 2').first().click()
+        await dialog.waitFor()
+        await click('Close match centre')
+        await click('Table')
+        console.log(width,name,'passed')
+      }
+      assert.deepEqual(errors,[])
+    }catch(error){
+      console.error(errors,(await p.locator('body').innerText()).slice(0,800))
+      throw error
+    }finally{await context.close()}
+  }
+}finally{await browser?.close();server.httpServer.close()}

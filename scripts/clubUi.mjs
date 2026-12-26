@@ -17,6 +17,21 @@ try{
  const timeline=create('UI QA','2026-01-01',[pack],{'ENG.1':'background'},42,'half-year-v1');
  validate(timeline);
  const edition=view(timeline.snapshot,pack);
+ const {ClubBracket}=await server.ssrLoadModule('/src/club/ClubBracket.tsx')
+ const [home,away]=Object.keys(edition.clubs)
+ const leg={id:'first',home,away,stage:'SF',leg:1,counts:true,score:{hg:2,ag:1}}
+ const second={id:'return',home:away,away:home,stage:'SF',leg:2,firstLeg:leg.id,counts:true,
+   score:{hg:2,ag:1,kicks:[5,4],regulation:[1,0]},winner:away}
+ const bracket=fixtures=>element(ClubBracket,{edition,fixtures,open(){}})
+ const tie=bracket([second,leg])
+ assert.equal((tie.match(/<button/g)??[]).length,2)
+ for(const text of ['Aggregate','3–3','AET','90 min 1–0','Penalties 5–4','Tie winner'])assert(tie.includes(text),text)
+ assert(!bracket([leg,{...second,score:undefined,winner:undefined}]).includes('Aggregate'))
+ assert.equal(bracket([{...leg,historicalUnknown:true}]),'')
+ const draw=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-07-01/core/ENG.EFL.json',import.meta.url)))
+ const pending=element(ClubBracket,{edition:{...edition,competition:draw.competition,season:draw.season},pack:draw,fixtures:[],open(){}})
+ assert.match(pending,/Winner of EFL.PRE/)
+ assert.equal((pending.match(/<button disabled/g)??[]).length,draw.ties.length)
  const form=recentForm(edition.fixtures);
  for(const c of Object.keys(edition.clubs)){
    const expected=pack.results.filter(r=>r.counts&&(r.home===c||r.away===c)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).slice(-5);

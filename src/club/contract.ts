@@ -45,7 +45,7 @@ export type Fixture = {
   historicalUnknown?:true; publishedDate?:true;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;
-  stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; detail?:{possession:number; xg:[number,number]};
+  stage?:string; tie?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; detail?:{possession:number; xg:[number,number]};
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';
 };
 export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string; entry?:string};

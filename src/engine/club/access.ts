@@ -81,10 +81,16 @@ export function domesticAccess(routes: Access, prior: Map<string, Edition>, club
   return covered
 }
 
+const continentalFields=[['NED',4],['DEN',2]] as const
+const splitFields=(year:number)=>['AUT',...(year===2025?['BEL']:[])]
+export function hasEuropeanPlayoff(host:string,year:number){
+  return continentalFields.some(([code])=>code===host)||splitFields(year).includes(host)||host==='GIB'
+}
+
 // Resolve the last Conference place before the domestic season ends. If
 // there is no cup draw, reserve the corresponding spot for the next team.
 export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>, year: number, planFor?:(host:string)=>{slots:string[],league:string[]}) {
-  for (const [host, fieldSize] of [['NED', 4], ['DEN', 2]] as const) {
+  for (const [host, fieldSize] of continentalFields) {
     const league = leagues.get(host + '.1')
     if (!league?.complete || !league.table) continue
     const cup = leagues.get(host + '.Cup')
@@ -115,7 +121,7 @@ export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>
 // The bottom group supplies a challenger even if its best club has
 // already secured the cup berth. Remove that club before picking seeds.
 export function splitPlayoffs(cal:Calendar, leagues:Map<string,Edition>, year:number, places:Record<string,number>) {
-  for (const host of ['AUT',...(year===2025?['BEL']:[])]) {
+  for (const host of splitFields(year)) {
     const e=leagues.get(host+'.1'), cup=leagues.get(host+'.Cup')
     if (!e?.complete || !e.table) continue
     e.complete=false

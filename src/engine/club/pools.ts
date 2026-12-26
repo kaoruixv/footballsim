@@ -43,11 +43,14 @@ export function openPool(cal:Calendar,p:Pack,ids:string[],year:number,rule:Leagu
   return e
 }
 
+// Maximum exchanges without a survival challenge, before eligibility checks.
+export const promotionPlaces=(route:Promotion)=>route.automatic+Number(!!(route.playoff||route.ladder)&&!route.challenge&&!route.includeIncumbent)
+
 export function poolPlaces(cal:Calendar,e:Edition,route:Promotion,fields:Map<string,string[]>){
   const eligible=e.table!.map(r=>r.club).filter(id=>
     promotable(cal,e,id,route.to,fields)&&
     (!reserveTeam(cal.clubs[id],cal.input.options)||reservePromotion(cal,e,id,route.to,fields)))
-  const places=route.automatic+Number(!!(route.playoff||route.ladder)&&!route.challenge&&!route.includeIncumbent)
+  const places=promotionPlaces(route)
   e.promoted=eligible.slice(0,places)
   check(e.promoted.length>=(route.expansion??0),'Insufficient eligible clubs for expansion')
   if(e.promoted.length<places)warning(e,'Insufficient eligible clubs. Unfilled places remain with incumbents.')

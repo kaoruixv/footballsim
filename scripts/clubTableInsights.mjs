@@ -66,6 +66,34 @@ try{
    table:lower.table.map((r,i)=>({...r,played:45,points:i===0?110:i===1?97:80-i}))}
  const promoted=tableMarks(lowerLate,lowerPack,[pack,lowerPack],data.history,{...lateState,packs:[pack,lowerPack]})
  assert(promoted.get(lowerIds[1]).some(m=>m.label==='P'&&!m.provisional))
+ // A club can be certain of the playoff without knowing its seed.
+ const clear=lowerLate.table.map((r,i)=>({...r,points:i<8?110-5*i:70-i}))
+ const playoff=tableMarks({...lowerLate,table:clear},lowerPack,[pack,lowerPack],data.history,lateState)
+ assert.equal([...playoff.values()].flat().filter(m=>m.kind==='promotion'&&!m.provisional).length,6)
+ const rules={leagues:{'ENG.2':{calendar:'winter',promotion:{to:'ENG.1',automatic:2,challenge:true}}}}
+ const challenged=tableMarks({...late,table:late.table.map((r,i)=>({...r,points:100-5*i}))},pack,[pack,lowerPack],data.history,
+   {...lateState,options:{...lateState.options,...rules}})
+ assert(challenged.get(fullIds[17]).some(m=>m.kind==='survival'&&!m.provisional))
+ assert.equal([...challenged.values()].flat().filter(m=>m.kind==='down'&&!m.provisional).length,2)
+ const undecided=tableMarks({...late,fixtures:[...late.fixtures,{stage:'title',home:fullIds[0],away:fullIds[1]}]},pack,[pack],data.history,lateState)
+ assert(!undecided.get(fullIds[0]).some(m=>m.kind==='champion'))
+ const reserve=tableMarks(late,pack,[pack],data.history,{...lateState,options:{...lateState.options,reserveParents:{[fullIds[0]]:fullIds[1]}}})
+ assert(!reserve.get(fullIds[0]).some(m=>m.kind==='ucl'))
+ const {rowOutcome}=await server.ssrLoadModule('/src/club/StandingsPresentation.tsx')
+ assert.equal(rowOutcome(challenged.get(fullIds[17])).kind,'BUBBLE')
+ assert.equal(rowOutcome(challenged.get(fullIds[19])).kind,'RELEGATED')
+ const uefa={...pack,tier:null,competition:'UEFA.cl'}
+ const field=[...e.table,...lower.table.slice(0,16)]
+ const leaguePhase=tableMarks({...e,table:field,competition:uefa.competition,champion:field[12].club},uefa,[uefa],[])
+ assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='PLAYOFF').length,16)
+ assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='DIRECT').length,8)
+ const groups=[fullIds.slice(0,5),fullIds.slice(5,10)]
+ const pendingCup={...e,competition:'SCO.LeagueCup',splits:groups,table:e.table.slice(0,10),fixtures:[]}
+ const bubble=tableMarks(pendingCup,{...pack,tier:null},[],[])
+ assert(bubble.get(fullIds[1]).some(m=>m.kind==='comparison'&&m.provisional))
+ const drawnCup=tableMarks({...pendingCup,fixtures:[{stage:'R16',home:fullIds[1],away:fullIds[5]}]},{...pack,tier:null},[],[])
+ assert.equal(rowOutcome(drawnCup.get(fullIds[1])).kind,'DIRECT')
+ assert(!drawnCup.has(fullIds[6]))
  // Live association gain uses both known English entrants, not only the one that played.
  const clubs={a:{association:'ENG'},b:{association:'ENG'},c:{association:'ITA'}}
  const live=seasonScores(2026,[{competition:'UEFA.cl',clubs,entries:{'cl.direct':['a','b','c']},table:[{club:'a',rank:1},{club:'b',rank:2},{club:'c',rank:3}],
@@ -90,6 +118,9 @@ try{
  const split={...e,season:'2031-32',clubs:fakePack.clubs,table:[ids[1],ids[0],ids[3],ids[2]].map(id=>e.table.find(r=>r.club===id)),
    fixtures:games,splits:[ids.slice(0,2),ids.slice(2)],movements:[]}
  const state={start:'2026-01-01',seed:42,options:{leagues:{'ENG.1':{calendar:'winter',split:{sizes:[2,2],legs:2,carry:'reset'}}}}}
+ const splitRanks=clinchedRanks(split,fakePack,state)
+ assert.deepEqual(splitRanks.get(ids[1]),{best:1,worst:1})
+ assert(!splitRanks.has(ids[2]),'Incomplete split schedule must not prove a place')
  const prior=positionSnapshots(split,fakePack,state,true).at(-1)
  assert.equal(prior.positions[ids[1]],1)
  assert.equal(prior.positions[ids[3]],3)
