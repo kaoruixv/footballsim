@@ -23,7 +23,7 @@ try{
           return [timeline.scoringPolicy,timeline.snapshot.simulation?.state.options.scoringPolicy]
         }finally{db.close()}
       })
-      assert.deepEqual(policies,['club-goals-v2',started?'club-goals-v2':undefined])
+      assert.deepEqual(policies,['club-goals-v3',started?'club-goals-v3':undefined])
     }
     const centre=p.getByRole('dialog',{name:'Club match centre'})
     const watch=p.getByRole('dialog',{name:'Fixture playback'})

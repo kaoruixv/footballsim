@@ -8,7 +8,7 @@ import {mean,summary} from './clubScoreMetrics.mjs'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
-  const {playMatch,strength,matchRates,competitionRates,currentScoringPolicy}=await load('engine/club/match')
+  const {playMatch,strength,matchRates,competitionRates}=await load('engine/club/match')
   const {calibratedClub}=await load('engine/club/eloCalibration')
   const {scoringShare}=await load('engine/metrics')
   const {validatePack}=await load('club/database')
@@ -19,14 +19,14 @@ try{
   const valid=r=>r.counts&&!r.regulation&&!r.kicks
   const rates=(p,scoringPolicy)=>competitionRates({chaos:55,scoringPolicy},[p]).get(p.competition)
   function cohort(p,history){
-    const v1=rates(history,'club-goals-v1'),v2=rates(history,currentScoringPolicy)
+    const v1=rates(history,'club-goals-v1'),v2=rates(history,'club-goals-v2'),v3=rates(history,'club-goals-v3')
     return ({id,date,home,away,hg,ag})=>{
       const key=[p.competition,p.season,id].join('/')
       const identity=[date,home,away].join('/')
       assert(!seen.has(identity)&&home!==away);seen.add(identity)
       const gap=strength(p.clubs[home])-strength(p.clubs[away])
       const f={id,date,home,away,counts:true,stage:'league',source:'scheduled'}
-      return {summer:p.season.length===4,tier:p.tier,key,f,clubs:p.clubs,hg,ag,gap,v1,v2}
+      return {summer:p.season.length===4,tier:p.tier,key,f,clubs:p.clubs,hg,ag,gap,v1,v2,v3}
     }
   }
   for(const file of readdirSync(root(jan)).sort()){
@@ -51,11 +51,11 @@ try{
     const early=results.filter(r=>r.date<cutoff)
     const row=cohort(p,{...p,results:early,start:jul})
     train.push(...early.map(row))
-    const v1=rates(p,'club-goals-v1'),v2=rates(p,currentScoringPolicy)
+    const v1=rates(p,'club-goals-v1'),v2=rates(p,'club-goals-v2'),v3=rates(p,'club-goals-v3')
     for(const r of results)if(r.date>=cutoff){
       const later=row(r)
       summer.push(later)
-      if(p.tier>=2)cold.push({...later,v1,v2})
+      if(p.tier>=2)cold.push({...later,v1,v2,v3})
     }
   }
   const annual=r=>r.summer
@@ -78,7 +78,7 @@ try{
   assert.equal(fits.all.edge,44)
   for(const [group,tier] of [['second',2],['third',3],['deep',4]]){
     const p=pack(jan,early.find(r=>r.tier===tier).key.split('/')[0])
-    const empty=rates(p,currentScoringPolicy)
+    const empty=rates(p,'club-goals-v2')
     assert.equal(empty.leagueMean,+fits[group].goals.toFixed(2))
     assert.equal(rates(p,'club-goals-v1').leagueMean,tier===2?2.68:3.07)
     assert.equal(empty.shareSpread,tier===2 ? 0 : tier===3 ? .33 : .45)
@@ -91,10 +91,23 @@ try{
     const sample=playMatch(r.f,r.clubs,2400,r.key,empty)
     assert.deepEqual(sample.score,playMatch(r.f,r.clubs,2400,r.key,empty,true).score)
   }
+  // Verify the v3 adjustment independently of full-season variance.
+  const fixture=train.find(r=>!r.summer&&r.tier===1)
+  const rate=(options,gap,patch={})=>matchRates({...fixture.f,...patch},gap,0,2400,fixture.key,options).base
+  const {v2,v3}=fixture
+  for(const patch of [{neutral:true},{tie:fixture.key},{stage:'playoff'}])
+    assert.deepEqual(rate(v3,300,patch),rate(v2,300,patch))
+  for(const gap of [-400,0,100,150,325,500]){
+    assert.deepEqual(rate({...v3,homeAdvantage:0},gap),rate({...v2,homeAdvantage:0},gap))
+    const extra=gap<=100 ? 0 : gap===150 ? .1 : .45
+    assert.deepEqual(rate(v3,gap),rate({...v2,leagueMean:v2.leagueMean+extra},gap))
+  }
   const output={}
   function simulate(rows){
-    for(const r of rows)for(const policy of ['v1','v2']){
-      r[policy+'Scores']=Array.from({length:24},(_,i)=>playMatch(r.f,r.clubs,2400+i,r.key,r[policy]).score)
+    for(const r of rows){
+      for(const policy of ['v1','v2','v3'])
+        r[policy+'Scores']=Array.from({length:24},(_,i)=>playMatch(r.f,r.clubs,2400+i,r.key,r[policy]).score)
+      if(r.summer||r.tier>2||r.gap<=100)assert.deepEqual(r.v3Scores,r.v2Scores)
     }
   }
   simulate(summer)
@@ -102,9 +115,10 @@ try{
   function compare(label,rows){
     const real=summary(rows)
     const v1=summary(rows.flatMap(r=>r.v1Scores)),v2=summary(rows.flatMap(r=>r.v2Scores))
-    for(const [tag,metrics] of Object.entries({real,v1,v2}))
+    const v3=summary(rows.flatMap(r=>r.v3Scores))
+    for(const [tag,metrics] of Object.entries({real,v1,v2,v3}))
       output[label+' '+tag]=Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,+v.toFixed(4)]))
-    return {real,v1,v2}
+    return {real,v1,v2,v3}
   }
   function improves({real,v1,v2},...metrics){
     const error=s=>metrics.reduce((sum,k)=>sum+Math.abs(s[k]-real[k]),0)
@@ -133,6 +147,11 @@ try{
     assert.equal(archive.length,3917)
     assert.equal(independent.length,3535)
     simulate(independent)
+    const upper=independent.filter(r=>r.tier<=2)
+    compare('upper',upper)
+    const favourites=compare('homeFav',upper.filter(r=>r.gap>100))
+    for(const k of ['goals','home','fourPlus'])
+      assert(Math.abs(favourites.v3[k]-favourites.real[k])<Math.abs(favourites.v2[k]-favourites.real[k]))
     compare('winter 1',independent.filter(r=>r.tier===1))
     compare('winter 2+',independent.filter(r=>r.tier>=2))
     improves(compare('winter',independent),'home')

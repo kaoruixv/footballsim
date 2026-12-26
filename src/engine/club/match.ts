@@ -56,21 +56,24 @@ export function validateScore(score: Score) {
     check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
 }
 
-// Fits in scripts/clubScoring{,Refined}.mjs. Absence of a
+// Fits in scripts/clubScoring{,Refined,Seasons}.mjs. Absence of a
 // policy is the original scoring contract, including on unstarted previews.
-export const currentScoringPolicy='club-goals-v2' as const
+export const currentScoringPolicy='club-goals-v3' as const
+function usesRefinedRates(policy:unknown){
+  return policy==='club-goals-v2'||policy==='club-goals-v3'
+}
 export function supportedScoringPolicy(policy:unknown){
-  return policy==='club-goals-v1'||policy==='club-goals-v2'
+  return policy==='club-goals-v1'||usesRefinedRates(policy)
 }
 export function homeEdge(options:MatchOptions){
   if(options.homeAdvantage!==undefined)return options.homeAdvantage
-  if(options.scoringPolicy==='club-goals-v2')return 45
+  if(usesRefinedRates(options.scoringPolicy))return 45
   return options.scoringPolicy==='club-goals-v1'?40:60
 }
 
 // Derived once per projection from immutable pre-start results. Do not
 // learn from edits, simulated seasons, the selection size or future games.
-type FixtureOptions=MatchOptions & {leagueMean?:number; shareSpread?:number}
+type FixtureOptions=MatchOptions & {leagueMean?:number; shareSpread?:number; homeFavouriteBonus?:boolean}
 export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competition'|'tier'|'results'|'start'|'season'>[]){
   if(!supportedScoringPolicy(options.scoringPolicy))return
   const rates=new Map<string,FixtureOptions>()
@@ -78,7 +81,7 @@ export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competiti
     if(!pack.tier)continue
     // Use the competition calendar, independent of the chosen start date.
     // Pool the small fourth and fifth division samples.
-    const summer=options.scoringPolicy==='club-goals-v2'&&pack.season.length===4
+    const summer=usesRefinedRates(options.scoringPolicy)&&pack.season.length===4
     let prior=pack.tier===1?2.77:pack.tier===2?2.68:3.07
     let shareSpread=0
     if(summer&&pack.tier>=2){
@@ -92,13 +95,14 @@ export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competiti
       count++
       goals+=r.hg+r.ag
     }
-    rates.set(pack.competition,{...options,leagueMean:goals/count,shareSpread})
+    const homeFavouriteBonus=options.scoringPolicy==='club-goals-v3'&&!summer&&pack.tier<=2
+    rates.set(pack.competition,{...options,leagueMean:goals/count,shareSpread,homeFavouriteBonus})
   }
   return rates
 }
 
 type Sides=Pick<Fixture,'home'|'away'|'neutral'|'tie'>
-export function matchRates(f:Sides,home:number,away:number,seed:number,key:string,
+export function matchRates(f:Sides & {stage?:string},home:number,away:number,seed:number,key:string,
   options:FixtureOptions){
   const {chaos=35,goalRate=1}=options
   const gap = home - away + (f.neutral ? 0 : homeEdge(options))
@@ -107,15 +111,21 @@ export function matchRates(f:Sides,home:number,away:number,seed:number,key:strin
   // Lower summer divisions show more lopsided results than the opening
   // ratings explain. Redistribute chances symmetrically, tapering at extreme
   // gaps. Keep the total and the score stream independent of this draw.
-  if(options.scoringPolicy==='club-goals-v2'&&options.shareSpread&&!f.tie){
+  if(usesRefinedRates(options.scoringPolicy)&&options.shareSpread&&!f.tie){
     const swing=2*randomFor(seed,key+'/share')()-1
     share+=swing*options.shareSpread*2*Math.min(share,1-share)
   }
   const calibrated=supportedScoringPolicy(options.scoringPolicy)
+  // Repeated scoring shortfall for clear home favourites in winter
+  // tiers 1–2. Use the raw rating difference before venue effects and
+  // cap the supplement independently of the existing mismatch bonus.
+  const adjustment=options.scoringPolicy==='club-goals-v3'&&options.homeFavouriteBonus&&
+    options.homeAdvantage===undefined&&f.stage==='league'&&!f.tie&&!f.neutral
+    ? Math.min(.45,Math.max(0,home-away-100)*.002) : 0
   // Preserve knockout tightness relative to the league mean. There is no
   // independent sample of regulation-only domestic knockout scores.
   const mean=calibrated
-    ? (options.leagueMean??2.77)*goalRate*(f.tie ? .90/.95 : 1)
+    ? ((options.leagueMean??2.77)+adjustment)*goalRate*(f.tie ? .90/.95 : 1)
     : 2.52 * goalRate * (f.tie ? .90 : .95)
   const total = mean + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
   const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))

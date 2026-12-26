@@ -53,7 +53,8 @@ try{
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json')))
     const args=['Scoring',start,packs,settings,seed,saves.currentEloPolicy]
     const preview=saves.create(...args)
-    assert.equal(preview.scoringPolicy,'club-goals-v2')
+    assert.equal(preview.scoringPolicy,'club-goals-v3')
+    const v2={...copy(preview),scoringPolicy:'club-goals-v2'}
     const v1={...copy(preview),scoringPolicy:'club-goals-v1'}
     const legacy=old?old.create(...args):copy(preview)
     if(!old)delete legacy.scoringPolicy
@@ -62,12 +63,12 @@ try{
     const middle=start==='2026-01-01'?'2026-03-31':'2026-10-31'
     const end=start==='2026-01-01'?'2026-06-30':'2026-12-31'
     const editions=[]
-    for(const [initial,policy] of [[legacy,undefined],[v1,v1.scoringPolicy],[preview,currentScoringPolicy]]){
+    for(const [initial,policy] of [[legacy,undefined],[v1,v1.scoringPolicy],[v2,v2.scoringPolicy],[preview,currentScoringPolicy]]){
       saves.validate(initial)
       const t=saves.change(saves.branch(copy(initial),'New branch'),begin)
       const base=state(t)
       assert.equal(base.options.scoringPolicy,policy)
-      assert.equal(homeEdge(base.options),policy===currentScoringPolicy?45:policy?40:60)
+      assert.equal(homeEdge(base.options),!policy?60:policy===v1.scoringPolicy?40:45)
       assert.equal(base.version.includes(policy??'club-goals-'),!!policy)
       assert.equal(base.version,versionFor(base.options))
       assert(!('leagueMean' in base.options))
@@ -100,6 +101,18 @@ try{
         ])
         assert.throws(()=>saves.validate({...stored,scoringPolicy:currentScoringPolicy}),/scoring policy/)
       }
+      if(policy===v2.scoringPolicy){
+        // ac044097, including the first rating settlement after reload.
+        assert.deepEqual([hash(state(first)),hash(state(finished))],start==='2026-01-01'?[
+          '05d3d013312b4a1343de248112e7425234bf8e293d9ed4bd27377daf4e6106ad',
+          'ea00541c99d82b9e4de988ccaf102aa7b1d9a3d52177f09a9e18b606b8d65c16'
+        ]:[
+          'e76861f39efee8f4a283ffdf8c07da66505f0333326969de4b69226dd8de7952',
+          '96c2ab3b0541538e86af5d60c1b7c4c009d3126b45bde164cfc8225b8bfd6711'
+        ])
+        assert.throws(()=>saves.validate({...stored,scoringPolicy:currentScoringPolicy}),/scoring policy/)
+      }
+      assert(!('homeFavouriteBonus' in base.options))
       const e=current(state(first),'ENG.1')
       const game=e.fixtures.find(f=>f.source==='simulated')
       assert(game&&!game.players&&!game.detail)
