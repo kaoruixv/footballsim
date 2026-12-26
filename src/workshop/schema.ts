@@ -33,7 +33,7 @@ export const omissions = {
   rankings:'special ranking criteria', title:'title deciders', movement:'promotion and relegation rules',
   regional:'cross-group matches and playoffs'
 }
-export const copyVersions = {
+const baseCopyVersions = {
   'club-c45.5-real1-selective-v1-linked-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3 Linked seasons with real rosters',
   'club-c45.5-selective-v1-linked-v1-final-parent-v1-played-fixture-v1':'R3 Linked seasons',
   'club-c45.5-real1-selective-v1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'R3 Domestic seasons with real rosters',
@@ -69,6 +69,18 @@ export const copyVersions = {
   'club-c45.5-real1-starter-first-v1-final-parent-v1-adaptive-v1-played-fixture-v1':'C4.5.5 Adaptive played bans',
   'club-c45.5-real1-starter-first-v1-final-parent-v1-adaptive-v1':'C4.5.5 Real adaptive grid',
 }
+// Scoring changes the source version, not the format being copied. Keep the
+// full identifier for archive comparisons and allow only known rulesets.
+const scoredVersions:Record<string,string>={}
+for(const [version,label] of Object.entries(baseCopyVersions)){
+  if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-'))continue
+  for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4'] as const){
+    if(version.includes('-selective-v3-')&&policy!=='club-goals-v4')continue
+    const key=version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-'+policy)
+    scoredVersions[key]=label+' · '+policy
+  }
+}
+export const copyVersions={...baseCopyVersions,...scoredVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }

@@ -16,6 +16,8 @@ const hash=s=>createHash('sha256').update(JSON.stringify(s)).digest('hex')
 try{
   const load=await open('.')
   const saves=await load('club/saves')
+  const {clubFormat}=await load('workshop/copies')
+  const {decode}=await load('workshop/schema')
   const {currentScoringPolicy,competitionRates,homeEdge}=await load('engine/club/match')
   const {clubMatchReport}=await load('engine/club/report')
   const {current,versionFor}=await load('engine/club/index')
@@ -74,6 +76,12 @@ try{
       assert.equal(homeEdge(base.options),!policy?60:policy===v1.scoringPolicy?40:45)
       assert.equal(base.version.includes(policy??'club-goals-'),!!policy)
       assert.equal(base.version,versionFor(base.options))
+      const league={code:'ENG.1',season:packs[0].season,title:packs[0].title,league:true,
+        ids:Object.keys(packs[0].clubs).map(id=>'c:'+id)}
+      const template=await clubFormat(league,t)
+      assert.equal(decode(JSON.stringify(template)).copiedFrom.version,base.version)
+      const unknown={...t,snapshot:{...t.snapshot,simulation:{...t.snapshot.simulation,version:base.version+'-unknown'}}}
+      await assert.rejects(clubFormat(league,unknown),/rules version is not supported/)
       assert(!('leagueMean' in base.options))
       assert.equal(homeEdge({...base.options,homeAdvantage:0}),0)
       assert.throws(()=>versionFor({...base.options,scoringPolicy:'unknown'}),/scoring policy/)
