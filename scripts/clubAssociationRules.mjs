@@ -4,7 +4,8 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const options={domesticVersion:7,domesticPolicy:'selective-v6',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v7',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const at=(e,n)=>e.table[n-1].club
   const moves=(e,kind)=>e.movements.filter(m=>m.kind===kind)
@@ -17,6 +18,15 @@ try{
       return apply(s,{type:'advance',through:'2029-06-30'})
     }
     const s=run(packs)
+    const catalogue=feederCatalogue(s)
+    const pools=catalogue['ROU.3']
+    assert.equal(pools.length,8)
+    const jan=start==='2026-01-01'
+    assert.equal(new Set(pools.flat().map(c=>c.id)).size,jan?86:88)
+    assert(pools.flat().every(c=>!c.name.endsWith(' 2')&&!/Șugag|FCU 1948/.test(c.name)))
+    assert.equal(catalogue['NIR.3'][0].length,jan?2:12)
+    assert.deepEqual(feederCatalogue({...s,options:{...s.options,domesticPolicy:'selective-v6'}}),{})
+    if(jan)assert.deepEqual(['north','south'].map(z=>catalogue['WAL.3.'+z][0].length),[9,17])
     const get=(code,y=2026)=>s.editions.find(e=>e.competition===code&&parseInt(e.season)===y)
     const bel=stage(get('BLR.2'),'survival')
     assert.deepEqual(bel.map(f=>f.date),['2026-12-02','2026-12-05'])
@@ -63,7 +73,14 @@ try{
       assert.equal(moves(startField.find(e=>e.competition===wales[0]),'promotion').length,2)
       assert.deepEqual(moves(startField.find(e=>e.competition==='WAL.1'),'relegation'),
         [{club:last,kind:'relegation',target:wales[1]}])
-      assert.equal(moves(get('NIR.3'),'promotion').length,0)
+      for(const code of wales){
+        assert.equal(get(code).table.length,16)
+        const {admitted,relegated}=get(code,2025).feederDecision
+        assert.equal(admitted.length,3)
+        assert.equal(relegated.length,1)
+        assert(admitted.every(id=>get(code).clubs[id]))
+        assert(!get(code).clubs[relegated[0]])
+      }
       assert.equal(moves(get('CRO.3',2025),'promotion').length,5)
       assert.equal(moves(get('CRO.2',2025),'relegation').length,1)
       assert.equal(stage(get('CRO.3',2027),'survival').length,2)
@@ -89,9 +106,39 @@ try{
     assert.equal(retention.length,2)
     assert.deepEqual(retention.map(f=>f.home),[at(rom,12),at(rom,20)])
     const loser=retention[1].winner===at(rom,12)?at(rom,20):at(rom,12)
-    assert.deepEqual(rom.feederDecision,{from:'ROU.3',relegated:[13,14,21,22].map(n=>at(rom,n)).concat(loser),admitted:[]})
-    const nir=get('NIR.2')
-    assert.deepEqual(nir.feederDecision,{from:'NIR.3',relegated:[at(nir,15),at(nir,16)],playoffClub:at(nir,14),admitted:[]})
+    assert.equal(rom.feederDecision.from,'ROU.3')
+    assert.deepEqual(rom.feederDecision.relegated,[13,14,21,22].map(n=>at(rom,n)).concat(loser))
+    if(start==='2026-01-01')assert(get('ROU.2',2025).deferred&&!get('ROU.2',2025).feederDecision)
+    for(const y of [2026,2027]){
+      const {admitted,relegated}=get('ROU.2',y).feederDecision
+      const next=get('ROU.2',y+1)
+      assert.equal(new Set(admitted).size,5)
+      assert.equal(next.table.length,22)
+      assert(admitted.every(id=>next.clubs[id]&&!next.clubs[id].name.endsWith(' 2')))
+      assert(relegated.every(id=>!next.clubs[id]))
+    }
+    const firstFive=rom.feederDecision.admitted
+    for(const [i,id] of firstFive.slice(0,4).entries())
+      assert(pools.slice(i*2,i*2+2).flat().some(c=>c.id===id))
+    assert(pools.flat().some(c=>c.id===firstFive[4]))
+    const closed=run([read('core/ROU.2')],{regulations:{'ROU.3/2026-27':{excluded:pools.slice(0,2).flat().map(c=>c.id)}}})
+    assert.deepEqual(closed.editions.find(e=>e.season==='2026-27').feederDecision.admitted,[])
+    const prior=run(packs.filter(p=>/^(NIR|ROU)\./.test(p.competition)),{domesticPolicy:'selective-v6'})
+    const oldEdition=code=>prior.editions.find(e=>e.season==='2026-27'&&e.competition===code)
+    assert.deepEqual(oldEdition('ROU.2').feederDecision.admitted,[])
+    assert.equal(oldEdition('NIR.2').feederDecision.playoffClub,at(oldEdition('NIR.2'),14))
+    if(jan)assert.equal(moves(oldEdition('NIR.3'),'promotion').length,0)
+    else assert(!oldEdition('NIR.3'))
+    const nir=get('NIR.2'),conference=get('NIR.3')
+    assert.deepEqual(conference.splits.map(g=>g.length),[6,6])
+    assert(conference.table.every(r=>r.played===32))
+    const playoff=stage(conference,'survival')
+    assert.equal(playoff.length,2)
+    assert.deepEqual(playoff.map(f=>f.home),[at(conference,2),at(nir,15)])
+    assert(moves(conference,'promotion').some(m=>m.club===at(conference,1)))
+    assert(moves(nir,'relegation').some(m=>m.club===at(nir,16)))
+    assert.deepEqual(conference.feederDecision.relegated,[at(conference,12)])
+    for(const name of ['St James Swifts','Rosario YC'])assert(Object.values(conference.clubs).some(c=>c.name===name))
     // Exercise the declaration API in isolation using real registered clubs
     // outside the selected pack. This is not a historical promotion list.
     const reserve=Object.values(read('core/ROU.1').clubs).slice(0,5)

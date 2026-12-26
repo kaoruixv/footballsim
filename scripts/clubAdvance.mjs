@@ -26,6 +26,7 @@ try{
   const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const {fullBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const {reserveTeam,reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
@@ -45,12 +46,19 @@ try{
     assert.equal(count(awards.map(a=>a.club)),awards.length)
     assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE']))
     const known=new Set(s.packs.flatMap(p=>Object.keys(p.clubs)))
+    for(const club of Object.values(feederCatalogue(s)).flat(2)){
+      // A registered feeder may also qualify by winning the domestic cup
+      // without ever reaching the top league.
+      if(s.editions.some(e=>parseInt(e.season)<year&&e.clubs[club.id]&&(
+        e.competition===club.association+'.1'||(e.competition===club.association+'.Cup'&&e.champion===club.id)
+      )))known.add(club.id)
+    }
     for(const a of awards){
       assert(known.has(a.club),JSON.stringify(a))
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
     }
-    if(['selective-v4','selective-v5','selective-v6'].includes(s.options.domesticPolicy)){
+    if(['selective-v4','selective-v5','selective-v6','selective-v7'].includes(s.options.domesticPolicy)){
       const prior=s.editions.filter(e=>parseInt(e.season)===year-1&&e.complete&&e.continentalWinner)
       for(const e of prior){
         const winner=e.continentalWinner

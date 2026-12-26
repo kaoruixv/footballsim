@@ -1,4 +1,4 @@
-import {auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
+import {feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
@@ -21,7 +21,7 @@ import { unique } from './formats'
 import { check, playMatch, strength, validateScore } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
-import {settleFeeders} from './feeders'
+import {conferenceRule,refillWales,settleFeeders} from './feeders'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
 import {openPool,poolOrder,type RatingAt} from './pools'
@@ -52,7 +52,7 @@ export function versionFor(options: Options) {
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -68,14 +68,14 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   const c4 = c45 || options.domesticVersion === 2
   const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}) }
   if(federationPolicy(options.domesticPolicy))federationRules(rules,start,year,revisedFederations(options.domesticPolicy),playoffPolicy(options.domesticPolicy),auditedPolicy(options.domesticPolicy))
-  if(options.domesticPolicy==='selective-v6'&&start==='2026-07-01'){
+  if(feederPolicy(options.domesticPolicy)&&start==='2026-07-01'){
     // FFA round 16 and winter table confirm 14 active clubs. No verified
     // licence pass-down or promotion tie for this edition.
     rules['ARM.2']={calendar:'winter',size:14,legs:2,provisional:true}
   }
-  if(options.domesticPolicy==='selective-v6'&&year>=2026&&rules['NIR.3']){
-    // The remaining PIL membership cannot supply a national conference result.
-    delete rules['NIR.3'].promotion
+  if(feederPolicy(options.domesticPolicy)&&year>=2026&&rules['NIR.3']){
+    if(options.domesticPolicy==='selective-v6')delete rules['NIR.3'].promotion
+    else rules['NIR.3']=conferenceRule()
   }
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
@@ -219,6 +219,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         for(const [code,ids] of fields){
           if(code.startsWith('BIH.3.fbih-')||code==='BIH.2.fbih'||code==='CRO.3'||code==='NIR.3'||code.startsWith('WAL.2.'))
             rules[code].size=ids.length
+          if(code==='NIR.3'&&options.domesticPolicy==='selective-v7'&&ids.length!==12)
+            rules[code]={calendar:'winter',size:ids.length,provisional:true}
         }
       }
       for(const zone of ['ne','nw','se','sw']){
@@ -269,15 +271,23 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         const format=vacant?{...rule,size:ids.length}:rule
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
-          : league(cal,code,p.title,ids,y,format,first?p:undefined)
-        if(options.domesticPolicy==='selective-v6'&&start==='2026-07-01'&&code==='ARM.2')
+          : league(cal,code,code==='NIR.3'&&y>=2026&&options.domesticPolicy==='selective-v7'&&ids.length===12?
+            'National Conference Premier':p.title,ids,y,format,first?p:undefined)
+        if(feederPolicy(options.domesticPolicy)&&start==='2026-07-01'&&code==='ARM.2')
           warning(e,'FFA winter field. Home and away schedule projected. Promotion awaits verified licensing and playoff rules.')
         if(vacant)warning(e,code.startsWith('SCO.5.')?'Adjusted field following the Club 42 regional declaration.':
           'Adjusted league field: reserve replacement unavailable in the database.')
         if(compass&&code.startsWith('GER.4.')&&fields.get('GER.4.bayern')?.length===0)
-          warning(e,options.domesticPolicy==='selective-v6'?'DFB four-group format. Geographic assignments are provisional.':
+          warning(e,feederPolicy(options.domesticPolicy)?'DFB four-group format. Geographic assignments are provisional.':
             'DFB four-group format. Geographic assignments are provisional. No Oberliga replacements available.')
         leagues.set(code, e)
+      }
+      // July has no historical PIL pack. The official Conference list is
+      // a background dependency only when the Championship itself is played.
+      if(!summer&&start==='2026-07-01'&&cal.feeders['NIR.3']&&!leagues.has('NIR.3')){
+        const ids=fields.get('NIR.3')??cal.feeders['NIR.3'][0]
+        rules['NIR.3']=conferenceRule()
+        leagues.set('NIR.3',league(cal,'NIR.3','National Conference Premier',ids,y,rules['NIR.3']))
       }
       const active=new Map([...leagues].filter(([code])=>settings[code]!=='database-only'))
       if (cal.c45 && summer) latvianFinals(cal,active)
@@ -285,7 +295,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       for (const [code, ids] of exchange(cal, leagues, rules, y)) {
         if (!leagues.get(code)?.deferred) fields.set(code, ids)
       }
-      if(options.domesticPolicy==='selective-v6'&&!summer)settleFeeders(cal,leagues,fields,y)
+      if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
       if(playoffPolicy(options.domesticPolicy)&&!summer&&y===2025){
         // No lower-tier scores at this anchor. Never infer an opening
@@ -314,7 +324,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           ['NIR.2',['NIR.3']],['BIH.2.fbih',bosnia]] as const){
           const upper=leagues.get(target)
           if(!upper||!(upper.complete||upper.deferred)||!codes.every(code=>leagues.get(code)?.deferred))continue
-          const current=options.domesticPolicy==='selective-v6'
+          const current=feederPolicy(options.domesticPolicy)
           const welsh=current&&target==='WAL.1'
           const entrants=codes.map(code=>{
             const e=leagues.get(code)!
@@ -340,10 +350,12 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
               keep.push(club)
               upper.movements.push({club,kind:'relegation',target:code})
             }
+            if(code==='NIR.3'&&cal.feeders[code])keep.push(...cal.feeders[code][0])
             fields.set(code,keep)
             for(const club of entrants[i])group.movements.push({club,kind:'promotion',target})
             warning(group,'Expansion uses seeded eligible members. No opening table or champion inferred.')
           })
+          if(welsh&&cal.feeders['WAL.3.north'])refillWales(cal,leagues,fields,rating)
           warning(upper,'Expanded from the known feeder pool. Regional allocation and licensing are provisional.')
         }
       }

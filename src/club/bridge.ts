@@ -22,7 +22,7 @@ const additional = {
   '2026-07-01':domesticRules('2026-07-01',2026)
 }
 const latest = (start:Start)=>leagueRulesFor(start,start==='2026-01-01'?2025:2026,
-  {domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v6'})
+  {domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v7'})
 const current={'2026-01-01':latest('2026-01-01'),'2026-07-01':latest('2026-07-01')}
 const c4 = {
   '2026-01-01':domesticRules('2026-01-01',2025,true,false),

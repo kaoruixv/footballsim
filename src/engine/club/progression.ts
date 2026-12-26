@@ -1,4 +1,4 @@
-import {auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
+import {feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
 import {rememberTable} from './phases'
@@ -48,7 +48,7 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
     const [a,b]=e.splits.slice(1).map(group=>rows.filter(r=>group.includes(r.club))[5].club)
     const result=cal.tie(e,'retention-final',a,b,date,2)
     if(!result)return false
-    if(cal.input.options.domesticPolicy==='selective-v6'){
+    if(feederPolicy(cal.input.options.domesticPolicy)){
       const bottom=e.splits.slice(1).flatMap(group=>rows.filter(r=>group.includes(r.club)).slice(-2).map(r=>r.club))
       e.feederDecision={from:'ROU.3',relegated:[...bottom,result.loser],admitted:[]}
     }else warning(e,'Liga 3 replacements unavailable. Survival result recorded without a field exchange.')
@@ -518,7 +518,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
           // ABFF draws first hosting rights annually. Only the 2026
           // draw and dates are known. Keep delayed games in sequence.
-          const belarus=code==='BLR.2'&&cal.input.options.domesticPolicy==='selective-v6'
+          const belarus=code==='BLR.2'&&feederPolicy(cal.input.options.domesticPolicy)
           const drawn=belarus&&year===2026
           const [a,b]=drawn?[incumbent,challenger]:
             belarus||route.combined==='bulgaria'?shuffle([incumbent,challenger],cal.input.seed,code+e.season+'/survival'):

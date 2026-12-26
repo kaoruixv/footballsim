@@ -1,3 +1,4 @@
+import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
 import { check, playMatch, validateScore } from './match'
@@ -35,6 +36,7 @@ class DateMembership {
 // survives the command. Recorded dates take priority over generated windows.
 export class Calendar {
   readonly clubs: Record<string, Club> = {}
+  readonly feeders:Record<string,string[][]>={}
   readonly editions: Edition[] = []
   private readonly fixtureIds = new Map<string,Set<string>>()
   private readonly booked = new DateMembership()
@@ -184,6 +186,14 @@ export class Calendar {
       }
     }
     for (const c of input.options.reserve ?? []) register(c)
+    for(const [code,groups] of Object.entries(feederCatalogue(input))){
+      const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
+      this.feeders[code]=pools.map(group=>group.map(club=>{
+        check(!this.clubs[club.id],'Duplicate feeder club '+club.id)
+        register(club)
+        return club.id
+      }))
+    }
   }
   add(e: Edition, id: string) {
     const c = this.clubs[id]
