@@ -155,3 +155,34 @@ Use fixed January v6 strengths, chaos 55 and paired seeds 2400–2423. Each real
 | Combined 5,370 | 2.995 / 2.831 / 2.865 | 44.43 / 42.15 / 43.01 | 24.32 / 25.56 / 24.83 | 31.25 / 32.29 / 32.16 | 33.95 / 31.28 / 31.99 | 17.75 / 15.25 / 16.87 |
 
 Without earlier scores, summer tiers 2–5 rose from 2.886 to 3.537 goals per game. Home wins remain 1.42 percentage points low overall. Winter tiers 2+ still average 2.615 against 2.698, summer tier two draws remain high (24.59% against 18.73%), and tiers four and five slightly overshoot home wins and wide margins. The deepest sample is small and geographically concentrated. Check another season before further adjustments. Keep the independent archive outside runtime and the standard QA gate.
+
+## Independent seasons and home favourites
+
+Implementation `0b580d2ed3e1c29d4cf75096713e26be0907d3bd`. Only new 1.4.0 timelines pin `club-goals-v3`. Earlier sections describe the retained v1 and v2 models.
+
+### Reproduction and scope
+
+Run `node scripts/clubScoringSeasons.mjs /tmp/r4-independent-Matches.csv` with [Matches.csv at 25882a58](https://github.com/xgabora/Club-Football-Match-Data/blob/25882a58a736daf7ece3781940eac17ae1117a66/data/Matches.csv), SHA-256 `ef224cf2c252f07a842b3bcfd4ba5c718c25cedd8937ffa174a74b86b5ba4221`. Keep the file outside the repository. Use full-time scores, paired pre-match Elo, chaos 55 and 24 paired seeds (3400–3423). No imputed ratings. One March 2019 Greek fixture lacks both scores and is excluded.
+
+- Check v2 on 2023–24 and calendar 2023, with 2021 and 2022 starts for replication. The full 2023 cohort uses division priors alone and covers 5,565 of 9,789 rows. Separately use pre-January scores for winter leagues and pre-July scores for calendar-year leagues, evaluating only subsequent games. The full and later samples overlap. These compare distributions using dated ratings, without simulating the historical standings.
+- Across seven starts (2015–18 and 2021–23), 222 league-seasons gave 34,981 later results, 20,678 with both ratings. Including earlier league scores cut match-weighted absolute error in league means from 0.258 to 0.158 before mismatch adjustments. Only 22 of 6,788 winter tier 3+ games had both ratings. No extension to those tiers.
+- A trial based on absolute rating gaps improved the 2017 and 2018 starts but worsened close fixtures on the 2026 archive (2.5528 vs v2 2.6297 and observed 2.6684). Discarded. Clear home favourites had a goals shortfall in each of the seven starts. Reserve 2015–16 and 2016–17 for confirmation of the narrower rule. The 2026 archive is a recheck using January snapshot strengths, via `node scripts/clubScoringRefined.mjs ../club-data/uefa-research.sqlite3`.
+
+### Decision and results
+
+Retain the 45-point edge and all division means. Only regular non-neutral winter tier 1–2 league games with a home rating lead above 100 receive 0.002 additional expected **total** goals per point above 100, capped at 0.45. This conservative ramp follows the larger shortfall above 250. Apply the existing scoring share and goal-rate multiplier. Exclude ties and explicit home-advantage overrides. No additional random draws. Same inputs outside scope must give identical v2 and v3 scores. Progression after changed results can still diverge on new timelines.
+
+Each cell lists **observed / v2 / v3**. Shares are percentages. Counts are real matches, not simulation draws.
+
+| Sample | Goals/game | Home wins | Draws | 4+ goals |
+|---|---:|---:|---:|---:|
+| Full 2023, 5,565 | 2.772 / 2.746 / 2.783 | 43.52 / 42.67 / 42.99 | 26.18 / 24.93 / 24.64 | 31.03 / 29.56 / 30.31 |
+| Full 2023 home favourites, 1,150 | 3.040 / 2.764 / 2.942 | 67.91 / 66.16 / 67.72 | 20.43 / 21.07 / 19.64 | 37.13 / 30.18 / 33.79 |
+| Confirmation, 5,730 | 2.643 / 2.553 / 2.587 | 45.46 / 41.97 / 42.19 | 25.46 / 26.34 / 26.18 | 27.73 / 25.43 / 26.19 |
+| Confirmation home favourites, 1,075 | 2.944 / 2.627 / 2.807 | 69.77 / 65.48 / 66.67 | 18.51 / 21.64 / 20.80 | 35.16 / 26.73 / 30.81 |
+| All seven later samples, 20,678 | 2.686 / 2.666 / 2.700 | 44.72 / 42.29 / 42.55 | 25.73 / 25.60 / 25.41 | 28.37 / 27.94 / 28.70 |
+| Prior 2026 comparison, 5,370 | 2.995 / 2.865 / 2.879 | 44.43 / 43.01 / 43.13 | 24.32 / 24.83 / 24.74 | 33.95 / 31.99 / 32.32 |
+
+The remaining home-win gap varies by season. In the later 2023 subset v2 was already close (42.53% against 42.44%), and v3 rose to 42.90%. Across the seven later samples, v3 still underproduces draws and overproduces margins of three or more (15.96% against 15.04%). For the 2021–23 later samples the mean overshoots by 0.046. No general increase in home advantage or intensity.
+
+Summer check from Estonia's four III liiga regional standings, using the W/D/L and GF/GA fields in each archived table. Wins equal losses and goals for equal goals against per group. Summed goals divided by matches gave [2021](https://en.wikipedia.org/w/index.php?oldid=1385351164#III_liiga) 2,492/463, [2022](https://en.wikipedia.org/w/index.php?oldid=1387109875#III_liiga) 2,641/484 and [2023](https://en.wikipedia.org/w/index.php?oldid=1377390985#III_liiga) 2,276/422. A standalone 5.40 tier-five prior missed [2024](https://en.wikipedia.org/w/index.php?oldid=1377982766#III_liiga) (2,152/420 = 5.124) by more than the existing 4.95. Keep the pooled fallback. These are aggregate checks only, with no inferred fixtures or identities.
