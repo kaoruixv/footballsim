@@ -25,7 +25,11 @@ try {
     await p.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill('2022');
     await click('Launch 2022 Simulation');
     await p.getByRole('button',{name:'World Map',exact:true}).first().waitFor();
+    // The map button can render before the 2022 competition picker.
+    const notice=p.getByRole('dialog',{name:'UEFA Nations League format',exact:true});
+    if(!baseline) await notice.waitFor();
     await p.keyboard.press('Escape');
+    await notice.waitFor({state:'hidden'});
     const session=await p.context().newCDPSession(p);
     const heap=[];
     for(let n=0;n<6;n++){

@@ -54,6 +54,15 @@ if(p) await p.context().close()
 p=await (await browser.newContext({viewport:{width:w,height:900},isMobile:w<500,hasTouch:w<500})).newPage();p.setDefaultTimeout(20000)
 await p.context().route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
 p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)})
+// A restored timeline can mount its competition picker after the toolbar.
+// Handle the optional UNL notice when it actually blocks the next action.
+const unl=p.getByRole('dialog',{name:'UEFA Nations League format',exact:true})
+await p.addLocatorHandler(unl,async()=>{
+  const formats=p.locator('dialog[open][aria-label$=" format"]')
+  assert.equal(await formats.count(),1,'format notices must not stack')
+  await p.keyboard.press('Escape')
+  await formats.waitFor({state:'hidden'})
+})
 if(script) await p.addInitScript(script)
 await p.goto(url,{waitUntil:'domcontentloaded'})
 await p.getByTitle('Save and recovery').waitFor()
