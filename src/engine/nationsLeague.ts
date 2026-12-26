@@ -7,7 +7,11 @@ export type Route = 'finals'|'quarter'|'up'|'upTie'|'downTie'|'down'|'stay';
 // Use the field actually drawn for saves made before the three-league reform.
 export function leagueYear(t:Tournament) {
   const year=t.leagueFormatYear??t.year;
-  return year>=2029 && t.groups.some(g=>g.leagueTier==='D') ? 2025 : year;
+  // Smaller alternative worlds can have four League A groups but no League D.
+  // Only the expanded draw of three groups of six qualifies two best thirds.
+  if(year<2029)return year;
+  const top=t.groups.filter(g=>g.leagueTier==='A');
+  return top.length===3 && top.every(g=>g.nationIds.length===6) ? year : 2025;
 }
 
 export function route(year:number,tier:Tier,place:number,rank:number,size:number):Route {
