@@ -27,7 +27,7 @@ export function russianCup(cal:Calendar,p:Pack,year:number,current:Map<string,Ed
   const top=table(current.get('RUS.1')),first=table(current.get('RUS.2'))
   const fixed=cal.input.start==='2026-07-01'&&year===2026&&!!rules.groups
   const past=old&&cal.input.start==='2026-01-01'
-  if(!rules.pool||!rules.historicalStages||top.length!==16||first.length!==18){e.deferred=true;warning(e,'Russian Cup requires both national divisions and the cup entrant catalogue.');return e}
+  if(!rules?.pool||!rules.historicalStages||top.length!==16||first.length!==18){e.deferred=true;warning(e,'Russian Cup requires both national divisions and the cup entrant catalogue.');return e}
   const tie=(stage:string,field:Pairing[],d:string,legs=1,ret?:string,neutral=false)=>{
     unique(field.flatMap(g=>[g.home,g.away]),stage)
     const outcomes=field.map((g,i)=>{

@@ -241,7 +241,7 @@ try {
     const selected=[...baseline.map(h=>h+'.1'),...codes,'ENG.FA','ENG.EFL','SUI.2']
     const packs=selected.filter(c=>existsSync(path+'core/'+c+'.json')).map(c=>read('core/'+c))
     for(const e of generatedEntries(start).filter(e=>e.competition.endsWith('.Cup')))
-      packs.push({...e,start,clubs:{},ties:[],results:[]})
+      packs.push(e.competition==='RUS.Cup'?JSON.parse(readFileSync(`src/engine/club/russianCup-${start}.json`,'utf8')):{...e,start,clubs:{},ties:[],results:[]})
     const background=Object.fromEntries(packs.map(p=>[p.competition,'background']))
     for(const c of Object.keys(requiredBackground(background,start))){
       background[c]='background'
@@ -257,7 +257,7 @@ try {
         const champions=s.editions.filter(e=>parseInt(e.season)===year-1 && e.competition.endsWith('.1') && e.complete)
         assert(champions.length>=50)
         for(const e of champions)if(e.clubs[e.champion]?.association===e.competition.slice(0,3))
-          assert(awarded.has(e.champion),e.competition+' '+e.season)
+          assert.equal(awarded.has(e.champion),e.competition!=='RUS.1',e.competition+' '+e.season+' default UEFA eligibility')
       }
     }
     console.log(start,packs.length,'background packs verified through 2028-29')
