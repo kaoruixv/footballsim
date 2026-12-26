@@ -96,3 +96,5 @@ to Super League 2. Administrative licensing and unmodeled tiers remain
 limitations. For other associations without confirmed new-promotion rules,
 the conservative restriction remains; catalogue coverage is not a claim
 of complete federation-rulebook verification.
+
+The [R3 federation review](R3-FEDERATIONS.md) records the selective-v3 Kazakhstan First League ceiling, parent demotions, Scottish guest-team exclusions and July Greek B-team exit rule with their official sources.
