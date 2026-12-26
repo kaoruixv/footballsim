@@ -1,5 +1,7 @@
 # R3 federation review
 
+The [55-association review](R3-ASSOCIATIONS.md) supersedes earlier rows for selective-v5, including Lithuanian promotion and the January Federation of Bosnia and Herzegovina division expansion.
+
 See the [selective-v4 review](R3-EUROPE.md) for the July Armenia and Greece follow-up, European qualification, Czech placement and cup path, and dated format changes.
 
 The baseline is `74088c78`. Counts refer to dated rows in [the audit](R3-LEAGUES.csv), so the same system may occur twice. The review covers every previously unsupported pack, closed route and unidentified parent. Sources below include national federations and delegated league organisers. Some online PDFs were available only as indexed extracts. This is a sporting model, with incomplete licensing and administrative decisions.
