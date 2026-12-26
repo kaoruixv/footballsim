@@ -12,6 +12,7 @@ try{
   try {
    const p=await context.newPage();p.setDefaultTimeout(45000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   const profileRequests=[];p.on('request',r=>{if(r.url().includes('/club-profiles/'))profileRequests.push(r.url())});
    await p.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
    const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click();
    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px page overflow');
@@ -32,13 +33,24 @@ try{
    assert(await p.locator('.club-standings .club-mark.ucl').count()>0);
    assert(await p.locator('.club-standings .club-position').count()>0);
    await p.getByText(/^UEFA access ·/).click();await p.getByText('How UEFA coefficients work').click();await fits();
-   await p.locator('.club-standings tbody tr').first().getByRole('button').click();
-   await p.getByText('League season results',{exact:true}).waitFor();
-   await p.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();
+   assert.equal(profileRequests.length,0,'profile data fetched before opening profile');
+   const opener=p.locator('.club-standings tbody tr').first().getByRole('button');
+   await opener.click();
+   const profile=p.getByRole('dialog',{name:/^Club profile:/});await profile.waitFor();
+   await profile.getByRole('button',{name:'History',exact:true}).click();
+   await profile.getByText('League season results',{exact:true}).waitFor();
+   await profile.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();
+   await profile.getByRole('button',{name:'Stadium',exact:true}).click();
+   await profile.getByText('Sourced ground history',{exact:true}).waitFor();
+   assert(profileRequests.length>0);assert.equal(await profile.getByText('Elo',{exact:true}).count(),0);
+   await p.keyboard.press('Escape');await profile.waitFor({state:'hidden'});assert(await opener.evaluate(el=>document.activeElement===el));
    await tab.getByRole('button',{name:'Matches',exact:true}).click();
-   await p.locator('.club-fixture-tile').first().click();
+   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match details|Watch or sim|View status/}).click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
    await centre.waitFor();await fits();
+   await centre.getByRole('button',{name:/View profile for/}).first().click();
+   await profile.waitFor();await fits();await profile.getByRole('button',{name:'Close club profile'}).click();
+   await profile.waitFor({state:'hidden'});assert(await centre.isVisible());
    await centre.getByRole('button',{name:'Lineups',exact:true}).click();
    await centre.getByText('Lineups unavailable.',{exact:true}).waitFor();
    await centre.getByRole('button',{name:'Stats',exact:true}).click();
@@ -68,7 +80,7 @@ try{
    await nav.getByRole('button',{name:'Club competitions'}).click();
    await click('Start simulation');await p.getByText('Saved · Revision 4',{exact:true}).waitFor();
    await nav.getByRole('button',{name:'Season timeline'}).click();await p.locator('.schedule-row').first().waitFor();
-   await p.locator('.schedule-row').first().click();
+   await p.locator('.schedule-row').first().getByRole('button',{name:/Open fixture:/}).click();
    await centre.waitFor();await fits();
    await centre.getByRole('button',{name:'Play match',exact:true}).click();
    await p.getByText('Saved · Revision 5',{exact:true}).waitFor();

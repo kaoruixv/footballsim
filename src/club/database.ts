@@ -181,6 +181,11 @@ export class ClubDatabase {
   async squad(start:Start,club:Club,competition:string,settings:Settings,version=databaseVersion) {
     check(settings[competition]==='detailed' && validClub(club.id) && club.profile?.squad,
       'No dated squad for this club.');
+    return this.profileSquad(start,club,version);
+  }
+  // Explicit on-demand profile read; does not change simulation detail levels.
+  async profileSquad(start:Start,club:Pick<Club,'id'|'profile'>,version=databaseVersion) {
+    check(validClub(club.id)&&club.profile?.squad,'No dated squad for this club.');
     const path='squad/'+club.id;
     return this.cached(version+'/'+start+'/'+path,async()=>{
       const data=validateSquad(await this.json<Squad>(start,path,version),start,club.id);
@@ -283,10 +288,14 @@ export class ClubDatabase {
   async evidence(pack:Pick<Pack,'competition'|'start'|'details'>, club:string, settings:Settings,version=databaseVersion) {
     check(settings[pack.competition]==='detailed' && validClub(club) && pack.details.includes(club),
       'No detailed evidence for this club.');
-    return this.cached(version+'/'+pack.start+'/detail/'+club,async()=>{
-      const data = await this.json<Evidence>(pack.start,'detail/'+club,version);
-      check(data.asOf===pack.start && data.club===club && data.registrationVerified===false &&
-        data.evidence.every(p=>p.player && validDate(p.lastSeen) && p.lastSeen<pack.start));
+    return this.profileEvidence(pack.start,club,version);
+  }
+  async profileEvidence(start:Start,club:string,version=databaseVersion) {
+    check(validClub(club),'Invalid club identifier');
+    return this.cached(version+'/'+start+'/detail/'+club,async()=>{
+      const data = await this.json<Evidence>(start,'detail/'+club,version);
+      check(data.asOf===start && data.club===club && data.registrationVerified===false &&
+        data.evidence.every(p=>p.player && validDate(p.lastSeen) && p.lastSeen<start));
       return data;
     });
   }
