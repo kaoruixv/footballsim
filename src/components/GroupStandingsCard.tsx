@@ -37,7 +37,7 @@ interface GroupStandingsCardProps {
   colSpanFull?: boolean;
 }
 
-const ROW_STYLE: Record<RowHighlightKind, string> = {
+export const ROW_STYLE: Record<RowHighlightKind, string> = {
   DIRECT: 'bg-emerald-500/[0.09] border-l-2 border-l-emerald-400',
   PLAYOFF: 'bg-sky-500/[0.09] border-l-2 border-l-sky-400',
   UNL_PLAYOFF: 'bg-violet-500/[0.09] border-l-2 border-l-violet-400',

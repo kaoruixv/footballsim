@@ -69,10 +69,11 @@ export function rankGroup(rows:Row[],group:Group,year:number,type:CompetitionTyp
   const first=mode==='H2H_FIRST'||auto&&(
     euro&&year>=1996 || world&&(qual?year===2006:year>=2026) || type==='NATIONS_LEAGUE');
   const second=auto&&world&&!qual&&year>=1994&&year<2026;
-  const useConduct=auto&&((euro&&year>=2016)||(world&&year>=2018&&!qual));
+  const unl=type==='NATIONS_LEAGUE';
+  const useConduct=auto&&(unl||(euro&&year>=2016)||(world&&year>=2018&&!qual));
   for(const r of rows){
     r.drawLot=group.drawLots?.[r.nationId]??stableLot(r.nationId);
-    if(useConduct) r.penaltyPoints=conduct(group,r.nationId,euro);
+    if(useConduct) r.penaltyPoints=conduct(group,r.nationId,euro||unl);
     if(auto&&euro&&year>=2016) r.comparisonWins=r.won;
     if(useConduct&&!(world&&year<2026)) r.rankSeed=group.ranking?.[r.nationId];
   }
@@ -91,7 +92,7 @@ export function rankGroup(rows:Row[],group:Group,year:number,type:CompetitionTyp
       a[0]+=diff<0?win:Number(diff===0);
       h[1]+=diff; a[1]-=diff;
       h[2]+=m.homeScore; a[2]+=m.awayScore;
-      if(qual&&euro&&year>=2004&&year<=2012) a[3]+=m.awayScore;
+      if(unl&&year<=2021||qual&&euro&&year>=2004&&year<=2012) a[3]+=m.awayScore;
     }
     return split(part,['points','goal difference','goals','away goals'].map((key,i)=>
       ['Head-to-head '+key,(a,b)=>stats.get(b.nationId)![i]-stats.get(a.nationId)![i]]),
@@ -99,7 +100,7 @@ export function rankGroup(rows:Row[],group:Group,year:number,type:CompetitionTyp
   }
   function finish(part:Row[]):Row[]{
     const criteria:Criterion[]=[];
-    if(auto&&euro&&qual&&year>=2016){
+    if(auto&&(unl||euro&&qual&&year>=2016)){
       criteria.push(['Away goals',(a,b)=>(b.awayGoals??0)-(a.awayGoals??0)],['Wins',(a,b)=>b.won-a.won],
         ['Away wins',(a,b)=>(b.awayWins??0)-(a.awayWins??0)]);
     }

@@ -1,3 +1,5 @@
+import {unlAccess} from '../data/historical/unlAccess';
+import {leagueYear, route, sixTeamFixtures, type Tier, type Route} from './nationsLeague';
 import { regionalPath, asianByes2010, asianSeeds2010, routeId, type RegionalPath } from '../data/historical/regionalPaths';
 import { hexOpening, hexSteps, isRoute } from '../data/historical/concacafHex';
 import {hasStartingXI,fixtureYear} from './management'
@@ -2812,74 +2814,40 @@ function buildStraightKnockoutFromParticipants(
 function buildNationsLeagueGroups(
   eligible: Nation[],
   year: number,
-  priorUNL?: NationsLeagueStandings
+  priorUNL?: Pick<NationsLeagueStandings,'leagueMembers'|'year'>
 ): { groups: TournamentGroup[]; drawPots: DrawPot[]; drawMethodLabel: string } {
   const nationMap = new Map(eligible.map((n) => [n.id, n]));
   const eligibleSorted = [...eligible].sort((a, b) => b.elo - a.elo);
   const tiers: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
-  const tierBuckets: Record<'A' | 'B' | 'C' | 'D', Nation[]> = { A: [], B: [], C: [], D: [] };
-
-  const isInauguralFormat = year <= 2019;
-  const targets: Record<'A' | 'B' | 'C', number> = isInauguralFormat
-    ? { A: 12, B: 12, C: 15 }
-    : { A: 16, B: 16, C: 16 };
-
-  if (priorUNL) {
-    const used = new Set<string>();
-    for (const t of tiers) {
-      for (const id of priorUNL.leagueMembers[t] ?? []) {
-        const nat = nationMap.get(id);
-        if (nat && !used.has(id)) {
-          if (t !== 'D' && tierBuckets[t].length >= targets[t]) continue;
-          tierBuckets[t].push(nat);
-          used.add(id);
-        }
-      }
-    }
-    const leftovers = eligibleSorted.filter((n) => !used.has(n.id));
-    for (const nat of leftovers) {
-      if (tierBuckets.A.length < targets.A) tierBuckets.A.push(nat);
-      else if (tierBuckets.B.length < targets.B) tierBuckets.B.push(nat);
-      else if (tierBuckets.C.length < targets.C) tierBuckets.C.push(nat);
-      else tierBuckets.D.push(nat);
-    }
-  } else {
-    tierBuckets.A = eligibleSorted.slice(0, targets.A);
-    tierBuckets.B = eligibleSorted.slice(targets.A, targets.A + targets.B);
-    tierBuckets.C = eligibleSorted.slice(targets.A + targets.B, targets.A + targets.B + targets.C);
-    tierBuckets.D = eligibleSorted.slice(targets.A + targets.B + targets.C);
-  }
+  const expanded = year>=2029 && eligible.length===54;
+  const [a,b,c]=year<=2019?[12,12,15]:expanded?[18,18,18]:[16,year===2023&&eligible.length===54?15:16,16];
+  // Keep access order through suspension and field-size changes. New entrants
+  // fill vacancies after returning teams, never ahead of a playoff winner.
+  const order=new Set([...(priorUNL?tiers.flatMap(t=>priorUNL.leagueMembers[t]):[]),...eligibleSorted.map(n=>n.id)]);
+  const field=[...order].flatMap(id=>nationMap.get(id)??[]);
+  const tierBuckets={A:field.slice(0,a),B:field.slice(a,a+b),C:field.slice(a+b,a+b+c),D:field.slice(a+b+c)};
 
   const groups: TournamentGroup[] = [];
   const drawPots: DrawPot[] = [];
 
   for (let tIdx = 0; tIdx < tiers.length; tIdx++) {
     const tier = tiers[tIdx];
-    const tList = [...tierBuckets[tier]].sort((a, b) => b.elo - a.elo);
+    const tList = tierBuckets[tier];
     if (tList.length === 0) continue;
 
-    drawPots.push({
-      potNumber: tIdx + 1,
-      label: `League ${tier} (${tList.length} Teams)`,
-      nationIds: tList.map((n) => n.id),
-    });
-
-    const gCount =
-      year <= 2019
-        ? 4
-        : tier !== 'D'
-          ? Math.max(1, Math.min(4, Math.ceil(tList.length / 4)))
-          : tList.length <= 4
-            ? 1
-            : 2;
-
+    const gCount = expanded ? 3 : tier==='D'&&year>2019 ? (tList.length<=4?1:2) : 4;
     const buckets: Nation[][] = Array.from({ length: gCount }, () => []);
-    const potCount = Math.ceil(tList.length / gCount);
-    for (let p = 0; p < potCount; p++) {
-      const potRow = shuffle(tList.slice(p * gCount, (p + 1) * gCount));
-      for (let g = 0; g < potRow.length; g++) {
-        if (potRow[g]) buckets[g].push(potRow[g]);
-      }
+    const sizes=expanded?[6,6,6]:tier==='D'&&year>2019
+      ? year===2025?[2,tList.length-2]:[4,tList.length-4]
+      : tier==='B'&&year===2023&&tList.length===15?[4,3,4,4]:[4,4,4,4];
+    let offset=0;
+    for(const [index,count] of sizes.entries()){
+      const pot=tList.slice(offset,index===sizes.length-1?undefined:offset+count);
+      offset+=count;
+      if(!pot.length) break;
+      drawPots.push({potNumber:drawPots.length+1,label:`League ${tier} · Pot ${index+1}`,nationIds:pot.map(n=>n.id)});
+      const short=pot.length<gCount ? year===2023&&tier==='B'?1:year<=2019&&tier==='C'?0:-1 : -1;
+      shuffle(pot).forEach((nation,i)=>buckets[(i+(short>=0&&i>=short?1:0))%gCount].push(nation));
     }
 
     for (let g = 0; g < gCount; g++) {
@@ -2890,7 +2858,9 @@ function buildNationsLeagueGroups(
         name: gName,
         leagueTier: tier,
         nationIds: ids,
-        matches: buildRoundRobinMatches(ids, `unl_${tier}_${g + 1}`, 'GROUP', gName, undefined, true),
+        ranking:Object.fromEntries(tList.map((n,i)=>[n.id,i+1])),
+        rankLabel:'League access order',
+        matches: expanded?sixTeamFixtures(ids,`unl_${tier}_${g+1}`,gName):buildRoundRobinMatches(ids, `unl_${tier}_${g + 1}`, 'GROUP', gName, undefined, true),
       });
     }
   }
@@ -2898,189 +2868,88 @@ function buildNationsLeagueGroups(
   return {
     groups,
     drawPots,
-    drawMethodLabel: priorUNL
-      ? `UNL ${year >= 2025 ? '2024–25+ ' : year <= 2019 ? '2018–19 ' : '2020–23 '}Seeded from ${priorUNL.year} Pro/Rel`
-      : year <= 2019
-        ? 'UNL 2018–19 Format (12 / 12 / 15 / 16)'
-        : year >= 2025
-          ? 'UNL 2024–25+ Format (16 / 16 / 16 / 6 · QF + Pro/Rel Play-offs)'
-          : 'UNL 2020–23 Format (16 / 16 / 16 / 7)',
+    drawMethodLabel: expanded ? 'Three leagues of 18 · three pots per league'
+      : `UNL ${year} · ${tiers.map(t=>tierBuckets[t].length).join(' / ')}${priorUNL?` · seeded from ${priorUNL.year}`:''}`,
   };
 }
 
-export function computeNationsLeagueStandings(
-  tournament: Tournament,
-  nations: Record<string, Nation>,
-  movementDraw?: Match[]
-): NationsLeagueStandings {
-  const tiers: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
-  const tieredStandings: Record<'A' | 'B' | 'C' | 'D', GroupStanding[][]> = {
-    A: [],
-    B: [],
-    C: [],
-    D: [],
-  };
-
-  tournament.groups.forEach((g, idx) => {
-    const inferredTier: 'A' | 'B' | 'C' | 'D' =
-      g.leagueTier ??
-      (idx < 4 ? 'A' : idx < 8 ? 'B' : idx < 12 ? 'C' : 'D');
-    tieredStandings[inferredTier].push(
-      computeGroupStandings(g, nations, tournament.year, tournament.type, 'UEFA')
-    );
-  });
-
-  const sortRowsDesc = (rows: GroupStanding[]) =>
-    [...rows].sort(
-      (a, b) =>
-        b.points - a.points ||
-        b.gd - a.gd ||
-        b.gf - a.gf ||
-        (nations[b.nationId]?.elo ?? 0) - (nations[a.nationId]?.elo ?? 0)
-    );
-
-  const sortRowsAsc = (rows: GroupStanding[]) =>
-    [...rows].sort(
-      (a, b) =>
-        a.points - b.points ||
-        a.gd - b.gd ||
-        a.gf - b.gf ||
-        (nations[a.nationId]?.elo ?? 0) - (nations[b.nationId]?.elo ?? 0)
-    );
-
-  const leagueGroupWinners: Record<'A' | 'B' | 'C' | 'D', string[]> = {
-    A: [],
-    B: [],
-    C: [],
-    D: [],
-  };
-  const overallRanking: string[] = [];
-  const rawMembers: Record<'A' | 'B' | 'C' | 'D', string[]> = {
-    A: [],
-    B: [],
-    C: [],
-    D: [],
-  };
-
-  for (const tier of tiers) {
-    const gList = tieredStandings[tier];
-    if (gList.length === 0) continue;
-    const winners = sortRowsDesc(gList.map((s) => s[0]).filter(Boolean)).map((r) => r.nationId);
-    leagueGroupWinners[tier] = winners;
-
-    const maxRank = Math.max(...gList.map((s) => s.length), 0);
-    for (let r = 0; r < maxRank; r++) {
-      const rankRows = sortRowsDesc(gList.map((s) => s[r]).filter(Boolean));
-      for (const row of rankRows) {
-        if (!overallRanking.includes(row.nationId)) overallRanking.push(row.nationId);
-        if (!rawMembers[tier].includes(row.nationId)) rawMembers[tier].push(row.nationId);
-      }
-    }
+// A single projection feeds the UI, the bracket and the next access list.
+export function leagueProjection(t:Tournament,nations:Record<string,Nation>){
+  const year=leagueYear(t);
+  const tiers:Tier[]=['A','B','C','D'];
+  const bands={} as Record<Tier,string[][]>;
+  const routes=new Map<string,Route>();
+  const leagueMembers:NationsLeagueStandings['leagueMembers']={A:[],B:[],C:[],D:[]};
+  const leagueGroupWinners:NationsLeagueStandings['leagueGroupWinners']={A:[],B:[],C:[],D:[]};
+  const promotedIds:string[]=[], relegatedIds:string[]=[], overallRanking:string[]=[];
+  for(const [i,tier] of tiers.entries()){
+    const groups=t.groups.filter((g,j)=>(g.leagueTier??tiers[Math.floor(j/4)])===tier);
+    const size=Math.max(0,...groups.map(g=>g.nationIds.length));
+    bands[tier]=Array.from({length:size},(_,place)=>placeRows(groups,place,nations,t.year,t.type,'UEFA')
+      .map(r=>r.nationId));
+    leagueGroupWinners[tier]=bands[tier][0]??[];
+    bands[tier].forEach((band,p)=>band.forEach((id,r)=>{
+      if(routes.has(id)) return;
+      const path=route(year,tier,p+1,r+1,size);
+      routes.set(id,path);
+      overallRanking.push(id);
+      if(path==='up') promotedIds.push(id);
+      if(path==='down') relegatedIds.push(id);
+      leagueMembers[tiers[i+Number(path==='down')-Number(path==='up')]].push(id);
+    }));
   }
+  return {bands,routes,standings:{year:t.year,leagueMembers,leagueGroupWinners,overallRanking,promotedIds,relegatedIds}};
+}
 
-  const promoFromB = [...leagueGroupWinners.B];
-  const promoFromC = [...leagueGroupWinners.C];
-  const transition2027 = (tournament.leagueFormatYear ?? tournament.year) === 2027;
-  const promoFromD = transition2027 ? rawMembers.D : [...leagueGroupWinners.D];
-
-  const aBottom = sortRowsAsc(
-    tieredStandings.A.map((s) => s[s.length - 1]).filter(Boolean)
-  ).map((r) => r.nationId);
-  const bBottom = sortRowsAsc(
-    tieredStandings.B.map((s) => s[s.length - 1]).filter(Boolean)
-  ).map((r) => r.nationId);
-
-  const relFromA = transition2027 ? aBottom.slice(0,2) : aBottom;
-  const relFromB = transition2027 ? [] : bBottom;
-  const cLastRows = sortRowsAsc(
-    tieredStandings.C.map((s) => s[s.length - 1]).filter(Boolean)
-  );
-  const relFromCCount = transition2027 ? 0 :
-    (tournament.leagueFormatYear ?? tournament.year) >= 2025
-      ? Math.min(2, cLastRows.length)
-      : Math.min(tieredStandings.C.length, Math.max(0, promoFromD.length));
-  const relFromC = cLastRows.slice(0, relFromCCount).map((r) => r.nationId);
-
-  // 2024-25+ UNL Promotion/Relegation Play-offs (A 3rd vs B 2nd, B 3rd vs C 2nd, C best-2 4th vs D 2nd)
-  if ((tournament.leagueFormatYear ?? tournament.year) >= 2025) {
-    const drawSeries = (upperIds: string[], lowerIds: string[], tier: string) => {
-      for (let i = 0; i < Math.min(upperIds.length, lowerIds.length); i++) {
-        const upper = upperIds[i], lower = lowerIds[i];
-        for (const leg of [1, 2]) movementDraw?.push({
-          id: `UNL_${tier}_${i}_${leg}`, stage: 'PLAYOFF', matchday:leg,
-          groupName:`League ${tier} promotion/relegation · Leg ${leg}`,
-          homeId:leg===1?lower:upper, awayId:leg===1?upper:lower,
-          homeScore:null, awayScore:null, played:false,
-        });
-      }
-    };
-    const aThird = sortRowsDesc(tieredStandings.A.map((s) => s[2]).filter(Boolean)).map((r) => r.nationId);
-    const bSecond = sortRowsDesc(tieredStandings.B.map((s) => s[1]).filter(Boolean)).map((r) => r.nationId);
-    const bThird = sortRowsDesc(tieredStandings.B.map((s) => s[2]).filter(Boolean)).map((r) => r.nationId);
-    const cSecond = sortRowsDesc(tieredStandings.C.map((s) => s[1]).filter(Boolean)).map((r) => r.nationId);
-    const cPlayoffFourth = cLastRows.slice(relFromCCount).map((r) => r.nationId);
-    const dSecond = sortRowsDesc(tieredStandings.D.map((s) => s[1]).filter(Boolean)).map((r) => r.nationId);
-
-    if(tournament.year===2025&&tournament.drawMode==='HISTORICAL_DRAW'){
-      // Bind the 2025 draw to group positions, including counterfactual finishers.
-      const places=(tier:'A'|'B'|'C'|'D',rank:number,order:number[])=>order.map(i=>tieredStandings[tier][i]?.[rank]?.nationId).filter(Boolean);
-      drawSeries(places('A',2,[0,1,2,3]),places('B',1,[1,0,3,2]),'A');
-      drawSeries(places('B',2,[0,1,2,3]),places('C',1,[3,2,0,1]),'B');
-      const survivors=places('C',3,[3,2,0,1]).filter(x=>cPlayoffFourth.includes(x));
-      drawSeries(survivors,places('D',1,[0,1]),'C');
-    }else{
-      drawSeries(transition2027 ? [...aThird.slice(2),...aBottom.slice(2)] : aThird,bSecond.reverse(),'A');
-      drawSeries(transition2027 ? bBottom : bThird,cSecond.reverse(),'B');
-      if (!transition2027) drawSeries(cPlayoffFourth,dSecond.reverse(),'C');
-    }
-  }
-
-  const relASet = new Set(relFromA);
-  const promoBSet = new Set(promoFromB);
-  const relBSet = new Set(relFromB);
-  const promoCSet = new Set(promoFromC);
-  const relCSet = new Set(relFromC);
-  const promoDSet = new Set(promoFromD);
-
-  // Re-order overallRanking within each tier & group-rank band so promoted/staying teams rank above relegated teams
-  const allPromoSet = new Set([...promoFromB, ...promoFromC, ...promoFromD]);
-  const allRelSet = new Set([...relFromA, ...relFromB, ...relFromC]);
-  const orderedOverall: string[] = [];
-  for (const tier of tiers) {
-    const gList = tieredStandings[tier];
-    if (gList.length === 0) continue;
-    const maxRank = Math.max(...gList.map((s) => s.length), 0);
-    for (let r = 0; r < maxRank; r++) {
-      const rankRows = sortRowsDesc(gList.map((s) => s[r]).filter(Boolean));
-      rankRows.sort((a, b) => {
-        const aScore = allPromoSet.has(a.nationId) ? 2 : allRelSet.has(a.nationId) ? 0 : 1;
-        const bScore = allPromoSet.has(b.nationId) ? 2 : allRelSet.has(b.nationId) ? 0 : 1;
-        return bScore - aScore;
+export function computeNationsLeagueStandings(t:Tournament,nations:Record<string,Nation>,movementDraw?:Match[]):NationsLeagueStandings {
+  const {bands,routes,standings}=leagueProjection(t,nations);
+  if(!movementDraw) return standings;
+  const year=leagueYear(t);
+  const entrants=new Set(movementDraw.flatMap(m=>[m.homeId,m.awayId]));
+  const series=(tier:Tier,upper:string[],lower:string[])=>{
+    upper.forEach((high,i)=>{
+      const low=lower[i];
+      if(!low||low===high||entrants.has(low)||entrants.has(high)) return;
+      entrants.add(low);entrants.add(high);
+      for(const leg of [1,2]) movementDraw.push({
+        id:`UNL_${tier}_${i}_${leg}`,stage:'PLAYOFF',matchday:leg,
+        groupName:`League ${tier} ${year<2025?'relegation play-out':'promotion/relegation'} · Leg ${leg}`,
+        homeId:leg===1?low:high,awayId:leg===1?high:low,homeScore:null,awayScore:null,played:false
       });
-      for (const row of rankRows) {
-        if (!orderedOverall.includes(row.nationId)) orderedOverall.push(row.nationId);
-      }
-    }
+    });
+  };
+  const pool=(tier:Tier,path:Route)=>bands[tier].flat().filter(id=>routes.get(id)===path);
+  if(year<2025){
+    const last=pool('C','downTie');
+    series('C',last.slice(0,last.length/2),last.slice(last.length/2).reverse());
+  }else if(t.year===2025&&t.drawMode==='HISTORICAL_DRAW'){
+    const places=(tier:Tier,rank:number,order:number[])=>{
+      const groups=t.groups.filter(g=>g.leagueTier===tier);
+      return order.flatMap(i=>groups[i]?computeGroupStandings(groups[i],nations,t.year,t.type,'UEFA')[rank]?.nationId??[]:[]);
+    };
+    series('A',places('A',2,[0,1,2,3]),places('B',1,[1,0,3,2]));
+    series('B',places('B',2,[0,1,2,3]),places('C',1,[3,2,0,1]));
+    series('C',places('C',3,[3,2,0,1]).filter(id=>routes.get(id)==='downTie'),places('D',1,[0,1]));
+  }else{
+    // Reuse the saved draw lots so inspecting or reopening a table never consumes RNG.
+    const lots=Object.assign({},...t.groups.map(g=>g.drawLots));
+    const draw=(tier:Tier)=>pool(tier,'upTie').sort((a,b)=>(lots[a]??stableLot(a))-(lots[b]??stableLot(b)));
+    series('A',pool('A','downTie'),draw('B'));
+    series('B',pool('B','downTie'),draw('C'));
+    series('C',pool('C','downTie'),draw('D'));
   }
-
-  const leagueMembers: Record<'A' | 'B' | 'C' | 'D', string[]> = {
-    A: [...rawMembers.A.filter((id) => !relASet.has(id)), ...promoFromB],
-    B: [...rawMembers.B.filter((id) => !promoBSet.has(id) && !relBSet.has(id)), ...relFromA, ...promoFromC],
-    C: [...rawMembers.C.filter((id) => !promoCSet.has(id) && !relCSet.has(id)), ...relFromB, ...promoFromD],
-    D: [...rawMembers.D.filter((id) => !promoDSet.has(id)), ...relFromC],
-  };
-
-  return {
-    year: tournament.year,
-    leagueGroupWinners,
-    overallRanking: orderedOverall,
-    leagueMembers,
-    promotedIds: [...promoFromB, ...promoFromC, ...promoFromD],
-    relegatedIds: [...relFromA, ...relFromB, ...relFromC],
-  };
+  return standings;
 }
 
 function freezeRanking(t:Tournament,nations:Record<string,Nation>,history:Tournament[]){
+  if(t.type==='NATIONS_LEAGUE'&&t.drawMode==='HISTORICAL_DRAW'&&unlAccess[t.year]){
+    const ranking=Object.fromEntries(unlAccess[t.year].map((id,i)=>[id,i+1]));
+    for(const group of t.groups){
+      group.ranking=ranking;
+      group.rankLabel='UEFA access list';
+    }
+    return;
+  }
   if(!((t.type==='EUROS'&&t.year>=2016)||(t.type==='WORLD_CUP'&&t.year>=2026))) return;
   const groups=t.status==='QUALIFYING'?t.qualificationZones?.flatMap(z=>z.groups):t.groups;
   if(!groups?.length) return;
@@ -3620,6 +3489,8 @@ function createTournamentImpl(
   pinnedFormat?: FinalsFormatType,
   leagueFormatYear = year, second=false
 ): Tournament | null {
+  const previousLeague=type==='NATIONS_LEAGUE'?completedTournaments
+    .filter(x=>x.type==='NATIONS_LEAGUE'&&x.year===year-2&&x.status==='FINISHED').at(-1)?.nationsLeagueStandings:undefined;
   const priorUNL = disableNationsLeague
     ? undefined
     : [...completedTournaments]
@@ -3934,7 +3805,7 @@ function createTournamentImpl(
       };
     }
 
-    const fSpec: HistoricalFinalsSpec | null =
+    const fSpec: HistoricalFinalsSpec | null = type==='NATIONS_LEAGUE'&&previousLeague ? null :
       !withQualifications || !competitionSupportsQualifiersInYear(type, year, drawMode)
         ? second?secondCopa59:getHistoricalFinalsDraw(type, year)
         : null;
@@ -4485,7 +4356,7 @@ function createTournamentImpl(
 
   const drawn =
     type === 'NATIONS_LEAGUE'
-      ? buildNationsLeagueGroups(participants, leagueFormatYear, priorUNL)
+      ? buildNationsLeagueGroups(participants, leagueFormatYear, previousLeague)
       : histFmt.finalsFormat === 'SWISS_LEAGUE'
         ? buildSwissLeagueFromParticipants(participants, hostIds, year)
         : buildFinalsGroupsFromParticipants(
@@ -4501,7 +4372,8 @@ function createTournamentImpl(
           );
   const effectiveProcedureNote =
     type === 'NATIONS_LEAGUE'
-      ? leagueFormatYear >= 2025
+      ? leagueFormatYear>=2029 && participants.length===54 ? 'Three leagues of 18 · Six matches per team · League A top two and best two thirds to quarter-finals'
+      : leagueFormatYear >= 2025
         ? '2024–25+ Format: All 4 Leagues (A–D) home & away; League A Top 2 enter Quarter-Finals -> Finals; Promotion/Relegation + Euro/WC Play-Off pathway.'
         : '2018–23 Format: All 4 Leagues (A–D) home & away; 4 League A group winners enter Finals (SF -> Final); Promotion/Relegation + Euro/WC Play-Off pathway.'
       : histFmt.procedureNote;
@@ -4515,7 +4387,7 @@ function createTournamentImpl(
       hostIds,
       guestIds: cleanGuestIds.length > 0 ? cleanGuestIds : undefined,
       hostVote: resolvedVote,
-      drawMode,
+      drawMode: type==='NATIONS_LEAGUE'&&previousLeague?'SEEDED_POTS':drawMode,
       finalsFormat: histFmt.finalsFormat,
       procedureNote: effectiveProcedureNote,
       rulesetSummary: getEraCompetitionRules(type, year).summaryLabel,
@@ -4935,6 +4807,8 @@ export function placeRows(
   });
   const mode=groups[0]?.rankingMode?? simulationRules()?.ranking ?? activeTiebreakerOverride;
   const average=mode==='GOAL_AVERAGE'||mode==='ERA_AUTO'&&getEraCompetitionRules(type,year,conf).tiebreaker==='GOAL_AVERAGE';
+  if(type==='NATIONS_LEAGUE') return rows.sort((a,b)=>b.points-a.points||b.gd-a.gd||b.gf-a.gf||
+    (b.awayGoals??0)-(a.awayGoals??0)||b.won-a.won||(b.awayWins??0)-(a.awayWins??0)||comparePlaces(a,b));
   return rows.sort((a,b)=>comparePlaces(a,b,average));
 }
 
@@ -11352,24 +11226,31 @@ function buildBracketSlots(tournament:Tournament,nations:Record<string,Nation>):
     const aStandings = aGroups.map((g) =>
       computeGroupStandings(g, nations, tournament.year, tournament.type, 'UEFA')
     );
-    if ((tournament.leagueFormatYear ?? tournament.year) >= 2025 && aStandings.length === 4) {
-      const qfPairs: [number, number][] = tournament.year===2025 && tournament.drawMode==='HISTORICAL_DRAW'
-        ? [[2,1],[0,3],[3,2],[1,0]] : [[0,1],[2,3],[1,0],[3,2]];
-      qfPairs.forEach(([g1, g2], idx) => {
-        matches.push({
-          id: `QF_${idx}`,
-          stage: 'QF',
-          slotIndex: idx,
-          homeId: aStandings[g1][0]?.nationId ?? null,
-          awayId: aStandings[g2][1]?.nationId ?? null,
-          homeScore: null,
-          awayScore: null,
-          played: false,
-        });
-      });
-      for (let i = 0; i < 2; i++) {
-        matches.push({ id: `SF_${i}`, stage: 'SF', slotIndex: i, homeId: null, awayId: null, homeScore: null, awayScore: null, played: false });
+    if(leagueYear(tournament)>=2025){
+      const {bands,routes}=leagueProjection(tournament,nations);
+      const field=bands.A.flat().filter(id=>routes.get(id)==='quarter');
+      const lots=Object.assign({},...aGroups.map(g=>g.drawLots));
+      const group=(id:string)=>aGroups.findIndex(g=>g.nationIds.includes(id));
+      // Backtrack when a late choice would force a same-group rematch.
+      function pair(rest:string[]):string[]|undefined{
+        if(!rest.length) return [];
+        for(const id of rest){
+          if(group(id)===group(field[4-rest.length])) continue;
+          const tail=pair(rest.filter(x=>x!==id));
+          if(tail) return [id,...tail];
+        }
       }
+      const pairs=():string[][]=>{
+        if(tournament.year===2025&&tournament.drawMode==='HISTORICAL_DRAW')
+          return [[2,1],[0,3],[3,2],[1,0]].map(([a,b])=>[aStandings[a][0].nationId,aStandings[b][1].nationId]);
+        const unseeded=field.slice(4).sort((a,b)=>(lots[a]??stableLot(a))-(lots[b]??stableLot(b)));
+        const opponents=pair(unseeded);
+        if(field.length!==8||!opponents) throw new Error('Incomplete Nations League quarter-final field');
+        return opponents.map((id,i)=>[field[i],id]);
+      };
+      pairs().forEach(([homeId,awayId],i)=>matches.push({id:'QF_'+i,stage:'QF',slotIndex:i,homeId,
+        awayId,homeScore:null,awayScore:null,played:false}));
+      for(let i=0;i<2;i++) matches.push({id:'SF_'+i,stage:'SF',slotIndex:i,homeId:null,awayId:null,homeScore:null,awayScore:null,played:false});
     } else if (aStandings.length === 4) {
       matches.push({
         id: 'SF_0',
@@ -12550,10 +12431,20 @@ export function finalizeTournamentSummary(
     if (u.narrative) highlights.push(u.narrative);
   });
   if (penDrama) highlights.push(penDrama);
-  const unlStandings =
+  let unlStandings =
     tournament.type === 'NATIONS_LEAGUE'
       ? tournament.nationsLeagueStandings ?? computeNationsLeagueStandings(tournament, nations)
       : tournament.nationsLeagueStandings;
+  if(tournament.type==='NATIONS_LEAGUE'&&unlStandings){
+    // Keep the interim ranking for EURO/WC pathways. Seed the next draw by
+    // final order within each destination league, with the finals podium first.
+    const semis=tournament.knockoutMatches.filter(m=>m.stage==='SF').flatMap(m=>[m.homeId,m.awayId]);
+    const order=[...new Set([championId,runnerUpId,thirdPlaceId,...semis,...unlStandings.overallRanking])];
+    const members={...unlStandings.leagueMembers};
+    for(const tier of ['A','B','C','D'] as const)
+      members[tier]=[...members[tier]].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+    unlStandings={...unlStandings,leagueMembers:members};
+  }
   if (unlStandings) {
     const promoCodes = unlStandings.promotedIds
       .slice(0, 5)
@@ -12823,21 +12714,37 @@ export function updateLeagueMovement(t:Tournament):Tournament {
   if(!base) return t;
   const standings=structuredClone(base);
   for(const leg of t.knockoutMatches){
-    if(leg.stage!=='PLAYOFF'||leg.matchday!==2||!leg.played||!leg.homeId||!leg.awayId||leg.tieWinnerId!==leg.awayId) continue;
+    if(leg.stage!=='PLAYOFF'||leg.matchday!==2||!leg.played||!leg.homeId||!leg.awayId) continue;
+    const {homeId,awayId,tieWinnerId}=leg;
+    if(tieWinnerId!==homeId&&tieWinnerId!==awayId) continue;
     const upper=leg.id.split('_')[1] as 'A'|'B'|'C';
     const lower=({A:'B',B:'C',C:'D'} as const)[upper];
-    const {homeId,awayId} = leg;
-    standings.relegatedIds.push(leg.homeId);
-    standings.promotedIds.push(leg.awayId);
-    standings.leagueMembers[upper]=standings.leagueMembers[upper].map(id=>id===homeId?awayId:id);
-    standings.leagueMembers[lower]=standings.leagueMembers[lower].map(id=>id===awayId?homeId:id);
+    const members=standings.leagueMembers;
+    if(!lower||!members[upper].includes(homeId)) continue;
+    if(upper==='C'&&leagueYear(t)<2025){
+      const loser=tieWinnerId===homeId?awayId:homeId;
+      if(!members.C.includes(loser)) continue;
+      members.C=members.C.filter(id=>id!==loser);
+      members.D.unshift(loser);
+      standings.relegatedIds.push(loser);
+    }else if(tieWinnerId===awayId&&members[lower].includes(awayId)){
+      standings.relegatedIds.push(homeId);
+      standings.promotedIds.push(awayId);
+      members[upper]=members[upper].map(id=>id===homeId?awayId:id);
+      members[lower]=members[lower].map(id=>id===awayId?homeId:id);
+    }
   }
   return {...t,nationsLeagueStandings:standings};
 }
 
+export function canStartRecordedUnl(t:Tournament){
+  return t.type==='NATIONS_LEAGUE'&&t.year===2027&&t.drawMode==='HISTORICAL_DRAW'&&t.status==='GROUPS'&&
+    t.groups.length===14&&t.groups.every(g=>g.matches.every(m=>!m.played)&&
+      unl2027Scores.every(([, ,home,away])=>g.nationIds.includes(home)===g.nationIds.includes(away)));
+}
+
 export function startRecordedUnlKnockouts(t:Tournament):Tournament {
-  if(t.type!=='NATIONS_LEAGUE'||t.year!==2027||t.drawMode!=='HISTORICAL_DRAW'||t.status!=='GROUPS'||
-    t.groups.some(g=>g.matches.some(m=>m.played))) return t;
+  if(!canStartRecordedUnl(t)) return t;
   const groups=t.groups.map(g=>{
     const scores=unl2027Scores.filter(([, ,home])=>g.nationIds.includes(home));
     return {...g,matches:scores.map(([,day,home,away,h,a]):Match=>({
@@ -13490,7 +13397,8 @@ export function swapFinalsGroupTeams(
     g.officialTable=undefined;
     g.drawLots=undefined;
     if(gA.ranking||gB.ranking)g.ranking={...gA.ranking,...gB.ranking};
-    g.matches = buildRoundRobinMatches(
+    g.matches = tournament.type==='NATIONS_LEAGUE'&&leagueYear(tournament)>=2029
+      ?sixTeamFixtures(g.nationIds,`grp_swap_${stamp}_${idx}`,g.name):buildRoundRobinMatches(
       g.nationIds,
       `grp_swap_${stamp}_${idx}`,
       'GROUP',
@@ -13538,13 +13446,16 @@ export function redrawFinalsGroups(
     redrawPotSlots(slots,available,participantIds,nations,tournament.year,
       tournament.type==='COPA_AMERICA' && tournament.year===2024 ? ['argentina','brazil','mexico','usa'] : hostIds,
       tournament.type==='WORLD_CUP',false) : undefined;
+  const access=tournament.type==='NATIONS_LEAGUE'?Object.assign({},...tournament.groups.map(g=>g.ranking)):undefined;
   const drawn = tournament.finalsFormat==='SWISS_LEAGUE' ? buildSwissLeagueFromParticipants(participants,hostIds,tournament.year) : fixed && fixed.groups.length===tournament.groups.length ? {
     drawPots:fixed.drawPots,drawMethodLabel:archived?'Historical pots':'Saved finals pots',
     groups:tournament.groups.map((g,i)=>({...g,nationIds:fixed.groups[i],matches:buildRoundRobinMatches(
       fixed.groups[i],'finals_redraw_'+i,'GROUP',g.name)}))
   } :
     tournament.type === 'NATIONS_LEAGUE'
-      ? buildNationsLeagueGroups(participants, tournament.leagueFormatYear ?? tournament.year)
+      ? buildNationsLeagueGroups(participants,leagueYear(tournament),{year:tournament.year-2,leagueMembers:Object.fromEntries(
+        ['A','B','C','D'].map(tier=>[tier,tournament.groups.filter(g=>g.leagueTier===tier).flatMap(g=>g.nationIds).sort((a,b)=>access[a]-access[b])])
+      ) as NationsLeagueStandings['leagueMembers']})
       : buildFinalsGroupsFromParticipants(
           participants,
           hostIds,

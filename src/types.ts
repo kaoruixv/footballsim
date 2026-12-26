@@ -235,7 +235,7 @@ export interface DrawPot {
 }
 
 export type FieldMode = `FIELD_${TournamentSize}` | `FIELD_${number}/${FinalsFormatType}`;
-export type DrawMode = `LEAGUE_${2019 | 2021 | 2025}` | FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
+export type DrawMode = `LEAGUE_${2019 | 2021 | 2023 | 2025 | 2027 | 2029}` | FieldMode | 'INVITATIONS' | 'TIMELINE' | 'SEEDED_POTS' | 'HISTORICAL_POTS' | 'HISTORICAL_DRAW';
 
 export interface CompletedQualRound {
   drawMethodLabel?: string;

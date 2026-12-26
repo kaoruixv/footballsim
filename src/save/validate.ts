@@ -45,7 +45,7 @@ export function validateTemplate(t:Template,nations:TimelineState['nations'],str
 
 function drawMode(mode:string){
   if(!text(mode)) return false;
-  if(['SEEDED_POTS','HISTORICAL_POTS','HISTORICAL_DRAW','INVITATIONS','TIMELINE','LEAGUE_2019','LEAGUE_2021','LEAGUE_2025'].includes(mode)) return true;
+  if(['SEEDED_POTS','HISTORICAL_POTS','HISTORICAL_DRAW','INVITATIONS','TIMELINE','LEAGUE_2019','LEAGUE_2021','LEAGUE_2023','LEAGUE_2025','LEAGUE_2027','LEAGUE_2029'].includes(mode)) return true;
   const match=/^FIELD_(\d+)(?:\/(STANDARD_GROUPS|SWISS_LEAGUE|STRAIGHT_KNOCKOUT|FINAL_GROUP_STAGE|SEEDED_GROUPS_1954|SECOND_GROUP_STAGE_2X4|SECOND_GROUP_STAGE_4X3|WINNERS_ONLY_SF|WINNERS_TO_FINAL))?$/.exec(mode);
   return !!match&&Number(match[1])>=2&&Number(match[1])<=128;
 }

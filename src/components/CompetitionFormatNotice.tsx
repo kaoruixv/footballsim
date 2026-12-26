@@ -45,8 +45,14 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   const invitations=type==='WORLD_CUP' && year<1930;
   const league=type==='NATIONS_LEAGUE';
   const currentEra=leagueEra(saved ? (effective.startsWith('LEAGUE_') ? Number(effective.slice(7)) : saved.from) : previous?.leagueFormatYear ?? priorYear);
-  const leagueNote=(era:number)=>era===2019?'Leagues A/B/C: 12/12/15 · A winners → semifinals':
-    era===2021?'Leagues A/B/C: 16 each · A winners → semifinals':'Leagues A/B/C: 16 each · A top two → quarterfinals';
+  const leagueNote=(era:ReturnType<typeof leagueEra>)=>({
+    2019:'Leagues A/B/C · 12/12/15 · A winners → semifinals',
+    2021:'League C · two relegation play-outs',
+    2023:'League C · one play-out tie',
+    2025:'Four leagues · quarter-finals and three play-off paths',
+    2027:'League D closes · transition to three leagues',
+    2029:'Three leagues of 18 · six matches each',
+  })[era];
   const changed=league ? currentEra!==leagueEra(year) : fieldMode(current)!==fieldMode(proposed);
   const fixed=['FINALISSIMA','BRITISH_HOME','EAFF_CUP'].includes(type);
   useEffect(()=>{
@@ -57,7 +63,7 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   const label=COMPETITION_META[type].label;
   const alternatives:{label:string;mode:DrawMode}[] = [];
   if (league) {
-    for (const era of [2019,2021,2025] as const) alternatives.push({label:leagueNote(era),mode:`LEAGUE_${era}`});
+    for (const era of [2019,2021,2023,2025,2027,2029] as const) if(era!==2029||eligible===54) alternatives.push({label:leagueNote(era),mode:`LEAGUE_${era}`});
   } else if (type==='BALTIC_CUP') {
     alternatives.push({label:'Three-team table',mode:'FIELD_3/FINAL_GROUP_STAGE'});
     if (eligible>=4) alternatives.push({label:'Four-team knockout',mode:'FIELD_4/STRAIGHT_KNOCKOUT'});

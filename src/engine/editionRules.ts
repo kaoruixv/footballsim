@@ -85,6 +85,8 @@ export function editionKnockouts(t:Tournament,fixtures:Match[]):Match[]{
     if(type==='ASIAN_CUP'&&year===2023&&m.stage==='FINAL') date='2024-02-10';
     if(type==='AFF_CUP'&&year===2020&&m.stage==='FINAL') date=second?'2022-01-01':'2021-12-29';
     if(type==='OFC_CUP'&&year===2004&&m.stage==='FINAL') date=second?'2004-10-12':'2004-10-09';
+    if(type==='NATIONS_LEAGUE'&&m.stage==='PLAYOFF'&&year===2021) date=m.matchday===1?'2022-03-24':'2022-03-29';
+    if(type==='NATIONS_LEAGUE'&&m.stage==='PLAYOFF'&&year===2023) date=m.matchday===1?'2024-03-21':'2024-03-26';
     if(type==='NATIONS_LEAGUE'&&year===2025){
       if(m.stage==='PLAYOFF'&&m.id.startsWith('UNL_C_')) date=m.matchday===1?'2026-03-26':'2026-03-31';
       else if(m.stage==='QF'||m.stage==='PLAYOFF') date=m.matchday===1?'2025-03-20':'2025-03-23';
