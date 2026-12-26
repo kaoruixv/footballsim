@@ -117,3 +117,7 @@
   .club-side .club-crest{max-width:24px;max-height:24px}
   .setup-layout :is(input,select){font-size:16px}
 }
+
+.club-profile-link:focus-visible{outline:2px solid var(--color-accent-ink);outline-offset:2px;border-radius:4px}
+.club-profile{max-width:min(42rem,100%);overflow-wrap:anywhere}
+.club-profile .fm-btn{min-height:36px}

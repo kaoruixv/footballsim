@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {ClubLink} from '../club/profiles/context'
 import {Button,Choice,Num,Tick,type Editor} from './controls'
 import {pools} from './plan'
 import {resizeGuided} from './presets'
@@ -61,10 +62,10 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
       </div>
       {!filtered.length&&<p role="status">{filter==='clubs'&&!packs.length?'Select a saved club timeline to add clubs.':'No teams match these filters.'}</p>}
       <div className="cw-picker" aria-label="Available teams">
-        {filtered.map(x=><button className="fm-btn" key={x.id} aria-pressed={selected.has(x.id)}
+        {filtered.map(x=><span key={x.id} className="inline-flex items-center gap-1"><button className="fm-btn" aria-pressed={selected.has(x.id)}
           disabled={!selected.has(x.id)&&selected.size>=128}
           onClick={()=>selected.has(x.id)?remove(x.id):field(d=>d.teams.push(entry(x.id,destination)))}>
-          {selected.has(x.id)?'✓':'+'} {x.name}{managed.has(x.id)?' ★':''}{!x.id.startsWith('c:')&&' · '+Math.round(x.elo)}</button>)}
+          {selected.has(x.id)?'✓':'+'} {x.name}{managed.has(x.id)?' ★':''}{!x.id.startsWith('c:')&&' · '+Math.round(x.elo)}</button>{x.id.startsWith('c:')&&<ClubLink club={{id:x.id.slice(2),name:x.name}} iconOnly/>}</span>)}
       </div>
     </div>
     <div className="cw-section">
@@ -86,7 +87,7 @@ export function Teams({t,edit,advanced,teams,managed,packs}:Editor&Catalog){
       {t.teams.map((e,i)=>{
         const team=teams[e.id],name=team?.name??e.id+' (missing)'
         return <div className="cw-entry" key={e.id} role="group" aria-label={name}>
-          <div><strong>{name}{managed.has(e.id)?' ★':''}</strong><p>{team?.association}{!e.id.startsWith('c:')&&' · '+(team?Math.round(team.elo):'Unavailable')}</p></div>
+          <div><strong>{e.id.startsWith('c:')&&team?<ClubLink club={{id:e.id.slice(2),name}}/>:name}{managed.has(e.id)?' ★':''}</strong><p>{team?.association}{!e.id.startsWith('c:')&&' · '+(team?Math.round(team.elo):'Unavailable')}</p></div>
           <label>Position<select className="fm-control" aria-label={'Position of '+name} value={i} onChange={ev=>move(i,Number(ev.target.value))}>
             {t.teams.map((_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label>
           {advanced&&<Choice label="Entry stage" options={labels} value={e.entry} set={v=>edit(d=>d.teams[i].entry=v)}/>}

@@ -9,11 +9,13 @@ import type {State} from '../engine/club/types';
 import type {Match} from '../types';
 import type {Club,Edition,Fixture} from './contract';
 import {Crest} from './Crest';
+import {ClubLink} from './profiles/context';
+import {useProfileData,referenceGround} from './profiles/data';
 
-const team=(club?:Club)=> <span className="club-side min-w-0"><Crest club={club}/><span className="min-w-0 [overflow-wrap:anywhere]">{club?.name??'Unknown'}</span></span>;
+const team=(club?:Club)=> <ClubLink className="club-side min-w-0" club={club}/>;
 export const fixtureStatus=(f:Fixture)=>f.historicalUnknown?(f.publishedDate?'Published fixture · result unknown':'Historical fixture unknown'):!f.counts?'Annulled':f.source==='scheduled'?(f.publishedDate?'Published fixture':'Simulation schedule'):f.source;
 export function ClubFixtureCard({fixture:f,clubs,select}:{fixture:Fixture;clubs:Edition['clubs'];select:()=>void}){
-  return <button className="fixture-tile club-fixture-tile fm-card w-full rounded-md border p-3 text-left" onClick={select}>
+  return <div className="fixture-tile club-fixture-tile fm-card w-full rounded-md border p-3 text-left" onClick={select}>
     <div className="mb-2 flex flex-wrap justify-between gap-1 text-[11px] text-muted">
       <span>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'}{f.stage?' · '+f.stage:''}{f.leg?' · Leg '+f.leg:''}</span>
       <span>{fixtureStatus(f)}</span>
@@ -22,9 +24,9 @@ export function ClubFixtureCard({fixture:f,clubs,select}:{fixture:Fixture;clubs:
       score={<span className="fixture-score rounded border border-line bg-canvas px-2 py-1 text-center font-bold text-heading">{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks&&<small className="block text-amber-ink">({f.score.kicks.join('–')}p)</small>}</span>}/>
     <div className="mt-2 flex flex-wrap justify-between gap-1 border-t border-line pt-2 text-[11px] text-muted">
       <span>{f.historicalUnknown?'Historical result unknown':f.score&&!f.players?(f.source==='simulated'?'Team report':'Team score only'):f.score?'Match report':f.date?'Scheduled':'Date unknown'}</span>
-      <span className="font-semibold text-accent-ink">{f.score?'Match details →':f.historicalUnknown?'View status →':'Watch or sim →'}</span>
+      <button type="button" className="font-semibold text-accent-ink" onClick={e=>{e.stopPropagation();select()}}>{f.score?'Match details →':f.historicalUnknown?'View status →':'Watch or sim →'}</button>
     </div>
-  </button>
+  </div>
 }
 
 // Without a timeline (e.g. a detached player report), only replay recorded events.
@@ -40,11 +42,14 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,play,blocked
   fixture:Fixture;edition:Edition;state?:State;close:()=>void;edit?:()=>void;play?:()=>void;blocked:boolean;busy?:boolean
 }){
   const [tab,setTab]=useState('Overview');
+  const venueData=useProfileData(!f.historicalUnknown&&!f.neutral?f.home:undefined);
+  const ground=referenceGround(venueData?.data,f.date);
+  const observed=venueData?.data?.profile?.providerGrounds;
   const [watch,setWatch]=useState(false);
   const match=useMemo(()=>replayMatch(f,edition,state),[f,edition,state]);
   const playerReport=useMemo(()=>match&&f.players?{...f.players,goals:match.goals}:undefined,[match,f.players]);
   const teams=useMemo(()=>Object.fromEntries([f.home,f.away].flatMap(id=>edition.clubs[id]?[ [id,{id,name:edition.clubs[id].name,code:edition.clubs[id].name.slice(0,3).toUpperCase()}] ]:[])),[edition.clubs,f.home,f.away]);
-  const badge=(t:{id:string}|undefined,size:'xs'|'xl')=><Crest club={t?edition.clubs[t.id]:undefined} size={size==='xl'?44:20}/>;
+  const badge=(t:{id:string}|undefined,size:'xs'|'xl')=>size==='xl'?<ClubLink club={t?edition.clubs[t.id]:undefined} size={44} iconOnly/>:<Crest club={t?edition.clubs[t.id]:undefined} size={20}/>;
   const incidents=match?.stats?.incidents??f.players?.incidents;
   const events=useMemo(()=>match?playbackEvents(match,incidents):[],[match,incidents]);
   const year=Number(f.date?.slice(0,4)??edition.season.slice(0,4));
@@ -58,14 +63,14 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,play,blocked
         <header className="scoreboard">
           <div className="competition-line"><div>{edition.competition} · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
           <div className="scores">
-            <div>{badge(f.historicalUnknown&&!f.publishedDate?undefined:teams[f.home],'xl')}<b>{f.historicalUnknown&&!f.publishedDate?'Unknown':edition.clubs[f.home]?.name??'Unknown'}</b></div>
+            <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate?undefined:edition.clubs[f.home]}/></div>
             <div><strong>{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}</strong><small>{status}</small>{f.score?.kicks&&<b>Pen. {f.score.kicks.join('–')}</b>}{first&&f.score&&<b>Aggregate {first.ag+f.score.hg}–{first.hg+f.score.ag}</b>}</div>
-            <div>{badge(f.historicalUnknown&&!f.publishedDate?undefined:teams[f.away],'xl')}<b>{f.historicalUnknown&&!f.publishedDate?'Unknown':edition.clubs[f.away]?.name??'Unknown'}</b></div>
+            <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate?undefined:edition.clubs[f.away]}/></div>
           </div>
         </header>
         <div className="p-3">
           <nav className="feed-switch club-match-tabs" aria-label="Match centre views">{['Overview','Lineups','Highlights','All events','Stats'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
-          {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}{f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · {edition.clubs[f.winner]?.name}</p>}</div>}
+          {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">Match venue: not recorded.</p>{ground&&<p>Home ground reference (not a confirmed match venue): {ground.name}{ground.capacity?' · '+ground.capacity.toLocaleString()+' capacity':''} · <a className="underline" href={ground.source} target="_blank" rel="noreferrer">Source ↗</a></p>}{!ground&&observed?.length===1&&<p>Undated home ground observation (not a confirmed match venue): {observed[0].name}{observed[0].capacity?' · '+observed[0].capacity.toLocaleString()+' seats':''} · <a className="underline" href={observed[0].source} target="_blank" rel="noreferrer">Source ↗</a></p>}{f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
           {tab==='Lineups'&&(playerReport?<MatchSheets report={playerReport} names={edition.clubs}/>:<p className="p-3 text-sm text-muted">Lineups unavailable.</p>)}
           {(tab==='Highlights'||tab==='All events')&&(match&&events.length?<MatchFeed match={match} nations={teams} year={year} renderBadge={badge} events={tab==='Highlights'?events.filter(e=>!['save','wide','corner'].includes(e.kind)):events}/>:<p className="p-3 text-sm text-muted">Match events unavailable.</p>)}
           {tab==='Stats'&&(match?.stats?<MatchNumbers match={match} nations={teams} playerReport={playerReport}/>:<p className="p-3 text-sm text-muted">Match statistics unavailable.</p>)}

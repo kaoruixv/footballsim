@@ -8,7 +8,7 @@ import {gzipSync} from 'node:zlib';
 import logos from '../src/data/competitionLogos.json' with {type:'json'};
 
 const dir=process.argv[2]??'dist';
-const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','clubs','competition-logos','flags','index.html','national-rosters.txt'];
+const top=['THIRD-PARTY-NOTICES.txt','assets','boundaries','club-profiles','clubs','competition-logos','flags','index.html','national-rosters.txt'];
 assert.deepEqual(readdirSync(dir).sort(),top,'Unexpected public package contents');
 let files=0,bytes=0;
 function walk(path){
@@ -17,7 +17,7 @@ function walk(path){
     if(item.isDirectory()) walk(name);
     else {
       assert(item.isFile(),'Unexpected package entry '+name);
-      assert(name.startsWith(join(dir,'clubs')+'/') || name.startsWith(join(dir,'competition-logos')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
+      assert(name.startsWith(join(dir,'club-profiles')+'/') || name.startsWith(join(dir,'clubs')+'/') || name.startsWith(join(dir,'competition-logos')+'/') ? /\.(json|svg|png)$/.test(name) : item.name==='LICENSE' || /\.(css|html|js|md|svg|txt)$/.test(name),'Unexpected package file '+name);
       files++;
       bytes+=statSync(name).size;
     }
@@ -62,6 +62,24 @@ for(const start of ['2026-01-01','2026-07-01']){
     }
   }
 }
+// Profile-only assets are intentionally independent of versioned simulation packs.
+const profileRoot=join(dir,'club-profiles'),profileSource='club-data/profiles';
+assert.deepEqual(readdirSync(profileRoot).sort(),['coverage.json','records','verified-grounds.json']);
+assert.deepEqual(readdirSync(join(profileRoot,'records')).sort(),readdirSync(join(profileSource,'records')).sort());
+let profileCount=0;
+for(const file of ['coverage.json','verified-grounds.json',...readdirSync(join(profileRoot,'records')).map(f=>'records/'+f)]){
+  const data=readFileSync(join(profileRoot,file));
+  assert(data.equals(readFileSync(join(profileSource,file))), 'Profile asset differs: '+file);
+  if(file.startsWith('records/')){
+    assert(/^records\/[a-f0-9]{2}\.json$/.test(file));
+    for(const [id,record] of Object.entries(JSON.parse(data))) {
+      assert.equal(id,record.id);
+      assert(!('elo' in record)&&!('rating' in record),'Unexpected club strength in profile assets');
+      profileCount++;
+    }
+  }
+}
+assert.equal(profileCount,4152);
 const assets=readdirSync(join(dir,'assets'));
 const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   const contents=readFileSync(join(dir,'assets',f));
@@ -70,6 +88,7 @@ const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
 }).sort((a,b)=>b.bytes-a.bytes);
 assert(chunks.some(x=>x.file.startsWith('national-reference-')));
 assert(chunks.some(x=>x.file.startsWith('ClubApp-')));
+assert(chunks.some(x=>x.file.startsWith('ClubProfile-')));
 assert.deepEqual(chunks.filter(x=>x.file.includes('.worker-')).map(x=>x.file.split('.worker-')[0]).sort(),['combined','projection','timeline']);
 const html=readFileSync(join(dir,'index.html'),'utf8');
 const entry=[...html.matchAll(/(?:src|href)="\.\/assets\/([^"]+)"/g)].map(m=>m[1]);
@@ -82,7 +101,7 @@ const built=await import(new URL('../dist/assets/'+selections[0],import.meta.url
 assert(built.default===source,'Deferred selection evidence differs from source');
 const initialGzip=chunks.filter(c=>entry.includes(c.file)).reduce((sum,c)=>sum+c.gzip,0);
 assert(initialGzip>0 && initialGzip<=1873284*.75,'Initial JS exceeds the browser budget');
-assert(entry.every(f=>!(/ClubApp-|Competition-|projection\.worker-/.test(f))));
+assert(entry.every(f=>!(/ClubApp-|ClubProfile-|Competition-|projection\.worker-/.test(f))));
 const css=entry.filter(f=>f.endsWith('.css')).map(f=>readFileSync(join(dir,'assets',f)));
 assert(css.reduce((n,f)=>n+gzipSync(f).length,0)<25000,'Initial CSS exceeded 25 kB gzip');
 console.log({files,bytes,entry,largeChunks:chunks.filter(x=>x.bytes>=500000)});

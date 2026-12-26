@@ -3,7 +3,7 @@ import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
-import {Crest} from './Crest';
+import {ClubLink,ClubProfileProvider} from './profiles/context';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import './selection.css';
 import {playableClubSave,type Summary} from './saves';
@@ -32,10 +32,9 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   const featuredClub=members.find(c=>c.id===match);
   const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
   if(featuredClub)sample.unshift(featuredClub);
-  return <span className="competition-art" aria-hidden>
-    <CompetitionLogo code={entry.competition} size={42}/>
-    {!!sample.length&&<span className="crest-stack">
-      {sample.map(c=><Crest key={c.id} club={c} size={24}/>)}
+  return <span className="competition-art">
+    {!!sample.length&&<span className="flex flex-wrap gap-1">
+      {sample.map(c=><ClubLink key={c.id} club={c} size={24} iconOnly={!featuredClub||c.id!==featuredClub.id}/>)}
     </span>}
   </span>;
 }
@@ -144,7 +143,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const groups=[['major','Big five leagues'],['ENG','England'],['SWE','Sweden'],['UEFA','UEFA']];
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
   const reset=()=>{setQuery('');setHost('');setFilter('all')};
-  return <div className="club-setup">
+  return <ClubProfileProvider db={db} start={anchor} catalogue={data}><div className="club-setup">
     <header className="setup-intro">
       <div>
         <h1>{combined?'Club + National timelines':'Club timelines'}</h1>
@@ -223,19 +222,18 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             const active=!!settings[id];
             const association=associations[id.split('.')[0]];
             const status=!e.playable?'Records only':e.deferred?'Starts next season':'';
-            return <button key={id} type="button" aria-pressed={active}
+            return <div key={id} className="competition-profile-row"><button type="button" aria-pressed={active}
               aria-label={(active?'Remove ':'Add ')+id+' '+e.title+' · '+association+(e.club?' · '+e.club.name:'')+(status?' · '+status:'')}
               title={e.status==='generated'?coverage(e):e.results+' results · '+coverage(e)}
               className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
-              <Crests entry={e} match={e.club?.id}/>
+              <CompetitionLogo code={e.competition} size={42}/>
               <span className="competition-label">
                 <strong>{e.title}</strong>
                 <span>{association} · {e.season} · {e.status==='generated'?'Generated draw':e.teams+' clubs'}</span>
-                {e.club&&<span className="text-accent-ink">{e.club.name}</span>}
                 {status&&<span className="text-amber-ink">{status}</span>}
               </span>
               <span className="pick-icon">{active?<Check size={17}/>:<Plus size={17}/>}</span>
-            </button>;
+            </button><div className="px-3 pb-2"><Crests entry={e} match={e.club?.id}/></div></div>;
           })}
         </div>
         {visible.length>limit&&<button type="button" className="fm-btn w-full" onClick={()=>setLimit(limit+30)}>
@@ -290,5 +288,5 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
       </form>
     </fieldset>
-  </div>;
+  </div></ClubProfileProvider>;
 }

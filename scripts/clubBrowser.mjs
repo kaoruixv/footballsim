@@ -76,7 +76,14 @@ try {
     await p.getByLabel('Search competitions').fill('Arsenal');
     const premier=p.getByRole('button',{name:/^Add ENG\.1 .*Arsenal/});
     await premier.waitFor();
-    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-pick .club-crest img')].some(img=>img.naturalWidth>0));
+    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-profile-row .club-crest img')].some(img=>img.naturalWidth>0));
+    const profileOpener=premier.locator("..").getByRole("button",{name:"View profile for Arsenal FC",exact:true});
+    await profileOpener.click();
+    const clubProfile=p.getByRole("dialog",{name:"Club profile: Arsenal FC"});
+    await clubProfile.getByText("Founded 1886").waitFor();
+    await clubProfile.getByRole("button",{name:"Close club profile"}).click();
+    await clubProfile.waitFor({state:"hidden"});
+    assert(!requests.some(r=>r.includes("/core/")),"opening an identity profile loaded core packs");
     await premier.click();
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);

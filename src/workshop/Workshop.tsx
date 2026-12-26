@@ -1,4 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
+import {ClubProfileProvider,ClubLink} from '../club/profiles/context'
+import {ClubDatabase} from '../club/database'
 import {Download,Play,Save,Undo2,Upload,Workflow} from 'lucide-react'
 import type {TimelineState} from '../types'
 import type {Timeline,Summary} from '../club/saves'
@@ -24,6 +26,8 @@ const message=(e:unknown)=>e instanceof Error?e.message:'Could not complete this
 type Props={national?:TimelineState;timelineId?:string;club?:Timeline;close?:()=>void}
 export function Workshop({national:originalWorld,timelineId:originalId,club:original,close}:Props){
   const [club,setClub]=useState(original)
+  const [profileDb,setProfileDb]=useState<ClubDatabase>();
+  useEffect(()=>{const db=new ClubDatabase();setProfileDb(db);return ()=>db.close()},[]);
   // A shared calendar owns both sides of a mixed field, including when
   // selected here after opening the Workshop from the start screen.
   const national=club?.national?.world??originalWorld
@@ -139,7 +143,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
   }
   const settings={t,edit,advanced,...pool}
   const editor=tab!=='Library'&&tab!=='Results'
-  return <fieldset disabled={busy} className="cw" aria-label="Competition Workshop">
+  return <ClubProfileProvider db={profileDb} timeline={club}><fieldset disabled={busy} className="cw" aria-label="Competition Workshop">
     <div className="cw-head">
       <div className="cw-row">
         <h2 ref={heading}><Workflow size={21}/>Competition Workshop</h2>
@@ -267,7 +271,7 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
         {!history.length&&<p>No matching editions. Simulations are saved here automatically.</p>}
         {trophies.size>0&&<details><summary>Workshop trophy totals</summary>
           {[...trophies].sort((a,b)=>b[1].count-a[1].count).map(([key,team])=>
-            <p key={key}>{team.name} · {team.count}</p>)}
+            <p key={key}><ClubLink club={key.startsWith('c:')?{id:key.slice(2),name:team.name}:undefined} name={team.name}/> · {team.count}</p>)}
         </details>}
         {history.map(h=><div className="cw-row cw-file" key={h.id}>
           <div><strong>{h.start} · {h.name}</strong><p>{h.source.label}</p>
@@ -290,5 +294,5 @@ export function Workshop({national:originalWorld,timelineId:originalId,club:orig
         if(JSON.stringify(rerun)!==JSON.stringify(record.season))throw new Error('Replay differs from the saved edition. The original is preserved.')
         view({...record,season:rerun});status('Replay matches the saved edition.')
       })}/>}
-  </fieldset>
+  </fieldset></ClubProfileProvider>
 }

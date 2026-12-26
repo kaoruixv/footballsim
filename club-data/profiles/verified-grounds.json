@@ -1,0 +1,489 @@
+{
+  "venues": {
+    "emirates": {
+      "name": "Emirates Stadium",
+      "city": "London",
+      "country": "England",
+      "capacity": 60704,
+      "coordinates": [
+        51.555,
+        -0.108
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)",
+      "source": "https://www.arsenal.com/feature/highbury-aOvWp5K7lTf9",
+      "capacitySource": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium"
+    },
+    "highbury": {
+      "name": "Highbury",
+      "city": "London",
+      "country": "England",
+      "source": "https://www.arsenal.com/feature/highbury-aOvWp5K7lTf9"
+    },
+    "tottenham": {
+      "name": "Tottenham Hotspur Stadium",
+      "city": "London",
+      "country": "England",
+      "capacity": 62062,
+      "coordinates": [
+        51.604,
+        -0.066
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)",
+      "source": "https://www.tottenhamhotspur.com/the-stadium/",
+      "capacitySource": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium"
+    },
+    "san-siro": {
+      "name": "Stadio Giuseppe Meazza (San Siro)",
+      "city": "Milan",
+      "country": "Italy",
+      "capacity": 75817,
+      "coordinates": [
+        45.478,
+        9.124
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)",
+      "source": "https://sansirostadium.com/the-stadium/?lang=en"
+    },
+    "hill-dickinson": {
+      "name": "Hill Dickinson Stadium",
+      "city": "Liverpool",
+      "country": "England",
+      "source": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium",
+      "capacity": 52769
+    },
+    "goodison": {
+      "name": "Goodison Park",
+      "city": "Liverpool",
+      "country": "England",
+      "source": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium"
+    },
+    "wembley": {
+      "name": "Wembley Stadium",
+      "city": "London",
+      "country": "England",
+      "coordinates": [
+        51.556,
+        -0.279
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)",
+      "source": "https://www.tottenhamhotspur.com/news/1045474"
+    },
+    "white-hart-lane": {
+      "name": "White Hart Lane",
+      "city": "London",
+      "country": "England",
+      "source": "https://www.tottenhamhotspur.com/news/1059948/2017-18-season-at-wembley-confirmed-the-lane-the-finale"
+    },
+    "etihad": {
+      "name": "Etihad Stadium",
+      "city": "Manchester",
+      "country": "England",
+      "capacity": 55097,
+      "source": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium",
+      "coordinates": [
+        53.483,
+        -2.2
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "london-stadium": {
+      "name": "London Stadium",
+      "city": "London",
+      "country": "England",
+      "capacity": 62500,
+      "source": "https://www.premierleague.com/en/news/4372526/whats-new-for-202526-premier-league-has-new-stadium",
+      "coordinates": [
+        51.539,
+        -0.017
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "allianz": {
+      "name": "Allianz Arena",
+      "city": "Munich",
+      "country": "Germany",
+      "capacity": 75024,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        48.219,
+        11.625
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "westfalen": {
+      "name": "Signal Iduna Park",
+      "city": "Dortmund",
+      "country": "Germany",
+      "capacity": 81365,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        51.493,
+        7.452
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "bayarena": {
+      "name": "BayArena",
+      "city": "Leverkusen",
+      "country": "Germany",
+      "capacity": 30210,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "mhparena": {
+      "name": "MHPArena",
+      "city": "Stuttgart",
+      "country": "Germany",
+      "capacity": 60058,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        48.792,
+        9.232
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "waldstadion": {
+      "name": "Deutsche Bank Park",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "capacity": 58000,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        50.069,
+        8.645
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "volkspark": {
+      "name": "Volksparkstadion",
+      "city": "Hamburg",
+      "country": "Germany",
+      "capacity": 57000,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        53.587,
+        9.899
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "borussia-park": {
+      "name": "Borussia-Park",
+      "city": "Mönchengladbach",
+      "country": "Germany",
+      "capacity": 54042,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "rheinenergie": {
+      "name": "RheinEnergieStadion",
+      "city": "Cologne",
+      "country": "Germany",
+      "capacity": 50000,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        50.933,
+        6.875
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "leipzig-arena": {
+      "name": "Red Bull Arena",
+      "city": "Leipzig",
+      "country": "Germany",
+      "capacity": 47800,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/",
+      "coordinates": [
+        51.346,
+        12.348
+      ],
+      "coordinateSource": "FootballSim national venue catalogue (rounded reference)"
+    },
+    "weserstadion": {
+      "name": "Weserstadion",
+      "city": "Bremen",
+      "country": "Germany",
+      "capacity": 42100,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "europa-park": {
+      "name": "Europa-Park Stadion",
+      "city": "Freiburg",
+      "country": "Germany",
+      "capacity": 34700,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "mewa": {
+      "name": "Mewa Arena",
+      "city": "Mainz",
+      "country": "Germany",
+      "capacity": 33305,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "wwk": {
+      "name": "WWK Arena",
+      "city": "Augsburg",
+      "country": "Germany",
+      "capacity": 30660,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "prezero": {
+      "name": "PreZero Arena",
+      "city": "Sinsheim",
+      "country": "Germany",
+      "capacity": 30150,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "millerntor": {
+      "name": "Millerntor-Stadion",
+      "city": "Hamburg",
+      "country": "Germany",
+      "capacity": 29546,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "volkswagen": {
+      "name": "Volkswagen Arena",
+      "city": "Wolfsburg",
+      "country": "Germany",
+      "capacity": 28917,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "alte-foersterei": {
+      "name": "Stadion An der Alten Försterei",
+      "city": "Berlin",
+      "country": "Germany",
+      "capacity": 22012,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "voith": {
+      "name": "Voith-Arena",
+      "city": "Heidenheim",
+      "country": "Germany",
+      "capacity": 15000,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    }
+  },
+  "clubs": {
+    "86a9ae95ecb537448aa5": [
+      {
+        "venue": "highbury",
+        "from": "1913",
+        "until": "2006-05",
+        "kind": "former"
+      },
+      {
+        "venue": "emirates",
+        "from": "2006-08-19",
+        "kind": "home"
+      }
+    ],
+    "7675657a08058bfbef22": [
+      {
+        "venue": "white-hart-lane",
+        "until": "2017-05",
+        "kind": "former"
+      },
+      {
+        "venue": "wembley",
+        "from": "2017-18 season",
+        "until": "2017-18 season",
+        "kind": "temporary"
+      },
+      {
+        "venue": "tottenham",
+        "from": "2019-04-03",
+        "kind": "home"
+      }
+    ],
+    "074db183ea3f352bdc58": [
+      {
+        "venue": "san-siro",
+        "from": "1926",
+        "kind": "shared"
+      }
+    ],
+    "bfbd1dde8e9b89dbe4e9": [
+      {
+        "venue": "san-siro",
+        "from": "1947",
+        "kind": "shared"
+      }
+    ],
+    "8e03ff93e0a84c4db915": [
+      {
+        "venue": "goodison",
+        "from": "1892",
+        "until": "2025",
+        "kind": "former"
+      },
+      {
+        "venue": "hill-dickinson",
+        "from": "2025-08-24",
+        "kind": "home"
+      }
+    ],
+    "6423c1eec3495378ca02": [
+      {
+        "venue": "etihad",
+        "from": "2003-08-23",
+        "kind": "home"
+      }
+    ],
+    "c5c1d5e209df37930a02": [
+      {
+        "venue": "london-stadium",
+        "from": "2016-08-21",
+        "kind": "home"
+      }
+    ],
+    "0aed9b97f5d194016111": [
+      {
+        "venue": "allianz",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "8d0ca8006c9e726e1aa0": [
+      {
+        "venue": "westfalen",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "fe9e4cbade7d78dec1ea": [
+      {
+        "venue": "bayarena",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "6029254832ad22dcaefd": [
+      {
+        "venue": "mhparena",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "478a0ba720f1101da2d0": [
+      {
+        "venue": "waldstadion",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "b23b818032e4ca0e2d58": [
+      {
+        "venue": "volkspark",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "dad44d4f652343a6c27a": [
+      {
+        "venue": "borussia-park",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "4ba15ccc1fb9f66f6de6": [
+      {
+        "venue": "rheinenergie",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "bcccac9bcd84efb520a7": [
+      {
+        "venue": "leipzig-arena",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "51b9a4912ab370462d1e": [
+      {
+        "venue": "weserstadion",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "e12c35213950dcf6b6f1": [
+      {
+        "venue": "europa-park",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "c3f74915f5026b4ac007": [
+      {
+        "venue": "mewa",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "9dc993f5eaa282e8d33f": [
+      {
+        "venue": "wwk",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "90bc32b9ef440f4ac84b": [
+      {
+        "venue": "prezero",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "ee19e71030305b3b57aa": [
+      {
+        "venue": "millerntor",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "006251c68f71c43fc192": [
+      {
+        "venue": "volkswagen",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "cab2e7f401ffd83047b1": [
+      {
+        "venue": "alte-foersterei",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "113e0b3bbb1a494b8bb5": [
+      {
+        "venue": "voith",
+        "from": "2025-07",
+        "until": "2026-06",
+        "kind": "home"
+      }
+    ],
+    "8f2b05acf5a18a0cc8d3": [
+      {
+        "venue": "allianz",
+        "from": "2005",
+        "until": "2017",
+        "kind": "former"
+      }
+    ]
+  }
+}

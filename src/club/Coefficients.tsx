@@ -1,7 +1,7 @@
 import {useMemo,useState} from 'react'
 import {NationFlag} from '../components/NationFlag'
 import {UEFA_NATIONS} from '../data/nations/uefa'
-import {Crest} from './Crest'
+import {ClubLink} from './profiles/context'
 import {accessView,coefficientView,competitionLabel,seasonLabel} from './tableInsights'
 import type {State} from '../engine/club'
 import type {Pack} from './contract'
@@ -63,7 +63,7 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
       <CoefficientInfo/>
       {kind==='club'&&<><input className="fm-control w-full" aria-label="Search club coefficients" type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(200)}}/><label className="flex gap-2 text-xs text-muted"><input type="checkbox" checked={includeFloor} onChange={e=>{setIncludeFloor(e.target.checked);setLimit(200)}}/> Include clubs without recorded European points (association minimum)</label></>}
     </div>
-    {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>#</th><th>Club</th><th>Earned (5 seasons)</th><th>UEFA coefficient</th></tr></thead><tbody>{filtered.slice(0,limit).map(r=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><button className="flex items-center gap-2 text-left" onClick={()=>open(r.competition,r.club.id)}><Crest club={r.club}/>{r.club.name}</button></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
+    {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>#</th><th>Club</th><th>Earned (5 seasons)</th><th>UEFA coefficient</th></tr></thead><tbody>{filtered.slice(0,limit).map(r=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><ClubLink club={r.club}/></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
     <><p className="px-3 pb-2 text-xs text-muted">Current gain includes recorded match points and secured bonuses, not unsettled league-position bonuses. Dashes denote unavailable records. Base access for {entryYear}/{String(entryYear+1).slice(-2)} · qualifying and direct places combined. Extra places not included. {access[0]?.referenceComplete?'':'Access uses the baseline order until five eligible seasons are available.'}</p><div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr>{['Rank','Association','Coefficient','Access rank','UCL','UEL','UECL'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{associationRows.map((r,i)=><tr key={r.host}><td>{data.associations[r.host]==null?'—':i+1}</td><td>{r.host}</td><td>{data.associations[r.host]?.toFixed(3)??'—'}</td><td>{r.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r.slots.filter(s=>competitionLabel(s)===c).length}</td>)}</tr>)}</tbody></table></div></>}
   </section>
 }
