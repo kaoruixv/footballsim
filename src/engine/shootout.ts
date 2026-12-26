@@ -17,7 +17,7 @@ export function reachableShootout([home,away]:Pair){
 
 // Search only the first five pairs. Backtrack if a proposed kick would
 // clinch the shootout before the requested totals can be reached.
-export function shootoutPlan([home,away]:Pair):boolean[]|undefined{
+export function shootoutPlan([home,away]:Pair,random=simulationRandom):boolean[]|undefined{
   if(!reachableShootout([home,away]))return undefined;
   const kicks:boolean[]=[];
   function fill(h:number,a:number):boolean{
@@ -28,14 +28,14 @@ export function shootoutPlan([home,away]:Pair):boolean[]|undefined{
       // At 5 kicks each the sides are level. Only matching pairs can
       // precede the deciding pair. Bound the number of extra misses.
       for(let level=h;level<=Math.min(home,away);level++){
-        if(simulationRandom()<0.08)kicks.push(false,false);
+        if(random()<0.08)kicks.push(false,false);
         if(level<Math.min(home,away))kicks.push(true,true);
       }
       kicks.push(home>away,away>home);
       return true;
     }
     const homeTurn=kicks.length%2===0;
-    const first=simulationRandom()<0.75;
+    const first=random()<0.75;
     for(const goal of [first,!first]){
       kicks.push(goal);
       if(fill(h+Number(goal&&homeTurn),a+Number(goal&&!homeTurn)))return true;

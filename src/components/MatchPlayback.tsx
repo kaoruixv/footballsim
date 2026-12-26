@@ -1,3 +1,4 @@
+import type {PlayerReport} from '../engine/management'
 import {MatchSheets} from './TeamEditor'
 import {nationalReport} from '../engine/fixtures'
 import {HelpText} from './FeatureHelp';
@@ -13,12 +14,12 @@ import {NationFlag} from './NationFlag';
 
 type PlaybackTeam=Pick<Nation,'id'|'name'|'code'>;
 type BadgeRenderer=(team:PlaybackTeam|undefined,size:'xs'|'xl')=>ReactNode;
-type Fixture={match:Match; nations:Record<string,PlaybackTeam>; renderBadge?:BadgeRenderer};
+type Fixture={match:Match; nations:Record<string,PlaybackTeam>; renderBadge?:BadgeRenderer;playerReport?:PlayerReport};
 const badge=(team:PlaybackTeam|undefined,year:number,size:'xs'|'xl',renderBadge?:BadgeRenderer)=>renderBadge?renderBadge(team,size):<NationFlag nation={team&&'flag' in team?team as Nation:undefined} year={year} size={size}/>;
 const score=(m:Match,id:string|null,time:number)=>(m.goals??[]).filter(g=>g.teamId===id&&g.minute<=time).length;
 const important=(event:MatchHighlight)=>!['save','wide','corner'].includes(event.kind);
 
-function highlights(m:Match,incidents?:MatchIncident[]){
+export function playbackEvents(m:Match,incidents?:MatchIncident[]){
   const end=matchDuration(m);
   const events:MatchHighlight[]=[
     {minute:0,label:'Kickoff',kind:'period'},
@@ -32,7 +33,7 @@ function highlights(m:Match,incidents?:MatchIncident[]){
   return events.sort((a,b)=>a.minute-b.minute);
 }
 
-export function MatchFeed({match,nations,year,renderBadge,events=highlights(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
+export function MatchFeed({match,nations,year,renderBadge,events=playbackEvents(match)}:Fixture&{year:number;events?:MatchHighlight[]}){
   const end=matchDuration(match);
   const list=useRef<HTMLOListElement>(null);
   const previous=useRef<{count:number;last?:MatchHighlight}>({count:0});
@@ -68,7 +69,7 @@ export function MatchFeed({match,nations,year,renderBadge,events=highlights(matc
   })}</ol>;
 }
 
-export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number}){
+export function MatchNumbers({match,nations,playerReport,tick=Infinity}:Fixture&{tick?:number}){
   const end=matchDuration(match);
   const stats=match.stats;
   if(!stats) return null;
@@ -90,13 +91,13 @@ export function MatchNumbers({match,nations,tick=Infinity}:Fixture&{tick?:number
       <Award size={22}/><div>Player of the match<b>{award.name} · {nations[award.teamId]?.code}</b>
       <small>{award.reason}</small></div><strong>{award.rating}</strong>
     </div>}
-    {(match.sheets||match.formations)&&tick>=end&&<MatchSheets report={nationalReport(match)} names={nations}/>}
+    {(match.sheets||match.formations)&&tick>=end&&<MatchSheets report={playerReport??nationalReport(match)} names={nations}/>}
     {stats.attendance>0&&!match.venueId?.startsWith('nat_ground_')&&<small>Attendance · {stats.attendance.toLocaleString()}</small>}
   </section>;
 }
 
-export function MatchPlayback({match,nations,competition,year,close,remaining,renderBadge,incidents}:Fixture&{
-  competition:string;year:number;close:()=>void;remaining?:()=>void;incidents?:MatchIncident[];
+export function MatchPlayback({match,nations,competition,year,close,remaining,renderBadge,incidents,playerReport,firstLeg}:Fixture&{
+  competition:string;year:number;close:()=>void;remaining?:()=>void;incidents?:MatchIncident[];firstLeg?:[number,number];
 }){
 
   const [tick,setTick]=useState(0);
@@ -110,7 +111,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining,re
   const [speed,setSpeed]=useState(1);
   const [paused,setPaused]=useState(false);
   const [view,setView]=useState<'Highlights'|'All events'|'Stats'>('Highlights');
-  const events=useMemo(()=>highlights(match,incidents),[match,incidents]);
+  const events=useMemo(()=>playbackEvents(match,incidents),[match,incidents]);
   const end=matchDuration(match);
   const kicks=match.shootout??[];
   const finish=end+kicks.length;
@@ -143,11 +144,11 @@ export function MatchPlayback({match,nations,competition,year,close,remaining,re
   const homeGoals=tick>=end?match.homeScore:score(match,match.homeId,tick);
   const awayGoals=tick>=end?match.awayScore:score(match,match.awayId,tick);
   return <Modal title="Fixture playback" onClose={close} className="match-room">
-    {match.stats?.teamOnly&&<p role="status" className="p-3 text-xs">
-      {match.legacyDetailsUnavailable?'Legacy player details unavailable. Team scores retained.':
+    <div className="match-layout">
+    {match.stats?.teamOnly&&<p role="status" className="shrink-0 p-3 text-xs">
+      {renderBadge?'Team-level simulation · No individual report available.':match.legacyDetailsUnavailable?'Legacy player details unavailable. Team scores retained.':
         'Team scores only · An eligible starting XI was unavailable.'}
     </p>}
-    <div className="match-layout">
       <header className="scoreboard">
         <div className="competition-line">
           <div>{competition} · {match.groupName??match.stage}{!competition.includes(String(year)) && ' · '+year}
@@ -162,6 +163,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining,re
               <small aria-live={complete||paused?"polite":"off"}>{complete?(match.wentToExtraTime?'After extra time':'Full-time'):tick>=end?'Shootout':(paused?'Paused · ':'')+tick+'′'}</small>
               {((tick>=end&&kicks.length>0)||(complete&&match.homePen!=null))&&
                 <b role="status" aria-atomic="true">Pen. {complete?match.homePen??penalty(home.id):penalty(home.id)}–{complete?match.awayPen??penalty(away.id):penalty(away.id)}</b>}
+              {firstLeg&&<b>Aggregate {firstLeg[1]+(homeGoals??0)}–{firstLeg[0]+(awayGoals??0)}</b>}
               {complete&&match.replayScore&&<b>Replay · {match.replayScore}</b>}
             </div>)}
         </div>
@@ -182,7 +184,7 @@ export function MatchPlayback({match,nations,competition,year,close,remaining,re
             <MatchFeed match={match} nations={nations} year={year} renderBadge={renderBadge} events={visible}/>
           </div>
         </section>
-        <MatchNumbers match={match} nations={nations} tick={tick}/>
+        <MatchNumbers match={match} nations={nations} tick={tick} playerReport={playerReport}/>
       </div>
       <footer>
         {remaining&&<button className="fm-btn" onClick={remaining}>Sim remaining matchday</button>}

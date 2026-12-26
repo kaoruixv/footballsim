@@ -9,7 +9,9 @@ import {clubHistory} from '../engine/club/coaching'
 import {current as currentEdition,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
+import {clubMatchStats} from '../engine/club/report';
 import {recentForm} from './recentForm';
+import {reachableShootout} from '../engine/shootout';
 import {playerTotals} from '../engine/management';
 import './clubShell.css';
 import {DetailLevel, coverage, label} from './Selection';
@@ -151,10 +153,10 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>navigate('Matches',code,{id:f.id,date:f.date??t.date,competition:code,title:pack.title,home:current.clubs[f.home]?.name??'',away:current.clubs[f.away]?.name??'',national:false,projected:false})}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
-      {tab==='Stats'&&<ClubStats edition={current}/>}
+      {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
       {tab==='Table' && <Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} openClub={id=>navigate('Clubs',code,undefined,id)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
       {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
@@ -226,10 +228,48 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
   </>;
 }
 
-function ClubStats({edition:e}:{edition:Edition}){
+function ClubStats({edition:e,state}:{edition:Edition;state?:State}){
+  // Resolve background reports only when the competition Stats tab is open.
+  const teams=useMemo(()=>{
+    const totals=new Map<string,{games:number;possession:number;xg:number;shots:number;target:number;corners:number;yellow:number;red:number}>();
+    if(state)for(const f of e.fixtures){
+      const stats=clubMatchStats(f,e,state);
+      if(!stats)continue;
+      for(const [away,id] of [f.home,f.away].entries()){
+        const row=totals.get(id)??{games:0,possession:0,xg:0,shots:0,target:0,corners:0,yellow:0,red:0};
+        row.games++;
+        row.possession+=away?stats.awayPossession:stats.homePossession;
+        row.xg+=away?stats.awayXg:stats.homeXg;
+        row.shots+=away?stats.awayShots:stats.homeShots;
+        row.target+=away?stats.awayShotsOnTarget:stats.homeShotsOnTarget;
+        row.corners+=away?stats.awayCorners:stats.homeCorners;
+        row.yellow+=away?stats.awayYellows:stats.homeYellows;
+        row.red+=away?stats.awayReds:stats.homeReds;
+        totals.set(id,row);
+      }
+    }
+    return [...totals].sort((a,b)=>b[1].xg-a[1].xg);
+  },[e,state]);
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
   const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
-  return <div className="p-3"><p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals; unavailable historical data excluded.</p>{rows.length?<div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['Player','Club','Apps','Goals','Assists'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td><td><span className="flex items-center gap-1"><Crest club={r.club}/>{r.club.name}</span></td><td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td></tr>)}</tbody></table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}</div>;
+  return <div className="grid min-w-0 gap-3 p-3">
+    {!!teams.length&&<div className="min-w-0 overflow-auto">
+      <table aria-label="Simulated team statistics" className="fm-data w-full">
+        <caption className="pb-2 text-left text-xs text-muted">Simulated match reports only · Average possession and cumulative totals</caption>
+        <thead><tr>{['Club','Matches','Possession','xG','Shots','On target','Corners','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
+        <tbody>{teams.map(([id,r])=><tr key={id}><td>{e.clubs[id].name}</td><td>{r.games}</td>
+          <td>{Math.round(r.possession/r.games)}%</td><td>{r.xg.toFixed(2)}</td><td>{r.shots}</td>
+          <td>{r.target}</td><td>{r.corners}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
+      </table>
+    </div>}
+    <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals. Unavailable historical data excluded.</p>
+    {rows.length?<div className="overflow-auto"><table className="fm-data w-full">
+      <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
+      <tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
+        <td><span className="flex items-center gap-1"><Crest club={r.club}/>{r.club.name}</span></td>
+        <td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
+    </table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}
+  </div>;
 }
 
 function History({editions,act,detailed,pack,packs,state,coefficients}:{editions:Edition[];act:Act;detailed:boolean;pack:Pack;packs:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
@@ -241,7 +281,7 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
     {selected===e.season && <>
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table edition={e} pack={pack} packs={packs} state={state} coefficients={coefficients}/>
-      <Matches edition={e} detailed={detailed} playable={false} act={action=>{
+      <Matches state={state} edition={e} detailed={detailed} playable={false} act={action=>{
         if(action.type==='edit') act({...action,season:e.season});
       }}/>
     </>}
@@ -252,14 +292,24 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
   const score:Score=f.score??{hg:0,ag:0};
   const [hg,setHome]=useState(String(score.hg));
   const [ag,setAway]=useState(String(score.ag));
-  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+(first?first.ag-first.hg:0)===0;
+  const carry=first?first.ag-first.hg:0;
+  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+carry===0;
+  const allowExtra=f.deciding&&!f.directKicks&&!f.noExtraTime;
+  const [extra,setExtra]=useState(!!score.regulation);
   const [error,setError]=useState('');
   return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
     e.preventDefault();
     const data=new FormData(e.currentTarget);
     const next:Score={hg:Number(hg),ag:Number(ag)};
     const unchanged=next.hg===score.hg && next.ag===score.ag;
-    if (unchanged && score.regulation) next.regulation=score.regulation;
+    if(allowExtra&&extra){
+      const home=Number(data.get('home90')),away=Number(data.get('away90'));
+      if(home-away+carry!==0||home>next.hg||away>next.ag){
+        setError('The tie must be level after 90 minutes. Final goals must include all regulation goals.');
+        return;
+      }
+      next.regulation=[home,away];
+    }
     if(tied) {
       const h=data.get('homeKicks'), a=data.get('awayKicks');
       if(h || a){
@@ -268,15 +318,27 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
           return;
         }
         next.kicks=[Number(h),Number(a)];
+        if(!reachableShootout(next.kicks)&&String(next.kicks)!==String(score.kicks)){
+          setError('That shootout would have ended earlier. Check the penalty totals.');
+          return;
+        }
       }
     }
-    if (f.score && unchanged && String(next.kicks)===String(score.kicks)) return cancel();
+    if (f.score && unchanged && String(next.regulation)===String(score.regulation) && String(next.kicks)===String(score.kicks)) return cancel();
     save(next);
   }}>
     <input type="number" inputMode="numeric" name="hg" aria-label="Home goals" className="fm-control w-20"
       min={0} max={99} required value={hg} onChange={e=>{setHome(e.target.value);setError('')}}/>
     <input type="number" inputMode="numeric" name="ag" aria-label="Away goals" className="fm-control w-20"
       min={0} max={99} required value={ag} onChange={e=>{setAway(e.target.value);setError('')}}/>
+    {allowExtra&&<label className="w-full text-xs"><input type="checkbox" checked={extra}
+      onChange={e=>{setExtra(e.target.checked);setError('')}}/> After extra time · enter final goals above</label>}
+    {allowExtra&&extra&&<fieldset className="w-full space-x-2">
+      <legend className="mb-1 text-xs">90 minutes</legend>
+      {['home90','away90'].map((name,i)=><input key={name} name={name} type="number" required
+        aria-label={i?'Away goals at 90 minutes':'Home goals at 90 minutes'} inputMode="numeric" min={0} max={99}
+        defaultValue={score.regulation?.[i]??Math.max(0,i?carry:-carry)} className="fm-control w-20" onChange={()=>setError('')}/>)}
+    </fieldset>}
     {tied && <fieldset className="w-full space-x-2">
       <legend className="mb-1 w-full text-xs text-muted">Shootout · Leave both blank to simulate</legend>
       {['homeKicks','awayKicks'].map((name,i)=><input key={name} name={name} type="number"
@@ -289,7 +351,7 @@ export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first
   </form>;
 }
 
-export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
+export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
   const [editing,setEditing]=useState('');
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
   const [filter,setFilter]=useState('all');
@@ -298,8 +360,9 @@ export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:str
   const [single,setSingle]=useState(focus);
   const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const focused=single&&legs.has(single);
-  const matches=e.fixtures.filter(f=>!f.historicalUnknown||f.publishedDate).filter(f=>!focused||f.id===single).filter(f=>!team||f.home===team||f.away===team)
-    .filter(f=>filter==='all'||(filter==='upcoming'?!f.score&&!f.historicalUnknown:filter==='played'?f.score:f.source==='edited'))
+  const matches=e.fixtures.filter(f=>!f.historicalUnknown||f.publishedDate)
+    .filter(f=>focused?f.id===single:(!team||f.home===team||f.away===team)&&
+      (filter==='all'||(filter==='upcoming'?!f.score&&!f.historicalUnknown:filter==='played'?f.score:f.source==='edited')))
     .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
   return <div className="p-3">
     {focused?<button className="fm-btn mb-2" onClick={()=>{setSingle(undefined);setSelectedMatch('')}}>Show all matches</button>:<div className="flex flex-wrap items-baseline gap-2">
@@ -333,9 +396,14 @@ export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:str
     </div>
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
-      return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} detailed={detailed} close={()=>setSelectedMatch('')}
+      return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
         blocked={!!f.firstLeg&&!legs.get(f.firstLeg)?.score}
-        edit={act&&f.counts&&f.score&&!f.historicalUnknown?()=>{setSelectedMatch('');setEditing(f.id)}:undefined}
+        edit={act&&f.counts&&f.score&&!f.historicalUnknown?()=>{
+          setSelectedMatch('');
+          // A newly played match may have left the current filter or page.
+          if(!matches.slice(0,limit).includes(f))setSingle(f.id);
+          setEditing(f.id);
+        }:undefined}
         play={act&&playable&&f.counts&&!f.score&&!f.historicalUnknown&&f.date?()=>act({type:'simulate',competition:e.competition,match:f.id}):undefined}/>;
     })()}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}
