@@ -33,12 +33,12 @@ export type Row = {
 export type Criterion = Exclude<keyof Row, 'club' | 'rank'> | 'headPoints' | 'headAwayGoals' | 'headGd' | 'headGoals' | 'headWins' | 'rounding' | 'discipline' | 'coefficient'
 export type Ranking = {
   twoClubOrder?: (Criterion|null)[]; points?: [number, number, number]; order?: Criterion[]
-  priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
+  shootoutBonus?:boolean; priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
 export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half'
 export type Promotion = {
-  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'
+  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'
   equalFinalExtraTime?: boolean
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
@@ -87,7 +87,7 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
-  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2'
+  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'

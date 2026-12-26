@@ -1,3 +1,4 @@
+import {federationPolicy} from './federations'
 import type { Club, Options, Edition } from './types'
 import type { Calendar } from './calendar'
 
@@ -98,11 +99,11 @@ const verified:Record<string,string>={
   'PAOK B Thessaloniki':'PAOK FC','Olympiakos B Piraeus':'Olympiacos Piraeus FC'
 }
 export function knownParentName(c:Club,options:Options) {
-  return brand[c.name]??(options.domesticPolicy==='selective-v2'?verified[c.name]:undefined)
+  return brand[c.name]??(federationPolicy(options.domesticPolicy)?verified[c.name]:undefined)
 }
 export function reserveTeam(c:Club|undefined, options?:Options) {
   if(!c)return false
-  if(options?.domesticPolicy==='selective-v2'&&Object.hasOwn(verified,c.name))return true
+  if(federationPolicy(options?.domesticPolicy)&&Object.hasOwn(verified,c.name))return true
   if(options?.reserveParents?.[c.id])return true
   // Willem II and similar founding names are not reserve suffixes.
   if(c.association==='NED'&&/^Willem II(?: Tilburg)?$/i.test(c.name))return false
@@ -140,7 +141,8 @@ export function reserveOwner(cal:Calendar,id:string) {
 export const tierNumber=(code:string)=>Number(code.split('.')[1])
 export function reserveTierAllowed(c:Club,to:string,options?:Options) {
   if(!reserveTeam(c,options))return true
-  const limit=c.association==='LVA'&&options?.domesticPolicy==='selective-v2'?2:ceilings[c.association]
+  const limit=c.association==='KAZ'&&options?.domesticPolicy==='selective-v3'?2:
+    c.association==='LVA'&&federationPolicy(options?.domesticPolicy)?2:ceilings[c.association]
   // Bulgarian tier-three reserve winners do not inherit the tier-two spot.
   // Greek B participation is separately licensed rather than a sporting promotion.
   if((c.association==='BUL'||c.association==='GRE')&&tierNumber(to)===2)return false

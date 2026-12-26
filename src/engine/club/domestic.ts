@@ -1,6 +1,7 @@
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
+import {reserveTeam} from './reserveRules'
 import { senior } from './eligibility'
 import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
@@ -217,6 +218,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     rememberTable(e,e.splits?'split':'league',before)
   if(!finished)return e
   e.champion = e.table[0].club
+  if(cal.input.options.domesticPolicy==='selective-v3'&&code.startsWith('SCO.5.'))
+    e.champion=e.table.find(r=>!reserveTeam(e.clubs[r.club],cal.input.options))?.club
   e.complete = promotion(cal, e, rule, day(closed, 4))
   return e
 }

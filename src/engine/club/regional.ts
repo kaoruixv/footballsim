@@ -108,7 +108,9 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
     if (code>link) continue
     if(code==='KAZ.3.ne'){
       const date=day([e,other].flatMap(g=>g.fixtures.map(f=>f.date)).sort().at(-1)!,5)
-      const final=cal.tie(e,'national-final',e.champion!,other.champion!,date,1,true)
+      const reverse=cal.input.options.domesticPolicy==='selective-v3'&&other.table![0].points>e.table![0].points
+      const [home,away]=reverse?[other,e]:[e,other]
+      const final=cal.tie(e,'national-final',home.champion!,away.champion!,date,1,true)
       e.complete=other.complete=!!final
       e.poolWinner=final?.winner
       warning(other,'The championship final appears in '+code+'.')
