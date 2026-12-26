@@ -61,6 +61,6 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
         </form>
       </div>
     </section>
-    {import.meta.env.DEV&&<DeveloperElo packs={packs} state={simulation?.state}/>}
+    {import.meta.env.DEV&&<DeveloperElo packs={packs} state={simulation?.state} eloPolicy={t.eloPolicy}/>}
   </div>
 }

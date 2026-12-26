@@ -1,0 +1,27 @@
+# Gamma Ethniki to Super League 2 · selective-v9
+
+This replaces the Greek feeder limitations in [v8](R3-OBERLIGA.md). The two provisional promotions **from** Super League 2 to the top flight are unchanged. New simulations use [dated club names](src/engine/club/gammaMembers.json). No EPO results, standings, players or future winners were copied into the historical packs.
+
+## January 2026 start
+
+The [EPO opening schedules](https://www.epo.gr/el/arthra/g-ethniki-programma-toy-protathlimatos-2025-26) list 73 clubs. For promotion eligibility use the 71 named participants in the [EPO second-phase draw](https://www.epo.gr/el/arthra/apotelesmata-kliroseon-g-ethnikis-0), combining the [top groups](https://www.epo.gr/sites/default/files/file-content-card/2026-03/2h_fasi_play_off.pdf) and [lower groups](https://www.epo.gr/sites/default/files/file-content-card/2026-03/2h_fasi_play_out.pdf). The lists omit Thesprotos and AS Rodos, and use PAS Pyrgos for the Group 4 entry. Group sizes are 12, 12, 12, 12, 11 and 12. The March lists are retrospective membership evidence. Do not seed clubs with their actual top or lower group finishes.
+
+[Article 15 of the EPO proclamation, archived by EPS Larissa](https://www.epsl.gr/cp/08.%CE%A0%CE%A1%CE%9F%CE%9A%CE%97%CE%A1%CE%A5%CE%9E%CE%97%20%CE%93%20%CE%95%CE%98%CE%9D%CE%99%CE%9A%CE%97%CE%A3%20%CE%91%CE%9D%CE%94%CE%A1%CE%A9%CE%9D%202025-2025%20%26%202026-2027.pdf) and the [third-phase draw](https://www.epo.gr/sites/default/files/file-content-card/2026-03/3h_fasi.pdf) establish two groups of four. Groups 1–3 and 4–6 each supply three winners and the best runner-up. The first two phases lack opening scores in C0.18. Sample those places and the runner-up comparison with the existing weighted pool engine. Never award regional titles from this sample. Simulate each final group from zero, home and away, on the six EPO matchdays from 26 April to 17 May. Two teams per group go up.
+
+Apply the SL2 contraction of four departures per old group, with two admissions each. Merge the survivors and entrants into the 16-club GRE.2.a field. Match 48 returning Gamma clubs across the two seasons and reuse seven C0.18 professional club IDs through the alias map. Exclude clubs still playing higher up. Fill regional vacancies from simulated senior relegations, then unused January pool members. This projected regrouping keeps a simulated outcome from duplicating a club.
+
+## July 2026 start and subsequent seasons
+
+The [EPO group announcement](https://www.epo.gr/el/arthra/g-ethniki-oi-omiloi-tis-sezon-2026-27) and [competition schedule](https://www.epo.gr/el/arthra/programma-agonon-1is-fasis-g-ethnikis) give 113 places. The ten official competition tables confirm the sizes. Follow the competition tables for Koutsou’s name and for Doxa Vyrona in Group 8 and Asteras Magoulas in Group 9, which differ from the announcement.
+
+[1 (10)](https://www.epo.gr/el/competition/3/stage/1407/group/2066/matches) · [2 (11)](https://www.epo.gr/el/competition/3/stage/1407/group/2067/matches) · [3 (11)](https://www.epo.gr/el/competition/3/stage/1407/group/2068/matches) · [4 (11)](https://www.epo.gr/el/competition/3/stage/1407/group/2069/matches) · [5 (11)](https://www.epo.gr/el/competition/3/stage/1407/group/2070/matches) · [6 (12)](https://www.epo.gr/el/competition/3/stage/1407/group/2071/matches) · [7 (12)](https://www.epo.gr/el/competition/3/stage/1407/group/2072/matches) · [8 (12)](https://www.epo.gr/el/competition/3/stage/1407/group/2073/matches) · [9 (11)](https://www.epo.gr/el/competition/3/stage/1407/group/2074/matches) · [10 (12)](https://www.epo.gr/el/competition/3/stage/1407/group/2075/matches)
+
+Use [the amended EPO proclamation, Appendix B, article 15.2, pp. 16–22](https://www.epo.gr/sites/default/files/advanced-content-card/2026-08/%CE%A4%CE%A1%CE%9F%CE%A0%CE%9F%CE%A0%CE%9F%CE%99%CE%97%CE%9C%CE%95%CE%9D%CE%97%20%CE%A0%CE%A1%CE%9F%CE%9A%CE%97%CE%A1%CE%A5%CE%9E%CE%97%20%CE%93%20%CE%95%CE%98%CE%9D%CE%99%CE%9A%CE%97%CE%A3%20%CE%9A%CE%91%CE%A4%CE%97%CE%93%CE%9F%CE%A1%CE%99%CE%91%CE%A3%20%2B%20%CE%A0%CE%91%CE%A1%CE%91%CE%A1%CE%A4%CE%97%CE%9C%CE%91%20%CE%92%27%2019.08.2026%20-%20%CF%84%CE%B5%CE%BB%CE%B9%CE%BA%CE%BF.pdf#page=16). It supersedes the initial June notice.
+
+1. Each region plays a double round robin. The draw and dates are simulated.
+2. Places 1–6 and the remaining clubs play separate single rounds with full points and goal records carried forward. Use the appendix pairing keys for groups of four, five and six. The top three regular finishers each host three championship games.
+3. Winners of groups 1–5 and 6–10 enter separate five-club double round robins with no carry. Each plays eight games. Both top pairs enter SL2. The normal four departures include any mandatory reserve drops. Senior relegations return to the regional field, preferring known origins within vacant places.
+
+Licensing, pass-down, future group sizes, geographic reassignment and unresolved ties are simulation assumptions. Excluded and forced-down clubs and reserves cannot win feeder places. A departing B side does not create a new senior club. A group falling below ten borrows a senior team from a larger group. The regional playouts determine standings only. The 23 drops to local EPS leagues and 30 incoming clubs in article 15.3 require separate dated lower-tier memberships. They are outside this exchange.
+
+See [R7/R8 contracts](R3-CONTRACTS.md) for phase keys, editing and selection. Reproduce the feeder tests with `node scripts/clubGamma.mjs`.

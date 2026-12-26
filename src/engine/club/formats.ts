@@ -65,7 +65,7 @@ export const europeanOrder: Criterion[] = ['gd', 'gf', 'awayGoals', 'won', 'away
 
 type Game = Pick<Fixture, 'home' | 'away' | 'score' | 'counts'>
 export function standings(ids: string[], fixtures: Game[], adjustments: Record<string, number> = {},
-  rules: Ranking = {}, seed = 0, key = '', carried: Row[] = [], priorMeetings: Game[] = []): Row[] {
+  rules: Ranking = {}, seed = 0, key = '', carried: Row[] = [], priorMeetings: Game[] = [], unresolved?:string[][]): Row[] {
   const points = rules.points ?? [3, 1, 0]
   check(points.length === 3 && points.every(Number.isFinite), 'Invalid league points')
   const rows = new Map<string, Row>()
@@ -142,6 +142,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
       return [...buckets.keys()].sort((a, b) => b - a).map(v => buckets.get(v)!)
     })
   }
+  if(unresolved)for(const group of groups)if(group.length>1)unresolved.push(group.map(r=>r.club))
   const lot = (r: Row) => randomFor(seed, key + '/lot/' + r.club)()
   return groups.flatMap(g => g.sort((a, b) => lot(a) - lot(b) || (a.club < b.club ? -1 : 1)))
     .map((row, i) => ({ ...row, rank: i + 1 }))

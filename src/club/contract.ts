@@ -31,7 +31,7 @@ export type Pack = Entry & {
   start: Start; releaseReady: false; source: string;
   clubs: Record<string, Club>; results: Result[]; standings?: Record<string, Row>;
   rules: Record<string, unknown>; remainingPairs?: [string,string][];
-  fixtureRevision?: 'r2-v1'
+  fixtureRevision?: 'r2-v1' | 'r2-v2'
   opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: {home:string; away:string; date:string; round:number}[];
   drawn?:string; deductions?:{knownBy:string; club:string; delta:number}[];
@@ -50,6 +50,7 @@ export type Fixture = {
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;
   stage?:string; leg?:number; firstLeg?:string; winner?:string; deciding?:boolean; directKicks?:boolean; drawWinner?:string; noExtraTime?:boolean; tie?:string;
+  kickoff?:import('../engine/club/types').Fixture['kickoff'];
   detail?:import('../engine/club/types').Fixture['detail'];
   score?:Score; source:'historical'|'edited'|'simulated'|'scheduled';
 };

@@ -1,5 +1,6 @@
+import {membershipPolicy} from './federations'
 import {Calendar,season} from './calendar'
-import {associationOrder,domesticAwards} from './pathways'
+import {domesticOrder,domesticAwards} from './pathways'
 import type {Edition,State} from './types'
 
 export type Qualification={
@@ -20,7 +21,8 @@ function editions(state:State,year:number){
 
 export function finalStandings(state:State,competition:string,year:number){
   const league=editions(state,year).find(e=>e.competition===competition)
-  return league?.complete&&state.packs.some(p=>p.competition===competition&&p.tier!==null)?league.table:undefined
+  return league?.complete&&(state.packs.some(p=>p.competition===competition&&p.tier!==null)||
+    membershipPolicy(state.options.domesticPolicy)&&competition==='NIR.3'||state.options.domesticPolicy==='selective-v9'&&competition.startsWith('GRE.3.'))?league.table:undefined
 }
 
 export function cupWinners(state:State,year:number):Record<string,string>{
@@ -46,7 +48,7 @@ export function qualifiedClubs(state:State,entryYear:number):Qualification[]{
   }
   if(!prior.length)return []
   const history=[...state.options.coefficientHistory??[],...state.editions.flatMap(e=>e.coefficients??[])]
-  const order=associationOrder(history,entryYear,state.options.uefaPolicy||state.start==='2026-07-01'?0:2026)
+  const order=domesticOrder(state.start,state.options,history,entryYear)
   const {awards}=domesticAwards(new Calendar(state),new Map(prior.map(e=>[e.competition,e])),order,entryYear,true)
   return awards.map(({host,id,slot,source})=>({
     association:host,club:id,entry:slot,competition:'UEFA.'+slot.split('.')[0],
@@ -57,6 +59,8 @@ export function qualifiedClubs(state:State,entryYear:number):Qualification[]{
 export function domesticSeason(state:State,year:number){
   const field=editions(state,year)
   const leagues=new Set(state.packs.filter(p=>p.tier!==null).map(p=>p.competition))
+  if(membershipPolicy(state.options.domesticPolicy))leagues.add('NIR.3')
+  if(state.options.domesticPolicy==='selective-v9')for(const e of field)if(e.competition.startsWith('GRE.3.'))leagues.add(e.competition)
   const pending=field.filter(e=>!e.complete&&!e.deferred)
   const deferred=field.filter(e=>e.deferred)
   const codes=(list:Edition[])=>list.map(e=>e.competition)

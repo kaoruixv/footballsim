@@ -1,4 +1,5 @@
 import {openingSeed} from './july'
+import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
 import { check, playMatch, validateScore, competitionRates } from './match'
@@ -36,6 +37,8 @@ class DateMembership {
 // survives the command. Recorded dates take priority over generated windows.
 export class Calendar {
   readonly clubs: Record<string, Club> = {}
+  readonly feederOrigin=new Map<string,number>()
+  readonly feeders:Record<string,string[][]>={}
   readonly editions: Edition[] = []
   private readonly opening=new Map<string,{date:string;exact:boolean}>()
   private readonly publishedTies=new Map<string,string[][]>()
@@ -137,6 +140,22 @@ export class Calendar {
       }
       if(fallback && i>=(preferred?2:this.phaseDays.has(fallback)?9:4)) break
     }
+    // A fixed domestic fixture can consume the entire standard window.
+    // Only rescue an otherwise impossible projected qualifier: keep all
+    // existing bookings, the previous-leg floor and the two-day rest minimum.
+    // The shared qualifying round spans at most four days before its nominal
+    // date (e.g. Monday instead of Thursday for the Europa League).
+    if(!fallback && qualifying && !delay && !window?.length) {
+      for(const offset of [-3,-4]) {
+        const d=day(date,offset), before=day(d,-1), after=day(d,1)
+        if(d<floor || d>=end || busy(d)||busy(before)||busy(after)) continue
+        if(breaks?.some(([a,b])=>d>=a&&d<=b)) continue
+        if(venue && [d,before,after].some(v=>this.grounds.has(v+'/'+venue))) continue
+        if(!busy(day(d,-2))&&!busy(day(d,2))) {fallback=d;break}
+        if(!fallback) fallback=d
+      }
+      if(fallback) warning(e,'Projected qualifying fixture brought forward due to fixed calendar congestion.')
+    }
     check(fallback,'No compatible date within '+(qualifying?'qualifying window ':'season ')+key)
     if(busy(day(fallback,-2))||busy(day(fallback,2))) warning(e,'Congestion reduced the target three-day gap between games.')
     return accept(fallback)
@@ -217,6 +236,15 @@ export class Calendar {
       }
     }
     for (const c of input.options.reserve ?? []) register(c)
+    for(const [code,groups] of Object.entries(feederCatalogue(input))){
+      const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
+      this.feeders[code]=pools.map((group,i)=>group.map(club=>{
+        this.feederOrigin.set(club.id,i)
+        check(!this.clubs[club.id],'Duplicate feeder club '+club.id)
+        register(club)
+        return club.id
+      }))
+    }
   }
   add(e: Edition, id: string) {
     const c = this.clubs[id]

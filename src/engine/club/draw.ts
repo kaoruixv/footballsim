@@ -112,7 +112,12 @@ const staggered = layout(false,[0,3,6,1,4,7,2,5,8])
 
 // Permute only within pots. Every candidate already satisfies all matchday,
 // opponent and venue counts. Minimise country conflicts with seeded restarts.
-export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string, banned?:[string,string][]) {
+export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string, banned?:[string,string][], revised=true) {
+  return drawWithinPots(ordered,clubs,conference,seed,key,banned,false,revised)
+}
+
+function drawWithinPots(ordered:string[],clubs:Record<string,Club>,conference:boolean,seed:number,
+  key:string,banned:[string,string][]|undefined,redistribute:boolean,revised:boolean):{games:Pairing[][];pots:string[][];penalty:number;adjusted:boolean} {
   const clash=conflicts(banned??[])
   check(unique(ordered).length === 36, 'Expected 36 league-phase clubs')
   const size = conference ? 6 : 9
@@ -132,9 +137,9 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
         return other.flatMap((id,k)=>{
           const host=country(clubs[id])
           if (host===h || inPot(pot,host)>=limit(host)) return []
-          return [{other,slot,k,distance:Math.abs((j-i)*size+k-slot)}]
+          return [{other,slot,k,crowding:inPot(pot,host),distance:Math.abs((j-i)*size+k-slot)}]
         })
-      }).sort((a,b)=>a.distance-b.distance)
+      }).sort((a,b)=>(redistribute?a.crowding-b.crowding:0)||a.distance-b.distance)
       if (!candidates.length) break
       const {other,slot,k}=candidates[0]
       ;[pot[slot],other[k]]=[other[k],pot[slot]]
@@ -194,6 +199,8 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
   let draw=schedule(layouts[Number(conference)])
   // Retry only a prohibited pairing that would otherwise abort the season.
   // Previously successful projections keep their original matches and dates.
+  if(revised && banned && blocked(draw.games) && adjusted && !redistribute)
+    return drawWithinPots(ordered,clubs,conference,seed,key,banned,true,revised)
   if(banned && !conference && blocked(draw.games))draw=schedule(staggered)
   if(banned)check(!blocked(draw.games),'Unresolved association conflict in '+key)
   return {...draw,pots,adjusted}

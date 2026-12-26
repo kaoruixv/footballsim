@@ -1,3 +1,4 @@
+import {auditedPolicy,revisedFederations} from './federations'
 import {federationDraw} from './federationDraw'
 import { standings } from './formats'
 import { day, editionKey, warning, type Calendar } from './calendar'
@@ -39,7 +40,12 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
     return true
   }
   if (mode==='runners') {
-    const first=cal.tie(e,'regional-challenge',rows[0][1].club,rows[1][1].club,start,1,true)
+    if(rows.some(r=>r.length<2)){
+      warning(e,'Regional runner-up unavailable. No survival challenge.')
+      return true
+    }
+    const two=auditedPolicy(cal.input.options.domesticPolicy)
+    const first=cal.tie(e,'regional-challenge',rows[0][1].club,rows[1][1].club,start,two?2:1,!two)
     if (!first) return false
     groups.find(g=>g.table!.some(r=>r.club===first.winner))!.challenger=first.winner
   } else if (mode==='regionalTie') {
@@ -108,7 +114,7 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
     if (code>link) continue
     if(code==='KAZ.3.ne'){
       const date=day([e,other].flatMap(g=>g.fixtures.map(f=>f.date)).sort().at(-1)!,5)
-      const reverse=cal.input.options.domesticPolicy==='selective-v3'&&other.table![0].points>e.table![0].points
+      const reverse=revisedFederations(cal.input.options.domesticPolicy)&&other.table![0].points>e.table![0].points
       const [home,away]=reverse?[other,e]:[e,other]
       const final=cal.tie(e,'national-final',home.champion!,away.champion!,date,1,true)
       e.complete=other.complete=!!final

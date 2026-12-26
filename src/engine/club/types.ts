@@ -14,7 +14,7 @@ export type Pack = {
   clubs: Record<string, Club>; estimates?: Record<string, number>
   results: (Pairing & Score & { id: string; date: string; counts: boolean; round?: number })[]
   standings?: Record<string, { adjustment: number }>; deductions?: { club: string; delta: number; knownBy: string }[]
-  fixtureRevision?: 'r2-v1'
+  fixtureRevision?: 'r2-v1' | 'r2-v2'
   opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: (Pairing & { date: string; round: number })[]
   ties?: unknown[]; rules?: Record<string, unknown>; round?: string; legs?: number
@@ -26,6 +26,7 @@ export type Fixture = Pairing & {
   seededClub?:string
   publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
+  kickoff?:{morale:[number,number]; plans:Pick<import('../management').TeamPlan,'formation'|'grid'|'switchAt'|'late'|'tactics'>[]; rates:[number,number]}
   players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
 }
@@ -40,19 +41,19 @@ export type Ranking = {
   shootoutBonus?:boolean; priorHeadOnly?:boolean; headGames?: number; rounding?: Record<string, number>
   discipline?: Record<string, number>; coefficient?: Record<string, number>
 }
-export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half'
+export type Carry = 'full' | 'half' | 'floor' | 'reset' | 'meetings-half' | 'meetings-floor'
 export type Promotion = {
-  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'
+  periods?: number[]; eliminatorLegs?: 1 | 2; expansion?: number; combined?: 'cross'|'national'|'regionalTie'|'bestEight'|'runners'|'scotland'|'poland'|'swiss'|'hungary'|'latvia'|'portugal'|'dutch'|'moldova'|'estonia'|'champions'|'bulgaria'
   equalFinalExtraTime?: boolean
   to: string; automatic: number; playoff?: 4 | 5 | 6; semiLegs?: 1 | 2; finalLegs?: 1 | 2
   higherSeed?: 'after-extra-time' | 'aggregate'; homeFinal?: boolean; automaticGap?: number
-  challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2
+  challenge?: boolean; challenges?: number; incumbentFirst?: boolean; challengeLegs?: 1 | 2; challengeKicks?:boolean
   ladder?: number; ladderLegs?: 1 | 2; includeIncumbent?: boolean
 }
 export type LeagueRule = Ranking & {
   calendar: 'summer' | 'winter'; legs?: number; size?: number
   split?: { chanceLiga?:boolean; regularRank?:boolean; positions?:number[][]; sizes: number[]; legs: number | number[]; carry: Carry | Carry[]; knockout?: number }
-  provisional?: boolean; championship?: 'four' | 'tie' | 'periods' | 'titlePool'; relegationTie?: number
+  provisional?: boolean; championship?: 'four' | 'tie' | 'periods' | 'titlePool' | 'placement' | 'greekTie'; relegationTie?: number
   interzone?: string; playout?: { bottom:number; gap:number }; excludeAnnulled?: boolean; opens?: string; closes?: string
   winterBreak?: { after: number; last: string; resume: string }; splitOn?: string
   promotion?: Promotion
@@ -60,6 +61,7 @@ export type LeagueRule = Ranking & {
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
+  feederDecision?: { from:string; relegated:string[]; admitted:string[]; playoffClub?:string }
   phaseTables?: Record<string,Row[]>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
   finalPool?: Row[]; poolWinner?:string
@@ -83,7 +85,7 @@ export type Command =
   | { type: 'rollover'; competition: string }
 
 export type MatchOptions = {
-  scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'
+  scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'|'club-goals-v5'
   extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
   minHostGap?:number; draw?: 'tier'|'pots'|'bracket'
@@ -94,11 +96,13 @@ export type CupRule = {
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
   fixturePolicy?: 'future-template-v1'
-  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3'
+  domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
-  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'
+  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'|'half-year-v8'
+  // Detail upgrades cannot introduce an XI into a completed team-only match.
+  teamLevelResults?:Record<string,1>
   coaching?:import('./players').Coaching
   reserveParents?: Record<string,string>
   regions?: Record<string,string>
@@ -107,7 +111,8 @@ export type Options = MatchOptions & {
   // Edition keys use competition/season. Omitted fields inherit the catalogue.
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
-    withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
+    feederEntrants?: string[]
+    leagueCupWinner?:string; withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
     prohibited?: [string,string][]
   }>
   venues?: Record<string,string>
@@ -122,6 +127,9 @@ export type Options = MatchOptions & {
 }
 export type Inputs = {
   start: Start; seed: number; packs: Pack[]; options: Options; settings: Settings
+  // Explicit simulations can run ahead of the shared calendar. Replay each
+  // batch against the games known at that point, including after rollover.
+  kickoffWindows?:{date:string;matches:string[]}[]
   ratingAsOf?: Record<string,string>
   date: string; played: string[]; edits: Record<string, Score>
 }

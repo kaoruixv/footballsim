@@ -8,7 +8,7 @@ New R2 games retain published pairings, individual dates and historical results.
 
 For leagues with only mid-season membership, the engine generates the future part of its season template. Opening points and rank-dependent awards remain unknown. Malta can play its independent closing period. Older simulations keep the policy saved at creation.
 
-Run `node scripts/clubOpeningFixtures.mjs --catalogue` to validate the [coverage ledger](R2-COVERAGE.csv). It includes all domestic entries and the Champions League, Europa League and Conference League at both anchors. The existing columns describe imports. The generated and sourced columns count future pairings in the opening editions of a seed-42 shared-calendar simulation using the integrated selective-v3 federation rules through the end of those seasons. Calendar dates and later draws can depend on simulated results. Archive-only rows have no supported format. Deferred rows are the January Community Shield, German Supercup and Scottish League Cup, whose opening editions have no remaining matches.
+Run `node scripts/clubOpeningFixtures.mjs --catalogue` to validate the [coverage ledger](R2-COVERAGE.csv). It includes all domestic entries and the Champions League, Europa League and Conference League at both anchors. The existing columns describe imports. The generated and sourced columns count future pairings in the opening editions of a seed-42 shared-calendar simulation through the end of those seasons. Calendar dates and later draws can depend on simulated results. Archive-only rows have no supported format. Deferred rows are the January Community Shield, German Supercup and Scottish League Cup, whose opening editions have no remaining matches.
 
 ## Snapshot audit
 

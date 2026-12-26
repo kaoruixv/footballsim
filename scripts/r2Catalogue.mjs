@@ -3,11 +3,14 @@ import assert from 'node:assert/strict'
 // Audit the actual shared calendar. Isolated projections cannot detect clashes
 // between a domestic league, its cup and the continental competitions.
 export function auditCatalogue({packs,start,reserve,create,apply,hasFormat,leagueRulesFor,international,fixtureStatus,coverage}) {
-  const playable=packs.filter(p=>hasFormat(p.competition,start))
+  // This ledger measures the background-v1 pyramid. Use the same policy for
+  // league eligibility as for the projection, including on selective-v9 builds.
+  const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:7,domesticPolicy:'background-v1'})
+  const playable=packs.filter(p=>p.tier?Object.hasOwn(rules,p.competition):hasFormat(p.competition,start))
   const settings=Object.fromEntries(playable.map(p=>[p.competition,'background']))
-  const initial=create(playable,42,settings,{reserve,historicalCutoff:start,domesticPolicy:'selective-v3'})
+  const initial=create(playable,42,settings,{reserve,historicalCutoff:start,domesticPolicy:'background-v1'})
   const final=apply(initial,{type:'advance',through:start==='2026-01-01'?'2026-12-31':'2027-06-30'})
-  assert.equal(playable.length,start==='2026-01-01'?302:245)
+  assert.equal(playable.length,start==='2026-01-01'?293:238)
   const bookings=new Map()
   for(const e of final.editions)for(const f of e.fixtures){
     if(f.date<start)continue

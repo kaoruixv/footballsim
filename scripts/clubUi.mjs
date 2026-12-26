@@ -44,6 +44,11 @@ try{
  const settingsHtml=element(ClubSettings,{timeline,fork(){},change(){}});
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
  assert(!html.includes('Developer mode: Club Elo inspector'));
+ assert.equal((html.match(/<tr[^>]*data-zone=/g)??[]).length,20,'Overview renders every club');
+ const secondTier=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-01-01/core/ENG.2.json',import.meta.url)));
+ const secondTimeline=create('Championship QA','2026-01-01',[secondTier],{'ENG.2':'background'},42,'half-year-v7');
+ const secondHtml=element(Competition,{timeline:secondTimeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
+ assert.equal((secondHtml.match(/<tr[^>]*data-zone=/g)??[]).length,24,'Overview renders all 24 Championship clubs');
  const {DeveloperElo}=await server.ssrLoadModule('/src/club/DeveloperElo.tsx');
  assert(element(DeveloperElo,{packs:[pack]}).includes('Developer mode: Club Elo inspector'));
  const {ClubRankings}=await server.ssrLoadModule('/src/club/Coefficients.tsx');

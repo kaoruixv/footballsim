@@ -11,6 +11,7 @@ import type {CombinedNational} from '../engine/combinedNational';
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
+  domesticPolicy?:'selective-v9';
   scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
@@ -21,7 +22,8 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
-    ...(eloPolicy===currentEloPolicy?{scoringPolicy:currentScoringPolicy}:{})};
+    ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
+    ...(playableClubSave({eloPolicy})?{scoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
 }
@@ -43,8 +45,9 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
+  check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
@@ -71,6 +74,7 @@ export function validate(t:Timeline) {
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
     check(input.options.scoringPolicy===t.scoringPolicy,'Mismatched club scoring policy.');
+    check(!t.domesticPolicy||input.options.domesticPolicy===t.domesticPolicy,'Mismatched domestic save policy.');
     check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
     check(t.date===engine.date(simulation.state));
@@ -93,19 +97,24 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
 // Unmarked 1.3.1 previews and R4 v1–3 used the full pyramid even with v6 Elo.
 // Keep that field on begin, including after branching a saved preview.
 const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||
-  (t.eloPolicy===currentEloPolicy&&t.scoringPolicy==='club-goals-v4'));
+  (playableClubSave(t)&&(t.scoringPolicy==='club-goals-v4'||t.scoringPolicy===currentScoringPolicy)));
+
+function previewDomesticPolicy(t:Timeline){
+  if(selective(t))return t.domesticPolicy??(t.scoringPolicy==='club-goals-v5'?'selective-v4':'selective-v3');
+  return t.database===databaseVersion?'background-v1':undefined;
+}
 
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
 export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const settings=selective(t)?resolveSelection(t.settings,t.start):
+  const settings=selective(t)?resolveSelection(t.settings,t.start,t.domesticPolicy??'selective-v4'):
     {...t.settings,...(t.database===databaseVersion?fullBackground:requiredBackground)(t.settings,t.start)};
   const missing=Object.fromEntries(Object.entries(settings).filter(([code])=>!t.settings[code]));
   const strict=realOnly&&rosterDatabase(t.database);
 
   const [extra,reserve]=await Promise.all([
-    Object.keys(missing).length ? db.load(t.start,missing,t.database,t.snapshot.packs[0]?.fixtureRevision==='r2-v1') : [],
+    Object.keys(missing).length ? db.load(t.start,missing,t.database,t.snapshot.packs[0]?.fixtureRevision??false) : [],
     db.reserve(t.start,settings,t.database)
   ]);
   const packs=[...t.snapshot.packs,...extra];
@@ -165,9 +174,17 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
       check(action.level==='detailed'&&options.domesticPolicy&&options.realRosters,'Unexpected roster upgrade');
       const realRosters={...action.rosters,...options.realRosters};
       let state:typeof sim.state={...sim.state,options:{...options,realRosters}};
-      // A team also playing in another detailed competition can now have
-      // reports there. Reconcile those reports against the original settings.
-      if(state.editions.some(e=>state.settings[e.competition]==='detailed'&&
+      if(t.scoringPolicy===currentScoringPolicy){
+        // Pin only fixtures where the missing roster had previously forced
+        // team-level scoring. Replaying with the new XI would change history.
+        const locked={...options.teamLevelResults}
+        const added=(id:string)=>Object.hasOwn(action.rosters!,id)&&!options.realRosters![id]
+        for(const e of state.editions)for(const f of e.fixtures){
+          if(f.kickoff&&!f.players&&(added(f.home)||added(f.away)))
+            locked[matchId(seasonId(e.competition,e.season),f.id)]=1
+        }
+        if(Object.keys(locked).length)state.options.teamLevelResults=locked
+      }else if(state.editions.some(e=>state.settings[e.competition]==='detailed'&&
         Object.keys(e.clubs).some(id=>action.rosters![id]&&!options.realRosters![id])))
         state=engine.apply(state,{type:'advance',through:day(date,-1)},state.settings);
       snapshot={...snapshot,simulation:{...sim,state}};
@@ -177,7 +194,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      selective(t)?'selective-v3':t.database===databaseVersion?'background-v1':undefined,t.scoringPolicy);
+      previewDomesticPolicy(t),t.scoringPolicy);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);
@@ -219,8 +236,8 @@ async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Pr
 export async function list() {
   return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
 }
-export const currentEloPolicy='half-year-v6' as const;
-export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy;
+export const currentEloPolicy='half-year-v8' as const;
+export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v6'||t.eloPolicy==='half-year-v7';
 export async function readClubBackup(id:string) {
   const t=await read<Timeline>('timelines',s=>s.get(id));
   check(t,'Club save unavailable. Reopen the timeline list.');

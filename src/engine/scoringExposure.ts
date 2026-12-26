@@ -1,6 +1,6 @@
 import {simulationRandom} from './simulationContext'
 import {onPitch,type MatchLineup} from './lineups'
-import {tacticsAt,intensity,gridFeatures} from './management'
+import {tacticsAt,intensity,gridFeatures,gridRole,roles,position,type TeamPlan} from './management'
 import {fitsRole} from './roleAssignment'
 import type {PlayerPosition} from '../types'
 
@@ -23,11 +23,25 @@ function units(plan:MatchLineup,minute:number){
   }
   const avg=(pos:PlayerPosition)=>Math.max(-25,Math.min(10,score[pos]/(count[pos]||1)))
   return {t,geometry,attack:.006*avg('FW')+.004*avg('MF'),defense:.006*avg('DF')+.004*avg('GK'),
-    shape:(count.FW-2)*.029-(count.DF-4)*.024,mid:count.MF-4}
+    ...shapeTerms(count)}
 }
 
-function modifiers(plans:MatchLineup[],minute:number){
-  const sides=plans.map(p=>units(p,minute))
+function shapeTerms(count:{DF:number;MF:number;FW:number}){
+  return {shape:(count.FW-2)*.029-(count.DF-4)*.024,mid:count.MF-4}
+}
+
+function teamUnits(plan:TeamPlan,minute:number){
+  const formation=plan.formation??'4-4-2'
+  const slots=plan.grid?.map(gridRole)??roles(formation)
+  const count={GK:0,DF:0,MF:0,FW:0}
+  for(const role of slots)count[position(role)]++
+  return {
+    t:tacticsAt({formation,captain:'',...plan},minute),
+    geometry:gridFeatures(plan.grid,formation),attack:0,defense:0,...shapeTerms(count)
+  }
+}
+
+function modifiers(sides:ReturnType<typeof units>[]){
   return sides.map(({t,attack,shape,mid,geometry},i)=>{
     const rival=sides[1-i],o=rival.t
     // More bodies forward and quicker play open both ends. The value of
@@ -44,14 +58,20 @@ function modifiers(plans:MatchLineup[],minute:number){
 }
 
 // Condition goal times on the same intervals used for the joint score.
-export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom) {
+export function scoringExposure(plans:MatchLineup[], base:number[],random=simulationRandom, fallback?:TeamPlan[]) {
   const exits=plans.map(p=>p.appearances.filter(a=>a.off!==undefined&&!p.incidents.some(e=>e.kind==='substitution'&&e.playerId===a.playerId)).map(a=>a.off!))
-  const advanced=!!plans[0].selection
+  const advanced=!!plans[0]?.selection
   const changes=advanced?plans.flatMap(p=>[46,76,p.selection!.sheet.switchAt??1,...p.appearances.map(a=>a.on)]):[]
+  if(fallback)for(const plan of fallback)changes.push(plan.switchAt??1)
   const starts=[...new Set([1,...exits.flat(),...changes])].filter(m=>m>0&&m<=90).sort((a,b)=>a-b)
   function ratesAt(minute:number) {
+    if(fallback){
+      // A missing XI still has a team plan. Do not fabricate player ratings or events.
+      const sides=fallback.map(plan=>teamUnits(plan,minute))
+      return modifiers(sides).map((factor,i)=>factor*base[i])
+    }
     const short=exits.map(times=>times.filter(m=>m<=minute).length)
-    const mult=advanced?modifiers(plans,minute):[1,1]
+    const mult=advanced?modifiers(plans.map(p=>units(p,minute))):[1,1]
     return base.map((value,side)=>value*.86**short[side]*1.14**short[1-side]*mult[side])
   }
   const segments=starts.map((start,i)=>{
@@ -68,5 +88,5 @@ export function scoringExposure(plans:MatchLineup[], base:number[],random=simula
     }
     return 90
   }
-  return {regulation,minute,get extra(){return advanced?ratesAt(105):segments[segments.length-1].rates}}
+  return {regulation,minute,get extra(){return advanced||fallback?ratesAt(105):segments[segments.length-1].rates}}
 }

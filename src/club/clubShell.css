@@ -10,8 +10,8 @@
 .club-picker select{max-width:100%;min-width:0}
 .club-view-tabs{width:100%;overflow-x:auto;flex-wrap:nowrap!important;justify-content:flex-start}
 .club-view-tabs .fm-btn{flex:none!important;white-space:nowrap}
-.club-overview{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
-.club-overview-results{border-left:1px solid var(--color-line);display:grid;align-content:start;gap:8px}
+.club-overview{display:grid;grid-template-columns:minmax(0,1fr)}
+.club-overview-results{border-top:1px solid var(--color-line);display:grid;align-content:start;gap:8px}
 .club-form{display:inline-flex;gap:3px;white-space:nowrap}
 .club-form>span{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-size:10px;font-weight:800;color:white}
 .club-form .W{background:#16816d}.club-form .D{background:#63778a}.club-form .L{background:#b63c52}
@@ -49,7 +49,14 @@
 .club-inf{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .club-mark{font-size:11px;font-weight:700;color:var(--color-heading)}
 .club-mark.provisional{font-weight:500;color:var(--color-muted)}
-.club-standings{border-collapse:collapse}
+.club-table-panel{min-width:0}
+.club-table-scroll{max-width:100%;overflow-x:auto}
+.club-standings{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.club-standings th,.club-standings td{padding-block:10px}
+.club-standings thead{background:var(--color-raised)}
+.club-standings tbody tr:hover{outline:1px solid var(--color-line);outline-offset:-1px}
+.club-standings .club-table-name button{min-height:unset}
+.club-standings td:last-child,.club-standings th:last-child{padding-right:12px}
 .club-bracket .bracket-round{overflow-wrap:anywhere}
 .club-position{white-space:nowrap;font-weight:700}
 
