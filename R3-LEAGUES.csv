@@ -37,8 +37,8 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,BUL,BUL.3.se,19,background,league,,BUL.2,regional,4,1,0,0,0,yes
 2026-01-01,BUL,BUL.3.sw,18,background,league,,BUL.2,regional,4,4,0,0,0,yes
 2026-01-01,CRO,CRO.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-01-01,CRO,CRO.2,12,database-only,league,,CRO.1,,1,0,0,0,0,yes
-2026-01-01,CRO,CRO.3,16,database-only,league,,CRO.2,,1,0,0,0,0,yes
+2026-01-01,CRO,CRO.2,12,background,league,,CRO.1,,1,0,0,0,0,yes
+2026-01-01,CRO,CRO.3,16,background,league,,CRO.2,,1,0,0,0,0,yes
 2026-01-01,CYP,CYP.1,14,background,split 6/8,full,top,,1,0,0,0,0,yes
 2026-01-01,CYP,CYP.2,16,database-only,split 8/8,full,CYP.1,,1,0,0,0,0,yes
 2026-01-01,CYP,CYP.3,16,database-only,split 8/8,full,CYP.2,,1,0,0,0,0,yes
@@ -184,12 +184,12 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,NED,NED.4.a,18,background,league,,NED.3,dutch,2,0,0,0,0,yes
 2026-01-01,NED,NED.4.b,18,background,league,,NED.3,dutch,2,0,0,0,0,yes
 2026-01-01,NIR,NIR.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
-2026-01-01,NIR,NIR.2,12,database-only,split 6/6,full,NIR.1,,1,0,0,0,0,yes
-2026-01-01,NIR,NIR.3,14,database-only,league,,NIR.2,,1,0,0,0,0,yes
+2026-01-01,NIR,NIR.2,12,background,split 6/6,full,NIR.1,,1,0,0,0,0,yes
+2026-01-01,NIR,NIR.3,14,background,league,,NIR.2,,1,0,0,0,0,yes
 2026-01-01,NOR,NOR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,NOR,NOR.2,16,database-only,league,,NOR.1,,1,0,0,0,0,yes
-2026-01-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,regional,2,0,0,0,0,yes
-2026-01-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,regional,2,0,0,0,0,yes
+2026-01-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,runners,2,0,0,0,0,yes
+2026-01-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,runners,2,0,0,0,0,yes
 2026-01-01,POL,POL.1,18,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,POL,POL.2,18,database-only,league,,POL.1,,1,0,0,0,0,yes
 2026-01-01,POL,POL.3,18,database-only,league,,POL.2,,1,2,0,0,2,yes
@@ -238,8 +238,8 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,UKR,UKR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,UKR,UKR.2,16,database-only,league,,UKR.1,,1,0,0,0,0,yes
 2026-01-01,WAL,WAL.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
-2026-01-01,WAL,WAL.2.cymru-north,16,background,league,,WAL.1,runners,2,0,0,0,0,yes
-2026-01-01,WAL,WAL.2.cymru-south,16,background,league,,WAL.1,runners,2,0,0,0,0,yes
+2026-01-01,WAL,WAL.2.cymru-north,16,background,league,,WAL.1,regional,2,0,0,0,0,yes
+2026-01-01,WAL,WAL.2.cymru-south,16,background,league,,WAL.1,regional,2,0,0,0,0,yes
 2026-07-01,ALB,ALB.1,10,background,split 6/4,half,top,,1,0,0,0,0,yes
 2026-07-01,ALB,ALB.2,12,database-only,league,,ALB.1,,1,0,0,0,0,yes
 2026-07-01,AND,AND.1,10,background,league,,top,,1,0,0,0,0,yes
@@ -379,8 +379,8 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,NIR,NIR.2,16,database-only,split 8/8,full,NIR.1,,1,0,0,0,0,yes
 2026-07-01,NOR,NOR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,NOR,NOR.2,16,database-only,league,,NOR.1,,1,0,0,0,0,yes
-2026-07-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,regional,2,0,0,0,0,yes
-2026-07-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,regional,2,0,0,0,0,yes
+2026-07-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,runners,2,0,0,0,0,yes
+2026-07-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,runners,2,0,0,0,0,yes
 2026-07-01,POL,POL.1,18,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,POL,POL.2,18,database-only,league,,POL.1,,1,0,0,0,0,yes
 2026-07-01,POL,POL.3,18,database-only,league,,POL.2,,1,2,0,0,2,yes

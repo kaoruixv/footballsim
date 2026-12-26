@@ -50,7 +50,7 @@ try{
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
     }
-    if(s.options.domesticPolicy==='selective-v4'){
+    if(['selective-v4','selective-v5'].includes(s.options.domesticPolicy)){
       const prior=s.editions.filter(e=>parseInt(e.season)===year-1&&e.complete&&e.continentalWinner)
       for(const e of prior){
         const winner=e.continentalWinner

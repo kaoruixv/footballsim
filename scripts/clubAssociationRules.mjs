@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createServer} from 'vite'
+const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
+try{
+  const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const options={domesticVersion:7,domesticPolicy:'selective-v5',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
+  const at=(e,n)=>e.table[n-1].club
+  const moves=(e,kind)=>e.movements.filter(m=>m.kind===kind)
+  for(const start of ['2026-01-01','2026-07-01']){
+    const read=code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+code+'.json'))
+    const packs=read('index').competitions.filter(p=>p.tier&&/^(GER|CRO|WAL|NOR|LTU|BIH|NIR|ROU)\./.test(p.competition)).map(p=>read('core/'+p.competition))
+    function run(field,overrides={}){
+      const settings=Object.fromEntries(field.map(p=>[p.competition,'background']))
+      const s=create(field,19,settings,{...options,...overrides})
+      return apply(s,{type:'advance',through:'2029-06-30'})
+    }
+    const s=run(packs)
+    const get=(code,y=2026)=>s.editions.find(e=>e.competition===code&&parseInt(e.season)===y)
+    const groups=['nord','west','sudwest','nordost','bayern'].map(z=>'GER.4.'+z)
+    const old=groups.map(code=>get(code,2027))
+    const next=groups.slice(0,4).map(code=>get(code,2028))
+    assert.equal(old.flatMap(e=>stage(e,'regional-final')).length,2)
+    assert.equal(get('GER.4.bayern',2028).fixtures.length,0)
+    assert(next.every(e=>e.table.length===20&&e.table.every(r=>r.played===38)))
+    const kept=new Set(next.flatMap(e=>e.table.map(r=>r.club)))
+    assert.equal(kept.size,80)
+    assert.deepEqual(old.map(e=>e.table.filter(r=>kept.has(r.club)).length),[15,16,17,14,14])
+    assert.equal(next.flatMap(e=>moves(e,'promotion')).length,4)
+    const wales=['WAL.2.cymru-north','WAL.2.cymru-south']
+    if(start==='2026-01-01'){
+      for(const [target,sources,count] of [['WAL.1',wales,3],['NIR.2',['NIR.3'],4],
+        ['BIH.2.fbih',['centar','jug','sjever','zapad'].map(k=>'BIH.3.fbih-'+k),1]]){
+        assert.equal(get(target).table.length,16)
+        for(const code of sources){
+          const e=get(code,2025)
+          assert(e.deferred&&!e.champion&&!e.table)
+          const promoted=moves(e,'promotion')
+          assert.equal(promoted.length,count)
+          for(const m of promoted)assert(get(target).table.some(r=>r.club===m.club))
+        }
+      }
+      assert.equal(moves(get('CRO.3',2025),'promotion').length,5)
+      assert.equal(moves(get('CRO.2',2025),'relegation').length,1)
+      assert.equal(stage(get('CRO.3',2027),'survival').length,2)
+    }
+    assert(get('CRO.2').table.every(r=>r.played===30))
+    assert.equal(stage(get('CRO.2'),'survival').length,0)
+    assert.equal(stage(get('CRO.2',2027),'survival').length,2)
+    assert(get('NIR.2').table.every(r=>r.played===37))
+    assert.deepEqual(get('WAL.1').splits.map(g=>g.length),[6,4,6])
+    for(const [groups,upper,legs] of [[wales,'WAL.1',1],[['NOR.3.1','NOR.3.2'],'NOR.2',2]]){
+      const entrants=groups.map(code=>get(code))
+      const tie=entrants.flatMap(e=>stage(e,'regional-challenge'))
+      assert.equal(tie.length,2)
+      assert(!tie.some(f=>f.neutral))
+      assert.deepEqual(tie.map(f=>f.home),entrants.map(e=>at(e,2)))
+      const survival=entrants.flatMap(e=>stage(e,'survival'))
+      assert.equal(survival.length,legs)
+      assert.deepEqual(new Set([survival[0].home,survival[0].away]),new Set([tie[1].winner,at(get(upper),14)]))
+      assert(survival[0].date>tie[1].date)
+      if(legs===2)assert.equal(survival[0].home,at(get(upper),14))
+    }
+    const rom=get('ROU.2'),retention=stage(rom,'retention-final')
+    assert.equal(retention.length,2)
+    assert.deepEqual(retention.map(f=>f.home),[at(rom,12),at(rom,20)])
+    const lt=stage(get('LTU.3'),'survival')
+    assert.equal(lt.length,2)
+    assert.equal(lt[1].home,at(get('LTU.2'),14))
+    // Without a licensed champion, the highest eligible 2–6 challenger
+    // plays last instead of inheriting automatic promotion.
+    const ni=packs.filter(p=>/^NIR\.[12]$/.test(p.competition))
+    const exclude=run(ni).editions.find(e=>e.competition==='NIR.2'&&e.season==='2026-27').table.slice(0,6).map(r=>r.club)
+    const limited=run(ni,{regulations:{'NIR.2/2026-27':{excluded:exclude.slice(0,2)}}})
+    const lower=limited.editions.find(e=>e.competition==='NIR.2'&&e.season==='2026-27')
+    const top=limited.editions.find(e=>e.competition==='NIR.1'&&e.season==='2026-27')
+    const legs=stage(lower,'survival')
+    assert.equal(legs.length,2)
+    assert.deepEqual(legs.map(f=>f.home),[at(lower,3),at(top,12)])
+    const barred=run(ni,{regulations:{'NIR.2/2026-27':{excluded:exclude}}})
+    const e=barred.editions.find(e=>e.competition==='NIR.2'&&e.season==='2026-27')
+    assert.equal(moves(e,'promotion').length,0)
+    assert.equal(stage(e,'survival').length,0)
+    clubEngine.validate(JSON.parse(JSON.stringify(s)),start,s.settings)
+    console.log(start,'field transitions, regional winners, survival legs, licence exclusions and save replay passed')
+  }
+}finally{await server.close()}

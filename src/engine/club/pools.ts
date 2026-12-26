@@ -47,6 +47,10 @@ export function poolPlaces(cal:Calendar,e:Edition,route:Promotion,fields:Map<str
   const eligible=e.table!.map(r=>r.club).filter(id=>
     promotable(cal,e,id,route.to,fields)&&
     (!reserveTeam(cal.clubs[id],cal.input.options)||reservePromotion(cal,e,id,route.to,fields)))
+  if(e.competition==='NIR.2'&&cal.input.options.domesticPolicy==='selective-v5'){
+    e.promoted=eligible.includes(e.table![0].club)?[e.table![0].club]:[]
+    return e.table!.slice(1,6).map(r=>r.club).filter(id=>eligible.includes(id))
+  }
   const places=route.automatic+Number(!!(route.playoff||route.ladder)&&!route.challenge&&!route.includeIncumbent)
   e.promoted=eligible.slice(0,places)
   check(e.promoted.length>=(route.expansion??0),'Insufficient eligible clubs for expansion')

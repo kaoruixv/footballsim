@@ -1,4 +1,4 @@
-import {revisedFederations,federationPolicy} from './federations'
+import {playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
 import {rememberTable} from './phases'
@@ -43,6 +43,13 @@ function sanMarino(cal:Calendar,e:Edition,date:string){
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string, unresolved?:string[][]) {
   const rows = e.table!
+  if(e.competition==='ROU.2'&&cal.input.options.domesticPolicy==='selective-v5'&&e.splits?.length===3){
+    // FRF: sixth in each playout group contests the last survival spot.
+    const [a,b]=e.splits.slice(1).map(group=>rows.filter(r=>group.includes(r.club))[5].club)
+    const result=cal.tie(e,'retention-final',a,b,date,2)
+    if(!result)return false
+    warning(e,'Liga 3 replacements unavailable. Survival result recorded without a field exchange.')
+  }
   if(rule.championship==='placement')return sanMarino(cal,e,date)
   if(rule.championship==='greekTie'){
     // KAP art. 20. Only the title/promotion cut is verified for SL2.
@@ -222,6 +229,11 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
   const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to,fields))
   if(federationPolicy(cal.input.options.domesticPolicy)){
     if(route.combined){e.promoted=[];return true}
+    if(cal.input.options.domesticPolicy==='selective-v5'&&e.competition==='NIR.2'){
+      // NIFL §8. An unlicensed champion frees no automatic place.
+      e.promoted=ids.includes(e.table![0].club)?[e.table![0].club]:[]
+      return true
+    }
     if(e.competition==='FRO.3'){
       e.promoted=ids.slice(0,1)
       const second=e.table!.find(r=>r.club===ids[1])
@@ -410,6 +422,17 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
             warning(upper,'Forced relegations exceed available feeder vacancies.')
           if(target==='GER.3' && forced.size && !reserveRulesEnabled(cal.input.options)) warning(upper,'German reserve demotion stops at the lowest loaded tier. Oberliga unavailable.')
         }
+        if(target==='LTU.2'&&cal.input.options.domesticPolicy==='selective-v5'){
+          // LFF I 10.7–8: two sporting relegations and 14th in the tie.
+          // A further direct entrant needs a vacancy (e.g. a forced demotion).
+          const extra=bottom.slice(2).find(id=>forced.has(id))
+          const third=feeder.table!.find(r=>!feeder.promoted!.includes(r.club)&&allowed(feeder,r.club))
+          if(extra&&third){
+            feeder.promoted!.push(third.club)
+            if(pool)challengers.set(feeder,challengers.get(feeder)!.filter(id=>id!==third.club))
+          }
+          else if(!pool)warning(feeder,'Two direct openings. Third admission depends on a vacancy.')
+        }
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
       }
     }
@@ -454,7 +477,14 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       const outcomes:{winner:string;loser:string}[]=[]
       let pending = false
       for (let i = 0; i < count; i++) {
-        const incumbent = bottom[contested++], challenger = e.challenger ?? candidates[i]
+        const lithuania=code==='LTU.3'&&cal.input.options.domesticPolicy==='selective-v5'
+        const incumbent = bottom[contested++]
+        const challenger = e.challenger ?? candidates[lithuania&&year===2026?3-up.length:i]
+        if(cal.input.options.domesticPolicy==='selective-v5'&&code==='NIR.2'&&
+          !e.table!.slice(1,6).some(r=>r.club===challenger)){
+          warning(e,'No licensed challenger in places 2–6. Incumbent retained.')
+          continue
+        }
         if(pool){
           const entrant=challengers.get(e)![i]
           if(!entrant||!incumbent)continue
@@ -485,7 +515,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
           const [a,b]=route.combined==='bulgaria'?shuffle([incumbent,challenger],cal.input.seed,code+e.season+'/survival'):
             route.incumbentFirst?[incumbent,challenger]:[challenger,incumbent]
-          const neutral=legs===1&&!(code==='BUL.2'&&cal.input.options.domesticPolicy==='selective-v4')
+          const neutral=legs===1&&!(code==='BUL.2'&&playoffPolicy(cal.input.options.domesticPolicy))
           winner = cal.tie(e, count === 1 ? 'survival' : 'survival-' + (i+1), a, b, date, legs, neutral,undefined,undefined,route.challengeKicks)?.winner
         }
         if (!winner) pending = true
@@ -525,8 +555,8 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     // Apply only the net contraction at an unmodelled boundary. Where
     // KOS.3 is loaded the regular exchange already sends four down, two up.
     for(const [code,destination,limit] of [['KOS.2','KOS.3',16],['KOS.3','KOS.4',year===2026?18:16],['BUL.2','BUL.3',16],['SRB.2','SRB.3',year===2026?16:14]] as const){
-      if(code==='SRB.2'&&cal.input.options.domesticPolicy!=='selective-v4')continue
-      if(code==='BUL.2'&&(cal.input.options.domesticPolicy!=='selective-v4'||leagues.has('BUL.3.ne')))continue
+      if(code==='SRB.2'&&!playoffPolicy(cal.input.options.domesticPolicy))continue
+      if(code==='BUL.2'&&(!playoffPolicy(cal.input.options.domesticPolicy)||leagues.has('BUL.3.ne')))continue
       const e=leagues.get(code)
       if(!e?.complete||year<2026||year>2027||sizes.get(code)!<=limit)continue
       // A database pool is open on day one. Its weighted order cannot

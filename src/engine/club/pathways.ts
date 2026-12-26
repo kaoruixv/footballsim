@@ -1,3 +1,4 @@
+import {playoffPolicy} from './federations'
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
 import {startingHistory} from './uefaHistory'
@@ -44,7 +45,7 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
 // Standalone leagues still know the dated access list. Never use the
 // July coefficient archive for a January season or overwrite live scores.
 export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
-  const scores=options.domesticPolicy==='selective-v4'&&!history.length?startingHistory(start):history
+  const scores=playoffPolicy(options.domesticPolicy)&&!history.length?startingHistory(start):history
   return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026)
 }
 

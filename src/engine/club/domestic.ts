@@ -1,4 +1,4 @@
-import {revisedFederations} from './federations'
+import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
@@ -184,7 +184,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       if (split.knockout === i) {
         check(size === 4, 'Expected four clubs in placement bracket')
         const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
-        if(split.chanceLiga&&cal.input.options.domesticPolicy==='selective-v4')
+        if(split.chanceLiga&&playoffPolicy(cal.input.options.domesticPolicy))
           rememberTable(e,stage+'-SF',group)
         if (!winners) return group
         if(split.chanceLiga) winners.sort((a,b)=>members.indexOf(a)-members.indexOf(b))
@@ -206,12 +206,12 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
         rankingHere.order=['coefficient','headPoints','headGd','headGoals','gd','gf','discipline']
         rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,r.points]))
         rankingHere.priorHeadOnly=true
-      } else if(code.startsWith('SRB.')&&year>=2026&&cal.input.options.domesticPolicy==='selective-v4'){
+      } else if(code.startsWith('SRB.')&&year>=2026&&playoffPolicy(cal.input.options.domesticPolicy)){
         const draw=serbianDraw(size)
         draw.forEach((pairs,j)=>pairs.forEach(([a,b])=>cal.game(e,{
           stage,round:j+1,date:day(splitStart,4*j),home:members[a],away:members[b]
         })))
-      } else if(code==='BUL.1'&&legs===1&&cal.input.options.domesticPolicy==='selective-v4'){
+      } else if(code==='BUL.1'&&legs===1&&playoffPolicy(cal.input.options.domesticPolicy)){
         // BFU art. 2. The upper half of the relegation group hosts one
         // additional round. Orient the matching at distance size / 2 by seed.
         roundRobin(members,1).forEach((pairs,j)=>{
@@ -604,7 +604,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   }
   // FAČR MOL Cup. European entrants and the previous placement winner
   // join the last 32. A smaller loaded field already starts at that stage.
-  const mol=policy==='selective-v4'&&p.competition==='CZE.Cup'&&rule.generated&&
+  const mol=playoffPolicy(policy)&&p.competition==='CZE.Cup'&&rule.generated&&
     !opening&&!rule.late&&!rule.byesToLast16&&ids.length>32
   const entry=mol?32:rule.late?.round??16
   let late=rule.byesToLast16 && ids.length>16 ? ids.slice(0,rule.byesToLast16) : []
