@@ -56,11 +56,14 @@ export function validateScore(score: Score) {
     check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
 }
 
-// Fits in scripts/clubScoring{,Refined,Seasons}.mjs. Absence of a
+// Fits in scripts/clubScoring{,Refined,Seasons,Margins}.mjs. Absence of a
 // policy is the original scoring contract, including on unstarted previews.
-export const currentScoringPolicy='club-goals-v3' as const
+export const currentScoringPolicy='club-goals-v4' as const
+function usesWinterRates(policy:unknown){
+  return policy==='club-goals-v3'||policy==='club-goals-v4'
+}
 function usesRefinedRates(policy:unknown){
-  return policy==='club-goals-v2'||policy==='club-goals-v3'
+  return policy==='club-goals-v2'||usesWinterRates(policy)
 }
 export function supportedScoringPolicy(policy:unknown){
   return policy==='club-goals-v1'||usesRefinedRates(policy)
@@ -73,7 +76,7 @@ export function homeEdge(options:MatchOptions){
 
 // Derived once per projection from immutable pre-start results. Do not
 // learn from edits, simulated seasons, the selection size or future games.
-type FixtureOptions=MatchOptions & {leagueMean?:number; shareSpread?:number; homeFavouriteBonus?:boolean}
+type FixtureOptions=MatchOptions & {leagueMean?:number; shareSpread?:number; winterUpperTier?:boolean}
 export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competition'|'tier'|'results'|'start'|'season'>[]){
   if(!supportedScoringPolicy(options.scoringPolicy))return
   const rates=new Map<string,FixtureOptions>()
@@ -95,8 +98,8 @@ export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competiti
       count++
       goals+=r.hg+r.ag
     }
-    const homeFavouriteBonus=options.scoringPolicy==='club-goals-v3'&&!summer&&pack.tier<=2
-    rates.set(pack.competition,{...options,leagueMean:goals/count,shareSpread,homeFavouriteBonus})
+    const winterUpperTier=usesWinterRates(options.scoringPolicy)&&!summer&&pack.tier<=2
+    rates.set(pack.competition,{...options,leagueMean:goals/count,shareSpread,winterUpperTier})
   }
   return rates
 }
@@ -119,8 +122,9 @@ export function matchRates(f:Sides & {stage?:string},home:number,away:number,see
   // Repeated scoring shortfall for clear home favourites in winter
   // tiers 1–2. Use the raw rating difference before venue effects and
   // cap the supplement independently of the existing mismatch bonus.
-  const adjustment=options.scoringPolicy==='club-goals-v3'&&options.homeFavouriteBonus&&
+  const winterLeague=usesWinterRates(options.scoringPolicy)&&options.winterUpperTier&&
     options.homeAdvantage===undefined&&f.stage==='league'&&!f.tie&&!f.neutral
+  const adjustment=winterLeague
     ? Math.min(.45,Math.max(0,home-away-100)*.002) : 0
   // Preserve knockout tightness relative to the league mean. There is no
   // independent sample of regulation-only domestic knockout scores.
@@ -130,7 +134,8 @@ export function matchRates(f:Sides & {stage?:string},home:number,away:number,see
   const total = mean + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
   const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
   const base=[rate(share),rate(1-share)]
-  return {gap,base,random}
+  const closeGame=options.scoringPolicy==='club-goals-v4'&&winterLeague&&Math.abs(home-away)<=100
+  return {gap,base,random,closeGame}
 }
 
 // The on-demand background view uses the same timing, possession and xG draws.
@@ -153,7 +158,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     first.away === f.home && first.tie === f.tie, 'Invalid or unfinished first leg')
   // Reverse the first leg to the return venue. Away goals never break a modern club tie.
   const carry = first?.score ? first.score.ag - first.score.hg : 0
-  const {gap,base,random}=matchRates(f,strength(clubs[f.home]),strength(clubs[f.away]),seed,key,options)
+  const {gap,base,random,closeGame}=matchRates(f,strength(clubs[f.home]),strength(clubs[f.away]),seed,key,options)
   const prepared=options.realRosters!==undefined
     ? ((detailed||preparation)&&f.date ? {...(preparation??{teams:{},day:dateDay(f.date),forms:{}}),extended:options.extendedShapes===true,adaptive:options.gridPolicy==='adaptive-v1',naturalOnly:options.naturalPositions===true,realRosters:options.realRosters}:undefined)
     : preparation
@@ -170,7 +175,12 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     if(reg)players?.extra()
     if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
   } else {
-    const [hg, ag] = sampleDixonColesScores(h, a, rho, random)
+    // A shared Poisson component narrows the margin without reducing either
+    // team's expected goals. Respect the sampler's .05 floor on both rates.
+    const common=closeGame&&!f.deciding&&Math.min(h,a)>=.11 ? .06 : 0
+    const [homeGoals,awayGoals]=sampleDixonColesScores(h-common,a-common,rho,random)
+    const shared=common ? samplePoisson(common,random) : 0
+    const hg=homeGoals+shared,ag=awayGoals+shared
     score = { hg, ag }
     if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
       score.regulation = [hg, ag]

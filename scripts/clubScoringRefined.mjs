@@ -19,14 +19,14 @@ try{
   const valid=r=>r.counts&&!r.regulation&&!r.kicks
   const rates=(p,scoringPolicy)=>competitionRates({chaos:55,scoringPolicy},[p]).get(p.competition)
   function cohort(p,history){
-    const v1=rates(history,'club-goals-v1'),v2=rates(history,'club-goals-v2'),v3=rates(history,'club-goals-v3')
+    const v1=rates(history,'club-goals-v1'),v2=rates(history,'club-goals-v2'),v3=rates(history,'club-goals-v3'),v4=rates(history,'club-goals-v4')
     return ({id,date,home,away,hg,ag})=>{
       const key=[p.competition,p.season,id].join('/')
       const identity=[date,home,away].join('/')
       assert(!seen.has(identity)&&home!==away);seen.add(identity)
       const gap=strength(p.clubs[home])-strength(p.clubs[away])
       const f={id,date,home,away,counts:true,stage:'league',source:'scheduled'}
-      return {summer:p.season.length===4,tier:p.tier,key,f,clubs:p.clubs,hg,ag,gap,v1,v2,v3}
+      return {summer:p.season.length===4,tier:p.tier,key,f,clubs:p.clubs,hg,ag,gap,v1,v2,v3,v4}
     }
   }
   for(const file of readdirSync(root(jan)).sort()){
@@ -51,11 +51,11 @@ try{
     const early=results.filter(r=>r.date<cutoff)
     const row=cohort(p,{...p,results:early,start:jul})
     train.push(...early.map(row))
-    const v1=rates(p,'club-goals-v1'),v2=rates(p,'club-goals-v2'),v3=rates(p,'club-goals-v3')
+    const v1=rates(p,'club-goals-v1'),v2=rates(p,'club-goals-v2'),v3=rates(p,'club-goals-v3'),v4=rates(p,'club-goals-v4')
     for(const r of results)if(r.date>=cutoff){
       const later=row(r)
       summer.push(later)
-      if(p.tier>=2)cold.push({...later,v1,v2,v3})
+      if(p.tier>=2)cold.push({...later,v1,v2,v3,v4})
     }
   }
   const annual=r=>r.summer
@@ -102,12 +102,29 @@ try{
     const extra=gap<=100 ? 0 : gap===150 ? .1 : .45
     assert.deepEqual(rate(v3,gap),rate({...v2,leagueMean:v2.leagueMean+extra},gap))
   }
+  // The v4 change concerns joint score sampling only. Check both sides
+  // of the eligibility boundary and bypasses with a real close pairing.
+  for(const gap of [-101,-100,0,100,101]){
+    assert.deepEqual(rate(fixture.v4,gap),rate(v3,gap))
+    assert.equal(matchRates(fixture.f,gap,0,2400,fixture.key,fixture.v4).closeGame,Math.abs(gap)<=100)
+  }
+  const near=train.find(r=>!r.summer&&r.tier===1&&Math.abs(r.gap)<=100)
+  function unchanged(patch,settings={}){
+    for(let i=0;i<32;i++){
+      const run=options=>playMatch({...near.f,...patch},near.clubs,4400+i,near.key,{...options,...settings},true)
+      assert.deepEqual(run(near.v4),run(near.v3))
+    }
+  }
+  for(const patch of [{neutral:true},{tie:near.key},{stage:'playoff'},{deciding:true}])unchanged(patch)
+  unchanged({},{homeAdvantage:0})
+  unchanged({},{goalRate:.01})
   const output={}
   function simulate(rows){
     for(const r of rows){
-      for(const policy of ['v1','v2','v3'])
+      for(const policy of ['v1','v2','v3','v4'])
         r[policy+'Scores']=Array.from({length:24},(_,i)=>playMatch(r.f,r.clubs,2400+i,r.key,r[policy]).score)
       if(r.summer||r.tier>2||r.gap<=100)assert.deepEqual(r.v3Scores,r.v2Scores)
+      if(r.summer||r.tier>2||Math.abs(r.gap)>100)assert.deepEqual(r.v4Scores,r.v3Scores)
     }
   }
   simulate(summer)
@@ -115,10 +132,10 @@ try{
   function compare(label,rows){
     const real=summary(rows)
     const v1=summary(rows.flatMap(r=>r.v1Scores)),v2=summary(rows.flatMap(r=>r.v2Scores))
-    const v3=summary(rows.flatMap(r=>r.v3Scores))
-    for(const [tag,metrics] of Object.entries({real,v1,v2,v3}))
+    const v3=summary(rows.flatMap(r=>r.v3Scores)),v4=summary(rows.flatMap(r=>r.v4Scores))
+    for(const [tag,metrics] of Object.entries({real,v1,v2,v3,v4}))
       output[label+' '+tag]=Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,+v.toFixed(4)]))
-    return {real,v1,v2,v3}
+    return {real,v1,v2,v3,v4}
   }
   function improves({real,v1,v2},...metrics){
     const error=s=>metrics.reduce((sum,k)=>sum+Math.abs(s[k]-real[k]),0)
@@ -149,6 +166,7 @@ try{
     simulate(independent)
     const upper=independent.filter(r=>r.tier<=2)
     compare('upper',upper)
+    compare('close',upper.filter(r=>Math.abs(r.gap)<=100))
     const favourites=compare('homeFav',upper.filter(r=>r.gap>100))
     for(const k of ['goals','home','fourPlus'])
       assert(Math.abs(favourites.v3[k]-favourites.real[k])<Math.abs(favourites.v2[k]-favourites.real[k]))

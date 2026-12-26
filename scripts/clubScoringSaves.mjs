@@ -53,7 +53,8 @@ try{
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json')))
     const args=['Scoring',start,packs,settings,seed,saves.currentEloPolicy]
     const preview=saves.create(...args)
-    assert.equal(preview.scoringPolicy,'club-goals-v3')
+    assert.equal(preview.scoringPolicy,'club-goals-v4')
+    const v3={...copy(preview),scoringPolicy:'club-goals-v3'}
     const v2={...copy(preview),scoringPolicy:'club-goals-v2'}
     const v1={...copy(preview),scoringPolicy:'club-goals-v1'}
     const legacy=old?old.create(...args):copy(preview)
@@ -63,7 +64,8 @@ try{
     const middle=start==='2026-01-01'?'2026-03-31':'2026-10-31'
     const end=start==='2026-01-01'?'2026-06-30':'2026-12-31'
     const editions=[]
-    for(const [initial,policy] of [[legacy,undefined],[v1,v1.scoringPolicy],[v2,v2.scoringPolicy],[preview,currentScoringPolicy]]){
+    for(const initial of [legacy,v1,v2,v3,preview]){
+      const policy=initial.scoringPolicy
       saves.validate(initial)
       const t=saves.change(saves.branch(copy(initial),'New branch'),begin)
       const base=state(t)
@@ -112,7 +114,19 @@ try{
         ])
         assert.throws(()=>saves.validate({...stored,scoringPolicy:currentScoringPolicy}),/scoring policy/)
       }
+      if(policy===v3.scoringPolicy){
+        // 0b580d2e, before the shared Poisson component.
+        assert.deepEqual([hash(state(first)),hash(state(finished))],start==='2026-01-01'?[
+          'e6c0d19540289861aea109f70cd8e01535f02101e8df91ddfb405ac8b1e921bd',
+          'd3f7baf515135a0487d6ecd02b86f2a2f884b5551055c098c1e628ff7b41e38e'
+        ]:[
+          '0a4a188d8deb44e6837a9a357ea643ec73e61304bc08dbf4eba7a000d94112a4',
+          'a3c0bae03ab2bb37426822d8bbcc54f940b199eecbb8b481ebd8137f0285607c'
+        ])
+        assert.throws(()=>saves.validate({...stored,scoringPolicy:currentScoringPolicy}),/scoring policy/)
+      }
       assert(!('homeFavouriteBonus' in base.options))
+      assert(!('winterUpperTier' in base.options))
       const e=current(state(first),'ENG.1')
       const game=e.fixtures.find(f=>f.source==='simulated')
       assert(game&&!game.players&&!game.detail)
