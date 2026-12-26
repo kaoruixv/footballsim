@@ -1,40 +1,70 @@
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,utimesSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {treeHash,reuse} from './qaReceipt.mjs';
+import {plan} from './qaPlan.mjs';
+import {treeHash,reuse,save,result,verify,classify} from './qaReceipt.mjs';
+
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
 try{
-  const art=join(root,'dist');mkdirSync(art);
-  writeFileSync(join(art,'app.js'),'original');
-  const hash=treeHash(art);
-  writeFileSync(join(art,'app.js'),'changed!');
-  assert.notEqual(treeHash(art),hash);
-  writeFileSync(join(art,'app.js'),'original');
-  assert.equal(treeHash(art),hash);
+  const dist=join(root,'dist');
+  mkdirSync(dist);
+  const app=join(dist,'index.html');
+  writeFileSync(app,'original');
+  const artifact=treeHash(dist);
+  writeFileSync(app,'changed!');
+  assert.notEqual(treeHash(dist),artifact);
+  writeFileSync(app,'original');
+  assert.equal(treeHash(dist),artifact);
   assert.equal(treeHash(join(root,'missing')),null);
-  function receipt(name,identity='commit-A',artifact=hash,summary='',time=1){
-    const path=join(root,'browser-'+name);mkdirSync(path);
-    writeFileSync(join(path,'identity.json'),identity);
-    writeFileSync(join(path,'dist.sha256'),artifact+'\n');
-    writeFileSync(join(path,'summary.txt'),summary);
-    for(const gate of ['build','mobile','combined-full'])writeFileSync(join(path,gate+'.log'),name+' '+gate);
-    utimesSync(path,new Date(time*1000),new Date(time*1000));
-    return path;
+
+  const identity={candidate:'commit-A',modules:'lock-A',env:{SEED:'123'},plan};
+  const dir=join(root,'browser-first'),next=join(root,'browser-next');
+  mkdirSync(dir);
+  mkdirSync(next);
+  const file=join(dir,'receipt.json');
+  const receipt={identity,artifact,state:'passed',checks:{}};
+  const index={latest:'browser-first',sources:{}};
+  for(const [name] of plan){
+    writeFileSync(join(dir,name+'.log'),name);
+    receipt.checks[name]=result(dir,name,'pass',{exit:0});
+    index.sources[name]=index.latest;
   }
-  const first=receipt('first','commit-A',hash,'PASS build\nPASS mobile\nFAIL combined-full\n',1);
-  receipt('wrong-commit','commit-B',hash,'PASS combined-full\n',2);
-  receipt('wrong-output','commit-A','other','PASS combined-full\n',3);
-  const current=receipt('current','commit-A',hash,'',6);
-  assert.equal(reuse(current,'build'),first);
-  assert.equal(reuse(current,'mobile'),first);
-  assert.equal(readFileSync(join(current,'mobile.log'),'utf8'),'first mobile');
-  assert.equal(reuse(current,'combined-full'),null);
-  const next=receipt('retry','commit-A',hash,'PASS combined-full\nFAIL mobile\n',4);
-  assert.equal(reuse(current,'combined-full'),next);
-  assert.equal(reuse(current,'mobile'),null,'latest failed attempt must not be masked');
-  receipt('interrupted','commit-A',hash,'',5);
-  assert.equal(reuse(current,'build'),first,'unfinished run should preserve earlier successful gate');
-  assert.throws(()=>reuse(current,'../bad'));
-  console.log('QA receipt regression: exact identity, artifact changes, failed/unfinished retry, latest failure precedence and copied logs passed.');
+  assert.equal(Object.keys(receipt.checks).length,32);
+  save(file,receipt);
+  verify(dir,index,identity,artifact);
+  assert.throws(()=>reuse(next,receipt,'../bad',index.latest));
+  assert.equal(reuse(next,receipt,'build',index.latest).reusedFrom,index.latest);
+  assert.equal(readFileSync(join(next,'build.log'),'utf8'),'build');
+  for(const change of [{candidate:'B'},{modules:'other'},{env:{}},{plan:plan.slice(1)}]){
+    const changed={...identity,...change};
+    assert.throws(()=>verify(dir,index,changed,artifact));
+    assert.equal(reuse(next,{identity:changed,artifact},'mobile',index.latest),null);
+  }
+  for(const changed of ['other',null]){
+    assert.throws(()=>verify(dir,index,identity,changed));
+    assert.equal(reuse(next,{identity,artifact:changed},'build',index.latest),null);
+  }
+  const mobile=receipt.checks.mobile;
+  for(const status of ['assertion','environment','running',undefined]){
+    receipt.checks.mobile=status?{...mobile,status}:undefined;
+    save(file,receipt);
+    assert.throws(()=>verify(dir,index,identity,artifact));
+    assert.equal(reuse(next,receipt,'mobile',index.latest),null);
+    assert.ok(reuse(next,receipt,'build',index.latest));
+  }
+  receipt.checks.mobile=mobile;
+  receipt.state='running';
+  save(file,receipt);
+  assert.throws(()=>verify(dir,index,identity,artifact));
+  receipt.state='passed';
+  save(file,receipt);
+  assert.throws(()=>verify(dir,{...index,latest:'browser-newer'},identity,artifact));
+  writeFileSync(join(dir,'mobile.log'),'edited');
+  assert.throws(()=>verify(dir,index,identity,artifact));
+  assert.equal(reuse(next,receipt,'mobile',index.latest),null);
+  assert.equal(classify('Error: listen EPERM'),'environment');
+  assert.equal(classify('AssertionError: expected ENOENT'),'assertion');
+  assert.equal(classify('locator.click: Timeout 45000ms exceeded'),'test');
+  console.log('PASS receipt and release guard regression');
 }finally{rmSync(root,{recursive:true,force:true})}

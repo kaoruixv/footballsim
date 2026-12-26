@@ -204,9 +204,9 @@ try {
         await click('National competitions');
         const sidebar=page.getByRole('navigation',{name:'Simulator'});
         await page.getByRole('navigation',{name:'Club navigation'}).waitFor();
-        await sidebar.waitFor();
         async function nationalNav(name){
-          if(mobile&&!(await sidebar.isVisible()))await page.locator('.rail-toggle').click();
+          // Embedded mode hides the standalone menu, including during remount.
+          await sidebar.waitFor();
           await sidebar.getByRole('button',{name}).click();
         }
         await nationalNav(/World Rankings/);

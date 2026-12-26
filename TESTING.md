@@ -31,8 +31,23 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 
 The Pages workflow on main and codex/public-100-verified pushes and main pull requests includes a 16-shard season audit. Do not create a PR or push a deployment branch merely to test a small fix. Run full validation at the planned integration/release gate, with explicit deployment approval.
 
-## Resumable integrated browser QA
-- Run `bash scripts/clubIntegratedBrowserQa.sh` (or add `--deploy` only for an authorized release). Resume is automatic; `--resume` is an alias. `--fresh` forces every gate to run.
-- A receipt is reusable only for the same commit, worktree, host/toolchain/test configuration and exact production artifact tree. Failed/missing gates run again. A newer failure overrides an older pass. Old receipts without metadata cannot be reused. If the build needs regenerating, prior non-build gates count only when the emitted tree is identical.
-- Browser previews bind an OS-assigned port and navigate to the actual listener. The development server falls forward on a busy preferred port. Different worktrees can run independently; the same worktree is locked against concurrent QA. Per-run screenshots and provenance are in the QA logs.
-- Receipt regression runs before the release checks; the added qa-ports gate tests concurrent preview bindings and dev-server fallback. An assertion or environment failure still blocks deployment.
+## R1 integrated QA
+
+Use a clean worktree with installed dependencies, Bash, Python 3 (POSIX flock), Node, npm and local Chrome. Set PLAYWRIGHT_MODULE to the Playwright entry file and CHROME_BIN to the executable if the sibling QA installation and macOS defaults do not apply.
+
+```bash
+bash scripts/clubIntegratedBrowserQa.sh --only=qa-ports,public-package,combinedCalendarBrowser
+bash scripts/clubIntegratedBrowserQa.sh                  # full plan, resume by default
+bash scripts/clubIntegratedBrowserQa.sh --retry-failed   # same as --resume, includes missing checks
+bash scripts/clubIntegratedBrowserQa.sh --fresh          # discard reuse for this run
+bash scripts/clubIntegratedBrowserQa.sh --verify         # read-only release evidence check
+node scripts/qaReceiptTest.mjs
+node scripts/qaRunnerTest.mjs                           # isolated two-worktree regression
+node scripts/qaPortTest.mjs                             # requires localhost
+```
+
+- Register checks and exact arguments in [qaPlan.mjs](scripts/qaPlan.mjs). Targeted runs always include build. Full runs require all 32 checks. Keep game logic and test assertions in their owning suites.
+- Each checkout has a kernel lock and latest-result index under sibling `qa-club-elo-table/`. Separate worktrees can run concurrently. Never remove the lock file. Each `browser-*/receipt.json` records candidate, Git tree (including scripts, source and data), commands, host, toolchain, module and configuration hashes, emitted tree, per-check status, exit, duration, log hash and reuse source. Environment values are hashed. Logs, screenshots and summary.txt stay in the run directory.
+- Resume uses only the last attempt per check. A missing, interrupted, invalid or failed check reruns. A changed commit (even docs), config, dependency or worktree invalidates reuse. A missing or modified dist forces a build. Other passes can be reused if the rebuilt tree matches. Pre-R1 summaries do not qualify.
+- Environment errors (e.g. EPERM), assertions and other test failures (including locator timeouts) all block release. Browser previews use bound loopback ports. The Norway dev server and optional COMBINED_QA_PORT fall forward on conflict. Route-only browser tests need no listener.
+- Only with explicit release approval, add `--deploy` to a full run. The runner verifies the latest complete receipt, all logs, clean candidate and output again after fetching main, before push. Partial runs and --verify cannot deploy. These are local runner safeguards. GitHub Actions retains its separate checks.
