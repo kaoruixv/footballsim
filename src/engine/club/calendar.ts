@@ -86,7 +86,7 @@ export class Calendar {
     }
     const year=Number(e.season.slice(0,4)), annual=e.season.length===4
     const end=(year+1)+(annual?'-01-01':'-07-01')
-    const league=stage==='league'||stage.startsWith('split-')
+    const league=stage==='league'||stage.startsWith('split-')||!!this.input.options.fixturePolicy&&/^(opening|closing)(-top|-bottom)?$/.test(stage)
     const top=league && /^[A-Z]{3}\.1$/.test(e.competition)
     const previous=[latest.get(home)??'',latest.get(away)??''].sort()[1]
     const floor=[this.input.start,year+(annual?'-01-01':'-07-01'),delay??'',previous?day(previous,2):''].sort().at(-1)!

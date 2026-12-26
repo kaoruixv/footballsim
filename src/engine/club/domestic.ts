@@ -30,7 +30,7 @@ export function pilotRules(year: number,c4=true): Record<string, LeagueRule> {
   return rules
 }
 
-function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak']) {
+function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage: string, start: string, end: string, pause?: LeagueRule['winterBreak'], futureOnly=false) {
   const historical = new Map<string, number>()
   for (const g of e.fixtures.filter(f => f.counts && f.stage === stage)) {
     const k = JSON.stringify([g.home, g.away])
@@ -66,21 +66,34 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
   check(![...historical.values()].some(Boolean), 'Historical pairing outside format '+editionKey(e))
   // An incomplete season leaves holes in many matchdays. Pack compatible
   // games together without scheduling any club twice in one round.
-  const slots: { busy: Set<string>; games: Pairing[] }[] = []
-  for (const g of remaining.flat()) {
-    let slot = slots.find(s => !s.busy.has(g.home) && !s.busy.has(g.away))
-    if (!slot) { slot = { busy: new Set(), games: [] }; slots.push(slot) }
+  const packed: { busy: Set<string>; games: Pairing[] }[] = []
+  if(!futureOnly)for (const g of remaining.flat()) {
+    let slot = packed.find(s => !s.busy.has(g.home) && !s.busy.has(g.away))
+    if (!slot) { slot = { busy: new Set(), games: [] }; packed.push(slot) }
     slot.busy.add(g.home); slot.busy.add(g.away); slot.games.push(g)
   }
+  // With no opening results, keep the full round order and its byes before
+  // selecting the part of the template that falls after the anchor.
+  const slots=futureOnly?remaining:packed.map(slot=>slot.games)
   function window(from: string, to: string, offset: number, count: number) {
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
     check(!count || span >= count - 1, 'Insufficient matchdays')
-    const available = cal.modern && /^[A-Z]{3}\.1$/.test(e.competition) ?
-      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!international(d,cal.c45)) : undefined
+    if(!count)return
+    const internationalPause=cal.modern&&/^[A-Z]{3}\.1$/.test(e.competition)
+    let available=internationalPause||cal.input.options.fixturePolicy?
+      Array.from({length:span+1},(_,i)=>day(from,i)).filter(d=>!internationalPause||!international(d,cal.c45)):undefined
+    if(cal.input.options.fixturePolicy&&available){
+      // A weekly Saturday round, with midweek rounds in shorter seasons.
+      // The shared calendar still resolves venue, cup and rest conflicts.
+      const saturdays=available.filter(d=>new Date(d).getUTCDay()===6)
+      const matchdays=saturdays.length>=count?saturdays:available.filter(d=>[3,6].includes(new Date(d).getUTCDay()))
+      if(matchdays.length>=count)available=matchdays
+    }
     for (let i = 0; i < count; i++) {
       const t = i / Math.max(1,count-1)
       const date = available?.[Math.floor((available.length-1)*t)] ?? day(from,Math.floor(span*i/Math.max(1,count-1)))
-      for (const g of slots[offset + i].games) cal.game(e, { ...g, date, stage, round: offset + i + 1 })
+      if(futureOnly&&date<cal.input.start)continue
+      for (const g of slots[offset + i]) cal.game(e, { ...g, date, stage, round: offset + i + 1 })
     }
   }
   if (pause && !historical.size && pause.after < slots.length) {
@@ -118,9 +131,21 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)
+  const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
+  const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
+    day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
   if (missing && !wrongSize && rule.provisional) {
     e.deferred = true
-    warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
+    if(cal.input.options.fixturePolicy){
+      if(rule.championship==='periods'){
+        warning(e,'Opening period standings unknown. Only the closing period is simulated.')
+        return periodLeague(cal,e,ids,rule,opening,closed,{},true)
+      }
+      // Project only future regular matchdays. Missing points cannot seed
+      // split groups, determine league winners or trigger promotion.
+      schedule(cal,e,ids,rule.legs??2,'league',opening,regularEndDate,rule.winterBreak,true)
+      warning(e,'Projected regular-season fixtures. Opening standings unknown. Ranking and awards deferred.')
+    }else warning(e, 'No opening scores. Next season starts with this membership. No results or awards inferred.')
     return e
   }
   if (wrongSize || missing) {
@@ -165,7 +190,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     return periodLeague(cal, e, ids, rule, opening, closed, adjustments)
   }
   const split = rule.split
-  const cutoff = rule.splitOn ? finish + '-' + rule.splitOn : split ? day(closed, -Math.floor((Date.parse(closed) - Date.parse(start)) / 259200000)) : closed
+  const cutoff = regularEndDate
   schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
   const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
@@ -177,7 +202,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       split.positions.every((g,i)=>g.length===split.sizes[i] && g.every(r=>Number.isInteger(r)&&r>=1&&r<=ids.length)) &&
       new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
     if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,'league',e.table)
-    const splitAfter=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,cutoff):cutoff
+    const splitAfter=p?.opening||cal.input.options.fixturePolicy?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,cutoff):cutoff
     let offset = 0
     e.splits = []
     e.table = split.sizes.flatMap((size, i) => {
@@ -270,7 +295,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     })
     if (e.fixtures.some(f => !f.score)) return e
   }
-  const regularEnd=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,closed):closed
+  const regularEnd=p?.opening||cal.input.options.fixturePolicy?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,closed):closed
   const before=cal.input.options.domesticPolicy?.startsWith('selective-')?e.table.map(r=>({...r})):undefined
   const finished=finishOrder(cal,e,rule,day(regularEnd,4),unresolved)
   if(before&&(rule.championship==='placement'||before.some((r,i)=>r.club!==e.table![i].club)))
@@ -286,7 +311,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
 // Two independent single-round seasons, each with a top/bottom split.
 // Preserve both tables and use only league games in the aggregate records.
 function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule,
-  opening: string, closed: string, adjustments: Record<string, number>) {
+  opening: string, closed: string, adjustments: Record<string, number>, closingOnly=false) {
   const year = Number(opening.slice(0, 4))
   const key = editionKey(e)
   const ranking = { ...rule, ...cal.input.options.rankings?.[e.competition] }
@@ -295,6 +320,7 @@ function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule
     ['opening', opening, year + '-11-01', year + '-12-22'],
     ['closing', (year+1) + '-01-05', (year+1) + '-03-17', closed]
   ]) {
+    if(closingOnly&&stage==='opening')continue
     schedule(cal, e, ids, 1, stage, start, stop)
     const games = e.fixtures.filter(f => f.stage === stage)
     const table = standings(ids, games, stage === 'opening' ? adjustments : {}, ranking, cal.input.seed, key + stage)
@@ -311,6 +337,7 @@ function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule
     if (e.fixtures.some(g => !g.score)) return e
     e.periods.push(e.table)
   }
+  if(closingOnly)return e
   const total = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, key)
   const [first, second] = e.periods.map(rows => rows.map(r => r.club))
   const [a, b] = first, [c, d] = second

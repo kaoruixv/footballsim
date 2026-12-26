@@ -4,7 +4,7 @@ export const plan = [
   ["qa-ports", "node", "scripts/qaPortTest.mjs"],
   ["public-package", "npm", "run", "test:release"],
   ["club-profiles", "node", "scripts/clubProfiles.mjs"],
-  ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs"],
+  ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs", "--catalogue"],
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
   ["club-federations", "node", "scripts/clubFederations.mjs"],

@@ -129,6 +129,7 @@ try{
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen={'UEFA.cl':'background'}
     let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
+    assert.equal(state(t).options.fixturePolicy,legacySelection?undefined:'future-template-v1')
     if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
