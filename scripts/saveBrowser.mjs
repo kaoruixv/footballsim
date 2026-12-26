@@ -41,8 +41,8 @@ async function fixtures(){
 const examples=await fixtures();
 const read=n=>examples[n];
 const temp=fs.mkdtempSync(join(tmpdir(),'pitch-test-'));
-const server=await preview({preview:{host:'127.0.0.1',port:8764,strictPort:true}});
-const url='http://127.0.0.1:8764/',key='chronicle_pitch_state_v6';
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}});
+const url=`http://127.0.0.1:${server.httpServer.address().port}/`,key='chronicle_pitch_state_v6';
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
 let p
 const btn=(name,x=p)=>x.getByRole('button',{name,exact:typeof name==='string'}).first().click()

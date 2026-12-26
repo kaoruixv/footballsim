@@ -1,7 +1,7 @@
 import {preview,createServer} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 import assert from 'node:assert/strict'
-const config={host:'127.0.0.1',port:34877,strictPort:true}
+const config={host:'127.0.0.1',port:0,strictPort:true}
 const server=await preview({preview:config})
 const fixtures=await createServer({server:{middlewareMode:true,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},appType:'custom'})
 const {createCustomYearState}=await fixtures.ssrLoadModule('/src/engine/worldBuilder.ts')
@@ -26,7 +26,7 @@ try{
  p.setDefaultTimeout(20000)
  const button=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first()
  const click=async name=>button(name).click()
- const url='http://127.0.0.1:34877/'
+ const url=`http://127.0.0.1:${server.httpServer.address().port}/`
  await p.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort())
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000})
  await p.locator('input[type=file]').first().setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(data)})

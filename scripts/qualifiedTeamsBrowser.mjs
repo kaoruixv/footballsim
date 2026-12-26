@@ -2,7 +2,7 @@
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 import assert from 'node:assert/strict'
-const server=await preview({preview:{host:'127.0.0.1',port:8877,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 let browser;
 try {
 browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
@@ -12,7 +12,7 @@ p.on('pageerror',e=>errors.push(e.message))
 p.setDefaultTimeout(15000)
 await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
 const click=async name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click()
-await p.goto('http://127.0.0.1:8877/',{waitUntil:'domcontentloaded'})
+await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`,{waitUntil:'domcontentloaded'})
 await p.getByLabel('Launch Year',{exact:true}).fill('2026')
 await click('Launch 2026 Simulation')
 await p.getByRole('dialog',{name:'FIFA World Cup format'}).getByRole('button',{name:'Close',exact:true}).click()

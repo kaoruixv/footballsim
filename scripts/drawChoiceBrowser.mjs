@@ -1,8 +1,8 @@
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 import assert from 'node:assert/strict'
-const root='http://127.0.0.1:38776/'
-const server=await preview({preview:{host:'127.0.0.1',port:38776,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
+const root=`http://127.0.0.1:${server.httpServer.address().port}/`
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--disable-background-networking']})
 try{
  for (const mode of ['round','historical','seeded']){

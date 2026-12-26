@@ -30,3 +30,9 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 5. Follow explicit QA instructions even if they exceed this minimum. Never replace full requested regression with smoke tests, weaken assertions or report unchecked cases as passing.
 
 The Pages workflow on main and codex/public-100-verified pushes and main pull requests includes a 16-shard season audit. Do not create a PR or push a deployment branch merely to test a small fix. Run full validation at the planned integration/release gate, with explicit deployment approval.
+
+## Resumable integrated browser QA
+- Run `bash scripts/clubIntegratedBrowserQa.sh` (or add `--deploy` only for an authorized release). Resume is automatic; `--resume` is an alias. `--fresh` forces every gate to run.
+- A receipt is reusable only for the same commit, worktree, host/toolchain/test configuration and exact production artifact tree. Failed/missing gates run again. A newer failure overrides an older pass. Old receipts without metadata cannot be reused. If the build needs regenerating, prior non-build gates count only when the emitted tree is identical.
+- Browser previews bind an OS-assigned port and navigate to the actual listener. The development server falls forward on a busy preferred port. Different worktrees can run independently; the same worktree is locked against concurrent QA. Per-run screenshots and provenance are in the QA logs.
+- Receipt regression runs before the release checks; the added qa-ports gate tests concurrent preview bindings and dev-server fallback. An assertion or environment failure still blocks deployment.

@@ -2,14 +2,14 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
-const server=await preview({preview:{host:'127.0.0.1',port:8795,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 let browser
 try{
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
   for(const width of [390,1280]){
     const context=await browser.newContext({viewport:{width,height:850},acceptDownloads:true})
     const p=await context.newPage()
-    await p.goto('http://127.0.0.1:8795/')
+    await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`)
     await p.getByRole('button',{name:'Clubs',exact:true}).click()
     await p.getByLabel('Search competitions').fill('Arsenal')
     await p.getByRole('button',{name:/^Add ENG\.1 /}).first().click()

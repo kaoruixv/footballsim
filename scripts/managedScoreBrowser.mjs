@@ -41,8 +41,8 @@ try {
 } finally {await loader.close();}
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
-const server=await preview({preview:{host:'127.0.0.1',port:8816,strictPort:true}});
-const origin='http://127.0.0.1:8816/';
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}});
+const origin=`http://127.0.0.1:${server.httpServer.address().port}/`;
 let browser;
 const fixtures=timeline=>[
   ...timeline.activeTournament.groups.flatMap(group=>group.matches),

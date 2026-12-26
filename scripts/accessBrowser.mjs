@@ -3,9 +3,9 @@ import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
-const server=await preview({preview:{host:'127.0.0.1',port:8775,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
-const url='http://127.0.0.1:8775/'
+const url=`http://127.0.0.1:${server.httpServer.address().port}/`
 const errors=[]
 const page=async options=>{
   const p=await browser.newPage(options)

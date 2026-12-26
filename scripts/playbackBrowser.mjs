@@ -1,7 +1,7 @@
 import {preview} from 'vite'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
 import assert from 'node:assert/strict'
-const server=await preview({preview:{host:'127.0.0.1',port:8768,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const errors=[]
 const path=process.env.QA_DIR||'/private/tmp'
@@ -17,7 +17,7 @@ try{
     await p.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill(String(y))
     await click('Launch '+y+' Simulation')
   }
-  await p.goto('http://127.0.0.1:8768/')
+  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`)
   await click('Interface colors')
   await click('Gilded')
   await click('Apply colors')
@@ -119,7 +119,7 @@ try{
   await phone.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
   phone.setDefaultTimeout(7000)
   phone.on('pageerror',e=>errors.push(e.message))
-  await phone.goto('http://127.0.0.1:8768/')
+  await phone.goto(`http://127.0.0.1:${server.httpServer.address().port}/`)
   await phone.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill('1906')
   const tap=name=>phone.getByRole('button',{name,exact:true}).first().tap()
   await tap('Launch 1906 Simulation')

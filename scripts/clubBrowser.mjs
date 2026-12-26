@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {preview} from 'vite';
 import logos from '../src/data/competitionLogos.json' with {type:'json'};
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
-const server=await preview({preview:{host:'127.0.0.1',port:8785,strictPort:true}});
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}});
 let browser;
 try {
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
@@ -26,7 +26,7 @@ try {
     p.on('request',req=>{if(/ClubApp-|\/clubs\//.test(req.url())) requests.push(req.url())});
     const click=(name,page=p)=>page.getByRole('button',{name,exact:typeof name==='string'}).first().click();
     const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow at '+width);
-    await p.goto('http://127.0.0.1:8785/');
+    await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
     await p.getByTitle('Save and recovery').waitFor();
     assert.deepEqual(requests,[]);
     const journal=()=>p.evaluate(async()=>{

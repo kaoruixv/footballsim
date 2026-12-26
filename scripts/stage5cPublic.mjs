@@ -75,9 +75,9 @@ async function nationalCopies(browser,base){
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 let browser
-const server=await preview({preview:{host:'127.0.0.1',port:8798,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 try {
-  const base='http://127.0.0.1:8798/'
+  const base=`http://127.0.0.1:${server.httpServer.address().port}/`
   const home=await (await fetch(base)).text()
   assert(home.includes('id="root"'))
   assert.equal((await (await fetch(base+pack)).json()).competition,'GIB.1')

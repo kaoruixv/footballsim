@@ -2,9 +2,9 @@ import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
-const port=Number(process.env.NORWAY_QA_PORT??39875)
-const server=await createServer({server:{host:'127.0.0.1',port,strictPort:true,watch:null,hmr:false},cacheDir:'node_modules/.vite-norway'})
+const server=await createServer({server:{host:'127.0.0.1',port:Number(process.env.NORWAY_QA_PORT??39875),strictPort:false,watch:null,hmr:false},cacheDir:'node_modules/.vite-norway-'+process.pid})
 await server.listen()
+const port=server.httpServer.address().port
 let browser,p
 try{
  browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})

@@ -2,7 +2,7 @@ import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
-const server=await preview({preview:{host:'127.0.0.1',port:8783,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const errors=[]
 try{
@@ -12,7 +12,7 @@ try{
   p.setDefaultTimeout(15000)
   p.on('pageerror',e=>errors.push(e.message))
   const button=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first()
-  await p.goto('http://127.0.0.1:8783/')
+  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`)
   await p.getByLabel('Launch Year',{exact:true}).fill(String(year))
   const select=p.getByLabel('Match model',{exact:true})
   const model=year===2026?'neutral':'calibrated'

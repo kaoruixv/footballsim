@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {preview} from 'vite';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
-const server=await preview({preview:{host:'127.0.0.1',port:8791,strictPort:true}});
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}});
 let browser;
 try{
  browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
@@ -15,7 +15,7 @@ try{
    await p.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
    const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click();
    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px page overflow');
-   await p.goto('http://127.0.0.1:8791/');
+   await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
    await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click();
    await p.getByLabel('Search competitions').fill('Arsenal');
    await click(/^Add ENG\.1 /);

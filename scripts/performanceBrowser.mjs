@@ -4,7 +4,7 @@ import {preview} from 'vite';
 import {gzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
-const server=await preview({preview:{host:'127.0.0.1',port:8779,strictPort:true}});
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}});
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
 const baseline=process.argv.includes('--baseline');
 try {
@@ -14,7 +14,7 @@ try {
     const scripts=new Set();
     await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
     p.on('response',r=>{if(r.request().resourceType()==='script'&&r.url().startsWith('http://127.0.0.1:')) scripts.add(new URL(r.url()).pathname)});
-    await p.goto('http://127.0.0.1:8779/');
+    await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
     await p.getByTitle('Save and recovery').waitFor();
     starts.push(Math.round(await p.evaluate(()=>performance.now())));
     const bytes=[...scripts].reduce((n,f)=>n+gzipSync(readFileSync('dist'+f)).length,0);

@@ -2,7 +2,7 @@ import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright-core')
 import assert from 'node:assert/strict'
-const server=await preview({preview:{host:'127.0.0.1',port:8772,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const errors=[]
 const path=process.env.QA_DIR||'/private/tmp'
@@ -18,7 +18,7 @@ try{
     await p.getByRole('spinbutton',{name:'Launch Year',exact:true}).fill(String(y))
     await click('Launch '+y+' Simulation')
   }
-  await p.goto('http://127.0.0.1:8772/')
+  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`)
   const fit=async(label,selector)=>{
     for(const width of [320,390,768,1440,720]){
       await p.setViewportSize({width,height:940})

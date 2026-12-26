@@ -12,7 +12,7 @@ try{
     activeTournament:s.createEdition({type:'WORLD_CUP',year:2022,nations:x.nations,settings:x.settings,
       withQualifications:false,drawMode:'HISTORICAL_DRAW',completedTournaments:[]})}))
 }finally{await vite.close()}
-const server=await preview({preview:{host:'127.0.0.1',port:8794,strictPort:true}})
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
 const context=await browser.newContext({viewport:{width:1360,height:940}})
 await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
@@ -20,7 +20,7 @@ const p=await context.newPage()
 const errors=[]
 context.on('weberror',e=>errors.push(e.error().message))
 context.setDefaultTimeout(9000)
-const url='http://127.0.0.1:8794/'
+const url=`http://127.0.0.1:${server.httpServer.address().port}/`
 const button=(name,root=p)=>root.getByRole('button',{name,exact:typeof name==='string'}).first()
 const click=(name,root)=>button(name,root).click()
 const article=name=>p.getByRole('article',{name,exact:true})

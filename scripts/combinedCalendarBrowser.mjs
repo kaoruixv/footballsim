@@ -5,8 +5,8 @@ import release from '../src/club/release.json' with {type:'json'};
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const fullScope=process.argv.includes('--full-scope');
-const port=Number(process.env.COMBINED_QA_PORT??8812);
-const server=await preview({preview:{host:'127.0.0.1',port,strictPort:true}});
+const server=await preview({preview:{host:'127.0.0.1',port:Number(process.env.COMBINED_QA_PORT??0),strictPort:false}});
+const port=server.httpServer.address().port;
 let browser;
 
 async function savedUefaFixtures(page,name) {
