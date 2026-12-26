@@ -9,7 +9,7 @@ import type {Pack} from './contract'
 export function CoefficientInfo(){
   return <details className="text-xs text-muted"><summary className="cursor-pointer font-semibold text-heading">How UEFA coefficients work</summary>
     <p className="mt-2">Association points: wins earn 2, draws 1 (half in qualifying), plus competition bonuses; divide by the number of distinct participating clubs. Club points include the competition-specific bonuses, qualifying elimination awards and guaranteed minima. A club coefficient is the higher of its five-season total or 20% of its association total.</p>
-    <p className="mt-2">The ranking shown uses settled seasons. The access list uses the five-year ranking closed two seasons before entry. Domestic cup winners, European titleholders, performance spots and rebalancing can change the final entry routes. Liechtenstein has a cup-only route.</p>
+    <p className="mt-2">Coefficient rank is the position in the latest settled five-season ranking. Access rank is the position used to allocate European places for the displayed entry season, based on the ranking closed two seasons before entry; suspended associations are excluded from access. Domestic cup winners, European titleholders, performance spots and rebalancing can change the final entry routes. Liechtenstein has a cup-only route.</p>
     <a className="mt-2 inline-block text-accent-ink underline" href="https://www.uefa.com/nationalassociations/uefarankings/" target="_blank" rel="noreferrer">UEFA ranking rules ↗</a>
   </details>
 }
@@ -35,7 +35,6 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
   const data=useMemo(()=>coefficientView(packs,state),[packs,state])
   const entryYear=(data.end??2024)+2
   const access=useMemo(()=>accessView(data.history,entryYear,state),[data.history,entryYear,state])
-  const associationRows=[...access].sort((a,b)=>(data.associations[b.host]??-1)-(data.associations[a.host]??-1))
   const rows=useMemo(()=>{
     const latest=new Map(state?.editions.map(e=>[e.competition,e]))
     const clubs=new Map<string,{club:Pack['clubs'][string];competition:string;score?:number}>()
@@ -53,8 +52,6 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
     return {...r,rank}
   })
   const filtered=ranked.filter(r=>(includeFloor||!!data.earned[r.club.id]||!!search.trim())&&r.club.name.toLowerCase().includes(search.toLowerCase()))
-  const years=Array.from({length:5},(_,i)=>data.currentYear-5+i)
-  const yearLabel=(year:number)=>seasonLabel(year+'-'+String(year+1).slice(-2))
   const value=(n:number|undefined)=>n===undefined?'—':n.toFixed(3)
   return <section className="fm-panel">
     <div className="fm-header-bar px-4"><h2 className="font-bold">UEFA coefficients</h2></div>
@@ -64,6 +61,23 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
       {kind==='club'&&<><input className="fm-control w-full" aria-label="Search club coefficients" type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(200)}}/><label className="flex gap-2 text-xs text-muted"><input type="checkbox" checked={includeFloor} onChange={e=>{setIncludeFloor(e.target.checked);setLimit(200)}}/> Include clubs without recorded European points (association minimum)</label></>}
     </div>
     {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>#</th><th>Club</th><th>Earned (5 seasons)</th><th>UEFA coefficient</th></tr></thead><tbody>{filtered.slice(0,limit).map(r=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><ClubLink club={r.club}/></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
-    <><p className="px-3 pb-2 text-xs text-muted">Current gain includes recorded match points and secured bonuses, not unsettled league-position bonuses. Dashes denote unavailable records. Base access for {entryYear}/{String(entryYear+1).slice(-2)} · qualifying and direct places combined. Extra places not included. {access[0]?.referenceComplete?'':'Access uses the baseline order until five eligible seasons are available.'}</p><div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr>{['Rank','Association','Coefficient','Access rank','UCL','UEL','UECL'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{associationRows.map((r,i)=><tr key={r.host}><td>{data.associations[r.host]==null?'—':i+1}</td><td>{r.host}</td><td>{data.associations[r.host]?.toFixed(3)??'—'}</td><td>{r.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r.slots.filter(s=>competitionLabel(s)===c).length}</td>)}</tr>)}</tbody></table></div></>}
+    <AssociationCoefficients data={data} access={access} entryYear={entryYear}/>}
   </section>
+}
+
+// Keep the full association archive visible, including suspended associations
+// that have historical points but no current UEFA access places.
+export function AssociationCoefficients({data,access,entryYear}:{data:ReturnType<typeof coefficientView>;access:ReturnType<typeof accessView>;entryYear:number}){
+  const nations=new Map(UEFA_NATIONS.map(n=>[n.code,n]))
+  const byHost=new Map(access.map(row=>[row.host,row]))
+  const hosts=[...new Set([...byHost.keys(),...Object.keys(data.associations),...Object.keys(data.current?.associations??{})])]
+  const rows=hosts.sort((a,b)=>(data.associations[b]??-1)-(data.associations[a]??-1)||(byHost.get(a)?.rank??999)-(byHost.get(b)?.rank??999)||a.localeCompare(b))
+  const years=Array.from({length:5},(_,i)=>(data.end??data.currentYear-1)-4+i)
+  const yearLabel=(year:number)=>seasonLabel(year+'-'+String(year+1).slice(-2))
+  const value=(n:number|undefined)=>n===undefined?'—':n.toFixed(3)
+  return <><p className="px-3 pb-2 text-xs text-muted">Five settled seasons and current-season gain. Coefficient rank reflects the displayed settled total; access rank determines base places for {yearLabel(entryYear)} using the list closed after {yearLabel(entryYear-2)}. Dashes denote unavailable records or no access. Extra places not included. {access[0]?.referenceComplete?'':'Access uses the baseline order until five eligible seasons are available.'}</p>
+    <div className="overflow-x-auto" role="region" aria-label="Association coefficients and access" tabIndex={0}><table className="fm-data w-full text-xs whitespace-nowrap"><thead><tr>{['Coefficient rank','Association',...years.map(yearLabel),yearLabel(data.currentYear)+' gain','5-season total','Access rank','UCL','UEL','UECL'].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((host,i)=>{
+      const nation=nations.get(host),r=byHost.get(host)
+      return <tr key={host}><td>{data.associations[host]==null?'—':i+1}</td><th scope="row"><span className="flex items-center gap-2">{nation&&<NationFlag nation={nation} size="sm"/>}{host}</span></th>{years.map(year=><td key={year}>{value(data.annual.get(year)?.associations[host])}</td>)}<td>{value(data.current?.associations[host])}</td><td className="font-bold">{value(data.associations[host])}</td><td>{r?.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r?.slots.filter(s=>competitionLabel(s)===c).length??0}</td>)}</tr>
+    })}</tbody></table></div></>
 }

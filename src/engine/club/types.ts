@@ -96,6 +96,7 @@ export type CupRule = {
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
   fixturePolicy?: 'future-template-v1'
+  russiaAccess?: 'from-2027-v1'
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.

@@ -25,15 +25,16 @@ export function allocation(rank:number) {
   return {slots,cup,league}
 }
 
-export function associationOrder(history:SeasonScores[], year:number, fullFrom=2026) {
+export function associationOrder(history:SeasonScores[], year:number, fullFrom=2026, reinstateRussia=false) {
   // Access uses the list closed two seasons before entry. Avoid treating
   // the January partial edition as a complete reference year.
   const end=year-2
   const complete=[...new Map(history.map(s=>[s.year,s])).values()]
     .filter(s=>s.year>=fullFrom && s.year>end-5 && s.year<=end).sort((a,b)=>a.year-b.year)
-  if (complete.length<5) return baseline.slice()
+  const eligible=reinstateRussia&&year>=2027?[...baseline,'RUS']:baseline.slice()
+  if (complete.length<5) return eligible
   const totals=rolling(complete,end,{}).associations
-  return baseline.slice().sort((a,b)=>{
+  return eligible.sort((a,b)=>{
     for (const list of [totals,...complete.slice().reverse().map(s=>s.associations)]) {
       const diff=(list[b]??0)-(list[a]??0)
       if (diff) return diff
@@ -46,7 +47,7 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
 // July coefficient archive for a January season or overwrite live scores.
 export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
   const scores=playoffPolicy(options.domesticPolicy)&&!history.length?startingHistory(start):history
-  return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026)
+  return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026,!!options.russiaAccess)
 }
 
 export function rebalance(awards:Award[], scores:Record<string,number>, order:string[]) {
@@ -64,7 +65,16 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
   // Work backwards from seven CL, twelve EL play-off winners. Moving
   // one club forward also removes it from the previous round's draw.
   function fill(early:string,late:string,target:number) {
-    lift(early,late,2*(target-count(late))-count(early))
+    const delta=2*(target-count(late))-count(early)
+    if(delta<0&&order.includes('RUS')){
+      // An expanded field may require an extra qualifying match rather
+      // than promoting a club. Demote the lowest access-ranked berth,
+      // protecting direct and titleholder places. The next round size
+      // remains fixed and the earlier round must have even membership.
+      const pool=awards.filter(a=>a.slot===late).sort((a,b)=>order.indexOf(b.host)-order.indexOf(a.host)||(scores[a.id]??0)-(scores[b.id]??0));
+      check(Number.isInteger(delta)&&-delta<=pool.length,'Cannot extend qualifying '+early);
+      for(const award of pool.slice(0,-delta))award.slot=early;
+    }else lift(early,late,delta)
   }
   lift('cl.Q2C','cl.PC',4-count('cl.PC'))
   fill('cl.Q1','cl.Q2C',24)
@@ -148,7 +158,7 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
   const { clubs }=cal
   const linked=cal.input.options.uefaPolicy
   const includeArchive=linked || (cal.c45 && cal.input.start==='2026-07-01')
-  const order=associationOrder(history,year,includeArchive?0:2026)
+  const order=associationOrder(history,year,includeArchive?0:2026,!!cal.input.options.russiaAccess)
   const scores=cal.c45?clubRanks(history,year-1,clubs,prior):rolling(history,year-1,clubs).scores
   const previous=linked?history.find(s=>s.year===year-1):history.at(-1)
   check(!linked || previous,'Previous UEFA season is unresolved')

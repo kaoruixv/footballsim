@@ -67,6 +67,8 @@ try{
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
    await p.getByRole('button',{name:'Association rankings & access'}).click();
    assert(await p.locator('tbody tr').count()>45);await fits();
+   for(const name of ['Coefficient rank','5-season total','Access rank','2025/26 gain'])assert(await p.getByRole('columnheader',{name,exact:true}).isVisible());
+   assert(await p.locator('tbody [title="England"]').count()>0);
    assert.equal(await p.getByText('Elo',{exact:true}).count(),0);
    assert.equal(await p.getByRole('button',{name:/Developer mode/}).count(),0);
    assert.equal(await nav.getByRole('button',{name:/club rankings|club elo/i}).count(),0);

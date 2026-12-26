@@ -5,6 +5,7 @@ import {createServer} from 'vite'
 const policy=process.argv[2]??'half-year-v1'
 const selective=process.argv[4]==='selective'
 const legacySelection=process.argv[6]==='selective-v4'
+const russia=process.argv.includes('--reinstate-russia')
 const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
 assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(policy))
@@ -37,7 +38,7 @@ try{
   }
   const open=async(start,settings,seed)=>{
     const packs=await db.load(start,settings,undefined,legacySelection?'r2-v1':true)
-    const initial=saves.create('Domestic QA',start,packs,settings,seed,policy)
+    const initial=saves.create('Domestic QA',start,packs,settings,seed,policy,russia?'from-2027-v1':undefined)
     if(legacySelection)delete initial.domesticPolicy
     return saves.startSimulation(initial,db,true)
   }
@@ -46,7 +47,8 @@ try{
     const awards=api.qualifiedClubs(s,year)
     assert(awards.length)
     assert.equal(count(awards.map(a=>a.club)),awards.length)
-    assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE']))
+    assert.deepEqual(new Set(awards.map(a=>a.association)),new Set([...baseline,'LIE',...(russia&&year>=2027?['RUS']:[])]))
+    if(russia&&year>=2027)assert(awards.filter(a=>a.association==='RUS').length>=2)
     const known=new Set(s.packs.flatMap(p=>Object.keys(p.clubs)))
     for(const club of Object.values(feederCatalogue(s)).flat(2)){
       // A registered feeder may also qualify by winning the domestic cup
@@ -127,7 +129,7 @@ try{
       cups:Object.keys(summary.winners).length,deferred:summary.deferred.length,movements:summary.movements.length,checked}
   }
   for(const start of ['2026-01-01','2026-07-01']){
-    const chosen={'UEFA.cl':'background'}
+    const chosen=russia?{'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'}:{'UEFA.cl':'background'}
     let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
     assert.equal(state(t).options.fixturePolicy,legacySelection?undefined:'future-template-v1')
     if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')

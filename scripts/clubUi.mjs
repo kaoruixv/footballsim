@@ -51,10 +51,19 @@ try{
  assert.equal((secondHtml.match(/<tr[^>]*data-zone=/g)??[]).length,24,'Overview renders all 24 Championship clubs');
  const {DeveloperElo}=await server.ssrLoadModule('/src/club/DeveloperElo.tsx');
  assert(element(DeveloperElo,{packs:[pack]}).includes('Developer mode: Club Elo inspector'));
- const {ClubRankings}=await server.ssrLoadModule('/src/club/Coefficients.tsx');
+ const {ClubRankings,AssociationCoefficients}=await server.ssrLoadModule('/src/club/Coefficients.tsx');
  const coefficients=element(ClubRankings,{packs:[pack],open(){}});
  for(const label of ['UEFA coefficients','Club coefficients','Search club coefficients','UEFA coefficient','Association rankings &amp; access'])assert(coefficients.includes(label),label);
  assert(!/Club rankings|Club Elo|>Elo</.test(coefficients));
+ const {coefficientView,accessView}=await server.ssrLoadModule('/src/club/tableInsights.ts');
+ for(const start of ['2026-01-01','2026-07-01']){
+   const data=coefficientView([{...pack,start}]);const entryYear=data.end+2;
+   const html=element(AssociationCoefficients,{data,access:accessView(data.history,entryYear),entryYear});
+   for(const label of ['Coefficient rank','Association','5-season total','Access rank','UCL','UEL','UECL',String(data.currentYear)+'/'+String(data.currentYear+1).slice(-2)+' gain'])assert(html.includes(label),label);
+   for(let year=data.end-4;year<=data.end;year++)assert(html.includes(String(year)+'/'+String(year+1).slice(-2)));
+   assert(html.includes('title="England"')&&html.includes('ENG'),'association flag and code');
+ }
+
  const {Teams}=await server.ssrLoadModule('/src/workshop/Settings.tsx');
  const {build}=await server.ssrLoadModule('/src/workshop/presets.ts');
  const teams={'c:a':{id:'c:a',name:'Alpha Club',association:'ENG',elo:1437},'c:z':{id:'c:z',name:'Zulu Club',association:'ENG',elo:1987},'n:a':{id:'n:a',name:'National A',association:'UEFA',elo:1777},'n:z':{id:'n:z',name:'National Z',association:'UEFA',elo:1888}};

@@ -132,7 +132,16 @@ try {
     await p.reload();
     await click('Clubs');
     await p.getByText(/^Continue a timeline/).click();
+    // Simulate a module worker startup failure for a read-only reopen.
+    await p.evaluate(()=>{
+      window.smokeNativeWorker=window.Worker;
+      window.Worker=class extends Worker{
+        postMessage(job,...args){if(job?.id){queueMicrotask(()=>this.dispatchEvent(new Event('error')));return}super.postMessage(job,...args)}
+      };
+    });
     await click(/^Winter/);
+    await p.getByText('Saved · Revision 4').waitFor();
+    await p.evaluate(()=>{window.Worker=window.smokeNativeWorker;delete window.smokeNativeWorker});
     await click('Matches');
     await p.getByLabel('Match filter').selectOption('edits');
     await p.getByText(/^12 – /).first().waitFor();

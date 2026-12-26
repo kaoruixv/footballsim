@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## Live 1.4.0 follow-up (2026-12-26)
+
+- Live smoke on deployed 1.4.0: January and July Club and Club + National creation/reload, January Club matchday and both shared matchdays passed; July Club started simulation. 390px mobile viewport had no page-width overflow. January Club first reopen failed to start its worker, then succeeded on retry. Embedded national return/navigation appeared unresponsive once on mobile; hard reload recovered (not diagnosed). Reload opens the default National launcher, with saved timelines retained.
+- Private branch `codex/141-live-followup` from deployed integration `efc6ecc6`: association coefficients show flags, five settled seasons, current gain, total and distinct access rank. Read-only save reopening falls back if the projection worker cannot start; mutation jobs are not replayed. Optional Russia UEFA club entry from 2027/28 preserves historical opening entries and the default suspension. Extra qualifying slots rebalance without changing the 36-club league phases. Cup route uses league pass-down until the Russian Cup is implemented; the existing international ignore-bans option is unchanged.
+- PASS TypeScript, build, public package, club UI SSR, scoring/save compatibility, table insights and both date anchors through July 2028 with `node scripts/clubAdvance.mjs half-year-v8 2028-07-01 selective 19 --reinstate-russia`; default/suspension cutoff assertions passed. New local-browser assertions are present but Chrome failed to launch in the sandbox (SIGABRT/EPERM); desktop/mobile QA of this patch is pending. No deployment. Russian Cup two-path format and mobile return issue remain open.
+
 ## Release QA policy reduction
 
 - QA-only change from `ee62d42c` on `codex/140-qa-policy`: 56 required gates, 11 optional legacy/stress commands retained. No game, fixture, save or UI changes. Receipt reuse across a direct policy-only reduction requires an identical retained command list, source/data/test files, config and dist, with verified pass/log evidence.

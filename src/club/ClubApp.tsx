@@ -4,7 +4,7 @@ import type {CombinedJob} from './combined.worker';
 import {projectionJob} from './projectionJob';
 import {useEffect, useRef, useState} from 'react';
 import {ClubDatabase} from './database';
-import {branch, change, commit, create, list, currentEloPolicy, readClubBackup, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
+import {branch, change, commit, create, list, currentEloPolicy, readClubBackup, resume, prepareLevel, prepareSimulation, type Summary, type Timeline} from './saves';
 import {Selection} from './Selection';
 import {deferredView} from '../components/deferredView';
 import type {CombinedAction} from './combinedSaves';
@@ -85,7 +85,13 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   }
   function background(job:{id:string}|{timeline:Timeline;action:CombinedAction}) {
     return new Promise<Timeline>((resolve,reject)=>{
-      const worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});
+      let worker:Worker;
+      try{worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
+      catch(error){
+        if('id' in job)void resume(job.id).then(resolve,reject);
+        else reject(error);
+        return;
+      }
       function close() {
         worker.terminate();
         cancelProjection.current=undefined;
@@ -102,7 +108,12 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           resolve(data.timeline);
         }
       };
-      worker.onerror=()=>failure('The club simulation worker failed to start. Retry the action.');
+      worker.onerror=()=>{
+        // A read-only reopen is safe to retry on the main thread if the
+        // browser cannot start a module worker. Never replay a mutation.
+        if('id' in job){close();void resume(job.id).then(resolve,reject);}
+        else failure('The club simulation worker failed to start. Retry the action.');
+      };
       worker.onmessageerror=()=>failure('The club simulation result could not be read. Retry the action.');
       try {
         worker.postMessage(job);
@@ -176,10 +187,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           const a=document.createElement('a');a.href=url;a.download='footballsim-club-backup-'+id+'.json';a.click();
           setTimeout(()=>URL.revokeObjectURL(url),1000);
         }catch(e){setError(e instanceof Error?e.message:'Could not download backup.')}}}
-        launch={(name,start,settings,date)=>run(async()=>{
+        launch={(name,start,settings,date,russiaAccess)=>run(async()=>{
           const packs=await db.load(start,settings);
           const seed=crypto.getRandomValues(new Uint32Array(1))[0];
-          const initial=create(name,start,packs,settings,seed,currentEloPolicy);
+          const initial=create(name,start,packs,settings,seed,currentEloPolicy,russiaAccess);
           if(date===undefined)return commit(initial);
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
           return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters}});
