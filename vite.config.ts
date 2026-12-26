@@ -10,6 +10,7 @@ const publicAssets = ['THIRD-PARTY-NOTICES.txt', 'boundaries', 'competition-logo
 
 const clubs = 'clubs/' + release.version
 const data = fileURLToPath(new URL('club-data/' + release.version, import.meta.url))
+const profileData = fileURLToPath(new URL('club-data/profiles', import.meta.url))
 const snapshots = ['2026-01-01', '2026-07-01']
 
 // Build a searchable directory without transferring match or squad packs at setup.
@@ -50,6 +51,7 @@ export default defineConfig(({ command }) => {
           for (const part of [...snapshots, 'crests', 'real-rosters', 'slices']) {
             cpSync(resolve(data, part), resolve(dir ?? outDir, clubs, part), { recursive: true })
           }
+          cpSync(profileData, resolve(dir ?? outDir, 'club-profiles'), { recursive:true })
           const target = resolve(dir ?? outDir, clubs, 'catalogue')
           mkdirSync(target, { recursive:true })
           for (const start of snapshots) {
@@ -66,6 +68,7 @@ export default defineConfig(({ command }) => {
         configureServer(server) {
           server.middlewares.use((req,res,next) => {
             const url=req.url?.split('?')[0]
+            if(url?.startsWith('/club-profiles/')) { req.url='/club-data/profiles/'+url.slice('/club-profiles/'.length); return next() }
             if (!url?.startsWith('/' + clubs + '/')) return next()
             const part=url.slice(clubs.length + 2)
             const snapshot=snapshots.find(date=>part==='catalogue/'+date+'.json')

@@ -1,0 +1,39 @@
+import {useEffect,useState} from 'react';
+export type GroundLink={venue:string;from?:string;until?:string;kind:'home'|'shared'|'temporary'|'former'};
+export type Ground={name:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string;source:string};
+export type Profile={id:string;name:string;association:string;crest?:'png'|'svg';founded?:number;city?:string;groundObservation?:string;
+  identitySource?:{url:string;path:string;kind:string};providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
+export type ProfileData={profile?:Profile;venues:Record<string,Ground>};
+async function read<T>(path:string,signal:AbortSignal):Promise<T>{
+  const res=await fetch(import.meta.env.BASE_URL+'club-profiles/'+path,{signal});
+  if(!res.ok||!res.headers.get('content-type')?.includes('json'))throw new Error('Profile data unavailable');
+  return res.json();
+}
+export async function loadProfile(id:string,signal:AbortSignal):Promise<ProfileData>{
+  if(!/^[a-f0-9]{20}$/.test(id))return {venues:{}};
+  const records=await read<Record<string,Profile>>('records/'+id.slice(0,2)+'.json',signal);
+  const profile=records[id];
+  if(profile?.id!==id)return {venues:{}};
+  const venues=profile.grounds?.length?(await read<{venues:Record<string,Ground>}>('verified-grounds.json',signal)).venues:{};
+  return {profile,venues};
+}
+export function useProfileData(id?:string){
+  const [result,set]=useState<{id:string;data?:ProfileData;error?:boolean}>();
+  useEffect(()=>{
+    if(!id)return;
+    const controller=new AbortController();
+    loadProfile(id,controller.signal).then(data=>{if(!controller.signal.aborted)set({id,data})},
+      ()=>{if(!controller.signal.aborted)set({id,error:true})});
+    return ()=>controller.abort();
+  },[id]);
+  return result?.id===id?result:undefined;
+}
+// The club affiliation is not a match-specific venue assignment. Undated
+// observations, uncertain intervals and historical matches must not be guessed.
+export function referenceGround(data:ProfileData|undefined,date?:string){
+  if(!date)return;
+  const active=data?.profile?.grounds?.filter(g=>(g.kind==='home'||g.kind==='shared'||g.kind==='temporary')&&
+    (!g.from||(/^\d{4}(-\d\d(-\d\d)?)?$/.test(g.from)&&date>=g.from))&&
+    (!g.until||(/^\d{4}(-\d\d(-\d\d)?)?$/.test(g.until)&&date.slice(0,g.until.length)<=g.until)));
+  return active?.length===1?data?.venues[active[0].venue]:undefined;
+}

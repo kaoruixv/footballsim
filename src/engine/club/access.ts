@@ -90,14 +90,21 @@ export function continentalPlayoffs(cal: Calendar, leagues: Map<string, Edition>
     const cup = leagues.get(host + '.Cup')
     const plan = planFor?.(host) ?? allocations[host]
     const ranked = league.table.map(r => r.club)
+    if (cup && !cup.complete && !cup.deferred) {
+      league.complete=false
+      continue
+    }
     const pool = ranked.slice('slots' in plan ? plan.slots.length : plan.champions.length)
     const reserved = cup?.champion && pool.includes(cup.champion) ? cup.champion :
       !cup?.champion || ranked.includes(cup.champion) ? pool[0] : undefined
     const open = pool.filter(id => id !== reserved).slice(plan.league.length - 1)
+    // At a high association rank, direct places can exhaust Denmark's
+    // championship group. With no opponent for the lower-group leader,
+    // leave the league complete so the ordinary ranked allocation applies.
+    if (fieldSize === 2 && ranked.indexOf(open[0]) >= 6) continue
     const date = (year + 1) + '-06-03'
     const field = fieldSize === 4 ? open.slice(0, 4) : [open[0], open.find(id => ranked.indexOf(id) >= 6)!]
     league.complete = false
-    if (cup && !cup.complete && !cup.deferred) continue
     let finalists = field
     if (fieldSize === 4) {
       const winners = cal.round(league, 'europe-SF', [0, 1].map(i => ({ home: field[i], away: field[3-i] })), date)

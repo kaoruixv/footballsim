@@ -1,3 +1,4 @@
+import {federationPolicy} from './federations'
 import { type Calendar, season, editionKey, warning } from './calendar'
 import { roundRobin, standings, unique } from './formats'
 import { shuffle } from './match'
@@ -38,6 +39,14 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
   const e=cal.open(code,p.title,season(year),[])
+  if(p.opening&&p.scheduled&&p.season===e.season){
+    const spain=code==='ESP.Supercup'
+    const winners=cal.round(e,spain?'SF':'final',p.scheduled,p.scheduled[0].date,1,code!=='GER.Supercup',!spain)
+    if(!winners)return e
+    e.champion=spain?cal.tie(e,'final',winners[0],winners[1],'2026-01-11',1,true)?.winner:winners[0]
+    e.complete=!!e.champion
+    return e
+  }
   if (year===2025) {
     e.deferred=true
     warning(e,'Opening cup not reconstructed. Simulation begins next season.')
@@ -92,7 +101,7 @@ function leagueCup(cal:Calendar,e:Edition,year:number,current:Editions,previous:
   const byes=july ? named(cal,spfl,['Celtic','Heart of Midlothian','Rangers FC','Motherwell','Hibernian']) :
     [...new Set([...known,...table(previous.get('SCO.1')).filter(id=>spfl.includes(id))])].slice(0,5)
   if (!july) warning(e,'Projected group pots and pyramid invitations. Five European byes modelled.')
-  const invitees=[...spfl.filter(id=>!byes.includes(id)),...pyramid.slice(0,3)]
+  const invitees=[...spfl.filter(id=>!byes.includes(id)),...pyramid.filter(id=>!federationPolicy(cal.input.options.domesticPolicy)||!spfl.includes(id)).slice(0,3)]
   if (byes.length!==5 || invitees.length!==40) {
     e.deferred=true
     warning(e,'Linked SPFL and pyramid entrants required.')

@@ -51,13 +51,14 @@ try {
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
       // Generated cups are included here, alongside the packaged catalogue.
-      const more=p.getByRole('button',{name:/^Show more competitions/});
+      const collapsed=p.locator('.country-heading[aria-expanded=false]');
       for(const [start,count,logoCount] of [['2026-07-01',246,224],['2026-01-01',302,280]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
-        while(await more.count())await more.click();
+        await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
+        await p.locator('[data-competition]').nth(count-1).waitFor({state:'attached'});
         const rows=p.locator('.competition-pick .competition-logo');
-        assert.equal(await p.locator('.competition-pick').count(),count);
+        assert.equal(await p.locator('[data-competition]').count(),count);
         assert.equal(await rows.count(),logoCount);
         await rows.evaluateAll(images=>Promise.all(images.map(img=>{
           img.loading='eager';
@@ -67,7 +68,7 @@ try {
     }
     for(const [query,code] of [['UCL','UEFA.cl'],['FA Cup','ENG.FA'],['Premier League','ENG.1']]){
       await p.getByLabel('Search competitions').fill(query);
-      const row=p.locator('.competition-pick[aria-label^="Add '+code+' "]');
+      const row=p.locator('[data-competition="'+code+'"]');
       const logo=row.locator('.competition-logo');
       await logo.scrollIntoViewIfNeeded();
       await logo.evaluate(img=>img.decode());
@@ -76,7 +77,16 @@ try {
     await p.getByLabel('Search competitions').fill('Arsenal');
     const premier=p.getByRole('button',{name:/^Add ENG\.1 .*Arsenal/});
     await premier.waitFor();
-    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-pick .club-crest img')].some(img=>img.naturalWidth>0));
+    await p.waitForFunction(()=>[...document.querySelectorAll('.competition-profile-row .club-crest img')].some(img=>img.naturalWidth>0));
+    const profileOpener=premier.locator("..").getByRole("button",{name:"View profile for Arsenal FC",exact:true});
+    await profileOpener.click();
+    const clubProfile=p.getByRole("dialog",{name:"Club profile: Arsenal FC"});
+    await clubProfile.getByText("Founded 1886").waitFor();
+    await clubProfile.getByRole("button",{name:"Close club profile"}).click();
+    await clubProfile.waitFor({state:"hidden"});
+    assert(!requests.some(r=>r.includes("/core/")),"opening an identity profile loaded core packs");
+    assert.equal(await premier.getAttribute('aria-pressed'),'false','profile changed the selection');
+    assert(await profileOpener.evaluate(button=>button===document.activeElement),'profile focus did not return to the crest');
     await premier.click();
     await p.getByLabel('Search competitions').clear();
     await click(/^Add ENG\.2 /);
@@ -89,6 +99,9 @@ try {
     await p.locator('table .club-crest img').first().waitFor();
     await p.locator('h2 .competition-logo').first().waitFor();
     await click('Matches');
+    // Opening packs list published fixtures before the recorded results.
+    await p.locator('.club-fixture-tile').getByText('Published fixture',{exact:true}).first().waitFor();
+    await p.getByLabel('Match filter').selectOption('played');
     await p.locator('.club-side img').first().waitFor();
     await click('Edit result');
     await p.getByLabel('Home goals').fill('12');
@@ -203,6 +216,7 @@ try {
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
     await p.getByText(/246 of 246/).waitFor();
+    await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
     await p.getByRole('heading',{name:/Allsvenskan/}).waitFor();

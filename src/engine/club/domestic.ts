@@ -1,7 +1,9 @@
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
+import {reserveTeam} from './reserveRules'
 import { senior } from './eligibility'
+import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
 import { Calendar, day, editionKey, season, validDate, warning } from './calendar'
 import { resolveSlot, roundRobin, standings, unique, type Outcome } from './formats'
@@ -123,6 +125,12 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       cal.game(e,{...g,stage:'league'},undefined,true)
     }
   }
+  if(p?.opening?.postponed){
+    // Only the pairing was known. Use the existing simulation scheduler
+    // for the new slot. Never import the later rearrangement or result.
+    cal.game(e,{...p.opening.postponed,stage:'league',date:day(cal.input.start,14),publishedPairing:true})
+    warning(e,'Postponed fixture. Replacement date projected in simulation.')
+  }
   const adjustments: Record<string, number> = {}
   for (const d of p?.deductions ?? []) {
     validDate(d.knownBy)
@@ -130,7 +138,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     adjustments[d.club] = (adjustments[d.club] ?? 0) + d.delta
   }
   if (!p?.deductions?.length) for (const [id, r] of Object.entries(p?.standings ?? {})) if (ids.includes(id)) adjustments[id] = r.adjustment
-  warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
+  if(p?.opening)warning(e,'Published league fixtures. Round dates are provisional until individual dates are confirmed.')
+  else warning(e, 'Generated league dates. Ties still level after the configured criteria use seeded lots.')
   const start = opening < cal.input.start ? cal.input.start : opening
   if (rule.championship === 'periods') {
     return periodLeague(cal, e, ids, rule, opening, closed, adjustments)
@@ -146,6 +155,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     if (split.positions) check(split.positions.length===split.sizes.length &&
       split.positions.every((g,i)=>g.length===split.sizes[i] && g.every(r=>Number.isInteger(r)&&r>=1&&r<=ids.length)) &&
       new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
+    if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,'league',e.table)
+    const splitAfter=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,cutoff):cutoff
     let offset = 0
     e.splits = []
     e.table = split.sizes.flatMap((size, i) => {
@@ -156,7 +167,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       const legs = Array.isArray(split.legs) ? split.legs[i] : split.legs
       const policy = Array.isArray(split.carry) ? split.carry[i] : split.carry
       check(Number.isInteger(legs) && legs >= 0 && !!policy, 'Invalid split group')
-      const splitStart=day(cutoff,split.chanceLiga?6:4)
+      const splitStart=day(splitAfter,split.chanceLiga?6:4)
       if (split.knockout === i) {
         check(size === 4, 'Expected four clubs in placement bracket')
         const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
@@ -209,9 +220,16 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     })
     if (e.fixtures.some(f => !f.score)) return e
   }
-  if (!finishOrder(cal, e, rule, day(closed, 4))) return e
+  const regularEnd=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,closed):closed
+  const before=cal.input.options.domesticPolicy?.startsWith('selective-')?e.table.map(r=>({...r})):undefined
+  const finished=finishOrder(cal,e,rule,day(regularEnd,4))
+  if(before?.some((r,i)=>r.club!==e.table![i].club))
+    rememberTable(e,e.splits?'split':'league',before)
+  if(!finished)return e
   e.champion = e.table[0].club
-  e.complete = promotion(cal, e, rule, day(closed, 4))
+  if(cal.input.options.domesticPolicy==='selective-v3'&&code.startsWith('SCO.5.'))
+    e.champion=e.table.find(r=>!reserveTeam(e.clubs[r.club],cal.input.options))?.club
+  e.complete = promotion(cal, e, rule, day(regularEnd, 4))
   return e
 }
 
@@ -232,6 +250,7 @@ function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule
     const table = standings(ids, games, stage === 'opening' ? adjustments : {}, ranking, cal.input.seed, key + stage)
     e.table = table
     if (games.some(g => !g.score)) return e
+    if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,stage,table)
     e.table = [0, 6].flatMap(offset => {
       const group = table.slice(offset, offset + 6), members = group.map(r => r.club)
       const name = stage + (offset ? '-bottom' : '-top')
@@ -488,7 +507,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   const host = p.competition.split('.')[0]
   const policy=cal.input.options.domesticPolicy
   const midSeason=first && (summer ? cal.input.start.endsWith('07-01') : cal.input.start.endsWith('01-01'))
-  const opening=policy && midSeason && rule.generated
+  const published=first&&p.opening?p.scheduled:undefined
+  const opening=policy && midSeason && rule.generated && !published
   // No pre-start bracket is implied. When a winter cup overlaps a missing
   // summer season or a deferred league, use only same-anchor membership.
   const membership=new Map<string,string[]>()
@@ -532,8 +552,10 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   }
   if(cal.c45) ids=ids.filter(id=>!excluded?.includes(id) && cal.clubs[id].name!=='Deportivo Fabril' &&
     !(policy && host==='SMR' && cal.clubs[id].name==='San Marino Academy U-22'))
+  if(published)ids=published.flatMap(g=>[g.home,g.away])
   const e = cal.open(p.competition, p.title, summer ? String(year) : season(year), ids)
-  if (rule.generated) {
+  if(published)warning(e,'Published opening draw. Earlier rounds not imported. Later draws depend on simulated results.')
+  else if (rule.generated) {
     warning(e, 'Partial cup. Generated draw, byes and dates from available senior divisions. Regional and preliminary qualifying omitted.')
     if (!policy && midSeason) {
       e.deferred = true
@@ -569,7 +591,7 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
   let field = ids.filter(id=>!late.includes(id))
   let earliest = year + (summer ? '-01-01' : '-07-01')
   for (const [index, round] of rounds.entries()) {
-    const date = opening ? day(cal.input.start,14+index*18) : (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
+    const date = published && index===0 ? published[0].date : opening ? day(cal.input.start,14+index*18) : (!summer && round.on < '07-01' ? year + 1 : year) + '-' + round.on
     validDate(date)
     check(cal.modern || date >= earliest, 'Cup rounds overlap')
     if (first && date < cal.input.start) {
@@ -581,6 +603,21 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     const target=remaining>entryDepth && late.length ? (entry-late.length)*2**(remaining-entryDepth-1) : 2**(remaining-1)
     const n = 2 * (field.length - target)
     const stage = field.length === 2 ? 'final' : 'round-' + (index + 1)
+    if(published&&index===0){
+      const winners=cal.round(e,stage,published,published[0].date,round.legs,round.neutral,round.directKicks)
+      if(!winners)return e
+      field=winners
+      continue
+    }
+    if(published&&p.competition==='BEL.Cup'&&index===1){
+      // The December draw fixed the semifinal bracket and home order.
+      // Only windows (3–5 and 10–12 February) are used for these slots.
+      const games=[{home:field[0],away:field[1]},{home:field[2],away:field[3]}]
+      const winners=cal.round(e,stage,games,'2026-02-03',round.legs,round.neutral,round.directKicks)
+      if(!winners)return e
+      field=winners
+      continue
+    }
     if(fixed) {
       const {byes,games}=italianRound(ids,field,slots,n)
       const winners=cal.round(e,stage,games,date,round.legs,round.neutral,round.directKicks)

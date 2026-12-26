@@ -509,3 +509,14 @@ wal-2-cymru-north.svg  https://d20w35i08zcmee.cloudfront.net/20260626094953/Cymr
 wal-2-cymru-south.svg  https://d20w35i08zcmee.cloudfront.net/20260626095030/Cymru-South-long-Black.svg
 wal-cup.png  https://www.sofascore.com/api/v1/unique-tournament/388/image
 world-cup.png  https://www.sofascore.com/api/v1/unique-tournament/16/image
+
+Club profile supplemental data (R6):
+- Identity and undated stadium observations from the OpenFootball clubs
+  catalogue (https://github.com/openfootball/clubs; public-domain data).
+- Factual stadium names and reported seat counts from archived Transfermarkt
+  squad-page headers, joined only via the existing reviewed club IDs. No
+  page markup, images, or player ratings are included. The observations
+  are undated and do not establish historical venue assignments.
+- Reviewed venue associations and history link to the relevant club or
+  stadium operator. Rounded stadium coordinate references are reused from
+  the existing FootballSim national venue catalogue. No new crest artwork.

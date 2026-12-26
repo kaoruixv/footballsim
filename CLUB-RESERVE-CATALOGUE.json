@@ -1536,6 +1536,11 @@
     "league": "GRE.2.a",
     "teams": [
       {
+        "name": "PAOK B Thessaloniki",
+        "level": 2,
+        "owner": "PAOK FC"
+      },
+      {
         "name": "Asteras Tripolis B",
         "level": 2,
         "owner": "Asteras Tripolis FC"
@@ -1546,7 +1551,13 @@
     "date": "2026-01-01",
     "association": "GRE",
     "league": "GRE.2.b",
-    "teams": []
+    "teams": [
+      {
+        "name": "Olympiakos B Piraeus",
+        "level": 2,
+        "owner": "Olympiacos Piraeus FC"
+      }
+    ]
   },
   {
     "date": "2026-01-01",
@@ -1899,7 +1910,7 @@
       {
         "name": "Han Täñırı-2 (Almaty)",
         "level": 2,
-        "owner": null
+        "owner": "Han Täñiri (Almatı)"
       },
       {
         "name": "Ordabasy-2 (Şymkent)",
@@ -2906,7 +2917,8 @@
       {
         "name": "UE Santa Coloma B",
         "level": 2,
-        "owner": null
+        "owner": "UE Santa Coloma",
+        "parentAbsent": true
       }
     ]
   },
@@ -4324,7 +4336,7 @@
       {
         "name": "Han Täñırı-2 (Almaty)",
         "level": 2,
-        "owner": null
+        "owner": "Han Täñiri (Almatı)"
       },
       {
         "name": "Ordabasy-2 (Şymkent)",

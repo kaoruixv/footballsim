@@ -1,3 +1,4 @@
+import {sharedRoute} from '../engine/club/federations'
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
 import {check, validScore} from './database';
 
@@ -20,6 +21,9 @@ const additional = {
   '2026-01-01':domesticRules('2026-01-01',2025),
   '2026-07-01':domesticRules('2026-07-01',2026)
 }
+const latest = (start:Start)=>leagueRulesFor(start,start==='2026-01-01'?2025:2026,
+  {domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v3'})
+const current={'2026-01-01':latest('2026-01-01'),'2026-07-01':latest('2026-07-01')}
 const c4 = {
   '2026-01-01':domesticRules('2026-01-01',2025,true,false),
   '2026-07-01':domesticRules('2026-07-01',2026,true,false)
@@ -28,16 +32,16 @@ export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=fal
   (legacy==='c4' && !!start && (!!cupDefinition(code,start,true) || !!c4[start][code])) ||
   (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
   !!cupDefinition(code,start) ||
-  (start ? !!additional[start][code] : Object.values(additional).some(rules=>!!rules[code])));
+  (start ? !!current[start][code] : Object.values(current).some(rules=>!!rules[code])));
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
-  return !results && (!!additional[start][code] || !!cupDefinition(code,start)?.special) &&
+  return !results && (!!current[start][code] || !!cupDefinition(code,start)?.special) &&
     (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
 }
 
 export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
-  const uefa=['UEFA.cl','UEFA.el','UEFA.co'];
+  const uefa=uefaBundle;
   if (uefa.some(code=>settings[code])) for(const code of uefa) {
     if (!settings[code]) extra[code]='background';
   }
@@ -74,14 +78,14 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
 // Expand only when starting a simulation. Preview and old replay logs
 // retain their original pack lists. UEFA needs the complete domestic field,
 // while a local save needs only the selected associations and linked pyramids.
-export function seasonBackground(settings:Settings,start:Start):Settings {
+export function fullBackground(settings:Settings,start:Start,federations=false):Settings {
   const extra=requiredBackground(settings,start)
   const hosts=new Set([...Object.keys(settings),...Object.keys(extra)].map(c=>c.split('.')[0]))
   const all=hosts.has('UEFA')
   const include=(code:string)=>{
     if(!settings[code])extra[code]='background'
   }
-  const leagues=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+  const leagues=federations?current[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
     if(!all&&!hosts.has(host))continue
@@ -95,6 +99,45 @@ export function seasonBackground(settings:Settings,start:Start):Settings {
   if(all||hosts.has('SUI'))include('LIE.Cup')
   if(all)for(const entry of cupEntries(start))include(entry.competition)
   return extra
+}
+
+export const uefaBundle=['UEFA.cl','UEFA.el','UEFA.co'] as const
+
+// Resolve one depth per pyramid. Parallel groups must agree on whether
+// their boundary uses real matches or a pool. Never upgrade to detailed.
+export function resolveSelection(requested:Settings,start:Start):Settings {
+  const settings={...requested,...fullBackground(requested,start,true)}
+  const rules=current[start]
+  const depths=new Map<string,number>()
+  const firstPool=new Map<string,number>()
+  for(const [code,level] of Object.entries(requested)){
+    const [host,tier]=code.split('.')
+    if(level==='database-only') {
+      check(Number(tier)>1&&!!rules[code],'Only lower leagues can supply a database pool.')
+      firstPool.set(host,Math.min(firstPool.get(host)??Infinity,Number(tier)))
+    } else if(Number.isInteger(Number(tier))){
+      depths.set(host,Math.max(depths.get(host)??0,Number(tier)))
+    }
+  }
+  for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
+    const depth=depths.get(host)??0
+    let active=Math.max(1,depth,(firstPool.get(host)??(depth+2))-1)
+    const divisions=Object.keys(rules).filter(code=>code.startsWith(host+'.')&&settings[code])
+    // Joint draws and statutory reserve playoffs require actual standings.
+    // Retain their native builders when they touch the playable boundary.
+    while(divisions.some(code=>Number(code.split('.')[1])===active+1 &&
+      (sharedRoute(code) || (host==='ALB'&&start==='2026-01-01') || rules[code].promotion?.combined || ['KOS.2','KAZ.2','EST.3','NED.2','NED.3','LTU.4','FRO.3'].includes(code) ||
+       /^ENG\.[78]\./.test(code)))) active++
+    for(const code of divisions) {
+      if(Number(code.split('.')[1])>active) settings[code]='database-only'
+      else if(settings[code]!=='detailed') settings[code]='background'
+    }
+  }
+  return settings
+}
+
+export function seasonBackground(settings:Settings,start:Start):Settings {
+  return Object.fromEntries(Object.entries(resolveSelection(settings,start)).filter(([code])=>!settings[code]))
 }
 
 export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:State}};
@@ -125,15 +168,19 @@ export function preview(pack:Pack, edits:Record<string,Score>):Edition {
       source:score?'edited':'historical',score:score??{hg:r.hg,ag:r.ag}};
   });
   for (const f of pack.scheduled??[]) {
-    fixtures.push({...f,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
+    fixtures.push({...f,publishedPairing:true,publishedDate:pack.opening?.provisional.includes(f.home+'/'+f.away)?undefined:true,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
   }
-  for (const tie of pack.ties??[]) {
+  if(pack.opening?.postponed){
+    const f=pack.opening.postponed;
+    fixtures.push({...f,publishedPairing:true,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
+  }
+  for (const tie of pack.opening?[]:pack.ties??[]) {
     if (Array.isArray(tie)) {
       const [home,away]=tie;
-      fixtures.push({home,away,id:matchId(key,home+'-'+away),source:'scheduled',counts:true});
+      fixtures.push({home,away,publishedPairing:true,id:matchId(key,home+'-'+away),source:'scheduled',counts:true});
     } else {
       const draw=tie as {id:string;first:{club?:string};second:{club?:string}};
-      if (draw.first.club && draw.second.club) fixtures.push({id:matchId(key,draw.id),home:draw.first.club,
+      if (draw.first.club && draw.second.club) fixtures.push({publishedPairing:true,id:matchId(key,draw.id),home:draw.first.club,
         away:draw.second.club,source:'scheduled',counts:true});
     }
   }
@@ -177,7 +224,7 @@ export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve
 export function view(snapshot:Snapshot, pack:Pack) {
   if(!snapshot.simulation) return preview(pack,snapshot.edits);
   const e=engine.current(snapshot.simulation.state,pack.competition);
-  if(e.table || !pack.standings || e.season!==pack.season) return e;
+  if(snapshot.simulation.state.settings[pack.competition]==='database-only'||e.table || !pack.standings || e.season!==pack.season) return e;
   const edits:Record<string,Score>={};
   for(const f of e.fixtures) if(f.source==='edited' && f.score) {
     edits[matchId(seasonId(e.competition,e.season),f.id)]=f.score;

@@ -46,7 +46,7 @@ node scripts/qaRunnerTest.mjs                           # isolated two-worktree 
 node scripts/qaPortTest.mjs                             # requires localhost
 ```
 
-- Register checks and exact arguments in [qaPlan.mjs](scripts/qaPlan.mjs). Targeted runs always include build. Full runs require all 33 checks including national replay. Keep game logic and test assertions in their owning suites.
+- Register checks and exact arguments in [qaPlan.mjs](scripts/qaPlan.mjs). Targeted runs always include build. Full runs require all 43 checks including national replay. Keep game logic and test assertions in their owning suites.
 - Each checkout has a kernel lock and latest-result index under sibling `qa-club-elo-table/`. Separate worktrees can run concurrently. Never remove the lock file. Each `browser-*/receipt.json` records candidate, Git tree (including scripts, source and data), commands, host, toolchain, module and configuration hashes, emitted tree, per-check status, exit, duration, log hash and reuse source. Environment values are hashed. Logs, screenshots and summary.txt stay in the run directory.
 - Resume uses only the last attempt per check. A missing, interrupted, invalid or failed check reruns. A changed commit (even docs), config, dependency or worktree invalidates reuse. A missing or modified dist forces a build. Other passes can be reused if the rebuilt tree matches. Pre-R1 summaries do not qualify.
 - Environment errors (e.g. EPERM), assertions and other test failures (including locator timeouts) all block release. Browser previews use bound loopback ports. The Norway dev server and optional COMBINED_QA_PORT fall forward on conflict. Route-only browser tests need no listener.

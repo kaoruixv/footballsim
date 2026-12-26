@@ -139,7 +139,7 @@ export function ratingLookup(history:RatingSettlement[]=[]){
 
 // Apply date-specific ratings before *any* match calculation, including
 // managed-player exposure. Only the two fixture clubs need a transient clone.
-type Builder=(input:Inputs,play?:typeof playMatch)=>State
+type Builder=(input:Inputs,play?:typeof playMatch,rating?:ReturnType<typeof ratingLookup>)=>State
 export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
   if(!history.length)return build
   const lookup=ratingLookup(history)
@@ -155,5 +155,5 @@ export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
       pair[id]=strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
     }
     return play(f,pair,...rest)
-  })
+  },lookup)
 }

@@ -49,11 +49,68 @@ function audit(editions) {
 }
 
 try {
+  // The July UEFA-only projection with seed 731 used to stop in 2033–34.
+  // IDs within a single association are interchangeable for these restrictions.
+  const {phaseDraw,barredPairs}=await server.ssrLoadModule('/src/engine/club/draw.ts')
+  const field=[
+    'ENG','ESP','GER','ESP','GER','ESP','ENG','GER','GER',
+    'ESP','ENG','UKR','ITA','CRO','GER','FRA','GER','CZE',
+    'BEL','POR','POR','GRE','ENG','ESP','DEN','ITA','IRL',
+    'TUR','FRA','ITA','FRA','ITA','SUI','NED','DEN','POL',
+  ]
+  const roster=Object.fromEntries(field.map((association,i)=>['club-'+i,{association}]))
+  const ids=Object.keys(roster)
+  const drawLeague=()=>phaseDraw(ids,roster,false,731,'UEFA.cl/2033-34',barredPairs)
+  const league=drawLeague()
+  assert.deepEqual(drawLeague(),league)
+  assert.equal(league.games.length,8)
+  assert.deepEqual(league.pots.flat().sort(),[...ids].sort())
+  const opponents=new Map(ids.map(id=>[id,[]]))
+  for(const round of league.games){
+    assert.deepEqual(round.flatMap(g=>[g.home,g.away]).sort(),[...ids].sort())
+    for(const {home,away} of round){
+      const a=roster[home].association,b=roster[away].association
+      assert.notEqual(a,b)
+      assert(!barredPairs.some(pair=>pair.includes(a)&&pair.includes(b)))
+      opponents.get(home).push(away)
+      opponents.get(away).push(home)
+    }
+  }
+  const games=league.games.flat()
+  for(const [id,rivals] of opponents){
+    assert.equal(new Set(rivals).size,8)
+    for(const pot of league.pots){
+      assert.equal(rivals.filter(other=>pot.includes(other)).length,2)
+      assert.equal(games.filter(g=>g.home===id&&pot.includes(g.away)).length,1)
+    }
+  }
   const {create,apply,current,clubEngine,uefaCoefficients}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {seasonScores,rolling,placeBonus,clubRanks}=await server.ssrLoadModule('/src/engine/club/coefficients.ts')
   const {januaryOpening,startingHistory}=await server.ssrLoadModule('/src/engine/club/uefaHistory.ts')
   const {associationOrder,baseline,domesticAwards,pathways}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
+  // July 2026, seed 731: by 2034 Denmark can earn four CL places.
+  // When all six upper-group clubs already qualify, the last berth falls
+  // through to the ranked list, with no eligible upper-group finalist.
+  const {continentalPlayoffs}=await server.ssrLoadModule('/src/engine/club/access.ts')
+  const {allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
+  function danishPlayoff(rank,cupRank){
+    const table=Array.from({length:12},(_,i)=>({club:'DEN-'+(i+1)}))
+    const league={complete:true,table}
+    const matches=[]
+    const calendar={tie(_league,stage,home,away){
+      matches.push([stage,home,away])
+      return {winner:away}
+    }}
+    const editions=new Map([['DEN.1',league],['DEN.Cup',{complete:true,champion:table[cupRank-1].club}]])
+    continentalPlayoffs(calendar,editions,2034,()=>allocation(rank))
+    assert(league.complete)
+    return {matches,winner:league.continentalWinner}
+  }
+  assert.deepEqual(danishPlayoff(5,1),{matches:[],winner:undefined})
+  assert.deepEqual(danishPlayoff(5,7),{matches:[['europe-final','DEN-6','DEN-8']],winner:'DEN-8'})
+  assert.deepEqual(danishPlayoff(16,1),{matches:[['europe-final','DEN-4','DEN-7']],winner:'DEN-7'})
+
   const history=startingHistory('2026-07-01')
   assert.deepEqual(associationOrder(history,2026,0),baseline)
   assert.deepEqual(associationOrder(history,2027,0).slice(5,7),['POR','NED'])

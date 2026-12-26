@@ -1,3 +1,4 @@
+import {federationPolicy} from './federations'
 import type { Club, Options, Edition } from './types'
 import type { Calendar } from './calendar'
 
@@ -93,8 +94,16 @@ const brand:Record<string,string> = {
   'Tammeka U21 (Tartu)':'JK Tammeka Tartu','Vaprus U21 (Pärnu)':'Pärnu JK Vaprus',
 
 }
+const verified:Record<string,string>={
+  'Han Täñırı-2 (Almaty)':'Han Täñiri (Almatı)',
+  'PAOK B Thessaloniki':'PAOK FC','Olympiakos B Piraeus':'Olympiacos Piraeus FC'
+}
+export function knownParentName(c:Club,options:Options) {
+  return brand[c.name]??(federationPolicy(options.domesticPolicy)?verified[c.name]:undefined)
+}
 export function reserveTeam(c:Club|undefined, options?:Options) {
   if(!c)return false
+  if(federationPolicy(options?.domesticPolicy)&&Object.hasOwn(verified,c.name))return true
   if(options?.reserveParents?.[c.id])return true
   // Willem II and similar founding names are not reserve suffixes.
   if(c.association==='NED'&&/^Willem II(?: Tilburg)?$/i.test(c.name))return false
@@ -118,7 +127,7 @@ export function reserveOwner(cal:Calendar,id:string) {
   let cache=ownerCache.get(cal)
   if(!cache){cache=new Map();ownerCache.set(cal,cache)}
   if(cache.has(id))return cache.get(id)
-  const raw=brand[club.name]??club.name.replace(/ \([^)]*\)$/,'')
+  const raw=knownParentName(club,cal.input.options)??club.name.replace(/ \([^)]*\)$/,'')
     .replace(/(?:\s+(?:II|III|IV|B|C|D|U-?2[013]|U-?19|U-?18|NG|Akatemia)|-2|\/[234])$/i,'').replace(/^Jong /i,'')
   const key=norm(raw)
   const matches=Object.values(cal.clubs).filter(c=>c.id!==id&&c.association===club.association&&
@@ -132,7 +141,8 @@ export function reserveOwner(cal:Calendar,id:string) {
 export const tierNumber=(code:string)=>Number(code.split('.')[1])
 export function reserveTierAllowed(c:Club,to:string,options?:Options) {
   if(!reserveTeam(c,options))return true
-  const limit=ceilings[c.association]
+  const limit=c.association==='KAZ'&&options?.domesticPolicy==='selective-v3'?2:
+    c.association==='LVA'&&federationPolicy(options?.domesticPolicy)?2:ceilings[c.association]
   // Bulgarian tier-three reserve winners do not inherit the tier-two spot.
   // Greek B participation is separately licensed rather than a sporting promotion.
   if((c.association==='BUL'||c.association==='GRE')&&tierNumber(to)===2)return false
