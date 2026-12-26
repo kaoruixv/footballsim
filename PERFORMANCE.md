@@ -128,3 +128,30 @@ The original R4 sample is part of the 4,655 held-out results (five January leagu
 | Later domestic with earlier scores | 13,476 | 3.080 | 42.42% | 24.53% | 33.04% | 6.40% | 36.65% |
 
 The later domestic shortfall fell by 73%. High-scoring July lower divisions remain difficult. Home wins remain low and moved further from observed on the original R4 subset. Check an independent season before changing the home edge again. The script also reports the full 0, 1, 2, 3 and 4+ histogram and verifies aggregate improvement.
+
+## Club scoring refinement
+
+New 1.4.0 club timelines use `club-goals-v2` at `ac04409702e1af11a7d497deddc1a8eb2b8f91e6`. The previous section describes v1. Keep that replay path and the unmarked 1.3.1 path intact.
+
+### Evidence and choices
+
+- Fit on 11,747 pre-January winter results and 1,690 early summer results from C0.18. For each calendar-year league split at the median fixture date, keep the entire cutoff day for evaluation. Use only counted regulation scores. The previous study had seen summer aggregates, so these are temporal checks on known leagues. Four July results from the new Moldovan winter season are outside this split.
+- Matching the home share of goals after adjustment for strength gave an edge of 42 Elo points in winter, 55 in summer and 44 pooled. Use 45 across competitions, up from 40, including settlement. Explicit overrides and neutral venues retain precedence. Winter and first-tier scoring means stay unchanged.
+- The old fallback grouped lower leagues across calendars. Early summer means were 3.09 in tier two (518 games), 3.34 in tier three (417) and 4.95 in tiers four and five together (223). Use those priors on both start dates, retaining ten games of prior weight and only immutable pre-start results for the local mean.
+- The ratings also underestimated wide margins. For a Poisson pair the expected squared margin equals total intensity plus the squared expected margin. A uniform shift of ±s in the home share adds 4 × total² × s² / 3 at equal strength. Excess squared margins suggested s of 0.347 and 0.486 in summer tiers three and four-plus. Use conservative widths of 0.33 and 0.45, scaled by twice the smaller scoring share. A separate seeded draw reallocates chances before form noise without raising the total. Exclude knockout ties. No change to the draw correction or player data.
+
+### Held-out checks
+
+Run `node scripts/clubScoringRefined.mjs` for summer. Pass `../club-data/uefa-research.sqlite3` to include the independent winter check. Read-only local archive SHA-256 `81adadd4462f2cc48a7d20588a8747c255a54369915530d542edd9f66eb67932`, source `xgabora_matches` from [Club Football Match Data](https://github.com/xgabora/Club-Football-Match-Data). Of 3,917 January–May 2026 results, 3,535 had both candidate IDs in the corresponding January pack. Exclude the other 382 without guessing. No archive data ships with the game.
+
+Use fixed January v6 strengths, chaos 55 and paired seeds 2400–2423. Each real pairing receives 24 draws per policy. This evaluates distributions with earlier league results, without season progression. Rows overlap. Each cell lists **observed / v1 / v2**, with shares in percent. Wide means a winning margin of at least three.
+
+| Real games | Goals/game | Home | Draw | Away | 4+ goals | Wide |
+|---|---:|---:|---:|---:|---:|---:|
+| Winter 3,535 | 2.739 / 2.663 / 2.663 | 43.71 / 41.68 / 42.26 | 26.42 / 26.26 / 26.23 | 29.87 / 32.06 / 31.51 | 29.28 / 27.68 / 27.66 | 14.79 / 14.28 / 14.39 |
+| Summer 1,835 | 3.487 / 3.156 / 3.256 | 45.83 / 43.07 / 44.47 | 20.27 / 24.21 / 22.13 | 33.90 / 32.72 / 33.40 | 42.94 / 38.22 / 40.32 | 23.43 / 17.11 / 21.64 |
+| Summer tiers 2–5, 1,262 | 3.716 / 3.387 / 3.531 | 46.43 / 43.77 / 45.57 | 17.99 / 23.66 / 20.69 | 35.58 / 32.56 / 33.73 | 47.15 / 43.22 / 46.32 | 26.86 / 18.03 / 24.62 |
+| Summer tiers 4–5, 244 | 5.389 / 4.486 / 4.926 | 48.36 / 45.32 / 49.37 | 12.30 / 19.57 / 11.73 | 39.34 / 35.11 / 38.90 | 72.95 / 64.48 / 72.81 | 44.26 / 25.82 / 45.99 |
+| Combined 5,370 | 2.995 / 2.831 / 2.865 | 44.43 / 42.15 / 43.01 | 24.32 / 25.56 / 24.83 | 31.25 / 32.29 / 32.16 | 33.95 / 31.28 / 31.99 | 17.75 / 15.25 / 16.87 |
+
+Without earlier scores, summer tiers 2–5 rose from 2.886 to 3.537 goals per game. Home wins remain 1.42 percentage points low overall. Winter tiers 2+ still average 2.615 against 2.698, summer tier two draws remain high (24.59% against 18.73%), and tiers four and five slightly overshoot home wins and wide margins. The deepest sample is small and geographically concentrated. Check another season before further adjustments. Keep the independent archive outside runtime and the standard QA gate.
