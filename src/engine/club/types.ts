@@ -98,7 +98,7 @@ export type Options = MatchOptions & {
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
-  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'
+  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'
   // Detail upgrades cannot introduce an XI into a completed team-only match.
   teamLevelResults?:Record<string,1>
   coaching?:import('./players').Coaching

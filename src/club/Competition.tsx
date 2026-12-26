@@ -164,7 +164,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       </div>
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
-      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} limit={10}/>{current.table&&current.table.length>10&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>Full table →</button>}</section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
+      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
       {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View bracket →</button>}
@@ -182,15 +182,15 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   </fieldset>;
 }
 
-function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false,limit,pack,packs=[],state,coefficients}:{switchCompetition?:(target:string)=>void;openFixture?:(f:Fixture)=>void;phaseMarks?:ReturnType<typeof tableMarks>;edition:Edition;preview?:boolean;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
+function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false,overview=false,pack,packs=[],state,coefficients}:{switchCompetition?:(target:string)=>void;openFixture?:(f:Fixture)=>void;phaseMarks?:ReturnType<typeof tableMarks>;edition:Edition;preview?:boolean;overview?:boolean;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
   const phases=useMemo(()=>{
-    if(!state||!pack?.tier||limit||!state.options.domesticPolicy?.startsWith('selective-'))return []
+    if(!state||!pack?.tier||overview||!state.options.domesticPolicy?.startsWith('selective-'))return []
     const edition=state.editions.find(g=>g.competition===e.competition&&g.season===e.season)
     if(!edition||edition.deferred||state.settings[e.competition]==='database-only')return []
     const {completedRounds,current}=leaguePhases(edition)
     return current?[...completedRounds,current]:[]
-  },[state,pack,limit,e])
+  },[state,pack,overview,e])
   const projectedMarks=useMemo(()=>tableMarks(e,pack,packs,coefficients?.history??[],state),[e,pack,packs,coefficients,state]);
   const marks=phaseMarks??projectedMarks
   const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
@@ -248,13 +248,13 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <summary>{i?'Closing':'Opening'} round standings</summary>
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:rows,movements:[]}}/>
     </details>)}
-    {e.table?.length?<div className="overflow-auto">
+    {e.table?.length?<div className="club-table-panel">
       <StandingsLegend marks={marks}/>
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
-      <table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
+      <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form: last five recorded competition results, oldest to latest.</caption>
         <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
-        <tbody>{e.table.slice(0,limit??e.table.length).map((row,i)=>{
+        <tbody>{e.table.map((row,i)=>{
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
           return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
@@ -270,7 +270,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
           <td className="font-bold text-accent-ink">{row.points}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
         </tr>})}</tbody>
-      </table>
+      </table></div>
     </div>:!!Object.keys(e.clubs).length&&!e.fixtures.some(knockout)&&!pack?.ties?.length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}
     {openFixture&&<HeadToHead edition={e} open={openFixture}/>}
     {e.transfers?.map(route=><p className="border-t border-line p-3" key={route.club+route.target+route.stage}>

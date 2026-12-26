@@ -21,7 +21,7 @@ export function create(name:string, start:Start, packs:Pack[], settings:Settings
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
     settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
-    ...(eloPolicy===currentEloPolicy?{scoringPolicy:currentScoringPolicy}:{})};
+    ...(playableClubSave({eloPolicy})?{scoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
 }
@@ -43,7 +43,7 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
@@ -93,7 +93,7 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
 // Unmarked 1.3.1 previews and R4 v1–3 used the full pyramid even with v6 Elo.
 // Keep that field on begin, including after branching a saved preview.
 const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||
-  (t.eloPolicy===currentEloPolicy&&(t.scoringPolicy==='club-goals-v4'||t.scoringPolicy===currentScoringPolicy)));
+  (playableClubSave(t)&&(t.scoringPolicy==='club-goals-v4'||t.scoringPolicy===currentScoringPolicy)));
 
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
@@ -227,8 +227,8 @@ async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Pr
 export async function list() {
   return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
 }
-export const currentEloPolicy='half-year-v6' as const;
-export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy;
+export const currentEloPolicy='half-year-v7' as const;
+export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v6';
 export async function readClubBackup(id:string) {
   const t=await read<Timeline>('timelines',s=>s.get(id));
   check(t,'Club save unavailable. Reopen the timeline list.');

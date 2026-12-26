@@ -41,6 +41,8 @@ export const plan = [
   ["elo-provisional", "node", "scripts/clubEloProvisional.mjs"],
   ["reserve-catalogue", "node", "scripts/clubReserveCatalogue.mjs"],
   ["club-reserve-rules", "node", "scripts/clubReserveRules.mjs"],
+  ["elo-v7-balance", "node", "scripts/clubEloV7.mjs"],
+  ["elo-v7-replay", "node", "scripts/clubEloV2.mjs", "half-year-v7"],
   ["elo-v6-replay", "node", "scripts/clubEloV2.mjs", "half-year-v6"],
   ["elo-v5-replay", "node", "scripts/clubEloV2.mjs", "half-year-v5"],
   ["elo-v4-replay", "node", "scripts/clubEloV2.mjs", "half-year-v4"],

@@ -9,7 +9,7 @@ const ceilings:Record<string,number> = {
   GER:3, ESP:2, ITA:2, POR:2, AUT:2, BEL:2, NED:2, CZE:2,
   FRA:4, BUL:2, CRO:2, GRE:2, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2,
 }
-export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'
+export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'
 const brand:Record<string,string> = {
   'KF Vllaznia Shkodër B':'KF Vllaznia','FC Dinamo City Tiranë B':'FC Dinamo City',
   'Ararat-2 (Yerevan)':'FC Ararat Yerevan','Pyunik Academy (Yerevan)':'FC Pyunik',

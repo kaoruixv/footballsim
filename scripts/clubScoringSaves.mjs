@@ -53,7 +53,8 @@ try{
     assert.deepEqual(reports[0],reports[1])
     console.log(start,code,reports[0].length,'matched reports')
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json')))
-    const args=['Scoring',start,packs,settings,seed,saves.currentEloPolicy]
+    // Fixed v6 baseline for golden hashes captured before Elo v7.
+    const args=['Scoring',start,packs,settings,seed,'half-year-v6']
     const preview=saves.create(...args)
     assert.equal(preview.scoringPolicy,'club-goals-v5')
     const v4={...copy(preview),scoringPolicy:'club-goals-v4'}

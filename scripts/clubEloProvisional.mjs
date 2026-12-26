@@ -39,10 +39,10 @@ try{
     clubEngine.validate(JSON.parse(JSON.stringify(advanced)),start,settings)
     console.log('January start, Greek leagues + UEFA, July 2:',seed,'Kalamata',elo,'rank',rank)
   }
-  for(const policy of [undefined,'half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5',currentEloPolicy]){
+  for(const policy of [undefined,'half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6',currentEloPolicy]){
     const save=createSave('Backup QA',start,packs,settings,1,policy)
     validate(save)
-    assert.equal(playableClubSave(save),policy===currentEloPolicy)
+    assert.equal(playableClubSave(save),policy===currentEloPolicy||policy==='half-year-v6')
   }
-  console.log('Old snapshots valid for backup; new policy solely playable')
+  console.log('Old snapshots valid for backup; v6 and v7 playable')
 }finally{await server.close()}
