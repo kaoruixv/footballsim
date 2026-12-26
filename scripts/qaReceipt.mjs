@@ -1,22 +1,24 @@
 // A receipt belongs to an exact checkout, toolchain, settings and dist tree.
 // No previous-generation summaries (without an identity/artifact hash) count.
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,readdirSync,statSync,existsSync,copyFileSync,realpathSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync,statSync,existsSync,copyFileSync,realpathSync,renameSync,readlinkSync} from 'node:fs';
 import {join,resolve,dirname,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {hostname} from 'node:os';
-import {pathToFileURL} from 'node:url';
+import {plan} from './qaPlan.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const fileHash=path=>existsSync(path)?sha(readFileSync(path)):null;
-export function treeHash(root){
+export function treeHash(root,modules=false){
   if(!existsSync(root)||!statSync(root).isDirectory())return null;
   const hash=createHash('sha256');
   function visit(dir,prefix=''){
     for(const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
+      if(modules&&!prefix&&entry.name.startsWith('.vite'))continue;
       const path=join(dir,entry.name),relative=prefix+entry.name;
       if(entry.isDirectory())visit(path,relative+'/');
       else if(entry.isFile())hash.update(JSON.stringify([relative,fileHash(path)])+'\n');
+      else if(modules&&entry.isSymbolicLink())hash.update(JSON.stringify([relative,readlinkSync(path),fileHash(path)]));
       else throw Error('Unsupported artifact entry: '+path);
     }
   }
@@ -27,44 +29,64 @@ function executable(path){
   const actual=realpathSync(path),s=statSync(actual);
   return {actual,size:s.size,mtime:s.mtimeMs,sha:fileHash(actual)};
 }
-function identity(candidate){
-  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(VITE_|NODE_OPTIONS$|NODE_ENV$|TZ$|CI$|CHECK_PERFORMANCE$|ALL_SEEDS$|SEED$|THROUGH$|END_YEAR$|SHARD(S)?$|QUAL_ONLY$|MATCH_MODEL$|BASELINE_DIST$|BENCH_ROOT$)/.test(k)).sort(([a],[b])=>a.localeCompare(b)));
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+export function identity(){
+  if(git('status','--porcelain'))throw Error('QA requires a clean worktree');
+  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>
+    /^(VITE_|npm_config_|PLAYWRIGHT_|CHROME_|NODE_|TZ$|LANG$|LC_|CI$|CHECK_PERFORMANCE$|ALL_SEEDS$|SEED$|THROUGH$|START_YEAR$|END_YEAR$|SHARD(S)?$|QUAL_ONLY$|MATCH_MODEL$|BASELINE_DIST$|BENCH_ROOT$|.*_QA_PORT$)/i.test(k)
+  ).sort().map(([k,v])=>[k,sha(v)]));
   const playwright=realpathSync(process.env.PLAYWRIGHT_MODULE);
   const chrome=realpathSync(process.env.CHROME_BIN);
-  return JSON.stringify({schema:1,candidate,cwd:realpathSync('.'),host:hostname(),platform:process.platform,arch:process.arch,
-    node:process.version,npm:execFileSync('npm',['--version'],{encoding:'utf8'}).trim(),
-    lock:fileHash('package-lock.json'),installedLock:fileHash('node_modules/.package-lock.json'),
-    playwright:executable(playwright),playwrightPackage:fileHash(join(dirname(playwright),'package.json')),
+  const packageRoot=dirname(playwright);
+  return {schema:2,candidate:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),
+    cwd:realpathSync('.'),host:hostname(),platform:process.platform,arch:process.arch,
+    node:process.version,nodeBinary:executable(process.execPath),npm:execFileSync('npm',['--version'],{encoding:'utf8'}).trim(),
+    lock:fileHash('package-lock.json'),modules:treeHash('node_modules',true),
+    playwright:executable(playwright),playwrightPackage:existsSync(join(packageRoot,'package.json'))?treeHash(packageRoot,true):null,
     chrome:executable(chrome),chromeBundle:fileHash(join(dirname(chrome),'../Info.plist')),
-    baseline:env.BASELINE_DIST?treeHash(resolve(env.BASELINE_DIST)):null,env},null,2)+'\n';
+    baseline:process.env.BASELINE_DIST?treeHash(resolve(process.env.BASELINE_DIST)):null,env,
+    settings:['.env','.env.local','.env.production','.env.production.local','.npmrc'].map(fileHash),plan};
 }
-function read(path){try{return readFileSync(path,'utf8')}catch(e){if(e.code==='ENOENT')return null;throw e}}
-export function reuse(logs,name){
-  if(!/^[a-zA-Z0-9-]+$/.test(name))throw Error('Invalid gate name');
-  const id=read(join(logs,'identity.json')),artifact=read(join(logs,'dist.sha256'));
-  if(!id||!artifact||artifact.trim()==='missing')return null;
-  const root=dirname(logs);
-  const receipts=readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()&&e.name.startsWith('browser-')&&e.name!==basename(logs))
-    .map(e=>join(root,e.name)).sort((a,b)=>statSync(join(b)).mtimeMs-statSync(join(a)).mtimeMs);
-  for(const prior of receipts){
-    if(read(join(prior,'identity.json'))!==id||read(join(prior,'dist.sha256'))!==artifact)continue;
-    const result=(read(join(prior,'summary.txt'))??'').split('\n').filter(s=>s==='PASS '+name||s==='FAIL '+name).at(-1);
-    if(!result)continue;
-    // Never mask a newer failed assertion with an older success.
-    if(result!=='PASS '+name||!existsSync(join(prior,name+'.log')))return null;
-    copyFileSync(join(prior,name+'.log'),join(logs,name+'.log'));
-    return prior;
+export function save(path,value){
+  writeFileSync(path+'.tmp',JSON.stringify(value,null,2)+'\n');
+  renameSync(path+'.tmp',path);
+}
+export function load(path){
+  try{return JSON.parse(readFileSync(path,'utf8'))}
+  catch(e){if(e.code==='ENOENT'||e instanceof SyntaxError)return null;throw e}
+}
+export function classify(log){
+  if(/AssertionError|ERR_ASSERTION/.test(log))return 'assertion';
+  if(/\b(EPERM|EACCES|EADDRINUSE|ENOENT|ENOSPC|ENOMEM|EMFILE|ERR_MODULE_NOT_FOUND)\b|browserType\.launch:|executable doesn't exist/i.test(log))return 'environment';
+  return 'test';
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export function result(dir,name,status,extra={}){
+  return {status,log:name+'.log',sha256:fileHash(join(dir,name+'.log')),...extra};
+}
+function valid(dir,name,check){
+  return check?.status==='pass'&&check.exit===0&&check.log===name+'.log'&&
+    !!check.sha256&&check.sha256===fileHash(join(dir,check.log));
+}
+// One authoritative pointer per check. Never scan past a failure or interruption.
+export function reuse(dir,receipt,name,source){
+  if(!plan.some(([id])=>id===name))throw Error('Unknown check');
+  if(!receipt.artifact||!/^browser-[a-zA-Z0-9]+$/.test(source??''))return null;
+  const prior=join(dirname(dir),source);
+  const previous=load(join(prior,'receipt.json'));
+  const check=previous?.checks?.[name];
+  if(!same(previous?.identity,receipt.identity)||previous.artifact!==receipt.artifact||
+     previous.state==='invalid'||!valid(prior,name,check))return null;
+  copyFileSync(join(prior,check.log),join(dir,check.log));
+  return {...check,reusedFrom:source};
+}
+export function verify(dir,index,current,artifact){
+  const receipt=load(join(dir,'receipt.json'));
+  if(!artifact||!same(receipt?.identity,current)||receipt.artifact!==artifact||
+    receipt.state!=='passed'||index?.latest!==basename(dir)||Object.keys(receipt.checks).length!==plan.length)
+    throw Error('Incomplete, failing or stale QA evidence');
+  for(const [name] of plan){
+    if(index.sources[name]!==basename(dir)||!valid(dir,name,receipt.checks[name]))
+      throw Error('Missing or invalid evidence for '+name);
   }
-  return null;
-}
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
-  const [command,logs,arg]=process.argv.slice(2);
-  if(command==='init')writeFileSync(join(logs,'identity.json'),identity(arg));
-  else if(command==='artifact')writeFileSync(join(logs,'dist.sha256'),(treeHash('dist')??'missing')+'\n');
-  else if(command==='verify'){
-    if(read(join(logs,'dist.sha256'))!==(treeHash('dist')??'missing')+'\n'||read(join(logs,'identity.json'))!==identity(arg))process.exitCode=1;
-  }else if(command==='reuse'){
-    const prior=reuse(logs,arg);
-    if(prior)console.log(prior);else process.exitCode=1;
-  }else throw Error('Unknown receipt command');
 }
