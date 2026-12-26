@@ -90,8 +90,10 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
   return [...keys].sort();
 }
 
-// Preserve the full-pyramid policy for prior rating generations.
-const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||t.eloPolicy===currentEloPolicy);
+// Unmarked 1.3.1 previews and R4 v1–3 used the full pyramid even with v6 Elo.
+// Keep that field on begin, including after branching a saved preview.
+const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||
+  (t.eloPolicy===currentEloPolicy&&t.scoringPolicy==='club-goals-v4'));
 
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.

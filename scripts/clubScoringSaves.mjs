@@ -70,6 +70,7 @@ try{
       const t=saves.change(saves.branch(copy(initial),'New branch'),begin)
       const base=state(t)
       assert.equal(base.options.scoringPolicy,policy)
+      assert.equal(base.options.domesticPolicy,policy==='club-goals-v4'?'selective-v3':'background-v1')
       assert.equal(homeEdge(base.options),!policy?60:policy===v1.scoringPolicy?40:45)
       assert.equal(base.version.includes(policy??'club-goals-'),!!policy)
       assert.equal(base.version,versionFor(base.options))

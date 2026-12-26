@@ -300,7 +300,11 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         const confirmed=!!native?.promoted?.includes(club)||safe&&rank.worst<=n
         put(club,{label:'P',title:entrants.has(club)?'Promotion':'Automatic promotion',kind:'up',provisional:!confirmed})
       }else if(route.combined){
-        const end={runners:2,regionalTie:1,bestEight:6,cross:5,national:11}[route.combined]
+        // Show rank-based comparisons only. Dutch period winners and champion-only
+        // routes depend on the actual draw or champion, not a fixed rank cutoff.
+        const end={runners:2,regionalTie:1,bestEight:6,cross:5,national:11,
+          scotland:1,poland:2,swiss:3,hungary:1,latvia:2,portugal:4,
+          dutch:0,moldova:2,estonia:2,champions:0}[route.combined]
         if(i<end&&!ties.length)put(club,{label:'PO',title:'Regional playoff comparison',kind:'comparison',provisional:true})
       }else if(i<n+places&&!route.periods&&(!native?.complete||route.challenge||route.challenges||route.includeIncumbent)){
         const confirmed=safe&&!route.automaticGap&&eligible.length===e.table!.length&&rank.best>n&&rank.worst<=n+places

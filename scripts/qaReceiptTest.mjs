@@ -30,7 +30,7 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,43);
+  assert.equal(Object.keys(receipt.checks).length,56);
   save(file,receipt);
   verify(dir,index,identity,artifact);
   assert.throws(()=>reuse(next,receipt,'../bad',index.latest));

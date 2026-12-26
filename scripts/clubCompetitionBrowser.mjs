@@ -22,7 +22,7 @@ try{
       await p.getByRole('navigation',{name:'Game mode'}).getByRole('button',{name:'Clubs',exact:true}).click()
       for(const code of ['ENG.2','ENG.EFL','ROU.1','UEFA.cl']){
         await p.getByLabel('Search competitions').fill(code)
-        await click(new RegExp('^Add '+code+' '))
+        await click(code==='UEFA.cl'?/^Add UEFA bundle /:new RegExp('^Add '+code+' '))
       }
       await click('Create club timeline')
       await saved(1)
