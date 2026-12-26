@@ -3291,6 +3291,20 @@ export function createTournament(
       }
     }
     zone.withdrawnIds = enforced.filter(d=>d.afterMatches===undefined && !d.round && d.phase==='WITHDRAWN').map(d=>resolveHistoricalId(d.team,nations) ?? d.team);
+    if (type==='WORLD_CUP' && year===2010 && zone.confederation==='AFC' &&
+        zone.zoneStageType==='REGIONAL_PATH' && drawMode!=='HISTORICAL_DRAW') {
+      // Guam and Bhutan can meet in a fresh draw. Separate the two withdrawals
+      // before stamping removes them, retaining all 19 winner slots and the RNG stream.
+      const withdrawn=new Set(zone.withdrawnIds);
+      const empty=zone.groups.find(g=>g.nationIds.length===2 && g.nationIds.every(id=>withdrawn.has(id)));
+      if (empty) {
+        const pair=zone.groups.find(g=>g.nationIds.length===2 && g.nationIds.every(id=>!withdrawn.has(id)));
+        if (!pair) throw new Error('No available AFC preliminary tie for separate byes');
+        [empty.nationIds[1],pair.nationIds[1]]=[pair.nationIds[1],empty.nationIds[1]];
+        empty.matches=[];
+        pair.matches=[];
+      }
+    }
     zone.finalsExcludedIds = enforced.filter(d=>d.phase==='FINALS_EXCLUSION').map(d=>d.team);
     if (type==='EUROS' && year===1992 && drawMode==='HISTORICAL_DRAW') {
       for (const group of zone.groups) group.directSlots = 1;

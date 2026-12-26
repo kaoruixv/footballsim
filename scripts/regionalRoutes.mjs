@@ -15,7 +15,56 @@ const fields = {
   ASIAN_CUP:{AFC:{2019:[12,39,10,6,24],2023:[12,40,4,24]}},
 }
 
+// A fresh opening could put both withdrawals in one tie. Keep the same
+// random stream as the unrestricted draw so a repair cannot reroll other ties.
+function checkAfc2010Withdrawals(engine,createState){
+  const original=Math.random
+  let seed=1
+  Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  try{
+    const {nations}=createState(2010)
+    function opening(mode,initial,force=[]){
+      seed=initial
+      const t=engine.createTournament(2010,'WORLD_CUP',nations,'AUTO',undefined,true,undefined,[],35,
+        'ERA_AUTO',mode,[],[],'ERA_DEFAULT',false,false,false,force.map(id=>'WORLD_CUP/2010/'+id))
+      return t.qualificationZones.find(z=>z.confederation==='AFC')
+    }
+    const byes=z=>z.groups.filter(g=>g.nationIds.length===1)
+    assert.deepEqual(byes(opening('HISTORICAL_DRAW',1)).map(g=>g.nationIds[0]),['kuwait','indonesia'])
+    for(const [mode,initial] of [['SEEDED_POTS',4],['HISTORICAL_POTS',43]]){
+      const unrestricted=opening(mode,initial,['guam','bhutan'])
+      const afterDraw=seed
+      const clash=unrestricted.groups.find(g=>g.nationIds.includes('guam')&&g.nationIds.includes('bhutan'))
+      assert(clash,mode+' must exercise the double withdrawal')
+      const one=opening(mode,initial,['guam'])
+      assert.deepEqual(byes(one).map(g=>g.nationIds),[['guam']])
+      const zone=opening(mode,initial)
+      assert.equal(seed,afterDraw)
+      assert.equal(zone.groups.length,19)
+      assert.equal(byes(zone).length,2)
+      assert.deepEqual(byes(zone).flatMap(g=>g.withdrawnIds).sort(),['bhutan','guam'])
+      const active=zone.groups.flatMap(g=>g.nationIds)
+      assert.equal(active.length,36)
+      assert.deepEqual(new Set(active),new Set(unrestricted.groups.flatMap(g=>g.nationIds).filter(id=>!clash.nationIds.includes(id))))
+      for(const [i,g] of zone.groups.entries()){
+        assert.equal(g.matches.length,g.nationIds.length===1?0:2)
+        if(g.matches.length) assert.deepEqual(g.nationIds,unrestricted.groups[i].nationIds)
+        for(const m of g.matches) Object.assign(m,{played:true,homeScore:+(m.homeId===g.nationIds[0]),awayScore:+(m.awayId===g.nationIds[0])})
+      }
+      const expected=[...zone.byeTeamIds,...zone.groups.map(g=>g.nationIds[0])]
+      for(const recorded of [true,false]){
+        const next=engine.advanceQualificationZoneRound({...zone,historicalDraws:{2:recorded}},nations,2010,'WORLD_CUP')
+        const entrants=next.groups.flatMap(g=>g.nationIds)
+        assert.equal(entrants.length,8)
+        assert.equal(next.byeTeamIds.length,16)
+        assert.deepEqual([...entrants,...next.byeTeamIds].sort(),[...expected].sort())
+      }
+    }
+  }finally{Math.random=original}
+}
+
 export function checkRegionalRoutes(engine,createState,specs){
+  checkAfc2010Withdrawals(engine,createState)
   let paths=0
   for(const {competition:type,year,zones} of specs){
     for(const spec of zones){
