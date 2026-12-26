@@ -1,6 +1,14 @@
 # R2 opening fixtures
 
-Local branch codex/140-fixtures. Base cca00f3146dbb46dd776ba52b214e20acf8ec050 (same 1.3.1 simulation as 4b94f763 and R1/R3). Initial implementation 343500dca650f880c625473eedb0a22da47ec369. Follow-up 9768017bda76a4e1b43b391476483c18e36e65e5 based on 47c0279222a429c7d8d8acd52af99990a62beb91. Partial coverage. No version change, merge, push or deployment.
+Local branch codex/140-fixtures. Base cca00f3146dbb46dd776ba52b214e20acf8ec050 (same 1.3.1 simulation as 4b94f763 and R1/R3). Initial implementation 343500dca650f880c625473eedb0a22da47ec369. Follow-up 9768017bda76a4e1b43b391476483c18e36e65e5 based on 47c0279222a429c7d8d8acd52af99990a62beb91. These commits document the imported-data baseline.
+
+## Simulation coverage
+
+New R2 games retain published pairings, individual dates and historical results. The existing domestic and UEFA rules generate other pairings as entrants become known. Regular league rounds target Saturdays, with Wednesday slots in denser calendars. The shared calendar applies its competition windows, configured pauses, international windows for top divisions and club conflict checks. The fixture card labels the schedule source separately from the result after simulation.
+
+For leagues with only mid-season membership, the engine generates the future part of its season template. Opening points and rank-dependent awards remain unknown. Malta can play its independent closing period. Older simulations keep the policy saved at creation.
+
+Run `node scripts/clubOpeningFixtures.mjs --catalogue` to validate the [coverage ledger](R2-COVERAGE.csv). It includes all domestic entries and the Champions League, Europa League and Conference League at both anchors. The existing columns describe imports. The generated and sourced columns count future pairings in the opening editions of a seed-42 shared-calendar simulation through the end of those seasons. Calendar dates and later draws can depend on simulated results. Archive-only rows have no supported format. Deferred rows are the January Community Shield, German Supercup and Scottish League Cup, whose opening editions have no remaining matches.
 
 ## Snapshot audit
 
@@ -49,7 +57,7 @@ Numbers are additional dated slots, including provisional round days. A dash mea
 | Individual dates | 1,318 | 1,157 |
 | Provisional slots | 2,386 | 3,031 |
 
-[Domestic coverage](R2-COVERAGE.csv) lists every league and domestic cup entry from the two catalogues, including generated cup templates. Regenerate the rows as JSON with `node scripts/clubOpeningFixtures.mjs --coverage` and select lines beginning with `{"start"`. The draw column counts ties. Dates count individual games. Results count existing records, including non-counting matches.
+The draw column counts ties. Dates count individual games. Results include non-counting matches. The table above summarizes domestic imports.
 
 The follow-up adds 3,294 slots and upgrades 142 existing dates in Spain and France. The Portugal and Czech batch adds another 168 slots. Portugal has 29 individual dates through round 19 and 135 second-half round slots. The Czech quarterfinal draw supplies four pairings with provisional dates. Simultaneous Premier League finales upgrade ten existing dates at each anchor. Across 7,892 slots, 2,475 carry individual dates and 5,417 use provisional slots. Of 542 entries across both anchors, 38 league and 12 cup entries have dated imports, July ENG.EFL has a draw only, and 386 league and 105 cup entries have no imported schedule. The report measures database coverage. It cannot establish when each missing schedule was published.
 
@@ -71,7 +79,7 @@ Another published pairing, Levante–Villarreal, had been [postponed](https://rf
 
 Load new packs through ClubDatabase.load. Direct reads of raw C0.18 files exercise legacy behavior. Existing saves and missing background packs for old previews stay on their original data. The optional fixtureRevision identifies the opening overlay. R3 should keep the directed league quota shared by results, scheduled games and any postponed pairing. R7 can read publishedPairing, publishedDate, historicalUnknown and seededClub on fixtures. Use source for the outcome independently. A published pairing can have a simulated score. The date lookup includes stage and domestic league round to distinguish playoffs and repeated visits. Keep the split start after the final regular fixture. The published UEFA window takes priority over the rest target when both clubs are free, with a warning for short rest. R7 browser selectors at 888c1990 are separate.
 
-R1 integration should add node scripts/clubOpeningFixtures.mjs to its QA plan. This branch does not own that runner. R2 still needs more dated releases, TV amendments and historical results for competitions outside the table. Existing simulation fallbacks remain active where the snapshot has no schedule. This does not establish that every such schedule was unpublished. Custom combined dates between anchors suppress unknown scores rather than loading later outcomes. Older rounds of the newly covered cups are not reconstructed.
+Custom combined dates between anchors suppress unknown scores. Older rounds of the newly covered cups are not reconstructed.
 
 ## Verification
 

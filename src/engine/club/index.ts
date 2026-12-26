@@ -47,6 +47,7 @@ export function versionFor(options: Options) {
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
   check(options.domesticPolicy===undefined||options.domesticPolicy==='background-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.fixturePolicy===undefined||options.fixturePolicy==='future-template-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid fixture policy')
   const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -332,6 +333,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
+  if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v1'))
+    options={fixturePolicy:'future-template-v1',...options}
   // Moderate short-term match variance for the new policy; persisted with the save.
   if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&

@@ -14,6 +14,10 @@ export function fixtureStatus(f:Fixture){
   if(f.historicalUnknown)return f.publishedDate?'Published fixture · result unknown':
     f.publishedPairing?'Published pairing · result unknown':'Historical fixture unknown'
   if(!f.counts)return 'Annulled'
+  if(f.source==='simulated'||f.source==='edited'){
+    const pairing=f.publishedDate?'published fixture':f.publishedPairing?'published pairing · provisional date':'generated fixture'
+    return f.source+' result · '+pairing
+  }
   if(f.source!=='scheduled')return f.source
   return f.publishedDate?'Published fixture':f.publishedPairing?'Published pairing · provisional date':'Simulation schedule'
 }

@@ -77,7 +77,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       rank:featured.indexOf(entry.competition)<0?featured.length:featured.indexOf(entry.competition),
       ...entry,
       playable:hasFormat(entry.competition,anchor),
-      deferred:opensLater(anchor,entry.season,entry.results,entry.competition),
+      partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     })).sort((a,b)=>a.rank-b.rank || Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
       || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
   },[data,anchor,combined]);
@@ -198,7 +198,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             const id=e.competition;
             const active=!!settings[id];
             const association=associations[id.split('.')[0]];
-            const status=!e.playable?'Records only':e.deferred?'Starts next season':'';
+            const status=!e.playable?'Records only':e.partial?(e.tier?'Projected fixtures':'Starts next season'):'';
             return <button key={id} type="button" aria-pressed={active}
               aria-label={(active?'Remove ':'Add ')+id+' '+e.title+' · '+association+(e.club?' · '+e.club.name:'')+(status?' · '+status:'')}
               title={e.status==='generated'?coverage(e):e.results+' results · '+coverage(e)}
@@ -255,7 +255,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </button>
         </div>
         <div className="setup-notes">
-          {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
+          {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Linked divisions and domestic cups run in the background.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
