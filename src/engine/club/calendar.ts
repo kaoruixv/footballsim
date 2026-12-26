@@ -137,6 +137,22 @@ export class Calendar {
       }
       if(fallback && i>=(preferred?2:this.phaseDays.has(fallback)?9:4)) break
     }
+    // A fixed domestic fixture can consume the entire standard window.
+    // Only rescue an otherwise impossible projected qualifier: keep all
+    // existing bookings, the previous-leg floor and the two-day rest minimum.
+    // The shared qualifying round spans at most four days before its nominal
+    // date (e.g. Monday instead of Thursday for the Europa League).
+    if(!fallback && qualifying && !delay && !window?.length) {
+      for(const offset of [-3,-4]) {
+        const d=day(date,offset), before=day(d,-1), after=day(d,1)
+        if(d<floor || d>=end || busy(d)||busy(before)||busy(after)) continue
+        if(breaks?.some(([a,b])=>d>=a&&d<=b)) continue
+        if(venue && [d,before,after].some(v=>this.grounds.has(v+'/'+venue))) continue
+        if(!busy(day(d,-2))&&!busy(day(d,2))) {fallback=d;break}
+        if(!fallback) fallback=d
+      }
+      if(fallback) warning(e,'Projected qualifying fixture brought forward due to fixed calendar congestion.')
+    }
     check(fallback,'No compatible date within '+(qualifying?'qualifying window ':'season ')+key)
     if(busy(day(fallback,-2))||busy(day(fallback,2))) warning(e,'Congestion reduced the target three-day gap between games.')
     return accept(fallback)

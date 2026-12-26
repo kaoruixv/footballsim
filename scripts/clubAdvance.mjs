@@ -147,6 +147,25 @@ try{
       assert.throws(()=>run(t,first),/already advanced/)
       console.log(start,t.date,elapsed,'ms',Math.round(process.memoryUsage().rss/1048576),'MiB',access.entrants,'entries',season.checked,'moves')
       if(year===2027){
+        // Regression: v8's January seed 19 produces an EL playoff whose
+        // standard return-leg window is blocked by real domestic dates.
+        if(policy==='half-year-v8'&&selective&&seed===19&&start==='2026-01-01'){
+          const el=s.editions.find(e=>e.competition==='UEFA.el'&&e.season==='2026-27')
+          const match=el.fixtures.find(m=>m.id==='PO::2:774e170cd2d513145bf5:da00341249a5e0f02b21')
+          assert(match,'Expected playoff return leg')
+          assert.equal(match.date,'2026-08-24')
+          const clubs=[match.home,match.away]
+          const fixtures=s.editions.flatMap(e=>e.fixtures)
+          const firstLeg=el.fixtures.find(m=>m.stage==='PO'&&m.tie===match.tie&&m.leg===1)
+          assert(firstLeg&&firstLeg.date<match.date)
+          for(const g of fixtures){
+            if(g===match||!clubs.some(c=>g.home===c||g.away===c))continue
+            assert(Math.abs(Date.parse(g.date)-Date.parse(match.date))>=2*86400000,JSON.stringify(g))
+          }
+          for(const d of ['2026-08-26','2026-08-30']){
+            assert(s.packs.some(p=>p.scheduled?.some(g=>g.date===d&&(g.home===match.away||g.away===match.away))),d)
+          }
+        }
         const copy=JSON.parse(JSON.stringify(saves.storageCopy(t)))
         saves.validate(copy)
         t=copy
