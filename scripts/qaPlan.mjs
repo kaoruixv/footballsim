@@ -8,6 +8,7 @@ export const plan = [
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
   ["club-federations", "node", "scripts/clubFederations.mjs"],
+  ["club-federation-followup", "node", "scripts/clubFederationFollowup.mjs"],
   ["clubLeagueBrowser", "node", "scripts/clubLeagueBrowser.mjs"],
   ["clubLauncherBrowser", "node", "scripts/clubLauncherBrowser.mjs"],
   ["clubUiBrowser", "node", "scripts/clubUiBrowser.mjs"],

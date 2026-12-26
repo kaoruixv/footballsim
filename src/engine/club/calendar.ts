@@ -38,7 +38,7 @@ export class Calendar {
   readonly clubs: Record<string, Club> = {}
   readonly editions: Edition[] = []
   private readonly opening=new Map<string,{date:string;exact:boolean}>()
-  private readonly publishedTies=new Set<string>()
+  private readonly publishedTies=new Map<string,string[][]>()
   private readonly fixtureIds = new Map<string,Set<string>>()
   private readonly booked = new DateMembership()
   private readonly fixed = new DateMembership()
@@ -91,6 +91,19 @@ export class Calendar {
     const breaks=this.regulation(e.competition,e.season)?.breaks
     const busy=(d:string)=>this.fixed.has(d,home)||this.fixed.has(d,away)||
       this.booked.has(d,home)||this.booked.has(d,away)
+    // When a published window conflicts with the rest target, preserve
+    // the announced days rather than importing a later postponement.
+    const window=qualifying&&!delay&&plan.tie?this.publishedTies.get(editionKey(e)+'/'+plan.tie)?.[(plan.leg??1)-1]:undefined
+    if(window?.length){
+      const available=window.filter(d=>d>=floor&&!busy(d)&&(!venue||!this.grounds.has(d+'/'+venue)))
+      const rest=(d:string)=>busy(day(d,-1))||busy(day(d,1))?1:busy(day(d,-2))||busy(day(d,2))?2:3
+      const best=available.sort((a,b)=>rest(b)-rest(a))[0]
+      if(best){
+        if(rest(best)<3)warning(e,'Short rest between published fixtures in a qualifying window.')
+        return accept(best)
+      }
+      warning(e,'No free day in the published window. Qualifying date projected outside it.')
+    }
     // Try nearby alternatives in both directions. A domestic knockout
     // may move across the weekend, a qualifier must stay in its own week.
     // A generated domestic final has no next round to displace. Check
@@ -176,7 +189,10 @@ export class Calendar {
       }
       const prefix=p.competition+'/'+p.season+'/'
       if(p.fixtureRevision&&p.start==='2026-07-01') for(const tie of p.ties??[]){
-        if(!Array.isArray(tie))this.publishedTies.add(prefix+(tie as {id:string}).id)
+        if(!Array.isArray(tie)) {
+          const {id,round}=tie as {id:string;round:number}
+          this.publishedTies.set(prefix+id,p.legWindows?.slice(2*round-2,2*round)??[])
+        }
       }
       const provisional=new Set(p.opening?.provisional)
       for (const g of p.scheduled ?? []) {
@@ -185,7 +201,7 @@ export class Calendar {
           const stage=p.tier||p.competition.startsWith('UEFA.')?'league':
             p.competition==='ENG.FA'?'R3':p.competition==='ENG.EFL'||p.competition==='ESP.Supercup'?'SF':
             p.competition.endsWith('.Cup')?'round-1':'final'
-          this.opening.set(prefix+stage+'/'+pair,{date:g.date,exact:!provisional.has(pair)})
+          this.opening.set(prefix+stage+'/'+pair+(p.tier?'/'+g.round:''),{date:g.date,exact:!provisional.has(pair)})
         }
         check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
       }
@@ -241,7 +257,8 @@ export class Calendar {
     check(!ids.has(id),'Duplicate match '+key)
     ids.add(id)
     // A playoff can repeat a league pairing, even at the same ground.
-    const publication=!plan.score&&this.opening.get(edition+'/'+stage+'/'+home+'/'+away)
+    const publication=!plan.score&&this.opening.get(edition+'/'+stage+'/'+home+'/'+away+
+      (stage==='league'&&!e.competition.startsWith('UEFA.')?'/'+plan.round:''))
     const publishedTie=plan.tie&&this.publishedTies.has(edition+'/'+plan.tie)
     const seedSide=publishedTie&&plan.tie?openingSeed(plan.tie):undefined
     if(publication){

@@ -156,6 +156,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       split.positions.every((g,i)=>g.length===split.sizes[i] && g.every(r=>Number.isInteger(r)&&r>=1&&r<=ids.length)) &&
       new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
     if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,'league',e.table)
+    const splitAfter=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,cutoff):cutoff
     let offset = 0
     e.splits = []
     e.table = split.sizes.flatMap((size, i) => {
@@ -166,7 +167,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       const legs = Array.isArray(split.legs) ? split.legs[i] : split.legs
       const policy = Array.isArray(split.carry) ? split.carry[i] : split.carry
       check(Number.isInteger(legs) && legs >= 0 && !!policy, 'Invalid split group')
-      const splitStart=day(cutoff,split.chanceLiga?6:4)
+      const splitStart=day(splitAfter,split.chanceLiga?6:4)
       if (split.knockout === i) {
         check(size === 4, 'Expected four clubs in placement bracket')
         const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
@@ -604,6 +605,15 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     const stage = field.length === 2 ? 'final' : 'round-' + (index + 1)
     if(published&&index===0){
       const winners=cal.round(e,stage,published,published[0].date,round.legs,round.neutral,round.directKicks)
+      if(!winners)return e
+      field=winners
+      continue
+    }
+    if(published&&p.competition==='BEL.Cup'&&index===1){
+      // The December draw fixed the semifinal bracket and home order.
+      // Only windows (3–5 and 10–12 February) are used for these slots.
+      const games=[{home:field[0],away:field[1]},{home:field[2],away:field[3]}]
+      const winners=cal.round(e,stage,games,'2026-02-03',round.legs,round.neutral,round.directKicks)
       if(!winners)return e
       field=winners
       continue

@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const originalFetch=globalThis.fetch
 try {
- const {ClubDatabase,validatePack}=await server.ssrLoadModule('/src/club/database.ts')
+ const {ClubDatabase,validatePack,generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
  const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
  const {fixtureStatus}=await server.ssrLoadModule('/src/club/ClubMatch.tsx')
  for(const start of ['2026-01-01','2026-07-01']){
@@ -14,7 +14,8 @@ try {
   globalThis.fetch=async url=>new Response(await read(url.split(start+'/')[1]),{headers:{'content-type':'application/json'}})
   const db=new ClubDatabase()
   const codes=(await readdir(new URL('core/',root))).filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5))
-  codes.push(...(jan?['GER.Cup','NED.Cup','ESP.Supercup']:['GER.Supercup','ENG.Shield']))
+  const templates=generatedEntries(start)
+  for(const e of templates)if(!codes.includes(e.competition))codes.push(e.competition)
   const settings=Object.fromEntries(codes.map(c=>[c,'background']))
   const packs=await db.load(start,settings)
   const legacy=await db.load(start,settings,undefined,false)
@@ -22,6 +23,19 @@ try {
   assert.deepEqual(award.map(r=>[r.date,r.hg,r.ag]),jan?[['2025-12-05',0,3]]:[])
   assert.deepEqual(packs.flatMap(p=>p.results).filter(r=>!award.includes(r)),legacy.flatMap(p=>p.results))
   assert.equal(packs.flatMap(p=>p.results).length,jan?12072:3546)
+  const domestic=packs.filter(p=>!p.competition.startsWith('UEFA.'))
+  const coverage=domestic.map(p=>{
+    const slots=p.scheduled?.length??0
+    const provisional=p.opening?.provisional.length??0
+    return {start,competition:p.competition,season:p.season,type:p.tier?'league':'cup',
+      results:p.results.length,individual:slots-provisional,provisional,
+      postponed:p.opening?.postponed?1:0,draw:p.ties?.length??0,
+      coverage:p.opening?'release':p.ties?.length?'draw-only':'no imported schedule'}
+  })
+  if(process.argv.includes('--coverage'))for(const row of coverage)console.log(JSON.stringify(row))
+  assert.equal(coverage.filter(r=>r.type==='league'&&r.coverage==='release').length,jan?20:17)
+  assert.equal(coverage.reduce((n,r)=>n+r.individual,0),jan?1279:1147)
+  assert.equal(coverage.reduce((n,r)=>n+r.provisional,0),jan?2257:3041)
   const pick=p=>p.opening||p.ties||p.competition.startsWith('UEFA.')
   const selected=packs.filter(pick)
   const options={reserve:JSON.parse(await read('reserve.json')).clubs,historicalCutoff:start}
@@ -44,8 +58,16 @@ try {
      bookings.add(f.date+id)
     }
    }
-   if(p.opening&&p.tier)assert.equal(e.fixtures.length,Object.keys(p.clubs).length*(Object.keys(p.clubs).length-1))
-   if(p.opening&&!p.tier)for(const [h,a] of p.ties)assert(e.fixtures.some(f=>f.home===h&&f.away===a&&f.publishedDate))
+   if(p.opening&&p.tier){
+    const size=Object.keys(p.clubs).length
+    assert.equal(e.fixtures.length,size*(size-1)*(p.competition.startsWith('IRL.')?2:1))
+    const rounds=new Set()
+    for(const g of p.scheduled)for(const id of [g.home,g.away]){
+      assert(!rounds.has(g.round+id),p.competition+' duplicate club in round '+g.round)
+      rounds.add(g.round+id)
+    }
+   }
+   if(p.opening&&!p.tier)for(const [h,a] of p.ties)assert(e.fixtures.some(f=>f.home===h&&f.away===a&&f.publishedPairing&&!!f.publishedDate===(p.competition!=='POL.Cup')))
    if(!jan&&p.ties&&!p.opening)for(const f of e.fixtures)assert(f.publishedPairing&&!f.publishedDate)
   }
   if(jan){
@@ -80,6 +102,24 @@ try {
       assert(!f.publishedPairing&&f.date>end,e.competition+' '+f.stage+' '+f.date+' after '+end)
     }
   }
+  const ireland=edition('IRL.1')
+  const galway=ireland.fixtures.filter(f=>ireland.clubs[f.home].name==='Galway United FC'&&
+    ireland.clubs[f.away].name==='Shelbourne FC')
+  assert.deepEqual(galway.map(f=>f.date).sort(),jan?['2026-04-10','2026-08-28']:['2026-08-28','2026-09-25'])
+  if(jan){
+    const cup=season.editions.find(e=>e.competition==='BEL.Cup'&&e.season==='2025-26')
+    const winners=['Sporting Charleroi','FCV Dender EH','RSC Anderlecht','Royal Antwerp FC']
+      .map(name=>cup.fixtures.find(f=>f.stage==='round-1'&&cup.clubs[f.home].name===name).winner)
+    const semifinals=cup.fixtures.filter(f=>f.stage==='round-2'&&f.leg===1)
+    assert.equal(semifinals.length,2)
+    for(const i of [0,2]){
+      assert(semifinals.some(f=>f.home===winners[i]&&f.away===winners[i+1]))
+    }
+  }
+  const duplicate=structuredClone(selected.find(p=>p.competition==='IRL.1'))
+  const [first]=duplicate.scheduled
+  duplicate.scheduled.find(g=>g.round!==first.round&&(g.home===first.home||g.away===first.home)).round=first.round
+  assert.throws(()=>validatePack(duplicate,start,'IRL.1'),/Duplicate opening round/)
   const pl=selected.find(p=>p.competition==='ENG.1')
   for(const change of [{date:'2025-12-31'},{hg:1},{round:0}]){
    const bad=structuredClone(pl)
