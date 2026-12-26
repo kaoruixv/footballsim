@@ -1,0 +1,2701 @@
+{
+  "batches": [
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga",
+      "section": "Season stadium table (reference only)",
+      "competition": "ESP.1",
+      "clubs": {
+        "ecb2ac13ddf31c698687": {
+          "name": "Deportivo Alavés",
+          "association": "ESP",
+          "ground": {
+            "name": "Mendizorrotza",
+            "capacity": 19840,
+            "city": "Vitoria-Gasteiz"
+          }
+        },
+        "3684f39506774935461a": {
+          "name": "Athletic Club Bilbao",
+          "association": "ESP",
+          "ground": {
+            "name": "San Mamés",
+            "capacity": 53289,
+            "city": "Bilbao"
+          }
+        },
+        "6a675cadeaa74c5b9d8f": {
+          "name": "Atlético Madrid",
+          "association": "ESP",
+          "ground": {
+            "name": "Riyadh Air Metropolitano",
+            "capacity": 70692,
+            "city": "Madrid"
+          }
+        },
+        "46d7d20b77a55571276f": {
+          "name": "FC Barcelona",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadi Olímpic Lluís Companys",
+            "capacity": 55926,
+            "city": "Barcelona"
+          }
+        },
+        "5bec071c5f55f109c68f": {
+          "name": "RC Celta Vigo",
+          "association": "ESP",
+          "ground": {
+            "name": "Balaídos",
+            "capacity": 24870,
+            "city": "Vigo"
+          }
+        },
+        "f868e231a00adb291ab1": {
+          "name": "Elche CF",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadio Martínez Valero",
+            "capacity": 31388,
+            "city": "Elche"
+          }
+        },
+        "eb9354657a02fc205b6a": {
+          "name": "RCD Espanyol",
+          "association": "ESP",
+          "ground": {
+            "name": "RCDE Stadium",
+            "capacity": 37776,
+            "city": "Cornellà de Llobregat"
+          }
+        },
+        "5043ba3616e094f44d49": {
+          "name": "Getafe CF",
+          "association": "ESP",
+          "ground": {
+            "name": "Coliseum",
+            "capacity": 16500,
+            "city": "Getafe"
+          }
+        },
+        "de736bb4869bfbe14f20": {
+          "name": "Girona FC",
+          "association": "ESP",
+          "ground": {
+            "name": "Montilivi",
+            "capacity": 14624,
+            "city": "Girona"
+          }
+        },
+        "ad5ef26411b3c5b8978d": {
+          "name": "Levante UD",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadi Ciutat de València",
+            "capacity": 26354,
+            "city": "Valencia"
+          }
+        },
+        "e2dd7dc8f01da46fb55b": {
+          "name": "RCD Mallorca",
+          "association": "ESP",
+          "ground": {
+            "name": "Son Moix",
+            "capacity": 23142,
+            "city": "Palma"
+          }
+        },
+        "22f4f993992e74131e16": {
+          "name": "CA Osasuna",
+          "association": "ESP",
+          "ground": {
+            "name": "El Sadar",
+            "capacity": 23576,
+            "city": "Pamplona"
+          }
+        },
+        "7d9f3e3e4e939ee9c090": {
+          "name": "Real Oviedo",
+          "association": "ESP",
+          "ground": {
+            "name": "Carlos Tartiere",
+            "capacity": 30500,
+            "city": "Oviedo"
+          }
+        },
+        "d0526a0e5e78f5c686e7": {
+          "name": "Rayo Vallecano",
+          "association": "ESP",
+          "ground": {
+            "name": "Campo de Fútbol de Vallecas",
+            "capacity": 14708,
+            "city": "Madrid"
+          }
+        },
+        "366e1f7e040a459e874c": {
+          "name": "Real Betis",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadio Olímpico de la Cartuja",
+            "capacity": 70000,
+            "city": "Seville"
+          }
+        },
+        "b1f24496de7bb39c9391": {
+          "name": "Real Madrid",
+          "association": "ESP",
+          "ground": {
+            "name": "Santiago Bernabéu",
+            "capacity": 83186,
+            "city": "Madrid"
+          }
+        },
+        "3440edbc8bfa201e1d17": {
+          "name": "Real Sociedad",
+          "association": "ESP",
+          "ground": {
+            "name": "Reale Arena",
+            "capacity": 39313,
+            "city": "San Sebastián"
+          }
+        },
+        "528751c4aefa7f152fbf": {
+          "name": "Sevilla FC",
+          "association": "ESP",
+          "ground": {
+            "name": "Ramón Sánchez-Pizjuán",
+            "capacity": 43883,
+            "city": "Seville"
+          }
+        },
+        "3ff3f18dd33773fc3bc4": {
+          "name": "Valencia CF",
+          "association": "ESP",
+          "ground": {
+            "name": "Mestalla",
+            "capacity": 49430,
+            "city": "Valencia"
+          }
+        },
+        "b3ae10641b35f876253c": {
+          "name": "Villarreal CF",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadio de la Cerámica",
+            "capacity": 23008,
+            "city": "Villarreal"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+      "section": "Season stadium table (reference only)",
+      "competition": "ESP.1",
+      "clubs": {
+        "9e77542a9c52e5c1b3bc": {
+          "name": "RCD La Coruña",
+          "association": "ESP",
+          "ground": {
+            "name": "Estadio ABANCA-Riazor",
+            "capacity": 32660,
+            "city": "A Coruña"
+          }
+        },
+        "6152291dfd3ffc0ce679": {
+          "name": "Málaga CF",
+          "association": "ESP",
+          "ground": {
+            "name": "La Rosaleda",
+            "capacity": 30044,
+            "city": "Málaga"
+          }
+        },
+        "c63a0f49cba6687b89d9": {
+          "name": "Real Racing Santander",
+          "association": "ESP",
+          "ground": {
+            "name": "El Sardinero",
+            "capacity": 22308,
+            "city": "Santander"
+          }
+        },
+        "46d7d20b77a55571276f": {
+          "name": "FC Barcelona",
+          "association": "ESP",
+          "ground": {
+            "name": "Spotify Camp Nou",
+            "capacity": 62652,
+            "city": "Barcelona"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_A",
+      "section": "Season stadium table (reference only)",
+      "competition": "ITA.1",
+      "clubs": {
+        "5f049e6890b06b64b982": {
+          "name": "Atalanta Bergamo",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio di Bergamo",
+            "capacity": 23439,
+            "city": "Bergamo"
+          }
+        },
+        "764374e24d7b4c36b5b9": {
+          "name": "Bologna FC",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Renato Dall'Ara",
+            "capacity": 38279,
+            "city": "Bologna"
+          }
+        },
+        "b3fb77e14ce8c8b96c23": {
+          "name": "Cagliari Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Unipol Domus",
+            "capacity": 16416,
+            "city": "Cagliari"
+          }
+        },
+        "862895385b0544eecb6f": {
+          "name": "Como 1907",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Giuseppe Sinigaglia",
+            "capacity": 13602,
+            "city": "Como"
+          }
+        },
+        "4f9ae2a0f425254b8337": {
+          "name": "US Cremonese",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Giovanni Zini",
+            "capacity": 20641,
+            "city": "Cremona"
+          }
+        },
+        "08d3f134b0007ca3ed44": {
+          "name": "ACF Fiorentina",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Artemio Franchi",
+            "capacity": 43118,
+            "city": "Florence"
+          }
+        },
+        "482a51d1604f2b33cbfa": {
+          "name": "Genoa CFC",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Luigi Ferraris",
+            "capacity": 33205,
+            "city": "Genoa"
+          }
+        },
+        "af920a726bd2881fc9cf": {
+          "name": "Hellas Verona",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Marcantonio Bentegodi",
+            "capacity": 31713,
+            "city": "Verona"
+          }
+        },
+        "8d1c3ee898562cf9951f": {
+          "name": "Juventus",
+          "association": "ITA",
+          "ground": {
+            "name": "Allianz Stadium",
+            "capacity": 41507,
+            "city": "Turin"
+          }
+        },
+        "83ec789fa7d1fea23a3b": {
+          "name": "SS Lazio",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Olimpico",
+            "capacity": 70634,
+            "city": "Rome"
+          }
+        },
+        "4ef7a4385cdd73a1d7b1": {
+          "name": "AS Roma",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Olimpico",
+            "capacity": 70634,
+            "city": "Rome"
+          }
+        },
+        "0b34c5c66881e22114e8": {
+          "name": "US Lecce",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Via del Mare-Ettore Giardiniero",
+            "capacity": 30354,
+            "city": "Lecce"
+          }
+        },
+        "cb26d9cc41f4981f6d4f": {
+          "name": "SSC Napoli",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Diego Armando Maradona",
+            "capacity": 54732,
+            "city": "Naples"
+          }
+        },
+        "8a438a9e7ef8150c81ee": {
+          "name": "Parma Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Ennio Tardini",
+            "capacity": 22352,
+            "city": "Parma"
+          }
+        },
+        "54cd41ce54459cf653b6": {
+          "name": "AC Pisa",
+          "association": "ITA",
+          "ground": {
+            "name": "Cetilar Arena",
+            "capacity": 12508,
+            "city": "Pisa"
+          }
+        },
+        "6f2a6dbf84eadcb7c71f": {
+          "name": "US Sassuolo Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Mapei Stadium – Città del Tricolore",
+            "capacity": 21515
+          }
+        },
+        "7695299d3f517dbfecfe": {
+          "name": "Torino FC",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Olimpico Grande Torino",
+            "capacity": 28177,
+            "city": "Turin"
+          }
+        },
+        "994df4dd2e5ab7cc22b8": {
+          "name": "Udinese Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Bluenergy Stadium",
+            "capacity": 25132,
+            "city": "Udine"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Primeira_Liga",
+      "section": "Season stadium table (reference only)",
+      "competition": "POR.1",
+      "clubs": {
+        "787240797be8bd4ba54c": {
+          "name": "FC Alverca",
+          "association": "POR",
+          "ground": {
+            "name": "Complexo Desportivo FC Alverca",
+            "capacity": 6932,
+            "city": "Alverca do Ribatejo"
+          }
+        },
+        "cd1093f57152a5ebd28d": {
+          "name": "FC Arouca",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Municipal de Arouca",
+            "capacity": 5000,
+            "city": "Arouca"
+          }
+        },
+        "009a818245d67f358fc3": {
+          "name": "AVS Futebol",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio do Clube Desportivo das Aves",
+            "capacity": 6230,
+            "city": "Vila das Aves"
+          }
+        },
+        "20f8b685d257fc58bcc5": {
+          "name": "SL Benfica",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio da Luz",
+            "capacity": 68100,
+            "city": "Lisbon"
+          }
+        },
+        "b6c32cbf4dc3c3f78ded": {
+          "name": "SC Braga",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Municipal de Braga",
+            "capacity": 30286,
+            "city": "Braga"
+          }
+        },
+        "7a5e7978d4f8b6886336": {
+          "name": "Casa Pia",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Municipal de Rio Maior",
+            "capacity": 7000,
+            "city": "Rio Maior"
+          }
+        },
+        "452caa6f827dce9e3a8f": {
+          "name": "Estoril Praia",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio António Coimbra da Mota",
+            "capacity": 5094,
+            "city": "Estoril"
+          }
+        },
+        "817d089b0a31eb18b1d4": {
+          "name": "CF Estrela da Amadora",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio José Gomes",
+            "capacity": 9288,
+            "city": "Amadora"
+          }
+        },
+        "e8d00816eacaea029730": {
+          "name": "FC Famalicão",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Municipal de Famalicão",
+            "capacity": 5186,
+            "city": "Vila Nova de Famalicão"
+          }
+        },
+        "25e0129a0631ad0bfb0f": {
+          "name": "Gil Vicente FC",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Cidade de Barcelos",
+            "capacity": 12046,
+            "city": "Barcelos"
+          }
+        },
+        "52c38f45a7024b8dcbc6": {
+          "name": "Moreirense FC",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio Comendador Joaquim de Almeida Freitas",
+            "capacity": 6150
+          }
+        },
+        "d901c24dd9876942616b": {
+          "name": "CD Nacional Madeira",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio da Madeira",
+            "capacity": 5200,
+            "city": "Funchal"
+          }
+        },
+        "f35c785288b0e331cbf2": {
+          "name": "FC Porto",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio do Dragão",
+            "capacity": 50033,
+            "city": "Porto"
+          }
+        },
+        "9a8e3bbe3da6359522ab": {
+          "name": "Rio Ave FC",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio dos Arcos",
+            "capacity": 5300,
+            "city": "Vila do Conde"
+          }
+        },
+        "18c6cd9e0c1d6e7efb4f": {
+          "name": "CD Santa Clara",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio de São Miguel",
+            "capacity": 12500,
+            "city": "Ponta Delgada"
+          }
+        },
+        "085f9d3c727a1af40719": {
+          "name": "Sporting CP",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio José Alvalade",
+            "capacity": 52095,
+            "city": "Lisbon"
+          }
+        },
+        "4c9f26a00881fc5316ec": {
+          "name": "CD Tondela",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio João Cardoso",
+            "capacity": 5000,
+            "city": "Tondela"
+          }
+        },
+        "0ecd25967084797ed0a1": {
+          "name": "Vitória de Guimarães",
+          "association": "POR",
+          "ground": {
+            "name": "Estádio D. Afonso Henriques",
+            "capacity": 30029,
+            "city": "Guimarães"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League",
+      "section": "Season stadium table (reference only)",
+      "competition": "ENG.1",
+      "clubs": {
+        "d0af147ea82d9a5f9442": {
+          "name": "Aston Villa FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Villa Park",
+            "capacity": 43205,
+            "city": "Birmingham"
+          }
+        },
+        "7c2ddd92cacee22f728a": {
+          "name": "AFC Bournemouth",
+          "association": "ENG",
+          "ground": {
+            "name": "Dean Court",
+            "capacity": 11307,
+            "city": "Bournemouth"
+          }
+        },
+        "928676d04f1c905d5e10": {
+          "name": "Brentford FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Brentford Community Stadium",
+            "capacity": 17250,
+            "city": "London"
+          }
+        },
+        "b77bf985714e67d08fb4": {
+          "name": "Brighton & Hove Albion FC",
+          "association": "ENG",
+          "ground": {
+            "name": "American Express Stadium",
+            "capacity": 31876,
+            "city": "Falmer"
+          }
+        },
+        "8c5763be59069e9fd37d": {
+          "name": "Burnley FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Turf Moor",
+            "capacity": 21990,
+            "city": "Burnley"
+          }
+        },
+        "4c439c8242df8f29eaae": {
+          "name": "Chelsea FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Stamford Bridge",
+            "capacity": 40044,
+            "city": "London"
+          }
+        },
+        "ceff73f466a65f331460": {
+          "name": "Crystal Palace FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Selhurst Park",
+            "capacity": 25194,
+            "city": "London"
+          }
+        },
+        "8e03ff93e0a84c4db915": {
+          "name": "Everton FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Hill Dickinson Stadium",
+            "capacity": 52769,
+            "city": "Liverpool"
+          }
+        },
+        "3b4a851e7ac0b110625f": {
+          "name": "Fulham FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Craven Cottage",
+            "capacity": 28800,
+            "city": "London"
+          }
+        },
+        "9136b1e2feacc7ad4298": {
+          "name": "Leeds United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Elland Road",
+            "capacity": 37645,
+            "city": "Leeds"
+          }
+        },
+        "ec6ca3cc8846aba293c5": {
+          "name": "Liverpool FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Anfield",
+            "capacity": 61276,
+            "city": "Liverpool"
+          }
+        },
+        "6423c1eec3495378ca02": {
+          "name": "Manchester City FC",
+          "association": "ENG",
+          "ground": {
+            "name": "City of Manchester Stadium",
+            "capacity": 52900,
+            "city": "Manchester"
+          }
+        },
+        "43490ce67075bb9ba7c0": {
+          "name": "Manchester United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Old Trafford",
+            "capacity": 74244,
+            "city": "Manchester"
+          }
+        },
+        "357d49f61aea78290e30": {
+          "name": "Newcastle United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "St James' Park",
+            "capacity": 52264,
+            "city": "Newcastle upon Tyne"
+          }
+        },
+        "d7a30bc9b065717126a4": {
+          "name": "Nottingham Forest FC",
+          "association": "ENG",
+          "ground": {
+            "name": "City Ground",
+            "capacity": 31042,
+            "city": "West Bridgford"
+          }
+        },
+        "68d17c4fe6a9b8a3d3a0": {
+          "name": "Sunderland AFC",
+          "association": "ENG",
+          "ground": {
+            "name": "Stadium of Light",
+            "capacity": 48707,
+            "city": "Sunderland"
+          }
+        },
+        "c5c1d5e209df37930a02": {
+          "name": "West Ham United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "London Stadium",
+            "capacity": 62500,
+            "city": "London"
+          }
+        },
+        "4fb286eb15dbc01d4da4": {
+          "name": "Wolverhampton Wanderers FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Molineux",
+            "capacity": 31750,
+            "city": "Wolverhampton"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Scottish_Premiership",
+      "section": "Season stadium table (reference only)",
+      "competition": "SCO.1",
+      "clubs": {
+        "67f1d6f46b210053b196": {
+          "name": "Aberdeen FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Pittodrie",
+            "capacity": 19274
+          }
+        },
+        "954ba60632d0430aabb2": {
+          "name": "Celtic FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Celtic Park",
+            "capacity": 60411
+          }
+        },
+        "824d4e4112a883ac1829": {
+          "name": "Dundee FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Dens Park",
+            "capacity": 11775
+          }
+        },
+        "17a0b545941b004a675d": {
+          "name": "Dundee United",
+          "association": "SCO",
+          "ground": {
+            "name": "Tannadice Park",
+            "capacity": 14223
+          }
+        },
+        "aebd029de62532a99f34": {
+          "name": "Falkirk",
+          "association": "SCO",
+          "ground": {
+            "name": "Falkirk Stadium",
+            "capacity": 7937
+          }
+        },
+        "b9706637d41b951bf990": {
+          "name": "Heart of Midlothian FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Tynecastle Park",
+            "capacity": 19852
+          }
+        },
+        "d3261f35fb89d48f20f9": {
+          "name": "Hibernian FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Easter Road",
+            "capacity": 20421
+          }
+        },
+        "d6f0f5a3848600f6ef45": {
+          "name": "Kilmarnock FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Rugby Park",
+            "capacity": 15003
+          }
+        },
+        "b11f1f3ab16087264d89": {
+          "name": "Livingston FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Almondvale Stadium",
+            "capacity": 9713
+          }
+        },
+        "1e7f00f47b9068be7ab7": {
+          "name": "Motherwell FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Fir Park",
+            "capacity": 13677
+          }
+        },
+        "82e42107d39bc29bed9c": {
+          "name": "Rangers FC",
+          "association": "SCO",
+          "ground": {
+            "name": "Ibrox Stadium",
+            "capacity": 51700
+          }
+        },
+        "97574ced5a60d3756c4b": {
+          "name": "Saint Mirren FC",
+          "association": "SCO",
+          "ground": {
+            "name": "St Mirren Park",
+            "capacity": 8000
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division",
+      "section": "Season stadium table (reference only)",
+      "competition": "IRL.1",
+      "clubs": {
+        "e6a67429c423fb2fa579": {
+          "name": "Bohemian FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Dalymount Park",
+            "capacity": 4500,
+            "city": "Dublin"
+          }
+        },
+        "04bfaade01d7a885b9d6": {
+          "name": "Derry City FC",
+          "association": "NIR",
+          "ground": {
+            "name": "Ryan McBride Brandywell Stadium",
+            "capacity": 6242,
+            "city": "Derry"
+          }
+        },
+        "4433363574834b15e246": {
+          "name": "Drogheda United FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Sullivan and Lambe Park",
+            "capacity": 3500,
+            "city": "Drogheda"
+          }
+        },
+        "3da161a314f7f856e3ba": {
+          "name": "Dundalk FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Oriel Park",
+            "capacity": 4500,
+            "city": "Dundalk"
+          }
+        },
+        "0d63074371c9b90a9ff6": {
+          "name": "Galway United FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Eamonn Deacy Park",
+            "capacity": 5000,
+            "city": "Galway"
+          }
+        },
+        "7902a42a22b2013222ef": {
+          "name": "Shamrock Rovers FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Tallaght Stadium",
+            "capacity": 10500,
+            "city": "Dublin"
+          }
+        },
+        "3ea95bf0907a45057826": {
+          "name": "Shelbourne FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Tolka Park",
+            "capacity": 6450,
+            "city": "Dublin"
+          }
+        },
+        "2803f3b1520c0c43068e": {
+          "name": "Sligo Rovers FC",
+          "association": "IRL",
+          "ground": {
+            "name": "The Showgrounds",
+            "capacity": 3873,
+            "city": "Sligo"
+          }
+        },
+        "0b95b249fc2d34dd344f": {
+          "name": "St Patrick's Athletic FC",
+          "association": "IRL",
+          "ground": {
+            "name": "Richmond Park",
+            "capacity": 5500,
+            "city": "Dublin"
+          }
+        },
+        "1fb3d1262be3a721124a": {
+          "name": "Waterford FC",
+          "association": "IRL",
+          "ground": {
+            "name": "RSC",
+            "capacity": 5160,
+            "city": "Waterford"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Austrian_Football_Bundesliga",
+      "section": "Season stadium table (reference only)",
+      "competition": "AUT.1",
+      "clubs": {
+        "bbb48ec70f8afb6dd8c1": {
+          "name": "FK Austria Wien",
+          "association": "AUT",
+          "ground": {
+            "name": "Generali Arena",
+            "capacity": 17656,
+            "city": "Vienna"
+          }
+        },
+        "76037365c1fd848fd3dd": {
+          "name": "FC Blau-Weiß Linz",
+          "association": "AUT",
+          "ground": {
+            "name": "Hofmann Personal Stadion",
+            "capacity": 5595,
+            "city": "Linz"
+          }
+        },
+        "e759bb28b1f5bb04b100": {
+          "name": "Grazer AK",
+          "association": "AUT",
+          "ground": {
+            "name": "Merkur-Arena",
+            "capacity": 16364,
+            "city": "Graz"
+          }
+        },
+        "0497d4694b7fc77a8a70": {
+          "name": "LASK Linz",
+          "association": "AUT",
+          "ground": {
+            "name": "Raiffeisen Arena",
+            "capacity": 19080,
+            "city": "Linz"
+          }
+        },
+        "d7878c84cdd2adf46d7c": {
+          "name": "SK Rapid Wien",
+          "association": "AUT",
+          "ground": {
+            "name": "Allianz Stadion",
+            "capacity": 28600,
+            "city": "Vienna"
+          }
+        },
+        "214da9ae45302453cfc5": {
+          "name": "FC RB Salzburg",
+          "association": "AUT",
+          "ground": {
+            "name": "Red Bull Arena",
+            "capacity": 30188,
+            "city": "Wals-Siezenheim"
+          }
+        },
+        "4755f777f7c2bd8c22b4": {
+          "name": "SCR Altach",
+          "association": "AUT",
+          "ground": {
+            "name": "Stadion Schnabelholz",
+            "capacity": 8500,
+            "city": "Altach"
+          }
+        },
+        "0329445ea84c36f2452e": {
+          "name": "SV Ried",
+          "association": "AUT",
+          "ground": {
+            "name": "Keine Sorgen Arena",
+            "capacity": 7680,
+            "city": "Ried im Innkreis"
+          }
+        },
+        "928d48ee7b615a6f6ad2": {
+          "name": "SK Sturm Graz",
+          "association": "AUT",
+          "ground": {
+            "name": "Merkur-Arena",
+            "capacity": 16364,
+            "city": "Graz"
+          }
+        },
+        "4c667e10f47ba721e187": {
+          "name": "TSV Hartberg",
+          "association": "AUT",
+          "ground": {
+            "name": "Profertil Arena Hartberg",
+            "capacity": 5024,
+            "city": "Hartberg"
+          }
+        },
+        "65e8722ea8895517d29d": {
+          "name": "Wolfsberger AC",
+          "association": "AUT",
+          "ground": {
+            "name": "Lavanttal-Arena",
+            "capacity": 7300,
+            "city": "Wolfsberg"
+          }
+        },
+        "16b35f10ba19c23061f4": {
+          "name": "WSG Tirol",
+          "association": "AUT",
+          "ground": {
+            "name": "Tivoli Stadion Tirol",
+            "capacity": 16008,
+            "city": "Innsbruck"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Danish_Superliga",
+      "section": "Season stadium table (reference only)",
+      "competition": "DEN.1",
+      "clubs": {
+        "4bda97f5e28dc676e972": {
+          "name": "AGF Aarhus",
+          "association": "DEN",
+          "ground": {
+            "name": "Ceres Park Vejlby",
+            "capacity": 12000,
+            "city": "Aarhus"
+          }
+        },
+        "c86936dd20533db43ab1": {
+          "name": "Brøndby IF",
+          "association": "DEN",
+          "ground": {
+            "name": "Brøndby Stadion",
+            "capacity": 28000,
+            "city": "Brøndby"
+          }
+        },
+        "097a757b5bde47d21fa6": {
+          "name": "FC København",
+          "association": "DEN",
+          "ground": {
+            "name": "Parken",
+            "capacity": 38009,
+            "city": "Copenhagen"
+          }
+        },
+        "11f6e5895728003aca85": {
+          "name": "FC Fredericia",
+          "association": "DEN",
+          "ground": {
+            "name": "Monjasa Park",
+            "capacity": 6000,
+            "city": "Fredericia"
+          }
+        },
+        "3aaa234db9e1a4b77456": {
+          "name": "FC Midtjylland",
+          "association": "DEN",
+          "ground": {
+            "name": "MCH Arena",
+            "capacity": 11809,
+            "city": "Herning"
+          }
+        },
+        "fef3581dfa59b7466620": {
+          "name": "FC Nordsjælland",
+          "association": "DEN",
+          "ground": {
+            "name": "Right to Dream Park",
+            "capacity": 9900,
+            "city": "Farum"
+          }
+        },
+        "3f058f26fd0fb9026909": {
+          "name": "Odense BK",
+          "association": "DEN",
+          "ground": {
+            "name": "Nature Energy Park",
+            "capacity": 15633,
+            "city": "Odense"
+          }
+        },
+        "d3f6932011fa057f5925": {
+          "name": "Randers FC",
+          "association": "DEN",
+          "ground": {
+            "name": "Cepheus Park Randers",
+            "capacity": 11801,
+            "city": "Randers"
+          }
+        },
+        "5c7c63e734274cad742f": {
+          "name": "Silkeborg IF",
+          "association": "DEN",
+          "ground": {
+            "name": "JYSK Park",
+            "capacity": 10000,
+            "city": "Silkeborg"
+          }
+        },
+        "e6287c2be49afa67fa4b": {
+          "name": "Sønderjysk Elitesport",
+          "association": "DEN",
+          "ground": {
+            "name": "Sydbank Park",
+            "capacity": 10100,
+            "city": "Haderslev"
+          }
+        },
+        "8045950dab1f9cbc3970": {
+          "name": "Vejle",
+          "association": "DEN",
+          "ground": {
+            "name": "Vejle Stadion",
+            "capacity": 11060,
+            "city": "Vejle"
+          }
+        },
+        "b870283c35df223b5955": {
+          "name": "Viborg FF",
+          "association": "DEN",
+          "ground": {
+            "name": "Energi Viborg Arena",
+            "capacity": 10000,
+            "city": "Viborg"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1",
+      "section": "Season stadium table (reference only)",
+      "competition": "FRA.1",
+      "clubs": {
+        "f7f909dfd1852883ebee": {
+          "name": "Angers SCO",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Raymond Kopa",
+            "capacity": 18752,
+            "city": "Angers"
+          }
+        },
+        "2b5d62e44bcf5c484292": {
+          "name": "AJ Auxerre",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Abbé Deschamps",
+            "capacity": 21379,
+            "city": "Auxerre"
+          }
+        },
+        "2f5d557307203f29ec90": {
+          "name": "Stade Brestois 29",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Francis-Le Blé",
+            "capacity": 15931,
+            "city": "Brest"
+          }
+        },
+        "38c5decd78966839f659": {
+          "name": "Le Havre AC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Océane",
+            "capacity": 25178,
+            "city": "Le Havre"
+          }
+        },
+        "389636ac4c7a980f31c9": {
+          "name": "RC Lens",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Bollaert-Delelis",
+            "capacity": 37705,
+            "city": "Lens"
+          }
+        },
+        "67a5e6f196071719a0c3": {
+          "name": "Lille OSC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Pierre-Mauroy",
+            "capacity": 50186,
+            "city": "Villeneuve-d'Ascq"
+          }
+        },
+        "f38b4f9226d8de07fcbe": {
+          "name": "FC Lorient",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade du Moustoir",
+            "capacity": 18890,
+            "city": "Lorient"
+          }
+        },
+        "e425c0011f16a0b04e7b": {
+          "name": "Olympique Lyonnais",
+          "association": "FRA",
+          "ground": {
+            "name": "Groupama Stadium",
+            "capacity": 59186,
+            "city": "Décines-Charpieu"
+          }
+        },
+        "0b5ed03770a7f7891730": {
+          "name": "Olympique de Marseille",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Vélodrome",
+            "capacity": 67394,
+            "city": "Marseille"
+          }
+        },
+        "69ca529c029d8db9a99f": {
+          "name": "FC Metz",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Saint-Symphorien",
+            "capacity": 28786,
+            "city": "Longeville-lès-Metz"
+          }
+        },
+        "4ee8d52450a8fc8ab0e6": {
+          "name": "AS Monaco",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Louis II",
+            "capacity": 18523,
+            "city": "Monaco"
+          }
+        },
+        "3356c32392b41af3f4ea": {
+          "name": "FC Nantes",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade de la Beaujoire",
+            "capacity": 35322,
+            "city": "Nantes"
+          }
+        },
+        "2055aa79fefd7640d130": {
+          "name": "OGC Nice",
+          "association": "FRA",
+          "ground": {
+            "name": "Allianz Riviera",
+            "capacity": 35624,
+            "city": "Nice"
+          }
+        },
+        "4d74e2353b5494f1b26d": {
+          "name": "Paris FC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Jean-Bouin",
+            "capacity": 20000,
+            "city": "Paris"
+          }
+        },
+        "d05bc3d47faf1b4ec2a8": {
+          "name": "Paris Saint-Germain",
+          "association": "FRA",
+          "ground": {
+            "name": "Parc des Princes",
+            "capacity": 47926,
+            "city": "Paris"
+          }
+        },
+        "a361e606cd90bb4d67a1": {
+          "name": "Stade Rennais FC",
+          "association": "FRA",
+          "ground": {
+            "name": "Roazhon Park",
+            "capacity": 29778,
+            "city": "Rennes"
+          }
+        },
+        "5b0531cc00fa909fcb3f": {
+          "name": "RC Strasbourg",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade de la Meinau",
+            "capacity": 29230,
+            "city": "Strasbourg"
+          }
+        },
+        "d44a12ebe3d3e29e2259": {
+          "name": "Toulouse FC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stadium de Toulouse",
+            "capacity": 33150,
+            "city": "Toulouse"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Swiss_Super_League",
+      "section": "Season stadium table (reference only)",
+      "competition": "SUI.1",
+      "clubs": {
+        "16c9946dc7b1f123e1d0": {
+          "name": "FC Basel",
+          "association": "SUI",
+          "ground": {
+            "name": "St. Jakob-Park",
+            "capacity": 37994,
+            "city": "Basel"
+          }
+        },
+        "8c00727e606b521d4890": {
+          "name": "Grasshoppers Zürich",
+          "association": "SUI",
+          "ground": {
+            "name": "Letzigrund",
+            "capacity": 26103,
+            "city": "Zurich"
+          }
+        },
+        "57b8c7d50ab54819d785": {
+          "name": "FC Zürich",
+          "association": "SUI",
+          "ground": {
+            "name": "Letzigrund",
+            "capacity": 26103,
+            "city": "Zurich"
+          }
+        },
+        "1b051808a4fd40da9731": {
+          "name": "FC Lausanne",
+          "association": "SUI",
+          "ground": {
+            "name": "Stade de la Tuilière",
+            "capacity": 12544,
+            "city": "Lausanne"
+          }
+        },
+        "cd245483e9a50c21453c": {
+          "name": "FC Lugano",
+          "association": "SUI",
+          "ground": {
+            "name": "Stadio Cornaredo",
+            "capacity": 6390,
+            "city": "Lugano"
+          }
+        },
+        "27e231ea57ba964eeb3c": {
+          "name": "FC Luzern",
+          "association": "SUI",
+          "ground": {
+            "name": "Swissporarena",
+            "capacity": 16490,
+            "city": "Luzern"
+          }
+        },
+        "f2d25af0f7d49fa12f08": {
+          "name": "Servette FC",
+          "association": "SUI",
+          "ground": {
+            "name": "Stade de Genève",
+            "capacity": 28833,
+            "city": "Geneva"
+          }
+        },
+        "b2de025379e3c4fb54ae": {
+          "name": "FC Sion",
+          "association": "SUI",
+          "ground": {
+            "name": "Stade de Tourbillon",
+            "capacity": 14283,
+            "city": "Sion"
+          }
+        },
+        "ee4f8caf4ec6db986094": {
+          "name": "FC St. Gallen",
+          "association": "SUI",
+          "ground": {
+            "name": "Kybunpark",
+            "capacity": 19455,
+            "city": "St. Gallen"
+          }
+        },
+        "b5dc5412f3cd0e848bef": {
+          "name": "FC Thun",
+          "association": "SUI",
+          "ground": {
+            "name": "Stockhorn Arena",
+            "capacity": 10000,
+            "city": "Thun"
+          }
+        },
+        "4d0d699aedd4d0927ca3": {
+          "name": "FC Winterthur",
+          "association": "SUI",
+          "ground": {
+            "name": "Stadion Schützenwiese",
+            "capacity": 8400,
+            "city": "Winterthur"
+          }
+        },
+        "5741f681f7309703d307": {
+          "name": "BSC Young Boys",
+          "association": "SUI",
+          "ground": {
+            "name": "Stadion Wankdorf",
+            "capacity": 31120,
+            "city": "Bern"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2026_Eliteserien",
+      "section": "Season stadium table (reference only)",
+      "competition": "NOR.1",
+      "clubs": {
+        "6469ca8bb0bc06b773a6": {
+          "name": "Aalesunds FK",
+          "association": "NOR",
+          "ground": {
+            "name": "Color Line Stadion",
+            "capacity": 10778,
+            "city": "Ålesund"
+          }
+        },
+        "6a84c428a4e9d42331ef": {
+          "name": "Bodø/Glimt",
+          "association": "NOR",
+          "ground": {
+            "name": "Aspmyra Stadion",
+            "capacity": 8200,
+            "city": "Bodø"
+          }
+        },
+        "b142c965968fd215d987": {
+          "name": "SK Brann",
+          "association": "NOR",
+          "ground": {
+            "name": "Brann Stadion",
+            "capacity": 17500,
+            "city": "Bergen"
+          }
+        },
+        "5838c868601cf07c287b": {
+          "name": "Fredrikstad FK",
+          "association": "NOR",
+          "ground": {
+            "name": "Fredrikstad Stadion",
+            "capacity": 12560,
+            "city": "Fredrikstad"
+          }
+        },
+        "717cdcc7ab32446a16e9": {
+          "name": "Hamarkameratene",
+          "association": "NOR",
+          "ground": {
+            "name": "Briskeby Stadion",
+            "capacity": 8068,
+            "city": "Hamar"
+          }
+        },
+        "36d20cd3fdbd623d76c2": {
+          "name": "KFUM-Kameratene Oslo",
+          "association": "NOR",
+          "ground": {
+            "name": "KFUM Arena",
+            "capacity": 3300,
+            "city": "Oslo"
+          }
+        },
+        "af7e6089849f22f0bc4f": {
+          "name": "Kristiansund BK",
+          "association": "NOR",
+          "ground": {
+            "name": "Nordmøre Stadion",
+            "capacity": 4364,
+            "city": "Kristiansund"
+          }
+        },
+        "4e42c0b269dbe61e88b4": {
+          "name": "Lillestrøm SK",
+          "association": "NOR",
+          "ground": {
+            "name": "Åråsen",
+            "capacity": 10540,
+            "city": "Lillestrøm"
+          }
+        },
+        "864710cee5cba8fd5b69": {
+          "name": "Molde FK",
+          "association": "NOR",
+          "ground": {
+            "name": "Aker Stadion",
+            "capacity": 11249,
+            "city": "Molde"
+          }
+        },
+        "6a6e12d71e5db5559133": {
+          "name": "Rosenborg BK",
+          "association": "NOR",
+          "ground": {
+            "name": "Lerkendal Stadion",
+            "capacity": 21423,
+            "city": "Trondheim"
+          }
+        },
+        "3fb7b4832bfd0c4dbcf0": {
+          "name": "Sandefjord",
+          "association": "NOR",
+          "ground": {
+            "name": "Jotun Arena",
+            "capacity": 6582,
+            "city": "Sandefjord"
+          }
+        },
+        "192ed3d2435341b1da03": {
+          "name": "Sarpsborg 08",
+          "association": "NOR",
+          "ground": {
+            "name": "Sarpsborg Stadion",
+            "capacity": 8022,
+            "city": "Sarpsborg"
+          }
+        },
+        "447fdc38a5e9cf5ab385": {
+          "name": "IK Start",
+          "association": "NOR",
+          "ground": {
+            "name": "Sparebanken Norge Arena Kristiansand",
+            "capacity": 14448,
+            "city": "Kristiansand"
+          }
+        },
+        "ed9f413cb1379cccfea1": {
+          "name": "Tromsø IL",
+          "association": "NOR",
+          "ground": {
+            "name": "Romssa Arena",
+            "capacity": 6691,
+            "city": "Tromsø"
+          }
+        },
+        "3708f32bb85adbaedb82": {
+          "name": "Viking FK",
+          "association": "NOR",
+          "ground": {
+            "name": "Lyse Arena",
+            "capacity": 15900,
+            "city": "Stavanger"
+          }
+        },
+        "88d3802a92ae6e2d3e28": {
+          "name": "Vålerenga Fotball",
+          "association": "NOR",
+          "ground": {
+            "name": "Intility Arena",
+            "capacity": 16556,
+            "city": "Oslo"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2026_Allsvenskan",
+      "section": "Season stadium table (reference only)",
+      "competition": "SWE.1",
+      "clubs": {
+        "b4bf199a044864c90724": {
+          "name": "AIK",
+          "association": "SWE",
+          "ground": {
+            "name": "Nationalarenan",
+            "capacity": 50000,
+            "city": "Solna"
+          }
+        },
+        "67d695143856d24416c6": {
+          "name": "BK Häcken",
+          "association": "SWE",
+          "ground": {
+            "name": "Nordic Wellness Arena",
+            "capacity": 6316,
+            "city": "Gothenburg"
+          }
+        },
+        "076756ad50d4cab209ee": {
+          "name": "Degerfors",
+          "association": "SWE",
+          "ground": {
+            "name": "Stora Valla",
+            "capacity": 5880,
+            "city": "Degerfors"
+          }
+        },
+        "4f6b8ed4d4c8dd68fee8": {
+          "name": "Djurgårdens IF",
+          "association": "SWE",
+          "ground": {
+            "name": "3Arena",
+            "capacity": 30000,
+            "city": "Stockholm"
+          }
+        },
+        "5a2b3c312bcd5afedf15": {
+          "name": "GAIS",
+          "association": "SWE",
+          "ground": {
+            "name": "Gamla Ullevi",
+            "capacity": 18454,
+            "city": "Gothenburg"
+          }
+        },
+        "5ca4077898ca4fa34567": {
+          "name": "Halmstads BK",
+          "association": "SWE",
+          "ground": {
+            "name": "Örjans Vall",
+            "capacity": 10873,
+            "city": "Halmstad"
+          }
+        },
+        "4e7a6b74a8f6ba59d7aa": {
+          "name": "Hammarby IF",
+          "association": "SWE",
+          "ground": {
+            "name": "3Arena",
+            "capacity": 30000,
+            "city": "Stockholm"
+          }
+        },
+        "9ce532ee43ff9a89fcf7": {
+          "name": "IF Brommapojkarna",
+          "association": "SWE",
+          "ground": {
+            "name": "Grimsta IP",
+            "capacity": 5000,
+            "city": "Stockholm"
+          }
+        },
+        "37ab0df9336ad0da86b3": {
+          "name": "IF Elfsborg",
+          "association": "SWE",
+          "ground": {
+            "name": "Borås Arena",
+            "capacity": 16200,
+            "city": "Borås"
+          }
+        },
+        "44384e3d365f98764cff": {
+          "name": "IFK Göteborg",
+          "association": "SWE",
+          "ground": {
+            "name": "Gamla Ullevi",
+            "capacity": 18454,
+            "city": "Gothenburg"
+          }
+        },
+        "a760f70082eb743c620f": {
+          "name": "IK Sirius",
+          "association": "SWE",
+          "ground": {
+            "name": "Studenternas IP",
+            "capacity": 10522,
+            "city": "Uppsala"
+          }
+        },
+        "62090ac9e934991ca8a8": {
+          "name": "Kalmar FF",
+          "association": "SWE",
+          "ground": {
+            "name": "Guldfågeln Arena",
+            "capacity": 12150,
+            "city": "Kalmar"
+          }
+        },
+        "91f7230f8d4af4abe4ec": {
+          "name": "Malmö FF",
+          "association": "SWE",
+          "ground": {
+            "name": "Stadion",
+            "capacity": 22500,
+            "city": "Malmö"
+          }
+        },
+        "f311e58ba25404facaf4": {
+          "name": "Mjällby AIF",
+          "association": "SWE",
+          "ground": {
+            "name": "Strandvallen",
+            "capacity": 7500,
+            "city": "Hällevik"
+          }
+        },
+        "9d0a61a83677c653a668": {
+          "name": "Örgryte Göteborg",
+          "association": "SWE",
+          "ground": {
+            "name": "Gamla Ullevi",
+            "capacity": 18454,
+            "city": "Gothenburg"
+          }
+        },
+        "85fda7897e75d8d1b2be": {
+          "name": "Västerås SK",
+          "association": "SWE",
+          "ground": {
+            "name": "Hitachi Energy Arena",
+            "capacity": 8900,
+            "city": "Västerås"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/List_of_football_clubs_in_Spain",
+      "section": "Top division club identity catalogue",
+      "competition": "ESP.1",
+      "clubs": {
+        "ecb2ac13ddf31c698687": {
+          "name": "Deportivo Alavés",
+          "association": "ESP",
+          "founded": 1921,
+          "city": "Vitoria-Gasteiz"
+        },
+        "3684f39506774935461a": {
+          "name": "Athletic Club Bilbao",
+          "association": "ESP",
+          "founded": 1898,
+          "city": "Bilbao"
+        },
+        "6a675cadeaa74c5b9d8f": {
+          "name": "Atlético Madrid",
+          "association": "ESP",
+          "founded": 1903,
+          "city": "Madrid"
+        },
+        "46d7d20b77a55571276f": {
+          "name": "FC Barcelona",
+          "association": "ESP",
+          "founded": 1899,
+          "city": "Barcelona"
+        },
+        "5bec071c5f55f109c68f": {
+          "name": "RC Celta Vigo",
+          "association": "ESP",
+          "founded": 1923,
+          "city": "Vigo"
+        },
+        "9e77542a9c52e5c1b3bc": {
+          "name": "RCD La Coruña",
+          "association": "ESP",
+          "founded": 1906,
+          "city": "A Coruña"
+        },
+        "f868e231a00adb291ab1": {
+          "name": "Elche CF",
+          "association": "ESP",
+          "founded": 1923,
+          "city": "Elche"
+        },
+        "eb9354657a02fc205b6a": {
+          "name": "RCD Espanyol",
+          "association": "ESP",
+          "founded": 1900,
+          "city": "Barcelona"
+        },
+        "5043ba3616e094f44d49": {
+          "name": "Getafe CF",
+          "association": "ESP",
+          "founded": 1983,
+          "city": "Getafe"
+        },
+        "ad5ef26411b3c5b8978d": {
+          "name": "Levante UD",
+          "association": "ESP",
+          "founded": 1909,
+          "city": "Valencia"
+        },
+        "22f4f993992e74131e16": {
+          "name": "CA Osasuna",
+          "association": "ESP",
+          "founded": 1920,
+          "city": "Pamplona"
+        },
+        "c63a0f49cba6687b89d9": {
+          "name": "Real Racing Santander",
+          "association": "ESP",
+          "founded": 1913,
+          "city": "Santander"
+        },
+        "d0526a0e5e78f5c686e7": {
+          "name": "Rayo Vallecano",
+          "association": "ESP",
+          "founded": 1924,
+          "city": "Madrid"
+        },
+        "366e1f7e040a459e874c": {
+          "name": "Real Betis",
+          "association": "ESP",
+          "founded": 1907,
+          "city": "Seville"
+        },
+        "b1f24496de7bb39c9391": {
+          "name": "Real Madrid",
+          "association": "ESP",
+          "founded": 1902,
+          "city": "Madrid"
+        },
+        "3440edbc8bfa201e1d17": {
+          "name": "Real Sociedad",
+          "association": "ESP",
+          "founded": 1909,
+          "city": "San Sebastián"
+        },
+        "3ff3f18dd33773fc3bc4": {
+          "name": "Valencia CF",
+          "association": "ESP",
+          "founded": 1919,
+          "city": "Valencia"
+        },
+        "b3ae10641b35f876253c": {
+          "name": "Villarreal CF",
+          "association": "ESP",
+          "founded": 1923,
+          "city": "Villarreal"
+        }
+      }
+    },
+    {
+      "source": "https://www.globalgameguide.com/article/la-liga-fan-guide-2025-26",
+      "section": "Club founding-year table",
+      "competition": "ESP.1",
+      "clubs": {
+        "de736bb4869bfbe14f20": {
+          "name": "Girona FC",
+          "association": "ESP",
+          "founded": 1930
+        },
+        "e2dd7dc8f01da46fb55b": {
+          "name": "RCD Mallorca",
+          "association": "ESP",
+          "founded": 1916
+        },
+        "7d9f3e3e4e939ee9c090": {
+          "name": "Real Oviedo",
+          "association": "ESP",
+          "founded": 1926
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/primeira-liga/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "POR.1",
+      "clubs": {
+        "f35c785288b0e331cbf2": {
+          "name": "FC Porto",
+          "association": "POR",
+          "founded": 1893,
+          "city": "Porto"
+        },
+        "20f8b685d257fc58bcc5": {
+          "name": "SL Benfica",
+          "association": "POR",
+          "founded": 1904,
+          "city": "Lisbon"
+        },
+        "085f9d3c727a1af40719": {
+          "name": "Sporting CP",
+          "association": "POR",
+          "founded": 1906,
+          "city": "Lisbon"
+        },
+        "18c6cd9e0c1d6e7efb4f": {
+          "name": "CD Santa Clara",
+          "association": "POR",
+          "founded": 1927,
+          "city": "Ponta Delgada"
+        },
+        "25e0129a0631ad0bfb0f": {
+          "name": "Gil Vicente FC",
+          "association": "POR",
+          "founded": 1924,
+          "city": "Barcelos"
+        },
+        "b6c32cbf4dc3c3f78ded": {
+          "name": "SC Braga",
+          "association": "POR",
+          "founded": 1921,
+          "city": "Braga"
+        },
+        "cd1093f57152a5ebd28d": {
+          "name": "FC Arouca",
+          "association": "POR",
+          "founded": 1951,
+          "city": "Arouca"
+        },
+        "78180a7918013fd71ee4": {
+          "name": "Académico Viseu",
+          "association": "POR",
+          "founded": 1974,
+          "city": "Viseu"
+        },
+        "787240797be8bd4ba54c": {
+          "name": "FC Alverca",
+          "association": "POR",
+          "founded": 1939,
+          "city": "Alverca do Ribatejo"
+        },
+        "e8d00816eacaea029730": {
+          "name": "FC Famalicão",
+          "association": "POR",
+          "founded": 1931,
+          "city": "Vila Nova de Famalicão"
+        },
+        "d901c24dd9876942616b": {
+          "name": "CD Nacional Madeira",
+          "association": "POR",
+          "founded": 1910,
+          "city": "Funchal"
+        },
+        "52c38f45a7024b8dcbc6": {
+          "name": "Moreirense FC",
+          "association": "POR",
+          "founded": 1938,
+          "city": "Moreira de Cónegos"
+        },
+        "0ecd25967084797ed0a1": {
+          "name": "Vitória de Guimarães",
+          "association": "POR",
+          "founded": 1922,
+          "city": "Guimarães"
+        },
+        "9a8e3bbe3da6359522ab": {
+          "name": "Rio Ave FC",
+          "association": "POR",
+          "founded": 1939,
+          "city": "Vila do Conde"
+        },
+        "7a5e7978d4f8b6886336": {
+          "name": "Casa Pia",
+          "association": "POR",
+          "founded": 1920,
+          "city": "Lisbon"
+        },
+        "5923720951fda6a8b744": {
+          "name": "CS Marítimo",
+          "association": "POR",
+          "founded": 1910,
+          "city": "Funchal"
+        },
+        "452caa6f827dce9e3a8f": {
+          "name": "Estoril Praia",
+          "association": "POR",
+          "founded": 1939,
+          "city": "Estoril"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/liga-portugal-2/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "POR.1",
+      "clubs": {
+        "4c9f26a00881fc5316ec": {
+          "name": "CD Tondela",
+          "association": "POR",
+          "founded": 1933,
+          "city": "Tondela"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/scottish-premiership/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "SCO.1",
+      "clubs": {
+        "82e42107d39bc29bed9c": {
+          "name": "Rangers FC",
+          "association": "SCO",
+          "founded": 1872,
+          "city": "Glasgow"
+        },
+        "b9706637d41b951bf990": {
+          "name": "Heart of Midlothian FC",
+          "association": "SCO",
+          "founded": 1874,
+          "city": "Edinburgh"
+        },
+        "aebd029de62532a99f34": {
+          "name": "Falkirk",
+          "association": "SCO",
+          "founded": 1876,
+          "city": "Falkirk"
+        },
+        "d3261f35fb89d48f20f9": {
+          "name": "Hibernian FC",
+          "association": "SCO",
+          "founded": 1875,
+          "city": "Edinburgh"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/league-of-ireland/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "IRL.1",
+      "clubs": {
+        "7902a42a22b2013222ef": {
+          "name": "Shamrock Rovers FC",
+          "association": "IRL",
+          "founded": 1901,
+          "city": "Dublin"
+        },
+        "e6a67429c423fb2fa579": {
+          "name": "Bohemian FC",
+          "association": "IRL",
+          "founded": 1890,
+          "city": "Dublin"
+        },
+        "0b95b249fc2d34dd344f": {
+          "name": "St Patrick's Athletic FC",
+          "association": "IRL",
+          "founded": 1929,
+          "city": "Dublin"
+        },
+        "3ea95bf0907a45057826": {
+          "name": "Shelbourne FC",
+          "association": "IRL",
+          "founded": 1895,
+          "city": "Dublin"
+        },
+        "04bfaade01d7a885b9d6": {
+          "name": "Derry City FC",
+          "association": "NIR",
+          "founded": 1928,
+          "city": "Derry"
+        },
+        "3da161a314f7f856e3ba": {
+          "name": "Dundalk FC",
+          "association": "IRL",
+          "founded": 1903,
+          "city": "Dundalk"
+        },
+        "1fb3d1262be3a721124a": {
+          "name": "Waterford FC",
+          "association": "IRL",
+          "founded": 1930,
+          "city": "Waterford"
+        },
+        "4433363574834b15e246": {
+          "name": "Drogheda United FC",
+          "association": "IRL",
+          "founded": 1919,
+          "city": "Drogheda"
+        },
+        "2803f3b1520c0c43068e": {
+          "name": "Sligo Rovers FC",
+          "association": "IRL",
+          "founded": 1928,
+          "city": "Sligo"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/serie-a/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "ITA.1",
+      "clubs": {
+        "83ec789fa7d1fea23a3b": {
+          "name": "SS Lazio",
+          "association": "ITA",
+          "founded": 1900
+        },
+        "bfbd1dde8e9b89dbe4e9": {
+          "name": "FC Internazionale Milano",
+          "association": "ITA",
+          "founded": 1908,
+          "city": "Milan"
+        },
+        "074db183ea3f352bdc58": {
+          "name": "AC Milan",
+          "association": "ITA",
+          "founded": 1899,
+          "city": "Milan"
+        },
+        "4ef7a4385cdd73a1d7b1": {
+          "name": "AS Roma",
+          "association": "ITA",
+          "founded": 1927,
+          "city": "Rome"
+        },
+        "862895385b0544eecb6f": {
+          "name": "Como 1907",
+          "association": "ITA",
+          "founded": 1907,
+          "city": "Como"
+        },
+        "8d1c3ee898562cf9951f": {
+          "name": "Juventus",
+          "association": "ITA",
+          "founded": 1897,
+          "city": "Turin"
+        },
+        "8923b112b056b502147e": {
+          "name": "Frosinone Calcio",
+          "association": "ITA",
+          "founded": 1928,
+          "city": "Frosinone"
+        },
+        "764374e24d7b4c36b5b9": {
+          "name": "Bologna FC",
+          "association": "ITA",
+          "founded": 1909,
+          "city": "Bologna"
+        },
+        "5f049e6890b06b64b982": {
+          "name": "Atalanta Bergamo",
+          "association": "ITA",
+          "founded": 1907,
+          "city": "Bergamo"
+        },
+        "cb26d9cc41f4981f6d4f": {
+          "name": "SSC Napoli",
+          "association": "ITA",
+          "founded": 1926,
+          "city": "Naples"
+        },
+        "849b243a7191bb5065e1": {
+          "name": "AC Monza",
+          "association": "ITA",
+          "founded": 1912,
+          "city": "Monza"
+        },
+        "b3fb77e14ce8c8b96c23": {
+          "name": "Cagliari Calcio",
+          "association": "ITA",
+          "founded": 1920
+        },
+        "482a51d1604f2b33cbfa": {
+          "name": "Genoa CFC",
+          "association": "ITA",
+          "founded": 1893,
+          "city": "Genoa"
+        },
+        "0b34c5c66881e22114e8": {
+          "name": "US Lecce",
+          "association": "ITA",
+          "founded": 1908,
+          "city": "Lecce"
+        },
+        "08d3f134b0007ca3ed44": {
+          "name": "ACF Fiorentina",
+          "association": "ITA",
+          "founded": 1926,
+          "city": "Florence"
+        },
+        "994df4dd2e5ab7cc22b8": {
+          "name": "Udinese Calcio",
+          "association": "ITA",
+          "founded": 1896,
+          "city": "Udine"
+        },
+        "28b5593578387aa3d8db": {
+          "name": "Venezia FC",
+          "association": "ITA",
+          "founded": 1907,
+          "city": "Venice"
+        },
+        "8a438a9e7ef8150c81ee": {
+          "name": "Parma Calcio",
+          "association": "ITA",
+          "founded": 1913,
+          "city": "Parma"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/ligue-1/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "FRA.1",
+      "clubs": {
+        "4d74e2353b5494f1b26d": {
+          "name": "Paris FC",
+          "association": "FRA",
+          "founded": 1969
+        },
+        "4ee8d52450a8fc8ab0e6": {
+          "name": "AS Monaco",
+          "association": "FRA",
+          "founded": 1924
+        },
+        "2f5d557307203f29ec90": {
+          "name": "Stade Brestois 29",
+          "association": "FRA",
+          "founded": 1950,
+          "city": "Brest"
+        },
+        "128e16e787a614e8c098": {
+          "name": "Le Mans FC",
+          "association": "FRA",
+          "founded": 1985,
+          "city": "Le Mans"
+        },
+        "5b0531cc00fa909fcb3f": {
+          "name": "RC Strasbourg",
+          "association": "FRA",
+          "founded": 1906,
+          "city": "Strasbourg"
+        },
+        "2b5d62e44bcf5c484292": {
+          "name": "AJ Auxerre",
+          "association": "FRA",
+          "founded": 1905,
+          "city": "Auxerre"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/premier-league/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "ENG.1",
+      "clubs": {
+        "b77bf985714e67d08fb4": {
+          "name": "Brighton & Hove Albion FC",
+          "association": "ENG",
+          "founded": 1901,
+          "city": "Brighton and Hove"
+        },
+        "9136b1e2feacc7ad4298": {
+          "name": "Leeds United FC",
+          "association": "ENG",
+          "founded": 1919,
+          "city": "Leeds"
+        },
+        "928676d04f1c905d5e10": {
+          "name": "Brentford FC",
+          "association": "ENG",
+          "founded": 1889,
+          "city": "London"
+        },
+        "d7a30bc9b065717126a4": {
+          "name": "Nottingham Forest FC",
+          "association": "ENG",
+          "founded": 1865,
+          "city": "West Bridgford"
+        },
+        "0de04a28441a0b55d92c": {
+          "name": "Coventry City FC",
+          "association": "ENG",
+          "founded": 1883,
+          "city": "Coventry"
+        },
+        "97b559a0a85f9d8dce76": {
+          "name": "Ipswich Town FC",
+          "association": "ENG",
+          "founded": 1878,
+          "city": "Ipswich"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/belarusian-premier-league/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "BLR.1",
+      "clubs": {
+        "693c7f4a2efe13d7eadc": {
+          "name": "ML Vitebsk",
+          "association": "BLR",
+          "city": "Vitebsk"
+        },
+        "a9729611f488d935af91": {
+          "name": "FC Dinamo Minsk",
+          "association": "BLR",
+          "founded": 1927,
+          "city": "Minsk"
+        },
+        "6d1b9a8b23ff28f59550": {
+          "name": "Islac",
+          "association": "BLR",
+          "founded": 2007
+        },
+        "42098bebef106346129d": {
+          "name": "Dynama Br",
+          "association": "BLR",
+          "founded": 1960,
+          "city": "Brest"
+        },
+        "6def1fad34c7d101d5b6": {
+          "name": "Nioman",
+          "association": "BLR",
+          "founded": 1964,
+          "city": "Hrodna"
+        },
+        "4704db0358bec2064876": {
+          "name": "Homiel",
+          "association": "BLR",
+          "founded": 1959,
+          "city": "Gomel"
+        },
+        "ee3b3b757fa32c920889": {
+          "name": "FC Viciebsk",
+          "association": "BLR",
+          "founded": 1960,
+          "city": "Vitebsk"
+        },
+        "a7f34034cb98c4d9db76": {
+          "name": "Tarpieda",
+          "association": "BLR",
+          "founded": 1961,
+          "city": "Zhodzina"
+        },
+        "6d525f85392400cf4f4c": {
+          "name": "FC Minsk",
+          "association": "BLR",
+          "founded": 2006,
+          "city": "Minsk"
+        },
+        "fe597eb82469e5bfe19e": {
+          "name": "Slavija",
+          "association": "BLR",
+          "founded": 1987,
+          "city": "Mazyr"
+        },
+        "ef5a4153480807b2caaa": {
+          "name": "Baranavicy",
+          "association": "BLR",
+          "founded": 1945,
+          "city": "Baranavichy"
+        },
+        "a671055650d07c2ce568": {
+          "name": "BielSyna",
+          "association": "BLR",
+          "founded": 1977,
+          "city": "Babruysk"
+        },
+        "7f9fd40b10d79ea07fe8": {
+          "name": "Arsienal",
+          "association": "BLR",
+          "founded": 2019,
+          "city": "Dzyarzhynsk"
+        },
+        "a07a405c27f46afa598f": {
+          "name": "FC BATE Borisov",
+          "association": "BLR",
+          "founded": 1973,
+          "city": "Barysaw"
+        },
+        "cfd0b5f36ddea596a5b4": {
+          "name": "FC Naftan Novopolotsk",
+          "association": "BLR",
+          "founded": 1963,
+          "city": "Navapolack"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/meistriliiga/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "EST.1",
+      "clubs": {
+        "e1977b91b90fc3a5183d": {
+          "name": "FC Levadia Tallinn",
+          "association": "EST",
+          "founded": 1998,
+          "city": "Tallinn"
+        },
+        "a683d9000f2cd310f804": {
+          "name": "Paide Linnameeskond",
+          "association": "EST",
+          "founded": 1990,
+          "city": "Paide"
+        },
+        "70271b19242b9ac5c75f": {
+          "name": "FC Flora Tallinn",
+          "association": "EST",
+          "founded": 1990,
+          "city": "Tallinn"
+        },
+        "e0f046d821b9fe870367": {
+          "name": "JK Nõmme Kalju",
+          "association": "EST",
+          "city": "Tallinn"
+        },
+        "a62fbda5985354836fe8": {
+          "name": "JK Tammeka Tartu",
+          "association": "EST",
+          "founded": 1989,
+          "city": "Tartu"
+        },
+        "b104bcf905db60d292d9": {
+          "name": "Harju",
+          "association": "EST",
+          "founded": 2009,
+          "city": "Laagri"
+        },
+        "d977b5f034d648016215": {
+          "name": "Pärnu JK Vaprus",
+          "association": "EST",
+          "city": "Pärnu"
+        },
+        "f648faf57b3b4fdae22f": {
+          "name": "FC Nõmme United",
+          "association": "EST",
+          "founded": 2001,
+          "city": "Tallinn"
+        },
+        "b2e56b48f4a791d5909b": {
+          "name": "FC Kuressaare",
+          "association": "EST",
+          "founded": 1997,
+          "city": "Kuressaare"
+        },
+        "3e54f6d8c27077ba56a0": {
+          "name": "JK Trans Narva",
+          "association": "EST",
+          "founded": 1979,
+          "city": "Narva"
+        }
+      }
+    },
+    {
+      "source": "https://leaguesmap.com/league/kazakhstan-premier-league/",
+      "section": "Wikidata-derived identity catalogue (CC0)",
+      "competition": "KAZ.1",
+      "clubs": {
+        "b34a2770643d214043ee": {
+          "name": "FC Ordabasy Shymkent",
+          "association": "KAZ",
+          "city": "Shymkent"
+        },
+        "f0d978648bc630d7c0b4": {
+          "name": "FC Kairat Almaty",
+          "association": "KAZ",
+          "founded": 1954,
+          "city": "Almaty"
+        },
+        "79dd98b81ad05c555122": {
+          "name": "FC Astana",
+          "association": "KAZ",
+          "founded": 2009,
+          "city": "Astana"
+        },
+        "8ed28443164047016f70": {
+          "name": "Oqjetpes",
+          "association": "KAZ",
+          "founded": 1968,
+          "city": "Kokshetau"
+        },
+        "86c9e11ed9ecdf060948": {
+          "name": "Aqtobe",
+          "association": "KAZ",
+          "founded": 1967,
+          "city": "Aktobe"
+        },
+        "191fd81b17fc77af508a": {
+          "name": "FC Elimai Semei",
+          "association": "KAZ",
+          "city": "Semey"
+        },
+        "40e339f2d7fd7e09ea49": {
+          "name": "FC Tobol",
+          "association": "KAZ",
+          "founded": 1967,
+          "city": "Kostanay"
+        },
+        "51c19678f6066f341a9e": {
+          "name": "Jenis",
+          "association": "KAZ",
+          "founded": 1964,
+          "city": "Astana"
+        },
+        "88945e6623ae3b9716e3": {
+          "name": "Qyzyljar",
+          "association": "KAZ",
+          "founded": 1968,
+          "city": "Petropavl"
+        },
+        "b8373a2c06a6228887b8": {
+          "name": "Kaspii",
+          "association": "KAZ",
+          "founded": 1979,
+          "city": "Aktau"
+        },
+        "25fbb3a59c7339010737": {
+          "name": "Ertis",
+          "association": "KAZ",
+          "city": "Pavlodar"
+        },
+        "f5e1124dac1fa9f91d5e": {
+          "name": "FC Atyrau",
+          "association": "KAZ",
+          "city": "Atyrau"
+        },
+        "5b6774ba1ca1ca4fc7f8": {
+          "name": "Jetisu",
+          "association": "KAZ",
+          "founded": 1981,
+          "city": "Taldykorgan"
+        },
+        "c6b9f0d61e18b44e4d37": {
+          "name": "Qaisar",
+          "association": "KAZ",
+          "founded": 1968,
+          "city": "Kyzylorda"
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2026_Kazakhstan_Premier_League",
+      "section": "Season stadium table (reference only)",
+      "competition": "KAZ.1",
+      "clubs": {
+        "45089f0452cec4e98aa6": {
+          "name": "Altai",
+          "association": "KAZ",
+          "ground": {
+            "name": "Vostok Stadium",
+            "capacity": 8500,
+            "city": "Oskemen"
+          }
+        },
+        "86c9e11ed9ecdf060948": {
+          "name": "Aqtobe",
+          "association": "KAZ",
+          "ground": {
+            "name": "Central Stadium",
+            "capacity": 12729,
+            "city": "Aktobe"
+          }
+        },
+        "79dd98b81ad05c555122": {
+          "name": "FC Astana",
+          "association": "KAZ",
+          "ground": {
+            "name": "Astana Arena",
+            "capacity": 30200,
+            "city": "Astana"
+          }
+        },
+        "f5e1124dac1fa9f91d5e": {
+          "name": "FC Atyrau",
+          "association": "KAZ",
+          "ground": {
+            "name": "Munaishy Stadium",
+            "capacity": 8900,
+            "city": "Atyrau"
+          }
+        },
+        "b8373a2c06a6228887b8": {
+          "name": "Kaspii",
+          "association": "KAZ",
+          "ground": {
+            "name": "Zhastar Stadium",
+            "capacity": 5000,
+            "city": "Aktau"
+          }
+        },
+        "191fd81b17fc77af508a": {
+          "name": "FC Elimai Semei",
+          "association": "KAZ",
+          "ground": {
+            "name": "Spartak Stadium",
+            "capacity": 8000,
+            "city": "Semey"
+          }
+        },
+        "25fbb3a59c7339010737": {
+          "name": "Ertis",
+          "association": "KAZ",
+          "ground": {
+            "name": "Central Stadium",
+            "capacity": 12000,
+            "city": "Pavlodar"
+          }
+        },
+        "f0d978648bc630d7c0b4": {
+          "name": "FC Kairat Almaty",
+          "association": "KAZ",
+          "ground": {
+            "name": "Central Stadium",
+            "capacity": 23804,
+            "city": "Almaty"
+          }
+        },
+        "c6b9f0d61e18b44e4d37": {
+          "name": "Qaisar",
+          "association": "KAZ",
+          "ground": {
+            "name": "Gany Muratbayev Stadium",
+            "capacity": 7500,
+            "city": "Kyzylorda"
+          }
+        },
+        "88945e6623ae3b9716e3": {
+          "name": "Qyzyljar",
+          "association": "KAZ",
+          "ground": {
+            "name": "Karasai Stadium",
+            "capacity": 11000,
+            "city": "Petropavl"
+          }
+        },
+        "8ed28443164047016f70": {
+          "name": "Oqjetpes",
+          "association": "KAZ",
+          "ground": {
+            "name": "Torpedo Stadium",
+            "capacity": 4100,
+            "city": "Kokshetau"
+          }
+        },
+        "b34a2770643d214043ee": {
+          "name": "FC Ordabasy Shymkent",
+          "association": "KAZ",
+          "ground": {
+            "name": "Kazhymukan Munaitpasov Stadium",
+            "capacity": 20000,
+            "city": "Shymkent"
+          }
+        },
+        "40e339f2d7fd7e09ea49": {
+          "name": "FC Tobol",
+          "association": "KAZ",
+          "ground": {
+            "name": "Central Stadium",
+            "capacity": 9500,
+            "city": "Kostanay"
+          }
+        },
+        "38e1984bcb72bd7f7fbe": {
+          "name": "Ulytau",
+          "association": "KAZ",
+          "ground": {
+            "name": "Metallurg Stadium",
+            "capacity": 2500,
+            "city": "Jezkazgan"
+          }
+        },
+        "51c19678f6066f341a9e": {
+          "name": "Jenis",
+          "association": "KAZ",
+          "ground": {
+            "name": "Astana Arena",
+            "capacity": 30200,
+            "city": "Astana"
+          }
+        },
+        "5b6774ba1ca1ca4fc7f8": {
+          "name": "Jetisu",
+          "association": "KAZ",
+          "ground": {
+            "name": "Samat Suyumbayev Stadium",
+            "capacity": 4000,
+            "city": "Taldykorgan"
+          }
+        }
+      }
+    }
+  ]
+}
