@@ -1,3 +1,4 @@
+import {openingSeed} from './july'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
 import { check, playMatch, validateScore } from './match'
@@ -36,6 +37,8 @@ class DateMembership {
 export class Calendar {
   readonly clubs: Record<string, Club> = {}
   readonly editions: Edition[] = []
+  private readonly opening=new Map<string,{date:string;exact:boolean}>()
+  private readonly publishedTies=new Set<string>()
   private readonly fixtureIds = new Map<string,Set<string>>()
   private readonly booked = new DateMembership()
   private readonly fixed = new DateMembership()
@@ -171,7 +174,19 @@ export class Calendar {
         check(id === c.id, 'Club ID mismatch')
         register(c, p.estimates?.[id])
       }
+      const prefix=p.competition+'/'+p.season+'/'
+      if(p.fixtureRevision&&p.start==='2026-07-01') for(const tie of p.ties??[]){
+        if(!Array.isArray(tie))this.publishedTies.add(prefix+(tie as {id:string}).id)
+      }
+      const provisional=new Set(p.opening?.provisional)
       for (const g of p.scheduled ?? []) {
+        const pair=g.home+'/'+g.away
+        if(p.fixtureRevision){
+          const stage=p.tier||p.competition.startsWith('UEFA.')?'league':
+            p.competition==='ENG.FA'?'R3':p.competition==='ENG.EFL'||p.competition==='ESP.Supercup'?'SF':
+            p.competition.endsWith('.Cup')?'round-1':'final'
+          this.opening.set(prefix+stage+'/'+pair,{date:g.date,exact:!provisional.has(pair)})
+        }
         check(Object.keys(g).every(k => ['home', 'away', 'date', 'round'].includes(k)), 'Unexpected scheduled result')
       }
       for (const g of [...p.results, ...p.scheduled ?? []]) {
@@ -199,7 +214,7 @@ export class Calendar {
     for (const id of unique(ids, code).slice().sort()) this.add(e, id)
     if (pack) {
       if (pack.status === 'retrospective_membership_only') warning(e, 'Retrospective membership only. No verified results.')
-      if (pack.status === 'provisional_results') warning(e, 'Provisional results. Unrecorded pairings scheduled as simulations.')
+      if (!pack.opening && pack.status === 'provisional_results') warning(e, 'Provisional results. Unrecorded pairings scheduled as simulations.')
       for (const g of pack.results) {
         validateScore(g)
         check(typeof g.counts === 'boolean' && !!g.id, 'Invalid historical fixture')
@@ -225,6 +240,14 @@ export class Calendar {
     if(!ids)this.fixtureIds.set(edition,ids=new Set())
     check(!ids.has(id),'Duplicate match '+key)
     ids.add(id)
+    // A playoff can repeat a league pairing, even at the same ground.
+    const publication=!plan.score&&this.opening.get(edition+'/'+stage+'/'+home+'/'+away)
+    const publishedTie=plan.tie&&this.publishedTies.has(edition+'/'+plan.tie)
+    const seedSide=publishedTie&&plan.tie?openingSeed(plan.tie):undefined
+    if(publication){
+      plan={...plan,date:publication.date}
+      recorded=true
+    }
     let date = plan.date
     validDate(date)
     if (recorded && !plan.score) check(date >= this.input.start, 'Pre-start schedule without result')
@@ -289,7 +312,9 @@ export class Calendar {
     const cutoff=this.input.options.historicalCutoff
     const unknown=!!cutoff&&!plan.score&&(date<cutoff||!recorded&&plan.date<cutoff)
     const f: Fixture = { source: 'scheduled', counts: true, ...plan, id, date,
-      ...(cutoff&&recorded?{publishedDate:true as const}:{}),
+      ...(seedSide?{seededClub:(seedSide==='first')===(plan.leg===1)?home:away}:{}),
+      ...(publication||publishedTie?{publishedPairing:true as const}:{}),
+      ...((publication?publication.exact:cutoff&&recorded)?{publishedDate:true as const}:{}),
       ...(unknown?{historicalUnknown:true as const}:{}) }
     if(unknown)warning(e,'Historical fixtures/results are incomplete; unsourced matches are not simulated.')
     if(this.c45 && recorded && e.competition.startsWith('UEFA.')) for(const id of [home,away]) {

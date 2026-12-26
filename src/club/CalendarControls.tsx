@@ -44,7 +44,7 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
     competitions.set(e.competition,e.title)
     for(const f of e.fixtures) {
       if(f.historicalUnknown||f.score||!f.counts||!f.date||f.date<state.date)continue
-      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!!state.options.historicalCutoff&&!f.publishedDate,projectedPairing:!!state.options.historicalCutoff&&!f.publishedDate,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],
+      include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!f.publishedDate,projectedPairing:!f.publishedDate&&!f.publishedPairing,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],
         home:e.clubs[f.home]?.name??f.home,away:e.clubs[f.away]?.name??f.away})
     }
   }

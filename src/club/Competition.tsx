@@ -298,7 +298,7 @@ export function Matches({edition:e,detailed,act,playable,focus,busy}:{focus?:str
   const [single,setSingle]=useState(focus);
   const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const focused=single&&legs.has(single);
-  const matches=e.fixtures.filter(f=>!f.historicalUnknown||f.publishedDate).filter(f=>!focused||f.id===single).filter(f=>!team||f.home===team||f.away===team)
+  const matches=e.fixtures.filter(f=>!f.historicalUnknown||f.publishedDate||f.publishedPairing).filter(f=>!focused||f.id===single).filter(f=>!team||f.home===team||f.away===team)
     .filter(f=>filter==='all'||(filter==='upcoming'?!f.score&&!f.historicalUnknown:filter==='played'?f.score:f.source==='edited'))
     .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
   return <div className="p-3">

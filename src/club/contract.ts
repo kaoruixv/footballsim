@@ -31,6 +31,8 @@ export type Pack = Entry & {
   start: Start; releaseReady: false; source: string;
   clubs: Record<string, Club>; results: Result[]; standings?: Record<string, Row>;
   rules: Record<string, unknown>; remainingPairs?: [string,string][];
+  fixtureRevision?: 'r2-v1'
+  opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: {home:string; away:string; date:string; round:number}[];
   drawn?:string; deductions?:{knownBy:string; club:string; delta:number}[];
   ties?: unknown[]; estimates: Record<string,number>; details: string[];
@@ -42,6 +44,8 @@ export const seasonId = (code:string, season:string) => code + '/' + season;
 export const matchId = (edition:string, id:string) => edition + '/' + id;
 
 export type Fixture = {
+  seededClub?:string
+  publishedPairing?:true
   historicalUnknown?:true; publishedDate?:true;
   players?:import('../engine/management').PlayerReport;
   id:string; home:string; away:string; originalDate?:string; date?:string; counts:boolean;

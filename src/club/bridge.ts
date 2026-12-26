@@ -125,15 +125,19 @@ export function preview(pack:Pack, edits:Record<string,Score>):Edition {
       source:score?'edited':'historical',score:score??{hg:r.hg,ag:r.ag}};
   });
   for (const f of pack.scheduled??[]) {
-    fixtures.push({...f,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
+    fixtures.push({...f,publishedPairing:true,publishedDate:pack.opening?.provisional.includes(f.home+'/'+f.away)?undefined:true,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
   }
-  for (const tie of pack.ties??[]) {
+  if(pack.opening?.postponed){
+    const f=pack.opening.postponed;
+    fixtures.push({...f,publishedPairing:true,counts:true,source:'scheduled',id:matchId(key,[f.round,f.home,f.away].join('-'))});
+  }
+  for (const tie of pack.opening?[]:pack.ties??[]) {
     if (Array.isArray(tie)) {
       const [home,away]=tie;
-      fixtures.push({home,away,id:matchId(key,home+'-'+away),source:'scheduled',counts:true});
+      fixtures.push({home,away,publishedPairing:true,id:matchId(key,home+'-'+away),source:'scheduled',counts:true});
     } else {
       const draw=tie as {id:string;first:{club?:string};second:{club?:string}};
-      if (draw.first.club && draw.second.club) fixtures.push({id:matchId(key,draw.id),home:draw.first.club,
+      if (draw.first.club && draw.second.club) fixtures.push({publishedPairing:true,id:matchId(key,draw.id),home:draw.first.club,
         away:draw.second.club,source:'scheduled',counts:true});
     }
   }

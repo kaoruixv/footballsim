@@ -14,6 +14,8 @@ export type Pack = {
   clubs: Record<string, Club>; estimates?: Record<string, number>
   results: (Pairing & Score & { id: string; date: string; counts: boolean; round?: number })[]
   standings?: Record<string, { adjustment: number }>; deductions?: { club: string; delta: number; knownBy: string }[]
+  fixtureRevision?: 'r2-v1'
+  opening?: {sources:string[];provisional:string[]; postponed?:{home:string;away:string;round:number}}
   scheduled?: (Pairing & { date: string; round: number })[]
   ties?: unknown[]; rules?: Record<string, unknown>; round?: string; legs?: number
   legWindows?: string[][]; drawn?: string
@@ -21,6 +23,8 @@ export type Pack = {
 export type Fixture = Pairing & {
   id: string; stage: string; date: string; originalDate?: string; counts: boolean; round?: number; neutral?: boolean
   tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; drawWinner?: string; noExtraTime?: boolean
+  seededClub?:string
+  publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
   players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
