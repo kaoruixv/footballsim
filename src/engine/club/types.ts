@@ -124,6 +124,9 @@ export type Options = MatchOptions & {
 }
 export type Inputs = {
   start: Start; seed: number; packs: Pack[]; options: Options; settings: Settings
+  // Explicit simulations can run ahead of the shared calendar. Replay each
+  // batch against the games known at that point, including after rollover.
+  kickoffWindows?:{date:string;matches:string[]}[]
   ratingAsOf?: Record<string,string>
   date: string; played: string[]; edits: Record<string, Score>
 }

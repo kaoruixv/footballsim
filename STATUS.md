@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## Club match dynamics · v5
+
+- Local `codex/club-match-dynamics` from `189f96b0`, verified code `004b2af57c89b768ddda887232461f96a4a35bdf`. Automatic and managed teams share the lineup and tactics model. Team styles are simulated. Morale, workload and scoped suspensions replay in fixture order. Explicitly simulated games retain their kickoff history. New club saves opt into v5. Older timelines keep their pinned policy.
+- Passed 12 targeted gates, no reuse. [Receipt](../qa-club-elo-table/browser-4iIx3D/summary.txt) includes production build, scoring saves, legacy through v4, [dynamics](scripts/clubMatchDynamics.mjs), club UI and match, competition and UI browsers. [Style controls](../qa-club-elo-table/browser-4iIx3D/match-dynamics-styles.txt) at 360/1280, tactics suite and 100-seed January Championship draw check passed. [Full pyramid](../qa-club-elo-table/browser-4iIx3D/match-dynamics-pyramid.txt) via `node scripts/clubAdvance.mjs half-year-v6 2030-07-01` passed both starts, including the UEFA.co explicit-play regression and save validation. Earlier release copy lacks the playoff and kickoff-window fixes.
+- Scope limits include six curated rivalries and named-player bookings only. [Ban rules](src/engine/club/availability.ts) cover English league and cup profiles and UEFA club competitions. Other competitions default to five cards. Qualifying appearances approximate registration. No new held-out scoring calibration. Next run the full QA plan on the integrated release candidate. No push, merge or deployment.
+
 ## 1.4.0 integration · 2026-12-26
 
 - Local `codex/140-integration` in `work/140-integration`. Base `266aa5c8e766f9f40db3ce9dcce9d009d97c748b` retains R1, R5 including the single format dialog, and the AFC 2010 withdrawal fix. Version remains 1.3.1. No push, main merge or deployment.
