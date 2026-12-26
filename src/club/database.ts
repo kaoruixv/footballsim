@@ -1,6 +1,7 @@
 import {validRoles} from '../engine/roleAssignment'
 import {starts, type Squad, type Catalogue, type Club, type Evidence, type Pack, type Settings, type Start, type Score} from './contract';
 
+import {openingPacks,cupRelease,publishedCup} from './opening'
 import release from './release.json';
 
 import {cupEntries} from '../engine/club'
@@ -17,10 +18,16 @@ export const julyCup = {
   teams:0,results:0,elo:0,ties:0
 } as const;
 export function generatedEntries(start:Start) {
+  return cupTemplates(start).map(e=>{
+    const draw=cupRelease(start,e.competition);
+    return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
+  });
+}
+function cupTemplates(start:Start) {
   return [...cupEntries(start), ...(start==='2026-07-01'?[julyCup]:[])];
 }
 function generatedCup(start:Start, code:string):Pack | undefined {
-  const entry=generatedEntries(start).find(e=>e.competition===code);
+  const entry=cupTemplates(start).find(e=>e.competition===code);
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
   return {competition,season,title,tier,status,start,releaseReady:false,
@@ -121,9 +128,37 @@ export function validatePack(p:Pack, start:Start, code:string) {
       count(r.away,r.ag,r.hg);
     }
   }
+  const fixtures=new Set(p.results.filter(r=>r.counts).map(r=>r.home+'/'+r.away));
+  const bookings=new Set<string>();
   for (const g of p.scheduled??[]) {
+    if(p.opening){
+      check(g.home!==g.away&&Number.isSafeInteger(g.round)&&g.round>0&&!fixtures.has(g.home+'/'+g.away),'Duplicate or invalid opening fixture.');
+      fixtures.add(g.home+'/'+g.away);
+      for(const id of [g.home,g.away]){
+        check(!bookings.has(g.date+'/'+id),'Duplicate opening date.');
+        bookings.add(g.date+'/'+id);
+      }
+    }
     check(validDate(g.date) && g.date>=start && member(g.home) && member(g.away) &&
       Object.keys(g).every(k=>['home','away','date','round'].includes(k)), 'Invalid future fixture.');
+  }
+  if(p.opening){
+    const size=Object.keys(p.clubs).length;
+    check(p.opening.sources?.length&&p.opening.sources.every(url=>typeof url==='string'&&url.startsWith('https://')));
+    check(p.fixtureRevision==='r2-v1'&&Array.isArray(p.opening.provisional)&&p.opening.provisional.every(k=>fixtures.has(k)));
+    if(p.opening.postponed){
+      const {home,away,round}=p.opening.postponed;
+      check(member(home)&&member(away)&&home!==away&&Number.isSafeInteger(round)&&round>0&&!fixtures.has(home+'/'+away));
+      fixtures.add(home+'/'+away);
+    }
+    if(p.tier)check(fixtures.size===size*(size-1),'Incomplete published season.');
+    else {
+      check(p.ties?.length&&p.scheduled?.length===p.ties.length*(code==='ENG.EFL'?2:1));
+      for(const pair of p.ties){
+        check(Array.isArray(pair)&&fixtures.has(pair[0]+'/'+pair[1]));
+        if(code==='ENG.EFL')check(fixtures.has(pair[1]+'/'+pair[0]));
+      }
+    }
   }
   for (const pair of p.remainingPairs??[]) check(pair.length===2 && pair.every(member));
   if (p.drawn) check(validDate(p.drawn) && p.drawn<start);
@@ -240,7 +275,7 @@ export class ClubDatabase {
       return data;
     });
   }
-  async load(start:Start, settings:Settings, version=databaseVersion) {
+  async load(start:Start, settings:Settings, version=databaseVersion, opening=true) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs:Pack[] = [];
@@ -258,7 +293,19 @@ export class ClubDatabase {
       }
     };
     await Promise.all(Array.from({length:Math.min(8,codes.length)},loadNext));
-    return packs;
+    if(!opening||version!==databaseVersion)return packs;
+    const loaded=await openingPacks(packs);
+    const index=new Map(loaded.map(p=>[p.competition,p]));
+    for(const [i,p] of loaded.entries()){
+      const release=cupRelease(start,p.competition);
+      if(release){
+        for(const c of release.leagues)if(!index.has(c))
+          index.set(c,validatePack(await this.json<Pack>(start,'core/'+c,version),start,c));
+        loaded[i]=publishedCup(p,release,release.leagues.map(c=>index.get(c)!));
+      }
+      if(loaded[i].opening)validatePack(loaded[i],start,p.competition);
+    }
+    return loaded;
   }
   async reserve(start:Start, settings:Settings, version=databaseVersion) {
     if (!['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code])) return [];

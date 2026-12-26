@@ -38,6 +38,14 @@ export function spanishSeeds(cal:Calendar,year:number,current:Editions,previous:
 export function specialCup(cal:Calendar,p:Pack,year:number,current:Editions,previous:Editions,entries:Set<string>) {
   const code=p.competition
   const e=cal.open(code,p.title,season(year),[])
+  if(p.opening&&p.scheduled&&p.season===e.season){
+    const spain=code==='ESP.Supercup'
+    const winners=cal.round(e,spain?'SF':'final',p.scheduled,p.scheduled[0].date,1,code!=='GER.Supercup',!spain)
+    if(!winners)return e
+    e.champion=spain?cal.tie(e,'final',winners[0],winners[1],'2026-01-11',1,true)?.winner:winners[0]
+    e.complete=!!e.champion
+    return e
+  }
   if (year===2025) {
     e.deferred=true
     warning(e,'Opening cup not reconstructed. Simulation begins next season.')

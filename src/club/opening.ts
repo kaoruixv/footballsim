@@ -1,0 +1,103 @@
+import sourcesByStart from './openingSources.json'
+import type {Pack} from './contract'
+
+// Frozen releases, never the subsequently revised results feed. Tuples are
+// [calendar day, round (or leg for EFL), home, away, individual date confirmed].
+// Round-only days are simulation slots, not assertions of exact kick-off dates.
+export async function openingPacks(packs:Pack[]):Promise<Pack[]> {
+  if(!packs.length)return []
+  const start=packs[0].start
+  const sources:Record<string,string[]>=sourcesByStart[start]
+  const data:Record<string,(string|number)[][]>=start==='2026-01-01'
+    ?(await import('./opening01.json')).default:(await import('./opening07.json')).default
+  return packs.map(p=>{
+    if(p.start!==start)throw Error('Mixed opening dates')
+    const rows=data[p.competition]
+    const fixtureRevision='r2-v1' as const
+    if(!rows)return {...p,fixtureRevision}
+    if(p.scheduled?.length)throw Error('Conflicting opening schedules')
+    const provisional:string[]=[]
+    const scheduled=rows.map(([date,round,home,away,fixed])=>{
+      if(typeof date!=='string'||typeof round!=='number'||typeof home!=='string'||typeof away!=='string'||
+        (fixed!==0&&fixed!==1))throw Error('Invalid published pairing')
+      if(!fixed)provisional.push(home+'/'+away)
+      return {date,round,home,away}
+    })
+    const postponed=start==='2026-01-01'&&p.competition==='ESP.1'?
+      {home:'ad5ef26411b3c5b8978d',away:'b3ae10641b35f876253c',round:16}:undefined
+    if(start==='2026-01-01'&&p.competition==='FRA.2')p=bastiaAward(p)
+    return {...p,fixtureRevision,scheduled,opening:{sources:sources[p.competition],provisional,...(postponed?{postponed}:{})}}
+  })
+}
+
+// Draw records reference clubs in the same snapshot. Borrowing the validated
+// league entries also preserves the profile and roster workstream's identifiers.
+type CupRelease={knownBy:string;source:string;leagues:string[];games:[string,string,string][]}
+export function cupRelease(start:Pack['start'],code:string):CupRelease|undefined {
+  const january:Record<string,CupRelease>={
+    'GER.Cup':{knownBy:'2025-12-31',leagues:['GER.1','GER.2'],
+      source:'https://media.dfl.de/sites/2/2025/12/zuRQPmWY_BL_Spieltage-20-24.pdf',
+      games:[
+        ['2026-02-03','Bayer 04 Leverkusen','FC St. Pauli'],
+        ['2026-02-04','Holstein Kiel','VfB Stuttgart'],
+        ['2026-02-10','Hertha BSC','SC Freiburg'],
+        ['2026-02-11','Bayern München','RB Leipzig']
+      ]},
+    'NED.Cup':{knownBy:'2025-12-23',leagues:['NED.1','NED.2','NED.3'],
+      source:'https://www.eurojackpotknvbbeker.nl/node/1561',
+      games:[
+        ['2026-01-13','De Treffers (Groesbeek)','NEC Nijmegen'],
+        ['2026-01-13','FC Utrecht','FC Twente'],
+        ['2026-01-14','FC Den Bosch','PSV Eindhoven'],
+        ['2026-01-14','Go Ahead Eagles','Heracles Almelo'],
+        ['2026-01-14','Almere City FC','SC Telstar'],
+        ['2026-01-14','AZ Alkmaar','Ajax Amsterdam'],
+        ['2026-01-15','SC Heerenveen','RKC Waalwijk'],
+        ['2026-01-15','Sparta Rotterdam','FC Volendam']
+      ]},
+    'ESP.Supercup':{knownBy:'2025-10-07',leagues:['ESP.1'],
+      source:'https://rfef.es/es/noticias/confirmado-el-orden-de-juego-de-la-supercopa-de-espana',
+      games:[['2026-01-07','FC Barcelona','Athletic Club Bilbao'],['2026-01-08','Atlético Madrid','Real Madrid']]}
+  }
+  const july:Record<string,CupRelease>={
+    'GER.Supercup':{knownBy:'2026-05-27',leagues:['GER.1'],
+      source:'https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584',
+      games:[['2026-08-22','Borussia Dortmund','Bayern München']]},
+    'ENG.Shield':{knownBy:'2026-05-20',leagues:['ENG.1'],
+      source:'https://www.thefa.com/news/2026/mar/23/fa-community-shield-2026-details-confirmed-20262303',
+      games:[['2026-08-16','Arsenal FC','Manchester City FC']]}
+  }
+  return (start==='2026-01-01'?january:july)[code]
+}
+
+export function publishedCup(p:Pack,release:CupRelease,leagues:Pack[]):Pack {
+  const clubs:Pack['clubs']={}, estimates:Pack['estimates']={}
+  function resolve(name:string){
+    const matches=leagues.flatMap(l=>Object.values(l.clubs).filter(c=>c.name===name).map(c=>({l,c})))
+    if(matches.length!==1)throw Error('Unresolved cup entrant '+name)
+    const {l,c}=matches[0]
+    clubs[c.id]=c
+    if(Object.hasOwn(l.estimates,c.id))estimates[c.id]=l.estimates[c.id]
+    return c.id
+  }
+  if(release.knownBy>=p.start||leagues.some(l=>l.start!==p.start))throw Error('Invalid cup cutoff')
+  const scheduled=release.games.map(([date,h,a])=>({date,home:resolve(h),away:resolve(a),round:1}))
+  return {...p,source:release.source,status:'published_draw',clubs,estimates,scheduled,fixtureRevision:'r2-v1',
+    opening:{sources:[release.source],provisional:[]},ties:scheduled.map(g=>[g.home,g.away]),details:Object.keys(clubs)}
+}
+
+// LFP ruling of 22 December. This award was absent from the score feed.
+// Keep the prior pack untouched for saves created before the supplement.
+function bastiaAward(p:Pack):Pack {
+  const home='dcf44178f02c35dea253',away='e76c45b2fb082cc594d8'
+  if(p.clubs[home]?.name!=='SC Bastia'||p.clubs[away]?.name!=='Red Star FC'||!p.standings)
+    throw Error('Invalid Ligue 2 award participants')
+  const standings=structuredClone(p.standings)
+  const h=standings[home],a=standings[away]
+  h.played++;h.lost++;h.ga+=3;h.gd-=3
+  a.played++;a.won++;a.gf+=3;a.gd+=3;a.points+=3
+  if('awayWins' in a&&typeof a.awayWins==='number')a.awayWins++
+  if('awayGoals' in a&&typeof a.awayGoals==='number')a.awayGoals+=3
+  const award={id:'1f0a4fe3268ae1facdd5',date:'2025-12-05',round:16,home,away,hg:0,ag:3,counts:true}
+  return {...p,standings,results:[...p.results,award].sort((x,y)=>x.date.localeCompare(y.date))}
+}

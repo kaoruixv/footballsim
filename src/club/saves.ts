@@ -75,7 +75,7 @@ export function validate(t:Timeline) {
 function rosterKeys(packs:Pack[],detailed:Pack[]){
   const keys=new Set<string>();
   for(const p of detailed){
-    if(p.source!=='simulation')keys.add(p.competition);
+    if(p.source!=='simulation'&&!(p.opening&&!p.tier&&!['ENG.FA','ENG.EFL'].includes(p.competition)))keys.add(p.competition);
     else {
       const host=p.competition==='LIE.Cup'?'SUI':p.competition.split('.')[0];
       for(const league of packs)if(league.tier&&league.competition.startsWith(host+'.'))keys.add(league.competition);
@@ -97,7 +97,7 @@ export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|
   const strict=realOnly&&rosterDatabase(t.database);
 
   const [extra,reserve]=await Promise.all([
-    Object.keys(missing).length ? db.load(t.start,missing,t.database) : [],
+    Object.keys(missing).length ? db.load(t.start,missing,t.database,t.snapshot.packs[0]?.fixtureRevision==='r2-v1') : [],
     db.reserve(t.start,settings,t.database)
   ]);
   const packs=[...t.snapshot.packs,...extra];

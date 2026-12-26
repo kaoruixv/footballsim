@@ -68,3 +68,18 @@ export function julySeeding(routes:Access,packs:import('./types').Pack[]) {
   }
   return result
 }
+
+// Opening draw seed positions belong to slots, never to a future winner.
+// Published Q1/Q2 draw order, indexed by the numeric part of each C0.18
+// tie ID. 1 = first slot, 2 = second. No side asserted for the six
+// Conference champions-path loser ties. See R2-FIXTURES.md.
+const seedSides:Record<string,string>={
+  'cl.Q1':'22112222211111', 'cl.Q2':'22222211222211',
+  'el.Q1':'111112', 'el.Q2':'212222222',
+  'co.Q1':'22221111222222221111222221',
+  'co.Q2':'------1111111222222222222222222222222222222111111'
+}
+export function openingSeed(id:string){
+  const side=seedSides[id.slice(0,5)]?.[Number(id.slice(6))-1]
+  return side==='1'?'first':side==='2'?'second':undefined
+}

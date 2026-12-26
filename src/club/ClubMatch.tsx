@@ -10,14 +10,20 @@ import type {Club,Edition,Fixture} from './contract';
 import {Crest} from './Crest';
 
 const team=(club?:Club)=> <span className="club-side min-w-0"><Crest club={club}/><span className="min-w-0 [overflow-wrap:anywhere]">{club?.name??'Unknown'}</span></span>;
-export const fixtureStatus=(f:Fixture)=>f.historicalUnknown?(f.publishedDate?'Published fixture · result unknown':'Historical fixture unknown'):!f.counts?'Annulled':f.source==='scheduled'?(f.publishedDate?'Published fixture':'Simulation schedule'):f.source;
+export function fixtureStatus(f:Fixture){
+  if(f.historicalUnknown)return f.publishedDate?'Published fixture · result unknown':
+    f.publishedPairing?'Published pairing · result unknown':'Historical fixture unknown'
+  if(!f.counts)return 'Annulled'
+  if(f.source!=='scheduled')return f.source
+  return f.publishedDate?'Published fixture':f.publishedPairing?'Published pairing · provisional date':'Simulation schedule'
+}
 export function ClubFixtureCard({fixture:f,clubs,select}:{fixture:Fixture;clubs:Edition['clubs'];select:()=>void}){
   return <button className="fixture-tile club-fixture-tile fm-card w-full rounded-md border p-3 text-left" onClick={select}>
     <div className="mb-2 flex flex-wrap justify-between gap-1 text-[11px] text-muted">
       <span>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'}{f.stage?' · '+f.stage:''}{f.leg?' · Leg '+f.leg:''}</span>
       <span>{fixtureStatus(f)}</span>
     </div>
-    <FixtureScoreline home={team(f.historicalUnknown&&!f.publishedDate?undefined:clubs[f.home])} away={team(f.historicalUnknown&&!f.publishedDate?undefined:clubs[f.away])}
+    <FixtureScoreline home={team(f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:clubs[f.home])} away={team(f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:clubs[f.away])}
       score={<span className="fixture-score rounded border border-line bg-canvas px-2 py-1 text-center font-bold text-heading">{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks&&<small className="block text-amber-ink">({f.score.kicks.join('–')}p)</small>}</span>}/>
     <div className="mt-2 flex flex-wrap justify-between gap-1 border-t border-line pt-2 text-[11px] text-muted">
       <span>{f.historicalUnknown?'Historical result unknown':f.score&&!f.players?'Team score only':f.score?'Match report':f.date?'Scheduled':'Date unknown'}</span>
@@ -56,11 +62,11 @@ export function ClubMatchCentre({fixture:f,edition,close,edit,play,blocked,busy,
     <Modal title="Club match centre" onClose={close} className="match-room club-match-centre">
       <div className="match-layout">
         <header className="scoreboard">
-          <div className="competition-line"><div>{edition.competition} · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
+          <div className="competition-line"><div>{edition.competition} · {edition.season}<small>{f.historicalUnknown&&!f.publishedDate?'Date unknown':f.date??'Date unknown'} · {fixtureStatus(f)}{f.seededClub&&' · Seeded slot: '+edition.clubs[f.seededClub]?.name}</small></div><button onClick={close} aria-label="Close match centre"><X size={19}/></button></div>
           <div className="scores">
-            <div>{badge(f.historicalUnknown&&!f.publishedDate?undefined:teams[f.home],'xl')}<b>{f.historicalUnknown&&!f.publishedDate?'Unknown':edition.clubs[f.home]?.name??'Unknown'}</b></div>
+            <div>{badge(f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:teams[f.home],'xl')}<b>{f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?'Unknown':edition.clubs[f.home]?.name??'Unknown'}</b></div>
             <div><strong>{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}</strong><small>{status}</small>{f.score?.kicks&&<b>Pen. {f.score.kicks.join('–')}</b>}{first&&f.score&&<b>Aggregate {first.ag+f.score.hg}–{first.hg+f.score.ag}</b>}</div>
-            <div>{badge(f.historicalUnknown&&!f.publishedDate?undefined:teams[f.away],'xl')}<b>{f.historicalUnknown&&!f.publishedDate?'Unknown':edition.clubs[f.away]?.name??'Unknown'}</b></div>
+            <div>{badge(f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:teams[f.away],'xl')}<b>{f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?'Unknown':edition.clubs[f.away]?.name??'Unknown'}</b></div>
           </div>
         </header>
         <div className="p-3">
