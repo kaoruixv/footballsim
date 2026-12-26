@@ -7,6 +7,7 @@ import {MatchSheets} from '../components/TeamEditor';
 import {matchHighlights} from '../engine/matchEvents';
 import type {Match} from '../types';
 import type {Club,Edition,Fixture} from './contract';
+import {Crest} from './Crest';
 import {ClubLink} from './profiles/context';
 import {useProfileData,referenceGround} from './profiles/data';
 

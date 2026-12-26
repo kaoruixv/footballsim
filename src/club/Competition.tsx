@@ -185,7 +185,7 @@ function Table({edition:e,preview=false,limit,pack,packs=[],state,coefficients}:
       <summary>R{phase.round} · {phase.label}</summary>
       {phase.groups.map(g=><section key={g.label}>
         {(phase.groups.length>1||phase.label==='Playoffs')&&<h4 className="font-semibold">{g.label}</h4>}
-        {!!g.table.length&&g.table!==e.table&&<Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:g.fixtures,table:g.table,movements:[]}} openClub={openClub}/>}
+        {!!g.table.length&&g.table!==e.table&&<Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:g.fixtures,table:g.table,movements:[]}}/>}
         <details><summary>Results and fixtures ({g.fixtures.length})</summary>
           <ul className="max-h-60 overflow-auto">{g.fixtures.map(f=><li key={f.id}>{f.date} · <ClubLink club={e.clubs[f.home]} crest={false}/> {f.score?f.score.hg+'–'+f.score.ag:'v'} <ClubLink club={e.clubs[f.away]} crest={false}/></li>)}</ul>
         </details>
