@@ -115,8 +115,8 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,7,0,0,7,yes
 2026-01-01,GIB,GIB.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
 2026-01-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,0,yes
-2026-01-01,GRE,GRE.2.a,10,database-only,split 4/6,half,GRE.1,regional,2,2,0,0,0,yes
-2026-01-01,GRE,GRE.2.b,10,database-only,split 4/6,half,GRE.1,regional,2,1,0,0,0,yes
+2026-01-01,GRE,GRE.2.a,10,background,split 4/6,half,GRE.1,regional,2,2,0,0,0,yes
+2026-01-01,GRE,GRE.2.b,10,background,split 4/6,half,GRE.1,regional,2,1,0,0,0,yes
 2026-01-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,0,yes
 2026-01-01,HUN,HUN.3.ne,16,database-only,league,,HUN.2,hungary,4,4,0,0,0,yes

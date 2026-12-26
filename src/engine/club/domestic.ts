@@ -206,6 +206,15 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
         rankingHere.order=['coefficient','headPoints','headGd','headGoals','gd','gf','discipline']
         rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,r.points]))
         rankingHere.priorHeadOnly=true
+      } else if(code.startsWith('GRE.3.')&&cal.input.options.domesticPolicy==='selective-v9'&&size>=4&&size<=6){
+        // EPO appendix B. Draw numbers refer to the regular-season ranks.
+        const keys=size===6?[3,4,1,5,0,2]:[0,1,2,3,4]
+        const rounds=size===6?['415362','152436','123456','234561','315264']:
+          size===5?['1234','2345','3152','1524','4153']:['3124','1243','2314']
+        rounds.forEach((row,j)=>{
+          for(let k=0;k<row.length;k+=2)cal.game(e,{stage,round:j+1,date:day(splitStart,7*j),
+            home:members[keys[Number(row[k])-1]],away:members[keys[Number(row[k+1])-1]]})
+        })
       } else if(code.startsWith('SRB.')&&year>=2026&&playoffPolicy(cal.input.options.domesticPolicy)){
         const draw=serbianDraw(size)
         draw.forEach((pairs,j)=>pairs.forEach(([a,b])=>cal.game(e,{

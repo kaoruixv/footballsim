@@ -1,4 +1,4 @@
-import {playoffPolicy} from './federations'
+import {regionalPolicy,playoffPolicy} from './federations'
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
 import {startingHistory} from './uefaHistory'
@@ -159,7 +159,7 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const existing=awards.find(a=>a.id===id)
     // A Conference holder outside domestic awards can still take the
     // performance spot. Release its EL berth before rebalancing draws.
-    const performance=cal.input.options.domesticPolicy==='selective-v8'&&europa&&id&&!existing&&
+    const performance=regionalPolicy(cal.input.options.domesticPolicy)&&europa&&id&&!existing&&
       eps.includes(clubs[id].association)&&teams.get(clubs[id].association)?.find(club=>
         !awards.some(a=>a.id===club&&a.slot==='cl.direct'))===id
     const vacancy=performance||existing&&(existing.slot===direct||europa&&existing.slot.startsWith('cl.'))

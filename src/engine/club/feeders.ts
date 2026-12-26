@@ -1,7 +1,7 @@
+import {regionalPolicy,membershipPolicy,regionalliga} from './federations'
+import {gammaExchange} from './gamma'
 import {oberliga} from './oberliga'
-import {membershipPolicy} from './federations'
 import {warning,type Calendar} from './calendar'
-import {regionalliga} from './federations'
 import {reserveTeam} from './reserveRules'
 import type {Edition,LeagueRule} from './types'
 import {poolOrder,type RatingAt} from './pools'
@@ -109,9 +109,10 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
       if(projected)warning(liga,'Liga 3 places projected from four paired regional pools and a runners-up draw. Licences and future regions provisional.')
     }
   }
-  if(cal.input.options.domesticPolicy==='selective-v8'){
+  if(regionalPolicy(cal.input.options.domesticPolicy)){
     const a=leagues.get('GRE.2.a'),b=leagues.get('GRE.2.b')
-    if(year===2025&&a?.complete&&b?.complete&&leagues.get('GRE.1')?.complete){
+    if(cal.feeders['GRE.3'])gammaExchange(cal,leagues,fields,year,rating)
+    else if(year===2025&&a?.complete&&b?.complete&&leagues.get('GRE.1')?.complete){
       const unified=[a,b].flatMap(e=>{
         const ids=fields.get(e.competition)!
         const down=e.table!.map(r=>r.club).reverse().filter(id=>ids.includes(id)).slice(0,2)
@@ -124,7 +125,7 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
       for(const m of leagues.get('GRE.1')!.movements)if(m.target===b.competition)m.target=a.competition
     }
     const greek=leagues.get('GRE.2')??(!b?a:undefined)
-    if(greek&&played(greek)&&year>=2026){
+    if(!cal.feeders['GRE.3']&&greek&&played(greek)&&year>=2026){
       greek.feederDecision={from:'GRE.3',relegated:greek.table!.slice(-4).map(r=>r.club),admitted:[]}
       warning(greek,'Bottom four recorded. Gamma Ethniki replacements unavailable.')
     }

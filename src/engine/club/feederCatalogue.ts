@@ -1,4 +1,5 @@
-import {membershipPolicy} from './federations'
+import {regionalPolicy,membershipPolicy} from './federations'
+import gamma from './gammaMembers.json'
 import german from './oberligaMembers.json'
 import members from './feederMembers.json'
 import type {Club,Inputs} from './types'
@@ -20,7 +21,14 @@ export function feederCatalogue(input:Inputs) {
       id:'r3-'+code+'-'+encodeURIComponent(name),name,association:code.slice(0,3),elo:null,estimate
     })))
   }
-  if(input.options.domesticPolicy==='selective-v8')add('GER.5','GER.4.nord',german[january?0:1])
+  if(regionalPolicy(input.options.domesticPolicy))add('GER.5','GER.4.nord',german[january?0:1])
+  if(input.options.domesticPolicy==='selective-v9'){
+    if(january&&input.packs.some(p=>p.competition==='GRE.2.b')){
+      const known=new Set([...gamma.january.flat(),...Object.keys(gamma.aliases)])
+      add('GRE.3','GRE.2.a',gamma.january)
+      add('GRE.3.next','GRE.2.a',gamma.july.map(g=>g.filter(n=>!known.has(n))))
+    }else if(!january)add('GRE.3','GRE.2',gamma.july)
+  }
   add('ROU.3','ROU.2',members.romania[january?0:1])
   if(january){
     // Ten surviving PIL members depend on the simulated expansion draw.

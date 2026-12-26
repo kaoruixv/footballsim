@@ -1,4 +1,4 @@
-import {feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
+import {regionalPolicy,feederPolicy,auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
 import {rememberTable} from './phases'
@@ -70,7 +70,7 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
       if(games.some(f=>!f.score))return false
       rows.splice(0,leaders.length,...ranked.map(r=>rows.find(row=>row.club===r.club)!))
     }
-    if(rule.promotion?.automatic===2&&cal.input.options.domesticPolicy==='selective-v8'){
+    if(rule.promotion?.automatic===2&&regionalPolicy(cal.input.options.domesticPolicy)){
       const eligible=rows.filter(r=>promotable(cal,e,r.club,'GRE.1')).map(r=>r.club)
       const tied=unresolved?.find(g=>g!==leaders&&g.includes(eligible[1])&&g.includes(eligible[2]))
       if(tied){
@@ -344,7 +344,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     boundaries.get(route.to)!.push(e)
   }
   if(cal.c45) for(const [code,e] of leagues) if(e.complete && !boundaries.has(code) &&
-    cal.regulation(code,e.season)?.forceDown?.length) warning(e,'No loaded feeder for an administrative relegation.')
+    !(cal.feeders['GRE.3']&&code.startsWith('GRE.2'))&&cal.regulation(code,e.season)?.forceDown?.length) warning(e,'No loaded feeder for an administrative relegation.')
   const sizes=new Map([...fields].map(([code,ids])=>[code,ids.length]))
   const modern=cal.modern
   const ordered=[...boundaries]
@@ -416,7 +416,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
     const bottom = upper.table!.map(r => r.club).reverse()
       .filter(id=>!revised||fields.get(target)!.includes(id))
-      .filter(id=>!(cal.input.options.domesticPolicy==='selective-v8'&&target==='ARM.1'&&cal.clubs[id].name==='BKMA'))
+      .filter(id=>!(regionalPolicy(cal.input.options.domesticPolicy)&&target==='ARM.1'&&cal.clubs[id].name==='BKMA'))
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {
@@ -613,7 +613,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       // A parent dropping out of the top flight displaces its second
       // team even if the ordinary exchange had too few vacant places.
       for(const code of ['GRE.2','KAZ.2','GRE.2.a']){
-        if(code==='GRE.2.a'&&(cal.input.options.domesticPolicy!=='selective-v8'||year<2026))continue
+        if(code==='GRE.2.a'&&(!regionalPolicy(cal.input.options.domesticPolicy)||year<2026))continue
         const e=leagues.get(code)
         if(!e?.complete||!leagues.get(code.slice(0,4)+'1')?.complete)continue
         if(code==='KAZ.2'&&['KAZ.3.ne','KAZ.3.sw'].some(z=>leagues.has(z)&&!leagues.get(z)!.complete))continue
@@ -630,7 +630,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
             fields.get(target)!.push(club)
             sizes.set(target,sizes.get(target)!+1)
           }
-          warning(e,'Mandatory reserve demotion. No verified replacement for the vacancy.')
+          if(!code.startsWith('GRE.2')||!cal.feeders['GRE.3'])warning(e,'Mandatory reserve demotion. No verified replacement for the vacancy.')
         }
       }
     }
@@ -658,7 +658,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   if(reserveRulesEnabled(cal.input.options))for(const [code,ids] of fields)if(leagues.get(code)?.complete){
     for(const id of ids)if(reserveTeam(cal.clubs[id],cal.input.options)){
       const min=reserveMinimumTier(cal,id,fields)
-      if(min!==undefined&&tierNumber(code)<min)
+      if(min!==undefined&&tierNumber(code)<min&&!(cal.feeders['GRE.3']&&code.startsWith('GRE.2')))
         warning(leagues.get(code)!,'Reserve hierarchy requires a further relegation; verified replacement or lower division unavailable.')
     }
   }

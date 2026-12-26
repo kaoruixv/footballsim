@@ -12,7 +12,7 @@ try{
   const {federationPlayoffs}=await load('access')
   const {domesticOrder}=await load('pathways')
   const {phaseDraw,barredPairs}=await load('draw')
-  const options={domesticVersion:7,domesticPolicy:'selective-v8',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const rank=e=>e.table.map(r=>r.club)
   const pair=f=>[f.home,f.away]

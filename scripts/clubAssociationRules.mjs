@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const options={domesticVersion:7,domesticPolicy:'selective-v8',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const at=(e,n)=>e.table[n-1].club

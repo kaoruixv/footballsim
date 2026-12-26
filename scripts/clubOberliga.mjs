@@ -7,7 +7,7 @@ try{
   const {apply,create}=await load('index')
   const {Calendar}=await load('calendar')
   const {reserveOwner,reserveTeam}=await load('reserveRules')
-  const options={domesticVersion:7,domesticPolicy:'selective-v8',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   for(const start of ['2026-01-01','2026-07-01']){
     const read=name=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+name+'.json'))
     const packs=read('index').competitions.filter(p=>p.tier&&p.competition.startsWith('GER.')).map(p=>read('core/'+p.competition))
