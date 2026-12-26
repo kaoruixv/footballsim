@@ -108,12 +108,13 @@
 .selection-row .fm-btn{padding-inline:8px}
 .selection-row select{padding-inline:6px}
 .setup-launch .fm-btn-primary{min-height:46px;font-size:14px;flex:1}
-.setup-launch .setup-review{display:none}
+.setup-launch-mobile{display:none}
 .setup-notes{font-size:12px;display:grid;gap:7px;color:var(--color-muted);overflow-wrap:anywhere}
 @media(max-width:950px){
   .setup-layout{grid-template-columns:minmax(0,1fr);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   .setup-summary{position:static;max-height:none;overflow:visible}
-  .setup-launch{position:fixed;bottom:0;left:0;right:0;z-index:9;border-top:1px solid var(--color-line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--color-surface);box-shadow:0 -6px 20px #0002}
+  .setup-launch-desktop{display:none}
+  .setup-launch-mobile{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;border-top:1px solid var(--color-line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--color-surface);box-shadow:0 -6px 20px #0002}
   .setup-launch .setup-review{display:inline-flex;min-height:46px}
   .setup-layout{scroll-padding-bottom:90px}
   .setup-summary input{scroll-margin-bottom:120px}

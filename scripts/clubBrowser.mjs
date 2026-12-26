@@ -250,7 +250,17 @@ try {
 
     requests.length=0;
     await p.reload();
-    await p.getByRole('button',{name:'Club + National'}).waitFor();
+    const mode=p.getByRole('navigation',{name:'Game mode'});
+    await p.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
+    assert.equal(await mode.getByRole('button',{name:'Clubs',exact:true}).getAttribute('aria-pressed'),'true');
+    await p.getByText(/^303 of 303 competitions/).waitFor();
+    assert(!requests.some(r=>/\/(core|detail|squad|slices|real-rosters)\//.test(r)),'Reopening the club launcher must not fetch competition or roster packs');
+    await mode.getByRole('button',{name:'National teams',exact:true}).click();
+    await p.getByTitle('Save and recovery').waitFor();
+    requests.length=0;
+    await p.reload();
+    await p.getByTitle('Save and recovery').waitFor();
+    assert.equal(await p.getByRole('button',{name:'National teams',exact:true}).getAttribute('aria-pressed'),'true');
     assert.deepEqual(requests,[]);
     assert.equal(await journal(),national);
     assert.deepEqual(errors,[]);
