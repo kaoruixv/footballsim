@@ -1,3 +1,5 @@
+import {oberliga} from './oberliga'
+import {membershipPolicy} from './federations'
 import {warning,type Calendar} from './calendar'
 import {regionalliga} from './federations'
 import {reserveTeam} from './reserveRules'
@@ -48,7 +50,7 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
   const played=(e?:Edition)=>e?.complete&&e.table&&cal.input.settings[e.competition]!=='database-only'
   const championship=leagues.get('NIR.2')
   const pil=leagues.get('NIR.3')
-  const current=cal.input.options.domesticPolicy==='selective-v7'
+  const current=membershipPolicy(cal.input.options.domesticPolicy)
   if(current&&pil&&year>=2026){
     warning(pil,'Conference Premier. Championship licences assumed unless excluded. Two-leg playoff format projected.')
     if(played(pil)&&year===2026){
@@ -106,6 +108,27 @@ export function settleFeeders(cal:Calendar,leagues:Map<string,Edition>,fields:Ma
       })
       if(projected)warning(liga,'Liga 3 places projected from four paired regional pools and a runners-up draw. Licences and future regions provisional.')
     }
+  }
+  if(cal.input.options.domesticPolicy==='selective-v8'){
+    const a=leagues.get('GRE.2.a'),b=leagues.get('GRE.2.b')
+    if(year===2025&&a?.complete&&b?.complete&&leagues.get('GRE.1')?.complete){
+      const unified=[a,b].flatMap(e=>{
+        const ids=fields.get(e.competition)!
+        const down=e.table!.map(r=>r.club).reverse().filter(id=>ids.includes(id)).slice(0,2)
+        for(const club of down)e.movements.push({club,kind:'relegation',target:'GRE.3'})
+        warning(e,'Net contraction only. Gamma Ethniki replacements unavailable.')
+        return ids.filter(id=>!down.includes(id))
+      })
+      fields.set(a.competition,unified)
+      fields.set(b.competition,[])
+      for(const m of leagues.get('GRE.1')!.movements)if(m.target===b.competition)m.target=a.competition
+    }
+    const greek=leagues.get('GRE.2')??(!b?a:undefined)
+    if(greek&&played(greek)&&year>=2026){
+      greek.feederDecision={from:'GRE.3',relegated:greek.table!.slice(-4).map(r=>r.club),admitted:[]}
+      warning(greek,'Bottom four recorded. Gamma Ethniki replacements unavailable.')
+    }
+    if(oberliga(cal,leagues,fields,year,rating))return
   }
   if(year<2028||fields.get('GER.4.bayern')?.length!==0)return
   const groups=regionalliga.slice(0,4).map(code=>leagues.get(code)!)

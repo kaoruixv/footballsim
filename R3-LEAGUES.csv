@@ -8,7 +8,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,AND,AND.1,9,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,AND,AND.2,8,database-only,league,,AND.1,,1,2,0,0,0,yes
 2026-01-01,ARM,ARM.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-01-01,ARM,ARM.2,16,database-only,league,,ARM.1,,1,8,0,0,0,yes
+2026-01-01,ARM,ARM.2,16,background,league,,ARM.1,,1,8,0,0,0,yes
 2026-01-01,AUT,AUT.1,12,background,split 6/6,floor,top,,1,0,0,0,0,yes
 2026-01-01,AUT,AUT.2,15,database-only,league,,AUT.1,,1,3,0,0,0,yes
 2026-01-01,AUT,AUT.3.mitte,16,database-only,league,,AUT.2,regional,3,1,0,0,1,yes
@@ -245,7 +245,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,AND,AND.1,10,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,AND,AND.2,7,database-only,league,,AND.1,,1,2,0,1,0,yes
 2026-07-01,ARM,ARM.1,12,background,league,,top,,1,0,0,0,0,yes
-2026-07-01,ARM,ARM.2,14,database-only,league,,closed,,1,8,0,0,0,yes
+2026-07-01,ARM,ARM.2,14,background,league,,ARM.1,,1,8,0,0,0,yes
 2026-07-01,AUT,AUT.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
 2026-07-01,AUT,AUT.2,16,database-only,league,,AUT.1,,1,3,0,0,0,yes
 2026-07-01,AZE,AZE.1,12,background,league,,top,,1,0,0,0,0,yes
@@ -328,7 +328,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,6,0,0,6,yes
 2026-07-01,GIB,GIB.1,11,background,split 6/5,full,top,,1,0,0,0,0,yes
 2026-07-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,0,yes
-2026-07-01,GRE,GRE.2,16,background,greekTie,,GRE.1,champions,1,3,0,0,0,yes
+2026-07-01,GRE,GRE.2,16,background,greekTie,,GRE.1,,1,3,0,0,0,yes
 2026-07-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,0,yes
 2026-07-01,IRL,IRL.1,10,background,league,,top,,1,0,0,0,0,yes

@@ -157,7 +157,12 @@ export function pathways(cal: Calendar, prior:Map<string,Edition>, history:Seaso
     const source=prior.get(code), id=source?.champion
     const europa=code==='UEFA.co', direct=europa?'el.direct':'cl.direct'
     const existing=awards.find(a=>a.id===id)
-    const vacancy=existing && (existing.slot===direct || europa && existing.slot.startsWith('cl.'))
+    // A Conference holder outside domestic awards can still take the
+    // performance spot. Release its EL berth before rebalancing draws.
+    const performance=cal.input.options.domesticPolicy==='selective-v8'&&europa&&id&&!existing&&
+      eps.includes(clubs[id].association)&&teams.get(clubs[id].association)?.find(club=>
+        !awards.some(a=>a.id===club&&a.slot==='cl.direct'))===id
+    const vacancy=performance||existing&&(existing.slot===direct||europa&&existing.slot.startsWith('cl.'))
     if (vacancy || cal.c45 && (!id || !eligible(id,clubs[id].association))) {
       const pool=awards.filter(a=>{
         if (a.slot===direct || !a.slot.startsWith(direct.slice(0,3))) return false

@@ -1,3 +1,5 @@
+import {recycleOberliga} from './oberliga'
+import {membershipPolicy} from './federations'
 import {feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
@@ -52,7 +54,7 @@ export function versionFor(options: Options) {
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7','selective-v8'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -76,6 +78,20 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   if(feederPolicy(options.domesticPolicy)&&year>=2026&&rules['NIR.3']){
     if(options.domesticPolicy==='selective-v6')delete rules['NIR.3'].promotion
     else rules['NIR.3']=conferenceRule()
+  }
+  if(options.domesticPolicy==='selective-v8'){
+    if(year===2025&&start==='2026-01-01'){
+      rules['ARM.2'].promotion={to:'ARM.1',automatic:2,expansion:2}
+    }else if(year>=2026){
+      rules['ARM.1'].size=12
+      rules['ARM.2']={calendar:'winter',size:14,legs:2,provisional:true,
+        promotion:{to:'ARM.1',automatic:1,challenge:true,challengeLegs:1}}
+      const code=start==='2026-01-01'?'GRE.2.a':'GRE.2'
+      rules[code]={calendar:'winter',size:16,legs:2,provisional:true,championship:'greekTie',
+        order:['headPoints','headGd','gd','gf','won','awayGoals','awayWins'],
+        promotion:{to:'GRE.1',automatic:2}}
+      delete rules['GRE.2.b']
+    }
   }
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
@@ -208,6 +224,13 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
   for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
     const rules = rulesFor(y)
+    if(options.domesticPolicy==='selective-v8'&&start==='2026-01-01'&&y>=2026){
+      if(fields.get('GRE.2.b')?.length!==0){
+        const original=rulesFor(2025)
+        for(const code of ['GRE.2.a','GRE.2.b'])rules[code]=original[code]
+      }
+      if(!fields.has('ARM.2'))rules['ARM.1'].size=fields.get('ARM.1')?.length
+    }
     const compass=auditedPolicy(options.domesticPolicy)&&y>=2028
     if(compass&&regionalliga.some(code=>fields.has(code))&&fields.get('GER.4.bayern')?.length!==0){
       // Partial API loads cannot allocate the four complete national groups.
@@ -219,7 +242,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         for(const [code,ids] of fields){
           if(code.startsWith('BIH.3.fbih-')||code==='BIH.2.fbih'||code==='CRO.3'||code==='NIR.3'||code.startsWith('WAL.2.'))
             rules[code].size=ids.length
-          if(code==='NIR.3'&&options.domesticPolicy==='selective-v7'&&ids.length!==12)
+          if(code==='NIR.3'&&membershipPolicy(options.domesticPolicy)&&ids.length!==12)
             rules[code]={calendar:'winter',size:ids.length,provisional:true}
         }
       }
@@ -257,6 +280,12 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       const leagues = new Map<string, Edition>()
       for (const p of packs) {
         const code = p.competition, rule = rules[code], ids = fields.get(code)
+        if(!summer&&code==='GRE.2.b'&&ids?.length===0&&options.domesticPolicy==='selective-v8'){
+          const retired=cal.open(code,p.title,season(y),[])
+          retired.complete=true
+          warning(retired,'Unified Super League 2 continues under GRE.2.a.')
+          continue
+        }
         if(compass&&!summer&&code==='GER.4.bayern'&&ids?.length===0){
           const retired=cal.open(code,p.title,season(y),[])
           retired.complete=true
@@ -266,14 +295,19 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (rule?.calendar !== calendar || !ids?.length) continue
         const vacant=reserveRulesEnabled(options)&&!first&&
           (code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
-           revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
+           revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='GRE.2.a'&&options.domesticPolicy==='selective-v8'||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
         const format=vacant?{...rule,size:ids.length}:rule
+        const unified=code==='GRE.2.a'&&options.domesticPolicy==='selective-v8'&&fields.get('GRE.2.b')?.length===0
         const e=settings[code]==='database-only'
           ? openPool(cal,p,ids,y,format,first,rating)
-          : league(cal,code,code==='NIR.3'&&y>=2026&&options.domesticPolicy==='selective-v7'&&ids.length===12?
-            'National Conference Premier':p.title,ids,y,format,first?p:undefined)
-        if(feederPolicy(options.domesticPolicy)&&start==='2026-07-01'&&code==='ARM.2')
+          : league(cal,code,code==='NIR.3'&&y>=2026&&membershipPolicy(options.domesticPolicy)&&ids.length===12?
+            'National Conference Premier':unified?'Super League 2':p.title,ids,y,format,first?p:undefined)
+        if(options.domesticPolicy==='selective-v8'&&code==='ARM.2')
+          warning(e,y===2025?'Projected expansion by two eligible clubs.':'Projected promotion and neutral playoff. BKMA protected. Licences provisional.')
+        else if(options.domesticPolicy==='selective-v8'&&rule.championship==='greekTie')
+          warning(e,'Unified Super League 2. Two eligible promotion places projected pending the proclamation.')
+        else if(feederPolicy(options.domesticPolicy)&&start==='2026-07-01'&&code==='ARM.2')
           warning(e,'FFA winter field. Home and away schedule projected. Promotion awaits verified licensing and playoff rules.')
         if(vacant)warning(e,code.startsWith('SCO.5.')?'Adjusted field following the Club 42 regional declaration.':
           'Adjusted league field: reserve replacement unavailable in the database.')
@@ -297,6 +331,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
+      if(!summer)recycleOberliga(cal,leagues)
       if(playoffPolicy(options.domesticPolicy)&&!summer&&y===2025){
         // No lower-tier scores at this anchor. Never infer an opening
         // champion or playoff. Apply only the two-place net contraction

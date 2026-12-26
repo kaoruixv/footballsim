@@ -4,14 +4,14 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const options={domesticVersion:7,domesticPolicy:'selective-v7',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v8',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const at=(e,n)=>e.table[n-1].club
   const moves=(e,kind)=>e.movements.filter(m=>m.kind===kind)
   for(const start of ['2026-01-01','2026-07-01']){
     const read=code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+code+'.json'))
-    const packs=read('index').competitions.filter(p=>p.tier&&/^(ARM|BLR|GER|CRO|WAL|NOR|LTU|BIH|NIR|ROU)\./.test(p.competition)).map(p=>read('core/'+p.competition))
+    const packs=read('index').competitions.filter(p=>p.tier&&/^(GRE|ARM|BLR|GER|CRO|WAL|NOR|LTU|BIH|NIR|ROU)\./.test(p.competition)).map(p=>read('core/'+p.competition))
     function run(field,overrides={}){
       const settings=Object.fromEntries(field.map(p=>[p.competition,'background']))
       const s=create(field,19,settings,{...options,...overrides})
@@ -32,13 +32,36 @@ try{
     assert.deepEqual(bel.map(f=>f.date),['2026-12-02','2026-12-05'])
     assert.equal(bel[0].home,at(get('BLR.1'),14))
     assert.equal(bel[1].home,bel[0].away)
-    if(start==='2026-07-01'){
-      const arm=get('ARM.2')
-      assert.equal(arm.table.length,14)
-      assert(arm.table.every(r=>r.played===26))
-      assert.equal(moves(arm,'promotion').length,0)
-      assert(arm.warnings.some(w=>w.includes('projected')))
+    const arm=get('ARM.2')
+    assert.equal(arm.table.length,14)
+    assert.equal(get('ARM.1').table.length,12)
+    assert(arm.table.every(r=>r.played===26))
+    assert.equal(stage(arm,'survival').length,1)
+    assert(stage(arm,'survival')[0].neutral)
+    assert([1,2].includes(moves(arm,'promotion').length))
+    assert(!moves(get('ARM.1'),'relegation').some(m=>get('ARM.1').clubs[m.club].name==='BKMA'))
+    const greek=get(jan?'GRE.2.a':'GRE.2')
+    assert.equal(greek.table.length,16)
+    assert(greek.table.every(r=>r.played===30))
+    assert.equal(moves(greek,'promotion').length,2)
+    assert.equal(greek.feederDecision.relegated.length,4)
+    const german=catalogue['GER.5']
+    assert.equal(german.length,14)
+    assert.equal(new Set(german.flat().map(c=>c.id)).size,jan?237:239)
+    const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
+    const {reserveOwner,reserveTeam}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
+    const cal=new Calendar(s)
+    for(const club of german.flat().filter(c=>c.name.endsWith(' II'))){
+      assert(reserveTeam(club,s.options))
+      assert(reserveOwner(cal,club.id),club.name)
     }
+    for(const e of [arm,greek]){
+      const eligible=e.table.filter(r=>!reserveTeam(e.clubs[r.club],s.options))
+      assert.deepEqual(moves(e,'promotion').map(m=>m.club),eligible.slice(0,moves(e,'promotion').length).map(r=>r.club))
+    }
+    const legacy=run(packs.filter(p=>/^(GER|ARM|GRE)\./.test(p.competition)),{domesticPolicy:'selective-v7'})
+    assert(!feederCatalogue(legacy)['GER.5'])
+    if(!jan)assert.equal(moves(legacy.editions.find(e=>e.competition==='ARM.2'),'promotion').length,0)
     const groups=['nord','west','sudwest','nordost','bayern'].map(z=>'GER.4.'+z)
     const old=groups.map(code=>get(code,2027))
     const next=groups.slice(0,4).map(code=>get(code,2028))
@@ -49,8 +72,40 @@ try{
     assert.equal(kept.size,80)
     assert.deepEqual(old.map(e=>e.table.filter(r=>kept.has(r.club)).length),[15,16,17,14,14])
     assert.equal(next.flatMap(e=>moves(e,'promotion')).length,4)
-    for(const e of next)assert.deepEqual(e.feederDecision,{from:'GER.5',
-      relegated:e.table.slice(-4).map(r=>r.club),admitted:[]})
+    const firstGroups=groups.map(code=>get(code))
+    assert.deepEqual(firstGroups.slice(0,4).map(e=>e.feederDecision.admitted.length),[3,4,4,2])
+    assert.equal(stage(firstGroups[4],'oberliga-bayern-1').length,2)
+    for(const editions of [firstGroups,next]){
+      assert.equal(stage(editions[0],'oberliga-nord').length,6)
+      assert.equal(stage(editions[2],'oberliga-sudwest').length,3)
+      const entrants=editions.flatMap(e=>e.feederDecision.admitted)
+      assert.equal(new Set(entrants).size,entrants.length)
+      assert(!editions.some(e=>e.table.some(r=>entrants.includes(r.club))))
+    }
+    const tie=stage(next[3],'oberliga-nordost-bayern')
+    assert.equal(tie.length,2)
+    assert.equal(tie[0].home,tie[1].away)
+    assert(next.some(e=>e.feederDecision.admitted.includes(tie[1].winner)))
+    for(const e of next){
+      assert.equal(e.feederDecision.from,'GER.5')
+      assert.equal(e.feederDecision.admitted.length,4)
+      assert.equal(moves(e,'relegation').filter(m=>m.target==='GER.5').length,4)
+    }
+    const edited=apply(s,{type:'edit',competition:next[3].competition,season:next[3].season,
+      match:tie[1].id,score:tie[1].winner===tie[1].home?{hg:0,ag:12}:{hg:12,ag:0}})
+    const revised=edited.editions.filter(e=>e.season===next[3].season&&groups.includes(e.competition))
+    const admitted=revised.flatMap(e=>e.feederDecision?.admitted??[])
+    assert.equal(new Set(admitted).size,16)
+    assert(!admitted.includes(tie[1].winner))
+    assert(admitted.includes(tie[1].winner===tie[1].home?tie[1].away:tie[1].home))
+    for(const e of firstGroups){
+      const following=get(e.competition,2027).table.map(r=>r.club)
+      for(const id of e.feederDecision.admitted){
+        assert(following.includes(id))
+        if(reserveTeam(cal.clubs[id],s.options))
+          assert(['GER.1','GER.2'].some(code=>get(code,2027).table.some(r=>r.club===reserveOwner(cal,id))))
+      }
+    }
     const wales=['WAL.2.cymru-north','WAL.2.cymru-south']
     if(start==='2026-01-01'){
       for(const [target,sources,count] of [['WAL.1',wales,3],['NIR.2',['NIR.3'],4],

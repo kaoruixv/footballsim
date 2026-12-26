@@ -55,7 +55,7 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
   }
   if(rule.championship==='placement')return sanMarino(cal,e,date)
   if(rule.championship==='greekTie'){
-    // KAP art. 20. Only the title/promotion cut is verified for SL2.
+    // KAP art. 20. Resolve the title first, then the last eligible promotion place.
     const leaders=unresolved?.find(group=>group.includes(rows[0].club))
     if(leaders?.length===2){
       const result=cal.tie(e,'title',leaders[0],leaders[1],date,1,true)
@@ -69,6 +69,30 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
       rememberTable(e,'title-pool',ranked)
       if(games.some(f=>!f.score))return false
       rows.splice(0,leaders.length,...ranked.map(r=>rows.find(row=>row.club===r.club)!))
+    }
+    if(rule.promotion?.automatic===2&&cal.input.options.domesticPolicy==='selective-v8'){
+      const eligible=rows.filter(r=>promotable(cal,e,r.club,'GRE.1')).map(r=>r.club)
+      const tied=unresolved?.find(g=>g!==leaders&&g.includes(eligible[1])&&g.includes(eligible[2]))
+      if(tied){
+        const ids=eligible.filter(id=>tied.includes(id))
+        let ranked:string[]
+        if(ids.length===2){
+          const result=cal.tie(e,'promotion-decider',ids[0],ids[1],date,1,true)
+          if(!result)return false
+          ranked=[result.winner,result.loser]
+        }else{
+          const games=roundRobin(ids,1).flatMap((pairs,i)=>pairs.map(pair=>cal.game(e,{
+            ...pair,stage:'promotion-decider',neutral:true,round:i+1,date:day(date,3*i)
+          })))
+          const table=standings(ids,games,{},rule,cal.input.seed,e.competition+e.season)
+          rememberTable(e,'promotion-decider',table)
+          if(games.some(g=>!g.score))return false
+          ranked=table.map(r=>r.club)
+        }
+        const positions=ids.map(id=>rows.findIndex(r=>r.club===id))
+        const ordered=ranked.map(id=>rows.find(r=>r.club===id)!)
+        positions.forEach((pos,i)=>rows[pos]=ordered[i])
+      }
     }
   }
   if(rule.championship==='titlePool') {
@@ -392,6 +416,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
     const bottom = upper.table!.map(r => r.club).reverse()
       .filter(id=>!revised||fields.get(target)!.includes(id))
+      .filter(id=>!(cal.input.options.domesticPolicy==='selective-v8'&&target==='ARM.1'&&cal.clubs[id].name==='BKMA'))
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {
@@ -587,7 +612,8 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     if(revisedFederations(cal.input.options.domesticPolicy)){
       // A parent dropping out of the top flight displaces its second
       // team even if the ordinary exchange had too few vacant places.
-      for(const code of ['GRE.2','KAZ.2']){
+      for(const code of ['GRE.2','KAZ.2','GRE.2.a']){
+        if(code==='GRE.2.a'&&(cal.input.options.domesticPolicy!=='selective-v8'||year<2026))continue
         const e=leagues.get(code)
         if(!e?.complete||!leagues.get(code.slice(0,4)+'1')?.complete)continue
         if(code==='KAZ.2'&&['KAZ.3.ne','KAZ.3.sw'].some(z=>leagues.has(z)&&!leagues.get(z)!.complete))continue
@@ -595,7 +621,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         for(const club of ids.filter(id=>reserveTeam(cal.clubs[id],cal.input.options)&&(reserveMinimumTier(cal,id,fields)??0)>2)){
           const zones=['KAZ.3.ne','KAZ.3.sw'].filter(z=>fields.has(z))
           const preferred=cal.input.options.regions?.[club]??cal.input.packs.find(p=>zones.includes(p.competition)&&p.clubs[club])?.competition
-          const target=code==='GRE.2'?'GRE.3':zones.find(z=>z===preferred)??
+          const target=code.startsWith('GRE.2')?'GRE.3':zones.find(z=>z===preferred)??
             zones.sort((a,b)=>fields.get(a)!.length-fields.get(b)!.length)[0]??'KAZ.3'
           e.movements.push({club,kind:'relegation',target})
           ids.splice(ids.indexOf(club),1)
@@ -626,7 +652,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
       fields.set(code,ids.filter(id=>!illegal.includes(id)))
       sizes.set(code,sizes.get(code)!-illegal.length)
-      warning(leagues.get(code)!,'Reserve relegated to Oberliga; its unmodelled replacement leaves a league vacancy.')
+      warning(leagues.get(code)!,cal.feeders['GER.5']?'Reserve relegated to Oberliga.':'Reserve relegated to Oberliga; its unmodelled replacement leaves a league vacancy.')
     }
   }
   if(reserveRulesEnabled(cal.input.options))for(const [code,ids] of fields)if(leagues.get(code)?.complete){

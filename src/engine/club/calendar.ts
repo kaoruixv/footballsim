@@ -36,6 +36,7 @@ class DateMembership {
 // survives the command. Recorded dates take priority over generated windows.
 export class Calendar {
   readonly clubs: Record<string, Club> = {}
+  readonly feederOrigin=new Map<string,number>()
   readonly feeders:Record<string,string[][]>={}
   readonly editions: Edition[] = []
   private readonly fixtureIds = new Map<string,Set<string>>()
@@ -188,7 +189,8 @@ export class Calendar {
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){
       const pools=code==='ROU.3'?[0,2,4,6].map(i=>[...groups[i],...groups[i+1]]):groups
-      this.feeders[code]=pools.map(group=>group.map(club=>{
+      this.feeders[code]=pools.map((group,i)=>group.map(club=>{
+        this.feederOrigin.set(club.id,i)
         check(!this.clubs[club.id],'Duplicate feeder club '+club.id)
         register(club)
         return club.id

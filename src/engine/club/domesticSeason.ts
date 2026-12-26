@@ -1,3 +1,4 @@
+import {membershipPolicy} from './federations'
 import {Calendar,season} from './calendar'
 import {domesticOrder,domesticAwards} from './pathways'
 import type {Edition,State} from './types'
@@ -21,7 +22,7 @@ function editions(state:State,year:number){
 export function finalStandings(state:State,competition:string,year:number){
   const league=editions(state,year).find(e=>e.competition===competition)
   return league?.complete&&(state.packs.some(p=>p.competition===competition&&p.tier!==null)||
-    state.options.domesticPolicy==='selective-v7'&&competition==='NIR.3')?league.table:undefined
+    membershipPolicy(state.options.domesticPolicy)&&competition==='NIR.3')?league.table:undefined
 }
 
 export function cupWinners(state:State,year:number):Record<string,string>{
@@ -58,7 +59,7 @@ export function qualifiedClubs(state:State,entryYear:number):Qualification[]{
 export function domesticSeason(state:State,year:number){
   const field=editions(state,year)
   const leagues=new Set(state.packs.filter(p=>p.tier!==null).map(p=>p.competition))
-  if(state.options.domesticPolicy==='selective-v7')leagues.add('NIR.3')
+  if(membershipPolicy(state.options.domesticPolicy))leagues.add('NIR.3')
   const pending=field.filter(e=>!e.complete&&!e.deferred)
   const deferred=field.filter(e=>e.deferred)
   const codes=(list:Edition[])=>list.map(e=>e.competition)
