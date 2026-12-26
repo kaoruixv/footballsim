@@ -96,4 +96,35 @@ C0.18 counted league results from January (ENG.1, ESP.1, ITA.1, GER.1, FRA.1) an
 | Club simulation | 5,832 | 2.335 | 42.39% | 27.83% | 29.78% | 11.25% | 20.46% |
 | International simulation | 5,832 | 2.616 | 44.39% | 27.14% | 28.46% | 8.71% | 27.04% |
 
-Club simulations averaged 0.45 fewer goals than observed and produced more scoreless draws. Retain the existing goal model for seeded continuity. Any future recalibration needs a separately versioned policy and out-of-sample tests. Both simulated score hashes are asserted in the benchmark.
+Club simulations averaged 0.45 fewer goals than observed and produced more scoreless draws. Existing saves retain that model for seeded continuity. The follow-up below tests a separately versioned policy for new saves. Both simulated score hashes are asserted in the benchmark.
+
+## Club scoring calibration
+
+Implementation `ce1c3a8c62e02d3408cfd8e6dddce1b3c9dd8ede` on `codex/140-match-parity`, following R4 `13919309`. Reproduce with `node scripts/clubScoring.mjs`. The comparison reads 15,600 counted regulation results from validated C0.18 packs. These include 416 results outside the 15,184-match playable combined-calendar audit. It runs the actual match generator with v6 snapshot strengths, chaos 55 and six matched seeds (1404–1409). No score is passed to the simulator. This compares distributions, not forecasting accuracy. The dated strengths can reflect matches in the sample.
+
+### Cause and model
+
+The old league mean was 2.52 × 0.95 = 2.394 goals before large mismatches. Symmetric form noise preserves that mean in expectation. Dixon–Coles redistributes probability among four low scores, preserving expected goals before numerical safeguards. Changing the draw parameter alone cannot address the shortfall.
+
+- Fit on 10,945 January domestic results outside the original seven-league comparison. Subtract the existing large-gap bonus before rounding the means. First division 2.77, second 2.68, pooled lower divisions 3.07. Matching the observed home share of goals gave a 40-point home edge, also used for Elo settlement. Matching draw frequency gave a league correlation of −0.07 before the existing gap taper.
+- For a league with pre-start results, add ten matches at its division mean to the counted goals and divide by the counted games plus ten. This weight minimized match-weighted absolute error on the later portion of the fit leagues among 0, 10, 25, 40, 60, 90, 150 and the division mean alone. Exclude extra time, shootouts, annulments, edits and post-start results. The estimate stays fixed across seasons. No per-match or per-league calibration table enters saves.
+- No domestic knockout sample with separate regulation evidence was available. Cups and UEFA use the first-division baseline. Ties retain the existing 0.90/0.95 relative intensity, −0.10 low-score correlation and extra-time rules. These are assumptions, not fitted knockout estimates.
+
+### Held-out distributions
+
+The original R4 sample is part of the 4,655 held-out results (five January leagues, all July leagues and UEFA). The first two comparisons use only division rates, as on a start without recorded games. The final comparison takes each held-out domestic league's median fixture date, gives the model only earlier scores and evaluates all matches from that date onward. These cohorts overlap.
+
+| Sample and model | Games | Goals/game | Home win | Draw | Away win | 0–0 | 4+ goals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original R4 observed | 972 | 2.781 | 45.99% | 24.07% | 29.94% | 5.86% | 30.14% |
+| Original R4 legacy | 5,832 | 2.335 | 42.39% | 27.83% | 29.78% | 11.25% | 20.46% |
+| Original R4 calibrated | 5,832 | 2.709 | 41.17% | 25.67% | 33.16% | 7.61% | 29.36% |
+| All held-out observed | 4,655 | 3.222 | 45.71% | 21.72% | 32.57% | 5.31% | 38.45% |
+| All held-out legacy | 27,930 | 2.370 | 42.27% | 28.68% | 29.05% | 10.44% | 21.36% |
+| All held-out calibrated | 27,930 | 2.809 | 42.04% | 25.55% | 32.41% | 6.89% | 30.98% |
+| Later domestic observed | 2,246 | 3.343 | 45.86% | 20.70% | 33.44% | 4.50% | 40.43% |
+| Later domestic legacy | 13,476 | 2.387 | 41.99% | 28.55% | 29.46% | 10.29% | 21.87% |
+| Later domestic division only | 13,476 | 2.826 | 42.13% | 25.30% | 32.57% | 6.78% | 31.45% |
+| Later domestic with earlier scores | 13,476 | 3.080 | 42.42% | 24.53% | 33.04% | 6.40% | 36.65% |
+
+The later domestic shortfall fell by 73%. High-scoring July lower divisions remain difficult. Home wins remain low and moved further from observed on the original R4 subset. Check an independent season before changing the home edge again. The script also reports the full 0, 1, 2, 3 and 4+ histogram and verifies aggregate improvement.
