@@ -1,4 +1,4 @@
-import {useEffect, useId, useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
@@ -47,7 +47,6 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
 
 export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:ClubDatabase;saves:Summary[];
   open:(id:string)=>void; backup:(id:string)=>void; launch:(name:string,start:Start,settings:Settings,date?:string,russiaAccess?:'from-2027-v1')=>void; busy:boolean; combined?:boolean}) {
-  const formId=useId();
   const [start,setStart]=useState<Start>(starts[0]);
   const [date,setDate]=useState<string>(starts[1]);
   const anchor=combined?catalogueForDate(date):start;
@@ -226,16 +225,11 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </div>
     </div>;
   }
-  const launchControls=(mobile:boolean)=><div className={'setup-launch '+(mobile?'setup-launch-mobile':'setup-launch-desktop')}>
-    {mobile&&<button className="fm-btn setup-review" type="button" disabled={busy||!selected.length} onClick={()=>{
-      const review=document.getElementById('selection-review');
-      review?.focus({preventScroll:true});
-      review?.scrollIntoView({block:'start'});
-    }}>Review ({selected.length})</button>}
-    <button className="fm-btn fm-btn-primary" type="submit" form={formId} disabled={!canStart||busy}>
-      {busy?'Loading…':combined?'Create Club + National timeline':'Create club timeline'}<ArrowRight size={16}/>
-    </button>
-  </div>;
+  function reviewSelection(){
+    const review=document.getElementById('selection-review');
+    review?.focus({preventScroll:true});
+    review?.scrollIntoView({block:'start'});
+  }
   return <ClubProfileProvider db={db} start={anchor} catalogue={data}><div className="club-setup">
     <header className="setup-intro">
       <div>
@@ -306,6 +300,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
               }}>Add playable competitions ({additions.length})</button>}
             </div>}
           {host==='LIE'&&<p className="text-xs text-muted">Liechtenstein clubs play in the Swiss pyramid. The cup needs two eligible clubs and a January start.</p>}
+          <button type="button" className="fm-btn setup-review" disabled={busy||!selected.length}
+            onClick={reviewSelection}>Review ({selected.length}) <ArrowRight size={16}/></button>
         </div>
         {!!data&&!visible.length&&<p role="status" className="p-4 text-muted">No competitions found. Try another club or clear the filters.</p>}
         <div className="picker-rows">
@@ -328,7 +324,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           })}
         </div>
       </section>
-      <form id={formId} className="fm-panel setup-summary" onSubmit={e=>{
+      <form className="fm-panel setup-summary" onSubmit={e=>{
         e.preventDefault();
         if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,combined?date:undefined,russiaAccess&&uefaBundle.every(code=>preview[code])?'from-2027-v1':undefined);
       }}>
@@ -369,7 +365,11 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
         {uefaBundle.every(code=>settings[code])&&<label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={russiaAccess} onChange={e=>setRussiaAccess(e.target.checked)}/><span>Alternate history: reinstate Russian clubs in UEFA from 2027/28. Existing published draws stay unchanged; the Russian Cup is included in the background for qualification.</span></label>}
         {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
-        {launchControls(false)}
+        <div className="setup-launch">
+          <button className="fm-btn fm-btn-primary" type="submit" disabled={!canStart||busy}>
+            {busy?'Loading…':combined?'Create Club + National timeline':'Create club timeline'}<ArrowRight size={16}/>
+          </button>
+        </div>
         <div className="setup-notes">
           {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
@@ -380,6 +380,5 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
       </form>
     </fieldset>
-    {launchControls(true)}
   </div></ClubProfileProvider>;
 }

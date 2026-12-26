@@ -101,7 +101,14 @@ try {
       await count(3)
       const name='UEFA only '+date
       await p.getByLabel('Timeline name').fill(name)
-      await click(shared?'Create Club + National timeline':'Create club timeline')
+      const createButton=p.getByRole('button',{name:shared?'Create Club + National timeline':'Create club timeline',exact:true})
+      assert.equal(await createButton.count(),1,'One accessible launch action')
+      assert(await createButton.evaluate(button=>button.form?.classList.contains('setup-summary')&&button.form.contains(button)),'Launch must be inside the selection form')
+      if(width<600)assert(await createButton.evaluate(button=>{
+        for(let node=button;node;node=node.parentElement)if(getComputedStyle(node).position==='fixed')return false
+        return true
+      }),'Mobile launch must not use a fixed overlay')
+      await createButton.click()
       await p.getByText('Saved · Revision 1',{exact:true}).waitFor({timeout:90000})
       if(!shared){
         const preview=await readSave(p,name)
