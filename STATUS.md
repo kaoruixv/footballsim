@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## Release QA policy reduction
+
+- QA-only change from `ee62d42c` on `codex/140-qa-policy`: 56 required gates, 11 optional legacy/stress commands retained. No game, fixture, save or UI changes. Receipt reuse across a direct policy-only reduction requires an identical retained command list, source/data/test files, config and dist, with verified pass/log evidence.
+- PASS `node scripts/qaReceiptTest.mjs` and `node scripts/qaRunnerTest.mjs` (including policy reuse, changed data/command rejection and release guards). Original candidate has 46 of the new required gates passed and 10 pending in `../qa-club-elo-table/browser-435JAW/receipt.json`. Old runner still holds its lock; fast-forward the original worktree only after it stops, then use full default resume to execute only unverified gates. No deployment.
+
 ## Selective-v9 and Elo v8 integration
 
 - Release worktree `codex/140-selective-v9-rc` combines Elo v8 `ef08bc7c`, R3 payload `0360a6d1`, R2 schedules `82c69799` and R6 profiles `5695dc13`. Their verified handoffs are `3fb46f43`, `5ac838c9` and `1080e66b`.

@@ -78,7 +78,33 @@ try{
   run(['--only=probe']);
   run(['--verify'],1);
   assert.match(run(['--only=probe','--deploy'],1),/requires the full gate/);
-  console.log('PASS worktree locking, interruption, retry, rebuild, invalidation and deployment guards');
+  // A plan-only reduction may carry exact unchanged receipts across one commit.
+  const two=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs']];`;
+  const three=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['retired','node','probe.mjs']];`;
+  write('scripts/qaPlan.mjs',three);
+  git('commit','-qam','expand fixture plan');
+  assert.match(run(),/3\/3 passed · 0 reused/);
+  write('scripts/qaPlan.mjs',two);
+  git('commit','-qam','retire only optional gate');
+  run(['--verify'],1); // cannot deploy a stale receipt directly
+  assert.match(run(),/2\/2 passed · 2 reused/);
+  run(['--verify']);
+  // Removing a gate AND changing game data must never transfer receipts.
+  write('scripts/qaPlan.mjs',three);
+  git('commit','-qam','expand fixture plan again');
+  assert.match(run(),/3\/3 passed · 0 reused/);
+  write('scripts/qaPlan.mjs',two);
+  write('data.json','{"changed":true}');
+  git('commit','-qam','retire gate and change game data');
+  assert.match(run(),/2\/2 passed · 0 reused/);
+  // A removed gate cannot mask a changed command for any retained gate.
+  write('scripts/qaPlan.mjs',three);
+  git('commit','-qam','expand fixture plan again');
+  assert.match(run(),/3\/3 passed · 0 reused/);
+  write('scripts/qaPlan.mjs',two.replace("'probe.mjs']","'probe.mjs','changed']"));
+  git('commit','-qam','retire gate and change retained test command');
+  assert.match(run(),/2\/2 passed · 0 reused/);
+  console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation and deployment guards');
 }finally{
   if(active?.exitCode===null)process.kill(-active.pid,'SIGKILL');
   rmSync(root,{recursive:true,force:true});

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {plan} from './qaPlan.mjs';
+import {plan,optionalLegacyPlan} from './qaPlan.mjs';
 import {treeHash,reuse,save,result,verify,classify} from './qaReceipt.mjs';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
@@ -30,7 +30,9 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,67);
+  assert.equal(Object.keys(receipt.checks).length,56);
+  assert.equal(optionalLegacyPlan.length,11);
+  assert.ok(optionalLegacyPlan.every(([name])=>!plan.some(([id])=>id===name)));
   save(file,receipt);
   verify(dir,index,identity,artifact);
   assert.throws(()=>reuse(next,receipt,'../bad',index.latest));
