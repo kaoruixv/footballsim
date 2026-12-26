@@ -99,6 +99,9 @@ try {
     await p.locator('table .club-crest img').first().waitFor();
     await p.locator('h2 .competition-logo').first().waitFor();
     await click('Matches');
+    // Opening packs list published fixtures before the recorded results.
+    await p.locator('.club-fixture-tile').getByText('Published fixture',{exact:true}).first().waitFor();
+    await p.getByLabel('Match filter').selectOption('played');
     await p.locator('.club-side img').first().waitFor();
     await click('Edit result');
     await p.getByLabel('Home goals').fill('12');

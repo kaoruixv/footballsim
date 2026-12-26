@@ -45,7 +45,10 @@ try{
    assert(profileRequests.length>0);assert.equal(await profile.getByText('Elo',{exact:true}).count(),0);
    await p.keyboard.press('Escape');await profile.waitFor({state:'hidden'});assert(await opener.evaluate(el=>document.activeElement===el));
    await tab.getByRole('button',{name:'Matches',exact:true}).click();
-   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match details|Watch or sim|View status/}).click();
+   // Opening packs list published fixtures before the recorded results.
+   await p.locator('.club-fixture-tile').getByText('Published fixture',{exact:true}).first().waitFor();
+   await p.getByLabel('Match filter').selectOption('played');
+   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match details/}).click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
    await centre.waitFor();await fits();
    await centre.getByRole('button',{name:/View profile for/}).first().click();
