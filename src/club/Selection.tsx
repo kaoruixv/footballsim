@@ -5,6 +5,8 @@ import {generatedEntries, validDate, type ClubDatabase} from './database';
 import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
 import {Crest} from './Crest';
 import {CompetitionLogo} from '../components/CompetitionLogo';
+import {NationFlag} from '../components/NationFlag';
+import {UEFA_NATIONS} from '../data/nations/uefa';
 import './selection.css';
 import {playableClubSave,type Summary} from './saves';
 
@@ -20,9 +22,14 @@ export function DetailLevel({entry,value,change,pool}:{pool?:boolean;entry:Entry
   </select>;
 }
 
-const featured=['ENG.1','ESP.1','GER.1','ITA.1','FRA.1','UEFA.cl','ENG.2','SWE.1','POR.1','NED.1','UEFA.el','UEFA.co'];
+function isEuropean(code:string) {
+  return uefaBundle.some(member=>member===code);
+}
+
+const nations=new Map(UEFA_NATIONS.map(n=>[n.code,n]));
+const levelNames:Record<Level,string>={background:'Background',detailed:'Detailed','database-only':'Database only'};
+const major=new Set(['ENG.1','ESP.1','GER.1','ITA.1','FRA.1']);
 const aliases:Record<string,string>={'UEFA.cl':'UEFA Champions League UCL','UEFA.el':'UEFA Europa League UEL','UEFA.co':'UEFA Conference League UECL'};
-const major=new Set(featured.slice(0,5));
 function normalize(text:string) {
   return text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 }
@@ -32,11 +39,9 @@ function Crests({entry,match}:{entry:Entry;match?:string}) {
   const featuredClub=members.find(c=>c.id===match);
   const sample=members.filter(c=>c.crest&&c!==featuredClub).slice(0,featuredClub?2:3);
   if(featuredClub)sample.unshift(featuredClub);
-  return <span className="competition-art" aria-hidden>
-    <CompetitionLogo code={entry.competition} size={42}/>
-    {!!sample.length&&<span className="crest-stack">
-      {sample.map(c=><Crest key={c.id} club={c} size={24}/>)}
-    </span>}
+  if(!sample.length)return null;
+  return <span className="crest-stack" aria-hidden>
+    {sample.map(c=><Crest key={c.id} club={c} size={24}/>)}
   </span>;
 }
 
@@ -53,12 +58,14 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const [query,setQuery]=useState('');
   const [host,setHost]=useState('');
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [limit,setLimit]=useState(14);
+  const [expanded,setExpanded]=useState<Record<string,boolean>>({});
   const [filter,setFilter]=useState('all');
   const [selections,setSelections]=useState<Partial<Record<Start,Settings>>>({});
   const settings=useMemo(()=>selections[anchor]??{},[selections,anchor]);
   function setSettings(next:Settings) {
-    if(uefaBundle.some(code=>next[code])) for(const code of uefaBundle) next[code]??='background'
+    if(uefaBundle.some(code=>next[code])){
+      for(const code of uefaBundle)next[code]??='background';
+    }
     setSelections(previous=>({...previous,[anchor]:next}));
   }
   useEffect(()=>{
@@ -69,28 +76,28 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return ()=>{live=false};
   },[anchor,retry,db]);
 
-  useEffect(()=>setLimit(14),[query,host,filter,anchor]);
   const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor)];
     return catalogue.map(entry=>({
-      rank:featured.indexOf(entry.competition)<0?featured.length:featured.indexOf(entry.competition),
       ...entry,
       playable:hasFormat(entry.competition,anchor),
       deferred:opensLater(anchor,entry.season,entry.results,entry.competition),
-    })).sort((a,b)=>a.rank-b.rank || Number(b.playable)-Number(a.playable) || Number(!a.results)-Number(!b.results)
-      || (a.tier??0)-(b.tier??0) || a.competition.localeCompare(b.competition));
-  },[data,anchor,combined]);
+    }));
+  },[data,anchor]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
   function select(code:string, level?:Level) {
     const next={...settings};
     if (level) next[code]=level;
-    else if(uefaBundle.some(c=>c===code)) for(const c of uefaBundle) delete next[c]
+    else if(isEuropean(code)){
+      for(const member of uefaBundle)delete next[member];
+    }
     else delete next[code];
     setSettings(next);
   }
   const resolved=useMemo(()=>resolveSelection(settings,anchor),[settings,anchor]);
+  // Preserve R3’s initial pack list. The start command loads the remaining resolved competitions.
   const preview=useMemo(()=>{
     const result={...settings}
     for(const code of Object.keys(settings)){
@@ -102,6 +109,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return result
   },[settings,resolved])
   const linked=Object.keys(resolved).filter(code=>!preview[code]);
+  const background=linked.filter(code=>resolved[code]==='background');
+  const pools=linked.filter(code=>resolved[code]==='database-only');
   const included=Object.keys(preview).filter(code=>!settings[code])
   const poolChoices=useMemo(()=>{
     const choices=new Set<string>()
@@ -114,36 +123,107 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return choices
   },[selected,settings,anchor])
   const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
-  function inGroup(prefix:string,code:string) {
+  function inGroup(prefix:string,code:string,tier:number|null) {
+    if(prefix==='first')return tier===1;
     return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
   }
   function addGroup(prefix:string) {
     const next={...settings};
-    for (const {competition:code,playable} of entries) {
-      if (inGroup(prefix,code) && playable) next[code]??='background';
+    for (const {competition:code,playable,tier} of entries) {
+      if (inGroup(prefix,code,tier) && playable) next[code]??='background';
     }
     setSettings(next);
   }
   const search=normalize(query);
+  const filtered=!!(search||host||filter!=='all');
   const visible=useMemo(()=>{
     const found=[];
     for(const e of entries){
       const code=e.competition.split('.')[0];
       if(host&&host!==code)continue;
+      if(filter==='automatic'&&(!resolved[e.competition]||settings[e.competition]))continue;
+      if(filter==='selected'&&!settings[e.competition])continue;
       if(filter==='playable'&&!e.playable || filter==='scores'&&!e.results ||
         filter==='cups'&&e.tier!==null || filter==='first'&&e.tier!==1)continue;
       const club=search?e.members?.find(c=>normalize(c.name).includes(search)):undefined;
-      if(!club&&!normalize([code,associations[code],e.title,e.competition,aliases[e.competition]].join(' ')).includes(search))continue;
+      const labels=[code,associations[code],e.title,e.competition,aliases[e.competition]];
+      if(isEuropean(e.competition))labels.push('qualifying qualifiers');
+      if(search&&!club&&!normalize(labels.join(' ')).includes(search))continue;
       found.push({...e,club});
     }
+    // A hit on any tournament exposes the complete qualifying bundle.
+    if(found.some(e=>isEuropean(e.competition))){
+      const matches=found.filter(e=>!isEuropean(e.competition));
+      for(const code of uefaBundle){
+        const match=found.find(e=>e.competition===code);
+        const entry=entries.find(e=>e.competition===code);
+        if(entry)matches.push(match??{...entry,club:undefined});
+      }
+      return matches;
+    }
     return found;
-  },[entries,host,filter,search,associations]);
+  },[entries,host,filter,search,associations,resolved,settings]);
+  const countries=useMemo(()=>{
+    const rows=new Map<string,typeof visible>();
+    for(const entry of visible){
+      const code=entry.competition.split('.')[0];
+      const group=rows.get(code)??[];
+      group.push(entry);
+      rows.set(code,group);
+    }
+    return [...rows].sort(([a],[b])=>Number(b==='UEFA')-Number(a==='UEFA')||
+      associations[a].localeCompare(associations[b]))
+      .map(([code,items])=>{
+        // A cup follows tier one and precedes every feeder group.
+        if(code!=='UEFA')items.sort((a,b)=>(a.tier??1.5)-(b.tier??1.5)||
+          a.competition.localeCompare(b.competition,undefined,{numeric:true}));
+        return {code,items,nation:nations.get(code),count:items.filter(e=>settings[e.competition]).length};
+      });
+  },[visible,associations,settings]);
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
   const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
-  const filtered=!!(search||host||filter!=='all');
-  const groups=[['major','Big five leagues'],['ENG','England'],['SWE','Sweden'],['UEFA','UEFA']];
+  const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle']];
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
   const reset=()=>{setQuery('');setHost('');setFilter('all')};
+  useEffect(()=>setExpanded({}),[search,host,filter,anchor]);
+  function pick(items:typeof visible) {
+    const id=items[0].competition;
+    const bundle=isEuropean(id);
+    const active=!!settings[id];
+    const title=bundle?'UEFA bundle · UCL, UEL and UECL including qualifying rounds':id+' '+items[0].title;
+    const details=items.map(entry=>{
+      const code=entry.competition;
+      const status=!entry.playable?'Records only':entry.deferred?'Starts next season':'';
+      const automatic=!active&&resolved[code];
+      const state=active?'Selected · '+levelNames[resolved[code]]:
+        automatic?(preview[code]?'Automatic':'At simulation start')+' · '+levelNames[automatic]:'';
+      return {entry,code,status,state};
+    });
+    const description=details.flatMap(({entry,status,state})=>[entry.club?.name,status,state]).filter(Boolean);
+    return <div className="competition-profile-row" key={id}>
+      <button type="button" aria-pressed={active}
+        aria-label={[(active?'Remove ':'Add ')+title,associations[id.split('.')[0]],...description].join(' · ')}
+        className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
+        <span className="competition-lines">
+          {details.map(({entry,code,status,state})=><span className="competition-line" data-competition={code} key={code}
+            title={entry.status==='generated'?coverage(entry):entry.results+' results · '+coverage(entry)}>
+            <CompetitionLogo code={code} size={42}/>
+            <span className="competition-label">
+              <strong>{entry.title}</strong>
+              <span>{entry.season} · {entry.status==='generated'?'Generated draw':entry.teams+' clubs'} · {coverage(entry)}</span>
+              {entry.club&&<span className="text-accent-ink">{entry.club.name}</span>}
+              {status&&<span className="text-amber-ink">{status}</span>}
+              {state&&<b className={active?'text-accent-ink':''}>{state}</b>}
+            </span>
+          </span>)}
+        </span>
+        <span className="pick-icon">{active?<Check size={17}/>:<Plus size={17}/>}</span>
+      </button>
+      <div className="competition-samples">
+        {items.map(entry=><Crests key={entry.competition} entry={entry} match={entry.club?.id}/>)}
+      </div>
+    </div>;
+  }
   return <div className="club-setup">
     <header className="setup-intro">
       <div>
@@ -170,10 +250,9 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
               value={date} min={starts[0]} max={lastCombinedDate} required
               onChange={e=>{
                 const next=e.target.value;
-                if(catalogueForDate(next)!==anchor)setData(undefined);
                 setDate(next);
               }}/></label>:<label className="setup-date">Start date <select className="fm-control" value={start}
-              onChange={e=>{setStart(e.target.value as Start);setData(undefined)}}>
+              onChange={e=>setStart(e.target.value as Start)}>
               {starts.map(d=><option key={d} value={d}>{label(d)}</option>)}
             </select></label>}
             <span>{combined?'Club data from '+label(anchor):'January starts mid-season in most leagues.'}</span>
@@ -181,7 +260,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <div className="picker-search">
             <label>
               <Search size={17}/>
-              <input type="search" className="fm-control" placeholder="Club, league or cup" aria-label="Search competitions" title="Search by club, league, cup, country or code (e.g. UCL)"
+              <input type="search" className="fm-control" placeholder="Country, club, league or cup" aria-label="Search competitions" title="Search by club, league, cup, country or code (e.g. UCL)"
                 value={query} onChange={e=>setQuery(e.target.value)}/>
             </label>
             <button type="button" className="fm-btn" aria-expanded={filtersOpen} aria-controls="competition-filters"
@@ -193,14 +272,14 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
               {Object.entries(associations).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select>
             <select className="fm-control" value={filter} aria-label="Coverage" onChange={e=>setFilter(e.target.value)}>
-              <option value="all">All competitions</option><option value="playable">Playable only</option><option value="scores">Recorded results</option>
+              <option value="all">All competitions</option><option value="selected">Selected</option><option value="automatic">Automatic additions</option><option value="playable">Playable only</option><option value="scores">Recorded results</option>
               <option value="first">Top flights</option><option value="cups">Cups & UEFA</option>
             </select>
           </div>
-          {!search&&filter==='all'&&<div className="competition-presets">
+          {!search&&filter==='all'&&<div className="competition-presets" role="group" aria-label="Quick selections">
             {groups.filter(([code])=>!host||code===host).map(([code,title])=><button type="button" key={code} className="fm-btn"
-              title={code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
-              disabled={!entries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition))}
+              title={code==='first'?'Add playable top divisions':code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
+              disabled={!entries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition,e.tier))}
               onClick={()=>addGroup(code)}><Plus size={14}/>{title}</button>)}
           </div>}
           {error?<p role="alert">{error} <button type="button" className="fm-btn" onClick={()=>setRetry(retry+1)}>Retry</button></p>:
@@ -218,28 +297,24 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
         {!!data&&!visible.length&&<p role="status" className="p-4 text-muted">No competitions found. Try another club or clear the filters.</p>}
         <div className="picker-rows">
-          {visible.slice(0,limit).map(e=>{
-            const id=e.competition;
-            const active=!!settings[id];
-            const association=associations[id.split('.')[0]];
-            const status=!e.playable?'Records only':e.deferred?'Starts next season':'';
-            return <button key={id} type="button" aria-pressed={active}
-              aria-label={(active?'Remove ':'Add ')+id+' '+e.title+' · '+association+(e.club?' · '+e.club.name:'')+(status?' · '+status:'')}
-              title={e.status==='generated'?coverage(e):e.results+' results · '+coverage(e)}
-              className="competition-pick" onClick={()=>select(id,active?undefined:'background')}>
-              <Crests entry={e} match={e.club?.id}/>
-              <span className="competition-label">
-                <strong>{e.title}</strong>
-                <span>{association} · {e.season} · {e.status==='generated'?'Generated draw':e.teams+' clubs'}</span>
-                {e.club&&<span className="text-accent-ink">{e.club.name}</span>}
-                {status&&<span className="text-amber-ink">{status}</span>}
-              </span>
-              <span className="pick-icon">{active?<Check size={17}/>:<Plus size={17}/>}</span>
-            </button>;
+          {countries.map(({code,items,nation,count})=>{
+            const europe=code==='UEFA';
+            const open=expanded[code]??(filtered||europe||code==='ENG'||count>0);
+            return <section className="country-group" key={code}>
+              <button type="button" className="country-heading" aria-expanded={open} aria-controls={'competitions-'+code}
+                onClick={()=>setExpanded(previous=>({...previous,[code]:!open}))}>
+                {nation&&<NationFlag nation={nation} size="md"/>}
+                <strong>{europe?'UEFA club competitions':associations[code]}</strong>
+                <span>{count?count+' selected · ':''}{items.length}</span>
+                <ChevronDown size={16}/>
+              </button>
+              <div hidden={!open} id={'competitions-'+code}>
+                {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
+                {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
+              </div>
+            </section>;
           })}
         </div>
-        {visible.length>limit&&<button type="button" className="fm-btn w-full" onClick={()=>setLimit(limit+30)}>
-          Show more competitions ({visible.length-limit}) <ChevronDown size={16}/></button>}
       </section>
       <form className="fm-panel setup-summary" onSubmit={e=>{
         e.preventDefault();
@@ -255,7 +330,9 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
             {selected.map(e=><div className="selection-row" key={e.competition}>
               <span className="club-side"><CompetitionLogo code={e.competition} size={28}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
               <DetailLevel entry={e} pool={poolChoices.has(e.competition)} value={resolved[e.competition]} change={level=>select(e.competition,level)}/>
-              <button type="button" className="fm-btn" aria-label={'Deselect '+e.competition} onClick={()=>select(e.competition)}><X size={15}/></button>
+              {(!isEuropean(e.competition)||e.competition===uefaBundle[0])&&
+                <button type="button" className="fm-btn" onClick={()=>select(e.competition)}
+                  aria-label={isEuropean(e.competition)?'Deselect UEFA bundle':'Deselect '+e.competition}><X size={15}/></button>}
             </div>)}
           </div>
           {selected.length>1&&<div className="flex flex-wrap gap-2">
@@ -265,6 +342,17 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </div>}
           <p className="text-xs text-muted"><strong>Background</strong> tracks results and tables. <strong>Detailed</strong> adds available squads, tactics and match reports. <strong>Database only</strong> keeps lower-league clubs for cups and promotion without simulating a league schedule. Linked divisions above your selection stay playable.</p>
         </>}
+        {!!included.length&&<div className="automatic-selection">
+          <strong>Included above your selection · {included.join(', ')}</strong>
+          <p>These divisions join your timeline automatically in background mode.</p>
+        </div>}
+        {!!linked.length&&<details className="simulation-preview">
+          <summary>At simulation start · {background.length} background · {pools.length} database only</summary>
+          <p>Background competitions play fixtures. Database-only leagues supply clubs for promotion and cups.</p>
+          <div className="simulation-list">{linked.slice().sort().map(code=><div key={code}>
+            <strong>{code}</strong> {levelNames[resolved[code]]}
+          </div>)}</div>
+        </details>}
         <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
         {!dateValid&&<p role="alert">Choose a date from {starts[0]} to {lastCombinedDate}.</p>}
@@ -281,10 +369,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         <div className="setup-notes">
           {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
-          {!!included.length&&<p className="text-xs text-muted">Included above your selection · {included.join(', ')}</p>}
-          {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Higher divisions are included automatically. Domestic cups use available clubs.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
-          {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression. {Object.values(resolved).filter(level=>level==='database-only').length} database-only leagues.</p>}
+          {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}
           {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the available English divisions.</p>}
           <p>{combined?'Pre-start fixtures and results are recorded only where sourced. Missing history remains unknown; dependent rounds may be paused.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
         </div>

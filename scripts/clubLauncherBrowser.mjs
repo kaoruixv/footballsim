@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict'
+import {preview} from 'vite'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
+const server=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true}})
+async function readSave(page,name){
+  return page.evaluate(async name=>{
+    const read=request=>new Promise((resolve,reject)=>{
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
+    });
+    const db=await read(indexedDB.open('chronicle_pitch_clubs'));
+    try {
+      const saves=await read(db.transaction('timelines').objectStore('timelines').getAll());
+      const timeline=saves.find(save=>save.name===name);
+      if(!timeline)throw new Error('Missing save '+name)
+      return {
+        start:timeline.start, settings:timeline.settings, combined:timeline.combinedStart,
+        packs:timeline.snapshot.packs.map(pack=>pack.competition),
+        europe:timeline.snapshot.simulation?.state.editions.filter(e=>e.competition.startsWith('UEFA.'))
+          .map(e=>({code:e.competition,season:e.season,qualifying:e.fixtures.some(f=>f.stage.startsWith('Q'))}))
+      }
+    }finally{db.close()}
+  },name)
+}
+let browser
+try {
+  browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
+  const bundle=['UEFA.cl','UEFA.el','UEFA.co'].sort()
+  for(const [width,shared,date] of [[320,false,'2026-01-01'],[1280,true,'2026-07-01']]){
+    const context=await browser.newContext({viewport:{width,height:860},isMobile:width<600,hasTouch:width<600})
+    try{
+      const p=await context.newPage()
+      p.setDefaultTimeout(15000)
+      const errors=[]
+      p.on('pageerror',e=>errors.push(e.message))
+      await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
+      const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).first().click()
+      const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px overflow')
+      await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/')
+      const mode=p.getByRole('navigation',{name:'Game mode'})
+      await mode.getByRole('button',{name:shared?'Club + National':'Clubs',exact:true}).click()
+      const start=p.getByLabel('Start date')
+      if(shared)await start.fill(date)
+      else await start.selectOption(date)
+      const search=p.getByLabel('Search competitions')
+      const count=n=>p.getByText('Selected competitions · '+n,{exact:true}).waitFor()
+      const england=p.locator('#competitions-ENG')
+      await england.locator('[data-competition="ENG.1"]').waitFor()
+      const order=await england.locator('[data-competition]').evaluateAll(rows=>rows.map(row=>row.dataset.competition))
+      assert.equal(order[0],'ENG.1')
+      assert.equal(await p.locator('[aria-controls="competitions-ENG"] [title="England"]').count(),1)
+      assert(await england.locator('.club-crest img').count()>0)
+      assert.equal(await england.locator('.competition-pick .club-crest').count(),0)
+      assert.deepEqual(order.slice(1,4).sort(),['ENG.EFL','ENG.FA','ENG.Shield'])
+      assert.equal(order[4],'ENG.2')
+      await p.locator('[aria-controls="competitions-ENG"]').click()
+      assert(await england.isHidden())
+      await p.locator('[aria-controls="competitions-ENG"]').click()
+      await click(/^Add ENG\.1 /)
+      await count(1)
+      if(!shared)await click('Review (1)')
+      await p.locator('.selection-row select').selectOption('detailed')
+      await england.locator('[data-competition="ENG.2"]').getByText(/Background/).waitFor()
+      assert.equal(await p.locator('.selection-row').count(),1)
+      await click(/^Add ENG\.2 /)
+      await click('Deselect ENG.1')
+      await p.locator('.automatic-selection').getByText(/ENG\.1/).waitFor()
+      await click('Deselect ENG.2')
+      await count(0)
+      await click(/^Add ENG\.EFL /)
+      await count(1)
+      await p.locator('.simulation-list').getByText('ENG.1',{exact:true}).waitFor({state:'attached'})
+      await click('Clear all')
+      await click(/Big five leagues/)
+      await count(5)
+      await click('Clear all')
+      await fits()
+      await click('Filters')
+      await p.getByLabel('Association',{exact:true}).selectOption('ENG')
+      await p.getByLabel('Coverage').selectOption('cups')
+      assert.deepEqual(await england.locator('[data-competition]').evaluateAll(rows=>rows.map(row=>row.dataset.competition).sort()),['ENG.EFL','ENG.FA','ENG.Shield'])
+      await click('Clear filters')
+      await search.fill('Arsenal')
+      await england.getByRole('button',{name:/Arsenal/}).first().waitFor()
+      await fits()
+      await search.fill('qualifying')
+      const europe=p.locator('#competitions-UEFA')
+      assert.equal(await europe.locator('.competition-pick').count(),1)
+      await click(/^Add UEFA bundle /)
+      await count(3)
+      await p.locator('.selection-row select').first().selectOption('detailed')
+      await click(/^Remove UEFA bundle /)
+      await count(0)
+      await search.fill('UECL')
+      await click(/^Add UEFA bundle /)
+      await count(3)
+      await fits()
+      await click('Deselect UEFA bundle')
+      await count(0)
+      await click(/^Add UEFA bundle /)
+      await count(3)
+      const name='UEFA only '+date
+      await p.getByLabel('Timeline name').fill(name)
+      await click(shared?'Create Club + National timeline':'Create club timeline')
+      await p.getByText('Saved · Revision 1',{exact:true}).waitFor({timeout:90000})
+      if(!shared){
+        const preview=await readSave(p,name)
+        assert.deepEqual(preview.packs.sort(),bundle)
+        await click('Start simulation')
+        await p.getByText('Saved · Revision 2',{exact:true}).waitFor({timeout:90000})
+      }
+      const save=await readSave(p,name)
+      assert.equal(save.start,date)
+      assert.equal(save.combined,shared?date:undefined)
+      assert.deepEqual([...new Set(save.europe.map(e=>e.code))].sort(),bundle)
+      assert.equal(save.settings['ENG.1'],'background')
+      assert(Object.values(save.settings).includes('database-only'))
+      assert(!Object.values(save.settings).includes('detailed'))
+      if(shared)assert(save.europe.some(e=>e.qualifying),JSON.stringify(save.europe))
+      assert.deepEqual(errors,[])
+      console.log(width+'px '+date+' · country order, filters, dependencies, cup, UEFA-only save and domestic levels passed')
+    }finally{await context.close()}
+  }
+}finally{await browser?.close();server.httpServer.close()}
