@@ -52,7 +52,7 @@ export const plan = [
   ["elo-v4-replay", "node", "scripts/clubEloV2.mjs", "half-year-v4"],
   ["elo-save-archive", "node", "scripts/clubEloArchiveBrowser.mjs"],
   ["elo-v6-full-pyramid", "node", "scripts/clubAdvance.mjs", "half-year-v6", "2030-07-01", "full", "19", "selective-v4"],
-  ["elo-v5-full-pyramid", "node", "scripts/clubAdvance.mjs", "half-year-v5", "2030-07-01"],
+  ["elo-v5-full-pyramid", "node", "scripts/clubAdvance.mjs", "half-year-v5", "2030-07-01", "full", "19", "selective-v4"],
   ["elo-v8-selective", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19", "selective-v4"],
   ["elo-v8-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19"],
   ["selective-19", "node", "scripts/clubAdvance.mjs", "half-year-v6", "2036-07-01", "selective", "19"],
