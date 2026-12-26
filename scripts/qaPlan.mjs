@@ -11,6 +11,7 @@ export const plan = [
   ["uefa-linked", "node", "scripts/clubUefa.mjs"],
   ["historical-club", "node", "scripts/allHistoricalClubFixtures.mjs"],
   ["historical-national", "node", "scripts/strictHistoricalFixtures.mjs"],
+  ["national-replay", "node", "scripts/replay.mjs"],
   ["elo-provisional", "node", "scripts/clubEloProvisional.mjs"],
   ["reserve-catalogue", "node", "scripts/clubReserveCatalogue.mjs"],
   ["club-reserve-rules", "node", "scripts/clubReserveRules.mjs"],
