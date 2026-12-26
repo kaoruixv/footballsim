@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+import {readdirSync,readFileSync} from 'node:fs'
+import {join} from 'node:path'
+
+// Both public gates require the same source-identical, rating-free R6 dataset.
+export function checkProfileAssets(dir){
+  const profileRoot=join(dir,'club-profiles'),profileSource='club-data/profiles';
+  assert.deepEqual(readdirSync(profileRoot).sort(),['coverage.json','records','verified-grounds.json']);
+  assert.deepEqual(readdirSync(join(profileRoot,'records')).sort(),readdirSync(join(profileSource,'records')).sort());
+  let profileCount=0;
+  for(const file of ['coverage.json','verified-grounds.json',...readdirSync(join(profileRoot,'records')).map(f=>'records/'+f)]){
+    const data=readFileSync(join(profileRoot,file));
+    assert(data.equals(readFileSync(join(profileSource,file))), 'Profile asset differs: '+file);
+    if(file.startsWith('records/')){
+      assert(/^records\/[a-f0-9]{2}\.json$/.test(file));
+      for(const [id,record] of Object.entries(JSON.parse(data))) {
+        assert.equal(id,record.id);
+        assert(!('elo' in record)&&!('rating' in record),'Unexpected club strength in profile assets');
+        profileCount++;
+      }
+    }
+  }
+  assert.equal(profileCount,4152);
+}
