@@ -86,6 +86,20 @@ try{
   const job=projectionJob(lowered,{type:'advance',through:'2026-11-15'})
   assert.deepEqual(job.timeline.snapshot.simulation.state.options.realRosters,rosters)
   saves.validate(job.restore(saves.change(job.timeline,job.action)))
+  // Play a future game before the intervening league and cup dates.
+  // Filling those earlier dates cannot change the XI or morale seen at kickoff.
+  const futureGame=competitionProgress(league).ready.find(g=>g.date>f.date&&g.date<end&&
+    (g.home===f.home||g.away===f.home))
+  assert(futureGame)
+  const ahead=apply(initial,{...command,match:futureGame.id})
+  const completed=advance(ahead,end)
+  const aheadMatch=s=>current(s,'ENG.1').fixtures.find(g=>g.id===futureGame.id)
+  assert.deepEqual(aheadMatch(completed),aheadMatch(ahead))
+  assert(completed.kickoffWindows[0].matches.length===1)
+  clubEngine.validate(JSON.parse(JSON.stringify(completed)),start,settings)
+  const corrupt=structuredClone(completed)
+  corrupt.kickoffWindows[0].matches.push('other')
+  assert.throws(()=>clubEngine.validate(corrupt,start,settings),/kickoff/)
   const winter=advance(full,'2027-01-20')
   const single=advance(initial,'2027-01-20')
   assert.deepEqual(single,winter)

@@ -356,7 +356,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       else if(f.date>=boundary)ratingAsOf[key]=date
     }
   }
-  const {ratingAsOf:_,...base}=input
+  const {ratingAsOf:_,kickoffWindows:windowLog,...base}=input
   return {
     ...base,...(Object.keys(ratingAsOf).length?{ratingAsOf}:{}), version: versionFor(options), editions: cal.editions, invalidated,
     played,
@@ -399,7 +399,7 @@ export function apply(state: State, command: Command, settings: Settings = state
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   checkPools(state,settings)
-  const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: { ...settings } }
+  const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
   if(command.type==='completeDomesticSeason'){
     const editions=state.editions.filter(e=>!e.competition.startsWith('UEFA.') &&
@@ -542,7 +542,22 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
     validDate(asOf)
     check(asOf>=start&&asOf<=date,'Invalid play window')
   }
-  const replay = project({ packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: state.settings },undefined,state.ratingHistory)
+  if(state.kickoffWindows!==undefined){
+    check(options.scoringPolicy===currentScoringPolicy&&Array.isArray(state.kickoffWindows),'Invalid kickoff history')
+    const logged=new Set<string>()
+    let last:string=start
+    for(const window of state.kickoffWindows){
+      validDate(window.date)
+      check(window.date>=last&&window.date<=date&&Array.isArray(window.matches)&&window.matches.length,'Invalid kickoff window')
+      last=window.date
+      for(const key of window.matches){
+        check(typeof key==='string'&&!logged.has(key),'Duplicate kickoff record')
+        logged.add(key)
+      }
+    }
+    check(logged.size===played.length&&played.every(k=>logged.has(k)),'Invalid explicit kickoff history')
+  }
+  const replay = project({ packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: state.settings },undefined,state.ratingHistory)
   check(JSON.stringify(replay.ratingAsOf)===JSON.stringify(state.ratingAsOf),'Invalid explicit rating windows')
   check(JSON.stringify(replay.ratingHistory)===JSON.stringify(state.ratingHistory),'Invalid seasonal club Elo history')
   check(!replay.invalidated.length && Array.isArray(state.editions) && replay.editions.length===state.editions.length &&

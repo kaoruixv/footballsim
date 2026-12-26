@@ -64,6 +64,11 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     if(input.options.realRosters!==undefined)check(JSON.stringify(team.roster)===JSON.stringify(input.options.realRosters[id]),'Invalid pinned real roster')
   }
   const opening=modern?openingGames(input.packs,input.start):undefined
+  const recorded=new Map<string,number>()
+  const windows=input.kickoffWindows??[]
+  if(modern)windows.forEach((batch,i)=>{
+    for(const key of batch.matches)recorded.set(key,i)
+  })
   const cached=new Map<string,Fixture>()
   let signature=''
   for(let pass=0;pass<128;pass++){
@@ -107,6 +112,15 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       return [k,args[0],args[6]?.score]
     }))
     if(current===signature||(!keys.length&&!cached.size)){
+      if(modern){
+        const kept=new Set(next.played)
+        const groups=windows.map(w=>({date:w.date,matches:w.matches.filter(key=>kept.has(key))}))
+          .filter(w=>w.matches.length)
+        const added=next.played.filter(key=>!recorded.has(key))
+        if(added.length)groups.push({date:input.date,matches:added})
+        if(groups.length)next.kickoffWindows=groups
+        else delete next.kickoffWindows
+      }
       if(!input.options.coaching)return next
       if(!previous&&strictReplay)check(Object.keys(log).length===Object.keys(old).length,'Invalid squad replay key')
       const formationLog:NonNullable<Coaching['formationLog']>=Object.fromEntries(Object.keys(log)
@@ -119,6 +133,25 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     cached.clear()
     const availability=new Map<string,Availability>()
     const confidence=new Map<string,Confidence>()
+    // Explicitly played future fixtures have a smaller set of prior results
+    // than a later calendar advance. Rebuild their kickoff context from IDs,
+    // never from trusted scores or copied condition snapshots.
+    type Event={key:string;day:number;fixture:Fixture;expected:number;goals:number;kicks:number;derby:boolean}
+    const events=new Map<string,Event[]>()
+    function atKickoff(id:string,key:string,day:number){
+      const batch=recorded.get(key)
+      if(batch===undefined)
+        return {book:availability.get(id),morale:moraleAt(confidence.get(id),day)}
+      const asOf=windows[batch].date
+      let prior:Confidence|undefined
+      const book=availability.has(id)?new Availability(opening):undefined
+      for(const event of events.get(id)??[]){
+        if(event.fixture.date>=asOf&&(recorded.get(event.key)??Infinity)>batch)continue
+        prior=confidenceAfter(moraleAt(prior,event.day),event.day,event.expected,event.goals,event.kicks,event.derby)
+        book?.record(event.key,event.day,id,event.fixture)
+      }
+      return {book,morale:moraleAt(prior,day)}
+    }
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
     for(const key of keys){
@@ -134,9 +167,9 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       const [competition,season]=key.split('/',2)
       const morale:[number,number]=[0,0]
       if(modern)for(const [side,id] of ids.entries()){
-        morale[side]=moraleAt(confidence.get(id),day)
-        const book=availability.get(id)
-        if(book)forms[id]=book.prepare(competition,season)
+        const context=atKickoff(id,key,day)
+        morale[side]=context.morale
+        if(context.book)forms[id]=context.book.prepare(competition,season)
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
@@ -151,8 +184,14 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         const derby=isRivalry(f.home,f.away)
         for(const [side,id] of ids.entries()){
           const sign=side===0?1:-1
-          confidence.set(id,confidenceAfter(morale[side],day,side===0?expected:1-expected,
-            sign*(score.hg-score.ag),sign*kicks,derby))
+          const prediction=side===0?expected:1-expected
+          const goals=sign*(score.hg-score.ag)
+          confidence.set(id,confidenceAfter(moraleAt(confidence.get(id),day),day,prediction,goals,sign*kicks,derby))
+          if(windows.length){
+            const list=events.get(id)??[]
+            list.push({key,day,fixture:result,expected:prediction,goals,kicks:sign*kicks,derby})
+            events.set(id,list)
+          }
           if(result.players||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
             let book=availability.get(id)
             if(!book){book=new Availability(opening);availability.set(id,book)}
