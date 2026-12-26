@@ -1,3 +1,4 @@
+import {clubStyle,styles,startingPlan} from '../engine/club/styles'
 import {useState} from 'react'
 import {Users,ChevronDown} from 'lucide-react'
 import type {ActivePlayer} from '../types'
@@ -8,7 +9,7 @@ import {fitsRole} from '../engine/roleAssignment'
 import {enoughRealPlayers,resolveRealPlan} from '../engine/club/realRosters'
 
 type Props={
-  id:string; name:string; roster:ActivePlayer[]; adaptive?:boolean; club?:boolean; extended?:boolean; realOnly?:boolean; naturalOnly?:boolean; form:Form; day:number; bans?:Set<string>
+  modernClub?:boolean; id:string; name:string; roster:ActivePlayer[]; adaptive?:boolean; club?:boolean; extended?:boolean; realOnly?:boolean; naturalOnly?:boolean; form:Form; day:number; bans?:Set<string>
   reports:PlayerReport[]; saved?:TeamPlan; enabled:boolean; note:string; regularPenalties?:boolean; year?:number
   save:(enabled:boolean,plan?:TeamPlan)=>void
 }
@@ -25,17 +26,33 @@ function Instructions({value,set}:{value:Tactics;set:(t:Tactics)=>void}){
     </label>)}
   </div>
 }
-export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,note,save,regularPenalties,year=2026,realOnly=false,adaptive=false,club=false,extended=false,naturalOnly=true}:Props){
+export function TeamEditor({modernClub,id,name,roster,form,day,bans,reports,saved,enabled,note,save,regularPenalties,year=2026,realOnly=false,adaptive=false,club=false,extended=false,naturalOnly=true}:Props){
   const [plan,set]=useState<TeamPlan>(saved??{})
   const [slot,focus]=useState(9)
   const [page,show]=useState('Lineup')
   const [message,status]=useState('')
   function update(partial:TeamPlan){set({...plan,...partial});status('Unsaved changes')}
+  const starting=modernClub?startingPlan(id,plan).tactics!:plan.tactics??{}
+  const stylePicker=modernClub&&<label>Playing style
+    <select className="fm-control" value={Object.keys(styles).find(k=>Object.keys(choices).every(field=>
+      (styles[k][field as keyof Tactics]??0)===(starting[field as keyof Tactics]??0)))??'Custom'}
+      onChange={e=>update({tactics:Object.fromEntries(Object.keys(choices).map(k=>[k,styles[e.target.value][k as keyof Tactics]??0]))})}>
+      {Object.keys(styles).map(k=><option key={k} value={k}>{k}{k===clubStyle(id)?' · Team default':''}</option>)}
+      <option disabled value="Custom">Custom</option>
+    </select>
+  </label>
   const resolved=realOnly?resolveRealPlan(roster,plan,day,form,year,naturalOnly,adaptive,extended):plan
+  const teamOnly=modernClub&&<div className="mt-2 grid gap-2">
+    {stylePicker}
+    <Instructions value={starting} set={tactics=>update({tactics})}/>
+    <button type="button" className="fm-btn" onClick={()=>save(true,{tactics:starting})}>Save team tactics</button>
+    <p role="status">{message}</p>
+  </div>
   if(!resolved)return <section className="team-editor p-3 text-xs">
     <strong>{name} · Real squad unavailable</strong><p>Not enough eligible players with recorded positions for a full XI. Matches use team-level simulation instead of invented players.</p>
     <button className="fm-btn" onClick={()=>set({})}>Reset lineup exclusions</button>
     {plan.omitted?.length?<button className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
+    {teamOnly}
   </section>
   const {slots,sheet,starters,bench,pool}= (club?arrangeTeam:selectTeam)(id,roster,resolved,day,form,bans,year,false,!realOnly,naturalOnly,extended)
   if(!starters.length)return <section className="team-editor p-3 text-xs">
@@ -43,6 +60,7 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
     <p>A starting XI requires an eligible goalkeeper and ten outfield players in a supported formation. Matches use team scores only until both sides can field an XI.</p>
     {plan.omitted?.length?<button type="button" className="fm-btn" onClick={()=>update({omitted:[]})}>Recall all rested players</button>:null}
     {saved&&<button type="button" className="fm-btn" onClick={()=>{set({});save(enabled)}}>Clear team plan</button>}
+    {teamOnly}
   </section>
   const xi=ids(starters),reserves=ids(bench)
   const picked=[...xi,...reserves]
@@ -179,11 +197,12 @@ export function TeamEditor({id,name,roster,form,day,bans,reports,saved,enabled,n
     {page==='Tactics'&&<>
       <p>Pressing and tempo cost fitness. A high line risks counterattacks. A more attacking shape opens chances at both ends.</p>
       <strong>At kickoff</strong>
-      <Instructions value={plan.tactics??{}} set={tactics=>update({tactics})}/>
+      {stylePicker}
+      <Instructions value={starting} set={tactics=>update({tactics})}/>
       <label>Change tactics during play<select className="fm-control" value={plan.switchAt??0} onChange={e=>update({switchAt:+e.target.value||undefined})}>
         <option value={0}>Keep starting tactics</option>
         {[30,46,55,60,65,70,75,80,85].map(m=><option key={m} value={m}>From {m}′</option>)}</select></label>
-      {plan.switchAt&&<Instructions value={{...plan.tactics,...plan.late}} set={late=>update({late})}/>}
+      {plan.switchAt&&<Instructions value={{...starting,...plan.late}} set={late=>update({late})}/>}
     </>}
     {page==='Players'&&<>
       <strong>Availability · Estimated ratings</strong>

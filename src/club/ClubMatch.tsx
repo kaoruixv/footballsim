@@ -1,3 +1,5 @@
+import {styles} from '../engine/club/styles'
+import {isRivalry} from '../engine/club/confidence'
 import {useMemo,useState} from 'react';
 import {X,Play} from 'lucide-react';
 import {Modal} from '../components/Modal';
@@ -74,6 +76,16 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,play,blocked
             <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:edition.clubs[f.away]}/></div>
           </div>
         </header>
+        {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
+          <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
+          <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
+            const t=f.kickoff!.tactics[i],m=f.kickoff!.morale[i]
+            const label=Object.keys(styles).find(k=>Object.entries({...styles[k],...t}).every(([field,value])=>
+              (styles[k][field as keyof typeof t]??0)===(t[field as keyof typeof t]??0)))
+            return <p key={id}>{edition.clubs[id]?.name} · {label??'Custom'} · Morale {m>0?'+':''}{m.toFixed(1)}</p>
+          })}</div>
+          <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
+        </section>}
         <div className="p-3">
           <nav className="feed-switch club-match-tabs" aria-label="Match centre views">{['Overview','Lineups','Highlights','All events','Stats'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
           {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">Match venue: not recorded.</p>{ground&&<p>Home ground reference (not a confirmed match venue): {ground.name}{ground.capacity?' · '+ground.capacity.toLocaleString()+' capacity':''} · <a className="underline" href={ground.source} target="_blank" rel="noreferrer">Source ↗</a></p>}{!ground&&observed?.length===1&&<p>Undated home ground observation (not a confirmed match venue): {observed[0].name}{observed[0].capacity?' · '+observed[0].capacity.toLocaleString()+' seats':''} · <a className="underline" href={observed[0].source} target="_blank" rel="noreferrer">Source ↗</a></p>}{f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}

@@ -26,6 +26,7 @@ export type Fixture = Pairing & {
   seededClub?:string
   publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
+  kickoff?:{morale:[number,number]; tactics:import('../management').Tactics[]; rates:[number,number]}
   players?:import('../management').PlayerReport
   detail?: { possession: number; xg: [number, number]; goals: { minute: number; club: string }[] }
 }
@@ -83,7 +84,7 @@ export type Command =
   | { type: 'rollover'; competition: string }
 
 export type MatchOptions = {
-  scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'
+  scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'|'club-goals-v5'
   extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
   minHostGap?:number; draw?: 'tier'|'pots'|'bracket'

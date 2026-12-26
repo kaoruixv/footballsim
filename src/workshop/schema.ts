@@ -77,9 +77,10 @@ const baseCopyVersions = {
 // full identifier for archive comparisons and allow only known rulesets.
 const scoredVersions:Record<string,string>={}
 for(const [version,label] of Object.entries(baseCopyVersions)){
-  if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-'))continue
-  for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4'] as const){
-    if(version.includes('-selective-v3-')&&policy!=='club-goals-v4')continue
+  if(!version.includes('-background-v1-')&&!version.includes('-selective-v3-')&&!version.includes('-selective-v4-'))continue
+  for(const policy of ['club-goals-v1','club-goals-v2','club-goals-v3','club-goals-v4','club-goals-v5'] as const){
+    if(version.includes('-selective-v3-')&&policy!=='club-goals-v4'&&policy!=='club-goals-v5')continue
+    if(version.includes('-selective-v4-')&&policy!=='club-goals-v5')continue
     const key=version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-'+policy)
     scoredVersions[key]=label+' · '+policy
   }

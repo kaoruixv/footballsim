@@ -14,7 +14,7 @@ export type Coaching={
   // Per-fixture policy record preserves pre-upgrade managed match replay.
   formationLog?:Record<string,1>
 }
-export type Preparation={workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
+export type Preparation={teamOnly?:boolean;morale?:[number,number];workshopPolicy?:1|2;extended?:boolean;adaptive?:boolean;naturalOnly?:boolean;teams:Record<string,ClubPlan>;day:number;days?:Record<string,number>;forms:Record<string,Form>;legacyFormation?:boolean;realRosters?:RealRosters}
 export function referencePlayers(club:string,data?:{gameDatabase?:{players:{id:string;player:string;positions:string}[]};
   seniorRegistrations?:{players:{player:string}[]}}):ActivePlayer[]{
   const game=data?.gameDatabase?.players
