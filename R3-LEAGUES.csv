@@ -1,0 +1,427 @@
+start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_groups,reserves,unresolved_parents,eligible_by_ceiling,provisional
+2026-01-01,ALB,ALB.1,10,background,four,,top,,1,0,0,0,yes
+2026-01-01,ALB,ALB.2,12,database-only,league,,ALB.1,,1,0,0,0,yes
+2026-01-01,ALB,ALB.3.a,11,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,ALB,ALB.3.b,11,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,ALB,ALB.4.a,9,records only,records only,,records only,regional,2,3,0,0,
+2026-01-01,ALB,ALB.4.b,9,records only,records only,,records only,regional,2,1,0,0,
+2026-01-01,AND,AND.1,9,background,league,,top,,1,0,0,0,yes
+2026-01-01,AND,AND.2,8,database-only,league,,AND.1,,1,2,0,0,yes
+2026-01-01,ARM,ARM.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,ARM,ARM.2,16,database-only,league,,ARM.1,,1,8,0,0,yes
+2026-01-01,AUT,AUT.1,12,background,split 6/6,floor,top,,1,0,0,0,yes
+2026-01-01,AUT,AUT.2,15,database-only,league,,AUT.1,,1,3,0,0,yes
+2026-01-01,AUT,AUT.3.mitte,16,database-only,league,,closed,regional,3,1,0,0,yes
+2026-01-01,AUT,AUT.3.ost,17,database-only,league,,closed,regional,3,0,0,0,yes
+2026-01-01,AUT,AUT.3.west,17,database-only,league,,closed,regional,3,0,0,0,yes
+2026-01-01,AZE,AZE.1,12,background,league,,top,,1,0,0,0,yes
+2026-01-01,AZE,AZE.2,10,database-only,league,,AZE.1,,1,0,0,0,yes
+2026-01-01,AZE,AZE.3,12,database-only,league,,AZE.2,,1,0,0,0,yes
+2026-01-01,BEL,BEL.1,16,background,split 6/6/4,half/half/full,top,,1,0,0,0,yes
+2026-01-01,BEL,BEL.2,17,database-only,league,,BEL.1,,1,4,0,0,yes
+2026-01-01,BIH,BIH.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,BIH,BIH.2.fbih,14,database-only,league,,BIH.1,regional,2,0,0,0,yes
+2026-01-01,BIH,BIH.2.rs,13,database-only,league,,BIH.1,regional,2,0,0,0,yes
+2026-01-01,BIH,BIH.3.fbih-centar,16,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BIH,BIH.3.fbih-jug,15,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BIH,BIH.3.fbih-sjever,16,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BIH,BIH.3.fbih-zapad,13,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BIH,BIH.3.rs-istok,14,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BIH,BIH.3.rs-zapad,14,database-only,league,,closed,regional,6,0,0,0,yes
+2026-01-01,BLR,BLR.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,BLR,BLR.2,18,database-only,league,,BLR.1,,1,4,0,0,yes
+2026-01-01,BUL,BUL.1,16,background,split 4/4/8,full,top,,1,0,0,0,yes
+2026-01-01,BUL,BUL.2,17,database-only,league,,BUL.1,,1,2,0,0,yes
+2026-01-01,BUL,BUL.3.ne,17,database-only,league,,BUL.2,regional,4,4,0,0,yes
+2026-01-01,BUL,BUL.3.nw,12,database-only,league,,BUL.2,regional,4,1,0,0,yes
+2026-01-01,BUL,BUL.3.se,19,database-only,league,,BUL.2,regional,4,1,0,0,yes
+2026-01-01,BUL,BUL.3.sw,18,database-only,league,,BUL.2,regional,4,4,0,0,yes
+2026-01-01,CRO,CRO.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,CRO,CRO.2,12,database-only,league,,CRO.1,,1,0,0,0,yes
+2026-01-01,CRO,CRO.3,16,database-only,league,,CRO.2,,1,0,0,0,yes
+2026-01-01,CYP,CYP.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-01-01,CYP,CYP.2,16,database-only,split 8/8,full,closed,,1,0,0,0,yes
+2026-01-01,CYP,CYP.3,16,database-only,split 8/8,full,closed,,1,0,0,0,yes
+2026-01-01,CYP,CYP.4,16,database-only,league,,CYP.3,,1,0,0,0,yes
+2026-01-01,CZE,CZE.1,16,background,split 6/4/6,full,top,,1,0,0,0,yes
+2026-01-01,CZE,CZE.2,16,database-only,league,,CZE.1,,1,3,0,0,yes
+2026-01-01,CZE,CZE.3.a,17,database-only,league,,closed,regional,3,7,0,0,yes
+2026-01-01,CZE,CZE.3.b,17,database-only,league,,closed,regional,3,6,0,0,yes
+2026-01-01,CZE,CZE.3.msfl,18,database-only,league,,closed,regional,3,5,0,0,yes
+2026-01-01,DEN,DEN.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,DEN,DEN.2,12,database-only,split 6/6,full,DEN.1,,1,0,0,0,yes
+2026-01-01,DEN,DEN.3,12,database-only,split 6/6,full,DEN.2,,1,0,0,0,yes
+2026-01-01,DEN,DEN.4,12,database-only,split 6/6,full,DEN.3,,1,0,0,0,yes
+2026-01-01,ENG,ENG.1,20,background,league,,top,,1,0,0,0,
+2026-01-01,ENG,ENG.2,24,database-only,league,,ENG.1,,1,0,0,0,
+2026-01-01,ENG,ENG.3,24,database-only,league,,ENG.2,,1,0,0,0,
+2026-01-01,ENG,ENG.4,24,database-only,league,,ENG.3,,1,0,0,0,
+2026-01-01,ENG,ENG.5,24,database-only,league,,ENG.4,,1,0,0,0,
+2026-01-01,ENG,ENG.6.national-league-north,24,database-only,league,,ENG.5,regional,2,0,0,0,yes
+2026-01-01,ENG,ENG.6.national-league-south,24,database-only,league,,ENG.5,regional,2,0,0,0,yes
+2026-01-01,ENG,ENG.7.isthmian,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-01-01,ENG,ENG.7.northern-premier-league,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-01-01,ENG,ENG.7.southern-central,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-01-01,ENG,ENG.7.southern-south,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-01-01,ENG,ENG.8.isthmian-north,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.isthmian-south-central,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.isthmian-south-east,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.northern-east,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.northern-midlands,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.northern-west,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.southern-central,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ENG,ENG.8.southern-south,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-01-01,ESP,ESP.1,20,background,league,,top,,1,0,0,0,yes
+2026-01-01,ESP,ESP.2,22,database-only,league,,ESP.1,,1,1,0,0,yes
+2026-01-01,ESP,ESP.3.1,20,database-only,league,,ESP.2,cross,2,4,0,4,yes
+2026-01-01,ESP,ESP.3.2,20,database-only,league,,ESP.2,cross,2,4,0,4,yes
+2026-01-01,ESP,ESP.4.1,18,database-only,league,,closed,regional,5,1,0,0,yes
+2026-01-01,ESP,ESP.4.2,18,database-only,league,,closed,regional,5,2,0,0,yes
+2026-01-01,ESP,ESP.4.3,18,database-only,league,,closed,regional,5,3,0,0,yes
+2026-01-01,ESP,ESP.4.4,18,database-only,league,,closed,regional,5,1,0,0,yes
+2026-01-01,ESP,ESP.4.5,18,database-only,league,,closed,regional,5,4,0,0,yes
+2026-01-01,EST,EST.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,EST,EST.2,10,database-only,league,,EST.1,,1,4,0,0,yes
+2026-01-01,EST,EST.3,10,database-only,league,,EST.2,,1,5,0,5,yes
+2026-01-01,EST,EST.4,16,database-only,league,,closed,,1,8,0,0,yes
+2026-01-01,EST,EST.5.nw,13,records only,records only,,records only,regional,2,3,0,0,
+2026-01-01,EST,EST.5.se,14,database-only,league,,closed,regional,2,5,0,0,yes
+2026-01-01,FIN,FIN.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,FIN,FIN.2,10,database-only,league,,FIN.1,,1,2,0,0,yes
+2026-01-01,FIN,FIN.3,12,database-only,split 6/6,full,FIN.2,,1,2,0,2,yes
+2026-01-01,FIN,FIN.4.a,10,database-only,split 6/4,full,FIN.3,bestEight,3,0,0,0,yes
+2026-01-01,FIN,FIN.4.b,10,database-only,split 6/4,full,FIN.3,bestEight,3,1,0,1,yes
+2026-01-01,FIN,FIN.4.c,10,database-only,split 6/4,full,FIN.3,bestEight,3,2,0,2,yes
+2026-01-01,FRA,FRA.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,FRA,FRA.2,18,database-only,league,,FRA.1,,1,0,0,0,yes
+2026-01-01,FRA,FRA.3,17,database-only,league,,FRA.2,,1,0,0,0,yes
+2026-01-01,FRA,FRA.4.a,16,database-only,league,,closed,regional,3,1,0,0,yes
+2026-01-01,FRA,FRA.4.b,16,database-only,league,,closed,regional,3,0,0,0,yes
+2026-01-01,FRA,FRA.4.c,16,database-only,league,,closed,regional,3,0,0,0,yes
+2026-01-01,FRO,FRO.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,FRO,FRO.2,10,database-only,league,,FRO.1,,1,5,0,0,yes
+2026-01-01,FRO,FRO.3,11,database-only,league,,closed,,1,10,0,0,yes
+2026-01-01,GEO,GEO.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,GEO,GEO.2,10,database-only,league,,GEO.1,,1,0,0,0,yes
+2026-01-01,GEO,GEO.3,16,database-only,league,,GEO.2,,1,2,0,2,yes
+2026-01-01,GEO,GEO.4,16,database-only,league,,GEO.3,,1,8,0,8,yes
+2026-01-01,GER,GER.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,GER,GER.2,18,database-only,league,,GER.1,,1,0,0,0,yes
+2026-01-01,GER,GER.3,20,database-only,league,,GER.2,,1,2,0,0,yes
+2026-01-01,GER,GER.4.bayern,18,database-only,league,,GER.3,regionalTie,5,4,0,4,yes
+2026-01-01,GER,GER.4.nord,18,database-only,league,,GER.3,regional,5,4,0,4,yes
+2026-01-01,GER,GER.4.nordost,18,database-only,league,,GER.3,regionalTie,5,2,0,2,yes
+2026-01-01,GER,GER.4.sudwest,18,database-only,league,,GER.3,regional,5,2,0,2,yes
+2026-01-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,7,0,7,yes
+2026-01-01,GIB,GIB.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,yes
+2026-01-01,GRE,GRE.2.a,10,records only,records only,,records only,regional,2,1,0,0,
+2026-01-01,GRE,GRE.2.b,10,records only,records only,,records only,regional,2,0,0,0,
+2026-01-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,yes
+2026-01-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,yes
+2026-01-01,HUN,HUN.3.ne,16,database-only,league,,closed,regional,4,4,0,0,yes
+2026-01-01,HUN,HUN.3.nw,16,database-only,league,,closed,regional,4,2,0,0,yes
+2026-01-01,HUN,HUN.3.se,16,database-only,league,,closed,regional,4,4,0,0,yes
+2026-01-01,HUN,HUN.3.sw,16,database-only,league,,closed,regional,4,3,0,0,yes
+2026-01-01,IRL,IRL.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,IRL,IRL.2,10,database-only,league,,IRL.1,,1,0,0,0,yes
+2026-01-01,ISL,ISL.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,ISL,ISL.2,12,database-only,league,,ISL.1,,1,0,0,0,yes
+2026-01-01,ISR,ISR.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-01-01,ISR,ISR.2,16,database-only,split 8/8,full,ISR.1,,1,0,0,0,yes
+2026-01-01,ITA,ITA.1,20,background,tie,,top,,1,0,0,0,yes
+2026-01-01,ITA,ITA.2,20,database-only,league,,ITA.1,,1,0,0,0,yes
+2026-01-01,ITA,ITA.3.a,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-01-01,ITA,ITA.3.b,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-01-01,ITA,ITA.3.c,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-01-01,ITA,ITA.4.a,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.b,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.c,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.d,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.e,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.f,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.g,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.h,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,ITA,ITA.4.i,18,database-only,league,,closed,regional,9,0,0,0,yes
+2026-01-01,KAZ,KAZ.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,KAZ,KAZ.2,14,database-only,league,,KAZ.1,,1,6,0,0,yes
+2026-01-01,KAZ,KAZ.3.ne,10,records only,records only,,records only,regional,2,8,0,0,
+2026-01-01,KAZ,KAZ.3.sw,9,records only,records only,,records only,regional,2,6,1,0,
+2026-01-01,KOS,KOS.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,KOS,KOS.2,18,database-only,league,,KOS.1,,1,0,0,0,yes
+2026-01-01,KOS,KOS.3,18,database-only,league,,KOS.2,,1,0,0,0,yes
+2026-01-01,LIE,Swiss pyramid,0,cup only,none,,LIE.Cup,,,0,0,0,
+2026-01-01,LTU,LTU.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,LTU,LTU.2,16,database-only,league,,LTU.1,,1,5,0,0,yes
+2026-01-01,LTU,LTU.3,15,database-only,league,,closed,,1,5,0,0,yes
+2026-01-01,LTU,LTU.4,15,database-only,titlePool,,LTU.3,,1,4,0,4,yes
+2026-01-01,LUX,LUX.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,LUX,LUX.2,16,database-only,league,,LUX.1,,1,0,0,0,yes
+2026-01-01,LVA,LVA.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,LVA,LVA.2,14,database-only,league,,LVA.1,,1,4,0,0,yes
+2026-01-01,LVA,LVA.3.a,10,database-only,league,,closed,LVA.3.b,2,2,0,0,yes
+2026-01-01,LVA,LVA.3.b,10,database-only,league,,closed,LVA.3.a,2,2,0,0,yes
+2026-01-01,LVA,LVA.4.central,12,database-only,league,,zone finals,regional,4,2,0,0,yes
+2026-01-01,LVA,LVA.4.east,8,database-only,league,,zone finals,regional,4,1,0,0,yes
+2026-01-01,LVA,LVA.4.north,10,database-only,league,,zone finals,regional,4,2,0,0,yes
+2026-01-01,LVA,LVA.4.west,6,database-only,league,,zone finals,regional,4,0,0,0,yes
+2026-01-01,MDA,MDA.1,8,background,split 6/2,meetings-half/full,top,,1,0,0,0,yes
+2026-01-01,MDA,MDA.2.a,6,records only,records only,,records only,regional,2,1,0,0,
+2026-01-01,MDA,MDA.2.b,6,records only,records only,,records only,regional,2,1,0,0,
+2026-01-01,MDA,MDA.3.nord,10,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,MDA,MDA.3.sud,10,database-only,league,,closed,regional,2,1,0,0,yes
+2026-01-01,MKD,MKD.1,12,background,league,,top,,1,0,0,0,yes
+2026-01-01,MKD,MKD.2,15,database-only,league,,MKD.1,,1,0,0,0,yes
+2026-01-01,MLT,MLT.1,12,background,periods,,top,,1,0,0,0,yes
+2026-01-01,MLT,MLT.2,16,database-only,split 8/8,full,MLT.1,,1,0,0,0,yes
+2026-01-01,MLT,MLT.3,14,database-only,league,,MLT.2,,1,0,0,0,yes
+2026-01-01,MLT,MLT.4,12,database-only,league,,MLT.3,,1,0,0,0,yes
+2026-01-01,MNE,MNE.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,MNE,MNE.2,10,database-only,league,,MNE.1,,1,0,0,0,yes
+2026-01-01,NED,NED.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,NED,NED.2,20,background,league,,NED.1,,1,4,0,0,yes
+2026-01-01,NED,NED.3,18,background,league,,reserve only,,1,2,0,0,yes
+2026-01-01,NED,NED.4.a,18,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,NED,NED.4.b,18,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,NIR,NIR.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,NIR,NIR.2,12,database-only,split 6/6,full,NIR.1,,1,0,0,0,yes
+2026-01-01,NIR,NIR.3,14,database-only,league,,NIR.2,,1,0,0,0,yes
+2026-01-01,NOR,NOR.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,NOR,NOR.2,16,database-only,league,,NOR.1,,1,0,0,0,yes
+2026-01-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,regional,2,0,0,0,yes
+2026-01-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,regional,2,0,0,0,yes
+2026-01-01,POL,POL.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,POL,POL.2,18,database-only,league,,POL.1,,1,0,0,0,yes
+2026-01-01,POL,POL.3,18,database-only,league,,POL.2,,1,2,0,2,yes
+2026-01-01,POL,POL.4.1,18,database-only,league,,closed,regional,4,4,0,0,yes
+2026-01-01,POL,POL.4.2,18,database-only,league,,closed,regional,4,2,0,0,yes
+2026-01-01,POL,POL.4.3,18,database-only,league,,closed,regional,4,3,0,0,yes
+2026-01-01,POL,POL.4.4,18,database-only,league,,closed,regional,4,3,0,0,yes
+2026-01-01,POR,POR.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,POR,POR.2,18,database-only,league,,POR.1,,1,3,0,0,yes
+2026-01-01,POR,POR.3.a,10,database-only,league,,closed,regional,2,2,0,0,yes
+2026-01-01,POR,POR.3.b,10,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,ROU,ROU.1,16,background,split 6/10,half,top,,1,0,0,0,yes
+2026-01-01,ROU,ROU.2,22,database-only,split 6/8/8,full,ROU.1,,1,0,0,0,yes
+2026-01-01,RUS,RUS.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,RUS,RUS.2,18,database-only,league,,RUS.1,,1,0,0,0,yes
+2026-01-01,SCO,SCO.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,SCO,SCO.2,10,database-only,league,,SCO.1,,1,0,0,0,yes
+2026-01-01,SCO,SCO.3,10,database-only,league,,SCO.2,,1,0,0,0,yes
+2026-01-01,SCO,SCO.4,10,database-only,league,,SCO.3,,1,0,0,0,yes
+2026-01-01,SCO,SCO.5.highland,18,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,SCO,SCO.5.lowland,18,database-only,league,,closed,regional,2,2,0,0,yes
+2026-01-01,SMR,SMR.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,SRB,SRB.1,16,background,split 8/8,full,top,,1,0,0,0,yes
+2026-01-01,SRB,SRB.2,16,database-only,split 8/8,full,SRB.1,,1,0,0,0,yes
+2026-01-01,SUI,SUI.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,SUI,SUI.2,10,database-only,league,,SUI.1,,1,0,0,0,yes
+2026-01-01,SUI,SUI.3,18,database-only,league,,SUI.2,,1,5,0,0,yes
+2026-01-01,SUI,SUI.4.1,16,database-only,league,,closed,regional,3,0,0,0,yes
+2026-01-01,SUI,SUI.4.2,16,database-only,league,,closed,regional,3,1,0,0,yes
+2026-01-01,SUI,SUI.4.3,16,database-only,league,,closed,regional,3,2,0,0,yes
+2026-01-01,SVK,SVK.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,SVK,SVK.2,16,database-only,league,,SVK.1,,1,2,0,0,yes
+2026-01-01,SVK,SVK.3.stred,14,database-only,league,,closed,regional,3,2,0,0,yes
+2026-01-01,SVK,SVK.3.vychod,14,database-only,league,,closed,regional,3,1,0,0,yes
+2026-01-01,SVK,SVK.3.zapad,16,database-only,league,,closed,regional,3,4,0,0,yes
+2026-01-01,SVN,SVN.1,10,background,league,,top,,1,0,0,0,yes
+2026-01-01,SVN,SVN.2,16,database-only,league,,SVN.1,,1,0,0,0,yes
+2026-01-01,SVN,SVN.3.vzhod,13,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,SVN,SVN.3.zahod,14,database-only,league,,closed,regional,2,0,0,0,yes
+2026-01-01,SWE,SWE.1,16,background,league,,top,,1,0,0,0,
+2026-01-01,SWE,SWE.2,16,database-only,league,,SWE.1,,1,0,0,0,yes
+2026-01-01,SWE,SWE.3.norra,16,database-only,league,,SWE.2,regional,2,0,0,0,yes
+2026-01-01,SWE,SWE.3.sodra,16,database-only,league,,SWE.2,regional,2,0,0,0,yes
+2026-01-01,TUR,TUR.1,18,background,league,,top,,1,0,0,0,yes
+2026-01-01,TUR,TUR.2,20,database-only,league,,TUR.1,,1,0,0,0,yes
+2026-01-01,UKR,UKR.1,16,background,league,,top,,1,0,0,0,yes
+2026-01-01,UKR,UKR.2,16,database-only,league,,UKR.1,,1,0,0,0,yes
+2026-01-01,WAL,WAL.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-01-01,WAL,WAL.2.cymru-north,16,background,league,,WAL.1,runners,2,0,0,0,yes
+2026-01-01,WAL,WAL.2.cymru-south,16,background,league,,WAL.1,runners,2,0,0,0,yes
+2026-07-01,ALB,ALB.1,10,background,four,,top,,1,0,0,0,yes
+2026-07-01,ALB,ALB.2,12,database-only,league,,ALB.1,,1,0,0,0,yes
+2026-07-01,AND,AND.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,AND,AND.2,7,records only,records only,,records only,,1,2,1,0,
+2026-07-01,ARM,ARM.1,12,background,league,,top,,1,0,0,0,yes
+2026-07-01,ARM,ARM.2,14,records only,records only,,records only,,1,8,0,0,
+2026-07-01,AUT,AUT.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,AUT,AUT.2,16,database-only,league,,AUT.1,,1,3,0,0,yes
+2026-07-01,AZE,AZE.1,12,background,league,,top,,1,0,0,0,yes
+2026-07-01,AZE,AZE.2,10,database-only,league,,AZE.1,,1,0,0,0,yes
+2026-07-01,BEL,BEL.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,BEL,BEL.2,15,database-only,league,,BEL.1,,1,4,0,0,yes
+2026-07-01,BIH,BIH.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,BIH,BIH.2.fbih,16,database-only,league,,BIH.1,regional,1,0,0,0,yes
+2026-07-01,BLR,BLR.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,BLR,BLR.2,18,database-only,league,,BLR.1,,1,4,0,0,yes
+2026-07-01,BUL,BUL.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-07-01,BUL,BUL.2,18,database-only,league,,BUL.1,,1,2,0,0,yes
+2026-07-01,CRO,CRO.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,CRO,CRO.2,16,database-only,league,,CRO.1,,1,1,0,0,yes
+2026-07-01,CYP,CYP.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-07-01,CYP,CYP.2,16,database-only,split 8/8,full,CYP.1,,1,0,0,0,yes
+2026-07-01,CZE,CZE.1,16,background,split 6/4/6,full,top,,1,0,0,0,yes
+2026-07-01,CZE,CZE.2,16,database-only,league,,CZE.1,,1,2,0,0,yes
+2026-07-01,DEN,DEN.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,DEN,DEN.2,12,database-only,split 6/6,full,DEN.1,,1,0,0,0,yes
+2026-07-01,DEN,DEN.3,12,database-only,split 6/6,full,DEN.2,,1,0,0,0,yes
+2026-07-01,DEN,DEN.4,12,database-only,split 6/6,full,DEN.3,,1,0,0,0,yes
+2026-07-01,ENG,ENG.1,20,background,league,,top,,1,0,0,0,
+2026-07-01,ENG,ENG.2,24,database-only,league,,ENG.1,,1,0,0,0,
+2026-07-01,ENG,ENG.3,24,database-only,league,,ENG.2,,1,0,0,0,
+2026-07-01,ENG,ENG.4,24,database-only,league,,ENG.3,,1,0,0,0,
+2026-07-01,ENG,ENG.5,24,database-only,league,,ENG.4,,1,0,0,0,
+2026-07-01,ENG,ENG.6.national-league-north,24,database-only,league,,ENG.5,regional,2,0,0,0,yes
+2026-07-01,ENG,ENG.6.national-league-south,24,database-only,league,,ENG.5,regional,2,0,0,0,yes
+2026-07-01,ENG,ENG.7.isthmian,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-07-01,ENG,ENG.7.northern-premier-league,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-07-01,ENG,ENG.7.southern-central,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-07-01,ENG,ENG.7.southern-south,22,database-only,league,,NLS,regional,4,0,0,0,yes
+2026-07-01,ENG,ENG.8.isthmian-north,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.isthmian-south-central,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.isthmian-south-east,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.northern-east,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.northern-midlands,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.northern-west,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.southern-central,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ENG,ENG.8.southern-south,22,database-only,league,,NLS,regional,8,0,0,0,yes
+2026-07-01,ESP,ESP.1,20,background,league,,top,,1,0,0,0,yes
+2026-07-01,ESP,ESP.2,22,database-only,league,,ESP.1,,1,2,0,0,yes
+2026-07-01,ESP,ESP.3.1,20,database-only,league,,ESP.2,cross,2,2,0,2,yes
+2026-07-01,ESP,ESP.3.2,20,database-only,league,,ESP.2,cross,2,3,0,3,yes
+2026-07-01,ESP,ESP.4.1,18,database-only,league,,closed,regional,5,3,0,0,yes
+2026-07-01,ESP,ESP.4.2,18,database-only,league,,closed,regional,5,5,0,0,yes
+2026-07-01,ESP,ESP.4.3,18,database-only,league,,closed,regional,5,4,0,0,yes
+2026-07-01,ESP,ESP.4.4,18,database-only,league,,closed,regional,5,4,0,0,yes
+2026-07-01,ESP,ESP.4.5,18,database-only,league,,closed,regional,5,4,0,0,yes
+2026-07-01,EST,EST.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,EST,EST.2,10,database-only,league,,EST.1,,1,4,0,0,yes
+2026-07-01,EST,EST.3,10,database-only,league,,EST.2,,1,5,0,5,yes
+2026-07-01,EST,EST.4,16,database-only,league,,closed,,1,8,0,0,yes
+2026-07-01,EST,EST.5.nw,13,records only,records only,,records only,regional,2,3,0,0,
+2026-07-01,EST,EST.5.se,14,database-only,league,,closed,regional,2,5,0,0,yes
+2026-07-01,FIN,FIN.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,FIN,FIN.2,10,database-only,league,,FIN.1,,1,2,0,0,yes
+2026-07-01,FIN,FIN.3,12,database-only,split 6/6,full,FIN.2,,1,2,0,2,yes
+2026-07-01,FIN,FIN.4.a,10,database-only,split 6/4,full,FIN.3,bestEight,3,0,0,0,yes
+2026-07-01,FIN,FIN.4.b,10,database-only,split 6/4,full,FIN.3,bestEight,3,1,0,1,yes
+2026-07-01,FIN,FIN.4.c,10,database-only,split 6/4,full,FIN.3,bestEight,3,2,0,2,yes
+2026-07-01,FRA,FRA.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,FRA,FRA.2,18,database-only,league,,FRA.1,,1,0,0,0,yes
+2026-07-01,FRA,FRA.3,18,database-only,league,,FRA.2,,1,0,0,0,yes
+2026-07-01,FRO,FRO.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,FRO,FRO.2,10,database-only,league,,FRO.1,,1,5,0,0,yes
+2026-07-01,FRO,FRO.3,11,database-only,league,,closed,,1,10,0,0,yes
+2026-07-01,GEO,GEO.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,GEO,GEO.2,10,database-only,league,,GEO.1,,1,0,0,0,yes
+2026-07-01,GEO,GEO.3,16,database-only,league,,GEO.2,,1,2,0,2,yes
+2026-07-01,GEO,GEO.4,16,database-only,league,,GEO.3,,1,8,0,8,yes
+2026-07-01,GER,GER.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,GER,GER.2,18,database-only,league,,GER.1,,1,0,0,0,yes
+2026-07-01,GER,GER.3,20,database-only,league,,GER.2,,1,2,0,0,yes
+2026-07-01,GER,GER.4.bayern,19,database-only,league,,GER.3,regionalTie,5,4,0,4,yes
+2026-07-01,GER,GER.4.nord,18,database-only,league,,GER.3,regionalTie,5,4,0,4,yes
+2026-07-01,GER,GER.4.nordost,18,database-only,league,,GER.3,regional,5,2,0,2,yes
+2026-07-01,GER,GER.4.sudwest,18,database-only,league,,GER.3,regional,5,4,0,4,yes
+2026-07-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,6,0,6,yes
+2026-07-01,GIB,GIB.1,11,background,split 6/5,full,top,,1,0,0,0,yes
+2026-07-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,yes
+2026-07-01,GRE,GRE.2,16,database-only,league,,closed,,1,3,0,0,yes
+2026-07-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,yes
+2026-07-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,yes
+2026-07-01,IRL,IRL.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,IRL,IRL.2,10,database-only,league,,IRL.1,,1,0,0,0,yes
+2026-07-01,ISL,ISL.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,ISL,ISL.2,12,database-only,league,,ISL.1,,1,0,0,0,yes
+2026-07-01,ISR,ISR.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-07-01,ISR,ISR.2,16,database-only,split 8/8,full,ISR.1,,1,0,0,0,yes
+2026-07-01,ITA,ITA.1,20,background,tie,,top,,1,0,0,0,yes
+2026-07-01,ITA,ITA.2,20,database-only,league,,ITA.1,,1,0,0,0,yes
+2026-07-01,ITA,ITA.3.a,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-07-01,ITA,ITA.3.b,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-07-01,ITA,ITA.3.c,20,database-only,league,,ITA.2,national,3,1,0,1,yes
+2026-07-01,KAZ,KAZ.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,KAZ,KAZ.2,14,database-only,league,,KAZ.1,,1,6,0,0,yes
+2026-07-01,KAZ,KAZ.3.ne,10,records only,records only,,records only,regional,2,8,0,0,
+2026-07-01,KAZ,KAZ.3.sw,9,records only,records only,,records only,regional,2,6,1,0,
+2026-07-01,KOS,KOS.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,KOS,KOS.2,18,records only,records only,,records only,,1,0,0,0,
+2026-07-01,LIE,Swiss pyramid,0,cup only,none,,LIE.Cup,,,0,0,0,
+2026-07-01,LTU,LTU.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,LTU,LTU.2,16,database-only,league,,LTU.1,,1,5,0,0,yes
+2026-07-01,LTU,LTU.3,15,database-only,league,,closed,,1,5,0,0,yes
+2026-07-01,LTU,LTU.4,15,database-only,titlePool,,LTU.3,,1,4,0,4,yes
+2026-07-01,LUX,LUX.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,LUX,LUX.2,16,database-only,league,,LUX.1,,1,0,0,0,yes
+2026-07-01,LVA,LVA.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,LVA,LVA.2,14,database-only,league,,LVA.1,,1,4,0,0,yes
+2026-07-01,LVA,LVA.3.a,10,database-only,league,,closed,LVA.3.b,2,2,0,0,yes
+2026-07-01,LVA,LVA.3.b,10,database-only,league,,closed,LVA.3.a,2,2,0,0,yes
+2026-07-01,LVA,LVA.4.central,12,database-only,league,,zone finals,regional,4,2,0,0,yes
+2026-07-01,LVA,LVA.4.east,8,database-only,league,,zone finals,regional,4,1,0,0,yes
+2026-07-01,LVA,LVA.4.north,10,database-only,league,,zone finals,regional,4,2,0,0,yes
+2026-07-01,LVA,LVA.4.west,6,database-only,league,,zone finals,regional,4,0,0,0,yes
+2026-07-01,MDA,MDA.1,8,background,split 6/2,meetings-half/full,top,,1,0,0,0,yes
+2026-07-01,MDA,MDA.2.a,6,records only,records only,,records only,regional,2,1,0,0,
+2026-07-01,MDA,MDA.2.b,5,records only,records only,,records only,regional,2,0,0,0,
+2026-07-01,MKD,MKD.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,MKD,MKD.2,14,database-only,league,,MKD.1,,1,0,0,0,yes
+2026-07-01,MLT,MLT.1,12,background,periods,,top,,1,0,0,0,yes
+2026-07-01,MLT,MLT.2,16,database-only,split 8/8,full,MLT.1,,1,0,0,0,yes
+2026-07-01,MNE,MNE.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,MNE,MNE.2,10,database-only,league,,MNE.1,,1,0,0,0,yes
+2026-07-01,NED,NED.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,NED,NED.2,20,background,league,,NED.1,,1,4,0,0,yes
+2026-07-01,NED,NED.3,18,background,league,,reserve only,,1,2,0,0,yes
+2026-07-01,NIR,NIR.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,NIR,NIR.2,16,database-only,split 8/8,full,NIR.1,,1,0,0,0,yes
+2026-07-01,NOR,NOR.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,NOR,NOR.2,16,database-only,league,,NOR.1,,1,0,0,0,yes
+2026-07-01,NOR,NOR.3.1,14,database-only,league,,NOR.2,regional,2,0,0,0,yes
+2026-07-01,NOR,NOR.3.2,14,database-only,league,,NOR.2,regional,2,0,0,0,yes
+2026-07-01,POL,POL.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,POL,POL.2,18,database-only,league,,POL.1,,1,0,0,0,yes
+2026-07-01,POL,POL.3,18,database-only,league,,POL.2,,1,2,0,2,yes
+2026-07-01,POL,POL.4.1,18,database-only,league,,closed,regional,4,4,0,0,yes
+2026-07-01,POL,POL.4.2,18,database-only,league,,closed,regional,4,1,0,0,yes
+2026-07-01,POL,POL.4.3,18,database-only,league,,closed,regional,4,3,0,0,yes
+2026-07-01,POL,POL.4.4,18,database-only,league,,closed,regional,4,3,0,0,yes
+2026-07-01,POR,POR.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,POR,POR.2,18,database-only,league,,POR.1,,1,3,0,0,yes
+2026-07-01,POR,POR.3.a,10,database-only,league,,closed,regional,2,1,0,0,yes
+2026-07-01,POR,POR.3.b,10,database-only,league,,closed,regional,2,0,0,0,yes
+2026-07-01,ROU,ROU.1,16,background,split 6/10,half,top,,1,0,0,0,yes
+2026-07-01,ROU,ROU.2,22,database-only,split 6/8/8,full,ROU.1,,1,0,0,0,yes
+2026-07-01,RUS,RUS.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,RUS,RUS.2,18,database-only,league,,RUS.1,,1,0,0,0,yes
+2026-07-01,SCO,SCO.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,SCO,SCO.2,10,database-only,league,,SCO.1,,1,0,0,0,yes
+2026-07-01,SCO,SCO.3,10,database-only,league,,SCO.2,,1,0,0,0,yes
+2026-07-01,SCO,SCO.4,10,database-only,league,,SCO.3,,1,0,0,0,yes
+2026-07-01,SCO,SCO.5.highland,18,database-only,league,,closed,regional,3,0,0,0,yes
+2026-07-01,SCO,SCO.5.lowland-east,16,database-only,league,,closed,regional,3,0,0,0,yes
+2026-07-01,SCO,SCO.5.lowland-west,17,database-only,league,,closed,regional,3,1,0,0,yes
+2026-07-01,SMR,SMR.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,SRB,SRB.1,14,background,split 6/8,full,top,,1,0,0,0,yes
+2026-07-01,SRB,SRB.2,16,database-only,split 8/8,full,SRB.1,,1,0,0,0,yes
+2026-07-01,SUI,SUI.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,SUI,SUI.2,10,database-only,league,,SUI.1,,1,0,0,0,yes
+2026-07-01,SVK,SVK.1,12,background,split 6/6,full,top,,1,0,0,0,yes
+2026-07-01,SVK,SVK.2,16,database-only,league,,SVK.1,,1,2,0,0,yes
+2026-07-01,SVN,SVN.1,10,background,league,,top,,1,0,0,0,yes
+2026-07-01,SVN,SVN.2,16,database-only,league,,SVN.1,,1,0,0,0,yes
+2026-07-01,SVN,SVN.3.vzhod,14,database-only,league,,SVN.2,regional,2,0,0,0,yes
+2026-07-01,SVN,SVN.3.zahod,14,database-only,league,,SVN.2,regional,2,0,0,0,yes
+2026-07-01,SWE,SWE.1,16,background,league,,top,,1,0,0,0,
+2026-07-01,SWE,SWE.2,16,database-only,league,,SWE.1,,1,0,0,0,yes
+2026-07-01,SWE,SWE.3.norra,16,database-only,league,,SWE.2,regional,2,0,0,0,yes
+2026-07-01,SWE,SWE.3.sodra,16,database-only,league,,SWE.2,regional,2,0,0,0,yes
+2026-07-01,TUR,TUR.1,18,background,league,,top,,1,0,0,0,yes
+2026-07-01,TUR,TUR.2,20,database-only,league,,TUR.1,,1,0,0,0,yes
+2026-07-01,UKR,UKR.1,16,background,league,,top,,1,0,0,0,yes
+2026-07-01,UKR,UKR.2,16,database-only,league,,UKR.1,,1,2,0,0,yes
+2026-07-01,WAL,WAL.1,16,background,split 6/4/6,full,top,,1,0,0,0,yes
+2026-07-01,WAL,WAL.2.cymru-north,16,background,league,,WAL.1,runners,2,0,0,0,yes
+2026-07-01,WAL,WAL.2.cymru-south,16,background,league,,WAL.1,runners,2,0,0,0,yes

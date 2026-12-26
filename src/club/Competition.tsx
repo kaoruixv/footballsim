@@ -6,7 +6,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
-import {current as currentEdition,competitionProgress,seasonBoundary,type State} from '../engine/club'
+import {current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {recentForm} from './recentForm';
@@ -113,7 +113,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
       {!simulation&&(packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>)}
     </div>
-    {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
+    {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression, including lower-tier club pools.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
     {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
@@ -131,7 +131,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
         {Array.from(new Set(packs.map(p=>p.competition.split('.')[0]))).map(association=><optgroup key={association} label={association}>{packs.filter(p=>p.competition.startsWith(association+'.')).map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}</optgroup>)}
       </select>
       </div>
-      <DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>
+      {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
       {!inTimeline&&<nav className="mode-switch club-view-tabs" aria-label="Competition views">
         {tabs.map(name=><button key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
       </nav>}
@@ -167,11 +167,28 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
 
 function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coefficients}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
+  const phases=useMemo(()=>{
+    if(!state||!pack?.tier||limit||state.options.domesticPolicy!=='selective-v1')return []
+    const edition=state.editions.find(g=>g.competition===e.competition&&g.season===e.season)
+    if(!edition)return []
+    const {completedRounds,current}=leaguePhases(edition)
+    return current?[...completedRounds,current]:[]
+  },[state,pack,limit,e])
   const marks=useMemo(()=>tableMarks(e,pack,packs,coefficients?.history??[],state),[e,pack,packs,coefficients,state]);
   const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
   const form=useMemo(()=>recentForm(e.fixtures),[e.fixtures]);
   return <>
-    {e.finalPool && <details className="p-4">
+    {phases.map(phase=><details key={phase.round} className="p-3 text-sm">
+      <summary>R{phase.round} · {phase.label}</summary>
+      {phase.groups.map(g=><section key={g.label}>
+        {(phase.groups.length>1||phase.label==='Playoffs')&&<h4 className="font-semibold">{g.label}</h4>}
+        {!!g.table.length&&g.table!==e.table&&<Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:g.fixtures,table:g.table,movements:[]}} openClub={openClub}/>}
+        <details><summary>Results and fixtures ({g.fixtures.length})</summary>
+          <ul className="max-h-60 overflow-auto">{g.fixtures.map(f=><li key={f.id}>{f.date} · {e.clubs[f.home].name} {f.score?f.score.hg+'–'+f.score.ag:'v'} {e.clubs[f.away].name}</li>)}</ul>
+        </details>
+      </section>)}
+    </details>)}
+    {e.finalPool && !phases.length && <details className="p-4">
       <summary>Joint final table{e.poolWinner && ' · '+e.clubs[e.poolWinner].name}</summary>
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:e.finalPool,movements:[]}}/>
     </details>}
@@ -194,7 +211,7 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
     </details>}
     {e.continentalWinner && <p className="px-4 pt-2 text-sm">European playoff winner · {e.clubs[e.continentalWinner]?.name}</p>}
     {e.splits && <p className="px-4 pt-2 text-xs text-muted">Split groups · {e.splits.map(group=>group.length).join(' / ')} clubs. Positions stay within each group.</p>}
-    {e.periods?.map((rows,i)=><details className="px-4 pt-2" key={i}>
+    {!phases.length&&e.periods?.map((rows,i)=><details className="px-4 pt-2" key={i}>
       <summary>{i?'Closing':'Opening'} round standings</summary>
       <Table edition={{competition:e.competition,season:e.season,clubs:e.clubs,fixtures:e.fixtures,table:rows,movements:[]}}/>
     </details>)}
@@ -214,7 +231,7 @@ function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coeff
           {e.movements.filter(m=>m.club===row.club).map(m=><small key={m.kind+m.target} className={'block normal-case '+(m.kind==='relegation'?'text-red-ink':'text-accent-ink')}>{m.kind} → {m.target}</small>)}</th>
           <td><span className="club-inf">{marks.get(row.club)?.map(m=><span key={m.kind} className={'club-mark '+m.kind+(m.provisional?' provisional':'')} title={m.title} aria-label={m.title}>{m.label}{m.provisional?'*':''}</span>)}</span></td>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
-          <td className="font-bold text-accent-ink">{row.points}{row.adjustment!==0 && <small className="ml-1 text-amber-ink">({row.adjustment})</small>}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
+          <td className="font-bold text-accent-ink">{row.points}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
         </tr>)}</tbody>
       </table>
       {!!marks.size&&<p className="p-3 text-xs text-muted">C champion · UCL / UEL / UECL European entry · P promoted · R relegated · * provisional position or nomination. Arrows compare the previous recorded match date.</p>}

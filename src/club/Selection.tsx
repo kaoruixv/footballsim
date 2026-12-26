@@ -2,7 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
 import {generatedEntries, validDate, type ClubDatabase} from './database';
-import {hasFormat, opensLater, seasonBackground} from './bridge';
+import {hasFormat, opensLater, uefaBundle, resolveSelection} from './bridge';
 import {Crest} from './Crest';
 import {CompetitionLogo} from '../components/CompetitionLogo';
 import './selection.css';
@@ -13,10 +13,10 @@ export const coverage = (e:Entry)=>({
   generated:'Generated draw', retrospective_membership_only:'Membership only', provisional_results:'Provisional results',
   qualifying_draw:'Qualifying draw', published_draw:'Cup draw', league_phase:'League phase',
 })[e.status];
-export function DetailLevel({entry,value,change}:{entry:Entry;value:Level;change:(level:Level)=>void}) {
+export function DetailLevel({entry,value,change,pool}:{pool?:boolean;entry:Entry;value:Level;change:(level:Level)=>void}) {
   return <select className="fm-control" aria-label={entry.title+' simulation level'} value={value}
     onChange={e=>change(e.target.value as Level)}>
-    <option value="background">Background</option><option value="detailed">Detailed</option>
+    {pool&&<option value="database-only">Database only</option>}<option value="background">Background</option><option value="detailed">Detailed</option>
   </select>;
 }
 
@@ -58,6 +58,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const [selections,setSelections]=useState<Partial<Record<Start,Settings>>>({});
   const settings=useMemo(()=>selections[anchor]??{},[selections,anchor]);
   function setSettings(next:Settings) {
+    if(uefaBundle.some(code=>next[code])) for(const code of uefaBundle) next[code]??='background'
     setSelections(previous=>({...previous,[anchor]:next}));
   }
   useEffect(()=>{
@@ -85,10 +86,33 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   function select(code:string, level?:Level) {
     const next={...settings};
     if (level) next[code]=level;
+    else if(uefaBundle.some(c=>c===code)) for(const c of uefaBundle) delete next[c]
     else delete next[code];
     setSettings(next);
   }
-  const linked=useMemo(()=>Object.keys(seasonBackground(settings,anchor)),[settings,anchor]);
+  const resolved=useMemo(()=>resolveSelection(settings,anchor),[settings,anchor]);
+  const preview=useMemo(()=>{
+    const result={...settings}
+    for(const code of Object.keys(settings)){
+      const [host,tier]=code.split('.')
+      for(const other of Object.keys(resolved))if(other.startsWith(host+'.')&&Number(other.split('.')[1])<Number(tier))
+        result[other]??=resolved[other]
+      result[code]=resolved[code]
+    }
+    return result
+  },[settings,resolved])
+  const linked=Object.keys(resolved).filter(code=>!preview[code]);
+  const included=Object.keys(preview).filter(code=>!settings[code])
+  const poolChoices=useMemo(()=>{
+    const choices=new Set<string>()
+    for(const e of selected)if(e.playable&&(e.tier??0)>1){
+      const code=e.competition
+      const host=code.split('.')[0]
+      const local=Object.fromEntries(Object.entries(settings).filter(([c])=>c.startsWith(host+'.')))
+      if(resolveSelection({...local,[code]:'database-only'},anchor)[code]==='database-only')choices.add(code)
+    }
+    return choices
+  },[selected,settings,anchor])
   const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
   function inGroup(prefix:string,code:string) {
     return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
@@ -219,7 +243,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </section>
       <form className="fm-panel setup-summary" onSubmit={e=>{
         e.preventDefault();
-        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,settings,combined?date:undefined);
+        if(canStart&&!busy)launch(name.trim()||defaultName,anchor,preview,combined?date:undefined);
       }}>
         <div className="flex items-center justify-between gap-2">
           <h2 id="selection-review" aria-live="polite" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
@@ -230,7 +254,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <div className="selection-list">
             {selected.map(e=><div className="selection-row" key={e.competition}>
               <span className="club-side"><CompetitionLogo code={e.competition} size={28}/><span>{e.title}<small className="block text-muted">{e.competition} · {coverage(e)}</small></span></span>
-              <DetailLevel entry={e} value={settings[e.competition]} change={level=>select(e.competition,level)}/>
+              <DetailLevel entry={e} pool={poolChoices.has(e.competition)} value={resolved[e.competition]} change={level=>select(e.competition,level)}/>
               <button type="button" className="fm-btn" aria-label={'Deselect '+e.competition} onClick={()=>select(e.competition)}><X size={15}/></button>
             </div>)}
           </div>
@@ -239,7 +263,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
               disabled={selected.every(e=>settings[e.competition]===level)}
               onClick={()=>setSettings(Object.fromEntries(selected.map(e=>[e.competition,level])))}>All {level}</button>)}
           </div>}
-          <p className="text-xs text-muted"><strong>Background</strong> tracks results and tables. <strong>Detailed</strong> adds available squads, tactics and match reports.</p>
+          <p className="text-xs text-muted"><strong>Background</strong> tracks results and tables. <strong>Detailed</strong> adds available squads, tactics and match reports. <strong>Database only</strong> keeps lower-league clubs for cups and promotion without simulating a league schedule. Linked divisions above your selection stay playable.</p>
         </>}
         <label className="grid gap-1 text-xs">Timeline name<input className="fm-control" maxLength={64}
             placeholder={defaultName} value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -257,9 +281,10 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         <div className="setup-notes">
           {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
-          {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Linked divisions and domestic cups run in the background.</p>}
+          {!!included.length&&<p className="text-xs text-muted">Included above your selection · {included.join(', ')}</p>}
+          {selected.some(e=>e.tier)&&<p className="text-xs text-muted">Higher divisions are included automatically. Domestic cups use available clubs.</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
-          {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.length>20?linked.length+' competitions':linked.join(', ')} in the background for cup entry and progression.</p>}
+          {linked.length>0 && <p className="text-xs text-amber-ink">Starting simulation adds {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression. {Object.values(resolved).filter(level=>level==='database-only').length} database-only leagues.</p>}
           {anchor==='2026-07-01' && settings['ENG.FA'] && <p className="text-xs text-amber-ink">The July FA Cup uses a simulated draw from the available English divisions.</p>}
           <p>{combined?'Pre-start fixtures and results are recorded only where sourced. Missing history remains unknown; dependent rounds may be paused.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
         </div>

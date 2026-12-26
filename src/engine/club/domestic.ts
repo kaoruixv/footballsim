@@ -2,6 +2,7 @@ import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
 import { senior } from './eligibility'
+import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
 import { Calendar, day, editionKey, season, validDate, warning } from './calendar'
 import { resolveSlot, roundRobin, standings, unique, type Outcome } from './formats'
@@ -146,6 +147,7 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     if (split.positions) check(split.positions.length===split.sizes.length &&
       split.positions.every((g,i)=>g.length===split.sizes[i] && g.every(r=>Number.isInteger(r)&&r>=1&&r<=ids.length)) &&
       new Set(split.positions.flat()).size===ids.length,'Invalid split positions')
+    if(cal.input.options.domesticPolicy==='selective-v1')rememberTable(e,'league',e.table)
     let offset = 0
     e.splits = []
     e.table = split.sizes.flatMap((size, i) => {
@@ -209,7 +211,11 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
     })
     if (e.fixtures.some(f => !f.score)) return e
   }
-  if (!finishOrder(cal, e, rule, day(closed, 4))) return e
+  const before=cal.input.options.domesticPolicy==='selective-v1'?e.table.map(r=>({...r})):undefined
+  const finished=finishOrder(cal,e,rule,day(closed,4))
+  if(before?.some((r,i)=>r.club!==e.table![i].club))
+    rememberTable(e,e.splits?'split':'league',before)
+  if(!finished)return e
   e.champion = e.table[0].club
   e.complete = promotion(cal, e, rule, day(closed, 4))
   return e
@@ -232,6 +238,7 @@ function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule
     const table = standings(ids, games, stage === 'opening' ? adjustments : {}, ranking, cal.input.seed, key + stage)
     e.table = table
     if (games.some(g => !g.score)) return e
+    if(cal.input.options.domesticPolicy==='selective-v1')rememberTable(e,stage,table)
     e.table = [0, 6].flatMap(offset => {
       const group = table.slice(offset, offset + 6), members = group.map(r => r.club)
       const name = stage + (offset ? '-bottom' : '-top')

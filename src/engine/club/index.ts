@@ -20,8 +20,10 @@ import { unique } from './formats'
 import { check, playMatch, strength, validateScore } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
+import {openPool,type RatingAt} from './pools'
 import {competitionProgress,sameRound} from './season'
 export {competitionProgress}
+export {leaguePhases,type LeaguePhase,type LeagueGroup} from './phases'
 export {uefaCoefficients} from './coefficients'
 export type {Round as CompetitionRound} from './season'
 export { domesticRules, cupDefinition, domesticAccess }
@@ -46,7 +48,7 @@ export function versionFor(options: Options) {
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  check(options.domesticPolicy===undefined||options.domesticPolicy==='background-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.domesticPolicy===undefined||['background-v1','selective-v1'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
@@ -70,11 +72,11 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
 }
 function checkSettings(packs: Pack[], settings: Settings) {
   check(Object.keys(settings).length === packs.length && packs.every(p =>
-    ['background', 'detailed'].includes(settings[p.competition])), 'Settings must cover exactly the selected competitions')
+    (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
 }
 
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
-  const build=(data:Inputs,play=playMatch)=>buildEditions(data,play,finish)
+  const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>buildEditions(data,play,finish,rating)
   const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
@@ -128,7 +130,7 @@ function localRoutes(cal:Calendar,prior:Map<string,Edition>,year:number){
   return {routes,scores:{},eps:[]}
 }
 
-function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>): State {
+function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,rating?:RatingAt): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
@@ -143,6 +145,13 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
   const codes = unique(packs.map(p => p.competition), 'competition list')
   const cal = new Calendar({ ...input, packs },play,finish)
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
+  if(options.domesticPolicy==='selective-v1'){
+    check(!continental.length||continental.length===3&&options.uefaPolicy,'Select the complete linked UEFA bundle')
+    for(const p of packs)if(p.tier&&settings[p.competition]!=='database-only'){
+      for(const upper of packs)if(upper.tier&&upper.tier<=p.tier&&upper.competition.slice(0,4)===p.competition.slice(0,4))
+        check(settings[upper.competition]!=='database-only','A playable division requires its upper and parallel divisions')
+    }
+  }else check(!Object.values(settings).includes('database-only'),'Pools require selective loading')
   const c4=cal.modern
   const linked=options.uefaPolicy && continental.length===3
   const history:SeasonScores[]=cal.c45 && continental.length===3 ? [...options.coefficientHistory??[]] : []
@@ -174,6 +183,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
     const rule = opening[p.competition] ?? cupRule(p.competition)
     if (!rule && !continental.includes(p) && !domestic.includes(p)) {
       const e = cal.open(p.competition, p.title, p.season, Object.keys(p.clubs), p)
+      if(options.domesticPolicy==='selective-v1')e.deferred=true
       warning(e, 'No competition definition. Historical records only.')
     } else {
       check(p.season === (rule?.calendar === 'summer' ? '2026' : season(initialWinter)), 'Invalid initial season ' + p.competition)
@@ -199,12 +209,16 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
         const vacant=reserveRulesEnabled(options)&&!first&&
           (code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3')&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
-        const e = league(cal, code, p.title, ids, y, vacant?{...rule,size:ids.length}:rule, first ? p : undefined)
+        const format=vacant?{...rule,size:ids.length}:rule
+        const e=settings[code]==='database-only'
+          ? openPool(cal,p,ids,y,format,first,rating)
+          : league(cal,code,p.title,ids,y,format,first?p:undefined)
         if(vacant)warning(e,'Adjusted league field: reserve replacement unavailable in the database.')
         leagues.set(code, e)
       }
-      if (cal.c45 && summer) latvianFinals(cal,leagues)
-      if (c4) interzone(cal,leagues,rules)
+      const active=new Map([...leagues].filter(([code])=>settings[code]!=='database-only'))
+      if (cal.c45 && summer) latvianFinals(cal,active)
+      if (c4) interzone(cal,active,rules)
       for (const [code, ids] of exchange(cal, leagues, rules, y)) {
         if (!leagues.get(code)?.deferred) fields.set(code, ids)
       }
@@ -309,6 +323,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
       previous = leagues
     }
   }
+  for(const e of cal.editions)if(settings[e.competition]==='database-only')delete e.table
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
   const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.hasMatch(k))
   const played=[...cal.played].filter(k=>cal.hasMatch(k))
@@ -332,6 +347,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>)
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
+  if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   // Moderate short-term match variance for the new policy; persisted with the save.
   if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
@@ -363,6 +379,7 @@ export function seasonBoundary(e:Pick<Edition,'season'>) {
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
+  checkPools(state,settings)
   const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
   if(command.type==='completeDomesticSeason'){
@@ -474,10 +491,16 @@ export function apply(state: State, command: Command, settings: Settings = state
   return project(input,state)
 }
 
+function checkPools(state:State,settings:Settings) {
+  for(const code of Object.keys(state.settings))
+    check((state.settings[code]==='database-only')===(settings[code]==='database-only'),'Pool membership is fixed at creation')
+}
+
 function validate(value: unknown, start: Start, settings: Settings): asserts value is State {
   const state = value as State
   check(state?.options && state.version === versionFor(state.options) && state.start === start, 'Invalid club engine snapshot')
   const { packs, seed, date, options, played, edits } = state
+  checkPools(state,settings)
   checkSettings(packs, settings) // C1 can toggle detail between engine commands.
   check(Array.isArray(state.invalidated) && state.invalidated.every(id => typeof id === 'string'), 'Invalid correction list')
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')

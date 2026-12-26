@@ -1,5 +1,7 @@
 import { Calendar, day, warning } from './calendar'
-import { check } from './match'
+import { check,randomFor,strength } from './match'
+import {rememberTable} from './phases'
+import {poolPlaces} from './pools'
 import { roundRobin, standings, unique } from './formats'
 import type { Edition, LeagueRule, Promotion } from './types'
 
@@ -25,6 +27,7 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
       })))
       if(games.some(g=>!g.score)) return false
       ranked=standings(ids,games,{},rule,cal.input.seed,e.competition+e.season)
+      if(cal.input.options.domesticPolicy==='selective-v1')rememberTable(e,'title-pool',ranked)
       decider=day(date,rounds.length*3)
     }
     for(let i=0;i<ranked.length;) {
@@ -213,7 +216,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   const boundaries = new Map<string, Edition[]>()
   for (const [code, e] of leagues) {
     const route = rules[code].promotion
-    if (!route || !e.complete) continue
+    if (!route || !e.complete || cal.input.settings[route.to]==='database-only') continue
     check(route.to !== code, 'Cannot promote into the same division')
     const upper = leagues.get(route.to)
     if (!upper) { warning(e, 'Destination division unavailable. No exchange.'); continue }
@@ -237,6 +240,13 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       for(const g of feeders)g.complete=false
       continue
     }
+    const pool=cal.input.settings[feeder.competition]==='database-only'
+    const challengers=new Map<Edition,string[]>()
+    if(pool)for(const g of feeders){
+      const route=rules[g.competition].promotion!
+      check(!route.combined&&!estonianBoundary(g.competition,route),'Shared draws require background leagues')
+      challengers.set(g,poolPlaces(cal,g,route,fields))
+    }
     if(cal.c45 && feeders.length===1 && estonianBoundary(feeder.competition,rules[feeder.competition].promotion!)) {
       // Keep every successful C4.5.1 projection. At the previously
       // impossible draw there is no recorded playoff to invalidate.
@@ -246,7 +256,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         continue
       }
     }
-    const pendingReserve=feeders.filter(g=>pendingReserveEligibility(cal,g,target))
+    const pendingReserve=pool?[]:feeders.filter(g=>pendingReserveEligibility(cal,g,target))
     if(pendingReserve.length) {
       const parentUnsettled=pendingReserve.some(g=>g.table!.some(r=>{
         if(!reserveTeam(g.clubs[r.club],cal.input.options))return false
@@ -271,7 +281,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
       if(pending)continue
     }
-    if(cal.c453 && feeders.length===1 && ['GEO.3','GEO.4','POL.3'].includes(feeder.competition) && !pendingReserve.includes(feeder)) {
+    if(!pool && cal.c453 && feeders.length===1 && ['GEO.3','GEO.4','POL.3'].includes(feeder.competition) && !pendingReserve.includes(feeder)) {
       const rule=rules[feeder.competition]
       const close=(rule.calendar==='summer'?year:year+1)+'-'+(rule.closes??(rule.calendar==='summer'?'11-05':'05-01'))
       if(!upper.complete || !promotion(cal,feeder,rule,day(close,4),fields)) {
@@ -345,6 +355,16 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       let pending = false
       for (let i = 0; i < count; i++) {
         const incumbent = bottom[contested++], challenger = e.challenger ?? candidates[i]
+        if(pool){
+          const entrant=challengers.get(e)![i]
+          if(!entrant||!incumbent)continue
+          const gap=strength(cal.clubs[incumbent])-strength(cal.clubs[entrant])
+          if(randomFor(cal.input.seed,code+'/'+e.season+'/challenge/'+entrant)()<1/(1+10**(gap/400))){
+            up.push(entrant)
+            down.push(incumbent)
+          }
+          continue
+        }
         check(incumbent && challenger, 'Missing survival entrant')
         const summer = rule.calendar === 'summer'
         const last = (division: Edition) => division.fixtures.reduce((d, f) =>
@@ -369,7 +389,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         else if (winner !== incumbent) { up.push(winner); down.push(incumbent) }
       }
       if (pending) { e.complete = false; continue }
-      if(czech) {
+      if(czech&&!pool) {
         const withdrawn=cal.regulation(target,upper.season)?.withdrawnWinners??[]
         const high=[bottom[2],bottom[1]]
         const keep=czechPlaces(high,candidates,outcomes,withdrawn)

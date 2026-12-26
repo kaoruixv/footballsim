@@ -14,6 +14,7 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
   const [branchName,setBranchName]=useState('')
   const {packs,simulation}=t.snapshot
   const detailed=packs.filter(p=>t.settings[p.competition]==='detailed').length
+  const pools=packs.filter(p=>t.settings[p.competition]==='database-only').length
   const filtered=useMemo(()=>packs.filter(p=>{
     const q=query.trim().toLowerCase()
     return (filter==='all'||t.settings[p.competition]===filter)&&
@@ -31,15 +32,15 @@ export function ClubSettings({timeline:t,fork,change}:{timeline:ClubView;fork:(n
       <div className="fm-header-bar px-4"><h2 className="font-bold">Simulation settings</h2></div>
       <div className="grid gap-3 p-3">
         <p className="text-xs text-muted">Background keeps results and standings. Detailed enables available squad and match reports. Changes save automatically.</p>
-        <div className="flex flex-wrap gap-2"><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length} competitions</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{detailed} detailed</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length-detailed} background</span></div>
+        <div className="flex flex-wrap gap-2"><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length} competitions</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{detailed} detailed</span><span className="rounded-md bg-inset px-2 py-1 text-xs">{packs.length-detailed-pools} background</span><span className="text-xs">{pools} database-only</span></div>
         <div className="flex min-w-0 flex-wrap gap-2">
           <label className="flex min-w-0 flex-1 basis-44 items-center gap-2"><Search size={16}/><input className="fm-control min-w-0 w-full" type="search" aria-label="Search simulation settings" placeholder="Search competitions" value={query} onChange={e=>{setQuery(e.target.value);setLimit(50)}}/></label>
-          <select className="fm-control" aria-label="Filter simulation settings" value={filter} onChange={e=>{setFilter(e.target.value as 'all'|Level);setLimit(50)}}><option value="all">All levels</option><option value="background">Background</option><option value="detailed">Detailed</option></select>
+          <select className="fm-control" aria-label="Filter simulation settings" value={filter} onChange={e=>{setFilter(e.target.value as 'all'|Level);setLimit(50)}}><option value="all">All levels</option><option value="database-only">Database only</option><option value="background">Background</option><option value="detailed">Detailed</option></select>
         </div>
       </div>
       {filtered.slice(0,limit).map(p=><div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-line p-3" key={p.competition} role="group" aria-label={p.title+' · '+p.competition}>
         <span className="flex min-w-0 items-center gap-2"><CompetitionLogo code={p.competition} size={24}/><span className="break-words">{p.title}<span className="ml-2 text-xs text-muted">{p.competition}</span></span></span>
-        <DetailLevel entry={p} value={t.settings[p.competition]} change={level=>change(p.competition,level)}/>
+        {t.settings[p.competition]==='database-only'?<span className="text-xs text-muted">Database only · fixed at creation</span>:<DetailLevel entry={p} value={t.settings[p.competition]} change={level=>change(p.competition,level)}/> }
       </div>)}
       {!filtered.length&&<p className="p-3 text-sm text-muted" role="status">No competitions match.</p>}
       {filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+50)}>Show more competitions ({filtered.length-limit})</button>}

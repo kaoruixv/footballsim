@@ -37,7 +37,7 @@ export function opensLater(start:Start, season:string, results:number, code:stri
 
 export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
-  const uefa=['UEFA.cl','UEFA.el','UEFA.co'];
+  const uefa=uefaBundle;
   if (uefa.some(code=>settings[code])) for(const code of uefa) {
     if (!settings[code]) extra[code]='background';
   }
@@ -74,7 +74,7 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
 // Expand only when starting a simulation. Preview and old replay logs
 // retain their original pack lists. UEFA needs the complete domestic field,
 // while a local save needs only the selected associations and linked pyramids.
-export function seasonBackground(settings:Settings,start:Start):Settings {
+export function fullBackground(settings:Settings,start:Start):Settings {
   const extra=requiredBackground(settings,start)
   const hosts=new Set([...Object.keys(settings),...Object.keys(extra)].map(c=>c.split('.')[0]))
   const all=hosts.has('UEFA')
@@ -95,6 +95,49 @@ export function seasonBackground(settings:Settings,start:Start):Settings {
   if(all||hosts.has('SUI'))include('LIE.Cup')
   if(all)for(const entry of cupEntries(start))include(entry.competition)
   return extra
+}
+
+export const uefaBundle=['UEFA.cl','UEFA.el','UEFA.co'] as const
+
+// Resolve one depth per pyramid. Parallel groups must agree on whether
+// their boundary uses real matches or a pool. Never upgrade to detailed.
+export function resolveSelection(requested:Settings,start:Start):Settings {
+  const settings={...requested,...fullBackground(requested,start)}
+  const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
+  // The two Moldovan second-tier records sit between playable tiers.
+  // Keep the dated records without manufacturing a promotion route.
+  if(start==='2026-01-01'&&Object.keys(requested).some(code=>code.startsWith('MDA.3.')&&requested[code]!=='database-only'))
+    for(const code of ['MDA.2.a','MDA.2.b'])settings[code]??='background'
+  const depths=new Map<string,number>()
+  const firstPool=new Map<string,number>()
+  for(const [code,level] of Object.entries(requested)){
+    const [host,tier]=code.split('.')
+    if(level==='database-only') {
+      check(Number(tier)>1&&!!rules[code],'Only lower leagues can supply a database pool.')
+      firstPool.set(host,Math.min(firstPool.get(host)??Infinity,Number(tier)))
+    } else if(Number.isInteger(Number(tier))){
+      depths.set(host,Math.max(depths.get(host)??0,Number(tier)))
+    }
+  }
+  for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
+    const depth=depths.get(host)??0
+    let active=Math.max(1,depth,(firstPool.get(host)??(depth+2))-1)
+    const divisions=Object.keys(rules).filter(code=>code.startsWith(host+'.')&&settings[code])
+    // Joint draws and statutory reserve playoffs require actual standings.
+    // Retain their native builders when they touch the playable boundary.
+    while(divisions.some(code=>Number(code.split('.')[1])===active+1 &&
+      (rules[code].promotion?.combined || ['EST.3','NED.2','NED.3','LTU.4'].includes(code) ||
+       /^ENG\.[78]\./.test(code)))) active++
+    for(const code of divisions) {
+      if(Number(code.split('.')[1])>active) settings[code]='database-only'
+      else if(settings[code]!=='detailed') settings[code]='background'
+    }
+  }
+  return settings
+}
+
+export function seasonBackground(settings:Settings,start:Start):Settings {
+  return Object.fromEntries(Object.entries(resolveSelection(settings,start)).filter(([code])=>!settings[code]))
 }
 
 export type Snapshot = {packs:Pack[]; edits:Record<string,Score>; simulation?:{version:string; state:State}};
@@ -177,7 +220,7 @@ export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve
 export function view(snapshot:Snapshot, pack:Pack) {
   if(!snapshot.simulation) return preview(pack,snapshot.edits);
   const e=engine.current(snapshot.simulation.state,pack.competition);
-  if(e.table || !pack.standings || e.season!==pack.season) return e;
+  if(snapshot.simulation.state.settings[pack.competition]==='database-only'||e.table || !pack.standings || e.season!==pack.season) return e;
   const edits:Record<string,Score>={};
   for(const f of e.fixtures) if(f.source==='edited' && f.score) {
     edits[matchId(seasonId(e.competition,e.season),f.id)]=f.score;

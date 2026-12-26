@@ -6,7 +6,7 @@ import type {Timeline} from './saves'
 // Keep those immutable rosters on the caller side of both structured clones.
 export function projectionJob(timeline:Timeline,action:CombinedAction){
   const sim=timeline.snapshot.simulation
-  const background=Object.values(timeline.settings).every(level=>level==='background')
+  const background=Object.values(timeline.settings).every(level=>level!=='detailed')
   const advance=action.type==='advance'&&sim&&!sim.state.options.coaching
   const rosters=background?(action.type==='beginCombined'?action.realRosters:advance?sim.state.options.realRosters:undefined):undefined
   if(advance){

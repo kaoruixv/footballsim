@@ -1,5 +1,5 @@
 export type Start = '2026-01-01' | '2026-07-01'
-export type Settings = Record<string, 'background' | 'detailed'>
+export type Settings = Record<string, 'background' | 'detailed' | 'database-only'>
 export type Club = {
   id: string; name: string; association: string; elo: number | null
   eloDate?: string; eloSource?: 'clubelo_previous_close' | 'archive_snapshot'; eloMarker?: string
@@ -56,6 +56,7 @@ export type LeagueRule = Ranking & {
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
+  phaseTables?: Record<string,Row[]>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
   finalPool?: Row[]; poolWinner?:string
   discipline?: Record<string,number>
@@ -86,7 +87,7 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
-  domesticPolicy?: 'background-v1'
+  domesticPolicy?: 'background-v1' | 'selective-v1'
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'

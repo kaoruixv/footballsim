@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 
 const policy=process.argv[2]??'half-year-v1'
+const selective=process.argv[4]==='selective'
+const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
 assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(policy))
 assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
@@ -23,6 +25,8 @@ try{
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
   const {baseline,allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
+  const {fullBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
+  const {reserveTeam,reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
   const run=(t,action)=>{
@@ -82,11 +86,22 @@ try{
       }
     }
     let checked=0
+    function member(edition,club){
+      if(!edition)return false
+      if(s.settings[edition.competition]==='database-only'){
+        assert(selective&&!edition.table&&!edition.champion)
+        assert(edition.fixtures.every(f=>f.source==='historical'))
+        return Object.hasOwn(edition.clubs,club)
+      }
+      return edition.table?.some(r=>r.club===club)
+    }
     for(const m of summary.movements){
       const next=s.editions.find(e=>e.competition===m.target&&parseInt(e.season)===year+1)
       if(next){
-        assert(next.table?.some(r=>r.club===m.club),JSON.stringify(m))
-        assert(!s.editions.find(e=>e.competition===m.source&&parseInt(e.season)===year+1)?.table?.some(r=>r.club===m.club),JSON.stringify(m))
+        assert(member(next,m.club),JSON.stringify(m))
+        assert(!member(s.editions.find(e=>e.competition===m.source&&parseInt(e.season)===year+1),m.club),JSON.stringify(m))
+        if(selective&&m.kind==='promotion'&&reserveTeam(next.clubs[m.club],s.options))
+          assert(reserveTierAllowed(next.clubs[m.club],m.target,s.options),JSON.stringify(m))
         checked++
       }
     }
@@ -94,7 +109,11 @@ try{
       cups:Object.keys(summary.winners).length,deferred:summary.deferred.length,movements:summary.movements.length,checked}
   }
   for(const start of ['2026-01-01','2026-07-01']){
-    let t=await open(start,{'UEFA.cl':'background'},19)
+    const chosen={'UEFA.cl':'background'}
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start)},seed)
+    const pools=Object.values(t.settings).filter(level=>level==='database-only').length
+    assert.equal(pools>0,selective)
+    console.log(start,policy,seed,pools,'database-only')
     const competition='ENG.1'
     const command=()=>({type:'advanceSeason',competition,season:api.current(state(t),competition).season})
     const first=command()

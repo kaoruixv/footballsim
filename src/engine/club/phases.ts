@@ -1,0 +1,53 @@
+import type {CompletedQualRound} from '../../types'
+import type {Edition,Fixture,Row} from './types'
+
+export type LeagueGroup={label:string;clubs:string[];table:Row[];fixtures:Fixture[]}
+export type LeaguePhase=CompletedQualRound<LeagueGroup>
+
+// Preserve only classifications that are about to be overwritten. Match
+// records stay in the edition so edits, legs and invalidation have one ID.
+export function rememberTable(e:Edition,key:string,rows:Row[]){
+  (e.phaseTables??={})[key]=rows.map(r=>({...r}))
+}
+
+export function leaguePhases(e:Edition){
+  const rounds:LeaguePhase[]=[]
+  const stages=new Set(e.fixtures.map(f=>f.stage))
+  function group(label:string,table:Row[],matches:(stage:string)=>boolean):LeagueGroup {
+    const fixtures=e.fixtures.filter(f=>matches(f.stage))
+    for(const f of fixtures)stages.delete(f.stage)
+    const clubs=table.length?table.map(r=>r.club):[...new Set(fixtures.flatMap(f=>[f.home,f.away]))]
+    return {label,clubs,table,fixtures}
+  }
+  function push(label:string,groups:LeagueGroup[]){
+    rounds.push({round:rounds.length+1,label,groups})
+  }
+  const tables=e.phaseTables??{}
+  if(e.table&&e.periods){
+    for(const [i,name] of ['opening','closing'].entries()){
+      if(!stages.has(name))break
+      const label=i?'Closing':'Opening'
+      push(label,[group(label,tables[name]??e.table,s=>s===name)])
+      if(!stages.has(name+'-top'))break
+      const rows=e.periods[i]??e.table
+      push(label+' split',['top','bottom'].map((side,j)=>
+        group(j?'Relegation':'Championship',rows.slice(j*6,j*6+6),s=>s===name+'-'+side)))
+    }
+  }else if(e.table&&stages.has('league')){
+    push('Regular season',[group('League',tables.league??e.table,s=>s==='league')])
+    if(e.splits)push('Split',e.splits.map((ids,i)=>{
+      const key='split-'+(i+1)
+      const rows=(tables.split??e.table!).filter(r=>ids.includes(r.club))
+      return group('Group '+(i+1),rows,s=>s===key||s.startsWith(key+'-'))
+    }))
+  }
+  // Parallel deciders share a phase. Its identity must stay stable when
+  // playing one side of a draw independently or changing a return leg.
+  if(rounds.length&&stages.size){
+    const groups=[...stages].map(stage=>group(stage.replaceAll('-',' '),
+      stage==='final-pool'?e.finalPool??[]:tables[stage]??[],s=>s===stage))
+    push(groups.length===1&&groups[0].label==='final pool'?'Final pool':'Playoffs',groups)
+  }
+  const current=rounds.at(-1)
+  return {currentRound:current?.round??0,completedRounds:rounds.slice(0,-1),current}
+}

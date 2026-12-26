@@ -118,7 +118,7 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
 // entire feeder pool is present. Assign explicit destinations before using
 // opening groups and, finally, the remaining vacancies in stable order.
 export function englishPyramid(cal:Calendar, leagues:Map<string,Edition>, fields:Map<string,string[]>) {
-  const groups=(tier:number)=>[...leagues.values()].filter(e=>e.competition.startsWith('ENG.'+tier+'.'))
+  const groups=(tier:number)=>[...leagues.values()].filter(e=>cal.input.settings[e.competition]!=='database-only'&&e.competition.startsWith('ENG.'+tier+'.'))
   for(const tier of [7,8]) {
     const lower=groups(tier), upper=groups(tier-1)
     if(!lower.length) continue

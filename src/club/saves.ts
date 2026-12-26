@@ -2,7 +2,7 @@ import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
 import {reviewNationalHistory} from '../save/nationalIdentities';
 import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
-import {begin, editPreview, engine, requiredBackground, seasonBackground, type Snapshot} from './bridge';
+import {begin, editPreview, engine, requiredBackground, resolveSelection, fullBackground, type Snapshot} from './bridge';
 import {type ClubDatabase, check, databaseVersion, rosterDatabase, supportsDatabase, validDate, validScore, validatePack} from './database';
 import type {RealRosters} from '../engine/club/realRosters';
 import type {CombinedNational} from '../engine/combinedNational';
@@ -55,7 +55,7 @@ export function validate(t:Timeline) {
   check(keys.size && keys.size===packs.length);
   const editable = new Set<string>();
   for (const p of packs) {
-    check(keys.delete(p.competition) && ['background','detailed'].includes(t.settings[p.competition]));
+    check(keys.delete(p.competition) && ['background','detailed','database-only'].includes(t.settings[p.competition]));
     validatePack(p,t.start,p.competition);
     for (const r of p.results) if (r.counts) editable.add(matchId(seasonId(p.competition,p.season),r.id));
   }
@@ -84,12 +84,16 @@ function rosterKeys(packs:Pack[],detailed:Pack[]){
   return [...keys].sort();
 }
 
+// Preserve the full-pyramid policy for prior rating generations.
+const selective=(t:Timeline)=>t.database===databaseVersion&&(!t.eloPolicy||t.eloPolicy===currentEloPolicy);
+
 // Load only at the original start and leave the preview intact on error.
 // Simulations never depend on database files after this transaction.
 export async function prepareSimulation(t:Timeline, db:Pick<ClubDatabase,'load'|'reserve'>&Partial<Pick<ClubDatabase,'realRosters'>>, realOnly=false) {
   check(!t.snapshot.simulation,'Simulation already started.');
-  const missing=(t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start);
-  const settings={...t.settings,...missing};
+  const settings=selective(t)?resolveSelection(t.settings,t.start):
+    {...t.settings,...(t.database===databaseVersion?fullBackground:requiredBackground)(t.settings,t.start)};
+  const missing=Object.fromEntries(Object.entries(settings).filter(([code])=>!t.settings[code]));
   const strict=realOnly&&rosterDatabase(t.database);
 
   const [extra,reserve]=await Promise.all([
@@ -144,6 +148,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
+    check(settings[action.competition]!=='database-only','Pool membership is fixed at creation.');
     check(action.level==='background'||action.level==='detailed','Unknown simulation level.');
     settings={...settings,[action.competition]:action.level};
     const sim=snapshot.simulation;
@@ -164,7 +169,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      t.database===databaseVersion?'background-v1':undefined);
+      selective(t)?'selective-v1':t.database===databaseVersion?'background-v1':undefined);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);
