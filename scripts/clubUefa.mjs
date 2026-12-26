@@ -89,6 +89,28 @@ try {
   const {januaryOpening,startingHistory}=await server.ssrLoadModule('/src/engine/club/uefaHistory.ts')
   const {associationOrder,baseline,domesticAwards,pathways}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
+  // July 2026, seed 731: by 2034 Denmark can earn four CL places.
+  // When all six upper-group clubs already qualify, the last berth falls
+  // through to the ranked list, with no eligible upper-group finalist.
+  const {continentalPlayoffs}=await server.ssrLoadModule('/src/engine/club/access.ts')
+  const {allocation}=await server.ssrLoadModule('/src/engine/club/pathways.ts')
+  function danishPlayoff(rank,cupRank){
+    const table=Array.from({length:12},(_,i)=>({club:'DEN-'+(i+1)}))
+    const league={complete:true,table}
+    const matches=[]
+    const calendar={tie(_league,stage,home,away){
+      matches.push([stage,home,away])
+      return {winner:away}
+    }}
+    const editions=new Map([['DEN.1',league],['DEN.Cup',{complete:true,champion:table[cupRank-1].club}]])
+    continentalPlayoffs(calendar,editions,2034,()=>allocation(rank))
+    assert(league.complete)
+    return {matches,winner:league.continentalWinner}
+  }
+  assert.deepEqual(danishPlayoff(5,1),{matches:[],winner:undefined})
+  assert.deepEqual(danishPlayoff(5,7),{matches:[['europe-final','DEN-6','DEN-8']],winner:'DEN-8'})
+  assert.deepEqual(danishPlayoff(16,1),{matches:[['europe-final','DEN-4','DEN-7']],winner:'DEN-7'})
+
   const history=startingHistory('2026-07-01')
   assert.deepEqual(associationOrder(history,2026,0),baseline)
   assert.deepEqual(associationOrder(history,2027,0).slice(5,7),['POR','NED'])
