@@ -35,6 +35,14 @@ export async function openingPacks(packs:Pack[]):Promise<Pack[]> {
 type CupRelease={roundOnly?:boolean;bracketSource?:string;knownBy:string;source:string;leagues:string[];games:[string,string,string][]}
 export function cupRelease(start:Pack['start'],code:string):CupRelease|undefined {
   const january:Record<string,CupRelease>={
+    'CZE.Cup':{knownBy:'2025-12-05',leagues:['CZE.1'],roundOnly:true,
+      source:'https://www.molcup.cz/clanek/675-kompletni-los-ctvrtfinale-mol-cupu',
+      games:[
+        ['2026-03-04','FK Mladá Boleslav','AC Sparta Praha'],
+        ['2026-03-04','MFK Karviná','Viktoria Plzeň'],
+        ['2026-03-04','FK Jablonec','SK Slavia Praha'],
+        ['2026-03-04','FC Hradec Králové','FC Baník Ostrava']
+      ]},
     'POL.Cup':{knownBy:'2025-12-10',leagues:['POL.1','POL.3','POL.4.2','POL.4.4'],roundOnly:true,
       source:'https://www.rmf24.pl/pilka-nozna/news-puchar-polski-rozlosowano-pary-cwiercfinalowe%2CnId%2C8048370',
       games:[

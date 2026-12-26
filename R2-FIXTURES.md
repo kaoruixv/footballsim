@@ -43,13 +43,15 @@ Numbers are additional dated slots, including provisional round days. A dash mea
 | GER.Cup and NED.Cup | 12 | — |
 | ESP.Supercup | 2 | — |
 | ENG.Shield and GER.Supercup | — | 2 |
-| Additional slots | 3,536 | 4,188 |
-| Individual dates | 1,279 | 1,147 |
-| Provisional slots | 2,257 | 3,041 |
+| POR.1 | 164 | — |
+| CZE.Cup | 4 | — |
+| Additional slots | 3,704 | 4,188 |
+| Individual dates | 1,318 | 1,157 |
+| Provisional slots | 2,386 | 3,031 |
 
 [Domestic coverage](R2-COVERAGE.csv) lists every league and domestic cup entry from the two catalogues, including generated cup templates. Regenerate the rows as JSON with `node scripts/clubOpeningFixtures.mjs --coverage` and select lines beginning with `{"start"`. The draw column counts ties. Dates count individual games. Results count existing records, including non-counting matches.
 
-The follow-up adds 3,294 slots and upgrades 142 existing dates in Spain and France. Of 7,724 slots, 2,426 carry individual dates and 5,298 use provisional slots. Of 542 entries across both anchors, 37 league and 11 cup entries have dated imports, July ENG.EFL has a draw only, and 387 league and 106 cup entries have no imported schedule. The report measures database coverage. It cannot establish when each missing schedule was published.
+The follow-up adds 3,294 slots and upgrades 142 existing dates in Spain and France. The Portugal and Czech batch adds another 168 slots. Portugal has 29 individual dates through round 19 and 135 second-half round slots. The Czech quarterfinal draw supplies four pairings with provisional dates. Simultaneous Premier League finales upgrade ten existing dates at each anchor. Across 7,892 slots, 2,475 carry individual dates and 5,417 use provisional slots. Of 542 entries across both anchors, 38 league and 12 cup entries have dated imports, July ENG.EFL has a draw only, and 386 league and 105 cup entries have no imported schedule. The report measures database coverage. It cannot establish when each missing schedule was published.
 
 Another published pairing, Levante–Villarreal, had been [postponed](https://rfef.es/es/noticias/aplazado-el-levante-ud-villarreal-cf-tras-los-avisos-de-alerta-roja-por-fuertes-lluvias). Its [19 January announcement](https://villarrealcf.es/es/horario-confirmado-para-el-levante-villarreal/) is deliberately excluded. The preview is undated. The simulation schedules a replacement. Bastia–Red Star was missing from the results feed. The [22 December LFP award](https://www.lfp.fr/article/commission-de-discipline-les-decisions-du-22-decembre-2025) and [score record](https://www.lequipe.fr/Football/match-direct/ligue-2/2025-2026/bastia-red-star-live/676239) supply a 0–3 result and table adjustment for new January saves.
 

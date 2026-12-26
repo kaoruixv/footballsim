@@ -59,13 +59,13 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,CZE.3.a,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,CZE.3.b,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,CZE.3.msfl,2025-26,league,0,0,0,0,0,no imported schedule
-2026-01-01,CZE.Cup,2025-26,cup,0,0,0,0,0,no imported schedule
+2026-01-01,CZE.Cup,2025-26,cup,0,0,4,0,4,release
 2026-01-01,DEN.1,2025-26,league,108,24,0,0,0,release
 2026-01-01,DEN.2,2025-26,league,90,0,0,0,0,no imported schedule
 2026-01-01,DEN.3,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,DEN.4,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,DEN.Cup,2025-26,cup,0,0,0,0,0,no imported schedule
-2026-01-01,ENG.1,2025-26,league,186,94,100,0,0,release
+2026-01-01,ENG.1,2025-26,league,186,104,90,0,0,release
 2026-01-01,ENG.2,2025-26,league,286,0,0,0,0,no imported schedule
 2026-01-01,ENG.3,2025-26,league,267,0,0,0,0,no imported schedule
 2026-01-01,ENG.4,2025-26,league,276,0,0,0,0,no imported schedule
@@ -242,7 +242,7 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,POL.4.3,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,POL.4.4,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,POL.Cup,2025-26,cup,0,0,4,0,4,release
-2026-01-01,POR.1,2025-26,league,142,0,0,0,0,no imported schedule
+2026-01-01,POR.1,2025-26,league,142,29,135,0,0,release
 2026-01-01,POR.2,2025-26,league,124,0,0,0,0,no imported schedule
 2026-01-01,POR.3.a,2025-26,league,0,0,0,0,0,no imported schedule
 2026-01-01,POR.3.b,2025-26,league,0,0,0,0,0,no imported schedule
@@ -339,7 +339,7 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,DEN.3,2026-27,league,0,0,0,0,0,no imported schedule
 2026-07-01,DEN.4,2026-27,league,0,0,0,0,0,no imported schedule
 2026-07-01,DEN.Cup,2026-27,cup,0,0,0,0,0,no imported schedule
-2026-07-01,ENG.1,2026-27,league,0,10,370,0,0,release
+2026-07-01,ENG.1,2026-27,league,0,20,360,0,0,release
 2026-07-01,ENG.2,2026-27,league,0,0,0,0,0,no imported schedule
 2026-07-01,ENG.3,2026-27,league,0,0,0,0,0,no imported schedule
 2026-07-01,ENG.4,2026-27,league,0,0,0,0,0,no imported schedule
