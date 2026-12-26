@@ -6,8 +6,12 @@ import collections, csv, gzip, html, json, pathlib, re, sqlite3, sys
 root=pathlib.Path(__file__).resolve().parents[1]
 db=sqlite3.connect(sys.argv[1])
 clubs={}
+topflight=collections.defaultdict(set)
 for path in sorted(root.glob('club-data/c0-18/*/core/*.json')):
-    for id,c in json.loads(path.read_text())['clubs'].items():
+    pack=json.loads(path.read_text())
+    if pack['tier']==1 and pack['competition'].endswith('.1'):
+        topflight[pack['competition']].update(pack['clubs'])
+    for id,c in pack['clubs'].items():
         if id not in clubs: clubs[id]={'id':id,'name':c['name'],'association':c['association']}
         if c.get('profile',{}).get('crest'): clubs[id]['crest']=c['profile']['crest']
         if c.get('profile',{}).get('identityReview'): clubs[id]['identityReview']=True
@@ -23,6 +27,11 @@ source='https://github.com/openfootball/clubs'
 def norm(s): return re.sub(r'\W','',s.casefold())
 def clean(s):
     return bool(s and len(s)<100 and re.fullmatch(r"[\wÀ-ž .’'()–-]+",s) and not re.search(r'\d|unknown|former|defunct|merged|until|since|[?]',s,re.I))
+def local_city(s):
+    # The archived catalogue explicitly separates city and region with ›.
+    # Do not infer city from ground names, comments or unstructured fields.
+    parts=[p.strip() for p in s.split('›')]
+    return parts[0] if all(clean(p) for p in parts) else None
 for id,assoc,name,path,line in db.execute("select id,association,name,source_path,original_line from club_candidate where source_id='club_catalog'"):
     c=clubs.get(id)
     if not c or c['association']!=assoc or norm(c['name'])!=norm(name) or c.get('identityReview'): continue
@@ -33,11 +42,11 @@ for id,assoc,name,path,line in db.execute("select id,association,name,source_pat
     identity={}
     if len(years)==1: identity['founded']=years[0]
     rest=[s for s in fields if not re.fullmatch(r'\d{4}',s)]
-    if len(rest)==2 and rest[0].startswith('@') and clean(rest[0][1:].strip()) and clean(rest[1]):
-        identity['city']=rest[1]
+    if len(rest)==2 and rest[0].startswith('@') and clean(rest[0][1:].strip()) and local_city(rest[1]):
+        identity['city']=local_city(rest[1])
         identity['groundObservation']=rest[0][1:].strip()
-    elif len(rest)==1 and not rest[0].startswith('@') and clean(rest[0]):
-        identity['city']=rest[0]
+    elif len(rest)==1 and not rest[0].startswith('@') and local_city(rest[0]):
+        identity['city']=local_city(rest[0])
     if identity:
         c.update(identity,identitySource={'url':source,'path':path,'kind':'undated catalogue'})
 # Cached provider squad pages contain factual ground names and seat counts.
@@ -72,12 +81,48 @@ curated=json.loads((root/'club-data/profiles/verified-grounds.json').read_text()
 for id,links in curated['clubs'].items():
     assert id in clubs
     clubs[id]['grounds']=links
+# Manually checked factual rows from season and club identity catalogues.
+# These season tables are not proof of an exact ground/capacity on either start
+# date. Keep them in the undated/reference stream, never in grounds intervals.
+supplement=json.loads((root/'scripts/clubProfileObservations.json').read_text())
+for batch in supplement['batches']:
+    url=batch['source']
+    assert url.startswith(('https://en.wikipedia.org/wiki/','https://leaguesmap.com/league/','https://www.globalgameguide.com/article/'))
+    for id,row in batch['clubs'].items():
+        c=clubs[id]
+        assert id in topflight[batch['competition']]
+        assert (c['name'],c['association'])==(row['name'],row['association'])
+        if c.get('identityReview'): continue
+        if 'ground' in row:
+            g=row['ground']
+            assert g['name'] and (not g.get('capacity') or 0<g['capacity']<=150000)
+            # Keep all reviewed alternative observations for a club with a missing
+            # original capacity (e.g. Barcelona's different season grounds).
+            old_provider=[g for g in c.get('providerGrounds',[]) if 'referenceSection' not in g]
+            original_capacity=any(g.get('capacity') for g in old_provider) or any(curated['venues'][l['venue']].get('capacity') for l in c.get('grounds',[]))
+            if not original_capacity:
+                observation={**g,'source':url,'referenceSection':batch['section']}
+                if observation not in c.setdefault('providerGrounds',[]): c['providerGrounds'].append(observation)
+        for field in ('founded','city'):
+            if field not in row or field in c: continue
+            assert (field=='founded' and 1800<=row[field]<=2025) or (field=='city' and clean(row[field]))
+            c[field]=row[field]
+            c.setdefault('identityEvidence',[]).append({'field':field,'url':url,'path':batch['section']})
 for c in clubs.values(): c.pop('identityReview',None)
 out=root/'club-data/profiles'; shards=out/'records'; shards.mkdir(exist_ok=True)
 groups=collections.defaultdict(dict)
 for id,c in sorted(clubs.items()): groups[id[:2]][id]=c
 for prefix,records in groups.items():
     (shards/(prefix+'.json')).write_text(json.dumps(records,ensure_ascii=False,separators=(',',':'))+'\n')
-coverage={'clubs':len(clubs),'identityFields':sum('identitySource' in c for c in clubs.values()),'foundingYear':sum('founded' in c for c in clubs.values()),'city':sum('city' in c for c in clubs.values()),'undatedGroundObservations':sum('groundObservation' in c for c in clubs.values()),'providerGroundClubs':sum('providerGrounds' in c for c in clubs.values()),'providerCapacityClubs':sum(any('capacity' in g for g in c.get('providerGrounds',[])) for c in clubs.values()),'reviewedVenueClubs':len(curated['clubs']),'reviewedVenues':len(curated['venues']),'existingCrests':sum('crest' in c for c in clubs.values()),'clubsWithAnySquadEvidence':sum('squads' in c for c in clubs.values()),'anyStadiumEvidence':sum(bool(c.get('groundObservation') or c.get('providerGrounds') or c.get('grounds')) for c in clubs.values())}
+coverage={'clubs':len(clubs),'identityFields':sum(bool(c.get('identitySource') or c.get('identityEvidence')) for c in clubs.values()),'foundingYear':sum('founded' in c for c in clubs.values()),'city':sum('city' in c for c in clubs.values()),'undatedGroundObservations':sum('groundObservation' in c for c in clubs.values()),'providerGroundClubs':sum('providerGrounds' in c for c in clubs.values()),'providerCapacityClubs':sum(any('capacity' in g for g in c.get('providerGrounds',[])) for c in clubs.values()),'reviewedVenueClubs':len(curated['clubs']),'reviewedVenues':len(curated['venues']),'existingCrests':sum('crest' in c for c in clubs.values()),'clubsWithAnySquadEvidence':sum('squads' in c for c in clubs.values()),'anyStadiumEvidence':sum(bool(c.get('groundObservation') or c.get('providerGrounds') or c.get('grounds')) for c in clubs.values())}
+def has_capacity(c):
+    return any(g.get('capacity') for g in c.get('providerGrounds',[])) or any(curated['venues'][l['venue']].get('capacity') for l in c.get('grounds',[]))
+def counts(ids):
+    selected=[clubs[id] for id in ids]
+    return {'clubs':len(selected),'foundingYear':sum('founded' in c for c in selected),'city':sum('city' in c for c in selected),'anyStadiumEvidence':sum(bool(c.get('groundObservation') or c.get('providerGrounds') or c.get('grounds')) for c in selected),'anyCapacity':sum(bool(has_capacity(c)) for c in selected)}
+coverage['anyCapacity']=counts(clubs)['anyCapacity']
+coverage['reviewedObservationClubs']=sum(any('referenceSection' in g for g in c.get('providerGrounds',[])) for c in clubs.values())
+coverage['reviewedIdentityClubs']=sum(bool(c.get('identityEvidence')) for c in clubs.values())
+coverage['topFlight']=counts(set().union(*topflight.values()))
 (out/'coverage.json').write_text(json.dumps(coverage,indent=2)+'\n')
 print(coverage)
