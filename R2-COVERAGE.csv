@@ -3,9 +3,9 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,ALB.2,2025-26,league,0,0,0,0,0,no imported schedule,84,0,future only
 2026-01-01,ALB.3.a,2025-26,league,0,0,0,0,0,no imported schedule,50,0,future only
 2026-01-01,ALB.3.b,2025-26,league,0,0,0,0,0,no imported schedule,50,0,future only
-2026-01-01,ALB.4.a,2025-26,league,14,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,ALB.4.b,2025-26,league,24,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,ALB.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,43,0,complete
+2026-01-01,ALB.4.a,2025-26,league,14,0,0,0,0,no imported schedule,58,0,complete
+2026-01-01,ALB.4.b,2025-26,league,24,0,0,0,0,no imported schedule,48,0,complete
+2026-01-01,ALB.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,57,0,complete
 2026-01-01,AND.1,2025-26,league,52,0,0,0,0,no imported schedule,56,0,complete
 2026-01-01,AND.2,2025-26,league,36,0,0,0,0,no imported schedule,50,0,complete
 2026-01-01,AND.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,14,0,complete
@@ -101,10 +101,10 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,EST.1,2026,league,0,0,0,0,0,no imported schedule,180,0,complete
 2026-01-01,EST.2,2026,league,0,0,0,0,0,no imported schedule,182,0,complete
 2026-01-01,EST.3,2026,league,0,0,0,0,0,no imported schedule,182,0,complete
-2026-01-01,EST.4,2026,league,0,0,0,0,0,no imported schedule,240,0,complete
-2026-01-01,EST.5.nw,2026,league,0,0,0,0,0,no imported schedule,0,0,archive only
+2026-01-01,EST.4,2026,league,0,0,0,0,0,no imported schedule,242,0,complete
+2026-01-01,EST.5.nw,2026,league,0,0,0,0,0,no imported schedule,160,0,complete
 2026-01-01,EST.5.se,2026,league,0,0,0,0,0,no imported schedule,182,0,complete
-2026-01-01,EST.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,40,0,complete
+2026-01-01,EST.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,51,0,complete
 2026-01-01,FIN.1,2026,league,0,0,0,0,0,no imported schedule,177,0,complete
 2026-01-01,FIN.2,2026,league,0,0,0,0,0,no imported schedule,137,0,complete
 2026-01-01,FIN.3,2026,league,0,0,0,0,0,no imported schedule,164,0,complete
@@ -141,12 +141,12 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,GIB.1,2025-26,league,92,0,0,0,0,no imported schedule,70,0,complete
 2026-01-01,GIB.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,11,0,complete
 2026-01-01,GRE.1,2025-26,league,104,0,0,0,0,no imported schedule,132,0,complete
-2026-01-01,GRE.2.a,2025-26,league,75,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,GRE.2.b,2025-26,league,60,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,GRE.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,13,0,complete
+2026-01-01,GRE.2.a,2025-26,league,75,0,0,0,0,no imported schedule,57,0,complete
+2026-01-01,GRE.2.b,2025-26,league,60,0,0,0,0,no imported schedule,72,0,complete
+2026-01-01,GRE.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,32,0,complete
 2026-01-01,HUN.1,2025-26,league,108,0,0,0,0,no imported schedule,90,0,complete
 2026-01-01,HUN.2,2025-26,league,120,0,0,0,0,no imported schedule,120,0,complete
-2026-01-01,HUN.3.ne,2025-26,league,136,0,0,0,0,no imported schedule,104,0,complete
+2026-01-01,HUN.3.ne,2025-26,league,136,0,0,0,0,no imported schedule,108,0,complete
 2026-01-01,HUN.3.nw,2025-26,league,136,0,0,0,0,no imported schedule,104,0,complete
 2026-01-01,HUN.3.se,2025-26,league,136,0,0,0,0,no imported schedule,104,0,complete
 2026-01-01,HUN.3.sw,2025-26,league,136,0,0,0,0,no imported schedule,104,0,complete
@@ -177,9 +177,9 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,ITA.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,45,0,complete
 2026-01-01,KAZ.1,2026,league,0,0,0,0,0,no imported schedule,240,0,complete
 2026-01-01,KAZ.2,2026,league,0,0,0,0,0,no imported schedule,182,0,complete
-2026-01-01,KAZ.3.ne,2026,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,KAZ.3.sw,2026,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,KAZ.Cup,2026,cup,0,0,0,0,0,no imported schedule,23,0,complete
+2026-01-01,KAZ.3.ne,2026,league,0,0,0,0,0,no imported schedule,136,0,complete
+2026-01-01,KAZ.3.sw,2026,league,0,0,0,0,0,no imported schedule,108,0,complete
+2026-01-01,KAZ.Cup,2026,cup,0,0,0,0,0,no imported schedule,28,0,complete
 2026-01-01,KOS.1,2025-26,league,90,0,0,0,0,no imported schedule,90,0,complete
 2026-01-01,KOS.2,2025-26,league,162,0,0,0,0,no imported schedule,144,0,complete
 2026-01-01,KOS.3,2025-26,league,0,0,0,0,0,no imported schedule,135,0,future only
@@ -203,11 +203,11 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,LVA.4.west,2026,league,0,0,0,0,0,no imported schedule,30,0,complete
 2026-01-01,LVA.Cup,2026,cup,0,0,0,0,0,no imported schedule,66,0,complete
 2026-01-01,MDA.1,2025-26,league,84,0,0,0,0,no imported schedule,30,0,complete
-2026-01-01,MDA.2.a,2025-26,league,45,0,0,0,0,no imported schedule,0,0,archive only
-2026-01-01,MDA.2.b,2025-26,league,45,0,0,0,0,no imported schedule,0,0,archive only
+2026-01-01,MDA.2.a,2025-26,league,45,0,0,0,0,no imported schedule,68,0,complete
+2026-01-01,MDA.2.b,2025-26,league,45,0,0,0,0,no imported schedule,0,0,complete
 2026-01-01,MDA.3.nord,2025-26,league,60,0,0,0,0,no imported schedule,30,0,complete
 2026-01-01,MDA.3.sud,2025-26,league,59,0,0,0,0,no imported schedule,31,0,complete
-2026-01-01,MDA.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,27,0,complete
+2026-01-01,MDA.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,39,0,complete
 2026-01-01,MKD.1,2025-26,league,65,0,0,0,0,no imported schedule,133,0,complete
 2026-01-01,MKD.2,2025-26,league,0,0,0,0,0,no imported schedule,91,0,future only
 2026-01-01,MKD.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,26,0,complete
@@ -244,8 +244,8 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,POL.Cup,2025-26,cup,0,0,4,0,4,release,3,4,complete
 2026-01-01,POR.1,2025-26,league,142,29,135,0,0,release,0,164,complete
 2026-01-01,POR.2,2025-26,league,124,0,0,0,0,no imported schedule,184,0,complete
-2026-01-01,POR.3.a,2025-26,league,0,0,0,0,0,no imported schedule,40,0,future only
-2026-01-01,POR.3.b,2025-26,league,0,0,0,0,0,no imported schedule,40,0,future only
+2026-01-01,POR.3.a,2025-26,league,0,0,0,0,0,no imported schedule,15,0,future only
+2026-01-01,POR.3.b,2025-26,league,0,0,0,0,0,no imported schedule,15,0,future only
 2026-01-01,POR.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,52,0,complete
 2026-01-01,ROU.1,2025-26,league,78,0,0,0,0,no imported schedule,237,0,complete
 2026-01-01,ROU.2,2025-26,league,0,0,0,0,0,no imported schedule,44,0,future only
@@ -302,11 +302,11 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-01-01,WAL.2.cymru-south,2025-26,league,0,0,0,0,0,no imported schedule,104,0,future only
 2026-01-01,WAL.Cup,2025-26,cup,0,0,0,0,0,no imported schedule,43,0,complete
 2026-07-01,ALB.1,2026-27,league,0,0,0,0,0,no imported schedule,183,0,complete
-2026-07-01,ALB.2,2026-27,league,0,0,0,0,0,no imported schedule,203,0,complete
+2026-07-01,ALB.2,2026-27,league,0,0,0,0,0,no imported schedule,202,0,complete
 2026-07-01,ALB.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,21,0,complete
 2026-07-01,AND.1,2026-27,league,0,0,0,0,0,no imported schedule,135,0,complete
-2026-07-01,AND.2,2026-27,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,AND.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,9,0,complete
+2026-07-01,AND.2,2026-27,league,0,0,0,0,0,no imported schedule,65,0,complete
+2026-07-01,AND.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,14,0,complete
 2026-07-01,ARM.1,2026-27,league,0,0,0,0,0,no imported schedule,198,0,complete
 2026-07-01,ARM.2,2026-27,league,0,0,0,0,0,no imported schedule,0,0,archive only
 2026-07-01,ARM.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,11,0,complete
@@ -368,7 +368,7 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,ESP.2,2026-27,league,0,0,462,0,0,release,6,462,complete
 2026-07-01,ESP.3.1,2026-27,league,0,0,0,0,0,no imported schedule,392,0,complete
 2026-07-01,ESP.3.2,2026-27,league,0,0,0,0,0,no imported schedule,380,0,complete
-2026-07-01,ESP.4.1,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
+2026-07-01,ESP.4.1,2026-27,league,0,0,0,0,0,no imported schedule,336,0,complete
 2026-07-01,ESP.4.2,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
 2026-07-01,ESP.4.3,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
 2026-07-01,ESP.4.4,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
@@ -378,10 +378,10 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,EST.1,2026,league,86,0,0,0,0,no imported schedule,94,0,complete
 2026-07-01,EST.2,2026,league,82,0,0,0,0,no imported schedule,100,0,complete
 2026-07-01,EST.3,2026,league,84,0,0,0,0,no imported schedule,100,0,complete
-2026-07-01,EST.4,2026,league,110,0,0,0,0,no imported schedule,130,0,complete
-2026-07-01,EST.5.nw,2026,league,67,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,EST.5.se,2026,league,80,0,0,0,0,no imported schedule,102,0,complete
-2026-07-01,EST.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,40,0,complete
+2026-07-01,EST.4,2026,league,110,0,0,0,0,no imported schedule,132,0,complete
+2026-07-01,EST.5.nw,2026,league,67,0,0,0,0,no imported schedule,91,0,complete
+2026-07-01,EST.5.se,2026,league,80,0,0,0,0,no imported schedule,104,0,complete
+2026-07-01,EST.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,51,0,complete
 2026-07-01,FIN.1,2026,league,82,0,0,0,0,no imported schedule,95,0,complete
 2026-07-01,FIN.2,2026,league,60,0,0,0,0,no imported schedule,77,0,complete
 2026-07-01,FIN.3,2026,league,0,0,0,0,0,no imported schedule,48,0,future only
@@ -437,12 +437,12 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,ITA.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,45,0,complete
 2026-07-01,KAZ.1,2026,league,122,0,0,0,0,no imported schedule,118,0,complete
 2026-07-01,KAZ.2,2026,league,77,0,0,0,0,no imported schedule,105,0,complete
-2026-07-01,KAZ.3.ne,2026,league,55,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,KAZ.3.sw,2026,league,48,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,KAZ.Cup,2026,cup,0,0,0,0,0,no imported schedule,23,0,complete
+2026-07-01,KAZ.3.ne,2026,league,55,0,0,0,0,no imported schedule,81,0,complete
+2026-07-01,KAZ.3.sw,2026,league,48,0,0,0,0,no imported schedule,60,0,complete
+2026-07-01,KAZ.Cup,2026,cup,0,0,0,0,0,no imported schedule,28,0,complete
 2026-07-01,KOS.1,2026-27,league,0,0,0,0,0,no imported schedule,180,0,complete
-2026-07-01,KOS.2,2026-27,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,KOS.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,9,0,complete
+2026-07-01,KOS.2,2026-27,league,0,0,0,0,0,no imported schedule,307,0,complete
+2026-07-01,KOS.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,27,0,complete
 2026-07-01,LIE.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,0,0,complete
 2026-07-01,LTU.1,2026,league,97,0,0,0,0,no imported schedule,64,0,complete
 2026-07-01,LTU.2,2026,league,116,0,0,0,0,no imported schedule,126,0,complete
@@ -462,9 +462,9 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,LVA.4.west,2026,league,9,0,0,0,0,no imported schedule,21,0,complete
 2026-07-01,LVA.Cup,2026,cup,0,0,0,0,0,no imported schedule,66,0,complete
 2026-07-01,MDA.1,2026-27,league,4,0,0,0,0,no imported schedule,110,0,complete
-2026-07-01,MDA.2.a,2026-27,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,MDA.2.b,2026-27,league,0,0,0,0,0,no imported schedule,0,0,archive only
-2026-07-01,MDA.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,7,0,complete
+2026-07-01,MDA.2.a,2026-27,league,0,0,0,0,0,no imported schedule,106,0,complete
+2026-07-01,MDA.2.b,2026-27,league,0,0,0,0,0,no imported schedule,30,0,complete
+2026-07-01,MDA.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,18,0,complete
 2026-07-01,MKD.1,2026-27,league,0,0,0,0,0,no imported schedule,180,0,complete
 2026-07-01,MKD.2,2026-27,league,0,0,0,0,0,no imported schedule,184,0,complete
 2026-07-01,MKD.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,23,0,complete
@@ -496,8 +496,8 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,POL.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,112,0,complete
 2026-07-01,POR.1,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
 2026-07-01,POR.2,2026-27,league,0,0,0,0,0,no imported schedule,308,0,complete
-2026-07-01,POR.3.a,2026-27,league,0,0,0,0,0,no imported schedule,90,0,complete
-2026-07-01,POR.3.b,2026-27,league,0,0,0,0,0,no imported schedule,90,0,complete
+2026-07-01,POR.3.a,2026-27,league,0,0,0,0,0,no imported schedule,176,0,complete
+2026-07-01,POR.3.b,2026-27,league,0,0,0,0,0,no imported schedule,122,0,complete
 2026-07-01,POR.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,53,0,complete
 2026-07-01,ROU.1,2026-27,league,0,0,0,0,0,no imported schedule,315,0,complete
 2026-07-01,ROU.2,2026-27,league,0,0,0,0,0,no imported schedule,321,0,complete
@@ -508,9 +508,9 @@ start,competition,season,type,results,individual,provisional,postponed,draw,cove
 2026-07-01,SCO.2,2026-27,league,0,0,0,0,0,no imported schedule,186,0,complete
 2026-07-01,SCO.3,2026-27,league,0,0,0,0,0,no imported schedule,186,0,complete
 2026-07-01,SCO.4,2026-27,league,0,0,0,0,0,no imported schedule,186,0,complete
-2026-07-01,SCO.5.highland,2026-27,league,0,0,0,0,0,no imported schedule,306,0,complete
+2026-07-01,SCO.5.highland,2026-27,league,0,0,0,0,0,no imported schedule,309,0,complete
 2026-07-01,SCO.5.lowland-east,2026-27,league,0,0,0,0,0,no imported schedule,240,0,complete
-2026-07-01,SCO.5.lowland-west,2026-27,league,0,0,0,0,0,no imported schedule,272,0,complete
+2026-07-01,SCO.5.lowland-west,2026-27,league,0,0,0,0,0,no imported schedule,274,0,complete
 2026-07-01,SCO.Cup,2026-27,cup,0,0,0,0,0,no imported schedule,91,0,complete
 2026-07-01,SCO.LeagueCup,2026-27,cup,0,0,0,0,0,no imported schedule,95,0,complete
 2026-07-01,SMR.1,2026-27,league,0,0,0,0,0,no imported schedule,240,0,complete

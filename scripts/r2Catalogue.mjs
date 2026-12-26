@@ -5,9 +5,9 @@ import assert from 'node:assert/strict'
 export function auditCatalogue({packs,start,reserve,create,apply,hasFormat,leagueRulesFor,international,fixtureStatus,coverage}) {
   const playable=packs.filter(p=>hasFormat(p.competition,start))
   const settings=Object.fromEntries(playable.map(p=>[p.competition,'background']))
-  const initial=create(playable,42,settings,{reserve,historicalCutoff:start,domesticPolicy:'background-v1'})
+  const initial=create(playable,42,settings,{reserve,historicalCutoff:start,domesticPolicy:'selective-v3'})
   const final=apply(initial,{type:'advance',through:start==='2026-01-01'?'2026-12-31':'2027-06-30'})
-  assert.equal(playable.length,start==='2026-01-01'?293:238)
+  assert.equal(playable.length,start==='2026-01-01'?302:245)
   const bookings=new Map()
   for(const e of final.editions)for(const f of e.fixtures){
     if(f.date<start)continue
