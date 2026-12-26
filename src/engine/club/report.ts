@@ -3,10 +3,18 @@ import {matchId,seasonId,type Fixture,type Edition} from '../../club/contract'
 import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
 import {shootoutPlan} from '../shootout'
-import {fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
+import {competitionRates,fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
 import {teamDiscipline} from './discipline'
 
-type Context=Pick<State,'seed'|'start'|'options'|'ratingHistory'|'ratingAsOf'>
+type Context=Pick<State,'packs'|'seed'|'start'|'options'|'ratingHistory'|'ratingAsOf'>
+// Views share a read-only state between renders. Discard its rate table
+// with that state, and never pass a view cache into engine validation.
+const viewRates=new WeakMap<Context,ReturnType<typeof competitionRates>>()
+function reportOptions(state:Context,code:string){
+  if(!state.options.scoringPolicy)return state.options
+  if(!viewRates.has(state))viewRates.set(state,competitionRates(state.options,state.packs))
+  return viewRates.get(state)?.get(code)??state.options
+}
 type Scope=Pick<Edition,'competition'|'season'|'clubs'>
 type Roll=()=>number
 
@@ -94,7 +102,7 @@ function reportData(f:Fixture,e:Scope,state:Context){
     }
     return strength(e.clubs[id])
   }
-  const {gap,base}=matchRates(f,rating(f.home),rating(f.away),seed,key,state.options)
+  const {gap,base}=matchRates(f,rating(f.home),rating(f.away),seed,key,reportOptions(state,e.competition))
   const detail=f.detail??fixtureDetail(f,s,seed,key,gap,base[0],base[1])
   const duration=s.regulation?120:90
   const goals:GoalEvent[]=p?.goals?.map(g=>({...g}))??detail.goals.map(({minute,club})=>({

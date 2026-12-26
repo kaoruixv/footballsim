@@ -77,7 +77,9 @@ export type Command =
   | { type: 'advanceSeason'; competition: string; season: string }
   | { type: 'rollover'; competition: string }
 
-export type MatchOptions = { extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
+export type MatchOptions = {
+  scoringPolicy?:'club-goals-v1'
+  extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
   minHostGap?:number; draw?: 'tier'|'pots'|'bracket'
   late?: { round:32|64; source:'top'|'super' }

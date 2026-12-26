@@ -17,7 +17,7 @@ import {reserveRulesEnabled} from './reserveRules'
 import { allocations, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import { unique } from './formats'
-import { check, playMatch, strength, validateScore } from './match'
+import { check, playMatch, strength, validateScore, currentScoringPolicy } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {competitionProgress,sameRound} from './season'
@@ -47,7 +47,9 @@ export function versionFor(options: Options) {
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
   check(options.domesticPolicy===undefined||options.domesticPolicy==='background-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
-  const suffix=[options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.scoringPolicy===undefined||options.scoringPolicy===currentScoringPolicy&&
+    options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
+  const suffix=[options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')

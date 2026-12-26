@@ -1,6 +1,6 @@
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
-import { check, playMatch, validateScore } from './match'
+import { check, playMatch, validateScore, competitionRates } from './match'
 import { unique, type Outcome } from './formats'
 import type { Club, Edition, Fixture, Inputs, Pack, Pairing } from './types'
 
@@ -130,7 +130,9 @@ export class Calendar {
       return d
     }
   }
+  private readonly rates:ReturnType<typeof competitionRates>
   constructor(readonly input: Inputs,private readonly play:typeof playMatch=playMatch,private readonly finish?:ReadonlySet<string>) {
+    this.rates=competitionRates(input.options,input.packs)
     if(this.c45 && input.packs.some(p=>p.competition?.startsWith('UEFA.'))) {
       for(let y=2025;y<=Number(input.date.slice(0,4));y++) {
         for(const d of protectedDates(y)) this.protected.add(d)
@@ -304,7 +306,7 @@ export class Calendar {
       this.played.add(key)
     const due = date < this.input.date || this.played.has(key) || edit
     const result = ready && !unknown && (edit || (!f.score && due)) ?
-      this.play(f, this.clubs, this.input.seed, key, this.input.options, this.input.settings[e.competition] === 'detailed' && (this.input.options.realRosters===undefined||date>=this.input.start), first, edit) : f
+      this.play(f, this.clubs, this.input.seed, key, this.rates?.get(e.competition)??this.input.options, this.input.settings[e.competition] === 'detailed' && (this.input.options.realRosters===undefined||date>=this.input.start), first, edit) : f
     e.fixtures.push(result)
     return result
   }

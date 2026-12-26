@@ -5,7 +5,7 @@ import { sampleDixonColesScores, samplePoisson } from '../goalSampling'
 import { estimatedXg, formNoise, possession, scoringShare } from '../metrics'
 import { shootoutFinished } from '../shootout'
 import { scoreLimit } from '../resultRules'
-import type { Club, Fixture, MatchOptions, Score } from './types'
+import type { Club, Fixture, MatchOptions, Pack, Score } from './types'
 
 export function check(value: unknown, message: string): asserts value {
   if (!value) throw new Error(message)
@@ -56,13 +56,49 @@ export function validateScore(score: Score) {
     check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
 }
 
+// Fit and held-out evaluation in scripts/clubScoring.mjs. Absence of a
+// policy is the original scoring contract, including on unstarted previews.
+export const currentScoringPolicy='club-goals-v1' as const
+export function homeEdge(options:MatchOptions){
+  if(options.homeAdvantage!==undefined)return options.homeAdvantage
+  return options.scoringPolicy===currentScoringPolicy?40:60
+}
+
+// Derived once per projection from immutable pre-start results. Do not
+// learn from edits, simulated seasons, the selection size or future games.
+type FixtureOptions=MatchOptions & {leagueMean?:number}
+export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competition'|'tier'|'results'|'start'>[]){
+  if(options.scoringPolicy!==currentScoringPolicy)return
+  const rates=new Map<string,FixtureOptions>()
+  for(const pack of packs){
+    if(!pack.tier)continue
+    const prior=pack.tier===1?2.77:pack.tier===2?2.68:3.07
+    // Ten matches of prior weight keep a short opening sample from
+    // dominating the tier estimate. Empty packs use the prior unchanged.
+    let count=10,goals=prior*count
+    for(const r of pack.results)if(r.counts&&r.date<pack.start&&!r.regulation&&!r.kicks){
+      count++
+      goals+=r.hg+r.ag
+    }
+    rates.set(pack.competition,{...options,leagueMean:goals/count})
+  }
+  return rates
+}
+
 type Sides=Pick<Fixture,'home'|'away'|'neutral'|'tie'>
 export function matchRates(f:Sides,home:number,away:number,seed:number,key:string,
-  {homeAdvantage=60,chaos=35,goalRate=1}:MatchOptions){
-  const gap = home - away + (f.neutral ? 0 : homeAdvantage)
+  options:FixtureOptions){
+  const {chaos=35,goalRate=1}=options
+  const gap = home - away + (f.neutral ? 0 : homeEdge(options))
   const random = randomFor(seed, key + '/score')
   const share = scoringShare(gap, chaos, 1)
-  const total = 2.52 * goalRate * (f.tie ? .90 : .95) + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
+  const calibrated=options.scoringPolicy===currentScoringPolicy
+  // Preserve knockout tightness relative to the league mean. There is no
+  // independent sample of regulation-only domestic knockout scores.
+  const mean=calibrated
+    ? (options.leagueMean??2.77)*goalRate*(f.tie ? .90/.95 : 1)
+    : 2.52 * goalRate * (f.tie ? .90 : .95)
+  const total = mean + Math.min(1.15, Math.max(0, Math.abs(gap) - 380) / 360)
   const rate = (p: number) => Math.max(.05, total * p * (1 + (random() * 2 - 1) * formNoise(chaos)))
   const base=[rate(share),rate(1-share)]
   return {gap,base,random}
@@ -80,9 +116,9 @@ export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:num
 }
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
-  options: MatchOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
-  const { homeAdvantage = 60, chaos = 35, goalRate = 1 } = options
-  check(Number.isFinite(homeAdvantage) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
+  options: FixtureOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
+  const { chaos = 35, goalRate = 1 } = options
+  check(Number.isFinite(homeEdge(options)) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
   check(f.home !== f.away && clubs[f.home] && clubs[f.away], 'Invalid pairing')
   if (f.firstLeg || first) check(first?.score && first.id === f.firstLeg && first.home === f.away &&
     first.away === f.home && first.tie === f.tie, 'Invalid or unfinished first leg')
@@ -95,7 +131,8 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const players=prepared?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
   const automaticReal=options.realRosters!==undefined&&!preparation
   const [h,a]=automaticReal?base:players?.exposure.regulation??base
-  const rho = (f.tie ? -.10 : -.09) * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
+  const correlation=f.tie ? -.10 : options.scoringPolicy===currentScoringPolicy ? -.07 : -.09
+  const rho = correlation * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
   let score: Score
   if (fixed) {
     validateScore(fixed)
