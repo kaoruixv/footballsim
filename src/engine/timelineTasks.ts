@@ -7,12 +7,12 @@ import {processEventsUpToYear, simulateBackgroundYears, simulateCalendarYear} fr
 import {changeResult} from './matchChanges';
 import type {FixedResult} from './resultRules';
 import {runCommand} from './simulationContext';
-import {runFullTournamentInstant, type FixtureCommand} from './simulator';
+import {getAllTournamentMatches, runFullTournamentInstant, type FixtureCommand} from './simulator';
 import {applyFixture, recordEdition} from './timelineCommands';
 
 export type Simulation =
   | {kind:'fixtures'; command: Omit<FixtureCommand,'history'|'calendar'|'onProgress'>;sharedCalendar?:{cutoff?:string}}
-  | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean}
+  | {kind:'edit'; id:string; result?:FixedResult; regenerate:boolean;sharedCalendar?:{cutoff?:string}}
   | {kind:'advance'; year:number}
   | {kind:'skip'; year:number}
   | {kind:'instant'; type:CompetitionType; hosts?:string|string[]; size?:TournamentSize|'AUTO';
@@ -39,7 +39,15 @@ export function simulateTimeline(input:TimelineState, job:Simulation):Outcome {
     ({state,playedCount}=applyFixture(input,{...job.command,calendar}));
   }else{
     state=runCommand(input,prev=>{
-      if(job.kind==='edit') return changeResult(prev,job.id,job.result,job.regenerate);
+      if(job.kind==='edit'){
+        const t=prev.activeTournament;
+        if(job.sharedCalendar&&t){
+          const fixture=getAllTournamentMatches(t).find(m=>m.id===job.id);
+          if(t.historicalIncomplete||fixture&&job.sharedCalendar.cutoff&&nationalFixtureDate(t,fixture)<job.sharedCalendar.cutoff)
+            throw new Error('Recorded pre-start and incomplete historical fixtures are read-only.');
+        }
+        return changeResult(prev,job.id,job.result,job.regenerate);
+      }
       if(job.kind==='advance'){
         let next=prev;
         while(next.currentYear<job.year) next=simulateCalendarYear(next,true);

@@ -44,6 +44,7 @@ export const seasonId = (code:string, season:string) => code + '/' + season;
 export const matchId = (edition:string, id:string) => edition + '/' + id;
 
 export type Fixture = {
+  regeneration?:number
   seededClub?:string
   publishedPairing?:true
   historicalUnknown?:true; publishedDate?:true; neutral?:boolean;

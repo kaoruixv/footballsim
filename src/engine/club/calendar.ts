@@ -368,6 +368,8 @@ export class Calendar {
       if(date>(this.europeanDates.get(id)??'')) this.europeanDates.set(id,date)
     }
     if (this.modern && plan.date!==date) f.originalDate=plan.date
+    const revision=this.input.regenerations?.[key]
+    if(revision&&!f.score&&!unknown)f.regeneration=revision
     const edit = this.input.edits[key]
     const ready = !f.firstLeg || first?.score
     const selected=this.finish?.has(editionKey(e)) || (this.finish?.has('UEFA/qualifying/'+e.season) &&

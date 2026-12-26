@@ -23,6 +23,7 @@ export type Pack = {
 export type Fixture = Pairing & {
   id: string; stage: string; date: string; originalDate?: string; counts: boolean; round?: number; neutral?: boolean
   tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; drawWinner?: string; noExtraTime?: boolean
+  regeneration?:number
   seededClub?:string
   publishedPairing?:true
   historicalUnknown?: true; publishedDate?: true; score?: Score; winner?: string; source: 'historical' | 'scheduled' | 'simulated' | 'edited'
@@ -76,6 +77,7 @@ export type Command =
   | { type:'manage'; club:string; enabled:boolean; selection?:import('./players').ClubPlan }
   | { type: 'edit'; competition: string; season?: string; match: string; score: Score }
   | { type: 'simulate'; competition: string; match: string }
+  | { type: 'regenerate'; competition: string; season?:string; match:string; score?:Score }
   | { type:'simulateRound'; competition:string; season:string; group:import('./season').Round }
   | { type:'simulateQualifying'; competition:string; season:string }
   | { type:'simulateUefa'; competition:string; season:string }
@@ -132,6 +134,6 @@ export type Inputs = {
   // batch against the games known at that point, including after rollover.
   kickoffWindows?:{date:string;matches:string[]}[]
   ratingAsOf?: Record<string,string>
-  date: string; played: string[]; edits: Record<string, Score>
+  date: string; played: string[]; edits: Record<string, Score>; regenerations?:Record<string,number>
 }
 export type State = Inputs & { version: string; editions: Edition[]; invalidated: string[]; ratingHistory?:RatingSettlement[] }

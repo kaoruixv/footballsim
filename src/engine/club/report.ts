@@ -4,6 +4,7 @@ import type {State} from './types'
 import {chanceEvents,possessionSequence,shotStats} from '../matchStats'
 import {shootoutPlan} from '../shootout'
 import {competitionRates,fixtureDetail,matchRates,randomFor,shootout,strength} from './match'
+import {matchAward} from '../squads'
 import {teamDiscipline} from './discipline'
 
 type Context=Pick<State,'packs'|'seed'|'start'|'options'|'ratingHistory'|'ratingAsOf'>
@@ -90,10 +91,11 @@ function reportData(f:Fixture,e:Scope,state:Context){
   const s=f.score,p=f.players
   if(!s||!f.counts||f.historicalUnknown||!f.date||f.date<(state.options.historicalCutoff??state.start)||
     (f.source!=='simulated'&&f.source!=='edited'))return
-  const key=matchId(seasonId(e.competition,e.season),f.id)
+  const identity=matchId(seasonId(e.competition,e.season),f.id)
+  const key=identity+(f.regeneration?'/regeneration/'+f.regeneration:'')
   const {seed}=state
   const ids=[f.home,f.away]
-  const asOf=state.ratingAsOf?.[key]??f.date
+  const asOf=state.ratingAsOf?.[identity]??f.date
   function rating(id:string){
     const history=state.ratingHistory
     if(history)for(let i=history.length-1;i>=0;i--){
@@ -154,8 +156,19 @@ export function clubMatchReport(f:Fixture,e:Scope,state:Context):Match|undefined
   stats.incidents=incidents
   stats.savedShots=savedShots
   stats.possessionSequence=possessionSequence(stats.homePossession,roll)
+  const shootout=shootoutEvents(f,state.seed,key,duration)
+  if(p&&state.options.realRosters){
+    const sides=ids.map((id,i)=>{
+      const appearances=p.lineups[id]??[]
+      const roster=state.options.realRosters?.[id]??[]
+      const squad=appearances.flatMap(a=>{const player=roster.find(r=>r.id===a.playerId&&r.name===a.name);return player?[player]:[]})
+      return {id,squad,lineup:{appearances},minutes:duration,shotsFaced:i?stats.homeShotsOnTarget:stats.awayShotsOnTarget,conceded:i?s.hg:s.ag}
+    })
+    if(sides.every(side=>side.squad.length>0&&side.squad.length===side.lineup.appearances.length))
+      stats.manOfTheMatch=matchAward(sides,goals,[...penalties??[],...shootout??[]])
+  }
   return {id:f.id,fixtureDate:f.date,homeId:f.home,awayId:f.away,homeScore:s.hg,awayScore:s.ag,
     played:true,stage:f.tie?'PLAYOFF':'GROUP',groupName:f.stage,regulation:s.regulation,
     wentToExtraTime:!!s.regulation,homePen:s.kicks?.[0],awayPen:s.kicks?.[1],tieWinnerId:f.winner,
-    shootout:shootoutEvents(f,state.seed,key,duration),penalties,goals,cards,stats,sheets:p?.sheets,formations:p?.formations}
+    shootout,penalties,goals,cards,stats,sheets:p?.sheets,formations:p?.formations}
 }

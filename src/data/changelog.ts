@@ -21,6 +21,7 @@ export function formatVersionBadge(version: string): string {
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
   {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Russian Cup, European rankings and save recovery',highlights:[
+    {tag:'UI',text:'Club and shared national match reports support result and statistics regeneration for simulated fixtures, with inline club score editing.'},
     {tag:'ENGINE',text:'Play the linked RPL and Regions paths of the Russian Cup, including group standings, playoff transfers and the final.'},
     {tag:'UI',text:'UEFA association rankings include flags, five seasons of coefficients, current gains and access ranks.'},
     {tag:'ENGINE',text:'Choose alternate-history Russian club reinstatement from 2027/28 while preserving the original European draws.'},

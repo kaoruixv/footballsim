@@ -12,10 +12,10 @@ import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
 import {current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
+import {ScoreEditor} from './ScoreEditor';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {clubMatchStats} from '../engine/club/report';
 import {recentForm} from './recentForm';
-import {reachableShootout} from '../engine/shootout';
 import {playerTotals} from '../engine/management';
 import './clubShell.css';
 import {DetailLevel, coverage, label} from './Selection';
@@ -336,73 +336,10 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
       <p className="px-4 text-xs text-amber-ink">Editing an earlier season recalculates dependent results and places. Branch first to keep both histories.</p>
       <Table openFixture={f=>setFocus(last=>({id:f.id,request:(last?.request??0)+1}))} edition={e} pack={pack} packs={packs} state={state} coefficients={coefficients}/>
       <Matches state={state} key={focus?.request} focus={focus?.id} edition={e} detailed={detailed} playable={false} act={action=>{
-        if(action.type==='edit') act({...action,season:e.season});
+        if(action.type==='edit'||action.type==='regenerate') act({...action,season:e.season});
       }}/>
     </>}
   </div>)}</>;
-}
-
-export function ScoreEditor({fixture:f,first,save,cancel}:{fixture:Fixture;first?:Score;save:(s:Score)=>void;cancel:()=>void}) {
-  const score:Score=f.score??{hg:0,ag:0};
-  const [hg,setHome]=useState(String(score.hg));
-  const [ag,setAway]=useState(String(score.ag));
-  const carry=first?first.ag-first.hg:0;
-  const tied=f.deciding && !f.drawWinner && Number(hg)-Number(ag)+carry===0;
-  const allowExtra=f.deciding&&!f.directKicks&&!f.noExtraTime;
-  const [extra,setExtra]=useState(!!score.regulation);
-  const [error,setError]=useState('');
-  return <form className="flex flex-wrap justify-center gap-2 py-2" onSubmit={e=>{
-    e.preventDefault();
-    const data=new FormData(e.currentTarget);
-    const next:Score={hg:Number(hg),ag:Number(ag)};
-    const unchanged=next.hg===score.hg && next.ag===score.ag;
-    if(allowExtra&&extra){
-      const home=Number(data.get('home90')),away=Number(data.get('away90'));
-      if(home-away+carry!==0||home>next.hg||away>next.ag){
-        setError('The tie must be level after 90 minutes. Final goals must include all regulation goals.');
-        return;
-      }
-      next.regulation=[home,away];
-    }
-    if(tied) {
-      const h=data.get('homeKicks'), a=data.get('awayKicks');
-      if(h || a){
-        if(!h || !a || Number(h)===Number(a)) {
-          setError('Enter two different shootout scores or leave both blank.');
-          return;
-        }
-        next.kicks=[Number(h),Number(a)];
-        if(!reachableShootout(next.kicks)&&String(next.kicks)!==String(score.kicks)){
-          setError('That shootout would have ended earlier. Check the penalty totals.');
-          return;
-        }
-      }
-    }
-    if (f.score && unchanged && String(next.regulation)===String(score.regulation) && String(next.kicks)===String(score.kicks)) return cancel();
-    save(next);
-  }}>
-    <input type="number" inputMode="numeric" name="hg" aria-label="Home goals" className="fm-control w-20"
-      min={0} max={99} required value={hg} onChange={e=>{setHome(e.target.value);setError('')}}/>
-    <input type="number" inputMode="numeric" name="ag" aria-label="Away goals" className="fm-control w-20"
-      min={0} max={99} required value={ag} onChange={e=>{setAway(e.target.value);setError('')}}/>
-    {allowExtra&&<label className="w-full text-xs"><input type="checkbox" checked={extra}
-      onChange={e=>{setExtra(e.target.checked);setError('')}}/> After extra time · enter final goals above</label>}
-    {allowExtra&&extra&&<fieldset className="w-full space-x-2">
-      <legend className="mb-1 text-xs">90 minutes</legend>
-      {['home90','away90'].map((name,i)=><input key={name} name={name} type="number" required
-        aria-label={i?'Away goals at 90 minutes':'Home goals at 90 minutes'} inputMode="numeric" min={0} max={99}
-        defaultValue={score.regulation?.[i]??Math.max(0,i?carry:-carry)} className="fm-control w-20" onChange={()=>setError('')}/>)}
-    </fieldset>}
-    {tied && <fieldset className="w-full space-x-2">
-      <legend className="mb-1 w-full text-xs text-muted">Shootout · Leave both blank to simulate</legend>
-      {['homeKicks','awayKicks'].map((name,i)=><input key={name} name={name} type="number"
-        aria-label={i?'Away shootout goals':'Home shootout goals'} inputMode="numeric" min={0} max={99}
-        className="fm-control w-20" defaultValue={score.kicks?.[i]} onChange={()=>setError('')}/>)}
-    </fieldset>}
-    {error && <p role="alert" className="w-full text-red-ink">{error}</p>}
-    <button className="fm-btn fm-btn-primary">Save score</button>
-    <button type="button" className="fm-btn" onClick={cancel}>Cancel</button>
-  </form>;
 }
 
 export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
@@ -452,12 +389,9 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
       const f=legs.get(selectedMatch)!;
       return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
         blocked={!!f.firstLeg&&!legs.get(f.firstLeg)?.score}
-        edit={act&&f.counts&&f.score&&!f.historicalUnknown?()=>{
-          setSelectedMatch('');
-          // A newly played match may have left the current filter or page.
-          if(!matches.slice(0,limit).includes(f))setSingle(f.id);
-          setEditing(f.id);
-        }:undefined}
+        edit={act&&f.counts&&f.score&&!f.historicalUnknown?score=>{act({type:'edit',competition:e.competition,match:f.id,score});setSelectedMatch('')}:undefined}
+        regenerate={act&&state&&f.score&&f.counts&&!f.historicalUnknown&&f.source!=='historical'&&f.date&&f.date>=(state.options.historicalCutoff??state.start)?
+          score=>act({type:'regenerate',competition:e.competition,season:e.season,match:f.id,score}):undefined}
         play={act&&playable&&f.counts&&!f.score&&!f.historicalUnknown&&f.date?()=>act({type:'simulate',competition:e.competition,match:f.id}):undefined}/>;
     })()}
     {limit<matches.length && <button className="fm-btn w-full" onClick={()=>setLimit(limit+40)}>Show more matches</button>}

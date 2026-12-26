@@ -153,6 +153,7 @@ export function fixtureDetail(f:Sides,score:Score,seed:number,key:string,gap:num
 
 export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number, key: string,
   options: FixtureOptions = {}, detailed = false, first?: Fixture, fixed?: Score, preparation?:Preparation): Fixture {
+  if(f.regeneration)key+='/regeneration/'+f.regeneration
   const { chaos = 35, goalRate = 1 } = options
   check(Number.isFinite(homeEdge(options)) && chaos >= 0 && chaos <= 100 && goalRate > 0 && goalRate <= 5, 'Invalid match settings')
   check(f.home !== f.away && clubs[f.home] && clubs[f.away], 'Invalid pairing')

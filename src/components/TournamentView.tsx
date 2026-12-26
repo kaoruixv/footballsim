@@ -15,6 +15,7 @@ import {leagueCutoff} from '../engine/fixedLeague';
 import {planChange} from '../engine/matchChanges';
 import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
+import {MatchGoals} from './MatchGoals';
 import {MatchNumbers,MatchFeed} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
@@ -144,7 +145,6 @@ function GroupActions({group, simulate, viewing, open}:{
 }
 
 interface TournamentViewProps {
-  sharedFixtures?:boolean;
   sharedCutoff?:string;
   state: TimelineState;
   onStartTournament: (
@@ -553,7 +553,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   onFinishTournament,
   onOverrideMatch,
   onResimMatch,
-  sharedFixtures,
   sharedCutoff,
   onAbandonTournament,
   onSwapQualTeams,
@@ -818,7 +817,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   let editError=plan?.reason;
   if(!editError) try{plan?.rules.validate(fixed)}catch(e){editError=(e as Error).message}
   async function submitEdit(action:'save'|'stats'|'full'){
-    if(!liveEditingMatch||locked||historicalLocked||sharedFixtures&&liveEditingMatch.played&&action!=='save'||action!=='full'&&editError) return;
+    if(!liveEditingMatch||locked||historicalLocked||action!=='full'&&editError) return;
     const ok=await (action==='full'?onResimMatch(liveEditingMatch.id):onOverrideMatch(liveEditingMatch.id,fixed,action==='stats'));
     setCommandError(ok?'':'Could not change this fixture. If lineup details are missing, use full regeneration.');
     setStatsRefreshes(count=>ok&&action==='stats'?count+1:0);
@@ -5156,39 +5155,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
-              {/* Goals & Assists */}
-              {liveEditingMatch.played && (
-                <div className="max-h-40 space-y-1 overflow-y-auto rounded-md border border-line bg-inset p-3">
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-                    Goals &amp; Assists
-                  </div>
-                  {liveEditingMatch.goals && liveEditingMatch.goals.length > 0 ? (
-                    liveEditingMatch.goals.map((g, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex items-center gap-1.5 text-xs ${
-                          g.teamId === liveEditingMatch.homeId
-                            ? 'justify-start text-emerald-ink'
-                            : 'justify-end text-sky-ink'
-                        }`}
-                      >
-                        <span className="font-mono-num text-[11px] text-muted">
-                          {g.minute}&apos;
-                        </span>
-                        <span className="font-semibold">{g.teamOnly?'Team goal':g.scorerName}{g.isOwnGoal?' (OG)':''}</span>
-                        {g.isPenalty && <span className="text-[10px] text-amber-ink">(P)</span>}
-                        {g.assistName && (
-                          <span className="text-[10px] text-muted">
-                            (ast. {g.assistName})
-                          </span>
-                        )}
-                      </div>
-                    ))
-                  ) : (
-                    <div className="text-center text-xs text-muted">0 - 0 Goalless Draw</div>
-                  )}
-                </div>
-              )}
+              <MatchGoals match={liveEditingMatch}/>
 
               {liveEditingMatch.played && <details className="rounded-md border border-line bg-inset p-3 text-xs">
                 <summary className="cursor-pointer font-bold">Match events</summary>
@@ -5232,7 +5199,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={locked||historicalLocked||!!sharedFixtures&&liveEditingMatch.played} onClick={()=>submitEdit('full')}
+                    disabled={locked||historicalLocked} onClick={()=>submitEdit('full')}
                     className="flex items-center gap-1.5 rounded-md border border-line bg-raised px-3 py-2 text-xs font-semibold text-heading hover:bg-raised"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
@@ -5240,7 +5207,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    disabled={!!editError||historicalLocked||!!sharedFixtures&&liveEditingMatch.played} onClick={()=>submitEdit('stats')}
+                    disabled={locked||!!editError||historicalLocked} onClick={()=>submitEdit('stats')}
                     className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-ink hover:bg-amber-500/20"
                   >
                     <Shield className="h-3.5 w-3.5" />

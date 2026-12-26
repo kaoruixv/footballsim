@@ -183,7 +183,7 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
     inFlight.current=true;
     setSimulating(true);
     try{
-      const outcome=await runSimulation(state,shared&&job.kind==='fixtures'?{...job,sharedCalendar:{cutoff:shared.club?.national?.historicalCutoff}}:job);
+      const outcome=await runSimulation(state,shared&&(job.kind==='fixtures'||job.kind==='edit')?{...job,sharedCalendar:{cutoff:shared.club?.national?.historicalCutoff}}:job);
       // Never publish over a newer state or a timeline switch.
       let applied=false;
       timeline.setState(current=>{
@@ -585,9 +585,6 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
       const cutoff=shared.club?.national?.historicalCutoff;
       if(cutoff&&nationalFixtureDate(edition,fixture)<cutoff){
         showToast('Recorded pre-start fixtures are read-only.');return false;
-      }
-      if(fixture.played&&(!result||regenerate)){
-        showToast('Only remaining fixtures can be simulated.');return false;
       }
     }
     return !!await perform({kind:'edit',id,result,regenerate});
@@ -1091,7 +1088,6 @@ export default function App({useSession=useTimeline,shared}:AppProps={}) {
           {activeScreen === 'TOURNAMENT' && (
             <TournamentView
               state={state}
-              sharedFixtures={!!shared}
               sharedCutoff={shared?.club?.national?.historicalCutoff}
               onStartTournament={handleStartTournament}
               onInstantTournament={handleInstantTournament}

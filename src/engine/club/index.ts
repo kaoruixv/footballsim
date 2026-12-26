@@ -507,7 +507,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   }
   for(const e of cal.editions)if(settings[e.competition]==='database-only')delete e.table
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
-  const invalidated = [...new Set([...input.played, ...Object.keys(input.edits)])].filter(k => !cal.hasMatch(k))
+  const invalidated = [...new Set([...input.played, ...Object.keys(input.edits),...Object.keys(input.regenerations??{})])].filter(k => !cal.hasMatch(k))
   const played=[...cal.played].filter(k=>cal.hasMatch(k))
   const ratingAsOf:Record<string,string>={}
   if(options.eloPolicy&&played.length){
@@ -519,9 +519,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       else if(f.date>=boundary)ratingAsOf[key]=date
     }
   }
-  const {ratingAsOf:_,kickoffWindows:windowLog,...base}=input
+  const {ratingAsOf:_,kickoffWindows:windowLog,regenerations,...base}=input
+  const revisions=Object.fromEntries(Object.entries(regenerations??{}).filter(([k])=>cal.hasMatch(k)))
   return {
-    ...base,...(Object.keys(ratingAsOf).length?{ratingAsOf}:{}), version: versionFor(options), editions: cal.editions, invalidated,
+    ...base,...(Object.keys(revisions).length?{regenerations:revisions}:{}),...(Object.keys(ratingAsOf).length?{ratingAsOf}:{}), version: versionFor(options), editions: cal.editions, invalidated,
     played,
     edits: Object.fromEntries(Object.entries(input.edits).filter(([k]) => cal.hasMatch(k)))
   }
@@ -564,7 +565,7 @@ export function apply(state: State, command: Command, settings: Settings = state
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   checkPools(state,settings)
-  const input: Inputs = { packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: { ...settings } }
+  const input: Inputs = { packs, seed, start, date, options, played, edits, regenerations:state.regenerations, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
   if(command.type==='completeDomesticSeason'){
     const editions=state.editions.filter(e=>!e.competition.startsWith('UEFA.') &&
@@ -580,7 +581,7 @@ export function apply(state: State, command: Command, settings: Settings = state
     input.date = day(command.through, 1)
     check(input.date >= date, 'Cannot reverse the calendar')
   } else {
-    const e = command.type === 'edit' && command.season ?
+    const e = (command.type === 'edit'||command.type==='regenerate') && command.season ?
       state.editions.find(x => x.competition === command.competition && x.season === command.season) :
       current(state, command.competition)
     check(e, 'Unknown edition')
@@ -656,12 +657,28 @@ export function apply(state: State, command: Command, settings: Settings = state
     check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
     check(!f.firstLeg || e.fixtures.some(first => first.id === f.firstLeg && first.score), 'Play the first leg first')
     const key = matchKey(e, f.id)
-    if (command.type === 'edit') {
-      validateScore(command.score)
-      input.edits = { ...edits, [key]: structuredClone(command.score) }
+    if(command.type==='regenerate'){
+      check(f.score&&f.source!=='historical'&&f.date>=(options.historicalCutoff??start),'Only simulated post-start results can be regenerated')
+      input.regenerations={...state.regenerations,[key]:(state.regenerations?.[key]??0)+1}
+      if(!command.score){
+        input.edits={...edits};delete input.edits[key]
+        if(f.date>=date&&!played.includes(key))input.played=[...played,key]
+        // A new first-leg margin can invalidate a fixed second-leg decider.
+        if(f.leg===1){
+          const second=e.fixtures.find(g=>g.firstLeg===f.id)
+          const returnKey=second&&matchKey(e,second.id)
+          const fixed=returnKey&&edits[returnKey]
+          if(returnKey&&fixed)input.edits[returnKey]={hg:fixed.hg,ag:fixed.ag}
+        }
+      }
+    }
+    if (command.type === 'edit'||command.type==='regenerate'&&command.score) {
+      const score=command.score!
+      validateScore(score)
+      input.edits = { ...edits, [key]: structuredClone(score) }
       // An upstream edit can invalidate a previously supplied extra-time
       // split or shootout. Keep the return score and re-resolve its decider.
-      if (f.leg === 1 && f.score && f.score.hg - f.score.ag !== command.score.hg - command.score.ag) {
+      if (f.leg === 1 && f.score && f.score.hg - f.score.ag !== score.hg - score.ag) {
         const second = e.fixtures.find(g => g.firstLeg === f.id)
         if (second) {
           const returnKey = matchKey(e, second.id)
@@ -669,7 +686,7 @@ export function apply(state: State, command: Command, settings: Settings = state
           if (fixed) input.edits[returnKey] = { hg: fixed.hg, ag: fixed.ag }
         }
       }
-    } else {
+    } else if(command.type!=='regenerate'){
       check(command.type==='simulate','Expected a match command')
       if(f.score)return state
       input.played = [...played, key]
@@ -692,6 +709,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(Array.isArray(state.invalidated) && state.invalidated.every(id => typeof id === 'string'), 'Invalid correction list')
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')
   for (const score of Object.values(edits)) validateScore(score)
+  if(state.regenerations)check(Object.values(state.regenerations).every(n=>Number.isSafeInteger(n)&&n>0),'Invalid regeneration revision')
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
   if(options.teamLevelResults!==undefined){
     check(options.scoringPolicy===currentScoringPolicy&&options.realRosters&&options.teamLevelResults&&
@@ -725,7 +743,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
     }
     check(logged.size===played.length&&played.every(k=>logged.has(k)),'Invalid explicit kickoff history')
   }
-  const replay = project({ packs, seed, start, date, options, played, edits, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: state.settings },undefined,state.ratingHistory)
+  const replay = project({ packs, seed, start, date, options, played, edits, regenerations:state.regenerations, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: state.settings },undefined,state.ratingHistory)
   check(JSON.stringify(replay.ratingAsOf)===JSON.stringify(state.ratingAsOf),'Invalid explicit rating windows')
   check(JSON.stringify(replay.ratingHistory)===JSON.stringify(state.ratingHistory),'Invalid seasonal club Elo history')
   check(!replay.invalidated.length && Array.isArray(state.editions) && replay.editions.length===state.editions.length &&

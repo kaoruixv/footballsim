@@ -111,6 +111,30 @@ try{
       await watch.getByText('Pen. 4–3').waitFor()
       assert(await watch.locator('[data-event=shootout]').count()>=7)
       assert.deepEqual(await stats(watch),cup)
+      await click('Match report',watch)
+      await click('Overview',centre)
+      await centre.getByText('Goals & Assists',{exact:true}).waitFor()
+      await click('Regen Stats for Score',centre);await saved(8)
+      await centre.getByText('Pen. 4–3').waitFor()
+      assert.equal(await centre.locator('.scores strong').innerText(),'2 – 2')
+      await click('Regen Full Result',centre);await saved(9)
+      const regenerated=await centre.locator('.scores strong').innerText()
+      await stats(centre);await click('Close',centre)
+      await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
+      await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(9)
+      const persisted=await p.evaluate(async()=>{
+        const req=indexedDB.open('chronicle_pitch_clubs')
+        const db=await new Promise((ok,fail)=>{req.onsuccess=()=>ok(req.result);req.onerror=fail})
+        try{
+          const read=db.transaction('timelines').objectStore('timelines').getAll()
+          const [save]=await new Promise((ok,fail)=>{read.onsuccess=()=>ok(read.result);read.onerror=fail})
+          const state=save.snapshot.simulation.state
+          const fixture=state.editions.filter(e=>e.competition==='ENG.FA').flatMap(e=>e.fixtures).find(f=>f.regeneration===2)
+          return fixture?.score.hg+' – '+fixture?.score.ag
+        }finally{db.close()}
+      })
+      assert.equal(persisted,regenerated)
+
       assert.deepEqual(errors,[])
       console.log(width,'PASS · live controls, league, cup, AET, penalties, edit, reload and stats parity')
     }catch(error){
