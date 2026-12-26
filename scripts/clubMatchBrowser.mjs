@@ -72,8 +72,12 @@ try{
       await click('Lineups',centre);await centre.getByText('Lineups & player events').waitFor()
       await click('All events',centre);assert(await centre.locator('[data-event]').count()>0)
       await click('Edit result',centre)
-      await p.getByLabel('Home goals',{exact:true}).fill('5')
-      await p.getByLabel('Away goals',{exact:true}).fill('1')
+      const homeGoals=p.getByLabel('Home goals',{exact:true}),awayGoals=p.getByLabel('Away goals',{exact:true})
+      // A simulated 5–1 is possible; edit to a distinct score so the test
+      // always tests a committed correction, not the intentional no-op path.
+      const editedHome=await homeGoals.inputValue()==='5'&&await awayGoals.inputValue()==='1'?'6':'5'
+      await homeGoals.fill(editedHome)
+      await awayGoals.fill('1')
       await click('Save score');await saved(5)
       await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
       const totals=p.getByRole('table',{name:'Simulated team statistics'})
@@ -95,7 +99,7 @@ try{
       await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
       await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(7);await checkPolicy(true)
       await matches('ENG.1');await filter('edits');await open()
-      assert.equal(await centre.locator('.scores strong').innerText(),'5 – 1')
+      assert.equal(await centre.locator('.scores strong').innerText(),`${editedHome} – 1`)
       await stats(centre);await click('Close',centre)
       await click('Stats',p.getByRole('navigation',{name:'Competition views'}))
       assert.equal(await totals.innerText(),edited)
