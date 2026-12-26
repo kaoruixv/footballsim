@@ -1,5 +1,13 @@
 # Current project status (short handoff)
 
+## Approved Elo v8 and full standings · 2026-12-26
+
+- Private candidate `codex/140-elo-v8-integrated`, verified payload `e57594c8c782bab2acb2d74b95599b48f5be9d0c`, based on release `bb6b6449`. Cherry-picked the v7 full-standings change and approved v8 payload `b3dca82a`; active release worktree untouched. Previous v6/v7 saves retain their policies and remain playable.
+- All 4,152 club IDs / 8,304 rating cells imported from the owner-reviewed proposal (SHA-256 pinned by importer), 49 exact club exceptions and 14 specific overrides in [ELO-V8-EXCEPTIONS.json](ELO-V8-EXCEPTIONS.json). Versus v7: 1,368 clubs / 1,700 cells changed. User's owner-input ratings retained for excluded clubs; no historical data altered. Iceland individual proposals retained, no blanket change (July top-tier mean 1331 vs Finland 1329.7, Belarus ~1319, Slovakia 1378.5).
+- Explicit choice where owner requested ambiguous/magnitude-only corrections: Chelsea Jan 1870 (assumed 1854 was too low), Dukla Praha +25 both dates instead of Zlin nerf, Leicester Jul 1568, Yeovil +20 both relative to owner values, Hansa +25 both, narrower adjustments for Atlético/Lens/Bastia/Hoffenheim. Coventry Jan 1709/Jul 1760; Man Utd Jul 1840; Tottenham Jul 1853; Palace 1800/1730; Ipswich/Hull Jul 1700/1685.
+- PASS integrated build/package, clubEloV8 (all cells, exact exceptions, previous policies, both starts and saved continuation), prior v7 balance, provisional guards, match dynamics and QA receipt regression. Source branch also passed reserve/scoring-save/UI. Logs `/tmp/fs-v8-int-*.log` and `/tmp/fs-v8-*.log`.
+- BLOCKED: new `elo-v8-selective` full-pyramid regression reached July 2026 from Jan start then failed `No compatible date within qualifying window UEFA.el/2026-27/PO::2:774e170cd2d513145bf5:da00341249a5e0f02b21` (Ludogorets vs Bryne). Do not weaken qualifying-date constraints; reproduce and fix scheduling in integration. Earlier source branch based on b25 had played-match advancement invalidation; newer base removed that initial failure. Full 63-gate release QA not run. No push, merge to main or deployment.
+
 ## Club match dynamics · v5
 
 - Local `codex/club-match-dynamics` from `189f96b0`, verified code `004b2af57c89b768ddda887232461f96a4a35bdf`. Automatic and managed teams share the lineup and tactics model. Team styles are simulated. Morale, workload and scoped suspensions replay in fixture order. Explicitly simulated games retain their kickoff history. New club saves opt into v5. Older timelines keep their pinned policy.
