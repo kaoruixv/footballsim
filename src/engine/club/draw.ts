@@ -66,7 +66,7 @@ function cycles(edges: Edge[]) {
   return result
 }
 
-function layout(conference: boolean) {
+function layout(conference: boolean, cycleOrder=[0,1,2,3,4,5,6,7,8]) {
   const rounds: Edge[][] = Array.from({length:conference ? 6 : 8},()=>[])
   if (conference) {
     // One matching within each pot, then the five perfect matchings of K6.
@@ -87,7 +87,7 @@ function layout(conference: boolean) {
     // cross edges at 0 and 8 to cover the two odd-cycle byes.
     for (const a of [0,18]) {
       const b = a+9
-      for (let i=0;i<8;i++) for (const p of [a,b]) rounds[i%2].push([p+i,p+i+1])
+      for (let i=0;i<8;i++) for (const p of [a,b]) rounds[i%2].push([p+cycleOrder[i],p+cycleOrder[i+1]])
       rounds[0].push([a+8,b+8])
       rounds[1].push([a,b])
       const rest: Edge[] = [[a+8,a],[b+8,b]]
@@ -105,15 +105,17 @@ function layout(conference: boolean) {
   return rounds
 }
 const layouts = [layout(false), layout(true)]
+// With concentrated associations, adjacent slots sharing cross-pot opponents
+// can prevent a legal draw. A stride of three modulo eight changes adjacency
+// within each pot but keeps the bye slots (0 and 8) and the cycle orientation.
+const staggered = layout(false,[0,3,6,1,4,7,2,5,8])
 
 // Permute only within pots. Every candidate already satisfies all matchday,
 // opponent and venue counts. Minimise country conflicts with seeded restarts.
 export function phaseDraw(ordered: string[], clubs: Record<string,Club>, conference: boolean, seed: number, key: string, banned?:[string,string][]) {
   const clash=conflicts(banned??[])
   check(unique(ordered).length === 36, 'Expected 36 league-phase clubs')
-  const rounds = layouts[Number(conference)], size = conference ? 6 : 9
-  const neighbours: number[][] = ordered.map(()=>[])
-  for (const [a,b] of rounds.flat()) { neighbours[a].push(b); neighbours[b].push(a) }
+  const size = conference ? 6 : 9
   const pots = Array.from({length:36/size},(_,i)=>ordered.slice(i*size,(i+1)*size))
   // Every club from X needs two opponents in EACH pot (one in CO).
   // Each non-X club can supply at most two such games. If this capacity
@@ -139,49 +141,60 @@ export function phaseDraw(ordered: string[], clubs: Record<string,Club>, confere
       adjusted=true
     }
   }
-  const random = randomFor(seed,key+'/swap')
-  let best = ordered, penalty = Infinity
-  for (let attempt=0;attempt<80 && penalty;attempt++) {
-    const field = pots.flatMap((p,i)=>shuffle(p,seed,key+'/'+attempt+'/'+i))
-    const hosts = field.map(id=>country(clubs[id]))
-    function cost(i:number) {
-      const seen = new Map<string,number>()
-      let n = 0
-      for (const j of neighbours[i]) {
-        const h = hosts[j]
-        if (clash(hosts[i],h)) n+=4
-        const count = (seen.get(h) ?? 0)+1
-        seen.set(h,count)
-        if (count>2) n++
+  function schedule(rounds:Edge[][]) {
+    const neighbours: number[][] = ordered.map(()=>[])
+    for (const [a,b] of rounds.flat()) { neighbours[a].push(b); neighbours[b].push(a) }
+    const random = randomFor(seed,key+'/swap')
+    let best = ordered, penalty = Infinity
+    for (let attempt=0;attempt<80 && penalty;attempt++) {
+      const field = pots.flatMap((p,i)=>shuffle(p,seed,key+'/'+attempt+'/'+i))
+      const hosts = field.map(id=>country(clubs[id]))
+      function cost(i:number) {
+        const seen = new Map<string,number>()
+        let n = 0
+        for (const j of neighbours[i]) {
+          const h = hosts[j]
+          if (clash(hosts[i],h)) n+=4
+          const count = (seen.get(h) ?? 0)+1
+          seen.set(h,count)
+          if (count>2) n++
+        }
+        return n
       }
-      return n
-    }
-    const costs = field.map((_,i)=>cost(i))
-    for (let step=0;step<160;step++) {
-      const total = costs.reduce((a,b)=>a+b,0)
-      if (total<penalty) { best=field.slice(); penalty=total }
-      if (!total || new Set(hosts).size===1) break
-      const bad = costs.flatMap((v,i)=>v?[i]:[])
-      let a = bad[Math.floor(random()*bad.length)]
-      if (random()<.55) a = neighbours[a][Math.floor(random()*neighbours[a].length)]
-      let b = a, delta = Infinity
-      const affected = (j:number)=>new Set([a,j,...neighbours[a],...neighbours[j]])
-      for (let j=a-a%size;j<a-a%size+size;j++) {
-        if (hosts[a]===hosts[j]) continue
-        ;[hosts[a],hosts[j]]=[hosts[j],hosts[a]]
-        let diff=0
-        for (const v of affected(j)) diff+=cost(v)-costs[v]
-        ;[hosts[a],hosts[j]]=[hosts[j],hosts[a]]
-        if (diff<delta || (diff===delta && random()<.5)) { b=j; delta=diff }
+      const costs = field.map((_,i)=>cost(i))
+      for (let step=0;step<160;step++) {
+        const total = costs.reduce((a,b)=>a+b,0)
+        if (total<penalty) { best=field.slice(); penalty=total }
+        if (!total || new Set(hosts).size===1) break
+        const bad = costs.flatMap((v,i)=>v?[i]:[])
+        let a = bad[Math.floor(random()*bad.length)]
+        if (random()<.55) a = neighbours[a][Math.floor(random()*neighbours[a].length)]
+        let b = a, delta = Infinity
+        const affected = (j:number)=>new Set([a,j,...neighbours[a],...neighbours[j]])
+        for (let j=a-a%size;j<a-a%size+size;j++) {
+          if (hosts[a]===hosts[j]) continue
+          ;[hosts[a],hosts[j]]=[hosts[j],hosts[a]]
+          let diff=0
+          for (const v of affected(j)) diff+=cost(v)-costs[v]
+          ;[hosts[a],hosts[j]]=[hosts[j],hosts[a]]
+          if (diff<delta || (diff===delta && random()<.5)) { b=j; delta=diff }
+        }
+        if (delta>0 && random()>.08) continue
+        ;[hosts[a],hosts[b]]=[hosts[b],hosts[a]]
+        ;[field[a],field[b]]=[field[b],field[a]]
+        for (const v of affected(b)) costs[v]=cost(v)
       }
-      if (delta>0 && random()>.08) continue
-      ;[hosts[a],hosts[b]]=[hosts[b],hosts[a]]
-      ;[field[a],field[b]]=[field[b],field[a]]
-      for (const v of affected(b)) costs[v]=cost(v)
     }
+    const games: Pairing[][] = shuffle(rounds,seed,key+'/dates').map(r=>r.map(([a,b])=>({home:best[a],away:best[b]})))
+    return {games,penalty}
   }
-  const games: Pairing[][] = shuffle(rounds,seed,key+'/dates').map(r=>r.map(([a,b])=>({home:best[a],away:best[b]})))
-  if(banned) check(!games.flat().some(g=>clash(country(clubs[g.home]),country(clubs[g.away]))),
-    'Unresolved association conflict in '+key)
-  return { games, pots, penalty, adjusted }
+
+  const blocked=(games:Pairing[][])=>games.some(round=>
+    round.some(({home,away})=>clash(country(clubs[home]),country(clubs[away]))))
+  let draw=schedule(layouts[Number(conference)])
+  // Retry only a prohibited pairing that would otherwise abort the season.
+  // Previously successful projections keep their original matches and dates.
+  if(banned && !conference && blocked(draw.games))draw=schedule(staggered)
+  if(banned)check(!blocked(draw.games),'Unresolved association conflict in '+key)
+  return {...draw,pots,adjusted}
 }

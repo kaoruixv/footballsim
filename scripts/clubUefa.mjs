@@ -49,6 +49,41 @@ function audit(editions) {
 }
 
 try {
+  // The July UEFA-only projection with seed 731 used to stop in 2033–34.
+  // IDs within a single association are interchangeable for these restrictions.
+  const {phaseDraw,barredPairs}=await server.ssrLoadModule('/src/engine/club/draw.ts')
+  const field=[
+    'ENG','ESP','GER','ESP','GER','ESP','ENG','GER','GER',
+    'ESP','ENG','UKR','ITA','CRO','GER','FRA','GER','CZE',
+    'BEL','POR','POR','GRE','ENG','ESP','DEN','ITA','IRL',
+    'TUR','FRA','ITA','FRA','ITA','SUI','NED','DEN','POL',
+  ]
+  const roster=Object.fromEntries(field.map((association,i)=>['club-'+i,{association}]))
+  const ids=Object.keys(roster)
+  const drawLeague=()=>phaseDraw(ids,roster,false,731,'UEFA.cl/2033-34',barredPairs)
+  const league=drawLeague()
+  assert.deepEqual(drawLeague(),league)
+  assert.equal(league.games.length,8)
+  assert.deepEqual(league.pots.flat().sort(),[...ids].sort())
+  const opponents=new Map(ids.map(id=>[id,[]]))
+  for(const round of league.games){
+    assert.deepEqual(round.flatMap(g=>[g.home,g.away]).sort(),[...ids].sort())
+    for(const {home,away} of round){
+      const a=roster[home].association,b=roster[away].association
+      assert.notEqual(a,b)
+      assert(!barredPairs.some(pair=>pair.includes(a)&&pair.includes(b)))
+      opponents.get(home).push(away)
+      opponents.get(away).push(home)
+    }
+  }
+  const games=league.games.flat()
+  for(const [id,rivals] of opponents){
+    assert.equal(new Set(rivals).size,8)
+    for(const pot of league.pots){
+      assert.equal(rivals.filter(other=>pot.includes(other)).length,2)
+      assert.equal(games.filter(g=>g.home===id&&pot.includes(g.away)).length,1)
+    }
+  }
   const {create,apply,current,clubEngine,uefaCoefficients}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {seasonScores,rolling,placeBonus,clubRanks}=await server.ssrLoadModule('/src/engine/club/coefficients.ts')
   const {januaryOpening,startingHistory}=await server.ssrLoadModule('/src/engine/club/uefaHistory.ts')
