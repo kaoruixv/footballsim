@@ -33,6 +33,8 @@ The 237/239 candidates use the existing [seeded weights](R3-CONTRACTS.md), with 
 
 ## Armenia and Greece
 
+[Selective-v9](R3-GAMMA.md) supersedes the v8 Greek contraction and missing Gamma Ethniki replacements below.
+
 - The [FFA winter field](https://t.me/FootballFederationofArmenia/4112) establishes participation. Follow the [reported Armenian rules](https://sportaran.com/en/post/utverzhden-novyj-reglament-armyanskoj-premer-ligi-202627-chto-izmenitsya-v-sezone/) provisionally. January expands the top division by two eligible places. From 2026/27 use 12 clubs playing three times and 14 playing twice. Highest eligible up, next eligible in a neutral single game with extra time and penalties against the second-lowest relegation candidate. BKMA is exempt from both relegation and the playoff without changing the standings.
 - The [SL2 decision](https://www.sl2.gr/eidiseis/apofaseis-synedriasis-dioikitikoy-symboylioy-15-7-2026-0) ends the split. [ERT](https://www.ertsports.gr/podosfairo/super-league-2/xoris-playoffs-kai-playouts-i-nea-sezon-sti-super-league-2-anevainoun-dyo-ypovivazontai-tesseris-omades/) reports two up and four down. January retains both opening groups, then models only the net contraction of two per group. From 2026/27 project the first two eligible clubs from a unified 16-team double round robin. Resolve a remaining tie at the last promotion place by neutral decider or pool. Record the bottom four without simulating unknown Gamma Ethniki replacements. The 14-team top division keeps its three groups.
 - Both promotion routes assume licences unless excluded. Replace projections when the FFA professional regulations and the SL2 proclamation become available.
