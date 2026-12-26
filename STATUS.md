@@ -76,3 +76,8 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 - Integrated QA defaults to resume: exact checkout, toolchain, test settings and dist SHA-256 receipt; reuses copied passed logs with provenance only, reruns failed/missing gates. Same worktree lock, isolated screenshots, --fresh override. Old receipts lack metadata, so the first new gate is a clean run. All 32 named gates must pass before authorized deployment.
 - PASS: production build, public package, receipt regression (newer failure, hash/config mismatch, interrupted run), actual artifact identity/verify, JS/shell syntax and git diff check. Port regression locally blocked by localhost EPERM before assertions (/tmp/footballsim-qa-port.log). Host browser QA pending. Nothing pushed or deployed.
 - Next: cd to work/qa-resumable and run bash scripts/clubIntegratedBrowserQa.sh; repeat same command to resume, or add --deploy after explicit release approval.
+
+## 1.4 R2 opening fixtures · local, partial
+- Branch codex/140-fixtures, shared 1.3.1 base cca00f31 → implementation 343500dc. [Coverage, sources, QA and contracts](R2-FIXTURES.md).
+- Added 4,430 dated slots across both starts, one postponed pairing and one awarded result. Retained 15,617 results. Direct legacy comparison, both opening cutoffs, multi-season domestic and linked UEFA regressions, SSR UI, season, catalogue, historical checks, build and package passed.
+- Remaining work includes league and cup schedules outside the coverage table, individual dates for provisional rounds and integrated browser QA. No push, merge or deployment.
