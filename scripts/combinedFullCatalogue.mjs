@@ -6,7 +6,7 @@ try {
   const {hasFormat,seasonBackground}=await server.ssrLoadModule('/src/club/bridge.ts');
   const {generatedEntries}=await server.ssrLoadModule('/src/club/database.ts');
   const {combinedCompetition}=await server.ssrLoadModule('/src/club/contract.ts');
-  for(const [start,expected,playable] of [['2026-01-01',302,293],['2026-07-01',246,238]]){
+  for(const [start,expected,playable] of [['2026-01-01',302,302],['2026-07-01',246,243]]){
     const {competitions}=JSON.parse(readFileSync('club-data/c0-18/'+start+'/index.json'));
     const all=[...competitions,...generatedEntries(start)];
     assert.equal(all.length,expected);

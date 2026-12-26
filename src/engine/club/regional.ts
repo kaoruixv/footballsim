@@ -1,3 +1,4 @@
+import {federationDraw} from './federationDraw'
 import { standings } from './formats'
 import { day, editionKey, warning, type Calendar } from './calendar'
 import { shuffle } from './match'
@@ -6,7 +7,7 @@ import type { Edition, LeagueRule, Row } from './types'
 // Run a shared playoff only when every required table is present. Store the
 // ties on one edition, but attach each movement to the club's own division.
 export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<string,LeagueRule>,
-  eligible:(e:Edition,id:string)=>boolean) {
+  eligible:(e:Edition,id:string)=>boolean,upper:Edition,bottom:string[]) {
   const groups=feeders.filter(e=>rules[e.competition].promotion?.combined)
   if (!groups.length) return true
   const e=groups[0], route=rules[e.competition].promotion!
@@ -30,6 +31,12 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
     const result=cal.tie(e,stage,home.club,away.club,date(offset),legs,false,stage+'-'+a.club,date(offset+6),
       false,rule==='open'?undefined:a.club,rule==='single'||rule==='seed')
     return result && (result.winner===a.club?a:b)
+  }
+  if(mode&&!['runners','regionalTie','cross','bestEight','national'].includes(mode))
+    return federationDraw(cal,mode,groups,upper,bottom,eligible,start)
+  if(mode==='regionalTie'&&rows.some(g=>!g.length)){
+    warning(e,'Shared tie requires an eligible club in each region.')
+    return true
   }
   if (mode==='runners') {
     const first=cal.tie(e,'regional-challenge',rows[0][1].club,rows[1][1].club,start,1,true)
@@ -99,6 +106,14 @@ export function interzone(cal:Calendar,leagues:Map<string,Edition>,rules:Record<
       continue
     }
     if (code>link) continue
+    if(code==='KAZ.3.ne'){
+      const date=day([e,other].flatMap(g=>g.fixtures.map(f=>f.date)).sort().at(-1)!,5)
+      const final=cal.tie(e,'national-final',e.champion!,other.champion!,date,1,true)
+      e.complete=other.complete=!!final
+      e.poolWinner=final?.winner
+      warning(other,'The championship final appears in '+code+'.')
+      continue
+    }
     const [a,b]=[e,other].map(g=>g.table!.slice(0,2).map(r=>r.club))
     const field=[...a,...b]
     const carried=[...e.fixtures,...other.fixtures].filter(f=>field.includes(f.home)&&field.includes(f.away))
@@ -128,7 +143,6 @@ export function englishPyramid(cal:Calendar, leagues:Map<string,Edition>, fields
       continue
     }
     const moves:{club:string;source:Edition;kind:'promotion'|'relegation'}[]=[]
-    const slots:Edition[]=[]
     let pending=false
     for(const e of lower) {
       const policy=cal.regulation(e.competition,e.season)
@@ -144,17 +158,23 @@ export function englishPyramid(cal:Calendar, leagues:Map<string,Edition>, fields
       const winner=finalists && cal.tie(e,'promotion-final',finalists[0],finalists[1],day(start,7))?.winner
       if(!winner) { pending=true; e.complete=false; continue }
       e.promoted=[champion,winner]
-      for(const club of e.promoted) { moves.push({club,source:e,kind:'promotion'}); slots.push(e) }
+      for(const club of e.promoted) { moves.push({club,source:e,kind:'promotion'}) }
     }
     if(pending) continue
     for(const e of upper) {
       const forced=cal.regulation(e.competition,e.season)?.forceDown??[]
       const bottom=e.table!.slice().reverse().sort((a,b)=>Number(forced.includes(b.club))-Number(forced.includes(a.club)))
-      for(const {club} of bottom.slice(0,4)) { moves.push({club,source:e,kind:'relegation'}); slots.push(e) }
+      for(const {club} of bottom.slice(0,4)) { moves.push({club,source:e,kind:'relegation'}) }
     }
+    allocateRegions(cal,fields,upper,lower,moves,/^ENG\.[678]\./)
+  }
+}
+
+export function allocateRegions(cal:Calendar,fields:Map<string,string[]>,upper:Edition[],lower:Edition[],
+  moves:{club:string;source:Edition;kind:'promotion'|'relegation'}[],originalGroup:RegExp,slots=moves.map(m=>m.source)){
     const region=(club:string)=>cal.input.options.regions?.[club]
     const original=new Map<string,string>()
-    for(const p of cal.input.packs) if(/^ENG\.[678]\./.test(p.competition))
+    for(const p of cal.input.packs) if(originalGroup.test(p.competition))
       for(const id of Object.keys(p.clubs)) original.set(id,p.competition)
     const priority=(club:string)=>region(club)?2:original.has(club)?1:0
     moves.sort((a,b)=>priority(b.club)-priority(a.club))
@@ -170,7 +190,6 @@ export function englishPyramid(cal:Calendar, leagues:Map<string,Edition>, fields
       fields.get(target)!.push(club)
       source.movements.push({club,kind,target})
     }
-  }
 }
 
 // LFF 3. līga §3.3. Zone tables remain independent. The central edition

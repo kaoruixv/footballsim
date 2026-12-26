@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
  const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')
- const {reserveTeam,reserveOwner,reserveLevel,reserveTierAllowed,reserveMinimumTier}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
+ const {knownParentName,reserveTeam,reserveOwner,reserveLevel,reserveTierAllowed,reserveMinimumTier}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
  const rows=[]
  for(const date of ['2026-01-01','2026-07-01']){
   const root=new URL('../club-data/c0-18/'+date+'/',import.meta.url)
@@ -16,7 +16,7 @@ try{
   for(const association of associations){
    const leagues=packs.filter(p=>p.competition.startsWith(association+'.'))
    if(!leagues.length){rows.push({date,association,league:null,teams:[]});continue}
-   const options={domesticVersion:7,eloPolicy:'half-year-v6',reserve:reserves.filter(c=>c.association===association)}
+   const options={domesticPolicy:'selective-v2',domesticVersion:7,eloPolicy:'half-year-v6',reserve:reserves.filter(c=>c.association===association)}
    const cal=new Calendar({start:date,seed:1,packs:leagues,settings:{},options,date,played:[],edits:{}})
    const fields=new Map(leagues.map(p=>[p.competition,Object.keys(p.clubs)]))
    for(const p of leagues){
@@ -32,7 +32,7 @@ try{
       const min=reserveMinimumTier(cal,c.id,fields)
       if(min!==undefined)assert(min>=level)
      }
-     return {name:c.name,level,owner:owner?cal.clubs[owner].name:null}
+     return {name:c.name,level,owner:owner?cal.clubs[owner].name:knownParentName(c,options)??null,...(owner?{}:{parentAbsent:true})}
     })
     rows.push({date,association,league:p.competition,teams})
    }

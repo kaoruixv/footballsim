@@ -9,6 +9,7 @@ import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
 import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
+import {multiExchange} from './multiExchange'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string) {
@@ -27,7 +28,7 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
       })))
       if(games.some(g=>!g.score)) return false
       ranked=standings(ids,games,{},rule,cal.input.seed,e.competition+e.season)
-      if(cal.input.options.domesticPolicy==='selective-v1')rememberTable(e,'title-pool',ranked)
+      if(cal.input.options.domesticPolicy?.startsWith('selective-'))rememberTable(e,'title-pool',ranked)
       decider=day(date,rounds.length*3)
     }
     for(let i=0;i<ranked.length;) {
@@ -171,6 +172,37 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     return true
   }
   const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to,fields))
+  if(cal.input.options.domesticPolicy==='selective-v2'){
+    if(route.combined){e.promoted=[];return true}
+    if(e.competition==='FRO.3'){
+      e.promoted=ids.slice(0,1)
+      const second=e.table!.find(r=>r.club===ids[1])
+      if(second&&second.rank<=3)e.promoted.push(second.club)
+      else if(second&&second.rank<=8)e.challenger=second.club
+      return true
+    }
+    if(e.competition.startsWith('ALB.3.')||e.competition==='ALB.2'&&route.expansion){
+      e.promoted=ids.slice(0,n)
+      if(ids.length<n+4){warning(e,'Insufficient eligible playoff entrants.');return true}
+      const field=ids.slice(n,n+4)
+      const preference=e.competition.startsWith('ALB.3.')
+      const finalists=[0,1].map(i=>cal.tie(e,'promotion-SF',field[i],field[3-i],date,1,false,
+        'promotion-SF.'+i,undefined,false,preference?field[i]:undefined,preference)?.winner)
+      if(!finalists[0]||!finalists[1])return false
+      const final=cal.tie(e,'promotion-final',finalists[0],finalists[1],day(date,6),1,true)
+      if(!final)return false
+      if(e.competition==='ALB.2'){
+        e.promoted.push(final.winner)
+        e.challenger=final.loser
+      }else e.challenger=final.winner
+      return true
+    }
+    if(ids.length<n&&!route.playoff&&!route.ladder){
+      e.promoted=ids
+      warning(e,'No further eligible entrants. Unfilled places remain with incumbents.')
+      return true
+    }
+  }
   check(Number.isInteger(n) && n >= 0 && n <= ids.length, 'Invalid promotion places')
   e.promoted = ids.slice(0, n)
   if ((rule.provisional && !cal.input.settings[route.to]) || route.includeIncumbent) return true
@@ -232,6 +264,12 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   if(cal.c45) ordered.sort(([a],[b])=>Number(a.split('.')[1])-Number(b.split('.')[1]))
   for (const [target, feeders] of ordered) {
     const upper = leagues.get(target)!
+    const revised=cal.input.options.domesticPolicy==='selective-v2'
+    if(revised&&feeders.some(g=>rules[g.competition].promotion?.combined)){
+      const expected=Object.keys(rules).filter(code=>rules[code].promotion?.to===target)
+      if(expected.length!==feeders.length)continue
+      feeders.sort((a,b)=>a.competition.localeCompare(b.competition))
+    }
     const feeder=feeders[0]
     // A reserve's parent can still be relegated from the upper divisions.
     // Do not play the regional promotion route before those tables close.
@@ -290,13 +328,14 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
     }
     const bottom = upper.table!.map(r => r.club).reverse()
+      .filter(id=>!revised||fields.get(target)!.includes(id))
     if (modern) {
       const allowed=(g:Edition,id:string)=>promotable(cal,g,id,target,reserveRulesEnabled(cal.input.options)?fields:undefined)
       for (const g of feeders) if (rules[g.competition].promotion!.combined) {
         const n=rules[g.competition].promotion!.automatic
         g.promoted=g.table!.filter(r=>allowed(g,r.club)).slice(0,n).map(r=>r.club)
       }
-      if (!regionalPlayoffs(cal,feeders,rules,allowed)) {
+      if (!regionalPlayoffs(cal,feeders,rules,allowed,upper,bottom)) {
         for (const g of feeders) if (rules[g.competition].promotion!.combined) g.complete=false
         continue
       }
@@ -326,6 +365,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
       }
     }
+    if(revised&&target==='ALB.2'&&year<=2026)feeders.sort((a,b)=>b.competition.localeCompare(a.competition))
     const vacancies=(e:Edition)=>e.promoted!.length-(rules[e.competition].promotion!.expansion??0)
     let automatic = 0, contested = feeders.reduce((n,e)=>n+vacancies(e),0)
     if (modern && feeders.length>1) {
@@ -365,11 +405,12 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           }
           continue
         }
+        if(revised&&!challenger){warning(e,'No eligible survival challenger.');continue}
         check(incumbent && challenger, 'Missing survival entrant')
         const summer = rule.calendar === 'summer'
         const last = (division: Edition) => division.fixtures.reduce((d, f) =>
           d > f.date || (division === upper && !['league', 'title', 'relegation'].includes(f.stage) && !f.stage.startsWith('split-')) ? d : f.date, '')
-        const date = rule.provisional || route.ladder || route.playoff ? day([last(e), last(upper)].sort()[1], 5)
+        const date = rule.provisional || route.ladder || route.playoff ? day([last(e),last(upper),...(revised&&route.combined?feeders.map(last):[])].sort().at(-1)!, 5)
           : summer ? year + '-11-13' : (year + 1) + '-05-13'
         let winner: string | undefined
         if(czech) {
@@ -408,6 +449,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
     }
   }
+  if(cal.input.options.domesticPolicy==='selective-v2')multiExchange(cal,leagues,fields,sizes)
   if(cal.c45) englishPyramid(cal,leagues,fields)
   if(reserveRulesEnabled(cal.input.options)) {
     dutchReserveExchange(cal,leagues,fields,sizes)

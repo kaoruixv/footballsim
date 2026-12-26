@@ -41,6 +41,12 @@ export function leaguePhases(e:Edition){
       return group('Group '+(i+1),rows,s=>s===key||s.startsWith(key+'-'))
     }))
   }
+  if(stages.has('retention')){
+    const pools=[]
+    if(stages.has('final-pool'))pools.push(group('Promotion',e.finalPool??[],s=>s==='final-pool'))
+    pools.push(group('Relegation',tables.retention??[],s=>s==='retention'))
+    push('Second phase',pools)
+  }
   // Parallel deciders share a phase. Its identity must stay stable when
   // playing one side of a draw independently or changing a return leg.
   if(rounds.length&&stages.size){

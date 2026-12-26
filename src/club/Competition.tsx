@@ -168,7 +168,7 @@ export function Competition({modes,national,timelineId,timeline:t,openNational,c
 function Table({edition:e,preview=false,openClub,limit,pack,packs=[],state,coefficients}:{edition:Edition;preview?:boolean;openClub?:(id:string)=>void;limit?:number;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
   const phases=useMemo(()=>{
-    if(!state||!pack?.tier||limit||state.options.domesticPolicy!=='selective-v1')return []
+    if(!state||!pack?.tier||limit||!state.options.domesticPolicy?.startsWith('selective-'))return []
     const edition=state.editions.find(g=>g.competition===e.competition&&g.season===e.season)
     if(!edition)return []
     const {completedRounds,current}=leaguePhases(edition)
