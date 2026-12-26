@@ -144,11 +144,11 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,ITA,ITA.4.h,18,database-only,league,,ITA.3,regional,9,0,0,0,0,yes
 2026-01-01,ITA,ITA.4.i,18,database-only,league,,ITA.3,regional,9,0,0,0,0,yes
 2026-01-01,KAZ,KAZ.1,16,background,league,,top,,1,0,0,0,0,yes
-2026-01-01,KAZ,KAZ.2,14,database-only,league,,KAZ.1,,1,6,0,0,0,yes
-2026-01-01,KAZ,KAZ.3.ne,10,database-only,league,,closed,KAZ.3.sw,2,8,0,0,0,yes
-2026-01-01,KAZ,KAZ.3.sw,9,database-only,league,,closed,KAZ.3.ne,2,6,0,0,0,yes
+2026-01-01,KAZ,KAZ.2,14,background,tie,,KAZ.1,,1,6,0,0,0,yes
+2026-01-01,KAZ,KAZ.3.ne,10,background,league,,KAZ.2,champions,2,8,0,0,8,yes
+2026-01-01,KAZ,KAZ.3.sw,9,background,league,,KAZ.2,champions,2,6,0,0,6,yes
 2026-01-01,KOS,KOS.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-01-01,KOS,KOS.2,18,database-only,league,,KOS.1,,1,0,0,0,0,yes
+2026-01-01,KOS,KOS.2,18,background,league,,KOS.1,,1,0,0,0,0,yes
 2026-01-01,KOS,KOS.3,18,database-only,league,,KOS.2,,1,0,0,0,0,yes
 2026-01-01,LIE,Swiss pyramid,0,cup only,none,,LIE.Cup,,,0,0,0,0,
 2026-01-01,LTU,LTU.1,10,background,league,,top,,1,0,0,0,0,yes
@@ -328,7 +328,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,6,0,0,6,yes
 2026-07-01,GIB,GIB.1,11,background,split 6/5,full,top,,1,0,0,0,0,yes
 2026-07-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,0,yes
-2026-07-01,GRE,GRE.2,16,database-only,league,,closed,,1,3,0,0,0,yes
+2026-07-01,GRE,GRE.2,16,background,league,,GRE.1,champions,1,3,0,0,0,yes
 2026-07-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,0,yes
 2026-07-01,IRL,IRL.1,10,background,league,,top,,1,0,0,0,0,yes
@@ -343,11 +343,11 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,ITA,ITA.3.b,20,database-only,league,,ITA.2,national,3,1,0,0,1,yes
 2026-07-01,ITA,ITA.3.c,20,database-only,league,,ITA.2,national,3,1,0,0,1,yes
 2026-07-01,KAZ,KAZ.1,16,background,league,,top,,1,0,0,0,0,yes
-2026-07-01,KAZ,KAZ.2,14,database-only,league,,KAZ.1,,1,6,0,0,0,yes
-2026-07-01,KAZ,KAZ.3.ne,10,database-only,league,,closed,KAZ.3.sw,2,8,0,0,0,yes
-2026-07-01,KAZ,KAZ.3.sw,9,database-only,league,,closed,KAZ.3.ne,2,6,0,0,0,yes
+2026-07-01,KAZ,KAZ.2,14,background,tie,,KAZ.1,,1,6,0,0,0,yes
+2026-07-01,KAZ,KAZ.3.ne,10,background,league,,KAZ.2,champions,2,8,0,0,8,yes
+2026-07-01,KAZ,KAZ.3.sw,9,background,league,,KAZ.2,champions,2,6,0,0,6,yes
 2026-07-01,KOS,KOS.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-07-01,KOS,KOS.2,18,records only,records only,,records only,,1,0,0,0,0,
+2026-07-01,KOS,KOS.2,18,background,league,,KOS.1,,1,0,0,0,0,yes
 2026-07-01,LIE,Swiss pyramid,0,cup only,none,,LIE.Cup,,,0,0,0,0,
 2026-07-01,LTU,LTU.1,10,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,LTU,LTU.2,16,database-only,league,,LTU.1,,1,5,0,0,0,yes
@@ -400,9 +400,9 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,SCO,SCO.2,10,database-only,league,,SCO.1,,1,0,0,0,0,yes
 2026-07-01,SCO,SCO.3,10,database-only,league,,SCO.2,,1,0,0,0,0,yes
 2026-07-01,SCO,SCO.4,10,database-only,league,,SCO.3,,1,0,0,0,0,yes
-2026-07-01,SCO,SCO.5.highland,18,database-only,league,,closed,regional,3,0,0,0,0,yes
-2026-07-01,SCO,SCO.5.lowland-east,16,database-only,league,,closed,regional,3,0,0,0,0,yes
-2026-07-01,SCO,SCO.5.lowland-west,17,database-only,league,,closed,regional,3,1,0,0,0,yes
+2026-07-01,SCO,SCO.5.highland,18,database-only,league,,SCO.4,scotland,3,0,0,0,0,yes
+2026-07-01,SCO,SCO.5.lowland-east,16,database-only,league,,SCO.4,scotland,3,0,0,0,0,yes
+2026-07-01,SCO,SCO.5.lowland-west,17,database-only,league,,SCO.4,scotland,3,1,0,0,0,yes
 2026-07-01,SMR,SMR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,SRB,SRB.1,14,background,split 6/8,full,top,,1,0,0,0,0,yes
 2026-07-01,SRB,SRB.2,16,database-only,split 8/8,full,SRB.1,,1,0,0,0,0,yes

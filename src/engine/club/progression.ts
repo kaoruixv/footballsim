@@ -1,3 +1,4 @@
+import {federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength } from './match'
 import {rememberTable} from './phases'
@@ -79,9 +80,10 @@ export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: s
   if (rule.relegationTie) cuts.push(rows.length - rule.relegationTie)
   for (const cut of cuts) {
     const a = rows[cut - 1], b = rows[cut]
-    if (a.points !== b.points) continue
+    const kazakh=e.competition==='KAZ.2'&&cal.input.options.domesticPolicy==='selective-v3'
+    if (a.points !== b.points || kazakh&&rows[2]?.points===a.points) continue
     const result = cal.tie(e, cut === 1 ? 'title' : 'relegation', cut === 1 ? a.club : b.club, cut === 1 ? b.club : a.club, date, cut === 1 ? 1 : 2,
-      false, undefined, undefined, true)
+      kazakh, undefined, undefined, !kazakh)
     if (!result) return false
     if (result.winner === b.club) [rows[cut - 1], rows[cut]] = [b, a]
   }
@@ -172,7 +174,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     return true
   }
   const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to,fields))
-  if(cal.input.options.domesticPolicy==='selective-v2'){
+  if(federationPolicy(cal.input.options.domesticPolicy)){
     if(route.combined){e.promoted=[];return true}
     if(e.competition==='FRO.3'){
       e.promoted=ids.slice(0,1)
@@ -264,7 +266,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
   if(cal.c45) ordered.sort(([a],[b])=>Number(a.split('.')[1])-Number(b.split('.')[1]))
   for (const [target, feeders] of ordered) {
     const upper = leagues.get(target)!
-    const revised=cal.input.options.domesticPolicy==='selective-v2'
+    const revised=federationPolicy(cal.input.options.domesticPolicy)
     if(revised&&feeders.some(g=>rules[g.competition].promotion?.combined)){
       const expected=Object.keys(rules).filter(code=>rules[code].promotion?.to===target)
       if(expected.length!==feeders.length)continue
@@ -366,7 +368,19 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
     }
     if(revised&&target==='ALB.2'&&year<=2026)feeders.sort((a,b)=>b.competition.localeCompare(a.competition))
-    const vacancies=(e:Edition)=>e.promoted!.length-(rules[e.competition].promotion!.expansion??0)
+    // If an earlier compulsory demotion left the First League short,
+    // restore the field from the corresponding conference's next winner.
+    const refill=new Set<Edition>()
+    if(target==='KAZ.2'&&cal.input.options.domesticPolicy==='selective-v3'){
+      for(const g of feeders){
+        const code=g.competition
+        if(!g.promoted?.length||sizes.get(target)!>=rules[target].size!||sizes.get(code)!<=rules[code].size!)continue
+        refill.add(g)
+        sizes.set(target,sizes.get(target)!+1)
+        sizes.set(code,sizes.get(code)!-1)
+      }
+    }
+    const vacancies=(e:Edition)=>e.promoted!.length-(rules[e.competition].promotion!.expansion??0)-Number(refill.has(e))
     let automatic = 0, contested = feeders.reduce((n,e)=>n+vacancies(e),0)
     if (modern && feeders.length>1) {
       const slots=feeders.flatMap(g=>Array<string>(vacancies(g)).fill(g.competition))
@@ -441,7 +455,16 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         sizes.set(target,sizes.get(target)!+route.expansion)
         sizes.set(code,sizes.get(code)!-route.expansion)
       }
-      for (const [source, dest, clubs, kind] of [[code, target, up, 'promotion'], [target, code, down, 'relegation']] as const) {
+      let destination=code
+      if(route.combined==='scotland'&&feeders.length===3&&down.length){
+        const declared=cal.input.options.regions?.[down[0]]
+        if(declared&&feeders.some(g=>g.competition===declared)){
+          destination=declared
+          sizes.set(code,sizes.get(code)!-1)
+          sizes.set(destination,sizes.get(destination)!+1)
+        }else warning(upper,'Club 42 declaration unavailable. Relegation uses the vacated regional place.')
+      }
+      for (const [source, dest, clubs, kind] of [[code, target, up, 'promotion'], [target, destination, down, 'relegation']] as const) {
         const moving = new Set(clubs)
         fields.set(source, fields.get(source)!.filter(id => !moving.has(id)))
         fields.get(dest)!.push(...clubs)
@@ -449,10 +472,52 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       }
     }
   }
-  if(cal.input.options.domesticPolicy==='selective-v2')multiExchange(cal,leagues,fields,sizes)
+  if(federationPolicy(cal.input.options.domesticPolicy))multiExchange(cal,leagues,fields,sizes)
+  if(cal.input.options.domesticPolicy==='selective-v3'){
+    // Apply only the net contraction at an unmodelled boundary. Where
+    // KOS.3 is loaded the regular exchange already sends four down, two up.
+    for(const [code,destination,limit] of [['KOS.2','KOS.3',16],['KOS.3','KOS.4',year===2026?18:16]] as const){
+      const e=leagues.get(code)
+      if(!e?.complete||year<2026||year>2027||sizes.get(code)!<=limit)continue
+      // A database pool is open on day one. Its weighted order cannot
+      // settle a relegation before the parent league has finished.
+      if(code==='KOS.3'&&leagues.has('KOS.2')&&!leagues.get('KOS.2')!.complete)continue
+      if(code==='KOS.2'&&leagues.has('KOS.3')&&cal.input.settings[code]!=='database-only')continue
+      const count=sizes.get(code)!-limit
+      const out=e.table!.slice(-count).map(r=>r.club)
+      for(const club of out)e.movements.push({club,kind:'relegation',target:destination})
+      fields.set(code,fields.get(code)!.filter(id=>!out.includes(id)))
+      sizes.set(code,limit)
+      warning(e,'Only net relegations applied. The lower division has no recorded replacements.')
+    }
+  }
   if(cal.c45) englishPyramid(cal,leagues,fields)
   if(reserveRulesEnabled(cal.input.options)) {
     dutchReserveExchange(cal,leagues,fields,sizes)
+    if(cal.input.options.domesticPolicy==='selective-v3'){
+      // A parent dropping out of the top flight displaces its second
+      // team even if the ordinary exchange had too few vacant places.
+      for(const code of ['GRE.2','KAZ.2']){
+        const e=leagues.get(code)
+        if(!e?.complete||!leagues.get(code.slice(0,4)+'1')?.complete)continue
+        if(code==='KAZ.2'&&['KAZ.3.ne','KAZ.3.sw'].some(z=>leagues.has(z)&&!leagues.get(z)!.complete))continue
+        const ids=fields.get(code)!
+        for(const club of ids.filter(id=>reserveTeam(cal.clubs[id],cal.input.options)&&(reserveMinimumTier(cal,id,fields)??0)>2)){
+          const zones=['KAZ.3.ne','KAZ.3.sw'].filter(z=>fields.has(z))
+          const preferred=cal.input.options.regions?.[club]??cal.input.packs.find(p=>zones.includes(p.competition)&&p.clubs[club])?.competition
+          const target=code==='GRE.2'?'GRE.3':zones.find(z=>z===preferred)??
+            zones.sort((a,b)=>fields.get(a)!.length-fields.get(b)!.length)[0]??'KAZ.3'
+          e.movements.push({club,kind:'relegation',target})
+          ids.splice(ids.indexOf(club),1)
+          sizes.set(code,sizes.get(code)!-1)
+          if(fields.has(target)){
+            fields.get(target)!.push(club)
+            sizes.set(target,sizes.get(target)!+1)
+          }
+          warning(e,'Mandatory reserve demotion. No verified replacement for the vacancy.')
+        }
+      }
+    }
     // Oberliga is not in C0.18. Record the mandated real destination
     // and leave a vacancy rather than placing the reserve illegally in
     // Regionalliga or inventing a replacement club from an unknown tier.

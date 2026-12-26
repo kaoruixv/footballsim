@@ -22,6 +22,46 @@ export function federationDraw(cal:Calendar,mode:Promotion['combined'],groups:Ed
   const date=(offset:number)=>day(start,offset)
   const missing=()=>{warning(e,'Insufficient eligible clubs for the shared draw. Remaining places retained.');return true}
   const leaders=rows.map(r=>r[0]?.club)
+  if(mode==='champions'){
+    for(const g of groups){
+      if(g.competition==='GRE.2')warning(g,'Only the champion route is modelled. Additional places need the season proclamation.')
+      if(g.champion&&eligible(g,g.champion))promote(g.champion)
+      else warning(g,'No eligible champion. No verified pass-down to the runner-up.')
+    }
+    return true
+  }
+  if(mode==='scotland'&&groups.length===3){
+    // Annex 6 III(b). Draw league identities once, then rotate fixtures,
+    // even when a different club represents a league next year.
+    const entrants=shuffle(groups,cal.input.seed,'SCO.5/2026/allocation').flatMap(g=>{
+      const champion=g.table!.find(r=>r.club===g.champion)
+      return champion&&champion.played>=15&&eligible(g,champion.club)?[champion.club]:[]
+    })
+    if(!entrants.length)return missing()
+    if(entrants.length===1)challenge(entrants[0])
+    else if(entrants.length===2){
+      const [a,b]=draw(entrants,'eligible')
+      const result=cal.tie(e,'regional-final',a,b,start,2)
+      if(!result)return false
+      challenge(result.winner)
+    }else{
+      const rotation=(parseInt(e.season)-2026)%6
+      const [a,b,c]=entrants
+      const schedule=[[[a,b],[b,c],[c,a]],[[a,c],[b,a],[c,b]],
+        [[b,c],[c,a],[a,b]],[[b,a],[c,b],[a,c]],
+        [[c,a],[a,b],[b,c]],[[c,b],[a,c],[b,a]]][rotation]
+      const games=schedule.map(([home,away],i)=>cal.game(e,{
+        stage:'final-pool',round:i+1,date:date(5*i),deciding:true,directKicks:true,home,away
+      }))
+      e.finalPool=standings(entrants,games,{},{order:['headPoints','gd','gf'],shootoutBonus:true},
+        cal.input.seed,editionKey(e)+'/pyramid')
+      for(const g of groups.slice(1))warning(g,'The pyramid playoff table and fixtures appear in '+e.competition+'.')
+      if(games.some(f=>!f.score))return false
+      e.poolWinner=e.finalPool[0].club
+      challenge(e.poolWinner)
+    }
+    return true
+  }
   if(leaders.some(c=>!c))return missing()
   if(mode==='scotland'||mode==='estonia'){
     const entrants=mode==='scotland'?leaders:rows.map(g=>g[1]?.club)

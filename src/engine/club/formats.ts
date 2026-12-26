@@ -93,6 +93,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
       row.gd += diff
       row[diff > 0 ? 'won' : diff < 0 ? 'lost' : 'drawn']++
       row.points += points[diff > 0 ? 0 : diff < 0 ? 2 : 1]
+      if (rules.shootoutBonus && !diff && score!.kicks && (score!.kicks[0]>score!.kicks[1])===hosted) row.points++
       if (!hosted) { row.awayGoals += ag; row.awayWins += Number(diff > 0) }
     }
   }
@@ -117,7 +118,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
         g.score && g.counts && members.has(g.home) && members.has(g.away)) : []
       if (criterion.startsWith('head') && rules.headGames &&
         meetings.length < group.length * (group.length - 1) * rules.headGames / 2) return [group]
-      const mini = criterion.startsWith('head') ? standings([...members], meetings, {}, { points, order: [] }) : []
+      const mini = criterion.startsWith('head') ? standings([...members], meetings, {}, { points, order: [], shootoutBonus: rules.shootoutBonus }) : []
       const value = (row: Row) => {
         switch (criterion) {
           case 'headPoints': return mini.find(r => r.club === row.club)!.points

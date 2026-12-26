@@ -1,8 +1,10 @@
-import type {LeagueRule, Promotion, Start} from './types'
+import type {LeagueRule, Options, Promotion, Start} from './types'
+
+export const federationPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v2'||policy==='selective-v3'
 
 // Dated pack overlays. Keep the catalogue used by prior engines immutable.
 // See R3-FEDERATIONS.md for the sporting rules and licensing boundaries.
-export function federationRules(rules:Record<string,LeagueRule>,start:Start,year:number) {
+export function federationRules(rules:Record<string,LeagueRule>,start:Start,year:number,current=false) {
   const january=start==='2026-01-01'
   function add(code:string,size:number,format:Partial<LeagueRule>={}){
     const host=code.split('.')[0]
@@ -30,6 +32,27 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
   add('EST.5.nw',13,{closes:'10-25'})
   for(const [zone,n] of [['ne',10],['sw',9]] as const)
     add('KAZ.3.'+zone,n,{legs:3,interzone:zone==='ne'?'KAZ.3.sw':'KAZ.3.ne'})
+  if(current){
+    const order:LeagueRule['order']=['gd','won','gf','headPoints','headWins','headGd','headGoals','discipline']
+    Object.assign(rules['KAZ.2'],{order,championship:'tie'})
+    for(const zone of ['ne','sw']){
+      rules['KAZ.3.'+zone].order=order
+      link('KAZ.3.'+zone,'KAZ.2',0,{combined:'champions'})
+    }
+    if(year>=2026){
+      const ranking:LeagueRule['order']=['headPoints','headGd','gf','awayGoals','won','awayWins']
+      rules['KOS.1'].order=ranking
+      add('KOS.2',year===2026?18:16,{legs:2,order:ranking})
+      link('KOS.2','KOS.1',2,{challenge:true,challengeLegs:1})
+      if(january){
+        add('KOS.3',year<2028?18:16,{legs:2,order:ranking})
+        link('KOS.3','KOS.2',2,year===2026?{expansion:-2}:{})
+      }
+    }
+    // KAP art. 27 establishes the champion's right. Additional
+    // promotion places need the competition-specific proclamation.
+    if(!january)link('GRE.2','GRE.1',0,{combined:'champions'})
+  }
   for(const g of ['a','b']){
     if(january){
       add('ALB.4.'+g,year<=2026?9:g==='a'?7:8)
@@ -64,7 +87,7 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
     if(code.startsWith('HUN.3.'))link(code,'HUN.2',0,{combined:'hungary'})
     if(code.startsWith('SUI.4.'))link(code,'SUI.3',0,{combined:'swiss'})
     if(code.startsWith('POL.4.'))link(code,'POL.3',1,{combined:'poland'})
-    if(january&&code.startsWith('SCO.5.'))link(code,'SCO.4',0,{combined:'scotland'})
+    if((january||current)&&code.startsWith('SCO.5.'))link(code,'SCO.4',0,{combined:'scotland'})
   }
 
 }
