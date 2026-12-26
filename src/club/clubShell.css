@@ -26,7 +26,8 @@
 .club-match-centre .scores small{overflow-wrap:anywhere}
 .club-match-centre .feed-switch{position:static;overflow:auto;gap:14px;padding-inline:4px}
 .club-match-centre .feed-switch button:nth-child(3){display:block}
-.club-match-centre footer{flex-wrap:wrap}
+.club-match-actions{display:flex;flex:none;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--color-line)}
+.club-match-actions .fm-btn{min-height:40px}
 @media(max-width:1150px){.club-overview{grid-template-columns:minmax(0,1fr)}.club-overview-results{border-left:0;border-top:1px solid var(--color-line)}}
 @media(max-width:680px){
  .club-shell{display:block;padding-bottom:86px}

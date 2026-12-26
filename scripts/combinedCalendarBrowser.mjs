@@ -155,7 +155,7 @@ try {
       const national=page.getByLabel('National competition',{exact:true});
       await national.selectOption({label:'2026 FIFA World Cup · Complete'});
       await page.getByText(/^Champion ·/).waitFor();
-      assert.equal(await page.getByRole('button',{name:'Play match',exact:true}).count(),0);
+      assert.equal(await page.getByRole('button',{name:'Sim Match',exact:true}).count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await page.locator('.club-advance-options summary').click();
       await page.getByLabel('Advance to date',{exact:true}).fill('2027-04-01');

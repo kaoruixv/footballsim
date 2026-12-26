@@ -12,7 +12,6 @@ import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
 import {current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
-import {ScoreEditor} from './ScoreEditor';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {clubMatchStats} from '../engine/club/report';
 import {recentForm} from './recentForm';
@@ -23,7 +22,7 @@ import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, vi
 import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
-import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Settings} from './contract';
 import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls';
 import {CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
@@ -343,8 +342,9 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
 }
 
 export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
-  const [editing,setEditing]=useState('');
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
+  const [openingMode,setOpeningMode]=useState<'report'|'edit'|'watch'>('report');
+  const openMatch=(id:string,mode:'report'|'edit'|'watch'='report')=>{setOpeningMode(mode);setSelectedMatch(id)};
   const [filter,setFilter]=useState('all');
   const [limit,setLimit]=useState(40);
   const [team,setTeam]=useState('');
@@ -374,22 +374,27 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
       const editable=!!act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable);
       const canPlay=!!act&&playable&&f.counts&&!f.historicalUnknown&&!f.score&&!!f.date;
       return <div className="fm-card rounded-md border p-2" key={f.id}>
-        <ClubFixtureCard fixture={f} clubs={e.clubs} select={()=>setSelectedMatch(f.id)}/>
+        <ClubFixtureCard fixture={f} clubs={e.clubs} select={()=>openMatch(f.id)}/>
         {first&&f.score&&<p className="px-2 pt-1 text-xs text-muted">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
         {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted"><ClubLink club={e.clubs[f.drawWinner]}/> advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
         {f.score?.regulation&&<p className="px-2 pt-1 text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
         {f.winner&&<p className="px-2 pt-1 text-xs text-accent-ink">Tie winner · <ClubLink club={e.clubs[f.winner]}/></p>}
-        {editable&&(editing===f.id?<ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act!({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
-          <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>{f.score?'Edit result':'Enter result'}</button>)}
-        {canPlay&&(blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act!({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>)}
+        {(editable||canPlay)&&<div className="mt-2 flex flex-wrap gap-2">
+          {editable&&<button className="fm-btn" disabled={busy} onClick={()=>openMatch(f.id,'edit')}>{f.score?'Edit result':'Enter result'}</button>}
+          {canPlay&&(blocked?<p className="text-xs text-muted">Simulate the first leg before the return match.</p>:<>
+            {state&&<button className="fm-btn fm-btn-primary" disabled={busy} onClick={()=>{openMatch(f.id,'watch');act!({type:'simulate',competition:e.competition,match:f.id})}}>Watch Match</button>}
+            <button className="fm-btn" disabled={busy} onClick={()=>act!({type:'simulate',competition:e.competition,match:f.id})}>Sim Match</button>
+          </>)}
+        </div>}
         {detailed&&f.score&&!f.players&&<p className="mt-1 text-xs text-muted">Team-level result · No individual match report available.</p>}
       </div>})}
     </div>
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
+      const blocked=!!f.firstLeg&&!legs.get(f.firstLeg)?.score;
       return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
-        blocked={!!f.firstLeg&&!legs.get(f.firstLeg)?.score}
-        edit={act&&f.counts&&f.score&&!f.historicalUnknown?score=>{act({type:'edit',competition:e.competition,match:f.id,score});setSelectedMatch('')}:undefined}
+        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} blocked={blocked}
+        edit={act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable)?score=>act({type:'edit',competition:e.competition,match:f.id,score}):undefined}
         regenerate={act&&state&&f.score&&f.counts&&!f.historicalUnknown&&f.source!=='historical'&&f.date&&f.date>=(state.options.historicalCutoff??state.start)?
           score=>act({type:'regenerate',competition:e.competition,season:e.season,match:f.id,score}):undefined}
         play={act&&playable&&f.counts&&!f.score&&!f.historicalUnknown&&f.date?()=>act({type:'simulate',competition:e.competition,match:f.id}):undefined}/>;

@@ -5,6 +5,17 @@ export async function checkVenues(server) {
   const {getActiveStadiumsForNation,getStadiumDisplayName,venueLabel} = await server.ssrLoadModule('/src/data/stadiums.ts');
   const {matchVenue} = await server.ssrLoadModule('/src/engine/matchVenue.ts');
   const {recordedFixture} = await server.ssrLoadModule('/src/data/recordedVenues.ts');
+  const {fitTravelMap}=await server.ssrLoadModule('/src/components/MatchTravel.tsx');
+  const local=fitTravelMap([0,51.5],[[2.35,48.86],[0,51.5]]);
+  const worldwide=fitTravelMap([0,51.5],[[151.21,-33.87],[-58.38,-34.6]]);
+  assert(local.scale()>worldwide.scale()*2,'Regional journeys zoom in more than intercontinental journeys');
+  for(const [destination,origins] of [[[0,51.5],[[0,51.5],[0,51.5]]],[[179,65],[[-179,64],[175,60]]],[[0,51.5],[[151.21,-33.87],[-58.38,-34.6]]]]){
+    const projection=fitTravelMap(destination,origins);
+    for(const point of [destination,...origins]){
+      const [x,y]=projection(point);
+      assert(Number.isFinite(x)&&Number.isFinite(y)&&x>=30&&x<=470&&y>=30&&y<=220,'Travel pins fit the padded viewport');
+    }
+  }
   const nations = createBaseNations();
   const grounds = (id,year) => getActiveStadiumsForNation(nations[id],year,nations);
   const early = grounds('north_korea',1966)[0];

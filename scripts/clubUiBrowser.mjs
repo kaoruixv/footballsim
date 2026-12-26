@@ -49,7 +49,7 @@ try{
    // Opening packs list published fixtures before the recorded results.
    await p.locator('.club-fixture-tile').getByText('Published fixture',{exact:true}).first().waitFor();
    await p.getByLabel('Match filter').selectOption('played');
-   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match details/}).click();
+   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match report/}).click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
    await centre.waitFor();await fits();
    await centre.getByRole('button',{name:/View profile for/}).first().click();
@@ -63,6 +63,7 @@ try{
    await centre.getByRole('button',{name:'Edit result'}).click();
    await p.getByLabel('Home goals').fill('12');await p.getByRole('button',{name:'Save score'}).click();
    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
+   await centre.getByRole('button',{name:'Close match centre'}).click();
    await nav.getByRole('button',{name:'UEFA coefficients'}).click();await p.getByLabel('Search club coefficients').fill('Arsenal');
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
    await p.getByRole('button',{name:'Association rankings & access'}).click();
@@ -88,7 +89,7 @@ try{
    await nav.getByRole('button',{name:'Season timeline'}).click();await p.locator('.schedule-row').first().waitFor();
    await p.locator('.schedule-row').first().getByRole('button',{name:/Open fixture:/}).click();
    await centre.waitFor();await fits();
-   await centre.getByRole('button',{name:'Play match',exact:true}).click();
+   await centre.getByRole('button',{name:'Sim Match',exact:true}).click();
    await p.getByText('Saved · Revision 5',{exact:true}).waitFor();
    // Complete player reports can use the same playback as national teams.
    const watch=centre.getByRole('button',{name:'Watch replay'});

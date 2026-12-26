@@ -29,7 +29,7 @@ try {
     assert.match(controls(initial),/Play competition/)
     const markup=renderToStaticMarkup(createElement(Matches,{edition:eng(initial),act:()=>{},playable:true,detailed:true}))
     assert.match(markup,/Enter result/)
-    assert.match(markup,/Play match/)
+    assert.match(markup,/Sim Match/)
     const match=ready.at(-1).id
     const one={type:'simulate',competition,match}
     const entered=restore(apply(initial,{...one,type:'edit',score:{hg:0,ag:0}}))

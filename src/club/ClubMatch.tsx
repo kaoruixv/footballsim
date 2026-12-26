@@ -38,7 +38,7 @@ export function ClubFixtureCard({fixture:f,clubs,select}:{fixture:Fixture;clubs:
       score={<span className="fixture-score rounded border border-line bg-canvas px-2 py-1 text-center font-bold text-heading">{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks&&<small className="block text-amber-ink">({f.score.kicks.join('–')}p)</small>}</span>}/>
     <div className="mt-2 flex flex-wrap justify-between gap-1 border-t border-line pt-2 text-[11px] text-muted">
       <span>{f.historicalUnknown?'Historical result unknown':f.score&&!f.players?(f.source==='simulated'?'Team report':'Team score only'):f.score?'Match report':f.date?'Scheduled':'Date unknown'}</span>
-      <button type="button" className="font-semibold text-accent-ink" onClick={e=>{e.stopPropagation();select()}}>{f.score?'Match details →':f.historicalUnknown?'View status →':'Watch or sim →'}</button>
+      <button type="button" className="font-semibold text-accent-ink" onClick={e=>{e.stopPropagation();select()}}>{f.score?'Match report →':f.historicalUnknown?'View status →':'Open match →'}</button>
     </div>
   </div>
 }
@@ -52,15 +52,15 @@ export function replayMatch(f:Fixture,edition?:Edition,state?:State):Match|undef
   return {id:f.id,homeId:f.home,awayId:f.away,homeScore:s.hg,awayScore:s.ag,played:true,stage:'GROUP',groupName:f.stage,
     homePen:s.kicks?.[0],awayPen:s.kicks?.[1],wentToExtraTime:p.duration>90,goals:p.goals,cards:p.cards,sheets:p.sheets,formations:p.formations};
 }
-export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,play,blocked,busy}:{
-  fixture:Fixture;edition:Edition;state?:State;close:()=>void;edit?:(score:Score)=>void;regenerate?:(score?:Score)=>void;play?:()=>void;blocked:boolean;busy?:boolean
+export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,play,blocked,busy,initialEditing=false,initialWatch=false}:{
+  fixture:Fixture;edition:Edition;state?:State;close:()=>void;edit?:(score:Score)=>void;regenerate?:(score?:Score)=>void;play?:()=>void;blocked:boolean;busy?:boolean;initialEditing?:boolean;initialWatch?:boolean
 }){
   const [tab,setTab]=useState('Overview');
-  const [editing,setEditing]=useState(false);
+  const [editing,setEditing]=useState(initialEditing);
   const venueData=useProfileData(!f.historicalUnknown&&!f.neutral?f.home:undefined);
   const ground=referenceGround(venueData?.data,f.date);
   const observed=venueData?.data?.profile?.providerGrounds;
-  const [watch,setWatch]=useState(false);
+  const [watch,setWatch]=useState(initialWatch);
   const match=useMemo(()=>replayMatch(f,edition,state),[f,edition,state]);
   const playerReport=useMemo(()=>match&&f.players?{...f.players,goals:match.goals,award:match.stats?.manOfTheMatch?.playerId}:undefined,[match,f.players]);
   const teams=useMemo(()=>Object.fromEntries([f.home,f.away].flatMap(id=>edition.clubs[id]?[ [id,{id,name:edition.clubs[id].name,code:edition.clubs[id].name.slice(0,3).toUpperCase()}] ]:[])),[edition.clubs,f.home,f.away]);
@@ -83,7 +83,16 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
             <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:edition.clubs[f.away]}/></div>
           </div>
         </header>
-        {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={edit} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
+        <div className="club-match-actions" role="group" aria-label="Match actions">
+          {edit&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>{setEditing(true);setTab('Overview')}}>{f.score?'Edit result':'Enter result'}</button>}
+          {regenerate&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate()}>Regen Full Result</button>}
+          {regenerate&&!editing&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate(f.score)}>Regen Stats for Score</button>}
+          {play&&<button className="fm-btn" disabled={busy||blocked} onClick={play}>Sim Match</button>}
+          {play&&state&&<button className="fm-btn fm-btn-primary" disabled={busy||blocked} onClick={()=>{setWatch(true);play()}}><Play size={14}/>Watch Match</button>}
+          {match&&<button className="fm-btn fm-btn-primary" onClick={()=>setWatch(true)}><Play size={14}/>Watch replay</button>}
+          <button className="fm-btn" onClick={close}>Close</button>
+        </div>
+        {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={score=>{edit(score);setEditing(false)}} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
         {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
           <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
           <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
@@ -102,15 +111,6 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
           {(tab==='Highlights'||tab==='All events')&&(match&&events.length?<MatchFeed match={match} nations={teams} year={year} renderBadge={badge} events={tab==='Highlights'?events.filter(e=>!['save','wide','corner'].includes(e.kind)):events}/>:<p className="p-3 text-sm text-muted">Match events unavailable.</p>)}
           {tab==='Stats'&&(match?.stats?<MatchNumbers match={match} nations={teams} playerReport={playerReport}/>:<p className="p-3 text-sm text-muted">Match statistics unavailable.</p>)}
         </div>
-        <footer>
-          {edit&&<button className="fm-btn" disabled={busy} onClick={()=>{setEditing(true);setTab('Overview')}}>Edit result</button>}
-          {regenerate&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate()}>Regen Full Result</button>}
-          {regenerate&&!editing&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate(f.score)}>Regen Stats for Score</button>}
-          {play&&<button className="fm-btn fm-btn-primary" disabled={busy||blocked} onClick={play}><Play size={14}/>Play match</button>}
-          {play&&state&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>{setWatch(true);play()}}>Watch Simulation</button>}
-          {match&&<button className="fm-btn fm-btn-primary" onClick={()=>setWatch(true)}><Play size={14}/>Watch replay</button>}
-          <button className="fm-btn" onClick={close}>Close</button>
-        </footer>
       </div>
     </Modal>;
 }

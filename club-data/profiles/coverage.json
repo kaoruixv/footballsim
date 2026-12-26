@@ -4,21 +4,21 @@
   "foundingYear": 623,
   "city": 1297,
   "undatedGroundObservations": 240,
-  "providerGroundClubs": 1940,
-  "providerCapacityClubs": 1811,
+  "providerGroundClubs": 1968,
+  "providerCapacityClubs": 1844,
   "reviewedVenueClubs": 26,
   "reviewedVenues": 28,
   "existingCrests": 3570,
   "clubsWithAnySquadEvidence": 3146,
-  "anyStadiumEvidence": 2041,
-  "anyCapacity": 1837,
-  "reviewedObservationClubs": 175,
+  "anyStadiumEvidence": 2066,
+  "anyCapacity": 1870,
+  "reviewedObservationClubs": 209,
   "reviewedIdentityClubs": 115,
   "topFlight": {
     "clubs": 822,
     "foundingYear": 399,
     "city": 580,
-    "anyStadiumEvidence": 751,
-    "anyCapacity": 723
+    "anyStadiumEvidence": 776,
+    "anyCapacity": 756
   }
 }

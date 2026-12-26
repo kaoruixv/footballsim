@@ -87,7 +87,11 @@ for id,links in curated['clubs'].items():
 supplement=json.loads((root/'scripts/clubProfileObservations.json').read_text())
 for batch in supplement['batches']:
     url=batch['source']
-    assert url.startswith(('https://en.wikipedia.org/wiki/','https://leaguesmap.com/league/','https://www.globalgameguide.com/article/'))
+    assert url.startswith(('https://en.wikipedia.org/wiki/','https://leaguesmap.com/league/','https://www.globalgameguide.com/article/')) or url in {
+        'https://kryeministri.rks-gov.net/en/news/kryeministri-ne-detyre-kurti-vuri-gurthemelin-e-zgjerimit-dhe-renovimit-te-stadiumit-ferki-aliu-ne-vushtrri/',
+        'https://topbins.co.uk/assets/editions/topbins_edition2.pdf#page=30',
+        'https://footballgroundguide.com/leagues/others/llandudno.html',
+    }
     for id,row in batch['clubs'].items():
         c=clubs[id]
         assert id in topflight[batch['competition']]

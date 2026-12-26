@@ -95,7 +95,7 @@ export function CombinedNationalView({calendar,date,game,loadHistory,openCompeti
         <span>{team(match.homeId)} · {team(match.awayId)}{!publishedPairing&&<span className="block text-xs text-muted">Simulated pairing</span>}</span>
         <strong className="text-sm">{match.played?(match.homeScore??'–')+' – '+(match.awayScore??'–'):edition.historicalIncomplete?'Unknown / not simulated':'Scheduled'}
           {match.homePen!=null&&' ('+match.homePen+'–'+match.awayPen+' pens)'}
-          {scheduled&&!match.played&&edition.active&&!edition.historicalIncomplete&&fixtureDate<lastCombinedDate&&<span className="flex flex-wrap gap-1 pt-1"><button className="fm-btn" onClick={()=>playMatch(edition.id,match.id)}>Play match</button><button className="fm-btn" title="Advance the shared calendar and play all due fixtures through this date" onClick={()=>playThrough(fixtureDate<date?date:fixtureDate)}>Play through date</button></span>}</strong>
+          {scheduled&&!match.played&&edition.active&&!edition.historicalIncomplete&&fixtureDate<lastCombinedDate&&<span className="flex flex-wrap gap-1 pt-1"><button className="fm-btn" onClick={()=>playMatch(edition.id,match.id)}>Sim Match</button><button className="fm-btn" title="Advance the shared calendar and play all due fixtures through this date" onClick={()=>playThrough(fixtureDate<date?date:fixtureDate)}>Play through date</button></span>}</strong>
       </li>)}
     </ul>
     {visible.length<matching.length&&<div className="p-4"><button type="button" className="fm-btn" onClick={()=>setLimit(limit+40)}>Show more national fixtures</button></div>}

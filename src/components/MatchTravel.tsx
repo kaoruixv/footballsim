@@ -1,5 +1,5 @@
 import { venueLabel, getStadiumDisplayName } from '../data/stadiums';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoAzimuthalEquidistant, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import land from 'world-atlas/land-110m.json';
 import { baseEvidence, computeDistanceKm, getNationGeography } from '../data/geography';
@@ -7,9 +7,18 @@ import {withWorld} from '../engine/simulationContext';
 import { matchVenue } from '../engine/matchVenue';
 import type { Match, Nation } from '../types';
 
-const projection = geoNaturalEarth1().scale(91).translate([250,123]);
-const path = geoPath(projection);
-const coastline = path(feature(land as never,land.objects.land as never)) ?? '';
+const landFeature = feature(land as never,land.objects.land as never);
+type Coordinate = [number,number];
+// A venue-centred projection keeps even dateline crossings and polar trips in
+// one region. Fit the three pins, with a minimum extent for same-city fixtures.
+export function fitTravelMap(destination:Coordinate,origins:Coordinate[]){
+  const projection=geoAzimuthalEquidistant().rotate([-destination[0],-destination[1]]).scale(1).translate([0,0]);
+  const points=[destination,...origins].map(point=>projection(point)!);
+  const xs=points.map(point=>point[0]),ys=points.map(point=>point[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const scale=Math.min(436/Math.max(.24,x1-x0),186/Math.max(.16,y1-y0),1050);
+  return projection.scale(scale).translate([250-scale*(x0+x1)/2,125-scale*(y0+y1)/2]).clipExtent([[0,0],[500,250]]);
+}
 const colors = ['var(--color-sky-ink)','var(--color-amber-ink)'];
 
 export function MatchTravel({match, year, hosts, nations, strength,world}: {
@@ -19,15 +28,18 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
   const venue = withWorld(world,()=>matchVenue(match,nations,hosts,year,match.travelStrength ?? strength));
   const stadium = venue.stadium;
   const destination: [number,number] = [stadium.lng,stadium.lat];
-  const pin = projection(destination)!;
   const teams = [nations[match.homeId!],nations[match.awayId!]];
+  const origins:Coordinate[]=teams.map(team=>{const origin=getNationGeography(team);return [origin.lng,origin.lat]});
+  const projection=fitTravelMap(destination,origins);
+  const path=geoPath(projection);
+  const coastline=path(landFeature)??'';
+  const pin = projection(destination)!;
   return <details className="rounded-md border border-line bg-inset p-3 text-xs">
     <summary className="cursor-pointer font-semibold">{venueLabel(stadium.id,getStadiumDisplayName(stadium,year),stadium.city)} · Match travel · {year}</summary>
     <svg className="mx-auto max-h-48 w-full" viewBox="0 0 500 250" role="img" aria-label={'Team journeys to '+stadium.city}>
       <path d={coastline} fill="#35455e"/>
       {teams.map((team,i)=>{
-        const origin = getNationGeography(team);
-        const start: [number,number] = [origin.lng,origin.lat];
+        const start = origins[i];
         const point = projection(start)!;
         return <g key={team.id}><path d={path({type:'LineString',coordinates:[start,destination]}) ?? ''} stroke={colors[i]} fill="none" strokeWidth="1.7"/>
           <circle cx={point[0]} cy={point[1]} r="3" fill={colors[i]}><title>{team.name}</title></circle></g>;

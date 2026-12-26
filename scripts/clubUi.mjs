@@ -80,6 +80,12 @@ try{
  const centre=element(ClubMatchCentre,{fixture:f,edition,close(){},blocked:false});
  for(const label of ['Club match centre','Overview','Lineups','Highlights','All events','Stats','No individual match report available'])assert(centre.includes(label),label);
  assert(!centre.includes('Watch replay'));
+ assert(fixtureHtml.includes('Match report →'));
+ const directEdit=element(ClubMatchCentre,{fixture:f,edition,close(){},edit(){},regenerate(){},blocked:false,initialEditing:true});
+ for(const label of ['Match actions','Regen Full Result','Regen Stats for Score','Home goals','Away goals','Save score'])assert(directEdit.includes(label),label);
+ const upcoming=element(ClubMatchCentre,{fixture:{...f,score:undefined},edition,state:{},close(){},play(){},blocked:false});
+ assert(upcoming.includes('Watch Match')&&upcoming.includes('Sim Match')&&!upcoming.includes('Play match'));
+
  const unknown={...f,id:'unknown',historicalUnknown:true,score:undefined,publishedDate:undefined};
  assert.equal(recentForm([unknown]).size,0);
  assert.equal(replayMatch(unknown),undefined);
@@ -88,7 +94,7 @@ try{
  const knownHtml=element(ClubFixtureCard,{fixture:{...unknown,publishedDate:true},clubs:edition.clubs,select(){}});
  assert(knownHtml.includes(edition.clubs[f.home].name)&&knownHtml.includes(f.date)&&knownHtml.includes('result unknown'));
  const hidden=element(Matches,{edition:{...edition,fixtures:[unknown]},detailed:false,playable:true,act(){}});
- assert(!hidden.includes('Play match')&&!hidden.includes('Edit result')&&hidden.includes('missing results remain unknown'));
+ assert(!hidden.includes('Sim Match')&&!hidden.includes('Watch Match')&&!hidden.includes('Edit result')&&hidden.includes('missing results remain unknown'));
  const edited=change(timeline,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:12,ag:0}});validate(edited);
  const begun=change(edited,{type:'begin'});
  const playing=element(Competition,{timeline:begun,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
