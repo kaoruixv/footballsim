@@ -20,12 +20,13 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club football, expanded',highlights:[
-    {tag:'UI',text:'Choose club competitions by country, with linked European tournaments and automatic higher-division dependencies.'},
-    {tag:'ENGINE',text:'Background leagues and club pools support promotion and qualification without loading every division in detail.'},
-    {tag:'UI',text:'Explore club profiles, stadium information, knockout brackets, league phases and detailed match simulation.'},
-    {tag:'DATA',text:'Opening-season schedules and qualifying draws include additional sourced records; unknown records remain unresolved.'},
-    {tag:'FIX',text:'Improved Nations League movement, qualification playoffs and domestic competition rules.'},
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club leagues, fixtures and profiles',highlights:[
+    {tag:'UI',text:'Choose competitions by country and see which higher divisions and European tournaments are linked to your selection.'},
+    {tag:'ENGINE',text:'Run leagues in the background or keep lower divisions in the database as a pool of clubs.'},
+    {tag:'DATA',text:'Start with published fixtures and cup draws where available. Match cards identify generated pairings and provisional dates.'},
+    {tag:'UI',text:'Open club profiles, explore stadium details and follow teams through league phases and knockout brackets.'},
+    {tag:'ENGINE',text:'New club timelines use updated scoring rates and home advantage across competitions.'},
+    {tag:'FIX',text:'Corrected Nations League promotion and relegation, qualifying play-offs and domestic league rules.'},
   ]},
   {version:'1.3.1',date:'Dec 2026',title:'Club + National integration',highlights:[
     {tag:'UI',text:'Club + National now uses the full national football interface, including rankings and maps.'},

@@ -170,5 +170,14 @@ try{
   const next=national.world.ongoingTournaments.find(t=>t.type==='NATIONS_LEAGUE'&&t.year===2029)
   checkField(next,prior.nationsLeagueStandings)
   assert.equal(next.knockoutMatches.filter(m=>m.stage==='PLAYOFF').length,24)
+  // A smaller 2029 field retains four groups per tier without a League D.
+  const reduced=start(2025,[],'SEEDED_POTS')
+  const draw={...reduced.activeTournament,year:2029,
+    groups:reduced.activeTournament.groups.filter(g=>g.leagueTier!=='D')}
+  const {bands,routes}=s.leagueProjection(draw,reduced.nations)
+  assert.equal(bands.A.length,4)
+  const qualifiers=[...routes].filter(([,route])=>route==='quarter').map(([id])=>id)
+  assert.equal(qualifiers.length,8)
+  assert.deepEqual(qualifiers,bands.A.slice(0,2).flat())
   console.log('UNL 2019–31, recorded 2027, cross-group ranking, clinches, aggregate edits and combined 2027 → 2029 passed')
 }finally{Math.random=original;await server.close()}
