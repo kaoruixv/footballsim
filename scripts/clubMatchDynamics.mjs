@@ -168,5 +168,24 @@ try{
     apply(full,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:0,ag:2}}):edited
   const revised=current(alternate,'ENG.1').fixtures.find(x=>x.id===future.id)
   assert.notDeepEqual(future.kickoff.morale,revised.kickoff.morale)
+  // A stable pair can move from semi-final 1 to semi-final 2 after
+  // chronological replay changes the last league results.
+  const playoffSettings={'ENG.1':'background','ENG.2':'detailed','ROU.1':'detailed','ENG.EFL':'detailed'}
+  const january=await db.load('2026-01-01',playoffSettings)
+  const pre=create(january,36,playoffSettings,{...options,realRosters:{}})
+  const code='ENG.2'
+  const done=apply(pre,{type:'simulateCompetition',competition:code,season:current(pre,code).season})
+  const finals=current(done,code)
+  assert(finals.complete)
+  const returns=finals.fixtures.filter(m=>m.firstLeg)
+  assert(returns.length>=2)
+  for(const second of returns){
+    const first=finals.fixtures.find(m=>m.id===second.firstLeg)
+    assert(first.score&&second.score)
+    assert.equal(second.tie,first.tie)
+    assert.equal(second.home,first.away)
+    assert.equal(second.away,first.home)
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(done)),'2026-01-01',playoffSettings)
   console.log('PASS · automatic/managed, real XI, fallback, tactics, morale, split/reload, edits, suspension scope and cutoffs',fixtures.length)
 }finally{await server.close()}

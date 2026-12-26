@@ -83,7 +83,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       else if(!plans||!Object.keys(plans).some(id=>id===f.home||id===f.away))return playMatch(...args)
       pending.set(key,{args,plans})
       const hit=cached.get(key)
-      if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date)return hit
+      // Teams can retain their fixture ID while moving to a different tie
+      // slot after a table settles. The two legs must carry the same draw.
+      if(hit&&hit.home===f.home&&hit.away===f.away&&hit.date===f.date&&
+        hit.tie===f.tie&&hit.firstLeg===f.firstLeg)return hit
       // Only provisional. A fixed return score may require a different first leg.
       return playMatch(f,args[1],args[2],key,args[4],detailed,args[6],args[7])
     })
