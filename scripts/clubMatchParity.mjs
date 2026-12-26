@@ -14,7 +14,8 @@ try{
  const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
  const copy=x=>JSON.parse(JSON.stringify(x))
  const seed=1404
- const scoring=process.argv.includes('--calibrated')?{scoringPolicy:'club-goals-v1'}:{}
+ const scoring=process.argv.includes('--refined')?{scoringPolicy:'club-goals-v2'}:
+   process.argv.includes('--calibrated')?{scoringPolicy:'club-goals-v1'}:{}
  const totals={reports:0,named:0,assists:0,subs:0,shootouts:0,aet:0,saved:0,missed:0,scored:0}
  function audit(f,e,state){
    const before=JSON.stringify(f)

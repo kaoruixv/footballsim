@@ -1,4 +1,4 @@
-import {currentScoringPolicy} from '../engine/club/match';
+import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
 import {reviewNationalHistory} from '../save/nationalIdentities';
@@ -44,7 +44,7 @@ export function validate(t:Timeline) {
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
   check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(t.eloPolicy),'Unsupported club Elo policy.');
-  check(t.scoringPolicy===undefined||t.scoringPolicy===currentScoringPolicy,'Unsupported club scoring policy.');
+  check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&

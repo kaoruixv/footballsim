@@ -56,23 +56,35 @@ export function validateScore(score: Score) {
     check(Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]), 'Invalid decider')
 }
 
-// Fit and held-out evaluation in scripts/clubScoring.mjs. Absence of a
+// Fits in scripts/clubScoring{,Refined}.mjs. Absence of a
 // policy is the original scoring contract, including on unstarted previews.
-export const currentScoringPolicy='club-goals-v1' as const
+export const currentScoringPolicy='club-goals-v2' as const
+export function supportedScoringPolicy(policy:unknown){
+  return policy==='club-goals-v1'||policy==='club-goals-v2'
+}
 export function homeEdge(options:MatchOptions){
   if(options.homeAdvantage!==undefined)return options.homeAdvantage
-  return options.scoringPolicy===currentScoringPolicy?40:60
+  if(options.scoringPolicy==='club-goals-v2')return 45
+  return options.scoringPolicy==='club-goals-v1'?40:60
 }
 
 // Derived once per projection from immutable pre-start results. Do not
 // learn from edits, simulated seasons, the selection size or future games.
-type FixtureOptions=MatchOptions & {leagueMean?:number}
-export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competition'|'tier'|'results'|'start'>[]){
-  if(options.scoringPolicy!==currentScoringPolicy)return
+type FixtureOptions=MatchOptions & {leagueMean?:number; shareSpread?:number}
+export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competition'|'tier'|'results'|'start'|'season'>[]){
+  if(!supportedScoringPolicy(options.scoringPolicy))return
   const rates=new Map<string,FixtureOptions>()
   for(const pack of packs){
     if(!pack.tier)continue
-    const prior=pack.tier===1?2.77:pack.tier===2?2.68:3.07
+    // Use the competition calendar, independent of the chosen start date.
+    // Pool the small fourth and fifth division samples.
+    const summer=options.scoringPolicy==='club-goals-v2'&&pack.season.length===4
+    let prior=pack.tier===1?2.77:pack.tier===2?2.68:3.07
+    let shareSpread=0
+    if(summer&&pack.tier>=2){
+      prior=pack.tier===2?3.09:pack.tier===3?3.34:4.95
+      if(pack.tier>=3)shareSpread=pack.tier===3 ? .33 : .45
+    }
     // Ten matches of prior weight keep a short opening sample from
     // dominating the tier estimate. Empty packs use the prior unchanged.
     let count=10,goals=prior*count
@@ -80,7 +92,7 @@ export function competitionRates(options:MatchOptions,packs:Pick<Pack,'competiti
       count++
       goals+=r.hg+r.ag
     }
-    rates.set(pack.competition,{...options,leagueMean:goals/count})
+    rates.set(pack.competition,{...options,leagueMean:goals/count,shareSpread})
   }
   return rates
 }
@@ -91,8 +103,15 @@ export function matchRates(f:Sides,home:number,away:number,seed:number,key:strin
   const {chaos=35,goalRate=1}=options
   const gap = home - away + (f.neutral ? 0 : homeEdge(options))
   const random = randomFor(seed, key + '/score')
-  const share = scoringShare(gap, chaos, 1)
-  const calibrated=options.scoringPolicy===currentScoringPolicy
+  let share = scoringShare(gap, chaos, 1)
+  // Lower summer divisions show more lopsided results than the opening
+  // ratings explain. Redistribute chances symmetrically, tapering at extreme
+  // gaps. Keep the total and the score stream independent of this draw.
+  if(options.scoringPolicy==='club-goals-v2'&&options.shareSpread&&!f.tie){
+    const swing=2*randomFor(seed,key+'/share')()-1
+    share+=swing*options.shareSpread*2*Math.min(share,1-share)
+  }
+  const calibrated=supportedScoringPolicy(options.scoringPolicy)
   // Preserve knockout tightness relative to the league mean. There is no
   // independent sample of regulation-only domestic knockout scores.
   const mean=calibrated
@@ -131,7 +150,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const players=prepared?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
   const automaticReal=options.realRosters!==undefined&&!preparation
   const [h,a]=automaticReal?base:players?.exposure.regulation??base
-  const correlation=f.tie ? -.10 : options.scoringPolicy===currentScoringPolicy ? -.07 : -.09
+  const correlation=f.tie ? -.10 : supportedScoringPolicy(options.scoringPolicy) ? -.07 : -.09
   const rho = correlation * Math.max(0, Math.min(1, (360 - Math.abs(gap)) / 180))
   let score: Score
   if (fixed) {

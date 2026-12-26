@@ -1,16 +1,17 @@
 // Reproduce the offline fit and evaluate fixed parameters on disjoint competitions.
 // Read-only counterfactuals. No score from a source pack enters playMatch.
+import {mean,summary} from './clubScoreMetrics.mjs'
 import {createServer} from 'vite'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const load=name=>server.ssrLoadModule('/src/engine/'+name+'.ts')
-  const {playMatch,strength,matchRates,competitionRates,currentScoringPolicy}=await load('club/match')
+  const {playMatch,strength,matchRates,competitionRates}=await load('club/match')
   const {calibratedClub}=await load('club/eloCalibration')
   const {scoringShare}=await load('metrics')
   const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
-  const legacyOptions={chaos:55},options={...legacyOptions,scoringPolicy:currentScoringPolicy}
+  const legacyOptions={chaos:55},options={...legacyOptions,scoringPolicy:'club-goals-v1'}
   const original=new Set(['ENG.1','ESP.1','GER.1','ITA.1','FRA.1','SWE.1','NOR.1'])
   const sample=[],seen=new Set(),splits=[]
   for(const start of ['2026-01-01','2026-07-01']){
@@ -43,7 +44,6 @@ try{
     }
   }
   const training=sample.filter(r=>r.group==='fit')
-  const mean=(rows,fn)=>rows.reduce((s,r)=>s+fn(r),0)/rows.length
   const target=rows=>mean(rows,r=>r.hg+r.ag)
   const fit=rows=>{
     let min=-100,max=150
@@ -88,15 +88,6 @@ try{
   for(const r of sample){
     const run=option=>Array.from({length:6},(_,i)=>playMatch(r.f,r.clubs,1404+i,r.key,option).score)
     r.runs=[run(legacyOptions),run(r.cold),r.warm&&run(r.warm)]
-  }
-  function summary(games){
-    const metrics={n:games.length,goals:mean(games,g=>g.hg+g.ag)}
-    for(const [label,fn] of Object.entries({
-      home:g=>g.hg>g.ag,draw:g=>g.hg===g.ag,away:g=>g.hg<g.ag,
-      nil:g=>g.hg+g.ag===0,one:g=>g.hg+g.ag===1,two:g=>g.hg+g.ag===2,
-      three:g=>g.hg+g.ag===3,fourPlus:g=>g.hg+g.ag>=4
-    }))metrics[label]=mean(games,g=>Number(fn(g)))
-    return metrics
   }
   const results={}
   function compare(label,rows,partial=false){

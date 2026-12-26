@@ -30,10 +30,31 @@ try{
     return job.restore(saves.change(job.timeline,job.action))
   }
   for(const start of ['2026-01-01','2026-07-01']){
+    // Exercise the summer rate and wider score margins in an actual
+    // calendar, both with an empty season and with counted results.
+    const code='EST.4'
+    const summer=JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json'))
+    const reports=[]
+    for(const level of ['background','detailed']){
+      const preview=saves.create('Summer',start,[summer],{[code]:level},seed,saves.currentEloPolicy)
+      const played=advance(saves.change(preview,begin),'2026-09-01')
+      const resumed=copy(saves.storageCopy(played))
+      saves.validate(resumed)
+      const snapshot=state(resumed),edition=current(snapshot,code)
+      const games=edition.fixtures.filter(f=>f.source==='simulated')
+      assert(games.length>0)
+      assert(games.every(g=>!!g.detail===(level==='detailed')))
+      assert(!('shareSpread' in snapshot.options))
+      assert.equal(competitionRates(snapshot.options,snapshot.packs).get(code).shareSpread,.45)
+      reports.push(games.map(g=>[g.id,g.score,clubMatchReport(g,edition,snapshot)]))
+    }
+    assert.deepEqual(reports[0],reports[1])
+    console.log(start,code,reports[0].length,'matched reports')
     const packs=Object.keys(settings).map(code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/core/'+code+'.json')))
     const args=['Scoring',start,packs,settings,seed,saves.currentEloPolicy]
     const preview=saves.create(...args)
-    assert.equal(preview.scoringPolicy,'club-goals-v1')
+    assert.equal(preview.scoringPolicy,'club-goals-v2')
+    const v1={...copy(preview),scoringPolicy:'club-goals-v1'}
     const legacy=old?old.create(...args):copy(preview)
     if(!old)delete legacy.scoringPolicy
     assert(!('scoringPolicy' in legacy))
@@ -41,13 +62,13 @@ try{
     const middle=start==='2026-01-01'?'2026-03-31':'2026-10-31'
     const end=start==='2026-01-01'?'2026-06-30':'2026-12-31'
     const editions=[]
-    for(const [initial,policy] of [[legacy,undefined],[preview,currentScoringPolicy]]){
+    for(const [initial,policy] of [[legacy,undefined],[v1,v1.scoringPolicy],[preview,currentScoringPolicy]]){
       saves.validate(initial)
       const t=saves.change(saves.branch(copy(initial),'New branch'),begin)
       const base=state(t)
       assert.equal(base.options.scoringPolicy,policy)
-      assert.equal(homeEdge(base.options),policy?40:60)
-      assert.equal(base.version.includes('club-goals-v1'),!!policy)
+      assert.equal(homeEdge(base.options),policy===currentScoringPolicy?45:policy?40:60)
+      assert.equal(base.version.includes(policy??'club-goals-'),!!policy)
       assert.equal(base.version,versionFor(base.options))
       assert(!('leagueMean' in base.options))
       assert.equal(homeEdge({...base.options,homeAdvantage:0}),0)
@@ -67,6 +88,17 @@ try{
         assert.equal(hash(state(finished)),start==='2026-01-01'?
           '209de866855a60146c5d84984ee1678e37e3aad2687401c569a8cf21feaf4359':
           '69c3a80adbafb21806867e1ad5e4bc4ef1ee2393236fa90517d384f56fbbec86')
+      }
+      if(policy===v1.scoringPolicy){
+        // Both complete states captured with ce1c3a8c before changing the default.
+        assert.deepEqual([hash(state(first)),hash(state(finished))],start==='2026-01-01'?[
+          'df1f1fa746d024832942260819ea490c1f85fd8e0d2f155a2867d794f402e0f1',
+          'e455b9f3bc6464ee06b358de683ee526c96074c28cd28468b1290cf61fcff179'
+        ]:[
+          '8a92ce303b33d525cc7a000fed52fbe7ca88f0019674b3afdde028de51a6c8ed',
+          '3805437f40d2cedadb5d8d42be08ae4835961d4eb86050cdce0afaec651db7ed'
+        ])
+        assert.throws(()=>saves.validate({...stored,scoringPolicy:currentScoringPolicy}),/scoring policy/)
       }
       const e=current(state(first),'ENG.1')
       const game=e.fixtures.find(f=>f.source==='simulated')
@@ -113,8 +145,10 @@ try{
       editions.push(e)
       console.log(start,policy??'legacy',hash(state(first)),hash(state(finished)))
     }
-    assert.notDeepEqual(...editions.map(e=>e.fixtures.map(f=>f.score)))
-    assert.deepEqual(...editions.map(e=>e.fixtures.filter(f=>f.source==='historical')))
+    for(const [i,e] of editions.entries())for(const other of editions.slice(i+1)){
+      assert.notDeepEqual(e.fixtures.map(f=>f.score),other.fixtures.map(f=>f.score))
+      assert.deepEqual(e.fixtures.filter(f=>f.source==='historical'),other.fixtures.filter(f=>f.source==='historical'))
+    }
   }
   console.log('PASS · preview, begin, branch, projection, level, edit, settlement, combined and reload',old?'including 1.3.1 continuation':'')
 }finally{for(const server of servers)await server.close()}

@@ -78,7 +78,7 @@ export type Command =
   | { type: 'rollover'; competition: string }
 
 export type MatchOptions = {
-  scoringPolicy?:'club-goals-v1'
+  scoringPolicy?:'club-goals-v1'|'club-goals-v2'
   extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
   minHostGap?:number; draw?: 'tier'|'pots'|'bracket'
