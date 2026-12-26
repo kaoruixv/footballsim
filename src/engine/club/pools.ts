@@ -1,3 +1,4 @@
+import {auditedPolicy} from './federations'
 import {editionKey, season, warning, type Calendar} from './calendar'
 import {standings} from './formats'
 import {check,randomFor,strength} from './match'
@@ -47,7 +48,7 @@ export function poolPlaces(cal:Calendar,e:Edition,route:Promotion,fields:Map<str
   const eligible=e.table!.map(r=>r.club).filter(id=>
     promotable(cal,e,id,route.to,fields)&&
     (!reserveTeam(cal.clubs[id],cal.input.options)||reservePromotion(cal,e,id,route.to,fields)))
-  if(e.competition==='NIR.2'&&cal.input.options.domesticPolicy==='selective-v5'){
+  if(e.competition==='NIR.2'&&auditedPolicy(cal.input.options.domesticPolicy)){
     e.promoted=eligible.includes(e.table![0].club)?[e.table![0].club]:[]
     return e.table!.slice(1,6).map(r=>r.club).filter(id=>eligible.includes(id))
   }

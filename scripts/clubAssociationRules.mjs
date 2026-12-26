@@ -4,13 +4,13 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const options={domesticVersion:7,domesticPolicy:'selective-v5',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v6',eloPolicy:'half-year-v6',eligibilityPolicy:'final-parent-v1'}
   const stage=(e,name)=>e.fixtures.filter(f=>f.stage===name)
   const at=(e,n)=>e.table[n-1].club
   const moves=(e,kind)=>e.movements.filter(m=>m.kind===kind)
   for(const start of ['2026-01-01','2026-07-01']){
     const read=code=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+code+'.json'))
-    const packs=read('index').competitions.filter(p=>p.tier&&/^(GER|CRO|WAL|NOR|LTU|BIH|NIR|ROU)\./.test(p.competition)).map(p=>read('core/'+p.competition))
+    const packs=read('index').competitions.filter(p=>p.tier&&/^(ARM|BLR|GER|CRO|WAL|NOR|LTU|BIH|NIR|ROU)\./.test(p.competition)).map(p=>read('core/'+p.competition))
     function run(field,overrides={}){
       const settings=Object.fromEntries(field.map(p=>[p.competition,'background']))
       const s=create(field,19,settings,{...options,...overrides})
@@ -18,6 +18,17 @@ try{
     }
     const s=run(packs)
     const get=(code,y=2026)=>s.editions.find(e=>e.competition===code&&parseInt(e.season)===y)
+    const bel=stage(get('BLR.2'),'survival')
+    assert.deepEqual(bel.map(f=>f.date),['2026-12-02','2026-12-05'])
+    assert.equal(bel[0].home,at(get('BLR.1'),14))
+    assert.equal(bel[1].home,bel[0].away)
+    if(start==='2026-07-01'){
+      const arm=get('ARM.2')
+      assert.equal(arm.table.length,14)
+      assert(arm.table.every(r=>r.played===26))
+      assert.equal(moves(arm,'promotion').length,0)
+      assert(arm.warnings.some(w=>w.includes('projected')))
+    }
     const groups=['nord','west','sudwest','nordost','bayern'].map(z=>'GER.4.'+z)
     const old=groups.map(code=>get(code,2027))
     const next=groups.slice(0,4).map(code=>get(code,2028))
@@ -28,6 +39,8 @@ try{
     assert.equal(kept.size,80)
     assert.deepEqual(old.map(e=>e.table.filter(r=>kept.has(r.club)).length),[15,16,17,14,14])
     assert.equal(next.flatMap(e=>moves(e,'promotion')).length,4)
+    for(const e of next)assert.deepEqual(e.feederDecision,{from:'GER.5',
+      relegated:e.table.slice(-4).map(r=>r.club),admitted:[]})
     const wales=['WAL.2.cymru-north','WAL.2.cymru-south']
     if(start==='2026-01-01'){
       for(const [target,sources,count] of [['WAL.1',wales,3],['NIR.2',['NIR.3'],4],
@@ -41,6 +54,16 @@ try{
           for(const m of promoted)assert(get(target).table.some(r=>r.club===m.club))
         }
       }
+      const wal=packs.filter(p=>p.competition.startsWith('WAL.'))
+      const first=run(wal).editions.filter(e=>e.season==='2025-26')
+      const excluded=moves(first.find(e=>e.competition===wales[0]),'promotion')[0].club
+      const last=at(first.find(e=>e.competition==='WAL.1'),12)
+      const reprieve=run(wal,{regions:{[last]:wales[1]},regulations:{[wales[0]+'/2025-26']:{excluded:[excluded]}}})
+      const startField=reprieve.editions.filter(e=>e.season==='2025-26')
+      assert.equal(moves(startField.find(e=>e.competition===wales[0]),'promotion').length,2)
+      assert.deepEqual(moves(startField.find(e=>e.competition==='WAL.1'),'relegation'),
+        [{club:last,kind:'relegation',target:wales[1]}])
+      assert.equal(moves(get('NIR.3'),'promotion').length,0)
       assert.equal(moves(get('CRO.3',2025),'promotion').length,5)
       assert.equal(moves(get('CRO.2',2025),'relegation').length,1)
       assert.equal(stage(get('CRO.3',2027),'survival').length,2)
@@ -65,6 +88,24 @@ try{
     const rom=get('ROU.2'),retention=stage(rom,'retention-final')
     assert.equal(retention.length,2)
     assert.deepEqual(retention.map(f=>f.home),[at(rom,12),at(rom,20)])
+    const loser=retention[1].winner===at(rom,12)?at(rom,20):at(rom,12)
+    assert.deepEqual(rom.feederDecision,{from:'ROU.3',relegated:[13,14,21,22].map(n=>at(rom,n)).concat(loser),admitted:[]})
+    const nir=get('NIR.2')
+    assert.deepEqual(nir.feederDecision,{from:'NIR.3',relegated:[at(nir,15),at(nir,16)],playoffClub:at(nir,14),admitted:[]})
+    // Exercise the declaration API in isolation using real registered clubs
+    // outside the selected pack. This is not a historical promotion list.
+    const reserve=Object.values(read('core/ROU.1').clubs).slice(0,5)
+    const ids=reserve.map(c=>c.id)
+    const feed=feederEntrants=>run([read('core/ROU.2')],{reserve,regulations:{'ROU.2/2026-27':{feederEntrants}}})
+    const settled=feed(ids)
+    const decision=settled.editions.find(e=>e.season==='2026-27').feederDecision
+    assert.deepEqual(decision.admitted,ids)
+    const following=settled.editions.find(e=>e.season==='2027-28').table.map(r=>r.club)
+    assert.equal(following.length,22)
+    assert(ids.every(id=>following.includes(id))&&decision.relegated.every(id=>!following.includes(id)))
+    for(const invalid of [ids.slice(1),[ids[1],...ids.slice(1)],['missing',...ids.slice(1)]]){
+      assert.deepEqual(feed(invalid).editions.find(e=>e.season==='2026-27').feederDecision.admitted,[])
+    }
     const lt=stage(get('LTU.3'),'survival')
     assert.equal(lt.length,2)
     assert.equal(lt[1].home,at(get('LTU.2'),14))

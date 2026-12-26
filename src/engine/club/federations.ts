@@ -1,7 +1,8 @@
 import type {LeagueRule, Options, Promotion, Start} from './types'
 
 export const regionalliga = ['nord','west','sudwest','nordost','bayern'].map(zone=>'GER.4.'+zone)
-export const playoffPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v4'||policy==='selective-v5'
+export const auditedPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v5'||policy==='selective-v6'
+export const playoffPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v4'||auditedPolicy(policy)
 export const revisedFederations=(policy:Options['domesticPolicy'])=>policy==='selective-v3'||playoffPolicy(policy)
 export const federationPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v2'||revisedFederations(policy)
 

@@ -1,4 +1,4 @@
-import {playoffPolicy,revisedFederations,federationPolicy} from './federations'
+import {auditedPolicy,playoffPolicy,revisedFederations,federationPolicy} from './federations'
 import { Calendar, day, warning } from './calendar'
 import { check,randomFor,strength,shuffle } from './match'
 import {rememberTable} from './phases'
@@ -43,12 +43,15 @@ function sanMarino(cal:Calendar,e:Edition,date:string){
 
 export function finishOrder(cal: Calendar, e: Edition, rule: LeagueRule, date: string, unresolved?:string[][]) {
   const rows = e.table!
-  if(e.competition==='ROU.2'&&cal.input.options.domesticPolicy==='selective-v5'&&e.splits?.length===3){
+  if(e.competition==='ROU.2'&&auditedPolicy(cal.input.options.domesticPolicy)&&e.splits?.length===3){
     // FRF: sixth in each playout group contests the last survival spot.
     const [a,b]=e.splits.slice(1).map(group=>rows.filter(r=>group.includes(r.club))[5].club)
     const result=cal.tie(e,'retention-final',a,b,date,2)
     if(!result)return false
-    warning(e,'Liga 3 replacements unavailable. Survival result recorded without a field exchange.')
+    if(cal.input.options.domesticPolicy==='selective-v6'){
+      const bottom=e.splits.slice(1).flatMap(group=>rows.filter(r=>group.includes(r.club)).slice(-2).map(r=>r.club))
+      e.feederDecision={from:'ROU.3',relegated:[...bottom,result.loser],admitted:[]}
+    }else warning(e,'Liga 3 replacements unavailable. Survival result recorded without a field exchange.')
   }
   if(rule.championship==='placement')return sanMarino(cal,e,date)
   if(rule.championship==='greekTie'){
@@ -229,7 +232,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
   const ids = e.table!.map(r => r.club).filter(c => (!rule.provisional && !cal.c45) || promotable(cal,e,c,route.to,fields))
   if(federationPolicy(cal.input.options.domesticPolicy)){
     if(route.combined){e.promoted=[];return true}
-    if(cal.input.options.domesticPolicy==='selective-v5'&&e.competition==='NIR.2'){
+    if(auditedPolicy(cal.input.options.domesticPolicy)&&e.competition==='NIR.2'){
       // NIFL §8. An unlicensed champion frees no automatic place.
       e.promoted=ids.includes(e.table![0].club)?[e.table![0].club]:[]
       return true
@@ -422,7 +425,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
             warning(upper,'Forced relegations exceed available feeder vacancies.')
           if(target==='GER.3' && forced.size && !reserveRulesEnabled(cal.input.options)) warning(upper,'German reserve demotion stops at the lowest loaded tier. Oberliga unavailable.')
         }
-        if(target==='LTU.2'&&cal.input.options.domesticPolicy==='selective-v5'){
+        if(target==='LTU.2'&&auditedPolicy(cal.input.options.domesticPolicy)){
           // LFF I 10.7–8: two sporting relegations and 14th in the tie.
           // A further direct entrant needs a vacancy (e.g. a forced demotion).
           const extra=bottom.slice(2).find(id=>forced.has(id))
@@ -477,10 +480,10 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       const outcomes:{winner:string;loser:string}[]=[]
       let pending = false
       for (let i = 0; i < count; i++) {
-        const lithuania=code==='LTU.3'&&cal.input.options.domesticPolicy==='selective-v5'
+        const lithuania=code==='LTU.3'&&auditedPolicy(cal.input.options.domesticPolicy)
         const incumbent = bottom[contested++]
         const challenger = e.challenger ?? candidates[lithuania&&year===2026?3-up.length:i]
-        if(cal.input.options.domesticPolicy==='selective-v5'&&code==='NIR.2'&&
+        if(auditedPolicy(cal.input.options.domesticPolicy)&&code==='NIR.2'&&
           !e.table!.slice(1,6).some(r=>r.club===challenger)){
           warning(e,'No licensed challenger in places 2–6. Incumbent retained.')
           continue
@@ -513,10 +516,17 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
         if (route.includeIncumbent) winner = bracket(cal, e, route, [incumbent, ...candidates.slice(0, 3)], date)
         else {
           const legs = route.challengeLegs ?? (route.combined==='runners'?1:2)
-          const [a,b]=route.combined==='bulgaria'?shuffle([incumbent,challenger],cal.input.seed,code+e.season+'/survival'):
+          // ABFF draws first hosting rights annually. Only the 2026
+          // draw and dates are known. Keep delayed games in sequence.
+          const belarus=code==='BLR.2'&&cal.input.options.domesticPolicy==='selective-v6'
+          const drawn=belarus&&year===2026
+          const [a,b]=drawn?[incumbent,challenger]:
+            belarus||route.combined==='bulgaria'?shuffle([incumbent,challenger],cal.input.seed,code+e.season+'/survival'):
             route.incumbentFirst?[incumbent,challenger]:[challenger,incumbent]
           const neutral=legs===1&&!(code==='BUL.2'&&playoffPolicy(cal.input.options.domesticPolicy))
-          winner = cal.tie(e, count === 1 ? 'survival' : 'survival-' + (i+1), a, b, date, legs, neutral,undefined,undefined,route.challengeKicks)?.winner
+          winner = cal.tie(e, count === 1 ? 'survival' : 'survival-' + (i+1), a, b,
+            drawn&&date<'2026-12-02'?'2026-12-02':date, legs, neutral,undefined,
+            drawn&&date<='2026-12-02'?'2026-12-05':undefined,route.challengeKicks)?.winner
         }
         if (!winner) pending = true
         else if (winner !== incumbent) { up.push(winner); down.push(incumbent) }
