@@ -1,3 +1,4 @@
+import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
 import {reviewNationalHistory} from '../save/nationalIdentities';
@@ -10,6 +11,7 @@ import type {CombinedNational} from '../engine/combinedNational';
 export type Summary = {
   id:string; name:string; start:Start; date:string; seed:number; revision:number;
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
+  scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
 export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
@@ -17,7 +19,9 @@ export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapsh
 export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy']):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
-    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{})};
+    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}),
+    // Pin once at creation. Branch, begin, restore and replay never infer a model.
+    ...(eloPolicy===currentEloPolicy?{scoringPolicy:currentScoringPolicy}:{})};
   validate(timeline);
   return timeline;
 }
@@ -40,6 +44,7 @@ export function validate(t:Timeline) {
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
   check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
@@ -65,6 +70,7 @@ export function validate(t:Timeline) {
     check(simulation.state.version===simulation.version,'This timeline needs its matching club engine.');
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
+    check(input.options.scoringPolicy===t.scoringPolicy,'Mismatched club scoring policy.');
     check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
     check(input.seed===t.seed && (input.packs===packs || JSON.stringify(input.packs)===JSON.stringify(packs)),'Mismatched simulation origin.');
     check(t.date===engine.date(simulation.state));
@@ -169,7 +175,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      selective(t)?'selective-v3':t.database===databaseVersion?'background-v1':undefined);
+      selective(t)?'selective-v3':t.database===databaseVersion?'background-v1':undefined,t.scoringPolicy);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);

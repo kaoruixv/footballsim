@@ -1,6 +1,6 @@
 import {openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
-import {strength,playMatch,check} from './match'
+import {strength,playMatch,check,homeEdge} from './match'
 
 /** The calendar date is the first unplayed day. January/July 1 settle the
  * preceding six months, including the final day, before any new games. */
@@ -73,7 +73,7 @@ export function settleRatings(state:State):RatingSettlement[] {
       const {hg,ag}=f.score!
       const actual=hg>ag?1:hg<ag?0:.5
       const isEurope=european?.has(f)??false
-      const residual=actual-ratingExpectation(h,a,f.neutral?0:state.options.homeAdvantage??60)
+      const residual=actual-ratingExpectation(h,a,f.neutral?0:homeEdge(state.options))
       const raw=(isEurope?1800:1200)*residual
       const winner=raw>=0?h:a
       // Club elite gains are damped, not suppressed; both sides share the transfer.

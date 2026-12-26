@@ -14,6 +14,17 @@ try{
     const button=(name,root=p)=>root.getByRole('button',{name,exact:typeof name==='string'}).first()
     const click=(name,root)=>button(name,root).click()
     const saved=n=>p.getByText('Saved · Revision '+n,{exact:true}).waitFor({timeout:45000})
+    const checkPolicy=async started=>{
+      const policies=await p.evaluate(async()=>{
+        const request=req=>new Promise((ok,fail)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error)})
+        const db=await request(indexedDB.open('chronicle_pitch_clubs'))
+        try{
+          const [timeline]=await request(db.transaction('timelines').objectStore('timelines').getAll())
+          return [timeline.scoringPolicy,timeline.snapshot.simulation?.state.options.scoringPolicy]
+        }finally{db.close()}
+      })
+      assert.deepEqual(policies,['club-goals-v4',started?'club-goals-v4':undefined])
+    }
     const centre=p.getByRole('dialog',{name:'Club match centre'})
     const watch=p.getByRole('dialog',{name:'Fixture playback'})
     const fits=async root=>{
@@ -40,7 +51,7 @@ try{
         await click(new RegExp('^Add '+code+' '))
       }
       await p.getByLabel('Timeline name').fill('Match QA')
-      await click('Create club timeline');await saved(1)
+      await click('Create club timeline');await saved(1);await checkPolicy(false)
       await matches('ENG.1')
       await p.getByLabel('Premier League simulation level').selectOption('detailed');await saved(2)
       await click('Start simulation');await saved(3)
@@ -79,7 +90,7 @@ try{
       await p.getByLabel('Away shootout goals').fill('3')
       await click('Save score');await saved(7)
       await p.reload();await click('Clubs',p.getByRole('navigation',{name:'Game mode'}))
-      await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(7)
+      await p.getByText(/^Continue a timeline/).click();await click(/^Match QA/);await saved(7);await checkPolicy(true)
       await matches('ENG.1');await filter('edits');await open()
       assert.equal(await centre.locator('.scores strong').innerText(),'5 – 1')
       await stats(centre);await click('Close',centre)

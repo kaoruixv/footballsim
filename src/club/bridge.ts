@@ -199,11 +199,11 @@ export function editPreview(snapshot:Snapshot, pack:Pack, id:string, score:Score
   return {...snapshot,edits};
 }
 
-export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string,domesticPolicy?:State['options']['domesticPolicy']):Snapshot {
+export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string,domesticPolicy?:State['options']['domesticPolicy'],scoringPolicy?:State['options']['scoringPolicy']):Snapshot {
   check(!snapshot.simulation,'Simulation already started.');
   check(snapshot.packs.some(p=>hasFormat(p.competition,p.start)),'No playable competitions selected.');
   check(!Object.keys(requiredBackground(settings,snapshot.packs[0].start)).length,'Load the linked competitions before starting.');
-  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(domesticPolicy?{domesticPolicy}:{}),...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
+  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(scoringPolicy?{scoringPolicy}:{}),...(domesticPolicy?{domesticPolicy}:{}),...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
   for (const pack of snapshot.packs) {
     for (const original of pack.results) {
       const score = snapshot.edits[matchId(seasonId(pack.competition,pack.season),original.id)];

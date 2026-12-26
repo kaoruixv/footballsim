@@ -96,4 +96,114 @@ C0.18 counted league results from January (ENG.1, ESP.1, ITA.1, GER.1, FRA.1) an
 | Club simulation | 5,832 | 2.335 | 42.39% | 27.83% | 29.78% | 11.25% | 20.46% |
 | International simulation | 5,832 | 2.616 | 44.39% | 27.14% | 28.46% | 8.71% | 27.04% |
 
-Club simulations averaged 0.45 fewer goals than observed and produced more scoreless draws. Retain the existing goal model for seeded continuity. Any future recalibration needs a separately versioned policy and out-of-sample tests. Both simulated score hashes are asserted in the benchmark.
+Club simulations averaged 0.45 fewer goals than observed and produced more scoreless draws. Existing saves retain that model for seeded continuity. The follow-up below tests a separately versioned policy for new saves. Both simulated score hashes are asserted in the benchmark.
+
+## Club scoring calibration
+
+Implementation `ce1c3a8c62e02d3408cfd8e6dddce1b3c9dd8ede` on `codex/140-match-parity`, following R4 `13919309`. Reproduce with `node scripts/clubScoring.mjs`. The comparison reads 15,600 counted regulation results from validated C0.18 packs. These include 416 results outside the 15,184-match playable combined-calendar audit. It runs the actual match generator with v6 snapshot strengths, chaos 55 and six matched seeds (1404–1409). No score is passed to the simulator. This compares distributions, not forecasting accuracy. The dated strengths can reflect matches in the sample.
+
+### Cause and model
+
+The old league mean was 2.52 × 0.95 = 2.394 goals before large mismatches. Symmetric form noise preserves that mean in expectation. Dixon–Coles redistributes probability among four low scores, preserving expected goals before numerical safeguards. Changing the draw parameter alone cannot address the shortfall.
+
+- Fit on 10,945 January domestic results outside the original seven-league comparison. Subtract the existing large-gap bonus before rounding the means. First division 2.77, second 2.68, pooled lower divisions 3.07. Matching the observed home share of goals gave a 40-point home edge, also used for Elo settlement. Matching draw frequency gave a league correlation of −0.07 before the existing gap taper.
+- For a league with pre-start results, add ten matches at its division mean to the counted goals and divide by the counted games plus ten. This weight minimized match-weighted absolute error on the later portion of the fit leagues among 0, 10, 25, 40, 60, 90, 150 and the division mean alone. Exclude extra time, shootouts, annulments, edits and post-start results. The estimate stays fixed across seasons. No per-match or per-league calibration table enters saves.
+- No domestic knockout sample with separate regulation evidence was available. Cups and UEFA use the first-division baseline. Ties retain the existing 0.90/0.95 relative intensity, −0.10 low-score correlation and extra-time rules. These are assumptions, not fitted knockout estimates.
+
+### Held-out distributions
+
+The original R4 sample is part of the 4,655 held-out results (five January leagues, all July leagues and UEFA). The first two comparisons use only division rates, as on a start without recorded games. The final comparison takes each held-out domestic league's median fixture date, gives the model only earlier scores and evaluates all matches from that date onward. These cohorts overlap.
+
+| Sample and model | Games | Goals/game | Home win | Draw | Away win | 0–0 | 4+ goals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original R4 observed | 972 | 2.781 | 45.99% | 24.07% | 29.94% | 5.86% | 30.14% |
+| Original R4 legacy | 5,832 | 2.335 | 42.39% | 27.83% | 29.78% | 11.25% | 20.46% |
+| Original R4 calibrated | 5,832 | 2.709 | 41.17% | 25.67% | 33.16% | 7.61% | 29.36% |
+| All held-out observed | 4,655 | 3.222 | 45.71% | 21.72% | 32.57% | 5.31% | 38.45% |
+| All held-out legacy | 27,930 | 2.370 | 42.27% | 28.68% | 29.05% | 10.44% | 21.36% |
+| All held-out calibrated | 27,930 | 2.809 | 42.04% | 25.55% | 32.41% | 6.89% | 30.98% |
+| Later domestic observed | 2,246 | 3.343 | 45.86% | 20.70% | 33.44% | 4.50% | 40.43% |
+| Later domestic legacy | 13,476 | 2.387 | 41.99% | 28.55% | 29.46% | 10.29% | 21.87% |
+| Later domestic division only | 13,476 | 2.826 | 42.13% | 25.30% | 32.57% | 6.78% | 31.45% |
+| Later domestic with earlier scores | 13,476 | 3.080 | 42.42% | 24.53% | 33.04% | 6.40% | 36.65% |
+
+The later domestic shortfall fell by 73%. High-scoring July lower divisions remain difficult. Home wins remain low and moved further from observed on the original R4 subset. Check an independent season before changing the home edge again. The script also reports the full 0, 1, 2, 3 and 4+ histogram and verifies aggregate improvement.
+
+## Club scoring refinement
+
+New 1.4.0 club timelines use `club-goals-v2` at `ac04409702e1af11a7d497deddc1a8eb2b8f91e6`. The previous section describes v1. Keep that replay path and the unmarked 1.3.1 path intact.
+
+### Evidence and choices
+
+- Fit on 11,747 pre-January winter results and 1,690 early summer results from C0.18. For each calendar-year league split at the median fixture date, keep the entire cutoff day for evaluation. Use only counted regulation scores. The previous study had seen summer aggregates, so these are temporal checks on known leagues. Four July results from the new Moldovan winter season are outside this split.
+- Matching the home share of goals after adjustment for strength gave an edge of 42 Elo points in winter, 55 in summer and 44 pooled. Use 45 across competitions, up from 40, including settlement. Explicit overrides and neutral venues retain precedence. Winter and first-tier scoring means stay unchanged.
+- The old fallback grouped lower leagues across calendars. Early summer means were 3.09 in tier two (518 games), 3.34 in tier three (417) and 4.95 in tiers four and five together (223). Use those priors on both start dates, retaining ten games of prior weight and only immutable pre-start results for the local mean.
+- The ratings also underestimated wide margins. For a Poisson pair the expected squared margin equals total intensity plus the squared expected margin. A uniform shift of ±s in the home share adds 4 × total² × s² / 3 at equal strength. Excess squared margins suggested s of 0.347 and 0.486 in summer tiers three and four-plus. Use conservative widths of 0.33 and 0.45, scaled by twice the smaller scoring share. A separate seeded draw reallocates chances before form noise without raising the total. Exclude knockout ties. No change to the draw correction or player data.
+
+### Held-out checks
+
+Run `node scripts/clubScoringRefined.mjs` for summer. Pass `../club-data/uefa-research.sqlite3` to include the independent winter check. Read-only local archive SHA-256 `81adadd4462f2cc48a7d20588a8747c255a54369915530d542edd9f66eb67932`, source `xgabora_matches` from [Club Football Match Data](https://github.com/xgabora/Club-Football-Match-Data). Of 3,917 January–May 2026 results, 3,535 had both candidate IDs in the corresponding January pack. Exclude the other 382 without guessing. No archive data ships with the game.
+
+Use fixed January v6 strengths, chaos 55 and paired seeds 2400–2423. Each real pairing receives 24 draws per policy. This evaluates distributions with earlier league results, without season progression. Rows overlap. Each cell lists **observed / v1 / v2**, with shares in percent. Wide means a winning margin of at least three.
+
+| Real games | Goals/game | Home | Draw | Away | 4+ goals | Wide |
+|---|---:|---:|---:|---:|---:|---:|
+| Winter 3,535 | 2.739 / 2.663 / 2.663 | 43.71 / 41.68 / 42.26 | 26.42 / 26.26 / 26.23 | 29.87 / 32.06 / 31.51 | 29.28 / 27.68 / 27.66 | 14.79 / 14.28 / 14.39 |
+| Summer 1,835 | 3.487 / 3.156 / 3.256 | 45.83 / 43.07 / 44.47 | 20.27 / 24.21 / 22.13 | 33.90 / 32.72 / 33.40 | 42.94 / 38.22 / 40.32 | 23.43 / 17.11 / 21.64 |
+| Summer tiers 2–5, 1,262 | 3.716 / 3.387 / 3.531 | 46.43 / 43.77 / 45.57 | 17.99 / 23.66 / 20.69 | 35.58 / 32.56 / 33.73 | 47.15 / 43.22 / 46.32 | 26.86 / 18.03 / 24.62 |
+| Summer tiers 4–5, 244 | 5.389 / 4.486 / 4.926 | 48.36 / 45.32 / 49.37 | 12.30 / 19.57 / 11.73 | 39.34 / 35.11 / 38.90 | 72.95 / 64.48 / 72.81 | 44.26 / 25.82 / 45.99 |
+| Combined 5,370 | 2.995 / 2.831 / 2.865 | 44.43 / 42.15 / 43.01 | 24.32 / 25.56 / 24.83 | 31.25 / 32.29 / 32.16 | 33.95 / 31.28 / 31.99 | 17.75 / 15.25 / 16.87 |
+
+Without earlier scores, summer tiers 2–5 rose from 2.886 to 3.537 goals per game. Home wins remain 1.42 percentage points low overall. Winter tiers 2+ still average 2.615 against 2.698, summer tier two draws remain high (24.59% against 18.73%), and tiers four and five slightly overshoot home wins and wide margins. The deepest sample is small and geographically concentrated. Check another season before further adjustments. Keep the independent archive outside runtime and the standard QA gate.
+
+## Independent seasons and home favourites
+
+Implementation `0b580d2ed3e1c29d4cf75096713e26be0907d3bd`. Only new 1.4.0 timelines pin `club-goals-v3`. Earlier sections describe the retained v1 and v2 models.
+
+### Reproduction and scope
+
+Run `node scripts/clubScoringSeasons.mjs /tmp/r4-independent-Matches.csv` with [Matches.csv at 25882a58](https://github.com/xgabora/Club-Football-Match-Data/blob/25882a58a736daf7ece3781940eac17ae1117a66/data/Matches.csv), SHA-256 `ef224cf2c252f07a842b3bcfd4ba5c718c25cedd8937ffa174a74b86b5ba4221`. Keep the file outside the repository. Use full-time scores, paired pre-match Elo, chaos 55 and 24 paired seeds (3400–3423). No imputed ratings. One March 2019 Greek fixture lacks both scores and is excluded.
+
+- Check v2 on 2023–24 and calendar 2023, with 2021 and 2022 starts for replication. The full 2023 cohort uses division priors alone and covers 5,565 of 9,789 rows. Separately use pre-January scores for winter leagues and pre-July scores for calendar-year leagues, evaluating only subsequent games. The full and later samples overlap. These compare distributions using dated ratings, without simulating the historical standings.
+- Across seven starts (2015–18 and 2021–23), 222 league-seasons gave 34,981 later results, 20,678 with both ratings. Including earlier league scores cut match-weighted absolute error in league means from 0.258 to 0.158 before mismatch adjustments. Only 22 of 6,788 winter tier 3+ games had both ratings. No extension to those tiers.
+- A trial based on absolute rating gaps improved the 2017 and 2018 starts but worsened close fixtures on the 2026 archive (2.5528 vs v2 2.6297 and observed 2.6684). Discarded. Clear home favourites had a goals shortfall in each of the seven starts. Reserve 2015–16 and 2016–17 for confirmation of the narrower rule. The 2026 archive is a recheck using January snapshot strengths, via `node scripts/clubScoringRefined.mjs ../club-data/uefa-research.sqlite3`.
+
+### Decision and results
+
+Retain the 45-point edge and all division means. Only regular non-neutral winter tier 1–2 league games with a home rating lead above 100 receive 0.002 additional expected **total** goals per point above 100, capped at 0.45. This conservative ramp follows the larger shortfall above 250. Apply the existing scoring share and goal-rate multiplier. Exclude ties and explicit home-advantage overrides. No additional random draws. Same inputs outside scope must give identical v2 and v3 scores. Progression after changed results can still diverge on new timelines.
+
+Each cell lists **observed / v2 / v3**. Shares are percentages. Counts are real matches, not simulation draws.
+
+| Sample | Goals/game | Home wins | Draws | 4+ goals |
+|---|---:|---:|---:|---:|
+| Full 2023, 5,565 | 2.772 / 2.746 / 2.783 | 43.52 / 42.67 / 42.99 | 26.18 / 24.93 / 24.64 | 31.03 / 29.56 / 30.31 |
+| Full 2023 home favourites, 1,150 | 3.040 / 2.764 / 2.942 | 67.91 / 66.16 / 67.72 | 20.43 / 21.07 / 19.64 | 37.13 / 30.18 / 33.79 |
+| Confirmation, 5,730 | 2.643 / 2.553 / 2.587 | 45.46 / 41.97 / 42.19 | 25.46 / 26.34 / 26.18 | 27.73 / 25.43 / 26.19 |
+| Confirmation home favourites, 1,075 | 2.944 / 2.627 / 2.807 | 69.77 / 65.48 / 66.67 | 18.51 / 21.64 / 20.80 | 35.16 / 26.73 / 30.81 |
+| All seven later samples, 20,678 | 2.686 / 2.666 / 2.700 | 44.72 / 42.29 / 42.55 | 25.73 / 25.60 / 25.41 | 28.37 / 27.94 / 28.70 |
+| Prior 2026 comparison, 5,370 | 2.995 / 2.865 / 2.879 | 44.43 / 43.01 / 43.13 | 24.32 / 24.83 / 24.74 | 33.95 / 31.99 / 32.32 |
+
+The remaining home-win gap varies by season. In the later 2023 subset v2 was already close (42.53% against 42.44%), and v3 rose to 42.90%. Across the seven later samples, v3 still underproduces draws and overproduces margins of three or more (15.96% against 15.04%). For the 2021–23 later samples the mean overshoots by 0.046. No general increase in home advantage or intensity.
+
+Summer check from Estonia's four III liiga regional standings, using the W/D/L and GF/GA fields in each archived table. Wins equal losses and goals for equal goals against per group. Summed goals divided by matches gave [2021](https://en.wikipedia.org/w/index.php?oldid=1385351164#III_liiga) 2,492/463, [2022](https://en.wikipedia.org/w/index.php?oldid=1387109875#III_liiga) 2,641/484 and [2023](https://en.wikipedia.org/w/index.php?oldid=1377390985#III_liiga) 2,276/422. A standalone 5.40 tier-five prior missed [2024](https://en.wikipedia.org/w/index.php?oldid=1377982766#III_liiga) (2,152/420 = 5.124) by more than the existing 4.95. Keep the pooled fallback. These are aggregate checks only, with no inferred fixtures or identities.
+
+## Close league draws and winning margins
+
+Implementation `f6a7eb3c9c3e71fbd98063943dd8296936828cea`. Reproduce with `node scripts/clubScoringMargins.mjs /tmp/r4-independent-Matches.csv` using the [same pinned archive](https://github.com/xgabora/Club-Football-Match-Data/blob/25882a58a736daf7ece3781940eac17ae1117a66/data/Matches.csv) and checks above. The shared loader also excludes the unscored Greek entry on 10 May 2015. No raw data enters the game.
+
+**Diagnosis.** In the seven v3 seasons, 11,737 tier 1–2 winter fixtures with a raw rating difference of at most 100 had too few draws (27.60% vs 28.90%) and too many wins by at least three (12.45% vs 11.33%). Away wins by three or more accounted for 0.93 percentage points of the excess. Across the other 8,038 fixtures draws were already high (22.33% vs 21.29%). The Dixon–Coles low-score adjustment cannot directly correct large margins. Lowering away scoring would compound the 2026 scoring shortfall.
+
+**New saves.** In regular, non-neutral winter league matches in those two tiers within 100 points, v4 subtracts 0.06 from each team's regulation intensity before Dixon–Coles sampling, then adds one shared Poisson count of mean 0.06 to both scores. This preserves each expected rate before numerical safeguards and reduces margin variance. The conservative value limits the increase in scoreless draws seen at larger trial values. Keep v3 rates, xG, home advantage and favourite adjustment. Skip ties, deciders, explicit home advantage, fixed scores and intensities below 0.11. Outside scope, the same inputs must reproduce v3 scores exactly. Later tournament paths may diverge on new saves.
+
+**Independent checks.** Use both pre-match ratings, chaos 55 and 24 paired seeds per fixture. Development uses 3400–3423. Confirmation uses 4400–4423 on the later portion of four unused seasons starting 2011–14 with pre-January results, and separately July–December 2024 with no local results. Each cell lists **observed / v3 / v4**. Shares are percentages. Counts are real matches. The pooled row combines only the first two rows.
+
+| Sample | Draws | Margin ≥3 | Goals/game | Home wins |
+|---|---:|---:|---:|---:|
+| 2011–14 starts, 7,007 close | 28.47 / 27.41 / 28.05 | 11.80 / 12.54 / 11.76 | 2.535 / 2.625 / 2.627 | 44.78 / 41.92 / 41.63 |
+| 2024 start, 1,434 close | 30.54 / 26.50 / 27.76 | 11.44 / 13.33 / 12.46 | 2.581 / 2.714 / 2.712 | 43.24 / 42.27 / 41.80 |
+| Independent pooled, 8,441 | 28.82 / 27.26 / 28.00 | 11.74 / 12.67 / 11.88 | 2.543 / 2.640 / 2.642 | 44.52 / 41.98 / 41.66 |
+| Seven v3 seasons, 19,775 winter tiers 1–2 | 25.81 / 25.46 / 25.91 | 14.96 / 15.87 / 15.41 | 2.678 / 2.689 / 2.688 | 44.72 / 42.51 / 42.38 |
+| 2026 replay, 1,758 close | 28.16 / 27.61 / 28.47 | 12.06 / 12.57 / 11.68 | 2.668 / 2.630 / 2.627 | 42.49 / 42.08 / 41.82 |
+| 2026 replay, all 5,370 | 24.32 / 24.74 / 25.02 | 17.75 / 16.99 / 16.70 | 2.995 / 2.879 / 2.879 | 44.43 / 43.13 / 43.04 |
+
+Pooled residual standard errors clustered by 92 league-seasons are 0.51 points for v4 draws and 0.47 for large margins. Results vary by season. The 2011 start worsened on both measures and the four-season top tier overshot draws. Home wins slipped 0.32 points in the independent pool. In the earlier 2026 comparison, both targeted rates got closer within scope but moved farther away across all competitions. Monitor home wins and draws on further recent data before widening the rule.

@@ -14,6 +14,10 @@ try{
  const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
  const copy=x=>JSON.parse(JSON.stringify(x))
  const seed=1404
+ const scoring=process.argv.includes('--v4')?{scoringPolicy:'club-goals-v4'}:
+   process.argv.includes('--v3')?{scoringPolicy:'club-goals-v3'}:
+   process.argv.includes('--refined')?{scoringPolicy:'club-goals-v2'}:
+   process.argv.includes('--calibrated')?{scoringPolicy:'club-goals-v1'}:{}
  const totals={reports:0,named:0,assists:0,subs:0,shootouts:0,aet:0,saved:0,missed:0,scored:0}
  function audit(f,e,state){
    const before=JSON.stringify(f)
@@ -91,7 +95,7 @@ try{
    const codes=['ENG.1','ENG.2','ENG.FA','ENG.EFL']
    const settings=Object.fromEntries(codes.map(c=>[c,c==='ENG.1'?'detailed':'background']))
    const {rosters}=read('slices/'+start+'/ENG.1')
-   const opts={realRosters:rosters,eloPolicy:'half-year-v6',substitutionPolicy:'starter-first-v1'}
+   const opts={...scoring,realRosters:rosters,eloPolicy:'half-year-v6',substitutionPolicy:'starter-first-v1'}
    const packs=await db.load(start,settings)
    const initial=create(packs,seed,settings,opts)
    const league=current(initial,'ENG.1')
@@ -169,7 +173,7 @@ try{
  const start='2026-07-01',codes=['UEFA.cl','UEFA.el','UEFA.co','ENG.1','ENG.2','SWE.1']
  const read=file=>JSON.parse(readFileSync('club-data/c0-18/'+start+'/'+file+'.json'))
  const settings=Object.fromEntries(codes.map(c=>[c,'background']))
- const linked=create(codes.map(c=>read('core/'+c)),1701,settings,{reserve:read('reserve').clubs})
+ const linked=create(codes.map(c=>read('core/'+c)),1701,settings,{...scoring,reserve:read('reserve').clubs})
  const uefa=apply(linked,{type:'simulateUefa',competition:'UEFA.co',season:current(linked,'UEFA.co').season})
  for(const code of codes.slice(0,3)){
    const e=current(uefa,code)
