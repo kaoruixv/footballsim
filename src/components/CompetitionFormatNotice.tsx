@@ -1,6 +1,6 @@
 import {ecuador59} from '../engine/editionCalendar';
 import {Modal} from './Modal';
-import {useEffect, useState} from 'react';
+import {useEffect, useId, useState} from 'react';
 import {recordedField,competitionMode, describeField, fieldMode, historicalField, leagueEra, savedFormat, type Field} from '../engine/competitionFormats';
 import {isCompetitionScheduledInYear} from '../engine/schedule';
 import {COMPETITION_META,getEligibleNations} from '../engine/simulator';
@@ -23,10 +23,12 @@ function FieldCard({label,field,note}:{label:string;field:Field;note?:string}) {
     <p className="text-xs">{note ?? detail}</p></div>;
 }
 
-export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoOpen=false}:{
+export function CompetitionFormatNotice({type,year,state,onChoose,fallback,activeNotice,setActiveNotice,autoOpen=false}:{
+  activeNotice:string|null;setActiveNotice:(id:string|null)=>void;
   type:CompetitionType;year:number;state:TimelineState;onChoose:(mode:DrawMode)=>void;fallback:DrawMode;autoOpen?:boolean
 }) {
-  const [open,setOpen]=useState(false);
+  const noticeId=useId();
+  const open=activeNotice===noticeId;
   const [options,setOptions]=useState(false);
   const eligible=getEligibleNations(state.nations,type,year,[],state.settings.ignoreHistoricalBans,state.settings.ignoreWw2Pause).length;
   const previous=state.tournaments.filter(t=>t.type===type && t.year<year).sort((a,b)=>b.year-a.year)[0];
@@ -56,9 +58,9 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   const changed=league ? currentEra!==leagueEra(year) : fieldMode(current)!==fieldMode(proposed);
   const fixed=['FINALISSIMA','BRITISH_HOME','EAFF_CUP'].includes(type);
   useEffect(()=>{
-    if (autoOpen && priorYear>=1904 && changed && saved?.from!==year && (!saved || fieldMode(historicalField(type,priorYear,eligible))!==fieldMode(proposed) || (league && leagueEra(priorYear)!==leagueEra(year))) && !fixed && !document.querySelector('dialog[open]')) setOpen(true);
-  },[autoOpen,year,type]); // Present once on entering a changed edition.
-  const choose=(mode:DrawMode)=>{onChoose(mode); setOpen(false);};
+    if (autoOpen && priorYear>=1904 && changed && saved?.from!==year && (!saved || fieldMode(historicalField(type,priorYear,eligible))!==fieldMode(proposed) || (league && leagueEra(priorYear)!==leagueEra(year))) && !fixed && !document.querySelector('dialog[open]')) setActiveNotice(noticeId);
+  },[autoOpen,year,type,noticeId,setActiveNotice]); // Present once on entering a changed edition.
+  const choose=(mode:DrawMode)=>{onChoose(mode); setActiveNotice(null);};
   const selected=describeField(effective,type,year,eligible);
   const label=COMPETITION_META[type].label;
   const alternatives:{label:string;mode:DrawMode}[] = [];
@@ -86,11 +88,11 @@ export function CompetitionFormatNotice({type,year,state,onChoose,fallback,autoO
   if (league) keep=`LEAGUE_${currentEra}`;
   else if (!saved && prior==='TIMELINE' && current.size===16) keep='TIMELINE';
   return <section className="my-2" aria-label={year+' '+label+' format'}>
-    <button type="button" className={button} onClick={()=>{setOptions(false);setOpen(true);}}>
+    <button type="button" className={button} onClick={()=>{setOptions(false);setActiveNotice(noticeId);}}>
       {changed?'Review format change':'Competition format'} · {year} · {selected.size} teams</button>
-    {open&&<Modal onClose={()=>setOpen(false)} title={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
+    {open&&<Modal onClose={()=>setActiveNotice(null)} title={label+' format'} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(94vw,34rem)] overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-xl backdrop:bg-black/75">
       <div className="mb-4 flex items-center justify-between gap-2"><h3 className="font-bold">{year} {label} · Format</h3>
-        <button type="button" className={button} onClick={()=>setOpen(false)}>Close</button></div>
+        <button type="button" className={button} onClick={()=>setActiveNotice(null)}>Close</button></div>
       <div className="grid grid-cols-2 gap-2"><FieldCard label="Current format" field={current} note={league?leagueNote(currentEra):invitations?'Invitations · open groups':undefined}/><FieldCard label="Edition proposal" field={proposed} note={league?leagueNote(leagueEra(year)):invitations?'Invitations · open groups':recordedField(type,year)?.note}/></div>
       {fixed ? <p className="mt-3 text-sm">This competition has a fixed field and structure.</p> :
       <><p className="my-3 text-sm">{invitations?'Your invitation format carries forward through 1926.':`Your selection carries forward for the ${label}.`} You can change it before a later edition starts.</p>
