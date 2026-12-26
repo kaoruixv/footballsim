@@ -31,11 +31,11 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,BLR,BLR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,BLR,BLR.2,18,database-only,league,,BLR.1,,1,4,0,0,0,yes
 2026-01-01,BUL,BUL.1,16,background,split 4/4/8,full,top,,1,0,0,0,0,yes
-2026-01-01,BUL,BUL.2,17,database-only,league,,BUL.1,,1,2,0,0,0,yes
-2026-01-01,BUL,BUL.3.ne,17,database-only,league,,BUL.2,regional,4,4,0,0,0,yes
-2026-01-01,BUL,BUL.3.nw,12,database-only,league,,BUL.2,regional,4,1,0,0,0,yes
-2026-01-01,BUL,BUL.3.se,19,database-only,league,,BUL.2,regional,4,1,0,0,0,yes
-2026-01-01,BUL,BUL.3.sw,18,database-only,league,,BUL.2,regional,4,4,0,0,0,yes
+2026-01-01,BUL,BUL.2,17,background,league,,BUL.1,,1,2,0,0,0,yes
+2026-01-01,BUL,BUL.3.ne,17,background,league,,BUL.2,regional,4,4,0,0,0,yes
+2026-01-01,BUL,BUL.3.nw,12,background,league,,BUL.2,regional,4,1,0,0,0,yes
+2026-01-01,BUL,BUL.3.se,19,background,league,,BUL.2,regional,4,1,0,0,0,yes
+2026-01-01,BUL,BUL.3.sw,18,background,league,,BUL.2,regional,4,4,0,0,0,yes
 2026-01-01,CRO,CRO.1,10,background,league,,top,,1,0,0,0,0,yes
 2026-01-01,CRO,CRO.2,12,database-only,league,,CRO.1,,1,0,0,0,0,yes
 2026-01-01,CRO,CRO.3,16,database-only,league,,CRO.2,,1,0,0,0,0,yes
@@ -165,13 +165,13 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,LVA,LVA.4.east,8,database-only,league,,zone finals,regional,4,1,0,0,0,yes
 2026-01-01,LVA,LVA.4.north,10,database-only,league,,zone finals,regional,4,2,0,0,0,yes
 2026-01-01,LVA,LVA.4.west,6,database-only,league,,zone finals,regional,4,0,0,0,0,yes
-2026-01-01,MDA,MDA.1,8,background,split 6/2,meetings-half/full,top,,1,0,0,0,0,yes
+2026-01-01,MDA,MDA.1,8,background,split 6/2,meetings-floor/full,top,,1,0,0,0,0,yes
 2026-01-01,MDA,MDA.2.a,6,background,league,,MDA.1,moldova,2,1,0,0,0,yes
 2026-01-01,MDA,MDA.2.b,6,background,league,,MDA.1,moldova,2,1,0,0,0,yes
 2026-01-01,MDA,MDA.3.nord,10,background,league,,MDA.2,regional,2,0,0,0,0,yes
 2026-01-01,MDA,MDA.3.sud,10,background,league,,MDA.2,regional,2,1,0,0,0,yes
 2026-01-01,MKD,MKD.1,12,background,league,,top,,1,0,0,0,0,yes
-2026-01-01,MKD,MKD.2,15,database-only,league,,MKD.1,,1,0,0,0,0,yes
+2026-01-01,MKD,MKD.2,15,background,league,,MKD.1,,1,0,0,0,0,yes
 2026-01-01,MLT,MLT.1,12,background,periods,,top,,1,0,0,0,0,yes
 2026-01-01,MLT,MLT.2,16,database-only,split 8/8,full,MLT.1,,1,0,0,0,0,yes
 2026-01-01,MLT,MLT.3,14,database-only,league,,MLT.2,,1,0,0,0,0,yes
@@ -211,9 +211,9 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-01-01,SCO,SCO.4,10,database-only,league,,SCO.3,,1,0,0,0,0,yes
 2026-01-01,SCO,SCO.5.highland,18,database-only,league,,SCO.4,scotland,2,0,0,0,0,yes
 2026-01-01,SCO,SCO.5.lowland,18,database-only,league,,SCO.4,scotland,2,2,0,0,0,yes
-2026-01-01,SMR,SMR.1,16,background,league,,top,,1,0,0,0,0,yes
+2026-01-01,SMR,SMR.1,16,background,placement,,top,,1,0,0,0,0,yes
 2026-01-01,SRB,SRB.1,16,background,split 8/8,full,top,,1,0,0,0,0,yes
-2026-01-01,SRB,SRB.2,16,database-only,split 8/8,full,SRB.1,,1,0,0,0,0,yes
+2026-01-01,SRB,SRB.2,16,background,split 6/10,full,SRB.1,,1,0,0,0,0,yes
 2026-01-01,SUI,SUI.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
 2026-01-01,SUI,SUI.2,10,database-only,league,,SUI.1,,1,0,0,0,0,yes
 2026-01-01,SUI,SUI.3,18,database-only,league,,SUI.2,,1,5,0,0,0,yes
@@ -256,8 +256,8 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,BIH,BIH.2.fbih,16,database-only,league,,BIH.1,regional,1,0,0,0,0,yes
 2026-07-01,BLR,BLR.1,16,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,BLR,BLR.2,18,database-only,league,,BLR.1,,1,4,0,0,0,yes
-2026-07-01,BUL,BUL.1,14,background,split 6/8,full,top,,1,0,0,0,0,yes
-2026-07-01,BUL,BUL.2,18,database-only,league,,BUL.1,,1,2,0,0,0,yes
+2026-07-01,BUL,BUL.1,14,background,split 4/4/6,full,top,,1,0,0,0,0,yes
+2026-07-01,BUL,BUL.2,18,background,league,,BUL.1,,1,2,0,0,0,yes
 2026-07-01,CRO,CRO.1,10,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,CRO,CRO.2,16,database-only,league,,CRO.1,,1,1,0,0,0,yes
 2026-07-01,CYP,CYP.1,14,background,split 6/8,full,top,,1,0,0,0,0,yes
@@ -328,7 +328,7 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,GER,GER.4.west,18,database-only,league,,GER.3,regional,5,6,0,0,6,yes
 2026-07-01,GIB,GIB.1,11,background,split 6/5,full,top,,1,0,0,0,0,yes
 2026-07-01,GRE,GRE.1,14,background,split 4/4/6,full/half/full,top,,1,0,0,0,0,yes
-2026-07-01,GRE,GRE.2,16,background,league,,GRE.1,champions,1,3,0,0,0,yes
+2026-07-01,GRE,GRE.2,16,background,greekTie,,GRE.1,champions,1,3,0,0,0,yes
 2026-07-01,HUN,HUN.1,12,background,league,,top,,1,0,0,0,0,yes
 2026-07-01,HUN,HUN.2,16,database-only,league,,HUN.1,,1,0,0,0,0,yes
 2026-07-01,IRL,IRL.1,10,background,league,,top,,1,0,0,0,0,yes
@@ -363,11 +363,11 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,LVA,LVA.4.east,8,database-only,league,,zone finals,regional,4,1,0,0,0,yes
 2026-07-01,LVA,LVA.4.north,10,database-only,league,,zone finals,regional,4,2,0,0,0,yes
 2026-07-01,LVA,LVA.4.west,6,database-only,league,,zone finals,regional,4,0,0,0,0,yes
-2026-07-01,MDA,MDA.1,8,background,split 6/2,meetings-half/full,top,,1,0,0,0,0,yes
+2026-07-01,MDA,MDA.1,8,background,split 6/2,meetings-floor/full,top,,1,0,0,0,0,yes
 2026-07-01,MDA,MDA.2.a,6,background,league,,MDA.1,moldova,2,1,0,0,0,yes
 2026-07-01,MDA,MDA.2.b,5,background,league,,MDA.1,moldova,2,0,0,0,0,yes
 2026-07-01,MKD,MKD.1,10,background,league,,top,,1,0,0,0,0,yes
-2026-07-01,MKD,MKD.2,14,database-only,league,,MKD.1,,1,0,0,0,0,yes
+2026-07-01,MKD,MKD.2,14,background,league,,MKD.1,,1,0,0,0,0,yes
 2026-07-01,MLT,MLT.1,12,background,periods,,top,,1,0,0,0,0,yes
 2026-07-01,MLT,MLT.2,16,database-only,split 8/8,full,MLT.1,,1,0,0,0,0,yes
 2026-07-01,MNE,MNE.1,10,background,league,,top,,1,0,0,0,0,yes
@@ -403,9 +403,9 @@ start,association,league,clubs,UEFA_only,format,carry,route,regional,parallel_gr
 2026-07-01,SCO,SCO.5.highland,18,database-only,league,,SCO.4,scotland,3,0,0,0,0,yes
 2026-07-01,SCO,SCO.5.lowland-east,16,database-only,league,,SCO.4,scotland,3,0,0,0,0,yes
 2026-07-01,SCO,SCO.5.lowland-west,17,database-only,league,,SCO.4,scotland,3,1,0,0,0,yes
-2026-07-01,SMR,SMR.1,16,background,league,,top,,1,0,0,0,0,yes
+2026-07-01,SMR,SMR.1,16,background,placement,,top,,1,0,0,0,0,yes
 2026-07-01,SRB,SRB.1,14,background,split 6/8,full,top,,1,0,0,0,0,yes
-2026-07-01,SRB,SRB.2,16,database-only,split 8/8,full,SRB.1,,1,0,0,0,0,yes
+2026-07-01,SRB,SRB.2,16,background,split 6/10,full,SRB.1,,1,0,0,0,0,yes
 2026-07-01,SUI,SUI.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes
 2026-07-01,SUI,SUI.2,10,database-only,league,,SUI.1,,1,0,0,0,0,yes
 2026-07-01,SVK,SVK.1,12,background,split 6/6,full,top,,1,0,0,0,0,yes

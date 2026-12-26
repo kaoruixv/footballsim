@@ -22,6 +22,16 @@ export function federationDraw(cal:Calendar,mode:Promotion['combined'],groups:Ed
   const date=(offset:number)=>day(start,offset)
   const missing=()=>{warning(e,'Insufficient eligible clubs for the shared draw. Remaining places retained.');return true}
   const leaders=rows.map(r=>r[0]?.club)
+  if(mode==='bulgaria'){
+    const north=groups.filter(g=>g.competition.startsWith('BUL.3.n'))
+    const [a,b]=draw(north.map(g=>rows[groups.indexOf(g)][0]?.club),'north')
+    if(!a||!b)return missing()
+    const result=cal.tie(north[0],'regional-final',a,b,start,1,true)
+    if(!result)return false
+    promote(result.winner)
+    challenge(result.loser)
+    return true
+  }
   if(mode==='champions'){
     for(const g of groups){
       if(g.competition==='GRE.2')warning(g,'Only the champion route is modelled. Additional places need the season proclamation.')

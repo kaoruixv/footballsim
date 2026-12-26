@@ -1,4 +1,4 @@
-import {federationPolicy} from './federations'
+import {revisedFederations,federationPolicy} from './federations'
 import type { Club, Options, Edition } from './types'
 import type { Calendar } from './calendar'
 
@@ -141,7 +141,7 @@ export function reserveOwner(cal:Calendar,id:string) {
 export const tierNumber=(code:string)=>Number(code.split('.')[1])
 export function reserveTierAllowed(c:Club,to:string,options?:Options) {
   if(!reserveTeam(c,options))return true
-  const limit=c.association==='KAZ'&&options?.domesticPolicy==='selective-v3'?2:
+  const limit=c.association==='KAZ'&&revisedFederations(options?.domesticPolicy)?2:
     c.association==='LVA'&&federationPolicy(options?.domesticPolicy)?2:ceilings[c.association]
   // Bulgarian tier-three reserve winners do not inherit the tier-two spot.
   // Greek B participation is separately licensed rather than a sporting promotion.

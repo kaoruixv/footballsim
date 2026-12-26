@@ -100,7 +100,7 @@ export async function clubFormat(pack:ReturnType<typeof catalog>['packs'][number
         s.legs=knockout||legs===2?2:1
         if(legs>2)omit('meetings')
         if(!knockout && carry!=='reset')omit('totals')
-        if(carry==='meetings-half'||carry==='half'||carry==='floor')omit('carry')
+        if(carry==='meetings-half'||carry==='meetings-floor'||carry==='half'||carry==='floor')omit('carry')
         s.carry=knockout||carry==='reset'?'reset':carry==='full'?'full':'half'
         s.trophy=i===0
         t.stages.push(s)

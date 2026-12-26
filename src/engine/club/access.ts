@@ -1,4 +1,5 @@
 import { Calendar, day, warning } from './calendar'
+import {domesticAwards} from './pathways'
 import type { Club, Edition } from './types'
 
 // Frozen 2026/27 access bands. Ordered by competition priority. A domestic
@@ -139,13 +140,7 @@ export function splitPlayoffs(cal:Calendar, leagues:Map<string,Edition>, year:nu
     const n=Math.min(places[host],first.length)
     const start=year+1+'-05-27'
     const top=first[n-2]
-    let result
-    if (host==='AUT') {
-      const opponent=first[n-1]
-      const semi=cal.tie(e,'europe-SF',challenger,opponent,start)
-      if (!semi) continue
-      result=cal.tie(e,'europe-final',semi.winner,top,day(start,4),2)
-    } else result=cal.tie(e,'europe-final',top,challenger,start)
+    const result=splitFinal(cal,e,top,challenger,start,host==='AUT'?first[n-1]:undefined)
     if (result) {
       e.continentalWinner=result.winner
       e.complete=true
@@ -178,4 +173,115 @@ export function gibraltarPlayoff(cal:Calendar, leagues:Map<string,Edition>,year:
   const final=cal.tie(e,'europe-final',winners[0],winners[1],date('05-15'))
   e.continentalWinner=final?.winner
   e.complete=!!final
+}
+
+// Ranking is the order before the ties, including any cup exclusions.
+// Byes go to the highest seeds. Never draw the next round from a partial one.
+function seededPlayoff(cal:Calendar,e:Edition,field:string[],ranked:string[],date:string,finalDate:string,
+  leagueCup?:string){
+  const order=(a:string,b:string)=>ranked.indexOf(a)-ranked.indexOf(b)
+  let remaining=field
+  if(field.length>4){
+    const byes=8-field.length
+    const prelim=field.slice(byes)
+    const pairs=prelim.slice(0,prelim.length/2).map((home,i)=>({home,away:prelim[prelim.length-i-1]}))
+    const winners=cal.round(e,'europe-QF',pairs,day(date,-6))
+    if(!winners)return
+    remaining=[...field.slice(0,byes),...winners.sort(order)]
+  }
+  if(remaining.length>2){
+    const pairs=remaining.length===3?[{home:remaining[1],away:remaining[2]}]:
+      [0,1].map(i=>({home:remaining[i],away:remaining[3-i]}))
+    const winners=cal.round(e,'europe-SF',pairs,date)
+    if(!winners)return
+    remaining=remaining.length===3?[remaining[0],...winners]:winners.sort(order)
+  }
+  if(leagueCup){
+    if(remaining.length===2){
+      const result=cal.tie(e,'europe-qualifier',remaining[0],remaining[1],day(finalDate,-5))
+      if(!result)return
+      remaining=[result.winner]
+    }
+    remaining.push(leagueCup)
+    remaining.sort(order)
+  }
+  return cal.tie(e,'europe-final',remaining[0],remaining[1],finalDate)
+}
+
+function splitFinal(cal:Calendar,e:Edition,top:string,challenger:string,start:string,opponent?:string){
+  if(!opponent)return cal.tie(e,'europe-final',top,challenger,start)
+  const semi=cal.tie(e,'europe-SF',challenger,opponent,start)
+  if(semi)return cal.tie(e,'europe-final',semi.winner,top,day(start,4),2)
+}
+
+// Use the same nominations as UEFA access, stopping just before the
+// last Conference berth. This handles cup pass-down, licensing and the
+// changing five-year association order without a second allocation table.
+export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year:number,order:string[]){
+  const hosts=['AUT','DEN','NED','BUL','ROU','SVK','WAL','NIR']
+  if(year===2025)hosts.push('BEL')
+  if(year>=2027)hosts.push('SRB')
+  if(!hosts.some(host=>leagues.get(host+'.1')?.complete))return
+  const {awards,eligible}=domesticAwards(cal,leagues,order,year+1,true)
+  for(const host of hosts){
+    const e=leagues.get(host+'.1'),cup=leagues.get(host+'.Cup')
+    if(!e?.complete||!e.table)continue
+    if(cup&&!cup.complete&&!cup.deferred){e.complete=false;continue}
+    const places=awards.filter(a=>a.host===host)
+    if(!places.at(-1)?.slot.startsWith('co.'))continue
+    const taken=new Set(places.slice(0,-1).map(a=>a.id))
+    const ranked=e.table.map(r=>r.club)
+    const available=(id:string)=>!taken.has(id)&&eligible(id,host)
+    const open=ranked.filter(available)
+    const top=open.filter(id=>ranked.indexOf(id)<6)
+    const lower=ranked.slice(6).filter(available)
+    const holder=cup?.champion
+    const last=[...e.fixtures,...(cup?.fixtures??[])].reduce((d,f)=>f.date>d?f.date:d,'')
+    const start=[day(last,4),(year+1)+'-05-20'].sort()[1]
+    const missing=()=>warning(e,'No eligible playoff field. The remaining league route follows the access order.')
+    let result
+    if(host==='AUT'||host==='BEL'||host==='DEN'){
+      if(!top.length||!lower.length||host==='AUT'&&top.length<2){missing();continue}
+      result=splitFinal(cal,e,top[0],lower[0],start,host==='AUT'?top[1]:undefined)
+    }else if(host==='BUL'){
+      const candidate=ranked.slice(0,4).find(available)
+      const challenger=ranked[4]===holder?ranked[5]:ranked[4]
+      if(!candidate||!challenger||!available(challenger)){missing();continue}
+      result=splitFinal(cal,e,candidate,challenger,start)
+    }else if(host==='ROU'){
+      const candidates=ranked.slice(6,10).filter(available)
+      if(!candidates.length)continue
+      let challenger=candidates[0]
+      if(candidates.length>1){
+        const tie=cal.tie(e,'europe-SF',challenger,candidates[1],start)
+        if(!tie){e.complete=false;continue}
+        challenger=tie.winner
+      }
+      if(!top.length){e.continentalWinner=challenger;continue}
+      result=splitFinal(cal,e,top[0],challenger,day(start,6))
+    }else{
+      let field=open.slice(0,4)
+      if(host==='SRB')warning(e,'FSS specifies a four-team playoff. Seeding and home advantage are provisional.')
+      let leagueCup:string|undefined
+      if(host==='SVK'){
+        if(!holder||!ranked.slice(0,3).includes(holder))continue
+        field=ranked.slice(3,7).filter(available)
+      }
+      if(host==='WAL'||host==='NIR'){
+        field=ranked.slice(0,7).filter(available)
+        if(host==='NIR'){
+          const winner=cal.regulation(e.competition,e.season)?.leagueCupWinner
+          if(winner&&available(winner)){
+            leagueCup=winner
+            field=field.filter(id=>id!==winner)
+            if(!ranked.includes(winner))ranked.push(winner)
+          }else if(!winner)warning(e,'League Cup winner unavailable. Only the league entrants contest the European playoff.')
+        }
+      }
+      if(field.length+Number(!!leagueCup)<2||field.length>6){missing();continue}
+      result=seededPlayoff(cal,e,field,ranked,day(start,6),day(start,leagueCup?17:12),leagueCup)
+    }
+    e.complete=!!result
+    if(result)e.continentalWinner=result.winner
+  }
 }

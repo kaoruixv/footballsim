@@ -1,3 +1,4 @@
+import {revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
@@ -89,6 +90,25 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
   } else window(start, end, 0, slots.length)
 }
 
+// FSS 2026/27 art. 24. Numbers refer to regular-season positions.
+// The twelve-team third cycle uses regular-season seeds in the ring.
+function serbianDraw(size:number){
+  if(size===12)return roundRobin(Array.from({length:12},(_,i)=>String(i)),1)
+    .map(round=>round.map(g=>[Number(g.home),Number(g.away)]))
+  const offset=size===6?1:7
+  const rounds=size===6?[
+    [6,4,5,3,1,2],[2,6,3,1,4,5],[6,5,1,4,2,3],[3,6,4,2,5,1],[1,6,2,5,3,4]
+  ]:size===8?[
+    [7,12,8,11,9,14,10,13],[14,7,11,10,12,8,13,9],[7,11,10,14,8,13,9,12],
+    [10,7,8,9,12,13,14,11],[7,8,9,10,11,12,13,14],[13,7,9,11,14,8,10,12],[7,9,11,13,8,10,12,14]
+  ]:[
+    [7,16,8,15,9,14,10,13,11,12],[16,12,13,11,14,10,15,9,7,8],[8,16,9,7,10,15,11,14,12,13],
+    [16,13,14,12,15,11,7,10,8,9],[9,16,10,8,11,7,12,15,13,14],[16,14,15,13,7,12,8,11,9,10],
+    [10,16,11,9,12,8,13,7,14,15],[16,15,7,14,8,13,9,12,10,11],[11,16,12,10,13,9,14,8,15,7]
+  ]
+  return rounds.map(row=>Array.from({length:size/2},(_,j)=>[row[j*2]-offset,row[j*2+1]-offset]))
+}
+
 export function league(cal: Calendar, code: string, title: string, ids: string[], year: number, rule: LeagueRule, p?: Pack) {
   const summer = rule.calendar === 'summer', finish = summer ? year : year + 1
   const label = summer ? String(year) : season(year)
@@ -148,7 +168,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const cutoff = rule.splitOn ? finish + '-' + rule.splitOn : split ? day(closed, -Math.floor((Date.parse(closed) - Date.parse(start)) / 259200000)) : closed
   schedule(cal, e, ids, rule.legs ?? 2, 'league', start, cutoff, rule.winterBreak)
   const ranking = { ...rule, ...cal.input.options.rankings?.[code], ...cal.regulation(code,label)?.ranking }
-  e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e))
+  const unresolved=rule.championship==='greekTie'?[] as string[][]:undefined
+  e.table = standings(ids, e.fixtures, adjustments, ranking, cal.input.seed, editionKey(e),[],[],unresolved)
   if (e.fixtures.some(f => !f.score)) return e
   if (split) {
     check(split.sizes.every(n => Number.isInteger(n) && n >= 2) && split.sizes.reduce((a, b) => a + b, 0) === ids.length, 'Bad split')
@@ -171,6 +192,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       if (split.knockout === i) {
         check(size === 4, 'Expected four clubs in placement bracket')
         const winners = cal.round(e, stage + '-SF', [0, 1].map(j => ({ home: members[3-j], away: members[j] })), splitStart, 2)
+        if(split.chanceLiga&&cal.input.options.domesticPolicy==='selective-v4')
+          rememberTable(e,stage+'-SF',group)
         if (!winners) return group
         if(split.chanceLiga) winners.sort((a,b)=>members.indexOf(a)-members.indexOf(b))
         const result = cal.tie(e, stage + '-final', winners[1], winners[0], day(splitStart,14), 2)
@@ -191,9 +214,27 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
         rankingHere.order=['coefficient','headPoints','headGd','headGoals','gd','gf','discipline']
         rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,r.points]))
         rankingHere.priorHeadOnly=true
+      } else if(code.startsWith('SRB.')&&year>=2026&&cal.input.options.domesticPolicy==='selective-v4'){
+        const draw=serbianDraw(size)
+        draw.forEach((pairs,j)=>pairs.forEach(([a,b])=>cal.game(e,{
+          stage,round:j+1,date:day(splitStart,4*j),home:members[a],away:members[b]
+        })))
+      } else if(code==='BUL.1'&&legs===1&&cal.input.options.domesticPolicy==='selective-v4'){
+        // BFU art. 2. The upper half of the relegation group hosts one
+        // additional round. Orient the matching at distance size / 2 by seed.
+        roundRobin(members,1).forEach((pairs,j)=>{
+          for(const pair of pairs){
+            const a=members.indexOf(pair.home),b=members.indexOf(pair.away)
+            const distance=(b-a+size)%size
+            const reverse=distance>size/2||distance===size/2&&a>b
+            cal.game(e,{stage,round:j+1,date:day(splitStart,4*j),
+              home:reverse?pair.away:pair.home,away:reverse?pair.home:pair.away})
+          }
+        })
       } else if (legs) schedule(cal,e,members,legs,stage,splitStart,closed)
       if (split.regularRank) {
         rankingHere.order=['coefficient']
+        delete rankingHere.twoClubOrder
         rankingHere.coefficient=Object.fromEntries(group.map(r=>[r.club,-r.rank]))
       }
       if (cal.modern && policy!=='full')
@@ -201,16 +242,16 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
       const prior = policy === 'reset' ? [] : e.fixtures.filter(g =>
         g.stage === 'league' && members.includes(g.home) && members.includes(g.away))
       const carry = policy === 'reset' ? [] : group.map(r => ({ ...r }))
-      if (policy === 'meetings-half') {
+      if ((policy === 'meetings-half'||policy==='meetings-floor')) {
         const mutual = standings(members, prior, {}, ranking, cal.input.seed, editionKey(e))
         for (const row of carry) row.points = mutual.find(r => r.club === row.club)!.points
       }
-      if (policy === 'half' || policy === 'floor' || policy === 'meetings-half') {
+      if (policy === 'half' || policy === 'floor' || (policy === 'meetings-half'||policy==='meetings-floor')) {
         rankingHere.order = ['rounding', ...(rankingHere.order ?? ['gd', 'gf'] as const)]
         rankingHere.rounding = {}
         for (const row of carry) {
           const half = row.points / 2
-          row.points = policy === 'floor' ? Math.floor(half) : Math.ceil(half)
+          row.points = policy === 'floor'||policy==='meetings-floor' ? Math.floor(half) : Math.ceil(half)
           if (cal.modern) row.adjustment=row.points-3*row.won-row.drawn
           rankingHere.rounding[row.club] = half - row.points
         }
@@ -222,12 +263,12 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   }
   const regularEnd=p?.opening?e.fixtures.reduce((last,f)=>f.date>last?f.date:last,closed):closed
   const before=cal.input.options.domesticPolicy?.startsWith('selective-')?e.table.map(r=>({...r})):undefined
-  const finished=finishOrder(cal,e,rule,day(regularEnd,4))
-  if(before?.some((r,i)=>r.club!==e.table![i].club))
+  const finished=finishOrder(cal,e,rule,day(regularEnd,4),unresolved)
+  if(before&&(rule.championship==='placement'||before.some((r,i)=>r.club!==e.table![i].club)))
     rememberTable(e,e.splits?'split':'league',before)
   if(!finished)return e
   e.champion = e.table[0].club
-  if(cal.input.options.domesticPolicy==='selective-v3'&&code.startsWith('SCO.5.'))
+  if(revisedFederations(cal.input.options.domesticPolicy)&&code.startsWith('SCO.5.'))
     e.champion=e.table.find(r=>!reserveTeam(e.clubs[r.club],cal.input.options))?.club
   e.complete = promotion(cal, e, rule, day(regularEnd, 4))
   return e
@@ -501,7 +542,7 @@ export function cup(cal: Calendar, code: string, title: string, year: number, le
 // A reusable knockout definition for other associations. The first draw
 // trims to a power of two. Later rounds always use the surviving field.
 export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<string, Edition>, rule: CupRule,
-  previous = new Map<string, Edition>()) {
+  previous = new Map<string, Edition>(), european?:ReadonlySet<string>) {
   const first = year === Number(p.season.slice(0, 4))
   const summer = rule.calendar === 'summer'
   const host = p.competition.split('.')[0]
@@ -573,13 +614,22 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     warning(e, 'Incomplete entrant list. Knockout bracket unavailable.')
     return e
   }
-  const entry=rule.late?.round??16
+  // FAČR MOL Cup. European entrants and the previous placement winner
+  // join the last 32. A smaller loaded field already starts at that stage.
+  const mol=policy==='selective-v4'&&p.competition==='CZE.Cup'&&rule.generated&&
+    !opening&&!rule.late&&!rule.byesToLast16&&ids.length>32
+  const entry=mol?32:rule.late?.round??16
   let late=rule.byesToLast16 && ids.length>16 ? ids.slice(0,rule.byesToLast16) : []
   const tiers=new Map<string,number>()
   for (const code of from??[]) for (const id of eligible(code,leagues)) tiers.set(id,Number(code.split('.')[1]))
   if (rule.late && ids.length>entry) {
     const entitled=rule.late.source==='super'?spanishSeeds(cal,year,leagues,previous):eligible(host+'.1',leagues)
     late=entitled.filter(id=>ids.includes(id))
+  }
+  if(mol){
+    const prior=previous.get('CZE.1')
+    const seventh=prior?.complete?prior.table?.[6]?.club:undefined
+    late=ids.filter(id=>id===seventh||european?.has(id))
   }
   const entryDepth=Math.log2(entry)
   const depth=late.length ? entryDepth+Math.ceil(Math.log2((ids.length-late.length)/(entry-late.length))) : Math.ceil(Math.log2(ids.length))
@@ -630,6 +680,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     const entrants = shuffle(draw.slice().sort(), cal.input.seed, editionKey(e) + '/' + index)
     if (draw !== field) entrants.push(...field.slice(0, -n))
     const tier=(id:string)=>tiers.get(id)??3
+    // Other Czech first-tier clubs enter the second round.
+    if(mol&&remaining>6)entrants.sort((a,b)=>Number(tier(a)===1)-Number(tier(b)===1))
     const classOf=(id:string)=>rule.draw==='pots' ? Number(index===0?ids.indexOf(id)>=32:tier(id)>2) :
       rule.draw==='bracket' ? ids.indexOf(id) : tier(id)-(late.includes(id)?1:0)
     // First two German rounds separate the two pots until one empties.

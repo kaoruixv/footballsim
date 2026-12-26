@@ -1,5 +1,5 @@
 import {Calendar,season} from './calendar'
-import {associationOrder,domesticAwards} from './pathways'
+import {domesticOrder,domesticAwards} from './pathways'
 import type {Edition,State} from './types'
 
 export type Qualification={
@@ -46,7 +46,7 @@ export function qualifiedClubs(state:State,entryYear:number):Qualification[]{
   }
   if(!prior.length)return []
   const history=[...state.options.coefficientHistory??[],...state.editions.flatMap(e=>e.coefficients??[])]
-  const order=associationOrder(history,entryYear,state.options.uefaPolicy||state.start==='2026-07-01'?0:2026)
+  const order=domesticOrder(state.start,state.options,history,entryYear)
   const {awards}=domesticAwards(new Calendar(state),new Map(prior.map(e=>[e.competition,e])),order,entryYear,true)
   return awards.map(({host,id,slot,source})=>({
     association:host,club:id,entry:slot,competition:'UEFA.'+slot.split('.')[0],

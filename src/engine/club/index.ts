@@ -1,4 +1,4 @@
-import {federationPolicy,federationRules} from './federations'
+import {revisedFederations,federationPolicy,federationRules} from './federations'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
@@ -6,7 +6,7 @@ import {managedProjection,configure} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
-import { allocation, associationOrder, domesticAwards, pathways } from './pathways'
+import { allocation, associationOrder, domesticOrder, domesticAwards, pathways } from './pathways'
 import { januaryOpening, startingHistory } from './uefaHistory'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
@@ -14,14 +14,14 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
-import {reserveRulesEnabled} from './reserveRules'
-import { allocations, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
+import {reserveOwner,reserveRulesEnabled} from './reserveRules'
+import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
 import { unique } from './formats'
 import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
 
-import {openPool,type RatingAt} from './pools'
+import {openPool,poolOrder,type RatingAt} from './pools'
 import {competitionProgress,sameRound} from './season'
 export {competitionProgress}
 export {leaguePhases,type LeaguePhase,type LeagueGroup} from './phases'
@@ -49,7 +49,7 @@ export function versionFor(options: Options) {
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
-  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
+  check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
   const suffix=[options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
@@ -66,7 +66,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
   const c45 = (options.domesticVersion ?? 0) >= 3
   const c4 = c45 || options.domesticVersion === 2
   const rules = { ...pilotRules(year,c4), ...(options.domesticVersion ? domesticRules(start,year,c4,c45) : {}) }
-  if(federationPolicy(options.domesticPolicy))federationRules(rules,start,year,options.domesticPolicy==='selective-v3')
+  if(federationPolicy(options.domesticPolicy))federationRules(rules,start,year,revisedFederations(options.domesticPolicy),options.domesticPolicy==='selective-v4')
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
@@ -126,7 +126,7 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
 // No continental calendar in this save. Publish only earned domestic
 // movements instead of synthesizing unrelated UEFA entrants and holders.
 function localRoutes(cal:Calendar,prior:Map<string,Edition>,year:number){
-  const {awards}=domesticAwards(cal,prior,associationOrder([],year),year,true)
+  const {awards}=domesticAwards(cal,prior,domesticOrder(cal.input.start,cal.input.options,[],year),year,true)
   const routes:Record<string,string[]>={}
   for(const {id,source,slot} of awards){
     (routes[slot]??=[]).push(id)
@@ -198,6 +198,12 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
   for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
     const rules = rulesFor(y)
+    if(options.domesticPolicy==='selective-v4'&&start==='2026-01-01'&&y>=2026){
+      for(const zone of ['ne','nw','se','sw']){
+        const code='BUL.3.'+zone
+        if(fields.has(code))rules[code].size=fields.get(code)!.length
+      }
+    }
     if(federationPolicy(options.domesticPolicy)&&start==='2026-01-01'&&y>=2026&&fields.has('ALB.1')){
       const pyramid=['ALB.1','ALB.2','ALB.3.a','ALB.3.b','ALB.4.a','ALB.4.b']
       if(!pyramid.every(code=>fields.has(code)&&settings[code]!=='database-only')||
@@ -222,7 +228,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (rule?.calendar !== calendar || !ids?.length) continue
         const vacant=reserveRulesEnabled(options)&&!first&&
           (code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
-           options.domesticPolicy==='selective-v3'&&(code==='GRE.2'||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
+           revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
         const format=vacant?{...rule,size:ids.length}:rule
         const e=settings[code]==='database-only'
@@ -237,6 +243,25 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if (c4) interzone(cal,active,rules)
       for (const [code, ids] of exchange(cal, leagues, rules, y)) {
         if (!leagues.get(code)?.deferred) fields.set(code, ids)
+      }
+      if(options.domesticPolicy==='selective-v4'&&!summer&&y===2025){
+        // No lower-tier scores at this anchor. Never infer an opening
+        // champion or playoff. Apply only the two-place net contraction
+        // and fill the new field from the seeded, dated membership pool.
+        for(const [host,capacity] of [['BUL',18],['SRB',16],['MKD',14]] as const){
+          const top=leagues.get(host+'.1'),lower=leagues.get(host+'.2')
+          if(!top?.complete||lower&&!lower.deferred)continue
+          const down=top.table!.slice(-2).map(r=>r.club)
+          fields.set(top.competition,fields.get(top.competition)!.filter(id=>!down.includes(id)))
+          for(const club of down)top.movements.push({club,kind:'relegation',target:host+'.2'})
+          warning(top,'Only net contraction applied. No recorded opening second-tier results for promotion.')
+          if(lower){
+            const pool=poolOrder(cal,lower,fields.get(lower.competition)!,rating)
+            const keep=pool.filter(id=>!down.includes(reserveOwner(cal,id)??'')).slice(0,capacity-down.length)
+            fields.set(lower.competition,[...keep,...down])
+            warning(lower,'Next season uses remaining places from the seeded membership pool. No opening table or awards.')
+          }
+        }
       }
       const priorSummer = summers.get(y - 1)
       if (summer) {
@@ -295,6 +320,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
           }
         } else if (!sweden) provisional('SWE.1', ['cl.Q2C', 'el.Q2', 'co.Q2M', 'co.Q2M'])
       }
+      const europeanEntrants=new Set([...Object.values(routes).flat(),...published])
       for (const p of domestic) {
         const rule = cupRule(p.competition,y)
         if (rule?.calendar === 'summer') continue
@@ -302,20 +328,23 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const e = rule?.special ? specialCup(cal,p,y,field,previous,new Set([...Object.values(routes).flat(),...published])) : rule ? definedCup(cal, p, y, field, rule, previous) :
+        const e = rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
         leagues.set(p.competition, e)
       }
-      if (options.domesticVersion && !linked) continentalPlayoffs(cal, leagues, y)
+      const revisedAccess=options.domesticPolicy==='selective-v4'
+      if (options.domesticVersion && !linked && !revisedAccess) continentalPlayoffs(cal, leagues, y)
       if (c4) {
-        const order=associationOrder(history,y+1,linked||cal.c45 && start==='2026-07-01'?0:2026)
-        if(linked) continentalPlayoffs(cal,leagues,y,host=>allocation(order.indexOf(host)+1))
+        const order=revisedAccess?domesticOrder(start,options,history,y+1):
+          associationOrder(history,y+1,linked||cal.c45 && start==='2026-07-01'?0:2026)
+        if(revisedAccess)federationPlayoffs(cal,leagues,y,order)
+        else if(linked) continentalPlayoffs(cal,leagues,y,host=>allocation(order.indexOf(host)+1))
         const quota=(host:string)=>{
           const plan=allocation(order.indexOf(host)+1)
           return plan.slots.length+1+plan.league.length
         }
         if(cal.c45) gibraltarPlayoff(cal,leagues,y,quota('GIB'))
-        splitPlayoffs(cal,leagues,y,{AUT:quota('AUT'),BEL:quota('BEL')})
+        if(!revisedAccess)splitPlayoffs(cal,leagues,y,{AUT:quota('AUT'),BEL:quota('BEL')})
       }
       const before = cal.editions.length
       if(blocked) {

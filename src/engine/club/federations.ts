@@ -1,10 +1,11 @@
 import type {LeagueRule, Options, Promotion, Start} from './types'
 
-export const federationPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v2'||policy==='selective-v3'
+export const revisedFederations=(policy:Options['domesticPolicy'])=>policy==='selective-v3'||policy==='selective-v4'
+export const federationPolicy=(policy:Options['domesticPolicy'])=>policy==='selective-v2'||revisedFederations(policy)
 
 // Dated pack overlays. Keep the catalogue used by prior engines immutable.
 // See R3-FEDERATIONS.md for the sporting rules and licensing boundaries.
-export function federationRules(rules:Record<string,LeagueRule>,start:Start,year:number,current=false) {
+export function federationRules(rules:Record<string,LeagueRule>,start:Start,year:number,current=false,playoffs=false) {
   const january=start==='2026-01-01'
   function add(code:string,size:number,format:Partial<LeagueRule>={}){
     const host=code.split('.')[0]
@@ -52,6 +53,42 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
     // KAP art. 27 establishes the champion's right. Additional
     // promotion places need the competition-specific proclamation.
     if(!january)link('GRE.2','GRE.1',0,{combined:'champions'})
+  }
+  if(playoffs){
+    rules['CZE.1'].split={...rules['CZE.1'].split!,chanceLiga:true}
+    if(!january)Object.assign(rules['GRE.2'],{championship:'greekTie',
+      order:['headPoints','headGd','gd','gf','won','awayGoals','awayWins']})
+    rules['SMR.1'].championship='placement'
+    rules['MDA.1'].split={...rules['MDA.1'].split!,carry:['meetings-floor','full']}
+    if(year>=2026){
+      add('MKD.1',10,{legs:4})
+      add('MKD.2',14)
+      link('MKD.2','MKD.1',2,{challenge:true,challengeLegs:1,challengeKicks:true})
+      const serbian:Partial<LeagueRule>={
+        order:['headPoints','headGd','headGoals','gd','gf','discipline'],
+        twoClubOrder:['headPoints','headGd','gd','gf','discipline',null]
+      }
+      const size=year===2026?14:12
+      const lower=year<2028?16:14
+      add('SRB.1',size,{...serbian,split:{sizes:year===2026?[6,8]:[12],legs:1,carry:'full',regularRank:year===2026}})
+      add('SRB.2',lower,{...serbian,split:{sizes:[6,lower-6],legs:1,carry:'full',regularRank:true}})
+      if(year===2026)link('SRB.2','SRB.1',2,{expansion:-2})
+      else link('SRB.2','SRB.1',1,{challenge:true})
+    }else{
+      link('MKD.2','MKD.1',1,{challenges:2,expansion:-2,challengeLegs:1,challengeKicks:true})
+      rules['SRB.2'].split={sizes:[6,10],legs:1,carry:'full'}
+      link('SRB.2','SRB.1',2,{expansion:-2})
+    }
+    if(year>=2026){
+      add('BUL.1',14,{split:{sizes:[4,4,6],legs:[2,2,1],carry:'full'}})
+      rules['BUL.2'].size=year===2026?18:16
+      link('BUL.2','BUL.1',1,{challenges:2,challengeLegs:1,incumbentFirst:true})
+      for(const zone of ['ne','nw','se','sw']){
+        const south=zone.startsWith('s')
+        link('BUL.3.'+zone,'BUL.2',south?1:0,{combined:'bulgaria',challengeLegs:1,
+          ...(south&&year===2026?{expansion:-1}:{})})
+      }
+    }else link('BUL.2','BUL.1',1,{expansion:-2,challenge:true,challengeLegs:1,incumbentFirst:true})
   }
   for(const g of ['a','b']){
     if(january){

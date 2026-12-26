@@ -14,7 +14,7 @@ try{
     const root='club-data/c0-18/'+start+'/'
     const {competitions,associations}=JSON.parse(await readFile(root+'index.json'))
     const leagues=competitions.filter(p=>p.tier!==null)
-    const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v3'})
+    const rules=leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion,domesticPolicy:'selective-v4'})
     const linked=resolveSelection({'UEFA.cl':'background'},start)
     for(const code of uefaBundle)assert.deepEqual(resolveSelection({[code]:'background'},start),linked)
     assert.deepEqual(resolveSelection(linked,start),linked)
@@ -47,8 +47,8 @@ try{
         for(const team of teamsHere){
           const club=Object.values(p.clubs).find(c=>c.name===team.name)
           assert(club)
-          assert(!reserveTierAllowed(club,host+'.1',{domesticPolicy:'selective-v3'}))
-          if((to||sharedRoute(code))&&team.owner&&!team.parentAbsent&&reserveTierAllowed(club,to??sharedRoute(code),{domesticPolicy:'selective-v3'}))ceiling++
+          assert(!reserveTierAllowed(club,host+'.1',{domesticPolicy:'selective-v4'}))
+          if((to||sharedRoute(code))&&team.owner&&!team.parentAbsent&&reserveTierAllowed(club,to??sharedRoute(code),{domesticPolicy:'selective-v4'}))ceiling++
         }
         const loaded=resolveSelection({[code]:'detailed'},start)
         assert.equal(loaded[code],'detailed')
