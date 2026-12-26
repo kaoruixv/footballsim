@@ -78,6 +78,6 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 - Next: cd to work/qa-resumable and run bash scripts/clubIntegratedBrowserQa.sh; repeat same command to resume, or add --deploy after explicit release approval.
 
 ## 1.4 R2 opening fixtures · local, partial
-- Branch codex/140-fixtures, shared 1.3.1 base cca00f31 → implementation 343500dc. [Coverage, sources, QA and contracts](R2-FIXTURES.md).
-- Added 4,430 dated slots across both starts, one postponed pairing and one awarded result. Retained 15,617 results. Direct legacy comparison, both opening cutoffs, multi-season domestic and linked UEFA regressions, SSR UI, season, catalogue, historical checks, build and package passed.
-- Remaining work includes league and cup schedules outside the coverage table, individual dates for provisional rounds and integrated browser QA. No push, merge or deployment.
+- Branch codex/140-fixtures, shared 1.3.1 base cca00f31 → 343500dc → follow-up 9768017bda76a4e1b43b391476483c18e36e65e5. [Coverage, sources, QA and contracts](R2-FIXTURES.md).
+- Across both starts 7,724 slots (2,426 individual dates), one postponed pairing and one awarded result. Retained 15,617 results. Direct legacy comparison, both opening cutoffs, multi-season domestic and linked UEFA regressions, SSR UI, season, catalogue, historical checks, build and package passed.
+- [Domestic audit](R2-COVERAGE.csv) lists 493 entries without imported schedules and one draw-only entry. Next verify these against dated publications, resolve conditional slots and run integrated browser QA. No push, merge or deployment.
