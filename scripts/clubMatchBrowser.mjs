@@ -23,7 +23,7 @@ try{
           return [timeline.scoringPolicy,timeline.snapshot.simulation?.state.options.scoringPolicy]
         }finally{db.close()}
       })
-      assert.deepEqual(policies,['club-goals-v4',started?'club-goals-v4':undefined])
+      assert.deepEqual(policies,['club-goals-v5',started?'club-goals-v5':undefined])
     }
     const centre=p.getByRole('dialog',{name:'Club match centre'})
     const watch=p.getByRole('dialog',{name:'Fixture playback'})
@@ -66,6 +66,9 @@ try{
       const league=await stats(watch)
       await click('Match report',watch)
       assert.deepEqual(await stats(centre),league)
+      await click('Overview',centre)
+      await centre.getByText(/Kickoff tactics and morale/).waitFor()
+      assert.equal(await centre.getByText(/Morale [−+0-9-]/).count(),2)
       await click('Lineups',centre);await centre.getByText('Lineups & player events').waitFor()
       await click('All events',centre);assert(await centre.locator('[data-event]').count()>0)
       await click('Edit result',centre)

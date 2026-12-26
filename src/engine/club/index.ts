@@ -2,6 +2,7 @@ import {federationPolicy,federationRules} from './federations'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
+import {currentScoringPolicy} from './match'
 import {managedProjection,configure} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
@@ -82,7 +83,7 @@ function checkSettings(packs: Pack[], settings: Settings) {
 
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>buildEditions(data,play,finish,rating)
-  const run=(builder:typeof build)=>input.options.coaching?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
+  const run=(builder:typeof build)=>input.options.coaching||input.options.scoringPolicy===currentScoringPolicy?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
   // Competitions are projected in dependency order (not date order).
@@ -101,7 +102,9 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
     if(incremental){
       const boundary=nextRatingBoundary(history.at(-1)?.date??input.start)
       if(boundary<input.date){
-        history=settleRatings(ratedBuilder(build,history)({...input,date:boundary}))
+        const partial={...input,date:boundary}
+        const builder=ratedBuilder(build,history)
+        history=settleRatings(input.options.scoringPolicy===currentScoringPolicy?managedProjection(partial,previous,builder):builder(partial))
         continue
       }
     }
@@ -522,6 +525,11 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   check(Array.isArray(played) && new Set(played).size === played.length, 'Invalid played IDs')
   for (const score of Object.values(edits)) validateScore(score)
   check(options.naturalPositions===undefined||(options.naturalPositions===true&&options.realRosters!==undefined),'Invalid position policy')
+  if(options.teamLevelResults!==undefined){
+    check(options.scoringPolicy===currentScoringPolicy&&options.realRosters&&options.teamLevelResults&&
+      typeof options.teamLevelResults==='object'&&!Array.isArray(options.teamLevelResults)&&
+      Object.values(options.teamLevelResults).every(n=>n===1),'Invalid team-level roster history')
+  }
   if(options.realRosters!==undefined){
     check(options.realRosters&&typeof options.realRosters==='object'&&!Array.isArray(options.realRosters),'Invalid real roster index')
     for(const roster of Object.values(options.realRosters))check(Array.isArray(roster)&&roster.every(p=>

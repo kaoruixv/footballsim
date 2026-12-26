@@ -17,6 +17,7 @@ export const plan = [
   ["club-match-v2", "node", "scripts/clubMatchParity.mjs", "--refined"],
   ["club-match-v3", "node", "scripts/clubMatchParity.mjs", "--v3"],
   ["club-match-v4", "node", "scripts/clubMatchParity.mjs", "--v4"],
+  ["club-match-dynamics", "node", "scripts/clubMatchDynamics.mjs"],
   ["unl", "node", "scripts/unl.mjs"],
   ["unlBrowser", "node", "scripts/unlBrowser.mjs"],
   ["tablesBrowser", "node", "scripts/tablesBrowser.mjs"],
