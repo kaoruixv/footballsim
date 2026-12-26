@@ -32,20 +32,73 @@
       "https://eredivisie.b-cdn.net/production/Overig/Programma-voorjaar-VriendenLoterij-Eredivisie-def.pdf"
     ],
     "FRA.1": [
-      "https://www.lfp.fr/assets/L1_MD_2526_CALENDRIER_CLAIR_2b3aa8edaf.pdf"
+      "https://www.lfp.fr/assets/L1_MD_2526_CALENDRIER_CLAIR_2b3aa8edaf.pdf",
+      "https://ligue1.com/fr/articles/l1_article_3570-programmation-tv-j17-l1-2526",
+      "https://ligue1.com/fr/articles/l1_article_3579-programmation-tv-j18-l1-2526",
+      "https://ligue1.com/fr/articles/l1_article_3605-programmation-tv-j19-l1-2526",
+      "https://ligue1.com/fr/articles/l1_article_3610-"
     ],
     "FRA.2": [
       "https://www.lfp.fr/assets/L2_BKT_2526_CALENDRIER_CLAIR_ba42544f2a.pdf",
       "https://www.lfp.fr/article/l-us-boulogne-cote-d-opale-repechee-en-ligue-2-bkt",
       "https://www.lfp.fr/article/commission-de-discipline-les-decisions-du-22-decembre-2025",
-      "https://www.lequipe.fr/Football/match-direct/ligue-2/2025-2026/bastia-red-star-live/676239"
+      "https://www.lequipe.fr/Football/match-direct/ligue-2/2025-2026/bastia-red-star-live/676239",
+      "https://ligue1.com/fr/articles/l1_article_3585-programmation-tv-j18-l2-2526",
+      "https://ligue1.com/fr/articles/l1_article_3677-programmation-tv-j19-l2-2526",
+      "https://ligue1.com/fr/articles/l1_article_3723-programmation-tv-j20-l2-2526",
+      "https://ligue1.com/fr/articles/l1_article_3779-programmation-tv-j21-l2-2526",
+      "https://ligue1.com/fr/articles/l1_article_3950-programmation-tv-j23-l2-2526"
     ],
     "ESP.1": [
       "https://rfef.es/sites/default/files/2025-07/Calendario_Liga_Primera_Division_2025-2026_0.pdf",
-      "https://rfef.es/es/noticias/aplazado-el-levante-ud-villarreal-cf-tras-los-avisos-de-alerta-roja-por-fuertes-lluvias"
+      "https://rfef.es/es/noticias/aplazado-el-levante-ud-villarreal-cf-tras-los-avisos-de-alerta-roja-por-fuertes-lluvias",
+      "https://www.laliga.com/noticias/horarios-de-la-jornada-18-de-laliga-ea-sports-2025-26",
+      "https://www.laliga.com/noticias/horarios-de-la-jornada-19-de-laliga-ea-sports-2025-26",
+      "https://www.laliga.com/es-GB/noticias/horarios-de-la-jornada-20-de-laliga-ea-sports-2025-26",
+      "https://www.teleprensa.com/deportes/derbi-entre-rcd-espanyol-fc-barcelona-disputara-3-enero-2100-primera-jornada-2026/202512011612272285995.amp.html",
+      "https://www.mundodeportivo.com/futbol/laliga/20251219/1002589788/conocen-dias-horarios-jornada-19-liga-ea-sports.html?facet=amp",
+      "https://www.europapress.es/deportes/futbol-00162/noticia-barca-visitara-anoeta-domingo-18-enero-real-madrid-recibira-levante-sabado-17-20251223122418.html"
     ],
     "ESP.2": [
-      "https://rfef.es/sites/default/files/2025-07/Calendario_Liga_Segunda_Division_2025-2026.pdf"
+      "https://rfef.es/sites/default/files/2025-07/Calendario_Liga_Segunda_Division_2025-2026.pdf",
+      "https://www.laliga.com/noticias/horarios-de-la-jornada-2o-de-laliga-hypermotion-2025-26",
+      "https://www.laliga.com/noticias/horarios-de-la-jornada-21-de-laliga-hypermotion-2025-26",
+      "https://www.laliga.com/noticias/horarios-de-la-jornada-22-de-laliga-hypermotion-2025-26"
+    ],
+    "ITA.1": [
+      "https://www.tuttomercatoweb.com/serie-a/serie-a-2025-26-ecco-il-calendario-completo-si-parte-il-prossimo-24-agosto-2111319",
+      "https://img.legaseriea.it/vimages/68e3e385/51%20-%20anticipi%20e%20posticipi%20Serie%20A%20Enilive%2025-26%20%2813-22%5E%29.pdf#page=5"
+    ],
+    "ITA.2": [
+      "https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/Calendario_SerieBKT_25-26.pdf#page=2",
+      "https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._64_del_25.11.2025_-_Programma_gare_19a_-_21a_giornata_Serie_BKT_2025-2026.pdf#page=1",
+      "https://www.tuttoveneziasport.it/primo-piano/serie-b-il-calendario-completo-del-venezia-all-ultima-giornata-arrivera-il-palermo-al-penzo-23665"
+    ],
+    "SWE.2": [
+      "https://superettan.se/nyheter/spelordningen-klar-for-superettan-2026/"
+    ],
+    "NOR.2": [
+      "https://www.fotball.no/turneringer/obosligaen/2025/slik-spilles-obos-ligaen-2026/"
+    ],
+    "IRL.1": [
+      "https://highlandradio.com/wp-content/uploads/2025/12/SSE-Airtricity-Mens-Premier-Division-2026-Fixtures-Final-release.pdf#page=2"
+    ],
+    "IRL.2": [
+      "https://d33kuhj6eu7i5b.cloudfront.net/8417/6587/7668/SSE_Airtricity_Mens_First_Division_-_2026_Fixtures_-_Final_release.pdf#page=1"
+    ],
+    "DEN.1": [
+      "https://superliga.dk/nyheder/kamptidspunkter/2025-2026/19-22-spillerunde-er-nu-fastlagt"
+    ],
+    "POL.1": [
+      "https://ekstraklasa.org/aktualnosci/terminarz-pko-bank-polski-ekstraklasy-w-sezonie-2025-26/",
+      "https://ekstraklasa.org/aktualnosci/terminarz-20-kolejki-2025-2026/",
+      "https://ekstraklasa.org/aktualnosci/terminarz-9-kolejki-2025-2026/"
+    ],
+    "AUT.1": [
+      "https://cdn.bundesliga.at/downloads/2025-12-16/ADMIRAL-Bundesliga_Spielplan-Grunddurchgang_Fruehjahr-2026.pdf#page=1"
+    ],
+    "CZE.1": [
+      "https://www.fotbal.cz/facr/document/download/153165#page=1"
     ]
   },
   "2026-07-01": {
@@ -79,6 +132,45 @@
     ],
     "FRA.2": [
       "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf"
+    ],
+    "ITA.1": [
+      "https://www.tuttomercatoweb.com/serie-a/serie-a-2026-2027-termina-il-sorteggio-ecco-le-38-giornate-del-prossimo-campionato-2241479",
+      "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf#page=1",
+      "https://www.sportitalia.it/2026/06/05/live-calendari-di-serie-a-tutto-pronto-per-i-sorteggi/"
+    ],
+    "SWE.2": [
+      "https://superettan.se/nyheter/spelordningen-klar-for-superettan-2026/",
+      "https://superettan.se/nyheter/sa-spelas-omgang-1-15-i-superettan/",
+      "https://superettan.se/nyheter/sa-spelas-omgang-16-26-i-superettan/"
+    ],
+    "NOR.2": [
+      "https://www.fotball.no/turneringer/obosligaen/2025/slik-spilles-obos-ligaen-2026/",
+      "https://www.fotball.no/turneringer/obosligaen/2026/slik-spilles-obos-ligaen-runde-15-til-24/",
+      "https://www.fotball.no/turneringer/obosligaen/2026/tv-kamper-obos-ligaen-runde-11---13/"
+    ],
+    "NED.2": [
+      "https://www.knvb.nl/downloads/bestand/30063/definitiefcompetitieprogrammakeukenkampioendivisie"
+    ],
+    "IRL.1": [
+      "https://highlandradio.com/wp-content/uploads/2025/12/SSE-Airtricity-Mens-Premier-Division-2026-Fixtures-Final-release.pdf#page=2",
+      "https://www.leagueofireland.ie/news/fixture-update-galway-united-v-shelbourne-sse-airtricity-mens-premier-division/",
+      "https://www.leagueofireland.ie/news/galway-united-fixture-updates-sse-airtricity-mens-premier-division/",
+      "https://www.leagueofireland.ie/news/fixture-update-sligo-rovers-v-shamrock-rovers/"
+    ],
+    "IRL.2": [
+      "https://d33kuhj6eu7i5b.cloudfront.net/8417/6587/7668/SSE_Airtricity_Mens_First_Division_-_2026_Fixtures_-_Final_release.pdf#page=1"
+    ],
+    "DEN.1": [
+      "https://www.superliga.dk/nyheder/kamptidspunkter/2026-2027/kampprogrammet-for-grundspillet-2026-27-er-fastlagt",
+      "https://cms.superliga.dk/media/amockaym/datoplan-efter%C3%A5r-2026.pdf#page=1",
+      "https://cms.superliga.dk/media/wx2hyvhr/datoplan-for%C3%A5r-2027.pdf#page=1"
+    ],
+    "POL.1": [
+      "https://ekstraklasa.org/aktualnosci/terminarz-pko-bank-polski-ekstraklasy-w-sezonie-2026-27/",
+      "https://ekstraklasa.org/aktualnosci/terminarz-1-kolejki-2026-2027/"
+    ],
+    "AUT.1": [
+      "https://cdn.bundesliga.at/downloads/2026-06-25/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27.pdf#page=1"
     ]
   }
 }

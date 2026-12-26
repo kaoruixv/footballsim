@@ -128,15 +128,30 @@ export function validatePack(p:Pack, start:Start, code:string) {
       count(r.away,r.ag,r.hg);
     }
   }
-  const fixtures=new Set(p.results.filter(r=>r.counts).map(r=>r.home+'/'+r.away));
+  // Both Irish divisions play four legs. Each ordered pair must occur twice
+  // across the frozen results and the outstanding schedule combined.
+  const visits=code==='IRL.1'||code==='IRL.2'?2:1;
+  const fixtures=new Map<string,number>();
+  function countPair(home:string,away:string){
+    const key=home+'/'+away;
+    const count=(fixtures.get(key)??0)+1;
+    check(count<=visits,'Duplicate opening fixture.');
+    fixtures.set(key,count);
+  }
+  if(p.opening)for(const r of p.results)if(r.counts)countPair(r.home,r.away);
   const bookings=new Set<string>();
+  const rounds=new Set<string>();
   for (const g of p.scheduled??[]) {
     if(p.opening){
-      check(g.home!==g.away&&Number.isSafeInteger(g.round)&&g.round>0&&!fixtures.has(g.home+'/'+g.away),'Duplicate or invalid opening fixture.');
-      fixtures.add(g.home+'/'+g.away);
+      check(g.home!==g.away&&Number.isSafeInteger(g.round)&&g.round>0,'Duplicate or invalid opening fixture.');
+      countPair(g.home,g.away);
       for(const id of [g.home,g.away]){
         check(!bookings.has(g.date+'/'+id),'Duplicate opening date.');
         bookings.add(g.date+'/'+id);
+        if(p.tier){
+          check(!rounds.has(g.round+'/'+id),'Duplicate opening round.');
+          rounds.add(g.round+'/'+id);
+        }
       }
     }
     check(validDate(g.date) && g.date>=start && member(g.home) && member(g.away) &&
@@ -149,9 +164,9 @@ export function validatePack(p:Pack, start:Start, code:string) {
     if(p.opening.postponed){
       const {home,away,round}=p.opening.postponed;
       check(member(home)&&member(away)&&home!==away&&Number.isSafeInteger(round)&&round>0&&!fixtures.has(home+'/'+away));
-      fixtures.add(home+'/'+away);
+      countPair(home,away);
     }
-    if(p.tier)check(fixtures.size===size*(size-1),'Incomplete published season.');
+    if(p.tier)check(fixtures.size===size*(size-1)&&[...fixtures.values()].every(n=>n===visits),'Incomplete published season.');
     else {
       check(p.ties?.length&&p.scheduled?.length===p.ties.length*(code==='ENG.EFL'?2:1));
       for(const pair of p.ties){

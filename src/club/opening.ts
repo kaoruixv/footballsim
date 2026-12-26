@@ -32,9 +32,43 @@ export async function openingPacks(packs:Pack[]):Promise<Pack[]> {
 
 // Draw records reference clubs in the same snapshot. Borrowing the validated
 // league entries also preserves the profile and roster workstream's identifiers.
-type CupRelease={knownBy:string;source:string;leagues:string[];games:[string,string,string][]}
+type CupRelease={roundOnly?:boolean;bracketSource?:string;knownBy:string;source:string;leagues:string[];games:[string,string,string][]}
 export function cupRelease(start:Pack['start'],code:string):CupRelease|undefined {
   const january:Record<string,CupRelease>={
+    'POL.Cup':{knownBy:'2025-12-10',leagues:['POL.1','POL.3','POL.4.2','POL.4.4'],roundOnly:true,
+      source:'https://www.rmf24.pl/pilka-nozna/news-puchar-polski-rozlosowano-pary-cwiercfinalowe%2CnId%2C8048370',
+      games:[
+        ['2026-03-04','KKS Lech Poznań','Górnik Zabrze'],
+        ['2026-03-04','GKS Katowice','Widzew Łódź'],
+        ['2026-03-04','Zawisza Bydgoszcz','Chojniczanka Chojnice'],
+        ['2026-03-04','Avia Swidnik','Raków Częstochowa']
+      ]},
+    'AUT.Cup':{knownBy:'2025-11-20',leagues:['AUT.1'],
+      source:'https://www.ligaportal.at/bundesliga/allgemein/19854-oefb-cup-viertelfinal-termine-fixiert-eroeffnung-mit-linzer-derby',
+      games:[
+        ['2026-01-30','LASK Linz','FC Blau-Weiß Linz'],
+        ['2026-01-31','SV Ried','SK Rapid Wien'],
+        ['2026-02-01','SCR Altach','SK Sturm Graz'],
+        ['2026-02-01','Wolfsberger AC','FC RB Salzburg']
+      ]},
+    'SUI.Cup':{knownBy:'2025-12-12',leagues:['SUI.1','SUI.2'],
+      source:'https://www.football.ch/desktopdefault.aspx/tabid-3813/11153_read-277617/',
+      games:[
+        ['2026-02-03','Xamax Neuchâtel','Yverdon-Sport FC'],
+        ['2026-02-03','Grasshoppers Zürich','FC Sion'],
+        ['2026-02-04','Stade Lausanne-Ouchy','FC Luzern'],
+        ['2026-02-04','FC St. Gallen','FC Basel']
+      ]},
+    // Adjacent winners meet, first winner hosts the first leg.
+    'BEL.Cup':{knownBy:'2025-12-12',leagues:['BEL.1'],
+      source:'https://www.voetbalprimeur.be/nieuws/1721307/speeldata-voor-kwartfinales-in-croky-cup-bekend.html',
+      bracketSource:'https://www.proleague.be/nieuws/loting-kwartfinales-rsc-anderlecht-neemt-het-op-tegen-kaa-gent',
+      games:[
+        ['2026-01-13','Sporting Charleroi','Club Brugge'],
+        ['2026-01-14','FCV Dender EH','Saint-Gilloise'],
+        ['2026-01-15','RSC Anderlecht','KAA Gent'],
+        ['2026-01-13','Royal Antwerp FC','RAAL La Louvière']
+      ]},
     'GER.Cup':{knownBy:'2025-12-31',leagues:['GER.1','GER.2'],
       source:'https://media.dfl.de/sites/2/2025/12/zuRQPmWY_BL_Spieltage-20-24.pdf',
       games:[
@@ -83,7 +117,7 @@ export function publishedCup(p:Pack,release:CupRelease,leagues:Pack[]):Pack {
   if(release.knownBy>=p.start||leagues.some(l=>l.start!==p.start))throw Error('Invalid cup cutoff')
   const scheduled=release.games.map(([date,h,a])=>({date,home:resolve(h),away:resolve(a),round:1}))
   return {...p,source:release.source,status:'published_draw',clubs,estimates,scheduled,fixtureRevision:'r2-v1',
-    opening:{sources:[release.source],provisional:[]},ties:scheduled.map(g=>[g.home,g.away]),details:Object.keys(clubs)}
+    opening:{sources:release.bracketSource?[release.source,release.bracketSource]:[release.source],provisional:release.roundOnly?scheduled.map(g=>g.home+'/'+g.away):[]},ties:scheduled.map(g=>[g.home,g.away]),details:Object.keys(clubs)}
 }
 
 // LFP ruling of 22 December. This award was absent from the score feed.
