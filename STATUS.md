@@ -2,16 +2,13 @@
 
 ## 1.4.0 integration · 2026-12-26
 
-- Local branch `codex/140-integration` in `work/140-integration` starts at `266aa5c8e766f9f40db3ce9dcce9d009d97c748b`. This handoff changes documentation only. No version bump, push, main merge or deployment.
-- Already included: R5 UNL through `ff7922af`, AFC 2010 withdrawal repair `f90d2abd` (from `bdc7bcc1`), R1 runner `de534f74` and national replay registration `458fc12d`, single format dialog `06c433fd` and browser synchronization `266aa5c8`. Preserve these changes when resolving overlaps. Do not reapply them.
-- Verified base: `../140-unl-afc-check` at the exact commit above passed **33/33, zero reused** with `bash scripts/clubIntegratedBrowserQa.sh --fresh`. Rechecked `--verify` successfully against host receipt `../qa-club-elo-table/browser-fLybJT`. Includes national replay and all five previously blocked browser gates. The receipt belongs only to that checkout and commit.
-
-### Remaining integration steps
-
-1. Review committed R2 fixtures, R3 league engine, R4 match parity, R6 club profiles, R7 launcher and R8 competition UI handoffs. Compare shared ancestry and existing R7/R8 integration work before applying changes. Bring in the R3 contracts before dependent views.
-2. Preserve R2 source cutoffs, R5 standings and dialog behavior, R6 profile links and R1 navigation waits. Reconcile shared fixture, selection and competition views. Run affected checks after each batch.
-3. Register missing suites once in `scripts/qaPlan.mjs`, including R8's `clubCompetitionBrowser` when integrated. Check nested suites, update the expected receipt count and TESTING.md, then run the receipt and runner tests.
-4. On the final clean candidate run `bash scripts/clubIntegratedBrowserQa.sh --fresh` followed by `bash scripts/clubIntegratedBrowserQa.sh --verify`. Record the new SHA and receipt. Main merge and deployment require explicit approval.
+- Local `codex/140-integration` in `work/140-integration`. Base `266aa5c8e766f9f40db3ce9dcce9d009d97c748b` retains R1, R5 including the single format dialog, and the AFC 2010 withdrawal fix. Version remains 1.3.1. No push, main merge or deployment.
+- Reused R7 integration `c0741b01` via `9498dad2` (R2 `3330eff7`, R3 `4c0a7a73`, R6 `b3ace8b4`, R7 `ea4510c5`) and R8 integration `add8b3be` via `453f5977` (R8 `f883ef73`, earlier R4/R5/R6). Merged R4 `27aa67e8` via `87b1a0c9`. All six tips and the verified base are ancestors.
+- `270c12d7` pairs v4 scoring with selective-v3 for new current-policy saves. Unmarked 1.3.1 and v1–3 scoring previews with v6 Elo retain the prior pyramid. Kept fixture publication flags, provisional dates, profile access and bracket navigation. Expanded [R1 QA](scripts/qaPlan.mjs) to 56 checks. First fresh run passed 55/56. Workshop rejected scored engine versions when copying a league.
+- `4d3fd5364058f16864291d9eb7bcd1ec25c168c5` adds known scoring and season combinations to the Workshop allowlist and checks version round trips plus unknown-version rejection. Both combined calendar widths passed the 380-fixture copy, mixed knockout and source isolation test.
+- **PASS 56/56, zero reused** on `4d3fd536`. `bash scripts/clubIntegratedBrowserQa.sh --fresh` and `bash scripts/clubIntegratedBrowserQa.sh --verify` passed in this worktree. Local [receipt summary](../qa-club-elo-table/browser-1yvwTI/summary.txt). Includes all 33 base checks, the two 2036 seeds on both starts, all five scoring modes, 21 national regional routes, 276 historical starts and full save recovery. Chrome mobile emulation only.
+- Additional logs in `/tmp/fs140combined`. On `4d3fd536`, upgrade checks passed with `../rc-083` and `../qa-resumable --expect-intact`, plus stage5b and scoring save continuation against 1.3.1. On the preceding integration tree (only Workshop version support and its regression changed afterward), engine, editions, timelines, national resume, tactics, national matrix (170 timelines, 31,324 matches), club domestic/season, match profile, R4 independent archives and R1 runner guards passed.
+- No outstanding integration test failures. Preserve [R2 source gaps](R2-FIXTURES.md), [R3 federation exceptions](R3-FEDERATIONS.md) and [R4 calibration limits](PERFORMANCE.md). Next prepare version and changelog for an approved release. This documentation commit is separate from the tested candidate. Run fresh QA and verify on the exact final release commit. No authorization to merge into main or deploy.
 
 ## Public repository baseline
 - Observed 2026-12-25: `main` at `3bb4dd7f1ee28022b2ba7aac6e848c81e01f4f11`, package/changelog version 1.3.0 (competition logos).
