@@ -5,12 +5,12 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 try {
   const {calibratedRating}=await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   const {create,apply,current,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const {create:createSave,change,storageCopy,branch,validate,playableClubSave,currentEloPolicy}=await server.ssrLoadModule('/src/club/saves.ts')
+  const {create:createSave,change,storageCopy,branch,validate,playableClubSave}=await server.ssrLoadModule('/src/club/saves.ts')
   const {reserveRulesEnabled}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const {currentScoringPolicy}=await server.ssrLoadModule('/src/engine/club/match.ts')
   const read=path=>JSON.parse(readFileSync(path))
   const base=read('src/engine/club/eloRatingsV6.json'), changes=read('src/engine/club/eloRatingsV7.json')
-  assert.equal(currentEloPolicy,'half-year-v7')
+  const currentEloPolicy='half-year-v7'
   assert.equal(Object.keys(changes).length,4)
   assert(reserveRulesEnabled({eloPolicy:currentEloPolicy}))
   for(const [i,start] of ['2026-01-01','2026-07-01'].entries()){

@@ -84,7 +84,7 @@ function checkSettings(packs: Pack[], settings: Settings) {
 function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
   const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>buildEditions(data,play,finish,rating)
   const run=(builder:typeof build)=>input.options.coaching||input.options.scoringPolicy===currentScoringPolicy?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
-  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
+  check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
   if(!input.options.eloPolicy)return run(build)
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
@@ -397,7 +397,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
   check(packs.length, 'Select competitions')
   if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   // Moderate short-term match variance for the new policy; persisted with the save.
-  if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7')&&options.chaos===undefined)options={...options,chaos:55}
+  if((options.eloPolicy==='half-year-v3'||options.eloPolicy==='half-year-v4'||options.eloPolicy==='half-year-v5'||options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||options.eloPolicy==='half-year-v8')&&options.chaos===undefined)options={...options,chaos:55}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion &&
     ['UEFA.cl','UEFA.el','UEFA.co'].every(code=>settings[code]))
     options={uefaPolicy:'linked-v1',coefficientHistory:startingHistory(packs[0].start),...options}

@@ -1,0 +1,1073 @@
+[
+  {
+    "club": "FC Blau-Weiß Linz",
+    "id": "76037365c1fd848fd3dd",
+    "owner_input": [
+      1444.0,
+      1455.0
+    ],
+    "proposal": [
+      1409.0,
+      1455.0
+    ],
+    "approved": [
+      1444,
+      1455
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Qarabağ FK",
+    "id": "aa067db02a81cc1f6397",
+    "owner_input": [
+      1578.0,
+      1543.0
+    ],
+    "proposal": [
+      1598.0,
+      1543.0
+    ],
+    "approved": [
+      1578,
+      1543
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Club Brugge",
+    "id": "779d35502e3e78ccd05d",
+    "owner_input": [
+      1781.0,
+      1804.0
+    ],
+    "proposal": [
+      1781.0,
+      1824.0
+    ],
+    "approved": [
+      1781,
+      1804
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Baranavicy",
+    "id": "ef5a4153480807b2caaa",
+    "owner_input": [
+      1343.0,
+      1317.0
+    ],
+    "proposal": [
+      1343.0,
+      1287.0
+    ],
+    "approved": [
+      1343,
+      1317
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "PFC Botev Plovdiv",
+    "id": "1d7070572e7310cf792e",
+    "owner_input": [
+      1343.0,
+      1363.0
+    ],
+    "proposal": [
+      1323.0,
+      1363.0
+    ],
+    "approved": [
+      1343,
+      1363
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Aris Limassol FC",
+    "id": "8cc907bf01941efa87cb",
+    "owner_input": [
+      1630.0,
+      1618.0
+    ],
+    "proposal": [
+      1630.0,
+      1598.0
+    ],
+    "approved": [
+      1630,
+      1618
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "AC Sparta Praha",
+    "id": "b96420272ec47d8c9c05",
+    "owner_input": [
+      1699.0,
+      1719.0
+    ],
+    "proposal": [
+      1679.0,
+      1719.0
+    ],
+    "approved": [
+      1699,
+      1719
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Hradec Králové",
+    "id": "c0133166a9243a591820",
+    "owner_input": [
+      1525.0,
+      1556.0
+    ],
+    "proposal": [
+      1525.0,
+      1576.0
+    ],
+    "approved": [
+      1525,
+      1556
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "1. FC Slovácko",
+    "id": "1c1f1ffa3a95fe047fd5",
+    "owner_input": [
+      1463.0,
+      1468.0
+    ],
+    "proposal": [
+      1443.0,
+      1443.0
+    ],
+    "approved": [
+      1463,
+      1468
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FK Dukla Praha",
+    "id": "d0c0c45be2f4df871d50",
+    "owner_input": [
+      1388.0,
+      1363.0
+    ],
+    "proposal": [
+      1388.0,
+      1363.0
+    ],
+    "approved": [
+      1413,
+      1388
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "FC Midtjylland",
+    "id": "3aaa234db9e1a4b77456",
+    "owner_input": [
+      1714.0,
+      1713.0
+    ],
+    "proposal": [
+      1734.0,
+      1728.0
+    ],
+    "approved": [
+      1714,
+      1713
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Aalborg BK",
+    "id": "f3a3c2cb9785c7a781df",
+    "owner_input": [
+      1467.0,
+      1470.0
+    ],
+    "proposal": [
+      1437.0,
+      1470.0
+    ],
+    "approved": [
+      1467,
+      1470
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "AFC Bournemouth",
+    "id": "7c2ddd92cacee22f728a",
+    "owner_input": [
+      1834.0,
+      1857.0
+    ],
+    "proposal": [
+      1814.0,
+      1882.0
+    ],
+    "approved": [
+      1834,
+      1857
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Chelsea FC",
+    "id": "4c439c8242df8f29eaae",
+    "owner_input": [
+      1854.0,
+      1888.0
+    ],
+    "proposal": [
+      1854.0,
+      1863.0
+    ],
+    "approved": [
+      1870,
+      1863
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Manchester United FC",
+    "id": "43490ce67075bb9ba7c0",
+    "owner_input": [
+      1853.0,
+      1798.0
+    ],
+    "proposal": [
+      1853.0,
+      1848.0
+    ],
+    "approved": [
+      1853,
+      1840
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Newcastle United FC",
+    "id": "357d49f61aea78290e30",
+    "owner_input": [
+      1870.0,
+      1840.0
+    ],
+    "proposal": [
+      1870.0,
+      1830.0
+    ],
+    "approved": [
+      1870,
+      1840
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Tottenham Hotspur FC",
+    "id": "7675657a08058bfbef22",
+    "owner_input": [
+      1840.0,
+      1853.0
+    ],
+    "proposal": [
+      1840.0,
+      1828.0
+    ],
+    "approved": [
+      1840,
+      1853
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Crystal Palace FC",
+    "id": "ceff73f466a65f331460",
+    "owner_input": [
+      1780.0,
+      1720.0
+    ],
+    "proposal": [
+      1780.0,
+      1720.0
+    ],
+    "approved": [
+      1800,
+      1730
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Coventry City FC",
+    "id": "0de04a28441a0b55d92c",
+    "owner_input": [
+      1684.0,
+      1701.0
+    ],
+    "proposal": [
+      1709.0,
+      1701.0
+    ],
+    "approved": [
+      1709,
+      1760
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Ipswich Town FC",
+    "id": "97b559a0a85f9d8dce76",
+    "owner_input": [
+      1667.0,
+      1683.0
+    ],
+    "proposal": [
+      1667.0,
+      1683.0
+    ],
+    "approved": [
+      1667,
+      1700
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Hull City AFC",
+    "id": "d803c8216e2723e8e1dc",
+    "owner_input": [
+      1625.0,
+      1665.0
+    ],
+    "proposal": [
+      1625.0,
+      1665.0
+    ],
+    "approved": [
+      1625,
+      1685
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Leicester City FC",
+    "id": "78563beb3de15795fb63",
+    "owner_input": [
+      1648.0,
+      1598.0
+    ],
+    "proposal": [
+      1628.0,
+      1598.0
+    ],
+    "approved": [
+      1628,
+      1568
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Portsmouth FC",
+    "id": "53b843b279e3dd2207cd",
+    "owner_input": [
+      1568.0,
+      1576.0
+    ],
+    "proposal": [
+      1548.0,
+      1576.0
+    ],
+    "approved": [
+      1568,
+      1576
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Bradford City AFC",
+    "id": "18e29841a881ae8e1d8d",
+    "owner_input": [
+      1504.0,
+      1489.0
+    ],
+    "proposal": [
+      1539.0,
+      1489.0
+    ],
+    "approved": [
+      1504,
+      1489
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Sheffield Wednesday FC",
+    "id": "0f8655284a8ce7182b8a",
+    "owner_input": [
+      1501.0,
+      1500.0
+    ],
+    "proposal": [
+      1466.0,
+      1480.0
+    ],
+    "approved": [
+      1501,
+      1500
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Rochdale AFC",
+    "id": "29a6cfc2c4c4fa8af014",
+    "owner_input": [
+      1323.0,
+      1427.0
+    ],
+    "proposal": [
+      1383.0,
+      1427.0
+    ],
+    "approved": [
+      1323,
+      1427
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Crewe Alexandra FC",
+    "id": "e297784f3d19ff2f5e39",
+    "owner_input": [
+      1413.0,
+      1412.0
+    ],
+    "proposal": [
+      1393.0,
+      1412.0
+    ],
+    "approved": [
+      1413,
+      1412
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Yeovil Town FC",
+    "id": "7e073ff83091c4f367f6",
+    "owner_input": [
+      1247.0,
+      1235.0
+    ],
+    "proposal": [
+      1237.0,
+      1235.0
+    ],
+    "approved": [
+      1267,
+      1255
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Atlético Madrid",
+    "id": "6a675cadeaa74c5b9d8f",
+    "owner_input": [
+      1966.0,
+      1938.0
+    ],
+    "proposal": [
+      1966.0,
+      1898.0
+    ],
+    "approved": [
+      1966,
+      1918
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Rayo Vallecano",
+    "id": "d0526a0e5e78f5c686e7",
+    "owner_input": [
+      1722.0,
+      1729.0
+    ],
+    "proposal": [
+      1722.0,
+      1759.0
+    ],
+    "approved": [
+      1722,
+      1729
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Girona FC",
+    "id": "de736bb4869bfbe14f20",
+    "owner_input": [
+      1701.0,
+      1718.0
+    ],
+    "proposal": [
+      1686.0,
+      1718.0
+    ],
+    "approved": [
+      1701,
+      1718
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Real Racing Santander",
+    "id": "c63a0f49cba6687b89d9",
+    "owner_input": [
+      1677.0,
+      1692.0
+    ],
+    "proposal": [
+      1697.0,
+      1692.0
+    ],
+    "approved": [
+      1677,
+      1692
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Granada CF",
+    "id": "c620c25f665f5d933245",
+    "owner_input": [
+      1686.0,
+      1678.0
+    ],
+    "proposal": [
+      1666.0,
+      1678.0
+    ],
+    "approved": [
+      1686,
+      1678
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "RC Lens",
+    "id": "389636ac4c7a980f31c9",
+    "owner_input": [
+      1789.0,
+      1809.0
+    ],
+    "proposal": [
+      1829.0,
+      1809.0
+    ],
+    "approved": [
+      1809,
+      1809
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "AJ Auxerre",
+    "id": "2b5d62e44bcf5c484292",
+    "owner_input": [
+      1620.0,
+      1649.0
+    ],
+    "proposal": [
+      1620.0,
+      1669.0
+    ],
+    "approved": [
+      1620,
+      1649
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Metz",
+    "id": "69ca529c029d8db9a99f",
+    "owner_input": [
+      1626.0,
+      1611.0
+    ],
+    "proposal": [
+      1606.0,
+      1576.0
+    ],
+    "approved": [
+      1626,
+      1611
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "SC Bastia",
+    "id": "dcf44178f02c35dea253",
+    "owner_input": [
+      1492.0,
+      1493.0
+    ],
+    "proposal": [
+      1452.0,
+      1493.0
+    ],
+    "approved": [
+      1472,
+      1493
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Amiens SC",
+    "id": "ec0476f4ca8f201ab251",
+    "owner_input": [
+      1494.0,
+      1470.0
+    ],
+    "proposal": [
+      1494.0,
+      1450.0
+    ],
+    "approved": [
+      1494,
+      1470
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "RB Leipzig",
+    "id": "bcccac9bcd84efb520a7",
+    "owner_input": [
+      1837.0,
+      1832.0
+    ],
+    "proposal": [
+      1852.0,
+      1832.0
+    ],
+    "approved": [
+      1837,
+      1832
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "1. FSV Mainz 05",
+    "id": "c3f74915f5026b4ac007",
+    "owner_input": [
+      1744.0,
+      1754.0
+    ],
+    "proposal": [
+      1704.0,
+      1754.0
+    ],
+    "approved": [
+      1744,
+      1754
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "TSG 1899 Hoffenheim",
+    "id": "90bc32b9ef440f4ac84b",
+    "owner_input": [
+      1716.0,
+      1725.0
+    ],
+    "proposal": [
+      1751.0,
+      1750.0
+    ],
+    "approved": [
+      1731,
+      1735
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Hertha BSC",
+    "id": "682e1db5954105890edc",
+    "owner_input": [
+      1634.0,
+      1619.0
+    ],
+    "proposal": [
+      1654.0,
+      1619.0
+    ],
+    "approved": [
+      1634,
+      1619
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC St. Pauli",
+    "id": "ee19e71030305b3b57aa",
+    "owner_input": [
+      1647.0,
+      1626.0
+    ],
+    "proposal": [
+      1647.0,
+      1611.0
+    ],
+    "approved": [
+      1647,
+      1626
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Fortuna Düsseldorf",
+    "id": "a9dbd9c42729813adacd",
+    "owner_input": [
+      1585.0,
+      1592.0
+    ],
+    "proposal": [
+      1555.0,
+      1592.0
+    ],
+    "approved": [
+      1585,
+      1592
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Hansa Rostock",
+    "id": "668ba81eeb3f7885482f",
+    "owner_input": [
+      1538.0,
+      1550.0
+    ],
+    "proposal": [
+      1538.0,
+      1550.0
+    ],
+    "approved": [
+      1563,
+      1575
+    ],
+    "reason": "owner requested adjustment"
+  },
+  {
+    "club": "Saint Joseph's FC",
+    "id": "70752abd0002ebdf706e",
+    "owner_input": [
+      1211.0,
+      1203.0
+    ],
+    "proposal": [
+      1251.0,
+      1203.0
+    ],
+    "approved": [
+      1211,
+      1203
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "College Europa FC",
+    "id": "f15c29217f90ac74863d",
+    "owner_input": [
+      1118.0,
+      1138.0
+    ],
+    "proposal": [
+      1148.0,
+      1138.0
+    ],
+    "approved": [
+      1118,
+      1138
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Gyirmót FC Győr",
+    "id": "7d194d1e6612625a551d",
+    "owner_input": [
+      1563.0,
+      1577.0
+    ],
+    "proposal": [
+      1583.0,
+      1577.0
+    ],
+    "approved": [
+      1563,
+      1577
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Beitar Jerusalem FC",
+    "id": "4ec86cdd1e2dcc3928e3",
+    "owner_input": [
+      1497.0,
+      1546.0
+    ],
+    "proposal": [
+      1537.0,
+      1546.0
+    ],
+    "approved": [
+      1497,
+      1546
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Genoa CFC",
+    "id": "482a51d1604f2b33cbfa",
+    "owner_input": [
+      1683.0,
+      1725.0
+    ],
+    "proposal": [
+      1663.0,
+      1725.0
+    ],
+    "approved": [
+      1683,
+      1725
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "US Catanzaro",
+    "id": "c46126c33273c73731d2",
+    "owner_input": [
+      1588.0,
+      1594.0
+    ],
+    "proposal": [
+      1603.0,
+      1594.0
+    ],
+    "approved": [
+      1588,
+      1594
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Südtirol",
+    "id": "d2901a549df440d795dc",
+    "owner_input": [
+      1521.0,
+      1537.0
+    ],
+    "proposal": [
+      1501.0,
+      1537.0
+    ],
+    "approved": [
+      1521,
+      1537
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FK Shkëndija 79",
+    "id": "526554302d0e05030a1f",
+    "owner_input": [
+      1411.0,
+      1428.0
+    ],
+    "proposal": [
+      1426.0,
+      1428.0
+    ],
+    "approved": [
+      1411,
+      1428
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Sparta Rotterdam",
+    "id": "2be5d250018181949d6c",
+    "owner_input": [
+      1530.0,
+      1509.0
+    ],
+    "proposal": [
+      1530.0,
+      1494.0
+    ],
+    "approved": [
+      1530,
+      1509
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Widzew Łódź",
+    "id": "8fcb923ecf53318ecdec",
+    "owner_input": [
+      1557.0,
+      1575.0
+    ],
+    "proposal": [
+      1532.0,
+      1575.0
+    ],
+    "approved": [
+      1557,
+      1575
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "PFC CSKA Moskva",
+    "id": "c884a24daefd0523aefa",
+    "owner_input": [
+      1732.0,
+      1741.0
+    ],
+    "proposal": [
+      1732.0,
+      1711.0
+    ],
+    "approved": [
+      1732,
+      1741
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Dynamo Moskva",
+    "id": "8588537a95842e76b54a",
+    "owner_input": [
+      1650.0,
+      1673.0
+    ],
+    "proposal": [
+      1625.0,
+      1673.0
+    ],
+    "approved": [
+      1650,
+      1673
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Lausanne",
+    "id": "1b051808a4fd40da9731",
+    "owner_input": [
+      1545.0,
+      1551.0
+    ],
+    "proposal": [
+      1545.0,
+      1511.0
+    ],
+    "approved": [
+      1545,
+      1551
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Košice",
+    "id": "574ce50536e5387fd92d",
+    "owner_input": [
+      1375.0,
+      1393.0
+    ],
+    "proposal": [
+      1340.0,
+      1393.0
+    ],
+    "approved": [
+      1375,
+      1393
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Malmö FF",
+    "id": "91f7230f8d4af4abe4ec",
+    "owner_input": [
+      1621.0,
+      1639.0
+    ],
+    "proposal": [
+      1601.0,
+      1604.0
+    ],
+    "approved": [
+      1621,
+      1639
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "IFK Göteborg",
+    "id": "44384e3d365f98764cff",
+    "owner_input": [
+      1594.0,
+      1611.0
+    ],
+    "proposal": [
+      1594.0,
+      1581.0
+    ],
+    "approved": [
+      1594,
+      1611
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "FC Dynamo Kyiv",
+    "id": "556189165ed0a9a9189f",
+    "owner_input": [
+      1626.0,
+      1644.0
+    ],
+    "proposal": [
+      1586.0,
+      1644.0
+    ],
+    "approved": [
+      1626,
+      1644
+    ],
+    "reason": "owner exception: keep reviewed input"
+  },
+  {
+    "club": "Wrexham AFC",
+    "id": "f1af029686676a0f6787",
+    "owner_input": [
+      1597.0,
+      1614.0
+    ],
+    "proposal": [
+      1612.0,
+      1614.0
+    ],
+    "approved": [
+      1597,
+      1614
+    ],
+    "reason": "owner exception: keep reviewed input"
+  }
+]

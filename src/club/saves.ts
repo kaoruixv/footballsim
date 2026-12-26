@@ -43,7 +43,7 @@ export function validate(t:Timeline) {
     'Unsupported club save or database version.');
   check(t.id && t.name.trim() && t.name.length<=64 && Number.isInteger(t.seed) && t.seed>=0 && t.seed<=0xffffffff
     && Number.isSafeInteger(t.revision) && t.revision>=0 && validDate(t.date) && t.date>=t.start);
-  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7'].includes(t.eloPolicy),'Unsupported club Elo policy.');
+  check(t.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(t.eloPolicy),'Unsupported club Elo policy.');
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
@@ -227,8 +227,8 @@ async function read<T>(store:string, query:(s:IDBObjectStore)=>IDBRequest<T>):Pr
 export async function list() {
   return (await read<Summary[]>('list',s=>s.getAll())).sort((a,b)=>b.saved-a.saved);
 }
-export const currentEloPolicy='half-year-v7' as const;
-export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v6';
+export const currentEloPolicy='half-year-v8' as const;
+export const playableClubSave=(t:Pick<Summary,'eloPolicy'>)=>t.eloPolicy===currentEloPolicy||t.eloPolicy==='half-year-v6'||t.eloPolicy==='half-year-v7';
 export async function readClubBackup(id:string) {
   const t=await read<Timeline>('timelines',s=>s.get(id));
   check(t,'Club save unavailable. Reopen the timeline list.');

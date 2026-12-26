@@ -11,7 +11,7 @@ try{
   const {calibratedRating}=await server.ssrLoadModule('/src/engine/club/eloCalibration.ts')
   const {create,validate,currentEloPolicy,playableClubSave}=await server.ssrLoadModule('/src/club/saves.ts')
   const start='2026-07-01', policy='half-year-v6'
-  assert.equal(currentEloPolicy,'half-year-v7')
+  assert.equal(currentEloPolicy,'half-year-v8')
   const club=(id,name,association)=>({id,name,association,elo:1500})
   const calFor=clubs=>new Calendar({start,seed:2,settings:{},packs:[],options:{domesticVersion:7,eloPolicy:policy,reserve:clubs},date:'2027-06-30',played:[],edits:{}})
   const edition=(code,clubs)=>({competition:code,title:code,season:'2026-27',table:clubs.map((c,i)=>({club:c.id,rank:i+1,points:90-i*5})),clubs:Object.fromEntries(clubs.map(c=>[c.id,c])),complete:true,fixtures:[],movements:[],warnings:[],champion:clubs[0].id})

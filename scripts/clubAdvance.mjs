@@ -6,7 +6,7 @@ const policy=process.argv[2]??'half-year-v1'
 const selective=process.argv[4]==='selective'
 const seed=Number(process.argv[5]??19)
 const through=process.argv[3]??'2035-07-01'
-assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6'].includes(policy))
+assert(['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(policy))
 assert(/^20\d\d-07-01$/.test(through)&&through>='2028-07-01')
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
@@ -118,7 +118,7 @@ try{
   }
   for(const start of ['2026-01-01','2026-07-01']){
     const chosen={'UEFA.cl':'background'}
-    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,policy==='half-year-v6')},seed)
+    let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy))},seed)
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)
     console.log(start,policy,seed,pools,'database-only')
