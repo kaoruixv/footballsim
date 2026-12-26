@@ -209,7 +209,7 @@ try {
     await click('History');
     await click(/^2025-26/);
     await p.getByLabel('Match filter').waitFor();
-    await p.locator('.club-fixture-tile').getByText('simulated',{exact:true}).first().waitFor();
+    await p.locator('.club-fixture-tile').getByText('simulated result · generated fixture',{exact:true}).first().waitFor();
     await p.getByRole('button',{name:'Edit result',exact:true}).first().waitFor();
     assert(!requests.some(url=>url.includes('/slices/')||url.includes('/real-rosters/')));
     await p.getByText('Saved · Revision 6').waitFor();
