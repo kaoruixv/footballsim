@@ -1,3 +1,4 @@
+import {checkProfileAssets} from './checkProfileAssets.mjs'
 // Run after the public build, including on a checkout with private data present.
 import assert from 'node:assert/strict';
 import release from '../src/club/release.json' with {type:'json'};
@@ -63,23 +64,7 @@ for(const start of ['2026-01-01','2026-07-01']){
   }
 }
 // Profile-only assets are intentionally independent of versioned simulation packs.
-const profileRoot=join(dir,'club-profiles'),profileSource='club-data/profiles';
-assert.deepEqual(readdirSync(profileRoot).sort(),['coverage.json','records','verified-grounds.json']);
-assert.deepEqual(readdirSync(join(profileRoot,'records')).sort(),readdirSync(join(profileSource,'records')).sort());
-let profileCount=0;
-for(const file of ['coverage.json','verified-grounds.json',...readdirSync(join(profileRoot,'records')).map(f=>'records/'+f)]){
-  const data=readFileSync(join(profileRoot,file));
-  assert(data.equals(readFileSync(join(profileSource,file))), 'Profile asset differs: '+file);
-  if(file.startsWith('records/')){
-    assert(/^records\/[a-f0-9]{2}\.json$/.test(file));
-    for(const [id,record] of Object.entries(JSON.parse(data))) {
-      assert.equal(id,record.id);
-      assert(!('elo' in record)&&!('rating' in record),'Unexpected club strength in profile assets');
-      profileCount++;
-    }
-  }
-}
-assert.equal(profileCount,4152);
+checkProfileAssets(dir);
 const assets=readdirSync(join(dir,'assets'));
 const chunks=assets.filter(f=>f.endsWith('.js')).map(f=>{
   const contents=readFileSync(join(dir,'assets',f));

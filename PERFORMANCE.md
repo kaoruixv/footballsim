@@ -65,3 +65,35 @@ One fresh process per build and start using node --expose-gc ../qa-c66-memory/lo
 ## Integrated club simulation initialization (2026-12-25)
 - Reproduce with `node scripts/clubEloBegin.mjs` in the RC. Ten edited/forked ENG.1/ENG.2 starts (five seeds each Jan/Jul 2026); actual local packs and roster metadata with file-backed fetch.
 - Direct pre-change prepare + begin: 22–48 ms; worker-payload structured-clone + begin and return clone: 26–51 ms. Logs `../club-elo-table-begin.log` and `../club-elo-table-begin-after.log`. This is not browser wall-clock or peak-memory evidence; no speedup claimed. The worker keeps synchronous projection off the UI thread. Actual IndexedDB/Chrome cold-start timing remains a host release gate. Replay equality and pre-start edit preservation asserted.
+
+## 1.4.0 R4 · Club match reports · 2026-12-26
+
+Measured on macOS arm64, Node 26.15.0, Vite SSR. Initial profile at `cca00f3146dbb46dd776ba52b214e20acf8ec050`. For the final paired run, the baseline worktree at `40c4e745b2525d8bc5321b6bd00d0381059edf2a` had identical src and club-data trees and only QA/doc changes. R4 was `10c76fe92caedbc5a9c3469721a4bf8e92aac8f3`. From the baseline run `node --expose-gc ../140-match-parity/scripts/clubMatchProfile.mjs --baseline`, then from R4 run `node --expose-gc scripts/clubMatchProfile.mjs`. Logs in `/tmp/r4-before.log`, `/tmp/r4-final-{baseline,profile}.log`.
+
+One warm-up and five measured runs per row. Times are median milliseconds per batch with min–max in parentheses, excluding JSON hashing, GC and UI rendering. The first six rows are simulation. The remaining rows measure transient reports independently.
+
+| Scenario | Fixtures | 1.3.1 | R4 |
+|---|---:|---:|---:|
+| January background | 4,812 | 3.21 (2.83–3.95) | 3.24 (2.90–4.37) |
+| January detailed without XI | 4,812 | 15.61 (13.47–16.69) | 17.66 (16.49–19.28) |
+| January detailed with squads | 60 | 30.84 (28.13–44.14) | 29.69 (26.81–39.52) |
+| July background | 1,020 | 1.16 (0.86–1.46) | 1.15 (1.12–1.23) |
+| July detailed without XI | 1,020 | 4.11 (3.71–4.77) | 4.24 (4.23–5.01) |
+| July detailed with squads | 60 | 32.80 (29.00–40.98) | 28.46 (27.32–37.35) |
+| January competition totals / full background reports | 802 | — | 5.39 (5.23–5.58) / 11.83 (11.21–12.50) |
+| July competition totals / full background reports | 170 | — | 1.25 (1.12–1.62) / 3.21 (2.92–3.42) |
+| January / July full squad reports | 60 each | — | 1.66 (1.65–1.84) / 1.85 (1.81–1.92) |
+
+The competition table skips playback events. Background fixture JSON averaged 186 bytes in both versions. All six complete fixture batch hashes matched the initial and paired baselines, including named players. Peak RSS for the whole benchmark was 1,104,400 KiB before and 1,053,696 KiB after, including Vite, world setup and hashing. This does not isolate report heap use. No speedup or memory reduction inferred.
+
+### Result distributions
+
+C0.18 counted league results from January (ENG.1, ESP.1, ITA.1, GER.1, FRA.1) and July (SWE.1, NOR.1). The club counterfactual uses the same pairings six times, v6 snapshot ratings, chaos 55 and seeds 1404–1409. International uses the actual 2026 group-match simulator with the home team hosting, rotating eight European nations under seed 1404. Benchmark-only samples never enter saves. The populations, ratings, home advantage and competitions differ.
+
+| Sample | N | Goals/game | Home win | Draw | Away win | 0–0 | 4+ goals |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Observed club | 972 | 2.781 | 45.99% | 24.07% | 29.94% | 5.86% | 30.14% |
+| Club simulation | 5,832 | 2.335 | 42.39% | 27.83% | 29.78% | 11.25% | 20.46% |
+| International simulation | 5,832 | 2.616 | 44.39% | 27.14% | 28.46% | 8.71% | 27.04% |
+
+Club simulations averaged 0.45 fewer goals than observed and produced more scoreless draws. Retain the existing goal model for seeded continuity. Any future recalibration needs a separately versioned policy and out-of-sample tests. Both simulated score hashes are asserted in the benchmark.

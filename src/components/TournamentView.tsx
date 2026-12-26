@@ -1,3 +1,5 @@
+import {BracketPanel,BracketRound,BracketTieCard,BracketCard} from './KnockoutBracket'
+
 import {leaguePresentation} from './nationsLeagueStandings';
 import {nationalFixtureDate} from '../engine/nationalFixtureDates';
 import {CompetitionLogo} from './CompetitionLogo';
@@ -4805,8 +4807,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {/* 3. KNOCKOUT BRACKET */}
       {activeSubTab === 'BRACKET' && t.knockoutMatches.length > 0 && (
         <div className="space-y-4">
-          <div className="bracket-panel max-h-[78vh] overflow-auto rounded-lg border border-line bg-surface p-3">
-            <div className="bracket-rounds">
+          <BracketPanel>
               {stagesPresent.map((stage) => {
                 const stageMatches = t.knockoutMatches.filter((m) => m.stage === stage);
                 const returnLegs = new Map(stageMatches.filter(m => m.firstLegId).map(m => [m.firstLegId, m]));
@@ -4826,11 +4827,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               ? 'Semi-Finals'
                               : 'Final';
                 return (
-                  <div key={stage} className="bracket-round">
-                    <div className="mb-2.5 border-b border-line pb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-muted">
-                      {label}
-                    </div>
-                    <div className="flex flex-1 flex-col justify-around gap-3">
+                  <BracketRound key={stage} label={label}>
                       {ties.map(m => {
                         const second = returnLegs.get(m.id);
                         return second ? (
@@ -4841,12 +4838,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             isFinal={stage === 'FINAL'} onClick={() => openMatchEditor(m)}/>
                         );
                       })}
-                    </div>
-                  </div>
+                  </BracketRound>
                 );
               })}
-            </div>
-          </div>
+          </BracketPanel>
 
           {thirdPlaceMatch && (
             <div className="mx-auto max-w-sm rounded-lg border border-line bg-surface p-3">
@@ -5331,47 +5326,22 @@ function BracketTie({ first, second, nations, year, onOpen }: {
     : second.decidedBy === 'LOTS' ? 'by lot'
     : homeTotal === awayTotal ? 'on away goals' : 'on aggregate';
 
-  return (
-    <div className={`overflow-hidden rounded-md border bg-inset ${second.stage === 'FINAL' ? 'border-amber-500/60' : 'border-line'}`}>
-      {first.played && second.played && winner && (
-        <div className="flex flex-wrap items-center gap-x-2 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-ink">
-          <NationFlag nation={winner} year={year} size="xs"/>
-          <span>{winner.name} {second.stage === 'FINAL' ? 'win' : 'advance'} {result}</span>
-          <span className="ml-auto">
-            {winnerAtHome ? homeTotal : awayTotal}–{winnerAtHome ? awayTotal : homeTotal} agg.
-          </span>
-        </div>
-      )}
-      {[first, second].map(leg => (
-        <button key={leg.id} disabled={!leg.homeId || !leg.awayId} onClick={() => onOpen(leg)}
-          className="block w-full border-line px-3 py-2 text-left text-xs not-first:border-t enabled:hover:bg-raised focus-visible:-outline-offset-2 disabled:cursor-default disabled:opacity-60">
-          <span className="mb-1 flex justify-between text-[11px] text-muted">
-            <span>Leg {leg.leg}</span>
-            {leg.fixtureDate}
-          </span>
-          <span className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-heading">
-            {[leg.homeId, leg.awayId].map((id, index) => (
-              <React.Fragment key={index}>
-                {index === 1 && <strong className="min-w-12 text-center text-sm tabular-nums">
-                  {leg.played ? `${leg.homeScore}–${leg.awayScore}` : 'vs'}
-                </strong>}
-                <span className={`flex items-center gap-1.5 wrap-anywhere ${index ? 'flex-row-reverse text-right' : ''}`}>
-                  <NationFlag nation={id ? nations[id] : null} year={year} size="xs"/>
-                  {id ? nations[id]?.name : 'TBD'}
-                </span>
-              </React.Fragment>
-            ))}
-          </span>
-          {leg.played && leg.decidedBy && leg.decidedBy !== 'REGULAR' && (
-            <span className="mt-1 block text-center text-[11px] text-amber-ink">
-              {leg.decidedBy === 'PENS' ? `Penalties ${leg.homePen}–${leg.awayPen}` : leg.decidedBy.replace(/_/g, ' ')} {leg.replayScore}
-            </span>
-          )}
-          <BracketGoals match={leg}/>
-        </button>
-      ))}
-    </div>
-  );
+  const team=(id:Match['homeId'])=><><NationFlag nation={id ? nations[id] : null} year={year} size="xs"/>{id ? nations[id]?.name : 'TBD'}</>
+  return <BracketTieCard final={second.stage==='FINAL'}
+    summary={first.played && second.played && winner && <>
+      <NationFlag nation={winner} year={year} size="xs"/>
+      <span>{winner.name} {second.stage === 'FINAL' ? 'win' : 'advance'} {result}</span>
+      <span className="ml-auto">{winnerAtHome ? homeTotal : awayTotal}–{winnerAtHome ? awayTotal : homeTotal} agg.</span>
+    </>}
+    legs={[first,second].map(leg=>({
+      id:leg.id,date:leg.fixtureDate,open:leg.homeId&&leg.awayId?()=>onOpen(leg):undefined,
+      home:{team:team(leg.homeId),score:leg.played?leg.homeScore:null},
+      away:{team:team(leg.awayId),score:leg.played?leg.awayScore:null},
+      decision:leg.played&&leg.decidedBy&&leg.decidedBy!=='REGULAR'&&<>
+        {leg.decidedBy === 'PENS' ? `Penalties ${leg.homePen}–${leg.awayPen}` : leg.decidedBy.replace(/_/g, ' ')} {leg.replayScore}
+      </>,
+      goals:<BracketGoals match={leg}/>
+    }))}/>
 }
 
 const BracketMatchCard: React.FC<{
@@ -5386,61 +5356,17 @@ const BracketMatchCard: React.FC<{
   const homeWon = match.played && match.winnerId === match.homeId;
   const awayWon = match.played && match.winnerId === match.awayId;
 
-  return (
-    <button
-      onClick={onClick}
-      disabled={!h || !a}
-      className={`w-full overflow-hidden rounded-md border text-left transition ${
-        isFinal
-          ? 'border-amber-500/60 bg-surface hover:border-amber-400'
-          : match.isUpset
-            ? 'border-amber-500/40 bg-inset hover:border-amber-400'
-            : 'border-line bg-inset hover:border-accent'
-      } disabled:cursor-default disabled:opacity-60`}
-    >
-      {(match.fixtureDate||match.leg||match.resolution)&&<div className="px-2.5 py-1 text-[10px] text-muted">
-        {[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution].filter(Boolean).join(' · ')}
-      </div>}
-      <div
-        className={`flex items-center justify-between border-b border-line px-2.5 py-1.5 text-xs ${
-          homeWon ? 'bg-emerald-500/10 font-bold text-heading' : 'text-ink'
-        }`}
-      >
-        <span className="flex items-center gap-1.5 truncate">
-          <NationFlag nation={h} year={year} size="xs" />
-          <span className="truncate">{h?.name ?? 'TBD'}</span>
-        </span>
-        <span className="ml-2 font-mono-num font-bold">
-          {match.played ? match.homeScore : '–'}
-          {match.homePen !== null && match.homePen !== undefined && (
-            <span className="ml-1 text-[10px] text-amber-ink">({match.homePen})</span>
-          )}
-        </span>
-      </div>
-      <div
-        className={`flex items-center justify-between px-2.5 py-1.5 text-xs ${
-          awayWon ? 'bg-emerald-500/10 font-bold text-heading' : 'text-ink'
-        }`}
-      >
-        <span className="flex items-center gap-1.5 truncate">
-          <NationFlag nation={a} year={year} size="xs" />
-          <span className="truncate">{a?.name ?? 'TBD'}</span>
-        </span>
-        <span className="ml-2 font-mono-num font-bold">
-          {match.played ? match.awayScore : '–'}
-          {match.awayPen !== null && match.awayPen !== undefined && (
-            <span className="ml-1 text-[10px] text-amber-ink">({match.awayPen})</span>
-          )}
-        </span>
-      </div>
-      {match.played && match.decidedBy && match.decidedBy !== 'REGULAR' && (
-        <div className="px-2.5 py-1 text-[10px] text-amber-ink">
-          {match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}${match.replay?'':' · score only'}` : match.decidedBy.replace(/_/g, ' ')}
-        </div>
-      )}
-      <BracketGoals match={match} className="border-t border-line bg-canvas px-2 py-1"/>
-    </button>
-  );
+  const team=(nation:Nation|null)=><><NationFlag nation={nation} year={year} size="xs"/><span className="truncate">{nation?.name??'TBD'}</span></>
+  return <BracketCard final={isFinal} upset={match.isUpset}
+    heading={[match.fixtureDate,match.leg&&'Leg '+match.leg,match.resolution].filter(Boolean).join(' · ')}
+    game={{
+      id:match.id,open:h&&a?onClick:undefined,
+      home:{team:team(h),won:homeWon,score:match.played?match.homeScore:null,penalty:match.homePen},
+      away:{team:team(a),won:awayWon,score:match.played?match.awayScore:null,penalty:match.awayPen},
+      decision:match.played && match.decidedBy && match.decidedBy !== 'REGULAR' &&
+        (match.decidedBy === 'REPLAY' ? `AET · Replay ${match.replayScore ?? ''}${match.replay?'':' · score only'}` : match.decidedBy.replace(/_/g, ' ')),
+      goals:<BracketGoals match={match} className="border-t border-line bg-canvas px-2 py-1"/>
+    }}/>
 };
 
 function BracketGoals({ match, className = 'mt-1' }: { match: Match; className?: string }) {

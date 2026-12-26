@@ -5,7 +5,8 @@ import {hasStartingXI,possessionShift} from './management'
 import {onPitch, buildLineup, addExtra, outfieldPlayers, type MatchLineup} from './lineups'
 export {onPitch,changeRules,type MatchLineup} from './lineups'
 import {simulationRandom,simulationRules} from './simulationContext';
-import {estimatedXg, possession as possessionShare} from './metrics';
+import {chanceEvents,possessionSequence,shotStats} from './matchStats';
+import {possession as possessionShare} from './metrics';
 import {
   ActivePlayer,
   PenaltyKick,
@@ -221,36 +222,10 @@ export function generateMatchStats(
   const homePossession = Math.max(18,Math.min(82,possessionShare(diff, simulationRandom())+shift));
   const awayPossession = 100 - homePossession;
 
-  const attempts=(id:string,outcome:'missed'|'saved')=>kicks.filter(k=>k.minute!==undefined && k.teamId===id && k.outcome===outcome).length;
-  const homeSaved=attempts(home.id,'saved'), awaySaved=attempts(away.id,'saved');
-  const homeMissed=attempts(home.id,'missed'), awayMissed=attempts(away.id,'missed');
-  // An own goal is a score for the beneficiary, never a shot by them.
-  homeScore-=goals.filter(g=>g.teamId===home.id&&g.isOwnGoal).length;
-  awayScore-=goals.filter(g=>g.teamId===away.id&&g.isOwnGoal).length;
-  const homeShots = Math.max(
-    homeScore + homeSaved+homeMissed,
-    Math.round(lambdaHome * 6.4 + homePossession * 0.08 + simulationRandom() * 8 - 3)
-  );
-  const awayShots = Math.max(
-    awayScore + awaySaved+awayMissed,
-    Math.round(lambdaAway * 6.4 + awayPossession * 0.08 + simulationRandom() * 8 - 3)
-  );
-
-  const homeShotsOnTarget = Math.min(
-    homeShots-homeMissed,
-    Math.max(homeScore+homeSaved, Math.round(homeShots * (0.32 + simulationRandom() * 0.16)))
-  );
-  const awayShotsOnTarget = Math.min(
-    awayShots-awayMissed,
-    Math.max(awayScore+awaySaved, Math.round(awayShots * (0.32 + simulationRandom() * 0.16)))
-  );
-
-  // Diminishing xG curve: routs (e.g. 10-0) do not require 10+ xG; clinical finishing & big-chance conversion keep xG realistic (~3.8-5.8 on 10-0).
-  const homeXg = estimatedXg(homeScore, lambdaHome, simulationRandom());
-  const awayXg = estimatedXg(awayScore, lambdaAway, simulationRandom());
-
-  const homeCorners = Math.max(0, Math.round(homeShots * 0.34 + simulationRandom() * 4 - 2));
-  const awayCorners = Math.max(0, Math.round(awayShots * 0.34 + simulationRandom() * 4 - 2));
+  const shots=shotStats(home,away,homeScore,awayScore,lambdaHome,lambdaAway,homePossession,goals,kicks,simulationRandom);
+  const {homeShots,awayShots,homeShotsOnTarget,awayShotsOnTarget,homeXg,awayXg,homeCorners,awayCorners}=shots;
+  homeScore=shots.homeScore;
+  awayScore=shots.awayScore;
 
   const plans=lineups ?? [home,away].map((team,i)=>planLineup(team,year,competitionType,
     (i===0?forcedReds?.home:forcedReds?.away) ?? Number(simulationRandom()<0.015),suspendedKeys));
@@ -259,7 +234,6 @@ export function generateMatchStats(
   const incidents=complete?plans.flatMap(p=>p.incidents):[];
   const sides=!complete?[]:[home,away].map((team,i)=>{
     const plan=plans[i];
-    const total=i===0?homeShots:awayShots, target=i===0?homeShotsOnTarget:awayShotsOnTarget;
     for(const g of goals.filter(g=>g.teamId===team.id&&!g.isOwnGoal)) {
       const available=onPitch(plan,g.minute);
       if(!available.some(p=>p.name===g.scorerName&&(simulationRules()?.naturalOnly===false||g.isPenalty||p.position!=='GK'))){
@@ -269,18 +243,15 @@ export function generateMatchStats(
         g.assistName=pickWeightedPlayer(available,'ASSISTER',g.scorerName).name;
       g.assistId=available.find(p=>p.name===g.assistName)?.id;
     }
-    const counts={saved:target-(i===0?homeScore+homeSaved:awayScore+awaySaved),
-      wide:total-target-(i===0?homeMissed:awayMissed), corner:i===0?homeCorners:awayCorners};
     const pick=reportPicker(plan);
-    for(const kind of ['saved','wide','corner'] as const) for(let n=0;n<counts[kind];n++){
-      const minute=1+Math.floor(simulationRandom()*minutes);
+    chanceEvents(shots,i,minutes,simulationRandom,(minute,kind)=>{
       const {name:player,id:playerId}=pick(minute,kind==='corner'?'ASSISTER':'SCORER');
       if(kind==='saved'){
         const keeper=sheets?.[i]?onPitch(plans[1-i],minute).find(p=>p.position==='GK'):undefined
         savedShots.push({minute,teamId:team.id,player,playerId,...keeper?{keeper:keeper.name,keeperId:keeper.id}:{}})
       }
       else incidents.push({minute,teamId:team.id,kind,player,playerId});
-    }
+    });
     return {id:team.id,lineup:plan,minutes,squad:plan.squad.filter(p=>plan.appearances.some(a=>a.name===p.name)),
       shotsFaced:i===0?awayShotsOnTarget:homeShotsOnTarget,conceded:i===0?awayScore:homeScore};
   });
@@ -289,14 +260,8 @@ export function generateMatchStats(
   const baseAttendance = year < 1930 ? 18000 : year < 1960 ? 36000 : 54000;
   const attendance = Math.round(baseAttendance + simulationRandom() * 28000);
   const award=matchAward(sides,goals,kicks);
-  // Store equal-duration possession samples so playback sums to the recorded percentage.
-  const possession:string[]=Array.from({length:100},(_,i)=>i<homePossession?'H':'A');
-  for(let i=possession.length-1;i>0;i--){
-    const j=Math.floor(simulationRandom()*(i+1));
-    [possession[i],possession[j]]=[possession[j],possession[i]];
-  }
   return {
-    possessionSequence:possession.join(''),
+    possessionSequence:possessionSequence(homePossession,simulationRandom),
     teamOnly:!complete||undefined,
     lineups:complete?{[home.id]:plans[0].appearances.slice(),[away.id]:plans[1].appearances.slice()}:undefined,
     savedShots:complete?savedShots.slice():undefined,incidents:complete?incidents.slice():undefined,

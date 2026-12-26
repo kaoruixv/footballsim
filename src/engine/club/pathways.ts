@@ -4,7 +4,7 @@ import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
 import {reserveRulesEnabled,reserveTeam} from './reserveRules'
-import type { Edition } from './types'
+import type { Club, Edition, Options } from './types'
 
 // Effective 2026/27 association order with suspended Russia removed.
 // Liechtenstein retains its single cup route outside the league bands.
@@ -71,6 +71,12 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
   fill('co.Q1','co.Q2M',2*(third-second/2)-count('el.Q1')/2)
 }
 
+export function eligibleForEurope(club:Club|undefined,id:string,host:string,options:Options,barred:Set<string>,expanded:boolean){
+  return !barred.has(id) && club?.association===host &&
+    (reserveRulesEnabled(options)?!reserveTeam(club,options):senior(club,true,expanded)) && !options.reserveParents?.[id] &&
+    !(expanded && host==='SMR' && club.name==='San Marino Academy U-22')
+}
+
 // Shared by the domestic season query and the existing UEFA entry
 // boundary. A preview waits for live competitions and never creates clubs.
 export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:string[],year:number,preview=false){
@@ -78,9 +84,7 @@ export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:stri
   const awards:Award[]=[]
   const teams=new Map<string,string[]>()
   const barred=new Set(cal.c45?cal.regulation('UEFA',season(year))?.excluded:[])
-  const eligible=(id:string,host:string)=>!barred.has(id) && clubs[id]?.association===host &&
-    (reserveRulesEnabled(cal.input.options)?!reserveTeam(clubs[id],cal.input.options):senior(clubs[id],true,cal.c453)) && !cal.input.options.reserveParents?.[id] &&
-    !(cal.c453 && host==='SMR' && clubs[id].name==='San Marino Academy U-22')
+  const eligible=(id:string,host:string)=>eligibleForEurope(clubs[id],id,host,cal.input.options,barred,cal.c453)
   const pool=new Set([...(cal.input.options.reserve??[]).map(c=>c.id),
     ...cal.input.packs.filter(p=>p.competition.startsWith('UEFA.')||/^[A-Z]{3}\.1$/.test(p.competition)||p.competition==='SUI.2').flatMap(p=>Object.keys(p.clubs))])
   function ranked(host:string) {
