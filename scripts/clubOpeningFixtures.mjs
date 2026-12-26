@@ -1,3 +1,4 @@
+import {auditCatalogue} from './r2Catalogue.mjs'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {createServer} from 'vite'
@@ -5,8 +6,11 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 const originalFetch=globalThis.fetch
 try {
  const {ClubDatabase,validatePack,generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
- const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const {create,apply,clubEngine,leagueRulesFor}=await server.ssrLoadModule('/src/engine/club/index.ts')
  const {fixtureStatus}=await server.ssrLoadModule('/src/club/ClubMatch.tsx')
+ const {hasFormat}=await server.ssrLoadModule('/src/club/bridge.ts')
+ const {international}=await server.ssrLoadModule('/src/engine/club/windows.ts')
+ const catalogueRows=[]
  for(const start of ['2026-01-01','2026-07-01']){
   const jan=start==='2026-01-01'
   const root=new URL('../club-data/c0-18/'+start+'/',import.meta.url)
@@ -36,6 +40,10 @@ try {
   assert.equal(coverage.filter(r=>r.type==='league'&&r.coverage==='release').length,jan?21:17)
   assert.equal(coverage.reduce((n,r)=>n+r.individual,0),jan?1318:1157)
   assert.equal(coverage.reduce((n,r)=>n+r.provisional,0),jan?2386:3031)
+  if(process.argv.includes('--catalogue')){
+    const rows=auditCatalogue({packs,start,reserve:JSON.parse(await read('reserve.json')).clubs,create,apply,hasFormat,leagueRulesFor,international,fixtureStatus,coverage})
+    catalogueRows.push(...rows)
+  }
   const pick=p=>p.opening||p.ties||p.competition.startsWith('UEFA.')
   const selected=packs.filter(pick)
   const options={reserve:JSON.parse(await read('reserve.json')).clubs,historicalCutoff:start}
@@ -140,5 +148,11 @@ try {
   assert(!old.editions.some(e=>e.fixtures.some(f=>f.publishedPairing)))
   console.log({start,packs:packs.length,scheduled:bookings.size/2,uefaDraws:packs.filter(p=>p.competition.startsWith('UEFA.')).flatMap(p=>p.ties??[]).length})
   db.close()
+ }
+ if(catalogueRows.length){
+   const columns=Object.keys(catalogueRows[0])
+   const csv=[columns.join(','),...catalogueRows.map(r=>columns.map(c=>r[c]).join(','))].join('\n')+'\n'
+   assert.equal(csv,await readFile(new URL('../R2-COVERAGE.csv',import.meta.url),'utf8'),'R2 coverage ledger differs from simulation')
+   console.log('Verified '+catalogueRows.length+' R2 catalogue rows against both shared-calendar projections.')
  }
 }finally{globalThis.fetch=originalFetch;await server.close()}

@@ -83,7 +83,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return catalogue.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),
-      deferred:opensLater(anchor,entry.season,entry.results,entry.competition),
+      partial:!entry.ties&&opensLater(anchor,entry.season,entry.results,entry.competition),
     }));
   },[data,anchor]);
   const selected=useMemo(()=>entries.filter(e=>settings[e.competition]),[entries,settings]);
@@ -193,7 +193,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     const title=bundle?'UEFA bundle · UCL, UEL and UECL including qualifying rounds':id+' '+items[0].title;
     const details=items.map(entry=>{
       const code=entry.competition;
-      const status=!entry.playable?'Records only':entry.deferred?'Starts next season':'';
+      const status=!entry.playable?'Records only':entry.partial?(entry.tier?'Projected fixtures':'Starts next season'):'';
       const automatic=!active&&resolved[code];
       const state=active?'Selected · '+levelNames[resolved[code]]:
         automatic?(preview[code]?'Automatic':'At simulation start')+' · '+levelNames[automatic]:'';
@@ -367,7 +367,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </button>
         </div>
         <div className="setup-notes">
-          {selected.some(e=>e.deferred) && <p className="text-xs text-amber-ink">Some competitions start next season because opening scores or draws are missing.</p>}
+          {selected.some(e=>e.partial&&e.tier) && <p className="text-xs text-amber-ink">Leagues with unknown opening standings can simulate future matches. Season awards require a complete table.</p>}
           {!!selected.length&&!selected.some(e=>e.playable)&&<p role="status" className="text-xs text-amber-ink">{combined?'Add a playable competition to continue.':'Records only · You can explore clubs and edit past results. Add a playable competition to simulate.'}</p>}
           {selected.some(e=>e.status==='generated' && e.competition!=='ENG.FA') && <p className="text-xs text-amber-ink">Generated cups use available divisions. Entry lists, byes and dates are approximate.</p>}
           {!!linked.length&&linked.length<=20&&<p>Starting simulation adds {linked.join(', ')} for cups and promotion.</p>}
