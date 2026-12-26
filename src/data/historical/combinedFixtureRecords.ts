@@ -323,7 +323,7 @@ export function historicalResult(t:Tournament,m:Match,cutoff:string){
 
 export function applyPublishedGroups(t:Tournament):Tournament{
   if(t.status!=='GROUPS')return t;
-  if(t.type==='NATIONS_LEAGUE'&&t.year===2027){
+  if(t.type==='NATIONS_LEAGUE'&&t.year===2027&&t.drawMode==='HISTORICAL_DRAW'){
     const keys=[...new Set(unl2027Scores.map(([g])=>g))].sort();
     const groups=t.groups.map((g,i):TournamentGroup=>{
       const key=keys[i];

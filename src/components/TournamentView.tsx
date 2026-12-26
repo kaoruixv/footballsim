@@ -1,4 +1,6 @@
 import {BracketPanel,BracketRound,BracketTieCard,BracketCard} from './KnockoutBracket'
+
+import {leaguePresentation} from './nationsLeagueStandings';
 import {nationalFixtureDate} from '../engine/nationalFixtureDates';
 import {CompetitionLogo} from './CompetitionLogo';
 import { recordedPathHosts, recordedPlayoffRoutes } from '../data/historical/qualifyingStages';
@@ -63,20 +65,20 @@ import {
   WorldCupSizeMode,
 } from '../types';
 import {
-  GroupStandingsCard,
+  GroupStandingsCard, ROW_STYLE,
   type GroupRowOutcome,
   type LegendAnnotation,
 } from './GroupStandingsCard';
 import {
   COMPETITION_META,
   competitionSupportsQualifiersInYear,
+  canStartRecordedUnl,
   computeGroupStandings,
   groupClinchCheck,
   afcThirdRoundEntrants, placeRows, is1990RunnerComparison,
   computeNormalizedPlaceRanking,
   extractZoneSlotOutcomes,
   computeHeadToHead,
-  computeNationsLeagueStandings,
   computeTournamentLeaderboards,
   describeQualificationFormat,
   getAllTournamentMatches,
@@ -2682,8 +2684,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
             {t.status === 'GROUPS' && !allGroupsDone && (
               <>
-                {t.type==='NATIONS_LEAGUE' && t.year===2027 && t.drawMode==='HISTORICAL_DRAW' &&
-                  t.groups.every(g=>g.matches.every(m=>!m.played)) &&
+                {canStartRecordedUnl(t) &&
                   <button className="fm-btn" onClick={onStartRecordedUnl}>Use real results · Start at knockouts</button>}
                 <button
                   aria-describedby={nextFixture?"next-matchday":undefined} onClick={()=>onSimGroupStep()}
@@ -4233,10 +4234,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               activeLeagueTier === 'ALL' ||
               group.leagueTier === activeLeagueTier
           );
-        const unlSummary =
-          hasLeagueTiers && !showingFirstStage && allGroupsDone
-            ? t.nationsLeagueStandings ?? computeNationsLeagueStandings(t, nations)
-            : null;
+        const league=hasLeagueTiers&&!showingFirstStage?leaguePresentation(t,nations):undefined;
+        const unlSummary=allGroupsDone?league?.summary:null;
         return (
         <div className="space-y-3">
           {hasFirstStage && (
@@ -4501,7 +4500,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                   <div className="rounded-lg border border-line bg-inset p-3.5 text-xs">
                     <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink">
-                      Overall UNL Ranking (Leagues A–D)
+                      UNL league-phase ranking
                     </div>
                     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                       {(['A', 'B', 'C', 'D'] as const).map((tier) => {
@@ -4530,10 +4529,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               <tbody>
                                 {members.map((nid) => {
                                   const overallRank = unlSummary.overallRanking.indexOf(nid) + 1;
+                                  const status=league?.rows.get(nid);
                                   const isProm = promotedSet.has(nid);
                                   const isRel = relegatedSet.has(nid);
                                   return (
-                                    <tr key={nid} className={`border-b border-line last:border-b-0 ${isRel ? "bg-rose-500/15 border-l-2 border-l-rose-400" : isProm ? "bg-emerald-500/15" : ""}`}>
+                                    <tr key={nid} className={`border-b border-line last:border-b-0 ${ROW_STYLE[status?.kind??'NONE']}`}>
                                       <td className="py-0.5 font-mono-num text-muted">{overallRank}</td>
                                       <td className="py-0.5">
                                         <button
@@ -4550,7 +4550,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                           <span className="text-emerald-ink">▲</span>
                                         ) : isRel ? (
                                           <span className="text-rose-ink">▼</span>
-                                        ) : (
+                                        ) : status?.kind==="PLAYOFF"||status?.kind==="BUBBLE" ? status.label : (
                                           <span className="text-muted">—</span>
                                         )}
                                       </td>
@@ -4623,9 +4623,6 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const isCopa2x5 =
               t.type === 'COPA_AMERICA' && gCnt === 2 && (group.nationIds.length ?? 0) >= 5;
             const tier = group.leagueTier;
-            const isTierRelegationZone = Boolean(
-              tier && tier !== 'D' && !singleTableCrown
-            );
             const advanceSpots = tier
               ? tier === 'A' && (t.leagueFormatYear ?? t.year) >= 2025
                 ? 2
@@ -4638,23 +4635,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     (inSecondStage && fmt === 'SECOND_GROUP_STAGE_4X3')
                   ? 1
                   : 2;
-            const isUnlModern = Boolean(tier && (t.leagueFormatYear ?? t.year) >= 2025);
-            const advLabel = tier
-              ? tier === 'A'
-                ? isUnlModern
-                  ? 'Top 2 to QF · 3rd PO · 4th Rel.'
-                  : '1st Finals · Last Rel.'
-                : tier === 'B'
-                  ? isUnlModern
-                    ? '1st Prom. · 2nd/3rd PO · 4th Rel.'
-                    : '1st Promoted to A · Last Rel.'
-                  : tier === 'C'
-                    ? isUnlModern
-                      ? '1st Prom. · 2nd PO · 4th Rel./PO'
-                      : '1st Promoted to B · Bottom Rel.'
-                    : isUnlModern
-                      ? '1st Promoted to C · 2nd PO'
-                      : '1st Promoted to C'
+            const advLabel = tier ? league?.hints.get(group)??''
               : isCopa2x5
                 ? 'Top 4 to Quarter-Finals'
                 : singleTableCrown
@@ -4690,33 +4671,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const swissCutoff = leagueCutoff(standings.length);
             const effectiveAdvSpots = isSwiss ? swissCutoff : advanceSpots;
             const effectiveAdvLabel = isSwiss ? `Top ${swissCutoff} advance to Knockouts` : advLabel;
-            const finalsAnnotations: LegendAnnotation[] = [
-              {
-                kind: 'DIRECT',
-                text: tier
-                  ? tier === 'A'
-                    ? 'Advance to UNL Finals'
-                    : `Promoted to League ${tier === 'B' ? 'A' : tier === 'C' ? 'B' : 'C'}`
-                  : singleTableCrown
-                    ? 'Tournament Champion'
-                    : 'Advance to Knockout Stage',
-              },
+            const finalsAnnotations: LegendAnnotation[] = tier ? league?.legends.get(group)??[] : [
+              {kind:'DIRECT',text:singleTableCrown?'Tournament Champion':'Advance to Knockout Stage'},
             ];
-            if (isUnlModern && (tier === 'B' || tier === 'C' || tier === 'D')) {
-              finalsAnnotations.push({ kind: 'PLAYOFF', text: 'Promotion Play-off' });
-            }
-            if (isUnlModern && (tier === 'A' || tier === 'B')) {
-              finalsAnnotations.push({ kind: 'BUBBLE', text: 'Relegation Play-off' });
-            }
-            if (hasThirdAdvance) {
-              finalsAnnotations.push({ kind: 'BUBBLE', text: 'Best 3rd-Place Contender' });
-            }
-            if (isTierRelegationZone) {
-              finalsAnnotations.push({
-                kind: 'RELEGATED',
-                text: `Relegated to League ${tier === 'A' ? 'B' : tier === 'B' ? 'C' : 'D'}`,
-              });
-            }
+            if (!tier&&hasThirdAdvance) finalsAnnotations.push({kind:'BUBBLE',text:'Best 3rd-Place Contender'});
 
             return (
               <div key={group.name} className={isSwiss ? 'md:col-span-2' : ''}>
@@ -4738,58 +4696,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       ? finalsSwapSource.nationId
                       : null
                   }
-                  getRowOutcome={(nid, idx, totalRows) => {
-                    if(!tier){
-                      const outcome=finalsOutcome(t,showingFirstStage,singleTableCrown,nid);
-                      if(outcome) return outcome;
-                    }
-                    if(unlSummary?.relegatedIds.includes(nid)) return {kind:'RELEGATED',label:'Relegated'};
-                    if(unlSummary?.promotedIds.includes(nid)) return {kind:'DIRECT',label:'Promoted'};
-                    if(tier && t.knockoutMatches.some(m=>m.stage==='PLAYOFF'&&m.matchday===2&&m.played&&(m.homeId===nid||m.awayId===nid))) return {kind:'NONE',label:'Stays in league'};
-                    if(tier && (t.leagueFormatYear ?? t.year)===2027) {
-                      const leg=t.knockoutMatches.find(m=>m.stage==='PLAYOFF'&&m.matchday===2&&(m.homeId===nid||m.awayId===nid));
-                      if(leg) return leg.homeId===nid?{kind:'BUBBLE',label:'Relegation play-off'}:{kind:'PLAYOFF',label:'Promotion play-off'};
-                      if(tier==='D') return {kind:'DIRECT',label:'Moves to League C'};
-                      if(tier==='A' && idx<2) return {kind:'DIRECT',label:'Advance to UNL QF'};
-                      if(tier!=='A' && idx===0) return {kind:'DIRECT',label:'Promoted'};
-                      if(!unlSummary && (tier==='B'||tier==='C') && idx===1) return {kind:'PLAYOFF',label:'Promotion play-off'};
-                      if(!unlSummary && tier==='B' && idx===3) return {kind:'BUBBLE',label:'Relegation play-off'};
-                      return {kind:'NONE',label:''};
-                    }
-                    if(isUnlModern && tier==='C' && idx===totalRows-1) return {kind:'BUBBLE',label:unlSummary?'Relegation play-off':'Relegation / play-off'};
-                    if (idx < effectiveAdvSpots) {
-                      return {
-                        kind: 'DIRECT',
-                        label: tier
-                          ? tier === 'A'
-                            ? isUnlModern
-                              ? 'Advance to UNL QF'
-                              : 'Advance to UNL Finals'
-                            : `Promoted to League ${tier === 'B' ? 'A' : tier === 'C' ? 'B' : 'C'}`
-                          : singleTableCrown && idx === 0
-                            ? 'Champions'
-                            : 'Advance to Knockouts',
-                      };
-                    }
-                    if (isUnlModern && tier === 'A' && idx === 2) {
-                      return { kind: 'BUBBLE', label: 'Rel. Play-off (vs B 2nd)' };
-                    }
-                    if (isUnlModern && tier === 'B') {
-                      if (idx === 1) return { kind: 'PLAYOFF', label: 'Prom. Play-off (vs A 3rd)' };
-                      if (idx === 2) return { kind: 'BUBBLE', label: 'Rel. Play-off (vs C 2nd)' };
-                    }
-                    if (isUnlModern && tier === 'C' && idx === 1) {
-                      return { kind: 'PLAYOFF', label: 'Prom. Play-off (vs B 3rd)' };
-                    }
-                    if (isUnlModern && tier === 'D' && idx === 1) {
-                      return { kind: 'PLAYOFF', label: 'Prom. Play-off (vs C 4th)' };
-                    }
-                    if (isTierRelegationZone && idx === totalRows - 1) {
-                      return {
-                        kind: 'RELEGATED',
-                        label: `Relegated to League ${tier === 'A' ? 'B' : tier === 'B' ? 'C' : 'D'}`,
-                      };
-                    }
+                  getRowOutcome={(nid, idx) => {
+                    if(tier) return league?.rows.get(nid)??{kind:'NONE',label:''};
+                    const outcome=finalsOutcome(t,showingFirstStage,singleTableCrown,nid);
+                    if(outcome) return outcome;
+                    if(idx<effectiveAdvSpots) return {kind:'DIRECT',label:singleTableCrown&&idx===0?'Champions':'Advance to Knockouts'};
                     if (hasThirdAdvance && idx === 2) {
                       if (finalsAllGroupsDone) {
                         return finalsAdvancingThirdIds.has(nid)

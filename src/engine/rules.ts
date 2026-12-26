@@ -170,7 +170,7 @@ export function getEraCompetitionRules(
   const awayGoalsRule =
     type === 'AFCON' || confederation === 'CAF'
       ? year >= 1965
-      : year >= 1965 && year <= 2021;
+      : type !== 'NATIONS_LEAGUE' && year >= 1965 && year <= 2021;
 
   let knockoutDecider: KnockoutDeciderRule = 'STANDARD_ET_PENS';
   if (year <= 1970) {

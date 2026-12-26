@@ -6,8 +6,8 @@ import {getHistoricalFinalsFormat} from './simulator';
 type Timeline = Pick<TimelineState,'settings'|'startYear'|'scenarioId'>;
 export type Field = {size:number; format:FinalsFormatType};
 
-export function leagueEra(year:number):2019|2021|2025 {
-  return year<=2019 ? 2019 : year<2025 ? 2021 : 2025;
+export function leagueEra(year:number):2019|2021|2023|2025|2027|2029 {
+  return year<=2019 ? 2019 : year<=2021 ? 2021 : year<=2023 ? 2023 : year<=2025 ? 2025 : year<=2027 ? 2027 : 2029;
 }
 
 export function recordedField(type:CompetitionType,year:number){
@@ -71,7 +71,12 @@ export function competitionMode(state:Timeline,type:CompetitionType,year:number,
   const saved = savedFormat(state,type,year);
   if (saved) {
     if (saved.mode === 'HISTORICAL_DRAW' && saved.from < year) {
-      if (type==='NATIONS_LEAGUE') return leagueEra(saved.from)===leagueEra(year) ? 'HISTORICAL_DRAW' : `LEAGUE_${leagueEra(saved.from)}`;
+      if (type==='NATIONS_LEAGUE') {
+        // A saved format persists, except that accepting the transition also
+        // accepts its three-league destination. Explicit LEAGUE_* pins still win.
+        const era=leagueEra(saved.from);
+        return era===leagueEra(year)||era===2027 ? 'HISTORICAL_DRAW' : `LEAGUE_${era}`;
+      }
       const prior = historicalField(type,saved.from);
       if (fieldMode(prior) !== fieldMode(historicalField(type,year))) return fieldMode(prior);
     }

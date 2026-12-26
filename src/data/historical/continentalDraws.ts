@@ -1576,8 +1576,8 @@ export const CONTINENTAL_FINALS_DRAWS: HistoricalFinalsSpec[] = [
     groups: [
       { name: 'League A Group 1', leagueTier: 'A', nationIds: ['france', 'italy', 'belgium', 'turkey'] },
       { name: 'League A Group 2', leagueTier: 'A', nationIds: ['germany', 'netherlands', 'serbia', 'greece'] },
-      { name: 'League A Group 3', leagueTier: 'A', nationIds: ['spain', 'croatia', 'england', 'wales'] },
-      { name: 'League A Group 4', leagueTier: 'A', nationIds: ['portugal', 'denmark', 'norway', 'czechia'] },
+      { name: 'League A Group 3', leagueTier: 'A', nationIds: ['spain', 'croatia', 'england', 'czechia'] },
+      { name: 'League A Group 4', leagueTier: 'A', nationIds: ['portugal', 'denmark', 'norway', 'wales'] },
       { name: 'League B Group 1', leagueTier: 'B', nationIds: ['switzerland', 'slovenia', 'scotland', 'north_macedonia'] },
       { name: 'League B Group 2', leagueTier: 'B', nationIds: ['hungary', 'ukraine', 'georgia', 'n_ireland'] },
       { name: 'League B Group 3', leagueTier: 'B', nationIds: ['israel', 'austria', 'ireland', 'kosovo'] },
