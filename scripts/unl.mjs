@@ -67,7 +67,7 @@ try{
   const {validateTimeline}=await load('save/validate')
   const {competitionMode}=await load('engine/competitionFormats')
   const saved=start(2025)
-  saved.settings={...saved.settings,competitionFormats:{NATIONS_LEAGUE:{2025:'HISTORICAL_DRAW'}}}
+  saved.settings={...saved.settings,competitionFormats:{NATIONS_LEAGUE:{2027:'HISTORICAL_DRAW'}}}
   assert.equal(competitionMode(saved,'NATIONS_LEAGUE',2029,'SEEDED_POTS'),'HISTORICAL_DRAW')
   // Equal results leave access order as the last criterion. An edit before
   // the draw must move the winner into C and replace the D play-off entrant.

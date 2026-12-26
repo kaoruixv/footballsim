@@ -55,7 +55,7 @@ const QUAL_CELL_TEXT: Record<RowHighlightKind, string> = {
   NONE: 'text-muted',
 };
 
-const LEGEND_DOT: Record<Exclude<RowHighlightKind, 'NONE'>, string> = {
+export const LEGEND_DOT: Record<Exclude<RowHighlightKind, 'NONE'>, string> = {
   DIRECT: 'bg-emerald-400',
   PLAYOFF: 'bg-sky-400',
   UNL_PLAYOFF: 'bg-violet-400',

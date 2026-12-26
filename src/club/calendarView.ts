@@ -1,3 +1,4 @@
+import {leaguePresentation} from '../components/nationsLeagueStandings';
 import type {Timeline} from './saves';
 import type {CombinedNational} from '../engine/combinedNational';
 import {canPlayLeg} from '../engine/fixtures';
@@ -10,6 +11,7 @@ import {computeGroupStandings,getAllTournamentMatches} from '../engine/simulator
 export function calendarView({world,historicalCutoff}:CombinedNational) {
   const names=Object.fromEntries(Object.values(world.nations).map(n=>[n.id,n.name]));
   const editions=[...world.activeTournament?[world.activeTournament]:[],...world.ongoingTournaments??[],...world.tournaments.slice().reverse()].map(t=>{
+    const league=t.type==='NATIONS_LEAGUE'&&!t.historicalIncomplete?leaguePresentation(t,world.nations):undefined;
     const active=new Set(activeNationalFixtures(t).filter(m=>!m.played&&m.homeId&&m.awayId&&canPlayLeg(t,m)).map(m=>m.id));
     const groups=t.status==='QUALIFYING'?(t.qualificationZones??[]).flatMap(zone=>
       zone.isKnockoutTies?[]:zone.groups.map(group=>({group,zone}))):t.groups.map(group=>({group,zone:undefined}));
@@ -39,9 +41,9 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
       teamCount:t.teamCount,qualificationRoutes:t.historicalIncomplete?undefined:t.qualificationRoutes,
       qualificationZones:t.qualificationZones?.map(({id,name})=>({id,name})),
       groups:(t.historicalIncomplete?[]:groups).map(({group,zone})=>({
-        name:group.name,zone:zone?.name,
+        name:group.name,zone:zone?.name,hint:league?.hints.get(group),legend:league?.legends.get(group),
         rows:computeGroupStandings(group,world.nations,t.year,t.type,zone?.confederation)
-          .map(({nationId,played,gd,points})=>({nationId,played,gd,points})),
+          .map(({nationId,played,gd,points})=>({nationId,played,gd,points,outcome:league?.rows.get(nationId)})),
       })),
       id:t.id,type:t.type,name:t.name,status:t.status,championId:t.championId,
       dates:dates.sort((a,b)=>a.date.localeCompare(b.date)||a.match.id.localeCompare(b.match.id)),
