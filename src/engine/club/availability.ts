@@ -1,5 +1,5 @@
 import {applyLoad,workload,type Form} from '../management'
-import type {Fixture} from './types'
+import type {Fixture,Pack} from './types'
 
 // Player IDs come only from named reports. A completed team-only game can
 // serve a sanction, but estimated team cards never book an individual.
@@ -9,29 +9,57 @@ const europe=(code:string)=>['UEFA.cl','UEFA.el','UEFA.co'].includes(code)
 const english=(code:string)=>/^ENG\.([1-4]|FA|EFL)$/.test(code)
 const scopeOf=(code:string)=>europe(code)?'UEFA':english(code)?'English domestic':code
 
-// FA 2025/26 Table 1 and UEFA CL Art 63. Use these as simulation defaults
+// FA 2025/26 Table 1 and UEFA CL Art 63 (2025/26 and 2026/27). Use these as simulation defaults
 // for future editions. Uncovered competitions retain the five-card model.
-export function cautionBan(code:string,total:number,played:number){
-  if(code==='ENG.1'){
+export function cautionBan(code:string,total:number,played:number,season='2025-26',stage='league'){
+  if(/^ENG\.[1-4]$/.test(code)){
     if(total===5&&played<=19)return 1
-    if(total===10&&played<=32)return 2
+    if(total===10&&played<=(code==='ENG.1'?32:37))return 2
     return total===15?3:0
   }
-  if(europe(code))return Number(total>=3&&total%2===1)
+  if(code==='ENG.FA'||code==='ENG.EFL')return Number(total%2===0&&stage!=='SF'&&stage!=='final')
+  if(europe(code)){
+    const threshold=Number(season.slice(0,4))>=2026&&!qualifying(stage)?4:3
+    return Number(total>=threshold&&(total-threshold)%2===0)
+  }
   return Number(total%5===0)
 }
 
+const qualifying=(stage:string)=>/^(Q[123]|PO)/.test(stage)
+
+// Opening results establish the club's cut-off clock. They contain no
+// individual bookings, so no player receives retrospective cautions.
+export function openingGames(packs:Pack[],start:string){
+  const played=new Map<string,number>()
+  for(const pack of packs){
+    if(!/^ENG\.[1-4]$/.test(pack.competition))continue
+    for(const game of pack.results)if(game.counts&&game.date<start){
+      for(const id of [game.home,game.away]){
+        const key=id+'/'+pack.competition+'/'+pack.season
+        played.set(key,(played.get(key)??0)+1)
+      }
+    }
+  }
+  return played
+}
+
 export class Availability {
+  constructor(private readonly opening?:ReadonlyMap<string,number>){}
   readonly form:Form=Object.create(null)
   private readonly players=new Map<string,RecordBook>()
   private europeanSeason?:string
   private readonly games=new Map<string,number>()
   private readonly totals=new Map<string,Map<string,number>>()
+  private readonly qualifyingRounds=new Map<string,number>()
   private readonly dismissals=new Map<string,number>()
 
   // The selector already consumes condition.ban. Project only the applicable
   // sanction before resolving the real roster or filling a managed lineup.
-  prepare(code:string){
+  prepare(code:string,season?:string){
+    if(europe(code)&&season&&season!==this.europeanSeason){
+      this.expireCautions()
+      this.europeanSeason=season
+    }
     for(const [id,record] of this.players){
       const ban=record.pending.find(b=>b.scope===code||b.scope===scopeOf(code))
       this.form[id].ban=ban?.remaining??0
@@ -50,12 +78,12 @@ export class Availability {
       this.europeanSeason=season
     }
     const scope=scopeOf(code)
-    const qualifying=europe(code)&&/^(Q[123]|PO)/.test(f.stage)
+    const qualifier=europe(code)&&qualifying(f.stage)
     const group=europe(code)?'UEFA':code
     const edition=group+'/'+season
-    const played=(this.games.get(edition)??0)+1
+    const played=(this.games.get(edition)??this.opening?.get(club+'/'+edition)??0)+1
     this.games.set(edition,played)
-    const pool=edition+(qualifying?'/qualifying':'')
+    const pool=edition+(qualifier?'/qualifying':'')
     const totals=this.totals.get(pool)??new Map<string,number>()
     this.totals.set(pool,totals)
     for(const record of this.players.values()){
@@ -75,7 +103,7 @@ export class Availability {
         if(yellow){
           const count=(totals.get(id)??0)+yellow
           totals.set(id,count)
-          const remaining=cautionBan(code,count,played)
+          const remaining=cautionBan(code,count,played,season,f.stage)
           if(remaining)record.pending.push({scope:europe(code)?group:code,remaining,reason:count+' yellows'})
         }
         if(red){
@@ -88,6 +116,17 @@ export class Availability {
     }
     if(europe(code)&&f.leg===2){
       if(f.stage==='QF')totals.clear()
+      // In the absence of registration lists use recorded squad eligibility.
+      if(qualifier&&f.players){
+        for(const id of totals.keys()){
+          const token=edition+'/'+id
+          if(!this.form[id]||this.form[id].ban)continue
+          const rounds=(this.qualifyingRounds.get(token)??0)+1
+          this.qualifyingRounds.set(token,rounds)
+          const total=totals.get(id)!
+          if(rounds%2===0&&total>0&&total!==3&&total!==5&&total!==7)totals.set(id,total-1)
+        }
+      }
       if(f.stage.startsWith('PO')){
         totals.clear()
         this.expireCautions()

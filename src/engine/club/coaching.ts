@@ -1,4 +1,4 @@
-import {Availability} from './availability'
+import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
 import {ratingExpectation} from './seasonalElo'
 import {strength,homeEdge,currentScoringPolicy} from './match'
@@ -58,12 +58,13 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
   check(!Array.isArray(oldFormation)&&typeof oldFormation==='object'&&
     Object.entries(oldFormation).every(([key,value])=>Object.hasOwn(old,key)&&value===1),'Invalid formation replay log')
   const alreadyPlayed=new Set<string>()
-  if(previous)for(const e of previous.editions)if(input.settings[e.competition]==='detailed')for(const f of e.fixtures)
+  if(previous)for(const e of previous.editions)if(modern||input.settings[e.competition]==='detailed')for(const f of e.fixtures)
     if(f.score)alreadyPlayed.add(e.competition+'/'+e.season+'/'+f.id)
   for(const [id,team] of Object.entries(coach.teams)){
     validateTeam(team)
     if(input.options.realRosters!==undefined)check(JSON.stringify(team.roster)===JSON.stringify(input.options.realRosters[id]),'Invalid pinned real roster')
   }
+  const opening=modern?openingGames(input.packs,input.start):undefined
   const cached=new Map<string,Fixture>()
   let signature=''
   for(let pass=0;pass<128;pass++){
@@ -87,14 +88,18 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       // Only provisional. A fixed return score may require a different first leg.
       return playMatch(f,args[1],args[2],key,args[4],detailed,args[6])
     })
-    const keys=modern?[...pending.keys()].sort((a,b)=>{
+    // The dependency builder visits competitions separately. The replay
+    // ledger must interleave them by kickoff date even after an edit.
+    const byDate=(a:string,b:string)=>{
       const x=pending.get(a)!.args[0].date,y=pending.get(b)!.args[0].date
-      return x<y?-1:x>y?1:a<b?-1:1
-    }):[...Object.keys(old).filter(k=>pending.has(k)),...[...pending.keys()].filter(k=>!old[k]).sort((a,b)=>{
-      const x=pending.get(a)!.args[0].date,y=pending.get(b)!.args[0].date
-      return x<y?-1:x>y?1:a<b?-1:1
-    })]
-    const log=Object.fromEntries(keys.filter(k=>!modern||Object.keys(pending.get(k)!.plans).length).map(k=>[k,pending.get(k)!.plans]))
+      return x<y?-1:x>y?1:a<b?-1:a>b?1:0
+    }
+    const keys=modern?[...pending.keys()].sort(byDate):
+      [...Object.keys(old).filter(k=>pending.has(k)),...[...pending.keys()].filter(k=>!old[k]).sort(byDate)]
+    const log=Object.fromEntries(keys.flatMap(k=>{
+      const plans=pending.get(k)!.plans
+      return modern&&!Object.keys(plans).length?[]:[[k,plans] as const]
+    }))
     const current=JSON.stringify(keys.map(k=>{
       const {args}=pending.get(k)!
       return [k,args[0],args[6]?.score]
@@ -124,18 +129,18 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       }
       const day=dateDay(f.date)
       const ids=[f.home,f.away]
-      const [competition]=key.split('/')
+      const [competition,season]=key.split('/')
       const morale:[number,number]=[0,0]
       if(modern)for(const [side,id] of ids.entries()){
         morale[side]=moraleAt(confidence.get(id),day)
         const book=availability.get(id)
-        if(book)forms[id]=book.prepare(competition)
+        if(book)forms[id]=book.prepare(competition,season)
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.keys(teams).length>0
       const result=playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
         ...modern?{morale,teamOnly:!named}:{},
-        legacyFormation:oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
+        legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
       cached.set(key,result)
       if(modern&&result.score){
         const expected=ratingExpectation(strength(clubs[f.home]),strength(clubs[f.away]),f.neutral?0:homeEdge(options))
@@ -148,7 +153,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
             sign*(score.hg-score.ag),sign*kicks,derby))
           if(result.players||options.realRosters?.[id]?.length||coach.teams[id]||availability.has(id)){
             let book=availability.get(id)
-            if(!book){book=new Availability();availability.set(id,book)}
+            if(!book){book=new Availability(opening);availability.set(id,book)}
             book.record(key,day,id,result)
           }
         }
@@ -172,7 +177,7 @@ export function clubHistory(state:State,id:string){
     if((f.players||(banService||modern)&&f.score&&serviceable(f,state.start))&&(f.home===id||f.away===id))fixtures.set(e.competition+'/'+e.season+'/'+f.id,f)
   const reports:NonNullable<Fixture["players"]>[]=[]
   if(modern){
-    const book=new Availability()
+    const book=new Availability(openingGames(state.packs,state.start))
     const ordered=[...fixtures].filter(([,f])=>f.score&&serviceable(f,state.start))
       .sort(([a,x],[b,y])=>x.date<y.date?-1:x.date>y.date?1:a<b?-1:1)
     for(const [key,f] of ordered){
@@ -180,9 +185,9 @@ export function clubHistory(state:State,id:string){
       if(f.players)reports.push(f.players)
     }
     const next=state.editions.flatMap(e=>e.fixtures.filter(f=>!f.score&&f.counts&&!f.historicalUnknown&&
-      (f.home===id||f.away===id)).map(f=>({date:f.date,competition:e.competition})))
+      (f.home===id||f.away===id)).map(f=>({date:f.date,competition:e.competition,season:e.season})))
       .sort((a,b)=>a.date.localeCompare(b.date)||a.competition.localeCompare(b.competition))[0]
-    return {reports,form:book.prepare(next?.competition??''),day:dateDay(next&&next.date>state.date?next.date:state.date),
+    return {reports,form:book.prepare(next?.competition??'',next?.season),day:dateDay(next&&next.date>state.date?next.date:state.date),
       suspensions:book.pending(),nextCompetition:next?.competition}
   }
   let day=0
