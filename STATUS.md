@@ -78,6 +78,6 @@ Older detailed material: PROJECT_STATE.md and existing stage handovers. Do not i
 - Next: cd to work/qa-resumable and run bash scripts/clubIntegratedBrowserQa.sh; repeat same command to resume, or add --deploy after explicit release approval.
 
 ## 1.4 R2 opening fixtures · local, partial
-- Branch codex/140-fixtures, shared 1.3.1 base cca00f31 → 343500dc → follow-up 9768017bda76a4e1b43b391476483c18e36e65e5. [Coverage, sources, QA and contracts](R2-FIXTURES.md).
-- Across both starts 7,724 slots (2,426 individual dates), one postponed pairing and one awarded result. Retained 15,617 results. Direct legacy comparison, both opening cutoffs, multi-season domestic and linked UEFA regressions, SSR UI, season, catalogue, historical checks, build and package passed.
-- [Domestic audit](R2-COVERAGE.csv) lists 493 entries without imported schedules and one draw-only entry. Next verify these against dated publications, resolve conditional slots and run integrated browser QA. No push, merge or deployment.
+- Verified implementation `20259345` on `codex/140-fixtures`, continuing from `3330eff7`. January adds 164 Portuguese league fixtures and four Czech Cup quarterfinals. Both Premier League finales now have confirmed dates.
+- [Coverage ledger](R2-COVERAGE.csv): 7,892 slots, 2,475 individual dates, 491 entries without schedules and one draw-only entry. Both opening anchors passed `node scripts/clubOpeningFixtures.mjs --coverage`, including historical result protection and fixture projection. Local receipt: /tmp/r2-pt-cz-check.log. [Previous verification and source notes](R2-FIXTURES.md).
+- Next batch: resolve Kurilovec against the January snapshot before importing the Croatian quarterfinal draw. Integrated QA remains pending.
