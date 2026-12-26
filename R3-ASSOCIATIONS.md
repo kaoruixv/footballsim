@@ -1,6 +1,6 @@
 # R3 · 55-association review
 
-[Selective-v7 feeder review](R3-ADMISSIONS.md) supersedes the earlier ROU, NIR and WAL membership limits below and records the latest ARM, GRE and GER checks.
+[Selective-v7 feeder review](R3-ADMISSIONS.md) supersedes the earlier ROU, NIR and WAL membership limits below and is followed by the [v8 German pools and provisional Armenian and Greek routes](R3-OBERLIGA.md).
 
 The scope is the two C0.18 starts, the 2026 calendar season and documented transitions. The table records the specific check or unresolved point for each association. **Changed** indicates a selective-v5 or selective-v6 correction. A row without that marker does not certify every division, licence or future season. Official national associations and delegated organisers were preferred. Some documents were accessible only as indexed extracts. The [pack matrix](R3-LEAGUES.csv) covers the 424 dated league entries and Swiss dependency. See also [regional and reserve evidence](R3-FEDERATIONS.md) and [European playoffs](R3-EUROPE.md).
 

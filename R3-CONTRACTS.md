@@ -8,13 +8,17 @@ Import `resolveSelection(requested: Settings, start: Start): Settings` from `src
 
 Lower leagues include higher tiers and linked regional groups. Higher tiers never force detailed lower tiers. Treat UEFA.cl, UEFA.el and UEFA.co as one add/remove action. Their detail levels can differ. All three share the existing linked qualifying, transfer, coefficient and access machinery. Use `seasonBackground` for additional packs only. A locally selected league keeps its next feeder playable by default. Select that feeder as database-only to stop at the selected league. The deepest playable selection takes priority over a conflicting pool. Parallel groups share a depth. The native joint playoff and special reserve builders can require additional background tables. The Bulgarian, Serbian and North Macedonian transitions require the loaded lower tiers in background. Existing v1–v4 saves retain their policy.
 
-For new saves use `prepareSimulation` and the existing begin command. The engine takes resolved packs, including their source records. Direct R3 engine callers should pass `domesticPolicy: 'selective-v7'` and the v6 eligibility and ratings options. Never change the policy on an existing projection. Use `Object.keys(edition.clubs)` for pool membership and `edition.movements` for exchanges. A pool has no simulated league matches or final standings.
+For new saves use `prepareSimulation` and the existing begin command. The engine takes resolved packs, including their source records. Direct R3 engine callers should pass `domesticPolicy: 'selective-v8'` and the v6 eligibility and ratings options. Never change the policy on an existing projection. Use `Object.keys(edition.clubs)` for pool membership and `edition.movements` for exchanges. A pool has no simulated league matches or final standings.
 
 The pool draw samples eligible clubs without replacement from the same dated division using a separate club/season seed. Its weight is exp of the opening developed Elo gap from 1450 divided by 220, with the exponent capped at ±3. A relegation into that division in the previous season multiplies the weight by 1.45. These are simulation parameters. Pool challenges use a seeded strength comparison. Playable leagues keep their existing match-based routes.
 
 The v5 Welsh pyramid and the January Croatian and Northern Irish transitions also require background fields. Expansion places can appear as movements from deferred feeders without a table. Treat the edition warnings as part of that result. After the 2028 German regrouping, use the current edition membership. The old Bayern key remains for replay and has an empty closed edition. Hide that empty edition from playable lists and retain earlier results. Missing lower fields and geographic assumptions are documented in the review.
 
-### Feeder decisions (v6 and v7)
+### Feeder decisions (v6–v8)
+
+[Selective-v8](R3-OBERLIGA.md) at `c26a013b` adds 14 internal GER.5 pools for a played Regionalliga. Read playoff visitors from fixtures and phase groups. Read actual membership from the league table and new entries from `feederDecision.admitted`. Include mandatory reserve departures from movements. The 2027/28 transition has separate quotas. A supplied post-reform batch overrides automatic routing.
+
+Keep ARM.2 and unified GRE.2 at least in background for the playable boundary. From 2026/27 the January Greek save uses GRE.2.a as the unified table. Hide the closed GRE.2.b edition while retaining earlier results. July keeps GRE.2. The Armenian survival tie belongs to ARM.2. Use the edition warnings to identify provisional licences and Gamma Ethniki vacancies.
 
 Read optional `edition.feederDecision` for the lower division key (`from`), sporting relegation IDs (`relegated`), confirmed replacements (`admitted`) and optional incumbent awaiting a tie (`playoffClub`). An empty admission list leaves membership unchanged. Show warnings alongside results. Only movements and next-edition membership confirm an exchange. In v6 NIR.2 records the decision only.
 
@@ -26,7 +30,7 @@ From 2026/27 `NIR.3` is the Conference Premier. A played July Championship recei
 
 ## Phase history and standings (R7/R8)
 
-Import `leaguePhases(edition)` from `src/engine/club` for a projected `selective-v1`, `selective-v2`, `selective-v3`, `selective-v4`, `selective-v5`, `selective-v6` or `selective-v7` league. Legacy editions keep their original views because they lack the earlier phase snapshots. Like QualificationZone, it returns `{currentRound, completedRounds, current}`. A round has `round` (1-based), `label`, `groups` (each with `label`, `clubs`, `table`, `fixtures`). R1 is regular play. Later rounds include split groups and deciders. A knockout group can have an empty table. Treat these views as read-only. Use row.points directly, never append a carry adjustment. For joint phases, `edition.table` remains the source group. Read the promotion pool via `edition.finalPool`, retention via `edition.phaseTables?.retention` and destination movements from the original league. Shared fixtures can add visitors to `edition.clubs`. Use the table to identify members of a playable league. No inferred finishes for deferred editions or database-only pools.
+Import `leaguePhases(edition)` from `src/engine/club` for a projected `selective-v1`, `selective-v2`, `selective-v3`, `selective-v4`, `selective-v5`, `selective-v6`, `selective-v7` or `selective-v8` league. Legacy editions keep their original views because they lack the earlier phase snapshots. Like QualificationZone, it returns `{currentRound, completedRounds, current}`. A round has `round` (1-based), `label`, `groups` (each with `label`, `clubs`, `table`, `fixtures`). R1 is regular play. Later rounds include split groups and deciders. A knockout group can have an empty table. Treat these views as read-only. Use row.points directly, never append a carry adjustment. For joint phases, `edition.table` remains the source group. Read the promotion pool via `edition.finalPool`, retention via `edition.phaseTables?.retention` and destination movements from the original league. Shared fixtures can add visitors to `edition.clubs`. Use the table to identify members of a playable league. No inferred finishes for deferred editions or database-only pools.
 
 From v4 Czech R2 contains the top and bottom groups and the middle semifinals. R3 holds the two legs of the placement final. Use the final edition order for 7–10 and the next MOL Cup entry. San Marino keeps the R1 champion and has separate preliminary, quarterfinal, semifinal and placement rounds. European deciders use groups in the Playoffs phase. Use fixture stages and IDs for the individual ties. Moldova’s `meetings-floor` uses only mutual regular points, rounded down after halving.
 
@@ -44,8 +48,8 @@ From v4, `edition.continentalWinner` identifies the domestic playoff winner. Use
 
 [League audit](R3-LEAGUES.csv) covers each league pack in both starts plus Liechtenstein’s Swiss dependency. The audit compares the local C0.18 catalogue, engine routes and [reserve catalogue](CLUB-RESERVE-CATALOGUE.json). See the existing [eligibility evidence](CLUB-RESERVE-RULES.md). The two starts contain 240 and 184 league packs, 110 and 62 regional packs, and 271 and 214 reserve entries. See the [federation review](R3-FEDERATIONS.md) for the official sources, assumptions and remaining gaps.
 
-- The UEFA-only column shows automatic depth. All 424 dated league packs have a format. July ARM.2 has provisional R1 and no promotion. The playable totals including cups and UEFA are 302 in January and 246 in July. Missing mid-season results still defer an opening season.
-- All eight previously closed rows have a sporting route. July GRE.2 covers only the eligible champion. Read warnings for vacancies and missing declarations. Multiple destinations in the CSV use a tier prefix, such as `ESP.3`. Resolve each actual destination from the movement.
+- The UEFA-only column shows automatic depth. All 424 dated league packs have a format. ARM.2 uses a provisional promotion route. The playable totals including cups and UEFA are 302 in January and 246 in July. Missing mid-season results still defer an opening season.
+- All eight previously closed rows have a sporting route. Unified Greek SL2 uses two provisional eligible places. Read warnings for vacancies and missing declarations. Multiple destinations in the CSV use a tier prefix, such as `ESP.3`. Resolve each actual destination from the movement.
 - The reserve ceiling column counts known, present parents passing the tier check. It does not guarantee admission. `absent_parents` distinguishes a confirmed external identity from an unresolved name. Final eligibility requires parent and sibling locations, administrative decisions and applicable association rules.
 
 R1 integration should register the following invocations in its own QA plan. R3 leaves the runner and release version to the integration branches.
@@ -58,6 +62,7 @@ node scripts/clubFederationFollowup.mjs
 node scripts/clubEuropeanPlayoffs.mjs
 node scripts/clubPhaseCatalogue.mjs
 node scripts/clubAssociationRules.mjs
+node scripts/clubOberliga.mjs
 node scripts/clubLeagueBrowser.mjs
 node scripts/clubAdvance.mjs half-year-v6 2036-07-01 selective 19
 node scripts/clubAdvance.mjs half-year-v6 2036-07-01 selective 731
