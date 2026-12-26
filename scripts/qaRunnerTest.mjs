@@ -1,0 +1,85 @@
+// Exercise the real shell entry point with cheap, disposable checks in two worktrees.
+import assert from 'node:assert/strict';
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {spawn,spawnSync,execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {once} from 'node:events';
+
+const root=mkdtempSync(join(tmpdir(),'footballsim-runner-'));
+const cwd=join(root,'first'),other=join(root,'second');
+const env={...process.env,CHROME_BIN:process.execPath,PLAYWRIGHT_MODULE:join(root,'pw/index.mjs')};
+const git=(...args)=>execFileSync('git',['-c','user.name=QA','-c','user.email=qa@example.invalid',...args],{cwd});
+const script='scripts/clubIntegratedBrowserQa.sh';
+function run(args=[],expected=0,options={}){
+  const child=spawnSync('bash',[script,...args],{cwd,env,encoding:'utf8',...options});
+  assert.equal(child.status,expected,child.stdout+child.stderr);
+  return child.stdout+child.stderr;
+}
+const write=(path,text)=>writeFileSync(join(cwd,path),text);
+let active;
+try{
+  mkdirSync(join(cwd,'scripts'),{recursive:true});
+  mkdirSync(join(root,'pw'));
+  writeFileSync(env.PLAYWRIGHT_MODULE,'');
+  for(const name of [script,'scripts/qaRun.mjs','scripts/qaReceipt.mjs'])
+    cpSync(name,join(cwd,name));
+  write('scripts/qaReceiptTest.mjs','// fixture only');
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs']];`);
+  write('build.mjs',`import fs from 'node:fs';fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html','built');`);
+  write('probe.mjs',`import fs from 'node:fs';
+    if(fs.existsSync('fail'))throw Error('AssertionError');
+    if(fs.existsSync('pause')){fs.writeFileSync('pid',String(process.pid));setTimeout(()=>{},30000)}`);
+  write('.gitignore','dist/\npause\npid\nfail\nnode_modules/\n');
+  git('init','-q');
+  git('add','.');
+  git('commit','-qm','initial fixture');
+  git('worktree','add','-q','--detach',other);
+  assert.match(run(),/2\/2 passed · 0 reused/);
+  run(['--verify']);
+  assert.match(run(),/2 reused/);
+  write('fail','');
+  assert.match(run(['--fresh','--only=probe'],1),/probe \(assertion\)/);
+  run(['--verify'],1);
+  rmSync(join(cwd,'fail'));
+  assert.match(run(['--retry-failed']),/1 reused/);
+  write('pause','');
+  active=spawn('bash',[script,'--fresh'],{cwd,env,detached:true,stdio:'ignore'});
+  const exited=once(active,'exit');
+  for(let n=0;n<150&&!existsSync(join(cwd,'pid'));n++)await delay(100);
+  assert.ok(existsSync(join(cwd,'pid')));
+  assert.match(run([],1),/already running/);
+  assert.match(run([],0,{cwd:other}),/0 reused/);
+  process.kill(-active.pid,'SIGKILL');
+  await exited;
+  active=null;
+  rmSync(join(cwd,'pause'));
+  run(['--verify'],1);
+  assert.match(run(['--resume']),/1 reused/);
+  write('dist/index.html','modified');
+  run(['--verify'],1);
+  assert.match(run(),/1 reused/); // rebuilt identical output
+  assert.match(run([],0,{env:{...env,START_YEAR:'1999'}}),/0 reused/);
+  assert.match(run(),/0 reused/);
+  assert.match(run(),/2 reused/);
+  mkdirSync(join(cwd,'node_modules'));
+  write('node_modules/dependency.js','changed');
+  assert.match(run(),/0 reused/);
+  write('data.json','{}');
+  git('add','data.json');
+  git('commit','-qm','change data');
+  assert.match(run(),/0 reused/);
+  write('probe.mjs','// changed');
+  run(['--verify'],1);
+  git('commit','-qam','change test dependency');
+  run(['--verify'],1);
+  assert.match(run(),/0 reused/);
+  run(['--only=probe']);
+  run(['--verify'],1);
+  assert.match(run(['--only=probe','--deploy'],1),/requires the full gate/);
+  console.log('PASS worktree locking, interruption, retry, rebuild, invalidation and deployment guards');
+}finally{
+  if(active?.exitCode===null)process.kill(-active.pid,'SIGKILL');
+  rmSync(root,{recursive:true,force:true});
+}
