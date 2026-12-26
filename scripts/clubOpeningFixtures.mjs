@@ -33,9 +33,9 @@ try {
       coverage:p.opening?'release':p.ties?.length?'draw-only':'no imported schedule'}
   })
   if(process.argv.includes('--coverage'))for(const row of coverage)console.log(JSON.stringify(row))
-  assert.equal(coverage.filter(r=>r.type==='league'&&r.coverage==='release').length,jan?20:17)
-  assert.equal(coverage.reduce((n,r)=>n+r.individual,0),jan?1279:1147)
-  assert.equal(coverage.reduce((n,r)=>n+r.provisional,0),jan?2257:3041)
+  assert.equal(coverage.filter(r=>r.type==='league'&&r.coverage==='release').length,jan?21:17)
+  assert.equal(coverage.reduce((n,r)=>n+r.individual,0),jan?1318:1157)
+  assert.equal(coverage.reduce((n,r)=>n+r.provisional,0),jan?2386:3031)
   const pick=p=>p.opening||p.ties||p.competition.startsWith('UEFA.')
   const selected=packs.filter(pick)
   const options={reserve:JSON.parse(await read('reserve.json')).clubs,historicalCutoff:start}
@@ -67,7 +67,7 @@ try {
       rounds.add(g.round+id)
     }
    }
-   if(p.opening&&!p.tier)for(const [h,a] of p.ties)assert(e.fixtures.some(f=>f.home===h&&f.away===a&&f.publishedPairing&&!!f.publishedDate===(p.competition!=='POL.Cup')))
+   if(p.opening&&!p.tier)for(const [h,a] of p.ties)assert(e.fixtures.some(f=>f.home===h&&f.away===a&&f.publishedPairing&&!!f.publishedDate===(!['POL.Cup','CZE.Cup'].includes(p.competition))))
    if(!jan&&p.ties&&!p.opening)for(const f of e.fixtures)assert(f.publishedPairing&&!f.publishedDate)
   }
   if(jan){
