@@ -21,6 +21,12 @@ export function federationRules(rules:Record<string,LeagueRule>,start:Start,year
     link('ALB.2','ALB.1',2,{playoff:4,semiLegs:1,challenge:true,challengeLegs:1,
       ...(january&&year===2026?{expansion:2}:{})})
   }
+  if(!january){
+    // FAF confirms the two promotion paths. Reuse the last published
+    // group cycle provisionally for the seven-club field.
+    add('AND.2',7,{legs:3,opens:'09-12'})
+    link('AND.2','AND.1',1,{challenge:true})
+  }
   add('EST.5.nw',13,{closes:'10-25'})
   for(const [zone,n] of [['ne',10],['sw',9]] as const)
     add('KAZ.3.'+zone,n,{legs:3,interzone:zone==='ne'?'KAZ.3.sw':'KAZ.3.ne'})
