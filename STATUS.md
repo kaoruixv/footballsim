@@ -2,6 +2,7 @@
 
 ## 1.5.0 confirmed standings INF · 2026-12-27
 
+- Edge-only follow-up payload `cc007cf3e1e6c7ae3566cbc4e0127ae5d53e7195`: club standings retain 2px coloured left borders; no full-row qualification tint. INF logic and national row classes unchanged. Club UI SSR, build and diff check PASS; desktop/mobile computed-style gate blocked before assertions by localhost EPERM. Logs `/tmp/fs150-edge-{ui,build,browser}.log`. Integrate both payloads together; no deployment.
 - Isolated `codex/150-confirmed-table` payload `b683b969d971ab6901b7db2a033e4cdd621afc70`, based on published 1.4.2 `513ad2a2`. Keep position-zone colours; INF, its tooltip and sorting show only confirmed marks. UEFA top-24 and domestic minimum-access/promotion-playoff guarantees use conservative rank bounds; unknown access and special-format uncertainty remain unconfirmed. No engine, save or data changes.
 - PASS table-insights regression, club UI SSR, production build, diff check. Desktop/mobile club competition browser test blocked at localhost bind (EPERM), before assertions. Logs `/tmp/fs150-confirmed-{insights,ui,build,browser}.log`. Next: integrate payload into 1.5.0 and run exact-candidate browser/release QA on host. No merge, push or deployment.
 
