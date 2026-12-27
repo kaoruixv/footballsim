@@ -4,6 +4,8 @@ export type Club = {
   id: string; name: string; association: string; elo: number | null
   eloDate?: string; eloSource?: 'clubelo_previous_close' | 'archive_snapshot'; eloMarker?: string
   estimate?: number; placeholder?: boolean; simulationElo?:number
+  // Future regional packs may supply an approved peer estimate via estimate.
+  expansionPrior?: 'peer-v1'
   globalRating?: {status:'estimated';model:'participation-prior-v1';asOf:Start;confidence:'low';sourceIds:string[]}
 }
 export type Score = { hg: number; ag: number; regulation?: [number, number]; kicks?: [number, number] }
@@ -95,6 +97,7 @@ export type Command =
   | { type: 'rollover'; competition: string }
 
 export type MatchOptions = {
+  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'|'half-year-v8'|'half-year-v9'
   scoringPolicy?:'club-goals-v1'|'club-goals-v2'|'club-goals-v3'|'club-goals-v4'|'club-goals-v5'
   extendedShapes?:true; gridPolicy?:'adaptive-v1'; eligibilityPolicy?:'final-parent-v1'; substitutionPolicy?:'starter-first-v1'; naturalPositions?:true; realRosters?:import('./realRosters').RealRosters; homeAdvantage?: number; goalRate?: number; chaos?: number }
 export type CupRule = {
@@ -116,7 +119,6 @@ export type Options = MatchOptions & {
   historicalCutoff?: string;
   // New saves serve existing suspensions on recorded played matches even when no individual report is available.
   suspensionPolicy?:'played-fixture-v1'
-  eloPolicy?:'half-year-v1'|'half-year-v2'|'half-year-v3'|'half-year-v4'|'half-year-v5'|'half-year-v6'|'half-year-v7'|'half-year-v8'
   // Detail upgrades cannot introduce an XI into a completed team-only match.
   teamLevelResults?:Record<string,1>
   coaching?:import('./players').Coaching

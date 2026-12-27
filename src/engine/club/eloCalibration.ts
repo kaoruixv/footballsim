@@ -3,6 +3,7 @@ import ratings from './eloRatingsV2.json'
 import corrections from './eloRatingsV5.json'
 import reviewed from './eloRatingsV6.json'
 import balance from './eloRatingsV7.json'
+import expansion from './eloGlobalV9.json'
 import approved from './eloRatingsV8.json'
 import type {Club,Inputs,RatingSettlement,Start,Options} from './types'
 import {randomFor,strength} from './match'
@@ -10,13 +11,20 @@ import {randomFor,strength} from './match'
 const table=ratings as unknown as Record<string,[number,number,boolean,boolean]>
 const v5=corrections as unknown as Record<string,[number|null,number|null]>
 const v8=approved as unknown as Record<string,[number,number]>
+const globalV9:Record<string,(number|null)[]>=expansion
+function expansionRating(id:string,start:Start){
+  return globalV9[id]?.[start==='2026-01-01'?0:1]??undefined
+}
+export function expansionClub(c:Club,start:Start){
+  return !v8[c.id]&&(c.expansionPrior==='peer-v1'||expansionRating(c.id,start)!==undefined)
+}
 const v7=balance as unknown as Record<string,[number,number]>
 const v6=reviewed as unknown as Record<string,[number,number]>
-export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||policy==='half-year-v8')
+export const usesCalibratedElo=(policy:Options['eloPolicy'])=>policy==='half-year-v2'||policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||(policy==='half-year-v8'||policy==='half-year-v9'))
 // Versioned adjustments preserve the exact previous candidate's replay.
 export const calibratedRating=(id:string,start:Start,policy:Options['eloPolicy']='half-year-v2')=>
-  (policy==='half-year-v8'?v8[id]?.[start==='2026-01-01'?0:1]:undefined)??(policy==='half-year-v7'?v7[id]?.[start==='2026-01-01'?0:1]:undefined)??((policy==='half-year-v6'||policy==='half-year-v7'||policy==='half-year-v8')?v6[id]?.[start==='2026-01-01'?0:1]:undefined)??(policy==='half-year-v5'?v5[id]?.[start==='2026-01-01'?0:1]:undefined)??(
-  (policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||policy==='half-year-v8'))&&start==='2026-07-01'&&id==='7675657a08058bfbef22'?1830:table[id]?.[start==='2026-01-01'?0:1])
+  ((policy==='half-year-v8'||policy==='half-year-v9')?v8[id]?.[start==='2026-01-01'?0:1]:undefined)??(policy==='half-year-v9'?expansionRating(id,start):undefined)??(policy==='half-year-v7'?v7[id]?.[start==='2026-01-01'?0:1]:undefined)??((policy==='half-year-v6'||policy==='half-year-v7'||(policy==='half-year-v8'||policy==='half-year-v9'))?v6[id]?.[start==='2026-01-01'?0:1]:undefined)??(policy==='half-year-v5'?v5[id]?.[start==='2026-01-01'?0:1]:undefined)??(
+  (policy==='half-year-v3'||policy==='half-year-v4'||policy==='half-year-v5'||(policy==='half-year-v6'||policy==='half-year-v7'||(policy==='half-year-v8'||policy==='half-year-v9')))&&start==='2026-07-01'&&id==='7675657a08058bfbef22'?1830:table[id]?.[start==='2026-01-01'?0:1])
 const estimated=(id:string,start:Start)=>table[id]?.[start==='2026-01-01'?2:3]??true
 export const roundRating=(n:number)=>Math.round(n*100)/100
 export function ratingSwing(seed:number,id:string,date:string,max:number){
@@ -24,6 +32,9 @@ export function ratingSwing(seed:number,id:string,date:string,max:number){
   return Math.round((random()+random()-1)*max)
 }
 export function calibratedClub(c:Club,start:Start,policy:Options['eloPolicy']='half-year-v2'):Club{
+  // A dated observation outranks a provisional estimate. V8 locks always win.
+  if(policy==='half-year-v9'&&expansionClub(c,start)&&c.elo!==null&&c.eloDate&&c.eloDate<=start)
+    return {...c,simulationElo:c.elo}
   const value=calibratedRating(c.id,start,policy)
   return value===undefined?c:{...c,simulationElo:value,...(c.name==='Dynama Br'&&c.association==='BLR'?{name:'Dinamo Brest'}:{})}
 }
@@ -31,7 +42,8 @@ export function calibratedClub(c:Club,start:Start,policy:Options['eloPolicy']='h
 export function openingRatingSettlement(input:Inputs):RatingSettlement {
   const clubs=new Map<string,Club>()
   const add=(c:Club,estimate?:number)=>{
-    if(!clubs.has(c.id))clubs.set(c.id,calibratedClub(c.elo===null?{...c,estimate:input.options.estimates?.[c.id]??estimate??c.estimate??1450}:c,input.start,input.options.eloPolicy))
+    const previous=clubs.get(c.id)
+    if(!previous||(input.options.eloPolicy==='half-year-v9'&&previous.elo===null&&c.elo!==null))clubs.set(c.id,calibratedClub(c.elo===null?{...c,estimate:input.options.estimates?.[c.id]??estimate??c.estimate??1450}:c,input.start,input.options.eloPolicy))
   }
   for(const pack of input.packs)for(const c of Object.values(pack.clubs))add(c,pack.estimates?.[c.id])
   for(const c of input.options.reserve??[])add(c)
@@ -41,8 +53,12 @@ export function openingRatingSettlement(input:Inputs):RatingSettlement {
     const c=clubs.get(id)!
     if(c.placeholder)continue
     const before=strength(c)
+    if(input.options.eloPolicy==='half-year-v9'&&expansionClub(c,input.start)){
+      changes[id]={before,after:before,played:0}
+      continue
+    }
     const wide=input.options.eloPolicy==='half-year-v3'
-    const max=(input.options.eloPolicy==='half-year-v4'||input.options.eloPolicy==='half-year-v5'||input.options.eloPolicy==='half-year-v6'||input.options.eloPolicy==='half-year-v7'||input.options.eloPolicy==='half-year-v8')?20:estimated(id,input.start)?(wide?55:45):(wide?40:12)
+    const max=(input.options.eloPolicy==='half-year-v4'||input.options.eloPolicy==='half-year-v5'||input.options.eloPolicy==='half-year-v6'||input.options.eloPolicy==='half-year-v7'||(input.options.eloPolicy==='half-year-v8'||input.options.eloPolicy==='half-year-v9'))?20:estimated(id,input.start)?(wide?55:45):(wide?40:12)
     changes[id]={before,after:roundRating(before+ratingSwing(input.seed,id,input.start,max)),played:0}
   }
   return {date:input.start,matches:0,changes}

@@ -1,4 +1,4 @@
-import {openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
+import {expansionClub,openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check,homeEdge} from './match'
 
@@ -16,14 +16,14 @@ export function ratingExpectation(home:number,away:number,advantage:number) {
 /** Development variance is additional to ordinary K-rated match results.
  * Only sustained surprise counts: a five percentage-point deadband, sample
  * shrinkage, and a small seeded amplitude variation that cannot flip the sign. */
-export function performanceSwing(seed:number,id:string,date:string,residual:number,played:number){
+export function performanceSwing(seed:number,id:string,date:string,residual:number,played:number,balanced=false){
   if(!played)return 0
   const surprise=residual/played
   const excess=Math.max(0,Math.abs(surprise)-.05)
   if(!excess)return 0
   const confidence=played/(played+8)
   const variation=1+ratingSwing(seed,id,date,10)/100
-  return round(Math.sign(surprise)*Math.min(35,180*excess*confidence*variation))
+  return round(Math.sign(surprise)*Math.min(balanced?15:35,(balanced?90:180)*excess*confidence*variation))
 }
 
 export function settleRatings(state:State):RatingSettlement[] {
@@ -32,7 +32,8 @@ export function settleRatings(state:State):RatingSettlement[] {
   const v2=usesCalibratedElo(state.options.eloPolicy)
   // Before the first boundary there are no games eligible to settle.
   if(state.date<nextRatingBoundary(state.start))return v2?[openingRatingSettlement(state)]:[]
-  const performanceBased=(state.options.eloPolicy==='half-year-v4'||state.options.eloPolicy==='half-year-v5'||state.options.eloPolicy==='half-year-v6'||state.options.eloPolicy==='half-year-v7'||state.options.eloPolicy==='half-year-v8')
+  const balanced=state.options.eloPolicy==='half-year-v9'
+  const performanceBased=balanced||(state.options.eloPolicy==='half-year-v4'||state.options.eloPolicy==='half-year-v5'||state.options.eloPolicy==='half-year-v6'||state.options.eloPolicy==='half-year-v7'||state.options.eloPolicy==='half-year-v8')
   const european=v2?new WeakSet<State['editions'][number]['fixtures'][number]>():undefined
   const bases=new Map<string,number>()
   const games=new Map<string,State['editions'][number]['fixtures']>()
@@ -55,6 +56,16 @@ export function settleRatings(state:State):RatingSettlement[] {
       if(e.competition.startsWith('UEFA.'))european?.add(f)
     }
   }
+  // Keep the V9 transfer and elite damping. Expansion participants settle
+  // only the paired transfer, including during moves through inactive pools.
+  const expansion=new Set<string>()
+  if(balanced){
+    const register=(c:Club)=>{
+      if(expansionClub(c,state.start))expansion.add(c.id)
+    }
+    for(const p of state.packs)for(const c of Object.values(p.clubs))register(c)
+    for(const c of state.options.reserve??[])register(c)
+  }
   const current=new Map(bases)
   const result:RatingSettlement[]=v2?[openingRatingSettlement(state)]:[]
   for(const [id,c] of Object.entries(result[0]?.changes??{}))current.set(id,c.after)
@@ -76,12 +87,12 @@ export function settleRatings(state:State):RatingSettlement[] {
       const actual=hg>ag?1:hg<ag?0:.5
       const isEurope=european?.has(f)??false
       const residual=actual-ratingExpectation(h,a,f.neutral?0:homeEdge(state.options))
-      const raw=(isEurope?1800:1200)*residual
+      const raw=(balanced?(isEurope?1500:1000):(isEurope?1800:1200))*residual
       const winner=raw>=0?h:a
       // Club elite gains are damped, not suppressed; both sides share the transfer.
       const factor=v2?Math.max(.65,1-Math.max(0,winner-1930)/600):1
       const change=Math.round(raw*factor)
-      const bonus=isEurope?Math.round(Math.abs(change)*.15):0
+      const bonus=isEurope&&!expansion.has(change>0?f.home:f.away)?Math.round(Math.abs(change)*.15):0
       record(f.home,change+(change>0?bonus:0),residual)
       record(f.away,-change+(change<0?bonus:0),-residual)
     }
@@ -106,14 +117,16 @@ export function settleRatings(state:State):RatingSettlement[] {
       const {delta,played,residual}=totals.get(id)??{delta:0,played:0,residual:0}
       const before=current.get(id)!
       let after=before+delta/100
-      if(v2){
+      // No performance signal exists while a feeder is dormant. The
+      // pre-V9 anchor and pull must still replay exactly for old saves.
+      if(v2&&!(balanced&&(!played||expansion.has(id)))){
         const base=bases.get(id)??before
         const gap=base-after
         // Very weak long-term anchor, beyond a 100-point freedom band.
         const anchor=Math.sign(gap)*Math.min(5,Math.max(0,Math.abs(gap)-100)*.025)
         const league=targets.get(id)
-        const pull=league===undefined?0:Math.max(-12,Math.min(12,(league-after)*.04))
-        const swing=performanceBased?performanceSwing(state.seed,id,date,residual,played):ratingSwing(state.seed,id,date,state.options.eloPolicy==='half-year-v3'?35:26)
+        const pull=league===undefined?0:Math.max(balanced?-5:-12,Math.min(balanced?5:12,(league-after)*(balanced ? .015 : .04)))
+        const swing=performanceBased?performanceSwing(state.seed,id,date,residual,played,balanced):ratingSwing(state.seed,id,date,state.options.eloPolicy==='half-year-v3'?35:26)
         after=Math.max(350,Math.min(2400,after+anchor+pull+swing))
       }
       after=round(after)

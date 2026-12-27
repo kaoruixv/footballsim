@@ -10,7 +10,7 @@ try{
  const {create,apply,current,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
  const {create:createSave,change,branch,storageCopy,validate,playableClubSave,currentEloPolicy}=await server.ssrLoadModule('/src/club/saves.ts')
  const {reserveRulesEnabled}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
- assert.equal(currentEloPolicy,'half-year-v8');assert(reserveRulesEnabled({eloPolicy:currentEloPolicy}))
+ const v8Policy='half-year-v8';assert(reserveRulesEnabled({eloPolicy:v8Policy}));assert(reserveRulesEnabled({eloPolicy:currentEloPolicy}))
  assert.deepEqual(Object.keys(v8).sort(),Object.keys(v7).sort());assert.equal(Object.keys(v8).length,4152)
  assert.equal(exceptions.filter(e=>e.reason.startsWith('owner exception')).length,49)
  assert.equal(exceptions.filter(e=>e.reason.startsWith('owner requested')).length,14)
@@ -28,12 +28,12 @@ try{
      assert(rating.every(n=>Number.isFinite(n)&&n>=500&&n<=2300))
      assert.equal(calibratedRating(id,start,'half-year-v6'),v6[id][i])
      assert.equal(calibratedRating(id,start,'half-year-v7'),v7[id][i])
-     assert.equal(calibratedRating(id,start,currentEloPolicy),rating[i])
+     assert.equal(calibratedRating(id,start,v8Policy),rating[i])
    }
    for(const code of ['ENG.1','ENG.2','CZE.1','ISL.1']){
      const pack=read('club-data/c0-18/'+start+'/core/'+code+'.json'),settings={[code]:'background'}
      let historic
-     for(const policy of ['half-year-v7',currentEloPolicy]){
+     for(const policy of ['half-year-v7',v8Policy]){
        const preview=createSave('v8 QA',start,[pack],settings,402,policy)
        validate(preview);assert(playableClubSave(preview))
        const t=change(preview,{type:'begin',realRosters:{}})

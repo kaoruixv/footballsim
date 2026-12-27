@@ -27,7 +27,7 @@ try{
       if(c.name==='FC Zbrojovka Brno')assert.equal(v4,v5)
     }
   }
-  for(const policy of ['half-year-v7',currentEloPolicy])for(const seed of [402,1701,2026]){
+  for(const policy of ['half-year-v7','half-year-v8',currentEloPolicy])for(const seed of [402,1701,2026]){
     const initial=create(packs,seed,settings,{eloPolicy:policy,reserve})
     assert(Object.values(initial.ratingHistory[0].changes).every(c=>Math.abs(c.before-c.after)<=20))
     const advanced=apply(initial,{type:'advance',through:'2026-07-02'})
@@ -39,10 +39,10 @@ try{
     clubEngine.validate(JSON.parse(JSON.stringify(advanced)),start,settings)
     console.log('January start, Greek leagues + UEFA, July 2:',seed,'Kalamata',elo,'rank',rank)
   }
-  for(const policy of [undefined,'half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7',currentEloPolicy]){
+  for(const policy of [undefined,'half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8',currentEloPolicy]){
     const save=createSave('Backup QA',start,packs,settings,1,policy)
     validate(save)
-    assert.equal(playableClubSave(save),policy===currentEloPolicy||policy==='half-year-v6'||policy==='half-year-v7')
+    assert.equal(playableClubSave(save),policy===currentEloPolicy||policy==='half-year-v6'||policy==='half-year-v7'||policy==='half-year-v8')
   }
-  console.log('Old snapshots valid for backup; v6, v7 and v8 playable')
+  console.log('Old snapshots valid for backup; v6, v7, v8 and v9 playable')
 }finally{await server.close()}
