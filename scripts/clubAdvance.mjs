@@ -29,7 +29,7 @@ try{
   const {projectionJob}=await server.ssrLoadModule('/src/club/projectionJob.ts')
   const {fullBackground}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {feederCatalogue}=await server.ssrLoadModule('/src/engine/club/feederCatalogue.ts')
-  const {reserveTeam,reserveTierAllowed}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
+  const {reserveTeam,reserveTierAllowed,seniorEntrant}=await server.ssrLoadModule('/src/engine/club/reserveRules.ts')
   const db=new ClubDatabase()
   const state=t=>t.snapshot.simulation.state
   const run=(t,action)=>{
@@ -39,7 +39,7 @@ try{
   const open=async(start,settings,seed)=>{
     const packs=await db.load(start,settings,undefined,legacySelection?'r2-v1':true)
     const initial=saves.create('Domestic QA',start,packs,settings,seed,policy,russia?'from-2027-v1':undefined)
-    if(legacySelection)delete initial.domesticPolicy
+    if(legacySelection){delete initial.domesticPolicy;delete initial.reservePolicy}
     return saves.startSimulation(initial,db,true)
   }
   const count=list=>new Set(list).size
@@ -59,6 +59,10 @@ try{
     }
     for(const a of awards){
       assert(known.has(a.club),JSON.stringify(a))
+      if(s.options.reservePolicy==='reserves-v2'){
+        const edition=s.editions.find(e=>e.competition===a.competition&&parseInt(e.season)===year)
+        assert(seniorEntrant(edition.clubs[a.club],s.options),JSON.stringify(a))
+      }
       assert.equal(a.competition,'UEFA.'+a.entry.split('.')[0])
       assert.equal(a.stage,'access')
     }
@@ -132,6 +136,7 @@ try{
     const chosen=russia?{'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'}:{'UEFA.cl':'background'}
     let t=await open(start,selective?chosen:{...chosen,...fullBackground(chosen,start,['half-year-v6','half-year-v7','half-year-v8'].includes(policy),legacySelection?'selective-v4':'selective-v9')},seed)
     assert.equal(state(t).options.fixturePolicy,legacySelection?undefined:'future-template-v1')
+    if(!legacySelection&&policy==='half-year-v8')assert.equal(state(t).options.reservePolicy,'reserves-v2')
     if(selective)assert.equal(state(t).options.domesticPolicy,legacySelection?'selective-v4':'selective-v9')
     const pools=Object.values(t.settings).filter(level=>level==='database-only').length
     assert.equal(pools>0,selective)

@@ -6,7 +6,7 @@ import {startingHistory} from './uefaHistory'
 import { type Access } from './access'
 import { check, strength } from './match'
 import { senior } from './eligibility'
-import {reserveRulesEnabled,reserveTeam} from './reserveRules'
+import {reserveRulesEnabled,reserveTeam,seniorEntrant} from './reserveRules'
 import type { Club, Edition, Options, Start } from './types'
 
 // Effective 2026/27 association order with suspended Russia removed.
@@ -94,7 +94,8 @@ export function rebalance(awards:Award[], scores:Record<string,number>, order:st
 
 export function eligibleForEurope(club:Club|undefined,id:string,host:string,options:Options,barred:Set<string>,expanded:boolean){
   return !barred.has(id) && club?.association===host &&
-    (reserveRulesEnabled(options)?!reserveTeam(club,options):senior(club,true,expanded)) && !options.reserveParents?.[id] &&
+    (options.reservePolicy==='reserves-v2'?seniorEntrant(club,options):
+      reserveRulesEnabled(options)?!reserveTeam(club,options):senior(club,true,expanded)) && !options.reserveParents?.[id] &&
     !(expanded && host==='SMR' && club.name==='San Marino Academy U-22')
 }
 

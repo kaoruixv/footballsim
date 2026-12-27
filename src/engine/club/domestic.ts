@@ -3,7 +3,7 @@ import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
 import { international } from './windows'
-import {reserveTeam} from './reserveRules'
+import {reserveTeam,seniorEntrant} from './reserveRules'
 import { senior } from './eligibility'
 import {rememberTable} from './phases'
 import { finishOrder, promotion } from './progression'
@@ -602,7 +602,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
     membership.set(pack.competition,Object.keys(pack.clubs).sort())
   const eligible = (code: string, source: Map<string, Edition>) =>
     (source.get(code)?.table?.map(r => r.club) ?? (source===leagues?membership.get(code):undefined))?.filter(id => !rule.generated ||
-      senior(cal.clubs[id],cal.modern,cal.c453) &&
+      (cal.input.options.reservePolicy==='reserves-v2'?seniorEntrant(cal.clubs[id],cal.input.options):
+        cal.input.options.reservePolicy?!reserveTeam(cal.clubs[id],cal.input.options):senior(cal.clubs[id],cal.modern,cal.c453)) &&
       !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
   const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from

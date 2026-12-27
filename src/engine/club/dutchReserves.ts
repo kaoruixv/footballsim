@@ -31,7 +31,8 @@ export function dutchReserveExchange(cal:Calendar,leagues:Map<string,Edition>,fi
     return
   }
   const excluded=cal.regulation('NED.3',lower.season)?.excluded??[]
-  const eligible=lower.table.filter(r=>isReserve(r.club)&&!excluded.includes(r.club)&&reservePromotion(cal,lower,r.club,'NED.2',fields))
+  const blocked=cal.input.options.reservePolicy?cal.regulation('NED.3',lower.season)?.forceDown:undefined
+  const eligible=lower.table.filter(r=>isReserve(r.club)&&!excluded.includes(r.club)&&!blocked?.includes(r.club)&&reservePromotion(cal,lower,r.club,'NED.2',fields))
   const pairs:{down:string;up?:string}[]=[]
   const used=new Set<string>()
   for(const r of forced){

@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {EditionRecords} from '../../components/EditionRecords';
 import {NationFlag} from '../../components/NationFlag';
 import {UEFA_NATIONS} from '../../data/nations/uefa';
+import {reserveIdentity} from '../../engine/club/reserveIdentity';
 import {Crest} from '../Crest';
 import {databaseVersion} from '../database';
 import {type Squad,type Evidence} from '../contract';
@@ -25,6 +26,10 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   const start=timeline?.start??scope.start;
   const record=useMemo(()=>clubProfileRecord(timeline,club.id),[timeline,club.id]);
   const profile=data?.data?.profile;
+  const side=(!timeline||timeline.database===databaseVersion)?reserveIdentity(club.id):undefined;
+  const owner=side?.parent;
+  const parent=owner&&(timeline?.snapshot.packs.find(p=>p.clubs[owner])?.clubs[owner]??
+    scope.catalogue?.competitions.flatMap(e=>e.members??[]).find(c=>c.id===owner));
   const catalogueEntries=scope.catalogue?.competitions.filter(e=>e.members?.some(c=>c.id===club.id)&&e.tier!==null);
   const assoc=profile?.association??('association' in club?club.association:scope.association);
   const nation=UEFA_NATIONS.find(n=>n.code===assoc);
@@ -54,6 +59,8 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   })}</ul>:<p className="text-xs text-muted">No available records.</p>;
   return <div className="grid gap-3 pt-3">
     <div className="flex flex-wrap items-center gap-2 text-xs text-muted">{nation&&<NationFlag nation={nation} size="xs" year={Number((timeline?.date??start??'2026').slice(0,4))}/>}<span>{nation?.name??assoc??unknown}</span><span>·</span><span>Founded {profile?.founded??unknown}</span><span>·</span><span>{confirmed?.city??profile?.city??'City unknown'}</span></div>
+    {side&&<p className="text-sm"><strong>{side.kind==='youth'?'Youth team':side.kind+' team'}</strong>
+      {parent&&<> · Parent club {parent.name}</>}</p>}
     <p className="text-sm"><strong>Current competition</strong> · {record.current.map(e=>record.title(e.competition)+' · '+e.season).join(', ')||catalogueEntries?.map(e=>e.title+' · '+e.season+' (snapshot membership)').join(', ')||scope.competitionTitle||'Not available in this timeline'}</p>
     {!data?<p role="status" className="text-xs text-muted">Loading identity and venue records…</p>:data.error?<p role="alert" className="text-xs text-muted">Could not load profile database. Timeline records remain available.</p>:!profile?<p className="text-xs text-muted">No supplementary identity record.</p>:(profile.identitySource||profile.identityEvidence?.length)?<p className="text-xs text-muted">{profile.identitySource&&<>{source(profile.identitySource.url,'Undated identity catalogue')} · {profile.identitySource.path}. </>}{profile.identityEvidence?.map(e=><span key={e.field}>{source(e.url,e.field==='founded'?'Founding year source':'City source')} · {e.path}. </span>)}Identity fields are not verified at the selected start.</p>:null}
     <nav aria-label="Club profile sections" className="flex flex-wrap gap-2">{['Overview','Squad','Fixtures','History','Stadium','UEFA'].map(name=><button type="button" key={name} className="fm-btn" aria-pressed={section===name} onClick={()=>setSection(name)}>{name}</button>)}</nav>

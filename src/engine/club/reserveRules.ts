@@ -1,5 +1,6 @@
 import {revisedFederations,federationPolicy} from './federations'
 import type { Club, Options, Edition } from './types'
+import {reserveIdentity} from './reserveIdentity'
 import type { Calendar } from './calendar'
 
 // The 2026 association rules are separate from the rank/points system.
@@ -8,6 +9,21 @@ import type { Calendar } from './calendar'
 const ceilings:Record<string,number> = {
   GER:3, ESP:2, ITA:2, POR:2, AUT:2, BEL:2, NED:2, CZE:2,
   FRA:4, BUL:2, CRO:2, GRE:2, SUI:3, POL:2, GEO:2, EST:2, FIN:2, LTU:2, FRO:2,
+}
+// Season is the source edition, not the save date. The German, Dutch,
+// Greek and Kazakh exchanges have dedicated handlers. See R4-RESERVES.md.
+export function reserveSeason(association:string,season:string) {
+  const year=Number(season.slice(0,4))
+  const ceiling=association==='KAZ'||association==='LVA'?2:ceilings[association]
+  const dated=year>=(season.length===4?2026:2025)
+  return {
+    ceiling:dated?ceiling:undefined,
+    // Bundesliga §4 (2026/27). The limit applies to the receiving field.
+    maxSeconds:association==='AUT'&&year>=2025?3:undefined,
+    // Exact destinations are recorded only where a mandatory exit is
+    // documented. Regional assignment is left to the ordinary exchange.
+    compulsory:dated&&(['ESP','ITA','LVA','BUL'].includes(association)||association==='AUT'&&year>=2026),
+  }
 }
 export const reserveRulesEnabled=(options:Options)=>options.eloPolicy==='half-year-v6'||options.eloPolicy==='half-year-v7'||options.eloPolicy==='half-year-v8'
 const brand:Record<string,string> = {
@@ -103,6 +119,10 @@ export function knownParentName(c:Club,options:Options) {
 }
 export function reserveTeam(c:Club|undefined, options?:Options) {
   if(!c)return false
+  if(options?.reservePolicy){
+    const identity=reserveIdentity(c.id)
+    if(identity?.association===c.association)return identity.level>1
+  }
   if(federationPolicy(options?.domesticPolicy)&&Object.hasOwn(verified,c.name))return true
   if(options?.reserveParents?.[c.id])return true
   // Willem II and similar founding names are not reserve suffixes.
@@ -113,6 +133,12 @@ export function reserveTeam(c:Club|undefined, options?:Options) {
     (['BLR','ARM','GEO','KAZ','UKR','LVA','MDA'].includes(c.association)&&/-[234](?: |$|\/)/.test(c.name))||
     (c.association==='ARM'&&c.name==='Pyunik Academy (Yerevan)')
 }
+// The FSGC academy has its own domestic league identity, but cannot
+// supply a senior European entrant. Keep this independent of display names.
+export function seniorEntrant(c:Club,options:Options){
+  return !reserveTeam(c,options)&&reserveIdentity(c.id)?.kind!=='youth'
+}
+
 function norm(name:string) {
   return name.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
     .replace(/\b(?:fc|fk|cf|sc|sv|sk|ks|jk|tsg|vfb|vfl|spvgg|1|1899)\b/g,'')
@@ -121,8 +147,20 @@ function norm(name:string) {
 const ownerCache=new WeakMap<Calendar,Map<string,string|undefined>>()
 export function reserveOwner(cal:Calendar,id:string) {
   const explicit=cal.input.options.reserveParents?.[id]
-  if(explicit)return explicit
   const club=cal.clubs[id]
+  if(cal.input.options.reservePolicy){
+    if(!club)return
+    const record=reserveIdentity(id)
+    if(record&&record.association!==club.association)return
+    const owner=explicit??record?.parent
+    if(owner){
+      const candidate=cal.clubs[owner]
+      return candidate&&candidate.association===club.association&&owner!==id&&
+        !reserveTeam(candidate,cal.input.options)?owner:undefined
+    }
+    if(record)return
+  }
+  if(explicit)return explicit
   if(!reserveTeam(club,cal.input.options))return
   let cache=ownerCache.get(cal)
   if(!cache){cache=new Map();ownerCache.set(cal,cache)}
@@ -139,10 +177,13 @@ export function reserveOwner(cal:Calendar,id:string) {
   return owner
 }
 export const tierNumber=(code:string)=>Number(code.split('.')[1])
-export function reserveTierAllowed(c:Club,to:string,options?:Options) {
+export function reserveTierAllowed(c:Club,to:string,options?:Options,season?:string) {
   if(!reserveTeam(c,options))return true
-  const limit=c.association==='KAZ'&&revisedFederations(options?.domesticPolicy)?2:
+  const limit=options?.reservePolicy&&season?reserveSeason(c.association,season).ceiling:
+    c.association==='KAZ'&&revisedFederations(options?.domesticPolicy)?2:
     c.association==='LVA'&&federationPolicy(options?.domesticPolicy)?2:ceilings[c.association]
+  // LFF 2026 §1.4 limits third teams to the fourth national tier.
+  if(options?.reservePolicy&&c.association==='LVA'&&reserveLevel(c,options)>=3&&tierNumber(to)<4)return false
   // Bulgarian tier-three reserve winners do not inherit the tier-two spot.
   // Greek B participation is separately licensed rather than a sporting promotion.
   if((c.association==='BUL'||c.association==='GRE')&&tierNumber(to)===2)return false
@@ -158,6 +199,10 @@ export function minimumReserveTier(association:string,ownerTier:number,third=fal
 // The ordinal distinguishes tertiary and quaternary teams from second teams.
 export function reserveLevel(c:Club,options?:Options) {
   if(!reserveTeam(c,options))return 1
+  if(options?.reservePolicy){
+    const identity=reserveIdentity(c.id)
+    if(identity?.association===c.association)return identity.level
+  }
   const name=c.name.replace(/ \([^)]*\)$/,'')
   if(/(?:(?:^|\s)(?:D|IV|U-?18)|[-/]4)$/i.test(name))return 4
   if(/(?:(?:^|\s)(?:C|III|U-?19)|-3|\/3|Akatemia\/2)$/i.test(name))return 3
@@ -185,11 +230,23 @@ export function reserveMinimumTier(cal:Calendar,id:string,fields:ReadonlyMap<str
   return minimum
 }
 export function reservePromotion(cal:Calendar,e:Edition,id:string,to:string,fields?:Map<string,string[]>) {
-  const club=e.clubs[id]
-  if(!reserveTeam(club,cal.input.options))return true
-  if(!reserveTierAllowed(club,to,cal.input.options))return false
+  const club=e.clubs[id],options=cal.input.options
+  if(!reserveTeam(club,options))return true
+  if(!reserveTierAllowed(club,to,options,e.season))return false
   const locations=fields??new Map(cal.editions.filter(g=>g.season===e.season&&g.table).map(g=>[g.competition,g.table!.map(r=>r.club)]))
   const min=reserveMinimumTier(cal,id,locations)
+  if(options.reservePolicy){
+    const owner=reserveOwner(cal,id)
+    if(!owner)return false
+    // A C or youth side needs the intervening teams too. Never assume
+    // their location from a missing league or an inactive alias.
+    const level=reserveLevel(club,options)
+    for(let rank=2;rank<level;rank++){
+      const present=[...locations].some(([code,ids])=>code.startsWith(club.association+'.')&&
+        tierNumber(code)<tierNumber(to)&&ids.some(other=>reserveLevel(cal.clubs[other],options)===rank&&reserveOwner(cal,other)===owner))
+      if(!present)return false
+    }
+  }
   // French admission requires a separately verified training licence.
   if(club.association==='FRA')return false
   return min!==undefined&&tierNumber(to)>=min

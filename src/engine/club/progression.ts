@@ -10,6 +10,7 @@ import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
 import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
+import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
@@ -218,7 +219,7 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
 // not the order in which the user happened to simulate competitions.
 function pendingReserveEligibility(cal:Calendar,e:Edition,to:string) {
   return reserveRulesEnabled(cal.input.options)&&e.competition!=='LTU.4'&&
-    e.table!.some(r=>reserveTeam(e.clubs[r.club],cal.input.options)&&reserveTierAllowed(e.clubs[r.club],to,cal.input.options))
+    e.table!.some(r=>reserveTeam(e.clubs[r.club],cal.input.options)&&reserveTierAllowed(e.clubs[r.club],to,cal.input.options,e.season))
 }
 export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: string, fields?:Map<string,string[]>) {
   const route = rule.promotion
@@ -245,6 +246,7 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
       const owner=parent(cal,club)
       if(!senior(e.clubs[club],true) || owner) {
         if(rank>3 || !upper || owner && (upper.clubs[owner] || admitted.has(owner))) continue
+        if(cal.input.options.reservePolicy&&!promotable(cal,e,club,route.to,fields))continue
         if(!owner) warning(e,'Reserve promotion assumes no unrecorded affiliate in division A.')
       }
       admitted.add(club)
@@ -462,6 +464,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
           else if(!pool)warning(feeder,'Two direct openings. Third admission depends on a vacancy.')
         }
         bottom.sort((a,b)=>Number(forced.has(b))-Number(forced.has(a)))
+        if(cal.input.options.reservePolicy)limitSecondTeams(cal,upper,feeders,bottom,fields)
       }
     }
     if(revised&&target==='ALB.2'&&year<=2026)feeders.sort((a,b)=>b.competition.localeCompare(a.competition))
@@ -655,6 +658,8 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
       warning(leagues.get(code)!,cal.feeders['GER.5']?'Reserve relegated to Oberliga.':'Reserve relegated to Oberliga; its unmodelled replacement leaves a league vacancy.')
     }
   }
+  if(cal.input.options.reservePolicy)reserveExits(cal,leagues,fields,sizes)
+  if(cal.input.options.reservePolicy==='reserves-v2')holdConflictingAdmissions(cal,leagues,fields,sizes)
   if(reserveRulesEnabled(cal.input.options))for(const [code,ids] of fields)if(leagues.get(code)?.complete){
     for(const id of ids)if(reserveTeam(cal.clubs[id],cal.input.options)){
       const min=reserveMinimumTier(cal,id,fields)

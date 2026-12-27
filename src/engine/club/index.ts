@@ -65,8 +65,10 @@ export function versionFor(options: Options) {
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
+  check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
+    options.eloPolicy==='half-year-v8','Unsupported reserve policy')
   check(options.registryPolicy===undefined||options.registryPolicy==='registry-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
-  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -216,6 +218,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   const domestic = packs.filter(p => cupRule(p.competition) || ['ENG.FA', 'ENG.EFL'].includes(p.competition))
   const opening = rulesFor(initialWinter)
   const fields = new Map<string, string[]>()
+  const reserveVacancies = new Set<string>()
   const summers = new Map<number, Map<string, Edition>>()
   let previous = new Map<string, Edition>()
   for (const p of packs) {
@@ -307,7 +310,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         }
         if (rule?.calendar !== calendar || !ids?.length) continue
         const vacant=reserveRulesEnabled(options)&&!first&&
-          (code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
+          (reserveVacancies.has(code)||options.reservePolicy&&/^(?:(?:AUT|BUL|LVA)\.2|(?:ESP|ITA)\.[234])(?:\.|$)/.test(code)||
+           code==='GER.3'||code.startsWith('GER.4.')||code==='NED.2'||code==='NED.3'||
            revisedFederations(options.domesticPolicy)&&(code==='GRE.2'||code==='GRE.2.a'&&regionalPolicy(options.domesticPolicy)||code==='KAZ.2'||code.startsWith('KAZ.3.')||code.startsWith('SCO.5.')))&&
           !!rule.size&&ids.length!==rule.size&&ids.length>=2
         const format=vacant?{...rule,size:ids.length}:rule
@@ -340,7 +344,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if (cal.c45 && summer) latvianFinals(cal,active)
       if (c4) interzone(cal,active,rules)
       for (const [code, ids] of exchange(cal, leagues, rules, y)) {
-        if (!leagues.get(code)?.deferred) fields.set(code, ids)
+        const source=leagues.get(code)
+        if (!source?.deferred) fields.set(code, ids)
+        if(source?.pendingReserveAdmissions?.length)reserveVacancies.add(code)
+        else if(ids.length===rules[code]?.size)reserveVacancies.delete(code)
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)

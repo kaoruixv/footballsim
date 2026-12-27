@@ -1,0 +1,548 @@
+start,association,competition,season,club_id,club,kind,level,parent_id,parent,parent_competition,R3_route,tier_gate,procedure,crest
+2026-01-01,ALB,ALB.3.b,2025-26,2c07e7381c055c2dfcd2,KF Partizani B Tiranë,B,2,87b83de760a9bc6adcf6,FK Partizani Tirana,ALB.1,ALB.2,blocked,league,parent
+2026-01-01,ALB,ALB.3.b,2025-26,ce6c0cdfc57d80aee8fd,KF Bylis B Ballshi,B,2,9dad1869ff12fb94db3d,KF Bylis Ballshi,ALB.1,ALB.2,blocked,league,initials
+2026-01-01,ALB,ALB.4.a,2025-26,babf83c4e673a2241c0c,KF Tirana B,B,2,ae74d40bc477004d251a,KF Tirana,ALB.1,ALB.3,blocked,league,parent
+2026-01-01,ALB,ALB.4.a,2025-26,be494ccf3e91d2b767c8,KF Vllaznia Shkodër B,B,2,94168aec558bd8f387f2,KF Vllaznia,ALB.1,ALB.3,blocked,league,parent
+2026-01-01,ALB,ALB.4.a,2025-26,ca2dcbd47f079507b746,FC Dinamo City Tiranë B,B,2,6ce2c2f186c6ccf01298,FC Dinamo City,ALB.1,ALB.3,blocked,league,parent
+2026-01-01,ALB,ALB.4.b,2025-26,dcf63f4d98d9c8e2cede,FK Apolonia Fier B,B,2,397664d0f844c3901f27,FK Apolonia Fier,ALB.2,ALB.3,blocked,league,parent
+2026-01-01,AND,AND.2,2025-26,1265d4625064707f806e,FC Santa Coloma B,B,2,5ed7900eb9c8d2541000,FC Santa Coloma,AND.1,AND.1,blocked,league,own
+2026-01-01,AND,AND.2,2025-26,453a016e479c85b8776b,UE Santa Coloma B,B,2,9ae3233667c8110fc0b4,UE Santa Coloma,AND.1,AND.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,0acdec8661f7fc4f2d1d,Van-2 (Charencavan),B,2,0c7809b059ae1a2c60ae,FC Van,ARM.1,ARM.1,blocked,league,parent
+2026-01-01,ARM,ARM.2,2025-26,2e1fac7fb5fb99a1dd11,Shirak-2 (Gyumri),B,2,cc564684e2525722b6d0,FC Shirak,ARM.1,ARM.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,6f667519c9dc7fddcfbe,BKMA-2 (Yerevan),B,2,2ad82ab57b2d35a22aad,BKMA,ARM.1,ARM.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,82725c9559794d96a2a2,Ararat-2 (Yerevan),B,2,d0c548767d036562d1a6,FC Ararat Yerevan,ARM.1,ARM.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,9626f9e938a1147aeea5,Ararat-Armenia-2 (Yerevan),B,2,0d43906e55aca2a96df9,Ararat-Armenia FC,ARM.1,ARM.1,blocked,league,parent
+2026-01-01,ARM,ARM.2,2025-26,a8d0d5bfc7053f5f8351,Noah-2 (Yerevan),B,2,2f9bbe76a595cf5e5d34,FC Noah,ARM.1,ARM.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,b57bb5bcaa172dbcbf1e,Urartu-2 (Yerevan),B,2,7060e67a93f20a08ffac,FC Urartu,ARM.1,ARM.1,blocked,league,own
+2026-01-01,ARM,ARM.2,2025-26,e41d658e12a9f5bc8a73,Pyunik Academy (Yerevan),youth,2,ca5b99626f4a3090686a,FC Pyunik,ARM.1,ARM.1,blocked,league,own
+2026-01-01,AUT,AUT.2,2025-26,242565cd770f3291affb,Young Violets Austria Wien,B,2,bbb48ec70f8afb6dd8c1,FK Austria Wien,AUT.1,AUT.1,blocked,league,own
+2026-01-01,AUT,AUT.2,2025-26,2e3ceb8500a037e0637d,SK Sturm Graz II,B,2,928d48ee7b615a6f6ad2,SK Sturm Graz,AUT.1,AUT.1,blocked,league,own
+2026-01-01,AUT,AUT.2,2025-26,5b6c02691b0c3c611bb6,SK Rapid Wien II,B,2,d7878c84cdd2adf46d7c,SK Rapid Wien,AUT.1,AUT.1,blocked,league,own
+2026-01-01,AUT,AUT.3.mitte,2025-26,1b2561f4b39a89bd2d30,SV Ried II,B,2,0329445ea84c36f2452e,SV Ried,AUT.1,AUT.2,conditional,league,own
+2026-01-01,AUT,AUT.3.mitte,2025-26,2de6b59392abc4ba4cf9,LASK Amateure OÖ,B,2,0497d4694b7fc77a8a70,LASK Linz,AUT.1,AUT.2,conditional,league,own
+2026-01-01,AUT,AUT.3.mitte,2025-26,7277de35c69dbdfa6c9e,Wolfsberger AC Amateure,B,2,65e8722ea8895517d29d,Wolfsberger AC,AUT.1,AUT.2,conditional,league,own
+2026-01-01,AUT,AUT.3.west,2025-26,214e5da5db7a17c08187,SCR Altach Juniors,youth,2,4755f777f7c2bd8c22b4,SCR Altach,AUT.1,AUT.2,conditional,league,own
+2026-01-01,BEL,BEL.2,2025-26,032d7fc81046f83ec6e8,RSCA Futures (Brussel),youth,2,abfd72bde4efba4b179e,RSC Anderlecht,BEL.1,BEL.1,blocked,league,own
+2026-01-01,BEL,BEL.2,2025-26,81161262499ae5851c83,Club NXT (Brugge),youth,2,779d35502e3e78ccd05d,Club Brugge,BEL.1,BEL.1,blocked,league,own
+2026-01-01,BEL,BEL.2,2025-26,b81bb17fa0ce4013af73,Jong KAA Gent,youth,2,d14d228c92c2f46e1c0a,KAA Gent,BEL.1,BEL.1,blocked,league,own
+2026-01-01,BEL,BEL.2,2025-26,cf9e5f68e527d67b5fc3,Jong Genk,youth,2,94c2de40e9bddfebdde6,KRC Genk,BEL.1,BEL.1,blocked,league,own
+2026-01-01,BLR,BLR.2,2026,64758b13010b5b6b1a87,FC Minsk-2,B,2,6d525f85392400cf4f4c,FC Minsk,BLR.1,BLR.1,blocked,league,own
+2026-01-01,BLR,BLR.2,2026,9f0425f6a4b01e44648d,FC Hómieĺ-2,B,2,4704db0358bec2064876,Homiel,BLR.1,BLR.1,blocked,league,own
+2026-01-01,BLR,BLR.2,2026,aed2c8c68b9dd892284f,BATE-2 (Barýsaŭ),B,2,a07a405c27f46afa598f,FC BATE Borisov,BLR.1,BLR.1,blocked,league,own
+2026-01-01,BLR,BLR.2,2026,c21eaf73d7efd2b96344,Dynáma-2 (Minsk),B,2,a9729611f488d935af91,FC Dinamo Minsk,BLR.1,BLR.1,blocked,league,parent
+2026-01-01,BUL,BUL.2,2025-26,ccc0f9442b6b31d6ad6a,Ludogorets 1945 II (Razgrad),B,2,774e170cd2d513145bf5,PFC Ludogorets Razgrad,BUL.1,BUL.1,blocked,league,own
+2026-01-01,BUL,BUL.2,2025-26,ea95518a43bf58f636b4,CSKA-Sofia II (Sofija),B,2,00e7e3273bc254f7d244,PFC CSKA Sofia,BUL.1,BUL.1,blocked,league,own
+2026-01-01,BUL,BUL.3.ne,2025-26,03761dc7722ba5cda641,Spartak 1918 II (Varna),B,2,4d778ac33cae8073736e,FC Spartak Varna,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.ne,2025-26,98554406d4039638260d,Fratriya II (Benkovski),B,2,2ef7dbc04d49c1157059,Fratriya (Benkovski),BUL.2,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.ne,2025-26,c2cccef87890ae29bf1f,Ludogorets 1945 III (Razgrad),C,3,774e170cd2d513145bf5,PFC Ludogorets Razgrad,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.ne,2025-26,d87da73f53154931c190,Cherno more II (Varna),B,2,2066acdd498685420c6a,PFC Cherno More Varna,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.nw,2025-26,fccab971490e3f1374ba,Etar VT II (Veliko Tarnovo),B,2,516e4151dbbba2941527,Etar VT (Veliko Tarnovo),BUL.2,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.se,2025-26,28ca986f9acc7e63230f,Lokomotiv 1926 II (Plovdiv),B,2,389627da7bb157b81c9d,PFC Lokomotiv Plovdiv,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.sw,2025-26,65f4922da740ccce11f5,Levski II (Sofija),B,2,3373162bf93ea2b759de,PFC Levski Sofia,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.sw,2025-26,8fa59bf4c44f58865a05,CSKA-Sofia III (Sofija),C,3,00e7e3273bc254f7d244,PFC CSKA Sofia,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.sw,2025-26,f8d126bb9491e837cba4,Slavija 1913 II (Sofija),B,2,4391e81c62ded7e844c4,PFC Slavia Sofia,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,BUL,BUL.3.sw,2025-26,fd519ebf8f65f38c25f4,Septemvri II (Sofija),B,2,5318c47be1e8208820c8,Septemvri Sofia,BUL.1,BUL.2,blocked,league,parent
+2026-01-01,CZE,CZE.2,2025-26,48c5423096a1c087d303,SK Slavia Praha B,B,2,282dc6ec81178d5207b6,SK Slavia Praha,CZE.1,CZE.1,blocked,league,own
+2026-01-01,CZE,CZE.2,2025-26,829a97436af91c474a70,FC Baník Ostrava B,B,2,f5235df5da3ce4f90d0a,FC Baník Ostrava,CZE.1,CZE.1,blocked,league,own
+2026-01-01,CZE,CZE.2,2025-26,bd043591e543799bfa04,AC Sparta Praha B,B,2,b96420272ec47d8c9c05,AC Sparta Praha,CZE.1,CZE.1,blocked,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,12055234dcb353e5497b,Bohemians Praha 1905 B,B,2,b78b9102e1ee5ea104e9,FC Bohemians 1905 Praha,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,23514cbe779d97be8f3a,SK Slavia Praha C,C,3,282dc6ec81178d5207b6,SK Slavia Praha,CZE.1,CZE.2,conditional,league,parent
+2026-01-01,CZE,CZE.3.a,2025-26,89764feb1d603cbab4d7,SK Dynamo Č. Budějovice B,B,2,ea10fed5ede6a35f4be5,SK Dynamo České Budějovice,CZE.2,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,8aafb3cc5b3b9f31c963,FK Příbram B,B,2,f218b398f674b1436acf,FK Příbram,CZE.2,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,9ba26342c5f65f77fa03,FK Dukla Praha B,B,2,d0c0c45be2f4df871d50,FK Dukla Praha,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,aa6294cff1163d17440d,FC Viktoria Plzeň B,B,2,4cc01f46cfabcc7aa53d,Viktoria Plzeň,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.a,2025-26,ca37c9a4cf25c6e019a2,FC Táborsko B,B,2,98f96de1768dd796834f,FC Táborsko,CZE.2,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,191fe9d155516cf4df22,FK Jablonec B,B,2,a348ddef00292e36b811,FK Jablonec,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,403e413f300317034d0a,FK Teplice B,B,2,018fc0a2e472b5a65237,FK Teplice,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,bf7394e0aa9c72e00b04,FK Mladá Boleslav B,B,2,38fee7824c38d1691f30,FK Mladá Boleslav,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,bf914cf0a6dbace779c1,FK Pardubice B,B,2,97a2ac44ea53617d972f,FK Pardubice,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,c8c8d6a71ec6400035df,FC Hradec Králové B,B,2,c0133166a9243a591820,FC Hradec Králové,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.b,2025-26,f281461a2ac35ab888f5,FC Slovan Liberec B,B,2,5df35e1ecd9ed25e3ffa,FC Slovan Liberec,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.msfl,2025-26,0cfaf6c41b1dcac4866c,SK Sigma Olomouc B,B,2,38c7b48d9f270e55972a,SK Sigma Olomouc,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.msfl,2025-26,5e02ef080f4da848d960,FC Zlín B,B,2,33dafd2c6fbd122ab901,FC Zlín,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.msfl,2025-26,81219d9b8dc7384cf7fc,FC Zbrojovka Brno B,B,2,2ef5ede7a6c31435f287,FC Zbrojovka Brno,CZE.2,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.msfl,2025-26,a1ce2675c6c6311432d2,1. FC Slovácko B,B,2,1c1f1ffa3a95fe047fd5,1. FC Slovácko,CZE.1,CZE.2,conditional,league,own
+2026-01-01,CZE,CZE.3.msfl,2025-26,ad7f97ae52a9b91f6ec8,MFK Karviná B,B,2,e2cd289aa27435a81eef,MFK Karviná,CZE.1,CZE.2,conditional,league,own
+2026-01-01,ESP,ESP.2,2025-26,d9176792236211e48ad3,Real Sociedad B,B,2,3440edbc8bfa201e1d17,Real Sociedad,ESP.1,ESP.1,blocked,league,own
+2026-01-01,ESP,ESP.3.1,2025-26,14fc9704e1c316117408,CA Osasuna B (Pamplona),B,2,22f4f993992e74131e16,CA Osasuna,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.1,2025-26,b2ed50c37ee5d52d73be,RC Celta Fortuna,B,2,5bec071c5f55f109c68f,RC Celta Vigo,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.1,2025-26,dd190c5d39a171bead93,Bilbao Athletic,B,2,3684f39506774935461a,Athletic Club Bilbao,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.1,2025-26,ff085345392dddf18f54,Real Madrid Castilla,B,2,b1f24496de7bb39c9391,Real Madrid,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.2,2025-26,27a5b14bc123c403e192,Atlético de Madrid B,B,2,6a675cadeaa74c5b9d8f,Atlético Madrid,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.2,2025-26,45730e3d0ad597d9434c,Sevilla FC B,B,2,528751c4aefa7f152fbf,Sevilla FC,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.2,2025-26,caf1e78176192e5ec1c5,Betis Deportivo (Sevilla),B,2,366e1f7e040a459e874c,Real Betis,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.3.2,2025-26,d880fce470c7550de4b3,Villarreal CF B,B,2,b3ae10641b35f876253c,Villarreal CF,ESP.1,ESP.2,conditional,league,own
+2026-01-01,ESP,ESP.4.1,2025-26,0702bd106eecbd08833f,Rayo Cantabria,B,2,c63a0f49cba6687b89d9,Real Racing Santander,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.1,2025-26,7bfbe3c45095882633c0,Deportivo Fabril,B,2,9e77542a9c52e5c1b3bc,RCD La Coruña,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.1,2025-26,87b92e787ac9f42e269a,Burgos Promesas,B,2,4e5f6679fbc05f226e25,Burgos CF,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.1,2025-26,b1ebce8919f9b4b58f02,Oviedo Vetusta,B,2,7d9f3e3e4e939ee9c090,Real Oviedo,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.1,2025-26,dfe1887ded533c273c33,Valladolid Promesas,B,2,3544d425cab37bf50ea3,Real Valladolid CF,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.2,2025-26,682f2c3d4d0996a58947,Alavés B,B,2,ecb2ac13ddf31c698687,Deportivo Alavés,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.2,2025-26,a13c9c7ecc78ecad9d8b,Basconia,C,3,3684f39506774935461a,Athletic Club Bilbao,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.2,2025-26,b492353af1b9447f4907,Eibar B,B,2,435c7177824c029c9047,SD Eibar,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.2,2025-26,e2bf5c3cacec61ce40ca,Deportivo Aragón,B,2,5e08f1368eb848252b45,Real Zaragoza,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.3,2025-26,3ccd26bdeb063adf3631,Barcelona Atlètic,B,2,46d7d20b77a55571276f,FC Barcelona,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.3,2025-26,4906800a58ae7544641b,Valencia Mestalla,B,2,3ff3f18dd33773fc3bc4,Valencia CF,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.3,2025-26,926babe5d3864ce13276,Girona B,B,2,de736bb4869bfbe14f20,Girona FC,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.3,2025-26,c61ed10dc8484945c106,Castellon B,B,2,f202feeb187253be8f16,CD Castellón,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.3,2025-26,e86121d0121f42b9d934,Espanyol B,B,2,eb9354657a02fc205b6a,RCD Espanyol,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.4,2025-26,6f47e82fb87453dd877d,Atlético Malagueño,B,2,6152291dfd3ffc0ce679,Málaga CF,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.4,2025-26,84cb31d9075bdde1ffb3,Almería B,B,2,023cbbeffd14670aef96,UD Almería,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,0198fc650477132185cc,Rayo Vallecano B,B,2,d0526a0e5e78f5c686e7,Rayo Vallecano,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,71f716f052c039aeece8,Real Madrid C,C,3,b1f24496de7bb39c9391,Real Madrid,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,84f451ab57daae3b39ac,Getafe B,B,2,5043ba3616e094f44d49,Getafe CF,ESP.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,c72a8659ac5583265c4b,Las Palmas Atlético,B,2,1def472cd05010159068,UD Las Palmas,ESP.2,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,cc4d8614315010e448b0,Tenerife B,B,2,9c997725d39903ecc3c5,CD Tenerife,ESP.3.1,ESP.3,conditional,league,own
+2026-01-01,ESP,ESP.4.5,2025-26,e7923e1048f9ac0d0c40,Elche Ilicitano,B,2,f868e231a00adb291ab1,Elche CF,ESP.1,ESP.3,conditional,league,own
+2026-01-01,EST,EST.2,2026,0b69fa8e37bfb3fe157d,Flora U21 (Tallinn),youth,2,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.1,blocked,league,own
+2026-01-01,EST,EST.2,2026,441b1d113124d1c8cb57,Nõmme United U21 (Tallinn),youth,2,f648faf57b3b4fdae22f,FC Nõmme United,EST.1,EST.1,blocked,league,own
+2026-01-01,EST,EST.2,2026,4d0d3f9317457a511054,Nõmme Kalju U21 (Tallinn),youth,2,e0f046d821b9fe870367,JK Nõmme Kalju,EST.1,EST.1,blocked,league,own
+2026-01-01,EST,EST.2,2026,692f96a7ce31e9eba605,Levadia U21 (Tallinn),youth,2,e1977b91b90fc3a5183d,FC Levadia Tallinn,EST.1,EST.1,blocked,league,own
+2026-01-01,EST,EST.3,2026,19e5ca2a6d9971c051b1,Kalev U21 (Tallinn),youth,2,f7ed229a17343ba81286,Kalev Tallinn,EST.2,EST.2,conditional,U21 exchange,own
+2026-01-01,EST,EST.3,2026,6108867d6a61a5e2c664,Vaprus U21 (Pärnu),youth,2,d977b5f034d648016215,Pärnu JK Vaprus,EST.1,EST.2,conditional,U21 exchange,own
+2026-01-01,EST,EST.3,2026,69bcf6ca13393e105f2f,Trans U21 (Narva),youth,2,3e54f6d8c27077ba56a0,JK Trans Narva,EST.1,EST.2,conditional,U21 exchange,own
+2026-01-01,EST,EST.3,2026,b6efb0fcca2b63ee2060,Tammeka U21 (Tartu),youth,2,a62fbda5985354836fe8,JK Tammeka Tartu,EST.1,EST.2,conditional,U21 exchange,own
+2026-01-01,EST,EST.3,2026,e7dd2bf4c47a8e6b44aa,Levadia U19 (Tallinn),youth,3,e1977b91b90fc3a5183d,FC Levadia Tallinn,EST.1,EST.2,conditional,U21 exchange,own
+2026-01-01,EST,EST.4,2026,1465f069352d2d431ad2,FC Kuressaare U21,youth,2,b2e56b48f4a791d5909b,FC Kuressaare,EST.1,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,1faeb48679d7c9af0642,Welco II (Tartu),B,2,e10723b13ca544b8b9e0,Welco (Tartu),EST.2,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,56ef8961fc4810077011,Flora U19 (Tallinn),youth,3,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,ab241b5c1a9e08ccf9dd,Viimsi JK U21,youth,2,bdbe25dd32d6f4cdadaf,Viimsi JK,EST.2,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,c15220ce0bcb433dba2f,Paide LM U21,youth,2,a683d9000f2cd310f804,Paide Linnameeskond,EST.1,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,ce0b476079ccc02d88dd,Kalev U21 (Tartu),youth,2,f9fcf8c573f1942a41bb,Kalev (Tartu),EST.3,EST.3,conditional,league,initials
+2026-01-01,EST,EST.4,2026,eeb2ee27dbb79553dc5f,Harju U21 (Laagri),youth,2,b104bcf905db60d292d9,Harju,EST.1,EST.3,conditional,league,own
+2026-01-01,EST,EST.4,2026,fa2edda5f932d0ad090c,FC Tallinn U21,youth,2,4d77068d7134b6215e2a,FC Tallinn,EST.2,EST.3,conditional,league,own
+2026-01-01,EST,EST.5.nw,2026,0e44455c9ec34506efd2,JK Tabasalu U21,youth,2,60b37d1cb975c87a79fe,JK Tabasalu,EST.3,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.nw,2026,6ca10d86b36b54f790c1,Nõmme Kalju III (Tallinn),C,3,e0f046d821b9fe870367,JK Nõmme Kalju,EST.1,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.nw,2026,e72e23c810f299edbc79,Vaprus U19 (Pärnu),youth,3,d977b5f034d648016215,Pärnu JK Vaprus,EST.1,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.se,2026,5939334c10cb753a8aa0,Flora U18 (Tallinn),youth,4,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.se,2026,7a67fc44ef3d54a4d6c3,Paide LM III,C,3,a683d9000f2cd310f804,Paide Linnameeskond,EST.1,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.se,2026,89620820c65a3cc7c197,Tulevik U21 (Viljandi),youth,2,cf50c71e256771832edc,JK Tulevik Viljandi,EST.3,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.se,2026,ad8c5802256eea3d1dd1,FC Elva U21,youth,2,ec0f647d5709c97604c2,FC Elva,EST.2,EST.4,conditional,league,own
+2026-01-01,EST,EST.5.se,2026,f43fac5497d33b890640,Kalev III (Tallinn),C,3,f7ed229a17343ba81286,Kalev Tallinn,EST.2,EST.4,conditional,league,parent
+2026-01-01,FIN,FIN.2,2026,36428f85b1e813cfe28a,Klubi 04,B,2,39b51acef224a25e80d2,HJK Helsinki,FIN.1,FIN.1,blocked,league,own
+2026-01-01,FIN,FIN.2,2026,bf39e942b16cd44a5887,SJK Akatemia,youth,2,dae5bb4f4e29df177677,SJK Seinäjoki,FIN.1,FIN.1,blocked,league,own
+2026-01-01,FIN,FIN.3,2026,0863bf6550b6f3082874,FC Inter/2,B,2,d5d08420de076f754721,FC Inter Turku,FIN.1,FIN.2,conditional,league,own
+2026-01-01,FIN,FIN.3,2026,8169c7f51b1234ba7285,KuPS Akatemia,youth,2,80c8ec48544f7381920a,KuPS Kuopio,FIN.1,FIN.2,conditional,league,own
+2026-01-01,FIN,FIN.4.b,2026,9364bdf31be898d5e474,Ilves/2,B,2,d01b4628308022147f85,FC Ilves,FIN.1,FIN.3,conditional,league,own
+2026-01-01,FIN,FIN.4.c,2026,6cd6286a6faeaddabdca,VPS Akatemia,youth,2,3f7746e2633a63da0781,Vaasan Palloseura,FIN.1,FIN.3,conditional,league,own
+2026-01-01,FIN,FIN.4.c,2026,8466c32f371072f94a0f,SJK Akatemia/2,youth,3,dae5bb4f4e29df177677,SJK Seinäjoki,FIN.1,FIN.3,conditional,league,own
+2026-01-01,FIN,FIN.4.c,2026,aa83cc7242a2ba535cee,FF Jaro/Akademi,youth,2,8e3aa68dd145c6902c90,FF Jaro,FIN.1,FIN.3,conditional,league,own
+2026-01-01,FRA,FRA.4.a,2025-26,efb07ded7847be1c0c99,Lorient B,B,2,f38b4f9226d8de07fcbe,FC Lorient,FRA.1,FRA.3,blocked,league,own
+2026-01-01,FRO,FRO.2,2026,109284aecb3c83af24e4,B36 II,B,2,b73166a63f34e47063cf,B36 Tórshavn,FRO.1,FRO.1,blocked,league,own
+2026-01-01,FRO,FRO.2,2026,363e4397753bf3fb557f,HB II,B,2,77aa6ee5f0160e1a4707,HB Tórshavn,FRO.1,FRO.1,blocked,league,own
+2026-01-01,FRO,FRO.2,2026,612f8437bbec737b4c48,EB/Streymur II,B,2,12b943a96506ba0a3cfa,EB/Streymur,FRO.1,FRO.1,blocked,league,own
+2026-01-01,FRO,FRO.2,2026,a29bf2b021743def9837,NSÍ II,B,2,40fd9d3493e62add453b,NSÍ Runavík,FRO.1,FRO.1,blocked,league,own
+2026-01-01,FRO,FRO.2,2026,f7912475d36b12955492,Víkingur II,B,2,3e85142f5b5c3971ba51,Víkingur Gøta,FRO.1,FRO.1,blocked,league,own
+2026-01-01,FRO,FRO.3,2026,00916b227434660def4e,07 Vestur II,B,2,d657573c0d2fa45bc66f,07 Vestur,FRO.1,FRO.2,conditional,league,own
+2026-01-01,FRO,FRO.3,2026,19d4c6781e4a366d605a,ÍF II,B,2,eb2c2323161a1ca7b871,ÍF Fuglafjørdur,FRO.2,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,1a7386187fd819bcd4d3,B68 II,B,2,d4bf6a666870bc330fec,B68 Toftir,FRO.1,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,27d2c0afea70d4658684,NSÍ III,C,3,40fd9d3493e62add453b,NSÍ Runavík,FRO.1,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,76661a977330268d7e78,Víkingur III,C,3,3e85142f5b5c3971ba51,Víkingur Gøta,FRO.1,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,9a17011c6a581af905ed,B71 II,B,2,aa20045df7cdb92f7c7e,B71 Sandoy,FRO.2,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,bb2989b2262a5d803a44,AB II,B,2,b4f6b75bca45fcfc556c,AB Argir,FRO.1,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,c2a0d2111c2e350ac7a7,FC Suðuroy II,B,2,0928297ad0ac71bc7638,FC Suðuroy,FRO.2,FRO.2,conditional,league,parent
+2026-01-01,FRO,FRO.3,2026,ff53d709e15747d4050e,KÍ II,B,2,b98ec897d9701dec1402,KÍ Klaksvík,FRO.1,FRO.2,conditional,league,own
+2026-01-01,FRO,FRO.3,2026,fff272fcd47e24970050,Skála II,B,2,4b31f22d1ebddb340d7b,Skála ÍF,FRO.1,FRO.2,conditional,league,parent
+2026-01-01,GEO,GEO.3,2026,aa06310953d24766d183,Iberia 1999-2 (Tbilisi),B,2,b885802e538d97e04027,FC Iberia 1999 Tbilisi,GEO.1,GEO.2,conditional,league,parent
+2026-01-01,GEO,GEO.3,2026,de1b53126d3c6967d8fd,Dinamo-2 (Tbilisi),B,2,27faea72c3fb5c22251e,FC Dinamo Tbilisi,GEO.1,GEO.2,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,09c09370423f404432d8,WIT Georgia-2 (Tbilisi),B,2,644b24c0f2f9e6e694a6,WIT Georgia (Tbilisi),GEO.3,GEO.3,conditional,league,initials
+2026-01-01,GEO,GEO.4,2026,0b62c621630884ec299a,Lokomotivi-2 (Tbilisi),B,2,5fad2d30c80440137fe2,Lokomotivi (Tbilisi),GEO.3,GEO.3,conditional,league,initials
+2026-01-01,GEO,GEO.4,2026,3c0730d04f4c09c1a60f,Kolxeti-2 (Photi),B,2,d36f3b38bd1c08c93858,Kolxeti 1913 (Photi),GEO.2,GEO.3,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,53433756fe098af151ff,Torpedo-2 (Kutaisi),B,2,f1dd31723c89ba103512,FC Torpedo Kutaisi,GEO.1,GEO.3,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,ba457ea11c75af653835,Aragvi-2 (Dusheti),B,2,a36bad32a3fe614052a4,Aragvi (Dusheti),GEO.2,GEO.3,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,bceb1126bbfd685f6ace,Samgurali-2 (Cqaltubo),B,2,de221da5c44648ce810f,FC Samgurali,GEO.1,GEO.3,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,c01ae16bce1d9969a529,Gagra GU-2 (Tbilisi),B,2,5f2cf8bf358aa5efc26f,Gagra GU,GEO.1,GEO.3,conditional,league,parent
+2026-01-01,GEO,GEO.4,2026,ebbd372ddd6cff5ae702,Merani-2 (Martvili),B,2,7ca0844f95db6887f5ce,Merani (Martvili),GEO.2,GEO.3,conditional,league,parent
+2026-01-01,GER,GER.3,2025-26,35ef63d7c39e3429c4ea,TSG Hoffenheim II,B,2,90bc32b9ef440f4ac84b,TSG 1899 Hoffenheim,GER.1,GER.2,blocked,league,own
+2026-01-01,GER,GER.3,2025-26,4f1928c77b74d216bfe2,VfB Stuttgart II,B,2,6029254832ad22dcaefd,VfB Stuttgart,GER.1,GER.2,blocked,league,own
+2026-01-01,GER,GER.4.bayern,2025-26,605e72a2ba0b14f11860,SpVgg Greuther Fürth II,B,2,d6e6b2d99803df2897bd,SpVgg Greuther Fürth,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.bayern,2025-26,9f2ab01a7d257a623510,FC Augsburg II,B,2,9dc993f5eaa282e8d33f,FC Augsburg,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.bayern,2025-26,a3d76bf3b6cbc6726fc7,1. FC Nürnberg II,B,2,594ac87a270bf613de2a,1. FC Nürnberg,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.bayern,2025-26,c35d255caf6458d71b31,Bayern Munich II,B,2,0aed9b97f5d194016111,Bayern München,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nord,2025-26,3a886a18ab276ce02e2c,Hamburger SV II,B,2,b23b818032e4ca0e2d58,Hamburger SV,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nord,2025-26,4c6d14e614373bd6fda6,FC St. Pauli II,B,2,ee19e71030305b3b57aa,FC St. Pauli,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nord,2025-26,ac727d70b53d3cae5759,Hannover 96 II,B,2,221ac6748323536ebeb0,Hannover 96,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nord,2025-26,ea866417e86e228d23aa,Werder Bremen II,B,2,51b9a4912ab370462d1e,Werder Bremen,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nordost,2025-26,8e98cc5594302bf8e4c7,1. FC Magdeburg II,B,2,4345e4932bf9e2d2a33c,1. FC Magdeburg,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.nordost,2025-26,9e38bfb7b3f91abb4c80,Hertha BSC II,B,2,682e1db5954105890edc,Hertha BSC,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.sudwest,2025-26,4b24af37a6f4e9443e8e,SC Freiburg II,B,2,e12c35213950dcf6b6f1,SC Freiburg,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.sudwest,2025-26,df6fc0d1734f701a1283,1. FSV Mainz 05 II,B,2,c3f74915f5026b4ac007,1. FSV Mainz 05,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,07762e12a9f292c4a336,Borussia Dortmund II,B,2,8d0ca8006c9e726e1aa0,Borussia Dortmund,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,13e58725b894d68a3fbd,1. FC Köln II,B,2,4ba15ccc1fb9f66f6de6,1. FC Köln,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,391896342491e95c0ba9,VfL Bochum II,B,2,1591022a9d204f697aed,VfL Bochum,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,4abad14b279a59dabf19,Borussia Mönchengladbach II,B,2,dad44d4f652343a6c27a,Bor. Mönchengladbach,GER.1,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,9e6df7b1898fda1c4425,Fortuna Düsseldorf II,B,2,a9dbd9c42729813adacd,Fortuna Düsseldorf,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,da5ccc6f47c003efa14e,SC Paderborn II,B,2,696ee1fc15bb33081a91,SC Paderborn 07,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.4.west,2025-26,e6215990461ec21ec8ae,Schalke 04 II,B,2,fe95931df8baa37c6ee1,FC Schalke 04,GER.2,GER.3,conditional,league,own
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-1.%20FC%20Kaiserslautern%20II,1. FC Kaiserslautern II,B,2,07de8f9fd247697cfcc4,1. FC Kaiserslautern,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-1.%20FC%20Ph%C3%B6nix%20L%C3%BCbeck%20II,1. FC Phönix Lübeck II,B,2,d2746c71827880fc76ef,1. FC Phönix Lübeck,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Arminia%20Bielefeld%20II,Arminia Bielefeld II,B,2,a95a3d47f02290780ba0,Arminia Bielefeld,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Eintracht%20Braunschweig%20II,Eintracht Braunschweig II,B,2,511586dc11a0dce0dc0e,Eintracht Braunschweig,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Eintracht%20Frankfurt%20II,Eintracht Frankfurt II,B,2,478a0ba720f1101da2d0,Eintracht Frankfurt,GER.1,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-FC%20Ingolstadt%2004%20II,FC Ingolstadt 04 II,B,2,a9518c179f1ad6dc3384,FC Ingolstadt 04,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Fortuna%20K%C3%B6ln%20II,Fortuna Köln II,B,2,81f0b797a36da9d7179d,Fortuna Köln,GER.4.west,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Hansa%20Rostock%20II,Hansa Rostock II,B,2,668ba81eeb3f7885482f,Hansa Rostock,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Holstein%20Kiel%20II,Holstein Kiel II,B,2,d49ff629ec53063fcbd0,Holstein Kiel,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Karlsruher%20SC%20II,Karlsruher SC II,B,2,d19420591e2dcc7d386b,Karlsruher SC,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-Preu%C3%9Fen%20M%C3%BCnster%20II,Preußen Münster II,B,2,4709feba99f3e0db6ebd,Preußen Münster,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-SC%20Verl%20II,SC Verl II,B,2,be27a075af6fb704d4ef,SC Verl,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-SSV%20Jahn%20Regensburg%20II,SSV Jahn Regensburg II,B,2,b7d0b540d003e23bd32c,SSV Jahn Regensburg,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-SV%20Darmstadt%2098%20II,SV Darmstadt 98 II,B,2,932e888cf6f80abd9d30,SV Darmstadt 98,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-SV%20Meppen%20II,SV Meppen II,B,2,edb23b9512247a53139a,SV Meppen,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GER,GER.5,2025-26,r3-GER.5-TSV%201860%20M%C3%BCnchen%20II,TSV 1860 München II,B,2,8f2b05acf5a18a0cc8d3,TSV 1860 München,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-01-01,GRE,GRE.2.a,2025-26,2cb99fbe45c17eebbde5,PAOK B Thessaloniki,B,2,289346931200fee79361,PAOK FC,GRE.1,GRE.1,blocked,league,own
+2026-01-01,GRE,GRE.2.a,2025-26,7301ebe4814853d7a3d4,Asteras Tripolis B,B,2,872b1564ac8973643d4a,Asteras Tripolis FC,GRE.1,GRE.1,blocked,league,own
+2026-01-01,GRE,GRE.2.b,2025-26,fd53ec9645882583694a,Olympiakos B Piraeus,B,2,276ae1e2e25804dc4ed8,Olympiacos Piraeus FC,GRE.1,GRE.1,blocked,league,own
+2026-01-01,HUN,HUN.3.ne,2025-26,503ecc262113e824f416,Kisvárda FC II,B,2,268dba82bc3daa3e1da4,Kisvárda FC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.ne,2025-26,5d7b11f39e0e4294d826,Diósgyőri VTK II,B,2,fcf0a7146c3046192ae1,Diósgyőri VTK,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.ne,2025-26,74ece4745df6d46a5a0f,Nyíregyháza Spartacus II,B,2,5aee1ff86ae060e627cd,Nyíregyháza Spartacus,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.ne,2025-26,95e28b7fb3e99f2ac306,Debreceni Vasutas SC II,B,2,918d34dc2689869f4568,Debreceni VSC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.nw,2025-26,22ce15125b3fc5456be6,Újpest FC II,B,2,d933c0e1262d29a7c9ff,Újpest FC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.nw,2025-26,263beafe856dbb0c8b48,Győri ETO Akadémia,youth,2,aac9ce2664ca013f01a0,Győri ETO FC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.nw,2025-26,ca840cd3886ab4f67081,Puskás Akadémia FC II,B,2,f72f165e077f65d868b1,Puskás Akadémia FC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.se,2025-26,4dff6d2dc941862fe62d,Budapest Honvéd-MFA II,B,2,a3afa540cdbf10c6ebc7,Budapesti Honvéd,HUN.2,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.se,2025-26,6df618f848074d02acbb,Békéscsabai Előre 1912 II,B,2,3a6a1b4f43b5b7ab5854,Békéscsabai Előre 1912 SE,HUN.2,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.se,2025-26,b77162cb6d3abdc4be08,Vasas FC II,B,2,3736ed186b554c8a1348,Vasas FC,HUN.2,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.se,2025-26,d83b7b200b14f7765df6,Szeged-Cs. Grosics Ak. II,B,2,b119c7fc2bc2818a090b,Szeged-Csanád Grosics Ak.,HUN.2,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.sw,2025-26,0e76e3dc7bde94c47337,MTK Budapest II,B,2,a9c9f86669820e7142ed,MTK Budapest,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.sw,2025-26,6dc69017b6fc498ae1ad,Paksi FC II,B,2,3ab7313fdd715bd28764,Paksi SE,HUN.1,HUN.2,blocked,league,own
+2026-01-01,HUN,HUN.3.sw,2025-26,775e1e35bc5c661ad8df,Ferencvárosi TC II,B,2,c16a221c57b0fdcbf1ab,Ferencvárosi TC,HUN.1,HUN.2,blocked,league,own
+2026-01-01,ITA,ITA.3.a,2025-26,a465b5df4e3ab82cf046,Inter U23,youth,2,bfbd1dde8e9b89dbe4e9,FC Internazionale Milano,ITA.1,ITA.2,conditional,league,own
+2026-01-01,ITA,ITA.3.b,2025-26,6b911a9b5e7a815fb446,Juventus NG,youth,2,8d1c3ee898562cf9951f,Juventus,ITA.1,ITA.2,conditional,league,own
+2026-01-01,ITA,ITA.3.c,2025-26,ecdb8cc25675e38f0d56,Atalanta B,B,2,5f049e6890b06b64b982,Atalanta Bergamo,ITA.1,ITA.2,conditional,league,own
+2026-01-01,KAZ,KAZ.2,2026,46e6d6a5ae2dd0598c92,FK Aqtöbe-2,B,2,86c9e11ed9ecdf060948,Aqtobe,KAZ.1,KAZ.1,blocked,league,own
+2026-01-01,KAZ,KAZ.2,2026,47d4bf89dce28a928422,Qayrat-2 (Almatı),B,2,f0d978648bc630d7c0b4,FC Kairat Almaty,KAZ.1,KAZ.1,blocked,league,parent
+2026-01-01,KAZ,KAZ.2,2026,682acc69569d302bc8eb,FK Astana-2,B,2,79dd98b81ad05c555122,FC Astana,KAZ.1,KAZ.1,blocked,league,own
+2026-01-01,KAZ,KAZ.2,2026,cee7748c4a5a260c2dcc,Tobıl-2 (Qostanay),B,2,40e339f2d7fd7e09ea49,FC Tobol,KAZ.1,KAZ.1,blocked,league,own
+2026-01-01,KAZ,KAZ.2,2026,d530d1e7a3a22227f90f,Elimay-2 (Semey),B,2,191fd81b17fc77af508a,FC Elimai Semei,KAZ.1,KAZ.1,blocked,league,own
+2026-01-01,KAZ,KAZ.2,2026,e1c05bc72dbfc0ac423c,Kaspiy-2 (Aqtaw),B,2,b8373a2c06a6228887b8,Kaspii,KAZ.1,KAZ.1,blocked,league,own
+2026-01-01,KAZ,KAZ.3.ne,2026,2d9273061fbab19880c7,Ertıs-2 (Pavlodar),B,2,25fbb3a59c7339010737,Ertis,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,482ad0b06617c293f4d3,Oqjetpes-2 (Kökşetau),B,2,8ed28443164047016f70,Oqjetpes,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,508fe8be295d79656142,Ūlytau-2 (Jezqazğan),B,2,38e1984bcb72bd7f7fbe,Ulytau,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,66db709c7a0d534df078,Qyzyljar-2 (Petropavl),B,2,88945e6623ae3b9716e3,Qyzyljar,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,6bbb9344f2f03f9efcf5,Jeñıs-2 (Astana),B,2,51c19678f6066f341a9e,Jenis,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,6eb4362839a171930289,Altai-2 (Öskemen),B,2,45089f0452cec4e98aa6,Altai,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,82cd1226c98d71bf0709,Şahtör-2 (Qarağandy),B,2,2f9a32985983174996c7,Şahtör (Qarağandı),KAZ.2,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.ne,2026,a1109df3fbd1a529b635,Jetısu-2 (Taldyqorğan),B,2,5b6774ba1ca1ca4fc7f8,Jetisu,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,1f8c74dcd8a04bd51240,Tūran-2 (Türkıstan),B,2,5d6b8a92fae7c65b0a6c,Turan (Türkistan),KAZ.2,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,67f67b04bd89a87a9abe,Qaisar-2 (Qyzylorda),B,2,c6b9f0d61e18b44e4d37,Qaisar,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,68c65f695df0f488095f,Han Täñırı-2 (Almaty),B,2,78fd411cc412f9fb8e27,Han Täñiri (Almatı),KAZ.2,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,7a835dd6d624b53b8e53,Ordabasy-2 (Şymkent),B,2,b34a2770643d214043ee,FC Ordabasy Shymkent,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,801cd7f9bf38fd3f5cbc,FK Taraz-2,B,2,eeb376f53000be1757e2,FK Taraz,KAZ.2,KAZ.2,conditional,league,parent
+2026-01-01,KAZ,KAZ.3.sw,2026,ce6edfb9f81c6b5f70c7,FK Atyrau-2,B,2,f5e1124dac1fa9f91d5e,FC Atyrau,KAZ.1,KAZ.2,conditional,league,parent
+2026-01-01,LTU,LTU.2,2026,246e35389ca37b62886b,Žalgiris B (Vilnius),B,2,017c9cb5777a41c09578,VMFD Žalgiris,LTU.1,LTU.1,blocked,league,own
+2026-01-01,LTU,LTU.2,2026,29c8370c05cc0ded5d72,FA Šiauliai B,B,2,318301b5b1ab67fb8238,FA Šiauliai,LTU.1,LTU.1,blocked,league,own
+2026-01-01,LTU,LTU.2,2026,4f5adf020db5a2e4b39c,TransInvest B (Galinė),B,2,97d045861b240fd8f218,FK TransINVEST,LTU.1,LTU.1,blocked,league,own
+2026-01-01,LTU,LTU.2,2026,8c0da286fed41c1f0892,Žalgiris B (Kaunas),B,2,8eb3412d14c1c133f56a,FK Kauno Žalgiris,LTU.1,LTU.1,blocked,league,own
+2026-01-01,LTU,LTU.2,2026,e178e5bb0ed1d4631a5c,Hegelmann B (Žemaitkiemis),B,2,f702cdfd54c6adfcf4d9,FC Hegelmann,LTU.1,LTU.1,blocked,league,own
+2026-01-01,LTU,LTU.3,2026,0fbe6b2f0d0c981478b0,Sūduva B (Marijampolė),B,2,e07d437656468097e033,FK Sūduva,LTU.1,LTU.2,conditional,league,own
+2026-01-01,LTU,LTU.3,2026,2d17c1e216ff3f50bbf5,FK Panevėžys B,B,2,cb6d7966468d639231e2,Panevėžys,LTU.1,LTU.2,conditional,league,own
+2026-01-01,LTU,LTU.3,2026,340950a05bce12c23d77,Dainava B (Alytus),B,2,f3a1d3c6734663b7e0da,Dainava (Alytus),LTU.2,LTU.2,conditional,league,own
+2026-01-01,LTU,LTU.3,2026,4d8f0b3a36df6da4c5a4,Banga B (Gargždai),B,2,7a690cca775e26d7472e,FK Banga,LTU.1,LTU.2,conditional,league,own
+2026-01-01,LTU,LTU.3,2026,f4cedc0ad33d26f20350,Neptūnas B (Klaipėda),B,2,1e2e8fdcfc06225dbf63,Neptūnas (Klaipėda),LTU.2,LTU.2,conditional,league,own
+2026-01-01,LTU,LTU.4,2026,2014cd4f22747989a1e3,Babrungas B (Plungė),B,2,25611b70865b4bd1337a,Babrungas (Plungė),LTU.2,LTU.3,conditional,league,own
+2026-01-01,LTU,LTU.4,2026,7151039a6248de662753,Minija B (Kretinga),B,2,ebeda20f20707d18b23a,Minija (Kretinga),LTU.2,LTU.3,conditional,league,own
+2026-01-01,LTU,LTU.4,2026,d71e383d6621ce61ab03,Atmosfera B (Mažeikiai),B,2,aced25bfabe283e0a28a,Atmosfera (Mažeikiai),LTU.2,LTU.3,conditional,league,own
+2026-01-01,LTU,LTU.4,2026,db351aa0d130e7cd4d8e,Džiugas B (Telšiai),B,2,475196b1237c3580d8fe,FC Džiugas,LTU.1,LTU.3,conditional,league,own
+2026-01-01,LVA,LVA.2,2026,207133ded653aaaab459,Rīga FC-2,B,2,33e05fa611f04c7edcf9,Rīga FC,LVA.1,LVA.1,blocked,league,own
+2026-01-01,LVA,LVA.2,2026,3e397b93ce9b9aa3effe,RFS-2 (Rīga),B,2,c763a3926c2e91597b51,FK RFS,LVA.1,LVA.1,blocked,league,own
+2026-01-01,LVA,LVA.2,2026,c027a2b68820a36feeb3,Super Nova-2 (Rīga),B,2,1f606a82cf8f5eb594f0,Super Nova,LVA.1,LVA.1,blocked,league,own
+2026-01-01,LVA,LVA.2,2026,dc77435ac759b8031f6a,FK Tukums-2/TSS,B,2,128c87783f306eb6d481,Tukums,LVA.1,LVA.1,blocked,league,own
+2026-01-01,LVA,LVA.3.a,2026,a546761b39d0e45b9c90,FS Jelgava-2,B,2,5bc98bd21c1fd5c3682c,FK Jelgava,LVA.1,LVA.2,conditional,league,own
+2026-01-01,LVA,LVA.3.a,2026,fecfdd546c3f42b91518,FK Liepāja-2/LFS,B,2,92a5955d4ed90e186f39,FK Liepāja,LVA.1,LVA.2,conditional,league,own
+2026-01-01,LVA,LVA.3.b,2026,64ab8c87b5709edc1c72,BFC Daugavpils-2,B,2,6eef8c4ca432f20a6f57,BFC Daugavpils,LVA.1,LVA.2,conditional,league,own
+2026-01-01,LVA,LVA.3.b,2026,affe934e91c5802f75fb,JDFS Alberts-2 (Rīga),B,2,e1ee8b0c984a2810bad5,JDFS Alberts (Rīga),LVA.2,LVA.2,conditional,league,own
+2026-01-01,LVA,LVA.4.central,2026,231ec4e49185a84c0259,SC Mārupes-2 / MNSS,B,2,e91bedb5453750c3a4de,SC Mārupe,LVA.2,,no generic route,national finals,own
+2026-01-01,LVA,LVA.4.central,2026,a25a77fbb2c4b459cb0d,Ogre United-2,B,2,c23772976fe4697e44f3,Ogre Utd,LVA.1,,no generic route,national finals,own
+2026-01-01,LVA,LVA.4.east,2026,e4ab524906d54c50a870,FA Rēzekne-2,B,2,ca53c3143449cb4ec5c3,FA Rēzekne,LVA.2,,no generic route,national finals,own
+2026-01-01,LVA,LVA.4.north,2026,168162ba82b76a08ec50,FK Cēsis/CPSS-2,B,2,8630d9cfeb60739fec2e,FK Cēsis,LVA.3.b,,no generic route,national finals,own
+2026-01-01,LVA,LVA.4.north,2026,739032fef20ffd96811e,FK Smiltene/BJSS-2,B,2,b0e3934e881b2be4985f,FK Smiltene/BJSS,LVA.2,,no generic route,national finals,own
+2026-01-01,MDA,MDA.2.a,2025-26,79acb185b26a509db3bd,Sheriff-2 (Tiraspol),B,2,e069d6ecd5134b9a7c66,FC Sheriff Tiraspol,MDA.1,MDA.1,blocked,league,own
+2026-01-01,MDA,MDA.2.b,2025-26,c7de6a4d52d4f02cfeaf,Zimbru-2 (Chișinău),B,2,639329ed34084b4a776d,FC Zimbru Chișinău,MDA.1,MDA.1,blocked,league,own
+2026-01-01,MDA,MDA.3.sud,2025-26,f082d05a5cba2f89c3ea,FCM Ungheni-2,B,2,cd71fe0d049d701063b5,FCM Ungheni,MDA.2.b,MDA.2,blocked,league,parent
+2026-01-01,NED,NED.2,2025-26,2c9e6b0e57521c1a19af,AZ Alkmaar II,B,2,b7fe7e52b76a8c3d80da,AZ Alkmaar,NED.1,NED.1,blocked,league,own
+2026-01-01,NED,NED.2,2025-26,3dc14e594aa5dc6007cf,Jong PSV,youth,2,48690e213e6093bf2f73,PSV Eindhoven,NED.1,NED.1,blocked,league,own
+2026-01-01,NED,NED.2,2025-26,5ad1f220e0c1dc93a16f,Jong FC Utrecht,youth,2,33304750d765409f5d89,FC Utrecht,NED.1,NED.1,blocked,league,own
+2026-01-01,NED,NED.2,2025-26,f0ac137211659222d649,Jong Ajax,youth,2,ae05faf07addc09aacc0,Ajax Amsterdam,NED.1,NED.1,blocked,league,own
+2026-01-01,NED,NED.3,2025-26,63e44e14d0c02e04dc22,Jong Sparta Rotterdam,youth,2,2be5d250018181949d6c,Sparta Rotterdam,NED.1,NED.2,conditional,separate reserve exchange,own
+2026-01-01,NED,NED.3,2025-26,bc5261bf7425b21aaeae,Jong Almere City FC,youth,2,6382f2ea58fd430aae3e,Almere City FC,NED.2,NED.2,conditional,separate reserve exchange,own
+2026-01-01,POL,POL.3,2025-26,6578ed14f5bd27cfe195,ŁKS II Łódź,B,2,0936b68a9c27a824f9dc,ŁKS Łódź,POL.2,POL.2,conditional,league,own
+2026-01-01,POL,POL.3,2025-26,d4888f252e781530eac0,Śląsk II Wrocław,B,2,23b0cb50107b657a7286,WKS Śląsk Wrocław,POL.2,POL.2,conditional,league,own
+2026-01-01,POL,POL.4.1,2025-26,3cc54fd4776c9848f449,Legia Warsaw II,B,2,7e4c56ddbc93034b6b23,Legia Warszawa,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.1,2025-26,74ded8a4c349b4e4ceb1,Jagiellonia Białystok II,B,2,d7b98dff0d5035c1c601,Jagiellonia Białystok,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.1,2025-26,a0604dad15d1b4b15d7a,Wisła Płock II,B,2,ddad691dff1c5b4a8393,Wisła Płock,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.1,2025-26,fdb58090f6a71c7b8d03,Widzew Łódź II,B,2,8fcb923ecf53318ecdec,Widzew Łódź,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.2,2025-26,ce892c6218ad75115630,Lech Poznań II,B,2,1a3044ec1f3f171ad3ec,KKS Lech Poznań,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.2,2025-26,dda0989766a2ec9f851e,Pogoń Szczecin II,B,2,4f67f6a9a39d3134bf0a,Pogoń Szczecin,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.3,2025-26,0b751be8ea539caa34d3,Górnik Zabrze II,B,2,3d29635c396716f763b5,Górnik Zabrze,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.3,2025-26,e6b0f31129c7f33a9e41,Miedź Legnica II,B,2,c823e87d87f19759fe85,Miedź Legnica,POL.2,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.3,2025-26,f8d4b41fd15a0911f68b,Zagłębie Lubin II,B,2,66749a4c9e9bfaf2ffb8,Zagłębie Lubin,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.4,2025-26,70dffedf4155a1b79a8a,Korona Kielce II,B,2,30081307ef5d9401893d,Korona Kielce,POL.1,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.4,2025-26,7a5e29ad314655ea1e8a,Wisła Kraków II,B,2,f570bd850720a2992101,Wisła Kraków,POL.2,POL.3,conditional,league,own
+2026-01-01,POL,POL.4.4,2025-26,d31081cacbbe630af37a,Cracovia II,B,2,3f60fe924bc37064240a,KS Cracovia,POL.1,POL.3,conditional,league,own
+2026-01-01,POR,POR.2,2025-26,053eb0afbd899ac6f9a6,FC do Porto B,B,2,f35c785288b0e331cbf2,FC Porto,POR.1,POR.1,blocked,league,own
+2026-01-01,POR,POR.2,2025-26,dfdfe10963d1f20a0eda,Sporting CP B,B,2,085f9d3c727a1af40719,Sporting CP,POR.1,POR.1,blocked,league,own
+2026-01-01,POR,POR.2,2025-26,f959b34679f7e5c20f24,SL Benfica B,B,2,20f8b685d257fc58bcc5,SL Benfica,POR.1,POR.1,blocked,league,own
+2026-01-01,POR,POR.3.a,2025-26,d17422d565553159aeb3,Vitória SC (Guimarães) B,B,2,0ecd25967084797ed0a1,Vitória de Guimarães,POR.1,POR.2,conditional,league,own
+2026-01-01,POR,POR.3.a,2025-26,df2510f7677ad64be9f8,Sporting de Braga B,B,2,b6c32cbf4dc3c3f78ded,SC Braga,POR.1,POR.2,conditional,league,own
+2026-01-01,SCO,SCO.5.lowland,2025-26,1f6a6f4746151d65ce68,Heart of Midlothian B,B,2,b9706637d41b951bf990,Heart of Midlothian FC,SCO.1,SCO.4,blocked,guest,own
+2026-01-01,SCO,SCO.5.lowland,2025-26,89d0081b57c1434adb00,Celtic B,B,2,954ba60632d0430aabb2,Celtic FC,SCO.1,SCO.4,blocked,guest,own
+2026-01-01,SMR,SMR.1,2025-26,4fb8514f1eaaf3f88b32,San Marino Academy U-22,youth,1,,,,,independent,federation academy,own
+2026-01-01,SUI,SUI.3,2025-26,0d1bf9a30cfdf492bc6b,FC Zürich U-21,youth,2,57b8c7d50ab54819d785,FC Zürich,SUI.1,SUI.2,blocked,league,own
+2026-01-01,SUI,SUI.3,2025-26,0fd7c2baaa0d7d3222d2,FC Lugano U-21,youth,2,cd245483e9a50c21453c,FC Lugano,SUI.1,SUI.2,blocked,league,own
+2026-01-01,SUI,SUI.3,2025-26,4794bf235c0a629178aa,FC Luzern U-21,youth,2,27e231ea57ba964eeb3c,FC Luzern,SUI.1,SUI.2,blocked,league,own
+2026-01-01,SUI,SUI.3,2025-26,b2701ba5f6631b91e596,BSC Young Boys U-21,youth,2,5741f681f7309703d307,BSC Young Boys,SUI.1,SUI.2,blocked,league,own
+2026-01-01,SUI,SUI.3,2025-26,e37caf6abeaeec38a7e9,FC Basel 1893 U-21,youth,2,16c9946dc7b1f123e1d0,FC Basel,SUI.1,SUI.2,blocked,league,own
+2026-01-01,SUI,SUI.4.2,2025-26,569d8aa16e43f557ebc5,Grasshopper Club ZH U-21,youth,2,8c00727e606b521d4890,Grasshoppers Zürich,SUI.1,SUI.3,conditional,league,own
+2026-01-01,SUI,SUI.4.3,2025-26,6ad70d0888ab3c9c4f1b,FC St. Gallen 1879 U-21,youth,2,ee4f8caf4ec6db986094,FC St. Gallen,SUI.1,SUI.3,conditional,league,own
+2026-01-01,SUI,SUI.4.3,2025-26,c2261c7820911a9acc9a,FC Winterthur U-21,youth,2,4d0d699aedd4d0927ca3,FC Winterthur,SUI.1,SUI.3,conditional,league,own
+2026-01-01,SVK,SVK.2,2025-26,622c69e8faf0b76fec9a,ŠK Slovan Bratislava B,B,2,11a143398baab95cdb1a,ŠK Slovan Bratislava,SVK.1,SVK.1,blocked,league,own
+2026-01-01,SVK,SVK.2,2025-26,d6e0460f9369f88a22f0,MŠK Žilina B,B,2,96db41ff301256f7cb09,MŠK Žilina,SVK.1,SVK.1,blocked,league,own
+2026-01-01,SVK,SVK.3.stred,2025-26,96c3ffe6a0648f11f121,MFK Ružomberok B,B,2,d907c21c54f78853f251,MFK Ružomberok,SVK.1,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.stred,2025-26,a04285eff29f494cde7a,MFK Dukla Banská Bystrica B,B,2,3cc498e9d1320926f00d,Dukla Banská Bystrica,SVK.2,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.vychod,2025-26,a30c817af50eae5bbba5,FC Košice B,B,2,574ce50536e5387fd92d,FC Košice,SVK.1,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.zapad,2025-26,0594fff05ac3e65f6b07,KFC Komárno B,B,2,a91e832f03310eb9f71b,KFC Komárno,SVK.1,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.zapad,2025-26,4ef892a73de384042afa,FK DAC 1904 Dunajská Streda B,B,2,8c9291fc39b6102cfc86,FC DAC 1904,SVK.1,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.zapad,2025-26,9e65086c7743bfe0652d,FC Petržalka B,B,2,5488046f5ce9e5183840,FC Petržalka,SVK.2,SVK.2,blocked,league,parent
+2026-01-01,SVK,SVK.3.zapad,2025-26,fb8c73346a2b38840907,AS Trenčín B,B,2,de612a925d338d7efc07,AS Trenčín,SVK.1,SVK.2,blocked,league,parent
+2026-07-01,AND,AND.2,2026-27,1265d4625064707f806e,FC Santa Coloma B,B,2,5ed7900eb9c8d2541000,FC Santa Coloma,AND.1,AND.1,blocked,league,own
+2026-07-01,AND,AND.2,2026-27,453a016e479c85b8776b,UE Santa Coloma B,B,2,9ae3233667c8110fc0b4,,,AND.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,0a85b1e6f2d87f7ea4f8,Sardarapat-2 (Armavir),B,2,413be8f7b3c873f94c7c,Sardarapat,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,2e1fac7fb5fb99a1dd11,Shirak-2 (Gyumri),B,2,cc564684e2525722b6d0,FC Shirak,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,6f667519c9dc7fddcfbe,BKMA-2 (Yerevan),B,2,2ad82ab57b2d35a22aad,BKMA,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,82725c9559794d96a2a2,Ararat-2 (Yerevan),B,2,d0c548767d036562d1a6,FC Ararat Yerevan,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,9626f9e938a1147aeea5,Ararat-Armenia-2 (Yerevan),B,2,0d43906e55aca2a96df9,Ararat-Armenia FC,ARM.1,ARM.1,blocked,league,parent
+2026-07-01,ARM,ARM.2,2026-27,a8d0d5bfc7053f5f8351,Noah-2 (Yerevan),B,2,2f9bbe76a595cf5e5d34,FC Noah,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,b57bb5bcaa172dbcbf1e,Urartu-2 (Yerevan),B,2,7060e67a93f20a08ffac,FC Urartu,ARM.1,ARM.1,blocked,league,own
+2026-07-01,ARM,ARM.2,2026-27,e41d658e12a9f5bc8a73,Pyunik Academy (Yerevan),youth,2,ca5b99626f4a3090686a,FC Pyunik,ARM.1,ARM.1,blocked,league,own
+2026-07-01,AUT,AUT.2,2026-27,61621c161edf54097aa5,Sturm Graz B,B,2,928d48ee7b615a6f6ad2,SK Sturm Graz,AUT.1,AUT.1,blocked,league,own
+2026-07-01,AUT,AUT.2,2026-27,e2ccc75e37088c9f6016,Austria Wien B,B,2,bbb48ec70f8afb6dd8c1,FK Austria Wien,AUT.1,AUT.1,blocked,league,own
+2026-07-01,AUT,AUT.2,2026-27,f4507b91de0683be93c4,Rapid Wien B,B,2,d7878c84cdd2adf46d7c,SK Rapid Wien,AUT.1,AUT.1,blocked,league,own
+2026-07-01,BEL,BEL.2,2026-27,25606c7fcdb99eff0c59,Anderlecht U23,youth,2,abfd72bde4efba4b179e,RSC Anderlecht,BEL.1,BEL.1,blocked,league,own
+2026-07-01,BEL,BEL.2,2026-27,3f6b08d31048fdb791d6,Club Brugge NXT,youth,2,779d35502e3e78ccd05d,Club Brugge,BEL.1,BEL.1,blocked,league,own
+2026-07-01,BEL,BEL.2,2026-27,763e36aa3449b2c7e69b,Jong Gent,youth,2,d14d228c92c2f46e1c0a,KAA Gent,BEL.1,BEL.1,blocked,league,own
+2026-07-01,BEL,BEL.2,2026-27,b00481faad4bb87353bd,Jong KRC Genk,youth,2,94c2de40e9bddfebdde6,KRC Genk,BEL.1,BEL.1,blocked,league,own
+2026-07-01,BLR,BLR.2,2026,64758b13010b5b6b1a87,FC Minsk-2,B,2,6d525f85392400cf4f4c,FC Minsk,BLR.1,BLR.1,blocked,league,own
+2026-07-01,BLR,BLR.2,2026,9f0425f6a4b01e44648d,FC Hómieĺ-2,B,2,4704db0358bec2064876,Homiel,BLR.1,BLR.1,blocked,league,own
+2026-07-01,BLR,BLR.2,2026,aed2c8c68b9dd892284f,BATE-2 (Barýsaŭ),B,2,a07a405c27f46afa598f,FC BATE Borisov,BLR.1,BLR.1,blocked,league,own
+2026-07-01,BLR,BLR.2,2026,c21eaf73d7efd2b96344,Dynáma-2 (Minsk),B,2,a9729611f488d935af91,FC Dinamo Minsk,BLR.1,BLR.1,blocked,league,parent
+2026-07-01,BUL,BUL.2,2026-27,938d9750eeba33ffe1b7,Ludogorets B,B,2,774e170cd2d513145bf5,PFC Ludogorets Razgrad,BUL.1,BUL.1,blocked,league,own
+2026-07-01,BUL,BUL.2,2026-27,dd494467218cf8a26f4b,CSKA Sofia B,B,2,00e7e3273bc254f7d244,PFC CSKA Sofia,BUL.1,BUL.1,blocked,league,own
+2026-07-01,CRO,CRO.2,2026-27,4ced8d50c21079a87e37,Dinamo Zagreb B,B,2,0f82971a5316af4a1012,GNK Dinamo Zagreb,CRO.1,CRO.1,blocked,league,own
+2026-07-01,CZE,CZE.2,2026-27,1088a18f9078537daed6,Banik Ostrava B,B,2,f5235df5da3ce4f90d0a,FC Baník Ostrava,CZE.1,CZE.1,blocked,league,own
+2026-07-01,CZE,CZE.2,2026-27,ae8c3044916454d70016,Slavia Prague B,B,2,282dc6ec81178d5207b6,SK Slavia Praha,CZE.1,CZE.1,blocked,league,own
+2026-07-01,ESP,ESP.2,2026-27,b2ed50c37ee5d52d73be,RC Celta Fortuna,B,2,5bec071c5f55f109c68f,RC Celta Vigo,ESP.1,ESP.1,blocked,league,own
+2026-07-01,ESP,ESP.2,2026-27,d9176792236211e48ad3,Real Sociedad B,B,2,3440edbc8bfa201e1d17,Real Sociedad,ESP.1,ESP.1,blocked,league,own
+2026-07-01,ESP,ESP.3.1,2026-27,7bfbe3c45095882633c0,Deportivo Fabril,B,2,9e77542a9c52e5c1b3bc,RCD La Coruña,ESP.1,ESP.2,conditional,league,own
+2026-07-01,ESP,ESP.3.1,2026-27,dd190c5d39a171bead93,Bilbao Athletic,B,2,3684f39506774935461a,Athletic Club Bilbao,ESP.1,ESP.2,conditional,league,own
+2026-07-01,ESP,ESP.3.2,2026-27,27a5b14bc123c403e192,Atlético de Madrid B,B,2,6a675cadeaa74c5b9d8f,Atlético Madrid,ESP.1,ESP.2,conditional,league,own
+2026-07-01,ESP,ESP.3.2,2026-27,d880fce470c7550de4b3,Villarreal CF B,B,2,b3ae10641b35f876253c,Villarreal CF,ESP.1,ESP.2,conditional,league,own
+2026-07-01,ESP,ESP.3.2,2026-27,ff085345392dddf18f54,Real Madrid Castilla,B,2,b1f24496de7bb39c9391,Real Madrid,ESP.1,ESP.2,conditional,league,own
+2026-07-01,ESP,ESP.4.1,2026-27,682f2c3d4d0996a58947,Alavés B,B,2,ecb2ac13ddf31c698687,Deportivo Alavés,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.1,2026-27,a13c9c7ecc78ecad9d8b,Basconia,C,3,3684f39506774935461a,Athletic Club Bilbao,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.1,2026-27,b1ebce8919f9b4b58f02,Oviedo Vetusta,B,2,7d9f3e3e4e939ee9c090,Real Oviedo,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.1,2026-27,b492353af1b9447f4907,Eibar B,B,2,435c7177824c029c9047,SD Eibar,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.1,2026-27,d6f3f6e17aabca77c19f,Racing B,B,2,c63a0f49cba6687b89d9,Real Racing Santander,ESP.1,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.2,2026-27,4499eb25f92e8d0a9aa9,UD Logrones B,B,2,3f5837aa4bbaa034ffcd,UD Logroñés,ESP.3.1,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.2,2026-27,926babe5d3864ce13276,Girona B,B,2,de736bb4869bfbe14f20,Girona FC,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.2,2026-27,acaef814b9791de07a7b,Osasuna B,B,2,22f4f993992e74131e16,CA Osasuna,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.2,2026-27,d4a23cec916b43cd72b8,FC Barcelona B,B,2,46d7d20b77a55571276f,FC Barcelona,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.2,2026-27,e86121d0121f42b9d934,Espanyol B,B,2,eb9354657a02fc205b6a,RCD Espanyol,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.3,2026-27,4906800a58ae7544641b,Valencia Mestalla,B,2,3ff3f18dd33773fc3bc4,Valencia CF,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.3,2026-27,59a8b6575bcdb451b03a,Real Murcia B,B,2,bbfbee457bb06396f0ee,Real Murcia CF,ESP.3.2,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.3,2026-27,674b7bdc8431a1a27e52,Elche B,B,2,f868e231a00adb291ab1,Elche CF,ESP.1,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.3,2026-27,c61ed10dc8484945c106,Castellon B,B,2,f202feeb187253be8f16,CD Castellón,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.3,2026-27,f926b805216e4ba1c6a4,RCD Mallorca B,B,2,e2dd7dc8f01da46fb55b,RCD Mallorca,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.4,2026-27,06164ec7ed03ee46ae8b,Las Palmas B,B,2,1def472cd05010159068,UD Las Palmas,ESP.2,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.4,2026-27,45730e3d0ad597d9434c,Sevilla FC B,B,2,528751c4aefa7f152fbf,Sevilla FC,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.4,2026-27,cc4d8614315010e448b0,Tenerife B,B,2,9c997725d39903ecc3c5,CD Tenerife,ESP.2,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.4,2026-27,d788b4df6013a9f5ccb7,Real Betis B,B,2,366e1f7e040a459e874c,Real Betis,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.5,2026-27,328ccfe89a2b1504498d,Albacete B,B,2,295eb58c137b95ccfcb0,Albacete Balompié,ESP.2,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.5,2026-27,71f716f052c039aeece8,Real Madrid C,C,3,b1f24496de7bb39c9391,Real Madrid,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.5,2026-27,84f451ab57daae3b39ac,Getafe B,B,2,5043ba3616e094f44d49,Getafe CF,ESP.1,ESP.3,conditional,league,own
+2026-07-01,ESP,ESP.4.5,2026-27,baad89ebb1f3d5d985ec,Atletico Madrid C,C,3,6a675cadeaa74c5b9d8f,Atlético Madrid,ESP.1,ESP.3,conditional,league,parent
+2026-07-01,ESP,ESP.4.5,2026-27,dfe1887ded533c273c33,Valladolid Promesas,B,2,3544d425cab37bf50ea3,Real Valladolid CF,ESP.2,ESP.3,conditional,league,own
+2026-07-01,EST,EST.2,2026,0b69fa8e37bfb3fe157d,Flora U21 (Tallinn),youth,2,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.1,blocked,league,own
+2026-07-01,EST,EST.2,2026,441b1d113124d1c8cb57,Nõmme United U21 (Tallinn),youth,2,f648faf57b3b4fdae22f,FC Nõmme United,EST.1,EST.1,blocked,league,own
+2026-07-01,EST,EST.2,2026,4d0d3f9317457a511054,Nõmme Kalju U21 (Tallinn),youth,2,e0f046d821b9fe870367,JK Nõmme Kalju,EST.1,EST.1,blocked,league,own
+2026-07-01,EST,EST.2,2026,692f96a7ce31e9eba605,Levadia U21 (Tallinn),youth,2,e1977b91b90fc3a5183d,FC Levadia Tallinn,EST.1,EST.1,blocked,league,own
+2026-07-01,EST,EST.3,2026,19e5ca2a6d9971c051b1,Kalev U21 (Tallinn),youth,2,f7ed229a17343ba81286,Kalev Tallinn,EST.2,EST.2,conditional,U21 exchange,own
+2026-07-01,EST,EST.3,2026,6108867d6a61a5e2c664,Vaprus U21 (Pärnu),youth,2,d977b5f034d648016215,Pärnu JK Vaprus,EST.1,EST.2,conditional,U21 exchange,own
+2026-07-01,EST,EST.3,2026,69bcf6ca13393e105f2f,Trans U21 (Narva),youth,2,3e54f6d8c27077ba56a0,JK Trans Narva,EST.1,EST.2,conditional,U21 exchange,own
+2026-07-01,EST,EST.3,2026,b6efb0fcca2b63ee2060,Tammeka U21 (Tartu),youth,2,a62fbda5985354836fe8,JK Tammeka Tartu,EST.1,EST.2,conditional,U21 exchange,own
+2026-07-01,EST,EST.3,2026,e7dd2bf4c47a8e6b44aa,Levadia U19 (Tallinn),youth,3,e1977b91b90fc3a5183d,FC Levadia Tallinn,EST.1,EST.2,conditional,U21 exchange,own
+2026-07-01,EST,EST.4,2026,1465f069352d2d431ad2,FC Kuressaare U21,youth,2,b2e56b48f4a791d5909b,FC Kuressaare,EST.1,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,1faeb48679d7c9af0642,Welco II (Tartu),B,2,e10723b13ca544b8b9e0,Welco (Tartu),EST.2,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,56ef8961fc4810077011,Flora U19 (Tallinn),youth,3,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,ab241b5c1a9e08ccf9dd,Viimsi JK U21,youth,2,bdbe25dd32d6f4cdadaf,Viimsi JK,EST.2,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,c15220ce0bcb433dba2f,Paide LM U21,youth,2,a683d9000f2cd310f804,Paide Linnameeskond,EST.1,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,ce0b476079ccc02d88dd,Kalev U21 (Tartu),youth,2,f9fcf8c573f1942a41bb,Kalev (Tartu),EST.3,EST.3,conditional,league,initials
+2026-07-01,EST,EST.4,2026,eeb2ee27dbb79553dc5f,Harju U21 (Laagri),youth,2,b104bcf905db60d292d9,Harju,EST.1,EST.3,conditional,league,own
+2026-07-01,EST,EST.4,2026,fa2edda5f932d0ad090c,FC Tallinn U21,youth,2,4d77068d7134b6215e2a,FC Tallinn,EST.2,EST.3,conditional,league,own
+2026-07-01,EST,EST.5.nw,2026,0e44455c9ec34506efd2,JK Tabasalu U21,youth,2,60b37d1cb975c87a79fe,JK Tabasalu,EST.3,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.nw,2026,6ca10d86b36b54f790c1,Nõmme Kalju III (Tallinn),C,3,e0f046d821b9fe870367,JK Nõmme Kalju,EST.1,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.nw,2026,e72e23c810f299edbc79,Vaprus U19 (Pärnu),youth,3,d977b5f034d648016215,Pärnu JK Vaprus,EST.1,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.se,2026,5939334c10cb753a8aa0,Flora U18 (Tallinn),youth,4,70271b19242b9ac5c75f,FC Flora Tallinn,EST.1,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.se,2026,7a67fc44ef3d54a4d6c3,Paide LM III,C,3,a683d9000f2cd310f804,Paide Linnameeskond,EST.1,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.se,2026,89620820c65a3cc7c197,Tulevik U21 (Viljandi),youth,2,cf50c71e256771832edc,JK Tulevik Viljandi,EST.3,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.se,2026,ad8c5802256eea3d1dd1,FC Elva U21,youth,2,ec0f647d5709c97604c2,FC Elva,EST.2,EST.4,conditional,league,own
+2026-07-01,EST,EST.5.se,2026,f43fac5497d33b890640,Kalev III (Tallinn),C,3,f7ed229a17343ba81286,Kalev Tallinn,EST.2,EST.4,conditional,league,parent
+2026-07-01,FIN,FIN.2,2026,36428f85b1e813cfe28a,Klubi 04,B,2,39b51acef224a25e80d2,HJK Helsinki,FIN.1,FIN.1,blocked,league,own
+2026-07-01,FIN,FIN.2,2026,bf39e942b16cd44a5887,SJK Akatemia,youth,2,dae5bb4f4e29df177677,SJK Seinäjoki,FIN.1,FIN.1,blocked,league,own
+2026-07-01,FIN,FIN.3,2026,0863bf6550b6f3082874,FC Inter/2,B,2,d5d08420de076f754721,FC Inter Turku,FIN.1,FIN.2,conditional,league,own
+2026-07-01,FIN,FIN.3,2026,8169c7f51b1234ba7285,KuPS Akatemia,youth,2,80c8ec48544f7381920a,KuPS Kuopio,FIN.1,FIN.2,conditional,league,own
+2026-07-01,FIN,FIN.4.b,2026,9364bdf31be898d5e474,Ilves/2,B,2,d01b4628308022147f85,FC Ilves,FIN.1,FIN.3,conditional,league,own
+2026-07-01,FIN,FIN.4.c,2026,6cd6286a6faeaddabdca,VPS Akatemia,youth,2,3f7746e2633a63da0781,Vaasan Palloseura,FIN.1,FIN.3,conditional,league,own
+2026-07-01,FIN,FIN.4.c,2026,8466c32f371072f94a0f,SJK Akatemia/2,youth,3,dae5bb4f4e29df177677,SJK Seinäjoki,FIN.1,FIN.3,conditional,league,own
+2026-07-01,FIN,FIN.4.c,2026,aa83cc7242a2ba535cee,FF Jaro/Akademi,youth,2,8e3aa68dd145c6902c90,FF Jaro,FIN.1,FIN.3,conditional,league,own
+2026-07-01,FRO,FRO.2,2026,109284aecb3c83af24e4,B36 II,B,2,b73166a63f34e47063cf,B36 Tórshavn,FRO.1,FRO.1,blocked,league,own
+2026-07-01,FRO,FRO.2,2026,363e4397753bf3fb557f,HB II,B,2,77aa6ee5f0160e1a4707,HB Tórshavn,FRO.1,FRO.1,blocked,league,own
+2026-07-01,FRO,FRO.2,2026,612f8437bbec737b4c48,EB/Streymur II,B,2,12b943a96506ba0a3cfa,EB/Streymur,FRO.1,FRO.1,blocked,league,own
+2026-07-01,FRO,FRO.2,2026,a29bf2b021743def9837,NSÍ II,B,2,40fd9d3493e62add453b,NSÍ Runavík,FRO.1,FRO.1,blocked,league,own
+2026-07-01,FRO,FRO.2,2026,f7912475d36b12955492,Víkingur II,B,2,3e85142f5b5c3971ba51,Víkingur Gøta,FRO.1,FRO.1,blocked,league,own
+2026-07-01,FRO,FRO.3,2026,00916b227434660def4e,07 Vestur II,B,2,d657573c0d2fa45bc66f,07 Vestur,FRO.1,FRO.2,conditional,league,own
+2026-07-01,FRO,FRO.3,2026,19d4c6781e4a366d605a,ÍF II,B,2,eb2c2323161a1ca7b871,ÍF Fuglafjørdur,FRO.2,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,1a7386187fd819bcd4d3,B68 II,B,2,d4bf6a666870bc330fec,B68 Toftir,FRO.1,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,27d2c0afea70d4658684,NSÍ III,C,3,40fd9d3493e62add453b,NSÍ Runavík,FRO.1,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,76661a977330268d7e78,Víkingur III,C,3,3e85142f5b5c3971ba51,Víkingur Gøta,FRO.1,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,9a17011c6a581af905ed,B71 II,B,2,aa20045df7cdb92f7c7e,B71 Sandoy,FRO.2,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,bb2989b2262a5d803a44,AB II,B,2,b4f6b75bca45fcfc556c,AB Argir,FRO.1,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,c2a0d2111c2e350ac7a7,FC Suðuroy II,B,2,0928297ad0ac71bc7638,FC Suðuroy,FRO.2,FRO.2,conditional,league,parent
+2026-07-01,FRO,FRO.3,2026,ff53d709e15747d4050e,KÍ II,B,2,b98ec897d9701dec1402,KÍ Klaksvík,FRO.1,FRO.2,conditional,league,own
+2026-07-01,FRO,FRO.3,2026,fff272fcd47e24970050,Skála II,B,2,4b31f22d1ebddb340d7b,Skála ÍF,FRO.1,FRO.2,conditional,league,parent
+2026-07-01,GEO,GEO.3,2026,aa06310953d24766d183,Iberia 1999-2 (Tbilisi),B,2,b885802e538d97e04027,FC Iberia 1999 Tbilisi,GEO.1,GEO.2,conditional,league,parent
+2026-07-01,GEO,GEO.3,2026,de1b53126d3c6967d8fd,Dinamo-2 (Tbilisi),B,2,27faea72c3fb5c22251e,FC Dinamo Tbilisi,GEO.1,GEO.2,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,09c09370423f404432d8,WIT Georgia-2 (Tbilisi),B,2,644b24c0f2f9e6e694a6,WIT Georgia (Tbilisi),GEO.3,GEO.3,conditional,league,initials
+2026-07-01,GEO,GEO.4,2026,0b62c621630884ec299a,Lokomotivi-2 (Tbilisi),B,2,5fad2d30c80440137fe2,Lokomotivi (Tbilisi),GEO.3,GEO.3,conditional,league,initials
+2026-07-01,GEO,GEO.4,2026,3c0730d04f4c09c1a60f,Kolxeti-2 (Photi),B,2,d36f3b38bd1c08c93858,Kolxeti 1913 (Photi),GEO.2,GEO.3,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,53433756fe098af151ff,Torpedo-2 (Kutaisi),B,2,f1dd31723c89ba103512,FC Torpedo Kutaisi,GEO.1,GEO.3,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,ba457ea11c75af653835,Aragvi-2 (Dusheti),B,2,a36bad32a3fe614052a4,Aragvi (Dusheti),GEO.2,GEO.3,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,bceb1126bbfd685f6ace,Samgurali-2 (Cqaltubo),B,2,de221da5c44648ce810f,FC Samgurali,GEO.1,GEO.3,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,c01ae16bce1d9969a529,Gagra GU-2 (Tbilisi),B,2,5f2cf8bf358aa5efc26f,Gagra GU,GEO.1,GEO.3,conditional,league,parent
+2026-07-01,GEO,GEO.4,2026,ebbd372ddd6cff5ae702,Merani-2 (Martvili),B,2,7ca0844f95db6887f5ce,Merani (Martvili),GEO.2,GEO.3,conditional,league,parent
+2026-07-01,GER,GER.3,2026-27,35ef63d7c39e3429c4ea,TSG Hoffenheim II,B,2,90bc32b9ef440f4ac84b,TSG 1899 Hoffenheim,GER.1,GER.2,blocked,league,own
+2026-07-01,GER,GER.3,2026-27,4f1928c77b74d216bfe2,VfB Stuttgart II,B,2,6029254832ad22dcaefd,VfB Stuttgart,GER.1,GER.2,blocked,league,own
+2026-07-01,GER,GER.4.bayern,2026-27,13d99b1f10b2e040a943,Bayern Munchen B,B,2,0aed9b97f5d194016111,Bayern München,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.bayern,2026-27,141701a9ae51468bb3da,Greuther Furth B,B,2,d6e6b2d99803df2897bd,SpVgg Greuther Fürth,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.bayern,2026-27,509af5c4811a4160338b,Augsburg B,B,2,9dc993f5eaa282e8d33f,FC Augsburg,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.bayern,2026-27,beeb42affc35ca900be3,Nurnberg B,B,2,594ac87a270bf613de2a,1. FC Nürnberg,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nord,2026-27,7e976e6bc960e0fe2564,Hannover 96 B,B,2,221ac6748323536ebeb0,Hannover 96,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nord,2026-27,94117b903b6c36c8eba0,Werder Bremen B,B,2,51b9a4912ab370462d1e,Werder Bremen,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nord,2026-27,9ec1f2a03bf6276c2ec3,HSV B,B,2,b23b818032e4ca0e2d58,Hamburger SV,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nord,2026-27,ce961757733824e9e8a6,St. Pauli B,B,2,ee19e71030305b3b57aa,FC St. Pauli,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nordost,2026-27,7417dfc220dd4ff70f90,Hertha BSC B,B,2,682e1db5954105890edc,Hertha BSC,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.nordost,2026-27,783e3d361f84b4817971,Magdeburg B,B,2,4345e4932bf9e2d2a33c,1. FC Magdeburg,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.sudwest,2026-27,0cbaa552b1c3c714bc46,Kaiserslautern B,B,2,07de8f9fd247697cfcc4,1. FC Kaiserslautern,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.sudwest,2026-27,56303a16e84e07b6f3b5,E. Frankfurt B,B,2,478a0ba720f1101da2d0,Eintracht Frankfurt,GER.1,GER.3,conditional,league,parent
+2026-07-01,GER,GER.4.sudwest,2026-27,c7af8dc6449c66d829d6,Mainz 05 B,B,2,c3f74915f5026b4ac007,1. FSV Mainz 05,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.sudwest,2026-27,e46805f11daca51f6b83,Freiburg B,B,2,e12c35213950dcf6b6f1,SC Freiburg,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,8cf8ece516f8dbcb3622,Bochum B,B,2,1591022a9d204f697aed,VfL Bochum,GER.2,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,9613a53dae38406b7b2f,Schalke 04 B,B,2,fe95931df8baa37c6ee1,FC Schalke 04,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,a169d92bc62e414085ce,Paderborn B,B,2,696ee1fc15bb33081a91,SC Paderborn 07,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,c426953c91287f3586ad,B. MGladbach B,B,2,dad44d4f652343a6c27a,Bor. Mönchengladbach,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,dc6375761676237caf07,Dortmund B,B,2,8d0ca8006c9e726e1aa0,Borussia Dortmund,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.4.west,2026-27,f4aeda08f20b40a58af7,Koln B,B,2,4ba15ccc1fb9f66f6de6,1. FC Köln,GER.1,GER.3,conditional,league,own
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-1.%20FC%20Ph%C3%B6nix%20L%C3%BCbeck%20II,1. FC Phönix Lübeck II,B,2,d2746c71827880fc76ef,1. FC Phönix Lübeck,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Arminia%20Bielefeld%20II,Arminia Bielefeld II,B,2,a95a3d47f02290780ba0,Arminia Bielefeld,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Drochtersen%20%2F%20Assel%20II,Drochtersen / Assel II,B,2,da514a1798adab5f9009,Drochtersen / Assel,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Dynamo%20Dresden%20II,Dynamo Dresden II,B,2,59381504c77f11f4d5a9,Dynamo Dresden,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Eintracht%20Braunschweig%20II,Eintracht Braunschweig II,B,2,511586dc11a0dce0dc0e,Eintracht Braunschweig,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Eintracht%20Nordersted%20II,Eintracht Nordersted II,B,2,7cd680bf7b59d4a1abb5,Eintracht Nordersted,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-FC%20Ingolstadt%2004%20II,FC Ingolstadt 04 II,B,2,a9518c179f1ad6dc3384,FC Ingolstadt 04,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Fortuna%20D%C3%BCsseldorf%20II,Fortuna Düsseldorf II,B,2,a9dbd9c42729813adacd,Fortuna Düsseldorf,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Fortuna%20K%C3%B6ln%20II,Fortuna Köln II,B,2,81f0b797a36da9d7179d,Fortuna Köln,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Hansa%20Rostock%20II,Hansa Rostock II,B,2,668ba81eeb3f7885482f,Hansa Rostock,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Holstein%20Kiel%20II,Holstein Kiel II,B,2,d49ff629ec53063fcbd0,Holstein Kiel,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-KSV%20Hessen%20Kassel%20II,KSV Hessen Kassel II,B,2,af44bcc27d46d03b6c16,KSV Hessen Kassel,GER.4.sudwest,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Karlsruher%20SC%20II,Karlsruher SC II,B,2,d19420591e2dcc7d386b,Karlsruher SC,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-Preu%C3%9Fen%20M%C3%BCnster%20II,Preußen Münster II,B,2,4709feba99f3e0db6ebd,Preußen Münster,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-SC%20Verl%20II,SC Verl II,B,2,be27a075af6fb704d4ef,SC Verl,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-SSV%20Jahn%20Regensburg%20II,SSV Jahn Regensburg II,B,2,b7d0b540d003e23bd32c,SSV Jahn Regensburg,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-SV%20Darmstadt%2098%20II,SV Darmstadt 98 II,B,2,932e888cf6f80abd9d30,SV Darmstadt 98,GER.2,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-SV%20Elversberg%20II,SV Elversberg II,B,2,af4a37c4371effeceefe,SV Elversberg,GER.1,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-SV%20Meppen%20II,SV Meppen II,B,2,edb23b9512247a53139a,SV Meppen,GER.3,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-TSV%201860%20M%C3%BCnchen%20II,TSV 1860 München II,B,2,8f2b05acf5a18a0cc8d3,TSV 1860 München,GER.4.bayern,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GER,GER.5,2026-27,r3-GER.5-VfB%20L%C3%BCbeck%20II,VfB Lübeck II,B,2,2e43525856a9f1b9773f,VfB Lübeck,GER.4.nord,GER.4,conditional,Oberliga pool,parent
+2026-07-01,GRE,GRE.2,2026-27,7301ebe4814853d7a3d4,Asteras Tripolis B,B,2,872b1564ac8973643d4a,Asteras Tripolis FC,GRE.1,GRE.1,blocked,league,own
+2026-07-01,GRE,GRE.2,2026-27,bf24bc65968f867e8dfc,Olympiakos B,B,2,276ae1e2e25804dc4ed8,Olympiacos Piraeus FC,GRE.1,GRE.1,blocked,league,own
+2026-07-01,GRE,GRE.2,2026-27,cf3e3546d23b63713a22,PAOK B,B,2,289346931200fee79361,PAOK FC,GRE.1,GRE.1,blocked,league,parent
+2026-07-01,ITA,ITA.3.a,2026-27,6b911a9b5e7a815fb446,Juventus NG,youth,2,8d1c3ee898562cf9951f,Juventus,ITA.1,ITA.2,conditional,league,own
+2026-07-01,ITA,ITA.3.b,2026-27,ecdb8cc25675e38f0d56,Atalanta B,B,2,5f049e6890b06b64b982,Atalanta Bergamo,ITA.1,ITA.2,conditional,league,own
+2026-07-01,ITA,ITA.3.c,2026-27,a465b5df4e3ab82cf046,Inter U23,youth,2,bfbd1dde8e9b89dbe4e9,FC Internazionale Milano,ITA.1,ITA.2,conditional,league,own
+2026-07-01,KAZ,KAZ.2,2026,46e6d6a5ae2dd0598c92,FK Aqtöbe-2,B,2,86c9e11ed9ecdf060948,Aqtobe,KAZ.1,KAZ.1,blocked,league,own
+2026-07-01,KAZ,KAZ.2,2026,47d4bf89dce28a928422,Qayrat-2 (Almatı),B,2,f0d978648bc630d7c0b4,FC Kairat Almaty,KAZ.1,KAZ.1,blocked,league,parent
+2026-07-01,KAZ,KAZ.2,2026,682acc69569d302bc8eb,FK Astana-2,B,2,79dd98b81ad05c555122,FC Astana,KAZ.1,KAZ.1,blocked,league,own
+2026-07-01,KAZ,KAZ.2,2026,cee7748c4a5a260c2dcc,Tobıl-2 (Qostanay),B,2,40e339f2d7fd7e09ea49,FC Tobol,KAZ.1,KAZ.1,blocked,league,own
+2026-07-01,KAZ,KAZ.2,2026,d530d1e7a3a22227f90f,Elimay-2 (Semey),B,2,191fd81b17fc77af508a,FC Elimai Semei,KAZ.1,KAZ.1,blocked,league,own
+2026-07-01,KAZ,KAZ.2,2026,e1c05bc72dbfc0ac423c,Kaspiy-2 (Aqtaw),B,2,b8373a2c06a6228887b8,Kaspii,KAZ.1,KAZ.1,blocked,league,own
+2026-07-01,KAZ,KAZ.3.ne,2026,2d9273061fbab19880c7,Ertıs-2 (Pavlodar),B,2,25fbb3a59c7339010737,Ertis,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,482ad0b06617c293f4d3,Oqjetpes-2 (Kökşetau),B,2,8ed28443164047016f70,Oqjetpes,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,508fe8be295d79656142,Ūlytau-2 (Jezqazğan),B,2,38e1984bcb72bd7f7fbe,Ulytau,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,66db709c7a0d534df078,Qyzyljar-2 (Petropavl),B,2,88945e6623ae3b9716e3,Qyzyljar,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,6bbb9344f2f03f9efcf5,Jeñıs-2 (Astana),B,2,51c19678f6066f341a9e,Jenis,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,6eb4362839a171930289,Altai-2 (Öskemen),B,2,45089f0452cec4e98aa6,Altai,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,82cd1226c98d71bf0709,Şahtör-2 (Qarağandy),B,2,2f9a32985983174996c7,Şahtör (Qarağandı),KAZ.2,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.ne,2026,a1109df3fbd1a529b635,Jetısu-2 (Taldyqorğan),B,2,5b6774ba1ca1ca4fc7f8,Jetisu,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,1f8c74dcd8a04bd51240,Tūran-2 (Türkıstan),B,2,5d6b8a92fae7c65b0a6c,Turan (Türkistan),KAZ.2,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,67f67b04bd89a87a9abe,Qaisar-2 (Qyzylorda),B,2,c6b9f0d61e18b44e4d37,Qaisar,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,68c65f695df0f488095f,Han Täñırı-2 (Almaty),B,2,78fd411cc412f9fb8e27,Han Täñiri (Almatı),KAZ.2,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,7a835dd6d624b53b8e53,Ordabasy-2 (Şymkent),B,2,b34a2770643d214043ee,FC Ordabasy Shymkent,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,801cd7f9bf38fd3f5cbc,FK Taraz-2,B,2,eeb376f53000be1757e2,FK Taraz,KAZ.2,KAZ.2,conditional,league,parent
+2026-07-01,KAZ,KAZ.3.sw,2026,ce6edfb9f81c6b5f70c7,FK Atyrau-2,B,2,f5e1124dac1fa9f91d5e,FC Atyrau,KAZ.1,KAZ.2,conditional,league,parent
+2026-07-01,LTU,LTU.2,2026,246e35389ca37b62886b,Žalgiris B (Vilnius),B,2,017c9cb5777a41c09578,VMFD Žalgiris,LTU.1,LTU.1,blocked,league,own
+2026-07-01,LTU,LTU.2,2026,29c8370c05cc0ded5d72,FA Šiauliai B,B,2,318301b5b1ab67fb8238,FA Šiauliai,LTU.1,LTU.1,blocked,league,own
+2026-07-01,LTU,LTU.2,2026,4f5adf020db5a2e4b39c,TransInvest B (Galinė),B,2,97d045861b240fd8f218,FK TransINVEST,LTU.1,LTU.1,blocked,league,own
+2026-07-01,LTU,LTU.2,2026,8c0da286fed41c1f0892,Žalgiris B (Kaunas),B,2,8eb3412d14c1c133f56a,FK Kauno Žalgiris,LTU.1,LTU.1,blocked,league,own
+2026-07-01,LTU,LTU.2,2026,e178e5bb0ed1d4631a5c,Hegelmann B (Žemaitkiemis),B,2,f702cdfd54c6adfcf4d9,FC Hegelmann,LTU.1,LTU.1,blocked,league,own
+2026-07-01,LTU,LTU.3,2026,0fbe6b2f0d0c981478b0,Sūduva B (Marijampolė),B,2,e07d437656468097e033,FK Sūduva,LTU.1,LTU.2,conditional,league,own
+2026-07-01,LTU,LTU.3,2026,2d17c1e216ff3f50bbf5,FK Panevėžys B,B,2,cb6d7966468d639231e2,Panevėžys,LTU.1,LTU.2,conditional,league,own
+2026-07-01,LTU,LTU.3,2026,340950a05bce12c23d77,Dainava B (Alytus),B,2,f3a1d3c6734663b7e0da,Dainava (Alytus),LTU.2,LTU.2,conditional,league,own
+2026-07-01,LTU,LTU.3,2026,4d8f0b3a36df6da4c5a4,Banga B (Gargždai),B,2,7a690cca775e26d7472e,FK Banga,LTU.1,LTU.2,conditional,league,own
+2026-07-01,LTU,LTU.3,2026,f4cedc0ad33d26f20350,Neptūnas B (Klaipėda),B,2,1e2e8fdcfc06225dbf63,Neptūnas (Klaipėda),LTU.2,LTU.2,conditional,league,own
+2026-07-01,LTU,LTU.4,2026,2014cd4f22747989a1e3,Babrungas B (Plungė),B,2,25611b70865b4bd1337a,Babrungas (Plungė),LTU.2,LTU.3,conditional,league,own
+2026-07-01,LTU,LTU.4,2026,7151039a6248de662753,Minija B (Kretinga),B,2,ebeda20f20707d18b23a,Minija (Kretinga),LTU.2,LTU.3,conditional,league,own
+2026-07-01,LTU,LTU.4,2026,d71e383d6621ce61ab03,Atmosfera B (Mažeikiai),B,2,aced25bfabe283e0a28a,Atmosfera (Mažeikiai),LTU.2,LTU.3,conditional,league,own
+2026-07-01,LTU,LTU.4,2026,db351aa0d130e7cd4d8e,Džiugas B (Telšiai),B,2,475196b1237c3580d8fe,FC Džiugas,LTU.1,LTU.3,conditional,league,own
+2026-07-01,LVA,LVA.2,2026,207133ded653aaaab459,Rīga FC-2,B,2,33e05fa611f04c7edcf9,Rīga FC,LVA.1,LVA.1,blocked,league,own
+2026-07-01,LVA,LVA.2,2026,3e397b93ce9b9aa3effe,RFS-2 (Rīga),B,2,c763a3926c2e91597b51,FK RFS,LVA.1,LVA.1,blocked,league,own
+2026-07-01,LVA,LVA.2,2026,c027a2b68820a36feeb3,Super Nova-2 (Rīga),B,2,1f606a82cf8f5eb594f0,Super Nova,LVA.1,LVA.1,blocked,league,own
+2026-07-01,LVA,LVA.2,2026,dc77435ac759b8031f6a,FK Tukums-2/TSS,B,2,128c87783f306eb6d481,Tukums,LVA.1,LVA.1,blocked,league,own
+2026-07-01,LVA,LVA.3.a,2026,a546761b39d0e45b9c90,FS Jelgava-2,B,2,5bc98bd21c1fd5c3682c,FK Jelgava,LVA.1,LVA.2,conditional,league,own
+2026-07-01,LVA,LVA.3.a,2026,fecfdd546c3f42b91518,FK Liepāja-2/LFS,B,2,92a5955d4ed90e186f39,FK Liepāja,LVA.1,LVA.2,conditional,league,own
+2026-07-01,LVA,LVA.3.b,2026,64ab8c87b5709edc1c72,BFC Daugavpils-2,B,2,6eef8c4ca432f20a6f57,BFC Daugavpils,LVA.1,LVA.2,conditional,league,own
+2026-07-01,LVA,LVA.3.b,2026,affe934e91c5802f75fb,JDFS Alberts-2 (Rīga),B,2,e1ee8b0c984a2810bad5,JDFS Alberts (Rīga),LVA.2,LVA.2,conditional,league,own
+2026-07-01,LVA,LVA.4.central,2026,231ec4e49185a84c0259,SC Mārupes-2 / MNSS,B,2,e91bedb5453750c3a4de,SC Mārupe,LVA.2,,no generic route,national finals,own
+2026-07-01,LVA,LVA.4.central,2026,a25a77fbb2c4b459cb0d,Ogre United-2,B,2,c23772976fe4697e44f3,Ogre Utd,LVA.1,,no generic route,national finals,own
+2026-07-01,LVA,LVA.4.east,2026,e4ab524906d54c50a870,FA Rēzekne-2,B,2,ca53c3143449cb4ec5c3,FA Rēzekne,LVA.2,,no generic route,national finals,own
+2026-07-01,LVA,LVA.4.north,2026,168162ba82b76a08ec50,FK Cēsis/CPSS-2,B,2,8630d9cfeb60739fec2e,FK Cēsis,LVA.3.b,,no generic route,national finals,own
+2026-07-01,LVA,LVA.4.north,2026,739032fef20ffd96811e,FK Smiltene/BJSS-2,B,2,b0e3934e881b2be4985f,FK Smiltene/BJSS,LVA.2,,no generic route,national finals,own
+2026-07-01,MDA,MDA.2.a,2026-27,c7de6a4d52d4f02cfeaf,Zimbru-2 (Chișinău),B,2,639329ed34084b4a776d,FC Zimbru Chișinău,MDA.1,MDA.1,blocked,league,own
+2026-07-01,NED,NED.2,2026-27,2c9e6b0e57521c1a19af,AZ Alkmaar II,B,2,b7fe7e52b76a8c3d80da,AZ Alkmaar,NED.1,NED.1,blocked,league,own
+2026-07-01,NED,NED.2,2026-27,3dc14e594aa5dc6007cf,Jong PSV,youth,2,48690e213e6093bf2f73,PSV Eindhoven,NED.1,NED.1,blocked,league,own
+2026-07-01,NED,NED.2,2026-27,5ad1f220e0c1dc93a16f,Jong FC Utrecht,youth,2,33304750d765409f5d89,FC Utrecht,NED.1,NED.1,blocked,league,own
+2026-07-01,NED,NED.2,2026-27,f0ac137211659222d649,Jong Ajax,youth,2,ae05faf07addc09aacc0,Ajax Amsterdam,NED.1,NED.1,blocked,league,own
+2026-07-01,NED,NED.3,2026-27,67ce491295ee6b5c5321,Jong Sparta,youth,2,2be5d250018181949d6c,Sparta Rotterdam,NED.1,NED.2,conditional,separate reserve exchange,own
+2026-07-01,NED,NED.3,2026-27,6f2cdab7a6bd11e24530,Almere City B,B,2,6382f2ea58fd430aae3e,Almere City FC,NED.2,NED.2,conditional,separate reserve exchange,own
+2026-07-01,POL,POL.3,2026-27,007a1fc166063eaf5f18,Slask Wroclaw II,B,2,23b0cb50107b657a7286,WKS Śląsk Wrocław,POL.1,POL.2,conditional,league,own
+2026-07-01,POL,POL.3,2026-27,d06b1fcbb53be6150846,Legia II,B,2,7e4c56ddbc93034b6b23,Legia Warszawa,POL.1,POL.2,conditional,league,own
+2026-07-01,POL,POL.4.1,2026-27,27f0bf40f416a0c76022,ŁKS Łódź II,B,2,0936b68a9c27a824f9dc,ŁKS Łódź,POL.2,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.1,2026-27,74ded8a4c349b4e4ceb1,Jagiellonia Białystok II,B,2,d7b98dff0d5035c1c601,Jagiellonia Białystok,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.1,2026-27,a0604dad15d1b4b15d7a,Wisła Płock II,B,2,ddad691dff1c5b4a8393,Wisła Płock,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.1,2026-27,fdb58090f6a71c7b8d03,Widzew Łódź II,B,2,8fcb923ecf53318ecdec,Widzew Łódź,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.2,2026-27,ce892c6218ad75115630,Lech Poznań II,B,2,1a3044ec1f3f171ad3ec,KKS Lech Poznań,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.3,2026-27,e6b0f31129c7f33a9e41,Miedź Legnica II,B,2,c823e87d87f19759fe85,Miedź Legnica,POL.2,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.3,2026-27,ec3e9ec3aa9704b6b0f0,Raków Częstochowa II,B,2,b174f1288cdd42af8b88,Raków Częstochowa,POL.1,POL.3,conditional,league,parent
+2026-07-01,POL,POL.4.3,2026-27,f8d4b41fd15a0911f68b,Zagłębie Lubin II,B,2,66749a4c9e9bfaf2ffb8,Zagłębie Lubin,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.4,2026-27,70dffedf4155a1b79a8a,Korona Kielce II,B,2,30081307ef5d9401893d,Korona Kielce,POL.1,POL.3,conditional,league,own
+2026-07-01,POL,POL.4.4,2026-27,7204c896e7cf7f18ef0b,Wieczysta Kraków II,B,2,cf5dbf08576df02d83d2,Wieczysta Kraków,POL.1,POL.3,conditional,league,parent
+2026-07-01,POL,POL.4.4,2026-27,7a5e29ad314655ea1e8a,Wisła Kraków II,B,2,f570bd850720a2992101,Wisła Kraków,POL.1,POL.3,conditional,league,own
+2026-07-01,POR,POR.2,2026-27,053eb0afbd899ac6f9a6,FC do Porto B,B,2,f35c785288b0e331cbf2,FC Porto,POR.1,POR.1,blocked,league,own
+2026-07-01,POR,POR.2,2026-27,dfdfe10963d1f20a0eda,Sporting CP B,B,2,085f9d3c727a1af40719,Sporting CP,POR.1,POR.1,blocked,league,own
+2026-07-01,POR,POR.2,2026-27,f959b34679f7e5c20f24,SL Benfica B,B,2,20f8b685d257fc58bcc5,SL Benfica,POR.1,POR.1,blocked,league,own
+2026-07-01,POR,POR.3.a,2026-27,b13220bbd02b7f286512,Vitória S.C. B,B,2,0ecd25967084797ed0a1,Vitória de Guimarães,POR.1,POR.2,conditional,league,parent
+2026-07-01,SCO,SCO.5.lowland-west,2026-27,89d0081b57c1434adb00,Celtic B,B,2,954ba60632d0430aabb2,Celtic FC,SCO.1,SCO.4,blocked,guest,own
+2026-07-01,SMR,SMR.1,2026-27,4fb8514f1eaaf3f88b32,San Marino Academy U-22,youth,1,,,,,independent,federation academy,own
+2026-07-01,SVK,SVK.2,2026-27,2baa5e1aa3f5222365bc,Žilina B,B,2,96db41ff301256f7cb09,MŠK Žilina,SVK.1,SVK.1,blocked,league,own
+2026-07-01,SVK,SVK.2,2026-27,efa6f10c689a93eb813b,Slovan Bratislava B,B,2,11a143398baab95cdb1a,ŠK Slovan Bratislava,SVK.1,SVK.1,blocked,league,own
+2026-07-01,UKR,UKR.2,2026-27,6c09fb41ec1db08e5559,Polissya-2 Zhytomyr,B,2,098cebc8ad7e524d97ea,Polissya Zhytomyr,UKR.1,UKR.1,blocked,league,own
+2026-07-01,UKR,UKR.2,2026-27,7e567a8f232fcd835f77,Kolos-2 Kovalivka,B,2,be57789e931e923b082d,Kolos Kovalivka,UKR.1,UKR.1,blocked,league,own

@@ -110,8 +110,13 @@ const reinstatedVersions=Object.fromEntries(Object.entries({...baseCopyVersions,
 const annexVersions=Object.fromEntries(Object.entries({...baseCopyVersions,...scoredVersions,...reinstatedVersions}).filter(([version])=>version.includes('-linked-v1')).map(([version,label])=>[version.replace('-linked-v1','-linked-v1-annex-v1'),label+' · R5 access review']))
 const reviewedAnnexVersions=Object.fromEntries(Object.entries(annexVersions).map(([version,label])=>[version.replace('-annex-v1','-annex-v2'),label+' v2']))
 const preRegistryVersions={...baseCopyVersions,...scoredVersions,...reinstatedVersions,...annexVersions,...reviewedAnnexVersions,...Object.fromEntries(Object.entries(reviewedAnnexVersions).map(([version,label])=>[version.replace('-annex-v2','-annex-v3'),label.replace('v2','v3')]))}
-const registryVersions=Object.fromEntries(Object.entries(preRegistryVersions).map(([version,label])=>[version+'-registry-v1',label+' · R3 competition registry']))
-export const copyVersions={...preRegistryVersions,...registryVersions}
+const reserveVersions=Object.fromEntries(Object.entries(preRegistryVersions)
+  .filter(([version])=>version.includes('-club-goals-v5-selective-v9-'))
+  .flatMap(([version,label])=>['reserves-v1','reserves-v2'].map(policy=>
+    [version.replace('-selective-v9-', '-selective-v9-'+policy+'-'),label+' · '+policy])))
+const combinedVersions={...preRegistryVersions,...reserveVersions}
+const registryVersions=Object.fromEntries(Object.entries(combinedVersions).map(([version,label])=>[version+'-registry-v1',label+' · R3 competition registry']))
+export const copyVersions={...combinedVersions,...registryVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }
