@@ -1,4 +1,5 @@
 import annex from './uefa-access-annex.json'
+import regulationReview from './qualification-local-rules.json'
 import {rolling,type SeasonScores} from './coefficients'
 import type {Options} from './types'
 
@@ -27,6 +28,28 @@ export function annexAllocation(rank:number):AccessPlan {
 }
 export const annexRows=(year:2025|2026)=>annex.editions[String(year) as '2025'|'2026'].rows
 export const localEvidence=(host:string)=>(annex.localEvidence as Record<string,string>)[host]??'unresolved'
+/** A dated sporting selector is not a certification of a club's admission.
+ * The review policy assumes ordinary continuation in simulated future seasons
+ * unless the source has an explicit end (e.g. Serbian reform). Legacy saves
+ * retain the original evidence gate. */
+export const localRegulationReview=regulationReview.rows
+export function localSelectorApproved(host:string,entryYear:number,options:Options){
+  if(localEvidence(host)==='explicit')return true
+  if(options.qualificationPolicy!=='annex-v2')return false
+  const row=localRegulationReview.find(r=>r.host===host)
+  return !!row&&(row.grade==='rule'||row.grade==='official-explanation')&&
+    row.fromEntryYear!==null&&entryYear>=row.fromEntryYear&&(!row.throughEntryYear||entryYear<=row.throughEntryYear)
+}
+
+/** Conservative dependency gate; a no-playoff ruling is an explicit R3
+ * lastRoute passDown, never inferred from missing matches. */
+export function contestedDomesticRoute(host:string,sourceYear:number,ranked:readonly string[],cupWinner?:string,quota?:number){
+  if(host==='SVK')return !cupWinner||ranked.slice(0,3).includes(cupWinner)
+  if(host==='GIB')return quota!==3||!cupWinner||ranked.slice(0,2).includes(cupWinner)
+  return ['AUT','DEN','NED','BUL','ROU','WAL','NIR'].includes(host)||
+    host==='BEL'&&sourceYear===2025||host==='SRB'&&sourceYear>=2027
+}
+
 export function annexOrder(history:SeasonScores[],year:number) {
   if(year===2025||year===2026)return annexRows(year).map(r=>r.host)
   const order=annexRows(2026).map(r=>r.host)

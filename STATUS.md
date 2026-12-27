@@ -5,6 +5,11 @@
 - Dedicated branch `codex/142-qualification` from `171045909bf6705a86385b3be23e1449a8d35a6f`. [R5 handoff and R3 contract](R5-QUALIFICATION.md): 110 original/adjusted access rows, explicit league/cup and titleholder/EPS allocation, dynamic ranks, opt-in save policy and conservative early qualification. Existing opening fields, legacy policy and linked rounds preserved.
 - The research annex is not fully certified; missing federation selectors or outcomes withhold projected draws. Keep the new policy opt-in pending R3 approvals. No release version change, push, merge or deployment.
 
+## R5 regulation follow-up — default withheld
+
+- [Dated local review](R5-REGULATIONS.md): all 36 non-explicit annex rows examined; 12 rule-backed and 9 official-explanation-backed ordinary projected selectors, 11 partial and 4 unresolved. LTU applies from entry 2027; SRB stops after 2027. The new opt-in `annex-v2` is separately versioned; existing legacy and v1 saves keep their policies.
+- R3 contract uses complete `NIR.LeagueCup` and final domestic playoff decisions, never automatic League Cup winner entry. Current R3 research registry names this missing competition; a newer R3 code branch was not available for merge. The existing R3 European playoff regression and R5 qualification/regulations/table insights tests pass. Both actual starting-date saves create successfully, but full season advance rejects unsettled UEFA access; default unchanged. No push, merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.

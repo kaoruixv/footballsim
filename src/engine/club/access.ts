@@ -222,13 +222,16 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
   if(year===2025)hosts.push('BEL')
   if(year>=2027)hosts.push('SRB')
   if(!hosts.some(host=>leagues.get(host+'.1')?.complete))return
-  const {awards,eligible}=domesticAwards(cal,leagues,order,year+1,true)
+  const review=cal.input.options.qualificationPolicy==='annex-v2'
+  const {awards,eligible}=domesticAwards(cal,leagues,order,year+1,true,review)
   for(const host of hosts){
     const e=leagues.get(host+'.1'),cup=leagues.get(host+'.Cup')
     if(!e?.complete||!e.table)continue
     if(cup&&!cup.complete&&!cup.deferred){e.complete=false;continue}
     const places=awards.filter(a=>a.host===host)
     if(!places.at(-1)?.slot.startsWith('co.'))continue
+    const ruling=cal.regulation(e.competition,e.season)?.qualificationNomination
+    if(review&&ruling?.source.trim()&&ruling.lastRoute)continue
     const taken=new Set(places.slice(0,-1).map(a=>a.id))
     const ranked=e.table.map(r=>r.club)
     const available=(id:string)=>!taken.has(id)&&eligible(id,host)
@@ -270,7 +273,27 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
       if(host==='WAL'||host==='NIR'){
         field=ranked.slice(0,7).filter(available)
         if(host==='NIR'){
-          const winner=cal.regulation(e.competition,e.season)?.leagueCupWinner
+          const edition=leagues.get('NIR.LeagueCup')
+          const winner=review&&edition?(edition.complete?edition.champion:undefined):cal.regulation(e.competition,e.season)?.leagueCupWinner
+          if(review){
+            // NIFL §7(a,b): ordinary fields are the five ranked
+            // teams (or four after an Irish Cup winner is removed),
+            // then the League Cup winner enters the final. Overlapping
+            // winners, altered quotas and exceptional licences require
+            // the committee's explicit ruling under §7(c–e).
+            const fifth=ranked.slice(2,7)
+            const fieldWithoutHolder=fifth.filter(id=>id!==holder)
+            const supported=!!winner&&!!holder&&fifth.length===5&&
+              !ranked.slice(0,2).includes(holder)&&ranked.includes(winner)&&
+              !fifth.includes(winner)&&available(winner)&&
+              taken.has(holder)&&taken.has(ranked[0])&&taken.has(ranked[1])&&
+              fieldWithoutHolder.every(available)
+            if(!supported){
+              warning(e,'NIFL League Cup or exceptional European playoff allocation requires an explicit regulation decision.')
+              continue
+            }
+            field=fieldWithoutHolder
+          }
           if(winner&&available(winner)){
             leagueCup=winner
             field=field.filter(id=>id!==winner)

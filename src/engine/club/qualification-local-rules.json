@@ -1,0 +1,399 @@
+{
+  "version": "annex-v2",
+  "scope": "Projected sporting nomination only, not historical entrant or licensing decisions. Forward continuation is an explicit simulation assumption until a superseding rule is registered.",
+  "uefaSource": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online",
+  "rows": [
+    {
+      "host": "ESP",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://rfef.es/sites/default/files/pdf/circulares/98_con_anexos_20250624.pdf#page=8"
+      ],
+      "note": "RFEF 2025/26 art. 8: final league classification and UEFA allocations; national Copa route."
+    },
+    {
+      "host": "POR",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.fpf.pt/DownloadDocument.ashx?id=30924#page=11",
+        "https://www.ligaportugal.pt/noticias/25045/meta-2028%3A-talento-portugues-excelencia-europeia"
+      ],
+      "note": "Cup and association ranking sources identified.",
+      "gap": "Current binding nomination and alternative admission clauses not established."
+    },
+    {
+      "host": "CZE",
+      "grade": "official-explanation",
+      "fromEntryYear": 2026,
+      "selector": "final-table",
+      "sources": [
+        "https://www.chanceliga.cz/text/122-",
+        "https://www.fotbal.cz/souteze/uefa-rozhodla-o-vylouceni-mfk-karvina-z-evropskych-poharu-ceske-kluby-se-posouvaji-v-nasazeni/a24351"
+      ],
+      "note": "Sporting ranking after championship group, cup route, overlap passes down. Karvina exclusion is a separate dated decision on 2 July 2026, not part of July 1 snapshot."
+    },
+    {
+      "host": "TUR",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.tff.org/Resources/TFF/Auto/3dbc5a4d7f064d1ca97ecf74918a68cf.pdf#page=1",
+        "https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-super-lig-musabakalari-statusu.pdf#page=11"
+      ],
+      "note": "TFF 2026/27 nomination order and cup overlap; valid licence remains required."
+    },
+    {
+      "host": "GRE",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.slgr.gr/superleaguestorage/oto/k3YKTzhEt6ANpJp1lWjbsRxx2fPXFsZo.pdf#page=9"
+      ],
+      "note": "Official league PDF surfaced in search is for 2011/12, not the target season; rejected as authority. Current five-to-eight group is not enough to certify nomination.",
+      "gap": "Need current federation/league regulation, not older five-team playoff."
+    },
+    {
+      "host": "SCO",
+      "grade": "official-explanation",
+      "fromEntryYear": 2025,
+      "selector": "final-table",
+      "sources": [
+        "https://spfl.co.uk/news/weekend-in-numbers-50616"
+      ],
+      "note": "SPFL 2025 explains fourth-place route changes if Scottish Cup winner is already qualified; final split-table order."
+    },
+    {
+      "host": "POL",
+      "grade": "official-explanation",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://ekstraklasa.org/aktualnosci/uefa-zatwierdzila-kalendarz-na-sezon-2026-27/"
+      ],
+      "note": "League confirms 2026/27 five participants including runner-up and cup winner; UEFA article 3 governs next league positions."
+    },
+    {
+      "host": "ISR",
+      "grade": "unresolved",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.football.org.il/association/aboutassociation/rules/"
+      ],
+      "note": "Official regulations index located.",
+      "gap": "Current league/cup nomination and split or licensing alternatives not verified; Toto Cup not assumed to confer access."
+    },
+    {
+      "host": "CYP",
+      "grade": "official-explanation",
+      "fromEntryYear": 2025,
+      "selector": "final-table",
+      "sources": [
+        "https://cfa.com.cy/En/news/51056",
+        "https://www.cfa.com.cy/Gr/news/52772"
+      ],
+      "note": "Federation explains champions, national cup winners, next league places and overlap."
+    },
+    {
+      "host": "SWE",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.svenskfotboll.se/49d9de/globalassets/distrikt/ostergotland/dokument/tavling/tavlingsbestammelser-2025-med-offs-tillagg.pdf#page=11",
+        "https://www.svenskfotboll.se/49586a/globalassets/svff/dokumentdokumentblock/tavling/tavlingsforeskrifter/2026/tb-2026-v2-20260324.pdf#page=10"
+      ],
+      "note": "SvFF regulations: Allsvenskan and Svenska Cupen; league calendar year and spring cup outcomes remain distinct."
+    },
+    {
+      "host": "CRO",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://hns.family/files/documents/31403/Propozicije%20natjecanja%20SuperSport%20HNL%202025-26.pdf#page=14"
+      ],
+      "note": "HNS 2025/26 league regulations identify final standings and cup according to UEFA access."
+    },
+    {
+      "host": "SRB",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "final-table",
+      "sources": [
+        "https://fss.rs/wp-content/uploads/fudbal/2025/70013-Fudbal-br-8.pdf#page=10",
+        "https://fss.rs/wp-content/uploads/2026/11/propozicije-super-liga-26-27.pdf#page=8"
+      ],
+      "note": "Final split standings and licence; only through 2027 entry.",
+      "gap": "New domestic 2027/28 playoff needs separate verified format and outcome.",
+      "throughEntryYear": 2027
+    },
+    {
+      "host": "UKR",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://upl.ua/uploads/2508/7sPtjWqM-nm-agqmk2IbHuv5PeluObf9.pdf",
+        "https://upl.ua/uploads/2508/5y4CGD3sGzgiZ7mTFVfhhHSE7hPm6K4Z.pdf"
+      ],
+      "note": "League and cup regulations located.",
+      "gap": "Exact nomination and exceptional decisions not confirmed."
+    },
+    {
+      "host": "HUN",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://dokumentumtar.mlsz.hu/file/dokumentumtar/4486/file/2025-2026--evi-nb-i--ferfi-felnott-nagypalyas-versenykiiras.pdf#page=6"
+      ],
+      "note": "MLSZ section 10 delegates international participation to UEFA competition regulations."
+    },
+    {
+      "host": "ROU",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "playoff",
+      "sources": [
+        "https://lpf.ro/noutati/baraj-ucl-fcsb-fc-botosani-4-3/6564",
+        "https://lpf.ro/buletin/sfarsit-de-capitol/1252"
+      ],
+      "note": "2026 lower-group playoff followed by top-group opponent documented.",
+      "gap": "Full eligibility, bypass and alternative bracket clauses not confirmed."
+    },
+    {
+      "host": "SVN",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.nzs.si/podrocja/novinarji/novice/pred-zmaji-dolga-pot-do-drugega-kroga-kvalifikacij-252072"
+      ],
+      "note": "Official draw confirms participants.",
+      "gap": "Current domestic nomination and pass-down text not verified."
+    },
+    {
+      "host": "BUL",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "playoff",
+      "sources": [
+        "https://bfunion.bg/uploads/2025-08-08/naredba-2025-2026-final-final-27062025.pdf#page=9"
+      ],
+      "note": "Article 2: last Conference entrant from eligible top-four team vs fifth (sixth if fifth wins Cup); higher-ranked host. Requires settled playoff or explicit exception."
+    },
+    {
+      "host": "AZE",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.affa.az/index.php/news/uefa-dan-affa-ya-mktub/79822",
+        "https://www.affa.az/files/24639/1231/61/3/1_0/llik%2Bhesabat%2B2025-last.pdf#page=6"
+      ],
+      "note": "Federation licensing and UEFA communication located.",
+      "gap": "Current sporting order and exceptional nonadmission route not confirmed."
+    },
+    {
+      "host": "MDA",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.fmf.md/cdn/docs/Regulamentul%20Campionatului%20Republicii%20Moldova%20la%20Fotbal%20%2825-26%29%20%282%29.pdf",
+        "https://fmf.md/cdn/docs/Regulamentul%20Cupa%20Republicii%20Moldova%20%28modificat%2002.06.2025%29.pdf"
+      ],
+      "note": "League and cup regulation sources located.",
+      "gap": "Binding nomination clause and fallback unknown."
+    },
+    {
+      "host": "ISL",
+      "grade": "official-explanation",
+      "fromEntryYear": 2025,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.ksi.is/um-ksi/frettir/motamal/islenskum-lidum-mun-fjolga-i-evropukeppnum-karla/"
+      ],
+      "note": "KSÍ explains European allocations: champions, cup winner, remaining league positions."
+    },
+    {
+      "host": "BIH",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.nfsbih.ba/images/2025-D/Dokumenti_2025/Propozicije_i_kalendar_WWIN_Liga_i_KUP_BiH_2025_26.pdf#page=3"
+      ],
+      "note": "Article 6 assigns UEFA nomination to competition authority by final standings.",
+      "gap": "Current cup route and committee exceptions not fully established."
+    },
+    {
+      "host": "ARM",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.ffa.am/storage/uploads/%D5%80%D5%96%D5%96%20%D5%8A%D6%80%D5%B8%D6%86%D5%A5%D5%BD%D5%AB%D5%B8%D5%B6%D5%A1%D5%AC%20%D6%86%D5%B8%D6%82%D5%BF%D5%A2%D5%B8%D5%AC%D5%AB%20%D5%B4%D6%80%D6%81%D5%B8%D6%82%D5%B4%D5%B6%D5%A5%D6%80%D5%AB%20%D5%A1%D5%B6%D6%81%D5%AF%D5%A1%D6%81%D5%B4%D5%A1%D5%B6%20%D5%AF%D5%A1%D5%B6%D5%B8%D5%B6%D5%A1%D5%AF%D5%A1%D6%80%D5%A3%20%282025-2026%20%D5%B4%D6%80%D6%81%D5%A1%D5%B7%D6%80%D5%BB%D5%A1%D5%B6%29.pdf#page=97"
+      ],
+      "note": "2025/26 professional competition regulations located.",
+      "gap": "Exact UEFA nomination provisions not verified."
+    },
+    {
+      "host": "LVA",
+      "grade": "rule",
+      "fromEntryYear": 2025,
+      "selector": "league-cup",
+      "sources": [
+        "https://lff.lv/files/documents/2203/Latvijas_kausa_izcinas_reglaments_2025.pdf#page=1",
+        "https://lff.lv/files/documents/2078/2024_gada_Latvijas_kausa_reglaments.pdf#page=1"
+      ],
+      "note": "National cup European route; championship overlap passes to league rank."
+    },
+    {
+      "host": "KOS",
+      "grade": "unresolved",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.ffk-ks.com/wp-content/uploads/2025/02/Rregullorja-e-Garave-e-Liges-se-Pare-dhe-Kupes-edicioni-2024-2025.pdf"
+      ],
+      "note": "Lower-tier and cup rules located.",
+      "gap": "Current Superliga nomination, licensing and pass-down clause not verified."
+    },
+    {
+      "host": "KAZ",
+      "grade": "official-explanation",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://kffleague.kz/ru/news/571",
+        "https://kff.kz/ru/news/27556"
+      ],
+      "note": "2026 draw announcement demonstrates cup winner separate from league order including fourth-place pass-down."
+    },
+    {
+      "host": "FRO",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.fsf.fo/broytingar-i-altjoda-kappingarreglunum/"
+      ],
+      "note": "FSF explains 2014 change away from losing cup finalist.",
+      "gap": "Current 2025/26 local edition not confirmed."
+    },
+    {
+      "host": "MLT",
+      "grade": "partial",
+      "fromEntryYear": null,
+      "selector": "final-table",
+      "sources": [
+        "https://cms.mfa.com.mt/media/17768/11-section-xi-rules-and-regulations-regarding-international-participation.pdf#page=9"
+      ],
+      "note": "International participation section includes historical cup-finalist exception.",
+      "gap": "Reconcile with current UEFA article 3 and final-four league ranking."
+    },
+    {
+      "host": "LTU",
+      "grade": "rule",
+      "fromEntryYear": 2027,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.lff.lt/wp-content/uploads/2026/01/2026-LFF-Taure%CC%87s-varz%CC%8Cybu%CC%A8-nuostatai.pdf#page=5"
+      ],
+      "note": "2026 cup rules grant 2027/28 access; if cup winner in top three, fourth league team enters.",
+      "gap": "2025 cup rule not independently verified; 2026 entry still requires decision."
+    },
+    {
+      "host": "ALB",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "final-table",
+      "sources": [
+        "https://fshf.org/app/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf#page=24"
+      ],
+      "note": "Article 20.2–20.3: final-four ranking determines league UEFA places, not regular season order."
+    },
+    {
+      "host": "MNE",
+      "grade": "rule",
+      "fromEntryYear": 2025,
+      "selector": "league-cup",
+      "sources": [
+        "https://fscg.me/files/documents/6674/Propozicije%20Prve%20lige%20-%2025-26.pdf#page=13",
+        "https://fscg.me/files/documents/6110/Propozicije%20Prve%20lige.pdf#page=13"
+      ],
+      "note": "Article 41 champions and remaining UEFA allotments subject to licence; no inferred individual licence."
+    },
+    {
+      "host": "LUX",
+      "grade": "official-explanation",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.flf.lu/post-296485v4/posts/66277"
+      ],
+      "note": "Federation final notice explains next league club qualifying if already-qualified side wins national cup."
+    },
+    {
+      "host": "GEO",
+      "grade": "official-explanation",
+      "fromEntryYear": 2025,
+      "selector": "league-cup",
+      "sources": [
+        "https://gff.ge/ge/media/news/28936"
+      ],
+      "note": "2025 federation explains 2024 league top three and national cup winner. Super Cup itself is not qualifying competition."
+    },
+    {
+      "host": "MKD",
+      "grade": "rule",
+      "fromEntryYear": 2026,
+      "selector": "league-cup",
+      "sources": [
+        "https://www.ffm.mk/wp-content/uploads/2025/08/pravilnik-za-natprevaruva-e-2025-2026.pdf#page=26"
+      ],
+      "note": "Article 109: champion, national cup and applicable UEFA competition entries, domestic licence."
+    },
+    {
+      "host": "BLR",
+      "grade": "unresolved",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://abff.by/"
+      ],
+      "note": "Official federation identified.",
+      "gap": "Current binding qualification rules unavailable; secondary entrant listing is insufficient."
+    },
+    {
+      "host": "AND",
+      "grade": "unresolved",
+      "fromEntryYear": null,
+      "selector": "unresolved",
+      "sources": [
+        "https://www.faf.ad/pnfg/NBdd_DesDocumento?FlagExe=1&cod_documento=1008340&cod_primaria=3000268&descargar=0#page=7"
+      ],
+      "note": "FAF licence source located.",
+      "gap": "Current sporting nomination and cup pass-down not confirmed."
+    },
+    {
+      "host": "SMR",
+      "grade": "official-explanation",
+      "fromEntryYear": 2025,
+      "selector": "final-table",
+      "sources": [
+        "https://www.fsgc.sm/it/notizia/league-playoffs-tre-fiori-and-la-fiorita-celebrate-europe-regardless-of-final/1647",
+        "https://www.fsgc.sm/en/single-news/campionato-domani-le-finali-dei-playoff/2208"
+      ],
+      "note": "FSGC confirms final playoff positions for second/third and national cup route (regular-season champion retained)."
+    }
+  ]
+}

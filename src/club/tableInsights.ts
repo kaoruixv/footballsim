@@ -1,4 +1,4 @@
-import {annexPlan,annexRows,localEvidence,minimumLeagueCompetition} from '../engine/club/qualification'
+import {annexPlan,annexRows,localSelectorApproved,contestedDomesticRoute,minimumLeagueCompetition} from '../engine/club/qualification'
 import {reserveRulesEnabled,reserveTeam,reserveTierAllowed} from '../engine/club/reserveRules'
 import {rolling, seasonScores, type SeasonScores} from '../engine/club/coefficients'
 import {startingHistory,januaryOpening} from '../engine/club/uefaHistory'
@@ -263,7 +263,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         const barred=new Set(options.regulations?.['UEFA/'+season(year+1)]?.excluded)
         const eligible=e.table.filter(({club})=>eligibleForEurope(e.clubs[club],club,host,options,barred,(options.domesticVersion??0)>=5))
         const routes=[...slots,...plan.league]
-        const contested=host==='ENG'&&(!!options.qualificationPolicy||packs.some(p=>p.competition==='ENG.EFL'))||hasEuropeanPlayoff(host,year)
+        const contested=host==='ENG'&&(!!options.qualificationPolicy||packs.some(p=>p.competition==='ENG.EFL'))||hasEuropeanPlayoff(host,year)||options.qualificationPolicy==='annex-v2'&&contestedDomesticRoute(host,year,eligible.map(r=>r.club))
         if(contested&&routes.at(-1)?.startsWith('co.'))routes.pop()
         routes.forEach((slot,i)=>{
           const row=eligible[i]
@@ -271,7 +271,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
           const rank=clinched.get(row.club)
           const settledAllocation=access.referenceComplete||!!state&&(!state.packs.some(p=>p.competition.startsWith('UEFA.'))||year-1<seasonYear(state.start))
           const decision=options.regulations?.[e.competition+'/'+e.season]?.qualificationNomination
-          const verifiedLocal=localEvidence(host)==='explicit'||!!decision?.source?.trim()
+          const verifiedLocal=localSelectorApproved(host,year+1,options)||!!decision?.source?.trim()
           const guarantee=state?.options.qualificationPolicy&&verifiedLocal&&rank&&'slots' in plan?minimumLeagueCompetition(plan,rank.worst,contested):undefined
           const guaranteed=state?.options.qualificationPolicy?!!(access.referenceComplete&&guarantee&&competitionLabel(guarantee)===competitionLabel(slot)):settledAllocation&&rank&&rank.worst<=routes.filter(s=>competitionLabel(s)===competitionLabel(slot)).length+routes.findIndex(s=>competitionLabel(s)===competitionLabel(slot))
           const marker=europeanMark(slot,!guaranteed)

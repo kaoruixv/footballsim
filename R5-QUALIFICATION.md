@@ -8,6 +8,8 @@ Uses the supplied European Qualification Specification, Regulations Verification
 
 `qualificationPolicy: 'annex-v1'` is an explicit new timeline/engine option, not the launcher default. Unmarked existing saves retain their resolver and engine version. The option requires linked UEFA; Russia still requires the existing selective-v9/from-2027-v1 opt-in and never changes the opening field. The existing UCL/UEL/UECL transfers and draw progression are reused; domestic simulations remain independent. No new club IDs are fabricated to fill unresolved nominees.
 
+The follow-up [local regulation review](R5-REGULATIONS.md) introduces a separately versioned `annex-v2` policy and verified projected selectors. This section documents the original v1 behavior; the follow-up does not silently migrate any saved engine version.
+
 ## R3/R4 contract
 
 - Keep existing competition IDs, `Edition.table`, `champion`, `continentalWinner`, `domesticSeason`, `finalStandings`, `cupWinners`, `qualifiedClubs` and `Edition.transfers`. Do not copy qualifying transfers into domestic awards. Domestic nominations are provisional; `qualifiedClubs` distinguishes `stage: 'domestic'` and `stage: 'access'`.

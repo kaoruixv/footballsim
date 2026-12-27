@@ -124,7 +124,7 @@ export type Options = MatchOptions & {
   cupRegions?: Record<string,string>
   uefaPolicy?: 'linked-v1'
   // Experimental R5 policy; omitted legacy saves retain the original resolver.
-  qualificationPolicy?: 'annex-v1'
+  qualificationPolicy?: 'annex-v1'|'annex-v2'
   coefficientHistory?: NonNullable<Edition['coefficients']>[]
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>

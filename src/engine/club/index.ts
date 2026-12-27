@@ -10,7 +10,7 @@ import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
 import { allocation, associationOrder, domesticOrder, domesticAwards, pathways } from './pathways'
 import {annexPlan} from './qualification'
-export {annexRows,annexOrder,annexPlan,resolveSporting,localEvidence,minimumLeagueCompetition} from './qualification'
+export {annexRows,annexOrder,annexPlan,resolveSporting,localEvidence,localRegulationReview,localSelectorApproved,minimumLeagueCompetition} from './qualification'
 import { januaryOpening, startingHistory } from './uefaHistory'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
@@ -55,7 +55,7 @@ export function versionFor(options: Options) {
   // Beta.4/5 and Alpha.8/9 used distinct automatic XIs with the same
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
-  check(options.qualificationPolicy===undefined||options.qualificationPolicy==='annex-v1'&&options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid qualification policy')
+  check(options.qualificationPolicy===undefined||(options.qualificationPolicy==='annex-v1'||options.qualificationPolicy==='annex-v2')&&options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid qualification policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
   check(options.fixturePolicy===undefined||options.fixturePolicy==='future-template-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid fixture policy')
   check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
