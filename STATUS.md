@@ -1,5 +1,9 @@
 # Current project status (short handoff)
 
+## 1.5.0 Node 24 Action pins · 2026-12-27
+
+- Applied previously hosted-verified `e841e060` pins to both scoped Pages and nightly workflows, including the new scope, club-season and national-history jobs: checkout 7.0.1, setup-node 7.2.0, upload-artifact 7.0.2, Pages upload/deploy 5.0.1; Node 24. Exact reverse-substitution audit confirms no change to job logic, scope or release holds. PASS actionlint, scope, receipt and shell-runner regressions under Node 24.24.0; new workflow has not run on GitHub yet. Database and runtime unchanged; no push/deploy.
+
 ## 1.5.0 scoped club release QA integration · 2026-12-27
 
 - Local integration of `codex/club-deploy-scope` (`f93d0fc3`) and its verified `513ad2a2` 1.4.2 QA ancestry into database workstream `a92bf3f9`; only workflow, QA scripts and documentation changed. Database and all eight regional research trees preserved. The offline `research/db150/` path is now explicitly club-scoped.
