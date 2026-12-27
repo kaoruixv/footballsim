@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.0 database · 2026-12-27
+
+- Private codex/150-database payload 7e31ce9d on 7d6f040e. [SQLite, pinned inputs and audit](research/db150/README.md). Eight committed research trees, 18,243 consolidated identities, 76 redirects. Retrospective fields cover 15,463 January and 13,452 July clubs including feeders. No runtime changes or deployment.
+- Eight regional validators and combined database checks passed, including 866 coverage rows. Rebuild SHA-256 matched for SQLite and all reports. Next reconcile pending West work, 16 name groups, 41 held IDs, 15 overlapping placements and [missing regional evidence](research/db150/gaps.csv), especially July CAF. Verify dates and licensing before use.
+
 ## 1.4.2 browser QA follow-up — three targeted fixes, 2026-12-27
 
 - Recovered exact integrated candidate `4511f034` from its checksummed bundle against live baseline `17104590`. Previous Chromium 143 receipt: four browser passes (match centre, competition, club UI, combined calendar); three failures (profile travel, launcher, club browser). No full release receipt.
