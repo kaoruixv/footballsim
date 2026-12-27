@@ -1,4 +1,5 @@
 import {openingSeed} from './july'
+import {registryReservations} from './registryRules'
 import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
@@ -234,6 +235,9 @@ export class Calendar {
         if(venue) this.grounds.add(g.date+'/'+venue)
         for (const club of [g.home, g.away]) this.fixed.add(g.date,club)
       }
+    }
+    if(input.options.registryPolicy==='registry-v1')for(const g of registryReservations(input.start,input.packs,true)){
+      for(const id of [g.home,g.away])this.fixed.add(g.date,id)
     }
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){

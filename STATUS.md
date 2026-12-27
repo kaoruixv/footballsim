@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.x R3 domestic competition registry extension
+
+- Dedicated `codex/143-domestic-competitions` from exact 1.4.1 base `171045909bf6705a86385b3be23e1449a8d35a6f`. [R3 registry handoff](R3-REGISTRY-HANDOFF.md) and `research/R3-COMPETITION-AUDIT.csv`: reconciled all 550 prior catalogue entries across the 55 associations. Seven cutoff-safe competition builders, Italy future-only/elapsed deferral, native Norway transition and dated German/Croatian entrant packets. 86 further candidates intentionally disabled or archived pending evidence; no invented history.
+- Stable `registry-v1` replay policy, separate academy club IDs and R5 native cup contract. Disposable overlay checked against R5 `e5d4916bd55bd5b1b9c3d5ee4222fad35c1d532b`; R5's access resolver and optional policy preserved. Targeted QA results in export manifest. Further association/season regulations and full release tests still required; no merge, push or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.

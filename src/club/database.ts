@@ -7,6 +7,7 @@ import {openingPacks,cupRelease,publishedCup} from './opening'
 import release from './release.json';
 
 import {cupEntries} from '../engine/club'
+import {registryEntries} from '../engine/club/registryRules'
 
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
@@ -20,19 +21,19 @@ export const julyCup = {
   teams:0,results:0,elo:0,ties:0
 } as const;
 const russianPack=(start:Start)=>(start===starts[0]?russianJanuary:russianJuly) as unknown as Pack;
-export function generatedEntries(start:Start) {
-  return cupTemplates(start).map(e=>{
+export function generatedEntries(start:Start,expanded=false) {
+  return cupTemplates(start,expanded).map(e=>{
     if(e.competition==='RUS.Cup'){const p=russianPack(start);return {...e,status:p.status,teams:start===starts[0]?20:102,results:p.results.length}}
     const draw=cupRelease(start,e.competition);
     return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
   });
 }
-function cupTemplates(start:Start) {
-  return [...cupEntries(start), ...(start==='2026-07-01'?[julyCup]:[])];
+function cupTemplates(start:Start,expanded=false) {
+  return [...cupEntries(start), ...(expanded?registryEntries(start):[]), ...(start==='2026-07-01'?[julyCup]:[])];
 }
 function generatedCup(start:Start, code:string):Pack | undefined {
   if(code==='RUS.Cup')return structuredClone(russianPack(start));
-  const entry=cupTemplates(start).find(e=>e.competition===code);
+  const entry=cupTemplates(start,true).find(e=>e.competition===code);
   if (!entry) return;
   const {competition,season,title,tier,status}=entry;
   return {competition,season,title,tier,status,start,releaseReady:false,

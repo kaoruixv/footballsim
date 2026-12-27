@@ -1,0 +1,561 @@
+{
+  "NIR.LeagueCup": {
+    "knownBy": "2025-12-19",
+    "start": "2026-01-01",
+    "season": "2025-26",
+    "sources": [
+      "https://www.nifootballleague.com/news/2025/december/fixture-update-19-december-2025/"
+    ],
+    "matches": [
+      {
+        "home": "e113a3040f8a13d5592a",
+        "away": "b6f032c17305c7de0197",
+        "date": "2026-01-27",
+        "stage": "SF"
+      },
+      {
+        "home": "b92ee2db6c7005c02c18",
+        "away": "842b1526b3cf1e9cbd6c",
+        "date": "2026-01-28",
+        "stage": "SF"
+      }
+    ]
+  },
+  "NOR.Cup": {
+    "knownBy": "2025-09-25",
+    "start": "2026-01-01",
+    "season": "2025-26",
+    "sources": [
+      "https://www.fotball.no/turneringer/nm-menn/2026/nm-menn-slik-spilles-4.-runde"
+    ],
+    "matches": [
+      {
+        "home": "86d2e8e07a994860f9c6",
+        "away": "3708f32bb85adbaedb82"
+      },
+      {
+        "home": "5838c868601cf07c287b",
+        "away": "192ed3d2435341b1da03"
+      },
+      {
+        "home": "6469ca8bb0bc06b773a6",
+        "away": "e17950bdaba731a0866e"
+      },
+      {
+        "home": "da00341249a5e0f02b21",
+        "away": "6a6e12d71e5db5559133"
+      },
+      {
+        "home": "9020c68489dbd32ef36b",
+        "away": "b142c965968fd215d987"
+      },
+      {
+        "home": "717cdcc7ab32446a16e9",
+        "away": "4e42c0b269dbe61e88b4"
+      },
+      {
+        "home": "36d20cd3fdbd623d76c2",
+        "away": "ed9f413cb1379cccfea1"
+      },
+      {
+        "home": "864710cee5cba8fd5b69",
+        "away": "6a84c428a4e9d42331ef"
+      }
+    ]
+  },
+  "FIN.LeagueCup": {
+    "knownBy": "2025-12-16",
+    "start": "2026-01-01",
+    "season": "2026",
+    "sources": [
+      "https://veikkausliiga.nidos.fi/uutiset/2025/12/16/liigacupin-2026-lohkovaiheen-alustava-ohjelma-valmis-tasan-kuukausi-alkuun"
+    ],
+    "groups": [
+      [
+        "39b51acef224a25e80d2",
+        "e925dfaa7ad9bc9f9949",
+        "0f0f33fc3e8cae2cb931",
+        "d5d08420de076f754721",
+        "cf1ec527b520af9bcd62",
+        "a437c6e21224a8a4d80e"
+      ],
+      [
+        "dae5bb4f4e29df177677",
+        "8e3aa68dd145c6902c90",
+        "3f7746e2633a63da0781",
+        "e27c52d48bbc88ea1d72",
+        "d01b4628308022147f85",
+        "80c8ec48544f7381920a"
+      ]
+    ],
+    "matches": [
+      {
+        "date": "2026-01-16",
+        "home": "39b51acef224a25e80d2",
+        "away": "e925dfaa7ad9bc9f9949",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-17",
+        "home": "0f0f33fc3e8cae2cb931",
+        "away": "d5d08420de076f754721",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-24",
+        "home": "d5d08420de076f754721",
+        "away": "e925dfaa7ad9bc9f9949",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-24",
+        "home": "cf1ec527b520af9bcd62",
+        "away": "39b51acef224a25e80d2",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-31",
+        "home": "d5d08420de076f754721",
+        "away": "39b51acef224a25e80d2",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-31",
+        "home": "cf1ec527b520af9bcd62",
+        "away": "a437c6e21224a8a4d80e",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-30",
+        "home": "0f0f33fc3e8cae2cb931",
+        "away": "e925dfaa7ad9bc9f9949",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "e925dfaa7ad9bc9f9949",
+        "away": "cf1ec527b520af9bcd62",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "39b51acef224a25e80d2",
+        "away": "0f0f33fc3e8cae2cb931",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "a437c6e21224a8a4d80e",
+        "away": "d5d08420de076f754721",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-11",
+        "home": "e925dfaa7ad9bc9f9949",
+        "away": "a437c6e21224a8a4d80e",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-14",
+        "home": "d5d08420de076f754721",
+        "away": "cf1ec527b520af9bcd62",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-14",
+        "home": "a437c6e21224a8a4d80e",
+        "away": "0f0f33fc3e8cae2cb931",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-21",
+        "home": "39b51acef224a25e80d2",
+        "away": "a437c6e21224a8a4d80e",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-02-22",
+        "home": "0f0f33fc3e8cae2cb931",
+        "away": "cf1ec527b520af9bcd62",
+        "stage": "group-1"
+      },
+      {
+        "date": "2026-01-24",
+        "home": "dae5bb4f4e29df177677",
+        "away": "8e3aa68dd145c6902c90",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-01-24",
+        "home": "3f7746e2633a63da0781",
+        "away": "e27c52d48bbc88ea1d72",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-01-31",
+        "home": "d01b4628308022147f85",
+        "away": "8e3aa68dd145c6902c90",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-01-31",
+        "home": "e27c52d48bbc88ea1d72",
+        "away": "dae5bb4f4e29df177677",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-01-31",
+        "home": "80c8ec48544f7381920a",
+        "away": "3f7746e2633a63da0781",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "8e3aa68dd145c6902c90",
+        "away": "e27c52d48bbc88ea1d72",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "3f7746e2633a63da0781",
+        "away": "d01b4628308022147f85",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-07",
+        "home": "dae5bb4f4e29df177677",
+        "away": "80c8ec48544f7381920a",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-14",
+        "home": "d01b4628308022147f85",
+        "away": "dae5bb4f4e29df177677",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-14",
+        "home": "e27c52d48bbc88ea1d72",
+        "away": "80c8ec48544f7381920a",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-14",
+        "home": "8e3aa68dd145c6902c90",
+        "away": "3f7746e2633a63da0781",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-18",
+        "home": "80c8ec48544f7381920a",
+        "away": "d01b4628308022147f85",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-21",
+        "home": "d01b4628308022147f85",
+        "away": "e27c52d48bbc88ea1d72",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-21",
+        "home": "dae5bb4f4e29df177677",
+        "away": "3f7746e2633a63da0781",
+        "stage": "group-2"
+      },
+      {
+        "date": "2026-02-22",
+        "home": "80c8ec48544f7381920a",
+        "away": "8e3aa68dd145c6902c90",
+        "stage": "group-2"
+      }
+    ]
+  },
+  "POR.LeagueCup-JAN": {
+    "knownBy": "2025-12-04",
+    "start": "2026-01-01",
+    "season": "2025-26",
+    "sources": [
+      "https://www.ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_138_Jogos_das_meias_finais_e_da_final_da_Allianz_CUP_95b687eaf7.pdf#page=1"
+    ],
+    "matches": [
+      {
+        "home": "085f9d3c727a1af40719",
+        "away": "0ecd25967084797ed0a1",
+        "date": "2026-01-06",
+        "stage": "SF"
+      },
+      {
+        "home": "20f8b685d257fc58bcc5",
+        "away": "b6c32cbf4dc3c3f78ded",
+        "date": "2026-01-07",
+        "stage": "SF"
+      }
+    ]
+  },
+  "POR.LeagueCup-JUL": {
+    "knownBy": "2026-05-16",
+    "start": "2026-07-01",
+    "season": "2026-27",
+    "sources": [
+      "https://www.ligaportugal.pt/news/27935/definidos-os-quartos-de-final-da-allianz-cup-20262027"
+    ],
+    "matches": [
+      {
+        "home": "f35c785288b0e331cbf2",
+        "away": "78180a7918013fd71ee4"
+      },
+      {
+        "home": "085f9d3c727a1af40719",
+        "away": "5923720951fda6a8b744"
+      },
+      {
+        "home": "20f8b685d257fc58bcc5",
+        "away": "25e0129a0631ad0bfb0f"
+      },
+      {
+        "home": "b6c32cbf4dc3c3f78ded",
+        "away": "e8d00816eacaea029730"
+      }
+    ]
+  },
+  "NED.Supercup": {
+    "knownBy": "2026-06-30",
+    "start": "2026-07-01",
+    "season": "2026-27",
+    "sources": [
+      "https://www.knvb.nl/downloads/bestand/30062/definitiefcompetitieprogrammavriendenloterijeredivisie#page=2"
+    ],
+    "matches": [
+      {
+        "home": "48690e213e6093bf2f73",
+        "away": "b7fe7e52b76a8c3d80da",
+        "date": "2026-08-02",
+        "stage": "final"
+      }
+    ]
+  },
+  "ENG.EFLTrophy": {
+    "knownBy": "2026-06-25",
+    "start": "2026-07-01",
+    "season": "2026-27",
+    "sources": [
+      "https://www.efl.com/news/2026/june/25/efl-trophy-group-stage-draw-confirmed/",
+      "https://www.tottenhamhotspur.com/news/1075038/academy-opponents-confirmed-for-under-21s-in-efl-trophy",
+      "https://www.blackpoolgazette.co.uk/sport/football/blackpool-fc/blackpool-wigan-athletic-premier-league-8761153"
+    ],
+    "groups": [
+      [
+        "0f8655284a8ce7182b8a",
+        "d736140a79045470b631",
+        "636688c3d105bba50461",
+        "3a570bd10f1aa85f8d96"
+      ],
+      [
+        "1fadd749b958e4caa5ba",
+        "fbde253487cfc82cf7a4",
+        "e297784f3d19ff2f5e39",
+        "aad5a9a1e6b23e4cc0b8"
+      ],
+      [
+        "18e29841a881ae8e1d8d",
+        "c70d55a969107f863b4c",
+        "09c87953ed61791fdbee",
+        "e48f01d8bdcf6e5f8618"
+      ],
+      [
+        "78f0d88882c3963a0d7d",
+        "97599a9e7cea2c4d5d62",
+        "ea444ebaef264eaff8ee",
+        "78b189055b7c89de1cf4"
+      ],
+      [
+        "8da1aca4d6560b571e98",
+        "28d5aa99020d529e8af6",
+        "34da999e0d01fb3a2938",
+        "4d4d63bded46ed897c33"
+      ],
+      [
+        "ef7a281b4c5886cd1ab7",
+        "8a265f095b123e062a44",
+        "923db6bc4d0f1173f28c",
+        "e20d6cb02cbc5007192f"
+      ],
+      [
+        "ba0bd79cb0131509e139",
+        "37d55bbe4594952a8dec",
+        "35eb866c01684e78c5ff",
+        "1a89ef50df94cae4bfb1"
+      ],
+      [
+        "a8bb738cbccd3374ffa1",
+        "3952c2daf4e0e3c9228f",
+        "29a6cfc2c4c4fa8af014",
+        "7c7e0991eabf81f353f1"
+      ],
+      [
+        "d690d85157f1071469f7",
+        "68842f8787318f816639",
+        "bf9c1850249607453b2f",
+        "2c70e8063af6369c64a3"
+      ],
+      [
+        "78563beb3de15795fb63",
+        "2d523bbf3dfa916c198e",
+        "5121a16764ee59dfcf61",
+        "29ba5121ba90c7c82607"
+      ],
+      [
+        "e6ad1e9e71afc39c7703",
+        "28dfcf444ada2b26fd77",
+        "593285354deab2f778e0",
+        "8afdd08e9e6304210a7e"
+      ],
+      [
+        "87b3f746917a5d4516c0",
+        "79972a6aa2506b2ac60b",
+        "1cb23c789dfef071399e",
+        "2596d30cf1374a3faf1a"
+      ],
+      [
+        "e2d52b5b0740f2d35484",
+        "47b72318e5136db29e8c",
+        "4fb9b13c918cd4e4a882",
+        "e2fbe78e57b7052acbf6"
+      ],
+      [
+        "7b0b7343f1da7bd215fd",
+        "6edd12601baae2627bdf",
+        "a9edc13aa3be922063a8",
+        "c8f784f11a55906300a4"
+      ],
+      [
+        "31be00f4da4ffcae0ab9",
+        "5a71ae59c0df70ab0cbf",
+        "51ebcc6abd479f61af8c",
+        "bd57422f45c27602a199"
+      ],
+      [
+        "35ea65046a89edccee28",
+        "57aa97549528b16a35f9",
+        "81ad3af242bfb23d4505",
+        "ca234bf5e191d9eff422"
+      ]
+    ],
+    "academies": [
+      {
+        "id": "3a570bd10f1aa85f8d96",
+        "parent": "68d17c4fe6a9b8a3d3a0",
+        "name": "Sunderland U21"
+      },
+      {
+        "id": "aad5a9a1e6b23e4cc0b8",
+        "parent": "d0af147ea82d9a5f9442",
+        "name": "Aston Villa U21"
+      },
+      {
+        "id": "e48f01d8bdcf6e5f8618",
+        "parent": "357d49f61aea78290e30",
+        "name": "Newcastle United U21"
+      },
+      {
+        "id": "78b189055b7c89de1cf4",
+        "parent": "6423c1eec3495378ca02",
+        "name": "Manchester City U21"
+      },
+      {
+        "id": "4d4d63bded46ed897c33",
+        "parent": "8e03ff93e0a84c4db915",
+        "name": "Everton U21"
+      },
+      {
+        "id": "e20d6cb02cbc5007192f",
+        "parent": "d7a30bc9b065717126a4",
+        "name": "Nottingham Forest U21"
+      },
+      {
+        "id": "1a89ef50df94cae4bfb1",
+        "parent": "9136b1e2feacc7ad4298",
+        "name": "Leeds United U21"
+      },
+      {
+        "id": "7c7e0991eabf81f353f1",
+        "parent": "ec6ca3cc8846aba293c5",
+        "name": "Liverpool U21"
+      },
+      {
+        "id": "2c70e8063af6369c64a3",
+        "parent": "7675657a08058bfbef22",
+        "name": "Tottenham Hotspur U21"
+      },
+      {
+        "id": "29ba5121ba90c7c82607",
+        "parent": "3b4a851e7ac0b110625f",
+        "name": "Fulham U21"
+      },
+      {
+        "id": "8afdd08e9e6304210a7e",
+        "parent": "4c439c8242df8f29eaae",
+        "name": "Chelsea U21"
+      },
+      {
+        "id": "2596d30cf1374a3faf1a",
+        "parent": "97b559a0a85f9d8dce76",
+        "name": "Ipswich Town U21"
+      },
+      {
+        "id": "e2fbe78e57b7052acbf6",
+        "parent": "ceff73f466a65f331460",
+        "name": "Crystal Palace U21"
+      },
+      {
+        "id": "c8f784f11a55906300a4",
+        "parent": "86a9ae95ecb537448aa5",
+        "name": "Arsenal U21"
+      },
+      {
+        "id": "bd57422f45c27602a199",
+        "parent": "b77bf985714e67d08fb4",
+        "name": "Brighton & Hove Albion U21"
+      },
+      {
+        "id": "ca234bf5e191d9eff422",
+        "parent": "928676d04f1c905d5e10",
+        "name": "Brentford U21"
+      }
+    ]
+  },
+  "IRL.PresidentsCup": {
+    "knownBy": "2025-12-16",
+    "start": "2026-01-01",
+    "season": "2026",
+    "sources": [
+      "https://www.leagueofireland.ie/news/champions-shamrock-rovers-begin-title-defence-against-dundalk-while-bohs-host-saints-at-aviva-in-2026-loi-fixture-release/"
+    ],
+    "matches": [
+      {
+        "home": "7902a42a22b2013222ef",
+        "away": "04bfaade01d7a885b9d6",
+        "date": "2026-01-31",
+        "stage": "final"
+      }
+    ]
+  },
+  "FRA.Supercup": {
+    "knownBy": "2026-06-30",
+    "start": "2026-07-01",
+    "season": "2026-27",
+    "sources": [
+      "https://www.lfp.fr/article/le-rc-lens-accueillera-le-trophee-des-champions-en-ouverture-de-la-saison-2026-2027",
+      "https://media.fff.fr/uploads/document/e2f8dcd2d4253d8936127b55f533c730.pdf#page=127"
+    ],
+    "matches": [
+      {
+        "home": "389636ac4c7a980f31c9",
+        "away": "d05bc3d47faf1b4ec2a8",
+        "date": "2026-08-16",
+        "stage": "final"
+      }
+    ]
+  }
+}

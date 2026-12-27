@@ -270,7 +270,9 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
       if(host==='WAL'||host==='NIR'){
         field=ranked.slice(0,7).filter(available)
         if(host==='NIR'){
-          const winner=cal.regulation(e.competition,e.season)?.leagueCupWinner
+          const native=leagues.get('NIR.LeagueCup')
+          if(native&&!native.complete&&!cal.regulation(e.competition,e.season)?.leagueCupWinner){missing();continue}
+          const winner=cal.regulation(e.competition,e.season)?.leagueCupWinner??(native?.complete?native.champion:undefined)
           if(winner&&available(winner)){
             leagueCup=winner
             field=field.filter(id=>id!==winner)
