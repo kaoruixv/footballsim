@@ -1,5 +1,14 @@
 # Current project status (short handoff)
 
+## 1.4.2 R7 · Profiles and stadiums
+
+- Verified 1.4.1 base `171045909bf6705a86385b3be23e1449a8d35a6f`. Implementation `dd1d46f9388136ea260ea9be57de9328e5892277` on `codex/142-profiles`. Version stays 1.4.1 pending integration. No R2 navigation, simulation, save format or date-verified venue interval changes.
+- Reused the R6 shards, club profile provider, records and squad loaders. National and club squads share player search and expandable source details. Club form links to its results, fixtures expand beyond ten rows, and historical honours stay separate from timeline titles. National travel fits both routes and the stadium, with capped regional zoom.
+- [Coverage](club-data/profiles/coverage.json) and [81 source revisions](docs/r7-sources.md). All 4,152 IDs and previous fields preserved, 47 profiles enriched. Across 822 top-flight clubs, stadium evidence rose from 751 to 794, capacity 723 to 765, city 580 to 608, founding year 399 to 428 and coordinates 13 to 47. Seven published squad lists contain 178 entries visible at the July start only. Seven clubs have selected historical honours. Nineteen Arsenal and Barcelona league results have exact venue evidence, including three Barcelona grounds.
+- Run `python3 scripts/importClubProfiles.py --add-observations` to apply additive [batches](scripts/clubProfileObservations.json) to shipped shards. Repeat run was identical. Rebuilding the original catalogue or removing earlier observations requires the private C0 archives. Undated venue observations do not establish historical assignments. No player joins by name.
+- PASS build, public release check, `clubProfiles.mjs`, `clubUi.mjs`, `clubUiBrowser.mjs` (320/390/1280/1440 px), `profileTravelBrowser.mjs` (static national component rendering in Chromium at 320/390/1280 px) and diff checks. Browser scripts use CHROME_BIN and PLAYWRIGHT_MODULE. Full release and upgrade suites remain for integration.
+- Next research the 28 remaining top-flight stadium gaps, including shared Andorran grounds and flagged Albanian identities. Expand dated venue, squad and honour evidence. GitHub denied branch push access (403 on dry run). No merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.
