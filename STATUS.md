@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.4.2 R1 · Performance optimisation
+
+- `codex/142-performance` from verified 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. Implementation `c9b6d71bad788c9816d881cf3f037f105e13eef2` updates regular league fixtures and standings incrementally, reuses the active worker and sends smaller replies. Full replay still validates saves. The save schema, strict revision checks, historical inputs and Elo policies are unchanged.
+- [Production browser measurements](PERFORMANCE.md#142-r1--explicit-league-play) for both 2026 starts in Club and Club + National. Median click to saved revision was 164.5–222 ms for one fixture and 119–310 ms for a complete ten-game round. All four 1.4.1 fingerprints matched. No new workers during 32 measured actions across four fresh sessions.
+- PASS targeted `npm run build` and `node scripts/<name>.mjs` for `clubActionBench`, `clubFixtureReplay`, `clubEloV8`, `clubScoringSaves`, `clubMatchDynamics`, `clubBrowser` (360/1280 px) and `combinedCalendarBrowser` (320/1280 px).
+- GitHub denied the branch push dry run (HTTP 403). Restore write access before pushing this branch. Full release QA and larger-catalogue timing remain for integration. No merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.

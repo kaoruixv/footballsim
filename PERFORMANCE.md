@@ -30,6 +30,27 @@
 
 Do not claim speedups without comparable measurements. No invented values or thresholds; retain existing release budgets and assertions.
 
+## 1.4.2 R1 · Explicit league play
+
+Compared 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f` with `c9b6d71bad788c9816d881cf3f037f105e13eef2`. Linux Cloud, Node 24.22.3, Vite 6.4.6 production, Playwright 1.62.1 and headless Chromium 156.0.8078.79 at 1280 × 860. Timings are local measurements, sensitive to browser load and storage.
+
+| Start and mode | Action | 1.4.1 ms, median (range) | R1 ms, median (range) | R1 through two animation frames, median ms |
+|---|---|---:|---:|---:|
+| Jan Club | Match | 1777 (1494–1807) | 164.5 (134–268) | 260 |
+| Jan Club | Round | 1550 (1456–2391) | 209 (205–243) | 290 |
+| Jan Club + National | Match | 3874.5 (2939–4194) | 166.5 (125–258) | 345 |
+| Jan Club + National | Round | 3237 (3142–3499) | 147 (135–232) | 255 |
+| Jul Club | Match | 3455.5 (2508–3847) | 166.5 (132–196) | 266 |
+| Jul Club | Round | 3512 (3408–4419) | 119 (119–165) | 239 |
+| Jul Club + National | Match | 5471.5 (4141–7202) | 222 (217–446) | 358.5 |
+| Jul Club + National | Round | 5326 (5168–6172) | 310 (266–326) | 455 |
+
+- Build both revisions separately with `npm ci` and `npm run build`. From R1 with the browser variables in TESTING.md, run `BENCH_DIST=/path/to/1.4.1/dist node scripts/clubActionBench.mjs`, then `node scripts/clubActionBench.mjs`. The July Club baseline above is an isolated repeat with `BENCH_CASE=2026-07-01-club` because an engine probe overlapped the initial July Club run.
+- Each fresh page creates a seed 19 ENG.1 timeline at the first of the month with default levels and 21 linked editions. Play the first remaining round (4 games in January, 10 in July), then three full ten-game rounds on Overview, then four single matches on Matches → Upcoming. Only the last seven actions contribute to the table. The timer runs from the DOM click to the new saved revision with the busy indicator gone. The final column adds two animation frames. Launch, reopen, input device latency and idle restart are outside the samples.
+- On the January Club round, the median from sending work to receiving the result fell from 1468 to 47 ms. The median IndexedDB put-to-completion interval was 20 then 45 ms. The July combined round took 4910 then 104 ms from dispatch to the saving notification. Saving to commit took 94 then 102 ms. Writes remain strict and atomic. UI message delivery can overlap rendering, so these intervals do not isolate CPU time.
+- Eight new workers per scenario became zero during active play. One worker retains a snapshot for up to 60 seconds idle. Closing, a mismatched snapshot, a full national transfer or a failed job discards it. A warm combined fixture uses the committed revision and avoids reading and replaying both worlds. Unchanged editions, national calendar, packs and rosters stay in place. A regular league update sends only changed fixtures, standings and replay metadata. A cold worker still uses the full handoff. No peak or retained heap improvement was measured.
+- All four baseline SHA-256 digests matched for the saved editions, explicit fixture IDs, rating history and kickoff windows (38 explicit games in January and 44 in July). No other competition was played and the date stayed fixed. The R1 browser runner also verifies stale-revision rejection. `node scripts/clubFixtureReplay.mjs` independently validates saves after out-of-order play, advancing the clock and editing. It covers detailed squads, background play and Scotland’s split. Legacy policies, coaching, settings changes, phase boundaries and edits retain full projection. No timing claim for those paths or the entire catalogue.
+
 ## C6 browser QA · 2026-12-25
 
 b9d9a473 → 786b78e6, Node 26.15.0, Vite production, same Mac. Reproduce with npm run build, node scripts/profile.mjs and npm run test:release. Baseline log in work/qa-c66/browser-cqIo4u/performance.log, candidate in work/qa-c66/lazyprofile3 and lazyrelease3.
