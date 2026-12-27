@@ -311,6 +311,14 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     field.splice(0,field.length,...ids.filter(id=>selected.has(id)))
   }
   check(field.length === (ladder ?? playoff), 'Insufficient playoff entrants')
+  if(route.parallelPlayoff){
+    check(playoff===4 && !ladder && !route.challenge,'Invalid parallel promotion playoff')
+    const winners=[0,1].map(i=>cal.tie(e,'promotion-playoff',field[3-i],field[i],date,2,false,
+      'promotion-playoff.'+i,undefined,false,field[i],true)?.winner)
+    if(!winners[0]||!winners[1])return false
+    e.promoted.push(...winners as string[])
+    return true
+  }
   const points = (id: string) => e.table!.find(r => r.club === id)!.points
   let winner: string | undefined
   if (route.automaticGap && points(field[0]) - points(field[1]) > route.automaticGap) winner = field[0]

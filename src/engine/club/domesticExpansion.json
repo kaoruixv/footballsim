@@ -1,5 +1,288 @@
 {
   "2026-01-01": {
+    "BRA.1": {
+      "associationName": "Brazil",
+      "clubs": [
+        {
+          "association": "BRA",
+          "id": "005fdd99270eb9334daf",
+          "name": "Athletico Paranaense"
+        },
+        {
+          "association": "BRA",
+          "id": "0ffb0702749700e8c737",
+          "name": "Palmeiras"
+        },
+        {
+          "association": "BRA",
+          "id": "2799bb1f2cf2af3ab7cc",
+          "name": "Chapecoense (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "3799236a99f62d577798",
+          "name": "Bahia"
+        },
+        {
+          "association": "BRA",
+          "id": "41f22779823ae8a00ccd",
+          "name": "Internacional"
+        },
+        {
+          "association": "BRA",
+          "id": "4c6de2b1fb967609a31d",
+          "name": "Vitória"
+        },
+        {
+          "association": "BRA",
+          "id": "4f6c0bd9b963c90d48ef",
+          "name": "Vasco da Gama"
+        },
+        {
+          "association": "BRA",
+          "id": "501599b15ed4cdfaea6b",
+          "name": "Fluminense"
+        },
+        {
+          "association": "BRA",
+          "id": "555d7bac5435a34066ee",
+          "name": "Santos FC"
+        },
+        {
+          "association": "BRA",
+          "id": "5dc0275f12c641521f26",
+          "name": "São Paulo"
+        },
+        {
+          "association": "BRA",
+          "id": "6b0c551da59ff3433378",
+          "name": "Grêmio"
+        },
+        {
+          "association": "BRA",
+          "id": "77e67fd8a1e9a935ec3c",
+          "name": "Red Bull Bragantino"
+        },
+        {
+          "association": "BRA",
+          "id": "93f7c0c774b097c65c4b",
+          "name": "Corinthians"
+        },
+        {
+          "association": "BRA",
+          "id": "9d6562aa120f4e489dac",
+          "name": "Mirassol"
+        },
+        {
+          "association": "BRA",
+          "id": "9f3264b34bbd88e6c964",
+          "name": "Flamengo"
+        },
+        {
+          "association": "BRA",
+          "id": "9f87e032359055e1cda7",
+          "name": "Cruzeiro"
+        },
+        {
+          "association": "BRA",
+          "id": "c5cb925bcf621668c74f",
+          "name": "Atlético Mineiro"
+        },
+        {
+          "association": "BRA",
+          "id": "cc6e2df5581845414f3d",
+          "name": "Remo (PA)"
+        },
+        {
+          "association": "BRA",
+          "id": "e408a303071293d1d87e",
+          "name": "Botafogo"
+        },
+        {
+          "association": "BRA",
+          "id": "f01e3a0003be54c73e09",
+          "name": "Coritiba (PR)"
+        }
+      ],
+      "code": "BRA.1",
+      "expected": 20,
+      "knownBy": "2025-12-29",
+      "note": "2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-29",
+        "legs": 2,
+        "opens": "01-28",
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "discipline"
+        ],
+        "provisional": true,
+        "size": 20,
+        "twoClubOrder": [
+          "won",
+          "gd",
+          "gf",
+          "headGd"
+        ]
+      },
+      "season": "2026",
+      "sourceCompetition": "bra_seriea",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-b/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026"
+      ],
+      "tier": 1,
+      "title": "Campeonato Brasileiro Série A"
+    },
+    "BRA.2": {
+      "associationName": "Brazil",
+      "clubs": [
+        {
+          "association": "BRA",
+          "id": "0455a37c7de94a3f5623",
+          "name": "Náutico (PE)"
+        },
+        {
+          "association": "BRA",
+          "id": "124075343cec978ae409",
+          "name": "Fortaleza"
+        },
+        {
+          "association": "BRA",
+          "id": "1368d27f32426a69d9dc",
+          "name": "São Bernardo (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "192453eecc90ee8f1193",
+          "name": "Atlético Goianiense (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "194751f7df2efa2fb272",
+          "name": "Goiás (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "300930ba9b21e553b53d",
+          "name": "Operário Ferroviário (PR)"
+        },
+        {
+          "association": "BRA",
+          "id": "374e95399fe836416392",
+          "name": "Criciúma (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "4ce894103fea8bab1778",
+          "name": "Vila Nova (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "54699a97f038c629d4e9",
+          "name": "América Mineiro (MG)"
+        },
+        {
+          "association": "BRA",
+          "id": "5796fb5ce6f07d115419",
+          "name": "Avaí (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "627a252174d15306dcbf",
+          "name": "Sport Recife"
+        },
+        {
+          "association": "BRA",
+          "id": "6540a7b846bcad0e26fd",
+          "name": "Athletic (MG)"
+        },
+        {
+          "association": "BRA",
+          "id": "68b3de940d5969213212",
+          "name": "Novorizontino (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "8dc789b694fd49d84c59",
+          "name": "Ponte Preta (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "9381102dd52447bfcb24",
+          "name": "Juventude"
+        },
+        {
+          "association": "BRA",
+          "id": "9caefd79bff909227a49",
+          "name": "Ceará"
+        },
+        {
+          "association": "BRA",
+          "id": "b9f5a4343e3205d857bb",
+          "name": "Cuiabá (MT)"
+        },
+        {
+          "association": "BRA",
+          "id": "cad8ca1eb8401d8b2ac2",
+          "name": "Londrina (PR)"
+        },
+        {
+          "association": "BRA",
+          "id": "d528c58c360e20c1bab1",
+          "name": "CRB (AL)"
+        },
+        {
+          "association": "BRA",
+          "id": "d6c0aea76b8c18bde712",
+          "name": "Botafogo-SP (SP)"
+        }
+      ],
+      "code": "BRA.2",
+      "expected": 20,
+      "knownBy": "2025-12-29",
+      "note": "2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-14",
+        "legs": 2,
+        "opens": "03-21",
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "discipline"
+        ],
+        "promotion": {
+          "automatic": 2,
+          "higherSeed": "aggregate",
+          "parallelPlayoff": true,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "BRA.1"
+        },
+        "provisional": true,
+        "size": 20,
+        "twoClubOrder": [
+          "won",
+          "gd",
+          "gf",
+          "headGd"
+        ]
+      },
+      "season": "2026",
+      "sourceCompetition": "conmebol_bra2",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026",
+        "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+      ],
+      "tier": 2,
+      "title": "Campeonato Brasileiro Série B"
+    },
     "KSA.1": {
       "associationName": "Saudi Arabia",
       "clubs": [
@@ -237,6 +520,289 @@
     }
   },
   "2026-07-01": {
+    "BRA.1": {
+      "associationName": "Brazil",
+      "clubs": [
+        {
+          "association": "BRA",
+          "id": "005fdd99270eb9334daf",
+          "name": "Athletico Paranaense"
+        },
+        {
+          "association": "BRA",
+          "id": "0ffb0702749700e8c737",
+          "name": "Palmeiras"
+        },
+        {
+          "association": "BRA",
+          "id": "2799bb1f2cf2af3ab7cc",
+          "name": "Chapecoense (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "3799236a99f62d577798",
+          "name": "Bahia"
+        },
+        {
+          "association": "BRA",
+          "id": "41f22779823ae8a00ccd",
+          "name": "Internacional"
+        },
+        {
+          "association": "BRA",
+          "id": "4c6de2b1fb967609a31d",
+          "name": "Vitória"
+        },
+        {
+          "association": "BRA",
+          "id": "4f6c0bd9b963c90d48ef",
+          "name": "Vasco da Gama"
+        },
+        {
+          "association": "BRA",
+          "id": "501599b15ed4cdfaea6b",
+          "name": "Fluminense"
+        },
+        {
+          "association": "BRA",
+          "id": "555d7bac5435a34066ee",
+          "name": "Santos FC"
+        },
+        {
+          "association": "BRA",
+          "id": "5dc0275f12c641521f26",
+          "name": "São Paulo"
+        },
+        {
+          "association": "BRA",
+          "id": "6b0c551da59ff3433378",
+          "name": "Grêmio"
+        },
+        {
+          "association": "BRA",
+          "id": "77e67fd8a1e9a935ec3c",
+          "name": "Red Bull Bragantino"
+        },
+        {
+          "association": "BRA",
+          "id": "93f7c0c774b097c65c4b",
+          "name": "Corinthians"
+        },
+        {
+          "association": "BRA",
+          "id": "9d6562aa120f4e489dac",
+          "name": "Mirassol"
+        },
+        {
+          "association": "BRA",
+          "id": "9f3264b34bbd88e6c964",
+          "name": "Flamengo"
+        },
+        {
+          "association": "BRA",
+          "id": "9f87e032359055e1cda7",
+          "name": "Cruzeiro"
+        },
+        {
+          "association": "BRA",
+          "id": "c5cb925bcf621668c74f",
+          "name": "Atlético Mineiro"
+        },
+        {
+          "association": "BRA",
+          "id": "cc6e2df5581845414f3d",
+          "name": "Remo (PA)"
+        },
+        {
+          "association": "BRA",
+          "id": "e408a303071293d1d87e",
+          "name": "Botafogo"
+        },
+        {
+          "association": "BRA",
+          "id": "f01e3a0003be54c73e09",
+          "name": "Coritiba (PR)"
+        }
+      ],
+      "code": "BRA.1",
+      "expected": 20,
+      "knownBy": "2025-12-29",
+      "note": "2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-29",
+        "legs": 2,
+        "opens": "01-28",
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "discipline"
+        ],
+        "provisional": true,
+        "size": 20,
+        "twoClubOrder": [
+          "won",
+          "gd",
+          "gf",
+          "headGd"
+        ]
+      },
+      "season": "2026",
+      "sourceCompetition": "bra_seriea",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-b/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026"
+      ],
+      "tier": 1,
+      "title": "Campeonato Brasileiro Série A"
+    },
+    "BRA.2": {
+      "associationName": "Brazil",
+      "clubs": [
+        {
+          "association": "BRA",
+          "id": "0455a37c7de94a3f5623",
+          "name": "Náutico (PE)"
+        },
+        {
+          "association": "BRA",
+          "id": "124075343cec978ae409",
+          "name": "Fortaleza"
+        },
+        {
+          "association": "BRA",
+          "id": "1368d27f32426a69d9dc",
+          "name": "São Bernardo (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "192453eecc90ee8f1193",
+          "name": "Atlético Goianiense (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "194751f7df2efa2fb272",
+          "name": "Goiás (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "300930ba9b21e553b53d",
+          "name": "Operário Ferroviário (PR)"
+        },
+        {
+          "association": "BRA",
+          "id": "374e95399fe836416392",
+          "name": "Criciúma (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "4ce894103fea8bab1778",
+          "name": "Vila Nova (GO)"
+        },
+        {
+          "association": "BRA",
+          "id": "54699a97f038c629d4e9",
+          "name": "América Mineiro (MG)"
+        },
+        {
+          "association": "BRA",
+          "id": "5796fb5ce6f07d115419",
+          "name": "Avaí (SC)"
+        },
+        {
+          "association": "BRA",
+          "id": "627a252174d15306dcbf",
+          "name": "Sport Recife"
+        },
+        {
+          "association": "BRA",
+          "id": "6540a7b846bcad0e26fd",
+          "name": "Athletic (MG)"
+        },
+        {
+          "association": "BRA",
+          "id": "68b3de940d5969213212",
+          "name": "Novorizontino (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "8dc789b694fd49d84c59",
+          "name": "Ponte Preta (SP)"
+        },
+        {
+          "association": "BRA",
+          "id": "9381102dd52447bfcb24",
+          "name": "Juventude"
+        },
+        {
+          "association": "BRA",
+          "id": "9caefd79bff909227a49",
+          "name": "Ceará"
+        },
+        {
+          "association": "BRA",
+          "id": "b9f5a4343e3205d857bb",
+          "name": "Cuiabá (MT)"
+        },
+        {
+          "association": "BRA",
+          "id": "cad8ca1eb8401d8b2ac2",
+          "name": "Londrina (PR)"
+        },
+        {
+          "association": "BRA",
+          "id": "d528c58c360e20c1bab1",
+          "name": "CRB (AL)"
+        },
+        {
+          "association": "BRA",
+          "id": "d6c0aea76b8c18bde712",
+          "name": "Botafogo-SP (SP)"
+        }
+      ],
+      "code": "BRA.2",
+      "expected": 20,
+      "knownBy": "2025-12-29",
+      "note": "2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-14",
+        "legs": 2,
+        "opens": "03-21",
+        "order": [
+          "won",
+          "gd",
+          "gf",
+          "discipline"
+        ],
+        "promotion": {
+          "automatic": 2,
+          "higherSeed": "aggregate",
+          "parallelPlayoff": true,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "BRA.1"
+        },
+        "provisional": true,
+        "size": 20,
+        "twoClubOrder": [
+          "won",
+          "gd",
+          "gf",
+          "headGd"
+        ]
+      },
+      "season": "2026",
+      "sourceCompetition": "conmebol_bra2",
+      "sources": [
+        "https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml",
+        "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026",
+        "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+      ],
+      "tier": 2,
+      "title": "Campeonato Brasileiro Série B"
+    },
     "CHN.1": {
       "associationName": "China PR",
       "clubs": [

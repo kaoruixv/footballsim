@@ -33,7 +33,22 @@ def saudi(tier, names, date, sources):
     return {'code':f'KSA.{tier}','title':'Saudi Pro League' if tier==1 else 'Saudi First Division League','associationName':'Saudi Arabia','expected':18,'rule':rule,'knownBy':date,'sources':sources,'reviewedNames':names,
         'note':'Registered league field; opening results unavailable, calendar and tiebreakers projected. Two direct promotions and one playoff winner. Tier 3 regional exchange held pending competition implementation and licence review.'}
 
+BRA_FIELD = 'https://ge.globo.com/pi/futebol/noticia/2025/12/29/brasileirao-veja-os-156-clubes-das-series-a-b-c-e-d-em-2026.ghtml'
+BRA_A = 'https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-campeonato-brasileiro-serie-b/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026'
+BRA_B = 'https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/portuguesa-x-parnahyba/cbf-divulga-documentos-tecnicos-do-brasileirao-da-serie-b-de-2026'
+BRA_B_RULE = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf'
+BRA_TOP = ['Athletico Paranaense','Palmeiras','Chapecoense (SC)','Bahia','Internacional','Vitória','Vasco da Gama','Fluminense','Santos FC','São Paulo','Grêmio','Red Bull Bragantino','Corinthians','Mirassol','Flamengo','Cruzeiro','Atlético Mineiro','Remo (PA)','Botafogo','Coritiba (PR)']
+BRA_SECOND = ['Náutico (PE)','Fortaleza','São Bernardo (SP)','Atlético Goianiense (GO)','Goiás (GO)','Operário Ferroviário (PR)','Criciúma (SC)','Vila Nova (GO)','América Mineiro (MG)','Avaí (SC)','Sport Recife','Athletic (MG)','Novorizontino (SP)','Ponte Preta (SP)','Juventude','Ceará','Cuiabá (MT)','Londrina (PR)','CRB (AL)','Botafogo-SP (SP)']
+
+def brazil(tier):
+    rule = {'calendar':'summer','size':20,'legs':2,'opens':'01-28' if tier==1 else '03-21','closes':'11-29' if tier==1 else '11-14','provisional':True,'order':['won','gd','gf','discipline'],'twoClubOrder':['won','gd','gf','headGd']}
+    if tier==2:
+        rule['promotion']={'to':'BRA.1','automatic':2,'playoff':4,'parallelPlayoff':True,'semiLegs':2,'higherSeed':'aggregate'}
+    return {'code':f'BRA.{tier}','title':f'Campeonato Brasileiro Série {"A" if tier==1 else "B"}','associationName':'Brazil','expected':20,'rule':rule,'knownBy':'2025-12-29','sources':[BRA_FIELD,BRA_A] if tier==1 else [BRA_FIELD,BRA_B,BRA_B_RULE],'reviewedNames':BRA_TOP if tier==1 else BRA_SECOND,
+        'note':'2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.'}
+
 REVIEW = {
+    **{(start, source, '2026', ''):brazil(tier) for start in ('2026-01-01','2026-07-01') for tier, source in [(1,'bra_seriea'),(2,'conmebol_bra2')]},
     ('2026-01-01','ksa_pro','2025/26',''):saudi(1,SAUDI_TOP_JAN,'2025-08-30',[SAUDI_TOP_OPEN,SAUDI_RULES]),
     ('2026-01-01','ksa_t2','2025/26',''):saudi(2,SAUDI_LOWER_JAN,'2025-09-13',[SAUDI_LOWER_OPEN,SAUDI_RULES]),
     ('2026-07-01','ksa_pro','2026/27',''):saudi(1,SAUDI_TOP_JUL,'2026-05-23',[SAUDI_TOP_OPEN,SAUDI_LOWER_FINAL,SAUDI_RULES,'https://saff.com.sa/en/teams.php?id=1&season=26','https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League']),
