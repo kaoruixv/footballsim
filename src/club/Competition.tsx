@@ -3,6 +3,7 @@ import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {ROW_STYLE} from '../components/GroupStandingsCard'
 import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
+import {CompetitionPins} from './CompetitionPins'
 import {ClubRecord} from './profiles/ClubRecord'
 import {ClubLink,ClubProfileProvider} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
@@ -85,20 +86,22 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={combined?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
   const hubView=!['Timeline','National','FullNational','Rankings','Settings'].includes(tab);
   return <fieldset disabled={busy} className={"club-shell min-w-0"+(fullNational?" club-shell-embedded":"")}>
-    <nav className="club-nav" aria-label="Club navigation">
-      <div className="club-nav-heading">CLUB FOOTBALL</div>
-      <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/><span>Club competitions</span></button>
-      {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/><span>Season timeline</span></button>}
-      {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/><span>National competitions</span></button>}
-      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/><span>National calendar</span></button>}
-      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/><span>UEFA coefficients</span></button>
-      <div className="club-nav-heading">RECORDS & RULES</div>
-      <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/><span>Archive & trophies</span></button>
-      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/><span>Settings</span></button>
-      <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/><span>Competition Workshop</span></button>
-    </nav>
+    <aside className="side-rail club-rail" data-open="true"><nav className="club-nav" aria-label="Club navigation">
+      <small>Competition</small>
+      <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/>Club competitions</button>
+      {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/>Season timeline</button>}
+      {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/>National competitions</button>}
+      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/>National calendar</button>}
+      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/>UEFA coefficients</button>
+      <small>Records & rules</small>
+      <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/>Archive & trophies</button>
+      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/>Settings</button>
+      <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/>Competition Workshop</button>
+    </nav></aside>
     <div className="club-main grid min-w-0 gap-3">
-    <div className="timeline-tools flex flex-wrap items-center gap-2">
+    <header className="command-bar club-command">
+      <div className="page-name"><p title={t.name}>{t.name} · {combined?'Club + National':'Club football'}</p><h1 tabIndex={-1}>{tab==='History'?'Archive & trophies':hubView?'Club competitions':inTimeline?'Season timeline':nationalView?'National calendar':fullNational?'National competitions':tab==='Rankings'?'UEFA coefficients':'Settings'}</h1></div>
+      <div className="timeline-tools flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>{combined?'Shared timelines':'Club timelines'}</button>
       <details className="fm-disclosure">
         <summary>Switch mode</summary>
@@ -112,17 +115,17 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
           <button className="fm-btn" disabled={!branchName.trim()}><GitBranch size={16}/>Save as new timeline</button>
         </form>
       </details>}
-    </div>
-    <div className="fm-panel calendar-head club-heading flex flex-wrap items-center justify-between gap-3">
+      </div>
+    <div className="club-session-context">
       <div className="min-w-0">
-        <span aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
-        <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
+        <span aria-live="polite" className="text-xs font-bold text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
         {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
       </div>
       {!simulation&&(packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>)}
     </div>
+    </header>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression, including lower-tier club pools.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
@@ -133,7 +136,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
-      {hubView&&<div className="club-shortcuts">{packs.slice(0,6).map(p=><button className="fm-btn" key={p.competition} aria-pressed={code===p.competition} onClick={()=>navigate('Overview',p.competition)}>{p.title}</button>)}</div>}
+      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} open={c=>navigate('Overview',c)}/>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
       <CompetitionLogo code={code} size={32}/>
       <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}
@@ -148,20 +151,21 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
         </button>)}
       </nav>}
       {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
-      {!inTimeline&&<nav className="mode-switch club-view-tabs" aria-label="Competition views">
-        {tabs.map(name=><button key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
-      </nav>}
+
     </div>}
     {inTimeline&&simulation&&fixtures?<SeasonTimeline state={simulation.state} fixtures={fixtures} selected={code} combined={combined}
       scope={scope} setScope={setScope} query={query} setQuery={setQuery} limit={limit} setLimit={setLimit}
       open={f=>navigate(f.national?'National':'Matches',f.national?code:f.competition,f)}/>:
     <section className="fm-panel" key={code}>
-      <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
+      <div className="cup-header club-cup-header flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
           <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
+      <nav className="club-view-tabs" aria-label="Competition views">
+        {tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
+      </nav>
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>

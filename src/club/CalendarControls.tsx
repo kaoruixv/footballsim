@@ -75,13 +75,15 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
     if(to>date&&to<=lastCombinedDate)act({type:'advance',through:day(to,-1)})
   }
   const allowed=validDate(target)&&target>date&&target<=lastCombinedDate
-  return <section className="fm-panel club-clock" aria-label="Advance timeline">
+  return <section className="club-clock" aria-label="Advance timeline">
     <div className="club-clock-primary">
-      <button className="fm-btn fm-btn-primary" disabled={!first||first.date>=lastCombinedDate}
-        onClick={()=>first&&advance(day(first.date,1))}><Play size={14}/>Play next matchday{first&&' · '+readable(first.date)}</button>
+      <span className="club-clock-label">Shared calendar</span>
+      <button className="fm-btn" disabled={!first||first.date>=lastCombinedDate}
+        onClick={()=>first&&advance(day(first.date,1))}><Play size={14}/>Play next matchday</button>
       <button className="fm-btn" disabled={!rollover||!seasonBoundary||seasonBoundary<=date||seasonBoundary>lastCombinedDate} onClick={rollover}>+1 Season</button>
       <details className="fm-disclosure club-advance-options">
-        <summary>Simulate / advance <ChevronDown size={14}/></summary>
+        <summary>More calendar actions <ChevronDown size={14}/></summary>
+        <p className="mt-2 text-xs text-muted">Calendar actions advance all competitions together. Play includes the day shown; advance stops before kickoff. {seasonBoundary&&<>+1 Season advances {combined?'clubs and national teams':'all clubs'} to {readable(seasonBoundary)}.</>}</p>
         <div className="flex flex-wrap items-center gap-2 pt-2">
           {[1,7,30].map(n=><button key={n} className="fm-btn" disabled={day(date,n)>lastCombinedDate}
             onClick={()=>advance(day(date,n))}>Play {n} {n===1?'day':'days'}</button>)}
@@ -96,6 +98,6 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
         </form>
       </details>
     </div>
-    <p className="text-xs text-muted">{first&&<strong>Next match · {readable(first.date)} · {first.title}. </strong>}These calendar controls advance all competitions together. Use Matches to play one competition independently. Play includes the day shown. Advance stops before kickoff. {seasonBoundary&&<>+1 Season advances {combined?'clubs and national teams':'all clubs'} to {readable(seasonBoundary)}.</>}</p>
+    <p className="text-xs text-muted">{first&&<>Next · {readable(first.date)} · {first.title}. </>}Use Matches for independent simulation.</p>
   </section>
 }

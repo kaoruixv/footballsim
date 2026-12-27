@@ -22,6 +22,7 @@ export function formatVersionBadge(version: string): string {
 export const UPDATE_LOGS: UpdateLogEntry[] = [
   {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Unified club match controls and competition views',highlights:[
     {tag:'UI',text:'Open the full match centre directly from club results and score editing. Watch Match and Sim Match are available on upcoming fixtures.'},
+    {tag:'UI',text:'Club mode uses the national-mode navigation and tournament styling, a compact shared calendar, and customizable pinned competitions saved per timeline.'},
     {tag:'UI',text:'Sort data tables by columns in either direction without changing official standings. Club knockout draws are grouped by stage, with a round selector and linked legs.'},
     {tag:'UI',text:'Travel maps automatically frame the match region and team journeys.'},
     {tag:'DATA',text:'Additional sourced club stadium and capacity observations, kept separate from confirmed match venues.'},

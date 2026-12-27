@@ -12,6 +12,17 @@ try{
  const {create,change,validate}=await server.ssrLoadModule('/src/club/saves.ts');
  const {view}=await server.ssrLoadModule('/src/club/bridge.ts');
  const {Competition,Matches}=await server.ssrLoadModule('/src/club/Competition.tsx');
+ const {decodePins,movePin}=await server.ssrLoadModule('/src/club/CompetitionPins.tsx')
+ assert.deepEqual(decodePins(null,['ENG.1']),['ENG.1'])
+ assert.deepEqual(decodePins('[]',['ENG.1']),[])
+ assert.deepEqual(decodePins('["ENG.2","ENG.1","ENG.2"]',[]),['ENG.2','ENG.1'])
+ assert.deepEqual(decodePins('invalid',['ENG.1']),['ENG.1'])
+ assert.deepEqual(decodePins('[null]',['ENG.1']),['ENG.1'])
+ const pins=['a','b','c','d','e','f','g','h']
+ assert.deepEqual(movePin(pins,'g',-1),['a','b','c','d','e','g','f','h'])
+ assert.deepEqual(movePin(pins,'a',-1),pins)
+ assert.deepEqual(movePin(pins,'h',1),pins)
+
  const element=(C,props)=>renderToStaticMarkup(React.createElement(C,props));
  const pack=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-01-01/core/ENG.1.json',import.meta.url)));
  const timeline=create('UI QA','2026-01-01',[pack],{'ENG.1':'background'},42,'half-year-v1');
@@ -49,7 +60,7 @@ try{
  }
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
- for(const label of ['Club competitions','UEFA coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ for(const label of ['Club competitions','UEFA coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop','Pinned competitions','Manage pins','Unpin current competition','command-bar','side-rail'])assert(html.includes(label),label);
  const {ClubSettings}=await server.ssrLoadModule('/src/club/ClubSettings.tsx');
  const settingsHtml=element(ClubSettings,{timeline,fork(){},change(){}});
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
