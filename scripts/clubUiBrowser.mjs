@@ -100,7 +100,17 @@ try{
    }
    await centre.getByRole('button',{name:'Close match centre'}).click();
    await p.locator('.club-advance-options summary').click();
-   await p.getByLabel('Advance to date',{exact:true}).waitFor();await fits();
+   const target=p.getByLabel('Advance to date',{exact:true})
+   await target.fill('2026-01-03');await fits()
+   await click('Advance calendar')
+   await p.getByText('Saved · Revision 6',{exact:true}).waitFor()
+   const clock=p.locator('.club-clock time')
+   assert.equal(await clock.getAttribute('datetime'),'2026-01-03')
+   assert(await p.getByRole('button',{name:'Advance calendar',exact:true}).isDisabled())
+   await click('Play through date')
+   await p.getByText('Saved · Revision 7',{exact:true}).waitFor()
+   assert.equal(await clock.getAttribute('datetime'),'2026-01-04')
+   await fits()
    assert.deepEqual(errors,[]);
    console.log(width+'px · club shell, form, crests, match centre, edit, rankings, settings, schedule and playback passed');
   }finally{await context.close()}

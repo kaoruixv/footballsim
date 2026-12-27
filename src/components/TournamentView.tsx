@@ -16,8 +16,7 @@ import {leagueCutoff} from '../engine/fixedLeague';
 import {planChange} from '../engine/matchChanges';
 import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
-import {MatchGoals} from './MatchGoals';
-import {MatchNumbers,MatchFeed} from './MatchPlayback';
+import {MatchReport} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
@@ -5156,16 +5155,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
-              <MatchGoals match={liveEditingMatch}/>
-
-              {liveEditingMatch.played && <details className="rounded-md border border-line bg-inset p-3 text-xs">
-                <summary className="cursor-pointer font-bold">Match events</summary>
-                <div className="mt-2 max-h-64 overflow-auto">
-                  <MatchFeed match={liveEditingMatch} nations={nations} year={liveEditingMatch.matchYear??t.year}/>
-                </div>
-              </details>}
-              {liveEditingMatch.played && liveEditingMatch.stats &&
-                <MatchNumbers match={liveEditingMatch} nations={nations}/>}
+              <MatchReport match={liveEditingMatch} nations={nations} year={liveEditingMatch.matchYear??t.year}/>
 
               {(rankingKicks?.pools??liveEditingMatch.shootoutPools)?.map(pool=>{
                 const name=(id:string)=>liveEditingMatch.stats?.lineups?.[pool.teamId]?.find(a=>a.playerId===id)?.name??id;

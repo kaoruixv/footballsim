@@ -82,6 +82,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const linked=useMemo(()=>simulation?[]:Object.keys((t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start)),[simulation,t.settings,t.start]);
   const nextFixture=fixtures?.nextClub;
   const nextRound=useMemo(()=>simulation?competitionProgress(currentEdition(simulation.state,code)).rounds[0]:undefined,[simulation,code]);
+  const version=(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion;
   const combined=!!t.combinedStart||!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={combined?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
   const hubView=!['Timeline','National','FullNational','Rankings','Settings'].includes(tab);
@@ -136,7 +137,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
-      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} open={c=>navigate('Overview',c)}/>}
+      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} open={c=>navigate(tab,c)}/>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
       <CompetitionLogo code={code} size={32}/>
       <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}
@@ -175,8 +176,10 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
       {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
-      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}
+        editor={simulation&&level==='detailed'?club=><ClubEditor key={club.id} index={evidenceIndex(pack,packs)}
+          club={club} db={db} state={simulation.state} pack={pack} settings={t.settings} act={act} version={version}/>:undefined}/>}
+      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={version}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>}
@@ -349,7 +352,7 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
   </div>)}</>;
 }
 
-export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
+export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor}:{editor?:(club:Club)=>React.ReactNode;state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
   const [openingMode,setOpeningMode]=useState<'report'|'edit'|'watch'>('report');
   const openMatch=(id:string,mode:'report'|'edit'|'watch'='report')=>{setOpeningMode(mode);setSelectedMatch(id)};
@@ -400,7 +403,7 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
       const blocked=!!f.firstLeg&&!legs.get(f.firstLeg)?.score;
-      return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
+      return <ClubMatchCentre editor={editor} key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
         initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} blocked={blocked}
         edit={act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable)?score=>act({type:'edit',competition:e.competition,match:f.id,score}):undefined}
         regenerate={act&&state&&f.score&&f.counts&&!f.historicalUnknown&&f.source!=='historical'&&f.date&&f.date>=(state.options.historicalCutoff??state.start)?

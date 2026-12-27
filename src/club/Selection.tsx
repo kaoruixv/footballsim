@@ -1,3 +1,4 @@
+import {LeaguePresets} from './LeaguePresets'
 import {useEffect, useMemo, useState} from 'react';
 import {Plus, X, Check, Search, SlidersHorizontal, ArrowRight, ChevronDown} from 'lucide-react';
 import {catalogueForDate, lastCombinedDate, starts, type Catalogue, type Entry, type Level, type Settings, type Start} from './contract';
@@ -125,6 +126,8 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   },[selected,settings,anchor])
   const defaultName=combined?'Club + National · '+date:'Clubs · '+label(anchor);
   function inGroup(prefix:string,code:string,tier:number|null) {
+    if(prefix==='playable')return true;
+    if(prefix==='pyramids')return tier!==null&&tier>0&&major.has(code.split('.')[0]+'.1');
     if(prefix==='first')return tier===1;
     return prefix==='major'?major.has(code):code.startsWith(prefix+'.');
   }
@@ -183,7 +186,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   },[visible,associations,settings]);
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
   const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
-  const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle']];
+  const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle'],['pyramids','Big five pyramids'],['playable','All playable']];
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
   const reset=()=>{setQuery('');setHost('');setFilter('all')};
   useEffect(()=>setExpanded({}),[search,host,filter,anchor]);
@@ -284,7 +287,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           </div>
           {!search&&filter==='all'&&<div className="competition-presets" role="group" aria-label="Quick selections">
             {groups.filter(([code])=>!host||code===host).map(([code,title])=><button type="button" key={code} className="fm-btn"
-              title={code==='first'?'Add playable top divisions':code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
+              title={code==='playable'?'Add all playable leagues and cups':code==='pyramids'?'Add playable league tiers in England, Spain, Germany, Italy and France':code==='first'?'Add playable top divisions':code==='major'?'Top divisions in England, Spain, Germany, Italy and France':'Add playable competitions in '+title}
               disabled={!entries.some(e=>e.playable&&!settings[e.competition]&&inGroup(code,e.competition,e.tier))}
               onClick={()=>addGroup(code)}><Plus size={14}/>{title}</button>)}
           </div>}
@@ -332,6 +335,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <h2 id="selection-review" aria-live="polite" tabIndex={-1} className="font-bold">Selected competitions · {selected.length}</h2>
           {!!selected.length&&<button type="button" className="text-xs text-accent-ink" onClick={()=>setSettings({})}>Clear all</button>}
         </div>
+        <LeaguePresets key={anchor} anchor={anchor} settings={settings} codes={entries.map(e=>e.competition)} apply={setSettings}/>
         {!selected.length&&<p className="text-sm text-muted">Tap a competition or add a group of leagues to get started.</p>}
         {!!selected.length&&<>
           <div className="selection-list">

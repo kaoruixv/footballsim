@@ -94,6 +94,7 @@ try {
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
       await page.getByText('Club data snapshot · 1 July 2026 · Verified history only',{exact:true}).waitFor();
       await page.locator('.schedule-row .club-crest img').first().waitFor();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Calendar controls exceed the viewport')
       await click('Settings');
       await page.getByRole('heading',{name:'Simulation settings'}).waitFor();
       await page.getByLabel('Search simulation settings').fill('Premier League');

@@ -150,7 +150,8 @@ try {
     await p.getByText('Branch timeline',{exact:true}).click();
     await p.getByLabel('Branch name').fill('Alternative');
     await click('Save as new timeline');
-    await p.getByRole('heading',{name:'Alternative'}).waitFor();
+    await p.locator('.club-command').getByText('Alternative · Club football',{exact:true}).waitFor();
+    await p.getByText('Started 1 January 2026 · Branched at save 4',{exact:true}).waitFor();
     const startTime=Date.now();
     await click('Start simulation');
     // Cold pack downloads and IndexedDB transactions need a bounded but

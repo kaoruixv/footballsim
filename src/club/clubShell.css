@@ -111,3 +111,15 @@
 
 .club-national-exit{position:sticky;top:0;z-index:11;background:var(--color-surface);padding:8px;border:1px solid var(--color-line);border-radius:8px}
 @media(max-width:680px){.club-shell-embedded .club-rail{z-index:2}.club-shell-embedded .club-embedded-national .side-rail{position:relative!important;bottom:auto!important;inset-inline:auto!important}.club-national-exit .fm-btn{width:100%;min-height:44px}}
+
+@media(max-width:680px){
+ .club-shell .club-rail[data-open=true] .club-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .club-shell .club-rail .club-nav button{white-space:normal;min-height:44px;line-height:1.25;padding:6px;gap:5px}
+ .club-clock .fm-btn,.club-shortcuts .fm-btn,.club-picker button.fm-btn,.club-match-actions .fm-btn{min-height:44px}
+ .club-clock-primary>.fm-btn{flex:1 1 auto}
+ .club-advance-options{flex:1 1 175px}
+ .club-advance-options form>*{flex:1 1 100%;min-width:0}
+ .club-advance-options input{width:100%;min-width:0}
+ .club-match-actions{max-height:28dvh;overflow:auto;padding:6px;gap:4px}
+ .club-match-actions .fm-btn{flex:1 1 110px;padding:6px;font-size:12px}
+}

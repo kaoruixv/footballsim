@@ -75,9 +75,10 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
     if(to>date&&to<=lastCombinedDate)act({type:'advance',through:day(to,-1)})
   }
   const allowed=validDate(target)&&target>date&&target<=lastCombinedDate
+  const canPlay=validDate(target)&&target>=date&&target<lastCombinedDate
   return <section className="club-clock" aria-label="Advance timeline">
     <div className="club-clock-primary">
-      <span className="club-clock-label">Shared calendar</span>
+      <span className="club-clock-label">Shared calendar · <time dateTime={date}>{readable(date)}</time></span>
       <button className="fm-btn" disabled={!first||first.date>=lastCombinedDate}
         onClick={()=>first&&advance(day(first.date,1))}><Play size={14}/>Play next matchday</button>
       <button className="fm-btn" disabled={!rollover||!seasonBoundary||seasonBoundary<=date||seasonBoundary>lastCombinedDate} onClick={rollover}>+1 Season</button>
@@ -85,6 +86,7 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
         <summary>More calendar actions <ChevronDown size={14}/></summary>
         <p className="mt-2 text-xs text-muted">Calendar actions advance all competitions together. Play includes the day shown; advance stops before kickoff. {seasonBoundary&&<>+1 Season advances {combined?'clubs and national teams':'all clubs'} to {readable(seasonBoundary)}.</>}</p>
         <div className="flex flex-wrap items-center gap-2 pt-2">
+          {first&&first.date>date&&<button className="fm-btn" onClick={()=>advance(first.date)}>Stop before matchday · {readable(first.date)}</button>}
           {[1,7,30].map(n=><button key={n} className="fm-btn" disabled={day(date,n)>lastCombinedDate}
             onClick={()=>advance(day(date,n))}>Play {n} {n===1?'day':'days'}</button>)}
           {state.options.eloPolicy&&<button className="fm-btn" disabled={next>lastCombinedDate} onClick={()=>advance(next)}>Advance to next half-season</button>}
@@ -92,9 +94,14 @@ export function CalendarControls({state,first,act,rollover,combined,seasonBounda
         </div>
         <form className="mt-2 flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(allowed)advance(target)}}>
           <label className="flex flex-wrap items-center gap-2 text-xs font-semibold">Advance to date
-            <input className="fm-control" type="date" min={day(date,1)} max={lastCombinedDate} value={target} required onChange={e=>setTarget(e.target.value)}/>
+            <input className="fm-control" type="date" min={date} max={lastCombinedDate} value={target} required onChange={e=>setTarget(e.target.value)}/>
           </label>
           <button className="fm-btn" disabled={!allowed}>Advance calendar</button>
+          <button type="button" className="fm-btn" disabled={!canPlay} onClick={()=>advance(day(target,1))}>Play through date</button>
+          {(allowed||canPlay)&&<p className="w-full text-xs text-muted" role="status">
+            {allowed&&<>Advance stops before kickoff on {readable(target)}. </>}
+            {canPlay&&<>Play through includes all fixtures up to and including {readable(target)}.</>}
+          </p>}
         </form>
       </details>
     </div>

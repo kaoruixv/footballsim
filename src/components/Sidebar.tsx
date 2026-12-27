@@ -1,3 +1,4 @@
+import {QuickGuide} from './QuickGuide'
 import {Brand} from './Brand';
 import {Menu,X} from 'lucide-react';
 import React from 'react';
@@ -120,6 +121,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           window.scrollTo(0,0);
         }}>{item.icon}{item.label}{item.badge&&<span>{item.badge}</span>}</button>
       </React.Fragment>)}
+      <QuickGuide rail/>
       {onOpenUpdateLogs&&<button className="updates-link" onClick={onOpenUpdateLogs}>
         <Sparkles size={16}/>Update Logs{hasUnreadUpdates&&<span>New</span>}
       </button>}
