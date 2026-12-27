@@ -1,0 +1,62 @@
+{
+  "2026-01-01": {
+    "counts": {
+      "bridge": 22,
+      "dated": 57,
+      "locked": 4152,
+      "previous": 192,
+      "registry": 223,
+      "staged": 12274,
+      "withheld": 16
+    },
+    "includingPlayoffs": 16500,
+    "medianGap": 114,
+    "members": 16498
+  },
+  "2026-07-01": {
+    "counts": {
+      "bridge": 22,
+      "dated": 92,
+      "locked": 4152,
+      "previous": 155,
+      "registry": 224,
+      "staged": 12051,
+      "withheld": 13
+    },
+    "includingPlayoffs": 16017,
+    "medianGap": 114,
+    "members": 16015
+  },
+  "holdout": {
+    "2024": {
+      "bias": 0.16574038542461486,
+      "equal_strength_mse": 0.17589877316111413,
+      "log_loss": 0.6166581368505077,
+      "mse": 0.16230957219300027,
+      "n": 5
+    },
+    "2025": {
+      "bias": 0.10499851516831615,
+      "equal_strength_mse": 0.18229166666666666,
+      "log_loss": 0.6714722575372256,
+      "mse": 0.17156639970429952,
+      "n": 48
+    }
+  },
+  "sha256": {
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "712d55ece2a76b620c13c59787718810720fb92b61b72aa9a467c6b9afeac204",
+    "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
+    "research/afc-east/region.json": "354549f3d36ed54f86afa115c1b4bb8d435111c0b100d6b4d2bb6c4c07bb80f5",
+    "research/afc-west/regional.json": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",
+    "research/caf/caf.json": "b832e6f6b717a3e74392e1f32700893211aa0573255a1699138fcf5b61565be3",
+    "research/conmebol/archive.json": "3cea33e8e26b71f848aa3a0ad8ebcebf9242921d3ed2a46b47b2d37024e680f4",
+    "research/db150/FootballSim-1.5.0.sqlite": "b0970d87f7ad98e318380c04afe6d503026e4864ffde8307945e21d9934aa18a",
+    "research/db150/revisions.txt": "885122a16922dd71772f158aa544b6e1b63ff41df91b3e34c27b49953511cbbb",
+    "research/global-clubs/ofc/delta.json": "ea7bbdaa3fca9d2d0afff43375d1e255ce76a58bd997ebb612061666d2495976",
+    "research/uefa-east/members.jsonl": "c028c140b5fe2012373dc80937a793dc631ad7235ae7eec57fc4a8412303696b",
+    "research/west/west.json": "79a7ed125de81713fa2a796b9d459a729d0941b3698d470f3003049c787436cc",
+    "src/engine/club/eloRatingsV8.json": "cd3eac4f4193de237763d6ec611b72c836d849cbae6822b7b2c246eedb7c95dc",
+    "src/engine/club/global/database.json": "5af9c9def5b5e7fe76931d6dd7f25f3f6b9064fc4a2f89813e92b95961e434d2",
+    "src/engine/club/reserveIdentities.json": "4783c3b0dd2db498cd9cf68af2ccd7079fab4cb98bb7ca9e3a918ea9e5e572c0"
+  }
+}

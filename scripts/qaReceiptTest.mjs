@@ -30,7 +30,7 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,69);
+  assert.equal(Object.keys(receipt.checks).length,71);
   const scripts=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts;
   const international=scripts['test:international:browser'].split(' && ');
   for(const duplicate of ['test:5c:public','test:worker'])

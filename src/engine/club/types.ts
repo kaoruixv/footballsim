@@ -4,6 +4,8 @@ export type Club = {
   id: string; name: string; association: string; elo: number | null
   eloDate?: string; eloSource?: 'clubelo_previous_close' | 'archive_snapshot'; eloMarker?: string
   estimate?: number; placeholder?: boolean; simulationElo?:number
+  // Future regional packs may supply an approved peer estimate via estimate.
+  expansionPrior?: 'peer-v1'
   globalRating?: {status:'estimated';model:'participation-prior-v1';asOf:Start;confidence:'low';sourceIds:string[]}
 }
 export type Score = { hg: number; ag: number; regulation?: [number, number]; kicks?: [number, number] }

@@ -1,4 +1,4 @@
-import {openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
+import {expansionClub,openingRatingSettlement,ratingSwing,usesCalibratedElo} from './eloCalibration'
 import type {Club, Inputs, State, RatingSettlement} from './types'
 import {strength,playMatch,check,homeEdge} from './match'
 
@@ -56,6 +56,16 @@ export function settleRatings(state:State):RatingSettlement[] {
       if(e.competition.startsWith('UEFA.'))european?.add(f)
     }
   }
+  // Keep the V9 transfer and elite damping. Expansion participants settle
+  // only the paired transfer, including during moves through inactive pools.
+  const expansion=new Set<string>()
+  if(balanced){
+    const register=(c:Club)=>{
+      if(expansionClub(c,state.start))expansion.add(c.id)
+    }
+    for(const p of state.packs)for(const c of Object.values(p.clubs))register(c)
+    for(const c of state.options.reserve??[])register(c)
+  }
   const current=new Map(bases)
   const result:RatingSettlement[]=v2?[openingRatingSettlement(state)]:[]
   for(const [id,c] of Object.entries(result[0]?.changes??{}))current.set(id,c.after)
@@ -82,7 +92,7 @@ export function settleRatings(state:State):RatingSettlement[] {
       // Club elite gains are damped, not suppressed; both sides share the transfer.
       const factor=v2?Math.max(.65,1-Math.max(0,winner-1930)/600):1
       const change=Math.round(raw*factor)
-      const bonus=isEurope?Math.round(Math.abs(change)*.15):0
+      const bonus=isEurope&&!expansion.has(change>0?f.home:f.away)?Math.round(Math.abs(change)*.15):0
       record(f.home,change+(change>0?bonus:0),residual)
       record(f.away,-change+(change<0?bonus:0),-residual)
     }
@@ -107,7 +117,9 @@ export function settleRatings(state:State):RatingSettlement[] {
       const {delta,played,residual}=totals.get(id)??{delta:0,played:0,residual:0}
       const before=current.get(id)!
       let after=before+delta/100
-      if(v2){
+      // No performance signal exists while a feeder is dormant. The
+      // pre-V9 anchor and pull must still replay exactly for old saves.
+      if(v2&&!(balanced&&(!played||expansion.has(id)))){
         const base=bases.get(id)??before
         const gap=base-after
         // Very weak long-term anchor, beyond a 100-point freedom band.
