@@ -979,6 +979,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
     const canSkipQualifying = curatedQual && curatedFinals && activeDrawMode === 'HISTORICAL_DRAW';
     const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(canSkipQualifying && skipHistoricalYear === state.currentYear);
+    const fixedWcHosts = selectedComp==='WORLD_CUP' && useQualsNow && awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length===3;
     const fixedAfconHosts = selectedComp==='AFCON' && state.currentYear===2027 &&
       (awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length>0 ||
       useQualsNow && (activeDrawMode==='HISTORICAL_DRAW'||activeDrawMode==='HISTORICAL_POTS'));
@@ -1364,8 +1365,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </span>
             </div>
 
-            {fixedAfconHosts && <p className="text-sm">Recorded hosts · Kenya, Tanzania and Uganda. Host selection is independent of the qualifying draw.</p>}
-            {!fixedAfconHosts && !earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
+            {(fixedAfconHosts || fixedWcHosts) && <p className="text-sm">Recorded hosts · {histHostIds.map(id=>nations[id]?.name).join(', ')}. Host selection is independent of the qualifying draw.</p>}
+            {!fixedAfconHosts && !fixedWcHosts && !earlyCup && !choose1930 && !chooseEdition && <div className="fm-card rounded-md p-3.5">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Vote className="h-4 w-4 text-accent-ink" />
@@ -1917,10 +1918,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         : manualSize;
                   onStartTournament(
                     selectedComp,
-                    fixedAfconHosts ? curatedQual?.hostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
+                    (fixedAfconHosts || fixedWcHosts) ? histHostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
                     launchSize,
                     useQualsNow,
-                    fixedAfconHosts ? undefined : inlineVote ?? undefined,
+                    (fixedAfconHosts || fixedWcHosts) ? undefined : inlineVote ?? undefined,
                     activeDrawMode,
                     activeGuestIds.length > 0 ? activeGuestIds : undefined
                   );
@@ -1951,10 +1952,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         : manualSize;
                   onInstantTournament(
                     selectedComp,
-                    fixedAfconHosts ? curatedQual?.hostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
+                    (fixedAfconHosts || fixedWcHosts) ? histHostIds : selectedHosts.length > 0 ? selectedHosts : undefined,
                     launchSize,
                     useQualsNow,
-                    fixedAfconHosts ? undefined : inlineVote ?? undefined,
+                    (fixedAfconHosts || fixedWcHosts) ? undefined : inlineVote ?? undefined,
                     activeDrawMode,
                     activeGuestIds.length > 0 ? activeGuestIds : undefined
                   );

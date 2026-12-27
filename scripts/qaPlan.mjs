@@ -13,6 +13,7 @@ export const plan = [
   ["r5-real-rollover", "node", "scripts/clubR5DefaultReadiness.mjs"],
   ["fixture-replay", "node", "scripts/clubFixtureReplay.mjs"],
   ["venue-replay", "node", "scripts/venueReplay.mjs"],
+  ["world-cup-qualification", "node", "scripts/worldCupQualification.mjs"],
   ["profile-travel-browser", "node", "scripts/profileTravelBrowser.mjs"],
   ["global-clubs", "node", "scripts/globalClubs.mjs"],
   ["global-club-integration", "node", "scripts/globalClubIntegration.mjs"],

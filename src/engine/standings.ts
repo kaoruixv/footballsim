@@ -75,7 +75,7 @@ export function rankGroup(rows:Row[],group:Group,year:number,type:CompetitionTyp
     r.drawLot=group.drawLots?.[r.nationId]??stableLot(r.nationId);
     if(useConduct) r.penaltyPoints=conduct(group,r.nationId,euro||unl);
     if(auto&&euro&&year>=2016) r.comparisonWins=r.won;
-    if(useConduct&&!(world&&year<2026)) r.rankSeed=group.ranking?.[r.nationId];
+    if(useConduct&&!(world&&year<2026)||auto&&world&&qual&&year===2030&&group.rankLabel==='Simulated FIFA ranking') r.rankSeed=group.ranking?.[r.nationId];
   }
   const overall:Criterion[]=[
     average?['Goal average',compareRatios]:['Goal difference',(a,b)=>b.gd-a.gd],

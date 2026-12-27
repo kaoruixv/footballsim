@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.4.2';
+export const CURRENT_APP_VERSION = '1.4.3';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Integrated club simulation and interface updates',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'World Cup qualification and international venues',highlights:[
+    {tag:'FIX',text:'Random 2026 qualifying draws retain the already awarded co-hosts and their confederation allocations.'},
+    {tag:'ENGINE',text:'2030 uses the approved six automatic qualifiers, direct berths and eight-team inter-confederation playoff. Regional pathways remain provisional.'},
+    {tag:'DATA',text:'Published national fixture venues take priority; unconfirmed home fixtures use local grounds where available.'},
+  ]},
+  {version:'1.4.2',date:'Dec 2026',title:'Integrated club simulation and interface updates',highlights:[
     {tag:'UI',text:'Open the full match centre directly from club results and score editing. Watch Match and Sim Match are available on upcoming fixtures.'},
     {tag:'UI',text:'Club mode uses the national-mode navigation and tournament styling, a compact shared calendar, and customizable pinned competitions saved per timeline.'},
     {tag:'UI',text:'Sort data tables by columns in either direction without changing official standings. Club knockout draws are grouped by stage, with a round selector and linked legs.'},

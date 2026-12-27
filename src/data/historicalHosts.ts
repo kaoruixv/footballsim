@@ -372,6 +372,10 @@ export function getHistoricalHostId(
 // https://www.cafonline.com/en/news/tanzania-uganda-kenya-to-host-2027-totalenergies-caf-africa-cup-of-nations/
 export function awardedHostIds(competition: CompetitionType, year: number,
   startYear: number | undefined, nations: Record<string, { active: boolean }>): string[] {
+  if (competition === 'WORLD_CUP' && year === 2026 && (startYear ?? 2026) >= 2019) {
+    const ids = getHistoricalHostIds(competition, year, nations);
+    return ids.length === 3 ? ids : [];
+  }
   if (competition !== 'AFCON' || year !== 2027 || (startYear ?? 0) < 2024) return [];
   const ids = getHistoricalHostIds(competition, year, nations);
   return ids.length === 3 ? ids : [];

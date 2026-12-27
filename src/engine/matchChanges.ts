@@ -70,7 +70,7 @@ export function planChange(t:Tournament,m:Match){
   for(const x of [...pool].sort((a,b)=>order(a)-order(b))){
     if(!m.played||x===m||!x.played||x.awardedScore||x.sharedFrom||x.resolution||!x.homeId||!x.awayId) continue;
     const later=m.id.startsWith('UNL_')?m.matchday===1&&x.id===m.id.replace(/_1$/,'_2'):ko?x.firstLegId===m.id||x.id===m.id.replace('QF_first_','QF_')||knockoutStages.indexOf(x.stage)>knockoutStages.indexOf(m.stage):
-      playoff?x.id===m.id.replace(/^PS_/,'PF_'):order(x)>order(m);
+      playoff?x.id===m.id.replace(/^PS_/,'PF_').replace(/^(PF_\d+)[ab]$/,'$1'):order(x)>order(m);
     if(later&&(sides.has(x.homeId)||sides.has(x.awayId)||finalGroup&&x.stage==='PLAYOFF')){
       affected.add(x);
       if(x.homeId) sides.add(x.homeId);

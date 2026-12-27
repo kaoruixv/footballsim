@@ -2954,7 +2954,9 @@ function freezeRanking(t:Tournament,nations:Record<string,Nation>,history:Tourna
   const groups=t.status==='QUALIFYING'?t.qualificationZones?.flatMap(z=>z.groups):t.groups;
   if(!groups?.length) return;
   const qualifying=t.status==='QUALIFYING';
-  if(qualifying&&t.type!=='EUROS')return;
+  const wc2030 = qualifying && t.type==='WORLD_CUP' && t.year===2030 &&
+    t.qualificationZones?.reduce((sum,z)=>sum+(z.playoffBerths??0),0)===8;
+  if(qualifying&&t.type!=='EUROS'&&!wc2030)return;
   const seed=resolveSeedingSystem({competitionType:t.type,year:t.year,phase:qualifying?'QUAL_R1':'FINALS',
     nations,completedTournaments:history,currentTournament:t,linkedNationsLeague:t.linkedNationsLeague});
   const euro=t.type==='EUROS';
@@ -2965,7 +2967,7 @@ function freezeRanking(t:Tournament,nations:Record<string,Nation>,history:Tourna
     Object.keys(seed.scores).sort((a,b)=>seed.scores[b]-seed.scores[a]||a.localeCompare(b));
   for(const g of groups){
     g.rankLabel=euro?(qualifying?'Nations League ranking':qualifierGroups?'Qualifying ranking':'Simulated pre-draw ranking'):'Simulated FIFA ranking';
-    g.ranking=Object.fromEntries(g.nationIds.filter(id=>order.includes(id)&&
+    g.ranking=Object.fromEntries((wc2030?order:g.nationIds).filter(id=>order.includes(id)&&
       !(euro&&!qualifying&&t.year===2024&&id==='germany')).map(id=>[id,order.indexOf(id)+1]));
   }
 }
@@ -3313,7 +3315,7 @@ export function createTournament(
   if (pinnedFormat) t.pinnedFinals = true;
   if (leagueFormatYear) t.leagueFormatYear = leagueFormatYear;
   freezeRanking(t,nations,completedTournaments);
-  t.ruleVersion=1;
+  t.ruleVersion=type==='WORLD_CUP' && year===2026 && t.teamCount===48 && t.drawMode==='SEEDED_POTS' && t.qualificationZones ? 2 : 1;
   t.editionId=second?ecuador59:type+'-'+year;
   if(type==='COPA_AMERICA'&&year===1959){
     t.name+=second?' · December (Ecuador)':' · March–April (Argentina)';
@@ -3538,7 +3540,11 @@ function createTournamentImpl(
   const bidSize = chosenField ?? resolveTournamentSize(type, eligible.length, desiredSize, year);
   const qualified = (ids: string[]) => ids.every(id => eligibleSet.has(id)) &&
     qualifiesHostBid(ids, type, year, nations, bidSize);
-  const awarded = awardedHostIds(type,year,simulationRules()?.startYear,nations);
+  // A random qualifying draw must not re-elect already awarded hosts. Explicit
+  // alternate bids remain available for pre-award timelines and standalone finals.
+  const awarded = type === 'WORLD_CUP' && (!withQualifications ||
+    (!simulationRules()?.startYear && (rawPreferred.length || hostVote))) ? [] :
+    awardedHostIds(type,year,simulationRules()?.startYear,nations);
   const validPreferred = awarded.length ? awarded : rawPreferred;
   if (validPreferred.length && !qualified(validPreferred)) return null;
   if (awarded.length) hostVote = undefined;
@@ -4513,13 +4519,13 @@ export function describeQualificationFormat(
           teamCount === 64
             ? 'Predicted 64-Team World Cup Reformation (2030+)'
             : teamCount === 48
-              ? 'Expanded 48-Team Era + 6-Nation IC Playoff Bracket (2023+)'
+              ? year === 2030 ? '2030 World Cup qualification · regional formats provisional' : 'Expanded 48-Team Era + 6-Nation IC Playoff Bracket (2023+)'
               : `Modern ${teamCount}-Team Proportional Qualifiers + IC Playoffs (2023+)`,
         formatDesc:
           teamCount === 64
             ? 'Predicted 64-team allocation (UEFA 20, CAF 12, AFC 12, CONMEBOL 7, CONCACAF 8, OFC 3 = 62 direct) plus a 6-team Inter-Confederation Playoff for the final 2 berths.'
             : teamCount === 48
-              ? 'FIFA 2026 confederation allocation (UEFA 16, CAF 9, AFC 8, CONMEBOL 6, CONCACAF 6, OFC 1) plus a 6-team 2-round Inter-Confederation Playoff for the last 2 Finals places.'
+              ? year === 2030 ? 'FIFA 2030 direct allocations and an eight-team inter-confederation playoff for two places. Confederation formats are provisional until published.' : 'FIFA 2026 confederation allocation (UEFA 16, CAF 9, AFC 8, CONMEBOL 6, CONCACAF 6, OFC 1) plus a 6-team 2-round Inter-Confederation Playoff for the last 2 Finals places.'
               : 'CONMEBOL single league, expanded global confederation slots, and 2-round Inter-Confederation Playoff bracket.',
       };
     case 'KNOCKOUT_TIES':
@@ -9517,16 +9523,22 @@ function buildEraQualificationPlan(
   };
 
   allocateDirectSlots(totalSlotsNeeded - playoffSlots);
+  const playoff2030: Record<string, number> = {AFC:1, CAF:2, CONCACAF:1, CONMEBOL:2, OFC:1, UEFA:1};
+  const official2030 = type==='WORLD_CUP' && year===2030 && teamCount===48 &&
+    mode==='ERA_AUTO' && playoffSlots===2 && zoneDrafts.length===6 &&
+    zoneDrafts.every(z=>playoff2030[z.key] && z.teams.length-z.directSlots>=playoff2030[z.key]);
 
   if (playoffSlots > 0) {
-    const neededEntrants = isTwoRoundSeeded ? playoffSlots * 3 : playoffSlots * 2;
+    const neededEntrants = official2030 ? 8 : isTwoRoundSeeded ? playoffSlots * 3 : playoffSlots * 2;
     const totalSpare = zoneDrafts.reduce((s, z) => s + Math.max(0, z.teams.length - z.directSlots), 0);
     if (totalSpare < neededEntrants || neededEntrants === 0) {
       playoffSlots = 0;
       isTwoRoundSeeded = false;
       allocateDirectSlots(totalSlotsNeeded);
     } else {
-      if (isTwoRoundSeeded && neededEntrants === 6) {
+      if (official2030) {
+        for (const z of zoneDrafts) z.playoffBerths = playoff2030[z.key];
+      } else if (isTwoRoundSeeded && neededEntrants === 6) {
         const desiredPlayoff: Record<string, number> = {
           CAF: 1,
           AFC: 1,
@@ -9627,7 +9639,7 @@ function buildEraQualificationPlan(
       (a, b) => (zoneSeeding.scores[b.id] ?? b.elo) - (zoneSeeding.scores[a.id] ?? a.elo)
     );
 
-    if (mode === 'ERA_AUTO' && type==='WORLD_CUP' && teamCount===48 && effectiveStyle === 'EXPANDED_48_ERA') {
+    if (!official2030 && mode === 'ERA_AUTO' && type==='WORLD_CUP' && teamCount===48 && effectiveStyle === 'EXPANDED_48_ERA') {
       if (z.key === 'AFC' && z.directSlots === 8 && z.playoffBerths === 1 && sortedZoneTeams.length >= 36) {
         const prelimCount = sortedZoneTeams.length % 2 === 0 ? 20 : 19;
         const byeCount = sortedZoneTeams.length - prelimCount;
@@ -9649,7 +9661,7 @@ function buildEraQualificationPlan(
           slots: z.directSlots,
           directSlots: z.directSlots,
           playoffBerths: z.playoffBerths,
-          formatLabel: '4-Round AFC Path (R1 Playoff -> R2 -> R3 -> R4)',
+          formatLabel: '5-Round AFC Path (R1 Playoff -> R2 -> R3 -> R4 -> R5 Playoff)',
           isDoubleLeg: true,
           isKnockoutTies: true,
           zoneStageType: 'AFC_2026',
@@ -9735,7 +9747,7 @@ function buildEraQualificationPlan(
           byeTeamIds: byeTeams.map((t) => t.id),
           lockedQualifiedIds: [],
           completedRounds: [],
-          groups: drawn.groups,
+          groups: year===2026 ? drawn.groups.map(g=>({...g,matches:g.matches.slice(0,1)})) : drawn.groups,
           drawPots: drawn.drawPots,
           drawMethodLabel: drawn.drawMethodLabel,
           qualifiedIds: [],
@@ -9753,6 +9765,11 @@ function buildEraQualificationPlan(
           year,
           12
         );
+        const groups = year===2026 && sortedZoneTeams.length===54 ?
+          [...drawn.groups].sort((a,b)=>a.nationIds.length-b.nationIds.length).map((g,i)=>{
+            const name='Group '+String.fromCharCode(65+i);
+            return {...g,name,matches:g.matches.map(m=>({...m,groupName:name}))};
+          }) : drawn.groups;
         return {
           id: `zone_${z.key}`,
           name: z.name,
@@ -9769,7 +9786,7 @@ function buildEraQualificationPlan(
           roundLabel: 'Round 1/3: 12 Qualification Groups (A–L · Winners Direct)',
           lockedQualifiedIds: [],
           completedRounds: [],
-          groups: drawn.groups,
+          groups,
           drawPots: drawn.drawPots,
           drawMethodLabel: drawn.drawMethodLabel,
           qualifiedIds: [],
@@ -10663,7 +10680,8 @@ function buildEraQualificationPlan(
     };
   });
 
-  return { zones, playoffSlots, formatName, formatDesc };
+  return { zones, playoffSlots, formatName: year===2030 && type==='WORLD_CUP' && teamCount===48 && !official2030 ? 'Alternative-world qualification' : formatName,
+    formatDesc: year===2030 && type==='WORLD_CUP' && teamCount===48 && !official2030 ? 'Projected allocations adapted to the available associations or custom format.' : formatDesc };
 }
 
 export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
@@ -10671,6 +10689,13 @@ export function propagateQualificationPlayoffs(matches: Match[]): Match[] {
   const finals = copy.filter((m) => m.id.startsWith('PF_'));
   for (const pf of finals) {
     const idx = pf.id.replace('PF_', '');
+    const pair = ['a','b'].map(side=>copy.find(m=>m.id===`PS_${idx}${side}`));
+    if (pair.every(Boolean)) {
+      const [homeId,awayId] = pair.map(m=>m?.played?m.winnerId??null:null);
+      if(pf.played && (pf.homeId!==homeId || pf.awayId!==awayId)) throw new Error('Reset the affected playoff final first.');
+      pf.homeId=homeId; pf.awayId=awayId;
+      continue;
+    }
     const semi = copy.find((m) => m.id === `PS_${idx}`);
     if (semi) {
       const entrant=semi.played?semi.winnerId??null:null;
@@ -10757,7 +10782,8 @@ export function drawQualificationPlayoffs(
         zoneName:'Qualification Playoffs',homeId:winnerId,awayId:null,homeScore:null,awayScore:null,
         played:true,resolution:'WALKOVER',winnerId,narrative:'Walkover — no remaining Afro-Asian entrant.'}]})
   }
-  if (![2*slots,3*slots].includes(entrants.length) || new Set(drawnIds).size!==drawnIds.length ||
+  const eightTeam2030 = tournament.type==='WORLD_CUP' && tournament.year===2030 && slots===2 && entrants.length===8;
+  if ((!eightTeam2030 && ![2*slots,3*slots].includes(entrants.length)) || new Set(drawnIds).size!==drawnIds.length ||
       updatedZones.some(z=>z.qualifiedIds.length!==(z.directSlots??z.slots))) {
     throw new Error(tournament.name+' — playoff draw stopped. Check duplicate entrants and zone allocations.');
   }
@@ -10766,13 +10792,56 @@ export function drawQualificationPlayoffs(
 
   const paths = tournament.pendingHistoricalPlayoffs === true ? recordedPlayoffRoutes(tournament) : undefined;
   const bracket = paths && matchPlayoffRoutes(paths, entrants);
-  if (sortedByElo.length === slots * 3) {
+  if (eightTeam2030) {
+    // Rank the eight entrants, place the first two in separate paths, then
+    // partition the remaining six without duplicate confederations in a path.
+    const [first,second,...rest] = sortedByElo;
+    const paths = [first,second].map(e=>[e]);
+    const distribute = (i:number):boolean => {
+      if(i===rest.length) return paths.every(p=>p.length===4);
+      const e=rest[i];
+      for(const p of paths) {
+        if(p.length===4 || p.some(x=>x.route===e.route)) continue;
+        p.push(e);
+        if(distribute(i+1)) return true;
+        p.pop();
+      }
+      return false;
+    };
+    if(!distribute(0)) throw Error('2030 playoff draw: no valid confederation-separated pathways.');
+    for (const [i,p] of paths.entries()) {
+      for (const [side,h,a] of [['a',p[0],p[3]],['b',p[1],p[2]]] as const) {
+        playoffMatches.push({id:`PS_${i}${side}`,stage:'PLAYOFF',slotIndex:playoffMatches.length,
+          groupName:`Path ${i+1} · Semifinal ${side.toUpperCase()}`,zoneName:'Inter-Confederation Playoff',
+          homeId:h.nationId,awayId:a.nationId,homeScore:null,awayScore:null,played:false,matchday:1,centralVenue:true});
+      }
+    }
+    for(let i=0;i<2;i++) playoffMatches.push({id:`PF_${i}`,stage:'PLAYOFF',slotIndex:4+i,
+      groupName:`Path ${i+1} · Final`,zoneName:'Inter-Confederation Playoff',
+      homeId:null,awayId:null,homeScore:null,awayScore:null,played:false,matchday:2,centralVenue:true});
+  } else if (sortedByElo.length === slots * 3) {
     // Two-round seeded bracket (e.g., FIFA 2026 6-team IC Playoff for 2 spots)
     const seeded = bracket ? bracket.map(path => path[2]) : sortedByElo.slice(0, slots);
     const unseeded = sortedByElo.slice(slots);
+    let freshPaths: typeof bracket;
+    if (!bracket && tournament.type==='WORLD_CUP' && tournament.year===2026 && tournament.ruleVersion===2 &&
+        slots===2 && entrants.length===6) {
+      for(const a of unseeded) {
+        for(const b of unseeded) {
+          if(a===b) continue;
+          const remainder=unseeded.filter(e=>e!==a&&e!==b);
+          const paths=[[a,b,seeded[0]],[...remainder,seeded[1]]];
+          if(paths.every(p=>new Set(p.map(e=>e.route)).size===3)) {freshPaths=paths; break;}
+        }
+        if(freshPaths) break;
+      }
+      // Alternate-world allocations can require repeated confederations.
+      // The official six-team field always has a valid split.
+    }
+    const assignedPaths=bracket??freshPaths;
     for (let i = 0; i < slots; i++) {
-      const h = bracket ? bracket[i][0] : unseeded[i];
-      const a = bracket ? bracket[i][1] : unseeded[unseeded.length - 1 - i];
+      const h = assignedPaths ? assignedPaths[i][0] : unseeded[i];
+      const a = assignedPaths ? assignedPaths[i][1] : unseeded[unseeded.length - 1 - i];
       playoffMatches.push({
         id: `PS_${i}`,
         stage: 'PLAYOFF',
@@ -10781,6 +10850,7 @@ export function drawQualificationPlayoffs(
         zoneName: 'Inter-Confederation Playoff',
         homeId: h?.nationId ?? null,
         awayId: a?.nationId ?? null,
+        ...(tournament.type==='WORLD_CUP' && tournament.year===2026 && tournament.ruleVersion===2 ? {matchday:1,centralVenue:true} : {}),
         homeScore: null,
         awayScore: null,
         played: false,
@@ -10795,6 +10865,7 @@ export function drawQualificationPlayoffs(
         zoneName: 'Inter-Confederation Playoff',
         homeId: seeded[i]?.nationId ?? null,
         awayId: null,
+        ...(tournament.type==='WORLD_CUP' && tournament.year===2026 && tournament.ruleVersion===2 ? {matchday:2,centralVenue:true} : {}),
         homeScore: null,
         awayScore: null,
         played: false,
