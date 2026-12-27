@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.4.3 World Cup qualifiers and national venues · 2026-12-27
+
+- Isolated `codex/143-world-cup` from published `513ad2a2`, payload `15bb24f6`, version 1.4.3. Ported venue repair `8d03189d` as `461a8b98`. Reproduced random 2026 qualifiers incorrectly selecting the 2030 hosts; fixed awarded host, slot allocation, UEFA/OFC group rules and fresh playoff paths. Approved 2030 eight-team playoff and direct allocations; regional formats are provisional. [Source and scope](docs/world-cup-qualification-143.md).
+- PASS final build/package, World Cup regression (three seeds each and historical 2030), hosting. Prior payload PASS edition rules, venue replay (262 dated matches), stats, 1.4.2 upgrade (no lost reports), national resume through 2034, strict historical fixtures, combined session, QA receipt/runner, four annual scenarios through 2030 (20,618 fixtures). Logs `/tmp/fs143-*.log`. Custom-size guard follow-up only changes 2026 host lock for non-48 sizes; targeted checks rerun.
+- Browser draw/travel blocked before assertions (Playwright module unavailable). 68-gate release runner and full 170-scenario national history audit pending on host/CI. No push, deployment or main merge. Integrate 1.4.3 as verified baseline into 1.5.0 only after approval; avoid duplicating the equivalent venue commit. Scope QA against the actual successfully deployed baseline, not an assumed baseline.
+
 ## 1.4.2 combined full-scope QA correction · 2026-12-27
 
 - Host `browser-JNfCnr` at `2a1b15a1`: 66/67 PASS (including launcher and shortened legacy). `combined-full` timed out on obsolete 247-count locator. Actual July catalogue: 257 unique playable competitions, including expanded R3/global entries, and 188 core packs. Browser test derives expectations from checked-in index/format registry, asserts exact selected and persisted pack IDs and exact network core paths instead of old hard-coded counts. No app or data changes.
