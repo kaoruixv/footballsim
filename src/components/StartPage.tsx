@@ -1,3 +1,4 @@
+import {QuickGuide} from './QuickGuide'
 import {CompetitionLogo} from './CompetitionLogo';
 import {Workshop} from '../workshop/Entry'
 import {deferredView} from './deferredView';
@@ -213,7 +214,7 @@ export const StartPage: React.FC<StartPageProps> = ({
   </div>;
   if(clubs) return <div className="launch-page min-h-screen text-heading">
     <div className="mx-auto max-w-[1536px] px-4 py-6 sm:px-6 lg:px-8">
-      <header className="start-header"><Brand/><div><ThemeToggle compact/></div></header>
+      <header className="start-header"><Brand/><div><QuickGuide mode={combined?"combined":"clubs"}/><ThemeToggle compact/></div></header>
       <ClubApp modes={clubChoice} key={combined?'combined':'clubs'} combined={combined}
         national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>
     </div>
@@ -225,7 +226,7 @@ export const StartPage: React.FC<StartPageProps> = ({
         <header className="start-header">
           <Brand/>
           <div>
-            <ThemeToggle compact/>
+            <QuickGuide/><ThemeToggle compact/>
             {onOpenUpdateLogs&&<button className="fm-btn" onClick={onOpenUpdateLogs} aria-label="Update Logs" title="Update Logs">
               <Sparkles size={15}/>Updates · {currentVersion&&formatVersionBadge(currentVersion)}{hasUnreadUpdates&&<i/>}
             </button>}

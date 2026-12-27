@@ -1,11 +1,10 @@
 import {styleName} from '../engine/club/styles'
 import {isRivalry} from '../engine/club/confidence'
-import {useMemo,useState} from 'react';
+import {useMemo,useRef,useState} from 'react';
 import {X,Play} from 'lucide-react';
 import {Modal} from '../components/Modal';
 import {FixtureScoreline} from '../components/FixtureScoreline';
-import {MatchFeed,MatchNumbers,MatchPlayback,playbackEvents} from '../components/MatchPlayback';
-import {MatchGoals} from '../components/MatchGoals';
+import {MatchReport,MatchFeed,MatchNumbers,MatchPlayback,playbackEvents} from '../components/MatchPlayback';
 import {ScoreEditor} from './ScoreEditor';
 import {MatchSheets} from '../components/TeamEditor';
 import {clubMatchReport} from '../engine/club/report';
@@ -38,7 +37,7 @@ export function ClubFixtureCard({fixture:f,clubs,select}:{fixture:Fixture;clubs:
       score={<span className="fixture-score rounded border border-line bg-canvas px-2 py-1 text-center font-bold text-heading">{f.historicalUnknown?'—':f.score?f.score.hg+' – '+f.score.ag:'vs'}{f.score?.kicks&&<small className="block text-amber-ink">({f.score.kicks.join('–')}p)</small>}</span>}/>
     <div className="mt-2 flex flex-wrap justify-between gap-1 border-t border-line pt-2 text-[11px] text-muted">
       <span>{f.historicalUnknown?'Historical result unknown':f.score&&!f.players?(f.source==='simulated'?'Team report':'Team score only'):f.score?'Match report':f.date?'Scheduled':'Date unknown'}</span>
-      <button type="button" className="font-semibold text-accent-ink" onClick={e=>{e.stopPropagation();select()}}>{f.score?'Match details →':f.historicalUnknown?'View status →':'Watch or sim →'}</button>
+      <button type="button" className="font-semibold text-accent-ink" onClick={e=>{e.stopPropagation();select()}}>{f.score?'Match report →':f.historicalUnknown?'View status →':'Open match →'}</button>
     </div>
   </div>
 }
@@ -52,17 +51,21 @@ export function replayMatch(f:Fixture,edition?:Edition,state?:State):Match|undef
   return {id:f.id,homeId:f.home,awayId:f.away,homeScore:s.hg,awayScore:s.ag,played:true,stage:'GROUP',groupName:f.stage,
     homePen:s.kicks?.[0],awayPen:s.kicks?.[1],wentToExtraTime:p.duration>90,goals:p.goals,cards:p.cards,sheets:p.sheets,formations:p.formations};
 }
-export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,play,blocked,busy}:{
-  fixture:Fixture;edition:Edition;state?:State;close:()=>void;edit?:(score:Score)=>void;regenerate?:(score?:Score)=>void;play?:()=>void;blocked:boolean;busy?:boolean
+export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,play,blocked,busy,initialEditing=false,initialWatch=false,editor}:{
+  editor?:(club:Club)=>React.ReactNode;
+  fixture:Fixture;edition:Edition;state?:State;close:()=>void;edit?:(score:Score)=>void;regenerate?:(score?:Score)=>void;play?:()=>void;blocked:boolean;busy?:boolean;initialEditing?:boolean;initialWatch?:boolean
 }){
   const [tab,setTab]=useState('Overview');
-  const [editing,setEditing]=useState(false);
+  const [managing,setManaging]=useState(false);
+  const [side,setSide]=useState(f.home);
+  const body=useRef<HTMLDivElement>(null);
+  const [editing,setEditing]=useState(initialEditing);
   const venueData=useProfileData(!f.historicalUnknown&&!f.neutral?f.home:undefined);
   const ground=referenceGround(venueData?.data,f.date);
   const observed=venueData?.data?.profile?.providerGrounds;
   const recorded=recordedVenue(venueData?.data?.profile,edition.competition,f);
   const reference=ground??(observed?.length===1?observed[0]:undefined);
-  const [watch,setWatch]=useState(false);
+  const [watch,setWatch]=useState(initialWatch);
   const match=useMemo(()=>replayMatch(f,edition,state),[f,edition,state]);
   const playerReport=useMemo(()=>match&&f.players?{...f.players,goals:match.goals,award:match.stats?.manOfTheMatch?.playerId}:undefined,[match,f.players]);
   const teams=useMemo(()=>Object.fromEntries([f.home,f.away].flatMap(id=>edition.clubs[id]?[ [id,{id,name:edition.clubs[id].name,code:edition.clubs[id].name.slice(0,3).toUpperCase()}] ]:[])),[edition.clubs,f.home,f.away]);
@@ -85,36 +88,43 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
             <div><ClubLink className="flex-col text-center" size={44} club={f.historicalUnknown&&!f.publishedDate&&!f.publishedPairing?undefined:edition.clubs[f.away]}/></div>
           </div>
         </header>
-        {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={edit} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
-        {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
-          <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
-          <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
-            const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i]
-            return <p key={id}>{edition.clubs[id]?.name} · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}</p>
-          })}</div>
-          <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
-        </section>}
-        <div className="p-3">
+        <div className="club-match-actions" role="group" aria-label="Match actions">
+          {edit&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>{setEditing(true);setTab('Overview');body.current?.scrollTo(0,0)}}>{f.score?'Edit result':'Enter result'}</button>}
+          {regenerate&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate()}>Regen Full Result</button>}
+          {regenerate&&!editing&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate(f.score)}>Regen Stats for Score</button>}
+          {play&&<button className="fm-btn" disabled={busy||blocked} onClick={play}>Sim Match</button>}
+          {play&&state&&<button className="fm-btn fm-btn-primary" disabled={busy||blocked} onClick={()=>{setWatch(true);play()}}><Play size={14}/>Watch Match</button>}
+          {match&&<button className="fm-btn fm-btn-primary" onClick={()=>setWatch(true)}><Play size={14}/>Watch replay</button>}
+          <button className="fm-btn" onClick={close}>Close</button>
+        </div>
+        <div ref={body} className="p-3">
+          {editing&&edit&&<div className="px-3"><ScoreEditor key={f.id+'/'+(f.regeneration??0)} fixture={f} first={first} save={score=>{edit(score);setEditing(false)}} cancel={()=>setEditing(false)} regenerate={regenerate} busy={busy}/></div>}
+          {tab==='Overview'&&f.kickoff&&<section className="px-3 pt-3 text-xs">
+            <strong>Kickoff tactics and morale{isRivalry(f.home,f.away)&&' · Rivalry'}</strong>
+            <div className="grid grid-cols-2 gap-2">{[f.home,f.away].map((id,i)=>{
+              const t=f.kickoff!.plans[i].tactics??{},m=f.kickoff!.morale[i]
+              return <p key={id}><ClubLink club={edition.clubs[id]} crest={false}/> · {styleName(t)} · Morale {m>=.05?'+':''}{m.toFixed(1)}</p>
+            })}</div>
+            <p>Morale ranges from −30 to +30. Recent results against expectations affect confidence.</p>
+          </section>}
           <nav className="feed-switch club-match-tabs" aria-label="Match centre views">{['Overview','Lineups','Highlights','All events','Stats'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
+          {play&&editor&&edition.clubs[side]&&<details className="fm-disclosure my-2" onToggle={e=>{if(e.currentTarget.open)setManaging(true)}}>
+            <summary>Squad &amp; tactics</summary>
+            <div className="flex flex-wrap gap-2 py-2">
+              {[f.home,f.away].map(id=><button key={id} className="fm-btn" aria-pressed={side===id}
+                onClick={()=>setSide(id)}>{edition.clubs[id]?.name}</button>)}
+            </div>
+            {managing&&editor(edition.clubs[side])}
+          </details>}
           {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">{f.neutral?'Neutral site · ':''}Match venue: {recorded?<a className="underline" href={recorded.source} target="_blank" rel="noreferrer">{recorded.name} ↗</a>:'not recorded.'}</p>
             {!recorded&&reference&&<p>{ground?'Home ground reference':'Undated home ground observation'} (not a confirmed match venue): {[reference.name,reference.city,reference.capacity&&reference.capacity.toLocaleString()+' seats',reference.coordinates?.join(', ')].filter(Boolean).join(' · ')} · <a className="underline" href={reference.source} target="_blank" rel="noreferrer">Source ↗</a></p>}
             {f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
-          {tab==='Overview'&&match&&<div className="space-y-3"><MatchGoals match={match}/>
-            <details className="rounded-md border border-line bg-inset p-3 text-xs"><summary className="cursor-pointer font-bold">Match events</summary><div className="mt-2 max-h-64 overflow-auto"><MatchFeed match={match} nations={teams} year={year} renderBadge={badge} events={events}/></div></details>
-            <MatchNumbers match={match} nations={teams} playerReport={playerReport}/></div>}
+          {tab==='Overview'&&match&&<div className="space-y-3">
+            <MatchReport match={match} nations={teams} year={year} renderBadge={badge} events={events} playerReport={playerReport}/></div>}
           {tab==='Lineups'&&(playerReport?<MatchSheets report={playerReport} names={edition.clubs}/>:<p className="p-3 text-sm text-muted">Lineups unavailable.</p>)}
           {(tab==='Highlights'||tab==='All events')&&(match&&events.length?<MatchFeed match={match} nations={teams} year={year} renderBadge={badge} events={tab==='Highlights'?events.filter(e=>!['save','wide','corner'].includes(e.kind)):events}/>:<p className="p-3 text-sm text-muted">Match events unavailable.</p>)}
           {tab==='Stats'&&(match?.stats?<MatchNumbers match={match} nations={teams} playerReport={playerReport}/>:<p className="p-3 text-sm text-muted">Match statistics unavailable.</p>)}
         </div>
-        <footer>
-          {edit&&<button className="fm-btn" disabled={busy} onClick={()=>{setEditing(true);setTab('Overview')}}>Edit result</button>}
-          {regenerate&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate()}>Regen Full Result</button>}
-          {regenerate&&!editing&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>regenerate(f.score)}>Regen Stats for Score</button>}
-          {play&&<button className="fm-btn fm-btn-primary" disabled={busy||blocked} onClick={play}><Play size={14}/>Play match</button>}
-          {play&&state&&<button className="fm-btn" disabled={busy||blocked} onClick={()=>{setWatch(true);play()}}>Watch Simulation</button>}
-          {match&&<button className="fm-btn fm-btn-primary" onClick={()=>setWatch(true)}><Play size={14}/>Watch replay</button>}
-          <button className="fm-btn" onClick={close}>Close</button>
-        </footer>
       </div>
     </Modal>;
 }

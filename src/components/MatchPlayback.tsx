@@ -1,3 +1,4 @@
+import {MatchGoals} from './MatchGoals'
 import type {PlayerReport} from '../engine/management'
 import {MatchSheets} from './TeamEditor'
 import {nationalReport} from '../engine/fixtures'
@@ -31,6 +32,18 @@ export function playbackEvents(m:Match,incidents?:MatchIncident[]){
   if(m.wentToExtraTime) events.unshift({minute:91,label:'Extra time',kind:'period'});
   m.shootout?.forEach((k,i)=>events.push({minute:end+i+1,teamId:k.teamId,kind:'shootout',label:'Penalty '+k.outcome,player:k.taker}));
   return events.sort((a,b)=>a.minute-b.minute);
+}
+
+export function MatchReport(props:Fixture&{year:number;events?:MatchHighlight[]}){
+  const {match}=props
+  return <>
+    <MatchGoals match={match}/>
+    {match.played&&<details className="rounded-md border border-line bg-inset p-3 text-xs">
+      <summary className="cursor-pointer font-bold">Match events</summary>
+      <div className="mt-2 max-h-64 overflow-auto"><MatchFeed {...props}/></div>
+    </details>}
+    {match.played&&match.stats&&<MatchNumbers {...props}/>}
+  </>
 }
 
 export function MatchFeed({match,nations,year,renderBadge,events=playbackEvents(match)}:Fixture&{year:number;events?:MatchHighlight[]}){

@@ -5369,6 +5369,444 @@
           ]
         }
       }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_Championship",
+      "section": "Season stadium table (reference only)",
+      "competition": "ENG.1",
+      "clubs": {
+        "0de04a28441a0b55d92c": {
+          "name": "Coventry City FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Coventry Building Society Arena",
+            "capacity": 32609,
+            "city": "Coventry"
+          }
+        },
+        "97b559a0a85f9d8dce76": {
+          "name": "Ipswich Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Portman Road",
+            "capacity": 30056,
+            "city": "Ipswich"
+          }
+        },
+        "d803c8216e2723e8e1dc": {
+          "name": "Hull City AFC",
+          "association": "ENG",
+          "ground": {
+            "name": "MKM Stadium",
+            "capacity": 25586,
+            "city": "Kingston upon Hull"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_2._Bundesliga",
+      "section": "Season stadium table (reference only)",
+      "competition": "GER.1",
+      "clubs": {
+        "696ee1fc15bb33081a91": {
+          "name": "SC Paderborn 07",
+          "association": "GER",
+          "ground": {
+            "name": "Home Deluxe Arena",
+            "capacity": 15000,
+            "city": "Paderborn"
+          }
+        },
+        "af4a37c4371effeceefe": {
+          "name": "SV Elversberg",
+          "association": "GER",
+          "ground": {
+            "name": "Waldstadion an der Kaiserlinde",
+            "capacity": 10000,
+            "city": "Spiesen-Elversberg"
+          }
+        },
+        "fe95931df8baa37c6ee1": {
+          "name": "FC Schalke 04",
+          "association": "GER",
+          "ground": {
+            "name": "Veltins-Arena",
+            "capacity": 62271,
+            "city": "Gelsenkirchen"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_B",
+      "section": "Season stadium table (reference only)",
+      "competition": "ITA.1",
+      "clubs": {
+        "28b5593578387aa3d8db": {
+          "name": "Venezia FC",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Pier Luigi Penzo",
+            "capacity": 12048,
+            "city": "Venice"
+          }
+        },
+        "849b243a7191bb5065e1": {
+          "name": "AC Monza",
+          "association": "ITA",
+          "ground": {
+            "name": "U-Power Stadium",
+            "capacity": 17102,
+            "city": "Monza"
+          }
+        },
+        "8923b112b056b502147e": {
+          "name": "Frosinone Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Benito Stirpe",
+            "capacity": 16227,
+            "city": "Frosinone"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_I",
+      "section": "Season stadium table; temporary venues (reference only)",
+      "competition": "ROU.1",
+      "clubs": {
+        "0c80a5a4d47b68960507": {
+          "name": "FC Metaloglobus București",
+          "association": "ROU",
+          "ground": {
+            "name": "Clinceni Stadium",
+            "capacity": 4500,
+            "city": "Clinceni"
+          }
+        },
+        "eb752d0c8d2a8661ebf4": {
+          "name": "FC Argeș Pitești",
+          "association": "ROU",
+          "ground": {
+            "name": "Orășenesc Stadium",
+            "capacity": 11000,
+            "city": "Mioveni"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_II",
+      "section": "Season stadium table (reference only)",
+      "competition": "ROU.1",
+      "clubs": {
+        "7539335fcf4f5bbee30b": {
+          "name": "FC Voluntari",
+          "association": "ROU",
+          "ground": {
+            "name": "Anghel Iordănescu Stadium",
+            "capacity": 4600,
+            "city": "Voluntari"
+          }
+        },
+        "b9b533f6a88e270a55bb": {
+          "name": "Sepsi Sfântu Gheorghe",
+          "association": "ROU",
+          "ground": {
+            "name": "Sepsi Stadium",
+            "capacity": 8400,
+            "city": "Sfântu Gheorghe"
+          }
+        },
+        "d23f8e6ad5ebffcf2f36": {
+          "name": "CS Corvinul Hunedoara",
+          "association": "ROU",
+          "ground": {
+            "name": "Complexul Sportiv Corvinul",
+            "capacity": 16500,
+            "city": "Hunedoara"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Football_Superleague_of_Kosovo",
+      "section": "Season stadium table (reference only)",
+      "competition": "KOS.1",
+      "clubs": {
+        "24b2d09c172c4c09c30f": {
+          "name": "Ferizaj (Ferizaj)",
+          "association": "KOS",
+          "ground": {
+            "name": "Ferizaj Synthetic Grass Stadium",
+            "capacity": 3000,
+            "city": "Ferizaj"
+          }
+        },
+        "276907df3b764d35853f": {
+          "name": "KF Drita",
+          "association": "KOS",
+          "ground": {
+            "name": "Gjilan Synthetic Grass Stadium",
+            "capacity": 1500,
+            "city": "Gjilan"
+          }
+        },
+        "ce87685d3e5f4e15faf8": {
+          "name": "Prishtina e Re (Hajvali)",
+          "association": "KOS",
+          "ground": {
+            "name": "Sami Kelmendi Stadium",
+            "capacity": 2500,
+            "city": "Hajvali"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://kryeministri.rks-gov.net/en/news/kryeministri-ne-detyre-kurti-vuri-gurthemelin-e-zgjerimit-dhe-renovimit-te-stadiumit-ferki-aliu-ne-vushtrri/",
+      "section": "Stadium renovation announcement 26 May 2026; planned capacity omitted",
+      "competition": "KOS.1",
+      "clubs": {
+        "2ca915e9f2778f2b9fc2": {
+          "name": "Vushtrria",
+          "association": "KOS",
+          "ground": {
+            "name": "Ferki Aliu Stadium",
+            "city": "Vushtrri"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Luxembourg_National_Division",
+      "section": "Season stadium table (reference only)",
+      "competition": "LUX.1",
+      "clubs": {
+        "40855f7d32096f2d3645": {
+          "name": "FC Mamer 32",
+          "association": "LUX",
+          "ground": {
+            "name": "Stade François Trausch",
+            "capacity": 2600,
+            "city": "Mamer"
+          }
+        },
+        "45a3940060c7e7de29f0": {
+          "name": "FC Rodange 91",
+          "association": "LUX",
+          "ground": {
+            "name": "Stade Joseph Philippart",
+            "capacity": 3400,
+            "city": "Rodange"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Luxembourg_Division_of_Honour",
+      "section": "Season stadium table (reference only)",
+      "competition": "LUX.1",
+      "clubs": {
+        "8a472f0261df70050218": {
+          "name": "Wiltz 71",
+          "association": "LUX",
+          "ground": {
+            "name": "Stade Am Pëtz",
+            "capacity": 3000,
+            "city": "Wiltz"
+          }
+        },
+        "cd77e6294e3279b73fc9": {
+          "name": "Résidence Walferdange",
+          "association": "LUX",
+          "ground": {
+            "name": "Stade Prince Henri",
+            "capacity": 1000,
+            "city": "Walferdange"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serbian_SuperLiga",
+      "section": "Season stadium table (reference only)",
+      "competition": "SRB.1",
+      "clubs": {
+        "4cb0817367a6d33c47f9": {
+          "name": "FK Spartak Subotica",
+          "association": "SRB",
+          "ground": {
+            "name": "Subotica City Stadium",
+            "capacity": 13000,
+            "city": "Subotica"
+          }
+        },
+        "79a113d2b87c000de4c6": {
+          "name": "Javor (Ivanjica)",
+          "association": "SRB",
+          "ground": {
+            "name": "Stadion kraj Moravice",
+            "capacity": 5000,
+            "city": "Ivanjica"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serbian_First_League",
+      "section": "Season stadium table (reference only)",
+      "competition": "SRB.1",
+      "clubs": {
+        "6eaf6a6bb4db5508a32d": {
+          "name": "Mačva",
+          "association": "SRB",
+          "ground": {
+            "name": "FK Mačva Stadium",
+            "capacity": 5500,
+            "city": "Šabac"
+          }
+        },
+        "e9a01e6deeeaa6e0d77b": {
+          "name": "Zemun",
+          "association": "SRB",
+          "ground": {
+            "name": "Zemun Stadium",
+            "capacity": 9600,
+            "city": "Belgrade"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_2",
+      "section": "Season stadium table (reference only)",
+      "competition": "FRA.1",
+      "clubs": {
+        "128e16e787a614e8c098": {
+          "name": "Le Mans FC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade Marie-Marvingt",
+            "capacity": 25000,
+            "city": "Le Mans"
+          }
+        },
+        "6455a41308b88989fe9a": {
+          "name": "ES Troyes AC",
+          "association": "FRA",
+          "ground": {
+            "name": "Stade de l'Aube",
+            "capacity": 21684,
+            "city": "Troyes"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Kategoria_Superiore",
+      "section": "Season stadium table (reference only)",
+      "competition": "ALB.1",
+      "clubs": {
+        "9dad1869ff12fb94db3d": {
+          "name": "KF Bylis Ballshi",
+          "association": "ALB",
+          "ground": {
+            "name": "Adush Muçaj Stadium",
+            "capacity": 2464,
+            "city": "Ballsh"
+          }
+        },
+        "ccac4b59c1928df3a25a": {
+          "name": "Flamurtari FC Vlorë",
+          "association": "ALB",
+          "ground": {
+            "name": "Flamurtari Stadium",
+            "capacity": 5600,
+            "city": "Vlorë"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cypriot_First_Division",
+      "section": "Season stadium table (reference only)",
+      "competition": "CYP.1",
+      "clubs": {
+        "b4b8a919a0b7255433f7": {
+          "name": "Akritas Chlorakas",
+          "association": "CYP",
+          "ground": {
+            "name": "Stelios Kyriakides Stadium",
+            "capacity": 9394
+          }
+        },
+        "fabe637bba259320e170": {
+          "name": "Omonia Aradippou",
+          "association": "CYP",
+          "ground": {
+            "name": "Antonis Papadopoulos Stadium",
+            "capacity": 10230,
+            "city": "Larnaca"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Croatian_Football_League",
+      "section": "Season stadium table; venue not confirmed for individual fixtures",
+      "competition": "CRO.1",
+      "clubs": {
+        "501b788f695889f7e99e": {
+          "name": "HNK Vukovar 1991",
+          "association": "CRO",
+          "ground": {
+            "name": "Stadion Gradski vrt",
+            "capacity": 18856
+          }
+        }
+      }
+    },
+    {
+      "source": "https://topbins.co.uk/assets/editions/topbins_edition2.pdf#page=30",
+      "section": "JD Cymru North Attendances 2024/25",
+      "competition": "WAL.1",
+      "clubs": {
+        "0118851132b2157e5064": {
+          "name": "AUK Broughton FC",
+          "association": "WAL",
+          "ground": {
+            "name": "Hollingsworth Group International Airfield",
+            "capacity": 1600
+          }
+        },
+        "4d4a22441496f72bc5f3": {
+          "name": "Holywell",
+          "association": "WAL",
+          "ground": {
+            "name": "Bartons North Wales Stadium",
+            "capacity": 2000
+          }
+        }
+      }
+    },
+    {
+      "source": "https://footballgroundguide.com/leagues/others/llandudno.html",
+      "section": "Ground guide; reference capacity",
+      "competition": "WAL.1",
+      "clubs": {
+        "12cdd4d9a2c339f2b3dd": {
+          "name": "Llandudno FC",
+          "association": "WAL",
+          "ground": {
+            "name": "Maesdu Park",
+            "capacity": 2000,
+            "city": "Llandudno"
+          }
+        }
+      }
     }
   ]
 }

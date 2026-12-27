@@ -1,18 +1,19 @@
+import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {ROW_STYLE} from '../components/GroupStandingsCard'
 import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
+import {CompetitionPins} from './CompetitionPins'
 import {ClubRecord} from './profiles/ClubRecord'
 import {ClubLink,ClubProfileProvider} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
-import {memo, useEffect, useMemo, useState} from 'react';
+import {memo, useCallback, useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
 import {current as currentEdition,leaguePhases,competitionProgress,seasonBoundary,type State} from '../engine/club'
 import {ArrowLeft, GitBranch, Trophy, CalendarDays, ChartNoAxesColumnIncreasing, Archive, SlidersHorizontal, Globe2} from 'lucide-react';
-import {ScoreEditor} from './ScoreEditor';
 import {ClubFixtureCard,ClubMatchCentre} from './ClubMatch';
 import {clubMatchStats} from '../engine/club/report';
 import {recentForm} from './recentForm';
@@ -23,7 +24,7 @@ import {engine, hasFormat, requiredBackground, seasonBackground, rulesFamily, vi
 import {databaseVersion, previousDatabase, evidenceIndex, type ClubDatabase} from './database';
 import type {ClubView} from './calendarView';
 import type {change, Timeline} from './saves';
-import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Score, type Settings} from './contract';
+import {seasonId, type Club, type Edition, type Evidence, type Squad, type Fixture, type Pack, type Settings} from './contract';
 import {CalendarControls, schedule, type ScheduledGame} from './CalendarControls';
 import {CrestVersion} from './Crest';
 import {SeasonActions} from './SeasonActions'
@@ -81,24 +82,27 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const linked=useMemo(()=>simulation?[]:Object.keys((t.database===databaseVersion?seasonBackground:requiredBackground)(t.settings,t.start)),[simulation,t.settings,t.start]);
   const nextFixture=fixtures?.nextClub;
   const nextRound=useMemo(()=>simulation?competitionProgress(currentEdition(simulation.state,code)).rounds[0]:undefined,[simulation,code]);
+  const version=(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion;
   const combined=!!t.combinedStart||!!t.calendar;
   if(workshop)return <Workshop national={workshop.national?.world??national} timelineId={combined?undefined:timelineId} club={workshop} close={()=>setWorkshop(undefined)}/>
   const hubView=!['Timeline','National','FullNational','Rankings','Settings'].includes(tab);
   return <fieldset disabled={busy} className={"club-shell min-w-0"+(fullNational?" club-shell-embedded":"")}>
-    <nav className="club-nav" aria-label="Club navigation">
-      <div className="club-nav-heading">CLUB FOOTBALL</div>
-      <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/><span>Club competitions</span></button>
-      {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/><span>Season timeline</span></button>}
-      {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/><span>National competitions</span></button>}
-      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/><span>National calendar</span></button>}
-      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/><span>UEFA coefficients</span></button>
-      <div className="club-nav-heading">RECORDS & RULES</div>
-      <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/><span>Archive & trophies</span></button>
-      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/><span>Settings</span></button>
-      <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/><span>Competition Workshop</span></button>
-    </nav>
+    <aside className="side-rail club-rail" data-open="true"><nav className="club-nav" aria-label="Club navigation">
+      <small>Competition</small>
+      <button className="club-nav-item" aria-current={hubView&&tab!=='History'?'page':undefined} onClick={()=>navigate('Overview')}><Trophy size={17}/>Club competitions</button>
+      {simulation&&<button className="club-nav-item" aria-current={inTimeline?'page':undefined} onClick={()=>navigate('Timeline')}><CalendarDays size={17}/>Season timeline</button>}
+      {combined&&<button className="club-nav-item" aria-current={fullNational?'page':undefined} onClick={()=>showNational()}><Globe2 size={17}/>National competitions</button>}
+      {combined&&<button className="club-nav-item" aria-current={nationalView?'page':undefined} onClick={()=>navigate('National')}><Globe2 size={17}/>National calendar</button>}
+      <button className="club-nav-item" aria-current={tab==='Rankings'?'page':undefined} onClick={()=>navigate('Rankings')}><ChartNoAxesColumnIncreasing size={17}/>UEFA coefficients</button>
+      <small>Records & rules</small>
+      <button className="club-nav-item" aria-current={tab==='History'?'page':undefined} onClick={()=>navigate('History')}><Archive size={17}/>Archive & trophies</button>
+      <button className="club-nav-item" aria-current={tab==='Settings'?'page':undefined} onClick={()=>navigate('Settings')}><SlidersHorizontal size={17}/>Settings</button>
+      <button className="club-nav-item" onClick={()=>combined?loadWorkshop(setWorkshop):setWorkshop(t)}><Trophy size={17}/>Competition Workshop</button>
+    </nav></aside>
     <div className="club-main grid min-w-0 gap-3">
-    <div className="timeline-tools flex flex-wrap items-center gap-2">
+    <header className="command-bar club-command">
+      <div className="page-name"><p title={t.name}>{t.name} · {combined?'Club + National':'Club football'}</p><h1 tabIndex={-1}>{tab==='History'?'Archive & trophies':hubView?'Club competitions':inTimeline?'Season timeline':nationalView?'National calendar':fullNational?'National competitions':tab==='Rankings'?'UEFA coefficients':'Settings'}</h1></div>
+      <div className="timeline-tools flex flex-wrap items-center gap-2">
       <button className="fm-btn" onClick={back}><ArrowLeft size={15}/>{combined?'Shared timelines':'Club timelines'}</button>
       <details className="fm-disclosure">
         <summary>Switch mode</summary>
@@ -112,17 +116,17 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
           <button className="fm-btn" disabled={!branchName.trim()}><GitBranch size={16}/>Save as new timeline</button>
         </form>
       </details>}
-    </div>
-    <div className="fm-panel calendar-head club-heading flex flex-wrap items-center justify-between gap-3">
+      </div>
+    <div className="club-session-context">
       <div className="min-w-0">
-        <span aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
-        <h1 className="my-1 [overflow-wrap:anywhere] text-2xl font-bold text-heading">{t.name}</h1>
+        <span aria-live="polite" className="text-xs font-bold text-accent-ink">{t.date} · {combined?'Club + National':'Club football'}</span>
         <p className="text-xs text-muted">Started {t.combinedStart??label(t.start)}{t.parent?' · Branched at save '+t.parent.revision:''}</p>
         {combined&&<p className="text-xs text-muted">Club data snapshot · {label(t.start)}{t.combinedStart!==t.start?(simulation?.state.options.historicalCutoff?' · Verified history only':' · Simulated lead-in'):''}</p>}
       </div>
       {!simulation&&(packs.some(p=>hasFormat(p.competition,p.start,legacy))?<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'begin'})}>Start simulation</button>:
         <p className="max-w-xs text-xs text-muted">Historical preview · Edit results and explore clubs. No season rules are available for this selection.</p>)}
     </div>
+    </header>
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression, including lower-tier club pools.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
@@ -133,7 +137,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
-      {hubView&&<div className="club-shortcuts">{packs.slice(0,6).map(p=><button className="fm-btn" key={p.competition} aria-pressed={code===p.competition} onClick={()=>navigate('Overview',p.competition)}>{p.title}</button>)}</div>}
+      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} open={c=>navigate(tab,c)}/>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
       <CompetitionLogo code={code} size={32}/>
       <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}
@@ -148,20 +152,21 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
         </button>)}
       </nav>}
       {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
-      {!inTimeline&&<nav className="mode-switch club-view-tabs" aria-label="Competition views">
-        {tabs.map(name=><button key={name} className="fm-btn" aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
-      </nav>}
+
     </div>}
     {inTimeline&&simulation&&fixtures?<SeasonTimeline state={simulation.state} fixtures={fixtures} selected={code} combined={combined}
       scope={scope} setScope={setScope} query={query} setQuery={setQuery} limit={limit} setLimit={setLimit}
       open={f=>navigate(f.national?'National':'Matches',f.national?code:f.competition,f)}/>:
     <section className="fm-panel" key={code}>
-      <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
+      <div className="cup-header club-cup-header flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
           <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
+      <nav className="club-view-tabs" aria-label="Competition views">
+        {tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
+      </nav>
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {current.globalQualification&&(tab==='Overview'||tab==='Table')&&<section className="p-4 border-b border-line">
         <h3 className="font-bold">Qualification</h3>
@@ -173,12 +178,14 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><OverviewTable edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
-      {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View bracket →</button>}
+      {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View knockout stages →</button>}
       {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
       {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
-      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}/>}
-      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={(previousDatabase(t.database)||['c0-7','c0-9'].includes(t.database))?t.database:databaseVersion}/>}
+      {tab==='Matches' && <Matches key={current.season+(game?.id??'')} focus={game?.id} state={simulation?.state} edition={current} detailed={level==='detailed'} act={act} playable={!!simulation} busy={busy}
+        editor={simulation&&level==='detailed'?club=><ClubEditor key={club.id} index={evidenceIndex(pack,packs)}
+          club={club} db={db} state={simulation.state} pack={pack} settings={t.settings} act={act} version={version}/>:undefined}/>}
+      {tab==='Clubs' && <Clubs coefficients={coefficients} profile={profile} edition={current} state={simulation?.state} act={act} key={t.id+pack.competition+level+current.season+profile} db={db} pack={pack} packs={packs} clubs={current.clubs} settings={t.settings} version={version}/>}
       {tab==='History' && <WorkshopHistory kind="club" id={t.id}/>}
       {tab==='History' && <History act={act} detailed={level==='detailed'} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} editions={simulation?engine.history(simulation.state).filter(e=>e.competition===code):[]}/>}
     </section>}
@@ -203,6 +210,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
   const marks=phaseMarks??projectedMarks
   const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
   const form=useMemo(()=>recentForm(e.fixtures),[e.fixtures]);
+  const tableSort=useColumnSort(e.table??[],[(r,i)=>i,r=>e.clubs[r.club]?.name,r=>marks.get(r.club)?.map(m=>m.label).join(' '),r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.points,r=>form.get(r.club)?.reduce((n,f)=>n+(f.result==='W'?3:f.result==='D'?1:0),0)]);
   return <>
     {phases.map(phase=><details key={phase.round} className="border-b border-line p-3 text-sm">
       <summary className="cursor-pointer font-semibold">R{phase.round} · {phase.label}</summary>
@@ -261,11 +269,11 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form: last five recorded competition results, oldest to latest.</caption>
-        <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
-        <tbody>{e.table.map((row,i)=>{
+        <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=>(tableSort.header(h,i,i===1?'text-left':'',i===0?'ascending':undefined)))}</tr></thead>
+        <tbody>{tableSort.ordered.map(({row,index:i})=>{
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
-          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
+          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <ClubLink club={e.clubs[row.club]}/>
@@ -313,20 +321,22 @@ function ClubStats({edition:e,state}:{edition:Edition;state?:State}){
   },[e,state]);
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
   const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
+  const teamSort=useColumnSort(teams,[([id])=>e.clubs[id]?.name,([,r])=>r.games,([,r])=>r.possession/r.games,([,r])=>r.xg,([,r])=>r.shots,([,r])=>r.target,([,r])=>r.corners,([,r])=>r.yellow,([,r])=>r.red]);
+  const playerSort=useColumnSort(rows,[r=>r.name,r=>r.club.name,r=>r.apps,r=>r.goals,r=>r.assists,r=>r.yellow,r=>r.red]);
   return <div className="grid min-w-0 gap-3 p-3">
     {!!teams.length&&<div className="min-w-0 overflow-auto">
       <table aria-label="Simulated team statistics" className="fm-data w-full">
         <caption className="pb-2 text-left text-xs text-muted">Simulated match reports only · Average possession and cumulative totals</caption>
-        <thead><tr>{['Club','Matches','Possession','xG','Shots','On target','Corners','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-        <tbody>{teams.map(([id,r])=><tr key={id}><td><ClubLink club={e.clubs[id]}/></td><td>{r.games}</td>
+        <thead><tr>{['Club','Matches','Possession','xG','Shots','On target','Corners','Yellow','Red'].map((t,i)=>teamSort.header(t,i))}</tr></thead>
+        <tbody>{teamSort.ordered.map(({row:[id,r]})=><tr key={id}><td><ClubLink club={e.clubs[id]}/></td><td>{r.games}</td>
           <td>{Math.round(r.possession/r.games)}%</td><td>{r.xg.toFixed(2)}</td><td>{r.shots}</td>
           <td>{r.target}</td><td>{r.corners}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
       </table>
     </div>}
-    <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals. Unavailable historical data excluded.</p>
+    <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by selected column (default: goals). Unavailable historical data excluded.</p>
     {rows.length?<div className="overflow-auto"><table className="fm-data w-full">
-      <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-      <tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
+      <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map((t,i)=>playerSort.header(t,i))}</tr></thead>
+      <tbody>{playerSort.ordered.slice(0,100).map(({row:r,index:i})=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
         <td><ClubLink club={r.club}/></td>
         <td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
     </table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}
@@ -354,9 +364,10 @@ const MatchCard=memo(function MatchCard({fixture,clubs,select}:{fixture:Fixture;
   return <ClubFixtureCard fixture={fixture} clubs={clubs} select={()=>select(fixture.id)}/>
 });
 
-export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
-  const [editing,setEditing]=useState('');
+export function Matches({edition:e,state,detailed,act,playable,focus,busy,editor}:{editor?:(club:Club)=>React.ReactNode;state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
+  const [openingMode,setOpeningMode]=useState<'report'|'edit'|'watch'>('report');
+  const openMatch=useCallback((id:string,mode:'report'|'edit'|'watch'='report')=>{setOpeningMode(mode);setSelectedMatch(id)},[]);
   const [filter,setFilter]=useState('all');
   const [limit,setLimit]=useState(40);
   const [team,setTeam]=useState('');
@@ -386,22 +397,27 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
       const editable=!!act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable);
       const canPlay=!!act&&playable&&f.counts&&!f.historicalUnknown&&!f.score&&!!f.date;
       return <div className="fm-card rounded-md border p-2" key={f.id}>
-        <MatchCard fixture={f} clubs={e.clubs} select={setSelectedMatch}/>
+        <MatchCard fixture={f} clubs={e.clubs} select={openMatch}/>
         {first&&f.score&&<p className="px-2 pt-1 text-xs text-muted">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
         {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted"><ClubLink club={e.clubs[f.drawWinner]}/> advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
         {f.score?.regulation&&<p className="px-2 pt-1 text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}
         {f.winner&&<p className="px-2 pt-1 text-xs text-accent-ink">Tie winner · <ClubLink club={e.clubs[f.winner]}/></p>}
-        {editable&&(editing===f.id?<ScoreEditor fixture={f} first={first} cancel={()=>setEditing('')} save={score=>{act!({type:'edit',competition:e.competition,match:f.id,score});setEditing('')}}/>:
-          <button className="fm-btn mt-2" onClick={()=>setEditing(f.id)}>{f.score?'Edit result':'Enter result'}</button>)}
-        {canPlay&&(blocked?<p className="mt-2 text-xs text-muted">Play the first leg before the return match.</p>:<button className="fm-btn mt-2" onClick={()=>act!({type:'simulate',competition:e.competition,match:f.id})}>Play match</button>)}
+        {(editable||canPlay)&&<div className="mt-2 flex flex-wrap gap-2">
+          {editable&&<button className="fm-btn" disabled={busy} onClick={()=>openMatch(f.id,'edit')}>{f.score?'Edit result':'Enter result'}</button>}
+          {canPlay&&(blocked?<p className="text-xs text-muted">Simulate the first leg before the return match.</p>:<>
+            {state&&<button className="fm-btn fm-btn-primary" disabled={busy} onClick={()=>{openMatch(f.id,'watch');act!({type:'simulate',competition:e.competition,match:f.id})}}>Watch Match</button>}
+            <button className="fm-btn" disabled={busy} onClick={()=>act!({type:'simulate',competition:e.competition,match:f.id})}>Sim Match</button>
+          </>)}
+        </div>}
         {detailed&&f.score&&!f.players&&<p className="mt-1 text-xs text-muted">Team-level result · No individual match report available.</p>}
       </div>})}
     </div>
     {selectedMatch&&legs.has(selectedMatch)&&(()=>{
       const f=legs.get(selectedMatch)!;
-      return <ClubMatchCentre key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
-        blocked={!!f.firstLeg&&!legs.get(f.firstLeg)?.score}
-        edit={act&&f.counts&&f.score&&!f.historicalUnknown?score=>{act({type:'edit',competition:e.competition,match:f.id,score});setSelectedMatch('')}:undefined}
+      const blocked=!!f.firstLeg&&!legs.get(f.firstLeg)?.score;
+      return <ClubMatchCentre editor={editor} key={f.id} fixture={f} edition={e} busy={busy} state={state} close={()=>setSelectedMatch('')}
+        initialEditing={openingMode==='edit'} initialWatch={openingMode==='watch'} blocked={blocked}
+        edit={act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable)?score=>act({type:'edit',competition:e.competition,match:f.id,score}):undefined}
         regenerate={act&&state&&f.score&&f.counts&&!f.historicalUnknown&&f.source!=='historical'&&f.date&&f.date>=(state.options.historicalCutoff??state.start)?
           score=>act({type:'regenerate',competition:e.competition,season:e.season,match:f.id,score}):undefined}
         play={act&&playable&&f.counts&&!f.score&&!f.historicalUnknown&&f.date?()=>act({type:'simulate',competition:e.competition,match:f.id}):undefined}/>;

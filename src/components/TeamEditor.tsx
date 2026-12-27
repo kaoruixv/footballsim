@@ -1,3 +1,4 @@
+import {ColumnSorting} from './ColumnSort'
 import {clubStyle,styles,startingPlan,styleName,preset} from '../engine/club/styles'
 import {useState} from 'react'
 import {Users,ChevronDown} from 'lucide-react'
@@ -214,12 +215,12 @@ export function TeamEditor({modernClub,id,name,roster,form,day,bans,reports,save
         <b className={p.reason?'text-amber-ink':'text-heading'}>{label(p)}</b> · Sharpness {Math.round(p.condition.sharpness)}
       </li>)}</ul>
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Player statistics">
-        <table className="fm-data w-full whitespace-nowrap text-right">
+        <ColumnSorting rows={playerTotals(id,reports)} keys={[r=>r.name,r=>r.apps,r=>r.starts,r=>r.minutes,r=>r.goals,r=>r.assists,r=>r.yellow,r=>r.red,r=>r.injuries,r=>r.clean,r=>r.awards]}>{sort=><table className="fm-data w-full whitespace-nowrap text-right">
           <caption className="py-2 text-left">Timeline totals · recorded lineups only. Clean sheets require 60 minutes without conceding.</caption>
-          <thead><tr>{['Player','Apps','Starts','Minutes','Goals','Assists','Yellow','Red','Injuries','Clean sheets','Match awards'].map(h=><th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{playerTotals(id,reports).map((row,i)=><tr key={i}><th scope="row">{row.name}</th>
+          <thead><tr>{['Player','Apps','Starts','Minutes','Goals','Assists','Yellow','Red','Injuries','Clean sheets','Match awards'].map((h,i)=>sort.header(h,i))}</tr></thead>
+          <tbody>{sort.ordered.map(({row,index:i})=><tr key={i}><th scope="row">{row.name}</th>
             {[row.apps,row.starts,row.minutes,row.goals,row.assists,row.yellow,row.red,row.injuries,row.clean,row.awards].map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
-        </table>
+        </table>}</ColumnSorting>
       </div>
     </>}
     <div className="flex flex-wrap items-center gap-2">

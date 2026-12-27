@@ -1,4 +1,4 @@
-import {HelpText} from './FeatureHelp';
+import {useColumnSort} from './ColumnSort'
 import React, { useMemo, useState } from 'react';
 import { BarChart3, Search } from 'lucide-react';
 import { Confederation, TimelineState } from '../types';
@@ -80,6 +80,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
     return list;
   }, [nations, showInactive, confFilter, search, sortBy, state.currentYear, completedList, fifaScores, uefaCoeff]);
 
+  const order=useColumnSort(rankedNations,[(r,i)=>i,r=>r.nat.name,r=>r.nat.code,r=>getEffectiveConfederation(r.nat,state.currentYear),r=>r.nat.foundedYear??r.nat.fifaJoinYear,r=>r.nat.titles.WORLD_CUP,r=>(Object.values(r.nat.titles) as number[]).reduce((a,b)=>a+b,0),r=>r.prestige,r=>r.fifaPts,r=>r.uefaPts,r=>r.nat.elo]);
   return (
     <div className="space-y-4 p-4 lg:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-4">
@@ -157,7 +158,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
         <div className="flex flex-wrap items-center gap-1 rounded-md border border-line bg-surface p-0.5 text-xs">
           <span className="px-2 text-[10px] font-semibold uppercase text-muted">Sort:</span>
           <button
-            onClick={() => setSortBy('ELO')}
+            onClick={()=>{order.reset();setSortBy('ELO')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'ELO' ? 'bg-accent text-white' : 'text-muted hover:text-white'
             }`}
@@ -165,7 +166,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             Elo
           </button>
           <button
-            onClick={() => setSortBy('FIFA')}
+            onClick={()=>{order.reset();setSortBy('FIFA')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'FIFA' ? 'bg-sky-500 text-slate-950' : 'text-muted hover:text-white'
             }`}
@@ -173,7 +174,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             FIFA Pts
           </button>
           <button
-            onClick={() => {setSortBy('UEFA_COEFF')}}
+            onClick={()=>{order.reset();setSortBy('UEFA_COEFF')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'UEFA_COEFF' ? 'bg-indigo-500 text-heading' : 'text-muted hover:text-heading'
             }`}
@@ -181,7 +182,7 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
             UEFA Coeff
           </button>
           <button
-            onClick={() => setSortBy('PRESTIGE')}
+            onClick={()=>{order.reset();setSortBy('PRESTIGE')}}
             className={`rounded px-2.5 py-1 font-semibold transition ${
               sortBy === 'PRESTIGE' ? 'bg-amber-500 text-slate-950' : 'text-muted hover:text-white'
             }`}
@@ -199,21 +200,21 @@ export const WorldRankingsView: React.FC<WorldRankingsViewProps> = ({
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 z-10 border-b border-line bg-inset text-[10px] font-bold uppercase text-muted">
               <tr>
-                <th className="px-3 py-2.5">Rk</th>
-                <th className="px-3 py-2.5">Nation</th>
-                <th className="px-2 py-2.5">Code</th>
-                <th className="px-2 py-2.5">Conf</th>
-                <th className="px-2 py-2.5"><HelpText>FIFA Affiliation</HelpText></th>
-                <th className="px-2 py-2.5 text-center"><HelpText>WC</HelpText></th>
-                <th className="px-2 py-2.5 text-center"><HelpText>All Titles</HelpText></th>
-                <th className="px-2 py-2.5 text-right"><HelpText>Prestige</HelpText></th>
-                {sortBy === 'FIFA' && <th className="px-2 py-2.5 text-right"><HelpText>FIFA Pts</HelpText></th>}
-                {sortBy === 'UEFA_COEFF' && <th className="px-2 py-2.5 text-right"><HelpText>UEFA Coeff</HelpText></th>}
-                <th className="px-3 py-2.5 text-right"><HelpText>Elo</HelpText></th>
+                {order.header('Rk',0,'px-3 py-2.5','ascending')}
+                {order.header('Nation',1,'px-3 py-2.5')}
+                {order.header('Code',2,'px-2 py-2.5')}
+                {order.header('Conf',3,'px-2 py-2.5')}
+                {order.header('FIFA Affiliation',4,'px-2 py-2.5')}
+                {order.header('WC',5,'px-2 py-2.5 text-center')}
+                {order.header('All Titles',6,'px-2 py-2.5 text-center')}
+                {order.header('Prestige',7,'px-2 py-2.5 text-right')}
+                {sortBy === 'FIFA' && order.header('FIFA Pts',8,'px-2 py-2.5 text-right')}
+                {sortBy === 'UEFA_COEFF' && order.header('UEFA Coeff',9,'px-2 py-2.5 text-right')}
+                {order.header('Elo',10,'px-3 py-2.5 text-right')}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {rankedNations.map(({ nat, prestige, fifaPts, uefaPts }, i) => {
+              {order.ordered.map(({row:{ nat, prestige, fifaPts, uefaPts }, index:i}) => {
                 const totalTitles = (Object.values(nat.titles) as number[]).reduce((a, b) => a + b, 0);
                 return (
                   <tr

@@ -104,9 +104,11 @@ try {
     await p.getByLabel('Match filter').selectOption('played');
     await p.locator('.club-side img').first().waitFor();
     await click('Edit result');
-    await p.getByLabel('Home goals').fill('12');
+    const editCentre=p.getByRole('dialog',{name:'Club match centre'});
+    await editCentre.getByLabel('Home goals').fill('12');
     await click('Save score');
     await p.getByText('Saved · Revision 2').waitFor();
+    await editCentre.getByRole('button',{name:'Close match centre'}).click();
     await click('Clubs',p.getByRole('navigation',{name:'Competition views'}));
     assert(!requests.some(r=>r.includes('/detail/')));
     await p.waitForFunction(()=>[...document.querySelectorAll('img[src*="/crests/"]')].some(img=>img.naturalWidth>0));
@@ -148,7 +150,8 @@ try {
     await p.getByText('Branch timeline',{exact:true}).click();
     await p.getByLabel('Branch name').fill('Alternative');
     await click('Save as new timeline');
-    await p.getByRole('heading',{name:'Alternative'}).waitFor();
+    await p.locator('.club-command').getByText('Alternative · Club football',{exact:true}).waitFor();
+    await p.getByText('Started 1 January 2026 · Branched at save 4',{exact:true}).waitFor();
     const startTime=Date.now();
     await click('Start simulation');
     // Cold pack downloads and IndexedDB transactions need a bounded but
@@ -168,7 +171,7 @@ try {
     await click('Matches');
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
     await click('Matches');
-    await click('Play match');
+    await click('Sim Match');
     await p.getByText('Saved · Revision 3').waitFor();
     await click('Play round');
     await p.getByText('Saved · Revision 4').waitFor();
@@ -178,7 +181,7 @@ try {
     await p.getByText('2026-01-01 · Club football',{exact:true}).waitFor();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.2');
     await click('Matches');
-    await p.getByRole('button',{name:'Play match',exact:true}).first().waitFor();
+    await p.getByRole('button',{name:'Sim Match',exact:true}).first().waitFor();
     await fits();
     await p.getByLabel('Competition',{exact:true}).selectOption('ENG.1');
     // Drop the completed projection before the UI can commit it. A reload

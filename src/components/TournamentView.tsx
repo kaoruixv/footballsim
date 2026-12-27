@@ -1,3 +1,4 @@
+import {ColumnSorting} from './ColumnSort'
 import {BracketPanel,BracketRound,BracketTieCard,BracketCard} from './KnockoutBracket'
 
 import {leaguePresentation} from './nationsLeagueStandings';
@@ -15,8 +16,7 @@ import {leagueCutoff} from '../engine/fixedLeague';
 import {planChange} from '../engine/matchChanges';
 import {scoreLimit,type FixedResult,type Pair} from '../engine/resultRules';
 import {Modal} from './Modal';
-import {MatchGoals} from './MatchGoals';
-import {MatchNumbers,MatchFeed} from './MatchPlayback';
+import {MatchReport} from './MatchPlayback';
 import {PotGrid} from './PotGrid';
 import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
@@ -297,25 +297,25 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-[11px]">
+        <ColumnSorting rows={rows} keys={[(r,i)=>i,r=>r.groupLabel,r=>nations[r.nationId]?.name,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.points,(r,i)=>i<directCutoff?2:i<playoffCutoff?1:0]}>{sort=><table className="w-full text-left text-[11px]">
           <thead>
             <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
-              <th className="px-2 py-1.5"><HelpText>Pos</HelpText></th>
-              <th className="px-2 py-1.5">Grp</th>
-              <th className="px-2 py-1.5"><HelpText>Team</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>Pld</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>W</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>D</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>L</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>GF</HelpText></th>
-              <th className="px-2 py-1.5 text-right"><HelpText>GA</HelpText></th>
-              <th className="px-2 py-1.5 text-right">GD</th>
-              <th className="px-2 py-1.5 text-right"><HelpText>Pts</HelpText></th>
-              <th className="px-2 py-1.5"><HelpText>Qualification</HelpText></th>
+              {sort.header('Pos',0,'px-2 py-1.5')}
+              {sort.header('Grp',1,'px-2 py-1.5')}
+              {sort.header('Team',2,'px-2 py-1.5')}
+              {sort.header('Pld',3,'px-2 py-1.5 text-right')}
+              {sort.header('W',4,'px-2 py-1.5 text-right')}
+              {sort.header('D',5,'px-2 py-1.5 text-right')}
+              {sort.header('L',6,'px-2 py-1.5 text-right')}
+              {sort.header('GF',7,'px-2 py-1.5 text-right')}
+              {sort.header('GA',8,'px-2 py-1.5 text-right')}
+              {sort.header('GD',9,'px-2 py-1.5 text-right')}
+              {sort.header('Pts',10,'px-2 py-1.5 text-right')}
+              {sort.header('Qualification',11,'px-2 py-1.5')}
             </tr>
           </thead>
           <tbody>
-            {rows.map((r, idx) => {
+            {sort.ordered.map(({row:r,index:idx}) => {
               const isDirect = idx < directCutoff;
               const isPo = !isDirect && idx < playoffCutoff;
               return (
@@ -366,7 +366,7 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
               );
             })}
           </tbody>
-        </table>
+        </table>}</ColumnSorting>
       </div>
     </div>
   );
@@ -2999,16 +2999,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           {t.invitationHostMode
             ? ' Each guest is drawn once at most. Higher willingness and shorter trips improve the odds. Ocean crossings reduce them. Weights are relative, and Elo plays no part.'
             : ' This saved edition used the previous Elo ranking with travel and hesitation deductions.'}</p>
-        <div className="overflow-x-auto"><table className="w-full text-left text-xs">
+        <div className="overflow-x-auto"><ColumnSorting rows={t.invitationRanking} keys={[(r,i)=>r.invited||!t.invitationHostMode?i+1:undefined,r=>nations[r.id]?.name,r=>'weight' in r?r.distanceKm:r.elo,r=>'weight' in r?r.willingness:r.travel,r=>'weight' in r?r.weight:r.hesitation,...(t.invitationHostMode?[]:[(r:NonNullable<typeof t.invitationRanking>[number])=>'score' in r?r.score:undefined]),r=>Number(r.invited)]}>{sort=><table className="w-full text-left text-xs">
           <thead><tr>{(t.invitationHostMode?['Pick','Association','Est. trip','Willingness','Weight','Decision']:
-            ['Rank','Association','Elo','Travel cost','Hesitation','Score','Decision']).map(h=><th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{t.invitationRanking.map((r,i)=><tr key={r.id}>
+            ['Rank','Association','Elo','Travel cost','Hesitation','Score','Decision']).map((h,i)=>sort.header(h,i,undefined,i===0?'ascending':undefined))}</tr></thead>
+          <tbody>{sort.ordered.map(({row:r,index:i})=><tr key={r.id}>
             <td>{r.invited||!t.invitationHostMode?i+1:'—'}</td><td>{nations[r.id]?.name}</td>
             {'weight' in r?<><td>{r.distanceKm.toLocaleString()} km{r.overseas?' · overseas':''}</td>
               <td>{Math.round(r.willingness*100)}%</td><td>{r.weight.toFixed(3)}</td></>:
               [r.elo,r.travel,r.hesitation,r.score].map((n,j)=><td key={j}>{n.toFixed(1)}</td>)}
             <td className={r.invited?'text-emerald-ink':'text-muted'}>{r.invited?'Invited':t.invitationHostMode?'Not drawn':'Outside cutoff'}</td></tr>)}</tbody>
-        </table></div>
+        </table>}</ColumnSorting></div>
       </details>}
       <QualificationRoutes t={t} nations={nations}/>
       {/* Champion Banner */}
@@ -4130,18 +4130,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           </div>
                         </div>
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left text-[11px]">
+                          <ColumnSorting rows={rowMeta} keys={[r=>r.league,r=>r.rank,r=>nations[r.id]?.name,r=>r.info?.groupName,r=>r.isDirect?3:r.isRunnerUpPo?2:r.isUnlPo?1:0]}>{sort=><table className="w-full text-left text-[11px]">
                             <thead>
                               <tr className="border-b border-line text-[10px] uppercase tracking-wider text-muted">
-                                <th className="px-2 py-1">UNL</th>
-                                <th className="px-2 py-1">Rank</th>
-                                <th className="px-2 py-1"><HelpText>Team</HelpText></th>
-                                <th className="px-2 py-1">Qual. Group</th>
-                                <th className="px-2 py-1">Status</th>
+                                {sort.header('UNL',0,'px-2 py-1')}
+                                {sort.header('Rank',1,'px-2 py-1')}
+                                {sort.header('Team',2,'px-2 py-1')}
+                                {sort.header('Qual. Group',3,'px-2 py-1')}
+                                {sort.header('Status',4,'px-2 py-1')}
                               </tr>
                             </thead>
                             <tbody>
-                              {rowMeta.map((r) => (
+                              {sort.ordered.map(({row:r}) => (
                                 <tr
                                   key={r.id}
                                   className={`border-b border-line ${
@@ -4186,7 +4186,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                 </tr>
                               ))}
                             </tbody>
-                          </table>
+                          </table>}</ColumnSorting>
                         </div>
                       </div>
                     );
@@ -4521,16 +4521,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                               League {tier}
                             </div>
-                            <table className="w-full text-left text-[11px]">
+                            <ColumnSorting rows={members} keys={[nid=>unlSummary.overallRanking.indexOf(nid)+1,nid=>nations[nid]?.name,nid=>promotedSet.has(nid)?2:relegatedSet.has(nid)?0:1]}>{sort=><table className="w-full text-left text-[11px]">
                               <thead>
                                 <tr className="border-b border-line text-[9px] uppercase text-muted">
-                                  <th className="py-0.5">Rnk</th>
-                                  <th className="py-0.5"><HelpText>Team</HelpText></th>
-                                  <th className="py-0.5 text-right">P/R</th>
+                                  {sort.header('Rnk',0,'py-0.5')}
+                                  {sort.header('Team',1,'py-0.5')}
+                                  {sort.header('P/R',2,'py-0.5 text-right')}
                                 </tr>
                               </thead>
                               <tbody>
-                                {members.map((nid) => {
+                                {sort.ordered.map(({row:nid}) => {
                                   const overallRank = unlSummary.overallRanking.indexOf(nid) + 1;
                                   const status=league?.rows.get(nid);
                                   const isProm = promotedSet.has(nid);
@@ -4561,7 +4561,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                   );
                                 })}
                               </tbody>
-                            </table>
+                            </table>}</ColumnSorting>
                           </div>
                         );
                       })}
@@ -4981,10 +4981,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <h3 className="fm-section-title mb-2">Discipline</h3>
               <label>Rank by <select className="ml-2 rounded border border-line bg-raised px-2 py-1" value={cardSort} onChange={e=>setCardSort(e.target.value as typeof cardSort)}>
                 <option value="yellow">Yellow cards</option><option value="red">Red cards</option><option value="ban">Matches suspended</option></select></label>
-              {cardRows.length ? <div className="max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Player discipline"><table className="mt-2 w-full text-left"><thead><tr>
-                <th>Player</th><th>Nation</th><th>Yellow</th><th>Red</th><th>Current ban</th>
-              </tr></thead><tbody>{cardRows.map(r=><tr key={r.key}><td>{r.name}</td><td>{nations[r.team]?.code}</td><td>{r.yellow}</td>
-                <td>{r.red}</td><td>{r.ban ? r.ban+' match'+(r.ban===1?'':'es') : '—'}</td></tr>)}</tbody></table></div> : <p className="mt-2">No recorded cards or active bans.</p>}
+              {cardRows.length ? <div className="max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Player discipline"><ColumnSorting rows={cardRows} keys={[r=>r.name,r=>nations[r.team]?.code,r=>r.yellow,r=>r.red,r=>r.ban]}>{sort=><table className="mt-2 w-full text-left"><thead><tr>
+                {sort.header('Player',0)}{sort.header('Nation',1)}{sort.header('Yellow',2)}{sort.header('Red',3)}{sort.header('Current ban',4)}
+              </tr></thead><tbody>{sort.ordered.map(({row:r})=><tr key={r.key}><td>{r.name}</td><td>{nations[r.team]?.code}</td><td>{r.yellow}</td>
+                <td>{r.red}</td><td>{r.ban ? r.ban+' match'+(r.ban===1?'':'es') : '—'}</td></tr>)}</tbody></table>}</ColumnSorting></div> : <p className="mt-2">No recorded cards or active bans.</p>}
             </section>
             <div className="rounded-lg border border-line bg-surface p-3.5">
               <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-emerald-ink">
@@ -4992,17 +4992,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </h3>
               <p className="mb-2 text-xs text-muted">GF includes awards. Field counts games played on the pitch. Each metric shows its sample count in brackets.</p>
               <div className="max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Team metrics">
-                <table className="w-full text-left text-xs">
+                <ColumnSorting rows={leaderboards.teamStats} keys={[r=>nations[r.nationId]?.code,r=>r.gf,r=>r.totalXg,r=>r.onField,r=>r.totalShots,r=>r.avgPossession]}>{sort=><table className="w-full text-left text-xs">
                   <thead className="border-b border-line text-[10px] text-muted">
                     <tr>
-                      <th className="py-1.5"><HelpText>Team</HelpText></th>
-                      <th className="py-1.5 text-center"><HelpText>GF</HelpText></th>
-                      <th className="py-1.5 text-center"><HelpText>xG</HelpText></th>
-                      <th>Field</th><th>Shots</th><th className="py-1.5 text-right">Poss</th>
+                      {sort.header('Team',0,'py-1.5')}
+                      {sort.header('GF',1,'py-1.5 text-center')}
+                      {sort.header('xG',2,'py-1.5 text-center')}
+                      {sort.header('Field',3)}{sort.header('Shots',4)}{sort.header('Poss',5,'py-1.5 text-right')}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
-                    {leaderboards.teamStats.map((ts) => (
+                    {sort.ordered.map(({row:ts}) => (
                       <tr key={ts.nationId}>
                         <td className="py-1.5 font-semibold text-heading">
                           <span className="inline-flex items-center gap-1.5">
@@ -5022,7 +5022,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table>}</ColumnSorting>
               </div>
             </div>
           </div>
@@ -5155,16 +5155,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
               )}
 
-              <MatchGoals match={liveEditingMatch}/>
-
-              {liveEditingMatch.played && <details className="rounded-md border border-line bg-inset p-3 text-xs">
-                <summary className="cursor-pointer font-bold">Match events</summary>
-                <div className="mt-2 max-h-64 overflow-auto">
-                  <MatchFeed match={liveEditingMatch} nations={nations} year={liveEditingMatch.matchYear??t.year}/>
-                </div>
-              </details>}
-              {liveEditingMatch.played && liveEditingMatch.stats &&
-                <MatchNumbers match={liveEditingMatch} nations={nations}/>}
+              <MatchReport match={liveEditingMatch} nations={nations} year={liveEditingMatch.matchYear??t.year}/>
 
               {(rankingKicks?.pools??liveEditingMatch.shootoutPools)?.map(pool=>{
                 const name=(id:string)=>liveEditingMatch.stats?.lineups?.[pool.teamId]?.find(a=>a.playerId===id)?.name??id;

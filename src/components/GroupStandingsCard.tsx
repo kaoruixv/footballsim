@@ -1,4 +1,4 @@
-import {HelpText} from './FeatureHelp';
+import {useColumnSort} from './ColumnSort'
 import {fixtureMatrix,fixtureScore} from '../engine/fixtureMatrix';
 import { qualificationHistory } from '../data/qualificationHistory';
 import React from 'react';
@@ -107,6 +107,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
   const h2hPad = standings.length >= 9 ? 'px-1 py-1' : 'px-1.5 py-1.5';
 
   const [expanded,setExpanded]=React.useState(false);
+  const order=useColumnSort(standings,[(r,i)=>i,r=>nations[r.nationId]?.name,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>usesGoalAvg?(r.ga===0?(r.gf>0?Infinity:undefined):r.goalAvg):r.gd,r=>r.points,(r,i)=>getRowOutcome(r.nationId,i,standings.length).label]);
   return (
     <div data-full={expanded}
       className={`standings fm-panel overflow-hidden rounded-lg ${
@@ -124,17 +125,17 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
         <table className="w-full border-collapse text-left text-[11px]">
           <thead className="border-b border-line bg-inset/80 text-[10px] uppercase text-muted">
             <tr>
-              <th className="w-9 px-1.5 py-1.5 text-center"><HelpText>Pos</HelpText></th>
-              <th className="px-2 py-1.5"><HelpText>Team</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>Pld</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>W</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>D</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>L</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>GF</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>GA</HelpText></th>
-              <th className="px-1 py-1.5 text-center"><HelpText>{usesGoalAvg ? 'GR' : 'GD'}</HelpText></th>
-              <th className="px-1.5 py-1.5 text-center"><HelpText>Pts</HelpText></th>
-              <th className="px-2 py-1.5"><HelpText>Qualification</HelpText></th>
+              {order.header('Pos',0,'w-9 px-1.5 py-1.5 text-center','ascending')}
+              {order.header('Team',1,'px-2 py-1.5')}
+              {order.header('Pld',2,'px-1 py-1.5 text-center')}
+              {order.header('W',3,'px-1 py-1.5 text-center')}
+              {order.header('D',4,'px-1 py-1.5 text-center')}
+              {order.header('L',5,'px-1 py-1.5 text-center')}
+              {order.header('GF',6,'px-1 py-1.5 text-center')}
+              {order.header('GA',7,'px-1 py-1.5 text-center')}
+              {order.header(usesGoalAvg ? 'GR' : 'GD',8,'px-1 py-1.5 text-center')}
+              {order.header('Pts',9,'px-1.5 py-1.5 text-center')}
+              {order.header('Qualification',10,'px-2 py-1.5')}
               {showH2HMatrix &&
                 standings.map((opp) => {
                   const oppNat = nations[opp.nationId];
@@ -154,7 +155,7 @@ export const GroupStandingsCard: React.FC<GroupStandingsCardProps> = ({
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {standings.map((row, idx) => {
+            {order.ordered.map(({row,index:idx}) => {
               const nat = nations[row.nationId];
               const outcome = getRowOutcome(row.nationId, idx, standings.length);
               const isSelected = selectedNationId === row.nationId;

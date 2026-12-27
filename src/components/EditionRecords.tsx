@@ -1,3 +1,4 @@
+import {useColumnSort} from './ColumnSort'
 import {useState} from 'react';
 
 export type EditionRecord = {key:string;name:string;played:number;won:number;drawn:number;lost:number;gf:number;ga:number};
@@ -5,12 +6,13 @@ export type EditionRecord = {key:string;name:string;played:number;won:number;dra
 export function EditionRecords({rows}:{rows:EditionRecord[]}) {
   const [limit,setLimit]=useState(10);
   const played=rows.filter(row=>row.played);
+  const sort=useColumnSort(played,[r=>r.name,r=>r.played,r=>r.won,r=>r.gf])
   if(!played.length)return <p className="py-3 text-xs text-muted">No recorded matches yet.</p>;
   return <div className="mt-2">
     <div className="overflow-auto" role="region" aria-label="Results by competition" tabIndex={0}>
       <table className="fm-data w-full text-right text-xs">
-        <thead><tr><th className="text-left">Competition</th><th>Played</th><th>W–D–L</th><th>Goals</th></tr></thead>
-        <tbody>{played.slice(0,limit).map(r=><tr key={r.key}>
+        <thead><tr>{sort.header('Competition',0,'text-left')}{sort.header('Played',1)}{sort.header('W–D–L',2)}{sort.header('Goals',3)}</tr></thead>
+        <tbody>{sort.ordered.slice(0,limit).map(({row:r})=><tr key={r.key}>
           <th scope="row" className="text-left"><span className="text-xs normal-case text-heading">{r.name}</span></th>
           <td>{r.played}</td><td className="whitespace-nowrap">{r.won}–{r.drawn}–{r.lost}</td>
           <td className="whitespace-nowrap">{r.gf}–{r.ga}</td>

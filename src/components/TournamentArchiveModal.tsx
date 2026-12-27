@@ -1,3 +1,4 @@
+import {ColumnSorting} from './ColumnSort'
 import {CompetitionLogo} from './CompetitionLogo';
 import {finalsOutcome} from '../engine/timelineStats';
 import {QualificationRoutes} from './QualificationRoutes';
@@ -342,17 +343,17 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     return (
                       <div key={g.name} className="rounded-md border border-line bg-surface p-3">
                         <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
-                        <table className="mb-3 w-full text-left text-xs">
+                        <ColumnSorting rows={standings} keys={[r=>nations[r.nationId]?.name,r=>r.played,r=>r.gd,r=>r.points]}>{sort=><table className="mb-3 w-full text-left text-xs">
                           <thead className="border-b border-line text-[10px] text-muted">
                             <tr>
-                              <th className="py-1">Nation</th>
-                              <th className="py-1 text-center">P</th>
-                              <th className="py-1 text-center">GD</th>
-                              <th className="py-1 text-right">Pts</th>
+                              {sort.header('Nation',0,'py-1')}
+                              {sort.header('P',1,'py-1 text-center')}
+                              {sort.header('GD',2,'py-1 text-center')}
+                              {sort.header('Pts',3,'py-1 text-right')}
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-line">
-                            {standings.map((r) => {
+                            {sort.ordered.map(({row:r}) => {
                               const nat = nations[r.nationId];
                               const qual = qSet.has(r.nationId);
                               return (
@@ -384,7 +385,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                               );
                             })}
                           </tbody>
-                        </table>
+                        </table>}</ColumnSorting>
                         <div className="space-y-1.5">
                           {g.matches.map((m) => (
                             <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
@@ -418,20 +419,20 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   return (
                     <div key={g.name} className="rounded-md border border-line bg-surface p-3.5">
                       <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
-                      <table className="mb-3 w-full text-left text-xs">
+                      <ColumnSorting rows={standings} keys={[r=>nations[r.nationId]?.name,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gd,r=>r.points]}>{sort=><table className="mb-3 w-full text-left text-xs">
                         <thead className="border-b border-line text-[10px] text-muted">
                           <tr>
-                            <th className="py-1">Nation</th>
-                            <th className="py-1 text-center">P</th>
-                            <th className="py-1 text-center">W</th>
-                            <th className="py-1 text-center">D</th>
-                            <th className="py-1 text-center">L</th>
-                            <th className="py-1 text-center">GD</th>
-                            <th className="py-1 text-right">Pts</th>
+                            {sort.header('Nation',0,'py-1')}
+                            {sort.header('P',1,'py-1 text-center')}
+                            {sort.header('W',2,'py-1 text-center')}
+                            {sort.header('D',3,'py-1 text-center')}
+                            {sort.header('L',4,'py-1 text-center')}
+                            {sort.header('GD',5,'py-1 text-center')}
+                            {sort.header('Pts',6,'py-1 text-right')}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-line">
-                          {standings.map((r, i) => {
+                          {sort.ordered.map(({row:r,index:i}) => {
                             const nat = nations[r.nationId];
                             const outcome=finalsOutcome(t,false,isSingle,r.nationId);
                             const qualifies=outcome?.kind==='DIRECT';
@@ -466,7 +467,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                             );
                           })}
                         </tbody>
-                      </table>
+                      </table>}</ColumnSorting>
                       <div className="space-y-1.5">
                         {g.matches.map((m) => (
                           <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
@@ -488,20 +489,20 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       return (
                         <div key={`fs_${g.name}`} className="rounded-md border border-line bg-surface p-3.5">
                           <h4 className="mb-2 text-xs font-bold text-heading">{g.name}</h4>
-                          <table className="mb-3 w-full text-left text-xs">
+                          <ColumnSorting rows={standings} keys={[r=>nations[r.nationId]?.name,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gd,r=>r.points]}>{sort=><table className="mb-3 w-full text-left text-xs">
                             <thead className="border-b border-line text-[10px] text-muted">
                               <tr>
-                                <th className="py-1">Nation</th>
-                                <th className="py-1 text-center">P</th>
-                                <th className="py-1 text-center">W</th>
-                                <th className="py-1 text-center">D</th>
-                                <th className="py-1 text-center">L</th>
-                                <th className="py-1 text-center">GD</th>
-                                <th className="py-1 text-right">Pts</th>
+                                {sort.header('Nation',0,'py-1')}
+                                {sort.header('P',1,'py-1 text-center')}
+                                {sort.header('W',2,'py-1 text-center')}
+                                {sort.header('D',3,'py-1 text-center')}
+                                {sort.header('L',4,'py-1 text-center')}
+                                {sort.header('GD',5,'py-1 text-center')}
+                                {sort.header('Pts',6,'py-1 text-right')}
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-line">
-                              {standings.map((r, i) => {
+                              {sort.ordered.map(({row:r,index:i}) => {
                                 const nat = nations[r.nationId];
                                 const outcome=finalsOutcome(t,true,false,r.nationId);
                                 const qualifies=outcome?.kind==='DIRECT';
@@ -532,7 +533,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                                 );
                               })}
                             </tbody>
-                          </table>
+                          </table>}</ColumnSorting>
                           <div className="space-y-1.5">
                             {g.matches.map((m) => (
                               <MatchCard key={m.id} match={m} nations={nations} year={t.year} />

@@ -1,3 +1,4 @@
+import {useColumnSort} from './ColumnSort'
 import {CompetitionLogo} from './CompetitionLogo';
 import {careerEditions,resultScope} from '../engine/timelineStats';
 import React, { useMemo, useState } from 'react';
@@ -91,6 +92,7 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
   const term=playerSearch.trim().toLowerCase();
   const players=useMemo(()=>careerScorers.map((p,i)=>({...p,rank:i+1})).filter(p=>
     !term || [p.name,nations[p.nationId]?.name,nations[p.nationId]?.code].some(v=>v?.toLowerCase().includes(term))),[careerScorers,nations,term]);
+  const playerSort=useColumnSort(players,[r=>r.rank,r=>r.name,r=>nations[r.nationId]?.name,r=>r.goals,r=>r.assists,r=>r.motm]);
   const pages=Math.max(1,Math.ceil(players.length/50));
   const current=Math.min(page,pages-1);
   const nationList = useMemo(
@@ -214,16 +216,16 @@ export const ArchiveGamesView: React.FC<ArchiveGamesViewProps> = ({
             <table className="w-full text-left text-xs">
               <thead className="border-b border-line bg-inset text-[11px] uppercase tracking-wider text-muted">
                 <tr>
-                  <th className="px-4 py-2.5">#</th>
-                  <th className="px-4 py-2.5">Player</th>
-                  <th className="px-4 py-2.5">Nation</th>
-                  <th className="px-4 py-2.5 text-right">Goals</th>
-                  <th className="px-4 py-2.5 text-right">Assists</th>
-                  <th className="px-4 py-2.5 text-right">MOTM</th>
+                  {playerSort.header('#',0,'px-4 py-2.5','ascending')}
+                  {playerSort.header('Player',1,'px-4 py-2.5')}
+                  {playerSort.header('Nation',2,'px-4 py-2.5')}
+                  {playerSort.header('Goals',3,'px-4 py-2.5 text-right')}
+                  {playerSort.header('Assists',4,'px-4 py-2.5 text-right')}
+                  {playerSort.header('MOTM',5,'px-4 py-2.5 text-right')}
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {players.slice(current*50,current*50+50).map((p, idx) => (
+                {playerSort.ordered.slice(current*50,current*50+50).map(({row:p,index:idx}) => (
                   <tr key={`${p.nationId}_${p.name}_${idx}`} className="hover:bg-surface">
                     <td className="px-4 py-2 font-mono-num text-muted">{p.rank}</td>
                     <td className="px-4 py-2 font-bold text-heading">{p.name}<small className="player-country">{nations[p.nationId]?.name}</small></td>

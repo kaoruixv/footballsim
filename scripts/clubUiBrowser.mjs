@@ -86,13 +86,20 @@ try{
    // Opening packs list published fixtures before the recorded results.
    await p.locator('.club-fixture-tile').getByText('Published fixture',{exact:true}).first().waitFor();
    await p.getByLabel('Match filter').selectOption('played');
-   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match details/}).click();
+   await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match report/}).click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
    await centre.waitFor();await fits();
-   await centre.getByRole('button',{name:/View profile for/}).first().click();
-   await profile.waitFor();await fits();await profile.getByRole('button',{name:'Close club profile'}).click();
+   const hit=locator=>width<600?locator.tap():locator.click();
+   const lineup=centre.getByRole('button',{name:'Lineups',exact:true});
+   await hit(lineup);
+   const link=centre.getByRole('button',{name:/View profile for/}).first();
+   await hit(link);
+   await profile.waitFor();await fits();
+   assert.equal(await profile.getByRole('heading',{level:2}).first().innerText(),
+     (await link.getAttribute('aria-label')).replace(/^View profile for /,''));
+   await hit(profile.getByRole('button',{name:'Close club profile'}));
    await profile.waitFor({state:'hidden'});assert(await centre.isVisible());
-   await centre.getByRole('button',{name:'Lineups',exact:true}).click();
+   assert.equal(await lineup.getAttribute('aria-pressed'),'true');
    await centre.getByText('Lineups unavailable.',{exact:true}).waitFor();
    await centre.getByRole('button',{name:'Stats',exact:true}).click();
    await centre.getByText('Match statistics unavailable.',{exact:true}).waitFor();
@@ -100,6 +107,7 @@ try{
    await centre.getByRole('button',{name:'Edit result'}).click();
    await p.getByLabel('Home goals').fill('12');await p.getByRole('button',{name:'Save score'}).click();
    await p.getByText('Saved · Revision 2',{exact:true}).waitFor();await fits();
+   await centre.getByRole('button',{name:'Close match centre'}).click();
    await nav.getByRole('button',{name:'UEFA coefficients'}).click();await p.getByLabel('Search club coefficients').fill('Arsenal');
    assert.equal(await p.locator('tbody tr').count(),1);await fits();
    await p.getByRole('button',{name:'Association rankings & access'}).click();
@@ -125,7 +133,7 @@ try{
    await nav.getByRole('button',{name:'Season timeline'}).click();await p.locator('.schedule-row').first().waitFor();
    await p.locator('.schedule-row').first().getByRole('button',{name:/Open fixture:/}).click();
    await centre.waitFor();await fits();
-   await centre.getByRole('button',{name:'Play match',exact:true}).click();
+   await centre.getByRole('button',{name:'Sim Match',exact:true}).click();
    await p.getByText('Saved · Revision 5',{exact:true}).waitFor();
    // Complete player reports can use the same playback as national teams.
    const watch=centre.getByRole('button',{name:'Watch replay'});
@@ -136,7 +144,17 @@ try{
    }
    await centre.getByRole('button',{name:'Close match centre'}).click();
    await p.locator('.club-advance-options summary').click();
-   await p.getByLabel('Advance to date',{exact:true}).waitFor();await fits();
+   const target=p.getByLabel('Advance to date',{exact:true})
+   await target.fill('2026-01-03');await fits()
+   await click('Advance calendar')
+   await p.getByText('Saved · Revision 6',{exact:true}).waitFor()
+   const clock=p.locator('.club-clock time')
+   assert.equal(await clock.getAttribute('datetime'),'2026-01-03')
+   assert(await p.getByRole('button',{name:'Advance calendar',exact:true}).isDisabled())
+   await click('Play through date')
+   await p.getByText('Saved · Revision 7',{exact:true}).waitFor()
+   assert.equal(await clock.getAttribute('datetime'),'2026-01-04')
+   await fits()
    assert.deepEqual(errors,[]);
    console.log(width+'px · club shell, form, crests, match centre, edit, rankings, settings, schedule and playback passed');
   }finally{await context.close()}

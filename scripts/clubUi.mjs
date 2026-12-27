@@ -12,6 +12,17 @@ try{
  const {create,change,validate}=await server.ssrLoadModule('/src/club/saves.ts');
  const {view}=await server.ssrLoadModule('/src/club/bridge.ts');
  const {Competition,Matches}=await server.ssrLoadModule('/src/club/Competition.tsx');
+ const {decodePins,movePin}=await server.ssrLoadModule('/src/club/CompetitionPins.tsx')
+ assert.deepEqual(decodePins(null,['ENG.1']),['ENG.1'])
+ assert.deepEqual(decodePins('[]',['ENG.1']),[])
+ assert.deepEqual(decodePins('["ENG.2","ENG.1","ENG.2"]',[]),['ENG.2','ENG.1'])
+ assert.deepEqual(decodePins('invalid',['ENG.1']),['ENG.1'])
+ assert.deepEqual(decodePins('[null]',['ENG.1']),['ENG.1'])
+ const pins=['a','b','c','d','e','f','g','h']
+ assert.deepEqual(movePin(pins,'g',-1),['a','b','c','d','e','g','f','h'])
+ assert.deepEqual(movePin(pins,'a',-1),pins)
+ assert.deepEqual(movePin(pins,'h',1),pins)
+
  const element=(C,props)=>renderToStaticMarkup(React.createElement(C,props));
  const pack=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-01-01/core/ENG.1.json',import.meta.url)));
  const timeline=create('UI QA','2026-01-01',[pack],{'ENG.1':'background'},42,'half-year-v1');
@@ -23,6 +34,16 @@ try{
  const second={id:'return',home:away,away:home,stage:'SF',leg:2,firstLeg:leg.id,counts:true,
    score:{hg:2,ag:1,kicks:[5,4],regulation:[1,0]},winner:away}
  const bracket=fixtures=>element(ClubBracket,{edition,fixtures,open(){}})
+ const {sortedRows}=await server.ssrLoadModule('/src/components/ColumnSort.tsx')
+ const inputs=[{name:'Club 10',n:2},{name:'Club 2',n:10},{name:'Unknown',n:undefined},{name:'Equal',n:10}]
+ const keys=[r=>r.name,r=>r.n]
+ assert.deepEqual(sortedRows(inputs,keys,{column:1,direction:'descending'}).map(r=>r.index),[1,3,0,2])
+ assert.deepEqual(sortedRows(inputs,keys,{column:1,direction:'ascending'}).map(r=>r.index),[0,1,3,2])
+ assert.deepEqual(sortedRows(inputs,keys,{column:0,direction:'ascending'}).map(r=>r.index),[1,0,3,2])
+ assert.deepEqual(sortedRows(inputs,keys).map(r=>r.index),[0,1,2,3])
+ const stages=bracket([{...leg,stage:'Q1',id:'q1'},{...leg,stage:'Q2C',id:'q2'}, {...leg,stage:'R64',id:'cup'}])
+ for(const stage of ['Q1','Q2C','R64'])assert(stages.includes('data-stage="'+stage+'"'))
+ assert(stages.includes('Knockout stage')&&!stages.includes('bracket-rounds'))
  const tie=bracket([second,leg])
  assert.equal((tie.match(/<button/g)??[]).length,2)
  for(const text of ['Aggregate','3–3','AET','90 min 1–0','Penalties 5–4','Tie winner'])assert(tie.includes(text),text)
@@ -39,7 +60,7 @@ try{
  }
  const f=edition.fixtures.find(f=>f.score&&f.counts);
  const html=element(Competition,{timeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
- for(const label of ['Club competitions','UEFA coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop'])assert(html.includes(label),label);
+ for(const label of ['Club competitions','UEFA coefficients','Settings','Form (5)','Recent results','club-crest','Competition Workshop','Pinned competitions','Manage pins','Unpin current competition','command-bar','side-rail'])assert(html.includes(label),label);
  const {ClubSettings}=await server.ssrLoadModule('/src/club/ClubSettings.tsx');
  const settingsHtml=element(ClubSettings,{timeline,fork(){},change(){}});
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
@@ -80,6 +101,12 @@ try{
  const centre=element(ClubMatchCentre,{fixture:f,edition,close(){},blocked:false});
  for(const label of ['Club match centre','Overview','Lineups','Highlights','All events','Stats','No individual match report available'])assert(centre.includes(label),label);
  assert(!centre.includes('Watch replay'));
+ assert(fixtureHtml.includes('Match report →'));
+ const directEdit=element(ClubMatchCentre,{fixture:f,edition,close(){},edit(){},regenerate(){},blocked:false,initialEditing:true});
+ for(const label of ['Match actions','Regen Full Result','Regen Stats for Score','Home goals','Away goals','Save score'])assert(directEdit.includes(label),label);
+ const upcoming=element(ClubMatchCentre,{fixture:{...f,score:undefined},edition,state:{},close(){},play(){},blocked:false});
+ assert(upcoming.includes('Watch Match')&&upcoming.includes('Sim Match')&&!upcoming.includes('Play match'));
+
  const unknown={...f,id:'unknown',historicalUnknown:true,score:undefined,publishedDate:undefined};
  assert.equal(recentForm([unknown]).size,0);
  assert.equal(replayMatch(unknown),undefined);
@@ -88,7 +115,7 @@ try{
  const knownHtml=element(ClubFixtureCard,{fixture:{...unknown,publishedDate:true},clubs:edition.clubs,select(){}});
  assert(knownHtml.includes(edition.clubs[f.home].name)&&knownHtml.includes(f.date)&&knownHtml.includes('result unknown'));
  const hidden=element(Matches,{edition:{...edition,fixtures:[unknown]},detailed:false,playable:true,act(){}});
- assert(!hidden.includes('Play match')&&!hidden.includes('Edit result')&&hidden.includes('missing results remain unknown'));
+ assert(!hidden.includes('Sim Match')&&!hidden.includes('Watch Match')&&!hidden.includes('Edit result')&&hidden.includes('missing results remain unknown'));
  const edited=change(timeline,{type:'edit',competition:'ENG.1',match:f.id,score:{hg:12,ag:0}});validate(edited);
  const begun=change(edited,{type:'begin'});
  const playing=element(Competition,{timeline:begun,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});

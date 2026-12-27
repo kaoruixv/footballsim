@@ -1,3 +1,4 @@
+import {useColumnSort} from '../components/ColumnSort'
 import {useMemo,useState} from 'react'
 import {calibratedRating} from '../engine/club/eloCalibration'
 import type {State} from '../engine/club'
@@ -28,13 +29,14 @@ export function DeveloperElo({packs,state,eloPolicy=currentEloPolicy}:{packs:Pac
     return [...clubs.values()].sort((a,b)=>(b.rating??-1)-(a.rating??-1)||a.name.localeCompare(b.name))
   },[open,packs,state,eloPolicy])
   const filtered=rows.filter(row=>[row.name,row.id,row.association].some(value=>value.toLowerCase().includes(query.toLowerCase())))
+  const sort=useColumnSort(filtered,[r=>r.name,r=>r.association,r=>r.rating])
   return <section className="fm-panel p-3">
     <button className="fm-btn" aria-expanded={open} onClick={()=>setOpen(!open)}>Developer mode: Club Elo inspector</button>
     {open&&<div className="grid gap-3 pt-3">
       <p className="text-xs text-muted">{state?'Latest settled simulation ratings':'Calibrated opening ratings before seeded adjustments'} · Local development only.</p>
       <input className="fm-control w-full" type="search" aria-label="Search developer club Elo" value={query} onChange={e=>{setQuery(e.target.value);setLimit(100)}}/>
-      <div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>Club</th><th>Association</th><th>Simulation Elo</th></tr></thead>
-      <tbody>{filtered.slice(0,limit).map(row=><tr key={row.id}><td>{row.name}</td><td>{row.association}</td><td>{row.rating?.toFixed(2)??'Unknown'}</td></tr>)}</tbody></table></div>
+      <div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['Club','Association','Simulation Elo'].map((h,i)=>sort.header(h,i))}</tr></thead>
+      <tbody>{sort.ordered.slice(0,limit).map(({row})=><tr key={row.id}><td>{row.name}</td><td>{row.association}</td><td>{row.rating?.toFixed(2)??'Unknown'}</td></tr>)}</tbody></table></div>
       {filtered.length>limit&&<button className="fm-btn" onClick={()=>setLimit(n=>n+100)}>Show more clubs</button>}
     </div>}
   </section>
