@@ -228,6 +228,13 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
       </div>
     </div>;
   }
+  function showPresets(){
+    const presets=document.querySelector<HTMLDetailsElement>('#league-presets');
+    if(!presets)return;
+    presets.open=true;
+    presets.querySelector('summary')?.focus({preventScroll:true});
+    presets.scrollIntoView({block:'start'});
+  }
   function reviewSelection(){
     const review=document.getElementById('selection-review');
     review?.focus({preventScroll:true});
@@ -303,8 +310,11 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
               }}>Add playable competitions ({additions.length})</button>}
             </div>}
           {host==='LIE'&&<p className="text-xs text-muted">Liechtenstein clubs play in the Swiss pyramid. The cup needs two eligible clubs and a January start.</p>}
-          <button type="button" className="fm-btn setup-review" disabled={busy||!selected.length}
-            onClick={reviewSelection}>Review ({selected.length}) <ArrowRight size={16}/></button>
+          <div className="setup-jumps">
+            <button type="button" className="fm-btn" aria-controls="league-presets" onClick={showPresets}>Saved presets</button>
+            <button type="button" className="fm-btn" disabled={!selected.length}
+              onClick={reviewSelection}>Review ({selected.length}) <ArrowRight size={16}/></button>
+          </div>
         </div>
         {!!data&&!visible.length&&<p role="status" className="p-4 text-muted">No competitions found. Try another club or clear the filters.</p>}
         <div className="picker-rows">

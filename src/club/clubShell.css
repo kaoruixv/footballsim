@@ -74,7 +74,10 @@
  .club-form{gap:2px}.club-form>span{width:15px;height:17px;font-size:9px}
  .club-standings .club-crest{max-width:18px;max-height:18px}.club-standings .club-table-name .flex{gap:4px}
  .club-match-centre .scores{gap:5px;padding:12px 8px}.club-match-centre .scores>div:nth-child(2){max-width:95px}.club-match-centre .scores strong{font-size:26px}
- .club-match-centre .feed-switch{gap:12px}.club-match-centre .feed-switch button{white-space:nowrap;font-size:12px}
+ .club-match-centre .club-match-tabs{flex-wrap:wrap;gap:4px;padding:0}
+ .club-match-centre .club-match-tabs button{flex:1 1 72px;min-height:44px;padding:6px 3px;white-space:nowrap;font-size:12px}
+ .club-match-centre .club-match-tabs button[aria-pressed=true]{background:var(--color-inset)}
+ .club-match-centre .team-editor .fm-control{min-width:0;max-width:100%}
 }
 .club-clock{padding:9px 12px;display:grid;gap:4px;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg)}
 .club-clock-label{font-size:12px;font-weight:700;color:var(--color-heading);align-self:center;margin-right:4px}

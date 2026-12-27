@@ -27,7 +27,10 @@ export function LeaguePresets({anchor,settings,codes,apply}:{
     } catch {setError(true)}
   }
   const duplicate=rows.some(row=>row.name===name.trim())
-  return <details className="fm-disclosure text-sm basis-auto!">
+  function savePreset(){
+    if(name.trim()&&!duplicate&&Object.keys(settings).length)store([...rows,{name:name.trim(),levels:settings}])
+  }
+  return <details id="league-presets" className="fm-disclosure text-sm basis-auto!">
     <summary>League presets ({rows.length})</summary>
     <p className="my-2 text-xs text-muted">Save selections and detail levels on this device for the {anchor} snapshot. Loading replaces the current selection.</p>
     {rows.map(row=><div className="mb-2 flex flex-wrap gap-1" key={row.name}>
@@ -39,9 +42,9 @@ export function LeaguePresets({anchor,settings,codes,apply}:{
     </div>)}
     <div className="flex flex-wrap gap-2">
       <input className="fm-control min-w-0 flex-1" maxLength={40} placeholder="Preset name" aria-label="Preset name"
-        value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')e.preventDefault()}}/>
+        value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();savePreset()}}}/>
       <button type="button" className="fm-btn" disabled={!name.trim()||duplicate||!Object.keys(settings).length}
-        onClick={()=>store([...rows,{name:name.trim(),levels:settings}])}>Save preset</button>
+        onClick={savePreset}>Save preset</button>
     </div>
     {duplicate&&<p role="status">Choose a different name.</p>}
     {error&&<p role="alert">Could not save presets on this device.</p>}

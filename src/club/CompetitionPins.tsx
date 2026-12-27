@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ArrowDown,ArrowUp,Pin,PinOff} from 'lucide-react'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import type {Pack} from './contract'
@@ -26,6 +26,15 @@ export function CompetitionPins({timelineId,packs,selected,open}:{timelineId:str
     const defaults=packs.slice(0,6).map(p=>p.competition)
     try{return decodePins(localStorage.getItem(storageKey(timelineId)),defaults)}catch{return defaults}
   })
+  const bar=useRef<HTMLElement>(null)
+  useEffect(()=>{
+    const list=bar.current
+    const current=list?.querySelector<HTMLElement>('[aria-pressed=true]')
+    if(!list||!current)return
+    // Reveal the active shortcut without moving the page or the pin manager.
+    const bounds=list.getBoundingClientRect(),item=current.getBoundingClientRect()
+    if(item.left<bounds.left||item.right>bounds.right)list.scrollLeft+=item.left-bounds.left
+  },[selected,pins])
   const [error,setError]=useState(false)
   const [candidate,setCandidate]=useState('')
   const available=new Map(packs.map(p=>[p.competition,p]))
@@ -45,7 +54,7 @@ export function CompetitionPins({timelineId,packs,selected,open}:{timelineId:str
   const chosen=unpinned.some(p=>p.competition===candidate)?candidate:unpinned[0]?.competition??''
   return <div className="club-pins">
     <div className="club-pin-bar">
-      <nav className="club-shortcuts" aria-label="Pinned competitions">
+      <nav ref={bar} className="club-shortcuts" aria-label="Pinned competitions">
         {visible.map(code=><button type="button" className="fm-btn" key={code} data-pin-code={code} aria-pressed={selected===code} onClick={()=>open(code)}><CompetitionLogo code={code} size={20}/>{available.get(code)!.title}</button>)}
         {!visible.length&&<span className="text-xs text-muted">No pinned competitions</span>}
       </nav>

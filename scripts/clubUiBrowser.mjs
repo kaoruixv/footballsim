@@ -52,10 +52,17 @@ try{
    await p.locator('.club-fixture-tile').first().getByRole('button',{name:/Match report/}).click();
    const centre=p.getByRole('dialog',{name:'Club match centre'});
    await centre.waitFor();await fits();
-   await centre.getByRole('button',{name:/View profile for/}).first().click();
-   await profile.waitFor();await fits();await profile.getByRole('button',{name:'Close club profile'}).click();
+   const hit=locator=>width<600?locator.tap():locator.click();
+   const lineup=centre.getByRole('button',{name:'Lineups',exact:true});
+   await hit(lineup);
+   const link=centre.getByRole('button',{name:/View profile for/}).first();
+   await hit(link);
+   await profile.waitFor();await fits();
+   assert.equal(await profile.getByRole('heading',{level:2}).first().innerText(),
+     (await link.getAttribute('aria-label')).replace(/^View profile for /,''));
+   await hit(profile.getByRole('button',{name:'Close club profile'}));
    await profile.waitFor({state:'hidden'});assert(await centre.isVisible());
-   await centre.getByRole('button',{name:'Lineups',exact:true}).click();
+   assert.equal(await lineup.getAttribute('aria-pressed'),'true');
    await centre.getByText('Lineups unavailable.',{exact:true}).waitFor();
    await centre.getByRole('button',{name:'Stats',exact:true}).click();
    await centre.getByText('Match statistics unavailable.',{exact:true}).waitFor();

@@ -113,12 +113,17 @@
 .selection-row .fm-btn{padding-inline:8px}
 .selection-row select{padding-inline:6px}
 .setup-launch .fm-btn-primary{min-height:46px;font-size:14px;flex:1}
-.setup-review.fm-btn{display:none}
+.setup-jumps{display:none}
+#league-presets{scroll-margin-top:12px}
+#league-presets summary{display:list-item;line-height:28px}
+#league-presets .fm-control{flex-basis:120px}
 .setup-notes{font-size:12px;display:grid;gap:7px;color:var(--color-muted);overflow-wrap:anywhere}
 @media(max-width:950px){
   .setup-layout{grid-template-columns:minmax(0,1fr)}
   .setup-summary{position:static;max-height:none;overflow:visible}
-  .setup-review.fm-btn{display:inline-flex;min-height:46px;justify-content:center}
+  .setup-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .setup-jumps .fm-btn,#league-presets .fm-btn,#league-presets input{min-height:46px;padding-inline:6px}
+  #league-presets summary{line-height:44px}
   .club-setup :is(input,select,button){touch-action:manipulation}
   .saved-clubs{width:100%}
   .saved-clubs>div{position:static;margin-top:6px;width:100%}
