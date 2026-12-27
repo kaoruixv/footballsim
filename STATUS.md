@@ -1,11 +1,11 @@
 # Current project status (short handoff)
 
-## 1.4.3 R4 · Reserve, B, C and youth teams
+## 1.4.3 R4 · Reserve and youth football
 
-- Branch `codex/143-reserves` from verified 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. Implementation `822de5d26dea0cf8c7f2c11416fef50fa656d797`. [Rules, sources and limits](R4-RESERVES.md) and [55-association audit](R4-AUDIT.csv). Uses the baseline R3 selective-v9 engine. New Elo v8 previews pin `reserves-v1`. No version bump or 1.4.2 prerequisite.
-- PASS `node scripts/clubReserveFramework.mjs` and `node scripts/clubReserveSeasons.mjs` including both starts, 639 regional memberships through 2029, crest precedence, delayed cutoffs, independent play and old/new save round trips. PASS `npm run build`, `npm run test:release`, `node scripts/clubOpeningFixtures.mjs --catalogue`, clubUiBrowser (Chromium at 320/390/1280/1440), clubUi, clubProfiles and clubLeagueEngine.
-- During development the reserve catalogue/rules, scoring saves, Elo v8, league audit, Oberliga and table insights checks passed. `node scripts/clubAdvance.mjs half-year-v8 2028-07-01 selective 19` passed both starts before the final BUL/LVA boundary refinements. The focused R4 tests include those refinements. Local logs under `/workspace/` include `registry.log`, `r4final.log`, `advance.log` and `uiBrowser.log`.
-- Next review unresolved affiliations, licences and vacancy assignments in the ledger. Include the two R4 checks in 1.4.3 integration and run full release QA there. No main merge or deployment.
+- Verified implementation `f3ad2345015a34a08fb42d76576b232165729c9d` on `codex/143-reserves` from 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. [Rules and evidence](R4-RESERVES.md), [55-association audit](R4-AUDIT.csv) and [547 dated team entries](R4-TEAMS.csv). Uses baseline R3 selective-v9. New Elo v8 saves pin `reserves-v2`. Unmarked and v1 timelines keep their policies. No version bump or dependency for 1.4.2.
+- PASS `node scripts/clubReserveFramework.mjs` and `node scripts/clubReserveSeasons.mjs`. Both starts, 72 regional runs through July 2029, 2,086 checked reserve memberships, parent and sibling conflicts, dated exits, cup pass-down, crests, save round trips, cutoffs and independent play. PASS `node scripts/clubAdvance.mjs half-year-v8 2028-07-01 selective 19` for both starts including UEFA access and 15,618 historical results. Local logs in `/workspace/` include `r4-v2-catalogue.log`, `r4-v2-seasons2.log` and `reserve-v2-advance.log`.
+- PASS clubFederations, clubFederationFollowup, clubAssociationRules, clubLeagueAudit, clubReserveRules, clubScoringSaves, clubLeagueEngine, `npm run build` and `npm run test:release`. Earlier UI and profile checks covered `822de5d` during development. Full release QA remains for integration.
+- Review unconfirmed affiliations, licence decisions and unresolved placements before 1.4.3. No standalone youth league pack. A held admission leaves the projected place vacant pending evidence. Include the two R4 checks in integration. GitHub reports read-only access. No main merge or deployment.
 
 ## 1.4.1 release candidate
 
