@@ -29,7 +29,7 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 4. Re-run affected tests after each code change; unrelated verified evidence is reusable only if commit/config/dependencies justify it.
 5. Follow explicit QA instructions even if they exceed this minimum. Never replace full requested regression with smoke tests, weaken assertions or report unchecked cases as passing.
 
-The Pages workflow on main and codex/public-100-verified pushes and main pull requests includes a 16-shard season audit. Do not create a PR or push a deployment branch merely to test a small fix. Run full validation at the planned integration/release gate, with explicit deployment approval.
+The Pages workflow always runs its build, release, browser and both-start club advance gates. On main pushes it compares against the last successful main deployment, not just the previous commit. Only allowlisted club/data/QA paths use the designated national audit (10 scenarios starting 2026–27, 48 annual seasons across five shards). National/shared/unclassified changes, missing/non-ancestor baselines, PRs and manual dispatches use the full 170-scenario, 9,379-season, 16-shard audit. Full history also runs nightly. Do not create a PR or push a deployment branch merely to test a small fix. Explicit approval is still required to deploy.
 
 ## R1 integrated QA
 
@@ -55,3 +55,6 @@ node scripts/qaPortTest.mjs                             # requires localhost
 ### Optional legacy stress tests
 
 The 11 retired commands are preserved in `optionalLegacyPlan` in `scripts/qaPlan.mjs` for manual targeted stress/debugging. Elo v4/v5 are archive-only; retain archive/export and v6/v7 quick replay, both v8 paths, scoring-save replays across all scoring versions, and current match dynamics. Older standalone scoring parity and long older Elo simulations are not routine release gates. Run their saved commands directly when investigating legacy engine behavior.
+
+### 1.4.2 routine release QA
+The 67-gate plan runs `stage5cPublic.mjs` and `timelineWorkerBrowser.mjs` once inside `international-browser`; use `npm run test:5c:public` or `npm run test:worker` for isolated development checks. The current selective-v9 simulation still runs through July 2030. Legacy selective-v4 runs through July 2028 for both starts, preserving the exact August 2026 clash regression, save round-trip and allocation/history checks. Full legacy selective-v4 through 2030 and the v7 24-seed balance suite run nightly (`node scripts/qaNightly.mjs` locally); the v6/v7 save replays remain required. The pre-existing optional stress suite remains manual. Localhost permission denial stops the runner with remaining gates unchecked; resume in the Mac terminal on the same clean checkout, without `--fresh`. Never remove the lock file or treat unchecked gates as passed.

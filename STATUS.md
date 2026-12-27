@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.0 scoped club release QA integration · 2026-12-27
+
+- Local integration of `codex/club-deploy-scope` (`f93d0fc3`) and its verified `513ad2a2` 1.4.2 QA ancestry into database workstream `a92bf3f9`; only workflow, QA scripts and documentation changed. Database and all eight regional research trees preserved. The offline `research/db150/` path is now explicitly club-scoped.
+- Club-only main pushes relative to a successful deployment run 10 designated national scenarios (48 annual seasons / five shards) plus Jan/Jul 2026 club progression through 2030, existing build/browser gates and local 67-gate release runner. Historical 170-scenario audit retained nightly and for shared/national/unknown changes or absent verified baseline. Scope regression, actionlint, receipt guard and shell-runner regression PASS; actual cumulative 110 changed paths from `513ad2a2` all classify designated. Database/research/runtime diff against pre-integration `a92bf3f9` is empty. No engine changes or deployment.
+
 ## 1.5.0 database · 2026-12-27
 
 - Private codex/150-database payload 7e31ce9d on 7d6f040e. [SQLite, pinned inputs and audit](research/db150/README.md). Eight committed research trees, 18,243 consolidated identities, 76 redirects. Retrospective fields cover 15,463 January and 13,452 July clubs including feeders. No runtime changes or deployment.

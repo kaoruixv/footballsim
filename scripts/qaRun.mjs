@@ -45,6 +45,7 @@ function run(){
     receipt.artifact=artifact();
     console.log('Candidate '+receipt.identity.candidate);
     save(file,receipt);
+    let permissionBlocked=false;
     for(const [name,cmd,...params] of gates){
       const start=Date.now();
       const cached=!fresh&&reuse(dir,receipt,name,index.sources[name]);
@@ -67,7 +68,9 @@ function run(){
           if(!receipt.artifact)appendFileSync(path,'\nMissing production output');
         }
         const ok=child.status===0&&!!receipt.artifact;
-        const status=ok?'pass':classify(readFileSync(path,'utf8'));
+        const log=ok?'':readFileSync(path,'utf8');
+        const status=ok?'pass':classify(log);
+        permissionBlocked=status==='environment'&&/listen (?:EPERM|EACCES).*127\.0\.0\.1/i.test(log);
         receipt.checks[name]=result(dir,name,status,{exit:child.status,signal:child.signal,ms:Date.now()-start});
         if(!ok){
           failures.push(name+' ('+status+')');
@@ -78,6 +81,10 @@ function run(){
       const success=receipt.checks[name].status==='pass';
       appendFileSync(join(dir,'summary.txt'),(success?'PASS ':'FAIL ')+name+'\n');
       if(success)passed++;
+      if(permissionBlocked){
+        console.error('Localhost permission denied. Stop here and resume in your Mac terminal; unchecked gates remain required.');
+        break;
+      }
       if(!success&&(name==='build'||receipt.checks[name].signal))break;
     }
     const current=identity();
@@ -88,7 +95,8 @@ function run(){
     receipt.finished=new Date().toISOString();
     save(file,receipt);
     if(receipt.state==='passed')verify(dir,load(pointer),current,output);
-    console.log([receipt.state,passed+'/'+gates.length+' passed',reused+' reused',...failures].join(' · '));
+    const unchecked=gates.length-Object.keys(receipt.checks).length;
+    console.log([receipt.state,passed+'/'+gates.length+' passed',reused+' reused',...(unchecked?[unchecked+' unchecked']:[]),...failures].join(' · '));
     if(failures.length)process.exitCode=1;
   }catch(error){
     receipt.state='invalid';

@@ -54,19 +54,17 @@ export const plan = [
   ["reserve-catalogue", "node", "scripts/clubReserveCatalogue.mjs"],
   ["club-reserve-rules", "node", "scripts/clubReserveRules.mjs"],
   ["elo-v8-approved", "node", "scripts/clubEloV8.mjs"],
-  ["elo-v7-balance", "node", "scripts/clubEloV7.mjs"],
   ["elo-v7-replay", "node", "scripts/clubEloV2.mjs", "half-year-v7"],
   ["elo-v6-replay", "node", "scripts/clubEloV2.mjs", "half-year-v6"],
   ["elo-save-archive", "node", "scripts/clubEloArchiveBrowser.mjs"],
-  ["elo-v8-selective", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19", "selective-v4"],
+  ["elo-v8-legacy-compat", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2028-07-01", "selective", "19", "selective-v4"],
   ["elo-v8-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19"],
   ["combinedCalendarBrowser", "node", "scripts/combinedCalendarBrowser.mjs"],
   ["combined-full", "node", "scripts/combinedCalendarBrowser.mjs", "--full-scope"],
+  // Includes stage5cPublic.mjs and timelineWorkerBrowser.mjs; do not run them twice.
   ["international-browser", "npm", "run", "test:international:browser"],
   ["national-browser", "npm", "run", "test:national:browser"],
   ["timelines-browser", "npm", "run", "test:timelines:browser"],
-  ["5c-public", "npm", "run", "test:5c:public"],
-  ["worker", "npm", "run", "test:worker"],
   ["mobile", "npm", "run", "test:mobile"],
   ["performance", "npm", "run", "test:performance"],
   ["full-save-browser", "node", "scripts/saveBrowser.mjs"],
@@ -85,4 +83,10 @@ export const optionalLegacyPlan = [
   ["elo-v5-full-pyramid", "node", "scripts/clubAdvance.mjs", "half-year-v5", "2030-07-01", "full", "19", "selective-v4"],
   ["selective-19", "node", "scripts/clubAdvance.mjs", "half-year-v6", "2036-07-01", "selective", "19"],
   ["selective-731", "node", "scripts/clubAdvance.mjs", "half-year-v6", "2036-07-01", "selective", "731"],
+];
+
+// Former routine legacy checks, intentionally run in full by nightly CI.
+export const nightlyLegacyPlan = [
+  ["elo-v7-balance", "node", "scripts/clubEloV7.mjs"],
+  ["elo-v8-selective", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19", "selective-v4"],
 ];

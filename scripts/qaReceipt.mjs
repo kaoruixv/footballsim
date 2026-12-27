@@ -61,24 +61,46 @@ export function classify(log){
   return 'test';
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-// A direct policy-only commit may retire gates without invalidating unchanged
-// game/fixture/test evidence. No arbitrary commit, command, or toolchain reuse.
+// A direct policy-only reduction or isolated test-only correction may transfer
+// unchanged evidence. Shared gate commands must match exactly.
 const policyPaths=new Set(['scripts/qaPlan.mjs','scripts/qaReceipt.mjs',
-  'scripts/qaReceiptTest.mjs','scripts/qaRunnerTest.mjs','TESTING.md','STATUS.md']);
-function policyOnlyReduction(previous,current){
+  'scripts/qaReceiptTest.mjs','scripts/qaRunnerTest.mjs','scripts/qaNightly.mjs',
+  '.github/workflows/editions.yml','scripts/clubLauncherBrowser.mjs','TESTING.md','STATUS.md']);
+function policyOnlyReduction(previous,current,name){
   if(!previous||!current)return false;
   const {candidate:before,tree:oldTree,plan:oldPlan,...oldConfig}=previous;
   const {candidate:after,tree:newTree,plan:newPlan,...newConfig}=current;
   if(!same(oldConfig,newConfig)||!Array.isArray(oldPlan)||!Array.isArray(newPlan)||
      !/^[0-9a-f]{40,64}$/.test(before??''))return false;
-  if(!/^[0-9a-f]{40,64}$/.test(after??'')||oldPlan.length<=newPlan.length)return false;
+  const unchangedPlan=same(oldPlan,newPlan);
+  if(!/^[0-9a-f]{40,64}$/.test(after??'')||(!unchangedPlan&&oldPlan.length<=newPlan.length))return false;
   const names=new Set(newPlan.map(([name])=>name));
-  if(names.size!==newPlan.length||!same(oldPlan.filter(([name])=>names.has(name)),newPlan))return false;
+  const oldNames=new Set(oldPlan.map(([name])=>name));
+  // A replacement must have a new name and be executed; a changed command
+  // under an existing name blocks transfer. Preserve relative shared order.
+  if(names.size!==newPlan.length||oldNames.size!==oldPlan.length||
+     !same(oldPlan.filter(([name])=>names.has(name)),newPlan.filter(([name])=>oldNames.has(name))))return false;
   try{
     if(git('rev-list','--parents','-n','1',after)!==after+' '+before||git('rev-parse',before+'^{tree}')!==oldTree||
        git('rev-parse',after+'^{tree}')!==newTree||git('rev-parse','HEAD')!==after)return false;
     const changed=git('diff','--no-renames','--name-only','-z',before,after).split('\0').filter(Boolean);
-    return changed.includes('scripts/qaPlan.mjs')&&changed.every(path=>policyPaths.has(path));
+    // The two combined modes invoke the same standalone browser script. A
+    // direct test-only correction must rerun both but not unrelated suites.
+    if(unchangedPlan){
+      const test='scripts/combinedCalendarBrowser.mjs';
+      const allowed=new Set([test,'scripts/qaReceipt.mjs','scripts/qaRunnerTest.mjs','STATUS.md']);
+      const affected=[['combinedCalendarBrowser','node',test],['combined-full','node',test,'--full-scope']];
+      return changed.includes(test)&&changed.every(path=>allowed.has(path))&&
+        affected.every(gate=>newPlan.some(row=>same(row,gate)))&&!affected.some(([id])=>id===name);
+    }
+    if(!changed.includes('scripts/qaPlan.mjs')||!changed.every(path=>policyPaths.has(path)))return false;
+    // This standalone test is referenced only by its own gate. Its correction
+    // must invalidate that gate even if a previous run claimed a pass.
+    if(changed.includes('scripts/clubLauncherBrowser.mjs')){
+      const launcher=['clubLauncherBrowser','node','scripts/clubLauncherBrowser.mjs'];
+      if(name===launcher[0]||!oldPlan.some(gate=>same(gate,launcher))||!newPlan.some(gate=>same(gate,launcher)))return false;
+    }
+    return true;
   }catch{return false;}
 }
 
@@ -96,7 +118,7 @@ export function reuse(dir,receipt,name,source){
   const prior=join(dirname(dir),source);
   const previous=load(join(prior,'receipt.json'));
   const check=previous?.checks?.[name];
-  if((!same(previous?.identity,receipt.identity)&&!policyOnlyReduction(previous?.identity,receipt.identity))||previous.artifact!==receipt.artifact||
+  if((!same(previous?.identity,receipt.identity)&&!policyOnlyReduction(previous?.identity,receipt.identity,name))||previous.artifact!==receipt.artifact||
      previous.state==='invalid'||!valid(prior,name,check))return null;
   copyFileSync(join(prior,check.log),join(dir,check.log));
   return {...check,reusedFrom:source};

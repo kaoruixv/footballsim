@@ -89,10 +89,49 @@ try{
   run(['--verify'],1); // cannot deploy a stale receipt directly
   assert.match(run(),/2\/2 passed · 2 reused/);
   run(['--verify']);
+  // Replacing a retired gate with a new, shorter check may reuse only shared checks.
+  const four=three.replace("['retired','node','probe.mjs']", "['retired','node','probe.mjs'],['long','node','probe.mjs']");
+  write('scripts/qaPlan.mjs',four);
+  git('commit','-qam','expand fixture plan for replacement');
+  assert.match(run(),/4\/4 passed · 0 reused/);
+  const replacement=three.replace("'retired'","'short-compat'");
+  write('scripts/qaPlan.mjs',replacement);
+  git('commit','-qam','replace two retired gates by shorter compatibility check');
+  const shortened=run();
+  assert.match(shortened,/3\/3 passed · 2 reused/);
+  assert.match(shortened,/\[3\/3\] short-compat/);
+  run(['--verify']);
+  // The standalone launcher script correction invalidates only its own gate.
+  const launcherOld=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['clubLauncherBrowser','node','scripts/clubLauncherBrowser.mjs'],['retired','node','probe.mjs']];`;
+  write('scripts/clubLauncherBrowser.mjs','// original launcher');
+  write('scripts/qaPlan.mjs',launcherOld);
+  git('add','.');git('commit','-qm','fixture launcher gate and optional gate');
+  assert.match(run(),/4\/4 passed · 0 reused/);
+  write('scripts/clubLauncherBrowser.mjs','// corrected launcher');
+  write('scripts/qaPlan.mjs',launcherOld.replace(",['retired','node','probe.mjs']",''));
+  git('commit','-qam','policy reduction and isolated launcher test correction');
+  const launcherFixed=run();
+  assert.match(launcherFixed,/3\/3 passed · 2 reused/);
+  assert.match(launcherFixed,/\[3\/3\] clubLauncherBrowser/);
+  run(['--verify']);
+  // A shared standalone test correction reruns both modes; unchanged scope and
+  // matching artefact still permit unrelated checks to transfer.
+  const sharedPlan=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],['combined-full','node','scripts/combinedCalendarBrowser.mjs','--full-scope']];`;
+  write('scripts/combinedCalendarBrowser.mjs','// original calendar checks');
+  write('scripts/qaPlan.mjs',sharedPlan);
+  git('add','.');git('commit','-qm','fixture shared calendar gates');
+  assert.match(run(),/4\/4 passed · 0 reused/);
+  write('scripts/combinedCalendarBrowser.mjs','// corrected catalogue check');
+  git('commit','-qam','correct shared calendar test only');
+  const calendarFixed=run();
+  assert.match(calendarFixed,/4\/4 passed · 2 reused/);
+  assert.match(calendarFixed,/\[3\/4\] combinedCalendarBrowser/);
+  assert.match(calendarFixed,/\[4\/4\] combined-full/);
+  run(['--verify']);
   // Removing a gate AND changing game data must never transfer receipts.
   write('scripts/qaPlan.mjs',three);
-  git('commit','-qam','expand fixture plan again');
-  assert.match(run(),/3\/3 passed · 0 reused/);
+  git('commit','-qam','reduce shared fixture plan and introduce a new gate');
+  assert.match(run(),/3\/3 passed · 2 reused/);
   write('scripts/qaPlan.mjs',two);
   write('data.json','{"changed":true}');
   git('commit','-qam','retire gate and change game data');
@@ -104,7 +143,16 @@ try{
   write('scripts/qaPlan.mjs',two.replace("'probe.mjs']","'probe.mjs','changed']"));
   git('commit','-qam','retire gate and change retained test command');
   assert.match(run(),/2\/2 passed · 0 reused/);
-  console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation and deployment guards');
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['blocked','node','blocked.mjs'],['later','node','probe.mjs']];`);
+  write('blocked.mjs',`throw Error('listen EPERM: operation not permitted 127.0.0.1');`);
+  git('add','.');
+  git('commit','-qm','simulate denied localhost');
+  const blocked=run([],1);
+  assert.match(blocked,/Localhost permission denied/);
+  assert.match(blocked,/1\/3 passed.*1 unchecked/);
+  assert.doesNotMatch(blocked,/\[3\/3\] later/);
+  run(['--verify'],1);
+  console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');
 }finally{
   if(active?.exitCode===null)process.kill(-active.pid,'SIGKILL');
   rmSync(root,{recursive:true,force:true});

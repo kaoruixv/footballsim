@@ -40,7 +40,9 @@ try {
         const layout=await p.evaluate(()=>{
           const viewport=document.documentElement.clientWidth;
           const bounds=selector=>{
-            const {left,right,top,bottom}=document.querySelector(selector).getBoundingClientRect();
+            const node=document.querySelector(selector);
+            if(!node)throw new Error("Missing launcher region: "+selector);
+            const {left,right,top,bottom}=node.getBoundingClientRect();
             return {left,right,top,bottom};
           };
           return {viewport,desktop:matchMedia('(min-width: 951px)').matches,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
@@ -201,11 +203,13 @@ try {
       assert(!Object.values(save.settings).includes('detailed'))
       if(shared)assert(save.europe.some(e=>e.qualifying),JSON.stringify(save.europe))
       await p.reload()
+      await p.getByLabel('Search competitions').waitFor()
+      await fits() // The launcher is visible before opening the saved timeline.
       await hit(p.getByText(/^Continue a timeline/))
       await click(new RegExp('^UEFA only '+date))
       await p.getByText('Saved · Revision '+(shared?1:2),{exact:true}).waitFor({timeout:90000})
       assert.equal((await readSave(p,name)).start,date)
-      await fits()
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1&&document.body.scrollWidth<=document.documentElement.clientWidth+1),'Reopened timeline exceeds the viewport')
       assert.deepEqual(errors,[])
       console.log(width+'px '+date+' · country order, filters, dependencies, cup, UEFA-only save and domestic levels passed')
     }finally{await context.close()}
