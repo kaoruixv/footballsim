@@ -90,8 +90,15 @@ export class Calendar {
     const end=(year+1)+(annual?'-01-01':'-07-01')
     const league=stage==='league'||stage.startsWith('split-')||!!this.input.options.fixturePolicy&&/^(opening|closing)(-top|-bottom)?$/.test(stage)
     const top=league && /^[A-Z]{3}\.1$/.test(e.competition)
-    const previous=[latest.get(home)??'',latest.get(away)??''].sort()[1]
-    const floor=[this.input.start,year+(annual?'-01-01':'-07-01'),delay??'',previous?day(previous,2):''].sort().at(-1)!
+    const h=latest.get(home)??'',a=latest.get(away)??''
+    const previous=h>a?h:a
+    let floor=year+(annual?'-01-01':'-07-01')
+    if(this.input.start>floor)floor=this.input.start
+    if(delay&&delay>floor)floor=delay
+    if(previous){
+      const rest=day(previous,2)
+      if(rest>floor)floor=rest
+    }
     const venue=!plan.neutral && this.input.options.venues?.[home]
     const breaks=this.regulation(e.competition,e.season)?.breaks
     const busy=(d:string)=>this.fixed.has(d,home)||this.fixed.has(d,away)||

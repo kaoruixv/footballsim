@@ -139,6 +139,9 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
   // with every effective settlement, including after a split advance.
   const incremental=previous&&input.date>previous.date&&!input.options.coaching&&
     !input.played.length&&!Object.keys(input.edits).length
+  // Carry provisional pairings only between adjacent half-year predictions
+  // of this command. The final projection and every validation start cold.
+  let prediction:Map<string,Fixture>|undefined
   const maximum=4+2*(Number(input.date.slice(0,4))-Number(input.start.slice(0,4))+1)
   for(let pass=0;pass<maximum;pass++){
     if(incremental){
@@ -146,16 +149,20 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
       if(boundary<input.date){
         const partial={...input,date:boundary}
         const builder=ratedBuilder(build,history)
-        history=settleRatings(input.options.scoringPolicy===currentScoringPolicy?managedProjection(partial,previous,builder):builder(partial))
+        history=settleRatings(input.options.scoringPolicy===currentScoringPolicy?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
         continue
       }
     }
+    prediction=undefined
     const next=run(ratedBuilder(build,history))
     const settled=settleRatings(next)
     // A settlement on the first unplayed day cannot affect any earlier match.
     const applied=settled.at(-1)?.date===input.date?settled.slice(0,-1):settled
     const used=history.at(-1)?.date===input.date?history.slice(0,-1):history
-    if(JSON.stringify(used)===JSON.stringify(applied)){
+    // Verification also covers the last (not yet effective) boundary.
+    // Compare one period at a time, without serializing the ledger twice.
+    const expected=verify??used,actual=verify?settled:applied
+    if(expected.length===actual.length&&actual.every((p,i)=>JSON.stringify(p)===JSON.stringify(expected[i]))){
       // An intermediate pass can have different knockout entrants. Enforce
       // the saved coaching-log keys only on the final, converged replay.
       if(!previous&&input.options.coaching)
@@ -878,7 +885,7 @@ function validate(value: unknown, start: Start, settings: Settings): asserts val
   }
   const replay = project({ packs, seed, start, date, options, played, edits, regenerations:state.regenerations, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: state.settings },undefined,state.ratingHistory)
   check(JSON.stringify(replay.ratingAsOf)===JSON.stringify(state.ratingAsOf),'Invalid explicit rating windows')
-  check(JSON.stringify(replay.ratingHistory)===JSON.stringify(state.ratingHistory),'Invalid seasonal club Elo history')
+  if(!options.eloPolicy)check(state.ratingHistory===undefined,'Invalid seasonal club Elo history')
   check(!replay.invalidated.length && Array.isArray(state.editions) && replay.editions.length===state.editions.length &&
     replay.editions.every((edition,i)=>JSON.stringify(edition)===JSON.stringify(state.editions[i])),
     'Inconsistent club results or progression')

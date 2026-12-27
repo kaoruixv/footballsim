@@ -4,7 +4,13 @@ import {createServer} from 'vite'
 
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 try{
-  const {apply,create,current,leaguePhases,clubEngine,qualifiedClubs,competitionProgress}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  const {standings,apply,create,current,leaguePhases,clubEngine,qualifiedClubs,competitionProgress}=await server.ssrLoadModule('/src/engine/club/index.ts')
+  // Three teams draw level on points. Head GD separates A from B and C,
+  // whose mutual game must then replace the original three-team mini-table.
+  const tie=[['A','B',3,0],['B','C',2,0],['C','A',5,4]].map(([home,away,hg,ag])=>
+    ({home,away,score:{hg,ag},counts:true}))
+  const order=['headPoints','headGd','headGoals']
+  assert.deepEqual(standings(['C','B','A'],tie,{}, {order}).map(r=>r.club),['A','B','C'])
   const {resolveSelection}=await server.ssrLoadModule('/src/club/bridge.ts')
   const {poolOrder,poolPlaces}=await server.ssrLoadModule('/src/engine/club/pools.ts')
   const {Calendar}=await server.ssrLoadModule('/src/engine/club/calendar.ts')

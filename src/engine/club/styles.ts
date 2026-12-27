@@ -22,6 +22,10 @@ export function preset(name:string):Tactics{
 export function clubStyle(id:string){
   return names[Math.floor(variation('club-style/'+id)*names.length)%names.length]
 }
-export function startingPlan(id:string,plan:TeamPlan={}){
-  return {...plan,tactics:{...styles[clubStyle(id)],...plan.tactics}}
+// Automatic kickoff sheets are read-only historical data. Share just the
+// six presets, including across structured clones and IndexedDB writes.
+const defaults=Object.fromEntries(names.map(name=>[name,Object.freeze({tactics:Object.freeze({...styles[name]})})]))
+export function startingPlan(id:string,plan?:TeamPlan):TeamPlan&{tactics:Tactics} {
+  const style=clubStyle(id)
+  return plan?{...plan,tactics:{...styles[style],...plan.tactics}}:defaults[style]
 }

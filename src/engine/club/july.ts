@@ -25,10 +25,12 @@ const late:Record<string,Record<string,string>> = {
 export function julyEntries(clubs:Record<string,Club>, published:Set<string>) {
   const routes:Access={}
   const used=new Set(published)
+  // All placeholders added below immediately enter used.
+  const available=Object.values(clubs)
   for (const [slot,hosts] of Object.entries(late)) {
     routes[slot]=[]
     for (const [association,names] of Object.entries(hosts)) for (const name of names.split('|')) {
-      const match=Object.values(clubs).find(c=>c.association===association && !used.has(c.id) && c.name.includes(name))
+      const match=available.find(c=>c.association===association && !used.has(c.id) && c.name.includes(name))
       const id=match?.id ?? 'c4-july-'+association+'-'+name.replace(/[^a-z0-9]/gi,'')
       if (!match) clubs[id]={id,name,association,elo:null,estimate:1450,placeholder:true}
       routes[slot].push(id)

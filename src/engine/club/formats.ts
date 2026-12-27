@@ -99,35 +99,43 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
       if (!hosted) { row.awayGoals += ag; row.awayWins += Number(diff > 0) }
     }
   }
-  for (const { home, away } of played) for (const [a, b] of [[home, away], [away, home]]) {
-    const r = rows.get(a)!, op = rows.get(b)!
-    r.oppPoints += op.points
-    r.oppGd += op.gd
-    r.oppGf += op.gf
+  for (const { home, away } of played) {
+    const h=rows.get(home)!, a=rows.get(away)!
+    h.oppPoints+=a.points
+    h.oppGd+=a.gd
+    h.oppGf+=a.gf
+    a.oppPoints+=h.points
+    a.oppGd+=h.gd
+    a.oppGf+=h.gf
   }
   // Rebuild a mini-table only for clubs still tied at a head-to-head criterion.
   let groups = [[...rows.values()]]
   const criteria = rules.order ?? ['gd','gf'] as Criterion[]
+  // Consecutive head-to-head criteria reuse the same mini-table until
+  // the tie splits. A subgroup must re-evaluate its own meetings.
+  const minis=new Map<Row[],Map<string,Row>>()
   for (let step=-1;step<criteria.length;step++) {
     groups = groups.flatMap(group => {
       if (group.length < 2) return [group]
       const criterion=step<0?'points':group.length===2 && rules.twoClubOrder ? rules.twoClubOrder[step] : criteria[step]
       if (!criterion) return [group]
-      const members = new Set(group.map(r => r.club))
-      // Carrying a row must not discard earlier head-to-head results or
-      // add those goals to the overall totals a second time.
-      const meetings = criterion.startsWith('head') ? [...priorMeetings, ...(rules.priorHeadOnly?[]:played)].filter(g =>
-        g.score && g.counts && members.has(g.home) && members.has(g.away)) : []
-      if (criterion.startsWith('head') && rules.headGames &&
-        meetings.length < group.length * (group.length - 1) * rules.headGames / 2) return [group]
-      const mini = criterion.startsWith('head') ? standings([...members], meetings, {}, { points, order: [], shootoutBonus: rules.shootoutBonus }) : []
+      let mini=minis.get(group)
+      if(criterion.startsWith('head')&&!mini){
+        const members=new Set(group.map(r=>r.club))
+        const source=rules.priorHeadOnly?priorMeetings:priorMeetings.length?[...priorMeetings,...played]:played
+        const meetings=source.filter(g=>g.score&&g.counts&&members.has(g.home)&&members.has(g.away))
+        if(rules.headGames&&meetings.length<group.length*(group.length-1)*rules.headGames/2)return [group]
+        const table=standings([...members],meetings,{}, {points,order:[],shootoutBonus:rules.shootoutBonus})
+        mini=new Map(table.map(r=>[r.club,r]))
+        minis.set(group,mini)
+      }
       const value = (row: Row) => {
         switch (criterion) {
-          case 'headPoints': return mini.find(r => r.club === row.club)!.points
-          case 'headAwayGoals': return mini.find(r => r.club === row.club)!.awayGoals
-          case 'headGd': return mini.find(r => r.club === row.club)!.gd
-          case 'headWins': return mini.find(r => r.club === row.club)!.won
-          case 'headGoals': return mini.find(r => r.club === row.club)!.gf
+          case 'headPoints': return mini!.get(row.club)!.points
+          case 'headAwayGoals': return mini!.get(row.club)!.awayGoals
+          case 'headGd': return mini!.get(row.club)!.gd
+          case 'headWins': return mini!.get(row.club)!.won
+          case 'headGoals': return mini!.get(row.club)!.gf
           case 'rounding': return rules.rounding?.[row.club] ?? 0
           case 'discipline': return -(rules.discipline?.[row.club] ?? 0)
           case 'coefficient': return rules.coefficient?.[row.club] ?? 0
@@ -141,6 +149,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
         if (!buckets.has(v)) buckets.set(v, [])
         buckets.get(v)!.push(row)
       }
+      if(buckets.size===1)return [group]
       return [...buckets.keys()].sort((a, b) => b - a).map(v => buckets.get(v)!)
     })
   }
