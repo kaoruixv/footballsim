@@ -1,3 +1,4 @@
+import {annexPlan,annexRows,localEvidence,minimumLeagueCompetition} from '../engine/club/qualification'
 import {reserveRulesEnabled,reserveTeam,reserveTierAllowed} from '../engine/club/reserveRules'
 import {rolling, seasonScores, type SeasonScores} from '../engine/club/coefficients'
 import {startingHistory,januaryOpening} from '../engine/club/uefaHistory'
@@ -29,7 +30,7 @@ export function coefficientView(packs:Pack[],state?:State) {
   const currentYear=Math.max(clockYear,...state?.editions.filter(e=>e.competition.startsWith('UEFA.')&&e.entries).map(e=>seasonYear(e.season))??[])
   const annual=new Map(displayHistory.map(s=>[s.year,s]))
   const currentEditions=state?.editions.filter(e=>e.competition.startsWith('UEFA.')&&seasonYear(e.season)===currentYear&&e.entries)??[]
-  const current=annual.get(currentYear)??(currentEditions.length?seasonScores(currentYear,currentEditions,state?.start==='2026-01-01'&&currentYear===2025?januaryOpening:undefined,true):undefined)
+  const current=annual.get(currentYear)??(currentEditions.length?seasonScores(currentYear,currentEditions,state?.start==='2026-01-01'&&currentYear===2025?januaryOpening:undefined,true,state?.options.qualificationPolicy?{securedBonuses:true}:undefined):undefined)
   const earned:Record<string,number>={}
   for(const s of annual.values())if(end!==undefined&&s.year<=end&&s.year>end-5)for(const [id,n] of Object.entries(s.clubs))earned[id]=(earned[id]??0)+n
   return {history,displayHistory,end,currentYear,annual,current,earned,archiveOnly:!history.length&&!!displayHistory.length,...scores}
@@ -40,10 +41,12 @@ export function accessView(history:SeasonScores[],entryYear:number,state?:State)
   const order=state?domesticOrder(state.start,state.options,history,entryYear):associationOrder(history,entryYear,fullFrom)
   const referenceComplete=new Set(history.filter(s=>s.year>=fullFrom&&s.year<=entryYear-2&&s.year>entryYear-7).map(s=>s.year)).size===5
   const totals=rolling(history,entryYear-2,{}).associations
-  return [...order,'LIE'].map((host,i)=>{
-    const plan=modern?allocation(i+1):allocations[host]
-    const slots=host==='LIE'?['co.Q2M']:plan?('slots' in plan?[...plan.slots,plan.cup,...plan.league]:[...plan.champions,plan.cup,...plan.league]):[]
-    return {host,rank:host==='LIE'?undefined:i+1,coefficient:totals[host],slots,modern,referenceComplete}
+  const revised=!!state?.options.qualificationPolicy
+  return (revised?order:[...order,'LIE']).map((host,i)=>{
+    const plan=revised?annexPlan(host,order,entryYear,state!.options):modern?allocation(i+1):allocations[host]
+    const slots=!revised&&host==='LIE'?['co.Q2M']:plan?('slots' in plan?[...plan.slots,plan.cup,...plan.league]:[...plan.champions,plan.cup,...plan.league]):[]
+    const historic=revised&&(entryYear===2025||entryYear===2026)?annexRows(entryYear).find(r=>r.host===host):undefined
+    return {host,rank:!revised&&host==='LIE'?undefined:i+1,coefficient:historic?Number(historic.coefficient):totals[host],slots,modern,referenceComplete:!!historic||referenceComplete}
   })
 }
 
@@ -253,24 +256,31 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     if(access&&host!=='LIE'){
       // Cup slot is not a league slot. League routes may shift after cup,
       // titleholder and performance-spot settlements.
-      const plan=access.modern?allocation(access.rank!):allocations[host]
+      const plan=state?.options.qualificationPolicy?annexPlan(host,domesticOrder(state.start,state.options,history,year+1),year+1,state.options):access.modern?allocation(access.rank!):allocations[host]
       if(plan){
         const slots='slots' in plan?plan.slots:plan.champions
         const options=state?.options??{}
         const barred=new Set(options.regulations?.['UEFA/'+season(year+1)]?.excluded)
         const eligible=e.table.filter(({club})=>eligibleForEurope(e.clubs[club],club,host,options,barred,(options.domesticVersion??0)>=5))
         const routes=[...slots,...plan.league]
-        const contested=host==='ENG'&&packs.some(p=>p.competition==='ENG.EFL')||hasEuropeanPlayoff(host,year)
+        const contested=host==='ENG'&&(!!options.qualificationPolicy||packs.some(p=>p.competition==='ENG.EFL'))||hasEuropeanPlayoff(host,year)
         if(contested&&routes.at(-1)?.startsWith('co.'))routes.pop()
         routes.forEach((slot,i)=>{
           const row=eligible[i]
           if(!row||playoff.has(row.club))return
           const rank=clinched.get(row.club)
           const settledAllocation=access.referenceComplete||!!state&&(!state.packs.some(p=>p.competition.startsWith('UEFA.'))||year-1<seasonYear(state.start))
-          const guaranteed=settledAllocation&&rank&&rank.worst<=routes.filter(s=>competitionLabel(s)===competitionLabel(slot)).length+routes.findIndex(s=>competitionLabel(s)===competitionLabel(slot))
+          const decision=options.regulations?.[e.competition+'/'+e.season]?.qualificationNomination
+          const verifiedLocal=localEvidence(host)==='explicit'||!!decision?.source?.trim()
+          const guarantee=state?.options.qualificationPolicy&&verifiedLocal&&rank&&'slots' in plan?minimumLeagueCompetition(plan,rank.worst,contested):undefined
+          const guaranteed=state?.options.qualificationPolicy?!!(access.referenceComplete&&guarantee&&competitionLabel(guarantee)===competitionLabel(slot)):settledAllocation&&rank&&rank.worst<=routes.filter(s=>competitionLabel(s)===competitionLabel(slot)).length+routes.findIndex(s=>competitionLabel(s)===competitionLabel(slot))
           const marker=europeanMark(slot,!guaranteed)
           if(guaranteed)marker.title='At least '+competitionLabel(slot)+' secured through league position'
           if(!hasEuropean||guaranteed&&marks.get(row.club)?.some(m=>m.kind===marker.kind))put(row.club,marker)
+          if(options.qualificationPolicy&&access.referenceComplete&&guarantee&&!guaranteed){
+            const minimum=europeanMark(guarantee,false)
+            put(row.club,{...minimum,title:'At least '+competitionLabel(guarantee)+' secured through league position'})
+          }
         })
       }
     }

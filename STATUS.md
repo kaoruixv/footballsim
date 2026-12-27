@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.x R5 European qualification — staged
+
+- Dedicated branch `codex/142-qualification` from `171045909bf6705a86385b3be23e1449a8d35a6f`. [R5 handoff and R3 contract](R5-QUALIFICATION.md): 110 original/adjusted access rows, explicit league/cup and titleholder/EPS allocation, dynamic ranks, opt-in save policy and conservative early qualification. Existing opening fields, legacy policy and linked rounds preserved.
+- The research annex is not fully certified; missing federation selectors or outcomes withhold projected draws. Keep the new policy opt-in pending R3 approvals. No release version change, push, merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.

@@ -13,15 +13,16 @@ export type Summary = {
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
   domesticPolicy?:'selective-v9';
   russiaAccess?:'from-2027-v1';
+  qualificationPolicy?:'annex-v1';
   scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
 export type Timeline = Summary & {kind:'club'; schema:1; database:string; snapshot:Snapshot; national?:CombinedNational};
 
-export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess']):Timeline {
+export function create(name:string, start:Start, packs:Pack[], settings:Settings, seed:number,eloPolicy?:Timeline['eloPolicy'],russiaAccess?:Timeline['russiaAccess'],qualificationPolicy?:Timeline['qualificationPolicy']):Timeline {
   const timeline:Timeline = {id:crypto.randomUUID(), kind:'club', schema:1, database:databaseVersion,
     name:name.trim(), start, date:start, revision:0, saved:0, seed,
-    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}),
+    settings:{...settings}, snapshot:{packs,edits:{}}, ...(eloPolicy?{eloPolicy}:{}), ...(russiaAccess?{russiaAccess}:{}), ...(qualificationPolicy?{qualificationPolicy}:{}),
     // Pin once at creation. Branch, begin, restore and replay never infer a model.
     ...(!eloPolicy||playableClubSave({eloPolicy})?{domesticPolicy:'selective-v9' as const}:{}),
     ...(playableClubSave({eloPolicy})?{scoringPolicy:currentScoringPolicy}:{})};
@@ -50,6 +51,7 @@ export function validate(t:Timeline) {
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.russiaAccess===undefined||t.russiaAccess==='from-2027-v1'&&t.domesticPolicy==='selective-v9'&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid Russia access setting');
+  check(t.qualificationPolicy===undefined||t.qualificationPolicy==='annex-v1'&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid qualification save policy');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&
@@ -76,6 +78,7 @@ export function validate(t:Timeline) {
     engine.validate(simulation.state,t.start,t.settings);
     const input=simulation.state;
     check(input.options.russiaAccess===t.russiaAccess,'Mismatched Russia access policy');
+    check(input.options.qualificationPolicy===t.qualificationPolicy,'Mismatched qualification policy');
     check(input.options.scoringPolicy===t.scoringPolicy,'Mismatched club scoring policy.');
     check(!t.domesticPolicy||input.options.domesticPolicy===t.domesticPolicy,'Mismatched domestic save policy.');
     check(input.options.eloPolicy===t.eloPolicy,'Mismatched club Elo policy.');
@@ -199,7 +202,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
     snapshot=begin(snapshot,t.seed,settings,action.reserve,t.eloPolicy,action.realRosters,
       adaptive&&action.realRosters!==undefined?'starter-first-v1':undefined,
       adaptive?'final-parent-v1':undefined,t.database===databaseVersion?'played-fixture-v1':undefined,action.historicalCutoff,
-      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess);
+      previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
     const state=engine.apply(snapshot.simulation.state,action,settings);

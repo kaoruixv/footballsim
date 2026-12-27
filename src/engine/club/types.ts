@@ -115,12 +115,16 @@ export type Options = MatchOptions & {
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
     feederEntrants?: string[]
+    // R3-approved season-specific exception. An absent winner is never inferred.
+    qualificationNomination?: {source:string;cup?:import('./qualification').CupOutcome;lastRoute?:import('./qualification').CupOutcome}
     leagueCupWinner?:string; withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
     prohibited?: [string,string][]
   }>
   venues?: Record<string,string>
   cupRegions?: Record<string,string>
   uefaPolicy?: 'linked-v1'
+  // Experimental R5 policy; omitted legacy saves retain the original resolver.
+  qualificationPolicy?: 'annex-v1'
   coefficientHistory?: NonNullable<Edition['coefficients']>[]
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>

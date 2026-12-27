@@ -107,7 +107,8 @@ for(const [version,label] of Object.entries(baseCopyVersions)){
   }
 }
 const reinstatedVersions=Object.fromEntries(Object.entries({...baseCopyVersions,...scoredVersions}).filter(([version])=>version.includes('-selective-v9-linked-v1')).map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-from-2027-v1'),label+' · Russian UEFA reinstatement']))
-export const copyVersions={...baseCopyVersions,...scoredVersions,...reinstatedVersions}
+const annexVersions=Object.fromEntries(Object.entries({...baseCopyVersions,...scoredVersions,...reinstatedVersions}).filter(([version])=>version.includes('-linked-v1')).map(([version,label])=>[version.replace('-linked-v1','-linked-v1-annex-v1'),label+' · R5 access review']))
+export const copyVersions={...baseCopyVersions,...scoredVersions,...reinstatedVersions,...annexVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }

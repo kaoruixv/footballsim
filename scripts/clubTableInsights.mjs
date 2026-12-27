@@ -54,6 +54,15 @@ try{
  assert(early.get(fullIds[0]).some(m=>m.label==='C'&&!m.provisional))
  assert(early.get(fullIds[3]).some(m=>m.label==='UCL'&&!m.provisional))
  assert(early.get(fullIds[19]).some(m=>m.label==='R'&&!m.provisional))
+ // R5: a guaranteed league position remains distinct from an actual admission.
+ const annexHistory=coefficientView([{...pack,start:'2026-07-01'}]).history
+ const annexState={...lateState,options:{domesticVersion:7,uefaPolicy:'linked-v1',qualificationPolicy:'annex-v1'}}
+ const annexLate=tableMarks(late,pack,lateState.packs,annexHistory,annexState)
+ assert(annexLate.get(fullIds[3]).some(m=>m.label==='UCL'&&!m.provisional))
+ assert(annexLate.get(fullIds[4]).some(m=>m.label==='UEL'&&m.provisional),'Top-five side can still fall to 6th')
+ const guaranteedUEL={...late,table:late.table.map((r,i)=>i===4?{...r,points:64}:r)}
+ assert(tableMarks(guaranteedUEL,pack,lateState.packs,annexHistory,annexState).get(fullIds[4]).some(m=>m.label==='UEL'&&!m.provisional))
+ assert(tableMarks(late,pack,lateState.packs,data.history,annexState).get(fullIds[3]).some(m=>m.label==='UCL'&&m.provisional),'Incomplete access reference cannot confirm a UEFA berth')
  const tied={...late,table:late.table.map((r,i)=>i===1?{...r,points:87}:r)}
  assert(!tableMarks(tied,pack,lateState.packs,data.history,lateState).get(fullIds[0]).some(m=>m.label==='C'))
  const missing={...late,fixtures:late.fixtures.slice(1)}
