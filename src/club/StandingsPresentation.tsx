@@ -10,9 +10,17 @@ const kinds:Record<TableMark['kind'],LegendAnnotation['kind']>={
   champion:'DIRECT',up:'DIRECT',ucl:'DIRECT',uel:'DIRECT',uecl:'DIRECT',direct:'DIRECT',
   playoff:'PLAYOFF',promotion:'PLAYOFF',survival:'BUBBLE',comparison:'BUBBLE',down:'RELEGATED'
 }
+// Table colours can show the current sporting zone, but INF promises only
+// secured outcomes. Prefer the position-based zone when a weaker route is secured.
+export function confirmedMarks(list:TableMark[]=[]){
+  const confirmed=list.filter(m=>!m.provisional)
+  const europe=['ucl','uel','uecl']
+  const strongest=europe.find(kind=>confirmed.some(m=>m.kind===kind))
+  return confirmed.filter(m=>!europe.includes(m.kind)||m.kind===strongest)
+}
 export function rowOutcome(list:TableMark[]=[]):GroupRowOutcome{
-  const primary=list.find(m=>!m.provisional)??list[0]
-  return {kind:primary?kinds[primary.kind]:'NONE',label:list.map(m=>(m.provisional?'Provisional · ':'Confirmed · ')+m.title).join(' / ')}
+  const primary=list.find(m=>m.provisional)??list[0]
+  return {kind:primary?kinds[primary.kind]:'NONE',label:confirmedMarks(list).map(m=>m.title).join(' / ')}
 }
 export function StandingsLegend({marks}:{marks:Map<string,TableMark[]>}){
   const annotations=new Map<string,LegendAnnotation>()
@@ -27,7 +35,7 @@ export function StandingsLegend({marks}:{marks:Map<string,TableMark[]>}){
     {Array.from(annotations.values(),a=><span key={a.text} className="inline-flex items-center gap-1.5">
       <span className={'h-2 w-2 shrink-0 rounded-full '+LEGEND_DOT[a.kind]}/>{a.text}
     </span>)}
-    <span>{provisional?'* Provisional zone or nomination. Unstarred places are confirmed.':'Confirmed places.'}</span>
+    <span>{provisional?'Row colours show current zones. INF shows only confirmed outcomes.':'INF shows confirmed outcomes.'}</span>
   </div>
 }
 

@@ -66,6 +66,10 @@ try{
  for(const label of ['Appearance','Simulation settings','Search simulation settings','Filter simulation settings','Timeline','Branch timeline','Premier League simulation level','Premier League · ENG.1','Developer mode: Club Elo inspector'])assert(settingsHtml.includes(label),label);
  assert(!html.includes('Developer mode: Club Elo inspector'));
  assert.equal((html.match(/<tr[^>]*data-zone=/g)??[]).length,20,'Overview renders every club');
+ assert(html.includes('data-zone="DIRECT"'),'Live qualification zones remain visible');
+ assert(!/class="club-mark [^"]*provisional/.test(html),'Unconfirmed marks are not rendered');
+ assert(html.includes('INF shows only confirmed outcomes'));
+
  const secondTier=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-01-01/core/ENG.2.json',import.meta.url)));
  const secondTimeline=create('Championship QA','2026-01-01',[secondTier],{'ENG.2':'background'},42,'half-year-v7');
  const secondHtml=element(Competition,{timeline:secondTimeline,db:{},modes:null,busy:false,back(){},fork(){},act(){},loadWorkshop(){}});
