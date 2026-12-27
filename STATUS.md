@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.2 combined full-scope QA correction · 2026-12-27
+
+- Host `browser-JNfCnr` at `2a1b15a1`: 66/67 PASS (including launcher and shortened legacy). `combined-full` timed out on obsolete 247-count locator. Actual July catalogue: 257 unique playable competitions, including expanded R3/global entries, and 188 core packs. Browser test derives expectations from checked-in index/format registry, asserts exact selected and persisted pack IDs and exact network core paths instead of old hard-coded counts. No app or data changes.
+- Serverless exact full combined pipeline seed 19 PASS at January and April 2027, all 257 packs, 188 core requests, three UEFA paths, zero fabricated pre-start historical results and save validation. Receipt and runner regression PASS including same-plan test-only invalidation for both modes; diff/syntax PASS. Verified 65 unchanged pass log hashes and matching dist; rerun both calendar browser gates on host via `bash scripts/clubIntegratedBrowserQa.sh --retry-failed`. No deployment.
+
 ## 1.4.2 nightly legacy QA policy · 2026-12-27
 
 - QA-only follow-up to `69840c24`: 68→67 release gates. Legacy selective-v4 shortened to July 2028 for both starts, preserving the 2026 qualifying-window regression, rollover, save round-trip and source audit; current selective-v9 still through 2030. Full legacy selective-v4 through 2030 and Elo v7 24-seed balance now run as separate nightly jobs in `editions.yml` (scheduled when this workflow reaches the default branch). Existing v6/v7 replay and optional manual stress tests retained.

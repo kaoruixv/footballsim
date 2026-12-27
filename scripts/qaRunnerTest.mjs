@@ -114,10 +114,24 @@ try{
   assert.match(launcherFixed,/3\/3 passed · 2 reused/);
   assert.match(launcherFixed,/\[3\/3\] clubLauncherBrowser/);
   run(['--verify']);
+  // A shared standalone test correction reruns both modes; unchanged scope and
+  // matching artefact still permit unrelated checks to transfer.
+  const sharedPlan=`export const plan=[['build','node','build.mjs'],['probe','node','probe.mjs'],['combinedCalendarBrowser','node','scripts/combinedCalendarBrowser.mjs'],['combined-full','node','scripts/combinedCalendarBrowser.mjs','--full-scope']];`;
+  write('scripts/combinedCalendarBrowser.mjs','// original calendar checks');
+  write('scripts/qaPlan.mjs',sharedPlan);
+  git('add','.');git('commit','-qm','fixture shared calendar gates');
+  assert.match(run(),/4\/4 passed · 0 reused/);
+  write('scripts/combinedCalendarBrowser.mjs','// corrected catalogue check');
+  git('commit','-qam','correct shared calendar test only');
+  const calendarFixed=run();
+  assert.match(calendarFixed,/4\/4 passed · 2 reused/);
+  assert.match(calendarFixed,/\[3\/4\] combinedCalendarBrowser/);
+  assert.match(calendarFixed,/\[4\/4\] combined-full/);
+  run(['--verify']);
   // Removing a gate AND changing game data must never transfer receipts.
   write('scripts/qaPlan.mjs',three);
-  git('commit','-qam','expand fixture plan again');
-  assert.match(run(),/3\/3 passed · 0 reused/);
+  git('commit','-qam','reduce shared fixture plan and introduce a new gate');
+  assert.match(run(),/3\/3 passed · 2 reused/);
   write('scripts/qaPlan.mjs',two);
   write('data.json','{"changed":true}');
   git('commit','-qam','retire gate and change game data');

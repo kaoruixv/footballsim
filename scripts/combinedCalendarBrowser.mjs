@@ -1,10 +1,29 @@
 import {records} from './stage5cCopyBrowser.mjs';
 import assert from 'node:assert/strict';
-import {preview} from 'vite';
+import {preview,createServer} from 'vite';
+import {readFileSync} from 'node:fs';
 import release from '../src/club/release.json' with {type:'json'};
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const fullScope=process.argv.includes('--full-scope');
+// Compare the browser against the checked-in catalogue and format registry,
+// not a stale constant or a count read back from the same UI under test.
+async function fullCatalogue(){
+  const start='2026-07-01';
+  const {competitions}=JSON.parse(readFileSync(new URL('../club-data/'+release.version+'/'+start+'/index.json',import.meta.url)));
+  const ssr=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+  try{
+    const {generatedEntries}=await ssr.ssrLoadModule('/src/club/database.ts');
+    const {hasFormat,resolveSelection}=await ssr.ssrLoadModule('/src/club/bridge.ts');
+    const all=[...competitions,...generatedEntries(start,true)];
+    assert.equal(new Set(all.map(e=>e.competition)).size,all.length,'Duplicate catalogue IDs');
+    const selected=all.filter(e=>hasFormat(e.competition,start)).map(e=>e.competition);
+    const settings=resolveSelection(Object.fromEntries(selected.map(code=>[code,'background'])),start);
+    const core='/clubs/'+release.version+'/'+start+'/core/';
+    return {count:all.length,selected:selected.length,packs:Object.keys(settings).sort(),corePaths:competitions.filter(e=>settings[e.competition]).map(e=>core+e.competition+'.json').sort()};
+  }finally{await ssr.close()}
+}
+const expectedFull=fullScope?await fullCatalogue():null;
 const server=await preview({preview:{host:'127.0.0.1',port:Number(process.env.COMBINED_QA_PORT??0),strictPort:false}});
 const port=server.httpServer.address().port;
 let browser;
@@ -26,7 +45,7 @@ async function savedUefaFixtures(page,name) {
         database:timeline.database,
         start:timeline.start,
         nationalYear:timeline.national.world.currentYear,
-        competitions:timeline.snapshot.packs.length,
+        competitions:timeline.snapshot.packs.map(pack=>pack.competition).sort(),
         fabricated:timeline.snapshot.simulation.state.editions.flatMap(e=>e.fixtures).filter(f=>f.date<timeline.combinedStart&&f.score&&f.source!=='historical'||f.historicalUnknown&&f.score).length,
         uefa:Object.fromEntries(editions.map(edition=>[edition.competition,{
           played:edition.fixtures.filter(fixture=>fixture.stage==='league'&&fixture.score).length,
@@ -79,10 +98,10 @@ try {
       await shared.click();
       await page.getByLabel('Start date',{exact:true}).fill('2027-01-01');
       if(fullScope){
-        await page.getByText(/^247 of 247 competitions/).waitFor();
+        await page.getByText(`${expectedFull.count} of ${expectedFull.count} competitions`,{exact:true}).waitFor();
         await click('Filters');
-        await click(/^Add playable competitions \(247\)/);
-        await page.getByRole('heading',{name:'Selected competitions · 247',exact:true}).waitFor();
+        await click(`Add playable competitions (${expectedFull.selected})`);
+        await page.getByRole('heading',{name:'Selected competitions · '+expectedFull.selected,exact:true}).waitFor();
       }else{
         await page.getByLabel('Search competitions').fill('ENG.1');
         await click(/^Add ENG.1 /);
@@ -109,7 +128,7 @@ try {
         assert.equal(initial.database,release.version);
         assert.equal(initial.start,'2026-07-01');
         assert.equal(initial.nationalYear,2027);
-        assert.equal(initial.competitions,247);
+        assert.deepEqual(initial.competitions,expectedFull.packs);
         assert.equal(initial.fabricated,0);
         assert.equal(Object.keys(initial.uefa).length,3);
         await click('Club competitions');
@@ -121,9 +140,7 @@ try {
           await click('Matches');
           await page.getByLabel('Match filter').waitFor();
         }
-        for(const code of ['POR.2','CZE.2','EST.5.nw','KAZ.3.ne','KAZ.3.sw','MDA.2.a','MDA.2.b','AND.2','KOS.2','ARM.2'])assert(clubPacks.delete(core+code+'.json'));
-        assert.equal(clubPacks.size,178);
-        assert([...clubPacks].every(path=>path.startsWith(core)));
+        assert.deepEqual([...clubPacks].sort(),expectedFull.corePaths,'Full scope core requests must match the catalogue exactly');
       }
       if(!fullScope){
         // The national field and draft date follow the live shared timeline.
@@ -191,7 +208,7 @@ try {
         assert.equal(resumed.date,'2027-04-01');
         assert.equal(resumed.database,release.version);
         assert.equal(resumed.nationalYear,2027);
-        assert.equal(resumed.competitions,247);
+        assert.deepEqual(resumed.competitions,expectedFull.packs);
         assert.equal(Object.keys(resumed.uefa).length,3);
         assert.equal(resumed.fabricated,0);
       }
@@ -250,7 +267,7 @@ try {
       assert.equal(await page.getByRole('button',{name:/^January combined test/}).count(),0);
       if(!fullScope)await checkCombinedWorker(page,name);
       assert.deepEqual(errors,[]);
-      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with 247 selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
+      console.log(width+'px · Created, advanced and reopened the shared calendar'+(fullScope?' with '+expectedFull.selected+' selections, linked domestic seasons and all three UEFA paths.':'.')+' Standalone clubs stayed separate.');
     } finally {await context.close();}
   }
 } finally {
