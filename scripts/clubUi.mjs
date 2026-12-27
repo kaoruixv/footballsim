@@ -23,6 +23,16 @@ try{
  const second={id:'return',home:away,away:home,stage:'SF',leg:2,firstLeg:leg.id,counts:true,
    score:{hg:2,ag:1,kicks:[5,4],regulation:[1,0]},winner:away}
  const bracket=fixtures=>element(ClubBracket,{edition,fixtures,open(){}})
+ const {sortedRows}=await server.ssrLoadModule('/src/components/ColumnSort.tsx')
+ const inputs=[{name:'Club 10',n:2},{name:'Club 2',n:10},{name:'Unknown',n:undefined},{name:'Equal',n:10}]
+ const keys=[r=>r.name,r=>r.n]
+ assert.deepEqual(sortedRows(inputs,keys,{column:1,direction:'descending'}).map(r=>r.index),[1,3,0,2])
+ assert.deepEqual(sortedRows(inputs,keys,{column:1,direction:'ascending'}).map(r=>r.index),[0,1,3,2])
+ assert.deepEqual(sortedRows(inputs,keys,{column:0,direction:'ascending'}).map(r=>r.index),[1,0,3,2])
+ assert.deepEqual(sortedRows(inputs,keys).map(r=>r.index),[0,1,2,3])
+ const stages=bracket([{...leg,stage:'Q1',id:'q1'},{...leg,stage:'Q2C',id:'q2'}, {...leg,stage:'R64',id:'cup'}])
+ for(const stage of ['Q1','Q2C','R64'])assert(stages.includes('data-stage="'+stage+'"'))
+ assert(stages.includes('Knockout stage')&&!stages.includes('bracket-rounds'))
  const tie=bracket([second,leg])
  assert.equal((tie.match(/<button/g)??[]).length,2)
  for(const text of ['Aggregate','3–3','AET','90 min 1–0','Penalties 5–4','Tie winner'])assert(tie.includes(text),text)

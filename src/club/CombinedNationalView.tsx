@@ -1,3 +1,4 @@
+import {ColumnSorting} from '../components/ColumnSort'
 import {ROW_STYLE,LEGEND_DOT} from '../components/GroupStandingsCard';
 import {lastCombinedDate} from './contract';
 import {CompetitionLogo} from '../components/CompetitionLogo'
@@ -57,17 +58,17 @@ export function CombinedNationalView({calendar,date,game,loadHistory,openCompeti
       <summary className="font-bold">Group standings · {groups.length}</summary>
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {groups.map(({name,zone,rows,hint,legend},i)=><div className="overflow-auto" key={i}>
-          <table className="fm-data w-full text-right text-xs">
+          <ColumnSorting rows={rows} keys={[r=>names[r.nationId],r=>r.played,r=>r.gd,r=>r.points]}>{sort=><table className="fm-data w-full text-right text-xs">
             <caption className="text-left font-bold py-2">{zone&&zone+' · '}{name}
               {hint&&<span className="block text-xs font-normal text-muted">{hint}</span>}</caption>
-            <thead><tr><th className="text-left">Team</th><th>Played</th><th>GD</th><th>Pts</th></tr></thead>
-            <tbody>{rows.map(row=>
+            <thead><tr>{['Team','Played','GD','Pts'].map((h,i)=>sort.header(h,i,i===0?'text-left':undefined))}</tr></thead>
+            <tbody>{sort.ordered.map(({row})=>
               <tr key={row.nationId} data-nation-id={row.nationId} className={ROW_STYLE[row.outcome?.kind??'NONE']}>
                 <th scope="row" className="text-left">{team(row.nationId)}
                   {row.outcome&&<span className="block normal-case">{row.outcome.label}</span>}
                 </th>
                 <td>{row.played}</td><td>{row.gd}</td><td className="font-bold">{row.points}</td></tr>)}</tbody>
-          </table>
+          </table>}</ColumnSorting>
           {legend&&<div className="mt-2 flex flex-wrap gap-2 text-xs text-muted">
             {legend.map(({kind,text})=><span key={kind} className="inline-flex items-center gap-1">
               <span className={'h-2 w-2 rounded-full '+LEGEND_DOT[kind]}/>{text}

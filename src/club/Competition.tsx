@@ -1,3 +1,4 @@
+import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {ROW_STYLE} from '../components/GroupStandingsCard'
 import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
@@ -166,7 +167,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
-      {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View bracket →</button>}
+      {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View knockout stages →</button>}
       {tab==='Stats'&&<ClubStats edition={current} state={simulation?.state}/>}
       {tab==='Table' && <Table switchCompetition={target=>navigate('Table',target)} openFixture={openFixture} edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)}/>}
       {tab==='Matches'&&simulation&&<SeasonActions edition={currentEdition(simulation.state,code)} act={act}/>}
@@ -194,6 +195,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
   const marks=phaseMarks??projectedMarks
   const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
   const form=useMemo(()=>recentForm(e.fixtures),[e.fixtures]);
+  const tableSort=useColumnSort(e.table??[],[(r,i)=>i,r=>e.clubs[r.club]?.name,r=>marks.get(r.club)?.map(m=>m.label).join(' '),r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.points,r=>form.get(r.club)?.reduce((n,f)=>n+(f.result==='W'?3:f.result==='D'?1:0),0)]);
   return <>
     {phases.map(phase=><details key={phase.round} className="border-b border-line p-3 text-sm">
       <summary className="cursor-pointer font-semibold">R{phase.round} · {phase.label}</summary>
@@ -252,11 +254,11 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form: last five recorded competition results, oldest to latest.</caption>
-        <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=><th scope="col" className={i===1?'text-left':''} key={h}>{h}</th>)}</tr></thead>
-        <tbody>{e.table.map((row,i)=>{
+        <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=>(tableSort.header(h,i,i===1?'text-left':'',i===0?'ascending':undefined)))}</tr></thead>
+        <tbody>{tableSort.ordered.map(({row,index:i})=>{
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
-          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
+          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <ClubLink club={e.clubs[row.club]}/>
@@ -304,20 +306,22 @@ function ClubStats({edition:e,state}:{edition:Edition;state?:State}){
   },[e,state]);
   const reports=useMemo(()=>e.fixtures.flatMap(f=>f.counts&&f.score&&!f.historicalUnknown&&f.players?[f.players]:[]),[e.fixtures]);
   const rows=useMemo(()=>Object.values(e.clubs).flatMap(c=>playerTotals(c.id,reports).map(p=>({...p,club:c}))).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.minutes-a.minutes),[e.clubs,reports]);
+  const teamSort=useColumnSort(teams,[([id])=>e.clubs[id]?.name,([,r])=>r.games,([,r])=>r.possession/r.games,([,r])=>r.xg,([,r])=>r.shots,([,r])=>r.target,([,r])=>r.corners,([,r])=>r.yellow,([,r])=>r.red]);
+  const playerSort=useColumnSort(rows,[r=>r.name,r=>r.club.name,r=>r.apps,r=>r.goals,r=>r.assists,r=>r.yellow,r=>r.red]);
   return <div className="grid min-w-0 gap-3 p-3">
     {!!teams.length&&<div className="min-w-0 overflow-auto">
       <table aria-label="Simulated team statistics" className="fm-data w-full">
         <caption className="pb-2 text-left text-xs text-muted">Simulated match reports only · Average possession and cumulative totals</caption>
-        <thead><tr>{['Club','Matches','Possession','xG','Shots','On target','Corners','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-        <tbody>{teams.map(([id,r])=><tr key={id}><td><ClubLink club={e.clubs[id]}/></td><td>{r.games}</td>
+        <thead><tr>{['Club','Matches','Possession','xG','Shots','On target','Corners','Yellow','Red'].map((t,i)=>teamSort.header(t,i))}</tr></thead>
+        <tbody>{teamSort.ordered.map(({row:[id,r]})=><tr key={id}><td><ClubLink club={e.clubs[id]}/></td><td>{r.games}</td>
           <td>{Math.round(r.possession/r.games)}%</td><td>{r.xg.toFixed(2)}</td><td>{r.shots}</td>
           <td>{r.target}</td><td>{r.corners}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
       </table>
     </div>}
-    <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by goals. Unavailable historical data excluded.</p>
+    <p className="text-xs text-muted">{reports.length} matches with available player reports. Top 100 by selected column (default: goals). Unavailable historical data excluded.</p>
     {rows.length?<div className="overflow-auto"><table className="fm-data w-full">
-      <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-      <tbody>{rows.slice(0,100).map((r,i)=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
+      <thead><tr>{['Player','Club','Apps','Goals','Assists','Yellow','Red'].map((t,i)=>playerSort.header(t,i))}</tr></thead>
+      <tbody>{playerSort.ordered.slice(0,100).map(({row:r,index:i})=><tr key={r.club.id+r.name+i}><td>{r.name}</td>
         <td><ClubLink club={r.club}/></td>
         <td>{r.apps}</td><td>{r.goals}</td><td>{r.assists}</td><td>{r.yellow}</td><td>{r.red}</td></tr>)}</tbody>
     </table></div>:<p className="mt-2 text-sm">Player statistics unavailable.</p>}

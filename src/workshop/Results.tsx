@@ -1,3 +1,4 @@
+import {ColumnSorting} from '../components/ColumnSort'
 import {ClubLink} from '../club/profiles/context'
 import {useMemo,useState} from 'react'
 import {playerTotals} from '../engine/management'
@@ -68,17 +69,17 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
       {reports.length>0&&<details><summary>Player statistics · {reports.length} tracked matches</summary>
         <p>Player totals cover matches with an active plan on at least one side.</p>
         <Choice label="Player statistics team" options={Object.fromEntries(participants.map(id=>[id,teams[id].name]))} value={playerTeam} set={pick}/>
-        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Player totals"><table>
-          <thead><tr>{['Player','Apps','Starts','Min','Goals','Assists','YC','RC','Awards'].map(key=><th key={key}>{key}</th>)}</tr></thead>
-          <tbody>{players.map((row,i)=><tr key={i}><td>{row.name}</td><td>{row.apps}</td><td>{row.starts}</td><td>{row.minutes}</td>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Player totals"><ColumnSorting rows={players} keys={[r=>r.name,r=>r.apps,r=>r.starts,r=>r.minutes,r=>r.goals,r=>r.assists,r=>r.yellow,r=>r.red,r=>r.awards]}>{sort=><table>
+          <thead><tr>{['Player','Apps','Starts','Min','Goals','Assists','YC','RC','Awards'].map((key,i)=>sort.header(key,i))}</tr></thead>
+          <tbody>{sort.ordered.map(({row,index:i})=><tr key={i}><td>{row.name}</td><td>{row.apps}</td><td>{row.starts}</td><td>{row.minutes}</td>
             <td>{row.goals}</td><td>{row.assists}</td><td>{row.yellow}</td><td>{row.red}</td><td>{row.awards}</td></tr>)}</tbody>
-        </table></div>
+        </table>}</ColumnSorting></div>
       </details>}
       <details><summary>Team statistics{showElo?' & Elo':''}</summary>
         <p>Match scores before penalties.{showElo?' Elo is local to this series.':''}</p>
-        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Team totals"><table><thead><tr>{['Team','W','D','L','GF','GA',...(showElo?['Elo','±']:[])].map(h=><th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{stats.map(x=><tr key={x.id}><td>{teamName(x.id)}</td><td>{x.wins}</td><td>{x.draws}</td><td>{x.losses}</td>
-            <td>{x.goals}</td><td>{x.against}</td>{showElo&&<><td>{x.id.startsWith('c:')?'—':Math.round(x.elo)}</td><td>{x.id.startsWith('c:')?'—':Math.round(x.elo-initial.teams[x.id].elo)}</td></>}</tr>)}</tbody></table></div>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label="Team totals"><ColumnSorting rows={stats} keys={[r=>r.name,r=>r.wins,r=>r.draws,r=>r.losses,r=>r.goals,r=>r.against,r=>r.id.startsWith('c:')?undefined:r.elo,r=>r.id.startsWith('c:')?undefined:r.elo-initial.teams[r.id].elo]}>{sort=><table><thead><tr>{['Team','W','D','L','GF','GA',...(showElo?['Elo','±']:[])].map((h,i)=>sort.header(h,i))}</tr></thead>
+          <tbody>{sort.ordered.map(({row:x})=><tr key={x.id}><td>{teamName(x.id)}</td><td>{x.wins}</td><td>{x.draws}</td><td>{x.losses}</td>
+            <td>{x.goals}</td><td>{x.against}</td>{showElo&&<><td>{x.id.startsWith('c:')?'—':Math.round(x.elo)}</td><td>{x.id.startsWith('c:')?'—':Math.round(x.elo-initial.teams[x.id].elo)}</td></>}</tr>)}</tbody></table>}</ColumnSorting></div>
       </details>
     </section>
     <section className="cw-section">
@@ -87,9 +88,9 @@ export function Results({record,next,replay,load}:{record:Archive;next?:()=>void
       {outgoing.map((q,i)=><p key={i}>Advance to {names[q.to]} · {q.ids.map((id,i)=><span key={id}>{i?', ':''}{teamName(id)}</span>)}</p>)}
       {r.tables.map((table,i)=><div key={i}>
         {r.tables.length>1&&<h3>Group {i+1}</h3>}
-        <div className="cw-scroll" tabIndex={0} role="region" aria-label={names[id]+' table '+(i+1)}><table><thead><tr>{['Team','P','W','D','L','GF','GA','GD','Carry','Pts'].map(h=><th key={h}>{h}</th>)}</tr></thead>
-          <tbody>{table.map(x=><tr key={x.club}><td>{x.rank}. {teamName(x.club)}</td><td>{x.played}</td><td>{x.won}</td><td>{x.drawn}</td>
-            <td>{x.lost}</td><td>{x.gf}</td><td>{x.ga}</td><td>{x.gd}</td><td>{x.adjustment}</td><td><strong>{x.points}</strong></td></tr>)}</tbody></table></div>
+        <div className="cw-scroll" tabIndex={0} role="region" aria-label={names[id]+' table '+(i+1)}><ColumnSorting rows={table} keys={[r=>teams[r.club]?.name,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.adjustment,r=>r.points]}>{sort=><table><thead><tr>{['Team','P','W','D','L','GF','GA','GD','Carry','Pts'].map((h,i)=>sort.header(h,i))}</tr></thead>
+          <tbody>{sort.ordered.map(({row:x})=><tr key={x.club}><td>{x.rank}. {teamName(x.club)}</td><td>{x.played}</td><td>{x.won}</td><td>{x.drawn}</td>
+            <td>{x.lost}</td><td>{x.gf}</td><td>{x.ga}</td><td>{x.gd}</td><td>{x.adjustment}</td><td><strong>{x.points}</strong></td></tr>)}</tbody></table>}</ColumnSorting></div>
       </div>)}
       {r.tables.length!==1&&<details><summary>{r.tables.length?'Cross-group order':'Finishing order'}</summary>
         {r.places.map((ids,j)=><p key={j}>#{j+1} · {ids.map((id,i)=><span key={id}>{i?' · ':''}{teamName(id)}</span>)}</p>)}</details>}

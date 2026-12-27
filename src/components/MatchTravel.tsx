@@ -1,3 +1,4 @@
+import {ColumnSorting} from './ColumnSort'
 import { venueLabel, getStadiumDisplayName } from '../data/stadiums';
 import { geoAzimuthalEquidistant, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
@@ -47,23 +48,23 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
       <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
     <p>{stadium.estimatedCoordinates ? (stadium.coordinateBasis === 'association' ? 'Estimated association coordinates' : 'Estimated city coordinates') : 'Stadium coordinates'} · {stadium.lat.toFixed(2)}°, {stadium.lng.toFixed(2)}°{stadium.altitude !== 'NONE' && ' · ' + stadium.altitude.toLowerCase() + ' elevation'}</p>
-    <table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
-      <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map(k=><th key={k}>{k}</th>)}</tr></thead>
-      <tbody>{teams.map((team,i)=>{
+    <ColumnSorting rows={teams} keys={[r=>r.code,r=>computeDistanceKm(getNationGeography(r),stadium),...(['travelPenalty','climatePenalty','altitudePenalty','crowd','net'] as const).map((key,j)=>(_:Nation,i:number)=>(j<3?-1:1)*(i===0?venue.home:venue.away)[key])]}>{sort=><table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
+      <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map((k,i)=>sort.header(k,i))}</tr></thead>
+      <tbody>{sort.ordered.map(({row:team,index:i})=>{
         const e = i===0 ? venue.home : venue.away;
         const km = 10*Math.round(computeDistanceKm(getNationGeography(team),stadium)/10);
         return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>≈{km.toLocaleString()}</td>
           {[-e.travelPenalty,-e.climatePenalty,-e.altitudePenalty,e.crowd,e.net].map((v,j)=><td key={j}>{v>0?'+'+v:v}</td>)}</tr>;
-      })}</tbody></table>
+      })}</tbody></table>}</ColumnSorting>
     <p className="mb-2 text-muted">Base locations · {teams.map(n=>n.code+' '+baseEvidence(n)).join(' · ')}. These are fixed proxies across eras.</p>
     {match.strengthBreakdown?.length===2&&<details className="mb-2">
       <summary className="cursor-pointer font-semibold">Match strength · {match.matchModel==='calibrated'?'Experimental calibration':match.matchModel==='neutral'?'Roster-neutral':'Classic'}</summary>
-      <div className="overflow-x-auto"><table className="my-2 w-full text-right">
-        <thead><tr>{['Team','Elo','Anchor','Squad','Venue','Other','Final'].map(k=><th key={k}>{k}</th>)}</tr></thead>
-        <tbody>{match.strengthBreakdown.map((s,i)=><tr key={s.teamId}><th>{teams[i].code}</th>
+      <div className="overflow-x-auto"><ColumnSorting rows={match.strengthBreakdown} keys={[(_,i)=>teams[i].code,(_,i)=>i?match.ratingContext?.away:match.ratingContext?.home,r=>r.anchor,r=>r.squad,r=>r.venue,r=>r.effective-r.anchor-r.squad-r.venue,r=>r.effective]}>{sort=><table className="my-2 w-full text-right">
+        <thead><tr>{['Team','Elo','Anchor','Squad','Venue','Other','Final'].map((k,i)=>sort.header(k,i))}</tr></thead>
+        <tbody>{sort.ordered.map(({row:s,index:i})=><tr key={s.teamId}><th>{teams[i].code}</th>
           {[i?match.ratingContext?.away:match.ratingContext?.home,s.anchor,s.squad,s.venue,s.effective-s.anchor-s.squad-s.venue,s.effective].map((n,j)=><td key={j}>{n==null?'—':Number(n.toFixed(1))}</td>)}
         </tr>)}</tbody>
-      </table></div>
+      </table>}</ColumnSorting></div>
       <p>Final strength starts from the tournament anchor including recent form. Other adjustments include prestige and competition rules.</p>
     </details>}
     <p className="text-ink">Estimated direct distances from team bases. {match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>

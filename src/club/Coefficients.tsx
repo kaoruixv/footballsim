@@ -1,3 +1,4 @@
+import {useColumnSort} from '../components/ColumnSort'
 import {useMemo,useState} from 'react'
 import {NationFlag} from '../components/NationFlag'
 import {UEFA_NATIONS} from '../data/nations/uefa'
@@ -52,6 +53,7 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
     return {...r,rank}
   })
   const filtered=ranked.filter(r=>(includeFloor||!!data.earned[r.club.id]||!!search.trim())&&r.club.name.toLowerCase().includes(search.toLowerCase()))
+  const sort=useColumnSort(filtered,[r=>r.rank,r=>r.club.name,r=>data.earned[r.club.id]??0,r=>r.score])
   const value=(n:number|undefined)=>n===undefined?'—':n.toFixed(3)
   return <section className="fm-panel">
     <div className="fm-header-bar px-4"><h2 className="font-bold">UEFA coefficients</h2></div>
@@ -60,7 +62,7 @@ export function ClubRankings({packs,state,open}:{packs:Pack[];state?:State;open:
       <CoefficientInfo/>
       {kind==='club'&&<><input className="fm-control w-full" aria-label="Search club coefficients" type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(200)}}/><label className="flex gap-2 text-xs text-muted"><input type="checkbox" checked={includeFloor} onChange={e=>{setIncludeFloor(e.target.checked);setLimit(200)}}/> Include clubs without recorded European points (association minimum)</label></>}
     </div>
-    {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr><th>#</th><th>Club</th><th>Earned (5 seasons)</th><th>UEFA coefficient</th></tr></thead><tbody>{filtered.slice(0,limit).map(r=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><ClubLink club={r.club}/></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
+    {kind==='club'?<><div className="overflow-auto"><table className="fm-data w-full"><thead><tr>{['#','Club','Earned (5 seasons)','UEFA coefficient'].map((h,i)=>sort.header(h,i,undefined,i===0?'ascending':undefined))}</tr></thead><tbody>{sort.ordered.slice(0,limit).map(({row:r})=><tr key={r.club.id}><td>{r.rank??'—'}</td><td><ClubLink club={r.club}/></td><td>{value(data.earned[r.club.id]??0)}</td><td>{r.score?.toFixed(3)??'Unknown'}{r.score!==undefined&&r.score>(data.earned[r.club.id]??0)&&<small className="block text-muted">Association minimum</small>}</td></tr>)}</tbody></table></div>{filtered.length>limit&&<button className="fm-btn m-3" onClick={()=>setLimit(n=>n+200)}>Show more clubs</button>}</>:
     <AssociationCoefficients data={data} access={access} entryYear={entryYear}/>}
   </section>
 }
@@ -75,8 +77,9 @@ export function AssociationCoefficients({data,access,entryYear}:{data:ReturnType
   const years=Array.from({length:5},(_,i)=>(data.end??data.currentYear-1)-4+i)
   const yearLabel=(year:number)=>seasonLabel(year+'-'+String(year+1).slice(-2))
   const value=(n:number|undefined)=>n===undefined?'—':n.toFixed(3)
+  const sort=useColumnSort(rows,[(host,i)=>data.associations[host]==null?undefined:i+1,host=>host,...years.map(year=>(host:string)=>data.annual.get(year)?.associations[host]),host=>data.current?.associations[host],host=>data.associations[host],host=>byHost.get(host)?.rank,...['UCL','UEL','UECL'].map(c=>(host:string)=>byHost.get(host)?.slots.filter(s=>competitionLabel(s)===c).length??0)])
   return <><p className="px-3 pb-2 text-xs text-muted">Five settled seasons and current-season gain. Coefficient rank reflects the displayed settled total; access rank determines base places for {yearLabel(entryYear)} using the list closed after {yearLabel(entryYear-2)}. Dashes denote unavailable records or no access. Extra places not included. {access[0]?.referenceComplete?'':'Access uses the baseline order until five eligible seasons are available.'}</p>
-    <div className="overflow-x-auto" role="region" aria-label="Association coefficients and access" tabIndex={0}><table className="fm-data w-full text-xs whitespace-nowrap"><thead><tr>{['Coefficient rank','Association',...years.map(yearLabel),yearLabel(data.currentYear)+' gain','5-season total','Access rank','UCL','UEL','UECL'].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((host,i)=>{
+    <div className="overflow-x-auto" role="region" aria-label="Association coefficients and access" tabIndex={0}><table className="fm-data w-full text-xs whitespace-nowrap"><thead><tr>{['Coefficient rank','Association',...years.map(yearLabel),yearLabel(data.currentYear)+' gain','5-season total','Access rank','UCL','UEL','UECL'].map((h,i)=>sort.header(h,i,undefined,i===0||h==='Access rank'?'ascending':undefined))}</tr></thead><tbody>{sort.ordered.map(({row:host,index:i})=>{
       const nation=nations.get(host),r=byHost.get(host)
       return <tr key={host}><td>{data.associations[host]==null?'—':i+1}</td><th scope="row"><span className="flex items-center gap-2">{nation&&<NationFlag nation={nation} size="sm"/>}{host}</span></th>{years.map(year=><td key={year}>{value(data.annual.get(year)?.associations[host])}</td>)}<td>{value(data.current?.associations[host])}</td><td className="font-bold">{value(data.associations[host])}</td><td>{r?.rank??'—'}</td>{['UCL','UEL','UECL'].map(c=><td key={c}>{r?.slots.filter(s=>competitionLabel(s)===c).length??0}</td>)}</tr>
     })}</tbody></table></div></>

@@ -1,3 +1,4 @@
+import {useColumnSort} from './ColumnSort'
 import React from 'react';
 import { Scale } from 'lucide-react';
 import { CompetitionType, Confederation, Match, Nation, TournamentGroup } from '../types';
@@ -53,6 +54,8 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
   const mixedLegs = groups.some(g=>g.matches.length===1) && groups.some(g=>g.matches.length===2);
   const isSingleLegRound = groups.length > 0 && groups.every((g) => g.matches.length === 1 || Boolean(g.walkoverWinnerId));
 
+  const goalTotal=(m:Match|undefined)=>m?.played&&m.homeScore!=null&&m.awayScore!=null?m.homeScore+m.awayScore:undefined;
+  const sort=useColumnSort(groups,[g=>nations[g.matches[0]?.homeId??g.nationIds[0]]?.name,g=>g.matches.length&&g.matches.every(m=>goalTotal(m)!==undefined)?g.matches.reduce((n,m)=>n+(goalTotal(m)??0),0):undefined,g=>nations[g.matches[0]?.awayId??g.nationIds[1]]?.name,g=>goalTotal(g.matches[0]),g=>goalTotal(g.matches[1])]);
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-inset px-3.5 py-2 text-[11px]">
@@ -72,21 +75,17 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
         <table className="w-full min-w-[600px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-line bg-inset text-[10px] font-bold uppercase tracking-wider text-muted">
-              <th className="px-3 py-2.5 text-right w-[31%]">Team 1</th>
-              <th className="border-x border-line px-2.5 py-2.5 text-center w-[14%]">
-                {isSingleLegRound ? 'Score' : 'Agg.'}
-              </th>
-              <th className="px-3 py-2.5 text-left w-[31%]">Team 2</th>
-              <th className="border-l border-line px-2.5 py-2.5 text-center w-[12%]">
-                {isSingleLegRound ? 'Match' : '1st leg'}
-              </th>
+              {sort.header('Team 1',0,'px-3 py-2.5 text-right w-[31%]')}
+              {sort.header(isSingleLegRound?'Score':'Agg.',1,'border-x border-line px-2.5 py-2.5 text-center w-[14%]')}
+              {sort.header('Team 2',2,'px-3 py-2.5 text-left w-[31%]')}
+              {sort.header(isSingleLegRound?'Match':'1st leg',3,'border-l border-line px-2.5 py-2.5 text-center w-[12%]')}
               {!isSingleLegRound && (
-                <th className="border-l border-line px-2.5 py-2.5 text-center w-[12%]">2nd leg</th>
+                sort.header('2nd leg',4,'border-l border-line px-2.5 py-2.5 text-center w-[12%]')
               )}
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {groups.map((g, gIdx) => {
+            {sort.ordered.map(({row:g,index:gIdx},displayIndex) => {
               const leg1 = g.matches[0];
               const leg2 = g.matches[1];
               const t1Id = leg1?.homeId ?? g.nationIds[0];
@@ -192,7 +191,7 @@ export const KnockoutTiesTable: React.FC<KnockoutTiesTableProps> = ({
               }
               const path = g.name.match(/^(Path [A-Z]) ·/)?.[1];
               return (<React.Fragment key={g.name}>
-                {path && !groups[gIdx-1]?.name.startsWith(path+' ·') && <tr><th colSpan={5} className="bg-raised px-3 py-2 text-left text-accent-ink">{path}</th></tr>}
+                {path && !sort.ordered[displayIndex-1]?.row.name.startsWith(path+' ·') && <tr><th colSpan={5} className="bg-raised px-3 py-2 text-left text-accent-ink">{path}</th></tr>}
                 {g.walkoverWinnerId ? <tr><td colSpan={5} className="px-3 py-3">{t1?.name} — {t2?.name} · Cancelled. {nations[g.walkoverWinnerId]?.name} advance by walkover. {year === 2022 && competitionType === 'WORLD_CUP' && g.nationIds.includes('russia') && 'Russia was suspended after group play. Its group results stand. Historically Poland advanced to the path final.'}</td></tr> :
                 <tr key={g.name} className="transition hover:bg-surface/75">
                   <td className="px-3 py-2 text-right">
