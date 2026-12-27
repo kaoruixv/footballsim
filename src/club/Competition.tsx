@@ -160,7 +160,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     <section className="fm-panel" key={code}>
       <div className="cup-header club-cup-header flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
-          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?coverage(pack):'Simulated season'}</p>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>

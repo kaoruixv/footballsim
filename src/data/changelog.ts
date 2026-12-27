@@ -27,6 +27,8 @@ export const UPDATE_LOGS: UpdateLogEntry[] = [
     {tag:'UI',text:'Travel maps automatically frame the match region and team journeys.'},
     {tag:'DATA',text:'Additional sourced club stadium and capacity observations, kept separate from confirmed match venues.'},
     {tag:'ENGINE',text:'Play individual club fixtures and league rounds faster in Club and Club + National timelines.'},
+    {tag:'ENGINE',text:'Added sourced domestic competition formats, reserve-team eligibility and optional global club competitions.'},
+    {tag:'DATA',text:'Expanded club and player profiles, with dated match venue evidence and reference squad records.'},
   ]},
   {version:'1.4.1',date:'Dec 2026',title:'Russian Cup, European rankings and save recovery',highlights:[
     {tag:'UI',text:'Club and shared national match reports support result and statistics regeneration for simulated fixtures, with inline club score editing.'},
