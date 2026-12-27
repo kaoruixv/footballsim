@@ -2,8 +2,12 @@
 All other source rows remain research, never synthetic opening participants.
 """
 import argparse
+import sys
+sys.dont_write_bytecode = True
+import hashlib
 import json
 import sqlite3
+from reviews_extra import EXTRA
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +52,7 @@ def brazil(tier):
         'note':'2026 entrants documented before January. Opening scores and detailed schedule unavailable; fixture dates and disciplinary tiebreakers provisional. The February 2026 Série B rule is projected from January (two direct and two separate two-leg playoff winners). Série C exchanges held pending format/feeder implementation.'}
 
 REVIEW = {
+    **EXTRA,
     **{(start, source, '2026', ''):brazil(tier) for start in ('2026-01-01','2026-07-01') for tier, source in [(1,'bra_seriea'),(2,'conmebol_bra2')]},
     ('2026-01-01','ksa_pro','2025/26',''):saudi(1,SAUDI_TOP_JAN,'2025-08-30',[SAUDI_TOP_OPEN,SAUDI_RULES]),
     ('2026-01-01','ksa_t2','2025/26',''):saudi(2,SAUDI_LOWER_JAN,'2025-09-13',[SAUDI_LOWER_OPEN,SAUDI_RULES]),
@@ -115,6 +120,17 @@ def main(check):
             assert len(clubs) == len({c['id'] for c in clubs}) == review['expected']
             assert all(c['association'] == row['host'] for c in clubs)
             active[row['start']][review['code']] = {**{k:v for k,v in review.items() if k not in ('reviewedNames','aliases')}, 'sourceCompetition': row['competition'], 'season': (row['edition'][:4]+'-'+row['edition'][-2:] if '/' in row['edition'] else row['edition']), 'tier': int(row['tier']), 'clubs': clubs}
+            if review['code']=='FIJ.1':
+                byname={c['name']:c['id'] for c in clubs}
+                results=[]
+                for line in (HERE/'fiji-results.tsv').read_text().splitlines():
+                    if line.startswith('#'): continue
+                    rd,date,home,away,hg,ag=line.split('\t')
+                    assert date<row['start'] and home!=away
+                    results.append(dict(id=hashlib.sha256(f"FIJ.1/{date}/{home}/{away}".encode()).hexdigest()[:20],date=date,home=byname[home],away=byname[away],hg=int(hg),ag=int(ag),counts=True,round=int(rd)))
+                assert len(results)==55 and len({(g['home'],g['away']) for g in results})==55
+                assert all(sum(c['id'] in (g['home'],g['away']) for g in results)==11 for c in clubs)
+                active[row['start']][review['code']]['results']=results
             item['decision'] = 'runtime-reviewed-partial'
         elif row['baseline'] == row['total']:
             item['decision'] = 'existing-baseline'

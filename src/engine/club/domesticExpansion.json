@@ -517,6 +517,1108 @@
       ],
       "tier": 2,
       "title": "Saudi First Division League"
+    },
+    "MAR.1": {
+      "associationName": "Morocco",
+      "clubs": [
+        {
+          "association": "MAR",
+          "id": "051f5fedc2fb41dde8df",
+          "name": "AS FAR"
+        },
+        {
+          "association": "MAR",
+          "id": "0b99cb09d40460c7efc5",
+          "name": "Raja Casablanca"
+        },
+        {
+          "association": "MAR",
+          "id": "1d52f19f40bb753ca26d",
+          "name": "Maghreb Fès"
+        },
+        {
+          "association": "MAR",
+          "id": "1e51b26ca0dbb8573dd8",
+          "name": "FUS Rabat"
+        },
+        {
+          "association": "MAR",
+          "id": "2f85a466be6b1de0b607",
+          "name": "RS Berkane"
+        },
+        {
+          "association": "MAR",
+          "id": "3a11e320ce47457c87ba",
+          "name": "Difaâ El Jadida"
+        },
+        {
+          "association": "MAR",
+          "id": "3a79223cded8ae7ef54a",
+          "name": "COD Meknès"
+        },
+        {
+          "association": "MAR",
+          "id": "53e258709c1166b660c9",
+          "name": "US Yacoub Mansour"
+        },
+        {
+          "association": "MAR",
+          "id": "681b127fd67e6bcd5b3d",
+          "name": "Olympique Dcheira"
+        },
+        {
+          "association": "MAR",
+          "id": "78bd7c3e669a23f6aa95",
+          "name": "Olympique Safi"
+        },
+        {
+          "association": "MAR",
+          "id": "7a8182c2c1a055857e78",
+          "name": "Renaissance Zemamra"
+        },
+        {
+          "association": "MAR",
+          "id": "7b11df5f3b2f64df4283",
+          "name": "Union Touarga"
+        },
+        {
+          "association": "MAR",
+          "id": "c2bb2bb1a1358c9798db",
+          "name": "Hassania Agadir"
+        },
+        {
+          "association": "MAR",
+          "id": "cb2a9b987d892b2f9352",
+          "name": "Wydad AC"
+        },
+        {
+          "association": "MAR",
+          "id": "d5b76e2a12e319d8a00f",
+          "name": "Kawkab Marrakech"
+        },
+        {
+          "association": "MAR",
+          "id": "ed4271ee2a4d12dc7689",
+          "name": "Ittihad Tanger"
+        }
+      ],
+      "code": "MAR.1",
+      "expected": 16,
+      "knownBy": "2025-09-12",
+      "note": "Opening matchweek identifies all 16 clubs. July 2026 field not yet settled at the cutoff. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "09-12",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "mar_botola",
+      "sources": [
+        "https://fr.hespress.com/441093-botola-resultats-et-suite-du-programme-de-la-1ere-journee.html"
+      ],
+      "tier": 1,
+      "title": "Botola Pro 1"
+    },
+    "MAR.2": {
+      "associationName": "Morocco",
+      "clubs": [
+        {
+          "association": "MAR",
+          "id": "049dfa4d7a0d3dcf805d",
+          "name": "USM Oujda"
+        },
+        {
+          "association": "MAR",
+          "id": "07203281d30958a9abb3",
+          "name": "Raja Béni Mellal"
+        },
+        {
+          "association": "MAR",
+          "id": "08c7ca4eb829ffab5972",
+          "name": "Kénitra AC"
+        },
+        {
+          "association": "MAR",
+          "id": "1569131d111839277708",
+          "name": "CA Khénifra"
+        },
+        {
+          "association": "MAR",
+          "id": "2005248d4b63646de52c",
+          "name": "JS Soualem"
+        },
+        {
+          "association": "MAR",
+          "id": "509b56f6abb8d8f98cb5",
+          "name": "Stade Marocain"
+        },
+        {
+          "association": "MAR",
+          "id": "51e49520bd73f3a8e153",
+          "name": "WS Temara"
+        },
+        {
+          "association": "MAR",
+          "id": "5efd9afba9d374c4bcad",
+          "name": "Racing Casablanca"
+        },
+        {
+          "association": "MAR",
+          "id": "704170238d05100a75d0",
+          "name": "JS El Massira"
+        },
+        {
+          "association": "MAR",
+          "id": "771f90802d3a2a730c8f",
+          "name": "MC Oujda"
+        },
+        {
+          "association": "MAR",
+          "id": "94d274a3bed1f9893bf4",
+          "name": "MA Tétouan"
+        },
+        {
+          "association": "MAR",
+          "id": "9a56256203ea751b9166",
+          "name": "US Boujaïd"
+        },
+        {
+          "association": "MAR",
+          "id": "9bf416b7fbcbb044f0aa",
+          "name": "CJ Benguerir"
+        },
+        {
+          "association": "MAR",
+          "id": "9f6403acecf362e5f7e0",
+          "name": "SCC Mohammédia"
+        },
+        {
+          "association": "MAR",
+          "id": "a9f3b9b70d1c624094ac",
+          "name": "WAF Fès"
+        },
+        {
+          "association": "MAR",
+          "id": "f32f4289dae78c97666e",
+          "name": "US Amal Tiznit"
+        }
+      ],
+      "code": "MAR.2",
+      "expected": 16,
+      "knownBy": "2025-09-26",
+      "note": "Two direct places and two survival challenges, observed 2026 rank pairings. Future calendar and third-tier exchange provisional. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "09-27",
+        "promotion": {
+          "automatic": 2,
+          "challengeLegs": 2,
+          "challenges": 2,
+          "to": "MAR.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "mar_t2",
+      "sources": [
+        "https://fr.hespress.com/442890-botola-pro-d2-un-coup-denvoi-prometteur-pour-la-saison-2025-2026.html",
+        "https://lessentielinfo.com/sport/56933/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro"
+      ],
+      "tier": 2,
+      "title": "Botola Pro 2"
+    },
+    "QAT.1": {
+      "associationName": "Qatar",
+      "clubs": [
+        {
+          "association": "QAT",
+          "id": "1dff508c6c61e934a641",
+          "name": "Al Gharafa SC"
+        },
+        {
+          "association": "QAT",
+          "id": "42dd7f6aef80446f4d70",
+          "name": "Al-Rayyan"
+        },
+        {
+          "association": "QAT",
+          "id": "4460905135757eaddedf",
+          "name": "Al Shamal SC"
+        },
+        {
+          "association": "QAT",
+          "id": "49f6d0b10ef597e5efd5",
+          "name": "Qatar SC"
+        },
+        {
+          "association": "QAT",
+          "id": "75f9cf729cfeecac5e8c",
+          "name": "Al Duhail SC"
+        },
+        {
+          "association": "QAT",
+          "id": "8ca140df81d8037e3a85",
+          "name": "Al-Arabi"
+        },
+        {
+          "association": "QAT",
+          "id": "8eceed5d5f97da590ffd",
+          "name": "Al Sadd SC"
+        },
+        {
+          "association": "QAT",
+          "id": "929a99ab14fde0157954",
+          "name": "Al-Siliya"
+        },
+        {
+          "association": "QAT",
+          "id": "9331c7736ecf88806eb2",
+          "name": "Shahaniya"
+        },
+        {
+          "association": "QAT",
+          "id": "a317513b329c66963054",
+          "name": "Umm Salal"
+        },
+        {
+          "association": "QAT",
+          "id": "b15fc738af9a7c035798",
+          "name": "Al Ahli SC"
+        },
+        {
+          "association": "QAT",
+          "id": "d1034b8e49e5bc039f65",
+          "name": "Al-Wakra"
+        }
+      ],
+      "code": "QAT.1",
+      "expected": 12,
+      "knownBy": "2025-06-22",
+      "note": "12 registered teams. One direct exchange and one single-leg survival playoff with second tier. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-27",
+        "legs": 2,
+        "opens": "08-14",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2025-26",
+      "sourceCompetition": "qat_t1",
+      "sources": [
+        "https://www.qsl.qa/en/qatar-stars-league-20252026"
+      ],
+      "tier": 1,
+      "title": "Qatar Stars League"
+    },
+    "QAT.2": {
+      "associationName": "Qatar",
+      "clubs": [
+        {
+          "association": "QAT",
+          "id": "142b50ae7dfed3feb14d",
+          "name": "Al-Waab"
+        },
+        {
+          "association": "QAT",
+          "id": "4ebed3ae593eb8a487a3",
+          "name": "Al-Khritiyat"
+        },
+        {
+          "association": "QAT",
+          "id": "889cfb17f90192da7c72",
+          "name": "Lusail City"
+        },
+        {
+          "association": "QAT",
+          "id": "a2246aadd3a021657b1c",
+          "name": "Al-Bidda"
+        },
+        {
+          "association": "QAT",
+          "id": "bb6a153d6f8e45c857b9",
+          "name": "Maitheer"
+        },
+        {
+          "association": "QAT",
+          "id": "c856f49c40e6d7faa316",
+          "name": "Markheya"
+        },
+        {
+          "association": "QAT",
+          "id": "edbeca516bd292b8ab13",
+          "name": "Mseimeer"
+        },
+        {
+          "association": "QAT",
+          "id": "f2e482584d80eacd935e",
+          "name": "Khor"
+        }
+      ],
+      "code": "QAT.2",
+      "expected": 8,
+      "knownBy": "2025-11-06",
+      "note": "Eight senior clubs; later QSL2 reform includes reserves and U23 national team, not yet simulated; subsequent years project the senior-only pathway. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-30",
+        "legs": 2,
+        "opens": "09-17",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "challengeLegs": 1,
+          "to": "QAT.1"
+        },
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2025-26",
+      "sourceCompetition": "qat_t2",
+      "sources": [
+        "https://www.qfa.qa/en/news/second-division-al-markhiya-holds-top-spot",
+        "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time",
+        "https://www.qfa.qa/en/news/al-sailiya-crowned-second-division-champions"
+      ],
+      "tier": 2,
+      "title": "Qatar Second Division"
+    },
+    "THA.1": {
+      "associationName": "Thailand",
+      "clubs": [
+        {
+          "association": "THA",
+          "id": "1c23a6f6d0d48e3d005a",
+          "name": "Kanchanaburi Power"
+        },
+        {
+          "association": "THA",
+          "id": "436dc5d436c69cb8f738",
+          "name": "Muangthong United"
+        },
+        {
+          "association": "THA",
+          "id": "5a7fa0cd1f5b08b4ab54",
+          "name": "Ratchaburi FC"
+        },
+        {
+          "association": "THA",
+          "id": "72a029211e9a53abbf5c",
+          "name": "Bangkok United"
+        },
+        {
+          "association": "THA",
+          "id": "733dbd9bf004ab080f84",
+          "name": "Sukhothai"
+        },
+        {
+          "association": "THA",
+          "id": "a211a0beeaa1c451e2de",
+          "name": "Chonburi"
+        },
+        {
+          "association": "THA",
+          "id": "a42a91f6d1b49a0f3ecb",
+          "name": "BG Pathum United"
+        },
+        {
+          "association": "THA",
+          "id": "ad816a83854eb76e68f2",
+          "name": "PT Prachuap"
+        },
+        {
+          "association": "THA",
+          "id": "b03ed70c725a124d6ed8",
+          "name": "Chiangrai United"
+        },
+        {
+          "association": "THA",
+          "id": "bc22bf64771fb390fe06",
+          "name": "Rayong"
+        },
+        {
+          "association": "THA",
+          "id": "cdaba14678ec5c657363",
+          "name": "Nakhon Ratchasima"
+        },
+        {
+          "association": "THA",
+          "id": "d17370d9f2fb38106111",
+          "name": "Buriram United"
+        },
+        {
+          "association": "THA",
+          "id": "d2205df92825ec63f800",
+          "name": "Port FC"
+        },
+        {
+          "association": "THA",
+          "id": "d8c71b689f14b2c962e9",
+          "name": "Uthai Thani"
+        },
+        {
+          "association": "THA",
+          "id": "ddbb66743e4528d76932",
+          "name": "Ayutthaya United"
+        },
+        {
+          "association": "THA",
+          "id": "ebaf66cfe2f80adfc573",
+          "name": "Lamphun Warriors"
+        }
+      ],
+      "code": "THA.1",
+      "expected": 16,
+      "knownBy": "2025-07-18",
+      "note": "2025/26 registered field; three relegation places when second tier is selected. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-10",
+        "legs": 2,
+        "opens": "08-15",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tha_t1",
+      "sources": [
+        "https://thaileague.co.th/v1/documents/59/THA_THAI_LEAGUE_1_2025-26_FIXTURES_MD1-3_.pdf"
+      ],
+      "tier": 1,
+      "title": "Thai League 1"
+    },
+    "THA.2": {
+      "associationName": "Thailand",
+      "clubs": [
+        {
+          "association": "THA",
+          "id": "1b68a6219874f7c69b24",
+          "name": "Pattani"
+        },
+        {
+          "association": "THA",
+          "id": "1c7efe0c604e4af64bc7",
+          "name": "Police Tero"
+        },
+        {
+          "association": "THA",
+          "id": "1d7ec3cbed38e2f951c5",
+          "name": "Khon Kaen United"
+        },
+        {
+          "association": "THA",
+          "id": "30131a7936131641d734",
+          "name": "Nakhon Pathom United"
+        },
+        {
+          "association": "THA",
+          "id": "4c80a03920738c3c7ed1",
+          "name": "Sisaket United"
+        },
+        {
+          "association": "THA",
+          "id": "4ffd086de7aa89aa1f74",
+          "name": "Nakhon Si United"
+        },
+        {
+          "association": "THA",
+          "id": "62cdcdda589c304252e7",
+          "name": "Mahasarakham SBT"
+        },
+        {
+          "association": "THA",
+          "id": "70efb961265faeffb592",
+          "name": "Songkhla"
+        },
+        {
+          "association": "THA",
+          "id": "9373c87c25df446c8b6c",
+          "name": "Nongbua Pitchaya"
+        },
+        {
+          "association": "THA",
+          "id": "946063845e1be0e39c5d",
+          "name": "Chanthaburi"
+        },
+        {
+          "association": "THA",
+          "id": "9f1606123b69323e2bda",
+          "name": "Kasetsart"
+        },
+        {
+          "association": "THA",
+          "id": "a3b197a3eb5c9addb9d6",
+          "name": "Chainat Hornbill"
+        },
+        {
+          "association": "THA",
+          "id": "a9f8fafcd8e069e0ac66",
+          "name": "Bangkok"
+        },
+        {
+          "association": "THA",
+          "id": "cda57c9774eefc340700",
+          "name": "Phrae United"
+        },
+        {
+          "association": "THA",
+          "id": "cee32b3bf1ff24c1df62",
+          "name": "Trat"
+        },
+        {
+          "association": "THA",
+          "id": "da0468eae7e1d829f0db",
+          "name": "Rasisalai United"
+        },
+        {
+          "association": "THA",
+          "id": "f1ac6340669ac819c8ff",
+          "name": "Pattaya United"
+        },
+        {
+          "association": "THA",
+          "id": "fd5086d7dbcfc88be0a3",
+          "name": "Chiangmai United"
+        }
+      ],
+      "code": "THA.2",
+      "expected": 18,
+      "knownBy": "2025-08-15",
+      "note": "Initial fixture list amended by official replacement of Lampang with Pattaya. Two direct plus home/away playoff for third berth; regional third-tier exchange held. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-26",
+        "legs": 2,
+        "opens": "08-15",
+        "promotion": {
+          "automatic": 2,
+          "finalLegs": 2,
+          "playoff": 4,
+          "semiLegs": 2,
+          "to": "THA.1"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tha_t2",
+      "sources": [
+        "https://thaileague.co.th/v1/announcements-index/ไทยลีก-ประกาศโปรแกรมการแข่งขันฟุตบอลลีกอาชีพ-ไทยลีก-2-ฤดูกาล-202526-ในเดือน-สิงหาคม-2025/",
+        "https://www.fathailand.org/news-detail/Cp-Ko",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2"
+      ],
+      "tier": 2,
+      "title": "Thai League 2"
+    },
+    "TUN.1": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "0b1a16a2f3f38e41bc7d",
+          "name": "Club Africain"
+        },
+        {
+          "association": "TUN",
+          "id": "1ce587a4cc2e5b051641",
+          "name": "JS Kairouanaise"
+        },
+        {
+          "association": "TUN",
+          "id": "383716ec26954a48bad1",
+          "name": "CS Sfaxien"
+        },
+        {
+          "association": "TUN",
+          "id": "3b16bf7599d8cffcea7e",
+          "name": "AS Solimane"
+        },
+        {
+          "association": "TUN",
+          "id": "3cd3bc4ad807f1177017",
+          "name": "ES Métlaoui"
+        },
+        {
+          "association": "TUN",
+          "id": "500532becce9d0aaf3f8",
+          "name": "Espérance de Tunis"
+        },
+        {
+          "association": "TUN",
+          "id": "65c439a98146761c839c",
+          "name": "US Monastirienne"
+        },
+        {
+          "association": "TUN",
+          "id": "84cf9586c9b545b36701",
+          "name": "Etoile du Sahel"
+        },
+        {
+          "association": "TUN",
+          "id": "8b6ed7a5f1c6d389918a",
+          "name": "JS Omrane"
+        },
+        {
+          "association": "TUN",
+          "id": "a19a4e1d2ae12edbefa8",
+          "name": "Stade Tunisien"
+        },
+        {
+          "association": "TUN",
+          "id": "a508d0c6bc83e420b209",
+          "name": "AS Marsa"
+        },
+        {
+          "association": "TUN",
+          "id": "a8eeca957e82bdef3e38",
+          "name": "Olympique Béja"
+        },
+        {
+          "association": "TUN",
+          "id": "bfd73aa4f58f25952f55",
+          "name": "ES Zarzis"
+        },
+        {
+          "association": "TUN",
+          "id": "d708d56adb9c31626bc9",
+          "name": "US Ben Guerdane"
+        },
+        {
+          "association": "TUN",
+          "id": "f78a368da0753aad440f",
+          "name": "CA Bizertin"
+        },
+        {
+          "association": "TUN",
+          "id": "f954ace5aed1d0ba1337",
+          "name": "AS Gabès"
+        }
+      ],
+      "code": "TUN.1",
+      "expected": 16,
+      "knownBy": "2025-07-19",
+      "note": "Three relegation places when both tier-two groups loaded. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-16",
+        "legs": 2,
+        "opens": "08-09",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t1",
+      "sources": [
+        "https://www.kawarji.com/actu-93253-ligue-1-programme-de-la-premiere-journee-de-la-saison-2025-2026.html",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ],
+      "tier": 1,
+      "title": "Ligue Professionnelle 1"
+    },
+    "TUN.2.a": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "01d261213820f988ff45",
+          "name": "CS Chebba"
+        },
+        {
+          "association": "TUN",
+          "id": "16b5e4e590289c39f3a4",
+          "name": "EM Mahdia"
+        },
+        {
+          "association": "TUN",
+          "id": "3566f80a478a28fb681c",
+          "name": "SC Ben Arous"
+        },
+        {
+          "association": "TUN",
+          "id": "4154847100aec1af1de2",
+          "name": "CS M'saken"
+        },
+        {
+          "association": "TUN",
+          "id": "43cbe4a8162f49c77d20",
+          "name": "ES Hammam-Sousse"
+        },
+        {
+          "association": "TUN",
+          "id": "5e4c06a2d3b58ffdd8b9",
+          "name": "AS Agareb"
+        },
+        {
+          "association": "TUN",
+          "id": "813c512bf7f22d8243ac",
+          "name": "OC Kerkennah"
+        },
+        {
+          "association": "TUN",
+          "id": "8aeba7a49b3ca631d7da",
+          "name": "Baath Bouhajla"
+        },
+        {
+          "association": "TUN",
+          "id": "af3a6ca51e5c4d01f046",
+          "name": "SA Menzel Bourguiba"
+        },
+        {
+          "association": "TUN",
+          "id": "b72ad57c18495b1c1e77",
+          "name": "CS Hammam-Lif"
+        },
+        {
+          "association": "TUN",
+          "id": "bd7a377b633d4433355c",
+          "name": "US Tataouine"
+        },
+        {
+          "association": "TUN",
+          "id": "c725b8c0c22f13974fd9",
+          "name": "Sfax Railways Sports"
+        },
+        {
+          "association": "TUN",
+          "id": "d5cc6812710272e9b3db",
+          "name": "Mégrine Sport"
+        },
+        {
+          "association": "TUN",
+          "id": "f7da8d2926a42a0b9c38",
+          "name": "US Bousalem"
+        }
+      ],
+      "code": "TUN.2.a",
+      "expected": 14,
+      "knownBy": "2025-08-21",
+      "note": "Group winners directly promoted; runners-up host the third-place clubs, winners play one neutral final for third berth. Fourth-tier route pending; balanced membership maintained. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-20",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "to": "TUN.1"
+        },
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t2",
+      "sources": [
+        "https://news.gnet.tn/ligue-2-saison-25-26-voici-la-composition-des-deux-groupes/",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ],
+      "tier": 2,
+      "title": "Ligue Professionnelle 2 – A"
+    },
+    "TUN.2.b": {
+      "associationName": "Tunisia",
+      "clubs": [
+        {
+          "association": "TUN",
+          "id": "3444433b813c6f986c9d",
+          "name": "US Ksour Essef"
+        },
+        {
+          "association": "TUN",
+          "id": "6470c411c285d265fdac",
+          "name": "CS Redaief"
+        },
+        {
+          "association": "TUN",
+          "id": "79fc7efa54102ed43303",
+          "name": "Jendouba Sport"
+        },
+        {
+          "association": "TUN",
+          "id": "7a16ddb81677172f5f80",
+          "name": "Kalaa Sport"
+        },
+        {
+          "association": "TUN",
+          "id": "8137661247f5d3ff84bd",
+          "name": "CS Korba"
+        },
+        {
+          "association": "TUN",
+          "id": "8bdc840e8202283d3970",
+          "name": "ES Bouchama"
+        },
+        {
+          "association": "TUN",
+          "id": "99d205678202d4a67579",
+          "name": "EO Sidi Bouzid"
+        },
+        {
+          "association": "TUN",
+          "id": "ba92bf468db53218ea93",
+          "name": "Stade Gabèsien"
+        },
+        {
+          "association": "TUN",
+          "id": "c8bf5e6df8884d00164b",
+          "name": "AS Kasserine"
+        },
+        {
+          "association": "TUN",
+          "id": "caadf2b19fddc931f230",
+          "name": "EGS Gafsa"
+        },
+        {
+          "association": "TUN",
+          "id": "cdec301faac1224cf8ee",
+          "name": "AS Jelma"
+        },
+        {
+          "association": "TUN",
+          "id": "d23ad25074405806e89c",
+          "name": "PS Sakiet Eddaier"
+        },
+        {
+          "association": "TUN",
+          "id": "d28f91d529ff8784a94e",
+          "name": "SC Moknine"
+        },
+        {
+          "association": "TUN",
+          "id": "e8c3d0647b88d19b93cb",
+          "name": "AS Ariana"
+        }
+      ],
+      "code": "TUN.2.b",
+      "expected": 14,
+      "knownBy": "2025-08-21",
+      "note": "Group winners directly promoted; runners-up host the third-place clubs, winners play one neutral final for third berth. Fourth-tier route pending; balanced membership maintained. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-20",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "to": "TUN.1"
+        },
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "tun_t2",
+      "sources": [
+        "https://news.gnet.tn/ligue-2-saison-25-26-voici-la-composition-des-deux-groupes/",
+        "https://www.ftf.org.tn/fr/wp-content/uploads/2025/08/REGLEMENTS-GENERAUX-Juillet2025-1.pdf"
+      ],
+      "tier": 2,
+      "title": "Ligue Professionnelle 2 – B"
+    },
+    "UAE.1": {
+      "associationName": "United Arab Emirates",
+      "clubs": [
+        {
+          "association": "UAE",
+          "id": "18259ad48f556b1ff69b",
+          "name": "Al Wahda FC"
+        },
+        {
+          "association": "UAE",
+          "id": "4ba16b8ae2698fa890e1",
+          "name": "Al Wasl FC"
+        },
+        {
+          "association": "UAE",
+          "id": "62313095f663a2db0d7d",
+          "name": "Al-Bataeh"
+        },
+        {
+          "association": "UAE",
+          "id": "62c3bd29a2db34449f12",
+          "name": "Dibba"
+        },
+        {
+          "association": "UAE",
+          "id": "781c394c9b3d36f77969",
+          "name": "Khor Fakkan"
+        },
+        {
+          "association": "UAE",
+          "id": "92f9c9c262b9314c3fa7",
+          "name": "Dhafra"
+        },
+        {
+          "association": "UAE",
+          "id": "954004d5362e4c6b9bac",
+          "name": "Al-Nasr (Dubai)"
+        },
+        {
+          "association": "UAE",
+          "id": "9b935e9d66a05e3ade02",
+          "name": "Al-Jazeera"
+        },
+        {
+          "association": "UAE",
+          "id": "a6ff265174a46ce68b90",
+          "name": "Ajman"
+        },
+        {
+          "association": "UAE",
+          "id": "a981726173595cc0bba5",
+          "name": "Al Ain FC"
+        },
+        {
+          "association": "UAE",
+          "id": "afd64ec82e2d69551b37",
+          "name": "Al-Ittihad (Kalba)"
+        },
+        {
+          "association": "UAE",
+          "id": "bf9d547640075c0585c9",
+          "name": "Sharjah FC"
+        },
+        {
+          "association": "UAE",
+          "id": "c56b9fabe3f660d477c5",
+          "name": "Shabab Al Ahli"
+        },
+        {
+          "association": "UAE",
+          "id": "e40ca6c32efdf1170792",
+          "name": "Bani Yas"
+        }
+      ],
+      "code": "UAE.1",
+      "expected": 14,
+      "knownBy": "2025-08-11",
+      "note": "Registered top tier, two direct relegations with lower tier active. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-16",
+        "legs": 2,
+        "opens": "08-16",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "uae_t1",
+      "sources": [
+        "https://www.uaeproleague.ae/en/news-and-gallery/adnoc-pro-league-559"
+      ],
+      "tier": 1,
+      "title": "UAE Pro League"
+    },
+    "UAE.2": {
+      "associationName": "United Arab Emirates",
+      "clubs": [
+        {
+          "association": "UAE",
+          "id": "010f124f2c8aba8dd812",
+          "name": "Masfut"
+        },
+        {
+          "association": "UAE",
+          "id": "038fcf242f1cdb2814c2",
+          "name": "Gulf United"
+        },
+        {
+          "association": "UAE",
+          "id": "13f4f1c7cc471b39e492",
+          "name": "Thaid"
+        },
+        {
+          "association": "UAE",
+          "id": "1797fa6f94b468dd9ff4",
+          "name": "Al-Hamriyah"
+        },
+        {
+          "association": "UAE",
+          "id": "3bd1159837f01c07ca8b",
+          "name": "Al-Ittifaq"
+        },
+        {
+          "association": "UAE",
+          "id": "3f0b4376f56eb41a942f",
+          "name": "Al-Urooba"
+        },
+        {
+          "association": "UAE",
+          "id": "60cb2396776442161af9",
+          "name": "Dubai City"
+        },
+        {
+          "association": "UAE",
+          "id": "6592c80552a9a4121751",
+          "name": "Fujeira"
+        },
+        {
+          "association": "UAE",
+          "id": "7e2b7518f60efd14e943",
+          "name": "Hatta"
+        },
+        {
+          "association": "UAE",
+          "id": "962df962b0f0a9248da6",
+          "name": "Emirates"
+        },
+        {
+          "association": "UAE",
+          "id": "97879fbd56c7e2361162",
+          "name": "Al-Majd"
+        },
+        {
+          "association": "UAE",
+          "id": "b526aa9d5ae9994bf1a3",
+          "name": "Dibba Al-Hisn"
+        },
+        {
+          "association": "UAE",
+          "id": "e8664b6fb0581cfd23a6",
+          "name": "Al-Jazira Al-Hamra"
+        },
+        {
+          "association": "UAE",
+          "id": "ea14e612a3be179a5ed5",
+          "name": "Dubai United"
+        },
+        {
+          "association": "UAE",
+          "id": "eb98b083686257c80089",
+          "name": "Al-Arabi"
+        }
+      ],
+      "code": "UAE.2",
+      "expected": 15,
+      "knownBy": "2025-07-10",
+      "note": "15 teams, two direct promotions. Third-tier exchange not reviewed. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-17",
+        "legs": 2,
+        "opens": "09-19",
+        "promotion": {
+          "automatic": 2,
+          "to": "UAE.1"
+        },
+        "provisional": true,
+        "size": 15
+      },
+      "season": "2025-26",
+      "sourceCompetition": "uae_t2",
+      "sources": [
+        "https://www.emaratalyoum.com/sports/local/2025-07-10-1.1958440",
+        "https://www.rsssf.org/tablesu/uae2026.html"
+      ],
+      "tier": 2,
+      "title": "UAE First Division"
     }
   },
   "2026-07-01": {
@@ -1019,6 +2121,1051 @@
       "tier": 2,
       "title": "China League One"
     },
+    "FIJ.1": {
+      "associationName": "Fiji",
+      "clubs": [
+        {
+          "association": "FIJ",
+          "id": "349606e03f1f7422da70",
+          "name": "Navua"
+        },
+        {
+          "association": "FIJ",
+          "id": "5f9ebedcf48be1aaed60",
+          "name": "Nadroga"
+        },
+        {
+          "association": "FIJ",
+          "id": "709477c313b2aaf4e507",
+          "name": "Tailevu Naitasiri"
+        },
+        {
+          "association": "FIJ",
+          "id": "7f172271cae96506500d",
+          "name": "Nadi"
+        },
+        {
+          "association": "FIJ",
+          "id": "89ca09e445f9e68d9f4a",
+          "name": "Ba FC"
+        },
+        {
+          "association": "FIJ",
+          "id": "abcb1ea3ff85f3acd78c",
+          "name": "Labasa"
+        },
+        {
+          "association": "FIJ",
+          "id": "bd38f2b5691e9db509a8",
+          "name": "Rewa FC"
+        },
+        {
+          "association": "FIJ",
+          "id": "c04d897bb12f4024745a",
+          "name": "Nasinu"
+        },
+        {
+          "association": "FIJ",
+          "id": "d41d3aa4da17f59b9f8f",
+          "name": "Suva"
+        },
+        {
+          "association": "FIJ",
+          "id": "f303eac6075049d6e6a2",
+          "name": "Lautoka"
+        }
+      ],
+      "code": "FIJ.1",
+      "expected": 10,
+      "note": "55 pre-July results restored; senior playoff feeder and future fixture dates pending.",
+      "results": [
+        {
+          "ag": 0,
+          "away": "c04d897bb12f4024745a",
+          "counts": true,
+          "date": "2026-02-21",
+          "hg": 0,
+          "home": "abcb1ea3ff85f3acd78c",
+          "id": "a1a46f69919090e465b5",
+          "round": 1
+        },
+        {
+          "ag": 4,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-02-22",
+          "hg": 0,
+          "home": "709477c313b2aaf4e507",
+          "id": "4cfd9d924e56e512bb76",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "d41d3aa4da17f59b9f8f",
+          "counts": true,
+          "date": "2026-02-22",
+          "hg": 1,
+          "home": "f303eac6075049d6e6a2",
+          "id": "4565bf1858fb2f40848e",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "7f172271cae96506500d",
+          "counts": true,
+          "date": "2026-02-22",
+          "hg": 0,
+          "home": "349606e03f1f7422da70",
+          "id": "93f231ee479cd69adb54",
+          "round": 1
+        },
+        {
+          "ag": 2,
+          "away": "5f9ebedcf48be1aaed60",
+          "counts": true,
+          "date": "2026-02-22",
+          "hg": 5,
+          "home": "89ca09e445f9e68d9f4a",
+          "id": "1e111f905ebde8909bd5",
+          "round": 1
+        },
+        {
+          "ag": 1,
+          "away": "349606e03f1f7422da70",
+          "counts": true,
+          "date": "2026-02-27",
+          "hg": 0,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "5031f6a2e1cae9c1ac86",
+          "round": 2
+        },
+        {
+          "ag": 3,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-03-22",
+          "hg": 3,
+          "home": "709477c313b2aaf4e507",
+          "id": "06cb337c2a549a5161fd",
+          "round": 2
+        },
+        {
+          "ag": 1,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-03-22",
+          "hg": 2,
+          "home": "bd38f2b5691e9db509a8",
+          "id": "76b4c759d2d89d756098",
+          "round": 2
+        },
+        {
+          "ag": 4,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-03-22",
+          "hg": 0,
+          "home": "c04d897bb12f4024745a",
+          "id": "ece9043cd79263eb1ef1",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "7f172271cae96506500d",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 2,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "ff6541573e44cee9a190",
+          "round": 2
+        },
+        {
+          "ag": 0,
+          "away": "349606e03f1f7422da70",
+          "counts": true,
+          "date": "2026-03-08",
+          "hg": 3,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "db992c2a989af18e18f3",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-03-08",
+          "hg": 1,
+          "home": "7f172271cae96506500d",
+          "id": "0e7622ac45e9a2b1eb2d",
+          "round": 3
+        },
+        {
+          "ag": 3,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-03-08",
+          "hg": 2,
+          "home": "bd38f2b5691e9db509a8",
+          "id": "05410c0351ea5f2ff147",
+          "round": 3
+        },
+        {
+          "ag": 5,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-03-08",
+          "hg": 0,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "387aa8239fab41e96970",
+          "round": 3
+        },
+        {
+          "ag": 2,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-03-08",
+          "hg": 4,
+          "home": "c04d897bb12f4024745a",
+          "id": "2faeeac09e5c49868cac",
+          "round": 3
+        },
+        {
+          "ag": 1,
+          "away": "7f172271cae96506500d",
+          "counts": true,
+          "date": "2026-03-14",
+          "hg": 3,
+          "home": "abcb1ea3ff85f3acd78c",
+          "id": "b05a76381b1a657fbaa9",
+          "round": 4
+        },
+        {
+          "ag": 3,
+          "away": "5f9ebedcf48be1aaed60",
+          "counts": true,
+          "date": "2026-03-15",
+          "hg": 3,
+          "home": "709477c313b2aaf4e507",
+          "id": "df1de2564f8e0e3d2ff1",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "349606e03f1f7422da70",
+          "counts": true,
+          "date": "2026-03-15",
+          "hg": 1,
+          "home": "f303eac6075049d6e6a2",
+          "id": "16e2910ed84fdd5f7bb2",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "c04d897bb12f4024745a",
+          "counts": true,
+          "date": "2026-03-15",
+          "hg": 2,
+          "home": "bd38f2b5691e9db509a8",
+          "id": "5d16624492d55734e6d5",
+          "round": 4
+        },
+        {
+          "ag": 1,
+          "away": "d41d3aa4da17f59b9f8f",
+          "counts": true,
+          "date": "2026-03-15",
+          "hg": 2,
+          "home": "89ca09e445f9e68d9f4a",
+          "id": "6f70f2ac3a8411525090",
+          "round": 4
+        },
+        {
+          "ag": 5,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 1,
+          "home": "c04d897bb12f4024745a",
+          "id": "3a6eec20e2e0bf26bf1f",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "dad59364c22e3d4538fa",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 4,
+          "home": "7f172271cae96506500d",
+          "id": "00fce18a5c0bf74d8f4d",
+          "round": 5
+        },
+        {
+          "ag": 0,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "b9907fa7e781351d093f",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "349606e03f1f7422da70",
+          "id": "50f48ab9c8e2edcbc350",
+          "round": 5
+        },
+        {
+          "ag": 2,
+          "away": "349606e03f1f7422da70",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 5,
+          "home": "abcb1ea3ff85f3acd78c",
+          "id": "5020a851cd7cd22a2d9f",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "f303eac6075049d6e6a2",
+          "id": "74578ee8f6ffaf534390",
+          "round": 6
+        },
+        {
+          "ag": 0,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 8,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "087e6635bf21ec9ab41e",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "7f172271cae96506500d",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 4,
+          "home": "bd38f2b5691e9db509a8",
+          "id": "f34ff4d6cbd73f4bd83c",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "5f9ebedcf48be1aaed60",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 2,
+          "home": "c04d897bb12f4024745a",
+          "id": "8eb03822fbccd06bc167",
+          "round": 6
+        },
+        {
+          "ag": 1,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 4,
+          "home": "349606e03f1f7422da70",
+          "id": "a1a39fb8b07de21061fe",
+          "round": 7
+        },
+        {
+          "ag": 3,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 2,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "61841b0c41cba113b22d",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "c04d897bb12f4024745a",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "7f172271cae96506500d",
+          "id": "8d56f0c458b348ba0894",
+          "round": 7
+        },
+        {
+          "ag": 2,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "89ca09e445f9e68d9f4a",
+          "id": "5c4ba4b6a88995befda3",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-05-06",
+          "hg": 1,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "df9557ea0bcf176f227b",
+          "round": 7
+        },
+        {
+          "ag": 0,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-05-09",
+          "hg": 1,
+          "home": "349606e03f1f7422da70",
+          "id": "901f45f81ecfb0616f4e",
+          "round": 8
+        },
+        {
+          "ag": 9,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 0,
+          "home": "709477c313b2aaf4e507",
+          "id": "f30e46641cc403159f17",
+          "round": 8
+        },
+        {
+          "ag": 2,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 1,
+          "home": "f303eac6075049d6e6a2",
+          "id": "c4d865c4c235c70a0ad3",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "d41d3aa4da17f59b9f8f",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 3,
+          "home": "c04d897bb12f4024745a",
+          "id": "5a45bba4db4f77154ecc",
+          "round": 8
+        },
+        {
+          "ag": 1,
+          "away": "7f172271cae96506500d",
+          "counts": true,
+          "date": "2026-05-10",
+          "hg": 2,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "799e6e8deb6d6805fbd1",
+          "round": 8
+        },
+        {
+          "ag": 0,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-05-16",
+          "hg": 0,
+          "home": "abcb1ea3ff85f3acd78c",
+          "id": "4f2323972d8ca3fe48af",
+          "round": 9
+        },
+        {
+          "ag": 2,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "7f172271cae96506500d",
+          "id": "3620f75592f65772caae",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "d41d3aa4da17f59b9f8f",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 4,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "33a2b90e1507fcbe4e33",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "c04d897bb12f4024745a",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "349606e03f1f7422da70",
+          "id": "b217d23d91fc1d1f0078",
+          "round": 9
+        },
+        {
+          "ag": 3,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 2,
+          "home": "89ca09e445f9e68d9f4a",
+          "id": "44fedc6c4e9b3fc1f9d2",
+          "round": 9
+        },
+        {
+          "ag": 1,
+          "away": "d41d3aa4da17f59b9f8f",
+          "counts": true,
+          "date": "2026-05-22",
+          "hg": 2,
+          "home": "7f172271cae96506500d",
+          "id": "84fa0b7696dd42dc634e",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "bd38f2b5691e9db509a8",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 2,
+          "home": "abcb1ea3ff85f3acd78c",
+          "id": "f1ffacfd97fc39506339",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "5f9ebedcf48be1aaed60",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "349606e03f1f7422da70",
+          "id": "78622cbd36243a3ff54a",
+          "round": 10
+        },
+        {
+          "ag": 1,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 5,
+          "home": "f303eac6075049d6e6a2",
+          "id": "7b6ff6c2bb70e8fc048a",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "c04d897bb12f4024745a",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 7,
+          "home": "89ca09e445f9e68d9f4a",
+          "id": "34e12483944b8a941f4b",
+          "round": 10
+        },
+        {
+          "ag": 0,
+          "away": "709477c313b2aaf4e507",
+          "counts": true,
+          "date": "2026-05-29",
+          "hg": 1,
+          "home": "bd38f2b5691e9db509a8",
+          "id": "d74be6bb5dfa44e141b9",
+          "round": 11
+        },
+        {
+          "ag": 2,
+          "away": "abcb1ea3ff85f3acd78c",
+          "counts": true,
+          "date": "2026-05-29",
+          "hg": 2,
+          "home": "c04d897bb12f4024745a",
+          "id": "840ca2d5e37a408e51de",
+          "round": 11
+        },
+        {
+          "ag": 1,
+          "away": "f303eac6075049d6e6a2",
+          "counts": true,
+          "date": "2026-05-29",
+          "hg": 1,
+          "home": "d41d3aa4da17f59b9f8f",
+          "id": "07e3de826337d6e4834a",
+          "round": 11
+        },
+        {
+          "ag": 3,
+          "away": "89ca09e445f9e68d9f4a",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 0,
+          "home": "5f9ebedcf48be1aaed60",
+          "id": "4862f9e73a4d2798c86a",
+          "round": 11
+        },
+        {
+          "ag": 0,
+          "away": "349606e03f1f7422da70",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "7f172271cae96506500d",
+          "id": "e70832a1592a161b67d5",
+          "round": 11
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "closes": "08-29",
+        "legs": 2,
+        "opens": "02-21",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2026",
+      "sourceCompetition": "fij_premier",
+      "sources": [
+        "https://www.rsssf.org/tablesf/fiji2026.html"
+      ],
+      "tier": 1,
+      "title": "Fiji Premier League"
+    },
+    "JPN.1": {
+      "associationName": "Japan",
+      "clubs": [
+        {
+          "association": "JPN",
+          "id": "1e3e2e72adb7761500de",
+          "name": "FC Machida Zelvia"
+        },
+        {
+          "association": "JPN",
+          "id": "23ccb746c512e93c0b9f",
+          "name": "Nagoya Grampus"
+        },
+        {
+          "association": "JPN",
+          "id": "249cdb1c2c90ab9e28fc",
+          "name": "Gamba Osaka"
+        },
+        {
+          "association": "JPN",
+          "id": "2dd4a0f5b78c57e53ddf",
+          "name": "JEF United Chiba"
+        },
+        {
+          "association": "JPN",
+          "id": "42091bb420fd321ff4a0",
+          "name": "Cerezo Osaka"
+        },
+        {
+          "association": "JPN",
+          "id": "4b427fbd52954b7879c7",
+          "name": "Fagiano Okayama"
+        },
+        {
+          "association": "JPN",
+          "id": "6bf30c5a712fc0ed833c",
+          "name": "Kyoto Sanga FC"
+        },
+        {
+          "association": "JPN",
+          "id": "76847b40902b4813389f",
+          "name": "Mito HollyHock"
+        },
+        {
+          "association": "JPN",
+          "id": "859d33b3f1311c55154f",
+          "name": "Vissel Kobe"
+        },
+        {
+          "association": "JPN",
+          "id": "9015629d4ad34671b990",
+          "name": "Kashiwa Reysol"
+        },
+        {
+          "association": "JPN",
+          "id": "9901ce18faed945428ee",
+          "name": "Sanfrecce Hiroshima"
+        },
+        {
+          "association": "JPN",
+          "id": "a484b589acaedb75b58a",
+          "name": "Yokohama F. Marinos"
+        },
+        {
+          "association": "JPN",
+          "id": "aedd627dd4559579acbd",
+          "name": "FC Tokyo"
+        },
+        {
+          "association": "JPN",
+          "id": "b29b7db610f82c51571b",
+          "name": "Tokyo Verdy"
+        },
+        {
+          "association": "JPN",
+          "id": "c311df8340d51fb881c3",
+          "name": "Avispa Fukuoka"
+        },
+        {
+          "association": "JPN",
+          "id": "c94ea927bebca8443783",
+          "name": "V-Varen Nagasaki"
+        },
+        {
+          "association": "JPN",
+          "id": "d4f22d08d396af737300",
+          "name": "Shimizu S-Pulse"
+        },
+        {
+          "association": "JPN",
+          "id": "de8380559a15fb1b0b99",
+          "name": "Kawasaki Frontale"
+        },
+        {
+          "association": "JPN",
+          "id": "eedf2ba4e885f04b2448",
+          "name": "Urawa Red Diamonds"
+        },
+        {
+          "association": "JPN",
+          "id": "f43733a9f6b1c17f8243",
+          "name": "Kashima Antlers"
+        }
+      ],
+      "code": "JPN.1",
+      "expected": 20,
+      "knownBy": "2025-12-19",
+      "note": "December 2025 official 2026/27 field. Two direct promotions and one four-club playoff; higher seed advances when level after 90 minutes. JFL boundary withheld pending licence and complete feeder review. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-08",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd",
+          "headGoals"
+        ],
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "jpn_j1",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
+      ],
+      "tier": 1,
+      "title": "J1 League"
+    },
+    "JPN.2": {
+      "associationName": "Japan",
+      "clubs": [
+        {
+          "association": "JPN",
+          "id": "0d4e7469b2252c79395b",
+          "name": "Júbilo Iwata"
+        },
+        {
+          "association": "JPN",
+          "id": "33f8dfbc7fdaba7d29a5",
+          "name": "Sagan Tosu"
+        },
+        {
+          "association": "JPN",
+          "id": "43c92e82bc9a363c5926",
+          "name": "Yokohama FC"
+        },
+        {
+          "association": "JPN",
+          "id": "4943cc7186b6739ed9e1",
+          "name": "Vanraure Hachinohe"
+        },
+        {
+          "association": "JPN",
+          "id": "4ff5deda440b7008cb0d",
+          "name": "Kataller Toyama"
+        },
+        {
+          "association": "JPN",
+          "id": "53d6166cd52986edcdd3",
+          "name": "Ventforet Kofu"
+        },
+        {
+          "association": "JPN",
+          "id": "5a6af7cf92e9eb0a6b7a",
+          "name": "Albirex Niigata"
+        },
+        {
+          "association": "JPN",
+          "id": "5f73573dcb88f70c3553",
+          "name": "Tegevajaro Miyazaki"
+        },
+        {
+          "association": "JPN",
+          "id": "670f1146872b6050f269",
+          "name": "Iwaki FC"
+        },
+        {
+          "association": "JPN",
+          "id": "6c53fd0af774caeb9bfe",
+          "name": "Tokushima Vortis"
+        },
+        {
+          "association": "JPN",
+          "id": "71ef6ad30aaffeecdfa8",
+          "name": "Shonan Bellmare"
+        },
+        {
+          "association": "JPN",
+          "id": "7348181754c07e98c264",
+          "name": "RB Omiya Ardija"
+        },
+        {
+          "association": "JPN",
+          "id": "8b37e7367799e8929588",
+          "name": "Fujieda MYFC"
+        },
+        {
+          "association": "JPN",
+          "id": "9258abf250d26a7140c9",
+          "name": "FC Imabari"
+        },
+        {
+          "association": "JPN",
+          "id": "9d9324b5e26b31d1f1a8",
+          "name": "Vegalta Sendai"
+        },
+        {
+          "association": "JPN",
+          "id": "aaa9bd6e250a283b1fb5",
+          "name": "Montedio Yamagata"
+        },
+        {
+          "association": "JPN",
+          "id": "ab683df9e7466a46bc9c",
+          "name": "Tochigi City FC"
+        },
+        {
+          "association": "JPN",
+          "id": "c404776bf8b40cde0a15",
+          "name": "Oita Trinita"
+        },
+        {
+          "association": "JPN",
+          "id": "cf2402dea5f9addbc859",
+          "name": "Blaublitz Akita"
+        },
+        {
+          "association": "JPN",
+          "id": "f5aaab4c4ff1a6af2a70",
+          "name": "Hokkaido Consadole Sapporo"
+        }
+      ],
+      "code": "JPN.2",
+      "expected": 20,
+      "knownBy": "2025-12-19",
+      "note": "December 2025 official 2026/27 field. Two direct promotions and one four-club playoff; higher seed advances when level after 90 minutes. JFL boundary withheld pending licence and complete feeder review. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd",
+          "headGoals"
+        ],
+        "promotion": {
+          "automatic": 2,
+          "higherSeed": "aggregate",
+          "homeFinal": true,
+          "playoff": 4,
+          "rankDraw90": true,
+          "semiLegs": 1,
+          "to": "JPN.1"
+        },
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "jpn_j2",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
+      ],
+      "tier": 2,
+      "title": "J2 League"
+    },
+    "JPN.3": {
+      "associationName": "Japan",
+      "clubs": [
+        {
+          "association": "JPN",
+          "id": "0f90e4c9c7cdd5842ec8",
+          "name": "Renofa Yamaguchi"
+        },
+        {
+          "association": "JPN",
+          "id": "1ab2e65988fbbbfa3475",
+          "name": "Gainare Tottori"
+        },
+        {
+          "association": "JPN",
+          "id": "3339bb2c94c80dc9bb7b",
+          "name": "Ryukyu Okinawa"
+        },
+        {
+          "association": "JPN",
+          "id": "651da5d9dd090d655306",
+          "name": "Roasso Kumamoto"
+        },
+        {
+          "association": "JPN",
+          "id": "73bb5691f2373a4b5a35",
+          "name": "Kochi United"
+        },
+        {
+          "association": "JPN",
+          "id": "7bb4cf6b7e6e532080a9",
+          "name": "Nagano Parceiro"
+        },
+        {
+          "association": "JPN",
+          "id": "7d86ffea8b4224c8b3d5",
+          "name": "Nara Club"
+        },
+        {
+          "association": "JPN",
+          "id": "8c1d73e3908af86aefdb",
+          "name": "Ehime FC"
+        },
+        {
+          "association": "JPN",
+          "id": "94f6598afcaca48c6a67",
+          "name": "FC Gifu"
+        },
+        {
+          "association": "JPN",
+          "id": "9c9bdef6d3eb4ac85133",
+          "name": "Kagoshima United"
+        },
+        {
+          "association": "JPN",
+          "id": "a5b5d6d99bf4cae697ba",
+          "name": "Zweigen Kanazawa"
+        },
+        {
+          "association": "JPN",
+          "id": "a5f2c9b38fd1d6b0e037",
+          "name": "SC Sagamihara"
+        },
+        {
+          "association": "JPN",
+          "id": "a7582fc8401ae66aa2b9",
+          "name": "Thespa Gunma"
+        },
+        {
+          "association": "JPN",
+          "id": "b01355ebfa9b5bebca96",
+          "name": "FC Osaka"
+        },
+        {
+          "association": "JPN",
+          "id": "b30c2f4a0fbf284e539a",
+          "name": "Matsumoto Yamaga"
+        },
+        {
+          "association": "JPN",
+          "id": "bbff8bbe7483678827fb",
+          "name": "Kamatamare Sanuki"
+        },
+        {
+          "association": "JPN",
+          "id": "c3e87c51a338953524c5",
+          "name": "Giravanz Kitakyushu"
+        },
+        {
+          "association": "JPN",
+          "id": "ca13d3187eb123b08094",
+          "name": "Tochigi SC"
+        },
+        {
+          "association": "JPN",
+          "id": "d310dd51ab0fcab64e8b",
+          "name": "Reilac Shiga"
+        },
+        {
+          "association": "JPN",
+          "id": "e8fb2660e34a2437953c",
+          "name": "Fukushima United"
+        }
+      ],
+      "code": "JPN.3",
+      "expected": 20,
+      "knownBy": "2025-12-19",
+      "note": "December 2025 official 2026/27 field. Two direct promotions and one four-club playoff; higher seed advances when level after 90 minutes. JFL boundary withheld pending licence and complete feeder review. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "order": [
+          "gd",
+          "gf",
+          "headPoints",
+          "headGd",
+          "headGoals"
+        ],
+        "promotion": {
+          "automatic": 2,
+          "higherSeed": "aggregate",
+          "homeFinal": true,
+          "playoff": 4,
+          "rankDraw90": true,
+          "semiLegs": 1,
+          "to": "JPN.2"
+        },
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "jpn_j3",
+      "sources": [
+        "https://www.jleague.jp/news/article/32852/?mode=pc",
+        "https://www.jleague.jp/news/article/32304/?mode=pc",
+        "https://aboutj.jleague.jp/corporate//about_competitions/season/",
+        "https://aboutj.jleague.jp/mediaguide/digitalbrochure/jleague_mediahandbook/pageindices/index9.html"
+      ],
+      "tier": 3,
+      "title": "J3 League"
+    },
     "KSA.1": {
       "associationName": "Saudi Arabia",
       "clubs": [
@@ -1259,6 +3406,80 @@
       "tier": 2,
       "title": "Saudi First Division League"
     },
+    "NCL.1": {
+      "associationName": "New Caledonia",
+      "clubs": [
+        {
+          "association": "NCL",
+          "id": "0952869daf9084a1bea1",
+          "name": "Horizon Patho"
+        },
+        {
+          "association": "NCL",
+          "id": "33894f0a9a4888d1b066",
+          "name": "Hienghène Sport"
+        },
+        {
+          "association": "NCL",
+          "id": "33d6bf3300458f218517",
+          "name": "ASC Gaïca"
+        },
+        {
+          "association": "NCL",
+          "id": "36966d6e255469c494ac",
+          "name": "AS Lössi"
+        },
+        {
+          "association": "NCL",
+          "id": "519b842ae0134f0d122b",
+          "name": "SC Ne Drehu"
+        },
+        {
+          "association": "NCL",
+          "id": "9f7d802fe272394ebcbd",
+          "name": "AS Tiga Sport"
+        },
+        {
+          "association": "NCL",
+          "id": "ba9b0ebe93f237158f91",
+          "name": "AS Mont-Dore"
+        },
+        {
+          "association": "NCL",
+          "id": "c5c548ccebfbd49c6eae",
+          "name": "CA Saint-Louis"
+        },
+        {
+          "association": "NCL",
+          "id": "d13ea2daa03020698e24",
+          "name": "AS Magenta"
+        },
+        {
+          "association": "NCL",
+          "id": "ed0dd6e9b7daa57c7dc4",
+          "name": "AS Kunié"
+        }
+      ],
+      "code": "NCL.1",
+      "expected": 10,
+      "note": "Double round robin confirmed; federation still consulting on relegation. Opening scores missing.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-30",
+        "legs": 2,
+        "opens": "03-07",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2026",
+      "sourceCompetition": "ncl_super",
+      "sources": [
+        "https://www.lnc.nc/article/sports/football/football-la-super-ligue-reprend-le-7-mars-dans-un-format-classique",
+        "https://www.rrb.nc/article/football-le-retour-de-la-super-ligue-le-7-mars"
+      ],
+      "tier": 1,
+      "title": "Super Ligue"
+    },
     "PNG.1": {
       "associationName": "Papua New Guinea",
       "clubs": [
@@ -1339,6 +3560,366 @@
       ],
       "tier": 1,
       "title": "Papua New Guinea Premier Soccer League"
+    },
+    "QAT.1": {
+      "associationName": "Qatar",
+      "clubs": [
+        {
+          "association": "QAT",
+          "id": "1dff508c6c61e934a641",
+          "name": "Al Gharafa SC"
+        },
+        {
+          "association": "QAT",
+          "id": "42dd7f6aef80446f4d70",
+          "name": "Al-Rayyan"
+        },
+        {
+          "association": "QAT",
+          "id": "4460905135757eaddedf",
+          "name": "Al Shamal SC"
+        },
+        {
+          "association": "QAT",
+          "id": "49f6d0b10ef597e5efd5",
+          "name": "Qatar SC"
+        },
+        {
+          "association": "QAT",
+          "id": "75f9cf729cfeecac5e8c",
+          "name": "Al Duhail SC"
+        },
+        {
+          "association": "QAT",
+          "id": "889cfb17f90192da7c72",
+          "name": "Lusail City"
+        },
+        {
+          "association": "QAT",
+          "id": "8ca140df81d8037e3a85",
+          "name": "Al-Arabi"
+        },
+        {
+          "association": "QAT",
+          "id": "8eceed5d5f97da590ffd",
+          "name": "Al Sadd SC"
+        },
+        {
+          "association": "QAT",
+          "id": "929a99ab14fde0157954",
+          "name": "Al-Siliya"
+        },
+        {
+          "association": "QAT",
+          "id": "9331c7736ecf88806eb2",
+          "name": "Shahaniya"
+        },
+        {
+          "association": "QAT",
+          "id": "b15fc738af9a7c035798",
+          "name": "Al Ahli SC"
+        },
+        {
+          "association": "QAT",
+          "id": "d1034b8e49e5bc039f65",
+          "name": "Al-Wakra"
+        }
+      ],
+      "code": "QAT.1",
+      "expected": 12,
+      "knownBy": "2026-05-01",
+      "note": "Known promoted and relegated senior teams. QSL2 July source omits the U23 national team, so tier 2 withheld. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "04-27",
+        "legs": 2,
+        "opens": "08-14",
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2026-27",
+      "sourceCompetition": "qat_t1",
+      "sources": [
+        "https://www.qsl.qa/en/qatar-stars-league-20252026",
+        "https://www.qfa.qa/en/news/lusail-crowned-second-division-champions-for-first-time"
+      ],
+      "tier": 1,
+      "title": "Qatar Stars League"
+    },
+    "SOL.1": {
+      "associationName": "Solomon Islands",
+      "clubs": [
+        {
+          "association": "SOL",
+          "id": "0179320045e3e2648b8a",
+          "name": "Southern United"
+        },
+        {
+          "association": "SOL",
+          "id": "0428c5983a16b77a40df",
+          "name": "Honiara City FC"
+        },
+        {
+          "association": "SOL",
+          "id": "1fcfbe096a34c8e79895",
+          "name": "Central Coast FC"
+        },
+        {
+          "association": "SOL",
+          "id": "253ec2154500d8c10a08",
+          "name": "Green Shield FC"
+        },
+        {
+          "association": "SOL",
+          "id": "287782427e0b024b54b0",
+          "name": "Ghupo Wantoks FC"
+        },
+        {
+          "association": "SOL",
+          "id": "679280a37ed66503048f",
+          "name": "KOSSA FC"
+        },
+        {
+          "association": "SOL",
+          "id": "7dbbcac572b814118548",
+          "name": "Marist FC"
+        },
+        {
+          "association": "SOL",
+          "id": "9ff71b5c4304f632558a",
+          "name": "SOSA FC"
+        },
+        {
+          "association": "SOL",
+          "id": "e1dfb794e995dc2a89f1",
+          "name": "Laugu United FC"
+        },
+        {
+          "association": "SOL",
+          "id": "f26e9ec6366fe310b536",
+          "name": "Malaita Kingz FC"
+        }
+      ],
+      "code": "SOL.1",
+      "expected": 10,
+      "note": "Ten registered clubs and double round robin; two excluded clubs not added as a promotion pool. Opening scores missing.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "12-01",
+        "legs": 2,
+        "opens": "06-01",
+        "provisional": true,
+        "size": 10
+      },
+      "season": "2026",
+      "sourceCompetition": "sol_s",
+      "sources": [
+        "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm"
+      ],
+      "tier": 1,
+      "title": "SIFF Super League"
+    },
+    "THA.1": {
+      "associationName": "Thailand",
+      "clubs": [
+        {
+          "association": "THA",
+          "id": "1b68a6219874f7c69b24",
+          "name": "Pattani"
+        },
+        {
+          "association": "THA",
+          "id": "4c80a03920738c3c7ed1",
+          "name": "Sisaket United"
+        },
+        {
+          "association": "THA",
+          "id": "5a7fa0cd1f5b08b4ab54",
+          "name": "Ratchaburi FC"
+        },
+        {
+          "association": "THA",
+          "id": "72a029211e9a53abbf5c",
+          "name": "Bangkok United"
+        },
+        {
+          "association": "THA",
+          "id": "733dbd9bf004ab080f84",
+          "name": "Sukhothai"
+        },
+        {
+          "association": "THA",
+          "id": "a211a0beeaa1c451e2de",
+          "name": "Chonburi"
+        },
+        {
+          "association": "THA",
+          "id": "a42a91f6d1b49a0f3ecb",
+          "name": "BG Pathum United"
+        },
+        {
+          "association": "THA",
+          "id": "ad816a83854eb76e68f2",
+          "name": "PT Prachuap"
+        },
+        {
+          "association": "THA",
+          "id": "b03ed70c725a124d6ed8",
+          "name": "Chiangrai United"
+        },
+        {
+          "association": "THA",
+          "id": "bc22bf64771fb390fe06",
+          "name": "Rayong"
+        },
+        {
+          "association": "THA",
+          "id": "d17370d9f2fb38106111",
+          "name": "Buriram United"
+        },
+        {
+          "association": "THA",
+          "id": "d2205df92825ec63f800",
+          "name": "Port FC"
+        },
+        {
+          "association": "THA",
+          "id": "d8c71b689f14b2c962e9",
+          "name": "Uthai Thani"
+        },
+        {
+          "association": "THA",
+          "id": "da0468eae7e1d829f0db",
+          "name": "Rasisalai United"
+        },
+        {
+          "association": "THA",
+          "id": "ddbb66743e4528d76932",
+          "name": "Ayutthaya United"
+        },
+        {
+          "association": "THA",
+          "id": "ebaf66cfe2f80adfc573",
+          "name": "Lamphun Warriors"
+        }
+      ],
+      "code": "THA.1",
+      "expected": 16,
+      "knownBy": "2026-05-23",
+      "note": "Promotions decided before July. Second-tier July licence replacement unresolved at cutoff, so no exchange until reviewed field available. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-10",
+        "legs": 2,
+        "opens": "08-14",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "tha_t1",
+      "sources": [
+        "https://thaileague.co.th/v1/documents/59/THA_THAI_LEAGUE_1_2025-26_FIXTURES_MD1-3_.pdf",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_1"
+      ],
+      "tier": 1,
+      "title": "Thai League 1"
+    },
+    "UAE.1": {
+      "associationName": "United Arab Emirates",
+      "clubs": [
+        {
+          "association": "UAE",
+          "id": "18259ad48f556b1ff69b",
+          "name": "Al Wahda FC"
+        },
+        {
+          "association": "UAE",
+          "id": "4ba16b8ae2698fa890e1",
+          "name": "Al Wasl FC"
+        },
+        {
+          "association": "UAE",
+          "id": "781c394c9b3d36f77969",
+          "name": "Khor Fakkan"
+        },
+        {
+          "association": "UAE",
+          "id": "7e2b7518f60efd14e943",
+          "name": "Hatta"
+        },
+        {
+          "association": "UAE",
+          "id": "92f9c9c262b9314c3fa7",
+          "name": "Dhafra"
+        },
+        {
+          "association": "UAE",
+          "id": "954004d5362e4c6b9bac",
+          "name": "Al-Nasr (Dubai)"
+        },
+        {
+          "association": "UAE",
+          "id": "9b935e9d66a05e3ade02",
+          "name": "Al-Jazeera"
+        },
+        {
+          "association": "UAE",
+          "id": "a6ff265174a46ce68b90",
+          "name": "Ajman"
+        },
+        {
+          "association": "UAE",
+          "id": "a981726173595cc0bba5",
+          "name": "Al Ain FC"
+        },
+        {
+          "association": "UAE",
+          "id": "afd64ec82e2d69551b37",
+          "name": "Al-Ittihad (Kalba)"
+        },
+        {
+          "association": "UAE",
+          "id": "bf9d547640075c0585c9",
+          "name": "Sharjah FC"
+        },
+        {
+          "association": "UAE",
+          "id": "c56b9fabe3f660d477c5",
+          "name": "Shabab Al Ahli"
+        },
+        {
+          "association": "UAE",
+          "id": "e40ca6c32efdf1170792",
+          "name": "Bani Yas"
+        },
+        {
+          "association": "UAE",
+          "id": "ea14e612a3be179a5ed5",
+          "name": "Dubai United"
+        }
+      ],
+      "code": "UAE.1",
+      "expected": 14,
+      "knownBy": "2026-06-04",
+      "note": "Top-flight promotion results settled before July; lower-tier final licence and membership changes unresolved. Opening scores and exact fixture dates unavailable; rules beyond the documented season projected.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-16",
+        "legs": 2,
+        "opens": "08-14",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2026-27",
+      "sourceCompetition": "uae_t1",
+      "sources": [
+        "https://www.uaeproleague.ae/en/news-and-gallery/adnoc-pro-league-559",
+        "https://www.rsssf.org/tablesu/uae2026.html",
+        "https://sharjah24.ae/en/articles/2026/06/04/d41"
+      ],
+      "tier": 1,
+      "title": "UAE Pro League"
     }
   }
 }

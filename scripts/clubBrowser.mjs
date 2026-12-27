@@ -46,7 +46,7 @@ try {
     await p.waitForFunction(async()=> (await indexedDB.databases()).some(db=>db.name==='chronicle_pitch_timelines'));
     const national=await journal();
     await click('Clubs');
-    await p.getByText(/317 of 317/).waitFor();
+    await p.getByText(/328 of 328/).waitFor();
     await fits();
     assert(!requests.some(r=>r.includes('/core/')));
     if(width===360){
@@ -54,7 +54,7 @@ try {
       // New I3 competition aliases are not yet mapped to reviewed artwork.
       const expanded=['NIR.LeagueCup','POR.LeagueCup','FIN.LeagueCup','NED.Supercup','IRL.PresidentsCup','FRA.Supercup','ITA.Supercup','ENG.EFLTrophy','FIFA.ic','FIFA.cwc'];
       const collapsed=p.locator('.country-heading[aria-expanded=false]');
-      for(const [start,count,logoCount] of [['2026-07-01',264,255],['2026-01-01',317,311]]){
+      for(const [start,count,logoCount] of [['2026-07-01',273,255],['2026-01-01',328,311]]){
         await p.locator('.setup-date select').selectOption(start);
         await p.getByText(new RegExp('^'+count+' of '+count+' competitions')).waitFor();
         await collapsed.evaluateAll(rows=>rows.forEach(row=>row.click()));
@@ -63,7 +63,7 @@ try {
         const catalogue=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>el.dataset.competition));
         assert.equal(catalogue.length,count);
         assert.equal(new Set(catalogue).size,count,'Competitive catalogue must not duplicate stable IDs');
-        for(const code of [...expanded,'KSA.1','KSA.2','BRA.1','BRA.2',...(start==='2026-07-01'?['CHN.1','CHN.2','PNG.1']:[])])assert(catalogue.includes(code),'Missing expanded competition '+code);
+        for(const code of [...expanded,'KSA.1','KSA.2','BRA.1','BRA.2','UAE.1','QAT.1','THA.1',...(start==='2026-07-01'?['CHN.1','CHN.2','PNG.1','JPN.1','JPN.2','JPN.3','FIJ.1','SOL.1','NCL.1']:['UAE.2','QAT.2','THA.2','MAR.1','MAR.2','TUN.1','TUN.2.a','TUN.2.b'])])assert(catalogue.includes(code),'Missing expanded competition '+code);
         assert.equal(await rows.count(),logoCount);
         const rendered=await p.locator('[data-competition]').evaluateAll(els=>els.map(el=>[el.dataset.competition,el.querySelector('.competition-logo')?.getAttribute('src')??null]));
         for(const [code,src] of rendered){
@@ -237,7 +237,7 @@ try {
     await p.getByText('Saved · Revision 6').waitFor();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/264 of 264/).waitFor();
+    await p.getByText(/273 of 273/).waitFor();
     await p.getByLabel('Search competitions').fill('SWE.1');
     await click(/^Add SWE\.1 /);
     await click('Create club timeline');
@@ -245,7 +245,7 @@ try {
     await fits();
     await click('Club timelines');
     await p.getByLabel('Start date').selectOption('2026-07-01');
-    await p.getByText(/264 of 264/).waitFor();
+    await p.getByText(/273 of 273/).waitFor();
     await click('Filters');
     await p.getByLabel('Association',{exact:true}).selectOption('GER');
     await click(/^Add GER\.Cup /);
@@ -266,7 +266,7 @@ try {
     const mode=p.getByRole('navigation',{name:'Game mode'});
     await p.getByRole('heading',{name:'Club timelines',exact:true}).waitFor();
     assert.equal(await mode.getByRole('button',{name:'Clubs',exact:true}).getAttribute('aria-pressed'),'true');
-    await p.getByText(/^317 of 317 competitions/).waitFor();
+    await p.getByText(/^328 of 328 competitions/).waitFor();
     assert(!requests.some(r=>/\/(core|detail|squad|slices|real-rosters)\//.test(r)),'Reopening the club launcher must not fetch competition or roster packs');
     await mode.getByRole('button',{name:'National teams',exact:true}).click();
     await p.getByTitle('Save and recovery').waitFor();

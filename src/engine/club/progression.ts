@@ -181,7 +181,7 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
     const [high, low] = ids.indexOf(a) < ids.indexOf(b) ? [a, b] : [b, a]
     const level=route.equalFinalExtraTime && stage==='promotion-final' &&
       e.table!.find(r=>r.club===high)!.points===e.table!.find(r=>r.club===low)!.points
-    const direct = higherSeed === 'aggregate' && legs === 2 && !level
+    const direct = higherSeed === 'aggregate' && (legs === 2 || route.rankDraw90) && !level
     return cal.tie(e, stage, legs === 1 ? high : low, legs === 1 ? low : high, day(date, offset), legs,
       neutral, stage + '.' + high, undefined, false, higherSeed && !level ? high : undefined, direct)?.winner
   }

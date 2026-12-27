@@ -10,11 +10,11 @@ try {
   const {create,apply,leagueRulesFor,defaultDomesticVersion,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {finalStandings}=await server.ssrLoadModule('/src/engine/club/domesticSeason.ts')
   const jan='2026-01-01',jul='2026-07-01',code='PNG.1'
-  assert.equal(expansionEntries(jan).length,4)
+  assert.equal(expansionEntries(jan).length,15)
   assert.equal(expansionPack(jan,code),undefined)
   assert(!hasFormat(code,jan));assert(hasFormat(code,jul))
   assert.equal(expansionEntries(jul).find(e=>e.competition===code).teams,12)
-  assert.equal(expansionEntries(jul).length,7)
+  assert.equal(expansionEntries(jul).length,16)
   assert.deepEqual(generatedEntries(jul,true).filter(x=>['CHN.1','CHN.2','PNG.1'].includes(x.competition)).map(x=>x.competition).sort(),['CHN.1','CHN.2','PNG.1'])
   assert(!resolveSelection({'UEFA.cl':'background','UEFA.el':'background','UEFA.co':'background'},jul)[code])
   const settings=resolveSelection({[code]:'detailed'},jul)
@@ -128,6 +128,68 @@ try {
   assert.equal(brazilPoolLower.fixtures.length,0)
   assert.equal(brazilPoolLower.movements.filter(m=>m.kind==='promotion').length,4)
   console.log('PASS Brazil both starts, four places and independent two-leg playoffs')
+  // Both direct and playoff exchanges preserve every real ID and size.
+  for(const [start,host,selected,teams,minimum,maximum] of [
+    [jul,'JPN','JPN.3',[20,20,20],3,3],
+    [jan,'THA','THA.2',[16,18],3,3],
+    [jan,'UAE','UAE.2',[14,15],2,2],
+    [jan,'QAT','QAT.2',[12,8],1,2],
+    [jan,'MAR','MAR.2',[16,16],2,4]
+  ]){
+    const settings=resolveSelection({[selected]:'detailed'},start)
+    const packs=await new ClubDatabase().load(start,settings)
+    assert.equal(packs.length,teams.length)
+    const state=apply(create(packs,110,settings,options),{type:'advance',through:'2029-07-01'})
+    for(const season of ['2026-27','2027-28']){
+      const editions=teams.map((_,i)=>state.editions.find(e=>e.competition===host+'.'+(i+1)&&e.season===season))
+      const next=teams.map((_,i)=>state.editions.find(e=>e.competition===host+'.'+(i+1)&&e.season===String(Number(season.slice(0,4))+1)+'-'+String(Number(season.slice(-2))+1)))
+      assert(editions.every(e=>e.complete))
+      assert.deepEqual(editions.map(e=>e.table.length),teams)
+      for(let i=1;i<editions.length;i++){
+        const up=editions[i].movements.filter(m=>m.kind==='promotion')
+        const down=editions[i-1].movements.filter(m=>m.kind==='relegation'&&m.target===editions[i].competition)
+        assert(up.length>=minimum&&up.length<=maximum)
+        assert.equal(down.length,up.length)
+        assert(up.every(m=>next[i-1].clubs[m.club]))
+        assert(down.every(m=>next[i].clubs[m.club]))
+      }
+      if(host==='JPN')for(const e of editions.slice(1)){
+        assert.equal(e.fixtures.filter(f=>f.stage==='promotion-SF').length,2)
+        assert.equal(e.fixtures.filter(f=>f.stage==='promotion-final').length,1)
+      }
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(state)),state.start,state.settings)
+    console.log('PASS major league pyramid:',host)
+  }
+  const tun=resolveSelection({'TUN.1':'detailed'},jan)
+  assert.deepEqual(tun,{'TUN.1':'detailed','TUN.2.a':'background','TUN.2.b':'background'})
+  const tunEnd=apply(create(await new ClubDatabase().load(jan,tun),777,tun,options),{type:'advance',through:'2029-07-01'})
+  for(const season of ['2026-27','2027-28']){
+    const [top,a,b]=['TUN.1','TUN.2.a','TUN.2.b'].map(code=>tunEnd.editions.find(e=>e.competition===code&&e.season===season))
+    assert(top.complete&&a.complete&&b.complete)
+    assert.equal(top.table.length,16);assert.equal(a.table.length,14);assert.equal(b.table.length,14)
+    const promoted=[...a.movements,...b.movements].filter(m=>m.kind==='promotion')
+    assert.equal(promoted.length,3);assert.equal(top.movements.filter(m=>m.kind==='relegation').length,3)
+    assert(promoted.some(m=>m.club===a.table[0].club));assert(promoted.some(m=>m.club===b.table[0].club))
+    assert.equal(a.fixtures.filter(f=>f.stage==='regional-SF').length,2)
+    assert.equal(a.fixtures.filter(f=>f.stage==='regional-final').length,1)
+  }
+  clubEngine.validate(JSON.parse(JSON.stringify(tunEnd)),tunEnd.start,tunEnd.settings)
+  console.log('PASS Tunisia grouped pathway')
+  const fiji=resolveSelection({'FIJ.1':'detailed'},jul)
+  const [fijiPack]=await new ClubDatabase().load(jul,fiji)
+  assert.equal(fijiPack.results.length,55)
+  const fijiState=create([fijiPack],321,fiji,options)
+  const fijiOpening=fijiState.editions.find(e=>e.competition==='FIJ.1'&&e.season==='2026')
+  assert.equal(fijiOpening.fixtures.filter(f=>f.source==='historical').length,55)
+  assert(fijiOpening.table.every(r=>r.played===11))
+  const fijiEnd=apply(fijiState,{type:'advance',through:'2027-12-31'})
+  const fijiDone=fijiEnd.editions.find(e=>e.competition==='FIJ.1'&&e.season==='2026')
+  assert(fijiDone.complete&&fijiDone.champion)
+  assert.equal(fijiDone.fixtures.filter(f=>f.counts).length,90)
+  assert.equal(fijiDone.fixtures.filter(f=>f.source==='historical').length,55)
+  assert.equal(fijiDone.fixtures.filter(f=>f.source==='simulated'&&f.date<jul).length,0)
+  console.log('PASS Fiji real July opening and full season')
   console.log('PASS Saudi two starts and three-place exchange including playoff')
   console.log('PASS China two-tier verified field, rename continuity, direct exchanges and two rollovers')
   console.log('PASS dated membership gate, selection isolation, unknown opening, independent league, I5 standings and two deterministic rollovers')

@@ -325,7 +325,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         // routes depend on the actual draw or champion, not a fixed rank cutoff.
         const end={runners:2,regionalTie:1,bestEight:6,cross:5,national:11,
           scotland:1,poland:2,swiss:3,hungary:1,latvia:2,portugal:4,
-          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0}[route.combined]
+          dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3}[route.combined]
         if(i<end&&!ties.length)put(club,{label:'PO',title:'Regional playoff comparison',kind:'comparison',provisional:true})
       }else if(i<n+places&&!route.periods&&(!native?.complete||route.challenge||route.challenges||route.includeIncumbent)){
         const confirmed=safe&&!route.automaticGap&&eligible.length===e.table!.length&&rank.best>n&&rank.worst<=n+places
@@ -342,7 +342,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     const shared=routes.filter(r=>r.combined)
     const mode=shared[0]?.combined
     const winners=!shared.length?0:
-      mode==='regionalTie'&&shared.length===2?1:
+      (mode==='regionalTie'||mode==='groupFinal')&&shared.length===2?1:
       (mode==='cross'||mode==='bestEight')&&shared.length===2?2:
       mode==='national'&&shared.length===3?1:undefined
     if(winners!==undefined&&shared.every(r=>r.combined===mode)&&
