@@ -14,7 +14,7 @@ import type {Match} from '../types';
 import type {Club,Edition,Fixture,Score} from './contract';
 import {Crest} from './Crest';
 import {ClubLink} from './profiles/context';
-import {useProfileData,referenceGround} from './profiles/data';
+import {useProfileData,referenceGround,recordedVenue} from './profiles/data';
 
 const team=(club?:Club)=> <ClubLink className="club-side min-w-0" club={club}/>;
 export function fixtureStatus(f:Fixture){
@@ -60,6 +60,8 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
   const venueData=useProfileData(!f.historicalUnknown&&!f.neutral?f.home:undefined);
   const ground=referenceGround(venueData?.data,f.date);
   const observed=venueData?.data?.profile?.providerGrounds;
+  const recorded=recordedVenue(venueData?.data?.profile,edition.competition,f);
+  const reference=ground??(observed?.length===1?observed[0]:undefined);
   const [watch,setWatch]=useState(false);
   const match=useMemo(()=>replayMatch(f,edition,state),[f,edition,state]);
   const playerReport=useMemo(()=>match&&f.players?{...f.players,goals:match.goals,award:match.stats?.manOfTheMatch?.playerId}:undefined,[match,f.players]);
@@ -94,7 +96,9 @@ export function ClubMatchCentre({fixture:f,edition,state,close,edit,regenerate,p
         </section>}
         <div className="p-3">
           <nav className="feed-switch club-match-tabs" aria-label="Match centre views">{['Overview','Lineups','Highlights','All events','Stats'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
-          {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">Match venue: not recorded.</p>{ground&&<p>Home ground reference (not a confirmed match venue): {ground.name}{ground.capacity?' · '+ground.capacity.toLocaleString()+' capacity':''} · <a className="underline" href={ground.source} target="_blank" rel="noreferrer">Source ↗</a></p>}{!ground&&observed?.length===1&&<p>Undated home ground observation (not a confirmed match venue): {observed[0].name}{observed[0].capacity?' · '+observed[0].capacity.toLocaleString()+' seats':''} · <a className="underline" href={observed[0].source} target="_blank" rel="noreferrer">Source ↗</a></p>}{f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
+          {tab==='Overview'&&<div className="p-3 text-sm text-muted">{f.historicalUnknown?status:f.score?(match?.stats?(f.players?'Simulated match · Individual report available.':'Team simulation · No individual match report available.'):'Team-level result · No individual match report available.'):status}{f.score?.regulation&&<p>90 minutes · {f.score.regulation.join(' – ')}</p>}{match?.stats&&<p>Events and statistics are simulated from the result.</p>}<p className="mt-2">{f.neutral?'Neutral site · ':''}Match venue: {recorded?<a className="underline" href={recorded.source} target="_blank" rel="noreferrer">{recorded.name} ↗</a>:'not recorded.'}</p>
+            {!recorded&&reference&&<p>{ground?'Home ground reference':'Undated home ground observation'} (not a confirmed match venue): {[reference.name,reference.city,reference.capacity&&reference.capacity.toLocaleString()+' seats',reference.coordinates?.join(', ')].filter(Boolean).join(' · ')} · <a className="underline" href={reference.source} target="_blank" rel="noreferrer">Source ↗</a></p>}
+            {f.originalDate&&<p>Moved from {f.originalDate}</p>}{f.winner&&<p>Tie winner · <ClubLink club={edition.clubs[f.winner]}/></p>}</div>}
           {tab==='Overview'&&match&&<div className="space-y-3"><MatchGoals match={match}/>
             <details className="rounded-md border border-line bg-inset p-3 text-xs"><summary className="cursor-pointer font-bold">Match events</summary><div className="mt-2 max-h-64 overflow-auto"><MatchFeed match={match} nations={teams} year={year} renderBadge={badge} events={events}/></div></details>
             <MatchNumbers match={match} nations={teams} playerReport={playerReport}/></div>}

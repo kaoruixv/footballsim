@@ -39,7 +39,9 @@ export type Pack = Entry & {
   ties?: unknown[]; estimates: Record<string,number>; details: string[];
 };
 export type Evidence = {asOf: Start; club: string; registrationVerified: false;
-  evidence: {player: string; lastSeen: string; providerId?:string; sourcePlayerId?:string; affiliationStatus?:string; laterMove?:boolean; position: string|null; source: string}[]};
+  evidence: {player: string; lastSeen: string; birthDate?:string;
+    sourceReference?:string; c18Sample?:{appearances:number;starts:number;sub_ins:number;listings:number};
+    providerId?:string; sourcePlayerId?:string; affiliationStatus?:string; laterMove?:boolean; position: string|null; source: string}[]};
 
 export const seasonId = (code:string, season:string) => code + '/' + season;
 export const matchId = (edition:string, id:string) => edition + '/' + id;

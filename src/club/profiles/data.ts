@@ -1,7 +1,12 @@
+import type {Fixture} from '../contract';
 import {useEffect,useState} from 'react';
 export type GroundLink={venue:string;from?:string;until?:string;kind:'home'|'shared'|'temporary'|'former'};
 export type Ground={name:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string;source:string};
 export type Profile={id:string;name:string;association:string;crest?:'png'|'svg';founded?:number;city?:string;groundObservation?:string;
+  matchVenues?:{competition:string;source:string;matches:{away:string;date:string;name:string}[]};
+  history?:{source:string;seasons:{season:string;league:string;place:number}[]};
+  honours?:{source:string;titles:string[]};
+  referenceSquad?:{source:string;date:string;players:{player:string;position:string}[]};
   identitySource?:{url:string;path:string;kind:string};identityEvidence?:{field:'founded'|'city';url:string;path:string}[];providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};
 export type ProfileData={profile?:Profile;venues:Record<string,Ground>};
 async function read<T>(path:string,signal:AbortSignal):Promise<T>{
@@ -36,4 +41,17 @@ export function referenceGround(data:ProfileData|undefined,date?:string){
     (!g.from||(/^\d{4}(-\d\d(-\d\d)?)?$/.test(g.from)&&date>=g.from))&&
     (!g.until||(/^\d{4}(-\d\d(-\d\d)?)?$/.test(g.until)&&date.slice(0,g.until.length)<=g.until)));
   return active?.length===1?data?.venues[active[0].venue]:undefined;
+}
+
+export function squadAtStart(profile?:Profile,start?:string){
+  const squad=profile?.referenceSquad;
+  return start&&squad&&squad.date<=start?squad:undefined;
+}
+
+export function recordedVenue(profile:Profile|undefined,competition:string,f:Fixture){
+  const records=profile?.matchVenues;
+  if(!records||profile.id!==f.home||records.competition!==competition||
+    f.source!=='historical'||f.neutral||f.historicalUnknown)return;
+  const match=records.matches.find(m=>m.date===f.date&&m.away===f.away);
+  return match&&{name:match.name,source:records.source};
 }

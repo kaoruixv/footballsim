@@ -4,7 +4,9 @@ Existing runtime IDs are the source catalogue's stable IDs.
 """
 import collections, csv, gzip, html, json, pathlib, re, sqlite3, sys
 root=pathlib.Path(__file__).resolve().parents[1]
-db=sqlite3.connect(sys.argv[1])
+# Apply additive reviewed batches without requiring the private C0 archives.
+refresh=sys.argv[1:]==['--add-observations']
+db=None if refresh else sqlite3.connect(sys.argv[1])
 clubs={}
 topflight=collections.defaultdict(set)
 for path in sorted(root.glob('club-data/c0-18/*/core/*.json')):
@@ -32,23 +34,30 @@ def local_city(s):
     # Do not infer city from ground names, comments or unstructured fields.
     parts=[p.strip() for p in s.split('›')]
     return parts[0] if all(clean(p) for p in parts) else None
-for id,assoc,name,path,line in db.execute("select id,association,name,source_path,original_line from club_candidate where source_id='club_catalog'"):
-    c=clubs.get(id)
-    if not c or c['association']!=assoc or norm(c['name'])!=norm(name) or c.get('identityReview'): continue
-    fields=line.split('#',1)[0].split(',')[1:]
-    fields=[s.strip() for s in fields if s.strip()]
-    # The archived list is undated, so an @ ground is NOT a 2026 home venue.
-    years=[int(s) for s in fields if re.fullmatch(r'18\d\d|19\d\d|20[012]\d',s) and int(s)<=2025]
-    identity={}
-    if len(years)==1: identity['founded']=years[0]
-    rest=[s for s in fields if not re.fullmatch(r'\d{4}',s)]
-    if len(rest)==2 and rest[0].startswith('@') and clean(rest[0][1:].strip()) and local_city(rest[1]):
-        identity['city']=local_city(rest[1])
-        identity['groundObservation']=rest[0][1:].strip()
-    elif len(rest)==1 and not rest[0].startswith('@') and local_city(rest[0]):
-        identity['city']=local_city(rest[0])
-    if identity:
-        c.update(identity,identitySource={'url':source,'path':path,'kind':'undated catalogue'})
+if refresh:
+    existing={k:v for path in root.glob('club-data/profiles/records/*.json') for k,v in json.loads(path.read_text()).items()}
+    assert clubs.keys()==existing.keys()
+    for id,c in clubs.items():
+        assert all(c[field]==existing[id][field] for field in ('name','association'))
+        c.update(existing[id])
+else:
+    for id,assoc,name,path,line in db.execute("select id,association,name,source_path,original_line from club_candidate where source_id='club_catalog'"):
+        c=clubs.get(id)
+        if not c or c['association']!=assoc or norm(c['name'])!=norm(name) or c.get('identityReview'): continue
+        fields=line.split('#',1)[0].split(',')[1:]
+        fields=[s.strip() for s in fields if s.strip()]
+        # The archived list is undated, so an @ ground is NOT a 2026 home venue.
+        years=[int(s) for s in fields if re.fullmatch(r'18\d\d|19\d\d|20[012]\d',s) and int(s)<=2025]
+        identity={}
+        if len(years)==1: identity['founded']=years[0]
+        rest=[s for s in fields if not re.fullmatch(r'\d{4}',s)]
+        if len(rest)==2 and rest[0].startswith('@') and clean(rest[0][1:].strip()) and local_city(rest[1]):
+            identity['city']=local_city(rest[1])
+            identity['groundObservation']=rest[0][1:].strip()
+        elif len(rest)==1 and not rest[0].startswith('@') and local_city(rest[0]):
+            identity['city']=local_city(rest[0])
+        if identity:
+            c.update(identity,identitySource={'url':source,'path':path,'kind':'undated catalogue'})
 # Cached provider squad pages contain factual ground names and seat counts.
 # Page headers can describe the provider's current ground even on old season
 # URLs. Treat them as undated observations, never as the historical schedule.
@@ -93,9 +102,32 @@ for batch in supplement['batches']:
         assert id in topflight[batch['competition']]
         assert (c['name'],c['association'])==(row['name'],row['association'])
         if c.get('identityReview'): continue
+        if 'matchVenues' in row:
+            code=batch['competition']
+            pack=json.loads((root/'club-data/c0-18/2026-01-01/core'/(code+'.json')).read_text())
+            for v in row['matchVenues']:
+                assert v['name'] and sum(r['home']==id and r['away']==v['away'] and r['date']==v['date'] for r in pack['results'])==1
+            c['matchVenues']={'competition':code,'source':url,'matches':row['matchVenues']}
+        if 'history' in row:
+            seasons=row['history']
+            assert len({r['season'] for r in seasons})==len(seasons)
+            assert all(r['league'] and re.fullmatch(r'20[0-2]\d–\d\d',r['season']) and
+                int(r['season'][:4])<=2024 and isinstance(r['place'],int) and r['place']>0 for r in seasons)
+            c['history']={'source':url,'seasons':seasons}
+        if 'honours' in row:
+            assert all(isinstance(h,str) and h for h in row['honours'])
+            c['honours']={'source':url,'titles':row['honours']}
+        if 'referenceSquad' in row:
+            squad=row['referenceSquad']
+            assert '2026-01-01'<squad['date']<='2026-07-01' and squad['players']
+            assert all(p['player'] and p['position'] in ('GK','DF','MF','FW') for p in squad['players'])
+            c['referenceSquad']={**squad,'source':url}
         if 'ground' in row:
             g=row['ground']
             assert g['name'] and (not g.get('capacity') or 0<g['capacity']<=150000)
+            if 'coordinates' in g:
+                lat,lng=g['coordinates']
+                assert -90<=lat<=90 and -180<=lng<=180 and g['coordinateSource'].startswith('https://en.wikipedia.org/wiki/')
             # Keep all reviewed alternative observations for a club with a missing
             # original capacity (e.g. Barcelona's different season grounds).
             old_provider=[g for g in c.get('providerGrounds',[]) if 'referenceSection' not in g]
@@ -120,6 +152,13 @@ def has_capacity(c):
 def counts(ids):
     selected=[clubs[id] for id in ids]
     return {'clubs':len(selected),'foundingYear':sum('founded' in c for c in selected),'city':sum('city' in c for c in selected),'anyStadiumEvidence':sum(bool(c.get('groundObservation') or c.get('providerGrounds') or c.get('grounds')) for c in selected),'anyCapacity':sum(bool(has_capacity(c)) for c in selected)}
+coverage['historicalLeagueFinishes']=sum(len(c.get('history',{}).get('seasons',[])) for c in clubs.values())
+coverage['matchVenues']=sum(len(c.get('matchVenues',{}).get('matches',[])) for c in clubs.values())
+coverage['coordinateClubs']=sum(any(g.get('coordinates') for g in c.get('providerGrounds',[])) or
+    any(curated['venues'][l['venue']].get('coordinates') for l in c.get('grounds',[])) for c in clubs.values())
+coverage['referenceSquads']=sum('referenceSquad' in c for c in clubs.values())
+coverage['referencePlayers']=sum(len(c.get('referenceSquad',{}).get('players',[])) for c in clubs.values())
+coverage['historicalHonoursClubs']=sum('honours' in c for c in clubs.values())
 coverage['anyCapacity']=counts(clubs)['anyCapacity']
 coverage['reviewedObservationClubs']=sum(any('referenceSection' in g for g in c.get('providerGrounds',[])) for c in clubs.values())
 coverage['reviewedIdentityClubs']=sum(bool(c.get('identityEvidence')) for c in clubs.values())

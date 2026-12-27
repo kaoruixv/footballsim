@@ -1,15 +1,26 @@
 import { venueLabel, getStadiumDisplayName } from '../data/stadiums';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
-import land from 'world-atlas/land-110m.json';
+import atlas from 'world-atlas/countries-110m.json';
 import { baseEvidence, computeDistanceKm, getNationGeography } from '../data/geography';
 import {withWorld} from '../engine/simulationContext';
 import { matchVenue } from '../engine/matchVenue';
 import type { Match, Nation } from '../types';
 
-const projection = geoNaturalEarth1().scale(91).translate([250,123]);
-const path = geoPath(projection);
-const coastline = path(feature(land as never,land.objects.land as never)) ?? '';
+const countries=feature(atlas as never,atlas.objects.countries as never);
+type Point=[number,number];
+
+// Rotate the seam away from the destination, then fit the complete great-circle
+// paths (including their latitude extrema). Cap zoom for coincident bases.
+export function journeyProjection(bases:Point[],destination:Point){
+  const routes={type:'MultiLineString' as const,coordinates:bases.map(base=>[base,destination])};
+  const projection=geoNaturalEarth1().rotate([-destination[0],0]).scale(1000).translate([0,0]);
+  const [[left,top],[right,bottom]]=geoPath(projection).bounds(routes);
+  const zoom=Math.min(2.5,450/(right-left),204/(bottom-top));
+  return projection.scale(1000*zoom)
+    .translate([250-zoom*(left+right)/2,125-zoom*(top+bottom)/2])
+    .clipExtent([[0,0],[500,250]]);
+}
 const colors = ['var(--color-sky-ink)','var(--color-amber-ink)'];
 
 export function MatchTravel({match, year, hosts, nations, strength,world}: {
@@ -19,14 +30,18 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
   const venue = withWorld(world,()=>matchVenue(match,nations,hosts,year,match.travelStrength ?? strength));
   const stadium = venue.stadium;
   const destination: [number,number] = [stadium.lng,stadium.lat];
-  const pin = projection(destination)!;
+
   const teams = [nations[match.homeId!],nations[match.awayId!]];
+  const bases=teams.map(team=>getNationGeography(team));
+  const projection=journeyProjection(bases.map(b=>[b.lng,b.lat]),destination);
+  const pin=projection(destination)!;
+  const path=geoPath(projection);
   return <details className="rounded-md border border-line bg-inset p-3 text-xs">
     <summary className="cursor-pointer font-semibold">{venueLabel(stadium.id,getStadiumDisplayName(stadium,year),stadium.city)} · Match travel · {year}</summary>
     <svg className="mx-auto max-h-48 w-full" viewBox="0 0 500 250" role="img" aria-label={'Team journeys to '+stadium.city}>
-      <path d={coastline} fill="#35455e"/>
+      <path d={path(countries)??''} fill="#35455e" stroke="var(--color-inset)" strokeWidth=".6"/>
       {teams.map((team,i)=>{
-        const origin = getNationGeography(team);
+        const origin = bases[i];
         const start: [number,number] = [origin.lng,origin.lat];
         const point = projection(start)!;
         return <g key={team.id}><path d={path({type:'LineString',coordinates:[start,destination]}) ?? ''} stroke={colors[i]} fill="none" strokeWidth="1.7"/>
@@ -35,14 +50,14 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
       <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
     <p>{stadium.estimatedCoordinates ? (stadium.coordinateBasis === 'association' ? 'Estimated association coordinates' : 'Estimated city coordinates') : 'Stadium coordinates'} · {stadium.lat.toFixed(2)}°, {stadium.lng.toFixed(2)}°{stadium.altitude !== 'NONE' && ' · ' + stadium.altitude.toLowerCase() + ' elevation'}</p>
-    <table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
+    <div className="overflow-x-auto"><table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
       <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map(k=><th key={k}>{k}</th>)}</tr></thead>
       <tbody>{teams.map((team,i)=>{
         const e = i===0 ? venue.home : venue.away;
         const km = 10*Math.round(computeDistanceKm(getNationGeography(team),stadium)/10);
         return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>≈{km.toLocaleString()}</td>
           {[-e.travelPenalty,-e.climatePenalty,-e.altitudePenalty,e.crowd,e.net].map((v,j)=><td key={j}>{v>0?'+'+v:v}</td>)}</tr>;
-      })}</tbody></table>
+      })}</tbody></table></div>
     <p className="mb-2 text-muted">Base locations · {teams.map(n=>n.code+' '+baseEvidence(n)).join(' · ')}. These are fixed proxies across eras.</p>
     {match.strengthBreakdown?.length===2&&<details className="mb-2">
       <summary className="cursor-pointer font-semibold">Match strength · {match.matchModel==='calibrated'?'Experimental calibration':match.matchModel==='neutral'?'Roster-neutral':'Classic'}</summary>

@@ -45,6 +45,21 @@ assert.deepEqual([...ids].sort(),Object.keys(records).sort());
 for(const [id,evidence] of reviewed){
  for(const {batch,row} of evidence){
   assert(topByCode.get(batch.competition)?.has(id));
+  const profile=records[id];
+  if(row.ground?.coordinates){
+    const ground=profile.providerGrounds.find(g=>g.source===batch.source&&g.name===row.ground.name);
+    assert.deepEqual(ground.coordinates,row.ground.coordinates);
+    assert.equal(ground.coordinateSource,row.ground.coordinateSource);
+    assert(ground.coordinateSource.startsWith('https://en.wikipedia.org/wiki/'));
+    assert(Math.abs(ground.coordinates[0])<=90&&Math.abs(ground.coordinates[1])<=180);
+  }
+  if(row.matchVenues)assert.deepEqual(profile.matchVenues,{competition:batch.competition,source:batch.source,matches:row.matchVenues});
+  if(row.history){
+    assert.deepEqual(profile.history,{source:batch.source,seasons:row.history});
+    assert(row.history.every(r=>r.league&&r.place>0&&r.season<'2025'));
+  }
+  if(row.honours)assert.deepEqual(profile.honours,{source:batch.source,titles:row.honours});
+  if(row.referenceSquad)assert.deepEqual(profile.referenceSquad,{source:batch.source,...row.referenceSquad});
   assert.equal(records[id].name,row.name);assert.equal(records[id].association,row.association);
  }
 }
@@ -70,7 +85,49 @@ assert.equal(records['074db183ea3f352bdc58'].grounds[0].venue,records['bfbd1dde8
 assert(Object.values(records).some(c=>!c.identitySource&&!c.providerGrounds&&!c.grounds));
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
- const {referenceGround,loadProfile}=await server.ssrLoadModule('/src/club/profiles/data.ts');
+ assert.equal(Object.values(records).reduce((n,c)=>n+(c.history?.seasons.length??0),0),coverage.historicalLeagueFinishes);
+ const {matchesPlayer}=await server.ssrLoadModule('/src/components/PlayerProfile.tsx');
+ assert(matchesPlayer('Bartosz Żelazowski',' zelazowski '));
+ const {journeyProjection}=await server.ssrLoadModule('/src/components/MatchTravel.tsx');
+ const regional=journeyProjection([[0,51],[2,49]],[4,51]);
+ assert(regional.scale()>journeyProjection([[-74,41],[140,36]],[4,51]).scale());
+ for(const [a,b,end] of [[[179,0],[-178,5],[-179,4]],[[0,0],[0,0],[0,0]],[[-74,41],[140,36],[4,51]]]){
+   const projection=journeyProjection([a,b],end);
+   for(const point of [a,b,end]){
+     const [x,y]=projection(point);
+     assert(x>=15&&x<=485&&y>=15&&y<=235);
+   }
+ }
+ const {ClubSquad}=await server.ssrLoadModule('/src/club/profiles/ClubSquad.tsx');
+ const {recordedVenue,squadAtStart,referenceGround,loadProfile}=await server.ssrLoadModule('/src/club/profiles/data.ts');
+ let verifiedMatches=0;
+ for(const profile of [arsenal,barcelona]){
+   const {competition,matches}=profile.matchVenues;
+   const league=await pack('2026-01-01',competition);
+   for(const m of matches){
+     const result=league.results.find(r=>r.home===profile.id&&r.away===m.away&&r.date===m.date);
+     assert(result);
+     const f={...result,source:'historical'};
+     assert.equal(recordedVenue(profile,competition,f).name,m.name);
+     for(const change of [{source:'simulated'},{neutral:true},{historicalUnknown:true},{date:'2025-01-01'},{away:'other'}])
+       assert.equal(recordedVenue(profile,competition,{...f,...change}),undefined);
+     verifiedMatches++;
+   }
+ }
+ assert.equal(verifiedMatches,coverage.matchVenues);
+ assert.equal(new Set(barcelona.matchVenues.matches.map(m=>m.name)).size,3);
+ assert.equal(coverage.coordinateClubs,Object.values(records).filter(c=>c.providerGrounds?.some(g=>g.coordinates)||c.grounds?.some(g=>verified.venues[g.venue].coordinates)).length);
+ assert.equal(coverage.historicalHonoursClubs,Object.values(records).filter(c=>c.honours).length);
+ const squads=Object.values(records).filter(c=>c.referenceSquad);
+ assert.equal(squads.length,coverage.referenceSquads);
+ assert.equal(squads.reduce((n,c)=>n+c.referenceSquad.players.length,0),coverage.referencePlayers);
+ for(const profile of squads){
+   assert.equal(squadAtStart(profile,'2026-01-01'),undefined);
+   const published=squadAtStart(profile,'2026-07-01');
+   const markup=renderToStaticMarkup(React.createElement(ClubSquad,{published}));
+   assert.equal(markup.match(/<summary/g).length,published.players.length);
+   assert(!/\bElo\b|rating estimate/.test(markup));
+ }
  const {clubProfileRecord}=await server.ssrLoadModule('/src/club/profiles/model.ts');
  const {create}=await server.ssrLoadModule('/src/club/saves.ts');
  const {ClubProfile}=await server.ssrLoadModule('/src/club/profiles/ClubProfile.tsx');
