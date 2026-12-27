@@ -78,7 +78,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return ()=>{live=false};
   },[anchor,retry,db]);
 
-  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',NCA:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}) as Record<string,string>,[data]);
+  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',CCAF:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];

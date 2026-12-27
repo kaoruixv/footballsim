@@ -14,6 +14,7 @@ try{
  const saves=await server.ssrLoadModule('/src/club/saves.ts')
  const api=await server.ssrLoadModule('/src/engine/club/index.ts')
  const {playMatch}=await server.ssrLoadModule('/src/engine/club/match.ts')
+ const {resolveContinentalAccess}=await server.ssrLoadModule('/src/engine/club/global/continental.ts')
  const {futureAccess}=await server.ssrLoadModule('/src/engine/club/global/access.ts')
  const audit=(state)=>{
    const used=new Map()
@@ -52,10 +53,10 @@ try{
    const edition=c=>which(done,c,/^(AFC|CAF)/.test(c)?'2025-26':'2026')
    for(const c of Object.keys(cups)){
      const e=edition(c)
-     if(!july&&['NCA.central','NCA.caribbean','OFC.cl'].includes(c))assert(e.deferred)
+     if(!july&&['CCAF.central','CCAF.caribbean','OFC.cl'].includes(c))assert(e.deferred)
      else assert(e.complete,c)
    }
-   for(const [c,n] of Object.entries({'CONM.lib':155,'CONM.sud':157,'CONM.rec':2,'OFC.pro':72,'NCA.cc':51,'CAF.cl':62,'CAF.cc':62}))assert.equal(edition(c).fixtures.length,n,c)
+   for(const [c,n] of Object.entries({'CONM.lib':155,'CONM.sud':157,'CONM.rec':2,'OFC.pro':72,'CCAF.cc':51,'CAF.cl':62,'CAF.cc':62}))assert.equal(edition(c).fixtures.length,n,c)
    if(july)assert.equal(edition('CONM.rec').clubs[edition('CONM.rec').champion].name,'Lanús')
    const rec=which(done,'CONM.rec','2027')
    assert.deepEqual(new Set(Object.keys(rec.clubs)),new Set([edition('CONM.lib').champion,edition('CONM.sud').champion]))
@@ -69,8 +70,15 @@ try{
        assert.equal(Object.keys(e.clubs).length,n)
        assert(e.movements.every(m=>which(done,m.target,'2026-27').clubs[m.club]))
      }
-     assert.equal(edition('NCA.central').movements.length,6)
-     assert.equal(edition('NCA.caribbean').movements.length,3)
+     const asian=packs.filter(p=>p.competition.startsWith('AFC.'))
+     for(let seed=1;seed<=16;seed++){
+       const season=api.apply(api.create(asian,seed,Object.fromEntries(asian.map(p=>[p.competition,'background'])),{}),{type:'advance',through:'2027-06-01'})
+       for(const pack of asian)assert(api.current(season,pack.competition).complete,pack.competition+' draw '+seed)
+       const e=api.current(season,'AFC.elite')
+       for(const f of e.fixtures.filter(f=>['West','East'].includes(f.stage)))assert.notEqual(e.clubs[f.home].association,e.clubs[f.away].association)
+     }
+     assert.equal(edition('CCAF.central').movements.length,6)
+     assert.equal(edition('CCAF.caribbean').movements.length,3)
    }
    const clubs=edition('CONM.lib').clubs
    const [home,away]=Object.keys(clubs)
@@ -87,12 +95,30 @@ try{
    assert.deepEqual(access().entries.map(x=>x.club),members.slice(1,3))
    plan.slots[0].passDown=false
    assert(!access().complete)
+   const testTable={competition:'TEST.1',season:'2026',table:members.map(club=>({club})),complete:false}
+   const cal={editions:[testTable],clubs,input:{seed:2}}
+   plan.slots[0].passDown=true
+   const linked={...plan,competition:'CONM.lib',domestic:{league:{competition:'TEST.1',season:'2026',result:'table'}},licensed:members.slice(1),excluded:[members[1]]}
+   assert.equal(resolveContinentalAccess(cal,packs[0],linked),undefined)
+   testTable.complete=true
+   assert.deepEqual(resolveContinentalAccess(cal,packs[0],linked).map(x=>x.club),members.slice(2))
+   const pro=structuredClone(packs.find(p=>p.competition==='OFC.pro'))
+   const licensed=Object.keys(edition('OFC.pro').clubs)
+   pro.continental.access=[2027,2028].map(year=>({
+     competition:'OFC.pro',year,confederation:'OFC',policy:'explicit-frozen-scenario',expected:8,ruleSource:'QA only',
+     pools:[{id:'pros',kind:'licensed',members:licensed,expected:8,source:'QA only',complete:true,settledOrder:licensed}],
+     slots:licensed.map((_,i)=>({rank:i+1,pool:'pros',stage:'league_stage',source:'QA only',passDown:false}))
+   }))
+   const multi=api.apply(api.create([pro],11,{'OFC.pro':'background'},{}),{type:'advance',through:'2028-06-30'})
+   audit(multi)
+   assert.deepEqual(multi.editions.map(e=>e.fixtures.length),[72,63,63])
+   assert(multi.editions.every(e=>e.complete))
    const timeline=saves.create('Continental',start,packs,settings,19,saves.currentEloPolicy)
    const live=await saves.startSimulation(timeline,db,false)
    const played=saves.change(live,{type:'advance',through:'2026-12-31'})
    saves.validate(played)
    audit(played.snapshot.simulation.state)
-   console.log(start,'calendar, access, brackets, independent play, V8 save replay and rollover PASS')
+   console.log(start,'calendar, access, brackets, independent play, save replay and rollover PASS')
    db.close()
  }
 }finally{globalThis.fetch=old;await server.close()}

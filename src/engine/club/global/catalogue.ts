@@ -4,9 +4,9 @@ export const cups={
   'AFC.challenge':['AFC Challenge League',20],
   'CAF.cl':['CAF Champions League',16],
   'CAF.cc':['CAF Confederation Cup',16],
-  'NCA.cc':['Concacaf Champions Cup',27],
-  'NCA.central':['Concacaf Central American Cup',20],
-  'NCA.caribbean':['Concacaf Caribbean Cup',10],
+  'CCAF.cc':['Concacaf Champions Cup',27],
+  'CCAF.central':['Concacaf Central American Cup',20],
+  'CCAF.caribbean':['Concacaf Caribbean Cup',10],
   'CONM.lib':['Copa Libertadores',47],
   'CONM.sud':['Copa Sudamericana',44],
   'CONM.rec':['Recopa Sudamericana',2],
@@ -19,7 +19,7 @@ export const season=(code:string,y:number)=>/^(AFC|CAF)\./.test(code)?(y-1)+'-'+
 export const upstream:Partial<Record<Cup,Cup[]>>={
   'AFC.two':['AFC.elite'],'AFC.challenge':['AFC.elite','AFC.two'],
   'CONM.sud':['CONM.lib'],'CONM.rec':['CONM.lib','CONM.sud'],
-  'NCA.cc':['NCA.central','NCA.caribbean']
+  'CCAF.cc':['CCAF.central','CCAF.caribbean']
 }
-export type RecordGame=[string,string,string,number?,number?]
+export type RecordGame=[string,string,string,number?,number?,[number,number]?]
 export type Opening={qualifying?:RecordGame[];next?:string[];access?:import("./continental").Access[];games:Record<string,RecordGame[]>;field:string[]}
