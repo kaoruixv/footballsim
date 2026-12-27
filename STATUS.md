@@ -1,4 +1,11 @@
 # Current project status (short handoff)
+## 1.5.0 I3 domestic competitions — partial local implementation · 2026-12-27
+
+- Branch `codex/150-domestic`, database base `88cf9287`. Integrated geography source `a57f9387` as `cc761ccf`; relegation/deduction sources `75acb577`, `00953fa6`, `25519edc`, `dd7335de` as `b1a8bc38`, `364a7769`, `9dd4d7ba`, `72cd0b24`. I3 runtime/test payload `40063231`.
+- Reproducible audit `python3 research/domestic150/build.py --check`: 2,771 membership fields across both anchors; 533 existing-baseline, 2,219 missing complete dated membership evidence, 12 awaiting format/eligibility review, seven reviewed partial fields activated. January: KSA.1/2; July: KSA.1/2, CHN.1/2, PNG.1. Verified membership only, no invented opening scores; partial rules and projected calendars explicitly flagged. China two direct exchanges; Saudi two direct and one playoff; no unverified T3 or PNG feeder routes. Existing selection, pool and I5 final-standings contracts reused. UEFA-only selection does not silently load these new leagues.
+- Targeted PASS: production build (existing chunk advisory), domestic expansion audit and deterministic multiseason runs, explicit database-only pool exchange and save validation, R3 registry, opening fixture catalogue (550 rows), table insights and geography (both anchors, two seeds). Browser checklist updated for 315/262 entries and 311/255 mapped competition logos; browser execution not verified. Full release QA not run.
+- Next: association-by-association dated field review, domestic cups/supercups and reserve/regional pathways; activate verified feeder tiers, incorporate I2 calibration and coordinate I5 qualification. New competition aliases still need I1 artwork mapping; no invented licensing approval. Seven partial fields do not equal complete regional implementation. Preserve current version, stable IDs, legacy replay, and separate local workstreams. No push, merge or deployment.
+
 ## 1.5.0 private logo catalogue · 2026-12-27
 
 - Verified local payload `ab40364e` on `codex/150-database`. Added 933 club mappings and 233 competition codes against 45f5b7b0. Reviewed 163 existing and four new artwork flags. No simulation, identity, membership or deployment changes.
