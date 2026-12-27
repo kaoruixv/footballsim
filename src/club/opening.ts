@@ -1,5 +1,30 @@
+import sanctions from './openingDeductions.json'
 import sourcesByStart from './openingSources.json'
 import type {Pack} from './contract'
+
+// Only supplement the dated opening. Saved simulations replay their embedded packs.
+// Keep previews and the engine's dated ledger in sync, including multi-ruling clubs.
+export function withOpeningDeductions(p:Pack):Pack {
+  const decisions=sanctions.filter(d=>d.start===p.start&&d.competition===p.competition&&d.season===p.season)
+  if(!decisions.length)return p
+  const additions=decisions.filter(d=>{
+    if(!p.clubs[d.club]||d.knownBy>=p.start)throw Error('Invalid opening deduction for '+p.competition)
+    return !p.deductions?.some(r=>r.club===d.club&&r.knownBy===d.knownBy&&r.delta===d.delta)
+  })
+  if(!additions.length)return p
+  const standings=p.standings&&{...p.standings}
+  const deductions=[...p.deductions??[]]
+  for(const {club,knownBy,delta} of additions){
+    const prior=deductions.filter(d=>d.club===club).reduce((n,d)=>n+d.delta,0)
+    const row=standings?.[club]
+    if(row&&standings){
+      if(row.adjustment!==prior)throw Error('Unreconciled points adjustment for '+club)
+      standings[club]={...row,points:row.points+delta,adjustment:prior+delta}
+    }
+    deductions.push({club,knownBy,delta})
+  }
+  return {...p,...(standings?{standings}:{}),deductions}
+}
 
 // Frozen releases, never the subsequently revised results feed. Tuples are
 // [calendar day, round (or leg for EFL), home, away, individual date confirmed].
@@ -9,14 +34,7 @@ export async function openingPacks(packs:Pack[],fixtureRevision:NonNullable<Pack
   const start=packs[0].start
   const sources:Record<string,string[]>=sourcesByStart[start]
   if(packs.some(p=>p.start!==start))throw Error('Mixed opening dates')
-  // EFL disciplinary decision, 19 May 2026. Keep the frozen base and saved packs intact.
-  // https://www.efl.com/embeds/league-table/
-  // https://www.reuters.com/sports/soccer/southampton-manager-eckert-authorised-spying-scheme-commission-says-2026-05-21/
-  if(start==='2026-07-01'&&fixtureRevision==='r2-v2')packs=packs.map(p=>{
-    const club='94ba13589eaefe7957f6'
-    if(p.competition!=='ENG.2'||p.season!=='2026-27'||!p.clubs[club]||p.deductions?.some(d=>d.club===club))return p
-    return {...p,deductions:[...p.deductions??[],{club,delta:-4,knownBy:'2026-05-19'}]}
-  })
+  if(fixtureRevision==='r2-v2')packs=packs.map(withOpeningDeductions)
   if(!packs.some(p=>Object.hasOwn(sources,p.competition)))return packs.map(p=>({...p,fixtureRevision}))
   const data:Record<string,(string|number)[][]>=start==='2026-01-01'
     ?(await import('./opening01.json')).default:(await import('./opening07.json')).default

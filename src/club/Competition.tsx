@@ -167,6 +167,8 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
       <nav className="club-view-tabs" aria-label="Competition views">
         {tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
       </nav>
+      {!current.table&&current.season===pack.season&&[...new Set(pack.deductions?.map(d=>d.club))].map(id=>
+        <p className="px-4 pt-2 text-xs text-amber-ink" key={id}>{pack.clubs[id].name} · {pack.deductions!.filter(d=>d.club===id).reduce((n,d)=>n+d.delta,0)} points for {pack.season}</p>)}
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {current.globalQualification&&(tab==='Overview'||tab==='Table')&&<section className="p-4 border-b border-line">
         <h3 className="font-bold">Qualification</h3>

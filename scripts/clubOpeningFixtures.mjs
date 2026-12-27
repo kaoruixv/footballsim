@@ -25,6 +25,39 @@ try {
   const settings=Object.fromEntries(codes.map(c=>[c,'background']))
   const packs=await db.load(start,settings)
   const legacy=await db.load(start,settings,undefined,false)
+  const {withOpeningDeductions}=await server.ssrLoadModule('/src/club/opening.ts')
+  const ledger=JSON.parse(await readFile(new URL('../src/club/openingDeductions.json',import.meta.url),'utf8'))
+  const decisions=ledger.filter(d=>d.start===start)
+  const affected=packs.filter(p=>decisions.some(d=>d.competition===p.competition))
+  assert.equal(new Set(decisions.map(d=>d.competition)).size,affected.length)
+  const adjusted=create(affected,42,Object.fromEntries(affected.map(p=>[p.competition,'background'])),{historicalCutoff:start})
+  for(const p of affected){
+    validatePack(p,start,p.competition)
+    assert.equal(withOpeningDeductions(p),p,'repeated supplement')
+    const raw=legacy.find(q=>q.competition===p.competition)
+    const changes=decisions.filter(d=>d.competition===p.competition)
+    assert.equal(p.deductions.length,(raw.deductions?.length??0)+changes.length)
+    for(const d of changes){
+      assert(d.delta<0&&d.sources.length&&d.sources.every(x=>x.startsWith('https://')))
+      assert.equal(d.season,p.season)
+      assert(d.knownBy<start&&p.clubs[d.club])
+    }
+    const e=adjusted.editions.find(g=>g.competition===p.competition&&g.season===p.season)
+    for(const id of new Set(p.deductions.map(d=>d.club))){
+      const expected=p.deductions.filter(d=>d.club===id).reduce((n,d)=>n+d.delta,0)
+      if(jan&&!p.standings){
+        assert(e&&!e.table&&e.warnings.some(w=>/unknown|unavailable/i.test(w)),p.competition)
+        assert.deepEqual(adjusted.packs.find(x=>x.competition===p.competition).deductions,p.deductions)
+        continue
+      }
+      assert(e?.table,p.competition+" "+JSON.stringify(e?.warnings))
+      const row=e.table.find(r=>r.club===id)
+      assert.equal(row.adjustment,expected,p.competition+' '+id)
+      assert.equal(row.points,3*row.won+row.drawn+expected)
+      if(p.standings)assert.equal(p.standings[id].points,row.points)
+    }
+  }
+  console.log('Opening deductions checked',start,decisions.length,affected.length)
   const previous=await db.load(start,{'ENG.1':'background','POR.1':'background','CZE.Cup':'background'},undefined,'r2-v1')
   assert(previous.every(p=>p.fixtureRevision==='r2-v1'))
   assert(packs.every(p=>p.fixtureRevision==='r2-v2'))

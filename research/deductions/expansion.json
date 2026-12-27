@@ -1,0 +1,363 @@
+[
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "bbdd7600721d217ffd41",
+    "name": "Tianjin Jinmen Tiger",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -10,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "103fd3227d7bb43c43be",
+    "name": "Shanghai Shenhua",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -10,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "bd5f19baac52e20446da",
+    "name": "Qingdao Hainiu",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -7,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "379706b2fc33d98bf639",
+    "name": "Wuhan Three Towns",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -5,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "a95dbb4a69404487d16c",
+    "name": "Shandong Taishan",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "c88384671e1299242337",
+    "name": "Henan",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "0366ae5c611fdefab3d9",
+    "name": "Zhejiang",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -5,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "c1a28a92efe41b32bbdb",
+    "name": "Shanghai Port",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -5,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_csl",
+    "edition": "2026",
+    "group": "",
+    "club": "5c73f96ccb320ceba5bf",
+    "name": "Beijing Guoan",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -5,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_one",
+    "edition": "2026",
+    "group": "",
+    "club": "ca04ed6df4946bf394f5",
+    "name": "Meizhou Hakka",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -3,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_one",
+    "edition": "2026",
+    "group": "",
+    "club": "e76ce10771cdc33c145a",
+    "name": "Changchun Yatai",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -4,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_one",
+    "edition": "2026",
+    "group": "",
+    "club": "921c502430ffb76feb33",
+    "name": "Suzhou Dongwu",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -3,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_one",
+    "edition": "2026",
+    "group": "",
+    "club": "23fc5648f1ea67cc7ff6",
+    "name": "Ningbo",
+    "stage": "league",
+    "knownBy": "2026-01-29",
+    "delta": -3,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260129/37309.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "chn_one",
+    "edition": "2026",
+    "group": "",
+    "club": "ca04ed6df4946bf394f5",
+    "name": "Meizhou Hakka",
+    "stage": "league",
+    "knownBy": "2026-05-21",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://www.thecfa.cn/cftz/20260521/37701.html"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "aus_npl",
+    "edition": "2026",
+    "group": "vic",
+    "club": "8dfdb1b9e549a853d3c4",
+    "name": "Preston Lions",
+    "stage": "league",
+    "knownBy": "2025-11-20",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://footballvictoria.com.au/news/hufc-v-plfc-appeal-board-outcomes"
+    ]
+  },
+  {
+    "region": "afc-east",
+    "competition": "aus_npl",
+    "edition": "2026",
+    "group": "vic",
+    "club": "3c6b3cf3ec00579f75e9",
+    "name": "Dandenong City",
+    "stage": "league",
+    "knownBy": "2025-12-11",
+    "delta": -4,
+    "status": "staged",
+    "sources": [
+      "https://greekherald.com.au/sports/heidelberg-united-hit-with-fine-as-tribunal-hands-down-npl-victoria-mens-grand-final-ruling/"
+    ]
+  },
+  {
+    "region": "conmebol",
+    "competition": "conmebol_chi1",
+    "edition": "2026",
+    "group": "",
+    "club": "d72025cb4c3242e4a507",
+    "name": "Unión La Calera",
+    "stage": "league",
+    "knownBy": "2026-04-08",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://www.emol.com/noticias/Deportes/2026/04/08/1196658/calera-puntos-extranjeros-tabla-torneo.html"
+    ]
+  },
+  {
+    "region": "conmebol",
+    "competition": "conmebol_per1",
+    "edition": "2026",
+    "group": "",
+    "club": "bf2afcb2699263eb910c",
+    "name": "UTC",
+    "stage": "Apertura",
+    "knownBy": "2026-06-03",
+    "delta": -5,
+    "status": "verify aggregate carry",
+    "sources": [
+      "https://www.infobae.com/peru/deportes/2026/06/03/utc-perdio-cinco-puntos-por-deudas-contractuales-tras-dura-resolucion-de-la-fpf-quedo-ultimo-en-la-tabla-acumulada/"
+    ]
+  },
+  {
+    "region": "conmebol",
+    "competition": "conmebol_uru1",
+    "edition": "2026",
+    "group": "",
+    "club": "a999fe03920332c2ee7f",
+    "name": "Cerro",
+    "stage": "Intermedio",
+    "knownBy": "2026-05-27",
+    "delta": -1,
+    "status": "verify aggregate carry",
+    "sources": [
+      "https://www.montevideo.com.uy/Deportes/Confirmaron-la-sancion-para-Cerro-por-incidentes-frente-a-Nacional-en-el-Parque-Central-uc963405"
+    ]
+  },
+  {
+    "region": "uefa-west",
+    "competition": "FRA.5.a",
+    "edition": "2026-01-01",
+    "group": "",
+    "club": "west-FRA-a005ee839400f9d4993e",
+    "name": "Anglet",
+    "stage": "league",
+    "knownBy": "2025-11-13",
+    "delta": -6,
+    "status": "staged",
+    "sources": [
+      "https://media.fff.fr/uploads/documents/releve-decisions-cfcc-13-11-2025.pdf#page=1"
+    ]
+  },
+  {
+    "region": "uefa-west",
+    "competition": "FRA.5.h",
+    "edition": "2026-01-01",
+    "group": "",
+    "club": "west-FRA-9440199d130238c04e05",
+    "name": "Carnoux-en-Provence",
+    "stage": "league",
+    "knownBy": "2025-12-17",
+    "delta": -3,
+    "status": "staged",
+    "sources": [
+      "https://media.fff.fr/uploads/documents/pv-cfcnsm-13-janvier-26.pdf#page=5"
+    ]
+  },
+  {
+    "region": "caf",
+    "competition": "nga_t1",
+    "edition": "2025/26",
+    "group": "-",
+    "club": "5adb9cdd4213b86de277",
+    "name": "Kano Pillars FC",
+    "stage": "league",
+    "knownBy": "2025-10-13",
+    "delta": -3,
+    "status": "requires coupled goals adjustment",
+    "sources": [
+      "https://npfl.com.ng/2025/10/13/npfl-deducts-3-points-3-goals-from-kano-pillars/"
+    ],
+    "goalsDelta": -3
+  },
+  {
+    "region": "uefa-west",
+    "competition": "BEL.4.ffa",
+    "edition": "2026-01-01",
+    "group": "",
+    "club": "west-BEL-22183ca18b74a21b9fc5",
+    "name": "Binche",
+    "stage": "league",
+    "knownBy": "2025-12-29",
+    "delta": -3,
+    "status": "staged",
+    "sources": [
+      "https://centresports.be/2025/12/29/ou-en-sont-nos-representants-regionaux-et-en-d2-et-d3-acff/"
+    ]
+  },
+  {
+    "region": "ofc",
+    "competition": "ncl_super",
+    "edition": "2026",
+    "group": "",
+    "club": "0952869daf9084a1bea1",
+    "name": "Horizon Patho",
+    "stage": "league",
+    "knownBy": null,
+    "delta": -5,
+    "status": "hold for dated decision",
+    "sources": [
+      "https://www.rsssf.org/tablesn/newcal2026.html"
+    ]
+  }
+]

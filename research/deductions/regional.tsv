@@ -1,0 +1,2179 @@
+region	competition	edition_or_start	group	rows	decisions	scope
+afc-east	aus_aleague	2025/26		12	0	unresolved or covered by core
+afc-east	aus_aleague	2026/27		12	0	unresolved or covered by core
+afc-east	aus_npl	2025	act	8	0	unresolved or covered by core
+afc-east	aus_npl	2025	nnsw	12	0	unresolved or covered by core
+afc-east	aus_npl	2025	nsw	16	0	unresolved or covered by core
+afc-east	aus_npl	2025	qld	12	0	unresolved or covered by core
+afc-east	aus_npl	2025	sa	12	0	unresolved or covered by core
+afc-east	aus_npl	2025	tas	8	0	unresolved or covered by core
+afc-east	aus_npl	2025	vic	14	0	unresolved or covered by core
+afc-east	aus_npl	2025	wa	12	0	unresolved or covered by core
+afc-east	aus_npl	2026	act	11	0	unresolved or covered by core
+afc-east	aus_npl	2026	nnsw	12	0	unresolved or covered by core
+afc-east	aus_npl	2026	nsw	16	0	unresolved or covered by core
+afc-east	aus_npl	2026	qld	12	0	unresolved or covered by core
+afc-east	aus_npl	2026	sa	12	0	unresolved or covered by core
+afc-east	aus_npl	2026	tas	10	0	unresolved or covered by core
+afc-east	aus_npl	2026	vic	14	2	expansion ledger only
+afc-east	aus_npl	2026	wa	12	0	unresolved or covered by core
+afc-east	ban_bcl	2025/26		10	0	unresolved or covered by core
+afc-east	ban_bfl	2025/26		10	0	unresolved or covered by core
+afc-east	ban_bfl	2026/27		13	0	unresolved or covered by core
+afc-east	bhu_bpl	2025		10	0	unresolved or covered by core
+afc-east	bhu_bpl	2026		10	0	unresolved or covered by core
+afc-east	bhu_qualifier	2025		6	0	unresolved or covered by core
+afc-east	bhu_qualifier	2026		6	0	unresolved or covered by core
+afc-east	bru_super	2025/26		12	0	unresolved or covered by core
+afc-east	cam_cpl	2025/26		11	0	unresolved or covered by core
+afc-east	cam_cpl	2026/27		11	0	unresolved or covered by core
+afc-east	chn_cmal	2025	A	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	B	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	C	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	D	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	E	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	F	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	G	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	H	3	0	unresolved or covered by core
+afc-east	chn_cmal	2025	I	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	J	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	K	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	L	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	M	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	N	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	O	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	P	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	Q	4	0	unresolved or covered by core
+afc-east	chn_cmal	2025	R	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	A	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	B	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	C	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	D	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	E	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	F	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	G	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	H	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	I	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	J	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	K	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	L	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	M	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	N	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	O	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	P	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	Q	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	R	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	S	4	0	unresolved or covered by core
+afc-east	chn_cmal	2026	T	4	0	unresolved or covered by core
+afc-east	chn_csl	2025		16	0	unresolved or covered by core
+afc-east	chn_csl	2026		16	9	expansion ledger only
+afc-east	chn_one	2025		16	0	unresolved or covered by core
+afc-east	chn_one	2026		16	5	expansion ledger only
+afc-east	chn_two	2025	1	12	0	unresolved or covered by core
+afc-east	chn_two	2025	2	12	0	unresolved or covered by core
+afc-east	chn_two	2026	1	12	0	unresolved or covered by core
+afc-east	chn_two	2026	2	12	0	unresolved or covered by core
+afc-east	gum_haya	2025		9	0	unresolved or covered by core
+afc-east	gum_haya	2026		7	0	unresolved or covered by core
+afc-east	gum_lagu	2025		7	0	unresolved or covered by core
+afc-east	hkg_first	2025/26		14	0	unresolved or covered by core
+afc-east	hkg_first	2026/27		14	0	unresolved or covered by core
+afc-east	hkg_premier	2025/26		10	0	unresolved or covered by core
+afc-east	hkg_premier	2026/27		11	0	unresolved or covered by core
+afc-east	idn_championship	2025/26	1	10	0	unresolved or covered by core
+afc-east	idn_championship	2025/26	2	10	0	unresolved or covered by core
+afc-east	idn_championship	2026/27	1	10	0	unresolved or covered by core
+afc-east	idn_championship	2026/27	2	10	0	unresolved or covered by core
+afc-east	idn_nusantara	2025/26	A	6	0	unresolved or covered by core
+afc-east	idn_nusantara	2025/26	B	6	0	unresolved or covered by core
+afc-east	idn_nusantara	2025/26	C	6	0	unresolved or covered by core
+afc-east	idn_nusantara	2025/26	D	6	0	unresolved or covered by core
+afc-east	idn_nusantara	2026/27	A	8	0	unresolved or covered by core
+afc-east	idn_nusantara	2026/27	B	8	0	unresolved or covered by core
+afc-east	idn_nusantara	2026/27	C	8	0	unresolved or covered by core
+afc-east	idn_super	2025/26		18	0	unresolved or covered by core
+afc-east	idn_super	2026/27		18	0	unresolved or covered by core
+afc-east	ind_ifl	2025/26		10	0	unresolved or covered by core
+afc-east	ind_ifl	2026/27		11	0	unresolved or covered by core
+afc-east	ind_isl	2025/26		14	0	unresolved or covered by core
+afc-east	ind_isl	2026/27		14	0	unresolved or covered by core
+afc-east	jpn_j1	2025		20	0	unresolved or covered by core
+afc-east	jpn_j1	2026/27		20	0	unresolved or covered by core
+afc-east	jpn_j2	2025		20	0	unresolved or covered by core
+afc-east	jpn_j2	2026/27		20	0	unresolved or covered by core
+afc-east	jpn_j3	2025		20	0	unresolved or covered by core
+afc-east	jpn_j3	2026/27		20	0	unresolved or covered by core
+afc-east	jpn_jfl	2025		16	0	unresolved or covered by core
+afc-east	jpn_jfl	2026/27		16	0	unresolved or covered by core
+afc-east	jpn_jfl_cup	2026	east	8	0	unresolved or covered by core
+afc-east	jpn_jfl_cup	2026	west	8	0	unresolved or covered by core
+afc-east	jpn_regional	2025	chugoku	10	0	unresolved or covered by core
+afc-east	jpn_regional	2025	hokkaido	8	0	unresolved or covered by core
+afc-east	jpn_regional	2025	hokushinetsu	8	0	unresolved or covered by core
+afc-east	jpn_regional	2025	kansai	8	0	unresolved or covered by core
+afc-east	jpn_regional	2025	kanto	10	0	unresolved or covered by core
+afc-east	jpn_regional	2025	kyushu	10	0	unresolved or covered by core
+afc-east	jpn_regional	2025	shikoku	8	0	unresolved or covered by core
+afc-east	jpn_regional	2025	tohoku	10	0	unresolved or covered by core
+afc-east	jpn_regional	2025	tokai	8	0	unresolved or covered by core
+afc-east	jpn_regional	2026	chugoku	10	0	unresolved or covered by core
+afc-east	jpn_regional	2026	hokkaido	8	0	unresolved or covered by core
+afc-east	jpn_regional	2026	hokushinetsu	8	0	unresolved or covered by core
+afc-east	jpn_regional	2026	kansai	8	0	unresolved or covered by core
+afc-east	jpn_regional	2026	kanto	10	0	unresolved or covered by core
+afc-east	jpn_regional	2026	kyushu	10	0	unresolved or covered by core
+afc-east	jpn_regional	2026	shikoku	8	0	unresolved or covered by core
+afc-east	jpn_regional	2026	tohoku	10	0	unresolved or covered by core
+afc-east	jpn_regional	2026	tokai	9	0	unresolved or covered by core
+afc-east	jpn_vision1	2026	east	10	0	unresolved or covered by core
+afc-east	jpn_vision1	2026	west	10	0	unresolved or covered by core
+afc-east	jpn_vision23	2026	eastA	10	0	unresolved or covered by core
+afc-east	jpn_vision23	2026	eastB	10	0	unresolved or covered by core
+afc-east	jpn_vision23	2026	westA	10	0	unresolved or covered by core
+afc-east	jpn_vision23	2026	westB	10	0	unresolved or covered by core
+afc-east	kor_k3	2025		15	0	unresolved or covered by core
+afc-east	kor_k3	2026		14	0	unresolved or covered by core
+afc-east	kor_k4	2025		11	0	unresolved or covered by core
+afc-east	kor_k4	2026		13	0	unresolved or covered by core
+afc-east	kor_k5	2026	강원	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	경기	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	경남	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	경북	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	광주	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	대구	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	대전	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	부산	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	서울	8	0	unresolved or covered by core
+afc-east	kor_k5	2026	세종	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	울산	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	인천	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	전남	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	전북	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	충남	6	0	unresolved or covered by core
+afc-east	kor_k5	2026	충북	6	0	unresolved or covered by core
+afc-east	kor_k5_championship	2025	A	4	0	unresolved or covered by core
+afc-east	kor_k5_championship	2025	B	4	0	unresolved or covered by core
+afc-east	kor_k5_championship	2025	C	4	0	unresolved or covered by core
+afc-east	kor_k5_championship	2025	D	4	0	unresolved or covered by core
+afc-east	kor_kleague1	2025		12	0	unresolved or covered by core
+afc-east	kor_kleague1	2026		12	0	unresolved or covered by core
+afc-east	kor_kleague2	2025		14	0	unresolved or covered by core
+afc-east	kor_kleague2	2026		17	0	unresolved or covered by core
+afc-east	lao_l1	2025/26		10	0	unresolved or covered by core
+afc-east	lao_l1	2026/27		11	0	unresolved or covered by core
+afc-east	mac_elite	2025		10	0	unresolved or covered by core
+afc-east	mac_elite	2026		10	0	unresolved or covered by core
+afc-east	mac_second	2025		10	0	unresolved or covered by core
+afc-east	mac_second	2026		10	0	unresolved or covered by core
+afc-east	mas_a1	2025/26		16	0	unresolved or covered by core
+afc-east	mas_a1	2026/27		14	0	unresolved or covered by core
+afc-east	mas_a2	2025/26	central	6	0	unresolved or covered by core
+afc-east	mas_a2	2025/26	east	5	0	unresolved or covered by core
+afc-east	mas_a2	2025/26	north	5	0	unresolved or covered by core
+afc-east	mas_a2	2025/26	south	5	0	unresolved or covered by core
+afc-east	mas_a2	2026/27	central	5	0	unresolved or covered by core
+afc-east	mas_a2	2026/27	east	4	0	unresolved or covered by core
+afc-east	mas_a2	2026/27	north	4	0	unresolved or covered by core
+afc-east	mas_a2	2026/27	south	5	0	unresolved or covered by core
+afc-east	mas_super	2025/26		13	0	unresolved or covered by core
+afc-east	mas_super	2026/27		12	0	unresolved or covered by core
+afc-east	mdv_dpl	2025/26		10	0	unresolved or covered by core
+afc-east	mdv_dpl	2026/27		10	0	unresolved or covered by core
+afc-east	mdv_regional	2026	C1	4	0	unresolved or covered by core
+afc-east	mdv_regional	2026	C2	3	0	unresolved or covered by core
+afc-east	mdv_regional	2026	C3	3	0	unresolved or covered by core
+afc-east	mdv_regional	2026	M1	6	0	unresolved or covered by core
+afc-east	mdv_regional	2026	M2	6	0	unresolved or covered by core
+afc-east	mdv_regional	2026	N1	3	0	unresolved or covered by core
+afc-east	mdv_regional	2026	N2	2	0	unresolved or covered by core
+afc-east	mdv_regional	2026	S1	2	0	unresolved or covered by core
+afc-east	mdv_regional	2026	S2	3	0	unresolved or covered by core
+afc-east	mng_first	2025/26		9	0	unresolved or covered by core
+afc-east	mng_premier	2025/26		10	0	unresolved or covered by core
+afc-east	mya_mnl	2025/26		12	0	unresolved or covered by core
+afc-east	mya_mnl	2026/27		12	0	unresolved or covered by core
+afc-east	mya_mnl2	2025/26		8	0	unresolved or covered by core
+afc-east	nep_anfa	2026		17	0	unresolved or covered by core
+afc-east	nmi_league	2025-fall		4	0	unresolved or covered by core
+afc-east	nmi_league	2025-spring		5	0	unresolved or covered by core
+afc-east	nmi_league	2026-spring		5	0	unresolved or covered by core
+afc-east	phi_pfl	2025/26		11	0	unresolved or covered by core
+afc-east	phi_pfl	2026/27		10	0	unresolved or covered by core
+afc-east	prk_premier	2025/26		12	0	unresolved or covered by core
+afc-east	sgp_sfl1	2025		8	0	unresolved or covered by core
+afc-east	sgp_spl	2025/26		8	0	unresolved or covered by core
+afc-east	sgp_spl	2026/27		8	0	unresolved or covered by core
+afc-east	sri_champions	2025/26	A	7	0	unresolved or covered by core
+afc-east	sri_champions	2025/26	B	7	0	unresolved or covered by core
+afc-east	sri_super	2026		10	0	unresolved or covered by core
+afc-east	tha_t1	2025/26		16	0	unresolved or covered by core
+afc-east	tha_t1	2026/27		16	0	unresolved or covered by core
+afc-east	tha_t2	2025/26		18	0	unresolved or covered by core
+afc-east	tha_t2	2026/27		18	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	central	11	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	east	12	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	north	12	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	northeast	12	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	south	10	0	unresolved or covered by core
+afc-east	tha_t3	2025/26	west	11	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	central	12	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	east	11	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	north	12	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	northeast	12	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	south	10	0	unresolved or covered by core
+afc-east	tha_t3	2026/27	west	12	0	unresolved or covered by core
+afc-east	tls_lfa	2025		10	0	unresolved or covered by core
+afc-east	tls_lfa	2026		10	0	unresolved or covered by core
+afc-east	tls_second	2025		7	0	unresolved or covered by core
+afc-east	tls_second	2026	A	5	0	unresolved or covered by core
+afc-east	tls_second	2026	B	5	0	unresolved or covered by core
+afc-east	tpe_second	2025/26		7	0	unresolved or covered by core
+afc-east	tpe_tfpl	2025/26		8	0	unresolved or covered by core
+afc-east	vie_second	2025	A	7	0	unresolved or covered by core
+afc-east	vie_second	2025	B	8	0	unresolved or covered by core
+afc-east	vie_second	2026	A	7	0	unresolved or covered by core
+afc-east	vie_second	2026	B	7	0	unresolved or covered by core
+afc-east	vie_v1	2025/26		14	0	unresolved or covered by core
+afc-east	vie_v1	2026/27		14	0	unresolved or covered by core
+afc-east	vie_v2	2025/26		12	0	unresolved or covered by core
+afc-east	vie_v2	2026/27		14	0	unresolved or covered by core
+afc-west	bhr_t1	2025/26		12	0	unresolved or covered by core
+afc-west	bhr_t1	2026/27		12	0	unresolved or covered by core
+afc-west	bhr_t2	2025/26		12	0	unresolved or covered by core
+afc-west	bhr_t2	2026/27		12	0	unresolved or covered by core
+afc-west	irn_t1	2025/26		16	0	unresolved or covered by core
+afc-west	irn_t1	2026/27		18	0	unresolved or covered by core
+afc-west	irn_t2	2025/26		18	0	unresolved or covered by core
+afc-west	irn_t2	2026/27		16	0	unresolved or covered by core
+afc-west	irn_t3	2025/26	A	14	0	unresolved or covered by core
+afc-west	irn_t3	2025/26	B	14	0	unresolved or covered by core
+afc-west	irn_t3	2026/27	A	14	0	unresolved or covered by core
+afc-west	irn_t3	2026/27	B	14	0	unresolved or covered by core
+afc-west	irq_t1	2025/26		20	0	unresolved or covered by core
+afc-west	irq_t1	2026/27		20	0	unresolved or covered by core
+afc-west	irq_t2	2025/26		20	0	unresolved or covered by core
+afc-west	irq_t2	2026/27		20	0	unresolved or covered by core
+afc-west	irq_t3	2025/26	1	10	0	unresolved or covered by core
+afc-west	irq_t3	2025/26	2	10	0	unresolved or covered by core
+afc-west	irq_t3	2026/27	1	10	0	unresolved or covered by core
+afc-west	irq_t3	2026/27	2	10	0	unresolved or covered by core
+afc-west	jor_t1	2025/26		10	0	unresolved or covered by core
+afc-west	jor_t1	2026/27		10	0	unresolved or covered by core
+afc-west	jor_t2	2025/26		14	0	unresolved or covered by core
+afc-west	jor_t2	2026/27		12	0	unresolved or covered by core
+afc-west	kgz_t1	2025		14	0	unresolved or covered by core
+afc-west	kgz_t1	2026		16	0	unresolved or covered by core
+afc-west	kgz_t2	2025	A	10	0	unresolved or covered by core
+afc-west	kgz_t2	2025	B-I	5	0	unresolved or covered by core
+afc-west	kgz_t2	2025	B-II	5	0	unresolved or covered by core
+afc-west	kgz_t2	2026	A	6	0	unresolved or covered by core
+afc-west	kgz_t2	2026	B	6	0	unresolved or covered by core
+afc-west	ksa_pro	2025/26		18	0	unresolved or covered by core
+afc-west	ksa_pro	2026/27		18	0	unresolved or covered by core
+afc-west	ksa_t2	2025/26		18	0	unresolved or covered by core
+afc-west	ksa_t2	2026/27		18	0	unresolved or covered by core
+afc-west	ksa_t3	2025/26	A	16	0	unresolved or covered by core
+afc-west	ksa_t3	2025/26	B	16	0	unresolved or covered by core
+afc-west	ksa_t3	2026/27	1	16	0	unresolved or covered by core
+afc-west	ksa_t3	2026/27	2	16	0	unresolved or covered by core
+afc-west	ksa_t4	2025/26	1	10	0	unresolved or covered by core
+afc-west	ksa_t4	2025/26	2	10	0	unresolved or covered by core
+afc-west	ksa_t4	2025/26	3	10	0	unresolved or covered by core
+afc-west	ksa_t4	2025/26	4	10	0	unresolved or covered by core
+afc-west	ksa_t4	2026/27	1	10	0	unresolved or covered by core
+afc-west	ksa_t4	2026/27	2	10	0	unresolved or covered by core
+afc-west	ksa_t4	2026/27	3	10	0	unresolved or covered by core
+afc-west	ksa_t4	2026/27	4	10	0	unresolved or covered by core
+afc-west	kuw_t1	2025/26		10	0	unresolved or covered by core
+afc-west	kuw_t1	2026/27		12	0	unresolved or covered by core
+afc-west	kuw_t2	2025/26		8	0	unresolved or covered by core
+afc-west	kuw_t2	2026/27		7	0	unresolved or covered by core
+afc-west	lbn_t1	2025/26		12	0	unresolved or covered by core
+afc-west	lbn_t1	2026/27		12	0	unresolved or covered by core
+afc-west	lbn_t2	2025/26		12	0	unresolved or covered by core
+afc-west	lbn_t2	2026/27		12	0	unresolved or covered by core
+afc-west	oma_t1	2025/26		14	0	unresolved or covered by core
+afc-west	oma_t1	2026/27		14	0	unresolved or covered by core
+afc-west	oma_t2	2025/26		8	0	unresolved or covered by core
+afc-west	oma_t2	2026/27		9	0	unresolved or covered by core
+afc-west	qat_qsl2	2026/27		11	0	unresolved or covered by core
+afc-west	qat_t1	2025/26		12	0	unresolved or covered by core
+afc-west	qat_t1	2026/27		12	0	unresolved or covered by core
+afc-west	qat_t2	2025/26		8	0	unresolved or covered by core
+afc-west	syr_t1	2025/26		16	0	unresolved or covered by core
+afc-west	syr_t1	2026/27		14	0	unresolved or covered by core
+afc-west	syr_t2	2025/26	1	6	0	unresolved or covered by core
+afc-west	syr_t2	2025/26	2	6	0	unresolved or covered by core
+afc-west	syr_t2	2025/26	3	5	0	unresolved or covered by core
+afc-west	syr_t2	2025/26	4	5	0	unresolved or covered by core
+afc-west	syr_t2	2025/26	5	6	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	1	7	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	2	7	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	3	7	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	4	7	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	5	6	0	unresolved or covered by core
+afc-west	syr_t2	2026/27	6	6	0	unresolved or covered by core
+afc-west	tjk_t1	2025		12	0	unresolved or covered by core
+afc-west	tjk_t1	2026		12	0	unresolved or covered by core
+afc-west	tjk_t2	2025		14	0	unresolved or covered by core
+afc-west	tjk_t2	2026		16	0	unresolved or covered by core
+afc-west	tkm_t1	2025		8	0	unresolved or covered by core
+afc-west	tkm_t1	2026		8	0	unresolved or covered by core
+afc-west	tkm_t2	2026	Ashgabat	6	0	unresolved or covered by core
+afc-west	tkm_t2	2026	Lebap	10	0	unresolved or covered by core
+afc-west	tkm_t2	2026	final	2	0	unresolved or covered by core
+afc-west	uae_t1	2025/26		14	0	unresolved or covered by core
+afc-west	uae_t1	2026/27		14	0	unresolved or covered by core
+afc-west	uae_t2	2025/26		15	0	unresolved or covered by core
+afc-west	uae_t2	2026/27		15	0	unresolved or covered by core
+afc-west	uae_t3	2025/26		14	0	unresolved or covered by core
+afc-west	uae_t3	2026/27		16	0	unresolved or covered by core
+afc-west	uzb_t1	2025		16	0	unresolved or covered by core
+afc-west	uzb_t1	2026		16	0	unresolved or covered by core
+afc-west	uzb_t2	2025		6	0	unresolved or covered by core
+afc-west	uzb_t2	2026		14	0	unresolved or covered by core
+afc-west	uzb_t3	2025	C	10	0	unresolved or covered by core
+afc-west	uzb_t3	2025	E	10	0	unresolved or covered by core
+afc-west	uzb_t3	2025	W	10	0	unresolved or covered by core
+afc-west	uzb_t3	2026	C	10	0	unresolved or covered by core
+afc-west	uzb_t3	2026	E	10	0	unresolved or covered by core
+afc-west	uzb_t3	2026	W	9	0	unresolved or covered by core
+afc-west	yem_t1	2026		14	0	unresolved or covered by core
+afc-west	yem_t2	2025-12/2026-01	1	4	0	unresolved or covered by core
+afc-west	yem_t2	2025-12/2026-01	2	5	0	unresolved or covered by core
+afc-west	yem_t2	2025-12/2026-01	3	4	0	unresolved or covered by core
+afc-west	yem_t2	2025-12/2026-01	4	4	0	unresolved or covered by core
+caf	alg_t1	2025/26	-	16	0	unresolved or covered by core
+caf	alg_t2	2025/26	CE	16	0	unresolved or covered by core
+caf	alg_t2	2025/26	CW	16	0	unresolved or covered by core
+caf	alg_t3	2025/26	CE	16	0	unresolved or covered by core
+caf	alg_t3	2025/26	CW	16	0	unresolved or covered by core
+caf	alg_t3	2025/26	E	16	0	unresolved or covered by core
+caf	alg_t3	2025/26	SE	15	0	unresolved or covered by core
+caf	alg_t3	2025/26	SW-A	8	0	unresolved or covered by core
+caf	alg_t3	2025/26	SW-B	8	0	unresolved or covered by core
+caf	alg_t3	2025/26	W	16	0	unresolved or covered by core
+caf	ang_t1	2025/26	-	16	0	unresolved or covered by core
+caf	ang_t2	2025/26	A	9	0	unresolved or covered by core
+caf	ang_t2	2025/26	B	9	0	unresolved or covered by core
+caf	civ_t1	2025/26	-	16	0	unresolved or covered by core
+caf	civ_t2	2025/26	A	14	0	unresolved or covered by core
+caf	civ_t2	2025/26	B	14	0	unresolved or covered by core
+caf	cod_t1	2025/26	1	16	0	unresolved or covered by core
+caf	cod_t1	2025/26	2	13	0	unresolved or covered by core
+caf	cod_t2	2025/26	CS-B	16	0	unresolved or covered by core
+caf	cod_t2	2025/26	E	16	0	unresolved or covered by core
+caf	cod_t2	2025/26	E-B	8	0	unresolved or covered by core
+caf	cod_t2	2025/26	W-A	13	0	unresolved or covered by core
+caf	egy_premier	2025/26	-	21	0	unresolved or covered by core
+caf	egy_t2	2025/26	-	18	0	unresolved or covered by core
+caf	egy_t3	2025/26	1A	14	0	unresolved or covered by core
+caf	egy_t3	2025/26	1B	14	0	unresolved or covered by core
+caf	egy_t3	2025/26	2A	15	0	unresolved or covered by core
+caf	egy_t3	2025/26	2B	14	0	unresolved or covered by core
+caf	egy_t3	2025/26	3A	14	0	unresolved or covered by core
+caf	egy_t3	2025/26	3B	14	0	unresolved or covered by core
+caf	gha_t1	2025/26	-	18	0	unresolved or covered by core
+caf	gha_t2	2025/26	1A	8	0	unresolved or covered by core
+caf	gha_t2	2025/26	1B	8	0	unresolved or covered by core
+caf	gha_t2	2025/26	2	16	0	unresolved or covered by core
+caf	gha_t2	2025/26	3	16	0	unresolved or covered by core
+caf	mar_botola	2025/26	-	16	0	unresolved or covered by core
+caf	mar_t2	2025/26	-	16	0	unresolved or covered by core
+caf	mar_t3	2025/26	-	16	0	unresolved or covered by core
+caf	nga_t1	2025/26	-	20	1	expansion ledger only
+caf	nga_t2	2025/26	A	9	0	unresolved or covered by core
+caf	nga_t2	2025/26	B	10	0	unresolved or covered by core
+caf	nga_t2	2025/26	C	8	0	unresolved or covered by core
+caf	nga_t2	2025/26	D	7	0	unresolved or covered by core
+caf	rsa_premiership	2025/26	-	16	0	unresolved or covered by core
+caf	rsa_t2	2025/26	-	16	0	unresolved or covered by core
+caf	rsa_t3	2025/26	EC-coast	10	0	unresolved or covered by core
+caf	rsa_t3	2025/26	EC-inland	10	0	unresolved or covered by core
+caf	rsa_t3	2025/26	FS	17	0	unresolved or covered by core
+caf	rsa_t3	2025/26	GP	18	0	unresolved or covered by core
+caf	rsa_t3	2025/26	KZN-A	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	KZN-B	11	0	unresolved or covered by core
+caf	rsa_t3	2025/26	LP-A	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	LP-B	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	MP-A	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	MP-B	10	0	unresolved or covered by core
+caf	rsa_t3	2025/26	NC-A	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	NC-B	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	NW-A	11	0	unresolved or covered by core
+caf	rsa_t3	2025/26	NW-B	12	0	unresolved or covered by core
+caf	rsa_t3	2025/26	WC-A	13	0	unresolved or covered by core
+caf	rsa_t3	2025/26	WC-B	12	0	unresolved or covered by core
+caf	sdn_t1	2026	E	6	0	unresolved or covered by core
+caf	sdn_t1	2026	Elite	8	0	unresolved or covered by core
+caf	sdn_t1	2026	N	6	0	unresolved or covered by core
+caf	sdn_t1	2026	Nile	6	0	unresolved or covered by core
+caf	sdn_t1	2026	W	6	0	unresolved or covered by core
+caf	sdn_t2	2026-12 qualifying	1	7	0	unresolved or covered by core
+caf	sdn_t2	2026-12 qualifying	2	7	0	unresolved or covered by core
+caf	sdn_t2	2026-12 qualifying	3	7	0	unresolved or covered by core
+caf	sdn_t2	2026-12 qualifying	4	7	0	unresolved or covered by core
+caf	sen_t1	2025/26	-	16	0	unresolved or covered by core
+caf	sen_t2	2025/26	-	16	0	unresolved or covered by core
+caf	tan_t1	2025/26	-	16	0	unresolved or covered by core
+caf	tan_t2	2025/26	-	16	0	unresolved or covered by core
+caf	tun_t1	2025/26	-	16	0	unresolved or covered by core
+caf	tun_t2	2025/26	A	14	0	unresolved or covered by core
+caf	tun_t2	2025/26	B	14	0	unresolved or covered by core
+caf	tun_t3	2025/26	1	14	0	unresolved or covered by core
+caf	tun_t3	2025/26	2	14	0	unresolved or covered by core
+caf	tun_t3	2025/26	3	14	0	unresolved or covered by core
+caf	tun_t3	2025/26	4	14	0	unresolved or covered by core
+caf	zam_t1	2025/26	-	18	0	unresolved or covered by core
+caf	zam_t2	2025/26	-	17	0	unresolved or covered by core
+concacaf	ab	2026		8	0	unresolved or covered by core
+concacaf	bc	2026		8	0	unresolved or covered by core
+concacaf	can_champ	2026	QF	1	0	unresolved or covered by core
+concacaf	can_champ	2026	preliminary	14	0	unresolved or covered by core
+concacaf	caribbean	2026	A	5	0	unresolved or covered by core
+concacaf	caribbean	2026	B	5	0	unresolved or covered by core
+concacaf	central	2026	A	5	0	unresolved or covered by core
+concacaf	central	2026	B	5	0	unresolved or covered by core
+concacaf	central	2026	C	5	0	unresolved or covered by core
+concacaf	central	2026	D	5	0	unresolved or covered by core
+concacaf	cpl	2026		8	0	unresolved or covered by core
+concacaf	crc1	2025-26		10	0	unresolved or covered by core
+concacaf	crc1	2026-27		10	0	unresolved or covered by core
+concacaf	crc2	2026-27	A	7	0	unresolved or covered by core
+concacaf	crc2	2026-27	B	8	0	unresolved or covered by core
+concacaf	crc2	2026C	A	8	0	unresolved or covered by core
+concacaf	crc2	2026C	B	8	0	unresolved or covered by core
+concacaf	crc3	2026-27	A	6	0	unresolved or covered by core
+concacaf	crc3	2026-27	B	6	0	unresolved or covered by core
+concacaf	crc3	2026-27	C	6	0	unresolved or covered by core
+concacaf	crc3	2026-27	D	5	0	unresolved or covered by core
+concacaf	crc3	2026-27	E	6	0	unresolved or covered by core
+concacaf	crc3	2026C	A	6	0	unresolved or covered by core
+concacaf	crc3	2026C	B	6	0	unresolved or covered by core
+concacaf	crc3	2026C	C	6	0	unresolved or covered by core
+concacaf	crc3	2026C	D	6	0	unresolved or covered by core
+concacaf	crc3	2026C	E	6	0	unresolved or covered by core
+concacaf	crc_cup	2025-26	QF	4	0	unresolved or covered by core
+concacaf	crc_cup	2025-26	early	16	0	unresolved or covered by core
+concacaf	dom1	2025-26		10	0	unresolved or covered by core
+concacaf	dom1	2026-27		8	0	unresolved or covered by core
+concacaf	dom2	2025-26	A	9	0	unresolved or covered by core
+concacaf	dom2	2025-26	B	8	0	unresolved or covered by core
+concacaf	dom2	2026-27		18	0	unresolved or covered by core
+concacaf	gua1	2025-26		12	0	unresolved or covered by core
+concacaf	gua1	2026-27		12	0	unresolved or covered by core
+concacaf	gua2	2026A	A	10	0	unresolved or covered by core
+concacaf	gua2	2026A	B	10	0	unresolved or covered by core
+concacaf	gua2	2026C	A	10	0	unresolved or covered by core
+concacaf	gua2	2026C	B	10	0	unresolved or covered by core
+concacaf	gua3	2026A	A	10	0	unresolved or covered by core
+concacaf	gua3	2026A	B	10	0	unresolved or covered by core
+concacaf	gua3	2026A	C	10	0	unresolved or covered by core
+concacaf	gua3	2026A	D	10	0	unresolved or covered by core
+concacaf	gua3	2026C	A	10	0	unresolved or covered by core
+concacaf	gua3	2026C	B	10	0	unresolved or covered by core
+concacaf	gua3	2026C	C	10	0	unresolved or covered by core
+concacaf	gua3	2026C	D	10	0	unresolved or covered by core
+concacaf	hon1	2025-26		11	0	unresolved or covered by core
+concacaf	hon1	2026-27		12	0	unresolved or covered by core
+concacaf	hon2	2026A	A	12	0	unresolved or covered by core
+concacaf	hon2	2026A	B	11	0	unresolved or covered by core
+concacaf	hon2	2026A	C	11	0	unresolved or covered by core
+concacaf	hon2	2026C	A	6	0	unresolved or covered by core
+concacaf	hon2	2026C	B	6	0	unresolved or covered by core
+concacaf	hon2	2026C	C	5	0	unresolved or covered by core
+concacaf	hon2	2026C	D	6	0	unresolved or covered by core
+concacaf	hon2	2026C	E	6	0	unresolved or covered by core
+concacaf	hon2	2026C	F	6	0	unresolved or covered by core
+concacaf	hon3	2025-26	Centro	2	0	unresolved or covered by core
+concacaf	hon3	2025-26	Sur	1	0	unresolved or covered by core
+concacaf	jam1	2025-26		14	0	unresolved or covered by core
+concacaf	jam1	2026-27		14	0	unresolved or covered by core
+concacaf	jam2	2026		16	0	unresolved or covered by core
+concacaf	leagues	2026	MLS	18	0	unresolved or covered by core
+concacaf	leagues	2026	MX	18	0	unresolved or covered by core
+concacaf	mex_ligamx	2025-26		18	0	unresolved or covered by core
+concacaf	mex_ligamx	2026-27		18	0	unresolved or covered by core
+concacaf	mls	2026	East	15	0	unresolved or covered by core
+concacaf	mls	2026	West	15	0	unresolved or covered by core
+concacaf	mlsnp	2026	FR	7	0	unresolved or covered by core
+concacaf	mlsnp	2026	NE	8	0	unresolved or covered by core
+concacaf	mlsnp	2026	PC	7	0	unresolved or covered by core
+concacaf	mlsnp	2026	SE	8	0	unresolved or covered by core
+concacaf	mx_a	2025-26	1	14	0	unresolved or covered by core
+concacaf	mx_a	2025-26	2	14	0	unresolved or covered by core
+concacaf	mx_a	2025-26	3	13	0	unresolved or covered by core
+concacaf	mx_a	2026-27	1	10	0	unresolved or covered by core
+concacaf	mx_a	2026-27	2	10	0	unresolved or covered by core
+concacaf	mx_b	2025-26		10	0	unresolved or covered by core
+concacaf	mx_b	2026-27		10	0	unresolved or covered by core
+concacaf	mx_exp	2025-26		15	0	unresolved or covered by core
+concacaf	mx_exp	2026-27		16	0	unresolved or covered by core
+concacaf	mx_pp	2026-27	1	9	0	unresolved or covered by core
+concacaf	mx_pp	2026-27	2	9	0	unresolved or covered by core
+concacaf	on1	2026		12	0	unresolved or covered by core
+concacaf	on2	2026		12	0	unresolved or covered by core
+concacaf	on3	2026	Central	10	0	unresolved or covered by core
+concacaf	on3	2026	NE	8	0	unresolved or covered by core
+concacaf	on3	2026	SW	10	0	unresolved or covered by core
+concacaf	pan1	2026A	Este	6	0	unresolved or covered by core
+concacaf	pan1	2026A	Oeste	6	0	unresolved or covered by core
+concacaf	pan1	2026C	Este	6	0	unresolved or covered by core
+concacaf	pan1	2026C	Oeste	6	0	unresolved or covered by core
+concacaf	pan2	2026A	Este-N	6	0	unresolved or covered by core
+concacaf	pan2	2026A	Este-S	6	0	unresolved or covered by core
+concacaf	pan2	2026A	Oeste-N	6	0	unresolved or covered by core
+concacaf	pan2	2026A	Oeste-S	6	0	unresolved or covered by core
+concacaf	pan2	2026C	Este-N	6	0	unresolved or covered by core
+concacaf	pan2	2026C	Este-S	6	0	unresolved or covered by core
+concacaf	pan2	2026C	Oeste-N	6	0	unresolved or covered by core
+concacaf	pan2	2026C	Oeste-S	6	0	unresolved or covered by core
+concacaf	pan3	2026A	Este	12	0	unresolved or covered by core
+concacaf	pan3	2026A	Oeste	12	0	unresolved or covered by core
+concacaf	pan3	2026C	Este	12	0	unresolved or covered by core
+concacaf	pan3	2026C	Oeste	12	0	unresolved or covered by core
+concacaf	pr	2026		6	0	unresolved or covered by core
+concacaf	qc	2026		12	0	unresolved or covered by core
+concacaf	qc2	2026	A	6	0	unresolved or covered by core
+concacaf	qc2	2026	B	6	0	unresolved or covered by core
+concacaf	qc3	2026	A-Centre	6	0	unresolved or covered by core
+concacaf	qc3	2026	A-NW	6	0	unresolved or covered by core
+concacaf	qc3	2026	B-E	7	0	unresolved or covered by core
+concacaf	qc3	2026	B-S	6	0	unresolved or covered by core
+concacaf	slv1	2025-26		12	0	unresolved or covered by core
+concacaf	slv1	2026-27		12	0	unresolved or covered by core
+concacaf	slv2	2026C	A	7	0	unresolved or covered by core
+concacaf	slv2	2026C	B	7	0	unresolved or covered by core
+concacaf	slv3	2025-26	East-A	9	0	unresolved or covered by core
+concacaf	slv3	2025-26	East-B	8	0	unresolved or covered by core
+concacaf	slv3	2025-26	West-A	7	0	unresolved or covered by core
+concacaf	slv3	2025-26	West-B	8	0	unresolved or covered by core
+concacaf	slv_asc	2026-27	Centro Occidente	12	0	unresolved or covered by core
+concacaf	slv_asc	2026-27	Centro Oriente	12	0	unresolved or covered by core
+concacaf	slv_cup	2026	A	4	0	unresolved or covered by core
+concacaf	slv_cup	2026	B	4	0	unresolved or covered by core
+concacaf	slv_cup	2026	C	4	0	unresolved or covered by core
+concacaf	slv_cup	2026	D	4	0	unresolved or covered by core
+concacaf	slv_cup	2026	E	4	0	unresolved or covered by core
+concacaf	slv_cup	2026	F	4	0	unresolved or covered by core
+concacaf	tdp	2025-26	1	12	0	unresolved or covered by core
+concacaf	tdp	2025-26	10	12	0	unresolved or covered by core
+concacaf	tdp	2025-26	11	11	0	unresolved or covered by core
+concacaf	tdp	2025-26	12	15	0	unresolved or covered by core
+concacaf	tdp	2025-26	13	14	0	unresolved or covered by core
+concacaf	tdp	2025-26	14	15	0	unresolved or covered by core
+concacaf	tdp	2025-26	15	14	0	unresolved or covered by core
+concacaf	tdp	2025-26	16	16	0	unresolved or covered by core
+concacaf	tdp	2025-26	17	12	0	unresolved or covered by core
+concacaf	tdp	2025-26	2	16	0	unresolved or covered by core
+concacaf	tdp	2025-26	3	15	0	unresolved or covered by core
+concacaf	tdp	2025-26	4	11	0	unresolved or covered by core
+concacaf	tdp	2025-26	5	15	0	unresolved or covered by core
+concacaf	tdp	2025-26	6	16	0	unresolved or covered by core
+concacaf	tdp	2025-26	7	14	0	unresolved or covered by core
+concacaf	tdp	2025-26	8	16	0	unresolved or covered by core
+concacaf	tdp	2025-26	9	16	0	unresolved or covered by core
+concacaf	tdp	2026-27	1	12	0	unresolved or covered by core
+concacaf	tdp	2026-27	10	13	0	unresolved or covered by core
+concacaf	tdp	2026-27	11	9	0	unresolved or covered by core
+concacaf	tdp	2026-27	12	15	0	unresolved or covered by core
+concacaf	tdp	2026-27	13	12	0	unresolved or covered by core
+concacaf	tdp	2026-27	14	12	0	unresolved or covered by core
+concacaf	tdp	2026-27	15	12	0	unresolved or covered by core
+concacaf	tdp	2026-27	16	11	0	unresolved or covered by core
+concacaf	tdp	2026-27	17	15	0	unresolved or covered by core
+concacaf	tdp	2026-27	18	11	0	unresolved or covered by core
+concacaf	tdp	2026-27	2	16	0	unresolved or covered by core
+concacaf	tdp	2026-27	3	16	0	unresolved or covered by core
+concacaf	tdp	2026-27	4	15	0	unresolved or covered by core
+concacaf	tdp	2026-27	5	15	0	unresolved or covered by core
+concacaf	tdp	2026-27	6	16	0	unresolved or covered by core
+concacaf	tdp	2026-27	7	14	0	unresolved or covered by core
+concacaf	tdp	2026-27	8	16	0	unresolved or covered by core
+concacaf	tdp	2026-27	9	16	0	unresolved or covered by core
+concacaf	tri1	2025-26		12	0	unresolved or covered by core
+concacaf	tri1	2026-27		13	0	unresolved or covered by core
+concacaf	tri2	2025-26	1	10	0	unresolved or covered by core
+concacaf	tri2	2025-26	2	10	0	unresolved or covered by core
+concacaf	us_open	2026		79	0	unresolved or covered by core
+concacaf	usl_1	2026		17	0	unresolved or covered by core
+concacaf	usl_c	2026	East	13	0	unresolved or covered by core
+concacaf	usl_c	2026	West	12	0	unresolved or covered by core
+concacaf	usl_cup	2026	1	6	0	unresolved or covered by core
+concacaf	usl_cup	2026	2	6	0	unresolved or covered by core
+concacaf	usl_cup	2026	3	6	0	unresolved or covered by core
+concacaf	usl_cup	2026	4	7	0	unresolved or covered by core
+concacaf	usl_cup	2026	5	6	0	unresolved or covered by core
+concacaf	usl_cup	2026	6	6	0	unresolved or covered by core
+concacaf	usl_cup	2026	7	5	0	unresolved or covered by core
+conmebol	arg_lpf	2026	A	15	0	unresolved or covered by core
+conmebol	arg_lpf	2026	B	15	0	unresolved or covered by core
+conmebol	bra_seriea	2026		20	0	unresolved or covered by core
+conmebol	conmebol_arg2	2026	A	18	0	unresolved or covered by core
+conmebol	conmebol_arg2	2026	B	18	0	unresolved or covered by core
+conmebol	conmebol_arg3f	2026	1	10	0	unresolved or covered by core
+conmebol	conmebol_arg3f	2026	2	9	0	unresolved or covered by core
+conmebol	conmebol_arg3f	2026	3	9	0	unresolved or covered by core
+conmebol	conmebol_arg3f	2026	4	9	0	unresolved or covered by core
+conmebol	conmebol_arg3m	2026		22	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 1	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 10	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 11	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 12	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 13	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 14	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 2	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 3	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 4	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 5	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 6	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 7	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 8	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Norte / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 1	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 2	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 4	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 5	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 6	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Bonaerense Pampeana Sur / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 1	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 10	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 11	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 12	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 13	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 14	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 15	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 16	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 17	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 2	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 4	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 5	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 6	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Centro / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 1	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 10	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 2	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 4	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 5	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 6	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Cuyo / 9	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 1	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 10	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 2	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 3	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 4	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 5	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 6	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Norte / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 1	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 10	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 2	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 4	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 5	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 6	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Litoral Sur / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 1	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 10	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 2	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 4	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 5	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 6	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 7	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Norte / 9	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 1	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 10	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 11	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 2	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 3	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 4	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 5	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 6	3	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 7	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 8	4	0	unresolved or covered by core
+conmebol	conmebol_arg4f	2025-26	Región Patagónica / 9	4	0	unresolved or covered by core
+conmebol	conmebol_arg4m	2026	A	14	0	unresolved or covered by core
+conmebol	conmebol_arg4m	2026	B	14	0	unresolved or covered by core
+conmebol	conmebol_bol1	2026		16	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026		45	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	A	4	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	B	4	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	C	4	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	D	4	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	E	4	0	unresolved or covered by core
+conmebol	conmebol_bol2	2026	F	4	0	unresolved or covered by core
+conmebol	conmebol_bra2	2026		20	0	unresolved or covered by core
+conmebol	conmebol_bra3	2026		20	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A1	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A10	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A11	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A12	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A13	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A14	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A15	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A16	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A2	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A3	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A4	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A5	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A6	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A7	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A8	6	0	unresolved or covered by core
+conmebol	conmebol_bra4	2026	A9	6	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ac	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_al	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_am	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ap	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ba	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ce	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_df	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_es	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_go	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ma	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_mg	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ms	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_mt	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_pa	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_pb	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_pe	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_pi	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_pr	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_rj	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_rn	2026		8	0	unresolved or covered by core
+conmebol	conmebol_bra_state_ro	2026		7	0	unresolved or covered by core
+conmebol	conmebol_bra_state_rr	2026		9	0	unresolved or covered by core
+conmebol	conmebol_bra_state_rs	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_sc	2026		12	0	unresolved or covered by core
+conmebol	conmebol_bra_state_se	2026		10	0	unresolved or covered by core
+conmebol	conmebol_bra_state_sp	2026		16	0	unresolved or covered by core
+conmebol	conmebol_bra_state_to	2026		8	0	unresolved or covered by core
+conmebol	conmebol_chi1	2026		16	1	expansion ledger only
+conmebol	conmebol_chi2	2026		16	0	unresolved or covered by core
+conmebol	conmebol_chi3	2026	Norte	7	0	unresolved or covered by core
+conmebol	conmebol_chi3	2026	Sur	7	0	unresolved or covered by core
+conmebol	conmebol_col1	2026		20	0	unresolved or covered by core
+conmebol	conmebol_col2	2026		16	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 17	5	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 18	6	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 19	6	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 20	9	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 21	6	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 22	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 23	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Caribe Grupo 24	7	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 1	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 10	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 11	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 12	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 13	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 14	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 15	7	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 16	11	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 2	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 3	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 4	7	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 5	6	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 6	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 7	9	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 8	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Centro Grupo 9	11	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Santanderes Grupo 25	10	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Santanderes Grupo 26	8	0	unresolved or covered by core
+conmebol	conmebol_col3	2026	Zona Santanderes Grupo 27	7	0	unresolved or covered by core
+conmebol	conmebol_ecu1	2026		16	0	unresolved or covered by core
+conmebol	conmebol_ecu2	2026		12	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	A	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	B	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	C	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	D	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	E	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	F	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	G	6	0	unresolved or covered by core
+conmebol	conmebol_ecu3	2026	H	6	0	unresolved or covered by core
+conmebol	conmebol_par1	2026		12	0	unresolved or covered by core
+conmebol	conmebol_par2	2026		16	0	unresolved or covered by core
+conmebol	conmebol_par3f	2026	A	4	0	unresolved or covered by core
+conmebol	conmebol_par3f	2026	B	4	0	unresolved or covered by core
+conmebol	conmebol_par3f	2026	C	3	0	unresolved or covered by core
+conmebol	conmebol_par3f	2026	D	3	0	unresolved or covered by core
+conmebol	conmebol_par3m	2026		17	0	unresolved or covered by core
+conmebol	conmebol_per1	2026		18	1	expansion ledger only
+conmebol	conmebol_per2	2026	1	9	0	unresolved or covered by core
+conmebol	conmebol_per2	2026	2	9	0	unresolved or covered by core
+conmebol	conmebol_per3	2026	1	9	0	unresolved or covered by core
+conmebol	conmebol_per3	2026	2	10	0	unresolved or covered by core
+conmebol	conmebol_per3	2026	3	9	0	unresolved or covered by core
+conmebol	conmebol_per3	2026	4	9	0	unresolved or covered by core
+conmebol	conmebol_uru1	2026		16	1	expansion ledger only
+conmebol	conmebol_uru2	2026	A	7	0	unresolved or covered by core
+conmebol	conmebol_uru2	2026	B	7	0	unresolved or covered by core
+conmebol	conmebol_uru3	2026	A	10	0	unresolved or covered by core
+conmebol	conmebol_uru3	2026	B	10	0	unresolved or covered by core
+conmebol	conmebol_uru3	2026	C	9	0	unresolved or covered by core
+conmebol	conmebol_ven1	2026		14	0	unresolved or covered by core
+conmebol	conmebol_ven2	2026	Grupo Centro Occidental	9	0	unresolved or covered by core
+conmebol	conmebol_ven2	2026	Grupo Oriental	8	0	unresolved or covered by core
+conmebol	conmebol_ven3	2026		5	0	unresolved or covered by core
+ofc	asa_ffas	2025		11	0	unresolved or covered by core
+ofc	aus_aleague_men	2025/26		2	0	unresolved or covered by core
+ofc	aus_aleague_men	2026/27		2	0	unresolved or covered by core
+ofc	cok_rarotonga	2025		6	0	unresolved or covered by core
+ofc	cok_rarotonga	2026		6	0	unresolved or covered by core
+ofc	fij_bog	2026		8	0	unresolved or covered by core
+ofc	fij_fact	2026		8	0	unresolved or covered by core
+ofc	fij_idc_super	2026		8	0	unresolved or covered by core
+ofc	fij_premier	2025		10	0	unresolved or covered by core
+ofc	fij_premier	2026		10	0	unresolved or covered by core
+ofc	fij_senior_final	2026		2	0	unresolved or covered by core
+ofc	fij_vanua	2026		6	0	unresolved or covered by core
+ofc	fij_viti	2026		4	0	unresolved or covered by core
+ofc	ncl_cup	2026		4	0	unresolved or covered by core
+ofc	ncl_interiles	2026		3	0	unresolved or covered by core
+ofc	ncl_lifou	2026		7	0	unresolved or covered by core
+ofc	ncl_mare	2026		5	0	unresolved or covered by core
+ofc	ncl_nord	2026		9	0	unresolved or covered by core
+ofc	ncl_ouvea	2026		5	0	unresolved or covered by core
+ofc	ncl_sud	2026		10	0	unresolved or covered by core
+ofc	ncl_super	2025		10	0	unresolved or covered by core
+ofc	ncl_super	2026		10	1	expansion ledger only
+ofc	nzl_central	2025		10	0	unresolved or covered by core
+ofc	nzl_central	2026		10	0	unresolved or covered by core
+ofc	nzl_championship	2025		11	0	unresolved or covered by core
+ofc	nzl_championship	2026		11	0	unresolved or covered by core
+ofc	nzl_cl2	2026		10	0	unresolved or covered by core
+ofc	nzl_cpl	2026		10	0	unresolved or covered by core
+ofc	nzl_national	2027		12	0	unresolved or covered by core
+ofc	nzl_nelson	2026		6	0	unresolved or covered by core
+ofc	nzl_northern	2025		12	0	unresolved or covered by core
+ofc	nzl_northern	2026		12	0	unresolved or covered by core
+ofc	nzl_nrfl	2026		12	0	unresolved or covered by core
+ofc	nzl_southern	2025		10	0	unresolved or covered by core
+ofc	nzl_southern	2026		10	0	unresolved or covered by core
+ofc	nzl_spl	2026		9	0	unresolved or covered by core
+ofc	ofc_cl	2025		3	0	unresolved or covered by core
+ofc	ofc_cl	2026		4	0	unresolved or covered by core
+ofc	ofc_cl	2027		11	0	unresolved or covered by core
+ofc	ofc_pro	2027		8	0	unresolved or covered by core
+ofc	png_ncc	2026		12	0	unresolved or covered by core
+ofc	png_psl	2025		11	0	unresolved or covered by core
+ofc	png_psl	2026		12	0	unresolved or covered by core
+ofc	sam_upolu	2026		10	0	unresolved or covered by core
+ofc	sol_s	2025		12	0	unresolved or covered by core
+ofc	sol_s	2026		10	0	unresolved or covered by core
+ofc	tah_l1	2025/26		10	0	unresolved or covered by core
+ofc	tah_l1	2026/27		15	0	unresolved or covered by core
+ofc	tah_l2	2025/26		5	0	unresolved or covered by core
+ofc	tah_moorea	2025/26		8	0	unresolved or covered by core
+ofc	tah_moorea	2026/27		8	0	unresolved or covered by core
+ofc	tga_major	2026		8	0	unresolved or covered by core
+ofc	van_pv_premier	2025/26		6	0	unresolved or covered by core
+ofc	van_pv_super	2025/26		6	0	unresolved or covered by core
+ofc	van_vff_cl	2025		7	0	unresolved or covered by core
+ofc	van_vff_cl	2026		8	0	unresolved or covered by core
+uefa-east	BIH.1	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BIH.1	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BIH.2.fbih	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BIH.2.fbih	2026-07-01		16	0	unresolved or covered by core
+uefa-east	BIH.2.rs	2026-01-01		13	0	unresolved or covered by core
+uefa-east	BIH.2.rs	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-centar	2026-01-01		16	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-centar	2026-07-01		16	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-jug	2026-01-01		15	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-jug	2026-07-01		13	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-sjever	2026-01-01		16	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-sjever	2026-07-01		16	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-zapad	2026-01-01		13	0	unresolved or covered by core
+uefa-east	BIH.3.fbih-zapad	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BIH.3.rs-istok	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BIH.3.rs-istok	2026-07-01		16	0	unresolved or covered by core
+uefa-east	BIH.3.rs-zapad	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BIH.3.rs-zapad	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BIH.4.rs-centar	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BIH.4.rs-centar	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BIH.4.rs-istok	2026-01-01		13	0	unresolved or covered by core
+uefa-east	BIH.4.rs-istok	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BIH.4.rs-zapad	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BIH.4.rs-zapad	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BUL.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	BUL.1	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BUL.2	2026-01-01		17	0	unresolved or covered by core
+uefa-east	BUL.2	2026-07-01		18	0	unresolved or covered by core
+uefa-east	BUL.3.ne	2026-01-01		17	0	unresolved or covered by core
+uefa-east	BUL.3.ne	2026-07-01		17	0	unresolved or covered by core
+uefa-east	BUL.3.nw	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.3.nw	2026-07-01		13	0	unresolved or covered by core
+uefa-east	BUL.3.se	2026-01-01		19	0	unresolved or covered by core
+uefa-east	BUL.3.se	2026-07-01		18	0	unresolved or covered by core
+uefa-east	BUL.3.sw	2026-01-01		18	0	unresolved or covered by core
+uefa-east	BUL.3.sw	2026-07-01		18	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20first%20phase%2Fseverna%20podgrupa	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20first%20phase%2Fseverna%20podgrupa	2026-07-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20first%20phase%2Fyuzhna%20podgrupa	2026-01-01		7	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20first%20phase%2Fyuzhna%20podgrupa	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20podgrupa%20%22mesta%22	2026-01-01		14	0	unresolved or covered by core
+uefa-east	BUL.4.blagoevgrad%20podgrupa%20%22mesta%22	2026-07-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.burgas	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.burgas	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.dobrich	2026-01-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.dobrich	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.gabrovo	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.gabrovo	2026-07-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.haskovo	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.haskovo	2026-07-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.kardzhali-smolyan	2026-01-01		7	0	unresolved or covered by core
+uefa-east	BUL.4.kyustendil%20podgrupa%20%22osogovo%22	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.kyustendil%20podgrupa%20%22osogovo%22	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.kyustendil%20podgrupa%20%22rila%22	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.kyustendil%20podgrupa%20%22rila%22	2026-07-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.montana	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.montana	2026-07-01		7	0	unresolved or covered by core
+uefa-east	BUL.4.pazardzhik%20parva%20grupa	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.pazardzhik%20parva%20grupa	2026-07-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.pazardzhik%20vtora%20grupa	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.pazardzhik%20vtora%20grupa	2026-07-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.pernik%20first%20group	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.pernik%20first%20group	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.pernik%20second%20group	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.pernik%20second%20group	2026-07-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.pleven	2026-01-01		13	0	unresolved or covered by core
+uefa-east	BUL.4.pleven	2026-07-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.plovdiv%20parva%20grupa	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.plovdiv%20vtora%20grupa	2026-01-01		7	0	unresolved or covered by core
+uefa-east	BUL.4.plovdiv	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.razgrad	2026-01-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.razgrad	2026-07-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.ruse	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.ruse	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20%D1%82sentralna%20podgrupa	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20%D1%82sentralna%20podgrupa	2026-07-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20severna%20podgrupa	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20severna%20podgrupa	2026-07-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20yuzhna%20podgrupa	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.shumen%20yuzhna%20podgrupa	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.silistra%20iztochna%20podgrupa	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.silistra%20iztochna%20podgrupa	2026-07-01		5	0	unresolved or covered by core
+uefa-east	BUL.4.silistra%20zapadna%20podgrupa	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.silistra%20zapadna%20podgrupa	2026-07-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.sliven	2026-01-01		13	0	unresolved or covered by core
+uefa-east	BUL.4.sliven	2026-07-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.sofia%20east	2026-01-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.sofia%20east	2026-07-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.sofia%20west	2026-01-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.sofia%20west	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.stara-zagora	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.stara-zagora	2026-07-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.targovishte	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.targovishte	2026-07-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.varna	2026-01-01		8	0	unresolved or covered by core
+uefa-east	BUL.4.varna	2026-07-01		14	0	unresolved or covered by core
+uefa-east	BUL.4.veliko-tarnovo	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.veliko-tarnovo	2026-07-01		9	0	unresolved or covered by core
+uefa-east	BUL.4.vidin	2026-01-01		11	0	unresolved or covered by core
+uefa-east	BUL.4.vidin	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.vratsa	2026-01-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.vratsa	2026-07-01		10	0	unresolved or covered by core
+uefa-east	BUL.4.yambol	2026-01-01		12	0	unresolved or covered by core
+uefa-east	BUL.4.yambol	2026-07-01		12	0	unresolved or covered by core
+uefa-east	CRO.1	2026-01-01		10	0	unresolved or covered by core
+uefa-east	CRO.1	2026-07-01		10	0	unresolved or covered by core
+uefa-east	CRO.2	2026-01-01		12	0	unresolved or covered by core
+uefa-east	CRO.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.3	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.3	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.centar	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.centar	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.istok	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.istok	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.jug	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.jug	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.sjever	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.sjever	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.zapad	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CRO.4.zapad	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.3.a	2026-01-01		17	0	unresolved or covered by core
+uefa-east	CZE.3.a	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.3.b	2026-01-01		17	0	unresolved or covered by core
+uefa-east	CZE.3.b	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.3.msfl	2026-01-01		18	0	unresolved or covered by core
+uefa-east	CZE.3.msfl	2026-07-01		18	0	unresolved or covered by core
+uefa-east	CZE.4.a	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.a	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.b	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.b	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.c	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.c	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.d	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.d	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.e	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.e	2026-07-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.f	2026-01-01		16	0	unresolved or covered by core
+uefa-east	CZE.4.f	2026-07-01		16	0	unresolved or covered by core
+uefa-east	DEN.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	DEN.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	DEN.2	2026-01-01		12	0	unresolved or covered by core
+uefa-east	DEN.2	2026-07-01		12	0	unresolved or covered by core
+uefa-east	DEN.3	2026-01-01		12	0	unresolved or covered by core
+uefa-east	DEN.3	2026-07-01		12	0	unresolved or covered by core
+uefa-east	DEN.4	2026-01-01		12	0	unresolved or covered by core
+uefa-east	DEN.4	2026-07-01		12	0	unresolved or covered by core
+uefa-east	DEN.5.1	2026-01-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.1	2026-07-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.2	2026-01-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.2	2026-07-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.3	2026-01-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.3	2026-07-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.4	2026-01-01		10	0	unresolved or covered by core
+uefa-east	DEN.5.4	2026-07-01		10	0	unresolved or covered by core
+uefa-east	DEN.6.fyn	2026-01-01		14	0	unresolved or covered by core
+uefa-east	DEN.6.fyn	2026-07-01		14	0	unresolved or covered by core
+uefa-east	DEN.6.jylland%201	2026-01-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.jylland%201	2026-07-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.jylland%202	2026-01-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.jylland%202	2026-07-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.k%C3%B8benhavn	2026-01-01		14	0	unresolved or covered by core
+uefa-east	DEN.6.k%C3%B8benhavn	2026-07-01		14	0	unresolved or covered by core
+uefa-east	DEN.6.sj%C3%A6lland%201	2026-07-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.sj%C3%A6lland%202	2026-07-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.sj%C3%A6lland%20promotion	2026-01-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.sj%C3%A6lland%20relegation%201	2026-01-01		8	0	unresolved or covered by core
+uefa-east	DEN.6.sj%C3%A6lland%20relegation%202	2026-01-01		8	0	unresolved or covered by core
+uefa-east	GRE.1	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.1	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.2.a	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.2.b	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.3.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.1	2026-07-01		10	0	unresolved or covered by core
+uefa-east	GRE.3.10	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.2	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.2	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.3.3	2026-01-01		13	0	unresolved or covered by core
+uefa-east	GRE.3.3	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.3.4	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.4	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.3.5	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.5	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.3.6	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.6	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.7	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.8	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.3.9	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.4.achaias%201	2026-07-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.achaias%202	2026-07-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.anatolikis-attikis%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.anatolikis-attikis%201	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.argolidas%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.argolidas%201	2026-07-01		15	0	unresolved or covered by core
+uefa-east	GRE.4.arkadias%201	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.arkadias%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.artas%201	2026-01-01		8	0	unresolved or covered by core
+uefa-east	GRE.4.artas%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.athinon%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.athinon%201	2026-07-01		17	0	unresolved or covered by core
+uefa-east	GRE.4.athinon%202	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.athinon%202	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.chalkidikis%201	2026-01-01		11	0	unresolved or covered by core
+uefa-east	GRE.4.chalkidikis%201	2026-07-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.chanion%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.chanion%201	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.chiou%201	2026-01-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.chiou%201	2026-07-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.dodekanisou%201	2026-01-01		15	0	unresolved or covered by core
+uefa-east	GRE.4.dodekanisou%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.dramas%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.dytikis-attikis%201	2026-01-01		15	0	unresolved or covered by core
+uefa-east	GRE.4.dytikis-attikis%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.evoias%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.evoias%201	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.evrou%201	2026-01-01		6	0	unresolved or covered by core
+uefa-east	GRE.4.evrou%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.evrou%203	2026-01-01		6	0	unresolved or covered by core
+uefa-east	GRE.4.florinas%201	2026-01-01		11	0	unresolved or covered by core
+uefa-east	GRE.4.florinas%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.fokidas%201	2026-01-01		8	0	unresolved or covered by core
+uefa-east	GRE.4.fthiotidas%201	2026-01-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.fthiotidas%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.ileias%201	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.ileias%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.imathias%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.ipeirou%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.ipeirou%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.irakleiou%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.karditsas%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.karditsas%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.kastorias%201	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.kastorias%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.kavalas%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.kavalas%201	2026-07-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.kefallinias-ithakis%201	2026-01-01		10	0	unresolved or covered by core
+uefa-east	GRE.4.kerkyras%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.kilkis%201	2026-07-01		8	0	unresolved or covered by core
+uefa-east	GRE.4.korinthias%201	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.kozanis%201	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.4.kykladon%201	2026-01-01		4	0	unresolved or covered by core
+uefa-east	GRE.4.kykladon%201	2026-07-01		7	0	unresolved or covered by core
+uefa-east	GRE.4.kykladon%202	2026-01-01		6	0	unresolved or covered by core
+uefa-east	GRE.4.kykladon%202	2026-07-01		6	0	unresolved or covered by core
+uefa-east	GRE.4.kykladon%203	2026-01-01		5	0	unresolved or covered by core
+uefa-east	GRE.4.lakonias%201	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.lakonias%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.larisas%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.larisas%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.lasithiou%201	2026-01-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.lesvou%201	2026-07-01		8	0	unresolved or covered by core
+uefa-east	GRE.4.lesvou%202	2026-07-01		8	0	unresolved or covered by core
+uefa-east	GRE.4.makedonias%201	2026-07-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.messinias%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.peiraia%201	2026-01-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.peiraia%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.peiraia%202	2026-01-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.peiraia%202	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.pellas%201	2026-07-01		11	0	unresolved or covered by core
+uefa-east	GRE.4.pierias%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.prevezas-lefkadas%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.rethymnou%201	2026-01-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.rethymnou%201	2026-07-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.samou%201	2026-01-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.samou%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	GRE.4.serron%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.thesprotias%201	2026-07-01		6	0	unresolved or covered by core
+uefa-east	GRE.4.thessalias%201	2026-07-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.trikalon%201	2026-01-01		16	0	unresolved or covered by core
+uefa-east	GRE.4.trikalon%201	2026-07-01		13	0	unresolved or covered by core
+uefa-east	GRE.4.voiotias%201	2026-01-01		14	0	unresolved or covered by core
+uefa-east	GRE.4.voiotias%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	GRE.4.xanthis%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	HUN.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	HUN.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	HUN.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.ne	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.ne	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.nw	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.nw	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.se	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.se	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.sw	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.3.sw	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.4.b%C3%A9k%C3%A9s	2026-07-01		11	0	unresolved or covered by core
+uefa-east	HUN.4.baranya	2026-01-01		10	0	unresolved or covered by core
+uefa-east	HUN.4.borsod	2026-01-01		16	0	unresolved or covered by core
+uefa-east	HUN.4.csongr%C3%A1d	2026-07-01		12	0	unresolved or covered by core
+uefa-east	HUN.4.fej%C3%A9r	2026-01-01		15	0	unresolved or covered by core
+uefa-east	HUN.4.fej%C3%A9r	2026-07-01		12	0	unresolved or covered by core
+uefa-east	HUN.4.gy%C5%91r-moson-sopron	2026-01-01		14	0	unresolved or covered by core
+uefa-east	HUN.4.gy%C5%91r-moson-sopron	2026-07-01		14	0	unresolved or covered by core
+uefa-east	HUN.4.szabolcs	2026-01-01		15	0	unresolved or covered by core
+uefa-east	HUN.4.szabolcs	2026-07-01		16	0	unresolved or covered by core
+uefa-east	HUN.4.tolna	2026-01-01		7	0	unresolved or covered by core
+uefa-east	HUN.4.veszpr%C3%A9m	2026-01-01		13	0	unresolved or covered by core
+uefa-east	HUN.4.veszpr%C3%A9m	2026-07-01		14	0	unresolved or covered by core
+uefa-east	HUN.4.zala	2026-01-01		14	0	unresolved or covered by core
+uefa-east	HUN.4.zala	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ISL.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ISL.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ISL.2	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ISL.2	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ISL.3	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ISL.3	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ISL.4	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ISL.4	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	NOR.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	NOR.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	NOR.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	NOR.3.1	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.3.1	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.3.2	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.3.2	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.1	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.1	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.2	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.2	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.3	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.3	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.4	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.4	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.5	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.5	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.6	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.4.6	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.%C3%B8stfold	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.%C3%B8stfold	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.agder	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.agder	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.akershus	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.akershus	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.buskerud	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.buskerud	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.finnmark	2026-01-01		9	0	unresolved or covered by core
+uefa-east	NOR.5.finnmark	2026-07-01		9	0	unresolved or covered by core
+uefa-east	NOR.5.h%C3%A5logaland	2026-01-01		9	0	unresolved or covered by core
+uefa-east	NOR.5.h%C3%A5logaland	2026-07-01		9	0	unresolved or covered by core
+uefa-east	NOR.5.hordaland%201	2026-01-01		11	0	unresolved or covered by core
+uefa-east	NOR.5.hordaland%201	2026-07-01		11	0	unresolved or covered by core
+uefa-east	NOR.5.hordaland%202	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.hordaland%202	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.indre%20%C3%B8stland	2026-01-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.indre%20%C3%B8stland	2026-07-01		14	0	unresolved or covered by core
+uefa-east	NOR.5.nordland	2026-01-01		10	0	unresolved or covered by core
+uefa-east	NOR.5.nordland	2026-07-01		10	0	unresolved or covered by core
+uefa-east	NOR.5.nordm%C3%B8re%20og%20romsdal	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.nordm%C3%B8re%20og%20romsdal	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.oslo%201	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.oslo%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.oslo%202	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.oslo%202	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.rogaland%201	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.rogaland%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.rogaland%202	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.rogaland%202	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.sogn%20og%20fjordane	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.sogn%20og%20fjordane	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.sunnm%C3%B8re	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.sunnm%C3%B8re	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.telemark	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.telemark	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.tr%C3%B8ndelag%201	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.tr%C3%B8ndelag%201	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.tr%C3%B8ndelag%202	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.tr%C3%B8ndelag%202	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.troms	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.troms	2026-07-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.vestfold	2026-01-01		12	0	unresolved or covered by core
+uefa-east	NOR.5.vestfold	2026-07-01		12	0	unresolved or covered by core
+uefa-east	POL.1	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.1	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.2	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.2	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.3	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.3	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.4.1	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.4.1	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.4.2	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.4.2	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.4.3	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.4.3	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.4.4	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.4.4	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.dolnoslaska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.dolnoslaska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.kujawsko-pomorska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.kujawsko-pomorska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.lodzka	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.lodzka	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.lubelska	2026-01-01		16	0	unresolved or covered by core
+uefa-east	POL.5.lubelska	2026-07-01		16	0	unresolved or covered by core
+uefa-east	POL.5.lubuska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.lubuska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.malopolska	2026-01-01		19	0	unresolved or covered by core
+uefa-east	POL.5.malopolska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.mazowiecka	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.mazowiecka	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.opolska	2026-01-01		14	0	unresolved or covered by core
+uefa-east	POL.5.opolska	2026-07-01		14	0	unresolved or covered by core
+uefa-east	POL.5.podkarpacka	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.podkarpacka	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.podlaska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.podlaska	2026-07-01		16	0	unresolved or covered by core
+uefa-east	POL.5.pomorska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.pomorska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.slaska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.slaska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.swietokrzyska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.swietokrzyska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.warminsko-mazurska	2026-01-01		16	0	unresolved or covered by core
+uefa-east	POL.5.warminsko-mazurska	2026-07-01		16	0	unresolved or covered by core
+uefa-east	POL.5.wielkopolska	2026-01-01		18	0	unresolved or covered by core
+uefa-east	POL.5.wielkopolska	2026-07-01		18	0	unresolved or covered by core
+uefa-east	POL.5.zachodniopomorska	2026-01-01		17	0	unresolved or covered by core
+uefa-east	POL.5.zachodniopomorska	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.2	2026-01-01		22	0	unresolved or covered by core
+uefa-east	ROU.2	2026-07-01		22	0	unresolved or covered by core
+uefa-east	ROU.3.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.2	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.2	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.3	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.3	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.4	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.4	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.5	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.5	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.6	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.6	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.7	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.7	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.8	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.3.8	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.alba	2026-01-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.alba	2026-07-01		10	0	unresolved or covered by core
+uefa-east	ROU.4.arad	2026-01-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.arad	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.arge%C8%99	2026-01-01		10	0	unresolved or covered by core
+uefa-east	ROU.4.arge%C8%99	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.bac%C4%83u	2026-01-01		22	0	unresolved or covered by core
+uefa-east	ROU.4.bac%C4%83u	2026-07-01		22	0	unresolved or covered by core
+uefa-east	ROU.4.bihor	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.bihor	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.bistri%C8%9Ba-n%C4%83s%C4%83ud	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.bistri%C8%9Ba-n%C4%83s%C4%83ud	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.boto%C8%99ani	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.boto%C8%99ani	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.br%C4%83ila	2026-01-01		9	0	unresolved or covered by core
+uefa-east	ROU.4.br%C4%83ila	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.bra%C8%99ov	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.bra%C8%99ov	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.bucharest	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.bucharest	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.buz%C4%83u	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.buz%C4%83u	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.c%C4%83l%C4%83ra%C8%99i	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.c%C4%83l%C4%83ra%C8%99i	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.cara%C8%99-severin	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.cara%C8%99-severin	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.cluj	2026-01-01		9	0	unresolved or covered by core
+uefa-east	ROU.4.cluj	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.constan%C8%9Ba	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.constan%C8%9Ba	2026-07-01		15	0	unresolved or covered by core
+uefa-east	ROU.4.covasna	2026-01-01		15	0	unresolved or covered by core
+uefa-east	ROU.4.covasna	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.d%C3%A2mbovi%C8%9Ba	2026-01-01		15	0	unresolved or covered by core
+uefa-east	ROU.4.d%C3%A2mbovi%C8%9Ba	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.dolj	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.dolj	2026-07-01		15	0	unresolved or covered by core
+uefa-east	ROU.4.gala%C8%9Bi	2026-01-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.gala%C8%9Bi	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.giurgiu%20north	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.giurgiu%20north	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.giurgiu%20south	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.giurgiu%20south	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.gorj	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.gorj	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.harghita	2026-01-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.harghita	2026-07-01		9	0	unresolved or covered by core
+uefa-east	ROU.4.hunedoara	2026-01-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.hunedoara	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.ia%C8%99i	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.ia%C8%99i	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.ialomi%C8%9Ba	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.ialomi%C8%9Ba	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.ilfov	2026-01-01		9	0	unresolved or covered by core
+uefa-east	ROU.4.ilfov	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.maramure%C8%99	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.maramure%C8%99	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.mehedin%C8%9Bi	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.mehedin%C8%9Bi	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.mure%C8%99	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.mure%C8%99	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.neam%C8%9B	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.neam%C8%9B	2026-07-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.olt	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.olt	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.prahova	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.prahova	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.s%C4%83laj	2026-01-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.s%C4%83laj	2026-07-01		11	0	unresolved or covered by core
+uefa-east	ROU.4.satu%20mare	2026-01-01		8	0	unresolved or covered by core
+uefa-east	ROU.4.satu%20mare	2026-07-01		8	0	unresolved or covered by core
+uefa-east	ROU.4.sibiu	2026-01-01		10	0	unresolved or covered by core
+uefa-east	ROU.4.sibiu	2026-07-01		8	0	unresolved or covered by core
+uefa-east	ROU.4.suceava	2026-01-01		13	0	unresolved or covered by core
+uefa-east	ROU.4.suceava	2026-07-01		14	0	unresolved or covered by core
+uefa-east	ROU.4.teleorman	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.teleorman	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.timi%C8%99	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.timi%C8%99	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.tulcea	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.tulcea	2026-07-01		9	0	unresolved or covered by core
+uefa-east	ROU.4.v%C3%A2lcea	2026-01-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.v%C3%A2lcea	2026-07-01		16	0	unresolved or covered by core
+uefa-east	ROU.4.vaslui	2026-01-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.vaslui	2026-07-01		12	0	unresolved or covered by core
+uefa-east	ROU.4.vrancea	2026-01-01		14	0	unresolved or covered by core
+uefa-east	RUS.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	RUS.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	RUS.2	2026-01-01		18	0	unresolved or covered by core
+uefa-east	RUS.2	2026-07-01		18	0	unresolved or covered by core
+uefa-east	RUS.3.gold	2026-01-01		10	0	unresolved or covered by core
+uefa-east	RUS.3.gold	2026-07-01		10	0	unresolved or covered by core
+uefa-east	RUS.3.silver	2026-01-01		10	0	unresolved or covered by core
+uefa-east	RUS.3.silver	2026-07-01		7	0	unresolved or covered by core
+uefa-east	RUS.4.1	2026-01-01		15	0	unresolved or covered by core
+uefa-east	RUS.4.1	2026-07-01		15	0	unresolved or covered by core
+uefa-east	RUS.4.2	2026-01-01		15	0	unresolved or covered by core
+uefa-east	RUS.4.2	2026-07-01		15	0	unresolved or covered by core
+uefa-east	RUS.4.3	2026-01-01		16	0	unresolved or covered by core
+uefa-east	RUS.4.3	2026-07-01		16	0	unresolved or covered by core
+uefa-east	RUS.4.4	2026-01-01		12	0	unresolved or covered by core
+uefa-east	RUS.4.4	2026-07-01		12	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE	2026-01-01		8	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE	2026-07-01		8	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0	2026-01-01		12	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BC%D0%BE%D1%81%D0%BA%D0%B2%D0%B0	2026-07-01		12	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C	2026-01-01		14	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C	2026-07-01		14	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BF%D1%80%D0%B8%D0%B2%D0%BE%D0%BB%D0%B6%D1%8C%D0%B5	2026-01-01		12	0	unresolved or covered by core
+uefa-east	RUS.5.%D0%BF%D1%80%D0%B8%D0%B2%D0%BE%D0%BB%D0%B6%D1%8C%D0%B5	2026-07-01		12	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B0%D0%BD%D0%BA%D1%82-%D0%BF%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3	2026-01-01		10	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B0%D0%BD%D0%BA%D1%82-%D0%BF%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3	2026-07-01		10	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B5%D0%B2%D0%B5%D1%80%D0%BE-%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4	2026-01-01		3	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B5%D0%B2%D0%B5%D1%80%D0%BE-%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4	2026-07-01		3	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%8C	2026-01-01		11	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%8C	2026-07-01		11	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%83%D1%80%D0%B0%D0%BB%20%D0%B8%20%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%8C	2026-01-01		11	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%83%D1%80%D0%B0%D0%BB%20%D0%B8%20%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%8C	2026-07-01		11	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%86%D0%B5%D0%BD%D1%82%D1%80%201	2026-01-01		9	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%86%D0%B5%D0%BD%D1%82%D1%80%201	2026-07-01		9	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%86%D0%B5%D0%BD%D1%82%D1%80%202	2026-01-01		10	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%86%D0%B5%D0%BD%D1%82%D1%80%202	2026-07-01		10	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%8E%D1%84%D0%BE%2F%D1%81%D0%BA%D1%84%D0%BE	2026-01-01		11	0	unresolved or covered by core
+uefa-east	RUS.5.%D1%8E%D1%84%D0%BE%2F%D1%81%D0%BA%D1%84%D0%BE	2026-07-01		11	0	unresolved or covered by core
+uefa-east	SRB.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.1	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-beograd	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-beograd	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-istok	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-istok	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-vojvodina	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-vojvodina	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-zapad	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.3.srpska-liga-zapad	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SRB.4.beogradska-zona	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SRB.4.beogradska-zona	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-istok	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-istok	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-jug	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-jug	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-sever	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SRB.4.vojvodjanska-liga-sever	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SRB.4.zona-centar	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-centar	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-drina	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-drina	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-dunav	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-dunav	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-istok	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-istok	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-jug	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-jug	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-morava	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-morava	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-zapad	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SRB.4.zona-zapad	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SVK.1	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SVK.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SVK.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SVK.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SVK.3.stred	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SVK.3.stred	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SVK.3.vychod	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SVK.3.vychod	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SVK.3.zapad	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SVK.3.zapad	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SVK.4.bfz	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SVK.4.bfz	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SVK.4.ssfz	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SVK.4.ssfz	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SVK.4.vsfz	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SVK.4.vsfz	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SVK.4.zsfz	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SVK.4.zsfz	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SWE.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SWE.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SWE.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SWE.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SWE.3.norra	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SWE.3.norra	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SWE.3.sodra	2026-01-01		16	0	unresolved or covered by core
+uefa-east	SWE.3.sodra	2026-07-01		16	0	unresolved or covered by core
+uefa-east	SWE.4.norra%20g%C3%B6taland	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.norra%20g%C3%B6taland	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.norra%20svealand	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.norra%20svealand	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.norrland	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.norrland	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.s%C3%B6dra%20g%C3%B6taland	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.s%C3%B6dra%20g%C3%B6taland	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.s%C3%B6dra%20svealand	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.s%C3%B6dra%20svealand	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.v%C3%A4stra%20g%C3%B6taland	2026-01-01		14	0	unresolved or covered by core
+uefa-east	SWE.4.v%C3%A4stra%20g%C3%B6taland	2026-07-01		14	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20norrland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20norrland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20svealand	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.mellersta%20svealand	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.nord%C3%B6stra%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.nord%C3%B6stra%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.nordv%C3%A4stra%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.nordv%C3%A4stra%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.norra%20norrland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.norra%20norrland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.norra%20svealand	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.norra%20svealand	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20norrland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20norrland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20svealand	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.s%C3%B6dra%20svealand	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.syd%C3%B6stra%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.syd%C3%B6stra%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.sydv%C3%A4stra%20g%C3%B6taland	2026-01-01		12	0	unresolved or covered by core
+uefa-east	SWE.5.sydv%C3%A4stra%20g%C3%B6taland	2026-07-01		12	0	unresolved or covered by core
+uefa-east	TUR.1	2026-01-01		18	0	unresolved or covered by core
+uefa-east	TUR.1	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.2	2026-01-01		20	0	unresolved or covered by core
+uefa-east	TUR.2	2026-07-01		20	0	unresolved or covered by core
+uefa-east	TUR.3.red	2026-01-01		18	0	unresolved or covered by core
+uefa-east	TUR.3.red	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.3.white	2026-01-01		19	0	unresolved or covered by core
+uefa-east	TUR.3.white	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.4.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	TUR.4.1	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.4.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	TUR.4.2	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.4.3	2026-01-01		16	0	unresolved or covered by core
+uefa-east	TUR.4.3	2026-07-01		18	0	unresolved or covered by core
+uefa-east	TUR.4.4	2026-01-01		16	0	unresolved or covered by core
+uefa-east	TUR.5.1	2026-01-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.1	2026-07-01		12	0	unresolved or covered by core
+uefa-east	TUR.5.10	2026-01-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.10	2026-07-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.11	2026-07-01		13	0	unresolved or covered by core
+uefa-east	TUR.5.12	2026-07-01		13	0	unresolved or covered by core
+uefa-east	TUR.5.2	2026-01-01		15	0	unresolved or covered by core
+uefa-east	TUR.5.2	2026-07-01		11	0	unresolved or covered by core
+uefa-east	TUR.5.3	2026-01-01		15	0	unresolved or covered by core
+uefa-east	TUR.5.3	2026-07-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.4	2026-01-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.4	2026-07-01		12	0	unresolved or covered by core
+uefa-east	TUR.5.5	2026-01-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.5	2026-07-01		11	0	unresolved or covered by core
+uefa-east	TUR.5.6	2026-01-01		15	0	unresolved or covered by core
+uefa-east	TUR.5.6	2026-07-01		12	0	unresolved or covered by core
+uefa-east	TUR.5.7	2026-01-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.7	2026-07-01		14	0	unresolved or covered by core
+uefa-east	TUR.5.8	2026-01-01		15	0	unresolved or covered by core
+uefa-east	TUR.5.8	2026-07-01		13	0	unresolved or covered by core
+uefa-east	TUR.5.9	2026-01-01		15	0	unresolved or covered by core
+uefa-east	TUR.5.9	2026-07-01		11	0	unresolved or covered by core
+uefa-east	UKR.1	2026-01-01		16	0	unresolved or covered by core
+uefa-east	UKR.1	2026-07-01		16	0	unresolved or covered by core
+uefa-east	UKR.2	2026-01-01		16	0	unresolved or covered by core
+uefa-east	UKR.2	2026-07-01		16	0	unresolved or covered by core
+uefa-east	UKR.3.a	2026-01-01		11	0	unresolved or covered by core
+uefa-east	UKR.3.a	2026-07-01		9	0	unresolved or covered by core
+uefa-east	UKR.3.b	2026-01-01		11	0	unresolved or covered by core
+uefa-east	UKR.3.b	2026-07-01		9	0	unresolved or covered by core
+uefa-east	UKR.4.1	2026-01-01		10	0	unresolved or covered by core
+uefa-east	UKR.4.1	2026-07-01		10	0	unresolved or covered by core
+uefa-east	UKR.4.2	2026-01-01		9	0	unresolved or covered by core
+uefa-east	UKR.4.2	2026-07-01		7	0	unresolved or covered by core
+uefa-west	AUT.1	2026-01-01		12	0	unresolved or covered by core
+uefa-west	AUT.1	2026-07-01		12	0	unresolved or covered by core
+uefa-west	AUT.2	2026-01-01		15	0	unresolved or covered by core
+uefa-west	AUT.2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.3.mitte	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.3.nord	2026-07-01		15	0	unresolved or covered by core
+uefa-west	AUT.3.ost	2026-01-01		17	0	unresolved or covered by core
+uefa-west	AUT.3.ost	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.3.sud-karnten	2026-07-01		8	0	unresolved or covered by core
+uefa-west	AUT.3.sud-steiermark	2026-07-01		8	0	unresolved or covered by core
+uefa-west	AUT.3.west	2026-01-01		17	0	unresolved or covered by core
+uefa-west	AUT.3.west	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.burgenland	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.burgenland	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.karnten	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.karnten	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.noe	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.noe	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.ooe	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.ooe	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.salzburg	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.salzburg	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.steiermark	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.steiermark	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.tirol	2026-01-01		14	0	unresolved or covered by core
+uefa-west	AUT.4.tirol	2026-07-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.vorarlberg	2026-01-01		14	0	unresolved or covered by core
+uefa-west	AUT.4.vorarlberg	2026-07-01		14	0	unresolved or covered by core
+uefa-west	AUT.4.wien	2026-01-01		16	0	unresolved or covered by core
+uefa-west	AUT.4.wien	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	BEL.2	2026-01-01		17	0	unresolved or covered by core
+uefa-west	BEL.2	2026-07-01		15	0	unresolved or covered by core
+uefa-west	BEL.3.ffa	2026-01-01		12	0	unresolved or covered by core
+uefa-west	BEL.3.ffa	2026-07-01		12	0	unresolved or covered by core
+uefa-west	BEL.3.vv	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.3.vv	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.4.ffa	2026-01-01		18	1	expansion ledger only
+uefa-west	BEL.4.ffa	2026-07-01		18	0	unresolved or covered by core
+uefa-west	BEL.4.vv-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.4.vv-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.4.vv-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.4.vv-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.ffa-a	2026-01-01		17	0	unresolved or covered by core
+uefa-west	BEL.5.ffa-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.ffa-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.ffa-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.vv-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.vv-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.vv-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	BEL.5.vv-b	2026-07-01		17	0	unresolved or covered by core
+uefa-west	ENG.1	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.1	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.2	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.2	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.3	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.3	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.4	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.4	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.5	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.5	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.6.national-league-north	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.6.national-league-north	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.6.national-league-south	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.6.national-league-south	2026-07-01		24	0	unresolved or covered by core
+uefa-west	ENG.7.isthmian	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.isthmian	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.northern-premier-league	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.northern-premier-league	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.southern-central	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.southern-central	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.southern-south	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.7.southern-south	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-north	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-north	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-south-central	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-south-central	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-south-east	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.isthmian-south-east	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-east	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-east	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-midlands	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-midlands	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-west	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.northern-west	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.southern-central	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.southern-central	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.southern-south	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ENG.8.southern-south	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ENG.9.ccln	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ccln	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ccls	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ccls	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.eclp	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ENG.9.eclp	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.esl	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.esl	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.hlp	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.hlp	2026-07-01		21	0	unresolved or covered by core
+uefa-west	ENG.9.mlp	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ENG.9.mlp	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ncep	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ncep	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.nl1	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.nl1	2026-07-01		21	0	unresolved or covered by core
+uefa-west	ENG.9.nwcp	2026-01-01		24	0	unresolved or covered by core
+uefa-west	ENG.9.nwcp	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.scep	2026-01-01		19	0	unresolved or covered by core
+uefa-west	ENG.9.scep	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ENG.9.scp	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.scp	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ssmp	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ssmp	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ucln	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ucln	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ENG.9.ucls	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.ucls	2026-07-01		19	0	unresolved or covered by core
+uefa-west	ENG.9.wlp	2026-01-01		19	0	unresolved or covered by core
+uefa-west	ENG.9.wlp	2026-07-01		19	0	unresolved or covered by core
+uefa-west	ENG.9.wxp	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ENG.9.wxp	2026-07-01		21	0	unresolved or covered by core
+uefa-west	ESP.1	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ESP.1	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ESP.2	2026-01-01		22	0	unresolved or covered by core
+uefa-west	ESP.2	2026-07-01		22	0	unresolved or covered by core
+uefa-west	ESP.3.1	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ESP.3.1	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ESP.3.2	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ESP.3.2	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ESP.4.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.3	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.3	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.4	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.4	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.5	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.4.5	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.10	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.10	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.11	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.11	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.12	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.12	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.13	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.13	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.14	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.14	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.15	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.15	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.16	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.16	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.17	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.17	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.18	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.18	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.3	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.3	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.4	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.4	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.5	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.5	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.6	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.6	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.7	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.7	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.8	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.8	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.9	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.5.9	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.andalucia-1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.andalucia-1	2026-07-01		17	0	unresolved or covered by core
+uefa-west	ESP.6.andalucia-2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.andalucia-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.aragon-1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.aragon-1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.aragon-2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.aragon-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.asturias	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ESP.6.asturias	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ESP.6.bizkaia	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.bizkaia	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.cantabria	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.cantabria	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-leon-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-leon-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-leon-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-leon-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-mancha-1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-mancha-1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-mancha-2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.castilla-mancha-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.catalunya	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.catalunya	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-0	2026-01-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-0	2026-07-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-20	2026-01-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-20	2026-07-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-25	2026-01-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-25	2026-07-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-5	2026-01-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.extremadura-5	2026-07-01		14	0	unresolved or covered by core
+uefa-west	ESP.6.galicia-1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.galicia-1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.galicia-2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.galicia-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.gipuzkoa	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.gipuzkoa	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.las-palmas	2026-01-01		19	0	unresolved or covered by core
+uefa-west	ESP.6.las-palmas	2026-07-01		19	0	unresolved or covered by core
+uefa-west	ESP.6.madrid-1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.madrid-1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.madrid-2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.madrid-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.mallorca	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.mallorca	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.murcia	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.murcia	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.navarra	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.navarra	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.rioja	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.rioja	2026-07-01		17	0	unresolved or covered by core
+uefa-west	ESP.6.tenerife	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ESP.6.tenerife	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ESP.6.valencia-1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.valencia-1	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.valencia-2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ESP.6.valencia-2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	FRA.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	FRA.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	FRA.2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	FRA.2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	FRA.3	2026-01-01		17	0	unresolved or covered by core
+uefa-west	FRA.3	2026-07-01		18	0	unresolved or covered by core
+uefa-west	FRA.4.a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	FRA.4.a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	FRA.4.b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	FRA.4.b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	FRA.4.c	2026-01-01		16	0	unresolved or covered by core
+uefa-west	FRA.4.c	2026-07-01		17	0	unresolved or covered by core
+uefa-west	FRA.5.a	2026-01-01		14	1	expansion ledger only
+uefa-west	FRA.5.a	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.b	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.b	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.c	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.c	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.d	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.d	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.e	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.e	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.f	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.f	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.g	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.g	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.5.h	2026-01-01		14	1	expansion ledger only
+uefa-west	FRA.5.h	2026-07-01		13	0	unresolved or covered by core
+uefa-west	FRA.6.ara-a	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.ara-a	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.ara-b	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.ara-b	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.bretagne-a	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.bretagne-b	2026-01-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.loire-a	2026-07-01		12	0	unresolved or covered by core
+uefa-west	FRA.6.loire-b	2026-07-01		12	0	unresolved or covered by core
+uefa-west	FRA.6.occitanie-a	2026-07-01		14	0	unresolved or covered by core
+uefa-west	FRA.6.occitanie-b	2026-07-01		14	0	unresolved or covered by core
+uefa-west	GER.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.3	2026-01-01		20	0	unresolved or covered by core
+uefa-west	GER.3	2026-07-01		20	0	unresolved or covered by core
+uefa-west	GER.4.bayern	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.4.bayern	2026-07-01		19	0	unresolved or covered by core
+uefa-west	GER.4.nord	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.4.nord	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.4.nordost	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.4.nordost	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.4.sudwest	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.4.sudwest	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.4.west	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.4.west	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.bayernliga-nord	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.5.bayernliga-nord	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.bayernliga-süd	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.5.bayernliga-süd	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.bremen-liga	2026-01-01		15	0	unresolved or covered by core
+uefa-west	GER.5.bremen-liga	2026-07-01		15	0	unresolved or covered by core
+uefa-west	GER.5.hessenliga	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.5.hessenliga	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.mittelrheinliga	2026-01-01		15	0	unresolved or covered by core
+uefa-west	GER.5.mittelrheinliga	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.5.nofv-oberliga-nord	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.5.nofv-oberliga-nord	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.5.nofv-oberliga-süd	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.5.nofv-oberliga-süd	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-baden-württemberg	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-baden-württemberg	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-hamburg	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-hamburg	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-niederrhein	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-niederrhein	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-niedersachsen	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-niedersachsen	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-rheinland-pfalz-saar	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-rheinland-pfalz-saar	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-schleswig-holstein	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-schleswig-holstein	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-westfalen	2026-01-01		19	0	unresolved or covered by core
+uefa-west	GER.5.oberliga-westfalen	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.baden	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.baden	2026-07-01		15	0	unresolved or covered by core
+uefa-west	GER.6.berlin	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.berlin	2026-07-01		19	0	unresolved or covered by core
+uefa-west	GER.6.brandenburg	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.brandenburg	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-mitte	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-mitte	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-nordost	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-nordost	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-nordwest	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-nordwest	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-sudost	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-sudost	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-sudwest	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bayern-sudwest	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bremen	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-bremen	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-hamburg-1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-hamburg-1	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-hamburg-2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-hamburg-2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-mittelrhein-1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-mittelrhein-1	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-mittelrhein-2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-mittelrhein-2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niederrhein-1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niederrhein-1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niederrhein-2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niederrhein-2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-braunschweig	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-braunschweig	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-hannover	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-hannover	2026-07-01		15	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-luneburg	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-luneburg	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-weser-ems	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-niedersachsen-weser-ems	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-schleswig-holstein-holstein	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-schleswig-holstein-holstein	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-schleswig-holstein-schleswig	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.landesliga-schleswig-holstein-schleswig	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.rheinlandliga	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.rheinlandliga	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.saarlandliga	2026-01-01		18	0	unresolved or covered by core
+uefa-west	GER.6.saarlandliga	2026-07-01		18	0	unresolved or covered by core
+uefa-west	GER.6.sachsenliga	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.sachsenliga	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.thüringenliga	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.thüringenliga	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-mitte	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-mitte	2026-07-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-nord	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-nord	2026-07-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-sud	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-hessen-sud	2026-07-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-mecklenburg-vorpommern	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-mecklenburg-vorpommern	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-sachsen-anhalt	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-sachsen-anhalt	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-südbaden	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-südbaden	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-südwest	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-südwest	2026-07-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-württemberg	2026-01-01		17	0	unresolved or covered by core
+uefa-west	GER.6.verbandsliga-württemberg	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.westfalenliga-1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.westfalenliga-1	2026-07-01		16	0	unresolved or covered by core
+uefa-west	GER.6.westfalenliga-2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	GER.6.westfalenliga-2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.1	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ITA.1	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ITA.2	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ITA.2	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.a	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.a	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.b	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.b	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.c	2026-01-01		20	0	unresolved or covered by core
+uefa-west	ITA.3.c	2026-07-01		20	0	unresolved or covered by core
+uefa-west	ITA.4.a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.a	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.b	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.b	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.c	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.c	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.d	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.d	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.e	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.e	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.f	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.f	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.g	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.g	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.h	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.h	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.i	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.4.i	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.abruzzo	2026-01-01		17	0	unresolved or covered by core
+uefa-west	ITA.5.abruzzo	2026-07-01		17	0	unresolved or covered by core
+uefa-west	ITA.5.basilicata	2026-01-01		15	0	unresolved or covered by core
+uefa-west	ITA.5.basilicata	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.calabria	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.calabria	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.campania-a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.campania-a	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.campania-b	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.campania-b	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.emilia-romagna-a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.emilia-romagna-a	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.emilia-romagna-b	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.emilia-romagna-b	2026-07-01		17	0	unresolved or covered by core
+uefa-west	ITA.5.friuli-venezia-giulia	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.friuli-venezia-giulia	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lazio-a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lazio-a	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lazio-b	2026-01-01		17	0	unresolved or covered by core
+uefa-west	ITA.5.lazio-b	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.liguria	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.liguria	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-b	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-c	2026-01-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.lombardia-c	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.marche	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.marche	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.molise	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.molise	2026-07-01		15	0	unresolved or covered by core
+uefa-west	ITA.5.piemonte-valle-d-aosta-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.piemonte-valle-d-aosta-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.piemonte-valle-d-aosta-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.piemonte-valle-d-aosta-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.puglia	2026-01-01		19	0	unresolved or covered by core
+uefa-west	ITA.5.puglia	2026-07-01		18	0	unresolved or covered by core
+uefa-west	ITA.5.sardegna	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.sardegna	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.sicilia-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.sicilia-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.sicilia-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.sicilia-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.toscana-a	2026-01-01		17	0	unresolved or covered by core
+uefa-west	ITA.5.toscana-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.toscana-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.toscana-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.trentino-alto-adige	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.trentino-alto-adige	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.umbria	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.umbria	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.veneto-a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.veneto-a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.veneto-b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	ITA.5.veneto-b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	NED.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	NED.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	NED.2	2026-01-01		20	0	unresolved or covered by core
+uefa-west	NED.2	2026-07-01		20	0	unresolved or covered by core
+uefa-west	NED.3	2026-01-01		18	0	unresolved or covered by core
+uefa-west	NED.3	2026-07-01		18	0	unresolved or covered by core
+uefa-west	NED.4.a	2026-01-01		18	0	unresolved or covered by core
+uefa-west	NED.4.a	2026-07-01		18	0	unresolved or covered by core
+uefa-west	NED.4.b	2026-01-01		18	0	unresolved or covered by core
+uefa-west	NED.4.b	2026-07-01		18	0	unresolved or covered by core
+uefa-west	NED.5.a	2026-01-01		16	0	unresolved or covered by core
+uefa-west	NED.5.a	2026-07-01		16	0	unresolved or covered by core
+uefa-west	NED.5.b	2026-01-01		16	0	unresolved or covered by core
+uefa-west	NED.5.b	2026-07-01		16	0	unresolved or covered by core
+uefa-west	NED.5.c	2026-01-01		16	0	unresolved or covered by core
+uefa-west	NED.5.c	2026-07-01		16	0	unresolved or covered by core
+uefa-west	NED.5.d	2026-01-01		16	0	unresolved or covered by core
+uefa-west	NED.5.d	2026-07-01		16	0	unresolved or covered by core
+uefa-west	NED.6.a	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.a	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.b	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.b	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.c	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.c	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.d	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.d	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.e	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.e	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.f	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.f	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.g	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.g	2026-07-01		14	0	unresolved or covered by core
+uefa-west	NED.6.h	2026-01-01		14	0	unresolved or covered by core
+uefa-west	NED.6.h	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.1	2026-01-01		18	0	unresolved or covered by core
+uefa-west	POR.1	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.2	2026-01-01		18	0	unresolved or covered by core
+uefa-west	POR.2	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.3.a	2026-01-01		10	0	unresolved or covered by core
+uefa-west	POR.3.a	2026-07-01		10	0	unresolved or covered by core
+uefa-west	POR.3.b	2026-01-01		10	0	unresolved or covered by core
+uefa-west	POR.3.b	2026-07-01		10	0	unresolved or covered by core
+uefa-west	POR.4.a	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.4.a	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.4.b	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.4.b	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.4.c	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.4.c	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.4.d	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.4.d	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.5.acores	2026-01-01		10	0	unresolved or covered by core
+uefa-west	POR.5.acores	2026-07-01		10	0	unresolved or covered by core
+uefa-west	POR.5.algarve	2026-01-01		12	0	unresolved or covered by core
+uefa-west	POR.5.algarve	2026-07-01		12	0	unresolved or covered by core
+uefa-west	POR.5.aveiro	2026-01-01		18	0	unresolved or covered by core
+uefa-west	POR.5.aveiro	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.5.beja	2026-01-01		12	0	unresolved or covered by core
+uefa-west	POR.5.beja	2026-07-01		12	0	unresolved or covered by core
+uefa-west	POR.5.braga	2026-01-01		18	0	unresolved or covered by core
+uefa-west	POR.5.braga	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.5.braganca	2026-01-01		10	0	unresolved or covered by core
+uefa-west	POR.5.braganca	2026-07-01		9	0	unresolved or covered by core
+uefa-west	POR.5.castelo-branco	2026-01-01		12	0	unresolved or covered by core
+uefa-west	POR.5.castelo-branco	2026-07-01		11	0	unresolved or covered by core
+uefa-west	POR.5.coimbra	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.coimbra	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.evora	2026-01-01		12	0	unresolved or covered by core
+uefa-west	POR.5.evora	2026-07-01		12	0	unresolved or covered by core
+uefa-west	POR.5.guarda	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.5.guarda	2026-07-01		14	0	unresolved or covered by core
+uefa-west	POR.5.leiria	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.leiria	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.lisboa	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.lisboa	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.madeira	2026-01-01		12	0	unresolved or covered by core
+uefa-west	POR.5.madeira	2026-07-01		12	0	unresolved or covered by core
+uefa-west	POR.5.portalegre	2026-01-01		7	0	unresolved or covered by core
+uefa-west	POR.5.portalegre	2026-07-01		8	0	unresolved or covered by core
+uefa-west	POR.5.porto	2026-01-01		18	0	unresolved or covered by core
+uefa-west	POR.5.porto	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.5.santarem	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.santarem	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.setubal	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.setubal	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.viana	2026-01-01		14	0	unresolved or covered by core
+uefa-west	POR.5.viana	2026-07-01		16	0	unresolved or covered by core
+uefa-west	POR.5.vila-real	2026-01-01		17	0	unresolved or covered by core
+uefa-west	POR.5.vila-real	2026-07-01		18	0	unresolved or covered by core
+uefa-west	POR.5.viseu	2026-01-01		16	0	unresolved or covered by core
+uefa-west	POR.5.viseu	2026-07-01		16	0	unresolved or covered by core
+uefa-west	SUI.1	2026-01-01		12	0	unresolved or covered by core
+uefa-west	SUI.1	2026-07-01		12	0	unresolved or covered by core
+uefa-west	SUI.2	2026-01-01		10	0	unresolved or covered by core
+uefa-west	SUI.2	2026-07-01		10	0	unresolved or covered by core
+uefa-west	SUI.3	2026-01-01		18	0	unresolved or covered by core
+uefa-west	SUI.3	2026-07-01		18	0	unresolved or covered by core
+uefa-west	SUI.4.1	2026-01-01		16	0	unresolved or covered by core
+uefa-west	SUI.4.1	2026-07-01		16	0	unresolved or covered by core
+uefa-west	SUI.4.2	2026-01-01		16	0	unresolved or covered by core
+uefa-west	SUI.4.2	2026-07-01		16	0	unresolved or covered by core
+uefa-west	SUI.4.3	2026-01-01		16	0	unresolved or covered by core
+uefa-west	SUI.4.3	2026-07-01		16	0	unresolved or covered by core
+uefa-west	SUI.5.1	2026-01-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.1	2026-07-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.2	2026-01-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.2	2026-07-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.3	2026-01-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.3	2026-07-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.4	2026-01-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.4	2026-07-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.5	2026-01-01		14	0	unresolved or covered by core
+uefa-west	SUI.5.5	2026-07-01		14	0	unresolved or covered by core

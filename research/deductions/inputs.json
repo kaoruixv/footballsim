@@ -1,0 +1,58 @@
+{
+  "uefa-west": {
+    "path": "research/west/west.json",
+    "head": "841ff2cac4475f163e8e01677aea372f4e96730f",
+    "sha256": "63f45669c17c6528a67f6ca0275ff9fbf12efa0495827e679dfb75dd8df2867e",
+    "membership_rows": 9881,
+    "groups": 582
+  },
+  "uefa-east": {
+    "path": "research/uefa-east/members.jsonl",
+    "head": "aec322661cc5d7527d9d55f1ed95e6b8edaa63b0",
+    "sha256": "c028c140b5fe2012373dc80937a793dc631ad7235ae7eec57fc4a8412303696b",
+    "membership_rows": 9322,
+    "groups": 710
+  },
+  "afc-east": {
+    "path": "research/afc-east/region.json",
+    "head": "afdc5bebd176b162959110e6b19516f7f16397a7",
+    "sha256": "354549f3d36ed54f86afa115c1b4bb8d435111c0b100d6b4d2bb6c4c07bb80f5",
+    "membership_rows": 2145,
+    "groups": 238
+  },
+  "afc-west": {
+    "path": "research/afc-west/regional.json",
+    "head": "8e0aba05d0fbec38aacd676a3f65dc5ba4bd300c",
+    "sha256": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",
+    "membership_rows": 1205,
+    "groups": 106
+  },
+  "caf": {
+    "path": "research/caf/caf.json",
+    "head": "6f0dd4cfc998b0594fa20b33bef6682c87274606",
+    "sha256": "b832e6f6b717a3e74392e1f32700893211aa0573255a1699138fcf5b61565be3",
+    "membership_rows": 1082,
+    "groups": 83
+  },
+  "concacaf": {
+    "path": "research/concacaf/memberships.jsonl",
+    "head": "8a4d6d725d217d07c7dfa1b981aff630e2baa376",
+    "sha256": "45951a9066fa78692f598bd7ebd5e53d7aacb1b73668d990baf18071ae23cc95",
+    "membership_rows": 1836,
+    "groups": 180
+  },
+  "conmebol": {
+    "path": "research/conmebol/archive.json",
+    "head": "53df52c19c5cc6e9e4acb0499e536ad1fc482b14",
+    "sha256": "3cea33e8e26b71f848aa3a0ad8ebcebf9242921d3ed2a46b47b2d37024e680f4",
+    "membership_rows": 1600,
+    "groups": 223
+  },
+  "ofc": {
+    "path": "research/global-clubs/ofc/delta.json",
+    "head": "1aef4e621e3e2e431214b2395184eff4c65ef350",
+    "sha256": "ea7bbdaa3fca9d2d0afff43375d1e255ce76a58bd997ebb612061666d2495976",
+    "membership_rows": 465,
+    "groups": 56
+  }
+}
