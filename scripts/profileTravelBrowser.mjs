@@ -18,6 +18,11 @@ try{
   const players=renderToStaticMarkup(React.createElement(NationalSquad,{squad,year,allNations:nations}));
   const match={id:'travel-qa',stage:'QUAL',homeId:'france',awayId:'belgium'};
   const travel=renderToStaticMarkup(React.createElement(MatchTravel,{match,year,nations,hosts:[],strength:48,world:{settings:{}}}));
+  const legacy={id:'unl2027_england_spain',stage:'GROUP',homeId:'england',awayId:'spain',fixtureDate:'2026-09-26',played:true,venueId:'ger_waldstadion'};
+  const corrected=renderToStaticMarkup(React.createElement(MatchTravel,{match:legacy,year:2026,nations,hosts:['germany'],strength:48,world:{settings:{}},competition:'NATIONS_LEAGUE'}));
+  assert.match(corrected,/Wembley Stadium/);
+  assert.match(corrected,/Corrected location; original result and rating effects retained/);
+  assert.doesNotMatch(corrected,/Waldstadion/);
   const css=(await readdir('dist/assets')).find(name=>/^index-.*\.css$/.test(name));
   const style=await readFile('dist/assets/'+css,'utf8');
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});

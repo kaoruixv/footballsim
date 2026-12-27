@@ -1011,8 +1011,8 @@ function getMatchImportanceProfile(
   return { gapMultiplier: 1.08, parityCompression: 0, noiseMult: 0.82 };
 }
 
-export function tournamentFixture(t: Tournament, match: Match): Match {
-  return t.type === 'CUSTOM' ? {...match, unrated: t.customConfig?.affectRatings === false} : recordedFixture(t,match);
+export function tournamentFixture(t: Tournament, match: Match, report=false): Match {
+  return t.type === 'CUSTOM' ? {...match, unrated: t.customConfig?.affectRatings === false} : recordedFixture(t,match,report);
 }
 
 export function simulateMatch(
@@ -1060,7 +1060,7 @@ export function simulateMatch(
 
   const chaosCompression = gapScale(settings.chaosLevel);
   const importance = getMatchImportanceProfile(competitionType, match.stage, isKnockout);
-  const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage,model);
+  const venue = matchVenue(match, nations, [...hostSet], effYear, settings.hostAdvantage,model,competitionType);
   const stadium = venue.stadium;
   const homeHostBonus = venue.home.net;
   const awayHostBonus = venue.away.net;

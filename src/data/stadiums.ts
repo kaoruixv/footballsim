@@ -766,6 +766,8 @@ export function pickStadiumForMatch(
 ): Stadium {
   if (isQual) {
     const pool = getActiveStadiumsForNation(venueNation, year, nations).slice(0, 3);
+    // Modern unannounced home games use the primary active national ground.
+    if(year>=2026)return pool[0];
     let h = 0;
     for (let i = 0; i < matchKeySeed.length; i++) h = (h * 31 + matchKeySeed.charCodeAt(i)) >>> 0;
     return pool[h % pool.length] ?? pool[0];

@@ -1,6 +1,7 @@
 import { venueLabel } from '../data/stadiums';
 import React from 'react';
-import { Match, Nation } from '../types';
+import { displayMatchVenue } from '../engine/matchVenue';
+import { Match, Nation, Tournament } from '../types';
 import {FixtureScoreline} from './FixtureScoreline';
 import { NationFlag } from './NationFlag';
 
@@ -8,19 +9,22 @@ interface MatchCardProps {
   match: Match;
   nations: Record<string, Nation>;
   year?: number;
+  tournament?: Tournament;
   onClick?: () => void;
   selected?: boolean;
   compact?: boolean;
 }
 
 export const MatchCard: React.FC<MatchCardProps> = ({
-  match,
+  match: originalMatch,
+  tournament,
   nations,
   year,
   onClick,
   selected = false,
   compact = false,
 }) => {
+  const match=tournament?displayMatchVenue(originalMatch,tournament,nations):originalMatch;
   const home = match.homeId ? nations[match.homeId] : null;
   const away = match.awayId ? nations[match.awayId] : null;
   const homeWon = match.played && match.winnerId === match.homeId;
@@ -191,7 +195,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
                 {venueLabel(match.venueId,match.venueName,match.venueCity)}
               </span>
               <span className="font-mono-num">
-                {match.stats.attendance > 0 && !match.venueId?.startsWith('nat_ground_') && 'Att: ' + match.stats.attendance.toLocaleString()}
+                {match.stats.attendance > 0 && match.venueId===originalMatch.venueId && !match.venueId?.startsWith('nat_ground_') && 'Att: ' + match.stats.attendance.toLocaleString()}
               </span>
             </div>
           )}

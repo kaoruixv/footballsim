@@ -35,11 +35,12 @@ export function fitTravelMap(destination:Coordinate,origins:Coordinate[]){
 }
 const colors = ['var(--color-sky-ink)','var(--color-amber-ink)'];
 
-export function MatchTravel({match, year, hosts, nations, strength,world}: {
+export function MatchTravel({match, year, hosts, nations, strength,world,competition}: {
   world:import('../types').TimelineState;
+  competition?:import('../types').CompetitionType;
   match: Match; year: number; hosts: string[]; nations: Record<string,Nation>; strength: number;
 }) {
-  const venue = withWorld(world,()=>matchVenue(match,nations,hosts,year,match.travelStrength ?? strength));
+  const venue = withWorld(world,()=>matchVenue(match,nations,hosts,year,match.travelStrength ?? strength,match.matchModel,competition,true));
   const stadium = venue.stadium;
   const destination: [number,number] = [stadium.lng,stadium.lat];
 
@@ -61,6 +62,7 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
       })}
       <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
+    <p className="text-muted">{venue.venueSource}{venue.correctedSavedVenue?' · Corrected location; original result and rating effects retained.':''}</p>
     <p>{stadium.estimatedCoordinates ? (stadium.coordinateBasis === 'association' ? 'Estimated association coordinates' : 'Estimated city coordinates') : 'Stadium coordinates'} · {stadium.lat.toFixed(2)}°, {stadium.lng.toFixed(2)}°{stadium.altitude !== 'NONE' && ' · ' + stadium.altitude.toLowerCase() + ' elevation'}</p>
     <div className="min-w-0 overflow-x-auto" role="region" aria-label="Journey distance and rating adjustments" tabIndex={0}>
     <ColumnSorting rows={teams} keys={[r=>r.code,r=>computeDistanceKm(getNationGeography(r),stadium),...(['travelPenalty','climatePenalty','altitudePenalty','crowd','net'] as const).map((key,j)=>(_:Nation,i:number)=>(j<3?-1:1)*(i===0?venue.home:venue.away)[key])]}>{sort=><table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
@@ -83,6 +85,6 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
       </table>}</ColumnSorting></div>
       <p>Final strength starts from the tournament anchor including recent form. Other adjustments include prestige and competition rules.</p>
     </details>}
-    <p className="text-ink">Estimated direct distances from team bases. {match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>
+    <p className="text-ink">Estimated direct distances from team bases. {venue.correctedSavedVenue||match.played && match.travelStrength===undefined ? 'Legacy result shown with current model estimates.' : 'Adjustments apply to match strength.'}</p>
   </details>;
 }

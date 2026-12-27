@@ -22,6 +22,7 @@ import { lazy, Suspense } from 'react';
 import { BranchComparison } from './BranchComparison';
 import {entryDecisions,decisionKey,historicalFixtureCancellations,fixtureCancellationKey} from '../data/participation';
 import { MatchTravel } from './MatchTravel';
+import { displayMatchVenue } from '../engine/matchVenue';
 import { wartimeCancellation } from '../engine/wartime';
 import React, { useEffect, useState } from 'react';
 import {
@@ -61,6 +62,7 @@ import {
   ScheduledCalendarActivity,
   SimSettings,
   TimelineState,
+  Tournament,
   TournamentGroup,
   TournamentSize,
   WorldCupSizeMode,
@@ -373,6 +375,7 @@ const CrossGroupRankingTable: React.FC<CrossGroupRankingTableProps> = ({
 };
 
 interface GroupFixturesPanelProps {
+  tournament: Tournament;
   title: string;
   groups: TournamentGroup[];
   selectedGroup: string;
@@ -387,6 +390,7 @@ interface GroupFixturesPanelProps {
 }
 
 const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
+  tournament,
   title,
   groups,
   selectedGroup,
@@ -505,7 +509,7 @@ const GroupFixturesPanel: React.FC<GroupFixturesPanelProps> = ({
                 </div>
               ) : (
                 ms.map((m) => (
-                  <MatchCard
+                  <MatchCard tournament={tournament}
                     key={m.id}
                     match={m}
                     nations={nations}
@@ -3135,6 +3139,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <MatchCard
                           key={m.id}
                           match={m}
+                          tournament={t}
                           nations={nations}
                           year={t.year}
                           selected={editingMatchId === m.id}
@@ -3156,6 +3161,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       <MatchCard
                         key={m.id}
                         match={m}
+                        tournament={t}
                         nations={nations}
                         year={t.year}
                         selected={editingMatchId === m.id}
@@ -4194,7 +4200,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 </div>
 
                 {showGroupFixtures && (
-                  <GroupFixturesPanel
+                  <GroupFixturesPanel tournament={t}
                     title={`${zone.name} Fixtures`}
                     groups={displayGroups}
                     selectedGroup={qualFixtureGroup}
@@ -4772,7 +4778,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               </div>
 
               {showGroupFixtures && (
-                <GroupFixturesPanel
+                <GroupFixturesPanel tournament={t}
                   title="Finals Group Fixtures"
                   groups={displayedGroups}
                   selectedGroup={finalsFixtureGroup}
@@ -4906,6 +4912,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               <MatchCard
                 key={m.id}
                 match={m}
+                tournament={t}
                 nations={nations}
                 year={t.year}
                 selected={editingMatchId === m.id}
@@ -5030,7 +5037,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       )}
 
       {/* LIVE MATCH REPORT & GOD MODE MODAL */}
-      {watching && liveEditingMatch?.played && <MatchPlayback match={liveEditingMatch} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
+      {watching && liveEditingMatch?.played && <MatchPlayback match={displayMatchVenue(liveEditingMatch,t,nations)} nations={nations} competition={t.name} year={liveEditingMatch.matchYear ?? t.year}
         close={()=>setWatching(false)} remaining={fixtureZone>=0 || fixtureGroup || t?.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF' ? ()=>{runFixture(true);setWatching(false);setEditingMatchId(null)} : undefined}/>}
       {!(watching && liveEditingMatch?.played) && liveEditingMatch && liveEditingMatch.homeId && liveEditingMatch.awayId && (
         <Modal title="Match centre" onClose={closeEditor}>
@@ -5057,7 +5064,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               {!liveEditingMatch.played && <button className="fm-btn" disabled={locked} onClick={()=>runFixture(false)}>Simulate fixture</button>}
               {(fixtureZone>=0 || fixtureGroup || t.status==='KNOCKOUT' || liveEditingMatch.stage==='PLAYOFF') && <button className="fm-btn" onClick={()=>runFixture(true)}><FastForward size={14}/>Sim remaining matchday</button>}
             </div>
-              <MatchTravel world={state} match={tournamentFixture(t,liveEditingMatch)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
+              <MatchTravel competition={t.type} world={state} match={tournamentFixture(t,liveEditingMatch,true)} year={liveEditingMatch.matchYear ?? t.year} hosts={hostIds} nations={nations} strength={state.settings.hostAdvantage} />
             {!liveEditingMatch.played&&!manualEditor&&locked&&<p role="alert">{plan?.reason}</p>}
             {!liveEditingMatch.played && !manualEditor ? <div className="space-y-3 border-t border-line pt-3">
               <p className="text-xs text-muted">{t.name} · {liveEditingMatch.groupName ?? liveEditingMatch.stage}</p>

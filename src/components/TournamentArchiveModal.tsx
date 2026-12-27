@@ -247,7 +247,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                   </div>
                   <div className="grid gap-2 md:grid-cols-2">
                     {(t.playoffMatches ?? []).map((m) => (
-                      <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                      <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                     ))}
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                         </table>}</ColumnSorting>
                         <div className="space-y-1.5">
                           {g.matches.map((m) => (
-                            <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                            <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                           ))}
                         </div>
                       </div>
@@ -470,7 +470,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                       </table>}</ColumnSorting>
                       <div className="space-y-1.5">
                         {g.matches.map((m) => (
-                          <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                          <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                         ))}
                       </div>
                     </div>
@@ -536,7 +536,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                           </table>}</ColumnSorting>
                           <div className="space-y-1.5">
                             {g.matches.map((m) => (
-                              <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                              <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                             ))}
                           </div>
                         </div>
@@ -559,7 +559,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
                     {t.knockoutMatches
                       .filter((m) => m.stage === st)
                       .map((m) => (
-                        <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                        <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                       ))}
                   </div>
                 </div>
@@ -605,7 +605,7 @@ export const TournamentArchiveModal: React.FC<TournamentArchiveModalProps> = ({
               </div>
               <div className="grid gap-2.5 md:grid-cols-2">
                 {filteredMatches.map((m) => (
-                  <MatchCard key={m.id} match={m} nations={nations} year={t.year} />
+                  <MatchCard tournament={t} key={m.id} match={m} nations={nations} year={t.year} />
                 ))}
               </div>
             </div>
