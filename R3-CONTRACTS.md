@@ -42,6 +42,8 @@ Use existing `competitionProgress` and `apply` with simulateRound, simulateCompe
 
 ## Qualification (R8)
 
+R5 adds an opt-in Annex policy and a dated domestic nomination approval contract; see [R5 qualification](R5-QUALIFICATION.md). Existing competition IDs and result queries remain unchanged. See [R5 regulation review v2](R5-REGULATIONS.md) for the dated selectors and `NIR.LeagueCup` edition contract. The policy remains opt-in pending readiness; the R3 follow-up needs to supply settled outcomes or explicit sourced decisions.
+
 Existing `domesticSeason(state, sourceYear)`, `finalStandings(state, code, sourceYear)`, `cupWinners(state, sourceYear)` and `qualifiedClubs(state, entryYear)` from `src/engine/club`. Source year Y groups summer Y and winter Y–Y+1. Entry year Y+1 returns domestic nominations until access is built, then actual entries. Use stage, association, club, competition, entry and optional source. Read transfers separately from Edition.transfers. Re-query after edits and rollover.
 
 From v4, `edition.continentalWinner` identifies the domestic playoff winner. Use `qualifiedClubs` for awarded slots after cup pass-down, exclusions and access adjustments. Unresolved loaded cups hold dependent draws. The separate Northern Irish League Cup is absent from C0.18. An eligible winner may be supplied as a club ID through `options.regulations['NIR.1/2026-27'].leagueCupWinner` using the relevant season key. Check edition warnings for provisional brackets.

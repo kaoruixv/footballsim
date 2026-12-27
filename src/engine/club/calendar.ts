@@ -1,3 +1,4 @@
+import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
 import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
@@ -233,6 +234,18 @@ export class Calendar {
         const venue=this.c45 && input.options.venues?.[g.home]
         if(venue) this.grounds.add(g.date+'/'+venue)
         for (const club of [g.home, g.away]) this.fixed.add(g.date,club)
+      }
+    }
+    if(input.options.qualificationPolicy==='annex-v3'&&input.start==='2026-01-01'){
+      const maltese=input.packs.find(p=>p.competition==='MLT.1')
+      if(maltese&&!maltese.results.length)for(const f of [...maltaOpening.recorded,...maltaOpening.schedule]){
+        for(const id of [f.home,f.away])this.fixed.add(f.date,id)
+        const venue=input.options.venues?.[f.home]
+        if(venue)this.grounds.add(f.date+'/'+venue)
+      }
+      if(!input.packs.some(p=>p.competition==='NIR.LeagueCup')&&input.packs.some(p=>p.competition==='NIR.1')){
+        for(const id of ['e113a3040f8a13d5592a','b6f032c17305c7de0197'])this.fixed.add('2026-01-27',id)
+        for(const id of ['b92ee2db6c7005c02c18','842b1526b3cf1e9cbd6c'])this.fixed.add('2026-01-28',id)
       }
     }
     for (const c of input.options.reserve ?? []) register(c)

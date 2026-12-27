@@ -1,5 +1,16 @@
 # Current project status (short handoff)
 
+## 1.4.x R5 European qualification — staged
+
+- Dedicated branch `codex/142-qualification` from `171045909bf6705a86385b3be23e1449a8d35a6f`. [R5 handoff and R3 contract](R5-QUALIFICATION.md): 110 original/adjusted access rows, explicit league/cup and titleholder/EPS allocation, dynamic ranks, opt-in save policy and conservative early qualification. Existing opening fields, legacy policy and linked rounds preserved.
+- The research annex is not fully certified; missing federation selectors or outcomes withhold projected draws. Keep the new policy opt-in pending R3 approvals. No release version change, push, merge or deployment.
+
+## R5 rollover follow-up — targeted local QA passed, R3/default pending
+
+- [Dated local review and R3 handoff](R5-REGULATIONS.md): opt-in `annex-v3` supports ordinary sporting selection for all 55 associations in entry 2026 and 2027. Supplemental 16-row evidence ledger: 4 rule, 8 official explanation, 4 observed route (GRE, ISR, BLR, LTU). Verified projected routes do not imply full certification of national regulations. SRB requires the 2028 reform selector. Existing policies remain replayable.
+- Restored Jan cutoff-safe 2025 standings for 12 calendar-year leagues and Malta opening phases; Norwegian transitional cup nomination, NIR League Cup feeder and season-specific Gibraltar playoff. R3 stable IDs/rulings take precedence; no fabricated historical fixtures. Local original qualification, regulations, rollover edge cases, table insights, European playoffs and TypeScript PASS.
+- Real saved season rollovers PASS: Jan 2026 → 2026/27: 237 unique access entrants across 54 associations; Jul 2026 → 2027/28: 238/54; Jul Russia opt-in → 2027/28: 241/55. No placeholder entrants. Candidate is on `codex/142-qualification` atop `d9225457`. R3 implementation not accessible for merge; rerun targeted qualification QA after R3 reconciles the feeders, finish binding-rule evidence and Serbian reform before default switch. No push, merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.

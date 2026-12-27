@@ -111,6 +111,7 @@ function qualifying(cal: Calendar, year: number, editions: Edition[], packs: Pac
       if (e.competition==='UEFA.cl') e.performanceSpots=seed.eps
       if(cal.input.options.uefaPolicy) {
         warning(e,drawn?'Published opening ties. Later entries reflect the July cutoff.':
+          cal.input.options.qualificationPolicy?'Projected Annex access; domestic regulation review remains incomplete. No unknown nominees are filled from strength.':
           'Projected access. Missing leagues use same-association reserves.')
       } else warning(e,drawn?'Published opening ties. Later entrants and relative seeds reflect the July cutoff.':
         'Projected access. Missing leagues use same-association reserves. Coefficients cover simulated seasons only.')

@@ -9,6 +9,9 @@ import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
 import { allocation, associationOrder, domesticOrder, domesticAwards, pathways } from './pathways'
+import {annexPlan} from './qualification'
+import {norwayOpeningCup,settleNorwayTransition,northernIrelandLeagueCup} from './qualificationFeeders'
+export {annexRows,annexOrder,annexPlan,resolveSporting,localEvidence,localRegulationReview,localRegulationReviewV3,localSelectorApproved,minimumLeagueCompetition} from './qualification'
 import { januaryOpening, startingHistory } from './uefaHistory'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
@@ -53,13 +56,14 @@ export function versionFor(options: Options) {
   // Beta.4/5 and Alpha.8/9 used distinct automatic XIs with the same
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
+  check(options.qualificationPolicy===undefined||(options.qualificationPolicy==='annex-v1'||options.qualificationPolicy==='annex-v2'||options.qualificationPolicy==='annex-v3')&&options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid qualification policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
   check(options.fixturePolicy===undefined||options.fixturePolicy==='future-template-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid fixture policy')
   check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
-  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -428,7 +432,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       // A known, unfinished feeder is different from an absent pack.
       // Never fabricate titleholders, EPS or domestic finishes across a gap.
-      const blocked=linked && !first && (history.at(-1)?.year!==y-1 ||
+      let qualificationBlocks:string[]=[]
+      let blocked=linked && !first && (history.at(-1)?.year!==y-1 ||
         [...priorEditions].some(([code,e])=>/^[A-Z]{3}\.(1|Cup|FA|EFL)$/.test(code) && (code!=='RUS.Cup'||!!options.russiaAccess) && !e.complete && !e.deferred))
       let seeding:Seeding|undefined
       if (c4) {
@@ -445,6 +450,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
             ? localRoutes(cal,priorEditions,y)
             : pathways(cal,priorEditions,history,y)
           routes=list.routes
+          if('unresolved' in list && list.unresolved?.length){blocked=true;qualificationBlocks=list.unresolved}
           seeding={scores:list.scores,eps:list.eps,holder:previous.get('UEFA.cl')?.champion}
         }
       } else if (continental.length === 3 && y === 2026) {
@@ -465,9 +471,15 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const e = rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
-          cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
+        const transition=options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?
+          norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
+        const e = transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
+          cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat())))
         leagues.set(p.competition, e)
+      }
+      if(options.qualificationPolicy==='annex-v3'){
+        settleNorwayTransition(cal,leagues.get('NOR.Cup'),y,domesticOrder(start,options,history,y+1))
+        northernIrelandLeagueCup(cal,leagues,y,europeanEntrants)
       }
       const revisedAccess=playoffPolicy(options.domesticPolicy)
       if (options.domesticVersion && !linked && !revisedAccess) continentalPlayoffs(cal, leagues, y)
@@ -477,7 +489,8 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if(revisedAccess)federationPlayoffs(cal,leagues,y,order)
         else if(linked) continentalPlayoffs(cal,leagues,y,host=>allocation(order.indexOf(host)+1))
         const quota=(host:string)=>{
-          const plan=allocation(order.indexOf(host)+1)
+          const plan=options.qualificationPolicy?annexPlan(host,order,y+1,options):allocation(order.indexOf(host)+1)
+          if(!plan)return 0
           return plan.slots.length+1+plan.league.length
         }
         if(cal.c45) gibraltarPlayoff(cal,leagues,y,quota('GIB'))
@@ -488,6 +501,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         for(const p of continental) {
           const e=cal.open(p.competition,p.title,season(y),[])
           warning(e,'Access withheld until prior UEFA and domestic results are complete.')
+          for(const reason of qualificationBlocks)warning(e,'Qualification unresolved: '+reason)
         }
       } else europe(cal, y, codes, first ? continental : [], routes, covered, seeding)
       for (const e of cal.editions.slice(before)) {
@@ -498,7 +512,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       const european=cal.editions.slice(before)
       if (c4 && european.length===3 && european.every(e=>e.complete)) {
-        const results=seasonScores(y,european,linked && y===2025?januaryOpening:undefined)
+        const results=seasonScores(y,european,linked && y===2025?januaryOpening:undefined,false,options.qualificationPolicy?{securedBonuses:true}:undefined)
         history.push(results)
         european[0].coefficients=results
       }

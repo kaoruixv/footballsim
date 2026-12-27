@@ -62,6 +62,7 @@ export type LeagueRule = Ranking & {
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
+  qualificationCup?: import('./qualification').CupOutcome
   feederDecision?: { from:string; relegated:string[]; admitted:string[]; playoffClub?:string }
   phaseTables?: Record<string,Row[]>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
@@ -115,12 +116,16 @@ export type Options = MatchOptions & {
   regulations?: Record<string, {
     league?: Partial<LeagueRule>; cup?: Partial<CupRule>; ranking?: Ranking
     feederEntrants?: string[]
+    // R3-approved season-specific exception. An absent winner is never inferred.
+    qualificationNomination?: {source:string;cup?:import('./qualification').CupOutcome;lastRoute?:import('./qualification').CupOutcome}
     leagueCupWinner?:string; withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
     prohibited?: [string,string][]
   }>
   venues?: Record<string,string>
   cupRegions?: Record<string,string>
   uefaPolicy?: 'linked-v1'
+  // Experimental R5 policy; omitted legacy saves retain the original resolver.
+  qualificationPolicy?: 'annex-v1'|'annex-v2'|'annex-v3'
   coefficientHistory?: NonNullable<Edition['coefficients']>[]
   cups?: Record<string, CupRule>
   leagues?: Record<string, LeagueRule>; reserve?: Club[]; estimates?: Record<string, number>

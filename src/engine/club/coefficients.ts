@@ -10,7 +10,7 @@ export function placeBonus(code:string, rank:number) {
 
 // Annex D. A transferred club only counts once in the divisor. Match
 // points in the knockout play-offs count for associations alone.
-export function seasonScores(year:number, editions:Edition[], opening?:typeof import('./uefaHistory').januaryOpening,inProgress=false): SeasonScores {
+export function seasonScores(year:number, editions:Edition[], opening?:typeof import('./uefaHistory').januaryOpening,inProgress=false,policy?:{entitledDivisors?:Record<string,number>;securedBonuses?:boolean}): SeasonScores {
   const clubs:RankingList = {...opening?.eliminated}, associations:RankingList = {}
   for(const [host,[,points]] of Object.entries(opening?.qualifying??{})) associations[host]=points
   const members = new Map<string,Set<string>>()
@@ -36,10 +36,18 @@ export function seasonScores(year:number, editions:Edition[], opening?:typeof im
     const leagueSettled=!inProgress||e.complete||leagueGames.length>0&&leagueGames.every(f=>!!f.score)&&!!e.table?.length
     if(leagueSettled)for (const row of e.table??[]) add(row.club,placeBonus(code,row.rank))
     else if(code==='UEFA.cl'&&leagueGames.length)for(const row of e.table??[])add(row.club,6)
+    if(policy?.securedBonuses){
+      const seen=new Set<string>()
+      for(const f of e.fixtures)if(['R16','QF','SF','final'].includes(f.stage))
+        for(const id of [f.home,f.away]){
+          const key=f.stage+'/'+id
+          if(!seen.has(key)){seen.add(key);add(id,bonus)}
+        }
+    }
     for (const f of e.fixtures) {
       if (!f.counts || !f.score) continue
       const qualifier = /^(Q[123]|PO)/.test(f.stage)
-      const reached = ['R16','QF','SF','final'].includes(f.stage) && f.leg!==2 ? bonus : 0
+      const reached = !policy?.securedBonuses&&['R16','QF','SF','final'].includes(f.stage) && f.leg!==2 ? bonus : 0
       for (const id of [f.home,f.away]) {
         const margin = (f.score.hg-f.score.ag)*(id===f.home?1:-1)
         const points = 1+Math.sign(margin)
@@ -54,8 +62,9 @@ export function seasonScores(year:number, editions:Edition[], opening?:typeof im
     if(leagueSettled)for (const [id,total] of Object.entries(league)) add(id,0,Math.max(0,floor-total))
   }
   for (const host of Object.keys(associations)) {
-    const divisor=opening?.qualifying[host]?.[0] ?? members.get(host)!.size
-    associations[host]=truncate(associations[host]/divisor)
+    const divisor=opening?.qualifying[host]?.[0] ?? policy?.entitledDivisors?.[host] ?? members.get(host)?.size??0
+    if(divisor>0)associations[host]=truncate(associations[host]/divisor)
+    else delete associations[host]
   }
   return { year, clubs, associations }
 }

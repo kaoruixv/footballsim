@@ -151,6 +151,9 @@ export function splitPlayoffs(cal:Calendar, leagues:Map<string,Edition>, year:nu
 // GFL 2026/27 §§3–4. A missing Rock Cup cannot be treated as evidence
 // that the champion won both competitions.
 export function gibraltarPlayoff(cal:Calendar, leagues:Map<string,Edition>,year:number,places:number) {
+  const v3=cal.input.options.qualificationPolicy==='annex-v3'
+  // The GFA introduced European playoffs from 2026/27, not 2025/26.
+  if(v3&&year<2026)return
   const e=leagues.get('GIB.1'), cup=leagues.get('GIB.Cup')
   if(!e?.complete || e.table?.length!==11) return
   if(!cup?.champion) { warning(e,'Rock Cup result unavailable. European playoff withheld.'); return }
@@ -165,7 +168,13 @@ export function gibraltarPlayoff(cal:Calendar, leagues:Map<string,Edition>,year:
     field=[...ids.slice(2,5),play.winner]
   } else if(places===4) {
     field=[...ids.slice(2,6).filter(id=>id!==winner).slice(-3),ids[6]]
-    if(field.includes(winner)) { warning(e,'Challenge winner also won the cup. Ruling required.'); return }
+    if(field.includes(winner)) {
+      if(!v3){warning(e,'Challenge winner also won the cup. Ruling required.');return}
+      // GFA §5.8 leaves the exceptional overlap to a merit-based ruling.
+      // Project four remaining Championship Group clubs, not a duplicate.
+      field=ids.slice(2,6).filter(id=>id!==winner)
+      warning(e,'GFA §5.8 exceptional cup overlap: merit-based simulated playoff field; official decisions override.')
+    }
     e.complete=false
   } else return
   const winners=cal.round(e,'europe-SF',[{home:field[0],away:field[3]},{home:field[1],away:field[2]}],date('05-08'))
@@ -222,13 +231,17 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
   if(year===2025)hosts.push('BEL')
   if(year>=2027)hosts.push('SRB')
   if(!hosts.some(host=>leagues.get(host+'.1')?.complete))return
-  const {awards,eligible}=domesticAwards(cal,leagues,order,year+1,true)
+  const v3=cal.input.options.qualificationPolicy==='annex-v3'
+  const review=v3||cal.input.options.qualificationPolicy==='annex-v2'
+  const {awards,eligible}=domesticAwards(cal,leagues,order,year+1,true,review)
   for(const host of hosts){
     const e=leagues.get(host+'.1'),cup=leagues.get(host+'.Cup')
     if(!e?.complete||!e.table)continue
     if(cup&&!cup.complete&&!cup.deferred){e.complete=false;continue}
     const places=awards.filter(a=>a.host===host)
     if(!places.at(-1)?.slot.startsWith('co.'))continue
+    const ruling=cal.regulation(e.competition,e.season)?.qualificationNomination
+    if(review&&ruling?.source.trim()&&ruling.lastRoute)continue
     const taken=new Set(places.slice(0,-1).map(a=>a.id))
     const ranked=e.table.map(r=>r.club)
     const available=(id:string)=>!taken.has(id)&&eligible(id,host)
@@ -270,13 +283,47 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
       if(host==='WAL'||host==='NIR'){
         field=ranked.slice(0,7).filter(available)
         if(host==='NIR'){
-          const winner=cal.regulation(e.competition,e.season)?.leagueCupWinner
+          const edition=leagues.get('NIR.LeagueCup')
+          const winner=review&&edition?(edition.complete?edition.champion:undefined):cal.regulation(e.competition,e.season)?.leagueCupWinner
+          if(review&&!v3){
+            // NIFL §7(a,b): ordinary fields are the five ranked
+            // teams (or four after an Irish Cup winner is removed),
+            // then the League Cup winner enters the final. Overlapping
+            // winners, altered quotas and exceptional licences require
+            // the committee's explicit ruling under §7(c–e).
+            const fifth=ranked.slice(2,7)
+            const fieldWithoutHolder=fifth.filter(id=>id!==holder)
+            const supported=!!winner&&!!holder&&fifth.length===5&&
+              !ranked.slice(0,2).includes(holder)&&ranked.includes(winner)&&
+              !fifth.includes(winner)&&available(winner)&&
+              taken.has(holder)&&taken.has(ranked[0])&&taken.has(ranked[1])&&
+              fieldWithoutHolder.every(available)
+            if(!supported){
+              warning(e,'NIFL League Cup or exceptional European playoff allocation requires an explicit regulation decision.')
+              continue
+            }
+            field=fieldWithoutHolder
+          }
+          if(v3&&!winner){
+            // Do not complete the European playoff before its cup feeder.
+            warning(e,'League Cup winner pending or unavailable.')
+            continue
+          }
+          if(v3){
+            // Ordinary projected committee treatment: exclude all already
+            // nominated teams; an otherwise eligible cup winner gets a bye
+            // to the final. An explicit NIFL ruling overrides this branch.
+            warning(e,'NIFL overlapping winners / eligibility: projected ordinary merit allocation; exceptional committee decisions require an explicit ruling.')
+          }
           if(winner&&available(winner)){
             leagueCup=winner
             field=field.filter(id=>id!==winner)
             if(!ranked.includes(winner))ranked.push(winner)
           }else if(!winner)warning(e,'League Cup winner unavailable. Only the league entrants contest the European playoff.')
         }
+      }
+      if(v3&&host==='NIR'&&field.length+Number(!!leagueCup)===1){
+        e.continentalWinner=leagueCup??field[0];continue
       }
       if(field.length+Number(!!leagueCup)<2||field.length>6){missing();continue}
       result=seededPlayoff(cal,e,field,ranked,day(start,6),day(start,leagueCup?17:12),leagueCup)

@@ -1,0 +1,237 @@
+{
+  "cutoff": "2026-01-01",
+  "sourceSeason": 2025,
+  "note": "Results settled in 2025; later archival publication is evidence of pre-cutoff outcomes only. No fixture or future cup result inferred.",
+  "associations": {
+    "NOR": {
+      "source": "https://www.rsssf.org/tablesn/noo2025.html",
+      "ranked": [
+        "3708f32bb85adbaedb82",
+        "6a84c428a4e9d42331ef",
+        "ed9f413cb1379cccfea1",
+        "b142c965968fd215d987",
+        "3fb7b4832bfd0c4dbcf0",
+        "88d3802a92ae6e2d3e28",
+        "6a6e12d71e5db5559133",
+        "5838c868601cf07c287b",
+        "192ed3d2435341b1da03",
+        "864710cee5cba8fd5b69",
+        "717cdcc7ab32446a16e9",
+        "36d20cd3fdbd623d76c2",
+        "af7e6089849f22f0bc4f",
+        "da00341249a5e0f02b21",
+        "652627fd59915ab425a1",
+        "be6caf2b4485676d97f4"
+      ],
+      "coverage": "final table",
+      "transitionCupWinner": "4e42c0b269dbe61e88b4",
+      "cupSource": "https://www.fotball.no/turneringer/nm-menn/2025/disse-starter-i-cupfinalen/"
+    },
+    "SWE": {
+      "source": "https://www.rsssf.org/tablesz/zwed2025.html",
+      "ranked": [
+        "f311e58ba25404facaf4",
+        "4e7a6b74a8f6ba59d7aa",
+        "5a2b3c312bcd5afedf15",
+        "44384e3d365f98764cff",
+        "4f6b8ed4d4c8dd68fee8",
+        "91f7230f8d4af4abe4ec",
+        "b4bf199a044864c90724",
+        "37ab0df9336ad0da86b3",
+        "a760f70082eb743c620f",
+        "67d695143856d24416c6",
+        "5ca4077898ca4fa34567",
+        "9ce532ee43ff9a89fcf7",
+        "076756ad50d4cab209ee",
+        "7d1feee539e45d2d51cb",
+        "389d545ad61daf735bc5",
+        "8ce7b0956fedc2048f04"
+      ],
+      "coverage": "final table"
+    },
+    "IRL": {
+      "source": "https://www.rsssf.org/tablesi/ier2025.html",
+      "ranked": [
+        "7902a42a22b2013222ef",
+        "04bfaade01d7a885b9d6",
+        "3ea95bf0907a45057826",
+        "e6a67429c423fb2fa579",
+        "0b95b249fc2d34dd344f",
+        "4433363574834b15e246",
+        "2803f3b1520c0c43068e",
+        "0d63074371c9b90a9ff6",
+        "1fb3d1262be3a721124a",
+        "5aa1dadc8219878978ec"
+      ],
+      "coverage": "final table",
+      "cupWinner": "7902a42a22b2013222ef"
+    },
+    "ISL": {
+      "source": "https://en.wikipedia.org/wiki/2025_Besta_deild_karla#Championship_Round",
+      "ranked": [
+        "740828790f32250e8b90",
+        "9d6c43004528007dc521",
+        "9da8a8be16ff77886d7a",
+        "cf65215d953936027f0c",
+        "d6fa30ff5e309a3e912b",
+        "f465d023a5ccbe97193a",
+        "2f255bf91875be885fe0",
+        "2b40ac41eb171c786676",
+        "6e9a88e63ec44f1ebcdf",
+        "719b3c3384f2a13a5c69",
+        "6e0b9f99dd222d025354",
+        "9c12bb048441af45dda4"
+      ],
+      "coverage": "final table",
+      "cupWinner": "6e0b9f99dd222d025354",
+      "cupSource": "https://en.wikipedia.org/wiki/2025_Icelandic_Cup"
+    },
+    "LVA": {
+      "source": "https://www.rsssf.org/tablesl/let2025.html",
+      "ranked": [
+        "33e05fa611f04c7edcf9",
+        "c763a3926c2e91597b51",
+        "92a5955d4ed90e186f39",
+        "6eef8c4ca432f20a6f57",
+        "ec2dcf4e380aa5096472",
+        "5bc98bd21c1fd5c3682c",
+        "128c87783f306eb6d481",
+        "1f606a82cf8f5eb594f0",
+        "4449eb061d8942d75412",
+        "07c1ca0f5262659c758f"
+      ],
+      "coverage": "final table",
+      "cupWinner": "ec2dcf4e380aa5096472"
+    },
+    "FIN": {
+      "source": "https://www.rsssf.org/tablesf/fin2025.html",
+      "ranked": [
+        "80c8ec48544f7381920a",
+        "d5d08420de076f754721",
+        "d01b4628308022147f85",
+        "dae5bb4f4e29df177677",
+        "39b51acef224a25e80d2",
+        "0f0f33fc3e8cae2cb931",
+        "8e3aa68dd145c6902c90",
+        "e925dfaa7ad9bc9f9949",
+        "3f7746e2633a63da0781",
+        "e27c52d48bbc88ea1d72",
+        "f9c717c3ba9b16de3db6",
+        "d744989986f779318b3d"
+      ],
+      "coverage": "final table",
+      "cupWinner": "39b51acef224a25e80d2"
+    },
+    "KAZ": {
+      "source": "https://www.rsssf.org/tablesk/kaz2025.html",
+      "ranked": [
+        "f0d978648bc630d7c0b4",
+        "79dd98b81ad05c555122",
+        "40e339f2d7fd7e09ea49",
+        "191fd81b17fc77af508a",
+        "86c9e11ed9ecdf060948",
+        "51c19678f6066f341a9e",
+        "b34a2770643d214043ee",
+        "8ed28443164047016f70",
+        "88945e6623ae3b9716e3",
+        "38e1984bcb72bd7f7fbe",
+        "c6b9f0d61e18b44e4d37",
+        "5b6774ba1ca1ca4fc7f8",
+        "f5e1124dac1fa9f91d5e",
+        "5d6b8a92fae7c65b0a6c"
+      ],
+      "coverage": "final table",
+      "cupWinner": "40e339f2d7fd7e09ea49"
+    },
+    "FRO": {
+      "source": "https://www.rsssf.org/tablesf/far2025.html",
+      "ranked": [
+        "b98ec897d9701dec1402",
+        "77aa6ee5f0160e1a4707",
+        "40fd9d3493e62add453b",
+        "3e85142f5b5c3971ba51",
+        "b73166a63f34e47063cf",
+        "d4bf6a666870bc330fec",
+        "12b943a96506ba0a3cfa",
+        "d657573c0d2fa45bc66f",
+        "0928297ad0ac71bc7638",
+        "96fec26c21fc8c445f9d"
+      ],
+      "coverage": "final table",
+      "cupWinner": "b98ec897d9701dec1402"
+    },
+    "LTU": {
+      "source": "https://www.rsssf.org/tablesl/lito2025.html",
+      "ranked": [
+        "8eb3412d14c1c133f56a",
+        "f702cdfd54c6adfcf4d9",
+        "017c9cb5777a41c09578",
+        "e07d437656468097e033",
+        "318301b5b1ab67fb8238",
+        "cb6d7966468d639231e2",
+        "475196b1237c3580d8fe",
+        "7a690cca775e26d7472e",
+        "7b5f28cb78285681c82b",
+        "f3a1d3c6734663b7e0da"
+      ],
+      "coverage": "final table",
+      "cupWinner": "cb6d7966468d639231e2",
+      "cupSource": "https://www.lff.lt/2025-uju-fpro-lff-taure-dramatiskai-iskovojo-panevezio-klubas/"
+    },
+    "EST": {
+      "source": "https://www.rsssf.org/tablese/est2025.html",
+      "ranked": [
+        "70271b19242b9ac5c75f",
+        "e1977b91b90fc3a5183d",
+        "e0f046d821b9fe870367",
+        "a683d9000f2cd310f804",
+        "3e54f6d8c27077ba56a0",
+        "d977b5f034d648016215",
+        "b104bcf905db60d292d9",
+        "a62fbda5985354836fe8",
+        "b2e56b48f4a791d5909b",
+        "f7ed229a17343ba81286"
+      ],
+      "coverage": "final table"
+    },
+    "GEO": {
+      "source": "https://www.rsssf.org/tablesg/geor2025.html",
+      "ranked": [
+        "b885802e538d97e04027",
+        "b2ddf0c7ceed23c913db",
+        "f1dd31723c89ba103512",
+        "27faea72c3fb5c22251e",
+        "5f2cf8bf358aa5efc26f",
+        "ffe7eb607413e650e88f",
+        "de221da5c44648ce810f",
+        "937109f045903cb3d676",
+        "439209e5747865ba65d9",
+        "d36f3b38bd1c08c93858"
+      ],
+      "coverage": "final table",
+      "cupWinner": "b2ddf0c7ceed23c913db"
+    },
+    "BLR": {
+      "source": "https://www.rsssf.org/tablesw/witr2025.html",
+      "ranked": [
+        "693c7f4a2efe13d7eadc",
+        "a9729611f488d935af91",
+        "fe597eb82469e5bfe19e",
+        "42098bebef106346129d",
+        "6d525f85392400cf4f4c",
+        "a7f34034cb98c4d9db76",
+        "6d1b9a8b23ff28f59550",
+        "6def1fad34c7d101d5b6",
+        "4704db0358bec2064876",
+        "a07a405c27f46afa598f",
+        "7f9fd40b10d79ea07fe8",
+        "ee3b3b757fa32c920889",
+        "cfd0b5f36ddea596a5b4",
+        "ac8e4f9d98f84c1c75ad",
+        "7266130f09c0fbdaf8f0",
+        "c84a83a185bb827d0d8d"
+      ],
+      "coverage": "final table"
+    }
+  }
+}

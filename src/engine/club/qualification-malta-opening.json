@@ -1,0 +1,1140 @@
+{
+  "season": "2025-26",
+  "cutoff": "2026-01-01",
+  "sources": [
+    "https://almanacstats.com/football/malta/premier-league-malta/2025-2026",
+    "https://www.maltafootball.com/2025/12/26/mpl-revises-yohealth-malta-premier-opening-round-top-6-and-bottom-6-match-day-15-fixtures-releases-match-day-16-fixtures/"
+  ],
+  "recorded": [
+    {
+      "date": "2025-08-16",
+      "stage": "opening",
+      "round": 1,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 0,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-16",
+      "stage": "opening",
+      "round": 1,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "c892ce0fb5a6523926e1",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-17",
+      "stage": "opening",
+      "round": 1,
+      "home": "7c4c022ee0b58077018d",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-17",
+      "stage": "opening",
+      "round": 1,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-17",
+      "stage": "opening",
+      "round": 1,
+      "home": "f667be7ad615ce3deaff",
+      "away": "015e7abed1bedaf2286b",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-18",
+      "stage": "opening",
+      "round": 1,
+      "home": "87a10af4dccd690591ee",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 5,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-22",
+      "stage": "opening",
+      "round": 2,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-23",
+      "stage": "opening",
+      "round": 2,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "015e7abed1bedaf2286b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-23",
+      "stage": "opening",
+      "round": 2,
+      "home": "5ec9d879a71a843f31a9",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 0,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-24",
+      "stage": "opening",
+      "round": 2,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "87a10af4dccd690591ee",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-24",
+      "stage": "opening",
+      "round": 2,
+      "home": "f667be7ad615ce3deaff",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-08-31",
+      "stage": "opening",
+      "round": 2,
+      "home": "36a098add88f27e6ec7b",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-12",
+      "stage": "opening",
+      "round": 3,
+      "home": "015e7abed1bedaf2286b",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-12",
+      "stage": "opening",
+      "round": 3,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-13",
+      "stage": "opening",
+      "round": 3,
+      "home": "36a098add88f27e6ec7b",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-13",
+      "stage": "opening",
+      "round": 3,
+      "home": "87a10af4dccd690591ee",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-13",
+      "stage": "opening",
+      "round": 3,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-13",
+      "stage": "opening",
+      "round": 3,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-16",
+      "stage": "opening",
+      "round": 4,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-16",
+      "stage": "opening",
+      "round": 4,
+      "home": "015e7abed1bedaf2286b",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-16",
+      "stage": "opening",
+      "round": 4,
+      "home": "f667be7ad615ce3deaff",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 2,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-16",
+      "stage": "opening",
+      "round": 4,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-17",
+      "stage": "opening",
+      "round": 4,
+      "home": "7c4c022ee0b58077018d",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-17",
+      "stage": "opening",
+      "round": 4,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "87a10af4dccd690591ee",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-20",
+      "stage": "opening",
+      "round": 5,
+      "home": "36a098add88f27e6ec7b",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 0,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-20",
+      "stage": "opening",
+      "round": 5,
+      "home": "7c4c022ee0b58077018d",
+      "away": "015e7abed1bedaf2286b",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-20",
+      "stage": "opening",
+      "round": 5,
+      "home": "87a10af4dccd690591ee",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-20",
+      "stage": "opening",
+      "round": 5,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-21",
+      "stage": "opening",
+      "round": 5,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-21",
+      "stage": "opening",
+      "round": 5,
+      "home": "5ec9d879a71a843f31a9",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-23",
+      "stage": "opening",
+      "round": 6,
+      "home": "7c4c022ee0b58077018d",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-23",
+      "stage": "opening",
+      "round": 6,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "87a10af4dccd690591ee",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-24",
+      "stage": "opening",
+      "round": 6,
+      "home": "5ec9d879a71a843f31a9",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-24",
+      "stage": "opening",
+      "round": 6,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-24",
+      "stage": "opening",
+      "round": 6,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 4,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-24",
+      "stage": "opening",
+      "round": 6,
+      "home": "015e7abed1bedaf2286b",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-27",
+      "stage": "opening",
+      "round": 7,
+      "home": "36a098add88f27e6ec7b",
+      "away": "87a10af4dccd690591ee",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-27",
+      "stage": "opening",
+      "round": 7,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "015e7abed1bedaf2286b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-28",
+      "stage": "opening",
+      "round": 7,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-28",
+      "stage": "opening",
+      "round": 7,
+      "home": "7c4c022ee0b58077018d",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 0,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-28",
+      "stage": "opening",
+      "round": 7,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-09-28",
+      "stage": "opening",
+      "round": 7,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 0,
+        "ag": 4
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-02",
+      "stage": "opening",
+      "round": 8,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 3,
+        "ag": 4
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-02",
+      "stage": "opening",
+      "round": 8,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-03",
+      "stage": "opening",
+      "round": 8,
+      "home": "87a10af4dccd690591ee",
+      "away": "015e7abed1bedaf2286b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-03",
+      "stage": "opening",
+      "round": 8,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-05",
+      "stage": "opening",
+      "round": 8,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-05",
+      "stage": "opening",
+      "round": 8,
+      "home": "f667be7ad615ce3deaff",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-24",
+      "stage": "opening",
+      "round": 9,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-24",
+      "stage": "opening",
+      "round": 9,
+      "home": "760e5150ca10f34c80a9",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-25",
+      "stage": "opening",
+      "round": 9,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "87a10af4dccd690591ee",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-25",
+      "stage": "opening",
+      "round": 9,
+      "home": "015e7abed1bedaf2286b",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-26",
+      "stage": "opening",
+      "round": 9,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-26",
+      "stage": "opening",
+      "round": 9,
+      "home": "f667be7ad615ce3deaff",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-28",
+      "stage": "opening",
+      "round": 10,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "760e5150ca10f34c80a9",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-28",
+      "stage": "opening",
+      "round": 10,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 0,
+        "ag": 4
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-29",
+      "stage": "opening",
+      "round": 10,
+      "home": "87a10af4dccd690591ee",
+      "away": "c892ce0fb5a6523926e1",
+      "score": {
+        "hg": 2,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-29",
+      "stage": "opening",
+      "round": 10,
+      "home": "015e7abed1bedaf2286b",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-29",
+      "stage": "opening",
+      "round": 10,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 3,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-10-29",
+      "stage": "opening",
+      "round": 10,
+      "home": "7c4c022ee0b58077018d",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-01",
+      "stage": "opening",
+      "round": 11,
+      "home": "5ec9d879a71a843f31a9",
+      "away": "36a098add88f27e6ec7b",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-01",
+      "stage": "opening",
+      "round": 11,
+      "home": "87a10af4dccd690591ee",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-01",
+      "stage": "opening",
+      "round": 11,
+      "home": "015e7abed1bedaf2286b",
+      "away": "c892ce0fb5a6523926e1",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-02",
+      "stage": "opening",
+      "round": 11,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 0,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-02",
+      "stage": "opening",
+      "round": 11,
+      "home": "a2e4bd1306590276cd0a",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 0,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-03",
+      "stage": "opening",
+      "round": 11,
+      "home": "760e5150ca10f34c80a9",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-22",
+      "stage": "opening-top",
+      "round": 12,
+      "home": "36a098add88f27e6ec7b",
+      "away": "3908e3cf6313a8cb9933",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-23",
+      "stage": "opening-top",
+      "round": 12,
+      "home": "015e7abed1bedaf2286b",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-23",
+      "stage": "opening-top",
+      "round": 12,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-24",
+      "stage": "opening-bottom",
+      "round": 12,
+      "home": "760e5150ca10f34c80a9",
+      "away": "f37bf777cfe7a1c3f85b",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-24",
+      "stage": "opening-bottom",
+      "round": 12,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 2,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-11-25",
+      "stage": "opening-bottom",
+      "round": 12,
+      "home": "87a10af4dccd690591ee",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-11",
+      "stage": "opening-bottom",
+      "round": 13,
+      "home": "760e5150ca10f34c80a9",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 3,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-12",
+      "stage": "opening-bottom",
+      "round": 13,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 1,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-12",
+      "stage": "opening-bottom",
+      "round": 13,
+      "home": "87a10af4dccd690591ee",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-13",
+      "stage": "opening-top",
+      "round": 13,
+      "home": "015e7abed1bedaf2286b",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 2,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-14",
+      "stage": "opening-top",
+      "round": 13,
+      "home": "36a098add88f27e6ec7b",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 1,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-14",
+      "stage": "opening-top",
+      "round": 13,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "c892ce0fb5a6523926e1",
+      "score": {
+        "hg": 1,
+        "ag": 2
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-18",
+      "stage": "opening-bottom",
+      "round": 14,
+      "home": "87a10af4dccd690591ee",
+      "away": "9e7a3c3307b53b7288fd",
+      "score": {
+        "hg": 3,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-19",
+      "stage": "opening-bottom",
+      "round": 14,
+      "home": "760e5150ca10f34c80a9",
+      "away": "a2e4bd1306590276cd0a",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-19",
+      "stage": "opening-bottom",
+      "round": 14,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "f667be7ad615ce3deaff",
+      "score": {
+        "hg": 2,
+        "ag": 3
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-20",
+      "stage": "opening-top",
+      "round": 14,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "7c4c022ee0b58077018d",
+      "score": {
+        "hg": 1,
+        "ag": 0
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-20",
+      "stage": "opening-top",
+      "round": 14,
+      "home": "015e7abed1bedaf2286b",
+      "away": "c892ce0fb5a6523926e1",
+      "score": {
+        "hg": 2,
+        "ag": 1
+      },
+      "source": "historical"
+    },
+    {
+      "date": "2025-12-21",
+      "stage": "opening-top",
+      "round": 14,
+      "home": "36a098add88f27e6ec7b",
+      "away": "5ec9d879a71a843f31a9",
+      "score": {
+        "hg": 6,
+        "ag": 1
+      },
+      "source": "historical"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-01-06",
+      "stage": "opening-top",
+      "round": 15,
+      "home": "c892ce0fb5a6523926e1",
+      "away": "7c4c022ee0b58077018d",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-07",
+      "stage": "opening-top",
+      "round": 15,
+      "home": "015e7abed1bedaf2286b",
+      "away": "36a098add88f27e6ec7b",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-07",
+      "stage": "opening-top",
+      "round": 15,
+      "home": "3908e3cf6313a8cb9933",
+      "away": "5ec9d879a71a843f31a9",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-10",
+      "stage": "opening-top",
+      "round": 16,
+      "home": "36a098add88f27e6ec7b",
+      "away": "c892ce0fb5a6523926e1",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-10",
+      "stage": "opening-top",
+      "round": 16,
+      "home": "015e7abed1bedaf2286b",
+      "away": "3908e3cf6313a8cb9933",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-11",
+      "stage": "opening-top",
+      "round": 16,
+      "home": "7c4c022ee0b58077018d",
+      "away": "5ec9d879a71a843f31a9",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-06",
+      "stage": "opening-bottom",
+      "round": 15,
+      "home": "87a10af4dccd690591ee",
+      "away": "760e5150ca10f34c80a9",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-08",
+      "stage": "opening-bottom",
+      "round": 15,
+      "home": "f37bf777cfe7a1c3f85b",
+      "away": "a2e4bd1306590276cd0a",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-08",
+      "stage": "opening-bottom",
+      "round": 15,
+      "home": "9e7a3c3307b53b7288fd",
+      "away": "f667be7ad615ce3deaff",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-11",
+      "stage": "opening-bottom",
+      "round": 16,
+      "home": "760e5150ca10f34c80a9",
+      "away": "9e7a3c3307b53b7288fd",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-11",
+      "stage": "opening-bottom",
+      "round": 16,
+      "home": "87a10af4dccd690591ee",
+      "away": "f37bf777cfe7a1c3f85b",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    },
+    {
+      "date": "2026-01-11",
+      "stage": "opening-bottom",
+      "round": 16,
+      "home": "f667be7ad615ce3deaff",
+      "away": "a2e4bd1306590276cd0a",
+      "source": "scheduled",
+      "publishedPairing": true,
+      "publishedDate": true
+    }
+  ]
+}
