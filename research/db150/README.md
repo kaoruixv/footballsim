@@ -11,7 +11,7 @@ No runtime registration, saved-game conversion or asset redistribution.
 
 * club stores the preferred name and home affiliation. identity maps all raw keys including historical
   keys to the research ID. seed_id links UUIDs. alias labels are observations, never globally unique.
-  crosswalk.csv contains 36 West continuity links, Wellington Phoenix across OFC and AFC, eight explicit
+  crosswalk.csv contains 78 West continuity links, Wellington Phoenix across OFC and AFC, eight explicit
   legacy keys, and 31 candidate continuity links. The latter require unique same-association names,
   nonoverlapping dates and an R3 key in Greece, Romania, Wales or Northern Ireland. They are reversible
   research links. Do not rewrite saves or combine first and reserve team records by name.
@@ -31,7 +31,7 @@ No runtime registration, saved-game conversion or asset redistribution.
 * overlap.csv flags 15 club/start combinations across ARG, YEM, JAM, MDV and VIE. These may represent
   successive seasons or promotions. uncontested excludes them. dated_membership additionally requires
   a baseline record or dated source or conservative known-by bound by the start. Regional holds on
-  licensing and promotion still apply. held excludes 41 identity/registry candidates from date mappings.
+  licensing and promotion still apply. held excludes 41 identity/registry candidates and 13 retired Portuguese placements from date mappings.
   review.csv lists 16 unresolved same-name sets, including possible reserves and local namesakes.
 * coverage.csv counts distinct clubs by host system, tier, role and date. Counts include retrospective,
   provisional and overlapping edition evidence. Fields count competition/group pairs, including stages.
@@ -41,13 +41,34 @@ No runtime registration, saved-game conversion or asset redistribution.
   across roles. pool_counts.csv covers the original reserve pools separately. Playoffs are not feeders.
   R6 cup evidence remains archived. Qualification and other non-league research stays in source trees.
 
+## Association audit · 27 December 2026
+
+associations.csv compares the 222 domestic headings in the [competition index](https://en.wikipedia.org/wiki/List_of_association_football_competitions)
+with mapped evidence. index.json records the checklist and workstream assignments.
+143 headings have domestic or associate fields at both starts, Afghanistan only in July and North Korea only
+in January. The other 77 include systems outside the expansion targets, registration holds and Liechtenstein.
+OFC Pro appears separately in coverage.csv. Empty columns list observed tier/role combinations with
+zero mapped clubs for that date. They include seasonal format changes. A blank review or a positive
+count does not certify a full roster or imply promotion rights.
+
+additions.json contains supplemental fields and source URLs. Each additions:j:k observation refers to
+zero-based field j and club k. addition-ids.json freezes the association and label mapping.
+All supplemental evidence is retrospective. field_review stores exceptions from review-notes.json.
+Two Costa Rican and two Congolese superseded places remain in observation only. Bolivia's departmental
+leagues run alongside national competition and Tahiti's second phase follows the first, so those
+combinations are excluded from simultaneous league conflict counts. retired.json preserves the old
+Portuguese keys. Western continuity links refer to 2026 entrants only. Historical labels remain in alias.
+
 ## Open dependencies
 
-gaps.csv combines regional limitations with Eastern UEFA audit rows. Check the region-specific coverage
-manifests for partial groups even where totals are positive. July has no mapped fields for ALG, ANG,
-BRU, CIV, COD, EGY, GHA, MAR, MNG, NGA, PRK, RSA, SEN, TAN, TPE, TUN and ZAM. Germany has 35 then
-11 feeder groups and France four then two. Bolivia lacks a separate mapped third-tier feeder field.
-Brazil has 27 state fields. Ecuador provincial rosters, Colombia and Venezuela amateur fields, Honduras
-regional pools, Turkmenistan and Vanuatu regional coverage remain incomplete. No automatic feeder path
-is assumed in Qatar, Papua New Guinea or Solomon Islands. Verify licenses, historical cutoffs,
-reserve relationships, and cross-association registration before any runtime use.
+gaps.csv preserves regional reports as received, including limitations later addressed here.
+Use associations.csv and coverage.csv for current counts, then consult field_review and the regional
+manifests for partial fields. All 14 CAF targets have July top-flight evidence. The five priority second
+tiers have 112 clubs in total. July feeder evidence covers 501 clubs across 13 CAF targets.
+South African provinces remain partial, DR Congo admissions provisional and Sudan's December draw
+does not establish either starting pool. Check Egyptian regional completeness and licensing.
+
+Other incomplete pools include Honduras, El Salvador, Trinidad and Tobago, Bangladesh, Sri Lanka,
+Yemen, Turkmenistan, Bolivia, Ecuador and Tahiti. Vanuatu's opening cup does not establish its league.
+American Samoa lacks a mapped field and Northern Mariana Islands entries remain on registry hold.
+Check reserve relationships, historical cutoffs and cross-association registration before runtime use.

@@ -74,6 +74,9 @@ for r in rows('global-clubs/aliases.csv'):
     labels.add((seed[r['club_id']],r['alias'],'global-clubs/aliases.csv:'+r['source_id']))
 for i,r in west['clubs'].items():
     club(i,r['country'],r['name'],'west/west.json')
+for i,n in read('db150/retired.json').items():
+    club(i,'POR',n,'841ff2ca:research/west/west.json')
+    holds.add(i)
 east=lines('uefa-east/members.jsonl')
 for r in east:
     club(r['id'],r['code'][:3],r['name'],'uefa-east/members.jsonl')
@@ -138,8 +141,32 @@ for (a,n),pair in byname.items():
 for key,n in read('west/aliases.json').items():
     a,label=key.split('|',1)
     matches={redirect.get(i,i) for i in byname[a[:3],norm(n)]}
-    if len(matches)==1:
-        labels.add((next(iter(matches)),label,'west/aliases.json'))
+    if len(matches)!=1:
+        matches={redirect.get(m['id'],m['id']) for m in west['memberships']
+                 if m['label']==label and m['group'].split('/')[1].startswith(a)}
+    assert len(matches)==1,(key,n,matches)
+    labels.add((next(iter(matches)),label,'west/aliases.json'))
+
+# Frozen association-scoped crosswalk. No fuzzy matching at import time.
+additional=read('db150/additions.json')
+links=read('db150/addition-ids.json')
+def host(row):
+    return 'BOL' if row['c']=='conmebol_bol3' else row['c'][:3].upper()
+
+for j,row in enumerate(additional):
+    a=host(row)
+    for label in row['clubs']:
+        i=links[a+'|'+label]
+        club(i,a,label,'db150/additions.json#'+str(j))
+        if i not in byname[a,norm(label)] and ids[i][1]==label:
+            byname[a,norm(label)].append(i)
+
+# The July pack labels the modern entrant with a defunct predecessor's name.
+tasmania='c71abb7cb66162cd1f26'
+assert redirect['r3-GER.5-SV%20Tasmania%20Berlin']==tasmania
+ids[tasmania]=('GER','SV Tasmania Berlin')
+labels.add((tasmania,'SV Tasmania Berlin','https://www.nofv-online.de/index.php/regionalliga-nordost.html'))
+
 assert not set(redirect.values()) & redirect.keys()
 db.executemany('INSERT INTO club VALUES(?,?,?)',[(i,a,n) for i,(a,n) in ids.items() if i not in redirect])
 db.executemany('INSERT INTO identity VALUES(?,?)',[(i,redirect.get(i,i)) for i in ids])
@@ -173,6 +200,8 @@ def regional(key,d,meta):
             sources=sources.split(';')
         src=[d['sources'][k] for k in sources]
         starts=season(e) if role!='archive' else ()
+        if c=='tkm_t2' and m.get('group')=='final':
+            role='playoff'
         if c in ('jpn_vision1','jpn_vision23','jpn_jfl_cup'):
             starts=[J]
         observe(key+':'+str(j),i,a,t,role,'aus_aleague' if c=='aus_aleague_men' else c,
@@ -249,8 +278,22 @@ def north(c,e):
     return 'CONCACAF',None,'archive'
 for j,(c,e,g,i,n,k,status,*_) in enumerate(lines('concacaf/memberships.jsonl')):
     a,t,role=north(c,e)
-    observe('concacaf:'+str(j),i,a,t,role,c,e,g,status,urls[str(k)],season(e) if role!='archive' else (),name=n)
+    if c=='crc3' and e=='2026-27' and i in ('a3f294d2eebdd0f2c561','89fc6a5b12b90b0f08d1'):
+        status='superseded'
+    observe('concacaf:'+str(j),i,a,t,role,c,e,g,status,urls[str(k)],season(e) if role!='archive' and status!='superseded' else (),name=n)
 
+for j,row in enumerate(additional):
+    a=host(row)
+    starts={'JUL':[L],'JAN':[J],'BOTH':dates}[row['starts']]
+    for pos,label in enumerate(row['clubs']):
+        i=links[a+'|'+label]
+        # August list predates first-division reinstatements. Retain the conflicting evidence.
+        inactive=(row['c']=='cod_t2' and label in ('AC Butras','FC MK'))
+        status='superseded' if inactive else 'reported'
+        mapped=() if inactive or row['role']=='archive' else starts
+        observe(f'additions:{j}:{pos}',i,a,row['t'],row['role'],row['c'],row['edition'],
+                row['g'],status,dict(url=row['url'],note=row['note'],accessed='2026-12-27'),
+                mapped,name=label)
 db.executemany('INSERT INTO alias VALUES(?,?,?)',sorted(labels))
 db.executescript("""
 CREATE TABLE seed_id(seed TEXT PRIMARY KEY, raw_id TEXT REFERENCES identity);
@@ -266,20 +309,23 @@ CREATE VIEW uncontested AS
  (SELECT 1 FROM overlap o WHERE o.start=m.start AND o.club_id=m.club_id);
 CREATE VIEW dated_membership AS SELECT * FROM uncontested WHERE dated=1;
 CREATE TABLE overlap AS SELECT start,host,club_id,group_concat(DISTINCT competition) competitions
- FROM membership WHERE role IN ('league','feeder') GROUP BY start,host,club_id
+ FROM membership WHERE role IN ('league','feeder') AND competition!='conmebol_bol3' AND NOT (competition='tah_l2' AND subgroup='Phase 2') GROUP BY start,host,club_id
  HAVING count(DISTINCT competition)>1;
 CREATE INDEX conflict_lookup ON overlap(start,club_id);
 CREATE TABLE held(raw_id TEXT PRIMARY KEY REFERENCES identity, reason TEXT);
 CREATE TABLE review(association TEXT, label TEXT, candidates TEXT);
 CREATE TABLE gap(source TEXT,details TEXT);
+CREATE TABLE field_review(competition TEXT, edition TEXT, note TEXT, source TEXT);
+
 """)
+db.executemany('INSERT INTO field_review VALUES(?,?,?,?)',read('db150/review-notes.json'))
 for d in [ae,aw,oc,dict(clubs=na),dict(clubs=ctx['associate_clubs']),
           dict(clubs=[dict(r,club_id=i) for i,r in caf['clubs'].items()])]:
     for r in d['clubs']:
         if r.get('seed_id'):
             assert seed.setdefault(r['seed_id'],r['club_id'])==r['club_id']
 db.executemany('INSERT INTO seed_id VALUES(?,?)',sorted(seed.items()))
-db.executemany('INSERT INTO held VALUES(?,?)',[(i,'identity or registry hold') for i in sorted(holds)])
+db.executemany('INSERT INTO held VALUES(?,?)',[(i,'retired West placement' if i.startswith('west-') else 'identity or registry hold') for i in sorted(holds)])
 db.execute("INSERT INTO held SELECT DISTINCT raw_id,status FROM observation WHERE status='review-collision'")
 for (a,n),candidates in sorted(byname.items()):
     keys=sorted({redirect.get(i,i) for i in candidates})
@@ -308,7 +354,7 @@ export('gaps','SELECT * FROM gap ORDER BY source,details')
 db.executescript("""
 CREATE TABLE coverage AS
  WITH levels AS (SELECT DISTINCT host,coalesce(tier,'') tier,role FROM observation WHERE role NOT IN ('archive','pool','playoff')
- UNION SELECT 'BOL','3','feeder'),
+),
  starts AS (SELECT DISTINCT start FROM snapshot)
  SELECT host,tier,role,start,count(DISTINCT club_id) clubs,count(DISTINCT competition||'/'||coalesce(subgroup,'')) fields,
  count(DISTINCT CASE WHEN dated THEN club_id END) dated_clubs
@@ -318,6 +364,43 @@ CREATE TABLE coverage AS
  GROUP BY host,tier,role,start;
 """)
 export('coverage','SELECT * FROM coverage ORDER BY host,tier,role,start')
+# Keep the discovery index independent of the set of observed leagues.
+index=read('db150/index.json')
+db.execute('CREATE TABLE association(host TEXT PRIMARY KEY,label TEXT,region TEXT,source TEXT,accessed TEXT)')
+db.executemany('INSERT INTO association VALUES(?,?,?,?,?)',
+               [(a,n,r,index['source'],index['accessed']) for a,(n,r) in index['associations'].items()])
+notes={
+    'LIE':'Clubs use the Swiss system', 'ASA':'No assigned 2026 field', 'NMI':'Registry hold', 'PRK':'No verified July field',
+    'NIR':'July tier 3 classified as feeder', 'JPN':'January transition then regular leagues',
+    'AFG':'July only', 'MNG':'Interim tournament only in July', 'SGP':'Parallel system',
+    'SDN':'December qualifying draw cannot establish either start',
+    'COD':'Provisional draw after two reinstatements', 'RSA':'Partial provinces and unresolved combined name',
+    'EGY':'Check regional group completeness', 'SLV':'Check restructured feeder system',
+    'CRC':'Two replacements applied. Group D needs confirmation', 'HON':'Partial January regional evidence',
+    'TRI':'Await new second tier list', 'DOM':'U23 coverage unresolved',
+    'BOL':'Four departmental fields and partial Tarija', 'ECU':'Provincial rosters incomplete',
+    'VEN':'Amateur coverage incomplete', 'COL':'Amateur coverage incomplete',
+    'BRA':'State fields, no national tier 5', 'TKM':'Incomplete zones. Final round separate',
+    'YEM':'January tournament only for tier 2', 'TAH':'Eight phase two places unresolved',
+    'VAN':'Regional opening cup archived separately', 'KIR':'Associate reference', 'TUV':'Associate reference',
+    **dict.fromkeys(['QAT','PNG','SOL'],'Feeder pathway unconfirmed'),
+    **dict.fromkeys(['AUS','USA','CAN'],'Separate systems. Do not infer automatic promotion')
+}
+db.execute('CREATE TABLE audit(host TEXT PRIMARY KEY REFERENCES association,jan INTEGER,jan_feeders INTEGER,jan_empty TEXT,jul INTEGER,jul_feeders INTEGER,jul_empty TEXT,review TEXT)')
+for a in index['associations']:
+    values=[]
+    for start in dates:
+        values.extend(db.execute("""SELECT count(DISTINCT club_id),
+            count(DISTINCT CASE WHEN role='feeder' THEN club_id END)
+            FROM membership WHERE host=? AND start=? AND role NOT IN ('pool','playoff')""",(a,start)).fetchone())
+        values.append('|'.join(f'{r} {t}'.strip() for r,t in db.execute(
+            'SELECT role,tier FROM coverage WHERE host=? AND start=? AND clubs=0 ORDER BY role,tier',(a,start))))
+    note=notes.get(a,'')
+    if not values[0] and not values[3] and not note:
+        note='Index only. No mapped domestic roster'
+    db.execute('INSERT INTO audit VALUES(?,?,?,?,?,?,?,?)',(a,*values,note))
+export('associations','SELECT region,label,audit.* FROM association JOIN audit USING(host) ORDER BY region,label')
+
 def count(sql):
     return db.execute(sql).fetchone()[0]
 summary={t:count('SELECT count(*) FROM '+t) for t in ['identity','club','observation','membership','review','held','overlap']}

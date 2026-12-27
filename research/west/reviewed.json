@@ -1,0 +1,1742 @@
+{
+  "1a892cd378d1425dce6f": {
+    "kind": "B",
+    "name": "FC Lausanne-Sport M-21",
+    "parent": "1b051808a4fd40da9731",
+    "parentLabel": "FC Lausanne"
+  },
+  "2aebc7a0a1a57a8da928": {
+    "kind": "B",
+    "name": "Servette FC M-21",
+    "parent": "f2d25af0f7d49fa12f08",
+    "parentLabel": "Servette FC"
+  },
+  "35b40f5608358d35caf6": {
+    "kind": "B",
+    "name": "FC Sion M-21",
+    "parent": "b2de025379e3c4fb54ae",
+    "parentLabel": "FC Sion"
+  },
+  "97949339a48e8aa6e09f": {
+    "kind": "B",
+    "name": "Milan Futuro",
+    "parent": "074db183ea3f352bdc58",
+    "parentLabel": "AC Milan"
+  },
+  "west-AUT-104b9b153a157483a45e": {
+    "kind": "B",
+    "name": "TSV Hartberg II",
+    "parent": "4c667e10f47ba721e187",
+    "parentLabel": "TSV Hartberg"
+  },
+  "west-AUT-1348e9e4d73374ef8b80": {
+    "kind": "B",
+    "name": "First Vienna FC II",
+    "parent": "b227aece347e2a705096",
+    "parentLabel": "First Vienna FC"
+  },
+  "west-AUT-48e59afb59c5c0676ff7": {
+    "kind": "B",
+    "name": "Admira Wacker Amateure",
+    "parent": "126916c85b839362777e",
+    "parentLabel": "FC Admira Wacker Mödling"
+  },
+  "west-AUT-615462257fd07c4d57d7": {
+    "kind": "joint",
+    "name": "SpG Neudorf/Parndorf Juniors",
+    "parent": "b8a952a17788a040798e",
+    "parentLabel": "SC-ESV Parndorf",
+    "source": "https://www.sc-esv-parndorf.at/cms/index.php?Itemid=42"
+  },
+  "west-AUT-80e74ccbacb5bea6d0b9": {
+    "kind": "B",
+    "name": "Austria Klagenfurt II",
+    "parent": "8fbbeb44ada85625fccf",
+    "parentLabel": "Austria Klagenfurt"
+  },
+  "west-AUT-849d06f67af06493101f": {
+    "kind": "B",
+    "name": "WSG Tirol II",
+    "parent": "16b35f10ba19c23061f4",
+    "parentLabel": "WSG Tirol"
+  },
+  "west-AUT-94d530a30d6af4f05f9c": {
+    "kind": "B",
+    "name": "SC Austria Lustenau II (Amateure)",
+    "parent": "c886fde0ea4c572ea3ec",
+    "parentLabel": "Austria Lustenau"
+  },
+  "west-AUT-9541f9a9c075de782415": {
+    "kind": "B",
+    "name": "ASKÖ Oedt II",
+    "parent": "968fafd851869ed9bae0",
+    "parentLabel": "ASKÖ Oedt",
+    "source": "https://de.wikipedia.org/wiki/ASK%C3%96_Oedt"
+  },
+  "west-AUT-a325d57afdeeb5615d71": {
+    "kind": "B",
+    "name": "SKN St. Pölten Amateure",
+    "parent": "d0b9aae83963f8aac4bb",
+    "parentLabel": "SKN St. Pölten"
+  },
+  "west-AUT-b440e80386d7179cdf07": {
+    "kind": "B",
+    "name": "SV teampool Seekirchen Juniors",
+    "parent": "f8cbea1c6254fa518780",
+    "parentLabel": "SV Seekirchen",
+    "source": "https://new.svseekirchen.at/index.php/juniors/"
+  },
+  "west-AUT-c4b1b3f2f916dad7d109": {
+    "kind": "B",
+    "name": "Floridsdorfer AC II",
+    "parent": "a7abfe0a794c2e6c3a52",
+    "parentLabel": "Floridsdorfer AC"
+  },
+  "west-AUT-f43b8fe90265e5862fa1": {
+    "kind": "B",
+    "name": "SKU Ertl Glas Amstetten Amateure",
+    "parent": "ed6667a945e7e6f58427",
+    "parentLabel": "SK Union Amstetten"
+  },
+  "west-BEL-412d440b88c9a3a1b9e5": {
+    "kind": "B",
+    "name": "Habay-la-Neuve U23",
+    "parent": "west-BEL-a225026492dbff9e2347",
+    "parentLabel": "Habay-la-Neuve"
+  },
+  "west-BEL-488a11e58eaab1d6ece8": {
+    "kind": "B",
+    "name": "Rochefort U23",
+    "parent": "west-BEL-f1baecbc79e52d205427",
+    "parentLabel": "Rochefort"
+  },
+  "west-BEL-6606b0a0bf5f6d742425": {
+    "kind": "B",
+    "name": "Union SG B",
+    "parent": "e6387e79ccb4f43f501f",
+    "parentLabel": "Saint-Gilloise"
+  },
+  "west-BEL-8b04acc53808eeaf1b0a": {
+    "kind": "B",
+    "name": "Eupen U23",
+    "parent": "b85dc15006bfb43786bd",
+    "parentLabel": "KAS Eupen"
+  },
+  "west-BEL-8b239271c69804096802": {
+    "kind": "B",
+    "name": "OH Leuven U-23",
+    "parent": "01748ee0d43a0ad1446b",
+    "parentLabel": "Oud-Heverlee Leuven"
+  },
+  "west-BEL-93e914a87d4bc59777b1": {
+    "kind": "B",
+    "name": "Jong Cercle",
+    "parent": "1a14ae36b2e13d104732",
+    "parentLabel": "Cercle Brugge"
+  },
+  "west-BEL-9463425a6dbc1ba3e013": {
+    "kind": "B",
+    "name": "Jong Essevee",
+    "parent": "b7b9ef9de60896a048f4",
+    "parentLabel": "SV Zulte Waregem"
+  },
+  "west-BEL-94a0388fd91f430a478a": {
+    "kind": "B",
+    "name": "Jong KV Mechelen",
+    "parent": "94be2984c673acd21fba",
+    "parentLabel": "KV Mechelen"
+  },
+  "west-BEL-d3b14c2cd39c83791fc8": {
+    "kind": "B",
+    "name": "La Louvière U23",
+    "parent": "582f5a7583b8d9d8f0b0",
+    "parentLabel": "RAAL La Louvière"
+  },
+  "west-BEL-dd5ea54c2afa22084fd6": {
+    "kind": "B",
+    "name": "Lommel U23",
+    "parent": "1d3691261cf679059e11",
+    "parentLabel": "Lommel United"
+  },
+  "west-ESP-02bc467539004dbd2fc2": {
+    "kind": "B",
+    "name": "Peña Deportiva \"B\"",
+    "parent": "096e6c27ead84eada9c7",
+    "parentLabel": "Pena Deportiva"
+  },
+  "west-ESP-0507228a883ed53f9e5c": {
+    "kind": "C",
+    "name": "Eibar C",
+    "parent": "435c7177824c029c9047",
+    "parentLabel": "SD Eibar"
+  },
+  "west-ESP-0541b2adf4d77a192472": {
+    "kind": "B",
+    "name": "Sestao River \"B\"",
+    "parent": "f8e4169332d9c31a3f24",
+    "parentLabel": "Sestao River"
+  },
+  "west-ESP-16ea06d9fcd008f603ec": {
+    "kind": "B",
+    "name": "C. D. Eldense \"B\"",
+    "parent": "5d1f67065356c680d7a5",
+    "parentLabel": "CD Eldense"
+  },
+  "west-ESP-1fa1fd10aa3ee2f22b6e": {
+    "kind": "B",
+    "name": "Cieza B",
+    "parent": "5171c650137b25c39493",
+    "parentLabel": "Cieza",
+    "source": "https://www.estadioteca.es/autonomica/region-de-murcia/preferente-autonomica"
+  },
+  "west-ESP-2064d43ae338709c31f6": {
+    "kind": "B",
+    "name": "C.D. MOSTOLES U.R.J.C. \"B\"",
+    "parent": "west-ESP-51ed8a1338145b386013",
+    "parentLabel": "Móstoles URJC"
+  },
+  "west-ESP-21d5191720f2f63b10ec": {
+    "kind": "B",
+    "name": "C.D. ILLESCAS \"B\"",
+    "parent": "west-ESP-961961635d4ecd8a30c6",
+    "parentLabel": "Illescas"
+  },
+  "west-ESP-21fec6a2e36a9f24de43": {
+    "kind": "B",
+    "name": "SD Ponferradina \"B\"",
+    "parent": "bba818637f5aaeb32024",
+    "parentLabel": "SD Ponferradina"
+  },
+  "west-ESP-249e6c811f8d7b6ad6ed": {
+    "kind": "B",
+    "name": "CF Pozuelo de Alarcon \"B\"",
+    "parent": "west-ESP-9dcef8fec22408c8f370",
+    "parentLabel": "Pozuelo de Alarcón"
+  },
+  "west-ESP-27a5794e240eef975a7c": {
+    "kind": "B",
+    "name": "UB Conquense \"B\"",
+    "parent": "3335a87d1fc6be3e2833",
+    "parentLabel": "Conquense"
+  },
+  "west-ESP-3624d9de53a595b6d8ff": {
+    "kind": "B",
+    "name": "Leganés B",
+    "parent": "caeec4f670606fbedc86",
+    "parentLabel": "CD Leganés"
+  },
+  "west-ESP-375e6eae0546df0cf756": {
+    "kind": "B",
+    "name": "San Sebastián de los Reyes B",
+    "parent": "813a28201fc8efabfce2",
+    "parentLabel": "San Sebastián de los Reyes"
+  },
+  "west-ESP-39a1ac949cbf55b4d191": {
+    "kind": "B",
+    "name": "Mallorca B",
+    "parent": "e2dd7dc8f01da46fb55b",
+    "parentLabel": "RCD Mallorca"
+  },
+  "west-ESP-3e36e90f764b3cc3aaa9": {
+    "kind": "C",
+    "name": "Real Sporting de Gijón \"C\"",
+    "parent": "bdf729e82d14fb8b00b1",
+    "parentLabel": "Sporting Gijón"
+  },
+  "west-ESP-485ae6ce589abb9b5857": {
+    "kind": "B",
+    "name": "Collerense \"B\"",
+    "parent": "west-ESP-f4c3ae766afee34cb9ba",
+    "parentLabel": "Collerense"
+  },
+  "west-ESP-4b0074faaf59247450d8": {
+    "kind": "B",
+    "name": "Calvo Sotelo Puertollano CF \"B\"",
+    "parent": "a02699bec67c863ec252",
+    "parentLabel": "Calvo Sotelo"
+  },
+  "west-ESP-4dd403677df67d6ca9c4": {
+    "kind": "B",
+    "name": "LAS ROZAS C.F. \"B\"",
+    "parent": "west-ESP-fa421be582a1a54cf330",
+    "parentLabel": "Las Rozas"
+  },
+  "west-ESP-4ec3a46836c6996abe10": {
+    "kind": "B",
+    "name": "C. D. Calahorra \"B\"",
+    "parent": "west-ESP-37fffafd035949153780",
+    "parentLabel": "Calahorra"
+  },
+  "west-ESP-525d8e1b1fd825434ec9": {
+    "kind": "B",
+    "name": "UD Ibiza \"B\"",
+    "parent": "ab610b16c398a7b7571c",
+    "parentLabel": "UD Ibiza"
+  },
+  "west-ESP-59610687c6af3df2ceeb": {
+    "kind": "C",
+    "name": "Villarreal C",
+    "parent": "b3ae10641b35f876253c",
+    "parentLabel": "Villarreal CF"
+  },
+  "west-ESP-67261dc5b13e3a30c059": {
+    "kind": "B",
+    "name": "BEASAIN S.D. \"B\"",
+    "parent": "4a51ee278cd25d99acf7",
+    "parentLabel": "Beasain"
+  },
+  "west-ESP-6ad392b8a2d009504ea9": {
+    "kind": "B",
+    "name": "Náxara C. D. \"B\"",
+    "parent": "f3b5ab0e0c7fe4c6be42",
+    "parentLabel": "Naxara"
+  },
+  "west-ESP-722e9e226f98936163c2": {
+    "kind": "C",
+    "name": "Sevilla C",
+    "parent": "528751c4aefa7f152fbf",
+    "parentLabel": "Sevilla FC"
+  },
+  "west-ESP-72b999b59c6c5505ff15": {
+    "kind": "B",
+    "name": "C.D. REVILLA \"B\"",
+    "parent": "west-ESP-4bab1c9b398d2040142a",
+    "parentLabel": "Revilla"
+  },
+  "west-ESP-7466d75da4926d2fd5fc": {
+    "kind": "C",
+    "name": "Alavés C",
+    "parent": "ecb2ac13ddf31c698687",
+    "parentLabel": "Deportivo Alavés"
+  },
+  "west-ESP-74cef0edef2b0a583d29": {
+    "kind": "B",
+    "name": "CD Quintanar del Rey \"B\"",
+    "parent": "d1dffcc5f75a0cc79cbc",
+    "parentLabel": "Quintanar del Rey"
+  },
+  "west-ESP-77f103b30c84ec268791": {
+    "kind": "B",
+    "name": "Atlético Levante",
+    "parent": "ad5ef26411b3c5b8978d",
+    "parentLabel": "Levante UD"
+  },
+  "west-ESP-786b4b45b5017a4e717c": {
+    "kind": "B",
+    "name": "CD Marino \"B\"",
+    "parent": "west-ESP-11ae12d4561f4996b262",
+    "parentLabel": "Marino"
+  },
+  "west-ESP-7c66146c5d944f488db6": {
+    "kind": "B",
+    "name": "C. Atlético Vianés \"B\"",
+    "parent": "west-ESP-b06be2f2099de6279362",
+    "parentLabel": "Atlético Vianés"
+  },
+  "west-ESP-7e1e431641c97e920a73": {
+    "kind": "B",
+    "name": "Yeclano B",
+    "parent": "dfe9e62de2d326f48ffa",
+    "parentLabel": "Yeclano"
+  },
+  "west-ESP-8000be4f242d962e29b7": {
+    "kind": "B",
+    "name": "Real Avilés Industrial CF \"B\"",
+    "parent": "958028586b71819904cf",
+    "parentLabel": "Real Avilés Industrial CF"
+  },
+  "west-ESP-80ce667c717931b65a7e": {
+    "kind": "B",
+    "name": "C. F. Calamocha \"B\"",
+    "parent": "ae27f74e4edf175bdcd8",
+    "parentLabel": "Calamocha"
+  },
+  "west-ESP-814cca90bef573879a6c": {
+    "kind": "B",
+    "name": "Lugo B",
+    "parent": "8db49ff0d00fde801ba5",
+    "parentLabel": "CD Lugo"
+  },
+  "west-ESP-82153b77441927e88288": {
+    "kind": "B",
+    "name": "C.D. AZUQUECA SAD \"B\"",
+    "parent": "west-ESP-ed5526880d08d7f04335",
+    "parentLabel": "Azuqueca"
+  },
+  "west-ESP-83560b451c8a8623ca04": {
+    "kind": "B",
+    "name": "Mirandés B",
+    "parent": "5f89e1d13cb22a855463",
+    "parentLabel": "CD Mirandés"
+  },
+  "west-ESP-8449e59caf10fdebcee8": {
+    "kind": "B",
+    "name": "CD Villaralbo \"B\"",
+    "parent": "west-ESP-0b0d0c62bb205bd32fe7",
+    "parentLabel": "Villaralbo"
+  },
+  "west-ESP-84a071015357c8700bed": {
+    "kind": "B",
+    "name": "Cartagena B",
+    "parent": "099bd92b14fbb9ca62f7",
+    "parentLabel": "FC Cartagena"
+  },
+  "west-ESP-899e496799d012999514": {
+    "kind": "B",
+    "name": "C. D. Teruel \"B\"",
+    "parent": "0d4cc90f6794e936ed00",
+    "parentLabel": "CD Teruel"
+  },
+  "west-ESP-9033c0415f0f3367f08d": {
+    "kind": "B",
+    "name": "Zamora CF \"B\"",
+    "parent": "5e3b28a6743b84476f41",
+    "parentLabel": "Zamora CF"
+  },
+  "west-ESP-9500dfe1c659be5a6451": {
+    "kind": "B",
+    "name": "Huesca B",
+    "parent": "275331b1317a5dac3ccd",
+    "parentLabel": "SD Huesca"
+  },
+  "west-ESP-963ddd48cb5ad4cf39d9": {
+    "kind": "C",
+    "name": "Betis C",
+    "parent": "366e1f7e040a459e874c",
+    "parentLabel": "Real Betis"
+  },
+  "west-ESP-9a50c953449b56be8227": {
+    "kind": "B",
+    "name": "C. E. Sabadell F. C. \"B\"",
+    "parent": "f37e2b7b53f8a3eb4425",
+    "parentLabel": "CE Sabadell"
+  },
+  "west-ESP-9c3aa683874ad70808a7": {
+    "kind": "C",
+    "name": "Melilla C",
+    "parent": "ab34460b73c456e26d29",
+    "parentLabel": "UD Melilla"
+  },
+  "west-ESP-9ce19f2c10b32b992f32": {
+    "kind": "B",
+    "name": "CD Toledo \"B\"",
+    "parent": "west-ESP-c76437ac8048bb430983",
+    "parentLabel": "Toledo"
+  },
+  "west-ESP-9e8293d5164e6eb4aedb": {
+    "kind": "B",
+    "name": "Amorebieta \"B\"",
+    "parent": "2679511c96aa67be51bd",
+    "parentLabel": "SD Amorebieta"
+  },
+  "west-ESP-a19cfa00813fd0a68919": {
+    "kind": "B",
+    "name": "Pontevedra B",
+    "parent": "d29121e0383338e7d245",
+    "parentLabel": "Pontevedra CF"
+  },
+  "west-ESP-a24f32c9c638258594d8": {
+    "kind": "independent",
+    "name": "Málaga Juniors",
+    "parent": null,
+    "source": "https://muchodeportecostatropical.es/vuelve-el-city-con-nueva-denominacion/"
+  },
+  "west-ESP-a6207365f2230590a495": {
+    "kind": "B",
+    "name": "Formentera \"B\"",
+    "parent": "west-ESP-725178fb812dd410f18d",
+    "parentLabel": "Formentera"
+  },
+  "west-ESP-a6f4345b2320ba92514d": {
+    "kind": "B",
+    "name": "Melilla B",
+    "parent": "ab34460b73c456e26d29",
+    "parentLabel": "UD Melilla"
+  },
+  "west-ESP-a85c6b070c2c71f8e35c": {
+    "kind": "B",
+    "name": "UCAM Murcia B",
+    "parent": "57d4837e06d4b797f799",
+    "parentLabel": "UCAM Murcia"
+  },
+  "west-ESP-a891eb234c0c9ebbf228": {
+    "kind": "C",
+    "name": "Tenerife C",
+    "parent": "9c997725d39903ecc3c5",
+    "parentLabel": "CD Tenerife"
+  },
+  "west-ESP-ad9d3458e3f734db33f2": {
+    "kind": "B",
+    "name": "Numancia B",
+    "parent": "a546a7f59bf1ff9ebefa",
+    "parentLabel": "CD Numancia"
+  },
+  "west-ESP-ae9404674b3d0d761255": {
+    "kind": "C",
+    "name": "Las Palmas C",
+    "parent": "1def472cd05010159068",
+    "parentLabel": "UD Las Palmas"
+  },
+  "west-ESP-aece0c2f7ea76f5ba3c3": {
+    "kind": "B",
+    "name": "ARUCAS C.F. SUB-23 \"B\"",
+    "parent": "west-ESP-f5fb956cfd829c3b3973",
+    "parentLabel": "Arucas"
+  },
+  "west-ESP-af580ab806b4f552a0fa": {
+    "kind": "B",
+    "name": "Sporting Atlético",
+    "parent": "bdf729e82d14fb8b00b1",
+    "parentLabel": "Sporting Gijón"
+  },
+  "west-ESP-b055a909a05444ee5a7a": {
+    "kind": "B",
+    "name": "Hércules B",
+    "parent": "d85582b831e77f69c301",
+    "parentLabel": "Hércules CF (Alicante)"
+  },
+  "west-ESP-b21262414d7fdc23f287": {
+    "kind": "B",
+    "name": "Unionistas B",
+    "parent": "a12337cc509687237541",
+    "parentLabel": "Unionistas de Salamanca CF"
+  },
+  "west-ESP-b376c198b10ac3f88ac8": {
+    "kind": "B",
+    "name": "C. D. San Marcial \"B\"",
+    "parent": "west-ESP-99d5c3510c0150b2410a",
+    "parentLabel": "San Marcial"
+  },
+  "west-ESP-b58b0cede24cc79fb8e7": {
+    "kind": "B",
+    "name": "Basconia \"B\"",
+    "parent": "a13c9c7ecc78ecad9d8b",
+    "parentLabel": "Basconia"
+  },
+  "west-ESP-bb729e6370fd22d34208": {
+    "kind": "B",
+    "name": "Alcorcón B",
+    "parent": "fe05900cc333cac49de0",
+    "parentLabel": "AD Alcorcón"
+  },
+  "west-ESP-be8c7c3f9af3dfefb480": {
+    "kind": "B",
+    "name": "Salamanca B",
+    "parent": "8a30a6ef427759c23014",
+    "parentLabel": "Salamanca CF UDS",
+    "source": "https://www.rfcylf.es/pnfg/NPcd/NFG_LstDirectorioEquipos?Buscar=1&NPcd_Pdf=1&Sch_CodCompeticion=22911130&Sch_CodGrupo=22911131&Sch_Cod_Temporada=21&cod_primaria=1000117#page=1"
+  },
+  "west-ESP-cacd261958a47f770bd4": {
+    "kind": "B",
+    "name": "MORALO C.P. \"B\"",
+    "parent": "west-ESP-3a71f3a2b33a02ef93a5",
+    "parentLabel": "Moralo"
+  },
+  "west-ESP-cb04adb4dae55604c129": {
+    "kind": "B",
+    "name": "Ceuta B",
+    "parent": "ff706ff5c07d79f72084",
+    "parentLabel": "AD Ceuta FC"
+  },
+  "west-ESP-cc0f432d85549f9d2a39": {
+    "kind": "B",
+    "name": "C. D. San Ignacio \"B\"",
+    "parent": "west-ESP-f1ed0a3051366cf0e7bc",
+    "parentLabel": "San Ignacio"
+  },
+  "west-ESP-cc845f6eed76823283cb": {
+    "kind": "C",
+    "name": "Real Murcia C",
+    "parent": "bbfbee457bb06396f0ee",
+    "parentLabel": "Real Murcia CF",
+    "source": "https://www.estadioteca.es/autonomica/region-de-murcia/preferente-autonomica"
+  },
+  "west-ESP-ccf2b0ef32ecb16181ab": {
+    "kind": "B",
+    "name": "Guadalajara B",
+    "parent": "79b020a67dcba65abcc1",
+    "parentLabel": "CD Guadalajara"
+  },
+  "west-ESP-d5f76381ea96c20b2612": {
+    "kind": "B",
+    "name": "Lorca Deportiva B",
+    "parent": "d387700af58aaf20accd",
+    "parentLabel": "CF Lorca Deportiva",
+    "source": "https://lorcadeportiva.es/team/cf-lorca-deportiva-2/"
+  },
+  "west-ESP-d8e7b18224a47611986c": {
+    "kind": "B",
+    "name": "C.F. TALAVERA DE LA REINA \"B\"",
+    "parent": "b4ce11ba6298c9df3b1f",
+    "parentLabel": "CF Talavera de la Reina"
+  },
+  "west-ESP-db30a5df368e2628624c": {
+    "kind": "B",
+    "name": "C.D. BADAJOZ \"B\"",
+    "parent": "01686a3d4c1e152ef426",
+    "parentLabel": "CD Badajoz"
+  },
+  "west-ESP-db523aeaf06495107044": {
+    "kind": "C",
+    "name": "Real Sociedad C",
+    "parent": "3440edbc8bfa201e1d17",
+    "parentLabel": "Real Sociedad"
+  },
+  "west-ESP-e5ac7daf29b5dc29f27f": {
+    "kind": "B",
+    "name": "Águilas B",
+    "parent": "b72647d3260779f30088",
+    "parentLabel": "Águilas FC",
+    "source": "https://www.ffrm.es/pnfg/NNws_ShwNewDup?cod_primaria=1000057&cod_secundaria=1000057&codigo=1059103"
+  },
+  "west-ESP-e608786b99736f934e20": {
+    "kind": "C",
+    "name": "Granada C. F. \"C\"",
+    "parent": "c620c25f665f5d933245",
+    "parentLabel": "Granada CF"
+  },
+  "west-ESP-e98b2de4257a1b75c883": {
+    "kind": "B",
+    "name": "C. D. Varea \"B\"",
+    "parent": "west-ESP-38a4711ac832c0d2e889",
+    "parentLabel": "Varea"
+  },
+  "west-ESP-eb02ae813bf8264a4816": {
+    "kind": "B",
+    "name": "Córdoba B",
+    "parent": "e4b38aab9acd1cbfd34c",
+    "parentLabel": "Córdoba CF"
+  },
+  "west-ESP-eca507a0784cf01aa84b": {
+    "kind": "B",
+    "name": "C.D.A. NAVALCARNERO \"B\"",
+    "parent": "6682f28ebd0005148efe",
+    "parentLabel": "Navalcarnero"
+  },
+  "west-ESP-f38e2b9b765994826338": {
+    "kind": "B",
+    "name": "Europa B",
+    "parent": "6e8604535501772e3c75",
+    "parentLabel": "CE Europa (Barcelona)"
+  },
+  "west-ESP-f4526bf1d0d9cc6382b5": {
+    "kind": "B",
+    "name": "A.D. UNION ADARVE \"B\"",
+    "parent": "west-ESP-245d7c4516cd78cd1124",
+    "parentLabel": "Unión Adarve"
+  },
+  "west-ESP-f99398217ba885697915": {
+    "kind": "B",
+    "name": "CF Vimenor \"B\"",
+    "parent": "west-ESP-a9a5e4bde8c041e25dc5",
+    "parentLabel": "Vimenor"
+  },
+  "west-ESP-fc9b0340930e0fdf4681": {
+    "kind": "B",
+    "name": "Real Unión B",
+    "parent": "76081b531170d304b51c",
+    "parentLabel": "Real Unión"
+  },
+  "west-ESP-fd28900ebd6cb552231d": {
+    "kind": "B",
+    "name": "A.D. TORREJON C.F. \"B\"",
+    "parent": "west-ESP-204823b74865ac8eaaf6",
+    "parentLabel": "Torrejón"
+  },
+  "west-ESP-fe2ddce4a7be0549ba4f": {
+    "kind": "C",
+    "name": "Cádiz C. F. \"C\"",
+    "parent": "375f1d1ee28f88784158",
+    "parentLabel": "Cádiz CF"
+  },
+  "west-FRA-007535656867c5ef5163": {
+    "kind": "B",
+    "name": "Paris 13 Atlético B",
+    "parent": "67c414cb77e541f1de37",
+    "parentLabel": "Paris 13 Atletico"
+  },
+  "west-FRA-016a75b8731358ee906c": {
+    "kind": "B",
+    "name": "Auxerre (res)",
+    "parent": "2b5d62e44bcf5c484292",
+    "parentLabel": "AJ Auxerre"
+  },
+  "west-FRA-0196f3d3fd8324473061": {
+    "kind": "B",
+    "name": "US Boulogne-sur-Mer B",
+    "parent": "c5a56fc0ceca3f31f5e5",
+    "parentLabel": "US Boulogne"
+  },
+  "west-FRA-0273c3fa62180f99953b": {
+    "kind": "B",
+    "name": "ASC Biesheim B",
+    "parent": "b5e503317b294e90952c",
+    "parentLabel": "Biesheim"
+  },
+  "west-FRA-060ae14075c3e5efd130": {
+    "kind": "B",
+    "name": "LANNION FC 2",
+    "parent": "west-FRA-f948d88c76146c1ce9ae",
+    "parentLabel": "Lannion"
+  },
+  "west-FRA-06892a27bed1071d3ad8": {
+    "kind": "B",
+    "name": "FC Sochaux-Montbéliard II",
+    "parent": "552aba9b038b1cbc786f",
+    "parentLabel": "FC Sochaux-Montbéliard"
+  },
+  "west-FRA-0a85e9ddbca9d0959216": {
+    "kind": "B",
+    "name": "GFA RUMILLY VALLIERES (2)",
+    "parent": "7e6ddddb617dfbe4c72b",
+    "parentLabel": "Rumilly-Vallières"
+  },
+  "west-FRA-0b27e42ead23ab398d88": {
+    "kind": "B",
+    "name": "Châteauroux (res)",
+    "parent": "322f435afbf76003d2f7",
+    "parentLabel": "LB Châteauroux"
+  },
+  "west-FRA-10163a5d22c1dd29e432": {
+    "kind": "B",
+    "name": "Le Havre AC B",
+    "parent": "38c5decd78966839f659",
+    "parentLabel": "Le Havre AC"
+  },
+  "west-FRA-10f5176b51e4f8327f57": {
+    "kind": "B",
+    "name": "EFC Fréjus-Saint-Raphaël B",
+    "parent": "8ee279b32e6b7e4d9640",
+    "parentLabel": "Fréjus Saint-Raphaël"
+  },
+  "west-FRA-1116ec54a24f4c4f7dd4": {
+    "kind": "B",
+    "name": "EFC Feignies-Aulnoye B",
+    "parent": "cc7406574f61265cf8e2",
+    "parentLabel": "Feignies Aulnoye"
+  },
+  "west-FRA-1169721108661bb28369": {
+    "kind": "B",
+    "name": "Metz (res)",
+    "parent": "69ca529c029d8db9a99f",
+    "parentLabel": "FC Metz"
+  },
+  "west-FRA-1237126ef5356ba62a0a": {
+    "kind": "B",
+    "name": "Le Mans FC B",
+    "parent": "128e16e787a614e8c098",
+    "parentLabel": "Le Mans FC"
+  },
+  "west-FRA-13b2b38a473629db8e8b": {
+    "kind": "B",
+    "name": "USSA Vertou B",
+    "parent": "west-FRA-7e8458bcc4c66c85099d",
+    "parentLabel": "Vertou"
+  },
+  "west-FRA-17f7190a3ca3ea76284a": {
+    "kind": "B",
+    "name": "Blois Foot 41 B",
+    "parent": "46c4e9bf476ebafdca18",
+    "parentLabel": "Blois"
+  },
+  "west-FRA-1897705322ba4af73fd2": {
+    "kind": "B",
+    "name": "US Castanet B",
+    "parent": "west-FRA-33e0cff5f125a4add368",
+    "parentLabel": "Castanet"
+  },
+  "west-FRA-19689eb0b113ba242a2e": {
+    "kind": "B",
+    "name": "US Saint-Philbert B",
+    "parent": "west-FRA-256112976d578b3a6821",
+    "parentLabel": "Saint-Philbert-de-Grand-Lieu"
+  },
+  "west-FRA-1d47b60b6a867e5d7656": {
+    "kind": "B",
+    "name": "Nîmes Olympique B",
+    "parent": "315898343c2843983443",
+    "parentLabel": "Nîmes Olympique"
+  },
+  "west-FRA-1decadaf696ef032bcea": {
+    "kind": "B",
+    "name": "Valenciennes FC B",
+    "parent": "42d9488ddc1b2625ed6d",
+    "parentLabel": "Valenciennes FC"
+  },
+  "west-FRA-1ee80986be2021eb49b1": {
+    "kind": "B",
+    "name": "ES Thaon-les-Vosges B",
+    "parent": "west-FRA-57cb247d2ed19eeb62f7",
+    "parentLabel": "Thaon"
+  },
+  "west-FRA-23e77ebe6a7fb8bdf566": {
+    "kind": "B",
+    "name": "CA Pontarlier B",
+    "parent": "west-FRA-03b90b9bc5bf9c9e149d",
+    "parentLabel": "Pontarlier"
+  },
+  "west-FRA-27b45d18e1cc7315e5a8": {
+    "kind": "B",
+    "name": "Marseille (res)",
+    "parent": "0b5ed03770a7f7891730",
+    "parentLabel": "Olympique de Marseille"
+  },
+  "west-FRA-2ef1e08bf7a69a1ea002": {
+    "kind": "B",
+    "name": "Dijon (res)",
+    "parent": "624d6bdd8c0b5dd15997",
+    "parentLabel": "Dijon FCO"
+  },
+  "west-FRA-323e64f445be15ea6b07": {
+    "kind": "B",
+    "name": "US Avranches B",
+    "parent": "51471cd19b18ce8075a7",
+    "parentLabel": "US Avranches"
+  },
+  "west-FRA-34691263ebfbf874f99b": {
+    "kind": "B",
+    "name": "Stade rennais FC II",
+    "parent": "a361e606cd90bb4d67a1",
+    "parentLabel": "Stade Rennais FC"
+  },
+  "west-FRA-3bd7d494f83a93f6b18f": {
+    "kind": "B",
+    "name": "Angers (res)",
+    "parent": "f7f909dfd1852883ebee",
+    "parentLabel": "Angers SCO"
+  },
+  "west-FRA-407e88555fe47d8dc6ca": {
+    "kind": "B",
+    "name": "Rennes (res)",
+    "parent": "a361e606cd90bb4d67a1",
+    "parentLabel": "Stade Rennais FC"
+  },
+  "west-FRA-46814f03615cfaa43539": {
+    "kind": "B",
+    "name": "Nimes Olympique 2",
+    "parent": "315898343c2843983443",
+    "parentLabel": "Nîmes Olympique"
+  },
+  "west-FRA-48d49e101d113d9647e9": {
+    "kind": "B",
+    "name": "Sochaux (res)",
+    "parent": "552aba9b038b1cbc786f",
+    "parentLabel": "FC Sochaux-Montbéliard"
+  },
+  "west-FRA-49d34b8ea74ac3f796b4": {
+    "kind": "B",
+    "name": "SM Caen (res)",
+    "parent": "f77eb61ca9024ec7ef9b",
+    "parentLabel": "Stade Malherbe Caen"
+  },
+  "west-FRA-4a22b7ee5eda86b1f6ea": {
+    "kind": "C",
+    "name": "AJ Auxerre C",
+    "parent": "2b5d62e44bcf5c484292",
+    "parentLabel": "AJ Auxerre"
+  },
+  "west-FRA-522cd14f7bfd61419437": {
+    "kind": "B",
+    "name": "RC Strasbourg (res)",
+    "parent": "5b0531cc00fa909fcb3f",
+    "parentLabel": "RC Strasbourg"
+  },
+  "west-FRA-55ab5e6d4c94956c22b2": {
+    "kind": "B",
+    "name": "Olympique Charleville-Prix AM B",
+    "parent": "west-FRA-0875cfc3b356a413b115",
+    "parentLabel": "Charleville Prix-lès-Mézières"
+  },
+  "west-FRA-55d147fec0ff9a9564ae": {
+    "kind": "B",
+    "name": "Olympique Lyonnais (res)",
+    "parent": "e425c0011f16a0b04e7b",
+    "parentLabel": "Olympique Lyonnais"
+  },
+  "west-FRA-5ba4f16b4912bd118d23": {
+    "kind": "B",
+    "name": "Guingamp (res)",
+    "parent": "a83810df7ffd48fd3956",
+    "parentLabel": "EA Guingamp"
+  },
+  "west-FRA-5d5132aaa88869335d39": {
+    "kind": "B",
+    "name": "FC Chambly Oise B",
+    "parent": "45b1ee0d95a9aa8b709c",
+    "parentLabel": "FC Chambly"
+  },
+  "west-FRA-605aae5383cb733aac52": {
+    "kind": "B",
+    "name": "FC Chauray B",
+    "parent": "aa4dcfaeb52ed555caf1",
+    "parentLabel": "Chauray"
+  },
+  "west-FRA-610b42f028cf85cacb08": {
+    "kind": "B",
+    "name": "AS Trouville-Deauville-Villers B",
+    "parent": "west-FRA-f42a5f2a4756912087f8",
+    "parentLabel": "Trouville-Deauville-Villers"
+  },
+  "west-FRA-613242773135dc61266e": {
+    "kind": "B",
+    "name": "US Créteil Football B",
+    "parent": "48a866ae49187fa21ee8",
+    "parentLabel": "US Créteil"
+  },
+  "west-FRA-634f5fa79dcc64c20a2f": {
+    "kind": "B",
+    "name": "Nantes (res)",
+    "parent": "3356c32392b41af3f4ea",
+    "parentLabel": "FC Nantes"
+  },
+  "west-FRA-645a772d0399dde9471a": {
+    "kind": "B",
+    "name": "USL Dunkerque B",
+    "parent": "16f4690ac68c99a63d15",
+    "parentLabel": "USL Dunkerque"
+  },
+  "west-FRA-65a594ffcb4b85393fd2": {
+    "kind": "B",
+    "name": "F.C. VILLEFRANCHE BEAUJOLAIS (2)",
+    "parent": "04b56b9ff07d02ffa70a",
+    "parentLabel": "FC Villefranche B'jolais"
+  },
+  "west-FRA-662b73c763c904bd38dc": {
+    "kind": "B",
+    "name": "ST MALO US 2",
+    "parent": "d6e446800e6863a294cb",
+    "parentLabel": "Saint-Malo"
+  },
+  "west-FRA-66aca750bc7e5d683105": {
+    "kind": "B",
+    "name": "Saint-Étienne (res)",
+    "parent": "c6f91c1aca9f0c87453e",
+    "parentLabel": "AS Saint-Étienne"
+  },
+  "west-FRA-68152f9450995a3faa8b": {
+    "kind": "B",
+    "name": "US Granville B",
+    "parent": "912538ad65a48fcd1da4",
+    "parentLabel": "Granville"
+  },
+  "west-FRA-685381ffc383bc367cbe": {
+    "kind": "B",
+    "name": "Bourges FC B",
+    "parent": "330694afcef95664aa94",
+    "parentLabel": "Bourges"
+  },
+  "west-FRA-69fcc0c5c394a8c34fb4": {
+    "kind": "B",
+    "name": "RCP Grasse B",
+    "parent": "362e1395947d1ddbfab5",
+    "parentLabel": "Pays de Grasse"
+  },
+  "west-FRA-6bd7b1e0b22c4d0d96d4": {
+    "kind": "B",
+    "name": "VFC La Roche-sur-Yon B",
+    "parent": "2eacb949ab7fca6e381a",
+    "parentLabel": "La Roche"
+  },
+  "west-FRA-6ff02fb31e9e7dfa049c": {
+    "kind": "B",
+    "name": "GC Lucciana B",
+    "parent": "west-FRA-2604fc2e7ddf622d9ee2",
+    "parentLabel": "Lucciana"
+  },
+  "west-FRA-6ff21295956b8060ee4b": {
+    "kind": "B",
+    "name": "Red Star FC II",
+    "parent": "e76c45b2fb082cc594d8",
+    "parentLabel": "Red Star FC"
+  },
+  "west-FRA-73a405649295eed6cc4e": {
+    "kind": "B",
+    "name": "RC Lens B",
+    "parent": "389636ac4c7a980f31c9",
+    "parentLabel": "RC Lens"
+  },
+  "west-FRA-7683496218bcb2205dbd": {
+    "kind": "B",
+    "name": "Castanet Us 2",
+    "parent": "west-FRA-33e0cff5f125a4add368",
+    "parentLabel": "Castanet"
+  },
+  "west-FRA-7713e9c2a2b503d0fb37": {
+    "kind": "B",
+    "name": "Versailles (res)",
+    "parent": "b61c8d6a2355f430e560",
+    "parentLabel": "Versailles 78"
+  },
+  "west-FRA-7907f570ab13a4a7a606": {
+    "kind": "B",
+    "name": "Thionville FC B",
+    "parent": "6052e2540ee6b7586fe0",
+    "parentLabel": "Thionville"
+  },
+  "west-FRA-79a32d4f9bd6262bc6b8": {
+    "kind": "B",
+    "name": "AS Monaco B",
+    "parent": "4ee8d52450a8fc8ab0e6",
+    "parentLabel": "AS Monaco"
+  },
+  "west-FRA-7a47345f9fb5924f3147": {
+    "kind": "B",
+    "name": "Red Star FC B",
+    "parent": "e76c45b2fb082cc594d8",
+    "parentLabel": "Red Star FC"
+  },
+  "west-FRA-7d6cdc174485cb7f10a4": {
+    "kind": "B",
+    "name": "Angoulême CFC B",
+    "parent": "1b678401a3feeaf1f272",
+    "parentLabel": "Angoulême-Soyaux Charente"
+  },
+  "west-FRA-7e9efa9478ac7e199de0": {
+    "kind": "B",
+    "name": "Pau (res)",
+    "parent": "5b2cd37f5632a66252ce",
+    "parentLabel": "Pau FC"
+  },
+  "west-FRA-80c37fdc401509da445d": {
+    "kind": "B",
+    "name": "GRAND OUEST ASSOCIATION LYONNAISE (2)",
+    "parent": "ec75d74ee7ef764c019e",
+    "parentLabel": "GOAL FC"
+  },
+  "west-FRA-82168412a5c052246f39": {
+    "kind": "B",
+    "name": "Orléans (res)",
+    "parent": "719ce440b079de8c556d",
+    "parentLabel": "US Orléans Loiret"
+  },
+  "west-FRA-82611a86afbb94f782c7": {
+    "kind": "B",
+    "name": "FC Borgo B",
+    "parent": "99e98d3bc117b4da6b7f",
+    "parentLabel": "Borgo"
+  },
+  "west-FRA-86ea245235e83e6407e5": {
+    "kind": "B",
+    "name": "VERTOU USSA 2",
+    "parent": "west-FRA-7e8458bcc4c66c85099d",
+    "parentLabel": "Vertou"
+  },
+  "west-FRA-87ffba83f93cc835d2fa": {
+    "kind": "B",
+    "name": "Amiens (res)",
+    "parent": "ec0476f4ca8f201ab251",
+    "parentLabel": "Amiens SC"
+  },
+  "west-FRA-88b9de85df6471c60ea1": {
+    "kind": "B",
+    "name": "US CONCARNEAU 2",
+    "parent": "b57e55636be37df8d5ac",
+    "parentLabel": "US Concarneau"
+  },
+  "west-FRA-8a42df6627570e824033": {
+    "kind": "B",
+    "name": "AS Nancy-Lorraine II",
+    "parent": "dd1e1b537e278c8c1418",
+    "parentLabel": "AS Nancy Lorraine"
+  },
+  "west-FRA-8bead592274a71437885": {
+    "kind": "B",
+    "name": "Aviron Bayonne B",
+    "parent": "fb3bf8b8dd2eebc251ac",
+    "parentLabel": "Bayonne"
+  },
+  "west-FRA-8dc7817c2da1baf538c3": {
+    "kind": "B",
+    "name": "F.C. D'ANNECY (2)",
+    "parent": "de48287cce64ca82df0f",
+    "parentLabel": "FC Annecy"
+  },
+  "west-FRA-8fae77626c43c1466b2e": {
+    "kind": "B",
+    "name": "FC Balagne B",
+    "parent": "west-FRA-183c795674f26635fd96",
+    "parentLabel": "FC Balagne"
+  },
+  "west-FRA-914eeca3bd0dfdc74ffe": {
+    "kind": "B",
+    "name": "SR Colmar B",
+    "parent": "b80b7e32c4c2f7053aa8",
+    "parentLabel": "Colmar"
+  },
+  "west-FRA-932a53f8aa740aed2bf6": {
+    "kind": "B",
+    "name": "LB Châteauroux II",
+    "parent": "322f435afbf76003d2f7",
+    "parentLabel": "LB Châteauroux"
+  },
+  "west-FRA-94297cdbe0c74972e422": {
+    "kind": "B",
+    "name": "Racing Besançon B",
+    "parent": "west-FRA-ce0c1965500c6337eee1",
+    "parentLabel": "Racing Besançon"
+  },
+  "west-FRA-9836d37f987599c2303b": {
+    "kind": "B",
+    "name": "FC Annecy II",
+    "parent": "de48287cce64ca82df0f",
+    "parentLabel": "FC Annecy"
+  },
+  "west-FRA-990062668f82cf4d9b90": {
+    "kind": "B",
+    "name": "Laval (res)",
+    "parent": "fea1f55bcd742dfe6071",
+    "parentLabel": "Stade Lavallois"
+  },
+  "west-FRA-9ace015969d8255ecd4d": {
+    "kind": "B",
+    "name": "Paris FC II",
+    "parent": "4d74e2353b5494f1b26d",
+    "parentLabel": "Paris FC"
+  },
+  "west-FRA-9baa1371e37829fe6cf5": {
+    "kind": "B",
+    "name": "FC Fleury 91 B",
+    "parent": "3fd3d961f966c7251cc3",
+    "parentLabel": "FC Fleury 91"
+  },
+  "west-FRA-9e901027b724a333e7c5": {
+    "kind": "B",
+    "name": "Jura Sud Foot B",
+    "parent": "west-FRA-b10d2ccb5497a5a7b64b",
+    "parentLabel": "Jura Sud"
+  },
+  "west-FRA-a39619339786268f8305": {
+    "kind": "B",
+    "name": "Mâcon 71 B",
+    "parent": "west-FRA-dc668d0804cec247cb69",
+    "parentLabel": "Mâcon"
+  },
+  "west-FRA-a76c2aaffdad65c546f6": {
+    "kind": "B",
+    "name": "CHATEAUBRIANT VOLT. 2",
+    "parent": "10217694961ef83202b1",
+    "parentLabel": "Châteaubriant"
+  },
+  "west-FRA-a791dca21827d13e997c": {
+    "kind": "B",
+    "name": "TA Rennes B",
+    "parent": "west-FRA-ae01f7ad5ad3dfdcf905",
+    "parentLabel": "TA RENNES"
+  },
+  "west-FRA-aaf811a9c5f98b1c4a51": {
+    "kind": "B",
+    "name": "AS Nancy Lorraine B",
+    "parent": "dd1e1b537e278c8c1418",
+    "parentLabel": "AS Nancy Lorraine"
+  },
+  "west-FRA-aecdc56499b55cb32134": {
+    "kind": "B",
+    "name": "US Pays du Valois B",
+    "parent": "west-FRA-570c9a1058e5aea5ef68",
+    "parentLabel": "Pays du Valois"
+  },
+  "west-FRA-b123ba976ab3f15fad4b": {
+    "kind": "B",
+    "name": "GRENOBLE FOOT 38 (2)",
+    "parent": "e1e8407bf029a84a0da6",
+    "parentLabel": "Grenoble Foot 38"
+  },
+  "west-FRA-b1454fab888b58d83a7c": {
+    "kind": "B",
+    "name": "FCSR Haguenau B",
+    "parent": "c3f13ca107d9b42d4845",
+    "parentLabel": "Haguenau"
+  },
+  "west-FRA-b329fe5bcb28b0e4efdb": {
+    "kind": "B",
+    "name": "LE POIRE SUR VIE VF 2",
+    "parent": "west-FRA-f347988a10b28c8ae172",
+    "parentLabel": "Poiré-sur-Vie"
+  },
+  "west-FRA-b3850692ec3b742ed518": {
+    "kind": "B",
+    "name": "Union Foot de Touraine B",
+    "parent": "west-FRA-aba44f9406f5b6993cd7",
+    "parentLabel": "UF Touraine"
+  },
+  "west-FRA-b5cc88b426e7fa20f9e2": {
+    "kind": "B",
+    "name": "CLERMONT FOOT 63 (2)",
+    "parent": "ebcee8790d87328ef7cf",
+    "parentLabel": "Clermont Foot 63"
+  },
+  "west-FRA-bacc6bc96debb0454970": {
+    "kind": "B",
+    "name": "FC Rouen B",
+    "parent": "144e005d1b0bab677234",
+    "parentLabel": "FC de Rouen 1899"
+  },
+  "west-FRA-c19ce1ad2cf82fe352d9": {
+    "kind": "B",
+    "name": "Rodez AF II",
+    "parent": "9be7d4938cfa6dbc1c40",
+    "parentLabel": "Rodez AF"
+  },
+  "west-FRA-c25f6f5cbcda285e9762": {
+    "kind": "B",
+    "name": "SC Bastia (res)",
+    "parent": "dcf44178f02c35dea253",
+    "parentLabel": "SC Bastia"
+  },
+  "west-FRA-c4eab4f7fd1fb9e91f48": {
+    "kind": "B",
+    "name": "Stade de Reims B",
+    "parent": "d6d03507dd2d1af8e4a9",
+    "parentLabel": "Stade de Reims"
+  },
+  "west-FRA-c61374d43d307d7b716f": {
+    "kind": "B",
+    "name": "Paris FC B",
+    "parent": "4d74e2353b5494f1b26d",
+    "parentLabel": "Paris FC"
+  },
+  "west-FRA-c72ccee79515d81fd4cc": {
+    "kind": "B",
+    "name": "US Concarneau B",
+    "parent": "b57e55636be37df8d5ac",
+    "parentLabel": "US Concarneau"
+  },
+  "west-FRA-cdd840918d568c424807": {
+    "kind": "B",
+    "name": "Stade brestois 29 II",
+    "parent": "2f5d557307203f29ec90",
+    "parentLabel": "Stade Brestois 29"
+  },
+  "west-FRA-d45ce5d7318927ab03b1": {
+    "kind": "B",
+    "name": "Les Herbiers VF B",
+    "parent": "5772f675658c78d24b3c",
+    "parentLabel": "Les Herbiers"
+  },
+  "west-FRA-d4f575f931126c1eb037": {
+    "kind": "B",
+    "name": "LE PUY-EN-VELAY FC (2)",
+    "parent": "0177e95059b64559f845",
+    "parentLabel": "Le Puy"
+  },
+  "west-FRA-d51bb51cdd668a50f55d": {
+    "kind": "B",
+    "name": "Lille (res)",
+    "parent": "67a5e6f196071719a0c3",
+    "parentLabel": "Lille OSC"
+  },
+  "west-FRA-d92a500fb0025a2e761d": {
+    "kind": "B",
+    "name": "LE PUY FOOTBALL 43 AUVERGNE (2)",
+    "parent": "0177e95059b64559f845",
+    "parentLabel": "Le Puy"
+  },
+  "west-FRA-e20b693456946a11a76c": {
+    "kind": "B",
+    "name": "Le Poiré-sur-Vie VF B",
+    "parent": "west-FRA-f347988a10b28c8ae172",
+    "parentLabel": "Poiré-sur-Vie"
+  },
+  "west-FRA-e27e0fa7c33cd6aa3259": {
+    "kind": "B",
+    "name": "VENDÉE FC LA ROCHE 2",
+    "parent": "2eacb949ab7fca6e381a",
+    "parentLabel": "La Roche"
+  },
+  "west-FRA-e3fcb2b3d45639907a21": {
+    "kind": "B",
+    "name": "US Quevilly RM B",
+    "parent": "7298c97346a95f421b2d",
+    "parentLabel": "US Quevilly-Rouen Métro"
+  },
+  "west-FRA-e4abd2ecd246ff4504f3": {
+    "kind": "B",
+    "name": "Rodez AF B",
+    "parent": "9be7d4938cfa6dbc1c40",
+    "parentLabel": "Rodez AF"
+  },
+  "west-FRA-e5d4f74938e627df36ea": {
+    "kind": "B",
+    "name": "Reims (res)",
+    "parent": "d6d03507dd2d1af8e4a9",
+    "parentLabel": "Stade de Reims"
+  },
+  "west-FRA-e6aaca0c7d43f16e49d2": {
+    "kind": "B",
+    "name": "SCS Locminé B",
+    "parent": "cbe6740b0337b0f9d379",
+    "parentLabel": "Saint-Colomban Locminé"
+  },
+  "west-FRA-e6d3efdf33bb16a79a88": {
+    "kind": "B",
+    "name": "Toulouse (res)",
+    "parent": "d44a12ebe3d3e29e2259",
+    "parentLabel": "Toulouse FC"
+  },
+  "west-FRA-e6e78931e04000940ab6": {
+    "kind": "B",
+    "name": "ESTAC Troyes (res)",
+    "parent": "6455a41308b88989fe9a",
+    "parentLabel": "ES Troyes AC"
+  },
+  "west-FRA-e87ac4cbd0ab917bca2d": {
+    "kind": "B",
+    "name": "Le Mans FC II",
+    "parent": "128e16e787a614e8c098",
+    "parentLabel": "Le Mans FC"
+  },
+  "west-FRA-e96a9bed2301cc512443": {
+    "kind": "B",
+    "name": "LES HERBIERS VF 2",
+    "parent": "5772f675658c78d24b3c",
+    "parentLabel": "Les Herbiers"
+  },
+  "west-FRA-ec039f5a237779930ed8": {
+    "kind": "B",
+    "name": "F. BOURG EN BRESSE PERONNAS 01 (2)",
+    "parent": "cebadecebbe93026c04a",
+    "parentLabel": "Bourg-en-Bresse Péronnas"
+  },
+  "west-FRA-eda8e83d354c6ec14798": {
+    "kind": "B",
+    "name": "LA ST PIERRE MILIZAC 2",
+    "parent": "west-FRA-857bb25edc2c2489f412",
+    "parentLabel": "Milizac"
+  },
+  "west-FRA-f77280efa075e9b1f19d": {
+    "kind": "B",
+    "name": "US Thionville Lusitanos B",
+    "parent": "6052e2540ee6b7586fe0",
+    "parentLabel": "Thionville"
+  },
+  "west-FRA-f809179eddd4c93cfbe1": {
+    "kind": "B",
+    "name": "Brest (res)",
+    "parent": "2f5d557307203f29ec90",
+    "parentLabel": "Stade Brestois 29"
+  },
+  "west-FRA-f87499c35473e2952c02": {
+    "kind": "B",
+    "name": "Girondins Bordeaux B",
+    "parent": "d1f24ade8e5421817329",
+    "parentLabel": "Girondins de Bordeaux"
+  },
+  "west-FRA-f88c48ccf18b336e1fbc": {
+    "kind": "B",
+    "name": "Montpellier (res)",
+    "parent": "8a2e9ba38efaec9d6490",
+    "parentLabel": "Montpellier HSC"
+  },
+  "west-FRA-fb542e8e0e431b381639": {
+    "kind": "B",
+    "name": "Amiens SC B",
+    "parent": "ec0476f4ca8f201ab251",
+    "parentLabel": "Amiens SC"
+  },
+  "west-FRA-fd21aac57bd151e1da2a": {
+    "kind": "B",
+    "name": "AS Cannes B",
+    "parent": "9c398f7344e1c361e78c",
+    "parentLabel": "AS Cannes"
+  },
+  "west-GER-0114affc7fcf187dd1fc": {
+    "kind": "B",
+    "name": "TSV Aubstadt II",
+    "parent": "7a3436c28d5b377aa0cc",
+    "parentLabel": "TSV Aubstadt"
+  },
+  "west-GER-0427fe806369b57f3434": {
+    "kind": "B",
+    "name": "Rot-Weiss Essen II",
+    "parent": "ff77dbc335b8c41d05db",
+    "parentLabel": "Rot-Weiss Essen"
+  },
+  "west-GER-12c9bdae45ca3a39fcca": {
+    "kind": "B",
+    "name": "SSV Vorsfelde II",
+    "parent": "r3-GER.5-SSV%20Vorsfelde",
+    "parentLabel": "SSV Vorsfelde"
+  },
+  "west-GER-148cc1a4cebe045206ef": {
+    "kind": "B",
+    "name": "TSV Steinbach Haiger II",
+    "parent": "63203ec39c45332e8c56",
+    "parentLabel": "TSV Steinbach Haiger"
+  },
+  "west-GER-14dd46a2030db2166749": {
+    "kind": "B",
+    "name": "Eintracht Trier II",
+    "parent": "cccfa396739686387ee2",
+    "parentLabel": "Eintracht Trier"
+  },
+  "west-GER-220c61f4b42568cf12d7": {
+    "kind": "B",
+    "name": "SG Dynamo Dresden U23",
+    "parent": "59381504c77f11f4d5a9",
+    "parentLabel": "Dynamo Dresden"
+  },
+  "west-GER-238dc125f7fa895ca1ed": {
+    "kind": "B",
+    "name": "FC-Astoria Walldorf II",
+    "parent": "4c86620bdedc59599e6d",
+    "parentLabel": "Astoria Walldorf"
+  },
+  "west-GER-26e8a13d00563d98446a": {
+    "kind": "B",
+    "name": "VSG Altglienicke II",
+    "parent": "3d5b6cd073fa20faa891",
+    "parentLabel": "VSG Altglienicke"
+  },
+  "west-GER-2ba4270d3b6595c0f3e2": {
+    "kind": "B",
+    "name": "VfB 03 Hilden II",
+    "parent": "r3-GER.5-VfB%2003%20Hilden",
+    "parentLabel": "VfB 03 Hilden"
+  },
+  "west-GER-2be9be54a3f8e2445a37": {
+    "kind": "B",
+    "name": "FC Memmingen II",
+    "parent": "f9542b87b262403a41f7",
+    "parentLabel": "FC Memmingen"
+  },
+  "west-GER-3d6e0bcf5ec828ce025c": {
+    "kind": "B",
+    "name": "USC Paloma II",
+    "parent": "r3-GER.5-Paloma",
+    "parentLabel": "Paloma"
+  },
+  "west-GER-3eb5a5626ef9f9355d69": {
+    "kind": "B",
+    "name": "Heider SV II",
+    "parent": "r3-GER.5-Heider%20SV",
+    "parentLabel": "Heider SV"
+  },
+  "west-GER-41d501d22755c8bd8b26": {
+    "kind": "B",
+    "name": "FK Pirmasens II",
+    "parent": "r3-GER.5-FK%2003%20Pirmasens",
+    "parentLabel": "FK 03 Pirmasens"
+  },
+  "west-GER-4b9966a4aef60540cf39": {
+    "kind": "B",
+    "name": "SV Todesfelde II",
+    "parent": "f2fd9a1136349ab6d59a",
+    "parentLabel": "Todesfelde"
+  },
+  "west-GER-4dfa2477d8f1b740099a": {
+    "kind": "B",
+    "name": "SV Eintracht Hohkeppel II",
+    "parent": "r3-GER.5-Eintracht%20Hohkeppel",
+    "parentLabel": "Eintracht Hohkeppel"
+  },
+  "west-GER-568b865d010b5ac2d973": {
+    "kind": "B",
+    "name": "Eimsbütteler TV II",
+    "parent": "1df6e1a98a28bfb630aa",
+    "parentLabel": "Eimsbutteler TV"
+  },
+  "west-GER-59bec7fcdbfa45ca0f3b": {
+    "kind": "B",
+    "name": "SV Rödinghausen II",
+    "parent": "4932777abd6b9cc857be",
+    "parentLabel": "SV Rödinghausen"
+  },
+  "west-GER-5d211b89d20bcf068abe": {
+    "kind": "B",
+    "name": "FSV 63 Luckenwalde II",
+    "parent": "048ad6d279d228271bec",
+    "parentLabel": "FSV Luckenwalde"
+  },
+  "west-GER-5d75ad58fe5117a08e8a": {
+    "kind": "B",
+    "name": "SpVgg Unterhaching II",
+    "parent": "a26e1ad66a83567d4dba",
+    "parentLabel": "SpVgg Unterhaching"
+  },
+  "west-GER-60c46cff29fa0c6cc7da": {
+    "kind": "B",
+    "name": "Rot-Weiß Walldorf II",
+    "parent": "r3-GER.5-SV%20Rot-Weiss%20Walldorf",
+    "parentLabel": "SV Rot-Weiss Walldorf"
+  },
+  "west-GER-6905ca248070104d67a3": {
+    "kind": "B",
+    "name": "Eintracht Norderstedt II",
+    "parent": "d628bed26aa086ee16c0",
+    "parentLabel": "Eintracht Norderstedt"
+  },
+  "west-GER-80f3198b8cfb9616b81f": {
+    "kind": "C",
+    "name": "FC St. Pauli III",
+    "parent": "ee19e71030305b3b57aa",
+    "parentLabel": "FC St. Pauli"
+  },
+  "west-GER-87a3f1f88ff56c67281b": {
+    "kind": "B",
+    "name": "1. FC Saarbrücken II",
+    "parent": "53134ab2d3c8864d91dd",
+    "parentLabel": "1. FC Saarbrücken"
+  },
+  "west-GER-8abe864ba3d9b9b2a91f": {
+    "kind": "B",
+    "name": "FC 08 Villingen II",
+    "parent": "r3-GER.5-FC%2008%20Villingen",
+    "parentLabel": "FC 08 Villingen"
+  },
+  "west-GER-8b569a00af4f6bd42cce": {
+    "kind": "B",
+    "name": "SG Barockstadt Fulda-Lehnerz II",
+    "parent": "8ed8292ad246ba08ab3b",
+    "parentLabel": "Barockstadt Fulda-Lehnerz"
+  },
+  "west-GER-8b84f02bf5730cc847d9": {
+    "kind": "B",
+    "name": "SV Waldhof Mannheim II",
+    "parent": "f610727f0002bd83a4ba",
+    "parentLabel": "SV Waldhof Mannheim"
+  },
+  "west-GER-9162323d0db84b61d6fc": {
+    "kind": "B",
+    "name": "1. FC Düren II",
+    "parent": "r3-GER.5-1.%20FC%20D%C3%BCren",
+    "parentLabel": "1. FC Düren"
+  },
+  "west-GER-958fb67886982ad900a6": {
+    "kind": "C",
+    "name": "Hamburger SV III",
+    "parent": "b23b818032e4ca0e2d58",
+    "parentLabel": "Hamburger SV"
+  },
+  "west-GER-9f9ed4eecd9633532973": {
+    "kind": "B",
+    "name": "Greifswalder FC II",
+    "parent": "a8def56c36eeb2bf32b5",
+    "parentLabel": "Greifswalder FC"
+  },
+  "west-GER-bbae2bfade904c515b21": {
+    "kind": "B",
+    "name": "SpVgg Bayreuth U23",
+    "parent": "d85b8707a5f31f1890ed",
+    "parentLabel": "SpVgg Bayreuth"
+  },
+  "west-GER-bf68bceb13608d1d767e": {
+    "kind": "B",
+    "name": "Blau-Weiß Lohne II",
+    "parent": "15e2f966574fe25aa473",
+    "parentLabel": "BW Lohne"
+  },
+  "west-GER-c3c8f80152346013089d": {
+    "kind": "B",
+    "name": "Kickers Offenbach II",
+    "parent": "257007a16bac5781d9d5",
+    "parentLabel": "Kickers Offenbach"
+  },
+  "west-GER-d2ec698b45a55f91cc4e": {
+    "kind": "B",
+    "name": "FV Illertissen II",
+    "parent": "85f7c0093eaec4436342",
+    "parentLabel": "FV Illertissen"
+  },
+  "west-GER-dd172a57b7c6e2874520": {
+    "kind": "B",
+    "name": "SC Weiche Flensburg 08 II",
+    "parent": "5dad468d61ce40f448aa",
+    "parentLabel": "Weiche Flensburg"
+  },
+  "west-GER-df692a8c2161eebecf88": {
+    "kind": "B",
+    "name": "Altona 93 II",
+    "parent": "0c4622a2aa66dc0e4213",
+    "parentLabel": "Altona 93"
+  },
+  "west-GER-e34fd5137942f7f0a7ea": {
+    "kind": "B",
+    "name": "HSV Barmbek-Uhlenhorst II",
+    "parent": "west-GER-7856e71eb77d79933e17",
+    "parentLabel": "HSV Barmbek-Uhlenhorst"
+  },
+  "west-GER-e6bf0e15a5cf5d2dacb7": {
+    "kind": "B",
+    "name": "SV Eichede II",
+    "parent": "r3-GER.5-SV%20Eichede",
+    "parentLabel": "SV Eichede"
+  },
+  "west-GER-e742d34c9f1668bc8dd5": {
+    "kind": "B",
+    "name": "SC Freital II",
+    "parent": "r3-GER.5-SC%20Freital",
+    "parentLabel": "SC Freital"
+  },
+  "west-GER-efad32c9156d56651205": {
+    "kind": "B",
+    "name": "TSG Balingen Fußball II",
+    "parent": "8889cc8af050af10a618",
+    "parentLabel": "TSG Balingen"
+  },
+  "west-GER-f596de758e44dca87861": {
+    "kind": "B",
+    "name": "SC Victoria Hamburg II",
+    "parent": "r3-GER.5-Victoria",
+    "parentLabel": "Victoria"
+  },
+  "west-NED-a096279bc8a0f884747b": {
+    "kind": "amateur",
+    "name": "Ajax (amateurs)",
+    "parent": "ae05faf07addc09aacc0",
+    "parentLabel": "Ajax Amsterdam",
+    "source": "https://vereniging.ajax.nl/nieuwsupdate-vereniging/alle-zaterdag-elftallen-komen-in-actie"
+  },
+  "west-POR-4cc74c0ea75255d322ab": {
+    "kind": "B",
+    "name": "Vitória Sernache B",
+    "parent": "0b31ede864b404b70e09",
+    "parentLabel": "Vitória de Sernache"
+  },
+  "west-POR-50ae3ee6a636d7ae9df5": {
+    "kind": "B",
+    "name": "Alverca B",
+    "parent": "787240797be8bd4ba54c",
+    "parentLabel": "FC Alverca"
+  },
+  "west-POR-5292b9a5b52b6d13a4ae": {
+    "kind": "B",
+    "name": "Nacional B",
+    "parent": "d901c24dd9876942616b",
+    "parentLabel": "CD Nacional Madeira"
+  },
+  "west-POR-5f4612cc549a74420a4c": {
+    "kind": "B",
+    "name": "Louletano B",
+    "parent": "63d34ffc246edb12b071",
+    "parentLabel": "Louletano"
+  },
+  "west-POR-641175b9f106a36cfd30": {
+    "excluded": "Coimbra lower division, outside this feeder",
+    "kind": "B",
+    "name": "Académica OAF B",
+    "parent": "6869d8d68aefe0abaa10",
+    "parentLabel": "Académica de Coimbra"
+  },
+  "west-POR-8fe07fafce3d3411c692": {
+    "kind": "B",
+    "name": "SC Covilhã B",
+    "parent": "f80261b70cc67ac31a25",
+    "parentLabel": "SC Covilhã"
+  },
+  "west-POR-917311e15221df85fdcd": {
+    "kind": "B",
+    "name": "Portimonense B",
+    "parent": "3a7b706b603d03fbc616",
+    "parentLabel": "Portimonense SC"
+  },
+  "west-POR-91ac5167101b7830a357": {
+    "kind": "B",
+    "name": "Santa Clara B",
+    "parent": "18c6cd9e0c1d6e7efb4f",
+    "parentLabel": "CD Santa Clara"
+  },
+  "west-POR-9292a5350dea8eecd4f4": {
+    "kind": "B",
+    "name": "Bragança B",
+    "parent": "west-POR-73f60e1e1986dc17ea23",
+    "parentLabel": "Bragança"
+  },
+  "west-POR-9365839c116ae383a106": {
+    "kind": "B",
+    "name": "Amora FC B",
+    "parent": "45c8a930ced779cb6e04",
+    "parentLabel": "Amora FC"
+  },
+  "west-POR-9af14b9d05eab1cbe7d1": {
+    "kind": "B",
+    "name": "Lusitano GC B",
+    "parent": "78b9163c948b7f67fe8c",
+    "parentLabel": "Lusitano GC de Évora"
+  },
+  "west-POR-a7954d384f3e8a3b1bf5": {
+    "kind": "B",
+    "name": "Chaves B",
+    "parent": "1e85127d4ff407e2d0cf",
+    "parentLabel": "GD Chaves"
+  },
+  "west-POR-aa7768f2e8e0a08427cd": {
+    "kind": "B",
+    "name": "1º Dezembro B",
+    "parent": "b72a6676c37de8a5149e",
+    "parentLabel": "SU 1º Dezembro (Sintra)"
+  },
+  "west-POR-b99ef36ec3dbd959fdf4": {
+    "kind": "B",
+    "name": "Belenenses B",
+    "parent": "dfc2cc779a65ffa86439",
+    "parentLabel": "Os Belenenses"
+  },
+  "west-POR-becb278224ad88596a3f": {
+    "kind": "regional A",
+    "name": "CD Nacional \"A\"",
+    "parent": "d901c24dd9876942616b",
+    "parentLabel": "CD Nacional Madeira",
+    "source": "https://www.cdnacional.pt/conhecido-calendario-da-divisao-de-honra-torrestir-2026-27/"
+  },
+  "west-POR-c06391669550746624df": {
+    "kind": "B",
+    "name": "Caldas SC B",
+    "parent": "43d8e13a964a0753e845",
+    "parentLabel": "Caldas SC"
+  },
+  "west-POR-c9a8dbc0ca5be8a8db57": {
+    "kind": "B",
+    "name": "O Elvas B",
+    "parent": "west-POR-2fa05625ee9ebb6da9b8",
+    "parentLabel": "O Elvas"
+  },
+  "west-POR-f78a17c40e67c053be5b": {
+    "kind": "B",
+    "name": "Juventude SC B",
+    "parent": "west-POR-8fcd6069ff6498b70d8b",
+    "parentLabel": "Juventude"
+  },
+  "west-SUI-420f23d46d23469ff9ae": {
+    "kind": "B",
+    "name": "Wil II",
+    "parent": "71328c1cacfd9ada8c67",
+    "parentLabel": "FC Wil"
+  },
+  "west-SUI-8a1838c28bc177899448": {
+    "kind": "B",
+    "name": "Yverdon Sport II",
+    "parent": "0b25cfd7b19d1486f4cf",
+    "parentLabel": "Yverdon-Sport FC"
+  },
+  "west-SUI-a0a113ca46769100ef2d": {
+    "kind": "B",
+    "name": "FC Stade Lausanne Ouchy II",
+    "parent": "0966dd600da367c76363",
+    "parentLabel": "Stade Lausanne-Ouchy"
+  },
+  "west-SUI-c319fb36254894f77818": {
+    "kind": "B",
+    "name": "FC Baden 1897 II",
+    "parent": "6c18c9250e5e46b1b0bc",
+    "parentLabel": "FC Baden 1897",
+    "source": "https://fcbaden1897.ch/gruppen/leistung/2_mannschaft"
+  },
+  "west-SUI-caf36a097f34e11e4ae8": {
+    "kind": "B",
+    "name": "FC Thun Berner Oberland U-21",
+    "parent": "b5dc5412f3cd0e848bef",
+    "parentLabel": "FC Thun"
+  },
+  "west-SUI-e4abb43e448900011558": {
+    "kind": "B",
+    "name": "SC Cham II",
+    "parent": "f6fd36b7567cab67d07c",
+    "parentLabel": "SC Cham"
+  },
+  "west-SUI-e4c1dc4d984075e0a0d7": {
+    "kind": "B",
+    "name": "FC Schaffhausen II",
+    "parent": "82c6169d5b896e551047",
+    "parentLabel": "FC Schaffhausen"
+  }
+}

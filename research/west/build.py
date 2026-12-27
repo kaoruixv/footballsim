@@ -8,7 +8,9 @@ engine=root/'src/engine/club'
 def read(path):return json.loads(path.read_text())
 depth=dict(ENG=8,GER=5,FRA=5,ESP=5,ITA=4,POR=4,NED=5,BEL=4,SUI=4,AUT=3)
 dates=['2026-01-01','2026-07-01']
-regional=read(here/'regional.json')+read(here/'allocations.json')+read(here/'districts.json')
+regional=[]
+for filename in ('regional-final','swiss','territories','followup','regional','allocations','districts'):
+    regional.extend(read(here/(filename+'.json')))
 pools=read(here/'sources.json')+regional
 exclusions=[]
 for g,n,date,event in read(here/'exits.json'):
@@ -101,11 +103,20 @@ for a in sorted(pools,key=lambda a:(a['date'],a['division'])):
         id=identity(c,n,div)
         if id not in clubs:register(c,id,aliases.get(div+'|'+n,aliases.get(c+'|'+n,n)))
         member(g,id,n,a.get('grounds',{}).get(n))
+        if n in a.get('registration',{}):
+            club,ground=a['registration'][n]
+            members[-1]['federationRegistration']=dict(club=club,ground=ground)
+        if n in a.get('associations',{}):members[-1]['regionalAssociation']=a['associations'][n]
 
 # Do not infer an individual licence or cup entry from observed membership.
 # Snapshot IDs remain authoritative even if the same spelling has multiple IDs.
 reviewNames=read(here/'family-review.json')
+reviewed=read(here/'reviewed.json')
 def family(i):
+    if i in reviewed:
+        row=reviewed[i]
+        assert row['name']==clubs[i]['name']
+        return dict(status='matched',**row)
     if i in parents:return dict(status='registry',**parents[i])
     n=clubs[i]['name']
     country=clubs[i]['country']
@@ -146,10 +157,15 @@ for i in ids:
     if i in ratings:r['ratingEvidence']=ratings[i]
     if 'providerGrounds' in p:r['profileGrounds']=p['providerGrounds']
     if i in venues['clubs']:r['venueHistory']=venues['clubs'][i]
-    crest=next((x for x in [i,f.get('parent')] if x and profiles.get(x,{}).get('crest') and (base/'crests'/(x+'.'+profiles[x]['crest'])).is_file()),None)
+    fallback=f.get('parent') if f['status']=='registry' or f.get('kind') in ('B','C') else None
+    crest=next((x for x in [i,fallback] if x and profiles.get(x,{}).get('crest') and (base/'crests'/(x+'.'+profiles[x]['crest'])).is_file()),None)
     if crest:r['crestReference']='club-data/c0-18/crests/'+crest+'.'+profiles[crest]['crest']
     r['continuityId']=continuity.get(i,i)
     r['placements']={d:used[d,i] for d in dates if (d,i) in used}
+# The July core uses an obsolete namesake. Preserve both original pack IDs.
+registry['c71abb7cb66162cd1f26']['identityNote']=dict(
+    displayName='SV Tasmania Berlin',source=paths['GER']['references'][-1],
+    scope='2026 promotion only, no merger with the dissolved club')
 for g,x in sources.items():
     date,div=g.split('/')
     c,t,*region=div.split('.')
@@ -168,6 +184,38 @@ history={}
 for i,r in registry.items():
     for date,division in r['placements'].items():
         history.setdefault(r['continuityId'],{})[date]={'id':i,'division':division}
+# Evidence is isolated from the engine and from actual eligibility flags.
+gates=read(here/'licensing.json')
+assert gates.keys()==paths.keys()
+for country,gate in gates.items():paths[country]['licensing']=gate
+v8path=engine/'eloRatingsV8.json'
+v8=read(v8path)
+exceptions={r['id']:r['approved'] for r in read(root/'ELO-V8-EXCEPTIONS.json')}
+for i,r in registry.items():
+    if i in v8:
+        assert i not in exceptions or exceptions[i]==v8[i]
+        r['v8Reference']={d:t for t,d in enumerate(dates) if d in r['placements']}
+        if i in exceptions:r['ownerException']=True
+    f=r['family']
+    if f['status']=='matched' and f.get('parent'):
+        f['parentByDate']={d:history[f['parent']][d]['id'] for d in r['placements']}
+for i,decisions in read(here/'decisions.json').items():
+    r=registry[i]
+    for d,entry in decisions.items():
+        assert r['name']==entry['name'] and d in r['placements']
+    r['licensingDecision']=decisions
+for i,record in read(here/'evidence.json').items():
+    assert not registry[i].keys() & record.keys()
+    registry[i].update(record)
+grounds=read(here/'grounds.json')
+for m in members:
+    k=m['group']+'/'+m['id']
+    if k in grounds:m['seasonGround']=grounds.pop(k)
+assert not grounds
+initial=read(here/'initial-review.json')
+assert len(set(initial))==166 and set(initial)<=reviewed.keys()
+excludedReview={i:r for i,r in reviewed.items() if i not in registry}
+assert all(r.get('excluded') for r in excludedReview.values())
 for g,n,date,event in read(here/'exits.json'):
     if date>g[:10]:
         row,=[r for r in members if r['group']==g and r['label']==n]
@@ -181,7 +229,15 @@ def summary(d,c):
         groups=[x for g,x in sources.items() if g.startswith(d+'/'+c+'.') and x['tier']==t]
         assert groups,(d,c,t)
         levels[t]=dict(divisions=len(groups),members=sum(x['count'] for x in groups),baselineCore=sum(x['count'] for x in groups if x['baseline']=='core'),baselineFeeders=sum(x['count'] for x in groups if x['baseline']=='feeder'))
-    return dict(target=depth[c],feeder=depth[c]+1,levels=levels,**inventory[d][c])
+    rows=[m for m in members if m['group'].startswith(d+'/'+c+'.')]
+    def missing(test):
+        return [m['id'] for m in rows if not test(registry[m['id']],m)]
+    gaps=dict(licence=missing(lambda r,m:d in r.get('licensingDecision',{})),
+              v8=missing(lambda r,m:d in r.get('v8Reference',{})),
+              crestFile=missing(lambda r,m:'crestReference' in r),
+              listedVenue=missing(lambda r,m:'venueReference' in m or 'seasonGround' in m))
+    return dict(target=depth[c],feeder=depth[c]+1,levels=levels,
+                missingEvidence={k:len(v) for k,v in gaps.items()},**inventory[d][c])
 counts={d:{c:summary(d,c) for c in depth} for d in dates}
 restore={c+'.'+str(t):counts[dates[1]][c]['levels'][t]['members'] for c in depth for t in range(1,depth[c]+1) if counts[dates[0]][c]['levels'][t]['baselineCore'] and not counts[dates[1]][c]['levels'][t]['baselineCore']}
 assert restore=={'AUT.3':63,'FRA.4':49,'ITA.4':162,'NED.4':36,'SUI.3':18,'SUI.4':48},restore
@@ -198,11 +254,21 @@ manifest=dict(baseline='7d6f040e7082b99aa8d408fa73085753cd652aa0',finalArchiveMa
               julyRestored=restore,clubs=len(ids),newIds=sum(i not in existing for i in ids),memberships=len(members),
               divisions=len(sources),feederRows=sum(x['count'] for x in sources.values() if x['role']=='feeder'),
               addedRows=sum(x['count'] for x in sources.values() if x['baseline'] is None),
-              venueObservations=sum('venueReference' in m for m in members),
-              clubEvidence={k:sum(k in r for r in registry.values()) for k in ['ratingEvidence','profileGrounds','venueHistory','crestReference']},
+              venueObservations=sum('venueReference' in m or 'seasonGround' in m for m in members),
+              licensingRecords=sum(len(c.get('licensingDecision',{})) for c in registry.values()),
+              seasonGrounds=sum('seasonGround' in m for m in members),
+              capacities=sum(bool(m.get('seasonGround',{}).get('capacity')) for m in members),
+              registrations=sum('federationRegistration' in m for m in members),
+              initialReview=dict(decisions=len(initial),outsideScope=excludedReview),
+              v8Sha256=hashlib.sha256(v8path.read_bytes()).hexdigest(),
+              identicalCrests=sum(c.get('crestSource',{}).get('match')=='identical blob' for c in registry.values()),
+              clubEvidence={k:sum(k in r for r in registry.values()) for k in ['ratingEvidence','profileGrounds','venueHistory','crestReference','crestSource','groundLead','eloFootball','archiveElo','v8Reference','ownerException','licensingDecision']},
               families=dict(co.Counter(r['family']['status'] for r in registry.values())),continuityLinks=len(continuity),similarNames=[v for v in review if len({registry[i]['continuityId'] for i in v})>1],excluded=exclusions,
               outstanding=read(here/'gaps.json'))
-data=dict(schema=1,returnIndex=history,manifest='manifest.json',clubs=registry,groups=sources,policies=paths,memberships=members)
+provenance=dict(archiveElo='https://github.com/xgabora/Club-Football-Match-Data',groundLead='https://github.com/openfootball/clubs',
+                v8Reference=str(v8path.relative_to(root)),ownerException='ELO-V8-EXCEPTIONS.json',
+                researchOnly=['groundLead','archiveElo','eloFootball','seasonGround','crestSource'],crestRights='unverified')
+data=dict(schema=2,provenance=provenance,returnIndex=history,manifest='manifest.json',clubs=registry,groups=sources,policies=paths,memberships=members)
 def emit(name,obj,indent=None):
     path=here/name
     payload=(json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=indent,separators=None if indent else (',',':'))+'\n').encode()

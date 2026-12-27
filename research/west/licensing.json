@@ -1,0 +1,74 @@
+{
+  "ENG": {
+    "check": "Check stadium accreditation at the destination step and approved allocation.",
+    "references": [
+      "https://www.thefa.com/-/media/files/thefaportal/governance-docs/rules-of-the-association/2025-26/the-fa-handbook-2025-26---october-14-2025-update.ashx#page=445",
+      "https://www.thefa.com/-/media/cfa/gloucestershirefa/files/leagues-and-clubs/facilities/fa-stadium-accreditation-criteria-2026-27.ashx?la=en#page=5"
+    ]
+  },
+  "GER": {
+    "check": "Distinguish DFB third-tier admission from West regional licensing and state FA rules.",
+    "references": [
+      "https://www.dfb.de/news/48-bewerber-aus-3-liga-und-regionalliga-im-zulassungsverfahren/",
+      "https://wdfv.de/download/wdfv-satzung-und-ordnungen/l-statut-regionalliga-west.pdf#page=4",
+      "https://wdfv.de/download/herren-regionalliga-west/herren-regionalliga-west-auf-und-abstiegsregelung-fuer-die-saison-20262027.pdf?lang=de#page=1"
+    ]
+  },
+  "FRA": {
+    "check": "Reconcile DNCG decisions and appeals with FFF homologation and regional nominations.",
+    "references": [
+      "https://media.fff.fr/uploads/documents/textes-votes-a-l-ag-fff-du-06.06.2026.pdf#page=48",
+      "https://media.fff.fr/uploads/documents/reglements-des-championnats-n1-et-n2-20252026-ok.pdf#page=7"
+    ]
+  },
+  "ESP": {
+    "check": "Check territorial entry designation, ground, affiliate separation and replacement order.",
+    "references": [
+      "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf#page=9",
+      "https://rfef.es/sites/default/files/pdf/circulares/Circular%205%20y%20NRBC%20Tercera%20Federaci%C3%B3n_0.pdf#page=34"
+    ]
+  },
+  "ITA": {
+    "check": "Require annual LND registration and check any filing extension separately.",
+    "references": [
+      "https://seried.lnd.it/it/seried-organizzazione/modulistica/documenti-per-iscrizioni-serie-d/15668-domanda-di-iscrizione-campionato-serie-d-societa-non-aventi-diritto/file#page=1",
+      "https://seried.lnd.it/it/seried-organizzazione/modulistica/documenti-per-iscrizioni-serie-d/15671-fac-simile-di-proroga/file#page=1"
+    ]
+  },
+  "POR": {
+    "check": "Check the applicable FPF licensing cycle and district or island nomination.",
+    "references": [
+      "https://www.fpf.pt/pt/DownloadDocument.ashx?id=33020#page=6",
+      "https://www.fpf.pt/pt/DownloadDocument.ashx?id=31326#page=1"
+    ]
+  },
+  "NED": {
+    "check": "Establish whether the destination requires a KNVB amateur licence. Review Jong rules separately.",
+    "references": [
+      "https://www.knvb.nl/node/48961",
+      "https://www.knvb.nl/downloads/sites/bestand/knvb/27291/licentiereglement-amateurvoetbal#page=2"
+    ]
+  },
+  "BEL": {
+    "check": "Check the VV or francophone route, playoff nomination and required destination licence.",
+    "references": [
+      "https://vv-prod2018.voetbalvlaanderen.be/competitie/veldvoetbal/seniors",
+      "https://www.voetbalvlaanderen.be/nieuws/resultaten-loting-eindrondewedstrijden-seizoen-2025-2026",
+      "https://acff-prod2018.acff.be/a-propos-de-nous/statuts-de-la-ffa"
+    ]
+  },
+  "SUI": {
+    "check": "Check Erste Liga entry rules by effective date. The November revision postdates both starts.",
+    "references": [
+      "https://www.el-pl.ch/Portaldata/3/Resources/Wettspielreglement_der_Ersten_Liga_07.11.2026.pdf#page=8",
+      "https://www.el-pl.ch/Portaldata/3/Resources/Wettspielreglement_der_Ersten_Liga_01.07.2025.pdf#page=8"
+    ]
+  },
+  "AUT": {
+    "check": "Separate professional licences, second-tier admissions and amateur permissions. Check state decisions separately.",
+    "references": [
+      "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "https://www.oefbl.at/de/news/artikel/protestkomitee-lizenz-und-zulassungsverfahren-2026-27"
+    ]
+  }
+}

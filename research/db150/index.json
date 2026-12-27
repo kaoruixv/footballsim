@@ -1,0 +1,894 @@
+{
+ "source": "https://en.wikipedia.org/wiki/List_of_association_football_competitions",
+ "accessed": "2026-12-27",
+ "associations": {
+  "AFG": [
+   "Afghanistan",
+   "AFC West"
+  ],
+  "AUS": [
+   "Australia",
+   "AFC East"
+  ],
+  "BHR": [
+   "Bahrain",
+   "AFC West"
+  ],
+  "BAN": [
+   "Bangladesh",
+   "AFC East"
+  ],
+  "BHU": [
+   "Bhutan",
+   "AFC East"
+  ],
+  "BRU": [
+   "Brunei",
+   "AFC East"
+  ],
+  "CAM": [
+   "Cambodia",
+   "AFC East"
+  ],
+  "CHN": [
+   "China PR",
+   "AFC East"
+  ],
+  "GUM": [
+   "Guam",
+   "AFC East"
+  ],
+  "HKG": [
+   "Hong Kong",
+   "AFC East"
+  ],
+  "IND": [
+   "India",
+   "AFC East"
+  ],
+  "IDN": [
+   "Indonesia",
+   "AFC East"
+  ],
+  "IRN": [
+   "Iran",
+   "AFC West"
+  ],
+  "IRQ": [
+   "Iraq",
+   "AFC West"
+  ],
+  "JPN": [
+   "Japan",
+   "AFC East"
+  ],
+  "JOR": [
+   "Jordan",
+   "AFC West"
+  ],
+  "KUW": [
+   "Kuwait",
+   "AFC West"
+  ],
+  "KGZ": [
+   "Kyrgyzstan",
+   "AFC West"
+  ],
+  "LAO": [
+   "Laos",
+   "AFC East"
+  ],
+  "LBN": [
+   "Lebanon",
+   "AFC West"
+  ],
+  "MAC": [
+   "Macau",
+   "AFC East"
+  ],
+  "MAS": [
+   "Malaysia",
+   "AFC East"
+  ],
+  "MDV": [
+   "Maldives",
+   "AFC East"
+  ],
+  "MNG": [
+   "Mongolia",
+   "AFC East"
+  ],
+  "MYA": [
+   "Myanmar",
+   "AFC East"
+  ],
+  "NEP": [
+   "Nepal",
+   "AFC East"
+  ],
+  "NMI": [
+   "Northern Mariana Islands",
+   "AFC East"
+  ],
+  "PRK": [
+   "North Korea",
+   "AFC East"
+  ],
+  "OMA": [
+   "Oman",
+   "AFC West"
+  ],
+  "PLE": [
+   "Palestine",
+   "AFC West"
+  ],
+  "PAK": [
+   "Pakistan",
+   "AFC West"
+  ],
+  "PHI": [
+   "Philippines",
+   "AFC East"
+  ],
+  "QAT": [
+   "Qatar",
+   "AFC West"
+  ],
+  "KSA": [
+   "Saudi Arabia",
+   "AFC West"
+  ],
+  "SGP": [
+   "Singapore",
+   "AFC East"
+  ],
+  "KOR": [
+   "South Korea",
+   "AFC East"
+  ],
+  "SRI": [
+   "Sri Lanka",
+   "AFC East"
+  ],
+  "SYR": [
+   "Syria",
+   "AFC West"
+  ],
+  "TPE": [
+   "Taiwan (Chinese Taipei)",
+   "AFC East"
+  ],
+  "TJK": [
+   "Tajikistan",
+   "AFC West"
+  ],
+  "THA": [
+   "Thailand",
+   "AFC East"
+  ],
+  "TLS": [
+   "Timor-Leste",
+   "AFC East"
+  ],
+  "TKM": [
+   "Turkmenistan",
+   "AFC West"
+  ],
+  "UAE": [
+   "United Arab Emirates",
+   "AFC West"
+  ],
+  "UZB": [
+   "Uzbekistan",
+   "AFC West"
+  ],
+  "VIE": [
+   "Vietnam",
+   "AFC East"
+  ],
+  "YEM": [
+   "Yemen",
+   "AFC West"
+  ],
+  "ALG": [
+   "Algeria",
+   "CAF"
+  ],
+  "ANG": [
+   "Angola",
+   "CAF"
+  ],
+  "BEN": [
+   "Benin",
+   "CAF"
+  ],
+  "BOT": [
+   "Botswana",
+   "CAF"
+  ],
+  "BFA": [
+   "Burkina Faso",
+   "CAF"
+  ],
+  "BDI": [
+   "Burundi",
+   "CAF"
+  ],
+  "CMR": [
+   "Cameroon",
+   "CAF"
+  ],
+  "CPV": [
+   "Cape Verde",
+   "CAF"
+  ],
+  "CTA": [
+   "Central African Republic",
+   "CAF"
+  ],
+  "CHA": [
+   "Chad",
+   "CAF"
+  ],
+  "COM": [
+   "Comoros",
+   "CAF"
+  ],
+  "CGO": [
+   "Congo",
+   "CAF"
+  ],
+  "COD": [
+   "DR Congo",
+   "CAF"
+  ],
+  "DJI": [
+   "Djibouti",
+   "CAF"
+  ],
+  "EGY": [
+   "Egypt",
+   "CAF"
+  ],
+  "EQG": [
+   "Equatorial Guinea",
+   "CAF"
+  ],
+  "ERI": [
+   "Eritrea",
+   "CAF"
+  ],
+  "SWZ": [
+   "Eswatini",
+   "CAF"
+  ],
+  "ETH": [
+   "Ethiopia",
+   "CAF"
+  ],
+  "GAB": [
+   "Gabon",
+   "CAF"
+  ],
+  "GAM": [
+   "The Gambia",
+   "CAF"
+  ],
+  "GHA": [
+   "Ghana",
+   "CAF"
+  ],
+  "GUI": [
+   "Guinea",
+   "CAF"
+  ],
+  "GNB": [
+   "Guinea-Bissau",
+   "CAF"
+  ],
+  "CIV": [
+   "Ivory Coast",
+   "CAF"
+  ],
+  "KEN": [
+   "Kenya",
+   "CAF"
+  ],
+  "LES": [
+   "Lesotho",
+   "CAF"
+  ],
+  "LBR": [
+   "Liberia",
+   "CAF"
+  ],
+  "LBY": [
+   "Libya",
+   "CAF"
+  ],
+  "MAD": [
+   "Madagascar",
+   "CAF"
+  ],
+  "MWI": [
+   "Malawi",
+   "CAF"
+  ],
+  "MLI": [
+   "Mali",
+   "CAF"
+  ],
+  "MTN": [
+   "Mauritania",
+   "CAF"
+  ],
+  "MRI": [
+   "Mauritius",
+   "CAF"
+  ],
+  "MAR": [
+   "Morocco",
+   "CAF"
+  ],
+  "MOZ": [
+   "Mozambique",
+   "CAF"
+  ],
+  "NAM": [
+   "Namibia",
+   "CAF"
+  ],
+  "NIG": [
+   "Niger",
+   "CAF"
+  ],
+  "NGA": [
+   "Nigeria",
+   "CAF"
+  ],
+  "REU": [
+   "Réunion",
+   "CAF"
+  ],
+  "RWA": [
+   "Rwanda",
+   "CAF"
+  ],
+  "STP": [
+   "São Tomé and Príncipe",
+   "CAF"
+  ],
+  "SEN": [
+   "Senegal",
+   "CAF"
+  ],
+  "SEY": [
+   "Seychelles",
+   "CAF"
+  ],
+  "SLE": [
+   "Sierra Leone",
+   "CAF"
+  ],
+  "SOM": [
+   "Somalia",
+   "CAF"
+  ],
+  "RSA": [
+   "South Africa",
+   "CAF"
+  ],
+  "SSD": [
+   "South Sudan",
+   "CAF"
+  ],
+  "SDN": [
+   "Sudan",
+   "CAF"
+  ],
+  "TAN": [
+   "Tanzania",
+   "CAF"
+  ],
+  "TOG": [
+   "Togo",
+   "CAF"
+  ],
+  "TUN": [
+   "Tunisia",
+   "CAF"
+  ],
+  "UGA": [
+   "Uganda",
+   "CAF"
+  ],
+  "ZAM": [
+   "Zambia",
+   "CAF"
+  ],
+  "ZAN": [
+   "Zanzibar",
+   "CAF"
+  ],
+  "ZIM": [
+   "Zimbabwe",
+   "CAF"
+  ],
+  "AIA": [
+   "Anguilla",
+   "Concacaf"
+  ],
+  "ATG": [
+   "Antigua and Barbuda",
+   "Concacaf"
+  ],
+  "ARU": [
+   "Aruba",
+   "Concacaf"
+  ],
+  "BAH": [
+   "Bahamas",
+   "Concacaf"
+  ],
+  "BRB": [
+   "Barbados",
+   "Concacaf"
+  ],
+  "BLZ": [
+   "Belize",
+   "Concacaf"
+  ],
+  "BER": [
+   "Bermuda",
+   "Concacaf"
+  ],
+  "BON": [
+   "Bonaire",
+   "Concacaf"
+  ],
+  "VGB": [
+   "British Virgin Islands",
+   "Concacaf"
+  ],
+  "CAN": [
+   "Canada",
+   "Concacaf"
+  ],
+  "CAY": [
+   "Cayman Islands",
+   "Concacaf"
+  ],
+  "CRC": [
+   "Costa Rica",
+   "Concacaf"
+  ],
+  "CUB": [
+   "Cuba",
+   "Concacaf"
+  ],
+  "CUW": [
+   "Curaçao",
+   "Concacaf"
+  ],
+  "DMA": [
+   "Dominica",
+   "Concacaf"
+  ],
+  "DOM": [
+   "Dominican Republic",
+   "Concacaf"
+  ],
+  "SLV": [
+   "El Salvador",
+   "Concacaf"
+  ],
+  "GUF": [
+   "French Guiana",
+   "Concacaf"
+  ],
+  "GUA": [
+   "Guatemala",
+   "Concacaf"
+  ],
+  "GRN": [
+   "Grenada",
+   "Concacaf"
+  ],
+  "GLP": [
+   "Guadeloupe",
+   "Concacaf"
+  ],
+  "GUY": [
+   "Guyana",
+   "Concacaf"
+  ],
+  "HAI": [
+   "Haiti",
+   "Concacaf"
+  ],
+  "HON": [
+   "Honduras",
+   "Concacaf"
+  ],
+  "JAM": [
+   "Jamaica",
+   "Concacaf"
+  ],
+  "MTQ": [
+   "Martinique",
+   "Concacaf"
+  ],
+  "MEX": [
+   "Mexico",
+   "Concacaf"
+  ],
+  "MSR": [
+   "Montserrat",
+   "Concacaf"
+  ],
+  "NCA": [
+   "Nicaragua",
+   "Concacaf"
+  ],
+  "PAN": [
+   "Panama",
+   "Concacaf"
+  ],
+  "PUR": [
+   "Puerto Rico",
+   "Concacaf"
+  ],
+  "SKN": [
+   "Saint Kitts and Nevis",
+   "Concacaf"
+  ],
+  "LCA": [
+   "Saint Lucia",
+   "Concacaf"
+  ],
+  "SMA": [
+   "Saint-Martin",
+   "Concacaf"
+  ],
+  "VIN": [
+   "Saint Vincent and the Grenadines",
+   "Concacaf"
+  ],
+  "SXM": [
+   "Sint Maarten",
+   "Concacaf"
+  ],
+  "SUR": [
+   "Suriname",
+   "Concacaf"
+  ],
+  "TCA": [
+   "Turks and Caicos Islands",
+   "Concacaf"
+  ],
+  "TRI": [
+   "Trinidad and Tobago",
+   "Concacaf"
+  ],
+  "VIR": [
+   "U.S. Virgin Islands",
+   "Concacaf"
+  ],
+  "USA": [
+   "United States",
+   "Concacaf"
+  ],
+  "ARG": [
+   "Argentina",
+   "CONMEBOL"
+  ],
+  "BOL": [
+   "Bolivia",
+   "CONMEBOL"
+  ],
+  "BRA": [
+   "Brazil",
+   "CONMEBOL"
+  ],
+  "CHI": [
+   "Chile",
+   "CONMEBOL"
+  ],
+  "COL": [
+   "Colombia",
+   "CONMEBOL"
+  ],
+  "ECU": [
+   "Ecuador",
+   "CONMEBOL"
+  ],
+  "PAR": [
+   "Paraguay",
+   "CONMEBOL"
+  ],
+  "PER": [
+   "Peru",
+   "CONMEBOL"
+  ],
+  "URU": [
+   "Uruguay",
+   "CONMEBOL"
+  ],
+  "VEN": [
+   "Venezuela",
+   "CONMEBOL"
+  ],
+  "ASA": [
+   "American Samoa",
+   "OFC"
+  ],
+  "COK": [
+   "Cook Islands",
+   "OFC"
+  ],
+  "FIJ": [
+   "Fiji",
+   "OFC"
+  ],
+  "KIR": [
+   "Kiribati",
+   "OFC"
+  ],
+  "NCL": [
+   "New Caledonia",
+   "OFC"
+  ],
+  "NZL": [
+   "New Zealand",
+   "OFC"
+  ],
+  "PNG": [
+   "Papua New Guinea",
+   "OFC"
+  ],
+  "SAM": [
+   "Samoa",
+   "OFC"
+  ],
+  "SOL": [
+   "Solomon Islands",
+   "OFC"
+  ],
+  "TAH": [
+   "Tahiti",
+   "OFC"
+  ],
+  "TGA": [
+   "Tonga",
+   "OFC"
+  ],
+  "TUV": [
+   "Tuvalu",
+   "OFC"
+  ],
+  "VAN": [
+   "Vanuatu",
+   "OFC"
+  ],
+  "ALB": [
+   "Albania",
+   "UEFA other"
+  ],
+  "AND": [
+   "Andorra",
+   "UEFA other"
+  ],
+  "ARM": [
+   "Armenia",
+   "UEFA other"
+  ],
+  "AUT": [
+   "Austria",
+   "UEFA West"
+  ],
+  "AZE": [
+   "Azerbaijan",
+   "UEFA other"
+  ],
+  "BLR": [
+   "Belarus",
+   "UEFA other"
+  ],
+  "BEL": [
+   "Belgium",
+   "UEFA West"
+  ],
+  "BIH": [
+   "Bosnia and Herzegovina",
+   "UEFA East"
+  ],
+  "BUL": [
+   "Bulgaria",
+   "UEFA East"
+  ],
+  "CRO": [
+   "Croatia",
+   "UEFA East"
+  ],
+  "CYP": [
+   "Cyprus",
+   "UEFA other"
+  ],
+  "CZE": [
+   "Czech Republic",
+   "UEFA East"
+  ],
+  "DEN": [
+   "Denmark",
+   "UEFA East"
+  ],
+  "ENG": [
+   "England",
+   "UEFA West"
+  ],
+  "EST": [
+   "Estonia",
+   "UEFA other"
+  ],
+  "FRO": [
+   "Faroe Islands",
+   "UEFA other"
+  ],
+  "FIN": [
+   "Finland",
+   "UEFA other"
+  ],
+  "FRA": [
+   "France",
+   "UEFA West"
+  ],
+  "GEO": [
+   "Georgia",
+   "UEFA other"
+  ],
+  "GER": [
+   "Germany",
+   "UEFA West"
+  ],
+  "GIB": [
+   "Gibraltar",
+   "UEFA other"
+  ],
+  "GRE": [
+   "Greece",
+   "UEFA East"
+  ],
+  "HUN": [
+   "Hungary",
+   "UEFA East"
+  ],
+  "ISL": [
+   "Iceland",
+   "UEFA East"
+  ],
+  "ISR": [
+   "Israel",
+   "UEFA other"
+  ],
+  "ITA": [
+   "Italy",
+   "UEFA West"
+  ],
+  "KAZ": [
+   "Kazakhstan",
+   "UEFA other"
+  ],
+  "KOS": [
+   "Kosovo",
+   "UEFA other"
+  ],
+  "LVA": [
+   "Latvia",
+   "UEFA other"
+  ],
+  "LIE": [
+   "Liechtenstein",
+   "UEFA other"
+  ],
+  "LTU": [
+   "Lithuania",
+   "UEFA other"
+  ],
+  "LUX": [
+   "Luxembourg",
+   "UEFA other"
+  ],
+  "MLT": [
+   "Malta",
+   "UEFA other"
+  ],
+  "MDA": [
+   "Moldova",
+   "UEFA other"
+  ],
+  "MNE": [
+   "Montenegro",
+   "UEFA other"
+  ],
+  "NED": [
+   "Netherlands",
+   "UEFA West"
+  ],
+  "NIR": [
+   "Northern Ireland",
+   "UEFA other"
+  ],
+  "MKD": [
+   "North Macedonia",
+   "UEFA other"
+  ],
+  "NOR": [
+   "Norway",
+   "UEFA East"
+  ],
+  "POL": [
+   "Poland",
+   "UEFA East"
+  ],
+  "POR": [
+   "Portugal",
+   "UEFA West"
+  ],
+  "IRL": [
+   "Republic of Ireland",
+   "UEFA other"
+  ],
+  "ROU": [
+   "Romania",
+   "UEFA East"
+  ],
+  "RUS": [
+   "Russia",
+   "UEFA East"
+  ],
+  "SMR": [
+   "San Marino",
+   "UEFA other"
+  ],
+  "SCO": [
+   "Scotland",
+   "UEFA other"
+  ],
+  "SRB": [
+   "Serbia",
+   "UEFA East"
+  ],
+  "SVK": [
+   "Slovakia",
+   "UEFA East"
+  ],
+  "SVN": [
+   "Slovenia",
+   "UEFA other"
+  ],
+  "ESP": [
+   "Spain",
+   "UEFA West"
+  ],
+  "SWE": [
+   "Sweden",
+   "UEFA East"
+  ],
+  "SUI": [
+   "Switzerland",
+   "UEFA West"
+  ],
+  "TUR": [
+   "Turkey",
+   "UEFA East"
+  ],
+  "UKR": [
+   "Ukraine",
+   "UEFA East"
+  ],
+  "WAL": [
+   "Wales",
+   "UEFA other"
+  ]
+ }
+}
