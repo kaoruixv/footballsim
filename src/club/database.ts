@@ -210,6 +210,22 @@ export function validatePack(p:Pack, start:Start, code:string) {
   return p;
 }
 
+// Bound in-flight downloads and parsing for both packs and roster slices.
+// Return results in selection order even if responses arrive out of order.
+async function loadSelected<T>(codes:string[],load:(code:string)=>Promise<T>) {
+  const items:T[]=[];
+  let cursor=0;
+  async function next(){
+    while(cursor<codes.length){
+      const i=cursor++;
+      try { items[i]=await load(codes[i]); }
+      catch(error){cursor=codes.length;throw error;}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(8,codes.length)},next));
+  return items;
+}
+
 // One instance per open club workspace. No eager glob, prefetch or global pack cache.
 export class ClubDatabase {
   private abort = new AbortController();
@@ -265,13 +281,13 @@ export class ClubDatabase {
     check(starts.includes(start)&&rosterDatabase(version),'Real roster index requires C0.16 or later.');
     if(keys?.length&&version===databaseVersion){
       check(keys.every(k=>validCode(k)||k==='combined'),'Invalid roster selection');
-      const slices=await Promise.all(keys.map(key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
+      const slices=await loadSelected(keys,key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
         const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/slices/'+start+'/'+key+'.json',{signal:this.abort.signal});
         check(res.ok&&res.headers.get('content-type')?.includes('json'),'Selected roster unavailable. Reload the page and try again.');
         const data=await res.json();
         check(data.start===start&&data.key===key,'Incorrect roster selection');
         return this.checkedRosters(data.rosters);
-      },false)));
+      },false));
       if(slices.length===1)return slices[0];
       // Match the canonical dated index order even if selections arrived in a different order.
       return Object.fromEntries(slices.flatMap(s=>Object.entries(s)).sort(([a],[b])=>a<b?-1:a>b?1:0));
@@ -303,21 +319,8 @@ export class ClubDatabase {
   async load(start:Start, settings:Settings, version=databaseVersion, opening:boolean|NonNullable<Pack['fixtureRevision']>=true) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
-    const packs:Pack[] = [];
-    // Bound concurrent requests when a whole pyramid is selected.
-    let cursor=0;
-    const loadNext=async()=>{
-      while(cursor<codes.length){
-        const i=cursor++,code=codes[i];
-        try {
-          packs[i]=validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code);
-        } catch(error) {
-          cursor=codes.length;
-          throw error;
-        }
-      }
-    };
-    await Promise.all(Array.from({length:Math.min(8,codes.length)},loadNext));
+    const packs=await loadSelected(codes,async code=>
+      validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code));
     if(!opening||version!==databaseVersion)return packs;
     const revision=opening===true?'r2-v2':opening;
     const loaded=await openingPacks(packs,revision);

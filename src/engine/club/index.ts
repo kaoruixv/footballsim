@@ -184,10 +184,13 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   const continental = packs.filter(p => ['UEFA.cl', 'UEFA.el', 'UEFA.co'].includes(p.competition))
   if(options.domesticPolicy?.startsWith('selective-')){
     check(!continental.length||continental.length===3&&options.uefaPolicy,'Select the complete linked UEFA bundle')
-    for(const p of packs)if(p.tier&&settings[p.competition]!=='database-only'){
-      for(const upper of packs)if(upper.tier&&upper.tier<=p.tier&&upper.competition.slice(0,4)===p.competition.slice(0,4))
-        check(settings[upper.competition]!=='database-only','A playable division requires its upper and parallel divisions')
+    const firstPool=new Map<string,number>()
+    for(const p of packs)if(p.tier&&settings[p.competition]==='database-only'){
+      const prefix=p.competition.slice(0,4)
+      firstPool.set(prefix,Math.min(firstPool.get(prefix)??Infinity,p.tier))
     }
+    for(const p of packs)if(p.tier&&settings[p.competition]!=='database-only')
+      check(p.tier<(firstPool.get(p.competition.slice(0,4))??Infinity),'A playable division requires its upper and parallel divisions')
   }else check(!Object.values(settings).includes('database-only'),'Pools require selective loading')
   const c4=cal.modern
   const linked=options.uefaPolicy && continental.length===3
@@ -564,17 +567,17 @@ export function seasonBoundary(e:Pick<Edition,'season'>) {
 // Until the last regular fixture, a league only updates its running table.
 // Leave draws, phase changes, policy/level changes and corrections to project.
 // A result on or after the first unplayed date cannot settle a rating period.
-function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
-  const {options,date,settings}=input
+function regularEdition(state:State,input:Inputs,e:Edition,games:Fixture[]){
+  const {options,settings}=input
   const code=e.competition
   if(options.scoringPolicy!==currentScoringPolicy||options.domesticPolicy!=='selective-v9'||
     options.eloPolicy!=='half-year-v8'||!state.ratingHistory?.length||options.coaching||
     options.leagues||options.cups||options.regulations||state.invalidated.length||
-    Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
+    Object.keys(settings).length!==state.packs.length||Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
     !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||
     !input.packs.some(p=>p.competition===code&&p.tier)||
     e.fixtures.some(f=>f.stage!=='league'||f.tie||f.leg)||
-    games.some(f=>f.date<date||f.source!=='scheduled'||f.historicalUnknown||!f.counts||f.score)||
+    games.some(f=>f.date<state.date||f.source!=='scheduled'||f.historicalUnknown||!f.counts||f.score)||
     e.fixtures.filter(f=>!f.score&&!f.historicalUnknown&&f.counts).length<=games.length)return
   const rule=leagueRulesFor(input.start,Number(e.season.slice(0,4)),options)[code]
   if(!rule||rule.championship==='periods')return
@@ -582,7 +585,15 @@ function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
   const fixtures=e.fixtures.map(f=>f.score?f:results.get(matchKey(e,f.id))??f)
   const adjustments=Object.fromEntries(e.table.map(r=>[r.club,r.adjustment]))
   const table=standings(e.table.map(r=>r.club),fixtures,adjustments,{...rule,...options.rankings?.[code]},input.seed,editionKey(e))
-  const editions=state.editions.map(old=>old===e?{...e,fixtures,table}:old)
+  return {...e,fixtures,table}
+}
+
+function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
+  const updated=regularEdition(state,input,e,games)
+  if(!updated)return
+  const {date}=input
+  const code=e.competition
+  const editions=state.editions.map(old=>old===e?updated:old)
   const matches=games.map(f=>matchKey(e,f.id))
   const kickoffWindows=[...state.kickoffWindows??[],{date,matches}]
   const boundary=nextRatingBoundary(date)
@@ -598,6 +609,39 @@ function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
     }
   }
   return {...state,editions,played:input.played,kickoffWindows,...ratingAsOf?{ratingAsOf}:{}}
+}
+
+// Only independent, non-final league games on a single date can share
+// the pre-day ledger. Draws, multiple days and settlements need full replay.
+function playCalendarDay(state:State,input:Inputs):State|undefined {
+  if(input.date<=state.date||input.date>=nextRatingBoundary(state.date)||!state.editions.length)return
+  const through=day(input.date,-1)
+  const due=new Map<Edition,Fixture[]>()
+  const participants=new Set<string>()
+  for(const e of state.editions){
+    const games:Fixture[]=[]
+    for(const f of e.fixtures){
+      if(f.date>=input.date)break // projected editions are ordered by date
+      if(f.score||f.historicalUnknown)continue
+      if(f.date!==through||f.stage!=='league'||participants.has(f.home)||participants.has(f.away))return
+      participants.add(f.home)
+      participants.add(f.away)
+      games.push(f)
+    }
+    if(games.length)due.set(e,games)
+  }
+  if(!due.size)return
+  const editions=state.editions.slice()
+  for(const [e,games] of due){
+    const updated=regularEdition(state,input,e,games)
+    if(!updated)return
+    editions[editions.indexOf(e)]=updated
+  }
+  // Preserve the projection's save layout. Automatic games add no manual
+  // kickoff windows, future play markers or rating settlements.
+  const {regenerations,ratingAsOf,kickoffWindows,...base}=input
+  return {...base,...regenerations?{regenerations}:{},...ratingAsOf?{ratingAsOf}:{},
+    version:state.version,editions,invalidated:state.invalidated,...kickoffWindows?{kickoffWindows}:{},ratingHistory:state.ratingHistory}
 }
 
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
@@ -619,6 +663,8 @@ export function apply(state: State, command: Command, settings: Settings = state
     validDate(command.through)
     input.date = day(command.through, 1)
     check(input.date >= date, 'Cannot reverse the calendar')
+    const next=playCalendarDay(state,input)
+    if(next)return next
   } else {
     const e = (command.type === 'edit'||command.type==='regenerate') && command.season ?
       state.editions.find(x => x.competition === command.competition && x.season === command.season) :

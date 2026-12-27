@@ -1,29 +1,63 @@
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
 import {createServer} from 'vite'
 
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'})
 const original=globalThis.fetch
+let pending=0,peak=0
 // Exercise ClubDatabase's release validation, generated packs and roster
 // slicing. Only replace the HTTP transport with the checked-in catalogue.
 globalThis.fetch=async url=>{
   const path=String(url).split('/clubs/')[1]
   assert(path&&!path.includes('..'),url)
-  return new Response(await readFile('club-data/'+path),{headers:{'Content-Type':'application/json'}})
+  peak=Math.max(peak,++pending)
+  try{return new Response(await readFile('club-data/'+path),{headers:{'Content-Type':'application/json'}})}
+  finally{pending--}
 }
 try{
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
   const db=new ClubDatabase()
+  const {schedule}=await server.ssrLoadModule('/src/club/CalendarControls.tsx')
+  const json=async path=>JSON.parse(await readFile(path,'utf8'))
+  const sources=await json('src/club/openingSources.json')
   const engine=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {fixtureUpdate,applyFixtureUpdate}=await server.ssrLoadModule('/src/club/fixtureSession.ts')
   for(const start of ['2026-01-01','2026-07-01']){
+    const opening=await json('src/club/opening'+start.slice(5,7)+'.json')
+    assert.deepEqual(Object.keys(sources[start]).sort(),Object.keys(opening).sort())
+    const keys=(await readdir('club-data/c0-18/slices/'+start)).sort().slice(0,10).map(file=>file.slice(0,-5))
+    peak=0
+    const rosters=await db.realRosters(start,undefined,keys)
+    assert(peak>0&&peak<=8)
+    const slices=await Promise.all(keys.map(key=>db.realRosters(start,undefined,[key])))
+    assert.deepEqual(rosters,Object.assign({},...slices))
+    assert.deepEqual(Object.keys(rosters),Object.keys(rosters).sort())
     const settings={'ENG.1':'detailed','ENG.2':'background','ENG.FA':'background'}
     const packs=await db.load(start,settings)
     const t=saves.create('Replay',start,packs,settings,19,saves.currentEloPolicy)
     let active=await saves.startSimulation(t,db,true)
     const state=t=>t.snapshot.simulation.state
     const current=code=>engine.current(state(active),code)
+    // Compare the live calendar with a cold worker rebuilding all editions.
+    // January opens with league play, July includes an EFL draw.
+    function calendar(t){
+      const before=state(t)
+      const list=schedule(before,undefined,'ENG.1','all','',24)
+      const quick=schedule(before,undefined,'ENG.1','all','',1,true)
+      assert.deepEqual(quick.shown,[list.shown[0]])
+      assert.deepEqual(quick.nextClub,list.nextClub)
+      const action={type:'advance',through:quick.shown[0].date}
+      const next=saves.change(t,action)
+      const cold=engine.apply({...before,editions:[]},action,t.settings)
+      assert.deepEqual(state(next),cold)
+      assert.equal(fixtureUpdate(t,next),undefined)
+      if(start==='2026-01-01')assert.equal(state(next).ratingHistory,before.ratingHistory)
+      else assert.notEqual(state(next).ratingHistory,before.ratingHistory)
+      saves.validate(structuredClone(saves.storageCopy(next)))
+      return next
+    }
+    calendar(active)
     function play(code,round){
       const edition=current(code)
       const {rounds,ready}=engine.competitionProgress(edition)
@@ -49,6 +83,10 @@ try{
     play('ENG.2',true)
     play('ENG.1',false)
     saves.validate(structuredClone(saves.storageCopy(active)))
+    if(start==='2026-01-01'){
+      const next=calendar(active)
+      assert(state(next).editions.filter((e,i)=>e!==state(active).editions[i]).length>=2)
+    }
     const through=start==='2026-01-01'?'2026-01-13':'2026-08-31'
     active=saves.change(active,{type:'advance',through})
     play('ENG.1',true)

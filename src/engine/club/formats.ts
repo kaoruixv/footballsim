@@ -63,6 +63,11 @@ export function resolveSlot(slot: Slot, outcomes: Map<string, Outcome>) {
 
 export const europeanOrder: Criterion[] = ['gd', 'gf', 'awayGoals', 'won', 'awayWins', 'oppPoints', 'oppGd', 'oppGf', 'discipline', 'coefficient']
 
+export function emptyRow(club:string,adjustment=0,rank=0):Row {
+  return {club, played:0, won:0, drawn:0, lost:0, gf:0, ga:0, gd:0, awayGoals:0, awayWins:0,
+    oppPoints:0, oppGd:0, oppGf:0, points:adjustment, adjustment, rank}
+}
+
 type Game = Pick<Fixture, 'home' | 'away' | 'score' | 'counts'>
 export function standings(ids: string[], fixtures: Game[], adjustments: Record<string, number> = {},
   rules: Ranking = {}, seed = 0, key = '', carried: Row[] = [], priorMeetings: Game[] = [], unresolved?:string[][]): Row[] {
@@ -73,10 +78,7 @@ export function standings(ids: string[], fixtures: Game[], adjustments: Record<s
     const adjustment = adjustments[id] ?? 0
     check(Number.isSafeInteger(adjustment), 'Invalid adjustment')
     const prior = carried.find(r => r.club === id)
-    rows.set(id, prior ? { ...prior } : {
-      club: id, played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, gd: 0, awayGoals: 0, awayWins: 0,
-      oppPoints: 0, oppGd: 0, oppGf: 0, points: adjustment, adjustment, rank: 0
-    })
+    rows.set(id, prior ? { ...prior } : emptyRow(id,adjustment))
   }
   for (const club of Object.keys(adjustments)) check(rows.has(club), 'Unknown deduction')
   const played = fixtures.filter(g => g.score && g.counts)

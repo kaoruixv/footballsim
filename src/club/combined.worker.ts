@@ -1,4 +1,4 @@
-import {fixtureAction,fixtureUpdate} from './fixtureSession';
+import {sessionAction,fixtureUpdate} from './fixtureSession';
 import {extractReports} from '../engine/archiveStats';
 import {calendarView} from './calendarView';
 import {validateTimeline} from '../save/validate';
@@ -43,12 +43,12 @@ async function execute(job:CombinedJob) {
 let previous:Timeline|undefined;
 self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
   try {
-    // Reuse only the last validated/committed revision for explicit club
-    // games. commit still checks the authoritative revision atomically.
+    // Reuse only the last validated/committed revision for club play and
+    // calendar advances. commit still checks the authoritative revision atomically.
     const base=previous;
     previous=undefined;
     let timeline:Timeline;
-    if(base&&data.kind==='change'&&fixtureAction(data.action)&&base.id===data.id&&base.revision===data.revision){
+    if(base&&data.kind==='change'&&sessionAction(data.action)&&base.id===data.id&&base.revision===data.revision){
       timeline=await save(changeCombined(base,data.action));
       const update=fixtureUpdate(base,timeline);
       if(update){previous=timeline;self.postMessage({update});return;}

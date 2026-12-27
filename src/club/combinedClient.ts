@@ -1,4 +1,4 @@
-import {applyFixtureUpdate,fixtureAction,type FixtureSession} from './fixtureSession';
+import {applyFixtureUpdate,sessionAction,type FixtureSession} from './fixtureSession';
 import {restoreReports} from '../engine/archiveStats';
 import type {CombinedJob} from './combined.worker';
 import {calendarView,type CalendarView,type ClubView} from './calendarView';
@@ -14,8 +14,8 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:F
   return new Promise<ClubView>((resolve,reject)=>{
     signal.throwIfAborted();
     let worker:Worker;
-    const fixture=job.kind==='change'&&fixtureAction(job.action);
-    const warm=session?.take(fixture?base:undefined);
+    const reusable=job.kind==='change'&&sessionAction(job.action);
+    const warm=session?.take(reusable?base:undefined);
     try{worker=warm??new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});}catch{reject(new LostReply('Shared worker could not start.'));return;}
     let timer:number;
     let committed=false;

@@ -24,7 +24,8 @@ export class FixtureSession {
   }
 }
 
-export const fixtureAction=(action:{type:string})=>action.type==='simulate'||action.type==='simulateRound'
+export const sessionAction=({type}:{type:string})=>
+  type==='simulate'||type==='simulateRound'||type==='advance'||type==='advanceSeason'
 
 type Update=Pick<State,'played'|'kickoffWindows'|'ratingAsOf'>&{
   id:string; revision:number; saved:number; index:number; competition:string; season:string
@@ -37,7 +38,7 @@ type Update=Pick<State,'played'|'kickoffWindows'|'ratingAsOf'>&{
 export function fixtureUpdate(base:Timeline,next:Timeline):Update|undefined {
   const before=base.snapshot.simulation!.state
   const state=next.snapshot.simulation!.state
-  if(before.ratingHistory!==state.ratingHistory||before.options!==state.options||
+  if(base.date!==next.date||base.national!==next.national||before.ratingHistory!==state.ratingHistory||before.options!==state.options||
     before.editions.length!==state.editions.length||before.settings!==state.settings)return
   const index=state.editions.findIndex((e,i)=>e!==before.editions[i])
   if(index<0||state.editions.some((e,i)=>i!==index&&e!==before.editions[i]))return

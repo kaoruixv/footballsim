@@ -17,7 +17,7 @@ export type ScheduledGame={
 
 // Read only the fixtures the current draw can schedule. Rest periods and new
 // draws can still change the order when the worker advances the shared clock.
-export function schedule(state:State,national:CalendarView|undefined,selected:string,scope:string,query:string,limit:number) {
+export function schedule(state:State,national:CalendarView|undefined,selected:string,scope:string,query:string,limit:number,firstOnly=false) {
   const shown:ScheduledGame[]=[]
   const competitions=new Map<string,string>()
   const latest=new Map(state.editions.map(e=>[e.competition,e]))
@@ -42,8 +42,13 @@ export function schedule(state:State,national:CalendarView|undefined,selected:st
   }
   for(const e of latest.values()) {
     competitions.set(e.competition,e.title)
+    // Outside the timeline only the first game and next selected game
+    // are visible. Compare every tie on the first date, skip later dates.
+    let firstDate:string|undefined
     for(const f of e.fixtures) {
+      if(firstOnly&&firstDate&&f.date>firstDate)break
       if(f.historicalUnknown||f.score||!f.counts||!f.date||f.date<state.date)continue
+      firstDate=f.date
       include({date:f.date,id:f.id,competition:e.competition,title:e.title,national:false,projected:!f.publishedDate,projectedPairing:!f.publishedDate&&!f.publishedPairing,homeClub:e.clubs[f.home],awayClub:e.clubs[f.away],
         home:e.clubs[f.home]?.name??f.home,away:e.clubs[f.away]?.name??f.away})
     }

@@ -56,7 +56,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const [limit,setLimit]=useState(24);
   const inTimeline=tab==='Timeline';
   const fixtures=useMemo(()=>simulation?schedule(simulation.state,t.calendar,code,inTimeline?scope:'all',
-    inTimeline?query:'',inTimeline?limit:1):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
+    inTimeline?query:'',inTimeline?limit:1,!inTimeline):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
   function navigate(to:Tab,competition=code,fixture?:ScheduledGame,club='') {
     if(nationalContent&&to!=='FullNational')closeNational();
     setGame(fixture);

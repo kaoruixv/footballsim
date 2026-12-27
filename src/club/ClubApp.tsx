@@ -1,4 +1,4 @@
-import {applyFixtureUpdate,fixtureAction,FixtureSession} from './fixtureSession';
+import {applyFixtureUpdate,sessionAction,FixtureSession} from './fixtureSession';
 import {combinedRequest} from './combinedClient';
 import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
@@ -77,7 +77,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   }
   function project(timeline:Timeline, action:CombinedAction) {
     const job=projectionJob(timeline,action);
-    return background({timeline:job.timeline,action:job.action}).then(job.restore);
+    // Check identity against the live snapshot, even when the cold-worker
+    // payload omits editions. Never retain a worker with stripped rosters.
+    const reuse=sessionAction(action)&&(action.type!=='advance'||timeline.scoringPolicy==='club-goals-v5');
+    return background({timeline:job.timeline,action:job.action},reuse?timeline:undefined).then(job.restore);
   }
   function shared(job:CombinedJob) {
     const controller=new AbortController();
@@ -90,11 +93,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       cancelProjection.current=undefined;
     });
   }
-  function background(job:{id:string}|{timeline:Timeline;action:CombinedAction}) {
+  function background(job:{id:string}|{timeline:Timeline;action:CombinedAction},reuse?:Timeline) {
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
       let timer:number;
-      const reuse='timeline' in job&&fixtureAction(job.action)?job.timeline:undefined;
       const warm=session.take(reuse);
       try{worker=warm??new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
       catch(error){

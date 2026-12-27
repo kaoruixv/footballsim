@@ -100,10 +100,6 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     // ledger must interleave them by kickoff date even after an edit.
     const keys=modern?[...pending.keys()].sort(byDate(pending)):
       [...Object.keys(old).filter(k=>pending.has(k)),...[...pending.keys()].filter(k=>!old[k]).sort(byDate(pending))]
-    const log=Object.fromEntries(keys.flatMap(k=>{
-      const plans=pending.get(k)!.plans
-      return modern&&!Object.keys(plans).length?[]:[[k,plans] as const]
-    }))
     const current=JSON.stringify(keys.map(k=>{
       const {args}=pending.get(k)!
       return [k,args[0],args[6]?.score]
@@ -119,6 +115,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         else delete next.kickoffWindows
       }
       if(!input.options.coaching)return next
+      const log=Object.fromEntries(keys.flatMap(k=>{
+        const plans=pending.get(k)!.plans
+        return modern&&!Object.keys(plans).length?[]:[[k,plans] as const]
+      }))
       if(!previous&&strictReplay)check(Object.keys(log).length===Object.keys(old).length,'Invalid squad replay key')
       const formationLog:NonNullable<Coaching['formationLog']>=Object.fromEntries(Object.keys(log)
         .filter(key=>oldFormation[key]===1||modernFormation&&!Object.hasOwn(old,key)).map(key=>[key,1]))
