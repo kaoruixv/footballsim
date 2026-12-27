@@ -110,7 +110,8 @@ const reinstatedVersions=Object.fromEntries(Object.entries({...baseCopyVersions,
 const previousVersions={...baseCopyVersions,...scoredVersions,...reinstatedVersions}
 const reserveVersions=Object.fromEntries(Object.entries(previousVersions)
   .filter(([version])=>version.includes('-club-goals-v5-selective-v9-'))
-  .map(([version,label])=>[version.replace('-selective-v9-', '-selective-v9-reserves-v1-'),label+' · Reserve rules']))
+  .flatMap(([version,label])=>['reserves-v1','reserves-v2'].map(policy=>
+    [version.replace('-selective-v9-', '-selective-v9-'+policy+'-'),label+' · '+policy])))
 export const copyVersions={...previousVersions,...reserveVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]

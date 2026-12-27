@@ -51,3 +51,43 @@ export function reserveExits(cal:Calendar,leagues:Map<string,Edition>,fields:Map
     }
   }
 }
+
+// A parent or higher sibling can drop into the last loaded division.
+// Compare the complete projected fields, including parallel groups, before
+// removing anyone. Otherwise an early B exit can hide a C collision.
+export function holdConflictingAdmissions(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>,sizes:Map<string,number>){
+  const options=cal.input.options
+  const location=new Map<string,string>()
+  const families=new Map<string,string[]>()
+  for(const [code,ids] of fields){
+    for(const id of ids){
+      location.set(id,code)
+      if(!reserveTeam(cal.clubs[id],options))continue
+      const owner=reserveOwner(cal,id)
+      if(!owner)continue
+      const family=families.get(owner)??[owner]
+      family.push(id)
+      families.set(owner,family)
+    }
+  }
+  const level=(id:string)=>reserveLevel(cal.clubs[id],options)
+  for(const family of families.values()){
+    for(const id of family.slice(1)){
+      const code=location.get(id)!,e=leagues.get(code)!
+      if(!e.complete||e.deferred)continue
+      const blocked=family.some(other=>{
+        const league=location.get(other)
+        return league&&leagues.get(league)?.complete&&level(other)<level(id)&&tierNumber(league)>=tierNumber(code)
+      })
+      if(!blocked)continue
+      // Known destinations have already been handled by the exchanges.
+      // Withhold only next season's place. Preserve the completed table,
+      // historical results and club ID while awaiting a federation ruling.
+      const members=fields.get(code)!
+      members.splice(members.indexOf(id),1)
+      sizes.set(code,sizes.get(code)!-1)
+      ;(e.pendingReserveAdmissions??=[]).push(id)
+      warning(e,cal.clubs[id].name+' cannot share or outrank a higher team. Next placement awaits a federation decision.')
+    }
+  }
+}

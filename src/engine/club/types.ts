@@ -62,6 +62,9 @@ export type LeagueRule = Ranking & {
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
+  // The projected next field has no legal place for these affiliates.
+  // No sporting movement or destination can be inferred from a vacancy.
+  pendingReserveAdmissions?: string[]
   feederDecision?: { from:string; relegated:string[]; admitted:string[]; playoffClub?:string }
   phaseTables?: Record<string,Row[]>
   table?: Row[]; movements: Movement[]; champion?: string; complete: boolean; warnings: string[]
@@ -98,7 +101,7 @@ export type CupRule = {
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
   fixturePolicy?: 'future-template-v1'
-  reservePolicy?: 'reserves-v1'
+  reservePolicy?: 'reserves-v1' | 'reserves-v2'
   russiaAccess?: 'from-2027-v1'
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
   historicalCutoff?: string;

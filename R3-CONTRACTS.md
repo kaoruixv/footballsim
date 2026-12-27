@@ -54,6 +54,8 @@ From v4, `edition.continentalWinner` identifies the domestic playoff winner. Use
 - All eight previously closed rows have a sporting route. Unified Greek SL2 uses two provisional eligible places. Read warnings for vacancies and missing declarations. Multiple destinations in the CSV use a tier prefix, such as `ESP.3`. Resolve each actual destination from the movement.
 - The reserve ceiling column counts known, present parents passing the tier check. It does not guarantee admission. `absent_parents` distinguishes a confirmed external identity from an unresolved name. Final eligibility requires parent and sibling locations, administrative decisions and applicable association rules.
 
+For 1.4.3 [R4](R4-RESERVES.md), the [dated team ledger](R4-TEAMS.csv) supplements those original counts. Keep R3 competition keys, tier prefixes and `GER.5` feeder IDs. New Elo v8 saves pin `reservePolicy: 'reserves-v2'` alongside selective-v9. Read `edition.pendingReserveAdmissions` for next-season places held after the exchanges. These IDs carry no confirmed destination. Keep completed standings and movements intact.
+
 R1 integration should register the following invocations in its own QA plan. R3 leaves the runner and release version to the integration branches.
 
 ```sh

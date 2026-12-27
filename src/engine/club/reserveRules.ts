@@ -133,6 +133,12 @@ export function reserveTeam(c:Club|undefined, options?:Options) {
     (['BLR','ARM','GEO','KAZ','UKR','LVA','MDA'].includes(c.association)&&/-[234](?: |$|\/)/.test(c.name))||
     (c.association==='ARM'&&c.name==='Pyunik Academy (Yerevan)')
 }
+// The FSGC academy has its own domestic league identity, but cannot
+// supply a senior European entrant. Keep this independent of display names.
+export function seniorEntrant(c:Club,options:Options){
+  return !reserveTeam(c,options)&&reserveIdentity(c.id)?.kind!=='youth'
+}
+
 function norm(name:string) {
   return name.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
     .replace(/\b(?:fc|fk|cf|sc|sv|sk|ks|jk|tsg|vfb|vfl|spvgg|1|1899)\b/g,'')

@@ -10,7 +10,7 @@ import { estonianBoundary, estonianExchange } from './estonia'
 import { parent, promotable, senior } from './eligibility'
 import {dutchReserveExchange} from './dutchReserves'
 import {reserveMinimumTier,reserveLevel,reserveRulesEnabled,reserveTeam,reserveTierAllowed,tierNumber} from './reserveRules'
-import {limitSecondTeams,reserveExits} from './reserveExchange'
+import {limitSecondTeams,reserveExits,holdConflictingAdmissions} from './reserveExchange'
 import {multiExchange} from './multiExchange'
 import { regionalPlayoffs,englishPyramid } from './regional'
 
@@ -659,6 +659,7 @@ export function exchange(cal: Calendar, leagues: Map<string, Edition>, rules: Re
     }
   }
   if(cal.input.options.reservePolicy)reserveExits(cal,leagues,fields,sizes)
+  if(cal.input.options.reservePolicy==='reserves-v2')holdConflictingAdmissions(cal,leagues,fields,sizes)
   if(reserveRulesEnabled(cal.input.options))for(const [code,ids] of fields)if(leagues.get(code)?.complete){
     for(const id of ids)if(reserveTeam(cal.clubs[id],cal.input.options)){
       const min=reserveMinimumTier(cal,id,fields)

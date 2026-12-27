@@ -10,14 +10,15 @@ try{
   const {Calendar}=await load('calendar')
   const {reserveTeam,reserveOwner,reserveLevel,reservePromotion,reserveTierAllowed}=await load('reserveRules')
   const {promotion,exchange}=await load('progression')
-  const {eligibleForEurope}=await load('pathways')
-  const {versionFor,current}=await load('index')
+  const {eligibleForEurope,domesticAwards}=await load('pathways')
+  const {specialCup}=await load('specialCups')
+  const {versionFor,current,qualifiedClubs}=await load('index')
   const {Crest,CrestVersion}=await server.ssrLoadModule('/src/club/Crest.tsx')
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {copyVersions}=await server.ssrLoadModule('/src/workshop/schema.ts')
   const read=path=>JSON.parse(readFileSync(path,'utf8'))
   const registry=read('src/engine/club/reserveIdentities.json')
-  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',reservePolicy:'reserves-v1'}
+  const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',reservePolicy:'reserves-v2'}
   const calendar=(clubs,extra={})=>new Calendar({start:'2026-07-01',date:'2027-06-30',packs:[],seed:2,
     settings:{},played:[],edits:{},options:{...options,reserve:clubs,...extra}})
   const club=(id,name=id,association='ESP')=>({id,name,association,elo:1500})
@@ -69,7 +70,8 @@ try{
     const a=club('parent','Parent',host),side=club('child','Parent II',host),winner=club('winner','Winner',host)
     const top=edition(host+'.1',[a],season),lower=edition(host+'.2',[side,winner],season)
     const result=run(calendar([a,side,winner]),[top,lower],{[host+'.2']:host+'.1'})
-    assert.equal(result.get(host+'.2').includes(side.id),!exit,host)
+    assert(!result.get(host+'.2').includes(side.id),host)
+    assert.deepEqual(lower.pendingReserveAdmissions,exit?undefined:[side.id],host)
     assert.equal(lower.movements.some(m=>m.club===side.id&&m.target===host+'.3'),exit)
     assert.equal(lower.champion,side.id)
   }
@@ -91,6 +93,40 @@ try{
   const provisional=run(cal,[incomplete,waiting])
   assert(provisional.get('ESP.3.2').includes(b.id))
   assert.deepEqual(waiting.movements,[])
+  // Pending admissions must not manufacture a lower competition ID or
+  // disturb a completed season. Check B/C simultaneously in parallel groups.
+  const family=[club('parent','Family','BUL'),club('second','Family II','BUL'),club('third','Family III','BUL')]
+  const parallel=family.map((c,i)=>edition('BUL.3.'+['ne','nw','sw'][i],[c]))
+  const nextFields=run(calendar(family),parallel)
+  assert.deepEqual(nextFields.get('BUL.3.ne'),['parent'])
+  for(const e of parallel.slice(1)){
+    assert.deepEqual(e.pendingReserveAdmissions,[e.champion])
+    assert.equal(e.table[0].club,e.champion)
+    assert.deepEqual(e.movements,[])
+    assert.deepEqual(nextFields.get(e.competition),[])
+  }
+  const legacyFields=run(calendar(family,{reservePolicy:'reserves-v1'}),family.map((c,i)=>edition('BUL.3.'+i,[c])))
+  assert.deepEqual(legacyFields.get('BUL.3.1'),['second'])
+  // Keep the FSGC academy independent at home and ineligible in Europe
+  // even after a rename. A blocked cup winner passes down to the league.
+  const academy=club('4fb8514f1eaaf3f88b32','Changed academy label','SMR')
+  assert(!reserveTeam(academy,options))
+  assert(!eligibleForEurope(academy,academy.id,'SMR',options,new Set(),true))
+  const seniors=Array.from({length:12},(_,i)=>club('s'+i))
+  const league=edition('ESP.1',[renamed,...seniors])
+  const cup=edition('ESP.Cup',[renamed])
+  league.continentalWinner=renamed.id
+  const {awards}=domesticAwards(calendar([renamed,owner,...seniors]),new Map([['ESP.1',league],['ESP.Cup',cup]]),['ESP'],2027,true)
+  assert(awards.length>4&&awards.every(a=>a.id!==renamed.id))
+  assert(awards.find(a=>a.cup).source===league)
+  // A guest leading the pyramid cannot use the special League Cup path.
+  const spfl=Array.from({length:42},(_,i)=>club('spfl'+i,'Senior '+i,'SCO'))
+  const guest=club('guest','Celtic B','SCO')
+  const invited=[guest,...Array.from({length:3},(_,i)=>club('low'+i,'Lowland '+i,'SCO'))]
+  const scotland=new Map([['SCO.1',edition('SCO.1',spfl)],['SCO.5.lowland',edition('SCO.5.lowland',invited)]])
+  const draw=specialCup(calendar([...spfl,...invited]),{competition:'SCO.LeagueCup',title:'League Cup'},2027,scotland,scotland,new Set())
+  assert.equal(Object.keys(draw.clubs).length,45)
+  assert(!draw.clubs[guest.id]&&draw.clubs.low2)
   const id=Object.keys(registry).find(key=>registry[key].name==='SK Slavia Praha C')
   const identity=registry[id],preview={id,name:identity.name}
   const crest=(c,version='c0-18')=>renderToStaticMarkup(React.createElement(CrestVersion.Provider,{value:version},React.createElement(Crest,{club:c})))
@@ -107,9 +143,13 @@ try{
     const legacy=structuredClone(preview)
     delete legacy.reservePolicy
     const old=saves.change(saves.branch(legacy,'Original'),begin)
+    const prior=saves.change(saves.branch({...preview,reservePolicy:'reserves-v1'},'R4 v1'),begin)
     const fresh=saves.change(saves.branch(preview,'New'),begin)
     const state=t=>t.snapshot.simulation.state
     assert.equal(state(old).options.reservePolicy,undefined)
+    assert.equal(state(prior).options.reservePolicy,'reserves-v1')
+    assert(copyVersions[state(prior).version])
+    assert.notEqual(state(prior).version,state(fresh).version)
     assert.equal(state(fresh).options.reservePolicy,options.reservePolicy)
     assert.equal(state(fresh).version,versionFor(state(fresh).options))
     assert(copyVersions[state(fresh).version])
@@ -126,7 +166,7 @@ try{
     assert.deepEqual(current(state(result),'ENG.1').fixtures,current(state(fresh),'ENG.1').fixtures)
     assert.deepEqual(current(state(result),'ESP.1').fixtures,current(state(play(old)),'ESP.1').fixtures)
     assert(current(state(result),'ESP.1').fixtures.every(f=>f.source!=='historical'||f.date<start))
-    for(const t of [old,result])saves.validate(JSON.parse(JSON.stringify(saves.storageCopy(t))))
+    for(const t of [old,prior,result])saves.validate(JSON.parse(JSON.stringify(saves.storageCopy(t))))
   }
   // Load full regional fields, including R3 feeder pools. Check rollover
   // against the actual new memberships instead of inferring from ranks.
@@ -134,38 +174,46 @@ try{
   for(const start of ['2026-01-01','2026-07-01']){
     const root='club-data/c0-18/'+start+'/'
     const index=read(root+'index.json')
-    for(const host of ['AUT','BUL','ESP','EST','GER','ITA','LVA','NED']){
+    const hosts=[...new Set(Object.values(registry).map(r=>r.association))].sort()
+    const focus=['AUT','BUL','ESP','EST','GER','ITA','LVA','NED']
+    for(const host of hosts){
       const packs=index.competitions.filter(e=>e.tier&&e.competition.startsWith(host+'.')).map(e=>read(root+'core/'+e.competition+'.json'))
       const settings=Object.fromEntries(packs.map(p=>[p.competition,'background']))
-      const initial=create(packs,19,settings,{...options,eligibilityPolicy:'final-parent-v1'})
-      const cal=new Calendar(initial)
-      const result=apply(initial,{type:'advance',through:'2029-07-01'})
-      let checked=0
-      for(const year of [2027,2028,2029]){
-        const editions=result.editions.filter(e=>parseInt(e.season)===year&&e.table)
-        assert(editions.length,host+' '+year)
-        const tier=new Map(),pairs=new Set()
-        for(const e of editions){
-          const level=Number(e.competition.split('.')[1])
-          for(const {club} of e.table){
-            assert(!tier.has(club),host+' '+year+' duplicate '+club)
-            tier.set(club,level)
+      if(!packs.some(p=>Object.keys(p.clubs).some(id=>registry[id])))continue
+      for(const seed of focus.includes(host)?[19,731]:[731]){
+        const initial=create(packs,seed,settings,{...options,eligibilityPolicy:'final-parent-v1'})
+        const cal=new Calendar(initial)
+        const result=apply(initial,{type:'advance',through:'2029-07-01'})
+        let checked=0
+        for(const year of [2027,2028,2029]){
+          const editions=result.editions.filter(e=>parseInt(e.season)===year&&e.table)
+          assert(editions.length,host+' '+year)
+          const tier=new Map(),pairs=new Set()
+          for(const a of qualifiedClubs(result,year+1))assert(!registry[a.club],a.club)
+          for(const e of editions){
+            const level=Number(e.competition.split('.')[1])
+            for(const {club} of e.table){
+              assert(!tier.has(club),host+' '+year+' duplicate '+club)
+              tier.set(club,level)
+            }
+            if(e.competition==='AUT.2')assert(e.table.filter(r=>reserveTeam(cal.clubs[r.club],options)).length<=3)
           }
-          if(e.competition==='AUT.2')assert(e.table.filter(r=>reserveTeam(cal.clubs[r.club],options)).length<=3)
+          for(const [id,level] of tier){
+            const owner=reserveOwner(cal,id)
+            if(!owner)continue
+            const key=owner+'/'+reserveLevel(cal.clubs[id],options)
+            assert(!pairs.has(key),host+' '+year+' duplicate side '+key)
+            pairs.add(key)
+            for(const [sibling,position] of tier)if(reserveLevel(cal.clubs[sibling],options)<reserveLevel(cal.clubs[id],options)&&
+              reserveOwner(cal,sibling)===owner)assert(position<level,host+' '+year+' sibling collision '+id)
+            if(tier.has(owner))
+              assert(tier.get(owner)<level,host+' '+year+' '+cal.clubs[id].name+' shares or exceeds first team')
+            checked++
+          }
         }
-        for(const [id,level] of tier){
-          const owner=reserveOwner(cal,id)
-          if(!owner)continue
-          const key=owner+'/'+reserveLevel(cal.clubs[id],options)
-          assert(!pairs.has(key),host+' '+year+' duplicate side '+key)
-          pairs.add(key)
-          if(tier.has(owner)&&['AUT','ESP','GER','ITA','LVA','NED'].includes(host))
-            assert(tier.get(owner)<level,host+' '+year+' '+cal.clubs[id].name+' shares or exceeds first team')
-          checked++
-        }
+        if(focus.includes(host))assert(checked>0,host)
+        console.log(start,host,seed,checked,'reserve memberships')
       }
-      assert(checked>0,host)
-      console.log(start,host,checked,'reserve memberships')
     }
   }
   console.log('PASS R4 aliases, hierarchy, pass-down, dated demotions, capacity, crests, independent play and legacy saves')
