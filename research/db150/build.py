@@ -2,6 +2,7 @@
 import csv, json, sqlite3, unicodedata, re
 from collections import defaultdict, Counter
 from pathlib import Path
+from logos.audit import audit
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
@@ -410,6 +411,7 @@ for s in dates:
         count(DISTINCT CASE WHEN role='feeder' THEN club_id END),
         count(DISTINCT CASE WHEN dated THEN club_id END)
         FROM membership WHERE start=? AND role NOT IN ('pool','playoff')""",(s,)).fetchone()))
+audit(db)
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert count('PRAGMA integrity_check')=='ok'
 db.commit()

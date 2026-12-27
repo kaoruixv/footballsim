@@ -1,0 +1,217 @@
+association,name,club_id,method,review,path,webp
+ALB,KF Bylis Ballshi,9dad1869ff12fb94db3d,missing,"identity,profile",,
+ALB,FK Bylis,a77444b8645ed45db53d,missing,"identity,profile",,
+ALB,KS Flamurtari,c17e056cb695a3594c5f,missing,"identity,profile",,
+ALB,Flamurtari FC Vlorë,ccac4b59c1928df3a25a,missing,"identity,profile",,
+AUT,Floridsdorfer AC II,west-AUT-c4b1b3f2f916dad7d109,missing,parent-review,,
+AUT,SKU Ertl Glas Amstetten Amateure,west-AUT-f43b8fe90265e5862fa1,missing,parent-review,,
+BUL,Fratriya II (Benkovski),98554406d4039638260d,missing,parent-review,,
+DEN,Vorup FB,0e99761e2fadb3e19280,missing,alias,,
+DEN,"ASA, Aarhus",18d34acc5ba8771df2bb,missing,alias,,
+DEN,"ASA, Aarhus",2d1c127023b56b635026,missing,alias,,
+DEN,OKS,2ff22ac7e9e986a34400,missing,alias,,
+DEN,Vorup FB,37f6378c8310bb167ba3,missing,alias,,
+DEN,Holstebro B,42c2d918ac7df9c0c962,missing,alias,,
+DEN,Holstebro B,541b32ab6bd7dae67636,missing,alias,,
+DEN,Hvidovre IF,648176bcc2b304c740ff,missing,"alias,parent-review",,
+DEN,OKS,74e1a405e1647d74a978,missing,alias,,
+DEN,LSF,c2b525127004eaee663a,missing,alias,,
+DEN,Esbjerg fB,c8a1b30d1f98735e70df,missing,"alias,parent-review",,
+DEN,Hobro IK,ca28315017b32687cc4b,missing,"alias,parent-review",,
+DEN,Aarhus Fremad,cf022c5d32fa74597e7a,missing,"alias,parent-review",,
+DEN,Næsby BK,d27554fa140ed6b50c0e,missing,alias,,
+DEN,LSF,edab4b714488c4ee5324,missing,alias,,
+ESP,Águilas B,west-ESP-e5ac7daf29b5dc29f27f,missing,parent-review,,
+GER,Drochtersen / Assel II,r3-GER.5-Drochtersen%20%2F%20Assel%20II,missing,parent-review,,
+GER,SV Rödinghausen II,west-GER-59bec7fcdbfa45ca0f3b,missing,parent-review,,
+GER,FSV 63 Luckenwalde II,west-GER-5d211b89d20bcf068abe,missing,parent-review,,
+GER,SG Barockstadt Fulda-Lehnerz II,west-GER-8b569a00af4f6bd42cce,missing,parent-review,,
+GER,Greifswalder FC II,west-GER-9f9ed4eecd9633532973,missing,parent-review,,
+GRE,Α.Ο. ΠΥΡΓΟΥ,101e3b7b3e0ffc97a079,missing,alias,,
+GRE,ΗΦΑΙΣΤΟΣ,1b39a8d091607af1dfaf,missing,alias,,
+GRE,ΑΠΟΛΛΩΝ,3f1a2465a966c04ef912,missing,alias,,
+GRE,ΑΡΓΟΝΑΥΤΗΣ,435711f1d4fb3903bfb5,missing,alias,,
+GRE,ΑΡΓΟΝΑΥΤΗΣ,549c7173495715309043,missing,alias,,
+GRE,ΑΠΟΛΛΩΝ,566657189b341d8f25c0,missing,alias,,
+GRE,Α.Ο. ΠΥΡΓΟΥ,a26cc9791298d836c318,missing,alias,,
+GRE,ΗΦΑΙΣΤΟΣ,fcaa120e7c7969e5d026,missing,alias,,
+HUN,CREDOBUS MOSONMAGYARÓVÁR,a0c9d7ddbf7742eeb4b1,missing,alias,,
+HUN,CREDOBUS MOSONMAGYARÓVÁR,a8014ac797fee2a3cf3c,missing,alias,,
+MKD,FK Makedonija Skopje,044d1db9bb0b7ea04804,missing,"identity,profile",,
+MKD,KF Shkupi,3331501c11f3aeff3c3e,missing,"identity,profile",,
+POR,Caldas SC B,west-POR-c06391669550746624df,missing,parent-review,,
+SRB,FK Javor Ivanjica,6836594e66d4c6af4bbb,missing,"identity,profile",,
+SRB,Macva Sabac,937d6346adcc46f3cff5,missing,"identity,profile",,
+SVK,1. FC Tatran Prešov,7d23bd75c0445e0b1d8c,missing,"identity,profile",,
+SVN,Brinje Grosuplje,5bfa5be05b7f3d088261,missing,"identity,profile",,
+UKR,FC Metalist Kharkiv,1a8650fe31ba9d9067f4,missing,"identity,profile",,
+UKR,Bukovyna Chernivtsi,5c882267b62b09b63c68,missing,"identity,profile",,
+UKR,FC Olexandriya,6c0c2d5ea077135ef528,missing,"identity,profile",,
+UKR,Trostianets,76155c9f89e09856e4ec,missing,alias,,
+UKR,FC Chornomorets Odesa,7f4691920a4fc1dcaf25,missing,"identity,profile",,
+UKR,Trostianets,9592689471a21681bf94,missing,alias,,
+WAL,Holywell Town,183dad2c49b9a4efcc6f,missing,"identity,profile",,
+WAL,Trefelin BGC,42294d60ef76b4641a1e,missing,"identity,profile",,
+DEN,Hvidovre IF,364472eabcaf90cecacd,direct,alias,club-data/c0-18/crests/364472eabcaf90cecacd.svg,00bceb6d105bb65ac4aad1e33caf1e079c7817ecca253e1e20993642f203b6c7
+AUT,Kapfenberger SV,50c8d2d79249f20a238a,direct,conflicting-art,club-data/c0-18/crests/50c8d2d79249f20a238a.svg,00c25722af4b66b88b1989e8442f7187dd9f5882aaca6834f00f337eeeccd37d
+BUL,Lokomotiv Gorna,b1b859c0b520c72dee6c,direct,shared,club-data/c0-18/crests/b1b859c0b520c72dee6c.png,035dbc03aef68e5b8715131fd7770b81be1757bee8dabb563c22380205f3a26e
+BUL,Lokomotiv (Gorna Orjahovitsa),b882eafb99b253973069,direct,shared,club-data/c0-18/crests/b882eafb99b253973069.png,035dbc03aef68e5b8715131fd7770b81be1757bee8dabb563c22380205f3a26e
+DEN,Næsby BK,f051aebbacac2fb1c339,direct,alias,club-data/c0-18/crests/f051aebbacac2fb1c339.png,06357381699fb4efc523cc724f274d4c99c303558498169faccd326a5d2dbf01
+ISR,M.S. Kiryat Yam,37619168a2e350b20807,direct,shared,club-data/c0-18/crests/37619168a2e350b20807.png,0a43abeaedf93c55c6d1940835e9f0335fc17c5633a6cdf6ba4e68ff5088da17
+ISR,Kiryat Yam SC,e99320c6ae23e4bc48c8,direct,shared,club-data/c0-18/crests/e99320c6ae23e4bc48c8.png,0a43abeaedf93c55c6d1940835e9f0335fc17c5633a6cdf6ba4e68ff5088da17
+CRO,Dubrava Zagreb,aefea8d0978328934c76,direct,shared,club-data/c0-18/crests/aefea8d0978328934c76.png,11abc6c3b936d52c764cce1f1b6781a94c5d224ade73957ebfc9b657db71e837
+CRO,Dubrava,c73e8e25069903aa7ab9,direct,shared,club-data/c0-18/crests/c73e8e25069903aa7ab9.png,11abc6c3b936d52c764cce1f1b6781a94c5d224ade73957ebfc9b657db71e837
+CRO,Jadran Ploče,1dc36f99f8302be50dfe,direct,shared,club-data/c0-18/crests/1dc36f99f8302be50dfe.png,169865d512078519598d44564caa1f556ad45a68f182fda54ace2371c0c10663
+CRO,Jadran LP,4a076b0ce8af768e6d3b,direct,shared,club-data/c0-18/crests/4a076b0ce8af768e6d3b.png,169865d512078519598d44564caa1f556ad45a68f182fda54ace2371c0c10663
+BUL,Sportist Svoge,824f60db8660a87c37bd,direct,shared,club-data/c0-18/crests/824f60db8660a87c37bd.png,182cc0d011762f663ab32e9810fa29bdd3c4f48e0ac1f88c0b0e8ce18615f078
+BUL,Sportist 2009 (Svoge),baabcbbcbfd3142ac8d6,direct,shared,club-data/c0-18/crests/baabcbbcbfd3142ac8d6.png,182cc0d011762f663ab32e9810fa29bdd3c4f48e0ac1f88c0b0e8ce18615f078
+NIR,Newington Youth Club,a272e4bc5397b185a83b,direct,shared,club-data/c0-18/crests/a272e4bc5397b185a83b.png,194acb0c02a5448c4607c8b3d5d4f7c6576bb967e2f480d6c4620316aff546b7
+NIR,Newington,d9a7d4d678d65cb23b6c,direct,shared,club-data/c0-18/crests/d9a7d4d678d65cb23b6c.png,194acb0c02a5448c4607c8b3d5d4f7c6576bb967e2f480d6c4620316aff546b7
+GER,SV Rödinghausen,4932777abd6b9cc857be,direct,conflicting-art,club-data/c0-18/crests/4932777abd6b9cc857be.svg,1ac5521c989e2f2b3422f28ec3629598c55c48ee57c684bd0736eed25896cf61
+SRB,Javor (Ivanjica),79a113d2b87c000de4c6,direct,identity,club-data/c0-18/crests/79a113d2b87c000de4c6.png,1d74847c7aea52ab052c2ff56979aa5e902b6d3b5e53f87a47ceaf0f4b5172a2
+DEN,Hobro IK,f1ac3c5dfb0751f3834f,direct,alias,club-data/c0-18/crests/f1ac3c5dfb0751f3834f.svg,20399d93dccc051326e207d5ba4cbd04f6f4f1593a71951b63145c58e98e47dd
+POL,Olimpia Grudziądz,20ae5c879c157a725b79,direct,shared,club-data/c0-18/crests/20ae5c879c157a725b79.png,21e05bb7b3535028a2c0cfb322b41aa5039ded5196b06c08170a6c927764d5d4
+POL,Ol. Grudziadz,b39b846843775ee01a1c,direct,shared,club-data/c0-18/crests/b39b846843775ee01a1c.png,21e05bb7b3535028a2c0cfb322b41aa5039ded5196b06c08170a6c927764d5d4
+CRO,Kustosija,4636fc7fb9c7a448173c,direct,shared,club-data/c0-18/crests/4636fc7fb9c7a448173c.png,2205879e536ea772afc823324e7ff10ade30ed860f54df69d728296a86ee1555
+CRO,Kustošija Zagreb,e06e266055e7ca85ddee,direct,shared,club-data/c0-18/crests/e06e266055e7ca85ddee.png,2205879e536ea772afc823324e7ff10ade30ed860f54df69d728296a86ee1555
+WAL,Holywell,4d4a22441496f72bc5f3,direct,identity,club-data/c0-18/crests/4d4a22441496f72bc5f3.png,25d87fecb080dbb05e5590a77d642f501552a4b9811a60999f000652dae47d87
+LUX,Mersch,1e253b5ab993b1f58b66,direct,shared,club-data/c0-18/crests/1e253b5ab993b1f58b66.png,265451bb2bdf61a28841abeb09946132299445950ad9eabb0b6386142c2bc355
+LUX,FC Marisca Mersch,7e7894b457ae1bcea38d,direct,shared,club-data/c0-18/crests/7e7894b457ae1bcea38d.png,265451bb2bdf61a28841abeb09946132299445950ad9eabb0b6386142c2bc355
+ALB,KS Korabi Peshkopi,5290e922c6cb08528d08,direct,shared,club-data/c0-18/crests/5290e922c6cb08528d08.png,27c5f46a9350df47ecd16ae6974541b6934b67d232a559586cc8bd422c9ca67b
+ALB,Korabi,f342405f107706fb1e1f,direct,shared,club-data/c0-18/crests/f342405f107706fb1e1f.png,27c5f46a9350df47ecd16ae6974541b6934b67d232a559586cc8bd422c9ca67b
+UKR,Olexandrija,1b57248f50246b7cc502,direct,identity,club-data/c0-18/crests/1b57248f50246b7cc502.png,30d9e89eeee221ca48bc2893cde4854d24bdeba1b6a3733111389d9088eb146b
+ISR,H. Kfar Shalem,4253906ee57f2be2f3ae,direct,shared,club-data/c0-18/crests/4253906ee57f2be2f3ae.png,3c69f2fff87f0a9f8a2ad0e43c282d146d2ea05158ec3235dcb0f08803287db2
+ISR,Hapoel Kfar Shalem,868d067aa20c33c6cb3f,direct,shared,club-data/c0-18/crests/868d067aa20c33c6cb3f.png,3c69f2fff87f0a9f8a2ad0e43c282d146d2ea05158ec3235dcb0f08803287db2
+ENG,St Albans City,7df224799db963d3ce74,direct,conflicting-art,club-data/c0-18/crests/7df224799db963d3ce74.svg,3da7fbfc15afe1439e8ca507ed8b4cb536efcccd9f7954dd196b84c2a305e73d
+ALB,Beselidhja,0f629592b67040a8e32a,direct,shared,club-data/c0-18/crests/0f629592b67040a8e32a.png,3f654c84b7494246cc438f2f422ce432f30bf79152e1258732c67425202ba295
+ALB,Besëlidhja Lezhë,e88b7f08e26976e4e1b6,direct,shared,club-data/c0-18/crests/e88b7f08e26976e4e1b6.png,3f654c84b7494246cc438f2f422ce432f30bf79152e1258732c67425202ba295
+POL,Chojniczanka Chojnice,0735cd66cdd429379b67,direct,shared,club-data/c0-18/crests/0735cd66cdd429379b67.png,3fc0121d0f86b812ed8306cbc61e4087fcb48009d0791963eec4aed0fcdc2977
+POL,Chojniczanka,855547cb51fd4dc17f60,direct,shared,club-data/c0-18/crests/855547cb51fd4dc17f60.png,3fc0121d0f86b812ed8306cbc61e4087fcb48009d0791963eec4aed0fcdc2977
+BIH,FK BSK (Banja Luka),097646590121cec27ecc,direct,shared,club-data/c0-18/crests/097646590121cec27ecc.png,42bc549642430b5b31e62cf22fd32cdf72985a749ae5aef5e950c8b45e6ce05b
+BIH,BSK Banja Luka,e6743c695e42387a7dc8,direct,shared,club-data/c0-18/crests/e6743c695e42387a7dc8.png,42bc549642430b5b31e62cf22fd32cdf72985a749ae5aef5e950c8b45e6ce05b
+AND,Sporting Club d'Escaldes,7a3e308ec800d2d0791e,direct,shared,club-data/c0-18/crests/7a3e308ec800d2d0791e.png,4782d0165110f75ea35670ea13f17b5d412ffff2d2f5df478fdbe28ffef0c344
+AND,Sporting Escaldes,bce55f398ef3cd2875d0,direct,shared,club-data/c0-18/crests/bce55f398ef3cd2875d0.png,4782d0165110f75ea35670ea13f17b5d412ffff2d2f5df478fdbe28ffef0c344
+AUT,FC Hertha Wels,fba90f269b01b54e5400,direct,conflicting-art,club-data/c0-18/crests/fba90f269b01b54e5400.svg,4989c9b580552f785dd761ed345fd643dbeeb533d9d3dd4414ab165f690d4ac7
+MKD,Shkupi-1927 (Skopje),8a29a1f832f1edfe220c,direct,identity,club-data/c0-18/crests/8a29a1f832f1edfe220c.png,4e8a8b19c301a48bf30d3e7ee89d88488d63bc250ec6bce3370a3e6c6c631c2c
+SRB,Zemun,e9a01e6deeeaa6e0d77b,direct,shared,club-data/c0-18/crests/e9a01e6deeeaa6e0d77b.png,51c970a48b75b920fb905c7b691150f89ce0ac7f8391c0943a5a7c66c5e9fad3
+SRB,Zemun (Zemun),fcbe193077e23d894a50,direct,shared,club-data/c0-18/crests/fcbe193077e23d894a50.png,51c970a48b75b920fb905c7b691150f89ce0ac7f8391c0943a5a7c66c5e9fad3
+MKD,Shkëndija 77,2b92238ade9cd34b5b76,direct,shared,club-data/c0-18/crests/2b92238ade9cd34b5b76.png,52663af6245da5d6667617aa2c1b1385d577afbdff98657c493661022ca55a49
+MKD,Shkëndija Haraçinë 77,6a10d113b9bb1e15e10e,direct,shared,club-data/c0-18/crests/6a10d113b9bb1e15e10e.png,52663af6245da5d6667617aa2c1b1385d577afbdff98657c493661022ca55a49
+GER,Chemnitzer FC,29cf9ff9702a300ad54b,direct,conflicting-art,club-data/c0-18/crests/29cf9ff9702a300ad54b.svg,57ea40e1b801023a0775d83f43b1702cc141f67417f67fa9bf3b902f656e947b
+ALB,Pogradeci,12247f505fb3a373e3ed,direct,shared,club-data/c0-18/crests/12247f505fb3a373e3ed.png,5cbc27ccdbaca72fceedac50feb4105435c76fe77436802d336cd291bcc18f56
+ALB,KF Pogradeci,e3b443ee2a1d8568237c,direct,shared,club-data/c0-18/crests/e3b443ee2a1d8568237c.png,5cbc27ccdbaca72fceedac50feb4105435c76fe77436802d336cd291bcc18f56
+BUL,Jantra 2019 (Gabrovo),75c11afc705816cbf94a,direct,shared,club-data/c0-18/crests/75c11afc705816cbf94a.png,61c6758a9f74fd96f6b61bb9ece00091ebedb98f924ee2864735713976ca312a
+BUL,Yantra,fecc2440f3dbe472ea06,direct,shared,club-data/c0-18/crests/fecc2440f3dbe472ea06.png,61c6758a9f74fd96f6b61bb9ece00091ebedb98f924ee2864735713976ca312a
+CRO,Orijent,d4ee541510a72902fcdd,direct,shared,club-data/c0-18/crests/d4ee541510a72902fcdd.png,6332409b02ea4e85c9fdfb7042f1e415d10c10b6f035c83cb121a93a1e12e3a1
+CRO,Orijent Rijeka,fbb89bee25d5f8f62533,direct,shared,club-data/c0-18/crests/fbb89bee25d5f8f62533.png,6332409b02ea4e85c9fdfb7042f1e415d10c10b6f035c83cb121a93a1e12e3a1
+MKD,Makedonija GP 1932 (Skopje),aef3dc16d83db0c33c21,direct,identity,club-data/c0-18/crests/aef3dc16d83db0c33c21.png,687b45438ab6b27d5d4da1a2ad175dd3402c5b71869756bc48ccf3110744c123
+GER,Barockstadt Fulda-Lehnerz,8ed8292ad246ba08ab3b,direct,conflicting-art,club-data/c0-18/crests/8ed8292ad246ba08ab3b.png,68d201c987b6154d1d91977cfa7f32765c4855d9c9de7a61acca509d26b1eed2
+ESP,Águilas FC,b72647d3260779f30088,direct,conflicting-art,club-data/c0-18/crests/b72647d3260779f30088.svg,6e0263becd8f04f5b10583e135f7c00cf0a3ed140df843db121b4ee20bc3a1f0
+SRB,Mačva,6eaf6a6bb4db5508a32d,direct,identity,club-data/c0-18/crests/6eaf6a6bb4db5508a32d.png,6ed20c1995eef388adc935b3ed80a123d961764fb4441353459db5d81972a26d
+ROU,CS Gloria 2018 Bistrița,2dffaed7c0589eaf5804,direct,shared,club-data/c0-18/crests/2dffaed7c0589eaf5804.png,6ffa37d20b14b2b2521d902d65470714f079c231e01cb4f813a5bcd9f4e3216b
+ROU,Gloria Bistrița,ea13fa1f19593c6c86c6,direct,shared,club-data/c0-18/crests/ea13fa1f19593c6c86c6.png,6ffa37d20b14b2b2521d902d65470714f079c231e01cb4f813a5bcd9f4e3216b
+DEN,Aarhus Fremad,ac9ae7a5d37af4122228,direct,alias,club-data/c0-18/crests/ac9ae7a5d37af4122228.svg,707035d292318d2ec1b0d80700c6c2625501d6f3c1373955d35620f5e797c3d9
+CRO,HNK Cibalia,00ae0c620b23f8769e7c,direct,shared,club-data/c0-18/crests/00ae0c620b23f8769e7c.png,713f054a8cda0fb33baa17a5b24b75323f8080a709c11947c441b547c5f317af
+CRO,Cibalia Vinkovci,62f8b5b9e5f3cfcce469,direct,shared,club-data/c0-18/crests/62f8b5b9e5f3cfcce469.png,713f054a8cda0fb33baa17a5b24b75323f8080a709c11947c441b547c5f317af
+SVK,FC Tatran Prešov,29612f3186f7fb4278ed,direct,identity,club-data/c0-18/crests/29612f3186f7fb4278ed.png,791cac957d2e15d659cdae3105a26fa621dfe3caa6dfeeaf49212c8edb4af33a
+LUX,FC Rodange 91,45a3940060c7e7de29f0,direct,shared,club-data/c0-18/crests/45a3940060c7e7de29f0.png,7bd79fb6d1f976cc93c010e39731362511c299d871384107a471cfc5b1870050
+LUX,Rodange 91,eb7bcb11aeae998d9c9a,direct,shared,club-data/c0-18/crests/eb7bcb11aeae998d9c9a.png,7bd79fb6d1f976cc93c010e39731362511c299d871384107a471cfc5b1870050
+MDA,Stăuceni,40b3ec18ca5b04c90730,direct,shared,club-data/c0-18/crests/40b3ec18ca5b04c90730.png,7c33f30706112c51fcf36f4491d4492dbf2e84c2e858c00773d83ef29641fde3
+MDA,FC Stăuceni,eb607b5da63d22d21917,direct,shared,club-data/c0-18/crests/eb607b5da63d22d21917.png,7c33f30706112c51fcf36f4491d4492dbf2e84c2e858c00773d83ef29641fde3
+ALB,KF Sopoti Librazhd,9b78f7336129da42f1e2,direct,shared,club-data/c0-18/crests/9b78f7336129da42f1e2.png,7dd639af5b418ef4ef1899079d19ff12eaef8217605dde575996329009b91dc2
+ALB,Sopoti Librazhd,b18ec110a7fa4f2d8e95,direct,shared,club-data/c0-18/crests/b18ec110a7fa4f2d8e95.png,7dd639af5b418ef4ef1899079d19ff12eaef8217605dde575996329009b91dc2
+ROU,Olimpia Satu Mare,83f7f4c726e7eef4d0f1,direct,shared,club-data/c0-18/crests/83f7f4c726e7eef4d0f1.png,7f6dfe377357327e2bc56bd54f0c08af26cc897583fd4b330d531e84827029c8
+ROU,CSM Olimpia Satu Mare,a6ee890f5744d05e9c5d,direct,shared,club-data/c0-18/crests/a6ee890f5744d05e9c5d.png,7f6dfe377357327e2bc56bd54f0c08af26cc897583fd4b330d531e84827029c8
+UKR,Bukovyna,b1ad7eb0e7a8bf76cfff,direct,identity,club-data/c0-18/crests/b1ad7eb0e7a8bf76cfff.png,83a18e3583fea198fd9b053d1554f7c741ef15901a8475356aa9653e47d3b79b
+POR,Caldas SC,43d8e13a964a0753e845,direct,conflicting-art,club-data/c0-18/crests/43d8e13a964a0753e845.png,86beabc1a772ebca0d1715bf5f13529d97da701fe6bf5d55f45593065df026eb
+POL,R. Rzeszow,285b655c51729177299b,direct,shared,club-data/c0-18/crests/285b655c51729177299b.png,8953f4682c1e7c5584f0d0b7f373a9e1592fcd0246060bf3705bd0c6f6b46f81
+POL,Resovia Rzeszów,ee4e2c6980ed005ca3b4,direct,shared,club-data/c0-18/crests/ee4e2c6980ed005ca3b4.png,8953f4682c1e7c5584f0d0b7f373a9e1592fcd0246060bf3705bd0c6f6b46f81
+GER,SV Drochtersen/Assel,b2362b847c5044803b74,direct,conflicting-art,club-data/c0-18/crests/b2362b847c5044803b74.svg,8d2e3abba90dbfdd5195d66d3a346a0f983d281c2818fc05fc633c805bba7beb
+BUL,Chernomorets 1919,96ec1f4f1fb80415880d,direct,shared,club-data/c0-18/crests/96ec1f4f1fb80415880d.png,8e496372a8fbe18eebfbe881b2095c49fd6528ca69cc2c54d477add5538d2b1d
+BUL,Chernomorets 1919 (Burgas),c5f35c8b2f73c9633834,direct,shared,club-data/c0-18/crests/c5f35c8b2f73c9633834.png,8e496372a8fbe18eebfbe881b2095c49fd6528ca69cc2c54d477add5538d2b1d
+ARM,Sardarapat-2 (Armavir),0a85b1e6f2d87f7ea4f8,direct,shared,club-data/c0-18/crests/0a85b1e6f2d87f7ea4f8.png,8f336929de71faefd452b5649774f306a0d43ac04005a0da7fa7b8fa34e47909
+ARM,Sardarapat (Armavir),e8a2832cc228bf96f26f,direct,shared,club-data/c0-18/crests/e8a2832cc228bf96f26f.png,8f336929de71faefd452b5649774f306a0d43ac04005a0da7fa7b8fa34e47909
+SVK,Liptovský Mikuláš,67d34182d877e025c812,direct,shared,club-data/c0-18/crests/67d34182d877e025c812.png,93d474539eedcac089b8abf0330d39de41d0b78a8e43ba3e9b8babd7c1b7beec
+SVK,MFK Tatran Liptovský Mikuláš,6e29ddf9d0abc8ebf3a0,direct,shared,club-data/c0-18/crests/6e29ddf9d0abc8ebf3a0.png,93d474539eedcac089b8abf0330d39de41d0b78a8e43ba3e9b8babd7c1b7beec
+UKR,Ch. Odesa,53a4839f8a649c7bd0a9,direct,identity,club-data/c0-18/crests/53a4839f8a649c7bd0a9.png,940c56111b5a44bd62302a99236414d819d5d21b42c6c52bdd8c2500adc9c6a1
+ENG,Warrington Rylands 1906,6d1c2e8010ca36acb987,direct,conflicting-art,club-data/c0-18/crests/6d1c2e8010ca36acb987.png,957b6b6859f7a5da38728a64e67500110d4c6646b307793415636ef8cd774f17
+MDA,Sp. Sportul,437d02a0e73b2701d2bf,direct,shared,club-data/c0-18/crests/437d02a0e73b2701d2bf.png,99e29cd5618ca40c01a4643108b9fdeea257dca93e42e9100e997de818b278b4
+MDA,Spartanii Sportul,799f22e5ecce96cc8ff7,direct,shared,club-data/c0-18/crests/799f22e5ecce96cc8ff7.png,99e29cd5618ca40c01a4643108b9fdeea257dca93e42e9100e997de818b278b4
+KOS,Vushtrria,2ca915e9f2778f2b9fc2,direct,shared,club-data/c0-18/crests/2ca915e9f2778f2b9fc2.png,9ad651db6780200b117f3f171b21b1ca7c2dd5c1a275d4cd1063acbcb2e5bc99
+KOS,Vushtrria (Vushtrri),fc8e82126bf011d9db8b,direct,shared,club-data/c0-18/crests/fc8e82126bf011d9db8b.png,9ad651db6780200b117f3f171b21b1ca7c2dd5c1a275d4cd1063acbcb2e5bc99
+GER,FSV Luckenwalde,048ad6d279d228271bec,direct,conflicting-art,club-data/c0-18/crests/048ad6d279d228271bec.png,9bb2e6fe5262c8751959639ceb22385e949885e4c0945942b22f31be743432de
+HUN,Szeged 2011,0cf7761dbcbfd963aca4,direct,shared,club-data/c0-18/crests/0cf7761dbcbfd963aca4.png,9c2e5e0906bd4364a378697371941fb4ba763b775a471003ae10a016e0a844ca
+HUN,Szeged-Csanád Grosics Ak.,b119c7fc2bc2818a090b,direct,shared,club-data/c0-18/crests/b119c7fc2bc2818a090b.png,9c2e5e0906bd4364a378697371941fb4ba763b775a471003ae10a016e0a844ca
+HUN,Szeged-Cs. Grosics Ak. II,d83b7b200b14f7765df6,direct,shared,club-data/c0-18/crests/d83b7b200b14f7765df6.png,9c2e5e0906bd4364a378697371941fb4ba763b775a471003ae10a016e0a844ca
+SVK,Lehota p. Vtáčnikom,03478534f3014258fac7,direct,shared,club-data/c0-18/crests/03478534f3014258fac7.png,9cdb19cd758aeddc65665487647cc6253c8ca86c129c2689d87cd87a09196c2a
+SVK,OFK Baník Lehota pod Vtáčnikom,eb20932eb5afb7e1e131,direct,shared,club-data/c0-18/crests/eb20932eb5afb7e1e131.png,9cdb19cd758aeddc65665487647cc6253c8ca86c129c2689d87cd87a09196c2a
+LUX,FC Lorentzweiler,1861a5d0f55edc3dad10,direct,shared,club-data/c0-18/crests/1861a5d0f55edc3dad10.png,9e3c32b840a4029ad715d087e0a89ea0e14b396310fb4dc605636a98142df4af
+LUX,Lorentzweiler,2b3c3274c0d599f53195,direct,shared,club-data/c0-18/crests/2b3c3274c0d599f53195.png,9e3c32b840a4029ad715d087e0a89ea0e14b396310fb4dc605636a98142df4af
+MDA,FC Fălești,6958677d5fc9d64d5298,direct,shared,club-data/c0-18/crests/6958677d5fc9d64d5298.png,9f4a74ab012a930abd93e1ec8b3525e724ef7ab4d8d1697dadbfa74e153f4570
+MDA,Fălești,b6d68a425008c1133f08,direct,shared,club-data/c0-18/crests/b6d68a425008c1133f08.png,9f4a74ab012a930abd93e1ec8b3525e724ef7ab4d8d1697dadbfa74e153f4570
+WAL,Trefelin,3c1f4f5c60a9b6b7230f,direct,identity,club-data/c0-18/crests/3c1f4f5c60a9b6b7230f.png,a01401cf73c51d3752e8dc273d0fc5f1db8ab7b3384d0844737d6aeae9f9e9e8
+ROU,FC Bihor Oradea,0bd0809a12d5cbe490e1,direct,shared,club-data/c0-18/crests/0bd0809a12d5cbe490e1.png,a12e3a3f79c3851fb7d36ff44a1497f9aa7c0ff799ed3d6b203d4fd69b281ea6
+ROU,Bihor Oradea,32ce99b86662ea42aebd,direct,shared,club-data/c0-18/crests/32ce99b86662ea42aebd.png,a12e3a3f79c3851fb7d36ff44a1497f9aa7c0ff799ed3d6b203d4fd69b281ea6
+NIR,H&W Welders,34d1739737322e1f158a,direct,shared,club-data/c0-18/crests/34d1739737322e1f158a.png,a39c394ce8fe1f60d79114e87e2b32ede08fc92d1f8c6ff542214770348eba4d
+NIR,Harland & Wolff Welders,5eb0d90c31bb04db2f0c,direct,shared,club-data/c0-18/crests/5eb0d90c31bb04db2f0c.png,a39c394ce8fe1f60d79114e87e2b32ede08fc92d1f8c6ff542214770348eba4d
+ENG,Horsham,dcf456afa02515873516,direct,conflicting-art,club-data/c0-18/crests/dcf456afa02515873516.svg,abfe66459f29c569b1d374d848b12241c0279879d22b8d0cef280190856d8a77
+ESP,Reus,4294d737d4133b59efe5,direct,shared,club-data/c0-18/crests/4294d737d4133b59efe5.png,b778d73f487a383e0dba0bd575deee00eadac2acfbd99fc005696deb58135b33
+ESP,Reus FCR,80780b7cbfa6cc675f09,direct,shared,club-data/c0-18/crests/80780b7cbfa6cc675f09.png,b778d73f487a383e0dba0bd575deee00eadac2acfbd99fc005696deb58135b33
+ROU,AFC Metalul Buzău,980c4a0deac4cb43647d,direct,shared,club-data/c0-18/crests/980c4a0deac4cb43647d.png,b8692a23760ac1d98d1e73a3a7a5ae64603718a98f4c23d71f0a05f6324f7c7f
+ROU,Metalul Buzău,9e2f6d40942e99ca6480,direct,shared,club-data/c0-18/crests/9e2f6d40942e99ca6480.png,b8692a23760ac1d98d1e73a3a7a5ae64603718a98f4c23d71f0a05f6324f7c7f
+LUX,FC Mamer 32,40855f7d32096f2d3645,direct,shared,club-data/c0-18/crests/40855f7d32096f2d3645.png,ba18674afe6c93c08ba7b799d3b04fbb3370569d9db66dce7dbe2d21389169e6
+LUX,Mamer 32,7e5234fd19971ddd12c5,direct,shared,club-data/c0-18/crests/7e5234fd19971ddd12c5.png,ba18674afe6c93c08ba7b799d3b04fbb3370569d9db66dce7dbe2d21389169e6
+ISR,Kafr Qasim,40398b9ab31dd9ea77da,direct,shared,club-data/c0-18/crests/40398b9ab31dd9ea77da.png,bb51c182608c9be423d030e23371750b985c2612a97554120054a22d1d1f15bf
+ISR,MS Kafr Qasim,683452b3bc5f777226d3,direct,shared,club-data/c0-18/crests/683452b3bc5f777226d3.png,bb51c182608c9be423d030e23371750b985c2612a97554120054a22d1d1f15bf
+AUT,SK Rapid Wien II,5b6c02691b0c3c611bb6,direct,conflicting-art,club-data/c0-18/crests/5b6c02691b0c3c611bb6.png,bd895046b985333376d01cd4bc44e4b26cbc16aa7e06143b7eafd164e3aeae96
+BUL,Fratriya (Benkovski),2ef7dbc04d49c1157059,direct,shared,club-data/c0-18/crests/2ef7dbc04d49c1157059.png,bf481d6877c9b8612d74dd6b352635878808601810cdcc76ef9f62781d2a8c04
+BUL,Fratria,81cb6449c4862edeee46,direct,shared,club-data/c0-18/crests/81cb6449c4862edeee46.png,bf481d6877c9b8612d74dd6b352635878808601810cdcc76ef9f62781d2a8c04
+SVN,Grosuplje,96a9819eed32699ae627,direct,identity,club-data/c0-18/crests/96a9819eed32699ae627.png,c06f5d936e2626b3753650c40637186c52a33849ff5a2c835bcef3dbba4df7b6
+WAL,Gresford Athletic,167360e7690f8006d6ac,direct,shared,club-data/c0-18/crests/167360e7690f8006d6ac.png,c327d9d4447ce2ce20f9e0105a771f188268b5893ea50413caeb372934ca731a
+WAL,Gresford,6e34caee6ca0847971c5,direct,shared,club-data/c0-18/crests/6e34caee6ca0847971c5.png,c327d9d4447ce2ce20f9e0105a771f188268b5893ea50413caeb372934ca731a
+ROU,CS Comunal 1599 Șelimbăr,0ec27ce2e36f0d1ca752,direct,shared,club-data/c0-18/crests/0ec27ce2e36f0d1ca752.png,c3ca1bea1c3f43cd9f3f490359f2a284b983fe1fda931bc27b85ab1e8e5a9666
+ROU,CSC 1599 Șelimbăr,3935757a5193506371c6,direct,shared,club-data/c0-18/crests/3935757a5193506371c6.png,c3ca1bea1c3f43cd9f3f490359f2a284b983fe1fda931bc27b85ab1e8e5a9666
+POL,Stal Stalowa Wola,a91e1cec059d421aa5aa,direct,shared,club-data/c0-18/crests/a91e1cec059d421aa5aa.png,c457109681c4f59448f87bf22ff7e11814c6f0de1f913b2127872caba37d447d
+POL,S. Wola,dbebe4496b0d7d13c767,direct,shared,club-data/c0-18/crests/dbebe4496b0d7d13c767.png,c457109681c4f59448f87bf22ff7e11814c6f0de1f913b2127872caba37d447d
+LUX,Luxembourg City,03f777775f18c7fe55f6,direct,shared,club-data/c0-18/crests/03f777775f18c7fe55f6.png,c4de6c5f4e2e366444c03010d7aaf3e849201ce79c1ce8383d2f7cac7b2c33a3
+LUX,FC Luxemburg City,7acd0d42da19a619ce9a,direct,shared,club-data/c0-18/crests/7acd0d42da19a619ce9a.png,c4de6c5f4e2e366444c03010d7aaf3e849201ce79c1ce8383d2f7cac7b2c33a3
+AUT,Floridsdorfer AC,a7abfe0a794c2e6c3a52,direct,conflicting-art,club-data/c0-18/crests/a7abfe0a794c2e6c3a52.svg,c73149623db9ebb8531badcd3b84084e3a4a5933de5d1be83a2090aee7b19471
+SRB,OFK Vršac,008c89a6384b8fc06717,direct,shared,club-data/c0-18/crests/008c89a6384b8fc06717.png,c91c648301c241bbd64efea0a2b8e489c4dbb440b60df7c71c1d0e7f12058d01
+SRB,Vršac,1d88489a7b5a7bd01451,direct,shared,club-data/c0-18/crests/1d88489a7b5a7bd01451.png,c91c648301c241bbd64efea0a2b8e489c4dbb440b60df7c71c1d0e7f12058d01
+SVK,Malženice,716212d40480b1700b21,direct,shared,club-data/c0-18/crests/716212d40480b1700b21.png,caabd10adc68ced012e4490102e83bc8f7c5b2c1f516581ae1c9219e1b113ab8
+SVK,OFK Dynamo Malženice,735dd6cf98e2ead5f607,direct,shared,club-data/c0-18/crests/735dd6cf98e2ead5f607.png,caabd10adc68ced012e4490102e83bc8f7c5b2c1f516581ae1c9219e1b113ab8
+SVK,Bytča,9adfa5e932df3fa7e83d,direct,shared,club-data/c0-18/crests/9adfa5e932df3fa7e83d.png,cbf78e750c36c5de35c380458177d6654569c29defac62a013b4764750598261
+SVK,MFK Bytča,eee50a7e63e2ea3d46d1,direct,shared,club-data/c0-18/crests/eee50a7e63e2ea3d46d1.png,cbf78e750c36c5de35c380458177d6654569c29defac62a013b4764750598261
+ALB,Oriku,1b47b880949dbeb31d6d,direct,shared,club-data/c0-18/crests/1b47b880949dbeb31d6d.png,cc3a08b67a636a6c2c26d1108fbe232d749dc30b9cda611c0e0ba6aaffb9cec9
+ALB,KF Oriku,419bb7157e99a9c06cb7,direct,shared,club-data/c0-18/crests/419bb7157e99a9c06cb7.png,cc3a08b67a636a6c2c26d1108fbe232d749dc30b9cda611c0e0ba6aaffb9cec9
+DEN,Esbjerg fB,896d4edfd452ebeb7864,direct,alias,club-data/c0-18/crests/896d4edfd452ebeb7864.svg,d0016f96976c83341ca7e13f015cb7dce0dc55311b84de7cfa42cdd16af47425
+UKR,Metalist'25,ed7e8226d30b1bc282e2,direct,identity,club-data/c0-18/crests/ed7e8226d30b1bc282e2.png,d35b60575106bcee30e2944852274d8307e0e1180ac5f7e2eb3c264c47946c38
+DEN,Middelfart,579f365b822c299682d5,direct,shared,club-data/c0-18/crests/579f365b822c299682d5.png,d3d040c040f740d2db32ce729146d869b0662f95956aa26caa58aba0ed1cc84b
+DEN,Middelfart BK,7a18b8a2c674f438fcb6,direct,shared,club-data/c0-18/crests/7a18b8a2c674f438fcb6.png,d3d040c040f740d2db32ce729146d869b0662f95956aa26caa58aba0ed1cc84b
+ALB,Burreli,56a998ef5221308141ca,direct,shared,club-data/c0-18/crests/56a998ef5221308141ca.png,d5054432a868049f15a1ec45fc62aee19f8ab30824ccd92ad3b45cc589284145
+ALB,KF Burreli,d587c96de5b01b1611ff,direct,shared,club-data/c0-18/crests/d587c96de5b01b1611ff.png,d5054432a868049f15a1ec45fc62aee19f8ab30824ccd92ad3b45cc589284145
+AUT,SK Sturm Graz II,2e3ceb8500a037e0637d,direct,conflicting-art,club-data/c0-18/crests/2e3ceb8500a037e0637d.png,d5c956c123d01d13bbdc408d785053b004caed996aade2b764c12aa97760956c
+ROU,Resita,1fc880864f8dd5e8e906,direct,shared,club-data/c0-18/crests/1fc880864f8dd5e8e906.png,d8df731aa2cc68bcd83a8110012a4641b2f9e2f6381034ed856fd41b474be9a9
+ROU,CS Muncitoresc Reșița,26556f228a2abdc520ee,direct,shared,club-data/c0-18/crests/26556f228a2abdc520ee.png,d8df731aa2cc68bcd83a8110012a4641b2f9e2f6381034ed856fd41b474be9a9
+SRB,Borac 1926,a76e3fa82518558dc061,direct,shared,club-data/c0-18/crests/a76e3fa82518558dc061.png,d948de847dd8d237d861a77c2b394b50fe7149467382d309f653581bdd18981b
+SRB,Borac 1926 (Čačak),d131a2581e0bf332b7e9,direct,shared,club-data/c0-18/crests/d131a2581e0bf332b7e9.png,d948de847dd8d237d861a77c2b394b50fe7149467382d309f653581bdd18981b
+CZE,Trinec,17504fa1b983fc9705ed,direct,shared,club-data/c0-18/crests/17504fa1b983fc9705ed.png,da227e0597adf5364114b850902dd0e534fdae354e84e580a0820b1d954848f7
+CZE,FK Třinec,679f9d9571c4caf4a2dc,direct,shared,club-data/c0-18/crests/679f9d9571c4caf4a2dc.png,da227e0597adf5364114b850902dd0e534fdae354e84e580a0820b1d954848f7
+ESP,Coria,6181722d223e7fd32de0,direct,conflicting-art,club-data/c0-18/crests/6181722d223e7fd32de0.png,dc0881519f1193154d1f915bbd9edf2c2de9eb9e3c122c85ae1f292206018797
+KOS,KF Feronikeli,43dda57295eb460f0e1c,direct,shared,club-data/c0-18/crests/43dda57295eb460f0e1c.png,ddf3abd87ae9bec6da004f7c739a3076ff9d7d51accfd2a1375426ada785fbc3
+KOS,Feronikeli (Drenas),ca1bd7cf43d2461a1c7c,direct,shared,club-data/c0-18/crests/ca1bd7cf43d2461a1c7c.png,ddf3abd87ae9bec6da004f7c739a3076ff9d7d51accfd2a1375426ada785fbc3
+ISR,Maccabi Herzliya,a46f025ccecd5f445af0,direct,shared,club-data/c0-18/crests/a46f025ccecd5f445af0.png,e451775811d558d9fd24ed0975749900594e68441ee29d99423d3db7ff9e4c29
+ISR,M. Herzliya,ae2ca629daca68ecbbfb,direct,shared,club-data/c0-18/crests/ae2ca629daca68ecbbfb.png,e451775811d558d9fd24ed0975749900594e68441ee29d99423d3db7ff9e4c29
+ENG,Scarborough Athletic,22efbfd36fa7605d28ec,direct,conflicting-art,club-data/c0-18/crests/22efbfd36fa7605d28ec.svg,e50730b5c4ea3e20a5ae566f618deade0824d3f8ad31ca6152150dd3100e8290
+ROU,ACS FC Bacău,9e84804a6d7ef06923ab,direct,shared,club-data/c0-18/crests/9e84804a6d7ef06923ab.png,e8391fb90d7eb25f26b34e932b02c659ce5614bde7cacc9d0f33bbee07c36234
+ROU,Bacau,d733e2a355c8ae0586b9,direct,shared,club-data/c0-18/crests/d733e2a355c8ae0586b9.png,e8391fb90d7eb25f26b34e932b02c659ce5614bde7cacc9d0f33bbee07c36234
+AND,Casa de Portugal,46b68f29d3a9c055bdcd,direct,shared,club-data/c0-18/crests/46b68f29d3a9c055bdcd.png,ee64969abac8a30837882425fc5ac67eb719dd9bcb21b385e600ac9a2ecd9972
+AND,CE Casa de Portugal,97c2aaf90d819e1f5ded,direct,shared,club-data/c0-18/crests/97c2aaf90d819e1f5ded.png,ee64969abac8a30837882425fc5ac67eb719dd9bcb21b385e600ac9a2ecd9972
+GER,Greifswalder FC,a8def56c36eeb2bf32b5,direct,conflicting-art,club-data/c0-18/crests/a8def56c36eeb2bf32b5.svg,f13dec227060e7dd3bb8f0f9995034702e2b32b189ede18a15b499048d0ce7bb
+ROU,CSM Slatina,2982a57f25472056a161,direct,shared,club-data/c0-18/crests/2982a57f25472056a161.png,f4ac835c6a250497da41bfc3c2c7b8be621592bbcac44f334258388005056648
+ROU,Slatina,7b0e0c8a13e8c1bcdfc6,direct,shared,club-data/c0-18/crests/7b0e0c8a13e8c1bcdfc6.png,f4ac835c6a250497da41bfc3c2c7b8be621592bbcac44f334258388005056648
+AUT,SK Union Amstetten,ed6667a945e7e6f58427,direct,conflicting-art,club-data/c0-18/crests/ed6667a945e7e6f58427.png,f52e41744a353ccfa588eea750ef2396eaead30d5ec376725cff08cd4eb760a0
+ESP,Extremadura,67bf84ec976a5c5bf943,direct,conflicting-art,club-data/c0-18/crests/67bf84ec976a5c5bf943.png,f62fba53d7281fa14fab81cafa345b1562df2c3f59544bf5e61e8f11ac90dc9c
+ESP,Marbella FC,52b85549960706890ff0,direct,conflicting-art,club-data/c0-18/crests/52b85549960706890ff0.png,fb8fa94c5efa865d8bc2a3882702d3c567ac3e78fd5d34f7300dd74a38f4fa9c
+CRO,Karlovac 1919,40bae3307b58d9add0f0,direct,shared,club-data/c0-18/crests/40bae3307b58d9add0f0.png,fccc033385c6a448383bb4bbdc121b4f0e362ef2cc3461eedf23f7a93ef8e927
+CRO,NK Karlovac,d606da3944d12a0e58d8,direct,shared,club-data/c0-18/crests/d606da3944d12a0e58d8.png,fccc033385c6a448383bb4bbdc121b4f0e362ef2cc3461eedf23f7a93ef8e927

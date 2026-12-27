@@ -72,3 +72,9 @@ Other incomplete pools include Honduras, El Salvador, Trinidad and Tobago, Bangl
 Yemen, Turkmenistan, Bolivia, Ecuador and Tahiti. Vanuatu's opening cup does not establish its league.
 American Samoa lacks a mapped field and Northern Mariana Islands entries remain on registry hold.
 Check reserve relationships, historical cutoffs and cross-association registration before runtime use.
+
+## Artwork
+
+See [logo audit](logos/README.md) for the private 1.5.0 catalogue, provenance,
+coverage by tier, clearance limits and optional optimized pack. The competition
+manifest includes new artwork. Club additions stay in the research database.

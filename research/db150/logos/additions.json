@@ -1,0 +1,1673 @@
+{
+  "public/competition-logos/ac0-organizer.png": {
+    "file_sha256": "cc8adeb91dba766eed7b89a2edaed4b1cfedeb6cbddb4df59355e4feb6e9051e",
+    "name": "BEL.3.ffa BEL.4.ffa BEL.5.ffa-a BEL.5.ffa-b",
+    "page": "ACFF (@ACFF_URBSFA) on X (https://x.com/ACFF_URBSFA)",
+    "preview_sha256": "40f814dc3ffa78ef4f828c6d70b444a58a3e2180c42d2a6f314b093117f34cee",
+    "type": "organizer",
+    "url": "https://pbs.twimg.com/profile_images/564793692821524483/fso49MME.jpeg"
+  },
+  "public/competition-logos/alb-cup.png": {
+    "file_sha256": "bd9b4e41dc487e1436a8a6e934847768ba187f1565cc1c49908a78359acc99e6",
+    "name": "ALB.Cup",
+    "page": "Kupa e Shqipërisë Logo Vector Download | Logowik (https://logowik.com/kupa-e-shqiperise-logo-vector-32122.html)",
+    "preview_sha256": "54361237920f09006ac667cffa79afa459a691aea84df8dba64a15be24371977",
+    "type": "cup",
+    "url": "https://logowik.com/content/uploads/images/kupa-e-shqiperise1071.logowik.com.webp"
+  },
+  "public/competition-logos/alb-fa.png": {
+    "file_sha256": "74f4f83b46624c7baebe2b33a2b802dc6fe1ec596b0b98cb409537384a8b4210",
+    "name": "ALB.Supercup",
+    "page": "Federata Shqiptare e Futbollit, deklaratë për shtyp - FSHF (https://fshf.org/sq/federata-shqiptare-e-futbollit-deklarate-per-shtyp/)",
+    "preview_sha256": "07d1816621461a5c4955f8b3930a9d248ca0dc646e4c8e29622c9d37908e85c0",
+    "type": "organizer",
+    "url": "https://fshf.org/app/uploads/2015/05/fshf-logo-e-resot.jpg"
+  },
+  "public/competition-logos/alg_t1.png": {
+    "file_sha256": "358c9ba4ac96b7ab80179bdad47ad4a092020a6673d2ab20c9758da570f5a423",
+    "name": "alg_t1",
+    "page": "Algerian Ligue 1 2021-2022 season schedual - TheSportsDB.com (https://www.thesportsdb.com/season/4753-Algerian-Ligue-1/2021-2022)",
+    "preview_sha256": "e86925e35d8141afb99cbae548ba29c5c419b73eda199ca44c3f2383f62dc8f0",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badgearchive/353hou1695622015.png"
+  },
+  "public/competition-logos/and-fa.png": {
+    "file_sha256": "1c42567fe59e28e13ccbddea752df61594c18d3a6e986e63c5d65897a5530d39",
+    "name": "AND.Cup AND.Supercup",
+    "page": "Andorran Cup - Free API - TheSportsDB.com (https://www.thesportsdb.com/league/4905-andorran-cup)",
+    "preview_sha256": "463cfc033def0c1c246bd51c339a47b360a098310b5cf0d308bcf591235c28f6",
+    "type": "organizer",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/fd73jy1614342488.png"
+  },
+  "public/competition-logos/ang_t1.png": {
+    "file_sha256": "49bb497d75333401d0a39792012df9b0ad2772b205c318a94a2d542a01e3709a",
+    "name": "ang_t1",
+    "page": "Client Challenge (https://pt.besoccer.com/noticia/tudo-sobre-a-13-rodada-do-girabola-2023-24-1302423)",
+    "preview_sha256": "d35596613e69e20b840171f574f7cb087e18c1cacbfed686efc000ee882c340c",
+    "type": "league",
+    "url": "https://cdn.resfu.com/media/img_news/campeonato-angolano-de-futebol---girabola--captura-faf.jpg"
+  },
+  "public/competition-logos/arg_lpf.png": {
+    "file_sha256": "ae5dad9486179dbe95a3dadd27f7b4f46c8521698884f6e4933979b2704e5f9d",
+    "name": "arg_lpf",
+    "page": "FIFA 23 Leagues - Career Mode | FIFACM (https://www.fifacm.com/23/leagues)",
+    "preview_sha256": "1ef650788c1b3cab57ee40bc3e0b57daee2a3012fd85ec752295beae97ebbe6d",
+    "type": "league",
+    "url": "https://www.fifacm.com/content/media/imgs/fifa23/leagues/l353.png"
+  },
+  "public/competition-logos/arm-cup.png": {
+    "file_sha256": "23f472ea4334abff8fccad5fd85d314a27b99e8219df852756293e1b5002c386",
+    "name": "ARM.Cup",
+    "page": "News - Armenian Cup: FC Van is in the quarterfinals (https://www.ffa.am/en/news/ArmenianCupVanvsWestArmenia)",
+    "preview_sha256": "b9eef362395f7029bd789a08844da2e5f11d6925e44d6c43b8508cdd1e2ff5e8",
+    "type": "cup",
+    "url": "https://www.ffa.am/images/article-image/uploads/news/df1467429707243b4da0eb3a3622f6dc.jpg"
+  },
+  "public/competition-logos/arm-fa.png": {
+    "file_sha256": "4d40d3a46496e75a8b9cac9a311cc198056e2c32a2070f06d498e1e3d53dfa25",
+    "name": "ARM.Supercup",
+    "page": "FOOTBALL FEDERATION  OF ARMENIA (https://www.ffa.am/index.php/en/news/NewLogoPresentation)",
+    "preview_sha256": "b1dd8d6432cb26b45891e82d59e4c54631860389f1f9b9858036b0e584d202f9",
+    "type": "organizer",
+    "url": "https://www.ffa.am/storage/uploads/Logo%20png1.png"
+  },
+  "public/competition-logos/aus_aleague.png": {
+    "file_sha256": "96d7a05dbbadcb025e32fda44377356105fd60e567ecfa189fb62888f8b99b25",
+    "name": "aus_aleague",
+    "page": "Honour Listings  - TheSportsDB.com (https://www.thesportsdb.com/honour.php?h=Australian_A-League_Premiers)",
+    "preview_sha256": "54212f62e02a6a8f324510c7f2cc492e49fe9d56f5cb1435c465d8f8c87071f1",
+    "type": "league",
+    "url": "https://www.thesportsdb.com/images/media/honour/logo/64h2721658772817.png"
+  },
+  "public/competition-logos/aze-cup.png": {
+    "file_sha256": "09f521dc1c5ea95f517a9837b9c9a4414e6babbb5e8364e938badd5ce8795a63",
+    "name": "AZE.Cup",
+    "page": "Azərbaycan Kuboku: 4 komanda 1/8 finala yüksəldi - YENİLƏNİB (https://apasport.az/azerbaycan/azerbaycan-kuboku-bu-gun-daha-4-oyun-bas-tutacaq-yenilenir-209182)",
+    "preview_sha256": "59c666ffbc3f3a488f77c3aface26e5aa56a69204cfce0699501c0602df929de",
+    "type": "cup",
+    "url": "https://apasport.az/storage/news/2024/october/30/big/6721ca77d8cac6721ca77d8cad17302677676721ca77d8ca06721ca77d8cab.jpg"
+  },
+  "public/competition-logos/bel-fa.png": {
+    "file_sha256": "0ea161b5f3524272f8d6abf2a7654a04eebab8fd8bf4a3f772eb49b911d90b4c",
+    "name": "BEL.Supercup",
+    "page": "Royal Belgian Football Association (https://royal-belgian-football-association.prezly.com/en)",
+    "preview_sha256": "af04ebc06d6e8d13cf669cad48e54d1912fab6efb23c6609e45129b8ef428ef3",
+    "type": "organizer",
+    "url": "https://cdn.uc.assets.prezly.com/63b34223-e066-4dc0-b306-ccb3b992ca1e/"
+  },
+  "public/competition-logos/bel30-organizer.png": {
+    "file_sha256": "3d9312867e5a11f6f510ff35cb83cb895b858048d848a9787e0a83a03860b864",
+    "name": "BEL.3.vv BEL.4.vv-a BEL.4.vv-b BEL.5.vv-a BEL.5.vv-b",
+    "page": "Wandelvoetbal KSV Rumbeke (https://www.wandelvoetbal-ksvr.be/)",
+    "preview_sha256": "3567ea768e442018949468dbf588323a9070602fee9835c0a0202976f8769cdb",
+    "type": "organizer",
+    "url": "https://primary.jwwb.nl/public/r/m/s/temp-sxqtmvdsayfnfammuytt/xre0yj/logo-voetbal-vlaanderen.jpg"
+  },
+  "public/competition-logos/bih-fa.png": {
+    "file_sha256": "a151346734fff34185835f21278ba8795ecaa94e0af10ca8540c366b2f2ee32d",
+    "name": "BIH.Cup",
+    "page": "1200px-Football-Association-of-Bosnia-and-Herzegovina-logo-svg hosted at ImgBB — ImgBB (https://ibb.co/DLk4vF7)",
+    "preview_sha256": "e94e00efbd1cd2893c2f47fc3c441f634b1fe7c642be23d51a39f15ce4ec8491",
+    "type": "organizer",
+    "url": "https://i.ibb.co/pnZ2MT3/1200px-Football-Association-of-Bosnia-and-Herzegovina-logo-svg.png"
+  },
+  "public/competition-logos/blr-cup.png": {
+    "file_sha256": "b0a86cd72f7a560be891f316383753dda23c62dfaa550b1c841e70d5596fde6c",
+    "name": "BLR.Cup",
+    "page": "Belarus Coppa - Free API - TheSportsDB.com (https://www.thesportsdb.com/league/4813-belarus-coppa)",
+    "preview_sha256": "7da3b77aa120214ddf219f11cd087c48f7194c1d62c68f4de335c0b3178910ba",
+    "type": "cup",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/oau9pk1694167328.png"
+  },
+  "public/competition-logos/bra_seriea.png": {
+    "file_sha256": "c918e0617becb44a1d7e778ba8fb4086ec376096ab914bc4a4ed2c8046d96a93",
+    "name": "bra_seriea",
+    "page": "Brasileirão Série A Logo PNG & SVG Download | FootyLogos (https://www.footylogos.com/logos/brasileirao-serie-a)",
+    "preview_sha256": "f23bdcb5c158ad930f6e68fdc1da58e705581f340265fcd2d484a932c5055bfa",
+    "type": "league",
+    "url": "https://pub-3bd35431294c47068cbf31a95d572166.r2.dev/logos/brasileirao-serie-a/brasileirao-serie-a-logo-footylogos.png"
+  },
+  "public/competition-logos/bul-fa.png": {
+    "file_sha256": "2daa45081d448aa348cf969881c45610db6d0c557819617f659a086d8cf60e1c",
+    "name": "BUL.Supercup",
+    "page": "Bulgarian Football Union (https://bfunion.bg/?lang=en)",
+    "preview_sha256": "c1cb92fcd56f7be037f33fc41963d3f33b06a529fd49b192535a34853d7612c2",
+    "type": "organizer",
+    "url": "https://bfunion.bg/uploads/2022-03-04/size1/image_1646388130_92928.jpeg"
+  },
+  "public/competition-logos/chn_csl.png": {
+    "file_sha256": "a7c564be957c1d6c9ca002a79d95836d6ba994f9b34a20929aee268426c3f288",
+    "name": "chn_csl",
+    "page": "Chinese Football Super League Vector Logo - FCLOGO (https://fclogo.top/cfa/comp/cfa-super-league-v2004-full)",
+    "preview_sha256": "3d8fbab57c571094fd571a994bbf5da26af4f3ed212e6db035df552cee30a206",
+    "type": "league",
+    "url": "https://assets.fclogo.top/png/cfa-super-league-v2004-full.png"
+  },
+  "public/competition-logos/civ_t1.png": {
+    "file_sha256": "1da7fd25505db3c908422b6b107028411c7ebbe59d45a0d9e5689a3450b7d2bb",
+    "name": "civ_t1",
+    "page": "Afrique : Canal+ va diffuser les matches de la Ligue 1 ivoirienne - Image - CB News (https://www.cbnews.fr/medias/afrique-canal-va-diffuser-les-matches-ligue-1-ivoirienne)",
+    "preview_sha256": "91dbf604b7f09cb0b294f6a9926e6435c07d6640fdeff6c3dcf6631c59836ff3",
+    "type": "league",
+    "url": "https://www.cbnews.fr/sites/cbnews.fr/files/styles/panoramic_w1600/public/images/ligue-1-ivoire-96684.jpg?itok=Xz3FcoD8"
+  },
+  "public/competition-logos/cod_t1.png": {
+    "file_sha256": "8a7039bf05f1838f361b3b977c608641fc0ab8bb715c10319aab42715ab7ba89",
+    "name": "cod_t1",
+    "page": "La Ligue nationale de football, la LINAFOOT, suspend ses matches à Kinshasa jusqu’à nouvel ordre - Infoslive (https://infoslive.cd/2026/02/11/la-ligue-nationale-de-football-la-linafoot-suspend-ses-matches-a-kinshasa-jusqua-nouvel-ordre/)",
+    "preview_sha256": "f0768ddad6674ad00df3b0df5c7ac0304dc887385a5ab6b11351b4460f3e8e44",
+    "type": "league",
+    "url": "https://infoslive.cd/app/uploads/2026/02/2ddd64d341e25a4fb0123ea761780e8a.png"
+  },
+  "public/competition-logos/cpl.png": {
+    "file_sha256": "c49e0ceb450caf51bb757ebb343e874ca9d2dd7b32d52773b4ff558fa7740f11",
+    "name": "cpl",
+    "page": "Canadian Premier League - Free API - TheSportsDB.com (https://www.thesportsdb.com/league/4820-canadian-premier-league)",
+    "preview_sha256": "efcc47e6814fed05d3154847a9c14d262be9d2a279bf5173a2796a7bdb7c48b8",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/oxb08k1769615518.png"
+  },
+  "public/competition-logos/cyp-cup.png": {
+    "file_sha256": "77f22bdec14f419bb50a1e414eaba5da19a71484512174d175f678a9963b38c6",
+    "name": "CYP.Cup",
+    "page": "Ειδήσεις - Στις 19 Απριλίου η κλήρωση της ημιτελικής φάσης (https://cfa.com.cy/Gr/news/44147)",
+    "preview_sha256": "660a0bbd8c89ef7ab2cba3324ac6ace84321610ee5a999818e38552185da63a7",
+    "type": "cup",
+    "url": "https://cfa.com.cy/images/NewsImages/1649763495.jpg"
+  },
+  "public/competition-logos/cyp-fa.png": {
+    "file_sha256": "2462207ce0de122784e42aeaa620e3c7f806710b892c91ed38ccdcf9e0b2fadb",
+    "name": "CYP.LowerCup CYP.Supercup",
+    "page": "Cyprus National Team Logo PNG, SVG (https://football-logos.cc/cyprus/cyprus-national-team/)",
+    "preview_sha256": "c4a9607d911c2ca3821cca01435c5fb55495cfff74a417402aea92f87adcbbbe",
+    "type": "organizer",
+    "url": "https://assets.football-logos.cc/logos/cyprus/1500x1500/cyprus-national-team.5ef30df8.png"
+  },
+  "public/competition-logos/den50-organizer.png": {
+    "file_sha256": "17026f7bd025631c9bc711e17c30ab23bc916f99e6955fc1bc3ac6f69f11da6b",
+    "name": "DEN.5.1 DEN.5.2 DEN.5.3 DEN.5.4",
+    "page": "File:Dansk boldspil union logo.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ADansk_boldspil_union_logo.svg)",
+    "preview_sha256": "70938793e42e4d5603377139bba4dd60ca84b69ad614bb3d04161fcdadb857ad",
+    "type": "organizer",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Dansk_boldspil_union_logo.svg/2048px-Dansk_boldspil_union_logo.svg.png"
+  },
+  "public/competition-logos/egy_premier.png": {
+    "file_sha256": "81ebd49e813664a5d639405abd34372cbf29d44bf5df42fab33480ceadb253ac",
+    "name": "egy_premier",
+    "page": "Egyptian Premier League Logo PNG, SVG (https://football-logos.cc/egypt/egyptian-premier-league/)",
+    "preview_sha256": "079a2fe2161290488672d4b3d9df894c73f95fc51ffe1735fbe3bea7fcffb050",
+    "type": "league",
+    "url": "https://assets.football-logos.cc/logos/egypt/1500x1500/egyptian-premier-league.456f1ea8.png"
+  },
+  "public/competition-logos/eng-9-ccl.png": {
+    "file_sha256": "784eb49050f9ff5f51d2dfe3a5895846cec718888360f132c8941480cf9f6d3e",
+    "name": "ENG.9.ccln ENG.9.ccls",
+    "page": "Kings Volunteering (https://volunteering.kcl.ac.uk/organisation/11451)",
+    "preview_sha256": "5c456d08f9b641764cd98e1090e719b112616856143d2c69cc9352f57f28a4bd",
+    "type": "league",
+    "url": "https://volunteering.kcl.ac.uk/sites/default/files/ccfllogo_v7%20blue-white.jpg"
+  },
+  "public/competition-logos/eng-9-eclp.png": {
+    "file_sha256": "e7c99c327f1fce39eb657fabdef0bd8451ccdf14c49ccf59b3456e39b4c9b509",
+    "name": "ENG.9.eclp",
+    "page": "Thurlow Nunn League Allocations (https://www.strfc.co.uk/news/thurlow-nunn-league-allocations-2859496.html)",
+    "preview_sha256": "d3a53cc6e158c2d2fb28a15b5da7d15a13d59a77cf51cc0042d35cd51818cb31",
+    "type": "league",
+    "url": "https://img-res.pitchero.com/?h=1100&o=jpg&t=fit&url=images.pitchero.com%2Fui%2F295614%2F1336206456_0.jpg&w=1960"
+  },
+  "public/competition-logos/eng-9-esl.png": {
+    "file_sha256": "e81252db0fd9a872cecc5c2f42f88306df061151dd7d8cec2e386db82b1655a0",
+    "name": "ENG.9.esl",
+    "page": "A Warm Welcome Back: Familiar Faces Return - Essex Senior Football League (https://www.essexseniorleague.co.uk/en_US/a-warm-welcome-back-familiar-faces-return-83652)",
+    "preview_sha256": "b4b4eb5c40a904515e57cfa9ca04123f664f254575cd8986c763bda1e3cc3154",
+    "type": "league",
+    "url": "https://img-res.pitchero.com/?q=85&t=fit&url=images.pitchero.com%2Fui%2F798271%2F1709728496_0.jpg&w=720"
+  },
+  "public/competition-logos/eng-9-hlp.png": {
+    "file_sha256": "387906ef678e102de058c1abc1a564f1d2881536e4e447428cdd658dbf1ba00d",
+    "name": "ENG.9.hlp",
+    "page": "uhlsport Hellenic League 2025/2026 - Standings, Games and Stats - England (https://www.playmakerstats.com/competition/hellenic-football-league-3755)",
+    "preview_sha256": "6bdedaf9891d2b37ec166a59b5ad3778a46e057b09dd758c9be61221bf7df410",
+    "type": "league",
+    "url": "https://cdn-img.zerozero.pt/img/logos/edicoes/166279_imgbank_.png"
+  },
+  "public/competition-logos/eng-9-mlp.png": {
+    "file_sha256": "1e0e6c9edafc45558e00d963df55cfe23aef02d1d736eb758a9d5942ce40689b",
+    "name": "ENG.9.mlp",
+    "page": "Stone Old Alleynians FC (https://www.pitchero.com/clubs/stoneoldalleyniansfc)",
+    "preview_sha256": "45ff2406763eb5a8567eec8234b4be629ab42c1df274736885dc23f20875928a",
+    "type": "league",
+    "url": "https://img-res.pitchero.com/?h=630&t=frame&url=images.pitchero.com%2Fui%2F4159422%2Fimage_60daf577e6fbf.jpeg&w=1200"
+  },
+  "public/competition-logos/eng-9-ncep.png": {
+    "file_sha256": "fc11a2311b2934e7234975b09fd1c1e3502a2583367114a31b2c275974403e8a",
+    "name": "ENG.9.ncep",
+    "page": "Report - North Ferriby Football Club (https://northferribyfc.co.uk/fixture-previewreport-2022-07-14)",
+    "preview_sha256": "036d157d7f8ae6d8d921083cf72b4abe5f176644fb9c5ce6af94d00d85550d4c",
+    "type": "league",
+    "url": "https://northferribyfc.co.uk/nffc/images/NCEFL.png"
+  },
+  "public/competition-logos/eng-9-nwcp.png": {
+    "file_sha256": "3c66387cc08f94fd0e05e819b94da92d8b581419c654e7bc411dc6bd219f9705",
+    "name": "ENG.9.nwcp",
+    "page": "Cheadle Town Football Club (https://www.cheadletown.co.uk/)",
+    "preview_sha256": "3f80718d6f0b126dc15bb4f476726ab3c7329366437cf6cecb4e8a1d55d86d67",
+    "type": "league",
+    "url": "https://images.squarespace-cdn.com/content/v1/5537b01fe4b04fa840f1c26f/1562229988391-C17DQYHR7E9AS5CGIPDU/nwcfl-badge-design-201920-large.png"
+  },
+  "public/competition-logos/eng-9-scep.png": {
+    "file_sha256": "b9d061e56f2c07d86ac4129bfaba062fbb8318cd86fdd602981f97c1c6b96a05",
+    "name": "ENG.9.scep",
+    "page": "Presence & Co. SCEFL League (@SCEFLeague) on X (https://x.com/SCEFLeague)",
+    "preview_sha256": "87ac077e48b9f3f285f3a0bcf6d1a274967f4e700f9a42bba2344a97b1d24d79",
+    "type": "league",
+    "url": "https://pbs.twimg.com/profile_images/1592546314688073728/a9Lo_pc8_400x400.jpg"
+  },
+  "public/competition-logos/eng-9-scp.png": {
+    "file_sha256": "299a305df7197eccb9b64da576d47a09eeec64a67fc6d7a85111dc3c62585311",
+    "name": "ENG.9.scp",
+    "page": "The Cold End: SOUTHERN COMBINATION FOOTBALL LEAGUE 2015/16 CONSTITUTION (https://thecoldend.blogspot.com/2015/06/southern-combination-football-league.html)",
+    "preview_sha256": "0656481d61e367e297f9413950d7b8f6e6695795ab9e3b050bd93b72bcaf3530",
+    "type": "league",
+    "url": "https://4.bp.blogspot.com/-JyB9SGf32U4/VYsL5DWbzKI/AAAAAAAALPU/R9NN--ArSvc/s1600/scfl.jpg"
+  },
+  "public/competition-logos/eng-9-ssmp.png": {
+    "file_sha256": "0004c8fbf439c18010165867690e3044e87fdd02c0c2ca09fdf1906b4bcbb4c4",
+    "name": "ENG.9.ssmp",
+    "page": "LEAGUE TABLES - SPARTAN SOUTH MIDLANDS FOOTBALL LEAGUE (https://ssmfl.uk/club-info/league-tables)",
+    "preview_sha256": "c4e8d2793daaa72309736985aff7f2afcf57fe81984bec8b1eaa36b321914657",
+    "type": "league",
+    "url": "https://myclubpro.blob.core.windows.net/images/ClubInfoPageImages/140462/1677/1752312971559-37553/0/CustomPageImage.jpg"
+  },
+  "public/competition-logos/eng-9-ucl.png": {
+    "file_sha256": "6fc148bb91d554b09aff8b2d5a713d50cfbee0b30f9c9558c71fcb3471aee127",
+    "name": "ENG.9.ucln ENG.9.ucls",
+    "page": "Uhlsport United Counties League Structure (https://www.pitchero.com/clubs/oadbytown/news/uhlsport-united-counties-league-structure-2622502.html)",
+    "preview_sha256": "f586851f539c7cfdcfc1d4e57f05a57fa65dfad78c6e44cb5a258629257ba312",
+    "type": "league",
+    "url": "https://img-res.pitchero.com/?h=630&t=frame&url=images.pitchero.com%2Fui%2F376683%2Fimage_60c09b0ff0ed4.png&w=1200"
+  },
+  "public/competition-logos/eng-9-wlp.png": {
+    "file_sha256": "edefd551ce0f9ada934626fb1023bb8af94e40f769d60aed44dae5dd62b02e82",
+    "name": "ENG.9.wlp",
+    "page": "Torpoint only Cornish team to win Western League opener | cornish-times.co.uk (https://www.cornish-times.co.uk/sport/football/torpoint-only-cornish-team-to-win-western-league-opener-629440)",
+    "preview_sha256": "918fb7274a81b201cdfa9cc8abb2bf2dafd5360c33e9190af5c02ab32183f922",
+    "type": "league",
+    "url": "https://www.cornish-times.co.uk/tindle-static/image/2023/03/02/12/Screenshot%202023-03-02%20at%2012.43.15.png?crop=752%3A500&height=500&width=752"
+  },
+  "public/competition-logos/eng-efltrophy.png": {
+    "file_sha256": "f68ddec4ab7cb1cadb1c154372984d65c055fff81d2f7fa7bf96bc064ae72079",
+    "name": "ENG.EFLTrophy",
+    "page": "Vertu Trophy 2026/27 - Jogos, Classificações e Estatísticas - Inglaterra (https://www.zerozero.pt/competicao/trofeu-efl)",
+    "preview_sha256": "9ff4620a0fc6128bbf8caefae5ab70043cd778a12b61d2773a37ca46caa2c555",
+    "type": "cup",
+    "url": "https://www.zerozero.pt/img/logos/edicoes/187572_imgbank_.png"
+  },
+  "public/competition-logos/eng-fatrophy.png": {
+    "file_sha256": "4ccc417af0253857ca235d0c316df7d2d2e55097bf2f1ccca8dfa2de7e66c724",
+    "name": "ENG.FATrophy",
+    "page": "Hornchurch FC: Isuzu FA Trophy Rearrangement Information | AFC Telford United (https://telfordunited.com/news/2026/01/10/hornchurch-fc-isuzu-fa-trophy-rearrangement-information)",
+    "preview_sha256": "1f9f60ac7054a21c0dfbea234416c5a4e6533d105acfc48137c1a26bc7d77109",
+    "type": "cup",
+    "url": "https://cdn.standbased.app/afctelfordunited/clubMedia/FA-Trophy-Generic-1200x720-1.png"
+  },
+  "public/competition-logos/eng-favase.png": {
+    "file_sha256": "d9738c9aff6057de8647a4ef5d489c01ce95359045439a15d7a504e3b4de1402",
+    "name": "ENG.FAVase",
+    "page": "The official website of the Northern Counties East Football League (https://www.ncefl.org.uk/?%28none%29)",
+    "preview_sha256": "610e155167ae74c57fab22afd67b51680360328d9ba7d1dd831ac56b7418d0d8",
+    "type": "cup",
+    "url": "https://www.ncefl.org.uk/images/fa/favase2024.jpg"
+  },
+  "public/competition-logos/eng-nationalleaguecup.png": {
+    "file_sha256": "6e579bd28e7a2f7109e9df23dac3d4b67b5bf681731fa453fd10aeb115bb5c6d",
+    "name": "ENG.NationalLeagueCup",
+    "page": "National League Cup 2025/26 Stats – standings, table, fixtures, live scores & results | Tips.GG (https://tips.gg/tournament/football-england-national-league-cup-2025-26/)",
+    "preview_sha256": "b6f5d0592c5cdcb0a27acabf3a8c8533f0c2f981c059e9e9c4b55e4c0a9f8bf0",
+    "type": "cup",
+    "url": "https://files.tips.gg/static/image/tournaments/football-england-national-league-cup-2025-26.png"
+  },
+  "public/competition-logos/esp-federacioncup.png": {
+    "file_sha256": "e35c0bd2a3366e901ecc2245e7f74bd1579fc19f4e635f5f517adf39c8df868c",
+    "name": "ESP.FederacionCup",
+    "page": "File:Logo Copa RFEF.jpg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ALogo_Copa_RFEF.jpg)",
+    "preview_sha256": "27b4f7e9ef13ff689c2d16ad48aac7571f3b7bd63842eef775f313b3115fabf5",
+    "type": "cup",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_Copa_RFEF.jpg/1280px-Logo_Copa_RFEF.jpg"
+  },
+  "public/competition-logos/esp5-groups.png": {
+    "file_sha256": "ae126ca193b4b4f19fb3876bba1bd2c4b849eebfca682431fd813da7bb40fbe5",
+    "name": "ESP.5.1 ESP.5.10 ESP.5.11 ESP.5.12 ESP.5.13 ESP.5.14 ESP.5.15 ESP.5.16 ESP.5.17 ESP.5.18 ESP.5.2 ESP.5.3 ESP.5.4 ESP.5.5 ESP.5.6 ESP.5.7 ESP.5.8 ESP.5.9",
+    "page": "Tercera Federación Logo PNG, SVG - Free Download (https://football-logos.cc/spain/tercera-federacion/)",
+    "preview_sha256": "97d7f3eb8a0cc7140f5590e2e3ec0a47cbc9021748252111a6c8ff1eec6a92ce",
+    "type": "league",
+    "url": "https://assets.football-logos.cc/logos/spain/1500x1500/tercera-federacion.13aacbc8.png"
+  },
+  "public/competition-logos/est-cup.png": {
+    "file_sha256": "3ba2287c0692d00f2c42b38fc22b390cfd7fadbabe63647446b65d648abe94ab",
+    "name": "EST.Cup",
+    "page": "JK Tammeka vs JK Tabasalu | tammeka (https://www.jktammeka.ee/event-details/jk-tammeka-vs-jk-tabasalu)",
+    "preview_sha256": "946728bd16fa0528f739bb69a72fe64d8707229f6d5db3aaa87e39a57baa967f",
+    "type": "cup",
+    "url": "https://static.wixstatic.com/media/f160fb_6dfe0371d2b64d69bf5fae2d6f5ab5e1~mv2.jpg/v1/fill/w_640%2Ch_640%2Cfp_0.50_0.50%2Clg_1%2Cq_85%2Cenc_auto/f160fb_6dfe0371d2b64d69bf5fae2d6f5ab5e1~mv2.jpg"
+  },
+  "public/competition-logos/est-fa.png": {
+    "file_sha256": "a2764cc4c308983aa7451ae65dcea830941ad4da10932ce742cb9f8e993daae1",
+    "name": "EST.SmallCup EST.Supercup",
+    "page": "Estonia National Team logo PNG & SVG download | FootyLogos (https://www.footylogos.com/logos/estonia-national-team)",
+    "preview_sha256": "e0c1897ba9ed32f7e88be152e5ddca9c6fcf1d2d1015c9711538ca36fa2a9a8f",
+    "type": "organizer",
+    "url": "https://pub-3bd35431294c47068cbf31a95d572166.r2.dev/logos/estonia-national-team/estonia-national-team-logo-footylogos.png"
+  },
+  "public/competition-logos/fin-fa.png": {
+    "file_sha256": "c6788d5f404ec387c48174952c09e4f16c1db18a5c18d48ee9d6c394aee7f050",
+    "name": "FIN.RegionsCup FIN.RootsCup",
+    "page": "Materiaalipankki - Palloliitto.fi (https://www.palloliitto.fi/materiaalipankki?tab=logot)",
+    "preview_sha256": "5065f27a1dc54693e757ad339a93a32fa8139288bc565c2b54f7cebbbf00749d",
+    "type": "organizer",
+    "url": "https://www.datocms-assets.com/62562/1705321972-spl_vaaka1_rgb.png?fm=webp&w=1080"
+  },
+  "public/competition-logos/fin-leaguecup.png": {
+    "file_sha256": "0f754cbc051490b566c071aadeacf102685998b74e08532d617a11893420f1d7",
+    "name": "FIN.LeagueCup",
+    "page": "Veikkausliiga Logo PNG Vector (AI) Free Download (https://seeklogo.com/vector-logo/295810/veikkausliiga)",
+    "preview_sha256": "7fb6942d3732b8e83a350e26a6b4131d0711a6011904067a205589d01049e513",
+    "type": "cup",
+    "url": "https://images.seeklogo.com/logo-png/29/1/veikkausliiga-liigacup-logo-png_seeklogo-295827.png"
+  },
+  "public/competition-logos/fra-supercup.png": {
+    "file_sha256": "0f4a97df88305112999928ecf19b9af02be1e737956c0a8a32ef0c3a5d656f27",
+    "name": "FRA.Supercup",
+    "page": "Les chiffres clés : le Trophée des Champions (https://www.psg.fr/content/les-chiffres-cles-le-trophee-des-champions)",
+    "preview_sha256": "8b77ebcf12a94c67c7db08795c967af32c2294805749a430373a5f0c8545b0e1",
+    "type": "cup",
+    "url": "https://api.psg.fr/umbraco/akqa/api/v1.0/sportsImage/Competition/1nsu863daf68kns4l7ou69orf.png"
+  },
+  "public/competition-logos/fra5-groups.png": {
+    "file_sha256": "889a146db9d39d8a7ffb460f8ec83ca0864a4fd506b08c4c015a9e078fc46bfa",
+    "name": "FRA.5.a FRA.5.b FRA.5.c FRA.5.d FRA.5.e FRA.5.f FRA.5.g FRA.5.h",
+    "page": "Calendrier général de la saison en National 3 - Montluçon Football (https://montluconfootball.fr/calendrier-general-de-saison-national-3/)",
+    "preview_sha256": "253c8c2e9393cb445893d64d80ff0d04ba058465c28af241d6d189050836b693",
+    "type": "league",
+    "url": "https://montluconfootball.fr/wp-content/uploads/2017/07/National_3-1200x1200.png"
+  },
+  "public/competition-logos/geo-fa.png": {
+    "file_sha256": "53e9cd2f80394bc31c9ad030a8494294cf5801f0b0e3564a88d12724fa1a3038",
+    "name": "GEO.Supercup",
+    "page": "File:Georgian Football Federation logo.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3AGeorgian_Football_Federation_logo.svg)",
+    "preview_sha256": "8b5b3f853adc54a76eaf19b2884c0ca3f76fe0384cf9b6a1e7ae83bd82188dad",
+    "type": "organizer",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Georgian_Football_Federation_logo.svg/3840px-Georgian_Football_Federation_logo.svg.png"
+  },
+  "public/competition-logos/ger-statecups.png": {
+    "file_sha256": "0d0cb778eaed47c0901886ee38c3a6eec025cdaf54e0cdb894f7026226d2485c",
+    "name": "GER.StateCups",
+    "page": "Finaltag der Amateure 2025: Endspiel-Konferenz der ARD feiert Jubiläum  | Sächsischer Fußball-Verband e.V. (https://www.sfv-online.de/news/details/finale-wsp/)",
+    "preview_sha256": "f21319267cdb8d85d392eca352978d1aa0150b3d0cade9b98dcf38108f5c8ce4",
+    "type": "event",
+    "url": "https://www.sfv-online.de/fileadmin/content/Bilder/Stock-Bilder/07092020_finaltag.jpg"
+  },
+  "public/competition-logos/gha_t1.png": {
+    "file_sha256": "852f410d0c9361d85825b062fe93048b78ee63c857dac1b53b6ccbaf190fa485",
+    "name": "gha_t1",
+    "page": "Fixtures for Ghana Premier League Matchweek 15 - Ghana Football Association (https://www.ghanafa.org/fixtures-for-ghana-premier-league-matchweek-15)",
+    "preview_sha256": "fa6fa77be135fcd3e22e50e9b75f2062cd17a2e612f9316b2f53ee5071e49743",
+    "type": "league",
+    "url": "https://cdn.ghanafa.org/2023/12/f57580e1-dd68-4d71-8880-1b97e76c5976-1.jpeg"
+  },
+  "public/competition-logos/gib-cup.png": {
+    "file_sha256": "9c383ce49af4e5c9583ecfa14ece747133b5e99e41890aab0d58ed476f8126cc",
+    "name": "GIB.Cup",
+    "page": "Peninsula to Become the Title Sponsor of the Rock Cup - Your Gibraltar TV (YGTV) (https://www.yourgibraltartv.com/society/32324-peninsula-to-become-the-title-sponsor-of-the-rock-cup)",
+    "preview_sha256": "529560547b5f88c660f6c73a4db077e91025c243ca7b90f6897e4473b0ba9dde",
+    "type": "cup",
+    "url": "https://www.yourgibraltartv.com/images/--0/PENINSULA%20ROCK%20CUP%20COMET%20ICON3.png"
+  },
+  "public/competition-logos/gib-fa.png": {
+    "file_sha256": "955fcec0e7dafdcc1e94ffb6fab9dc81676a25d4112f765c9ea4c6cc6eb13aca",
+    "name": "GIB.PepeReyes",
+    "page": "TV apps & channels - Gibtelecom (https://www.gibtele.com/tv/apps-and-channels)",
+    "preview_sha256": "06bc4d0b05e78e92d71722b1fb892dca801594d827b5d932b4304eec52c891a3",
+    "type": "organizer",
+    "url": "https://www.gibtele.com/uploads/TV%20logos/GFA-LOGO.png"
+  },
+  "public/competition-logos/gre-cup.png": {
+    "file_sha256": "b9226aba7ce58710c3b2b9ea6f2aa1b01cee4c8f9f9b6c8d55c1eaede8004baa",
+    "name": "GRE.Cup",
+    "page": "Κύπελλο Ελλάδας betsson: Πρόγραμμα play-offs Ioanninagoal.gr || Sports News || Αθλητικό portal στα Ιωάννινα (https://ioanninagoal.gr/blog/genika-10/20395-kupello-elladas-betsson-programma-play-offs)",
+    "preview_sha256": "a6c5f42c0e844ef6a6c5c8ce7687b8e262ccebb40b2c420c67a08da72e51007c",
+    "type": "cup",
+    "url": "https://ioanninagoal.gr/img/article/image/2025/12/kypello_elladas_2024_25_bet-0.png"
+  },
+  "public/competition-logos/gre-fa.png": {
+    "file_sha256": "a14364b8ee6e6f620161acd25a16e42b2d5d24a204e0992998e3d543d31add26",
+    "name": "GRE.Supercup",
+    "page": "OnsOranje (https://www.onsoranje.nl/teams/185184/programma/wedstrijd/334659)",
+    "preview_sha256": "b7627dcf0cf4889be1dac0bc6a6c38049e3a4e56177d69a75f5c33e4d8ede672",
+    "type": "organizer",
+    "url": "https://sassets.knvb.nl/sites/onsoranje.nl/files/teams/lyrn58f.png"
+  },
+  "public/competition-logos/gre3-groups.png": {
+    "file_sha256": "14cd592a1767ae08642d870937edb78ad952d5adbc3c9d4a5ad2ef9dcfe7ab1e",
+    "name": "GRE.3.1 GRE.3.10 GRE.3.2 GRE.3.3 GRE.3.4 GRE.3.5 GRE.3.6 GRE.3.7 GRE.3.8 GRE.3.9",
+    "page": "Επανορισμός αγώνων Γ΄ Εθνικής (1ος όμιλος) | ΕΠΟ - Ελληνική Ομοσπονδία Ποδοσφαίρου (https://www.epo.gr/el/arthra/epanorismos-agonon-g-ethnikis-1os-omilos)",
+    "preview_sha256": "673e1e28aef5173810ed2100eec1cf9fb41cc418ad89dc1d48b65da016c577ea",
+    "type": "league",
+    "url": "https://www.epo.gr/sites/default/files/styles/1282x721/public/epo/media/2022/3/ff9891ef-9c4b-4764-86e1-783a5bf0178b.jpg?h=fd9571d6&itok=78KCbUAc"
+  },
+  "public/competition-logos/hun-fa.png": {
+    "file_sha256": "e627812b0743e3a55f643f523563d5be93856fe17c494d4e8f730e3038ef5eca",
+    "name": "HUN.AmateurCup",
+    "page": "Hungarian Football Federation Logo PNG, SVG (https://football-logos.cc/hungary/hungarian-football-federation/)",
+    "preview_sha256": "5f8a3a13c3e3fc0e618cf5c572d9095c081be1b04cc99f2a7ce7f5972f26db15",
+    "type": "organizer",
+    "url": "https://assets.football-logos.cc/logos/hungary/1500x1500/hungarian-football-federation.63792d30.png"
+  },
+  "public/competition-logos/irl-fa.png": {
+    "file_sha256": "47e03b3f13ee5d4a96addd434209e0e98a5890e01762a278615307fa1c1be226",
+    "name": "IRL.PresidentsCup",
+    "page": "A New Era for Irish Football: FAI Unveils New Brand Identity (https://www.footballshirtculture.com/crests/a-new-era-for-irish-football-fai-unveils-new-brand-identity.html)",
+    "preview_sha256": "0137e40798d09f0365e87b1cbeafbf420a8f69ffd070ae200912b2a3a4902b55",
+    "type": "organizer",
+    "url": "https://www.footballshirtculture.com/images/cwgallery/626-fai-unveils-new-brand-identity/626_a_new_era_for_irish_football_fai_unveils_new_brand_identity_2.jpg"
+  },
+  "public/competition-logos/isl-fa.png": {
+    "file_sha256": "e09e53363850aea3ac7d575d25944f9300b9474103a7f89bfdf85648a858b1a7",
+    "name": "ISL.LeagueCupA ISL.Supercup ISL.3 ISL.4",
+    "page": "Football Association of Iceland - KSI Logo PNG Vector (CDR) Free Download (https://seeklogo.com/vector-logo/323403/football-association-of-iceland-ksi)",
+    "preview_sha256": "4aa94e6fe59fdfdfe51949f81639dfc64600f3c02493aea52140dceab0cd8e46",
+    "type": "organizer",
+    "url": "https://seeklogo.com/images/F/football-association-of-iceland-logo-2189185D6D-seeklogo.com.png"
+  },
+  "public/competition-logos/isr-fa.png": {
+    "file_sha256": "0e5bc6576ff2b1b9343b30d29758f898ccbfef72c23430984ee5eb58073eae4d",
+    "name": "ISR.Cup ISR.Supercup",
+    "page": "Israel National Team Logo PNG, SVG - High Resolution & Vector (https://football-logos.cc/israel/israel-national-team/)",
+    "preview_sha256": "d960191f5d99bdf4d3d54700f4033ac708eb4a30dde491f107d14175faa34e3a",
+    "type": "organizer",
+    "url": "https://assets.football-logos.cc/logos/israel/512x512/israel-national-team.0760da24.png"
+  },
+  "public/competition-logos/ita-serieccup.png": {
+    "file_sha256": "c9853bb0a8378694561e49bcc0b9c5a36c6fe3708d1352aa511f23d01bb8ff59",
+    "name": "ITA.SerieCCup",
+    "page": "Lega Pro, presentata con Trenitalia la Coppa Italia Serie C 'Regionale' - TUTTO mercato WEB (https://www.tuttomercatoweb.com/serie-c/lega-pro-presentata-con-trenitalia-la-coppa-italia-serie-c-regionale-2171754)",
+    "preview_sha256": "2957bc959e025d86ca121f84a8b270103479993c8a3e2994d2596cb9ca29a569",
+    "type": "cup",
+    "url": "https://tmw-storage.tcccdn.com/storage/tuttomercatoweb.com/img_notizie/thumb3/98/98c32ab902c5cae6498e622d062c3273-52995-oooz0000.jpeg"
+  },
+  "public/competition-logos/ita-supercup.png": {
+    "file_sha256": "d7144573bf5a597cc1e5c7139304437ad9cbecf424bd41cc685ab0e508e32926",
+    "name": "ITA.Supercup",
+    "page": "Supercoppa Italiana 2024 season schedual - TheSportsDB.com (https://www.thesportsdb.com/season/4507-Supercoppa-Italiana/2024)",
+    "preview_sha256": "9f1e429008c83cced0cacfee4722f26fa66286be869229d3b199a4054b168df8",
+    "type": "cup",
+    "url": "https://r2.thesportsdb.com/images/media/league/badgearchive/wnvemb1705507623.png"
+  },
+  "public/competition-logos/ita51-organizer.png": {
+    "file_sha256": "6d8e4fbf6dd43a03107a77e2421c4f724c63e3de7d27463bce28e72baeb2165f",
+    "name": "ITA.5.abruzzo ITA.5.basilicata ITA.5.calabria ITA.5.campania-a ITA.5.campania-b ITA.5.emilia-romagna-a ITA.5.emilia-romagna-b ITA.5.friuli-venezia-giulia ITA.5.lazio-a ITA.5.lazio-b ITA.5.liguria ITA.5.lombardia-a ITA.5.lombardia-b ITA.5.lombardia-c ITA.5.marche ITA.5.molise ITA.5.piemonte-valle-d-aosta-a ITA.5.piemonte-valle-d-aosta-b ITA.5.puglia ITA.5.sardegna ITA.5.sicilia-a ITA.5.sicilia-b ITA.5.toscana-a ITA.5.toscana-b ITA.5.trentino-alto-adige ITA.5.umbria ITA.5.veneto-a ITA.5.veneto-b",
+    "page": "Sul sito della Lega Nazionale Dilettanti, domenica 29 Novembre sarà dedicata ai recuperi mentre il campionato di Serie D riprenderà domenica 6 Dicembre (https://www.gsbagnoleseasd.it/1-21.htm)",
+    "preview_sha256": "82e513a0e973d8fc9817595e6295544d5e36bbd489fa998798ebbf7a62b62db0",
+    "type": "organizer",
+    "url": "https://www.gsbagnoleseasd.it/foto/grandi/lnd-41.png"
+  },
+  "public/competition-logos/jpn_j1.png": {
+    "file_sha256": "baec9b4822d00b16b2b35bd08b61ae98c6d6e239685043cec0a4c35b7a5dde71",
+    "name": "jpn_j1",
+    "page": "「2026/27明治安田Ｊ１リーグ」試合日程決定のお知らせ(8/25更新)  | 京都サンガF.C.｜オフィシャルサイト (https://www.sanga-fc.jp/news/detail/21194)",
+    "preview_sha256": "d34bef0886c159478deb5c5a80318fe1e50339462ef796c30234aacfbf1abaf2",
+    "type": "league",
+    "url": "https://www.sanga-fc.jp/storage/uploads/news_images/thumbnail/20260717185454/%E3%83%AA%E3%83%BC%E3%82%B0%E3%83%AD%E3%82%B4.jpg"
+  },
+  "public/competition-logos/jpn_j2.png": {
+    "file_sha256": "55d4240ba7861c27daee05fba10064c306274a4261835ce7e7cc34fa7376978e",
+    "name": "jpn_j2",
+    "page": "J2 League Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/j2-league)",
+    "preview_sha256": "c4e6050b9281adcd590a989b9f7a8d6e4a5d65d93bc163919faf1cc2584841ce",
+    "type": "league",
+    "url": "https://seeklogo.com/images/J/j2-league-logo-B07BEA41F7-seeklogo.com.png"
+  },
+  "public/competition-logos/jpn_j3.png": {
+    "file_sha256": "2a723b42b27afb22fb33b6b1f01c749a89f22b6e66aba2aa4d551a1c421a20cb",
+    "name": "jpn_j3",
+    "page": "【公式】２０２６／２７明治安田Ｊ３リーグ ツエーゲン金沢ホームゲーム開催スタジアム決定のお知らせ：Ｊリーグ公式サイト（J.LEAGUE.jp） (https://www.jleague.jp/news/article/34361/)",
+    "preview_sha256": "b70237c40efb1f4269ab10b150cf04719c639fc92b2b8e21ee12777de91564d9",
+    "type": "league",
+    "url": "https://www.jleague.jp/images/media/34361.jpg"
+  },
+  "public/competition-logos/jpn_jfl.png": {
+    "file_sha256": "69e5ad2fef96f16caf378afc9a574d2294c1eba4a82449b31149b5e6a1b75c2f",
+    "name": "jpn_jfl",
+    "page": "Japan Football League Logo PNG Vector (SVG) Free Download (https://seeklogo.com/vector-logo/470009/japan-football-league)",
+    "preview_sha256": "b200439d22ee4b98dc3cf4c8932ead3106a617e25f7664494a5d01217b0263b9",
+    "type": "league",
+    "url": "https://seeklogo.com/images/J/japan-football-league-logo-3A87300507-seeklogo.com.png"
+  },
+  "public/competition-logos/jpn_vision1.png": {
+    "file_sha256": "803f0e868a579667cff9ca4d1ebfe41e49edb7f02c198e56d3f8a3e192b8bb5c",
+    "name": "jpn_vision1",
+    "page": "【公式】明治安田Ｊ１百年構想 プレーオフラウンド 第1戦 プレーヤー・オブ・ザ・マッチ選出：Ｊリーグ公式サイト（J.LEAGUE.jp） (https://www.jleague.jp/sp/news/article/34018/)",
+    "preview_sha256": "c2b2926bb98edde4f79fd6c722efb041e695a5be5e0e247062488605effb6f11",
+    "type": "league",
+    "url": "https://www.jleague.jp/img/news/2026/05/34018.jpg?_=1780199184"
+  },
+  "public/competition-logos/kaz-cup.png": {
+    "file_sha256": "62eaef0c740f38ed9d20e484dcf632bfa959db668a3b48d77d091d6326e6582c",
+    "name": "KAZ.Cup",
+    "page": "Қазақстан Кубогы | Қазақстан Премьер-лигасы (https://kffleague.kz/kz/cup)",
+    "preview_sha256": "199d12053dbdce6f4cb930802b5ecb426ab00416cec16542603615976cf23a46",
+    "type": "cup",
+    "url": "https://kffleague.kz/upload/championships/ed2b40919ea834b4ee41ca8589b5e6fb.webp"
+  },
+  "public/competition-logos/kor_k3.png": {
+    "file_sha256": "cd92e9c416d643da14721cc5c2de5303df7ef929fba5cd183265148a2cb6ea92",
+    "name": "kor_k3",
+    "page": "K3 League Logo Download in SVG Vector or PNG File Format (https://latestlogo.com/logos/k3-league/)",
+    "preview_sha256": "51776bbf3eb0231ac11558d61e6c6844c22db0c744c2e54e56a2f9d0f00b785c",
+    "type": "league",
+    "url": "https://latestlogo.com/wp-content/uploads/2025/01/k3-league-logo.png"
+  },
+  "public/competition-logos/kor_k4.png": {
+    "file_sha256": "f3cc43d3b3a49792a945477da31b861d7ba65558f54efaf4d7b7757ed53dfdd9",
+    "name": "kor_k4",
+    "page": "K4 League Logo Download in SVG Vector or PNG File Format (https://latestlogo.com/logos/k4-league/)",
+    "preview_sha256": "0c78dcdaffcd52d016f970a1568dce2a5059bfd49e360d458bc7bbfd5e74520f",
+    "type": "league",
+    "url": "https://latestlogo.com/wp-content/uploads/2025/01/k4-league-logo.png"
+  },
+  "public/competition-logos/kor_kleague1.png": {
+    "file_sha256": "599a6034a056fdb30d58ce0f13b0e74ccc38ca23cb9d5aa0911f5326e852314c",
+    "name": "kor_kleague1",
+    "page": "K League 1 Fixtures, Table & Results | Football Mania (https://football-mania.com/fixtures/SouthKoreaKLeagueClassic)",
+    "preview_sha256": "1f40f9a5294ea65114c42364faacf4b20ade556f91eb3ccaffc0f2d9047caffa",
+    "type": "league",
+    "url": "https://app.holoduke.nl/footapi/images/leagueimages/SouthKoreaKLeagueClassic.png"
+  },
+  "public/competition-logos/kor_kleague2.png": {
+    "file_sha256": "3e45abf8f1671cde2b43873bbdf05de77c97e6bd919d55e5df4754587d8b08bb",
+    "name": "kor_kleague2",
+    "page": "2025's Korea K-League 2 Vector Logos Pack - FCLOGO (https://fclogo.top/pack/2025-k-league-2)",
+    "preview_sha256": "ad398500eac19a94afa08e4199ebbf327fae78ab11ef28f627efed6712585910",
+    "type": "league",
+    "url": "https://assets.fclogo.top/png/k-league-2-v2021.png"
+  },
+  "public/competition-logos/kos-fa.png": {
+    "file_sha256": "beae60428f04cd94b05443693f25205291132228a61498b1afed8ccfd170f221",
+    "name": "KOS.Cup",
+    "page": "Federata e futbollit e kosoves Logo PNG Vector (AI) Free Download (https://seeklogo.com/vector-logo/534225/federata-e-futbollit-e-kosoves)",
+    "preview_sha256": "232a333bb8ebb20086ba1218ed994ba081f57dc7bd1fd84e564249a81faab12b",
+    "type": "organizer",
+    "url": "https://images.seeklogo.com/logo-png/53/1/federata-e-futbollit-e-kosoves-logo-png_seeklogo-534225.png"
+  },
+  "public/competition-logos/ksa_pro.png": {
+    "file_sha256": "7719d9346b12d05e220dfd397cb9d9c8463827ca28d7c258e7be95c53112c93a",
+    "name": "ksa_pro",
+    "page": "File:Saudi Pro League Logo.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ASaudi_Pro_League_Logo.svg)",
+    "preview_sha256": "26045e24e755e01e93988c8d462c17395c23466961e736052e63aaee35c1115c",
+    "type": "league",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Saudi_Pro_League_Logo.svg/3840px-Saudi_Pro_League_Logo.svg.png"
+  },
+  "public/competition-logos/ltu-fa.png": {
+    "file_sha256": "cf844017d76e723f4c09d44a0f161b01199f06294a80f141eb236f19b5f1f0a6",
+    "name": "LTU.Supercup",
+    "page": "Lithuanian Football Cup - Free API - TheSportsDB.com (https://www.thesportsdb.com/league/5657-lithuanian-football-cup)",
+    "preview_sha256": "8ce272fd4ddbb4a98aad693054e48478f08e9e2d042544b5b60e9a16d01a45a3",
+    "type": "organizer",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/uk79jw1754298546.png"
+  },
+  "public/competition-logos/lux-fa.png": {
+    "file_sha256": "fbea29f5f61498fa409133f5fe531d91d93426ef3bb20e99db9b81e74810921d",
+    "name": "LUX.Cup",
+    "page": "FÉDÉRATION LUXEMBOURGEOISE DU FOOTBALL FLF - COSL (https://teamletzebuerg.lu/federation/federation-luxembourgeoise-du-football-flf/)",
+    "preview_sha256": "7deda74f9b1dd55bab562992a80ff4afc1d014879c67648ca2a56ac08b16c539",
+    "type": "organizer",
+    "url": "https://teamletzebuerg.lu/wp-content/uploads/2025/04/Logo-10-2-768x768.png"
+  },
+  "public/competition-logos/lva-fa.png": {
+    "file_sha256": "9f8f67783343f556b2a4d10178eb2eeb0216b833115abf24219d44cb44e56d11",
+    "name": "LVA.Supercup",
+    "page": "Futbola skola \"Ventspils\" (https://www.fsventspils.lv/)",
+    "preview_sha256": "d52bb1d97cbe360c1f25e42d388ce2b887f87a0698ce46b494813f35cc8a38f9",
+    "type": "organizer",
+    "url": "https://primary.jwwb.nl/public/v/p/d/temp-scmibxqvulgpegirrrfi/1nc9sp/lff_logo_png.png?crop=1%3A1&enable=upscale&enable-io=true&width=800"
+  },
+  "public/competition-logos/mar_botola.png": {
+    "file_sha256": "6fd36800dc5d1afb68f3abf6a28750b5e59a465ae43c6c83e574920199d11459",
+    "name": "mar_botola",
+    "page": "العصبة الإحترافية تكشف عن برنامج مباريات الدورة 27 من البطولة برو - رياضتي.ما (https://www.riyadati.ma/football-maroc/botola/5377-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8%D8%A9-%D8%A7%D9%84%D8%BA%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%AA%D9%83%D8%B4%D9%81-%D8%B9%D9%86-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-27-%D9%85%D9%86-%D8%A7%D9%84%D8%A8%D8%B7%D9%88%D9%84%D8%A9-%D8%A8%D8%B1%D9%88.html)",
+    "preview_sha256": "79b1f958590726a036c36f038fa2a2ef3e12324e325b2936bb3f490020056c80",
+    "type": "league",
+    "url": "https://www.riyadati.ma/media/k2/items/cache/2a986e8d68c7e5870b356ccab03ac125_L.jpg"
+  },
+  "public/competition-logos/mda-cup.png": {
+    "file_sha256": "a25da428cff5e419455d8f438c2d063b737faf9ff1f81d03ff37b4037bf2207f",
+    "name": "MDA.Cup",
+    "page": "Cupa Moldovei Moldtelecom, ediția 2021/22. Ora și locul unde se joacă semifinalele | FMF (https://fmf.md/noutate/5026/cupa-moldovei-moldtelecom-editia-202122-ora-si-locul-unde-se-joaca-semifinalele)",
+    "preview_sha256": "82337332e9fc0bff2fe6a64a0404c09018ac6b2fb7ec5a03cb43af5cee598fb3",
+    "type": "cup",
+    "url": "https://fmf.md/cdn/news/5026/moldtelecom-5026-1650431625.jpg"
+  },
+  "public/competition-logos/mex_ligamx.png": {
+    "file_sha256": "2c5e1b6160b9030ee4a741ef1f08f72116fa72eaefb70d23fdd3624767988e36",
+    "name": "mex_ligamx",
+    "page": "Liga MX Returns to ESPN Deportes TV - ESPN Press Room U.S. (https://espnpressroom.com/us/press-releases/2016/10/liga-mx-returns-espn-deportes-tv/)",
+    "preview_sha256": "3960e1de6d39bbe57eddcb6985b30b509513832ebe0a48c11bfb09602552d495",
+    "type": "league",
+    "url": "https://espnpressroom.com/us/files/2016/10/00-Liga-MX-Logo-512-x-512px.png"
+  },
+  "public/competition-logos/mkd-cup.png": {
+    "file_sha256": "b69ae57c87bcc45b04d42bb0c668b08a04da1b93985a053bad6d18fbd0dc018a",
+    "name": "MKD.Cup",
+    "page": "Куп: Струга Трим Љум го доби Работнички, Вардар за четвртфинале против Фортуна (https://time.mk/c/39af3cfa9b/izvleceni-parovite-za-osminafinaleto-vo-makedonskiot-fudbalski-kup.html)",
+    "preview_sha256": "a518c4842cb0139195bd1ea59a2fc7b1c117999d9db4d412f1083ead43ffdb44",
+    "type": "cup",
+    "url": "https://topsport.mk/wp-content/uploads/2022/09/20220916140818.jpg"
+  },
+  "public/competition-logos/mls.png": {
+    "file_sha256": "71e8877d2436699ec7133c615a2b424b1ba13acbe610e2c6504bf220ecbcec76",
+    "name": "mls",
+    "page": "Major League Soccer Reports Record Social and Digital Audiences | TV Tech (https://www.tvtechnology.com/news/major-league-soccer-hit-record-levels-for-social-and-digital-audiences)",
+    "preview_sha256": "d29c173240c4ccc5d8ef538f742d8e73466d9cd0966672e816475c51b3c8ef23",
+    "type": "league",
+    "url": "https://cdn.mos.cms.futurecdn.net/v2/t%3A32%2Cl%3A0%2Ccw%3A1080%2Cch%3A1080%2Cq%3A75%2Cw%3A1080/6FhVnea3Gt8LGtkT93whMD.jpg"
+  },
+  "public/competition-logos/mlsnp.png": {
+    "file_sha256": "b0de11742622b63bbb6724f8953b4559c82dada1c1a7a4ae7d99aebb7efdb528",
+    "name": "mlsnp",
+    "page": "MLS Next Logo PNG Vector (SVG) Free Download (https://seeklogo.com/vector-logo/477889/mls-next)",
+    "preview_sha256": "609a431d0905fea5f42ce11718a59259ba814f51cb1ae51b870dba3de94c58a0",
+    "type": "league",
+    "url": "https://seeklogo.com/images/M/mls-next-pro-logo-7EA0AB8F74-seeklogo.com.png"
+  },
+  "public/competition-logos/mlt-cup.png": {
+    "file_sha256": "69fe47184f3e613ac425e0ac88119df05437fd8f9bc946cb9c7a49cc3f940d79",
+    "name": "MLT.Cup",
+    "page": "Meridianbet FA Trophy Logo PNG Vector (SVG) Free Download (https://seeklogo.com/vector-logo/647167/meridianbet-fa-trophy)",
+    "preview_sha256": "42ce6e6b1f3d80942464fe5c9406b1d1639f3ade02b7e5f4a4908592b2ba1b5a",
+    "type": "cup",
+    "url": "https://images.seeklogo.com/logo-png/64/1/meridianbet-fa-trophy-logo-png_seeklogo-647167.png"
+  },
+  "public/competition-logos/mlt-fa.png": {
+    "file_sha256": "0a39fba70c7c913e940a443212dcb60fb52b435369fb49e09e82e9adace73a41",
+    "name": "MLT.NationalCup MLT.Supercup",
+    "page": "Malta Football Association - fifa.gg (https://www.fifa.gg/efootball/association/malta-football-association)",
+    "preview_sha256": "839a9fc06a8b0e372f03c943754431401c8d06b0d02948df569d2942d8d2a03a",
+    "type": "organizer",
+    "url": "https://cdn.fifa.gg/cache/media/default/cfd60203-8d0a-46f7-a69d-4d9fb46c522a/Logo-of-Malta-Football-Association-default-cfd60203-8d0a-46f7-a69d-4d9fb46c522a.png"
+  },
+  "public/competition-logos/mne-cup.png": {
+    "file_sha256": "431bdc59575d328111fa7704ac5bada696d364762cfdacd071c7281e4911e492",
+    "name": "MNE.Cup",
+    "page": "The draw for the semi-finals of the Cup is tomorrow in the House of Football (https://en.vijesti.me/sports-e/football-c/380974/draw-for-the-semi-finals-of-the-cup-tomorrow-at-the-house-of-football)",
+    "preview_sha256": "8abc0aacc5b1da66d0faa43080992eb3d41b0dd83e0ed1cd3baf99d31b6cfbd7",
+    "type": "cup",
+    "url": "https://www.vijesti.me/data/images/2019/04/07/00/4366999_2019040718040_fd16c671d9a96123e84683138ac87d44f8eae9320fc395c838166be7be8dc6f8_ls.jpg"
+  },
+  "public/competition-logos/ned-supercup.png": {
+    "file_sha256": "0a52521a86e8638ba5e96451785f26e5af3e3f870639334d8ea3e615c7036275",
+    "name": "NED.Supercup",
+    "page": "Johan Cruijff Schaal Logo PNG Vector (EPS) Free Download (https://seeklogo.com/vector-logo/341148/johan-cruijff-schaal)",
+    "preview_sha256": "e4c128525831dd9de0ea96268bce3e0add7e38b9b1a64d02d224bc84b918cebd",
+    "type": "cup",
+    "url": "https://images.seeklogo.com/logo-png/34/1/johan-cruijff-schaal-logo-png_seeklogo-341148.png"
+  },
+  "public/competition-logos/ned5-groups.png": {
+    "file_sha256": "1e3c94b3f3eb433cffbd1da10c5459a982b753f23d0e3221576e476a014427fe",
+    "name": "NED.5.a NED.5.b NED.5.c NED.5.d",
+    "page": "KNVB vult opengevallen plaats in vierde divisie in: Flevo Boys promoveert  - Voetbalnieuws & -uitslagen uit de regio (https://www.regio-voetbal.nl/nieuws/nieuws/393026/knvb-vult-opengevallen-plaats-in-vierde-divisie-in-flevo-boys)",
+    "preview_sha256": "6ab8d70203e59a5e0a2a5db40346f095da9185291067aef45565040a233338c1",
+    "type": "league",
+    "url": "https://storage.pubble.nl/350eaab2/content/2024/6/1e11d972-f54e-4bb7-a53a-62fedcbc54b0_thumb1920.jpg"
+  },
+  "public/competition-logos/nga_t1.png": {
+    "file_sha256": "51258d663eb4b18c74d8a6e94d3b84908c663fca2e1edddcc06bad39c9af58a7",
+    "name": "nga_t1",
+    "page": "Nigeria Premier Football League Logo PNG & SVG Download | FootyLogos (https://www.footylogos.com/logos/nigeria-premier-football-league)",
+    "preview_sha256": "ae0147e91d580605be1adf34b717d7dacd82f21172dfbb1d8eef758a0d41a743",
+    "type": "league",
+    "url": "https://www.footylogos.com/downloads/logo/nigeria-premier-football-league-logo-footylogos.png"
+  },
+  "public/competition-logos/nifl.png": {
+    "file_sha256": "13da95682399bcc80edbc9e6afc5e725723b61ebab130a0bee222bfe9df728f7",
+    "name": "NIR.LeagueCup",
+    "page": "Irish League - Championship results, Championship ta... (https://www.irishfa.com/ifa-domestic/leagues/nifl-championship)",
+    "preview_sha256": "e87d1c0e54716560270e5cecdfe3d8a465d3239d6b1c1337f3d4d72225457ad7",
+    "type": "organizer",
+    "url": "https://www.irishfa.com/media/48995/nifl-logo.png"
+  },
+  "public/competition-logos/nir-fa.png": {
+    "file_sha256": "e9458c4c0a406e0390b005a230c9f15ff25ee1467e93a3148cf8cf201e8d8f3d",
+    "name": "NIR.JuniorCup NIR.IntermediateCup",
+    "page": "Northern Ireland Mens Polo Shirt Crest OFFICIAL Football Gift | Decathlon (https://www.decathlon.co.uk/p/mp/northern-ireland-mens-polo-shirt-crest-official-football-gift/d255fd54-6139-4382-83d3-3f66e8cd9e02/c195)",
+    "preview_sha256": "a3a12423fefaf1c57860ad735688a0928efa95f76e64597921316aadddb268ac",
+    "type": "organizer",
+    "url": "https://contents.mediadecathlon.com/b96629/k%2417345e4bed8eb4a4323d3b3f235a7bad.jpg"
+  },
+  "public/competition-logos/nlfa0-organizer.png": {
+    "file_sha256": "c1e44d5dd2b0498fb14a7e2808ac2cdd51af4cfbc6d9e870f2382e4e8c005db7",
+    "name": "NED.6.a NED.6.b NED.6.c NED.6.d NED.6.e NED.6.f NED.6.g NED.6.h",
+    "page": "Royal Dutch Football Association - Wikipedia (https://en.wikipedia.org/wiki/Royal_Dutch_Football_Association)",
+    "preview_sha256": "ce4a12edce2aed5cc2a197c19eda06f2f3759a816d98aad89ae6fcd6ba91acc8",
+    "type": "organizer",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/e/eb/Royal_Dutch_Football_Association_logo.svg/1280px-Royal_Dutch_Football_Association_logo.svg.png"
+  },
+  "public/competition-logos/nor4-groups.png": {
+    "file_sha256": "b9f0d5713dd4113ac327f30708ed7702ae547d1ecf32e0615562bb5497918c19",
+    "name": "NOR.4.1 NOR.4.2 NOR.4.3 NOR.4.4 NOR.4.5 NOR.4.6",
+    "page": "Spjelkavik IL | Kampbillett (https://www.kampbillett.no/)",
+    "preview_sha256": "6691010a64f5788035dbfa480f6a6452674f2510e988dc78a52ca176c237b22e",
+    "type": "league",
+    "url": "https://static.wixstatic.com/media/1be202_ee692b2b5bd44555925e82b2262c0dfc~mv2.png/v1/fill/w_651%2Ch_645%2Cal_c%2Cq_90%2Cenc_auto/1be202_ee692b2b5bd44555925e82b2262c0dfc~mv2.png"
+  },
+  "public/competition-logos/nzl_championship.png": {
+    "file_sha256": "df0b4d61e2b705d76fd86f4486e0c6f3730e7d51983d83194fb4126b118a2b0f",
+    "name": "nzl_championship",
+    "page": "NZ Football - Introducing the National League (https://www.nzfootball.co.nz/competitions/football/introducing-the-national-league-1)",
+    "preview_sha256": "fe0c4b3b9687d14a1ff2ec259c30c769747e8017ec9b3bc325162d9d8f4beb83",
+    "type": "league",
+    "url": "https://prodcdn.sporty.co.nz/cms/14667/290891/1438145/b027edc2-da82-48a8-a37c-7826ecdc5aeb_wo.png?t=638538914461570000"
+  },
+  "public/competition-logos/ofc_pro.png": {
+    "file_sha256": "9b33b01a4370e9d8b8f5acb48b4da3b74205e1c50766c873ecf1f253222159b3",
+    "name": "ofc_pro",
+    "page": "OFC Pro League to launch four new Pacific football franchises - ABC Pacific (https://www.abc.net.au/pacific/programs/pacificbeat/ofc-pro-league-to-launch-four-new-pacific-franchises/105733216)",
+    "preview_sha256": "dd74e6209dad6b0f76636745cdc57c26243116feec819d2a0a2c450a8dffa3e8",
+    "type": "league",
+    "url": "https://live-production.wcms.abc-cdn.net.au/7c6b92d12ac81dc099f8a48aa28b9614?cropH=638&cropW=1134&height=485&imformat=generic&impolicy=wcms_crop_resize&width=862&xPos=0&yPos=0"
+  },
+  "public/competition-logos/pol-supercup.png": {
+    "file_sha256": "69bd762c2279c40dde4b0f1f8192ec66b7d8b2e145ca118d77823d498c9fac18",
+    "name": "POL.Supercup",
+    "page": "Jagiellonia zdoby�a Superpuchar Polski - Aktualno�ci - PolskaPilka.net (https://www.polskapilka.net/aktualnosci/51414/jagiellonia-zdobyla-superpuchar-polski/)",
+    "preview_sha256": "e7d2ef537a51673ae6b1e2a674f8244754b9a2ff30739b8d7aaf976861166a00",
+    "type": "cup",
+    "url": "https://www.polskapilka.net/images/news/51414.gif"
+  },
+  "public/competition-logos/por-leaguecup.png": {
+    "file_sha256": "9666d83fcca1f8c0c69620ab99a7e9c9867ed2fa92c50a6a9d9d34810de5343b",
+    "name": "POR.LeagueCup",
+    "page": "Liga Portugal - Allianz Cup (https://www.ligaportugal.pt/competition/620/allianz-cup/round/20252026?tab=referee_appointments)",
+    "preview_sha256": "0ea1455ded2f77fd916d754338854bb6fda8bc9de9eb7531999c168c7b4560d6",
+    "type": "cup",
+    "url": "https://www.ligaportugal.pt/backoffice/assets/ic_allianzcup_cbcb5ca1e0.png"
+  },
+  "public/competition-logos/por-supercup.png": {
+    "file_sha256": "f3de7d91ae651d27966328aefbf5c5c97ea9dfed05beef2bdc080fdad92d6911",
+    "name": "POR.Supercup",
+    "page": "File:Supertaça Cândido de Oliveira.jpg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ASuperta%C3%A7a_C%C3%A2ndido_de_Oliveira.jpg)",
+    "preview_sha256": "392910a18eff59adb6b801e80355c00cca1a6c25931c66fa8fa20f88964f6b72",
+    "type": "cup",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Superta%C3%A7a_C%C3%A2ndido_de_Oliveira.jpg"
+  },
+  "public/competition-logos/por4-groups.png": {
+    "file_sha256": "74cb6c1dac392a5c76ab562964071c9f70c5be1cb99713cdd0a97c13df9702c7",
+    "name": "POR.4.a POR.4.b POR.4.c POR.4.d",
+    "page": "Campeonato de Portugal Logo PNG, SVG - Free Download (https://football-logos.cc/portugal/campeonato-de-portugal/)",
+    "preview_sha256": "a15b54d557e272e0ce3a963a4ba0f24477f44ebd5170d059ca379bc71ae62b15",
+    "type": "league",
+    "url": "https://assets.football-logos.cc/logos/portugal/1500x1500/campeonato-de-portugal.61c854ad.png"
+  },
+  "public/competition-logos/qat_t1.png": {
+    "file_sha256": "ab253476397673d685a4429bc91db0a43cfc53debf62c9c0f3fef55e1d4aae64",
+    "name": "qat_t1",
+    "page": "Qatar Stars League Logo (https://in.pinterest.com/pin/255931191320728563/)",
+    "preview_sha256": "f142c4c0220f43b827431b8699c61c479c505a5b317053dd9cf108518214818f",
+    "type": "league",
+    "url": "https://i.pinimg.com/736x/c3/56/b0/c356b06bc8681c2b9cb89a389c1eb0a2.jpg"
+  },
+  "public/competition-logos/rou-cup.png": {
+    "file_sha256": "94b46c3f011442cd8cbca32f272b96863c852030f96586f11ffff84053ef71cc",
+    "name": "ROU.Cup",
+    "page": "Asociatia Judeteana de Fotbal Buzau - CUPA ROMANIEI | frf-ajf.ro (https://www.frf-ajf.ro/buzau/stiri/comunicate-ajf-1/cupa-romaniei-17257.html)",
+    "preview_sha256": "2d50dc3ab347441d379e815a8dd643cf2e0c1c0d168716d48cae7c9301f552d5",
+    "type": "cup",
+    "url": "https://www.frf-ajf.ro/upload/bz/images/cupa_romaniei_logo-1.jpg"
+  },
+  "public/competition-logos/rou-fa.png": {
+    "file_sha256": "b2356fee579b77ccc1416955c40c44a67c02eb8c1277b7f65b8a5c2ee8020f32",
+    "name": "ROU.Supercup",
+    "page": " (https://www.frfcoach.ro/infopage/informatie/over-rinus/contact)",
+    "preview_sha256": "f088a556c3471c2ad4a78ad5b2f2a81b9cc4803a2ad6a798a8c7337822ae0f6e",
+    "type": "organizer",
+    "url": "https://cdn.frfcoach.ro/images/user/Romanian_Football_Federation_logo_2019.svg.png"
+  },
+  "public/competition-logos/rou3-groups.png": {
+    "file_sha256": "637748990fc8f83d91445fc0e2312d0195f354fd4a9df2393378f0122eaf7e4d",
+    "name": "ROU.3.1 ROU.3.2 ROU.3.3 ROU.3.4 ROU.3.5 ROU.3.6 ROU.3.7 ROU.3.8",
+    "page": "Romanian Liga III Seria III 2025-2026 Schedule | TheSportsDB (https://www.thesportsdb.com/season/5823-romanian-liga-iii-seria-iii/2025-2026)",
+    "preview_sha256": "3028ad5e80b65da1afd7dde3ef6d3f4c0bc3fd2a27926b2e4564d3130b5e70b2",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/8ayz881770566020.png"
+  },
+  "public/competition-logos/rsa_premiership.png": {
+    "file_sha256": "6d476ced066f3ee9cbe5e337362f94ee92395c1cc6ad4f5bba200550b3caf333",
+    "name": "rsa_premiership",
+    "page": "South African Premier Soccer League 2024-2025 season schedual - TheSportsDB.com (https://www.thesportsdb.com/season/4802-South-African-Premier-Soccer-League/2024-2025)",
+    "preview_sha256": "114e0d1b747486d2ba8523db429e2a4c42e261262a5eee3f4f0536db18b83a7b",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badgearchive/o23lv91726244958.png"
+  },
+  "public/competition-logos/rus-cup.png": {
+    "file_sha256": "cc1878e344a830cda6d28a84b9f75ee9cbeedee4b61e63cd9a61c9d13a13250d",
+    "name": "RUS.Cup",
+    "page": "Московское «Динамо» обыграло «Ахмат» в матче FONBET Кубка России - Российский футбольный союз (https://rfs.ru/news/224942)",
+    "preview_sha256": "abe1d0331081447ef00a6f6ca6b4bdd97fca4e3d5013d6393bdd3f00c3996a92",
+    "type": "cup",
+    "url": "https://www.rfs.ru/s3wl/websiterfs/news/224942/6a993a9d80407_1600x900.png"
+  },
+  "public/competition-logos/rus-supercup.png": {
+    "file_sha256": "a7376e62a6bfb23165798b40a20c26341abb647ec7434644caaa8110a2ad0cbd",
+    "name": "RUS.Supercup",
+    "page": "Айдентика и матчевая графика для OLIMPBET Суперкубка России по футболу 2022 — Special'One (https://specialone.ru/projects/supercup-identity-match-graphics)",
+    "preview_sha256": "27b9c5171029a851b03ad969733aa499c38b5bf955a936bb31a1288345c81cce",
+    "type": "cup",
+    "url": "https://s3.specialone.ru/specialone-site/projects-media/supercup-identity-match-graphics-02.webp"
+  },
+  "public/competition-logos/rus3-groups.png": {
+    "file_sha256": "70ae3f824b21135bfb11dd4c0520376dbf600d7e252fcd49d8ecee4318f2431f",
+    "name": "RUS.3.gold RUS.3.silver",
+    "page": "Russia FNL 2 Division A Gold Group 2025-2026 Schedule | TheSportsDB (https://www.thesportsdb.com/season/5492-russia-fnl-2-division-a-gold-group/2025-2026)",
+    "preview_sha256": "d869673d89cf6e59a5b5bc6dfa153b8773f72f0b01fcc95cd20ae6ff6b4904bc",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/7ff8zp1721950164.png"
+  },
+  "public/competition-logos/rus4-groups.png": {
+    "file_sha256": "cf76572a2002351f5f87e6df047a9bf7c9e6d2c02f0232583c97306d2ba74807",
+    "name": "RUS.4.1 RUS.4.2 RUS.4.3 RUS.4.4",
+    "page": "Вторая лига России по футболу 2025 (дивизион «Б») — история, участники и победители, рекорды (https://ru.ruwiki.ru/wiki/%D0%92%D1%82%D0%BE%D1%80%D0%B0%D1%8F_%D0%BB%D0%B8%D0%B3%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%BF%D0%BE_%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83_2025_%28%D0%B4%D0%B8%D0%B2%D0%B8%D0%B7%D0%B8%D0%BE%D0%BD_%C2%AB%D0%91%C2%BB%29)",
+    "preview_sha256": "32689ece05ac12865d739126ef2e19596850b06cec28f2e9f82cd57f70e888bf",
+    "type": "league",
+    "url": "https://cdn.ruwiki.ru/ruwiki/files/thumb/f/f3/Russian_Second_League_Division_B_Logo.svg/1200px-Russian_Second_League_Division_B_Logo.svg.png"
+  },
+  "public/competition-logos/sco-challengecup.png": {
+    "file_sha256": "bf2f84c570f02c5a60f25d390d30c7cf467a02e4f2176937ca381579401828fe",
+    "name": "SCO.ChallengeCup",
+    "page": "KDM Evolution Trophy league phase opponents announced - Dundee Football Club - Official Website (https://dundeefc.co.uk/news/kdm-evolution-trophy-league-phase-opponents-announced/)",
+    "preview_sha256": "868bc3cefef1dfa3c31a6aef6808808a3ba7947d3d68bf55d1286b5190741ccf",
+    "type": "cup",
+    "url": "https://d3g6oc0sv9dsl4.cloudfront.net/2025/07/17132843/kdmwebsite.png"
+  },
+  "public/competition-logos/sdn_t1.png": {
+    "file_sha256": "62845204c0b342ff9808c7184119dfec956f5a7ddead5bc16749732401ce9553",
+    "name": "sdn_t1",
+    "page": "Sudani Premier League - Free API - TheSportsDB.com (https://www.thesportsdb.com/league/5255-sudani-premier-league)",
+    "preview_sha256": "9cce4fd026c16120d190ccfe3f3d72e2ba068a20677cce93333fff5f877b02a5",
+    "type": "league",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/2zphid1768295639.png"
+  },
+  "public/competition-logos/sen_t1-fa.png": {
+    "file_sha256": "36bfa94329cb40d950eaba34b30342f1fd3b169ef30845aeb62dd5a80cbc5bca",
+    "name": "sen_t1",
+    "page": "Senegal Ligue 1 2025-2026 Schedule | TheSportsDB (https://www.thesportsdb.com/season/4754-senegal-ligue-1/2025-2026)",
+    "preview_sha256": "49749df5b8f8f6cba7fd3840078c028d4a69efcfc425bd418bf458de957e916a",
+    "type": "organizer",
+    "url": "https://r2.thesportsdb.com/images/media/league/badge/r2m5o11583947531.png"
+  },
+  "public/competition-logos/smr-cup.png": {
+    "file_sha256": "e7fc0473ec1ca24fee67e8e75a3296e85116ce54a08c30263c9d695dc7da2f6e",
+    "name": "SMR.Cup",
+    "page": "All-New San Marino Football Logos Revealed - Footy Headlines (https://www.footyheadlines.com/2021/02/all-new-san-marino-football-logos.html)",
+    "preview_sha256": "aa09a854c7e176498fc6257ba56a4491992ec784c09b0f2e2fd5e04adfa192e8",
+    "type": "cup",
+    "url": "https://1.bp.blogspot.com/-tAkUGvacqGY/YB6Y5UevyII/AAAAAAAC30A/mLgQjC3S2D08w1469F14eZzmbalxWr1HwCNcBGAsYHQ/s435/san.marino-new-logo%2B%25281%2529.jpg"
+  },
+  "public/competition-logos/smr-fa.png": {
+    "file_sha256": "a3915478f788afc3bb0ef7c2e74d36d62bcad938d0b21f803a83d5b591a6c0cc",
+    "name": "SMR.Supercup",
+    "page": "Nuovo logo per la Federcalcio di San Marino (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/nuovo-logo-per-la-federcalcio-di-san-marino-a200825)",
+    "preview_sha256": "88c889721e2a80f9d1abc3b61f71303637a7b95f7a89bc060900a147b4b8cf1f",
+    "type": "organizer",
+    "url": "https://www.sanmarinortv.sm/media/cache/fe_article_detail_full_big/uploads/img/photo/60/601d70601db68769895533.jpg"
+  },
+  "public/competition-logos/sw0-organizer.png": {
+    "file_sha256": "0306868741c388f6bd0542fc7ea8b9c2f30bdebd46a2036c7fbaf9bb428862b1",
+    "name": "SWE.4.norra%20g%C3%B6taland SWE.4.norra%20svealand SWE.4.norrland SWE.4.s%C3%B6dra%20g%C3%B6taland SWE.4.s%C3%B6dra%20svealand SWE.4.v%C3%A4stra%20g%C3%B6taland SWE.5.mellersta%20g%C3%B6taland SWE.5.mellersta%20norrland SWE.5.mellersta%20svealand SWE.5.nord%C3%B6stra%20g%C3%B6taland SWE.5.nordv%C3%A4stra%20g%C3%B6taland SWE.5.norra%20norrland SWE.5.norra%20svealand SWE.5.s%C3%B6dra%20g%C3%B6taland SWE.5.s%C3%B6dra%20norrland SWE.5.s%C3%B6dra%20svealand SWE.5.syd%C3%B6stra%20g%C3%B6taland SWE.5.sydv%C3%A4stra%20g%C3%B6taland",
+    "page": "Svenska Fotbollförbundet | Kontakt (https://www.mynewsdesk.com/se/svenska_fotbollforbundet/contact_people)",
+    "preview_sha256": "32690dbe291ea32aa230e90f34a836fca969d4eb8759963c3188d7b4abde128c",
+    "type": "organizer",
+    "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit%2Cdpr_auto%2Cf_auto%2Cq_auto%3Agood%2Cw_600/xy6jgmwzluh35zny3jbs"
+  },
+  "public/competition-logos/swe-cup.png": {
+    "file_sha256": "16b20a8a27a255283e5bd351acbabcafe3ffbac34d954aaaf60623c7b3b9f690",
+    "name": "SWE.Cup",
+    "page": "Resultados Copa Suecia hoy - Resultados de Fútbol (https://www.resultados-futbol.com/copa_suecia2025/grupo0/minutoaminuto)",
+    "preview_sha256": "8ed7c9e837c0d401a1230afdc64601540ba087907468a5d48e664ff2b1483ed5",
+    "type": "cup",
+    "url": "https://cdn.resfu.com/media/img/league_logos/copa-sueca.png"
+  },
+  "public/competition-logos/tan_t1.png": {
+    "file_sha256": "bb836483a72a2778db8b72229bf4a0963d6fec1fd72f347d9a603626df14121d",
+    "name": "tan_t1",
+    "page": "Download NBC Premier League (Tanzania) logos and badges in SVG and PNG (https://www.footylogos.com/competition/nbc-premier-league)",
+    "preview_sha256": "d4e50efaa7be8ef160ecdd04ba4f8915b10f6d1dee30dabee161047e290bd725",
+    "type": "league",
+    "url": "https://assets.footylogos.com/previews/nbc-premier-league-logo-footylogos-1200.webp"
+  },
+  "public/competition-logos/trfa2-organizer.png": {
+    "file_sha256": "65b253c53b0e2766173b54e5112dc3a7d0e53f8eede92c6e08bd280d021fc46e",
+    "name": "TUR.5.1 TUR.5.10 TUR.5.11 TUR.5.12 TUR.5.2 TUR.5.3 TUR.5.4 TUR.5.5 TUR.5.6 TUR.5.7 TUR.5.8 TUR.5.9",
+    "page": "Turkish Football Federation Logo Vector File Free Download | Logowik (https://logowik.com/turkish-football-federation-vector-logo-7895.html)",
+    "preview_sha256": "767d68bef50155dde61603ccc2805845ba3d8d912f63bc9d523150352d8018ad",
+    "type": "organizer",
+    "url": "https://logowik.com/content/uploads/images/turkish-football-federation2956.jpg"
+  },
+  "public/competition-logos/tun_t1-fa.png": {
+    "file_sha256": "ef887891cba348aa4d6cae77fe1c410092fbb0acc6c370d5c14dd97d4a0384e4",
+    "name": "tun_t1",
+    "page": "Ligue 1 - Pro - J12 : L'Espérance de Tunis bat l'US Ben Guerdane | Revue de Sport (https://news.gnet.tn/archives/revue-de-sport/ligue-1-pro-j12-l-esperance-de-tunis-bat-l-us-ben-guerdane/id-menu-323.html)",
+    "preview_sha256": "371a1ecce3bcb36b4c196f280c36420a8723942793fb191fd66c7c2ec1631697",
+    "type": "organizer",
+    "url": "https://www.gnet.tn/images/stories/rsport/201812/lnfp.jpg"
+  },
+  "public/competition-logos/tur-cup.png": {
+    "file_sha256": "becd16373fdb209f4fb4f727e7a514487fa600ab10151c5ad7adbc8e11d67b9d",
+    "name": "TUR.Cup",
+    "page": "Ziraat Türkiye Kupası Logo PNG Vector (AI) Free Download (https://seeklogo.com/vector-logo/369948/ziraat-turkiye-kupasi)",
+    "preview_sha256": "424edffafe56f0f7d7dab48c774626a832d0b461969cf8701d59635e19a4c239",
+    "type": "cup",
+    "url": "https://images.seeklogo.com/logo-png/36/1/ziraat-turkiye-kupasi-logo-png_seeklogo-369948.png"
+  },
+  "public/competition-logos/tur-supercup.png": {
+    "file_sha256": "0e900b8769fad82c435f52acddcae51e559da297277ff89bc8c37cb2493a8165",
+    "name": "TUR.Supercup",
+    "page": "TFF Logo Kullanımları - Lig Logoları TFF (https://www.tff.org/Default.aspx?pageId=1314)",
+    "preview_sha256": "e824f4f9b234c13b95ac6e7a9b4ae2f80f6f89783ae40d2aa65fa6b750409312",
+    "type": "cup",
+    "url": "https://www.tff.org/Resources/TFF/Images/Kupalar/SuperKupa/2026/turkcell-super-kupa-2026-dikey.jpg"
+  },
+  "public/competition-logos/tur3-groups.png": {
+    "file_sha256": "7e8caa4a06d7b9cfe897a8977e1d431726f652f2150382d6d5381b61238c6649",
+    "name": "TUR.3.red TUR.3.white",
+    "page": "Tff 2. Lig Maçları Hangi Kanalda, Saat Kaçta? - Spor Ekranı (https://www.sporekrani.com/home/league/tff-2.-lig)",
+    "preview_sha256": "c2b3049c1b30829efc319417ad11e341e105b298a700034b7e1efab10ab2964c",
+    "type": "league",
+    "url": "https://img.yayinekrani.com/leagues/iLm7GE3LBBJRPlaDMzbldVBy8WVhSzR7v3se7hTy.png"
+  },
+  "public/competition-logos/tur4-groups.png": {
+    "file_sha256": "c61f026ded74853e1394e850ca1a7b59ffd02d09abd00057c7b4f3b1ac623d09",
+    "name": "TUR.4.1 TUR.4.2 TUR.4.3 TUR.4.4",
+    "page": "Nesine 3. Lig (@tff3lig_resmi) on X (https://x.com/tff3lig_resmi)",
+    "preview_sha256": "8a8ef0a2fbeaf3bf4081c27a2d32a1dea14d8e6760f0ab2d183c4cf146570aff",
+    "type": "league",
+    "url": "https://pbs.twimg.com/profile_images/2024087048991465472/k3f0JxUO_400x400.jpg"
+  },
+  "public/competition-logos/uae_t1-fa.png": {
+    "file_sha256": "47944322da0229411faa38f44eff5c5f6c939391aa6725335a7e0a7b9afa3725",
+    "name": "uae_t1",
+    "page": "رابطة المحترفين تبحث خطط موسم 2026 2027 | صحيفة الخليج (https://www.alkhaleej.ae/2026-04-03/%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%AE%D8%B7%D8%B7-%D9%85%D9%88%D8%B3%D9%85-2026-2027-6388066/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%85%D8%AD%D9%84%D9%8A/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9)",
+    "preview_sha256": "170766fc2e194adaf814d5329cf440b765e805807fad36977b13b90ae14aa6df",
+    "type": "organizer",
+    "url": "https://www.alkhaleej.ae/uploads/imported_images/2026-04/7806152.jpeg"
+  },
+  "public/competition-logos/ukr3-groups.png": {
+    "file_sha256": "dfc8c1921b750c940d8e0890ec0dbceeac39b39dca2b1de50e6e75e3520eeba3",
+    "name": "UKR.3.a UKR.3.b",
+    "page": "Рішення Центральної ради ПФЛ щодо матчу плейоф за участю Чернігова і Руха-2 ⚽ Професіональна футбольна ліга України (https://pfl.ua/news/1183)",
+    "preview_sha256": "b8b91a823d186505c3af081a2285b047758ae1b9221958b13467b6ca66344f2f",
+    "type": "league",
+    "url": "https://pfl.ua/upload/news/2025/682df761f1aa1_Logo_lion_2LEAGE_GREEN.jpg"
+  },
+  "public/competition-logos/usl_1.png": {
+    "file_sha256": "1e59a55369cf41ba10a9352946b391b45a02a2bb0cbf37acbe7cd0bae96a2ca7",
+    "name": "usl_1",
+    "page": "USL League One Stats, 2026-27 Season - ESPN (https://www.espn.com/soccer/stats/_/league/usa.usl.l1)",
+    "preview_sha256": "0a4261242241642abeee42744fa28d55e45756732e7ba68dbf9b7cf981fb196b",
+    "type": "league",
+    "url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2452.png"
+  },
+  "public/competition-logos/usl_c.png": {
+    "file_sha256": "ed9a38471d1420371755298b24d6e6fc01472c487a12fd40bd484d117fb77930",
+    "name": "usl_c",
+    "page": "2025 USL Championship Standings & Table | FOX Sports (https://www.foxsports.com/soccer/usl-championship/standings)",
+    "preview_sha256": "aa00dc434fced3fba76f5ffc9b9905142fb5dc8e14bed76b44a19e7a2c0583a7",
+    "type": "league",
+    "url": "https://b.fssta.com/uploads/application/soccer/competition-logos/USLChampionship.png"
+  },
+  "public/competition-logos/zam_t1.png": {
+    "file_sha256": "fff101d7f0c65b57acd56d5b3780797ef03644eee61f7321db8733fb917ee494",
+    "name": "zam_t1",
+    "page": "Zambian Premier League (@zambia_zpl) on X (https://x.com/zambia_zpl)",
+    "preview_sha256": "90b34aea2307f0bead2ffce219845499246169aac66ca377c13d123c68b3341e",
+    "type": "league",
+    "url": "https://pbs.twimg.com/media/G7GE6GtbEAAXwiF.jpg"
+  },
+  "research/db150/logos/new/01e4a02fefef38ef956d.png": {
+    "file_sha256": "0dab2c5932677b847643770ba1dff092ebd3f0152fa4d8eacdc76d79fed1e20a",
+    "id": "01e4a02fefef38ef956d",
+    "name": "Mrągowia Mrągowo",
+    "page": "MKS Mrągowia Mrągowo Logo PNG Vector (EPS) Free Download (https://seeklogo.com/vector-logo/197729/mks-mragowia-mragowo)",
+    "preview_sha256": "da664118dd21e6e5ba3944209de8ea385a0926701459227c8e207dc99460de8c",
+    "type": "club",
+    "url": "https://images.seeklogo.com/logo-png/19/1/mks-mragowia-mragowo-logo-png_seeklogo-197729.png"
+  },
+  "research/db150/logos/new/051f5fedc2fb41dde8df.png": {
+    "file_sha256": "a23e25624f7523182541118a07e3be4afc14f9587e6ac9ae5ef0676927a4adfa",
+    "id": "051f5fedc2fb41dde8df",
+    "name": "AS FAR",
+    "page": "Accueil (https://as-far.ma/fr)",
+    "preview_sha256": "b34b488603e79401a161d1d1a3584d0cab048ac7f6e831c0c5a44286258f4d9b",
+    "type": "club",
+    "url": "https://as-far.ma/storage/uploads/images_equipe/yJpdiI6ImppUmljS0l5ZTlUOHNTNnJEakpYWGc9PSIsInZhbHV.png"
+  },
+  "research/db150/logos/new/0abfb95829aa58a865c7.png": {
+    "file_sha256": "73a6f31e67b30530747e4bc58a45648c503800a16e583b41cee03eda6712fdb7",
+    "id": "0abfb95829aa58a865c7",
+    "name": "Warri Wolves FC",
+    "page": "Warri Wolves FC Logo PNG & SVG Download | FootyLogos (https://www.footylogos.com/logos/warri-wolves-fc)",
+    "preview_sha256": "96527af049abcfbbdb2b545e4a0b2b462497a299222a882a4ff7828b8232ae69",
+    "type": "club",
+    "url": "https://www.footylogos.com/downloads/logo/warri-wolves-fc-logo-footylogos.png"
+  },
+  "research/db150/logos/new/0b1a16a2f3f38e41bc7d.png": {
+    "file_sha256": "8caa56e62bcfa328ee0f06e78f9a7bf4003f5af18585ae1a1f3ef20eb402d6fb",
+    "id": "0b1a16a2f3f38e41bc7d",
+    "name": "Club Africain",
+    "page": "CLUB AFRICAIN (https://www.futbox.com/en/club-africain-tunis)",
+    "preview_sha256": "7e9dc3e41f94f309df28ca7250ca759e91f7c58ea3c483a367f17271b2106b3d",
+    "type": "club",
+    "url": "https://www.futbox.com/img/v1/190/b4f/92a/2a1/3881570292bde0dbe7b3_zoom.png"
+  },
+  "research/db150/logos/new/0b99cb09d40460c7efc5.png": {
+    "file_sha256": "88307713a1e86869e1b353aa9acffdaebaaa214c0ac4fc49f4bae9cf05e44d08",
+    "id": "0b99cb09d40460c7efc5",
+    "name": "Raja Casablanca",
+    "page": "Free High-Quality logo raja for Creative Design (https://seekvectors.com/post/logo-raja)",
+    "preview_sha256": "848f83718522e0af80471e66dff7e8d876c303f4e8dcd185d61f461009a65310",
+    "type": "club",
+    "url": "https://seekvectors.com/storage/images/logo-raja-01.jpg"
+  },
+  "research/db150/logos/new/0ffb0702749700e8c737.png": {
+    "file_sha256": "c03254baa24888e0c2ee8202164f2625e5a80dc61d7272cc68a588d16a776bd3",
+    "id": "0ffb0702749700e8c737",
+    "name": "Palmeiras",
+    "page": "Palmeiras U20 2026 Squad - ESPN (https://www.espn.com/soccer/team/squad/_/id/18514/palmeiras_u20)",
+    "preview_sha256": "0c5c1f4430fb352360098f8a7e6efdaa0367ebe04c9940597a7ed0cfd301566f",
+    "type": "club",
+    "url": "https://a.espncdn.com/i/teamlogos/soccer/500/18514.png"
+  },
+  "research/db150/logos/new/12237ccf4d05a874e7f5.png": {
+    "file_sha256": "bd9cc1eec6f3a43461cf246a6c63478a8e04416cabd1bb98803a04ddd5595bfc",
+    "id": "12237ccf4d05a874e7f5",
+    "name": "Rangers International FC (Enugu)",
+    "page": "Nigerian NPFL 2024-2025 season Rangers International schedual - TheSportsDB.com (https://www.thesportsdb.com/season/4827-Nigerian-NPFL/2024-2025%26t%3D139911-Rangers-International)",
+    "preview_sha256": "1ea7dada116ed0ba0324a14c30d8ba5be057318335e35aa189c133f09d4e3642",
+    "type": "club",
+    "url": "https://r2.thesportsdb.com/images/media/team/badge/j6uqt31720154917.png"
+  },
+  "research/db150/logos/new/13a900fcce4940745e54.png": {
+    "file_sha256": "b666aaaa0b2b3512efff817decdf77c07aa741bff52819053216bca7b1024129",
+    "id": "13a900fcce4940745e54",
+    "name": "Amazonas (AM)",
+    "page": "Amazonas Scores, Stats and Highlights - ESPN (https://www.espn.com/soccer/team/_/id/21888/amazonas)",
+    "preview_sha256": "11faa22117402a5a133d0e5d98f5f72e3b9eb9f0f198bea01007ca28f6254561",
+    "type": "club",
+    "url": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F21888.png"
+  },
+  "research/db150/logos/new/16fe9d8a04228c5d6c39.png": {
+    "file_sha256": "88cf97bb5dfcda21b8d131ed2074010544d0386f5844a9e19d40a38232245253",
+    "id": "16fe9d8a04228c5d6c39",
+    "name": "Aswan",
+    "page": "Client Challenge (https://www.besoccer.com/team/aswan-fc)",
+    "preview_sha256": "d8634324b5dea2941ec409951c84cf502421dcc188360638a3bc9ea02c09295a",
+    "type": "club",
+    "url": "https://cdn.resfu.com/img_data/equipos/15329.png"
+  },
+  "research/db150/logos/new/1c1fe64663abcd35e40c.png": {
+    "file_sha256": "7b659cd0e35681a1cd86309353385f8757440c5246003146f4b746e27bfa70e9",
+    "id": "1c1fe64663abcd35e40c",
+    "name": "Al Hilal SC",
+    "page": "Al-Hilal-Sudan hosted at ImgBB — ImgBB (https://ibb.co/BKvLfvJr)",
+    "preview_sha256": "100522ce7b0f8bd1c1533a748aa71390bd2c934b47cc7295c3ac2aab8d6a7209",
+    "type": "club",
+    "url": "https://i.ibb.co/mFdJRdKX/Al-Hilal-Sudan.png"
+  },
+  "research/db150/logos/new/1ed8d9db7a32c65e5a9e.png": {
+    "file_sha256": "2f32d699792cacfe9187b41827bf16dc84463c48563ce5a92810e5ea866b6f07",
+    "id": "1ed8d9db7a32c65e5a9e",
+    "name": "Simba SC",
+    "page": "Simba SC logo PNG & SVG download | FootyLogos (https://www.footylogos.com/logos/simba-sc)",
+    "preview_sha256": "9f2d0d40989e889de679852d0c7bc002231ea6e0ef98da5dd84d4722d4697cfa",
+    "type": "club",
+    "url": "https://pub-3bd35431294c47068cbf31a95d572166.r2.dev/logos/simba-sc-logo-footylogos.png"
+  },
+  "research/db150/logos/new/293fba098d7229ac07c2.png": {
+    "file_sha256": "7834712408e2b6eac84ba85002b194b3d2c954728a30a9cea53d913617858ab4",
+    "id": "293fba098d7229ac07c2",
+    "name": "AKS Strzegom",
+    "page": "Strzegom Logo PNG Vectors Free Download (https://seeklogo.com/free-vector-logos/strzegom)",
+    "preview_sha256": "87afc42b4d4c7afa1991deb2f975676cae71f825eb7d5455737458c2e588e7c5",
+    "type": "club",
+    "url": "https://images.seeklogo.com/logo-png/50/1/aks-strzegom-logo-png_seeklogo-509841.png"
+  },
+  "research/db150/logos/new/2bc4ac6920c39f9b3642.png": {
+    "file_sha256": "2d8d7529f672942ccc1204711d2214e600f51e62d4f18b8216f1e216e96e0ba8",
+    "id": "2bc4ac6920c39f9b3642",
+    "name": "TP Mazembe (Lubumbashi)",
+    "page": "TP Mazembe (@TPMazembe) on X (https://x.com/TPMazembe/status/1979038147603292386)",
+    "preview_sha256": "0a8b581c14ddb7bd3823e658069c47f6413f065842de830e44001c2f2da4f9be",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/934524370797678592/SmnsnqZa.jpg"
+  },
+  "research/db150/logos/new/2caea6e15e2f979f0c67.png": {
+    "file_sha256": "ca37e25dc46a69748612714c58358142cf9f1bf286fac7d80ff67b1b72c979da",
+    "id": "2caea6e15e2f979f0c67",
+    "name": "Baynounah SC",
+    "page": "Home | Baynounah Sports Club (https://www.baynounahsc.ae/)",
+    "preview_sha256": "7e3b637dcf04d9730c819c7cf2816c3bdc5798cf5e5cc70d45a3c6505d2ad6ba",
+    "type": "club",
+    "url": "https://www.baynounahsc.ae/favicon.ico"
+  },
+  "research/db150/logos/new/2f4f19dfa89d6eab3ad0.png": {
+    "file_sha256": "8cb271e08ef6f724feb0727f5630378bf80b97c589bc024ce7a6bbc4d228b9d2",
+    "id": "2f4f19dfa89d6eab3ad0",
+    "name": "Red Arrows (Lusaka)",
+    "page": "Zambia Super League 2022 season Red Arrows schedual schedual banner view - TheSportsDB.com (https://www.thesportsdb.com/season/5211-zambia-super-league/2022%26view%3D3%26t%3D143548)",
+    "preview_sha256": "2bea66362e9ad5bf7dc6d9838d368682d6ed0a255c6db4e61e2315f78f699696",
+    "type": "club",
+    "url": "https://r2.thesportsdb.com/images/media/team/badge/uopu1o1721323610.png"
+  },
+  "research/db150/logos/new/2f85a466be6b1de0b607.png": {
+    "file_sha256": "b56aded1708d531ef5a8f05283e4b563dfbfa1d41129fcb90880d03e7cd8cb6d",
+    "id": "2f85a466be6b1de0b607",
+    "name": "RS Berkane",
+    "page": " (https://en.wikipedia.org/wiki/RS_Berkane)",
+    "preview_sha256": "3aea95454965b49749789036f3bb90ed9bc75668f2ce1dd85a87ae402ed9f347",
+    "type": "club",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/RS_Berkane.png"
+  },
+  "research/db150/logos/new/3005f7d453d03b6c9794.png": {
+    "file_sha256": "adc4e9f11b13a5a2902099da4bb3f418fb017c773679434d592f8528b6387d1b",
+    "id": "3005f7d453d03b6c9794",
+    "name": "AS Vita Club (Kinshasa)",
+    "page": "AS Vita Club Logo PNG Vector (EPS) Free Download (https://seeklogo.com/vector-logo/261873/as-vita-club)",
+    "preview_sha256": "c7a72d7dbe694d1aaf291f506fde26577e39b8d5a0c69dbe1bf1b6f81e9b18fa",
+    "type": "club",
+    "url": "https://images.seeklogo.com/logo-png/26/1/as-vita-club-logo-png_seeklogo-261873.png"
+  },
+  "research/db150/logos/new/30388ef4f9d896377efa.png": {
+    "file_sha256": "37420f541a06121f74aecb1123ea5ba816dfccead28ac2bec72b063db73f88a0",
+    "id": "30388ef4f9d896377efa",
+    "name": "Carolina Core FC",
+    "page": "Carolina Core FC Announces Single-Match Tickets for 2025 Season Are Now on Sale and 2025 Theme Nights - OurSports Central (https://www.oursportscentral.com/services/releases/carolina-core-fc-announces-single-match-tickets-for-2025-season-are-now-on-sale-and-2025-theme-nights/n-6189844)",
+    "preview_sha256": "d59d1f87685c26149b7c766ca6debd949e920dec281bb74ae0165a62bbf222f7",
+    "type": "club",
+    "url": "https://www.oursportscentral.com/graphics/teams/uslsl_carolina_corefc23.png"
+  },
+  "research/db150/logos/new/383716ec26954a48bad1.png": {
+    "file_sha256": "14fd194b6a16bb1c0d67f02a8f518599c99c797b593894379200a5cc7bc28fe2",
+    "id": "383716ec26954a48bad1",
+    "name": "CS Sfaxien",
+    "page": "Club Sportif Sfaxien | Logos, ? logo, Vector logo (https://www.pinterest.com/pin/814588651328979486/)",
+    "preview_sha256": "bbbe28bed3a15c222c5ddbea9281fc95fad2b0acd1f230e65bd32d7fa40c67e4",
+    "type": "club",
+    "url": "https://i.pinimg.com/originals/12/54/07/1254072fcae4c759443532d9ecb55e91.jpg"
+  },
+  "research/db150/logos/new/3e00b610dc1347022bef.png": {
+    "file_sha256": "0566b2f9298a1d9f3bc008f8b174448be36ebd77e0738f3d0eaa5986d23d1533",
+    "id": "3e00b610dc1347022bef",
+    "name": "Inter Miami CF",
+    "page": "Inter Miami CF 2026 Squad - ESPN (UK) (https://www.espn.co.uk/football/team/squad/_/id/20232/usa.inter_miami)",
+    "preview_sha256": "aa9ca713c6bdd9a70f3eb712145981c1024952a6131df53481b678668b865562",
+    "type": "club",
+    "url": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F20232.png"
+  },
+  "research/db150/logos/new/404a5e991dc6aa932adf.png": {
+    "file_sha256": "59319384932c73cfb10d5c559526901de71454965e9366311187783ae87da6e8",
+    "id": "404a5e991dc6aa932adf",
+    "name": "Dakar Sacré-Cœur",
+    "page": "Dakar Sacré-Cœur - Team Profile | TheSportsDB (https://www.thesportsdb.com/team/140124-dakar-sacr%C3%A9-c%C5%93ur)",
+    "preview_sha256": "b85c6e365739ce8e6036b60553ff133b83d091b03f2631a356fe3e8ff3cf8443",
+    "type": "club",
+    "url": "https://r2.thesportsdb.com/images/media/team/badge/0m1jwg1762015240.png"
+  },
+  "research/db150/logos/new/44001f070de20ba97fe1.png": {
+    "file_sha256": "779f05fe8449e87c59b1c37d79b9993542d1938d933fa50af0672f13e261ee7e",
+    "id": "44001f070de20ba97fe1",
+    "name": "ENPPI",
+    "page": "ENPPI SC Logo PNG, SVG (https://football-logos.cc/egypt/enppi/)",
+    "preview_sha256": "5b174a24caa1c15dc6386baa0eed7356a81c9df6d53b6c2cf7de2f4048fd08aa",
+    "type": "club",
+    "url": "https://assets.football-logos.cc/logos/egypt/700x700/enppi.9ca30df0.png"
+  },
+  "research/db150/logos/new/500532becce9d0aaf3f8.png": {
+    "file_sha256": "b43c6cf82adeb259bbbd048f9696ff6e58e5b3bb150454ef1bfbddcff04f76f1",
+    "id": "500532becce9d0aaf3f8",
+    "name": "Espérance de Tunis",
+    "page": "Espérance Sportive de Tunis Vector Logo - FCLOGO (https://fclogo.top/tff/club/Esperance-Sportive-de-Tunis-v2012)",
+    "preview_sha256": "e52799df202fc77fa372b28b806a146e87075e509b29448f45207b693e5d1ebf",
+    "type": "club",
+    "url": "https://assets.fclogo.top/png/Esperance-Sportive-de-Tunis-v2012.png"
+  },
+  "research/db150/logos/new/51f52ff4dd627b3cb7fa.png": {
+    "file_sha256": "c4fa8098da07702ded688861d9d02ef27e1ed354561f909ec77eb9ae5956ad8d",
+    "id": "51f52ff4dd627b3cb7fa",
+    "name": "JS Kabylie",
+    "page": "File:Logo JS Kabylie.svg - Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3ALogo_JS_Kabylie.svg)",
+    "preview_sha256": "c148a374c0adc6d9a22ecc856913d97cb16f2fa52b7a12baf99c2ac9b0902e13",
+    "type": "club",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Logo_JS_Kabylie.svg/3840px-Logo_JS_Kabylie.svg.png"
+  },
+  "research/db150/logos/new/5783a58ec1faa3c23883.png": {
+    "file_sha256": "f434a1a223eb00c7c7bd5e382260e0bcf302568c53612455a1664bddf7832bfe",
+    "id": "5783a58ec1faa3c23883",
+    "name": "Génération Foot",
+    "page": "Génération Foot - Team Profile | TheSportsDB (https://www.thesportsdb.com/team/139286-G%C3%A9n%C3%A9ration-Foot)",
+    "preview_sha256": "1914d4fad9c2a295c37f478352da3bc3a9fc6b6ca5992e781e37cf0038143cb1",
+    "type": "club",
+    "url": "https://r2.thesportsdb.com/images/media/team/badge/i5glvd1720156796.png"
+  },
+  "research/db150/logos/new/63541f085f93ceb9d134.png": {
+    "file_sha256": "17bf86f57c9f3f3ed6d50f5acf3296d0d8fcaf47f73cf907a24533516fc5fac0",
+    "id": "63541f085f93ceb9d134",
+    "name": "Atlanta United",
+    "page": "Atlanta United FC | Explore Georgia (https://exploregeorgia.org/atlanta/sports-racing/sports-teams-organizations/atlanta-united-fc)",
+    "preview_sha256": "9076f60bb30bb42d638ed61c4be9ce4c07199fdfc719507c665d736c73881d3b",
+    "type": "club",
+    "url": "https://www.exploregeorgia.org/sites/default/files/listing_images/profile/44712/7dbb565a24dd88bc233b8a2b0700f371_AtlantaUnited.jpg"
+  },
+  "research/db150/logos/new/63735a6d64ee78768103.png": {
+    "file_sha256": "29d879ba4ce6f33e1a4b3396366a5021750faa5de1cbea8101238c8dd6266cfe",
+    "id": "63735a6d64ee78768103",
+    "name": "Andino Sport Club (La Rioja)",
+    "page": "Deportivo Alto Valle (Olta) vs Andino (La Rioja) – Interior Futbolero (https://interiorfutbolero.com.ar/partido/deportivo-alto-valle-olta-andino-sport-club-2025-10-19/)",
+    "preview_sha256": "37daa5630ef9b3d376f42a2d1ca12726aea13a3c966f25a9e4ee1c4d9d32d1ab",
+    "type": "club",
+    "url": "https://interiorfutbolero.com.ar/wp-content/uploads/2019/02/Andino.png"
+  },
+  "research/db150/logos/new/65d671d8cf4e2f05ffd1.png": {
+    "file_sha256": "9013c6e29ca7d5e4ecda79fe11d0e1e3c8bd37243311994b413d9eafeecd6a5a",
+    "id": "65d671d8cf4e2f05ffd1",
+    "name": "Ellerslie",
+    "page": "Northern Rovers FC (@northernrovers) on X (https://x.com/northernrovers)",
+    "preview_sha256": "eec7be1d5b8e384ee1531b44433c74d591f4cc3f12b1066e3ecc7087b9b80242",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/1374844129046319106/b0yDXh6z.jpg"
+  },
+  "research/db150/logos/new/65dbcfb74d0d24de25c1.png": {
+    "file_sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+    "id": "65dbcfb74d0d24de25c1",
+    "name": "Christchurch United",
+    "page": "Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/)",
+    "preview_sha256": "420735c1123379b1f4023148c9f638ec885e51a30cc4a89d49a9012ffd49d750",
+    "type": "club",
+    "url": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png"
+  },
+  "research/db150/logos/new/700ddc308b7f0829a32a.png": {
+    "file_sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+    "id": "700ddc308b7f0829a32a",
+    "name": "Dunedin City Royals",
+    "page": "Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc)",
+    "preview_sha256": "b0b62718a707314b0c459fa6e325751f93a4f444af059868d4dfeeaed8763225",
+    "type": "club",
+    "url": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000"
+  },
+  "research/db150/logos/new/704a059f4929db8ec8e7.png": {
+    "file_sha256": "04dcc6ead8651c3aaf2ac93f67ee59addd51c8ba94b454e1b62af9419944e143",
+    "id": "704a059f4929db8ec8e7",
+    "name": "USM Alger",
+    "page": "USM Alger - TheSportsDB.com (https://www.thesportsdb.com/team/139096-usm-alger)",
+    "preview_sha256": "1c8963c05c9288e9fc82f96e92db00c5ff9283656d4a44fe4b2b423b614efb8e",
+    "type": "club",
+    "url": "https://www.thesportsdb.com/images/media/team/badge/8tf8my1776275531.png"
+  },
+  "research/db150/logos/new/70f4030d7eb6ccd441a9.png": {
+    "file_sha256": "d59d6fecd8680fc8f22dd8b78891bf36c64596fbe577ff5230970b30d5d37ee7",
+    "id": "70f4030d7eb6ccd441a9",
+    "name": "Al Ahly SC",
+    "page": "About the Tournament | FIFA Club World Cup 2025 | URAWA RED DIAMONDS OFFICIAL WEBSITE (https://www.urawa-reds.co.jp/en/game/special/club_worldcup_2025/about.php)",
+    "preview_sha256": "c5b5fe99ddfd8a606c90cfdde4b1ec7aa7345ab256c180c03f4bc939b2e33ef0",
+    "type": "club",
+    "url": "https://www.urawa-reds.co.jp/game/special/club_worldcup_2025/assets/images/emblem/emb_al_ahly_sc.png"
+  },
+  "research/db150/logos/new/78b4700d82896ea36f36.png": {
+    "file_sha256": "a7b3e087f361ceaf4a88ba0862c3cf985362dc22aef361c3ff14a8ca5b9b42bf",
+    "id": "78b4700d82896ea36f36",
+    "name": "ASEC Mimosas (Abidjan)",
+    "page": "Client Challenge (https://www.besoccer.com/team/Asec)",
+    "preview_sha256": "fcee29f4cfd259735f70fa3527e6781682b215361aa7a4849eea9fca38e2873d",
+    "type": "club",
+    "url": "https://cdn.resfu.com/img_data/equipos/6538.png"
+  },
+  "research/db150/logos/new/7d03336f59291e618be6.png": {
+    "file_sha256": "01ef46d1f386d02f6b6c2c5234ea016cd8e3178a00d8ce6dbcb35bc52aece1ed",
+    "id": "7d03336f59291e618be6",
+    "name": "Auckland City FC",
+    "page": "Auckland City FC: escudo en PNG y SVG | FootyLogos (https://www.footylogos.com/es/logos/auckland-city-fc)",
+    "preview_sha256": "dd17f37531af79a092b993b5f2e796993f0fe763e687a1a2761cae940a0d7827",
+    "type": "club",
+    "url": "https://assets.footylogos.com/previews/auckland-city-fc-logo-footylogos-1200.webp"
+  },
+  "research/db150/logos/new/7de9979dfbd6b9f5f51e.png": {
+    "file_sha256": "5d92f8a7283e6fe00f3bca14d96c844eb200661db40d6f3cc0477501eae57672",
+    "id": "7de9979dfbd6b9f5f51e",
+    "name": "Al Nassr FC",
+    "page": "متجر النصر السعودي (https://store.alnassr.sa/)",
+    "preview_sha256": "f920915ded54398a524b98f3325c6ae7561f7586c63f49609b6740c8120b17fc",
+    "type": "club",
+    "url": "https://media.zid.store/502314bf-8ec9-4016-b379-96b335ef94c9/238abaed-ff15-4721-ae24-75f60ee2d6db.png"
+  },
+  "research/db150/logos/new/80a8b1be3aa4d740f1c9.png": {
+    "file_sha256": "be6a30c4d9347759f6898720612eb4832caddad6a5d993b7df0ed8fed2783ddb",
+    "id": "80a8b1be3aa4d740f1c9",
+    "name": "Mamelodi Sundowns",
+    "page": "FIXTURES (https://www.cafonline.com/caf-champions-league/fixtures/)",
+    "preview_sha256": "1a0a557b5a788e33ed762bf6d4896061b2f00b778052981dd487d73163f6de93",
+    "type": "club",
+    "url": "https://www.cafonline.com/media/fp3cratn/mamelodi-sundowns.png"
+  },
+  "research/db150/logos/new/81f1c4805d37ccd59f8d.png": {
+    "file_sha256": "71725646129e67c8310a9f916215f51045899f14ad790abd0828e816177875d6",
+    "id": "81f1c4805d37ccd59f8d",
+    "name": "Cambridge",
+    "page": "Cambridge Football - Home (https://www.sporty.co.nz/cambridgefc)",
+    "preview_sha256": "8482fe094f84cd133157ae1c962dd029a33a1d7808cb327d83b277a4ce9bcaf0",
+    "type": "club",
+    "url": "https://prodcdn.sporty.co.nz/cms/10081/logo.png?ts=2191101735"
+  },
+  "research/db150/logos/new/89026af147e991f0720f.png": {
+    "file_sha256": "82f091bd497f0161c4bfea87f365b3f38636e452ae4024da4ac380d4658bf96b",
+    "id": "89026af147e991f0720f",
+    "name": "AKS SMS Łódź",
+    "page": "AKS SMS Łódź | GKS Bełchatów (https://gks.net.pl/klub/aks-sms-lodz/)",
+    "preview_sha256": "9c13f332ecae2a1c81b2fe428784e25549df04854de927f3a3e4e0e188516cfe",
+    "type": "club",
+    "url": "https://gks.net.pl/wp-content/uploads/2022/08/aks-sms-lodz-logo.png"
+  },
+  "research/db150/logos/new/8bb7ae2a105b79ad05d5.png": {
+    "file_sha256": "42388e962dc437c8d90dca4c80160bf646afd7e7b33abb9f747954a65807b8a0",
+    "id": "8bb7ae2a105b79ad05d5",
+    "name": "ABC (RN)",
+    "page": "Potiguar 2025 – 6ª Rodada: ABC x Globo – 01/02/2025 – ABC FC (https://abcfc.com.br/futebol/jogos/potiguar-2025-6a-rodada-abc-x-globo-01-02-2025/)",
+    "preview_sha256": "ad47262ac313a94282305da79422d80b58d7091231bda14cf64a182a8be4aeb0",
+    "type": "club",
+    "url": "https://img.abcfc.com.br/uploads/2015/03/escudo-abcfc.png"
+  },
+  "research/db150/logos/new/90a9baa43008756c96a2.png": {
+    "file_sha256": "0e970ad41fb8591aec0f380a01b23e1c8676241d03ee277c242fda1bef277493",
+    "id": "90a9baa43008756c96a2",
+    "name": "Kaizer Chiefs",
+    "page": "2025-26 South African Premiership Standings - ESPN (https://www.espn.com/soccer/standings/_/league/rsa.1)",
+    "preview_sha256": "9bacf122af01fe925b5c6a28c963be3a77dfdcd073b3ef528d90b656b64bd0d2",
+    "type": "club",
+    "url": "https://a.espncdn.com/i/teamlogos/soccer/500/7081.png"
+  },
+  "research/db150/logos/new/954344840727f0dffa26.png": {
+    "file_sha256": "655e4641f91b5ad779707c26455b292099d612f3d7ff6dae3d324d84d09cf1d2",
+    "id": "954344840727f0dffa26",
+    "name": "1º de Agosto",
+    "page": "Clube Desportivo Primeiro de Agosto Logo PNG Transparent & SVG Vector - Freebie Supply (https://freebiesupply.com/logos/clube-desportivo-primeiro-de-agosto-logo/)",
+    "preview_sha256": "b69c1d0890b02aa24e4314c561eea080760999bd655d97b8398253477d138e55",
+    "type": "club",
+    "url": "https://cdn.freebiesupply.com/logos/large/2x/clube-desportivo-primeiro-de-agosto-logo-png-transparent.png"
+  },
+  "research/db150/logos/new/965bc7420784619278a6.png": {
+    "file_sha256": "3bbd580f1742357a7f5f6ceb0a4023cf9e9f92d82ae786653b895c6e0b95a753",
+    "id": "965bc7420784619278a6",
+    "name": "Artista Asama",
+    "page": "アルティスタ浅間【公式】 (@artista_asama) on X (https://x.com/artista_asama)",
+    "preview_sha256": "dd2840514df4d880ea68eb233e42b8ca4e1024f093df155cd4d4599f88fa3385",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/972008576070774784/KesOEOK8.jpg"
+  },
+  "research/db150/logos/new/9ae6260d6e80dc7d61aa.png": {
+    "file_sha256": "9e7b068ebd3fb501f784336e68433fea4be4109c026fa648d90d901b447b9c00",
+    "id": "9ae6260d6e80dc7d61aa",
+    "name": "Nkana (Kitwe)",
+    "page": "Zambia Super League 2021 season Nkana schedual - TheSportsDB.com (https://www.thesportsdb.com/season/5211-zambia-super-league/2021%26t%3D140647-nkana)",
+    "preview_sha256": "b90c0e209471527092472e0f7b9f377d854671ebf066a7b714de18316ebb5aa9",
+    "type": "club",
+    "url": "https://r2.thesportsdb.com/images/media/team/badge/aotxhf1721323381.png"
+  },
+  "research/db150/logos/new/9dd45f485f2d8415ff7a.png": {
+    "file_sha256": "49e7852107b35fb40f15fddb6df2e952b605048d70328011590841dd9f8c5af6",
+    "id": "9dd45f485f2d8415ff7a",
+    "name": "Medeama SC",
+    "page": "Medeama Scores, Stats and Highlights - ESPN (https://www.espn.com/soccer/team/_/id/18601/medeama)",
+    "preview_sha256": "52eb3e26cc8a699ef18cba4081e00ba4ca444280bbfb5a23eb389e7f95b88892",
+    "type": "club",
+    "url": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F18601.png"
+  },
+  "research/db150/logos/new/9f3264b34bbd88e6c964.png": {
+    "file_sha256": "a1f105bc2efa600bb8f15cb0e6b003a2ec34f7a514334ed69b0fa67b8df5a0c4",
+    "id": "9f3264b34bbd88e6c964",
+    "name": "Flamengo",
+    "page": "Símbolo do Flamengo: significado e simbologia do emblema - Dicionário de Símbolos (https://www.dicionariodesimbolos.com.br/simbolo-flamengo/)",
+    "preview_sha256": "2eb52b5b1aea7112bb8a8f029fa8843f8c581ccefaa829305d7412308ca51172",
+    "type": "club",
+    "url": "https://static.dicionariodesimbolos.com.br/upload/8f/ec/simbolo-do-flamengo-13_xl.jpeg"
+  },
+  "research/db150/logos/new/a20667e3ab9f33750419.png": {
+    "file_sha256": "d55db622dcf3064877c0fdd42625f73fe65d1d158f38b83d6ca8aae115d74691",
+    "id": "a20667e3ab9f33750419",
+    "name": "ASC Hokkaidō",
+    "page": "【公式】ASC北海道 (@asc_hokkaido) on X (https://x.com/asc_hokkaido)",
+    "preview_sha256": "c02e3b92b5b8160e2126b2545646dd1e5f8b8c6f863316502c1d700bc3219326",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/2017925820552245248/HmhSUbKV.jpg"
+  },
+  "research/db150/logos/new/a425a1ed63510cd21556.png": {
+    "file_sha256": "1b570803f696b13145f1a52bf94a471d72a77145a49591f87ab078bc1a6cf97a",
+    "id": "a425a1ed63510cd21556",
+    "name": "MC Alger",
+    "page": "Maillot de célébration Supercoupe 100% Polyester 🏆قميص احتفالية السوبر الرابعة – mouloudia store (https://mouloudia.store/product/%D9%82%D9%85%D9%8A%D8%B5-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9-maillot-de-celebration-super-coupe/)",
+    "preview_sha256": "bd85281421168f951241780b96d3bf0c2f880dca5dfd583993aefbdd09007815",
+    "type": "club",
+    "url": "https://mouloudia.store/wp-content/uploads/2025/02/cropped-MCA_colored_512px.png"
+  },
+  "research/db150/logos/new/a484b589acaedb75b58a.png": {
+    "file_sha256": "759c8b44c83a722a19751b9be48142c461662382ff6c5374c31bb1056433abdf",
+    "id": "a484b589acaedb75b58a",
+    "name": "Yokohama F. Marinos",
+    "page": "2026 PLAYER / STAFF | TEAM | YOKOHAMA F.MARINOS ENGLISH SITE | 横浜F・マリノス 公式サイト (https://www.f-marinos.com/en/team/)",
+    "preview_sha256": "fad2f9240ee157789ac9e7cf798fe43ec0cc3700ad724d827ad76ea4d290528d",
+    "type": "club",
+    "url": "https://www.f-marinos.com/img/logo_marinos.png"
+  },
+  "research/db150/logos/new/a5e7ae3f2cd22eec95d9.png": {
+    "file_sha256": "047bb285938f86907e24fc042cc7f0b50647c136b313244f413a223a313b8489",
+    "id": "a5e7ae3f2cd22eec95d9",
+    "name": "Al Masry",
+    "page": "Al Masry SC Logo PNG,  Vector (AI, EPS, CDR, PDF, SVG) - iconLogoVector (https://iconlogovector.com/logo/al-masry-sc)",
+    "preview_sha256": "b191882b0875c69b82e222212de118627fbb9b2261db3b90f7f5487e5b3a7a5f",
+    "type": "club",
+    "url": "https://iconlogovector.com/uploads/images/2025/02/lg-679ead929386d-Al-Masry-SC.webp"
+  },
+  "research/db150/logos/new/aa39bd17642d8269f925.png": {
+    "file_sha256": "4a2a9b09aae4e8ce23cb0f26ca767c13bb0ea7c8e6758e070be6e7de52e7df3e",
+    "id": "aa39bd17642d8269f925",
+    "name": "Asante Kotoko FC",
+    "page": "Asante Kotoko Portal | ",
+    "preview_sha256": "0bd2e329a65f37561b6d17713b9b6c3327557d7462a6b521bfd07c0cb7f6ffef",
+    "type": "club",
+    "url": "https://d13iwsa7n36lwf.cloudfront.net/media/users/profile-pictures/asante_kotoko_logo_2.png"
+  },
+  "research/db150/logos/new/aae17fb15d59f2447392.png": {
+    "file_sha256": "07fc45636239ee32d3579f16a5f3f9e717512063369c65f2d063e077e8c3baeb",
+    "id": "aae17fb15d59f2447392",
+    "name": "Al Rams SCC",
+    "page": "Hosn News (https://hosnnews.com/news.php?id=70199)",
+    "preview_sha256": "80376291895d220abe79d19c1387ebb093088f16125fd749934b60ccbd43d495",
+    "type": "club",
+    "url": "https://ajmannews.ae/images/news/i_972861.jpeg"
+  },
+  "research/db150/logos/new/ac3648350d94d960e1fb.png": {
+    "file_sha256": "ae72956e99f6887dd9f8833f7f50436f4a9cea676ccf5e8a9e0a04f2a211387e",
+    "id": "ac3648350d94d960e1fb",
+    "name": "Academia Dragones (TDP)",
+    "page": "Sub Internacional - Página Oficial de la Liga Mexicana del Fútbol Profesional (https://subinternacional.ligamx.net/cancha/club/13010)",
+    "preview_sha256": "d3374f85ff360becdc196e1d7d6e42ad41fa2e784d1a25d01f962947927dc258",
+    "type": "club",
+    "url": "https://cldrsrcs.apilmx.com/v1/docs/archdgtl/AfldDrct/logos/13010/13010.png"
+  },
+  "research/db150/logos/new/ad82db64f91030dba522.png": {
+    "file_sha256": "d34ab9af82e63c72685cbd806718ac71a958b8ef74a4b9ceaf8fbe8335215397",
+    "id": "ad82db64f91030dba522",
+    "name": "Arterivo Wakayama",
+    "page": "アルテリーヴォ和歌山について | 日本 | アルテリーヴォ和歌山 (https://supporter.arterivo.com/about)",
+    "preview_sha256": "b62818f0efbb85b9d0b50103098993a7d1a94cd1c0374e9f7e9eb63d0560529b",
+    "type": "club",
+    "url": "https://static.wixstatic.com/media/4966ae_d1814d924d624b71888da9fe62274c26~mv2.jpg/v1/fit/w_2500%2Ch_1330%2Cal_c/4966ae_d1814d924d624b71888da9fe62274c26~mv2.jpg"
+  },
+  "research/db150/logos/new/adda77503f38dbb04083.png": {
+    "file_sha256": "b6bd594d99f9377baddaccf1c4bb2a1443af79318ddb5e94d3e8d6ab93649da3",
+    "id": "adda77503f38dbb04083",
+    "name": "Académicos UGM (TDP)",
+    "page": "Académicos UGM Norte (@AcademicosUGM) on X (https://x.com/AcademicosUGM)",
+    "preview_sha256": "19ae6fe4ae92d869ba6c35f5f2323a0d65e68b9f6ea11ab7ee52d8a8ed39212e",
+    "type": "club",
+    "url": "https://pbs.twimg.com/profile_images/646701635083767808/VrWQJziH_400x400.jpg"
+  },
+  "research/db150/logos/new/af1fe375697b89b944a2.png": {
+    "file_sha256": "d245bc6271908d6e431a633b472bcd754131da3046f57c3c843ed8da316f9225",
+    "id": "af1fe375697b89b944a2",
+    "name": "Los Angeles FC",
+    "page": "Crest | LAFC (https://www.lafc.com/club/crest)",
+    "preview_sha256": "aa22767f4bcd2b63ad5554617961779a85f2ee1a24ea968ec2cec404d256e7a6",
+    "type": "club",
+    "url": "https://images.mlssoccer.com/image/private/t_keep-aspect-ratio-e-mobile/f_png/mls-lafc-prd/o9rbmy5excliljeun3h1.png"
+  },
+  "research/db150/logos/new/b8ecde5eb117cbb8255a.png": {
+    "file_sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+    "id": "b8ecde5eb117cbb8255a",
+    "name": "Ferrymead Bays",
+    "page": "Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/)",
+    "preview_sha256": "c7ed64c6ce005f768099bcb9df1a22b8ae4698d1d737429e5c5149c1976398e1",
+    "type": "club",
+    "url": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000"
+  },
+  "research/db150/logos/new/bec32d465ed2b0a6aa2a.png": {
+    "file_sha256": "3dcdd6a3202b9c3a6307436259f1e833ede5ce791456e5d8088d44669e7ac7f2",
+    "id": "bec32d465ed2b0a6aa2a",
+    "name": "Austin FC",
+    "page": "Austin FC Resultados, vídeos e estatísticas - ESPN (BR) (https://www.espn.com.br/futebol/time/_/id/20906/austin-fc)",
+    "preview_sha256": "8257fc5dd8da1d96978e7a4bb46695e86d5df3b2355f95ac0e7cdf34ab93e55c",
+    "type": "club",
+    "url": "https://a.espncdn.com/guid/ea2b097a-74d8-3164-b55e-7fd490d63b46/logos/primary_logo_on_black_color.png"
+  },
+  "research/db150/logos/new/cb2a9b987d892b2f9352.png": {
+    "file_sha256": "d1d7e95a1bbe97618f9faa707561c7a1bb1f4fc4231508e410318e89c9581253",
+    "id": "cb2a9b987d892b2f9352",
+    "name": "Wydad AC",
+    "page": "Juventus - Wydad Casablanca | FIFA Club World Cup 2025 USA - Group Stage - Juventus Men's First Team (https://www.juventus.com/en/teams/first-team-men/matchroom/juventus-wydad-casablanca-fifa-club-world-cup-2025-usa-group-stage/)",
+    "preview_sha256": "c0471de7daef69412a888cbc6fedb71a32d96ccc523edd6faea11857d1e09718",
+    "type": "club",
+    "url": "https://www.juventus.com/images/image/private/f_auto/dev/mylp9m08oggkzstrno2u.png"
+  },
+  "research/db150/logos/new/cbe0b220711d3cb4378e.png": {
+    "file_sha256": "1b884c48ba25068d2ccdb68e37d772d53f376b854f0eb1c4f80be27c49f8b977",
+    "id": "cbe0b220711d3cb4378e",
+    "name": "Asuka FC",
+    "page": "2025シーズン 順位表 | ヴィアティン三重公式サイト｜三重県にＪリーグを！！ (https://www.veertien.jp/fc/ranking_2025)",
+    "preview_sha256": "738e0a53975c47a039205c0764f01a5239f39a4e1dc238ada7944d92546de4cc",
+    "type": "club",
+    "url": "https://www.veertien.jp/fc/img/jfl2025/16.png"
+  },
+  "research/db150/logos/new/d1024588b3e83c6b133b.png": {
+    "file_sha256": "93081cefca3814261c2aab5c94a0650543a3681bcb74d667842e183868d2475f",
+    "id": "d1024588b3e83c6b133b",
+    "name": "Al Ansar",
+    "page": "متجر نادي الأنصار (https://alansarksa.com/)",
+    "preview_sha256": "6713042f47b4c49b1553b650adcf553cb6c8cf1c136c88af76de412714fe8d29",
+    "type": "club",
+    "url": "https://cdn.salla.sa/aeEDXX/35fkS6SmJeWZvqnFyoXHicJvGv5VLw5YTvJa8scZ.png"
+  },
+  "research/db150/logos/new/d656919cc005bdd134c7.png": {
+    "file_sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+    "id": "d656919cc005bdd134c7",
+    "name": "Cashmere Technical",
+    "page": "Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1)",
+    "preview_sha256": "0f6c044384728f69182ed1b379903475e13c468fec29a9101ad7c33157dc3a24",
+    "type": "club",
+    "url": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000"
+  },
+  "research/db150/logos/new/dc2cd8b602288dc0e404.png": {
+    "file_sha256": "83051aeb35e577774b740ea61025122fe0695f1199da8fa045c88ceee947bcca",
+    "id": "dc2cd8b602288dc0e404",
+    "name": "Petro de Luanda",
+    "page": "Basquetebol - Petro de Luanda (https://petroatletico.co.ao/basquetebol)",
+    "preview_sha256": "cd7f9dbcc2fb499310edfba381d3172202eb83f87ec041a029dacb7b57b910bd",
+    "type": "club",
+    "url": "https://petroatletico.co.ao/wp-content/uploads/2021/08/PA_bordaAzul-1024x1024.png"
+  },
+  "research/db150/logos/new/e0a3991feaa07032b618.png": {
+    "file_sha256": "1ed3251c0ede96e89ef9c3bd93709a8a43bde06d0d4e38d83fe4d492f90a2000",
+    "id": "e0a3991feaa07032b618",
+    "name": "Pyramids FC",
+    "page": "Pyramids FC (بيراميدز) Logo - SVG/PNG - Free Download (https://football-logos.cc/egypt/pyramids/)",
+    "preview_sha256": "fedc1e69ddf8606bf1dd97d135c38b07e5353b7c4de34e39fcd9a5ae922c2da3",
+    "type": "club",
+    "url": "https://assets.football-logos.cc/logos/egypt/3000x3000/pyramids.09fff0c6.png"
+  },
+  "research/db150/logos/new/e0f984e160ad82a55dae.png": {
+    "file_sha256": "a2f8744ffa8960fd3cd78f1d94d0c37fb9133fe43124a7bec35f1e5b420464d0",
+    "id": "e0f984e160ad82a55dae",
+    "name": "Al Hilal SFC",
+    "page": "الاتحاد السعودي لكرة القدم (https://www.saff.com.sa/championship.php?id=342)",
+    "preview_sha256": "19d4d43900443988a4c250246aa4bc082ec191175f800e0b3196348149737a47",
+    "type": "club",
+    "url": "https://www.saff.com.sa/uploadcenter/saffteamsmall1661266882.png"
+  },
+  "research/db150/logos/new/e6be7245bedc7ae4ef7a.png": {
+    "file_sha256": "b5b809d148379980147948611ca8c7b2c612dcdaa476f93f823f8c4932ceb64e",
+    "id": "e6be7245bedc7ae4ef7a",
+    "name": "Orlando Pirates",
+    "page": "Team - Orlando Pirates FC | Inqaku (https://inqaku.com/team/view?logteam_id=147771&season_id=15254)",
+    "preview_sha256": "eaf4df47746eefcc5f54712c9bb9ea7925e37f556d3f701808b25ebf2a48baa0",
+    "type": "club",
+    "url": "https://s3-eu-west-1.amazonaws.com/inqaku-master/liveclublogos/4256_logo.png"
+  },
+  "research/db150/logos/new/e801f0eaa6158de356a3.png": {
+    "file_sha256": "717328131239a4624a1f789a071b7be955226a575784a042e473d0b62dc22639",
+    "id": "e801f0eaa6158de356a3",
+    "name": "AV Alta FC",
+    "page": "AV ALTA FC Logo PNG, SVG - Free Download (https://football-logos.cc/usa/av-alta/)",
+    "preview_sha256": "36424d4c888ecefae2b63962aeb65b183146ce0926ee76566e515d497f5f2eee",
+    "type": "club",
+    "url": "https://assets.football-logos.cc/logos/usa/1500x1500/av-alta.3db413cd.png"
+  },
+  "research/db150/logos/new/e8857211be2426d921c8.png": {
+    "file_sha256": "6a9ab59459995667e7eadff7601aa27a6dd94c836b1f496166e4d15b1cf69765",
+    "id": "e8857211be2426d921c8",
+    "name": "Zamalek",
+    "page": "ZAMALEK (https://www.futbox.com/pt/zamalek)",
+    "preview_sha256": "61792007e6705d1b01b481b5f33e26191b19c1f44b303b81810df41e71117098",
+    "type": "club",
+    "url": "https://www.futbox.com/img/v1/bf8/a5e/c9a/90c/a654dd56ecdf36f28745_zoom.png"
+  },
+  "research/db150/logos/new/ea933b75fce100270efd.png": {
+    "file_sha256": "53841a4a5f52eece0ac9db890c6059d70f05c5135ad611e53095ad7b7c2abeff",
+    "id": "ea933b75fce100270efd",
+    "name": "Young Africans",
+    "page": "Sports betting homepage :: Sportpesa.com (https://www.sportpesa.com/)",
+    "preview_sha256": "c2e01727cc70367ceb8bf592cde80b7d46bd496ccad19636ae57469344dbef6c",
+    "type": "club",
+    "url": "https://prod-cdn.sportpesa.com/images/8/7/2/5/15278-1-eng-GB/YANGA.png"
+  },
+  "research/db150/logos/new/eedf2ba4e885f04b2448.png": {
+    "file_sha256": "fddf5c6ea1e0116f984729218a86b80302de45eade578fc34f45c2252270571a",
+    "id": "eedf2ba4e885f04b2448",
+    "name": "Urawa Red Diamonds",
+    "page": "AFCチャンピオンズリーグ2023/24 | URAWA RED DIAMONDS OFFICIAL WEBSITE (https://www.urawa-reds.co.jp/game/special/acl2023_24/)",
+    "preview_sha256": "75bd56d3eaf6146b3a2208527b5b1c5acb8896ff0286c2e52db691aa2ff902ae",
+    "type": "club",
+    "url": "https://www.urawa-reds.co.jp/game/special/acl2023_24/assets/images/emblem.png"
+  },
+  "research/db150/logos/new/fa36b9afd38543507d49.png": {
+    "file_sha256": "9a3d411ed55c72abb3ba5d137afaa73897d547b0bcedbb851833bb4417c238b9",
+    "id": "fa36b9afd38543507d49",
+    "name": "Wythenshawe Town",
+    "page": "Wythenshawe Town Team News, Fixtures and Results 2024/2025 | The Pitching In Northern Premier League (https://www.thenpl.co.uk/clubs/wythenshawe-town)",
+    "preview_sha256": "3e7034a538676c5b191179e5980cbad9755c5ee2b3a31b77d148000f25aa66c7",
+    "type": "club",
+    "url": "https://www.thenpl.co.uk/img/teams/wythenshawe_town_fc-6c1bf624-3aca-47d5-90cb-1adefed22141.png?fit=contain&variant=detail"
+  },
+  "research/db150/logos/new/west-ENG-1a71348b9cef4a7c4ace.png": {
+    "file_sha256": "3821941b39f7c5caf6b44f1c4b5f71a2bd1b4a3ac62b4e983705a65789e3b0e6",
+    "id": "west-ENG-1a71348b9cef4a7c4ace",
+    "name": "AFC Liverpool",
+    "page": "Affordable Football | Afc Liverpool | United Kingdom (https://www.afcliverpool.co.uk/)",
+    "preview_sha256": "b8e062b8de660e91f4af09f4035db605768f263a06f08b61fdc81b86a4639d80",
+    "type": "club",
+    "url": "https://static.wixstatic.com/media/4054ab_5ec9bdca8bed4e5a85ba3fc634611ac5~mv2.png"
+  }
+}
