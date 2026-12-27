@@ -10,7 +10,10 @@ from functools import lru_cache
 from pathlib import Path
 from statistics import mean, median
 
-from results import expect, fit, matches
+from results import edition, fit, matches
+from backtest import evaluate
+from earlier import independent
+from evidence import adjudicate, evidence, prior_evidence, continental, domestic_form
 from math import log, tanh
 
 out = Path(__file__).parent
@@ -19,7 +22,7 @@ dbfile = Path('research/db150/FootballSim-1.5.0.sqlite')
 db = sqlite3.connect(f'file:{dbfile}?mode=ro', uri=True)
 db.row_factory = sqlite3.Row
 starts = ['2026-01-01','2026-07-01']
-inputs = [dbfile, out/'results.py', Path('research/db150/revisions.txt')]
+inputs = [out/'earlier.py',out/'first-round.csv',out/'evidence.py',out/'backtest.py',out/'wdl.csv',dbfile, out/'results.py', Path('research/db150/revisions.txt')]
 
 def read(path):
     inputs.append(Path(path))
@@ -49,47 +52,49 @@ for path in ['afc-east/region','afc-west/regional','caf/caf','conmebol/archive',
         if c.get('club_kind') in ('reserve','academy'):
             families[aliases.get(i,i)] = {'kind':c['club_kind']}
 
+choices,separate = adjudicate(db)
+facts,points = evidence(db,read(out/'allocations.json'),read('research/afc-east/region.json'))
+cups = read(out/'continental.json')
+domestic = read(out/'domestic.json')
+form = read(out/'domestic-form.json')
 review = {i for row in db.execute('select candidates from review') for i in row[0].split('|')}
 region = global_ids | dict.fromkeys(r6['uefa'].values(),'UEFA')
+# Historical guests outside R6 use existing identifiers. No additional registration.
+region.update({'9b935e9d66a05e3ade02':'AFC','33894f0a9a4888d1b066':'OFC','ec6ca3cc8846aba293c5':'UEFA'})
 games = matches(region)
-assert Counter(g[0].year for g in games) == {2023:7,2024:5,2025:48}
-# Pure historical holdout, with no modern locks and zero deviations for unseen clubs.
-def holdout(year):
-    train = fit(games,min(d for d,*_ in games if d.year==year),region)
-    test = [(y,expect(train.get(a,0)-train.get(b,0)+h),expect(h))
-            for d,a,b,y,h in games if d.year==year]
-    return dict(n=len(test), mse=mean((y-p)**2 for y,p,_ in test),
-                log_loss=mean(-y*log(p)-(1-y)*log(1-p) for y,p,_ in test),
-                equal_strength_mse=mean((y-base)**2 for y,p,base in test),
-                bias=mean(y-p for y,p,_ in test))
-
-audit = {'holdout':{year:holdout(year) for year in [2024,2025]}}
+assert len(set(edition(g[0]) for g in games))==10
+audit = {'independentEra':independent(),'holdout':evaluate(games,region,r6)}
 live = {}
 report = []
 
 def quant(xs,q):
     return sorted(xs)[int((len(xs)-1)*q)]
 
-def bridge(start, col):
+def bridge(start, col, eligible):
     cutoff = date.fromisoformat(start)
     rng = random.Random(142)
     @lru_cache(None)
     def estimate(draw):
-        z = fit(games, cutoff, region, draw)
+        z = fit(eligible, cutoff, region, draw)
         # Translate the relative signal at opening only. Do not fit to V8 outcomes.
         u = [i for i in z if region[i]=='UEFA' and i not in edited]
+        if not u:
+            return {}
         origin = median(v8[i][col]-z[i] for i in u)
         return {i:origin+x for i,x in z.items() if i in global_ids}
-    point = estimate((2023,2024,2025))
-    samples = [estimate(tuple(sorted(rng.choices([2023,2024,2025],k=3)))) for _ in range(1000)]
-    return point,samples,[estimate(pair) for pair in [(2023,2024),(2023,2025),(2024,2025)]]
+    events = sorted({edition(g[0]) for g in eligible})
+    point = estimate(tuple(events))
+    samples = [estimate(tuple(sorted(rng.choices(events,k=len(events))))) for _ in range(1000)]
+    return point,samples,[estimate(tuple(t for t in events if t!=e)) for e in events]
 
 def build(start,col):
+    cutoff = date.fromisoformat(start)
+    eligible = [g for g in games if 0<(cutoff-g[0]).days<=1826]
     games_by_id = defaultdict(list)
-    for d,a,b,y,h in games:
+    for d,a,b,y,h in eligible:
         for i,j in [(a,b),(b,a)]:
             games_by_id[i].append((d,j))
-    signal, draws, exclusions = bridge(start,col)
+    signal, draws, exclusions = bridge(start,col,eligible)
     pools = defaultdict(list)
     members = defaultdict(list)
     for r in db.execute('select * from membership where start=? order by club_id,competition,subgroup,edition',(start,)):
@@ -118,7 +123,17 @@ def build(start,col):
         step = min(180,max(65,gap)) if gap>0 else fallback
         return round(max(500,centres.get((host,base),top)-(tier-base)*step))
 
-    blocked = review | {r[0] for r in db.execute('select club_id from overlap where start=?',(start,))}
+    blocked = review - separate
+    deduced = prior_evidence(start,facts,points,choices)
+    fixtures = continental(cups,start)
+    performances = domestic_form(form,start)
+    active = {i:(code,r) for code,r in domestic[start].items() for i in r['ids']}
+    for i,(code,field) in active.items():
+        assert any(m['competition']==field['code'] for m in members[i])
+        assert field['sources'] and (field['known']<start if field['known'] else any(m['dated'] for m in members[i]))
+    spread = median((quant(v,.9)-quant(v,.1))/2.563 for v in pools.values()
+                    if len(v)>=10 and Counter(v).most_common(1)[0][1]<len(v)/2)
+    assert 10<spread<180
     # Dated prior-season evidence provides a peer, never a new membership.
     previous = {}
     for r in db.execute("""select club_id,host,ref,competition,known_by from observation join identity using(raw_id)
@@ -134,13 +149,19 @@ def build(start,col):
         if i in v8 and i not in edited and i in families:
             for key in {(r['host'],int(r['tier']),families[i]['kind']) for r in rows if r['baseline'] and r['tier']}:
                 reserve_peers[key].append(v8[i][col])
-    for i in sorted(members.keys() | global_ids.keys() | v8.keys() | previous.keys()):
+    for i in sorted(members.keys() | global_ids.keys() | v8.keys() | previous.keys() | fixtures.keys()):
         rows = members.get(i,[])
+        if (start,i) in choices:
+            rows = [row for row in rows if row['competition']==choices[start,i]]
+            assert rows
         r = min(rows,key=lambda x:(not x['dated'],x['role']!='league',int(x['tier'] or 99)),default=None)
         host = r['host'] if r else owners[aliases[i]]
         role = r['role'] if r else 'legacy-key' if aliases[i]!=i else 'archive'
         tier = int(r['tier']) if r and r['tier'] else None
-        ref = ''
+        ref = known = basis = ''
+        table_games = 0
+        deviation = 0
+        matches = fixtures.get(i,[])
         grade,lo,hi,missing,shift,raw_shift = 'prior-only','','','','',''
         if i in v8:
             value,method,grade = v8[i][col],'locked','approved'
@@ -153,13 +174,47 @@ def build(start,col):
                 ref = previous[i]['ref']
             if i in global_ids and not dated and not ref:
                 host = owners[i]
-            depth = tier if dated or (not ref and i not in global_ids) else 1
+            depth = tier if dated or (not ref and i not in global_ids and not matches) else 1
+            path = role
+            method = 'dated' if dated else 'previous' if ref else 'registry' if i in global_ids else 'continental' if matches else 'staged'
+            if method=='continental':
+                host = owners[i]
+            if i in deduced:
+                observed,known,table_games,deviation,basis = deduced[i]
+                if not dated:
+                    host = observed['host']
+                    depth = int(observed['tier']) if observed['tier'] else None
+                    path = observed['role']
+                    ref = observed['ref']
+                    method = 'evidence'
+                elif not table_games:
+                    basis = known = ''
+                else:
+                    ref = observed['ref']
+            if i in active and not dated:
+                # Use the approved opening field for coverage. Retain a
+                # returning club's own earlier table instead of a promotion bonus.
+                if not table_games:
+                    code,field = active[i]
+                    host,depth = code.split('.')
+                    depth = int(depth)
+                    method,ref,known,basis = 'domestic',code,field['known'],'I3'
             # Special pathways have no invented national tier.
             value = prior(host,depth or 1)
             if not depth:
                 value -= {'feeder':fallback,'parallel':fallback,'state':2*fallback,
-                          'transition':{'jpn_vision23':fallback,'jpn_jfl_cup':3*fallback}.get(r['competition'],0)}.get(role,0)
-            method = 'dated' if dated else 'previous' if ref else 'registry' if i in global_ids else 'staged'
+                          'transition':{'jpn_vision23':fallback,'jpn_jfl_cup':3*fallback}.get(r['competition'] if r else '',0)}.get(path,0)
+            # Domestic and continental competitions are disjoint. Use a
+            # single pooled deviation, with a sample-size penalty for short runs.
+            if i in performances and i in active:
+                assert not table_games
+                table_games,deviation,ref = performances[i]
+                basis = 'I3-form'
+                known = '2025-06-30' if col==0 else '2026-06-30'
+            if table_games:
+                value += round(spread*deviation)
+            if matches:
+                value += round(4*400/log(10)*sum(g[2] for g in matches)/(len(matches)+12))
             if i in signal:
                 # Retain the uncapped sensitivity for independent review.
                 def raw(draw):
@@ -184,10 +239,11 @@ def build(start,col):
         report.append([start,i,regions.get(host,host),host,tier or '',role,r['competition'] if r else '',
                        r['subgroup'] if r else '',family.get('kind',''),family.get('parent',''),
                        method,grade,value,ref,len(matches_i),len(set(j for d,j in matches_i)),
-                       len(set(d.year for d,j in matches_i)),lo,hi,missing,
+                       len(set(edition(d) for d,j in matches_i)),lo,hi,missing,
                        round(sum(.5*2**(-(date.fromisoformat(start)-d).days/730) for d,j in matches_i),3),
-                       max((d.isoformat() for d,j in matches_i),default=''),shift,raw_shift])
-    audit[start] = dict(counts=counts,medianGap=fallback,includingPlayoffs=len(members),
+                       max((d.isoformat() for d,j in matches_i),default=''),shift,raw_shift,basis,known,table_games,
+                       '|'.join(g[1] for g in sorted(matches))])
+    audit[start] = dict(counts=counts,spread=spread,continentalGames=sum(map(len,fixtures.values()))//2,medianGap=fallback,includingPlayoffs=len(members),
                         members=sum(any(r['role'] not in ('pool','playoff') for r in rs) for rs in members.values()))
 
 for col,start in enumerate(starts):
@@ -196,7 +252,7 @@ assert not live.keys() & v8.keys()
 assert global_ids.keys() <= live.keys()
 with (out/'openings.csv').open('w',newline='') as f:
     w = csv.writer(f,lineterminator='\n')
-    w.writerow('start id region host tier role competition group kind parent method confidence estimate priorRef games opponents editions bridgeP05 bridgeP95 disconnectedDraws effectiveGames lastMatch maxEditionShift rawMaxEditionShift'.split())
+    w.writerow('start id region host tier role competition group kind parent method confidence estimate priorRef games opponents editions bridgeP05 bridgeP95 disconnectedDraws effectiveGames lastMatch maxEditionShift rawMaxEditionShift evidence bound tableGames cupRefs'.split())
     w.writerows(report)
 (engine/'eloGlobalV9.json').write_text(json.dumps(live,sort_keys=True,separators=(',',':'))+'\n')
 audit['sha256'] = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}

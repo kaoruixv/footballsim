@@ -1,50 +1,366 @@
 {
   "2026-01-01": {
+    "continentalGames": 194,
     "counts": {
-      "bridge": 22,
-      "dated": 57,
+      "bridge": 28,
+      "continental": 10,
+      "dated": 56,
+      "domestic": 33,
+      "evidence": 2450,
       "locked": 4152,
-      "previous": 192,
-      "registry": 223,
-      "staged": 12274,
-      "withheld": 16
+      "previous": 160,
+      "registry": 147,
+      "staged": 9903
     },
     "includingPlayoffs": 16500,
     "medianGap": 114,
-    "members": 16498
+    "members": 16498,
+    "spread": 72.96137339055794
   },
   "2026-07-01": {
+    "continentalGames": 473,
     "counts": {
-      "bridge": 22,
+      "bridge": 26,
+      "continental": 10,
       "dated": 92,
+      "domestic": 33,
+      "evidence": 4040,
       "locked": 4152,
-      "previous": 155,
-      "registry": 224,
-      "staged": 12051,
-      "withheld": 13
+      "previous": 123,
+      "registry": 149,
+      "staged": 8087
     },
     "includingPlayoffs": 16017,
     "medianGap": 114,
-    "members": 16015
+    "members": 16015,
+    "spread": 67.88919235271166
   },
   "holdout": {
-    "2024": {
-      "bias": 0.16574038542461486,
-      "equal_strength_mse": 0.17589877316111413,
-      "log_loss": 0.6166581368505077,
-      "mse": 0.16230957219300027,
-      "n": 5
+    "CWC2018": {
+      "bias": -0.06846706814993721,
+      "cutoff": "2018-12-15",
+      "equal_strength_mse": 0.18034889563280282,
+      "log_loss": 0.6546104311927081,
+      "mse": 0.1595022582168267,
+      "n": 7,
+      "training": [
+        "CWC2017"
+      ]
     },
-    "2025": {
-      "bias": 0.10499851516831615,
-      "equal_strength_mse": 0.18229166666666666,
-      "log_loss": 0.6714722575372256,
-      "mse": 0.17156639970429952,
-      "n": 48
+    "CWC2019": {
+      "bias": -0.09611481882347647,
+      "cutoff": "2019-12-11",
+      "equal_strength_mse": 0.1739054062388078,
+      "log_loss": 0.7013334299558023,
+      "mse": 0.1602237012755869,
+      "n": 8,
+      "training": [
+        "CWC2017",
+        "CWC2018"
+      ]
+    },
+    "CWC2020": {
+      "bias": -0.13983846348599985,
+      "cutoff": "2021-02-04",
+      "equal_strength_mse": 0.21547069232663046,
+      "log_loss": 0.6411032059745647,
+      "mse": 0.18853891237234743,
+      "n": 7,
+      "training": [
+        "CWC2017",
+        "CWC2018",
+        "CWC2019"
+      ]
+    },
+    "CWC2021": {
+      "bias": -0.05070471832194116,
+      "cutoff": "2022-02-03",
+      "equal_strength_mse": 0.22835534495875515,
+      "log_loss": 0.6676346001137999,
+      "mse": 0.20644974574771488,
+      "n": 8,
+      "training": [
+        "CWC2017",
+        "CWC2018",
+        "CWC2019",
+        "CWC2020"
+      ]
+    },
+    "CWC2022": {
+      "bias": -0.15681660178070086,
+      "cutoff": "2023-02-01",
+      "equal_strength_mse": 0.21487820330617238,
+      "log_loss": 0.6600450831081831,
+      "mse": 0.19789726318944545,
+      "n": 7,
+      "training": [
+        "CWC2018",
+        "CWC2019",
+        "CWC2020",
+        "CWC2021"
+      ]
+    },
+    "CWC2023": {
+      "bias": -0.06400222313089923,
+      "cutoff": "2023-12-12",
+      "equal_strength_mse": 0.25118497804091616,
+      "log_loss": 0.6064068685385389,
+      "mse": 0.20734560132046895,
+      "n": 7,
+      "training": [
+        "CWC2018",
+        "CWC2019",
+        "CWC2020",
+        "CWC2021",
+        "CWC2022"
+      ]
+    },
+    "CWC2025": {
+      "bias": 0.08873505074967321,
+      "cutoff": "2025-06-14",
+      "equal_strength_mse": 0.1865079365079365,
+      "log_loss": 0.628417495500835,
+      "mse": 0.15488007743336601,
+      "n": 63,
+      "training": [
+        "CWC2020",
+        "CWC2021",
+        "CWC2022",
+        "CWC2023",
+        "ICC2024"
+      ]
+    },
+    "ICC2024": {
+      "bias": 0.12200725026942985,
+      "cutoff": "2024-09-22",
+      "equal_strength_mse": 0.17589877316111413,
+      "log_loss": 0.5732528398112681,
+      "mse": 0.14189947861761973,
+      "n": 5,
+      "training": [
+        "CWC2019",
+        "CWC2020",
+        "CWC2021",
+        "CWC2022",
+        "CWC2023"
+      ]
+    },
+    "ICC2025": {
+      "bias": -0.0568367629150495,
+      "cutoff": "2025-09-14",
+      "equal_strength_mse": 0.20165896925728263,
+      "log_loss": 0.5570983197856296,
+      "mse": 0.1336918784849098,
+      "n": 5,
+      "training": [
+        "CWC2020",
+        "CWC2021",
+        "CWC2022",
+        "CWC2023",
+        "CWC2025",
+        "ICC2024"
+      ]
+    },
+    "R6Control": {
+      "control": 0.1930142899378984,
+      "editions": 2,
+      "model": 0.1600843556178803,
+      "mseDifference95": [
+        -0.11489081790092061,
+        -0.013645020536276357
+      ],
+      "n": 21
+    },
+    "crossConfederation": {
+      "bias": 0.0024753100383377987,
+      "editions": 9,
+      "equal_strength_mse": 0.19356499288972814,
+      "log_loss": 0.6275220212357224,
+      "mse": 0.160228346894623,
+      "mseDifference95": [
+        -0.03953326376659994,
+        -0.02338064810273304
+      ],
+      "n": 104,
+      "reliability": [
+        {
+          "actual": 0.23529411764705882,
+          "n": 17,
+          "predicted": 0.3719548981230577
+        },
+        {
+          "actual": 0.35714285714285715,
+          "n": 28,
+          "predicted": 0.45215697580013753
+        },
+        {
+          "actual": 0.6060606060606061,
+          "n": 33,
+          "predicted": 0.5467963062562131
+        },
+        {
+          "actual": 0.76,
+          "n": 25,
+          "predicted": 0.6402820900164994
+        },
+        {
+          "actual": 1.0,
+          "n": 1,
+          "predicted": 0.7076088086495214
+        }
+      ]
+    },
+    "pooledControl": {
+      "control": 0.16251568322920537,
+      "editions": 9,
+      "model": 0.160228346894623,
+      "mseDifference95": [
+        -0.004590608657668914,
+        0.0003936142629330553
+      ],
+      "n": 104
+    }
+  },
+  "independentEra": {
+    "CWC2011": {
+      "bias": -0.024963227098659446,
+      "cutoff": "2011-12-08",
+      "equal_strength_mse": 0.1895737115716033,
+      "log_loss": 0.6863998934880219,
+      "mse": 0.18418668500615198,
+      "n": 8,
+      "training": [
+        "CWC2010"
+      ]
+    },
+    "CWC2012": {
+      "bias": -0.1226591267966034,
+      "cutoff": "2012-12-06",
+      "equal_strength_mse": 0.2435052223986498,
+      "log_loss": 0.6500580058874111,
+      "mse": 0.22857311155450202,
+      "n": 8,
+      "training": [
+        "CWC2010",
+        "CWC2011"
+      ]
+    },
+    "CWC2013": {
+      "bias": 0.08168524964225007,
+      "cutoff": "2013-12-11",
+      "equal_strength_mse": 0.21277365029155063,
+      "log_loss": 0.6041675227301404,
+      "mse": 0.17477793817103293,
+      "n": 8,
+      "training": [
+        "CWC2010",
+        "CWC2011",
+        "CWC2012"
+      ]
+    },
+    "CWC2014": {
+      "bias": -0.010988233560751362,
+      "cutoff": "2014-12-10",
+      "equal_strength_mse": 0.09426842789290082,
+      "log_loss": 0.6950690553757449,
+      "mse": 0.09456551753105057,
+      "n": 8,
+      "training": [
+        "CWC2010",
+        "CWC2011",
+        "CWC2012",
+        "CWC2013"
+      ]
+    },
+    "CWC2015": {
+      "bias": 0.0773578249093742,
+      "cutoff": "2015-12-10",
+      "equal_strength_mse": 0.23597358901149798,
+      "log_loss": 0.5987318844923843,
+      "mse": 0.20355027648066656,
+      "n": 8,
+      "training": [
+        "CWC2010",
+        "CWC2011",
+        "CWC2012",
+        "CWC2013",
+        "CWC2014"
+      ]
+    },
+    "CWC2016": {
+      "bias": 0.11030569247743166,
+      "cutoff": "2016-12-08",
+      "equal_strength_mse": 0.1654235277314453,
+      "log_loss": 0.5926290423177152,
+      "mse": 0.13792251119225155,
+      "n": 8,
+      "training": [
+        "CWC2011",
+        "CWC2012",
+        "CWC2013",
+        "CWC2014",
+        "CWC2015"
+      ]
+    },
+    "R6Control": {
+      "n": 0
+    },
+    "crossConfederation": {
+      "bias": 0.0020825197346640988,
+      "editions": 6,
+      "equal_strength_mse": 0.19441119427183123,
+      "log_loss": 0.6399222151174393,
+      "mse": 0.17372175184373784,
+      "mseDifference95": [
+        -0.0321942822010193,
+        -0.008939947683913678
+      ],
+      "n": 45,
+      "reliability": [
+        {
+          "actual": 0.0,
+          "n": 1,
+          "predicted": 0.3748558752415607
+        },
+        {
+          "actual": 0.3125,
+          "n": 16,
+          "predicted": 0.44740195894047274
+        },
+        {
+          "actual": 0.6363636363636364,
+          "n": 22,
+          "predicted": 0.5513818443932207
+        },
+        {
+          "actual": 0.75,
+          "n": 6,
+          "predicted": 0.6237664695000227
+        }
+      ]
+    },
+    "pooledControl": {
+      "control": 0.17439207541424112,
+      "editions": 6,
+      "model": 0.17372175184373784,
+      "mseDifference95": [
+        -0.0036822792913528616,
+        0.0022939382726645903
+      ],
+      "n": 45
     }
   },
   "sha256": {
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "712d55ece2a76b620c13c59787718810720fb92b61b72aa9a467c6b9afeac204",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/allocations.json": "8f29862eb041295901d3dcf7ddbece566d3c8d7e9e21952b291ba39647890d2b",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/continental.json": "1b0860831c9cf3b8970655e6cd38cbcf9eb5c91c3d7ee1d4a9a16cca66fcaf96",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/domestic-form.json": "bb1f6acc299fd7626c2d1ef9a7b10e107c273b1ef11d66f66eddcdf21b7fc260",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/domestic.json": "0ca3d606e36645934e97bc3a57f281f10eacc4e8c60de6d71f2f56e4f70851ba",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/earlier.py": "16ad225e8ad1e5b0bccef2c4834e8b7abd3dbb12555783423f7b5bb5fbb2b853",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/evidence.py": "548a0eaca1ca96d851449e8d1676ed159777d65bea3b72039631749766bb12cc",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/first-round.csv": "2a3e78de2e07a01647ffa237b4c8c7d2fa66841cd4d289fa4cb06d486cac9f05",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/wdl.csv": "2d73b0e45f508ef71c1b14050399f70f51b142382c702531aa9b6568c8c42be0",
     "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
     "research/afc-east/region.json": "354549f3d36ed54f86afa115c1b4bb8d435111c0b100d6b4d2bb6c4c07bb80f5",
     "research/afc-west/regional.json": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",

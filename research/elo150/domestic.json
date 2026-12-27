@@ -1,0 +1,199 @@
+{
+  "2026-01-01": {
+    "KSA.1": {
+      "code": "ksa_pro",
+      "ids": [
+        "103d5fc31e74d267e4e7",
+        "1832fc1ad9c53356df9c",
+        "37a05838c5ffa0be6509",
+        "3cd2b03ab3f2eaf8016c",
+        "466ea7dee5aef10f88d6",
+        "49b17cdb594da588cd6c",
+        "57e2aea3f6eab1dd4065",
+        "69f900d432b4e92bc1fa",
+        "794c342ca7e25361b8bb",
+        "7de9979dfbd6b9f5f51e",
+        "889bacbd91030c7c191b",
+        "a34fc5923008ef8b9062",
+        "abad655774b6d824d812",
+        "bd7cd699a440407f47bf",
+        "c768be99c6d82490b50e",
+        "e0f984e160ad82a55dae",
+        "e901e4fe76b820a02b54",
+        "fb3cf23714ab7f99ccba"
+      ],
+      "known": "2025-08-30",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=333&round=0&week=1",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf"
+      ]
+    },
+    "KSA.2": {
+      "code": "ksa_t2",
+      "ids": [
+        "0a4524fb224b1c93f80d",
+        "4ef26944abb7ece13e71",
+        "5400cd1338e3c25ce800",
+        "594012dd1363c6452bb4",
+        "5cc16f087f2e9b566f92",
+        "6fe08034b29f23235642",
+        "8d0aaca9c9664d65a22f",
+        "937f5e8ff99017036962",
+        "949baeb6a8384c6bda1e",
+        "a356dbeede8d0cc3b1ac",
+        "a7c94e2bcf4b2cf0f19a",
+        "c3a35e292cbfda90e046",
+        "c932c0e10cc0c7cc62f7",
+        "d67063eb07fb23ed13ed",
+        "d823c735ce90021d12d3",
+        "ddbea21769659f8c0bf5",
+        "e9e68a3abb0e75b63d04",
+        "fa13deeb0e1c92c47b0a"
+      ],
+      "known": "2025-09-13",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=334&round=0&week=1",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf"
+      ]
+    }
+  },
+  "2026-07-01": {
+    "CHN.1": {
+      "code": "chn_csl",
+      "ids": [
+        "0366ae5c611fdefab3d9",
+        "103fd3227d7bb43c43be",
+        "223acd19b4694296df9b",
+        "379706b2fc33d98bf639",
+        "3c0caab54d9ec047a4cd",
+        "5c73f96ccb320ceba5bf",
+        "96878a13e41f6bf25db6",
+        "a95dbb4a69404487d16c",
+        "ab92d6efba148f323249",
+        "b51a6d41b7a338f0fdaa",
+        "bbdd7600721d217ffd41",
+        "bd5f19baac52e20446da",
+        "c1a28a92efe41b32bbdb",
+        "c88384671e1299242337",
+        "d23395c865b501ba0cf7",
+        "f1ea50eb1d91b3689da6"
+      ],
+      "known": "2026-03-06",
+      "sources": [
+        "https://www.cfl-china.cn/zh/content/announcements/bRVz.html",
+        "https://www.cfl-china.cn/zh/content/news/fVRn.html",
+        "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
+      ]
+    },
+    "CHN.2": {
+      "code": "chn_one",
+      "ids": [
+        "0558f9968f78f1aabba8",
+        "0d1813ad14c13c4174c2",
+        "0de82eea25175403c352",
+        "1d94bee27f421622e993",
+        "23fc5648f1ea67cc7ff6",
+        "6e409c02ff7fd6bd6990",
+        "763007cdae0745634f79",
+        "921c502430ffb76feb33",
+        "9f7ce05c5aba5ed701d1",
+        "be479642ca71518f8bc8",
+        "ca04ed6df4946bf394f5",
+        "ca6e286a4ee87a590ee2",
+        "dbbe80e3544f5e668e93",
+        "e0e9ede99fd6bf0dc9ed",
+        "e76ce10771cdc33c145a",
+        "fdd4906da2e3142d2bc1"
+      ],
+      "known": "2026-02-28",
+      "sources": [
+        "https://www.cfl-china.cn/zh/content/announcements/bRVz.html",
+        "https://news.southcn.com/node_041c82d55b/3de3d3b93e.shtml",
+        "https://qidian.sxtvs.com/timing/share/content/10716800",
+        "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
+      ]
+    },
+    "KSA.1": {
+      "code": "ksa_pro",
+      "ids": [
+        "103d5fc31e74d267e4e7",
+        "1832fc1ad9c53356df9c",
+        "37a05838c5ffa0be6509",
+        "3cd2b03ab3f2eaf8016c",
+        "49b17cdb594da588cd6c",
+        "594012dd1363c6452bb4",
+        "5cc16f087f2e9b566f92",
+        "69f900d432b4e92bc1fa",
+        "794c342ca7e25361b8bb",
+        "7de9979dfbd6b9f5f51e",
+        "889bacbd91030c7c191b",
+        "a34fc5923008ef8b9062",
+        "abad655774b6d824d812",
+        "bd7cd699a440407f47bf",
+        "c768be99c6d82490b50e",
+        "e0f984e160ad82a55dae",
+        "fa13deeb0e1c92c47b0a",
+        "fb3cf23714ab7f99ccba"
+      ],
+      "known": "2026-05-23",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=333&round=0&week=1",
+        "https://www.saff.com.sa/en/championship.php?id=334&round=33&week=0",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf",
+        "https://saff.com.sa/en/teams.php?id=1&season=26",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League"
+      ]
+    },
+    "KSA.2": {
+      "code": "ksa_t2",
+      "ids": [
+        "13015062f3c99c837bb9",
+        "36f42ca9e23a2e08204c",
+        "466ea7dee5aef10f88d6",
+        "4ef26944abb7ece13e71",
+        "5400cd1338e3c25ce800",
+        "57e2aea3f6eab1dd4065",
+        "5d1ca8fa3b1c090aada9",
+        "6fe08034b29f23235642",
+        "8d0aaca9c9664d65a22f",
+        "937f5e8ff99017036962",
+        "949baeb6a8384c6bda1e",
+        "a356dbeede8d0cc3b1ac",
+        "a7c94e2bcf4b2cf0f19a",
+        "c3a35e292cbfda90e046",
+        "c932c0e10cc0c7cc62f7",
+        "d823c735ce90021d12d3",
+        "ddbea21769659f8c0bf5",
+        "e901e4fe76b820a02b54"
+      ],
+      "known": "2026-05-23",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=334&round=0&week=1",
+        "https://www.saff.com.sa/en/championship.php?id=334&round=33&week=0",
+        "https://saff.com.sa/news.php?id=4192",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League"
+      ]
+    },
+    "PNG.1": {
+      "code": "png_psl",
+      "ids": [
+        "16b3a3cf6e9b5ced347f",
+        "1df422d90f3587824834",
+        "1e8277f5e9a433399d2a",
+        "2123f40fb787ba00297c",
+        "371c515495b7c5d9c4cf",
+        "3acdc925e99935e31e69",
+        "6304795c176164e0a6b7",
+        "a0ead1363966322b245d",
+        "b0626f3a4c8ce3523b7b",
+        "e9230a66e56b95c52b6c",
+        "ef4acd4844e1b3e19472",
+        "f66832d271933f23f39a"
+      ],
+      "known": null,
+      "sources": [
+        "https://rsssf.org/tablesp/png2026.html"
+      ]
+    }
+  }
+}

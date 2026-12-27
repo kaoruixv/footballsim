@@ -9,22 +9,40 @@ From the repository root run `python3 -B research/elo150/build.py` then `python3
 | Method | January | July | Use |
 |---|---:|---:|---|
 | Locked | 4,152 | 4,152 | V8 including the 63 approvals |
-| Bridge | 22 | 22 | Provisional historical participant estimates |
-| Registry | 223 | 224 | R6 association peer only |
-| Previous | 192 | 155 | Earlier top-flight evidence, no inference of current entry |
-| Dated | 57 | 92 | Dated database peer estimate |
-| Staged | 12,274 | 12,051 | Retrospective pool, excluded from the shipped table |
-| Withheld | 16 | 13 | Unresolved identity or conflicting tier |
+| Bridge | 28 | 26 | Historical participant correction |
+| Registry | 147 | 149 | R6 association peer only |
+| Previous | 160 | 123 | Earlier top-flight participation |
+| Dated | 56 | 92 | Database peer estimate |
+| Evidence | 2,450 | 4,040 | Verified earlier participation or table |
+| Domestic | 33 | 33 | Domestic field or earlier results |
+| Continental | 10 | 10 | Group results |
+| Staged | 9,903 | 8,087 | Retrospective pool excluded from runtime |
 
-Only the four rows between locked and staged enter eloGlobalV9.json. This covers all 381 R6 clubs. It supplies ratings only to registered clubs. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. Withheld records need resolution upstream.
+The seven methods between locked and staged supply 2,884 January and 4,473 July estimates to eloGlobalV9.json, including all 381 R6 clubs and all 116 club/start entries in the seven domestic fields. Keep the underlying R6 metadata intact for older policies. A dated observation on a new club outranks the estimate. No score, roster or membership is created. For staged rows a regional importer can call pack.opening_club with an independently verified dated membership and its source, on original startup data only. It returns a new Club with an estimate and expansionPrior flag. Preserve the evidence in the regional manifest. Do not use the retrospective mapping itself as proof. See pending.csv for the remaining queue by competition and team type.
+
+## Dated evidence
+
+* resolutions.csv resolves 29 holds for strength only. Keep 14 Greek club/start entries separate by local union even when names coincide. Keep upstream identity and admission checks. For 15 overlaps use the [Argentine regional field](https://www.afa.com.ar/A/posts/presentacion-del-torneo-federal-regional-amateur) before the [February decisions](https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur) and the [Yemen second-tier draw](https://www.yemen-window.com/news/211677) in January. July uses promoted sides in [Jamaica](https://www.jamaicaobserver.com/2026/05/31/humble-lion-tru-juice-set-clash-jamaica-football-championships-final/), [Maldives](https://rsssf.org/tablesm/maled2026.html) and [Vietnam](https://en.vff.org.vn/national-second-division-2026-lam-dong-secure-the-last-promotion-spot/).
+* evidence.py assigns conservative availability bounds to specific database observations. first-round.csv stores dated game evidence. allocations.json pins 2,004 prior participants and 293 exact [May FA allocations](https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx). Additional checks include [FA 2025](https://www.thefa.com/news/2025/may/15/nls-allocations), [TFF](https://www.tff.org/default.aspx?ftxtID=48393&pageID=982) and [NFF](https://www.fotball.no/tema/nff-nyheter/2025/her-er-avdelingene-for-post-nord--og-norsk-tipping-ligaen-2026/). Later Dutch allocations are excluded.
+* wdl.csv keys completed 2025/26 panels to observation.ref for July only. Earlier AFC East tables use 2025 only. Rank sporting points per game before deductions, use midrank normal scores clipped at the 5th and 95th percentiles and shrink by games / (games + 12). Scale by unedited V8 peer spread. Require balanced wins and losses and paired draws. Groups under six give participation only. The bound column dates participation, with stricter table cutoffs enforced separately.
+* domestic.json freezes fields from 40063231. domestic-form.json includes prior Saudi seasons and nine PNG rounds through June 28. Null IDs count only toward the rank denominator. continental.json freezes six group or league phases from 9966aa2b. Apply one symmetric residual against equal opponents with 45 Elo home edge, scaled by the inverse logistic slope at equality and divided by games + 12. Exclude the May 7 awarded result. 194 and 473 eligible games respectively. Follow cupRefs by section and zero-based row. These inputs only refine priors. Keep source material private.
 
 ## Estimation limits
 
 * The two cutoffs are fitted separately. Exclude owner edits from peer training. Use the baseline association and tier median for pools of six or more. Extend the last observed local gap bounded to 65–180, otherwise the median positive adjacent gap (114). These are peer assumptions. No team noise, bonus for promotion, title count or parent strength. Use same-kind reserve peers only where at least six informative anchors exist. Other reserves borrow the competition centre and retain independent histories.
 * For disconnected pools, build.py lists explicit proxy associations. Brazil uses the Netherlands and Portugal as peers following the research comparison. Other classes and special pathway discounts are modelling assumptions with prior-only confidence. A parallel state or transitional competition does not create an extra national division. No conversion of official ranking points or unmatched Western name leads to Elo. Late ClubElo samples and AFC table data known in December are excluded.
-* results.py records regulation outcomes from Roberto Di Maggio, RSSSF, retrieved 27 December 2026. See the three source URLs there. Includes 2023 Club World Cup, 2024 Intercontinental Cup and 2025 Club World Cup groups. Shootouts award no extra credit. Use 45 for local hosts in 2023–24 and neutral tournament grounds in 2025. Fractional logistic loss uses a 730-day half-life and half weight for secondary evidence. Gaussian penalties use 120 Elo club and 140 entrant-group scales. The historical fit uses no V8 labels. Translate relative ratings at each opening by the median difference on participating unedited UEFA anchors. Apply only to observed participants.
-* The initial 65% blend moved 20 of 22 estimates over 100 points when omitting one edition. Bound its correction smoothly with 100 × tanh(0.65 × gap / 100). Maximum observed omission change is now 97. Keep both sensitivity columns. The P05/P95 columns reflect edition sensitivity only, with 1,000 seed-142 resamples and peer fallback for disconnected draws. These are not calibrated predictive intervals. OFC depends on a single entrant.
-* The pre-event 2024 and 2025 checks assess the historical component alone. Unseen clubs have zero deviation. The 2025 group holdout MSE was 0.1716 against equal-strength 0.1823, signed first-listed bias +0.105. The five-game 2024 bias was +0.166. No dated R6 or comparable external scale was available for a stronger historical control. Three editions and 60 games fall short of the 5/100 threshold. Do not promote confidence until independent chronological, masked-family, promotion and interval coverage tests pass. No reliable evidence for individual variation in 542 flat prior-only strata. See distributions.csv for small samples and concentrations.
+* results.py records 125 regulation outcomes across ten editions from 2017 to 2025 with RSSSF source paths. Exclude the unmatched Wellington game and the forfeit. Use a five-year window, 730-day half-life, half weight for secondary evidence, Gaussian scales of 120 Elo per club and 140 per confederation, and explicit host edges. Translate the relative fit using unedited UEFA anchors only at opening. Apply 100 × tanh(0.65 × gap / 100) only to observed participants. Maximum leave-one-edition change is 100. P05/P95 measure edition sensitivity across 1,000 seed-142 resamples with peer fallback, not predictive interval coverage.
+
+## Chronological checks
+
+backtest.py trains before each tournament with no current labels. earlier.py isolates seven earlier editions under fixed settings. The first edition in each series supplies training only. Scores below measure squared error on regulation win/draw/loss credit across confederations.
+
+| Held out | Games | Model | Equal with venue | Confederation only | Signed bias |
+|---|---:|---:|---:|---:|---:|
+| 2018–25 | 104 | .16023 | .19356 | .16252 | +.00248 |
+| 2011–16 | 45 | .17372 | .19441 | .17439 | +.00208 |
+
+The paired edition bootstrap intervals for both differences against confederation only include zero. The dated R6 comparison favours the model (.16008 vs .19301) on only 21 games across two editions. The 63-game 2025 Club World Cup still has +.089 first-listed bias. Retain low confidence. Masked family, promotion prediction and interval coverage evidence remain incomplete. distributions.csv flags 428 flat prior-only strata plus 42 approved ones. Preserve ties until individual evidence improves.
 
 ## Engine and checks
 
