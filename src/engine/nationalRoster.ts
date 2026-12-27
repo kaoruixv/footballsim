@@ -8,11 +8,17 @@ import { getNationNamePool } from '../data/nationNamePools';
 import { EASTERN_BLOC_STATE_AMATEUR_IDS, getOlympicEligibilityRule } from './rules';
 
 // The first selected spelling wins, preserving World Cup priority and the original save IDs.
-const playerAliases=new Map<string,string>()
-for(const line of aliases.trim().split(/\r?\n/).slice(1)){
-  const [alias,canonical]=line.split(',')
-  if(!alias||!canonical||playerAliases.has(alias))throw Error('Invalid national alias '+alias)
-  playerAliases.set(alias,canonical)
+// Club-only sessions and the launcher do not resolve national identities.
+// Publish the lookup only after validating every source row.
+let playerAliases:Map<string,string>|undefined
+function readAliases(){
+  const index=new Map<string,string>()
+  for(const line of aliases.trim().split(/\r?\n/).slice(1)){
+    const [alias,canonical]=line.split(',')
+    if(!alias||!canonical||index.has(alias))throw Error('Invalid national alias '+alias)
+    index.set(alias,canonical)
+  }
+  return index
 }
 
 export const FIRST_GENERATED_YEAR=2031
@@ -221,7 +227,7 @@ function suspendedIdentities(nation: Nation, nationPool: HistoricalPlayer[]) {
   if(known)return known;
   const identities = new Map<string, string[]>();
   for (const p of nationPool) {
-    const id = playerAliases.get(p.id) ?? p.id;
+    const id = canonicalPlayerId(p.id);
     for (const team of p.nationId === nation.id ? [nation.id] : [nation.id, p.nationId]) {
       const name = team + '::' + p.name;
       const ids = identities.get(name);
@@ -345,7 +351,7 @@ export function fixtureAssociation(nation:Nation,rival?:Nation){
 }
 
 export function canonicalPlayerId(id:string){
-  return playerAliases.get(id)??id
+  return (playerAliases??=readAliases()).get(id)??id
 }
 
 function resolveNation(nation:Nation,year:number,competitionType:CompetitionType|undefined,
@@ -364,7 +370,7 @@ function resolveNation(nation:Nation,year:number,competitionType:CompetitionType
     }
   }
   const matchingRealRaw = suspendedIds.size
-    ? eligible.filter(p => !suspendedIds.has(playerAliases.get(p.id) ?? p.id))
+    ? eligible.filter(p => !suspendedIds.has(canonicalPlayerId(p.id)))
     : eligible;
   const olRule=competitionType==='OLYMPICS'?getOlympicEligibilityRule(year):null;
   const cutoff=olympicCutoff(year);
@@ -401,7 +407,7 @@ function resolveNation(nation:Nation,year:number,competitionType:CompetitionType
 
   const pushRealPlayer = (hp: HistoricalPlayer) => {
     if(overAge(hp)&&wildcards>=olRule!.maxSeniorStars)return false;
-    const identity = playerAliases.get(hp.id) ?? hp.id;
+    const identity = canonicalPlayerId(hp.id);
     const canonical = canonicalName(hp);
     if(hp.birthDate&&squad.some(other=>other.birthDate===hp.birthDate&&
       (other.originNationId??nation.id)===hp.nationId&&

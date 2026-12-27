@@ -1,6 +1,6 @@
 import {auditedPolicy} from './federations'
 import {editionKey, season, warning, type Calendar} from './calendar'
-import {standings} from './formats'
+import {emptyRow} from './formats'
 import {check,randomFor,strength} from './match'
 import {promotable} from './eligibility'
 import {reserveTeam,reservePromotion} from './reserveRules'
@@ -33,8 +33,7 @@ export function openPool(cal:Calendar,p:Pack,ids:string[],year:number,rule:Leagu
   warning(e,'Database only. League fixtures are not simulated. Available promotion places use a seeded club pool.')
   // A transient order lets the existing cup and exchange builders read
   // membership. Never expose this as a table, champion or historical result.
-  const rows=new Map(standings(ids,[]).map(row=>[row.club,row]))
-  e.table=poolOrder(cal,e,ids,rating).map((id,i)=>({...rows.get(id)!,rank:i+1}))
+  e.table=poolOrder(cal,e,ids,rating).map((id,i)=>emptyRow(id,0,i+1))
   e.complete=true
   if(first&&cal.input.start>year+'-'+(rule.opens??(summer?'04-01':'08-03'))&&!p.results.some(r=>r.counts)){
     e.deferred=true

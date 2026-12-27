@@ -30,6 +30,8 @@ export function settleRatings(state:State):RatingSettlement[] {
   // Source packs/edition clubs must remain immutable. Synthetic access-list
   // entrants use their model estimate just like other unrated clubs.
   const v2=usesCalibratedElo(state.options.eloPolicy)
+  // Before the first boundary there are no games eligible to settle.
+  if(state.date<nextRatingBoundary(state.start))return v2?[openingRatingSettlement(state)]:[]
   const performanceBased=(state.options.eloPolicy==='half-year-v4'||state.options.eloPolicy==='half-year-v5'||state.options.eloPolicy==='half-year-v6'||state.options.eloPolicy==='half-year-v7'||state.options.eloPolicy==='half-year-v8')
   const european=v2?new WeakSet<State['editions'][number]['fixtures'][number]>():undefined
   const bases=new Map<string,number>()
@@ -148,12 +150,16 @@ export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
     const [f,clubs,...rest]=args
     // An explicitly played fixture retains the rating window available at kickoff.
     const asOf=input.ratingAsOf?.[args[3]]??f.date
-    if(asOf<first)return play(...args)
-    const pair:Record<string,Club>=Object.create(null)
-    for(const id of [f.home,f.away]){
-      const c=clubs[id],value=lookup(c,asOf)
-      pair[id]=strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
-    }
-    return play(f,pair,...rest)
+    return play(f,ratedClubs(f,clubs,asOf,first,lookup),...rest)
   },lookup)
+}
+
+export function ratedClubs(f:Parameters<typeof playMatch>[0],clubs:Record<string,Club>,asOf:string,first:string,lookup:ReturnType<typeof ratingLookup>){
+  if(asOf<first)return clubs
+  const pair:Record<string,Club>=Object.create(null)
+  for(const id of [f.home,f.away]){
+    const c=clubs[id],value=lookup(c,asOf)
+    pair[id]=strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
+  }
+  return pair
 }

@@ -1,8 +1,9 @@
 import {Availability,openingGames} from './availability'
 import {moraleAt,confidenceAfter,isRivalry,type Confidence} from './confidence'
-import {ratingExpectation} from './seasonalElo'
-import {strength,homeEdge,currentScoringPolicy,check,playMatch} from './match'
-import type {Command,Inputs,State,Fixture} from './types'
+import {ratingExpectation,ratingLookup,ratedClubs} from './seasonalElo'
+import {strength,homeEdge,competitionRates,currentScoringPolicy,check,playMatch} from './match'
+import {matchKey} from './calendar'
+import type {Command,Inputs,State,Fixture,Edition} from './types'
 import type {Coaching,ClubPlan} from './players'
 import {applyLoad,dateDay,validPlan,workload,type Form} from '../management'
 
@@ -26,7 +27,7 @@ export function configure(state:State,cmd:Extract<Command,{type:'manage'}>):Stat
 }
 
 type Args=Parameters<typeof playMatch>
-type Entry={args:Args;plans:Coaching['log'][string]}
+type Entry={args:Args;settled?:Fixture;plans:Coaching['log'][string]}
 type Build=(input:Inputs,play:typeof playMatch)=>State
 
 // Only recorded, countable fixtures played in this save serve suspensions.
@@ -97,16 +98,8 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     })
     // The dependency builder visits competitions separately. The replay
     // ledger must interleave them by kickoff date even after an edit.
-    const byDate=(a:string,b:string)=>{
-      const x=pending.get(a)!.args[0].date,y=pending.get(b)!.args[0].date
-      return x<y?-1:x>y?1:a<b?-1:a>b?1:0
-    }
-    const keys=modern?[...pending.keys()].sort(byDate):
-      [...Object.keys(old).filter(k=>pending.has(k)),...[...pending.keys()].filter(k=>!old[k]).sort(byDate)]
-    const log=Object.fromEntries(keys.flatMap(k=>{
-      const plans=pending.get(k)!.plans
-      return modern&&!Object.keys(plans).length?[]:[[k,plans] as const]
-    }))
+    const keys=modern?[...pending.keys()].sort(byDate(pending)):
+      [...Object.keys(old).filter(k=>pending.has(k)),...[...pending.keys()].filter(k=>!old[k]).sort(byDate(pending))]
     const current=JSON.stringify(keys.map(k=>{
       const {args}=pending.get(k)!
       return [k,args[0],args[6]?.score]
@@ -122,6 +115,10 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         else delete next.kickoffWindows
       }
       if(!input.options.coaching)return next
+      const log=Object.fromEntries(keys.flatMap(k=>{
+        const plans=pending.get(k)!.plans
+        return modern&&!Object.keys(plans).length?[]:[[k,plans] as const]
+      }))
       if(!previous&&strictReplay)check(Object.keys(log).length===Object.keys(old).length,'Invalid squad replay key')
       const formationLog:NonNullable<Coaching['formationLog']>=Object.fromEntries(Object.keys(log)
         .filter(key=>oldFormation[key]===1||modernFormation&&!Object.hasOwn(old,key)).map(key=>[key,1]))
@@ -131,6 +128,52 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     }
     signature=current
     cached.clear()
+    resolveGames(input,pending,keys,cached,coach,opening,recorded)
+  }
+  throw new Error('Club player replay did not converge')
+}
+
+function byDate(pending:Map<string,Entry>){
+  return (a:string,b:string)=>{
+      const x=pending.get(a)!.args[0].date,y=pending.get(b)!.args[0].date
+      return x<y?-1:x>y?1:a<b?-1:a>b?1:0
+    }
+}
+
+// An independent, non-final league batch cannot change any prior kickoff.
+// Include each participating club's earlier games across competitions, using
+// the same date order, ratings, morale and suspension rules as a full replay.
+export function playLeagueFixtures(state:State,edition:Edition,fixtures:Fixture[]){
+  const pending=new Map<string,Entry>()
+  const clubs=new Set(fixtures.flatMap(f=>[f.home,f.away]))
+  const history=state.ratingHistory!
+  const lookup=ratingLookup(history)
+  const rates=competitionRates(state.options,state.packs)
+  function add(e:Edition,f:Fixture){
+    const key=matchKey(e,f.id)
+    const pair=ratedClubs(f,e.clubs,state.ratingAsOf?.[key]??f.date,history[0].date,lookup)
+    pending.set(key,{plans:{},settled:f.score?f:undefined,
+      args:[f,pair,state.seed,key,rates?.get(e.competition)??state.options,state.settings[e.competition]==='detailed']})
+  }
+  for(const e of state.editions){
+    if(!Object.keys(e.clubs).some(id=>clubs.has(id)))continue
+    for(const f of e.fixtures)if(f.score&&serviceable(f,state.start)&&(clubs.has(f.home)||clubs.has(f.away)))add(e,f)
+  }
+  for(const f of fixtures)add(edition,f)
+  const results=new Map<string,Fixture>()
+  resolveGames(state,pending,[...pending.keys()].sort(byDate(pending)),results,
+    {teams:{},log:{},enabled:false},openingGames(state.packs,state.start))
+  return results
+}
+
+function resolveGames(input:Inputs,pending:Map<string,Entry>,keys:string[],cached:Map<string,Fixture>,
+  coach:Coaching,opening:ReturnType<typeof openingGames>|undefined,recorded?:Map<string,number>){
+    const modern=input.options.scoringPolicy===currentScoringPolicy
+    const banService=input.options.suspensionPolicy==='played-fixture-v1'
+    const oldFormation=coach.formationLog??{}
+    const modernFormation=(input.options.domesticVersion??0)>=7
+    const old=coach.log
+    const windows=recorded?input.kickoffWindows??[]:[]
     const availability=new Map<string,Availability>()
     const confidence=new Map<string,Confidence>()
     // Explicitly played future fixtures have a smaller set of prior results
@@ -139,14 +182,14 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     type Event={key:string;day:number;fixture:Fixture;expected:number;goals:number;kicks:number;derby:boolean}
     const events=new Map<string,Event[]>()
     function atKickoff(id:string,key:string,day:number){
-      const batch=recorded.get(key)
+      const batch=recorded?.get(key)
       if(batch===undefined)
         return {book:availability.get(id),morale:moraleAt(confidence.get(id),day)}
       const asOf=windows[batch].date
       let prior:Confidence|undefined
       const book=availability.has(id)?new Availability(opening):undefined
       for(const event of events.get(id)??[]){
-        if(event.fixture.date>=asOf&&(recorded.get(event.key)??Infinity)>batch)continue
+        if(event.fixture.date>=asOf&&(recorded?.get(event.key)??Infinity)>batch)continue
         prior=confidenceAfter(moraleAt(prior,event.day),event.day,event.expected,event.goals,event.kicks,event.derby)
         book?.record(event.key,event.day,id,event.fixture)
       }
@@ -155,7 +198,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
     const forms:Record<string,Form>=Object.create(null)
     const days:Record<string,number>=Object.create(null)
     for(const key of keys){
-      const {args,plans}=pending.get(key)!
+      const {args,plans,settled}=pending.get(key)!
       const [f,clubs,seed,,options={},detailed,first,fixed]=args
       const teams:Record<string,ClubPlan>={}
       for(const id of [f.home,f.away])if(plans[id]){
@@ -173,7 +216,7 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
       }
       // A team without squad data still uses its tactical sheet at team level.
       const named=options.realRosters!==undefined||Object.values(teams).some(t=>t.roster.length>0)
-      const result=playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
+      const result=settled??playMatch(f,clubs,seed,key,options,detailed,first,fixed,{teams,forms,day,days,
         ...modern?{morale,teamOnly:!named||input.options.teamLevelResults?.[key]===1}:{},
         legacyFormation:!modern&&oldFormation[key]!==1&&(!modernFormation||Object.hasOwn(old,key))})
       cached.set(key,result)
@@ -205,8 +248,6 @@ export function managedProjection(input:Inputs,previous:State|undefined,build:Bu
         if(result.players||banService&&result.score)loadFixture(forms[id]??=Object.create(null),key,days[id],id,result,banService)
       }
     }
-  }
-  throw new Error('Club player replay did not converge')
 }
 
 export function clubHistory(state:State,id:string){

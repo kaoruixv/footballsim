@@ -6,7 +6,7 @@ import {ClubRecord} from './profiles/ClubRecord'
 import {ClubLink,ClubProfileProvider} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
 import {deferredView} from '../components/deferredView';
-import {useEffect, useMemo, useState} from 'react';
+import {memo, useEffect, useMemo, useState} from 'react';
 import {TeamButton,TeamEditor} from '../components/TeamEditor'
 import {observedPlayers,referencePlayers} from '../engine/club/players'
 import {clubHistory} from '../engine/club/coaching'
@@ -56,7 +56,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
   const [limit,setLimit]=useState(24);
   const inTimeline=tab==='Timeline';
   const fixtures=useMemo(()=>simulation?schedule(simulation.state,t.calendar,code,inTimeline?scope:'all',
-    inTimeline?query:'',inTimeline?limit:1):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
+    inTimeline?query:'',inTimeline?limit:1,!inTimeline):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
   function navigate(to:Tab,competition=code,fixture?:ScheduledGame,club='') {
     if(nationalContent&&to!=='FullNational')closeNational();
     setGame(fixture);
@@ -170,7 +170,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
         {!current.globalQualification.length&&<p className="text-muted text-sm">Awaiting verified or simulated sporting qualification.</p>}
       </section>}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
-      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
+      {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><OverviewTable edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}
         {!results&&<p className="text-sm text-muted">No recorded results.</p>}</section></div>}
       {tab==='Overview'&&current.fixtures.some(knockout)&&<button className="fm-btn m-3" onClick={()=>navigate('Table')}>View bracket →</button>}
@@ -187,6 +187,8 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     </div>
   </fieldset>;
 }
+
+const OverviewTable=memo(Table);
 
 function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false,overview=false,pack,packs=[],state,coefficients}:{switchCompetition?:(target:string)=>void;openFixture?:(f:Fixture)=>void;phaseMarks?:ReturnType<typeof tableMarks>;edition:Edition;preview?:boolean;overview?:boolean;pack?:Pack;packs?:Pack[];state?:State;coefficients?:ReturnType<typeof coefficientView>}) {
   const [full,setFull]=useState(false);
@@ -348,6 +350,10 @@ function History({editions,act,detailed,pack,packs,state,coefficients}:{editions
   </div>)}</>;
 }
 
+const MatchCard=memo(function MatchCard({fixture,clubs,select}:{fixture:Fixture;clubs:Edition['clubs'];select:(id:string)=>void}){
+  return <ClubFixtureCard fixture={fixture} clubs={clubs} select={()=>select(fixture.id)}/>
+});
+
 export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{state?:State;focus?:string;edition:Edition;detailed:boolean;act?:Act;playable:boolean;busy?:boolean}) {
   const [editing,setEditing]=useState('');
   const [selectedMatch,setSelectedMatch]=useState(focus??'');
@@ -357,10 +363,10 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
   const [single,setSingle]=useState(focus);
   const legs=useMemo(()=>new Map(e.fixtures.map(g=>[g.id,g])),[e.fixtures]);
   const focused=single&&legs.has(single);
-  const matches=e.fixtures.filter(visibleFixture)
+  const matches=useMemo(()=>e.fixtures.filter(visibleFixture)
     .filter(f=>focused?f.id===single:(!team||f.home===team||f.away===team)&&
       (filter==='all'||(filter==='upcoming'?!f.score&&!f.historicalUnknown:filter==='played'?f.score:f.source==='edited')))
-    .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1));
+    .sort((a,b)=>Number(!!a.score)-Number(!!b.score) || (a.date??'').localeCompare(b.date??'')*(a.score?-1:1)),[e.fixtures,focused,single,team,filter]);
   return <div className="p-3">
     {focused?<button className="fm-btn mb-2" onClick={()=>{setSingle(undefined);setSelectedMatch('')}}>Show all matches</button>:<div className="flex flex-wrap items-baseline gap-2">
     <select className="fm-control" aria-label="Filter by club" value={team} onChange={event=>{setTeam(event.target.value);setLimit(40)}}>
@@ -380,7 +386,7 @@ export function Matches({edition:e,state,detailed,act,playable,focus,busy}:{stat
       const editable=!!act&&f.counts&&!f.historicalUnknown&&!blocked&&(!!f.score||playable);
       const canPlay=!!act&&playable&&f.counts&&!f.historicalUnknown&&!f.score&&!!f.date;
       return <div className="fm-card rounded-md border p-2" key={f.id}>
-        <ClubFixtureCard fixture={f} clubs={e.clubs} select={()=>setSelectedMatch(f.id)}/>
+        <MatchCard fixture={f} clubs={e.clubs} select={setSelectedMatch}/>
         {first&&f.score&&<p className="px-2 pt-1 text-xs text-muted">Aggregate {first.ag+f.score.hg} – {first.hg+f.score.ag}</p>}
         {f.drawWinner&&<p className="px-2 pt-1 text-xs text-muted"><ClubLink club={e.clubs[f.drawWinner]}/> advances if level{f.noExtraTime?' on aggregate':' after extra time'}.</p>}
         {f.score?.regulation&&<p className="px-2 pt-1 text-xs text-muted">After extra time · 90 min {f.score.regulation.join(' – ')}</p>}

@@ -1,3 +1,4 @@
+import {applyFixtureUpdate,sessionAction,FixtureSession} from './fixtureSession';
 import {combinedRequest} from './combinedClient';
 import {calendarView,type ClubView} from './calendarView';
 import type {CombinedJob} from './combined.worker';
@@ -22,15 +23,17 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   const [busy,setBusy]=useState(false);
   const [slowJob,setSlowJob]=useState<AbortController>();
   const locked=useRef(false);
+  const [session]=useState(()=>new FixtureSession());
   const cancelProjection=useRef<(()=>void)|undefined>(undefined);
   useEffect(()=>{
     const database=new ClubDatabase();
     setDB(database);
     return ()=>{
       database.close();
+      session.take();
       cancelProjection.current?.();
     };
-  },[]);
+  },[session]);
   useEffect(()=>{
     if (timeline||nationalSession) return;
     let active=true;
@@ -59,10 +62,14 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       if(showWorkshop)showWorkshop(next);
       else {
         if (next.id!==timeline?.id) window.scrollTo(0,0);
+        // A fixture delta shares the other editions. Finish this small update
+        // in one render, retaining the separate cleanup render for full loads.
+        if(next.snapshot.packs===timeline?.snapshot.packs)setBusy(false);
         setTimeline(next);
         return;
       }
     } catch (e) {
+      session.take();
       setError(e instanceof Error?e.message:'Could not save this club timeline.');
     }
     locked.current=false;
@@ -70,32 +77,37 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   }
   function project(timeline:Timeline, action:CombinedAction) {
     const job=projectionJob(timeline,action);
-    return background({timeline:job.timeline,action:job.action}).then(job.restore);
+    // Check identity against the live snapshot, even when the cold-worker
+    // payload omits editions. Never retain a worker with stripped rosters.
+    const reuse=sessionAction(action)&&(action.type!=='advance'||timeline.scoringPolicy==='club-goals-v5');
+    return background({timeline:job.timeline,action:job.action},reuse?timeline:undefined).then(job.restore);
   }
   function shared(job:CombinedJob) {
     const controller=new AbortController();
     const stop=new AbortController();
     const timer=window.setTimeout(()=>setSlowJob(stop),8000);
     cancelProjection.current=()=>controller.abort();
-    return combinedRequest(job,controller.signal,stop.signal).finally(()=>{
+    return combinedRequest(job,controller.signal,stop.signal,session,timeline).finally(()=>{
       clearTimeout(timer);
       setSlowJob(undefined);
       cancelProjection.current=undefined;
     });
   }
-  function background(job:{id:string}|{timeline:Timeline;action:CombinedAction}) {
+  function background(job:{id:string}|{timeline:Timeline;action:CombinedAction},reuse?:Timeline) {
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
       let timer:number;
-      try{worker=new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
+      const warm='id' in job?session.forRead():session.take(reuse);
+      try{worker=warm??new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
       catch(error){
         if('id' in job)void resume(job.id).then(resolve,reject);
         else reject(error);
         return;
       }
-      function close() {
+      function close(result?:Timeline) {
         clearTimeout(timer);
-        worker.terminate();
+        if(result&&('id' in job||job.action.type==='begin'||reuse))session.keep(worker,result);
+        else worker.terminate();
         cancelProjection.current=undefined;
       }
       function failure(message:string) {
@@ -106,8 +118,11 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       worker.onmessage=({data})=>{
         if ('error' in data) failure(data.error);
         else {
-          close();
-          resolve(data.timeline);
+          try{
+            const result=data.update?applyFixtureUpdate(reuse!,data.update):data.timeline;
+            close(result);
+            resolve(result);
+          }catch{failure('Invalid club simulation reply.');}
         }
       };
       const failedWorker=()=>{
@@ -120,7 +135,10 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       worker.onmessageerror=failedWorker;
       if('id' in job)timer=window.setTimeout(()=>{close();void resume(job.id).then(resolve,reject)},30000);
       try {
-        worker.postMessage(job);
+        if(warm&&reuse&&'action' in job){
+          const {id,saved,revision}=reuse;
+          worker.postMessage({base:{id,saved,revision},action:job.action});
+        }else worker.postMessage(job);
       } catch {
         if('id' in job){close();void resume(job.id).then(resolve,reject);}
         else failure('Could not send this timeline to the simulation worker.');
@@ -174,7 +192,11 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         })
       }}
       loadWorkshop={show=>run(()=>shared({kind:'workshop',id:active.id,revision:active.revision}),show)}
-      back={()=>{setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0)}}
+      back={()=>{
+        if(combined)session.take();
+        else session.releaseClub();
+        setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0);
+      }}
       fork={name=>run(()=>active.combinedStart?
         shared({kind:'fork',id:active.id,revision:active.revision,name,destination:crypto.randomUUID()}):commit(branch(active,name)))}
       act={action=>run(async()=>{

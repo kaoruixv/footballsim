@@ -1,7 +1,7 @@
 import { cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import release from './src/club/release.json'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -25,23 +25,32 @@ function catalogue(start: string) {
   return JSON.stringify(index)
 }
 
+// Club-only projections never select a national squad. A shared save read
+// awaits prepareSelections before reviewing national history. The synchronous
+// national and combined simulation workers still embed their own evidence.
+function deferNationalSelections(worker=false):Plugin {
+  let enabled=!worker
+  return {
+    name:'defer-national-selections',
+    enforce:'pre',
+    apply:'build',
+    buildStart({input}){
+      if(worker)enabled=Object.values(input).some(file=>file.endsWith('/club/projection.worker.ts'))
+    },
+    resolveId(source,importer,options) {
+      if(enabled && !options.ssr && importer && /(?:^|\/)selectionSource$/.test(source))
+        return fileURLToPath(new URL('src/data/selectionSource.browser.ts',import.meta.url))
+    }
+  }
+}
+
 export default defineConfig(({ command }) => {
   const outDir = 'dist'
   return {
     base: './',
     publicDir: command === 'build' ? false : 'public',
     plugins: [
-      // Only the interactive browser entry has asynchronous loading gates.
-      // Worker builds have their own plugin pipeline and keep synchronous data.
-      {
-        name: 'defer-national-selections',
-        enforce: 'pre',
-        apply: 'build',
-        resolveId(source,importer,options) {
-          if(!options.ssr && importer && /(?:^|\/)selectionSource$/.test(source))
-            return fileURLToPath(new URL('src/data/selectionSource.browser.ts',import.meta.url))
-        }
-      },
+      deferNationalSelections(),
       react(),
       tailwindcss(),
       {
@@ -90,7 +99,7 @@ export default defineConfig(({ command }) => {
         },
       },
     ],
-    worker: { format: 'es' },
+    worker: { format: 'es', plugins:()=>[deferNationalSelections(true)] },
     build: {
       outDir,
       rollupOptions: {
@@ -98,7 +107,7 @@ export default defineConfig(({ command }) => {
           // Keep reference records reusable when UI and engine code change.
           manualChunks(id) {
             if(id.endsWith('/nationalSelections.csv?raw'))return 'national-selections'
-            if ((id.endsWith('.csv?raw') && id.includes('/src/data/')) || /\/historical\/(playerEvidence|internationalPlayerCareers|internationalPlayerAliases|otherInternationalEvidence)\.json$/.test(id)) {
+            if ((id.endsWith('.csv?raw') && id.includes('/src/data/')) || /\/historical\/(playerEvidence|internationalPlayerCareers|internationalPlayerAliases|otherInternationalEvidence)\.json(?:\?raw)?$/.test(id)) {
               return 'national-reference'
             }
           },

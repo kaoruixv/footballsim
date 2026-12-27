@@ -1,7 +1,6 @@
 import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
-import {reviewNationalHistory} from '../save/nationalIdentities';
 import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
 import {begin, editPreview, engine, requiredBackground, resolveSelection, fullBackground, type Snapshot} from './bridge';
 import {type ClubDatabase, check, databaseVersion, rosterDatabase, supportsDatabase, validDate, validScore, validatePack} from './database';
@@ -263,7 +262,10 @@ export async function resume(id:string) {
   for(const edition of t.snapshot.simulation?.state.editions??[])
     for(const f of edition.fixtures)if(f.source==='simulated'&&f.score)f.score={...f.score};
   validate(t);
-  if(t.national){await prepareSelections();t.national.world=reviewNationalHistory(t.national.world)}
+  if(t.national){
+    const [{reviewNationalHistory}]=await Promise.all([import('../save/nationalIdentities'),prepareSelections()])
+    t.national.world=reviewNationalHistory(t.national.world)
+  }
   return t;
 }
 // IndexedDB preserves shared references. Pool plain scorelines only in the

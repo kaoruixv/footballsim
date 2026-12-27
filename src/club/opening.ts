@@ -8,10 +8,11 @@ export async function openingPacks(packs:Pack[],fixtureRevision:NonNullable<Pack
   if(!packs.length)return []
   const start=packs[0].start
   const sources:Record<string,string[]>=sourcesByStart[start]
+  if(packs.some(p=>p.start!==start))throw Error('Mixed opening dates')
+  if(!packs.some(p=>Object.hasOwn(sources,p.competition)))return packs.map(p=>({...p,fixtureRevision}))
   const data:Record<string,(string|number)[][]>=start==='2026-01-01'
     ?(await import('./opening01.json')).default:(await import('./opening07.json')).default
   return packs.map(p=>{
-    if(p.start!==start)throw Error('Mixed opening dates')
     const rows=data[p.competition]
     const legacy=fixtureRevision==='r2-v1'
     if(!rows||(legacy&&start==='2026-01-01'&&p.competition==='POR.1'))return {...p,fixtureRevision}
