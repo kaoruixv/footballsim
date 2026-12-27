@@ -59,7 +59,7 @@ function supercup(cal:Calendar,e:Edition,year:number,current:Editions,prior:Edit
     'Future match day projected; prior league/cup outcomes determine entrants. Exceptional federation decisions require a dated ruling.')
   const date=ireland?year+'-01-31':italy?year+'-12-22':france?year+'-08-16':year+'-08-02'
   const home=france?keyed(cal,e,ids,'host'):ids
-  return finish(e,cal.tie(e,'final',home[0],home[1],date,1,false,!italy)?.winner)
+  return finish(e,cal.round(e,'final',[{home:home[0],away:home[1]}],date,1,false,!italy)?.[0])
 }
 
 function northernIreland(cal:Calendar,e:Edition,year:number,current:Editions,entries:Set<string>){
