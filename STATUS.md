@@ -2,10 +2,10 @@
 
 ## 1.4.2 R1 · Performance optimisation
 
-- `codex/142-performance` from verified 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. Implementation `c9b6d71bad788c9816d881cf3f037f105e13eef2` updates regular league fixtures and standings incrementally, reuses the active worker and sends smaller replies. Full replay still validates saves. The save schema, strict revision checks, historical inputs and Elo policies are unchanged.
-- [Production browser measurements](PERFORMANCE.md#142-r1--explicit-league-play) for both 2026 starts in Club and Club + National. Median click to saved revision was 164.5–222 ms for one fixture and 119–310 ms for a complete ten-game round. All four 1.4.1 fingerprints matched. No new workers during 32 measured actions across four fresh sessions.
-- PASS targeted `npm run build` and `node scripts/<name>.mjs` for `clubActionBench`, `clubFixtureReplay`, `clubEloV8`, `clubScoringSaves`, `clubMatchDynamics`, `clubBrowser` (360/1280 px) and `combinedCalendarBrowser` (320/1280 px).
-- GitHub denied the branch push dry run (HTTP 403). Restore write access before pushing this branch. Full release QA and larger-catalogue timing remain for integration. No merge or deployment.
+- `codex/142-performance` from verified 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. The first R1 handoff is `74cd0c41`. Follow-up implementation `72b8f428949aad624de754532a1694a5246cd39e` reuses workers through calendar and season advances, updates independent league days incrementally, bounds roster requests, defers national evidence in Club and limits off-timeline scheduling work. Save schema, validation on reopen, historical cutoffs and Elo policies are unchanged.
+- [Production measurements](PERFORMANCE.md#142-r1--calendar-and-save-lifecycle) cover both 2026 starts. Repeated Club and combined matches took 112.5–174 ms and full rounds 110–144 ms at the median. Club calendar matchdays fell from 4352 to 288 ms in January and 2671 to 362 ms in July versus the first R1 handoff. All sampled save digests matched. Startup, first single-match timing and January post-season reopening regressed in the short lifecycle sample. Retained page heap was slightly higher.
+- PASS targeted `npm run build` and `node scripts/<name>.mjs` for `clubLifecycleBench`, `clubActionBench`, `clubFixtureReplay`, `clubEloV8`, `clubScoringSaves`, `releaseCheck` and `combinedCalendarBrowser` (320/1280 px).
+- GitHub still reports read-only access for `tka10108`. No remote branch HEAD was advertised. Restore write access before publishing. Next, profile launch and long-save reopening on a stable host. Full integration QA and large-catalogue timings remain outstanding. No merge or deployment.
 
 ## 1.4.1 release candidate
 
