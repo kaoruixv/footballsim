@@ -1,0 +1,13 @@
+{
+ "scope": "Private research only. Do not publish or import into runtime. Confirm rights holder authority, edition, trademark usage and artwork before release. A profile or download link is not a licence. Declarations apply only to the named Commons file, never to external assets.",
+ "processing": "Wikimedia preview raster, resampled within 200 by 200 pixels and encoded as PNG. Preserve original credit, source, modification notice and licence. Inspect opaque backgrounds.",
+ "external": "No redistribution grant established. Keep pinned integration files unmodified.",
+ "declarations": {
+  "PD-simple": "Commons simplicity assessment only. Confirm locally. Trademark rights may apply.",
+  "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "CC-BY-SA-3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "shareAlike": "For BY-SA adaptations preserve attribution and use the applicable share-alike terms."
+}

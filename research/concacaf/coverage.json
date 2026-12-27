@@ -2,21 +2,22 @@
   "base": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
   "scope": "retrospective, no automatic save activation",
   "counts": {
-    "clubs": 1101,
+    "clubs": 1117,
     "reused": 66,
-    "domestic_league_rows": 1590,
+    "domestic_league_rows": 1608,
     "cup_rows": 246,
     "ranked": 146,
-    "with_ground": 630
+    "with_ground": 838
   },
   "gaps": [
-    "Honduras regional feeder rosters",
-    "Costa Rica Segunda B D vacancy",
-    "Dominican 2025-26 U23 unnamed entrant",
-    "Trinidad 2026-27 Tier II and affiliation review",
+    "Honduras regional participants beyond documented stages",
+    "Trinidad 2026-27 Tier II field and licence decisions",
     "individual licence and franchise continuity",
     "historical announcement dates",
-    "partial crest, ground, ranking and domestic cup coverage"
+    "partial crest, ground, ranking and domestic cup coverage",
+    "LINAFA E after round 3, LINAFA C official points, SLV2 registration labels",
+    "PROM Oeste deferred fixtures and TTPFL II games after June 30 snapshot",
+    "2026-27 Dominican U23 group placements"
   ],
   "fields": {
     "ab/2026": {
@@ -132,9 +133,12 @@
       "sources": [
         47,
         103,
-        110
+        110,
+        131,
+        135,
+        136
       ],
-      "scope": "29/30 announced places, D vacancy"
+      "scope": "29 active including five in D, two replaced entries excluded from counts"
     },
     "crc3/2026C": {
       "groups": {
@@ -180,12 +184,15 @@
     "dom2/2025-26": {
       "groups": {
         "A": 9,
-        "B": 8
+        "B": 9
       },
       "sources": [
-        101
+        101,
+        133,
+        153,
+        154
       ],
-      "scope": "17/18 named"
+      "scope": "18 including Santa Fe FC in Group B"
     },
     "dom2/2026-27": {
       "groups": {
@@ -312,14 +319,22 @@
     },
     "hon3/2025-26": {
       "groups": {
-        "Centro": 2,
-        "Sur": 1
+        "Centro": 3,
+        "Sur": 1,
+        "Norte": 10,
+        "Occidente": 2
       },
       "sources": [
+        71,
         111,
-        71
+        130,
+        132,
+        134,
+        150,
+        197,
+        198
       ],
-      "scope": "partial regional finalists only"
+      "scope": "All four regions represented. Norte field, Occidente finalists, partial Centro and Sur evidence."
     },
     "jam1/2025-26": {
       "groups": {
@@ -341,12 +356,19 @@
     },
     "jam2/2026": {
       "groups": {
-        "": 16
+        "A": 9,
+        "B": 9
       },
       "sources": [
-        62
+        62,
+        151,
+        152,
+        156,
+        157,
+        158,
+        159
       ],
-      "scope": "16 names, zones unresolved"
+      "scope": "18 in played field, opening report omitted two"
     },
     "leagues/2026": {
       "groups": {
@@ -743,9 +765,10 @@
         "2": 10
       },
       "sources": [
-        64
+        64,
+        191
       ],
-      "scope": "midseason table, affiliate status unresolved"
+      "scope": "Two divisions. Five second teams identified by 191. No rollover assumed."
     },
     "us_open/2026": {
       "groups": {
@@ -794,10 +817,44 @@
     }
   },
   "sha256": {
-    "clubs.jsonl": "cf90380b9c49c7f568c4e353fad7bd1a80e064a40616f5e7b136ea7a4b39d0a3",
-    "memberships.jsonl": "45951a9066fa78692f598bd7ebd5e53d7aacb1b73668d990baf18071ae23cc95",
+    "clubs.jsonl": "5709e77fdb98c98f355cb27d03ba0bade61f2928a610833344ab731c1655276b",
+    "memberships.jsonl": "dbad050f6437c71c61dd458ba770e5ecb0e91d1803866c4ccde2b0b7c40fac2f",
     "ratings.jsonl": "1a50dd4f2df27d9c229dce62ea3213240f6e01082c789d939fb5e6646f91e5d3",
-    "sources.json": "b61166f1f8c5a1d584541076926488f9607184c52e12655c8de9c6e59dd6b9ce",
-    "competitions.json": "3351905969623fb77bd207c50e30054e9ecc80e22fba480edd78ac1cd9e13b5a"
+    "sources.json": "b784f71405c7b3cbb01b6783cc75a98dc7e611d8f85fe2febc558961191ab828",
+    "competitions.json": "3351905969623fb77bd207c50e30054e9ecc80e22fba480edd78ac1cd9e13b5a",
+    "integration-ids.json": "566b832dad9be41e7d1fe45113c7d4cb9b725c2ac76e9c9b4304d6db7d141632",
+    "grounds.jsonl": "5ec3faaa69b583cccf108e9826cd6e7f973f553799b4d27294de3c30241204e8",
+    "ranking-history.jsonl": "cd32136d65ae3b0bed12662a7c3adb641ef7a7139950f77d5468b6953f86bdc0",
+    "tdp-records.jsonl": "44efa0c7178e0fc75454f5c4d87b000fc6625be6ece2da0253048439ba177585",
+    "logo-coverage.json": "b3ff073b44111bd63d7b31f2692974266a538678a46c707bcfc2be66c859d6ed",
+    "logo-manifest.json": "2abe51ceb6a431e99f9b5fe8517c0c5c2c8f38ebea69a5a9eee462807c38fb38",
+    "performance.jsonl": "6e7b48cced2a2d2a4f59416b29be031df97ce3fb1b1c324790118c2b38f9f88a",
+    "integration-artwork.json": "fca00f8825867cd8a2557f9cce823d20174ab70fbe478a2f2a4eb94e0137f7c4",
+    "season-tables.jsonl": "bb5630f5bfbd08c8ab0fd8e607a841c9cdbb96cbf80a4abe41abcdab9ae1f567",
+    "cup-history.json": "1cd9e64a361b3a6be9f6e43fd1319455545fbef44240abb6b5177d73b74b03bd",
+    "crest-sources.jsonl": "2d57caf31e506a8f70535ed71bef3337fbee934a8c2c73edc7fa33d23c856502",
+    "association-index.json": "2eb47733562ce7c2cf46e29fb14459dc6849b8a472311dac5e070c2e118b01a8",
+    "island-history.json": "4164907a0fca57d1660932c55cdbc1a34ae122603c5cef4049dc6510f3cc4074",
+    "reconciliation.json": "a0672d829fd5c477bbad506473736c8d1ee7fe4f5c672f7695c51cbbc724e48e",
+    "review-artwork.json": "718a97013e0dec9d4e28944e14ef1ebd27dcb902e12e0533e55f359a35a368ba"
+  },
+  "additionalEvidence": {
+    "grounds": 1071,
+    "capacities": 942,
+    "CCR_June": 10,
+    "CCR_December": 153,
+    "tdp_performance": 486,
+    "performance_rows": 135
+  },
+  "supplement": {
+    "season_table_rows": 680,
+    "deductions": 4,
+    "cup_entries": 223,
+    "archive_only_clubs": 57,
+    "crest_leads": 189,
+    "competition_leads": 2,
+    "distinct_clubs_with_performance": 911,
+    "island_clubs": 69,
+    "island_table_rows": 76
   }
 }

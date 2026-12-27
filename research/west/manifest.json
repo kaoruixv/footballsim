@@ -1,22 +1,23 @@
 {
   "addedRows": 7448,
   "baseline": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
-  "capacities": 1117,
+  "capacities": 2046,
   "clubEvidence": {
     "archiveElo": 76,
     "crestReference": 1861,
     "crestSource": 1107,
     "eloFootball": 279,
     "groundLead": 150,
-    "licensingDecision": 118,
+    "licensingDecision": 167,
     "ownerException": 41,
     "profileGrounds": 727,
     "ratingEvidence": 666,
+    "ratingObservations": 390,
     "v8Reference": 1693,
     "venueHistory": 26
   },
   "clubs": 6363,
-  "continuityLinks": 78,
+  "continuityLinks": 149,
   "coverage": {
     "2026-01-01": {
       "AUT": {
@@ -50,7 +51,7 @@
         },
         "missingEvidence": {
           "crestFile": 138,
-          "licence": 217,
+          "licence": 183,
           "listedVenue": 217,
           "v8": 140
         },
@@ -163,7 +164,7 @@
         "missingEvidence": {
           "crestFile": 315,
           "licence": 746,
-          "listedVenue": 430,
+          "listedVenue": 99,
           "v8": 288
         },
         "outsideLeague": [],
@@ -213,7 +214,7 @@
         "missingEvidence": {
           "crestFile": 801,
           "licence": 1041,
-          "listedVenue": 685,
+          "listedVenue": 683,
           "v8": 849
         },
         "outsideLeague": [],
@@ -263,7 +264,7 @@
         "missingEvidence": {
           "crestFile": 363,
           "licence": 531,
-          "listedVenue": 531,
+          "listedVenue": 497,
           "v8": 430
         },
         "outsideLeague": [],
@@ -450,7 +451,7 @@
         },
         "missingEvidence": {
           "crestFile": 327,
-          "licence": 394,
+          "licence": 357,
           "listedVenue": 394,
           "v8": 334
         },
@@ -578,7 +579,7 @@
         },
         "missingEvidence": {
           "crestFile": 135,
-          "licence": 176,
+          "licence": 174,
           "listedVenue": 176,
           "v8": 142
         },
@@ -647,7 +648,7 @@
         "missingEvidence": {
           "crestFile": 331,
           "licence": 745,
-          "listedVenue": 430,
+          "listedVenue": 167,
           "v8": 290
         },
         "outsideLeague": [],
@@ -747,7 +748,7 @@
         "missingEvidence": {
           "crestFile": 368,
           "licence": 531,
-          "listedVenue": 503,
+          "listedVenue": 420,
           "v8": 436
         },
         "outsideLeague": [],
@@ -1019,7 +1020,7 @@
   "feederRows": 5805,
   "finalArchiveMatch": null,
   "identicalCrests": 799,
-  "importSha256": "79a7ed125de81713fa2a796b9d459a729d0941b3698d470f3003049c787436cc",
+  "importSha256": "01ef48fe060682aa5681d68f9a1e615d91cd539b0a5287d9304469b39e1883bf",
   "initialReview": {
     "decisions": 166,
     "outsideScope": {
@@ -1040,7 +1041,7 @@
     "SUI.3": 18,
     "SUI.4": 48
   },
-  "licensingRecords": 195,
+  "licensingRecords": 268,
   "memberships": 10475,
   "newIds": 4362,
   "outstanding": {
@@ -1069,6 +1070,7 @@
       "ec48400a232d2629ef3a"
     ]
   ],
+  "supplementaryRatings": 780,
   "v8Sha256": "cd3eac4f4193de237763d6ec611b72c836d849cbae6822b7b2c246eedb7c95dc",
-  "venueObservations": 2341
+  "venueObservations": 3054
 }

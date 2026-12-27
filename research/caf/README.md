@@ -2,7 +2,17 @@
 
 Built against FootballSim 1.4.2 at `7d6f040e` and its R6 global-v1 registry. This directory is independent of the runtime. The delivery consists of `caf.json` and its SHA-256 and coverage manifest in `coverage.json`. All other files support regeneration and review.
 
-## Using the data
+## 1.5.0 follow-up
+
+Apply `regional-delta.json` after the original overlay and db150 additions. Merge its `addition_ids` into the association-scoped crosswalk only if existing values agree. Append the additions once. These are retrospective edition memberships, not evidence available on 1 July. The new identity records retain R6 seeds. The 15 July groups supplement the three already in db150. The January KZN-B row supersedes the original Ditlou hold. Use the distinct scoped names for Ditlou and Spartans. The North West status transfer remains disputed. No new Sudan start list or complete historical DR Congo pool was established.
+
+The 48 additional T2 stadium rows include listed names for review. Ranking tables are independent evidence, not Elo. The 14 CAF positions are reported by iDiski Times, and 20 separate ISFHS observations cover the year ending October 2026. Do not sum the scales or use them for either earlier start.
+
+`logo-manifest.json` covers the R6 overlay, the membership index from db150 at 975278e2 and this supplement. Multi-tier clubs count once per tier. `integration-assets.json` references 35 club and 14 competition files from the separate ac143c5f integration payload, including two organizer fallbacks. These files have no documented redistribution grant. Existing files take priority over alternate source pages. The five locally staged previews have source licence claims and credits in the manifest. Check uploader authority and trademark permissions before release. Parent links reuse existing files without copying them. Discovery links are not asset licences. Cup and super cup keys are proposed regional IDs where no integration ID exists. Coverage is limited to the listed competition inventory. CAF event branding remains withheld under section 5.1 of its terms.
+
+Run the original build and validation first, followed by `python3 -B extend.py` and `python3 -B validate_delta.py /path/to/150-database`. The latter checks both starts in memory against the original integration snapshot, before the additions are applied. It verifies referenced and local file hashes and requires the separate integration checkout. It does not modify that checkout.
+
+## Using the original data
 
 Run from this directory with Python 3.10 or later.
 
@@ -22,4 +32,4 @@ The second command imports an additive CSV projection through a temporary copy o
 
 ## Outstanding coverage
 
-See `coverage.json` for all held rows, including explicit exclusions. Missing or disputed pools must remain closed to automatic allocation. DR Congo lacks complete regional tables. Sudan covers only the December penultimate qualifying draw. South Africa still needs independent confirmation of the KZN Ditlou and North West Lerumo slots. Morocco's amateur table is provisional. Cup inventory, per-club licensing, venues, crest leads and rating evidence are partial. No fixtures were constructed.
+See `coverage.json` for all held rows, including explicit exclusions. Missing or disputed pools must remain closed to automatic allocation. DR Congo lacks complete regional tables. Sudan covers only the December penultimate qualifying draw. The separate supplement resolves KZN Ditlou and records the North West dispute. Morocco's amateur table is provisional. Cup inventory, per-club licensing, venues, crest leads and rating evidence are partial. No fixtures were constructed.

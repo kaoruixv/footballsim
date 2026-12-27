@@ -75,17 +75,31 @@ for start in dates:
                      WHERE ref LIKE 'west:%' AND role='feeder' AND start=?""",start)==183
     assert scalar("SELECT count(*) FROM membership WHERE competition='gum_lagu' AND start=?",start)==7
 caf_fields={'ALG':[16,32,96],'TUN':[16,28,56],'EGY':[20,20,69],'MAR':[16,16,16],
-            'RSA':[16,16,34],'ANG':[16,23],'CIV':[16,28],'COD':[26,45],'NGA':[20,34],
+            'RSA':[16,16,204],'ANG':[16,23],'CIV':[16,28],'COD':[26,45],'NGA':[20,34],
             'GHA':[18,48],'TAN':[16,16],'ZAM':[20,20],'SEN':[16,16],'SDN':[26,0]}
 for host,fields in caf_fields.items():
     for tier,n in enumerate(fields,1):
         role='feeder' if tier==len(fields) else 'league'
         assert scalar("""SELECT count(DISTINCT club_id) FROM membership
                          WHERE host=? AND start=? AND role=? AND tier=?""",host,dates[1],role,str(tier))==n,host
-links=read('db150/addition-ids')
+for start,n in zip(dates,[197,204]):
+    assert scalar("SELECT count(DISTINCT club_id) FROM membership WHERE host='RSA' AND tier='3' AND start=?",start)==n
+    for host,tier,n in [('ENG',8,176),('ITA',4,162),('BRA',1,20),('BRA',2,20),('BRA',3,20),('BRA',4,96)]:
+        role='feeder' if host=='BRA' and tier>2 else 'league'
+        assert scalar("SELECT count(DISTINCT club_id) FROM membership WHERE host=? AND start=? AND tier=? AND role=?",
+                      host,start,str(tier),role)==n,(host,tier)
+assert not scalar("SELECT count(*) FROM membership WHERE host='BRA' AND role='league' AND tier NOT IN ('1','2')")
+assert not scalar("SELECT count(*) FROM membership WHERE competition IN ('png_lfa','png_pmsa','sol_auki')")
+south=read('conmebol/supplement')
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'south-extra:%'")==len(south['feeder_evidence'])
+assert not scalar("SELECT count(*) FROM evidence_rows WHERE status='unconfirmed'")
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'south-extra:%' AND status='unconfirmed'")==49
+assert scalar("SELECT count(*) FROM observation WHERE ref LIKE 'pacific-extra:%'")==len(read('global-clubs/ofc/supplement')['memberships'])
+delta=read('caf/regional-delta')
+links=read('db150/addition-ids') | delta['addition_ids']
 expected={}
 mapped=set()
-for j,r in enumerate(read('db150/additions')):
+for j,r in enumerate(read('db150/additions')+delta['additions']):
     assert r['url'].startswith('https://') and r['note']
     a='BOL' if r['c']=='conmebol_bol3' else r['c'][:3].upper()
     assert len(set(r['clubs']))==len(r['clubs'])

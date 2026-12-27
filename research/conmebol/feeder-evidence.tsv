@@ -1,0 +1,395 @@
+field	group	name	city	ground	integration_id	integration_name	source
+ECU-Pichincha	A	Sociedad Deportivo Quito	Quito	Estadio Olímpico Atahualpa			oea
+ECU-Pichincha	A	Club Deportivo Patrón Mejía	Quito	Estadio General Rumiñahui			oea
+ECU-Pichincha	A	Casa Deportiva Cumbre Alta	Quito	Estadio de la Liga Parroquial de El Quinche			oea
+ECU-Pichincha	A	Universidad San Francisco de Quito	Quito (Cumbayá)	Estadio del Complejo de IDV			oea
+ECU-Pichincha	A	Club Deportivo Patogol	Quito	Estadio de la Casa de la Selección			oea
+ECU-Pichincha	A	Club Deportivo Quito Corazón	Quito	Estadio de la Liga Parroquial de Checa			oea
+ECU-Pichincha	B	Club Real Puerto Quito	Puerto Quito	Estadio de la Liga Deportiva Cantonal de Puerto Quito			oea
+ECU-Pichincha	B	Club Deportivo Espoli	Quito	Estadio Universitario César Aníbal Espinoza (UCE)			oea
+ECU-Pichincha	B	Club Deportivo Mayor Pedro Traversari	Quito	Estadio Luis Naranjo			oea
+ECU-Pichincha	B	Sandino Fútbol Club	Quito	Estadio de la Liga Barrial de Barrionuevo			oea
+ECU-Pichincha	B	Club Deportivo Meridiano	Quito (Pomasqui)	Estadio de Mindo			oea
+ECU-Pichincha	B	Club Deportivo Vatuf	Quito	Estadio de la Liga Parroquial de Pomasqui			oea
+ECU-Pichincha	C	Club Deportivo Tumbaco AV25	Quito (Tumbaco)	Estadio Francisco Reinoso			oea
+ECU-Pichincha	C	Club América de Quito	Quito	Estadio La Armenia			oea
+ECU-Pichincha	C	Tigrillos Fútbol Club	Quito	Estadio Plaza Sport			oea
+ECU-Pichincha	C	Club Deportivo Da Encarnação	Quito	Estadio de la Liga Parroquial de Guayllabamba			oea
+ECU-Pichincha	C	Sociedad Deportiva Rayo	Cayambe	Estadio Gilberto Rueda Bedoya			oea
+ECU-Pichincha	C	Club Deportivo Rumiñahui	Machachi	Estadio El Chan			oea
+ECU-Pichincha	D	Club Deportivo Alianza Élite Sport	Quito	Estadio de la Liga Parroquial de Guayllabamba			oea
+ECU-Pichincha	D	Club Internacional de Quito	Quito	Estadio de la Liga Parroquial de Uyumbicho			oea
+ECU-Pichincha	D	Club General Miguel Iturralde	Quito (Calderón)	Estadio de la Liga Parroquial de Guayllabamba			oea
+ECU-Pichincha	D	Club Deportivo Aragua	Quito	Cancha Principal del Instituto de la FEF			oea
+ECU-Pichincha	D	Aussie Fútbol Club	Quito (Guayllabamba)	Estadio de la Liga Parroquial de Pomasqui			oea
+ECU-Pichincha	D	Independiente JFA	Quito	Estadio Gustavo Herdoíza León			oea
+ECU-Guayas	1	Astillero Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	1	Club Deportivo Sudamericanos	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	1	Junior's Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	1	Panamá Sporting Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	2	Búhos ULVR Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	2	Guayas Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	2	Calvi - CIEX Fútbol Club	Samborondón	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	2	La Familia Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	3	Milagro Fútbol Club	Milagro	Los Chirijos			ogsa
+ECU-Guayas	3	Real Fortaleza Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	3	Club Independiente Plus	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	3	Guerreros de Fe Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	4	Club Atlético Samborondón	Samborondón	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	4	Club Atlético de Naranjal	Naranjal	José Benito Ordóñez			ogsa
+ECU-Guayas	4	Guayaquil Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	4	Balzar City Fútbol Club	Balzar	Julio Cabrera Palacios			ogsa
+ECU-Guayas	5	Club Atlético JBG	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	5	CBM International Soccer Club	Durán	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	5	Club Sport Atlético Daule	Daule	Los Daulis			ogsa
+ECU-Guayas	5	Club Deportivo Paladín	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	6	Club Sport Patria	Samborondón	Samborondón Arena			ogsa
+ECU-Guayas	6	Naranja Mekánica Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	6	Asociación Deportiva Naval	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	6	León de Judá Club de Fútbol	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	7	Club Atlético Wahlex	Daule	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	7	Club Atlético Giancarlo Ramos	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	7	Gloria Saltos Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	7	Legión Amarilla Fútbol Club	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	8	Club Deportivo Everest	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	8	Club Deportivo Ciudadelas del Norte	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	8	Ferrocarril Fútbol Club	Durán	Alejandro Ponce Noboa			ogsa
+ECU-Guayas	8	Club Deportivo Internacional Guayaquil	Guayaquil	Alejandro Ponce Noboa			ogsa
+ECU-Imbabura		Independiente Ibarra					ogim
+ECU-Imbabura		Imbabura SC					ogim
+ECU-Imbabura		Sporting Juncal					ogim
+ECU-Imbabura		Deportivo Ibarra					ogim
+ECU-Imbabura		Chivos FC					ogim
+ECU-Imbabura		Santa Fe Sporting Club					ogim
+ECU-Imbabura		La Cantera FC					ogim
+ECU-Azuay	A	Aviced					ogaz
+ECU-Azuay	A	Baldor Bermeo Cabrera					ogaz
+ECU-Azuay	A	Potros					ogaz
+ECU-Azuay	A	Cuenca FC					ogaz
+ECU-Azuay	A	Cuenca City					ogaz
+ECU-Azuay	B	Liga Deportiva de Cuenca					ogaz
+ECU-Azuay	B	Paute					ogaz
+ECU-Azuay	B	Atenas					ogaz
+ECU-Azuay	B	Expreso Austral					ogaz
+ECU-Azuay	B	El Cuartel					ogaz
+ECU-Azuay	B	Propraxis					ogaz
+ECU-Azuay	C	Estrella Roja					ogaz
+ECU-Azuay	C	San Pedro del Pongo					ogaz
+ECU-Azuay	C	Tecni Club					ogaz
+ECU-Azuay	C	Santa Ana					ogaz
+ECU-Azuay	C	El Vado					ogaz
+ECU-Azuay	C	Santa Isabel					ogaz
+ECU-Tungurahua	A	Club K’chis					ogtu
+ECU-Tungurahua	A	Club Dearing					ogtu
+ECU-Tungurahua	A	Baños Ciudad de Fuego					ogtu
+ECU-Tungurahua	A	Atlético Ambato					ogtu
+ECU-Tungurahua	A	Pelileo Sporting Club					ogtu
+ECU-Tungurahua	B	América Fútbol Club					ogtu
+ECU-Tungurahua	B	América Sporting Club					ogtu
+ECU-Tungurahua	B	Fortecalza					ogtu
+ECU-Tungurahua	B	El Globo					ogtu
+ECU-Tungurahua	B	Santiago Píllaro					ogtu
+BOL3	Oruro	Deportivo Shalon					ob3
+BOL3	Oruro	Club Sajama					ob3
+BOL3	Oruro	Oruro Royal					ob3
+BOL3	Oruro	Ingenieros					ob3
+BOL3	Oruro	Universidad					ob3
+BOL3	Oruro	Terrazas FC					ob3
+BOL3	Oruro	AFIZ					ob3
+BOL3	Oruro	Deportivo Escara					ob3
+BOL3	Oruro	Corque FC					ob3
+BOL3	Oruro	Deportivo Pomata					ob3
+BOL3	Oruro	Sportivo Euqueño					ob3
+BOL3	Oruro	VHSR					ob3
+BOL3	Oruro	Empresa Minera Huanuni					ob3
+BOL3	Oruro	Rosario Central					ob3
+BOL3	Santa Cruz	Destroyers					ob2
+BOL3	Santa Cruz	Real Santa Cruz					ob2
+BOL3	Santa Cruz	Royal Pari					ob2
+BOL3	Tarija	Unión Tarija			564109e1ec2cee36e70e	Unión Tarija	ob5
+BOL3	Tarija	Municipal			4423d8d080f364cea6dc	Municipal	ob5
+BOL3	Tarija	Nacional La Pampa San Cayetano					ob5
+BOL3	Tarija	Universitario de Tarija					ob5
+BOL3	Tarija	Atlético Ciclón			dddabf67dcaf19c66c08	Atlético Ciclón	ob5
+BOL3	Tarija	15 de Abril					ob5
+BRA-SP	1	Bandeirante					opaul
+BRA-SP	1	Grêmio Prudente					opaul
+BRA-SP	1	Linense					opaul
+BRA-SP	1	Marília					opaul
+BRA-SP	2	Comercial					opaul
+BRA-SP	2	Noroeste					opaul
+BRA-SP	2	União São João					opaul
+BRA-SP	2	XV de Piracicaba					opaul
+BRA-SP	3	Juventus					opaul
+BRA-SP	3	Osasco Sporting					opaul
+BRA-SP	3	Paulista					opaul
+BRA-SP	3	Primavera					opaul
+BRA-SP	4	EC São Bernardo					opaul
+BRA-SP	4	Santo André					opaul
+BRA-SP	4	São Caetano					opaul
+BRA-SP	4	São José					opaul
+BRA-RJ	Path 1	Cabofriense					oriocup
+BRA-RJ	Path 1	Bonsucesso					oriocup
+BRA-RJ	Path 1	Madureira					oriocup
+BRA-RJ	Path 2	Americano					oriocup
+BRA-RJ	Path 2	Macaé Esporte					oriocup
+BRA-RJ	Path 2	Portuguesa					oriocup
+BRA-RJ	Path 3	Araruama					oriocup
+BRA-RJ	Path 3	São Cristóvão					oriocup
+BRA-RJ	Path 3	Boavista					oriocup
+BRA-RJ	Path 4	Pérolas Negras					oriocup
+BRA-RJ	Path 4	Santa Cruz					oriocup
+BRA-RJ	Path 4	Maricá					oriocup
+BRA-RJ	Path 5	America					oriocup
+BRA-RJ	Path 5	Goytacaz					oriocup
+BRA-RJ	Path 5	Nova Iguaçu					oriocup
+BRA-RJ	Path 6	Olaria					oriocup
+BRA-RJ	Path 6	Duque de Caxias					oriocup
+BRA-RJ	Path 6	Bangu					oriocup
+BRA-RJ	Path 7	São Gonçalo					oriocup
+BRA-RJ	Path 7	Serrano					oriocup
+BRA-RJ	Path 7	Volta Redonda					oriocup
+BRA-RJ	Path 8	Resende					oriocup
+BRA-RJ	Path 8	Belford Roxo					oriocup
+BRA-RJ	Path 8	Sampaio Corrêa					oriocup
+BRA-SC		Barra					oscc
+BRA-SC		Blumenau					oscc
+BRA-SC		Figueirense					oscc
+BRA-SC		Hercílio Luz					oscc
+BRA-SC		Joinville					oscc
+BRA-SC		Marcílio Dias					oscc
+BRA-SC		Metropolitano					oscc
+BRA-SC		Nação					oscc
+BRA-SC		Santa Catarina					oscc
+BRA-SE		América de Propriá					osec
+BRA-SE		Atlético Gloriense					osec
+BRA-SE		Desportiva Aracaju					osec
+BRA-SE		Falcon					osec
+BRA-SE		Guarany-SE					osec
+BRA-SE		Lagarto					osec
+BRA-RS		Bagé					fg
+BRA-RS		Brasil de Pelotas					fg
+BRA-RS		Brasil de Farroupilha					fg
+BRA-RS		Farroupilha					fg
+BRA-RS		Gramadense					fg
+BRA-RS		Guarany de Bagé					fg
+BRA-RS		Monsoon					fg
+BRA-RS		Santa Cruz					fg
+BRA-ES		Capixaba SC					oesc
+BRA-ES		Vilavelhense					oesc
+BRA-ES		Audax São Mateus					oesc
+BRA-ES		Rio Branco					oesc
+BRA-ES		Brasil Capixaba					oesc
+BRA-ES		Rio Branco-VN					oesc
+BRA-ES		Serra					oesc
+BRA-ES		Porto Vitória					oesc
+BRA-ES		Vitória					oesc
+BRA-AL	A	CRB					oalc
+BRA-AL	A	CSA					oalc
+BRA-AL	A	Coruripe					oalc
+BRA-AL	A	Cruzeiro de Arapiraca					oalc
+BRA-AL	A	Dimensão Saúde					oalc
+BRA-AL	A	Desportivo Aliança					oalc
+BRA-AL	B	ASA					oalc
+BRA-AL	B	Penedense					oalc
+BRA-AL	B	CSE					oalc
+BRA-AL	B	Murici SC					oalc
+BRA-AL	B	Zumbi					oalc
+BRA-AL	B	Miguelense					oalc
+BOL3	Santa Cruz	Universidad de Santa Cruz					ob2
+BOL3	Cochabamba	Club Deportivo Atlético Francisco Díez			5f8712362c4c96092248	Club Deportivo Atlético Francisco Díez	db150_Cochabamba
+BOL3	Cochabamba	Atlético Independiente			2b25e0bc68b5d7641027	Club Deportivo Atlético Independiente	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Ayacucho			98cadd0caa1dc2a6dcef	Club Deportivo Ayacucho	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Cala Cala			229cce662138f5079ac6	Club Deportivo Cala Cala	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Enrique Happ del Trópico			012b1576b2991dd4f848	Club Deportivo Enrique Happ del Trópico	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo FUNINKA			9c34d9e68bd124a58085	Club Deportivo FUNINKA	db150_Cochabamba
+BOL3	Cochabamba	Israel University			a4958881de324d7039d7	Club Deportivo Israel University	db150_Cochabamba
+BOL3	Cochabamba	Jorge Wilstermann			714d063d456b4ea4bd77	Club Deportivo Jorge Wilstermann	db150_Cochabamba
+BOL3	Cochabamba	Mi Llajta F. C.			41fbf8148268babdaebc	Club Deportivo Mi Llajta F.C.	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Municipal Colcapirhua			de0edec3c13f4c745e77	Club Deportivo Municipal Colcapirhua	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Nueva Cliza			bbab5469f543754f6f41	Club Deportivo Nueva Cliza	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Oruro Royal Club			31b855e1c35aa3ec1cfd	Club Deportivo Oruro Royal Club	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Profesional Pasión Celeste S.A.			63886f4ffda07469e882	Club Deportivo Profesional Pasión Celeste S.A.	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo Real Cbba			40fb954ea787da6b7500	Club Deportivo Real Cbba	db150_Cochabamba
+BOL3	Cochabamba	Deportivo Tigres F. C.			9a375d2c07a95cdd0aab	Club Deportivo Tigres F.C.	db150_Cochabamba
+BOL3	Cochabamba	Tiquipaya F. C.			781eb4eaaabd032b9d07	Club Deportivo Tiquipaya Fútbol Club	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo de Fútbol Alianza FC			f06a079621845c6bda98	Club Deportivo de Fútbol Alianza FC	db150_Cochabamba
+BOL3	Cochabamba	Club Deportivo de Fútbol Cochabamba FC			49a18fc0d9a8ed855131	Club Deportivo de Fútbol Cochabamba FC	db150_Cochabamba
+BOL3	Cochabamba	Olympic			7d790dd4902b93952502	Olympic Fútbol Club	db150_Cochabamba
+BOL3	Pando	Asociación Libertad F. C.			8959309150842b85d2d5	Asociación Libertad Fútbol Club	db150_Pando
+BOL3	Pando	Astros de Pando F. C.			98e984e90b848946d91f	Astros de Pando Fútbol Club	db150_Pando
+BOL3	Pando	Chaco F. C. Pando			7781519a753f0c100f48	Chaco Fútbol Club Pando	db150_Pando
+BOL3	Pando	Club Atlético Guerreros de Dios			5890cfd1d7058d5eb379	Club Atlético Guerreros de Dios	db150_Pando
+BOL3	Pando	Club Deportivo Gatty Ribeiro			40a900da37f37a4ac8cb	Club Deportivo Gatty Ribeiro	db150_Pando
+BOL3	Pando	Noroeste Santa Nelly			db09466815bc82e1794b	Club Deportivo Noroeste Santa Nelly	db150_Pando
+BOL3	Pando	Club Deportivo Real Mapajo			a10c9df944ae1548f42a	Club Deportivo Real Mapajo	db150_Pando
+BOL3	Pando	Club Deportivo Vaca Díez			4267f6eac7636e7ee3d9	Club Deportivo Vaca Díez	db150_Pando
+BOL3	Pando	Club Deportivo Vaca Díez Juvenil			893e801e5d4fb79793f6	Club Deportivo Vaca Díez Juvenil	db150_Pando
+BOL3	Pando	Universitario de Pando			378b41114252c2df1597	Club Universitario de Pando	db150_Pando
+BOL3	Pando	Fútbol Club Mega Sport			cb6bcaf96e89f716cc55	Fútbol Club Mega Sport	db150_Pando
+BOL3	Chuquisaca	Club Atlético Atlas Wirasay			a62ab9352dc47bbcaf73	Club Atlético Atlas Wirasay	db150_Chuquisaca
+BOL3	Chuquisaca	Club Atlético Aullagas			dc473d4dcc2e5611449f	Club Atlético Aullagas	db150_Chuquisaca
+BOL3	Chuquisaca	C. A. Nacional Sucre			f06e37e2334fb6b810a1	Club Atlético Nacional Sucre	db150_Chuquisaca
+BOL3	Chuquisaca	Atlético Sucre			84755872f499d0437b9f	Club Atlético Sucre	db150_Chuquisaca
+BOL3	Chuquisaca	Club Deportivo Alemán			97e472dcc243150e6c50	Club Deportivo Alemán	db150_Chuquisaca
+BOL3	Chuquisaca	Club Deportivo Churuquella			92adf8f6321ba4badbe2	Club Deportivo Churuquella	db150_Chuquisaca
+BOL3	Chuquisaca	Fancesa			80c4f5b647e35b23749a	Club Deportivo Fancesa	db150_Chuquisaca
+BOL3	Chuquisaca	Club Deportivo IEPYM			724e5ec4debd4fe7c1ec	Club Deportivo IEPYM	db150_Chuquisaca
+BOL3	Chuquisaca	Universitario de Sucre			fad40de03262e340143f	Club Deportivo Universitario San Francisco Xavier	db150_Chuquisaca
+BOL3	Chuquisaca	Fígaro Fútbol Club			7b007efba89becf3b080	Fígaro Fútbol Club	db150_Chuquisaca
+BOL3	Chuquisaca	F. C. Flamengo			ef6dc7e2da3e619fdf9a	Fútbol Club Flamengo	db150_Chuquisaca
+BOL3	Chuquisaca	F. C. Tomina Lions			2738a1c01a52d4dcbf77	Fútbol Club Tomina Lions	db150_Chuquisaca
+BOL3	Beni	Amazónico Fútbol Club			b6fa589088daf1d77444	Amazónico Fútbol Club	db150_Beni
+BOL3	Beni	Atlético del Beni			f2e67ee1f1c5e033468e	Club Atlético del Beni	db150_Beni
+BOL3	Beni	Club Deportivo Atlético 31 de Julio			d7bb78d6a36b19d8301f	Club Deportivo Atlético 31 de Julio	db150_Beni
+BOL3	Beni	C. D. Germán Busch			f2bcc0df4638d7280fe6	Club Deportivo Germán Busch	db150_Beni
+BOL3	Beni	C. D. Kivón			395f41d7673300f9ef00	Club Deportivo Kivón	db150_Beni
+BOL3	Beni	Club Deportivo Real Kateri			9b09b59ff8844bc5f579	Club Deportivo Real Kateri	db150_Beni
+BOL3	Beni	Universitario del Beni			f257bf1589651349ff37	Club Deportivo Universitario del Beni	db150_Beni
+BOL3	Beni	Club Deportivo Villa Real Sociedad			9fe693b198d9d19f76cd	Club Deportivo Villa Real Sociedad	db150_Beni
+BOL3	Beni	Fútbol Club Gran Moxos			4f1d4035f85ee5afbbb3	Fútbol Club Gran Moxos	db150_Beni
+BOL3	Beni	Primero de Mayo F. C.			66028c9a2e200194ca8c	Primero de Mayo Fútbol Club	db150_Beni
+BOL3	Tarija	Atlético Entre Ríos			c6a0641b2d87da0040e4	Atlético Entre Ríos	db150_Tarija
+BOL3	Tarija	García Agreda			ecdfd0d799747ce5d727	García Agreda	db150_Tarija
+BOL3	Tarija	Juan Carlos Ríos			80f3939ade10de8903da	Juan Carlos Ríos	db150_Tarija
+ECU-Manabí	A	Juventud Italiana					oman
+ECU-Manabí	A	Halley Divino Niño					oman
+ECU-Manabí	A	Santa Ana FC					oman
+ECU-Manabí	A	La Paz					oman
+ECU-Manabí	B	11 de Mayo					oman
+ECU-Manabí	B	Leones de Junín					oman
+ECU-Manabí	B	Atl. Chone					oman
+ECU-Manabí	B	Ciudad de Pedernales					oman
+ECU-Manabí	C	Exapromo Costa					oman
+ECU-Manabí	C	Germud					oman
+ECU-Manabí	C	Indeco					oman
+ECU-Manabí	C	New Porto					oman
+ECU-Manabí	D	LDU El Carmen					oman
+ECU-Manabí	D	Porto City					oman
+ECU-Manabí	D	Peñarol					oman
+ECU-Manabí	D	Cristo Rey					oman
+ECU-Manabí	E	Politécnico					oman
+ECU-Manabí	E	Portoviejo FC					oman
+ECU-Manabí	E	Jipijapa FC					oman
+ECU-Manabí	E	Los Azules					oman
+ECU-Manabí	F	Atlético Manabí					oman
+ECU-Manabí	F	Magaly Masson					oman
+ECU-Manabí	F	Grecia					oman
+ECU-Loja		Italia					oloj
+ECU-Loja		Loja City					oloj
+ECU-Loja		Valle de Catamayo					oloj
+ECU-Loja		La Castellana					oloj
+ECU-Cotopaxi	A	Titanes FC					ocot
+ECU-Cotopaxi	A	San Luis del Valle					ocot
+ECU-Cotopaxi	A	Panamericana SD					ocot
+ECU-Cotopaxi	A	Jonathan Arroyo					ocot
+ECU-Cotopaxi	A	CD La Unión					ocot
+ECU-Cotopaxi	B	CS Norte América					ocot
+ECU-Cotopaxi	B	Club Deportivo FB Tonsupa					ocot
+ECU-Cotopaxi	B	UTC					ocot
+ECU-Cotopaxi	B	Team Santa Rita					ocot
+ECU-Cotopaxi	B	Atlético Kin					ocot
+ECU-Cotopaxi	C	CD Ciudad de León					ocot
+ECU-Cotopaxi	C	Firesystem FC					ocot
+ECU-Cotopaxi	C	Juvenil Salcedo Jr					ocot
+ECU-Cotopaxi	C	Cotopaxi FC					ocot
+ECU-Cotopaxi	C	Deportivo Cotopaxi					ocot
+ECU-El Oro	A	Huaquillas FC					ecElOro
+ECU-El Oro	A	Bonita Banana SC					ecElOro
+ECU-El Oro	A	Cantera del Jubones					ecElOro
+ECU-El Oro	A	Atlético Mineiro					ecElOro
+ECU-El Oro	A	Parma FC					ecElOro
+ECU-El Oro	B	Joga Bonito Z					ecElOro
+ECU-El Oro	B	Cantera Orense					ecElOro
+ECU-El Oro	B	Audaz Octubrino					ecElOro
+ECU-El Oro	B	Santos FC					ecElOro
+ECU-El Oro	B	Bolívar FC					ecElOro
+ECU-Chimborazo		Daquilema FC					ecChimborazo
+ECU-Chimborazo		CD Alianza					ecChimborazo
+ECU-Chimborazo		Minga FC					ecChimborazo
+ECU-Chimborazo		Star Club					ecChimborazo
+ECU-Chimborazo		Sonorama FC					ecChimborazo
+ECU-Chimborazo		CD Olmedo					ecChimborazo
+ECU-Chimborazo		New Sanfra SC					ecChimborazo
+ECU-Chimborazo		Cisneros FC					ecChimborazo
+ECU-Esmeraldas		Sagrado Corazón					ecEsmeraldas
+ECU-Esmeraldas		UDJ Quinindé					ecEsmeraldas
+ECU-Esmeraldas		La Provincia Verde					ecEsmeraldas
+ECU-Esmeraldas		Centro Deportivo Juvenil					ecEsmeraldas
+ECU-Esmeraldas		Atlético Quinindé					ecEsmeraldas
+ECU-Los Ríos	A	FC Insutec					ecLosRíos
+ECU-Los Ríos	A	CD Santa Rita					ecLosRíos
+ECU-Los Ríos	A	Atlético River					ecLosRíos
+ECU-Los Ríos	A	Vendaval Fluminense					ecLosRíos
+ECU-Los Ríos	B	CD Patria					ecLosRíos
+ECU-Los Ríos	B	Deportivo Quevedo					ecLosRíos
+ECU-Los Ríos	B	Montry					ecLosRíos
+ECU-Los Ríos	B	Nápoli					ecLosRíos
+ECU-Los Ríos	C	Club Atlético Rafaella					ecLosRíos
+ECU-Los Ríos	C	CSC San Camilo					ecLosRíos
+ECU-Los Ríos	C	Fiorentina FC					ecLosRíos
+ECU-Bolívar		Guaranda FC					ecBolívar
+ECU-Bolívar		Mineros SC					ecBolívar
+ECU-Bolívar		CD Unibolivar					ecBolívar
+ECU-Bolívar		FC Pato Aguiar					ecBolívar
+ECU-Bolívar		CD San Luis					ecBolívar
+ECU-Bolívar		1ro de Mayo					ecBolívar
+ECU-Bolívar		Juventud Minera					ecBolívar
+ECU-Cañar		La Troncal FC					ecCañar
+ECU-Cañar		Triunfo City					ecCañar
+ECU-Cañar		Independiente Azogues					ecCañar
+ECU-Cañar		Atlético Azogues					ecCañar
+ECU-Cañar		Azogues SC					ecCañar
+ECU-Cañar		D’Leon FC					ecCañar
+ECU-Cañar		Junior FC					ecCañar
+ECU-Santo Domingo		NM23					ecSantoDomingo
+ECU-Santo Domingo		Colorados SC					ecSantoDomingo
+ECU-Santo Domingo		SA Sancor					ecSantoDomingo
+ECU-Santo Domingo		Japan Auto FC					ecSantoDomingo
+ECU-Santo Domingo		Los Andes FC					ecSantoDomingo
+ECU-Santo Domingo		Santo Domingo FC					ecSantoDomingo
+ECU-Santo Domingo		CS 3 de Julio					ecSantoDomingo
+ECU-Pastaza		Ciudad Canela					ecPastaza
+ECU-Pastaza		Nazareno SC					ecPastaza
+ECU-Pastaza		Perla Amazónica					ecPastaza
+ECU-Pastaza		Puerto Valle FC					ecPastaza
+ECU-Pastaza		La Cantera de Pastaza					ecPastaza
+ECU-Pastaza		SD Tréboles					ecPastaza
+ECU-Orellana		Anaconda FC					ecOrellana
+ECU-Orellana		Deportivo Coca					ecOrellana
+ECU-Orellana		Sacha Petrolero					ecOrellana
+ECU-Orellana		Orellanense FC					ecOrellana
+ECU-Sucumbíos		Rio Aguarico FC					ecSucumbíos
+ECU-Sucumbíos		Shushufindi FC					ecSucumbíos
+ECU-Sucumbíos		Chicos Malos					ecSucumbíos
+ECU-Zamora Chinchipe		Ciudad de Yantzaza					ecZamoraChinchipe
+ECU-Zamora Chinchipe		Primero de Mayo					ecZamoraChinchipe
+ECU-Zamora Chinchipe		Charapanos FC					ecZamoraChinchipe
+ECU-Zamora Chinchipe		Ecuagénera SC					ecZamoraChinchipe
+ECU-Zamora Chinchipe		Los Ángeles SVC					ecZamoraChinchipe
+ECU-Santa Elena	A	CS Bilbao					ecSantaElena
+ECU-Santa Elena	A	Huancavilca SC					ecSantaElena
+ECU-Santa Elena	A	Africando FC					ecSantaElena
+ECU-Santa Elena	A	Ferrocarril Oeste FC					ecSantaElena
+ECU-Santa Elena	B	Cobras FC					ecSantaElena
+ECU-Santa Elena	B	Carlos Borbor Reyes					ecSantaElena
+ECU-Santa Elena	B	Santa Elena SC					ecSantaElena
+ECU-Santa Elena	B	Esforzados y Valientes FC					ecSantaElena
+ECU-Santa Elena	B	Lobos Máster FC					ecSantaElena
+ECU-Santa Elena	C	Luz Valdivia FC					ecSantaElena
+ECU-Santa Elena	C	Pacífico FC					ecSantaElena
+ECU-Santa Elena	C	Dreamers FC					ecSantaElena
+ECU-Santa Elena	C	Deportivo Santa Elena Sumpa					ecSantaElena
+ECU-Carchi		Dunamis 04 FC					ecCarchi
+ECU-Carchi		Montufar FC					ecCarchi
+ECU-Carchi		Atlético Ciudad de Tulcán					ecCarchi
+ECU-Morona Santiago		Vicentino Dragons SC					ecMoronaSantiago
+ECU-Morona Santiago		Amazónicos FC					ecMoronaSantiago
+ECU-Morona Santiago		Municipal Huamboya					ecMoronaSantiago
+BOL3	Tarija	Técnica Agro					tar26
+BOL3	Tarija	APS Tarija					tar26
+BOL3	Tarija	Chapaquito Nacional Senac					tar26
+BOL3	Tarija	Industrial FC					tar26
+BOL3	Tarija	Atlético Bermejo					tar26
+BOL3	Tarija	Independiente					tar26
+BOL3	Tarija	León FC					tar26

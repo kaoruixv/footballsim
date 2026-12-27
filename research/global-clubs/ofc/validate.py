@@ -52,3 +52,27 @@ for y in ('2025','2026'):
 for c in delta['clubs']:
     assert c['club_id']==hashlib.sha256(('footballsim-global-v1:'+c['seed_id']).encode()).hexdigest()[:20]
 print('PASS regional R6 staging, identity, provenance, membership and repeat import')
+
+subprocess.run([sys.executable, str(root/'supplement.py'), '--check'], check=True)
+extra = read('supplement.json')
+known = {**clubs, **{c['club_id']:c for c in context['associate_clubs']}}
+known.update({c['club_id']:c for c in extra['existing_in_db150']})
+source_keys = sources | extra['sources'].keys()
+def entry(row):
+    return row['competition_id'], row['edition'], row['club_id']
+staged = {entry(m):m for m in db['memberships'] + context['associate_memberships']}
+def apply_supplement():
+    before = len(known), len(staged)
+    for club in extra['clubs']:
+        assert club['association_code'] in codes and club['evidence_ids'] in source_keys
+        assert known.setdefault(club['club_id'], club) == club
+    for m in extra['memberships']:
+        assert m['club_id'] in known and m['source_ids'] in source_keys
+        assert staged.setdefault(entry(m),m) == m
+    return len(known)-before[0], len(staged)-before[1]
+assert apply_supplement() == (47,90)
+assert apply_supplement() == (0,0)
+for item in extra['grounds'] + extra['ratings']:
+    assert item['club_id'] in known and item['source_id'] in source_keys
+assert {a['id'] for a in read('logo-manifest.json')['clubs']} <= known.keys()
+print('PASS supplement replay, references, logo inventory and gap reconciliation')

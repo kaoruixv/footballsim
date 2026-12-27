@@ -1,0 +1,385 @@
+{
+  "ksa_pro": {
+    "title": "Saudi_Pro_League_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASaudi_Pro_League_Logo.svg",
+    "credit": "Saudi Pro League",
+    "declared": "PD-simple",
+    "review": "Alternative source only. Keep the integration file pending review.",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Saudi_Pro_League_Logo.svg/250px-Saudi_Pro_League_Logo.svg.png",
+    "preview_sha256": "d13ad197d00682d3b6e587dd791944f75354369cc60ec9ee8f8fd0d29332a67a"
+  },
+  "e0f984e160ad82a55dae": {
+    "title": "Al-Hilal_SFC_logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Hilal_SFC_logo.svg",
+    "credit": "Al Hilal Saudi Club",
+    "declared": "CC-BY-4.0",
+    "review": "Alternative source only. Keep the integration file pending review.",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Al-Hilal_SFC_logo.svg/250px-Al-Hilal_SFC_logo.svg.png",
+    "preview_sha256": "3630398e77c95f3e33ba50fc8f64b754717e85370210cf8968f0692cc365ff1d"
+  },
+  "49f6d0b10ef597e5efd5": {
+    "title": "QSC-Emblem-RGB.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQSC-Emblem-RGB.svg",
+    "credit": "Qatar SC",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/QSC-Emblem-RGB.svg/250px-QSC-Emblem-RGB.svg.png",
+    "preview_sha256": "27c4e416a6d03721e284509b930b8d8641cdccb5931a7a454d50f0a7f3df852a",
+    "sha256": "b6cb3c10a6ad1a338613dd74c811cc2e064b911b38e50913a7f8a89fe75d2a81",
+    "size": 10883,
+    "width": 145,
+    "height": 200,
+    "opaque": true,
+    "asset": "assets/49f6d0b10ef597e5efd5.png"
+  },
+  "qat_t1": {
+    "title": "Doha_bank_stars_league.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADoha_bank_stars_league.png",
+    "credit": "Qatar Stars League",
+    "declared": "PD-simple",
+    "review": "download unavailable"
+  },
+  "ce850b55f69c4f2fe166": {
+    "title": "FK_Do’stlik_Toshkent_(logo).svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFK_Do%E2%80%99stlik_Toshkent_%28logo%29.svg",
+    "credit": "FK Do’stlik Toshkent",
+    "declared": "PD-simple",
+    "review": "historical identity unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/FK_Do%E2%80%99stlik_Toshkent_%28logo%29.svg/250px-FK_Do%E2%80%99stlik_Toshkent_%28logo%29.svg.png"
+  },
+  "uzb_t1": {
+    "title": "Uzbekistan_super_league_logo_2024.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AUzbekistan_super_league_logo_2024.png",
+    "credit": "Qamar0904",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Uzbekistan_super_league_logo_2024.png/330px-Uzbekistan_super_league_logo_2024.png",
+    "preview_sha256": "61981ad54291ebb43f44ddd0764c1432af107dfcb2a0aeecd8121d8b4c424e01",
+    "sha256": "4a1e2414bfa165700228025ba14080ebd61d8af6d9efed5668013b7082e8fef1",
+    "size": 8421,
+    "width": 200,
+    "height": 108,
+    "opaque": false,
+    "asset": "assets/uzb_t1.png"
+  },
+  "ksa_t2": {
+    "title": "Saudi_First_Division_League_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASaudi_First_Division_League_Logo.svg",
+    "credit": "Saudi Arabian Football Federation",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Saudi_First_Division_League_Logo.svg/330px-Saudi_First_Division_League_Logo.svg.png",
+    "preview_sha256": "dfdc87f0507c115e7e085e9f29fa6e0f8c714ee900bb88cbb1b5b4b0af932698",
+    "sha256": "bbb4dff5f3a213f4b90de0cdd86829eb5cfc81bcdcc2d6ed201af9145c40ef36",
+    "size": 14944,
+    "width": 200,
+    "height": 182,
+    "opaque": true,
+    "asset": "assets/ksa_t2.png"
+  },
+  "e901e4fe76b820a02b54": {
+    "title": "Al-Najmah_SC_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Najmah_SC_Logo.svg",
+    "credit": "Al-Najma",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Al-Najmah_SC_Logo.svg/250px-Al-Najmah_SC_Logo.svg.png",
+    "preview_sha256": "ece695dead680f3137d4fd2a66ff96065106bcdd21c8deb4e60e3e31cb0c0ba3",
+    "sha256": "6d464d320a6bce80bc980d2a22a43e625bf32a7dc4382722dd6624ea85fb50c6",
+    "size": 19804,
+    "width": 200,
+    "height": 194,
+    "opaque": true,
+    "asset": "assets/e901e4fe76b820a02b54.png"
+  },
+  "4ef26944abb7ece13e71": {
+    "title": "Al-Orobah_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Orobah_Logo.svg",
+    "credit": "Al-Orobah Saudi Football Club",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Al-Orobah_Logo.svg/330px-Al-Orobah_Logo.svg.png",
+    "preview_sha256": "3b6dac2775b841899df30e83678f2bc83a40f3a7a03d00482d70ef9137d7c6cf",
+    "sha256": "20758ef18b9a9fd5db7e3ed1b0c7132d696251112427066bdeee9cd29eb5ce9e",
+    "size": 10061,
+    "width": 96,
+    "height": 200,
+    "opaque": true,
+    "asset": "assets/4ef26944abb7ece13e71.png"
+  },
+  "37a05838c5ffa0be6509": {
+    "title": "Al-Qadsiah_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Qadsiah_Logo.svg",
+    "credit": "Al-Qadsiah Saudi Football Club",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Al-Qadsiah_Logo.svg/120px-Al-Qadsiah_Logo.svg.png",
+    "preview_sha256": "63d20cc84bb4df81318a86d0ce9c8711f1c0dbed661e4b37fe4e83f67bc391b5",
+    "sha256": "18a0f21380d9bedbb40aad0865cf136a449d421eda093c306b2d800ae6512c72",
+    "size": 17040,
+    "width": 95,
+    "height": 200,
+    "opaque": true,
+    "asset": "assets/37a05838c5ffa0be6509.png"
+  },
+  "fb3cf23714ab7f99ccba": {
+    "title": "Al_Fateh_SC_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl_Fateh_SC_Logo.svg",
+    "credit": "Cergun62",
+    "declared": "CC0-1.0",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Fateh_SC_Logo.svg/330px-Al_Fateh_SC_Logo.svg.png",
+    "preview_sha256": "aef1092f8b57cbb29b981dd10a97e1d4c7c971885272c61729c6408a48a89924",
+    "sha256": "1def62d6a66ec4fa9f46727ed1770d370187380b49254c134dd1658ed7123b2c",
+    "size": 20219,
+    "width": 200,
+    "height": 177,
+    "opaque": true,
+    "asset": "assets/fb3cf23714ab7f99ccba.png"
+  },
+  "3f0b4376f56eb41a942f": {
+    "title": "نادي_العروبة_الإماراتي.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%A8%D8%A9_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A.png",
+    "credit": "عزالدين أحمد",
+    "declared": "CC-BY-SA-4.0",
+    "review": "download unavailable"
+  },
+  "60cb2396776442161af9": {
+    "title": "DCFC+Logo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADCFC%2BLogo.jpg",
+    "credit": "Dubai City Football Club",
+    "declared": "PD-simple",
+    "review": "private review",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/DCFC%2BLogo.jpg/250px-DCFC%2BLogo.jpg",
+    "preview_sha256": "da6dd5a21c5616026be61aee4e1980a2af6999ebdf2fa177f2c2b9b7ac49cd9a",
+    "sha256": "9f16f61db23ee63f37dd51b583ee27d23e2b5dec8898fd925343ef72fd65328d",
+    "size": 47753,
+    "width": 200,
+    "height": 200,
+    "opaque": true,
+    "asset": "assets/60cb2396776442161af9.png"
+  },
+  "irq_t1": {
+    "title": "Iraqi_Premier_League_Logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AIraqi_Premier_League_Logo.png",
+    "credit": "www.alshorta.webs.com",
+    "declared": "PD-simple",
+    "review": "former league mark",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Iraqi_Premier_League_Logo.png/250px-Iraqi_Premier_League_Logo.png"
+  },
+  "UZB.Cup": {
+    "title": "Uzbekistan_Cup_2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AUzbekistan_Cup_2026.jpg",
+    "credit": "HusanSabitov",
+    "declared": "CC-BY-SA-4.0",
+    "review": "poster rather than standalone artwork",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Uzbekistan_Cup_2026.jpg/250px-Uzbekistan_Cup_2026.jpg"
+  },
+  "b04959dbe9fe045163d2": {
+    "title": "Al_Ahed_FC_logo_(2023).svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl_Ahed_FC_logo_%282023%29.svg",
+    "credit": "Al Ahed FC",
+    "declared": "PD-simple",
+    "review": "blank rendition rejected",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Al_Ahed_FC_logo_%282023%29.svg/250px-Al_Ahed_FC_logo_%282023%29.svg.png"
+  },
+  "tkm_t1": {
+    "title": "Türkmenistanyň_Ýokary_Ligasy.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AT%C3%BCrkmenistany%C5%88_%C3%9Dokary_Ligasy.png",
+    "credit": "TurkmenWiki",
+    "declared": "CC-BY-SA-4.0",
+    "review": "2017 edition only",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/T%C3%BCrkmenistany%C5%88_%C3%9Dokary_Ligasy.png/250px-T%C3%BCrkmenistany%C5%88_%C3%9Dokary_Ligasy.png"
+  },
+  "93f9956201d9c09493a5": {
+    "title": "FK_Alga_Bishkek_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFK_Alga_Bishkek_Logo.svg",
+    "credit": "Leonid 2",
+    "declared": "CC-BY-SA-3.0",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/FK_Alga_Bishkek_Logo.svg/330px-FK_Alga_Bishkek_Logo.svg.png",
+    "preview_sha256": "6f3cd1e6961837c042ae179ec9fd6f7c383453af9e76f6563a7aa377e8a2fbda",
+    "sha256": "a95add466f6fe8986402dfdffbfcf2b21e079cb53fe75ebef7d5a636b3495175",
+    "size": 63318,
+    "width": 200,
+    "height": 200,
+    "opaque": true,
+    "asset": "assets/93f9956201d9c09493a5.png"
+  },
+  "4bc404ced5dacd3f78ff": {
+    "title": "Al_ittihad_Aleppo_(Syrian_Premier_League).png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl_ittihad_Aleppo_%28Syrian_Premier_League%29.png",
+    "credit": "Goggels.theo",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed"
+  },
+  "f08ad15637b0ea4be196": {
+    "title": "Al-Ahli_Sana'a.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Ahli_Sana%27a.png",
+    "credit": "Al Ahli Sanaa Media center",
+    "declared": "CC-BY-SA-4.0",
+    "review": "download unavailable"
+  },
+  "afc_acle": {
+    "title": "AFC_Champions_League_Elite_Badge_Home.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAFC_Champions_League_Elite_Badge_Home.png",
+    "credit": "Hosamsaa",
+    "declared": "CC0-1.0",
+    "review": "shirt badge, not primary competition logo",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/AFC_Champions_League_Elite_Badge_Home.png/250px-AFC_Champions_League_Elite_Badge_Home.png"
+  },
+  "uafa_club": {
+    "title": "Text_Arab_Club_Champions_Cup_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AText_Arab_Club_Champions_Cup_logo.png",
+    "credit": "Islam90",
+    "declared": "PD-simple",
+    "review": "private review",
+    "preview": "https://upload.wikimedia.org/wikipedia/commons/0/00/Text_Arab_Club_Champions_Cup_logo.png",
+    "preview_sha256": "fb825f89a4e1f60cd3bfb4a0b738e866b0ad4a42cecd7f2f01e4311b816b52a4",
+    "sha256": "6062a39fcc5d68e0be9bcbea5771f7a6a8af0965fc331442d754b05908cf0abe",
+    "size": 15718,
+    "width": 200,
+    "height": 51,
+    "opaque": false,
+    "asset": "assets/uafa_club.png"
+  },
+  "1832fc1ad9c53356df9c": {
+    "title": "Al-Ittihad_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Ittihad_logo.png",
+    "credit": "MichałTube5",
+    "declared": "CC0-1.0",
+    "review": "club and version unclear",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Al-Ittihad_logo.png/330px-Al-Ittihad_logo.png"
+  },
+  "7de9979dfbd6b9f5f51e": {
+    "title": "Nassr_FC_Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANassr_FC_Logo.svg",
+    "credit": "Al Nassr FC",
+    "declared": "PD-simple",
+    "review": "Alternative source only. Keep the integration file pending review.",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/330px-Nassr_FC_Logo.svg.png",
+    "preview_sha256": "04de869e50d2e6012d652932b0ed741acafaa5abedd3ad3211d4e6f6113aab48"
+  },
+  "fbb42ac39ca77f02fcbf": {
+    "title": "Saipa_Football_Club_de_Tehran.svg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASaipa_Football_Club_de_Tehran.svg",
+    "credit": "selbst 2008",
+    "declared": "PD-simple",
+    "review": "corporate symbol, club version needs review",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Saipa_Football_Club_de_Tehran.svg/250px-Saipa_Football_Club_de_Tehran.svg.png"
+  },
+  "a981726173595cc0bba5": {
+    "title": "شعار_نادي_العين_IMG_3580.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B9%D9%8A%D9%86_IMG_3580.png",
+    "credit": "ASMT12",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B9%D9%8A%D9%86_IMG_3580.png/250px-%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B9%D9%8A%D9%86_IMG_3580.png"
+  },
+  "6712a5335f6d324236b2": {
+    "title": "Aluminium Arak logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aluminium_Arak_logo.svg",
+    "credit": "Reza.Razi18",
+    "declared": "CC-BY-SA-4.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Aluminium_Arak_logo.svg/330px-Aluminium_Arak_logo.svg.png"
+  },
+  "bfa271d05dbf8be6f7f2": {
+    "title": "Logo Chadormalu Ardakan.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Chadormalu_Ardakan.png",
+    "credit": "Hamidmoshtaghii",
+    "declared": "CC-BY-SA-4.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Logo_Chadormalu_Ardakan.png/250px-Logo_Chadormalu_Ardakan.png"
+  },
+  "9ba68a389005fc08b08f": {
+    "title": "Mes Shahr-e Babak.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Mes_Shahr-e_Babak.png",
+    "credit": "Alireza1390A",
+    "declared": "CC0-1.0",
+    "review": "download unavailable"
+  },
+  "2d209f670aac85f257af": {
+    "title": "Tractor-logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tractor-logo.svg",
+    "credit": "Tractor Sports Club",
+    "declared": "PD-simple",
+    "review": "opaque raster, verify background",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tractor-logo.svg/330px-Tractor-logo.svg.png",
+    "preview_sha256": "a20c7f8de44ec8bf2f37f9875b9f7641eb3c6e77dbf8d7b5822776f4e8ff549f",
+    "sha256": "5ccc10d5619580d33ab0456181f7a06b12cd22d4b51199f979f3389e4f04d8e4",
+    "size": 21951,
+    "width": 200,
+    "height": 144,
+    "opaque": true,
+    "asset": "assets/2d209f670aac85f257af.png"
+  },
+  "c032a1145bc66c2688d9": {
+    "title": "شعار_النادي.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B4%D8%B9%D8%A7%D8%B1_%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A.png",
+    "credit": "Faisal Ayed Otaibi",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A.png/250px-%D8%B4%D8%B9%D8%A7%D8%B1_%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A.png"
+  },
+  "954004d5362e4c6b9bac": {
+    "title": "AL_Nasr_SC_Logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAL_Nasr_SC_Logo.png",
+    "credit": "Al-Nasr Sporting Club",
+    "declared": "CC-BY-SA-4.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/AL_Nasr_SC_Logo.png/250px-AL_Nasr_SC_Logo.png"
+  },
+  "f8ef45202a1be033d798": {
+    "title": "Al-Wahda_SC_(Syria)_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Wahda_SC_%28Syria%29_logo.png",
+    "credit": "Mjs 78",
+    "declared": "CC-BY-SA-4.0",
+    "review": "uploader authority unconfirmed"
+  },
+  "e75d3969dc638d1031a8": {
+    "title": "شعار_نادي_الشرطة_السوري.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A.png",
+    "credit": "Nabelalmohsen",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A.png/250px-%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A.png"
+  },
+  "a34fc5923008ef8b9062": {
+    "title": "Al-Hazem_SC_logo.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Hazem_SC_logo.png",
+    "credit": "Al-Hazem SC",
+    "declared": "PD-simple",
+    "review": "private review",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Al-Hazem_SC_logo.png/330px-Al-Hazem_SC_logo.png",
+    "preview_sha256": "dfc26bb0e4b2fe21ddb0e3954a7e3640d60ea1319d29511d65a6f78c2c0d66f0",
+    "sha256": "f2ec57fa3bbd1dcb62c9354b0bf884b8b7f25c3ad45e3f87e0f4ca4ce7a59f79",
+    "size": 14048,
+    "width": 115,
+    "height": 200,
+    "opaque": false,
+    "asset": "assets/a34fc5923008ef8b9062.png"
+  },
+  "594012dd1363c6452bb4": {
+    "title": "شعار_نادي_الدرعية.png",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AF%D8%B1%D8%B9%D9%8A%D8%A9.png",
+    "credit": "WaleedKhalid6",
+    "declared": "CC0-1.0",
+    "review": "uploader authority unconfirmed",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AF%D8%B1%D8%B9%D9%8A%D8%A9.png/250px-%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AF%D8%B1%D8%B9%D9%8A%D8%A9.png",
+    "preview_sha256": "3da90f97b504c9b2a755f4242f00e13c0fb8f66535569bc4be346f35d3f4ff2f",
+    "sha256": "a0354fefc03fb557024901fde4e6d49da2d33569dec755d8ff5ebacb5acb9cae",
+    "size": 17465,
+    "width": 147,
+    "height": 200,
+    "opaque": false,
+    "asset": "assets/594012dd1363c6452bb4.png"
+  },
+  "8eceed5d5f97da590ffd": {
+    "title": "شعار نادي السد.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B3%D8%AF.jpg",
+    "credit": "Alsadd club of Qatar",
+    "declared": "CC-BY-SA-4.0",
+    "review": "download unavailable"
+  }
+}

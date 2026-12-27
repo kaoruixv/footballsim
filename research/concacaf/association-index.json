@@ -1,0 +1,702 @@
+{
+  "source": 180,
+  "associations": {
+    "AIA": {
+      "name": "Anguilla",
+      "systems": [],
+      "cup_club_ids": [
+        "5224fa7ce703ed870266",
+        "7183fadbf895d94e24db"
+      ],
+      "scope": "cup_only"
+    },
+    "ATG": {
+      "name": "Antigua and Barbuda",
+      "systems": [],
+      "cup_club_ids": [
+        "2efb8c8b80b57f5e7467"
+      ],
+      "scope": "cup_only"
+    },
+    "ARU": {
+      "name": "Aruba",
+      "systems": [],
+      "cup_club_ids": [
+        "40c2b201dd6903e71549"
+      ],
+      "scope": "cup_only"
+    },
+    "BAH": {
+      "name": "Bahamas",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "archive"
+    },
+    "BRB": {
+      "name": "Barbados",
+      "systems": [],
+      "cup_club_ids": [
+        "a779ed6379665b8fd99c"
+      ],
+      "scope": "cup_only"
+    },
+    "BLZ": {
+      "name": "Belize",
+      "systems": [],
+      "cup_club_ids": [
+        "6b8ef80697c0e2ac1282"
+      ],
+      "scope": "cup_only"
+    },
+    "BER": {
+      "name": "Bermuda",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "archive"
+    },
+    "BES": {
+      "name": "Bonaire",
+      "systems": [],
+      "cup_club_ids": [
+        "c00b8b5db859a68034dd"
+      ],
+      "scope": "cup_only"
+    },
+    "VGB": {
+      "name": "British Virgin Islands",
+      "systems": [],
+      "cup_club_ids": [
+        "1e2278d5a803ab80bf1f",
+        "7eed9587b3abc5733878"
+      ],
+      "scope": "cup_only"
+    },
+    "CAN": {
+      "name": "Canada",
+      "systems": [
+        "ab",
+        "bc",
+        "can_champ",
+        "cpl",
+        "on1",
+        "on2",
+        "on3",
+        "pr",
+        "qc",
+        "qc2",
+        "qc3"
+      ],
+      "cup_club_ids": [
+        "05c7021dcec20675016a",
+        "1a2934b92b82c27eea6a",
+        "2ad8378b585a026a32c6",
+        "663cdbe54125817dc3ba",
+        "737e5c8cc60e0cfd5668",
+        "815e96a14ecb5b7a44c6",
+        "87bf413aeef5a7cb6b60",
+        "928c8204d199e32167d3",
+        "9354fc1aa32379b93a44",
+        "9d9a7d9e82c4ced0c3fb",
+        "b905e8d25f45979ad3db",
+        "c86fd0fd96b9813f35a2",
+        "cc62c88075783637dbaf",
+        "dc13b62df9324cb1ac01",
+        "e242437062255090fa9f",
+        "e5ec3394c2ecf1db20c7",
+        "e5f910c13b23049bb342",
+        "e6073d27a0763a48511b",
+        "eaa23cf05b4914dcff91",
+        "eccdf5daac5014671657"
+      ],
+      "scope": "target"
+    },
+    "CAY": {
+      "name": "Cayman Islands",
+      "systems": [],
+      "cup_club_ids": [
+        "411c7bf4c22244292e68",
+        "63daed9ab553540a0bec"
+      ],
+      "scope": "cup_only"
+    },
+    "CRC": {
+      "name": "Costa Rica",
+      "systems": [
+        "crc1",
+        "crc2",
+        "crc3",
+        "crc_cup"
+      ],
+      "cup_club_ids": [
+        "370bb679a8a25d04475a",
+        "407c3758e00c4dc169d8",
+        "448ddffdcd7fced275ab",
+        "492263a2d247c0ee50b7",
+        "4c663887c9e4cb3939b5",
+        "665f300cb94f93f1e3c2",
+        "7b04ed4052ae68d67961",
+        "836e34b2a397def141bb",
+        "97521282a74c7c5a5f72",
+        "99b26fb8f90171b35f3b",
+        "a7887d20514628fde717",
+        "b2e1af4f7aca37d3cef1",
+        "b2f8a51848e4a2eeffcc",
+        "c7a66a16ed8270e259bb",
+        "d1c222f0f10e039aaee9",
+        "d645784f4f1191f1cfa2",
+        "de23a04fd7982d58da93",
+        "e09cdf190f105b2a9d31",
+        "f816a491cef897d3a448",
+        "fe0f0f7bc9383ea31f6e"
+      ],
+      "scope": "target"
+    },
+    "CUB": {
+      "name": "Cuba",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "archive"
+    },
+    "CUW": {
+      "name": "Curaçao",
+      "systems": [],
+      "cup_club_ids": [
+        "abb277992b6047aa041c"
+      ],
+      "scope": "cup_only"
+    },
+    "DMA": {
+      "name": "Dominica",
+      "systems": [],
+      "cup_club_ids": [
+        "6a240c62a239e7af71d9"
+      ],
+      "scope": "cup_only"
+    },
+    "DOM": {
+      "name": "Dominican Republic",
+      "systems": [
+        "dom1",
+        "dom2"
+      ],
+      "cup_club_ids": [
+        "3a67b7df939e662bec6d",
+        "6ded579c960560a447b6",
+        "8c717460c28f5817a3cb",
+        "bfc83dedc9e514368195",
+        "d4c4e60d70fb4c8a7336"
+      ],
+      "scope": "target"
+    },
+    "SLV": {
+      "name": "El Salvador",
+      "systems": [
+        "slv1",
+        "slv2",
+        "slv3",
+        "slv_asc",
+        "slv_cup"
+      ],
+      "cup_club_ids": [
+        "09489335ed63d46800e2",
+        "0ae4d8438733f672f424",
+        "1304d7c803d54121d6cc",
+        "404dabfe8f0d21b2ab5f",
+        "5087cf13db5dcf2be425",
+        "530ed2eb541276dff4fa",
+        "59cc69ba2f5314e2e001",
+        "5d84a5791ac628334bd0",
+        "785ddfca670fbd53b13a",
+        "790a7691a89561a2b35b",
+        "7e2cc35df8ad9e49e5f4",
+        "7eea26385025a33bfc03",
+        "7f6e5b7f87e5c05870ee",
+        "8052a5f97bef324288e5",
+        "83b04de4adc26e8ccf3c",
+        "882abe879bc80b53a79b",
+        "882fd412d5a9ba141cab",
+        "923e04fe4d7d1eb2bcea",
+        "9ba75dacab4fa02e0810",
+        "b9d47fa0a8df971e66f3",
+        "c79d4d7e41e6cabea204",
+        "c89c9bdde85714ec1fa2",
+        "c95a32f9d5aee47e7d9a",
+        "fe97a71a688a3ccb66c4"
+      ],
+      "scope": "target"
+    },
+    "GUF": {
+      "name": "French Guiana",
+      "systems": [],
+      "cup_club_ids": [
+        "a313c78f016013873d11"
+      ],
+      "scope": "cup_only"
+    },
+    "GUA": {
+      "name": "Guatemala",
+      "systems": [
+        "gua1",
+        "gua2",
+        "gua3"
+      ],
+      "cup_club_ids": [
+        "86e446f3abcc1b891cda",
+        "acf1a284de4bde0fe9fa",
+        "b04e9c5f3a0cc0de6ed9",
+        "c8751f7ab10f3c9c2dfd"
+      ],
+      "scope": "target"
+    },
+    "GRN": {
+      "name": "Grenada",
+      "systems": [],
+      "cup_club_ids": [
+        "79f4887c6c7794136598",
+        "c36fbecdeeb5ffe5c32e"
+      ],
+      "scope": "cup_only"
+    },
+    "GLP": {
+      "name": "Guadeloupe",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "archive"
+    },
+    "GUY": {
+      "name": "Guyana",
+      "systems": [],
+      "cup_club_ids": [
+        "1e819918bd25e2a5c8c7",
+        "c79933467c14ef586c03"
+      ],
+      "scope": "cup_only"
+    },
+    "HAI": {
+      "name": "Haiti",
+      "systems": [],
+      "cup_club_ids": [
+        "59ba57f7ec55db1adc08",
+        "747b84da32d803ae7a57",
+        "b33e28c722845a161fc1",
+        "bc37d94c9d68fa52e253"
+      ],
+      "scope": "cup_only"
+    },
+    "HON": {
+      "name": "Honduras",
+      "systems": [
+        "hon1",
+        "hon2",
+        "hon3"
+      ],
+      "cup_club_ids": [
+        "431b73da43f32137093e",
+        "97c83d408cc305037c42",
+        "f157dbd0c7647ce23d5e",
+        "f1ad23f114ecf4ae62af"
+      ],
+      "scope": "target"
+    },
+    "JAM": {
+      "name": "Jamaica",
+      "systems": [
+        "jam1",
+        "jam2"
+      ],
+      "cup_club_ids": [
+        "5b0751874c30e9908af9",
+        "869b0d122ad3fa7d2582",
+        "9431171c118b373d3f7a",
+        "acf817111d34498f713d"
+      ],
+      "scope": "target"
+    },
+    "MTQ": {
+      "name": "Martinique",
+      "systems": [],
+      "cup_club_ids": [
+        "e387a8d0ede2ab3ee1bd"
+      ],
+      "scope": "archive"
+    },
+    "MEX": {
+      "name": "Mexico",
+      "systems": [
+        "mex_ligamx",
+        "mx_a",
+        "mx_b",
+        "mx_exp",
+        "mx_pp",
+        "tdp"
+      ],
+      "cup_club_ids": [
+        "0dc5c66fed8ee24c6d9a",
+        "1167f7bf8cc55cc39bd3",
+        "300cd47e690b46dccef2",
+        "361ff55cbaea09ae6ba7",
+        "5b80e3feaf685cdc0f63",
+        "5d8ad0c3ffd1191e2a94",
+        "65edd5c3f497bbe7f8e2",
+        "66179ed94aca82e0d327",
+        "6a757e6dfd9dd848369d",
+        "8a9a1e4a62af29e8432e",
+        "92590e7711884f0668d1",
+        "9820cb6a7c1432668ae4",
+        "9d79a3b65ea7c5fa63d0",
+        "c404e0df7809681cbe1b",
+        "cd8a78043d6784c2a07a",
+        "cd916494e41dac162efc",
+        "db81498102655c7e5bb4",
+        "f533eedd19fde3c99f4e",
+        "fe8c7889e5ddafc18b11"
+      ],
+      "scope": "target"
+    },
+    "MSR": {
+      "name": "Montserrat",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "index_only",
+      "note": "Source 188 records no championship in 2020–25. No verified 2026 field."
+    },
+    "NCA": {
+      "name": "Nicaragua",
+      "systems": [],
+      "cup_club_ids": [
+        "2f9bb224999aad34df58",
+        "338b640a4cfafcb7099b",
+        "8c1c5159189d87330604"
+      ],
+      "scope": "cup_only"
+    },
+    "PAN": {
+      "name": "Panama",
+      "systems": [
+        "pan1",
+        "pan2",
+        "pan3"
+      ],
+      "cup_club_ids": [
+        "3e6bbdf325f24a5db432",
+        "4c8f3bc44f6d6272cb7d",
+        "6973db7226764c4b5a76",
+        "aa4fe5f9ad8212107d70",
+        "ff579638ca6f54ef33b4"
+      ],
+      "scope": "target"
+    },
+    "PUR": {
+      "name": "Puerto Rico",
+      "systems": [],
+      "cup_club_ids": [
+        "9f0bda4f0c3fb502ca16",
+        "d62b58068663113a6002"
+      ],
+      "scope": "cup_only"
+    },
+    "SKN": {
+      "name": "Saint Kitts and Nevis",
+      "systems": [],
+      "cup_club_ids": [
+        "40be84721c07dd60bbea"
+      ],
+      "scope": "cup_only"
+    },
+    "LCA": {
+      "name": "Saint Lucia",
+      "systems": [],
+      "cup_club_ids": [
+        "144011640491edd165fb"
+      ],
+      "scope": "cup_only"
+    },
+    "MAF": {
+      "name": "Saint-Martin",
+      "systems": [],
+      "cup_club_ids": [],
+      "scope": "index_only",
+      "note": "Source 189 lacks a confirmed edition. Keep separate from Sint Maarten."
+    },
+    "VIN": {
+      "name": "Saint Vincent and the Grenadines",
+      "systems": [],
+      "cup_club_ids": [
+        "ddbe2741f501f0ae3afb"
+      ],
+      "scope": "cup_only"
+    },
+    "SXM": {
+      "name": "Sint Maarten",
+      "systems": [],
+      "cup_club_ids": [
+        "981c6156a670209e5e4d"
+      ],
+      "scope": "cup_only"
+    },
+    "SUR": {
+      "name": "Suriname",
+      "systems": [],
+      "cup_club_ids": [
+        "10d82cd86e2101990c73",
+        "8ee7890c03063d4c2f5d",
+        "ed3baa7049f82214b1b2"
+      ],
+      "scope": "cup_only"
+    },
+    "TCA": {
+      "name": "Turks and Caicos Islands",
+      "systems": [],
+      "cup_club_ids": [
+        "2e05bc5c8d8849018d65",
+        "e48b7715361837c9a0c1"
+      ],
+      "scope": "cup_only"
+    },
+    "TRI": {
+      "name": "Trinidad and Tobago",
+      "systems": [
+        "tri1",
+        "tri2"
+      ],
+      "cup_club_ids": [
+        "131393d54644bb907831",
+        "43989c009c6c762093e6",
+        "61e563d3aa8c38989101",
+        "7da3e17e4d8f33101ebc",
+        "806350f93c791b519c9f",
+        "ed76c9f48fe73cc5dcb1"
+      ],
+      "scope": "target"
+    },
+    "VIR": {
+      "name": "U.S. Virgin Islands",
+      "systems": [],
+      "cup_club_ids": [
+        "936d984cf1947455e0b1",
+        "eb9b22322d5376fe936a"
+      ],
+      "scope": "cup_only"
+    },
+    "USA": {
+      "name": "United States",
+      "systems": [
+        "mls",
+        "mlsnp",
+        "us_open",
+        "usl_1",
+        "usl_c",
+        "usl_cup"
+      ],
+      "cup_club_ids": [
+        "012488027dbb527a7574",
+        "02f44125c00984b31e88",
+        "0347b59dfb6eed346085",
+        "0391507079bbe29ccc58",
+        "090fe135eab6a81dd416",
+        "0da6e303c25aa834dec9",
+        "0dcfddf5cb7e7233f783",
+        "0f14028007fe3c419e55",
+        "0fd679fcd776ea03df81",
+        "100bca29b7a7a2e0c802",
+        "14cc53ba2e58ec6c6cd3",
+        "18542d05a2d51a9f450d",
+        "19fe5265ad8ab04ec555",
+        "1e6bc6ca684b9842e348",
+        "21e369cd6ab4fc6a41f7",
+        "2308e8e57a97a4e3a06f",
+        "238753f03e0bc0a69457",
+        "23d5730bdf3b5d34b051",
+        "255875516d6d71835364",
+        "281dc13d5c28c034243d",
+        "2985abdc2e598f63f2fe",
+        "29c5c1bb7f71a741ebd6",
+        "29d9d87d82837cc281e1",
+        "2b49dad448bb749ac16c",
+        "2d3d626f9075c0b45cb7",
+        "3017a22470d2d9719ee6",
+        "30388ef4f9d896377efa",
+        "35254edda0bb216e91dc",
+        "35ad841ce408f6a38ca1",
+        "36169f49e46cb3c03e73",
+        "36af7417ecb32fa03b22",
+        "3e00b610dc1347022bef",
+        "41535735b1fef6ddacf9",
+        "425956a1f111d170c164",
+        "42e642eb0aeb50010ae9",
+        "4390b46f310c96de2f7b",
+        "463cfb0eca21556251ef",
+        "466c0c41ea9bc10f9cb8",
+        "469598840ebffce12599",
+        "46d3f05a93858ff68ab5",
+        "52005608aaade299e11b",
+        "5354a590eba1d3536fc5",
+        "5524cde2ab797706a25a",
+        "5732d3b007ed955c8b2a",
+        "5bb2987c8f5b3c809ce8",
+        "5bb806734de11b8ba8a0",
+        "5c652e33bfd6a4192dae",
+        "5f00855e1223efe5e602",
+        "617453c9379350c5b598",
+        "63541f085f93ceb9d134",
+        "642b34d72d3f20460817",
+        "6559659147656b9e139d",
+        "67da91d5491b6ea2d4f4",
+        "68e919508cbd8ea510a2",
+        "6a8caf5dbfac8671b4f5",
+        "6a9ef9c0ab7ebc9c49ce",
+        "6ccce9b2943cd6f7c6a7",
+        "6ce42cfe823343e860d7",
+        "6d7e1aef8afef663c8bc",
+        "6df512ec067c7f0399eb",
+        "6e812d96cd5d20103ed0",
+        "72c808044e6019c5d889",
+        "752b930864f6a0b40cb7",
+        "76599c32609b552ac0f0",
+        "78347d24dc9a0753261f",
+        "79385bc2510dd0557394",
+        "7c2e7733c3a3c8b6d33a",
+        "7fceac5f7ed55eaef016",
+        "819c30b4ae7fdf1f2443",
+        "86850295451cfbc809bb",
+        "88aa1feb6de7785d0f6a",
+        "8bb0e74fe6c587f0fd30",
+        "8c1de2948314297edef9",
+        "8c607b3f4623fbe408d9",
+        "8c6c641a84fa0b8df2e8",
+        "8e1046e7cca288ee83a2",
+        "90768df4cfaf47af4250",
+        "9249ff5536fa4cb07265",
+        "92f70cb05f9a3f38e467",
+        "95066f2d408158b4ab35",
+        "993844cb5d30634fa664",
+        "9ac14a549c0776a7ad99",
+        "9e4b021ad254170d4359",
+        "9ee77ffbbed39b13a394",
+        "a080f4961369f640b5c3",
+        "a3dc19d2dabb5aaec127",
+        "a770498a6487050163e8",
+        "a9475959890a984aaa8a",
+        "a98543afaf76365099b4",
+        "aa8bab1bceaf78a18aed",
+        "ab2e39984e3076bdf559",
+        "aca46ec00412ba56c70d",
+        "af1fe375697b89b944a2",
+        "b06a72c0de3fd3f448c6",
+        "b10d950537a4f5cc4a5d",
+        "b2e1f164ccbc82962cd9",
+        "b674313486f989e20404",
+        "b7bee8ad9198154a8fb9",
+        "b8d836e13c91b80380df",
+        "bb259649d4f6a455f88c",
+        "bec32d465ed2b0a6aa2a",
+        "cd3be1292204382201f2",
+        "cd4712965f98d28636a2",
+        "ce0966a7d0ac1221cdb7",
+        "d03fa98f532027b5607f",
+        "d3a73a30dc1fe33d6fda",
+        "d5232c0927b3aa817f8f",
+        "d55cab64cb8946dd305d",
+        "d70de22cd36fe73ccd4f",
+        "d870c71d633de5a21d8a",
+        "da97dd17c9cd13104b20",
+        "dcf9ce558752dd525fcb",
+        "e318bb54cf51b2d7b1a0",
+        "e3f9c64ae58b1e8214ba",
+        "e6f7fd274303fd85402a",
+        "e7945ee69b1c1b31b281",
+        "e801f0eaa6158de356a3",
+        "ea89c5169924f8d6e804",
+        "effa27938b2a43882cfc",
+        "f19536bd72cdcaae933f",
+        "f19b6a5f9751c0a0e8c4",
+        "f57cff0cb5139becb997",
+        "f58ed1f847635d001e64",
+        "f7bedb91f8c12703d473",
+        "f855ed5a448464527d7e",
+        "f9c7a096be426cab3db4",
+        "fa27e618e1e83890b5a6",
+        "fac1e17effb8736abf60",
+        "fae9ded5e329c6bfa9b4",
+        "fda64ff6a270c43a2419",
+        "fec0c76d763eb8d11305",
+        "ff4c6ca063f519da2d42"
+      ],
+      "scope": "target"
+    }
+  },
+  "competition_leads": [
+    [
+      "can_champ",
+      "Campeonato Canadiense",
+      "https://es.besoccer.com/competicion/equipos/campeonato_canadiense",
+      "https://cdn.resfu.com/media/img/league_logos/campeonato_canada.png?lossy=1&size=120x"
+    ],
+    [
+      "crc_cup",
+      "Copa Costa Rica",
+      "https://es.besoccer.com/competicion/equipos/copa_costa_rica",
+      "https://cdn.resfu.com/media/img/league_logos/copa-costa-rica.png?lossy=1&size=120x"
+    ]
+  ],
+  "review_only": {
+    "JAM": [
+      "KSAFA Super League",
+      "South Central Confederation Super League",
+      "Eastern Confederation Super League",
+      "Western Confederation Super League"
+    ],
+    "TRI": [
+      "TT Super League",
+      "Tobago Premier Division",
+      "Charity Shield",
+      "League Cup",
+      "Classic",
+      "Goal Shield",
+      "Pro Bowl",
+      "Super League Cup"
+    ],
+    "PAN": [
+      "Liga Nacional de Ascenso",
+      "Copa Rommel Fernández"
+    ],
+    "HON": [
+      "Honduran Supercup"
+    ],
+    "MEX": [
+      "Ascenso MX",
+      "Supercopa MX"
+    ],
+    "CAN": [
+      "Challenge Trophy"
+    ],
+    "USA": [
+      "National Amateur Cup",
+      "Hank Steinbrecher Cup",
+      "George F. Donnelly Cup"
+    ],
+    "DOM": [
+      "Primera División de República Dominicana"
+    ],
+    "GUA": [
+      "Tercera División de Guatemala"
+    ]
+  },
+  "lead_policy": "Identification only. Rights and edition unverified. No runtime use or hotlinking.",
+  "tier_two_final_points": [
+    {
+      "club_id": "878011431e22dde377ef",
+      "competition_id": "tri2",
+      "edition": "2025-26",
+      "points": 44,
+      "source": 179
+    },
+    {
+      "club_id": "5ecb07252ad3799f3fcd",
+      "competition_id": "tri2",
+      "edition": "2025-26",
+      "points": 38,
+      "source": 179
+    }
+  ]
+}

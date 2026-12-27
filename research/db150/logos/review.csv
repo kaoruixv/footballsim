@@ -33,6 +33,8 @@ HUN,CREDOBUS MOSONMAGYARÓVÁR,a8014ac797fee2a3cf3c,missing,alias,,
 MKD,FK Makedonija Skopje,044d1db9bb0b7ea04804,missing,"identity,profile",,
 MKD,KF Shkupi,3331501c11f3aeff3c3e,missing,"identity,profile",,
 ROU,Gloria Bistrița II,3d4659f1631de216bd31,missing,parent-review,,
+SGP,South Avenue SC,230ae4240ef8b32ac8dd,missing,alias,,
+SGP,South Avenue SC,77cbff1d53d8057260ff,missing,alias,,
 SRB,FK Javor Ivanjica,6836594e66d4c6af4bbb,missing,"identity,profile",,
 SVK,1. FC Tatran Prešov,7d23bd75c0445e0b1d8c,missing,"identity,profile",,
 UKR,FC Metalist Kharkiv,1a8650fe31ba9d9067f4,missing,"identity,profile",,
@@ -42,3 +44,56 @@ UKR,Trostianets,76155c9f89e09856e4ec,missing,alias,,
 UKR,FC Chornomorets Odesa,7f4691920a4fc1dcaf25,missing,"identity,profile",,
 UKR,Trostianets,9592689471a21681bf94,missing,alias,,
 WAL,Holywell Town,183dad2c49b9a4efcc6f,missing,"identity,profile",,
+ENG,AFC Whyteleafe,8e13f55868629b30aa72,direct,conflicting-art,club-data/c0-18/crests/8e13f55868629b30aa72.svg,052e3cf0e50a12e9925b634fbec86971b067053e854c174aebe423c670213f38
+ENG,Hemel Hempstead Town,8e6013387d79fdc4f7a3,direct,conflicting-art,club-data/c0-18/crests/8e6013387d79fdc4f7a3.svg,0795eb51ae36797e9976e35946a663c55dbe21e1a5ead829057cb14dd1a0918f
+ENG,Kettering Town FC,a6dd844c8e3b73351b20,direct,conflicting-art,club-data/c0-18/crests/a6dd844c8e3b73351b20.svg,0b3984b4eb25942c537ea6ab7917316a7b8fba6d91c5d88ec2f05ba0ed708b61
+ENG,Maldon & Tiptree FC,a4e033afaeecf0edf371,direct,conflicting-art,club-data/c0-18/crests/a4e033afaeecf0edf371.svg,0c7219e3fddf92dbd4c3e84b93b31a78f6e67a36271f1671725b5debd0bc9317
+ENG,Hanwell Town,f19fe5907addd773b243,direct,conflicting-art,club-data/c0-18/crests/f19fe5907addd773b243.svg,10ab3d8464e4b3866302c62c5e98b9eb572e1dfd3d16fd0867c4f24bd37d847b
+ENG,Banbury United,7a6014909dcb404900f2,direct,conflicting-art,club-data/c0-18/crests/7a6014909dcb404900f2.svg,24e8d1d7311b7dbb2382548df4a1d8386cb747f339e86713f4baa35d8268cdd4
+ENG,Peterborough Sports,ee8c73fe05aac2b774ba,direct,conflicting-art,club-data/c0-18/crests/ee8c73fe05aac2b774ba.svg,253103ee592bbb9748518b1029a886a356fb2e019dcea69cc0e840bd071c316f
+ENG,Hampton & Richmond Borough FC,69f9290387d5d1d756f8,direct,conflicting-art,club-data/c0-18/crests/69f9290387d5d1d756f8.svg,25604151bcf399b9c0543bca03026b0850c7d029b6d192b84fd65cce09cd3200
+ENG,Tonbridge Angels,15d9fcf08d4a8e6617be,direct,conflicting-art,club-data/c0-18/crests/15d9fcf08d4a8e6617be.svg,25cc2152ba46799b9786bb7cde5344852a1430790240b861e5cf83786ccbeb26
+ENG,Chelmsford City,c8b61445f777f6602313,direct,conflicting-art,club-data/c0-18/crests/c8b61445f777f6602313.svg,2f88461c6b35ccf419c0d45a66d889076585f2d7b16a64e0b68928f72d30c570
+ENG,Chesham United,d92d4fae5ef5a5696825,direct,conflicting-art,club-data/c0-18/crests/d92d4fae5ef5a5696825.svg,327e3860e03f44511f83fb3868196d0c33533952e2f75800907d838b02211292
+ENG,Bedford Town,399d6a3604728046b1e7,direct,conflicting-art,club-data/c0-18/crests/399d6a3604728046b1e7.svg,35294d6e4f76e901ea440d85a4da8e13dac6d12793baabd30e868b35f28813ad
+ENG,Taunton Town,cebe6797f30808d7f059,direct,conflicting-art,club-data/c0-18/crests/cebe6797f30808d7f059.svg,3a59ed145b31fe0db74a7547776188d415ccec05a2a649c41a739f9cc85ce1da
+ENG,FC United of Manchester,0386d3e386a1dbd9884a,direct,conflicting-art,club-data/c0-18/crests/0386d3e386a1dbd9884a.svg,3b68c51601c3f2a86a57857c77f5552d24297cfd4d09f67ac51690158c5ac29d
+ENG,Racing Club Warwick,61aa564eb93e8b1cf483,direct,conflicting-art,club-data/c0-18/crests/61aa564eb93e8b1cf483.svg,3d43ab1ad06972077b5c4775fad139a6d9bae6e2662754c14ba5c22adcec7c37
+ENG,Chippenham Town FC,ac7b69f0f985ee6c266a,direct,conflicting-art,club-data/c0-18/crests/ac7b69f0f985ee6c266a.svg,3ea908615e4335c0996d343b77daf14ad999eec4a424793af27c0308b5d12730
+ENG,Frome Town,0537ff45cd4843d9c5b0,direct,conflicting-art,club-data/c0-18/crests/0537ff45cd4843d9c5b0.svg,4149a8cbfb55260723b7a2029d77d20bcdd6933741d06e7ca4ca0fc0e1fec833
+ENG,Wingate & Finchley,128078897f818399a6a4,direct,conflicting-art,club-data/c0-18/crests/128078897f818399a6a4.svg,44abb5ddf53209288eb9509bca62f24ab17e0b1647325f4ee1bdcf3ff04c7f39
+ENG,Warrington Town,becba34e90ef013ee68d,direct,conflicting-art,club-data/c0-18/crests/becba34e90ef013ee68d.svg,457726876813293d62080c21b4c388bd8d72b8d017761a3434b5fb7e8ab272a1
+ENG,Wimborne Town,fc1c6512fc863c004eb9,direct,conflicting-art,club-data/c0-18/crests/fc1c6512fc863c004eb9.svg,519cc3cdae5679f0caafe1b877cb015204ee2acb5cb8bc9313d4dbfd9de8bc0b
+ENG,Hanworth Villa,9ba3645190ee851f9088,direct,conflicting-art,club-data/c0-18/crests/9ba3645190ee851f9088.svg,54d18d287fbe3e61393917b2311cc2d601f48f9b9330df9c835ba0243d086f51
+ENG,Spennymoor Town,f192ecc3eff409f01f9c,direct,conflicting-art,club-data/c0-18/crests/f192ecc3eff409f01f9c.svg,56cfb16e66b49152891a80e9f6507abf99548bf229808a14c6cc79a8a51c46d0
+ENG,Hitchin Town FC,c551eaea0ea60545b683,direct,conflicting-art,club-data/c0-18/crests/c551eaea0ea60545b683.svg,6382980f20881f92a3c8415f64ab29b70c75759a59579b43b9c5eb2e86c9624d
+ENG,Stratford Town,254b2c5aa8e6169ae84a,direct,conflicting-art,club-data/c0-18/crests/254b2c5aa8e6169ae84a.svg,64dabfcec5b9ce0211f306f5a0095a1d4343426b028d0fae79d2a4b815ca7329
+ENG,Bracknell Town,2f0535e47aac5af74712,direct,conflicting-art,club-data/c0-18/crests/2f0535e47aac5af74712.svg,6b246e079fbde4a87941169e1384228b6983cebbe548adfd9798a7ce6fd32330
+ENG,Slough Town FC,0ede87907d2f358ffb5b,direct,conflicting-art,club-data/c0-18/crests/0ede87907d2f358ffb5b.svg,6eacce8eec6402e46241b618de5a40bcb04bc3b97a83712aa9d24ab124d99fea
+ENG,Carshalton Athletic FC,3223a6ae2d3a5d7a7d1f,direct,conflicting-art,club-data/c0-18/crests/3223a6ae2d3a5d7a7d1f.svg,79a9a2d4041c5b62b09ce4ce0731197dc042e06bb4d6c12cd935c59d503af52e
+ENG,Leek Town,bfac725874ad8d790d37,direct,conflicting-art,club-data/c0-18/crests/bfac725874ad8d790d37.svg,7a6fa0d4c0412fdf5914b5251d8a4613969925dcc2a2a21eda900e3cc0b534dc
+ENG,Brentwood Town,8355e7b22939c4031817,direct,conflicting-art,club-data/c0-18/crests/8355e7b22939c4031817.svg,814d94b363aa12eb1daaaf3659f8f746a4afe1e375ccbc351d2b2c92fde55aa0
+ENG,Hyde United FC,4f5acd36b8f6ca8e676f,direct,conflicting-art,club-data/c0-18/crests/4f5acd36b8f6ca8e676f.svg,91095669dd85dd548214ee85440941074164895762367664856d24b6e0ad93be
+ENG,Gloucester City,23277871c30a07304d11,direct,conflicting-art,club-data/c0-18/crests/23277871c30a07304d11.svg,93bf81cffe0f7ba8490e9773fb29faa6608c9d8dae03dcfcd117e0b55a256dee
+ENG,Needham Market,73b08b0538ea07f10142,direct,conflicting-art,club-data/c0-18/crests/73b08b0538ea07f10142.svg,99194b6befabfe1a750aafd1c00a9f3b72d23b64176c0dd27573e42a445d5b81
+ENG,Stockton Town,6d0bb58267c7c1afef8d,direct,conflicting-art,club-data/c0-18/crests/6d0bb58267c7c1afef8d.svg,9c2aa24895534a9f90f6821c889d2498bec388e1fdd1b9099110620dcb0ab375
+ENG,Halesowen Town,f8f9bc85be43cc0fbcbd,direct,conflicting-art,club-data/c0-18/crests/f8f9bc85be43cc0fbcbd.svg,9f5f2850936b4f583311bd7ee74aa97813646b43ce46c8e1651e480873891cc6
+ENG,Redditch United,74afc8f8b3d1927b2ff7,direct,conflicting-art,club-data/c0-18/crests/74afc8f8b3d1927b2ff7.svg,a4232ca25e4638369bde29d219efdb12bd27d275f88d2ffadae9fc808772c377
+ENG,Ashton United,7d629b813dbef39e9949,direct,conflicting-art,club-data/c0-18/crests/7d629b813dbef39e9949.svg,ab6408e2a3bce97536838e009d389ec4e2a24f9e31eec6ee4eeba4972bd4d9b2
+ENG,Hednesford Town,519879fba66d2f261fd7,direct,conflicting-art,club-data/c0-18/crests/519879fba66d2f261fd7.svg,ad7167d805ae0e743dd4d482424b4cc49a3a12216883b13607255c7ccbff2b6e
+ENG,Ilkeston Town,3bea6e65919b23957295,direct,conflicting-art,club-data/c0-18/crests/3bea6e65919b23957295.svg,af7fe772a972fe3cc9bd8de2ba3b041cfa306b6e4ff248659af304de718b6f51
+ENG,Rushall Olympic,007c6546419346be4aa6,direct,conflicting-art,club-data/c0-18/crests/007c6546419346be4aa6.svg,b48ffc98032925ca1d38edea5e4818577d18a7e9b29e240fb0562ea655a6661b
+ENG,Worksop Town,651b11ee89ffb72ce56f,direct,conflicting-art,club-data/c0-18/crests/651b11ee89ffb72ce56f.svg,b5f77cdfc453ca2a5dfeec53a9283fbd9da93d29eb02974e7045eb311bf63766
+ENG,Lancaster City,00281cc52ca69017b054,direct,conflicting-art,club-data/c0-18/crests/00281cc52ca69017b054.svg,b91c91d9c893dd3d5a2725c5a6ae74cdcec6fdc35cdbad3e6cd61a2ed38bc86b
+ENG,Alfreton Town FC,f6d43cd965b588cd7451,direct,conflicting-art,club-data/c0-18/crests/f6d43cd965b588cd7451.svg,c010a4e58b7ffb390a57901b4adf3d16c5e70314d293db7dfbe18a371ad120f3
+ENG,Cleethorpes Town,94d5d082acf2f5e5310b,direct,conflicting-art,club-data/c0-18/crests/94d5d082acf2f5e5310b.svg,c5505afed945c63a547f73d17525125d050280942272bfc2f3dd1a16d29f0eae
+ENG,Poole Town,d6ea3d41eef36b6f8256,direct,conflicting-art,club-data/c0-18/crests/d6ea3d41eef36b6f8256.svg,c6c0296e2919d2e2853950573f5a5fa865def788cfead1e4ef7f731e06c68a60
+ENG,Gainsborough Trinity FC,2bc339beef94028f3d40,direct,conflicting-art,club-data/c0-18/crests/2bc339beef94028f3d40.svg,c8d5fa0d884cca1bbe6805a1eca6bea1b90c065af30ceec92d2948057ae9a028
+ENG,Burgess Hill Town,271188552cda29bd819c,direct,conflicting-art,club-data/c0-18/crests/271188552cda29bd819c.svg,cb8f83e077b2aa58225f3b9e44b29f5adcb071d59f732312d96c136e3558920a
+ENG,Basingstoke Town,cc5dc465a1743726b811,direct,conflicting-art,club-data/c0-18/crests/cc5dc465a1743726b811.svg,cd96defbc8cceca9666bfd8b7aaafe80545b464a1285d5dd29ef40f457606280
+ENG,Stanway Rovers,a9cecdef0b9d1e728934,direct,conflicting-art,club-data/c0-18/crests/a9cecdef0b9d1e728934.svg,d352db19eca38c798e935641b0ff0749d1263a71a5ed506adfe016b877c89f89
+ENG,Whitby Town,bec7d9afcde70a033583,direct,conflicting-art,club-data/c0-18/crests/bec7d9afcde70a033583.svg,e5cddf580ec78fbf2b3d4628e984d30c5db2f4fb5ab5229f58bfc01f805d493f
+ENG,Havant & Waterlooville FC,47e7867d3aea2cfee45a,direct,conflicting-art,club-data/c0-18/crests/47e7867d3aea2cfee45a.svg,e626a91f97d37f3625ec9ab054ab0010c87c325ac1469e5f0b0df7db247382f8
+ENG,Evesham United,a404eff47cd4553d2d9c,direct,conflicting-art,club-data/c0-18/crests/a404eff47cd4553d2d9c.svg,f847de5363091624617f2e8c189696206f59f8d7d33f200aaaf5aaa45ae5a070
+ENG,Hornchurch,2b529eff23cb9ca1bc58,direct,conflicting-art,club-data/c0-18/crests/2b529eff23cb9ca1bc58.svg,fb4a34eb8ace136666f9c3fe26bcb0227ebe96d4f2a404d8598abb7a5fb435a2
+ENG,Worcester City,c46fdd134057edb35152,direct,conflicting-art,club-data/c0-18/crests/c46fdd134057edb35152.svg,ffe1349b305d15c119f545ca1148060933424342b0af54cb39c495b162e3299e

@@ -1,0 +1,1675 @@
+[
+  {
+    "id": "070c96e9b04c5b8a9994",
+    "page": "https://commons.wikimedia.org/wiki/File:Club-Atl%C3%A9tico-Temperley.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Club-Atl%C3%A9tico-Temperley.png/250px-Club-Atl%C3%A9tico-Temperley.png",
+    "sha256": "2f33febdabe6240264a3d37f2fb0362bcc5957bd48ef49e87b11ddaccbc1a8ee",
+    "transparent_pct": 38,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "58983897af9054affa74",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Am%C3%A9rica_de_Cali_2019.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Escudo_Am%C3%A9rica_de_Cali_2019.png",
+    "sha256": "5de56b7d30c24d544eb271292bd7eb2f1cd990960ede8d1fbdc1e656485b786a",
+    "transparent_pct": 16,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "044d51448877f319f48b",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_C%C3%BAcuta_Deportivo.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Escudo_del_C%C3%BAcuta_Deportivo.svg/250px-Escudo_del_C%C3%BAcuta_Deportivo.svg.png",
+    "sha256": "ff994468b348ed486ff9dabb4fd40ef8b546a58509fe0087564c32fc49a1a6f0",
+    "transparent_pct": 32,
+    "black_pct": 22,
+    "variant": "candidate"
+  },
+  {
+    "id": "e08ef78b901d7a38af91",
+    "page": "https://commons.wikimedia.org/wiki/File:Deportivo_Pereira_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Deportivo_Pereira_logo.svg/250px-Deportivo_Pereira_logo.svg.png",
+    "sha256": "944bb3e2de1d866c990dee2893b8631daab5f891c7f5942a1779845245dbf186",
+    "transparent_pct": 0,
+    "black_pct": 29,
+    "variant": "candidate"
+  },
+  {
+    "id": "3cc7ceaa8aa5b4a61ea0",
+    "page": "https://commons.wikimedia.org/wiki/File:Deportivo_Independiente_Medell%C3%ADn_escudo_2026.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Deportivo_Independiente_Medell%C3%ADn_escudo_2026.png/250px-Deportivo_Independiente_Medell%C3%ADn_escudo_2026.png",
+    "sha256": "c8e8f2c230bd9faa7319cfbf20c6619bd39a28b0f7e45e5263e16cb01d101436",
+    "transparent_pct": 48,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "9d6562aa120f4e489dac",
+    "page": "https://commons.wikimedia.org/wiki/File:Mirassol_FC_escudo.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mirassol_FC_escudo.jpg/250px-Mirassol_FC_escudo.jpg",
+    "sha256": "8eb23d5cb5ddf572fd07fca41768ce7dbc64822df6abf9f908d4d7240c71fab1",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "fb1d3c361090fe9d8a95",
+    "page": "https://commons.wikimedia.org/wiki/File:Junior_Barranquilla_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Junior_Barranquilla_logo.svg/250px-Junior_Barranquilla_logo.svg.png",
+    "sha256": "ab2f614e9d63ed0dc14d13ac2557bcf362f893b9c0c633eebb766ceee3033b8a",
+    "transparent_pct": 0,
+    "black_pct": 46,
+    "variant": "candidate"
+  },
+  {
+    "id": "0ffb0702749700e8c737",
+    "page": "https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Palmeiras_logo.svg/250px-Palmeiras_logo.svg.png",
+    "sha256": "3acf0b3aa509367628d1da826cddad57b83a3827309039783267f3e60d2668eb",
+    "transparent_pct": 0,
+    "black_pct": 22,
+    "variant": "candidate"
+  },
+  {
+    "id": "c9f9dafbc9af83d8ab5b",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_Universidad_de_Chile.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Logo_Universidad_de_Chile.svg/250px-Logo_Universidad_de_Chile.svg.png",
+    "sha256": "a52129172db2ea5f0d09120aff95b2e01760c633dbdbb272e8f6c946ea31bfd5",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "555d7bac5435a34066ee",
+    "page": "https://commons.wikimedia.org/wiki/File:Santos_Logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Santos_Logo.png/250px-Santos_Logo.png",
+    "sha256": "7b4ed37a480240cd7c2d2d7a8a88378fe87e4c729f4de6d9cdae79f9e9db1bbc",
+    "transparent_pct": 49,
+    "black_pct": 23,
+    "variant": "candidate"
+  },
+  {
+    "id": "6dd162017e62cacf1787",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_Deportes_Temuco.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/Logo_Deportes_Temuco.png",
+    "sha256": "b6a4a4250eba47c83328554272169a5a791d6e138575d8bbc8c5eca6f39f12fb",
+    "transparent_pct": 13,
+    "black_pct": 30,
+    "variant": "candidate"
+  },
+  {
+    "id": "5dc0275f12c641521f26",
+    "page": "https://commons.wikimedia.org/wiki/File:Bra_sp_sao-paulo_2006oficial.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bra_sp_sao-paulo_2006oficial.png/250px-Bra_sp_sao-paulo_2006oficial.png",
+    "sha256": "116eef84cf7001cfc6f7da27290a6e58ee29a5a8187e0e21187b1527d5818321",
+    "transparent_pct": 43,
+    "black_pct": 19,
+    "variant": "candidate"
+  },
+  {
+    "id": "82ff9d1ae95f28e3145e",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Boston_River.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Escudo_Boston_River.png",
+    "sha256": "acca429d1122c0482a67d2fbb14114b779a912ef9073735f2ed9ec09ff574e48",
+    "transparent_pct": 22,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "442693119ab9a49f92c5",
+    "page": "https://commons.wikimedia.org/wiki/File:Juventud_de_Las_Piedras.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Juventud_de_Las_Piedras.png/250px-Juventud_de_Las_Piedras.png",
+    "sha256": "19581e8bd96ac6643369aafdbfa17c6ee93c6bc42879be2c10ab9a69f8ee7e47",
+    "transparent_pct": 30,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "6ad51ed861141f572f92",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo-Liverpool.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Escudo-Liverpool.png/250px-Escudo-Liverpool.png",
+    "sha256": "2cec3b037ac44fd3bec960c2af80ebbd186372df2eb47f772e71fb98974ab2d7",
+    "transparent_pct": 15,
+    "black_pct": 33,
+    "variant": "candidate"
+  },
+  {
+    "id": "d3559154c5c696133c99",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Nacional_de_Football_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Club_Nacional_de_Football_logo.svg/250px-Club_Nacional_de_Football_logo.svg.png",
+    "sha256": "b384dd4936ab3a39af48e19fc413b76fdd417b603763430d77c52153a33b1d8b",
+    "transparent_pct": 0,
+    "black_pct": 30,
+    "variant": "candidate"
+  },
+  {
+    "id": "3206b00e5866a9406d19",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg/250px-Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg.png",
+    "sha256": "11a2e8c78ac7f8a9c61aaa6afddc6725e5aaa31a8f85804a1a7b476faeaa8339",
+    "transparent_pct": 0,
+    "black_pct": 71,
+    "variant": "candidate"
+  },
+  {
+    "id": "3799236a99f62d577798",
+    "page": "https://commons.wikimedia.org/wiki/File:Esporte_Clube_Bahia_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Esporte_Clube_Bahia_logo.svg/250px-Esporte_Clube_Bahia_logo.svg.png",
+    "sha256": "7e1f3681148d9a738d18578f9c56c5094a71f83d14073f14cae51755a5392c82",
+    "transparent_pct": 0,
+    "black_pct": 32,
+    "variant": "candidate"
+  },
+  {
+    "id": "54699a97f038c629d4e9",
+    "page": "https://commons.wikimedia.org/wiki/File:Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo.svg/250px-Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo.svg.png",
+    "sha256": "d9c38732ccca439ac1f4e62567ec80dc5491f8b68dc5ae5de317e6512c68c712",
+    "transparent_pct": 0,
+    "black_pct": 28,
+    "variant": "candidate"
+  },
+  {
+    "id": "f4904f53dcbe970209fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_oficial_del_Barcelona_Sporting_Club.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Escudo_oficial_del_Barcelona_Sporting_Club.png/250px-Escudo_oficial_del_Barcelona_Sporting_Club.png",
+    "sha256": "ff7befada40184272315cd1bc3a17099f998a8d4fc591cb7b20a2b7e66247b01",
+    "transparent_pct": 22,
+    "black_pct": 15,
+    "variant": "candidate"
+  },
+  {
+    "id": "42293ecb3c77566b6aa2",
+    "page": "https://commons.wikimedia.org/wiki/File:EscudoCSEmelec.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/EscudoCSEmelec.png/250px-EscudoCSEmelec.png",
+    "sha256": "723ca865602bd5a3a2e2dafd500d80a718ee667db99dd1c836c46ca1a0e2691a",
+    "transparent_pct": 35,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "2dff0b839fad40cb2e73",
+    "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9cnico_Universitario.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/T%C3%A9cnico_Universitario.png/250px-T%C3%A9cnico_Universitario.png",
+    "sha256": "93399466fda128075aad3a02949e9fd265ebea6cb596610a83ad686ca6819184",
+    "transparent_pct": 33,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "7c3f0e154fe123f59a6b",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Deportivo_Universidad_Cat%C3%B3lica_del_Ecuador_Logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Club_Deportivo_Universidad_Cat%C3%B3lica_del_Ecuador_Logo.svg/250px-Club_Deportivo_Universidad_Cat%C3%B3lica_del_Ecuador_Logo.svg.png",
+    "sha256": "9a07e8fad025f74861ff18cf5a673fd2cc63cb357fa12dcb9b3edfedc837ce7b",
+    "transparent_pct": 0,
+    "black_pct": 49,
+    "variant": "candidate"
+  },
+  {
+    "id": "e59227e87e9701411914",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Sportivo_San_Lorenzo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Escudo_Sportivo_San_Lorenzo.png",
+    "sha256": "62a67fd5e36d963b007d1e861984d639e60c62341c1881aabd07e60f2360e3ed",
+    "transparent_pct": 22,
+    "black_pct": 3,
+    "variant": "candidate"
+  },
+  {
+    "id": "d528c58c360e20c1bab1",
+    "page": "https://commons.wikimedia.org/wiki/File:Clube_de_Regatas_Brasil_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Clube_de_Regatas_Brasil_logo.svg/250px-Clube_de_Regatas_Brasil_logo.svg.png",
+    "sha256": "68651de18424d36b1d199750cdb433be14c52c45995aa48e5d67d7ac46fb660d",
+    "transparent_pct": 0,
+    "black_pct": 27,
+    "variant": "candidate"
+  },
+  {
+    "id": "186812613b297a83165a",
+    "page": "https://commons.wikimedia.org/wiki/File:FBC_Melgar_de_Arequipa.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/FBC_Melgar_de_Arequipa.svg/250px-FBC_Melgar_de_Arequipa.svg.png",
+    "sha256": "c09bd52b3249184240e272ead63491cb6177c855f94f71bdf14c0f2a0799c29a",
+    "transparent_pct": 0,
+    "black_pct": 25,
+    "variant": "candidate"
+  },
+  {
+    "id": "e5721dc984a25fc2e95f",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Sporting_Cristal.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Escudo_del_Club_Sporting_Cristal.svg/250px-Escudo_del_Club_Sporting_Cristal.svg.png",
+    "sha256": "35799f72cccfd06ea38197de77eece4e8f2c15d6d4eeaae38663609a89788767",
+    "transparent_pct": 27,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "b9f5a4343e3205d857bb",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuiab%C3%A1_EC_crest.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Cuiab%C3%A1_EC_crest.png/250px-Cuiab%C3%A1_EC_crest.png",
+    "sha256": "e21285658131f9dcb59ad452c2998308313084081a4ad7805849213aa2ce4d21",
+    "transparent_pct": 30,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "e408a303071293d1d87e",
+    "page": "https://commons.wikimedia.org/wiki/File:Botafogo_de_Futebol_e_Regatas_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg/250px-Botafogo_de_Futebol_e_Regatas_logo.svg.png",
+    "sha256": "4646b03763442802ccb6200c86a9c2d0ed03e6c745390ae8247f8c140ef10c4e",
+    "transparent_pct": 0,
+    "black_pct": 73,
+    "variant": "candidate"
+  },
+  {
+    "id": "9381102dd52447bfcb24",
+    "page": "https://commons.wikimedia.org/wiki/File:Juventude_crest.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Juventude_crest.png/250px-Juventude_crest.png",
+    "sha256": "fe29d0d1107a6a861cf0d2e09856f1136934e24397098bf21c33c5fcd95f4cee",
+    "transparent_pct": 31,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "ed67ac62344ac2885795",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_del_Carabobo_FC.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Logo_del_Carabobo_FC.png/250px-Logo_del_Carabobo_FC.png",
+    "sha256": "6dc985c22045eedc055b88cbf001dede2fd565be76efbaee862c561b19787289",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "0455a37c7de94a3f5623",
+    "page": "https://commons.wikimedia.org/wiki/File:Clube_N%C3%A1utico_Capibaribe_%282010%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Clube_N%C3%A1utico_Capibaribe_%282010%29.svg/250px-Clube_N%C3%A1utico_Capibaribe_%282010%29.svg.png",
+    "sha256": "b2fd7b239ae32b628652e2c9c411b2928d30d339d59f7bb241d2e0aec8ec7c2f",
+    "transparent_pct": 0,
+    "black_pct": 22,
+    "variant": "candidate"
+  },
+  {
+    "id": "300930ba9b21e553b53d",
+    "page": "https://commons.wikimedia.org/wiki/File:Operario_Ferroviario_EC_-_PR.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Operario_Ferroviario_EC_-_PR.svg/250px-Operario_Ferroviario_EC_-_PR.svg.png",
+    "sha256": "2ff7fcd9fe7090b7456bb89173d4c0b2f6de182c7f347229cf5aa13bf4aa83d5",
+    "transparent_pct": 0,
+    "black_pct": 52,
+    "variant": "candidate"
+  },
+  {
+    "id": "8dc789b694fd49d84c59",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Ponte_Preta.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Escudo_Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Ponte_Preta.png/250px-Escudo_Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Ponte_Preta.png",
+    "sha256": "158099c5ba0b7fa846366002d7899eb28b746ff0f4afaf1d3cfba1e0fb2f3f76",
+    "transparent_pct": 0,
+    "black_pct": 61,
+    "variant": "candidate"
+  },
+  {
+    "id": "1368d27f32426a69d9dc",
+    "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Bernardo_FC_2020_crest.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/S%C3%A3o_Bernardo_FC_2020_crest.png/250px-S%C3%A3o_Bernardo_FC_2020_crest.png",
+    "sha256": "1f587d5d02356762b721fed40e7ff35e3b90d2660bffd3cad7fd58771f929d12",
+    "transparent_pct": 29,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "4ce894103fea8bab1778",
+    "page": "https://commons.wikimedia.org/wiki/File:Vila_Nova_Logo_Oficial.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Vila_Nova_Logo_Oficial.svg/250px-Vila_Nova_Logo_Oficial.svg.png",
+    "sha256": "ea14e02fb2389903ed77f07e2570184c21795279940a857556617c7fb429f5a4",
+    "transparent_pct": 0,
+    "black_pct": 25,
+    "variant": "candidate"
+  },
+  {
+    "id": "b21912edc381db75be60",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg/250px-Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg.png",
+    "sha256": "43781a523dc8eb024aa1e915d7519c5da38f4ad0e29373edc1ba4ebefb1d8d11",
+    "transparent_pct": 0,
+    "black_pct": 27,
+    "variant": "candidate"
+  },
+  {
+    "id": "4b45651da490be68213a",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atletico_Tucuman.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Escudo_del_Club_Atletico_Tucuman.svg/250px-Escudo_del_Club_Atletico_Tucuman.svg.png",
+    "sha256": "9cf240c1714ef01b45fb84c6e81373ebbe63693cf3394449a0ffc50d3f75c989",
+    "transparent_pct": 0,
+    "black_pct": 15,
+    "variant": "candidate"
+  },
+  {
+    "id": "9a16e2c5742ce6fd0fa5",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Boca_Juniors_2012.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Escudo_del_Club_Atl%C3%A9tico_Boca_Juniors_2012.svg/250px-Escudo_del_Club_Atl%C3%A9tico_Boca_Juniors_2012.svg.png",
+    "sha256": "2f5e8ffb6fb5378b9560283cf05473a7098033441a64c12748c1ce23ac9e7607",
+    "transparent_pct": 0,
+    "black_pct": 36,
+    "variant": "candidate"
+  },
+  {
+    "id": "e52deef55fafc8121910",
+    "page": "https://commons.wikimedia.org/wiki/File:Defensa_y_Justicia_2014.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Defensa_y_Justicia_2014.png/250px-Defensa_y_Justicia_2014.png",
+    "sha256": "3118f951482625cadef74fb039a7a8e2c4fea6fec03d81c31a2a23ed8dd9c189",
+    "transparent_pct": 44,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "c0a7459444371eae1d10",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Independiente.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Escudo_del_Club_Atl%C3%A9tico_Independiente.svg/250px-Escudo_del_Club_Atl%C3%A9tico_Independiente.svg.png",
+    "sha256": "903060b3c812c331975c5c883c315cea1cd87682e15e50be29cbaba8322fdada",
+    "transparent_pct": 0,
+    "black_pct": 43,
+    "variant": "candidate"
+  },
+  {
+    "id": "c1c13e7ec97e13d69360",
+    "page": "https://commons.wikimedia.org/wiki/File:ESCUDO_DE_LAN%C3%9AS.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/ESCUDO_DE_LAN%C3%9AS.png/250px-ESCUDO_DE_LAN%C3%9AS.png",
+    "sha256": "a71e1c044c74a85393f753f62c9973c6c849e5d0f3b9a358ff1ab13180deb69b",
+    "transparent_pct": 38,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "c100eb4adb34e9ac1e2f",
+    "page": "https://commons.wikimedia.org/wiki/File:Newell%27s_Old_Boys_Escudo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Newell%27s_Old_Boys_Escudo.png/250px-Newell%27s_Old_Boys_Escudo.png",
+    "sha256": "0f969575416e2c8d17635768089792bd5abdb28b7c86afa48f317519aba598b4",
+    "transparent_pct": 44,
+    "black_pct": 18,
+    "variant": "candidate"
+  },
+  {
+    "id": "f01e3a0003be54c73e09",
+    "page": "https://commons.wikimedia.org/wiki/File:Coritiba_Foot_Ball_Club_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Coritiba_Foot_Ball_Club_logo.svg/250px-Coritiba_Foot_Ball_Club_logo.svg.png",
+    "sha256": "8e10701ad85fef88c0c095a40544da0d46a3826a981d6654be094cc81a65bc15",
+    "transparent_pct": 0,
+    "black_pct": 37,
+    "variant": "candidate"
+  },
+  {
+    "id": "07d86053cf0d14c07d9a",
+    "page": "https://commons.wikimedia.org/wiki/File:River_Plate_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/River_Plate_logo.svg/250px-River_Plate_logo.svg.png",
+    "sha256": "f93b45c24a69588b3ec61f519f36ff9ddd2b033b0b780741ab029e9b8d3ccc62",
+    "transparent_pct": 0,
+    "black_pct": 49,
+    "variant": "candidate"
+  },
+  {
+    "id": "ab5fa8f90914515c75ab",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Talleres.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Escudo_del_Club_Atl%C3%A9tico_Talleres.svg/250px-Escudo_del_Club_Atl%C3%A9tico_Talleres.svg.png",
+    "sha256": "99d6fd21077dce4435d959b1f19eec0639d4f197da156aab41f40bb08d8a6ee7",
+    "transparent_pct": 0,
+    "black_pct": 21,
+    "variant": "candidate"
+  },
+  {
+    "id": "73de811eb271f94f60e7",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_Tigre.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Escudo_del_Club_Atl%C3%A9tico_Tigre.svg/250px-Escudo_del_Club_Atl%C3%A9tico_Tigre.svg.png",
+    "sha256": "1fc9a0865a31af93269bbf3295fef37d8fa94c938ba2c4e35267007adaef9a2c",
+    "transparent_pct": 0,
+    "black_pct": 10,
+    "variant": "candidate"
+  },
+  {
+    "id": "5979cf57ce4b7180df39",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_V%C3%A9lez_Sarsfield.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Escudo_V%C3%A9lez_Sarsfield.png/250px-Escudo_V%C3%A9lez_Sarsfield.png",
+    "sha256": "a8e45bb744fb96063dbb46741f02aff53a27e5816af001ff89207d75adf0d90a",
+    "transparent_pct": 42,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "ce4dd6978097fa02a529",
+    "page": "https://commons.wikimedia.org/wiki/File:Agropec_escudo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Agropec_escudo.png/250px-Agropec_escudo.png",
+    "sha256": "8b9c939d460bae4b1121bbc02dd1a15baeefdf2de54bb4c83c5c9db2c5c032b8",
+    "transparent_pct": 26,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "d22916b4da13d12cc9f8",
+    "page": "https://commons.wikimedia.org/wiki/File:All_Boys_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/35/All_Boys_logo.png",
+    "sha256": "6c69287d2c6f520fd15677726ee903b5c6875507b1b838ed2ed54ec2b6adcf6f",
+    "transparent_pct": 39,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "e1ce34d6082b8fb4877b",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Almirante_Brown.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Escudo_del_Club_Almirante_Brown.svg/250px-Escudo_del_Club_Almirante_Brown.svg.png",
+    "sha256": "5634f20ba3d7fe94575e7aab7521adadb818ebb737daf1c127d6c1c69eb26979",
+    "transparent_pct": 0,
+    "black_pct": 55,
+    "variant": "candidate"
+  },
+  {
+    "id": "53ccf7c538b042664a3a",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudoatlanta.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Escudoatlanta.png/250px-Escudoatlanta.png",
+    "sha256": "89f177d94cb7060ca81e7ab2d80f3806c4edac3e452c80828e0d20c06cb30a56",
+    "transparent_pct": 55,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "be9b32039f0fbe7f9248",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Social_y_Deportivo_Madryn.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Escudo_del_Club_Social_y_Deportivo_Madryn.svg/250px-Escudo_del_Club_Social_y_Deportivo_Madryn.svg.png",
+    "sha256": "914ea6ebafc98fdd3f23f1c10ff0db00c2414eb1a299644534b034c1538e5337",
+    "transparent_pct": 0,
+    "black_pct": 61,
+    "variant": "candidate"
+  },
+  {
+    "id": "501599b15ed4cdfaea6b",
+    "page": "https://commons.wikimedia.org/wiki/File:Fluminense_FC_escudo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Fluminense_FC_escudo.png",
+    "sha256": "5180f81a4eb34fa4d299babccddd1e133348b259ff8dd58b1706aadc51f6b2b7",
+    "transparent_pct": 36,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "56f63b1fb5923d9b7718",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_G%C3%BCemes.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Escudo_del_Club_Atl%C3%A9tico_G%C3%BCemes.png/250px-Escudo_del_Club_Atl%C3%A9tico_G%C3%BCemes.png",
+    "sha256": "0d31045a3fb9a2363461809532b73f3190c0c1db713aa46fc4ffd68f7080a094",
+    "transparent_pct": 20,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "ff340d5b033a587f47c3",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitre_escudo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mitre_escudo.png/250px-Mitre_escudo.png",
+    "sha256": "fa384586596fca12ce25252c6ae48bfcecc38e2f571b0c774235d644f03a7e45",
+    "transparent_pct": 30,
+    "black_pct": 30,
+    "variant": "candidate"
+  },
+  {
+    "id": "e9c136ce3cdffa7f23ec",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Club_Atl%C3%A9tico_Racing_de_C%C3%B3rdoba.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Escudo_Club_Atl%C3%A9tico_Racing_de_C%C3%B3rdoba.svg/250px-Escudo_Club_Atl%C3%A9tico_Racing_de_C%C3%B3rdoba.svg.png",
+    "sha256": "53d74be5283b035b50b2971c8277241d49a380d3ed143e4067ed147b92e37e78",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "27bc8ef3d77e9b5dd5b3",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Argentino_de_Merlo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Escudo_Argentino_de_Merlo.png",
+    "sha256": "a63715ce9061f51379a351aaa1f8b22306397825473de221f4bc3ce9ce2223ac",
+    "transparent_pct": 38,
+    "black_pct": 7,
+    "variant": "candidate"
+  },
+  {
+    "id": "5c547e7d5bfba3a59689",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atletico_Excursionistas.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Club_Atletico_Excursionistas.svg/250px-Club_Atletico_Excursionistas.svg.png",
+    "sha256": "08a4473a489295677fffda959930d99de43cd37146bd01dbedd03e996b5de052",
+    "transparent_pct": 0,
+    "black_pct": 22,
+    "variant": "candidate"
+  },
+  {
+    "id": "6cc079ee0dec159c4b0d",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_flandria_escudo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Club_flandria_escudo.png/250px-Club_flandria_escudo.png",
+    "sha256": "c6cccf32bad79157517c350d08afa62ca0a3ad5f741f0c8508d3a8ad1bb1670f",
+    "transparent_pct": 21,
+    "black_pct": 24,
+    "variant": "candidate"
+  },
+  {
+    "id": "b5e22daadac76bef7e37",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_liniers_logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Club_liniers_logo.png/250px-Club_liniers_logo.png",
+    "sha256": "0e0bfab12d0e9e0452788716a8a33fb3361de961fb54258c82fbfa4d9b5882e9",
+    "transparent_pct": 25,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "ab6ba3876f4c1f4d2010",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_San_Martin_de_Burzaco.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Escudo_San_Martin_de_Burzaco.jpg/250px-Escudo_San_Martin_de_Burzaco.jpg",
+    "sha256": "7e5c8cae2196b4254a5b8b0aed9f87d0394eca53fb4ea9c065693c41365ceade",
+    "transparent_pct": 0,
+    "black_pct": 4,
+    "variant": "candidate"
+  },
+  {
+    "id": "cdce5317062d44676847",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Sportivo_Italiano_%28Argentina%29_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Club_Sportivo_Italiano_%28Argentina%29_logo.svg/250px-Club_Sportivo_Italiano_%28Argentina%29_logo.svg.png",
+    "sha256": "ba50473dff34bc13dd7880832570b1275d2675a94d7bf7e4d84afe1570644118",
+    "transparent_pct": 0,
+    "black_pct": 11,
+    "variant": "candidate"
+  },
+  {
+    "id": "ea6d0826b3f3c6c6c1fd",
+    "page": "https://commons.wikimedia.org/wiki/File:Talleres_ba_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Talleres_ba_logo.png",
+    "sha256": "1222b8fac0b716b4c122337431573294d1200e8e28de1e780a7d1cfd083dea48",
+    "transparent_pct": 47,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "a647199fc427c883c535",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Villa_D%C3%A1lmine.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Escudo_Villa_D%C3%A1lmine.png/250px-Escudo_Villa_D%C3%A1lmine.png",
+    "sha256": "f79be9ec000be09a5e55fb802fc013e2ffc5f7cdd6cbe7a86f16c5ebaa139eed",
+    "transparent_pct": 22,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "c4a729dfb2dca328e2f0",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_linqueno_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Club_linqueno_logo.png",
+    "sha256": "93a746c6c0cd1577c84f2104f128f4dad8521fb17ae77073e9178fe2b88ba0a9",
+    "transparent_pct": 39,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8bfe7ca0dac2d500cbc9",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Boca_Unidos.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Escudo_del_Club_Boca_Unidos.svg/250px-Escudo_del_Club_Boca_Unidos.svg.png",
+    "sha256": "fbe741e8c9297de5fe480e1ec0d807e4021651225bee520cda8e12a679e5f5e0",
+    "transparent_pct": 0,
+    "black_pct": 30,
+    "variant": "candidate"
+  },
+  {
+    "id": "47c24933946003abb752",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Sarmiento_La_Banda.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Club_Atl%C3%A9tico_Sarmiento_La_Banda.png/250px-Club_Atl%C3%A9tico_Sarmiento_La_Banda.png",
+    "sha256": "d9f9a89ff6a5a63fb554bd3b4ebafb7c92bfcb49ab779586a2f51e3d80b3b46b",
+    "transparent_pct": 34,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "013bef097b21ff1a2648",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Club_Tucum%C3%A1n_Central.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Escudo_Club_Tucum%C3%A1n_Central.svg/250px-Escudo_Club_Tucum%C3%A1n_Central.svg.png",
+    "sha256": "50b991a0bc614c75a3b82d23c725c951617c11cff1ccaf550223829f03183d76",
+    "transparent_pct": 0,
+    "black_pct": 8,
+    "variant": "candidate"
+  },
+  {
+    "id": "b2315142827938dac7cf",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_Escudo_Club_Sportivo_y_Biblioteca_Atenas._Version_Dorada._Ciudad_de_Rio_Cuarto%2C_Cordoba%2C_Argentina.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Logo_Escudo_Club_Sportivo_y_Biblioteca_Atenas._Version_Dorada._Ciudad_de_Rio_Cuarto%2C_Cordoba%2C_Argentina.png/250px-Logo_Escudo_Club_Sportivo_y_Biblioteca_Atenas._Version_Dorada._Ciudad_de_Rio_Cuarto%2C_Cordoba%2C_Argentina.png",
+    "sha256": "0f937fa9ea23a8c83c2257ed31c8ed26f7635eb27983d0a21a70b0791699c49b",
+    "transparent_pct": 26,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "0d96c6e3dfc1ec552d7a",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Costa_Brava_%28General_Pico%29.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Club_Atl%C3%A9tico_Costa_Brava_%28General_Pico%29.jpg",
+    "sha256": "22e72509f4a15c6377e68ab4c32f67c3bcbd92bfac46dce18e7e3ed83170bc61",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "ec814e1c628f0bc09222",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Social_y_Atl%C3%A9tico_Guillermo_Brown.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Escudo_del_Club_Social_y_Atl%C3%A9tico_Guillermo_Brown.png/500px-Escudo_del_Club_Social_y_Atl%C3%A9tico_Guillermo_Brown.png",
+    "sha256": "5c62befae56bcc0e570dfe0bcb67e9514c2ca6444b0e618c28358ac129721d84",
+    "transparent_pct": 50,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "07c492848e5102208429",
+    "page": "https://commons.wikimedia.org/wiki/File:Berazategui_Logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Berazategui_Logo.png",
+    "sha256": "fb079176bc69fa72eb304d0416d04e777cf3cccefa65de34b8c9bde0add569c6",
+    "transparent_pct": 33,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "00f37cbd8beb58577242",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Elporvenir_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/44/Club_Elporvenir_logo.png",
+    "sha256": "50590ac93b9dfc5836d123d7bed13454f2ab1ff3d9142ec5f35cf7fb1228ef4b",
+    "transparent_pct": 32,
+    "black_pct": 1,
+    "variant": "candidate"
+  },
+  {
+    "id": "219a87ba51754d6009c9",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo-Juventud-Unida.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Escudo-Juventud-Unida.png/250px-Escudo-Juventud-Unida.png",
+    "rejected": "ambiguous club"
+  },
+  {
+    "id": "c39a23e5a7a3d7faea38",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudolugano1.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Escudolugano1.png/250px-Escudolugano1.png",
+    "sha256": "2907db77603e5d1d432e168b2a7d9e487011432fd9fd52ceaccaec6a19a8a426",
+    "transparent_pct": 26,
+    "black_pct": 8,
+    "variant": "candidate"
+  },
+  {
+    "id": "8c0c18a65b1dbf4153bf",
+    "page": "https://commons.wikimedia.org/wiki/File:Dep_Laferrere_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/07/Dep_Laferrere_logo.png",
+    "sha256": "9d9dbebd6d7e3e13734e1ddb2abc477d0658f3d5cbe8c34a1dd8ee12edbfdb91",
+    "transparent_pct": 36,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "c4fcace055d46b134f0a",
+    "page": "https://commons.wikimedia.org/wiki/File:Club-social-y-deportivo-mu%C3%B1iz.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Club-social-y-deportivo-mu%C3%B1iz.png/250px-Club-social-y-deportivo-mu%C3%B1iz.png",
+    "sha256": "f348bd32b321e6d60b5201c132dd73657d4bd6b2d32ded3a67df3b1a4d351811",
+    "transparent_pct": 43,
+    "black_pct": 1,
+    "variant": "candidate"
+  },
+  {
+    "id": "cc2ce2d3e85b80c98e22",
+    "page": "https://commons.wikimedia.org/wiki/File:PuertoNuevo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/PuertoNuevo.png/250px-PuertoNuevo.png",
+    "sha256": "91e3625ea2df92e324b1178e654b4d4c847c250082551a2af6264fc77c32abd3",
+    "transparent_pct": 42,
+    "black_pct": 1,
+    "variant": "candidate"
+  },
+  {
+    "id": "9096f37e4ef79c8f1e73",
+    "page": "https://commons.wikimedia.org/wiki/File:Sportivo_Barracas.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Sportivo_Barracas.png/250px-Sportivo_Barracas.png",
+    "sha256": "b1466760c4e93bf0cad76a274c250255acefcc26e384eb973ddfe610a47a4de5",
+    "transparent_pct": 23,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "d717a83ed665ee547a55",
+    "page": "https://commons.wikimedia.org/wiki/File:Yupanqui_club_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Yupanqui_club_logo.png",
+    "sha256": "99a61f7d4f72f31aba94cc9c352107f3ca3498bbebd405c0388f31044cf279f3",
+    "transparent_pct": 36,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_arg_cup",
+    "page": "https://commons.wikimedia.org/wiki/File:Copa_Argentina.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Copa_Argentina.jpg/960px-Copa_Argentina.jpg",
+    "rejected": "unofficial recreation"
+  },
+  {
+    "id": "bra_seriea",
+    "page": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282024%E2%80%932026%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282024%E2%80%932026%29.svg/250px-Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282024%E2%80%932026%29.svg.png",
+    "sha256": "69a051d98515a78ec53250e389084fc75da9f4370e1d86a9d8360b01b29d568f",
+    "transparent_pct": 0,
+    "black_pct": 39,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_bra2",
+    "page": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_B_logo_%282026%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Campeonato_Brasileiro_S%C3%A9rie_B_logo_%282026%29.svg/250px-Campeonato_Brasileiro_S%C3%A9rie_B_logo_%282026%29.svg.png",
+    "sha256": "d86e6b61e488daaa9c48c8b65961b37314ab4399ac25833a942caa54f2eb3201",
+    "transparent_pct": 0,
+    "black_pct": 29,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_bra3",
+    "page": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_C_logo_%282022%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Campeonato_Brasileiro_S%C3%A9rie_C_logo_%282022%29.svg/250px-Campeonato_Brasileiro_S%C3%A9rie_C_logo_%282022%29.svg.png",
+    "sha256": "0e9df2ff2e08341787d1f1403859b801202a79d206487e856c026a7fe015deda",
+    "transparent_pct": 0,
+    "black_pct": 43,
+    "variant": "2022"
+  },
+  {
+    "id": "conmebol_bra4",
+    "page": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_D_logo_%282022%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Campeonato_Brasileiro_S%C3%A9rie_D_logo_%282022%29.svg/250px-Campeonato_Brasileiro_S%C3%A9rie_D_logo_%282022%29.svg.png",
+    "sha256": "ad7a69d6e055364615fce1ea39e275b236ae480da7bc2075f8b51982b3ba21bf",
+    "transparent_pct": 0,
+    "black_pct": 61,
+    "variant": "2022"
+  },
+  {
+    "id": "conmebol_bra_cup",
+    "page": "https://commons.wikimedia.org/wiki/File:Copa_do_Brasil_logo_%282018%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Copa_do_Brasil_logo_%282018%29.svg/330px-Copa_do_Brasil_logo_%282018%29.svg.png",
+    "sha256": "5a071e64c55d4278a3e010ce6924e38d50310dc242aaf50630d1454f7369922b",
+    "transparent_pct": 0,
+    "black_pct": 71,
+    "variant": "2018"
+  },
+  {
+    "id": "conmebol_col_cup",
+    "page": "https://commons.wikimedia.org/wiki/File:Copa_Betplay_Dimayor_Colombia.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Copa_Betplay_Dimayor_Colombia.png/330px-Copa_Betplay_Dimayor_Colombia.png",
+    "sha256": "1b2cf5657a5fcbc1fa15dd0749a7579dcae5f6a6196f7cbb9c08533837e9ec32",
+    "transparent_pct": 57,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8bb7ae2a105b79ad05d5",
+    "page": "https://commons.wikimedia.org/wiki/File:ABC_FC_-_RN.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/ABC_FC_-_RN.svg/250px-ABC_FC_-_RN.svg.png",
+    "sha256": "4a37cb2d0da2675f423f3df4ee94455903e172a23d458108bfdc795ba5826628",
+    "transparent_pct": 0,
+    "black_pct": 70,
+    "variant": "candidate"
+  },
+  {
+    "id": "42670b66ba28278214a2",
+    "page": "https://commons.wikimedia.org/wiki/File:ABECAT_Ouvidorense_%28Logo_2025%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/ABECAT_Ouvidorense_%28Logo_2025%29.svg/250px-ABECAT_Ouvidorense_%28Logo_2025%29.svg.png",
+    "sha256": "2d7fda0bc4a60f87d9b79b0a05e64956827eef9fa5b9b6e907cc2bf26b5433a8",
+    "transparent_pct": 0,
+    "black_pct": 32,
+    "variant": "candidate"
+  },
+  {
+    "id": "bb91a39bf717fc39aa71",
+    "page": "https://commons.wikimedia.org/wiki/File:AA_Alagoinhas_-_BA.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/AA_Alagoinhas_-_BA.svg/250px-AA_Alagoinhas_-_BA.svg.png",
+    "sha256": "f0df7a2d923d3da70f4150cbeacb3fa0bd62dab50500ce5da6c69fa2c35f1885",
+    "transparent_pct": 0,
+    "black_pct": 46,
+    "variant": "candidate"
+  },
+  {
+    "id": "5c3ec30db35aa749020e",
+    "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%AAmio_Esportivo_Brasil_%28Pelotas%2C_Rio_Grande_do_Sul%29_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Gr%C3%AAmio_Esportivo_Brasil_%28Pelotas%2C_Rio_Grande_do_Sul%29_logo.svg/250px-Gr%C3%AAmio_Esportivo_Brasil_%28Pelotas%2C_Rio_Grande_do_Sul%29_logo.svg.png",
+    "sha256": "87d7ce9ff46d4893f8070fb69d3446248abbf9c5c81df78d37c6d9b04a32c45c",
+    "transparent_pct": 0,
+    "black_pct": 20,
+    "variant": "candidate"
+  },
+  {
+    "id": "02c083de938edb9b165a",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_do_Clube_Recreativo_e_Atl%C3%A9tico_Catalano_%28CRAC%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Escudo_do_Clube_Recreativo_e_Atl%C3%A9tico_Catalano_%28CRAC%29.svg/250px-Escudo_do_Clube_Recreativo_e_Atl%C3%A9tico_Catalano_%28CRAC%29.svg.png",
+    "sha256": "5d7fecfb365bd3a789aae3387e61622fe488cc73fbd63d9a88d900db70808e4a",
+    "transparent_pct": 0,
+    "black_pct": 35,
+    "variant": "candidate"
+  },
+  {
+    "id": "61cd3b7ab47d70e7f5e1",
+    "page": "https://commons.wikimedia.org/wiki/File:Esporte_Clube_Democrata_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Esporte_Clube_Democrata_logo.svg/250px-Esporte_Clube_Democrata_logo.svg.png",
+    "sha256": "35abdfe32cb74f5a8e9f37a61fe7c38cc97d9653c58c970cb358d7b16e8235ba",
+    "transparent_pct": 0,
+    "black_pct": 59,
+    "variant": "candidate"
+  },
+  {
+    "id": "479b37fd366d13d229a4",
+    "page": "https://commons.wikimedia.org/wiki/File:Cascavel_Futebol_Clube.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Cascavel_Futebol_Clube.png",
+    "rejected": "different Cascavel club"
+  },
+  {
+    "id": "aacce7089946ad179383",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferroviario_escudo.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ferroviario_escudo.jpg",
+    "sha256": "0e1ec2f0dbce5ccec04b7aba2f14fd92e5d66986a26205e37b700567f40e805e",
+    "transparent_pct": 0,
+    "black_pct": 9,
+    "variant": "candidate"
+  },
+  {
+    "id": "ac27dc89054ae25e69bf",
+    "page": "https://commons.wikimedia.org/wiki/File:Luverdense_%283_stars%29.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Luverdense_%283_stars%29.png/250px-Luverdense_%283_stars%29.png",
+    "sha256": "ff578d9b8699143ab076c558034aef68e057eff1e5321017f96b8432f0d32ef2",
+    "transparent_pct": 57,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "003f0370a5ab44e707a9",
+    "page": "https://commons.wikimedia.org/wiki/File:America_Football_Club_%28Rio_de_Janeiro%2C_Brazil%29_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/America_Football_Club_%28Rio_de_Janeiro%2C_Brazil%29_logo.svg/250px-America_Football_Club_%28Rio_de_Janeiro%2C_Brazil%29_logo.svg.png",
+    "sha256": "18d17dc68d386fc235b959b19abb5649972b7b63ed0b872f5dee461cd57900b1",
+    "transparent_pct": 0,
+    "black_pct": 21,
+    "variant": "candidate"
+  },
+  {
+    "id": "8264a5f1fbcfeea422d2",
+    "page": "https://commons.wikimedia.org/wiki/File:Manauara_EC-AM_%28BRA%29_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/95/Manauara_EC-AM_%28BRA%29_logo.png",
+    "sha256": "3ff16b5c1dfb5dea54275030528d72e88c32fb9547963757e9707cd267aa15f8",
+    "transparent_pct": 21,
+    "black_pct": 15,
+    "variant": "candidate"
+  },
+  {
+    "id": "1cb9034f64326036a7fd",
+    "page": "https://commons.wikimedia.org/wiki/File:Monte_Roraima_Futebol.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Monte_Roraima_Futebol.png/250px-Monte_Roraima_Futebol.png",
+    "sha256": "09c4f991c8734f9511dd43114bfec1b4275109835714b1c27c1b9a50d5a87421",
+    "transparent_pct": 29,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "380342b85c7554abba82",
+    "page": "https://commons.wikimedia.org/wiki/File:Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo_%28no_stars%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo_%28no_stars%29.svg/250px-Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo_%28no_stars%29.svg.png",
+    "sha256": "546995a3e2fe33b3b5eb486dae935cb5c178cacf524423c7bdd92e86a577e3ca",
+    "transparent_pct": 0,
+    "black_pct": 21,
+    "variant": "candidate"
+  },
+  {
+    "id": "f35b3e3f631d868b44e1",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Oficial_do_Esporte_Clube_Noroeste.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Escudo_Oficial_do_Esporte_Clube_Noroeste.svg/250px-Escudo_Oficial_do_Esporte_Clube_Noroeste.svg.png",
+    "sha256": "9e8d7aced4cb8cd2445728485c229ec04160e17d281760880883f883b645b5f8",
+    "transparent_pct": 0,
+    "black_pct": 46,
+    "variant": "candidate"
+  },
+  {
+    "id": "94de2eb2dea41fe899e9",
+    "page": "https://commons.wikimedia.org/wiki/File:Operario_FC_MS.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Operario_FC_MS.svg/250px-Operario_FC_MS.svg.png",
+    "sha256": "cd01fd28242a2e25bb9a93134b052602a28363e0b0a944a5a1865727581154af",
+    "transparent_pct": 0,
+    "black_pct": 66,
+    "variant": "candidate"
+  },
+  {
+    "id": "6512ea92c060e494e43b",
+    "page": "https://commons.wikimedia.org/wiki/File:Orat%C3%B3rioAmap%C3%A1.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Orat%C3%B3rioAmap%C3%A1.png/250px-Orat%C3%B3rioAmap%C3%A1.png",
+    "sha256": "d4ce71fc7893072d0b34c0a7e12005d438b1ca98b0bae24cbe28e6208d290caa",
+    "transparent_pct": 48,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "4f71beb402d992feb468",
+    "page": "https://commons.wikimedia.org/wiki/File:AA_Portuguesa_%28RJ%29.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/AA_Portuguesa_%28RJ%29.png",
+    "sha256": "0f0e9cbfa9da9ab3f78fe713345ef01f7c7543cc9dc2b8accbf971fa7a833af3",
+    "transparent_pct": 56,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "2a69c93887f149ff6255",
+    "page": "https://commons.wikimedia.org/wiki/File:Aparecidense2022.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Aparecidense2022.png/250px-Aparecidense2022.png",
+    "sha256": "2a11bb0a09851a086386399a8bd76de78d0e6bb3ef68bbceb6d7057b00cfb696",
+    "transparent_pct": 21,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "9bf8f4e5bdd4a6788e7f",
+    "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Joseense_2021_logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/S%C3%A3o_Joseense_2021_logo.png/250px-S%C3%A3o_Joseense_2021_logo.png",
+    "sha256": "9ee0f7cf028c4514b1670ba86fc80660310b1ad8eaac5b1645fbdb9d7f1fe99f",
+    "transparent_pct": 44,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8a615c50421e0390d441",
+    "page": "https://commons.wikimedia.org/wiki/File:Tocantinopolis_EC.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Tocantinopolis_EC.svg/250px-Tocantinopolis_EC.svg.png",
+    "sha256": "cc56bd3d74a8bb17e8d0cf12ee2025904e34cf34c7e631b1afcd0d2cb7a6d651",
+    "transparent_pct": 0,
+    "black_pct": 21,
+    "variant": "candidate"
+  },
+  {
+    "id": "7d97ebab6b203242f878",
+    "page": "https://commons.wikimedia.org/wiki/File:Tombense_FC_-_MG.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tombense_FC_-_MG.svg/330px-Tombense_FC_-_MG.svg.png",
+    "sha256": "9210eb3d53477a4e853f5155e4886186a851a711cbe8ef2a5a008d2c9c958858",
+    "transparent_pct": 0,
+    "black_pct": 49,
+    "variant": "candidate"
+  },
+  {
+    "id": "309062d592813f8c906d",
+    "page": "https://commons.wikimedia.org/wiki/File:Treze_Futebol_Clube_logo.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Treze_Futebol_Clube_logo.svg/250px-Treze_Futebol_Clube_logo.svg.png",
+    "sha256": "04e40cbbb4592a2332e7ca796f64f9764def294241429a3b310b77251fc18668",
+    "transparent_pct": 0,
+    "black_pct": 31,
+    "variant": "candidate"
+  },
+  {
+    "id": "350a9ea5cd067db4bcc9",
+    "page": "https://commons.wikimedia.org/wiki/File:ASA_1952.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/ASA_1952.svg/250px-ASA_1952.svg.png",
+    "rejected": "historical first emblem"
+  },
+  {
+    "id": "4f891d3a391f9f24902e",
+    "page": "https://commons.wikimedia.org/wiki/File:Tuna_Luso_1903.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tuna_Luso_1903.svg/250px-Tuna_Luso_1903.svg.png",
+    "sha256": "8eb718907ef11dbd38f40b100ac236b3145ad466059e105a7e3c11eb5d2bddd6",
+    "transparent_pct": 0,
+    "black_pct": 35,
+    "variant": "candidate"
+  },
+  {
+    "id": "499fca6c30ae32fce693",
+    "page": "https://commons.wikimedia.org/wiki/File:Uberl%C3%A2ndia_Esporte_Clube_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Uberl%C3%A2ndia_Esporte_Clube_logo.svg/250px-Uberl%C3%A2ndia_Esporte_Clube_logo.svg.png",
+    "sha256": "86237d461bffa5779287ce85ea7ff89d3b2bd8eac0e70a2b9820b67b58656c4c",
+    "transparent_pct": 0,
+    "black_pct": 37,
+    "variant": "candidate"
+  },
+  {
+    "id": "90b4a96b5bb85c9b137b",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Oficial_da_Associa%C3%A7%C3%A3o_Esportiva_Velo_Clube_Rioclarense.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Escudo_Oficial_da_Associa%C3%A7%C3%A3o_Esportiva_Velo_Clube_Rioclarense.svg/250px-Escudo_Oficial_da_Associa%C3%A7%C3%A3o_Esportiva_Velo_Clube_Rioclarense.svg.png",
+    "sha256": "0836896a3d4b439226ae6eab2e4d70188e6956e3d45c571d048426a5b26e431d",
+    "transparent_pct": 0,
+    "black_pct": 32,
+    "variant": "candidate"
+  },
+  {
+    "id": "e33343e172b61889d579",
+    "page": "https://commons.wikimedia.org/wiki/File:Esporte_Clube_XV_de_Novembro_de_Piracicaba_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Esporte_Clube_XV_de_Novembro_de_Piracicaba_logo.svg/250px-Esporte_Clube_XV_de_Novembro_de_Piracicaba_logo.svg.png",
+    "sha256": "3dba6b9e39bf3f57e203a1d2cd16b108688eda58a825ae937238095c1c7081c3",
+    "transparent_pct": 0,
+    "black_pct": 52,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_per1",
+    "page": "https://commons.wikimedia.org/wiki/File:Liga_1_%28Peru%29_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Liga_1_%28Peru%29_logo.svg/250px-Liga_1_%28Peru%29_logo.svg.png",
+    "sha256": "1862cad8ff51e15bc47b771d46ea3de5671d31493af3a951bd840e4e1c80166d",
+    "transparent_pct": 0,
+    "black_pct": 64,
+    "variant": "candidate"
+  },
+  {
+    "id": "005fdd99270eb9334daf",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Athletico_Paranaense_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Club_Athletico_Paranaense_logo.svg/250px-Club_Athletico_Paranaense_logo.svg.png",
+    "sha256": "065903ec497943f9fb0412c2f625b2f9b2c300ffc4fda32978b0a99d83824030",
+    "transparent_pct": 0,
+    "black_pct": 50,
+    "variant": "candidate"
+  },
+  {
+    "id": "6b0c551da59ff3433378",
+    "page": "https://commons.wikimedia.org/wiki/File:Gremio_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gremio_logo.svg/250px-Gremio_logo.svg.png",
+    "sha256": "2aca02241694a08292c035f84d1e0e62ae46ed528bfbcd74841da0b5fc21426f",
+    "transparent_pct": 0,
+    "black_pct": 56,
+    "variant": "candidate"
+  },
+  {
+    "id": "41f22779823ae8a00ccd",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_do_Sport_Club_Internacional.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Escudo_do_Sport_Club_Internacional.svg/250px-Escudo_do_Sport_Club_Internacional.svg.png",
+    "sha256": "87bc20e7082982dfb33215d0073a25560a68e6509878e0a52c629ef4d4905334",
+    "transparent_pct": 0,
+    "black_pct": 45,
+    "variant": "candidate"
+  },
+  {
+    "id": "4c6de2b1fb967609a31d",
+    "page": "https://commons.wikimedia.org/wiki/File:Esporte_Clube_Vit%C3%B3ria_%282024%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg/250px-Esporte_Clube_Vit%C3%B3ria_%282024%29.svg.png",
+    "sha256": "289d2827a2cc2ff839d00d6178810a18aef041debaeb5c9ae6cee9d0e1514f5a",
+    "transparent_pct": 0,
+    "black_pct": 63,
+    "variant": "candidate"
+  },
+  {
+    "id": "3358dbc318ff3d7ef05c",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_Belgrano_de_C%C3%B3rdoba.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Escudo_de_Belgrano_de_C%C3%B3rdoba.svg/250px-Escudo_de_Belgrano_de_C%C3%B3rdoba.svg.png",
+    "sha256": "54b7233564f7b45b10202dbec9d69819f2f94828ae22182c217e449df6c8ec75",
+    "transparent_pct": 0,
+    "black_pct": 26,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_bra_supercup",
+    "page": "https://commons.wikimedia.org/wiki/File:Supercopa_Rei_logo_%282023%29.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Supercopa_Rei_logo_%282023%29.svg/250px-Supercopa_Rei_logo_%282023%29.svg.png",
+    "sha256": "a3fce5cc340d160da2c81c65efcc1febec3f69ca510c1459f96192c012c38255",
+    "transparent_pct": 0,
+    "black_pct": 81,
+    "variant": "2023"
+  },
+  {
+    "id": "conmebol_col1",
+    "page": "https://commons.wikimedia.org/wiki/File:BetPlay-Dimayor_logo.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/BetPlay-Dimayor_logo.svg/250px-BetPlay-Dimayor_logo.svg.png",
+    "sha256": "b8d7018a548650dfc62f4f4a3f0e6f8e97fcaf68e5757d768845bbc348bcfb77",
+    "transparent_pct": 0,
+    "black_pct": 73,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_lib",
+    "page": "https://commons.wikimedia.org/wiki/File:Conmebol-libertadores.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Conmebol-libertadores.svg/330px-Conmebol-libertadores.svg.png",
+    "rejected": "black render"
+  },
+  {
+    "id": "conmebol_recopa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conmebol-recopa.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Conmebol-recopa.svg/330px-Conmebol-recopa.svg.png",
+    "rejected": "black render"
+  },
+  {
+    "id": "conmebol_sud",
+    "page": "https://commons.wikimedia.org/wiki/File:Conmebol-sudamericana.svg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Conmebol-sudamericana.svg/330px-Conmebol-sudamericana.svg.png",
+    "rejected": "black render"
+  },
+  {
+    "id": "conmebol_uru1",
+    "page": "https://commons.wikimedia.org/wiki/File:Campeonato_uruguayo_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Campeonato_uruguayo_logo.png",
+    "sha256": "7230a3d7142514b7b22e4d6739b208b94d1d34c0c88378dd659d3054b6b02af5",
+    "transparent_pct": 71,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_sud",
+    "page": "https://commons.wikimedia.org/wiki/File:Copa_Sudamericana_Logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/56/Copa_Sudamericana_Logo.png",
+    "sha256": "8ba3090eeff09506dc4d6e062b022f590d63817c16bf91a29f177a8473dd80f1",
+    "transparent_pct": 32,
+    "black_pct": 0,
+    "variant": "historical sponsor"
+  },
+  {
+    "id": "2f0c4ae1713a16c4f17f",
+    "page": "https://commons.wikimedia.org/wiki/File:Barra_FC_2021_crest.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Barra_FC_2021_crest.png/250px-Barra_FC_2021_crest.png",
+    "sha256": "e7fba00d1ccaf69245ce199661cfd5a7d0a51262c42a7eb1b55ff50b2c11550d",
+    "transparent_pct": 41,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "40fb212a4db9bf200ec5",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Escudo_Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes.png/330px-Escudo_Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes.png",
+    "sha256": "692fafcfaeca788eb445ed17dfe3e8230a232ed060d1ba714fd6674a24261389",
+    "transparent_pct": 37,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "2906dad719431ca1742e",
+    "page": "https://commons.wikimedia.org/wiki/File:Inter_de_Limeira.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Inter_de_Limeira.svg/250px-Inter_de_Limeira.svg.png",
+    "sha256": "53ff05b3aa004d71985cab8fea442bcf3d0afd8865b8f4acfaea992c28be449c",
+    "transparent_pct": 0,
+    "black_pct": 36,
+    "variant": "candidate"
+  },
+  {
+    "id": "12fad0999647738dcd10",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Oficial_do_Ituano_Futebol_Clube.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Escudo_Oficial_do_Ituano_Futebol_Clube.svg/250px-Escudo_Oficial_do_Ituano_Futebol_Clube.svg.png",
+    "sha256": "a9a548e09083a6240582bafd23140180b3a661db2289919943e9ceb7d44715b3",
+    "transparent_pct": 0,
+    "black_pct": 68,
+    "variant": "candidate"
+  },
+  {
+    "id": "2a60cf09c9690cc5e606",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_do_Maring%C3%A1_FC_2026.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/250px-Escudo_do_Maring%C3%A1_FC_2026.png",
+    "sha256": "c958dd5c842bb277a1e3279dfb29c198a8638e805bc1e282b10c989d9bd62c46",
+    "transparent_pct": 62,
+    "black_pct": 30,
+    "variant": "candidate"
+  },
+  {
+    "id": "a4e46fc8cf51b5a0ee36",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png/250px-Escudo_Oficial_do_Volta_Redonda_Futebol_Clube.png",
+    "sha256": "b87dbf6000d30727e137d8f94c303ac1e2652dac820b8e924e91cdd6f6d8826b",
+    "transparent_pct": 22,
+    "black_pct": 57,
+    "variant": "candidate"
+  },
+  {
+    "id": "b13504194331327937f6",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_General_Paz_Juniors.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Escudo_de_General_Paz_Juniors.png/250px-Escudo_de_General_Paz_Juniors.png",
+    "sha256": "b2a7e2ec54a1e0836afb5cd0657ffc2dc1fec18a1373c8786f118ed561d4e222",
+    "transparent_pct": 0,
+    "black_pct": 1,
+    "variant": "candidate"
+  },
+  {
+    "id": "721af6c4e23bbfdabc91",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_SC_Pac%C3%ADfico_de_General_Alvear.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Logo_SC_Pac%C3%ADfico_de_General_Alvear.svg/250px-Logo_SC_Pac%C3%ADfico_de_General_Alvear.svg.png",
+    "sha256": "6c739ce9a66ae9a3b960849635c591d26448d950236c606f398c082f8963c8f1",
+    "transparent_pct": 0,
+    "black_pct": 65,
+    "variant": "candidate"
+  },
+  {
+    "id": "b243ee7cb0a9e32d3dfb",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Racing_de_Olavarria_-_BSAS.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Escudo_del_Club_Racing_de_Olavarria_-_BSAS.svg/250px-Escudo_del_Club_Racing_de_Olavarria_-_BSAS.svg.png",
+    "sha256": "64354e58c2250ea8a6debf79c0609d5130408d3dce5b83a218845942d3b2aa2c",
+    "transparent_pct": 0,
+    "black_pct": 25,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_per3",
+    "page": "https://commons.wikimedia.org/wiki/File:Liga3_%28Peru%29_logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Liga3_%28Peru%29_logo.png/330px-Liga3_%28Peru%29_logo.png",
+    "sha256": "74e4a8e24c2dccc39a6f61e159aaebe08f574769776a3afd457b5fa01e22275a",
+    "transparent_pct": 52,
+    "black_pct": 31,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_bra_cup_sp",
+    "page": "https://commons.wikimedia.org/wiki/File:Copa_Paulista_de_Futebol_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Copa_Paulista_de_Futebol_logo.png",
+    "sha256": "c7df46ebf763851585d05b43d5562f444c18f3a3664246e9b9ca3fd84e161967",
+    "transparent_pct": 62,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_arg_supercup",
+    "page": "https://commons.wikimedia.org/wiki/File:Logotipo_de_la_Supercopa_Argentina_de_F%C3%BAtbol.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Logotipo_de_la_Supercopa_Argentina_de_F%C3%BAtbol.svg/330px-Logotipo_de_la_Supercopa_Argentina_de_F%C3%BAtbol.svg.png",
+    "sha256": "58be87ec9ec7d61d7fbbe6b3748fad6dd15abc23846e7ee016204669f9e8d98f",
+    "transparent_pct": 0,
+    "black_pct": 63,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_col_supercup",
+    "page": "https://commons.wikimedia.org/wiki/File:Superliga_Betplay_Dimayor.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Superliga_Betplay_Dimayor.png",
+    "sha256": "d1e1d4bceaa4cdba14fed9f8b0b5868213b028fece49faf44b6116a73b99a499",
+    "transparent_pct": 57,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_uru_supercup",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_Supercopa_Uruguaya.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_Supercopa_Uruguaya.png",
+    "sha256": "1674c7a9edbf1165ef3e4ac67a3bddac826109f98902191a14c396dd6f79fbbd",
+    "transparent_pct": 74,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_recopa",
+    "page": "https://commons.wikimedia.org/wiki/File:Conmebol_Recopa_Logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Conmebol_Recopa_Logo.png",
+    "sha256": "1cb9a6d9af56ca9c4dae6c9e254a382ad67bffad48ee91635ddb7acafb44571a",
+    "transparent_pct": 58,
+    "black_pct": 34,
+    "variant": "candidate"
+  },
+  {
+    "id": "7869e6d80cb3541db3fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Murici_SC.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Murici_SC.png/250px-Murici_SC.png",
+    "sha256": "5e1d51ecabb9cd5b376f3adf5801fe01140077a6bfadfa5f289f4c34b99ab5f7",
+    "transparent_pct": 25,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "f5dac426bd10474e1362",
+    "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Raimundo-AM_2017.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/S%C3%A3o_Raimundo-AM_2017.png/250px-S%C3%A3o_Raimundo-AM_2017.png",
+    "sha256": "9be36f71aca80478a9b34db53b73b5d0d1834a993109d83a3d650eb5a5c9ccb7",
+    "transparent_pct": 35,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8d534ddcf8a613aec2fa",
+    "page": "https://commons.wikimedia.org/wiki/File:Gal%C3%ADcia_Esporte_Clube.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Gal%C3%ADcia_Esporte_Clube.png/250px-Gal%C3%ADcia_Esporte_Clube.png",
+    "sha256": "1b722be963a61c94c2274382830bba7877663265c7bb37b3f7d099416a36a863",
+    "transparent_pct": 32,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "c4e5e7a35b7e76ef9cfd",
+    "page": "https://commons.wikimedia.org/wiki/File:Horizonte_Futebol_Clube.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Horizonte_Futebol_Clube.png/330px-Horizonte_Futebol_Clube.png",
+    "sha256": "09f06acddce764f311e6b100c847ab422049cebdd9001c3e9aead41f3dc45e89",
+    "transparent_pct": 37,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "876325ea02b0bca512d8",
+    "page": "https://commons.wikimedia.org/wiki/File:Rio-branco-futebol-clube-de-venda-nova-es.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Rio-branco-futebol-clube-de-venda-nova-es.png/250px-Rio-branco-futebol-clube-de-venda-nova-es.png",
+    "sha256": "6ebeaee13d794e0e14094d39afc1f88cbc34f5dc8dcbb91c4bd8d6f4b7102038",
+    "transparent_pct": 40,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "43a3d26918bb779f11ee",
+    "page": "https://commons.wikimedia.org/wiki/File:Castanhal_Esporte_Clube.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Castanhal_Esporte_Clube.svg/500px-Castanhal_Esporte_Clube.svg.png",
+    "sha256": "0aaa86fb2ad7efe049b57febb4d017d29d4dce56d059d6f7f44ec7020c82ebf2",
+    "transparent_pct": 0,
+    "black_pct": 66,
+    "variant": "candidate"
+  },
+  {
+    "id": "d2be436f984cf346ef4d",
+    "page": "https://commons.wikimedia.org/wiki/File:Capivariano_FC.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Capivariano_FC.png/250px-Capivariano_FC.png",
+    "sha256": "a9d3ebc6e0f63555794f38b011d5955a68cf9ca1c4512a31e31388b68f7f6827",
+    "transparent_pct": 37,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "5afb0b31acd93621c16b",
+    "page": "https://commons.wikimedia.org/wiki/File:Am%C3%A9rica_do_Sergipe.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/78/Am%C3%A9rica_do_Sergipe.png",
+    "sha256": "20a6a8089908eca4a2a7affc330d1926ad30688971ed402866cd99a92e1196be",
+    "transparent_pct": 29,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "0bebbef5fa08adeca2ff",
+    "page": "https://commons.wikimedia.org/wiki/File:CACRISTALpng.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/CACRISTALpng.png/250px-CACRISTALpng.png",
+    "sha256": "cd70b39a15beb48fc69340a1870a0442fdaa61f3b0011f7e01d482c8cffe654e",
+    "transparent_pct": 55,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "a34259e82c8b49df489d",
+    "page": "https://commons.wikimedia.org/wiki/File:BrasiliaFC_%282020_logo%29.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/BrasiliaFC_%282020_logo%29.png/250px-BrasiliaFC_%282020_logo%29.png",
+    "sha256": "4ed6093e894eb8b6c4a2ff35704961a82bd67eea18bad9fa3b17c23fc63f4a47",
+    "transparent_pct": 22,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "7770704912497e6369a8",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Pantanal-MS_%28BRA%29_2025.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/26/FC_Pantanal-MS_%28BRA%29_2025.png",
+    "sha256": "bc2788f29434d1c18828f44636639bdf2ccae5f4addb6758245e80e67b6637b6",
+    "transparent_pct": 11,
+    "black_pct": 42,
+    "variant": "candidate"
+  },
+  {
+    "id": "a73018c0147549c8bd4b",
+    "page": "https://commons.wikimedia.org/wiki/File:Potiguar_de_Mossoro_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Potiguar_de_Mossoro_logo.png",
+    "sha256": "9fc20f15688308627b2be04adb9d811a7dfa720317226fe1e2ab82066dbe8ea7",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "dfa1e1343735ce1a0140",
+    "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_Futebol_Clube_RN_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Santa_Cruz_Futebol_Clube_RN_logo.png",
+    "sha256": "ceb1c5fc96a79610f7ef11d9d43936d49c13e33f59ed8fae732052035f9bcb68",
+    "transparent_pct": 31,
+    "black_pct": 33,
+    "variant": "candidate"
+  },
+  {
+    "id": "a1eae5c1ca1aa41a9bd8",
+    "page": "https://commons.wikimedia.org/wiki/File:Bar%C3%A9EC_logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bar%C3%A9EC_logo.png/330px-Bar%C3%A9EC_logo.png",
+    "sha256": "c38e7b2e10fa0caa7884a9511a6d53320f55a087b6b825e01cd8187445e9ef4f",
+    "transparent_pct": 52,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "6f9ae0b63ec868bd0dac",
+    "page": "https://commons.wikimedia.org/wiki/File:NauticoRR.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/NauticoRR.png/250px-NauticoRR.png",
+    "sha256": "63013fc68041a1b651accde145b74862d7c442a691a61603489821c4bd0274e0",
+    "transparent_pct": 32,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "bb8002fac294e2b819e6",
+    "page": "https://commons.wikimedia.org/wiki/File:ProgressoRR.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/ProgressoRR.png/250px-ProgressoRR.png",
+    "sha256": "b0b1ea0efcd42d5d38397200b251baffca34afeb5b51bad78183a55f6583c5bd",
+    "transparent_pct": 23,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "92e57f1b4bfd5a466b36",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_do_River_RR.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Escudo_do_River_RR.png/250px-Escudo_do_River_RR.png",
+    "sha256": "e04f20d626503eac4f2012617023dee66b05b301016bbcacad5b2c494e0851ec",
+    "transparent_pct": 58,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "6c75e20c6004630078a8",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_Uni%C3%B3n_Maimar%C3%A1.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Escudo_de_Uni%C3%B3n_Maimar%C3%A1.png/250px-Escudo_de_Uni%C3%B3n_Maimar%C3%A1.png",
+    "sha256": "fffa6277310b00c0a18fda7d2eba9aecac33a807f229b9bca03b9d3c7c532e28",
+    "transparent_pct": 21,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8e5d914670e3d02d7d30",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atletico_Talleres_de_Ciudad_Perico.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Club_Atletico_Talleres_de_Ciudad_Perico.svg/250px-Club_Atletico_Talleres_de_Ciudad_Perico.svg.png",
+    "sha256": "2bbec2aa2a150e43b5c11d90878a89815e70c4622bf47c518a0bd70d31b585c6",
+    "transparent_pct": 0,
+    "black_pct": 41,
+    "variant": "candidate"
+  },
+  {
+    "id": "020736e395fcbdb27d2a",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Deportivo_Monterrico_Sur.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Escudo_del_Club_Deportivo_Monterrico_Sur.png/250px-Escudo_del_Club_Deportivo_Monterrico_Sur.png",
+    "sha256": "0792e9216bf302a2f36b36bbaf6750fe43262144da67c0607e2a34ad0ca586f8",
+    "transparent_pct": 22,
+    "black_pct": 4,
+    "variant": "candidate"
+  },
+  {
+    "id": "37be8bd990bf0d68f543",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Deportivo_Social_y_Cultural_Pampa_Blanca.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Escudo_del_Club_Deportivo_Social_y_Cultural_Pampa_Blanca.png/250px-Escudo_del_Club_Deportivo_Social_y_Cultural_Pampa_Blanca.png",
+    "sha256": "1258c71ce0f9399160f6681433bdc47e1600a66800123d3f079bb55dfaea0c9c",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "8a081e318769ffc372ff",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Social_y_Deportivo_Mitre_de_Calilegua.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Escudo_del_Club_Social_y_Deportivo_Mitre_de_Calilegua.png/250px-Escudo_del_Club_Social_y_Deportivo_Mitre_de_Calilegua.png",
+    "sha256": "9744dd5b20752cd7f976129b404239e7f2de78cc9e769d2d781e2e242ec51660",
+    "transparent_pct": 23,
+    "black_pct": 2,
+    "variant": "candidate"
+  },
+  {
+    "id": "0fcfea0a70d743c3f42f",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Sportivo_San_Jos%C3%A9.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Escudo_del_Club_Sportivo_San_Jos%C3%A9.png/250px-Escudo_del_Club_Sportivo_San_Jos%C3%A9.png",
+    "sha256": "ff84ec0d5f998f384577359496a257427d9c823a91834cd8defd8b6791ad388c",
+    "transparent_pct": 44,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "09c911cdf4f9a1ee65d2",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Deportivo_Rio_Dorado.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Escudo_del_Club_Deportivo_Rio_Dorado.png/250px-Escudo_del_Club_Deportivo_Rio_Dorado.png",
+    "sha256": "500c44d1cda740587d4fff428994b992460d31360210c289f7704eb8366786d0",
+    "transparent_pct": 53,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "a5fe854f6bc8daf1dec0",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_General_G%C3%BCemes_de_Rosario_de_la_Frontera.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Escudo_de_General_G%C3%BCemes_de_Rosario_de_la_Frontera.png/250px-Escudo_de_General_G%C3%BCemes_de_Rosario_de_la_Frontera.png",
+    "sha256": "bc4e31634375c2a13889b67f3fb8481e96a4f61e48320b3527d33681d858cbd4",
+    "transparent_pct": 41,
+    "black_pct": 17,
+    "variant": "candidate"
+  },
+  {
+    "id": "2769431797e1d568e879",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Club_Ateneo_Parroquial_Alderetes_Tucum%C3%A1n.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Escudo_Club_Ateneo_Parroquial_Alderetes_Tucum%C3%A1n.svg/250px-Escudo_Club_Ateneo_Parroquial_Alderetes_Tucum%C3%A1n.svg.png",
+    "sha256": "bda9a879d53014321158e294b296301868021b22d711643ecb29cb6420a8b447",
+    "transparent_pct": 0,
+    "black_pct": 28,
+    "variant": "candidate"
+  },
+  {
+    "id": "712dd1c510320ea36fcb",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Club_Sportivo_Guzm%C3%A1n_Tucum%C3%A1n.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Escudo_Club_Sportivo_Guzm%C3%A1n_Tucum%C3%A1n.svg/250px-Escudo_Club_Sportivo_Guzm%C3%A1n_Tucum%C3%A1n.svg.png",
+    "sha256": "44687b4ffa3670910c2d29d8ae3c9ada769b42872b3aa74ce0b0f76d003a094c",
+    "transparent_pct": 0,
+    "black_pct": 26,
+    "variant": "candidate"
+  },
+  {
+    "id": "8410e91ca108328a6549",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Guarani_Antonio_Franco.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Escudo_del_Club_Guarani_Antonio_Franco.svg/250px-Escudo_del_Club_Guarani_Antonio_Franco.svg.png",
+    "sha256": "903053efdccaaebde9a86453b688a2db331d546984d2ed70f78473f63f54508e",
+    "transparent_pct": 0,
+    "black_pct": 44,
+    "variant": "candidate"
+  },
+  {
+    "id": "ed15193f2dbdd53b8464",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Club_Universitario_de_C%C3%B3rdoba.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Escudo_Club_Universitario_de_C%C3%B3rdoba.jpg/250px-Escudo_Club_Universitario_de_C%C3%B3rdoba.jpg",
+    "sha256": "97f0983c5381f618d09a3b8de6cd4ec363bf0baed71a39db2a7f074551f6a9dc",
+    "transparent_pct": 0,
+    "black_pct": 10,
+    "variant": "candidate"
+  },
+  {
+    "id": "757bda094b3197b616a8",
+    "page": "https://commons.wikimedia.org/wiki/File:EscudoCentralArgentino.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/EscudoCentralArgentino.jpg/250px-EscudoCentralArgentino.jpg",
+    "sha256": "8e84671637c05cfb64f7dc2696fd5a066d0a206d87db02d811ddaa487447d8ba",
+    "transparent_pct": 0,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "f341956151fe132754df",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Comercio_Central_Unidos.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Escudo_del_Club_Comercio_Central_Unidos.png/250px-Escudo_del_Club_Comercio_Central_Unidos.png",
+    "sha256": "56d91a22a22980a331b289f959d7f03655fc314c3247156b9165c17064430654",
+    "transparent_pct": 34,
+    "black_pct": 19,
+    "variant": "candidate"
+  },
+  {
+    "id": "3b4cba6b2105042f7233",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield_de_San_Ram%C3%B3n.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield_de_San_Ram%C3%B3n.png/250px-Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield_de_San_Ram%C3%B3n.png",
+    "sha256": "420becf6f6cf8840fb2e6c0601492185161efa59f576b1a6c7dda293643f87e2",
+    "transparent_pct": 21,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "1af27602925cac90b236",
+    "page": "https://commons.wikimedia.org/wiki/File:Juventud_unida_%28G%29.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Juventud_unida_%28G%29.png/250px-Juventud_unida_%28G%29.png",
+    "sha256": "ddea1c750fb8f846da9f7c046a1a056a8b6c4b18f4154269119504ddeb73104c",
+    "transparent_pct": 37,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "95170ac35e0c8552f179",
+    "page": "https://commons.wikimedia.org/wiki/File:Emblema_Jorge_Newbery_de_Villa_Mercedes.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Emblema_Jorge_Newbery_de_Villa_Mercedes.png/250px-Emblema_Jorge_Newbery_de_Villa_Mercedes.png",
+    "sha256": "7c1b1bf429575caa87fae5f13e456a917e4e0a4e8d256e5d8d72081ba6decff2",
+    "transparent_pct": 40,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "44a28151277971064a7d",
+    "page": "https://commons.wikimedia.org/wiki/File:Lima_Foot_Ball_Club_Logo.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Lima_Foot_Ball_Club_Logo.png/250px-Lima_Foot_Ball_Club_Logo.png",
+    "sha256": "3f2435688e719f478251978e2aa4aac2615bf519729c740f8d9bd77b3639b435",
+    "transparent_pct": 0,
+    "black_pct": 75,
+    "variant": "candidate"
+  },
+  {
+    "id": "14a363e37a236251e8fb",
+    "page": "https://commons.wikimedia.org/wiki/File:Sportsman_carmenareco_logo.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/76/Sportsman_carmenareco_logo.png",
+    "sha256": "0a6e7ccebb19f24695eb0ba1d93c961061f360f3c034baf47164bea463798e3d",
+    "transparent_pct": 27,
+    "black_pct": 33,
+    "variant": "candidate"
+  },
+  {
+    "id": "aee90cef3776fc5dac05",
+    "page": "https://commons.wikimedia.org/wiki/File:Juventud_de_Pergamino.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Juventud_de_Pergamino.svg/960px-Juventud_de_Pergamino.svg.png",
+    "sha256": "5115e8e093b603a8d47a666d8f4580dc6b9819e14393a0cdf24b144a83b7346a",
+    "transparent_pct": 0,
+    "black_pct": 31,
+    "variant": "candidate"
+  },
+  {
+    "id": "b3607faefeccd2bf6291",
+    "page": "https://commons.wikimedia.org/wiki/File:Racing_Club_Pergamino.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Racing_Club_Pergamino.png/250px-Racing_Club_Pergamino.png",
+    "sha256": "440c4654cb37edb96e1100f5e453ebc3d141cd8ade3d1afb8436f6df71c2e2d1",
+    "transparent_pct": 20,
+    "black_pct": 14,
+    "variant": "candidate"
+  },
+  {
+    "id": "7e960991b2d16bc38516",
+    "page": "https://commons.wikimedia.org/wiki/File:Atletico-santa-rosa.svg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Atletico-santa-rosa.svg/250px-Atletico-santa-rosa.svg.png",
+    "sha256": "4d01bcf1fc5481a560c8e642eadefaf897abcfd03aafca5d437992067b183cdd",
+    "transparent_pct": 0,
+    "black_pct": 87,
+    "variant": "candidate"
+  },
+  {
+    "id": "bedcb0d7d95b60262894",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_de_Bancruz.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Escudo_de_Bancruz.png/250px-Escudo_de_Bancruz.png",
+    "sha256": "7f63ccc1f5c525e57210d87ab34f2e1482ed4827dea0e3d891b86914745dc68f",
+    "transparent_pct": 21,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "732ec9d3ac3ce292f9e1",
+    "page": "https://commons.wikimedia.org/wiki/File:Logo_Independiente_Juniors.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_Independiente_Juniors.png",
+    "sha256": "1541b9743c3d10d21bad7c9a256b6ad8dc479c002c1a9b7bef4bfe50d2466c91",
+    "transparent_pct": 27,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "1777b0f7762d640b1e14",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Deportivo_Chaco_Petrolero.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Escudo_del_Club_Deportivo_Chaco_Petrolero.png",
+    "sha256": "0955833e8b37ade4ddcb7daaae6ab733e24ad67c67d23bec5eb7902fe8c7a590",
+    "transparent_pct": 47,
+    "black_pct": 0,
+    "variant": "candidate"
+  },
+  {
+    "id": "24f675f379f15ed22cda",
+    "page": "https://commons.wikimedia.org/wiki/File:Escudo_Oruro_Royal.png",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Escudo_Oruro_Royal.png/250px-Escudo_Oruro_Royal.png",
+    "sha256": "bfffb6f6c05ad636e5b6c327066a21e8b0de0b5593cec7c8410cf647f56139e5",
+    "transparent_pct": 0,
+    "black_pct": 60,
+    "variant": "candidate"
+  },
+  {
+    "id": "conmebol_lib",
+    "page": "https://commons.wikimedia.org/wiki/File:CONMEBOL_Libertadores_wordmark.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e6/CONMEBOL_Libertadores_wordmark.png",
+    "sha256": "4a12b802c763a92f9759461c5e501bad391165c9fc8ddccc4bd0eeb4bafa021f",
+    "transparent_pct": 64,
+    "black_pct": 29,
+    "variant": "candidate",
+    "design": "wordmark"
+  },
+  {
+    "id": "conmebol_sud",
+    "page": "https://commons.wikimedia.org/wiki/File:Conmebol-Sudamericana.png",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Conmebol-Sudamericana.png",
+    "sha256": "b66fc03c0750c2bafd055f02fb2148ad0c13d9b172ee5fc2a8b9310dddf11dfe",
+    "transparent_pct": 66,
+    "black_pct": 27,
+    "variant": "candidate",
+    "design": "wordmark"
+  }
+]

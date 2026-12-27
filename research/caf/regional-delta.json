@@ -1,0 +1,1393 @@
+{
+ "integration": "975278e2",
+ "new_clubs": {
+  "6078437350ac1247cd80": {
+   "seed_id": "gc_7400a9df-522c-5ca4-87e6-afe9a4e18de8",
+   "canonical_name": "Abc FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-limpopo-stream-a-18"
+  },
+  "9e9357429ca1871f4e78": {
+   "seed_id": "gc_e06ebca7-0565-5594-a87c-b7e32f74e7e4",
+   "canonical_name": "Ramahantsha Blackpool FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-limpopo-stream-a-18"
+  },
+  "2492104e9ae6070adfa8": {
+   "seed_id": "gc_7e460b35-0cd5-5b93-ad5e-95ef925c4663",
+   "canonical_name": "Goue Seuns Cf",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-limpopo-stream-a-18"
+  },
+  "3f073a38c1ff3d004b8b": {
+   "seed_id": "gc_8f2072d4-e64f-5a20-baa9-ebaa915c7433",
+   "canonical_name": "Phinnet City FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3362312"
+  },
+  "74679f58f962f188ade9": {
+   "seed_id": "gc_12b32c48-d04d-5fd5-a490-8f189a50eca5",
+   "canonical_name": "MP Thwala FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3330879"
+  },
+  "8d4ccb6b1d279f7de426": {
+   "seed_id": "gc_1e4d2652-a229-52cf-8eca-7a01dd61dd91",
+   "canonical_name": "Riverside FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3330879"
+  },
+  "14129cb3643df41703f6": {
+   "seed_id": "gc_c76d4b54-e30b-5d90-b551-bae9030d6159",
+   "canonical_name": "Ditlou FC (KwaZulu-Natal)",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3330879"
+  },
+  "11fdd5e2ec089984ad3f": {
+   "seed_id": "gc_1a34ddfb-884a-58bf-83ac-08ea5f07b3a5",
+   "canonical_name": "Relentless Football Evolution",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3265019"
+  },
+  "c2a74b045556c9870d41": {
+   "seed_id": "gc_037e4322-fb16-5920-9ef0-fa6a3551bd39",
+   "canonical_name": "One Football Club",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3265019"
+  },
+  "5d6445050d90e2dd28d3": {
+   "seed_id": "gc_b6a01a68-51ef-5e09-ab34-93d62b089be7",
+   "canonical_name": "FC Kayamandi",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3265019"
+  },
+  "1eb628bb1e700a09f4bf": {
+   "seed_id": "gc_a715cef9-84ea-5f73-a4da-470351b2d76a",
+   "canonical_name": "Mphehli United",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "4147f25f5a3795c9377f": {
+   "seed_id": "gc_cf7caf99-e778-5a5d-9e2e-265aa08e509e",
+   "canonical_name": "Golden Palace FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "31f1faf1f974fec18a89": {
+   "seed_id": "gc_15201563-ab5b-552c-885c-d5a4e903d0ac",
+   "canonical_name": "Mafikeng Rocks",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "05406ce242738e86543a": {
+   "seed_id": "gc_9caedaae-d975-55cc-9af3-45af71072a57",
+   "canonical_name": "Mogopela Wonderous",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "ae27d94c9468fafa2199": {
+   "seed_id": "gc_5000ebee-2b91-5524-815c-964dc52f1803",
+   "canonical_name": "The B Boys Academy",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "731c8501138727b6b172": {
+   "seed_id": "gc_3e6d68a0-5c1f-5113-b7ef-ae20cfe196ca",
+   "canonical_name": "Orkney Young Zebras Academy",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59"
+  },
+  "b72a38d776a97f08f615": {
+   "seed_id": "gc_d4da7296-942d-5fbf-aa48-c9d687900866",
+   "canonical_name": "Debunkers FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3326739"
+  },
+  "74eae8d74cf8457ee5ef": {
+   "seed_id": "gc_e5e784c7-40b5-5654-99ba-d7fe2d9f6eb5",
+   "canonical_name": "Queenkay Stars FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3326739"
+  },
+  "6c8c5b990fb294c56270": {
+   "seed_id": "gc_76b9d93e-f438-514c-8bd1-5b32425bd56a",
+   "canonical_name": "Mavabaza United FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3326739"
+  },
+  "6aced9e06fea82499094": {
+   "seed_id": "gc_9ab5bb6b-0936-5563-bb05-f581df6f4470",
+   "canonical_name": "Mjali All Stars",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3271137"
+  },
+  "84655ab40c7b9fb56c65": {
+   "seed_id": "gc_7e119acf-5159-5c28-a480-ac67ae323a8f",
+   "canonical_name": "Phaphama Football Club",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3271137"
+  },
+  "275391ee7caabaec8170": {
+   "seed_id": "gc_72f660f6-a027-5286-88ce-5c2ebfa33daf",
+   "canonical_name": "Armory Football Club",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3271137"
+  },
+  "fa65120620db987fdf2b": {
+   "seed_id": "gc_9794e429-267b-59ca-80fe-20d97f5154b2",
+   "canonical_name": "Oriental Spurs FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3285229"
+  },
+  "0493793bcdb8c100ad14": {
+   "seed_id": "gc_4ccc1ab3-e845-5c24-a27f-4d868bbfa5e3",
+   "canonical_name": "Matsulu Chelsea FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3285229"
+  },
+  "4e245a4500b4d8041324": {
+   "seed_id": "gc_ff4fc732-6506-57ed-8c2f-3c34bcb2095c",
+   "canonical_name": "Osk Eagles FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445815"
+  },
+  "f11c15a83416270c5d7b": {
+   "seed_id": "gc_42f8270a-8ddd-5b01-9c05-fce6d24cab92",
+   "canonical_name": "Matjieskloof City FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445815"
+  },
+  "5099cfd4cf322b7c2fbc": {
+   "seed_id": "gc_df4e54eb-28aa-5b95-a44b-ff0349bbaea7",
+   "canonical_name": "Bovua FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863"
+  },
+  "f7c11df43ee02d348535": {
+   "seed_id": "gc_c8515d60-cea1-5513-aec1-336208f09952",
+   "canonical_name": "Skema Unite FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863"
+  },
+  "16ed5d17963520f4c7d0": {
+   "seed_id": "gc_e89d9a7b-17ef-58bf-8483-e244e22caf22",
+   "canonical_name": "Pampierstad Express FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863"
+  },
+  "b7fa2b54ca327193a118": {
+   "seed_id": "gc_29f66df7-8026-5372-ad22-1fe1d25e4d26",
+   "canonical_name": "Psd FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863"
+  },
+  "967eae48fa0fc36da3fc": {
+   "seed_id": "gc_31af6266-09af-5865-bec8-e16ff1ca6bd0",
+   "canonical_name": "United FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3295596"
+  },
+  "9e05ae193961fe9568e1": {
+   "seed_id": "gc_e611f1bc-c2f2-560b-83ef-1fe69fa78e98",
+   "canonical_name": "University of Fort Hare FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3295596"
+  },
+  "676fdfed447147cb12bf": {
+   "seed_id": "gc_471f3207-3165-5fdd-b35b-2235bf337016",
+   "canonical_name": "Harmony FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005"
+  },
+  "623038dced5f4d9f3635": {
+   "seed_id": "gc_ca3c6762-79c7-590f-a0e6-8c2944c8c8a6",
+   "canonical_name": "Mkabadeli Heroes FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005"
+  },
+  "9de6311e3f5aacad1a25": {
+   "seed_id": "gc_fbae216d-ffb6-57ba-8077-b7c44e082581",
+   "canonical_name": "Young Boys FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005"
+  },
+  "e8974aca7f367ded1933": {
+   "seed_id": "gc_e98d9f54-4825-501e-a3fc-d95d7d0d48d2",
+   "canonical_name": "Elite Athletic FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005"
+  },
+  "685b6b63fb35694dc269": {
+   "seed_id": "gc_447cffa9-3024-52ce-9c7e-b598dd85976c",
+   "canonical_name": "Gq Cavaliers FC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/teams/gq-cavaliers-fc-9054"
+  },
+  "1942dab576dd45e844eb": {
+   "seed_id": "gc_e7cc9dd4-6faf-5241-91b9-5c2481fb3229",
+   "canonical_name": "Prides AFC",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/teams/gq-cavaliers-fc-9054"
+  },
+  "27111158d6b3366bc703": {
+   "seed_id": "gc_d32ffa32-7c2f-5e36-b1e8-37970293d8bd",
+   "canonical_name": "FC Spartans (Bloemfontein)",
+   "association_code": "RSA",
+   "source": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350076"
+  }
+ },
+ "additions": [
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "LP-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/leagues/abc-motsepe-limpopo-stream-a-18",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Mpheni Defenders",
+    "Mukondeni Young Chiefs FC",
+    "Vondwe Xi Bullets",
+    "Abc FC",
+    "Ramahantsha Blackpool FC",
+    "Selwana White Vultures",
+    "Tzaneen United FC",
+    "Goue Seuns Cf",
+    "Nkowankowa Continental",
+    "Phalaborwa United FC",
+    "Musina United",
+    "Baduzah Celtics FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "LP-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3362312",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Phinnet City FC",
+    "Makotopong Bahumi FC",
+    "Baroka FC",
+    "Royal Pirates",
+    "Mokopane Pj Stars FC",
+    "Ditlou FC",
+    "Gosebo United FC",
+    "Mighty",
+    "Eleven Fast Tigers",
+    "Ramatlaohle Mogalakwena United FC",
+    "The Dolphins FC",
+    "Mohlabile United FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "KZN-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759561",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Umlazi Young Lions FC",
+    "Asande FC",
+    "Durban Pioneers FC",
+    "Hellenic FC",
+    "Good Fellas FC",
+    "University Of Kwazulu Natal FC",
+    "Umzinto United Football Club",
+    "Umvoti FC",
+    "Njampela FC",
+    "Summerfield Dynamos FC",
+    "Ulundi United FC",
+    "Tornado FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "KZN-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3330879",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Durban Knights FC",
+    "MP Thwala FC",
+    "Mkhambathi FC",
+    "Msinga United FC",
+    "Umshwathi United FC",
+    "Newcastle Warriors FC",
+    "Chess FC",
+    "Riverside FC",
+    "Ditlou FC (KwaZulu-Natal)",
+    "Umgungundlovu United FC",
+    "Ethekwini Coastal FC",
+    "Newcastle All Stars FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "WC-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3265019",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Grassy Park United",
+    "Ubuntu Spartans FC",
+    "Mbekweni Cosmos FC",
+    "Royal Blues FC",
+    "Relentless Football Evolution",
+    "Batalions FC",
+    "Ammar Soccer Academy",
+    "One Football Club",
+    "FC Kayamandi",
+    "Diadora FC",
+    "Maties FC",
+    "Barcelona FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "NW-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Stilfontein Real Hearts FC",
+    "Gm5 United",
+    "Mphehli United",
+    "Golden Palace FC",
+    "Mafikeng Rocks",
+    "FC Milan",
+    "Montshioa Swallows FC",
+    "Nkamodira",
+    "Mogopela Wonderous",
+    "The B Boys Academy",
+    "Orkney Young Zebras Academy",
+    "Indomitable Lions FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "NW-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3326739",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Thames FC",
+    "Spain FC",
+    "Kgositlile FC",
+    "Cheeky Boys FC",
+    "NWU Tawana FC",
+    "Debunkers FC",
+    "Real Movers FC",
+    "Army Rockets",
+    "Queenkay Stars FC",
+    "Bokone NW FC",
+    "Mavabaza United FC",
+    "NW Signal FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "MP-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3271137",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Secunda M Stars FC",
+    "Phezulu FC",
+    "Middelburg United",
+    "Mjali All Stars",
+    "Witbank City Lads FC",
+    "Phaphama Football Club",
+    "Kwandebele United FC",
+    "Armory Football Club",
+    "Shimadel Football Club",
+    "Home Culture Express FC",
+    "Amsterdam United FC",
+    "Carolina Young Boys FC",
+    "Home Defenders"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "MP-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3285229",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Fernie Battalion FC",
+    "Oriental Spurs FC",
+    "Luthuli Brigades",
+    "Acornhoek United FC",
+    "Matsulu Chelsea FC",
+    "KaMhlushwa Real Madrid",
+    "Liver Brothers FC",
+    "Zebras FC",
+    "Junior Callies FC",
+    "Dankie Son FC",
+    "Sibange Young Bucks FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "NC-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445815",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "NC Professionals FC",
+    "Kakamas Juventus",
+    "Postmasburg FC",
+    "Amalawus FC",
+    "Osk Eagles FC",
+    "Olympics",
+    "Matjieskloof City FC",
+    "Tsantsabane Stars",
+    "Kakamas United FC",
+    "Kakamas Sundowns",
+    "Upington Tornado",
+    "Rasta Far Eagles FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "NC-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Bovua FC",
+    "Gaza United FC",
+    "Jacksa Spears FC",
+    "Skema Unite FC",
+    "Pampierstad Express FC",
+    "United Rovers",
+    "Destiny United FC",
+    "Ocean Swallows",
+    "Psd FC",
+    "SPU FC",
+    "G Stasie FC",
+    "Saints FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "EC-inland",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3295596",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Komani United FC",
+    "FC Ravens",
+    "Sinenkani FC",
+    "Bizana Pondo City FC",
+    "Bush Bucks FC",
+    "United FC",
+    "Matta Milan",
+    "SA Spear of the Nation FC",
+    "University of Fort Hare FC",
+    "Amaxesibe FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "FS-A",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "African Warriors FC",
+    "Central University of FS",
+    "Harmony FC",
+    "Motsomotle FC",
+    "Mkabadeli Heroes FC",
+    "Young Boys FC",
+    "Remember Elite Soccer Academy",
+    "Tower United",
+    "Elite Athletic FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "EC-coast",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/teams/gq-cavaliers-fc-9054",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Gq Cavaliers FC",
+    "Old Grey",
+    "Amavarara",
+    "FC Buffalo City Relatives",
+    "Gqeberha United FC",
+    "Camdeboo Football Academy Development",
+    "Seven Stars FC",
+    "Prides AFC",
+    "Sundays River Valley Academy",
+    "Makana Rhini United FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "FS-B",
+   "role": "feeder",
+   "edition": "2026/27",
+   "starts": "JUL",
+   "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350076",
+   "note": "Diski Zone retrospective table, cutoff date unverified",
+   "clubs": [
+    "Mangaung Unite",
+    "Super Eagles",
+    "Free State United FC",
+    "Mangaung City FC",
+    "Sasolburg United FC",
+    "FC Spartans (Bloemfontein)",
+    "Welkom Real Stars FC",
+    "Kovsies FC",
+    "Sibanye Stillwater FC"
+   ]
+  },
+  {
+   "c": "rsa_t3",
+   "t": 3,
+   "g": "KZN-B",
+   "edition": "2025/26",
+   "starts": "JAN",
+   "role": "feeder",
+   "clubs": [
+    "Ditlou FC (KwaZulu-Natal)"
+   ],
+   "url": "https://isolezwe.co.za/ezemidlalo/ezinye-ezemidlalo/2025-10-15-umpangase-udalula-izinhloso-zomsinga-ngesicoco-seligi-yemotsepe/",
+   "note": "KZN team confirmed independently of Limpopo side; supersedes RSA row 300 hold"
+  }
+ ],
+ "addition_ids": {
+  "RSA|Mpheni Defenders": "c62f107f99d7f9507256",
+  "RSA|Mukondeni Young Chiefs FC": "9e1910595f52f3faf63c",
+  "RSA|Vondwe Xi Bullets": "9616337a8605591491da",
+  "RSA|Abc FC": "6078437350ac1247cd80",
+  "RSA|Ramahantsha Blackpool FC": "9e9357429ca1871f4e78",
+  "RSA|Selwana White Vultures": "a3cc3553fdcaf86dcd62",
+  "RSA|Tzaneen United FC": "dedb5b60ba322e3412ed",
+  "RSA|Goue Seuns Cf": "2492104e9ae6070adfa8",
+  "RSA|Nkowankowa Continental": "c9be1f95f181eb693333",
+  "RSA|Phalaborwa United FC": "2dffe7f16c801d6c23fc",
+  "RSA|Musina United": "d22ee9b6eac9368d2d0d",
+  "RSA|Baduzah Celtics FC": "4d27eaa3aa936d21d8db",
+  "RSA|Phinnet City FC": "3f073a38c1ff3d004b8b",
+  "RSA|Makotopong Bahumi FC": "a8038db47b1bd842d932",
+  "RSA|Baroka FC": "da556819d46db48fcaa2",
+  "RSA|Royal Pirates": "b8512119ab186404d27b",
+  "RSA|Mokopane Pj Stars FC": "3f260cb77fb0e6ea9435",
+  "RSA|Ditlou FC": "c82e2101cf4c2e1ea9c6",
+  "RSA|Gosebo United FC": "6c39d4f2def9b1448ed7",
+  "RSA|Mighty": "0ce99bb8479ef64ac100",
+  "RSA|Eleven Fast Tigers": "accccb3b460d20dc1633",
+  "RSA|Ramatlaohle Mogalakwena United FC": "6649cffbc062b60546f0",
+  "RSA|The Dolphins FC": "de93b906ce03abbf4aa6",
+  "RSA|Mohlabile United FC": "9e6ef458113d3520b0b0",
+  "RSA|Umlazi Young Lions FC": "6cc9962847d58333e3f0",
+  "RSA|Asande FC": "117b07dcc23374302ac0",
+  "RSA|Durban Pioneers FC": "f8b4ad131c82a0063edc",
+  "RSA|Hellenic FC": "c13a9d08158ecffb7c0d",
+  "RSA|Good Fellas FC": "f8fdef642807e0fe784d",
+  "RSA|University Of Kwazulu Natal FC": "d628d0694a2a1349527f",
+  "RSA|Umzinto United Football Club": "8904310db7f775daa949",
+  "RSA|Umvoti FC": "58d8eb9a22162800da12",
+  "RSA|Njampela FC": "b4aad667644619e9be97",
+  "RSA|Summerfield Dynamos FC": "208fdae79c6e8551de0e",
+  "RSA|Ulundi United FC": "f580f5a3f8051f6cd4fe",
+  "RSA|Tornado FC": "235c698facb58d3d708b",
+  "RSA|Durban Knights FC": "7ef364f450d4b52330a0",
+  "RSA|MP Thwala FC": "74679f58f962f188ade9",
+  "RSA|Mkhambathi FC": "7dbd7164e3f77dea901f",
+  "RSA|Msinga United FC": "842128f3f33469f1c8fb",
+  "RSA|Umshwathi United FC": "982852cd13a713455331",
+  "RSA|Newcastle Warriors FC": "e07eb749a83464de547a",
+  "RSA|Chess FC": "5e43f5b87c7141319586",
+  "RSA|Riverside FC": "8d4ccb6b1d279f7de426",
+  "RSA|Ditlou FC (KwaZulu-Natal)": "14129cb3643df41703f6",
+  "RSA|Umgungundlovu United FC": "a839287e6ec8f5f9c131",
+  "RSA|Ethekwini Coastal FC": "bcad5f211367a8faf4fd",
+  "RSA|Newcastle All Stars FC": "3cd54b23ba163e475942",
+  "RSA|Grassy Park United": "c8f0a2bc2d66a2f5a098",
+  "RSA|Ubuntu Spartans FC": "53c1a2f93503296363f1",
+  "RSA|Mbekweni Cosmos FC": "15f489096b7d75f3ed65",
+  "RSA|Royal Blues FC": "d5441cb18624183dc1ae",
+  "RSA|Relentless Football Evolution": "11fdd5e2ec089984ad3f",
+  "RSA|Batalions FC": "8fef9bb26afe912f2714",
+  "RSA|Ammar Soccer Academy": "12bcfd78d8a1a8878bce",
+  "RSA|One Football Club": "c2a74b045556c9870d41",
+  "RSA|FC Kayamandi": "5d6445050d90e2dd28d3",
+  "RSA|Diadora FC": "7edb90906a13d787d40d",
+  "RSA|Maties FC": "8af1389569df9b558a88",
+  "RSA|Barcelona FC": "fa5d80ff792a4d96809e",
+  "RSA|Stilfontein Real Hearts FC": "9b1d561868f68e498e57",
+  "RSA|Gm5 United": "81c8a1b63e239c50b817",
+  "RSA|Mphehli United": "1eb628bb1e700a09f4bf",
+  "RSA|Golden Palace FC": "4147f25f5a3795c9377f",
+  "RSA|Mafikeng Rocks": "31f1faf1f974fec18a89",
+  "RSA|FC Milan": "79d91de8967954ee54fe",
+  "RSA|Montshioa Swallows FC": "3989d4b0950a2cd9ca45",
+  "RSA|Nkamodira": "5585af95890c75dddc13",
+  "RSA|Mogopela Wonderous": "05406ce242738e86543a",
+  "RSA|The B Boys Academy": "ae27d94c9468fafa2199",
+  "RSA|Orkney Young Zebras Academy": "731c8501138727b6b172",
+  "RSA|Indomitable Lions FC": "075536c13feb8e318a47",
+  "RSA|Thames FC": "fd421e45e159822eb713",
+  "RSA|Spain FC": "1270e3b388388b4f5a49",
+  "RSA|Kgositlile FC": "cd706a04220a1a9ab140",
+  "RSA|Cheeky Boys FC": "576f590be8fcf633830b",
+  "RSA|NWU Tawana FC": "503ceaed1c5755032f45",
+  "RSA|Debunkers FC": "b72a38d776a97f08f615",
+  "RSA|Real Movers FC": "11fe6b929ccbb4b4adc4",
+  "RSA|Army Rockets": "ebfd30c09ef5257e0d9f",
+  "RSA|Queenkay Stars FC": "74eae8d74cf8457ee5ef",
+  "RSA|Bokone NW FC": "3890aaac00f542c8a58e",
+  "RSA|Mavabaza United FC": "6c8c5b990fb294c56270",
+  "RSA|NW Signal FC": "5a46d4ee9b30f889b735",
+  "RSA|Secunda M Stars FC": "5b6bac58bccc009f51ac",
+  "RSA|Phezulu FC": "9247f6f49284cb4b8b7c",
+  "RSA|Middelburg United": "e0f4b4220e06bb83a122",
+  "RSA|Mjali All Stars": "6aced9e06fea82499094",
+  "RSA|Witbank City Lads FC": "cf171549f5e96f728659",
+  "RSA|Phaphama Football Club": "84655ab40c7b9fb56c65",
+  "RSA|Kwandebele United FC": "e70aed7fbf3de926c3fd",
+  "RSA|Armory Football Club": "275391ee7caabaec8170",
+  "RSA|Shimadel Football Club": "7bc5a4c5dd8131a08c7c",
+  "RSA|Home Culture Express FC": "7f8508f0d7303c2c7a8c",
+  "RSA|Amsterdam United FC": "08719414ca031c201432",
+  "RSA|Carolina Young Boys FC": "80d25c799ad7145ecd67",
+  "RSA|Home Defenders": "42e28e3e92181a8a647b",
+  "RSA|Fernie Battalion FC": "ca2d69ee1900425e384e",
+  "RSA|Oriental Spurs FC": "fa65120620db987fdf2b",
+  "RSA|Luthuli Brigades": "c92d721cbbcf7f2471a0",
+  "RSA|Acornhoek United FC": "a7767763af395ecc42c8",
+  "RSA|Matsulu Chelsea FC": "0493793bcdb8c100ad14",
+  "RSA|KaMhlushwa Real Madrid": "bd1114667e4b655e6e09",
+  "RSA|Liver Brothers FC": "bd3c9367815fb27d0b56",
+  "RSA|Zebras FC": "0e7bbad03434d357f0c3",
+  "RSA|Junior Callies FC": "15aa30e707e66f214e58",
+  "RSA|Dankie Son FC": "db3c5eed2a5aed9cf6be",
+  "RSA|Sibange Young Bucks FC": "4736602df126febab964",
+  "RSA|NC Professionals FC": "b8c6f2a03c623105d46b",
+  "RSA|Kakamas Juventus": "9eb9e544645c520a4c02",
+  "RSA|Postmasburg FC": "c0451d82719d7cec4ff7",
+  "RSA|Amalawus FC": "e3dd4c3b30088db9101c",
+  "RSA|Osk Eagles FC": "4e245a4500b4d8041324",
+  "RSA|Olympics": "f8964ed7c42dbde50bff",
+  "RSA|Matjieskloof City FC": "f11c15a83416270c5d7b",
+  "RSA|Tsantsabane Stars": "7c584cdf46a421f5271e",
+  "RSA|Kakamas United FC": "6af9410cb0d67850fa4c",
+  "RSA|Kakamas Sundowns": "811fdc6c56e98d2e80eb",
+  "RSA|Upington Tornado": "c1e858808a7d70bcca95",
+  "RSA|Rasta Far Eagles FC": "090bebfa2c8fe47c341b",
+  "RSA|Bovua FC": "5099cfd4cf322b7c2fbc",
+  "RSA|Gaza United FC": "ec6c6e4d67d5f3066d80",
+  "RSA|Jacksa Spears FC": "fe72cdae23e89e03b4cc",
+  "RSA|Skema Unite FC": "f7c11df43ee02d348535",
+  "RSA|Pampierstad Express FC": "16ed5d17963520f4c7d0",
+  "RSA|United Rovers": "f86a2c338167f9d3cbb5",
+  "RSA|Destiny United FC": "2a14f04c7f5d8b9f33ea",
+  "RSA|Ocean Swallows": "4eb5d51de33318fbe44e",
+  "RSA|Psd FC": "b7fa2b54ca327193a118",
+  "RSA|SPU FC": "ba405aa69ea61788b8de",
+  "RSA|G Stasie FC": "523b95d813cb17f19595",
+  "RSA|Saints FC": "298a078a22d20d572b8e",
+  "RSA|Komani United FC": "196dcaf0b4e8e01cf51c",
+  "RSA|FC Ravens": "76f715693c756fb8c5e4",
+  "RSA|Sinenkani FC": "a666392401b1b238cef8",
+  "RSA|Bizana Pondo City FC": "7cd484df5a1923145941",
+  "RSA|Bush Bucks FC": "54ee56c1954c565dfdc5",
+  "RSA|United FC": "967eae48fa0fc36da3fc",
+  "RSA|Matta Milan": "b66d0bee94590633dfce",
+  "RSA|SA Spear of the Nation FC": "27c95a8d55363997d2c0",
+  "RSA|University of Fort Hare FC": "9e05ae193961fe9568e1",
+  "RSA|Amaxesibe FC": "5aa7e7141b4db41e5716",
+  "RSA|African Warriors FC": "335832d813e92e32a283",
+  "RSA|Central University of FS": "fcfe5e6fd1dbb6ae5dc5",
+  "RSA|Harmony FC": "676fdfed447147cb12bf",
+  "RSA|Motsomotle FC": "348a55e79487144434a6",
+  "RSA|Mkabadeli Heroes FC": "623038dced5f4d9f3635",
+  "RSA|Young Boys FC": "9de6311e3f5aacad1a25",
+  "RSA|Remember Elite Soccer Academy": "7193e206b9230ef2ad35",
+  "RSA|Tower United": "a8e6beab20c166fad0f7",
+  "RSA|Elite Athletic FC": "e8974aca7f367ded1933",
+  "RSA|Gq Cavaliers FC": "685b6b63fb35694dc269",
+  "RSA|Old Grey": "a581e9b0c58ab6cd5def",
+  "RSA|Amavarara": "28b7547209d1702749de",
+  "RSA|FC Buffalo City Relatives": "1234fb41252dec0d1c94",
+  "RSA|Gqeberha United FC": "2587925c07138175378c",
+  "RSA|Camdeboo Football Academy Development": "237e01657f99f25a566c",
+  "RSA|Seven Stars FC": "8c296b8779f8e980f68c",
+  "RSA|Prides AFC": "1942dab576dd45e844eb",
+  "RSA|Sundays River Valley Academy": "6172d8e9dba1bd2a60f7",
+  "RSA|Makana Rhini United FC": "450b3eecd32d2d5db919",
+  "RSA|Mangaung Unite": "66fd0cc24619d3705385",
+  "RSA|Super Eagles": "42f07b5aeccb9f7ef379",
+  "RSA|Free State United FC": "7937fe6c5a58701f1a70",
+  "RSA|Mangaung City FC": "dc7575a7147a5e2fa3e3",
+  "RSA|Sasolburg United FC": "ffac7bc700d207614e9d",
+  "RSA|FC Spartans (Bloemfontein)": "27111158d6b3366bc703",
+  "RSA|Welkom Real Stars FC": "d37b5e08992c93a30227",
+  "RSA|Kovsies FC": "49c68d442a471aef182d",
+  "RSA|Sibanye Stillwater FC": "388fb675c6aac052d406"
+ },
+ "reviewed_spellings": {
+  "Mpheni Defenders": "Mpheni Home Defenders",
+  "Selwana White Vultures": "White Vultures",
+  "Makotopong Bahumi FC": "Makotoponmg Bahumi",
+  "Mokopane Pj Stars FC": "Mokopane PJ Stars United",
+  "Gosebo United FC": "Gosebe United",
+  "Ramatlaohle Mogalakwena United FC": "Ramatlahohle Mohalakwena United",
+  "Msinga United FC": "Masinga United",
+  "Durban Knights FC": "KwaMashu Durban Knights",
+  "Barcelona FC": "Barceloma",
+  "Kgositlile FC": "Kgositile FC",
+  "Witbank City Lads FC": "Whitbank City Lads",
+  "Saints FC": "Kimberley Saints",
+  "Bizana Pondo City FC": "Buzana Pondo City",
+  "Central University of FS": "Central University of Free State",
+  "Camdeboo Football Academy Development": "Camdeboo Football Academy",
+  "Mangaung Unite": "Mangaung United"
+ },
+ "held": [
+  {
+   "group": "NW-A",
+   "edition": "2025/26",
+   "label": "Lerumo Lions",
+   "reason": "Disputed Mantserre Young Lions status transfer. Do not duplicate the senior club.",
+   "source": "https://www.sabcsport.com/soccer/news/young-lions-stranded-as-safa-north-west-continues-to-fixture-former-club-lerumo-lions"
+  }
+ ],
+ "venues": [
+  {
+   "club_id": "beb16bf4310e863be9c8",
+   "listed_as": "AS Khroub",
+   "stadium": "Abed Hamdani Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "d65903f391acf85914aa",
+   "listed_as": "CA Batna",
+   "stadium": "1 November 1954 Stadium",
+   "capacity": 20000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "b0e5a48f96f1291ac767",
+   "listed_as": "CR Beni Thour",
+   "stadium": "18 February Stadium",
+   "capacity": 18000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "c3ff3259505d7d233609",
+   "listed_as": "HB Chelghoum Laïd",
+   "stadium": "Smaïl Lahoua Stadium",
+   "capacity": 9000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "791327646f6e2c88e209",
+   "listed_as": "IB Khémis El Khechna",
+   "stadium": "Abdelkader Zerrouki Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "104e2f62868799f078e4",
+   "listed_as": "JS Bordj Ménaïel",
+   "stadium": "Djilali Bounaama Stadium",
+   "capacity": 12500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "72735e9216c3ecc80e7f",
+   "listed_as": "JS Djidjel",
+   "stadium": "Hocine Rouibah Stadium",
+   "capacity": 30000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "5c63a94ba8e4bf3e50ce",
+   "listed_as": "MO Béjaïa",
+   "stadium": "Maghrebi Unity Stadium",
+   "capacity": 17500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "cf08e213f14edc8ccd16",
+   "listed_as": "MO Constantine",
+   "stadium": "Ramadane Ben Abdelmalek Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "3881d0b6969d545ce1ed",
+   "listed_as": "MSP Batna",
+   "stadium": "1 November 1954 Stadium",
+   "capacity": 20000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "8f6af130bf6b7079e5f4",
+   "listed_as": "NC Magra",
+   "stadium": "Boucheligue Brothers Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "7941bb7ddb833227989f",
+   "listed_as": "NRB Beni Oulbane",
+   "stadium": "Hammou Boukouffa Stadium",
+   "capacity": 1500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "a3d1a8b9f2f48f64a249",
+   "listed_as": "NRB Teleghma",
+   "stadium": "Bachir Khabaza Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "e06d22e02761df8ca954",
+   "listed_as": "US Biskra",
+   "stadium": "18 February Stadium",
+   "capacity": 17500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "079a793bf452a4e19571",
+   "listed_as": "US Chaouia",
+   "stadium": "Hassouna Zerdani Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "d4c72db16553edfa2409",
+   "listed_as": "USM Annaba",
+   "stadium": "19 May 1956 Stadium",
+   "capacity": 56000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "f014dc277873bbcb78c9",
+   "listed_as": "ASM Oran",
+   "stadium": "Ahmed Zabana Stadium",
+   "capacity": 40000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "ed03cb7b883cc7edb6e0",
+   "listed_as": "CRB Adrar",
+   "stadium": "18 February Stadium",
+   "capacity": 15000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "4f8727528fb5c88dfd51",
+   "listed_as": "CR Témouchent",
+   "stadium": "Omar Oucief Stadium",
+   "capacity": 11500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "75143f6fffc6b013ee2c",
+   "listed_as": "ESM Koléa",
+   "stadium": "Mohamed Mouaz Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "1e5a3193309e8ca257a3",
+   "listed_as": "GC Mascara",
+   "stadium": "Aoued Meflah Stadium",
+   "capacity": 8000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "9dd71bd80d8d8452c191",
+   "listed_as": "JS El Biar",
+   "stadium": "Abderrahmane Ibrir Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "dace86f0acb8d5a404a4",
+   "listed_as": "JSM Tiaret",
+   "stadium": "Ahmed Kaïd Stadium",
+   "capacity": 30000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "c33bd2d66db7fd427d81",
+   "listed_as": "JS Tixeraïne",
+   "stadium": "Abderrahmane Lardjane Stadium",
+   "capacity": 7000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "2f215737f36b429da5bd",
+   "listed_as": "MC Saïda",
+   "stadium": "Saïd Amara Stadium",
+   "capacity": 20000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "37c1ffe97e608dda8542",
+   "listed_as": "NA Hussein Dey",
+   "stadium": "20 August 1955 Stadium",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "102a77c38d0885b176de",
+   "listed_as": "RC Arbaâ",
+   "stadium": "Ismaïl Makhlouf Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "75c768742588b167871c",
+   "listed_as": "RC Kouba",
+   "stadium": "Mohamed Benhaddad Stadium",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "cf9d25c0e0b76cd05c14",
+   "listed_as": "US Béchar Djedid",
+   "stadium": "20 August 1955 Stadium",
+   "capacity": 20000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "eb03d22c124a2576a47b",
+   "listed_as": "USM El Harrach",
+   "stadium": "Mouloud Zerrouki Stadium",
+   "capacity": 5500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "4831f5d78fe86e87f902",
+   "listed_as": "WA Mostaganem",
+   "stadium": "Mohamed Bensaïd Stadium",
+   "capacity": 18000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "92ddad07c7d9d040a68c",
+   "listed_as": "WA Tlemcen",
+   "stadium": "Colonel Lotfi Stadium",
+   "capacity": 20000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2"
+  },
+  {
+   "club_id": "1569131d111839277708",
+   "listed_as": "Chabab Atlas Khenifra",
+   "stadium": "Municipal Stadium (Khenifra)",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "9bf416b7fbcbb044f0aa",
+   "listed_as": "Chabab Ben Guerir",
+   "stadium": "Municipal Stadium (Ben Guerir)",
+   "capacity": 3000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "704170238d05100a75d0",
+   "listed_as": "JS Massira",
+   "stadium": "Moulay Rachid Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "2005248d4b63646de52c",
+   "listed_as": "JS Soualem",
+   "stadium": "Municipal Stadium (Berrechid)",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "08c7ca4eb829ffab5972",
+   "listed_as": "Kenitra AC",
+   "stadium": "Municipal Stadium (Kenitra)",
+   "capacity": 15000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "94d274a3bed1f9893bf4",
+   "listed_as": "MA Tetouan",
+   "stadium": "Saniat Rmel Stadium",
+   "capacity": 7000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "771f90802d3a2a730c8f",
+   "listed_as": "Mouloudia Oujda",
+   "stadium": "Honneur Stadium (Oujda)",
+   "capacity": 30000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "5efd9afba9d374c4bcad",
+   "listed_as": "Racing Casablanca",
+   "stadium": "Père Jégo Stadium",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "07203281d30958a9abb3",
+   "listed_as": "Raja Beni Mellal",
+   "stadium": "Honneur stadium (Beni Mellal)",
+   "capacity": 12000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "9f6403acecf362e5f7e0",
+   "listed_as": "SCC Mohammedia",
+   "stadium": "El Bachir Stadium",
+   "capacity": 15000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "509b56f6abb8d8f98cb5",
+   "listed_as": "Stade Marocain",
+   "stadium": "Ahmed-Chhoude Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "f32f4289dae78c97666e",
+   "listed_as": "US Amal Tiznit",
+   "stadium": "El Massira Stadium (Tiznit)",
+   "capacity": 4000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "9a56256203ea751b9166",
+   "listed_as": "US Boujaad",
+   "stadium": "Abdelghani Mansouri Stadium",
+   "capacity": 1500,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "049dfa4d7a0d3dcf805d",
+   "listed_as": "US Musulmane d'Oujda",
+   "stadium": "Municipal Stadium (Oujda)",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "a9f3b9b70d1c624094ac",
+   "listed_as": "Wydad Fes",
+   "stadium": "Hassan-II Stadium",
+   "capacity": 10000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  },
+  {
+   "club_id": "51e49520bd73f3a8e153",
+   "listed_as": "Wydad Temara",
+   "stadium": "Yacoub El Mansour Stadium",
+   "capacity": 5000,
+   "edition": "2025/26",
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2"
+  }
+ ],
+ "caf_ranking_2026": {
+  "80a8b1be3aa4d740f1c9": {
+   "rank": 1,
+   "points": 73,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "70f4030d7eb6ccd441a9": {
+   "rank": 2,
+   "points": 66,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "500532becce9d0aaf3f8": {
+   "rank": 3,
+   "points": 58,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "2f85a466be6b1de0b607": {
+   "rank": 4,
+   "points": 57,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "704a059f4929db8ec8e7": {
+   "rank": 5,
+   "points": 52,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "e8857211be2426d921c8": {
+   "rank": 6,
+   "points": 49,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "e0a3991feaa07032b618": {
+   "rank": 7,
+   "points": 48,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "051f5fedc2fb41dde8df": {
+   "rank": 8,
+   "points": 41,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "1c1fe64663abcd35e40c": {
+   "rank": 9,
+   "points": 39,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "ddb2bfc6440d2370e411": {
+   "rank": 10,
+   "points": 38,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "e6be7245bedc7ae4ef7a": {
+   "rank": 19,
+   "points": 20,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "2851109080074228b907": {
+   "rank": 24,
+   "points": 14.5,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "f562e818bce528185306": {
+   "rank": 37,
+   "points": 6,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  },
+  "90a9baa43008756c96a2": {
+   "rank": 38,
+   "points": 5,
+   "source": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/"
+  }
+ },
+ "homonyms": {
+  "Ditlou FC (KwaZulu-Natal)": [
+   "https://inqaku.com/club/view?clubid=31631",
+   "https://ditloufc.com/"
+  ],
+  "FC Spartans (Bloemfontein)": [
+   "https://www.localgymsandfitness.com/ZA/Bloemfontein/103646712060957/FC-Spartans",
+   "https://www.citizen.co.za/sedibeng-ster/sport/sport-sport/2026/11/06/cosmos-and-spartans-set-for-a-saturday-showdown/"
+  ]
+ },
+ "isfhs_2026": {
+  "e0a3991feaa07032b618": {
+   "rank": 1,
+   "points": 173,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "80a8b1be3aa4d740f1c9": {
+   "rank": 2,
+   "points": 150,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "e8857211be2426d921c8": {
+   "rank": 3,
+   "points": 133,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "704a059f4929db8ec8e7": {
+   "rank": 4,
+   "points": 129,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "2f85a466be6b1de0b607": {
+   "rank": 5,
+   "points": 123.75,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "1ed8d9db7a32c65e5a9e": {
+   "rank": 6,
+   "points": 117,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "ea933b75fce100270efd": {
+   "rank": 7,
+   "points": 115.5,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "500532becce9d0aaf3f8": {
+   "rank": 8,
+   "points": 115,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "051f5fedc2fb41dde8df": {
+   "rank": 9,
+   "points": 112.25,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "ddb2bfc6440d2370e411": {
+   "rank": 10,
+   "points": 105,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "70f4030d7eb6ccd441a9": {
+   "rank": 11,
+   "points": 102,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "25b16d2509fb13131083": {
+   "rank": 12,
+   "points": 101,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "9adfb71aefc3da027b90": {
+   "rank": 13,
+   "points": 93.75,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "1c1fe64663abcd35e40c": {
+   "rank": 14,
+   "points": 93,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "dc2cd8b602288dc0e404": {
+   "rank": 15,
+   "points": 91.25,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "9cdc9cfdc086f53f3405": {
+   "rank": 16,
+   "points": 90.5,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "a425a1ed63510cd21556": {
+   "rank": 17,
+   "points": 80.5,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "cb2a9b987d892b2f9352": {
+   "rank": 18,
+   "points": 78,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "a5e7ae3f2cd22eec95d9": {
+   "rank": 19,
+   "points": 75,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  },
+  "d4edb09b5c1a9d4eba22": {
+   "rank": 20,
+   "points": 70.75,
+   "period_end": "2026-10-31",
+   "source": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/"
+  }
+ }
+}

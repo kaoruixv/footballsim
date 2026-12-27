@@ -1,0 +1,164 @@
+[
+  {
+    "id": "jpn_super_cup",
+    "name": "Japanese Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Japanese_Super_Cup"
+  },
+  {
+    "id": "kor_super_cup",
+    "name": "Korean Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Korean_Super_Cup"
+  },
+  {
+    "id": "chn_super_cup",
+    "name": "Chinese FA Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Chinese_FA_Super_Cup"
+  },
+  {
+    "id": "tha_champions_cup",
+    "name": "Thailand Champions Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Thailand_Champions_Cup"
+  },
+  {
+    "id": "mas_sumbangsih",
+    "name": "Piala Sumbangsih",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Piala_Sumbangsih"
+  },
+  {
+    "id": "idn_community_shield",
+    "name": "Indonesian Community Shield",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Indonesian_Community_Shield"
+  },
+  {
+    "id": "vie_super_cup",
+    "name": "Vietnamese National Football Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Vietnamese_Super_Cup"
+  },
+  {
+    "id": "hkg_community_cup",
+    "name": "Hong Kong Community Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_Community_Cup"
+  },
+  {
+    "id": "sgp_community_shield",
+    "name": "Singapore Community Shield",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Singapore_Community_Shield"
+  },
+  {
+    "id": "cam_super_cup",
+    "name": "Cambodian Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Cambodian_Super_Cup"
+  },
+  {
+    "id": "bru_super_cup",
+    "name": "Brunei Super Cup",
+    "category": "super_cup",
+    "url": "https://en.wikipedia.org/wiki/Brunei_Super_Cup"
+  },
+  {
+    "id": "ban_challenge_cup",
+    "name": "Bangladesh Challenge Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Bangladesh_Challenge_Cup"
+  },
+  {
+    "id": "lao_pm_cup",
+    "name": "Prime Minister's Cup (Laos)",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Prime_Minister%27s_Cup_(Laos)"
+  },
+  {
+    "id": "afc_acle",
+    "name": "AFC Champions League Elite",
+    "category": "international",
+    "url": "https://en.wikipedia.org/wiki/AFC_Champions_League_Elite"
+  },
+  {
+    "id": "afc_acl2",
+    "name": "AFC Champions League Two",
+    "category": "international",
+    "url": "https://en.wikipedia.org/wiki/AFC_Champions_League_Two"
+  },
+  {
+    "id": "afc_acgl",
+    "name": "AFC Challenge League",
+    "category": "international",
+    "url": "https://en.wikipedia.org/wiki/AFC_Challenge_League"
+  },
+  {
+    "id": "aff_club",
+    "name": "ASEAN Club Championship",
+    "category": "international",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Club_Championship"
+  },
+  {
+    "id": "hkg_sapling",
+    "name": "Hong Kong Sapling Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_Sapling_Cup"
+  },
+  {
+    "id": "idn_piala",
+    "name": "Piala Indonesia",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Piala_Indonesia"
+  },
+  {
+    "id": "gum_fa_cup",
+    "name": "Guam FA Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Guam_FA_Cup"
+  },
+  {
+    "id": "mng_mff_cup",
+    "name": "MFF Cup (Mongolia)",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Mongolia_Cup"
+  },
+  {
+    "id": "lao_ff_cup",
+    "name": "Lao FF Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Lao_FF_Cup"
+  },
+  {
+    "id": "nep_super",
+    "name": "Nepal Super League",
+    "category": "league",
+    "url": "https://en.wikipedia.org/wiki/Nepal_Super_League"
+  },
+  {
+    "id": "mas_challenge",
+    "name": "MFL Challenge Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Malaysia_Challenge_Cup"
+  },
+  {
+    "id": "tha_t3_cup",
+    "name": "Thai League 3 Cup",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Thai_League_3_Cup"
+  },
+  {
+    "id": "prk_championship",
+    "name": "Football at the DPR Korea Championships",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/DPR_Korea_Championship"
+  },
+  {
+    "id": "hkg_fa_junior",
+    "name": "Hong Kong FA Cup Junior Division",
+    "category": "cup",
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_FA_Cup_Junior_Division"
+  }
+]

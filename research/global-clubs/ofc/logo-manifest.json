@@ -1,0 +1,6507 @@
+{
+  "as_of": "2026-12-27",
+  "summary": {
+    "clubs": 343,
+    "competitions": 61,
+    "crests": 5,
+    "unresolved_clubs": 338,
+    "historical_marks": 2,
+    "unresolved_current_competition_marks": 60,
+    "r6_crest_files": 3570,
+    "baseline_competition_keys": 301,
+    "matching_baseline_club_ids": 0,
+    "matching_baseline_competition_keys": 0,
+    "parent_links": 15,
+    "active_parent_fallbacks": 0,
+    "private_parent_fallbacks": 4,
+    "private_direct_crests": 7,
+    "private_competition_marks": 3,
+    "bytes": 252232,
+    "ground_references": 148,
+    "clubs_with_ground_references": 132,
+    "rating_observations": 59,
+    "rated_clubs": 41
+  },
+  "integration_commit": "ac143c5f31a3809b73c8de4c199a13179934d101",
+  "baseline_note": "OFC_CUP is a national competition. Never assign to ofc_cl or ofc_pro.",
+  "assets": [
+    {
+      "name": "Ba FC",
+      "author": "Unknown, via FC Shirts United",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABa_FC_Logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ba_FC_Logo.png",
+      "file": "assets/ba-fc-logo.png",
+      "sha256": "c42a31eef1034564f626a6af2cda78e06f09897e8609f9576826687d47baaee1",
+      "dimensions": [
+        191,
+        192
+      ],
+      "id": "89ca09e445f9e68d9f4a",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "Solomon Kings FC",
+      "author": "Solomon Kings FC",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASolomon_Kings_FC_logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Solomon_Kings_FC_logo.png",
+      "file": "assets/solomon-kings-fc-logo.png",
+      "sha256": "207c8009d8bc0ba12c2e728a971798fe04c057cc3fcdb998c0edbdb85d63ca01",
+      "dimensions": [
+        191,
+        192
+      ],
+      "id": "77e76d378f233f0f168e",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "fij_premier",
+      "author": "Unknown, via Fiji Times",
+      "license": "PD-textlogo",
+      "scope": "Digicel era only",
+      "page": "https://commons.wikimedia.org/wiki/File%3ADigicel_Premier_League_logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Digicel_Premier_League_logo.png",
+      "file": "assets/digicel-premier-league-logo.png",
+      "sha256": "4fd88cafa377b82ceebbb2974232f5b9684a80f9c374ead042e458f216584e83",
+      "dimensions": [
+        109,
+        178
+      ],
+      "id": "fij_premier",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "Birkenhead United",
+      "author": "Birkenhead United AFC",
+      "license": "PD-textlogo",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABirkenhead_United_AFC.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Birkenhead_United_AFC.png",
+      "file": "assets/birkenhead-united-afc.png",
+      "sha256": "f813af0ba8377d47a2a2a3f2caa69d66e555b7dcd6830f140b6ac9c64dff6aaa",
+      "dimensions": [
+        192,
+        176
+      ],
+      "id": "648f39a7bf0f5392f4bb",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "FC Nelson",
+      "author": "GeorgeMate720",
+      "license": "CC0-1.0",
+      "scope": "club",
+      "page": "https://commons.wikimedia.org/wiki/File%3AFC-Nelson-Logo-%282011-Present%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/FC-Nelson-Logo-%282011-Present%29.jpg",
+      "file": "assets/fc-nelson.png",
+      "sha256": "c629b9556dadb041b5763f95c90c711b8019e9d60a7fa730f44b3e3e396600a5",
+      "dimensions": [
+        192,
+        192
+      ],
+      "id": "f235aaca72a88e9187f0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "Tofaga",
+      "author": "Dutch Support Tuvalu",
+      "license": "CC0-1.0",
+      "scope": "associate",
+      "page": "https://commons.wikimedia.org/wiki/File%3ATofaga_new_version.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tofaga_new_version.jpg",
+      "file": "assets/tofaga-new-version.png",
+      "sha256": "203fbc580df03e07141d007e0e15e3c246eb4f58f39223408a9be29bfb97a22e",
+      "dimensions": [
+        157,
+        192
+      ],
+      "id": "1a8f3174d7b151047621",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    },
+    {
+      "name": "tuv_independence",
+      "author": "Dutch Support Tuvalu",
+      "license": "CC-BY-SA-1.0",
+      "scope": "2011 archive",
+      "page": "https://commons.wikimedia.org/wiki/File%3AIndependence-cup-logo.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Independence-cup-logo.png",
+      "file": "assets/independence-cup-logo.png",
+      "sha256": "a67059dadd828575525c06f8228013165ac4af5ad0d047a894eb6ab1f5b2a8bd",
+      "dimensions": [
+        192,
+        192
+      ],
+      "id": "tuv_independence",
+      "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+      "changes": "PNG web rendition, proportionally reduced to 192px maximum where needed",
+      "restriction": "No endorsement. Trademark rights remain. Preserve credit and applicable licence. Check local rights before distribution."
+    }
+  ],
+  "holds": {
+    "a42268b417d201efc7b7": {
+      "reason": "deletion nomination",
+      "url": "https://commons.wikimedia.org/wiki/File:Auckland_FC_logo.svg"
+    },
+    "e8688f814b5fa79dd3e4": {
+      "reason": "deletion nomination",
+      "url": "https://commons.wikimedia.org/wiki/File:Auckland_United_FC_Logo.svg"
+    },
+    "nzl_chatham": {
+      "reason": "obsolete ISPS Handa sponsor. Current draw uses Delivereasy",
+      "url": "https://commons.wikimedia.org/wiki/File:ISPS_Handa_Chatham_Cup_text_logo.jpg"
+    },
+    "012bcc01f6b2c8187b7f": {
+      "id": "012bcc01f6b2c8187b7f",
+      "name": "Ferrymead Bays U20",
+      "method": "parent",
+      "owner": "b8ecde5eb117cbb8255a",
+      "review": "",
+      "path": "research/db150/logos/new/b8ecde5eb117cbb8255a.png",
+      "sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+      "url": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000",
+      "rights": "no documented redistribution grant",
+      "page": "Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/)",
+      "reason": "no documented redistribution grant"
+    },
+    "5112dae6624a3051cf31": {
+      "id": "5112dae6624a3051cf31",
+      "name": "Dunedin City Royals Reserves",
+      "method": "parent",
+      "owner": "700ddc308b7f0829a32a",
+      "review": "",
+      "path": "research/db150/logos/new/700ddc308b7f0829a32a.png",
+      "sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+      "url": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000",
+      "rights": "no documented redistribution grant",
+      "page": "Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc)",
+      "reason": "no documented redistribution grant"
+    },
+    "65d671d8cf4e2f05ffd1": {
+      "id": "65d671d8cf4e2f05ffd1",
+      "name": "Ellerslie",
+      "method": "direct",
+      "owner": "65d671d8cf4e2f05ffd1",
+      "review": "",
+      "path": "research/db150/logos/new/65d671d8cf4e2f05ffd1.png",
+      "sha256": "9013c6e29ca7d5e4ecda79fe11d0e1e3c8bd37243311994b413d9eafeecd6a5a",
+      "url": "https://pbs.twimg.com/profile_images/1374844129046319106/b0yDXh6z.jpg",
+      "rights": "no documented redistribution grant",
+      "page": "Northern Rovers FC (@northernrovers) on X (https://x.com/northernrovers)",
+      "reason": "no documented redistribution grant"
+    },
+    "65dbcfb74d0d24de25c1": {
+      "id": "65dbcfb74d0d24de25c1",
+      "name": "Christchurch United",
+      "method": "direct",
+      "owner": "65dbcfb74d0d24de25c1",
+      "review": "",
+      "path": "research/db150/logos/new/65dbcfb74d0d24de25c1.png",
+      "sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+      "url": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png",
+      "rights": "no documented redistribution grant",
+      "page": "Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/)",
+      "reason": "no documented redistribution grant"
+    },
+    "700ddc308b7f0829a32a": {
+      "id": "700ddc308b7f0829a32a",
+      "name": "Dunedin City Royals",
+      "method": "direct",
+      "owner": "700ddc308b7f0829a32a",
+      "review": "",
+      "path": "research/db150/logos/new/700ddc308b7f0829a32a.png",
+      "sha256": "0dd070e52817eb78f08593f16282602a22f52757355d2b17cf4763038f8ed33f",
+      "url": "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000",
+      "rights": "no documented redistribution grant",
+      "page": "Dunedin City Royals FC - HOME (https://www.sporty.co.nz/dunedincityroyalsfc)",
+      "reason": "no documented redistribution grant"
+    },
+    "7d03336f59291e618be6": {
+      "id": "7d03336f59291e618be6",
+      "name": "Auckland City FC",
+      "method": "direct",
+      "owner": "7d03336f59291e618be6",
+      "review": "",
+      "path": "research/db150/logos/new/7d03336f59291e618be6.png",
+      "sha256": "01ef46d1f386d02f6b6c2c5234ea016cd8e3178a00d8ce6dbcb35bc52aece1ed",
+      "url": "https://assets.footylogos.com/previews/auckland-city-fc-logo-footylogos-1200.webp",
+      "rights": "no documented redistribution grant",
+      "page": "Auckland City FC: escudo en PNG y SVG | FootyLogos (https://www.footylogos.com/es/logos/auckland-city-fc)",
+      "reason": "no documented redistribution grant"
+    },
+    "81f1c4805d37ccd59f8d": {
+      "id": "81f1c4805d37ccd59f8d",
+      "name": "Cambridge",
+      "method": "direct",
+      "owner": "81f1c4805d37ccd59f8d",
+      "review": "",
+      "path": "research/db150/logos/new/81f1c4805d37ccd59f8d.png",
+      "sha256": "71725646129e67c8310a9f916215f51045899f14ad790abd0828e816177875d6",
+      "url": "https://prodcdn.sporty.co.nz/cms/10081/logo.png?ts=2191101735",
+      "rights": "no documented redistribution grant",
+      "page": "Cambridge Football - Home (https://www.sporty.co.nz/cambridgefc)",
+      "reason": "no documented redistribution grant"
+    },
+    "8ae488dab0c78870376e": {
+      "id": "8ae488dab0c78870376e",
+      "name": "Cashmere Technical Reserves",
+      "method": "parent",
+      "owner": "d656919cc005bdd134c7",
+      "review": "",
+      "path": "research/db150/logos/new/d656919cc005bdd134c7.png",
+      "sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+      "url": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000",
+      "rights": "no documented redistribution grant",
+      "page": "Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1)",
+      "reason": "no documented redistribution grant"
+    },
+    "9b7123b671d7e7fa5019": {
+      "id": "9b7123b671d7e7fa5019",
+      "name": "Christchurch United U20",
+      "method": "parent",
+      "owner": "65dbcfb74d0d24de25c1",
+      "review": "",
+      "path": "research/db150/logos/new/65dbcfb74d0d24de25c1.png",
+      "sha256": "96798619d272d6b678d46f2ac53c722f7188e417ce095a4e6ef3e3083476374a",
+      "url": "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png",
+      "rights": "no documented redistribution grant",
+      "page": "Christchurch United FC — One Club. Every Generation. (https://cufc.co.nz/)",
+      "reason": "no documented redistribution grant"
+    },
+    "b8ecde5eb117cbb8255a": {
+      "id": "b8ecde5eb117cbb8255a",
+      "name": "Ferrymead Bays",
+      "method": "direct",
+      "owner": "b8ecde5eb117cbb8255a",
+      "review": "",
+      "path": "research/db150/logos/new/b8ecde5eb117cbb8255a.png",
+      "sha256": "4687ea72289862a2f95096bbdb496ea9087a6b27088dfb70fb93609b78cb2042",
+      "url": "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000",
+      "rights": "no documented redistribution grant",
+      "page": "Ferrymead Bays Football Club - Home (https://www.ferrymeadbaysfootball.co.nz/)",
+      "reason": "no documented redistribution grant"
+    },
+    "d656919cc005bdd134c7": {
+      "id": "d656919cc005bdd134c7",
+      "name": "Cashmere Technical",
+      "method": "direct",
+      "owner": "d656919cc005bdd134c7",
+      "review": "",
+      "path": "research/db150/logos/new/d656919cc005bdd134c7.png",
+      "sha256": "187ca7dc053bb38a61393ae5c9ef2be1af5cb599a7eb5a3215fdac4c3bf2bf1d",
+      "url": "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000",
+      "rights": "no documented redistribution grant",
+      "page": "Mainland Football - Our Clubs (https://www.mainlandfootball.co.nz/community-1/our-clubs-1)",
+      "reason": "no documented redistribution grant"
+    },
+    "aus_aleague_men": {
+      "id": "aus_aleague",
+      "path": "public/competition-logos/aus_aleague.png",
+      "sha256": "96d7a05dbbadcb025e32fda44377356105fd60e567ecfa189fb62888f8b99b25",
+      "url": "https://www.thesportsdb.com/images/media/honour/logo/64h2721658772817.png",
+      "rights": "no documented redistribution grant",
+      "page": "Honour Listings  - TheSportsDB.com (https://www.thesportsdb.com/honour.php?h=Australian_A-League_Premiers)",
+      "reason": "no documented redistribution grant"
+    },
+    "nzl_championship": {
+      "id": "nzl_championship",
+      "path": "public/competition-logos/nzl_championship.png",
+      "sha256": "df0b4d61e2b705d76fd86f4486e0c6f3730e7d51983d83194fb4126b118a2b0f",
+      "url": "https://prodcdn.sporty.co.nz/cms/14667/290891/1438145/b027edc2-da82-48a8-a37c-7826ecdc5aeb_wo.png?t=638538914461570000",
+      "rights": "no documented redistribution grant",
+      "page": "NZ Football - Introducing the National League (https://www.nzfootball.co.nz/competitions/football/introducing-the-national-league-1)",
+      "reason": "no documented redistribution grant"
+    },
+    "ofc_pro": {
+      "id": "ofc_pro",
+      "path": "public/competition-logos/ofc_pro.png",
+      "sha256": "9b33b01a4370e9d8b8f5acb48b4da3b74205e1c50766c873ecf1f253222159b3",
+      "url": "https://live-production.wcms.abc-cdn.net.au/7c6b92d12ac81dc099f8a48aa28b9614?cropH=638&cropW=1134&height=485&imformat=generic&impolicy=wcms_crop_resize&width=862&xPos=0&yPos=0",
+      "rights": "no documented redistribution grant",
+      "page": "OFC Pro League to launch four new Pacific football franchises - ABC Pacific (https://www.abc.net.au/pacific/programs/pacificbeat/ofc-pro-league-to-launch-four-new-pacific-franchises/105733216)",
+      "reason": "no documented redistribution grant"
+    }
+  },
+  "clubs": [
+    {
+      "id": "cc43f834edd5b792b473",
+      "name": "027 GY FC",
+      "association": "PNG",
+      "competitions": [
+        "png_lfa"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7976e2942f87453f44e7",
+      "name": "AJS Koindé",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f7c9bc963bb34d66fe4f",
+      "name": "AS Arue",
+      "association": "TAH",
+      "competitions": [
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6d92e270f33e669b5e84",
+      "name": "AS Central Sport",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b3e31836dab588c8aee7",
+      "name": "AS Central Sport Reserves",
+      "association": "TAH",
+      "competitions": [
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": "6d92e270f33e669b5e84",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "4be64c8dba8bcb807f6b",
+      "name": "AS Domina",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas",
+        "tah_marquesas_south"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4cdf865da3119c4a69fc",
+      "name": "AS Dragon",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5ac8376bc32f320dba3e",
+      "name": "AS Excelsior",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5eb8b6a9a7f5ad88e633",
+      "name": "AS Hoata Nui",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas_north"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c6517c3e98e66b4d8016",
+      "name": "AS Jeunes Tahitiens",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3318f4f77fbfd5ef0279",
+      "name": "AS Jeunesse Marquisienne",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas",
+        "tah_marquesas_north"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ab31827baf9e7bd3d197",
+      "name": "AS Kaoha Club",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas",
+        "tah_marquesas_south"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ed0dd6e9b7daa57c7dc4",
+      "name": "AS Kunié",
+      "association": "NCL",
+      "competitions": [
+        "ncl_cup",
+        "ncl_super"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "36966d6e255469c494ac",
+      "name": "AS Lössi",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d13ea2daa03020698e24",
+      "name": "AS Magenta",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "fc85fa10ef8271c83f94",
+      "name": "AS Manu Ura",
+      "association": "TAH",
+      "competitions": [
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e37d97337ca80bb009c4",
+      "name": "AS Mira",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1",
+        "tah_moorea"
+      ],
+      "bands": [
+        "Moorea",
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6c0b57695f4cb242db3d",
+      "name": "AS Mira Reserves",
+      "association": "TAH",
+      "competitions": [
+        "tah_moorea",
+        "tah_moorea_cup"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": "e37d97337ca80bb009c4",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "ba9b0ebe93f237158f91",
+      "name": "AS Mont-Dore",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5fbaad8639dd929eac57",
+      "name": "AS Perruche",
+      "association": "NCL",
+      "competitions": [
+        "ncl_ouvea"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9dc9a21d13d33e475264",
+      "name": "AS Pirae",
+      "association": "TAH",
+      "competitions": [
+        "ofc_cl",
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e40f17a36ee0d617a513",
+      "name": "AS Ponoz",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c5909e05192c80687aeb",
+      "name": "AS Poum",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5dbb63f8a686bdda335f",
+      "name": "AS Poumaka",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas",
+        "tah_marquesas_north"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "853546b4d2216199e709",
+      "name": "AS Pueu",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d8475e4aa3fc7eefe66d",
+      "name": "AS Qanono",
+      "association": "NCL",
+      "competitions": [
+        "ncl_interiles",
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "621931ef8fafe2365bc9",
+      "name": "AS Saint-Etienne",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas_north"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "492593ca0be74e73ac94",
+      "name": "AS Samine A",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c1b070784e0d5b5ce82d",
+      "name": "AS Samine B",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c066ea0a7802dbacf41c",
+      "name": "AS Taiarapu FC",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "907ecc7f597f635fe99a",
+      "name": "AS Tamarii Punaruu",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ad205e745b2433187f06",
+      "name": "AS Tamarii Punaruu Reserves",
+      "association": "TAH",
+      "competitions": [
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": "907ecc7f597f635fe99a",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "b9cdd3fbcd6c4a65fa54",
+      "name": "AS Tamarii Tapuhute",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_moorea"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9dd4144b888bbcbb8d5a",
+      "name": "AS Tamarii Temanava",
+      "association": "TAH",
+      "competitions": [
+        "tah_moorea"
+      ],
+      "bands": [
+        "Moorea"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2707a2ccf8c3c98da9e0",
+      "name": "AS Team Faehiri",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas_south"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "56223e1513cb1579436c",
+      "name": "AS Team Tahuata",
+      "association": "TAH",
+      "competitions": [
+        "tah_marquesas_south"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6cd630d5ef6b09c46971",
+      "name": "AS Tefana",
+      "association": "TAH",
+      "competitions": [
+        "ofc_cl",
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d5ce0b32eaaa2a4d8766",
+      "name": "AS Tefana Reserves",
+      "association": "TAH",
+      "competitions": [
+        "tah_l1",
+        "tah_l2"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": "6cd630d5ef6b09c46971",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "af50507e2bb57ad4dce0",
+      "name": "AS Teva i Uta",
+      "association": "TAH",
+      "competitions": [
+        "tah_l2"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "923152a3dc39d771c544",
+      "name": "AS Tewalu FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "af3c9e96439d069bd9e1",
+      "name": "AS Tiare Anani",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_moorea"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "508692f7058152a0360d",
+      "name": "AS Tiare Hinano",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_moorea",
+        "tah_moorea_cup"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "57cbfae759a83f0ea907",
+      "name": "AS Tiare Tahiti",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_moorea",
+        "tah_moorea_cup"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9f7d802fe272394ebcbd",
+      "name": "AS Tiga Sport",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "925dc54709b050e37cd5",
+      "name": "AS Tohie'a FC",
+      "association": "TAH",
+      "competitions": [
+        "tah_cup",
+        "tah_moorea",
+        "tah_moorea_cup"
+      ],
+      "bands": [
+        "Moorea",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8d17ebf994f8d3e1b7aa",
+      "name": "AS Vénus",
+      "association": "TAH",
+      "competitions": [
+        "ofc_cl",
+        "tah_cup",
+        "tah_l1"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2f62fe70446826595ae6",
+      "name": "AS Watiwe",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3907eb06e81be9960693",
+      "name": "AS Weneky",
+      "association": "NCL",
+      "competitions": [
+        "ncl_ouvea"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3ca6691500f1f665db3c",
+      "name": "AS Wetr",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "739e8df8fc314ccd07c5",
+      "name": "ASC Boulouparis",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "206631c99c11a88e17f0",
+      "name": "ASC Emo",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "33d6bf3300458f218517",
+      "name": "ASC Gaïca",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "02d7c150756b62145035",
+      "name": "ASS Etoile de Banoutr",
+      "association": "NCL",
+      "competitions": [
+        "ncl_ouvea"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "371c515495b7c5d9c4cf",
+      "name": "Admiralty Island FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1e8277f5e9a433399d2a",
+      "name": "Agmark FC Morobe Wawens",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0bf2be53a403c8d41412",
+      "name": "Ailako United",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "62cdd75015a19a436955",
+      "name": "Amicale CV FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4064c0c28efd006c84c3",
+      "name": "Aoke United",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "af77ed1403b34a9b5a0b",
+      "name": "Asi Dua FC",
+      "association": "PNG",
+      "competitions": [
+        "png_lfa"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7d03336f59291e618be6",
+      "name": "Auckland City FC",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://assets.footylogos.com/previews/auckland-city-fc-logo-footylogos-1200.webp"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a42268b417d201efc7b7",
+      "name": "Auckland FC",
+      "association": "NZL",
+      "competitions": [
+        "aus_aleague_men",
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/",
+        "https://commons.wikimedia.org/wiki/File:Auckland_FC_logo.svg"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c1e0b4e79b6fc5ebca14",
+      "name": "Auckland FC Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "a42268b417d201efc7b7",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "e8688f814b5fa79dd3e4",
+      "name": "Auckland United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://commons.wikimedia.org/wiki/File:Auckland_United_FC_Logo.svg"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "eb07bf76868b0b1c9459",
+      "name": "Avatiu FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "89ca09e445f9e68d9f4a",
+      "name": "Ba FC",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "sourced",
+      "candidate_urls": [
+        "https://commons.wikimedia.org/wiki/File%3ABa_FC_Logo.png"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "386508ead9b68c52f15d",
+      "name": "Bablack",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5eb4eadba05fb39c533e",
+      "name": "Bairiki FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7b4bc11f215cbc1da7f8",
+      "name": "Bay Olympic",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "64f2f4b3a146bb0e8d87",
+      "name": "Beverly Hills United",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "648f39a7bf0f5392f4bb",
+      "name": "Birkenhead United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "sourced",
+      "candidate_urls": [
+        "https://commons.wikimedia.org/wiki/File%3ABirkenhead_United_AFC.png"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e293ba6a5046435e585a",
+      "name": "Black Diamond FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "83fd5fd9d3e5c14d4fa8",
+      "name": "Black Roses",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "55746dc53346dac3279f",
+      "name": "Blue Kumuls United FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "87707e1f9f34419a7952",
+      "name": "Bua",
+      "association": "FIJ",
+      "competitions": [
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "293b604ee588671c9184",
+      "name": "Bula FC",
+      "association": "FIJ",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "40bbe85dc4624a202398",
+      "name": "Bumayong FC",
+      "association": "PNG",
+      "competitions": [
+        "png_lfa",
+        "png_ncc"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e619fe61981980ea5dfc",
+      "name": "Burwood",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c5c548ccebfbd49c6eae",
+      "name": "CA Saint-Louis",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "50ae4fe90cfd42325c1a",
+      "name": "CO Hmeleck Nouméa",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9c6a80e52d35d487d985",
+      "name": "CO Main Noire",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "81f1c4805d37ccd59f8d",
+      "name": "Cambridge",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://prodcdn.sporty.co.nz/cms/10081/logo.png?ts=2191101735"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d656919cc005bdd134c7",
+      "name": "Cashmere Technical",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_chatham",
+        "nzl_national",
+        "nzl_southern"
+      ],
+      "bands": [
+        "T1",
+        "cup",
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8ae488dab0c78870376e",
+      "name": "Cashmere Technical Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://prodcdn.sporty.co.nz/cms/8789/61436/61437/1973c0d6-2890-49cd-920c-c807c08b7bfc_wo.png?t=637582308457770000"
+      ],
+      "parent_id": "d656919cc005bdd134c7",
+      "parent_fallback": "private_link_only"
+    },
+    {
+      "id": "41df59106038b1683315",
+      "name": "Central",
+      "association": "NCL",
+      "competitions": [
+        "ncl_mare"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1fcfbe096a34c8e79895",
+      "name": "Central Coast FC",
+      "association": "SOL",
+      "competitions": [
+        "ofc_cl",
+        "sol_s"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a3b58ccdcb9c2e91bf95",
+      "name": "Central United",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "65dbcfb74d0d24de25c1",
+      "name": "Christchurch United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_southern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9b7123b671d7e7fa5019",
+      "name": "Christchurch United U20",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://static.tildacdn.one/tild3633-6263-4435-b730-383239336232/CUFC_LOGO_FN_BYRpdf.png"
+      ],
+      "parent_id": "65dbcfb74d0d24de25c1",
+      "parent_fallback": "private_link_only"
+    },
+    {
+      "id": "00f97fb386c321320313",
+      "name": "Classic FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4f887d729ee04cf329d1",
+      "name": "Coastal Spirit",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_southern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d3ecb5798aa0601ee2fb",
+      "name": "Comets FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "11311df220da0f7ffb45",
+      "name": "Destroyer",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "330ef33063723d36baa3",
+      "name": "Dijoren FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4028007ac04cdbe3686b",
+      "name": "Douglas Villa",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "857a01877720e7b3e89c",
+      "name": "Drehu AC",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7f5fe1c155b32583edef",
+      "name": "Dreketi",
+      "association": "FIJ",
+      "competitions": [
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "700ddc308b7f0829a32a",
+      "name": "Dunedin City Royals",
+      "association": "NZL",
+      "competitions": [
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5112dae6624a3051cf31",
+      "name": "Dunedin City Royals Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://prodcdn.sporty.co.nz/cms/27552/208773/menulogo_wo.png?v=639064497915130000"
+      ],
+      "parent_id": "700ddc308b7f0829a32a",
+      "parent_fallback": "private_link_only"
+    },
+    {
+      "id": "fc5c98d7e6b5b6693c43",
+      "name": "ES Nengone",
+      "association": "NCL",
+      "competitions": [
+        "ncl_mare"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f1485175e36c9f79a376",
+      "name": "ES Wacaélé",
+      "association": "NCL",
+      "competitions": [
+        "ncl_interiles",
+        "ncl_mare"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e2a38e394374c32d517e",
+      "name": "East Coast Bays",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5b3c2b022e9357ddc863",
+      "name": "Eastern Suburbs",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "157ba936f110fac66c2c",
+      "name": "Eastern Sun FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "dc75b3a01ac0688eafdb",
+      "name": "Eita FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "65d671d8cf4e2f05ffd1",
+      "name": "Ellerslie",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://pbs.twimg.com/profile_images/1374844129046319106/b0yDXh6z.jpg"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c1c39a64c96e8e078291",
+      "name": "Erakor Golden Star FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_premier",
+        "van_pv_premier_opening"
+      ],
+      "bands": [
+        "Port Vila T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0383877d0cf834f6ff03",
+      "name": "Essor Dumbéa",
+      "association": "NCL",
+      "competitions": [
+        "ncl_cup",
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "42cb11be249c486a8968",
+      "name": "FC Belep Mont-Dore",
+      "association": "NCL",
+      "competitions": [
+        "ncl_cup",
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f951c681353007c613f6",
+      "name": "FC Bourail",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "22a8511b8f8a2d89bb5f",
+      "name": "FC Juniper Tree",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f235aaca72a88e9187f0",
+      "name": "FC Nelson",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "sourced",
+      "candidate_urls": [
+        "https://commons.wikimedia.org/wiki/File%3AFC-Nelson-Logo-%282011-Present%29.jpg"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9518035fd2814fe16c49",
+      "name": "FC Tahatiri",
+      "association": "TAH",
+      "competitions": [
+        "tah_moorea"
+      ],
+      "bands": [
+        "Moorea"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1f5f735a5132ec961274",
+      "name": "FC Western",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ca7dd25e96503cb4dd8b",
+      "name": "Fa'atoia United FC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "be9ccef153796cee457a",
+      "name": "Faaaha Nui F",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "24755566c3b82d535635",
+      "name": "Fencibles United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_chatham",
+        "nzl_northern"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b8ecde5eb117cbb8255a",
+      "name": "Ferrymead Bays",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_southern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "012bcc01f6b2c8187b7f",
+      "name": "Ferrymead Bays U20",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "hold",
+      "candidate_urls": [
+        "https://sportsgroundproduction.blob.core.windows.net/cms/9637/logo.png?ts=637721972819470000"
+      ],
+      "parent_id": "b8ecde5eb117cbb8255a",
+      "parent_fallback": "private_link_only"
+    },
+    {
+      "id": "b0626f3a4c8ce3523b7b",
+      "name": "Finschhafen Bavarians FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "affb60a4b04153c1d435",
+      "name": "Folaha FC",
+      "association": "TGA",
+      "competitions": [
+        "ofc_cl",
+        "tga_major"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "00253552362116b50662",
+      "name": "Frégate Nakety",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "de65db62f8d4e1c1d305",
+      "name": "Galaxy FC",
+      "association": "VAN",
+      "competitions": [
+        "ofc_cl",
+        "van_pv_opening",
+        "van_pv_super",
+        "van_vff_cl"
+      ],
+      "bands": [
+        "Port Vila T1",
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "342e3e03751c686c2823",
+      "name": "Garuboi FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "287782427e0b024b54b0",
+      "name": "Ghupo Wantoks FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4993ac44d6beee6a3992",
+      "name": "Golden Bay Mountain Goats",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "cef47d3e1b9c9aeb2327",
+      "name": "Goodlife FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a146f89beeb776eb66a1",
+      "name": "Green Bay",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "97dc97fbcfc0278c8238",
+      "name": "Green Island",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "253ec2154500d8c10a08",
+      "name": "Green Shield FC",
+      "association": "SOL",
+      "competitions": [
+        "ofc_cl",
+        "sol_s"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2123f40fb787ba00297c",
+      "name": "Gulf Komara FC",
+      "association": "PNG",
+      "competitions": [
+        "ofc_cl",
+        "png_psl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "21404d55c60ed487f96d",
+      "name": "Ha'amoko FC",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0ec9f97ccc9de83fec3c",
+      "name": "Ha'apai",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a13d846a8d12289e675b",
+      "name": "Halswell United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0cd82e64994b12bcb12f",
+      "name": "Hamilton Wanderers",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5e62977b61e4bc0f424d",
+      "name": "Hekari United FC",
+      "association": "PNG",
+      "competitions": [
+        "ofc_cl",
+        "png_psl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "330a93a5b2084ce432c1",
+      "name": "Hibiscus Coast",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "33894f0a9a4888d1b066",
+      "name": "Hienghène Sport",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0428c5983a16b77a40df",
+      "name": "Honiara City FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0952869daf9084a1bea1",
+      "name": "Horizon Patho",
+      "association": "NCL",
+      "competitions": [
+        "ncl_cup",
+        "ncl_super"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "92a621f883b0665beef9",
+      "name": "Horizon Patho Reserves",
+      "association": "NCL",
+      "competitions": [
+        "ncl_mare"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "0952869daf9084a1bea1",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "902bd102b9fa39769f47",
+      "name": "Ifira Black Bird FC",
+      "association": "VAN",
+      "competitions": [
+        "ofc_cl",
+        "van_pv_opening",
+        "van_pv_super"
+      ],
+      "bands": [
+        "Port Vila T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "105569aba7c1d68e7a0d",
+      "name": "Ilaoa & To'omata",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0659ffeb6e81f10fb2ee",
+      "name": "Inter Bounatcha",
+      "association": "NCL",
+      "competitions": [
+        "ncl_interiles",
+        "ncl_ouvea"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3593435484c72b52d742",
+      "name": "Island Bay United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2663545ae576678a487c",
+      "name": "JS Baco",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "30db4cb3ae3fd6f79d9b",
+      "name": "JS Diahot",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "af8fc7b83006575323c1",
+      "name": "JS Xépénéhé",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "679280a37ed66503048f",
+      "name": "KOSSA FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1c3e645a4d9eb930f3bd",
+      "name": "Keleiruna",
+      "association": "PNG",
+      "competitions": [
+        "png_pmsa"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "fc709ce018adce910c6c",
+      "name": "Kimi FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "34e581c7661dd7bd259f",
+      "name": "Kiwi FC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f66832d271933f23f39a",
+      "name": "Kula FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3c1c2302aa60f931a643",
+      "name": "Kwaiafa Kings",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5b4f08e83a5e38e19d95",
+      "name": "LLC FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "abcb1ea3ff85f3acd78c",
+      "name": "Labasa",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_cvc",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a0ead1363966322b245d",
+      "name": "Lae City Dwellers FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6304795c176164e0a6b7",
+      "name": "Lae City FC",
+      "association": "PNG",
+      "competitions": [
+        "ofc_cl",
+        "png_psl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8974bd1093654c110a8d",
+      "name": "Lakena",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b16cb3147a4cbfe27067",
+      "name": "Lakotau FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "03f36a76287a83cd30e4",
+      "name": "Lami",
+      "association": "FIJ",
+      "competitions": [
+        "fij_viti"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e1dfb794e995dc2a89f1",
+      "name": "Laugu United FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f303eac6075049d6e6a2",
+      "name": "Lautoka",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "141167f5d9f894c672e3",
+      "name": "Lavengatonga FC",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "60cbe797754a4205a459",
+      "name": "Lepea FC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "517315574199b1cafc71",
+      "name": "Liema FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "68f7a3a32614a3243536",
+      "name": "Lion Heart",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ec2e74408d1817d65987",
+      "name": "Longoteme FC",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c60a11fc0fb49ce2af4b",
+      "name": "Lotoha'apai United",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7bd7867e33c4f2f045be",
+      "name": "Lotopa Rams SC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b5b159fd9665da929f04",
+      "name": "Lower Hutt City",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3dca90aaa129710edf9c",
+      "name": "Lupe ole Soaga",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3e0317b24d6815c9024c",
+      "name": "M3 United FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "be1dbd8ebfe0934c7ff9",
+      "name": "Maan Ksakes",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e9230a66e56b95c52b6c",
+      "name": "Madang United FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9714b519720eee7c5ee9",
+      "name": "Mala",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f26e9ec6366fe310b536",
+      "name": "Malaita Kingz FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7e3040a97fded07d16a8",
+      "name": "Malampa Revivors FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7786766df819c06b872a",
+      "name": "Manu Laeva",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b509f7be194366b19370",
+      "name": "Manukau United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "755506a1125d49eba864",
+      "name": "Manurewa",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern",
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional",
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7dbbcac572b814118548",
+      "name": "Marist FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ce7ba09052fd40fecce5",
+      "name": "Matavera-Ngatangiia FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "55279093cc75e24e2d21",
+      "name": "Mauriki FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_super"
+      ],
+      "bands": [
+        "Port Vila T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "dfa3c6c5ee7a52eed612",
+      "name": "Mauwia FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5e16af29c0e0a1e83a2b",
+      "name": "Melville United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1e7354abaadfa0717557",
+      "name": "Midwest",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f1a0f05c4515effe311f",
+      "name": "Miramar Rangers",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_championship",
+        "nzl_national"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "91844eef75dd88bd030a",
+      "name": "Moaula FC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "661f033f1f2e2f89cef9",
+      "name": "Mopu FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6407a91edf1a89977a72",
+      "name": "Mosgiel",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9e927c2f872febefefa0",
+      "name": "Mount Albert-Ponsonby",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ca5e4bccdf5d6d9c231e",
+      "name": "Mudskippers FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a46713c393276b0c8431",
+      "name": "Mungkas",
+      "association": "PNG",
+      "competitions": [
+        "png_pmsa"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "16b3a3cf6e9b5ced347f",
+      "name": "NCD FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7f172271cae96506500d",
+      "name": "Nadi",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0e34f9de927d9f16a0d7",
+      "name": "Nadogo",
+      "association": "FIJ",
+      "competitions": [
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5f9ebedcf48be1aaed60",
+      "name": "Nadroga",
+      "association": "FIJ",
+      "competitions": [
+        "fij_fact",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "267265bcfce780bb1542",
+      "name": "Naka FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_opening",
+        "van_pv_super"
+      ],
+      "bands": [
+        "Port Vila T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "954f82acfce1222147e1",
+      "name": "Napier City Rovers",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_championship",
+        "nzl_chatham",
+        "nzl_national"
+      ],
+      "bands": [
+        "T1",
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c04d897bb12f4024745a",
+      "name": "Nasinu",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d3c346e5a96f1fe6cf2a",
+      "name": "Nauti",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "349606e03f1f7422da70",
+      "name": "Navua",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3af7ed53fb5c635d664d",
+      "name": "Navutoka FC",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "36b41ee03b0f118f4870",
+      "name": "Nelson Suburbs",
+      "association": "NZL",
+      "competitions": [
+        "nzl_chatham",
+        "nzl_southern"
+      ],
+      "bands": [
+        "cup",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1232ba5211b83224c217",
+      "name": "Nelson Suburbs Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "36b41ee03b0f118f4870",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "b3cd10b1fc66b4e7e0ff",
+      "name": "Nikao Sokattak FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d4051bc8b7afac47d25d",
+      "name": "Nomads United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b58ff448f0fb3ddad485",
+      "name": "Nomads United Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "d4051bc8b7afac47d25d",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "5c4065bd8b81139bdb05",
+      "name": "North Efate United FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_opening",
+        "van_pv_super"
+      ],
+      "bands": [
+        "Port Vila T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "17d50a3551031c7166de",
+      "name": "North Shore United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c8b03948dd7a2348398d",
+      "name": "North Wellington",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional",
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b0628b7c4b52854707bc",
+      "name": "North West United",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8a734c365628bc0658b7",
+      "name": "Northern",
+      "association": "NZL",
+      "competitions": [
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "69b1647d18f98f1c5b2e",
+      "name": "Northern Hearts",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2c3ff73c9d362129e1c4",
+      "name": "Northern Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "8a734c365628bc0658b7",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "ac7a218e4728ccb4b9a6",
+      "name": "Northern Rovers",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7f475dffb9f88faf5375",
+      "name": "Northland Tailevu",
+      "association": "FIJ",
+      "competitions": [
+        "fij_viti"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "66b767cba14d5629a308",
+      "name": "Nukuhetulu FC",
+      "association": "TGA",
+      "competitions": [
+        "ofc_cl",
+        "tga_major"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1e5f8938e98c83b4eb0c",
+      "name": "Old Boys",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ad367f585a6d26be0a51",
+      "name": "Onehunga Mangere United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0c31bcb4563ab15912fd",
+      "name": "Opoa",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0ed47c6f01c475c0adf3",
+      "name": "Otago University",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1c255ddb24ba4089be2c",
+      "name": "Outbreak FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3acdc925e99935e31e69",
+      "name": "PNG Hekari FC",
+      "association": "PNG",
+      "competitions": [
+        "ofc_pro",
+        "png_ncc",
+        "png_psl"
+      ],
+      "bands": [
+        "T1",
+        "cup",
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "94271153fc5cb117ffa1",
+      "name": "Pago Youth FC",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "fb0f7678e13d57aebe41",
+      "name": "Paita FC",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d3673c24566532cea281",
+      "name": "Palmerston North Marist",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c411641e781196a31ea8",
+      "name": "Palmerston North United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "942849a856d778323943",
+      "name": "PanSa",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a61603c0dc9c68ad0ca6",
+      "name": "Panamex FC",
+      "association": "PNG",
+      "competitions": [
+        "png_lfa"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5d1acf2d5b80c4761f61",
+      "name": "Pango Green Bird FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_premier"
+      ],
+      "bands": [
+        "Port Vila T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2c5b8a827acf34866ecb",
+      "name": "Peiyo Rats FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2e901751048bc14ee8ca",
+      "name": "Pele FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9b5f43e35ff4cdd7e4bd",
+      "name": "Penama FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_premier"
+      ],
+      "bands": [
+        "Port Vila T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3981c17982a4f437f45c",
+      "name": "Petone",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e202c3f348e77c9f975f",
+      "name": "Police FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ef4acd4844e1b3e19472",
+      "name": "Port Moresby Strikers",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1bc5ead0ec45cee70452",
+      "name": "Profound FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d1d92d7c4d08a7ce7f26",
+      "name": "Puaikura FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "bbe49a07d64813adc214",
+      "name": "Queens Park",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7b1e27b8ff8be49abfe5",
+      "name": "RC Poindimié",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9029b52a2da0bfee64d8",
+      "name": "Rainbow FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "80dc719a0e2b3e2b5803",
+      "name": "Rakiraki",
+      "association": "FIJ",
+      "competitions": [
+        "fij_viti"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e98d59da2994606a8e13",
+      "name": "Rangers AFC",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "bd38f2b5691e9db509a8",
+      "name": "Rewa FC",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_cvc",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "606d31f75de0220f1fdd",
+      "name": "Richmond",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d7322c0f2ae3c3ac1876",
+      "name": "Riverandors",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4f8116e6b3fced390d9b",
+      "name": "Rocky FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "171171e98774873be36a",
+      "name": "Roslyn-Wakari",
+      "association": "NZL",
+      "competitions": [
+        "nzl_spl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a93fad47ec6615b9211a",
+      "name": "Royal Puma FC",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "519b842ae0134f0d122b",
+      "name": "SC Ne Drehu",
+      "association": "NCL",
+      "competitions": [
+        "ncl_super"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "91479a8917bc0ce54518",
+      "name": "SC Ponérihouen",
+      "association": "NCL",
+      "competitions": [
+        "ncl_nord"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8cb46abca235c1c4e32b",
+      "name": "SJB Hnathalo",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9ff71b5c4304f632558a",
+      "name": "SOSA FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b1534e17d4e9e9f0d227",
+      "name": "Savi He FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "538830fe13aca76613d5",
+      "name": "Savusavu",
+      "association": "FIJ",
+      "competitions": [
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5098faa2b4fdb25a718b",
+      "name": "Seaqaqa",
+      "association": "FIJ",
+      "competitions": [
+        "fij_senior_final",
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "49b53376e66ef2667730",
+      "name": "Seatoun",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ad1111a0506c30d08d1c",
+      "name": "Selwyn United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "92ad7dbafd3c24effa31",
+      "name": "Selwyn United U20",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "ad1111a0506c30d08d1c",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "aa17cff56e22c8e3074b",
+      "name": "Seveners United FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "997f91e5128113257787",
+      "name": "Shalom FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "979be14ff4629ffbe3c3",
+      "name": "Shepherds United FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0e470e58a6c1018ac9a3",
+      "name": "Siaraga",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "802ee898dd8954084721",
+      "name": "Sobou FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "347c0e659cf848e8cb14",
+      "name": "Sogi SC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "77e76d378f233f0f168e",
+      "name": "Solomon Kings FC",
+      "association": "SOL",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "sourced",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/",
+        "https://commons.wikimedia.org/wiki/File%3ASolomon_Kings_FC_logo.png"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c4f6788c8f75c69a4695",
+      "name": "South Island United",
+      "association": "NZL",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4ccdcee2dca22d0cf064",
+      "name": "South Melbourne FC",
+      "association": "AUS",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "bd1e11dce40d34339af5",
+      "name": "South Siders",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0179320045e3e2648b8a",
+      "name": "Southern United",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "410ba5741603c41d454c",
+      "name": "Spirit FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4ed91e0557e691ddc917",
+      "name": "Star Mountain FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d156642070b838c77322",
+      "name": "Stop Out",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "d41d3aa4da17f59b9f8f",
+      "name": "Suva",
+      "association": "FIJ",
+      "competitions": [
+        "fij_bog",
+        "fij_fact",
+        "fij_idc_super",
+        "fij_premier"
+      ],
+      "bands": [
+        "T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4e5d8369983359e521a1",
+      "name": "TRM",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7393a94b345f13add17e",
+      "name": "Tafea FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_opening",
+        "van_pv_premier"
+      ],
+      "bands": [
+        "Port Vila T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5d3361decebf4856167f",
+      "name": "Tafuna Jets",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "38c6ecfb7547404f0b3d",
+      "name": "Tahiti United",
+      "association": "TAH",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/",
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "878bb5a8439c194b498e",
+      "name": "Tahuna FC",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nelson"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "709477c313b2aaf4e507",
+      "name": "Tailevu Naitasiri",
+      "association": "FIJ",
+      "competitions": [
+        "fij_premier"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "b2e5d44ed08ea708a82e",
+      "name": "Takapuna",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "957bb58849fc00a7eec2",
+      "name": "Tamanuku",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6b359b2092c1d178fa7c",
+      "name": "Tanauta",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "bd0889f1c33b81d491bf",
+      "name": "Taradale",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8b6df657699602da4bd1",
+      "name": "Taupo",
+      "association": "NZL",
+      "competitions": [
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "c40099c62b3906758207",
+      "name": "Tauranga City",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "f75b462c027f91091850",
+      "name": "Taut Iamak FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "709bcf29d71c0d52a1f7",
+      "name": "Taveuni",
+      "association": "FIJ",
+      "competitions": [
+        "fij_vanua"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "fe5ec795242ddf4bddb8",
+      "name": "Tavua",
+      "association": "FIJ",
+      "competitions": [
+        "fij_premier",
+        "fij_senior_final",
+        "fij_viti"
+      ],
+      "bands": [
+        "T1",
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9faa655047f6468f1819",
+      "name": "Tawa",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6324dd781a0c87066ea7",
+      "name": "Team Terapu",
+      "association": "TAH",
+      "competitions": [
+        "tah_raiatea"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ftf.pf/clubs/les-clubs-de-tahiti/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a7da5153ca3be5963313",
+      "name": "Teaoraereke FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8b8d1aba406eacbd0d74",
+      "name": "Tekinati FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "31b66cc699b8fb837211",
+      "name": "Temwaiku FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1eaedc76763233038982",
+      "name": "Tentanini FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "eb08cab34c1bd63a0207",
+      "name": "Thio Sports",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e13ade88bae09afa363f",
+      "name": "Threeland FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_b"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "50669c433b0a67b318f1",
+      "name": "Titikaveka FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1a8f3174d7b151047621",
+      "name": "Tofaga",
+      "association": "TUV",
+      "competitions": [
+        "tuv_a"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "sourced",
+      "candidate_urls": [
+        "https://commons.wikimedia.org/wiki/File%3ATofaga_new_version.jpg"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "189cc2f6fd4c20e89881",
+      "name": "Trio Sport Kejëny",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "8e424c112b9d94435ad5",
+      "name": "Tupapa Maraerenga FC",
+      "association": "COK",
+      "competitions": [
+        "cok_rarotonga",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "ba90042e840d75959ad6",
+      "name": "Tupuji Imere FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_premier",
+        "van_pv_premier_opening"
+      ],
+      "bands": [
+        "Port Vila T2",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "5fc44f8eeec8b1f4e5e3",
+      "name": "Tupulaga Fagasa",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2d4c5a42948b019c4981",
+      "name": "UJ Wedrumel",
+      "association": "NCL",
+      "competitions": [
+        "ncl_lifou"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "207a974c315de2764d93",
+      "name": "USC Nouméa",
+      "association": "NCL",
+      "competitions": [
+        "ncl_sud"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "2c5adf6cc34da5cad0fe",
+      "name": "USPC",
+      "association": "NCL",
+      "competitions": [
+        "ncl_mare"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3fb55f03bb153db3d0d6",
+      "name": "United Highlands FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "7f775b19bd25fc2fa644",
+      "name": "United Malampa FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_premier"
+      ],
+      "bands": [
+        "Port Vila T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4d8522a9f9a8ec5c92fe",
+      "name": "University of Canterbury",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl",
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional",
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0777027c8ea2a9daf682",
+      "name": "Upper Hutt City",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "bc58933d57566545d7c9",
+      "name": "Utulei Youth",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "48c8abb3efe2b4c74ed7",
+      "name": "Vaiala Tongan",
+      "association": "ASA",
+      "competitions": [
+        "asa_ffas"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "09652243ba61b3a9377d",
+      "name": "Vaipuna SC",
+      "association": "SAM",
+      "competitions": [
+        "ofc_cl",
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4e452e90ff8dab6bf8db",
+      "name": "Vaitele-uta SC",
+      "association": "SAM",
+      "competitions": [
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "29e778bf0e180fce78d0",
+      "name": "Vaivase-tai FC",
+      "association": "SAM",
+      "competitions": [
+        "ofc_cl",
+        "sam_upolu"
+      ],
+      "bands": [
+        "T1",
+        "continental"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4d111c0ab60566878c14",
+      "name": "Vanimo City United",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a9ed41fc2f036b0606a5",
+      "name": "Vanuabulu FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3b4104ed93cc60a178b3",
+      "name": "Vanuatu Academy",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l2"
+      ],
+      "bands": [
+        "Port Vila T4"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4a98e102ff9b75e4a173",
+      "name": "Vanuatu United FC",
+      "association": "VAN",
+      "competitions": [
+        "ofc_pro"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [
+        "https://www.ofcproleague.com/teams/"
+      ],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "a96766dd9936705d5a17",
+      "name": "Varona FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_l1_a"
+      ],
+      "bands": [
+        "Port Vila T3"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "4e581a6949f92054182f",
+      "name": "Veitongo FC",
+      "association": "TGA",
+      "competitions": [
+        "tga_major"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0d3e489daa992beb16b4",
+      "name": "Vodafone FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_2"
+      ],
+      "bands": [
+        "split L2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9bcfa29e254088ea2289",
+      "name": "W4 United",
+      "association": "SOL",
+      "competitions": [
+        "sol_auki"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1df422d90f3587824834",
+      "name": "WaWa FC",
+      "association": "PNG",
+      "competitions": [
+        "png_psl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "0e4a1962f1e00f2b30d3",
+      "name": "Waguelilo Kapital",
+      "association": "NCL",
+      "competitions": [
+        "ncl_ouvea"
+      ],
+      "bands": [
+        "T2"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "583732e8b3879b13d3fe",
+      "name": "Waimakariri United",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "6a5d242ac778db1af433",
+      "name": "Wainuiomata",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cl2"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9f78b13e8dc8eef4de54",
+      "name": "Waneagu United FC",
+      "association": "SOL",
+      "competitions": [
+        "sol_s"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "262daaf76d9b0cc145ca",
+      "name": "Waterfall FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3e744e4fc91bbfb2d77d",
+      "name": "Waterfront FC",
+      "association": "KIR",
+      "competitions": [
+        "kir_kiff_1"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "84b14a865dc941a1240d",
+      "name": "Waterside Karori",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "924857cd3327497fe443",
+      "name": "Wellington Olympic",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_championship",
+        "nzl_national",
+        "ofc_cl"
+      ],
+      "bands": [
+        "T1",
+        "continental",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e4f0a743bc84f515cd0b",
+      "name": "Wellington Phoenix",
+      "association": "NZL",
+      "competitions": [
+        "aus_aleague_men"
+      ],
+      "bands": [
+        "professional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "1d26ec956306f11a5f7b",
+      "name": "Wellington Phoenix Reserves",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_championship",
+        "nzl_national"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": "e4f0a743bc84f515cd0b",
+      "parent_fallback": "pending_parent_rights_and_badge_check"
+    },
+    {
+      "id": "ac7fbf0f5855ceffd747",
+      "name": "West Coast Rangers",
+      "association": "NZL",
+      "competitions": [
+        "nzl_northern",
+        "nzl_nrfl"
+      ],
+      "bands": [
+        "regional",
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "9c173782d1d1c78e579a",
+      "name": "Western",
+      "association": "NZL",
+      "competitions": [
+        "nzl_cpl"
+      ],
+      "bands": [
+        "regional feeder"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "de9b1022d270be466081",
+      "name": "Western Springs",
+      "association": "NZL",
+      "competitions": [
+        "nzl_championship",
+        "nzl_national",
+        "nzl_northern"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "29fc1cd91c4692a55a7e",
+      "name": "Western Suburbs",
+      "association": "NZL",
+      "competitions": [
+        "nzl_central",
+        "nzl_championship"
+      ],
+      "bands": [
+        "T1",
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "93a426576820626dcfc9",
+      "name": "Whitesands FC",
+      "association": "VAN",
+      "competitions": [
+        "van_vff_cl"
+      ],
+      "bands": [
+        "T1"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "e1dbbf7f583994a4aa0e",
+      "name": "Wānaka",
+      "association": "NZL",
+      "competitions": [
+        "nzl_southern"
+      ],
+      "bands": [
+        "regional"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "06ffb46596e1b2cda278",
+      "name": "Yatel FC",
+      "association": "VAN",
+      "competitions": [
+        "van_pv_opening",
+        "van_pv_super"
+      ],
+      "bands": [
+        "Port Vila T1",
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    },
+    {
+      "id": "3f6f6f6b4d0ec73048ec",
+      "name": "Yongos FC",
+      "association": "PNG",
+      "competitions": [
+        "png_ncc"
+      ],
+      "bands": [
+        "cup"
+      ],
+      "status": "missing",
+      "candidate_urls": [],
+      "parent_id": null,
+      "parent_fallback": null
+    }
+  ],
+  "competitions": [
+    {
+      "id": "asa_ffas",
+      "association": "ASA",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesa/amsamoa2025.html"
+      ]
+    },
+    {
+      "id": "aus_aleague_men",
+      "association": "AUS",
+      "band": "professional",
+      "role": "professional_cross_border",
+      "status": "hold",
+      "evidence_urls": [
+        "https://aleagues.com.au/match/a-league-men/auckland-vs-wellington-phoenix-07-11-2026/",
+        "https://aleagues.com.au/news/new-zealand-derby-wellington-phoenix-auckland-fc-round-4-goals-match-report-highlights-a-league-news/",
+        "https://www.thesportsdb.com/images/media/honour/logo/64h2721658772817.png"
+      ]
+    },
+    {
+      "id": "cok_rarotonga",
+      "association": "COK",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesc/cook2025.html",
+        "https://www.rsssf.org/tablesc/cook2026.html"
+      ]
+    },
+    {
+      "id": "fij_bog",
+      "association": "FIJ",
+      "band": "cup",
+      "role": "domestic_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    {
+      "id": "fij_cvc",
+      "association": "FIJ",
+      "band": "cup",
+      "role": "super_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.fijifootball.com.fj/rewa-take-first-leg-advantage-over-labasa/"
+      ]
+    },
+    {
+      "id": "fij_fact",
+      "association": "FIJ",
+      "band": "cup",
+      "role": "domestic_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    {
+      "id": "fij_idc_super",
+      "association": "FIJ",
+      "band": "cup",
+      "role": "domestic_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    {
+      "id": "fij_premier",
+      "association": "FIJ",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "historical_only",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2025.html",
+        "https://rsssf.org/tablesf/fiji2026.html",
+        "https://www.fijifootball.com.fj/extra-premier-league-2026-set-for-explosive-start-with-five-round-one-clashes/",
+        "https://commons.wikimedia.org/wiki/File%3ADigicel_Premier_League_logo.png"
+      ]
+    },
+    {
+      "id": "fij_senior_final",
+      "association": "FIJ",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html",
+        "https://www.fijifootball.com.fj/seaqaqa-make-history-with-first-ever-premier-league-promotion/"
+      ]
+    },
+    {
+      "id": "fij_vanua",
+      "association": "FIJ",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    {
+      "id": "fij_viti",
+      "association": "FIJ",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesf/fiji2026.html"
+      ]
+    },
+    {
+      "id": "kir_kiff_1",
+      "association": "KIR",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.kiri.football/competitions/kiff-pro-league"
+      ]
+    },
+    {
+      "id": "kir_kiff_2",
+      "association": "KIR",
+      "band": "split L2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.kiri.football/competitions/kiff-pro-league"
+      ]
+    },
+    {
+      "id": "ncl_cup",
+      "association": "NCL",
+      "band": "cup",
+      "role": "domestic_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_interiles",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.fedcalfoot.com/QANANO-SPORTS-remporte-les-INTER-ILES-et-file-en-Super-Ligue-2027-QANONO-SPORTS-3-2-ES-WACAELE_a2148.html",
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_lifou",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_mare",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_nord",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_ouvea",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_sud",
+      "association": "NCL",
+      "band": "T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "ncl_super",
+      "association": "NCL",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesn/newcal2025.html",
+        "https://www.rsssf.org/tablesn/newcal2026.html"
+      ]
+    },
+    {
+      "id": "nzl_central",
+      "association": "NZL",
+      "band": "regional",
+      "role": "regional_qualifier",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2025_New_Zealand_National_League",
+        "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+        "https://www.nzfootball.co.nz/newsarticle/162811?newsfeedId=1969688"
+      ]
+    },
+    {
+      "id": "nzl_championship",
+      "association": "NZL",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "hold",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2025_New_Zealand_National_League",
+        "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+        "https://www.nzfootball.co.nz/newsarticle/163883?newsfeedId=1275538",
+        "https://prodcdn.sporty.co.nz/cms/14667/290891/1438145/b027edc2-da82-48a8-a37c-7826ecdc5aeb_wo.png?t=638538914461570000"
+      ]
+    },
+    {
+      "id": "nzl_chatham",
+      "association": "NZL",
+      "band": "cup",
+      "role": "archive",
+      "status": "hold",
+      "evidence_urls": [
+        "https://www.nzfootball.co.nz/newsarticle/168382?newsfeedId=1948707",
+        "https://commons.wikimedia.org/wiki/File:ISPS_Handa_Chatham_Cup_text_logo.jpg"
+      ]
+    },
+    {
+      "id": "nzl_cl2",
+      "association": "NZL",
+      "band": "regional feeder",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/Central_League_2_%28New_Zealand%29"
+      ]
+    },
+    {
+      "id": "nzl_cpl",
+      "association": "NZL",
+      "band": "regional feeder",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/Canterbury_Premiership_League"
+      ]
+    },
+    {
+      "id": "nzl_national",
+      "association": "NZL",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+        "https://www.friendsoffootballnz.com/2026/11/04/coastal-spirit-recruiting-coaches-and-analyst-for-2027-football-season/",
+        "https://www.nzfootball.co.nz/newsarticle/168426?newsfeedId=569425"
+      ]
+    },
+    {
+      "id": "nzl_nelson",
+      "association": "NZL",
+      "band": "regional feeder",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://marlboroughapp.co.nz/news/articles/6a791eb98fa48d4568327cfa",
+        "https://www.sporty.co.nz/fcnelson/"
+      ]
+    },
+    {
+      "id": "nzl_northern",
+      "association": "NZL",
+      "band": "regional",
+      "role": "regional_qualifier",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2025_New_Zealand_National_League",
+        "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+        "https://www.nzfootball.co.nz/newsarticle/162811?newsfeedId=1969688"
+      ]
+    },
+    {
+      "id": "nzl_nrfl",
+      "association": "NZL",
+      "band": "regional feeder",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/NRFL_Championship"
+      ]
+    },
+    {
+      "id": "nzl_southern",
+      "association": "NZL",
+      "band": "regional",
+      "role": "regional_qualifier",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2025_New_Zealand_National_League",
+        "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+        "https://www.nzfootball.co.nz/newsarticle/162811?newsfeedId=1969688"
+      ]
+    },
+    {
+      "id": "nzl_spl",
+      "association": "NZL",
+      "band": "regional feeder",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/Southern_Premier_League_%28New_Zealand%29",
+        "https://www.southernfootball.co.nz/competitions-1/comps-hide/federation-premierships"
+      ]
+    },
+    {
+      "id": "ofc_cl",
+      "association": "OFC",
+      "band": "continental",
+      "role": "continental_amateur",
+      "status": "missing",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/2025_OFC_Men%27s_Champions_League",
+        "https://www.oceaniafootball.com/new-champion-awaits-as-ofc-mens-champions-league-2027-groups-confirmed/",
+        "https://www.oceaniafootball.com/ofc-mens-champions-league-2025-2/",
+        "https://www.oceaniafootball.com/ofc-mens-champions-league-2025/",
+        "https://www.oceaniafootball.com/ofc-mens-champions-league-2026-qualifying-draw-announced/",
+        "https://www.oceaniafootball.com/ofc-mens-champions-league-2026/",
+        "https://www.oceaniafootball.com/tupapa-maraerenga-fc-qualify-for-ofc-mens-champions-league/"
+      ]
+    },
+    {
+      "id": "ofc_pro",
+      "association": "OFC",
+      "band": "professional",
+      "role": "professional_licensed",
+      "status": "hold",
+      "evidence_urls": [
+        "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/10/OFC-Pro-League-Competition-Regulations-ENG.pdf#page=16",
+        "https://www.oceaniafootball.com/ofc-pro-league-teams-confirmed/",
+        "https://live-production.wcms.abc-cdn.net.au/7c6b92d12ac81dc099f8a48aa28b9614?cropH=638&cropW=1134&height=485&imformat=generic&impolicy=wcms_crop_resize&width=862&xPos=0&yPos=0"
+      ]
+    },
+    {
+      "id": "png_lfa",
+      "association": "PNG",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.thenational.com.pg/asi-dua-win-lfa-title-after-extra-time-thriller/",
+        "https://www.thenational.com.pg/my-blog-page/page/235/?PageSpeed=noscript"
+      ]
+    },
+    {
+      "id": "png_ncc",
+      "association": "PNG",
+      "band": "cup",
+      "role": "domestic_cup",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesp/png2026.html",
+        "https://www.thenational.com.pg/sobou-are-club-champions/"
+      ]
+    },
+    {
+      "id": "png_pmsa",
+      "association": "PNG",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.thenational.com.pg/keleiruna-are-pmsa-champions/"
+      ]
+    },
+    {
+      "id": "png_psl",
+      "association": "PNG",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablesp/png2025.html",
+        "https://rsssf.org/tablesp/png2026.html"
+      ]
+    },
+    {
+      "id": "sam_upolu",
+      "association": "SAM",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tabless/samoa2026.html"
+      ]
+    },
+    {
+      "id": "sol_auki",
+      "association": "SOL",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tabless/solom2026.html"
+      ]
+    },
+    {
+      "id": "sol_s",
+      "association": "SOL",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tabless/solom2025.html",
+        "https://www.rsssf.org/tabless/solom2026.html",
+        "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm"
+      ]
+    },
+    {
+      "id": "tah_cup",
+      "association": "TAH",
+      "band": "cup",
+      "role": "archive",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tah_l1",
+      "association": "TAH",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html",
+        "https://www.rsssf.org/tablest/tahiti2027.html"
+      ]
+    },
+    {
+      "id": "tah_l2",
+      "association": "TAH",
+      "band": "T2",
+      "role": "feeder",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html",
+        "https://www.ftf.pf/cms/wp-content/uploads/2026/09/Reglements-generaux-saison-2026-2027-annexe-3-Reglement-Championnats-seniors-hommes-de-Tahiti.pdf#page=4"
+      ]
+    },
+    {
+      "id": "tah_marquesas",
+      "association": "TAH",
+      "band": "cup",
+      "role": "archive",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tah_marquesas_north",
+      "association": "TAH",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tah_marquesas_south",
+      "association": "TAH",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tah_moorea",
+      "association": "TAH",
+      "band": "Moorea",
+      "role": "regional_league",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html",
+        "https://www.rsssf.org/tablest/tahiti2027.html"
+      ]
+    },
+    {
+      "id": "tah_moorea_cup",
+      "association": "TAH",
+      "band": "cup",
+      "role": "archive",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tah_raiatea",
+      "association": "TAH",
+      "band": "regional",
+      "role": "regional",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tahiti2026.html"
+      ]
+    },
+    {
+      "id": "tga_major",
+      "association": "TGA",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://globalsportsarchive.com/en/soccer/competition/tfa-major-league-premier-division-2026/82854"
+      ]
+    },
+    {
+      "id": "tuv_a",
+      "association": "TUV",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://rsssf.org/tablest/tuvalu2026.html"
+      ]
+    },
+    {
+      "id": "tuv_independence",
+      "association": "TUV",
+      "band": "cup",
+      "role": "archive",
+      "status": "historical_only",
+      "evidence_urls": [
+        "https://commons.wikimedia.org/wiki/File%3AIndependence-cup-logo.png"
+      ]
+    },
+    {
+      "id": "van_pv_l1_a",
+      "association": "VAN",
+      "band": "Port Vila T3",
+      "role": "feeder",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    },
+    {
+      "id": "van_pv_l1_b",
+      "association": "VAN",
+      "band": "Port Vila T3",
+      "role": "feeder",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    },
+    {
+      "id": "van_pv_l2",
+      "association": "VAN",
+      "band": "Port Vila T4",
+      "role": "feeder",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    },
+    {
+      "id": "van_pv_opening",
+      "association": "VAN",
+      "band": "cup",
+      "role": "archive",
+      "status": "missing",
+      "evidence_urls": [
+        "https://oceaniafootballcenter.org/2026/10/13/football-returns-to-port-vila-as-pvfa-opening-cup-launches-2026-27-season-in-vanuatu/"
+      ]
+    },
+    {
+      "id": "van_pv_premier",
+      "association": "VAN",
+      "band": "Port Vila T2",
+      "role": "feeder_or_playoff",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    },
+    {
+      "id": "van_pv_premier_opening",
+      "association": "VAN",
+      "band": "cup",
+      "role": "archive",
+      "status": "missing",
+      "evidence_urls": [
+        "https://oceaniafootballcenter.org/2026/10/13/football-returns-to-port-vila-as-pvfa-opening-cup-launches-2026-27-season-in-vanuatu/"
+      ]
+    },
+    {
+      "id": "van_pv_super",
+      "association": "VAN",
+      "band": "Port Vila T1",
+      "role": "regional_league",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    },
+    {
+      "id": "van_vff_cl",
+      "association": "VAN",
+      "band": "T1",
+      "role": "domestic_championship",
+      "status": "missing",
+      "evidence_urls": [
+        "https://www.rsssf.org/tablesv/vanuatu2025.html",
+        "https://www.rsssf.org/tablesv/vanuatu2026.html"
+      ]
+    }
+  ]
+}

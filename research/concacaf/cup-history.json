@@ -1,0 +1,2454 @@
+{
+  "archive_only": true,
+  "clubs": [
+    {
+      "club_id": "a3dc19d2dabb5aaec127",
+      "association_code": "USA",
+      "canonical_name": "New York Pancyprian-Freedoms",
+      "seed_id": "gc_7712b398-e302-579d-b0be-edb39757343a",
+      "source": 173
+    },
+    {
+      "club_id": "5354a590eba1d3536fc5",
+      "association_code": "USA",
+      "canonical_name": "Soda City FC",
+      "seed_id": "gc_f0c1d142-31f6-510b-b3f8-41e93e679e71",
+      "source": 173
+    },
+    {
+      "club_id": "b2e1f164ccbc82962cd9",
+      "association_code": "USA",
+      "canonical_name": "Foro SC",
+      "seed_id": "gc_843c8f54-0c2d-5dcd-98e1-a21ec2221bd2",
+      "source": 173
+    },
+    {
+      "club_id": "d70de22cd36fe73ccd4f",
+      "association_code": "USA",
+      "canonical_name": "Harbor City FC",
+      "seed_id": "gc_08177d93-63fa-5526-a3dd-7d98f81caf70",
+      "source": 173
+    },
+    {
+      "club_id": "effa27938b2a43882cfc",
+      "association_code": "USA",
+      "canonical_name": "Harpos FC",
+      "seed_id": "gc_6382ecc3-ceb1-54e7-a4c9-a2c268aaa3ca",
+      "source": 173
+    },
+    {
+      "club_id": "6e812d96cd5d20103ed0",
+      "association_code": "USA",
+      "canonical_name": "International San Francisco",
+      "seed_id": "gc_81fd8658-d8dd-5c6c-b630-80559993f22d",
+      "source": 173
+    },
+    {
+      "club_id": "68e919508cbd8ea510a2",
+      "association_code": "USA",
+      "canonical_name": "Miami United FC",
+      "seed_id": "gc_d4582028-400e-5bf4-98e7-59a30248010a",
+      "source": 173
+    },
+    {
+      "club_id": "6ccce9b2943cd6f7c6a7",
+      "association_code": "USA",
+      "canonical_name": "New Jersey Alliance FC",
+      "seed_id": "gc_da0347a7-8b3a-504a-9a3d-76a31eb34c61",
+      "source": 173
+    },
+    {
+      "club_id": "36af7417ecb32fa03b22",
+      "association_code": "USA",
+      "canonical_name": "Tulsa Athletic",
+      "seed_id": "gc_03897dd4-a873-5325-973c-37e3af1a09dd",
+      "source": 173
+    },
+    {
+      "club_id": "29d9d87d82837cc281e1",
+      "association_code": "USA",
+      "canonical_name": "Washington Athletic Club",
+      "seed_id": "gc_e151732f-da8e-503f-bede-289020f39360",
+      "source": 173
+    },
+    {
+      "club_id": "e6f7fd274303fd85402a",
+      "association_code": "USA",
+      "canonical_name": "Appalachian FC",
+      "seed_id": "gc_e6afe88e-7999-593b-a8a4-457acd1e023b",
+      "source": 173
+    },
+    {
+      "club_id": "8c1de2948314297edef9",
+      "association_code": "USA",
+      "canonical_name": "Duluth FC",
+      "seed_id": "gc_66007a15-df9f-510e-a053-5955a2982ca4",
+      "source": 173
+    },
+    {
+      "club_id": "0391507079bbe29ccc58",
+      "association_code": "USA",
+      "canonical_name": "FC Arizona",
+      "seed_id": "gc_7a61250d-ff79-55c6-b2d1-674e692e442f",
+      "source": 173
+    },
+    {
+      "club_id": "9e4b021ad254170d4359",
+      "association_code": "USA",
+      "canonical_name": "Naples United FC",
+      "seed_id": "gc_304b9e3c-afc2-5705-b8b9-92ab8c221d78",
+      "source": 173
+    },
+    {
+      "club_id": "d03fa98f532027b5607f",
+      "association_code": "USA",
+      "canonical_name": "New York Shockers",
+      "seed_id": "gc_0e5c73df-fd7e-598e-9607-6f2d5c891c3b",
+      "source": 173
+    },
+    {
+      "club_id": "a9475959890a984aaa8a",
+      "association_code": "USA",
+      "canonical_name": "Ballard FC",
+      "seed_id": "gc_0f7ac213-baa0-5059-991c-4b562d02b6d7",
+      "source": 173
+    },
+    {
+      "club_id": "0da6e303c25aa834dec9",
+      "association_code": "USA",
+      "canonical_name": "Flatirons FC",
+      "seed_id": "gc_50ce0b90-47bf-5e10-b5e6-1a460268724e",
+      "source": 173
+    },
+    {
+      "club_id": "e7945ee69b1c1b31b281",
+      "association_code": "USA",
+      "canonical_name": "Long Island Rough Riders",
+      "seed_id": "gc_318e95a2-f282-5399-b951-db0e51daf4ee",
+      "source": 173
+    },
+    {
+      "club_id": "238753f03e0bc0a69457",
+      "association_code": "USA",
+      "canonical_name": "South Georgia Tormenta FC",
+      "seed_id": "gc_19bbf9aa-1de5-538e-9f7d-fc25448438b4",
+      "source": 173
+    },
+    {
+      "club_id": "012488027dbb527a7574",
+      "association_code": "USA",
+      "canonical_name": "Texoma FC",
+      "seed_id": "gc_e4264937-2c33-50d5-9511-428d519366fa",
+      "source": 173
+    },
+    {
+      "club_id": "ea89c5169924f8d6e804",
+      "association_code": "USA",
+      "canonical_name": "North Carolina FC",
+      "seed_id": "gc_395dea95-133c-526f-9bf7-c5209e3a9def",
+      "source": 173
+    },
+    {
+      "club_id": "87bf413aeef5a7cb6b60",
+      "association_code": "CAN",
+      "canonical_name": "Valour FC",
+      "seed_id": "gc_7deb5f8b-2faa-5253-9ada-7850f2925bd2",
+      "source": 172
+    },
+    {
+      "club_id": "e6073d27a0763a48511b",
+      "association_code": "CAN",
+      "canonical_name": "Edmonton Scottish",
+      "seed_id": "gc_178cdd6c-cc21-5555-a838-bd278b8cb271",
+      "source": 172
+    },
+    {
+      "club_id": "2f9bb224999aad34df58",
+      "association_code": "NCA",
+      "canonical_name": "Managua",
+      "seed_id": "gc_6f1fa24a-81ea-50f2-84ba-c2b23aa4a6af",
+      "source": 170
+    },
+    {
+      "club_id": "8ee7890c03063d4c2f5d",
+      "association_code": "SUR",
+      "canonical_name": "SV Robinhood",
+      "seed_id": "gc_12aaaa69-8ba6-529e-bf8b-da3b520e6dc5",
+      "source": 175
+    },
+    {
+      "club_id": "a779ed6379665b8fd99c",
+      "association_code": "BRB",
+      "canonical_name": "Weymouth Wales",
+      "seed_id": "gc_baf7840c-a33e-53d2-9a34-6b39e4ec0e95",
+      "source": 175
+    },
+    {
+      "club_id": "bc37d94c9d68fa52e253",
+      "association_code": "HAI",
+      "canonical_name": "Juventus des Cayes",
+      "seed_id": "gc_77f3305f-9a08-5f27-86a1-e1b720750445",
+      "source": 175
+    },
+    {
+      "club_id": "59ba57f7ec55db1adc08",
+      "association_code": "HAI",
+      "canonical_name": "AS Capoise",
+      "seed_id": "gc_680ded23-5c97-5225-a221-61561a4b2261",
+      "source": 178
+    },
+    {
+      "club_id": "d62b58068663113a6002",
+      "association_code": "PUR",
+      "canonical_name": "Academia Quintana",
+      "seed_id": "gc_fe68f733-f064-54d0-8d1c-3769764090ad",
+      "source": 178
+    },
+    {
+      "club_id": "c00b8b5db859a68034dd",
+      "association_code": "BES",
+      "canonical_name": "Real Rincon",
+      "seed_id": "gc_7251c231-e966-5eff-be0c-874eb55ddb87",
+      "source": 178
+    },
+    {
+      "club_id": "e48b7715361837c9a0c1",
+      "association_code": "TCA",
+      "canonical_name": "Academy Eagles",
+      "seed_id": "gc_6fbce277-9b8d-5373-b93e-f9a63c30d3ab",
+      "source": 178
+    },
+    {
+      "club_id": "144011640491edd165fb",
+      "association_code": "LCA",
+      "canonical_name": "La Clery",
+      "seed_id": "gc_64876fcc-501d-50e1-839c-91eed683de72",
+      "source": 178
+    },
+    {
+      "club_id": "936d984cf1947455e0b1",
+      "association_code": "VIR",
+      "canonical_name": "Rovers SC",
+      "seed_id": "gc_f4b63334-b093-5803-a5fb-94defa90edd5",
+      "source": 178
+    },
+    {
+      "club_id": "40c2b201dd6903e71549",
+      "association_code": "ARU",
+      "canonical_name": "SV Britannia",
+      "seed_id": "gc_3aceb02a-a5c0-5df0-b831-4650a2d6ca3c",
+      "source": 178
+    },
+    {
+      "club_id": "40be84721c07dd60bbea",
+      "association_code": "SKN",
+      "canonical_name": "St. Paul’s United",
+      "seed_id": "gc_7c0971d0-e8bf-52fe-b5f5-b670a4562b18",
+      "source": 178
+    },
+    {
+      "club_id": "a313c78f016013873d11",
+      "association_code": "GUF",
+      "canonical_name": "AS Étoile de Matoury",
+      "seed_id": "gc_d054589e-2325-5e3c-9f55-3b7f08a1c615",
+      "source": 178
+    },
+    {
+      "club_id": "c79933467c14ef586c03",
+      "association_code": "GUY",
+      "canonical_name": "Guyana Defence Force",
+      "seed_id": "gc_d5c33435-d2f9-5bb7-9c9d-edacdf834853",
+      "source": 178
+    },
+    {
+      "club_id": "79f4887c6c7794136598",
+      "association_code": "GRN",
+      "canonical_name": "Paradise FC International",
+      "seed_id": "gc_3858f0ff-59e5-51b8-baaf-c8babf9beecf",
+      "source": 178
+    },
+    {
+      "club_id": "10d82cd86e2101990c73",
+      "association_code": "SUR",
+      "canonical_name": "SV Transvaal",
+      "seed_id": "gc_709018dc-e984-5c69-9e3a-d2bf609cf5eb",
+      "source": 178
+    },
+    {
+      "club_id": "2efb8c8b80b57f5e7467",
+      "association_code": "ATG",
+      "canonical_name": "All Saints United",
+      "seed_id": "gc_7266f1fc-f3b1-51a5-b865-af6af7d2d38b",
+      "source": 178
+    },
+    {
+      "club_id": "981c6156a670209e5e4d",
+      "association_code": "SXM",
+      "canonical_name": "SCSA Eagles",
+      "seed_id": "gc_9e2d815d-39ce-58b0-a150-051ad7ea4097",
+      "source": 178
+    },
+    {
+      "club_id": "1e2278d5a803ab80bf1f",
+      "association_code": "VGB",
+      "canonical_name": "Wolues FC",
+      "seed_id": "gc_0ac5dd62-487e-53e5-a801-aad0c0a1c3b4",
+      "source": 178
+    },
+    {
+      "club_id": "e387a8d0ede2ab3ee1bd",
+      "association_code": "MTQ",
+      "canonical_name": "Club Franciscain",
+      "seed_id": "gc_65eff797-66e3-572e-8c4a-a0eb3c34a4fa",
+      "source": 178
+    },
+    {
+      "club_id": "411c7bf4c22244292e68",
+      "association_code": "CAY",
+      "canonical_name": "Scholars International",
+      "seed_id": "gc_bf609108-da7d-512e-8058-0b80d73f3706",
+      "source": 178
+    },
+    {
+      "club_id": "6a240c62a239e7af71d9",
+      "association_code": "DMA",
+      "canonical_name": "Dublanc FC",
+      "seed_id": "gc_56a1defb-f2cc-5c75-9baf-f5ec4baec6bb",
+      "source": 178
+    },
+    {
+      "club_id": "5224fa7ce703ed870266",
+      "association_code": "AIA",
+      "canonical_name": "Doc’s United",
+      "seed_id": "gc_23013de7-5ed1-5be8-9666-f57082e5ed01",
+      "source": 178
+    },
+    {
+      "club_id": "c36fbecdeeb5ffe5c32e",
+      "association_code": "GRN",
+      "canonical_name": "St. John’s Sports Club",
+      "seed_id": "gc_8bacb121-0c27-5f07-8251-5a77ddef2829",
+      "source": 176
+    },
+    {
+      "club_id": "2e05bc5c8d8849018d65",
+      "association_code": "TCA",
+      "canonical_name": "SWA Sharks",
+      "seed_id": "gc_98029803-b1b9-5909-9b56-0855873584aa",
+      "source": 176
+    },
+    {
+      "club_id": "1e819918bd25e2a5c8c7",
+      "association_code": "GUY",
+      "canonical_name": "Slingerz FC",
+      "seed_id": "gc_8d3295b5-f3eb-5daf-b30c-2cb7ce1e2965",
+      "source": 176
+    },
+    {
+      "club_id": "7183fadbf895d94e24db",
+      "association_code": "AIA",
+      "canonical_name": "Roaring Lions",
+      "seed_id": "gc_b3abf398-3541-5cea-b90f-777f0e34cfa7",
+      "source": 176
+    },
+    {
+      "club_id": "ddbe2741f501f0ae3afb",
+      "association_code": "VIN",
+      "canonical_name": "North Leeward Predators",
+      "seed_id": "gc_51e26750-27e9-575a-aa04-c1665e3ceb2f",
+      "source": 176
+    },
+    {
+      "club_id": "eb9b22322d5376fe936a",
+      "association_code": "VIR",
+      "canonical_name": "Helenites",
+      "seed_id": "gc_ddbd98f6-c51b-50ac-914a-a8d2a3d66fdb",
+      "source": 176
+    },
+    {
+      "club_id": "63daed9ab553540a0bec",
+      "association_code": "CAY",
+      "canonical_name": "Elite SC",
+      "seed_id": "gc_0a47bea9-abcb-529b-8132-57ff7d0950cc",
+      "source": 176
+    },
+    {
+      "club_id": "7eed9587b3abc5733878",
+      "association_code": "VGB",
+      "canonical_name": "Virgin Gorda United",
+      "seed_id": "gc_f0ae5af0-8c6c-57be-a20f-f82804624cc3",
+      "source": 176
+    },
+    {
+      "club_id": "b33e28c722845a161fc1",
+      "association_code": "HAI",
+      "canonical_name": "Baltimore SC",
+      "seed_id": "gc_5a59d97b-2560-52d3-84c2-1240bd3771b3",
+      "source": 176
+    },
+    {
+      "club_id": "abb277992b6047aa041c",
+      "association_code": "CUW",
+      "canonical_name": "Inter Willemstad",
+      "seed_id": "gc_a4d47b26-c9da-51c3-af5c-f5882cf66443",
+      "source": 176
+    },
+    {
+      "club_id": "9f0bda4f0c3fb502ca16",
+      "association_code": "PUR",
+      "canonical_name": "Metropolitan FA",
+      "seed_id": "gc_d9e6a3c0-6f99-5d2e-b594-cfc7d189cb37",
+      "source": 176
+    }
+  ],
+  "fields": [
+    "competition_id",
+    "edition",
+    "group_or_entry_stage",
+    "club_id",
+    "entry_name",
+    "source",
+    "status"
+  ],
+  "entries": [
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "a3dc19d2dabb5aaec127",
+      "New York Pancyprian-Freedoms",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "5354a590eba1d3536fc5",
+      "Soda City FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "752b930864f6a0b40cb7",
+      "CD Faialense",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "b2e1f164ccbc82962cd9",
+      "Foro SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "d70de22cd36fe73ccd4f",
+      "Harbor City FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "effa27938b2a43882cfc",
+      "Harpos FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "6e812d96cd5d20103ed0",
+      "International San Francisco",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "5f00855e1223efe5e602",
+      "Laguna United FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "68e919508cbd8ea510a2",
+      "Miami United FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "6ccce9b2943cd6f7c6a7",
+      "New Jersey Alliance FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "da97dd17c9cd13104b20",
+      "NY Renegades FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "fda64ff6a270c43a2419",
+      "Southern Indiana FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "36af7417ecb32fa03b22",
+      "Tulsa Athletic",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "7fceac5f7ed55eaef016",
+      "Virginia Dream FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "b7bee8ad9198154a8fb9",
+      "West Chester United SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "29d9d87d82837cc281e1",
+      "Washington Athletic Club",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "e6f7fd274303fd85402a",
+      "Appalachian FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "8c1de2948314297edef9",
+      "Duluth FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "f7bedb91f8c12703d473",
+      "El Farolito SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "0391507079bbe29ccc58",
+      "FC Arizona",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "f58ed1f847635d001e64",
+      "FC Motown",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "9e4b021ad254170d4359",
+      "Naples United FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "d03fa98f532027b5607f",
+      "New York Shockers",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "6a9ef9c0ab7ebc9c49ce",
+      "Asheville City SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "a9475959890a984aaa8a",
+      "Ballard FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "3017a22470d2d9719ee6",
+      "Corpus Christi FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "5bb806734de11b8ba8a0",
+      "Des Moines Menace",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "0da6e303c25aa834dec9",
+      "Flatirons FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "5bb2987c8f5b3c809ce8",
+      "Little Rock Rangers",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "e7945ee69b1c1b31b281",
+      "Long Island Rough Riders",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "36169f49e46cb3c03e73",
+      "Sarasota Paradise",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "79385bc2510dd0557394",
+      "Ventura County Fusion",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "30388ef4f9d896377efa",
+      "Carolina Core FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "2d3d626f9075c0b45cb7",
+      "Chattanooga FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "463cfb0eca21556251ef",
+      "Columbus Crew 2",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "466c0c41ea9bc10f9cb8",
+      "FC Cincinnati 2",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "6ce42cfe823343e860d7",
+      "Los Angeles FC 2",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "cd4712965f98d28636a2",
+      "Inter Miami CF II",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "b674313486f989e20404",
+      "Real Monarchs",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "2308e8e57a97a4e3a06f",
+      "Sporting Kansas City II",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "bb259649d4f6a455f88c",
+      "Tacoma Defiance",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "0f14028007fe3c419e55",
+      "Ventura County FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "e801f0eaa6158de356a3",
+      "AV Alta FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "92f70cb05f9a3f38e467",
+      "Charlotte Independence",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "8c607b3f4623fbe408d9",
+      "Chattanooga Red Wolves SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "ff4c6ca063f519da2d42",
+      "FC Naples",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "aca46ec00412ba56c70d",
+      "Forward Madison FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "819c30b4ae7fdf1f2443",
+      "Greenville Triumph SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "9ee77ffbbed39b13a394",
+      "One Knoxville SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "0fd679fcd776ea03df81",
+      "Portland Hearts of Pine",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "18542d05a2d51a9f450d",
+      "Richmond Kickers",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "238753f03e0bc0a69457",
+      "South Georgia Tormenta FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "469598840ebffce12599",
+      "Spokane Velocity FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "012488027dbb527a7574",
+      "Texoma FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "e318bb54cf51b2d7b1a0",
+      "Union Omaha",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "first_round",
+      "19fe5265ad8ab04ec555",
+      "Westchester SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "cd3be1292204382201f2",
+      "Birmingham Legion FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "5732d3b007ed955c8b2a",
+      "El Paso Locomotive FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "42e642eb0aeb50010ae9",
+      "Hartford Athletic",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "a98543afaf76365099b4",
+      "Lexington SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "6d7e1aef8afef663c8bc",
+      "Loudoun United FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "5524cde2ab797706a25a",
+      "Miami FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "0dcfddf5cb7e7233f783",
+      "Monterey Bay FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "fae9ded5e329c6bfa9b4",
+      "FC Tulsa",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "d3a73a30dc1fe33d6fda",
+      "Charleston Battery",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "617453c9379350c5b598",
+      "Colorado Springs Switchbacks FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "ce0966a7d0ac1221cdb7",
+      "Detroit City FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "9249ff5536fa4cb07265",
+      "Indy Eleven",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "f9c7a096be426cab3db4",
+      "Las Vegas Lights FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "d5232c0927b3aa817f8f",
+      "Louisville City FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "ab2e39984e3076bdf559",
+      "New Mexico United",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "ea89c5169924f8d6e804",
+      "North Carolina FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "fec0c76d763eb8d11305",
+      "Oakland Roots SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "d870c71d633de5a21d8a",
+      "Orange County SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "a770498a6487050163e8",
+      "Phoenix Rising FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "23d5730bdf3b5d34b051",
+      "Pittsburgh Riverhounds SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "6a8caf5dbfac8671b4f5",
+      "Rhode Island FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "2b49dad448bb749ac16c",
+      "Sacramento Republic FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "90768df4cfaf47af4250",
+      "San Antonio FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "third_round",
+      "255875516d6d71835364",
+      "Tampa Bay Rowdies",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "bec32d465ed2b0a6aa2a",
+      "Austin FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "8e1046e7cca288ee83a2",
+      "Charlotte FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "67da91d5491b6ea2d4f4",
+      "Chicago Fire FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "95066f2d408158b4ab35",
+      "D.C. United",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "425956a1f111d170c164",
+      "FC Dallas",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "6df512ec067c7f0399eb",
+      "Houston Dynamo FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "7c2e7733c3a3c8b6d33a",
+      "Minnesota United FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "fa27e618e1e83890b5a6",
+      "Nashville SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "46d3f05a93858ff68ab5",
+      "New England Revolution",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "2985abdc2e598f63f2fe",
+      "New York City FC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "e3f9c64ae58b1e8214ba",
+      "New York Red Bulls",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "dcf9ce558752dd525fcb",
+      "Orlando City SC",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "aa8bab1bceaf78a18aed",
+      "Philadelphia Union",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "6559659147656b9e139d",
+      "Portland Timbers",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "35254edda0bb216e91dc",
+      "San Jose Earthquakes",
+      173,
+      "listed"
+    ],
+    [
+      "us_open",
+      "2025",
+      "round_of_32",
+      "090fe135eab6a81dd416",
+      "St. Louis City SC",
+      173,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "e5ec3394c2ecf1db20c7",
+      "Cavalry FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "1a2934b92b82c27eea6a",
+      "Pacific FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "87bf413aeef5a7cb6b60",
+      "Valour FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "9354fc1aa32379b93a44",
+      "Vancouver FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "e6073d27a0763a48511b",
+      "Edmonton Scottish",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "05c7021dcec20675016a",
+      "TSS FC Rovers",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "e242437062255090fa9f",
+      "Atlético Ottawa",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "c86fd0fd96b9813f35a2",
+      "CF Montréal",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "2ad8378b585a026a32c6",
+      "Forge FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "663cdbe54125817dc3ba",
+      "HFX Wanderers",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "9d9a7d9e82c4ced0c3fb",
+      "Toronto FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "eaa23cf05b4914dcff91",
+      "York United FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "dc13b62df9324cb1ac01",
+      "FC Laval",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "preliminary",
+      "b905e8d25f45979ad3db",
+      "Scrosoppi FC",
+      172,
+      "listed"
+    ],
+    [
+      "can_champ",
+      "2025",
+      "quarter_final",
+      "e5f910c13b23049bb342",
+      "Vancouver Whitecaps",
+      172,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "3e00b610dc1347022bef",
+      "Inter Miami CF",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "8a9a1e4a62af29e8432e",
+      "Toluca",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "8c6c641a84fa0b8df2e8",
+      "Columbus Crew",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "5b80e3feaf685cdc0f63",
+      "Monterrey",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "41535735b1fef6ddacf9",
+      "FC Cincinnati",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "5d8ad0c3ffd1191e2a94",
+      "Pumas UNAM",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "361ff55cbaea09ae6ba7",
+      "Guadalajara",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "dcf9ce558752dd525fcb",
+      "Orlando City SC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "8e1046e7cca288ee83a2",
+      "Charlotte FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "2985abdc2e598f63f2fe",
+      "New York City FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "c404e0df7809681cbe1b",
+      "León",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "fe8c7889e5ddafc18b11",
+      "Necaxa",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "e3f9c64ae58b1e8214ba",
+      "New York Red Bulls",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "c86fd0fd96b9813f35a2",
+      "CF Montréal",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "63541f085f93ceb9d134",
+      "Atlanta United FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "300cd47e690b46dccef2",
+      "Atlas",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "f533eedd19fde3c99f4e",
+      "Juárez",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "east",
+      "65edd5c3f497bbe7f8e2",
+      "Puebla",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "cd8a78043d6784c2a07a",
+      "Cruz Azul",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "cd916494e41dac162efc",
+      "Tigres UANL",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "af1fe375697b89b944a2",
+      "Los Angeles FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "d55cab64cb8946dd305d",
+      "LA Galaxy",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "66179ed94aca82e0d327",
+      "América",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "100bca29b7a7a2e0c802",
+      "Real Salt Lake",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "78347d24dc9a0753261f",
+      "Seattle Sounders FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "6df512ec067c7f0399eb",
+      "Houston Dynamo FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "7c2e7733c3a3c8b6d33a",
+      "Minnesota United FC",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "6a757e6dfd9dd848369d",
+      "Atlético San Luis",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "92590e7711884f0668d1",
+      "Tijuana",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "0dc5c66fed8ee24c6d9a",
+      "Pachuca",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "88aa1feb6de7785d0f6a",
+      "Colorado Rapids",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "6559659147656b9e139d",
+      "Portland Timbers",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "9d79a3b65ea7c5fa63d0",
+      "Querétaro",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "db81498102655c7e5bb4",
+      "Mazatlán",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "9820cb6a7c1432668ae4",
+      "Santos Laguna",
+      171,
+      "listed"
+    ],
+    [
+      "leagues",
+      "2025",
+      "west",
+      "02f44125c00984b31e88",
+      "San Diego FC",
+      171,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "A",
+      "3e6bbdf325f24a5db432",
+      "Plaza Amador",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "A",
+      "836e34b2a397def141bb",
+      "Alajuelense",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "A",
+      "86e446f3abcc1b891cda",
+      "Antigua",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "A",
+      "530ed2eb541276dff4fa",
+      "Alianza",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "A",
+      "2f9bb224999aad34df58",
+      "Managua",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "B",
+      "4c8f3bc44f6d6272cb7d",
+      "Sporting San Miguelito",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "B",
+      "97c83d408cc305037c42",
+      "Real España",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "B",
+      "b04e9c5f3a0cc0de6ed9",
+      "Municipal",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "B",
+      "8c1c5159189d87330604",
+      "Diriangén",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "B",
+      "99b26fb8f90171b35f3b",
+      "Herediano",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "C",
+      "f1ad23f114ecf4ae62af",
+      "Motagua",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "C",
+      "de23a04fd7982d58da93",
+      "Cartaginés",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "C",
+      "e09cdf190f105b2a9d31",
+      "Saprissa",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "C",
+      "ff579638ca6f54ef33b4",
+      "Independiente",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "C",
+      "6b8ef80697c0e2ac1282",
+      "Verdes",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "D",
+      "f157dbd0c7647ce23d5e",
+      "Olimpia",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "D",
+      "c8751f7ab10f3c9c2dfd",
+      "Xelajú",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "D",
+      "338b640a4cfafcb7099b",
+      "Real Estelí",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "D",
+      "59cc69ba2f5314e2e001",
+      "Águila",
+      170,
+      "listed"
+    ],
+    [
+      "central",
+      "2025",
+      "D",
+      "9ba75dacab4fa02e0810",
+      "Hércules",
+      170,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "A",
+      "9431171c118b373d3f7a",
+      "Mount Pleasant",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "A",
+      "3a67b7df939e662bec6d",
+      "O&M FC",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "A",
+      "8ee7890c03063d4c2f5d",
+      "SV Robinhood",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "A",
+      "806350f93c791b519c9f",
+      "Central FC",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "A",
+      "bfc83dedc9e514368195",
+      "Moca FC",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "B",
+      "8c717460c28f5817a3cb",
+      "Cibao FC",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "B",
+      "ed76c9f48fe73cc5dcb1",
+      "Defence Force",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "B",
+      "a779ed6379665b8fd99c",
+      "Weymouth Wales",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "B",
+      "5b0751874c30e9908af9",
+      "Cavalier",
+      175,
+      "listed"
+    ],
+    [
+      "caribbean",
+      "2025",
+      "B",
+      "bc37d94c9d68fa52e253",
+      "Juventus des Cayes",
+      175,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "59ba57f7ec55db1adc08",
+      "AS Capoise",
+      178,
+      "withdrawn"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "d62b58068663113a6002",
+      "Academia Quintana",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "c00b8b5db859a68034dd",
+      "Real Rincon",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "e48b7715361837c9a0c1",
+      "Academy Eagles",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "144011640491edd165fb",
+      "La Clery",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "A",
+      "936d984cf1947455e0b1",
+      "Rovers SC",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "bfc83dedc9e514368195",
+      "Moca FC",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "40c2b201dd6903e71549",
+      "SV Britannia",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "40be84721c07dd60bbea",
+      "St. Paul’s United",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "a313c78f016013873d11",
+      "AS Étoile de Matoury",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "c79933467c14ef586c03",
+      "Guyana Defence Force",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "B",
+      "79f4887c6c7794136598",
+      "Paradise FC International",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "43989c009c6c762093e6",
+      "Police FC",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "10d82cd86e2101990c73",
+      "SV Transvaal",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "2efb8c8b80b57f5e7467",
+      "All Saints United",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "a779ed6379665b8fd99c",
+      "Weymouth Wales",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "981c6156a670209e5e4d",
+      "SCSA Eagles",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "C",
+      "1e2278d5a803ab80bf1f",
+      "Wolues FC",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "869b0d122ad3fa7d2582",
+      "Arnett Gardens",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "e387a8d0ede2ab3ee1bd",
+      "Club Franciscain",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "411c7bf4c22244292e68",
+      "Scholars International",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "6a240c62a239e7af71d9",
+      "Dublanc FC",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "61e563d3aa8c38989101",
+      "AC Port of Spain",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2025",
+      "D",
+      "5224fa7ce703ed870266",
+      "Doc’s United",
+      178,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "6a240c62a239e7af71d9",
+      "Dublanc FC",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "c36fbecdeeb5ffe5c32e",
+      "St. John’s Sports Club",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "2e05bc5c8d8849018d65",
+      "SWA Sharks",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "1e819918bd25e2a5c8c7",
+      "Slingerz FC",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "144011640491edd165fb",
+      "La Clery",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "7183fadbf895d94e24db",
+      "Roaring Lions",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "ddbe2741f501f0ae3afb",
+      "North Leeward Predators",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "981c6156a670209e5e4d",
+      "SCSA Eagles",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "40be84721c07dd60bbea",
+      "St. Paul’s United",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "eb9b22322d5376fe936a",
+      "Helenites",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "63daed9ab553540a0bec",
+      "Elite SC",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "first_round",
+      "7eed9587b3abc5733878",
+      "Virgin Gorda United",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "9431171c118b373d3f7a",
+      "Mount Pleasant",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "b33e28c722845a161fc1",
+      "Baltimore SC",
+      176,
+      "withdrawn"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "d4c4e60d70fb4c8a7336",
+      "Delfines del Este FC",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "8ee7890c03063d4c2f5d",
+      "SV Robinhood",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "7da3e17e4d8f33101ebc",
+      "Prison Service FC",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "abb277992b6047aa041c",
+      "Inter Willemstad",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "9f0bda4f0c3fb502ca16",
+      "Metropolitan FA",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "40c2b201dd6903e71549",
+      "SV Britannia",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "a779ed6379665b8fd99c",
+      "Weymouth Wales",
+      176,
+      "listed"
+    ],
+    [
+      "cfu_shield",
+      "2026",
+      "round_of_16",
+      "2efb8c8b80b57f5e7467",
+      "All Saints United",
+      176,
+      "withdrawn"
+    ]
+  ],
+  "shield": {
+    "2025": {
+      "sources": [
+        178,
+        175
+      ],
+      "format": "Four pools of six, two group matches each. Group winners advance. AS Capoise withdrew, awarded matches remain unplayed.",
+      "caribbean_cup_qualifiers": [
+        "bfc83dedc9e514368195",
+        "a779ed6379665b8fd99c"
+      ]
+    },
+    "2026": {
+      "sources": [
+        176,
+        174,
+        177
+      ],
+      "draw_date": "2026-06-05",
+      "format": "Knockout. Six first-round ties, ten byes. All Saints United and Baltimore SC withdrew after the draw.",
+      "caribbean_cup_qualifiers": [
+        "9431171c118b373d3f7a",
+        "d4c4e60d70fb4c8a7336"
+      ]
+    }
+  },
+  "association_keys": {
+    "BES": "Bonaire",
+    "MTQ": "Martinique",
+    "GUF": "French Guiana",
+    "SXM": "Sint Maarten"
+  }
+}

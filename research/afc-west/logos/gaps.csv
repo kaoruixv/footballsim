@@ -1,0 +1,754 @@
+association,tier,kind,id,name,reason
+AFC,,continental,afc_acgl,AFC Challenge League,No verified asset
+AFC,,continental,afc_acle,AFC Champions League Elite,"shirt badge, not primary competition logo"
+AFC,,continental,afc_acl2,AFC Champions League Two,No verified asset
+AGCFF,,regional,agcff_club,Gulf Club Champions League,No verified asset
+BHR,1,club,40efb0bd1e06073f4f81,A'Ali,No verified asset
+BHR,1,club,b06c633b7cbfef152428,Al Khaldiya SC,No verified asset
+BHR,1,club,b2b8057fa1f2e31706d3,Al Muharraq SC,No verified asset
+BHR,1,club,f3a9b107d0a51642855a,Al-Ahli,No verified asset
+BHR,1,club,1065d06c50fe54db6f02,Al-Hadd,No verified asset
+BHR,1,club,763b9eb6ac99c7af8c84,Al-Najma,No verified asset
+BHR,1,club,2ee41c8ccb8ffae0a21d,Malikiya,No verified asset
+BHR,1,club,0ff39a3b28113f2d4182,Riffa,No verified asset
+BHR,1,club,21f8ba89bbb362a12854,Setra,No verified asset
+BHR,1/2,club,b30a2c659b764e39018d,Al-Ittifaq,No verified asset
+BHR,1/2,club,cc4c79eea0bfc6950058,Al-Shabab,No verified asset
+BHR,1/2,club,ac2752e7976577d7862d,Bahrain,No verified asset
+BHR,1/2,club,4e18a230be18f58a04f1,Budaia,No verified asset
+BHR,1/2,club,937f091888dcc3b38d71,East Riffa,No verified asset
+BHR,1/2,club,17349a54c12672c1301c,Manama,No verified asset
+BHR,2,club,e4d86baed3652715c604,Al-Hala,No verified asset
+BHR,2,club,ccd0d1c2674957987363,Al-Ittihad,No verified asset
+BHR,2,club,627363c739303fb56929,Al-Tadamun,No verified asset
+BHR,2,club,81f2390e69206aaf5340,Buri,No verified asset
+BHR,2,club,dc28cb76f999d5360575,Busaiteen,No verified asset
+BHR,2,club,55cec7f34ccabedcb49c,Essa Town,No verified asset
+BHR,2,club,ff29b940c0510ce25b9d,Ittihad Al-Reef,No verified asset
+BHR,2,club,e80cfe95d2b80bb3cef8,Qalali,No verified asset
+BHR,2,club,714e88c6fd8a89eda503,Um Hassam,No verified asset
+BHR,,cup,BHR.FACup,Bahraini FA Cup,No verified asset
+BHR,,cup,BHR.Cup,King's Cup,No verified asset
+BHR,1,division,bhr_t1,Premier League,No verified asset
+BHR,2,division,bhr_t2,Second Division,No verified asset
+BHR,,superCup,BHR.Supercup,Bahraini Super Cup,No verified asset
+IRN,1,club,6712a5335f6d324236b2,Aluminium (Arak),uploader authority unconfirmed
+IRN,1,club,bfa271d05dbf8be6f7f2,Chadormalou (Ardakan),uploader authority unconfirmed
+IRN,1,club,c0b41515c5548da0fa85,Esteghlal FC,No verified asset
+IRN,1,club,0349445cba95377ef21c,Esteghlal Khuzestan (Ahvaz),No verified asset
+IRN,1,club,db5c591529bdd2f271c2,Fajr-Sepasi (Shiraz),No verified asset
+IRN,1,club,5fe4bcfdad3d36920844,Foolad Khuzestan (Ahvaz),No verified asset
+IRN,1,club,a58122477124f7230678,Gol Gohar (Sirjan),No verified asset
+IRN,1,club,343b741f1e3162318f60,Kheybar (Khorramabad),No verified asset
+IRN,1,club,2f9f5c828623cd0a8405,Malavan (Bandar-e Anzali),No verified asset
+IRN,1,club,3a191245daf8b6be2ccd,Perspolis (Tehran),No verified asset
+IRN,1,club,f2f7ef140abf6b4cccaf,Peykan (Tehran),No verified asset
+IRN,1,club,5591f6761c5a5f3a1ca7,Sepahan SC,No verified asset
+IRN,1,club,fb2d05072bc26cf4f099,Shamsazar (Qazvin),No verified asset
+IRN,1,club,19230f02464076e6734e,Zob-Ahan (Isfahan),No verified asset
+IRN,1/2,club,7166e989ce1859247b84,Mes (Rafsanjan),No verified asset
+IRN,1/2,club,9ba68a389005fc08b08f,Mes Shahr-e Babak,download unavailable
+IRN,1/2,club,045f211cab0212c705ea,Nassaji (Mazandaran),No verified asset
+IRN,1/2,club,184f2b2722c4bc62e94e,Sanat-Naft (Abadan),No verified asset
+IRN,2,club,055bb80248e075ef70c4,Ario Eslamshahr,No verified asset
+IRN,2,club,b282a7f7aebccac35df2,Be'sat Kermanshah,No verified asset
+IRN,2,club,0a5f0fae7b1cca12807c,Fard Alborz,No verified asset
+IRN,2,club,9d7cbffa2ab7c57650ae,Havadar (Eslamshahr),No verified asset
+IRN,2,club,772086634106ada7c633,Kara Gostar Shabestar FC,No verified asset
+IRN,2,club,3dfd667ca8d6cee49659,Mes (Kerman),No verified asset
+IRN,2,club,62e0b54c8b8f20a47d90,Mes Sungun Azerbaijan,No verified asset
+IRN,2,club,4cf2023224f8a32c76cc,Naft va Gaz Gachsaran,No verified asset
+IRN,2,club,3aa98de179f05f0104c2,Nirooye Zamini Tehran,No verified asset
+IRN,2,club,975b6d146b3d792f6bb6,Palayesh Naft (Bandar Abbas),No verified asset
+IRN,2,club,3b53d1a4cc1aae813aa7,Pars Jonoubi (Jam),No verified asset
+IRN,2,club,fbb42ac39ca77f02fcbf,Saipa (Karadj),"corporate symbol, club version needs review"
+IRN,2,club,7b385732c408ad59baae,Shenavar-Sazi Qeshm,Profile held pending identity or availability check
+IRN,2/3,club,3ef2b62715619f927fd6,Damash Gilan,No verified asset
+IRN,2/3,club,9b59e2350f53d730daf3,Foolad Novin Ahvaz,Profile held pending identity or availability check
+IRN,2/3,club,50e0b7a6b90ecd6a7a0a,Naft Masjed Soleyman,No verified asset
+IRN,2/3,club,d9a96fc3492f3ad18aa2,Navad Urmia,No verified asset
+IRN,2/3,club,76fc42f64ab555d1cd40,Shahin Bandar Ameri,No verified asset
+IRN,2/3,club,eec1ebf698d271c91140,Shahrdari Noshahr,No verified asset
+IRN,3,club,ce8a0bcfab6b0c1f5932,Arka City,No verified asset
+IRN,3,club,30db5da12a1cac8386a4,Aseman Golestan,No verified asset
+IRN,3,club,2a90afd21eec95de6b86,Bargh Shiraz,No verified asset
+IRN,3,club,941db5b8f0f22b23dd62,Chooka Talesh,No verified asset
+IRN,3,club,a2f613aac536362227c5,Dena Yasuj,No verified asset
+IRN,3,club,90d733d0fdf916f4ce52,Esteghlal B,No verified asset
+IRN,3,club,8375dce480fef239a0fd,Esteghlal Zahedan,No verified asset
+IRN,3,club,ed74fb3f21dcf79c60fc,Etehad Torghabe,No verified asset
+IRN,3,club,740410b1d136ffa6df85,Fajr Qazvin,No verified asset
+IRN,3,club,2ea5e0c1dd8d518af3c8,Foolad Hormozgan,No verified asset
+IRN,3,club,5c43807fe5a9f40290c6,Iranjavan Bushehr,No verified asset
+IRN,3,club,dedc1c038c0e416d2329,KIA Tehran,No verified asset
+IRN,3,club,29dbd5b420ff96d1e9ac,Keshavarz Robat Karim,No verified asset
+IRN,3,club,6ed53346f30709c2ab0a,Kewsht o Sanat Padyab,No verified asset
+IRN,3,club,2c5f695b2f895d3b7e2b,Malavan Bushehr,No verified asset
+IRN,3,club,bff52be87f211ecad719,Naft Ahvaz,No verified asset
+IRN,3,club,3b885e610fb62ce6765d,Naft va Gaz Ilam,No verified asset
+IRN,3,club,9c3e4372de1859324270,Parvaz Simorgh,No verified asset
+IRN,3,club,c3efef635fcc7becf818,Pas Hamedan,No verified asset
+IRN,3,club,b74eedc4d40453b5ea6e,Petroshimi Shazand,No verified asset
+IRN,3,club,a840c4b3c97395809522,Rakhsh Khodro Tabriz,No verified asset
+IRN,3,club,e0a490047335474b5c7b,Rezvani Isfahan,No verified asset
+IRN,3,club,bb75a7546c073139e4e6,Sepahan Novin Isfahan,No verified asset
+IRN,3,club,a0e365fbf1c8769d8df4,Sepidrood Rasht,No verified asset
+IRN,3,club,8e3ccccadc99212a0004,Setaregan Sorkh Asia,No verified asset
+IRN,3,club,2982b1ce7b1b438af654,Shahdari Bandar Abbas,No verified asset
+IRN,3,club,9829c66b8dc767a3cf80,Shahid Ghandi Yazd,No verified asset
+IRN,3,club,619c9f045dd4f57f527e,Shahin Tehran,No verified asset
+IRN,3,club,33b7373656fd1198c0e9,Shahrdari Astari,No verified asset
+IRN,3,club,af1a1d9747d463e887f9,Shahrdari Mahshar,No verified asset
+IRN,3,club,f07c485c336eb394dcd2,Shayan Diesel Fars,No verified asset
+IRN,3,club,f263bc00a058c41e45d7,Spad Alvand Tehran,No verified asset
+IRN,3,club,35301679f256aaff7e8a,Zob Ahan B,No verified asset
+IRN,,cup,IRN.Cup,Hazfi Cup,No verified asset
+IRN,1,division,irn_t1,Persian Gulf Pro League,No verified asset
+IRN,2,division,irn_t2,Azadegan League,No verified asset
+IRN,3,division,irn_t3,League 2,No verified asset
+IRN,,superCup,IRN.Supercup,Iranian Super Cup,No verified asset
+IRQ,1,club,83044e825de76fdc1829,Air Force SC,No verified asset
+IRQ,1,club,16710025bed7e09d2a90,Al Shorta,No verified asset
+IRQ,1,club,c4e169fa375ddc6494c5,Al Zawraa SC,No verified asset
+IRQ,1,club,a968ebf11853b87df7d9,Al-Gharraf (Dhi Qar),No verified asset
+IRQ,1,club,deb29c0e85a5d46a9b97,Al-Karkh (Baghdad),No verified asset
+IRQ,1,club,ef367b7c9f114737bdde,Al-Karmah,No verified asset
+IRQ,1,club,d58899070e451592ef54,Al-Mina'a (Basra),No verified asset
+IRQ,1,club,594b2e90b8c90e9c28e5,Al-Nafit (Baghdad),No verified asset
+IRQ,1,club,1ea3deb7ea9f1a4705c5,Al-Talaba (Baghdad),No verified asset
+IRQ,1,club,b78bb174f4785453c84e,Arbil (Arbil),No verified asset
+IRQ,1,club,d8f26d9936b9472dd1f1,Diyala (Baquba),No verified asset
+IRQ,1,club,89da248d4eeb25d7e112,Duhok (Duhok),No verified asset
+IRQ,1,club,84b3839b1156ef812d29,Kahrabaa (Baghdad),No verified asset
+IRQ,1,club,9fdb63c6c60fad8aacb3,Mosul,No verified asset
+IRQ,1,club,57c51699fbecf66e3ba4,Nafit Maysan (Amara),No verified asset
+IRQ,1,club,28a7ae40b128af9f2e0f,Newroz SC (Sulimaniya),No verified asset
+IRQ,1,club,8b566566f23e7264c4b5,Zakho (Zakho),No verified asset
+IRQ,1/2,club,7c45a4fe7e4341076d19,Al-Jolan,No verified asset
+IRQ,1/2,club,70899f82b70d9e0387bd,Al-Najaf (Najaf),No verified asset
+IRQ,1/2,club,139815884ec27a240783,Al-Qasim (Al-Qasim),No verified asset
+IRQ,1/2,club,c6ddb0987721fff63855,Ghaz Al-Shamal,No verified asset
+IRQ,1/2,club,59fb2d5167bf10f1abdc,Karbala,No verified asset
+IRQ,1/2,club,83e0902c94bcc79f1768,Nadi Baghdad Al-Riyadhi,No verified asset
+IRQ,2,club,7496bcaf4c323b8ef05b,Al-Etisalat,No verified asset
+IRQ,2,club,c32b06babb3cf70c6867,Al-Fahad,No verified asset
+IRQ,2,club,7b48d6cbae198e85adde,Al-Hashd Al-Shaabi,No verified asset
+IRQ,2,club,d8b657192cf4ab594422,Al-Hudood,No verified asset
+IRQ,2,club,7d02513989ae56ae62cc,Al-Hussein,No verified asset
+IRQ,2,club,482944e830ff877314d7,Al-Jaish,No verified asset
+IRQ,2,club,23bc28d170a0c6773649,Al-Kadhimiya,No verified asset
+IRQ,2,club,d7c3d594f15b97b62479,Al-Nasiriya,No verified asset
+IRQ,2,club,c6fb5ef35c21bf2f35a2,Al-Ramadi,No verified asset
+IRQ,2,club,9fdab4493fe55df5e711,Masafi Al-Junoob,No verified asset
+IRQ,2,club,41a26d7553be38bba7e6,Masafi Al-Wasat,No verified asset
+IRQ,2,club,f1474ef33666aff82c3c,Maysan,No verified asset
+IRQ,2,club,e8e183735f06c84ddec8,Naft Al-Basra,No verified asset
+IRQ,2,club,14c02b822dd2766a3377,Naft Al-Wasat,No verified asset
+IRQ,2,club,14400d81e5793f10e895,Peshmerga Sulaymaniya,No verified asset
+IRQ,2/3,club,ea8c8b1cb8b2229722bf,Afak,No verified asset
+IRQ,2/3,club,0daf229b90f207ce682a,Al-Bahri,No verified asset
+IRQ,2/3,club,b8125213e56658bcd4a9,الشطرة,No verified asset
+IRQ,2/3,club,0a30653353f74301e9db,مصافي الشمال,No verified asset
+IRQ,3,club,14cd091e04dfd1d38743,آليات الشرطة,No verified asset
+IRQ,3,club,030282729d9674c185df,اكد,No verified asset
+IRQ,3,club,e367a50656d656775660,الأمواج الموصلي,No verified asset
+IRQ,3,club,eb8ad6fe2814c86057e5,التاجي,No verified asset
+IRQ,3,club,54a76b8dd3f771067fea,الحويجة,No verified asset
+IRQ,3,club,d4ed159bbc82e58de99b,السماوة,No verified asset
+IRQ,3,club,86ab6fdb867b2333e194,الشرقاط,No verified asset
+IRQ,3,club,6a1b85415d0eca5e426f,الصادق,No verified asset
+IRQ,3,club,8d09a79483a954663aa3,الصليخ,No verified asset
+IRQ,3,club,86b187b19d4fc48209f3,الصناعات الحربية,No verified asset
+IRQ,3,club,06b9acaf3d3bdc1bbed7,الصناعات الكهربائية,No verified asset
+IRQ,3,club,cce0664287286d3e0672,الصناعة,No verified asset
+IRQ,3,club,e900100690b111d1bd79,الصوفية,No verified asset
+IRQ,3,club,af9783706fe64da713f3,العلم,No verified asset
+IRQ,3,club,58f20452e57d0146bf37,الفرات,No verified asset
+IRQ,3,club,6991dd63fe5a4bd9ab99,الفلوجة,No verified asset
+IRQ,3,club,9ead3400853ac5a340ce,القرنة,No verified asset
+IRQ,3,club,191abbd393d536782568,الكوفة,No verified asset
+IRQ,3,club,f25151f56552ccf4c587,الموارد المائية,No verified asset
+IRQ,3,club,0b73f4665226a950d9d6,بلدية الموصل,No verified asset
+IRQ,3,club,dd0250631f504ec064bb,سامراء,No verified asset
+IRQ,,cup,IRQ.Cup,Iraq FA Cup,No verified asset
+IRQ,1,division,irq_t1,Stars League,former league mark
+IRQ,2,division,irq_t2,Premier Division,No verified asset
+IRQ,3,division,irq_t3,First Division,No verified asset
+IRQ,,superCup,IRQ.Supercup,Iraqi Super Cup,No verified asset
+JOR,1,club,9bcb19119618956c40d8,Al Hussein,No verified asset
+JOR,1,club,0a418515480018008e4c,Al Wehdat,No verified asset
+JOR,1,club,b086940afd0e5c61454f,Al-Buq'aa,No verified asset
+JOR,1,club,e32b4f386fa00946f57c,Al-Faysali,No verified asset
+JOR,1,club,33462a6f14f527b4174f,Al-Jazeera,No verified asset
+JOR,1,club,db995a62d7551a988a91,Al-Ramtha,No verified asset
+JOR,1,club,96385986813e304f39f2,Al-Salt,No verified asset
+JOR,1,club,88f9ec15e888ab9724c1,Shabab Al-Ordon Al-Qadisiya,No verified asset
+JOR,1/2,club,34619497f346e575b345,Al Arabi SC,No verified asset
+JOR,1/2,club,773779c39f90f5e99a15,Al-Ahli,No verified asset
+JOR,1/2,club,78a73f7c6d9c4801a39d,Dogra SC,Profile held pending identity or availability check
+JOR,1/2,club,3c4131060d44687ac6aa,Sama Al-Sarhan,No verified asset
+JOR,2,club,dabb024e3c74f76bf339,Al Hashemiyah SCSC,No verified asset
+JOR,2,club,410e2c6f99ba15fd15f2,Al Ittihad Al Ramtha SC,No verified asset
+JOR,2,club,9f35069f7efc1967f855,Al Sareeh SC,No verified asset
+JOR,2,club,65e6ce77fee39fb3351d,Al Turra SC,No verified asset
+JOR,2,club,17d4100dc49d02fff0de,Al Yarmouk SC,No verified asset
+JOR,2,club,f82d07e48352a96b5574,Amman FC,No verified asset
+JOR,2,club,47b32ed2352c1d9001d5,Hay Al Amir Hasan Club,No verified asset
+JOR,2,club,14d2ba35a58ca2e758a2,Jerash Club,Profile held pending identity or availability check
+JOR,2,club,8f98411ebbd7abca90f4,Kufrsoum SC,No verified asset
+JOR,2,club,849cc9261c138578ae8f,Ma'an SC,No verified asset
+JOR,2,club,3f9ba825191efdafb4ec,Mgaear Al Sarhan SC,No verified asset
+JOR,2,club,648b7fa03c7bef8782cb,Sahl Horan SC,No verified asset
+JOR,2,club,5e1e910a7acc9caf99ef,Samma SC,No verified asset
+JOR,2,club,335e26f1d0cbcef1972c,Shabab Al Aqabah SC,No verified asset
+JOR,,cup,JOR.Cup,Jordan FA Cup,No verified asset
+JOR,1,division,jor_t1,Pro League,No verified asset
+JOR,2,division,jor_t2,First Division,No verified asset
+JOR,,shield,JOR.Shield,Jordan FA Shield,No verified asset
+JOR,,superCup,JOR.Supercup,Jordan Super Cup,No verified asset
+KGZ,1,club,364943b7ef29e09b4046,Alay (Oş),No verified asset
+KGZ,1,club,90c837f7e526ea9b34e6,Asia (Talas),No verified asset
+KGZ,1,club,0792412e6eef79a2314a,AsiaGoal (Bişkek),No verified asset
+KGZ,1,club,cb88ec018ba1507376a9,Bars (Karakol),No verified asset
+KGZ,1,club,06f72f5546aae358c5f2,Bishkek City,No verified asset
+KGZ,1,club,7dc193f50a9adee5fba4,Dordoy (Bişkek),No verified asset
+KGZ,1,club,b121a9c807d5ae367b30,FC Abdysh-Ata,No verified asset
+KGZ,1,club,1a82ee52d189e9a6a661,FC Muras United,No verified asset
+KGZ,1,club,6e2f999b75901c8cb975,FC Özgön,No verified asset
+KGZ,1,club,6ac495e66cc3f4906c5a,KırgızAltın (Kara-Balta),No verified asset
+KGZ,1,club,037e1bc2a591c48a88c2,Neftçi (Koçkor-Ata),No verified asset
+KGZ,1,club,99863aa630085147bdf6,OşMU (Oş),No verified asset
+KGZ,1,club,121af25f0ad568a781b5,Talant (Beş-Küñgöy),No verified asset
+KGZ,1,club,b607fdafb0b1a5bad96c,İlbirs (Bişkek),No verified asset
+KGZ,1/2,club,5d5f41f4a59f768dc7b2,FC Toktogul,No verified asset
+KGZ,2,club,c6e5b812d1152bdbf58a,Ak Bars (Bişkek),No verified asset
+KGZ,2,club,13b46a60e67669886005,Anadolu (Bişkek),No verified asset
+KGZ,2,club,4992370d538986c69516,Champion (Bişkek),No verified asset
+KGZ,2,club,7e701782a749d6f8d159,Djo (Bişkek),No verified asset
+KGZ,2,club,0ac2c9b870f427f0eae4,FC Bazar-Korgon,No verified asset
+KGZ,2,club,9dc200bc9224f359e0de,FC Bosteri,No verified asset
+KGZ,2,club,adf949d10a24f9e8e877,FC Burana,No verified asset
+KGZ,2,club,c24c91de6f64575f935c,FC Frunze,No verified asset
+KGZ,2,club,883514d4dafa6c61a945,FC Kayıñdı,No verified asset
+KGZ,2,club,a30ba8993f274098454b,FC Nookat,No verified asset
+KGZ,2,club,2a629ee2d7a9ee0e835b,FC Tepe-Korgon,No verified asset
+KGZ,2,club,1f359e9a31ae770d6026,Legend (Kök-Jañgak),No verified asset
+KGZ,2,club,02797d3d4f5800869a3f,Namıs-Guerrero (Bişkek),No verified asset
+KGZ,2,club,99c365b6a5882dff9eb2,Nur (Batken),No verified asset
+KGZ,2,club,feb2b0ccec327fab2acf,Semetey (Kızıl-Kıya),No verified asset
+KGZ,2,club,152976505a2303b7ee8b,Semetey (Talas),No verified asset
+KGZ,2,club,585d73b1f8197f8615fd,Turan (Batken),No verified asset
+KGZ,2,club,269be8adbcf6c4f6977d,Ümüt (Bişkek),No verified asset
+KGZ,2,club,536225d1f1d7821dd56b,Şaxtör (Taş-Kömür),No verified asset
+KGZ,2,club,f85969090692f44f1553,Атлет,No verified asset
+KGZ,2,club,68376a0d6387bdd957c6,Кара-Суу,No verified asset
+KGZ,2,club,0ff040a009410434cf94,Намыс,No verified asset
+KGZ,2,club,12387cc698834967ffa2,Сокулук,No verified asset
+KGZ,,cup,KGZ.Cup,Kyrgyz Cup,No verified asset
+KGZ,1,division,kgz_t1,Jogorku Liga,No verified asset
+KGZ,2,division,kgz_t2,First League,No verified asset
+KGZ,,superCup,KGZ.Supercup,Kyrgyz Super Cup,No verified asset
+KSA,1,club,c768be99c6d82490b50e,Al Ahli Saudi FC,No verified asset
+KSA,1,club,889bacbd91030c7c191b,Al Ettifaq FC,No verified asset
+KSA,1,club,bd7cd699a440407f47bf,Al Fayha,No verified asset
+KSA,1,club,1832fc1ad9c53356df9c,Al Ittihad Club,club and version unclear
+KSA,1,club,794c342ca7e25361b8bb,Al Khaleej,No verified asset
+KSA,1,club,103d5fc31e74d267e4e7,Al Kholood,No verified asset
+KSA,1,club,abad655774b6d824d812,Al Riyadh,No verified asset
+KSA,1,club,49b17cdb594da588cd6c,Al Shabab FC,No verified asset
+KSA,1,club,69f900d432b4e92bc1fa,Al Taawoun FC,No verified asset
+KSA,1,club,3cd2b03ab3f2eaf8016c,NEOM SC,No verified asset
+KSA,1/2,club,5cc16f087f2e9b566f92,Abha,No verified asset
+KSA,1/2,club,466ea7dee5aef10f88d6,Al Okhdood,No verified asset
+KSA,1/2,club,fa13deeb0e1c92c47b0a,Al-Faysali,No verified asset
+KSA,1/2,club,57e2aea3f6eab1dd4065,Damac FC,No verified asset
+KSA,2,club,d823c735ce90021d12d3,Al-Adala,No verified asset
+KSA,2,club,c3a35e292cbfda90e046,Al-Anwar,No verified asset
+KSA,2,club,949baeb6a8384c6bda1e,Al-Bukiryah,No verified asset
+KSA,2,club,8d0aaca9c9664d65a22f,Al-Jabalain,No verified asset
+KSA,2,club,5400cd1338e3c25ce800,Al-Jndal,No verified asset
+KSA,2,club,c932c0e10cc0c7cc62f7,Al-Ra'ed,No verified asset
+KSA,2,club,a7c94e2bcf4b2cf0f19a,Al-Ta'ee,No verified asset
+KSA,2,club,6fe08034b29f23235642,Al-Ula,No verified asset
+KSA,2,club,937f5e8ff99017036962,Al-Wahda,No verified asset
+KSA,2,club,ddbea21769659f8c0bf5,Al-Zlfe,No verified asset
+KSA,2,club,a356dbeede8d0cc3b1ac,Jeddah,No verified asset
+KSA,2/3,club,5d1ca8fa3b1c090aada9,Al Jeel Saudi Club,No verified asset
+KSA,2/3,club,13015062f3c99c837bb9,Al Saqer Saudi Club,No verified asset
+KSA,2/3,club,0a4524fb224b1c93f80d,Al-Arabi,No verified asset
+KSA,2/3,club,e9e68a3abb0e75b63d04,Al-Batin,No verified asset
+KSA,2/3,club,d67063eb07fb23ed13ed,Al-Jubail,No verified asset
+KSA,2/3,club,36f42ca9e23a2e08204c,Hajer Saudi Club,No verified asset
+KSA,3,club,a9467fb62e0bf5ba5b08,Afif SC,No verified asset
+KSA,3,club,016a503ed4259b762348,Al Ain Saudi Club,No verified asset
+KSA,3,club,933edde0fc2ac1255766,Al Entsar Saudi Club,No verified asset
+KSA,3,club,ddddcf0189a3c5248e9b,Al Gottah Saudi Club,No verified asset
+KSA,3,club,10b95220739e39e46f74,Al Kawkab Saudi Club,No verified asset
+KSA,3,club,c6afbbb60fc77973d254,Al Leewa Saudi Club,No verified asset
+KSA,3,club,ac4330a5be299c4bba8c,Al Nairiyah SC,No verified asset
+KSA,3,club,54902136dac0a0b15a5b,Al Nujoom Saudi Club,No verified asset
+KSA,3,club,9514253b23fb8e69f889,Al Qalah Saudi Club,No verified asset
+KSA,3,club,18a61aa4bbea7a9ede4d,Al Qous SC,No verified asset
+KSA,3,club,b66c2ce6ba380a0e082e,Al Rawdah SC,No verified asset
+KSA,3,club,cc4597a49f2e2688271f,Al Rayyan Saudi Club,No verified asset
+KSA,3,club,9ebef111692a4478dc7f,Al Safa Saudi Club,No verified asset
+KSA,3,club,4e82e76565bf9b47ee20,Al Sahel SC,No verified asset
+KSA,3,club,0a31f15336fbb0d8eb51,Al Sharq Saudi Club,No verified asset
+KSA,3,club,ed4ab492aa58d5a466e7,Al Shoalah Saudi Club,No verified asset
+KSA,3,club,7f40bc34da751932cae0,Al Taraji Saudi Club,No verified asset
+KSA,3,club,9a0e8aaf358afa0b6e3e,Al Washim Saudi Club,No verified asset
+KSA,3,club,61eb0858ae6d47cb1f08,Arar Saudi Club,No verified asset
+KSA,3,club,757884f156ee707bc636,Hetten Saudi Club,No verified asset
+KSA,3,club,6ecd835a0c9e93f9dbf1,Jerash Saudi Club,No verified asset
+KSA,3,club,5866506ab79400f02ce4,Jubbah Saudi Club,No verified asset
+KSA,3,club,efbe78699f6b67db8046,Mudhar Saudi Club,No verified asset
+KSA,3,club,00da6bdb9f3ceddf22ba,Najran SC,No verified asset
+KSA,3,club,c032a1145bc66c2688d9,Wej Saudi Club,uploader authority unconfirmed
+KSA,3/4,club,9e200c9d193972460cc5,Al Hada,No verified asset
+KSA,3/4,club,647d1c9a6f03795fbf9c,Al Qwarah,No verified asset
+KSA,3/4,club,504115c67f1c868d3864,Al Sadd Saudi Club,No verified asset
+KSA,3/4,club,720f8076bd5a05fd9acf,Baish,No verified asset
+KSA,3/4,club,fbd235ae68c340bd37eb,Bisha Saudi Club,No verified asset
+KSA,3/4,club,a87bdd48252d45305d06,Ohod Saudi Club,No verified asset
+KSA,3/4,club,319fa071d40d05c27dad,Qilwah,No verified asset
+KSA,3/4,club,a8bfb9957de4d687179e,Taweek Saudi Club,No verified asset
+KSA,4,club,f16013caf23041ec98d6,ALFADHAL,No verified asset
+KSA,4,club,94785c2f404fbc221179,Al Almin,No verified asset
+KSA,4,club,5ab916fe793f64ba391e,Al Asyah,No verified asset
+KSA,4,club,73b958b6497ccdad167a,Al Bteen,No verified asset
+KSA,4,club,41ededb53d4dd0acc614,Al Dahab,No verified asset
+KSA,4,club,de7a7e566777af8e4376,Al Deraa,No verified asset
+KSA,4,club,ac7169ace5b77e314e89,Al Eeteemad,No verified asset
+KSA,4,club,69122c8c93422662efc4,Al Fao,No verified asset
+KSA,4,club,23c437b85cbfecba5445,Al Gzwh,No verified asset
+KSA,4,club,e53828d33f789fded253,Al Helaliah,No verified asset
+KSA,4,club,14bcfff0cb624d5a6a25,Al Huora,No verified asset
+KSA,4,club,b8e31f13b235ca17bcfe,Al Khaldi,No verified asset
+KSA,4,club,5a715fbf4e8f33f4df8d,Al Mahmal,No verified asset
+KSA,4,club,1411c0c1cdd0afce8f5a,Al Majd SC,No verified asset
+KSA,4,club,146c1bccabe3dcf23d2a,Al Maseef,No verified asset
+KSA,4,club,45bec23f750b5e108c4c,Al Muzahmieh,No verified asset
+KSA,4,club,f7609cc96292b5ff461c,Al Nahdah,No verified asset
+KSA,4,club,6c2a6546385f7dcde82d,Al Nakhal,No verified asset
+KSA,4,club,fc5960a3bc3965b0ab15,Al Noor,No verified asset
+KSA,4,club,7ad8cef7886aa44e084f,Al Omran,No verified asset
+KSA,4,club,09ec18b0b2aada8c480a,Al Oyon Saudi Club,No verified asset
+KSA,4,club,b03d1b830feab7c613c6,Al Qaisumah,No verified asset
+KSA,4,club,29b9aa16760958d5dd40,Al Qarah,No verified asset
+KSA,4,club,761961b526ed8ed24ca1,Al Salam Saudi Club,No verified asset
+KSA,4,club,aadff0805c2bce5a4737,Al Selmeyyah,No verified asset
+KSA,4,club,17c1f1f347ffdafcba24,Al Taqadum,No verified asset
+KSA,4,club,c5040db0688ee63de5ad,Al Tohami,No verified asset
+KSA,4,club,c1df8a5ed4b27944e1de,Al Watan Club,Profile held pending identity or availability check
+KSA,4,club,b3b70e373423de4eac31,Al Watani,No verified asset
+KSA,4,club,41927a40112ec579fadb,Al Yarmouk,No verified asset
+KSA,4,club,06d223bd681ad2b085c6,BLUE STAR,No verified asset
+KSA,4,club,aa6abd9bc3d32dc7ce4e,Haql,No verified asset
+KSA,4,club,d8899a3f9a0bd619574e,Huraymila,No verified asset
+KSA,4,club,42a93a52f839247da467,Muhayil,No verified asset
+KSA,4,club,eb1a956a9ef739012176,Munief,No verified asset
+KSA,4,club,3e67fd8a441004d938b7,Qariah Olya,No verified asset
+KSA,4,club,f9bd329dbc9d585504c2,Radwa,No verified asset
+KSA,4,club,b1450bb415cebfefc054,Sajir,No verified asset
+KSA,4,club,63c26f88dddab707af20,Sharurah,No verified asset
+KSA,,cup,KSA.Cup,King's Cup,No verified asset
+KSA,3,division,ksa_t3,Second Division,No verified asset
+KSA,4,division,ksa_t4,Third Division,No verified asset
+KSA,,superCup,KSA.Supercup,Saudi Super Cup,No verified asset
+KUW,1,club,4f179e9a1e1cfaefa8be,Al Arabi SC,No verified asset
+KUW,1,club,dc8e710643bc6e418fcb,Al-Nasr,No verified asset
+KUW,1,club,db70a0ca88b5e691e09d,Al-Qadisiya,No verified asset
+KUW,1,club,04f2fabed2712da828a7,Al-Shabab,No verified asset
+KUW,1,club,e313a7bbf38a58a6e05a,Al-Tadamon,No verified asset
+KUW,1,club,c0fa93e437f8fd794d34,Fehayheel,No verified asset
+KUW,1,club,5d6e335cee5e13e89ad5,Jahra,No verified asset
+KUW,1,club,b8523a5eebed2a46402b,Kazma,No verified asset
+KUW,1,club,c2f5bf43376ea716ab9b,Kuwait SC,No verified asset
+KUW,1,club,21c7abc57953a8f50939,Salmiya,No verified asset
+KUW,1/2,club,2a394bc431f10e516e34,Al-Sahel,No verified asset
+KUW,1/2,club,333addae919451c23bbb,Sulaibikhat,No verified asset
+KUW,2,club,9b9b34756fb37bbf73db,Al-Jazeera,No verified asset
+KUW,2,club,b8d5a6952b5c4934b1c8,Al-Shamiya,No verified asset
+KUW,2,club,e67ccbd26794f191eb49,Burgan,No verified asset
+KUW,2,club,eb58f7662dc562783938,Ittihad Al-Shorta,No verified asset
+KUW,2,club,f324c19d84ad813200f9,Khaitan,No verified asset
+KUW,2,club,0a895459873ae6a51f18,Sporty,No verified asset
+KUW,2,club,f7921a01802f1f682bcd,Yarmouk,No verified asset
+KUW,,cup,KUW.CrownPrinceCup,Crown Prince Cup,No verified asset
+KUW,,cup,KUW.Cup,Emir Cup,No verified asset
+KUW,1,division,kuw_t1,Premier League,No verified asset
+KUW,2,division,kuw_t2,Division One,No verified asset
+KUW,,superCup,KUW.Supercup,Kuwait Super Cup,No verified asset
+LBN,1,club,bce9a253404876ab4514,Al Ansar FC,No verified asset
+LBN,1,club,b04959dbe9fe045163d2,Al-Ahed,blank rendition rejected
+LBN,1,club,1bfcb1f98abef3516590,Al-Hikma,No verified asset
+LBN,1,club,baaf491ba21d54917203,Al-Mabarra,No verified asset
+LBN,1,club,bf9059c937516ff49f56,Al-Nijmeh,No verified asset
+LBN,1,club,765af568ecd2e66643a9,Al-Tadamon Tyre,No verified asset
+LBN,1,club,7c95ed4ba8070ba29d1e,Jwaya SC,No verified asset
+LBN,1,club,fa16eecb422f32fdffbc,Riyadi Al-Abbassieh,No verified asset
+LBN,1,club,fa98ef25dc37bd5fcfc3,Safa SC,No verified asset
+LBN,1,club,4263f60a0fa99bf6898d,Shabab Al-Sahel,No verified asset
+LBN,1/2,club,1072def5b819278ab19e,Al Akhaa Al Ahli SC Aley,No verified asset
+LBN,1/2,club,a72f11f4e725a1391387,Al-Bourj,No verified asset
+LBN,1/2,club,1c64157523566495ea3b,Chabab SC Ghazieh,No verified asset
+LBN,1/2,club,4919262732e995154dba,Racing Beirut,No verified asset
+LBN,1/2,club,c70ab8e3f54bb6d8df4c,Tripoli SC,No verified asset
+LBN,2,club,2c2870890e31ee889ad6,Al Ahli SC Nabaṭīya,No verified asset
+LBN,2,club,5bd9905d3a4e869ef0db,Al Ijtimaii SC,No verified asset
+LBN,2,club,ec83e686643143854661,Al Irshad SC Chhim,No verified asset
+LBN,2,club,36aa70d76052b0f6f0b7,Al Ittihad SC Haret Al Naameh,No verified asset
+LBN,2,club,35e4fa3b6eec0f2cc27b,Al Okhwa Al Kharayeb Club,No verified asset
+LBN,2,club,faf82f55e095381d1181,Al Rissala SC Toura,No verified asset
+LBN,2,club,5ea0fac826dc5f3e8afb,Al-Ghad Al-Afdal Club,No verified asset
+LBN,2,club,d503230e474186cbe118,BFA Sporting,No verified asset
+LBN,2,club,65ac7f6c50b8dcb32c9a,Hilal Al Nasr Club,No verified asset
+LBN,2,club,534985f02c74dfcc7090,Liwa Saida,No verified asset
+LBN,2,club,374e81f9ad1ae10e8f65,Salam SC Zgharta,No verified asset
+LBN,2,club,f68205fb7dcc5fcda6de,Tajamo' Shabab Baalbek SC,No verified asset
+LBN,,cup,LBN.ChallengeCup,Lebanese Challenge Cup,No verified asset
+LBN,,cup,LBN.EliteCup,Lebanese Elite Cup,No verified asset
+LBN,,cup,LBN.Cup,Lebanese FA Cup,No verified asset
+LBN,1,division,lbn_t1,Premier League,No verified asset
+LBN,2,division,lbn_t2,Second Division,No verified asset
+LBN,,superCup,LBN.Supercup,Lebanese Super Cup,No verified asset
+OMA,1,club,f3b9815f44e589a4ea0b,Al Seeb Club,No verified asset
+OMA,1,club,da092ded61640b480cdc,Al Shabab Club,No verified asset
+OMA,1,club,b263711d3b71f49ee91e,Al-Khabourah,No verified asset
+OMA,1,club,15470b0798204f9c0987,Al-Nahda,No verified asset
+OMA,1,club,4165970eda380b868822,Al-Nasr,No verified asset
+OMA,1,club,279f4090a3a63111ec19,Al-Rustaq,No verified asset
+OMA,1,club,d77d806855877c11dabb,Bahla,No verified asset
+OMA,1,club,6dec4453d3ae23d69925,Dhofar,No verified asset
+OMA,1,club,25d8a506b3e535009958,Ibri,No verified asset
+OMA,1,club,cc7ab15274bfeebb9674,Oman,No verified asset
+OMA,1,club,47bfd2b6e0de5ef196a0,Saham,No verified asset
+OMA,1,club,cf73690d66d3355afc1c,Samail,No verified asset
+OMA,1,club,ab4af5ad4dc51b41878f,Sohar,No verified asset
+OMA,1,club,e8eff0065fe371ff34ff,Sur,No verified asset
+OMA,1/2,club,333bb1eaca76546cb0d5,Al Musannah SC,No verified asset
+OMA,1/2,club,5f43cd54c724bd4a73d3,Fanja SC,No verified asset
+OMA,2,club,a8ffaf986ec85dc00fac,Al Bidiyah SCC,No verified asset
+OMA,2,club,94b6f184182be8d285a2,Al Oruba SC,No verified asset
+OMA,2,club,a2e0c960d4806d35e5df,Al Suwaiq SC,No verified asset
+OMA,2,club,87ae80a652269a5b38b1,Al Tali'aa SC,No verified asset
+OMA,2,club,2b577704f580e506706d,Al Wahda SC,No verified asset
+OMA,2,club,14754e9bd695bd1bb022,Jaalan SC,No verified asset
+OMA,2,club,4efc2a9a7e6121189982,Majees SC,No verified asset
+OMA,2,club,2b5c49148ef592e52f1b,Mudhaibi Club,No verified asset
+OMA,2,club,5b7616588ba8769b712a,Muscat SC,No verified asset
+OMA,2,club,41481861faaaec7f5679,Nizwa Club,No verified asset
+OMA,2,club,db0549bba517ffc8b3cf,Salalah SC,No verified asset
+OMA,,cup,OMA.Cup,Sultan Qaboos Cup,No verified asset
+OMA,1,division,oma_t1,Professional League,No verified asset
+OMA,2,division,oma_t2,First Division,No verified asset
+OMA,,league_cup,OMA.LeagueCup,Oman League Cup,No verified asset
+OMA,,superCup,OMA.Supercup,Oman Super Cup,No verified asset
+QAT,1,club,b15fc738af9a7c035798,Al Ahli SC,No verified asset
+QAT,1,club,75f9cf729cfeecac5e8c,Al Duhail SC,No verified asset
+QAT,1,club,1dff508c6c61e934a641,Al Gharafa SC,No verified asset
+QAT,1,club,8eceed5d5f97da590ffd,Al Sadd SC,download unavailable
+QAT,1,club,4460905135757eaddedf,Al Shamal SC,No verified asset
+QAT,1,club,8ca140df81d8037e3a85,Al-Arabi,No verified asset
+QAT,1,club,42dd7f6aef80446f4d70,Al-Rayyan,No verified asset
+QAT,1,club,929a99ab14fde0157954,Al-Siliya,No verified asset
+QAT,1,club,d1034b8e49e5bc039f65,Al-Wakra,No verified asset
+QAT,1,club,9331c7736ecf88806eb2,Shahaniya,No verified asset
+QAT,1/2,club,889cfb17f90192da7c72,Lusail City,No verified asset
+QAT,1/2,club,a317513b329c66963054,Umm Salal,No verified asset
+QAT,2,club,048da8131c6dee51edff,Al Shamal Future,No verified asset
+QAT,2,club,a2246aadd3a021657b1c,Al-Bidda,No verified asset
+QAT,2,club,4ebed3ae593eb8a487a3,Al-Khritiyat,No verified asset
+QAT,2,club,142b50ae7dfed3feb14d,Al-Waab,No verified asset
+QAT,2,club,0686221b791722ba6070,Etihad Al Gharafa,No verified asset
+QAT,2,club,f2e482584d80eacd935e,Khor,No verified asset
+QAT,2,club,bb6a153d6f8e45c857b9,Maitheer,No verified asset
+QAT,2,club,c856f49c40e6d7faa316,Markheya,No verified asset
+QAT,2,club,edbeca516bd292b8ab13,Mseimeer,No verified asset
+QAT,2,club,9d5b3b9e9f554225f1cc,NextGen (Al Rayyan),No verified asset
+QAT,,cup,QAT.Cup,Amir Cup,No verified asset
+QAT,,cup,QAT.QatarCup,Qatar Cup,No verified asset
+QAT,2,division,qat_qsl2,QSL 2,No verified asset
+QAT,2,division,qat_t2,Second Division,No verified asset
+QAT,,league_cup,QAT.LeagueCup,QSL Cup,No verified asset
+QAT,,superCup,QAT.Supercup,Sheikh Jassim Cup,No verified asset
+SYR,1,club,1e23848b14eeced82df6,Al-Ahli (Damascus),No verified asset
+SYR,1,club,40289ed6f3696e8a274d,Al-Foutoua,No verified asset
+SYR,1,club,4bc404ced5dacd3f78ff,Al-Ittihad,uploader authority unconfirmed
+SYR,1,club,be55f8734f28de091ac5,Al-Jaish,No verified asset
+SYR,1,club,ce1835c8ad1d6d579cef,Al-Karama,No verified asset
+SYR,1,club,e75d3969dc638d1031a8,Al-Shorta,uploader authority unconfirmed
+SYR,1,club,9fc24de0bf3939c573db,Al-Taliya,No verified asset
+SYR,1,club,f8ef45202a1be033d798,Al-Wahda,uploader authority unconfirmed
+SYR,1,club,065aaa0940f9f03f8002,Homs Al-Fidaa,No verified asset
+SYR,1,club,84fc4e22b88a45ddee6b,Horriya,No verified asset
+SYR,1,club,59f1ad191f451a084292,Hottin,No verified asset
+SYR,1,club,05dd6e0da5bb3fe76c0d,Teshrin,No verified asset
+SYR,1/2,club,4c1c4101912c0de25cb8,Al-Shoulah,No verified asset
+SYR,1/2,club,d58f618e3863c578f624,Jabala,No verified asset
+SYR,1/2,club,d69caf43f8302d6502e3,Khan Shaykhun,No verified asset
+SYR,1/2,club,87a18ac2dc0b60e29da6,Umayya,No verified asset
+SYR,1/2,club,52e8590e0789adf7509e,النواعير,No verified asset
+SYR,1/2,club,2cfded6d0bcbf0cfd26b,الهلال الحسكة,No verified asset
+SYR,2,club,5d27590b38dcba583f11,أبو حردوب,No verified asset
+SYR,2,club,c655c38c92a62604e023,أهلي الميادين,No verified asset
+SYR,2,club,ff6b1045b5811348d6fd,التل,No verified asset
+SYR,2,club,299c4a1c064f750e34c3,الجهاد,No verified asset
+SYR,2,club,dbfc6d141d1716ca5d20,الحرجلة,No verified asset
+SYR,2,club,e41326a9fee34c89abf7,الرواد,No verified asset
+SYR,2,club,8d8a58b887dff264c347,الساحل,No verified asset
+SYR,2,club,c2380d51f909acd2f3de,السلمية,No verified asset
+SYR,2,club,7394c1133e30001f96ad,الشباب,No verified asset
+SYR,2,club,be971b7a4efabc40b478,العاصي,No verified asset
+SYR,2,club,39d338bfd47594027bbe,الكسوة,No verified asset
+SYR,2,club,d9b7bdfaac48b5414c6a,المحافظة,No verified asset
+SYR,2,club,7d7739c99d86f2b2368f,النبك,No verified asset
+SYR,2,club,5827cafdf4e9fc768570,النصر,No verified asset
+SYR,2,club,e27427d3b5b0efdbea70,النضال,No verified asset
+SYR,2,club,a2af6144db55b7bace62,النيرب,No verified asset
+SYR,2,club,6f523a5921559d2d0572,الهيجانة,No verified asset
+SYR,2,club,13bb1c97fd5757cf1c29,اليقظة,No verified asset
+SYR,2,club,ad7deba1fb3f83be69b0,بنش,No verified asset
+SYR,2,club,60164e0b66457ee8fde7,تفتناز,No verified asset
+SYR,2,club,8d6e31f72cf067bd778c,جاسم,No verified asset
+SYR,2,club,f20991b4b7492c63b069,جبل الزاوية,No verified asset
+SYR,2,club,864e5f6e2e51f7dd06ad,جيش حلب,No verified asset
+SYR,2,club,e4e04c87007f1423702e,خالد بن الوليد,No verified asset
+SYR,2,club,523aa44da358c774638f,خطاب,No verified asset
+SYR,2,club,98c66867f06b7a6366fe,دوما,No verified asset
+SYR,2,club,a95815769195428430d9,سراقب,No verified asset
+SYR,2,club,6bfcbdb4b73bea220b84,شرطة حلب,No verified asset
+SYR,2,club,97ea9c360e11ae40a64e,شرطة حماة,No verified asset
+SYR,2,club,ee1642f15eedd95fceef,شرطة دير الزور,No verified asset
+SYR,2,club,9d3eeb770c34a58e0eab,شرطة طرطوس,No verified asset
+SYR,2,club,4af5d3191b4a8bf5a3a8,صبيخان,No verified asset
+SYR,2,club,c603db752a9f0d3a2bd0,صقور الفرات,No verified asset
+SYR,2,club,ac65184ce84540e2b82a,عفرين,No verified asset
+SYR,2,club,5a39cc1c149363957ff8,عمال حماة,No verified asset
+SYR,2,club,1e655aa3138fe7b5ac16,عندان,No verified asset
+SYR,2,club,19b98611a956cd505785,معضمية الشام,No verified asset
+SYR,2,club,eb5d8784c301af854d3d,مورك,No verified asset
+SYR,,cup,SYR.Cup,Syrian Cup,No verified asset
+SYR,1,division,syr_t1,Premier League,No verified asset
+SYR,2,division,syr_t2,First Division,No verified asset
+SYR,,superCup,SYR.Supercup,Syrian Super Cup,No verified asset
+TJK,1,club,cdf9002bd82357c7fe04,Barqchī (Hisor),No verified asset
+TJK,1,club,43d60bc712fc3f03e808,Esxata (Xujand),No verified asset
+TJK,1,club,1686eb8f53deb085e2f4,FC Istaravshan,No verified asset
+TJK,1,club,d94248f2b985748d9be0,FC Istiklol,No verified asset
+TJK,1,club,e485cb3e7f631b3d6680,FC Regar-TadAZ,No verified asset
+TJK,1,club,1269309e16aec10d49c3,FC Xujand,No verified asset
+TJK,1,club,63d2b6db275c906a6065,Hosilot (Farxor),No verified asset
+TJK,1,club,d74c2930108bbf709995,KMVA (Dushanbe),No verified asset
+TJK,1,club,306581608802ed50079f,Ravshan (Kūlob),No verified asset
+TJK,1,club,63250266e1ed9d25f27b,Vaxsh (Boxtar),No verified asset
+TJK,1/2,club,7041be868668ed2adfda,FC Hulbuk,No verified asset
+TJK,1/2,club,313cf66814261971e594,Panjsher (Balx),No verified asset
+TJK,1/2,club,5f5eb056df17e10a3bed,Parvoz (Bobojon Ghafurov),No verified asset
+TJK,1/2,club,a983b5aa75f8f2ca19ca,Sardor (Tursunzoda),No verified asset
+TJK,2,club,7dd90e5239f7e88e36f4,FC Dushanbe,No verified asset
+TJK,2,club,e2a081114d4b37da64dc,FC Isfara,No verified asset
+TJK,2,club,a33b83fa0a894affb799,FC Mastchoh,No verified asset
+TJK,2,club,e1cea721cb5f4e7fd8cb,FC Norak,No verified asset
+TJK,2,club,0af011aeae078f3cb7dd,FC Rangon,No verified asset
+TJK,2,club,2f5401065d66039d0442,Jilikul (Dūstī),No verified asset
+TJK,2,club,890039d9131453458a92,Mohir (Yovon),No verified asset
+TJK,2,club,3ae9ad43ff16a2f1433a,Raxsh (Hulbuk),No verified asset
+TJK,2,club,83060dbdaf1346cc3b51,Sarazm (Panjakent),No verified asset
+TJK,2,club,650db67e484c28651543,Sarhadchī (Maskav),No verified asset
+TJK,2,club,c179105b16a262fb63d8,Saroykamar (Panj),No verified asset
+TJK,2,club,54ea8618804c20d3532a,Shodmon (Hisor),No verified asset
+TJK,2,club,09b9698d7965e0013a67,Shohmansur (Dushanbe),No verified asset
+TJK,2,club,d5661673e21321ecb524,Somon (Danghara),No verified asset
+TJK,2,club,8460e54284ff66a4d677,Vahdat,No verified asset
+TJK,,cup,TJK.Cup,Tajik Cup,No verified asset
+TJK,1,division,tjk_t1,Higher League,No verified asset
+TJK,2,division,tjk_t2,First League,No verified asset
+TJK,,superCup,TJK.Supercup,Tajik Super Cup,No verified asset
+TKM,1,club,0386c0bf0e60f58c2fb2,Ahal FC,No verified asset
+TKM,1,club,ca12aa133e89babaed35,Altyn Asyr FC,No verified asset
+TKM,1,club,86c2bd1d4213bec349ca,FC Arkadag,No verified asset
+TKM,1,club,9f793a0a31c890dd3e1e,FC Aşgabat,No verified asset
+TKM,1,club,ff5f08f7eb3fcc680a88,Köpetdag (Aşgabat),No verified asset
+TKM,1,club,cb15e853f8beabf35e96,Merw (Mary),No verified asset
+TKM,1,club,589888af06b98e690c14,Nebitçi (Balkanabat),No verified asset
+TKM,1,club,e878364a651e5f0cb7ab,Şagadam (Türkmenbaşy),No verified asset
+TKM,2,club,0f45c4bd107eb72faaac,Altyn Täç,No verified asset
+TKM,2,club,6e5a4af6b5976e96cc76,Altyn ýyldyz,No verified asset
+TKM,2,club,d527b2c4b29c26532b68,Amyderýa,No verified asset
+TKM,2,club,cac3c978e75b3dbe94e6,Asudalyk,No verified asset
+TKM,2,club,e168e8649ae5c09f341d,Galkynyş,No verified asset
+TKM,2,club,8900a618c0f857bfd2c6,Garagum,No verified asset
+TKM,2,club,26add1542e76a073c9fc,Köpetdag (Ashgabat zone),No verified asset
+TKM,2,club,d4555418db84850ab020,Köpetdag (Lebap),No verified asset
+TKM,2,club,a80d5de5ebfad028e82d,Köpetdag-Ahal,No verified asset
+TKM,2,club,2e05fdb30045358eec79,Mary,No verified asset
+TKM,2,club,462d836cccf671a9bec3,Miras,No verified asset
+TKM,2,club,93c6095e0b79eadfbae4,Naýbaşy,No verified asset
+TKM,2,club,028258800c3c7235b596,Nesil,No verified asset
+TKM,2,club,88e37ac039439820afbc,Oguz,No verified asset
+TKM,2,club,11c61f450aeeb997c309,Oguzhan,No verified asset
+TKM,2,club,9fa88fdac623191a22e5,Wagon-Depo,No verified asset
+TKM,2,club,b13ebeb276409cd15916,Watan (Lebap),No verified asset
+TKM,2,club,16598daeef1871c7397c,Zehin,No verified asset
+TKM,,cup,TKM.FederationCup,TFF Cup,No verified asset
+TKM,,cup,TKM.Cup,Turkmenistan Cup,No verified asset
+TKM,1,division,tkm_t1,Ýokary Liga,2017 edition only
+TKM,2,division,tkm_t2,Birinji Liga,No verified asset
+TKM,,superCup,TKM.Supercup,Turkmenistan Super Cup,No verified asset
+UAE,1,club,a6ff265174a46ce68b90,Ajman,No verified asset
+UAE,1,club,a981726173595cc0bba5,Al Ain FC,uploader authority unconfirmed
+UAE,1,club,18259ad48f556b1ff69b,Al Wahda FC,No verified asset
+UAE,1,club,4ba16b8ae2698fa890e1,Al Wasl FC,No verified asset
+UAE,1,club,afd64ec82e2d69551b37,Al-Ittihad (Kalba),No verified asset
+UAE,1,club,9b935e9d66a05e3ade02,Al-Jazeera,No verified asset
+UAE,1,club,954004d5362e4c6b9bac,Al-Nasr (Dubai),uploader authority unconfirmed
+UAE,1,club,e40ca6c32efdf1170792,Bani Yas,No verified asset
+UAE,1,club,92f9c9c262b9314c3fa7,Dhafra,No verified asset
+UAE,1,club,781c394c9b3d36f77969,Khor Fakkan,No verified asset
+UAE,1,club,c56b9fabe3f660d477c5,Shabab Al Ahli,No verified asset
+UAE,1,club,bf9d547640075c0585c9,Sharjah FC,No verified asset
+UAE,1/2,club,62313095f663a2db0d7d,Al-Bataeh,No verified asset
+UAE,1/2,club,62c3bd29a2db34449f12,Dibba,No verified asset
+UAE,1/2,club,ea14e612a3be179a5ed5,Dubai United,No verified asset
+UAE,1/2,club,7e2b7518f60efd14e943,Hatta,No verified asset
+UAE,2,club,eb98b083686257c80089,Al-Arabi,No verified asset
+UAE,2,club,1797fa6f94b468dd9ff4,Al-Hamriyah,No verified asset
+UAE,2,club,3bd1159837f01c07ca8b,Al-Ittifaq,No verified asset
+UAE,2,club,e8664b6fb0581cfd23a6,Al-Jazira Al-Hamra,No verified asset
+UAE,2,club,3f0b4376f56eb41a942f,Al-Urooba,download unavailable
+UAE,2,club,b526aa9d5ae9994bf1a3,Dibba Al-Hisn,No verified asset
+UAE,2,club,962df962b0f0a9248da6,Emirates,No verified asset
+UAE,2,club,6592c80552a9a4121751,Fujeira,No verified asset
+UAE,2,club,038fcf242f1cdb2814c2,Gulf United,No verified asset
+UAE,2,club,13f4f1c7cc471b39e492,Thaid,No verified asset
+UAE,2/3,club,cdc84045bc43af29a055,365 FC,Profile held pending identity or availability check
+UAE,2/3,club,97879fbd56c7e2361162,Al-Majd,No verified asset
+UAE,2/3,club,6d15846694b691d1c2d6,Forte Virtus FC,No verified asset
+UAE,2/3,club,010f124f2c8aba8dd812,Masfut,No verified asset
+UAE,3,club,a20e3011f1fed1ca0de3,Al Fath FC,Profile held pending identity or availability check
+UAE,3,club,2591f5a8a39213d8601d,Al Ittihad FC,No verified asset
+UAE,3,club,c9917dcb785cb1ca09cf,Arabian Falcons FC,No verified asset
+UAE,3,club,d521597f2b982bd7ef8c,Forte Virtus FC B,No verified asset
+UAE,3,club,153fc3213f81918f80e9,Fursan Hispania FC,No verified asset
+UAE,3,club,6b6232a1600214828d11,Gulf United FC B,No verified asset
+UAE,3,club,21753e5887da4c8dd750,Legentus FC,No verified asset
+UAE,3,club,1873846955a47e86d160,Madenat FC,No verified asset
+UAE,3,club,b075e957980c6f4184f6,Modern Sport FC,No verified asset
+UAE,3,club,4bdbadf6ccfff0db5300,Nova Star SC,No verified asset
+UAE,3,club,91d6413075cac2cac422,Precision Football,No verified asset
+UAE,3,club,ea14ee10c620b0878358,Rimal Al Sahra SC,No verified asset
+UAE,3,club,17bfb823022d267fd1c5,Royal FC,No verified asset
+UAE,3,club,47900486cf9f3a09deb2,United FC B,No verified asset
+UAE,,cup,UAE.Cup,President's Cup,No verified asset
+UAE,1,division,uae_t1,Pro League,League organizer emblem only
+UAE,2,division,uae_t2,First Division,No verified asset
+UAE,3,division,uae_t3,Second Division,No verified asset
+UAE,,league_cup,UAE.LeagueCup,UAE League Cup,No verified asset
+UAE,,superCup,UAE.Supercup,UAE Super Cup,No verified asset
+UAFA,,regional,uafa_club,Arab Club Champions Cup,2018 wordmark only
+UZB,1,club,432f88bc7cc0eb93d871,Bunyodkor (Toshkent),No verified asset
+UZB,1,club,0df79aa45ed9196c8c14,Dinamo (Samarqand),No verified asset
+UZB,1,club,64578e1a317f2afc036c,FC Buxoro,No verified asset
+UZB,1,club,93c1e2d3021f9b152c70,FC Qo'qon-1912,No verified asset
+UZB,1,club,77f0de29ca5e79f31b22,Mash'al (Muborak),No verified asset
+UZB,1,club,e949e93245f990de2037,Navbahor (Namangan),No verified asset
+UZB,1,club,9ac8b4b22a9e47c667ff,OKMK (Olmaliq),No verified asset
+UZB,1,club,f69022403a8d14b410ee,PFC Andijon,No verified asset
+UZB,1,club,aef437e89eb8c571dd59,PFC Nasaf,No verified asset
+UZB,1,club,52a89cbae9ffd6f16e46,PFC Neftchi,No verified asset
+UZB,1,club,2ccd2987e711dadcd885,Pakhtakor,No verified asset
+UZB,1,club,01853d2bc03d0a5a9e47,Qizilqum (Navoiy),No verified asset
+UZB,1,club,26a7e86bf77b404452f6,So'g'diyona (Jizzax),No verified asset
+UZB,1,club,b7e28bcf349946c88de7,Surxon (Termiz),No verified asset
+UZB,1,club,de645d97d8ff52105bdb,Xorazm (Urganch),No verified asset
+UZB,1/2,club,a157a2d43923c55cb796,Lokomotiv (Toshkent),No verified asset
+UZB,1/2,club,c26c7d9ebe16a2e4d865,Sho'rtan (G'uzor),No verified asset
+UZB,2,club,5ba026c9589a022131b3,Aral (Nókis),No verified asset
+UZB,2,club,7df3c7b88a2843a6e6f1,FC G'azalkent,No verified asset
+UZB,2,club,df4e752d64446eb262d4,FC Yaypan,No verified asset
+UZB,2,club,8b02ed827864957c120c,FarDU (Farg'ona),No verified asset
+UZB,2,club,e922d3c07e483ac7bbd7,Metallurg (Bekobod),No verified asset
+UZB,2,club,8a62155f19ff262b0db1,Olimpik (Toshkent),No verified asset
+UZB,2,club,e6e85e22e784a50368c1,Olympic MobiUz (Toshkent),No verified asset
+UZB,2,club,12723496b3a34b94cd7b,QMU Jayxun (Nókis),No verified asset
+UZB,2,club,6327b2234ac7aa11f60a,Respublika FA (Yangibozor),No verified asset
+UZB,2,club,75b50d77faf60599beb6,TerDU (Termiz),No verified asset
+UZB,2/3,club,ccdf781f597d911e2ffe,BuxDU (Buxoro),No verified asset
+UZB,2/3,club,de3c27c9f2c3c9bc18f4,FC Kattaqo'rg'on,No verified asset
+UZB,2/3,club,a78cca414f97d61ae1d3,Lochin (Qarshi),No verified asset
+UZB,2/3,club,90423994ea3928d14ac0,Paxtakor Farm (Toshkent),No verified asset
+UZB,3,club,2701d1c0fe6c8483f0a7,Ahmedov FK (Toshkent),No verified asset
+UZB,3,club,4e3b149e5d7d7903028a,Andijon FA,No verified asset
+UZB,3,club,f2bad5c02bb5f31daabf,Azur (Samarqand),No verified asset
+UZB,3,club,568c582c20a9976705bf,Barkamol (Namangan),No verified asset
+UZB,3,club,a46c3e8912be7d5a891e,Bunyodkor Farm (Toshkent),No verified asset
+UZB,3,club,21ff4c0d729d73589601,Buxoro FA,No verified asset
+UZB,3,club,b739563ffc219fc3b0f4,Chig'atoy (Toshkent),No verified asset
+UZB,3,club,ce850b55f69c4f2fe166,Do'stlik (Toshkent),historical identity unconfirmed
+UZB,3,club,2c89b1071c3b956bc30d,FC Bog'dod,No verified asset
+UZB,3,club,37cc9fbae06503da2e61,FC Guliston,No verified asset
+UZB,3,club,84e16c3a44e3e14b4ff1,FC Ishtixon,No verified asset
+UZB,3,club,be37be283103a694d96f,FC Qumqo'rg'on-1977,No verified asset
+UZB,3,club,853239e2e3705a84eb59,FC Zomin,No verified asset
+UZB,3,club,08236b58a5e2c26c5f6e,Farg'ona FA,No verified asset
+UZB,3,club,619788c788310fb27cf0,Havokand (Qo'qon),No verified asset
+UZB,3,club,f5e408a329b6cf437687,Jizzax FA,No verified asset
+UZB,3,club,079ca76fdd8cd4da4dc1,Lokomotiv BFK (Toshkent),No verified asset
+UZB,3,club,8c32ce0b4efd8fa25a4b,Lokomotiv Farm (Toshkent),No verified asset
+UZB,3,club,78ced95886664ecc6183,Namangan FA,No verified asset
+UZB,3,club,5d5b1b9e5f15d91fa55e,Nasaf Farm (Qarshi),No verified asset
+UZB,3,club,0763453101429a48668c,Navbahor Farm (Namagan),No verified asset
+UZB,3,club,f844d82a803da58a0d7f,Navoiy FA,No verified asset
+UZB,3,club,dc76e5292f95024f4129,OKMK Semurg' (Olmaliq),No verified asset
+UZB,3,club,43e18ec88ffda5afcdaa,Oqtepa (Toshkent),No verified asset
+UZB,3,club,339b0e57dd995bccb995,Qashqadaryo FA (Qarshi),No verified asset
+UZB,3,club,b4e9d7e41f069b4bc7fa,Qiziriq (Termiz),No verified asset
+UZB,3,club,175e16e105c1f01d3280,Qoraqalpog'iston FA (Nókis),No verified asset
+UZB,3,club,1eaa43aba342cf3ba2ad,Respublika Farm (Toshkent),No verified asset
+UZB,3,club,02537bcd01709d704bec,Samarqand FA,No verified asset
+UZB,3,club,b42c910dfadacbfc1dcf,Sementchi (Quvasoy),No verified asset
+UZB,3,club,6dc834cca3c5659c29e1,Sherdor (Samarqand),No verified asset
+UZB,3,club,528c02635a3c954d4e67,Sirdaryo FA (Yangiyer),No verified asset
+UZB,3,club,92f3d07faa080b03b748,Surxondaryo FA (Termiz),No verified asset
+UZB,3,club,1de10b387f499b9314a4,Toshkent FA,No verified asset
+UZB,3,club,a9d8e2434d25b3f3843b,Toshkent VFA (Yangiyo'l),No verified asset
+UZB,3,club,9640aaa965e634d1bfcd,Xorazm FA (Urganch),No verified asset
+UZB,,cup,UZB.Cup,Uzbekistan Cup,poster rather than standalone artwork
+UZB,2,division,uzb_t2,Pro League,No verified asset
+UZB,3,division,uzb_t3,Birinchi Liga,No verified asset
+UZB,,superCup,UZB.Supercup,Uzbekistan Super Cup,No verified asset
+YEM,,club,f5ce8daa3c813e78eaff,التلال عدن,No verified asset
+YEM,,club,44439e5b0b9cc5b81798,الشعلة عدن,No verified asset
+YEM,,club,4ce1092a63f5ecfa23cb,وحدة عدن,No verified asset
+YEM,1,club,f08ad15637b0ea4be196,Al-Ahli (Sanaa),download unavailable
+YEM,1,club,9e78ad0a2806a7a34a2f,Al-Hilal (Hudayda),No verified asset
+YEM,1,club,d34ac339f18bb6733a7e,Al-Ittihad (Ibb),No verified asset
+YEM,1,club,2e8894ce22ba3117c226,Al-Sha'ab Hadramaut (Mukalla),No verified asset
+YEM,1,club,79936be642d5abc4c027,Al-Tadamun (Mukalla),No verified asset
+YEM,1,club,be7600caa7003c6c2f27,Al-Urooba (Zabid),No verified asset
+YEM,1,club,af8114b927448015ee57,Al-Wahda (Sanaa),No verified asset
+YEM,1,club,45a568231b894d6f2c91,Fahman (Mudiyah),No verified asset
+YEM,1,club,6084e367c42640504ad5,Salam (Al-Garfa),No verified asset
+YEM,1,club,5d3addc1e5caf0a4198e,Yarmuk al-Rawda (Sanaa),No verified asset
+YEM,1/2,club,a24ad5306911864b2992,Al-Ittihad Hadramaut (Seiyun),No verified asset
+YEM,1/2,club,d15bb9210d8887c06454,Al-Mukalla,No verified asset
+YEM,1/2,club,72a860871f90c2cf24bd,Al-Sadd (Marib),No verified asset
+YEM,1/2,club,f5653d1aaafa8aee9cf7,Al-Shabab (Al-Baydaa),No verified asset
+YEM,2,club,7cca617e731f2a5121c5,22 مايو,No verified asset
+YEM,2,club,74fee8f7eb943752d731,أهلي تعز,No verified asset
+YEM,2,club,c37d835e8c75d1bb55dd,الحسيني لحج,No verified asset
+YEM,2,club,29f9af4d2be36e552181,الرشيد تعز,No verified asset
+YEM,2,club,8c6e5a16e175f9641efa,العين أبين,No verified asset
+YEM,2,club,ac9a10affa1d28a41a83,تضامن شبوة,No verified asset
+YEM,2,club,7797711fd60dd415115c,خنفر أبين,No verified asset
+YEM,2,club,534936faaa0470be8032,شباب الجيل,No verified asset
+YEM,2,club,0a117e1d4bd9abddc932,شباب عبس,No verified asset
+YEM,2,club,1ca982ebd975d9adeb2a,شعب صنعاء,No verified asset
+YEM,2,club,4204b4fb95ef7e9b6fbb,عرفان أبين,No verified asset
+YEM,2,club,c9a4b76da0422080218e,فتح ذمار,No verified asset
+YEM,2,club,6a7fe54a4faf09cac553,وحدة المكلا,No verified asset
+YEM,,cup,YEM.Cup,Republic Cup,No verified asset
+YEM,1,division,yem_t1,Division One,No verified asset
+YEM,2,division,yem_t2,Second Division,No verified asset
+YEM,,superCup,YEM.Supercup,Yemeni Super Cup,No verified asset

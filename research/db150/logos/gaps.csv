@@ -396,6 +396,7 @@ ARG,Club Deportivo y Cultural Joaquín Víctor González (Nonogasta),561ab9b5c99
 ARG,Club Deportivo Libertad (Sunchales),56974bbf62cf34e034ed,,0
 ARG,Estudiantes,56f191a118404dd74553,,0
 ARG,Club Defensores de San Roque (San Roque),5761e720aaf07a48b7bb,,0
+ARG,Club Crucero del Norte,57c90b8b5cbb38246925,,0
 ARG,Talleres Fútbol Club (Nueva Esperanza),587c9334915f18e5ea8f,,0
 ARG,Club Social y Deportivo Achirense (Colonia Las Achiras),5901e399d11efa430804,,0
 ARG,Club Social y Deportivo Unión (Machagai),595824b4bf5a1b4fa5aa,,0
@@ -539,6 +540,7 @@ ARG,"Asociación Civil, Deportiva y Cultural Patagonia (Neuquén)",b7e5734f160d2
 ARG,Club Social y Deportivo Volantes Unidos (Malargüe),b8f9fc95504cecf0c56c,,0
 ARG,Monte Grande Football Club (Monte Grande),b9b7e267acd0b4e55a9f,,0
 ARG,Club Mariano Moreno (Villa Dos Trece),b9f7543221f20eb5041b,,0
+ARG,Gutiérrez Sport Club,b9f9eff9c167d5325fdd,,0
 ARG,Club Atlético Argentino (San José),ba4bdf0a7fb1617d7d41,,0
 ARG,Club Atlético Unión (Sunchales),ba5079956c65dfa713e9,,0
 ARG,Club Atlético Juventud Unida (San Bernardo),ba746312a117be5d40c6,,0
@@ -1064,7 +1066,6 @@ BEL,Aubel,west-BEL-6831cb9f870a453fe659,,0
 BEL,Lille United,west-BEL-6a62daf7793ca887bfcf,,0
 BEL,Bree-Beek,west-BEL-6ff6c93bdb6e88ada967,,0
 BEL,Tienen,west-BEL-756f23637dc8cb13b13e,,0
-BEL,RWDM Brussels,west-BEL-76fdfd1adc8fce971f70,,1
 BEL,La Calamine,west-BEL-78168c10692cb563ea96,,0
 BEL,Verlaine,west-BEL-797360745ba1bf27b74c,,0
 BEL,Belisia,west-BEL-7a5cd9c231ff6962ce82,,0
@@ -1202,6 +1203,7 @@ BHU,Paro FC,f47da7c1d6bed4c4c7c9,,0
 BIH,Hercegovac Bileća,0236de14d173df38a96f,,0
 BIH,NK Nemila (Nemila),0430df52b977c6fbe93b,,0
 BIH,Sloga Srbac,045559e0baea96605ec1,,0
+BIH,Rudar Bukinje,046d00432e87fa281fdb,,0
 BIH,NK Krivaja (Zavidovići),046dcb57d54b8541551c,,0
 BIH,FK MLADOST (K),056261c32d7a44dca0cc,,0
 BIH,Majevica Lopare,080e6f5c5400e1442dfa,,0
@@ -1239,6 +1241,7 @@ BIH,FK RUDAR,2877c72def931f2fc53b,,0
 BIH,NK RUDAR,290e94eefd234511f594,,0
 BIH,HNK Višići,2a19d96c858fc301f242,,0
 BIH,FK RUDAR (B),2a3226ff124f802c5216,,0
+BIH,Radnički Lukavac,2aa4c650baaa0dbaca5c,,0
 BIH,FK Mladost (Rogatica),2b14c478234a863e003f,,0
 BIH,FK Željezničar ST (Banja Luka),2b590d61337b26e5e18c,,0
 BIH,Trnovica Trnovica,2ba9ce01542453e6d570,,0
@@ -1251,11 +1254,13 @@ BIH,NK NEMILA,35c847c07c0190518441,,0
 BIH,NK PODGRMEČ,3740686c4cf47d285535,,0
 BIH,Spartak 2013 Banja Luka,383265e47b8211780acc,,0
 BIH,Rudar Prijedor Prijedor,3991fa85f0cb86a65df4,,0
+BIH,12 decembar Rajska,399857635f83629f130c,,0
 BIH,HNK Grude (Grude),39e8983bc3a6acf5a13e,,0
 BIH,NK Orahovica 74,3a14cdcac079ec8cfb68,,0
 BIH,Bratstvo Bratunac,3a5c537f96c8929b1912,,0
 BIH,FK Turbina (Jablanica),3b593f1195ff13ba88c7,,0
 BIH,NK Bosna (Visoko),3b5bc7d728b8a948d929,,0
+BIH,Rijeka Šerići,4188fd8148aea02ef060,,0
 BIH,FK Gorica (Šipovo),44356a4a54496a04e852,,0
 BIH,FK BOSNA (K),45302a9467b996aa6354,,0
 BIH,FK Vitez (Vitez),4583d0237623a98103da,,0
@@ -1273,6 +1278,7 @@ BIH,NK ISKRA 1946,4fb54bb2a465187028f4,,0
 BIH,Jedinstvo (R) Roćević,5101ca77d291f844e0eb,,0
 BIH,Ilićka 01 Brčko,522fb2f791578fe1bc9c,,0
 BIH,NK Ključ (Ključ),52791ba97c350175b4d4,,0
+BIH,Krušik Gornje Vukovije,52dadaea848e8de354d6,,0
 BIH,Partizan Donja Trnova,5330acdfaf505c2c37f3,,0
 BIH,FK Mladost (Gacko),53bfe20b9c5ffd7f0aff,,0
 BIH,NK Kiseljak (Kiseljak),5500c8a310638c9b88e2,,0
@@ -1298,7 +1304,9 @@ BIH,NK Međugorje,6d58e24bf207d6aad57d,,0
 BIH,Branjevo Branjevo,6ec4173bda6203ac85b8,,0
 BIH,NK Žepče 1919,6ec639e54e06fb5a499d,,0
 BIH,Mladost Kotor Varoš,6ecbec7c6c8607420007,,0
+BIH,Mladost 78 Donje Vukovije,6f67ac999c693fd01736,,0
 BIH,FK Jedinstvo (Brodac),6f68e063b0c63b114f96,,0
+BIH,Trebava Donja Zelinja,6fb8b59c1c5c6184a9db,,0
 BIH,NK KRIVAJA,718290d31317a5289691,,0
 BIH,NK Podgrmeč (Sanski Most),71fea03250c21c52ff89,,0
 BIH,FK VITEZ,72d79a1a75ebca905eae,,0
@@ -1310,6 +1318,7 @@ BIH,OFK Lauš Banja Luka,794d591310e6a62f559a,,0
 BIH,Bratstvo Kozarac,7a421eccc4657ade4ab2,,0
 BIH,ŠD NAPREDAK,7a50229fc995d6154339,,0
 BIH,Lijevče Nova Topola,7a622d62e55fe5156209,,0
+BIH,Sapna Sapna,7b18a22923b89fb46c1e,,0
 BIH,Famos Istočna Ilidža,7b30ae3c21632658b0bc,,0
 BIH,Drina HE Višegrad,7c59b6f665d4b1cff191,,0
 BIH,FK Drina HE (Višegrad),7e8aa80e785febe44940,,0
@@ -1319,6 +1328,7 @@ BIH,HNK Rama (Rama),82186c8a8c764e1d92cc,,0
 BIH,NK Kamešnica (Podhum (Livno)),82cd55e871629fc15e6b,,0
 BIH,FK Bosna (Kalesija),83d0327d35f83d043c94,,0
 BIH,NK VAREŠ,844d3371d8ba01a4a7b0,,0
+BIH,DSK Devetak,8503dfe06abac1d94787,,0
 BIH,ŠD Napredak (Matići),8610ba790e3aca11dba1,,0
 BIH,FK Crni Vrh (Jaružani),86dd1400f4118ecf3783,,0
 BIH,Guber Srebrenica,87e81e7d6b2703f554b0,,0
@@ -1331,6 +1341,7 @@ BIH,NK Doboj Istok (Klokotnica),8d361d4a2d4c4f80da8a,,0
 BIH,Ljeskovac Ljeskovac,8def090afa173d6504db,,0
 BIH,Vučijak Majevac,8e8c49c2f704d2cc7096,,0
 BIH,Proleter Dvorovi,8f00d39c41a113fc481a,,0
+BIH,Jedinstvo Vučkovci,921d0b8e28fcf45d88f6,,0
 BIH,OFK OLIMPIK NOVI GRAD,93a66e248c113ce954bd,,0
 BIH,HNK RAMA,946919455e9bb1347fc8,,0
 BIH,FK Radnički (Lukavac),94fb95b7a2b4a640ffea,,0
@@ -1362,17 +1373,20 @@ BIH,FK FAMOS,abe24638fda22d0bcf3b,,0
 BIH,FSA Prijedor,acb418cb2d7fa3f5579d,,0
 BIH,FK KRAJINA,b043a1e34dab5f5e1de4,,0
 BIH,FK BATON,b141d9f8d82e59423548,,0
+BIH,Mramor Mramor,b1b3df6782a286c903d6,,0
 BIH,Podrinje Janja,b3f7dc27f157ac8ba601,,0
 BIH,Ljubić Prnjavor,b4dba06284ecebfd26bd,,0
 BIH,Plamen Donje Vodičevo,b7f31e363ad8a7a7f83e,,0
 BIH,FK Radnik (Donji Vakuf),b81137f0c61f731bb2f3,,0
 BIH,FK Potkozarje,ba83f4ab1c7779c7fcd6,,0
 BIH,Naša krila Kostajnica,bd2b6c332e2eafd43f43,,0
+BIH,Mladost Solina,bff6e247f27fb14aa57f,,0
 BIH,NK Natron (Maglaj),c2047a6263666980762d,,0
 BIH,Potkozarje Aleksandrovac,c20ab5e58e5db1064934,,0
 BIH,Sutjeska Foča,c32c09c0fc0fee8c9021,,0
 BIH,FK Proleter (Teslić),c409d8dcd6df45d6a896,,0
 BIH,NK Borac (Jelah),c50fe9ce49449f09841e,,0
+BIH,Pribava Pribava,c5c324dc21ff38621fc2,,0
 BIH,FK Ljubić (Prnjavor),c5e93629dff0cd58160d,,0
 BIH,Krajina Banja Luka,c7202b77a33321f505b8,,0
 BIH,Progres Kneževo,c7ba5de5dd0cb6934141,,0
@@ -1390,6 +1404,7 @@ BIH,GNK BRATSTVO,d4b4474d156b21c87e66,,0
 BIH,GNK Bratstvo (Bosanska Krupa),d553aa0019bf2715daf7,,0
 BIH,FK Liješeva (Liješeva),d5bb8bb134472e5e10c3,,0
 BIH,FK UNIS,d63c737634db065f529c,,0
+BIH,Partizan Kiseljak,d7b7f39fb7da44662eff,,0
 BIH,NK SLOGA (P),d8116dd7e1cd3e9ad50d,,0
 BIH,Crni Vrh Jaružani,db17c8240c5ee81ffe4b,,0
 BIH,FK Jedinstvo (Roćević),dbeb203afffde3503703,,0
@@ -1398,6 +1413,7 @@ BIH,FK LIJEŠEVA,dd68b547667e971c7424,,0
 BIH,FK Bosna (Mionica),de231490f2f514b3729a,,0
 BIH,FK RADNIK,de4f4abaa1ceacce2b70,,0
 BIH,HNK SLOGA,e089f1f2265cde62c1d9,,0
+BIH,Ingram Duboki Potok-Bjelave,e1b1fc88307843f49f2c,,0
 BIH,Budućnost Skelani,e21e8ed883a660ff7567,,0
 BIH,Stakorina Čajniče,e263526a9b4977f9978f,,0
 BIH,HNK Neum,e37321fe2fde8b7d738c,,0
@@ -1408,12 +1424,15 @@ BIH,Rudanka Rudanka,e634832d1a564d85dbce,,0
 BIH,Gredice Gredice,e73fd096f0783c2000d3,,0
 BIH,Glasinac Sokolac,e7cd2412b8aa9ba6ff32,,0
 BIH,Modriča Modriča,e849a2dbed3ad4064425,,0
+BIH,Mladost Suha,ea0ca85b2e2784abc789,,0
 BIH,NK Rudar (Kamengrad),eb81f06b94ed7f13749f,,0
 BIH,FK Unis (Vogošća),ed6d55b34c8e5c1f13a3,,0
+BIH,Teočak Teočak,ede01db84f866d14cacf,,0
 BIH,Ukrina Čečava,ef69acd6b16d26edf937,,0
 BIH,NK TROGLAV 1918,ef73d9943b1142268c0e,,0
 BIH,NK TREŠNJEVKA,f02c01b93217019427f1,,0
 BIH,Brdo Hambarine,f15b815bdd7dcaba8616,,0
+BIH,Sloga Tojšići,f16ac63c3597d275d2aa,,0
 BIH,Obilić Krepšić,f3c344f805632cb005ad,,0
 BIH,Kozara Gradiška,f41547c55165ba6e2cf1,,0
 BIH,Pelagićevo 21 Pelagićevo,f7b6c9c6ee606db1aad7,,0
@@ -1424,9 +1443,11 @@ BIH,FK Krajina (Cazin),fa15598255ede90c5364,,0
 BIH,UFK Ilićka 01 (Brčko),fa953c8161a6bdcfa75b,,0
 BIH,Budućnost Pilica,fb091b00b745f3bdbce5,,0
 BIH,HNK Sloga (Gji. Vakuf-Uskoplje),fbef2963d4b91b918d21,,0
+BIH,Rainci Gornji Rainci,fc33f039a10a520bc9ad,,0
 BIH,Lokomotiva Brčko,fe3834ba9e42393721f2,,0
 BIH,Romanija Pale,fe842d6f19bb51310f61,,0
 BIH,NK Svatovac (Poljice),fef1be63f6c4f7fc41f7,,0
+BIH,Slatina Bašigovci,ffa50e60abe71d7639bb,,0
 BIH,NK NATRON,ffd8440b4ee944c58401,,0
 BLR,FC Sluck-2024,7266130f09c0fbdaf8f0,,0
 BLR,FC Maladziéčna-2018,c84a83a185bb827d0d8d,,0
@@ -1441,6 +1462,7 @@ BOL,Chaco Petrolero,1777b0f7762d640b1e14,,0
 BOL,Club Deportivo Cala Cala,229cce662138f5079ac6,,0
 BOL,Oruro Royal,24f675f379f15ed22cda,,0
 BOL,Universitario de Tarija,24fce03c806b05750aab,,0
+BOL,15 de Abril,271d02bec17df4916b83,,0
 BOL,F. C. Tomina Lions,2738a1c01a52d4dcbf77,,0
 BOL,The Strongest,29795207f2657239c75a,,1
 BOL,Atlético Independiente,2b25e0bc68b5d7641027,,0
@@ -1448,8 +1470,10 @@ BOL,Club Deportivo Oruro Royal Club,31b855e1c35aa3ec1cfd,,0
 BOL,Esperanza,31c41be4652f428a60e3,,0
 BOL,C. D. Amanecer,335b854eb5b9834ff973,,0
 BOL,Ingenio Fútbol,36bce97f85109f68c4b3,,0
+BOL,Universidad,36fa3cb07e19454764db,,0
 BOL,Universitario de Pando,378b41114252c2df1597,,0
 BOL,C. D. Kivón,395f41d7673300f9ef00,,0
+BOL,Sportivo Euqueño,3fae1b97077b17318976,,0
 BOL,Aurora,3faee2b7bb5a65de23b4,,0
 BOL,Club Deportivo Gatty Ribeiro,40a900da37f37a4ac8cb,,0
 BOL,Club Deportivo Real Cbba,40fb954ea787da6b7500,,0
@@ -1460,10 +1484,15 @@ BOL,Chapaquito Nacional Senac,45c47dc10755f19a1230,,0
 BOL,Club Deportivo de Fútbol Cochabamba FC,49a18fc0d9a8ed855131,,0
 BOL,C. D. El Sena,4c30ecf980e0786a8950,,0
 BOL,Fútbol Club Gran Moxos,4f1d4035f85ee5afbbb3,,0
+BOL,Destroyers,50b1394d413469cd30b2,,0
 BOL,Guabirá,528d527e6fd912958d72,,1
 BOL,Oriente Petrolero,53543788218a9906cc3e,,0
+BOL,Deportivo Pomata,5455c36e36f7891db171,,0
 BOL,Unión Tarija,564109e1ec2cee36e70e,,0
+BOL,Atlético Bermejo,58072287618ce6fd17d8,,0
 BOL,Club Atlético Guerreros de Dios,5890cfd1d7058d5eb379,,0
+BOL,Corque FC,59c15aa6651d50d3b9ec,,0
+BOL,VHSR,5ce4557c7cecbf21ca2b,,0
 BOL,Club Deportivo Atlético Francisco Díez,5f8712362c4c96092248,,0
 BOL,Club Deportivo Profesional Pasión Celeste S.A.,63886f4ffda07469e882,,0
 BOL,Los Ángeles F. C.,642c9fa5d9aff0f421ab,,0
@@ -1477,6 +1506,7 @@ BOL,Jorge Wilstermann,714d063d456b4ea4bd77,,0
 BOL,Club Deportivo IEPYM,724e5ec4debd4fe7c1ec,,0
 BOL,Empresa Minera Huanuni,7414905630fb4847fd9c,,0
 BOL,C. D. Mineros Potosí,74634ef52517c49f9ef6,,0
+BOL,Rosario Central,750839cba13155ead97c,,0
 BOL,Atlético Minero Amayapampa,76ed92bbcc29aeeef3b5,,0
 BOL,Chaco F. C. Pando,7781519a753f0c100f48,,0
 BOL,Tiquipaya F. C.,781eb4eaaabd032b9d07,,0
@@ -1488,6 +1518,7 @@ BOL,Bolívar,7e65011d595ae6ad7b70,,1
 BOL,Fancesa,80c4f5b647e35b23749a,,0
 BOL,Juan Carlos Ríos,80f3939ade10de8903da,,0
 BOL,Real Oruro,82adda856e966bbaab68,,0
+BOL,Terrazas FC,835f1f70757f084d5664,,0
 BOL,Ingenieros,8399ada9abd11e1a74b0,,0
 BOL,Atlético Sucre,84755872f499d0437b9f,,0
 BOL,Club Deportivo Vaca Díez Juvenil,893e801e5d4fb79793f6,,0
@@ -1497,6 +1528,7 @@ BOL,Hiska Nacional,8aa99788aeb2a0741960,,0
 BOL,Deportivo Shalon,8f429989db388eb6ccce,,0
 BOL,Club Deportivo Churuquella,92adf8f6321ba4badbe2,,0
 BOL,I. N. San Juan F. C.,92d317bb152a6aae981a,,0
+BOL,Industrial FC,938b61194f39fc9fc498,,0
 BOL,10 de Noviembre Wilstermann Cooperativas,9798d73bd1458fa73134,,0
 BOL,Club Deportivo Alemán,97e472dcc243150e6c50,,0
 BOL,Club Deportivo Ayacucho,98cadd0caa1dc2a6dcef,,0
@@ -1515,10 +1547,12 @@ BOL,Virgen de Chijipata,a9fe9abcc1b2341899f3,,0
 BOL,Virginia U. S. C.,ab1527fcc0496ecd4573,,0
 BOL,ABB,af13f826aea48ea0fe0f,,0
 BOL,F. C. 22 de Octubre Caracollo,b071d4376e9af4a153ff,,0
+BOL,León FC,b0a5d49e8e5c9d7c71a4,,0
 BOL,Deportivo Escara,b434ca390ec8e4c2a159,,0
 BOL,Real Potosí,b55908788b44e18a452d,,0
 BOL,Amazónico Fútbol Club,b6fa589088daf1d77444,,0
 BOL,Club Deportivo Nueva Cliza,bbab5469f543754f6f41,,0
+BOL,Universidad de Santa Cruz,bdeba9cd94b0ad293201,,0
 BOL,AFIZ,bec14cbfe3719f715af3,,0
 BOL,Río San Juan Humi,c1493c7e14f8c327787e,,0
 BOL,Atlético Entre Ríos,c6a0641b2d87da0040e4,,0
@@ -1527,12 +1561,15 @@ BOL,C. D. Filadelfia,d017c9b824b345fc7901,,0
 BOL,C. D. Nueva Santa Cruz,d14ed833e869955243fd,,0
 BOL,Highland Players,d17b0d2cd1156fa76fc2,,0
 BOL,Bilbao Rioja,d5f0174758c7213bc3de,,0
+BOL,Independiente,d7b34fe33d2b1cb77afa,,0
 BOL,Club Deportivo Atlético 31 de Julio,d7bb78d6a36b19d8301f,,0
+BOL,Técnica Agro,d87ea2fd083897ab89b5,,0
 BOL,Noroeste Santa Nelly,db09466815bc82e1794b,,0
 BOL,Impacto Deportivo (CID),dbe7af2ec182d8b26470,,0
 BOL,Club Atlético Aullagas,dc473d4dcc2e5611449f,,0
 BOL,Atlético Ciclón,dddabf67dcaf19c66c08,,0
 BOL,Club Deportivo Municipal Colcapirhua,de0edec3c13f4c745e77,,0
+BOL,Club Sajama,e270883fbdba80c581ee,,0
 BOL,García Agreda,ecdfd0d799747ce5d727,,0
 BOL,F. C. Flamengo,ef6dc7e2da3e619fdf9a,,0
 BOL,Club Deportivo de Fútbol Alianza FC,f06a079621845c6bda98,,0
@@ -1546,16 +1583,23 @@ BOL,C. D. Pucarani,f47e3ebfa62eb995f5c5,,0
 BOL,Nacional Potosí,f59a8b1bea62c4bcf9ce,,1
 BOL,GV San José,fa3c5d583a333cf74d72,,0
 BOL,Atlético Juniors,fc078cb54b8744da5410,,0
+BOL,APS Tarija,ff612909f1e82d5b483a,,0
 BOL,26 de Febrero,ff68b305cebb66d06562,,0
 BOL,San Antonio Bulo Bulo,ffe482bce57b8ce4243d,,1
 BOT,Jwaneng Galaxy,6a41139a0f60daae8857,,1
 BOT,Gaborone United,dfd28dc4df234bbc863f,,1
 BRA,Rio Branco (AC),063c794abcbf28931c13,,0
 BRA,Joinville (SC),08b15e8e441acc8f48ef,,0
+BRA,EC São Bernardo,0a5355acdecfd052ac03,,0
 BRA,Capixaba SC (ES),0b55ea980457e7f09cfa,,0
+BRA,Brasil Capixaba,0b7dd58a8ad13a90aca6,,0
 BRA,Cristal (AP),0bebbef5fa08adeca2ff,,0
+BRA,Resende,0cbd977a7c6a45b1ca9a,,0
+BRA,Juventus,0d432f1059eebc1fc5e4,,0
 BRA,Águia de Marabá (PA),0d90bb1da1a0279915bb,,0
+BRA,Olaria,0e718d0dec367e1f1324,,0
 BRA,Primavera (SP),0edd9114a6a57ff79adf,,0
+BRA,Miguelense,0f3df0e6c61a5179d225,,0
 BRA,Itacoatiara (AM),11423e212329e19a85c3,,0
 BRA,North (MG),11ff09f9be767256c6a3,,0
 BRA,Fortaleza,124075343cec978ae409,,0
@@ -1566,6 +1610,8 @@ BRA,Ypiranga (AP),135d43e61f2280f28120,,0
 BRA,Capitão Poço (PA),144dec3c3d48deaadfa2,,0
 BRA,Capital (DF),14d4011fd5696d1db861,,0
 BRA,Araguaína (TO),14f1a6327aa99035c3f4,,0
+BRA,Santa Cruz,151c8d485cbf5e558fa1,,0
+BRA,São Gonçalo,17b4b97993412d14484b,,0
 BRA,Atlético Goianiense (GO),192453eecc90ee8f1193,,0
 BRA,União Rondonópolis (MT),1944a4bf048d5a3edbf9,,0
 BRA,Goiás (GO),194751f7df2efa2fb272,,0
@@ -1573,9 +1619,13 @@ BRA,Monte Azul (SP),19630a8a9e01c61b1c46,,0
 BRA,Iguatu (CE),1a950456f621e04ebcf6,,0
 BRA,Costa Rica (MS),1bd7ab97a9482191f21a,,0
 BRA,Vasco (AC),1e6b4629f43b27cc2160,,0
+BRA,Bonsucesso,20d5164d82b44c9f9884,,0
 BRA,Piauí (PI),22055a6c755705e693db,,0
+BRA,Santa Cruz,221deb61152bc3975784,,0
+BRA,Americano,2276a6b770e200417f2f,,0
 BRA,Vilavelhense (ES),22a3e67aeebb4f117d10,,0
 BRA,Manaus (AM),2433df65417dd1a997d5,,0
+BRA,Farroupilha,24b91ef6e3fc8da99f18,,0
 BRA,Parintins (AM),25a1f71e85e5c9969004,,0
 BRA,Ypiranga (RS),26be09fcbe172d282818,,0
 BRA,Parnahyba (PI),2788d4da4b2600252f74,,0
@@ -1587,6 +1637,7 @@ BRA,Barcelona de Ilhéus (BA),2b5eb5ecfd28b4577411,,0
 BRA,Penedense (AL),2bf358adcc388f063b29,,0
 BRA,Cametá (PA),2e328dba7f51ff106983,,0
 BRA,Maranhão (MA),30fe3fa9b2444e3adde6,,0
+BRA,Metropolitano,31bec6e74ad833309d5f,,0
 BRA,Confiança (PB),32509bd4484281654fba,,0
 BRA,Betim (MG),32533b09b35dd3f364e0,,0
 BRA,Santos (AP),329e963ad5ac76da6569,,0
@@ -1600,22 +1651,30 @@ BRA,São Francisco (PA),39d48f432811ea377fe6,,0
 BRA,Águia Negra (MS),3adef2c86dff719cc90e,,0
 BRA,Trem (AP),3c4e63ad7774cbf779a8,,0
 BRA,URT (MG),3cdd7923a6897d3c8085,,0
+BRA,Grêmio Prudente,3e92bb268e2c31fe8206,,0
+BRA,Pérolas Negras,3f5d4e8b7ddbdf5a1038,,0
 BRA,Atlético-PI (PI),3fe6ee183e7b98faf1fe,,0
 BRA,Gurupi (TO),419aa5d00876920f6f7d,,0
 BRA,Pombal (PB),41ffdbe39fd99121ca46,,0
 BRA,Castanhal (PA),43a3d26918bb779f11ee,,0
+BRA,Brasil de Farroupilha,44fa14fd3f31830c26c2,,0
 BRA,Caxias (RS),4656d04875878aa999eb,,0
+BRA,Marília,47fbbafb26b6c5274a63,,0
+BRA,Gramadense,4c21ea4d23083b9687b3,,0
 BRA,Santa Rosa (PA),4ddfb8bad0767036c7d6,,0
 BRA,ARUC (DF),4e83bb800d753f342b2b,,0
 BRA,Vasco da Gama,4f6c0bd9b963c90d48ef,,1
 BRA,Teresina (PI),5009ffc36a7323a4b348,,0
+BRA,Bagé,5010f755997597d34f00,,0
 BRA,Centro Oeste (GO),501701f8708fc22087cc,,0
 BRA,Humaitá (AC),51b20c07affccd03a21d,,0
 BRA,Independente (AP),520f81186cf436c86b20,,0
+BRA,Zumbi,52a71435fca907b2a6d2,,0
 BRA,Ji-Paraná (RO),53839a404a51e48a59fc,,0
 BRA,Gama (DF),53d066c3d2a4345cdf7b,,0
 BRA,Naviraiense (MS),573d07933b74ea012b45,,0
 BRA,Avaí (SC),5796fb5ce6f07d115419,,0
+BRA,Macaé Esporte,5913280e182874ec691e,,0
 BRA,Porto Vitória (ES),59bce6c51fbf51f78f6a,,0
 BRA,Porto Velho (RO),59f7cffd93355fb9b578,,0
 BRA,América de Propriá (SE),5afb0b31acd93621c16b,,0
@@ -1630,15 +1689,20 @@ BRA,Imperatriz (MA),6379e4aa171fc10da6fb,,0
 BRA,GAS (RR),647673e8c24664bfe367,,0
 BRA,Nacional (AM),64883549bddebd050f7c,,0
 BRA,Athletic (MG),6540a7b846bcad0e26fd,,0
+BRA,Desportivo Aliança,675e76bb53e4a76b19ab,,0
 BRA,União Cacoalense (RO),689f04b9dabf3fe419f0,,0
 BRA,Novorizontino (SP),68b3de940d5969213212,,0
+BRA,São Cristóvão,68c88395d148e43fb16f,,0
 BRA,Paysandu (PA),6931762db6f4aa10a89c,,0
 BRA,Náutico (RR),6f9ae0b63ec868bd0dac,,0
 BRA,Falcon (SE),705104be44f8731b5a6a,,0
 BRA,Decisão (PE),725e413094f6ca509c2b,,0
 BRA,Goiatuba (GO),7320ee66d671df14b01a,,0
+BRA,Belford Roxo,73778e4018f703e01bf4,,0
 BRA,Bragantino (PA),74a0468097ff8dcfdad4,,0
+BRA,Duque de Caxias,762de4344aea05ef05fb,,0
 BRA,Pantanal (MS),7770704912497e6369a8,,0
+BRA,União São João,779801ded213eeaefe60,,0
 BRA,Red Bull Bragantino,77e67fd8a1e9a935ec3c,,1
 BRA,Murici SC (AL),7869e6d80cb3541db3fa,,0
 BRA,Dorense (SE),7bdad222fd5c1e08a233,,0
@@ -1650,6 +1714,7 @@ BRA,Macapá (AP),7e24d8bea0b85b79449d,,0
 BRA,Pouso Alegre (MG),7e3cd4ba2a3632c69aba,,0
 BRA,São José (AP),80112dfcbee4b9c428b1,,0
 BRA,Luminense (MA),82050b34f3926e8f4a25,,0
+BRA,Araruama,85b57024f65e09e55c35,,0
 BRA,Rio Branco-VN (ES),876325ea02b0bca512d8,,0
 BRA,Sport Genus (RO),881e22b1bce3eb6bbe79,,0
 BRA,Guarani (SP),883f1c79465296dd368f,,0
@@ -1660,28 +1725,37 @@ BRA,Galícia (BA),8d534ddcf8a613aec2fa,,0
 BRA,ITZ Sport (MA),8d887469d6aa9d6f22d6,,0
 BRA,Inhumas (GO),8df28b881fba97a9c87d,,0
 BRA,Foz do Iguaçu (PR),8df85c37fec490c4e72d,,0
+BRA,Hercílio Luz,8dfc72aaeb8349d8714f,,0
 BRA,Santa Cruz (PE),902730fcecc9c2c69714,,0
+BRA,Paulista,90bb5617bedb3c5558be,,0
 BRA,Várzea Grande (MT),911d3ffc4691973b052d,,0
+BRA,São José,91650a8373b35fbe60b1,,0
 BRA,Brusque (SC),91ab9ba0cc7fd374e421,,0
 BRA,Atlético Gloriense (SE),91ccd1bb4d42190c5ead,,0
 BRA,River (RR),92e57f1b4bfd5a466b36,,0
 BRA,Primavera (MT),9380bab453c4b04109f5,,0
 BRA,União Atlético (TO),9441a258dd076255afb8,,0
 BRA,Botafogo-PB (PB),98609dde3b398fda6026,,0
+BRA,Santo André,99324647c786edca24f7,,0
+BRA,Nação,99f8c9cd45a0c5e20118,,0
 BRA,Madureira (RJ),9a192fb815163e877e89,,0
 BRA,Ceará,9caefd79bff909227a49,,0
 BRA,IAPE (MA),9cef9dea1f14519cc886,,0
 BRA,Goianésia (GO),9e5095485a2a0cf4ca92,,0
 BRA,Cruzeiro,9f87e032359055e1cda7,,1
+BRA,Bandeirante,a006b60531ca4b7c4cc8,,0
 BRA,Baré (RR),a1eae5c1ca1aa41a9bd8,,0
 BRA,Brasília (DF),a34259e82c8b49df489d,,0
 BRA,Fluminense (PI),a41f86c45c1942af51b0,,0
+BRA,Goytacaz,a4ca6ec78c318e7ea8a6,,0
 BRA,Potiguar Mossoró (RN),a73018c0147549c8bd4b,,0
 BRA,Capital (TO),a8a92b7223af5b23b20e,,0
 BRA,Laguna (RN),aa7615b65db3072e6b97,,0
+BRA,Cabofriense,abf140ff4a2476360f32,,0
 BRA,Corumbaense (MS),acd5692378f28f1dd146,,0
 BRA,Desportiva Ferroviária (ES),aee088ac8baa0be9b0e1,,0
 BRA,São Raimundo (RR),aeea46314563b1a1c674,,0
+BRA,Dimensão Saúde,b03eaf7dfc8347084aa7,,0
 BRA,Cruzeiro de Arapiraca (AL),b06da3d45c1f97b98cb2,,0
 BRA,Bataguassu (MS),b3e49e13cf64eb97d435,,0
 BRA,Carlos Renaux (SC),b63f3766ee2e22490371,,0
@@ -1696,9 +1770,11 @@ BRA,Chapada (MT),bbfffc0fdb28b3b505d9,,0
 BRA,Esporte de Patos (PB),bc10e71fd7b34696152c,,0
 BRA,Tuntum (MA),bc52cc74e5e1443316ed,,0
 BRA,Santa Cruz (AC),be7ac5b4fd3d734fd3be,,0
+BRA,Linense,bec6872ff7d2a5de27da,,0
 BRA,Maranguape (CE),c024334f36ee9a008cf5,,0
 BRA,São Francisco (AC),c036fbe510704a4ad85a,,0
 BRA,Floresta (CE),c10acb50da1fa78f3cd7,,0
+BRA,Audax São Mateus,c2834ecb1c8d985b9121,,0
 BRA,Ceilândia (DF),c4b207b4d013240fe76f,,0
 BRA,Horizonte (CE),c4e5e7a35b7e76ef9cfd,,0
 BRA,Forte (ES),c51112e07e77d06be8fc,,0
@@ -1715,6 +1791,7 @@ BRA,São Raimundo (PA),caeffaf5919d3230ad26,,0
 BRA,Nacional (PB),caf551a2799ae66212a8,,0
 BRA,Remo (PA),cc6e2df5581845414f3d,,0
 BRA,CEOV (MT),ce016a65715dc0beac26,,0
+BRA,Osasco Sporting,cf0b7bd7257c921e31b9,,0
 BRA,Ivinhema (MS),d07161b2a37653bd5d2a,,0
 BRA,Tirol (CE),d0c8669855a7f71c5ea0,,0
 BRA,Capivariano (SP),d2be436f984cf346ef4d,,0
@@ -1725,16 +1802,19 @@ BRA,Sobradinho (DF),db5ab21741d61e20a5ba,,0
 BRA,Central (PE),dd5d3ae04c5a1e173063,,0
 BRA,Galvez (AC),de42b36dae292d99672e,,0
 BRA,Santa Cruz (RN),dfa1e1343735ce1a0140,,0
+BRA,Comercial,e0bef0395ad40f2f1aa4,,0
 BRA,QFC (RN),e0ea3ef8efadf038552e,,0
 BRA,Maguary (PE),e4bda831fdf8d1b00b3c,,0
 BRA,Nova Mutum (MT),e5bc15e0f2a801af46b1,,0
 BRA,Marcílio Dias (SC),e5d82202f27dcd117484,,0
 BRA,Água Santa (SP),e71def5fcca8341f631a,,0
+BRA,São Caetano,ea0b2ec51377a85b66c3,,0
 BRA,Desportiva Aracaju (SE),ec37a385b3c31c69b748,,0
 BRA,Dourados (MS),ed6d3ae173755d1605a4,,0
 BRA,Guaraí (TO),ee157d2fce093c33858d,,0
 BRA,Independência (AC),f13167952c83f837cc90,,0
 BRA,Mixto (MT),f319720d3e783a1f34dd,,0
+BRA,Serrano,f3992122c41efa16b32a,,0
 BRA,Brasiliense (DF),f3f9b53cf3d84783d369,,0
 BRA,São Raimundo (AM),f5dac426bd10474e1362,,0
 BRA,Quixadá (CE),f6a10ade3660f6d744f6,,0
@@ -1758,6 +1838,7 @@ BRU,Kota Ranger,b46bc1fca3fde676a2c3,,0
 BRU,MS PPDB,bd10b31de1a09131e4a0,,0
 BRU,Kuala Belait,eb68d05db2a7c4f44877,,0
 BRU,Jerudong,edb18aa102cd8a526403,,0
+BUL,Гранит (Владая),01f125896e8110245357,,0
 BUL,Struma (Kralev dol),02a33e296449dff8e98d,,0
 BUL,Sportist 1948 (Golyam chardak),03177a92f048b54707be,,0
 BUL,Maritsa 1921 (Plovdiv),04069661fb011209c570,,0
@@ -1803,6 +1884,7 @@ BUL,Pirin 1912 (Gotse Delchev),197280340a5de536b629,,0
 BUL,Етрополе,1a0938b8272ba836e1c8,,0
 BUL,Lakatnik (gara Lakatnik),1a2711ec55038838dd99,,0
 BUL,Zhitnitsa (Zhitnitsa),1a5ba5f3d79877b3235b,,0
+BUL,Победа 1945 (София),1a715dd3450b3daca303,,0
 BUL,Rakovski 2026 (Sevlievo),1b1a33c6d9aea2d73f28,,0
 BUL,Dobr.sportist (St.Karadzha),1b4a9a78d69b376cd42f,,0
 BUL,Nesebar (Nesebar),1bdcf6a917d82b33dc90,,0
@@ -1816,6 +1898,7 @@ BUL,Ustrem (Osmar),2215ac9700d11e1ce0ed,,0
 BUL,Vihar (Aytos),2216a4bf19e36b781016,,0
 BUL,Adasport (Ostrovo),224a928a4fc5f3c9c512,,0
 BUL,Botev 2022 (Komarevo),2281abfbb9b385ef951c,,0
+BUL,Витоша (Бистрица),22b4fe9b010beb2f0f2f,,0
 BUL,Strela 2003 (Valkosel),23379123f75cc7c074f9,,0
 BUL,Rozova dolina (Kazanlak),234bbb1fa005d631b789,,0
 BUL,Obnova 2022 (Obnova),23e0b22272bed6f85b29,,0
@@ -1837,6 +1920,7 @@ BUL,FK Yambol 1915 (Yambol),2966781f820e34cff6d5,,0
 BUL,Timok (Bregovo),29c7bf31806b97c5d67e,,0
 BUL,Yantra (Polski Trambesh),2a12447314e5712cc815,,0
 BUL,Sportist (Slokoshtitsa),2a2218d4677b59b30cb5,,0
+BUL,"Люлин (кв.Люлин, София)",2a8bd2a076067b0d8f55,,0
 BUL,Breznitsa (Breznitsa),2a9fd4f135a202e99653,,0
 BUL,Trakia (Miryantsi),2b0cce66f8c7439fc2cc,,0
 BUL,Rakovski 1923 (Ivaylovgrad),2b33f9f41d20413e3aa9,,0
@@ -1851,6 +1935,7 @@ BUL,Chavdar 2026 (Chavdar),31287ef8dea9b5564887,,0
 BUL,Национал,314abec3590e3dc4e5c0,,0
 BUL,Perun 1978 (Kresna),32dbad88ba03ee4a918a,,0
 BUL,Akademia Murgash (gr.Elin Pelin),336257268516347ebaa6,,0
+BUL,София спорт (София),339cd58e6be62695ba2e,,0
 BUL,Aydemir (Aydemir),3403f987fd3c21af72e6,,0
 BUL,Zarya 2022 (Todor Ikonomovo),34d44280fb92de59a9a0,,0
 BUL,Krichim (Krichim),34e2dd5d34e11a83528d,,0
@@ -1869,6 +1954,7 @@ BUL,Aprilets 2017 (Boyadzhik),3a6b0330143fd15504b2,,0
 BUL,"Rudnichar (kv.Bela voda, Pernik)",3a6d18398eb2cb50663b,,0
 BUL,Beli Lom 2015 (Dryanovets),3cfa4ace922c03a3bb35,,0
 BUL,Botev II (Plovdiv),3d1e070be7673b794eaf,,0
+BUL,Мрамор (Мрамор),3d33ac322c5447432375,,0
 BUL,Botev (Boboshevo),3d5723cc68dcda0d26dd,,0
 BUL,Spartak 1947 (Plovdiv),3dac627de732e94e6f6c,,0
 BUL,Botev (Rogozen),3e0b1b1e26be7772943c,,0
@@ -1879,6 +1965,7 @@ BUL,Republikanets (Enevo),40969aa50cb1114da96b,,0
 BUL,Ustrem (Karamanite),4165ee46808d8ab807d3,,0
 BUL,Olimpik II (Varna),4399edc84ac9504ff5e8,,0
 BUL,HFK (Haskovo),44520810529eee956a4d,,0
+BUL,"Сокол (кв.Бенковски, София)",44f899204380e350a18d,,0
 BUL,Iskar 1923 (Roman),45002a14ef67eb7f6cbb,,0
 BUL,FA Danchevi (Pernik),450caae94454735362cf,,0
 BUL,Rakovski 2005 (Kalipetrovo),45299e732ea61506bf70,,0
@@ -1909,6 +1996,7 @@ BUL,Ograzhdenets (Karnalovo),51eacbb486b03732209e,,0
 BUL,Borovets 2002 (Targovishte),5299db68bcfe0aca41c3,,0
 BUL,Smyadovo (Smyadovo),530169bd7699c0f09143,,0
 BUL,Udar (Byala cherkva),536bba2265146364468d,,0
+BUL,Спартак 1933 (Подгумер),53ece901f5b3895bd78e,,0
 BUL,Chervena zvezda 2022 (Drentsi),544a46e95fa93d8ae561,,0
 BUL,Yantra (Tsenovo),547f5f33c199a772e660,,0
 BUL,Vetren (Polena),54c14d226ae51256d009,,0
@@ -1938,6 +2026,7 @@ BUL,Ботев (Ихтиман),641a0c365ecda573d80a,,0
 BUL,Levski (Podayva),65111c5845a5428e09c5,,0
 BUL,Ком (Берковица),654c5f6e30a5d625d766,,0
 BUL,Suvorovo (Suvorovo),655c345c39a4b8ae9694,,0
+BUL,Сокол (Негован),657ea722ff689d9f5e89,,0
 BUL,Trastenik (Trastenik),66d45962779161ada0e3,,0
 BUL,Septemvri (Simitli),66fb877c1e1fa8535499,,0
 BUL,Keramik (gara Elin Pelin),6752a503c5a017461c2e,,0
@@ -1981,6 +2070,7 @@ BUL,Партизан (Червен бряг),74db9840acf6207b21f9,,0
 BUL,Rodopa Smolyan (Smolyan),75af8e9624ba7a5b6488,,0
 BUL,Dimitrovgrad 1947 II (Dmgr),7691c4f04143d6812c96,,0
 BUL,Inter (Dobrich),77706ac49b6229b61277,,0
+BUL,Железница (Железница),77994d34ad673ba1e04e,,0
 BUL,Lyubimets 2018 (Lyubimets),77c06317c14c5bc71671,,0
 BUL,Sinite orli (Svoge),78081dd138dd921b5028,,0
 BUL,FK Topoli (Topoli),780ba7859873e3ebd481,,0
@@ -2003,6 +2093,7 @@ BUL,Akademik (Svishtov),817e6b6f226671527cfc,,0
 BUL,Zarya 1962 (Zvegor),81e950e5d06980b196aa,,0
 BUL,Lokomotiv (Damyanitsa),81edd7156d05bc34a898,,0
 BUL,Sportist (Kaynardzha),81f3f914960f2a9936ca,,0
+BUL,Надежда (Доброславци),825379fbd43f452f55c8,,0
 BUL,Септември (Симитли),8287f0ec100e99be24ab,,0
 BUL,ЦСКА III,8385b6ea8867cc6e3085,,0
 BUL,Ignatievo (Ignatievo),83d328d89428c4876d91,,0
@@ -2063,6 +2154,7 @@ BUL,OFK Pomorie (Pomorie),a040df5d7d1fece360d1,,0
 BUL,Chardafon 1919 (Gabrovo),a0bb4f2a0f1a55c81351,,0
 BUL,Миньор (Перник),a10e1ac1e0d413ce1ffb,,0
 BUL,Sozopol (Sozopol),a131384417d483970c9c,,0
+BUL,Левски Раковски (София),a1574cb2d2b82c2a6dd2,,0
 BUL,Slavia 2023 (Yahinovo),a1aea2625be01806d418,,0
 BUL,Hristo Botev (General Inzovo),a1e191ca5be772f4476d,,0
 BUL,Karnobat (Karnobat),a3f6965b1ecbb90e5d65,,0
@@ -2102,9 +2194,11 @@ BUL,"Varba 1917 (kv.Varba, Radomir)",b6e76ae828f4a641d59a,,0
 BUL,Sokol 2015 (Samoranovo),b7d49edd212340eb3bac,,0
 BUL,Sini vir 2022 (Tsonevo),b808deb27256096665f5,,0
 BUL,Spartak (Sklave),b80db76ce69b441e4908,,0
+BUL,Житен (Житен),b86851ac8d2702805d5c,,0
 BUL,Sadovo (Sadovo),b8ebfce5209141285503,,0
 BUL,Dalgach 2025 NN (Dalgach),b96393bbbf63a4fd2de9,,0
 BUL,Bratsigovo (Bratsigovo),b9a65535476b4e7872e3,,0
+BUL,УФК Ботев (София),bdee23a2c2b6eb473170,,0
 BUL,Debren (Debren),be59bda35b94a629f555,,0
 BUL,Drenovets (Drenovets),be9d266998399e23600e,,0
 BUL,Vihar (Boil),bf8e57b276821ea63c71,,0
@@ -2115,15 +2209,19 @@ BUL,Ventsi 2022 (Iskar),c238f430163c1e55ef0c,,0
 BUL,Gigant 1947 (Belene),c280a7c36fa6b76bde95,,0
 BUL,Kochovo (Kochovo),c29c2dcf4dc3fb191e2f,,0
 BUL,Malesh 1932 (Mikrevo),c2ce22632c0364d8c467,,0
+BUL,Академия Юли Петков (София),c2f005cd0ccb6c0f9509,,0
 BUL,Karadzhata (Bradvari),c3d29b3b330586c9db83,,0
 BUL,Vihar (Loznitsa),c41398babf24c048f491,,0
 BUL,Levski 1923 (gr.Elin Pelin),c472a0ff93544d8474ee,,0
 BUL,OFK Elhovo (Elhovo),c5d3ee041e0d66e096a2,,0
 BUL,Chelsea (Brestovene),c5f528917a39e4959430,,0
 BUL,Yunak (Ryahovo),c62feead7c995acfa2b6,,0
+BUL,Национал (София),c666cba81b8e045c6833,,0
 BUL,Atletik (Provadia),c6985039893794a6049c,,0
 BUL,Kaliakra 1923 (Kavarna),c6bf37a16cbf4f2827ef,,0
 BUL,Dolno Osenovo (Dolno Osenovo),c7110ee694537c71d04b,,0
+BUL,Левски Спартак 1962 (София),c735ff6b5b9a50cad5fb,,0
+BUL,Банкя 2009 (Банкя),c7920c152cb825e5f827,,0
 BUL,Divotino 2020 (Divotino),c7f5aa4d7abc406a490b,,0
 BUL,FK Svilengrad (Svilengrad),c8f791c807bf57bdc769,,0
 BUL,Kale 2023 (Ruyno),c9416d4d57fa6e0bfc08,,0
@@ -2156,10 +2254,12 @@ BUL,Volov Shumen 2007 II (Shumen),d40a80296f8fa6420a8b,,0
 BUL,Vodenichane 2017 (Vodenichane),d40c5fdc89bf757542fa,,0
 BUL,Tryavna 1922 (Tryavna),d41e15a6abc59e66e6e7,,0
 BUL,Benkovski 2021 (Petarnitsa),d4f51337891f22646c19,,0
+BUL,Казичене 1929 (Казичене),d52d8bd0aa91b4208ee9,,0
 BUL,Metalurg 1957 (Pernik),d53b25d337aaaf2746cd,,0
 BUL,Spartak (Byala),d5a66e53b54fc9356da9,,0
 BUL,Vihren,d6e5cee06c01230cb64c,,0
 BUL,Dulo (Vidin),d7149a4b62345179e17d,,0
+BUL,Искър 1945 (Нови Искър),d7d98e3ca089fedc09b0,,0
 BUL,Ogosta (Hayredin),d7fbc217cab987556a74,,0
 BUL,Benkovski (Zimnitsa),dac080e5ae2cdb3b271a,,0
 BUL,Septemvri (Dragoevo),dac8e67186b588998e2b,,0
@@ -2241,16 +2341,21 @@ BUL,Gerlovo 2016 (Obitel),fe65638b4d9ac85ca7ba,,0
 BUL,Varbitsa 2008 (Oreshe),fe94a3607154b684c307,,0
 BUL,Mezhda (Mezhda),fed4115dab16ed67f17d,,0
 BUL,Urozhay (Pirgovo),ff657891aa0ff3f4489f,,0
+CAM,Siem Reap United,122d95f80b82ab0b69c6,,0
 CAM,Preah Khan Reach Svay Rieng FC,17bb9be41fe9b683fdc2,,0
+CAM,Chheu Tom Pursat,32e874a721751a246134,,0
 CAM,Angkor Tiger,37a80422c7325c56144b,,0
 CAM,Phnom Penh Crown FC,3de546c5fa959f33c6dc,,0
 CAM,MOI Kompong Dewa,466da152dc8c7f3b33bd,,0
 CAM,Visakha,760c07c3b9bbd292004d,,0
+CAM,Lion King,8e4ded7b37599c0cd085,,0
 CAM,ISI Dangkor Senchey,961728f32a5b66af3e92,,0
+CAM,Phnom Penh City,9e2822db5798dbde4038,,0
 CAM,Kirivong Sok Sen Chey,a0de7cdffdad2ff70ba7,,0
 CAM,Boeung Ket,a1ace15464b93c966ccb,,0
 CAM,Nagaworld,b1b2c53a806acb0b272c,,0
 CAM,Life Sihanoukville,c5fa3f241bc3de5dbf95,,0
+CAM,Kandal United,d9d4756d132907e835d7,,0
 CAM,Royal Cambodian Armed Forces,f5aaca55ffbf0913e9c4,,0
 CAN,International FC B,023d38e244f0c4873fd0,,0
 CAN,Master's FA B,057e8f492e55b0e5b88b,,0
@@ -3445,6 +3550,7 @@ DJI,AS Port,ee154a89c93973b5a3d5,,1
 DOM,Salcedo FC U23,060adad3338bb2c102fb,,0
 DOM,Atlético San Cristóbal U23,1a0d0f46a6cc58367432,,0
 DOM,Jarabacoa FC U23,20b91ce11904c74935a4,,0
+DOM,Santa Fe FC,25cbde39523a4ee8bf4e,,0
 DOM,O&M FC,3a67b7df939e662bec6d,,0
 DOM,Atlético Pantoja,4da1fc174562f3f97587,,0
 DOM,Moca FC U23,54eb1876c3ca83d5a364,,0
@@ -3471,77 +3577,256 @@ DOM,Delfines del Este FC,d4c4e60d70fb4c8a7336,,0
 DOM,Delfines del Este FC U23,e106d6514741bb76f048,,0
 DOM,Vicente Noble,e849bf932fa75ca4e7e7,,0
 DOM,FC La Vega,fd8c8c5351837782e648,,0
+ECU,FC Pato Aguiar,030189bf24a8e216b185,,0
 ECU,Liga Deportiva de Cuenca,0609ae384ca7010a5c57,,0
+ECU,Star Club,0959cda15ccfbcaf134c,,0
 ECU,UTC,0a8f30ad72c45ca821a4,,0
+ECU,Deportivo Coca,0e56c7cb7c1e79ccd5d8,,0
 ECU,9 de Octubre,0e596250c345282dadb6,,0
+ECU,Club Deportivo Sudamericanos,0e87c8eff06f9303367a,,0
+ECU,Los Azules,105a0551d1ba1d65defd,,0
+ECU,Dreamers FC,11870e3b5b5f775484b2,,0
 ECU,Búhos ULVR FC,128f8ed2f2d549aae749,,0
+ECU,Atlético Azogues,13856de7fcd61c435738,,0
+ECU,Club General Miguel Iturralde,1856e9b05b74c5232459,,0
+ECU,El Globo,18e288c7722f658ea87d,,0
+ECU,Nápoli,1b462e7aa71e255d5f75,,0
+ECU,CS Bilbao,1b6984849e14f57313a3,,0
 ECU,Ciudad Canela,1cb4d955ac1c817dc93a,,0
+ECU,Club Deportivo Paladín,1e2104ca5a887fc64941,,0
+ECU,Deportivo Santa Elena Sumpa,1e443b6acefce57d4a69,,0
+ECU,América Sporting Club,1e51bf79f612a06b8136,,0
+ECU,Portoviejo FC,1e7832afbbbc19797ca1,,0
+ECU,Atlético Mineiro,1ec34bf17a30c56cd4b8,,0
 ECU,Peninsulares FC,209c5cbeaf9069446695,,0
+ECU,Club Atlético Rafaella,223c83fd6ab51d777c46,,0
+ECU,Asociación Deportiva Naval,22f1250ebfcd21aa912e,,0
+ECU,Atlético River,23a1d6e90225c535f40d,,0
+ECU,La Provincia Verde,243d14a1e753b98777a6,,0
+ECU,Sandino Fútbol Club,24d20e9dcea5017f8e90,,0
+ECU,Japan Auto FC,252a88dde5d416d9cef5,,0
+ECU,Baldor Bermeo Cabrera,2611fafbdd3b9428e2a8,,0
+ECU,Paute,281d9caab98d3e4ef2e2,,0
+ECU,Sacha Petrolero,28773e891c51666e4da2,,0
+ECU,Atlético Kin,28ae11b3c0e694b764c6,,0
 ECU,Pelileo SC,28e829b1a52bde2a90d7,,0
+ECU,Club Dearing,2bc51df0fbec27d33de5,,0
 ECU,Milagro FC,2c708bd90d4c294e8989,,0
+ECU,Perla Amazónica,2d64abfc3ac3f20de162,,0
+ECU,Titanes FC,2dd4fe6b23eac9bf4ce8,,0
+ECU,Ferrocarril Fútbol Club,2f3932a0d570324c7375,,0
+ECU,Club K’chis,2f3cd38e886f8c6b99cf,,0
+ECU,Legión Amarilla Fútbol Club,2f9644d9541d5fbd29b2,,0
 ECU,Ciudad de Yantzaza,329597efc91f89309c4f,,0
 ECU,Anaconda FC,341e5620340a9ca14fb8,,0
+ECU,Casa Deportiva Cumbre Alta,35a4ee27746ab940547e,,0
 ECU,La Troncal FC,367294f466af9ed89572,,0
+ECU,Azogues SC,36c7823dee9b7d52b0b8,,0
+ECU,Cuenca FC,37e76d53008bb734d1c2,,0
+ECU,Club Deportivo Tumbaco AV25,382d31e20629c8bd6f26,,0
+ECU,Atenas,3912cf9ad31dd25e90db,,0
+ECU,La Paz,397ff32d87a9657b558c,,0
 ECU,Santa Ana FC,3aeea2267ac3f2566efa,,0
 ECU,C.D. Espoli,3bef7b866fedd861c8b8,,0
+ECU,Triunfo City,3cb75189f2ed2288b46f,,0
+ECU,Club Deportivo FB Tonsupa,3d9eb5b1620528e3c63b,,0
+ECU,Fiorentina FC,3de4f8bbb586a974768f,,0
+ECU,CS 3 de Julio,3e25491765b58be3eacb,,0
 ECU,Macará,3f997a686606a53a7220,,1
+ECU,Leones de Junín,402431305cec53bab5c3,,0
+ECU,Firesystem FC,4038655720d827d9f4ec,,0
 ECU,Liga de Portoviejo,41053fec67877e5157d6,,0
 ECU,C.S. Patria,41ff816481e16e50d0ca,,0
 ECU,Joga Bonito Z,431ddbc7c8abea34c2ee,,0
+ECU,Valle de Catamayo,4373c26581af80199c68,,0
 ECU,Río Aguarico FC,439c8125c6dbbe3e8ae1,,0
+ECU,Club Atlético Samborondón,43d14657b3e33a76aee3,,0
 ECU,Gualaceo,43e362cf8420abe8515b,,0
 ECU,Cobras FC,45536f570e61cc28fc1f,,0
+ECU,Propraxis,4564d4c4fa5ed3fad464,,0
 ECU,Luz Valdivia FC,45d0a830a4dea50a1a6b,,0
+ECU,Club Atlético de Naranjal,463ed4ee5c89a0295f03,,0
+ECU,Chicos Malos,4642235b4f03dc52a9d0,,0
+ECU,Municipal Huamboya,471324adeb3742eed679,,0
+ECU,Italia,472f508bdf17e11843c9,,0
+ECU,Atlético Manabí,4758fb2fb36dfe9a1ece,,0
 ECU,Baños Ciudad de Fuego,47c8c43bc8b38e0f2718,,0
+ECU,Ferrocarril Oeste FC,47d31e3960e375e72d33,,0
+ECU,Panamericana SD,4834bdceb729a970b47e,,0
+ECU,Minga FC,4a51760923d2c02fb25b,,0
+ECU,Cuenca City,4a6b05084b6c043e4e3d,,0
+ECU,Santos FC,4c3fe1bfe45a8cdb73af,,0
+ECU,Cantera Orense,4d40e2ec53ee3a80634f,,0
+ECU,Ciudad de Pedernales,4eb33794de27d1944cc8,,0
+ECU,Sonorama FC,4f5936703dfbdbf123c2,,0
+ECU,Club Deportivo Ciudadelas del Norte,507ba0356f3426dd7111,,0
+ECU,Juventud Italiana,515e6c8eca71dda1b7e4,,0
 ECU,UDJ Quinindé,518c43883e12b3316d41,,0
+ECU,La Familia Fútbol Club,52509164128144ee7a2d,,0
+ECU,Ecuagénera SC,54be398a2e927b4d8c3a,,0
+ECU,Carlos Borbor Reyes,55006d2c9768c405925d,,0
 ECU,Señor Montúfar,55234bee7769d4a6e47a,,0
+ECU,Exapromo Costa,5555f2cc48931f3b50fb,,0
 ECU,Santa Fe SC,559738719b546556cca9,,0
 ECU,Deportivo Cuenca,5916d3f5ad8b7d0f5add,,1
+ECU,Africando FC,5940689b8c3b94c4e2d1,,0
+ECU,Guayaquil Fútbol Club,5bb47c14d88d43ac08df,,0
+ECU,Charapanos FC,5e3e8975708f47a3d5c9,,0
+ECU,Club Deportivo Da Encarnação,5e559b8b865a91240286,,0
+ECU,Club Atlético JBG,5e7c3382fd460e5f030b,,0
+ECU,Santo Domingo FC,610bc8d3c78f6edecb45,,0
+ECU,D’Leon FC,619a492d8eda24585f20,,0
+ECU,Santa Elena SC,63534acd546b91d9f15c,,0
+ECU,Sporting Juncal,636f30b65e8bf45290ab,,0
+ECU,El Cuartel,65638a5ce8c56dbb093e,,0
+ECU,Club Deportivo Quito Corazón,677ff44c7e4b602d16b1,,0
+ECU,León de Judá Club de Fútbol,6974ace30d08c7c9b06b,,0
+ECU,Club Deportivo Rumiñahui,6a038020776860727693,,0
+ECU,Cantera del Jubones,6a5775a5afde608fdd66,,0
 ECU,LDU Quito,6a7a880fa9e14b0e686f,,1
 ECU,Chacaritas,6c75ffa3e761632680b4,,0
 ECU,Politécnico,6d5330fffdb61e74eb9c,,0
 ECU,San Pedro del Pongo,6e7afdac972bd8bbaef3,,0
+ECU,Halley Divino Niño,6ec4606a673e64f5b91b,,0
 ECU,Delfín,6f74d385ca7af93ab6ee,,0
+ECU,Naranja Mekánica Fútbol Club,705202f902658795cd8e,,0
+ECU,Vendaval Fluminense,70a379f38202cef04fb4,,0
+ECU,Atlético Ambato,711e5b20d7f5b052c42b,,0
 ECU,Orense,72f288f87b2dc32b8ac4,,1
 ECU,Independiente Juniors,732ec9d3ac3ce292f9e1,,0
 ECU,Nazareno SC,73c158ad8efb2ac8df34,,0
+ECU,Primero de Mayo,759983805d239efd2ca5,,0
+ECU,Santa Ana,75fa6f5743e775da6c8a,,0
+ECU,Esforzados y Valientes FC,76b2251524bf89be05f9,,0
+ECU,Club Independiente Plus,77e1416652518e9f47b4,,0
+ECU,CD San Luis,7895df42e5d59f57ac56,,0
+ECU,Club América de Quito,7a7ebbdf5136f19e4958,,0
+ECU,Audaz Octubrino,7ae2dfdad1441d9bdb89,,0
+ECU,LDU El Carmen,7c686d7880f1e190c494,,0
+ECU,Germud,7ca2034e21f5fa803680,,0
+ECU,Club Atlético Wahlex,7ceae1bbd7b1f433f4ec,,0
 ECU,Colorados SC,7d4c1768b563d8789f83,,0
 ECU,San Luis del Valle,7e2ca09a221af140046a,,0
 ECU,Vicentino Dragons SC,7ebbf01b4a479276c1b8,,0
+ECU,Atl. Chone,803f1fc60763ab237e28,,0
+ECU,Juvenil Salcedo Jr,81045a9de73733dcb328,,0
+ECU,Peñarol,81d1c1dc59f430789657,,0
+ECU,Atlético Ciudad de Tulcán,824bc35718c4e32733eb,,0
+ECU,NM23,826fc26d92af22856986,,0
 ECU,Daquilema FC,83807353a550e400ff8e,,0
+ECU,Club Deportivo Everest,83835518a2684506b73c,,0
 ECU,Vinotinto Ecuador,83e15db9d6f8728dccdd,,0
 ECU,Real Puerto Quito,8453c3c42645b20e3da8,,0
+ECU,Club Sport Atlético Daule,84aa56eb1a587c68b106,,0
 ECU,La Castellana FC,84bafc2f0e4067fb1cf8,,0
+ECU,Magaly Masson,84fce255fb7c80a1bf23,,0
 ECU,Aviced FC,8712052fe2ae6608f8e6,,0
+ECU,Club Deportivo Patogol,87f4d486be7f3489aa92,,0
 ECU,Huaquillas FC,89f1d85dab40a8bd1657,,0
+ECU,Deportivo Cotopaxi,8b51cff1293c3ce9fb6f,,0
+ECU,New Sanfra SC,8bd44b7a06bbd1af324b,,0
+ECU,CD Unibolivar,8d7db7e71f38f0da522f,,0
+ECU,CD Ciudad de León,8e5180f58131d41c3c2e,,0
+ECU,Independiente JFA,8fbd3417611498ddafd6,,0
+ECU,Chivos FC,917275b1040681a1e720,,0
+ECU,Pacífico FC,947ec0e5dde3f016290d,,0
+ECU,Bolívar FC,94a076169b5ae49f3714,,0
 ECU,Cuenca Juniors,9616d6ecbeaa9de8e550,,0
+ECU,Real Fortaleza Fútbol Club,9633a23502a80eb14a01,,0
+ECU,Independiente Ibarra,97092610ff1ddcdf099c,,0
 ECU,Astillero FC,9a1da1faf7cb84eb25ee,,0
+ECU,Estrella Roja,9af06057ac393cd9efc6,,0
+ECU,Tigrillos Fútbol Club,9b888d7edeb962e30ca3,,0
 ECU,Manta,9bc188cac78518b24a95,,0
+ECU,Cristo Rey,9e202d051ce7d1e7b8ba,,0
+ECU,Juventud Minera,9f947e55407b3e6cc8c1,,0
+ECU,Deportivo Quevedo,a08cbf6e78b249be8b87,,0
+ECU,Universidad San Francisco de Quito,a24b0730f2f92a9a0aab,,0
 ECU,Mushuc Runa,a3e4d388cfa194c2b306,,0
 ECU,Club Patria,a45f06ef38acf7d91ecb,,0
 ECU,Independiente Azogues,a46fab7c381d83540a63,,0
+ECU,La Cantera FC,a4ec1d350a42a66b3965,,0
 ECU,Sagrado Corazón FC,a918c235d26efb3f0335,,0
+ECU,Huancavilca SC,ad4e0de75dcf2f92078a,,0
+ECU,Panamá Sporting Club,aef7ceb0907942c11f11,,0
+ECU,Parma FC,af9141601e0a4dce10c6,,0
 ECU,Santo Domingo,b008e889c85ee1afb21b,,0
 ECU,22 de Julio,b04737a57a624481aef6,,0
+ECU,Club Deportivo Patrón Mejía,b07780d6d6e17795248a,,0
+ECU,Guerreros de Fe Fútbol Club,b08515858a7a38ceec59,,0
+ECU,Jonathan Arroyo,b092abdb2ff9cea07b99,,0
+ECU,CSC San Camilo,b120b4a2abd53991d00b,,0
 ECU,Dunamis 04 FC,b398586808f29026bac4,,0
+ECU,Deportivo Ibarra,b42895a3525ef06dfcff,,0
+ECU,Guayas Fútbol Club,b4d7d056d5978db84f6f,,0
+ECU,Club Deportivo Aragua,b52ba940831011e16d11,,0
+ECU,SD Tréboles,b5aa05eb830d30af2f57,,0
+ECU,Balzar City Fútbol Club,b66500c9ec4a5fec361b,,0
 ECU,C.D. La Unión,be5d9e95c1dca5de02c3,,0
+ECU,Montry,bef6d87806ac1a93ed55,,0
+ECU,Centro Deportivo Juvenil,bfae4a13682e4bc43f39,,0
+ECU,Orellanense FC,c0841656314d8d6bebb1,,0
 ECU,C.D. Grecia,c0894da9b615204c8646,,0
+ECU,Santiago Píllaro,c14ef7256cbe40b9125c,,0
+ECU,Expreso Austral,c17c8772f1c89e4ed88b,,0
+ECU,Club Deportivo Meridiano,c224c98499e88ed2d8d4,,0
 ECU,Vargas Torres,c520efc8498e5a90d4ac,,0
 ECU,Imbabura SC,c66906c7f79f86e22045,,0
+ECU,Club Deportivo Alianza Élite Sport,c75260bc7ce78ba988e0,,0
 ECU,Aucas,c75fa2b6e5f916d336a9,,0
+ECU,Club Deportivo Mayor Pedro Traversari,c77695066a2c700e7ef6,,0
+ECU,Team Santa Rita,c8ec61db53950e980023,,0
 ECU,Cumbayá,c8fe1cae70017c7d06eb,,0
+ECU,Shushufindi FC,ca08fc60e02e71299e9f,,0
+ECU,Club Deportivo Vatuf,ca2f6fc69cd3835c5c8d,,0
+ECU,Cotopaxi FC,ca74e1e40058103119e1,,0
 ECU,San Antonio,cad8de1b3758edbd1076,,0
+ECU,Bonita Banana SC,cb4d1e0ca71ce129a177,,0
 ECU,Atlético Rojiblanco,cc230f9af405564e102b,,0
+ECU,Tecni Club,cc2cae0dcb25675af1bb,,0
 ECU,Deportivo Santo Domingo,cd0962bf3a6a146f694d,,0
+ECU,Fortecalza,cdd14cfdb7d894371267,,0
 ECU,El Nacional,ce572802c72f6a928d23,,0
+ECU,1ro de Mayo,cf80b5ed3dec5c87d1d0,,0
+ECU,La Cantera de Pastaza,d3227bfc97220679d827,,0
 ECU,Leones,d44b5c3b5c96bb0f55e2,,0
+ECU,El Vado,d80f24e647357066c214,,0
 ECU,Guaranda FC,d8507584443cce499454,,0
+ECU,Junior's Fútbol Club,d874ad24b7696ea3a7a4,,0
+ECU,Cisneros FC,d8819831913517ab04a0,,0
+ECU,CD Santa Rita,d935f57bea01b14e5182,,0
+ECU,Santa Isabel,daba8076d0be38df2176,,0
+ECU,SA Sancor,db888bfd326d2b9f119d,,0
+ECU,Gloria Saltos Fútbol Club,de29668d7561e3b8b1cb,,0
+ECU,New Porto,de6089e7b7a17818531a,,0
+ECU,Aussie Fútbol Club,ded016059ab617dbc2c9,,0
+ECU,Lobos Máster FC,df8764d79b346227c483,,0
+ECU,Indeco,e1520643da0a53ad44a7,,0
+ECU,Potros,e2aed648fa63a3e21ecb,,0
 ECU,Independiente del Valle,e5d8f9fb90c7811dd91b,,1
+ECU,Club Internacional de Quito,e62a057a6c8f5ba7d9f8,,0
+ECU,Puerto Valle FC,e69b677a972f632598f9,,0
+ECU,América Fútbol Club,e6b9e806c6cd8e2dacba,,0
+ECU,Los Andes FC,ec21d28a6fcace071d5d,,0
+ECU,Amazónicos FC,ec883d02dcb15dda4b76,,0
+ECU,Club Deportivo Internacional Guayaquil,ee6e9e827e73d465853d,,0
 ECU,11 de Mayo FC,eefbeafa005ee0b7947c,,0
 ECU,Mineros SC,f0ba1af707619f3e50ff,,0
+ECU,Porto City,f27b5fa3a4f985a65d7e,,0
+ECU,Jipijapa FC,f2da2b9bcfbd13a8d39f,,0
+ECU,Sociedad Deportiva Rayo,f36cadfea2a7fad7ca20,,0
+ECU,CS Norte América,f4e5a1f868697bbee54c,,0
 ECU,Insutec FC,f6620be3a7f73b8de25b,,0
+ECU,Junior FC,f78a2af41ce8b5fe425f,,0
+ECU,Los Ángeles SVC,f8350eab4a98d5cfeff2,,0
+ECU,CD Olmedo,f8878ada1c760d67565a,,0
+ECU,CBM International Soccer Club,f8ae4abb3f0b4d00a227,,0
+ECU,Calvi - CIEX Fútbol Club,fa9e4b42689456aef378,,0
 ECU,C.D. Alianza,fb94f4ff34bba3f4e24d,,0
+ECU,Loja City,fbab3cbeacd68cd83eb7,,0
+ECU,Club Atlético Giancarlo Ramos,fc1a6cd6540bd7dc0aa3,,0
 ECU,Libertad,fd7db2673ceba9cbc018,,1
+ECU,Atlético Quinindé,ff44df65d45d4a3dee98,,0
 ECU,Corinthian’s,ff9781fe6447735f900e,,0
 EGY,كوم حمادة,00efae1e52c538d11e89,,0
 EGY,Dayrot,066e6395771e11566916,,0
@@ -3673,40 +3958,24 @@ EGY,Haras El Hodoud,fb6c02af5218c1bb194c,,1
 EGY,المريخ,feb6caf7abf69319a8b3,,0
 EGY,Smouha,ff2f8e61ced821c83379,,1
 EGY,ألو إيجيبت,ff708793740899d2aa44,,0
-ENG,Billericay,0a0589eff77e92c160bb,,0
-ENG,Bromsgrove,14a9ab91661953274e1e,,0
 ENG,North Ferriby United AFC,17750bc65d274654965c,,0
 ENG,VCD Athletic,39b4b6af94849840b293,,0
-ENG,Farnham,4860c0d34782d1d608cd,,0
-ENG,Dover,495e93631a82592b7c35,,0
 ENG,Rayners Lane,5461ca1943447bfba3b2,,0
 ENG,Brantham Athletic,5cddca0916137d546a09,,0
-ENG,Welling Utd,6757baeb244477c9e013,,0
-ENG,Eastbourne,6abc540856bd59a40a05,,0
 ENG,AFC Dunstable,779f4f32e597cd11c3f6,,0
-ENG,Folkestone,77e51e6158394285e228,,0
-ENG,Bath,7e33dfe7227b7aaede64,,0
 ENG,Widnes,80076588c2c9fdf6a941,,0
 ENG,Mildenhall Town,8398b2aa682fa9e19df3,,0
-ENG,Chertsey,846a3c621343c08d0199,,0
 ENG,St Neots Town,84d3b363c73ccaf95c9c,,0
 ENG,Brixham,84f640b79eb0b211650f,,0
 ENG,Beckenham Town,94c548ef600c33baf9f8,,0
 ENG,Metropolitan Police FC,972accb71035b6745249,,0
 ENG,Bideford,9af238f03a814a4f906a,,0
-ENG,Gosport,9e73e1f0c81bd39ca3fe,,0
-ENG,Dag & Red,aa1474f3ab18297d8be4,,0
 ENG,Enfield,b3e2b9febb2e2afb0473,,0
 ENG,Ashford Town,b40dc348be3b78206ed9,,0
 ENG,Deal Town,b7ff490c6bb8353d8c1b,,0
-ENG,Chichester,b8991a371af29a614b83,,0
 ENG,Downham Town,c367435fcb4204b9e892,,0
 ENG,Portishead Town,c5da9c1bf0facec04f44,,0
-ENG,Nuneaton Borough FC,cbd5ac62b976eca19a71,,0
-ENG,Dorking,cf5430aa4c60f6840266,,0
-ENG,Harborough,d823ff4d200254bb2d85,,0
 ENG,Horndean,da586c0f005194ed5a11,,0
-ENG,AFC Telford,dd1bb5350efb9d468819,,0
 ENG,Trafford,ef9b88338cca2fe6c30a,,0
 ENG,Northwood,f72e2315506ebf1bdcbe,,0
 ENG,Nuneaton Town,west-ENG-00532bc5ea35a777ad35,,0
@@ -6398,6 +6667,7 @@ GRE,ΗΡΑΚΛΗΣ ΝΕΡΟΚΟΥΡΟΥ,04ff5d384eabf4319c63,,0
 GRE,ΧΑΡΑΥΓΙΑΚΟΣ,051d10e51ff3a944dcb5,,0
 GRE,ΑΕ ΚΑΜΠΗΣ,0628a1a188140b02112c,,0
 GRE,ΒΥΡΩΝ ΚΑΒΑΛΑΣ,06518ba5d92120391bb1,,0
+GRE,Αναγέννηση Παγουρίων,06aafab42ff47c849d4f,,0
 GRE,ΒΡΙΛΗΣΣΙΑ,078b92b3c58518a6dacd,,0
 GRE,ΠΛ Πλαταιών Α.Ο.,07af39c72773f2016ba0,,0
 GRE,ΜΑΚΕΔΟΝΙΚΟΣ ΑΛΙΣΤΡΑΤΗΣ,07bd03750b5b35ad8c88,,0
@@ -6409,6 +6679,7 @@ GRE,ΠΟΣΕΙΔΩΝ ΚΑΡΠΑΘΟΥ,083cd24ab0d24105de89,,0
 GRE,ΑΟ ΠΥΛΙΟΥ ΚΩ,08748f032e89a81f36b4,,0
 GRE,ΔΙΑΝΑ ΗΛΙΟΥΠΟΛΗΣ,09aee7921cb0ea34437a,,0
 GRE,Α.Π.Σ ΑΤΡΟΜΗΤΟΣ ΑΓ.ΓΕΩΡΓΙΟΥ,0a1dd43a5ac0d989e263,,0
+GRE,ΔΑΜΑΣΤΑ,0a386ba6a99763d89720,,0
 GRE,Α.Ο. ΑΓΙΟΥ ΟΙΚΟΥΜΕΝΙΟΥ,0ab3a3d9a49dd9a7d3c8,,0
 GRE,ΑΡΚΑΔΙ ΑΓΓΕΛΙΑΝΩΝ,0b6a5c6591cb8f6d4802,,0
 GRE,ΑΟ ΑΡΤΕΜΙΣ,0b7bd05a32cf96ea4602,,0
@@ -6421,6 +6692,7 @@ GRE,ΑΟ ΧΑΛΚΗΔΩΝ,0ddd5609b7aff079ac92,,0
 GRE,Α.Ο ΠΥΡΓΟΣ ΠΥΡΓΙΟΥ,0e6fe7214d7d707bde0f,,0
 GRE,ΛΥΚΟΒΡΥΣΗ,0f1d889fa7a8b68c5096,,0
 GRE,Απόλλων Λάρισας,0f26e81ece340ab71fda,,0
+GRE,ΟΦΑ,0f41aba0e6d39b1941f4,,0
 GRE,ΠΑΟ ΕΥΓΕΡΟΣ,0fdf9f5c79ab401a1003,,0
 GRE,Α.Ο. ΠΥΡΓΟΥ,101e3b7b3e0ffc97a079,alias,0
 GRE,ΆΣ Άσκρης Α.Ο.,1027e7a545eb6bc59a33,,0
@@ -6466,6 +6738,7 @@ GRE,ΑΟ ΠΡΟΝΝΟΙ,1ed6aae3a2a1745c4a72,,0
 GRE,ΚΕΝΤΑΥΡΟΣ ΟΛΥΜΠΙΑΚΟΣ ΛΟΥΤΡΟΥ,1f0320d1240829e63000,,0
 GRE,ΗΡΑΚΛΗΣ ΠΕΡΙΣΤΕΡΙΟΥ,1fa1b155c67adc829c68,,0
 GRE,ΕΘΝΙΚΟΣ ΤΟΛΟΥ,200c594f96a977921ee4,,0
+GRE,Δόξα Ραπτοπούλου,205baca37d3b3a5de65d,,0
 GRE,ΝΕΟΣ ΜΑΡΜΑΡΑΣ 2024,20ac478553e0c392cd67,,0
 GRE,Α.Σ ΑΤΡΟΜΗΤΟΣ ΠΤΕΛΟΠΟΥΛΑΣ,20b98a5f3801cba34861,,0
 GRE,ΠΑΝΕΡΥΘΡΑΪΚΟΣ,20dffe9c14a1d386c1c3,,0
@@ -6487,6 +6760,7 @@ GRE,ΑΓ. ΔΗΜΗΤΡΙΟΣ,2636acf6522aa5d8f8bc,,0
 GRE,ΠΕ Π.Ε.Κ.Α.,2659fe53cdfd797d8db4,,0
 GRE,ΑΠΟΛΛΩΝ ΠΟΝΤΙΩΝ ΑΠΟ,280d009ecf46d7b3acf0,,0
 GRE,ΑΛΜΥΡΟΣ,2873b8c5441617ca5c40,,0
+GRE,ΤΥΛΙΣΟΣ,28ce4553011c53dec36b,,0
 GRE,Α.Ε. ΑΜΠΕΛΟΚΗΠΩΝ,2905327f69b2dde4f047,,0
 GRE,ΠΑΝΟΜ,297eb23e4a0ca2f3889a,,0
 GRE,ΗΡΑΚΛΗΣ ΑΤΣΙΚΗΣ,29812c3c5d303b134df4,,0
@@ -6496,11 +6770,14 @@ GRE,Α.Ε. ΜΑΝΗΣ,2bcd445e961d7dc233a2,,0
 GRE,ΠΑΝΔΡΑΜΑΪΚΟΣ Α.Ο.,2bfe5b478ab88968c98b,,0
 GRE,ΠΡΟΣΟΤΣΑΝΗ Γ.Σ.,2c6449fe2b1a0e3206b6,,0
 GRE,Απόλλων Παραλιμνίου,2c898872dd80f8f75ad0,,0
+GRE,Δύναμη Αμάραντα,2cf718257f7a5401775f,,0
 GRE,ΑΣ ΕΔΕΣΣΑΙΚΟΣ,2d1b10b848023a67091a,,0
 GRE,Α.Ο ΦΥΛΛΟΥ,2d1f6fddb63a7e5d298b,,0
+GRE,Φανάρι,2d25653ce593492e8844,,0
 GRE,ΌΓ Όλυμπος Γόννων,2d61955fdce614908150,,0
 GRE,ΑΕ ΛΕΡΟΥ,2d6c1e9acc3e948c72ac,,0
 GRE,ΑΟΚ ΦΑΛΗΡΟΥ,2daf93a6675cd45a9fc4,,0
+GRE,ΝΕΟΣ ΗΡΟΔΟΤΟΣ,2df10b77ccf78d1a1f34,,0
 GRE,ΑΝΑΓΕΝΝΗΣΗ ΛΙΜΕΝΑΡΙΩΝ,2e0210a15f84e57490a7,,0
 GRE,ΑΠΣ ΚΗΦΙΣΣΟΣ,2e2e857a1ce178324a57,,0
 GRE,ΘΥΕΛΛΑ ΚΡΗΝΗΣ,2e6ae688ed602b39b5a6,,0
@@ -6524,6 +6801,7 @@ GRE,Μ ΑΛΕΞΑΝΔΡΟΣ ΠΕΛΛΑΣ,3329000edd505c88d2e7,,0
 GRE,ΡΟΥΒΑΣ,333c9dcea243d321cc41,,0
 GRE,ΗΡΑΚΛΗΣ Ν.ΦΩΚΑΙΑΣ,34081523a02c74f9cb53,,0
 GRE,ΑΚΡΙΤΑΣ ΚΟΡΩΝΗΣ,3478cce7d387791b1c5a,,0
+GRE,ΑΠΟΚ,353655664013aa9ec67e,,0
 GRE,ΑΝΑΓΕΝΝΗΣΗ ΡΥΣΙΟΥ,36e869f2354fe4b44600,,0
 GRE,ΜΑΚΡΑΚΩΜΗ-ΣΠΕΡΧΕΙΑΔΑ,388e6aab38f7b69f1c28,,0
 GRE,Α.Σ ΑΡΓΟΝΑΥΤΕΣ,389c2770fa30c8852196,,0
@@ -6554,6 +6832,7 @@ GRE,ΑΟ ΠΕΡΙΣΤΕΡΙΟΥ,43e731be6542fa3997cf,,0
 GRE,ΑΟ ΠΑΞΟΙ,44069cfd82d35185bb23,,0
 GRE,ΚΑΣΤΡΟ ΜΟΝΕΜΒΑΣΙΑΣ,4406d8b2e0f92e4044fa,,0
 GRE,ΤΕΓΕΑ,448dd407a039180556c7,,0
+GRE,ΑΟΚΙ,44b01751be8b2966ae1f,,0
 GRE,ΑΜ ΑΘΛΗΤΙΚΟΣ ΟΜΙΛΟΣ ΜΑΣΧΟΛΟΥΡΙΟΥ Η ΔΟΞΑ 1967,44b502041d8bf9554921,,0
 GRE,ΡΩΜΑΝΟΣ,44f75927ee5939126450,,0
 GRE,ΑΤΡΟΜΗΤΟΣ Π.ΑΓΙΟΝΕΡΙΟΥ,456a1fb76cb8d87d6f3d,,0
@@ -6612,6 +6891,7 @@ GRE,ΑΡΓΟΝΑΥΤΗΣ,549c7173495715309043,alias,0
 GRE,ΔΘ ΔΟΞΑ ΘΕΟΛΟΓΟΥ ΠΟΤΟΥ,54c4c7eff9bbccbbfbf9,,0
 GRE,ΓΣ ΑΛΜΥΡΟΣ,54efed668e8511303864,,0
 GRE,ΕΡΜΗΣ ΚΟΡΥΔΑΛΛΟΥ,551507f7e60a1b912ffa,,0
+GRE,ΠΑΟΚ Κομοτηνής,55676e14600734c4f43d,,0
 GRE,ΚΟΥΚΑΚΙ,56106a4b5844a8a32346,,0
 GRE,ΑΤΡΟΜΗΤΟΣ Κ.ΚΛΕΙΝΩΝ,564b99693cd2cb9a5670,,0
 GRE,ΑΠΟΛΛΩΝ,566657189b341d8f25c0,alias,0
@@ -6632,9 +6912,12 @@ GRE,ΑΟ ΑΡΗΣ ΡΕΘΥΜΝΟΥ,5caaae2fef9277ffbb49,,0
 GRE,ΑΜΙΛΛΑ ΜΟΔΙΟΥ,5d68db26f2546b7a444e,,0
 GRE,ΑΣΤΕΡΑΣ ΡΙΖΟΜΥΛΟΥ,5d7e0e5085ab79d9276f,,0
 GRE,ΘΥΕΛΛΑ ΜΕΓ.ΒΡΥΣΗΣ,5dd2da100e2082754f8e,,0
+GRE,Ίασμος,5e5e8ccb5068fbff35f7,,0
 GRE,ΑΦ Α.Ε.Σ. ΦΟΙΝΙΞ,5e604b7e3ae9d7af46d8,,0
+GRE,Ελπίς Σαπών,5ecde6d80d79de780a9a,,0
 GRE,Karditsa,5f4be95b1dd616d055ca,,0
 GRE,ΒΡΟΝΤΑΔΟΣ ΠΣ,5fa6763e68a783f91074,,0
+GRE,Φιλία,5fb344d51a6717f6b9ab,,0
 GRE,Α.Ο ΟΛΥΜΠΟΣ ΓΥΜΝΟΥ,605a98457e1fd8602df3,,0
 GRE,Α.Ο. ΟΜΟΝΟΙΑ,608f09e2bb712cdccbe6,,0
 GRE,ΑΠΟΛΛΩΝ ΣΜΥΡΝΗΣ,60a24b62b6cbf9cbc8ce,,0
@@ -6655,6 +6938,7 @@ GRE,ΑΝΟΙΞΗ,6341ae0cc615316ef9a1,,0
 GRE,Α.Σ. ΚΑΛΟΥ ΧΩΡΙΟΥ Ο ΠΥΡΓΟΣ,634858e729495f24831f,,0
 GRE,Α.Ε ΠΡΟΠΟΝΤΙΣ,6353ffac9bb15bce9ea5,,0
 GRE,ΑΡΗΣ ΑΓ. ΚΩΝΣΤΑΝΤΙΝΟΥ,63bb57fb2e6e587cbd57,,0
+GRE,Τυμφρηστός,6446671a71b3947b1b9e,,0
 GRE,ΑΕ ΝΙΚΑΙΑ,64780848f82ef4080460,,0
 GRE,ΑΤΛΑΣ,64875e9341594e398126,,0
 GRE,Ατρόμητος Χιλιομοδίου,6541a965626ed6c8d3b1,,0
@@ -6667,6 +6951,7 @@ GRE,ΙΩΝΕΣ ΑΛΙΜΟΥ,679a4305f3863b08abad,,0
 GRE,ΤΎ Τύρναβος 2005,6886b6eea31046cb21eb,,0
 GRE,Π.Ο. ΦΗΚΗΣ,69e0c301f66c6b18d172,,0
 GRE,ΕΠ Επαμεινώνδας Α.Ο.,69e6fcd0ca6316c6819d,,0
+GRE,Πόντος Θρυλορίου,6a3b484fd4329ce3c0e3,,0
 GRE,Α.Ε. ΒΑΘΥΛΛΟΥ ΠΑΝΣΑΜΙΑΚΟΥ,6a4ac2046e6192ec28cb,,0
 GRE,Α.Ο. Χαριας Ο Διγενης,6a516c3bff1c5ebf17f5,,0
 GRE,Α.Ε. ΜΥΚΟΝΟΥ Β,6a67851b77c4e0cff003,,0
@@ -6700,6 +6985,7 @@ GRE,ΦΟΙΝΙΞ ΝΙΚΗΤΗΣ 1952,7247f5663d20a502377c,,0
 GRE,ΜΙΝΩΤΑΥΡΟΣ ΜΟΥΡΝΙΩΝ,72bee09a8c058b6d62e7,,0
 GRE,ΑΠΟΛΛΩΝ ΕΥΠΑΛΙΟΥ,72c2358c405b32c554bf,,0
 GRE,ΑΜ ΑΕΜ ΜΕΛΙΣΣΑ,72e494486d2a18c593b2,,0
+GRE,ΑΣΤΕΡΑΣ ΛΗΞΟΥΡΙΟΥ,730a44c697a2968b40d8,,0
 GRE,ΑΝΑΓΕΝΝΗΣΗ ΘΑΛΑΣΣΙΑΣ,73683639332f2404d72d,,0
 GRE,ΟΑ ΟΔ. ΑΝΔΡΟΥΤΣΟΣ ΓΡΑΒΙΑΣ,73d1f2191f686f2f0098,,0
 GRE,Α.Π.Σ ΣΤΑΥΡΟΥ,74835ad62ae21dbb3bc8,,0
@@ -6764,6 +7050,7 @@ GRE,ΑΠ Α.Ψ.Ε.Σ. ΠΥΘΑΓΟΡΑΣ,8834918ea1fcf6208d71,,0
 GRE,ΕΛΛΑΣ ΑΝΩ ΚΑΛΛΙΝΙΚΗΣ,883c81a3826983656626,,0
 GRE,ΠΚ ΠΑΟΚ ΚΩΣΤΑΡΑΖΙΟΥ,88aa29cde80d83598820,,0
 GRE,ΚΡΥΟΝΕΡΙΟΥ ΑΠΟ,896c6d8396c6b07fc609,,0
+GRE,ΠΑΟ ΚΕΦΑΛΟΝΙΑΣ,8ab0e67a95890533ccfa,,0
 GRE,ΓΑΣ ΙΑΛΥΣΟΣ,8ac83a7cf9ca16b850a9,,0
 GRE,ΠΑ ΑΟ Παραλίας,8ad038c6ea27e8a477c3,,0
 GRE,ΑΠ ΠΟ ΑΛΕΞ/ΠΟΛΗΣ,8b53c80abc5ca80fc3f0,,0
@@ -6819,6 +7106,7 @@ GRE,ΔΑΦΝΗ,998c4f8cfdcd47044567,,0
 GRE,Ηρακλής Ν. Ζυγού,9997ff4962de0a13c015,,0
 GRE,ΑΓΣΑ ΘΗΣΕΑΣ ΝΕΑΣ ΜΑΚΡΗΣ,99bf562ab2234a4aba61,,0
 GRE,ΑΣ ΡΟΔΟΣ,9a22e59cb3e3f416fa78,,0
+GRE,Ακαδημία Καρπενησίου 2002,9a374bbbca013b81688c,,0
 GRE,ΜΕΛΙΓΟΥ,9a6ab36d9246a04ebac4,,0
 GRE,Αστραπή Νέας Πολιτείας,9ab047d1b8cae4c8671c,,0
 GRE,ΚΙ Κιθαιρώνας Π.Α.Σ.,9adce28d9b4bac601364,,0
@@ -6867,6 +7155,7 @@ GRE,ΑΕ ΜΑΛΕΣΙΝΑΣ 2008,a7a438339526dcd45cb4,,0
 GRE,ΜΑΚΕΔΟΝΙΚΟΣ ΑΓΙΑΣΜΑΤΟΣ,a7be90be3a651eb60bc0,,0
 GRE,ΑΕ ΠΟΝΤΙΩΝ ΕΥΜΟΙΡΟΥ,a85d7c3edb59f9ff7700,,0
 GRE,ΑΜ ΑΙΟ ΜΥΤΙΛΗΝΗΣ,a8983bdc202a79d69ba1,,0
+GRE,ΑΕ ΑΒΙΑΣ,a89c410ea8ce6df2a233,,0
 GRE,ΑΚΑΔ. ΑΜΠΕΛΑΚΙΩΝ ΑΓ. ΓΕΩΡΓΙΟΣ-ΦΛΑΜΟΙΛΙ,a8c816354570c06bad25,,0
 GRE,ΗΡΑΚΛΗΣ ΕΛΕΥΣΙΝΑΣ,a8e1686905b87d5d417b,,0
 GRE,Θύελλα Καμενικίων,a8fbed52ff1df265913c,,0
@@ -6900,6 +7189,7 @@ GRE,ΚΕΡΑΥΝΟΣ ΧΙΛΙΟΔΕΝΔΡΟΥ,b134a35c0d50005f8ca2,,0
 GRE,ΑΠΣ ΕΘΝΙΚΟΣ ΦΙΛΙΠΠΙΑΔΑΣ,b1361e603153fb3d2592,,0
 GRE,ΠΑ Π.Α.Σ.ΜΕΤΣΟΒΟΥ,b150c3ce0d32b69e4346,,0
 GRE,ΕΙΔΥΛΛΙΑΚΟΣ,b18324560ef96f2c0d75,,0
+GRE,Ακρίτες Κομοτηνής,b1d10875d98d389baf2f,,0
 GRE,ΑΓΣΣΝ ΦΟΙΝΙΚΑΣ,b2776aafb24b41ec19b1,,0
 GRE,ΑΚ Α.Σ.Μ ΚΑΡΑΙΣΚΑΚΗΣ,b282d3b599de5623a113,,0
 GRE,ΑΣ Α.Σ.ΝΕΟΚΑΙΣΑΡΕΙΑΣ,b2ec12c791fb4b81fe8c,,0
@@ -6986,6 +7276,7 @@ GRE,ΒΟΥΛΙΑΓΜΕΝΗ,cefa9bafc67fefd57ee4,,0
 GRE,Π.Α.Σ. ΤΗΝΟΥ,cefb545ad7e90eff6903,,0
 GRE,ΓΑΣ ΚΟΠΑΝΟΥ,cf5db34c33ef8c8455b9,,0
 GRE,ΠΡΟΟΔ.ΠΕΡΑΜΑΤΟΣ,cf7e8154c1365f4f304d,,0
+GRE,ΑΟΑΝ Β,d02b867f9b0d73689d13,,0
 GRE,Rodos,d02f68672094bbf1ce62,,0
 GRE,Α.Μ.Σ. ΦΙΛΩΤΙ,d033bc61259cd918b59c,,0
 GRE,Α.Σ ΕΛΛΗΣΠΟΝΤΟΣ,d0d41c9c3ab8bde6a498,,0
@@ -7009,6 +7300,7 @@ GRE,ΑΕ ΕΥΟΣΜΟΥ,d8723c4d99d18187697a,,0
 GRE,ΣΟΥΡΜΕΝΑ,d96f88cd9df166a99044,,0
 GRE,ΑΠΟΛΛΩΝ ΕΥΡΩΠΟΥ,d990470d36f9544fd128,,0
 GRE,ΠΑΝΜΟΒΡΙΑΚΟΣ ΡΙΟΛΟΥ,da4f36f938cfb2fec0fd,,0
+GRE,ΖΑΡΟΣ,da54073ffebb79fbf490,,0
 GRE,ΓΕΡΑΚΑ ΑΕ ΟΦ ΠΑΝ/ΚΟΥ,db08dccc76a79173ad8a,,0
 GRE,Α.Ο ΑΠΟΛΛΩΝ ΕΡΕΤΡΙΑΣ,db292fe222d2a650de53,,0
 GRE,Ελπίς Γενησέας,dbb0d4bb534e629857c8,,0
@@ -7070,6 +7362,7 @@ GRE,ΜΠΟΥΜΠΟΥΛΙΝΑ ΣΠΕΤΣΩΝ,ecbbbd9110296cec72ef,,0
 GRE,ΑΟ ΔΟΞΑ ΑΡΤΑΣ,ecc31b9a7222a75aad0c,,0
 GRE,ΑΡΔΑΣ ΚΑΣΤΑΝΕΩΝ,ee0b2f6d031b11310aac,,0
 GRE,Α.Σ.ΑΕΤΟΣ ΝΗΣΟΥ,ee20805bb89060baf336,,0
+GRE,ΠΟΑ Β,ee601d2fc9566383a31f,,0
 GRE,ΑΕ ΦΟΡΤΟΥΝΑ ΒΑΛΑΝΙΔΟΡΑΧΗΣ,ef37f24422bd0bb8a56e,,0
 GRE,Εθνικός Κατερίνης,ef743a4aedb4463c84f9,,0
 GRE,ΠΑΝΑΚΡΩΤΗΡΙΑΚΟΣ,efbc48285fbcf1890e31,,0
@@ -7105,6 +7398,7 @@ GRE,ΑΟ ΛΙΒΑΔΙΩΝ,f9826c1785539a5ab15b,,0
 GRE,ΑΔ Α.Π.Κ.Ο ΔΡΟΣΙΑΣ,f9a5edab397968f367a1,,0
 GRE,ΡΟΥΦ,fa3a7a7345d8fdc1572d,,0
 GRE,ΤΟ ΑΟ ΤΡΙΤΑΙΑΣ - Ο ΤΡΙΤΑΙΙΚΟΣ,fb175d9cd6d6fe526373,,0
+GRE,ΕΘΝΙΚΟΣ ΜΕΛΙΓΑΛΑ,fc07ea6170a7297c0506,,0
 GRE,ΕΡΑΝΗ ΦΙΛΙΑΤΡΩΝ,fc35cec20908cf21b850,,0
 GRE,Ασπίς Ξάνθης,fc4fec5d4b8c24d8b9d6,,0
 GRE,ΑΣ ΠΥΡΡΙΧΙΟΣ ΑΣΠ/ΡΓΟ,fc6f46bac379eb4e4efb,,0
@@ -7376,10 +7670,12 @@ HON,Cedeño,140f965887a96c53c44f,,0
 HON,Vida,1f78f4d13805698aa476,,0
 HON,San Rafael,20461004f36b93e6a408,,0
 HON,Eagle Sports,217fdb0992670900bf5e,,0
+HON,Parma FC,28b5f1f4876ae42865db,,0
 HON,Hondupino,29a04c189f18cebb7fcc,,0
 HON,Santa Rosa,38e72edd12aa68d5374b,,0
 HON,Génesis,3afe84d86ce4de16391b,,0
 HON,Cuervos FC,3c912b14fb8cd1046f9c,,0
+HON,Los Mercenarios,40db787aaf4cfd3af201,,0
 HON,CD Marathón,431b73da43f32137093e,,0
 HON,Olimpia Occidental,4c2d9ceb849b9477a986,,0
 HON,Roma FC,4e8c4fe9b81f989a36d1,,0
@@ -7390,10 +7686,14 @@ HON,Arsenal SAO,5776812d0b663d8f2c29,,0
 HON,INFOP,5b7190d504beb2a05617,,0
 HON,Gimnástico,664d7ff22458de475cb9,,0
 HON,Atlético Zelaya,69d0a4811a79844df5a6,,0
+HON,Warrior of God,73c17e4338d432524171,,0
 HON,Cruz Azul Opoa,767e542c6778ac238453,,0
 HON,San Juan,787812edd6b6868f20bb,,0
+HON,Bucaneros,8085bc77a49897c451c5,,0
 HON,Olancho,815ad18ce901ef18b858,,0
+HON,Bayer FC,8288d6153bcf440e266c,,0
 HON,Victoria,880890e45378e126780b,,0
+HON,Sol Atlético,89bdbd48d3b605df2f89,,0
 HON,Oro Verde,8f3bc95a6aefa6a6916a,,0
 HON,Piratas FC,9108c726d2bc2dc59436,,0
 HON,Marcala JR,95d37c61764c4f2546fc,,0
@@ -7413,105 +7713,209 @@ HON,Platense,c6dcdc037563fba6af9e,,0
 HON,Municipal San Esteban,c84513877e97474d4134,,0
 HON,Domingo Savio,cfecf8771dbbb587659d,,0
 HON,Parrillas One,d03122ad0b05c2d06655,,0
+HON,Jurassic Park,d71d21633641e6d98ecc,,0
 HON,Brasilia,d8f95b6ac9f6af9f616b,,0
 HON,Sampdoria,db45aaf5d0164bc0fdb8,,0
 HON,Juventus,e20d06c1aadf9c350d70,,0
 HON,UPNFM,e75e1107e0f486709cb3,,0
 HON,Independiente,e7e2862bbd7bfbf2e6c2,,0
 HON,Social Sol,ea1ac8a6d0259a4148a7,,0
+HON,Atlético San Antonio,ed5ee66e6cbc0186fa09,,0
+HON,Real Juventud,eef4686bd68312a890c7,,0
 HON,CD Olimpia,f157dbd0c7647ce23d5e,,0
 HON,FC Motagua,f1ad23f114ecf4ae62af,,0
 HON,Boca Juniors,f6be374c69d772e33453,,0
+HON,Vecindad,fd07adae26702ea7450e,,0
 HON,Juticalpa,ffc6ff73dce1c89086bf,,0
+HUN,LURKÓ FOCIMÁNIA FK,00876994c50f9a1da64e,,0
 HUN,DEVECSER SE,0125de8a7923778d1417,,0
+HUN,KÖRMENDI FOOTBALL CLUB,03c3b956a640cd7bc1ca,,0
 HUN,ÚJDOMBRÁD SE,053fd1665e709a1877af,,0
 HUN,Alpassport SIKLÓS,066eb1ab9b5f586b4bec,,0
 HUN,KK GRAIN KFT. - MEZŐFALVA,0671f4b5ed802592201f,,0
 HUN,MÁTÉSZALKAI MTK,0725f5ea7c7ec1e37923,,0
+HUN,KENDERESI VSE,074a0e0eb1b6b7f7fcba,,0
 HUN,Bánhorváti-Sajóvölgye,07c5f4224c24db791294,,0
+HUN,SÁRISÁPI BSE II.,08c72025d70a9c8668bb,,0
 HUN,KAPUVÁRI SE,08ef4d323e05e9047a2d,,0
 HUN,MEZŐBERÉNYI LE,0903f5e800d532376e57,,0
+HUN,MVD-Szig SÖPTE SE,0a03ea2a166352452731,,0
 HUN,MARTONVÁSÁR,0aaab1b0a5671f94e2a9,,0
+HUN,SZÉCSÉNY VSE,0b6759b2f0e511480e58,,0
 HUN,Tbábolna-Termálfürdő Mezőcsát,0b6e1604b087610cbff4,,0
 HUN,SZEGED-CSANÁD GROSICS AK. II.,0c2c3e149e2d75e8f7d3,,0
+HUN,Egerszalók SE,0c6b100578e3d9bde66a,,0
 HUN,CSENGER FC,0ecd64f65eceaf9c12a3,,0
+HUN,Püspökladányi LE,0f2bbd880c4ac38c8afc,,0
+HUN,CSERKESZŐLŐ SE,0f723853d7948279f400,,0
+HUN,NEO24-Hevesi LSC,0fb80e4b2824dab42c0a,,0
 HUN,BÉKÉSI FC,10c8ae38a4492201e616,,0
+HUN,VS Dunakeszi,10cf0eceb4d1441f3026,,0
 HUN,BADACSONYTOMAJI SE,1343712c031c803323e8,,0
+HUN,Vác VLSE,13dfeabbee4527b22a58,,0
+HUN,DB FUTBALL Bordány,1580cbdf2157fb95f4d9,,0
+HUN,BÁTONYTERENYEI TC-NOSE,160e6298a7871d5cb2b4,,0
+HUN,ROMHÁNY KSE,16a84d5bd0055f1d6a97,,0
 HUN,GYULAI TERMÁL FC,16c9d884464df81e2333,,0
+HUN,REAC,16f71de626abe9f5667e,,0
 HUN,SÁRBOGÁRD,181cd7391f7a715a04b4,,0
 HUN,Mezőkeresztes VSE,18a901780b478889799d,,0
+HUN,FŐVÁROSI VÍZMŰVEK SK,18d586f6075c3dc91de7,,0
 HUN,KONDOROSI TE,1953c2c13a281720f337,,0
 HUN,PTE PEAC II,1984ddd352565c36d912,,0
 HUN,TIAC VSE,1ac88f850de0795ccf7a,,0
+HUN,SCHOTT LUKÁCSHÁZA SE,1b6d467d1cbf903ec8b3,,0
+HUN,KAPOSFÜRED SC,1ba6349dbb8270916cd0,,0
 HUN,NAGYECSED RSE,1bddf6d3b0ec42dfe15f,,0
+HUN,Deszki SC,1c11f627172fc78d9961,,0
 HUN,GYOMAENDRŐDI FC,1d40662c3aa4d3a02c80,,0
+HUN,TOPONÁR SE,1d9c26650a810582a486,,0
 HUN,BTE Felsőzsolca,1e59ae3c719843ee22b0,,0
+HUN,Besenyőtelek SC,1fbf276f696d38151d3c,,0
+HUN,KŐSZEGI LÓRÁNT FC,1fca7ed9b142a319a185,,0
 HUN,DVSC II.,1ffffa3d5589236c64d4,,0
+HUN,ATOMERŐMŰ SE,20f0416f5ce911179bb5,,0
+HUN,Bestrong SC,21568ca827400b68f9df,,0
+HUN,Budakalászi MSE,226d1e844c781a43f187,,0
+HUN,MÉSZÖLY FS,2308613ea356ad7a82e4,,0
 HUN,Tarr Andráshida SC,234b19508394c477aba5,,0
 HUN,DVTK II. - OPUS TITÁNOK,23d3a11af3d7e448e996,,0
 HUN,VITNYÉD SE,244fb7677fa35131cb34,,0
+HUN,Lőrinci VSC,255dc9b3d2c5e9ba8c96,,0
+HUN,NAGYATÁDI FC,25c24824a25b848a03cb,,0
 HUN,MEZŐÖRS KSE,25db12e89fee530b96a9,,0
 HUN,NAGYKOZÁR KSE,262ae26c7cbe1bc7cbf3,,0
+HUN,BALASSAGYARMATI VSE,278ca1f963bf3135ca53,,0
+HUN,SOMOGYSÁRDI SE,2896b7629918b6f19f6d,,0
+HUN,SZÜGY-TALENT 2019,289c36a846d9bb267aa9,,0
 HUN,Sátoraljaújhelyi TKSE,28ff3707c2cf289bc99c,,0
 HUN,KSE BALÁSTYA,2b1a92c7a11c94d1dedf,,0
 HUN,UTC 1913 Kft,2c618d5f3c906d7f8467,,0
+HUN,VÉP VSE,2cc6682a302a77e98a6d,,0
+HUN,Besenyőtelki SC,2def858f8f0c4cba4bd0,,0
+HUN,JÁSZFÉNYSZARU VSE,2e079e8ce4c27e440e90,,0
 HUN,DEAC,2e10c901fea6813cc2ce,,0
 HUN,VSE-MFC,2e731440ee6fd5ed7dcf,,0
+HUN,DOM FC II.,2ebd51bc8951d9a8f77d,,0
+HUN,LÁBATLANI ESE,3075fe040c333940ab88,,0
+HUN,PRIMOIL KISÚJSZÁLLÁS SE,3180a38b2f122d48e21d,,0
+HUN,CSURGÓI TK,33ef711ee408f77e8c81,,0
+HUN,UNICUM FC MOHORA,340b30762eed540581a6,,0
 HUN,SZEGHALMI FC,340f3c8cd13c4be6de57,,0
 HUN,HALADÁS FC,359aef7150e2674a70a3,,0
 HUN,DUNAÚJVÁROS FC (Kizárva),36d33cd9bb4fe39ae5f4,,0
 HUN,PÉTI MTE,384153da48ab8dae353f,,0
+HUN,WATI KECSKÉD KSK,3942a58978484d8a94db,,0
+HUN,HAJDÚSÁMSON,397061abae753bd3e348,,0
 HUN,BALATONFÜREDI USC,39c00f95783effb54310,,0
+HUN,Sárospataki Torna Club,39cb997e604803a03fc0,,0
 HUN,GÁRDONY-AGÁRDI GYÓGYFÜRDŐ,3a44225d492e5773cb84,,0
+HUN,FC BARCS SE,3bd2cfcfb1496d4761b1,,0
+HUN,KÖRNYE SE,3c1426497e739c1b39aa,,0
+HUN,KAPOSMÉRŐ SE,3c799b51df99e052dccc,,0
+HUN,KOPPÁNYMONOSTORI SE,3d04b2c9ad86924f2eaf,,0
 HUN,Zalaszentgróti VFC,3d9c64ae00dbbe37a9ad,,0
 HUN,Parasznya SE,3dd9d866517464bb8608,,0
+HUN,TISZASZENTIMRE KSE,3e1e57293e3e7248c546,,0
 HUN,ENYING,3e2e2186b68c8084d618,,0
+HUN,SÁRVÁR FC,3fa6f00903bb999b0825,,0
 HUN,Semjénháza Se,416ed57367c0c83dbade,,0
 HUN,Sport36 KOMLÓI BÁNYÁSZ,426b8dd36fc98cca0349,,0
 HUN,Makó FC,42b0356160c0367286cd,,0
 HUN,BAKTALÓRÁNTHÁZA VSE,4372871b9fa3a2033703,,0
-HUN,Tiszasziget SE,4491319740fff46429d4,,0
+HUN,BUSE,445e8eb2edb0bfe55da5,,0
+HUN,TISZASZIGET SE,4491319740fff46429d4,,0
 HUN,ETO AKADÉMIA,44e176baf05f1209b1fe,,0
 HUN,GÁRDONY,44f8634a1e916e775131,,0
 HUN,TIHANYI FC,45c17b2e2a1042b3ec74,,0
+HUN,SZENTGOTTHÁRDI VSE,45e6a8dd86b9583ade81,,0
 HUN,NAGYSZÉNÁS SE,472972e521eb5a58f0fe,,0
+HUN,Sárréti DSK,472e1036d74797cb85ee,,0
+HUN,Vecsési FC-TriplexTargo,479614bd39e7731457d1,,0
 HUN,BONYHÁD VLC,48ef47deab6014957fa3,,0
-HUN,SZEOL SC- FK Szeged,49f642b5ef3a58d41ec6,,0
+HUN,SZEOL SC-FK Szeged,49f642b5ef3a58d41ec6,,0
+HUN,Csömör KSK,4aa34ed94799af1f0db1,,0
 HUN,Zalakomár ESE-Zalakaros,4ba8c3d0d225aa8cab6e,,0
 HUN,DAC-UP FC,4bb8910985117610c96c,,0
 HUN,VÁRPALOTAI BSK,4bfa1e64ac472480144b,,0
+HUN,Bocskai SE,4c7cc65c9e79aec31e84,,0
+HUN,JVSE-Rosenberger,4d35a642e0e2f4d7c375,,0
+HUN,Százhalombattai VUK SE,4d3e09a3cdc5cea44742,,0
 HUN,ÓZD-SAJÓVÖLGYE,4d3ed66443a039b43f50,,0
+HUN,MVD-Szig Söpte Sport Egyesület,4d7d836390b3808bda0e,,0
+HUN,NAGYTÉTÉNYI KOHÁSZ,4e713a3c730a919c6d58,,0
 HUN,Deszk SC,4f22b654ebac47b46d82,,0
+HUN,MEZŐHEGYESI SE,50412a13dd0ab3213789,,0
+HUN,HAJDÚBÖSZÖRMÉNYI TE,5048767e3906c743015b,,0
+HUN,FÜZESGYARMATI SK,50e845790861c98fbf05,,0
+HUN,KISDOROGI FC,5100e6c0d462983566cd,,0
 HUN,MAGNETIC ANDRÁSHIDA TE,519bcf3ce5c99d49b054,,0
 HUN,EDELTECH UGOD SE,5403737e6d708b151e26,,0
+HUN,REAC SPORT KFT,541545af3232243ea7ee,,0
 HUN,IBRÁNY SE,544054c64743ce40cae7,,0
 HUN,ABDA SC VVFK-BAU,545bb77c3d1cbf85ad9f,,0
+HUN,TESTVÉRISÉG-ÚJPALOTA SE,5730b3801f9e20a82293,,0
 HUN,MVSC-Miskolc,5d47c5d1ca7a31888316,,0
 HUN,Emődi ÁIDSE,5de3c188e9d22ca97fd9,,0
 HUN,SZOLNOKI MÁV FC,5ebd61e6168e2c7ef1ea,,0
+HUN,VÉRTESSOMLÓI KSK,5ebedd349430aa8d3bf9,,0
+HUN,SOMOGYSÁRD SE,5fa79996ea8a9c550b60,,0
 HUN,TISZAVASVÁRI SE,6077cf2a81c54fff2cda,,0
+HUN,NYERGESÚJFALU SE,60bf4474744118bb29bf,,0
 HUN,Sajóbábonyi VSE,62025dc07b66beb27bd6,,0
 HUN,JAMINA SE,62a563c09e05a60620ec,,0
 HUN,VSK SELLYE,62b15cfdb0da5fd933df,,0
+HUN,TÖRÖKSZENTMIKLÓSI FC-VETERINER,63ab3e104af578233ab7,,0
+HUN,TISZAKÉCSKEI LC II.,63b7c515ed4e7820845d,,0
+HUN,KELEN SC,63e554ba0a4c648a81d2,,0
 HUN,Szepetnek SE,647af0d29a9d948cee98,,0
+HUN,Monostorpályi SE,6538ac9baaf24cac159c,,0
+HUN,KabaI Meteorit SE,65ad7f6fbd939bea9cb2,,0
 HUN,Szirmabesenyő,665f2fe98c2e042b0e4b,,0
 HUN,DÉVAVÁNYAI SE,672ea01c67e090d0a706,,0
 HUN,TERMÁLFÜRDŐ FC TISZAÚJVÁROS,680b563a4f2baeab7fa8,,0
+HUN,Balmazújvárosi FC,690c6629d3235b6c7b2d,,0
+HUN,CSEPREGI SPORTEGYESÜLET,6a44e74c99ed2b1ab824,,0
+HUN,NYÍRADONY VVTK,6b4d23941a47cff578c3,,0
 HUN,BÁTASZÉK SE,6ba0b95996b43c5c08d4,,0
 HUN,SÜMEG VSE,6ba0bb7b7d615a461d8a,,0
-HUN,HAJDÚNÁNÁS FK,6e0ea00454d748ac2bc7,,0
+HUN,FLOTTA 2001 SE,6dde6dd11abc99285114,,0
+HUN,VÉRTESSOMLÓI,6dfcfb748161665b02ad,,0
+HUN,Hajdúnánás FK,6e0ea00454d748ac2bc7,,0
+HUN,HALADÁS,6e1b6b87a5742ac57c8a,,0
+HUN,BÁCSALMÁSI PVSE,6f1be5ecdf1a26b41ef5,,0
+HUN,LUDOVIKA SE,6fdb5e040b14dbf89f6e,,0
 HUN,BÖLCSKEI SE,717ef3856d9511aa2992,,0
+HUN,TABI VSC,71bdcf70ee521667e49b,,0
 HUN,FERTŐSZENTMIKLÓS SE,72e53ed85efad65c767e,,0
 HUN,CSÓR TRUCK-TRAILER,73968072d0a8a7492a65,,0
+HUN,NAGYBÁTONYI BÁNYÁSZ SC,73e9ebd0f386f419df1c,,0
 HUN,Tállya RSE,749cb32c0a19772e9493,,0
 HUN,SZAKOLY SE,74e6397d16b56d61b4d8,,0
+HUN,BÁBOLNAI SE,759ae000ce4096497168,,0
+HUN,IKOBA BETON ZSÁMBÉKI,75c22f96b4adf8ae8a24,,0
 HUN,BÓLYI SE,75e84a6a72e126ea80c7,,0
+HUN,IKARUS BSE,762f9998c89e2a13714b,,0
+HUN,NAGYBAJOMI AC,76fa6c78ca397b2e5bb1,,0
+HUN,TISE,77340505f2e9f75fdc22,,0
+HUN,Aranyszarvas SE,77606390c24208eca440,,0
 HUN,MELDE KFT. - KÁPOLNÁSNYÉK,787ee9c989f6857698da,,0
+HUN,Bélkő SE-Bélapátfalva,7899b778b909fa5aef1d,,0
 HUN,Mindszenti SC,78c804cf42b94e404fb4,,0
+HUN,KARANCSBERÉNY-ÚJBUDA LIGA,793788028d628e0ece81,,0
+HUN,Termálfürdő Mezőcsát RSE,7b7ef3076e58550e0cd4,,0
+HUN,BALMAZÚJVÁROSI FOOTBALL CLUB,7bb9de36d1126fd4eef7,,0
+HUN,Téglás VSE,7bd97370463eaf3299b8,,0
+HUN,Diósdi STC,7be16fd16c1a6f2d5e46,,0
 HUN,KISPEST-HONVÉD FC II.,7bf1cb77e70e7afdea2f,,0
 HUN,Technoroll Teskánd KSE,7d7d63d3bb7bbdfc49b3,,0
 HUN,NiT-Risk-GERGELYIUGORNYAI SE,7f8e750cd7f6cb81bda4,,0
 HUN,IKARUS-MAROSHEGY,7f98892b9c76202e74fe,,0
+HUN,Pomáz-ICO SE,811e8d9f7840029e5b83,,0
+HUN,Hajdúdorog SE,8142d188eb11237a536a,,0
+HUN,TISZASZENTIMRE SE,82266369051695143891,,0
+HUN,KECSKEMÉTI LC,82490a63e1264e233813,,0
+HUN,KISKŐRÖSI LC,8266b08aa9715dae09b2,,0
 HUN,Izsófalva SE (Kizárva),82737c81fca8a02d1f55,,0
 HUN,KISKANIZSAI SÁSKÁK,828538f87f4f73ecad57,,0
 HUN,NAGYDOBOSI LSE,82d074c73de069a4b580,,0
@@ -7523,79 +7927,168 @@ HUN,ZVFC,840508ebeded1b76be77,,0
 HUN,ZTE FC II.,841f3012a9150bb3d7fa,,0
 HUN,CSETÉNY SE,84f994d28243ae3bf1bf,,0
 HUN,Szentesi Kinizsi SZITE,8535c3d74f3d91980e05,,0
+HUN,Gyöngyöshalász SE,853ae98d763379529fd3,,0
+HUN,TOLNA VFC,8563e8421e54a23ed8ad,,0
+HUN,43.SZ.ÉPÍTŐK SK,868a2b5c4ddb4b137b9d,,0
 HUN,CSESZTREGI KSE,8752c9739d6272ca68da,,0
 HUN,DOROGI BÁNYÁSZ FC,87df824daac29ef55810,,0
 HUN,M-PERFECT HOME-ALGYŐ,88301a69d90bc58b633f,,0
+HUN,Perbál SC,88a3372f58e1c24ce20c,,0
 HUN,BSK-Alsózsolca,88c70b8d15fe2d5ca6b6,,0
 HUN,SBTC,8d7f49b7eab4fd38e486,,0
 HUN,PACAPIME Mórahalom,8dad37e75e273ded569b,,0
 HUN,Edelény-Borsodszer,90dbfed3896cbdd9c537,,0
+HUN,KECEL FC,90de2c25d00cb289828d,,0
 HUN,SÉNYŐ FC SELYEM-BER,91b594f8b6b5c36e391f,,0
 HUN,ERCSI KINIZSI,92e5224fcd48601770c6,,0
+HUN,KÉMÉNYGYÁRTÓ-MÓRAHALOM VSE I.,94eb4c6e8d77bc60b925,,0
+HUN,KISKUNFÉLEGYHÁZA,951d6552d7b31ea70cd8,,0
+HUN,FC ESZTERGOM,95f9be48a94d82c82f28,,0
+HUN,SILVER TÜZÉP KARANCSLAPUJTŐ,96d57a7da88151551bfb,,0
 HUN,WIESBAUER-GÖNYŰ SE,9704a2d0a9d333b0460c,,0
 HUN,MÓR,973114a664bbbd69fd1c,,0
 HUN,BÉKÉSCSABA 1912 ELŐRE,9853377e094b2fe6857a,,0
 HUN,GYULAHÁZA KSE,99e5c9a75c12c6267748,,0
 HUN,Hévíz SK,9b5fbdd2bc7ef063c1ba,,0
 HUN,MOHÁCSI TE 1888,9e5cd9064bccdb1e8a75,,0
+HUN,CSO-KI Sport,9e7c09379837fc23cde9,,0
 HUN,GYŐRÚJBARÁT SE,9eff607db491f3c62d63,,0
+HUN,FEGYVERNEK VSE,9f244c93dac7ad894961,,0
+HUN,Dunakanyar SE-Szentendre,9f5ef824ddb7a4a0ec2a,,0
+HUN,HARTA SE,a00170a5f6fa6b60f0ba,,0
+HUN,JÁSZBERÉNYI FC,a0281ab6ce87dd5591bb,,0
+HUN,CVSE-Vulkánürdő,a0b024166ef9954c67eb,,0
 HUN,CREDOBUS MOSONMAGYARÓVÁR,a0c9d7ddbf7742eeb4b1,alias,0
+HUN,Felsőpakonyi SE,a0d800459d554b728e6d,,0
+HUN,BUDAFOKI MTE II.,a10b1e65f45f96996726,,0
+HUN,CSERKESZŐLŐI SE,a133c940eb1bc8fcab15,,0
+HUN,II. KERÜLET UFC,a2866e46b33213cf5c10,,0
 HUN,Nagymányok-Majos,a2df35f1a438c7a3749f,,0
 HUN,OWI ZALA Bt. LETENYE SE,a3db182503e8deb5b3d9,,0
+HUN,KUNBAJAI SE,a525963c793dedd75e95,,0
+HUN,Hódmezővásárhelyi TUS,a5ffad59d99fd8e6ea8b,,0
+HUN,Marshall-ASE,a631a063d1724230a7de,,0
+HUN,CVSE-Vulkánfürdő,a6d9fa8d9cf3b5a939ec,,0
+HUN,KADARKÚT VSK,a6de4f937ebe80231275,,0
 HUN,Gyógyfürdő HARKÁNY,a6e8dcc88008429cbc3e,,0
 HUN,VILLÁNY TC,a70ef9e03e0c5cb341cc,,0
+HUN,Dunakanyar SE,a778471f9354fee961ee,,0
 HUN,CREDOBUS MOSONMAGYARÓVÁR,a8014ac797fee2a3cf3c,alias,0
 HUN,KAKASD SE,a8be52d9008356f1f467,,0
 HUN,Gesztely FC,a8cd7762fe1b0365e0ef,,0
+HUN,SZARVASKEND SE,abccbb7f869f8ba6ca26,,0
 HUN,III. KER. TVE,ac4c62a28805768a71bd,,0
+HUN,JÁNOSHIDAI SE,ac4d250cf1cb935035d3,,0
+HUN,TFSE - TENT TEAM,ae0f39c0bda69e00f700,,0
+HUN,JFC LABDARÚGÓ KFT.,aeb8a33d9f77d9b54216,,0
+HUN,UNIONE FC,aeed70d7afb51cbdefe3,,0
 HUN,UGOD SE,af5a12539c64c87f47d2,,0
+HUN,BERKENYE SE,b08cf64d4c01eafd1e6a,,0
+HUN,BALATONLELLEI SE,b0c65fa2c3b6047be586,,0
 HUN,Swisspor LENTI TE,b0de4b445ffea0fd3650,,0
+HUN,Ceglédi VSE,b148b1874cde4387dfe1,,0
+HUN,SPORTEGYESÜLET ABÁDSZALÓK,b2036c352c94a71b705e,,0
 HUN,FC FŐNIX,b3ab115ee8a6aeba8577,,0
 HUN,ÜSTÖKÖS FC BÁCSA,b44716d436f53ce5c121,,0
 HUN,VIDEOTON BARÁTI KÖR,b44e35a8f25d8612a340,,0
+HUN,LAJOSMIZSEI VLC,b4c614830797f7f43699,,0
+HUN,VIZSLÁSI SE,b4d53d4b29c9f80789db,,0
+HUN,Létavértes SC'97,b5804505a6504d7a878c,,0
 HUN,METON-FC DABAS SE,b5acd2d9d8739176bb63,,0
+HUN,SC HÍRÖS-ÉP EGYESÜLET,b5b5ca0ea9b80a0b1f9c,,0
+HUN,JÓZSA SE,b5cd2fdd07328d3feba9,,0
 HUN,FÜZESABONYI SC,b6704b70ec4f2fe25a2f,,0
 HUN,KIRÁLY SE,b6ad48521a2a0cd35a23,,0
+HUN,HÉHALOM SE,b89193df592b2773bfe9,,0
+HUN,JÁNOSHALMI SE,b97b934087c0c2fdf648,,0
 HUN,NAGYKÁLLÓI VSE,b9d98197b449368be9f4,,0
+HUN,SZAJOL KLK,ba1ff5bfed7303ed263a,,0
+HUN,TATAI AC,ba9790cdce2f451e5794,,0
+HUN,TÓSZEG KSE,bd92044955f08e5aa73e,,0
 HUN,SZENTANTALFA NVSE,be9d330ca6e6b4b519be,,0
+HUN,Újhartyán VSE,c2e79f64de8bc30c88b8,,0
+HUN,MARCALI VFC,c32f4e7b3df3dbce3522,,0
 HUN,ADONY,c3e740f770f26ea2ec04,,0
 HUN,BACSÓ BETON-CIGÁND SE,c415ecdd435423ec1361,,0
+HUN,Maklár SE,c4729befdfa20ac31350,,0
+HUN,FC BARCS,c5c9388d7d2e2569c070,,0
 HUN,BALATONALMÁDI SE,c6cb68dcae025ee4f9dd,,0
+HUN,BÁTASZÉKI SE,c7098aa5bf4d93c94a3a,,0
+HUN,Csongrád-Drakszi-gép Kft,c8aeb6fb555e9c6cbec0,,0
+HUN,Pilisi LK,c8b2878817e6f56e3605,,0
 HUN,ESK MÉNFŐCSANAK,c936bd15da44810495d0,,0
 HUN,Szerencs VSE,c9ee3915123cc298c5b8,,0
+HUN,DEAC II,ca4ef5b0ca9443996698,,0
+HUN,BALATONI VASAS SE,cb2e7fdc70200fd12f81,,0
 HUN,NYÍREGYHÁZA SPARTACUS FC II.,cb5af688fd441c49e846,,0
 HUN,1908 SZAC BUDAPEST,cc4b2c857b9ad8837fa0,,0
+HUN,EBESI SBKE,ccfec803a9deb071b139,,0
+HUN,RÁKÓCZIFALVA SE,cd9430ae19b21e9ff200,,0
+HUN,Gyöngyösi AK,cebb944b11de1c24a3b8,,0
+HUN,BAJAI LC,cf1fedec9d0baf7c8f72,,0
+HUN,CSÁKÁNYDOROSZLÓ KSE,d0075d39163ae10a4068,,0
+HUN,JUTA SE,d0a75e7b9cacacfe42c3,,0
+HUN,Bugyi-OBO SE,d0ac226bf7effd835e25,,0
 HUN,ÚRKÚT SK,d0b0454a88ea6932ae9f,,0
+HUN,FÉMALK-Dunavarsány,d0ead33a0507ad159c27,,0
+HUN,SZABADKIKÖTŐ SPORT KFT.,d1141913b83b1152ae5d,,0
 HUN,SÁRISÁPI BSE,d1677d057f9d8aca1957,,0
 HUN,SWISS KRONO-VÁSÁROSNAMÉNY,d1bcb75754229435f30f,,0
 HUN,KÓTAJ SE,d248b95198e7fa95f256,,0
+HUN,TBP SOMOS VSE,d2aca2817a500d06ca4c,,0
+HUN,Veresegyház FC-CSO-KI,d2affe3f3b67ac05e484,,0
 HUN,SÁNDORFALVI SKE,d2b43dbc38c9aaf5e35b,,0
+HUN,SÁNDORFALVI SKE I.,d5267966232b0065eff4,,0
+HUN,VÉRTESSZŐLŐSI SE,d5b10eb2a29066de2059,,0
+HUN,ABÁDSZALÓK SE,d6dfc64c521443b023c2,,0
 HUN,SÁRBOGÁRD SE,d70dbd9a5911c04ef86b,,0
 HUN,SÁROSD,d807a132cc57c28766aa,,0
+HUN,Mezőtúri AFC - RAFI,d8d83654539f3f632c0e,,0
 HUN,CSORNAI SE,d9942b624d56239ed0c6,,0
 HUN,DOMBÓVÁRI LABDARÚGÓ KLUB,da58520a5edc641ede21,,0
+HUN,TENGELICI SE,da68409b9529a0488dd3,,0
 HUN,KEMECSE - FILO SE,dadaa384e8f6828ff82d,,0
 HUN,FC ZIRC,dbbc4342cbc3a8abb960,,0
 HUN,FRUTTI DRINK-PERUTZ FC PÁPA,dc10de445cc558ddef41,,0
 HUN,Clean Star Complex Dorozsma,dccafce97bb316a56394,,0
 HUN,NYÍRMEGGYES SK,dd9bca660cb65c06bfef,,0
 HUN,GYIRMÓT FC GYŐR II.,de04e2c13373fe637b6f,,0
+HUN,UNICUM KFT. - VÉP VSE,de675ba7c5c0c84fb568,,0
+HUN,XV. KERÜLETI ISSIMO SE,e1843a907719466e6f6c,,0
 HUN,ÚJFEHÉRTÓ SE,e36436ccdacf9a5bc832,,0
+HUN,PÁSZTÓI SK - REAL-IMMO SPORT,e39dcfc9143b7b61662d,,0
 HUN,REBASE MAJOSI SE,e4204d95f25f7e514051,,0
+HUN,CSEPEL UFC,e43ee10f4525f36ec30f,,0
 HUN,PVSK,e5237a3be694e455374d,,0
 HUN,Clean Medic Zalalövői TK,e580f2b929f5c12e2fb6,,0
+HUN,TFSE-TENT BUDAPEST,e59972cf8b7137e97f74,,0
+HUN,Energia SC Gyöngyös,e5a65f3d1840a00cfee1,,0
+HUN,DIÓSJENŐI SE,e6f57e9cece3d9767668,,0
+HUN,SOLTVADKERTI TE SOLTÚT,e73d3a3ae755db2ed749,,0
 HUN,KORONCÓ KSSZE,e7ac2ef6bd48c34ee8f6,,0
+HUN,DG TÁT SE,ea7f650714f6a5f22b1a,,0
+HUN,FADDI SE,eaf3ea5250468aa592ed,,0
 HUN,LÉBÉNY SE,eafb923ecd1765e12fc6,,0
+HUN,ZAGYVARÉKASI KSE,ec3cadc24b6fed90d75b,,0
+HUN,ANDA KALOCSA FC,ed3bb740ab1614677a0e,,0
+HUN,Téglás Városi Sportegyesület,ee41ae0aab45289127ac,,0
+HUN,Aqua-General HSE,eee2d36e4c86aaa2daa5,,0
+HUN,Biatorbágyi VSE,ef73b7a9041f2aaed9e6,,0
 HUN,SZARVASI FC 1905,f009704732672358420f,,0
 HUN,OMTK-ULE 1913,f04e96c225070f9bd4a0,,0
 HUN,LAJOSKOMÁROM,f15995aceb0b52ee36f6,,0
+HUN,Eger SE II.,f3e8830b18c04cf3ad9d,,0
 HUN,OPUS TIGÁZ TATABÁNYA,f536ccf2c130d350d0ea,,0
 HUN,ESMTK,f560f05275139b4630d0,,0
 HUN,NYÍRBÁTORI LSE,f5c742aec00610bbeae3,,0
 HUN,PMFC,f62c747d03ece1228e75,,0
 HUN,MÁNDOK VSE,f69e4341e30b1504c452,,0
 HUN,KISVÁRDA MASTER GOOD II.,f8020d0dc59991abc10a,,0
+HUN,KECSKEMÉTI TE II.,fa4767e30cc1523332b8,,0
 HUN,DB Futball,fa521d7ca5f4017e6356,,0
+HUN,Felsőpakony-Hungarec KSE,fdd853060620b5e7ac8a,,0
+HUN,CSÓLYOSPÁLOS,fe3c78d015a41a04ffc5,,0
+HUN,Heréd-Kistigrisek LC,ff1312561df5b710b368,,0
 HUN,VSC 2015 VESZPRÉM,ff43734002adaf459ee6,,0
 IDN,Persikutim United,00cdaff454bc2766c24e,,0
 IDN,Pasuruan United,017b94a2f16c44e571ca,,0
@@ -8440,6 +8933,7 @@ JAM,Montego Bay United,2ddc4c576e926bd3f80e,,0
 JAM,Chapelton Maroons,32c13bbf7f16fe7ac807,,0
 JAM,Dunbeholden,33bb9ec2aa0839d08f8d,,0
 JAM,Tivoli Gardens,455c3403eb0ff288c6d4,,0
+JAM,Holland PYC,49865ab72134a40365bf,,0
 JAM,STETHS Elite,5902c69d418ba4776eac,,0
 JAM,Cavalier,5b0751874c30e9908af9,,0
 JAM,Waterhouse,61b1b55d6d9cbd724ed7,,0
@@ -8449,6 +8943,7 @@ JAM,Lime Hall CC,7e811545599e1449af83,,0
 JAM,Harbour View,7f12a56b2b5a490e3c39,,0
 JAM,Arnett Gardens,869b0d122ad3fa7d2582,,0
 JAM,Mount Pleasant FA,9431171c118b373d3f7a,,0
+JAM,Progressive FC,9533e31f76fc5d825c1e,,0
 JAM,Baptist Alliance FC,9e63aa4380bdd6cf5818,,0
 JAM,Wifi United,a81afb43e2a1c9442101,,0
 JAM,Portmore United FC,acf817111d34498f713d,,0
@@ -8672,6 +9167,7 @@ KIR,Teaoraereke FC,a7da5153ca3be5963313,,0
 KIR,Goodlife FC,cef47d3e1b9c9aeb2327,,0
 KIR,Eita FC,dc75b3a01ac0688eafdb,,0
 KOR,달서 진솔,00ac2a2ffa449b9d04fd,,1
+KOR,익산 FC,00b28bb6058abc94e1d3,,1
 KOR,Gijang United,04c6aaff51856bf4d039,,1
 KOR,예산 내포,05ed8a27906a1668e217,,1
 KOR,Jeonbuk Hyundai Motors,0844fb41016948e07b83,,1
@@ -8679,8 +9175,12 @@ KOR,Changwon FC,08738e48c68e0cd6533e,,1
 KOR,관악 벽산,088e551a85c2a7321ed8,,1
 KOR,Daegu FC,08d87c94a75102270eec,,1
 KOR,Pyeongtaek Citizen,0a09b5f502bd383bd039,,1
+KOR,대덕 백마,0a5cfce17dc62d168eaf,,1
 KOR,원주 무실,0b7a0641fdd6c66ddb85,,1
+KOR,청주 청원,0b931fb6a647d79eb1d4,,1
+KOR,인천동구 하나,0dbd404ae407e991cbea,,1
 KOR,Daegu FC B,0e19514bf91493e57a9c,,1
+KOR,충주 공설화랑,0ffc8d223cc83f4b2664,,1
 KOR,Gyeongju KHNP,1119a2899a251d0dac66,,1
 KOR,인천서구 서곶,11c3f98057ef96bcfc39,,1
 KOR,사하 낙동,1338a7494a0d5e0d407d,,1
@@ -8688,17 +9188,23 @@ KOR,울산남구 ULSAN,1370c3e7766f18c55a59,,1
 KOR,Gwangju FC,13f2e2f8225854257052,,1
 KOR,대구동구 리키다스,146becd1d43234ff7dbc,,1
 KOR,여수 아름,14c9a76051534dd4c255,,1
+KOR,거제 MOVV,15176eb4b62319751584,,1
+KOR,원주 SC,156e6c8db97b0236ab2e,,1
 KOR,유성 서부,1769fd370bd5ea77813c,,1
 KOR,강남 NISSI,1998db5fcfa66509ab89,,1
 KOR,Seosan Pioneer,1e42a4b0c5f401b89832,,1
+KOR,울산중구 똥바람,23b38635f0fe571189bd,,1
 KOR,인천중구 송월,263364913f479be4cf5f,,1
 KOR,안성 시민,269e915300b0e95c9f99,,1
 KOR,부안 동진,29b21a65bd4adf2400d9,,1
+KOR,완주 동남,2a40c951634af67aa096,,1
 KOR,인천서구 신현,2d5d3a7c13287d514774,,1
 KOR,신안 FC,2e0e3530f3f3e08ab4af,,1
 KOR,수영 펀치,3136b6330641611cb647,,1
 KOR,전주 OFC,31ed42b30d516bbde822,,1
+KOR,동래 명륜,355277e47bf7b96845c2,,1
 KOR,사하 사동,367fefd9ad910608bbe2,,1
+KOR,대구남구 일우,36aa7d09433573acbee5,,1
 KOR,수성 어울림,37729ea7123d90c933a4,,1
 KOR,세종 축구,3843b8e7f97aa2c44ad7,,1
 KOR,시흥 뉴월드,3a24a4b745ee44a92cc3,,1
@@ -8725,23 +9231,28 @@ KOR,진주 선무,59dfe09acf024213132f,,1
 KOR,Daejeon Hana Citizen,613e17aed81860a7280b,,1
 KOR,대전동구 번개,6186bfa0e1fef511c6e7,,1
 KOR,Yangpyeong FC,626ce86f40e30110afc2,,1
+KOR,전주 TNS,6310a01eb51a2468bb87,,1
 KOR,연수 송도,637134ba11c894fd3f58,,1
 KOR,충주 무궁화,658b894a461192398eec,,1
 KOR,예산 ONE,671eb1ae27fac981fada,,1
 KOR,진주 대성,6a309a2b0c8e8e535f4a,,1
 KOR,Gangwon FC,6a88949ef88765d0f35b,,1
+KOR,제천 JC,6ad69c70ec224034a1d3,,1
 KOR,대전중구 오류,6bee2b4901f034115f5c,,1
 KOR,Gangneung Citizen,6de69a97bc3b437e55aa,,1
 KOR,안동 가람,6f5055a7e939877adddc,,1
+KOR,용인 축구회,6fa11d5e47a80dbfd426,,1
 KOR,천안 쌍용,700ef193361dc7d675ca,,1
 KOR,Yeoju FC,73b26e4a9f25ab3b4856,,1
 KOR,Jincheon HR,77b91358945ebfc1e9e7,,1
+KOR,세종 언비튼,79183b624bfb29dead66,,1
 KOR,청주 아트타카,7a124f66fa9994e328cf,,1
 KOR,달서 청솔,7b6a62e6b89e3087ef6d,,1
 KOR,Incheon United,7c4824d531b73fae3211,,1
 KOR,Bucheon FC 1995,7cb8d85cf24c7abdae98,,1
 KOR,FC Seoul,80cff37b2ed71a1c3551,,1
 KOR,Jeju SK FC,822b96c2f417f1b5af49,,1
+KOR,창원 원터치,848457ecdef1f1c695ab,,1
 KOR,세종 욱일,86a8260a0aea794a1829,,1
 KOR,순천 금당,87e110402a95e782d624,,1
 KOR,대구동구 VAMOS,8883bef2e90d1f671733,,1
@@ -8752,6 +9263,7 @@ KOR,세종 금남,8e6c7cab461802b3e67e,,1
 KOR,속초 일오,8f72aed68d468d909970,,1
 KOR,용산 건융,93b142c42f270aa0a640,,1
 KOR,Pohang Steelers,95a5b314ed6a04657398,,1
+KOR,보성 BS,99b26c269687bb3abf48,,1
 KOR,인천중구 해사,9c2912511d07cf0888f4,,1
 KOR,Geoje Citizen,a0eec7ea8c1916de628f,,1
 KOR,Gimcheon Sangmu,a2a85e52b67c678a5d84,,1
@@ -8772,15 +9284,18 @@ KOR,전주 파랑새,af97e28fa7b5b9c3ecb8,,1
 KOR,세종 나래,b219841745b40ffc5d99,,1
 KOR,전주 서신,b429a73dea2cd9e3d5b8,,1
 KOR,안양 디피트,b497407465dbec5b24a1,,1
+KOR,고창 챌린지,b90a7d9c9e9a7fd4246b,,1
 KOR,완주 에버그린,bafcff4771ef91e2905a,,1
 KOR,Namyangju FC,c17a9d822466cd618da0,,1
 KOR,계양 계동,c4aa61d95d083f68ad00,,1
 KOR,진도 보배,c5770a15e40d6591dc3e,,1
+KOR,상주 화랑,c8edf88e27e3f76b9612,,1
 KOR,청주 쇼킹,cb9c4d4219fa648bc457,,1
 KOR,울산동구 청파,cd9ee1eb68d4b3545841,,1
 KOR,Jecheon Citizen,cee08c20162a20fc1999,,1
 KOR,강진 청자,cf9d5b2f3cfc5793abfc,,1
 KOR,광주동구 봉알,d1f7ac79e8c09919eed8,,1
+KOR,양산 플러즈,d2cd53eb41a41e3cb44e,,1
 KOR,아산 UPTEMPO,d577fb90174f0b9a46a1,,1
 KOR,광주북구 한울,d582eb4adbf5bcb745e5,,1
 KOR,포항 화랑,d643e19286796310e06c,,1
@@ -8789,8 +9304,10 @@ KOR,울주 삼남,d723ed55da8bf41be270,,1
 KOR,예산 중앙,d75b726f58bd979db67c,,1
 KOR,안동 비마,d7e0f5aab80290c0adc1,,1
 KOR,관악 AS,d8370b2eb9c4ccfd7c9d,,1
+KOR,이천 신둔,d84eea3f72594d1408ac,,1
 KOR,화순 화사랑,daf4d827c7c377c46cb2,,1
 KOR,강동 잇플,dbae3f4faf23b39c5c40,,1
+KOR,광주남구 ASP,dd5c5441720a6659092b,,1
 KOR,광주서구 화정,de5222f1966b6d640f5e,,1
 KOR,광주서구 한빛,dfb8484477f9b99358eb,,1
 KOR,대덕 위너스타,dfde942101d91ac6495c,,1
@@ -8807,7 +9324,9 @@ KOR,청주 CJU,ef152d7d8d2403742e09,,1
 KOR,동두천 TDC,f1e2d240000d2c37401c,,1
 KOR,Ulsan Citizen,f1f36c37c1ef26f6909d,,1
 KOR,사하 감천,f3ae34d747a4d71aba16,,1
+KOR,마포 햄튼,f5087ef825878a3b0f5c,,1
 KOR,Sejong SA,f61995e90a16d2f54eb4,,1
+KOR,춘천 막장,f73ea8158462bc0486a3,,1
 KOR,울산북구 야메,f871502436aa2209cf35,,1
 KOR,Pyeongchang United,f87a5b616576bd6e905f,,1
 KOR,Haman Citizen,f9886d194b23eb019515,,1
@@ -8973,18 +9492,72 @@ KUW,Burgan,e67ccbd26794f191eb49,,0
 KUW,Ittihad Al-Shorta,eb58f7662dc562783938,,0
 KUW,Khaitan,f324c19d84ad813200f9,,0
 KUW,Yarmouk,f7921a01802f1f682bcd,,0
+LAO,ເມືອງທ່າແຕງ,02f190ba24e288ddfffe,,0
+LAO,ເຄເອັມທີ ເອັຟຊີ,0a5500e6cad0b6fef0c5,,0
+LAO,ເມືອງໄຊ,0d4b5281b64bf1e1acd5,,0
+LAO,ເມືອງຄໍາ,10a5b62191595fe28e62,,0
+LAO,ສາມກົກວື່,1b5490e880306d3ea489,,0
+LAO,ພີເອັມ ເຊກອງ,1ddc9e397a34476d5e74,,0
+LAO,ປກສ ແຂວງ (Luang Namtha),216278b0dbcd7dd4cd59,,0
 LAO,BIS Master,325c5c47b681a51b2c54,,0
+LAO,ເຊໂນ,3e3453d5496a8414611d,,0
+LAO,ມສ ສາລະວັນ,3ff0aef518e59da3783d,,0
 LAO,Champasak Avenir,42f92dd4cffa1355c081,,0
+LAO,Legend,4c3e292ff53c4cc88aa1,,0
+LAO,ປກສ ແຂວງ (Sekong),50f9bcf9324d8ca2cd9a,,0
+LAO,ສຸລິຕາ,55cadfd75977f1018253,,0
+LAO,ປິ່ນແກ້ວ 2010,57a612fee890936c6762,,0
 LAO,Savannakhet,5be99086edcde3110d4b,,0
+LAO,ຊີພີ ສະປອດ ເມືອງເລົ່າງາມ,60931f55b1f6d09a838c,,0
+LAO,ໂຮງຫຼໍ່ ການໄຊ,622600681552a5b9c59b,,0
 LAO,Mazda GB,6515b33b1f507a5a2bf2,,0
+LAO,ໂຮງຮຽນຊ້າງເຜືອກ,65f3921fbb1b670f24c1,,0
+LAO,ປາຕິຫານ,67c6e29532058704b3b4,,0
+LAO,SDN,685e77936cbe85eac6f5,,0
+LAO,ເຄພີເອັສ ເອັຟຊີ,6ced5d444676269b85fd,,0
+LAO,ອາລີ 99 ໂມບາຍ,6e37600c6a32e6fb6672,,0
+LAO,ໂນນຫນອງຫວ້າ,6e5c760cf29af4726712,,0
+LAO,ພະແນກສຶກສາທິການ ແລະ ກິລາແຂວງ,727c0345a5167352c359,,0
+LAO,ພະແນກ ອຸດສາຫະກຳ ແລະ ການຄ້າແຂວງ,7666522f8e0f3d1beb20,,0
+LAO,ຄຣີນິກ ອຸດົມໄຊ,7a932ac28eb92955b271,,0
+LAO,SP Sign & Led,7b979d0b1c622c447de7,,0
+LAO,ພົມປັນຍາ ຟຣາມ,84500865c6a6f98f8232,,0
+LAO,ມະຫາວິທະຍາໄລສະຫວັນນະເຂດ,880f702d0800fff6d4e8,,0
+LAO,ປະສົມບ້ານ,888853073a75e3f4c575,,0
+LAO,ພູຊຽງເຮືອງ,9023d5719d3a24ba8a46,,0
+LAO,ເມືອງຄົງເຊໂດນ,91956013df2fd6d84bcb,,0
+LAO,ປກສ ແຂວງສາລະວັນ,930d70731af2f2cca26e,,0
+LAO,ບັນໄດຝັນ ເມືອງ ວາປີ,957c930c8715b7d9aa50,,0
+LAO,ທະຫານແຂວງ,96a61ae2d32dbda5068a,,0
 LAO,Oudomxay Entremets,99bdeeb254510f8fc62e,,0
+LAO,ສົງເປືອຍ,9df0af8ce86f85861c52,,0
+LAO,ສຸເປີຄີມ,a29d77be6eb7dff52283,,0
+LAO,ກອງບັນຊາການທະຫານແຂວງ,a5dc68c069355cd16bfb,,0
+LAO,ເມືອງລະມາມ,a641a637213407f89615,,0
+LAO,ຊ້າງເຜຶອກ,a665d812a56423a3bac8,,0
+LAO,ບ່າວດອຍ ເມືອງຕະໂອ້ຍ,b0c9eac47c5ffa608d88,,0
 LAO,Ezra FC,b1e33d35f1677f04a829,,0
+LAO,ທະຫານ ແຂວງສາລະວັນ,b513959fd86fbbd5e18a,,0
+LAO,ນໍ້າຫ້າ,ba6ba5a05313e65beb74,,0
 LAO,Namtha United,bbe4d0c010f4bc4b6266,,0
 LAO,Luang Prabang,c6ee90ef3698180ec5e4,,0
 LAO,Pinkeo 2010 Chanthabouly Pakse,cb8001f291a794eb89e6,,0
 LAO,Army,cefdd56008bd375a8a72,,0
 LAO,Salavan United,d0e48f63bb27e65b1b00,,0
+LAO,ກອງບັນຊາການປ້ອງກັນຄວາມສະຫງົບແຂວງ,d102377c577b9565f0db,,0
+LAO,ສະຫວັນ ບັນຊາ,d3712a088f078f3adff6,,0
+LAO,ທີມເດັກພວນ,db41c98ba315b8ca9812,,0
+LAO,ເອັຟຊີ ຈັນທະບູລີ,dce8dffdc331a89eb983,,0
+LAO,ເມດິຄໍ ເອັຟຊີ,dea7b2077c334f8ba74a,,0
+LAO,ແຟມມິລີ,e7662a7ff25498c5d516,,0
+LAO,ພິທີເຄ ຢູໄນເຕັດ,e9f1629beb56a7ca8611,,0
+LAO,ນໍ້າທາ ເອັບຊີ,ebb1ee47ac936c036cef,,0
 LAO,Young Elephants,eec692fcb9592a342110,,0
+LAO,ພົງຈະເລີນຊັບ,f090072ededbfc799ec0,,0
+LAO,ເອັສອີຊີ ຢູໄນເຕັດ,f4db86d306d3b934d411,,0
+LAO,ບາຈຽງ,f93fb2277cf7f552c1fe,,0
+LAO,ສຸລິຍະວົງ,fc5f31f5fa6ba7197aff,,0
+LAO,ນັກທຸລະກີດຫນຸ່ມ,fee78406278df564dc78,,0
 LBN,Al Akhaa Al Ahli SC Aley,1072def5b819278ab19e,,1
 LBN,Al-Hikma,1bfcb1f98abef3516590,,0
 LBN,Chabab SC Ghazieh,1c64157523566495ea3b,,1
@@ -10629,6 +11202,7 @@ PHI,Philippine Army,8a08959ca9cecc3d3be9,,0
 PHI,Aguilas–UMak,c005d8bc41c5ae846f1c,,0
 PHI,Tuloy,d9d319c111bcf46f9e27,,0
 PNG,NCD FC,16b3a3cf6e9b5ced347f,,0
+PNG,Keleiruna,1c3e645a4d9eb930f3bd,,0
 PNG,WaWa FC,1df422d90f3587824834,,0
 PNG,Agmark FC Morobe Wawens,1e8277f5e9a433399d2a,,0
 PNG,Gulf Komara FC,2123f40fb787ba00297c,,0
@@ -10647,9 +11221,13 @@ PNG,Lae City FC,6304795c176164e0a6b7,,0
 PNG,Mopu FC,661f033f1f2e2f89cef9,,0
 PNG,Sobou FC,802ee898dd8954084721,,0
 PNG,Lae City Dwellers FC,a0ead1363966322b245d,,0
+PNG,Mungkas,a46713c393276b0c8431,,0
+PNG,Panamex FC,a61603c0dc9c68ad0ca6,,0
+PNG,Asi Dua FC,af77ed1403b34a9b5a0b,,0
 PNG,Finschhafen Bavarians FC,b0626f3a4c8ce3523b7b,,0
 PNG,Savi He FC,b1534e17d4e9e9f0d227,,0
 PNG,Mudskippers FC,ca5e4bccdf5d6d9c231e,,0
+PNG,027 GY FC,cc43f834edd5b792b473,,0
 PNG,Comets FC,d3ecb5798aa0601ee2fb,,0
 PNG,Madang United FC,e9230a66e56b95c52b6c,,0
 PNG,Port Moresby Strikers,ef4acd4844e1b3e19472,,0
@@ -11433,6 +12011,7 @@ ROU,Silver Inter Zorile,0409a288d0881f11f250,,0
 ROU,Gușoeni,044c2496e31b2023761a,,0
 ROU,Viitorul Hârșova,04c2f09e864f9227d08a,,0
 ROU,Zimbrii Lerești,0533f883dac0359d1b4b,,0
+ROU,LPS Focșani,055882dcc0414d8c732c,,0
 ROU,Voința Macea,0616825460fb85e2432c,,0
 ROU,Recolta Sălcioara,06cd290e340e85008630,,0
 ROU,Cornu,0769880b36bb4e2d50df,,0
@@ -11547,6 +12126,7 @@ ROU,Gura Humorului,2c41be76c14fa5703a45,,0
 ROU,Prolaz Carașova,2c90fef784c5c8b01894,,0
 ROU,Flacăra Mihail Kogălniceanu,2cf820595b76bc3c36f5,,0
 ROU,Viitorul Săceni,2ee714bf1bb945084b6b,,0
+ROU,Viitorul Sihlea,2f0b13970e040b313a4e,,0
 ROU,Târgu Mureș 1898,2f40824e2148a8bccb00,,0
 ROU,Roseal Odorheiu Secuiesc,2f5822ccb64e0650da38,,0
 ROU,Viitorul Mihai Georgescu,3158fd9d6fdb67e52975,,0
@@ -11914,6 +12494,7 @@ ROU,Viitorul Podoleni,b3cdaf5a597069569700,,0
 ROU,Acvila Sport 2003 Giurgiu,b42afbeff23862b7e494,,0
 ROU,Vulturul Mintiu Gherlii,b47bac46f5f6f679f65a,,0
 ROU,Academia Germană,b4ade801947ab41cd1f2,,0
+ROU,Flacăra Urechești,b4cc66554aa02ebba253,,0
 ROU,Recolta Bărcănești,b5ee5de98675d1a288c6,,0
 ROU,Victoria Viișoara,b5f4537004d41e117e6d,,0
 ROU,Sport Cluj 2012,b60bba698fd285cb5d22,,0
@@ -11996,6 +12577,7 @@ ROU,Mircea Vodă,d23c701835bbba92a071,,0
 ROU,MV Călugăreni,d27630fcf4976cf40feb,,0
 ROU,Săgeata Braniștea,d2b997125e04057d7710,,0
 ROU,Mihai Bravu,d2cdf9fe01b6dbb30cb7,,0
+ROU,Avântul Tătăranu,d42391344fb809967f34,,0
 ROU,Barcău Nușfalău,d4a17901087263c97a74,,0
 ROU,Agyagfalvi Lendület Lutița,d608826c6ee72a78c0fb,,0
 ROU,Jibou,d6bc473c1bb88f92c8c3,,0
@@ -12072,6 +12654,7 @@ ROU,Tractorul Cetate,f489cd97a88d0d7a38fb,,0
 ROU,Victoria Drobeta-Turnu Severin,f48c4e1deef1de3c3db7,,0
 ROU,Gauss Bacău,f48fd5b54d6c7ef083f4,,0
 ROU,Vasile Moga Apahida,f4b123d8a48cc3e6c04a,,0
+ROU,Gloria Milcovul,f4d60966289daae01ead,,0
 ROU,Zona Rupea,f4fe15f09834f3aac7d8,,0
 ROU,Arcuș,f51dad9527703888337d,,0
 ROU,Sportul Câmpeni,f5722b1c214544876ae1,,0
@@ -12220,6 +12803,8 @@ RSA,Lethabong United,01b2443f40f4816962c8,,0
 RSA,The Bees,029c57484619693a6c9e,,0
 RSA,Lebash Football Academy,040ace7614ebe3e9572c,,0
 RSA,Hope FC,04495aa04636aa26ff5e,,0
+RSA,Matsulu Chelsea FC,0493793bcdb8c100ad14,,0
+RSA,Mogopela Wonderous,05406ce242738e86543a,,0
 RSA,Falcons,0739ad916b05729445a5,,0
 RSA,Indomitable Lions,075536c13feb8e318a47,,0
 RSA,Amsterdam United,08719414ca031c201432,,0
@@ -12229,22 +12814,30 @@ RSA,Hope FC/Sea Point Swifts,0d31036d36faf83bb7e3,,0
 RSA,Zebras,0e7bbad03434d357f0c3,,0
 RSA,JBM,10e0b294ad9e65511677,,0
 RSA,Asande,117b07dcc23374302ac0,,0
+RSA,Relentless Football Evolution,11fdd5e2ec089984ad3f,,0
 RSA,Real Movers,11fe6b929ccbb4b4adc4,,0
 RSA,Buffalo City Relatives,1234fb41252dec0d1c94,,0
 RSA,Spain FC,1270e3b388388b4f5a49,,0
 RSA,Ammar Soccer Academy,12bcfd78d8a1a8878bce,,0
 RSA,Gomora United,1303a839f6a970e35235,,0
+RSA,Ditlou FC (KwaZulu-Natal),14129cb3643df41703f6,,0
 RSA,Brave Eleven,1467c25e33fb31612ca4,,0
 RSA,Junior Callies,15aa30e707e66f214e58,,0
 RSA,Mbekweni Cosmos,15f489096b7d75f3ed65,,0
+RSA,Pampierstad Express FC,16ed5d17963520f4c7d0,,0
 RSA,Dinoko City,177f7870e74bc2e6aad4,,0
+RSA,Prides AFC,1942dab576dd45e844eb,,0
 RSA,Komani United,196dcaf0b4e8e01cf51c,,0
 RSA,Mike-1 Stars,1b1ce48c20ec323883de,,0
 RSA,Santos,1bf42aa1c42ea35a23c0,,0
+RSA,Mphehli United,1eb628bb1e700a09f4bf,,0
 RSA,Summerfield Dynamos,208fdae79c6e8551de0e,,0
 RSA,Tornado,235c698facb58d3d708b,,0
 RSA,Camdeboo Football Academy,237e01657f99f25a566c,,0
+RSA,Goue Seuns Cf,2492104e9ae6070adfa8,,0
 RSA,Gqeberha United,2587925c07138175378c,,0
+RSA,FC Spartans (Bloemfontein),27111158d6b3366bc703,,0
+RSA,Armory Football Club,275391ee7caabaec8170,,0
 RSA,SA Spear of the Nation,27c95a8d55363997d2c0,,0
 RSA,Stellenbosch FC,2851109080074228b907,,1
 RSA,Amavarara,28b7547209d1702749de,,0
@@ -12254,6 +12847,7 @@ RSA,Kimberley Saints,298a078a22d20d572b8e,,0
 RSA,Destiny United,2a14f04c7f5d8b9f33ea,,0
 RSA,Phalaborwa United,2dffe7f16c801d6c23fc,,0
 RSA,Orbit College FC,2eb43b4a48dfc6760e1c,,1
+RSA,Mafikeng Rocks,31f1faf1f974fec18a89,,0
 RSA,African Warriors,335832d813e92e32a283,,0
 RSA,Motsomotle,348a55e79487144434a6,,0
 RSA,Bloemfontein Young Tigers,3572f39d12032a9b0864,,0
@@ -12265,10 +12859,12 @@ RSA,Lesco FC,3b7a55e9d8e5e630a7a7,,0
 RSA,Newcastle All Stars,3cd54b23ba163e475942,,0
 RSA,Tubatse United,3cd7555ec3b3da14b5a7,,0
 RSA,Junction Rovers,3e50f0e15b9aef8e5009,,0
+RSA,Phinnet City FC,3f073a38c1ff3d004b8b,,0
 RSA,FC Battalion,3f08ad0cc497e9d6db7b,,0
 RSA,Mokopane PJ Stars United,3f260cb77fb0e6ea9435,,0
 RSA,City Motors,3fea7ac800ff308e67f8,,0
 RSA,Mahika Champions,40c2dc25712aa1b39cb1,,0
+RSA,Golden Palace FC,4147f25f5a3795c9377f,,0
 RSA,Home Defenders,42e28e3e92181a8a647b,,0
 RSA,Super Eagles,42f07b5aeccb9f7ef379,,0
 RSA,Makana Rhini United,450b3eecd32d2d5db919,,0
@@ -12279,8 +12875,10 @@ RSA,Kovsies,49c68d442a471aef182d,,0
 RSA,Hungry Lions,4b376b3484f8f6fd9248,,0
 RSA,Dube Continental,4c5581f22f4cbfd8b337,,0
 RSA,Baduzah Celtics,4d27eaa3aa936d21d8db,,0
+RSA,Osk Eagles FC,4e245a4500b4d8041324,,0
 RSA,Ocean Swallows,4eb5d51de33318fbe44e,,0
 RSA,NWU Tawana FC,503ceaed1c5755032f45,,0
+RSA,Bovua FC,5099cfd4cf322b7c2fbc,,0
 RSA,G Stasie,523b95d813cb17f19595,,0
 RSA,Ubuntu Spartans,53c1a2f93503296363f1,,0
 RSA,Young Bafana,540f89962b1089fbc50d,,0
@@ -12297,19 +12895,29 @@ RSA,NW Signal,5a46d4ee9b30f889b735,,0
 RSA,Amaxesibe,5aa7e7141b4db41e5716,,0
 RSA,Mighty Reds,5b4b722300b297eea257,,0
 RSA,Secunda M Stars,5b6bac58bccc009f51ac,,0
+RSA,FC Kayamandi,5d6445050d90e2dd28d3,,0
 RSA,Chess,5e43f5b87c7141319586,,0
+RSA,Abc FC,6078437350ac1247cd80,,0
 RSA,Sundays River Valley Academy,6172d8e9dba1bd2a60f7,,0
+RSA,Mkabadeli Heroes FC,623038dced5f4d9f3635,,0
 RSA,Rrr Rams,64ca0a9ca9b062fd28f0,,0
 RSA,Ramatlahohle Mohalakwena United,6649cffbc062b60546f0,,0
 RSA,Mangaung United,66fd0cc24619d3705385,,0
 RSA,Platinum City Rovers,6706a60f8914bca657e0,,0
+RSA,Harmony FC,676fdfed447147cb12bf,,0
+RSA,Gq Cavaliers FC,685b6b63fb35694dc269,,0
+RSA,Mjali All Stars,6aced9e06fea82499094,,0
 RSA,Kakamas United,6af9410cb0d67850fa4c,,0
 RSA,Gosebe United,6c39d4f2def9b1448ed7,,0
+RSA,Mavabaza United FC,6c8c5b990fb294c56270,,0
 RSA,Umlazi Young Lions,6cc9962847d58333e3f0,,0
 RSA,University of Limpopo Academy,6f029c5d4d043ede3f3d,,0
 RSA,Tshwane Univ. of Technology,6f9e3da814041cc4f7ad,,0
 RSA,FN Rangers,7154faa806725751cef4,,0
 RSA,Remember Elite Soccer Academy,7193e206b9230ef2ad35,,0
+RSA,Orkney Young Zebras Academy,731c8501138727b6b172,,0
+RSA,MP Thwala FC,74679f58f962f188ade9,,0
+RSA,Queenkay Stars FC,74eae8d74cf8457ee5ef,,0
 RSA,FC Ravens,76f715693c756fb8c5e4,,0
 RSA,Young Ones,78213fb426a687061e20,,0
 RSA,Highbury FC,792f52add65700830b8e,,0
@@ -12328,6 +12936,7 @@ RSA,Carolina Young Boys,80d25c799ad7145ecd67,,0
 RSA,Kakamas Sundowns,811fdc6c56e98d2e80eb,,0
 RSA,Gm5 United,81c8a1b63e239c50b817,,0
 RSA,Masinga United,842128f3f33469f1c8fb,,0
+RSA,Phaphama Football Club,84655ab40c7b9fb56c65,,0
 RSA,Machidi Lion Brothers,8484cba4163a7b9b614c,,0
 RSA,La Masia,84c4afc5e2f27cb11810,,0
 RSA,Nanini Na All Stars,85f4b48d66bae6eccf95,,0
@@ -12338,6 +12947,7 @@ RSA,Upington City,8a299ddcd39da6fabab5,,0
 RSA,Maties FC,8af1389569df9b558a88,,0
 RSA,Seven Stars,8c296b8779f8e980f68c,,0
 RSA,Siwelele FC,8c52b90c2fb5f1c82854,,1
+RSA,Riverside FC,8d4ccb6b1d279f7de426,,0
 RSA,Benfica,8e87b7b9ebec23a657e4,,0
 RSA,Ben 10 FC,8ee933e811f4ff76ecb1,,0
 RSA,Batalions FC,8fef9bb26afe912f2714,,0
@@ -12349,14 +12959,18 @@ RSA,Durban City,92e3a20df12ec3bc1d43,,1
 RSA,Inter City,94129a9435e56df36264,,0
 RSA,Midlands Wanderers,949e5301f3a5080e27a1,,0
 RSA,Vondwe XI Bullets,9616337a8605591491da,,0
+RSA,United FC,967eae48fa0fc36da3fc,,0
 RSA,Polokwane City,96d38d7490e794bf8c7e,,1
 RSA,Tembisa Hollywood Thunder,980ebd50b65afe3ae4fb,,0
 RSA,Umshwathi United,982852cd13a713455331,,0
 RSA,Casric Stars,98d81591a408b8e4248e,,0
 RSA,Thaba Tshwane,9a92eb7a590ff421ac6d,,0
 RSA,Stilfontein Real Hearts,9b1d561868f68e498e57,,0
+RSA,Young Boys FC,9de6311e3f5aacad1a25,,0
+RSA,University of Fort Hare FC,9e05ae193961fe9568e1,,0
 RSA,Mukondeni Young Chiefs,9e1910595f52f3faf63c,,0
 RSA,Mohlabile United,9e6ef458113d3520b0b0,,0
+RSA,Ramahantsha Blackpool FC,9e9357429ca1871f4e78,,0
 RSA,Kakamas Juventus,9eb9e544645c520a4c02,,0
 RSA,Golden Arrows,9edaf38543c16567fe78,,1
 RSA,Kamele FC,9f0e555588fcf26978d8,,0
@@ -12374,13 +12988,16 @@ RSA,Sekhukhune United,aa2ded3a051a6d8ec5a3,,1
 RSA,Hanover Park,acad1509aaf88d0dac8a,,0
 RSA,Eleven Fast Tigers,accccb3b460d20dc1633,,0
 RSA,Seaside Spurs,ae0179f43775bb0c5c36,,0
+RSA,The B Boys Academy,ae27d94c9468fafa2199,,0
 RSA,Leicesterford City,af1dac03cb2eb815d6c3,,0
 RSA,Hout Bay United,b39822709a98593120b1,,0
 RSA,Tshwane South College,b3ce36425d1dd42071f8,,0
 RSA,Njampela,b4aad667644619e9be97,,0
 RSA,Vasco da Gama,b5a96db12893062a8b92,,0
 RSA,Matta Milan,b66d0bee94590633dfce,,0
+RSA,Debunkers FC,b72a38d776a97f08f615,,0
 RSA,Drakensberg,b7ed5184aad4382bb1d4,,0
+RSA,Psd FC,b7fa2b54ca327193a118,,0
 RSA,Blues FC Development,b82d7ce9e4be1572d0f8,,0
 RSA,Royal Pirates,b8512119ab186404d27b,,0
 RSA,NC Professionals,b8c6f2a03c623105d46b,,0
@@ -12395,6 +13012,7 @@ RSA,Hillside,c098e67900b296bc640b,,0
 RSA,Hellenic,c13a9d08158ecffb7c0d,,0
 RSA,Cape Town Spurs,c13cc29b7f5e50e1cc78,,0
 RSA,Upington Tornado,c1e858808a7d70bcca95,,0
+RSA,One Football Club,c2a74b045556c9870d41,,0
 RSA,Mpheni Home Defenders,c62f107f99d7f9507256,,0
 RSA,Ditlou FC,c82e2101cf4c2e1ea9c6,,1
 RSA,Grassy Park United,c8f0a2bc2d66a2f5a098,,0
@@ -12429,18 +13047,22 @@ RSA,Middelburg United,e0f4b4220e06bb83a122,,0
 RSA,Amalawus,e3dd4c3b30088db9101c,,0
 RSA,KwaNdebele United,e70aed7fbf3de926c3fd,,0
 RSA,Soweto Super United M-17,e7bbc266db85500b600b,,0
+RSA,Elite Athletic FC,e8974aca7f367ded1933,,0
 RSA,Chippa United,e9ef57e872644ca4398a,,1
 RSA,Army Rockets FC,ebfd30c09ef5257e0d9f,,0
 RSA,Gaza United,ec6c6e4d67d5f3066d80,,0
 RSA,Zizwe United/Ikapa Sporting,eec7cefce6174dddf50e,,0
 RSA,Richards Bay FC,f0c64606a1b63058d198,,1
+RSA,Matjieskloof City FC,f11c15a83416270c5d7b,,0
 RSA,Marumo Gallants,f562e818bce528185306,,1
 RSA,Ulundi United,f580f5a3f8051f6cd4fe,,0
+RSA,Skema Unite FC,f7c11df43ee02d348535,,0
 RSA,United Rovers,f86a2c338167f9d3cbb5,,0
 RSA,Olympics,f8964ed7c42dbde50bff,,0
 RSA,Durban Pioneers,f8b4ad131c82a0063edc,,0
 RSA,Good Fellas,f8fdef642807e0fe784d,,0
 RSA,Barceloma,fa5d80ff792a4d96809e,,0
+RSA,Oriental Spurs FC,fa65120620db987fdf2b,,0
 RSA,JDR Stars,fbd89ec7b68486880d01,,0
 RSA,Central University of Free State,fcfe5e6fd1dbb6ae5dc5,,0
 RSA,Thames,fd421e45e159822eb713,,0
@@ -12732,13 +13354,15 @@ SEY,Côte d'Or,83862dbd25f4fc15b31f,,0
 SEY,PTL Bazar Brothers,8f457d2c57ab02888b92,,0
 SEY,Foresters Mont Fleuri,efc9e40db66482f5a1ae,,0
 SGP,Albirex Niigata (S),1bad0c7540d97aec3c1b,,1
+SGP,South Avenue SC,230ae4240ef8b32ac8dd,alias,1
 SGP,Katong FC,3d28eb8199fd9a695281,,1
 SGP,Singapore Khalsa Association,4b0a4f53a222d3647159,,1
 SGP,Project Vaults Oxley SC,6ba1925db593256fbbf7,,1
 SGP,Yishun Sentek Mariners,76bda9650b78c71d359e,,1
-SGP,South Avenue SC,77cbff1d53d8057260ff,,0
+SGP,South Avenue SC,77cbff1d53d8057260ff,alias,0
 SGP,Tengah FC,7d5168ed8b5811f948c1,,1
 SGP,Jungfrau Punggol FC,8d4eba96e4a6c9cfbcc0,,1
+SGP,Bishan Barx FC,b1dd39cbf24b0594c6a6,,1
 SGP,Police SA,b61b27f3cd0aaf7a7417,,1
 SGP,Bishan Barx,c78e1cd51919cce6ae8c,,0
 SGP,Singapore Cricket Club,eb8746b5c76433ba3e44,,1
@@ -12812,14 +13436,24 @@ SLV,Club Deportivo Marte Soyapango,fe58992d926e730bbe46,,0
 SLV,Inter,fe97a71a688a3ccb66c4,,0
 SOL,Southern United,0179320045e3e2648b8a,,0
 SOL,Honiara City FC,0428c5983a16b77a40df,,0
+SOL,Ailako United,0bf2be53a403c8d41412,,0
+SOL,Midwest,1e7354abaadfa0717557,,0
 SOL,Central Coast FC,1fcfbe096a34c8e79895,,0
 SOL,FC Juniper Tree,22a8511b8f8a2d89bb5f,,0
 SOL,Green Shield FC,253ec2154500d8c10a08,,0
 SOL,Ghupo Wantoks FC,287782427e0b024b54b0,,0
+SOL,Bablack,386508ead9b68c52f15d,,0
+SOL,Kwaiafa Kings,3c1c2302aa60f931a643,,0
+SOL,Aoke United,4064c0c28efd006c84c3,,0
 SOL,KOSSA FC,679280a37ed66503048f,,0
 SOL,Marist FC,7dbbcac572b814118548,,0
+SOL,W4 United,9bcfa29e254088ea2289,,0
 SOL,Waneagu United FC,9f78b13e8dc8eef4de54,,0
 SOL,SOSA FC,9ff71b5c4304f632558a,,0
+SOL,Central United,a3b58ccdcb9c2e91bf95,,0
+SOL,North West United,b0628b7c4b52854707bc,,0
+SOL,South Siders,bd1e11dce40d34339af5,,0
+SOL,Riverandors,d7322c0f2ae3c3ac1876,,0
 SOL,Laugu United FC,e1dfb794e995dc2a89f1,,0
 SOL,Malaita Kingz FC,f26e9ec6366fe310b536,,0
 SOM,Heegan,c0c549b08bc5361bcb51,,0
@@ -13617,11 +14251,22 @@ SYR,شرطة دير الزور,ee1642f15eedd95fceef,,0
 SYR,جبل الزاوية,f20991b4b7492c63b069,,0
 SYR,Al-Wahda,f8ef45202a1be033d798,,0
 SYR,التل,ff6b1045b5811348d6fd,,0
+TAH,Opoa,0c31bcb4563ab15912fd,,0
+TAH,AS Team Faehiri,2707a2ccf8c3c98da9e0,,0
+TAH,AS Jeunesse Marquisienne,3318f4f77fbfd5ef0279,,0
 TAH,Tahiti United,38c6ecfb7547404f0b3d,,1
+TAH,AS Samine A,492593ca0be74e73ac94,,0
+TAH,AS Domina,4be64c8dba8bcb807f6b,,0
 TAH,AS Dragon,4cdf865da3119c4a69fc,,0
+TAH,TRM,4e5d8369983359e521a1,,0
 TAH,AS Tiare Hinano,508692f7058152a0360d,,0
+TAH,AS Team Tahuata,56223e1513cb1579436c,,0
 TAH,AS Tiare Tahiti,57cbfae759a83f0ea907,,0
 TAH,AS Excelsior,5ac8376bc32f320dba3e,,0
+TAH,AS Poumaka,5dbb63f8a686bdda335f,,0
+TAH,AS Hoata Nui,5eb8b6a9a7f5ad88e633,,0
+TAH,AS Saint-Etienne,621931ef8fafe2365bc9,,0
+TAH,Team Terapu,6324dd781a0c87066ea7,,0
 TAH,AS Mira Reserves,6c0b57695f4cb242db3d,,0
 TAH,AS Tefana,6cd630d5ef6b09c46971,,0
 TAH,AS Central Sport,6d92e270f33e669b5e84,,0
@@ -13632,12 +14277,15 @@ TAH,AS Tohie'a FC,925dc54709b050e37cd5,,0
 TAH,FC Tahatiri,9518035fd2814fe16c49,,0
 TAH,AS Pirae,9dc9a21d13d33e475264,,0
 TAH,AS Tamarii Temanava,9dd4144b888bbcbb8d5a,,0
+TAH,AS Kaoha Club,ab31827baf9e7bd3d197,,0
 TAH,AS Tamarii Punaruu Reserves,ad205e745b2433187f06,,0
 TAH,AS Tiare Anani,af3c9e96439d069bd9e1,,0
 TAH,AS Teva i Uta,af50507e2bb57ad4dce0,,0
 TAH,AS Central Sport Reserves,b3e31836dab588c8aee7,,0
 TAH,AS Tamarii Tapuhute,b9cdd3fbcd6c4a65fa54,,0
+TAH,Faaaha Nui F,be9ccef153796cee457a,,0
 TAH,AS Taiarapu FC,c066ea0a7802dbacf41c,,0
+TAH,AS Samine B,c1b070784e0d5b5ce82d,,0
 TAH,AS Jeunes Tahitiens,c6517c3e98e66b4d8016,,0
 TAH,AS Tefana Reserves,d5ce0b32eaaa2a4d8766,,0
 TAH,AS Mira,e37d97337ca80bb009c4,,0
@@ -14677,9 +15325,12 @@ UZB,PFC Andijon,f69022403a8d14b410ee,,0
 UZB,Navoiy FA,f844d82a803da58a0d7f,,0
 VAN,Classic FC,00f97fb386c321320313,,0
 VAN,Yatel FC,06ffb46596e1b2cda278,,0
+VAN,Siaraga,0e470e58a6c1018ac9a3,,0
 VAN,Eastern Sun FC,157ba936f110fac66c2c,,0
 VAN,Waterfall FC,262daaf76d9b0cc145ca,,0
 VAN,Naka FC,267265bcfce780bb1542,,0
+VAN,Pele FC,2e901751048bc14ee8ca,,0
+VAN,Vanuatu Academy,3b4104ed93cc60a178b3,,0
 VAN,M3 United FC,3e0317b24d6815c9024c,,0
 VAN,Spirit FC,410ba5741603c41d454c,,0
 VAN,Vanuatu United FC,4a98e102ff9b75e4a173,,1
@@ -14688,17 +15339,32 @@ VAN,Mauriki FC,55279093cc75e24e2d21,,0
 VAN,LLC FC,5b4f08e83a5e38e19d95,,0
 VAN,North Efate United FC,5c4065bd8b81139bdb05,,0
 VAN,Pango Green Bird FC,5d1acf2d5b80c4761f61,,0
+VAN,Amicale CV FC,62cdd75015a19a436955,,0
+VAN,Beverly Hills United,64f2f4b3a146bb0e8d87,,0
+VAN,Tanauta,6b359b2092c1d178fa7c,,0
 VAN,Tafea FC,7393a94b345f13add17e,,0
 VAN,Malampa Revivors FC,7e3040a97fded07d16a8,,0
 VAN,United Malampa FC,7f775b19bd25fc2fa644,,0
 VAN,Ifira Black Bird FC,902bd102b9fa39769f47,,0
+VAN,AS Tewalu FC,923152a3dc39d771c544,,0
 VAN,Whitesands FC,93a426576820626dcfc9,,0
+VAN,Mala,9714b519720eee7c5ee9,,0
+VAN,Shepherds United FC,979be14ff4629ffbe3c3,,0
+VAN,Shalom FC,997f91e5128113257787,,0
 VAN,Penama FC,9b5f43e35ff4cdd7e4bd,,0
+VAN,Varona FC,a96766dd9936705d5a17,,0
 VAN,Vanuabulu FC,a9ed41fc2f036b0606a5,,0
+VAN,Seveners United FC,aa17cff56e22c8e3074b,,0
+VAN,Lakotau FC,b16cb3147a4cbfe27067,,0
 VAN,Tupuji Imere FC,ba90042e840d75959ad6,,0
+VAN,Maan Ksakes,be1dbd8ebfe0934c7ff9,,0
 VAN,Erakor Golden Star FC,c1c39a64c96e8e078291,,0
 VAN,Galaxy FC,de65db62f8d4e1c1d305,,0
+VAN,Mauwia FC,dfa3c6c5ee7a52eed612,,0
+VAN,Threeland FC,e13ade88bae09afa363f,,0
 VAN,Police FC,e202c3f348e77c9f975f,,0
+VAN,Black Diamond FC,e293ba6a5046435e585a,,0
+VAN,Taut Iamak FC,f75b462c027f91091850,,0
 VEN,"Zamora ""B""",00cdbb4f1502efc97cfb,,0
 VEN,Norte Fútbol Club,01b3ca1392e57954a2d3,,0
 VEN,Metropolitanos,0a524cf3f06f7dc3491e,,1
@@ -14721,6 +15387,7 @@ VEN,Bolívar,7e64fa4e16b99fbe136d,,0
 VEN,Angostura,82f98634fe7922e333f2,,0
 VEN,Monagas,8426ca95b38bbb548633,,1
 VEN,Real Frontera,85c5f913d6e3031e5d87,,0
+VEN,Unión Atlético Falcón,85f67f595333f385347a,,0
 VEN,Caracas,884a9f5929796b499cce,,1
 VEN,Deportivo Miranda,b3622f275ccbbc602e72,,0
 VEN,Atlético Ávila,b419343a7e746a5d4f0a,,0
@@ -14731,6 +15398,7 @@ VEN,Rayo Zuliano,c7c68e8eadddb372864e,,0
 VEN,Universidad Central,c89d0cdac9b9d48c80cf,,1
 VEN,Anzoátegui,ceb87478cc464706e362,,0
 VEN,Héroes de Falcón,d8308cb3239820dc0ca4,,0
+VEN,DL Sport,dce2e47d15341c279742,,0
 VEN,Deportivo La Guaira,ecfeeb88a28f7048ef1f,,1
 VEN,Titanes,f6b5ebf392ad6b697b4d,,0
 VEN,Industriales de Ureña,f9a46ce8ad59a1e81cdb,,0

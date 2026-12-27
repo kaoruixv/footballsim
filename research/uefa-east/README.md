@@ -1,6 +1,6 @@
 # Eastern and northern UEFA membership staging
 
-Baseline 7d6f040e, reviewed 2026-12-27. Private offline research only. No runtime packs, save changes, fixtures, scores, player data or artwork. Import into a research database only. Every association is on hold for simulation.
+Baseline 7d6f040e, reviewed 2026-12-27. Private offline research only. No runtime packs, save changes, fixtures, scores, player data or live artwork changes. See the [separate logo audit](logos/README.md). Import into a research database only. Every association is on hold for simulation.
 
 ## Using the export
 
@@ -17,7 +17,13 @@ Run `python3 research/uefa-east/validate.py` from the repository with Python 3.1
 
 Validate against dated registration lists and promotion decisions before promoting any batch. Most clubs lack individual licence and cup-entry checks. No new speculative ratings or guessed parents were supplied. Exclusions from later decisions are retrospective only. Some Wikipedia, TopikoScore, regional and federation pages are live tables and may change.
 
-* Hungarian county coverage is 8 groups in January and 7 in July. Bosnia has three RS regional lists per start, with FBiH cantonal coverage missing. Romanian July lacks Vrancea. County phase splits and withdrawals need review.
-* Greek local unions are partial. Verify Greek initials and appellations against official registrations. The conflicting Aitoloakarnania tables were omitted. Greek T3 adds two inactive January sides and Romanian T3 restores filtered entries separately in exclusions.json.
-* Bulgarian provincial lists are partial, particularly Sofia, Plovdiv and Blagoevgrad. Lovech reported no league. Russian T5 omits the Far East cup-only field. Confirm disbandments, territorial eligibility and reserve rights. Norway omits teams reported pulled before completing the table.
+* Hungarian county coverage is 20 lists per start including Budapest. The ten July Tolna entries have qualification-only status for the joint county I–II competition. Do not treat them as confirmed first division entrants. Bosnia has three RS regional lists per start, plus Tuzla canton. Other FBiH cantons remain open. July Vrancea A and B use the September AJF round-four bulletin. Short names follow January where applicable. Keep LPS Focșani separate pending review. County phase splits and withdrawals need review.
+* Greek local unions are partial. July EPS lists use published standings with January display labels for matching teams. Thrace and Evrytania tables lack games played, so check for withdrawals. Verify Greek initials and appellations against official registrations. The conflicting Aitoloakarnania tables were omitted. Greek T3 adds two inactive January sides and Romanian T3 restores filtered entries separately in exclusions.json.
+* Bulgarian provincial lists are partial, pending phase and admission review in Plovdiv and Blagoevgrad. Sofia city and province are separate. The Sofia city tables also provide three dated venue notes in groups.json. Lovech reported no league. Russian T5 omits the Far East cup-only field. Confirm disbandments, territorial eligibility and reserve rights. Norway omits teams reported pulled before completing the table.
 * Elsewhere, verify regional completeness, spellings, reserve affiliations, sporting eligibility and announcement dates. Check rules.json for the association-specific review. No positive promotion rights should be inferred from tier presence, rating, cup participation or historical promotion.
+
+## Integration audit
+
+Run `python3 research/uefa-east/reconcile.py --check` with local Git objects for database 88cf9287 and Elo f8a79ae8. Omit --check to regenerate integration.csv and refresh the external artwork references. The CSV compares the regional observations against the **prior** central import. It uses the existing ID crosswalk and exact date and competition. Of 9,805 rows, 9,291 match. The 378 absent rows lack a central club record and 136 placement-review rows already have a club ID. Neither implies a new identity. Elo method and confidence describe the pinned private openings, including 7,369 prior-only rows. Blank cells require reconciliation. No estimates are copied or substituted for approved values.
+
+Run `bash research/uefa-east/verify-import.sh` for a disposable membership rebuild. It substitutes the three regional membership exports in a clean archive of the pinned database and runs the original database and logo validators. This tests the new placements against the existing central artwork pack. It does not publish the regional artwork or rebuild Elo. The 31 review-collision records remain outside dated membership. Preserve the joint qualification and retrospective flags from the regional export when evaluating eligibility.

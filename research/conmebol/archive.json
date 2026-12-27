@@ -113,7 +113,9 @@
     "hBRA3": "https://en.wikipedia.org/wiki/2025_Campeonato_Brasileiro_S%C3%A9rie_C",
     "hBRA4": "https://en.wikipedia.org/wiki/2025_Campeonato_Brasileiro_S%C3%A9rie_D",
     "hARG3m": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2025_%28Argentina%29",
-    "hARG4m": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2025_%28Argentina%29"
+    "hARG4m": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2025_%28Argentina%29",
+    "VF": "https://nuevodia.com.ve/futbol-union-atletico-falcon-es-campeon-regional/",
+    "rssarg": "https://www.rsssf.org/tablesa/arg2025.html"
   },
   "clubs": [
     {
@@ -11829,6 +11831,22 @@
       "strength_rating": null
     },
     {
+      "club_id": "85f67f595333f385347a",
+      "association_code": "VEN",
+      "canonical_name": "Unión Atlético Falcón",
+      "confederation_id": "CONMEBOL",
+      "club_kind": "senior",
+      "strength_rating": null
+    },
+    {
+      "club_id": "dce2e47d15341c279742",
+      "association_code": "VEN",
+      "canonical_name": "DL Sport",
+      "confederation_id": "CONMEBOL",
+      "club_kind": "senior",
+      "strength_rating": null
+    },
+    {
       "club_id": "714d063d456b4ea4bd77",
       "association_code": "BOL",
       "canonical_name": "Jorge Wilstermann",
@@ -11913,6 +11931,24 @@
       "club_id": "19630a8a9e01c61b1c46",
       "association_code": "BRA",
       "canonical_name": "Monte Azul (SP)",
+      "confederation_id": "CONMEBOL",
+      "club_kind": "senior",
+      "strength_rating": null,
+      "historical_only": true
+    },
+    {
+      "club_id": "57c90b8b5cbb38246925",
+      "association_code": "ARG",
+      "canonical_name": "Club Crucero del Norte",
+      "confederation_id": "CONMEBOL",
+      "club_kind": "senior",
+      "strength_rating": null,
+      "historical_only": true
+    },
+    {
+      "club_id": "b9f9eff9c167d5325fdd",
+      "association_code": "ARG",
+      "canonical_name": "Gutiérrez Sport Club",
       "confederation_id": "CONMEBOL",
       "club_kind": "senior",
       "strength_rating": null,
@@ -13142,18 +13178,19 @@
       "name": "Liga Nacional Masculina",
       "key": "VEN3",
       "edition": "2026",
-      "rows": 5,
+      "rows": 7,
       "expected": null,
       "scope": "amateur",
       "field_check": "partial",
       "sources": [
+        "VF",
         "VN",
         "VN2",
         "VN3"
       ],
       "groups": {},
       "statuses": {
-        "listed": 5
+        "listed": 7
       },
       "stadium_rows": 0
     }
@@ -35704,6 +35741,30 @@
       "status": "listed",
       "region": "Guárico",
       "promotion_eligibility": "unverified"
+    },
+    {
+      "club_id": "85f67f595333f385347a",
+      "competition_id": "conmebol_ven3",
+      "edition": "2026",
+      "source_name": "Unión Atlético Falcón",
+      "sources": [
+        "VF"
+      ],
+      "status": "listed",
+      "region": "Falcón",
+      "promotion_eligibility": "unverified"
+    },
+    {
+      "club_id": "dce2e47d15341c279742",
+      "competition_id": "conmebol_ven3",
+      "edition": "2026",
+      "source_name": "DL Sport",
+      "sources": [
+        "VF"
+      ],
+      "status": "listed",
+      "region": "Falcón",
+      "promotion_eligibility": "unverified"
     }
   ],
   "historical_memberships": [
@@ -39505,6 +39566,348 @@
       "source_name": "Yupanqui",
       "sources": [
         "hARG4m"
+      ]
+    },
+    {
+      "club_id": "57c90b8b5cbb38246925",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Crucero del Norte",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "b9f9eff9c167d5325fdd",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Gutiérrez Sport Club",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "3f4438dc2f6795e2db3e",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Asociación Mutual Social y Deportiva Atlético de Rafaela",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "82aa14c13cd62e1bfc0b",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo General San Martín",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "c316c17c7518bcca011a",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Ciudad de Bolívar",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "3b4ee744eaaafe212b4e",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético 9 de Julio",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "379f8e59c1b5e259b782",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Social y Deportivo Gimnasia y Esgrima de Chivilcoy",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "3052e291ae5d45d21715",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo Belgrano",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "07a7fe09985a911f7ec8",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Olimpo",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "17f04757c1973e6de9cd",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Deportivo Argentino",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "11928a7afc3878f74eca",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Cipolletti Asociación Civil sin Fines de Lucro",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "60015a1015ec06f98695",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Villa Mitre",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "47c24933946003abb752",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Sarmiento",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "ec814e1c628f0bc09222",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Social y Atlético Guillermo Brown",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "b2315142827938dac7cf",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo y Biblioteca Atenas",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "e8b96bfc3a5cd17082db",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Asociación Civil Club Deportivo Rincón",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "98cb64838a5ea0ad98db",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Douglas Haig",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "0d96c6e3dfc1ec552d7a",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Costa Brava",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "c394e2ec9eca766ce752",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Sportivo Atlético Club",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "05cf5a5dec26070063f8",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Bartolomé Mitre",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "f297664687a01e8c9510",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Atlético Club San Martín",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "9c9af3838c269808d6c9",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Centro Juventud Antoniana",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "0d480e8f47d6ed311518",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Círculo Deportivo",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "e5890b6d19612c47d85a",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Kimberley",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "375598e43fab1da53f12",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Juventud Unida Universitario",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "92eda7a3a2d62746f2db",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Independiente",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "5abc9a180b76e0ba3ddf",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Asociación Club Social y Deportivo Sol de Mayo",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "c4a729dfb2dca328e2f0",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético El Linqueño",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "44c288578d8fe4fe5b13",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Sarmiento",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "35003df90c8b138e7136",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo y Social Sol de América",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "8bfe7ca0dac2d500cbc9",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Boca Unidos",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "f3b798e76d38380eae7f",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Germinal",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "fff3239c96d3e1e9e056",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético y Social Defensores de Belgrano",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "e326f78cc4c213b8149b",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Atlético Huracán Las Heras",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "4a381e95cf0fa7449a21",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club y Biblioteca Ramón Santamarina",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "d6fdf8fb275324dc0a0b",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Gimnasia y Esgrima Foot Ball Club",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "37837a1239233d671b17",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo Ben Hur",
+      "sources": [
+        "rssarg"
+      ]
+    },
+    {
+      "club_id": "fab03ad55ec9699d8f4e",
+      "competition_id": "conmebol_arg3f",
+      "edition": "2025",
+      "source_name": "Club Sportivo Estudiantes",
+      "sources": [
+        "rssarg"
       ]
     }
   ],

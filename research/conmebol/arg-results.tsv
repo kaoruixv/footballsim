@@ -1,0 +1,123 @@
+comp	club_id	position	source_name	played	wins	draws	losses	gf	ga	points	location
+ARG2	046577ece3a1047cab1a	1	Club Atlético Gimnasia y Esgrima	35	17	13	5	36	19	64	Mendoza, M
+ARG2	d7d02e6903f9773bc5be	2	Asociación Atlética Estudiantes	41	20	14	7	43	25	74	Río Cuarto, X
+ARG2	be9b32039f0fbe7f9248	3	Club Social y Deportivo Madryn	41	19	14	8	52	33	71	Puerto Madryn, U
+ARG2	56f191a118404dd74553	4	Club Atlético Estudiantes	39	20	9	10	44	23	69	Villa Devoto, C
+ARG2	47cdfd91306b937f28a3	5	Club Deportivo Morón Asociación Civil	39	17	15	7	38	20	66	Morón, B
+ARG2	53ccf7c538b042664a3a	6	Club Atlético Atlanta	37	15	14	8	34	29	59	Villa Crespo, C
+ARG2	ac27c000c26aaf209a37	7	Club Atlético Gimnasia y Esgrima	37	15	13	9	36	24	58	San Salvador de Jujuy, Y
+ARG2	b216d09e30c6046592c8	8	Club Tristán Suárez	37	13	17	7	35	25	56	Tristán Suárez, B
+ARG2	f3110a739957cd96525c	9	Club de Gimnasia y Tiro Asociación Civil	37	14	13	10	36	25	55	Salta, A
+ARG2	070c96e9b04c5b8a9994	10	Club Atlético Temperley	35	14	13	8	30	24	55	Turdera, B
+ARG2	ce4dd6978097fa02a529	11	Club Agropecuario Argentino Asociación Civil	35	15	9	11	44	36	54	Carlos Casares, B
+ARG2	cd7f79eb7309000ebf4c	12	Club Atlético Chaco For Ever	35	15	8	12	34	29	53	Resistencia, H
+ARG2	388e38b80578fdac4367	13	Club Atlético San Miguel	35	12	15	8	32	28	51	San Miguel, B
+ARG2	2026e35e509f64996394	14	Club Atlético San Martín S. Civil	35	12	14	9	32	29	50	San Miguel de Tucumán, T
+ARG2	a31f6190747703117be1	15	Club Deportivo Maipú	35	12	12	11	34	31	48	Maipú, M
+ARG2	4fdd997812fc1b04d893	16	Club Atlético Patronato de la Juventud Católica	35	12	12	11	32	30	48	Paraná, E
+ARG2	778f9de0e3aa86a610cb	17	Club Atlético Chacarita Juniors	34	12	13	9	37	29	49	Chacarita, C
+ARG2	938c5d423cd6716e1b70	18	Club Atlético Defensores de Belgrano	34	12	12	10	30	26	48	Núñez, C
+ARG2	c47845309eaea17e862a	19	Club Atlético Colegiales	34	13	8	13	26	26	47	Florida Oeste, B
+ARG2	d22916b4da13d12cc9f8	20	Club Atlético All Boys	34	8	17	9	26	25	41	Monte Castro, C
+ARG2	df891963358bf2d2d821	21	Club Atlético Nueva Chicago	34	10	11	13	27	33	41	Mataderos, C
+ARG2	e9c136ce3cdffa7f23ec	22	Club Atlético Racing Soc. Civil	34	10	11	13	38	45	41	Córdoba, X
+ARG2	efd341109061a68aecb0	23	Club Ferro Carril Oeste	34	10	11	13	24	33	41	Caballito, C
+ARG2	b48d7eaf7e9397a9db96	24	Club Atlético San Telmo	34	10	11	13	31	42	41	San Telmo, C
+ARG2	ff340d5b033a587f47c3	25	Club Atlético Mitre	34	10	10	14	28	31	40	Santiago del Estero, G
+ARG2	8e4a1f8264cc2de69685	26	Club Atlético Los Andes	34	10	10	14	28	31	40	Lomas de Zamora, B
+ARG2	56f63b1fb5923d9b7718	27	Club Atlético Güemes	34	8	16	10	28	32	40	Santiago del Estero, G
+ARG2	c4fb5b334883d0ac1206	28	Quilmes Atlético Club	34	8	14	12	30	32	38	Quilmes, B
+ARG2	e1ce34d6082b8fb4877b	29	Club Almirante Brown	34	8	12	14	28	38	36	San Justo, B
+ARG2	bbd7961e5c94548f2eb8	30	Club Atlético Central Norte	34	10	6	18	27	41	36	Salta, A
+ARG2	7ca48b43fcea797d8602	31	Club Almagro	34	7	14	13	24	31	35	Almagro, C
+ARG2	4f678129a0ec6cd302b8	32	Asociación Civil Club Atlético Colón	34	9	5	20	22	39	32	Santa Fe, S
+ARG2	8721f152a5decbdcddda	33	Arsenal Fútbol Club	34	8	10	16	38	47	34	Sarandí, B
+ARG2	4b00ed040c99d8df0f59	34	Club Atlético Alvarado	34	6	15	13	18	33	33	Mar del Plata, B
+ARG2	6095cea387661989177f	35	Club Atlético Defensores Unidos	34	3	12	19	17	52	21	Zárate, B
+ARG2	ea6d0826b3f3c6c6c1fd	36	Club Atlético Talleres	34	6	5	23	17	40	20	Remedios de Escalada, B
+ARG3m	05184d117a6564a7bb3f	1	Club Atlético Ferrocarril Midland	40	22	12	6	51	15	78	Libertad, B
+ARG3m	ea6c106384725de31ad6	2	Club Atlético Acassuso	46	17	17	12	54	49	68	San Isidro, B
+ARG3m	f7315face506d39958e0	3	Asociación Civil Deportivo Armenio	46	15	20	11	44	38	65	San Nicolás, C
+ARG3m	fc34148e4bc7c031a24d	4	Real Pilar Fútbol Club Asociación Civil	44	21	16	7	53	29	79	Pilar, B
+ARG3m	27bc8ef3d77e9b5dd5b3	5	Club Atlético Argentino de Merlo Asociación Civil	44	18	12	14	58	44	66	Merlo, B
+ARG3m	e86abbafe6d61c47d414	6	Club Atlético Villa San Carlos y Biblioteca Popular Mariano Moreno	42	15	13	14	47	50	58	Berisso, B
+ARG3m	cdce5317062d44676847	7	Asociación Civil Club Sportivo Italiano	42	14	15	13	42	35	57	Florida, B
+ARG3m	5c547e7d5bfba3a59689	8	Club Atlético Excursionistas	42	16	8	18	49	49	56	Belgrano, C
+ARG3m	6cc079ee0dec159c4b0d	9	Club Social y Dep. Flandria	42	13	17	12	30	30	56	José María Jáuregui, B
+ARG3m	f4165db7f5961553c850	10	Club Atlético Brown	40	13	15	12	41	39	54	Adrogué, B
+ARG3m	8c0c18a65b1dbf4153bf	11	Club Social y Cultural Deportivo Laferrere	40	12	17	11	44	42	53	Gregorio de Laferrere, B
+ARG3m	b5e22daadac76bef7e37	12	Club Social y Deportivo Liniers	40	15	8	17	48	48	53	San Justo, B
+ARG3m	ab6ba3876f4c1f4d2010	13	Club Social y Deportivo San Martín	40	13	13	14	46	47	52	Burzaco, B
+ARG3m	14afd77ec11801d54a85	14	Club Comunicaciones	40	14	10	16	39	41	52	Agronomía, C
+ARG3m	a647199fc427c883c535	15	Club Villa Dálmine	40	13	13	14	39	48	52	Campana, B
+ARG3m	fb49971cf4987cb9777b	16	Club Atlético Argentino de Quilmes	40	11	16	13	46	50	49	Quilmes, B
+ARG3m	eb9fda5105f4fc4faa8b	17	Club Sportivo Dock Sud	40	10	16	14	40	48	46	Dock Sud, B
+ARG3m	e6f26ddabc96ba89e16e	18	Club Social y Deportivo Merlo Asociación Civil	40	10	15	15	33	41	45	Parque San Martín, B
+ARG3m	35e7202221b0bcf7a30e	19	Club Deportivo UAI Urquiza	40	9	18	13	28	41	45	Constitución, C
+ARG3m	f71058b2bdd53719811c	20	Sacachispas Fútbol Club	40	9	17	14	34	41	44	Villa Soldati, C
+ARG3m	f14e24517c466b92567d	21	Club Atlético Fénix	40	3	14	23	23	64	23	Chacarita, C
+ARG4m	267f111c83166907cb4d	1	Asociación Civil Club Atlético Social y Deportivo Camioneros	28	17	8	3	40	13	59	Luján, B
+ARG4m	77f95f05593494aa265e	2	Club Atlético Ituzaingó Asociación Civil	30	17	8	5	36	20	59	Ituzaingó, B
+ARG4m	fca437bfdc1c3ff5701d	3	Club Luján Asociación Civil	30	15	12	3	35	15	57	Luján, B
+ARG4m	9096f37e4ef79c8f1e73	4	Club Sportivo Barracas	34	15	11	8	41	26	56	Barracas, C
+ARG4m	00504be35c43d25e4b6c	5	Club Atlético Central Córdoba	28	16	6	6	43	25	54	Rosario, S
+ARG4m	07c492848e5102208429	6	Asociación Deportiva Berazategui	28	15	5	8	41	21	50	Berazategui, B
+ARG4m	95deca543e22c29eb2b6	7	Club Social, Deportivo y Cultural Español de la República Argentina Asociación Civil	36	12	14	10	32	30	50	Parque Avellaneda, C
+ARG4m	e203ccfd069050f2eda1	8	Club Atlético Claypole	32	10	16	6	34	26	46	Claypole, B
+ARG4m	a633db7d1a12c6f6347f	9	Escuela de Recreación y Deportes Estrella del Sur	28	11	11	6	30	25	44	Alejandro Korn, B
+ARG4m	8b71cf667278c5675515	10	Club Atlético Argentino	28	12	8	8	30	27	44	Rosario, S
+ARG4m	b4aed71ad7a9cad79ce2	11	Centro Social y Recreativo Español	32	11	10	11	43	35	43	Villa Sarmiento, B
+ARG4m	25ed140add95798f3620	12	Club Deportivo y Mutual Leandro N. Alem Asociación	32	12	6	14	31	30	42	General Rodríguez, B
+ARG4m	dcd36d88f3a33d4921e3	13	Asoc. Social y Deportiva Justo J. de Urquiza	26	11	6	9	24	24	39	Caseros, B
+ARG4m	1c16dbabb24622ffc278	14	Club Atlétiico General Lamadrid	28	10	8	10	38	34	38	Villa Devoto, C
+ARG4m	5c808eea7b98b21d3ba0	15	Club Mercedes	30	10	7	13	26	32	37	Mercedes, B
+ARG4m	219a87ba51754d6009c9	16	Club Deportivo y Social Juventud Unida	28	9	9	10	26	24	36	San Miguel, B
+ARG4m	8267ce92427194373144	17	Cañuelas Fútbol Club	30	8	12	10	28	28	36	Cañuelas, B
+ARG4m	23ed78cbb138b6731d4d	18	Club Atlético Atlas	30	9	8	13	35	50	35	Chacarita, C
+ARG4m	00f37cbd8beb58577242	19	Club El Porvenir	26	8	8	10	26	30	32	Gerli, B
+ARG4m	d717a83ed665ee547a55	20	Club Social y Deportivo Yupanqui	30	8	8	14	33	41	32	Villa Lugano, C
+ARG4m	c9f39d648d09f5aa90e2	21	Club Social Cultural Deportivo Centro de Fomento y Biblioteca Popular Gral J. de San Martín Defensores de Cambaceres	26	7	5	14	22	33	26	Ensenada, B
+ARG4m	c4fcace055d46b134f0a	22	Club Social y Deportivo Muñiz	26	6	8	12	14	26	26	Muñiz, B
+ARG4m	c39a23e5a7a3d7faea38	23	Club Atlético Lugano	26	6	8	12	22	35	26	Villa Lugano, C
+ARG4m	f01bfc489325a1503b88	24	Club Atlético Deportivo Paraguayo	28	6	8	14	18	35	26	Barracas, C
+ARG4m	0bc783a8d9a567563e70	25	Club Social y Deportivo Central Ballester	29	4	12	13	21	39	24	Boulogne, B
+ARG4m	7e230d88073248b80430	26	Club Atlético Victoriano Arenas	28	5	8	15	24	43	23	Valentín Alsina, B
+ARG4m	cc2ce2d3e85b80c98e22	27	Club Atlético Puerto Nuevo	27	6	2	19	22	46	20	Campana, B
+ARG3f	3f4438dc2f6795e2db3e	1	Asociación Mutual Social y Deportiva Atlético de Rafaela	35	20	9	6	42	25	69	Rafaela, S
+ARG3f	82aa14c13cd62e1bfc0b	2	Club Sportivo General San Martín	36	17	10	9	54	31	61	Formosa, P
+ARG3f	c316c17c7518bcca011a	3	Club Ciudad de Bolívar	29	17	7	5	43	16	58	Bolívar, B
+ARG3f	3b4ee744eaaafe212b4e	4	Club Atlético 9 de Julio	34	14	10	10	41	35	52	Rafaela, S
+ARG3f	379f8e59c1b5e259b782	5	Club Social y Deportivo Gimnasia y Esgrima de Chivilcoy	34	13	13	8	35	30	52	Chivilcoy, B
+ARG3f	3052e291ae5d45d21715	6	Club Sportivo Belgrano	32	14	8	10	36	29	50	San Francisco, X
+ARG3f	07a7fe09985a911f7ec8	7	Club Olimpo	34	13	11	10	33	29	50	Bahía Blanca, B
+ARG3f	17f04757c1973e6de9cd	8	Club Deportivo Argentino	30	14	6	10	34	32	48	Monte Maíz, X
+ARG3f	11928a7afc3878f74eca	9	Club Cipolletti Asociación Civil sin Fines de Lucro	28	14	5	9	35	21	47	Cipolletti, R
+ARG3f	60015a1015ec06f98695	10	Club Villa Mitre	28	13	8	7	27	18	47	Bahía Blanca, B
+ARG3f	47c24933946003abb752	11	Club Atlético Sarmiento	28	14	5	9	29	25	47	La Banda, G
+ARG3f	ec814e1c628f0bc09222	12	Club Social y Atlético Guillermo Brown	33	14	5	14	41	41	47	Puerto Madryn, U
+ARG3f	b2315142827938dac7cf	13	Club Sportivo y Biblioteca Atenas	30	13	7	10	28	21	46	Río Cuarto, X
+ARG3f	e8b96bfc3a5cd17082db	14	Asociación Civil Club Deportivo Rincón	32	13	5	14	36	33	44	Rincón de los Sauces, Q
+ARG3f	98cb64838a5ea0ad98db	15	Club Atlético Douglas Haig	34	11	10	13	36	31	43	Pergamino, B
+ARG3f	0d96c6e3dfc1ec552d7a	16	Club Atlético Costa Brava	28	10	12	6	28	20	42	General Pico, L
+ARG3f	c394e2ec9eca766ce752	17	Sportivo Atlético Club	29	11	8	10	33	34	41	Las Parejas, S
+ARG3f	05cf5a5dec26070063f8	18	Club Atlético Bartolomé Mitre	27	10	9	8	27	22	39	Posadas, N
+ARG3f	f297664687a01e8c9510	19	Atlético Club San Martín	27	10	8	9	30	26	38	San Martín, M
+ARG3f	9c9af3838c269808d6c9	20	Centro Juventud Antoniana	28	9	9	10	31	27	36	Salta, A
+ARG3f	0d480e8f47d6ed311518	21	Círculo Deportivo	27	10	6	11	24	25	36	Comandante Nicanor Otamendi, B
+ARG3f	e5890b6d19612c47d85a	22	Club Atlético Kimberley	30	9	9	12	25	28	36	Mar del Plata, B
+ARG3f	375598e43fab1da53f12	23	Club Juventud Unida Universitario	27	7	14	6	22	19	35	San Luis, D
+ARG3f	92eda7a3a2d62746f2db	24	Club Atlético Independiente	28	8	11	9	27	28	35	Chivilcoy, B
+ARG3f	5abc9a180b76e0ba3ddf	25	Asociación Club Social y Deportivo Sol de Mayo	29	10	5	14	30	44	35	Viedma, R
+ARG3f	c4a729dfb2dca328e2f0	26	Club Atlético El Linqueño	29	8	10	11	29	29	34	Lincoln, B
+ARG3f	44c288578d8fe4fe5b13	27	Club Atlético Sarmiento	27	9	7	11	25	39	34	Resistencia, H
+ARG3f	35003df90c8b138e7136	28	Club Sportivo y Social Sol de América	25	9	6	10	32	27	33	Formosa, P
+ARG3f	8bfe7ca0dac2d500cbc9	29	Club Atlético Boca Unidos	27	9	6	12	33	36	33	Corrientes, W
+ARG3f	f3b798e76d38380eae7f	30	Club Atlético Germinal	29	9	6	14	26	41	33	Rawson, U
+ARG3f	fff3239c96d3e1e9e056	31	Club Atlético y Social Defensores de Belgrano	27	7	11	9	22	27	32	Villa Ramallo, B
+ARG3f	e326f78cc4c213b8149b	32	Club Atlético Huracán Las Heras	25	9	5	11	25	31	32	Las Heras, M
+ARG3f	4a381e95cf0fa7449a21	33	Club y Biblioteca Ramón Santamarina	27	7	10	10	27	33	31	Tandil, B
+ARG3f	d6fdf8fb275324dc0a0b	34	Gimnasia y Esgrima Foot Ball Club	27	8	7	12	23	32	31	Concepción del Uruguay, E
+ARG3f	37837a1239233d671b17	35	Club Sportivo Ben Hur	27	7	7	13	25	36	28	Rafaela, S
+ARG3f	fab03ad55ec9699d8f4e	36	Club Sportivo Estudiantes	25	6	9	10	20	22	27	San Luis, D
+ARG3f		37	Club Crucero del Norte	25	2	6	17	18	52	12	Santa Inés, N
+ARG3f		38	Gutiérrez Sport Club	25	2	2	21	15	52	8	General Gutiérrez, M

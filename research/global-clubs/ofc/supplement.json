@@ -1,0 +1,2670 @@
+{
+  "as_of": "2026-12-27",
+  "sources": {
+    "oce_ka": "https://www.kickalgor.com/2026/10/17/september-3q-2026-ofc-ranking-oceania/",
+    "oce_rank": "https://footballdatabase.com/ranking/oceania/1",
+    "oce_rank2": "https://footballdatabase.com/ranking/oceania/2",
+    "oce_s26": "https://theislandsun.com.sb/four-match-weekend/",
+    "oce_pf": "https://www.thenational.com.pg/keleiruna-are-pmsa-champions/",
+    "oce_pm": "https://www.thenational.com.pg/my-blog-page/page/235/?PageSpeed=noscript",
+    "oce_lt": "https://www.thenational.com.pg/asi-dua-win-lfa-title-after-extra-time-thriller/",
+    "oce_fmat": "https://www.fijifootball.com.fj/competition-list/extra-premier-league-2026-2729072397/",
+    "oce_fviti": "https://www.fijifootball.com.fj/competition-list/extra-senior-league-2026-viti-levu-zone-2729717217/",
+    "oce_fva": "https://www.fijifootball.com.fj/competition-list/extra-senior-league-2026-vanua-levu--2729716897/",
+    "oce_vfo": "https://oceaniafootballcenter.org/2026/10/13/football-returns-to-port-vila-as-pvfa-opening-cup-launches-2026-27-season-in-vanuatu/",
+    "oce_nzt": "https://aucklandfc.co.nz/news/auckland-stadiums-celebrates-multi-year-deal-with-go-media-and-auckland-fc/",
+    "oce_nzw": "https://wellingtonphoenix.com/news/20th-season-fixtures-released/",
+    "oce_soc": "https://www.oceaniafootball.com/competition-list/ofc-mens-champions-league-2026-qualifying-2729130817/nukuhetulu-fc-vaivase-tai-fc-3-5-2729666204/",
+    "oce_ocstad": "https://www.oceaniafootball.com/ofc-pro-league-2026/",
+    "oce_nz1": "https://www.nzfootball.co.nz/newsarticle/168382?newsfeedId=1948707",
+    "oce_tcl": "https://www.ftf.pf/cms/wp-content/uploads/2026/09/Reglements-generaux-saison-2026-2027-annexe-3-Reglement-Championnats-seniors-hommes-de-Tahiti.pdf#page=4",
+    "oce_tac": "https://tps.ftf.pf/games/21129",
+    "oce_cvc": "https://www.fijifootball.com.fj/rewa-take-first-leg-advantage-over-labasa/",
+    "oce_stad2": "https://www.oceaniafootball.com/ofc-pro-league-round-1-preview/",
+    "oce_stad3": "https://www.oceaniafootball.com/ofc-pro-league-round-4-confirmed-for-honiara/",
+    "oce_stad4": "https://www.oceaniafootball.com/competition-list/ofc-mens-champions-league-2026-qualifying-2729130817/pago-youth-tupapa-maraerenga-fc-2729666205/"
+  },
+  "clubs": [
+    {
+      "club_id": "62cdd75015a19a436955",
+      "seed_id": "gc_ad67637e-96e2-5afc-a673-d01108693c7a",
+      "canonical_name": "Amicale CV FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "dfa3c6c5ee7a52eed612",
+      "seed_id": "gc_ec976ea2-6f06-57c2-9128-93109122891c",
+      "canonical_name": "Mauwia FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "e293ba6a5046435e585a",
+      "seed_id": "gc_88258ede-02ac-5446-8cf4-5b01af5a8469",
+      "canonical_name": "Black Diamond FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "a96766dd9936705d5a17",
+      "seed_id": "gc_804fc795-1169-5b6d-8d57-3bc86bf37f79",
+      "canonical_name": "Varona FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "f75b462c027f91091850",
+      "seed_id": "gc_1c66b648-5ae5-56ca-89fc-b0b1cf88dfcc",
+      "canonical_name": "Taut Iamak FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "997f91e5128113257787",
+      "seed_id": "gc_fdfe2ef9-985c-50ad-9309-0bc2b107a9c8",
+      "canonical_name": "Shalom FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "979be14ff4629ffbe3c3",
+      "seed_id": "gc_c7b8ccc5-e62f-5ed4-813d-ae0929bad46f",
+      "canonical_name": "Shepherds United FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "b16cb3147a4cbfe27067",
+      "seed_id": "gc_70165dbc-cc84-545e-a194-3f6d602e28a5",
+      "canonical_name": "Lakotau FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "aa17cff56e22c8e3074b",
+      "seed_id": "gc_1226ecbc-941d-550e-b3d1-f705e2e7954e",
+      "canonical_name": "Seveners United FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "e13ade88bae09afa363f",
+      "seed_id": "gc_ef537516-3c57-5dd7-bfe9-8a3e44b4b270",
+      "canonical_name": "Threeland FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "2e901751048bc14ee8ca",
+      "seed_id": "gc_843da332-dc65-5d3c-ab60-af0776ee65da",
+      "canonical_name": "Pele FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "923152a3dc39d771c544",
+      "seed_id": "gc_31549a8b-70af-5b0b-90ab-7f54b61c506d",
+      "canonical_name": "AS Tewalu FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "6b359b2092c1d178fa7c",
+      "seed_id": "gc_767ad517-fff2-52bf-9399-8070b534a6d9",
+      "canonical_name": "Tanauta",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "9714b519720eee7c5ee9",
+      "seed_id": "gc_02ccef8d-ac0f-5872-ab69-6cf238bc8164",
+      "canonical_name": "Mala",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "0e470e58a6c1018ac9a3",
+      "seed_id": "gc_aa5a1c4b-a357-56db-848f-e05a27b194a9",
+      "canonical_name": "Siaraga",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "64f2f4b3a146bb0e8d87",
+      "seed_id": "gc_6deceade-c53f-5eea-b951-d5cfe80b6ff2",
+      "canonical_name": "Beverly Hills United",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "3b4104ed93cc60a178b3",
+      "seed_id": "gc_b70d61dd-9fe9-5873-8c91-cd4ace426893",
+      "canonical_name": "Vanuatu Academy",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "be1dbd8ebfe0934c7ff9",
+      "seed_id": "gc_db77a631-9f95-5033-847e-15403a7aef9c",
+      "canonical_name": "Maan Ksakes",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a5",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "4064c0c28efd006c84c3",
+      "seed_id": "gc_9a1fd276-4aba-5ba6-bf5f-5256144c1bae",
+      "canonical_name": "Aoke United",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "0bf2be53a403c8d41412",
+      "seed_id": "gc_fa531791-e032-55db-a293-925ff34dd8ff",
+      "canonical_name": "Ailako United",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "b0628b7c4b52854707bc",
+      "seed_id": "gc_36da4758-4e53-5fa5-9b5c-b3e492065aae",
+      "canonical_name": "North West United",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "bd1e11dce40d34339af5",
+      "seed_id": "gc_07629b96-1904-5212-956f-16f5508b2fe6",
+      "canonical_name": "South Siders",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "1e7354abaadfa0717557",
+      "seed_id": "gc_3a440452-d624-56d3-bfd1-99e3b05283dc",
+      "canonical_name": "Midwest",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "386508ead9b68c52f15d",
+      "seed_id": "gc_25fce65e-5450-516f-af02-303ef6c4e50d",
+      "canonical_name": "Bablack",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "a3b58ccdcb9c2e91bf95",
+      "seed_id": "gc_572a1f87-0c83-52ff-9668-8c3a5f1f59f5",
+      "canonical_name": "Central United",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "3c1c2302aa60f931a643",
+      "seed_id": "gc_557d8fc9-a6bb-5924-a2e4-fdf54891933f",
+      "canonical_name": "Kwaiafa Kings",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "9bcfa29e254088ea2289",
+      "seed_id": "gc_4798f1c4-077d-553c-932c-67a53e160c3d",
+      "canonical_name": "W4 United",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "d7322c0f2ae3c3ac1876",
+      "seed_id": "gc_4953d872-1de1-564d-a76a-974a6d62dc9e",
+      "canonical_name": "Riverandors",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a4",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "af77ed1403b34a9b5a0b",
+      "seed_id": "gc_5aa56aad-f7fd-529b-b752-8e691fe86b3e",
+      "canonical_name": "Asi Dua FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_lt",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "a61603c0dc9c68ad0ca6",
+      "seed_id": "gc_fba997fd-2369-5b59-8800-53f99efb269f",
+      "canonical_name": "Panamex FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_pm",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "cc43f834edd5b792b473",
+      "seed_id": "gc_be409a91-bb4b-5493-8ea7-f1489195a14a",
+      "canonical_name": "027 GY FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_pm",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "1c3e645a4d9eb930f3bd",
+      "seed_id": "gc_fbcf68ef-257f-57c3-adb7-b3eaf882315b",
+      "canonical_name": "Keleiruna",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_pf",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "a46713c393276b0c8431",
+      "seed_id": "gc_d7cabac2-a900-5534-b86e-4411764e11c5",
+      "canonical_name": "Mungkas",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_pf",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "492593ca0be74e73ac94",
+      "seed_id": "gc_4e116ebc-03de-58df-a819-da1f8aeefc4b",
+      "canonical_name": "AS Samine A",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "squad"
+    },
+    {
+      "club_id": "6324dd781a0c87066ea7",
+      "seed_id": "gc_74309720-6e19-5e20-9e5c-6366e3c429d9",
+      "canonical_name": "Team Terapu",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "c1b070784e0d5b5ce82d",
+      "seed_id": "gc_4fb07243-a6a0-506c-acc4-7504d521c305",
+      "canonical_name": "AS Samine B",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "squad"
+    },
+    {
+      "club_id": "be9ccef153796cee457a",
+      "seed_id": "gc_3a30cc83-2cec-5bb0-8ec3-dbb784bf7908",
+      "canonical_name": "Faaaha Nui F",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "4e5d8369983359e521a1",
+      "seed_id": "gc_82227ec7-0cb1-5aac-a7ba-a11099ed93e0",
+      "canonical_name": "TRM",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "0c31bcb4563ab15912fd",
+      "seed_id": "gc_bdef2b6a-d021-5353-aa31-8a600c5884f3",
+      "canonical_name": "Opoa",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "3318f4f77fbfd5ef0279",
+      "seed_id": "gc_5f03b643-d131-572c-80f5-e9234f196b07",
+      "canonical_name": "AS Jeunesse Marquisienne",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "5dbb63f8a686bdda335f",
+      "seed_id": "gc_2a4375fd-4601-57d5-8241-97933e564af6",
+      "canonical_name": "AS Poumaka",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "621931ef8fafe2365bc9",
+      "seed_id": "gc_e33aa123-0ba8-563a-ad1e-6862de8ee6c7",
+      "canonical_name": "AS Saint-Etienne",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "5eb8b6a9a7f5ad88e633",
+      "seed_id": "gc_552f3f1d-3ac9-505e-999f-f0d0c4e250f1",
+      "canonical_name": "AS Hoata Nui",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "ab31827baf9e7bd3d197",
+      "seed_id": "gc_b050b267-1f51-5d2f-bc88-a79ee2e71cf3",
+      "canonical_name": "AS Kaoha Club",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "4be64c8dba8bcb807f6b",
+      "seed_id": "gc_72392ed8-9a20-58d6-bf3f-ff30caf82ecf",
+      "canonical_name": "AS Domina",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "2707a2ccf8c3c98da9e0",
+      "seed_id": "gc_6138b382-fd13-53c1-b034-cffc2f5ec133",
+      "canonical_name": "AS Team Faehiri",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    },
+    {
+      "club_id": "56223e1513cb1579436c",
+      "seed_id": "gc_4771d11a-dbb8-5f50-9229-161eb2758800",
+      "canonical_name": "AS Team Tahuata",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_a2",
+      "club_kind": "senior"
+    }
+  ],
+  "existing_in_db150": [
+    {
+      "club_id": "af50507e2bb57ad4dce0",
+      "seed_id": null,
+      "canonical_name": "AS Teva i Uta",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "evidence_ids": "oce_tcl",
+      "club_kind": "senior"
+    }
+  ],
+  "integration_ids": {
+    "e4f0a743bc84f515cd0b": "e37e95e4210285f3aade"
+  },
+  "memberships": [
+    {
+      "club_id": "62cdd75015a19a436955",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "dfa3c6c5ee7a52eed612",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": true
+    },
+    {
+      "club_id": "e293ba6a5046435e585a",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "a96766dd9936705d5a17",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "f75b462c027f91091850",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "997f91e5128113257787",
+      "competition_id": "van_pv_l1_a",
+      "edition": "2025/26",
+      "entry_stage": "Pool A",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "979be14ff4629ffbe3c3",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "b16cb3147a4cbfe27067",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": true
+    },
+    {
+      "club_id": "aa17cff56e22c8e3074b",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "e13ade88bae09afa363f",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "2e901751048bc14ee8ca",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "923152a3dc39d771c544",
+      "competition_id": "van_pv_l1_b",
+      "edition": "2025/26",
+      "entry_stage": "Pool B",
+      "role": "feeder",
+      "local_tier": 3,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": "van_pv_premier",
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "6b359b2092c1d178fa7c",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": true
+    },
+    {
+      "club_id": "9714b519720eee7c5ee9",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": null
+    },
+    {
+      "club_id": "0e470e58a6c1018ac9a3",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": null
+    },
+    {
+      "club_id": "64f2f4b3a146bb0e8d87",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": null
+    },
+    {
+      "club_id": "3b4104ed93cc60a178b3",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": null
+    },
+    {
+      "club_id": "be1dbd8ebfe0934c7ff9",
+      "competition_id": "van_pv_l2",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "feeder",
+      "local_tier": 4,
+      "source_ids": "oce_a5",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [
+        "van_pv_l1_a",
+        "van_pv_l1_b"
+      ],
+      "promoted": null
+    },
+    {
+      "club_id": "7393a94b345f13add17e",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "5c4065bd8b81139bdb05",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "267265bcfce780bb1542",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "06ffb46596e1b2cda278",
+      "competition_id": "van_pv_opening",
+      "edition": "2026/27",
+      "entry_stage": "Super opening cup",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "ba90042e840d75959ad6",
+      "competition_id": "van_pv_premier_opening",
+      "edition": "2026/27",
+      "entry_stage": "one match",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "c1c39a64c96e8e078291",
+      "competition_id": "van_pv_premier_opening",
+      "edition": "2026/27",
+      "entry_stage": "one match",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_vfo",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "4064c0c28efd006c84c3",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "0bf2be53a403c8d41412",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "b0628b7c4b52854707bc",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "bd1e11dce40d34339af5",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "1e7354abaadfa0717557",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "386508ead9b68c52f15d",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "a3b58ccdcb9c2e91bf95",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "3c1c2302aa60f931a643",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "9bcfa29e254088ea2289",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "d7322c0f2ae3c3ac1876",
+      "competition_id": "sol_auki",
+      "edition": "2026",
+      "entry_stage": "observed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a4",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "af77ed1403b34a9b5a0b",
+      "competition_id": "png_lfa",
+      "edition": "2025",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_lt",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "40bbe85dc4624a202398",
+      "competition_id": "png_lfa",
+      "edition": "2025",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_lt",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "a61603c0dc9c68ad0ca6",
+      "competition_id": "png_lfa",
+      "edition": "2026",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_pm",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "cc43f834edd5b792b473",
+      "competition_id": "png_lfa",
+      "edition": "2026",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_pm",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "1c3e645a4d9eb930f3bd",
+      "competition_id": "png_pmsa",
+      "edition": "2026",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_pf",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "a46713c393276b0c8431",
+      "competition_id": "png_pmsa",
+      "edition": "2026",
+      "entry_stage": "finalists",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_pf",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "d5ce0b32eaaa2a4d8766",
+      "competition_id": "tah_l2",
+      "edition": "2026/27",
+      "entry_stage": "Phase 2 named entrants only",
+      "role": "feeder",
+      "local_tier": 2,
+      "source_ids": "oce_tcl",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "ad205e745b2433187f06",
+      "competition_id": "tah_l2",
+      "edition": "2026/27",
+      "entry_stage": "Phase 2 named entrants only",
+      "role": "feeder",
+      "local_tier": 2,
+      "source_ids": "oce_tcl",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "b3e31836dab588c8aee7",
+      "competition_id": "tah_l2",
+      "edition": "2026/27",
+      "entry_stage": "Phase 2 named entrants only",
+      "role": "feeder",
+      "local_tier": 2,
+      "source_ids": "oce_tcl",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "af50507e2bb57ad4dce0",
+      "competition_id": "tah_l2",
+      "edition": "2026/27",
+      "entry_stage": "Phase 2 named entrants only",
+      "role": "feeder",
+      "local_tier": 2,
+      "source_ids": "oce_tcl",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "492593ca0be74e73ac94",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "6324dd781a0c87066ea7",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "c1b070784e0d5b5ce82d",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "be9ccef153796cee457a",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "4e5d8369983359e521a1",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "0c31bcb4563ab15912fd",
+      "competition_id": "tah_raiatea",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "3318f4f77fbfd5ef0279",
+      "competition_id": "tah_marquesas_north",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "5dbb63f8a686bdda335f",
+      "competition_id": "tah_marquesas_north",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "621931ef8fafe2365bc9",
+      "competition_id": "tah_marquesas_north",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "5eb8b6a9a7f5ad88e633",
+      "competition_id": "tah_marquesas_north",
+      "edition": "2025/26",
+      "entry_stage": "completed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "ab31827baf9e7bd3d197",
+      "competition_id": "tah_marquesas_south",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "4be64c8dba8bcb807f6b",
+      "competition_id": "tah_marquesas_south",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "2707a2ccf8c3c98da9e0",
+      "competition_id": "tah_marquesas_south",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "56223e1513cb1579436c",
+      "competition_id": "tah_marquesas_south",
+      "edition": "2025/26",
+      "entry_stage": "listed field",
+      "role": "regional",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "3318f4f77fbfd5ef0279",
+      "competition_id": "tah_marquesas",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "4be64c8dba8bcb807f6b",
+      "competition_id": "tah_marquesas",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "ab31827baf9e7bd3d197",
+      "competition_id": "tah_marquesas",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "5dbb63f8a686bdda335f",
+      "competition_id": "tah_marquesas",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "4cdf865da3119c4a69fc",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "6d92e270f33e669b5e84",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "c6517c3e98e66b4d8016",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "5ac8376bc32f320dba3e",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "9dc9a21d13d33e475264",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "907ecc7f597f635fe99a",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "8d17ebf994f8d3e1b7aa",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "853546b4d2216199e709",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "c066ea0a7802dbacf41c",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "57cbfae759a83f0ea907",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "508692f7058152a0360d",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "af3c9e96439d069bd9e1",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "b9cdd3fbcd6c4a65fa54",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "e37d97337ca80bb009c4",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "6cd630d5ef6b09c46971",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "925dc54709b050e37cd5",
+      "competition_id": "tah_cup",
+      "edition": "2026",
+      "entry_stage": "round of 16",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "6c0b57695f4cb242db3d",
+      "competition_id": "tah_moorea_cup",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "925dc54709b050e37cd5",
+      "competition_id": "tah_moorea_cup",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "57cbfae759a83f0ea907",
+      "competition_id": "tah_moorea_cup",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "508692f7058152a0360d",
+      "competition_id": "tah_moorea_cup",
+      "edition": "2025/26",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_a2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "competition_id": "fij_cvc",
+      "edition": "2026",
+      "entry_stage": "listed field",
+      "role": "super_cup",
+      "local_tier": null,
+      "source_ids": "oce_cvc",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "abcb1ea3ff85f3acd78c",
+      "competition_id": "fij_cvc",
+      "edition": "2026",
+      "entry_stage": "listed field",
+      "role": "super_cup",
+      "local_tier": null,
+      "source_ids": "oce_cvc",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "24755566c3b82d535635",
+      "competition_id": "nzl_chatham",
+      "edition": "2026",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_nz1",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "36b41ee03b0f118f4870",
+      "competition_id": "nzl_chatham",
+      "edition": "2026",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_nz1",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "954f82acfce1222147e1",
+      "competition_id": "nzl_chatham",
+      "edition": "2026",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_nz1",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    },
+    {
+      "club_id": "d656919cc005bdd134c7",
+      "competition_id": "nzl_chatham",
+      "edition": "2026",
+      "entry_stage": "semifinalists",
+      "role": "archive",
+      "local_tier": null,
+      "source_ids": "oce_nz1",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "retrospective",
+      "pathway": null,
+      "target_options": [],
+      "promoted": null
+    }
+  ],
+  "grounds": [
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "ground": "Ratu Cakobau Park",
+      "location": "Nausori",
+      "basis": "league_host",
+      "source_id": "oce_fmat",
+      "capacity": null
+    },
+    {
+      "club_id": "d41d3aa4da17f59b9f8f",
+      "ground": "HFC Bank Stadium",
+      "location": "Suva",
+      "basis": "league_host",
+      "source_id": "oce_fmat",
+      "capacity": null
+    },
+    {
+      "club_id": "5f9ebedcf48be1aaed60",
+      "ground": "Lawaqa Park",
+      "location": "Fiji",
+      "basis": "league_host",
+      "source_id": "oce_fmat",
+      "capacity": null
+    },
+    {
+      "club_id": "7f172271cae96506500d",
+      "ground": "Prince Charles Park",
+      "location": "Nadi",
+      "basis": "league_host",
+      "source_id": "oce_fmat",
+      "capacity": null
+    },
+    {
+      "club_id": "c04d897bb12f4024745a",
+      "ground": "Uprising Resort Ground",
+      "location": "Navua",
+      "basis": "league_host",
+      "source_id": "oce_fmat",
+      "capacity": null
+    },
+    {
+      "club_id": "80dc719a0e2b3e2b5803",
+      "ground": "Ra Sports Ground",
+      "location": "Fiji",
+      "basis": "league_host",
+      "source_id": "oce_fviti",
+      "capacity": null
+    },
+    {
+      "club_id": "fe5ec795242ddf4bddb8",
+      "ground": "Garvey Park",
+      "location": "Fiji",
+      "basis": "league_host",
+      "source_id": "oce_fviti",
+      "capacity": null
+    },
+    {
+      "club_id": "03f36a76287a83cd30e4",
+      "ground": "Fiji FA Academy",
+      "location": "Suva",
+      "basis": "league_host",
+      "source_id": "oce_fviti",
+      "capacity": null
+    },
+    {
+      "club_id": "7f475dffb9f88faf5375",
+      "ground": "Fiji FA Academy",
+      "location": "Suva",
+      "basis": "league_host",
+      "source_id": "oce_fviti",
+      "capacity": null
+    },
+    {
+      "club_id": "0e34f9de927d9f16a0d7",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "7f5fe1c155b32583edef",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "709bcf29d71c0d52a1f7",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "538830fe13aca76613d5",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "5098faa2b4fdb25a718b",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "87707e1f9f34419a7952",
+      "ground": "Subrail Park",
+      "location": "Labasa",
+      "basis": "shared_league_venue",
+      "source_id": "oce_fva",
+      "capacity": null
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "ground": "Go Media Stadium",
+      "location": "Auckland",
+      "basis": "A-League home",
+      "source_id": "oce_nzt",
+      "capacity": null
+    },
+    {
+      "club_id": "e4f0a743bc84f515cd0b",
+      "ground": "Hnry Stadium",
+      "location": "Wellington",
+      "basis": "2026/27 A-League home",
+      "source_id": "oce_nzw",
+      "capacity": null
+    },
+    {
+      "club_id": "7dbbcac572b814118548",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "9ff71b5c4304f632558a",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "287782427e0b024b54b0",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "253ec2154500d8c10a08",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "679280a37ed66503048f",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "0428c5983a16b77a40df",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "f26e9ec6366fe310b536",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "0179320045e3e2648b8a",
+      "ground": "Lawson Tama Stadium",
+      "location": "Honiara",
+      "basis": "round_8_scheduled",
+      "source_id": "oce_s26",
+      "capacity": null
+    },
+    {
+      "club_id": "1c3e645a4d9eb930f3bd",
+      "ground": "Sir John Guise Stadium",
+      "location": "Port Moresby",
+      "basis": "PMSA final",
+      "source_id": "oce_pf",
+      "capacity": null
+    },
+    {
+      "club_id": "a46713c393276b0c8431",
+      "ground": "Sir John Guise Stadium",
+      "location": "Port Moresby",
+      "basis": "PMSA final",
+      "source_id": "oce_pf",
+      "capacity": null
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "4f8116e6b3fced390d9b",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "3e0317b24d6815c9024c",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "93a426576820626dcfc9",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "00f97fb386c321320313",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "e202c3f348e77c9f975f",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "VFF group or finals",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "00f97fb386c321320313",
+      "ground": "Welkins Memorial Park",
+      "location": "Lakatoro",
+      "basis": "VFF group B",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "e202c3f348e77c9f975f",
+      "ground": "Welkins Memorial Park",
+      "location": "Lakatoro",
+      "basis": "VFF group B",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "5b4f08e83a5e38e19d95",
+      "ground": "Welkins Memorial Park",
+      "location": "Lakatoro",
+      "basis": "VFF group B",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "a9ed41fc2f036b0606a5",
+      "ground": "Welkins Memorial Park",
+      "location": "Lakatoro",
+      "basis": "VFF group B",
+      "source_id": "oce_a5",
+      "capacity": null
+    },
+    {
+      "club_id": "ba90042e840d75959ad6",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "Opening Cup",
+      "source_id": "oce_vfo",
+      "capacity": null
+    },
+    {
+      "club_id": "c1c39a64c96e8e078291",
+      "ground": "Freshwater Stadium",
+      "location": "Port Vila",
+      "basis": "Opening Cup",
+      "source_id": "oce_vfo",
+      "capacity": null
+    },
+    {
+      "club_id": "66b767cba14d5629a308",
+      "ground": "Samoa Football HQ - Field 1",
+      "location": "Apia",
+      "basis": "OFC qualifying",
+      "source_id": "oce_soc",
+      "capacity": null
+    },
+    {
+      "club_id": "29e778bf0e180fce78d0",
+      "ground": "Samoa Football HQ - Field 1",
+      "location": "Apia",
+      "basis": "OFC qualifying",
+      "source_id": "oce_soc",
+      "capacity": null
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League final",
+      "source_id": "oce_ocstad",
+      "capacity": null
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League final",
+      "source_id": "oce_ocstad",
+      "capacity": null
+    },
+    {
+      "club_id": "6cd630d5ef6b09c46971",
+      "ground": "CTF (FTF)",
+      "location": "Tahiti",
+      "basis": "Coupe de Polynésie R16",
+      "source_id": "oce_tac",
+      "capacity": null
+    },
+    {
+      "club_id": "925dc54709b050e37cd5",
+      "ground": "CTF (FTF)",
+      "location": "Tahiti",
+      "basis": "Coupe de Polynésie R16",
+      "source_id": "oce_tac",
+      "capacity": null
+    },
+    {
+      "club_id": "0383877d0cf834f6ff03",
+      "ground": "Stade Numa Daly",
+      "location": "Nouméa",
+      "basis": "Coupe de Calédonie semifinal",
+      "source_id": "oce_a3",
+      "capacity": null
+    },
+    {
+      "club_id": "ed0dd6e9b7daa57c7dc4",
+      "ground": "Stade Numa Daly",
+      "location": "Nouméa",
+      "basis": "Coupe de Calédonie semifinal",
+      "source_id": "oce_a3",
+      "capacity": null
+    },
+    {
+      "club_id": "0952869daf9084a1bea1",
+      "ground": "Stade Numa Daly",
+      "location": "Nouméa",
+      "basis": "Coupe de Calédonie semifinal",
+      "source_id": "oce_a3",
+      "capacity": null
+    },
+    {
+      "club_id": "42cb11be249c486a8968",
+      "ground": "Stade Numa Daly",
+      "location": "Nouméa",
+      "basis": "Coupe de Calédonie semifinal",
+      "source_id": "oce_a3",
+      "capacity": null
+    },
+    {
+      "club_id": "fe5ec795242ddf4bddb8",
+      "ground": "Govind Park",
+      "location": "Ba",
+      "basis": "promotion playoff",
+      "source_id": "oce_f2",
+      "capacity": null
+    },
+    {
+      "club_id": "5098faa2b4fdb25a718b",
+      "ground": "Govind Park",
+      "location": "Ba",
+      "basis": "promotion playoff",
+      "source_id": "oce_f2",
+      "capacity": null
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "c4f6788c8f75c69a4695",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "38c6ecfb7547404f0b3d",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "ground": "National Stadium",
+      "location": "Honiara",
+      "basis": "Pro League round 4 scheduled",
+      "source_id": "oce_stad3",
+      "capacity": 10000
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "c4f6788c8f75c69a4695",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "38c6ecfb7547404f0b3d",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "ground": "Eden Park",
+      "location": "Auckland",
+      "basis": "Pro League opening weekend scheduled",
+      "source_id": "oce_stad2",
+      "capacity": null
+    },
+    {
+      "club_id": "94271153fc5cb117ffa1",
+      "ground": "Samoa Football HQ - Field 1",
+      "location": "Apia",
+      "basis": "OFC qualifying",
+      "source_id": "oce_stad4",
+      "capacity": null
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "ground": "Samoa Football HQ - Field 1",
+      "location": "Apia",
+      "basis": "OFC qualifying",
+      "source_id": "oce_stad4",
+      "capacity": null
+    }
+  ],
+  "ratings": [
+    {
+      "club_id": "7d03336f59291e618be6",
+      "value": 1551,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "5e62977b61e4bc0f424d",
+      "value": 1372,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "5b3c2b022e9357ddc863",
+      "value": 1359,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "d13ea2daa03020698e24",
+      "value": 1340,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "value": 1323,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "f303eac6075049d6e6a2",
+      "value": 1303,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "d41d3aa4da17f59b9f8f",
+      "value": 1278,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "33894f0a9a4888d1b066",
+      "value": 1275,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "89ca09e445f9e68d9f4a",
+      "value": 1272,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "6cd630d5ef6b09c46971",
+      "value": 1263,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "value": 1261,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "value": 1260,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "value": 1251,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "value": 1245,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "7dbbcac572b814118548",
+      "value": 1243,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "c1c39a64c96e8e078291",
+      "value": 1243,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "7393a94b345f13add17e",
+      "value": 1239,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "7e3040a97fded07d16a8",
+      "value": 1236,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "b3cd10b1fc66b4e7e0ff",
+      "value": 1235,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "value": 1232,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "d1d92d7c4d08a7ce7f26",
+      "value": 1232,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "1e8277f5e9a433399d2a",
+      "value": 1229,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "fc85fa10ef8271c83f94",
+      "value": 1228,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "29e778bf0e180fce78d0",
+      "value": 1225,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "0cd82e64994b12bcb12f",
+      "value": 1221,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "36966d6e255469c494ac",
+      "value": 1218,
+      "system": "FootballDatabase",
+      "as_of": "2026-08-09",
+      "source_id": "oce_rank"
+    },
+    {
+      "club_id": "7d03336f59291e618be6",
+      "value": 30.096,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "value": 9.084,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "value": 6.58,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "value": 5.533,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "9dc9a21d13d33e475264",
+      "value": 4.874,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "value": 2.06,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "value": 0.301,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "d13ea2daa03020698e24",
+      "value": 0.275,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "value": 0.067,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "value": 0.037,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "value": 4.642,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "value": 3.079,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "6304795c176164e0a6b7",
+      "value": 0.778,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "29e778bf0e180fce78d0",
+      "value": 0.441,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "value": 0.403,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "94271153fc5cb117ffa1",
+      "value": 0.098,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "66b767cba14d5629a308",
+      "value": 0.054,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "d41d3aa4da17f59b9f8f",
+      "value": 0.047,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "33894f0a9a4888d1b066",
+      "value": 0.016,
+      "system": "the KA continental points",
+      "as_of": "2026-Q3",
+      "source_id": "oce_ka"
+    },
+    {
+      "club_id": "ba9b0ebe93f237158f91",
+      "value": 1215,
+      "system": "FootballDatabase",
+      "as_of": "2026-02-22",
+      "source_id": "oce_rank2"
+    },
+    {
+      "club_id": "7f172271cae96506500d",
+      "value": 1208,
+      "system": "FootballDatabase",
+      "as_of": "2026-02-22",
+      "source_id": "oce_rank2"
+    },
+    {
+      "club_id": "3dca90aaa129710edf9c",
+      "value": 1180,
+      "system": "FootballDatabase",
+      "as_of": "2026-02-22",
+      "source_id": "oce_rank2"
+    },
+    {
+      "club_id": "34e581c7661dd7bd259f",
+      "value": 1178,
+      "system": "FootballDatabase",
+      "as_of": "2026-02-22",
+      "source_id": "oce_rank2"
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "value": 1170,
+      "system": "FootballDatabase",
+      "as_of": "2026-02-22",
+      "source_id": "oce_rank2"
+    }
+  ],
+  "rights": {
+    "FootballDatabase": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (selected points linked to regional IDs)",
+    "the KA continental points": "Research observations only. Check redistribution terms. Do not substitute for Elo."
+  },
+  "exclusions": [
+    {
+      "competition_id": "tah_raiatea",
+      "team": "AS Tamarii Tainuu",
+      "reason": "withdrew",
+      "source_id": "oce_a2"
+    },
+    {
+      "competition_id": "tah_marquesas_north",
+      "team": "AS Tamarii Hitikau",
+      "reason": "annulled",
+      "source_id": "oce_a2"
+    }
+  ]
+}

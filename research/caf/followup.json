@@ -1,0 +1,818 @@
+{
+  "pools": [
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "LP-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/leagues/abc-motsepe-limpopo-stream-a-18",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Mpheni Defenders",
+        "Mukondeni Young Chiefs FC",
+        "Vondwe Xi Bullets",
+        "Abc FC",
+        "Ramahantsha Blackpool FC",
+        "Selwana White Vultures",
+        "Tzaneen United FC",
+        "Goue Seuns Cf",
+        "Nkowankowa Continental",
+        "Phalaborwa United FC",
+        "Musina United",
+        "Baduzah Celtics FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "LP-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3362312",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Phinnet City FC",
+        "Makotopong Bahumi FC",
+        "Baroka FC",
+        "Royal Pirates",
+        "Mokopane Pj Stars FC",
+        "Ditlou FC",
+        "Gosebo United FC",
+        "Mighty",
+        "Eleven Fast Tigers",
+        "Ramatlaohle Mogalakwena United FC",
+        "The Dolphins FC",
+        "Mohlabile United FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "KZN-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=2759561",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Umlazi Young Lions FC",
+        "Asande FC",
+        "Durban Pioneers FC",
+        "Hellenic FC",
+        "Good Fellas FC",
+        "University Of Kwazulu Natal FC",
+        "Umzinto United Football Club",
+        "Umvoti FC",
+        "Njampela FC",
+        "Summerfield Dynamos FC",
+        "Ulundi United FC",
+        "Tornado FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "KZN-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3330879",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Durban Knights FC",
+        "MP Thwala FC",
+        "Mkhambathi FC",
+        "Msinga United FC",
+        "Umshwathi United FC",
+        "Newcastle Warriors FC",
+        "Chess FC",
+        "Riverside FC",
+        "Ditlou FC",
+        "Umgungundlovu United FC",
+        "Ethekwini Coastal FC",
+        "Newcastle All Stars FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "WC-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3265019",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Grassy Park United",
+        "Ubuntu Spartans FC",
+        "Mbekweni Cosmos FC",
+        "Royal Blues FC",
+        "Relentless Football Evolution",
+        "Batalions FC",
+        "Ammar Soccer Academy",
+        "One Football Club",
+        "FC Kayamandi",
+        "Diadora FC",
+        "Maties FC",
+        "Barcelona FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "NW-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/leagues/abc-motsepe-north-west-stream-a-59",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Stilfontein Real Hearts FC",
+        "Gm5 United",
+        "Mphehli United",
+        "Golden Palace FC",
+        "Mafikeng Rocks",
+        "FC Milan",
+        "Montshioa Swallows FC",
+        "Nkamodira",
+        "Mogopela Wonderous",
+        "The B Boys Academy",
+        "Orkney Young Zebras Academy",
+        "Indomitable Lions FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "NW-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3326739",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Thames FC",
+        "Spain FC",
+        "Kgositlile FC",
+        "Cheeky Boys FC",
+        "NWU Tawana FC",
+        "Debunkers FC",
+        "Real Movers FC",
+        "Army Rockets",
+        "Queenkay Stars FC",
+        "Bokone NW FC",
+        "Mavabaza United FC",
+        "NW Signal FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "MP-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3271137",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Secunda M Stars FC",
+        "Phezulu FC",
+        "Middelburg United",
+        "Mjali All Stars",
+        "Witbank City Lads FC",
+        "Phaphama Football Club",
+        "Kwandebele United FC",
+        "Armory Football Club",
+        "Shimadel Football Club",
+        "Home Culture Express FC",
+        "Amsterdam United FC",
+        "Carolina Young Boys FC",
+        "Home Defenders"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "MP-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3285229",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Fernie Battalion FC",
+        "Oriental Spurs FC",
+        "Luthuli Brigades",
+        "Acornhoek United FC",
+        "Matsulu Chelsea FC",
+        "KaMhlushwa Real Madrid",
+        "Liver Brothers FC",
+        "Zebras FC",
+        "Junior Callies FC",
+        "Dankie Son FC",
+        "Sibange Young Bucks FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "NC-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445815",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "NC Professionals FC",
+        "Kakamas Juventus",
+        "Postmasburg FC",
+        "Amalawus FC",
+        "Osk Eagles FC",
+        "Olympics",
+        "Matjieskloof City FC",
+        "Tsantsabane Stars",
+        "Kakamas United FC",
+        "Kakamas Sundowns",
+        "Upington Tornado",
+        "Rasta Far Eagles FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "NC-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3445863",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Bovua FC",
+        "Gaza United FC",
+        "Jacksa Spears FC",
+        "Skema Unite FC",
+        "Pampierstad Express FC",
+        "United Rovers",
+        "Destiny United FC",
+        "Ocean Swallows",
+        "Psd FC",
+        "SPU FC",
+        "G Stasie FC",
+        "Saints FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "EC-inland",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3295596",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Komani United FC",
+        "FC Ravens",
+        "Sinenkani FC",
+        "Bizana Pondo City FC",
+        "Bush Bucks FC",
+        "United FC",
+        "Matta Milan",
+        "SA Spear of the Nation FC",
+        "University of Fort Hare FC",
+        "Amaxesibe FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "FS-A",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350005",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "African Warriors FC",
+        "Central University of FS",
+        "Harmony FC",
+        "Motsomotle FC",
+        "Mkabadeli Heroes FC",
+        "Young Boys FC",
+        "Remember Elite Soccer Academy",
+        "Tower United",
+        "Elite Athletic FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "EC-coast",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/teams/gq-cavaliers-fc-9054",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Gq Cavaliers FC",
+        "Old Grey",
+        "Amavarara",
+        "FC Buffalo City Relatives",
+        "Gqeberha United FC",
+        "Camdeboo Football Academy Development",
+        "Seven Stars FC",
+        "Prides AFC",
+        "Sundays River Valley Academy",
+        "Makana Rhini United FC"
+      ]
+    },
+    {
+      "c": "rsa_t3",
+      "t": 3,
+      "g": "FS-B",
+      "role": "feeder",
+      "edition": "2026/27",
+      "starts": "JUL",
+      "url": "https://diskizone.com/MatchDetails/MatchDetails?matchId=3350076",
+      "note": "Diski Zone retrospective table, cutoff date unverified",
+      "clubs": [
+        "Mangaung Unite",
+        "Super Eagles",
+        "Free State United FC",
+        "Mangaung City FC",
+        "Sasolburg United FC",
+        "FC Spartans",
+        "Welkom Real Stars FC",
+        "Kovsies FC",
+        "Sibanye Stillwater FC"
+      ]
+    }
+  ],
+  "stadiums": [
+    [
+      "AS Khroub",
+      "El Khroub",
+      "Abed Hamdani Stadium",
+      "8,000"
+    ],
+    [
+      "CA Batna",
+      "Batna",
+      "1 November 1954 Stadium",
+      "20,000"
+    ],
+    [
+      "CR Beni Thour",
+      "Ouargla",
+      "18 February Stadium",
+      "18,000"
+    ],
+    [
+      "HB Chelghoum Laïd",
+      "Chelghoum Laïd",
+      "Smaïl Lahoua Stadium",
+      "9,000"
+    ],
+    [
+      "IB Khémis El Khechna",
+      "Khemis El-Khechna",
+      "Abdelkader Zerrouki Stadium",
+      "8,000"
+    ],
+    [
+      "JS Bordj Ménaïel",
+      "Bordj Menaïel",
+      "Djilali Bounaama Stadium",
+      "12,500"
+    ],
+    [
+      "JS Djidjel",
+      "Jijel",
+      "Hocine Rouibah Stadium",
+      "30,000"
+    ],
+    [
+      "MO Béjaïa",
+      "Béjaïa",
+      "Maghrebi Unity Stadium",
+      "17,500"
+    ],
+    [
+      "MO Constantine",
+      "Constantine",
+      "Ramadane Ben Abdelmalek Stadium",
+      "8,000"
+    ],
+    [
+      "MSP Batna",
+      "Batna",
+      "1 November 1954 Stadium",
+      "20,000"
+    ],
+    [
+      "NC Magra",
+      "Magra",
+      "Boucheligue Brothers Stadium",
+      "8,000"
+    ],
+    [
+      "NRB Beni Oulbane",
+      "Beni Oulbane",
+      "Hammou Boukouffa Stadium",
+      "1,500"
+    ],
+    [
+      "NRB Teleghma",
+      "Teleghma",
+      "Bachir Khabaza Stadium",
+      "5,000"
+    ],
+    [
+      "US Biskra",
+      "Biskra",
+      "18 February Stadium",
+      "17,500"
+    ],
+    [
+      "US Chaouia",
+      "Oum El Bouaghi",
+      "Hassouna Zerdani Stadium",
+      "5,000"
+    ],
+    [
+      "USM Annaba",
+      "Annaba",
+      "19 May 1956 Stadium",
+      "56,000"
+    ],
+    [
+      "ASM Oran",
+      "Oran",
+      "Ahmed Zabana Stadium",
+      "40,000"
+    ],
+    [
+      "CRB Adrar",
+      "Adrar",
+      "18 February Stadium",
+      "15,000"
+    ],
+    [
+      "CR Témouchent",
+      "Aïn Témouchent",
+      "Omar Oucief Stadium",
+      "11,500"
+    ],
+    [
+      "ESM Koléa",
+      "Koléa",
+      "Mohamed Mouaz Stadium",
+      "8,000"
+    ],
+    [
+      "GC Mascara",
+      "Mascara",
+      "Aoued Meflah Stadium",
+      "8,000"
+    ],
+    [
+      "JS El Biar",
+      "El Biar",
+      "Abderrahmane Ibrir Stadium",
+      "5,000"
+    ],
+    [
+      "JSM Tiaret",
+      "Tiaret",
+      "Ahmed Kaïd Stadium",
+      "30,000"
+    ],
+    [
+      "JS Tixeraïne",
+      "Birkhadem",
+      "Abderrahmane Lardjane Stadium",
+      "7,000"
+    ],
+    [
+      "MC Saïda",
+      "Saïda",
+      "Saïd Amara Stadium",
+      "20,000"
+    ],
+    [
+      "NA Hussein Dey",
+      "Algiers",
+      "20 August 1955 Stadium",
+      "10,000"
+    ],
+    [
+      "RC Arbaâ",
+      "Larbaâ",
+      "Ismaïl Makhlouf Stadium",
+      "5,000"
+    ],
+    [
+      "RC Kouba",
+      "Kouba",
+      "Mohamed Benhaddad Stadium",
+      "10,000"
+    ],
+    [
+      "US Béchar Djedid",
+      "Béchar",
+      "20 August 1955 Stadium",
+      "20,000"
+    ],
+    [
+      "USM El Harrach",
+      "El Harrach",
+      "Mouloud Zerrouki Stadium",
+      "5,500"
+    ],
+    [
+      "WA Mostaganem",
+      "Mostaganem",
+      "Mohamed Bensaïd Stadium",
+      "18,000"
+    ],
+    [
+      "WA Tlemcen",
+      "Tlemcen",
+      "Colonel Lotfi Stadium",
+      "20,000"
+    ]
+  ],
+  "stadiumSource": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_League_2",
+  "rankSource": "https://www.idiskitimes.co.za/african-football/updated-caf-club-ranking-ahead-of-2026-27-season/",
+  "logos": [
+    {
+      "name": "Kawkab Marrakech",
+      "file": "logos/d5b76e2a12e319d8a00f.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Kawkab_Marrakech_%28_KACM_%29_Logo_png.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawkab_Marrakech_%28_KACM_%29_Logo_png.png",
+      "credit": "SimoErrimi",
+      "rights": "CC0-1.0",
+      "club_id": "d5b76e2a12e319d8a00f",
+      "sha256": "cb3f0d3107f3c029483dc4b187541257eb5ea08e1a28a134982492f294045400"
+    },
+    {
+      "name": "Maghreb Fes",
+      "file": "logos/1d52f19f40bb753ca26d.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/MAS-Logo_official_by_brahim.png/1200px-MAS-Logo_official_by_brahim.png",
+      "source": "https://commons.wikimedia.org/wiki/File:MAS-Logo_official_by_brahim.png",
+      "credit": "Hatim IDRISSIKHAMLICHI",
+      "rights": "CC-BY-SA-4.0",
+      "club_id": "1d52f19f40bb753ca26d",
+      "sha256": "184f2ad44cada035b1c50783be5887564042365680a42256b07b44c59706578c"
+    },
+    {
+      "name": "Hassania Agadir",
+      "file": "logos/c2bb2bb1a1358c9798db.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Husa_logo_2013.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Husa_logo_2013.png",
+      "credit": "Hassania Union Sport d'Agadir",
+      "rights": "CC-BY-SA-4.0",
+      "club_id": "c2bb2bb1a1358c9798db",
+      "sha256": "cc3840927c3de8ca373286cc4835d0c952b6a96c6adaa067933ad87f05eb157c"
+    },
+    {
+      "name": "Racing Casablanca",
+      "file": "logos/5efd9afba9d374c4bcad.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Racing_de_Casablanca_%28logo%29.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Racing_de_Casablanca_%28logo%29.png",
+      "credit": "AmWikiAn",
+      "rights": "CC0-1.0",
+      "club_id": "5efd9afba9d374c4bcad",
+      "sha256": "02ed069edcb93f5e20eabd99416bb22dc1ef17b6a1862d2b0968e583e3adb147"
+    },
+    {
+      "name": "Olympique Dcheira",
+      "file": "logos/681b127fd67e6bcd5b3d.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Olympique_dcheira_logo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympique_dcheira_logo.jpg",
+      "credit": "AbdelBDR",
+      "rights": "CC-BY-SA-4.0",
+      "club_id": "681b127fd67e6bcd5b3d",
+      "sha256": "66ec3190a81649f74b5b83b468a980d50f0b57a155332ed84021a72bd889d352"
+    }
+  ],
+  "ma2": [
+    [
+      "Chabab Atlas Khenifra",
+      "CAK",
+      "Khenifra",
+      "Municipal Stadium (Khenifra)",
+      "10,000"
+    ],
+    [
+      "Chabab Ben Guerir",
+      "CJBG",
+      "Ben Guerir",
+      "Municipal Stadium (Ben Guerir)",
+      "3,000"
+    ],
+    [
+      "JS Massira",
+      "JSM",
+      "Laayoune",
+      "Moulay Rachid Stadium",
+      "5,000"
+    ],
+    [
+      "JS Soualem",
+      "JSS",
+      "Soualem",
+      "Municipal Stadium (Berrechid)",
+      "5,000"
+    ],
+    [
+      "Kenitra AC",
+      "KAC",
+      "Kenitra",
+      "Municipal Stadium (Kenitra)",
+      "15,000"
+    ],
+    [
+      "MA Tetouan",
+      "MAT",
+      "Tetouan",
+      "Saniat Rmel Stadium",
+      "7,000"
+    ],
+    [
+      "Mouloudia Oujda",
+      "MCO",
+      "Oujda",
+      "Honneur Stadium (Oujda)",
+      "30,000"
+    ],
+    [
+      "Racing Casablanca",
+      "RAC",
+      "Casablanca",
+      "Père Jégo Stadium",
+      "10,000"
+    ],
+    [
+      "Raja Beni Mellal",
+      "RBM",
+      "Beni Mellal",
+      "Honneur stadium (Beni Mellal)",
+      "12,000"
+    ],
+    [
+      "SCC Mohammedia",
+      "SCCM",
+      "Mohammedia",
+      "El Bachir Stadium",
+      "15,000"
+    ],
+    [
+      "Stade Marocain",
+      "SM",
+      "Rabat",
+      "Ahmed-Chhoude Stadium",
+      "5,000"
+    ],
+    [
+      "US Amal Tiznit",
+      "USAT",
+      "Tiznit",
+      "El Massira Stadium (Tiznit)",
+      "4,000"
+    ],
+    [
+      "US Boujaad",
+      "USB",
+      "Bejaad",
+      "Abdelghani Mansouri Stadium",
+      "1,500"
+    ],
+    [
+      "US Musulmane d'Oujda",
+      "USMO",
+      "Oujda",
+      "Municipal Stadium (Oujda)",
+      "10,000"
+    ],
+    [
+      "Wydad Fes",
+      "WAF",
+      "Fes",
+      "Hassan-II Stadium",
+      "10,000"
+    ],
+    [
+      "Wydad Temara",
+      "WST",
+      "Temara",
+      "Yacoub El Mansour Stadium",
+      "5,000"
+    ]
+  ],
+  "maSource": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola_Pro_2",
+  "independentSource": "https://isfhs.com/rankings/iffhs-club-continental-ranking-2026-caf/",
+  "independent": [
+    [
+      "Pyramids FC",
+      173
+    ],
+    [
+      "Mamelodi Sundowns",
+      150
+    ],
+    [
+      "Zamalek",
+      133
+    ],
+    [
+      "USM Alger",
+      129
+    ],
+    [
+      "RS Berkane",
+      123.75
+    ],
+    [
+      "Simba SC",
+      117
+    ],
+    [
+      "Young Africans",
+      115.5
+    ],
+    [
+      "Espérance de Tunis",
+      115
+    ],
+    [
+      "AS FAR",
+      112.25
+    ],
+    [
+      "CR Belouizdad",
+      105
+    ],
+    [
+      "Al Ahly SC",
+      102
+    ],
+    [
+      "Azam FC",
+      101
+    ],
+    [
+      "Stade Malien",
+      93.75
+    ],
+    [
+      "Al Hilal SC",
+      93
+    ],
+    [
+      "Petro de Luanda",
+      91.25
+    ],
+    [
+      "AS Maniema Union (Kindu)",
+      90.5
+    ],
+    [
+      "MC Alger",
+      80.5
+    ],
+    [
+      "Wydad AC",
+      78
+    ],
+    [
+      "Al Masry",
+      75
+    ],
+    [
+      "Power Dynamos",
+      70.75
+    ]
+  ],
+  "alternate_sources": [
+    {
+      "name": "Wydad AC",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Wydad_Athletic_Club_logo.svg/3840px-Wydad_Athletic_Club_logo.svg.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Wydad_Athletic_Club_logo.svg",
+      "credit": "Wydad AC",
+      "rights": "PD-textlogo",
+      "club_id": "cb2a9b987d892b2f9352"
+    },
+    {
+      "name": "JS Kabylie",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Logo_JS_Kabylie.svg/3840px-Logo_JS_Kabylie.svg.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_JS_Kabylie.svg",
+      "credit": "JS Kabylie",
+      "rights": "PD-textlogo",
+      "club_id": "51f52ff4dd627b3cb7fa"
+    }
+  ]
+}

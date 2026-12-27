@@ -1,0 +1,845 @@
+{
+  "slv2_source": 190,
+  "slv2_rows": [
+    [
+      "02bbb496e757c618956a",
+      "CD INCA",
+      14,
+      24,
+      6,
+      6,
+      2,
+      21,
+      17
+    ],
+    [
+      "a664f7c2fc2ef7d83c7e",
+      "AD Juventud Ind. (SLV)",
+      14,
+      20,
+      6,
+      2,
+      6,
+      18,
+      17
+    ],
+    [
+      "c95a32f9d5aee47e7d9a",
+      "CD Fuerte Aguilares",
+      14,
+      20,
+      5,
+      5,
+      4,
+      12,
+      11
+    ],
+    [
+      "f5beb8ca90cbbdd90f0d",
+      "ADET-Aruba FC",
+      14,
+      19,
+      5,
+      4,
+      5,
+      20,
+      21
+    ],
+    [
+      "83b04de4adc26e8ccf3c",
+      "AD Batanecos",
+      14,
+      18,
+      4,
+      6,
+      4,
+      9,
+      10
+    ],
+    [
+      "b9d47fa0a8df971e66f3",
+      "CD Talleres Jr (SLV)",
+      14,
+      15,
+      3,
+      6,
+      5,
+      11,
+      12
+    ],
+    [
+      "51851e1bc660c31a1a9d",
+      "AD Espartano",
+      14,
+      12,
+      2,
+      6,
+      6,
+      10,
+      15
+    ],
+    [
+      "74723d3a041ec7111015",
+      "CD Neo Pipil",
+      14,
+      24,
+      6,
+      6,
+      2,
+      24,
+      14
+    ],
+    [
+      "804ab0748847417912f9",
+      "Atlético Balboa",
+      14,
+      21,
+      5,
+      6,
+      3,
+      17,
+      18
+    ],
+    [
+      "0ae4d8438733f672f424",
+      "Sensunte Cabañas FC",
+      14,
+      20,
+      4,
+      8,
+      2,
+      16,
+      15
+    ],
+    [
+      "882fd412d5a9ba141cab",
+      "CD Dragon (SLV)",
+      14,
+      18,
+      5,
+      3,
+      6,
+      19,
+      21
+    ],
+    [
+      "7312f2dc53af03b63a26",
+      "CD Olímpico Litoral",
+      14,
+      16,
+      4,
+      4,
+      6,
+      18,
+      15
+    ],
+    [
+      "882abe879bc80b53a79b",
+      "Independiente San Vicente",
+      14,
+      16,
+      4,
+      4,
+      6,
+      15,
+      19
+    ],
+    [
+      "6668e1b1469927c47cb1",
+      "CD Pipil",
+      14,
+      16,
+      4,
+      4,
+      6,
+      23,
+      28
+    ]
+  ],
+  "slv2_label_conflicts": [
+    "f5beb8ca90cbbdd90f0d"
+  ],
+  "crc3_source": 109,
+  "crc3_group_c": [
+    [
+      "b9284674eed82dc790e7",
+      "cccb6c2824451c802515",
+      2,
+      0
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "5e69f3591a6f0b9a1413",
+      4,
+      0
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "92496c0d623f8f65b594",
+      1,
+      2
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "fc46dad59bc555d7e312",
+      3,
+      0
+    ],
+    [
+      "92496c0d623f8f65b594",
+      "b9284674eed82dc790e7",
+      4,
+      0
+    ],
+    [
+      "cccb6c2824451c802515",
+      "b2f8a51848e4a2eeffcc",
+      0,
+      3
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "b9284674eed82dc790e7",
+      3,
+      1
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "cccb6c2824451c802515",
+      0,
+      3
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "92496c0d623f8f65b594",
+      2,
+      3
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "b2f8a51848e4a2eeffcc",
+      1,
+      5
+    ],
+    [
+      "cccb6c2824451c802515",
+      "92496c0d623f8f65b594",
+      0,
+      3
+    ],
+    [
+      "b9284674eed82dc790e7",
+      "5e69f3591a6f0b9a1413",
+      1,
+      0
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "b9284674eed82dc790e7",
+      1,
+      6
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "cccb6c2824451c802515",
+      1,
+      3
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "92496c0d623f8f65b594",
+      1,
+      1
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "b2f8a51848e4a2eeffcc",
+      0,
+      3
+    ],
+    [
+      "cccb6c2824451c802515",
+      "b9284674eed82dc790e7",
+      1,
+      3
+    ],
+    [
+      "92496c0d623f8f65b594",
+      "fc46dad59bc555d7e312",
+      4,
+      0
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "5e69f3591a6f0b9a1413",
+      1,
+      0
+    ],
+    [
+      "b9284674eed82dc790e7",
+      "92496c0d623f8f65b594",
+      0,
+      3
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "cccb6c2824451c802515",
+      11,
+      0
+    ],
+    [
+      "b9284674eed82dc790e7",
+      "b2f8a51848e4a2eeffcc",
+      0,
+      1
+    ],
+    [
+      "cccb6c2824451c802515",
+      "fc46dad59bc555d7e312",
+      0,
+      3
+    ],
+    [
+      "92496c0d623f8f65b594",
+      "5e69f3591a6f0b9a1413",
+      2,
+      0
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "fc46dad59bc555d7e312",
+      2,
+      1
+    ],
+    [
+      "92496c0d623f8f65b594",
+      "cccb6c2824451c802515",
+      5,
+      0
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "b9284674eed82dc790e7",
+      3,
+      0
+    ],
+    [
+      "fc46dad59bc555d7e312",
+      "b9284674eed82dc790e7",
+      1,
+      1
+    ],
+    [
+      "5e69f3591a6f0b9a1413",
+      "cccb6c2824451c802515",
+      3,
+      0
+    ],
+    [
+      "b2f8a51848e4a2eeffcc",
+      "92496c0d623f8f65b594",
+      1,
+      0
+    ]
+  ],
+  "crc3_home_venues": {
+    "fa43e87ef6736a5ab9ee": {
+      "Municipal de Carrillo": 5
+    },
+    "a3f294d2eebdd0f2c561": {
+      "\"Lito\" Pérez": 6
+    },
+    "1b176f2205065d88c0c7": {
+      "Cancha Nances": 1,
+      "Cancha de Nances": 1,
+      "Hugo Carranza": 2
+    },
+    "7b04ed4052ae68d67961": {
+      "Valentín Jiménez": 4
+    },
+    "acab7842da4d45b6e252": {
+      "Estadio Santa Rosa": 1,
+      "Polideportivo de Cartagena": 3,
+      "Santa Rosa": 2
+    },
+    "e3f2f73fd44eb2e1006e": {
+      "Cancha La Florida": 4
+    },
+    "a20fdd5919aa9a2fa6d6": {
+      "\"Cuty\" Monge": 5
+    },
+    "89fc6a5b12b90b0f08d1": {
+      "Guillermo Vargas": 4
+    },
+    "094c5af790cc80ae4473": {
+      "Estadio Ecológico": 2,
+      "Ecológico": 4
+    },
+    "7240e53ed18cc3eb8467": {
+      "\"Cuty\" Monge": 4,
+      "ST Center": 1
+    },
+    "b14c2878b2b518740aa3": {
+      "Ernesto Rohrmoser": 4
+    },
+    "d2fa6defafc6ab51c233": {
+      "\"Quincho\" Barquero": 4
+    },
+    "b9284674eed82dc790e7": {
+      "Cancha Río Oro": 2,
+      "Cancha de Río Oro": 2
+    },
+    "b2f8a51848e4a2eeffcc": {
+      "Rafael Bolaños": 4,
+      "\"Palmareño\" Solís": 2
+    },
+    "fc46dad59bc555d7e312": {
+      "Estadio de Zapote": 2,
+      "Ernesto Rohrmoser": 3,
+      "Teodoro Picado": 1
+    },
+    "5e69f3591a6f0b9a1413": {
+      "Cancha Los Expresidentes": 5,
+      "Cancha Expresidentes": 1
+    },
+    "92496c0d623f8f65b594": {
+      "Guillermo Vargas": 4
+    },
+    "cccb6c2824451c802515": {
+      "Cancha Barrio del Socorro": 1,
+      "Cancha Barrio El Socorro": 1,
+      "Cancha Bo. Socorro": 2
+    },
+    "5368118e5b77e1e2c08f": {
+      "Municipal de Jacó": 2,
+      "Estadio de Jacó": 2
+    },
+    "bda57f22219e942856c3": {
+      "Polideportivo Buenos Aires": 1,
+      "Polideportivo de Buenos Aires": 5
+    },
+    "ed055eef929fa37b135d": {
+      "Pacífico del Sur": 1,
+      "Estadio Palmar Sur": 1,
+      "Palmar Sur": 4
+    },
+    "6842ba4097d0d05a8628": {
+      "Hamilton Villalobos": 3,
+      "Hamilton Villaobos": 1
+    },
+    "255f5c3418ce2bffbefe": {
+      "Fortunato Atencio": 4
+    },
+    "121259a828f9bbdad379": {
+      "Municipal de Orotina": 6
+    },
+    "55474bd62992746e0dc9": {
+      "Cancha Guácimo": 1,
+      "Cancha de Guácimo": 1,
+      "Cancha La Guaria": 1,
+      "Guácimo Centro": 1
+    },
+    "b44c1de74b2f07d75089": {
+      "Cancha de Finca La Florida": 1,
+      "Cancha Finca Guajira": 1,
+      "Ebal Rodríguez": 1
+    },
+    "b96ec8a36f9dfaabf8e2": {
+      "Ebal Rodríguez": 2,
+      "Cancha de Ticabán": 1,
+      "Cancha La Suerte": 3
+    },
+    "47dda3d478aed28a46a9": {
+      "Ebal Rodríguez": 3,
+      "Carlos Aguilar": 1
+    },
+    "25af6770ee617ad33123": {
+      "Cancha La Florida": 6
+    },
+    "2b6db3b9438d4f329b2e": {
+      "Cancha La Guaria": 3
+    }
+  },
+  "crc3_group_e_rounds_1_to_3": [
+    [
+      "55474bd62992746e0dc9",
+      "25af6770ee617ad33123",
+      1,
+      0
+    ],
+    [
+      "b44c1de74b2f07d75089",
+      "2b6db3b9438d4f329b2e",
+      2,
+      2
+    ],
+    [
+      "b96ec8a36f9dfaabf8e2",
+      "47dda3d478aed28a46a9",
+      1,
+      1
+    ],
+    [
+      "47dda3d478aed28a46a9",
+      "b44c1de74b2f07d75089",
+      1,
+      0
+    ],
+    [
+      "25af6770ee617ad33123",
+      "b96ec8a36f9dfaabf8e2",
+      1,
+      2
+    ],
+    [
+      "2b6db3b9438d4f329b2e",
+      "55474bd62992746e0dc9",
+      3,
+      2
+    ],
+    [
+      "55474bd62992746e0dc9",
+      "b44c1de74b2f07d75089",
+      0,
+      2
+    ],
+    [
+      "25af6770ee617ad33123",
+      "47dda3d478aed28a46a9",
+      2,
+      1
+    ],
+    [
+      "b96ec8a36f9dfaabf8e2",
+      "2b6db3b9438d4f329b2e",
+      2,
+      0
+    ]
+  ],
+  "performance": [
+    [
+      "0564a125b62fc4620ec3",
+      "Universidad Latina",
+      16,
+      8,
+      3,
+      5,
+      26,
+      25,
+      27,
+      192
+    ],
+    [
+      "83a5aa8abdf834b51e5b",
+      "Veraguas United FC B",
+      16,
+      8,
+      2,
+      6,
+      44,
+      30,
+      26,
+      192
+    ],
+    [
+      "7535e4cf3c261207d19b",
+      "Bocas",
+      16,
+      4,
+      5,
+      7,
+      25,
+      31,
+      17,
+      192
+    ],
+    [
+      "4ecc9e9fd7aff398b119",
+      "De Chiriqui",
+      16,
+      4,
+      2,
+      10,
+      25,
+      37,
+      14,
+      192
+    ],
+    [
+      "31e809ce3e84d0c77c8e",
+      "La Familia FC",
+      16,
+      3,
+      2,
+      11,
+      26,
+      40,
+      11,
+      192
+    ],
+    [
+      "8b5ddd81e02a09068d2c",
+      "Herrera FC",
+      15,
+      2,
+      1,
+      12,
+      25,
+      55,
+      7,
+      192
+    ],
+    [
+      "0f6ef5037e478139623a",
+      "Aguilas de la Universidad de Panama",
+      16,
+      13,
+      1,
+      2,
+      47,
+      14,
+      40,
+      192
+    ],
+    [
+      "a49ab523a60eb3681ad6",
+      "Udelas FC",
+      16,
+      13,
+      1,
+      2,
+      41,
+      15,
+      40,
+      192
+    ],
+    [
+      "89d984b00e9bb08bc1f8",
+      "San Francisco FC B",
+      16,
+      9,
+      1,
+      6,
+      27,
+      27,
+      28,
+      192
+    ],
+    [
+      "c6ac71bc795f6ec6c3c4",
+      "CA Independiente B",
+      15,
+      7,
+      5,
+      3,
+      28,
+      20,
+      26,
+      192
+    ],
+    [
+      "be50caaaa6017873a265",
+      "Atletico Nacional",
+      15,
+      7,
+      1,
+      7,
+      27,
+      30,
+      22,
+      192
+    ],
+    [
+      "b0faecf777cce670349a",
+      "Union Cocle FC B",
+      15,
+      2,
+      4,
+      9,
+      15,
+      32,
+      10,
+      192
+    ],
+    [
+      "2528538c75c3638090d2",
+      "Club Sando/Pro Series",
+      18,
+      13,
+      2,
+      3,
+      54,
+      15,
+      41,
+      194
+    ],
+    [
+      "86bac7778007286da197",
+      "Prison Service",
+      18,
+      12,
+      3,
+      3,
+      56,
+      18,
+      39,
+      194
+    ],
+    [
+      "ee323b3d24a794177386",
+      "City FC",
+      17,
+      11,
+      0,
+      6,
+      38,
+      23,
+      33,
+      194
+    ],
+    [
+      "b2d44d8731a97d2ba40a",
+      "Sidey’s SC",
+      16,
+      10,
+      2,
+      4,
+      25,
+      20,
+      32,
+      194
+    ],
+    [
+      "f945d3775685a846c615",
+      "PV/DM Utd",
+      16,
+      9,
+      2,
+      5,
+      25,
+      23,
+      29,
+      194
+    ],
+    [
+      "f8f1890e9e1b938c16dc",
+      "Eagles FC",
+      18,
+      7,
+      2,
+      9,
+      25,
+      32,
+      23,
+      194
+    ],
+    [
+      "d1f908d1a7927b6cfd27",
+      "Bethel SC",
+      15,
+      4,
+      2,
+      9,
+      23,
+      33,
+      14,
+      194
+    ],
+    [
+      "cc80a795025e0b6f247a",
+      "RSSR FC",
+      18,
+      4,
+      3,
+      11,
+      24,
+      38,
+      15,
+      194
+    ],
+    [
+      "ef9ce39815f6deaa4f15",
+      "San F’do Giants",
+      17,
+      3,
+      4,
+      10,
+      22,
+      34,
+      13,
+      194
+    ],
+    [
+      "662ec45b6626a1bac77d",
+      "Misc. Laventille",
+      17,
+      2,
+      0,
+      15,
+      14,
+      70,
+      6,
+      194
+    ]
+  ],
+  "division_winners": [
+    {
+      "competition_id": "tri2",
+      "edition": "2025-26",
+      "group": "1",
+      "club_id": "878011431e22dde377ef",
+      "source": 195
+    },
+    {
+      "competition_id": "tri2",
+      "edition": "2025-26",
+      "group": "2",
+      "club_id": "2528538c75c3638090d2",
+      "source": 196
+    }
+  ],
+  "registration_history": [
+    {
+      "club_id": "882abe879bc80b53a79b",
+      "later_id": "c4aed2fe161edf999ba8",
+      "event": "Cruzeiro acquisition and announced Independiente San Vicente name. Retain separate edition IDs pending integration review.",
+      "source": 200
+    },
+    {
+      "club_id": "b1680d1fef5f25337502",
+      "event": "Temporary use of Atlético Esperanzano place",
+      "source": 199
+    },
+    {
+      "club_id": "217fdb0992670900bf5e",
+      "event": "Eagle Sports acquired Atlético Independiente place",
+      "source": 95
+    }
+  ],
+  "hon3_to_hon2": [
+    {
+      "club_id": "5b7190d504beb2a05617",
+      "region": "Centro",
+      "evidence": 71,
+      "entry": 67
+    },
+    {
+      "club_id": "140f965887a96c53c44f",
+      "region": "Sur",
+      "evidence": 71,
+      "entry": 67
+    },
+    {
+      "club_id": "c84513877e97474d4134",
+      "region": "Norte",
+      "evidence": 130,
+      "entry": 67
+    },
+    {
+      "club_id": "50a23a2014b8af2588b8",
+      "region": "Occidente",
+      "evidence": 197,
+      "entry": 67
+    }
+  ]
+}

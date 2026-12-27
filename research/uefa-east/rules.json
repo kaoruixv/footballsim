@@ -70,7 +70,7 @@
   },
   "ROU": {
     "note": "Pair T3 series 1–2, 3–4, 5–6 and 7–8. One place per pair plus one runner-up tournament place. In June 2026 the 42 county routes are drawn regionally into 21 ties. The R3 pool excludes second teams.",
-    "open": "July missing Vrancea. Check county splits, youth criteria and withdrawals. A played playoff only supplies retrospective evidence.",
+    "open": "Check county splits, youth criteria and withdrawals. A played playoff only supplies retrospective evidence.",
     "sources": [
       "R3-ADMISSIONS.md",
       "https://www.frf.ro/wp-content/uploads/2025/12/Regulament-organizare-baraj-liga-3-pentru-2026-2027.pdf#page=1",
@@ -228,7 +228,7 @@
   },
   "HUN": {
     "note": "Four regional NB III groups. The 2026 county playoff draw had 18 entrants and two byes after non-participation.",
-    "open": "Partial county coverage. Do not infer that a county champion accepted promotion.",
+    "open": "All 20 county/Budapest pathways represented. July Tolna combines I and II in qualification. Check final allocation. Do not infer that a county champion accepted promotion.",
     "sources": [
       "https://www.mlsz.hu/hir/a-kiraly-mohacsi-csataja-szerencses-szac-megvan-az-nb-iii-ba-tagsagert-kiirt-osztalyozok-sorsolasa",
       "https://adatbank.mlsz.hu/league/67/0/33588/17.html",
@@ -244,7 +244,7 @@
   },
   "BUL": {
     "note": "Four national regional groups. Provincial groups may have parallel sections, splits and lower B divisions. Do not treat lower B divisions as T4.",
-    "open": "Incomplete province and phase coverage. Check Sofia city, Plovdiv, both Struma sectors, regional entrants and licences. Lovech did not form a group.",
+    "open": "Incomplete province and phase coverage. Sofia city is separate from the provincial east and west groups. Check Plovdiv, both Struma sectors, regional entrants and licences. Lovech did not form a group.",
     "sources": [
       "https://bfunion.bg/news/51929/0",
       "https://en.bulgarian-football.com/season-2026-2027/severoiztochna-treta-liga.html",
@@ -280,7 +280,7 @@
   },
   "BIH": {
     "note": "Keep RS and FBiH separate. Four FBiH winners feed the expansion to 16. RS has East and West T3 tables. No automatic exchange across entities.",
-    "open": "RS regional feeders only. FBiH canton lists and remaining regional paths outstanding. Verify club naming and licences.",
+    "open": "RS regional and Tuzla feeders. Other FBiH canton lists and remaining regional paths outstanding. Verify club naming and licences.",
     "sources": [
       "R3-ASSOCIATIONS.md",
       "https://www.nsfbih.ba/takmicenja/druga-liga-fbih-jug",

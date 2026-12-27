@@ -1,0 +1,116 @@
+{
+ "index": "https://en.wikipedia.org/wiki/List_of_association_football_competitions#AFC_(Asian_competitions)",
+ "afcRights": "https://assets.the-afc.com/downloads/miscellaneous-regulations/AFC-Rights-Protection-Guidelines---AFC-Competitions--upd-23052025.pdf#page=8",
+ "clubPack": "https://qsl.qa/sites/default/files/2026-08/Club%20logos_1.zip",
+ "directory": {
+  "QAT": "https://www.qsl.qa/en/logos",
+  "KSA": "https://www.saff.com.sa/en/teams.php?id=3&season=24",
+  "IRQ": "https://iraqstarsleague.com/teams",
+  "OMA": "https://new.ofa.om/allclubs.aspx",
+  "LBN": "https://the-lfa.com/",
+  "TJK": "https://fft.tj/sostoyalas-zherebevka-kalendarya-igr-pervoj-ligi-tadzhikistana-2026/",
+  "TKM": "https://tff.com.tm/news/1720",
+  "UAE": "https://www.uaeproleague.ae/en/news-and-gallery/super-cup-12"
+ },
+ "additional": {
+  "afc_acle": [
+   "AFC",
+   "continental",
+   "AFC Champions League Elite",
+   "https://www.the-afc.com/en/club/afc_champions_league_elite.html/"
+  ],
+  "afc_acl2": [
+   "AFC",
+   "continental",
+   "AFC Champions League Two",
+   "https://www.the-afc.com/en/club/afc_champions_league_two.html/news/quest-glory-ignite-acltwo"
+  ],
+  "afc_acgl": [
+   "AFC",
+   "continental",
+   "AFC Challenge League",
+   "https://www.the-afc.com/en/club/afc_challenge_league.html/news/challengeleague-road-to-glory-paved"
+  ],
+  "agcff_club": [
+   "AGCFF",
+   "regional",
+   "Gulf Club Champions League",
+   "https://agcff.com/en/13949/"
+  ],
+  "uafa_club": [
+   "UAFA",
+   "regional",
+   "Arab Club Champions Cup",
+   "https://www.spa.gov.sa/w1853751"
+  ],
+  "QAT.LeagueCup": [
+   "QAT",
+   "league_cup",
+   "QSL Cup",
+   "https://qsl.qa/sites/default/files/2025-08/QSL%20Cup%20guidelines.pdf"
+  ],
+  "QAT.QatarCup": [
+   "QAT",
+   "cup",
+   "Qatar Cup",
+   "https://qsl.qa/sites/default/files/2023-09/Qatar%20Cup%20_0.zip"
+  ],
+  "BHR.FACup": [
+   "BHR",
+   "cup",
+   "Bahraini FA Cup",
+   "https://en.wikipedia.org/wiki/List_of_association_football_competitions#AFC_(Asian_competitions)"
+  ],
+  "UAE.LeagueCup": [
+   "UAE",
+   "league_cup",
+   "UAE League Cup",
+   "https://www.uaeproleague.ae/en/news-and-gallery/adib-cup-176"
+  ],
+  "JOR.Shield": [
+   "JOR",
+   "shield",
+   "Jordan FA Shield",
+   "https://jordantimes.com/news/features/2026-jfa-shield-cup-kicks-off"
+  ],
+  "KUW.CrownPrinceCup": [
+   "KUW",
+   "cup",
+   "Crown Prince Cup",
+   "https://kuwait-fa.org/en/kuwait-crown-prince-cup/"
+  ],
+  "OMA.LeagueCup": [
+   "OMA",
+   "league_cup",
+   "Oman League Cup",
+   "https://en.wikipedia.org/wiki/Oman_Professional_League_Cup"
+  ],
+  "LBN.EliteCup": [
+   "LBN",
+   "cup",
+   "Lebanese Elite Cup",
+   "https://en.wikipedia.org/wiki/Lebanese_Elite_Cup"
+  ],
+  "LBN.ChallengeCup": [
+   "LBN",
+   "cup",
+   "Lebanese Challenge Cup",
+   "https://en.wikipedia.org/wiki/Lebanese_Challenge_Cup"
+  ],
+  "TKM.FederationCup": [
+   "TKM",
+   "cup",
+   "TFF Cup",
+   "https://www.rsssf.org/tablest/turkm2026.html"
+  ]
+ },
+ "profileHolds": {
+  "cdc84045bc43af29a055": "View Palm City FC",
+  "a20e3011f1fed1ca0de3": "Internal Error ()",
+  "14d2ba35a58ca2e758a2": "View Jerash SC",
+  "78a73f7c6d9c4801a39d": "View Doqara SC",
+  "c1df8a5ed4b27944e1de": "Internal Error ()",
+  "7b385732c408ad59baae": "View Shenavarsazi Qeshm FC",
+  "9b59e2350f53d730daf3": "Internal Error ()"
+ }
+}

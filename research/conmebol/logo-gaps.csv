@@ -1,0 +1,103 @@
+association,kind,primary_level,entities,direct,parent,linked,linked_parent,older_only,missing,unresolved
+ARG,club,T1,30,12,0,0,0,0,18,18
+ARG,club,T2,36,9,0,6,0,0,21,21
+ARG,club,T3f,37,7,0,7,0,0,23,23
+ARG,club,T3m,22,9,0,12,0,0,1,1
+ARG,club,T4f,328,26,0,5,0,0,297,297
+ARG,club,T4m,28,7,0,21,0,0,0,0
+ARG,club,history only,2,0,0,0,0,0,2,2
+ARG,competition,T1,1,0,0,1,0,0,0,0
+ARG,competition,T2,1,0,0,1,0,0,0,0
+ARG,competition,T3f,1,0,0,1,0,0,0,0
+ARG,competition,T3m,1,0,0,1,0,0,0,0
+ARG,competition,T4f,1,0,0,1,0,0,0,0
+ARG,competition,T4m,1,0,0,1,0,0,0,0
+ARG,competition,cup,1,0,0,0,0,0,1,1
+ARG,competition,supercup research,1,1,0,0,0,0,0,0
+BOL,club,T1,16,0,0,0,0,0,16,16
+BOL,club,T2,69,2,0,2,0,0,65,65
+BOL,club,T3 departmental,50,0,0,0,0,0,50,50
+BOL,competition,T1,1,0,0,1,0,0,0,0
+BOL,competition,T2,1,0,0,1,0,0,0,0
+BOL,competition,T3 departmental,1,0,0,0,0,0,1,1
+BOL,competition,cup,1,0,0,0,0,0,1,1
+BOL,competition,supercup research,1,0,0,0,0,0,1,1
+BRA,club,T1,20,12,0,2,0,0,6,6
+BRA,club,T2,20,9,0,0,0,0,11,11
+BRA,club,T3,20,6,0,1,0,0,13,13
+BRA,club,T4,96,25,0,17,0,0,54,54
+BRA,club,history only,3,0,0,1,0,0,2,2
+BRA,club,state,122,17,0,15,0,0,90,90
+BRA,club,state cup,42,0,0,0,0,0,42,42
+BRA,competition,T1,1,1,0,0,0,0,0,0
+BRA,competition,T2,1,1,0,0,0,0,0,0
+BRA,competition,T3,1,0,0,0,0,1,0,1
+BRA,competition,T4,1,0,0,0,0,1,0,1
+BRA,competition,cup,1,0,0,0,0,1,0,1
+BRA,competition,state,27,0,0,20,0,0,7,7
+BRA,competition,state cup,7,1,0,0,0,0,6,6
+BRA,competition,supercup research,1,0,0,0,0,1,0,1
+CHI,club,T1,16,1,0,0,0,0,15,15
+CHI,club,T2,16,1,0,11,0,0,4,4
+CHI,club,T3,14,0,0,1,0,0,13,13
+CHI,competition,T1,1,0,0,1,0,0,0,0
+CHI,competition,T2,1,0,0,1,0,0,0,0
+CHI,competition,T3,1,0,0,0,0,0,1,1
+CHI,competition,cup,1,0,0,0,0,0,1,1
+CHI,competition,supercup research,1,0,0,0,0,0,1,1
+COL,club,T1,20,5,0,1,0,0,14,14
+COL,club,T2,16,0,0,0,0,0,16,16
+COL,club,T3,221,0,1,0,0,0,220,220
+COL,club,history only,1,0,0,1,0,0,0,0
+COL,competition,T1,1,1,0,0,0,0,0,0
+COL,competition,T2,1,0,0,1,0,0,0,0
+COL,competition,T3,1,0,0,0,0,0,1,1
+COL,competition,cup,1,1,0,0,0,0,0,0
+COL,competition,supercup research,1,1,0,0,0,0,0,0
+CONMEBOL,competition,continental,3,3,0,0,0,0,0,0
+ECU,club,T1,16,4,0,1,0,0,11,11
+ECU,club,T2,12,1,0,0,0,0,11,11
+ECU,club,T3,48,0,0,1,0,0,47,47
+ECU,club,T3 provincial,179,0,0,0,0,0,179,179
+ECU,club,history only,2,0,0,0,0,0,2,2
+ECU,competition,T1,1,0,0,1,0,0,0,0
+ECU,competition,T2,1,0,0,1,0,0,0,0
+ECU,competition,T3,1,0,0,0,0,0,1,1
+ECU,competition,T3 provincial,22,0,0,0,0,0,22,22
+ECU,competition,cup,1,0,0,0,0,0,1,1
+ECU,competition,supercup research,1,0,0,0,0,0,1,1
+PAR,club,T1,12,1,0,0,0,0,11,11
+PAR,club,T2,16,0,0,0,0,0,16,16
+PAR,club,T3f,14,0,0,0,0,0,14,14
+PAR,club,T3m,17,0,0,1,0,0,16,16
+PAR,competition,T1,1,0,0,1,0,0,0,0
+PAR,competition,T2,1,0,0,1,0,0,0,0
+PAR,competition,T3f,1,0,0,0,0,0,1,1
+PAR,competition,T3m,1,0,0,0,0,0,1,1
+PAR,competition,cup,1,0,0,0,0,0,1,1
+PAR,competition,supercup research,1,0,0,0,0,0,1,1
+PER,club,T1,18,2,0,0,0,0,16,16
+PER,club,T2,18,0,0,4,0,0,14,14
+PER,club,T3,37,0,2,1,1,0,33,33
+PER,competition,T1,1,1,0,0,0,0,0,0
+PER,competition,T2,1,0,0,1,0,0,0,0
+PER,competition,T3,1,1,0,0,0,0,0,0
+PER,competition,cup,1,0,0,0,0,0,1,1
+PER,competition,cup pathway,1,0,0,0,0,0,1,1
+PER,competition,supercup research,1,0,0,0,0,0,1,1
+URU,club,T1,16,5,0,0,0,0,11,11
+URU,club,T2,14,0,0,8,0,0,6,6
+URU,club,T3,29,0,0,3,0,0,26,26
+URU,competition,T1,1,1,0,0,0,0,0,0
+URU,competition,T2,1,0,0,1,0,0,0,0
+URU,competition,T3,1,0,0,0,0,0,1,1
+URU,competition,cup,1,0,0,0,0,0,1,1
+URU,competition,supercup research,1,1,0,0,0,0,0,0
+VEN,club,T1,14,1,0,1,0,0,12,12
+VEN,club,T2,17,0,0,1,0,0,16,16
+VEN,club,T3,7,0,0,0,0,0,7,7
+VEN,club,history only,3,0,0,0,0,0,3,3
+VEN,competition,T1,1,0,0,1,0,0,0,0
+VEN,competition,T2,1,0,0,1,0,0,0,0
+VEN,competition,T3,1,0,0,0,0,0,1,1
+VEN,competition,cup,1,0,0,0,0,0,1,1
