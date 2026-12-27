@@ -3,6 +3,8 @@ export const plan = [
   ["build", "npm", "run", "build"],
   ["qa-ports", "node", "scripts/qaPortTest.mjs"],
   ["public-package", "npm", "run", "test:release"],
+  ["global-clubs", "node", "scripts/globalClubs.mjs"],
+  ["global-club-integration", "node", "scripts/globalClubIntegration.mjs"],
   ["club-profiles", "node", "scripts/clubProfiles.mjs"],
   ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs", "--catalogue"],
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],

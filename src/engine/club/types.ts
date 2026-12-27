@@ -4,12 +4,14 @@ export type Club = {
   id: string; name: string; association: string; elo: number | null
   eloDate?: string; eloSource?: 'clubelo_previous_close' | 'archive_snapshot'; eloMarker?: string
   estimate?: number; placeholder?: boolean; simulationElo?:number
+  globalRating?: {status:'estimated';model:'participation-prior-v1';asOf:Start;confidence:'low';sourceIds:string[]}
 }
 export type Score = { hg: number; ag: number; regulation?: [number, number]; kicks?: [number, number] }
 export type Pairing = { home: string; away: string }
 export type Slot = { club: string } | { tie: string; take: 'winner' | 'loser' }
 export type Draw = { id: string; first: Slot; second: Slot; round: string | number; path?: string; drawn?: string }
 export type Pack = {
+  global?: import("./global/qualification").GlobalSnapshot;
   start: Start; competition: string; title: string; season: string; status: string; tier: number | null
   clubs: Record<string, Club>; estimates?: Record<string, number>
   results: (Pairing & Score & { id: string; date: string; counts: boolean; round?: number })[]
@@ -61,6 +63,7 @@ export type LeagueRule = Ranking & {
 }
 export type Movement = { club: string; kind: 'promotion' | 'relegation' | 'qualification'; target: string; entry?: string }
 export type Edition = {
+  globalQualification?: import("./global/qualification").Award[]; globalOutcomes?: import("./global/qualification").CompactResult[];
   competition: string; title: string; season: string; clubs: Record<string, Club>; fixtures: Fixture[]
   qualificationCup?: import('./qualification').CupOutcome
   // The projected next field has no legal place for these affiliates.
@@ -103,6 +106,7 @@ export type RatingSettlement = {date:string; matches:number; changes:Record<stri
 export type Options = MatchOptions & {
   registryPolicy?: 'registry-v1'
 
+  globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
   reservePolicy?: 'reserves-v1' | 'reserves-v2'
   russiaAccess?: 'from-2027-v1'

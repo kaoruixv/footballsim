@@ -1,0 +1,6 @@
+club_id,related_club_id,issue,source_ids,status
+gc_69715c05-f0e7-5079-b3dd-71798aa89f1c,gc_623cf565-3fd0-5bf7-b192-d5f3cb6ee26a,Possible sporting continuity; OFC describes professional club as built on legacy of amateur club. Keep separate candidate keys until official crosswalk.,hekari_continuity,unresolved_no_auto_merge
+gc_5f5d3032-509e-5576-982f-8bfbd9cb3d77,,Acquired SuperSport United license; verify legal/sporting continuity with current registry before migration.,rsa,unresolved_no_auto_merge
+gc_d99354de-d4a4-537e-a9fc-a4f2f679887a,,AFC association; OFC Pro League entrant but ineligible to represent OFC in FIFA tournaments under Article 7.3.,ofcpro;ofc_rules,eligibility_exception
+gc_faabbe85-6935-5c6a-98ea-cc611c43c146,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,Distinct clubs. Auckland FC is 2026 OFC Pro League winner; Auckland City is OFC CL winner. Do not merge.,ofcfinal26;ofchist,confirmed_distinct
+gc_2e850b74-f603-5218-8dea-63e9b8ddd102,gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,Distinct association-scoped identities; do not merge Al Ahli / Al Ahly.,afcfinal25;cwcfield,confirmed_distinct

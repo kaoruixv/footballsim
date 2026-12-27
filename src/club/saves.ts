@@ -162,7 +162,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   const keys:string[]=[];
   const packs=t.snapshot.packs.slice().sort((a,b)=>Number(b.competition===action.competition)-Number(a.competition===action.competition));
   for(const pack of packs){
-    if(pack.competition==='RUS.Cup')continue;
+    if(pack.competition==='RUS.Cup'||pack.competition.startsWith('FIFA.'))continue;
     const members=Object.keys(pack.clubs).filter(id=>ids.has(id));
     if(!members.length)continue;
     keys.push(pack.competition);

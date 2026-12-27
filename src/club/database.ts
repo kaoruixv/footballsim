@@ -8,6 +8,7 @@ import release from './release.json';
 
 import {cupEntries} from '../engine/club'
 import {registryEntries} from '../engine/club/registryRules'
+import {isGlobal} from '../engine/club/global/qualification'
 
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
@@ -22,11 +23,21 @@ export const julyCup = {
 } as const;
 const russianPack=(start:Start)=>(start===starts[0]?russianJanuary:russianJuly) as unknown as Pack;
 export function generatedEntries(start:Start,expanded=false) {
-  return cupTemplates(start,expanded).map(e=>{
+  return [...cupTemplates(start,expanded).map(e=>{
     if(e.competition==='RUS.Cup'){const p=russianPack(start);return {...e,status:p.status,teams:start===starts[0]?20:102,results:p.results.length}}
     const draw=cupRelease(start,e.competition);
     return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
-  });
+  }),...globalEntries(start)];
+}
+function globalEntries(_start:Start){return [
+  {competition:'FIFA.ic',season:'2026',title:'FIFA Intercontinental Cup',tier:null,status:'retrospective_membership_only' as const,teams:6,results:0,elo:0,ties:0},
+  {competition:'FIFA.cwc',season:'2029',title:'FIFA Club World Cup',tier:null,status:'retrospective_membership_only' as const,teams:32,results:0,elo:0,ties:0}
+]}
+async function globalPack(start:Start,code:string):Promise<Pack>{
+  const {competition,season,title,tier,status}=globalEntries(start).find(e=>e.competition===code)!;
+  const {globalClubs,globalSnapshot}=await import('../engine/club/global/registry');
+  const clubs=globalClubs(start);
+  return {competition,season,title,tier,status,start,releaseReady:false,source:'simulation',rules:{},clubs,results:[],details:[],estimates:Object.fromEntries(Object.values(clubs).map(c=>[c.id,c.estimate!])),global:globalSnapshot(start)};
 }
 function cupTemplates(start:Start,expanded=false) {
   return [...cupEntries(start), ...(expanded?registryEntries(start):[]), ...(start==='2026-07-01'?[julyCup]:[])];
@@ -98,10 +109,16 @@ export function validatePack(p:Pack, start:Start, code:string) {
     p.releaseReady===false && /^\d{4}(-\d\d)?$/.test(p.season) && !!p.title);
   if(p.status==='generated') check(generatedCup(start,code)?.season===p.season && p.source==='simulation' &&
     !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
+  if(isGlobal(code)){
+    check(p.global?.version==='global-v1'&&p.global.start===start&&p.source==='simulation'&&!p.results.length&&!p.scheduled?.length&&
+      Object.keys(p.clubs).length===Object.keys(p.global.confederations).length&&p.global.qualifications.every(q=>validDate(q.known_by)&&q.known_by<=start&&Object.hasOwn(p.clubs,q.club_id)),
+      'Invalid global snapshot');
+  }
   const ids = new Set<string>();
   const member = (id:string) => validClub(id) && Object.hasOwn(p.clubs,id);
   for (const [id,c] of Object.entries(p.clubs)) {
     check(validClub(id) && c.id===id && !!c.name);
+    if(isGlobal(code))check(c.elo===null&&c.globalRating?.status==='estimated'&&c.globalRating.asOf===start&&c.globalRating.model==='participation-prior-v1'&&c.globalRating.confidence==='low'&&Array.isArray(c.globalRating.sourceIds),'Invalid global rating provenance');
     validateProfile(c,start);
     if(c.profile) check(p.estimates[id]===(c.profile.datedScaleEstimate ??
       c.profile.seasonScaleEstimate ?? c.profile.simulationSeed));
@@ -311,7 +328,7 @@ export class ClubDatabase {
       while(cursor<codes.length){
         const i=cursor++,code=codes[i];
         try {
-          packs[i]=validatePack(generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code);
+          packs[i]=validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code);
         } catch(error) {
           cursor=codes.length;
           throw error;

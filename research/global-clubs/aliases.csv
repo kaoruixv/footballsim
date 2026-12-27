@@ -1,0 +1,17 @@
+club_id,alias,source_id,scope,status
+gc_9b5bd8ef-12d8-5210-baee-2b36d422d730,Urawa Reds,j1,association_scoped,review_before_existing_registry_merge
+gc_5d18fda0-2ba6-5643-96f3-fc7e9478924b,Ulsan Hyundai,cwcrules,association_scoped,review_before_existing_registry_merge
+gc_679131c2-63ef-5c9f-9d62-5ac7b23f694e,Beijing FC,afc25,association_scoped,review_before_existing_registry_merge
+gc_a39b0d0b-d800-5614-9125-fcd0d1acd21f,Foolad Mobarakeh Sepahan SC,afc25,association_scoped,review_before_existing_registry_merge
+gc_2e850b74-f603-5218-8dea-63e9b8ddd102,Al Ahli,afcfinal25,association_scoped,review_before_existing_registry_merge
+gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,Al Ahly FC,cwcfield,association_scoped,review_before_existing_registry_merge
+gc_ccec7875-bde9-5d86-8092-24d8db709616,Chivas,mex,association_scoped,review_before_existing_registry_merge
+gc_d88d88e5-f819-5fc6-a5e0-5ced237f9b59,Xolos,mex,association_scoped,review_before_existing_registry_merge
+gc_5cbf0917-21fe-5e92-8158-faf97cb9fabb,LAFC,ccc,association_scoped,review_before_existing_registry_merge
+gc_114ba944-2ba3-5dc7-9f3c-226a45065381,Vancouver Whitecaps,ccc,association_scoped,review_before_existing_registry_merge
+gc_b984f993-71d3-5c65-93d6-ee1d70640359,AS FAR Rabat,caf,association_scoped,review_before_existing_registry_merge
+gc_648d7316-8744-599d-8c0d-ec789bf4f1bd,Espérance Sportive de Tunis,cwcfield,association_scoped,review_before_existing_registry_merge
+gc_62f0ff5f-df78-5be7-a2b7-9b80af6a56db,CR Flamengo,cwcfield,association_scoped,review_before_existing_registry_merge
+gc_53d42ab8-6de8-5659-94f4-ac19bae18ba9,SE Palmeiras,cwcfield,association_scoped,review_before_existing_registry_merge
+gc_e0c8617d-84d9-57d6-ab2d-145d7b055c0b,CA Boca Juniors,cwcfield,association_scoped,review_before_existing_registry_merge
+gc_5b1d9a39-54a4-50be-9460-b28e28fedcbb,CA River Plate,cwcfield,association_scoped,review_before_existing_registry_merge

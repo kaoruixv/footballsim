@@ -1,0 +1,66 @@
+{
+  "version": "0.1-research-seed",
+  "club_id_namespace": "e4597a68-7ac0-4c76-a86f-b08b68c88b71",
+  "club_count": 354,
+  "club_counts_by_confederation": {
+    "AFC": 128,
+    "CONCACAF": 60,
+    "CONMEBOL": 82,
+    "CAF": 64,
+    "OFC": 20
+  },
+  "count_associations": 73,
+  "membership_count": 442,
+  "qualification_count": 199,
+  "champion_history_count": 43,
+  "sources": 56,
+  "aliases": 16,
+  "identity_review_rows": 5,
+  "rated_clubs": 0,
+  "domestic_fixture_count": 0,
+  "engine_changes": 0,
+  "coverage_batches": 22,
+  "official_only_domestic_rosters": 5,
+  "validation": {
+    "unique_ids": true,
+    "all_foreign_keys_resolve": true,
+    "source_ids_resolve": true,
+    "all_declared_batch_sizes_match": true,
+    "cwc_2025_non_uefa_field": 20,
+    "ic_non_uefa_each_edition": 5,
+    "concacaf_2026_entries": 27,
+    "concacaf_2026_byes": 5,
+    "lib_2026_initial_entries": 47,
+    "lib_2026_group_field": 32,
+    "afc_2025_26_elite_announced_entries": 26,
+    "caf_2025_26_groups": 16,
+    "ofc_2026_pro_entries": 8,
+    "cutoff_cwc_2029_and_ic_2026_no_late_palmeiras_leak": true
+  },
+  "cutoffs": {
+    "2026-01-01": {
+      "known_ic_2026": 0,
+      "known_cwc_2029": 4
+    },
+    "2026-07-01": {
+      "known_ic_2026": 4,
+      "known_cwc_2029": 6
+    }
+  },
+  "qualification_status_counts": {
+    "confirmed": 167,
+    "source_reported": 31,
+    "removed": 1
+  },
+  "membership_evidence_status_counts": {
+    "official": 290,
+    "needs_official_confirmation": 152
+  },
+  "champion_history_status_counts": {
+    "confirmed": 42,
+    "cancelled": 1
+  },
+  "domestic_membership_rows": 217,
+  "full_domestic_roster_batches": 11,
+  "qualification_known_by_blank": 0
+}

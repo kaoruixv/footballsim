@@ -1,0 +1,44 @@
+competition_id,edition,champion_club_id,status,effective_date,known_by,source_ids,note
+afc_cl,2021,gc_e9ac064b-b74b-56b4-9dd0-a8286d053d0d,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+afc_cl,2022,gc_9b5bd8ef-12d8-5210-baee-2b36d422d730,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+afc_cl,2023/24,gc_39bf37b2-8c61-53c1-a879-bccfeebaa44c,confirmed,,2024-12-02,ic24;cwcrules,Conservative known-by date when precise original announcement was not sourced.
+afc_acle,2024/25,gc_2e850b74-f603-5218-8dea-63e9b8ddd102,confirmed,2025-05-03,2025-05-05,afcfinal25;afcfinal26,Conservative known-by date when precise original announcement was not sourced.
+afc_acle,2025/26,gc_2e850b74-f603-5218-8dea-63e9b8ddd102,confirmed,2026-04-25,2026-04-25,afcfinal26,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2020/21,gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2021/22,gc_216b0d45-22c0-5606-ada3-8110064417bb,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2022/23,gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2023/24,gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,confirmed,,2024-12-02,ic24;cwcrules,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2024/25,gc_6ea848a3-372c-52cb-9706-4c7b0868eb08,confirmed,2025-06-01,2025-06-01,caf25,Conservative known-by date when precise original announcement was not sourced.
+caf_cl,2025/26,gc_0014a51d-6734-53f5-a6ee-ac563d28371c,confirmed,2026-05-24,2026-05-24,caf26,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2021,gc_c2219ac0-88d8-57ae-9f2e-fb60c53ad0a9,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2022,gc_18fc8958-acd3-5e9f-b2ae-5a2581ec571e,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2023,gc_940faa93-a05d-55d7-a604-9b6c10eccfb3,confirmed,,2025-05-06,leonplayoff,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2024,gc_88210c21-9b57-546f-b7f9-88398cd4e696,confirmed,,2024-12-02,ic24;cwcrules,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2025,gc_25a5d140-45db-5f00-8f4a-8a5dedfbbcab,confirmed,,2025-12-08,ccc,Conservative known-by date when precise original announcement was not sourced.
+concacaf_cc,2026,gc_709725ed-ceaa-5eee-8ec8-dcd226548845,confirmed,2026-05-30,2026-05-30,ccc26,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2021,gc_53d42ab8-6de8-5659-94f4-ac19bae18ba9,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2022,gc_62f0ff5f-df78-5be7-a2b7-9b80af6a56db,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2023,gc_3a5d4d30-465a-5438-aee4-6c74be4cf7df,confirmed,,2025-06-02,cwcrules,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2024,gc_e97c1653-4d5d-5984-9e4b-bb3ce18ac6bd,confirmed,,2024-12-02,ic24;cwcrules,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2025,gc_62f0ff5f-df78-5be7-a2b7-9b80af6a56db,confirmed,2025-11-29,2025-11-29,lib25;lib25rule,Conservative known-by date when precise original announcement was not sourced.
+conmebol_lib,2026,gc_53d42ab8-6de8-5659-94f4-ac19bae18ba9,confirmed,2026-11-28,2026-11-28,lib26,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2021,,cancelled,,2025-06-02,ofchist,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2022,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,confirmed,,2025-06-02,ofchist,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2023,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,confirmed,,2025-06-02,ofchist,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2024,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,confirmed,,2024-12-02,ic24;ofchist,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2025,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,confirmed,2025-04-12,2025-04-12,ofcfinal25,Conservative known-by date when precise original announcement was not sourced.
+ofc_cl,2026,gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,confirmed,,2026-12-27,ofchist,Conservative known-by date when precise original announcement was not sourced.
+ofc_pro,2026,gc_faabbe85-6935-5c6a-98ea-cc611c43c146,confirmed,2026-05-24,2026-05-24,ofcfinal26,Conservative known-by date when precise original announcement was not sourced.
+bra_copa,2025,gc_bcaf9a92-b207-591a-a5f1-e5d8e8560b1d,confirmed,2025-12-21,2025-12-21,brcup,
+jpn_emperors_cup,2025,gc_88dfc2d3-66ee-5989-9289-c6c1e209b3b9,confirmed,2025-11-22,2025-11-22,jcup,
+kor_korea_cup,2025,gc_5431ff32-0a2d-564a-921e-ec57ff6ec5af,confirmed,,2025-12-19,kor,
+usa_open_cup,2025,gc_c03f0681-1fed-540b-b434-d21c633c93b2,confirmed,,2025-12-08,ccc,
+can_championship,2025,gc_114ba944-2ba3-5dc7-9f3c-226a45065381,confirmed,,2025-12-08,ccc,
+concacaf_leagues_cup,2025,gc_18fc8958-acd3-5e9f-b2ae-5a2581ec571e,confirmed,,2025-12-08,ccc,
+concacaf_central_american_cup,2025,gc_24eca129-0a36-5ef2-be4a-ac5d2cd23ad4,confirmed,,2025-12-08,ccc,
+concacaf_caribbean_cup,2025,gc_8b8dd62f-5cc5-5255-8ca1-1f4c760e7f29,confirmed,,2025-12-08,ccc,
+conmebol_sudamericana,2025,gc_44e94f17-4047-51bb-9dbe-fba90dd5add1,confirmed,,2025-12-23,suda;lib47,2025 winner and 2026 titleholder route; exact final date not yet sourced.
+rsa_nedbank_cup,2024/25,gc_7bca4f80-1f8f-53e2-a7c5-b9d4b2ca6851,confirmed,,2025-05-13,nedbank,
+mar_throne_cup,2023/24,gc_240eb14d-4e1e-5eb8-8fa6-8911054f4528,confirmed,2025-06-29,2025-06-29,throne,2023/24 edition played in 2025; do not overwrite 2024/25 edition.
+arg_copa_argentina,2025,gc_542dfbc2-358e-5077-8fc3-ba02b134edf1,confirmed,,2025-11-03,argcup,
+nzl_chatham_cup,2025,gc_466c461b-a5e1-5966-8653-32742ff99937,confirmed,,2025-12-31,chatham,

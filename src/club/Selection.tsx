@@ -77,7 +77,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return ()=>{live=false};
   },[anchor,retry,db]);
 
-  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
+  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
@@ -184,6 +184,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const additions=visible.filter(e=>e.playable&&!settings[e.competition]);
   const canStart=dateValid&&selected.length>0&&(!combined||selected.some(e=>e.playable));
   const groups=[['major','Big five leagues'],['first','All top flights'],['UEFA','UEFA bundle']];
+  groups.push(['FIFA','Global club cups']);
   if(host&&!groups.some(([code])=>code===host))groups.push([host,associations[host]]);
   const reset=()=>{setQuery('');setHost('');setFilter('all')};
   useEffect(()=>setExpanded({}),[search,host,filter,anchor]);
@@ -307,7 +308,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         <div className="picker-rows">
           {countries.map(({code,items,nation,count})=>{
             const europe=code==='UEFA';
-            const open=expanded[code]??(filtered||europe||code==='ENG'||count>0);
+            const open=expanded[code]??(filtered||europe||code==='FIFA'||code==='ENG'||count>0);
             return <section className="country-group" key={code}>
               <button type="button" className="country-heading" aria-expanded={open} aria-controls={'competitions-'+code}
                 onClick={()=>setExpanded(previous=>({...previous,[code]:!open}))}>
@@ -317,6 +318,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
                 <ChevronDown size={16}/>
               </button>
               <div hidden={!open} id={'competitions-'+code}>
+                {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Other confederations use compact sporting outcomes; unresolved access remains pending.</p>}
                 {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
                 {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
               </div>
