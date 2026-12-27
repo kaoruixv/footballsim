@@ -28,6 +28,8 @@ import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
 import {openPool,poolOrder,type RatingAt} from './pools'
 import {competitionProgress,sameRound} from './season'
+import {globalCompetitions} from './global/competitions'
+import {isGlobal} from './global/qualification'
 export {competitionProgress}
 export {leaguePhases,type LeaguePhase,type LeagueGroup} from './phases'
 export {uefaCoefficients} from './coefficients'
@@ -59,7 +61,8 @@ export function versionFor(options: Options) {
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
-  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.globalPolicy===undefined||options.globalPolicy==='global-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid global club policy')
+  const suffix=[options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -178,6 +181,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
   check(date >= start && date < '9999-01-01', 'Invalid calendar range')
   check(Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff, 'Expected uint32 seed')
   checkSettings(packs, settings)
+  check(packs.some(p=>isGlobal(p.competition))===(options.globalPolicy==='global-v1'),'Global pack/policy mismatch')
   check(packs.length, 'Empty club snapshot')
   const codes = unique(packs.map(p => p.competition), 'competition list')
   const cal = new Calendar({ ...input, packs },play,finish)
@@ -217,6 +221,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       const drawn = (tie as { drawn?: string }).drawn
       check(!drawn || drawn <= start, 'Future tie')
     }
+    if(isGlobal(p.competition)){check(p.global?.version==='global-v1','Missing pinned global data');continue}
     const rule = opening[p.competition] ?? cupRule(p.competition)
     if (!rule && !continental.includes(p) && !domestic.includes(p)) {
       const e = cal.open(p.competition, p.title, p.season, Object.keys(p.clubs), p)
@@ -505,6 +510,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       previous = leagues
     }
   }
+  globalCompetitions(cal,packs)
   for(const e of cal.editions)if(settings[e.competition]==='database-only')delete e.table
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
   const invalidated = [...new Set([...input.played, ...Object.keys(input.edits),...Object.keys(input.regenerations??{})])].filter(k => !cal.hasMatch(k))
@@ -530,6 +536,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
+  if(packs.some(p=>isGlobal(p.competition)))options={...options,globalPolicy:'global-v1'}
   if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))
     options={fixturePolicy:'future-template-v1',...options}
@@ -568,7 +575,7 @@ export function apply(state: State, command: Command, settings: Settings = state
   const input: Inputs = { packs, seed, start, date, options, played, edits, regenerations:state.regenerations, ratingAsOf:state.ratingAsOf,kickoffWindows:state.kickoffWindows, settings: { ...settings } }
   if(command.type==='manage')return configure(state,command)
   if(command.type==='completeDomesticSeason'){
-    const editions=state.editions.filter(e=>!e.competition.startsWith('UEFA.') &&
+    const editions=state.editions.filter(e=>!e.competition.startsWith('UEFA.') && !isGlobal(e.competition) &&
       Number(e.season.slice(0,4))===command.year && (!command.backgroundOnly||settings[e.competition]==='background'||options.domesticPolicy==='selective-v9'&&e.competition.startsWith('GRE.3.')))
     check(editions.length,'No domestic editions for that year')
     if(!editions.some(e=>competitionProgress(e).ready.length))return state

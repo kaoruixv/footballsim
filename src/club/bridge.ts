@@ -1,3 +1,4 @@
+import {isGlobal} from '../engine/club/global/qualification'
 import {sharedRoute} from '../engine/club/federations'
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
 import {check, validScore} from './database';
@@ -31,7 +32,7 @@ const c4 = {
   '2026-01-01':domesticRules('2026-01-01',2025,true,false),
   '2026-07-01':domesticRules('2026-07-01',2026,true,false)
 }
-export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=false)=>definitions.has(code) ||
+export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=false)=>isGlobal(code)&&!legacy || definitions.has(code) ||
   (legacy==='c4' && !!start && (!!cupDefinition(code,start,true) || !!c4[start][code])) ||
   (legacy==='c3b' && !!start && (!!cupDefinition(code,start,false) || !!domesticRules(start,2026,false)[code])) || !legacy && (
   !!cupDefinition(code,start) ||
@@ -45,7 +46,7 @@ export function opensLater(start:Start, season:string, results:number, code:stri
 export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
   const uefa=uefaBundle;
-  if (uefa.some(code=>settings[code])) for(const code of uefa) {
+  if (uefa.some(code=>settings[code])||Object.keys(settings).some(isGlobal)) for(const code of uefa) {
     if (!settings[code]) extra[code]='background';
   }
   if (settings['ENG.EFL'] && !settings['ENG.1']) extra['ENG.1']='background';

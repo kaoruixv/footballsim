@@ -18,7 +18,9 @@ try {
   globalThis.fetch=async url=>new Response(await read(url.split(start+'/')[1]),{headers:{'content-type':'application/json'}})
   const db=new ClubDatabase()
   const codes=(await readdir(new URL('core/',root))).filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5))
-  const templates=generatedEntries(start)
+  // This suite audits the existing domestic/UEFA opening fixture catalogue.
+  // FIFA qualification snapshots have their own global-clubs gates.
+  const templates=generatedEntries(start).filter(e=>!e.competition.startsWith('FIFA.'))
   for(const e of templates)if(!codes.includes(e.competition))codes.push(e.competition)
   const settings=Object.fromEntries(codes.map(c=>[c,'background']))
   const packs=await db.load(start,settings)

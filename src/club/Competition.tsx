@@ -158,11 +158,17 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     <section className="fm-panel" key={code}>
       <div className="fm-header-bar flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
-          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.season===pack.season?coverage(pack):'Simulated season'}</p>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?coverage(pack):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
+      {current.globalQualification&&(tab==='Overview'||tab==='Table')&&<section className="p-4 border-b border-line">
+        <h3 className="font-bold">Qualification</h3>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th className="text-left">Confederation</th><th className="text-left">Club</th><th className="text-left">Route</th><th className="text-left">Status</th></tr></thead>
+          <tbody>{current.globalQualification.map(a=><tr key={a.club}><td>{a.confederation}</td><td><ClubLink club={current.clubs[a.club]}/></td><td>{a.route.replaceAll('_',' ')}</td><td>{a.status}</td></tr>)}</tbody></table></div>
+        {!current.globalQualification.length&&<p className="text-muted text-sm">Awaiting verified or simulated sporting qualification.</p>}
+      </section>}
       {coefficients&&(tab==='Overview'||tab==='Table')&&<LeagueAccess pack={pack} year={seasonYear(current.season)+1} state={simulation?.state} coefficients={coefficients}/>}
       {tab==='Overview'&&<div className="club-overview"><section className="min-w-0"><Table edition={current} pack={pack} packs={packs} state={simulation?.state} coefficients={coefficients} preview={!simulation || !hasFormat(code,t.start,legacy)} overview/></section><section className="club-overview-results min-w-0 p-3"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">Recent results</h3><button className="fm-btn" onClick={()=>navigate('Matches')}>All fixtures →</button></div>
         {current.fixtures.filter(f=>f.counts&&f.score&&!f.historicalUnknown).sort((a,b)=>(b.date??'').localeCompare(a.date??'')).slice(0,4).map(f=><ClubFixtureCard key={f.id} fixture={f} clubs={current.clubs} select={()=>openFixture(f)}/>)}

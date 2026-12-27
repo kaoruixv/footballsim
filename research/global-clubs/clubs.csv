@@ -1,0 +1,355 @@
+club_id,canonical_name,association_code,confederation_id,club_kind,identity_status,evidence_ids,strength_rating,rating_system,rating_as_of,rating_source_id,rating_status
+gc_c356285e-3f7a-52a6-a4e4-9a839a95f64f,Macarthur FC,AUS,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_c36e43d7-a495-5a3f-a7e8-43dd1a241585,Melbourne City FC,AUS,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_d99354de-d4a4-537e-a9fc-a4f2f679887a,South Melbourne FC,AUS,AFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
+gc_75eb68ee-409d-55d4-a392-4dfe59f6dd8c,Bashundhara Kings,BAN,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_cab2cc31-4e1a-53f6-9157-1c3fc7a6339a,Al Khaldiya SC,BHR,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_0e418432-69cd-50d3-bf03-93020396d1c1,Al Muharraq SC,BHR,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_3b179116-74ab-58c4-b19c-e6414ee44b6e,Paro FC,BHU,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_c06758d4-5ed3-59aa-afa5-5b67c0d74c5f,Phnom Penh Crown FC,CAM,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_e0a63e87-885f-51d2-abfe-5692fba13335,Preah Khan Reach Svay Rieng FC,CAM,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_679131c2-63ef-5c9f-9d62-5ac7b23f694e,Beijing Guoan,CHN,AFC,senior,candidate_crosswalk_required,afc25;chn,,,,,not_sourced
+gc_37ebdee3-dd6d-5562-86ca-7fc0ca4ad08d,Changchun Yatai,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_f67a8620-e085-5491-bf90-2a6d5d9ed3e7,Chengdu Rongcheng FC,CHN,AFC,senior,candidate_crosswalk_required,afc25;chn,,,,,not_sourced
+gc_a67dbbd7-d1df-52c7-8db8-749ab949aa09,Dalian Yingbo,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_10e4a147-66c4-5240-8e5f-70a84ec92f22,Henan FC,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_1c03bf70-7b8b-51f5-a926-959a1b28f3f5,Meizhou Hakka,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_72523007-db8e-5fac-b43d-b1c70e603ac9,Qingdao Hainiu,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_38dfe62b-397f-5ac3-8d06-c5e99c76ef73,Qingdao West Coast,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_7325feec-6051-5969-9af6-6d39d7b40d11,Shandong Taishan,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_f1f85de7-d023-5cc9-898f-a78864fa8817,Shanghai Port FC,CHN,AFC,senior,candidate_crosswalk_required,afc25;chn,,,,,not_sourced
+gc_525e0567-0d93-5144-a531-08a4f9702db5,Shanghai Shenhua FC,CHN,AFC,senior,candidate_crosswalk_required,afc25;chn,,,,,not_sourced
+gc_02a3b95f-1949-5b69-af48-d8597a092470,Shenzhen Peng City,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_34ad9052-1dc7-5b38-aec2-db87e43e979a,Tianjin Jinmen Tiger,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_aa873f97-d68c-5cff-9b19-176c9682bf6a,Wuhan Three Towns,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_f03bf944-41be-527e-ad3f-6150c24ffbf5,Yunnan Yukun,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_b12a4362-05b7-5d0f-91cc-9cd0cf631b9e,Zhejiang FC,CHN,AFC,senior,candidate_crosswalk_required,chn,,,,,not_sourced
+gc_1d8e4cbc-9825-50f5-b2bd-3574f09b906a,Eastern,HKG,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_b42ebabd-2b78-56b9-8a9f-ae32f0aa2841,Tai Po FC,HKG,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_eb4a9877-5b4c-58fd-b1ef-e0943ea4a3d7,Dewa United FC,IDN,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_db85cbca-2ad1-5961-8e26-a26c05d6d5b0,Persib Bandung,IDN,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_3c9b5e03-3173-50ed-ad94-c65b53fb6666,FC Goa,IND,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_89f34b37-7f1e-5600-86f9-866379d2dcea,Mohun Bagan Super Giant,IND,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_35cb865b-d3e0-560a-83f0-a28fa7ebfe94,Esteghlal FC,IRN,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_a39b0d0b-d800-5614-9125-fcd0d1acd21f,Sepahan SC,IRN,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_f7318b53-389e-5a89-82d5-7afb8206988e,Tractor FC,IRN,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_332c7388-863e-5fcb-9642-1305200847d3,Al Shorta,IRQ,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_34433600-ddb3-5dec-82d3-41c0e2707dca,Al Zawraa SC,IRQ,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_50f4b9b4-77e7-592b-a5b7-d8006af8b060,Al Hussein,JOR,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_343bc1a1-c3f7-551f-a6e6-698d888aff7e,Al Wehdat,JOR,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_8923cb2b-ee26-582b-8518-1d1d06ecdf81,Albirex Niigata,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_d41e4c5f-d025-539f-910a-ac875dbe0cc9,Avispa Fukuoka,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_a772a3a1-e187-536f-bd3c-317530dd373d,Cerezo Osaka,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_88dfc2d3-66ee-5989-9289-c6c1e209b3b9,FC Machida Zelvia,JPN,AFC,senior,candidate_crosswalk_required,afc25;j1;jcup,,,,,not_sourced
+gc_338f35a5-2088-5164-afac-28b650d65d71,FC Tokyo,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_6dc2f073-e940-56e7-833e-1b0acb6105f6,Fagiano Okayama,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_eaeaf5a1-48af-5141-a0d3-4347bd929c74,Gamba Osaka,JPN,AFC,senior,candidate_crosswalk_required,afc25;j1,,,,,not_sourced
+gc_e570750c-3a1a-5c1c-8fa3-9ee4cec76060,Kashima Antlers,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_e45c6516-7b9f-52c1-8baf-edec16f498e2,Kashiwa Reysol,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_cf8b85bc-a907-5bae-9cb9-c5a5b395540a,Kawasaki Frontale,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_a01dcb58-37ab-58af-a00a-ebe23406be33,Kyoto Sanga FC,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_1718f128-9e84-569b-92bc-2314be52e005,Nagoya Grampus,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_9faf1c69-8299-5f88-8a0f-d36ce74eddcb,Sanfrecce Hiroshima,JPN,AFC,senior,candidate_crosswalk_required,afc25;j1,,,,,not_sourced
+gc_bf23dc33-6e45-5f32-ba94-3f8e6b233ffb,Shimizu S-Pulse,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_9a71e117-eaad-5558-8365-623d7ba06f81,Shonan Bellmare,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_bb0b7be4-127f-537e-8188-1ee1133c9d17,Tokyo Verdy,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_9b5bd8ef-12d8-5210-baee-2b36d422d730,Urawa Red Diamonds,JPN,AFC,senior,candidate_crosswalk_required,cwcfield;cwcpaths;cwcrules;j1,,,,,not_sourced
+gc_a2d58d3c-932d-55c4-96be-629564b343fb,Vissel Kobe,JPN,AFC,senior,candidate_crosswalk_required,afc25;j1,,,,,not_sourced
+gc_ae27f75e-a5c6-599a-9b9f-989f43a5cd15,Yokohama F. Marinos,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_91df2d55-1578-5d6d-b569-b7df079d170d,Yokohama FC,JPN,AFC,senior,candidate_crosswalk_required,j1,,,,,not_sourced
+gc_ed0320b6-9af9-5e75-9019-e6e226c5db4f,FC Abdysh-Ata,KGZ,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_00f87bec-6c17-5e4c-b8c8-33670d611fad,FC Muras United,KGZ,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_3a0935f5-2ba0-57e4-88ab-8f284371c6d5,Daegu FC,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_8ce0e1eb-117b-53e0-81ea-f0b0ebbc0d55,Daejeon Hana Citizen,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_18ee764a-0eb2-527d-943c-4757fdc9ccb9,FC Anyang,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_395b767d-606c-5c9e-aaed-582acba4c744,FC Seoul,KOR,AFC,senior,candidate_crosswalk_required,afc25;kor,,,,,not_sourced
+gc_49f6a920-726a-50ff-8413-dcd6660cb7fa,Gangwon FC,KOR,AFC,senior,candidate_crosswalk_required,afc25;kor,,,,,not_sourced
+gc_7ff149f4-9859-5c7f-85ab-bbf5be915c96,Gimcheon Sangmu,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_f556e17c-af01-51b0-8022-d52e7399d489,Gwangju FC,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_369174de-2f86-51f3-a63b-4ab5c374d4b7,Jeju SK FC,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_5431ff32-0a2d-564a-921e-ec57ff6ec5af,Jeonbuk Hyundai Motors,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_98d7e161-85ea-5d88-b117-81eb8dae389a,Pohang Steelers,KOR,AFC,senior,candidate_crosswalk_required,afc25;kor,,,,,not_sourced
+gc_8a93b21a-211c-5b0f-bb4e-7b9271662489,Suwon FC,KOR,AFC,senior,candidate_crosswalk_required,kor,,,,,not_sourced
+gc_5d18fda0-2ba6-5643-96f3-fc7e9478924b,Ulsan HD FC,KOR,AFC,senior,candidate_crosswalk_required,afc25;cwcfield;cwcpaths;cwcrules;kor,,,,,not_sourced
+gc_2e850b74-f603-5218-8dea-63e9b8ddd102,Al Ahli Saudi FC,KSA,AFC,senior,candidate_crosswalk_required,afc25;afcfinal25;afcfinal26;ic25;ic26;spl,,,,,not_sourced
+gc_5095eccd-6e44-5e32-b59b-ba257b516f3a,Al Ettifaq FC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_592d0632-6fb9-51be-ad5a-36003f575ad9,Al Fateh,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_4881dafd-90d6-558c-ad20-5cebb38fc6cf,Al Fayha,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_029b1c6f-1efc-5018-bee1-5e379e683457,Al Hazem,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_e9ac064b-b74b-56b4-9dd0-a8286d053d0d,Al Hilal SFC,KSA,AFC,senior,candidate_crosswalk_required,afc25;cwcfield;cwcpaths;cwcrules;spl,,,,,not_sourced
+gc_e06d2f17-93c9-5ea2-ae4c-ea16d5f7e221,Al Ittihad Club,KSA,AFC,senior,candidate_crosswalk_required,afc25;spl,,,,,not_sourced
+gc_542aa93f-456e-5e99-ae12-5542c23779ea,Al Khaleej,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_bcc69198-12c5-5643-80a2-4219ee3e8490,Al Kholood,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_1bdad549-a07f-5f4d-a8b2-e7297fbf1d89,Al Najma,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_80f8b266-c149-5daa-81ea-e58c43e265be,Al Nassr FC,KSA,AFC,senior,candidate_crosswalk_required,afc25;spl,,,,,not_sourced
+gc_901dd30f-442c-52b9-8993-3d903db23109,Al Okhdood,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_059f68d9-50c0-59b8-bc0a-cf885418aa48,Al Qadsiah FC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_f0c269e3-f89d-5c13-a49e-cef4aada7984,Al Riyadh,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_dfe200b9-b854-5689-9f9b-cc426db615ae,Al Shabab FC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_1c874b03-f12c-5e9a-b9af-b5e889b0bbc4,Al Taawoun FC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_3f7339ec-bf40-52e6-9d13-b0e8fe016049,Damac FC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_c08af633-6342-5189-b7b2-bea102fb8b93,NEOM SC,KSA,AFC,senior,candidate_crosswalk_required,spl,,,,,not_sourced
+gc_2d1b5262-8dca-5c79-9cf4-29bfc62828eb,Al Arabi SC,KUW,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_3d9ca9a4-3bca-51ed-86fe-e44c9a5d86f6,Kuwait SC,KUW,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_5762b434-440a-546f-9d81-9258cebdfcaa,Ezra FC,LAO,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_f6473625-d1ec-5cf1-b957-8b6ca4317188,Al Ansar FC,LBN,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_d5d4c103-df4c-5152-80c3-f0e0863dcc8b,Safa SC,LBN,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_9c43f117-98d5-57a5-9353-d15c9f76a0c6,Johor Darul Ta’zim FC,MAS,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_2eb80d20-7d78-562a-8102-59ee3bbfa42e,Selangor FC,MAS,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_72e7a4d6-fb33-55c2-a782-6b098a05d745,SP Falcons,MNG,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_94ba7444-44ea-5b84-baeb-e4d65e1704b7,Shan United FC,MYA,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_805560f3-65c2-53c7-b556-e6a51baf44a4,Al Seeb Club,OMA,AFC,senior,candidate_crosswalk_required,acgl;afc25,,,,,not_sourced
+gc_31ff4dc8-b6d7-5f2a-a31d-8b8f81744375,Al Shabab Club,OMA,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_d06f7304-05d4-5f3b-9a02-e86611971f03,Kaya FC–Iloilo,PHI,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_a780bf7d-e630-542a-b7aa-5d4bd1b8d8d2,Manila Digger FC,PHI,AFC,senior,candidate_crosswalk_required,acgl;afc25,,,,,not_sourced
+gc_6117db62-8afb-5b19-986b-2833381c17e4,Al Ahli SC,QAT,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_009f1816-be13-5fd3-a420-743c3ab5887a,Al Duhail SC,QAT,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_67878faf-e91e-5e87-bbfe-792ce5c68f13,Al Gharafa SC,QAT,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_5668e9fe-6585-5ca6-84fa-4eca85d01bb5,Al Sadd SC,QAT,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_9d15cd60-b774-5c1f-8659-60ea28398529,Lion City Sailors FC,SGP,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_92d556c6-3e53-5ef7-9663-107a30ada1d4,Tampines Rovers FC,SGP,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_2020f1f4-8778-5446-a801-28d879aa248e,BG Pathum United,THA,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_6de7b12d-8b4e-5adc-a02b-f8e6cf6e86a1,Bangkok United,THA,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_037ea040-af56-59b8-a9e9-4a2d627344d1,Buriram United,THA,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_428fc295-71b0-5918-86f8-5fdaf5daef21,Ratchaburi FC,THA,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_28aa7727-b9c7-5693-ac11-66e8f2c030d6,FC Istiklol,TJK,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_1e762bae-64f6-55ad-9965-53943f186aa1,FC Regar-TadAZ,TJK,AFC,senior,candidate_crosswalk_required,acgl;afc25,,,,,not_sourced
+gc_52ac3489-a535-5885-a851-7fe4ec7708fa,Ahal FC,TKM,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_6eb65c24-74d2-513c-9a08-2c43fa647454,Altyn Asyr FC,TKM,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_3d28dd1f-ca5a-5b61-bb45-6e9776af23e6,FC Arkadag,TKM,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_61605d90-10cc-5891-999f-b2d7d4a6d2ac,Tainan City FC,TPE,AFC,senior,candidate_crosswalk_required,acgl,,,,,not_sourced
+gc_39bf37b2-8c61-53c1-a879-bccfeebaa44c,Al Ain FC,UAE,AFC,senior,candidate_crosswalk_required,cwcfield;cwcpaths;cwcrules;ic24,,,,,not_sourced
+gc_f9609199-1d8d-5b76-822e-54598109acbf,Al Wahda FC,UAE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_dbcec224-98d4-5442-a6aa-b7f001cf3dc1,Al Wasl FC,UAE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_3e19b33f-6bd7-5b8f-8f66-c34480939b6c,Shabab Al Ahli,UAE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_063b709e-3783-59f0-a840-9e6c11bbeb59,Sharjah FC,UAE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_28cce6ce-3628-56c2-af14-163306719d59,PFC Andijon,UZB,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_512aa35a-ee9d-5545-9f03-47c1af17ebb4,PFC Nasaf,UZB,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_dc6b9b9b-40af-5294-8196-54e1b7d08ad5,Cong An Ha Noi FC,VIE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_b0882f93-1821-525a-9681-1df78b6513ff,Nam Dinh FC,VIE,AFC,senior,candidate_crosswalk_required,afc25,,,,,not_sourced
+gc_932ce004-95f6-5673-9850-519d095aa5ca,JS Kabylie,ALG,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_e62a0360-ae4b-5095-acdc-a1fa6b500c1f,MC Alger,ALG,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_b5ae3c11-8600-5eef-99dd-a8c4c70990bb,Petro de Luanda,ANG,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_90b68c66-ce4e-5f2c-bac7-2861ac97251d,FC Saint-Éloi Lupopo,COD,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_b61ca30e-6d84-536c-8e48-d0ba390f2627,Al Ahly SC,EGY,CAF,senior,candidate_crosswalk_required,caf;cwcfield;cwcpaths;cwcrules;egy;ic24,,,,,not_sourced
+gc_46b2650d-891a-5216-9dde-ecff3a1c17e5,Al Ittihad Alexandria,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_4cd482b4-f950-5440-923b-5f6b3ca3bb82,Al Masry,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_ebe9c92f-4e53-59ea-bd5f-119f61323616,Al Mokawloon Al Arab,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_8f182cb5-33ea-5c9e-9d94-4df9a086735b,Ceramica Cleopatra,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_09aaf761-d172-5586-9339-1452ba9a2896,ENPPI,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_0a44b86f-b60d-5443-b5e8-0709bc23a168,El Gouna,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_c4054c41-89ae-50bf-8021-12855871d0ba,Ghazl El Mahalla,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_54018abd-8021-589d-a4a0-86b91f366f0d,Haras El Hodoud,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_4d49723b-0889-5b1b-9d91-9cbd300df029,Ismaily,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_d38f7fd9-5fc2-548f-8ac0-22a74cdbca38,Kahrabaa Ismailia,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_8a75e8c2-6f23-554f-be3f-ca1f65c62c64,Modern Sport,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_9dd3ca11-55a8-5574-9fb7-83f4023143b7,National Bank of Egypt,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_f765ad3e-54b9-570c-b1d4-d89cd65dbf08,Petrojet,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_07ff61cf-c3a3-5397-a970-b19e72cc9543,Pharco,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_6ea848a3-372c-52cb-9706-4c7b0868eb08,Pyramids FC,EGY,CAF,senior,candidate_crosswalk_required,caf;caf25;egy;ic25,,,,,not_sourced
+gc_2d1e1190-2088-5d6f-b8ef-4334ea8a100a,Smouha,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_3f9d07d0-fd64-58a7-a327-923727448066,Tala’ea El Gaish,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_4405cd2d-3a40-533f-ac1c-1efa50dd93f8,Wadi Degla,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_3fa7b57a-a07d-519d-8262-a0edf1e3d0b0,ZED FC,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_bc2779d2-9b7a-5147-a105-685a03502961,Zamalek,EGY,CAF,senior,candidate_crosswalk_required,egy,,,,,not_sourced
+gc_b984f993-71d3-5c65-93d6-ee1d70640359,AS FAR,MAR,CAF,senior,candidate_crosswalk_required,caf;mar,,,,,not_sourced
+gc_f4931c0b-ff83-5d7a-bfc3-4e41be035ece,COD Meknès,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_f3540262-a7f7-58af-aa4b-6e38538f07c7,Difaâ El Jadida,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_0f21c0d8-2f60-56cf-a0e2-052f0e7a0e7b,FUS Rabat,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_4020a70d-dfa8-551f-b312-8751d3e8719f,Hassania Agadir,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_679b6ff0-52bb-5900-820d-df581ffdb30b,Ittihad Tanger,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_fbfa591f-71fc-51d5-82b6-bc89b585dcd2,Kawkab Marrakech,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_8953649d-552d-55c2-9e9f-8e46a9b5cba1,Maghreb Fès,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_e31fe67d-6928-5f2f-ad70-32d6a66980f4,Olympique Dcheira,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_240eb14d-4e1e-5eb8-8fa6-8911054f4528,Olympique Safi,MAR,CAF,senior,candidate_crosswalk_required,mar;throne,,,,,not_sourced
+gc_3d7e73f3-7245-56e2-b963-c941bea24664,RS Berkane,MAR,CAF,senior,candidate_crosswalk_required,caf;mar,,,,,not_sourced
+gc_f9b55d3a-c3f9-577b-bb78-545bafbc98ec,Raja Casablanca,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_f75d182d-341e-5eb5-a839-9e89ffbdd303,Renaissance Zemamra,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_05544688-94b7-5cc0-9b3c-d7f9f811ef81,US Yacoub Mansour,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_1bb6be0a-ee58-5323-b04e-23897c01cf9b,Union Touarga,MAR,CAF,senior,candidate_crosswalk_required,mar,,,,,not_sourced
+gc_216b0d45-22c0-5606-ada3-8110064417bb,Wydad AC,MAR,CAF,senior,candidate_crosswalk_required,cwcfield;cwcpaths;cwcrules;mar,,,,,not_sourced
+gc_30c91d2b-65c7-554b-884a-664092126341,Stade Malien,MLI,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_f148ac48-a614-51b9-ae62-58434fb4a17a,Rivers United,NGA,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_e15ff083-b79e-5ead-8bed-538c029b7c51,AmaZulu,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_a784c6a6-e443-5b12-81b1-d9a15baebdd2,Chippa United,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_752b52be-03b3-5572-850c-d1468e529a96,Durban City,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_7f34ff27-0b3b-5707-91ce-d7d153f61ea6,Golden Arrows,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_7bca4f80-1f8f-53e2-a7c5-b9d4b2ca6851,Kaizer Chiefs,RSA,CAF,senior,candidate_crosswalk_required,nedbank;rsa,,,,,not_sourced
+gc_70f38fff-cf57-5fd7-9472-4ec0add1e005,Magesi FC,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_0014a51d-6734-53f5-a6ee-ac563d28371c,Mamelodi Sundowns,RSA,CAF,senior,candidate_crosswalk_required,caf;caf26;cwcfield;cwcpaths;cwcrules;rsa,,,,,not_sourced
+gc_d7f9e7e7-a0be-5fa1-82a4-651355b21821,Marumo Gallants,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_0a7d3845-13d3-5d4b-b1bc-225efba1df9b,Orbit College FC,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_6eb1ce92-a357-5492-8de7-b088b27b6336,Orlando Pirates,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_4a1c4854-9ac7-598e-aed7-f176c44c6331,Polokwane City,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_9cda1570-0c38-59e0-a49d-cdcd7684ef09,Richards Bay FC,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_dc2b8bb5-fda1-5513-962a-a7912df615d6,Sekhukhune United,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_5f5d3032-509e-5576-982f-8bfbd9cb3d77,Siwelele FC,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_e48e43c7-f637-5cbb-9aa5-7bc2349e1fa3,Stellenbosch FC,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_323072de-8b15-5b1d-9a49-b65a930ce8df,TS Galaxy,RSA,CAF,senior,candidate_crosswalk_required,rsa,,,,,not_sourced
+gc_85a4172a-9c9e-5b4d-82ac-59f0b9eb9faf,Al Hilal SC,SDN,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_b37262b9-3711-55ae-a912-b9349fac1d37,Simba SC,TAN,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_4e8dc79b-6c7e-5cee-ae79-90aa4a021331,Young Africans,TAN,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_648d7316-8744-599d-8c0d-ec789bf4f1bd,Espérance de Tunis,TUN,CAF,senior,candidate_crosswalk_required,caf;cwcfield;cwcpaths;cwcrules,,,,,not_sourced
+gc_cff5cb7f-c17f-5392-bd31-57fcf847d1e1,Power Dynamos,ZAM,CAF,senior,candidate_crosswalk_required,caf,,,,,not_sourced
+gc_812a23e3-b412-5aff-b5fe-f7159c7ad4ed,Atlético Ottawa,CAN,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_b5ad0863-cc46-5d03-84d9-231be71fdfd6,CF Montréal,CAN,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_0fc21026-ee61-5a49-a83f-502ad0e563a4,Forge FC,CAN,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_0e3c5417-e5da-5c99-a374-c28764a8930c,Toronto FC,CAN,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_19f0d5b8-1f32-5f9d-aa26-e43f711a5f66,Vancouver FC,CAN,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_114ba944-2ba3-5dc7-9f3c-226a45065381,Vancouver Whitecaps FC,CAN,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_15bec2b3-ef86-58e3-929d-0ad5ac988a2b,CS Cartaginés,CRC,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_24eca129-0a36-5ef2-be4a-ac5d2cd23ad4,LD Alajuelense,CRC,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_d5e1c472-48e5-52c2-9d50-30432ae7877e,O&M FC,DOM,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_67f7ca8e-82a7-5b4c-a257-3ed48dac5a28,Xelajú MC,GUA,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_b62a091b-8655-5617-826d-5edf2140584e,CD Olimpia,HON,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_fb5ff45c-e8db-5b3c-a002-14239c74d1a8,Real España,HON,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_8b8dd62f-5cc5-5255-8ca1-1f4c760e7f29,Mount Pleasant FA,JAM,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_78f505bb-efa3-5d0c-806e-8c4974f7e03b,Atlas FC,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_91584ba9-ff59-5516-b237-aecdf366d80f,Atlético San Luis,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_ccec7875-bde9-5d86-8092-24d8db709616,CD Guadalajara,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_c2219ac0-88d8-57ae-9f2e-fb60c53ad0a9,CF Monterrey,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;cwcfield;cwcpaths;cwcrules;mex,,,,,not_sourced
+gc_88210c21-9b57-546f-b7f9-88398cd4e696,CF Pachuca,MEX,CONCACAF,senior,candidate_crosswalk_required,cwcfield;cwcpaths;cwcrules;ic24;mex,,,,,not_sourced
+gc_367231e4-0dd0-559a-9b91-b66834cdcc84,Club América,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;mex,,,,,not_sourced
+gc_940faa93-a05d-55d7-a604-9b6c10eccfb3,Club León,MEX,CONCACAF,senior,candidate_crosswalk_required,leonplayoff;leonremoved;mex,,,,,not_sourced
+gc_d88d88e5-f819-5fc6-a5e0-5ced237f9b59,Club Tijuana,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_25a5d140-45db-5f00-8f4a-8a5dedfbbcab,Cruz Azul,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;ic25;mex,,,,,not_sourced
+gc_709725ed-ceaa-5eee-8ec8-dcd226548845,Deportivo Toluca FC,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;ccc26;mex,,,,,not_sourced
+gc_ef7584f8-4f62-59c3-8bd8-b9d91c9a70a6,FC Juárez,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_62f54d8c-ca22-5a15-b36f-08b4335cccaf,Mazatlán FC,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_5946a69d-f051-5cbf-8ef1-b8a0aabbb4d7,Necaxa,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_4a6b633b-c25e-5d5b-a9da-fa62199bb83b,Puebla FC,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_53f102cb-b3d4-54f5-8dcc-895411e14e8a,Pumas UNAM,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;mex,,,,,not_sourced
+gc_604c264d-a815-5c79-9d5a-a53b78ea6333,Querétaro FC,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_db5fc691-7bde-5d34-907a-b24c6fe42f98,Santos Laguna,MEX,CONCACAF,senior,candidate_crosswalk_required,mex,,,,,not_sourced
+gc_9c2d0aea-5882-59b6-b087-7463e00f6732,Tigres UANL,MEX,CONCACAF,senior,candidate_crosswalk_required,ccc;mex,,,,,not_sourced
+gc_5867fc27-abe1-5d22-b8a3-836a634f4c19,Sporting San Miguelito,PAN,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_2534fdc7-da88-59d9-aead-6903b5bb8db3,Defence Force FC,TRI,CONCACAF,senior,candidate_crosswalk_required,ccc,,,,,not_sourced
+gc_d4afc155-269d-597b-aba6-9631908b50c1,Atlanta United,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_912a0316-cc6a-5c9d-8b11-21a1718acb8a,Austin FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_23f0b667-41d3-572b-b311-29e35bf578cd,Charlotte FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_bc7dd8fa-d49c-5790-8785-86c7858c35b1,Chicago Fire FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_fc08f85e-25a2-5e2b-8f83-62b7260a9ead,Colorado Rapids,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_c67bd753-0ba1-567c-913f-c8c54afb2109,Columbus Crew,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_2a5d88c2-f164-5767-b922-7fee875398d6,DC United,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_e8aaf759-d602-5b01-980f-8d23776f34dd,FC Cincinnati,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_b1a45c07-d943-5c25-be8e-75d1a21f6074,FC Dallas,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_bbe4c4d8-ec72-52e9-ae4f-ecf8506324fa,Houston Dynamo FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_867acc36-74ce-5296-93dd-0638f9e68987,Inter Miami CF,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;cwcfield;cwcpaths;cwcrules;mls,,,,,not_sourced
+gc_1a138420-f859-5144-948c-c50ea31177e1,LA Galaxy,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_5cbf0917-21fe-5e92-8158-faf97cb9fabb,Los Angeles FC,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;cwcfield;cwcpaths;cwcrules;leonplayoff;mls,,,,,not_sourced
+gc_fabccab1-d4f4-5d7c-a643-672832143380,Minnesota United FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_c03f0681-1fed-540b-b434-d21c633c93b2,Nashville SC,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_8dab1f8a-4723-5d1f-9f27-98c0fcf762a6,New England Revolution,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_c8635a80-4235-5fe5-9304-501cce21f675,New York City FC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_53112df0-3f3e-5748-8058-ee911ebd4851,New York Red Bulls,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_03fe18e2-44ac-541d-9025-b43e071d1b09,Orlando City SC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_8b7540f7-62f9-5b8d-a762-fe6b69c7ecdc,Philadelphia Union,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_72efbea3-2cc4-5c8c-b894-950b2f2ad0f5,Portland Timbers,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_8453ca18-9caf-59f3-93d1-52725bfbb22e,Real Salt Lake,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_f3827854-2200-56ef-9aee-145fb6a70c80,San Diego FC,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;mls,,,,,not_sourced
+gc_813e0812-7cb3-5899-8d41-b2dfde5585f8,San Jose Earthquakes,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_18fc8958-acd3-5e9f-b2ae-5a2581ec571e,Seattle Sounders FC,USA,CONCACAF,senior,candidate_crosswalk_required,ccc;cwcfield;cwcpaths;cwcrules;mls,,,,,not_sourced
+gc_e6a5d1f5-8ffa-50b2-a48d-1498756509a3,Sporting Kansas City,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_8207e01e-22c8-5353-b592-321b73ccbc7b,St Louis City SC,USA,CONCACAF,senior,candidate_crosswalk_required,mls,,,,,not_sourced
+gc_377c62b2-9793-5bbf-b16b-05b6244bf683,Aldosivi,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_01ad565e-ceb2-506c-b5c3-f4b715f49254,Argentinos Juniors,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;lib47;lib_pre,,,,,not_sourced
+gc_6153e5fb-1086-54f5-a21f-04707130dc4f,Atlético Tucumán,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_03c3d328-ee3e-5316-b82e-135be1ca682f,Banfield,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_c705e486-c711-5179-9c1f-a7af21c73ad7,Barracas Central,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_4b172bad-c1e1-58da-ab2a-6c2682824df1,Belgrano,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_e0c8617d-84d9-57d6-ab2d-145d7b055c0b,Boca Juniors,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;cwcfield;cwcpaths;cwcrules;lib47;lib_groups,,,,,not_sourced
+gc_af454a5a-f862-5762-9861-84b08b48fbbf,Central Córdoba (Santiago del Estero),ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_7c4c8adb-486f-5ce2-959b-16201f481511,Defensa y Justicia,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_5f1e2bbb-7b4c-56bb-9913-2290cf565046,Deportivo Riestra,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_5f66eee7-5839-5436-8570-9bc2df0f20d7,Estudiantes de La Plata,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;lib47;lib_groups,,,,,not_sourced
+gc_e6ab7854-addc-5537-9634-c9a7109cbeec,Gimnasia La Plata,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_c8a14968-526d-5e51-b5f0-e4a02442a554,Godoy Cruz,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_c3bffa6b-c519-537a-8e41-b986088c9351,Huracán,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_ad04272c-1571-5497-b354-2a8c207538e2,Independiente,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_542dfbc2-358e-5077-8fc3-ba02b134edf1,Independiente Rivadavia,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;argcup;lib47;lib_groups,,,,,not_sourced
+gc_fd20b432-dffc-56bc-bb16-751a8dbe3d06,Instituto,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_44e94f17-4047-51bb-9dbe-fba90dd5add1,Lanús,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;lib47;lib_groups;suda,,,,,not_sourced
+gc_7af55c2c-bf23-586c-992c-c28ae4325354,Newell’s Old Boys,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_fbea44b4-54c2-5b54-b3ad-b45889a41fd4,Platense,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;lib47;lib_groups,,,,,not_sourced
+gc_2aad771c-0d5a-509c-b778-20427929e9d9,Racing Club,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_5b1d9a39-54a4-50be-9460-b28e28fedcbb,River Plate,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;cwcfield;cwcpaths;cwcrules,,,,,not_sourced
+gc_ae43bc9e-2bcb-50d2-b583-cda4c4539222,Rosario Central,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg;lib47;lib_groups,,,,,not_sourced
+gc_4743fa3c-fede-5b00-9db3-e45609938b7a,San Lorenzo,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_27bbad2c-c803-51a4-aa6b-11cb362f1b16,San Martín de San Juan,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_6420c032-e6d8-5fa7-a441-847b9d198d36,Sarmiento,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_f63d3f80-fd09-54ca-98b0-8e8a5e69de0a,Talleres,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_66c43977-796f-5a89-92b5-5efa2e59737b,Tigre,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_290dda86-4e3f-5fc5-88c0-6d1db2059758,Unión de Santa Fe,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_58f701f6-ba59-5114-bc7d-b07e26d6bb65,Vélez Sarsfield,ARG,CONMEBOL,senior,candidate_crosswalk_required,arg,,,,,not_sourced
+gc_8edeac2c-48ba-5f64-a62d-8b9c08622bf2,Always Ready,BOL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_c839b03d-8fce-507c-8c45-cadab3b103b0,Bolívar,BOL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_970df242-5fca-56ac-b724-64af3890c583,Nacional Potosí,BOL,CONMEBOL,senior,candidate_crosswalk_required,lib47,,,,,not_sourced
+gc_090c838c-1889-54a3-be18-3a3f097ae1c8,The Strongest,BOL,CONMEBOL,senior,candidate_crosswalk_required,lib47,,,,,not_sourced
+gc_1f936041-3ae9-562d-a025-a812cbf18e0e,Atlético Mineiro,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_93a040a1-8ba9-53ce-9bb0-6a65a7d08c0a,Bahia,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;lib47;lib_pre,,,,,not_sourced
+gc_e97c1653-4d5d-5984-9e4b-bb3ce18ac6bd,Botafogo,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;cwcfield;cwcpaths;cwcrules;ic24;lib47;lib_pre,,,,,not_sourced
+gc_661d178f-4e05-503b-babe-068dae7188a8,Ceará,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_bcaf9a92-b207-591a-a5f1-e5d8e8560b1d,Corinthians,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;brcup;lib47;lib_groups,,,,,not_sourced
+gc_7100e9d7-3c65-5e30-ad11-f4c8807173f3,Cruzeiro,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;lib47;lib_groups,,,,,not_sourced
+gc_62f0ff5f-df78-5be7-a2b7-9b80af6a56db,Flamengo,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;cwcfield;cwcpaths;cwcrules;ic25;lib25;lib25rule;lib47;lib_groups,,,,,not_sourced
+gc_3a5d4d30-465a-5438-aee4-6c74be4cf7df,Fluminense,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;cwcfield;cwcpaths;cwcrules;lib47;lib_groups,,,,,not_sourced
+gc_f89dad78-249c-5017-a777-7ee1687fb6dd,Fortaleza,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_9fa0df0e-1acd-5f5a-9653-44f3e6c526e4,Grêmio,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_8060c530-a286-54c1-8eb2-890238108d0d,Internacional,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_73f585e3-5d08-5b18-bf7b-96067a16424c,Juventude,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_8fe0df33-151d-5154-aaf5-6c64d065a62b,Mirassol,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;lib47;lib_groups,,,,,not_sourced
+gc_53d42ab8-6de8-5659-94f4-ac19bae18ba9,Palmeiras,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra;cwcfield;cwcpaths;cwcrules;lib26;lib47;lib_groups,,,,,not_sourced
+gc_f91cb5fe-b79b-5573-b151-16e6a30a9bce,Red Bull Bragantino,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_e52cf1ac-9a65-5f6c-b3ef-24b840d1c24a,Santos FC,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_a00a5810-91a6-50d7-a1b6-074725a2336c,Sport Recife,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_e3f1f7fb-9c1b-5d64-ac09-9dd0e641eff7,São Paulo,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_d21bd1ba-bce3-533c-9427-0f57053b530c,Vasco da Gama,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_46c86168-7290-58f7-8a48-730a70788511,Vitória,BRA,CONMEBOL,senior,candidate_crosswalk_required,bra,,,,,not_sourced
+gc_fa968a60-f7d8-5108-827a-ed70252be8c7,Coquimbo Unido,CHI,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_15988f84-0972-5a4c-8b3f-506f77b7d494,Huachipato,CHI,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_098e4c7b-670d-5b2a-b9a0-b110c63d086b,O’Higgins,CHI,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_23351337-cc72-5bcd-bc94-0ec9ed77f8ca,Universidad Católica (Chile),CHI,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_e4680129-37af-5af3-b8d1-7be360c40d39,Deportes Tolima,COL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups;lib_pre,,,,,not_sourced
+gc_38d2b91c-980c-5d94-ade1-32e3e0bb8997,Independiente Medellín,COL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups;lib_pre,,,,,not_sourced
+gc_20fdec6c-dfc8-53f3-b87f-9d7be327b0ba,Independiente Santa Fe,COL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_94e8b934-cfb4-5920-bace-949c8bdf59d5,Junior FC,COL,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_9a0a072c-9f9e-5f03-97a9-8d8aa531a5e4,Barcelona SC,ECU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_7e70ba3c-c688-5d27-9698-3b7224a8fb0e,Independiente del Valle,ECU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_f4d9827c-4507-5076-b0a6-bb190b9458e9,LDU Quito,ECU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_0e31baf7-60f5-5afc-81e3-ba8a7241b8da,Universidad Católica (Ecuador),ECU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_e9889917-6e7a-5210-87d2-417c37f17dcc,2 de Mayo,PAR,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_f9c62ccc-cb21-5d10-bb6e-a3ee77652a59,Cerro Porteño,PAR,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_bb5d3212-c97e-5cec-a6d8-91aeb20c5f23,Guaraní,PAR,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_0261cd09-f709-5dc0-9525-bb22d7220ad0,Libertad,PAR,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_4d55a5d4-5c63-5b4f-b40e-1224ef49d502,Alianza Lima,PER,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_bde96e58-56b2-507c-83ef-3abd1d770919,Cusco FC,PER,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_baffb150-774d-506f-8f76-d5a27d7db3f2,Sporting Cristal,PER,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups;lib_pre,,,,,not_sourced
+gc_95be535f-3154-5a90-9442-61dbf52cdb74,Universitario,PER,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_065a302b-2c4d-5e68-9f43-8b187b5c0c58,Juventud de Las Piedras,URU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_072e4b87-6526-5516-a9ba-d8f9255dd7c3,Liverpool FC (Montevideo),URU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_1e734669-29f6-50b5-9eca-84eceec16d12,Nacional,URU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_e4d7b2b3-1378-546d-ad2a-da11b398ac3c,Peñarol,URU,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_b007578f-527c-5b4c-8cab-cb06c182ce8c,Carabobo,VEN,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_6f67dd8b-c36e-5410-8031-bf3b232c9915,Deportivo La Guaira,VEN,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_ca7c8645-0785-5d20-924a-d417b478e969,Deportivo Táchira,VEN,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_pre,,,,,not_sourced
+gc_50da2daf-b922-5b20-9813-4c503119f9c4,Universidad Central,VEN,CONMEBOL,senior,candidate_crosswalk_required,lib47;lib_groups,,,,,not_sourced
+gc_41b241ab-75d5-55a3-812e-03efa951445c,Tupapa Maraerenga FC,COK,OFC,senior,candidate_crosswalk_required,ofccl;ofccl26;ofccl_table,,,,,not_sourced
+gc_04fa934a-5ec9-5736-922a-c0ffbca652bb,Bula FC,FIJ,OFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
+gc_96aa7ac4-ee7a-54e6-96ff-de1ab250beaf,Rewa FC,FIJ,OFC,senior,candidate_crosswalk_required,ofccl;ofccl26;ofccl_table,,,,,not_sourced
+gc_5178d2d4-d5ea-5545-8419-8b281615f22a,AS Tiga Sport,NCL,OFC,senior,candidate_crosswalk_required,ofccl;ofccl26;ofccl_table,,,,,not_sourced
+gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72,Auckland City FC,NZL,OFC,senior,candidate_crosswalk_required,cwcfield;cwcpaths;cwcrules;ic24;ofccl;ofccl26;ofccl_table;ofcfinal25;ofchist,,,,,not_sourced
+gc_faabbe85-6935-5c6a-98ea-cc611c43c146,Auckland FC,NZL,OFC,senior,candidate_crosswalk_required,ic26;ofc_rules;ofcfinal26;ofcpro,,,,,not_sourced
+gc_0e946ac5-95b4-51d9-88f2-4ab300ec5255,Auckland United,NZL,OFC,senior,candidate_crosswalk_required,chatham,,,,,not_sourced
+gc_a41460b4-6546-5b51-bbc4-e9e01b91acf3,South Island United,NZL,OFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
+gc_466c461b-a5e1-5966-8653-32742ff99937,Wellington Olympic,NZL,OFC,senior,candidate_crosswalk_required,chatham,,,,,not_sourced
+gc_623cf565-3fd0-5bf7-b192-d5f3cb6ee26a,Hekari United FC,PNG,OFC,senior,candidate_crosswalk_required,hekari_continuity;ofccl;ofccl_table,,,,,not_sourced
+gc_5d9741c7-206f-5003-9895-3e8150f3bdb8,Lae City FC,PNG,OFC,senior,candidate_crosswalk_required,ofccl26,,,,,not_sourced
+gc_69715c05-f0e7-5079-b3dd-71798aa89f1c,PNG Hekari FC,PNG,OFC,senior,candidate_crosswalk_required,hekari_continuity;ofcpro,,,,,not_sourced
+gc_0687024a-dac6-5eb7-9d2b-8a5952261e01,Central Coast FC,SOL,OFC,senior,candidate_crosswalk_required,ofccl;ofccl26;ofccl_table,,,,,not_sourced
+gc_886f234c-4144-55ae-8f62-9743d0b03671,Solomon Kings FC,SOL,OFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
+gc_5db13a2a-a8e6-5a9e-8eb5-8376f20d1e08,AS Pirae,TAH,OFC,senior,candidate_crosswalk_required,ofccl;ofccl_table,,,,,not_sourced
+gc_46b2610a-b557-5c07-a34e-e538ff3762b0,AS Vénus,TAH,OFC,senior,candidate_crosswalk_required,ofccl26,,,,,not_sourced
+gc_b518ff35-fcd5-5eb3-b100-7560f502b8d6,Tahiti United,TAH,OFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
+gc_2beade27-3a91-521f-96e7-a512df4e28d1,Galaxy FC,VAN,OFC,senior,candidate_crosswalk_required,ofccl26,,,,,not_sourced
+gc_414fc99a-5087-5a78-ac26-3dcfa4e86cd3,Ifira Black Bird FC,VAN,OFC,senior,candidate_crosswalk_required,ofccl;ofccl_table,,,,,not_sourced
+gc_53fdd514-d620-56a5-8b95-6e1d027a9e85,Vanuatu United FC,VAN,OFC,senior,candidate_crosswalk_required,ofcpro,,,,,not_sourced
