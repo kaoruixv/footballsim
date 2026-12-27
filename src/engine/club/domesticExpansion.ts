@@ -23,3 +23,7 @@ export function expansionPack(start:Start,code:string):Pack|undefined{
 }
 export function isExpansionLeague(code:string,start:Start){return Object.hasOwn(fields[start],code)}
 export function expansionNote(code:string,start:Start){return fields[start][code]?.note}
+
+// Only stable non-legacy IDs actually present in reviewed fields are admitted.
+const reviewedIds=new Set(Object.values(fields).flatMap(anchor=>Object.values(anchor).flatMap(f=>f.clubs.map(c=>c.id))))
+export function isExpansionClubId(id:string){return reviewedIds.has(id)}

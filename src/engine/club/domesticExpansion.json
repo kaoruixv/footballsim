@@ -1,5 +1,332 @@
 {
   "2026-01-01": {
+    "ALG.1": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "0e1e22ef939a0d759287",
+          "name": "MB Rouissat"
+        },
+        {
+          "association": "ALG",
+          "id": "1ed4f48fa205d23cd904",
+          "name": "ES Mostaganem"
+        },
+        {
+          "association": "ALG",
+          "id": "2424803f80fcfff39a22",
+          "name": "MC El Bayadh"
+        },
+        {
+          "association": "ALG",
+          "id": "24a87f63fb8ae270bd83",
+          "name": "ES Ben Aknoun"
+        },
+        {
+          "association": "ALG",
+          "id": "2a73cba8c1be8e775aff",
+          "name": "ASO Chlef"
+        },
+        {
+          "association": "ALG",
+          "id": "2d1fff3b59c41dcaf786",
+          "name": "MC Oran"
+        },
+        {
+          "association": "ALG",
+          "id": "51f52ff4dd627b3cb7fa",
+          "name": "JS Kabylie"
+        },
+        {
+          "association": "ALG",
+          "id": "67632709a74353dcfa27",
+          "name": "Olympique Akbou"
+        },
+        {
+          "association": "ALG",
+          "id": "6dae2beb9f37c40c2883",
+          "name": "ES Sétif"
+        },
+        {
+          "association": "ALG",
+          "id": "704a059f4929db8ec8e7",
+          "name": "USM Alger"
+        },
+        {
+          "association": "ALG",
+          "id": "87dcda25749d48e8745c",
+          "name": "Paradou AC"
+        },
+        {
+          "association": "ALG",
+          "id": "9c2a12e12a9e1fbe0e57",
+          "name": "USM Khenchela"
+        },
+        {
+          "association": "ALG",
+          "id": "a425a1ed63510cd21556",
+          "name": "MC Alger"
+        },
+        {
+          "association": "ALG",
+          "id": "a71a48c068710bbade8c",
+          "name": "CS Constantine"
+        },
+        {
+          "association": "ALG",
+          "id": "a7c01190d37f339470e8",
+          "name": "JS Saoura"
+        },
+        {
+          "association": "ALG",
+          "id": "ddb2bfc6440d2370e411",
+          "name": "CR Belouizdad"
+        }
+      ],
+      "code": "ALG.1",
+      "expected": 16,
+      "knownBy": "2025-08-21",
+      "note": "Three places when both Ligue 2 groups are loaded. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-21",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t1",
+      "sources": [
+        "https://lfp.dz/files/document/the-2025-2026-football-season-fixture-list_688b867740d46.pdf",
+        "https://lnfa.dz/fr/article/16693"
+      ],
+      "tier": 1,
+      "title": "Ligue Professionnelle 1"
+    },
+    "ALG.2.ce": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "079a793bf452a4e19571",
+          "name": "US Chaouia"
+        },
+        {
+          "association": "ALG",
+          "id": "104e2f62868799f078e4",
+          "name": "JS Bordj Ménaïel"
+        },
+        {
+          "association": "ALG",
+          "id": "3881d0b6969d545ce1ed",
+          "name": "MSP Batna"
+        },
+        {
+          "association": "ALG",
+          "id": "5c63a94ba8e4bf3e50ce",
+          "name": "MO Béjaïa"
+        },
+        {
+          "association": "ALG",
+          "id": "72735e9216c3ecc80e7f",
+          "name": "JS Djijel"
+        },
+        {
+          "association": "ALG",
+          "id": "791327646f6e2c88e209",
+          "name": "IB Khémis El Khechna"
+        },
+        {
+          "association": "ALG",
+          "id": "7941bb7ddb833227989f",
+          "name": "NRB Béni Oulbane"
+        },
+        {
+          "association": "ALG",
+          "id": "8f6af130bf6b7079e5f4",
+          "name": "NC Magra"
+        },
+        {
+          "association": "ALG",
+          "id": "a3d1a8b9f2f48f64a249",
+          "name": "NRB Teleghma"
+        },
+        {
+          "association": "ALG",
+          "id": "b0e5a48f96f1291ac767",
+          "name": "CR Béni Thour"
+        },
+        {
+          "association": "ALG",
+          "id": "beb16bf4310e863be9c8",
+          "name": "AS Khroub"
+        },
+        {
+          "association": "ALG",
+          "id": "c3ff3259505d7d233609",
+          "name": "HB Chelghoum Laïd"
+        },
+        {
+          "association": "ALG",
+          "id": "cf08e213f14edc8ccd16",
+          "name": "MO Constantine"
+        },
+        {
+          "association": "ALG",
+          "id": "d4c72db16553edfa2409",
+          "name": "USM Annaba"
+        },
+        {
+          "association": "ALG",
+          "id": "d65903f391acf85914aa",
+          "name": "CA Batna"
+        },
+        {
+          "association": "ALG",
+          "id": "e06d22e02761df8ca954",
+          "name": "US Biskra"
+        }
+      ],
+      "code": "ALG.2.ce",
+      "expected": 16,
+      "knownBy": "2025-08-31",
+      "note": "Two group champions and one winner of neutral cross-group semifinals and final; 90-minute ties go directly to kicks. Tier 3 feeder hold. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-06",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "neutralGroupFinal": true,
+          "to": "ALG.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t2",
+      "sources": [
+        "https://www.lnfa.dz/ar/article/16797",
+        "https://lnfa.dz/fr/article/16693"
+      ],
+      "tier": 2,
+      "title": "Ligue 2 Amateur – CE"
+    },
+    "ALG.2.cw": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "102a77c38d0885b176de",
+          "name": "RC Arbaâ"
+        },
+        {
+          "association": "ALG",
+          "id": "1e5a3193309e8ca257a3",
+          "name": "GC Mascara"
+        },
+        {
+          "association": "ALG",
+          "id": "2f215737f36b429da5bd",
+          "name": "MC Saïda"
+        },
+        {
+          "association": "ALG",
+          "id": "37c1ffe97e608dda8542",
+          "name": "NA Hussein Dey"
+        },
+        {
+          "association": "ALG",
+          "id": "4831f5d78fe86e87f902",
+          "name": "WA Mostaganem"
+        },
+        {
+          "association": "ALG",
+          "id": "4f8727528fb5c88dfd51",
+          "name": "CR Témouchent"
+        },
+        {
+          "association": "ALG",
+          "id": "75143f6fffc6b013ee2c",
+          "name": "ESM Kolèa"
+        },
+        {
+          "association": "ALG",
+          "id": "75c768742588b167871c",
+          "name": "RC Kouba"
+        },
+        {
+          "association": "ALG",
+          "id": "92ddad07c7d9d040a68c",
+          "name": "WA Tlemcen"
+        },
+        {
+          "association": "ALG",
+          "id": "9dd71bd80d8d8452c191",
+          "name": "JSM El Biar"
+        },
+        {
+          "association": "ALG",
+          "id": "c33bd2d66db7fd427d81",
+          "name": "IRB Tixeraine"
+        },
+        {
+          "association": "ALG",
+          "id": "cf9d25c0e0b76cd05c14",
+          "name": "US Béchar Djedid"
+        },
+        {
+          "association": "ALG",
+          "id": "dace86f0acb8d5a404a4",
+          "name": "JSM Tiaret"
+        },
+        {
+          "association": "ALG",
+          "id": "eb03d22c124a2576a47b",
+          "name": "USM El Harrach"
+        },
+        {
+          "association": "ALG",
+          "id": "ed03cb7b883cc7edb6e0",
+          "name": "CRB Adrar"
+        },
+        {
+          "association": "ALG",
+          "id": "f014dc277873bbcb78c9",
+          "name": "ASM Oran"
+        }
+      ],
+      "code": "ALG.2.cw",
+      "expected": 16,
+      "knownBy": "2025-08-31",
+      "note": "Two group champions and one winner of neutral cross-group semifinals and final; 90-minute ties go directly to kicks. Tier 3 feeder hold. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-09",
+        "legs": 2,
+        "opens": "09-06",
+        "promotion": {
+          "automatic": 1,
+          "combined": "groupFinal",
+          "neutralGroupFinal": true,
+          "to": "ALG.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "alg_t2",
+      "sources": [
+        "https://www.lnfa.dz/ar/article/16797",
+        "https://lnfa.dz/fr/article/16693"
+      ],
+      "tier": 2,
+      "title": "Ligue 2 Amateur – CW"
+    },
     "BRA.1": {
       "associationName": "Brazil",
       "clubs": [
@@ -282,6 +609,294 @@
       ],
       "tier": 2,
       "title": "Campeonato Brasileiro Série B"
+    },
+    "CAN.1": {
+      "associationName": "Canada",
+      "clubs": [
+        {
+          "association": "CAN",
+          "id": "1a2934b92b82c27eea6a",
+          "name": "Pacific FC"
+        },
+        {
+          "association": "CAN",
+          "id": "2ad8378b585a026a32c6",
+          "name": "Forge FC"
+        },
+        {
+          "association": "CAN",
+          "id": "663cdbe54125817dc3ba",
+          "name": "HFX Wanderers FC"
+        },
+        {
+          "association": "CAN",
+          "id": "928c8204d199e32167d3",
+          "name": "FC Supra du Québec"
+        },
+        {
+          "association": "CAN",
+          "id": "9354fc1aa32379b93a44",
+          "name": "Vancouver FC"
+        },
+        {
+          "association": "CAN",
+          "id": "e242437062255090fa9f",
+          "name": "Atlético Ottawa"
+        },
+        {
+          "association": "CAN",
+          "id": "e5ec3394c2ecf1db20c7",
+          "name": "Cavalry FC"
+        },
+        {
+          "association": "CAN",
+          "id": "eaa23cf05b4914dcff91",
+          "name": "Inter Toronto FC"
+        }
+      ],
+      "code": "CAN.1",
+      "expected": 8,
+      "knownBy": "2025-11-21",
+      "note": "Closed professional league; no artificial promotion from provincial League1. Regular shield and four-team home/away semifinal playoff, higher seed hosts final. July retains 40 pre-anchor results; future calendar projected. Away/home differential, discipline and U21 minute tie evidence is incomplete. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "summer",
+        "championship": "seededFour",
+        "closes": "10-25",
+        "legs": 4,
+        "opens": "04-04",
+        "order": [
+          "won",
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "awayGoals",
+          "discipline"
+        ],
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2026",
+      "sourceCompetition": "cpl",
+      "sources": [
+        "https://www.cplsoccer.com/valourfc/index",
+        "https://www.cplsoccer.com/competition-guidelines",
+        "https://www.cplsoccer.com/about-us",
+        "https://www.oursportscentral.com/services/schedule/canadian-premier-league/l-253"
+      ],
+      "tier": 1,
+      "title": "Canadian Premier League"
+    },
+    "GHA.1": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "0704cd8d58c1f5dfe4ec",
+          "name": "Berekum Chelsea FC"
+        },
+        {
+          "association": "GHA",
+          "id": "2320f3d287c056eabecc",
+          "name": "Swedru All Blacks United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "392a1d3eaabf11d70211",
+          "name": "Vision FC"
+        },
+        {
+          "association": "GHA",
+          "id": "428e9cedb2fd628ff4d5",
+          "name": "Wenchi Young Apostles FC"
+        },
+        {
+          "association": "GHA",
+          "id": "584e9dbf7b1e91d262f1",
+          "name": "Kpando Heart of Lions"
+        },
+        {
+          "association": "GHA",
+          "id": "759431ea8298c34b8467",
+          "name": "Aduana FC"
+        },
+        {
+          "association": "GHA",
+          "id": "7af3279eb13457b2dcb0",
+          "name": "Karela United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "9dd45f485f2d8415ff7a",
+          "name": "Medeama SC"
+        },
+        {
+          "association": "GHA",
+          "id": "a0cf6eeeaa1db3d36782",
+          "name": "FC Samartex"
+        },
+        {
+          "association": "GHA",
+          "id": "aa39bd17642d8269f925",
+          "name": "Asante Kotoko FC"
+        },
+        {
+          "association": "GHA",
+          "id": "bbba6ad50aa0396f2b26",
+          "name": "Bechem United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "cdabc3220c200998e206",
+          "name": "Techiman Eleven Wonders FC"
+        },
+        {
+          "association": "GHA",
+          "id": "daafa90dd1ff4cb5ab5f",
+          "name": "Nations FC"
+        },
+        {
+          "association": "GHA",
+          "id": "deb3de9c9d9756d8f032",
+          "name": "Accra Hearts of Oak SC"
+        },
+        {
+          "association": "GHA",
+          "id": "e28960f2acccc75d7eda",
+          "name": "Bibiani Gold Stars"
+        },
+        {
+          "association": "GHA",
+          "id": "e60dbc2d37f606ac8b8f",
+          "name": "Hohoe United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "ee96251453770d2ddf2a",
+          "name": "Dreams FC"
+        },
+        {
+          "association": "GHA",
+          "id": "f6ab1384496590e06721",
+          "name": "Basake Holy Stars FC"
+        }
+      ],
+      "code": "GHA.1",
+      "expected": 18,
+      "knownBy": "2025-09-12",
+      "note": "34 matches; zone-specific Division One promotion rules pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "09-12",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "gha_t1",
+      "sources": [
+        "https://www.ghanafa.org/fa-releases-2025-26-premier-league-fixtures-gold-stars-begin-title-defence-volta-derby-returns-regional-clashes-highlight-season"
+      ],
+      "tier": 1,
+      "title": "Ghana Premier League"
+    },
+    "JAM.1": {
+      "associationName": "Jamaica",
+      "clubs": [
+        {
+          "association": "JAM",
+          "id": "28a3ad0d974ef3621b05",
+          "name": "Racing United"
+        },
+        {
+          "association": "JAM",
+          "id": "2ddc4c576e926bd3f80e",
+          "name": "Montego Bay United"
+        },
+        {
+          "association": "JAM",
+          "id": "32c13bbf7f16fe7ac807",
+          "name": "Chapelton Maroons"
+        },
+        {
+          "association": "JAM",
+          "id": "33bb9ec2aa0839d08f8d",
+          "name": "Dunbeholden"
+        },
+        {
+          "association": "JAM",
+          "id": "455c3403eb0ff288c6d4",
+          "name": "Tivoli Gardens"
+        },
+        {
+          "association": "JAM",
+          "id": "5b0751874c30e9908af9",
+          "name": "Cavalier"
+        },
+        {
+          "association": "JAM",
+          "id": "61b1b55d6d9cbd724ed7",
+          "name": "Waterhouse"
+        },
+        {
+          "association": "JAM",
+          "id": "79c404494f175b89ee6e",
+          "name": "Spanish Town Police F.C."
+        },
+        {
+          "association": "JAM",
+          "id": "7f12a56b2b5a490e3c39",
+          "name": "Harbour View"
+        },
+        {
+          "association": "JAM",
+          "id": "869b0d122ad3fa7d2582",
+          "name": "Arnett Gardens"
+        },
+        {
+          "association": "JAM",
+          "id": "9431171c118b373d3f7a",
+          "name": "Mount Pleasant FA"
+        },
+        {
+          "association": "JAM",
+          "id": "acf817111d34498f713d",
+          "name": "Portmore United FC"
+        },
+        {
+          "association": "JAM",
+          "id": "c172e65aef41e04afe2d",
+          "name": "Molynes United"
+        },
+        {
+          "association": "JAM",
+          "id": "ffaaed9a6f969f3e6d9e",
+          "name": "Treasure Beach F.C."
+        }
+      ],
+      "code": "JAM.1",
+      "expected": 14,
+      "knownBy": "2025-08-24",
+      "note": "39-match regular phase, six-team championship playoff (first two bye, two-legged QF/SF and neutral final/third place). January membership includes both promoted clubs. July field lacks two verified promoted clubs; feeder hold. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "championship": "neutralSix",
+        "closes": "05-09",
+        "legs": 3,
+        "opens": "08-24",
+        "provisional": true,
+        "size": 14
+      },
+      "season": "2025-26",
+      "sourceCompetition": "jam1",
+      "sources": [
+        "https://iriefm.net/cavalier-harbour-view-to-headline-jpl-opening-day-as-2025-26-season-kicks-off-august-24/",
+        "https://www.rsssf.org/tablesj/jam2026.html",
+        "https://www.jamaicaobserver.com/2026/05/10/fireworks-jpl-play-offs-kick-off-today/"
+      ],
+      "tier": 1,
+      "title": "Jamaica Premier League"
     },
     "KSA.1": {
       "associationName": "Saudi Arabia",
@@ -734,6 +1349,130 @@
       "tier": 2,
       "title": "Botola Pro 2"
     },
+    "NGA.1": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "0abfb95829aa58a865c7",
+          "name": "Warri Wolves FC"
+        },
+        {
+          "association": "NGA",
+          "id": "0feb10bcbfb93648bfa6",
+          "name": "Abia Warriors FC (Umuahia)"
+        },
+        {
+          "association": "NGA",
+          "id": "12237ccf4d05a874e7f5",
+          "name": "Rangers International FC (Enugu)"
+        },
+        {
+          "association": "NGA",
+          "id": "1795586cc8f9e40702a3",
+          "name": "Remo Stars FC (Sagamu)"
+        },
+        {
+          "association": "NGA",
+          "id": "20601e070fb343694e86",
+          "name": "3SC Shooting Stars (Ibadan)"
+        },
+        {
+          "association": "NGA",
+          "id": "30a9467784fd9d7aca2c",
+          "name": "Plateau United FC (Jos)"
+        },
+        {
+          "association": "NGA",
+          "id": "33c202ace3dd1735c176",
+          "name": "Barau FC (Kano)"
+        },
+        {
+          "association": "NGA",
+          "id": "3b1b7751fbe4d0bbf67c",
+          "name": "El-Kanemi Warriors FC (Maiduguri)"
+        },
+        {
+          "association": "NGA",
+          "id": "3e9754747c16b9a1ef1d",
+          "name": "Bendel Insurance FC (Benin City)"
+        },
+        {
+          "association": "NGA",
+          "id": "4f34b6d9cd9eaecf475e",
+          "name": "Katsina United FC"
+        },
+        {
+          "association": "NGA",
+          "id": "5adb9cdd4213b86de277",
+          "name": "Kano Pillars FC"
+        },
+        {
+          "association": "NGA",
+          "id": "5cfacc3e565d6793d9be",
+          "name": "Niger Tornadoes FC (Minna)"
+        },
+        {
+          "association": "NGA",
+          "id": "65b5425becb138d9fca4",
+          "name": "Nasarawa United FC (Lafia)"
+        },
+        {
+          "association": "NGA",
+          "id": "73571f239d9c302ddf07",
+          "name": "Kwara United FC (Ilorin)"
+        },
+        {
+          "association": "NGA",
+          "id": "8f5a43ca9b6c08ebe264",
+          "name": "Ikorodu City FC (Lagos)"
+        },
+        {
+          "association": "NGA",
+          "id": "a7a4e4c06498260b6e96",
+          "name": "Enyimba FC (Aba)"
+        },
+        {
+          "association": "NGA",
+          "id": "ab614f448e4ee6d891bb",
+          "name": "Rivers United"
+        },
+        {
+          "association": "NGA",
+          "id": "c0d1463ed791d46bf924",
+          "name": "Bayelsa United FC (Yenagoa)"
+        },
+        {
+          "association": "NGA",
+          "id": "debddea5eea6fa11c2f4",
+          "name": "Kun Khalifat FC (Owerri)"
+        },
+        {
+          "association": "NGA",
+          "id": "e680cfa0980a8eaa299a",
+          "name": "Wikki Tourists FC (Bauchi)"
+        }
+      ],
+      "code": "NGA.1",
+      "expected": 20,
+      "knownBy": "2025-08-18",
+      "note": "38 matches; four-conference National League pools pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "08-22",
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2025-26",
+      "sourceCompetition": "nga_t1",
+      "sources": [
+        "https://punchng.com/full-list-20-teams-compete-as-2025-26-npfl-season-begins-friday/"
+      ],
+      "tier": 1,
+      "title": "Nigeria Premier Football League"
+    },
     "QAT.1": {
       "associationName": "Qatar",
       "clubs": [
@@ -889,6 +1628,223 @@
       ],
       "tier": 2,
       "title": "Qatar Second Division"
+    },
+    "RSA.1": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "2851109080074228b907",
+          "name": "Stellenbosch FC"
+        },
+        {
+          "association": "RSA",
+          "id": "2eb43b4a48dfc6760e1c",
+          "name": "Orbit College FC"
+        },
+        {
+          "association": "RSA",
+          "id": "37b5b121b90a7412aa32",
+          "name": "TS Galaxy"
+        },
+        {
+          "association": "RSA",
+          "id": "80a8b1be3aa4d740f1c9",
+          "name": "Mamelodi Sundowns"
+        },
+        {
+          "association": "RSA",
+          "id": "80c3e24cdbb059445772",
+          "name": "AmaZulu"
+        },
+        {
+          "association": "RSA",
+          "id": "8c52b90c2fb5f1c82854",
+          "name": "Siwelele FC"
+        },
+        {
+          "association": "RSA",
+          "id": "90a9baa43008756c96a2",
+          "name": "Kaizer Chiefs"
+        },
+        {
+          "association": "RSA",
+          "id": "92e3a20df12ec3bc1d43",
+          "name": "Durban City"
+        },
+        {
+          "association": "RSA",
+          "id": "96d38d7490e794bf8c7e",
+          "name": "Polokwane City"
+        },
+        {
+          "association": "RSA",
+          "id": "9edaf38543c16567fe78",
+          "name": "Golden Arrows"
+        },
+        {
+          "association": "RSA",
+          "id": "aa2ded3a051a6d8ec5a3",
+          "name": "Sekhukhune United"
+        },
+        {
+          "association": "RSA",
+          "id": "d50172907ec4d093c20a",
+          "name": "Magesi FC"
+        },
+        {
+          "association": "RSA",
+          "id": "e6be7245bedc7ae4ef7a",
+          "name": "Orlando Pirates"
+        },
+        {
+          "association": "RSA",
+          "id": "e9ef57e872644ca4398a",
+          "name": "Chippa United"
+        },
+        {
+          "association": "RSA",
+          "id": "f0c64606a1b63058d198",
+          "name": "Richards Bay FC"
+        },
+        {
+          "association": "RSA",
+          "id": "f562e818bce528185306",
+          "name": "Marumo Gallants"
+        }
+      ],
+      "code": "RSA.1",
+      "expected": 16,
+      "knownBy": "2025-08-09",
+      "note": "One direct relegation and three-club survival mini-league when tier 2 loaded. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-09",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_premiership",
+      "sources": [
+        "https://www.idiskitimes.co.za/betway-premiership/the-2025-26-psl-season-fixtures-revealed/",
+        "https://psl.co.za/content/125534"
+      ],
+      "tier": 1,
+      "title": "Betway Premiership"
+    },
+    "RSA.2": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "029c57484619693a6c9e",
+          "name": "The Bees"
+        },
+        {
+          "association": "RSA",
+          "id": "1303a839f6a970e35235",
+          "name": "Gomora United"
+        },
+        {
+          "association": "RSA",
+          "id": "1e03908a0d3958cba2e7",
+          "name": "Kruger United"
+        },
+        {
+          "association": "RSA",
+          "id": "4b376b3484f8f6fd9248",
+          "name": "Hungry Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "585ade69b77e011c6b40",
+          "name": "Milford FC"
+        },
+        {
+          "association": "RSA",
+          "id": "792f52add65700830b8e",
+          "name": "Highbury FC"
+        },
+        {
+          "association": "RSA",
+          "id": "8a299ddcd39da6fabab5",
+          "name": "Upington City"
+        },
+        {
+          "association": "RSA",
+          "id": "9043b1806de5e8800cfd",
+          "name": "Black Leopards"
+        },
+        {
+          "association": "RSA",
+          "id": "949e5301f3a5080e27a1",
+          "name": "Midlands Wanderers"
+        },
+        {
+          "association": "RSA",
+          "id": "98d81591a408b8e4248e",
+          "name": "Casric Stars"
+        },
+        {
+          "association": "RSA",
+          "id": "a08c5eca90ef64a442d9",
+          "name": "Venda FC"
+        },
+        {
+          "association": "RSA",
+          "id": "a238c0101e99ea86d600",
+          "name": "Cape Town City"
+        },
+        {
+          "association": "RSA",
+          "id": "af1dac03cb2eb815d6c3",
+          "name": "Leicesterford City"
+        },
+        {
+          "association": "RSA",
+          "id": "da556819d46db48fcaa2",
+          "name": "Baroka FC"
+        },
+        {
+          "association": "RSA",
+          "id": "dfec75ac01bd712b0fec",
+          "name": "Lerumo Lions"
+        },
+        {
+          "association": "RSA",
+          "id": "fe60adc02ccb223ba32f",
+          "name": "University of Pretoria"
+        }
+      ],
+      "code": "RSA.2",
+      "expected": 16,
+      "knownBy": "2025-08-20",
+      "note": "First direct; second and third join tier 1 runner from bottom in double round-robin survival pool. Provincial feeder and licensing review pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-10",
+        "legs": 2,
+        "opens": "08-22",
+        "promotion": {
+          "automatic": 1,
+          "challenge": true,
+          "survivalPool": true,
+          "to": "RSA.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2025-26",
+      "sourceCompetition": "rsa_t2",
+      "sources": [
+        "https://www.idiskitimes.co.za/mf-championship/2025-26-opening-mfc-fixtures-released/",
+        "https://psl.co.za/content/125534",
+        "https://www.psl.co.za/news/article/5615184-milford-earn-betway-premiership-statu"
+      ],
+      "tier": 2,
+      "title": "Motsepe Foundation Championship"
     },
     "THA.1": {
       "associationName": "Thailand",
@@ -1622,6 +2578,112 @@
     }
   },
   "2026-07-01": {
+    "ALG.1": {
+      "associationName": "Algeria",
+      "clubs": [
+        {
+          "association": "ALG",
+          "id": "0e1e22ef939a0d759287",
+          "name": "MB Rouissat"
+        },
+        {
+          "association": "ALG",
+          "id": "24a87f63fb8ae270bd83",
+          "name": "ES Ben Aknoun"
+        },
+        {
+          "association": "ALG",
+          "id": "2a73cba8c1be8e775aff",
+          "name": "ASO Chlef"
+        },
+        {
+          "association": "ALG",
+          "id": "2d1fff3b59c41dcaf786",
+          "name": "MC Oran"
+        },
+        {
+          "association": "ALG",
+          "id": "4f8727528fb5c88dfd51",
+          "name": "CR Témouchent"
+        },
+        {
+          "association": "ALG",
+          "id": "51f52ff4dd627b3cb7fa",
+          "name": "JS Kabylie"
+        },
+        {
+          "association": "ALG",
+          "id": "67632709a74353dcfa27",
+          "name": "Olympique Akbou"
+        },
+        {
+          "association": "ALG",
+          "id": "6dae2beb9f37c40c2883",
+          "name": "ES Sétif"
+        },
+        {
+          "association": "ALG",
+          "id": "704a059f4929db8ec8e7",
+          "name": "USM Alger"
+        },
+        {
+          "association": "ALG",
+          "id": "9c2a12e12a9e1fbe0e57",
+          "name": "USM Khenchela"
+        },
+        {
+          "association": "ALG",
+          "id": "9dd71bd80d8d8452c191",
+          "name": "JSM El Biar"
+        },
+        {
+          "association": "ALG",
+          "id": "a425a1ed63510cd21556",
+          "name": "MC Alger"
+        },
+        {
+          "association": "ALG",
+          "id": "a71a48c068710bbade8c",
+          "name": "CS Constantine"
+        },
+        {
+          "association": "ALG",
+          "id": "a7c01190d37f339470e8",
+          "name": "JS Saoura"
+        },
+        {
+          "association": "ALG",
+          "id": "ddb2bfc6440d2370e411",
+          "name": "CR Belouizdad"
+        },
+        {
+          "association": "ALG",
+          "id": "e06d22e02761df8ca954",
+          "name": "US Biskra"
+        }
+      ],
+      "code": "ALG.1",
+      "expected": 16,
+      "knownBy": "2026-06-06",
+      "note": "June final table and May promotion declarations; Ligue 2 placements not ratified before July anchor. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "06-06",
+        "legs": 2,
+        "opens": "08-21",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "alg_t1",
+      "sources": [
+        "https://www.elkhabar.com.dz/fr/sports/ligue-1-professionnelle-classement-final-de-la-saison-2025-2026-263802",
+        "https://www.aps.dz/en/presidency-news/mpf9jgxr-president-tebboune-congratulates-us-biskra-cr-temouchent-js-el-biar-on-ligue-1-promotion",
+        "https://lnfa.dz/fr/article/16693"
+      ],
+      "tier": 1,
+      "title": "Ligue Professionnelle 1"
+    },
     "BRA.1": {
       "associationName": "Brazil",
       "clubs": [
@@ -1904,6 +2966,445 @@
       ],
       "tier": 2,
       "title": "Campeonato Brasileiro Série B"
+    },
+    "CAN.1": {
+      "associationName": "Canada",
+      "clubs": [
+        {
+          "association": "CAN",
+          "id": "1a2934b92b82c27eea6a",
+          "name": "Pacific FC"
+        },
+        {
+          "association": "CAN",
+          "id": "2ad8378b585a026a32c6",
+          "name": "Forge FC"
+        },
+        {
+          "association": "CAN",
+          "id": "663cdbe54125817dc3ba",
+          "name": "HFX Wanderers FC"
+        },
+        {
+          "association": "CAN",
+          "id": "928c8204d199e32167d3",
+          "name": "FC Supra du Québec"
+        },
+        {
+          "association": "CAN",
+          "id": "9354fc1aa32379b93a44",
+          "name": "Vancouver FC"
+        },
+        {
+          "association": "CAN",
+          "id": "e242437062255090fa9f",
+          "name": "Atlético Ottawa"
+        },
+        {
+          "association": "CAN",
+          "id": "e5ec3394c2ecf1db20c7",
+          "name": "Cavalry FC"
+        },
+        {
+          "association": "CAN",
+          "id": "eaa23cf05b4914dcff91",
+          "name": "Inter Toronto FC"
+        }
+      ],
+      "code": "CAN.1",
+      "expected": 8,
+      "knownBy": "2025-11-21",
+      "note": "Closed professional league; no artificial promotion from provincial League1. Regular shield and four-team home/away semifinal playoff, higher seed hosts final. July retains 40 pre-anchor results; future calendar projected. Away/home differential, discipline and U21 minute tie evidence is incomplete. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "results": [
+        {
+          "ag": 0,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 2,
+          "home": "2ad8378b585a026a32c6",
+          "id": "8d9678ba106a7d3f6351"
+        },
+        {
+          "ag": 1,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-04-04",
+          "hg": 0,
+          "home": "9354fc1aa32379b93a44",
+          "id": "6a0fa36528d28b986421"
+        },
+        {
+          "ag": 2,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-04-05",
+          "hg": 1,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "d15c80ac9da3329d78e9"
+        },
+        {
+          "ag": 2,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 2,
+          "home": "eaa23cf05b4914dcff91",
+          "id": "009ce49f2760ce298ba0"
+        },
+        {
+          "ag": 3,
+          "away": "928c8204d199e32167d3",
+          "counts": true,
+          "date": "2026-04-11",
+          "hg": 2,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "37cad5d8f65f5df9d03b"
+        },
+        {
+          "ag": 1,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 3,
+          "home": "e5ec3394c2ecf1db20c7",
+          "id": "b68cbfad6396765c30ad"
+        },
+        {
+          "ag": 1,
+          "away": "2ad8378b585a026a32c6",
+          "counts": true,
+          "date": "2026-04-12",
+          "hg": 0,
+          "home": "9354fc1aa32379b93a44",
+          "id": "777f083fd0469831286e"
+        },
+        {
+          "ag": 0,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 0,
+          "home": "2ad8378b585a026a32c6",
+          "id": "101900fb06802bfabeff"
+        },
+        {
+          "ag": 2,
+          "away": "1a2934b92b82c27eea6a",
+          "counts": true,
+          "date": "2026-04-18",
+          "hg": 2,
+          "home": "663cdbe54125817dc3ba",
+          "id": "040a3f96ddc5f9df50cf"
+        },
+        {
+          "ag": 1,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 0,
+          "home": "928c8204d199e32167d3",
+          "id": "b9264d2605cf81acab2a"
+        },
+        {
+          "ag": 0,
+          "away": "9354fc1aa32379b93a44",
+          "counts": true,
+          "date": "2026-04-19",
+          "hg": 1,
+          "home": "eaa23cf05b4914dcff91",
+          "id": "b7469364f21ae7c9a422"
+        },
+        {
+          "ag": 1,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-04-24",
+          "hg": 2,
+          "home": "928c8204d199e32167d3",
+          "id": "91f6e46b806b1c3240b3"
+        },
+        {
+          "ag": 1,
+          "away": "eaa23cf05b4914dcff91",
+          "counts": true,
+          "date": "2026-04-25",
+          "hg": 1,
+          "home": "e5ec3394c2ecf1db20c7",
+          "id": "5dd7d67da156011c45c3"
+        },
+        {
+          "ag": 1,
+          "away": "9354fc1aa32379b93a44",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 1,
+          "home": "e242437062255090fa9f",
+          "id": "d48eb2b8dfeb51455528"
+        },
+        {
+          "ag": 1,
+          "away": "2ad8378b585a026a32c6",
+          "counts": true,
+          "date": "2026-04-26",
+          "hg": 0,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "fc11aa9270264208b403"
+        },
+        {
+          "ag": 1,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-05-01",
+          "hg": 4,
+          "home": "eaa23cf05b4914dcff91",
+          "id": "bda6fbcb3d164ab1dec2"
+        },
+        {
+          "ag": 3,
+          "away": "2ad8378b585a026a32c6",
+          "counts": true,
+          "date": "2026-05-02",
+          "hg": 1,
+          "home": "663cdbe54125817dc3ba",
+          "id": "b314f13de5ccde53c4b3"
+        },
+        {
+          "ag": 1,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 0,
+          "home": "928c8204d199e32167d3",
+          "id": "51925bba4819293dc36b"
+        },
+        {
+          "ag": 3,
+          "away": "9354fc1aa32379b93a44",
+          "counts": true,
+          "date": "2026-05-03",
+          "hg": 1,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "bc01567eaf6f1839c3ba"
+        },
+        {
+          "ag": 0,
+          "away": "928c8204d199e32167d3",
+          "counts": true,
+          "date": "2026-05-13",
+          "hg": 1,
+          "home": "2ad8378b585a026a32c6",
+          "id": "2c96390395ec768a9416"
+        },
+        {
+          "ag": 0,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 1,
+          "home": "e242437062255090fa9f",
+          "id": "29f4967c20d43d216ee4"
+        },
+        {
+          "ag": 1,
+          "away": "eaa23cf05b4914dcff91",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 0,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "3aefeaadfafefefb0747"
+        },
+        {
+          "ag": 2,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-05-17",
+          "hg": 0,
+          "home": "9354fc1aa32379b93a44",
+          "id": "8ea53fa89a9d90500e91"
+        },
+        {
+          "ag": 1,
+          "away": "eaa23cf05b4914dcff91",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "663cdbe54125817dc3ba",
+          "id": "e1bbd47923022fcf5f8a"
+        },
+        {
+          "ag": 1,
+          "away": "928c8204d199e32167d3",
+          "counts": true,
+          "date": "2026-05-23",
+          "hg": 1,
+          "home": "9354fc1aa32379b93a44",
+          "id": "0a3ac7bac14fb3900534"
+        },
+        {
+          "ag": 1,
+          "away": "2ad8378b585a026a32c6",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 2,
+          "home": "e242437062255090fa9f",
+          "id": "c31b9d3c29e36a30cdfc"
+        },
+        {
+          "ag": 0,
+          "away": "1a2934b92b82c27eea6a",
+          "counts": true,
+          "date": "2026-05-24",
+          "hg": 3,
+          "home": "e5ec3394c2ecf1db20c7",
+          "id": "afc6e00a7aa962315af2"
+        },
+        {
+          "ag": 1,
+          "away": "eaa23cf05b4914dcff91",
+          "counts": true,
+          "date": "2026-05-29",
+          "hg": 3,
+          "home": "928c8204d199e32167d3",
+          "id": "30629b6b567efa700578"
+        },
+        {
+          "ag": 0,
+          "away": "9354fc1aa32379b93a44",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 1,
+          "home": "663cdbe54125817dc3ba",
+          "id": "5839c71b0350585aa98b"
+        },
+        {
+          "ag": 2,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-05-30",
+          "hg": 2,
+          "home": "1a2934b92b82c27eea6a",
+          "id": "814ea49f39fd825f7420"
+        },
+        {
+          "ag": 0,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-05-31",
+          "hg": 1,
+          "home": "2ad8378b585a026a32c6",
+          "id": "2c78afbe5de9078b405a"
+        },
+        {
+          "ag": 1,
+          "away": "e242437062255090fa9f",
+          "counts": true,
+          "date": "2026-06-05",
+          "hg": 2,
+          "home": "9354fc1aa32379b93a44",
+          "id": "65f1b41e3e3d08b78a87"
+        },
+        {
+          "ag": 0,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 2,
+          "home": "e5ec3394c2ecf1db20c7",
+          "id": "865e36eb20fd90c9b993"
+        },
+        {
+          "ag": 1,
+          "away": "1a2934b92b82c27eea6a",
+          "counts": true,
+          "date": "2026-06-06",
+          "hg": 1,
+          "home": "928c8204d199e32167d3",
+          "id": "4531422f59ad06085027"
+        },
+        {
+          "ag": 4,
+          "away": "2ad8378b585a026a32c6",
+          "counts": true,
+          "date": "2026-06-07",
+          "hg": 1,
+          "home": "eaa23cf05b4914dcff91",
+          "id": "b14a28dacebf98db427f"
+        },
+        {
+          "ag": 3,
+          "away": "928c8204d199e32167d3",
+          "counts": true,
+          "date": "2026-06-09",
+          "hg": 5,
+          "home": "e242437062255090fa9f",
+          "id": "9877bc2468ae3fb0c952"
+        },
+        {
+          "ag": 0,
+          "away": "663cdbe54125817dc3ba",
+          "counts": true,
+          "date": "2026-06-10",
+          "hg": 1,
+          "home": "2ad8378b585a026a32c6",
+          "id": "fd594479ea8c6df560ee"
+        },
+        {
+          "ag": 5,
+          "away": "e5ec3394c2ecf1db20c7",
+          "counts": true,
+          "date": "2026-06-10",
+          "hg": 1,
+          "home": "eaa23cf05b4914dcff91",
+          "id": "4c6980387af41a717ab6"
+        },
+        {
+          "ag": 1,
+          "away": "1a2934b92b82c27eea6a",
+          "counts": true,
+          "date": "2026-06-14",
+          "hg": 2,
+          "home": "9354fc1aa32379b93a44",
+          "id": "fa90b06b9c078cd79a18"
+        },
+        {
+          "ag": 2,
+          "away": "1a2934b92b82c27eea6a",
+          "counts": true,
+          "date": "2026-06-26",
+          "hg": 5,
+          "home": "663cdbe54125817dc3ba",
+          "id": "db8de9d9dd93e8306db2"
+        }
+      ],
+      "rule": {
+        "calendar": "summer",
+        "championship": "seededFour",
+        "closes": "10-25",
+        "legs": 4,
+        "opens": "04-04",
+        "order": [
+          "won",
+          "headPoints",
+          "headGd",
+          "gd",
+          "gf",
+          "awayGoals",
+          "discipline"
+        ],
+        "provisional": true,
+        "size": 8
+      },
+      "season": "2026",
+      "sourceCompetition": "cpl",
+      "sources": [
+        "https://www.cplsoccer.com/valourfc/index",
+        "https://www.cplsoccer.com/competition-guidelines",
+        "https://www.cplsoccer.com/about-us",
+        "https://www.oursportscentral.com/services/schedule/canadian-premier-league/l-253"
+      ],
+      "tier": 1,
+      "title": "Canadian Premier League"
     },
     "CHN.1": {
       "associationName": "China PR",
@@ -2746,6 +4247,122 @@
       "tier": 1,
       "title": "Fiji Premier League"
     },
+    "GHA.1": {
+      "associationName": "Ghana",
+      "clubs": [
+        {
+          "association": "GHA",
+          "id": "068c039606776abb5549",
+          "name": "FC AshantiGold '04"
+        },
+        {
+          "association": "GHA",
+          "id": "0704cd8d58c1f5dfe4ec",
+          "name": "Berekum Chelsea FC"
+        },
+        {
+          "association": "GHA",
+          "id": "2320f3d287c056eabecc",
+          "name": "Swedru All Blacks United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "392a1d3eaabf11d70211",
+          "name": "Vision FC"
+        },
+        {
+          "association": "GHA",
+          "id": "428e9cedb2fd628ff4d5",
+          "name": "Wenchi Young Apostles FC"
+        },
+        {
+          "association": "GHA",
+          "id": "584e9dbf7b1e91d262f1",
+          "name": "Kpando Heart of Lions"
+        },
+        {
+          "association": "GHA",
+          "id": "759431ea8298c34b8467",
+          "name": "Aduana FC"
+        },
+        {
+          "association": "GHA",
+          "id": "7af3279eb13457b2dcb0",
+          "name": "Karela United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "8628bcfa7ad345fce34f",
+          "name": "Port City FC"
+        },
+        {
+          "association": "GHA",
+          "id": "9dd45f485f2d8415ff7a",
+          "name": "Medeama SC"
+        },
+        {
+          "association": "GHA",
+          "id": "a0cf6eeeaa1db3d36782",
+          "name": "FC Samartex"
+        },
+        {
+          "association": "GHA",
+          "id": "a164625c918f4e01929e",
+          "name": "Debibi United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "aa39bd17642d8269f925",
+          "name": "Asante Kotoko FC"
+        },
+        {
+          "association": "GHA",
+          "id": "bbba6ad50aa0396f2b26",
+          "name": "Bechem United FC"
+        },
+        {
+          "association": "GHA",
+          "id": "deb3de9c9d9756d8f032",
+          "name": "Accra Hearts of Oak SC"
+        },
+        {
+          "association": "GHA",
+          "id": "e28960f2acccc75d7eda",
+          "name": "Bibiani Gold Stars"
+        },
+        {
+          "association": "GHA",
+          "id": "ee96251453770d2ddf2a",
+          "name": "Dreams FC"
+        },
+        {
+          "association": "GHA",
+          "id": "f6ab1384496590e06721",
+          "name": "Basake Holy Stars FC"
+        }
+      ],
+      "code": "GHA.1",
+      "expected": 18,
+      "knownBy": "2026-06-30",
+      "note": "Three relegated clubs replaced with three confirmed promoted clubs; Division One zone pools pending. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-31",
+        "legs": 2,
+        "opens": "09-04",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "gha_t1",
+      "sources": [
+        "https://www.ghanafa.org/fa-releases-2025-26-premier-league-fixtures-gold-stars-begin-title-defence-volta-derby-returns-regional-clashes-highlight-season",
+        "https://www.ghanafa.org/official-ghana-premier-league-table-after-the-end-of-the-2025-26-season",
+        "https://www.ghanafa.org/index.php/three-debutants-qualify-for-2026-27-ghana-premier-league"
+      ],
+      "tier": 1,
+      "title": "Ghana Premier League"
+    },
     "JPN.1": {
       "associationName": "Japan",
       "clubs": [
@@ -3480,6 +5097,132 @@
       "tier": 1,
       "title": "Super Ligue"
     },
+    "NGA.1": {
+      "associationName": "Nigeria",
+      "clubs": [
+        {
+          "association": "NGA",
+          "id": "0abfb95829aa58a865c7",
+          "name": "Warri Wolves FC"
+        },
+        {
+          "association": "NGA",
+          "id": "0b1e0405ee199e75ee91",
+          "name": "Inter Lagos FC"
+        },
+        {
+          "association": "NGA",
+          "id": "0feb10bcbfb93648bfa6",
+          "name": "Abia Warriors FC (Umuahia)"
+        },
+        {
+          "association": "NGA",
+          "id": "12237ccf4d05a874e7f5",
+          "name": "Rangers International FC (Enugu)"
+        },
+        {
+          "association": "NGA",
+          "id": "20601e070fb343694e86",
+          "name": "3SC Shooting Stars (Ibadan)"
+        },
+        {
+          "association": "NGA",
+          "id": "20e153954b6b9623b946",
+          "name": "Ranchers Bees (Kaduna)"
+        },
+        {
+          "association": "NGA",
+          "id": "30a9467784fd9d7aca2c",
+          "name": "Plateau United FC (Jos)"
+        },
+        {
+          "association": "NGA",
+          "id": "33c202ace3dd1735c176",
+          "name": "Barau FC (Kano)"
+        },
+        {
+          "association": "NGA",
+          "id": "3e9754747c16b9a1ef1d",
+          "name": "Bendel Insurance FC (Benin City)"
+        },
+        {
+          "association": "NGA",
+          "id": "4f34b6d9cd9eaecf475e",
+          "name": "Katsina United FC"
+        },
+        {
+          "association": "NGA",
+          "id": "5adb9cdd4213b86de277",
+          "name": "Kano Pillars FC"
+        },
+        {
+          "association": "NGA",
+          "id": "5cfacc3e565d6793d9be",
+          "name": "Niger Tornadoes FC (Minna)"
+        },
+        {
+          "association": "NGA",
+          "id": "65b5425becb138d9fca4",
+          "name": "Nasarawa United FC (Lafia)"
+        },
+        {
+          "association": "NGA",
+          "id": "73571f239d9c302ddf07",
+          "name": "Kwara United FC (Ilorin)"
+        },
+        {
+          "association": "NGA",
+          "id": "8c7761e16feab0249c15",
+          "name": "Sporting Lagos"
+        },
+        {
+          "association": "NGA",
+          "id": "8f5a43ca9b6c08ebe264",
+          "name": "Ikorodu City FC (Lagos)"
+        },
+        {
+          "association": "NGA",
+          "id": "a7a4e4c06498260b6e96",
+          "name": "Enyimba FC (Aba)"
+        },
+        {
+          "association": "NGA",
+          "id": "ab614f448e4ee6d891bb",
+          "name": "Rivers United"
+        },
+        {
+          "association": "NGA",
+          "id": "debddea5eea6fa11c2f4",
+          "name": "Kun Khalifat FC (Owerri)"
+        },
+        {
+          "association": "NGA",
+          "id": "ffc66f97b25f19d90cdb",
+          "name": "Doma United FC (Gombe)"
+        }
+      ],
+      "code": "NGA.1",
+      "expected": 20,
+      "knownBy": "2026-06-27",
+      "note": "Four promotions and relegations confirmed by NPFL; National League pool hold. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-24",
+        "legs": 2,
+        "opens": "08-22",
+        "provisional": true,
+        "size": 20
+      },
+      "season": "2026-27",
+      "sourceCompetition": "nga_t1",
+      "sources": [
+        "https://punchng.com/full-list-20-teams-compete-as-2025-26-npfl-season-begins-friday/",
+        "https://npfl.com.ng/2026/05/25/elegbeleye-congratulates-npfl-clubs-charges-winners-to-represent-nigeria-well/",
+        "https://npfl.com.ng/2026/06/27/npfl-admits-newly-promoted-clubs-at-induction-workshop/"
+      ],
+      "tier": 1,
+      "title": "Nigeria Premier Football League"
+    },
     "PNG.1": {
       "associationName": "Papua New Guinea",
       "clubs": [
@@ -3646,6 +5389,113 @@
       "tier": 1,
       "title": "Qatar Stars League"
     },
+    "RSA.1": {
+      "associationName": "South Africa",
+      "clubs": [
+        {
+          "association": "RSA",
+          "id": "1e03908a0d3958cba2e7",
+          "name": "Kruger United"
+        },
+        {
+          "association": "RSA",
+          "id": "2851109080074228b907",
+          "name": "Stellenbosch FC"
+        },
+        {
+          "association": "RSA",
+          "id": "37b5b121b90a7412aa32",
+          "name": "TS Galaxy"
+        },
+        {
+          "association": "RSA",
+          "id": "585ade69b77e011c6b40",
+          "name": "Milford FC"
+        },
+        {
+          "association": "RSA",
+          "id": "80a8b1be3aa4d740f1c9",
+          "name": "Mamelodi Sundowns"
+        },
+        {
+          "association": "RSA",
+          "id": "80c3e24cdbb059445772",
+          "name": "AmaZulu"
+        },
+        {
+          "association": "RSA",
+          "id": "8c52b90c2fb5f1c82854",
+          "name": "Siwelele FC"
+        },
+        {
+          "association": "RSA",
+          "id": "90a9baa43008756c96a2",
+          "name": "Kaizer Chiefs"
+        },
+        {
+          "association": "RSA",
+          "id": "92e3a20df12ec3bc1d43",
+          "name": "Durban City"
+        },
+        {
+          "association": "RSA",
+          "id": "96d38d7490e794bf8c7e",
+          "name": "Polokwane City"
+        },
+        {
+          "association": "RSA",
+          "id": "9edaf38543c16567fe78",
+          "name": "Golden Arrows"
+        },
+        {
+          "association": "RSA",
+          "id": "aa2ded3a051a6d8ec5a3",
+          "name": "Sekhukhune United"
+        },
+        {
+          "association": "RSA",
+          "id": "e6be7245bedc7ae4ef7a",
+          "name": "Orlando Pirates"
+        },
+        {
+          "association": "RSA",
+          "id": "e9ef57e872644ca4398a",
+          "name": "Chippa United"
+        },
+        {
+          "association": "RSA",
+          "id": "f0c64606a1b63058d198",
+          "name": "Richards Bay FC"
+        },
+        {
+          "association": "RSA",
+          "id": "f562e818bce528185306",
+          "name": "Marumo Gallants"
+        }
+      ],
+      "code": "RSA.1",
+      "expected": 16,
+      "knownBy": "2026-06-13",
+      "note": "Kruger and Milford promoted, Orbit and Magesi relegated. July second tier awaits status purchases and feeder confirmation. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-09",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "rsa_premiership",
+      "sources": [
+        "https://www.idiskitimes.co.za/betway-premiership/the-2025-26-psl-season-fixtures-revealed/",
+        "https://www.psl.co.za/news/article/5614974-city-milford-secure-psl-promotion-pla",
+        "https://www.psl.co.za/news/article/5614994-pirates-crowned-betway-premiership-ch",
+        "https://www.psl.co.za/news/article/5615184-milford-earn-betway-premiership-statu"
+      ],
+      "tier": 1,
+      "title": "Betway Premiership"
+    },
     "SOL.1": {
       "associationName": "Solomon Islands",
       "clubs": [
@@ -3718,6 +5568,451 @@
       ],
       "tier": 1,
       "title": "SIFF Super League"
+    },
+    "SUI.3": {
+      "associationName": "Switzerland",
+      "clubs": [
+        {
+          "association": "SUI",
+          "id": "0d1bf9a30cfdf492bc6b",
+          "name": "FC Zürich U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "0fd7c2baaa0d7d3222d2",
+          "name": "FC Lugano U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "12b4e35af1c8e549a78e",
+          "name": "FC Breitenrain"
+        },
+        {
+          "association": "SUI",
+          "id": "13462d8870dcacefad96",
+          "name": "FC Grand-Saconnex"
+        },
+        {
+          "association": "SUI",
+          "id": "17690fb2882fe7ec4b63",
+          "name": "FC Bulle"
+        },
+        {
+          "association": "SUI",
+          "id": "4794bf235c0a629178aa",
+          "name": "FC Luzern U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "65e1023a72b7ab1e546f",
+          "name": "FC Biel-Bienne 1896"
+        },
+        {
+          "association": "SUI",
+          "id": "82c6169d5b896e551047",
+          "name": "FC Schaffhausen"
+        },
+        {
+          "association": "SUI",
+          "id": "a1a4bf664ad65c8bfaa7",
+          "name": "SC YF Juventus ZH"
+        },
+        {
+          "association": "SUI",
+          "id": "b0067e9a979d97228803",
+          "name": "FC Paradiso"
+        },
+        {
+          "association": "SUI",
+          "id": "b2701ba5f6631b91e596",
+          "name": "BSC Young Boys U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "cb1da15a9fe8fb9e225c",
+          "name": "FC Bavois"
+        },
+        {
+          "association": "SUI",
+          "id": "e37caf6abeaeec38a7e9",
+          "name": "FC Basel 1893 U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "e68ff4d176912fb5a785",
+          "name": "FC Amical Saint-Prex"
+        },
+        {
+          "association": "SUI",
+          "id": "ea99015ecb2dc052a933",
+          "name": "SC Brühl St.Gallen"
+        },
+        {
+          "association": "SUI",
+          "id": "ee04ccfc31d34a3683bc",
+          "name": "AC Bellinzona"
+        },
+        {
+          "association": "SUI",
+          "id": "f6fd36b7567cab67d07c",
+          "name": "SC Cham"
+        },
+        {
+          "association": "SUI",
+          "id": "f87483aef8f2bc11b137",
+          "name": "FC Kreuzlingen"
+        }
+      ],
+      "code": "SUI.3",
+      "expected": 18,
+      "knownBy": "2026-06-16",
+      "note": "Complete pre-cutoff regional draw, reviewed against all entrants. Reuse existing Swiss national playoff and reserve rules; next group allocation provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 1,
+          "to": "SUI.2"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SUI.3",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ],
+      "tier": 3,
+      "title": "Promotion League"
+    },
+    "SUI.4.1": {
+      "associationName": "Switzerland",
+      "clubs": [
+        {
+          "association": "SUI",
+          "id": "1a892cd378d1425dce6f",
+          "name": "FC Lausanne-Sport M-21"
+        },
+        {
+          "association": "SUI",
+          "id": "2a23baf605c4ca8242f6",
+          "name": "Meyrin FC"
+        },
+        {
+          "association": "SUI",
+          "id": "2aebc7a0a1a57a8da928",
+          "name": "Servette FC M-21"
+        },
+        {
+          "association": "SUI",
+          "id": "2ed0a89bda188a96fb2c",
+          "name": "Lancy FC"
+        },
+        {
+          "association": "SUI",
+          "id": "30c7fce8d93d0022a545",
+          "name": "FC Prishtina Bern"
+        },
+        {
+          "association": "SUI",
+          "id": "35b40f5608358d35caf6",
+          "name": "FC Sion M-21"
+        },
+        {
+          "association": "SUI",
+          "id": "36edd25001b4a367b7fa",
+          "name": "CS Chenois"
+        },
+        {
+          "association": "SUI",
+          "id": "6149482390f4676cb182",
+          "name": "FC Echallens Région"
+        },
+        {
+          "association": "SUI",
+          "id": "790e845a58421ff5bcf8",
+          "name": "FC Stade-Payerne"
+        },
+        {
+          "association": "SUI",
+          "id": "83684738f02cc6695166",
+          "name": "FC La Chaux-de-Fonds"
+        },
+        {
+          "association": "SUI",
+          "id": "8a1cb6830a5482d9704a",
+          "name": "FC Monthey"
+        },
+        {
+          "association": "SUI",
+          "id": "bacfddba24fe4dac58e9",
+          "name": "Vevey-Sports"
+        },
+        {
+          "association": "SUI",
+          "id": "c20e4b3f8e310ec7a9fe",
+          "name": "FC Portalban/Gletterens"
+        },
+        {
+          "association": "SUI",
+          "id": "e5522141f40674089f9c",
+          "name": "FC Naters Oberwallis"
+        },
+        {
+          "association": "SUI",
+          "id": "ee2ce0cd0307b2ebe1cc",
+          "name": "FC Coffrane"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-97b502be13c3a9951564",
+          "name": "USI Azzurri"
+        }
+      ],
+      "code": "SUI.4.1",
+      "expected": 16,
+      "knownBy": "2026-06-16",
+      "note": "Complete pre-cutoff regional draw, reviewed against all entrants. Reuse existing Swiss national playoff and reserve rules; next group allocation provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 0,
+          "combined": "swiss",
+          "to": "SUI.3"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SUI.4.1",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ],
+      "tier": 4,
+      "title": "1. Liga Classic – 1"
+    },
+    "SUI.4.2": {
+      "associationName": "Switzerland",
+      "clubs": [
+        {
+          "association": "SUI",
+          "id": "0755c1741795e7f3c5da",
+          "name": "FC Concordia Basel"
+        },
+        {
+          "association": "SUI",
+          "id": "0ec8ba4564e04b784852",
+          "name": "SC Buochs"
+        },
+        {
+          "association": "SUI",
+          "id": "1a298db7f86d9358cd36",
+          "name": "SR Delémont"
+        },
+        {
+          "association": "SUI",
+          "id": "2cf00343a9e1dedf9a44",
+          "name": "Zug 94"
+        },
+        {
+          "association": "SUI",
+          "id": "482184fd6d6c77ffe422",
+          "name": "FC Wohlen"
+        },
+        {
+          "association": "SUI",
+          "id": "4adda6fb91b80151f5c2",
+          "name": "FC Black Stars Basel"
+        },
+        {
+          "association": "SUI",
+          "id": "569d8aa16e43f557ebc5",
+          "name": "Grasshopper Club ZH U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "583da4c175d6b7a98aa1",
+          "name": "FC Solothurn"
+        },
+        {
+          "association": "SUI",
+          "id": "79c76129d2ba93e7b80b",
+          "name": "FC Courtételle"
+        },
+        {
+          "association": "SUI",
+          "id": "a61c2a8b98015b54f65a",
+          "name": "FC Münsingen"
+        },
+        {
+          "association": "SUI",
+          "id": "d48a0748ad7f474935fb",
+          "name": "SV Muttenz"
+        },
+        {
+          "association": "SUI",
+          "id": "d87b6c871b839f61ff01",
+          "name": "FC Langenthal"
+        },
+        {
+          "association": "SUI",
+          "id": "e7177202532d7257d5ba",
+          "name": "FC Bassecourt"
+        },
+        {
+          "association": "SUI",
+          "id": "fce7ce2f0f6e928a38f8",
+          "name": "FC Schötz"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-a61447d52f1aeae4acd9",
+          "name": "FC Muri-Gümligen"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-caf36a097f34e11e4ae8",
+          "name": "FC Thun Berner Oberland U-21"
+        }
+      ],
+      "code": "SUI.4.2",
+      "expected": 16,
+      "knownBy": "2026-06-16",
+      "note": "Complete pre-cutoff regional draw, reviewed against all entrants. Reuse existing Swiss national playoff and reserve rules; next group allocation provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 0,
+          "combined": "swiss",
+          "to": "SUI.3"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SUI.4.2",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ],
+      "tier": 4,
+      "title": "1. Liga Classic – 2"
+    },
+    "SUI.4.3": {
+      "associationName": "Switzerland",
+      "clubs": [
+        {
+          "association": "SUI",
+          "id": "3dd62c907628ecd7dfbc",
+          "name": "FC Widnau"
+        },
+        {
+          "association": "SUI",
+          "id": "4185db4b44e16e2283a0",
+          "name": "FC Tuggen"
+        },
+        {
+          "association": "SUI",
+          "id": "44bf72cd87612b00c3f5",
+          "name": "FC Wettswil-Bonstetten"
+        },
+        {
+          "association": "SUI",
+          "id": "6ad70d0888ab3c9c4f1b",
+          "name": "FC St. Gallen 1879 U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "6c18c9250e5e46b1b0bc",
+          "name": "FC Baden 1897"
+        },
+        {
+          "association": "SUI",
+          "id": "78413d4e5f23bc3271d1",
+          "name": "FC Freienbach"
+        },
+        {
+          "association": "SUI",
+          "id": "9e2f80e6a5357ae6017f",
+          "name": "FC Collina d'Oro"
+        },
+        {
+          "association": "SUI",
+          "id": "c2261c7820911a9acc9a",
+          "name": "FC Winterthur U-21"
+        },
+        {
+          "association": "SUI",
+          "id": "d165bd419447737e0df8",
+          "name": "AC Taverne"
+        },
+        {
+          "association": "SUI",
+          "id": "da2c8968693dd5d8e2e8",
+          "name": "FC Kosova (Zürich)"
+        },
+        {
+          "association": "SUI",
+          "id": "e1406bdc4b2273494ead",
+          "name": "FC Dietikon"
+        },
+        {
+          "association": "LIE",
+          "id": "e9b9be664ce42a1da91e",
+          "name": "FC USV Eschen/Mauren"
+        },
+        {
+          "association": "SUI",
+          "id": "f4338cbfd8da1b0f1441",
+          "name": "FC Mendrisio"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-25bb4085ef4e21c73e30",
+          "name": "FC Gossau"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-d509bab367f40d2fb2b3",
+          "name": "FC Locarno"
+        },
+        {
+          "association": "SUI",
+          "id": "west-SUI-e3193352d581802dbf9c",
+          "name": "FC Thalwil"
+        }
+      ],
+      "code": "SUI.4.3",
+      "expected": 16,
+      "knownBy": "2026-06-16",
+      "note": "Complete pre-cutoff regional draw, reviewed against all entrants. Reuse existing Swiss national playoff and reserve rules; next group allocation provisional. Exact calendars, incomplete historical results, and future rules remain provisional.",
+      "rule": {
+        "calendar": "winter",
+        "closes": "05-23",
+        "legs": 2,
+        "opens": "08-08",
+        "promotion": {
+          "automatic": 0,
+          "combined": "swiss",
+          "to": "SUI.3"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026-27",
+      "sourceCompetition": "SUI.4.3",
+      "sources": [
+        "https://www.fupa.net/news/das-sind-die-neuen-gruppen-in-der-1-liga-3191897"
+      ],
+      "tier": 4,
+      "title": "1. Liga Classic – 3"
     },
     "THA.1": {
       "associationName": "Thailand",

@@ -24,6 +24,7 @@ export const plan = [
   ["club-domestic-continental", "node", "scripts/clubDomesticContinental.mjs"],
   ["club-continental", "node", "scripts/continental.mjs"],
   ["global-club-continental-integration", "node", "scripts/globalClubIntegration.mjs", "--continental"],
+  ["club-domestic-regional", "node", "scripts/clubDomesticRegional.mjs"],
   ["club-geography", "node", "scripts/clubGeography.mjs"],
   ["club-federations", "node", "scripts/clubFederations.mjs"],
   ["club-european-playoffs", "node", "scripts/clubEuropeanPlayoffs.mjs"],

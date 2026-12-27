@@ -42,9 +42,10 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
   if (mode==='groupFinal') {
     if(rows.length!==2||rows.some(r=>r.length<3)){warning(e,'Shared final needs two complete groups.');return true}
     // Tunisia: the 2nd-placed side hosts the 3rd from the opposite group.
-    const finalists=rows.map((r,i)=>cal.tie(e,'regional-SF',r[1].club,rows[1-i][2].club,start,1,false,'regional-SF.'+i)?.winner)
+    const neutral=!!route.neutralGroupFinal
+    const finalists=rows.map((r,i)=>cal.tie(e,'regional-SF',r[1].club,rows[1-i][2].club,start,1,neutral,'regional-SF.'+i,undefined,neutral)?.winner)
     if(!finalists[0]||!finalists[1])return false
-    const final=cal.tie(e,'regional-final',finalists[0],finalists[1],date(7),1,true)
+    const final=cal.tie(e,'regional-final',finalists[0],finalists[1],date(7),1,true,undefined,undefined,neutral)
     if(!final)return false
     for(const g of groups)g.promoted=[g.table!.filter(r=>eligible(g,r.club))[0].club]
     promote(final.winner)

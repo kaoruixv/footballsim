@@ -10,7 +10,7 @@ import {cupEntries} from '../engine/club'
 import {registryEntries} from '../engine/club/registryRules'
 import {cups,season,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
-import {expansionEntries,expansionAssociations,expansionPack} from '../engine/club/domesticExpansion'
+import {expansionEntries,expansionAssociations,expansionPack,isExpansionClubId} from '../engine/club/domesticExpansion'
 
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
@@ -63,7 +63,7 @@ export function evidenceIndex(pack:Pack, packs:Pack[]):Pick<Pack,'competition'|'
 }
 
 export const validCode = (code:string) => /^[A-Z]{3,4}(?:\.[\w-]+)+$/.test(code);
-export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id);
+export const validClub = (id:string) => /^[a-f0-9]{20}$/.test(id) || /^[a-z]+-[A-Z]{3}-[a-f0-9]{20}$/.test(id)&&isExpansionClubId(id);
 export const validDate = (d:string) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
   && new Date(d).toISOString().slice(0,10) === d;
 export const validScore = (s:Score) => [s.hg,s.ag].every(n=>Number.isSafeInteger(n) && n>=0 && n<=99);
