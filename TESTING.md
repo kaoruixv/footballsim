@@ -29,7 +29,7 @@ Check scripts against the checked-out branch's `package.json`. Commands below ar
 4. Re-run affected tests after each code change; unrelated verified evidence is reusable only if commit/config/dependencies justify it.
 5. Follow explicit QA instructions even if they exceed this minimum. Never replace full requested regression with smoke tests, weaken assertions or report unchecked cases as passing.
 
-The Pages workflow on main and codex/public-100-verified pushes and main pull requests includes a 16-shard season audit. Do not create a PR or push a deployment branch merely to test a small fix. Run full validation at the planned integration/release gate, with explicit deployment approval.
+The Pages workflow always runs its build, release, browser and both-start club advance gates. On main pushes it compares against the last successful main deployment, not just the previous commit. Only allowlisted club/data/QA paths use the designated national audit (10 scenarios starting 2026–27, 48 annual seasons across five shards). National/shared/unclassified changes, missing/non-ancestor baselines, PRs and manual dispatches use the full 170-scenario, 9,379-season, 16-shard audit. Full history also runs nightly. Do not create a PR or push a deployment branch merely to test a small fix. Explicit approval is still required to deploy.
 
 ## R1 integrated QA
 

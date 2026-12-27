@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## Scoped club deployment QA · 2026-12-27
+
+- Dedicated `codex/club-deploy-scope`, from verified/pushed 1.4.2 `513ad2a2`. Main push workflow compares cumulative changes against last successful main push deployment using GitHub Actions API. Allowlisted club/research-only changes select the ten 2026–27 national starts (48 simulated annual seasons, five shards); shared/national/unknown input, missing or divergent baseline, PR/manual runs fail closed to all 170 cases/9,379 seasons. Both January/July club starts through July 2030 are hosted release gates; existing build, historical integrity, browser and release-hold guards unchanged. Nightly workflow retains all 16 historical shards.
+- PASS classifier and exact partition regression (including failed prior push, moves and missing baseline), workflow actionlint, real designated shard 0 (2/2, 9,538 fixtures), diff check. Prior live `17104590`→`513ad2a2` correctly selects full due nationalRoster/player changes; do not cancel that deployment solely to shorten it. No hosted run of new workflow yet; no push/deployment performed. Integrate policy with the next authorized release after current deployment succeeds.
+
 ## 1.4.2 combined full-scope QA correction · 2026-12-27
 
 - Host `browser-JNfCnr` at `2a1b15a1`: 66/67 PASS (including launcher and shortened legacy). `combined-full` timed out on obsolete 247-count locator. Actual July catalogue: 257 unique playable competitions, including expanded R3/global entries, and 188 core packs. Browser test derives expectations from checked-in index/format registry, asserts exact selected and persisted pack IDs and exact network core paths instead of old hard-coded counts. No app or data changes.

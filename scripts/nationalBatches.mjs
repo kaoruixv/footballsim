@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {mkdirSync,readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
+import {selectNationalCases} from './releaseSeasonScope.mjs'
 
 const dir=process.argv[2]||'seasons'
 const status=process.argv.includes('--status')
@@ -17,8 +18,9 @@ const count=Number(process.env.SHARDS||1), shard=Number(process.env.SHARD||0)
 assert(Number.isInteger(count)&&Number.isInteger(shard)&&shard>=0&&shard<count)
 const cases=JSON.parse(readFileSync(new URL('./nationalCalendars.json',import.meta.url)))
 assert.equal(cases.length,170)
-const selected=cases.filter((_,i)=>i%count===shard)
-assert(selected.length>0)
+const scope=process.argv.find(arg=>arg.startsWith('--scope='))?.slice(8)??'full'
+const selected=selectNationalCases(cases,scope,shard,count)
+console.log('National audit scope',scope,'shard',shard,'of',count,'scenarios',selected.length)
 const temp=join(dir,'.run-'+process.pid)
 if(!status)mkdirSync(temp,{recursive:true})
 let done=0,fixtures=0,teamOnly=0,failed=0
