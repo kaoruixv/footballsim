@@ -2,9 +2,9 @@
 
 ## 1.5.0 global club Elo · 2026-12-27
 
-- Private `codex/150-elo` payload `168abee5` on database `88cf9287`. Integrated V9 `4b20d204` and [global calibration handoff](research/elo150/README.md). All 8,304 cells retained. 494 January and 493 July expansion estimates available by ID, 24,325 staged rows and 29 unresolved club/start keys.
-- PASS database, rebuild, V8 hashes vs 513ad2a2, V9 balance, provisional, fixture, reserves, FIFA integration, receipt, build and public package. 420,000 controlled fixtures with zero closed-pool drift, 11 real Liga 3 returns preserved Elo. Both selective UEFA starts passed July 2030 (190,802 simulated). The subsequent 22 non-UEFA sensitivity adjustments did not enter those UEFA runs. Rechecked global gates and package after adjustment.
-- Provisional only. Resolve dated memberships and identity holds, improve peer evidence and rerun independent historical gates. Three editions, elevated holdout bias and 542 flat prior-only strata. Full release/browser QA pending. No push or deployment.
+- Private `codex/150-elo` payload `f8a79ae8` on database `88cf9287`, V9 `4b20d204`. [Calibration and sources](research/elo150/README.md). 2,884 January and 4,473 July expansion estimates. All 29 rating holds adjudicated without changing admissions or merging identities.
+- PASS rebuild and cutoff guards, all 8,304 approved cells including 63 adjustments, V8 replay hashes vs 513ad2a2, V9, provisional, fixture, reserves, global and FIFA gates, build and public package. Zero closed-pool drift across 420,000 controlled fixtures. Ten exact Liga 3 returns. Both selective starts through July 2030 with 190,829 simulated fixtures. Separate temporary compatibility checks passed domestic 40063231 (including explicit V9) and continental 9966aa2b with FIFA replay.
+- Provisional. Both historical panels beat equal strength (104 and 45 cross-confederation forecasts). Advantage over pooled confederation estimates uncertain and 2025 CWC bias elevated. Prioritise dated feeder evidence in [17,990 staged entries](research/elo150/pending.csv), 428 flat prior-only strata, masked-family, promotion and interval validation. Combined release and browser QA pending. No push or deployment.
 
 ## 1.5.0 private logo catalogue · 2026-12-27
 
