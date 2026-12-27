@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.2 QA runner streamlining · 2026-12-27
+
+- Dedicated `codex/142-qa-streamline` from integrated launcher candidate `7d6f040e`. QA only: 70→68 release gates by removing exact duplicate `5c-public`/`worker` runs already inside `international-browser` (about 28 seconds on prior Mac receipt `browser-saZwIP`). Retain both long-horizon legacy/current policies and all distinct mobile, save and integration coverage.
+- Confirmed original receipt `browser-n0p6xG`: build PASS, seven `listen EPERM 127.0.0.1` browser failures before assertions. Runner now stops on that permission denial, reports unchecked gates and requires them on resume. Receipt and real shell runner regression PASS (`/tmp/fs142-qa-streamline-runner.log`); `git diff --check` PASS. Full host QA still required; use `bash scripts/clubIntegratedBrowserQa.sh` on this clean checkout, then `--verify`. No deployment.
+
 ## 1.4.2 browser QA follow-up — three targeted fixes, 2026-12-27
 
 - Recovered exact integrated candidate `4511f034` from its checksummed bundle against live baseline `17104590`. Previous Chromium 143 receipt: four browser passes (match centre, competition, club UI, combined calendar); three failures (profile travel, launcher, club browser). No full release receipt.

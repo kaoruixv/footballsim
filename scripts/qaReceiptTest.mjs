@@ -30,7 +30,11 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,70);
+  assert.equal(Object.keys(receipt.checks).length,68);
+  const scripts=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts;
+  const international=scripts['test:international:browser'].split(' && ');
+  for(const duplicate of ['test:5c:public','test:worker'])
+    assert.ok(international.includes(scripts[duplicate]),duplicate+' must remain covered by international-browser');
   assert.equal(optionalLegacyPlan.length,11);
   assert.ok(optionalLegacyPlan.every(([name])=>!plan.some(([id])=>id===name)));
   save(file,receipt);

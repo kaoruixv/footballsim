@@ -55,3 +55,6 @@ node scripts/qaPortTest.mjs                             # requires localhost
 ### Optional legacy stress tests
 
 The 11 retired commands are preserved in `optionalLegacyPlan` in `scripts/qaPlan.mjs` for manual targeted stress/debugging. Elo v4/v5 are archive-only; retain archive/export and v6/v7 quick replay, both v8 paths, scoring-save replays across all scoring versions, and current match dynamics. Older standalone scoring parity and long older Elo simulations are not routine release gates. Run their saved commands directly when investigating legacy engine behavior.
+
+### 1.4.2 routine release QA
+The 68-gate plan runs `stage5cPublic.mjs` and `timelineWorkerBrowser.mjs` once inside `international-browser`; use `npm run test:5c:public` or `npm run test:worker` for isolated development checks. The legacy and current long-horizon policy checks are distinct and retained. Localhost permission denial stops the runner with remaining gates unchecked; resume in the Mac terminal on the same clean checkout, without `--fresh`. Never remove the lock file or treat unchecked gates as passed.

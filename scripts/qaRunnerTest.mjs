@@ -104,7 +104,16 @@ try{
   write('scripts/qaPlan.mjs',two.replace("'probe.mjs']","'probe.mjs','changed']"));
   git('commit','-qam','retire gate and change retained test command');
   assert.match(run(),/2\/2 passed · 0 reused/);
-  console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation and deployment guards');
+  write('scripts/qaPlan.mjs',`export const plan=[['build','node','build.mjs'],['blocked','node','blocked.mjs'],['later','node','probe.mjs']];`);
+  write('blocked.mjs',`throw Error('listen EPERM: operation not permitted 127.0.0.1');`);
+  git('add','.');
+  git('commit','-qm','simulate denied localhost');
+  const blocked=run([],1);
+  assert.match(blocked,/Localhost permission denied/);
+  assert.match(blocked,/1\/3 passed.*1 unchecked/);
+  assert.doesNotMatch(blocked,/\[3\/3\] later/);
+  run(['--verify'],1);
+  console.log('PASS worktree locking, interruption, retry, rebuild, policy-only reuse, invalidation, permission stop and deployment guards');
 }finally{
   if(active?.exitCode===null)process.kill(-active.pid,'SIGKILL');
   rmSync(root,{recursive:true,force:true});

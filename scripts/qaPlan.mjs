@@ -62,11 +62,10 @@ export const plan = [
   ["elo-v8-selective-v9", "node", "scripts/clubAdvance.mjs", "half-year-v8", "2030-07-01", "selective", "19"],
   ["combinedCalendarBrowser", "node", "scripts/combinedCalendarBrowser.mjs"],
   ["combined-full", "node", "scripts/combinedCalendarBrowser.mjs", "--full-scope"],
+  // Includes stage5cPublic.mjs and timelineWorkerBrowser.mjs; do not run them twice.
   ["international-browser", "npm", "run", "test:international:browser"],
   ["national-browser", "npm", "run", "test:national:browser"],
   ["timelines-browser", "npm", "run", "test:timelines:browser"],
-  ["5c-public", "npm", "run", "test:5c:public"],
-  ["worker", "npm", "run", "test:worker"],
   ["mobile", "npm", "run", "test:mobile"],
   ["performance", "npm", "run", "test:performance"],
   ["full-save-browser", "node", "scripts/saveBrowser.mjs"],
