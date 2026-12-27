@@ -1,3 +1,4 @@
+import {calendarProgress,type ReportProgress} from '../club/timelineProgress';
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
 import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
 import {day} from './dateMath';
@@ -45,7 +46,7 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
   return next;
 }
 
-function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<Tournament>,historicalCutoff?:string) {
+function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<Tournament>,historicalCutoff?:string,report?: (date:string)=>void) {
   let next=world;
   let floor=from;
   const playedDates=new Map<string,Set<string>>();
@@ -133,12 +134,13 @@ function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<To
     }
     next={...next,ongoingTournaments:waiting};
     floor=played?onDate:day(onDate,1);
+    report?.(floor);
     if(floor>=to)return next;
   }
 }
 
 // The shared date is the first unplayed day. The two engines commit together.
-export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string):CombinedNational {
+export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string,report?:ReportProgress):CombinedNational {
   let calendarYear=state.calendarYear;
   const world=continueTimeline(state.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(state.qualificationDrawPolicy!=='seeded-v1',()=>{
     // The full national interface can leave a tournament selected. Park it
@@ -154,7 +156,8 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
         calendarYear=year;
       }
       const end=year===targetYear?to:(year+1)+'-01-01';
-      next=playBefore(next,cursor,end,expired,historicalCutoff);
+      next=playBefore(next,cursor,end,expired,historicalCutoff,date=>report?.(calendarProgress("Simulating national calendar",from,date,to)));
+      report?.(calendarProgress("Simulating national calendar",from,end,to));
       cursor=end;
     }
     return next;

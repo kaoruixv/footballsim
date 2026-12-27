@@ -1,3 +1,4 @@
+import type {ReportProgress} from './timelineProgress';
 import {advanceCombinedNational, startCombinedNational, nationalFixtureDate,activeNationalFixtures} from '../engine/combinedNational';
 import {day} from '../engine/club/calendar';
 import {validateTimeline} from '../save/validate';
@@ -24,7 +25,7 @@ export function changeNational(t:Timeline,world:TimelineState):Timeline {
   // A historical opening result is immutable in the shared save. It may
   // move between active/parked/archive views, but never be replayed or erased.
   if(cutoff)for(const old of before.values()){
-    if(old.type==='CUSTOM')continue;
+    if(old.type==='CUSTOM'||afterEditions.get(old.id)===old)continue;
     const historical=getAllTournamentMatches(old).filter(m=>m.played&&nationalFixtureDate(old,m)<cutoff);
     if(!historical.length)continue;
     const updated=afterEditions.get(old.id);
@@ -40,6 +41,7 @@ export function changeNational(t:Timeline,world:TimelineState):Timeline {
   for(const old of before.values())if(old.historicalIncomplete)check(after.has(old.id),'Incomplete historical editions must be preserved.');
   for(const e of editions(world)){
     const old=before.get(e.id);
+    if(old===e)continue;
     const previous=new Map(old?getAllTournamentMatches(old).map(m=>[m.id,m]):[]);
     if(old?.historicalIncomplete){
       check(JSON.stringify(e)===JSON.stringify(old),'This historical edition is incomplete; its unknown fixtures cannot be generated.');
@@ -87,25 +89,25 @@ export function playSharedNationalFixture(t:Timeline,competition:string,match:st
 
 export type CombinedAction = Parameters<typeof change>[1] | {type:'nationalFixture';competition:string;match:string} | {type:'beginCombined';date:string;reserve:Club[];realRosters?:import('../engine/club/realRosters').RealRosters};
 
-export function changeCombined(t:Timeline,action:CombinedAction):Timeline {
+export function changeCombined(t:Timeline,action:CombinedAction,report?:ReportProgress):Timeline {
   if(action.type==='beginCombined'){
     const {date,reserve,realRosters}=action;
     check(validDate(date) && date>=t.start && date<=lastCombinedDate && catalogueForDate(date)===t.start,
       'Choose a date supported by the club catalogue.');
     let ready=change(t,{type:'begin',reserve,realRosters,historicalCutoff:date});
-    if(date>t.start)ready=change(ready,{type:'advance',through:day(date,-1)});
+    if(date>t.start)ready=change(ready,{type:'advance',through:day(date,-1)},report);
     const national=startCombinedNational(t.start,date,t.seed);
     validateTimeline(national.world);
     return {...ready,combinedStart:date,national};
   }
   if(action.type==='nationalFixture')return playSharedNationalFixture(t,action.competition,action.match);
   check(t.national,'Shared calendar unavailable.');
-  const next=change(t,action);
+  const next=change(t,action,report);
   if(next.date===t.date)return next;
   check(next.date<=lastCombinedDate,'Shared calendar is complete.');
   // Alpha.6 real-roster saves omitted the natural position policy.
   // Other existing/new saves retain the established national default.
   const options=t.snapshot.simulation?.state.options;
   const naturalOnly=options?.realRosters===undefined||options.naturalPositions===true;
-  return {...next,national:advanceCombinedNational(t.national,t.date,next.date,naturalOnly)};
+  return {...next,national:advanceCombinedNational(t.national,t.date,next.date,naturalOnly,undefined,report)};
 }

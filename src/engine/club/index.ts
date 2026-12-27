@@ -1,3 +1,4 @@
+import {calendarProgress,type ReportProgress} from '../../club/timelineProgress';
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
 import {recycleOberliga} from './oberliga'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
@@ -123,11 +124,15 @@ function checkSettings(packs: Pack[], settings: Settings) {
     (['background', 'detailed'].includes(settings[p.competition]) || settings[p.competition]==='database-only' && (p.tier??0)>1)), 'Settings must cover exactly the selected competitions')
 }
 
-function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>):State {
-  const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>buildEditions(data,play,finish,rating)
+function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],finish?:ReadonlySet<string>,report?:ReportProgress):State {
+  let detailedProgress=false,buildPass=0
+  const build=(data:Inputs,play=playMatch,rating?:RatingAt)=>{
+    const notify=report&&detailedProgress?{report,pass:++buildPass}:undefined
+    return buildEditions(data,play,finish,rating,notify)
+  }
   const run=(builder:typeof build)=>input.options.coaching||input.options.scoringPolicy===currentScoringPolicy?managedProjection(input,previous,builder,!input.options.eloPolicy):builder(input)
   check(input.options.eloPolicy===undefined||['half-year-v1','half-year-v2','half-year-v3','half-year-v4','half-year-v5','half-year-v6','half-year-v7','half-year-v8'].includes(input.options.eloPolicy),'Unsupported club Elo policy')
-  if(!input.options.eloPolicy)return run(build)
+  if(!input.options.eloPolicy){detailedProgress=true;return run(build)}
   // Competitions are projected in dependency order (not date order).
   // Replay against the settlement ledger until every prior period agrees.
   // A split or single advance must converge to the same result from the seed.
@@ -150,10 +155,13 @@ function project(input:Inputs,previous?:State,verify?:State['ratingHistory'],fin
         const partial={...input,date:boundary}
         const builder=ratedBuilder(build,history)
         history=settleRatings(input.options.scoringPolicy===currentScoringPolicy?managedProjection(partial,previous,builder,true,prediction??=new Map()):builder(partial))
+        report?.(calendarProgress("Projecting club calendar",previous.date,boundary,input.date))
         continue
       }
     }
     prediction=undefined
+    detailedProgress=true
+    report?.({label:"Finalising club results"})
     const next=run(ratedBuilder(build,history))
     const settled=settleRatings(next)
     // A settlement on the first unplayed day cannot affect any earlier match.
@@ -187,7 +195,7 @@ function localRoutes(cal:Calendar,prior:Map<string,Edition>,year:number){
   return {routes,scores:{},eps:[]}
 }
 
-function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,rating?:RatingAt): State {
+function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,rating?:RatingAt,progress?:{report:ReportProgress;pass:number}): State {
   // The committed inputs are the replay log. Projecting it again also
   // corrects downstream brackets after edits without trusting cached tables.
   const { start, seed, date, options, settings } = input
@@ -254,7 +262,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
     }
   }
 
-  for (let y = initialWinter; y <= Number(date.slice(0, 4)); y++) {
+  const finalYear=Number(date.slice(0,4)),totalYears=finalYear-initialWinter+1
+  const seasonProgress=(completed:number)=>progress?.report({label:"Rebuilding club seasons (pass "+progress.pass+")",completed,total:totalYears,unit:"seasons"})
+  seasonProgress(0)
+  for (let y = initialWinter; y <= finalYear; y++) {
     const rules = rulesFor(y)
     if(regionalPolicy(options.domesticPolicy)&&start==='2026-01-01'&&y>=2026){
       if(fields.get('GRE.2.b')?.length!==0){
@@ -545,7 +556,9 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       previous = leagues
     }
+    seasonProgress(y-initialWinter+1)
   }
+  if(progress)progress.report({label:"Finalising club competitions"})
   globalCompetitions(cal,packs)
   for(const e of cal.editions)if(settings[e.competition]==='database-only')delete e.table
   for (const e of cal.editions) e.fixtures.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)
@@ -698,7 +711,7 @@ function playCalendarDay(state:State,input:Inputs):State|undefined {
   return leagueUpdate(state,editions,input)
 }
 
-export function apply(state: State, command: Command, settings: Settings = state.settings): State {
+export function apply(state: State, command: Command, settings: Settings = state.settings,report?:ReportProgress): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
   checkPools(state,settings)
@@ -711,7 +724,7 @@ export function apply(state: State, command: Command, settings: Settings = state
     if(!editions.some(e=>competitionProgress(e).ready.length))return state
     // Include blocked editions too. New draws and cross-division playoffs
     // may become playable during this same dependency-ordered projection.
-    return project(input,state,undefined,new Set(editions.map(editionKey)))
+    return project(input,state,undefined,new Set(editions.map(editionKey)),report)
   }
   if (command.type === 'advance') {
     validDate(command.through)
@@ -730,7 +743,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       check(boundary>date && boundary<='9998-12-31','Season boundary unavailable')
       // Use the same dependency-ordered projection as calendar catch-up. Only
       // publish after checking both the outgoing results and incoming fields.
-      const next=apply(state,{type:'advance',through:day(boundary,-1)},settings)
+      const next=apply(state,{type:'advance',through:day(boundary,-1)},settings,report)
       const editions=new Map(next.editions.map(x=>[editionKey(x),x]))
       check(!next.invalidated.length,'Season advancement would invalidate played matches')
       for(const old of state.editions){
@@ -758,7 +771,7 @@ export function apply(state: State, command: Command, settings: Settings = state
     if (command.type === 'rollover') {
       input.date = seasonBoundary(e)
       check(input.date > date, 'Competition cannot progress with the available data')
-      const next = project(input,state)
+      const next = project(input,state,undefined,undefined,report)
       check(current(next, e.competition).season !== e.season &&
         (e.deferred || history(next).some(old => editionKey(old) === editionKey(e))), 'Incomplete edition or missing next field')
       return next
@@ -768,14 +781,14 @@ export function apply(state: State, command: Command, settings: Settings = state
       const linked=state.editions.filter(x=>x.season===e.season && x.competition.startsWith('UEFA.'))
       check(linked.length===3,'Missing linked UEFA competition')
       if(!linked.some(x=>competitionProgress(x).ready.length))return state
-      return project(input,state,undefined,new Set(linked.map(editionKey)))
+      return project(input,state,undefined,new Set(linked.map(editionKey)),report)
     }
     if(command.type==='simulateQualifying'){
       check(e.season===command.season && e.competition.startsWith('UEFA.'),'Stale or invalid UEFA edition')
       const linked=state.editions.filter(x=>x.season===e.season && x.competition.startsWith('UEFA.'))
       check(linked.length===3,'Missing linked UEFA competition')
       if(!linked.some(x=>competitionProgress(x).ready.some(f=>/^(Q[123]|PO)/.test(f.stage))))return state
-      return project(input,state,undefined,new Set(['UEFA/qualifying/'+e.season]))
+      return project(input,state,undefined,new Set(['UEFA/qualifying/'+e.season]),report)
     }
     if(command.type==='simulateRound'||command.type==='simulateCompetition'){
       check(e.season===command.season,'Stale competition season')
@@ -785,12 +798,12 @@ export function apply(state: State, command: Command, settings: Settings = state
         const finish=new Set([editionKey(e)])
         if(options.domesticPolicy==='selective-v9'&&e.competition.startsWith('GRE.2'))
           for(const g of state.editions)if(g.season===e.season&&g.competition.startsWith('GRE.3.'))finish.add(editionKey(g))
-        return project(input,state,undefined,finish)
+        return project(input,state,undefined,finish,report)
       }
       const group=ready.filter(f=>sameRound(f,command.group))
       if(!group.length)return state
       input.played=[...played,...group.map(f=>matchKey(e,f.id))]
-      return playRegular(state,input,e,group)??project(input,state)
+      return playRegular(state,input,e,group)??project(input,state,undefined,undefined,report)
     }
     const f = e.fixtures.find(g => g.id === command.match)
     check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
@@ -829,10 +842,10 @@ export function apply(state: State, command: Command, settings: Settings = state
       check(command.type==='simulate','Expected a match command')
       if(f.score)return state
       input.played = [...played, key]
-      return playRegular(state,input,e,[f])??project(input,state)
+      return playRegular(state,input,e,[f])??project(input,state,undefined,undefined,report)
     }
   }
-  return project(input,state)
+  return project(input,state,undefined,undefined,report)
 }
 
 function checkPools(state:State,settings:Settings) {

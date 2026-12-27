@@ -1,3 +1,4 @@
+import type {TimelineProgress} from './timelineProgress';
 import {applyFixtureUpdate,sessionAction,FixtureSession} from './fixtureSession';
 import {combinedRequest} from './combinedClient';
 import {calendarView,type ClubView} from './calendarView';
@@ -20,6 +21,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   const [timeline,setTimeline]=useState<ClubView>();
   const [nationalSession,setNationalSession]=useState<Timeline>();
   const [error,setError]=useState('');
+  const [progress,setProgress]=useState<TimelineProgress>({label:'Preparing timeline'});
   const [busy,setBusy]=useState(false);
   const [slowJob,setSlowJob]=useState<AbortController>();
   const locked=useRef(false);
@@ -55,6 +57,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
   async function run(task:()=>Promise<ClubView>,showWorkshop?:(source:Timeline)=>void) {
     if (locked.current) return;
     locked.current=true;
+    setProgress({label:'Preparing timeline'});
     setBusy(true);
     setError('');
     try {
@@ -87,7 +90,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     const stop=new AbortController();
     const timer=window.setTimeout(()=>setSlowJob(stop),8000);
     cancelProjection.current=()=>controller.abort();
-    return combinedRequest(job,controller.signal,stop.signal,session,timeline).finally(()=>{
+    return combinedRequest(job,controller.signal,stop.signal,session,nationalSession??timeline,setProgress).finally(()=>{
       clearTimeout(timer);
       setSlowJob(undefined);
       cancelProjection.current=undefined;
@@ -116,6 +119,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       }
       cancelProjection.current=()=>failure('Club simulation was closed.');
       worker.onmessage=({data})=>{
+        if(data.progress){setProgress(data.progress);return;}
         if ('error' in data) failure(data.error);
         else {
           try{
@@ -165,6 +169,8 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     </div>}
     {busy && <div role="status" className="fixed bottom-4 right-4 z-10 rounded-lg bg-raised p-3">
       <span>Updating timeline…</span>
+      <div className="text-xs text-muted mt-1">{progress.label}{progress.date?' · '+progress.date+(progress.target?' / '+progress.target:''):''}{progress.total?' · '+progress.completed+'/'+progress.total+(progress.unit?' '+progress.unit:''):''}</div>
+      {progress.total!==undefined&&progress.total>0&&<progress className="w-full mt-1" aria-label={progress.label} value={progress.completed} max={progress.total}/>}
       {slowJob&&<button className="fm-btn ml-2" onClick={()=>{slowJob.abort();setSlowJob(undefined)}}>Stop and check save</button>}
     </div>}
     {timeline?.snapshot.simulation&&timeline.snapshot.simulation.state.options.realRosters===undefined&&
@@ -209,10 +215,12 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         if(action.type==='begin'){
           const prepared=await prepareSimulation(timeline,db,true);
           const next=await project(prepared.timeline,{type:'begin',reserve:prepared.reserve,realRosters:prepared.realRosters});
+          setProgress({label:"Saving timeline"});
           return commit(next);
         }
         const next=timeline.snapshot.simulation && action.type!=='level' && action.type!=='manage'?await project(timeline,action):
           change(timeline,action);
+        setProgress({label:"Saving timeline"});
         return commit(next);
       })}/>:
       <Selection db={db} saves={saves} busy={busy} open={id=>run(()=>combined?shared({kind:'open',id}):background({id}))} combined={combined}
