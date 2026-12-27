@@ -1,4 +1,9 @@
 # Current project status (short handoff)
+## 1.5.0 regional database follow-up · 2026-12-27
+
+- Verified local payload `e77c5998` on `codex/150-database`. Updated West to e2be9b34, added 1,211 sourced observations and audited 222 association headings. January covers 16,498 clubs (8,448 feeders), July 16,015 (7,906 feeders). All 14 CAF targets have July top-flight evidence. Supplemental evidence is retrospective.
+- PASS all eight regional validators, database validation (868 coverage rows), prior raw ID and seed preservation, byte-identical database and report rebuild. Research only. No engine changes or deployment.
+- See [association audit](research/db150/associations.csv) and [limitations](research/db150/README.md). Prioritize remaining South African provinces, Sudan start-date evidence, provisional DR Congo entries, other partial pools, 16 unresolved name sets and 15 overlapping club/start records before runtime use.
 
 ## 1.5.0 Node 24 Action pins · 2026-12-27
 
