@@ -27,11 +27,11 @@ try{
     const initial=saves.create('Domestic QA',start,packs,settings,seed,'half-year-v1')
     return saves.startSimulation(initial,db,true)
   }
-  const start=process.argv[2]
-  if(process.argv[3]==='club'||process.argv[3]==='combined'){
-    const combined=process.argv[3]==='combined'
+  const [start,mode,through,competition='ENG.1']=process.argv.slice(2).filter(arg=>arg!=='--clone-heap')
+  if(mode==='club'||mode==='combined'){
+    const combined=mode==='combined'
     const targets=['2027-07-01','2030-07-01','2050-07-01']
-    const end=process.argv[4]??targets.at(-1)
+    const end=through??targets.at(-1)
     assert(targets.includes(end),'Expected a July 1 checkpoint in 2027, 2030 or 2050')
     const {createHash}=await import('node:crypto')
     const {schedule}=await server.ssrLoadModule('/src/club/CalendarControls.tsx')
@@ -40,7 +40,7 @@ try{
     const {calendarView}=await server.ssrLoadModule('/src/club/calendarView.ts')
     const {validateTimeline}=await server.ssrLoadModule('/src/save/validate.ts')
     const {reviewNationalHistory}=await server.ssrLoadModule('/src/save/nationalIdentities.ts')
-    const settings={[process.argv[5]??'ENG.1']:'background'}
+    const settings={[competition]:'background'}
     const seed=19
     const begin=performance.now()
     const initial=saves.create('Season bench',start,await db.load(start,settings,undefined,true),settings,seed,'half-year-v8')
@@ -65,7 +65,7 @@ try{
       const row={label,date:current.date,editions:state(current).editions.length}
       measure(row,'validate',validate)
       const view=combined?measure(row,'archive',()=>calendarView(current.national)):undefined
-      const first=measure(row,'schedule',()=>schedule(state(current),view,'ENG.1','all','',1).shown[0])
+      const first=measure(row,'schedule',()=>schedule(state(current),view,competition,'all','',1).shown[0])
       const action={type:'advance',through:first?.date??current.date}
       const job=combined?undefined:projectionJob(current,action)
       const input=measure(row,'request',()=>structuredClone(job?{timeline:job.timeline,action:job.action}:{id:current.id,revision:current.revision,action}))
@@ -107,6 +107,23 @@ try{
       assert.equal(current.date,target)
       report(row)
       sample(target)
+    }
+    // Optional isolated estimate after the final timed checkpoint. Keep each
+    // clone reachable across GC and exclude the SSR loader's existing heap.
+    if(process.argv.includes('--clone-heap')){
+      assert(global.gc,'Use --expose-gc for clone measurements')
+      const copies=[]
+      const live=()=>{global.gc();global.gc();return process.memoryUsage().heapUsed}
+      const cloneMiB=[]
+      let before=live()
+      for(let i=0;i<3;i++){
+        copies.push(structuredClone(current))
+        const after=live()
+        cloneMiB.push(round((after-before)/2**20))
+        before=after
+      }
+      assert(copies.every(t=>t.date===end))
+      report({date:end,cloneMiB})
     }
   }else{
     const t=await open(start,{'UEFA.cl':'background'},19)
