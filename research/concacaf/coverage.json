@@ -1,0 +1,803 @@
+{
+  "base": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
+  "scope": "retrospective, no automatic save activation",
+  "counts": {
+    "clubs": 1101,
+    "reused": 66,
+    "domestic_league_rows": 1590,
+    "cup_rows": 246,
+    "ranked": 146,
+    "with_ground": 630
+  },
+  "gaps": [
+    "Honduras regional feeder rosters",
+    "Costa Rica Segunda B D vacancy",
+    "Dominican 2025-26 U23 unnamed entrant",
+    "Trinidad 2026-27 Tier II and affiliation review",
+    "individual licence and franchise continuity",
+    "historical announcement dates",
+    "partial crest, ground, ranking and domestic cup coverage"
+  ],
+  "fields": {
+    "ab/2026": {
+      "groups": {
+        "": 8
+      },
+      "sources": [
+        16
+      ],
+      "scope": "observed roster"
+    },
+    "bc/2026": {
+      "groups": {
+        "": 8
+      },
+      "sources": [
+        29
+      ],
+      "scope": "observed roster"
+    },
+    "can_champ/2026": {
+      "groups": {
+        "QF": 1,
+        "preliminary": 14
+      },
+      "sources": [
+        82
+      ],
+      "scope": "observed roster"
+    },
+    "caribbean/2026": {
+      "groups": {
+        "A": 5,
+        "B": 5
+      },
+      "sources": [
+        41,
+        77
+      ],
+      "scope": "observed roster"
+    },
+    "central/2026": {
+      "groups": {
+        "A": 5,
+        "B": 5,
+        "C": 5,
+        "D": 5
+      },
+      "sources": [
+        40,
+        89
+      ],
+      "scope": "observed roster"
+    },
+    "cpl/2026": {
+      "groups": {
+        "": 8
+      },
+      "sources": [
+        4
+      ],
+      "scope": "observed roster"
+    },
+    "crc1/2025-26": {
+      "groups": {
+        "": 10
+      },
+      "sources": [
+        17
+      ],
+      "scope": "observed roster"
+    },
+    "crc1/2026-27": {
+      "groups": {
+        "": 10
+      },
+      "sources": [
+        58
+      ],
+      "scope": "observed roster"
+    },
+    "crc2/2026-27": {
+      "groups": {
+        "A": 7,
+        "B": 8
+      },
+      "sources": [
+        68,
+        100,
+        102,
+        115
+      ],
+      "scope": "observed roster"
+    },
+    "crc2/2026C": {
+      "groups": {
+        "A": 8,
+        "B": 8
+      },
+      "sources": [
+        114
+      ],
+      "scope": "observed roster"
+    },
+    "crc3/2026-27": {
+      "groups": {
+        "A": 6,
+        "B": 6,
+        "C": 6,
+        "D": 5,
+        "E": 6
+      },
+      "sources": [
+        47,
+        103,
+        110
+      ],
+      "scope": "29/30 announced places, D vacancy"
+    },
+    "crc3/2026C": {
+      "groups": {
+        "A": 6,
+        "B": 6,
+        "C": 6,
+        "D": 6,
+        "E": 6
+      },
+      "sources": [
+        109
+      ],
+      "scope": "observed roster"
+    },
+    "crc_cup/2025-26": {
+      "groups": {
+        "QF": 4,
+        "early": 16
+      },
+      "sources": [
+        116
+      ],
+      "scope": "announced 2025–26 field"
+    },
+    "dom1/2025-26": {
+      "groups": {
+        "": 10
+      },
+      "sources": [
+        25
+      ],
+      "scope": "observed roster"
+    },
+    "dom1/2026-27": {
+      "groups": {
+        "": 8
+      },
+      "sources": [
+        70
+      ],
+      "scope": "observed roster"
+    },
+    "dom2/2025-26": {
+      "groups": {
+        "A": 9,
+        "B": 8
+      },
+      "sources": [
+        101
+      ],
+      "scope": "17/18 named"
+    },
+    "dom2/2026-27": {
+      "groups": {
+        "": 18
+      },
+      "sources": [
+        69
+      ],
+      "scope": "18 names, zone assignments unresolved"
+    },
+    "gua1/2025-26": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        18
+      ],
+      "scope": "observed roster"
+    },
+    "gua1/2026-27": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        56
+      ],
+      "scope": "observed roster"
+    },
+    "gua2/2026A": {
+      "groups": {
+        "A": 10,
+        "B": 10
+      },
+      "sources": [
+        54,
+        55
+      ],
+      "scope": "observed roster"
+    },
+    "gua2/2026C": {
+      "groups": {
+        "A": 10,
+        "B": 10
+      },
+      "sources": [
+        53
+      ],
+      "scope": "observed roster"
+    },
+    "gua3/2026A": {
+      "groups": {
+        "A": 10,
+        "B": 10,
+        "C": 10,
+        "D": 10
+      },
+      "sources": [
+        51
+      ],
+      "scope": "observed roster"
+    },
+    "gua3/2026C": {
+      "groups": {
+        "A": 10,
+        "B": 10,
+        "C": 10,
+        "D": 10
+      },
+      "sources": [
+        52
+      ],
+      "scope": "observed roster"
+    },
+    "hon1/2025-26": {
+      "groups": {
+        "": 11
+      },
+      "sources": [
+        22
+      ],
+      "scope": "observed roster"
+    },
+    "hon1/2026-27": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        42
+      ],
+      "scope": "observed roster"
+    },
+    "hon2/2026A": {
+      "groups": {
+        "A": 12,
+        "B": 11,
+        "C": 11
+      },
+      "sources": [
+        26,
+        67,
+        95,
+        106,
+        112,
+        113
+      ],
+      "scope": "34 active after registration exclusions"
+    },
+    "hon2/2026C": {
+      "groups": {
+        "A": 6,
+        "B": 6,
+        "C": 5,
+        "D": 6,
+        "E": 6,
+        "F": 6
+      },
+      "sources": [
+        66,
+        72,
+        107,
+        108
+      ],
+      "scope": "observed roster"
+    },
+    "hon3/2025-26": {
+      "groups": {
+        "Centro": 2,
+        "Sur": 1
+      },
+      "sources": [
+        111,
+        71
+      ],
+      "scope": "partial regional finalists only"
+    },
+    "jam1/2025-26": {
+      "groups": {
+        "": 14
+      },
+      "sources": [
+        20
+      ],
+      "scope": "observed roster"
+    },
+    "jam1/2026-27": {
+      "groups": {
+        "": 14
+      },
+      "sources": [
+        32
+      ],
+      "scope": "observed roster"
+    },
+    "jam2/2026": {
+      "groups": {
+        "": 16
+      },
+      "sources": [
+        62
+      ],
+      "scope": "16 names, zones unresolved"
+    },
+    "leagues/2026": {
+      "groups": {
+        "MLS": 18,
+        "MX": 18
+      },
+      "sources": [
+        92,
+        98
+      ],
+      "scope": "observed roster"
+    },
+    "mex_ligamx/2025-26": {
+      "groups": {
+        "": 18
+      },
+      "sources": [
+        5
+      ],
+      "scope": "observed roster"
+    },
+    "mex_ligamx/2026-27": {
+      "groups": {
+        "": 18
+      },
+      "sources": [
+        10
+      ],
+      "scope": "observed roster"
+    },
+    "mls/2026": {
+      "groups": {
+        "East": 15,
+        "West": 15
+      },
+      "sources": [
+        0
+      ],
+      "scope": "observed roster"
+    },
+    "mlsnp/2026": {
+      "groups": {
+        "FR": 7,
+        "NE": 8,
+        "PC": 7,
+        "SE": 8
+      },
+      "sources": [
+        3,
+        127
+      ],
+      "scope": "observed roster"
+    },
+    "mx_a/2025-26": {
+      "groups": {
+        "1": 14,
+        "2": 14,
+        "3": 13
+      },
+      "sources": [
+        7
+      ],
+      "scope": "observed roster"
+    },
+    "mx_a/2026-27": {
+      "groups": {
+        "1": 10,
+        "2": 10
+      },
+      "sources": [
+        48
+      ],
+      "scope": "observed roster"
+    },
+    "mx_b/2025-26": {
+      "groups": {
+        "": 10
+      },
+      "sources": [
+        8
+      ],
+      "scope": "observed roster"
+    },
+    "mx_b/2026-27": {
+      "groups": {
+        "": 10
+      },
+      "sources": [
+        49
+      ],
+      "scope": "observed roster"
+    },
+    "mx_exp/2025-26": {
+      "groups": {
+        "": 15
+      },
+      "sources": [
+        6
+      ],
+      "scope": "observed roster"
+    },
+    "mx_exp/2026-27": {
+      "groups": {
+        "": 16
+      },
+      "sources": [
+        11
+      ],
+      "scope": "observed roster"
+    },
+    "mx_pp/2026-27": {
+      "groups": {
+        "1": 9,
+        "2": 9
+      },
+      "sources": [
+        33
+      ],
+      "scope": "observed roster"
+    },
+    "on1/2026": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        15
+      ],
+      "scope": "observed roster"
+    },
+    "on2/2026": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        15
+      ],
+      "scope": "observed roster"
+    },
+    "on3/2026": {
+      "groups": {
+        "Central": 10,
+        "NE": 8,
+        "SW": 10
+      },
+      "sources": [
+        15
+      ],
+      "scope": "observed roster"
+    },
+    "pan1/2026A": {
+      "groups": {
+        "Este": 6,
+        "Oeste": 6
+      },
+      "sources": [
+        43
+      ],
+      "scope": "observed roster"
+    },
+    "pan1/2026C": {
+      "groups": {
+        "Este": 6,
+        "Oeste": 6
+      },
+      "sources": [
+        24
+      ],
+      "scope": "observed roster"
+    },
+    "pan2/2026A": {
+      "groups": {
+        "Este-N": 6,
+        "Este-S": 6,
+        "Oeste-N": 6,
+        "Oeste-S": 6
+      },
+      "sources": [
+        61
+      ],
+      "scope": "observed roster"
+    },
+    "pan2/2026C": {
+      "groups": {
+        "Este-N": 6,
+        "Este-S": 6,
+        "Oeste-N": 6,
+        "Oeste-S": 6
+      },
+      "sources": [
+        96
+      ],
+      "scope": "observed roster"
+    },
+    "pan3/2026A": {
+      "groups": {
+        "Este": 12,
+        "Oeste": 12
+      },
+      "sources": [
+        59
+      ],
+      "scope": "conferences only"
+    },
+    "pan3/2026C": {
+      "groups": {
+        "Este": 12,
+        "Oeste": 12
+      },
+      "sources": [
+        97
+      ],
+      "scope": "transitional, conferences only"
+    },
+    "pr/2026": {
+      "groups": {
+        "": 6
+      },
+      "sources": [
+        50
+      ],
+      "scope": "observed roster"
+    },
+    "qc/2026": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        35
+      ],
+      "scope": "observed roster"
+    },
+    "qc2/2026": {
+      "groups": {
+        "A": 6,
+        "B": 6
+      },
+      "sources": [
+        35
+      ],
+      "scope": "observed roster"
+    },
+    "qc3/2026": {
+      "groups": {
+        "A-Centre": 6,
+        "A-NW": 6,
+        "B-E": 7,
+        "B-S": 6
+      },
+      "sources": [
+        35
+      ],
+      "scope": "observed roster"
+    },
+    "slv1/2025-26": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        19
+      ],
+      "scope": "observed roster"
+    },
+    "slv1/2026-27": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        31
+      ],
+      "scope": "observed roster"
+    },
+    "slv2/2026C": {
+      "groups": {
+        "A": 7,
+        "B": 7
+      },
+      "sources": [
+        30
+      ],
+      "scope": "observed roster"
+    },
+    "slv3/2025-26": {
+      "groups": {
+        "East-A": 9,
+        "East-B": 8,
+        "West-A": 7,
+        "West-B": 8
+      },
+      "sources": [
+        28,
+        123,
+        124
+      ],
+      "scope": "secondary roster with fixture corroboration"
+    },
+    "slv_asc/2026-27": {
+      "groups": {
+        "Centro Occidente": 12,
+        "Centro Oriente": 12
+      },
+      "sources": [
+        125
+      ],
+      "scope": "observed roster"
+    },
+    "slv_cup/2026": {
+      "groups": {
+        "A": 4,
+        "B": 4,
+        "C": 4,
+        "D": 4,
+        "E": 4,
+        "F": 4
+      },
+      "sources": [
+        117,
+        120
+      ],
+      "scope": "draw field, final phase deferred"
+    },
+    "tdp/2025-26": {
+      "groups": {
+        "1": 12,
+        "10": 12,
+        "11": 11,
+        "12": 15,
+        "13": 14,
+        "14": 15,
+        "15": 14,
+        "16": 16,
+        "17": 12,
+        "2": 16,
+        "3": 15,
+        "4": 11,
+        "5": 15,
+        "6": 16,
+        "7": 14,
+        "8": 16,
+        "9": 16
+      },
+      "sources": [
+        9
+      ],
+      "scope": "observed roster"
+    },
+    "tdp/2026-27": {
+      "groups": {
+        "1": 12,
+        "10": 13,
+        "11": 9,
+        "12": 15,
+        "13": 12,
+        "14": 12,
+        "15": 12,
+        "16": 11,
+        "17": 15,
+        "18": 11,
+        "2": 16,
+        "3": 16,
+        "4": 15,
+        "5": 15,
+        "6": 16,
+        "7": 14,
+        "8": 16,
+        "9": 16
+      },
+      "sources": [
+        14
+      ],
+      "scope": "observed roster"
+    },
+    "tri1/2025-26": {
+      "groups": {
+        "": 12
+      },
+      "sources": [
+        63
+      ],
+      "scope": "observed roster"
+    },
+    "tri1/2026-27": {
+      "groups": {
+        "": 13
+      },
+      "sources": [
+        73,
+        74
+      ],
+      "scope": "observed roster"
+    },
+    "tri2/2025-26": {
+      "groups": {
+        "1": 10,
+        "2": 10
+      },
+      "sources": [
+        64
+      ],
+      "scope": "midseason table, affiliate status unresolved"
+    },
+    "us_open/2026": {
+      "groups": {
+        "": 79
+      },
+      "sources": [
+        81,
+        94,
+        99
+      ],
+      "scope": "79 listed after exclusions, withdrawal history separate"
+    },
+    "usl_1/2026": {
+      "groups": {
+        "": 17
+      },
+      "sources": [
+        2
+      ],
+      "scope": "observed roster"
+    },
+    "usl_c/2026": {
+      "groups": {
+        "East": 13,
+        "West": 12
+      },
+      "sources": [
+        1
+      ],
+      "scope": "observed roster"
+    },
+    "usl_cup/2026": {
+      "groups": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 7,
+        "5": 6,
+        "6": 6,
+        "7": 5
+      },
+      "sources": [
+        93
+      ],
+      "scope": "observed roster"
+    }
+  },
+  "sha256": {
+    "clubs.jsonl": "cf90380b9c49c7f568c4e353fad7bd1a80e064a40616f5e7b136ea7a4b39d0a3",
+    "memberships.jsonl": "45951a9066fa78692f598bd7ebd5e53d7aacb1b73668d990baf18071ae23cc95",
+    "ratings.jsonl": "1a50dd4f2df27d9c229dce62ea3213240f6e01082c789d939fb5e6646f91e5d3",
+    "sources.json": "b61166f1f8c5a1d584541076926488f9607184c52e12655c8de9c6e59dd6b9ce",
+    "competitions.json": "3351905969623fb77bd207c50e30054e9ecc80e22fba480edd78ac1cd9e13b5a"
+  }
+}

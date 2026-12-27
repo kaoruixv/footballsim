@@ -1,0 +1,423 @@
+comp	name	city	state	source
+BOL1	ABB	El Alto		hBOL
+BOL1	Always Ready	El Alto		hBOL
+BOL1	Aurora	Cochabamba		hBOL
+BOL1	Blooming	Santa Cruz de la Sierra		hBOL
+BOL1	Bolívar	La Paz		hBOL
+BOL1	Guabirá	Montero		hBOL
+BOL1	GV San José	Oruro		hBOL
+BOL1	Independiente Petrolero	Sucre		hBOL
+BOL1	Jorge Wilstermann	Cochabamba		hBOL
+BOL1	Nacional Potosí	Potosí		hBOL
+BOL1	Oriente Petrolero	Santa Cruz de la Sierra		hBOL
+BOL1	Real Oruro	Oruro		hBOL
+BOL1	Real Tomayapo	Tarija		hBOL
+BOL1	San Antonio Bulo Bulo	Entre Ríos		hBOL
+BOL1	The Strongest	La Paz		hBOL
+BOL1	Universitario de Vinto	Cochabamba		hBOL
+CHI1	Audax Italiano	Santiago (La Florida)		hCHI
+CHI1	Cobresal	El Salvador		hCHI
+CHI1	Colo-Colo	Santiago (Macul)		hCHI
+CHI1	Coquimbo Unido	Coquimbo		hCHI
+CHI1	Deportes Iquique	Iquique		hCHI
+CHI1	Deportes La Serena	La Serena		hCHI
+CHI1	Deportes Limache	Limache		hCHI
+CHI1	Everton	Viña del Mar		hCHI
+CHI1	Huachipato	Talcahuano		hCHI
+CHI1	Ñublense	Chillán		hCHI
+CHI1	O'Higgins	Rancagua		hCHI
+CHI1	Palestino	Santiago (La Cisterna)		hCHI
+CHI1	Unión Española	Santiago (Independencia)		hCHI
+CHI1	Unión La Calera	La Calera		hCHI
+CHI1	Universidad Católica	Santiago (Las Condes)		hCHI
+CHI1	Universidad de Chile	Santiago (Ñuñoa)		hCHI
+COL1	Águilas Doradas	Rionegro		hCOL
+COL1	Alianza	Valledupar		hCOL
+COL1	América de Cali	Cali		hCOL
+COL1	Atlético Bucaramanga	Bucaramanga		hCOL
+COL1	Atlético Nacional	Medellín		hCOL
+COL1	Boyacá Chicó	Tunja		hCOL
+COL1	Deportes Tolima	Ibagué		hCOL
+COL1	Deportivo Cali	Palmira		hCOL
+COL1	Deportivo Pasto	Pasto		hCOL
+COL1	Deportivo Pereira	Pereira		hCOL
+COL1	Envigado	Envigado		hCOL
+COL1	Fortaleza	Bogotá		hCOL
+COL1	Independiente Medellín	Medellín		hCOL
+COL1	Junior	Barranquilla		hCOL
+COL1	La Equidad	Bogotá		hCOL
+COL1	Llaneros	Villavicencio		hCOL
+COL1	Millonarios	Bogotá		hCOL
+COL1	Once Caldas	Manizales		hCOL
+COL1	Santa Fe	Bogotá		hCOL
+COL1	Unión Magdalena	Santa Marta		hCOL
+ECU1	Aucas	Quito		hECU
+ECU1	Barcelona	Guayaquil		hECU
+ECU1	Delfín	Manta		hECU
+ECU1	Deportivo Cuenca	Cuenca		hECU
+ECU1	El Nacional	Quito		hECU
+ECU1	Emelec	Guayaquil		hECU
+ECU1	Independiente del Valle	Quito		hECU
+ECU1	LDU Quito	Quito		hECU
+ECU1	Libertad	Loja		hECU
+ECU1	Macará	Ambato		hECU
+ECU1	Manta	Manta		hECU
+ECU1	Mushuc Runa	Ambato		hECU
+ECU1	Orense	Machala		hECU
+ECU1	Técnico Universitario	Ambato		hECU
+ECU1	Universidad Católica	Quito		hECU
+ECU1	Vinotinto Ecuador	Quito		hECU
+PAR1	2 de Mayo	Pedro Juan Caballero		hPAR
+PAR1	Cerro Porteño	Asunción		hPAR
+PAR1	General Caballero (JLM)	Juan León Mallorquín		hPAR
+PAR1	Guaraní	Asunción		hPAR
+PAR1	Libertad	Asunción		hPAR
+PAR1	Nacional	Asunción		hPAR
+PAR1	Olimpia	Asunción		hPAR
+PAR1	Recoleta	Asunción		hPAR
+PAR1	Sportivo Ameliano	Villeta		hPAR
+PAR1	Sportivo Luqueño	Itauguá		hPAR
+PAR1	Sportivo Trinidense	Asunción		hPAR
+PAR1	Tembetary	Villa Elisa		hPAR
+PER1	ADT	Tarma		hPER
+PER1	Alianza Atlético	Sullana		hPER
+PER1	Alianza Lima	Lima		hPER
+PER1	Alianza Universidad	Huánuco		hPER
+PER1	Atlético Grau	Sullana		hPER
+PER1	Ayacucho	Ayacucho		hPER
+PER1	Binacional	Juliaca		hPER
+PER1	Cienciano	Cusco		hPER
+PER1	Comerciantes Unidos	Cutervo		hPER
+PER1	Cusco	Cusco		hPER
+PER1	Deportivo Garcilaso	Cusco		hPER
+PER1	Juan Pablo II College	Chongoyape		hPER
+PER1	Los Chankas	Andahuaylas		hPER
+PER1	Melgar	Arequipa		hPER
+PER1	Sport Boys	Callao		hPER
+PER1	Sport Huancayo	Huancayo		hPER
+PER1	Sporting Cristal	Lima		hPER
+PER1	Universitario	Lima		hPER
+PER1	UTC	Cajabamba		hPER
+URU1	Boston River	Florida		hURU
+URU1	Cerro	Montevideo		hURU
+URU1	Cerro Largo	Melo		hURU
+URU1	Danubio	Montevideo		hURU
+URU1	Defensor Sporting	Montevideo		hURU
+URU1	Juventud	Las Piedras		hURU
+URU1	Liverpool	Montevideo		hURU
+URU1	Miramar Misiones	Montevideo		hURU
+URU1	Montevideo City Torque	Montevideo		hURU
+URU1	Montevideo Wanderers	Montevideo		hURU
+URU1	Nacional	Montevideo		hURU
+URU1	Peñarol	Montevideo		hURU
+URU1	Plaza Colonia	Colonia		hURU
+URU1	Progreso	Montevideo		hURU
+URU1	Racing	Montevideo		hURU
+URU1	River Plate	Montevideo		hURU
+VEN1	Academia Puerto Cabello	Puerto Cabello		hVEN
+VEN1	Anzoátegui	Puerto La Cruz		hVEN
+VEN1	Carabobo	Valencia		hVEN
+VEN1	Caracas	Caracas		hVEN
+VEN1	Deportivo La Guaira	Caracas		hVEN
+VEN1	Deportivo Táchira	San Cristóbal		hVEN
+VEN1	Estudiantes de Mérida	Mérida		hVEN
+VEN1	Metropolitanos	Caracas		hVEN
+VEN1	Monagas	Maturín		hVEN
+VEN1	Portuguesa	Acarigua		hVEN
+VEN1	Rayo Zuliano	Maracaibo		hVEN
+VEN1	Universidad Central	Caracas		hVEN
+VEN1	Yaracuyanos	San Felipe		hVEN
+VEN1	Zamora	Barinas		hVEN
+BRA2	Amazonas	Manaus	AM	hBRA
+BRA2	América Mineiro	Belo Horizonte	MG	hBRA
+BRA2	Athletic	São João del-Rei	MG	hBRA
+BRA2	Athletico Paranaense	Curitiba	PR	hBRA
+BRA2	Atlético Goianiense	Goiânia	GO	hBRA
+BRA2	Avaí	Florianópolis	SC	hBRA
+BRA2	Botafogo-SP	Ribeirão Preto	SP	hBRA
+BRA2	Chapecoense	Chapecó	SC	hBRA
+BRA2	Coritiba	Curitiba	PR	hBRA
+BRA2	CRB	Maceió	AL	hBRA
+BRA2	Criciúma	Criciúma	SC	hBRA
+BRA2	Cuiabá	Cuiabá	MT	hBRA
+BRA2	Ferroviária	Araraquara	SP	hBRA
+BRA2	Goiás	Goiânia	GO	hBRA
+BRA2	Novorizontino	Novo Horizonte	SP	hBRA
+BRA2	Operário Ferroviário	Ponta Grossa	PR	hBRA
+BRA2	Paysandu	Belém	PA	hBRA
+BRA2	Remo		PA	hBRA
+BRA2	Vila Nova	Goiânia	GO	hBRA
+BRA2	Volta Redonda	Volta Redonda	RJ	hBRA
+ARG2	Agropecuario Argentino	Carlos Casares		hARG
+ARG2	All Boys	Buenos Aires		hARG
+ARG2	Almagro	José Ingenieros		hARG
+ARG2	Almirante Brown	Isidro Casanova		hARG
+ARG2	Alvarado	Mar del Plata		hARG
+ARG2	Arsenal	Sarandí		hARG
+ARG2	Atlanta	Buenos Aires		hARG
+ARG2	Central Norte	Salta		hARG
+ARG2	Chacarita Juniors	Villa Maipú		hARG
+ARG2	Chaco For Ever	Resistencia		hARG
+ARG2	Colegiales	Florida Oeste		hARG
+ARG2	Colón	Santa Fe		hARG
+ARG2	Defensores de Belgrano	Buenos Aires		hARG
+ARG2	Defensores Unidos	Zárate		hARG
+ARG2	Deportivo Madryn	Puerto Madryn		hARG
+ARG2	Deportivo Maipú	Maipú		hARG
+ARG2	Deportivo Morón	Morón		hARG
+ARG2	Estudiantes	Caseros		hARG
+ARG2	Estudiantes	Río Cuarto		hARG
+ARG2	Ferro Carril Oeste	Buenos Aires		hARG
+ARG2	Gimnasia y Esgrima	Jujuy		hARG
+ARG2	Gimnasia y Esgrima	Mendoza		hARG
+ARG2	Gimnasia y Tiro	Salta		hARG
+ARG2	Güemes	Santiago del Estero		hARG
+ARG2	Los Andes	Lomas de Zamora		hARG
+ARG2	Mitre	Santiago del Estero		hARG
+ARG2	Nueva Chicago	Buenos Aires		hARG
+ARG2	Patronato	Paraná		hARG
+ARG2	Quilmes	Quilmes		hARG
+ARG2	Racing	Córdoba		hARG
+ARG2	San Martín	Tucumán		hARG
+ARG2	San Miguel	Los Polvorines		hARG
+ARG2	San Telmo	Dock Sud		hARG
+ARG2	Talleres	Remedios de Escalada		hARG
+ARG2	Temperley	Temperley		hARG
+ARG2	Tristán Suárez	Tristán Suárez		hARG
+CHI2	Cobreloa	Calama		hCHI2
+CHI2	Curicó Unido	Curicó		hCHI2
+CHI2	Deportes Antofagasta	Antofagasta		hCHI2
+CHI2	Deportes Concepción	Concepción		hCHI2
+CHI2	Deportes Copiapó	Copiapó		hCHI2
+CHI2	Deportes Recoleta	Santiago (Recoleta)		hCHI2
+CHI2	Deportes Santa Cruz	Santa Cruz		hCHI2
+CHI2	Deportes Temuco	Temuco		hCHI2
+CHI2	Magallanes	Santiago (San Bernardo)		hCHI2
+CHI2	Rangers	Talca		hCHI2
+CHI2	San Luis	Quillota		hCHI2
+CHI2	San Marcos de Arica	Arica		hCHI2
+CHI2	Santiago Morning	Santiago (La Pintana)		hCHI2
+CHI2	Santiago Wanderers	Valparaíso		hCHI2
+CHI2	Unión San Felipe	San Felipe		hCHI2
+CHI2	Universidad de Concepción	Concepción		hCHI2
+COL2	Jaguares			hCOL2
+COL2	Patriotas			hCOL2
+COL2	Internacional F. C.			hCOL2
+COL2	Cúcuta Deportivo			hCOL2
+COL2	Real Cundinamarca			hCOL2
+COL2	Atlético Huila			hCOL2
+COL2	Real Cartagena			hCOL2
+COL2	Tigres F. C.			hCOL2
+COL2	Itagüí Leones			hCOL2
+COL2	Real Santander			hCOL2
+COL2	Orsomarso			hCOL2
+COL2	Deportes Quindío			hCOL2
+COL2	Bogotá F. C.			hCOL2
+COL2	Atlético F. C.			hCOL2
+COL2	Barranquilla F. C.			hCOL2
+COL2	Boca Juniors de Cali			hCOL2
+URU2	Albion	Montevideo		hURU2
+URU2	Artigas	Montevideo		hURU2
+URU2	Atenas	San Carlos		hURU2
+URU2	Central Español	Montevideo		hURU2
+URU2	Cerrito	Montevideo		hURU2
+URU2	Colón	Montevideo		hURU2
+URU2	Deportivo Maldonado	Maldonado		hURU2
+URU2	Fénix	Montevideo		hURU2
+URU2	La Luz	Montevideo		hURU2
+URU2	Oriental	La Paz		hURU2
+URU2	Rampla Juniors	Montevideo		hURU2
+URU2	Rentistas	Montevideo		hURU2
+URU2	Tacuarembó	Tacuarembó		hURU2
+URU2	Uruguay Montevideo	Montevideo		hURU2
+ECU2	Leones			hECU2
+ECU2	Guayaquil City			hECU2
+ECU2	Gualaceo			hECU2
+ECU2	9 de Octubre			hECU2
+ECU2	Independiente Juniors			hECU2
+ECU2	San Antonio			hECU2
+ECU2	Atlético Vinotinto			hECU2
+ECU2	22 de Julio			hECU2
+ECU2	Vargas Torres			hECU2
+ECU2	Cumbayá			hECU2
+ECU2	Imbabura			hECU2
+ECU2	Chacaritas			hECU2
+PAR2	12 de Junio	Villa Hayes		hPAR2
+PAR2	Sol de América	Villa Elisa		hPAR2
+PAR2	Deportivo Capiatá	Capiatá		hPAR2
+PAR2	River Plate	Asunción		hPAR2
+PAR2	Deportivo Santaní	San Estanislao		hPAR2
+PAR2	Fernando de la Mora	Asunción		hPAR2
+PAR2	Sportivo Carapeguá	Carapeguá		hPAR2
+PAR2	Resistencia	Asunción		hPAR2
+PAR2	Independiente F.B.C.	Asunción		hPAR2
+PAR2	Rubio Ñu	Asunción		hPAR2
+PAR2	Guaireña FC	Villarrica		hPAR2
+PAR2	Pastoreo FC	Juan Manuel Frutos		hPAR2
+PAR2	Tacuary	Asunción		hPAR2
+PAR2	Sportivo San Lorenzo	San Lorenzo		hPAR2
+PAR2	Encarnación FC	Encarnación		hPAR2
+PAR2	Guaraní (Fram)	Fram		hPAR2
+PER2	Academia Cantolao	Callao		hPER2
+PER2	ADA Jaén	Jaén		hPER2
+PER2	Bentín Tacna Heroica	Tacna		hPER2
+PER2	Cajamarca	Cajamarca		hPER2
+PER2	Carlos A. Mannucci	Trujillo		hPER2
+PER2	Comerciantes	Iquitos		hPER2
+PER2	Deportivo Coopsol	Chancay		hPER2
+PER2	Deportivo Llacuabamba	Huamachuco		hPER2
+PER2	Deportivo Moquegua	Moquegua		hPER2
+PER2	Pirata	Chongoyape		hPER2
+PER2	San Marcos	Huaraz		hPER2
+PER2	Santos	Nazca		hPER2
+PER2	Unión Comercio	Tarapoto		hPER2
+PER2	Universidad César Vallejo	Trujillo		hPER2
+PER2	Universidad San Martín	Lima		hPER2
+VEN2	Academia Puerto Cabello "B"	Puerto Cabello		hVEN2
+VEN2	Atlético El Vigía	El Vigía		hVEN2
+VEN2	Barquisimeto	Barquisimeto		hVEN2
+VEN2	Héroes de Falcón	Coro		hVEN2
+VEN2	Real Frontera	San Cristóbal		hVEN2
+VEN2	Titanes	Guanare		hVEN2
+VEN2	Trujillanos	Valera		hVEN2
+VEN2	Ureña	Ureña		hVEN2
+VEN2	Angostura	Ciudad Bolívar		hVEN2
+VEN2	Aragua	Maracay		hVEN2
+VEN2	Bolívar	Ciudad Guayana		hVEN2
+VEN2	Deportivo Miranda	Los Teques		hVEN2
+VEN2	Dynamo Puerto	Puerto La Cruz		hVEN2
+VEN2	Marítimo de La Guaira	La Guaira		hVEN2
+VEN2	Mineros de Guayana	Ciudad Guayana		hVEN2
+VEN2	Monagas "B"	Maturín		hVEN2
+BRA3	ABC	Natal	RN	hBRA3
+BRA3	Anápolis	Anápolis	GO	hBRA3
+BRA3	Botafogo-PB	João Pessoa	PB	hBRA3
+BRA3	Brusque	Brusque	SC	hBRA3
+BRA3	Caxias	Caxias do Sul	RS	hBRA3
+BRA3	Confiança	Aracaju	SE	hBRA3
+BRA3	CSA	Maceió	AL	hBRA3
+BRA3	Figueirense	Florianópolis	SC	hBRA3
+BRA3	Floresta	Fortaleza	CE	hBRA3
+BRA3	Guarani	Campinas	SP	hBRA3
+BRA3	Itabaiana	Itabaiana	SE	hBRA3
+BRA3	Ituano	Itu	SP	hBRA3
+BRA3	Londrina	Londrina	PR	hBRA3
+BRA3	Maringá	Maringá	PR	hBRA3
+BRA3	Náutico	Recife	PE	hBRA3
+BRA3	Ponte Preta	Campinas	SP	hBRA3
+BRA3	Retrô	Camaragibe	PE	hBRA3
+BRA3	São Bernardo	São Bernardo do Campo	SP	hBRA3
+BRA3	Tombense	Tombos	MG	hBRA3
+BRA3	Ypiranga	Erechim	RS	hBRA3
+BRA4	Independência	Rio Branco	AC	hBRA4
+BRA4	Humaitá	Porto Acre	AC	hBRA4
+BRA4	ASA	Arapiraca	AL	hBRA4
+BRA4	Penedense	Penedo	AL	hBRA4
+BRA4	Trem	Macapá	AP	hBRA4
+BRA4	Manaus	Manaus	AM	hBRA4
+BRA4	Manauara	Manaus	AM	hBRA4
+BRA4	Barcelona de Ilhéus	Ilhéus	BA	hBRA4
+BRA4	Jequié	Jequié	BA	hBRA4
+BRA4	Juazeirense	Juazeiro	BA	hBRA4
+BRA4	Maracanã	Maracanaú	CE	hBRA4
+BRA4	Iguatu	Iguatu	CE	hBRA4
+BRA4	Horizonte	Horizonte	CE	hBRA4
+BRA4	Ferroviário	Fortaleza	CE	hBRA4
+BRA4	Rio Branco	Vitória	ES	hBRA4
+BRA4	Porto Vitória	Vitória	ES	hBRA4
+BRA4	Ceilândia	Ceilândia	DF	hBRA4
+BRA4	Capital	Paranoá	DF	hBRA4
+BRA4	Goiânia	Goiânia	GO	hBRA4
+BRA4	Goiatuba	Goiatuba	GO	hBRA4
+BRA4	Goianésia	Goianésia	GO	hBRA4
+BRA4	Aparecidense	Aparecida de Goiânia	GO	hBRA4
+BRA4	Maranhão	São Luís	MA	hBRA4
+BRA4	Imperatriz	Imperatriz	MA	hBRA4
+BRA4	Sampaio Corrêa	São Luís	MA	hBRA4
+BRA4	Luverdense	Lucas do Rio Verde	MT	hBRA4
+BRA4	Mixto	Cuiabá	MT	hBRA4
+BRA4	Operário	Campo Grande	MS	hBRA4
+BRA4	Pouso Alegre	Pouso Alegre	MG	hBRA4
+BRA4	Itabirito	Itabirito	MG	hBRA4
+BRA4	Uberlândia	Uberlândia	MG	hBRA4
+BRA4	Tuna Luso	Belém	PA	hBRA4
+BRA4	Águia de Marabá	Marabá	PA	hBRA4
+BRA4	Sousa	Sousa	PB	hBRA4
+BRA4	Treze	Campina Grande	PB	hBRA4
+BRA4	FC Cascavel	Cascavel	PR	hBRA4
+BRA4	Azuriz	Marmeleiro	PR	hBRA4
+BRA4	Cianorte	Cianorte	PR	hBRA4
+BRA4	Santa Cruz	Recife	PE	hBRA4
+BRA4	Central	Caruaru	PE	hBRA4
+BRA4	Altos	Altos	PI	hBRA4
+BRA4	Parnahyba	Parnaíba	PI	hBRA4
+BRA4	Nova Iguaçu	Nova Iguaçu	RJ	hBRA4
+BRA4	Boavista	Saquarema	RJ	hBRA4
+BRA4	Maricá	Maricá	RJ	hBRA4
+BRA4	América de Natal	Natal	RN	hBRA4
+BRA4	Santa Cruz de Natal	Natal	RN	hBRA4
+BRA4	Guarany de Bagé	Bagé	RS	hBRA4
+BRA4	Brasil de Pelotas	Pelotas	RS	hBRA4
+BRA4	São Luiz	Ijuí	RS	hBRA4
+BRA4	São José	Porto Alegre	RS	hBRA4
+BRA4	Porto Velho	Porto Velho	RO	hBRA4
+BRA4	GAS	Boa Vista	RR	hBRA4
+BRA4	Barra	Balneário Camboriú	SC	hBRA4
+BRA4	Marcílio Dias	Itajaí	SC	hBRA4
+BRA4	Joinville	Joinville	SC	hBRA4
+BRA4	Inter de Limeira	Limeira	SP	hBRA4
+BRA4	Portuguesa	São Paulo	SP	hBRA4
+BRA4	Água Santa	Diadema	SP	hBRA4
+BRA4	Monte Azul	Monte Azul Paulista	SP	hBRA4
+BRA4	Sergipe	Aracaju	SE	hBRA4
+BRA4	Lagarto	Lagarto	SE	hBRA4
+BRA4	União	Araguaína	TO	hBRA4
+BRA4	Tocantinópolis	Tocantinópolis	TO	hBRA4
+ARG3m	Acassuso	Boulogne		hARG3m
+ARG3m	Argentino de Merlo	Merlo		hARG3m
+ARG3m	Argentino de Quilmes	Quilmes		hARG3m
+ARG3m	Brown	Adrogué		hARG3m
+ARG3m	Comunicaciones	Buenos Aires		hARG3m
+ARG3m	Deportivo Armenio	Ingeniero Maschwitz		hARG3m
+ARG3m	Deportivo Laferrere	Laferrere		hARG3m
+ARG3m	Deportivo Merlo	Parque San Martín		hARG3m
+ARG3m	Dock Sud	Dock Sud		hARG3m
+ARG3m	Excursionistas	Buenos Aires		hARG3m
+ARG3m	Fénix	Buenos Aires		hARG3m
+ARG3m	Ferrocarril Midland	Libertad		hARG3m
+ARG3m	Flandria	Jáuregui		hARG3m
+ARG3m	Liniers	San Justo		hARG3m
+ARG3m	Real Pilar	Pilar		hARG3m
+ARG3m	Sacachispas	Buenos Aires		hARG3m
+ARG3m	San Martín	Burzaco		hARG3m
+ARG3m	Sportivo Italiano	Ciudad Evita		hARG3m
+ARG3m	UAI Urquiza	Villa Lynch		hARG3m
+ARG3m	Villa Dálmine	Campana		hARG3m
+ARG3m	Villa San Carlos	Berisso		hARG3m
+ARG4m	Argentino	Rosario		hARG4m
+ARG4m	Atlas	General Rodríguez		hARG4m
+ARG4m	Berazategui	Berazategui		hARG4m
+ARG4m	Cañuelas	Cañuelas		hARG4m
+ARG4m	Central Ballester	José León Suárez		hARG4m
+ARG4m	Central Córdoba	Rosario		hARG4m
+ARG4m	Centro Español	Villa Sarmiento		hARG4m
+ARG4m	Claypole	Claypole		hARG4m
+ARG4m	Defensores de Cambaceres	Ensenada		hARG4m
+ARG4m	Deportivo Camioneros	9 de Abril		hARG4m
+ARG4m	Deportivo Español	Buenos Aires		hARG4m
+ARG4m	Deportivo Paraguayo	Gonzalez Catán		hARG4m
+ARG4m	El Porvenir	Gerli		hARG4m
+ARG4m	Estrella del Sur	Alejandro Korn		hARG4m
+ARG4m	General Lamadrid	Buenos Aires		hARG4m
+ARG4m	Ituzaingó	Ituzaingó		hARG4m
+ARG4m	Justo José de Urquiza	Loma Hermosa		hARG4m
+ARG4m	Juventud Unida	San Miguel		hARG4m
+ARG4m	Leandro N. Alem	General Rodríguez		hARG4m
+ARG4m	Lugano	Tapiales		hARG4m
+ARG4m	Luján	Luján		hARG4m
+ARG4m	Mercedes	Mercedes		hARG4m
+ARG4m	Muñiz	Muñiz		hARG4m
+ARG4m	Puerto Nuevo	Campana		hARG4m
+ARG4m	Sportivo Barracas	Buenos Aires		hARG4m
+ARG4m	Victoriano Arenas	Valentín Alsina		hARG4m
+ARG4m	Yupanqui	Ciudad Evita		hARG4m

@@ -1,0 +1,89 @@
+{
+  "EGY": {
+    "levels":["Premier League","Second Division A","Second Division B"],
+    "cups":["Egypt Cup","League Cup"],
+    "path":"Regular 21 split 7/14. Four down, three up from A. A bottom two down. Six B group winners pair by region in two-legged ties for three places.",
+    "sources":["EGY","play","cc27"]
+  },
+  "ALG": {
+    "levels":["Ligue 1","Ligue 2","Inter-Régions"],
+    "cups":["Coupe d’Algérie"],
+    "path":"Three down. Centre-East and Centre-West winners up. Second and third contest semis and a final for the third berth (CR Témouchent). Five regional feeder winners and one South-West playoff winner (JRB Taghit). US Souf withdrew.",
+    "sources":["ALG","cc27"]
+  },
+  "MAR": {
+    "levels":["Botola Pro","Botola 2","Amateur National"],
+    "cups":["Coupe du Trône"],
+    "path":"Two up and two down at each boundary plus playoffs involving 13/14 and lower 3/4. Feeder standings are secondary and unratified. Keep playoff participants separate from confirmed promotions.",
+    "sources":["MAR","ma","CC"]
+  },
+  "TUN": {
+    "levels":["Ligue Professionnelle 1","Ligue Professionnelle 2","Ligue Amateur Niveau 1"],
+    "cups":["Coupe de Tunisie"],
+    "path":"Three down. Both pool winners and one playoff winner from positions 2–3 up (CS Hammam-Lif). Bottom two of each second-tier pool down. Four 14-club feeder pools reconstructed from rounds, without inferred final positions.",
+    "sources":["TUN","tn","tun1","tut","t3"]
+  },
+  "RSA": {
+    "levels":["Premiership","National First Division","ABC Motsepe League"],
+    "cups":["Nedbank Cup","MTN 8","Carling Knockout"],
+    "path":"First Division champion up. Premiership 15th plays second and third in a three-team pool (Milford promoted). Bottom two First Division clubs down. Nine provincial winners reach national playoffs, both finalists up (Hope and North West University).",
+    "exceptions":"Siwelele, Leicesterford City and Lerumo Lions acquired licences from SuperSport United, JDR Stars and Pretoria Callies respectively. Do not merge the predecessor histories. Ditlou assigned only to Limpopo. North West Lerumo and KZN Ditlou require review.",
+    "sources":["RSA","dit"]
+  },
+  "NGA": {
+    "levels":["NPFL","Nigeria National League"],
+    "cups":["Federation Cup"],
+    "path":"Four down, one winner from each of four conferences up. Dakkada withdrew and Sporting Supreme were expelled.",
+    "sources":["NGA"]
+  },
+  "GHA": {
+    "levels":["Premier League","Division One League"],
+    "cups":["FA Cup","Super Cup"],
+    "path":"Three down. Zone 1 pool winners play off (Debibi United won), Zones 2 and 3 promote winners.",
+    "sources":["GHA"]
+  },
+  "COD": {
+    "levels":["Linafoot","Ligue 2"],
+    "cups":["Coupe du Congo"],
+    "path":"Two first-stage groups then championship round. Exclusions are separate from relegation. Both Renaissance sides are distinct. Centre-Sud winner declined promotion, AS Butras advanced. Etoile du Congo won the East tie.",
+    "gap":"Only interim Centre-Sud B, East, East B and West A tables. Other pools and final determinations unavailable. Repeated The Eagles and possible Brésil withdrawal held. No automatic allocation.",
+    "sources":["COD","CC","cc27"]
+  },
+  "TAN": {
+    "levels":["Mainland Premier League","Championship League"],
+    "cups":["Federation Cup","Community Shield"],
+    "path":"Two direct each way. Lower playoff winner Polisi Tanzania beat upper playoff loser Tanzania Prisons. Zanzibar is separate for CAF entry.",
+    "sources":["TAN","CL","CC"]
+  },
+  "ANG": {
+    "levels":["Girabola","Campeonato Nacional da Segunda Divisão"],
+    "cups":["Taça de Angola","Supertaça"],
+    "path":"Three down. Both group winners and winner of runners-up playoff (FC Luanda) promoted.",
+    "sources":["ANG"]
+  },
+  "SDN": {
+    "levels":["Premier League","National promotion qualifying competition"],
+    "cups":[],
+    "path":"Four groups of six, top two to Elite. Al-Hilal and Al-Merreikh used reserves first and seniors in Elite. Do not count Elite as additional places.",
+    "gap":"December 2026 penultimate qualifying draw only, four groups of seven. Earlier regional rounds, final promotion decisions and domestic cup status unresolved. No 2026 start eligibility inferred.",
+    "sources":["SDN","sud"]
+  },
+  "ZAM": {
+    "levels":["Super League","National Division One"],
+    "cups":["ABSA Cup","Charity Shield"],
+    "path":"Two down and four up in this edition. Mpulungu Harbour excluded. Locus acquired the Solwezi Academy place.",
+    "sources":["ZAM"]
+  },
+  "SEN": {
+    "levels":["Ligue 1","Ligue 2"],
+    "cups":["Coupe du Sénégal","Coupe de la Ligue"],
+    "path":"Two up, two down. Teranga SC is the renamed Etoile Lusitana.",
+    "sources":["SEN"]
+  },
+  "CIV": {
+    "levels":["Ligue 1","Ligue 2"],
+    "cups":["Coupe nationale"],
+    "path":"Two down. Both pool winners promoted before their title match. Yakro became Yamoussoukro.",
+    "sources":["CIV"]
+  }
+}

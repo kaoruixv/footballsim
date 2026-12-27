@@ -1,0 +1,107 @@
+{
+ "KSA": {
+  "Al-Ahly": "Al Ahli Saudi FC",
+  "Al-Ittifaq": "Al Ettifaq FC",
+  "Al-Fat'h": "Al Fateh",
+  "Faiha'a": "Al Fayha",
+  "Al-Hazm": "Al Hazem",
+  "Al-Hilal": "Al Hilal SFC",
+  "Al-Ittihad": "Al Ittihad Club",
+  "Al-Khaleej": "Al Khaleej",
+  "Al-Khlood": "Al Kholood",
+  "Al-Najma": "Al Najma",
+  "Al-Nasr": "Al Nassr FC",
+  "Ukhdood": "Al Okhdood",
+  "Al-Qadisiya": "Al Qadsiah FC",
+  "Al-Riyadh SC": "Al Riyadh",
+  "Al-Shabab": "Al Shabab FC",
+  "Al-Taawun": "Al Taawoun FC",
+  "Dhamk": "Damac FC"
+ },
+ "IRN": {
+  "Qeshm Island CSC": "Shenavar-Sazi Qeshm",
+  "Esteghlal (Tehran)": "Esteghlal FC",
+  "Sepahan (Isfahan)": "Sepahan SC",
+  "Teraktor-Sazi (Tabriz)": "Tractor FC"
+ },
+ "IRQ": {
+  "Al-Quwa Al-Jawiya (Baghdad)": "Air Force SC",
+  "Al-Shurta (Baghdad)": "Al Shorta",
+  "Al-Zawra'a (Baghdad)": "Al Zawraa SC"
+ },
+ "UAE": {
+  "Al-Ain": "Al Ain FC",
+  "Al-Wahda": "Al Wahda FC",
+  "Al-Wasl": "Al Wasl FC",
+  "Shabab Al-Ahli Dubai": "Shabab Al Ahli",
+  "Sharjah": "Sharjah FC",
+  "Palm City FC": "365 FC"
+ },
+ "UZB": {
+  "FC Andijon": "PFC Andijon",
+  "Nasaf (Qarshi)": "PFC Nasaf",
+  "Neftchi (Farg'ona)": "PFC Neftchi",
+  "Paxtakor (Toshkent)": "Pakhtakor",
+  "Aral Academy (Nókis)": "Qoraqalpog'iston FA (Nókis)",
+  "Farg'ona FA (Yaypan)": "Farg'ona FA",
+  "Jayxun (Nókis)": "QMU Jayxun (Nókis)",
+  "Lochin (Beshkent)": "Lochin (Qarshi)"
+ },
+ "QAT": {
+  "Al-Ahli": "Al Ahli SC",
+  "Al-Duhail": "Al Duhail SC",
+  "Al-Gharrafa": "Al Gharafa SC",
+  "Al-Sadd": "Al Sadd SC",
+  "Shamal": "Al Shamal SC"
+ },
+ "TJK": {
+  "Istiqlol (Dushanbe)": "FC Istiklol",
+  "Regar-TadAZ (Tursunzoda)": "FC Regar-TadAZ",
+  "Parvoz Bobojon Ghafurov": "Parvoz (Bobojon Ghafurov)",
+  "Sardor Tursunzoda": "Sardor (Tursunzoda)",
+  "Dushanbe": "FC Dushanbe",
+  "Mohir Jovon": "Mohir (Yovon)",
+  "Saroykamar Panj": "Saroykamar (Panj)",
+  "Shodmon Gissar": "Shodmon (Hisor)",
+  "Somon Dangara": "Somon (Danghara)",
+  "Rangon Rudaki": "FC Rangon",
+  "Sarhadchi Hamadoni": "Sarhadchī (Maskav)",
+  "Mastchoh": "FC Mastchoh",
+  "Sarazm Penjikent": "Sarazm (Panjakent)",
+  "Isfara": "FC Isfara",
+  "Norak": "FC Norak"
+ },
+ "KGZ": {
+  "Abdış-Ata (Kant)": "FC Abdysh-Ata",
+  "Muras United (Manas)": "FC Muras United",
+  "Бостери": "FC Bosteri",
+  "Базар-Коргон": "FC Bazar-Korgon"
+ },
+ "BHR": {
+  "Khalidiya": "Al Khaldiya SC",
+  "Muharraq": "Al Muharraq SC"
+ },
+ "JOR": {
+  "Al-Hussein": "Al Hussein",
+  "Al-Wahdat": "Al Wehdat"
+ },
+ "LBN": {
+  "Al-Ansar": "Al Ansar FC",
+  "Safa": "Safa SC"
+ },
+ "KUW": {
+  "Al-Arabi": "Al Arabi SC",
+  "Al-Kuwait SC": "Kuwait SC"
+ },
+ "OMA": {
+  "Seeb": "Al Seeb Club",
+  "Al-Shabab": "Al Shabab Club"
+ },
+ "TKM": {
+  "Ahal (Änew)": "Ahal FC",
+  "Altyn Asyr (Aşgabat)": "Altyn Asyr FC"
+ },
+ "SYR": {
+  "Qamishli Sport": "الهلال الحسكة"
+ }
+}

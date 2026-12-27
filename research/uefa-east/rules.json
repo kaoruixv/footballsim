@@ -1,0 +1,300 @@
+{
+  "RUS": {
+    "note": "Division A has Gold and Silver phases. January uses stage two. July uses stage one. Division B runs by calendar year with four groups and a group 4 split. Division A licensing can override results. Do not equate amateur champions with automatic professional entrants.",
+    "open": "Eastern cup-only field omitted. Confirm regional amateur licences, expired teams and the Silver playoff.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2025–26_Russian_Second_League_Division_A",
+      "https://en.wikipedia.org/wiki/2026–27_Russian_Second_League_Division_A",
+      "https://en.wikipedia.org/wiki/2026_Russian_Second_League_Division_B",
+      "https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B5%D1%82%D1%8C%D1%8F_%D0%BB%D0%B8%D0%B3%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%BF%D0%BE_%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83_2026",
+      "RUSSIAN-CUP.md",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "RUS.Cup",
+      "title": "Russian Cup",
+      "nominationFile": null,
+      "selectionEvidence": "RUSSIAN-CUP.md"
+    },
+    "baselineReview": "Reviewed admission provisions for interdivision playoffs. Retain two direct and two contested places pending individual licensing."
+  },
+  "TUR": {
+    "note": "2025–26 T4 has four groups of 16. Four winners and two playoff winners advance, bottom four per group drop. For 2026–27 use three groups of 18. Each winner plus one winner of a 2–5 and 3–4 bracket advances. Places 15–18 drop to PGL. BAL and PGL have different regional draws.",
+    "open": "July draw announced July 2. PGL grouping published September 30. Reconcile club renames, licences and local quotas.",
+    "sources": [
+      "https://de.wikipedia.org/wiki/TFF_3._Lig_2025/26",
+      "https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-tff-3-lig-musabakalari-statusu.pdf#page=1",
+      "https://www.tff.org/default.aspx?ftxtID=50935&pageID=439",
+      "https://www.tff.org/default.aspx?ftxtID=51498&pageID=982",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "TUR.Cup",
+      "title": "Turkish Cup",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "R5-CUP-INPUTS.md"
+    },
+    "baselineReview": "Third waits for the final. Fourth and fifth host eliminators. The semifinal is two-legged."
+  },
+  "UKR": {
+    "note": "Two professional T3 groups and two amateur groups. Amateur admission requires a separate decision. The July edition uses title and third-place playoffs. Reserve teams appear in the professional tables.",
+    "open": "Verify PFL licensing, relocated venues and withdrawals for each date. Trostianets in Volyn and the professional team require different IDs.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2025–26_Ukrainian_Second_League",
+      "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Second_League",
+      "https://en.wikipedia.org/wiki/2025–26_Ukrainian_Football_Amateur_League",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "UKR.Cup",
+      "title": "Ukrainian Cup",
+      "nominationFile": "qualification-local-rules-v3.json",
+      "selectionEvidence": "R5-CUP-INPUTS.md"
+    },
+    "baselineReview": "Two-leg UPL survival routes. Later administrative replacements require eligible declarations."
+  },
+  "POL": {
+    "note": "Retain four national III liga regions and 16 IV liga provinces. The R3 review records automatic winners and a runners-up playoff on the upper boundary.",
+    "open": "Check provincial quotas, reserve exclusions, withdrawals and regional rebalancing. Runners-up rules do not transfer to IV liga.",
+    "sources": [
+      "R3-ASSOCIATIONS.md",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "POL.Cup",
+      "title": "Puchar Polski",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "Regional runners-up playoff and direct winners retained. Group reassignment remains approximate."
+  },
+  "ROU": {
+    "note": "Pair T3 series 1–2, 3–4, 5–6 and 7–8. One place per pair plus one runner-up tournament place. In June 2026 the 42 county routes are drawn regionally into 21 ties. The R3 pool excludes second teams.",
+    "open": "July missing Vrancea. Check county splits, youth criteria and withdrawals. A played playoff only supplies retrospective evidence.",
+    "sources": [
+      "R3-ADMISSIONS.md",
+      "https://www.frf.ro/wp-content/uploads/2025/12/Regulament-organizare-baraj-liga-3-pentru-2026-2027.pdf#page=1",
+      "https://en.wikipedia.org/wiki/2025–26_Liga_IV",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_IV",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "ROU.Cup",
+      "title": "Romanian Cup",
+      "nominationFile": "qualification-local-rules-v3.json",
+      "selectionEvidence": "R5-CUP-INPUTS.md"
+    },
+    "baselineReview": "**Changed.** Sixth-place survival tie between the two Liga 2 playout groups. Top six and European path retained."
+  },
+  "SRB": {
+    "note": "Separate Belgrade, Vojvodina, East and West. The zone tables connect respectively to one, three, four and three local leagues. Use regular fields before split phases.",
+    "open": "Verify FSS promotion quotas during the top-flight contraction, affiliation and reserve eligibility.",
+    "sources": [
+      "https://srbijasport.net/league/8093-srpska-liga-istok",
+      "https://srbijasport.net/league/8650-srpska-liga-zapad",
+      "R3-ASSOCIATIONS.md",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "SRB.Cup",
+      "title": "Kup Srbije",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "Existing 6/10 second-tier split retained. European field and hosting after the reorganisation remain provisional."
+  },
+  "GRE": {
+    "note": "January has six regions and two four-team final groups. Two places per final group. July uses ten regions, a carried split then two five-winner groups starting from zero. Top two in each advance.",
+    "open": "Local EPS coverage is partial. Check initials, licensing and regional changes. January includes two inactive teams outside the R3 pool.",
+    "sources": [
+      "R3-GAMMA.md",
+      "https://en.wikipedia.org/wiki/2025%E2%80%9326_Gamma_Ethniki",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "GRE.Cup",
+      "title": "Greek Cup",
+      "nominationFile": "qualification-local-rules-v3.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "July regular league without scheduled playoff groups. Title deciders follow KAP. Additional promotion quota still needs the season proclamation."
+  },
+  "NOR": {
+    "note": "Six T4 winners go up. Places 12–14 drop. Twelve T5 winners have direct routes. Vestfold–Østfold, Buskerud–Telemark and Nordmøre og Romsdal–Sunnmøre are paired. Four northern regions compete for three places. Trøndelag draws the first two NM qualifying rounds using geography and sporting seeding. Do not apply the district draw nationally.",
+    "open": "Verify refused places, withdrawn teams and reserve separation. Only surviving T5 table entries are staged.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2026_Norwegian_Third_Division",
+      "https://en.wikipedia.org/wiki/2026_Norwegian_Fourth_Division",
+      "https://www.fotball.no/kretser/trondelag/aktivitet/nm/nm-menn-202728/",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "NOR.Cup",
+      "title": "NM menn",
+      "nominationFile": null,
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "**Changed.** Two-leg regional qualifier and two-leg OBOS survival path. The higher ladder already starts with fifth hosting sixth."
+  },
+  "SWE": {
+    "note": "Six T4 groups and twelve T5 groups. T5 runners-up play in pairs. Six survivors face T4 twelfth-place sides for six places.",
+    "open": "SvFF lists are December allocations. Check subsequent vacancies and the separate Norrland provisions.",
+    "sources": [
+      "https://www.svenskfotboll.se/4afe0e/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-div.-2-herrar-2026.pdf#page=1",
+      "https://www.svenskfotboll.se/4afbd8/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-div.-3-herrar-2026.pdf#page=1",
+      "https://www.svenskfotboll.se/serier-cuper/kvalspel/kval/",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "SWE.Cup",
+      "title": "Svenska Cupen",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "R5-CUP-INPUTS.md"
+    },
+    "baselineReview": "Superettan third and fourth contest the right to face Allsvenskan 14th. Ettan supplies two further challengers."
+  },
+  "DEN": {
+    "note": "T5 top five per group qualify for promotion pools. Pair 1/2 east and 3/4 west with full carry. First eligible in each goes up. Next eligible pair contest a two-leg tie for one place. T6 supplies Fyn 1, Jylland 3, København 1 and Sjælland 2, plus a two-leg tie between Sjælland third and København second. DBU §§7.1–3 limit DS to one first or second side per club. A club represented in the just-completed Herre-DM cannot promote from DS.",
+    "open": "DBU labels may omit squad number. Check each senior collision and local promotion eligibility. Some T6 pools are seasonal half-year phases.",
+    "sources": [
+      "https://dbu.dk/turneringer-og-resultater/landsdaekkende-turneringer-herrer/danmarksserien/oprykning-fra-herre-ds-til-3-division/",
+      "https://www.dbu.dk/resultater/pulje/473826/",
+      "https://dbu.dk/resultater/pulje/499766",
+      "https://dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/turneringspropositioner/propositioner-for-danmarksserien/",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "DEN.Cup",
+      "title": "DBU Pokalen",
+      "nominationFile": null,
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "Last European place through a split decider. Lower-tier 6/6 schedules checked structurally. No independent confirmation of every lower boundary."
+  },
+  "ISL": {
+    "note": "Both tiers have 12 clubs playing 22 games. KSÍ articles 23.1.3–5 exchange the top two and bottom two directly across T2/T3 and T3/T4.",
+    "open": "Verify individual admissions, changes since the November 2025 regulations and reserve status.",
+    "sources": [
+      "https://www.ksi.is/oll-mot/mot?id=7025548",
+      "https://www.ksi.is/oll-mot/mot?id=7025551",
+      "https://www.ksi.is/api/download/media/ia0bzn1p/reglugerd-ksi_-um-knattspyrnumo_t-no_vember-2025.pdf#page=15",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "ISL.Cup",
+      "title": "Bikarkeppni",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "Lengjudeild promotion bracket exists. The published match listing alone does not establish all future seeding and venue rules."
+  },
+  "CZE": {
+    "note": "Retain ČFL A and B with a regional tie and a separate MSFL route. Six fourth-tier groups A–F feed the boundary.",
+    "open": "Review reserve-parent separation, licensing and Bohemia/Moravia placements.",
+    "sources": [
+      "R3-LEAGUES.csv",
+      "https://www.eurofotbal.cz/souteze/cesko/cfl-a/tabulky/",
+      "https://www.eurofotbal.cz/souteze/cesko/cfl-b/tabulky/",
+      "https://www.eurofotbal.cz/souteze/cesko/msfl/tabulky/",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "CZE.Cup",
+      "title": "MOL Cup",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "6/4/6, placement bracket and survival ties. Seventh earns the following cup bye. No European award."
+  },
+  "SVK": {
+    "note": "Three T3 groups and four regional federation feeders. Keep Bratislava separate from western regional membership.",
+    "open": "Verify allocations across federation lines, playoff slots and reserve restrictions.",
+    "sources": [
+      "https://futbalsfz.sk/3.liga",
+      "https://sportnet.sme.sk/futbalnet/z/bfz/s/majstrovstva-regionu-iv-liga-bfz/tabulky/",
+      "https://sportnet.sme.sk/futbalnet/z/ssfz/s/majstrovstva-regionu-iv-liga-ssfz/tabulky/",
+      "https://sportnet.sme.sk/futbalnet/z/ZsFZ/s/majstrovstva-regionu-iv-liga-macron-yoursport-zsfz/tabulky/",
+      "https://sportnet.sme.sk/futbalnet/z/vsfz/s/majstrovstvo-regionu-iv-liga-vychod/tabulky/",
+      "https://futbalsfz.sk/slovnaft-cup-zreb-urcil-zlozenie-osemfinale-vitaz-move-trophy-vyzve-ucastnika-najvyssej-sutaze/",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "SVK.Cup",
+      "title": "Slovnaft Cup",
+      "nominationFile": null,
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "Champion promoted and second faces the penultimate top-flight club. Cup-dependent European path retained."
+  },
+  "HUN": {
+    "note": "Four regional NB III groups. The 2026 county playoff draw had 18 entrants and two byes after non-participation.",
+    "open": "Partial county coverage. Do not infer that a county champion accepted promotion.",
+    "sources": [
+      "https://www.mlsz.hu/hir/a-kiraly-mohacsi-csataja-szerencses-szac-megvan-az-nb-iii-ba-tagsagert-kiirt-osztalyozok-sorsolasa",
+      "https://adatbank.mlsz.hu/league/67/0/33588/17.html",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "HUN.Cup",
+      "title": "Magyar Kupa",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "NB II 15th and 16th relegated. Regional champion playoffs retained."
+  },
+  "BUL": {
+    "note": "Four national regional groups. Provincial groups may have parallel sections, splits and lower B divisions. Do not treat lower B divisions as T4.",
+    "open": "Incomplete province and phase coverage. Check Sofia city, Plovdiv, both Struma sectors, regional entrants and licences. Lovech did not form a group.",
+    "sources": [
+      "https://bfunion.bg/news/51929/0",
+      "https://en.bulgarian-football.com/season-2026-2027/severoiztochna-treta-liga.html",
+      "https://en.bulgarian-football.com/season-2026-2027/yugoiztochna-treta-liga.html",
+      "https://en.bulgarian-football.com/season-2025-2026/ofg-lovech.html",
+      "https://en.bulgarian-football.com/season-2026-2027/ofg-lovech.html",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "BUL.Cup",
+      "title": "Bulgarian Cup",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "4/4/6 split and incumbent-hosted survival ties checked. Regional playoff needs the January groups."
+  },
+  "CRO": {
+    "note": "One national third tier above five regional leagues. R3 records expansion and subsequent two-leg challenges.",
+    "open": "Check the named entrants against licence decisions, county cup qualification and reserves.",
+    "sources": [
+      "R3-ASSOCIATIONS.md",
+      "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/",
+      "R5-CUP-INPUTS.md",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "CRO.Cup",
+      "title": "Hrvatski nogometni kup",
+      "nominationFile": "qualification-local-rules.json",
+      "selectionEvidence": "R5-CUP-INPUTS.md"
+    },
+    "baselineReview": "**Changed.** Expansion and later two-leg challenges. See dated decisions below."
+  },
+  "BIH": {
+    "note": "Keep RS and FBiH separate. Four FBiH winners feed the expansion to 16. RS has East and West T3 tables. No automatic exchange across entities.",
+    "open": "RS regional feeders only. FBiH canton lists and remaining regional paths outstanding. Verify club naming and licences.",
+    "sources": [
+      "R3-ASSOCIATIONS.md",
+      "https://www.nsfbih.ba/takmicenja/druga-liga-fbih-jug",
+      "https://mobile.sportdc.net/league/6366-prva-liga-republike-srpske",
+      "https://sportdc.net/league/6467-druga-liga-republike-srpske-grupa-istok",
+      "https://www.sportdc.net/league/6374-druga-liga-grupa-zapad/round/1",
+      "R3-ASSOCIATIONS.md"
+    ],
+    "cup": {
+      "code": "BIH.Cup",
+      "title": "Bosnia and Herzegovina Cup",
+      "nominationFile": "qualification-local-rules-v3.json",
+      "selectionEvidence": "src/engine/club/cups.ts"
+    },
+    "baselineReview": "**Changed.** Federation division expands from 14 to 16 with four regional winners. January has no opening lower scores. Two WWIN relegations depend on both entity feeders, missing RS in July."
+  }
+}

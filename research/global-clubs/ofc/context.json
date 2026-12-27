@@ -1,0 +1,2958 @@
+{
+  "routes": [
+    {
+      "club_id": "fe5ec795242ddf4bddb8",
+      "competition_id": "fij_viti",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "advanced",
+      "source_ids": "oce_a1;oce_f2"
+    },
+    {
+      "club_id": "03f36a76287a83cd30e4",
+      "competition_id": "fij_viti",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "7f475dffb9f88faf5375",
+      "competition_id": "fij_viti",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "80dc719a0e2b3e2b5803",
+      "competition_id": "fij_viti",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "5098faa2b4fdb25a718b",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "advanced",
+      "source_ids": "oce_a1;oce_f2"
+    },
+    {
+      "club_id": "7f5fe1c155b32583edef",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "538830fe13aca76613d5",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "0e34f9de927d9f16a0d7",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "709bcf29d71c0d52a1f7",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "87707e1f9f34419a7952",
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "target": "fij_senior_final",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1"
+    },
+    {
+      "club_id": "f7c9bc963bb34d66fe4f",
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "target": "tah_l1",
+      "outcome": "admitted_by_restructure",
+      "source_ids": "oce_a2;oce_ath"
+    },
+    {
+      "club_id": "5ac8376bc32f320dba3e",
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "target": "tah_l1",
+      "outcome": "admitted_by_restructure",
+      "source_ids": "oce_a2;oce_ath"
+    },
+    {
+      "club_id": "d5ce0b32eaaa2a4d8766",
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "target": "tah_l1",
+      "outcome": "admitted_by_restructure",
+      "source_ids": "oce_a2;oce_ath"
+    },
+    {
+      "club_id": "ad205e745b2433187f06",
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "target": "tah_l1",
+      "outcome": "admitted_by_restructure",
+      "source_ids": "oce_a2;oce_ath"
+    },
+    {
+      "club_id": "fc85fa10ef8271c83f94",
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "target": "tah_l1",
+      "outcome": "admitted_by_restructure",
+      "source_ids": "oce_a2;oce_ath"
+    },
+    {
+      "club_id": "00253552362116b50662",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "advanced",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "91479a8917bc0ce54518",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "7b1e27b8ff8be49abfe5",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "206631c99c11a88e17f0",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "2663545ae576678a487c",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "c5909e05192c80687aeb",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "9c6a80e52d35d487d985",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "2f62fe70446826595ae6",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "30db4cb3ae3fd6f79d9b",
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "42cb11be249c486a8968",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "advanced",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "0383877d0cf834f6ff03",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "eb08cab34c1bd63a0207",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "50ae4fe90cfd42325c1a",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "3ca6691500f1f665db3c",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "f951c681353007c613f6",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "207a974c315de2764d93",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "739e8df8fc314ccd07c5",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "7976e2942f87453f44e7",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "fb0f7678e13d57aebe41",
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "d8475e4aa3fc7eefe66d",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "advanced",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "2d4c5a42948b019c4981",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "189cc2f6fd4c20e89881",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "857a01877720e7b3e89c",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "8cb46abca235c1c4e32b",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "e40f17a36ee0d617a513",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "af8fc7b83006575323c1",
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "f1485175e36c9f79a376",
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "advanced",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "2c5adf6cc34da5cad0fe",
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "fc5c98d7e6b5b6693c43",
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "41df59106038b1683315",
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "92a621f883b0665beef9",
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "0659ffeb6e81f10fb2ee",
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "advanced",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "5fbaad8639dd929eac57",
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "0e4a1962f1e00f2b30d3",
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "3907eb06e81be9960693",
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "02d7c150756b62145035",
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "target": "ncl_interiles",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "7393a94b345f13add17e",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "advanced",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "c1c39a64c96e8e078291",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "ba90042e840d75959ad6",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "9b5f43e35ff4cdd7e4bd",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "7f775b19bd25fc2fa644",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "5d1acf2d5b80c4761f61",
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "target": "van_pv_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a5"
+    },
+    {
+      "club_id": "81f1c4805d37ccd59f8d",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "65d671d8cf4e2f05ffd1",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "0cd82e64994b12bcb12f",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "330a93a5b2084ce432c1",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "755506a1125d49eba864",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "9e927c2f872febefefa0",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "17d50a3551031c7166de",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "ac7a218e4728ccb4b9a6",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "ad367f585a6d26be0a51",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "b2e5d44ed08ea708a82e",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "8b6df657699602da4bd1",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "ac7fbf0f5855ceffd747",
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "target": "nzl_northern",
+      "outcome": "unverified",
+      "source_ids": "oce_an1"
+    },
+    {
+      "club_id": "4028007ac04cdbe3686b",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "b5b159fd9665da929f04",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "c8b03948dd7a2348398d",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "d3673c24566532cea281",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "c411641e781196a31ea8",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "49b53376e66ef2667730",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "d156642070b838c77322",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "bd0889f1c33b81d491bf",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "9faa655047f6468f1819",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "6a5d242ac778db1af433",
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "target": "nzl_central",
+      "outcome": "unverified",
+      "source_ids": "oce_an3"
+    },
+    {
+      "club_id": "e619fe61981980ea5dfc",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "8ae488dab0c78870376e",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "9b7123b671d7e7fa5019",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "012bcc01f6b2c8187b7f",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "a13d846a8d12289e675b",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "b58ff448f0fb3ddad485",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "92ad7dbafd3c24effa31",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "4d8522a9f9a8ec5c92fe",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "583732e8b3879b13d3fe",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "9c173782d1d1c78e579a",
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "5112dae6624a3051cf31",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "97dc97fbcfc0278c8238",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "6407a91edf1a89977a72",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "2c3ff73c9d362129e1c4",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "reserve_ineligible",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "69b1647d18f98f1c5b2e",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "1e5f8938e98c83b4eb0c",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "0ed47c6f01c475c0adf3",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "bbe49a07d64813adc214",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "171171e98774873be36a",
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "f235aaca72a88e9187f0",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "e98d59da2994606a8e13",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "1232ba5211b83224c217",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "878bb5a8439c194b498e",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "606d31f75de0220f1fdd",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "4993ac44d6beee6a3992",
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "target": "nzl_southern",
+      "outcome": "unverified",
+      "source_ids": "oce_n6;oce_nel"
+    },
+    {
+      "club_id": "d8475e4aa3fc7eefe66d",
+      "competition_id": "ncl_interiles",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "advanced",
+      "source_ids": "oce_a3;oce_nc"
+    },
+    {
+      "club_id": "f1485175e36c9f79a376",
+      "competition_id": "ncl_interiles",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3;oce_nc"
+    },
+    {
+      "club_id": "0659ffeb6e81f10fb2ee",
+      "competition_id": "ncl_interiles",
+      "edition": "2026",
+      "target": "ncl_super",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a3;oce_nc"
+    },
+    {
+      "club_id": "fe5ec795242ddf4bddb8",
+      "competition_id": "fij_senior_final",
+      "edition": "2026",
+      "target": "fij_premier",
+      "outcome": "did_not_advance",
+      "source_ids": "oce_a1;oce_f2"
+    },
+    {
+      "club_id": "5098faa2b4fdb25a718b",
+      "competition_id": "fij_senior_final",
+      "edition": "2026",
+      "target": "fij_premier",
+      "outcome": "advanced",
+      "source_ids": "oce_a1;oce_f2;oce_f2"
+    },
+    {
+      "club_id": "5eb4eadba05fb39c533e",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    },
+    {
+      "club_id": "330ef33063723d36baa3",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    },
+    {
+      "club_id": "1c255ddb24ba4089be2c",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    },
+    {
+      "club_id": "1bc5ead0ec45cee70452",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    },
+    {
+      "club_id": "31b66cc699b8fb837211",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    },
+    {
+      "club_id": "0d3e489daa992beb16b4",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "target": "kir_kiff_1",
+      "outcome": "unverified",
+      "source_ids": "oce_ak2"
+    }
+  ],
+  "grounds": [
+    {
+      "club_id": "7d03336f59291e618be6",
+      "ground": "Kiwitea Street",
+      "location": "Sandringham, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "c1e0b4e79b6fc5ebca14",
+      "ground": "Fred Taylor Park",
+      "location": "Whenuapai, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "e8688f814b5fa79dd3e4",
+      "ground": "Keith Hay Park",
+      "location": "Mount Roskill, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "7b4bc11f215cbc1da7f8",
+      "ground": "Olympic Park",
+      "location": "New Lynn, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "648f39a7bf0f5392f4bb",
+      "ground": "Shepherds Park",
+      "location": "Beach Haven, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "e2a38e394374c32d517e",
+      "ground": "Bay City Park",
+      "location": "Northcross, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "5b3c2b022e9357ddc863",
+      "ground": "Madills Farm",
+      "location": "Kohimarama, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "24755566c3b82d535635",
+      "ground": "Riverhills Domain",
+      "location": "Pakuranga, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "b509f7be194366b19370",
+      "ground": "Centre Park",
+      "location": "Māngere East, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "5e16af29c0e0a1e83a2b",
+      "ground": "Gower Park",
+      "location": "Melville, Hamilton",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "c40099c62b3906758207",
+      "ground": "Links Avenue Reserve",
+      "location": "Mount Maunganui",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "de9b1022d270be466081",
+      "ground": "Seddon Fields",
+      "location": "Westmere, Auckland",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "1f5f735a5132ec961274",
+      "ground": "Lynmouth Park",
+      "location": "Lynmouth, New Plymouth",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "3593435484c72b52d742",
+      "ground": "Wakefield Park",
+      "location": "Island Bay, Wellington",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "f1a0f05c4515effe311f",
+      "ground": "David Farrington Park",
+      "location": "Miramar, Wellington",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "954f82acfce1222147e1",
+      "ground": "Bluewater Stadium",
+      "location": "Napier",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "3981c17982a4f437f45c",
+      "ground": "Memorial Park",
+      "location": "Petone, Lower Hutt",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "0777027c8ea2a9daf682",
+      "ground": "Maidstone Park",
+      "location": "Maidstone, Upper Hutt",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "84b14a865dc941a1240d",
+      "ground": "Karori Park",
+      "location": "Karori, Wellington",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "924857cd3327497fe443",
+      "ground": "Wakefield Park",
+      "location": "Island Bay, Wellington",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "1d26ec956306f11a5f7b",
+      "ground": "Fraser Park",
+      "location": "Taitā, Lower Hutt",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "29fc1cd91c4692a55a7e",
+      "ground": "Endeavour Park",
+      "location": "Porirua",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "d656919cc005bdd134c7",
+      "ground": "Garrick Memorial Park",
+      "location": "Woolston, Christchurch",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "65dbcfb74d0d24de25c1",
+      "ground": "United Sports Centre",
+      "location": "Spreydon, Christchurch",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "4f887d729ee04cf329d1",
+      "ground": "Tāne Norton Park",
+      "location": "Linwood, Christchurch",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "700ddc308b7f0829a32a",
+      "ground": "Tahuna Park",
+      "location": "Tainui, Dunedin",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "b8ecde5eb117cbb8255a",
+      "ground": "Ferrymead Park",
+      "location": "Ferrymead, Christchurch",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "36b41ee03b0f118f4870",
+      "ground": "Saxton Field",
+      "location": "Stoke, Nelson",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "d4051bc8b7afac47d25d",
+      "ground": "Tulett Park",
+      "location": "Casebrook, Christchurch",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "8a734c365628bc0658b7",
+      "ground": "Caledonian Ground",
+      "location": "Dunedin North, Dunedin",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "ad1111a0506c30d08d1c",
+      "ground": "Foster Park",
+      "location": "Rolleston",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "e1dbbf7f583994a4aa0e",
+      "ground": "Wānaka Recreation Centre",
+      "location": "Wānaka",
+      "source_id": "oce_a0",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "81f1c4805d37ccd59f8d",
+      "ground": "John Kerkhof Park",
+      "location": "Cambridge",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "65d671d8cf4e2f05ffd1",
+      "ground": "Michaels Avenue",
+      "location": "Ellerslie, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "0cd82e64994b12bcb12f",
+      "ground": "Porritt Stadium",
+      "location": "Chartwell, Hamilton",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "330a93a5b2084ce432c1",
+      "ground": "Stanmore Bay Park",
+      "location": "Whangaparaoa, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "755506a1125d49eba864",
+      "ground": "Memorial Park",
+      "location": "Manurewa, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "9e927c2f872febefefa0",
+      "ground": "Anderson Park",
+      "location": "Mount Albert, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "17d50a3551031c7166de",
+      "ground": "Allen Hill Stadium",
+      "location": "Devonport, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "ac7a218e4728ccb4b9a6",
+      "ground": "McFetridge Park",
+      "location": "Glenfield, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "ad367f585a6d26be0a51",
+      "ground": "Māngere Domain",
+      "location": "Māngere Bridge, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "b2e5d44ed08ea708a82e",
+      "ground": "Taharoto Park",
+      "location": "Takapuna, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "8b6df657699602da4bd1",
+      "ground": "Crown Park",
+      "location": "Tauhara, Taupō",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "ac7fbf0f5855ceffd747",
+      "ground": "Fred Taylor Park",
+      "location": "Whenuapai, Auckland",
+      "source_id": "oce_an1",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "4028007ac04cdbe3686b",
+      "ground": "Park Sports Ground",
+      "location": "Masterton",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "b5b159fd9665da929f04",
+      "ground": "Fraser Park",
+      "location": "Taitā, Lower Hutt",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "c8b03948dd7a2348398d",
+      "ground": "Alex Moore Park",
+      "location": "Johnsonville, Wellington",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "d3673c24566532cea281",
+      "ground": "Central Energy Trust Arena Turf",
+      "location": "Palmerston North Central, Palmerston North",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "c411641e781196a31ea8",
+      "ground": "Memorial Park",
+      "location": "Terrace End, Palmerston North",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "49b53376e66ef2667730",
+      "ground": "Seatoun Park",
+      "location": "Seatoun, Wellington",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "d156642070b838c77322",
+      "ground": "Hutt Park",
+      "location": "Moera, Lower Hutt",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "bd0889f1c33b81d491bf",
+      "ground": "Taradale Park",
+      "location": "Taradale, Napier",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "9faa655047f6468f1819",
+      "ground": "Redwood Park",
+      "location": "Tawa, Wellington",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "6a5d242ac778db1af433",
+      "ground": "Richard Prouse Park",
+      "location": "Wainuiomata, Lower Hutt",
+      "source_id": "oce_an3",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "e619fe61981980ea5dfc",
+      "ground": "Clare Park",
+      "location": "Marshland",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "8ae488dab0c78870376e",
+      "ground": "Garrick Memorial Park",
+      "location": "Woolston",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "9b7123b671d7e7fa5019",
+      "ground": "United Sports Centre",
+      "location": "Spreydon",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "012bcc01f6b2c8187b7f",
+      "ground": "Ferrymead Park",
+      "location": "Ferrymead",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "a13d846a8d12289e675b",
+      "ground": "Halswell Domain",
+      "location": "Halswell",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "b58ff448f0fb3ddad485",
+      "ground": "Tulett Park",
+      "location": "Casebrook",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "92ad7dbafd3c24effa31",
+      "ground": "Foster Park",
+      "location": "Rolleston",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "4d8522a9f9a8ec5c92fe",
+      "ground": "Ilam Field",
+      "location": "Ilam",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "583732e8b3879b13d3fe",
+      "ground": "Kendall Park",
+      "location": "Kaiapoi",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "9c173782d1d1c78e579a",
+      "ground": "Westminster Park",
+      "location": "Mairehau",
+      "source_id": "oce_an2",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "5112dae6624a3051cf31",
+      "ground": "Tahuna Park",
+      "location": "Dunedin North, Dunedin",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "97dc97fbcfc0278c8238",
+      "ground": "Sunnyvale Park",
+      "location": "Green Island, Dunedin",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "6407a91edf1a89977a72",
+      "ground": "Memorial Park Ground",
+      "location": "Mosgiel",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "2c3ff73c9d362129e1c4",
+      "ground": "Caledonian Ground",
+      "location": "Dunedin North, Dunedin",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "69b1647d18f98f1c5b2e",
+      "ground": "Aorangi Park",
+      "location": "Timaru",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "1e5f8938e98c83b4eb0c",
+      "ground": "ILT Football Turf",
+      "location": "Invercargill",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "0ed47c6f01c475c0adf3",
+      "ground": "Dunedin Artificial Turf",
+      "location": "Dunedin North, Dunedin",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "bbe49a07d64813adc214",
+      "ground": "ILT Football Turf",
+      "location": "Invercargill",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "171171e98774873be36a",
+      "ground": "Ellis Park",
+      "location": "Kaikorai Valley, Dunedin",
+      "source_id": "oce_asd",
+      "basis": "listed_ground"
+    },
+    {
+      "club_id": "89ca09e445f9e68d9f4a",
+      "ground": "4R Stadium, Govind Park",
+      "location": "Fiji",
+      "source_id": "oce_fic",
+      "basis": "round_one_host"
+    },
+    {
+      "club_id": "abcb1ea3ff85f3acd78c",
+      "ground": "Subrail Park",
+      "location": "Fiji",
+      "source_id": "oce_fic",
+      "basis": "round_one_host"
+    },
+    {
+      "club_id": "f303eac6075049d6e6a2",
+      "ground": "Churchill Park",
+      "location": "Fiji",
+      "source_id": "oce_fic",
+      "basis": "round_one_host"
+    },
+    {
+      "club_id": "709477c313b2aaf4e507",
+      "ground": "Ratu Cakobau Park",
+      "location": "Fiji",
+      "source_id": "oce_fic",
+      "basis": "round_one_host"
+    },
+    {
+      "club_id": "349606e03f1f7422da70",
+      "ground": "Uprising Sports Ground",
+      "location": "Fiji",
+      "source_id": "oce_fic",
+      "basis": "round_one_host"
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "ground": "PNG Football Stadium",
+      "location": "Port Moresby",
+      "source_id": "oce_pg2",
+      "basis": "listed_ground"
+    }
+  ],
+  "reserves": [
+    {
+      "club_id": "d5ce0b32eaaa2a4d8766",
+      "parent_id": "6cd630d5ef6b09c46971",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_a2"
+    },
+    {
+      "club_id": "ad205e745b2433187f06",
+      "parent_id": "907ecc7f597f635fe99a",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_a2"
+    },
+    {
+      "club_id": "6c0b57695f4cb242db3d",
+      "parent_id": "e37d97337ca80bb009c4",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_a2"
+    },
+    {
+      "club_id": "b3e31836dab588c8aee7",
+      "parent_id": "6d92e270f33e669b5e84",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_ath"
+    },
+    {
+      "club_id": "92a621f883b0665beef9",
+      "parent_id": "0952869daf9084a1bea1",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_a3"
+    },
+    {
+      "club_id": "c1e0b4e79b6fc5ebca14",
+      "parent_id": "a42268b417d201efc7b7",
+      "automatic_nz_championship_2026": true,
+      "restriction": "no_grand_final_or_relegation_2026",
+      "source_ids": "oce_a0;oce_nzf26"
+    },
+    {
+      "club_id": "1d26ec956306f11a5f7b",
+      "parent_id": "e4f0a743bc84f515cd0b",
+      "automatic_nz_championship_2026": true,
+      "restriction": "no_grand_final_or_relegation_2026",
+      "source_ids": "oce_a0;oce_nzf26"
+    },
+    {
+      "club_id": "8ae488dab0c78870376e",
+      "parent_id": "d656919cc005bdd134c7",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "9b7123b671d7e7fa5019",
+      "parent_id": "65dbcfb74d0d24de25c1",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "012bcc01f6b2c8187b7f",
+      "parent_id": "b8ecde5eb117cbb8255a",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "b58ff448f0fb3ddad485",
+      "parent_id": "d4051bc8b7afac47d25d",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "92ad7dbafd3c24effa31",
+      "parent_id": "ad1111a0506c30d08d1c",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_an2"
+    },
+    {
+      "club_id": "5112dae6624a3051cf31",
+      "parent_id": "700ddc308b7f0829a32a",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "2c3ff73c9d362129e1c4",
+      "parent_id": "8a734c365628bc0658b7",
+      "automatic_nz_championship_2026": false,
+      "restriction": "no_southern_promotion",
+      "source_ids": "oce_asd;oce_d"
+    },
+    {
+      "club_id": "1232ba5211b83224c217",
+      "parent_id": "36b41ee03b0f118f4870",
+      "automatic_nz_championship_2026": false,
+      "restriction": "review",
+      "source_ids": "oce_n6;oce_nel"
+    }
+  ],
+  "ratings": [
+    {
+      "club_id": "7d03336f59291e618be6",
+      "value": 1388,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "9dc9a21d13d33e475264",
+      "value": 1230,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "value": 1073,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "value": 1062,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "value": 921,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "value": 333,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    },
+    {
+      "club_id": "09652243ba61b3a9377d",
+      "value": 208,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": "p"
+    },
+    {
+      "club_id": "a93fad47ec6615b9211a",
+      "value": -25,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": "p"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "value": 1089,
+      "system": "ClubElo beta",
+      "observed": "2026-12-27",
+      "source_id": "oce_elo",
+      "display_suffix": ""
+    }
+  ],
+  "crests": [
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "c4f6788c8f75c69a4695",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "38c6ecfb7547404f0b3d",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "source_id": "oce_p",
+      "rights": "review_only"
+    }
+  ],
+  "rules": [
+    {
+      "competition_id": "kir_kiff_1",
+      "source_ids": "oce_ak2",
+      "note": "2026 KIFF split after first round into eight and six, with promotion from League 2."
+    },
+    {
+      "competition_id": "ofc_pro",
+      "source_ids": "oce_pro;oce_pro2",
+      "note": "2027 licensed entry under 3.2. Article 7.3 limits FIFA representation to OFC territory clubs. If the Australian entrant wins, use highest-finishing eligible club."
+    },
+    {
+      "competition_id": "ofc_cl",
+      "source_ids": "oce_oc;oce_oc3;oce_of;oce_h27",
+      "note": "2026 and 2027 have seven direct places plus one preliminary winner. No FIFA berth from 2026. Tupapa advanced in 2026."
+    },
+    {
+      "competition_id": "nzl_championship",
+      "source_ids": "oce_nzf;oce_a0",
+      "note": "2026 Northern 4, Central 3, Southern 2 plus both automatic reserves. Top two eligible clubs play the final. Wellington Olympic won."
+    },
+    {
+      "competition_id": "nzl_national",
+      "source_ids": "oce_spl;oce_nz8;oce_a0",
+      "note": "2027 winter competition uses rankings and a three-team playoff won by Western Springs. Do not carry forward 2026 championship places."
+    },
+    {
+      "competition_id": "nzl_southern",
+      "source_ids": "oce_an2;oce_asd;oce_n6;oce_nel",
+      "note": "Historical Canterbury and Nelson pathway to a playoff against Southern Premier representative. Reserve restrictions and declined places apply. Recheck 2027 allocations."
+    },
+    {
+      "competition_id": "nzl_northern",
+      "source_ids": "oce_a0;oce_an1",
+      "note": "Manukau United and Melville United came up from NRFL for 2026. Manurewa and West Coast Rangers moved down."
+    },
+    {
+      "competition_id": "nzl_central",
+      "source_ids": "oce_a0;oce_an3",
+      "note": "FC Western replaced North Wellington for 2026 via Central League 2."
+    },
+    {
+      "competition_id": "fij_premier",
+      "source_ids": "oce_a1;oce_f2",
+      "note": "District teams. Bottom Tailevu Naitasiri down. Senior zone winners contested final, Seaqaqa promoted. Ba won league, IDC, FACT and Battle of the Giants."
+    },
+    {
+      "competition_id": "tah_l1",
+      "source_ids": "oce_a2;oce_ath",
+      "note": "4/2/1 points. 2025/26 split after nine games. Tahiti U19 joined title phase only, U16 withdrew. In 2026/27 Moorea separate, all five Tahiti L2 clubs admitted, Mataiea excluded and results annulled."
+    },
+    {
+      "competition_id": "ncl_super",
+      "source_ids": "oce_a3;oce_nc",
+      "note": "4/2/1 points. Mont-Dore down. Frégate Nakety and FC Belep Mont-Dore promoted with inter-islands winner Qanono. Horizon Patho won cup."
+    },
+    {
+      "competition_id": "sol_s",
+      "source_ids": "oce_sol;oce_a4",
+      "note": "Ten compliant entrants. Juniper Tree and Waneagu United excluded for unpaid fees. No inferred Honiara promotion."
+    },
+    {
+      "competition_id": "png_psl",
+      "source_ids": "oce_a6;oce_pg2;oce_pg3",
+      "note": "22 games per team without top-four playoff. National Club Championship is a separate cup won by Sobou. PNG Hekari competes in both PSL and Pro League."
+    },
+    {
+      "competition_id": "van_vff_cl",
+      "source_ids": "oce_a5",
+      "note": "Eight association representatives. Two pools then semifinals and final. Galaxy beat Classic. Port Vila is one association."
+    },
+    {
+      "competition_id": "van_pv_super",
+      "source_ids": "oce_a5",
+      "note": "Mauriki down, Tafea up. Naka and Erakor Golden Star remained after playoff."
+    }
+  ],
+  "exceptions": [
+    {
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "name": "Vook Olympique",
+      "status": "withdrawn_or_excluded",
+      "source_id": "oce_a3"
+    },
+    {
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "name": "Mouli Sports",
+      "status": "withdrawn_or_excluded",
+      "source_id": "oce_a3"
+    },
+    {
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "name": "CMO La Foa",
+      "status": "withdrawn_or_excluded",
+      "source_id": "oce_a3"
+    },
+    {
+      "competition_id": "tah_l1",
+      "edition": "2026/27",
+      "name": "AS Mataiea",
+      "status": "annulled",
+      "source_id": "oce_ath"
+    },
+    {
+      "competition_id": "tah_l1",
+      "edition": "2025/26",
+      "name": "Tahiti U19",
+      "status": "title_phase_only_nonclub",
+      "source_id": "oce_a2"
+    },
+    {
+      "competition_id": "tah_l1",
+      "edition": "2025/26",
+      "name": "Tahiti U16",
+      "status": "withdrawn_nonclub",
+      "source_id": "oce_a2"
+    },
+    {
+      "competition_id": "sol_s",
+      "edition": "2026",
+      "name": "FC Juniper Tree",
+      "status": "excluded",
+      "source_id": "oce_sol"
+    },
+    {
+      "competition_id": "sol_s",
+      "edition": "2026",
+      "name": "Waneagu United FC",
+      "status": "excluded",
+      "source_id": "oce_sol"
+    }
+  ],
+  "ofc_cl_2027": {
+    "groups": {
+      "A": [
+        "89ca09e445f9e68d9f4a",
+        "d13ea2daa03020698e24",
+        "de65db62f8d4e1c1d305"
+      ],
+      "B": [
+        "924857cd3327497fe443",
+        "6cd630d5ef6b09c46971",
+        "253ec2154500d8c10a08",
+        "2123f40fb787ba00297c"
+      ]
+    },
+    "remaining_slot": "A",
+    "source_id": "oce_h27"
+  },
+  "vff_2026_representatives": {
+    "Luganville": "00f97fb386c321320313",
+    "Port Vila": "de65db62f8d4e1c1d305",
+    "Penama": "5b4f08e83a5e38e19d95",
+    "Tafea": "3e0317b24d6815c9024c",
+    "Malampa": "e202c3f348e77c9f975f",
+    "Torba": "4f8116e6b3fced390d9b",
+    "Sanma": "a9ed41fc2f036b0606a5",
+    "Shefa": "93a426576820626dcfc9"
+  },
+  "professional_fifa_exclusion": "4ccdcee2dca22d0cf064",
+  "continuity": {
+    "historical": "5e62977b61e4bc0f424d",
+    "current": "3acdc925e99935e31e69",
+    "source_id": "oce_pg2"
+  },
+  "references": [
+    {
+      "club_id": "9dc9a21d13d33e475264",
+      "canonical_name": "AS Pirae",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_5db13a2a-a8e6-5a9e-8eb5-8376f20d1e08"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "canonical_name": "AS Tiga Sport",
+      "association_code": "NCL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl26;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_5178d2d4-d5ea-5545-8419-8b281615f22a"
+    },
+    {
+      "club_id": "8d17ebf994f8d3e1b7aa",
+      "canonical_name": "AS Vénus",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl26",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_46b2610a-b557-5c07-a34e-e538ff3762b0"
+    },
+    {
+      "club_id": "7d03336f59291e618be6",
+      "canonical_name": "Auckland City FC",
+      "association_code": "NZL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "cwcfield;cwcpaths;cwcrules;ic24;ofccl;ofccl26;ofccl_table;ofcfinal25;ofchist",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_709f0af5-dfd0-5ccd-a8bb-1d1ae79a8b72"
+    },
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "canonical_name": "Auckland FC",
+      "association_code": "NZL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ic26;ofc_rules;ofcfinal26;ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_faabbe85-6935-5c6a-98ea-cc611c43c146"
+    },
+    {
+      "club_id": "e8688f814b5fa79dd3e4",
+      "canonical_name": "Auckland United",
+      "association_code": "NZL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "chatham",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_0e946ac5-95b4-51d9-88f2-4ab300ec5255"
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "canonical_name": "Bula FC",
+      "association_code": "FIJ",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_04fa934a-5ec9-5736-922a-c0ffbca652bb"
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "canonical_name": "Central Coast FC",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl26;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_0687024a-dac6-5eb7-9d2b-8a5952261e01"
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "canonical_name": "Galaxy FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl26",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_2beade27-3a91-521f-96e7-a512df4e28d1"
+    },
+    {
+      "club_id": "5e62977b61e4bc0f424d",
+      "canonical_name": "Hekari United FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "hekari_continuity;ofccl;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_623cf565-3fd0-5bf7-b192-d5f3cb6ee26a"
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "canonical_name": "Ifira Black Bird FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_414fc99a-5087-5a78-ac26-3dcfa4e86cd3"
+    },
+    {
+      "club_id": "6304795c176164e0a6b7",
+      "canonical_name": "Lae City FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl26",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_5d9741c7-206f-5003-9895-3e8150f3bdb8"
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "canonical_name": "PNG Hekari FC",
+      "association_code": "PNG",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "hekari_continuity;ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_69715c05-f0e7-5079-b3dd-71798aa89f1c"
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "canonical_name": "Rewa FC",
+      "association_code": "FIJ",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl26;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_96aa7ac4-ee7a-54e6-96ff-de1ab250beaf"
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "canonical_name": "Solomon Kings FC",
+      "association_code": "SOL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_886f234c-4144-55ae-8f62-9743d0b03671"
+    },
+    {
+      "club_id": "c4f6788c8f75c69a4695",
+      "canonical_name": "South Island United",
+      "association_code": "NZL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_a41460b4-6546-5b51-bbc4-e9e01b91acf3"
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "canonical_name": "South Melbourne FC",
+      "association_code": "AUS",
+      "confederation_id": "AFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_d99354de-d4a4-537e-a9fc-a4f2f679887a"
+    },
+    {
+      "club_id": "38c6ecfb7547404f0b3d",
+      "canonical_name": "Tahiti United",
+      "association_code": "TAH",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_b518ff35-fcd5-5eb3-b100-7560f502b8d6"
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "canonical_name": "Tupapa Maraerenga FC",
+      "association_code": "COK",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofccl;ofccl26;ofccl_table",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_41b241ab-75d5-55a3-812e-03efa951445c"
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "canonical_name": "Vanuatu United FC",
+      "association_code": "VAN",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "ofcpro",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_53fdd514-d620-56a5-8b95-6e1d027a9e85"
+    },
+    {
+      "club_id": "924857cd3327497fe443",
+      "canonical_name": "Wellington Olympic",
+      "association_code": "NZL",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "chatham",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced",
+      "seed_id": "gc_466c461b-a5e1-5966-8653-32742ff99937"
+    }
+  ],
+  "prior_memberships": [
+    {
+      "club_id": "a42268b417d201efc7b7",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "c4f6788c8f75c69a4695",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "4ccdcee2dca22d0cf064",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "293b604ee588671c9184",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "3acdc925e99935e31e69",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "38c6ecfb7547404f0b3d",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "4a98e102ff9b75e4a173",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "77e76d378f233f0f168e",
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "source_ids": "ofcpro",
+      "known_by": "2025-10-29",
+      "cutoff_basis": "dated_source",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "7d03336f59291e618be6",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "9dc9a21d13d33e475264",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "902bd102b9fa39769f47",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "5e62977b61e4bc0f424d",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl;ofccl_table",
+      "known_by": "2025-04-30",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "7d03336f59291e618be6",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "1fcfbe096a34c8e79895",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "8d17ebf994f8d3e1b7aa",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "9f7d802fe272394ebcbd",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "bd38f2b5691e9db509a8",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "6304795c176164e0a6b7",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "de65db62f8d4e1c1d305",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "8e424c112b9d94435ad5",
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "source_ids": "ofccl26",
+      "known_by": "2026-08-09",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    }
+  ],
+  "associate_clubs": [
+    {
+      "club_id": "d3c346e5a96f1fe6cf2a",
+      "seed_id": "gc_da9fa20e-4ba5-5bbf-930d-f491ca9df722",
+      "canonical_name": "Nauti",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "8974bd1093654c110a8d",
+      "seed_id": "gc_c964d545-2ffe-5a0a-9bc9-76f7c6c2f763",
+      "canonical_name": "Lakena",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "957bb58849fc00a7eec2",
+      "seed_id": "gc_bbea8886-d915-5db7-9f13-2855778554b6",
+      "canonical_name": "Tamanuku",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "1a8f3174d7b151047621",
+      "seed_id": "gc_35300629-e17f-5769-b8e6-7fc48398bf63",
+      "canonical_name": "Tofaga",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "7786766df819c06b872a",
+      "seed_id": "gc_83d73b5d-625e-5fdc-ad1b-9d0cfa01d8ed",
+      "canonical_name": "Manu Laeva",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "0ec9f97ccc9de83fec3c",
+      "seed_id": "gc_9c4a5180-9c5e-52ef-8600-89fe2633bcb4",
+      "canonical_name": "Ha'apai",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "11311df220da0f7ffb45",
+      "seed_id": "gc_33f46a22-3143-5f63-b7ef-9467f52b8cf3",
+      "canonical_name": "Destroyer",
+      "association_code": "TUV",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ato",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "9029b52a2da0bfee64d8",
+      "seed_id": "gc_f7fa9050-a2e2-56b6-adc4-cf3912a0542d",
+      "canonical_name": "Rainbow FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "8b8d1aba406eacbd0d74",
+      "seed_id": "gc_723aa164-be45-5817-8785-624f7b8bd942",
+      "canonical_name": "Tekinati FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "1eaedc76763233038982",
+      "seed_id": "gc_d8ca5915-5af9-5074-99db-8d814437c6e3",
+      "canonical_name": "Tentanini FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "cef47d3e1b9c9aeb2327",
+      "seed_id": "gc_a2f08496-701d-5f43-9617-3db1bf51a898",
+      "canonical_name": "Goodlife FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "517315574199b1cafc71",
+      "seed_id": "gc_90485e80-3d9c-52b5-a083-7df450f57d82",
+      "canonical_name": "Liema FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "dc75b3a01ac0688eafdb",
+      "seed_id": "gc_cdfa77c3-7946-5988-89cd-0d4b1136bd24",
+      "canonical_name": "Eita FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "a7da5153ca3be5963313",
+      "seed_id": "gc_b968f48f-2971-5df3-88ad-1fb0f4cbde67",
+      "canonical_name": "Teaoraereke FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "3e744e4fc91bbfb2d77d",
+      "seed_id": "gc_fe57ed2c-f280-58dd-94ba-8f2e4ce64d1c",
+      "canonical_name": "Waterfront FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "5eb4eadba05fb39c533e",
+      "seed_id": "gc_8b1f6b63-aa2d-5213-ba57-75c01313f3ea",
+      "canonical_name": "Bairiki FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "330ef33063723d36baa3",
+      "seed_id": "gc_8fce514b-9e37-5411-9831-4e1673fdcff9",
+      "canonical_name": "Dijoren FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "1c255ddb24ba4089be2c",
+      "seed_id": "gc_3ecd64be-9757-5712-aaad-5f66bad5de5d",
+      "canonical_name": "Outbreak FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "1bc5ead0ec45cee70452",
+      "seed_id": "gc_c70a4de1-13e7-54a9-91fc-18827e18b373",
+      "canonical_name": "Profound FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "31b66cc699b8fb837211",
+      "seed_id": "gc_22aaff7a-e797-58e5-8afc-157a7b225bb1",
+      "canonical_name": "Temwaiku FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    },
+    {
+      "club_id": "0d3e489daa992beb16b4",
+      "seed_id": "gc_bd01c00b-0417-5418-b290-45f7f7331367",
+      "canonical_name": "Vodafone FC",
+      "association_code": "KIR",
+      "confederation_id": "OFC",
+      "club_kind": "senior",
+      "identity_status": "candidate_crosswalk_required",
+      "evidence_ids": "oce_ak2",
+      "strength_rating": "",
+      "rating_system": "",
+      "rating_as_of": "",
+      "rating_source_id": "",
+      "rating_status": "not_sourced"
+    }
+  ],
+  "associate_memberships": [
+    {
+      "club_id": "d3c346e5a96f1fe6cf2a",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "8974bd1093654c110a8d",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "957bb58849fc00a7eec2",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "1a8f3174d7b151047621",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "7786766df819c06b872a",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "0ec9f97ccc9de83fec3c",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "11311df220da0f7ffb45",
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ato",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "secondary"
+    },
+    {
+      "club_id": "9029b52a2da0bfee64d8",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "8b8d1aba406eacbd0d74",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "1eaedc76763233038982",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "cef47d3e1b9c9aeb2327",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "517315574199b1cafc71",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "dc75b3a01ac0688eafdb",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "a7da5153ca3be5963313",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "3e744e4fc91bbfb2d77d",
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "5eb4eadba05fb39c533e",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "330ef33063723d36baa3",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "1c255ddb24ba4089be2c",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "1bc5ead0ec45cee70452",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "31b66cc699b8fb837211",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    },
+    {
+      "club_id": "0d3e489daa992beb16b4",
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "source_ids": "oce_ak2",
+      "known_by": "2026-12-27",
+      "cutoff_basis": "conservative_historical_bound",
+      "evidence_status": "official"
+    }
+  ]
+}

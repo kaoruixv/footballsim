@@ -1,0 +1,937 @@
+{
+  "addedRows": 5054,
+  "baseline": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
+  "clubEvidence": {
+    "crestReference": 1650,
+    "profileGrounds": 727,
+    "ratingEvidence": 666,
+    "venueHistory": 26
+  },
+  "clubs": 5083,
+  "continuityLinks": 36,
+  "coverage": {
+    "2026-01-01": {
+      "AUT": {
+        "fallback": 12,
+        "feeder": 4,
+        "levels": {
+          "1": {
+            "baselineCore": 12,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 12
+          },
+          "2": {
+            "baselineCore": 15,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 15
+          },
+          "3": {
+            "baselineCore": 50,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 50
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 16
+          }
+        },
+        "outsideLeague": [],
+        "target": 3
+      },
+      "BEL": {
+        "fallback": 16,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 16,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 16
+          },
+          "2": {
+            "baselineCore": 17,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 17
+          },
+          "3": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 28
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 50
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 65
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "ENG": {
+        "fallback": 0,
+        "feeder": 9,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "3": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "4": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "5": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "6": {
+            "baselineCore": 48,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 48
+          },
+          "7": {
+            "baselineCore": 88,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 88
+          },
+          "8": {
+            "baselineCore": 176,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 176
+          },
+          "9": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 16,
+            "members": 318
+          }
+        },
+        "outsideLeague": [],
+        "target": 8
+      },
+      "ESP": {
+        "fallback": 20,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 22,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 22
+          },
+          "3": {
+            "baselineCore": 40,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 40
+          },
+          "4": {
+            "baselineCore": 90,
+            "baselineFeeders": 0,
+            "divisions": 5,
+            "members": 90
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 18,
+            "members": 324
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 134
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "FRA": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 17,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 17
+          },
+          "4": {
+            "baselineCore": 48,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 48
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 112
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 56
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "GER": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "4": {
+            "baselineCore": 90,
+            "baselineFeeders": 0,
+            "divisions": 5,
+            "members": 90
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 237,
+            "divisions": 14,
+            "members": 237
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 35,
+            "members": 587
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "ITA": {
+        "fallback": 20,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "3": {
+            "baselineCore": 60,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 60
+          },
+          "4": {
+            "baselineCore": 162,
+            "baselineFeeders": 0,
+            "divisions": 9,
+            "members": 162
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 28,
+            "members": 471
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "NED": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "3": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "4": {
+            "baselineCore": 36,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 36
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 64
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 112
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "POR": {
+        "fallback": 18,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 20
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 56
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 9,
+            "members": 139
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "SUI": {
+        "fallback": 12,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 12,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 12
+          },
+          "2": {
+            "baselineCore": 10,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 10
+          },
+          "3": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "4": {
+            "baselineCore": 48,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 48
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 14
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      }
+    },
+    "2026-07-01": {
+      "AUT": {
+        "fallback": 12,
+        "feeder": 4,
+        "levels": {
+          "1": {
+            "baselineCore": 12,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 12
+          },
+          "2": {
+            "baselineCore": 16,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 16
+          },
+          "3": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 5,
+            "members": 63
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 9,
+            "members": 142
+          }
+        },
+        "outsideLeague": [],
+        "target": 3
+      },
+      "BEL": {
+        "fallback": 18,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 15,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 15
+          },
+          "3": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 28
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 50
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 65
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "ENG": {
+        "fallback": 0,
+        "feeder": 9,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "3": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "4": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "5": {
+            "baselineCore": 24,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 24
+          },
+          "6": {
+            "baselineCore": 48,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 48
+          },
+          "7": {
+            "baselineCore": 88,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 88
+          },
+          "8": {
+            "baselineCore": 176,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 176
+          },
+          "9": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 16,
+            "members": 317
+          }
+        },
+        "outsideLeague": [],
+        "target": 8
+      },
+      "ESP": {
+        "fallback": 20,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 22,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 22
+          },
+          "3": {
+            "baselineCore": 40,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 40
+          },
+          "4": {
+            "baselineCore": 90,
+            "baselineFeeders": 0,
+            "divisions": 5,
+            "members": 90
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 18,
+            "members": 324
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 136
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "FRA": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 49
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 8,
+            "members": 111
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 28
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "GER": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "4": {
+            "baselineCore": 91,
+            "baselineFeeders": 0,
+            "divisions": 5,
+            "members": 91
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 239,
+            "divisions": 14,
+            "members": 239
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 11,
+            "members": 188
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "ITA": {
+        "fallback": 20,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "2": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "3": {
+            "baselineCore": 60,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 60
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 9,
+            "members": 162
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 28,
+            "members": 463
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "NED": {
+        "fallback": 18,
+        "feeder": 6,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 20
+          },
+          "3": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 36
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 64
+          },
+          "6": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 14
+          }
+        },
+        "outsideLeague": [],
+        "target": 5
+      },
+      "POR": {
+        "fallback": 18,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "2": {
+            "baselineCore": 18,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "3": {
+            "baselineCore": 20,
+            "baselineFeeders": 0,
+            "divisions": 2,
+            "members": 20
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 4,
+            "members": 56
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 9,
+            "members": 132
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      },
+      "SUI": {
+        "fallback": 11,
+        "feeder": 5,
+        "levels": {
+          "1": {
+            "baselineCore": 12,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 12
+          },
+          "2": {
+            "baselineCore": 10,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 10
+          },
+          "3": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 18
+          },
+          "4": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 3,
+            "members": 48
+          },
+          "5": {
+            "baselineCore": 0,
+            "baselineFeeders": 0,
+            "divisions": 1,
+            "members": 14
+          }
+        },
+        "outsideLeague": [],
+        "target": 4
+      }
+    }
+  },
+  "divisions": 467,
+  "excluded": [
+    {
+      "date": "2025-06-30",
+      "event": "resigned",
+      "group": "2026-01-01/ENG.9.ncep",
+      "name": "Farsley Celtic",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Northern_Counties_East_Football_League"
+    },
+    {
+      "date": "2025-11-05",
+      "event": "resignation announced",
+      "group": "2026-01-01/ENG.9.wlp",
+      "name": "Nailsea & Tickenham",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Western_Football_League"
+    },
+    {
+      "date": "2026-06-30",
+      "event": "resigned",
+      "group": "2026-07-01/ENG.9.nl1",
+      "name": "Boro Rangers",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Northern_Football_League"
+    }
+  ],
+  "families": {
+    "registry": 150,
+    "review": 166,
+    "unclassified": 4767
+  },
+  "feederRows": 3411,
+  "finalArchiveMatch": null,
+  "importSha256": "d1d8675ae9513111530431dd615d05393f3c42bece8fce00365e9fccddca82f6",
+  "julyRestored": {
+    "AUT.3": 63,
+    "FRA.4": 49,
+    "ITA.4": 162,
+    "NED.4": 36,
+    "SUI.3": 18,
+    "SUI.4": 48
+  },
+  "memberships": 8081,
+  "newIds": 3082,
+  "outstanding": {
+    "AUT": "January feeder evidence covers Vienna only. July includes nine state tables but some have undated live URLs. Confirm licences, Süd progression, stadium requirements and replacements.",
+    "BEL": "VV and francophone streams represented. Verify licence, U23 exceptions and playoff nominations, and affiliation changes.",
+    "ENG": "Both starts include all 16 Step 5 groups. Reconcile FA revisions, late exits, vacancy order, ground grading and Step 4 lateral moves before admission.",
+    "ESP": "Regional evidence limited to Andalucía, Catalunya, Comunitat Valenciana, Aragón and La Rioja. Sevilla C moved up and the regional replacement remains open. Check dependents, aliases, autonomous-community and territorial cup entries.",
+    "FRA": "R1 covers only two Auvergne-Rhône-Alpes pools at both starts plus two Brittany pools in January. Confirm DNCG appeals and Group H's 13-team field. Regional lists are provisional.",
+    "GER": "35 January feeder divisions, 11 July. July lacks Bavaria, Hesse, Baden, Südbaden, Württemberg, Westfalen, Mittelrhein, Niedersachsen, Hamburg, Bremen and Schleswig-Holstein. Check 2026/27 reforms, licences and parent eligibility.",
+    "ITA": "28 Eccellenza groups in each season. Administrative withdrawals, successor identities, repechage and regional promotions need committee confirmation. Excluded withdrawn Montescaglioso and Chieti from their respective reported tables pending exact exit dates.",
+    "NED": "Eight January Eerste Klasse groups. July A only. Confirm period titles, Jong pathways and reserve team status.",
+    "POR": "Nine district lists per start. Missing associations and island qualifying routes. Confirm annual nominations and licence decisions.",
+    "SUI": "Only interregional Group 5 supported in both starts. Groups 1–4 unresolved. A directory labelled 2026/27 still lists promoted Gossau in Group 5 and was rejected. Confirm Liechtenstein and academy eligibility."
+  },
+  "readyForSimulation": false,
+  "scope": "observed membership, not certified admissions",
+  "similarNames": [
+    [
+      "5f39b494b6beab6f1f2c",
+      "b72647d3260779f30088"
+    ],
+    [
+      "6fbb2a0f4d28b4bae5f1",
+      "82c6169d5b896e551047"
+    ],
+    [
+      "94e818b49f6f51b8a3c9",
+      "ec48400a232d2629ef3a"
+    ],
+    [
+      "c71abb7cb66162cd1f26",
+      "r3-GER.5-SV%20Tasmania%20Berlin"
+    ]
+  ],
+  "venueObservations": 1336
+}

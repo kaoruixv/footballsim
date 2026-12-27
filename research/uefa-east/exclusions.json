@@ -1,0 +1,162 @@
+[
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "1",
+    "name": "Bacău II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "2",
+    "name": "Sepsi OSK Sfântu Gheorghe II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "2",
+    "name": "Petrolul Ploiești II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "2",
+    "name": "Oțelul Galați II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "3",
+    "name": "FCSB II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "3",
+    "name": "Dinamo 1948 II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "3",
+    "name": "Voluntari II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "5",
+    "name": "Universitatea Craiova II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "5",
+    "name": "FCU 1948 Craiova",
+    "reason": "excluded",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "ROU",
+    "group": "7",
+    "name": "Hidro Mecanica Șugag 1984",
+    "reason": "excluded",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "1",
+    "name": "Bacău II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "2",
+    "name": "Sepsi OSK Sfântu Gheorghe II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "4",
+    "name": "Oțelul Galați II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "5",
+    "name": "FCSB II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "5",
+    "name": "Dinamo 1948 II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "5",
+    "name": "Voluntari II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "6",
+    "name": "Universitatea Craiova II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 7,
+    "association": "ROU",
+    "group": "7",
+    "name": "Politehnica Timișoara II",
+    "reason": "reserve",
+    "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III"
+  },
+  {
+    "start": 1,
+    "association": "GRE",
+    "group": "3",
+    "name": "Thesprotos",
+    "reason": "withdrawn-or-expelled",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Gamma_Ethniki"
+  },
+  {
+    "start": 1,
+    "association": "GRE",
+    "group": "5",
+    "name": "Rodos",
+    "reason": "withdrawn-or-expelled",
+    "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Gamma_Ethniki"
+  }
+]

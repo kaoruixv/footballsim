@@ -1,0 +1,589 @@
+{
+  "base_sha256": "5af9c9def5b5e7fe76931d6dd7f25f3f6b9064fc4a2f89813e92b95961e434d2",
+  "as_of": "2026-12-27",
+  "reused_clubs": 21,
+  "new_clubs": 253,
+  "new_memberships": 465,
+  "reference_only_associates": 21,
+  "grounds": 79,
+  "reserves": 15,
+  "ratings": 9,
+  "crest_references": 8,
+  "gaps": [
+    "SOL and PNG direct second-tier promotion not established.",
+    "VAN regional depth beyond Port Vila limited to seven other association representatives.",
+    "ASA domestic season 2025 only. KIR and TUV outside R6 nation registry.",
+    "NZ feeder placements subject to 2027 restructure. Nelson field inferred from fixtures.",
+    "No universal licensing, stadium or crest clearance. Ratings undated and unsuitable for historical seeding.",
+    "2027 OFC qualifying winner pending. Domestic cups and earlier continental seasons selective."
+  ],
+  "coverage": [
+    {
+      "competition_id": "ofc_pro",
+      "edition": "2026",
+      "entry_stage": "final_entry_field",
+      "rows": 8,
+      "scope": "R6",
+      "competition_type": "professional_licensed",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "group_stage",
+      "rows": 8,
+      "scope": "R6",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "group_stage",
+      "rows": 8,
+      "scope": "R6",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "fij_premier",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "fij_viti",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 4,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "fij_senior_final"
+    },
+    {
+      "competition_id": "fij_vanua",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "fij_senior_final"
+    },
+    {
+      "competition_id": "tah_l1",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "tah_l2",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 5,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "tah_l1"
+    },
+    {
+      "competition_id": "tah_moorea",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "regional_league",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "tah_l1",
+      "edition": "2026/27",
+      "entry_stage": "membership",
+      "rows": 15,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "tah_moorea",
+      "edition": "2026/27",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "regional_league",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ncl_super",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ncl_nord",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 9,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_super"
+    },
+    {
+      "competition_id": "ncl_sud",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_super"
+    },
+    {
+      "competition_id": "ncl_lifou",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 7,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_interiles"
+    },
+    {
+      "competition_id": "ncl_mare",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 5,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_interiles"
+    },
+    {
+      "competition_id": "ncl_ouvea",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 5,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_interiles"
+    },
+    {
+      "competition_id": "sol_s",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "van_pv_super",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "listed field",
+      "competition_type": "regional_league",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "van_pv_premier",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "van_pv_super"
+    },
+    {
+      "competition_id": "png_psl",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "cok_rarotonga",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "asa_ffas",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 11,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "sam_upolu",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "tuv_a",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 7,
+      "scope": "associate only",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_northern",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_central",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_southern",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_nrfl",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "nzl_northern"
+    },
+    {
+      "competition_id": "nzl_cl2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "nzl_central"
+    },
+    {
+      "competition_id": "nzl_cpl",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "nzl_southern"
+    },
+    {
+      "competition_id": "nzl_spl",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 9,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "nzl_southern"
+    },
+    {
+      "competition_id": "nzl_nelson",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "fixture-derived",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "nzl_southern"
+    },
+    {
+      "competition_id": "nzl_championship",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 11,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_national",
+      "edition": "2027",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "van_vff_cl",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "png_ncc",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "domestic_cup",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "tga_major",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "fij_fact",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "domestic_cup",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "fij_bog",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "domestic_cup",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "fij_idc_super",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "domestic_cup",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ncl_cup",
+      "edition": "2026",
+      "entry_stage": "semifinals",
+      "rows": 4,
+      "scope": "semifinalists only",
+      "competition_type": "domestic_cup",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2025",
+      "entry_stage": "qualifying",
+      "rows": 3,
+      "scope": "listed field",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2026",
+      "entry_stage": "qualifying",
+      "rows": 4,
+      "scope": "listed field",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2027",
+      "entry_stage": "qualifying",
+      "rows": 4,
+      "scope": "listed field",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_cl",
+      "edition": "2027",
+      "entry_stage": "group_stage",
+      "rows": 7,
+      "scope": "seven direct, qualifier pending",
+      "competition_type": "continental_amateur",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ofc_pro",
+      "edition": "2027",
+      "entry_stage": "final_entry_field",
+      "rows": 8,
+      "scope": "listed field",
+      "competition_type": "professional_licensed",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "aus_aleague_men",
+      "edition": "2025/26",
+      "entry_stage": "membership",
+      "rows": 2,
+      "scope": "NZ entrants only",
+      "competition_type": "professional_cross_border",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "aus_aleague_men",
+      "edition": "2026/27",
+      "entry_stage": "membership",
+      "rows": 2,
+      "scope": "NZ entrants only",
+      "competition_type": "professional_cross_border",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ncl_interiles",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 3,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "ncl_super"
+    },
+    {
+      "competition_id": "fij_senior_final",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 2,
+      "scope": "listed field",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "fij_premier"
+    },
+    {
+      "competition_id": "fij_premier",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "ncl_super",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "sol_s",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "cok_rarotonga",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_northern",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 12,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_central",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_southern",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 10,
+      "scope": "listed field",
+      "competition_type": "regional_qualifier",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "nzl_championship",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 11,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "van_vff_cl",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 7,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "png_psl",
+      "edition": "2025",
+      "entry_stage": "membership",
+      "rows": 11,
+      "scope": "listed field",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "kir_kiff_1",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 8,
+      "scope": "associate only",
+      "competition_type": "domestic_championship",
+      "pathway_target": null
+    },
+    {
+      "competition_id": "kir_kiff_2",
+      "edition": "2026",
+      "entry_stage": "membership",
+      "rows": 6,
+      "scope": "associate only",
+      "competition_type": "feeder_or_playoff",
+      "pathway_target": "kir_kiff_1"
+    }
+  ]
+}
