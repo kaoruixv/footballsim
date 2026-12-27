@@ -1,10 +1,11 @@
 # Current project status (short handoff)
 
-## FootballSim 1.4.2 club GUI alignment · 2026-12-27
+## FootballSim 1.4.2 R2 GUI · 2026-12-27
 
-- Private worktree `work/142-gui`, branch `codex/142-gui`, payload `bed8462e` from `c90cc2c9`. Club workspace uses national rail/command-bar/tournament styles, compact shared-calendar actions, responsive competition tabs and isolated round controls. Existing match centres, sortable tables, separate knockout stages, independent competition actions and save/engine logic retained.
-- Pin/unpin/reorder any competition in the timeline's picker, without a six-pin cap; per-timeline browser-local preferences survive reloads (not embedded in save exports). Added pin helper/SSR and desktop/mobile reload regression.
-- PASS production build, club UI SSR and both January/July isolated match/round/league, history, replay, shared date and relegation checks (`/tmp/fs142-gui-final-{build,ui,season}.log`). Five browser checks blocked by localhost EPERM before assertions; visual and pin reload verification still pending on the host. Run `bash scripts/clubIntegratedBrowserQa.sh --only=clubCompetitionBrowser,clubUiBrowser,clubMatchBrowser,clubBrowser,combinedCalendarBrowser`. No full release gate requested; no push/deployment.
+- Verified `e98453aa` on `codex/142-gui` directly from `32d772a1`. Preserved unlimited timeline pins, sortable tables, separate knockout stages and isolated simulation. Switching pins retains the current tab. Added Big five pyramids, All playable, named device-local presets per snapshot, mode tutorials, shared reports, pre-match team editing for Detailed competitions, date controls and mobile layouts.
+- R7 integration uses the existing ClubLink and profile provider. No profile API, sourced data, save format or simulation rule changes. Pins and presets stay on the device.
+- PASS production build, clubUi SSR and Chromium desktop/mobile scripts clubLauncherBrowser, clubCompetitionBrowser, clubUiBrowser, clubMatchBrowser, clubBrowser, combinedCalendarBrowser and regenerationBrowser (320–1440px). Verified eight-pin reorder and reload, profiles, calendar date boundaries, isolated progression, branching, recovery, tactics, playback and regeneration.
+- Ready for integration review. Full release QA remains pending. No push, merge or deployment.
 
 ## FootballSim 1.4.2 sortable tables and knockout stages · 2026-12-27
 
