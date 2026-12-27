@@ -37,6 +37,9 @@ def regional(db, ids, names):
             for owner in [f.get('parent'), *f.get('parentByDate', {}).values()]:
                 parent(k, owner, 'west')
         lead(k, x.get('crestSource', {}).get('url'), 'west')
+    for child, by_date in read(D/'east-parents.json').items():
+        for owner in by_date.values():
+            parent(child, owner, 'uefa-east/logos')
     for line in (R/'uefa-east/members.jsonl').read_text().splitlines():
         x = json.loads(line)
         parent(x['id'], (x.get('family') or {}).get('parent'), 'uefa-east')
@@ -85,6 +88,8 @@ def audit(db):
     db.executescript("""
     CREATE TABLE artwork(path TEXT PRIMARY KEY,sha256 TEXT,bytes INTEGER,pixels TEXT,
         webp TEXT,webp_bytes INTEGER,url TEXT,rights TEXT,source TEXT,label TEXT);
+    CREATE TABLE crest_decision(club_id TEXT PRIMARY KEY REFERENCES club,reason TEXT,
+        selected_sha256 TEXT,decision TEXT);
     CREATE TABLE crest_family(club_id TEXT REFERENCES club,parent TEXT REFERENCES club,source TEXT);
     CREATE TABLE crest_lead(club_id TEXT REFERENCES club,url TEXT,source TEXT);
     CREATE TABLE crest(club_id TEXT PRIMARY KEY REFERENCES club,path TEXT REFERENCES artwork,
@@ -115,7 +120,7 @@ def audit(db):
         if path in additions:
             x = additions[path]
             assert row[0]==x['file_sha256']
-            info = [x['url'],'no documented redistribution grant',x['page'],x['name']]
+            info = [x['url'],x.get('rights','no documented redistribution grant'),x['page'],x['name']]
             if p.parent==PUBLIC:
                 assert sources[p.name]==x['url']
                 assert sorted(x['name'].split())==sorted(k for k,v in manifest.items() if v==p.name)
@@ -166,6 +171,25 @@ def audit(db):
         if len({assets[p][3] for p in paths})>1:
             flags[k].add('conflicting-art')
         paths.sort(key=lambda p:(Path(p).stem!=k,p))
+    # Decisions approve only the exact assignment reviewed. They never clear
+    # identity holds for parent reuse, player data or membership consolidation.
+    decisions = read(D/'decisions.json')
+    approved = set()
+    for k,x in decisions.items():
+        if not direct.get(k):
+            continue
+        path = direct[k][0]
+        review = ','.join(sorted(flags[k]))
+        sha, _, _, digest, _ = assets[path]
+        candidates = sorted(assets[p][0] for p in direct[k])
+        peers = sorted(sharing[digest]) if 'shared' in flags[k] else []
+        if (review==x['reason'] and sha==x['selected'] and candidates==x['candidates']
+                and peers==x['shared'] and names[k]==(x['association'],x['name'])
+                and db.execute('SELECT label FROM artwork WHERE path=?',(path,)).fetchone()==(x['label'],)):
+            db.execute('INSERT INTO crest_decision VALUES(?,?,?,?)',(k,review,sha,x['decision']))
+            approved.add(k)
+            if review=='conflicting-art':
+                flags[k].remove(review)
     for k in sorted(names):
         v = owners.get(k)
         path = owner = None
@@ -178,7 +202,8 @@ def audit(db):
             path,owner,method = direct[v][0],v,'parent'
         elif v and direct[v]:
             flags[k].add('parent-review')
-        db.execute('INSERT INTO crest VALUES(?,?,?,?,?)',(k,path,method,owner,','.join(sorted(flags[k]))))
+        review = '' if k in approved else ','.join(sorted(flags[k]))
+        db.execute('INSERT INTO crest VALUES(?,?,?,?,?)',(k,path,method,owner,review))
     competitions(db, manifest, additions)
     reports(db)
 
@@ -214,6 +239,21 @@ def reports(db):
             writer = csv.writer(f,lineterminator='\n')
             writer.writerow([r[0] for r in cur.description])
             writer.writerows(cur)
+    write('associations', """WITH teams AS (
+        SELECT host, start, count(DISTINCT club_id) clubs,
+            count(DISTINCT CASE WHEN path IS NULL THEN club_id END) missing,
+            count(DISTINCT CASE WHEN role='feeder' THEN club_id END) feeders,
+            count(DISTINCT CASE WHEN role='feeder' AND path IS NULL THEN club_id END) missing_feeders
+        FROM membership JOIN crest USING(club_id) WHERE role NOT IN ('pool','playoff')
+        GROUP BY host,start
+    ), marks AS (
+        SELECT host,count(DISTINCT code) codes,
+            count(DISTINCT CASE WHEN kind='missing' THEN code END) missing_codes,
+            count(DISTINCT CASE WHEN kind='organizer' THEN code END) organizer
+        FROM logo_scope JOIN competition_logo USING(code) GROUP BY host
+    )
+    SELECT host,start,clubs,missing,feeders,missing_feeders,codes,missing_codes,organizer
+    FROM teams LEFT JOIN marks USING(host) ORDER BY host,start""")
     write('coverage', """WITH placements AS (
         SELECT DISTINCT host,coalesce(tier,'') tier,role,start,club_id FROM membership
     ), levels AS (
@@ -229,6 +269,8 @@ def reports(db):
     GROUP BY host,tier,role,start ORDER BY host,tier,role,start""")
     write('competitions', """SELECT host,tier,role,code,kind,path FROM logo_scope
         JOIN competition_logo USING(code) ORDER BY host,tier,role,code""")
+    write('resolved', """SELECT association,name,club_id,reason,selected_sha256,decision
+        FROM crest_decision JOIN club ON id=club_id ORDER BY association,club_id""")
     write('review', """SELECT association,name,club_id,method,review,path,webp FROM crest
         JOIN club ON id=club_id LEFT JOIN artwork USING(path)
         WHERE review!='' ORDER BY webp,association,club_id""")
@@ -240,7 +282,8 @@ def reports(db):
         WHERE method='missing' GROUP BY club_id ORDER BY association,club_id""")
     def counts(sql):
         return dict(db.execute(sql))
-    summary = dict(clubs=counts('SELECT method,count(*) FROM crest GROUP BY method'),
+    summary = dict(reviewed=db.execute('SELECT count(*) FROM crest_decision').fetchone()[0],
+                   clubs=counts('SELECT method,count(*) FROM crest GROUP BY method'),
                    competition_codes=counts('SELECT kind,count(*) FROM competition_logo GROUP BY kind'),
                    assets=counts("""SELECT 'files',count(*) FROM artwork UNION ALL
                        SELECT 'original_bytes',sum(bytes) FROM artwork UNION ALL

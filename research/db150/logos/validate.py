@@ -51,6 +51,13 @@ for host,tier,role,start,clubs in db.execute('SELECT host,tier,role,start,clubs 
     # Each coverage row must account for the same set size as the database.
     assert clubs==counts[host,tier,role,start]==db.execute("""SELECT count(DISTINCT club_id) FROM membership JOIN crest USING(club_id)
         WHERE host=? AND coalesce(tier,'')=? AND role=? AND start=?""",(host,tier,role,start)).fetchone()[0]
+decisions = json.loads((d/'decisions.json').read_text())
+assert set(decisions)=={k for k, in db.execute('SELECT club_id FROM crest_decision')}
+for k,sha,stored,review in db.execute("""SELECT club_id,selected_sha256,sha256,review
+        FROM crest_decision JOIN crest USING(club_id) JOIN artwork USING(path)"""):
+    assert sha==stored==decisions[k]['selected'] and not review, k
+assert not db.execute("""SELECT c.club_id FROM crest c JOIN crest_decision d ON c.owner=d.club_id
+    WHERE c.method='parent' AND d.reason!='conflicting-art'""").fetchall()
 packed = {}
 for path,sha,url,rights,key,size in db.execute('SELECT path,sha256,url,rights,webp,webp_bytes FROM artwork'):
     b = (root/path).read_bytes()
