@@ -130,7 +130,21 @@ try{
  assert(!undecided.get(fullIds[0]).some(m=>m.kind==='champion'))
  const reserve=tableMarks(late,pack,[pack],data.history,{...lateState,options:{...lateState.options,reserveParents:{[fullIds[0]]:fullIds[1]}}})
  assert(!reserve.get(fullIds[0]).some(m=>m.kind==='ucl'))
- const {rowOutcome}=await server.ssrLoadModule('/src/club/StandingsPresentation.tsx')
+ const {rowOutcome,confirmedMarks}=await server.ssrLoadModule('/src/club/StandingsPresentation.tsx')
+ const inf=(marks,id)=>confirmedMarks(marks.get(id)).map(m=>m.label)
+ assert.deepEqual(inf(marks,fullIds[0]),[],'Provisional league leaders have no INF')
+ assert.equal(rowOutcome(marks.get(fullIds[0])).kind,'DIRECT','Unconfirmed UEFA zone remains coloured')
+ const closeRace={...late,table:late.table.map((r,i)=>({...r,points:[70,69,68,68,67,60][i]??50-i}))}
+ const closeMarks=tableMarks(closeRace,pack,lateState.packs,annexHistory,annexState)
+ assert.equal(clinchedRanks(closeRace,pack,annexState).get(fullIds[0]).worst,5)
+ assert.deepEqual(inf(closeMarks,fullIds[0]),['UEL'],'Leader only has the fifth-place minimum guaranteed')
+ assert.deepEqual(inf(tableMarks({...closeRace,table:closeRace.table.map((r,i)=>i===5?{...r,points:67}:r)},pack,lateState.packs,data.history,lateState),fullIds[0]),['UECL'],'Legacy access guarantees the sixth-place minimum, not UCL')
+ assert.deepEqual(inf(tableMarks(closeRace,pack,lateState.packs,data.history,annexState),fullIds[0]),[],'Unknown allocation must not appear as confirmed')
+ const promotionRace={...lowerLate,table:lowerLate.table.map((r,i)=>({...r,points:[90,89,88,87,86,85,84,83][i]??60-i}))}
+ const promotionMarks=tableMarks(promotionRace,lowerPack,[pack,lowerPack],data.history,lateState)
+ assert.deepEqual(inf(promotionMarks,lowerIds[0]),['PO'],'Current automatic promotion zone only guarantees a playoff')
+ assert.equal(rowOutcome(promotionMarks.get(lowerIds[0])).kind,'DIRECT')
+
  assert.equal(rowOutcome(challenged.get(fullIds[17])).kind,'BUBBLE')
  assert.equal(rowOutcome(challenged.get(fullIds[19])).kind,'RELEGATED')
  const uefa={...pack,tier:null,competition:'UEFA.cl'}
@@ -138,6 +152,25 @@ try{
  const leaguePhase=tableMarks({...e,table:field,competition:uefa.competition,champion:field[12].club},uefa,[uefa],[])
  assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='PLAYOFF').length,16)
  assert.equal([...leaguePhase.values()].filter(list=>rowOutcome(list).kind==='DIRECT').length,8)
+ const uefaIds=field.map(r=>r.club)
+ const circle=uefaIds.flatMap((home,i)=>[1,2,3,4].map(distance=>({
+   id:home+'-'+distance,home,away:uefaIds[(i+distance)%36],stage:'league',counts:true,
+   score:distance===4?undefined:{hg:1,ag:0}
+ })))
+ const livePhase={...e,competition:'UEFA.cl',table:field.map((r,i)=>({...r,played:6,points:i===0?16:i<11?13:i<19?10:5})),fixtures:circle,movements:[]}
+ const liveMarks=tableMarks(livePhase,uefa,[uefa],[],lateState)
+ assert.equal(clinchedRanks(livePhase,uefa,lateState).get(uefaIds[0]).worst,19)
+ assert.deepEqual(inf(liveMarks,uefaIds[0]),['PO'],'UCL leader has at least the knockout playoff secured')
+ assert.equal(rowOutcome(liveMarks.get(uefaIds[0])).kind,'DIRECT','Leader still highlighted in the top-eight zone')
+ assert.deepEqual(inf(liveMarks,uefaIds[1]),['PO'])
+ assert.deepEqual(inf(liveMarks,uefaIds[18]),[],'Unsecured playoff zone stays blank')
+ const direct={...livePhase,table:livePhase.table.map((r,i)=>({...r,points:i===0?18:i<8?13:10}))}
+ assert.deepEqual(inf(tableMarks(direct,uefa,[uefa],[],lateState),uefaIds[0]),['R16'])
+ const finished={...livePhase,fixtures:circle.map(f=>({...f,score:{hg:1,ag:0}})),table:livePhase.table.map(r=>({...r,played:8}))}
+ const finalMarks=tableMarks(finished,uefa,[uefa],[],lateState)
+ assert.equal([...finalMarks.values()].flatMap(confirmedMarks).filter(m=>m.label==='R16').length,8)
+ assert.equal([...finalMarks.values()].flatMap(confirmedMarks).filter(m=>m.label==='PO').length,16)
+
  const groups=[fullIds.slice(0,5),fullIds.slice(5,10)]
  const pendingCup={...e,competition:'SCO.LeagueCup',splits:groups,table:e.table.slice(0,10),fixtures:[]}
  const bubble=tableMarks(pendingCup,{...pack,tier:null},[],[])

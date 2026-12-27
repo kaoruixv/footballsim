@@ -89,7 +89,6 @@
 @media(max-width:680px){.club-clock-label{flex:1 0 100%}.club-clock .fm-btn,.club-clock summary{font-size:12px;padding-inline:8px}.club-advance-options[open]{flex:1 0 100%}}
 .club-inf{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .club-mark{font-size:11px;font-weight:700;color:var(--color-heading)}
-.club-mark.provisional{font-weight:500;color:var(--color-muted)}
 .club-table-panel{min-width:0}
 .club-table-scroll{max-width:100%;overflow-x:auto}
 .club-standings{border-collapse:collapse;font-variant-numeric:tabular-nums}

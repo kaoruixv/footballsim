@@ -30,7 +30,7 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,74);
+  assert.equal(Object.keys(receipt.checks).length,75);
   assert.deepEqual(plan.find(([id])=>id==='world-cup-qualification'),['world-cup-qualification','node','scripts/worldCupQualification.mjs']);
   const scripts=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts;
   const international=scripts['test:international:browser'].split(' && ');

@@ -37,12 +37,21 @@ interface GroupStandingsCardProps {
   colSpanFull?: boolean;
 }
 
+export const ROW_EDGE_STYLE: Record<RowHighlightKind, string> = {
+  DIRECT: 'border-l-2 border-l-emerald-400',
+  PLAYOFF: 'border-l-2 border-l-sky-400',
+  UNL_PLAYOFF: 'border-l-2 border-l-violet-400',
+  BUBBLE: 'border-l-2 border-l-amber-400',
+  RELEGATED: 'border-l-2 border-l-rose-400',
+  NONE: '',
+};
+
 export const ROW_STYLE: Record<RowHighlightKind, string> = {
-  DIRECT: 'bg-emerald-500/[0.09] border-l-2 border-l-emerald-400',
-  PLAYOFF: 'bg-sky-500/[0.09] border-l-2 border-l-sky-400',
-  UNL_PLAYOFF: 'bg-violet-500/[0.09] border-l-2 border-l-violet-400',
-  BUBBLE: 'bg-amber-500/[0.09] border-l-2 border-l-amber-400',
-  RELEGATED: 'bg-rose-500/[0.09] border-l-2 border-l-rose-400',
+  DIRECT: 'bg-emerald-500/[0.09] ' + ROW_EDGE_STYLE.DIRECT,
+  PLAYOFF: 'bg-sky-500/[0.09] ' + ROW_EDGE_STYLE.PLAYOFF,
+  UNL_PLAYOFF: 'bg-violet-500/[0.09] ' + ROW_EDGE_STYLE.UNL_PLAYOFF,
+  BUBBLE: 'bg-amber-500/[0.09] ' + ROW_EDGE_STYLE.BUBBLE,
+  RELEGATED: 'bg-rose-500/[0.09] ' + ROW_EDGE_STYLE.RELEGATED,
   NONE: '',
 };
 

@@ -1,8 +1,8 @@
 import {continental,cups} from '../engine/club/global/catalogue'
 import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
-import {ROW_STYLE} from '../components/GroupStandingsCard'
-import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
+import {ROW_EDGE_STYLE} from '../components/GroupStandingsCard'
+import {confirmedMarks,HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {CompetitionPins} from './CompetitionPins'
 import {ClubRecord} from './profiles/ClubRecord'
@@ -213,7 +213,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
   const marks=phaseMarks??projectedMarks
   const previous=useMemo(()=>positionSnapshots(e,pack,state,true).at(-1)?.positions,[e,pack,state]);
   const form=useMemo(()=>recentForm(e.fixtures),[e.fixtures]);
-  const tableSort=useColumnSort(e.table??[],[(r,i)=>i,r=>e.clubs[r.club]?.name,r=>marks.get(r.club)?.map(m=>m.label).join(' '),r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.points,r=>form.get(r.club)?.reduce((n,f)=>n+(f.result==='W'?3:f.result==='D'?1:0),0)]);
+  const tableSort=useColumnSort(e.table??[],[(r,i)=>i,r=>e.clubs[r.club]?.name,r=>confirmedMarks(marks.get(r.club)).map(m=>m.label).join(' ')||undefined,r=>r.played,r=>r.won,r=>r.drawn,r=>r.lost,r=>r.gf,r=>r.ga,r=>r.gd,r=>r.points,r=>form.get(r.club)?.reduce((n,f)=>n+(f.result==='W'?3:f.result==='D'?1:0),0)]);
   return <>
     {phases.map(phase=><details key={phase.round} className="border-b border-line p-3 text-sm">
       <summary className="cursor-pointer font-semibold">R{phase.round} · {phase.label}</summary>
@@ -272,19 +272,19 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
       <button className="fm-btn m-2 sm:hidden" aria-expanded={full} onClick={()=>setFull(!full)}>{full?'Compact table':'Full table'}</button>
       <div className="club-table-scroll" tabIndex={0} role="region" aria-label="Competition standings"><table className={'fm-data club-standings w-full text-right text-xs sm:text-sm '+(full?'':'max-sm:[&_tr>:nth-child(n+5):nth-child(-n+9)]:hidden')}>
         <caption className="p-3 text-left text-xs text-muted">{preview?'Provisional order by points, goal difference and goals scored.':phases.length>1?'Overall standings.':'Standings.'} Point adjustments are included. Form: last five recorded competition results, oldest to latest.</caption>
-        <thead><tr>{['#','Club','Route','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=>(tableSort.header(h,i,i===1?'text-left':'',i===0?'ascending':undefined)))}</tr></thead>
+        <thead><tr>{['#','Club','INF','P','W','D','L','GF','GA','GD','Pts','Form (5)'].map((h,i)=>(tableSort.header(h,i,i===1?'text-left':'',i===0?'ascending':undefined)))}</tr></thead>
         <tbody>{tableSort.ordered.map(({row,index:i})=>{
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
-          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
+          return <tr key={row.club} data-zone={outcome.kind} className={ROW_EDGE_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-emerald-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <ClubLink club={e.clubs[row.club]}/>
             </span>
           </span>
           </th>
-          <td><span className="club-inf" title={outcome.label} aria-label={outcome.label}>
-            {list?.map(m=><span key={m.kind} className={'club-mark '+m.kind+(m.provisional?' provisional':'')}>{m.label}{m.provisional?'*':''}</span>)}
+          <td><span className="club-inf" title={outcome.label||undefined} aria-label={outcome.label||'No confirmed outcome'}>
+            {confirmedMarks(list).map(m=><span key={m.kind} className={'club-mark '+m.kind}>{m.label}</span>)}
           </span></td>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
           <td className="font-bold text-accent-ink">{row.points}{!!row.adjustment&&<small className="ml-1 text-muted" title="Points adjustment">({row.adjustment>0?'+':''}{row.adjustment})</small>}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>

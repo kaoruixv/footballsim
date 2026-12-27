@@ -213,7 +213,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     for(const [i,row] of e.table.slice(0,24).entries()){
       const rank=clinched.get(row.club)
       if(i<8)put(row.club,{kind:'direct',label:'R16',title:'Round of 16',provisional:!rank||rank.worst>8})
-      else put(row.club,{kind:'playoff',label:'PO',title:'Knockout playoff',provisional:!rank||rank.best<=8||rank.worst>24})
+      else put(row.club,{kind:'playoff',label:'PO',title:rank&&rank.best<=8&&rank.worst<=24?'At least knockout playoff secured':'Knockout playoff',provisional:!rank||rank.worst>24})
+      if(i<8&&rank&&rank.worst<=24&&rank.worst>8)put(row.club,{kind:'playoff',label:'PO',title:'At least knockout playoff secured'})
     }
     return marks
   }
@@ -249,7 +250,6 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
     for(const q of qualifiedClubs(state,year+1))if(e.clubs[q.club])
       put(q.club,{...europeanMark(q.competition,q.stage==='domestic'),title:q.stage==='domestic'?'Domestic nomination, pending UEFA access':'Confirmed UEFA entry'})
   }
-  const hasEuropean=[...marks.values()].some(list=>list.some(m=>m.kind==='ucl'||m.kind==='uel'||m.kind==='uecl'))
   // A completed league may still be waiting for cups, UEFA access or the
   // lower division. Do not erase its provisional zones while those settle.
   if(pack.tier===1&&!finalAccess){
@@ -274,12 +274,16 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
           const settledAllocation=access.referenceComplete||!!state&&(!state.packs.some(p=>p.competition.startsWith('UEFA.'))||year-1<seasonYear(state.start))
           const decision=options.regulations?.[e.competition+'/'+e.season]?.qualificationNomination
           const verifiedLocal=localSelectorApproved(host,year+1,options)||!!decision?.source?.trim()
-          const guarantee=state?.options.qualificationPolicy&&verifiedLocal&&rank&&'slots' in plan?minimumLeagueCompetition(plan,rank.worst,contested):undefined
-          const guaranteed=state?.options.qualificationPolicy?!!(access.referenceComplete&&guarantee&&competitionLabel(guarantee)===competitionLabel(slot)):settledAllocation&&rank&&rank.worst<=routes.filter(s=>competitionLabel(s)===competitionLabel(slot)).length+routes.findIndex(s=>competitionLabel(s)===competitionLabel(slot))
+          // Use the weakest route still guaranteed by the worst possible rank,
+          // not the (potentially stronger) route of today's position.
+          const guarantee=rank?(options.qualificationPolicy
+            ?access.referenceComplete&&verifiedLocal&&'slots' in plan?minimumLeagueCompetition(plan,rank.worst,contested):undefined
+            :settledAllocation?routes[rank.worst-1]:undefined):undefined
+          const guaranteed=!!guarantee&&competitionLabel(guarantee)===competitionLabel(slot)
           const marker=europeanMark(slot,!guaranteed)
           if(guaranteed)marker.title='At least '+competitionLabel(slot)+' secured through league position'
-          if(!hasEuropean||guaranteed&&marks.get(row.club)?.some(m=>m.kind===marker.kind))put(row.club,marker)
-          if(options.qualificationPolicy&&access.referenceComplete&&guarantee&&!guaranteed){
+          put(row.club,marker)
+          if(guarantee&&!guaranteed){
             const minimum=europeanMark(guarantee,false)
             put(row.club,{...minimum,title:'At least '+competitionLabel(guarantee)+' secured through league position'})
           }
@@ -320,6 +324,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       if(native?.promoted?.includes(club)||i<n){
         const confirmed=!!native?.promoted?.includes(club)||safe&&rank.worst<=n
         put(club,{label:'P',title:entrants.has(club)?'Promotion':'Automatic promotion',kind:'up',provisional:!confirmed})
+        if(!confirmed&&safe&&!route.automaticGap&&!route.periods&&eligible.length===e.table!.length&&rank.worst<=n+places)
+          put(club,{label:'PO',title:'At least promotion playoff secured',kind:'promotion'})
       }else if(route.combined){
         // Show rank-based comparisons only. Dutch period winners and champion-only
         // routes depend on the actual draw or champion, not a fixed rank cutoff.
@@ -328,8 +334,8 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
           dutch:0,moldova:2,estonia:2,champions:0,bulgaria:0,groupFinal:3}[route.combined]
         if(i<end&&!ties.length)put(club,{label:'PO',title:'Regional playoff comparison',kind:'comparison',provisional:true})
       }else if(i<n+places&&!route.periods&&(!native?.complete||route.challenge||route.challenges||route.includeIncumbent)){
-        const confirmed=safe&&!route.automaticGap&&eligible.length===e.table!.length&&rank.best>n&&rank.worst<=n+places
-        put(club,{label:'PO',title:'Promotion playoff',kind:'promotion',provisional:!confirmed})
+        const confirmed=safe&&!route.automaticGap&&eligible.length===e.table!.length&&rank.worst<=n+places
+        put(club,{label:'PO',title:confirmed&&rank.best<=n?'At least promotion playoff secured':'Promotion playoff',kind:'promotion',provisional:!confirmed})
       }
     })
   }
