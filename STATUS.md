@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## FootballSim 1.4.2 sortable tables and knockout stages · 2026-12-27
+
+- Private payload `bdcc9200` on `codex/142-match-panel` (work/141-live-followup), based on `dbd72c92`. Shared typed column sorting covers club/national statistics, standings, rankings, coefficients, archives, profiles, player reports, qualification comparisons, travel tables and Workshop. Three-click cycle (initial direction, reverse, default); stable ties, unknowns last, official ranks/qualification unchanged. Head-to-head matrices, static timeline comparisons and non-column cards remain in their structural order.
+- Club knockout draws now have independent stage sections and a stage selector; retain linked legs, aggregate, penalties, match centre, Russian paths and published pending slots. No simulation/save changes.
+- PASS build and club UI (including sort and stage tests) after changelog update; table insights and 276 edition views/55 pots passed before changelog-only change. Logs `/tmp/fs142-final-{build,ui,insights,editionviews}.log`. Desktop/mobile club competition test blocked by localhost EPERM before browser interaction; host targeted QA and full exact-candidate gate pending. Cup-winner highlights and progression profiling remain separate outstanding work. No deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.
