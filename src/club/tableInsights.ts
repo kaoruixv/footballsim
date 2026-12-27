@@ -7,6 +7,8 @@ import {leagueRulesFor, defaultDomesticVersion, type State} from '../engine/club
 import {qualifiedClubs} from '../engine/club/domesticSeason'
 import {standings} from '../engine/club/formats'
 import {Calendar,season} from '../engine/club/calendar'
+import {transitionQuotas} from '../engine/club/regionalliga'
+import {auditedPolicy,regionalPolicy,regionalliga} from '../engine/club/federations'
 import {promotionPlaces} from '../engine/club/pools'
 import {promotable} from '../engine/club/eligibility'
 import {allocations,hasEuropeanPlayoff} from '../engine/club/access'
@@ -331,7 +333,47 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
       }
     })
   }
-  if(feeders.length===1){
+  // Project fixed exchanges from the entire pyramid, even in a standings preview.
+  // A shared draw contributes its winners once, not once per regional group.
+  const regionalFeeders=Object.keys(rules).filter(code=>rules[code].promotion?.to===e.competition)
+  let down=0,playouts=0
+  if(regionalFeeders.length>1&&!divisions.some(g=>regionalFeeders.includes(g.competition)&&g.deferred)){
+    const routes=regionalFeeders.map(code=>rules[code].promotion!)
+    const shared=routes.filter(r=>r.combined)
+    const mode=shared[0]?.combined
+    const winners=!shared.length?0:
+      mode==='regionalTie'&&shared.length===2?1:
+      (mode==='cross'||mode==='bestEight')&&shared.length===2?2:
+      mode==='national'&&shared.length===3?1:undefined
+    if(winners!==undefined&&shared.every(r=>r.combined===mode)&&
+      routes.every(r=>!r.challenge&&!r.challenges&&!r.includeIncumbent&&!r.expansion))
+      down=winners+routes.reduce((n,r)=>n+promotionPlaces(r),0)
+  }
+  // Oberliga admissions before the transition assume a balanced regional
+  // exchange. Actual incoming clubs can move the cutoff (see oberliga.ts).
+  if(regionalliga.includes(e.competition)&&!regulation?.feederEntrants&&
+    (!state||(year===2027?auditedPolicy:regionalPolicy)(state.options.domesticPolicy))){
+    if(year<2027){
+      down=[3,4,4,2,2][regionalliga.indexOf(e.competition)]
+      if(e.competition==='GER.4.bayern')playouts=2
+    }else if(year===2027){
+      // A playoff win can save one additional club. Project only automatic exits.
+      const promoted=native?.promoted?.length??route?.automatic??0
+      down=e.table.length-transitionQuotas[regionalliga.indexOf(e.competition)]-promoted
+    }else if(e.table.length===20)down=4
+  }
+  if(down>0&&down+playouts<e.table.length&&!settled('relegation')){
+    const ties=e.fixtures.filter(f=>f.stage?.startsWith('oberliga-bayern-'))
+    const participants=new Set(ties.flatMap(f=>[f.home,f.away]))
+    const cut=ties.length?e.table.reduce((last,r,i)=>participants.has(r.club)?i+1:last,0)||e.table.length:e.table.length-down
+    e.table.forEach(({club},i)=>{
+      if(deciders.has(club)||marks.get(club)?.some(m=>m.kind==='up'))return
+      if(participants.has(club)||(!ties.length&&i>=cut-playouts&&i<cut))
+        put(club,{label:'RP',title:'Relegation playoff',kind:'survival',provisional:!ties.length})
+      else if(i>=cut)put(club,{label:'R',title:'Direct relegation',kind:'down',provisional:true})
+    })
+  }
+  if(regionalFeeders.length===1&&feeders.length===1){
     const feeder=feeders[0],r=rules[feeder].promotion!
     if(!r.combined&&!divisions.some(g=>g.competition===feeder&&g.deferred)){
       const count=promotionPlaces(r)-(r.expansion??0)
