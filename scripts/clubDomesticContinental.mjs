@@ -108,4 +108,25 @@ try{
   assert(!Object.hasOwn(ofc.global.confederations,champion),'Seed must exercise a new I3-only affiliate')
   clubEngine.validate(JSON.parse(JSON.stringify(fEnd)),fEnd.start,fEnd.settings)
   console.log('PASS actual completed Fiji league nominates a new I3-only ID into an eight-team OFC QA tournament')
+  // League table and playoff champion are distinct Canadian qualification
+  // sources. A pass-down is used only when explicitly supplied by the plan.
+  const regionalSettings={'CAN.1':'detailed','NGA.1':'background','CCAF.cc':'background','CAF.cl':'background'}
+  const regionalPacks=await db.load(jul,regionalSettings)
+  const regionalEnd=apply(create(regionalPacks,69,regionalSettings,opts),{type:'advance',through:'2027-06-30'})
+  const rc=new Calendar(regionalEnd)
+  rc.editions.push(...regionalEnd.editions)
+  const canada=regionalEnd.editions.find(e=>e.competition==='CAN.1'&&e.season==='2026')
+  const championRoute=reviewedDomesticPool(jul,'CAN.1','2026','champion','cup')
+  const shieldRoute=reviewedDomesticPool(jul,'CAN.1','2026','table','shield')
+  const caPlan={competition:'CCAF.cc',year:2027,confederation:'CONCACAF',policy:'explicit-frozen-scenario',expected:2,ruleSource:'QA only',
+    pools:[championRoute.pool,shieldRoute.pool],slots:[{stage:'test',pool:'cup',rank:1,source:'QA',passDown:false},{stage:'test',pool:'shield',rank:1,source:'QA',passDown:true}],
+    domestic:{cup:championRoute.link,shield:shieldRoute.link}}
+  const caEntries=resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CCAF.cc'),caPlan)
+  assert.deepEqual(caEntries.map(e=>e.club),[canada.champion,canada.table.find(r=>r.club!==canada.champion).club])
+  const nigeria=regionalEnd.editions.find(e=>e.competition==='NGA.1'&&e.season==='2026-27')
+  const nigeriaRoute=reviewedDomesticPool(jul,'NGA.1','2026-27','table','nigeria')
+  const ngPlan={competition:'CAF.cl',year:2028,confederation:'CAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only',
+    pools:[nigeriaRoute.pool],slots:[{stage:'test',pool:'nigeria',rank:1,source:'QA',passDown:false}],domestic:{nigeria:nigeriaRoute.link}}
+  assert.equal(resolveContinentalAccess(rc,regionalPacks.find(p=>p.competition==='CAF.cl'),ngPlan)[0].club,nigeria.table[0].club)
+  console.log('PASS separate Canadian regular/playoff qualification and Nigerian CAF standings')
 }finally{await server.close()}

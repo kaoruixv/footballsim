@@ -63,7 +63,7 @@ export function resolveContinentalAccess(cal:Calendar,p:Pack,plan:Access){
      // registry, never inferred from a claimed plan affiliation.
      const region:Record<string,Confederation>={
        CHN:'AFC',JPN:'AFC',KSA:'AFC',QAT:'AFC',THA:'AFC',UAE:'AFC',
-       BRA:'CONMEBOL',MAR:'CAF',TUN:'CAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
+       BRA:'CONMEBOL',ALG:'CAF',GHA:'CAF',NGA:'CAF',RSA:'CAF',MAR:'CAF',TUN:'CAF',CAN:'CONCACAF',JAM:'CONCACAF',FIJ:'OFC',NCL:'OFC',PNG:'OFC',SOL:'OFC'
      }
      if(region[host]!==plan.confederation)return
      const cutoff=season(plan.competition,plan.year).length===4?plan.year+'-01-01':(plan.year-1)+'-07-01'
