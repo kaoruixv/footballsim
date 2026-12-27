@@ -31,6 +31,17 @@ try{
     assert(await map.locator('path').evaluateAll(paths=>paths.length===3&&paths.every(p=>p.getAttribute('d')?.length&&!p.getAttribute('d').includes('NaN'))));
     await page.locator('li details summary').first().click();
     assert(await page.locator('li details[open]').count());
+    const journey=page.getByRole('region',{name:'Journey distance and rating adjustments'});
+    const table=journey.getByRole('table',{name:'Journey distance and match rating adjustments in Elo'});
+    assert.deepEqual(await table.getByRole('columnheader').evaluateAll(headers=>headers.map(h=>h.querySelector('button')?.getAttribute('aria-label'))),['Team','km','Travel','Climate','Altitude','Home','Net Elo']);
+    assert.equal(await table.locator('tbody tr').count(),2);
+    const scroll=await journey.evaluate(el=>{
+      const position={width:el.clientWidth,content:el.scrollWidth,overflow:getComputedStyle(el).overflowX};
+      el.scrollLeft=el.scrollWidth;
+      return {...position,scrolled:el.scrollLeft};
+    });
+    assert.equal(scroll.overflow,'auto');
+    if(scroll.content>scroll.width)assert(scroll.scrolled>0,'All journey columns must be reachable by scrolling');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.close();
     console.log(width+'px · national player details and regional travel passed');

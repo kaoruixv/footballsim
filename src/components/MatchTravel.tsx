@@ -62,6 +62,7 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
       <circle cx={pin[0]} cy={pin[1]} r="4" fill="var(--color-heading)"><title>{stadium.city}</title></circle>
     </svg>
     <p>{stadium.estimatedCoordinates ? (stadium.coordinateBasis === 'association' ? 'Estimated association coordinates' : 'Estimated city coordinates') : 'Stadium coordinates'} · {stadium.lat.toFixed(2)}°, {stadium.lng.toFixed(2)}°{stadium.altitude !== 'NONE' && ' · ' + stadium.altitude.toLowerCase() + ' elevation'}</p>
+    <div className="min-w-0 overflow-x-auto" role="region" aria-label="Journey distance and rating adjustments" tabIndex={0}>
     <ColumnSorting rows={teams} keys={[r=>r.code,r=>computeDistanceKm(getNationGeography(r),stadium),...(['travelPenalty','climatePenalty','altitudePenalty','crowd','net'] as const).map((key,j)=>(_:Nation,i:number)=>(j<3?-1:1)*(i===0?venue.home:venue.away)[key])]}>{sort=><table className="my-2 w-full text-right"><caption className="sr-only">Journey distance and match rating adjustments in Elo</caption>
       <thead><tr>{['Team','km','Travel','Climate','Altitude','Home','Net Elo'].map((k,i)=>sort.header(k,i))}</tr></thead>
       <tbody>{sort.ordered.map(({row:team,index:i})=>{
@@ -70,6 +71,7 @@ export function MatchTravel({match, year, hosts, nations, strength,world}: {
         return <tr key={team.id}><th style={{color:colors[i]}}>{team.code}</th><td>≈{km.toLocaleString()}</td>
           {[-e.travelPenalty,-e.climatePenalty,-e.altitudePenalty,e.crowd,e.net].map((v,j)=><td key={j}>{v>0?'+'+v:v}</td>)}</tr>;
       })}</tbody></table>}</ColumnSorting>
+    </div>
     <p className="mb-2 text-muted">Base locations · {teams.map(n=>n.code+' '+baseEvidence(n)).join(' · ')}. These are fixed proxies across eras.</p>
     {match.strengthBreakdown?.length===2&&<details className="mb-2">
       <summary className="cursor-pointer font-semibold">Match strength · {match.matchModel==='calibrated'?'Experimental calibration':match.matchModel==='neutral'?'Roster-neutral':'Classic'}</summary>

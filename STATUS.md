@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.4.2 browser QA follow-up — three targeted fixes, 2026-12-27
+
+- Recovered exact integrated candidate `4511f034` from its checksummed bundle against live baseline `17104590`. Previous Chromium 143 receipt: four browser passes (match centre, competition, club UI, combined calendar); three failures (profile travel, launcher, club browser). No full release receipt.
+- Confined the national journey table's actual 476px overflow on a 320px viewport to a labelled, keyboard-focusable local scroll region; no simulation, data, sorting or save changes. Expanded the profile-travel test to check all seven sortable headers, both rows, scroll reachability and no page overflow.
+- Corrected the launcher assertions for the EFL Trophy and the club browser totals (313 January, 257 July), confirmed against packaged catalogue plus the R3 registry. Existing logo counts (280/224) preserved; additionally assert all new stable competition IDs, unique IDs, and every expected individual logo. No competition deletion, engine change or relaxed assertion.
+- Rerun only the three affected browser suites using Chromium 143 via the existing runner's `--only=profile-travel-browser,clubLauncherBrowser,clubBrowser`. The runner rebuilds and verifies its receipt guard as setup. Record exact outcomes in the separate QA receipt and export handoff; do not claim other gates for this new commit. Deployment remains conditional on the complete verified release receipt.
+
 ## 1.4.2 R5 cup-data follow-up — integrated, targeted QA, 2026-12-27
 
 - Recovered and SHA-256 verified `FootballSim-R5-Cup-Data-Followup.zip` from source commits `1e6390699d79af597fa763f35ddd2b1f708a47eb..4c1dc554e94d0ef11d188eca35c0fd56688f6df2` (source app `4084946f`, source handoff-only commit `4c1dc554`). Source replay verified exact original tree. Ported only this delta onto `e56f285`, resulting app `2497fb1`. Source data, sources/limits [R5-CUP-INPUTS.md](R5-CUP-INPUTS.md), and strengthened readiness test are byte-identical to exported Git objects. The other integration history used a separate competitionCup module; adapted dispatch, projected fields and feeder registration to this branch's definedCup/R3 registry, keeping native official packets/sourced fixtures authoritative. All seven original workstream tips remain ancestors.
