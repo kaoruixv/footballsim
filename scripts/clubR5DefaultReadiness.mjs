@@ -30,6 +30,19 @@ try{
       t=await saves.startSimulation(t,db,true)
       const state=t.snapshot.simulation.state
       if(start==='2026-01-01'){
+        // New cutoff inputs must not invent pre-start fixtures or leak results
+        // of rounds played after the selected starting date.
+        for(const [code,clubs,known,fixtures] of [
+          ['CRO.Cup',8,0,4],['UKR.Cup',8,0,4],['SWE.Cup',32,0,48],
+          ['ROU.Cup',24,24,36],['TUR.Cup',24,12,48]
+        ]){
+          const e=api.current(state,code)
+          assert.equal(Object.keys(e.clubs).length,clubs,code)
+          assert.equal(e.fixtures.length,fixtures,code)
+          assert.equal(e.fixtures.filter(f=>f.score&&f.source==='historical'&&f.date<start).length,known,code)
+          assert(e.fixtures.every(f=>f.date<start?f.source==='historical'&&f.score:!f.score),code)
+          assert(!e.deferred,code)
+        }
         const malta=api.current(state,'MLT.1')
         assert.equal(malta.fixtures.filter(f=>f.source==='historical'&&f.date<start).length,84)
         assert.equal(malta.fixtures.filter(f=>f.publishedDate&&f.date>=start).length,12)
@@ -48,6 +61,16 @@ try{
       try{
         const rolled=job.restore(saves.change(job.timeline,job.action))
         const next=rolled.snapshot.simulation.state
+        for(const code of start==='2026-01-01'?['CRO.Cup','UKR.Cup','SWE.Cup','ROU.Cup','TUR.Cup']:['CRO.Cup','UKR.Cup']){
+          const cup=next.editions.find(e=>e.competition===code&&e.season===season)
+          assert(cup?.complete&&cup.champion&&cup.clubs[cup.champion]&&!cup.clubs[cup.champion].placeholder,code)
+          if(code==='TUR.Cup')for(const q of cup.fixtures.filter(f=>f.stage==='QF'))assert(!cup.fixtures.some(f=>f.stage.startsWith('group-')&&(f.home===q.home&&f.away===q.away||f.home===q.away&&f.away===q.home)))
+          if(start==='2026-07-01'){
+            assert.equal(Object.keys(cup.clubs).length,code==='CRO.Cup'?48:68,code)
+            assert(cup.warnings.some(w=>w.includes('Projected 2026/27')),code)
+            assert(cup.fixtures.every(f=>f.date>=start&&f.source!=='historical'),code)
+          }
+        }
         const awards=api.qualifiedClubs(next,parseInt(season)+1)
         const restoredRussia=russia&&parseInt(season)+1>=2027
         assert.equal(new Set(awards.map(a=>a.association)).size,restoredRussia?55:54)

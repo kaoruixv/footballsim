@@ -1,3 +1,4 @@
+import {januaryNames,projectedNames,cupIdentity} from './r5CupData'
 import {regionalPolicy,membershipPolicy} from './federations'
 import gamma from './gammaMembers.json'
 import german from './oberligaMembers.json'
@@ -36,5 +37,14 @@ export function feederCatalogue(input:Inputs) {
     for(const [i,zone] of ['north','south'].entries())
       add('WAL.3.'+zone,'WAL.2.cymru-'+zone,[members.wales[i]])
   }else add('NIR.3','NIR.2',[members.conference])
+  if(input.options.qualificationPolicy==='annex-v3'){
+    for(const host of ['CRO','UKR','SWE','ROU','TUR']){
+      if(!input.settings[host+'.Cup'])continue
+      const known=new Set([...input.packs.flatMap(p=>Object.values(p.clubs)),...input.options.reserve??[],
+        ...Object.values(result).flat(2)].filter(c=>c.association===host).map(c=>cupIdentity(c.name)))
+      const names=[...new Set([...(january?januaryNames[host]??[]:[]),...projectedNames[host]??[]])].filter(n=>!known.has(n))
+      if(names.length)add(host+'.R5Cup',host+'.1',[names])
+    }
+  }
   return result
 }

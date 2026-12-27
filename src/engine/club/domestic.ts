@@ -1,3 +1,4 @@
+import {r5RecoveredCup} from './r5CupOpening'
 import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
@@ -606,6 +607,8 @@ export function definedCup(cal: Calendar, p: Pack, year: number, leagues: Map<st
         cal.input.options.reservePolicy?!reserveTeam(cal.clubs[id],cal.input.options):senior(cal.clubs[id],cal.modern,cal.c453)) &&
       !(cal.modern && cal.input.options.reserveParents?.[id]) &&
       cal.clubs[id].association === host) ?? []
+  const recovered=rule.generated&&!published?r5RecoveredCup(cal,p,year,eligible(host+'.1',leagues),eligible(host+'.2',leagues),european??new Set()):undefined
+  if(recovered)return recovered
   const from = rule.generated && !rule.from ? [...new Set([...leagues.keys(),...membership.keys()])].filter(c => c.startsWith(host + '.') && /^\d/.test(c.split('.')[1])) : rule.from
   let ids = from?.flatMap(code => eligible(code, leagues)) ?? Object.keys(p.clubs)
   const excluded=cal.regulation(p.competition,summer?String(year):season(year))?.excluded
