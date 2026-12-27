@@ -13,7 +13,7 @@ try {
   const {create,apply,clubEngine}=await server.ssrLoadModule('/src/engine/club/index.ts')
   const {ClubDatabase,generatedEntries}=await server.ssrLoadModule('/src/club/database.ts')
   const {registryCompetitions,registryOpening}=await server.ssrLoadModule('/src/engine/club/registryRules.ts')
-  const {supercupField,registryNationalCup}=await server.ssrLoadModule('/src/engine/club/registryCups.ts')
+  const {supercupField,registryNationalCup,registryCup}=await server.ssrLoadModule('/src/engine/club/registryCups.ts')
   const db=new ClubDatabase()
   const registry=JSON.parse(await readFile(new URL('../research/FootballSim-UEFA-Competition-Registry.json',import.meta.url)))
   const options={domesticVersion:7,domesticPolicy:'selective-v9',eloPolicy:'half-year-v8',eligibilityPolicy:'final-parent-v1'}
@@ -95,6 +95,22 @@ try {
       assert(blocked.deferred&&!blocked.fixtures.length)
     }
     console.log('PASS',host,'declared field; bad/late/incomplete packets refused')
+  }
+  // A projected one-match edition reads previous settled outcomes, rather
+  // than live table position or a future historical announcement.
+  for(const [host,code,expected] of [['NED','NED.Supercup',true],['ITA','ITA.Supercup',false]]){
+    const start='2026-07-01'
+    const ids=['00000000000000000001','00000000000000000002','00000000000000000003']
+    const p={competition:code,season:'2026-27',title:code,start,releaseReady:false,status:'generated',source:'simulation',rules:{},clubs:{},results:[],estimates:{},details:[]}
+    const cal=new Calendar({start,date:'2027-12-31',seed:61,packs:[p],options:{domesticVersion:7,registryPolicy:'registry-v1',reserve:ids.map((id,i)=>({id,name:'QA club '+i,association:host,elo:null,estimate:1450}))},settings:{[code]:'background'},played:[],edits:{}})
+    const prior=new Map([[host+'.1',{complete:true,table:ids.map(club=>({club}))}],[host+'.Cup',{complete:true,champion:ids[0],fixtures:[{stage:'final',home:ids[0],away:ids[2],score:{hg:1,ag:0}}]}]])
+    const cup=registryCup(cal,p,2027,new Map(),prior,new Set())
+    assert(cup.complete&&cup.champion)
+    assert.equal(cup.fixtures.length,1)
+    assert.equal(cup.fixtures[0].home,ids[0]);assert.equal(cup.fixtures[0].away,host==='ITA'?ids[2]:ids[1])
+    assert.equal(!!cup.fixtures[0].directKicks,expected)
+    assert(!cup.fixtures[0].publishedDate&&!cup.fixtures[0].publishedPairing)
+    console.log('PASS',host,'projected supercup double fallback and tie law')
   }
   // Elapsed editions are intentionally unavailable when no sourced history exists.
   const elapsed=await open('2026-07-01',['FIN.LeagueCup','FIN.1'])
