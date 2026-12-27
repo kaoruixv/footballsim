@@ -1,3 +1,4 @@
+import {reserveLevel,reserveOwner,reserveTeam} from './reserveRules'
 import { day, warning, type Calendar } from './calendar'
 import type { Edition, Promotion } from './types'
 
@@ -26,6 +27,7 @@ export function estonianExchange(cal:Calendar,lower:Edition,upper:Edition,fields
   const policy=cal.regulation(lower.competition,lower.season)
   const forced=new Set(cal.regulation(upper.competition,upper.season)?.forceDown)
   const senior=(id:string)=>{
+    if(cal.input.options.reservePolicy)return reserveOwner(cal,id)
     const mapped=cal.input.options.reserveParents?.[id]
     if(mapped) return mapped
     const name=owners[cal.clubs[id].name.split(' U21')[0]]
@@ -36,8 +38,11 @@ export function estonianExchange(cal:Calendar,lower:Edition,upper:Edition,fields
     // A third team cannot leapfrog its U21. Only an independent side
     // or the direct reserve of a first-tier side may play in Esiliiga.
     if(/\bU19\b/.test(cal.clubs[id].name)) return false
+    if(cal.input.options.reservePolicy&&reserveTeam(cal.clubs[id],cal.input.options)&&
+      (!youth(id)||reserveLevel(cal.clubs[id],cal.input.options)!==2))return false
     if(!youth(id)) return !cal.input.options.reserveParents?.[id]
     const owner=senior(id)
+    if(cal.input.options.reservePolicy)return !!owner&&!!top?.includes(owner)
     return !!owner && (top ? top.includes(owner) : !current.includes(owner) && !ranking.includes(owner))
   }
   for(const id of incumbents) if(youth(id)) {

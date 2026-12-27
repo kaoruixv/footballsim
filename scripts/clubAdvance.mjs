@@ -39,7 +39,7 @@ try{
   const open=async(start,settings,seed)=>{
     const packs=await db.load(start,settings,undefined,legacySelection?'r2-v1':true)
     const initial=saves.create('Domestic QA',start,packs,settings,seed,policy,russia?'from-2027-v1':undefined)
-    if(legacySelection)delete initial.domesticPolicy
+    if(legacySelection){delete initial.domesticPolicy;delete initial.reservePolicy}
     return saves.startSimulation(initial,db,true)
   }
   const count=list=>new Set(list).size

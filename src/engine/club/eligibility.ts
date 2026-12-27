@@ -26,6 +26,7 @@ export function senior(c: Club, modern=false, expanded=false) {
 }
 
 export function parent(cal:Calendar,id:string) {
+  if(cal.input.options.reservePolicy)return reserveOwner(cal,id)
   const mapped=cal.input.options.reserveParents?.[id]
   if (mapped) return mapped
   if(reserveRulesEnabled(cal.input.options))return reserveOwner(cal,id)

@@ -25,10 +25,15 @@ export function oberliga(cal:Calendar,leagues:Map<string,Edition>,fields:Map<str
   const blocked=cal.regulation(from,season)
   const occupied=new Set([...fields.values()].flat())
   const reserve=(id:string)=>reserveTeam(cal.clubs[id],options)
+  // C0.18 and R3 may name the same II side differently. Preserve the
+  // pack ID even after it descends and is recycled into the feeder pool.
+  const represented=new Set(options.reservePolicy?cal.input.packs.filter(p=>p.tier&&p.competition.startsWith('GER.'))
+    .flatMap(p=>Object.keys(p.clubs).filter(reserve).map(id=>reserveOwner(cal,id))).filter(Boolean):[])
   const professional=new Set(['GER.1','GER.2'].flatMap(c=>fields.get(c)??[]))
   const order=pools.map((pool,i)=>poolOrder(cal,groups[0],pool,rating,from,from+'.'+i)
     .filter(id=>!occupied.has(id)&&!cal.clubs[id].placeholder&&!blocked?.excluded?.includes(id)&&
-      !blocked?.forceDown?.includes(id)&&(!reserve(id)||professional.has(reserveOwner(cal,id)??''))))
+      !blocked?.forceDown?.includes(id)&&(!reserve(id)||professional.has(reserveOwner(cal,id)??'')&&
+        !(id.startsWith('r3-')&&represented.has(reserveOwner(cal,id))))))
   if(order.some(g=>g.length<2)){
     for(const e of groups)warning(e,'Insufficient eligible Oberliga clubs. Exchange deferred.')
     return true

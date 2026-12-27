@@ -294,7 +294,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
   if(route&&available.includes(route.to)&&!settled('promotion')){
     // Apply the same parent, sibling and licensing checks as the exchange.
     // Current locations can still change, so never prove a dependent route.
-    const uncertain=e.table.some(r=>reserve(r.club)&&reserveTierAllowed(e.clubs[r.club],route.to,state?.options))
+    const uncertain=e.table.some(r=>reserve(r.club)&&reserveTierAllowed(e.clubs[r.club],route.to,state?.options,e.season))
     const calendar=uncertain&&native&&state?new Calendar(state):undefined
     const fields=new Map(divisions.filter(g=>g.table).map(g=>[g.competition,g.table!.map(r=>r.club)]))
     const eligible=e.table.filter(({club})=>!regulation?.excluded?.includes(club)&&!regulation?.forceDown?.includes(club)&&
