@@ -1,3 +1,4 @@
+import {deferredView} from '../../components/deferredView';
 import {ClubSquad} from './ClubSquad';
 import {useEffect,useMemo,useState} from 'react';
 import {EditionRecords} from '../../components/EditionRecords';
@@ -11,6 +12,7 @@ import {clubProfileRecord} from './model';
 import {recordedVenue,squadAtStart,referenceGround,type Ground,type ProfileData} from './data';
 import type {ProfileClub,ProfileScope} from './context';
 
+const ProfileMatch=deferredView(()=>import('../ClubMatch').then(m=>m.ClubMatchCentre));
 const source=(url:string,label='Source')=><a className="text-accent-ink underline" href={url} target="_blank" rel="noreferrer">{label} ↗</a>;
 const unknown='Unknown';
 function GroundInfo({ground}:{ground:Ground}){
@@ -31,21 +33,29 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
   const assoc=profile?.association??('association' in club?club.association:scope.association);
   const nation=UEFA_NATIONS.find(n=>n.code===assoc);
   const confirmed=referenceGround(data?.data,timeline?.date??start);
+  const [selected,setSelected]=useState<(typeof record.played)[number]>();
+  const [competition,setCompetition]=useState('');
+  const competitions=[...new Set(record.rows.map(row=>row.key.split('/')[0]))];
+  const filter=(matches:typeof record.played)=>competition?matches.filter(m=>m.edition.competition===competition):matches;
+  const played=filter(record.played),upcoming=filter(record.upcoming);
   const [limit,setLimit]=useState(10);
   const [section,setSection]=useState('Overview');
+  const [showEvidence,setShowEvidence]=useState(false);
   const [squad,setSquad]=useState<Squad|Evidence>();
   const [squadError,setSquadError]=useState(false);
   const roster=record.state?.options.realRosters?.[club.id]?.filter(p=>p.isReal&&p.source!=='generated');
   const availability=start&&(!timeline||timeline.database===databaseVersion)?profile?.squads?.[start]:undefined;
   const squadKind=record.packs.map(p=>p.clubs[club.id]?.profile?.squad).find(Boolean)??availability?.list;
   const evidenceAvailable=record.packs.some(p=>p.details.includes(club.id))||availability?.observations;
+  const activeRoster=showEvidence?undefined:roster;
+  const listKind=showEvidence?undefined:squadKind;
   useEffect(()=>{
-    if(!db||section!=='Squad'||roster?.length||(!squadKind&&!evidenceAvailable)||!start||squad||squadError)return;
+    if(!db||section!=='Squad'||activeRoster?.length||(!listKind&&!evidenceAvailable)||!start||squad||squadError)return;
     let live=true;
-    const request=squadKind?db.profileSquad(start,{id:club.id,profile:{squad:squadKind}},timeline?.database):db.profileEvidence(start,club.id,timeline?.database);
+    const request=listKind?db.profileSquad(start,{id:club.id,profile:{squad:listKind}},timeline?.database):db.profileEvidence(start,club.id,timeline?.database);
     request.then(d=>{if(live)setSquad(d)},()=>{if(live)setSquadError(true)});
     return ()=>{live=false};
-  },[section,start,squadKind,evidenceAvailable,club.id,db,timeline?.database,squad,squadError,roster?.length]);
+  },[section,start,listKind,evidenceAvailable,club.id,db,timeline?.database,squad,squadError,activeRoster?.length]);
   const recent=record.played.filter(m=>m.fixture.date).slice(0,5).reverse();
   const total=record.rows.reduce((a,r)=>({played:a.played+r.played,won:a.won+r.won,drawn:a.drawn+r.drawn,lost:a.lost+r.lost,gf:a.gf+r.gf,ga:a.ga+r.ga}),{played:0,won:0,drawn:0,lost:0,gf:0,ga:0});
   const fixtureRows=(matches:typeof record.played)=>matches.length?<ul className="grid gap-2">{matches.map(({edition,fixture:f})=>{
@@ -55,6 +65,8 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
     return <li key={edition.competition+'/'+edition.season+'/'+f.id} className="rounded border border-line p-2">
       <p className="text-xs text-muted">{f.date??'Date unknown'} · {record.title(edition.competition)} · {f.source==='scheduled'?(f.publishedDate?'Published fixture':'Scheduled (date/pairing may be simulated)'):f.source}</p>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-1"><span className="inline-flex min-w-0 items-center gap-1"><Crest club={opponent}/>{opponent?.name??unknown} ({f.neutral?'N':home?'H':'A'})</span><strong>{f.score?(home?f.score.hg+' – '+f.score.ag:f.score.ag+' – '+f.score.hg):'vs'}</strong></div>
+      <button type="button" className="fm-btn mt-1" onClick={()=>setSelected({edition,fixture:f})}
+        aria-label={'Match details · '+(opponent?.name??unknown)+' · '+(f.date??'Date unknown')}>Match details</button>
       {recorded?<p className="text-xs">Match venue · {source(recorded.source,recorded.name)}</p>:venue&&<p className="text-xs text-muted">Home ground reference · {venue.name} · Match venue unconfirmed</p>}
     </li>;
   })}</ul>:<p className="text-xs text-muted">No available records.</p>;
@@ -78,17 +90,37 @@ export function ClubProfile({club,scope,data}:{club:ProfileClub;scope:ProfileSco
         <p className="my-2 text-xs">{source(publishedSquad.source,'Squad source')} · Separate from timeline selection</p>
         <ClubSquad published={publishedSquad}/>
       </details>}
-      {roster?.length||squad?<ClubSquad roster={roster} squad={squad} start={start}/>:
+      {db&&evidenceAvailable&&(!!roster?.length||squadKind)&&<button type="button" className="fm-btn"
+        onClick={()=>{setSquad(undefined);setSquadError(false);setShowEvidence(!showEvidence)}}>
+        {showEvidence?'Back to squad':'View player observations'}
+      </button>}
+      {activeRoster?.length||squad?<ClubSquad roster={activeRoster} squad={squad} start={start}/>:
       squadError?<p role="alert">Squad data could not be loaded. <button className="fm-btn" onClick={()=>setSquadError(false)}>Retry</button></p>:(squadKind||evidenceAvailable)&&db?<p role="status">Loading squad…</p>:<p className="text-xs text-muted">{!data?"Checking availability…":"No additional dated squad available. No players inferred."}</p>}</>}
-    {section==='Fixtures'&&<><h3 className="font-bold">Upcoming fixtures</h3>{fixtureRows(record.upcoming.slice(0,limit))}<h3 className="font-bold">Previous results</h3>{fixtureRows(record.played.slice(0,limit))}
-      {Math.max(record.upcoming.length,record.played.length)>limit&&<button type="button" className="fm-btn" onClick={()=>setLimit(n=>n+10)}>Show more fixtures and results</button>}</>}
+    {section==='Fixtures'&&<>
+      <select className="fm-control min-w-0 max-w-full" aria-label="Filter profile fixtures by competition"
+        value={competition} onChange={e=>{setCompetition(e.target.value);setLimit(10)}}>
+        <option value="">All competitions</option>
+        {competitions.map(code=><option key={code} value={code}>{record.title(code)}</option>)}
+      </select>
+      <h3 className="font-bold">Upcoming fixtures</h3>{fixtureRows(upcoming.slice(0,limit))}<h3 className="font-bold">Previous results</h3>{fixtureRows(played.slice(0,limit))}
+      {Math.max(upcoming.length,played.length)>limit&&<button type="button" className="fm-btn" onClick={()=>setLimit(n=>n+10)}>Show more fixtures and results</button>}</>}
+    {selected&&<ProfileMatch fixture={selected.fixture} edition={selected.edition} state={record.state}
+      close={()=>setSelected(undefined)}
+      blocked={!!selected.fixture.firstLeg&&!selected.edition.fixtures.find(f=>f.id===selected.fixture.firstLeg)?.score}/>}
     {section==='History'&&<><h3 className="font-bold">Honours in this timeline</h3>{record.honours.length?<ul>{record.honours.map(e=><li key={e.competition+'/'+e.season}>{record.title(e.competition)} · {e.season}</li>)}</ul>:<p className="text-xs text-muted">No completed titles recorded in this timeline.</p>}
+      {profile?.history&&<section className="rounded bg-inset p-3 text-sm">
+        <h3 className="font-bold">Historical league finishes</h3>
+        <table className="fm-data my-2 w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Place</th></tr></thead>
+          <tbody>{profile.history.seasons.map(r=><tr key={r.season}><td>{r.season}</td><td>{r.league}</td><td>{r.place}</td></tr>)}</tbody>
+        </table>
+        {source(profile.history.source,'Season records')}
+      </section>}
       {profile?.honours&&<div className="rounded bg-inset p-3 text-sm">
         <h3 className="font-bold">Selected historical honours</h3>
         <ul>{profile.honours.titles.map(title=><li key={title}>{title}</li>)}</ul>
         {source(profile.honours.source,'Honours source')}
       </div>}
-      {record.current[0]||record.leagues.at(-1)?<ClubRecord id={club.id} state={record.state} current={(record.current[0]??record.leagues.at(-1))!} packs={record.packs}/>:<EditionRecords rows={record.rows}/>}</>}
+      {record.current[0]||record.leagues.at(-1)?<ClubRecord profileRows={record.rows} id={club.id} state={record.state} current={(record.current[0]??record.leagues.at(-1))!} packs={record.packs}/>:<EditionRecords rows={record.rows}/>}</>}
     {section==='Stadium'&&<><h3 className="font-bold">Sourced ground history</h3>{profile?.grounds?.length?profile.grounds.map((g,i)=>{const venue=data?.data?.venues[g.venue];return venue&&<div key={g.venue+i}><p className="mb-1 text-xs font-semibold capitalize">{g.kind} · {g.from??'Start unknown'} – {g.until??(g.kind==='former'?'End unknown':'end unrecorded')}</p><GroundInfo ground={venue}/></div>}):<p className="text-xs text-muted">No verified ground history.</p>}
       {profile?.providerGrounds?.length||profile?.groundObservation?<><h3 className="font-bold">Undated stadium observations</h3><p className="text-xs text-muted">Squad headers and season catalogues may reflect a later ground or capacity. These are references, not confirmed venues at the selected date.</p>{profile.providerGrounds?.map((g,i)=><GroundInfo key={i} ground={g}/>)}{profile.groundObservation&&<p className="text-xs">{profile.groundObservation} · {source(profile.identitySource!.url,'Archived club catalogue')}</p>}</>:<p className="text-xs text-muted">No additional ground observations.</p>}</>}
     {section==='UEFA'&&<><h3 className="font-bold">UEFA coefficient history</h3>{record.coefficients?<><p className="text-sm">Settled coefficient: <strong>{record.coefficients.scores[club.id]?.toFixed(3)??unknown}</strong> · Earned points: {record.coefficients.earned[club.id]?.toFixed(3)??unknown}</p><p className="text-xs text-muted">Association minimum may apply. Missing club-year data is unknown, not zero.</p><table className="fm-data w-full text-xs"><thead><tr><th>Season</th><th>Recorded points</th></tr></thead><tbody>{[...record.coefficients.annual.entries()].sort((a,b)=>b[0]-a[0]).map(([year,s])=><tr key={year}><td>{year}/{String(year+1).slice(-2)}</td><td>{s.clubs[club.id]?.toFixed(3)??'—'}</td></tr>)}{!record.coefficients.annual.has(record.coefficients.currentYear)&&<tr><td>{record.coefficients.currentYear}/{String(record.coefficients.currentYear+1).slice(-2)} (current)</td><td>{record.coefficients.current?.clubs[club.id]?.toFixed(3)??'—'}</td></tr>}</tbody></table></>:<p>Coefficient data unavailable before selecting a timeline.</p>}</>}

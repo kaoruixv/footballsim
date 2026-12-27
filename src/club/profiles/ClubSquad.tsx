@@ -1,12 +1,12 @@
 import {useState} from 'react';
-import {PlayerProfile,PlayerSearch} from '../../components/PlayerProfile';
+import {PlayerProfile,PlayerSearch,matchesPlayer} from '../../components/PlayerProfile';
 import type {Profile} from './data';
 import type {ActivePlayer} from '../../types';
 import type {Evidence,Squad} from '../contract';
 
 export function ClubSquad({roster,squad,start,published}:{published?:Profile["referenceSquad"];roster?:ActivePlayer[];squad?:Squad|Evidence;start?:string}){
   const [query,setQuery]=useState('');
-  const matches=(name:string)=>name.toLowerCase().includes(query.trim().toLowerCase());
+  const matches=(name:string)=>matchesPlayer(name,query);
   const lists:{source:string;date:string;players:{player:string;positions?:string;position?:string;birthDate?:string;nationality?:string}[]}[]=
     published?[{...published,source:'Published list'}]:squad&&'evidence' in squad?[]:squad?[squad.seniorRegistrations,squad.gameDatabase].flatMap(list=>list?[list]:[]):[];
   const groups=roster?.length?[{
@@ -21,6 +21,10 @@ export function ClubSquad({roster,squad,start,published}:{published?:Profile["re
     rows:squad.evidence.filter(p=>matches(p.player)).map((p,i)=>
       <PlayerProfile key={p.player+i} name={p.player} position={p.position} birthDate={p.birthDate}>
         <p>Last seen {p.lastSeen} · {p.source}</p>
+        {p.c18Sample&&<p>Sample of {p.c18Sample.listings} match sheets · {p.c18Sample.appearances} appearances
+          {' '}({p.c18Sample.starts} starts, {p.c18Sample.sub_ins} as substitute)</p>}
+        {p.sourceReference?.startsWith('https://')&&<a className="text-accent-ink underline"
+          href={p.sourceReference} target="_blank" rel="noreferrer">Player evidence ↗</a>}
         {p.laterMove&&<p>Later move reported</p>}
       </PlayerProfile>)
   }]:lists.map(list=>({

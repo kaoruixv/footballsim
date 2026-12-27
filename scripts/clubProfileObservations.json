@@ -4543,6 +4543,832 @@
           ]
         }
       }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/HNK_Vukovar_1991",
+      "competition": "CRO.1",
+      "section": "Club lead and infobox",
+      "clubs": {
+        "501b788f695889f7e99e": {
+          "name": "HNK Vukovar 1991",
+          "association": "CRO",
+          "city": "Vukovar",
+          "founded": 2012,
+          "ground": {
+            "name": "Stadion Gradski vrt (temporary)",
+            "city": "Osijek",
+            "coordinates": [
+              45.545,
+              18.69583
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_Gradski_vrt"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/KF_Shkupi",
+      "competition": "MKD.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "8a29a1f832f1edfe220c": {
+          "name": "Shkupi-1927 (Skopje)",
+          "association": "MKD",
+          "city": "Skopje",
+          "ground": {
+            "name": "Čair Stadium",
+            "capacity": 4500,
+            "city": "Skopje",
+            "coordinates": [
+              42.01546,
+              21.444347
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Čair_Stadium_(North_Macedonia)"
+          },
+          "honours": [
+            "Macedonian First League · 2021–22"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Rodange_91",
+      "competition": "LUX.1",
+      "section": "Club lead and infobox · Current squad",
+      "clubs": {
+        "45a3940060c7e7de29f0": {
+          "name": "FC Rodange 91",
+          "association": "LUX",
+          "city": "Rodange",
+          "ground": {
+            "name": "Stade Joseph Philippart",
+            "capacity": 3400
+          },
+          "referenceSquad": {
+            "date": "2026-03-14",
+            "players": [
+              {
+                "player": "Kevin Apolinario",
+                "position": "GK"
+              },
+              {
+                "player": "Gianni Monteiro",
+                "position": "MF"
+              },
+              {
+                "player": "Wilson Peprah",
+                "position": "DF"
+              },
+              {
+                "player": "Paul Mortas",
+                "position": "DF"
+              },
+              {
+                "player": "Luka Rakic",
+                "position": "MF"
+              },
+              {
+                "player": "Bruno Ramírez",
+                "position": "FW"
+              },
+              {
+                "player": "Mario Muzhaqi",
+                "position": "MF"
+              },
+              {
+                "player": "Kévin Schur",
+                "position": "FW"
+              },
+              {
+                "player": "Filip Bojic",
+                "position": "MF"
+              },
+              {
+                "player": "Almin Skrijelj",
+                "position": "MF"
+              },
+              {
+                "player": "Brandon Lima",
+                "position": "MF"
+              },
+              {
+                "player": "Yohann Torres",
+                "position": "DF"
+              },
+              {
+                "player": "Tom Battisti",
+                "position": "DF"
+              },
+              {
+                "player": "Dinan Amiri",
+                "position": "MF"
+              },
+              {
+                "player": "Yanis Montantin",
+                "position": "MF"
+              },
+              {
+                "player": "Lucas Taveira",
+                "position": "DF"
+              },
+              {
+                "player": "Adel Civovic",
+                "position": "MF"
+              },
+              {
+                "player": "Elias Holbach",
+                "position": "FW"
+              },
+              {
+                "player": "Mathéo Messuwe",
+                "position": "FW"
+              },
+              {
+                "player": "Elvin Šabanović",
+                "position": "GK"
+              },
+              {
+                "player": "Aldin Skenderovic",
+                "position": "DF"
+              },
+              {
+                "player": "Loris Caradonna",
+                "position": "MF"
+              },
+              {
+                "player": "Yanis Mbombo",
+                "position": "FW"
+              },
+              {
+                "player": "Hugo Wolf",
+                "position": "GK"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Żabbar_St._Patrick_F.C.",
+      "competition": "MLT.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "9e7a3c3307b53b7288fd": {
+          "name": "Żabbar St. Patrick",
+          "association": "MLT",
+          "city": "Żabbar",
+          "founded": 1912,
+          "ground": {
+            "name": "Il-Foss Ground",
+            "capacity": 1000,
+            "city": "Żabbar",
+            "coordinates": [
+              35.87917,
+              14.529833
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Il-Foss"
+          },
+          "honours": [
+            "Maltese First Division · 1982–83, 1994–95, 2003–04"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Ranger's",
+      "competition": "AND.1",
+      "section": "Club lead and infobox · Honours · Current squad",
+      "clubs": {
+        "24b61b5bd1fd4577c488": {
+          "name": "FC Rànger's",
+          "association": "AND",
+          "city": "Andorra la Vella",
+          "founded": 1981,
+          "honours": [
+            "Primera Divisió · 2005–06, 2006–07"
+          ],
+          "referenceSquad": {
+            "date": "2026-04-06",
+            "players": [
+              {
+                "player": "Raúl Gudiño",
+                "position": "GK"
+              },
+              {
+                "player": "Sergio Villarreal",
+                "position": "DF"
+              },
+              {
+                "player": "Marc Rebés",
+                "position": "MF"
+              },
+              {
+                "player": "Marco Fabián",
+                "position": "MF"
+              },
+              {
+                "player": "Gerard Estrada",
+                "position": "MF"
+              },
+              {
+                "player": "Julio Nava",
+                "position": "DF"
+              },
+              {
+                "player": "Leonel Prieto",
+                "position": "FW"
+              },
+              {
+                "player": "Emilio Tame",
+                "position": "MF"
+              },
+              {
+                "player": "Matías Rubén",
+                "position": "GK"
+              },
+              {
+                "player": "Iván Domínguez",
+                "position": "FW"
+              },
+              {
+                "player": "José Ruiz",
+                "position": "DF"
+              },
+              {
+                "player": "Jesús Miranda",
+                "position": "MF"
+              },
+              {
+                "player": "Gaby Leighton",
+                "position": "FW"
+              },
+              {
+                "player": "Benjamín Muñoz",
+                "position": "MF"
+              },
+              {
+                "player": "David Segura",
+                "position": "FW"
+              },
+              {
+                "player": "Aleix Cisteró",
+                "position": "DF"
+              },
+              {
+                "player": "Álex Ginard",
+                "position": "FW"
+              },
+              {
+                "player": "Borja Morales",
+                "position": "FW"
+              },
+              {
+                "player": "Jesús de Lucio",
+                "position": "MF"
+              },
+              {
+                "player": "Francisco Rábago",
+                "position": "DF"
+              },
+              {
+                "player": "Iván González",
+                "position": "GK"
+              },
+              {
+                "player": "David Crespo",
+                "position": "DF"
+              },
+              {
+                "player": "Zahid Muñoz",
+                "position": "MF"
+              },
+              {
+                "player": "Arturo Sánchez",
+                "position": "FW"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/CF_Esperança_d'Andorra",
+      "competition": "AND.1",
+      "section": "Club lead and infobox · Current squad",
+      "clubs": {
+        "7a5fc7f0e03ada965c5d": {
+          "name": "CF Esperança d'Andorra",
+          "association": "AND",
+          "city": "Andorra la Vella",
+          "founded": 2020,
+          "referenceSquad": {
+            "date": "2026-04-06",
+            "players": [
+              {
+                "player": "Anthony Moncada",
+                "position": "GK"
+              },
+              {
+                "player": "Gerardo Pedroza",
+                "position": "DF"
+              },
+              {
+                "player": "Albert Montalbo",
+                "position": "DF"
+              },
+              {
+                "player": "Miki del Castillo",
+                "position": "DF"
+              },
+              {
+                "player": "Miguel Ruiz",
+                "position": "DF"
+              },
+              {
+                "player": "Alberto Garrido",
+                "position": "FW"
+              },
+              {
+                "player": "Juan Claros",
+                "position": "FW"
+              },
+              {
+                "player": "Eric Balastegui",
+                "position": "FW"
+              },
+              {
+                "player": "Bryan Ramírez",
+                "position": "FW"
+              },
+              {
+                "player": "Leandro Amaral",
+                "position": "FW"
+              },
+              {
+                "player": "Ángel de la Fuente",
+                "position": "GK"
+              },
+              {
+                "player": "Diego Nájera",
+                "position": "FW"
+              },
+              {
+                "player": "Gonçalo Sousa",
+                "position": "FW"
+              },
+              {
+                "player": "Luwily Massomba",
+                "position": "FW"
+              },
+              {
+                "player": "Alex Massa",
+                "position": "FW"
+              },
+              {
+                "player": "Guga",
+                "position": "DF"
+              },
+              {
+                "player": "Tiago Sousa",
+                "position": "MF"
+              },
+              {
+                "player": "José Bejarano",
+                "position": "GK"
+              },
+              {
+                "player": "Duarte Ramos",
+                "position": "MF"
+              },
+              {
+                "player": "Erwinn Nikiéma",
+                "position": "MF"
+              },
+              {
+                "player": "Telmo Cardoso",
+                "position": "DF"
+              },
+              {
+                "player": "Rober",
+                "position": "FW"
+              },
+              {
+                "player": "Telmo Neves",
+                "position": "MF"
+              },
+              {
+                "player": "Cláudio David",
+                "position": "DF"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Penya_Encarnada_d'Andorra",
+      "competition": "AND.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "e09a989a28b788bffb55": {
+          "name": "Penya Encarnada",
+          "association": "AND",
+          "city": "Andorra la Vella",
+          "founded": 2009,
+          "honours": [
+            "Segona Divisió · 2014–15, 2019–20, 2021–22"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/CE_Carroi",
+      "competition": "AND.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "e3f7245800a800406d8f": {
+          "name": "CE Carroi",
+          "association": "AND",
+          "city": "Andorra la Vella",
+          "founded": 2014,
+          "honours": [
+            "Segona Divisió · 2024–25"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Otrant-Olympic",
+      "competition": "MNE.1",
+      "section": "Club lead and infobox",
+      "clubs": {
+        "f513776440e0aacab0d3": {
+          "name": "Otrant-Olympic",
+          "association": "MNE",
+          "city": "Ulcinj",
+          "founded": 1921,
+          "ground": {
+            "name": "Stadion Olympic",
+            "capacity": 1500,
+            "city": "Ulcinj",
+            "coordinates": [
+              41.9125,
+              19.24389
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_Olympic"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_BSK_Banja_Luka",
+      "competition": "BIH.1",
+      "section": "Club lead and infobox",
+      "clubs": {
+        "e6743c695e42387a7dc8": {
+          "name": "BSK Banja Luka",
+          "association": "BIH",
+          "city": "Banja Luka",
+          "founded": 1932,
+          "ground": {
+            "name": "Stadion Čaire",
+            "capacity": 3000,
+            "city": "Banja Luka"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Birżebbuġa_St._Peter's_F.C.",
+      "competition": "MLT.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "ceea36ef1f8f59724e53": {
+          "name": "Birzebbuga St. Peter's",
+          "association": "MLT",
+          "city": "Birżebbuġa",
+          "founded": 1946,
+          "ground": {
+            "name": "Birżebbuġa Football Center"
+          },
+          "honours": [
+            "National Amateur League 1 · 2024–25"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/NK_Brinje_Grosuplje",
+      "competition": "SVN.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "96a9819eed32699ae627": {
+          "name": "Grosuplje",
+          "association": "SVN",
+          "city": "Grosuplje",
+          "founded": 2003,
+          "ground": {
+            "name": "Brinje Football Park",
+            "capacity": 492
+          },
+          "honours": [
+            "Slovenian Third League (West) · 2021–22"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Syunik",
+      "competition": "ARM.1",
+      "section": "Club lead and infobox",
+      "clubs": {
+        "125a9c02b7338e279770": {
+          "name": "Syunik",
+          "association": "ARM",
+          "founded": 2022,
+          "ground": {
+            "name": "Gandzasar Stadium",
+            "capacity": 3500,
+            "city": "Kapan",
+            "coordinates": [
+              39.2077871,
+              46.4006737
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gandzasar_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FSC_Bukovyna_Chernivtsi",
+      "competition": "UKR.1",
+      "section": "Club lead and infobox · Honours",
+      "clubs": {
+        "b1ad7eb0e7a8bf76cfff": {
+          "name": "Bukovyna",
+          "association": "UKR",
+          "city": "Chernivtsi",
+          "founded": 1958,
+          "ground": {
+            "name": "Bukovyna",
+            "capacity": 12076
+          },
+          "honours": [
+            "Soviet Second League (Group West) · 1990"
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Sardarapat",
+      "competition": "ARM.1",
+      "section": "Club lead and infobox",
+      "clubs": {
+        "413be8f7b3c873f94c7c": {
+          "name": "Sardarapat",
+          "association": "ARM",
+          "city": "Armavir",
+          "founded": 2021,
+          "ground": {
+            "name": "Hakob Tonoyan Stadium",
+            "capacity": 3120,
+            "city": "Armavir",
+            "coordinates": [
+              40.16444,
+              44.04556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Hakob_Tonoyan_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Voluntari",
+      "competition": "ROU.1",
+      "section": "Season records",
+      "clubs": {
+        "7539335fcf4f5bbee30b": {
+          "name": "FC Voluntari",
+          "association": "ROU",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "Liga II",
+              "place": 4
+            },
+            {
+              "season": "2023–24",
+              "league": "Liga I",
+              "place": 15
+            },
+            {
+              "season": "2022–23",
+              "league": "Liga I",
+              "place": 9
+            },
+            {
+              "season": "2021–22",
+              "league": "Liga I",
+              "place": 4
+            },
+            {
+              "season": "2020–21",
+              "league": "Liga I",
+              "place": 13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Sepsi_OSK_Sfântu_Gheorghe",
+      "competition": "ROU.1",
+      "section": "Season records",
+      "clubs": {
+        "b9b533f6a88e270a55bb": {
+          "name": "Sepsi Sfântu Gheorghe",
+          "association": "ROU",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "Liga I",
+              "place": 15
+            },
+            {
+              "season": "2023–24",
+              "league": "Liga I",
+              "place": 5
+            },
+            {
+              "season": "2022–23",
+              "league": "Liga I",
+              "place": 6
+            },
+            {
+              "season": "2021–22",
+              "league": "Liga I",
+              "place": 7
+            },
+            {
+              "season": "2020–21",
+              "league": "Liga I",
+              "place": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/SV_Elversberg",
+      "competition": "GER.1",
+      "section": "Season records",
+      "clubs": {
+        "af4a37c4371effeceefe": {
+          "name": "SV Elversberg",
+          "association": "GER",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "2. Bundesliga",
+              "place": 3
+            },
+            {
+              "season": "2023–24",
+              "league": "2. Bundesliga",
+              "place": 11
+            },
+            {
+              "season": "2022–23",
+              "league": "3. Liga",
+              "place": 1
+            },
+            {
+              "season": "2021–22",
+              "league": "Regionalliga Südwest",
+              "place": 1
+            },
+            {
+              "season": "2020–21",
+              "league": "Regionalliga Südwest",
+              "place": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Venezia_FC",
+      "competition": "ITA.1",
+      "section": "Season records",
+      "clubs": {
+        "28b5593578387aa3d8db": {
+          "name": "Venezia FC",
+          "association": "ITA",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "Serie A",
+              "place": 19
+            },
+            {
+              "season": "2023–24",
+              "league": "Serie B",
+              "place": 3
+            },
+            {
+              "season": "2022–23",
+              "league": "Serie B",
+              "place": 8
+            },
+            {
+              "season": "2021–22",
+              "league": "Serie A",
+              "place": 20
+            },
+            {
+              "season": "2020–21",
+              "league": "Serie B",
+              "place": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/NK_Nafta_1903",
+      "competition": "SVN.1",
+      "section": "Season records",
+      "clubs": {
+        "ba86f0d1dd2625fbdd94": {
+          "name": "NK Nafta 1903",
+          "association": "SVN",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "1. SNL",
+              "place": 10
+            },
+            {
+              "season": "2023–24",
+              "league": "2. SNL",
+              "place": 2
+            },
+            {
+              "season": "2022–23",
+              "league": "2. SNL",
+              "place": 6
+            },
+            {
+              "season": "2021–22",
+              "league": "2. SNL",
+              "place": 6
+            },
+            {
+              "season": "2020–21",
+              "league": "2. SNL",
+              "place": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/SC_Paderborn_07",
+      "competition": "GER.1",
+      "section": "Season records",
+      "clubs": {
+        "696ee1fc15bb33081a91": {
+          "name": "SC Paderborn 07",
+          "association": "GER",
+          "history": [
+            {
+              "season": "2024–25",
+              "league": "2. Bundesliga",
+              "place": 4
+            },
+            {
+              "season": "2023–24",
+              "league": "2. Bundesliga",
+              "place": 7
+            },
+            {
+              "season": "2022–23",
+              "league": "2. Bundesliga",
+              "place": 6
+            },
+            {
+              "season": "2021–22",
+              "league": "2. Bundesliga",
+              "place": 7
+            },
+            {
+              "season": "2020–21",
+              "league": "2. Bundesliga",
+              "place": 9
+            }
+          ]
+        }
+      }
     }
   ]
 }

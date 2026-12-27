@@ -54,6 +54,10 @@ for(const [id,evidence] of reviewed){
     assert(Math.abs(ground.coordinates[0])<=90&&Math.abs(ground.coordinates[1])<=180);
   }
   if(row.matchVenues)assert.deepEqual(profile.matchVenues,{competition:batch.competition,source:batch.source,matches:row.matchVenues});
+  if(row.history){
+    assert.deepEqual(profile.history,{source:batch.source,seasons:row.history});
+    assert(row.history.every(r=>r.league&&r.place>0&&r.season<'2025'));
+  }
   if(row.honours)assert.deepEqual(profile.honours,{source:batch.source,titles:row.honours});
   if(row.referenceSquad)assert.deepEqual(profile.referenceSquad,{source:batch.source,...row.referenceSquad});
   assert.equal(records[id].name,row.name);assert.equal(records[id].association,row.association);
@@ -81,6 +85,9 @@ assert.equal(records['074db183ea3f352bdc58'].grounds[0].venue,records['bfbd1dde8
 assert(Object.values(records).some(c=>!c.identitySource&&!c.providerGrounds&&!c.grounds));
 const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
+ assert.equal(Object.values(records).reduce((n,c)=>n+(c.history?.seasons.length??0),0),coverage.historicalLeagueFinishes);
+ const {matchesPlayer}=await server.ssrLoadModule('/src/components/PlayerProfile.tsx');
+ assert(matchesPlayer('Bartosz Żelazowski',' zelazowski '));
  const {journeyProjection}=await server.ssrLoadModule('/src/components/MatchTravel.tsx');
  const regional=journeyProjection([[0,51],[2,49]],[4,51]);
  assert(regional.scale()>journeyProjection([[-74,41],[140,36]],[4,51]).scale());

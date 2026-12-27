@@ -4,6 +4,7 @@ export type GroundLink={venue:string;from?:string;until?:string;kind:'home'|'sha
 export type Ground={name:string;city?:string;country?:string;capacity?:number;capacitySource?:string;coordinates?:[number,number];coordinateSource?:string;source:string};
 export type Profile={id:string;name:string;association:string;crest?:'png'|'svg';founded?:number;city?:string;groundObservation?:string;
   matchVenues?:{competition:string;source:string;matches:{away:string;date:string;name:string}[]};
+  history?:{source:string;seasons:{season:string;league:string;place:number}[]};
   honours?:{source:string;titles:string[]};
   referenceSquad?:{source:string;date:string;players:{player:string;position:string}[]};
   identitySource?:{url:string;path:string;kind:string};identityEvidence?:{field:'founded'|'city';url:string;path:string}[];providerGrounds?:Ground[];grounds?:GroundLink[];squads?:Record<string,{list?:'senior'|'reference';observations?:boolean}>};

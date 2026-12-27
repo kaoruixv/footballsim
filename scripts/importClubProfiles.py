@@ -108,6 +108,12 @@ for batch in supplement['batches']:
             for v in row['matchVenues']:
                 assert v['name'] and sum(r['home']==id and r['away']==v['away'] and r['date']==v['date'] for r in pack['results'])==1
             c['matchVenues']={'competition':code,'source':url,'matches':row['matchVenues']}
+        if 'history' in row:
+            seasons=row['history']
+            assert len({r['season'] for r in seasons})==len(seasons)
+            assert all(r['league'] and re.fullmatch(r'20[0-2]\d–\d\d',r['season']) and
+                int(r['season'][:4])<=2024 and isinstance(r['place'],int) and r['place']>0 for r in seasons)
+            c['history']={'source':url,'seasons':seasons}
         if 'honours' in row:
             assert all(isinstance(h,str) and h for h in row['honours'])
             c['honours']={'source':url,'titles':row['honours']}
@@ -146,6 +152,7 @@ def has_capacity(c):
 def counts(ids):
     selected=[clubs[id] for id in ids]
     return {'clubs':len(selected),'foundingYear':sum('founded' in c for c in selected),'city':sum('city' in c for c in selected),'anyStadiumEvidence':sum(bool(c.get('groundObservation') or c.get('providerGrounds') or c.get('grounds')) for c in selected),'anyCapacity':sum(bool(has_capacity(c)) for c in selected)}
+coverage['historicalLeagueFinishes']=sum(len(c.get('history',{}).get('seasons',[])) for c in clubs.values())
 coverage['matchVenues']=sum(len(c.get('matchVenues',{}).get('matches',[])) for c in clubs.values())
 coverage['coordinateClubs']=sum(any(g.get('coordinates') for g in c.get('providerGrounds',[])) or
     any(curated['venues'][l['venue']].get('coordinates') for l in c.get('grounds',[])) for c in clubs.values())

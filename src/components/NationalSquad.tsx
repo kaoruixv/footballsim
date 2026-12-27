@@ -1,4 +1,4 @@
-import {PlayerProfile,PlayerSearch} from './PlayerProfile';
+import {PlayerProfile,PlayerSearch,matchesPlayer} from './PlayerProfile';
 import {useState} from 'react';
 import { Users } from 'lucide-react';
 import type { ActivePlayer, Nation, PlayerPosition } from '../types';
@@ -49,7 +49,7 @@ export function NationalSquad({ squad, year, allNations }: {
 }) {
   const [query,setQuery]=useState('');
   const [unit,setUnit]=useState('');
-  const matches=squad.filter(p=>(!unit||p.position===unit)&&p.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const matches=squad.filter(p=>(!unit||p.position===unit)&&matchesPlayer(p.name,query));
   const realPlayers = matches.filter(player => player.isReal);
   const fillers = matches.filter(player => !player.isReal);
   const recorded = squad.filter(player=>player.isReal).filter(player => player.source === 'documented').length;

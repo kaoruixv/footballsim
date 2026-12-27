@@ -1,17 +1,17 @@
 import {useMemo,useState} from 'react';
-import {EditionRecords} from '../../components/EditionRecords';
+import {EditionRecords,type EditionRecord} from '../../components/EditionRecords';
 import {positionSnapshots,seasonLabel} from '../tableInsights';
 import {preview as previewEdition} from '../bridge';
 import {seasonId,type Edition,type Pack} from '../contract';
 import type {State} from '../../engine/club';
-export function ClubRecord({id,state,current,packs}:{id:string;state?:State;current:Edition;packs:Pack[]}) {
+export function ClubRecord({id,state,current,packs,profileRows}:{profileRows?:EditionRecord[];id:string;state?:State;current:Edition;packs:Pack[]}) {
   const leagueEditions=useMemo(()=>(state?.editions??[current,...packs.filter(p=>p.tier!==null&&p.competition!==current.competition&&p.clubs[id]).map(p=>previewEdition(p,{}))]).filter(e=>e.table?.some(r=>r.club===id)&&packs.some(p=>p.competition===e.competition&&p.tier!==null)).sort((a,b)=>b.season.localeCompare(a.season)),[state,current,packs,id]);
   const [chosen,setChosen]=useState('');
   const selected=leagueEditions.find(e=>seasonId(e.competition,e.season)===chosen)??leagueEditions[0];
   const snapshots=useMemo(()=>selected?positionSnapshots(selected,packs.find(p=>p.competition===selected.competition),state):[],[selected,packs,state]);
   const positions=snapshots.flatMap(s=>s.positions[id]===undefined?[]:[{date:s.date,rank:s.positions[id]}]);
   const title=(code:string)=>packs.find(p=>p.competition===code)?.title??code;
-  const rows=useMemo(()=>(state?.editions??[current]).filter(e=>e.clubs[id]).map(e=>{
+  const rows=useMemo(()=>profileRows??(state?.editions??[current]).filter(e=>e.clubs[id]).map(e=>{
     const record={key:seasonId(e.competition,e.season),name:e.season+' · '+e.competition,played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
     for(const f of e.fixtures){
       if(!f.counts||!f.score||f.historicalUnknown||(f.home!==id&&f.away!==id))continue;
@@ -25,7 +25,7 @@ export function ClubRecord({id,state,current,packs}:{id:string;state?:State;curr
       else record.drawn++;
     }
     return record;
-  }).sort((a,b)=>b.name.localeCompare(a.name)),[id,state,current]);
+  }).sort((a,b)=>b.name.localeCompare(a.name)),[id,state,current,profileRows]);
   return <section className="mt-3 rounded-lg bg-inset p-3">
     <h3 className="font-bold">League season results</h3>
     {leagueEditions.length?<div className="overflow-auto"><table className="fm-data w-full text-xs"><thead><tr><th>Season</th><th>League</th><th>Position</th><th>Status</th></tr></thead><tbody>{leagueEditions.map(e=><tr key={seasonId(e.competition,e.season)}><td>{seasonLabel(e.season)}</td><td>{title(e.competition)}</td><td>{e.table!.findIndex(r=>r.club===id)+1}</td><td>{e.complete?'Final':'Provisional'}</td></tr>)}</tbody></table></div>:<p className="text-xs text-muted">No recorded league seasons.</p>}

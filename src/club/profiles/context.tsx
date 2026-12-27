@@ -26,7 +26,10 @@ export function ClubProfileProvider({children,...scope}:ProfileScope&{children:R
         <div className="flex min-w-0 items-center gap-3"><CrestVersion.Provider value={crestVersion}><Crest club={verifiedCrest&&club?{id:club.id,name:club.name,crest:verifiedCrest}:identity} size={48}/></CrestVersion.Provider><h2 className="min-w-0 break-words text-xl font-extrabold text-heading">{club.name}</h2></div>
         <button data-initial-focus aria-label="Close club profile" onClick={close}><X size={20}/></button>
       </header>
-      <ProfileBody key={club.id} club={club} scope={scope} data={data}/>
+      {/* Keep a read-only match opened from a profile from replacing its parent profile. */}
+      <Context.Provider value={undefined}>
+        <ProfileBody key={club.id} club={club} scope={scope} data={data}/>
+      </Context.Provider>
     </div>
   </Modal>}</Context.Provider>;
 }

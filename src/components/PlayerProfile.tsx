@@ -1,5 +1,8 @@
 import type {ReactNode} from 'react';
 
+const searchable=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+export const matchesPlayer=(name:string,query:string)=>searchable(name).includes(searchable(query.trim()));
+
 export function PlayerSearch({value,onChange}:{value:string;onChange:(value:string)=>void}){
   return <input className="fm-control min-w-0 grow" type="search" placeholder="Find a player"
     aria-label="Find a player" value={value} onChange={e=>onChange(e.target.value)}/>;
