@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.4.x R6 — global clubs (local candidate)
+
+- Branch `codex/144-global-clubs`, payload `3cfd35f3aae68a86aae914f504af0a269640bf6e` on public 1.4.1 `17104590`. See [R6 global clubs](R6-GLOBAL-CLUBS.md). 381 clubs / 77 associations, 303 qualification records, 71 sources. Stable ID crosswalk and anchor-filtered save-pinned qualification; IC five matches, CWC archive/qualification tracker and provisional full-field builder. No non-UEFA domestic fixtures.
+- PASS deterministic data import, production build, public package, `globalClubs.mjs` (v8/scoring save replay, future access and 63-match test CWC), `globalClubIntegration.mjs` (real linked UEFA Jan/Jul through Dec 2026, annual IC complete, save validation), combined catalogue 305/249, QA receipt guard, diff check. Browser and full release QA not run. Existing 57-gate plan extended by 2 targeted R6 gates.
+- Pending sourced 2027+ complete access plans and 2029 CWC regulations/rankings/host; no arbitrary entrants. All global ratings are uncalibrated low-confidence priors; no observed rating imported. Source licensing review required before release. No remote push, main merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.
