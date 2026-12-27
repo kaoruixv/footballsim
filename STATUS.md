@@ -1,4 +1,10 @@
 # Current project status (short handoff)
+## 1.5.0 private logo catalogue · 2026-12-27
+
+- Verified payload `ac143c5f` on `codex/150-database`. Added 71 club crests and 274 competition mappings across eight regional inputs. The optional 24.66 MB WebP pack remains local. No engine change or deployment.
+- PASS database and logo validators, both starts, all 4,009 source files and 3,880 WebP hashes, repeat SQLite and report hashes. See [audit and reports](research/db150/logos/README.md).
+- Still missing 15,837 club crests and 621 competition codes. Resolve 163 flagged mappings, prioritize feeders, replace 117 organizer fallbacks where possible and clear artwork rights before publishing.
+
 ## 1.5.0 regional database follow-up · 2026-12-27
 
 - Verified local payload `e77c5998` on `codex/150-database`. Updated West to e2be9b34, added 1,211 sourced observations and audited 222 association headings. January covers 16,498 clubs (8,448 feeders), July 16,015 (7,906 feeders). All 14 CAF targets have July top-flight evidence. Supplemental evidence is retrospective.
