@@ -284,7 +284,10 @@ export function federationPlayoffs(cal:Calendar,leagues:Map<string,Edition>,year
         field=ranked.slice(0,7).filter(available)
         if(host==='NIR'){
           const edition=leagues.get('NIR.LeagueCup')
-          const winner=review&&edition?(edition.complete?edition.champion:undefined):cal.regulation(e.competition,e.season)?.leagueCupWinner
+          const nominated=cal.regulation(e.competition,e.season)?.leagueCupWinner
+          const native=cal.input.options.registryPolicy==='registry-v1'&&edition
+          if(!review&&native&&!edition.complete&&!nominated){missing();continue}
+          const winner=review&&edition?(edition.complete?edition.champion:undefined):nominated??(native&&edition.complete?edition.champion:undefined)
           if(review&&!v3){
             // NIFL §7(a,b): ordinary fields are the five ranked
             // teams (or four after an Irish Cup winner is removed),

@@ -1,5 +1,6 @@
 import maltaOpening from './qualification-malta-opening.json'
 import {openingSeed} from './july'
+import {registryReservations} from './registryRules'
 import {feederCatalogue} from './feederCatalogue'
 import {calibratedClub,usesCalibratedElo} from './eloCalibration'
 import { international, protectedDates } from './windows'
@@ -247,6 +248,9 @@ export class Calendar {
         for(const id of ['e113a3040f8a13d5592a','b6f032c17305c7de0197'])this.fixed.add('2026-01-27',id)
         for(const id of ['b92ee2db6c7005c02c18','842b1526b3cf1e9cbd6c'])this.fixed.add('2026-01-28',id)
       }
+    }
+    if(input.options.registryPolicy==='registry-v1')for(const g of registryReservations(input.start,input.packs,true)){
+      for(const id of [g.home,g.away])this.fixed.add(g.date,id)
     }
     for (const c of input.options.reserve ?? []) register(c)
     for(const [code,groups] of Object.entries(feederCatalogue(input))){

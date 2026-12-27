@@ -80,7 +80,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
   const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
-    const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor)];
+    const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
     return catalogue.map(entry=>({
       ...entry,
       playable:hasFormat(entry.competition,anchor),

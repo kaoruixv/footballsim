@@ -1,4 +1,5 @@
 import { specialEntries, specialRule } from './specialCups'
+import {registryRule} from './registryRules'
 import type { CupRule, Start } from './types'
 import { season } from './calendar'
 
@@ -69,6 +70,7 @@ const policies:Record<string,Pick<CupRule,'draw'|'late'|'minHostGap'>>={
   SCO:{late:{round:32,source:'top'}}
 }
 export function cupDefinition(code: string, start?: Start, c4=true): CupRule | undefined {
+  if(c4&&registryRule(code))return registryRule(code)
   if (c4 && specialRule(code,start)) return specialRule(code,start)
   const [host, name] = code.split('.')
   const t = templates[host]

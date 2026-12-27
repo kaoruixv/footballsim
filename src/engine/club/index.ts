@@ -22,6 +22,8 @@ import { domesticRules } from './catalogue'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
+import {registryCup,registryNationalCup,registryNorwayOpening} from './registryCups'
+import {registryAcademies,registryCompetitions} from './registryRules'
 import { unique } from './formats'
 import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
 import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
@@ -63,7 +65,8 @@ export function versionFor(options: Options) {
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
-  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.registryPolicy===undefined||options.registryPolicy==='registry-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
+  const suffix=[options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -408,7 +411,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       if (summer) {
         for (const p of domestic) {
           const rule = cupRule(p.competition,y)
-          if (rule?.calendar === 'summer') leagues.set(p.competition, definedCup(cal, p, y, leagues, rule, priorSummer))
+          if (rule?.calendar === 'summer') leagues.set(p.competition,registryCompetitions[p.competition]?registryCup(cal,p,y,leagues,priorSummer??new Map(),new Set()):definedCup(cal, p, y, leagues, rule, priorSummer))
         }
         summers.set(y, leagues)
         continue
@@ -471,9 +474,10 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const transition=options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?
-          norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
-        const e = transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
+        const native=registryCompetitions[p.competition]?registryCup(cal,p,y,field,previous,europeanEntrants):
+          p.competition==='NOR.Cup'?registryNorwayOpening(cal,p,y):registryNationalCup(cal,p,y)
+        const transition=!native&&options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
+        const e = native??transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
           cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat())))
         leagues.set(p.competition, e)
       }
@@ -544,6 +548,22 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
 
 export function create(packs: Pack[], seed: number, settings: Settings, options: Options = {}): State {
   check(packs.length, 'Select competitions')
+  if(packs.some(p=>registryCompetitions[p.competition])){
+    options={...options,registryPolicy:'registry-v1'}
+    const academies=registryAcademies(packs[0].start,packs)
+    if(academies.length){
+      // Stable, explicitly unrated academy identities; median League Two
+      // team strength is a transparent simulation prior, never a real Elo.
+      const values=packs.filter(p=>p.competition==='ENG.4').flatMap(p=>Object.values(p.clubs).map(c=>c.elo??c.estimate??p.estimates?.[c.id]).filter((v):v is number=>typeof v==='number')).sort((a,b)=>a-b)
+      const estimate=values.length?values[Math.floor(values.length/2)]:1450
+      const reserve=[...options.reserve??[]];const parents={...options.reserveParents}
+      for(const a of academies){
+        check(!packs.some(p=>Object.hasOwn(p.clubs,a.id))&&!reserve.some(c=>c.id===a.id),'Academy identifier collision')
+        reserve.push({id:a.id,name:a.name,association:'ENG',elo:null,estimate});parents[a.id]=a.parent
+      }
+      options={...options,reserve,reserveParents:parents}
+    }
+  }
   if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))
     options={fixturePolicy:'future-template-v1',...options}

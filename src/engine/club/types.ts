@@ -98,6 +98,8 @@ export type CupRule = {
 }
 export type RatingSettlement = {date:string; matches:number; changes:Record<string,{before:number;after:number;played:number}>}
 export type Options = MatchOptions & {
+  registryPolicy?: 'registry-v1'
+
   fixturePolicy?: 'future-template-v1'
   russiaAccess?: 'from-2027-v1'
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
@@ -118,6 +120,7 @@ export type Options = MatchOptions & {
     feederEntrants?: string[]
     // R3-approved season-specific exception. An absent winner is never inferred.
     qualificationNomination?: {source:string;cup?:import('./qualification').CupOutcome;lastRoute?:import('./qualification').CupOutcome}
+    registryField?: import('./registryRules').RegistryField
     leagueCupWinner?:string; withdrawnWinners?:string[]; excluded?: string[]; forceDown?: string[]; breaks?: [string,string][]
     prohibited?: [string,string][]
   }>

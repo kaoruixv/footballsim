@@ -1,3 +1,4 @@
+import {registryOpening} from '../engine/club/registryRules'
 import {sharedRoute} from '../engine/club/federations'
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
 import {check, validScore} from './database';
@@ -38,6 +39,7 @@ export const hasFormat = (code:string,start?:Start,legacy:boolean|'c3b'|'c4'=fal
   (start ? !!current[start][code] : Object.values(current).some(rules=>!!rules[code])));
 
 export function opensLater(start:Start, season:string, results:number, code:string) {
+  if(registryOpening(code,start,season)?.matches?.length)return false
   return !results && (!!current[start][code] || !!cupDefinition(code,start)?.special) &&
     (season.length===4 ? start==='2026-07-01' : start==='2026-01-01')
 }
@@ -121,6 +123,11 @@ export function resolveSelection(requested:Settings,start:Start,policy:Selection
     } else if(Number.isInteger(Number(tier))){
       depths.set(host,Math.max(depths.get(host)??0,Number(tier)))
     }
+  }
+  // These cup fields require the linked league memberships, not an invented
+  // pool ranking. Selecting the competition pins its minimum league depth.
+  for(const [code,depth] of [['ENG.EFLTrophy',4],['NIR.LeagueCup',2],['POR.LeagueCup',2]] as const)if(requested[code]){
+    const host=code.split('.')[0];depths.set(host,Math.max(depths.get(host)??0,depth))
   }
   for(const host of new Set(Object.keys(settings).map(c=>c.split('.')[0]))){
     const depth=depths.get(host)??0
