@@ -1,4 +1,11 @@
 # Current project status (short handoff)
+
+## 1.5.0 global club Elo · 2026-12-27
+
+- Private `codex/150-elo` payload `168abee5` on database `88cf9287`. Integrated V9 `4b20d204` and [global calibration handoff](research/elo150/README.md). All 8,304 cells retained. 494 January and 493 July expansion estimates available by ID, 24,325 staged rows and 29 unresolved club/start keys.
+- PASS database, rebuild, V8 hashes vs 513ad2a2, V9 balance, provisional, fixture, reserves, FIFA integration, receipt, build and public package. 420,000 controlled fixtures with zero closed-pool drift, 11 real Liga 3 returns preserved Elo. Both selective UEFA starts passed July 2030 (190,802 simulated). The subsequent 22 non-UEFA sensitivity adjustments did not enter those UEFA runs. Rechecked global gates and package after adjustment.
+- Provisional only. Resolve dated memberships and identity holds, improve peer evidence and rerun independent historical gates. Three editions, elevated holdout bias and 542 flat prior-only strata. Full release/browser QA pending. No push or deployment.
+
 ## 1.5.0 private logo catalogue · 2026-12-27
 
 - Verified local payload `ab40364e` on `codex/150-database`. Added 933 club mappings and 233 competition codes against 45f5b7b0. Reviewed 163 existing and four new artwork flags. No simulation, identity, membership or deployment changes.
