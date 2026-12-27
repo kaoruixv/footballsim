@@ -400,7 +400,7 @@ export class Calendar {
     return result
   }
   tie(e: Edition, stage: string, home: string, away: string, date: string, legs = 1, neutral = false,
-    ref = stage, returnDate = day(date, 7), directKicks = false, drawWinner?: string, noExtraTime = false): Outcome | undefined {
+    ref = stage, returnDate = day(date, 7), directKicks = false, drawWinner?: string, noExtraTime = false, awayGoalsRule = false): Outcome | undefined {
     check(legs === 1 || (legs === 2 && returnDate > date), 'Invalid legs or return date')
     check(!drawWinner || drawWinner === home || drawWinner === away, 'Invalid tie preference')
     const preference = drawWinner ? { drawWinner, noExtraTime } : {}
@@ -408,7 +408,7 @@ export class Calendar {
       ...(legs === 1 ? preference : {}) })
     const last = legs === 1 ? first : this.game(e, {
       home: away, away: home, stage, tie: ref,
-      date: returnDate > first.date ? returnDate : day(first.date, 1), leg: 2, firstLeg: first.id, deciding: true, ...(directKicks ? { directKicks } : {}), ...preference
+      date: returnDate > first.date ? returnDate : day(first.date, 1), leg: 2, firstLeg: first.id, deciding: true, ...(awayGoalsRule?{awayGoalsRule:true}:{}), ...(directKicks ? { directKicks } : {}), ...preference
     }, first)
     if (last.winner) return { winner: last.winner, loser: last.winner === home ? away : home }
   }

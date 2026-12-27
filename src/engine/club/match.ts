@@ -159,7 +159,8 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   check(f.home !== f.away && clubs[f.home] && clubs[f.away], 'Invalid pairing')
   if (f.firstLeg || first) check(first?.score && first.id === f.firstLeg && first.home === f.away &&
     first.away === f.home && first.tie === f.tie, 'Invalid or unfinished first leg')
-  // Reverse the first leg to the return venue. Away goals never break a modern club tie.
+  // Reverse the first leg to the return venue. Only editions explicitly opting in use regulation away goals.
+  const awayMargin=(away:number)=>f.awayGoalsRule&&first?.score?first.score.ag-away:0
   const carry = first?.score ? first.score.ag - first.score.hg : 0
   const {gap,base,random,closeGame}=matchRates(f,strength(clubs[f.home]),strength(clubs[f.away]),seed,key,options)
   const modern=options.scoringPolicy===currentScoringPolicy
@@ -190,7 +191,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     score = structuredClone(fixed)
     const reg = score.regulation
     if(reg)players?.extra()
-    if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
+    if (reg) check(f.deciding && !f.directKicks && !f.noExtraTime && !awayMargin(reg[1]) && reg[0] - reg[1] + carry === 0 && reg[0] <= score.hg && reg[1] <= score.ag, 'Invalid extra time')
   } else {
     // A shared Poisson component narrows the margin without reducing either
     // team's expected goals. Respect the sampler's .05 floor on both rates.
@@ -199,7 +200,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     const shared=common ? samplePoisson(common,random) : 0
     const hg=homeGoals+shared,ag=awayGoals+shared
     score = { hg, ag }
-    if (f.deciding && !f.directKicks && !f.noExtraTime && hg - ag + carry === 0) {
+    if (f.deciding && !f.directKicks && !f.noExtraTime && !awayMargin(ag) && hg - ag + carry === 0) {
       score.regulation = [hg, ag]
       const extraExposure=players?.extra()??exposure?.extra
       const extra=legacyAutomatic?[h,a]:extraExposure??[h,a]
@@ -208,6 +209,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     }
   }
   let margin = score.hg - score.ag + carry
+  if (f.deciding && !margin && !score.regulation) margin=awayMargin(score.ag)
   if (f.deciding && !margin && f.drawWinner) margin = f.drawWinner === f.home ? 1 : -1
   if (f.deciding && !margin) {
     score.kicks ??= shootout(randomFor(seed, key + '/kicks'))

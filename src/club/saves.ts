@@ -1,4 +1,5 @@
 import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
+import {isGlobal} from '../engine/club/global/qualification'
 import {day} from '../engine/club/calendar';
 import {prepareSelections} from '../data/selectionSource'
 import {starts, catalogueForDate, lastCombinedDate, matchId, seasonId, type Club, type Command, type Level, type Pack, type Settings, type Start} from './contract';
@@ -164,7 +165,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   const keys:string[]=[];
   const packs=t.snapshot.packs.slice().sort((a,b)=>Number(b.competition===action.competition)-Number(a.competition===action.competition));
   for(const pack of packs){
-    if(pack.competition==='RUS.Cup'||pack.competition.startsWith('FIFA.'))continue;
+    if(pack.competition==='RUS.Cup'||isGlobal(pack.competition))continue;
     const members=Object.keys(pack.clubs).filter(id=>ids.has(id));
     if(!members.length)continue;
     keys.push(pack.competition);

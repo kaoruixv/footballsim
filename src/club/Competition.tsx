@@ -1,3 +1,4 @@
+import {continental,cups} from '../engine/club/global/catalogue'
 import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {ROW_STYLE} from '../components/GroupStandingsCard'
@@ -145,10 +146,10 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
         {Array.from(new Set(packs.map(p=>p.competition.split('.')[0]))).map(association=><optgroup key={association} label={association}>{packs.filter(p=>p.competition.startsWith(association+'.')).map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}</optgroup>)}
       </select>
       </div>
-      {code.startsWith('UEFA.')&&<nav aria-label="Linked UEFA competitions" className="flex flex-wrap gap-1">
-        {packs.filter(p=>p.competition.startsWith('UEFA.')).map(p=><button key={p.competition} className="fm-btn"
+      {(code.startsWith('UEFA.')||continental(code))&&<nav aria-label={continental(code)?'Linked continental competitions':'Linked UEFA competitions'} className="flex flex-wrap gap-1">
+        {packs.filter(p=>p.competition.split('.')[0]===code.split('.')[0]).map(p=><button key={p.competition} className="fm-btn"
           title={p.title} aria-pressed={code===p.competition} onClick={()=>navigate(tab,p.competition)}>
-          <CompetitionLogo code={p.competition} size={20}/>{competitionLabel(p.competition)}
+          <CompetitionLogo code={p.competition} size={20}/>{continental(p.competition)?cups[p.competition][0]:competitionLabel(p.competition)}
         </button>)}
       </nav>}
       {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
@@ -160,7 +161,7 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     <section className="fm-panel" key={code}>
       <div className="cup-header club-cup-header flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
-          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':continental(current.competition)?current.deferred?'Awaiting qualification':current.complete?'Complete':'Continental competition':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>

@@ -78,7 +78,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
     return ()=>{live=false};
   },[anchor,retry,db]);
 
-  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions'}) as Record<string,string>,[data]);
+  const associations=useMemo(()=>({...data?.associations, UEFA:'UEFA', FIFA:'FIFA global competitions',AFC:'AFC',CAF:'CAF',NCA:'Concacaf',CONM:'CONMEBOL',OFC:'OFC'}) as Record<string,string>,[data]);
   const entries=useMemo(()=>{
     if(data?.start!==anchor) return [];
     const catalogue:Catalogue["competitions"]=[...data.competitions,...generatedEntries(anchor,true)];
@@ -332,7 +332,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
                 <ChevronDown size={16}/>
               </button>
               <div hidden={!open} id={'competitions-'+code}>
-                {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Other confederations use compact sporting outcomes; unresolved access remains pending.</p>}
+                {code==='FIFA'&&<p className="bundle-note">Loads UEFA qualification in the background. Selected continental cups supply their winners. Unselected regions use compact outcomes when available, and unresolved access remains pending.</p>}
                 {europe&&<p className="bundle-note">UCL, UEL and UECL include all qualifying rounds. Select all three together. Domestic leagues run automatically.</p>}
                 {open&&(europe?pick(items):items.map(entry=>pick([entry])))}
               </div>

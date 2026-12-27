@@ -11,6 +11,7 @@ export type Pairing = { home: string; away: string }
 export type Slot = { club: string } | { tie: string; take: 'winner' | 'loser' }
 export type Draw = { id: string; first: Slot; second: Slot; round: string | number; path?: string; drawn?: string }
 export type Pack = {
+  continental?: import("./global/catalogue").Opening;
   global?: import("./global/qualification").GlobalSnapshot;
   start: Start; competition: string; title: string; season: string; status: string; tier: number | null
   clubs: Record<string, Club>; estimates?: Record<string, number>
@@ -24,7 +25,7 @@ export type Pack = {
 }
 export type Fixture = Pairing & {
   id: string; stage: string; date: string; originalDate?: string; counts: boolean; round?: number; neutral?: boolean
-  tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; drawWinner?: string; noExtraTime?: boolean
+  tie?: string; leg?: number; firstLeg?: string; deciding?: boolean; directKicks?: boolean; awayGoalsRule?: boolean; drawWinner?: string; noExtraTime?: boolean
   regeneration?:number
   seededClub?:string
   publishedPairing?:true

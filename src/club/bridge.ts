@@ -1,5 +1,6 @@
 import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
+import {upstream,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
 import {sharedRoute} from '../engine/club/federations'
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
@@ -48,8 +49,10 @@ export function opensLater(start:Start, season:string, results:number, code:stri
 
 export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
+  for(const code of Object.keys(settings))if(continental(code))for(const target of upstream[code]??[])
+    if(!settings[target])extra[target]='background'
   const uefa=uefaBundle;
-  if (uefa.some(code=>settings[code])||Object.keys(settings).some(isGlobal)) for(const code of uefa) {
+  if (uefa.some(code=>settings[code])||Object.keys(settings).some(c=>isGlobal(c)&&!continental(c))) for(const code of uefa) {
     if (!settings[code]) extra[code]='background';
   }
   if (settings['ENG.EFL'] && !settings['ENG.1']) extra['ENG.1']='background';
