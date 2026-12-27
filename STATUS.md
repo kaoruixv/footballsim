@@ -1,4 +1,9 @@
 # Current project status (short handoff)
+## 1.5.0 I3 follow-up — Brazil · 2026-12-27
+
+- Local `codex/150-domestic` payload `7c9be088`: 2026 Série A/B fields at both starts, 20 clubs each, two direct plus two independent two-leg playoff promotions (higher rank wins equal aggregate); database-only pools transfer four clubs. January uses the later-published 2026 playoff format as a prospective rule, not a historical result. Mid-season opening scores, disciplinary tiebreakers, fixture dates and Série C/D/feeder pathways remain incomplete.
+- Audit: 2,771 fields; 533 existing, 11 reviewed partial, 2,215 dated-membership holds, 12 other format holds. PASS final build, expansion regression (both starts, playoff pairs/hosts/winners, pool movements, serialized validation), R3 and table insights. Browser checks expect 317/264 entries; not executed. I5 access plans still need the separate integration contract. No release QA, push or deployment.
+
 ## 1.5.0 I3 domestic competitions — partial local implementation · 2026-12-27
 
 - Branch `codex/150-domestic`, database base `88cf9287`. Integrated geography source `a57f9387` as `cc761ccf`; relegation/deduction sources `75acb577`, `00953fa6`, `25519edc`, `dd7335de` as `b1a8bc38`, `364a7769`, `9dd4d7ba`, `72cd0b24`. I3 runtime/test payload `40063231`.
