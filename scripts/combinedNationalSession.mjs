@@ -4,6 +4,7 @@ const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlew
 try {
  const {startCombinedNational,advanceCombinedNational}=await server.ssrLoadModule('/src/engine/combinedNational.ts');
  const {changeNational,playSharedNationalFixture}=await server.ssrLoadModule('/src/club/combinedSaves.ts');
+ const {nationalArchiveRequest,restoreNationalArchive,applyNationalReceipt}=await server.ssrLoadModule('/src/club/nationalUpdate.ts');
  const {calendarView}=await server.ssrLoadModule('/src/club/calendarView.ts');
  const {validateTimeline}=await server.ssrLoadModule('/src/save/validate.ts');
  const {simulateTimeline}=await server.ssrLoadModule('/src/engine/timelineTasks.ts');
@@ -11,7 +12,7 @@ try {
  const report=world=>getAllTournamentMatches(world.activeTournament).find(m=>m.id===ready.match.id);
  const {runCommand}=await server.ssrLoadModule('/src/engine/simulationContext.ts');
  const date='2026-07-01',national=startCombinedNational(date,date,42);
- const input={date,national,snapshot:{clubSentinel:true},revision:7};
+ const input={id:'national-session-test',date,national,snapshot:{clubSentinel:true},revision:7};
  const france=Object.values(national.world.nations).find(n=>n.name==='France');
  assert(france);
  const edited=runCommand(national.world,w=>({...w,nations:{...w.nations,[france.id]:{...france,elo:france.elo+50}}}));
@@ -37,6 +38,21 @@ try {
  const embedded=simulateTimeline(embeddedWorld,{kind:'fixtures',command:{mode:'instant',id:ready.match.id},sharedCalendar:{cutoff:date}});
  assert(embedded.playedCount>0);
  const embeddedSaved=changeNational(input,embedded.state);
+ // The UI and worker own separate copies of the same committed base.
+ const workerBase=structuredClone(input);
+ const request=nationalArchiveRequest(input.national.world,embedded.state);
+ assert(request.archivePrefix>0);
+ const restored=restoreNationalArchive(workerBase,structuredClone(request.world),request.archivePrefix);
+ assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(embedded.state)));
+ const workerSaved=changeNational(workerBase,restored);
+ const receipt={id:input.id,revision:input.revision+1,saved:10};
+ const applied=applyNationalReceipt(input,embedded.state,receipt);
+ assert.equal(applied.snapshot,input.snapshot);
+ assert.deepEqual(JSON.parse(JSON.stringify(applied.national)),JSON.parse(JSON.stringify(workerSaved.national)));
+ assert.throws(()=>applyNationalReceipt(input,embedded.state,{...receipt,revision:input.revision}),/receipt/);
+ assert.throws(()=>restoreNationalArchive(workerBase,request.world,99999),/prefix/);
+ const changedArchive={...embedded.state,tournaments:embedded.state.tournaments.map((t,i)=>i===0?{...t}:t)};
+ assert.equal(nationalArchiveRequest(input.national.world,changedArchive).archivePrefix,0);
  const embeddedMatch=calendarView(embeddedSaved.national).editions.find(e=>e.id===ready.edition).dates.find(d=>d.match.id===ready.match.id);
  assert.equal(embeddedMatch.date,ready.date);
  assert.equal(embeddedMatch.match.played,true);
@@ -67,7 +83,10 @@ try {
  assert(parked);
  const active=changeNational(saved,{...edited,activeTournament:parked,ongoingTournaments:edited.ongoingTournaments.filter(t=>t.id!==parked.id)});
  assert(calendarView(active.national).editions.some(e=>e.id===parked.id&&e.active));
- const advanced=advanceCombinedNational(active.national,date,'2026-07-03');
+ const progress=[];
+ const advanced=advanceCombinedNational(active.national,date,'2026-07-03',true,undefined,p=>progress.push(p));
+ assert(progress.some(p=>p.date==='2026-07-03'&&p.target==='2026-07-03'));
+ assert.deepEqual(advanced,advanceCombinedNational(active.national,date,'2026-07-03'));
  validateTimeline(advanced.world);
  assert.equal(advanced.world.activeTournament,null);
  assert.equal([...advanced.world.tournaments,...advanced.world.ongoingTournaments].filter(e=>e.id===parked.id).length,1);

@@ -1,3 +1,6 @@
+import {getAllTournamentMatches} from '../engine/simulator';
+import {restoreNationalArchive} from './nationalUpdate';
+import {progressReporter,type ReportProgress} from './timelineProgress';
 import {sessionAction,fixtureUpdate} from './fixtureSession';
 import {extractReports} from '../engine/archiveStats';
 import {calendarView} from './calendarView';
@@ -8,7 +11,7 @@ import {branchFromRead,commit,resume,type Timeline} from './saves';
 export type CombinedJob =
   | {kind:'create';timeline:Timeline;action:Extract<CombinedAction,{type:'beginCombined'}>}
   | {kind:'workshop';id:string;revision:number}
-  | {kind:'nationalChange';id:string;revision:number;world:import('../types').TimelineState}
+  | {kind:'nationalChange';id:string;revision:number;world:import('../types').TimelineState;ackOnly?:true;archivePrefix?:number}
   | {kind:'nationalAdvance';id:string;revision:number;through:string}
   | {kind:'open';id:string}
   | {kind:'change';id:string;revision:number;action:Exclude<CombinedAction,{type:'beginCombined'}>}
@@ -21,9 +24,10 @@ async function save(timeline:Timeline) {
   return result;
 }
 
-async function execute(job:CombinedJob) {
-  if(job.kind==='create')return save(changeCombined(job.timeline,job.action));
+async function execute(job:CombinedJob,report:ReportProgress) {
+  if(job.kind==='create')return save(changeCombined(job.timeline,job.action,report));
   // Read the authoritative input here instead of cloning the UI's entire save.
+  report({label:"Reading and validating save"});
   const source=await resume(job.id);
   if(!source.national)throw new Error('Shared calendar unavailable.');
   if(job.kind!=='open'&&source.revision!==job.revision)
@@ -35,51 +39,78 @@ async function execute(job:CombinedJob) {
     if(!job.destination||job.destination===source.id)throw new Error('Invalid branch destination.');
     return save(branchFromRead(source,job.name,job.destination));
   }
+  report({label:job.kind==='nationalChange'?'Validating national results':'Simulating fixtures'});
   if(job.kind==='nationalChange')return save(changeNational(source,job.world));
-  if(job.kind==='nationalAdvance')return save(changeCombined(source,{type:'advance',through:job.through}));
-  return save(changeCombined(source,job.action));
+  if(job.kind==='nationalAdvance')return save(changeCombined(source,{type:'advance',through:job.through},report));
+  return save(changeCombined(source,job.action,report));
 }
 
 let previous:Timeline|undefined;
 self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
+  const report=progressReporter(progress=>self.postMessage({progress}));
   try {
     // Reuse only the last validated/committed revision for club play and
     // calendar advances. commit still checks the authoritative revision atomically.
     const base=previous;
     previous=undefined;
     let timeline:Timeline;
-    if(base&&data.kind==='change'&&sessionAction(data.action)&&base.id===data.id&&base.revision===data.revision){
-      timeline=await save(changeCombined(base,data.action));
+    if(data.kind==='nationalChange'&&data.ackOnly){
+      if(base&&base.id===data.id&&base.revision===data.revision){
+        report({label:'Validating national results'});
+        const world=restoreNationalArchive(base,data.world,data.archivePrefix??0);
+        timeline=await save(changeNational(base,world));
+      }else {
+        if(data.archivePrefix)throw new Error('National save base unavailable. Retry the action.');
+        timeline=await execute(data,report);
+      }
+      // The exact submitted world was validated and atomically persisted.
+      // The caller already holds it and the unchanged club state.
+      previous=timeline;
+      const {id,revision,saved}=timeline;
+      self.postMessage({nationalSaved:{id,revision,saved}});
+      return;
+    }
+    if(base&&data.kind==='change'&&(sessionAction(data.action)||data.action.type==='nationalFixture')&&base.id===data.id&&base.revision===data.revision){
+      report({label:"Simulating fixtures"});
+      timeline=await save(changeCombined(base,data.action,report));
       const update=fixtureUpdate(base,timeline);
       if(update){previous=timeline;self.postMessage({update});return;}
-    }else timeline=await execute(data);
-    // Each message decodes in its own browser task. Full national transfers
-    // detach reports and cannot be reused as a later projection base.
+    }else timeline=await execute(data,report);
+    // Each message decodes in its own browser task. Keep the exact validated
+    // base intact for following national or club commands.
+    report({label:"Transferring results"});
     const state=timeline.snapshot.simulation!.state;
     const national=timeline.national!;
     const competitionCount=national.world.tournaments.length+(national.world.ongoingTournaments?.length??0);
-    if(data.kind==='workshop'||data.kind==='nationalChange'||data.kind==='nationalAdvance'){
+    const full=data.kind==='workshop'||data.kind==='nationalChange'||data.kind==='nationalAdvance';
+    const total=competitionCount+(!full&&national.world.activeTournament?1:0)+Math.ceil(state.editions.length/20);
+    let completed=0;
+    const transferred=()=>report({label:'Transferring results',completed:++completed,total,unit:'batches'});
+    if(full){
       const world=national.world;
       const {tournaments,ongoingTournaments}=world;
-      world.tournaments=[];
-      if(ongoingTournaments)world.ongoingTournaments=[];
-      self.postMessage({national});
+      self.postMessage({national:{...national,world:{...world,tournaments:[],...ongoingTournaments?{ongoingTournaments:[]}:{}}}});
       for(const tournament of tournaments){
-        const reports=extractReports(tournament);
-        self.postMessage({tournament,reports});
+        // Packing temporarily detaches the stats. Restore the original
+        // references after the synchronous structured clone, not a new report.
+        const stats=getAllTournamentMatches(tournament).map(match=>[match,match.stats] as const);
+        try{const reports=extractReports(tournament);self.postMessage({tournament,reports});}
+        finally{for(const [match,original] of stats)if(match.stats!==original)match.stats=original;}
+        transferred();
       }
-      for(const ongoing of ongoingTournaments??[])self.postMessage({ongoing});
+      for(const ongoing of ongoingTournaments??[]){self.postMessage({ongoing});transferred();}
     }else{
-      previous=timeline;
       const {names,editions}=calendarView(national);
       self.postMessage({names});
-      for(const competition of editions)self.postMessage({competition});
+      for(const competition of editions){self.postMessage({competition});transferred();}
     }
     const {national:_,snapshot,...summary}=timeline;
     const editions=state.editions;
     const view={...summary,snapshot:{...snapshot,simulation:{...snapshot.simulation!,state:{...state,editions:[]}}}};
-    for(let i=0;i<editions.length;i+=20)
-      self.postMessage({editions:editions.slice(i,i+20)});
+    for(let i=0;i<editions.length;i+=20){
+      self.postMessage({editions:editions.slice(i,i+20)});transferred();
+    }
+    previous=timeline;
     self.postMessage({timeline:view,competitionCount:competitionCount+(data.kind!=='workshop'&&data.kind!=='nationalChange'&&data.kind!=='nationalAdvance'&&national.world.activeTournament?1:0),editionCount:editions.length});
   } catch(error) {
     self.postMessage({error:error instanceof Error?error.message:'Shared calendar simulation failed.'});

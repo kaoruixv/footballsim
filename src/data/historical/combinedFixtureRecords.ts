@@ -300,10 +300,28 @@ const asian=rows(`
 `);
 export const records:Record<string,Row[]>={'BALTIC_CUP/2026':baltic,'AFF_CUP/2026':aff,'GULF_CUP/2026':gulf,'AFCON/2027':afcon,'NATIONS_LEAGUE/2027':unl,'ASIAN_CUP/2027':asian};
 export function editionRecords(t:Tournament){return records[t.type+'/'+t.year]??[];}
+// The source catalogue is fixed. Preserve first-row precedence for neutral
+// reversals and distinguish UNL group fixtures from knockout meetings.
+const byPair=new Map<string,Map<string,Row>>();
+for(const [edition,rows] of Object.entries(records)){
+  if(edition.startsWith('ASIAN_CUP/'))continue;
+  const index=new Map<string,Row>();
+  byPair.set(edition,index);
+  for(const r of rows){
+    const phase=edition.startsWith('NATIONS_LEAGUE/')&&r.date.startsWith('2026')?'group/':'';
+    const key=phase+r.home+'/'+r.away;
+    if(!index.has(key))index.set(key,r);
+    if(edition.startsWith('BALTIC_CUP/')||edition.startsWith('GULF_CUP/')){
+      const reverse=r.away+'/'+r.home;
+      if(!index.has(reverse))index.set(reverse,r);
+    }
+  }
+}
 function lookup(t:Tournament,m:Match){
-  if(t.type==='ASIAN_CUP')return;
-  const neutral=t.type==='BALTIC_CUP'||t.type==='GULF_CUP';
-  return editionRecords(t).find(r=>(t.type!=='NATIONS_LEAGUE'||(m.stage==='GROUP')===r.date.startsWith('2026'))&&(r.home===m.homeId&&r.away===m.awayId||neutral&&r.home===m.awayId&&r.away===m.homeId));
+  const pairs=byPair.get(t.type+'/'+t.year);
+  if(!pairs||!m.homeId||!m.awayId)return;
+  const phase=t.type==='NATIONS_LEAGUE'&&m.stage==='GROUP'?'group/':'';
+  return pairs.get(phase+m.homeId+'/'+m.awayId);
 }
 export function publishedPairing(t:Tournament,m:Match){
   return worldCup2026Pairing(t,m)||!!lookup(t,m);

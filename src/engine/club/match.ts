@@ -169,6 +169,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
     ? ((modern||detailed||preparation)&&f.date ? {...(preparation??{teams:{},day:dateDay(f.date),forms:{}}),extended:options.extendedShapes===true,adaptive:options.gridPolicy==='adaptive-v1',naturalOnly:options.naturalPositions===true,realRosters:options.realRosters}:undefined)
     : preparation
   const ids=[f.home,f.away]
+  const automatic=modern&&!prepared?.teams[f.home]&&!prepared?.teams[f.away]
   const plans=modern?ids.map(id=>startingPlan(id,prepared?.teams[id]?.plan)):undefined
   const morale=preparation?.morale??[0,0]
   if(plans){
@@ -179,7 +180,8 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
       prepared={...prepared,teams}
     }
   }
-  const players=prepared&&!prepared.teamOnly?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
+  const emptySide=prepared?.realRosters&&ids.some(id=>!prepared!.realRosters![id]?.length)
+  const players=prepared&&!prepared.teamOnly&&!emptySide?clubPlayers(f,prepared,base,randomFor(seed,key+'/players'),options.substitutionPolicy):undefined
   // Only the original scoring policies skipped automatic lineup modifiers.
   const legacyAutomatic=!modern&&options.realRosters!==undefined&&!preparation
   const exposure=players?.exposure??(plans?scoringExposure([],base,randomFor(seed,key+'/players'),plans):undefined)
@@ -220,7 +222,7 @@ export function playMatch(f: Fixture, clubs: Record<string, Club>, seed: number,
   const result: Fixture = { ...f, score, source: fixed ? 'edited' : 'simulated' }
   if (f.deciding) result.winner = margin > 0 ? f.home : f.away
   if(plans){
-    const sheets=plans.map(({tactics,switchAt,late,formation,grid})=>({
+    const sheets=automatic?plans:plans.map(({tactics,switchAt,late,formation,grid})=>({
       tactics,...switchAt&&late?{switchAt,late}:{},...formation?{formation}:{},...grid?{grid}:{}
     }))
     result.kickoff={morale,plans:sheets,rates:[h,a]}

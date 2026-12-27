@@ -1,3 +1,4 @@
+import type {ReportProgress} from './timelineProgress';
 import {currentScoringPolicy,supportedScoringPolicy} from '../engine/club/match';
 import {isGlobal} from '../engine/club/global/qualification'
 import {day} from '../engine/club/calendar';
@@ -178,7 +179,7 @@ export async function prepareLevel(t:Timeline,action:LevelChange,db:Pick<ClubDat
   return {...action,rosters:Object.fromEntries(Object.entries(source).filter(([id])=>Object.hasOwn(clubs,id)))};
 }
 
-export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | LevelChange):Timeline {
+export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[];realRosters?:RealRosters;historicalCutoff?:string} | LevelChange,report?:ReportProgress):Timeline {
   let {snapshot,settings,date}=t;
   if ('competition' in action) check(Object.hasOwn(settings,action.competition));
   if (action.type==='level') {
@@ -214,7 +215,7 @@ export function change(t:Timeline, action:Command | {type:'begin';reserve?:Club[
       previewDomesticPolicy(t),t.scoringPolicy,t.russiaAccess,t.qualificationPolicy,t.reservePolicy,t.geographyPolicy);
   } else if (snapshot.simulation) {
     check(snapshot.simulation.state.version===snapshot.simulation.version);
-    const state=engine.apply(snapshot.simulation.state,action,settings);
+    const state=engine.apply(snapshot.simulation.state,action,settings,report);
     snapshot={...snapshot,simulation:{version:state.version,state}};
     date=engine.date(state);
   } else {

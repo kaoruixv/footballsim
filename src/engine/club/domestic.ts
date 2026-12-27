@@ -48,7 +48,7 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
         [g.home, g.away] = [g.away, g.home]
     }
   }
-  let remaining = rounds.map(r => r.filter(({ home, away }) => {
+  let remaining = !historical.size ? rounds : rounds.map(r => r.filter(({ home, away }) => {
     const k = JSON.stringify([home, away])
     if (!historical.get(k)) return true
     historical.set(k, historical.get(k)! - 1)
@@ -70,14 +70,17 @@ function schedule(cal: Calendar, e: Edition, ids: string[], legs: number, stage:
   // An incomplete season leaves holes in many matchdays. Pack compatible
   // games together without scheduling any club twice in one round.
   const packed: { busy: Set<string>; games: Pairing[] }[] = []
-  if(!futureOnly)for (const g of remaining.flat()) {
+  // Every complete even-sized round fills all clubs. First-fit packing
+  // cannot move a game into an earlier round in that case.
+  const intact=futureOnly||(!historical.size&&ids.length%2===0)
+  if(!intact)for (const g of remaining.flat()) {
     let slot = packed.find(s => !s.busy.has(g.home) && !s.busy.has(g.away))
     if (!slot) { slot = { busy: new Set(), games: [] }; packed.push(slot) }
     slot.busy.add(g.home); slot.busy.add(g.away); slot.games.push(g)
   }
   // With no opening results, keep the full round order and its byes before
   // selecting the part of the template that falls after the anchor.
-  const slots=futureOnly?remaining:packed.map(slot=>slot.games)
+  const slots=intact?remaining:packed.map(slot=>slot.games)
   function window(from: string, to: string, offset: number, count: number) {
     const span = (Date.parse(to) - Date.parse(from)) / 86400000
     check(!count || span >= count - 1, 'Insufficient matchdays')

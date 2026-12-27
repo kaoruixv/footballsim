@@ -68,6 +68,8 @@ try {
       await page.addInitScript(()=>{
         window.mainTimelineWrites=0;
         window.combinedWorkers=0;
+        window.nationalReceipts=0;
+        window.nationalPrefixes=[];
         const put=IDBObjectStore.prototype.put;
         IDBObjectStore.prototype.put=function(...args){
           if(this.name==='timelines')window.mainTimelineWrites++;
@@ -76,7 +78,12 @@ try {
         window.Worker=class extends Worker{
           constructor(url,options){
             super(url,options);
-            if(String(url).includes('combined.worker-')){window.combinedWorkerUrl=String(url);window.combinedWorkers++}
+            if(String(url).includes('combined.worker-')){
+              window.combinedWorkerUrl=String(url);window.combinedWorkers++;
+              this.addEventListener('message',({data})=>{if(data.nationalSaved)window.nationalReceipts++});
+              const post=this.postMessage.bind(this);
+              this.postMessage=(job,...rest)=>{if(job.kind==='nationalChange')window.nationalPrefixes.push(job.archivePrefix??0);return post(job,...rest)};
+            }
           }
         };
       });
@@ -240,25 +247,30 @@ try {
         await nationalNav(/World & What-If/);
         await page.getByLabel('Search nation or code',{exact:true}).fill('France');
         const plus=page.getByLabel('+50 Elo for France',{exact:true});
+        const workers=await page.evaluate(()=>window.combinedWorkers);
         await plus.click();
         await page.getByText('Shared save · 2027-04-01 · Revision 3',{exact:true}).waitFor();
-        const workers=await page.evaluate(()=>window.combinedWorkers);
+        await plus.click();
+        await page.getByText('Shared save · 2027-04-01 · Revision 4',{exact:true}).waitFor();
+        assert.equal(await page.evaluate(()=>window.combinedWorkers),workers,'National edits reuse the validated workshop worker');
+        assert.equal(await page.evaluate(()=>window.nationalReceipts),2,'Each national change receives only a commit receipt');
+        assert((await page.evaluate(()=>window.nationalPrefixes)).every(prefix=>prefix>0),'Warm national changes omit unchanged archived editions');
         await click('Return to club competitions');
-        await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+        await page.getByText('Saved · Revision 4',{exact:true}).waitFor();
         assert.equal(await page.evaluate(()=>window.combinedWorkers),workers,'Return must not start another save worker');
         const after=await page.evaluate(records);
         const previous=before[1].find(t=>t.name===name),next=after[1].find(t=>t.name===name);
-        assert.equal(next.revision,previous.revision+1);
+        assert.equal(next.revision,previous.revision+2);
         assert.deepEqual(next.snapshot,previous.snapshot,'National edits must preserve the entire club snapshot');
         const france=world=>Object.values(world.nations).find(n=>n.name==='France');
-        assert.equal(france(next.national.world).elo,france(previous.national.world).elo+50);
+        assert.equal(france(next.national.world).elo,france(previous.national.world).elo+100);
         assert.deepEqual(await standalone(),nationalBefore);
         await click('National competitions');
         await nationalNav(/World Rankings/);
         await page.getByLabel('Search rankings by nation or code').fill('France');
         await page.getByRole('button',{name:'View profile for France'}).waitFor();
         await click('Club competitions');
-        await page.getByText('Saved · Revision 3',{exact:true}).waitFor();
+        await page.getByText('Saved · Revision 4',{exact:true}).waitFor();
         await page.getByRole('navigation',{name:'Simulator'}).waitFor({state:'detached'});
       }
       await page.getByText('Switch mode',{exact:true}).click();

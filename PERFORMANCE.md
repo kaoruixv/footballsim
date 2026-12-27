@@ -30,6 +30,39 @@
 
 Do not claim speedups without comparable measurements. No invented values or thresholds; retain existing release budgets and assertions.
 
+## 1.5.0 · Shared match saves and timeline progress
+
+Ported the verified `codex/142-performance` payload (3e57be35, 83afa7e5) to published 1.4.3 aed4b99f; final code c54bfd3a. Retains the newer independent league replay and annex qualification rules. National match changes reuse the last validated revision, omit unchanged archive prefix on warm requests, and receive only the strict commit receipt. Full validation and the transaction revision check remain; no storage schema or simulation policy change. The full worker remains idle for up to 60 seconds as before, now also following national workshop opens (additional retained world while idle).
+
+Paired Node 26.15.0 Vite SSR measurements on the same Mac, seed 19, July 2026 combined ENG.1 (21 packs), half-year-v8/selective-v9/current scoring. The benchmark uses the same published base and candidate code, no browser or IndexedDB timings.
+
+| Operation | 1.4.3 | 1.5.0 candidate |
+|---|---:|---:|
+| Advance to July 2027 | 735.8 ms | 598.2 ms |
+| Advance July 2027–July 2030 | 3,044.7 ms | 2,004.7 ms |
+| July 2030 matchday | 693.0 ms | 451.5 ms |
+| July 2030 validation | 845.1 ms | 595.4 ms |
+| July 2030 reply clone | 32.2 ms | 26.8 ms |
+| July 2030 retained process heap | 389.1 MiB | 388.3 MiB |
+| Process peak RSS | 1,089.8 MiB | 1,156.3 MiB |
+
+Start, 2027 and 2030 checkpoint hashes identical. These are single-run probes, not general speed guarantees; candidate peak RSS rose. Previous 2050 evidence in `codex/142-performance:PERFORMANCE.md` is for its original commit, not this port. Re-run broader UEFA/expanded 1.5.0 configurations after integration.
+
+The separate 2027 Nations League QF_first_0 repeated-match save model uses median of five warmed samples after GC, exact saved world hash 4f1c751e5963f132066d8e41f71e1acad4ceb17cb0e811aa7cc33133dcf34fa4 in both versions:
+
+| Phase | 1.4.3 | Warm candidate |
+|---|---:|---:|
+| Request clone | 21.2 ms | 17.1 ms |
+| Full stored state clone/read validation | 133.4 ms | 0 ms |
+| Validate new national state | 5.9 ms | 5.2 ms |
+| Storage-copy clone | 28.8 ms | 25.7 ms |
+| Reply transfer clone | 30.1 ms | <0.1 ms |
+| Sum of phase medians | 219.4 ms | 48.0 ms |
+
+Two archived editions sent before, zero after. ~78% reduction in modeled save work only; real fixture simulation, worker startup/dispatch, disk I/O, UI rendering and playback are excluded. Cold saves still validate the authoritative snapshot. Browser and Safari end-to-end testing are pending, not inferred from Node timings.
+
+Reproduce baseline from the 1.4.3 checkout: `node --expose-gc --input-type=module - baseline < ../150-performance/scripts/sharedMatchBench.mjs`; candidate: `node --expose-gc scripts/sharedMatchBench.mjs candidate`. For seasons use `node --expose-gc --input-type=module - 2026-07-01 combined 2030-07-01 < ../150-performance/scripts/clubSeasonBench.mjs` on baseline and `node --expose-gc scripts/clubSeasonBench.mjs 2026-07-01 combined 2030-07-01` on candidate. Local logs in ../qa-150-performance. Progress labels reflect completed season/calendar/transfer batches, not ETA estimates.
+
 ## 1.4.2 R1 · Calendar and save lifecycle
 
 Compared `74cd0c41e11f74031b36ab34b723b1433524fb26` with `72b8f428949aad624de754532a1694a5246cd39e` on the same Linux Cloud host. Build each revision separately and use the later runner with `BENCH_DIST=/path/to/previous/dist node scripts/clubLifecycleBench.mjs`, then `node scripts/clubLifecycleBench.mjs`. Browser and Node versions match the explicit league benchmark below. Three fresh 1280 × 860 Chromium contexts per start per build, alternating January and July, seed 19, default Club ENG.1 settings. All times are median milliseconds (min–max).

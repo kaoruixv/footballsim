@@ -22,14 +22,20 @@ try{
   const {clubMatchReport}=await load('engine/club/report')
   const {current,versionFor}=await load('engine/club/index')
   const {changeCombined}=await load('club/combinedSaves')
-  const {projectionJob}=await load('club/projectionJob')
+  const {projectionJob,projectionReply}=await load('club/projectionJob')
   const old=process.argv[2]?await (await open(process.argv[2]))('club/saves'):undefined
   const settings={'ENG.1':'background','ENG.2':'background'}
   const seed=1404
   const begin={type:'begin',realRosters:{}}
   const advance=(t,through)=>{
     const job=projectionJob(t,{type:'advance',through})
-    return job.restore(saves.change(job.timeline,job.action))
+    const input=structuredClone({timeline:job.timeline,action:job.action})
+    const changed=saves.change(input.timeline,input.action)
+    const reply=projectionReply(changed,input.action)
+    assert.equal(state(reply).packs.length,0)
+    const restored=job.restore(structuredClone(reply))
+    assert.deepEqual(restored,changed)
+    return restored
   }
   for(const start of ['2026-01-01','2026-07-01']){
     // Exercise the summer rate and wider score margins in an actual
@@ -62,6 +68,20 @@ try{
     const newSave=saves.change(saves.branch(newPreview,'New rules'),begin)
     assert.equal(state(newSave).options.domesticPolicy,'selective-v9')
     saves.validate(copy(newSave))
+    // Exercise adjacent half-year predictions and a cold start from a save.
+    const multi=advance(newSave,'2028-06-30')
+    const midway=copy(saves.storageCopy(advance(newSave,'2027-06-30')))
+    saves.validate(midway)
+    assert.equal(hash(state(advance(midway,'2028-06-30'))),hash(state(multi)))
+    const checked=copy(saves.storageCopy(multi))
+    saves.validate(checked)
+    const last=state(checked).ratingHistory.at(-1)
+    last.matches++
+    assert.throws(()=>saves.validate(checked),/Invalid seasonal club Elo history/)
+    last.matches--
+    const early=state(checked).editions[0].fixtures.find(f=>f.kickoff)
+    early.kickoff.morale[0]++
+    assert.throws(()=>saves.validate(checked),/Inconsistent club results or progression/)
     // These previews predate the domestic policy marker.
     delete preview.domesticPolicy
     const v4={...copy(preview),scoringPolicy:'club-goals-v4'}

@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 timeline and match performance · 2026-12-27
+
+- Isolated `codex/150-performance` from published `aed4b99f`: performance port commits `f207e32a`, `6a1f8a69`, integration/progress/worker payload `c54bfd3a`. Retains 1.4.3's newer regular league fast path and qualification rules, no version/schema or simulation policy change. Shared national match changes now reuse validated worker, omit unchanged archive prefix, receive strict committed revision instead of full world. Progress displays actual calendar/season and transfer counts, validation and save phases. [Measurements and limits](PERFORMANCE.md).
+- PASS build/typecheck, club scoring saves (including 1.3.1 V6 continuation), league engine, fixture replay, strict historical fixtures, combined national session, direct real combined-worker handler with storage double (actual fixture, warm receipts, stale revision rejection). Baseline/candidate hashes equal through July 2030 on July Combined ENG.1; repeated national save phase model 219.4 → 48.0 ms, 2027–30 advance 3.04 → 2.00 s. Retained heap similar, peak RSS rose. Browser gate blocked by localhost EPERM; verify Club/Combined browser including Watch Match on Safari and expanded 1.5 data, run scoped integration QA. No deployment.
+- Integrate the whole three-commit range from `aed4b99f` in the 1.5.0 integration branch, resolve any overlaps with Elo/V9, new domestic/continental engines and regional data; do not cherry-pick old performance payload separately again. Exact local logs `../qa-150-performance`. Release version remains 1.4.3 on this isolated branch until integration.
+
 ## 1.4.3 World Cup qualifiers and national venues · 2026-12-27
 
 - Isolated `codex/143-world-cup` from published `513ad2a2`, payload `15bb24f6`, version 1.4.3. Ported venue repair `8d03189d` as `461a8b98`. Reproduced random 2026 qualifiers incorrectly selecting the 2030 hosts; fixed awarded host, slot allocation, UEFA/OFC group rules and fresh playoff paths. Approved 2030 eight-team playoff and direct allocations; regional formats are provisional. [Source and scope](docs/world-cup-qualification-143.md).

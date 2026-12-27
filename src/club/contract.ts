@@ -1,3 +1,5 @@
+import type {ReportProgress} from './timelineProgress';
+
 import type {Club as EngineClub, Command, Score, Settings} from '../engine/club'
 export type {Command, Score, Settings} from '../engine/club'
 // The historical clock is fixed at creation. The engine calendar can move independently.
@@ -77,7 +79,7 @@ export type Edition = {
 export interface ClubEngine<S> {
   version:string;
   create(packs:Pack[], seed:number, settings:Settings, options?:{reserve:Club[];realRosters?:import('../engine/club/realRosters').RealRosters}):S;
-  apply(state:S, command:Command, settings:Settings):S;
+  apply(state:S, command:Command, settings:Settings,report?:ReportProgress):S;
   current(state:S, competition:string):Edition;
   history(state:S):Edition[];
   date(state:S):string;

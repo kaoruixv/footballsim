@@ -46,8 +46,13 @@ export function associationOrder(history:SeasonScores[], year:number, fullFrom=2
 
 // Standalone leagues still know the dated access list. Never use the
 // July coefficient archive for a January season or overwrite live scores.
+const openingOrders=new Map<Start,SeasonScores[]>()
 export function domesticOrder(start:Start,options:Options,history:SeasonScores[],year:number){
-  const scores=playoffPolicy(options.domesticPolicy)&&!history.length?startingHistory(start):history
+  let scores=history
+  if(playoffPolicy(options.domesticPolicy)&&!history.length){
+    scores=openingOrders.get(start)??startingHistory(start)
+    openingOrders.set(start,scores)
+  }
   if(options.qualificationPolicy)return annexOrder(scores,year)
   return associationOrder(scores,year,options.uefaPolicy||start==='2026-07-01'?0:2026,!!options.russiaAccess)
 }

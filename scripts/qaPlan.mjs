@@ -49,6 +49,7 @@ export const plan = [
   ["season-recovery", "node", "scripts/seasonRecovery.mjs"],
   ["combined-catalogue", "node", "scripts/combinedFullCatalogue.mjs"],
   ["national-shared-session", "node", "scripts/combinedNationalSession.mjs"],
+  ["combined-worker-protocol", "node", "scripts/combinedWorkerProtocol.mjs"],
   ["uefa-linked", "node", "scripts/clubUefa.mjs"],
   ["historical-club", "node", "scripts/allHistoricalClubFixtures.mjs"],
   ["historical-national", "node", "scripts/strictHistoricalFixtures.mjs"],

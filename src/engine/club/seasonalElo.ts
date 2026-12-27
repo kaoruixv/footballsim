@@ -159,20 +159,23 @@ export function ratedBuilder(build:Builder,history:RatingSettlement[]):Builder {
   if(!history.length)return build
   const lookup=ratingLookup(history)
   const first=history[0].date
+  const rated=new WeakMap<Club,Club>()
   return (input,play=playMatch)=>build(input,(...args)=>{
     const [f,clubs,...rest]=args
     // An explicitly played fixture retains the rating window available at kickoff.
     const asOf=input.ratingAsOf?.[args[3]]??f.date
-    return play(f,ratedClubs(f,clubs,asOf,first,lookup),...rest)
+    return play(f,ratedClubs(f,clubs,asOf,first,lookup,rated),...rest)
   },lookup)
 }
 
-export function ratedClubs(f:Parameters<typeof playMatch>[0],clubs:Record<string,Club>,asOf:string,first:string,lookup:ReturnType<typeof ratingLookup>){
+export function ratedClubs(f:Parameters<typeof playMatch>[0],clubs:Record<string,Club>,asOf:string,first:string,lookup:ReturnType<typeof ratingLookup>,rated?:WeakMap<Club,Club>){
   if(asOf<first)return clubs
   const pair:Record<string,Club>=Object.create(null)
   for(const id of [f.home,f.away]){
     const c=clubs[id],value=lookup(c,asOf)
-    pair[id]=strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
+    const hit=rated?.get(c)
+    pair[id]=hit&&strength(hit)===value?hit:strength(c)===value?c:c.simulationElo!==undefined?{...c,simulationElo:value}:c.elo===null?{...c,estimate:value}:{...c,elo:value}
+    rated?.set(c,pair[id])
   }
   return pair
 }

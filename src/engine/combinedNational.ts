@@ -1,3 +1,4 @@
+import {calendarProgress,type ReportProgress} from '../club/timelineProgress';
 import type {CompetitionType,Match,TimelineState,Tournament} from '../types';
 import {calendarPlan,processEventsUpToYear} from './calendarAdvance';
 import {day} from './dateMath';
@@ -45,7 +46,7 @@ function openYear(world:TimelineState,year:number,strictHistory=false) {
   return next;
 }
 
-function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:string) {
+function playBefore(world:TimelineState,from:string,to:string,expired:WeakSet<Tournament>,historicalCutoff?:string,report?: (date:string)=>void) {
   let next=world;
   let floor=from;
   const playedDates=new Map<string,Set<string>>();
@@ -56,9 +57,20 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
       if(id){const dates=playedDates.get(id)??new Set<string>();dates.add(match.fixtureDate);playedDates.set(id,dates);}
     }
   }
-  for(const t of [...world.tournaments,...world.ongoingTournaments??[]]){
-    for(const match of getAllTournamentMatches(t))recordDate(match);
+  // A finished edition can include manually played future fixtures.
+  // Retire it only after checking the actual dates, within this advance.
+  for(const t of world.tournaments){
+    if(expired.has(t))continue;
+    let relevant=false;
+    for(const match of getAllTournamentMatches(t)){
+      if(match.played&&match.fixtureDate&&match.fixtureDate>=earliestRelevant){
+        relevant=true;
+        recordDate(match);
+      }
+    }
+    if(!relevant)expired.add(t);
   }
+  for(const t of world.ongoingTournaments??[])for(const match of getAllTournamentMatches(t))recordDate(match);
   function dateAfterRest(t:Tournament,m:Match){
     let date=nationalFixtureDate(t,m);
     if(historicalCutoff){
@@ -84,8 +96,9 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
   for(;;){
     let earliest=to;
     const ongoing=next.ongoingTournaments??[];
-    for(const t of ongoing)for(const m of activeNationalFixtures(t)){
-      if(m.played||!m.homeId||!m.awayId||!canPlayLeg(t,m))continue;
+    const priority=ongoing.map(t=>({t,remaining:activeNationalFixtures(t).filter(m=>!m.played&&m.homeId&&m.awayId),published:false}));
+    for(const {t,remaining} of priority)for(const m of remaining){
+      if(!canPlayLeg(t,m))continue;
       const date=dateAfterRest(t,m);
       const candidate=date<floor?floor:date;
       if(candidate<earliest)earliest=candidate;
@@ -98,12 +111,12 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
     };
     let played=0;
     const waiting:Tournament[]=[];
-    const hasPublishedGame=(t:Tournament)=>activeNationalFixtures(t).some(m=>
-      !m.played&&m.homeId&&m.awayId&&(m.fixtureDate===onDate&&!m.projectedFixtureDate||publishedFixtureDate(t,m)===onDate));
-    const priority=ongoing.map(t=>({t,published:hasPublishedGame(t)}))
-      .sort((a,b)=>Number(b.published)-Number(a.published));
-    for(const {t} of priority){
-      if(!activeNationalFixtures(t).some(m=>!m.played&&m.homeId&&m.awayId&&canPlayLeg(t,m)&&dateFor(t,m)<=onDate)){
+    for(const entry of priority)entry.published=entry.remaining.some(m=>
+      m.fixtureDate===onDate&&!m.projectedFixtureDate||publishedFixtureDate(entry.t,m)===onDate);
+    priority.sort((a,b)=>Number(b.published)-Number(a.published));
+    // Earlier competitions can consume rest days. Recheck dates in play order.
+    for(const {t,remaining} of priority){
+      if(!remaining.some(m=>canPlayLeg(t,m)&&dateFor(t,m)<=onDate)){
         waiting.push(t);
         continue;
       }
@@ -121,18 +134,20 @@ function playBefore(world:TimelineState,from:string,to:string,historicalCutoff?:
     }
     next={...next,ongoingTournaments:waiting};
     floor=played?onDate:day(onDate,1);
+    report?.(floor);
     if(floor>=to)return next;
   }
 }
 
 // The shared date is the first unplayed day. The two engines commit together.
-export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string):CombinedNational {
+export function advanceCombinedNational(state:CombinedNational,from:string,to:string,naturalOnly=true,historicalCutoff?:string,report?:ReportProgress):CombinedNational {
   let calendarYear=state.calendarYear;
   const world=continueTimeline(state.world,initial=>withWorld(initial,()=>withLegacyQualificationDraws(state.qualificationDrawPolicy!=='seeded-v1',()=>{
     // The full national interface can leave a tournament selected. Park it
     // before the shared clock processes all pending competitions.
     let next=initial.activeTournament?{...initial,activeTournament:null,
       ongoingTournaments:[...initial.ongoingTournaments??[],initial.activeTournament]}:initial;
+    const expired=new WeakSet<Tournament>();
     let cursor=from;
     const targetYear=Number(to.slice(0,4));
     for(let year=Number(from.slice(0,4));year<=targetYear;year++){
@@ -141,7 +156,8 @@ export function advanceCombinedNational(state:CombinedNational,from:string,to:st
         calendarYear=year;
       }
       const end=year===targetYear?to:(year+1)+'-01-01';
-      next=playBefore(next,cursor,end,historicalCutoff);
+      next=playBefore(next,cursor,end,expired,historicalCutoff,date=>report?.(calendarProgress("Simulating national calendar",from,date,to)));
+      report?.(calendarProgress("Simulating national calendar",from,end,to));
       cursor=end;
     }
     return next;
