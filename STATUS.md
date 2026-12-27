@@ -5,10 +5,11 @@
 - Dedicated branch `codex/142-qualification` from `171045909bf6705a86385b3be23e1449a8d35a6f`. [R5 handoff and R3 contract](R5-QUALIFICATION.md): 110 original/adjusted access rows, explicit league/cup and titleholder/EPS allocation, dynamic ranks, opt-in save policy and conservative early qualification. Existing opening fields, legacy policy and linked rounds preserved.
 - The research annex is not fully certified; missing federation selectors or outcomes withhold projected draws. Keep the new policy opt-in pending R3 approvals. No release version change, push, merge or deployment.
 
-## R5 regulation follow-up — default withheld
+## R5 rollover follow-up — targeted local QA passed, R3/default pending
 
-- [Dated local review](R5-REGULATIONS.md): all 36 non-explicit annex rows examined; 12 rule-backed and 9 official-explanation-backed ordinary projected selectors, 11 partial and 4 unresolved. LTU applies from entry 2027; SRB stops after 2027. The new opt-in `annex-v2` is separately versioned; existing legacy and v1 saves keep their policies.
-- R3 contract uses complete `NIR.LeagueCup` and final domestic playoff decisions, never automatic League Cup winner entry. Current R3 research registry names this missing competition; a newer R3 code branch was not available for merge. The existing R3 European playoff regression and R5 qualification/regulations/table insights tests pass. Both actual starting-date saves create successfully, but full season advance rejects unsettled UEFA access; default unchanged. No push, merge or deployment.
+- [Dated local review and R3 handoff](R5-REGULATIONS.md): opt-in `annex-v3` supports ordinary sporting selection for all 55 associations in entry 2026 and 2027. Supplemental 16-row evidence ledger: 4 rule, 8 official explanation, 4 observed route (GRE, ISR, BLR, LTU). Verified projected routes do not imply full certification of national regulations. SRB requires the 2028 reform selector. Existing policies remain replayable.
+- Restored Jan cutoff-safe 2025 standings for 12 calendar-year leagues and Malta opening phases; Norwegian transitional cup nomination, NIR League Cup feeder and season-specific Gibraltar playoff. R3 stable IDs/rulings take precedence; no fabricated historical fixtures. Local original qualification, regulations, rollover edge cases, table insights, European playoffs and TypeScript PASS.
+- Real saved season rollovers PASS: Jan 2026 → 2026/27: 237 unique access entrants across 54 associations; Jul 2026 → 2027/28: 238/54; Jul Russia opt-in → 2027/28: 241/55. No placeholder entrants. Candidate is on `codex/142-qualification` atop `d9225457`. R3 implementation not accessible for merge; rerun targeted qualification QA after R3 reconciles the feeders, finish binding-rule evidence and Serbian reform before default switch. No push, merge or deployment.
 
 ## 1.4.1 release candidate
 

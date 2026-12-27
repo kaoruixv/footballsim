@@ -1,3 +1,4 @@
+import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
 import { regionalPairs,italianRound } from './cupDraw'
 import { spanishSeeds } from './specialCups'
@@ -130,7 +131,14 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const closed = finish + '-' + (rule.closes ?? (summer ? '11-05' : '05-01'))
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
-  const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)
+  const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length
+  if(recoverMalta){
+    // Keep the actual phase identity and known results. No 2026 scores imported.
+    for(const f of maltaOpening.recorded)cal.game(e,{...f,source:'historical'},undefined,true)
+    for(const f of maltaOpening.schedule)cal.game(e,{...f,source:'scheduled',publishedPairing:true,publishedDate:true},undefined,true)
+    warning(e,'2025 opening phase results and January matchdays 15–16 restored from sourced records.')
+  }
+  const missing = p && cal.input.start > opening && !p.results.some(r => r.counts)&&!recoverMalta
   const regularStart=missing?opening:opening<cal.input.start?cal.input.start:opening
   const regularEndDate=rule.splitOn?finish+'-'+rule.splitOn:rule.split?
     day(closed,-Math.floor((Date.parse(closed)-Date.parse(regularStart))/259200000)):closed
@@ -316,9 +324,10 @@ function periodLeague(cal: Calendar, e: Edition, ids: string[], rule: LeagueRule
   const key = editionKey(e)
   const ranking = { ...rule, ...cal.input.options.rankings?.[e.competition] }
   e.periods = []
+  const restored=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&e.competition==='MLT.1'&&e.season===maltaOpening.season&&e.fixtures.some(f=>f.stage==='opening'&&f.source==='historical')
   for (const [stage, start, stop, end] of [
-    ['opening', opening, year + '-11-01', year + '-12-22'],
-    ['closing', (year+1) + '-01-05', (year+1) + '-03-17', closed]
+    ['opening', opening, year + '-11-01', restored?(year+1)+'-01-11':year + '-12-22'],
+    ['closing', (year+1) + (restored?'-01-16':'-01-05'), (year+1) + '-03-17', closed]
   ]) {
     if(closingOnly&&stage==='opening')continue
     schedule(cal, e, ids, 1, stage, start, stop)

@@ -10,7 +10,8 @@ import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
 import { allocation, associationOrder, domesticOrder, domesticAwards, pathways } from './pathways'
 import {annexPlan} from './qualification'
-export {annexRows,annexOrder,annexPlan,resolveSporting,localEvidence,localRegulationReview,localSelectorApproved,minimumLeagueCompetition} from './qualification'
+import {norwayOpeningCup,settleNorwayTransition,northernIrelandLeagueCup} from './qualificationFeeders'
+export {annexRows,annexOrder,annexPlan,resolveSporting,localEvidence,localRegulationReview,localRegulationReviewV3,localSelectorApproved,minimumLeagueCompetition} from './qualification'
 import { januaryOpening, startingHistory } from './uefaHistory'
 import { clubRanks,seasonScores, type SeasonScores } from './coefficients'
 import type { Seeding } from './europe'
@@ -55,7 +56,7 @@ export function versionFor(options: Options) {
   // Beta.4/5 and Alpha.8/9 used distinct automatic XIs with the same
   // underlying database. Replay the saved policy, including its omission.
   check(options.uefaPolicy===undefined||options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid UEFA policy')
-  check(options.qualificationPolicy===undefined||(options.qualificationPolicy==='annex-v1'||options.qualificationPolicy==='annex-v2')&&options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid qualification policy')
+  check(options.qualificationPolicy===undefined||(options.qualificationPolicy==='annex-v1'||options.qualificationPolicy==='annex-v2'||options.qualificationPolicy==='annex-v3')&&options.uefaPolicy==='linked-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid qualification policy')
   const formationPolicy=options.extendedShapes?'extended-shapes-v1':options.gridPolicy
   check(options.fixturePolicy===undefined||options.fixturePolicy==='future-template-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid fixture policy')
   check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
@@ -470,9 +471,15 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
         if (!first && !prior?.complete && !prior?.deferred &&
           !(options.domesticPolicy && prior?.fixtures.some(f=>f.historicalUnknown))) continue
         const field = rule?.generated ? new Map([...leagues, ...(summers.get(y) ?? [])]) : leagues
-        const e = rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
-          cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat()))
+        const transition=options.qualificationPolicy==='annex-v3'&&p.competition==='NOR.Cup'?
+          norwayOpeningCup(cal,y,domesticOrder(start,options,history,y+1)):undefined
+        const e = transition??(rule?.special ? specialCup(cal,p,y,field,previous,europeanEntrants) : rule ? definedCup(cal, p, y, field, rule, previous,europeanEntrants) :
+          cup(cal, p.competition, p.title, y, leagues, first ? p : undefined, new Set(Object.values(routes).flat())))
         leagues.set(p.competition, e)
+      }
+      if(options.qualificationPolicy==='annex-v3'){
+        settleNorwayTransition(cal,leagues.get('NOR.Cup'),y,domesticOrder(start,options,history,y+1))
+        northernIrelandLeagueCup(cal,leagues,y,europeanEntrants)
       }
       const revisedAccess=playoffPolicy(options.domesticPolicy)
       if (options.domesticVersion && !linked && !revisedAccess) continentalPlayoffs(cal, leagues, y)

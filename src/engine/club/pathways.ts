@@ -1,4 +1,4 @@
-import {annexOrder,annexPlan,resolveSporting,localSelectorApproved,contestedDomesticRoute,assignTitleholder,assignPerformanceSpot,type CupOutcome} from './qualification'
+import {annexOrder,annexPlan,resolveSporting,localSelectorApproved,openingDomesticResult,contestedDomesticRoute,assignTitleholder,assignPerformanceSpot,type CupOutcome} from './qualification'
 import {regionalPolicy,playoffPolicy} from './federations'
 import { season, type Calendar } from './calendar'
 import { clubRanks, rolling, type SeasonScores } from './coefficients'
@@ -133,35 +133,37 @@ export function domesticAwards(cal:Calendar,prior:Map<string,Edition>,order:stri
   }
   const pending=(e?:Edition)=>e&&!e.complete&&!e.deferred
   if(cal.input.options.qualificationPolicy){
-    const review=cal.input.options.qualificationPolicy==='annex-v2'
+    const v3=cal.input.options.qualificationPolicy==='annex-v3'
+    const review=v3||cal.input.options.qualificationPolicy==='annex-v2'
     for(const host of order){
       const plan=annexPlan(host,order,year,cal.input.options)
       if(!plan)continue
       const league=prior.get(host+'.1')
       const cup=prior.get(host==='ENG'?'ENG.FA':host+'.Cup')
-      if(host!=='LIE'&&(!league?.complete||!league.table)){
+      const opening=openingDomesticResult(cal,host,year)
+      if(host!=='LIE'&&(!league?.complete||!league.table)&&!opening){
         if(!preview)unresolved.push(host+': league outcome')
         continue
       }
       const supplied=cal.regulation(host==='LIE'?'LIE.Cup':host+'.1',host==='LIE'?cup?.season??season(year-1):league?.season??season(year-1))?.qualificationNomination
       const approved=typeof supplied?.source==='string'&&supplied.source.trim()?supplied:undefined
-      if((!cup?.complete||!cup.champion)&&!approved?.cup&&!preview){unresolved.push(host+': national cup outcome');continue}
+      if((!cup?.complete||!cup.champion)&&!opening?.cupWinner&&!approved?.cup&&!preview){unresolved.push(host+': national cup outcome');continue}
       // R3 may provide an explicit approved domestic nomination decision.
       // Do not certify a missing federation policy from a table alone.
       if(!localSelectorApproved(host,year,cal.input.options)&&!approved){unresolved.push(host+': local nomination regulation');continue}
-      if(host==='NOR'&&year===2026&&!approved?.cup){unresolved.push(host+': transition cup allocation');continue}
+      if(host==='NOR'&&year===2026&&!approved?.cup&&!(v3&&cup?.complete&&cup.qualificationCup)){unresolved.push(host+': transition cup allocation');continue}
       const nirCup=prior.get('NIR.LeagueCup')
       const nirWinner=host==='NIR'&&review?(nirCup?.complete?nirCup.champion:!nirCup?cal.regulation(host+'.1',league!.season)?.leagueCupWinner:undefined):undefined
       if(host==='NIR'&&!approved?.lastRoute&&!(review?nirWinner:cal.regulation(host+'.1',league!.season)?.leagueCupWinner)){
         unresolved.push(host+': league cup/playoff allocation');continue
       }
-      const ids=host==='LIE'?[]:league!.table!.map(r=>r.club).filter(id=>eligible(id,host))
+      const ids=host==='LIE'?[]:(league?.complete&&league.table?league.table.map(r=>r.club):opening!.ranked).filter(id=>eligible(id,host))
       teams.set(host,ids)
-      const cupOutcome:CupOutcome=approved?.cup??(cup?.complete&&cup.champion?{winner:cup.champion}:{pending:true})
+      const cupOutcome:CupOutcome=approved?.cup??(v3&&cup?.qualificationCup?cup.qualificationCup:cup?.complete&&cup.champion?{winner:cup.champion}:opening?.cupWinner?{winner:opening.cupWinner}:{pending:true})
       const efl=prior.get('ENG.EFL')
       const lastRoute:CupOutcome|undefined=approved?.lastRoute??(host==='ENG'?(efl?.complete&&efl.champion?{winner:efl.champion}:{pending:true}):
         league?.continentalWinner?{winner:league.continentalWinner}:
-        review&&!planning&&plan.league.at(-1)?.startsWith('co.')&&contestedDomesticRoute(host,year-1,ids,'winner' in cupOutcome?cupOutcome.winner:undefined,plan.slots.length+1+plan.league.length)?{pending:true}:undefined)
+        review&&!planning&&plan.league.at(-1)?.startsWith('co.')&&contestedDomesticRoute(host,year-1,ids,'winner' in cupOutcome?cupOutcome.winner:undefined,plan.slots.length+1+plan.league.length,v3)?{pending:true}:undefined)
       const result=resolveSporting({host,plan,ranked:ids,eligible:id=>eligible(id,host),cup:cupOutcome,lastRoute,
         lastRouteKind:host==='ENG'?'league-cup':'playoff',cupOnly:host==='LIE'})
       for(const a of result.awards){

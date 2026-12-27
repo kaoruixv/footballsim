@@ -1,5 +1,8 @@
 import annex from './uefa-access-annex.json'
 import regulationReview from './qualification-local-rules.json'
+import reviewV3 from './qualification-local-rules-v3.json'
+import opening2025 from './qualification-opening-2025.json'
+import type {Calendar} from './calendar'
 import {rolling,type SeasonScores} from './coefficients'
 import type {Options} from './types'
 
@@ -33,9 +36,19 @@ export const localEvidence=(host:string)=>(annex.localEvidence as Record<string,
  * unless the source has an explicit end (e.g. Serbian reform). Legacy saves
  * retain the original evidence gate. */
 export const localRegulationReview=regulationReview.rows
+export const localRegulationReviewV3=reviewV3.rows
+export function openingDomesticResult(cal:Calendar,host:string,entryYear:number){
+  if(cal.input.options.qualificationPolicy!=='annex-v3'||cal.input.start!==opening2025.cutoff||entryYear!==2026)return undefined
+  const row=(opening2025.associations as Record<string,{ranked:string[];cupWinner?:string;transitionCupWinner?:string;source:string}>)[host]
+  if(!row||row.ranked.some(id=>cal.clubs[id]?.association!==host))return undefined
+  return row
+}
 export function localSelectorApproved(host:string,entryYear:number,options:Options){
   if(localEvidence(host)==='explicit')return true
-  if(options.qualificationPolicy!=='annex-v2')return false
+  if(options.qualificationPolicy==='annex-v3'){
+    const additional=localRegulationReviewV3.find(r=>r.host===host)
+    if(additional&&entryYear>=additional.fromEntryYear)return true
+  }else if(options.qualificationPolicy!=='annex-v2')return false
   const row=localRegulationReview.find(r=>r.host===host)
   return !!row&&(row.grade==='rule'||row.grade==='official-explanation')&&
     row.fromEntryYear!==null&&entryYear>=row.fromEntryYear&&(!row.throughEntryYear||entryYear<=row.throughEntryYear)
@@ -43,8 +56,9 @@ export function localSelectorApproved(host:string,entryYear:number,options:Optio
 
 /** Conservative dependency gate; a no-playoff ruling is an explicit R3
  * lastRoute passDown, never inferred from missing matches. */
-export function contestedDomesticRoute(host:string,sourceYear:number,ranked:readonly string[],cupWinner?:string,quota?:number){
+export function contestedDomesticRoute(host:string,sourceYear:number,ranked:readonly string[],cupWinner?:string,quota?:number,seasonAware=false){
   if(host==='SVK')return !cupWinner||ranked.slice(0,3).includes(cupWinner)
+  if(host==='GIB'&&seasonAware&&sourceYear<2026)return false
   if(host==='GIB')return quota!==3||!cupWinner||ranked.slice(0,2).includes(cupWinner)
   return ['AUT','DEN','NED','BUL','ROU','WAL','NIR'].includes(host)||
     host==='BEL'&&sourceYear===2025||host==='SRB'&&sourceYear>=2027

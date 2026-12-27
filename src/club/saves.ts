@@ -13,7 +13,7 @@ export type Summary = {
   parent?:{id:string; revision:number}; settings:Settings; saved:number;
   domesticPolicy?:'selective-v9';
   russiaAccess?:'from-2027-v1';
-  qualificationPolicy?:'annex-v1'|'annex-v2';
+  qualificationPolicy?:'annex-v1'|'annex-v2'|'annex-v3';
   scoringPolicy?:import('../engine/club/types').MatchOptions['scoringPolicy'];
   combinedStart?:string; eloPolicy?:import('../engine/club/types').Options['eloPolicy'];
 };
@@ -51,7 +51,7 @@ export function validate(t:Timeline) {
   check(t.scoringPolicy===undefined||supportedScoringPolicy(t.scoringPolicy),'Unsupported club scoring policy.');
   check(t.domesticPolicy===undefined||t.domesticPolicy==='selective-v9','Unsupported domestic save policy.');
   check(t.russiaAccess===undefined||t.russiaAccess==='from-2027-v1'&&t.domesticPolicy==='selective-v9'&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid Russia access setting');
-  check(t.qualificationPolicy===undefined||(t.qualificationPolicy==='annex-v1'||t.qualificationPolicy==='annex-v2')&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid qualification save policy');
+  check(t.qualificationPolicy===undefined||(t.qualificationPolicy==='annex-v1'||t.qualificationPolicy==='annex-v2'||t.qualificationPolicy==='annex-v3')&&['UEFA.cl','UEFA.el','UEFA.co'].every(c=>t.settings[c]),'Invalid qualification save policy');
   const {packs,edits,simulation} = t.snapshot;
   if(t.combinedStart!==undefined){
     check(validDate(t.combinedStart) && t.combinedStart>=t.start && t.combinedStart<=t.date &&

@@ -27,6 +27,7 @@ export function finalStandings(state:State,competition:string,year:number){
 
 export function cupWinners(state:State,year:number):Record<string,string>{
   const cups=new Set(state.packs.filter(p=>p.tier===null).map(p=>p.competition))
+  if(state.options.qualificationPolicy==='annex-v3')cups.add('NIR.LeagueCup')
   return Object.fromEntries(editions(state,year).filter(e=>e.complete&&e.champion&&cups.has(e.competition))
     .map(e=>[e.competition,e.champion!]))
 }

@@ -263,7 +263,7 @@ export function tableMarks(e:Edition,pack:Pack|undefined,packs:Pack[],history:Se
         const barred=new Set(options.regulations?.['UEFA/'+season(year+1)]?.excluded)
         const eligible=e.table.filter(({club})=>eligibleForEurope(e.clubs[club],club,host,options,barred,(options.domesticVersion??0)>=5))
         const routes=[...slots,...plan.league]
-        const contested=host==='ENG'&&(!!options.qualificationPolicy||packs.some(p=>p.competition==='ENG.EFL'))||hasEuropeanPlayoff(host,year)||options.qualificationPolicy==='annex-v2'&&contestedDomesticRoute(host,year,eligible.map(r=>r.club))
+        const contested=host==='ENG'&&(!!options.qualificationPolicy||packs.some(p=>p.competition==='ENG.EFL'))||(hasEuropeanPlayoff(host,year)&&!(options.qualificationPolicy==='annex-v3'&&host==='GIB'&&year<2026))||(options.qualificationPolicy==='annex-v2'||options.qualificationPolicy==='annex-v3')&&contestedDomesticRoute(host,year,eligible.map(r=>r.club),undefined,undefined,options.qualificationPolicy==='annex-v3')
         if(contested&&routes.at(-1)?.startsWith('co.'))routes.pop()
         routes.forEach((slot,i)=>{
           const row=eligible[i]
