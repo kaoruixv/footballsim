@@ -2696,6 +2696,1853 @@
           }
         }
       }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Le_Mans_FC",
+      "section": "Club infobox and lead",
+      "competition": "FRA.1",
+      "clubs": {
+        "128e16e787a614e8c098": {
+          "name": "Le Mans FC",
+          "association": "FRA",
+          "city": "Le Mans",
+          "founded": 1985,
+          "ground": {
+            "name": "Stade Marie-Marvingt",
+            "capacity": 25064,
+            "city": "Le Mans",
+            "coordinates": [
+              47.959,
+              0.2234
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stade_Marie-Marvingt"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/ES_Troyes_AC",
+      "section": "Club infobox and lead",
+      "competition": "FRA.1",
+      "clubs": {
+        "6455a41308b88989fe9a": {
+          "name": "ES Troyes AC",
+          "association": "FRA",
+          "city": "Troyes",
+          "founded": 1986,
+          "ground": {
+            "name": "Stade de l'Aube",
+            "capacity": 20400,
+            "city": "Troyes",
+            "coordinates": [
+              48.307561,
+              4.098458
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stade_de_l'Aube"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/SC_Paderborn_07",
+      "section": "Club infobox and lead",
+      "competition": "GER.1",
+      "clubs": {
+        "696ee1fc15bb33081a91": {
+          "name": "SC Paderborn 07",
+          "association": "GER",
+          "city": "Paderborn",
+          "founded": 1907,
+          "ground": {
+            "name": "Home Deluxe Arena",
+            "capacity": 15000,
+            "city": "Paderborn",
+            "coordinates": [
+              51.73083,
+              8.71111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Home_Deluxe_Arena"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/SV_Elversberg",
+      "section": "Club infobox and lead",
+      "competition": "GER.1",
+      "clubs": {
+        "af4a37c4371effeceefe": {
+          "name": "SV Elversberg",
+          "association": "GER",
+          "city": "Spiesen-Elversberg",
+          "founded": 1907,
+          "ground": {
+            "name": "Ursapharm-Arena",
+            "capacity": 14221,
+            "city": "Spiesen-Elversberg",
+            "coordinates": [
+              49.31861,
+              7.12167
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Waldstadion_an_der_Kaiserlinde"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Schalke_04",
+      "section": "Club infobox and lead · Honours",
+      "competition": "GER.1",
+      "clubs": {
+        "fe95931df8baa37c6ee1": {
+          "name": "FC Schalke 04",
+          "association": "GER",
+          "city": "Gelsenkirchen",
+          "founded": 1904,
+          "honours": [
+            "German Championship · 1934, 1935, 1937, 1939, 1940, 1942, 1958",
+            "DFB-Pokal · 1937, 1971–72, 2000–01, 2001–02, 2010–11"
+          ],
+          "ground": {
+            "name": "Veltins-Arena",
+            "capacity": 62273,
+            "city": "Gelsenkirchen",
+            "coordinates": [
+              51.55444,
+              7.0675
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Arena_AufSchalke"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Venezia_FC",
+      "section": "Club infobox and lead · Honours",
+      "competition": "ITA.1",
+      "clubs": {
+        "28b5593578387aa3d8db": {
+          "name": "Venezia FC",
+          "association": "ITA",
+          "city": "Venice",
+          "founded": 1907,
+          "honours": [
+            "Coppa Italia · 1940–41"
+          ],
+          "ground": {
+            "name": "Stadio Pier Luigi Penzo",
+            "capacity": 12048,
+            "city": "Venice",
+            "coordinates": [
+              45.42778,
+              12.36361
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Pier_Luigi_Penzo"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/AC_Monza",
+      "section": "Club infobox and lead",
+      "competition": "ITA.1",
+      "clubs": {
+        "849b243a7191bb5065e1": {
+          "name": "AC Monza",
+          "association": "ITA",
+          "city": "Monza",
+          "founded": 1912,
+          "ground": {
+            "name": "Stadio Brianteo",
+            "capacity": 17102,
+            "city": "Monza",
+            "coordinates": [
+              45.58278,
+              9.30806
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Brianteo"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Frosinone_Calcio",
+      "section": "Club infobox and lead",
+      "competition": "ITA.1",
+      "clubs": {
+        "8923b112b056b502147e": {
+          "name": "Frosinone Calcio",
+          "association": "ITA",
+          "city": "Frosinone",
+          "ground": {
+            "name": "Stadio Benito Stirpe",
+            "capacity": 16227,
+            "city": "Frosinone",
+            "coordinates": [
+              41.63417,
+              13.32194
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Benito_Stirpe"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/SC_Austria_Lustenau",
+      "section": "Club infobox and lead",
+      "competition": "AUT.1",
+      "clubs": {
+        "c886fde0ea4c572ea3ec": {
+          "name": "Austria Lustenau",
+          "association": "AUT",
+          "city": "Lustenau",
+          "founded": 1914,
+          "ground": {
+            "name": "Planet Pure Stadion",
+            "capacity": 5138,
+            "city": "Lustenau",
+            "coordinates": [
+              47.42111,
+              9.65278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Reichshofstadion"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/NK_Čelik_Zenica",
+      "section": "Club infobox and lead",
+      "competition": "BIH.1",
+      "clubs": {
+        "87338c4d7927d68497c0": {
+          "name": "Čelik Zenica",
+          "association": "BIH",
+          "city": "Zenica",
+          "founded": 1945,
+          "ground": {
+            "name": "Bilino Polje Stadium",
+            "capacity": 13694,
+            "city": "Zenica",
+            "coordinates": [
+              44.20575,
+              17.907083
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Bilino_Polje_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Dunav_Ruse",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "BUL.1",
+      "clubs": {
+        "96076db49875532979ca": {
+          "name": "FC Dunav Ruse",
+          "association": "BUL",
+          "city": "Ruse",
+          "founded": 1949,
+          "referenceSquad": {
+            "date": "2026-06-23",
+            "players": [
+              {
+                "player": "Bartosz Żelazowski",
+                "position": "GK"
+              },
+              {
+                "player": "Mario Dilchovski",
+                "position": "DF"
+              },
+              {
+                "player": "José Cabarcas",
+                "position": "DF"
+              },
+              {
+                "player": "Kyriakos Antoniou",
+                "position": "DF"
+              },
+              {
+                "player": "Stanislav Yovkov",
+                "position": "DF"
+              },
+              {
+                "player": "Bilal Bakkali",
+                "position": "FW"
+              },
+              {
+                "player": "Alex Valiño",
+                "position": "FW"
+              },
+              {
+                "player": "Kristiyan Boychev",
+                "position": "MF"
+              },
+              {
+                "player": "Denislav Minchev",
+                "position": "FW"
+              },
+              {
+                "player": "Radoslav Apostolov",
+                "position": "MF"
+              },
+              {
+                "player": "William Fonkeu",
+                "position": "MF"
+              },
+              {
+                "player": "Ibrahim Keita",
+                "position": "FW"
+              },
+              {
+                "player": "Stefan Stefanov",
+                "position": "MF"
+              },
+              {
+                "player": "Stoyan Predev",
+                "position": "DF"
+              },
+              {
+                "player": "Jordan Saint-Louis",
+                "position": "FW"
+              },
+              {
+                "player": "Stefan Gavrilov",
+                "position": "MF"
+              },
+              {
+                "player": "Georgi Kitanov",
+                "position": "GK"
+              },
+              {
+                "player": "Charles Yaw Appiah",
+                "position": "MF"
+              },
+              {
+                "player": "André Alves",
+                "position": "DF"
+              },
+              {
+                "player": "Vladan Vidaković",
+                "position": "MF"
+              },
+              {
+                "player": "Ilker Budinov",
+                "position": "DF"
+              },
+              {
+                "player": "Plamen Pepelyashev",
+                "position": "GK"
+              },
+              {
+                "player": "Aleksandar Simeonov",
+                "position": "MF"
+              },
+              {
+                "player": "Eliseé Sou",
+                "position": "MF"
+              },
+              {
+                "player": "Dimitar Todorov",
+                "position": "DF"
+              },
+              {
+                "player": "Bozhidar Chorbadzhiyski",
+                "position": "DF"
+              }
+            ]
+          },
+          "ground": {
+            "name": "Gradski Stadion",
+            "capacity": 13000,
+            "city": "Ruse",
+            "coordinates": [
+              43.84806,
+              25.96306
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_Gradski_(Ruse)"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/NK_Rudeš",
+      "section": "Club infobox and lead",
+      "competition": "CRO.1",
+      "clubs": {
+        "a9bb83a24d424781737e": {
+          "name": "Rudes",
+          "association": "CRO",
+          "city": "Zagreb",
+          "founded": 1957,
+          "ground": {
+            "name": "Stadion Kranjčevićeva",
+            "capacity": 5350,
+            "city": "Zagreb",
+            "coordinates": [
+              45.80472,
+              15.96083
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_Kranjčevićeva"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Nea_Salamis_Famagusta_FC",
+      "section": "Club infobox and lead",
+      "competition": "CYP.1",
+      "clubs": {
+        "4b4eb99c01aa1ce4e77e": {
+          "name": "Nea Salamis Famagusta FC",
+          "association": "CYP",
+          "founded": 1948,
+          "ground": {
+            "name": "Ammochostos Epistrofi Stadium",
+            "capacity": 4161,
+            "city": "Larnaca",
+            "coordinates": [
+              34.92972,
+              33.61306
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Ammochostos_Epistrofi_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Ordino",
+      "section": "Club infobox and lead · Honours · Current squad",
+      "competition": "AND.1",
+      "clubs": {
+        "82fcd0a0802c04ed58ad": {
+          "name": "FC Ordino",
+          "association": "AND",
+          "city": "Ordino",
+          "founded": 2010,
+          "honours": [
+            "Segona Divisió · 2012–13, 2017–18, 2020–21"
+          ],
+          "referenceSquad": {
+            "date": "2026-03-15",
+            "players": [
+              {
+                "player": "Xisco Pires",
+                "position": "GK"
+              },
+              {
+                "player": "Juan Mutis",
+                "position": "DF"
+              },
+              {
+                "player": "Matteo Prina",
+                "position": "DF"
+              },
+              {
+                "player": "Daniel Sanches",
+                "position": "DF"
+              },
+              {
+                "player": "Maikel Tijan",
+                "position": "DF"
+              },
+              {
+                "player": "Isma Escobar",
+                "position": "DF"
+              },
+              {
+                "player": "Fabricio Conci",
+                "position": "FW"
+              },
+              {
+                "player": "Sohaib Boulayoune",
+                "position": "MF"
+              },
+              {
+                "player": "Ayman Hasni",
+                "position": "FW"
+              },
+              {
+                "player": "Jordi Betriu",
+                "position": "FW"
+              },
+              {
+                "player": "Imad El Kabbou",
+                "position": "FW"
+              },
+              {
+                "player": "Marc Castells",
+                "position": "MF"
+              },
+              {
+                "player": "Viraj Arora",
+                "position": "FW"
+              },
+              {
+                "player": "Bernat Merinas",
+                "position": "DF"
+              },
+              {
+                "player": "Ismael Ramos",
+                "position": "MF"
+              },
+              {
+                "player": "Jeisson Martínez",
+                "position": "FW"
+              },
+              {
+                "player": "Rodrigo Bastos",
+                "position": "MF"
+              },
+              {
+                "player": "José Boukhetache",
+                "position": "DF"
+              },
+              {
+                "player": "Carlos Mario Garzón",
+                "position": "DF"
+              },
+              {
+                "player": "Jorge Mencía",
+                "position": "MF"
+              },
+              {
+                "player": "Juan Rael",
+                "position": "MF"
+              },
+              {
+                "player": "Alex Jauregui",
+                "position": "GK"
+              },
+              {
+                "player": "Armand Font",
+                "position": "MF"
+              },
+              {
+                "player": "Brice Ghussein",
+                "position": "FW"
+              },
+              {
+                "player": "Raymond Inwen",
+                "position": "DF"
+              },
+              {
+                "player": "Walid Birrou",
+                "position": "GK"
+              },
+              {
+                "player": "Afonso Correia",
+                "position": "MF"
+              },
+              {
+                "player": "Pau Servat",
+                "position": "MF"
+              },
+              {
+                "player": "Arnau Teixidor",
+                "position": "FW"
+              },
+              {
+                "player": "Julen Fernández",
+                "position": "GK"
+              },
+              {
+                "player": "Iván Álvarez",
+                "position": "DF"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Mamer_32",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "LUX.1",
+      "clubs": {
+        "40855f7d32096f2d3645": {
+          "name": "FC Mamer 32",
+          "association": "LUX",
+          "city": "Mamer",
+          "founded": 1932,
+          "referenceSquad": {
+            "date": "2026-03-15",
+            "players": [
+              {
+                "player": "Pépé Bonet",
+                "position": "GK"
+              },
+              {
+                "player": "Ibrahima Sylla",
+                "position": "MF"
+              },
+              {
+                "player": "Nuno Freire",
+                "position": "DF"
+              },
+              {
+                "player": "Rachid Erragui",
+                "position": "DF"
+              },
+              {
+                "player": "Adam Chams-Dine",
+                "position": "DF"
+              },
+              {
+                "player": "Aldin Bahovic",
+                "position": "MF"
+              },
+              {
+                "player": "Deniz Murić",
+                "position": "FW"
+              },
+              {
+                "player": "Igor Teles",
+                "position": "FW"
+              },
+              {
+                "player": "Mickaël Jager",
+                "position": "FW"
+              },
+              {
+                "player": "Billal Chibani",
+                "position": "MF"
+              },
+              {
+                "player": "Davide Colombo",
+                "position": "GK"
+              },
+              {
+                "player": "Blaise Baillet",
+                "position": "FW"
+              },
+              {
+                "player": "Quentin Zilli",
+                "position": "MF"
+              },
+              {
+                "player": "Djibril Badji",
+                "position": "MF"
+              },
+              {
+                "player": "Yaël Mendes",
+                "position": "DF"
+              },
+              {
+                "player": "Axel Ezan",
+                "position": "DF"
+              },
+              {
+                "player": "Julien Maurice",
+                "position": "MF"
+              },
+              {
+                "player": "Benjamin Schmit",
+                "position": "DF"
+              },
+              {
+                "player": "David da Costa",
+                "position": "MF"
+              },
+              {
+                "player": "Maxence Agnoly",
+                "position": "MF"
+              },
+              {
+                "player": "Max Schreiber",
+                "position": "GK"
+              },
+              {
+                "player": "Jawad Boisseron",
+                "position": "MF"
+              },
+              {
+                "player": "Kevin Kerger",
+                "position": "MF"
+              },
+              {
+                "player": "Yannick Biagui",
+                "position": "DF"
+              },
+              {
+                "player": "Léo Montout",
+                "position": "FW"
+              },
+              {
+                "player": "Lorenzo Rapaille",
+                "position": "FW"
+              }
+            ]
+          },
+          "ground": {
+            "name": "Stade François Trausch",
+            "capacity": 2600,
+            "city": "Mamer",
+            "coordinates": [
+              49.6243,
+              6.0248
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stade_François_Trausch"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Wiltz_71",
+      "section": "Club infobox and lead",
+      "competition": "LUX.1",
+      "clubs": {
+        "8a472f0261df70050218": {
+          "name": "Wiltz 71",
+          "association": "LUX",
+          "city": "Wiltz",
+          "founded": 1971,
+          "ground": {
+            "name": "Stade Am Pëtz",
+            "capacity": 3000,
+            "city": "Wiltz",
+            "coordinates": [
+              49.9741,
+              5.9418
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stade_Am_Pëtz"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Mornar",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "MNE.1",
+      "clubs": {
+        "8de77d2bc95e0eeb8e3a": {
+          "name": "FK Mornar",
+          "association": "MNE",
+          "city": "Bar",
+          "founded": 1923,
+          "referenceSquad": {
+            "date": "2026-02-15",
+            "players": [
+              {
+                "player": "Marko Vučić",
+                "position": "DF"
+              },
+              {
+                "player": "Andrija Kaluđerović",
+                "position": "MF"
+              },
+              {
+                "player": "Stefan Denković",
+                "position": "FW"
+              },
+              {
+                "player": "Marko Đurišić",
+                "position": "MF"
+              },
+              {
+                "player": "Demir Škrijelj",
+                "position": "MF"
+              },
+              {
+                "player": "Yann Michael Yao",
+                "position": "FW"
+              },
+              {
+                "player": "Stefan Popović",
+                "position": "GK"
+              },
+              {
+                "player": "Vasilije Stojanović",
+                "position": "GK"
+              },
+              {
+                "player": "Nikola Vuković",
+                "position": "DF"
+              },
+              {
+                "player": "Jovan Baošić",
+                "position": "DF"
+              },
+              {
+                "player": "Filip Mitrović",
+                "position": "DF"
+              },
+              {
+                "player": "Jovan Dašić",
+                "position": "MF"
+              },
+              {
+                "player": "Darko Zorić",
+                "position": "MF"
+              },
+              {
+                "player": "Petar Vukčević",
+                "position": "MF"
+              },
+              {
+                "player": "Matija Rovčanin",
+                "position": "FW"
+              },
+              {
+                "player": "Balša Dubljević",
+                "position": "FW"
+              },
+              {
+                "player": "Benjamin Kriještarac",
+                "position": "GK"
+              },
+              {
+                "player": "Ilija Martinović",
+                "position": "DF"
+              },
+              {
+                "player": "Velimir Ljutica",
+                "position": "MF"
+              },
+              {
+                "player": "Nikola Stijepović",
+                "position": "DF"
+              },
+              {
+                "player": "Nemanja Vlahović",
+                "position": "MF"
+              },
+              {
+                "player": "Nikola Vujnović",
+                "position": "FW"
+              },
+              {
+                "player": "Vukas Dragović",
+                "position": "MF"
+              }
+            ]
+          },
+          "ground": {
+            "name": "Stadion Topolica",
+            "capacity": 2500,
+            "city": "Bar",
+            "coordinates": [
+              42.10444,
+              19.09
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_Topolica"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Limavady_United_F.C.",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "NIR.1",
+      "clubs": {
+        "790efd1db42ff62765b8": {
+          "name": "Limavady United",
+          "association": "NIR",
+          "city": "Limavady",
+          "referenceSquad": {
+            "date": "2026-03-01",
+            "players": [
+              {
+                "player": "Matthew Walker",
+                "position": "DF"
+              },
+              {
+                "player": "Kieran Farren",
+                "position": "DF"
+              },
+              {
+                "player": "Tiarnan Boorman",
+                "position": "DF"
+              },
+              {
+                "player": "Philip Lowry",
+                "position": "MF"
+              },
+              {
+                "player": "Stephen Lowry",
+                "position": "MF"
+              },
+              {
+                "player": "Lewis Tosh",
+                "position": "DF"
+              },
+              {
+                "player": "Connor McCloskey",
+                "position": "MF"
+              },
+              {
+                "player": "Ruairi Boorman",
+                "position": "MF"
+              },
+              {
+                "player": "John Butcher",
+                "position": "MF"
+              },
+              {
+                "player": "Rodney Brown",
+                "position": "DF"
+              },
+              {
+                "player": "Jake Martin",
+                "position": "MF"
+              },
+              {
+                "player": "Adam Mullan",
+                "position": "DF"
+              },
+              {
+                "player": "Fintan Doherty",
+                "position": "GK"
+              },
+              {
+                "player": "Martin Gallagher",
+                "position": "GK"
+              },
+              {
+                "player": "Michael Harris",
+                "position": "FW"
+              },
+              {
+                "player": "Sean Carlin",
+                "position": "MF"
+              },
+              {
+                "player": "Aaron Jarvis",
+                "position": "MF"
+              },
+              {
+                "player": "Stephen O'Donnell",
+                "position": "DF"
+              },
+              {
+                "player": "Leon Boyd",
+                "position": "FW"
+              },
+              {
+                "player": "Oisin Duffy",
+                "position": "FW"
+              }
+            ]
+          },
+          "ground": {
+            "name": "The Showgrounds",
+            "capacity": 1500,
+            "city": "Limavady",
+            "coordinates": [
+              55.0492389,
+              -6.936775
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Showgrounds_(Limavady)"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Voluntari",
+      "section": "Club infobox and lead · Honours",
+      "competition": "ROU.1",
+      "clubs": {
+        "7539335fcf4f5bbee30b": {
+          "name": "FC Voluntari",
+          "association": "ROU",
+          "city": "Voluntari",
+          "founded": 2010,
+          "honours": [
+            "Cupa României · 2016–17",
+            "Supercupa României · 2017"
+          ],
+          "ground": {
+            "name": "Anghel Iordănescu",
+            "capacity": 4600,
+            "city": "Voluntari",
+            "coordinates": [
+              44.49917,
+              26.14556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Anghel_Iordănescu_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Sepsi_OSK_Sfântu_Gheorghe",
+      "section": "Club infobox and lead · Honours",
+      "competition": "ROU.1",
+      "clubs": {
+        "b9b533f6a88e270a55bb": {
+          "name": "Sepsi Sfântu Gheorghe",
+          "association": "ROU",
+          "city": "Sfântu Gheorghe",
+          "founded": 2011,
+          "honours": [
+            "Cupa României · 2021–22, 2022–23",
+            "Supercupa României · 2022, 2023"
+          ],
+          "ground": {
+            "name": "Sepsi Arena",
+            "capacity": 8400,
+            "city": "Sfântu Gheorghe",
+            "coordinates": [
+              45.88361,
+              25.806278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Sepsi_Arena_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Spartak_Subotica",
+      "section": "Club infobox and lead",
+      "competition": "SRB.1",
+      "clubs": {
+        "4cb0817367a6d33c47f9": {
+          "name": "FK Spartak Subotica",
+          "association": "SRB",
+          "city": "Subotica",
+          "founded": 1945,
+          "ground": {
+            "name": "Subotica City Stadium",
+            "capacity": 13000,
+            "city": "Subotica",
+            "coordinates": [
+              46.0817806,
+              19.6769583
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Subotica_City_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Javor_Ivanjica",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "SRB.1",
+      "clubs": {
+        "79a113d2b87c000de4c6": {
+          "name": "Javor (Ivanjica)",
+          "association": "SRB",
+          "city": "Ivanjica",
+          "founded": 1912,
+          "referenceSquad": {
+            "date": "2026-01-31",
+            "players": [
+              {
+                "player": "Nikola Vasiljević",
+                "position": "GK"
+              },
+              {
+                "player": "Milan Ilić",
+                "position": "DF"
+              },
+              {
+                "player": "Stefan Vilotić",
+                "position": "DF"
+              },
+              {
+                "player": "Nemanja Đokić",
+                "position": "DF"
+              },
+              {
+                "player": "Mamane Amadou Sabo",
+                "position": "MF"
+              },
+              {
+                "player": "Andrej Mandić",
+                "position": "MF"
+              },
+              {
+                "player": "Andreja Ristić",
+                "position": "FW"
+              },
+              {
+                "player": "Ibrahim Tanko",
+                "position": "FW"
+              },
+              {
+                "player": "Dušan Pantelić",
+                "position": "MF"
+              },
+              {
+                "player": "Stefan Milošević",
+                "position": "DF"
+              },
+              {
+                "player": "Dimitrije Stevanović",
+                "position": "GK"
+              },
+              {
+                "player": "Marko Bjeković",
+                "position": "DF"
+              },
+              {
+                "player": "Kayode Saliman",
+                "position": "FW"
+              },
+              {
+                "player": "Dušan Ristić",
+                "position": "DF"
+              },
+              {
+                "player": "Benjamin Acquah",
+                "position": "MF"
+              },
+              {
+                "player": "Hervé Touré",
+                "position": "MF"
+              },
+              {
+                "player": "Boubacari Doucouré",
+                "position": "MF"
+              },
+              {
+                "player": "Aleksa Radonjić",
+                "position": "FW"
+              },
+              {
+                "player": "Petar Petrović",
+                "position": "DF"
+              },
+              {
+                "player": "Ognjen Krsmanović",
+                "position": "FW"
+              },
+              {
+                "player": "Nikola Petrović",
+                "position": "GK"
+              },
+              {
+                "player": "Mass Sise",
+                "position": "FW"
+              },
+              {
+                "player": "Petar Đoković",
+                "position": "FW"
+              },
+              {
+                "player": "Đorđe Skoko",
+                "position": "DF"
+              },
+              {
+                "player": "Lazar Mićić",
+                "position": "MF"
+              },
+              {
+                "player": "Savo Šušić",
+                "position": "DF"
+              },
+              {
+                "player": "Marko Kolaković",
+                "position": "DF"
+              },
+              {
+                "player": "Mateja Zuvić",
+                "position": "MF"
+              }
+            ]
+          },
+          "ground": {
+            "name": "Stadion kraj Moravice",
+            "capacity": 5000
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Mačva_Šabac",
+      "section": "Club infobox and lead",
+      "competition": "SRB.1",
+      "clubs": {
+        "6eaf6a6bb4db5508a32d": {
+          "name": "Mačva",
+          "association": "SRB",
+          "city": "Šabac",
+          "founded": 1919,
+          "ground": {
+            "name": "FK Mačva Stadium",
+            "capacity": 5500
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Zemun",
+      "section": "Club infobox and lead",
+      "competition": "SRB.1",
+      "clubs": {
+        "e9a01e6deeeaa6e0d77b": {
+          "name": "Zemun",
+          "association": "SRB",
+          "city": "Belgrade",
+          "founded": 1946,
+          "ground": {
+            "name": "Stadium Dragan Džajić",
+            "capacity": 4000,
+            "city": "Ub"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Tatran_Prešov",
+      "section": "Club infobox and lead",
+      "competition": "SVK.1",
+      "clubs": {
+        "29612f3186f7fb4278ed": {
+          "name": "FC Tatran Prešov",
+          "association": "SVK",
+          "city": "Prešov",
+          "founded": 1898,
+          "ground": {
+            "name": "Futbal Tatran Arena",
+            "capacity": 6500,
+            "city": "Prešov",
+            "coordinates": [
+              49.0067556,
+              21.2345639
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Futbal_Tatran_Arena"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/NK_Nafta_1903",
+      "section": "Club infobox and lead",
+      "competition": "SVN.1",
+      "clubs": {
+        "ba86f0d1dd2625fbdd94": {
+          "name": "NK Nafta 1903",
+          "association": "SVN",
+          "city": "Lendava",
+          "founded": 2012,
+          "ground": {
+            "name": "Lendava Sports Park",
+            "capacity": 2000,
+            "city": "Lendava",
+            "coordinates": [
+              46.55944,
+              16.45056
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Lendava_Sports_Park"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Oleksandriya",
+      "section": "Club infobox and lead",
+      "competition": "UKR.1",
+      "clubs": {
+        "1b57248f50246b7cc502": {
+          "name": "Olexandrija",
+          "association": "UKR",
+          "city": "Oleksandriia",
+          "founded": 1990,
+          "ground": {
+            "name": "CSC Nika",
+            "capacity": 7000,
+            "city": "Oleksandriia",
+            "coordinates": [
+              48.67472,
+              33.10361
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/CSC_Nika"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Chornomorets_Odesa",
+      "section": "Club infobox and lead",
+      "competition": "UKR.1",
+      "clubs": {
+        "53a4839f8a649c7bd0a9": {
+          "name": "Ch. Odesa",
+          "association": "UKR",
+          "city": "Odesa",
+          "founded": 1936,
+          "ground": {
+            "name": "Chornomorets Stadium",
+            "capacity": 34164,
+            "city": "Odesa",
+            "coordinates": [
+              46.48028,
+              30.75556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Chornomorets_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "WAL.1",
+      "clubs": {
+        "0118851132b2157e5064": {
+          "name": "AUK Broughton FC",
+          "association": "WAL",
+          "city": "Broughton",
+          "founded": 1946,
+          "ground": {
+            "name": "Hollingsworth Group Stadium",
+            "capacity": 1600,
+            "city": "Broughton",
+            "coordinates": [
+              53.1715,
+              -2.9815
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Airfield"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Llandudno_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "WAL.1",
+      "clubs": {
+        "12cdd4d9a2c339f2b3dd": {
+          "name": "Llandudno FC",
+          "association": "WAL",
+          "city": "Llandudno",
+          "founded": 1878,
+          "ground": {
+            "name": "Maesdu Park",
+            "capacity": 3000,
+            "city": "Llandudno",
+            "coordinates": [
+              53.3158,
+              -3.8296
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Maesdu_Park"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Holywell_Town_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "WAL.1",
+      "clubs": {
+        "4d4a22441496f72bc5f3": {
+          "name": "Holywell",
+          "association": "WAL",
+          "city": "Holywell",
+          "founded": 1880,
+          "ground": {
+            "name": "Bartons North Wales Stadium",
+            "capacity": 2000
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Trefelin_B.G.C.",
+      "section": "Club infobox and lead",
+      "competition": "WAL.1",
+      "clubs": {
+        "3c1f4f5c60a9b6b7230f": {
+          "name": "Trefelin",
+          "association": "WAL",
+          "city": "Port Talbot",
+          "founded": 1984,
+          "ground": {
+            "name": "Ynys Park",
+            "capacity": 1500
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Bregalnica_Štip",
+      "section": "Club infobox and lead · Honours",
+      "competition": "MKD.1",
+      "clubs": {
+        "ced66f9c5487ea9b2366": {
+          "name": "Bregalnica",
+          "association": "MKD",
+          "city": "Štip",
+          "founded": 1921,
+          "honours": [
+            "Macedonian Republic Cup · 1981"
+          ],
+          "ground": {
+            "name": "City Stadium Štip",
+            "capacity": 8000,
+            "city": "Štip",
+            "coordinates": [
+              41.737617,
+              22.208358
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gradski_stadion_Štip"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Skopje",
+      "section": "Club infobox and lead",
+      "competition": "MKD.1",
+      "clubs": {
+        "549218696b0ec2674e10": {
+          "name": "Skopje",
+          "association": "MKD",
+          "city": "Skopje",
+          "ground": {
+            "name": "FFM Training Centre",
+            "capacity": 2500,
+            "city": "Skopje",
+            "coordinates": [
+              41.9874,
+              21.4811
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Petar_Miloševski_Training_Centre"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_AP_Brera_Strumica",
+      "section": "Club infobox and lead",
+      "competition": "MKD.1",
+      "clubs": {
+        "d6e55da6714c9e66232a": {
+          "name": "AP Brera (Strumica)",
+          "association": "MKD",
+          "city": "Strumica",
+          "founded": 2010,
+          "ground": {
+            "name": "Sports Center Pandev",
+            "capacity": 1500
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/KF_Vushtrria",
+      "section": "Club infobox and lead",
+      "competition": "KOS.1",
+      "clubs": {
+        "2ca915e9f2778f2b9fc2": {
+          "name": "Vushtrria",
+          "association": "KOS",
+          "city": "Vushtrri",
+          "founded": 1922,
+          "ground": {
+            "name": "Ferki Aliu Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/KF_Feronikeli",
+      "section": "Club infobox and lead · Honours",
+      "competition": "KOS.1",
+      "clubs": {
+        "43dda57295eb460f0e1c": {
+          "name": "KF Feronikeli",
+          "association": "KOS",
+          "city": "Drenas",
+          "founded": 1974,
+          "honours": [
+            "Kosovo Superleague · 2014–15, 2015–16, 2018–19",
+            "Kosovar Cup · 2013–14, 2014–15, 2018–19"
+          ],
+          "ground": {
+            "name": "Rexhep Rexhepi Stadium",
+            "capacity": 6000,
+            "city": "Drenas",
+            "coordinates": [
+              42.616446,
+              20.903551
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Rexhep_Rexhepi_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Metaloglobus_București",
+      "section": "Club infobox and lead",
+      "competition": "ROU.1",
+      "clubs": {
+        "0c80a5a4d47b68960507": {
+          "name": "FC Metaloglobus București",
+          "association": "ROU",
+          "city": "Bucharest",
+          "ground": {
+            "name": "Metaloglobus",
+            "capacity": 1000,
+            "city": "Bucharest",
+            "coordinates": [
+              44.44222,
+              26.185
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Metaloglobus_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FK_Csíkszereda_Miercurea_Ciuc",
+      "section": "Club infobox and lead",
+      "competition": "ROU.1",
+      "clubs": {
+        "a026615202461b689f33": {
+          "name": "Csikszereda M. Ciuc",
+          "association": "ROU",
+          "city": "Miercurea Ciuc",
+          "ground": {
+            "name": "Municipal",
+            "capacity": 2480,
+            "city": "Miercurea Ciuc",
+            "coordinates": [
+              46.36694,
+              25.802917
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadionul_Municipal_(Miercurea_Ciuc)"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/FC_Argeș_Pitești",
+      "section": "Club infobox and lead",
+      "competition": "ROU.1",
+      "clubs": {
+        "eb752d0c8d2a8661ebf4": {
+          "name": "FC Argeș Pitești",
+          "association": "ROU",
+          "city": "Pitești",
+          "ground": {
+            "name": "Orășenesc",
+            "capacity": 5948,
+            "city": "Mioveni",
+            "coordinates": [
+              44.96028,
+              24.94056
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Orășenesc_Stadium_(Mioveni)"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Gżira_United_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "MLT.1",
+      "clubs": {
+        "760e5150ca10f34c80a9": {
+          "name": "Gżira United FC",
+          "association": "MLT",
+          "city": "Gżira",
+          "founded": 1947,
+          "ground": {
+            "name": "Centenary Stadium",
+            "capacity": 3000,
+            "city": "Ta' Qali",
+            "coordinates": [
+              35.89667,
+              14.41556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Centenary_Stadium"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Mosta_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "MLT.1",
+      "clubs": {
+        "f37bf777cfe7a1c3f85b": {
+          "name": "Mosta FC",
+          "association": "MLT",
+          "city": "Mosta",
+          "founded": 1935,
+          "ground": {
+            "name": "Charles Abela Memorial Stadium",
+            "capacity": 700,
+            "city": "Mosta",
+            "coordinates": [
+              35.90472,
+              14.43472
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Mosta_Ground"
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Balzan_F.C.",
+      "section": "Club infobox and lead",
+      "competition": "MLT.1",
+      "clubs": {
+        "42df88ab16343d3c56f2": {
+          "name": "Balzan FC",
+          "association": "MLT",
+          "city": "Balzan",
+          "founded": 1937
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Tarxien_Rainbows_F.C.",
+      "section": "Club infobox and lead · Current squad",
+      "competition": "MLT.1",
+      "clubs": {
+        "a2e4bd1306590276cd0a": {
+          "name": "Tarxien Rainbows",
+          "association": "MLT",
+          "city": "Tarxien",
+          "founded": 1934,
+          "referenceSquad": {
+            "date": "2026-03-23",
+            "players": [
+              {
+                "player": "Andrea Cassar",
+                "position": "GK"
+              },
+              {
+                "player": "Miguel D'Alessandro",
+                "position": "DF"
+              },
+              {
+                "player": "Abdelrahman Kuku",
+                "position": "DF"
+              },
+              {
+                "player": "Ángel Valverde",
+                "position": "MF"
+              },
+              {
+                "player": "Wesley Hudson",
+                "position": "MF"
+              },
+              {
+                "player": "Anthony Lokosa",
+                "position": "FW"
+              },
+              {
+                "player": "Cláudio Murici",
+                "position": "FW"
+              },
+              {
+                "player": "Érico Júnior",
+                "position": "FW"
+              },
+              {
+                "player": "Timothy Desira",
+                "position": "DF"
+              },
+              {
+                "player": "Sheldon Mizzi",
+                "position": "DF"
+              },
+              {
+                "player": "Luke Anthony Borg",
+                "position": "MF"
+              },
+              {
+                "player": "Kian Vella",
+                "position": "MF"
+              },
+              {
+                "player": "Manny Aguek",
+                "position": "FW"
+              },
+              {
+                "player": "Nhayson",
+                "position": "DF"
+              },
+              {
+                "player": "Yerson Mosquera",
+                "position": "DF"
+              },
+              {
+                "player": "Kwasi Donsu",
+                "position": "MF"
+              },
+              {
+                "player": "Marko Musulin",
+                "position": "MF"
+              },
+              {
+                "player": "Petar Panić",
+                "position": "DF"
+              },
+              {
+                "player": "Patrick Schmidt",
+                "position": "FW"
+              },
+              {
+                "player": "Andreas Vella",
+                "position": "DF"
+              },
+              {
+                "player": "Marcus Grima",
+                "position": "MF"
+              },
+              {
+                "player": "Kyle Gatt",
+                "position": "DF"
+              },
+              {
+                "player": "Miguel Spiteri",
+                "position": "GK"
+              },
+              {
+                "player": "Aleksander Łubik",
+                "position": "GK"
+              }
+            ]
+          },
+          "ground": {
+            "name": "Tony Cassar Sports Ground",
+            "capacity": 1000
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Budapest_Honvéd_FC",
+      "section": "Club infobox and lead",
+      "competition": "HUN.1",
+      "clubs": {
+        "7be5e76b69c3abe50829": {
+          "name": "Kispest-Honvéd",
+          "association": "HUN",
+          "city": "Budapest",
+          "founded": 1909,
+          "ground": {
+            "name": "Bozsik Aréna",
+            "capacity": 8200
+          }
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_FC_Barcelona_season",
+      "competition": "ESP.1",
+      "section": "League match reports",
+      "clubs": {
+        "46d7d20b77a55571276f": {
+          "name": "FC Barcelona",
+          "association": "ESP",
+          "matchVenues": [
+            {
+              "date": "2025-09-14",
+              "away": "3ff3f18dd33773fc3bc4",
+              "name": "Johan Cruyff Stadium"
+            },
+            {
+              "date": "2025-09-21",
+              "away": "5043ba3616e094f44d49",
+              "name": "Johan Cruyff Stadium"
+            },
+            {
+              "date": "2025-09-28",
+              "away": "3440edbc8bfa201e1d17",
+              "name": "Estadi Olímpic Lluís Companys"
+            },
+            {
+              "date": "2025-10-18",
+              "away": "de736bb4869bfbe14f20",
+              "name": "Estadi Olímpic Lluís Companys"
+            },
+            {
+              "date": "2025-11-02",
+              "away": "f868e231a00adb291ab1",
+              "name": "Estadi Olímpic Lluís Companys"
+            },
+            {
+              "date": "2025-11-22",
+              "away": "3684f39506774935461a",
+              "name": "Camp Nou"
+            },
+            {
+              "date": "2025-11-29",
+              "away": "ecb2ac13ddf31c698687",
+              "name": "Camp Nou"
+            },
+            {
+              "date": "2025-12-02",
+              "away": "6a675cadeaa74c5b9d8f",
+              "name": "Camp Nou"
+            },
+            {
+              "date": "2025-12-13",
+              "away": "22f4f993992e74131e16",
+              "name": "Camp Nou"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Arsenal_F.C._season",
+      "competition": "ENG.1",
+      "section": "League match reports",
+      "clubs": {
+        "86a9ae95ecb537448aa5": {
+          "name": "Arsenal FC",
+          "association": "ENG",
+          "matchVenues": [
+            {
+              "date": "2025-08-23",
+              "away": "9136b1e2feacc7ad4298",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-09-13",
+              "away": "d7a30bc9b065717126a4",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-09-21",
+              "away": "6423c1eec3495378ca02",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-10-04",
+              "away": "c5c1d5e209df37930a02",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-10-26",
+              "away": "ceff73f466a65f331460",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-11-23",
+              "away": "7675657a08058bfbef22",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-12-03",
+              "away": "928676d04f1c905d5e10",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-12-13",
+              "away": "4fb286eb15dbc01d4da4",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-12-27",
+              "away": "b77bf985714e67d08fb4",
+              "name": "Emirates Stadium"
+            },
+            {
+              "date": "2025-12-30",
+              "away": "d0af147ea82d9a5f9442",
+              "name": "Emirates Stadium"
+            }
+          ]
+        }
+      }
     }
   ]
 }

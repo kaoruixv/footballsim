@@ -1,0 +1,38 @@
+// Targeted rendering check for the national counterpart of club profiles.
+// Use the built stylesheet and real catalogue data without creating a save.
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {createServer} from 'vite';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+const server=await createServer({optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+let browser;
+try{
+  const {NationalSquad}=await server.ssrLoadModule('/src/components/NationalSquad.tsx');
+  const {MatchTravel}=await server.ssrLoadModule('/src/components/MatchTravel.tsx');
+  const {createBaseNations}=await server.ssrLoadModule('/src/data/nations.ts');
+  const {getSquadForNation}=await server.ssrLoadModule('/src/engine/squads.ts');
+  const nations=createBaseNations(),year=2024;
+  const squad=getSquadForNation(nations.france,year);
+  const players=renderToStaticMarkup(React.createElement(NationalSquad,{squad,year,allNations:nations}));
+  const match={id:'travel-qa',stage:'QUAL',homeId:'france',awayId:'belgium'};
+  const travel=renderToStaticMarkup(React.createElement(MatchTravel,{match,year,nations,hosts:[],strength:48,world:{settings:{}}}));
+  const css=(await readdir('dist/assets')).find(name=>/^index-.*\.css$/.test(name));
+  const style=await readFile('dist/assets/'+css,'utf8');
+  browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
+  for(const width of [320,390,1280]){
+    const page=await browser.newPage({viewport:{width,height:850}});
+    await page.setContent('<style>'+style+'</style><main class="p-3">'+travel+players+'</main>');
+    await page.locator('main > details > summary').click();
+    const map=page.locator('svg[aria-label^="Team journeys"]');
+    assert(await map.isVisible());
+    assert.equal(await map.locator('circle').count(),3);
+    assert(await map.locator('path').evaluateAll(paths=>paths.length===3&&paths.every(p=>p.getAttribute('d')?.length&&!p.getAttribute('d').includes('NaN'))));
+    await page.locator('li details summary').first().click();
+    assert(await page.locator('li details[open]').count());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.close();
+    console.log(width+'px · national player details and regional travel passed');
+  }
+}finally{await browser?.close();await server.close()}

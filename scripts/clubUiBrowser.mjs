@@ -38,6 +38,22 @@ try{
    const opener=p.locator('.club-standings tbody tr').first().getByRole('button');
    await opener.click();
    const profile=p.getByRole('dialog',{name:/^Club profile:/});await profile.waitFor();
+   await profile.getByText('Results behind this form').click();
+   await fits();
+   await profile.getByRole('button',{name:'Squad',exact:true}).click();
+   const search=profile.getByRole('searchbox').first();
+   await search.fill('no player by this name');
+   await profile.getByText('No matching players').first().waitFor();
+   await search.fill('');
+   const player=profile.locator('li details summary').first();
+   await player.click();
+   assert(await player.evaluate(el=>el.parentElement.open));await fits();
+   await profile.getByRole('button',{name:'Fixtures',exact:true}).click();
+   await profile.getByText('Previous results',{exact:true}).waitFor();await fits();
+   await profile.getByRole('button',{name:'Show more fixtures and results'}).click();
+   assert(await profile.locator('li').count()>10);
+   if((await profile.getAttribute('aria-label'))?.includes('Arsenal'))
+     await profile.getByRole('link',{name:/Emirates Stadium/}).first().waitFor();
    await profile.getByRole('button',{name:'History',exact:true}).click();
    await profile.getByText('League season results',{exact:true}).waitFor();
    await profile.getByRole('img',{name:'League position by recorded match date'}).waitFor();await fits();

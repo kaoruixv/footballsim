@@ -1,3 +1,4 @@
+import {PlayerProfile,PlayerSearch} from './PlayerProfile';
 import {useState} from 'react';
 import { Users } from 'lucide-react';
 import type { ActivePlayer, Nation, PlayerPosition } from '../types';
@@ -69,7 +70,7 @@ export function NationalSquad({ squad, year, allNations }: {
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <input className="fm-control min-w-0 grow" type="search" placeholder="Find a player" aria-label="Find a player" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <PlayerSearch value={query} onChange={setQuery}/>
         <select className="fm-control" aria-label="Squad position" value={unit} onChange={e=>setUnit(e.target.value)}>
           <option value="">All positions</option>
           {positions.map(([code,label])=><option key={code} value={code}>{label}</option>)}
@@ -95,17 +96,14 @@ export function NationalSquad({ squad, year, allNations }: {
                   const origin = player.originNationId ? allNations[player.originNationId] : undefined;
                   return (
                     <li key={player.id} className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-line bg-inset px-2.5 py-2 text-xs">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="break-words font-semibold text-heading">{player.name}</span>
-                          {origin && <NationFlag nation={origin} year={year} size="xs" />}
-                        </div>
+                      <PlayerProfile name={player.name} position={position} birthDate={player.birthDate}
+                        origin={origin&&<NationFlag nation={origin} year={year} size="xs"/>}>
                         <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[11px] text-muted">
                           <span className="font-mono-num">{careerLabel(player)}</span>
                           {capNation && <span>{allNations[capNation]?.name}</span>}
                           {player.source === 'documented' && <span className="font-semibold text-accent-ink">Recorded in {year}</span>}
                         </div>
-                      </div>
+                      </PlayerProfile>
                       <span aria-label={`Rating ${player.rating}`} className="shrink-0 font-mono-num font-bold text-heading">
                         {player.rating}
                       </span>
