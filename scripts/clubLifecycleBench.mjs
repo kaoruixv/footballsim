@@ -1,8 +1,19 @@
 // Run on each production build with BENCH_DIST pointing at its dist directory.
 // Use the same seed and compare the saved content at every action boundary.
+// Supply the baseline JSON lines via BENCH_REFERENCE for cross-build checks.
 import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
 import {preview} from 'vite'
 import {performance} from 'node:perf_hooks'
+const reference=new Map()
+if(process.env.BENCH_REFERENCE){
+  const rows=await readFile(process.env.BENCH_REFERENCE,'utf8')
+  for(const line of rows.trim().split(/\r?\n/)){
+    const {date,hash}=JSON.parse(line)
+    if(reference.has(date))assert.deepEqual(hash,reference.get(date))
+    reference.set(date,hash)
+  }
+}
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright')
 const server=await preview({build:{outDir:process.env.BENCH_DIST??'dist'},preview:{host:'127.0.0.1',port:0,strictPort:true}})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true})
@@ -110,6 +121,7 @@ try{
     await action('reopen',/^Lifecycle/,6)
     await memory('reopen')
     assert.deepEqual(errors,[])
+    if(process.env.BENCH_REFERENCE)assert.deepEqual(hash,reference.get(date),'Save mismatch for '+date)
     if(prior.has(date))assert.deepEqual(hash,prior.get(date))
     prior.set(date,hash)
     console.log(JSON.stringify({date,sample,ms,heap,hash,workerCount,cores:cores.length,unique:new Set(cores).size,slices:slices.length}))

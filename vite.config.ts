@@ -107,7 +107,7 @@ export default defineConfig(({ command }) => {
           // Keep reference records reusable when UI and engine code change.
           manualChunks(id) {
             if(id.endsWith('/nationalSelections.csv?raw'))return 'national-selections'
-            if ((id.endsWith('.csv?raw') && id.includes('/src/data/')) || /\/historical\/(playerEvidence|internationalPlayerCareers|internationalPlayerAliases|otherInternationalEvidence)\.json$/.test(id)) {
+            if ((id.endsWith('.csv?raw') && id.includes('/src/data/')) || /\/historical\/(playerEvidence|internationalPlayerCareers|internationalPlayerAliases|otherInternationalEvidence)\.json(?:\?raw)?$/.test(id)) {
               return 'national-reference'
             }
           },

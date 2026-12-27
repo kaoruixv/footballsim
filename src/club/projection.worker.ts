@@ -1,12 +1,13 @@
 import {change,resume,type Timeline} from './saves';
 import {fixtureUpdate} from './fixtureSession';
 
-type Projection={id:string}|{timeline:Timeline;action:Parameters<typeof change>[1]}|
+type Projection={forget:true}|{id:string}|{timeline:Timeline;action:Parameters<typeof change>[1]}|
   {base:Pick<Timeline,'id'|'saved'|'revision'>;action:Parameters<typeof change>[1]};
 let previous:Timeline|undefined;
 
 self.onmessage=async({data}:MessageEvent<Projection>)=>{
   try {
+    if('forget' in data){previous=undefined;return;}
     // Read directly in the worker so the UI never holds an unverified copy.
     if('id' in data){
       const timeline=await resume(data.id);

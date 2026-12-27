@@ -27,6 +27,7 @@ import {conferenceRule,refillWales,settleFeeders} from './feeders'
 import {transitionRegions} from './regionalliga'
 import {promotable} from './eligibility'
 import {openPool,poolOrder,type RatingAt} from './pools'
+import {leagueUpdate} from './leagueUpdate'
 import {competitionProgress,sameRound} from './season'
 export {competitionProgress}
 export {leaguePhases,type LeaguePhase,type LeagueGroup} from './phases'
@@ -608,7 +609,7 @@ function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
       else if(edition.competition===code&&edition.season===e.season&&f.date>=boundary&&matches.includes(key))ratingAsOf[key]=date
     }
   }
-  return {...state,editions,played:input.played,kickoffWindows,...ratingAsOf?{ratingAsOf}:{}}
+  return leagueUpdate(state,editions,{date,played:input.played,kickoffWindows,ratingAsOf})
 }
 
 // Only independent, non-final league games on a single date can share
@@ -639,9 +640,7 @@ function playCalendarDay(state:State,input:Inputs):State|undefined {
   }
   // Preserve the projection's save layout. Automatic games add no manual
   // kickoff windows, future play markers or rating settlements.
-  const {regenerations,ratingAsOf,kickoffWindows,...base}=input
-  return {...base,...regenerations?{regenerations}:{},...ratingAsOf?{ratingAsOf}:{},
-    version:state.version,editions,invalidated:state.invalidated,...kickoffWindows?{kickoffWindows}:{},ratingHistory:state.ratingHistory}
+  return leagueUpdate(state,editions,input)
 }
 
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {

@@ -1,8 +1,8 @@
 import {nationalBirth} from './nationalBirth'
 import type {HistoricalPlayer,PlayerPosition,SeniorInternationalCareer} from '../types';
 import {sheetBatches,register,requireNation} from './catalogue';
-import evidence from './historical/playerEvidence.json';
-import internationalCareers from './historical/internationalPlayerCareers.json';
+import evidence from './historical/playerEvidence.json?raw';
+import internationalCareers from './historical/internationalPlayerCareers.json?raw';
 import otherEvidence from './historical/otherInternationalEvidence.json';
 import base from './player_database.csv?raw';
 import world from './historical/worldCupSquadPlayers.csv?raw';
@@ -11,14 +11,16 @@ import extra from './historical/extraSquadPlayers.csv?raw';
 const header='id,name,nationId,position,eraStart,eraEnd,rating';
 const positions=new Set(['GK','DF','MF','FW']);
 type Evidence=[string,string|null,Record<string,PlayerPosition>,number[]];
-const observations=evidence as unknown as Record<string,Evidence>;
 type CareerEvidence = SeniorInternationalCareer & { capYears?: number[]; birthDate?: string };
 const uncapped = new Set(otherEvidence.uncapped);
 const worldCupOnly = new Set(otherEvidence.worldCupOnly);
 const recordedCaps = new Map(Object.entries(otherEvidence.recordedCaps));
-const careers: Partial<Record<string, CareerEvidence>> = internationalCareers;
 
 function* buildIndex(files:readonly [string,string,boolean][]){
+  // Keep national evidence as source text until the first roster query.
+  // The generator releases these lookup tables once the index is complete.
+  const observations:Record<string,Evidence>=JSON.parse(evidence);
+  const careers:Partial<Record<string,CareerEvidence>>=JSON.parse(internationalCareers);
   const players:HistoricalPlayer[]=[],ids=new Set<string>();
   const byNation=new Map<string,HistoricalPlayer[]>();
   for(const [file,raw,dated] of files){

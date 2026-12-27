@@ -97,7 +97,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
       let timer:number;
-      const warm=session.take(reuse);
+      const warm='id' in job?session.forRead():session.take(reuse);
       try{worker=warm??new Worker(new URL('./projection.worker.ts',import.meta.url),{type:'module'});}
       catch(error){
         if('id' in job)void resume(job.id).then(resolve,reject);
@@ -192,7 +192,11 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
         })
       }}
       loadWorkshop={show=>run(()=>shared({kind:'workshop',id:active.id,revision:active.revision}),show)}
-      back={()=>{session.take();setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0)}}
+      back={()=>{
+        if(combined)session.take();
+        else session.releaseClub();
+        setTimeline(undefined);setNationalSession(undefined);setError('');window.scrollTo(0,0);
+      }}
       fork={name=>run(()=>active.combinedStart?
         shared({kind:'fork',id:active.id,revision:active.revision,name,destination:crypto.randomUUID()}):commit(branch(active,name)))}
       act={action=>run(async()=>{

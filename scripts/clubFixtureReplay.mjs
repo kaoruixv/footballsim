@@ -22,7 +22,7 @@ try{
   const json=async path=>JSON.parse(await readFile(path,'utf8'))
   const sources=await json('src/club/openingSources.json')
   const engine=await server.ssrLoadModule('/src/engine/club/index.ts')
-  const {fixtureUpdate,applyFixtureUpdate}=await server.ssrLoadModule('/src/club/fixtureSession.ts')
+  const {fixtureUpdate,applyFixtureUpdate,FixtureSession}=await server.ssrLoadModule('/src/club/fixtureSession.ts')
   for(const start of ['2026-01-01','2026-07-01']){
     const opening=await json('src/club/opening'+start.slice(5,7)+'.json')
     assert.deepEqual(Object.keys(sources[start]).sort(),Object.keys(opening).sort())
@@ -38,6 +38,29 @@ try{
     const t=saves.create('Replay',start,packs,settings,19,saves.currentEloPolicy)
     let active=await saves.startSimulation(t,db,true)
     const state=t=>t.snapshot.simulation.state
+    // Changing a simulation level can preserve the snapshot by reference.
+    // It must still discard the previous worker. Returning to the picker
+    // can reuse a worker only for a fresh read, with no retained timeline.
+    const session=new FixtureSession()
+    const sent=[]
+    const worker={postMessage:job=>sent.push(job),terminate:()=>sent.push('closed')}
+    const previousWindow=globalThis.window
+    globalThis.window=globalThis
+    try{
+      session.keep(worker,active)
+      const level=saves.change(active,{type:'level',competition:'ENG.1',level:'background'})
+      assert.equal(level.snapshot,active.snapshot)
+      assert.equal(session.take(level),undefined)
+      session.keep(worker,active)
+      session.releaseClub()
+      assert.equal(session.forRead(),worker)
+      assert.equal(session.take(active),undefined)
+      assert.deepEqual(sent,['closed',{forget:true}])
+    }finally{
+      session.take()
+      if(previousWindow===undefined)delete globalThis.window
+      else globalThis.window=previousWindow
+    }
     const current=code=>engine.current(state(active),code)
     // Compare the live calendar with a cold worker rebuilding all editions.
     // January opens with league play, July includes an EFL draw.
@@ -51,9 +74,21 @@ try{
       const next=saves.change(t,action)
       const cold=engine.apply({...before,editions:[]},action,t.settings)
       assert.deepEqual(state(next),cold)
-      assert.equal(fixtureUpdate(t,next),undefined)
-      if(start==='2026-01-01')assert.equal(state(next).ratingHistory,before.ratingHistory)
-      else assert.notEqual(state(next).ratingHistory,before.ratingHistory)
+      const update=fixtureUpdate(t,next)
+      if(start==='2026-01-01'){
+        assert.equal(state(next).ratingHistory,before.ratingHistory)
+        assert(update)
+        assert.equal(update.changes.length,state(next).editions.filter((e,i)=>e!==before.editions[i]).length)
+        const result=applyFixtureUpdate(t,structuredClone(update))
+        assert.equal(result.date,next.date)
+        assert.deepEqual(result,next)
+        assert(JSON.stringify(state(result))===JSON.stringify(cold),'Unexpected serialized calendar order')
+        assert.equal(fixtureUpdate({...t,combinedStart:start},next),undefined)
+        assert.throws(()=>applyFixtureUpdate({...t,combinedStart:start},{...update,revision:t.revision+1}))
+      }else{
+        assert.equal(update,undefined)
+        assert.notEqual(state(next).ratingHistory,before.ratingHistory)
+      }
       saves.validate(structuredClone(saves.storageCopy(next)))
       return next
     }
@@ -66,9 +101,11 @@ try{
       const next=saves.change(active,action)
       const update=fixtureUpdate(active,next)
       assert(update,'expected an incremental league update')
-      assert.equal(update.competition,code)
-      assert.equal(update.fixtures.length,round?ready.filter(f=>f.stage===rounds[0].stage&&f.round===rounds[0].round&&f.leg===rounds[0].leg).length:1)
-      assert(update.fixtures.every(f=>f.score&&f.date>=start&&!f.historicalUnknown))
+      assert.equal(update.changes.length,1)
+      const [change]=update.changes
+      assert.equal(change.competition,code)
+      assert.equal(change.fixtures.length,round?ready.filter(f=>f.stage===rounds[0].stage&&f.round===rounds[0].round&&f.leg===rounds[0].leg).length:1)
+      assert(change.fixtures.every(f=>f.score&&f.date>=start&&!f.historicalUnknown))
       assert.equal(next.date,active.date)
       assert.equal(state(next).ratingHistory,state(active).ratingHistory)
       const result=applyFixtureUpdate(active,structuredClone(update))
