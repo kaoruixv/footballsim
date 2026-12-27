@@ -1,0 +1,1175 @@
+{
+  "anchor_elo": 0,
+  "associations": {
+    "BHR": {
+      "crest_leads": 12,
+      "fields": [
+        {
+          "competition": "bhr_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "bhr_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "bhr_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "bhr_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 24,
+      "licensed": 3,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 0
+    },
+    "IRN": {
+      "crest_leads": 16,
+      "fields": [
+        {
+          "competition": "irn_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "irn_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "irn_t3",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 28
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 28,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        },
+        {
+          "competition": "irn_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "irn_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "irn_t3",
+          "edition": "2026/27",
+          "evidence": {
+            "draw": 28
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 28,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        }
+      ],
+      "identities": 71,
+      "licensed": 6,
+      "phase": 1,
+      "r6": 3,
+      "ratings_after_starts": 0,
+      "venues": 16
+    },
+    "IRQ": {
+      "crest_leads": 20,
+      "fields": [
+        {
+          "competition": "irq_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 20
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "irq_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 20
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "irq_t3",
+          "edition": "2025/26",
+          "evidence": {
+            "draw": 20
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        },
+        {
+          "competition": "irq_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 20
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "irq_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "reported_changes": 20
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "irq_t3",
+          "edition": "2026/27",
+          "evidence": {
+            "draw": 20
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        }
+      ],
+      "identities": 63,
+      "licensed": 8,
+      "phase": 1,
+      "r6": 3,
+      "ratings_after_starts": 0,
+      "venues": 20
+    },
+    "JOR": {
+      "crest_leads": 18,
+      "fields": [
+        {
+          "competition": "jor_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 10
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 10,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "jor_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "jor_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 10
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 10,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "jor_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 26,
+      "licensed": 3,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 10
+    },
+    "KGZ": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "kgz_t1",
+          "edition": "2025",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "kgz_t2",
+          "edition": "2025",
+          "evidence": {
+            "participant": 20
+          },
+          "groups": 3,
+          "held": 0,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "kgz_t1",
+          "edition": "2026",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "kgz_t2",
+          "edition": "2026",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 39,
+      "licensed": 5,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 0
+    },
+    "KSA": {
+      "crest_leads": 76,
+      "fields": [
+        {
+          "competition": "ksa_pro",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "ksa_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "ksa_t3",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 32
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 32,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 3
+        },
+        {
+          "competition": "ksa_t4",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 40
+          },
+          "groups": 4,
+          "held": 0,
+          "listed": 40,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 4
+        },
+        {
+          "competition": "ksa_pro",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "ksa_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 18
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 18,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "ksa_t3",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 32
+          },
+          "groups": 2,
+          "held": 0,
+          "listed": 32,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 3
+        },
+        {
+          "competition": "ksa_t4",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 40
+          },
+          "groups": 4,
+          "held": 0,
+          "listed": 40,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 4
+        }
+      ],
+      "identities": 112,
+      "licensed": 18,
+      "phase": 1,
+      "r6": 18,
+      "ratings_after_starts": 5,
+      "venues": 18
+    },
+    "KUW": {
+      "crest_leads": 12,
+      "fields": [
+        {
+          "competition": "kuw_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 10
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 10,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "kuw_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 8
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 8,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "kuw_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "kuw_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 7
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 7,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 19,
+      "licensed": 5,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 10
+    },
+    "LBN": {
+      "crest_leads": 12,
+      "fields": [
+        {
+          "competition": "lbn_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 11,
+            "withdrawn": 1
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "lbn_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "lbn_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "lbn_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 27,
+      "licensed": 4,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 12
+    },
+    "OMA": {
+      "crest_leads": 13,
+      "fields": [
+        {
+          "competition": "oma_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "oma_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 8
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 8,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "oma_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "oma_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 9
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 9,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 27,
+      "licensed": 14,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 7
+    },
+    "QAT": {
+      "crest_leads": 12,
+      "fields": [
+        {
+          "competition": "qat_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "qat_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 8
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 8,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "qat_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "qat_qsl2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 11
+          },
+          "groups": 1,
+          "held": 1,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        }
+      ],
+      "identities": 23,
+      "licensed": 19,
+      "phase": 1,
+      "r6": 5,
+      "ratings_after_starts": 0,
+      "venues": 12
+    },
+    "SYR": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "syr_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "syr_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "draw": 28
+          },
+          "groups": 5,
+          "held": 0,
+          "listed": 28,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "syr_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "syr_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "draw": 40
+          },
+          "groups": 6,
+          "held": 0,
+          "listed": 40,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 56,
+      "licensed": 3,
+      "phase": 2,
+      "r6": 0,
+      "ratings_after_starts": 0,
+      "venues": 0
+    },
+    "TJK": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "tjk_t1",
+          "edition": "2025",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "tjk_t2",
+          "edition": "2025",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "tjk_t1",
+          "edition": "2026",
+          "evidence": {
+            "participant": 12
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 12,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "tjk_t2",
+          "edition": "2026",
+          "evidence": {
+            "excluded": 1,
+            "participant": 15
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 29,
+      "licensed": 3,
+      "phase": 2,
+      "r6": 2,
+      "ratings_after_starts": 0,
+      "venues": 11
+    },
+    "TKM": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "tkm_t1",
+          "edition": "2025",
+          "evidence": {
+            "participant": 8
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 8,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "tkm_t1",
+          "edition": "2026",
+          "evidence": {
+            "participant": 8
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 8,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "tkm_t2",
+          "edition": "2026",
+          "evidence": {
+            "final_round_only": 2,
+            "participant": 15,
+            "withdrawn": 1
+          },
+          "groups": 3,
+          "held": 0,
+          "listed": 21,
+          "repeated_stages": 3,
+          "role": "feeder",
+          "tier": 2
+        }
+      ],
+      "identities": 26,
+      "licensed": 8,
+      "phase": 2,
+      "r6": 3,
+      "ratings_after_starts": 0,
+      "venues": 8
+    },
+    "UAE": {
+      "crest_leads": 47,
+      "fields": [
+        {
+          "competition": "uae_t1",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "uae_t2",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 15
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 15,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "uae_t3",
+          "edition": "2025/26",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        },
+        {
+          "competition": "uae_t1",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "uae_t2",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 15
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 15,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "uae_t3",
+          "edition": "2026/27",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        }
+      ],
+      "identities": 47,
+      "licensed": 13,
+      "phase": 1,
+      "r6": 5,
+      "ratings_after_starts": 0,
+      "venues": 11
+    },
+    "UZB": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "uzb_t1",
+          "edition": "2025",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "uzb_t2",
+          "edition": "2025",
+          "evidence": {
+            "participant": 6
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 6,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "uzb_t3",
+          "edition": "2025",
+          "evidence": {
+            "participant": 30
+          },
+          "groups": 3,
+          "held": 0,
+          "listed": 30,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        },
+        {
+          "competition": "uzb_t1",
+          "edition": "2026",
+          "evidence": {
+            "participant": 16
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 16,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        },
+        {
+          "competition": "uzb_t2",
+          "edition": "2026",
+          "evidence": {
+            "expelled": 1,
+            "participant": 13
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 2
+        },
+        {
+          "competition": "uzb_t3",
+          "edition": "2026",
+          "evidence": {
+            "participant": 29
+          },
+          "groups": 3,
+          "held": 0,
+          "listed": 29,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 3
+        }
+      ],
+      "identities": 67,
+      "licensed": 19,
+      "phase": 1,
+      "r6": 4,
+      "ratings_after_starts": 0,
+      "venues": 16
+    },
+    "YEM": {
+      "crest_leads": 0,
+      "fields": [
+        {
+          "competition": "yem_t2",
+          "edition": "2025-12/2026-01",
+          "evidence": {
+            "participant": 17
+          },
+          "groups": 4,
+          "held": 3,
+          "listed": 20,
+          "repeated_stages": 0,
+          "role": "feeder",
+          "tier": 2
+        },
+        {
+          "competition": "yem_t1",
+          "edition": "2026",
+          "evidence": {
+            "participant": 14
+          },
+          "groups": 1,
+          "held": 0,
+          "listed": 14,
+          "repeated_stages": 0,
+          "role": "league",
+          "tier": 1
+        }
+      ],
+      "identities": 30,
+      "licensed": 0,
+      "phase": 2,
+      "r6": 0,
+      "ratings_after_starts": 0,
+      "venues": 0
+    }
+  },
+  "baseline": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
+  "club_crest_leads": 238,
+  "database_sha256": "5af9c9def5b5e7fe76931d6dd7f25f3f6b9064fc4a2f89813e92b95961e434d2",
+  "gaps": [
+    "Turkmen regional pools outside Lebap and Ashgabat. Only finalists known for Mary and Dashoguz.",
+    "Qatar has no verified tier-three promotion route",
+    "Domestic eligibility, venue and crest coverage incomplete",
+    "Historical editions do not certify Jan/Jul availability"
+  ],
+  "groups": 106,
+  "held": 4,
+  "identities": 686,
+  "licences": 131,
+  "listed_clubs_with_venues": 151,
+  "memberships": 1205,
+  "new_ids": 631,
+  "payload_sha256": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972",
+  "promotion_eligibility": "not certified",
+  "r6_audit": {
+    "champions": 4,
+    "memberships": 56,
+    "qualifications": 36
+  },
+  "r6_dated_rows": {
+    "2026-01-01": {
+      "champions": 3,
+      "memberships": 38,
+      "new_retroactive_rows": 0,
+      "qualifications": 19
+    },
+    "2026-07-01": {
+      "champions": 4,
+      "memberships": 38,
+      "new_retroactive_rows": 0,
+      "qualifications": 20
+    }
+  },
+  "references": 18,
+  "reused_ids": 55,
+  "tier_changes": 90
+}

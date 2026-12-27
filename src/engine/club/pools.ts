@@ -44,7 +44,7 @@ export function openPool(cal:Calendar,p:Pack,ids:string[],year:number,rule:Leagu
 }
 
 // Maximum exchanges without a survival challenge, before eligibility checks.
-export const promotionPlaces=(route:Promotion)=>route.automatic+Number(!!(route.playoff||route.ladder)&&!route.challenge&&!route.includeIncumbent)
+export const promotionPlaces=(route:Promotion)=>route.automatic+(route.parallelPlayoff?2:Number(!!(route.playoff||route.ladder)&&!route.challenge&&!route.includeIncumbent))
 
 export function poolPlaces(cal:Calendar,e:Edition,route:Promotion,fields:Map<string,string[]>){
   const eligible=e.table!.map(r=>r.club).filter(id=>

@@ -1,0 +1,92 @@
+id	code	n	stage	q
+lib	ARG	Lanús	Group stage	2025 Copa Sudamericana champions
+lib	ARG	Platense	Group stage	2025 Apertura champions
+lib	ARG	Estudiantes	Group stage	2025 Clausura champions
+lib	ARG	Independiente Rivadavia	Group stage	2025 Copa Argentina champions
+lib	ARG	Rosario Central	Group stage	2025 Liga Profesional aggregate table best team not yet qualified
+lib	ARG	Boca Juniors	Group stage	2025 Liga Profesional aggregate table 2nd best team not yet qualified
+lib	ARG	Argentinos Juniors	Second stage	2025 Liga Profesional aggregate table 3rd best team not yet qualified
+lib	BOL	Always Ready	Group stage	2025 División Profesional champions
+lib	BOL	Bolívar	Group stage	2025 División Profesional runners-up
+lib	BOL	Nacional Potosí	Second stage	2025 Copa Bolivia champions
+lib	BOL	The Strongest	First stage	2025 División Profesional best team not yet qualified
+lib	BRA	Flamengo	Group stage	2025 Copa Libertadores champions
+lib	BRA	Corinthians	Group stage	2025 Copa do Brasil champions
+lib	BRA	Palmeiras	Group stage	2025 Campeonato Brasileiro Série A runners-up
+lib	BRA	Cruzeiro	Group stage	2025 Campeonato Brasileiro Série A 3rd place
+lib	BRA	Mirassol	Group stage	2025 Campeonato Brasileiro Série A 4th place
+lib	BRA	Fluminense	Group stage	2025 Campeonato Brasileiro Série A 5th place
+lib	BRA	Botafogo	Second stage	2025 Campeonato Brasileiro Série A 6th place
+lib	BRA	Bahia	Second stage	2025 Campeonato Brasileiro Série A 7th place
+lib	CHI	Coquimbo Unido	Group stage	2025 Liga de Primera champions
+lib	CHI	Universidad Católica	Group stage	2025 Liga de Primera runners-up
+lib	CHI	O'Higgins	Second stage	2025 Liga de Primera 3rd place
+lib	CHI	Huachipato	Second stage	2025 Copa Chile champions
+lib	COL	Santa Fe	Group stage	2025 Apertura champions
+lib	COL	Junior	Group stage	2025 Finalización champions
+lib	COL	Deportes Tolima	Second stage	2025 Primera A aggregate table best team not yet qualified
+lib	COL	Independiente Medellín	Second stage	2025 Primera A aggregate table 2nd best team not yet qualified
+lib	ECU	Independiente del Valle	Group stage	2025 Serie A champions
+lib	ECU	LDU Quito	Group stage	2025 Serie A runners-up
+lib	ECU	Barcelona	Second stage	2025 Serie A best team not yet qualified
+lib	ECU	Universidad Católica	First stage	2025 Copa Ecuador champions
+lib	PAR	Cerro Porteño	Group stage	2025 Copa de Primera (Apertura or Clausura) champions with better record in aggregate table
+lib	PAR	Libertad	Group stage	2025 Copa de Primera tournament (Apertura or Clausura) champions with worse record in aggregate table
+lib	PAR	Guaraní	Second stage	2025 Copa de Primera aggregate table best team not yet qualified
+lib	PAR	2 de Mayo	First stage	2025 Copa Paraguay runners-up
+lib	PER	Universitario	Group stage	2025 Liga 1 champions
+lib	PER	Cusco	Group stage	2025 Liga 1 runners-up
+lib	PER	Sporting Cristal	Second stage	2025 Liga 1 3rd place
+lib	PER	Alianza Lima	First stage	2025 Liga 1 4th place
+lib	URU	Nacional	Group stage	2025 Liga AUF Uruguaya champions
+lib	URU	Peñarol	Group stage	2025 Liga AUF Uruguaya runners-up
+lib	URU	Liverpool	Second stage	2025 Liga AUF Uruguaya aggregate table best team not yet qualified
+lib	URU	Juventud	First stage	2025 Liga AUF Uruguaya aggregate table 2nd best team not yet qualified
+lib	VEN	Universidad Central	Group stage	2025 Liga FUTVE champions
+lib	VEN	Deportivo La Guaira	Group stage	2025 Liga FUTVE aggregate table 1st place
+lib	VEN	Carabobo	Second stage	2025 Liga FUTVE runners-up
+lib	VEN	Deportivo Táchira	First stage	2025 Liga FUTVE aggregate table best team not yet qualified
+sud	ARG	River Plate	Group stage	2025 Liga Profesional aggregate table best team not qualified for 2026 Copa Libertadores
+sud	ARG	Racing	Group stage	2025 Liga Profesional aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	ARG	Deportivo Riestra	Group stage	2025 Liga Profesional aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	ARG	San Lorenzo	Group stage	2025 Liga Profesional aggregate table 4th best team not qualified for 2026 Copa Libertadores
+sud	ARG	Tigre	Group stage	2025 Liga Profesional aggregate table 5th best team not qualified for 2026 Copa Libertadores
+sud	ARG	Barracas Central	Group stage	2025 Liga Profesional aggregate table 6th best team not qualified for 2026 Copa Libertadores
+sud	BOL	San Antonio Bulo Bulo	First stage	2025 División Profesional best team not qualified for 2026 Copa Libertadores
+sud	BOL	Blooming	First stage	2025 División Profesional 2nd best team not qualified for 2026 Copa Libertadores
+sud	BOL	Independiente Petrolero	First stage	2025 División Profesional 3rd best team not qualified for 2026 Copa Libertadores
+sud	BOL	Guabirá	First stage	2025 División Profesional 4th best team not qualified for 2026 Copa Libertadores
+sud	BRA	São Paulo	Group stage	2025 Campeonato Brasileiro Série A best team not qualified for 2026 Copa Libertadores
+sud	BRA	Grêmio	Group stage	2025 Campeonato Brasileiro Série A 2nd best team not qualified for 2026 Copa Libertadores
+sud	BRA	Red Bull Bragantino	Group stage	2025 Campeonato Brasileiro Série A 3rd best team not qualified for 2026 Copa Libertadores
+sud	BRA	Atlético Mineiro	Group stage	2025 Campeonato Brasileiro Série A 4th best team not qualified for 2026 Copa Libertadores
+sud	BRA	Santos	Group stage	2025 Campeonato Brasileiro Série A 5th best team not qualified for 2026 Copa Libertadores
+sud	BRA	Vasco da Gama	Group stage	2025 Campeonato Brasileiro Série A 6th best team not qualified for 2026 Copa Libertadores
+sud	CHI	Universidad de Chile	First stage	2025 Liga de Primera best team not qualified for 2026 Copa Libertadores
+sud	CHI	Audax Italiano	First stage	2025 Liga de Primera 2nd best team not qualified for 2026 Copa Libertadores
+sud	CHI	Palestino	First stage	2025 Liga de Primera 3rd best team not qualified for 2026 Copa Libertadores
+sud	CHI	Cobresal	First stage	2025 Liga de Primera 4th best team not qualified for 2026 Copa Libertadores
+sud	COL	Atlético Nacional	First stage	2025 Copa Colombia champions
+sud	COL	América de Cali	First stage	2025 Primera A aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	COL	Atlético Bucaramanga	First stage	2025 Primera A aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	COL	Millonarios	First stage	2025 Primera A aggregate table 4th best team not qualified for 2026 Copa Libertadores
+sud	ECU	Orense	First stage	2025 Serie A best team not qualified for 2026 Copa Libertadores
+sud	ECU	Libertad	First stage	2025 Serie A 2nd best team not qualified for 2026 Copa Libertadores
+sud	ECU	Macará	First stage	2025 Serie A second hexagonal winners
+sud	ECU	Deportivo Cuenca	First stage	2025 Serie A second hexagonal runners-up
+sud	PAR	Sportivo Trinidense	First stage	2025 Copa de Primera aggregate table best team not qualified for 2026 Copa Libertadores
+sud	PAR	Nacional	First stage	2025 Copa de Primera aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	PAR	Recoleta	First stage	2025 Copa de Primera aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	PAR	Olimpia	First stage	2025 Copa de Primera aggregate table 4th best team not qualified for 2026 Copa Libertadores
+sud	PER	Alianza Atlético	First stage	2025 Liga 1 aggregate table best team not qualified for 2026 Copa Libertadores
+sud	PER	Melgar	First stage	2025 Liga 1 aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	PER	Deportivo Garcilaso	First stage	2025 Liga 1 aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	PER	Cienciano	First stage	2025 Liga 1 aggregate table 4th best team not qualified for 2026 Copa Libertadores
+sud	URU	Defensor Sporting	First stage	2025 Liga AUF Uruguaya aggregate table best team not qualified for 2026 Copa Libertadores
+sud	URU	Boston River	First stage	2025 Liga AUF Uruguaya aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	URU	Racing	First stage	2025 Liga AUF Uruguaya aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	URU	Montevideo City Torque	First stage	2025 Liga AUF Uruguaya aggregate table 4th best team not qualified for 2026 Copa Libertadores
+sud	VEN	Academia Puerto Cabello	First stage	2025 Clausura runners-up
+sud	VEN	Monagas	First stage	2025 Liga FUTVE aggregate table 2nd best team not qualified for 2026 Copa Libertadores
+sud	VEN	Caracas	First stage	2025 Liga FUTVE aggregate table 3rd best team not qualified for 2026 Copa Libertadores
+sud	VEN	Metropolitanos	First stage	2025 Liga FUTVE aggregate table 4th best team not qualified for 2026 Copa Libertadores

@@ -1,3 +1,4 @@
+import {continental,cups} from '../engine/club/global/catalogue'
 import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {ROW_STYLE} from '../components/GroupStandingsCard'
@@ -145,10 +146,10 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
         {Array.from(new Set(packs.map(p=>p.competition.split('.')[0]))).map(association=><optgroup key={association} label={association}>{packs.filter(p=>p.competition.startsWith(association+'.')).map(p=><option key={p.competition} value={p.competition}>{p.competition} · {p.title}</option>)}</optgroup>)}
       </select>
       </div>
-      {code.startsWith('UEFA.')&&<nav aria-label="Linked UEFA competitions" className="flex flex-wrap gap-1">
-        {packs.filter(p=>p.competition.startsWith('UEFA.')).map(p=><button key={p.competition} className="fm-btn"
+      {(code.startsWith('UEFA.')||continental(code))&&<nav aria-label={continental(code)?'Linked continental competitions':'Linked UEFA competitions'} className="flex flex-wrap gap-1">
+        {packs.filter(p=>p.competition.split('.')[0]===code.split('.')[0]).map(p=><button key={p.competition} className="fm-btn"
           title={p.title} aria-pressed={code===p.competition} onClick={()=>navigate(tab,p.competition)}>
-          <CompetitionLogo code={p.competition} size={20}/>{competitionLabel(p.competition)}
+          <CompetitionLogo code={p.competition} size={20}/>{continental(p.competition)?cups[p.competition][0]:competitionLabel(p.competition)}
         </button>)}
       </nav>}
       {level==='database-only'?<span className="text-sm">Database only</span>:<DetailLevel entry={pack} value={level} change={level=>act({type:'level',level,competition:code})}/>}
@@ -160,13 +161,15 @@ function CompetitionWorkspace({modes,national,timelineId,timeline:t,openNational
     <section className="fm-panel" key={code}>
       <div className="cup-header club-cup-header flex flex-wrap items-center justify-between gap-3 px-4">
         <div><h2 className="flex items-center gap-2 font-bold text-heading"><CompetitionLogo code={pack.competition} size={32}/>{pack.title} · {current.season}</h2>
-          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
+          <p className="mt-1 text-xs text-muted">{Object.keys(current.clubs).length} clubs · {results} results · {current.globalQualification?'Qualification ledger':continental(current.competition)?current.deferred?'Awaiting qualification':current.complete?'Complete':'Continental competition':current.season===pack.season?(pack.status==='retrospective_membership_only'&&current.fixtures.some(f=>f.score&&(f.source==='simulated'||f.source==='edited'))?'Simulated results · historical coverage: membership only':coverage(pack)):'Simulated season'}</p>
         </div>
         {nextFixture&&tab!=='Matches'&&<div className="flex min-w-0 flex-wrap gap-2"><button className="fm-btn" onClick={()=>navigate('Matches',code,nextFixture)}>Next fixture · {nextFixture.date} →</button>{nextRound&&<button className="fm-btn fm-btn-primary" onClick={()=>act({type:'simulateRound',competition:code,season:current.season,group:nextRound})}>Play next round</button>}</div>}
       </div>
       <nav className="club-view-tabs" aria-label="Competition views">
         {tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>navigate(name)}>{name}</button>)}
       </nav>
+      {!current.table&&current.season===pack.season&&[...new Set(pack.deductions?.map(d=>d.club))].map(id=>
+        <p className="px-4 pt-2 text-xs text-amber-ink" key={id}>{pack.clubs[id].name} · {pack.deductions!.filter(d=>d.club===id).reduce((n,d)=>n+d.delta,0)} points for {pack.season}</p>)}
       {current.warnings?.filter(w=>!/Elo|Unrated clubs use separate estimates/i.test(w)).map(w=><p className="px-4 pt-2 text-xs text-amber-ink" key={w}>{w}</p>)}
       {current.globalQualification&&(tab==='Overview'||tab==='Table')&&<section className="p-4 border-b border-line">
         <h3 className="font-bold">Qualification</h3>
@@ -274,7 +277,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
           return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
-          <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
+          <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-emerald-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <ClubLink club={e.clubs[row.club]}/>
             </span>
@@ -284,7 +287,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
             {list?.map(m=><span key={m.kind} className={'club-mark '+m.kind+(m.provisional?' provisional':'')}>{m.label}{m.provisional?'*':''}</span>)}
           </span></td>
           {[row.played,row.won,row.drawn,row.lost,row.gf,row.ga,row.gd].map((n,j)=><td key={j}>{n}</td>)}
-          <td className="font-bold text-accent-ink">{row.points}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
+          <td className="font-bold text-accent-ink">{row.points}{!!row.adjustment&&<small className="ml-1 text-muted" title="Points adjustment">({row.adjustment>0?'+':''}{row.adjustment})</small>}</td><td><span className="club-form" aria-label={'Recent form: '+(form.get(row.club)?.map(r=>r.result).join(' ')||'unavailable')}>{Array.from({length:5-(form.get(row.club)?.length??0)},(_,i)=><span className="unknown" key={'unknown'+i} title="No recorded result">–</span>)}{form.get(row.club)?.map(r=><span className={r.result} key={r.match.id} title={(r.match.date??'Date unknown')+' · '+(e.clubs[r.opponent]?.name??r.opponent)+' · '+(r.match.home===row.club?r.match.score?.hg+'–'+r.match.score?.ag:r.match.score?.ag+'–'+r.match.score?.hg)}>{r.result}</span>)}</span></td>
         </tr>})}</tbody>
       </table></div>
     </div>:!!Object.keys(e.clubs).length&&!e.fixtures.some(knockout)&&!pack?.ties?.length && <p className="p-4">No league table is available for this edition. See Clubs for the recorded participants.</p>}

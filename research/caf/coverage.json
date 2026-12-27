@@ -1,0 +1,584 @@
+{
+  "base": "7d6f040e7082b99aa8d408fa73085753cd652aa0",
+  "sha256": "b832e6f6b717a3e74392e1f32700893211aa0573255a1699138fcf5b61565be3",
+  "identities": {
+    "reuse": 69,
+    "insert": 1113,
+    "stage": 3
+  },
+  "domestic_rows": 1082,
+  "continental_rows": {
+    "CL": 62,
+    "CC": 58,
+    "cl27": 61,
+    "cc27": 56
+  },
+  "extra_regional_clubs": 109,
+  "caf_ranking_2025": 68,
+  "stadiums": 172,
+  "crest_pages": 255,
+  "unresolved": {
+    "RSA": "Siwelele, Leicesterford City and Lerumo Lions acquired licences from SuperSport United, JDR Stars and Pretoria Callies respectively. Do not merge the predecessor histories. Ditlou assigned only to Limpopo. North West Lerumo and KZN Ditlou require review.",
+    "COD": "Only interim Centre-Sud B, East, East B and West A tables. Other pools and final determinations unavailable. Repeated The Eagles and possible Brésil withdrawal held. No automatic allocation.",
+    "SDN": "December 2026 penultimate qualifying draw only, four groups of seven. Earlier regional rounds, final promotion decisions and domestic cup status unresolved. No 2026 start eligibility inferred."
+  },
+  "pools": {
+    "EGY1:-": {
+      "listed": 21,
+      "reported": 21
+    },
+    "EGY2:-": {
+      "listed": 18,
+      "reported": 18
+    },
+    "ALG1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG2:CE": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG2:CW": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG3:E": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG3:CE": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG3:CW": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG3:W": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ALG3:SE": {
+      "listed": 16,
+      "reported": 15,
+      "held": 1
+    },
+    "ALG3:SW-A": {
+      "listed": 8,
+      "reported": 8
+    },
+    "ALG3:SW-B": {
+      "listed": 8,
+      "reported": 8
+    },
+    "MAR1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "MAR2:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "TUN1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "TUN2:A": {
+      "listed": 14,
+      "reported": 14
+    },
+    "TUN2:B": {
+      "listed": 14,
+      "reported": 14
+    },
+    "RSA1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "RSA2:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "RSA3:EC-coast": {
+      "listed": 10,
+      "reported": 10
+    },
+    "RSA3:EC-inland": {
+      "listed": 10,
+      "reported": 10
+    },
+    "RSA3:FS": {
+      "listed": 18,
+      "reported": 17,
+      "held": 1
+    },
+    "RSA3:GP": {
+      "listed": 18,
+      "reported": 18
+    },
+    "RSA3:KZN-A": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:KZN-B": {
+      "listed": 12,
+      "reported": 11,
+      "held": 1
+    },
+    "RSA3:LP-A": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:LP-B": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:MP-A": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:MP-B": {
+      "listed": 10,
+      "reported": 10
+    },
+    "RSA3:NW-A": {
+      "listed": 12,
+      "reported": 11,
+      "held": 1
+    },
+    "RSA3:NW-B": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:NC-A": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:NC-B": {
+      "listed": 12,
+      "reported": 12
+    },
+    "RSA3:WC-A": {
+      "listed": 13,
+      "reported": 13
+    },
+    "RSA3:WC-B": {
+      "listed": 12,
+      "reported": 12
+    },
+    "NGA1:-": {
+      "listed": 20,
+      "reported": 20
+    },
+    "NGA2:A": {
+      "listed": 10,
+      "reported": 9,
+      "held": 1
+    },
+    "NGA2:B": {
+      "listed": 10,
+      "reported": 10
+    },
+    "NGA2:C": {
+      "listed": 8,
+      "reported": 8
+    },
+    "NGA2:D": {
+      "listed": 8,
+      "reported": 7,
+      "held": 1
+    },
+    "GHA1:-": {
+      "listed": 18,
+      "reported": 18
+    },
+    "GHA2:1A": {
+      "listed": 8,
+      "reported": 8
+    },
+    "GHA2:1B": {
+      "listed": 8,
+      "reported": 8
+    },
+    "GHA2:2": {
+      "listed": 16,
+      "reported": 16
+    },
+    "GHA2:3": {
+      "listed": 16,
+      "reported": 16
+    },
+    "COD1:1": {
+      "listed": 16,
+      "reported": 16
+    },
+    "COD1:2": {
+      "listed": 15,
+      "reported": 13,
+      "held": 2
+    },
+    "COD2:CS-B": {
+      "listed": 16,
+      "provisional": 16
+    },
+    "COD2:E": {
+      "listed": 16,
+      "provisional": 16
+    },
+    "COD2:E-B": {
+      "listed": 9,
+      "provisional": 8,
+      "held": 1
+    },
+    "COD2:W-A": {
+      "listed": 15,
+      "provisional": 13,
+      "held": 2
+    },
+    "TAN1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "TAN2:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ANG1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "ANG2:A": {
+      "listed": 9,
+      "reported": 9
+    },
+    "ANG2:B": {
+      "listed": 9,
+      "reported": 9
+    },
+    "SDN1:E": {
+      "listed": 6,
+      "reported": 6
+    },
+    "SDN1:Nile": {
+      "listed": 6,
+      "reported": 6
+    },
+    "SDN1:N": {
+      "listed": 6,
+      "reported": 6
+    },
+    "SDN1:W": {
+      "listed": 6,
+      "reported": 6
+    },
+    "SDN1:Elite": {
+      "listed": 8,
+      "reported": 8
+    },
+    "ZAM1:-": {
+      "listed": 18,
+      "reported": 18
+    },
+    "ZAM2:-": {
+      "listed": 18,
+      "reported": 17,
+      "held": 1
+    },
+    "SEN1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "SEN2:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "CIV1:-": {
+      "listed": 16,
+      "reported": 16
+    },
+    "CIV2:A": {
+      "listed": 14,
+      "reported": 14
+    },
+    "CIV2:B": {
+      "listed": 14,
+      "reported": 14
+    },
+    "EGY3:1A": {
+      "listed": 14,
+      "reported": 14
+    },
+    "EGY3:1B": {
+      "listed": 14,
+      "reported": 14
+    },
+    "EGY3:2A": {
+      "listed": 15,
+      "reported": 15
+    },
+    "EGY3:2B": {
+      "listed": 14,
+      "reported": 14
+    },
+    "EGY3:3A": {
+      "listed": 14,
+      "reported": 14
+    },
+    "EGY3:3B": {
+      "listed": 14,
+      "reported": 14
+    },
+    "MAR3:-": {
+      "listed": 16,
+      "provisional": 16
+    },
+    "TUN3:1": {
+      "listed": 14,
+      "reported": 14
+    },
+    "TUN3:2": {
+      "listed": 14,
+      "reported": 14
+    },
+    "TUN3:3": {
+      "listed": 14,
+      "reported": 14
+    },
+    "TUN3:4": {
+      "listed": 14,
+      "reported": 14
+    },
+    "SDN2:1": {
+      "listed": 7,
+      "scheduled": 7
+    },
+    "SDN2:2": {
+      "listed": 7,
+      "scheduled": 7
+    },
+    "SDN2:3": {
+      "listed": 7,
+      "scheduled": 7
+    },
+    "SDN2:4": {
+      "listed": 7,
+      "scheduled": 7
+    }
+  },
+  "held": [
+    {
+      "association": "ALG",
+      "tier": 3,
+      "group": "SE",
+      "name": "US Souf",
+      "reason": "withdraw",
+      "source": "ALG",
+      "row": 2892
+    },
+    {
+      "association": "RSA",
+      "tier": 3,
+      "group": "FS",
+      "name": "Mathathai",
+      "reason": "withdrew",
+      "source": "RSA",
+      "row": 245
+    },
+    {
+      "association": "RSA",
+      "tier": 3,
+      "group": "KZN-B",
+      "name": "Ditlou",
+      "reason": "same name across pools",
+      "source": "RSA",
+      "row": 300
+    },
+    {
+      "association": "RSA",
+      "tier": 3,
+      "group": "NW-A",
+      "name": "Lerumo Lions",
+      "reason": "same name across pools",
+      "source": "RSA",
+      "row": 393
+    },
+    {
+      "association": "NGA",
+      "tier": 2,
+      "group": "A",
+      "name": "Dakkada FC (Uyo)",
+      "reason": "withdrew",
+      "source": "NGA",
+      "row": 674
+    },
+    {
+      "association": "NGA",
+      "tier": 2,
+      "group": "D",
+      "name": "Sporting Supreme FC (Abuja)",
+      "reason": "expelled",
+      "source": "NGA",
+      "row": 711
+    },
+    {
+      "association": "COD",
+      "tier": 1,
+      "group": "2",
+      "name": "FC MK Etanchéité (Kinshasa)",
+      "reason": "excluded",
+      "source": "COD",
+      "row": 489
+    },
+    {
+      "association": "COD",
+      "tier": 1,
+      "group": "2",
+      "name": "AS Martin Pêcheur (Isiro)",
+      "reason": "excluded",
+      "source": "COD",
+      "row": 490
+    },
+    {
+      "association": "COD",
+      "tier": 2,
+      "group": "E-B",
+      "name": "Brésil AC",
+      "reason": "possible withdrawal",
+      "source": "COD",
+      "row": 1060
+    },
+    {
+      "association": "COD",
+      "tier": 2,
+      "group": "W-A",
+      "name": "The Eagles",
+      "reason": "ambiguous",
+      "source": "COD",
+      "row": 1102
+    },
+    {
+      "association": "COD",
+      "tier": 2,
+      "group": "W-A",
+      "name": "The Eagles",
+      "reason": "ambiguous",
+      "source": "COD",
+      "row": 1107
+    },
+    {
+      "association": "ZAM",
+      "tier": 2,
+      "group": "-",
+      "name": "Mpulungu Harbour",
+      "reason": "excluded",
+      "source": "ZAM",
+      "row": 885
+    }
+  ],
+  "club_counts": {
+    "EGY": {
+      "unique": 124,
+      "by_tier": {
+        "1": 21,
+        "2": 18,
+        "3": 85
+      }
+    },
+    "ALG": {
+      "unique": 143,
+      "by_tier": {
+        "1": 16,
+        "2": 32,
+        "3": 95
+      }
+    },
+    "MAR": {
+      "unique": 48,
+      "by_tier": {
+        "1": 16,
+        "2": 16,
+        "3": 16
+      }
+    },
+    "TUN": {
+      "unique": 100,
+      "by_tier": {
+        "1": 16,
+        "2": 28,
+        "3": 56
+      }
+    },
+    "RSA": {
+      "unique": 228,
+      "by_tier": {
+        "1": 16,
+        "2": 16,
+        "3": 196
+      }
+    },
+    "NGA": {
+      "unique": 54,
+      "by_tier": {
+        "1": 20,
+        "2": 34
+      }
+    },
+    "GHA": {
+      "unique": 66,
+      "by_tier": {
+        "1": 18,
+        "2": 48
+      }
+    },
+    "COD": {
+      "unique": 82,
+      "by_tier": {
+        "1": 29,
+        "2": 53
+      }
+    },
+    "TAN": {
+      "unique": 32,
+      "by_tier": {
+        "1": 16,
+        "2": 16
+      }
+    },
+    "ANG": {
+      "unique": 34,
+      "by_tier": {
+        "1": 16,
+        "2": 18
+      }
+    },
+    "SDN": {
+      "unique": 54,
+      "by_tier": {
+        "1": 32,
+        "2": 28
+      }
+    },
+    "ZAM": {
+      "unique": 35,
+      "by_tier": {
+        "1": 18,
+        "2": 17
+      }
+    },
+    "SEN": {
+      "unique": 32,
+      "by_tier": {
+        "1": 16,
+        "2": 16
+      }
+    },
+    "CIV": {
+      "unique": 44,
+      "by_tier": {
+        "1": 16,
+        "2": 28
+      }
+    }
+  }
+}

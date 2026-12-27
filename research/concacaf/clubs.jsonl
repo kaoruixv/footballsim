@@ -1,0 +1,1101 @@
+{"club_id": "6b8ef80697c0e2ac1282", "association_code": "BLZ", "canonical_name": "Verdes", "seed_id": "gc_01238c6e-7f28-5a61-b381-553a31b96e6d", "source": 40}
+{"club_id": "d80879b07034801b18f3", "association_code": "CAN", "canonical_name": "A.S. Blainville", "seed_id": "gc_59fbfc39-3878-5b54-a4f7-761fbfd50ed3", "source": 35}
+{"club_id": "b6122f0137e71b3f6d43", "association_code": "CAN", "canonical_name": "AS Brossard", "seed_id": "gc_7ddd0a79-d3f5-5de2-9db3-bdde7d53f88e", "source": 35}
+{"club_id": "537f7577e0254598c100", "association_code": "CAN", "canonical_name": "AS Chaudière-Ouest", "seed_id": "gc_8ef6e407-3100-5348-b5fe-e3f25c59469c", "source": 35}
+{"club_id": "a6c3e8ce902db0e3e353", "association_code": "CAN", "canonical_name": "AS Gatineau", "seed_id": "gc_97d8dd16-8f7f-5395-9d65-fea72721c596", "source": 35}
+{"club_id": "d50eb0a4206941cc1f02", "association_code": "CAN", "canonical_name": "AS Laval", "seed_id": "gc_a4cfab68-c7da-561b-b7d6-be662d885fd2", "source": 35}
+{"club_id": "077af94c73662cbd6bc7", "association_code": "CAN", "canonical_name": "AS Montis", "seed_id": "gc_985ebb4c-e6d8-5e32-8b82-5ab148141e66", "source": 35}
+{"club_id": "2ff61d7c9c7f78ca1287", "association_code": "CAN", "canonical_name": "AS Saint-Lambert", "seed_id": "gc_4269d809-6bf7-515b-af78-5252ae671cef", "source": 35}
+{"club_id": "b4195d0d1187e539f058", "association_code": "CAN", "canonical_name": "AS St-Léonard", "seed_id": "gc_0a346f87-5c56-539f-9ecd-458a0d6bb84c", "source": 35}
+{"club_id": "c24b91563ac3d6d92adc", "association_code": "CAN", "canonical_name": "Altitude FC", "seed_id": "gc_6ff0f25a-bf7c-5110-b748-62a189204d37", "source": 29}
+{"club_id": "e242437062255090fa9f", "association_code": "CAN", "canonical_name": "Atlético Ottawa", "seed_id": "gc_812a23e3-b412-5aff-b5fe-f7159c7ad4ed", "source": "R6"}
+{"club_id": "fd16222ae09aa13d874e", "association_code": "CAN", "canonical_name": "Bonivital Flames", "seed_id": "gc_a56818ff-375c-5db2-b90a-a7a7c0f5230f", "source": 50}
+{"club_id": "be4d50edbdd83770ae70", "association_code": "CAN", "canonical_name": "Burlington SC", "seed_id": "gc_6be3332b-422e-5f35-953e-77e2e95e3f3c", "source": 15}
+{"club_id": "dcd66b05f048850c10ab", "association_code": "CAN", "canonical_name": "Burlington SC B", "seed_id": "gc_2f2c704d-050f-5b4f-8822-3b29b28b713c", "source": 15}
+{"club_id": "12a16ee14149a0c56ba2", "association_code": "CAN", "canonical_name": "Burnaby FC", "seed_id": "gc_03947479-674e-53d8-9cb6-22c3584c3f4d", "source": 29}
+{"club_id": "28b26d370a726bbe0f5e", "association_code": "CAN", "canonical_name": "CF L'International de Québec", "seed_id": "gc_c85d46ce-c5d4-5964-b747-b92944df3663", "source": 35}
+{"club_id": "c86fd0fd96b9813f35a2", "association_code": "CAN", "canonical_name": "CF Montréal", "seed_id": "gc_b5ad0863-cc46-5d03-84d9-231be71fdfd6", "source": "R6"}
+{"club_id": "bd0ef984df8d0ae470d4", "association_code": "CAN", "canonical_name": "CS Blizz'Or", "seed_id": "gc_7cf7503c-1fb2-5f67-8b11-f74dc12c0ebb", "source": 35}
+{"club_id": "551c2d9956fd056cf940", "association_code": "CAN", "canonical_name": "CS Boréal d'Alma", "seed_id": "gc_f25acb7f-0651-54f9-a64c-94339dae2c52", "source": 35}
+{"club_id": "3fc4693df730e767317d", "association_code": "CAN", "canonical_name": "CS Boucherville", "seed_id": "gc_e4ae5312-1e33-5a0a-a319-dda8a5a58f09", "source": 35}
+{"club_id": "cc21adeeaa965f54035f", "association_code": "CAN", "canonical_name": "CS Fury de Rimouski", "seed_id": "gc_53ce3e49-a1fb-5ec6-b81d-0da4357d8115", "source": 35}
+{"club_id": "ccd4383ac97fd3d5ec1a", "association_code": "CAN", "canonical_name": "CS Haute-Saint-Charles", "seed_id": "gc_e8769b81-f9b9-5e8c-8ae8-2788edb3c99c", "source": 35}
+{"club_id": "8dfff94700b31003dba7", "association_code": "CAN", "canonical_name": "CS LaSalle", "seed_id": "gc_0d9e7c28-120a-57cd-872c-bd657255c55f", "source": 35}
+{"club_id": "3c39deefdae99acb7294", "association_code": "CAN", "canonical_name": "CS Les Ambassadeurs de Saint-Jérôme", "seed_id": "gc_70505d60-4b77-5f69-b56a-3f0beb72e972", "source": 35}
+{"club_id": "44d9a547f989b56aead1", "association_code": "CAN", "canonical_name": "CS Longueuil", "seed_id": "gc_d6ce85d2-9164-56a6-829d-0324172e2f95", "source": 35}
+{"club_id": "a9ffbcd31da86d2a9b68", "association_code": "CAN", "canonical_name": "CS Lévis-Est", "seed_id": "gc_e1911ba2-b893-554e-b544-d1caf5c06b8f", "source": 35}
+{"club_id": "49fb352a8aa852cf53c9", "association_code": "CAN", "canonical_name": "CS Mistral de Sherbrooke", "seed_id": "gc_8ae7ad5d-406d-5ef6-b267-b0669bda1ff0", "source": 35}
+{"club_id": "14b9c03612463d9b348e", "association_code": "CAN", "canonical_name": "CS Mondial de Rivière-du-Loup", "seed_id": "gc_305fa5c5-dd5a-5a06-89dc-1b8c8f887d60", "source": 35}
+{"club_id": "7d08130ecbf75e794070", "association_code": "CAN", "canonical_name": "CS Mont-Royal Outremont", "seed_id": "gc_47e6b167-215b-5386-bc53-1a4e31b206a9", "source": 35}
+{"club_id": "14a2a581fd2a46db988d", "association_code": "CAN", "canonical_name": "CS Montréal Centre", "seed_id": "gc_60cc5ab8-8321-59c2-90ab-a7124804634c", "source": 35}
+{"club_id": "162cba09afc16ed5050a", "association_code": "CAN", "canonical_name": "CS Optimum de Victoriaville", "seed_id": "gc_1af5897f-5a97-5315-a5b6-31f7a2fd768b", "source": 35}
+{"club_id": "5b0c54c2fff81a7aecfa", "association_code": "CAN", "canonical_name": "CS Phénix des Rivières", "seed_id": "gc_1ac8ef8b-d3d5-55c6-913a-c8e706faeaac", "source": 35}
+{"club_id": "aa87610135e0254608b9", "association_code": "CAN", "canonical_name": "CS Rivière-des-Prairies", "seed_id": "gc_3ab460a7-5fcd-50cb-84c3-50cea2a2269d", "source": 35}
+{"club_id": "3389a0bd3edf507adc89", "association_code": "CAN", "canonical_name": "CS Roussilion", "seed_id": "gc_eec9e845-a63c-50a8-bacd-b3f793dd6e42", "source": 35}
+{"club_id": "815e96a14ecb5b7a44c6", "association_code": "CAN", "canonical_name": "CS Saint-Laurent", "seed_id": "gc_c8cdfc10-36c2-57d0-91c1-dcf281121f50", "source": 35}
+{"club_id": "0df9cee473d2e737e111", "association_code": "CAN", "canonical_name": "CS Saint-Lazare/Hudson", "seed_id": "gc_6736e90f-5770-55b9-9379-01354d5117bd", "source": 35}
+{"club_id": "72a517311f744b77bc4c", "association_code": "CAN", "canonical_name": "CS St-Hubert", "seed_id": "gc_f62bbaac-f7fd-501b-950e-a3358206007d", "source": 35}
+{"club_id": "dbfb4ec3cda9b740d6c8", "association_code": "CAN", "canonical_name": "CS Titans", "seed_id": "gc_794d66bb-4571-5439-bf72-4e97a79d703b", "source": 35}
+{"club_id": "1c67e946d09bb2365c5a", "association_code": "CAN", "canonical_name": "CS Trident", "seed_id": "gc_d32a7338-562f-5d2b-a5a3-d1a6e93c17dd", "source": 35}
+{"club_id": "5a53d1a565f6b36a317c", "association_code": "CAN", "canonical_name": "CS Trois-Rivières", "seed_id": "gc_67a00c88-5243-5d16-807d-c8368152ff13", "source": 35}
+{"club_id": "69b96f9492417aaf2914", "association_code": "CAN", "canonical_name": "CS Union Lanaudière Sud", "seed_id": "gc_9964399d-7c50-5da0-96f4-243333d399b0", "source": 35}
+{"club_id": "c0ae9a8230c275e9e706", "association_code": "CAN", "canonical_name": "CS Venturi de Saguenay", "seed_id": "gc_04a36ec3-4109-5f13-90e7-f60c9c1afcf6", "source": 35}
+{"club_id": "262750f8fb0774cb4fb6", "association_code": "CAN", "canonical_name": "CS les Cosmos de Granby", "seed_id": "gc_7e7dd51c-f1ab-5663-a7f5-79b581d5b007", "source": 35}
+{"club_id": "eccdf5daac5014671657", "association_code": "CAN", "canonical_name": "Calgary Blizzard SC", "seed_id": "gc_1e65ce01-66b6-586d-a44e-ecd9925183bb", "source": 16}
+{"club_id": "1a87d93d647f1cbc4a85", "association_code": "CAN", "canonical_name": "Calgary Foothills FC", "seed_id": "gc_e3ef05dc-944c-5d44-8642-999f09ec8529", "source": 16}
+{"club_id": "36bdd10a2859e519bd87", "association_code": "CAN", "canonical_name": "Calgary Rangers SC", "seed_id": "gc_d43710ed-b734-5007-8db5-6c6257db861a", "source": 16}
+{"club_id": "90a751e3cb985ed11ada", "association_code": "CAN", "canonical_name": "Calgary Villains FC", "seed_id": "gc_49300e40-076e-5364-833f-5ef40c478a4b", "source": 16}
+{"club_id": "6fe8907e0a13cec0e806", "association_code": "CAN", "canonical_name": "Callies United", "seed_id": "gc_c51967ac-fb27-5566-9539-aa8ee1fa51f4", "source": 16}
+{"club_id": "b3465950c15a188be333", "association_code": "CAN", "canonical_name": "Cambridge United", "seed_id": "gc_cc591576-d72b-543e-9fdb-3daa8361e346", "source": 15}
+{"club_id": "9051e39d60bf602866a5", "association_code": "CAN", "canonical_name": "Cambridge United B", "seed_id": "gc_50a0ece1-6066-57ff-af38-887347653e59", "source": 15}
+{"club_id": "e5ec3394c2ecf1db20c7", "association_code": "CAN", "canonical_name": "Cavalry FC", "seed_id": "gc_775a33c5-8ece-536c-aa3c-73f534615d55", "source": "R6"}
+{"club_id": "5d68b4a8026ff8845932", "association_code": "CAN", "canonical_name": "Cavalry FC II", "seed_id": "gc_484f2a24-66bd-5477-b153-b55102c79491", "source": 16}
+{"club_id": "d608128d141c1ac9f307", "association_code": "CAN", "canonical_name": "Celtix du Haut-Richelieu", "seed_id": "gc_b89890eb-c06d-5d24-a8fb-03bdfff6ae39", "source": 35}
+{"club_id": "313e7957e093de5b5c34", "association_code": "CAN", "canonical_name": "Chevaliers NDMC", "seed_id": "gc_d2a837bf-4690-58fd-90e5-af3c8ef1d08e", "source": 35}
+{"club_id": "c66693ac8101a106eea0", "association_code": "CAN", "canonical_name": "Dollard SC", "seed_id": "gc_056ca815-6a91-5b4e-ad35-d264c2e9b404", "source": 35}
+{"club_id": "bf6cc59b4e1d26d824f7", "association_code": "CAN", "canonical_name": "Edmonton BTB SC", "seed_id": "gc_98ee3e2d-4f8d-52fa-9ec4-1596fc3b95e4", "source": 16}
+{"club_id": "ebde40e831c60f1e689a", "association_code": "CAN", "canonical_name": "FC Boréal", "seed_id": "gc_b3fae7d0-350e-55de-8078-785743d37159", "source": 35}
+{"club_id": "dc13b62df9324cb1ac01", "association_code": "CAN", "canonical_name": "FC Laval", "seed_id": "gc_11d07f92-bc62-5c5b-a86a-41fc9b1d3388", "source": 35}
+{"club_id": "9e4b8f86a1304623fe5d", "association_code": "CAN", "canonical_name": "FC London", "seed_id": "gc_d57c6408-6ab3-5f47-b1f4-e7abccb7fba8", "source": 15}
+{"club_id": "db379de5ed982456fe2a", "association_code": "CAN", "canonical_name": "FC London B", "seed_id": "gc_1f38d6e9-891a-52d5-bbb2-e6ea3d5bd9cb", "source": 15}
+{"club_id": "eb499987cb5ddb6fbab4", "association_code": "CAN", "canonical_name": "FC Manitoba", "seed_id": "gc_54d82a5a-3a54-534b-8b18-3332f236bc83", "source": 50}
+{"club_id": "928c8204d199e32167d3", "association_code": "CAN", "canonical_name": "FC Supra du Québec", "seed_id": "gc_971d123d-b652-5060-b76f-92540265f7da", "source": 4}
+{"club_id": "f7d553a01e32021d84a4", "association_code": "CAN", "canonical_name": "FS Salaberry", "seed_id": "gc_42c08ad7-43c7-50df-a2ae-ff4c182c7101", "source": 35}
+{"club_id": "2ad8378b585a026a32c6", "association_code": "CAN", "canonical_name": "Forge FC", "seed_id": "gc_0fc21026-ee61-5a49-a83f-502ad0e563a4", "source": "R6"}
+{"club_id": "6a4d4f394b18fe6c3cb8", "association_code": "CAN", "canonical_name": "Forza Soccer Academy", "seed_id": "gc_eda4c22a-9613-5909-8375-3616b82de6dd", "source": 50}
+{"club_id": "578fb0b060831a18cc0b", "association_code": "CAN", "canonical_name": "Guelph United B", "seed_id": "gc_5336f4b9-6119-5549-a10b-c3cb1b8cf111", "source": 15}
+{"club_id": "b16de91ac78833176251", "association_code": "CAN", "canonical_name": "Guelph United F.C.", "seed_id": "gc_f31bdae7-b965-5ed9-be29-b605bf5e1c43", "source": 15}
+{"club_id": "663cdbe54125817dc3ba", "association_code": "CAN", "canonical_name": "HFX Wanderers FC", "seed_id": "gc_eb80c758-4dd8-5f29-9199-b5eb9ab0721a", "source": 4}
+{"club_id": "361be70afe23f7c61304", "association_code": "CAN", "canonical_name": "Hamilton United", "seed_id": "gc_f8b1c416-2541-586f-bc66-77bcfa796ea2", "source": 15}
+{"club_id": "b6ae917ae827ea2388db", "association_code": "CAN", "canonical_name": "Hamilton United B", "seed_id": "gc_72331f7a-1606-5b85-b561-6a227cac57ea", "source": 15}
+{"club_id": "eaa23cf05b4914dcff91", "association_code": "CAN", "canonical_name": "Inter Toronto FC", "seed_id": "gc_5db04443-349a-50d7-bb85-92f462aa45a1", "source": 4}
+{"club_id": "d83072e5b59253201434", "association_code": "CAN", "canonical_name": "Inter Toronto II", "seed_id": "gc_ee2e8ae2-3e1e-56d8-b86c-7a4c4b293141", "source": 15}
+{"club_id": "d13c1735fc4e297ca264", "association_code": "CAN", "canonical_name": "Inter Toronto III", "seed_id": "gc_4fbe485e-6e9c-5b0b-90dd-1ad6d3402c6c", "source": 15}
+{"club_id": "97f3e259f7401748ffcc", "association_code": "CAN", "canonical_name": "International FC", "seed_id": "gc_f8b95beb-0843-5404-85f6-23282dab3636", "source": 15}
+{"club_id": "023d38e244f0c4873fd0", "association_code": "CAN", "canonical_name": "International FC B", "seed_id": "gc_68bca482-8033-593b-a616-c23a63ee506d", "source": 15}
+{"club_id": "680da69d908dd1ccf623", "association_code": "CAN", "canonical_name": "Kamloops United FC", "seed_id": "gc_02512586-cbb2-5ee9-8a39-77fe200d8661", "source": 29}
+{"club_id": "77e7c4043c63336be75f", "association_code": "CAN", "canonical_name": "Kingston Sentinels", "seed_id": "gc_86f402f7-fc61-589b-9ef1-deffc7a3bdaf", "source": 15}
+{"club_id": "9117390a9fd330b016ff", "association_code": "CAN", "canonical_name": "Lakeshore SC", "seed_id": "gc_9a8b6ace-8646-53da-8419-33c5030c4fa8", "source": 35}
+{"club_id": "737e5c8cc60e0cfd5668", "association_code": "CAN", "canonical_name": "Langley United", "seed_id": "gc_28d3a86c-43b5-590c-9430-a4fa22ff9d3b", "source": 29}
+{"club_id": "805bc1fbbc533d68e242", "association_code": "CAN", "canonical_name": "Master's FA", "seed_id": "gc_ee151c8e-f6fc-5cfb-894d-957803a95fa2", "source": 15}
+{"club_id": "057e8f492e55b0e5b88b", "association_code": "CAN", "canonical_name": "Master's FA B", "seed_id": "gc_ebea3674-0674-5015-a093-0ebb87fdc8a1", "source": 15}
+{"club_id": "5ecd42d5109f1286a1d1", "association_code": "CAN", "canonical_name": "Nanaimo United FC", "seed_id": "gc_2761c776-068d-59df-a1ee-90cb77591cd0", "source": 29}
+{"club_id": "882f1c83bc96229d852c", "association_code": "CAN", "canonical_name": "North Mississauga SC", "seed_id": "gc_a53bf658-2f83-595b-80a9-fb7ea57db66a", "source": 15}
+{"club_id": "ec45a392424c4ead84d6", "association_code": "CAN", "canonical_name": "North Mississauga SC B", "seed_id": "gc_8b4e5bcd-752e-5801-9d02-33afc5194979", "source": 15}
+{"club_id": "93ce4afdc2fa7a097311", "association_code": "CAN", "canonical_name": "North Toronto Nitros", "seed_id": "gc_cb6f804f-29e5-5c64-8474-3a4e493ddede", "source": 15}
+{"club_id": "e8593f11916f7a012d6f", "association_code": "CAN", "canonical_name": "North Toronto Nitros B", "seed_id": "gc_06c73ee6-518e-5fd5-a790-40e1b2fdb746", "source": 15}
+{"club_id": "683b0b1706b73c2302a7", "association_code": "CAN", "canonical_name": "Notre-Dame-de-Grâce SA", "seed_id": "gc_1642142c-259a-542e-a014-e8a88ee9afbd", "source": 35}
+{"club_id": "cfe2b1d263f8e4f17297", "association_code": "CAN", "canonical_name": "Oakville SC", "seed_id": "gc_54cd58a7-06f2-5cde-95a1-cfee1d8386f8", "source": 15}
+{"club_id": "5d4e4479f128c50f9cb6", "association_code": "CAN", "canonical_name": "Oakville SC B", "seed_id": "gc_cfc1d791-11a3-53fc-9d20-d6e2a31df448", "source": 15}
+{"club_id": "123e53fc71fbe1332fce", "association_code": "CAN", "canonical_name": "Ottawa South United", "seed_id": "gc_56adcb0f-2f4d-5c2b-9746-e86cd62f5783", "source": 35}
+{"club_id": "1a2934b92b82c27eea6a", "association_code": "CAN", "canonical_name": "Pacific FC", "seed_id": "gc_b141a0ca-6793-52a2-b05f-3c479af6f4e1", "source": 4}
+{"club_id": "6ffff7ee30e66e7103b5", "association_code": "CAN", "canonical_name": "Panellinios St Michel FC", "seed_id": "gc_0568d2f7-b1fd-5d36-bb22-df902ccf4266", "source": 35}
+{"club_id": "5e953fd91db267d7ae02", "association_code": "CAN", "canonical_name": "Pickering FC", "seed_id": "gc_6d785efd-a2fe-5d8f-91a3-5aa54d1ecf80", "source": 15}
+{"club_id": "1b3a63e5d5e256e824f6", "association_code": "CAN", "canonical_name": "Pickering FC B", "seed_id": "gc_2baf2394-390d-5fce-bd96-1c558b292e43", "source": 15}
+{"club_id": "95c526d31ec414d198b7", "association_code": "CAN", "canonical_name": "Queen City United SC", "seed_id": "gc_aea0ac1e-1cd0-510c-8aed-77b39b0efd39", "source": 50}
+{"club_id": "a87540d58ebdbfe5aafa", "association_code": "CAN", "canonical_name": "Railway City FC", "seed_id": "gc_7221d284-c63c-5742-8988-2e98be1cfd3b", "source": 15}
+{"club_id": "7277ac1ec56f34649f1e", "association_code": "CAN", "canonical_name": "Revolution FC", "seed_id": "gc_01e65271-3f42-5d67-adff-fb099bf4e2da", "source": 35}
+{"club_id": "e381dba814e1d49338d9", "association_code": "CAN", "canonical_name": "Richmond Hill SC", "seed_id": "gc_3785a905-6f9d-571c-b7cc-b47d21043daf", "source": 15}
+{"club_id": "7ccdd1a62b4c0b283562", "association_code": "CAN", "canonical_name": "Royal-Sélect de Beauport", "seed_id": "gc_f4407cfe-0c2e-5b73-9f97-d42613c9843d", "source": 35}
+{"club_id": "9700aa0c4884beabfae6", "association_code": "CAN", "canonical_name": "Rush Canada SA", "seed_id": "gc_4f36d86e-9f29-5ecf-bdd7-3a41a185869f", "source": 15}
+{"club_id": "22e2d4cf6bbd1375be0d", "association_code": "CAN", "canonical_name": "Saskatchewan EXCEL", "seed_id": "gc_a3610bf8-0f1c-557a-890d-818d3eee13f7", "source": 50}
+{"club_id": "b905e8d25f45979ad3db", "association_code": "CAN", "canonical_name": "Scrosoppi FC", "seed_id": "gc_8ae1641f-799a-59c7-a929-a66e7cc390e6", "source": 15}
+{"club_id": "dd776db63b871985103e", "association_code": "CAN", "canonical_name": "Scrosoppi FC B", "seed_id": "gc_2d4e4c08-b97c-5cc7-b50e-66be8278a5ba", "source": 15}
+{"club_id": "c0491db30bd8da4f6af4", "association_code": "CAN", "canonical_name": "Sigma FC", "seed_id": "gc_24d72fa5-e28c-5d11-b7a6-21a85dc914ac", "source": 15}
+{"club_id": "d0a3374c161ab25dc890", "association_code": "CAN", "canonical_name": "Sigma FC B", "seed_id": "gc_8797303e-296e-5240-ac07-ae7ce6028b6f", "source": 15}
+{"club_id": "972d83bc8402ad35d045", "association_code": "CAN", "canonical_name": "Simcoe County Rovers FC", "seed_id": "gc_9841d8cf-be0f-5792-b497-77f3e1183c04", "source": 15}
+{"club_id": "73b6b549312c91620c73", "association_code": "CAN", "canonical_name": "Simcoe County Rovers FC B", "seed_id": "gc_ea3c5c04-b7bf-5b97-8121-bdfcfc9ef4da", "source": 15}
+{"club_id": "d1536beb7a69bbdd22f0", "association_code": "CAN", "canonical_name": "Soccer Pointe-Claire", "seed_id": "gc_c47b5b0f-ae67-5ca9-99be-03e06087d8ef", "source": 35}
+{"club_id": "e7cafc3a8f4f42cad155", "association_code": "CAN", "canonical_name": "St. Albert Impact", "seed_id": "gc_17514432-1c1c-55a2-8fd6-917180658c96", "source": 16}
+{"club_id": "cbe174bf1c07b8deb005", "association_code": "CAN", "canonical_name": "St. Catharines Roma Wolves", "seed_id": "gc_e2cd792e-2da3-5be6-b045-944f6c35e7d6", "source": 15}
+{"club_id": "d5749c082505605651dc", "association_code": "CAN", "canonical_name": "St. Catharines Roma Wolves B", "seed_id": "gc_daefddb5-103e-512c-b616-a8a80bddcdce", "source": 15}
+{"club_id": "b117f4c216b547327c63", "association_code": "CAN", "canonical_name": "Sudbury Cyclones", "seed_id": "gc_5773ed96-63d6-5f38-a6ed-781ea42443fe", "source": 15}
+{"club_id": "8ab6394740c48ee17ae2", "association_code": "CAN", "canonical_name": "Sudbury Cyclones B", "seed_id": "gc_7f62b4f3-a24b-5257-8e78-0814e38efc06", "source": 15}
+{"club_id": "05c7021dcec20675016a", "association_code": "CAN", "canonical_name": "TSS Rovers FC", "seed_id": "gc_4f34d1ad-d12f-51ec-9bc9-8c59c52ee597", "source": 29}
+{"club_id": "a4bab8792f49c843a4d2", "association_code": "CAN", "canonical_name": "The Borough FC", "seed_id": "gc_ae258e50-53a5-561f-8a66-872ee4882fd7", "source": 15}
+{"club_id": "5e92a5a559764a333146", "association_code": "CAN", "canonical_name": "The Borough FC B", "seed_id": "gc_145b8f16-f867-52d2-bafc-80414f9b100a", "source": 15}
+{"club_id": "39c240376d5138089431", "association_code": "CAN", "canonical_name": "Thunder Bay Chill", "seed_id": "gc_3fcf05c9-fbe6-5b99-99e5-3d30ab5cf685", "source": 50}
+{"club_id": "9d9a7d9e82c4ced0c3fb", "association_code": "CAN", "canonical_name": "Toronto FC", "seed_id": "gc_0e3c5417-e5da-5c99-a374-c28764a8930c", "source": "R6"}
+{"club_id": "9e439f85f4bac7d35ac1", "association_code": "CAN", "canonical_name": "Toronto FC II", "seed_id": "gc_2c6e7a9f-58ec-51ee-882e-17dd87221fd9", "source": 3}
+{"club_id": "77fb9ac2b17e815e6b38", "association_code": "CAN", "canonical_name": "Unionville Milliken SC", "seed_id": "gc_d0992d57-a76b-54ca-9cff-f5bc5a8f45ac", "source": 15}
+{"club_id": "f008629162b4a2e9b144", "association_code": "CAN", "canonical_name": "Unionville Milliken SC B", "seed_id": "gc_7a0d2043-bb36-5d3c-9733-d4a3b54f175a", "source": 15}
+{"club_id": "3b1ceeae07d7d99fb5b0", "association_code": "CAN", "canonical_name": "Unity FC", "seed_id": "gc_7f4536d6-36f8-5b01-a7be-e3bb6b373d65", "source": 29}
+{"club_id": "9354fc1aa32379b93a44", "association_code": "CAN", "canonical_name": "Vancouver FC", "seed_id": "gc_19f0d5b8-1f32-5f9d-aa26-e43f711a5f66", "source": "R6"}
+{"club_id": "e5f910c13b23049bb342", "association_code": "CAN", "canonical_name": "Vancouver Whitecaps FC", "seed_id": "gc_114ba944-2ba3-5dc7-9f3c-226a45065381", "source": "R6"}
+{"club_id": "628abe3757f2c52e6f9e", "association_code": "CAN", "canonical_name": "Vaughan Azzurri", "seed_id": "gc_d72f4d0d-a86b-5bc3-a248-a4347a7157cd", "source": 15}
+{"club_id": "7aac497f7421d2640e3a", "association_code": "CAN", "canonical_name": "Vaughan Azzurri B", "seed_id": "gc_ec175778-ab77-5dbe-bac2-5bdc69c07212", "source": 15}
+{"club_id": "546a7c6eb8067351a0a7", "association_code": "CAN", "canonical_name": "Waterloo United", "seed_id": "gc_6aaf4001-3fd9-5303-b9c6-6c68ee94ef03", "source": 15}
+{"club_id": "0e6e04c8db5e945c0d32", "association_code": "CAN", "canonical_name": "Waterloo United B", "seed_id": "gc_539ec164-c71f-58a2-894b-7e2cde8331a7", "source": 15}
+{"club_id": "55638f0dcef63e1468cc", "association_code": "CAN", "canonical_name": "West Ottawa SC", "seed_id": "gc_8463629e-d1be-5bcf-a094-71a93c645842", "source": 35}
+{"club_id": "75fa48adc4e5c3604118", "association_code": "CAN", "canonical_name": "Whitby FC", "seed_id": "gc_653ab956-de5d-5cf9-a33c-66ecff30b884", "source": 15}
+{"club_id": "160dbe38f2f089afd7e5", "association_code": "CAN", "canonical_name": "Whitby FC B", "seed_id": "gc_290ab266-f645-572c-8e47-a97a705b91c5", "source": 15}
+{"club_id": "cb103887d1d7de5ca6ed", "association_code": "CAN", "canonical_name": "Whitecaps FC 2", "seed_id": "gc_b04868a3-1968-55f7-9534-8351ce4c091b", "source": 3}
+{"club_id": "ff79a51f2580ab26c5ba", "association_code": "CAN", "canonical_name": "Whitecaps FC Academy", "seed_id": "gc_c2ec2fed-c758-561b-bfae-00bb35449525", "source": 29}
+{"club_id": "20293f9e71b469d3ec18", "association_code": "CAN", "canonical_name": "Windsor City FC", "seed_id": "gc_98edfd74-de9c-50a3-a8e9-9d73e9d468ee", "source": 15}
+{"club_id": "e3c482a422c5086430ba", "association_code": "CAN", "canonical_name": "Windsor City FC B", "seed_id": "gc_5784bb2a-3c35-5271-9ec9-16909ac03191", "source": 15}
+{"club_id": "cc62c88075783637dbaf", "association_code": "CAN", "canonical_name": "Woodbridge Strikers", "seed_id": "gc_f8c3df54-e301-52b0-b1c4-9d7da9d7fbc1", "source": 15}
+{"club_id": "88524b6e6a9ad2c94025", "association_code": "CAN", "canonical_name": "Woodbridge Strikers B", "seed_id": "gc_ce4d3691-c489-5ca7-a54e-980502bdd7a4", "source": 15}
+{"club_id": "1b176f2205065d88c0c7", "association_code": "CRC", "canonical_name": "A. D. Esparza PSL", "seed_id": "gc_94a639af-583d-5cd8-9d50-aca3a67fe18c", "source": 109}
+{"club_id": "7b04ed4052ae68d67961", "association_code": "CRC", "canonical_name": "A. D. R. Cóbano", "seed_id": "gc_5b57488d-06f5-5668-96e8-23bd5cb09104", "source": 47}
+{"club_id": "255f5c3418ce2bffbefe", "association_code": "CRC", "canonical_name": "A.D. Golfito Zona Sur", "seed_id": "gc_ba459803-704d-58f5-a606-c3502b300868", "source": 109}
+{"club_id": "cccb6c2824451c802515", "association_code": "CRC", "canonical_name": "A.D. Santo Domingo de Heredia", "seed_id": "gc_cb21ace1-423f-5fbd-a081-5253a8fb982a", "source": 109}
+{"club_id": "0a808ad6dc247c5cd2ce", "association_code": "CRC", "canonical_name": "AD Fusion Caribe", "seed_id": "gc_edf9b9a9-fe7f-52f1-8764-ee0a9cd9df27", "source": 47}
+{"club_id": "25af6770ee617ad33123", "association_code": "CRC", "canonical_name": "ADF Siquirreña", "seed_id": "gc_9fdac8c5-a3b5-5dda-9c19-8df63902f42f", "source": 47}
+{"club_id": "d2fa6defafc6ab51c233", "association_code": "CRC", "canonical_name": "AF Lankester 1943", "seed_id": "gc_c6137806-600e-5546-a98c-9a57067c0a68", "source": 47}
+{"club_id": "bda57f22219e942856c3", "association_code": "CRC", "canonical_name": "ASODEBA", "seed_id": "gc_01d1cd71-12a8-5ae9-a10e-beda7e323166", "source": 47}
+{"club_id": "89fc6a5b12b90b0f08d1", "association_code": "CRC", "canonical_name": "Academia Poetas F.C.", "seed_id": "gc_b2e89714-c421-51d4-bbd9-8c4b494b979e", "source": 47}
+{"club_id": "f816a491cef897d3a448", "association_code": "CRC", "canonical_name": "Aserrí", "seed_id": "gc_febcdd16-e429-5fab-b313-652f3575d373", "source": 100}
+{"club_id": "92496c0d623f8f65b594", "association_code": "CRC", "canonical_name": "Asociación Deportiva Ramonense", "seed_id": "gc_b58cf9a4-c7ab-549b-9ee1-3caa104d61b9", "source": 47}
+{"club_id": "a48da56003aff56c47fa", "association_code": "CRC", "canonical_name": "Aurora Fusión", "seed_id": "gc_b7a4ace3-b4ec-5321-9126-62ac8029dfd2", "source": 47}
+{"club_id": "e4d6badcf6fda1b38e6c", "association_code": "CRC", "canonical_name": "Barrio México", "seed_id": "gc_78913819-f1a5-559d-91eb-c91d163ca452", "source": 47}
+{"club_id": "91370d0754dd9bde9a94", "association_code": "CRC", "canonical_name": "CCDR Carrillo", "seed_id": "gc_2ab1e041-0638-52ab-b058-29829cbf5891", "source": 47}
+{"club_id": "5e69f3591a6f0b9a1413", "association_code": "CRC", "canonical_name": "CCDR San Pablo", "seed_id": "gc_1c2eac60-5508-5bc6-b59d-2546c691f468", "source": 47}
+{"club_id": "b14c2878b2b518740aa3", "association_code": "CRC", "canonical_name": "CDR Pavas", "seed_id": "gc_1142da5a-de9f-5b30-a929-941b28803986", "source": 109}
+{"club_id": "de23a04fd7982d58da93", "association_code": "CRC", "canonical_name": "CS Cartaginés", "seed_id": "gc_15bec2b3-ef86-58e3-929d-0ad5ac988a2b", "source": "R6"}
+{"club_id": "fe0f0f7bc9383ea31f6e", "association_code": "CRC", "canonical_name": "Cariari Pococí", "seed_id": "gc_a7181a67-6238-55fe-8b07-7df7ae51aefa", "source": 100}
+{"club_id": "379e2becc5aa166e08b8", "association_code": "CRC", "canonical_name": "Carmelita", "seed_id": "gc_cbd0e043-3ba3-58d7-a105-0e63976c0b85", "source": 100}
+{"club_id": "a20fdd5919aa9a2fa6d6", "association_code": "CRC", "canonical_name": "Club Sport Huracán", "seed_id": "gc_9d046cc5-60fb-573a-9638-bf15a60d576b", "source": 47}
+{"club_id": "acab7842da4d45b6e252", "association_code": "CRC", "canonical_name": "Cruceños F.C.", "seed_id": "gc_dbcf4564-a8c4-5a12-a10e-0a25f3e548dc", "source": 47}
+{"club_id": "0280870d756a124b316d", "association_code": "CRC", "canonical_name": "Deportivo Golfito", "seed_id": "gc_ef42722d-ea29-50d3-9f0e-b38879c2ef89", "source": 47}
+{"club_id": "e3f2f73fd44eb2e1006e", "association_code": "CRC", "canonical_name": "Deportivo La Florida", "seed_id": "gc_e1b6b6a9-c13f-5094-8d01-97ef003939f7", "source": 109}
+{"club_id": "e09cdf190f105b2a9d31", "association_code": "CRC", "canonical_name": "Deportivo Saprissa", "seed_id": "gc_54995266-bf1d-51c6-97ec-d003b8f42fdf", "source": "R6"}
+{"club_id": "771c0861bc6313a1eea0", "association_code": "CRC", "canonical_name": "Deportivo Upala", "seed_id": "gc_f6755396-f65c-5571-8de4-badc3732b338", "source": 47}
+{"club_id": "c7a66a16ed8270e259bb", "association_code": "CRC", "canonical_name": "Escorpiones de Belén", "seed_id": "gc_b4ebd4d6-ca69-5a8a-9fab-c256bd65ca51", "source": 114}
+{"club_id": "49be38feb88eba92fcff", "association_code": "CRC", "canonical_name": "FC Moravia FCM", "seed_id": "gc_9d88c926-51f0-5a1d-b004-3f69ccc43392", "source": 100}
+{"club_id": "e6f10a1a41dd7d6ce8e9", "association_code": "CRC", "canonical_name": "Fourcan F.C.", "seed_id": "gc_2e573bff-bea3-55c7-bb20-4166fd8a768e", "source": 47}
+{"club_id": "2b0b9de0da9b593e61a7", "association_code": "CRC", "canonical_name": "Galaxy F.C.", "seed_id": "gc_0a9c5136-a8ab-58fc-875e-fb016bb39a09", "source": 47}
+{"club_id": "0a08e30eacd8815b48ee", "association_code": "CRC", "canonical_name": "Grecia", "seed_id": "gc_cb198135-bff9-5c94-a869-f50ef4ed09da", "source": 100}
+{"club_id": "4c663887c9e4cb3939b5", "association_code": "CRC", "canonical_name": "Guadalupe", "seed_id": "gc_b2359817-ee33-5c33-9c37-89fb8039302f", "source": 17}
+{"club_id": "b44c1de74b2f07d75089", "association_code": "CRC", "canonical_name": "Guajira F.C.", "seed_id": "gc_ccfe73c5-4e89-506a-ac97-7f9486ea5089", "source": 47}
+{"club_id": "55474bd62992746e0dc9", "association_code": "CRC", "canonical_name": "Guácimo F.C.", "seed_id": "gc_57bdce83-1270-5023-8e80-2ecf269326a8", "source": 109}
+{"club_id": "99b26fb8f90171b35f3b", "association_code": "CRC", "canonical_name": "Herediano", "seed_id": "gc_70b10fd6-0fb7-5785-a6f4-d154c7a1e554", "source": 17}
+{"club_id": "665f300cb94f93f1e3c2", "association_code": "CRC", "canonical_name": "Inter San Carlos", "seed_id": "gc_913bf6e6-e2cb-585c-bac1-99b78464f7da", "source": 58}
+{"club_id": "5368118e5b77e1e2c08f", "association_code": "CRC", "canonical_name": "Jacobeña F.C.", "seed_id": "gc_53d3576e-d53d-5a94-90ce-8025cdfbebbb", "source": 47}
+{"club_id": "d645784f4f1191f1cfa2", "association_code": "CRC", "canonical_name": "Jicaral", "seed_id": "gc_88d2cecb-53d6-5bfd-a7e2-76a37ce510bc", "source": 100}
+{"club_id": "836e34b2a397def141bb", "association_code": "CRC", "canonical_name": "LD Alajuelense", "seed_id": "gc_24eca129-0a36-5ef2-be4a-ac5d2cd23ad4", "source": "R6"}
+{"club_id": "1b793bc31da03ebd927d", "association_code": "CRC", "canonical_name": "La Riograndeña", "seed_id": "gc_9253b66b-ff08-5e18-8b03-8406ad719445", "source": 47}
+{"club_id": "492263a2d247c0ee50b7", "association_code": "CRC", "canonical_name": "Liberia", "seed_id": "gc_de97e06b-4529-5baf-8a59-df9c0530aa2a", "source": 17}
+{"club_id": "47dda3d478aed28a46a9", "association_code": "CRC", "canonical_name": "Limón United F.C.", "seed_id": "gc_7f1fb906-cdce-528b-93cd-b9620b35bb77", "source": 47}
+{"club_id": "6842ba4097d0d05a8628", "association_code": "CRC", "canonical_name": "Municipal Coto Brus", "seed_id": "gc_891b3179-10c2-53d6-beec-971d111b6978", "source": 47}
+{"club_id": "7240e53ed18cc3eb8467", "association_code": "CRC", "canonical_name": "Municipal Desamparados A. C. F.", "seed_id": "gc_7eb695aa-6e20-5220-bba3-d8085ff0393a", "source": 47}
+{"club_id": "ed055eef929fa37b135d", "association_code": "CRC", "canonical_name": "Municipal Osa", "seed_id": "gc_2fa43287-d19c-5db0-8b2a-526331f72895", "source": 47}
+{"club_id": "b96ec8a36f9dfaabf8e2", "association_code": "CRC", "canonical_name": "Municipal Pococí", "seed_id": "gc_81226f0f-004b-5e76-bf00-0b3e22e6aa1b", "source": 109}
+{"club_id": "a3f294d2eebdd0f2c561", "association_code": "CRC", "canonical_name": "Municipal Puntarenas", "seed_id": "gc_351abdc8-10b9-566e-abec-1b2366a8fcbd", "source": 47}
+{"club_id": "2f9be3301ff081ac46e0", "association_code": "CRC", "canonical_name": "Palmares", "seed_id": "gc_ca33e394-d4d9-5da1-bbce-ded4bf732b1f", "source": 100}
+{"club_id": "fc46dad59bc555d7e312", "association_code": "CRC", "canonical_name": "Pavas F.C.", "seed_id": "gc_d68fec2f-da5d-5bb6-8a23-906fa2153462", "source": 47}
+{"club_id": "e6e5513d7f51ca58beaf", "association_code": "CRC", "canonical_name": "Pitbull SB", "seed_id": "gc_90ea1c9a-3f92-5695-97aa-ed99ed0227ba", "source": 100}
+{"club_id": "407c3758e00c4dc169d8", "association_code": "CRC", "canonical_name": "Puntarenas", "seed_id": "gc_ab7dd54a-be57-5f12-aca5-29ac4b04100d", "source": 17}
+{"club_id": "97521282a74c7c5a5f72", "association_code": "CRC", "canonical_name": "Pérez Zeledón", "seed_id": "gc_2e9ce060-4f38-5c94-adb2-f65fe4d8147e", "source": 17}
+{"club_id": "d1c222f0f10e039aaee9", "association_code": "CRC", "canonical_name": "Quepos Cambute", "seed_id": "gc_9db53173-3370-5880-9e5c-f1516802cc7e", "source": 100}
+{"club_id": "b9284674eed82dc790e7", "association_code": "CRC", "canonical_name": "Real Santaneño", "seed_id": "gc_f9ea4eda-f9de-5aa6-8dc7-df7e3c6f6bb8", "source": 109}
+{"club_id": "431d1088b51a05a97124", "association_code": "CRC", "canonical_name": "Roble F.C", "seed_id": "gc_514ace6d-eda3-5131-94e6-e3b924340963", "source": 47}
+{"club_id": "b2f8a51848e4a2eeffcc", "association_code": "CRC", "canonical_name": "Rosareña", "seed_id": "gc_f48b60c4-7cb0-5561-bb74-80db437e7daf", "source": 100}
+{"club_id": "448ddffdcd7fced275ab", "association_code": "CRC", "canonical_name": "San Carlos", "seed_id": "gc_95f42b7a-7ac5-58b6-b626-3e3021740d3a", "source": 17}
+{"club_id": "96bf370cdc8a8e70e6d8", "association_code": "CRC", "canonical_name": "San Miguel de Escazú", "seed_id": "gc_d1df586c-4c4f-5722-9d2a-b752d9cf0200", "source": 47}
+{"club_id": "5c94cf0ad623da741410", "association_code": "CRC", "canonical_name": "Santa Ana", "seed_id": "gc_6a476099-9955-5c65-b223-896b1faea0c5", "source": 100}
+{"club_id": "f0f356f2697e494c41e2", "association_code": "CRC", "canonical_name": "Santa Cruz", "seed_id": "gc_c9387d5d-a9c8-56f0-93bc-4a6173019ec6", "source": 100}
+{"club_id": "370bb679a8a25d04475a", "association_code": "CRC", "canonical_name": "Sarchí", "seed_id": "gc_07308927-f43a-5157-87aa-6732ea12d00a", "source": 100}
+{"club_id": "b2e1af4f7aca37d3cef1", "association_code": "CRC", "canonical_name": "Sporting", "seed_id": "gc_623cc51f-078b-5fce-bd57-6095d5abe250", "source": 17}
+{"club_id": "094c5af790cc80ae4473", "association_code": "CRC", "canonical_name": "UCR Fútbol Club", "seed_id": "gc_bbbf88a7-66ff-574e-85ca-7e77b28c4408", "source": 109}
+{"club_id": "121259a828f9bbdad379", "association_code": "CRC", "canonical_name": "Unión Orotina F.C.", "seed_id": "gc_eb35870d-78f5-5023-b643-dbf1deb881c3", "source": 109}
+{"club_id": "a7887d20514628fde717", "association_code": "CRC", "canonical_name": "Uruguay de Coronado", "seed_id": "gc_213bc551-9ff5-518e-b4f7-0b596c29d623", "source": 100}
+{"club_id": "2b6db3b9438d4f329b2e", "association_code": "CRC", "canonical_name": "Valle F. C.", "seed_id": "gc_a0abd58c-1e70-5b49-911a-783bf8f14a56", "source": 47}
+{"club_id": "fa43e87ef6736a5ab9ee", "association_code": "CRC", "canonical_name": "Águilas de Carrillo", "seed_id": "gc_74ad50f6-7c86-5c7c-998c-93b068bed7fe", "source": 109}
+{"club_id": "8706ef78164878c86805", "association_code": "DOM", "canonical_name": "A4 Sports", "seed_id": "gc_9fc2c82d-8b95-519a-afca-472922dbccc1", "source": 69}
+{"club_id": "823ec346462672d3388c", "association_code": "DOM", "canonical_name": "Atlántico FC", "seed_id": "gc_cc8263bc-3f36-508e-94ab-ae6bdcf48630", "source": 25}
+{"club_id": "90f15f98798d1a239330", "association_code": "DOM", "canonical_name": "Atlántico FC U23", "seed_id": "gc_f86427e2-66a9-5646-b3c1-3ddebee1b2b1", "source": 69}
+{"club_id": "859abc13099d95e98684", "association_code": "DOM", "canonical_name": "Atlético Los Villanos", "seed_id": "gc_9f111bf6-a389-5f26-952e-6001d1124928", "source": 69}
+{"club_id": "4da1fc174562f3f97587", "association_code": "DOM", "canonical_name": "Atlético Pantoja", "seed_id": "gc_57e1c03d-102b-53de-99c5-7d31208082b3", "source": 25}
+{"club_id": "8c40d9af9001c98a3eb1", "association_code": "DOM", "canonical_name": "Atlético Pantoja U23", "seed_id": "gc_ef04aa06-9656-50ea-975f-1fa73175b330", "source": 69}
+{"club_id": "6e2729991ef12ce84af9", "association_code": "DOM", "canonical_name": "Atlético San Cristóbal", "seed_id": "gc_8f8bd8c5-8f63-5e21-b218-20284dbd0352", "source": 25}
+{"club_id": "1a0d0f46a6cc58367432", "association_code": "DOM", "canonical_name": "Atlético San Cristóbal U23", "seed_id": "gc_b4138aa9-85a3-5148-a807-563a931296a9", "source": 101}
+{"club_id": "b16fe7fef8d32f1a635b", "association_code": "DOM", "canonical_name": "Atlético Vega Real", "seed_id": "gc_594b3097-f3d8-5531-bb66-fc58af1530ca", "source": 25}
+{"club_id": "a10f8a134af83b0ee4fe", "association_code": "DOM", "canonical_name": "Atlético Vega Real U23", "seed_id": "gc_c8e5e3e5-faa5-5a04-bbcb-6499f74d34d6", "source": 69}
+{"club_id": "5e662499dade6e7cb521", "association_code": "DOM", "canonical_name": "CBA Santo Domingo", "seed_id": "gc_aacccb9c-55d0-5e39-b748-891d63083f45", "source": 69}
+{"club_id": "8c717460c28f5817a3cb", "association_code": "DOM", "canonical_name": "Cibao FC", "seed_id": "gc_faede2d1-0b77-5aa7-871a-2396254edee1", "source": 25}
+{"club_id": "5be7ac4e657a0bc7ebe8", "association_code": "DOM", "canonical_name": "Cibao FC U23", "seed_id": "gc_91749893-63c0-5cd4-a2f2-df4e4cad3452", "source": 69}
+{"club_id": "5789dfc9bd81a8b7c78e", "association_code": "DOM", "canonical_name": "Del Este FC", "seed_id": "gc_2d4f98d7-49bf-5547-9453-ca6124fdc953", "source": 101}
+{"club_id": "d4c4e60d70fb4c8a7336", "association_code": "DOM", "canonical_name": "Delfines del Este FC", "seed_id": "gc_f76a91f8-19f1-5cf5-a708-34fc5a6e7d01", "source": 25}
+{"club_id": "e106d6514741bb76f048", "association_code": "DOM", "canonical_name": "Delfines del Este FC U23", "seed_id": "gc_c975fe4b-b61b-568b-a789-b0f873113221", "source": 69}
+{"club_id": "6397ec4e059df5d57ff3", "association_code": "DOM", "canonical_name": "Deportivo Santo Domingo", "seed_id": "gc_fd191a8c-75c7-50f8-822d-be1b061684c6", "source": 69}
+{"club_id": "fd8c8c5351837782e648", "association_code": "DOM", "canonical_name": "FC La Vega", "seed_id": "gc_f7cf039e-c8f2-5aa4-822e-7015fa7384c1", "source": 69}
+{"club_id": "b61235672f79c5ee894f", "association_code": "DOM", "canonical_name": "Jarabacoa FC", "seed_id": "gc_a6e2e7a3-032b-5256-8897-e3ee69dcd35d", "source": 25}
+{"club_id": "20b91ce11904c74935a4", "association_code": "DOM", "canonical_name": "Jarabacoa FC U23", "seed_id": "gc_1c53295b-69a0-579a-863c-9b49909cf68e", "source": 69}
+{"club_id": "bfc83dedc9e514368195", "association_code": "DOM", "canonical_name": "Moca FC", "seed_id": "gc_766f8fd8-bb93-598c-bfbf-2ffd15c34c2e", "source": 25}
+{"club_id": "54eb1876c3ca83d5a364", "association_code": "DOM", "canonical_name": "Moca FC U23", "seed_id": "gc_dd5cd107-6856-5ddc-8906-2706af787ccb", "source": 69}
+{"club_id": "3a67b7df939e662bec6d", "association_code": "DOM", "canonical_name": "O&M FC", "seed_id": "gc_d5e1c472-48e5-52c2-9d50-30432ae7877e", "source": "R6"}
+{"club_id": "917ddd4127939fb463c6", "association_code": "DOM", "canonical_name": "O&M FC U23", "seed_id": "gc_58ff52af-4601-5978-9da9-8eaf604350f5", "source": 69}
+{"club_id": "b472b410236ad373e1e6", "association_code": "DOM", "canonical_name": "Punta Cana FC", "seed_id": "gc_81b38e67-a9e3-55f9-aa1d-12f8f81bde20", "source": 69}
+{"club_id": "91a39003827eba621f91", "association_code": "DOM", "canonical_name": "Real Deportivo", "seed_id": "gc_d6fb15cc-f612-593b-828e-ddaceea3f43a", "source": 69}
+{"club_id": "6ded579c960560a447b6", "association_code": "DOM", "canonical_name": "Salcedo FC", "seed_id": "gc_5e511587-e0b7-58e3-9d2b-ed53077ee2fe", "source": 25}
+{"club_id": "060adad3338bb2c102fb", "association_code": "DOM", "canonical_name": "Salcedo FC U23", "seed_id": "gc_94bc5453-0b0e-58fe-9ea6-d42adf5ac20f", "source": 69}
+{"club_id": "e849bf932fa75ca4e7e7", "association_code": "DOM", "canonical_name": "Vicente Noble", "seed_id": "gc_6d87f332-3970-585a-ac09-702d2a4590a0", "source": 69}
+{"club_id": "a85e83a8a9537bb943f8", "association_code": "GUA", "canonical_name": "AFF Guatemala", "seed_id": "gc_dbcb4238-2343-53cf-bf02-082e189475c7", "source": 53}
+{"club_id": "b195cc49984f1a8d84d7", "association_code": "GUA", "canonical_name": "AFF Guatemala \"B\"", "seed_id": "gc_d91ca226-2881-52be-b283-5a36931ad6bf", "source": 52}
+{"club_id": "1eab91d962661b84dcfd", "association_code": "GUA", "canonical_name": "Achuapa", "seed_id": "gc_02a66c72-9b32-5c8e-9323-24f15ee5208c", "source": 18}
+{"club_id": "100f4d0faf45c2971e63", "association_code": "GUA", "canonical_name": "Aguacatán", "seed_id": "gc_efa64467-3c43-5331-95ea-06fbaade61e7", "source": 53}
+{"club_id": "284d6185058aeb7533a9", "association_code": "GUA", "canonical_name": "Amatitlán", "seed_id": "gc_b95bfcb1-4600-5b42-9eb7-be0f7680b4d9", "source": 52}
+{"club_id": "27a3994d23de38ed371a", "association_code": "GUA", "canonical_name": "América Salcajá", "seed_id": "gc_909ea3a0-5b69-53ad-890d-759318db63b9", "source": 51}
+{"club_id": "86e446f3abcc1b891cda", "association_code": "GUA", "canonical_name": "Antigua", "seed_id": "gc_ee357731-ab09-504e-a566-42dc2888c2e4", "source": 18}
+{"club_id": "eb1ee89fca4f2f65260d", "association_code": "GUA", "canonical_name": "Atlético Cuilquense", "seed_id": "gc_6db587b3-2dc6-5520-929a-dee99d4ec621", "source": 51}
+{"club_id": "bf1161c25035e6dc81a1", "association_code": "GUA", "canonical_name": "Atlético Mictlán", "seed_id": "gc_d2ea74a3-c75b-5812-857d-da9f34f46ce5", "source": 18}
+{"club_id": "6e2e25aa90ee07e5909d", "association_code": "GUA", "canonical_name": "Aurora", "seed_id": "gc_98c3176a-38da-5530-b162-76d902aaaba4", "source": 18}
+{"club_id": "8a4d01013406544d2e1e", "association_code": "GUA", "canonical_name": "Ayutla", "seed_id": "gc_fae11879-05de-5131-92dc-ea231ba6a509", "source": 51}
+{"club_id": "ceb801900dd94ed6c105", "association_code": "GUA", "canonical_name": "Barillas", "seed_id": "gc_ab1415ce-55d5-50f8-9caf-c7cd65834efa", "source": 51}
+{"club_id": "0c22ffebcd14f997c359", "association_code": "GUA", "canonical_name": "Boca del Monte", "seed_id": "gc_09d936c9-c9a6-5c57-bfc0-3e64e63b1fdc", "source": 51}
+{"club_id": "9c74d1be734daa16fa33", "association_code": "GUA", "canonical_name": "CD Cabañas", "seed_id": "gc_a40d29f2-c530-50c7-b61d-97b84a4931c0", "source": 51}
+{"club_id": "b96b2856ef7a31132bc7", "association_code": "GUA", "canonical_name": "CD San Jorge", "seed_id": "gc_4b5ca68a-01c6-5df9-a2ee-fddc17e4c649", "source": 52}
+{"club_id": "be14269450a69f018474", "association_code": "GUA", "canonical_name": "CSD Chiquimulilla", "seed_id": "gc_160ad947-dc61-5ca8-a1b9-7ac080989261", "source": 53}
+{"club_id": "7d3f8b8f57826632144a", "association_code": "GUA", "canonical_name": "CSD Sayaxché", "seed_id": "gc_69f6973b-e4b7-5548-bb56-60b956565b55", "source": 52}
+{"club_id": "a638b3417a0725da0acc", "association_code": "GUA", "canonical_name": "Cabricán", "seed_id": "gc_4a6ece4c-65e8-559c-a755-9c8b39e1ef66", "source": 51}
+{"club_id": "1a11a81dbb11edd6a326", "association_code": "GUA", "canonical_name": "Carchá", "seed_id": "gc_3b811749-1ebe-5078-a12f-bfcb3fcad828", "source": 51}
+{"club_id": "6824ea1d123a2b9de520", "association_code": "GUA", "canonical_name": "Champ's Academy", "seed_id": "gc_92f72d38-75ba-5a88-809b-2e660887a75d", "source": 51}
+{"club_id": "958655822ef40010fba9", "association_code": "GUA", "canonical_name": "Champ's Guatemala", "seed_id": "gc_e79c651b-73e8-5108-b3ae-c8563f64f374", "source": 52}
+{"club_id": "726db1848a13564a48f5", "association_code": "GUA", "canonical_name": "Chiantla", "seed_id": "gc_e0d8abfe-0127-5f24-a067-412138cdbeae", "source": 51}
+{"club_id": "77bdb7ece1ff89341932", "association_code": "GUA", "canonical_name": "Chichicasteco F.C.", "seed_id": "gc_f491b223-1308-5787-bb08-47b64be609d1", "source": 53}
+{"club_id": "dae977d38fa8bf7d6d05", "association_code": "GUA", "canonical_name": "Chimaltenango", "seed_id": "gc_2e6d381a-537b-5008-9297-f2d61d62bea1", "source": 51}
+{"club_id": "2925ad1aade8a1205259", "association_code": "GUA", "canonical_name": "Coatepeque", "seed_id": "gc_04a50024-1b56-512b-a3af-e886f567e831", "source": 53}
+{"club_id": "f6e2d3964aa57c13d84b", "association_code": "GUA", "canonical_name": "Cobán Imperial", "seed_id": "gc_a89c39a9-7c6a-5ce0-92d9-f26a0e84eab5", "source": 18}
+{"club_id": "fed6e0f76555942eab4e", "association_code": "GUA", "canonical_name": "Colomba", "seed_id": "gc_2a7460f1-4bb2-52f0-929d-1e19a9640ceb", "source": 51}
+{"club_id": "41bc6c5b9cbd43440c04", "association_code": "GUA", "canonical_name": "Comunicaciones", "seed_id": "gc_96d6292f-d180-5451-a6d9-3dd5a2ec57bb", "source": 18}
+{"club_id": "84310e426f16bad9e941", "association_code": "GUA", "canonical_name": "Cuilapa", "seed_id": "gc_cb40745f-6532-509f-9830-b94b962edf60", "source": 51}
+{"club_id": "6e05d425428c72ad7af2", "association_code": "GUA", "canonical_name": "DM K'tocha", "seed_id": "gc_245c8cc8-944e-5850-b7fa-575bc86bb6d6", "source": 51}
+{"club_id": "6e2885235fee692e1645", "association_code": "GUA", "canonical_name": "Deportivo Gomerano", "seed_id": "gc_c3692db0-4b47-539c-b6f0-77a5c698eae8", "source": 53}
+{"club_id": "c5ef650d539517429a9a", "association_code": "GUA", "canonical_name": "Deportivo Palencia", "seed_id": "gc_01145cb1-c4a8-5290-8660-ab521054c766", "source": 52}
+{"club_id": "ae2db9e34939a7aed483", "association_code": "GUA", "canonical_name": "Draco FC", "seed_id": "gc_06680676-bab7-5b0d-935a-b3b809a8b84c", "source": 52}
+{"club_id": "e05d7105aafa05e7c048", "association_code": "GUA", "canonical_name": "El Mazateco AF", "seed_id": "gc_febc5718-7ed3-5596-878e-34ae81bfb5f4", "source": 52}
+{"club_id": "6bf393fcbc9dc910ccf7", "association_code": "GUA", "canonical_name": "Escuintla", "seed_id": "gc_8eaee1a3-f466-5109-ada6-56687c00f368", "source": 51}
+{"club_id": "835005172778a414cc31", "association_code": "GUA", "canonical_name": "Flores", "seed_id": "gc_fd3e0e5d-935a-572e-ad71-a6fcda1c8727", "source": 51}
+{"club_id": "358e1b917ea21ac0c728", "association_code": "GUA", "canonical_name": "Fraijanes", "seed_id": "gc_0675a680-cbb1-58d0-8b75-a8c199113c73", "source": 52}
+{"club_id": "5fa5327162874b56dd62", "association_code": "GUA", "canonical_name": "Guastatoya", "seed_id": "gc_3792ab6c-0b0d-50a9-b157-d0e421ecc3ad", "source": 18}
+{"club_id": "a4bad14a76435e98b5ef", "association_code": "GUA", "canonical_name": "Huehuetecos", "seed_id": "gc_b555d7b1-9949-5f47-9790-352aff281254", "source": 53}
+{"club_id": "95ac10cb02425f613125", "association_code": "GUA", "canonical_name": "Ipala 1898", "seed_id": "gc_ef447729-4579-5ec4-80a3-7696164535b2", "source": 53}
+{"club_id": "d91fe7df88c7f5b5f9dc", "association_code": "GUA", "canonical_name": "Izabal JC", "seed_id": "gc_7a76fa29-3533-54e4-aa27-9d90ba349de2", "source": 51}
+{"club_id": "0f158e417ee6e16ada98", "association_code": "GUA", "canonical_name": "Iztapa", "seed_id": "gc_7f89c88a-ab99-52c8-a5f9-494db0753537", "source": 53}
+{"club_id": "3ad7be6f2e45a377bbf6", "association_code": "GUA", "canonical_name": "Jacalteco FC", "seed_id": "gc_100af1eb-31b4-582e-b150-1fbbb19ffa9f", "source": 52}
+{"club_id": "514b03ad214d86a100a1", "association_code": "GUA", "canonical_name": "Jalapaneco", "seed_id": "gc_d4ceef7f-f27d-5160-bd74-a8827bb09248", "source": 51}
+{"club_id": "d9b290e543aad088097d", "association_code": "GUA", "canonical_name": "Jocotán", "seed_id": "gc_027c2c86-2e7c-5e19-bfbe-f8ee843fe5a6", "source": 52}
+{"club_id": "84056089a1e837db9198", "association_code": "GUA", "canonical_name": "Jutiapa", "seed_id": "gc_1b5c23a3-cbe2-527a-a02c-288cd08fb570", "source": 51}
+{"club_id": "466cae190ab32ec107cf", "association_code": "GUA", "canonical_name": "Juventud Cachacera", "seed_id": "gc_d540dca0-4a5c-5cae-bdd0-f56e796bbc1d", "source": 51}
+{"club_id": "a17296b0e5aef0fc7d90", "association_code": "GUA", "canonical_name": "Juventud Copalera", "seed_id": "gc_99e2aed2-0bf6-5cfd-84a4-4697593bbb07", "source": 53}
+{"club_id": "ab49e6376e76aab6d8b7", "association_code": "GUA", "canonical_name": "Juventud Esquipulteca", "seed_id": "gc_9b88387e-a2b7-5660-8afa-00d981a89a34", "source": 52}
+{"club_id": "5e69a7cc242bdab9e1cd", "association_code": "GUA", "canonical_name": "Juventud Teculuteca", "seed_id": "gc_2181546a-00ab-52f9-9e79-cfdd4f4d2812", "source": 51}
+{"club_id": "ae02351b4bc3f174fd03", "association_code": "GUA", "canonical_name": "Malacateco", "seed_id": "gc_60b44756-c812-5c3f-8b2c-0a3101e731dd", "source": 18}
+{"club_id": "9ddcad0852cafdf223a3", "association_code": "GUA", "canonical_name": "Marquense", "seed_id": "gc_59524811-df93-5ecf-8b31-698fa2bd9090", "source": 18}
+{"club_id": "acf1a284de4bde0fe9fa", "association_code": "GUA", "canonical_name": "Mixco", "seed_id": "gc_20d76f3b-e186-5d5b-baaa-95596edda535", "source": 18}
+{"club_id": "c2ff943edff579432cc6", "association_code": "GUA", "canonical_name": "Monjas", "seed_id": "gc_dd9723cf-c79c-5979-a50e-910c01b22bb3", "source": 51}
+{"club_id": "b04e9c5f3a0cc0de6ed9", "association_code": "GUA", "canonical_name": "Municipal", "seed_id": "gc_3e7405c2-54fb-5589-9efc-3d9a95a410ea", "source": 18}
+{"club_id": "c9ccda8474eecd1d4482", "association_code": "GUA", "canonical_name": "Municipal R-19", "seed_id": "gc_59285850-8eb4-5a3c-9b2f-18a8808f72ab", "source": 51}
+{"club_id": "d6c16efdf731202f4e98", "association_code": "GUA", "canonical_name": "Nueva Concepción", "seed_id": "gc_35c66f3f-a39e-59cc-a90f-e122438307c6", "source": 51}
+{"club_id": "2dce7f777364f4404236", "association_code": "GUA", "canonical_name": "Nueva Santa Rosa", "seed_id": "gc_79010784-eb1a-510e-8a55-9de74af72e44", "source": 53}
+{"club_id": "de8b3062368055fbb51a", "association_code": "GUA", "canonical_name": "Ocós Liceo Ayutleco", "seed_id": "gc_0d8746cc-9864-5312-bf3d-87486e6b9d80", "source": 51}
+{"club_id": "a4b59ba1e397958e2f25", "association_code": "GUA", "canonical_name": "Patulul", "seed_id": "gc_79331ab5-b09c-578f-a3e3-c83d445bc06a", "source": 51}
+{"club_id": "5b1e4c4cebfaaffc3268", "association_code": "GUA", "canonical_name": "Petapeños", "seed_id": "gc_f19959d2-e88f-5532-8732-a3670c672bfb", "source": 51}
+{"club_id": "d48ff7267246b88417a7", "association_code": "GUA", "canonical_name": "Poptún", "seed_id": "gc_3d4e496e-1460-5198-a84f-408a71fc3332", "source": 51}
+{"club_id": "9ad0ff693986515a4755", "association_code": "GUA", "canonical_name": "Puerto San José", "seed_id": "gc_580e9448-9544-5ab6-a630-74a468711d34", "source": 51}
+{"club_id": "0beac5b55d64e2da345f", "association_code": "GUA", "canonical_name": "Quiché", "seed_id": "gc_151b9922-3601-5fc4-90b9-785a8cf07c75", "source": 53}
+{"club_id": "71c5a5ca6d0034cfd081", "association_code": "GUA", "canonical_name": "Sacachispas", "seed_id": "gc_961fdbe7-5f2f-5e22-a1e8-1d7c9b7ed91b", "source": 53}
+{"club_id": "d74e0d93170db6352918", "association_code": "GUA", "canonical_name": "San Benito", "seed_id": "gc_839fbc05-faa6-56aa-99ef-eafbdbd102b1", "source": 53}
+{"club_id": "7247b0b6f882f7612966", "association_code": "GUA", "canonical_name": "San Cristóbal", "seed_id": "gc_9d2a18b0-8874-5a30-a9e4-a31cbde4bac4", "source": 51}
+{"club_id": "15e5970b1a86d42d2c2a", "association_code": "GUA", "canonical_name": "San José del Golfo", "seed_id": "gc_e3331833-be02-5023-9ae9-4c53616ac279", "source": 51}
+{"club_id": "f60876bde84bdd5c5c65", "association_code": "GUA", "canonical_name": "San Luis", "seed_id": "gc_c72a39e5-497a-5b07-a64f-757022a8daac", "source": 51}
+{"club_id": "991e379d625ae5e51d7a", "association_code": "GUA", "canonical_name": "San Pedro", "seed_id": "gc_966d0bf8-761c-5383-859d-bb82b3dfc391", "source": 56}
+{"club_id": "84cbade86be171a36a85", "association_code": "GUA", "canonical_name": "San Pedro (regional)", "seed_id": "gc_61045c9f-eb07-5d9d-9ed4-72e12dba2022", "source": 51}
+{"club_id": "e0ae98c6a47c317de0ea", "association_code": "GUA", "canonical_name": "San Sebastián", "seed_id": "gc_1033b490-7bdc-5b47-b447-a52b208f2c88", "source": 52}
+{"club_id": "384c52776dce3e3bf90b", "association_code": "GUA", "canonical_name": "Sanarate", "seed_id": "gc_3fd2480e-00d1-5d00-9294-f292024c4d81", "source": 51}
+{"club_id": "335c7346c2323c36cf07", "association_code": "GUA", "canonical_name": "Sansare", "seed_id": "gc_5b785d7a-683b-5eb0-a54e-423ce5ebed94", "source": 51}
+{"club_id": "39849982de0260c7441f", "association_code": "GUA", "canonical_name": "Santa Cruz AV", "seed_id": "gc_4fca0eb7-b86f-5cc5-91c6-0d991e558e8b", "source": 52}
+{"club_id": "5485e7cc6ab27fe9d07c", "association_code": "GUA", "canonical_name": "Santa Lucía Cotzumalguapa", "seed_id": "gc_95efb745-9aee-573b-bf41-ed2ccfee5487", "source": 53}
+{"club_id": "e395419a1aec6456c6c0", "association_code": "GUA", "canonical_name": "Sija", "seed_id": "gc_0bf67ac4-11df-5b3a-858f-9ada8b1eb5a2", "source": 51}
+{"club_id": "ee9d62f6a727b26baff9", "association_code": "GUA", "canonical_name": "Suchitepéquez", "seed_id": "gc_f8f91608-3ff5-5312-9d2b-811ac6de23d1", "source": 56}
+{"club_id": "03aa919e1048665ccfbd", "association_code": "GUA", "canonical_name": "Tacaná", "seed_id": "gc_33141e15-4d97-5d07-8f40-1ed3fb705e17", "source": 51}
+{"club_id": "1fbdc8f5c0ed2ec4dc3e", "association_code": "GUA", "canonical_name": "Tigres del Jumay", "seed_id": "gc_5043dfeb-eee2-531b-a328-6f1e77b63335", "source": 51}
+{"club_id": "f0de8cf5735f51bf4d61", "association_code": "GUA", "canonical_name": "Toros de Taxisco", "seed_id": "gc_0247bbef-3cd2-536e-ade0-d9f605f7d895", "source": 51}
+{"club_id": "59963202a5bcbd1292e4", "association_code": "GUA", "canonical_name": "Universidad de San Carlos", "seed_id": "gc_c417289d-d120-5407-ac1a-87c654a6d0e0", "source": 51}
+{"club_id": "c8751f7ab10f3c9c2dfd", "association_code": "GUA", "canonical_name": "Xelajú MC", "seed_id": "gc_67f7ca8e-82a7-5b4c-a257-3ed48dac5a28", "source": "R6"}
+{"club_id": "747b84da32d803ae7a57", "association_code": "HAI", "canonical_name": "Violette AC", "seed_id": "gc_bf6b9436-3fdc-52a7-bc97-f3c3e9a808d3", "source": "R6"}
+{"club_id": "acaa77a1aec1a37d9518", "association_code": "HON", "canonical_name": "AFFI Academia", "seed_id": "gc_c5951520-1712-56c8-992d-cea9cee4d367", "source": 66}
+{"club_id": "5776812d0b663d8f2c29", "association_code": "HON", "canonical_name": "Arsenal SAO", "seed_id": "gc_ec9ffedf-2621-50d4-976a-c7d7057677c5", "source": 66}
+{"club_id": "50f2bd3338624fa033f7", "association_code": "HON", "canonical_name": "Atlético Junior", "seed_id": "gc_86a806a6-4108-54d9-b4c0-2b46148e84d0", "source": 66}
+{"club_id": "69d0a4811a79844df5a6", "association_code": "HON", "canonical_name": "Atlético Zelaya", "seed_id": "gc_e05dbf5d-c3c1-5513-a5e9-6fbf95367124", "source": 111}
+{"club_id": "f6be374c69d772e33453", "association_code": "HON", "canonical_name": "Boca Juniors", "seed_id": "gc_3f795cfa-fb9c-58dc-b871-f0adaf178f00", "source": 66}
+{"club_id": "d8f95b6ac9f6af9f616b", "association_code": "HON", "canonical_name": "Brasilia", "seed_id": "gc_22098cb3-b9fc-57bd-a051-ae4f40616d47", "source": 66}
+{"club_id": "431b73da43f32137093e", "association_code": "HON", "canonical_name": "CD Marathón", "seed_id": "gc_2af6dabc-550e-5dc9-9967-f89f202c9981", "source": "R6"}
+{"club_id": "f157dbd0c7647ce23d5e", "association_code": "HON", "canonical_name": "CD Olimpia", "seed_id": "gc_b62a091b-8655-5617-826d-5edf2140584e", "source": "R6"}
+{"club_id": "140f965887a96c53c44f", "association_code": "HON", "canonical_name": "Cedeño", "seed_id": "gc_adb52c40-104c-5e3a-9de7-ef7257b823fb", "source": 67}
+{"club_id": "bb6e7d515414cd966186", "association_code": "HON", "canonical_name": "Choloma", "seed_id": "gc_c0fb54a0-0558-5964-afb0-4c7bc6b75c6e", "source": 22}
+{"club_id": "767e542c6778ac238453", "association_code": "HON", "canonical_name": "Cruz Azul Opoa", "seed_id": "gc_b7612192-c56e-517d-9556-c75d262799cf", "source": 66}
+{"club_id": "3c912b14fb8cd1046f9c", "association_code": "HON", "canonical_name": "Cuervos FC", "seed_id": "gc_c921e3a5-6162-5450-813b-ca310b55fd1f", "source": 66}
+{"club_id": "cfecf8771dbbb587659d", "association_code": "HON", "canonical_name": "Domingo Savio", "seed_id": "gc_f0b6bbc6-5415-5444-aa2f-2090505f8f15", "source": 66}
+{"club_id": "217fdb0992670900bf5e", "association_code": "HON", "canonical_name": "Eagle Sports", "seed_id": "gc_8bdc2305-daef-5ee9-8087-2c078adff360", "source": 67}
+{"club_id": "50a23a2014b8af2588b8", "association_code": "HON", "canonical_name": "Espartano", "seed_id": "gc_32ff809b-12ad-5c8f-a35b-bd6574be2839", "source": 67}
+{"club_id": "0ef89067780a25760b76", "association_code": "HON", "canonical_name": "Estrella FC", "seed_id": "gc_31064de1-9786-53c6-a557-281e04fcafb1", "source": 66}
+{"club_id": "b20482e77234fd5540a7", "association_code": "HON", "canonical_name": "Estrella Roja", "seed_id": "gc_60d799ff-666a-5a3a-890a-bf633658f6a9", "source": 42}
+{"club_id": "9d9a6f63d132b4b5b71f", "association_code": "HON", "canonical_name": "FAS", "seed_id": "gc_64ee3400-9442-57b7-8d0e-df1522c1c381", "source": 66}
+{"club_id": "f1ad23f114ecf4ae62af", "association_code": "HON", "canonical_name": "FC Motagua", "seed_id": "gc_fa59eb3e-61b7-5cb9-8e11-c6942f6317a6", "source": "R6"}
+{"club_id": "664d7ff22458de475cb9", "association_code": "HON", "canonical_name": "Gimnástico", "seed_id": "gc_b3e13537-cbf8-53c7-a72d-5314946b98a2", "source": 66}
+{"club_id": "3afe84d86ce4de16391b", "association_code": "HON", "canonical_name": "Génesis", "seed_id": "gc_457eb7a0-e883-5d85-9003-060bb76b577c", "source": 22}
+{"club_id": "29a04c189f18cebb7fcc", "association_code": "HON", "canonical_name": "Hondupino", "seed_id": "gc_d395a34a-d7e5-53ce-bcb2-12f5b91b5aa9", "source": 66}
+{"club_id": "0171fd8663191f346008", "association_code": "HON", "canonical_name": "Honduras Progreso", "seed_id": "gc_1aab0071-76d9-5c29-9004-65dc6403a3c4", "source": 66}
+{"club_id": "5b7190d504beb2a05617", "association_code": "HON", "canonical_name": "INFOP", "seed_id": "gc_bcc890b0-14ac-5487-a8b7-a048e7944a48", "source": 67}
+{"club_id": "e7e2862bbd7bfbf2e6c2", "association_code": "HON", "canonical_name": "Independiente", "seed_id": "gc_b12a7875-fb8d-5d42-8bc3-481f1194b3fd", "source": 42}
+{"club_id": "ffc6ff73dce1c89086bf", "association_code": "HON", "canonical_name": "Juticalpa", "seed_id": "gc_2f09a241-7f7f-5d8b-9fe0-ee64060c6968", "source": 22}
+{"club_id": "bc3dbd8f19afda82c497", "association_code": "HON", "canonical_name": "Juventud Yoreña", "seed_id": "gc_56d467e1-0169-5a6f-bca2-56bfdddf7ff9", "source": 67}
+{"club_id": "e20d06c1aadf9c350d70", "association_code": "HON", "canonical_name": "Juventus", "seed_id": "gc_5831396f-17bf-5dae-88f5-3649fecd6392", "source": 66}
+{"club_id": "a5e2be604979a6cd0b33", "association_code": "HON", "canonical_name": "Leones HT6", "seed_id": "gc_c12c0198-467f-5803-bc07-a6d4f2c841e0", "source": 66}
+{"club_id": "95d37c61764c4f2546fc", "association_code": "HON", "canonical_name": "Marcala JR", "seed_id": "gc_2500e63d-788b-54e0-9fb1-99d9468e8c7e", "source": 66}
+{"club_id": "543cf3b32853e0c48a56", "association_code": "HON", "canonical_name": "Meluca FC", "seed_id": "gc_910183d1-84b4-59ee-a5f8-64d22af33b70", "source": 66}
+{"club_id": "c84513877e97474d4134", "association_code": "HON", "canonical_name": "Municipal San Esteban", "seed_id": "gc_bd2184bc-0c8f-5435-b996-d92b14f5be6b", "source": 67}
+{"club_id": "815ad18ce901ef18b858", "association_code": "HON", "canonical_name": "Olancho", "seed_id": "gc_068b9b74-ca26-5ae0-8b28-29688f50cdf8", "source": 22}
+{"club_id": "4c2d9ceb849b9477a986", "association_code": "HON", "canonical_name": "Olimpia Occidental", "seed_id": "gc_21aa81ca-190e-5e44-b22d-9a11a1f50889", "source": 66}
+{"club_id": "8f3bc95a6aefa6a6916a", "association_code": "HON", "canonical_name": "Oro Verde", "seed_id": "gc_8607ba53-5bd8-5e95-a1b5-0f16b34b6c15", "source": 66}
+{"club_id": "b1680d1fef5f25337502", "association_code": "HON", "canonical_name": "Palestino FC", "seed_id": "gc_b45ed801-1cf6-5899-b305-9f41bd5384a0", "source": 67}
+{"club_id": "d03122ad0b05c2d06655", "association_code": "HON", "canonical_name": "Parrillas One", "seed_id": "gc_b4f65e34-3d02-5a9f-9298-79c614867fa5", "source": 66}
+{"club_id": "9108c726d2bc2dc59436", "association_code": "HON", "canonical_name": "Piratas FC", "seed_id": "gc_14f6b2b3-c1eb-5cb9-bcbc-624ab223bb44", "source": 66}
+{"club_id": "c6dcdc037563fba6af9e", "association_code": "HON", "canonical_name": "Platense", "seed_id": "gc_cbd30e49-f2ec-5ecb-b2a9-684b907ea7e0", "source": 22}
+{"club_id": "c666608c999d6206f292", "association_code": "HON", "canonical_name": "Pumas FC", "seed_id": "gc_f5a78d96-fc21-5814-9d6c-fdff68ede6cd", "source": 67}
+{"club_id": "97c83d408cc305037c42", "association_code": "HON", "canonical_name": "Real España", "seed_id": "gc_fb5ff45c-e8db-5b3c-a002-14239c74d1a8", "source": "R6"}
+{"club_id": "0dfb9e5c287bdeff4654", "association_code": "HON", "canonical_name": "Real Sociedad", "seed_id": "gc_fa96f15e-cc53-53c7-a27a-b54a74e5e7ca", "source": 66}
+{"club_id": "acea8d82ce215fc7d965", "association_code": "HON", "canonical_name": "Real Tegus", "seed_id": "gc_47248c0d-6d62-58af-bb8e-25c5809c64ff", "source": 66}
+{"club_id": "4e8c4fe9b81f989a36d1", "association_code": "HON", "canonical_name": "Roma FC", "seed_id": "gc_198690be-1d03-520e-b453-172d484e9a0b", "source": 66}
+{"club_id": "db45aaf5d0164bc0fdb8", "association_code": "HON", "canonical_name": "Sampdoria", "seed_id": "gc_b885ea18-ee09-5795-9758-fc71a5ace83d", "source": 66}
+{"club_id": "787812edd6b6868f20bb", "association_code": "HON", "canonical_name": "San Juan", "seed_id": "gc_cd21a846-bef2-5bb5-8b6f-44a087af3297", "source": 66}
+{"club_id": "20461004f36b93e6a408", "association_code": "HON", "canonical_name": "San Rafael", "seed_id": "gc_bbff4ec4-6340-5df2-a481-ddb3b06b2693", "source": 66}
+{"club_id": "38e72edd12aa68d5374b", "association_code": "HON", "canonical_name": "Santa Rosa", "seed_id": "gc_aa5030da-c4be-5320-b8c7-bafa0bd884ea", "source": 66}
+{"club_id": "ea1ac8a6d0259a4148a7", "association_code": "HON", "canonical_name": "Social Sol", "seed_id": "gc_b3c4589d-a1a5-5349-8a18-c71a5f23d878", "source": 66}
+{"club_id": "13b1570b2d7607fcf0be", "association_code": "HON", "canonical_name": "Subirana", "seed_id": "gc_ce7112ae-188c-5eaf-8008-fa347b0b0db8", "source": 66}
+{"club_id": "ae88bf03d504b0f10a02", "association_code": "HON", "canonical_name": "Suyapa FC", "seed_id": "gc_9052ec97-03ec-51da-831f-a6a83f7cae91", "source": 67}
+{"club_id": "97f2d46d8a286e69efb3", "association_code": "HON", "canonical_name": "Tela FC", "seed_id": "gc_470e05f1-b117-5839-93f6-0819e3a2bdcf", "source": 66}
+{"club_id": "e75e1107e0f486709cb3", "association_code": "HON", "canonical_name": "UPNFM", "seed_id": "gc_4eb124f3-fc66-5dcc-9d76-fc79bf87c6fe", "source": 22}
+{"club_id": "880890e45378e126780b", "association_code": "HON", "canonical_name": "Victoria", "seed_id": "gc_ee2c488d-1fdc-515c-96c0-7b57a429702c", "source": 22}
+{"club_id": "1f78f4d13805698aa476", "association_code": "HON", "canonical_name": "Vida", "seed_id": "gc_9263c73b-4918-5601-b1cc-ab0a43fb6f61", "source": 66}
+{"club_id": "869b0d122ad3fa7d2582", "association_code": "JAM", "canonical_name": "Arnett Gardens", "seed_id": "gc_29cb3994-0b47-59fe-93c7-2b2c9658fec3", "source": 20}
+{"club_id": "9e63aa4380bdd6cf5818", "association_code": "JAM", "canonical_name": "Baptist Alliance FC", "seed_id": "gc_0cf26f8b-7656-58ec-85a8-92bd32a90bb0", "source": 62}
+{"club_id": "5b0751874c30e9908af9", "association_code": "JAM", "canonical_name": "Cavalier", "seed_id": "gc_da7c4eac-ab05-5386-9433-6942cd0653a7", "source": 20}
+{"club_id": "32c13bbf7f16fe7ac807", "association_code": "JAM", "canonical_name": "Chapelton Maroons", "seed_id": "gc_01c3f85a-b7f8-50a6-a324-4068888e2ba6", "source": 20}
+{"club_id": "33bb9ec2aa0839d08f8d", "association_code": "JAM", "canonical_name": "Dunbeholden", "seed_id": "gc_283326fa-4b98-5646-bab4-d329283a69d6", "source": 20}
+{"club_id": "f2fec9b17d3c563d6fdc", "association_code": "JAM", "canonical_name": "Duncans United", "seed_id": "gc_f9e362a4-ef70-5fd8-94a2-9c37f4893f17", "source": 62}
+{"club_id": "75ff11c8a35c48a53eca", "association_code": "JAM", "canonical_name": "Falmouth United", "seed_id": "gc_9cb97930-4f1d-5e92-bafa-de797f12d994", "source": 62}
+{"club_id": "b9bb62f2a55c8ca78ab0", "association_code": "JAM", "canonical_name": "Gray’s Inn SC", "seed_id": "gc_6857b298-50fb-553d-96ba-4f492a3a31c6", "source": 62}
+{"club_id": "7f12a56b2b5a490e3c39", "association_code": "JAM", "canonical_name": "Harbour View", "seed_id": "gc_de81eb60-5422-50a5-90c5-a30f7c2bb7b1", "source": 20}
+{"club_id": "bf74c1eee460355b2994", "association_code": "JAM", "canonical_name": "Humble Lions F.C.", "seed_id": "gc_e6dd3e33-869e-5e25-9b09-56c7f5049664", "source": 32}
+{"club_id": "fbbf91c477ed3db6dbad", "association_code": "JAM", "canonical_name": "Jamaica Defence Force", "seed_id": "gc_890a27b0-ade1-51af-9ab0-35db48f4d8a3", "source": 62}
+{"club_id": "7e811545599e1449af83", "association_code": "JAM", "canonical_name": "Lime Hall CC", "seed_id": "gc_bd3ebc2d-acdc-5bc7-8802-167786fd32f5", "source": 62}
+{"club_id": "b0f4326f364ed3d784fb", "association_code": "JAM", "canonical_name": "Meadforest FC", "seed_id": "gc_d85b096d-76d8-5827-a5d0-63134be742e4", "source": 62}
+{"club_id": "c172e65aef41e04afe2d", "association_code": "JAM", "canonical_name": "Molynes United", "seed_id": "gc_1da6657c-3299-54df-9028-0378e74a77ea", "source": 20}
+{"club_id": "2ddc4c576e926bd3f80e", "association_code": "JAM", "canonical_name": "Montego Bay United", "seed_id": "gc_204e87a1-d20c-5324-a2be-39b4e7d85697", "source": 20}
+{"club_id": "9431171c118b373d3f7a", "association_code": "JAM", "canonical_name": "Mount Pleasant FA", "seed_id": "gc_8b8dd62f-5cc5-5255-8ca1-1f4c760e7f29", "source": "R6"}
+{"club_id": "b4076a4b0a72530acd84", "association_code": "JAM", "canonical_name": "Petersfield FC", "seed_id": "gc_df4c6865-4860-5c97-974c-b65346b9e95b", "source": 62}
+{"club_id": "acf817111d34498f713d", "association_code": "JAM", "canonical_name": "Portmore United FC", "seed_id": "gc_bcd0ce5e-a85b-56f2-9541-c88c13c93ea6", "source": "R6"}
+{"club_id": "28a3ad0d974ef3621b05", "association_code": "JAM", "canonical_name": "Racing United", "seed_id": "gc_fcf0f146-5ab9-5c78-8b45-2bc6feb67853", "source": 20}
+{"club_id": "1340fc512f888a9b0663", "association_code": "JAM", "canonical_name": "Reno FC", "seed_id": "gc_91412ca4-2070-5239-a7d2-d310cba0394d", "source": 62}
+{"club_id": "f44450435ca31b107fcf", "association_code": "JAM", "canonical_name": "Roaring Rivers FC", "seed_id": "gc_6fca08e6-c4b6-51fb-b756-7757b4acb3bd", "source": 62}
+{"club_id": "5902c69d418ba4776eac", "association_code": "JAM", "canonical_name": "STETHS Elite", "seed_id": "gc_f0e94a0d-1a39-5726-a64f-2047f22a5902", "source": 62}
+{"club_id": "f5d3cf4c8d390adc1cf5", "association_code": "JAM", "canonical_name": "Sakka Club Brown’s Town", "seed_id": "gc_58be49ff-56fe-5a05-a69b-0e6387a1b019", "source": 62}
+{"club_id": "79c404494f175b89ee6e", "association_code": "JAM", "canonical_name": "Spanish Town Police F.C.", "seed_id": "gc_64845b93-db3f-5966-82ba-1eee4c59691f", "source": 20}
+{"club_id": "0abad0e273a4f2bbe2c9", "association_code": "JAM", "canonical_name": "St Bess United", "seed_id": "gc_8908d007-58f2-54af-b8a7-1101b3b0314f", "source": 62}
+{"club_id": "455c3403eb0ff288c6d4", "association_code": "JAM", "canonical_name": "Tivoli Gardens", "seed_id": "gc_e66223e7-bac0-50f3-afa8-c9d16df8bea0", "source": 20}
+{"club_id": "ffaaed9a6f969f3e6d9e", "association_code": "JAM", "canonical_name": "Treasure Beach F.C.", "seed_id": "gc_56e787cc-0948-5606-8863-cbe665868ceb", "source": 20}
+{"club_id": "2539b1adb7b2b3e8095e", "association_code": "JAM", "canonical_name": "Tru-Juice F.C.", "seed_id": "gc_65c9a561-216b-5893-9c16-8f8549369a28", "source": 32}
+{"club_id": "61b1b55d6d9cbd724ed7", "association_code": "JAM", "canonical_name": "Waterhouse", "seed_id": "gc_16e7da02-1874-52ba-a221-52549c751c0e", "source": 20}
+{"club_id": "a81afb43e2a1c9442101", "association_code": "JAM", "canonical_name": "Wifi United", "seed_id": "gc_abd1094b-5084-5783-b52b-1193759d04ce", "source": 62}
+{"club_id": "0de47179aa988dbd3b9e", "association_code": "MEX", "canonical_name": "ACF Zapotlanejo", "seed_id": "gc_a2f5be31-5616-5ac6-9e65-ba3b58d87691", "source": 7}
+{"club_id": "e62aaf52c7cb897e9a53", "association_code": "MEX", "canonical_name": "ACF Zapotlanejo (TDP)", "seed_id": "gc_6686f6d9-ddfe-57a6-8560-e3c457e1b7a2", "source": 9}
+{"club_id": "ac3648350d94d960e1fb", "association_code": "MEX", "canonical_name": "Academia Dragones (TDP)", "seed_id": "gc_73cca4ca-5c97-5764-81e6-bad246b7ab61", "source": 9}
+{"club_id": "adda77503f38dbb04083", "association_code": "MEX", "canonical_name": "Académicos UGM (TDP)", "seed_id": "gc_35a28f53-92c4-5897-80e4-090f7a817e77", "source": 9}
+{"club_id": "c20ecba0b3a9faceee11", "association_code": "MEX", "canonical_name": "Académicos de la SEED (TDP)", "seed_id": "gc_6e456ee6-7ba1-5bb4-8865-b0116cbda5af", "source": 14}
+{"club_id": "fb05c18e62b4d4367bb0", "association_code": "MEX", "canonical_name": "Acámbaro", "seed_id": "gc_d586a324-8d99-5097-bcae-b7eae4420268", "source": 8}
+{"club_id": "d327ff3739851093e834", "association_code": "MEX", "canonical_name": "Afouteza Xalapa (TDP)", "seed_id": "gc_76bea9da-8b3e-58c3-9c42-8a8aff2460cc", "source": 14}
+{"club_id": "e6f673799ffa6d1aec5b", "association_code": "MEX", "canonical_name": "Agaveros (TDP)", "seed_id": "gc_46499ecc-d537-567f-8d6a-6abb2fd035f9", "source": 9}
+{"club_id": "233386b45ff4c07395a0", "association_code": "MEX", "canonical_name": "Aguacateros CDU", "seed_id": "gc_3df06b89-fc98-57a2-958f-3e90e3224731", "source": 8}
+{"club_id": "39370ee0d353cf130785", "association_code": "MEX", "canonical_name": "Aguacateros CDU (TDP)", "seed_id": "gc_9371384c-a9f9-5aab-b4c9-8008cc777c05", "source": 14}
+{"club_id": "7582a25f44b8a5bbf6a7", "association_code": "MEX", "canonical_name": "Ajolotes Lerma (TDP)", "seed_id": "gc_ab7cf3dd-0904-5692-9120-048b0e902aef", "source": 9}
+{"club_id": "f6103360e886337674e9", "association_code": "MEX", "canonical_name": "Alacranes de Durango", "seed_id": "gc_0a1233be-eb11-5da1-87a7-196c545a8524", "source": 7}
+{"club_id": "5e876fd2dfceb3345de9", "association_code": "MEX", "canonical_name": "Alebrijes CDMX (TDP)", "seed_id": "gc_46dc6edf-a4ff-51f0-a954-4d477aaa0482", "source": 9}
+{"club_id": "ae019cef14deba5cb62f", "association_code": "MEX", "canonical_name": "Alebrijes Teotihuacán (TDP)", "seed_id": "gc_14534ac5-06b0-590e-9f6a-727d52ca6999", "source": 9}
+{"club_id": "350128673bc9732f01ce", "association_code": "MEX", "canonical_name": "Alebrijes de Oaxaca", "seed_id": "gc_a8514d79-b4ba-59a2-82e5-209e01228445", "source": 6}
+{"club_id": "7391ec7add5968d35ce9", "association_code": "MEX", "canonical_name": "Alebrijes de Oaxaca (TDP)", "seed_id": "gc_4c10206b-4cae-594e-a36b-76751f12bdec", "source": 9}
+{"club_id": "29e98bc8bda86a9a9597", "association_code": "MEX", "canonical_name": "Alfarero de Tlaquepaque (TDP)", "seed_id": "gc_35b2bdbf-7cdc-5ba3-8b6d-67f88b423f5c", "source": 14}
+{"club_id": "6bea6bf8b8309e4ba236", "association_code": "MEX", "canonical_name": "Alfareros de Tonalá (TDP)", "seed_id": "gc_dc8d1216-610f-5047-8f27-00905425ea3c", "source": 9}
+{"club_id": "f7ddaf888a2dc3c16f23", "association_code": "MEX", "canonical_name": "América TDP", "seed_id": "gc_e634226d-77d9-5fbd-800a-ad69b698c797", "source": 14}
+{"club_id": "a57099e6aa805a1788a9", "association_code": "MEX", "canonical_name": "Antequera (TDP)", "seed_id": "gc_3ed227a2-6bd7-5e0e-bf22-8a2457f92d51", "source": 9}
+{"club_id": "51f3d3ac54ab0cfe5a07", "association_code": "MEX", "canonical_name": "Aragón (TDP)", "seed_id": "gc_aaa4eb42-20a9-57f3-9619-4f7c1b91525e", "source": 9}
+{"club_id": "d63e81ca999499d4e948", "association_code": "MEX", "canonical_name": "Arietes (TDP)", "seed_id": "gc_afe817e7-0dbd-5c4d-8c50-f63ae5a3aabc", "source": 9}
+{"club_id": "6d40aa6db5546a7a11bb", "association_code": "MEX", "canonical_name": "Around Soccer (TDP)", "seed_id": "gc_1181fd03-091b-5f1e-9979-845823e622ba", "source": 9}
+{"club_id": "e6e07af49bd6e64e3fce", "association_code": "MEX", "canonical_name": "Artesanos Huixquilucan (TDP)", "seed_id": "gc_7f842575-6859-585a-9192-c698bc8f9768", "source": 14}
+{"club_id": "e35061d526ee267fc8a5", "association_code": "MEX", "canonical_name": "Artesanos Metepec", "seed_id": "gc_5b2306e8-76e3-5e3d-8e6b-e12af50309b6", "source": 8}
+{"club_id": "64e7b66e158748672602", "association_code": "MEX", "canonical_name": "Artesanos Metepec (TDP)", "seed_id": "gc_b16f303d-e83f-5428-8c29-598f8fa62bcc", "source": 9}
+{"club_id": "7ea02f3d29d4cc5f72f6", "association_code": "MEX", "canonical_name": "Astilleros (TDP)", "seed_id": "gc_8ba73af8-23f0-5196-bbd1-9a0a78781500", "source": 9}
+{"club_id": "1167f7bf8cc55cc39bd3", "association_code": "MEX", "canonical_name": "Atlante", "seed_id": "gc_bfcf9946-7124-5771-a8a0-0583e9fc7b4f", "source": 10}
+{"club_id": "300cd47e690b46dccef2", "association_code": "MEX", "canonical_name": "Atlas FC", "seed_id": "gc_78f505bb-efa3-5d0c-806e-8c4974f7e03b", "source": "R6"}
+{"club_id": "b96d7748eb5f6208aa79", "association_code": "MEX", "canonical_name": "Atlético Acaponeta (TDP)", "seed_id": "gc_88106c7d-e513-557b-b29a-313aa927b3b7", "source": 9}
+{"club_id": "ec1e73fdcdad365c6f27", "association_code": "MEX", "canonical_name": "Atlético Boca del Río (TDP)", "seed_id": "gc_9528d991-c139-55c7-aea7-d3487cfad1cf", "source": 9}
+{"club_id": "bc4734f38cd7533af7c4", "association_code": "MEX", "canonical_name": "Atlético Campesinos (TDP)", "seed_id": "gc_de7f7840-0167-5837-b1f6-180ac175f047", "source": 9}
+{"club_id": "3176cc2f471c9125f49f", "association_code": "MEX", "canonical_name": "Atlético Celaya", "seed_id": "gc_771249fa-07f4-50e6-8c88-b5c77c0e0e9d", "source": 33}
+{"club_id": "f8223947212540c48ef4", "association_code": "MEX", "canonical_name": "Atlético Celaya B", "seed_id": "gc_9122ee7d-bba7-5df6-8265-b9d7e5083050", "source": 49}
+{"club_id": "bc3505efe4370d9cbbbe", "association_code": "MEX", "canonical_name": "Atlético Cuauhtémoc (TDP)", "seed_id": "gc_7eb52b0f-9742-51c6-abab-525acd9d564c", "source": 14}
+{"club_id": "f08a5771c8b358db7780", "association_code": "MEX", "canonical_name": "Atlético Cuernavaca (TDP)", "seed_id": "gc_75e44fa5-9eee-54bb-98bd-5bed6a25a9e0", "source": 9}
+{"club_id": "7b3e377c8c9622c065fe", "association_code": "MEX", "canonical_name": "Atlético ECCA (TDP)", "seed_id": "gc_0147c2de-7345-5ef2-9c17-ddaaa4ddba6e", "source": 9}
+{"club_id": "d44bfa746eca513d9460", "association_code": "MEX", "canonical_name": "Atlético Hidalgo", "seed_id": "gc_0ce12a56-68dc-5942-8de5-4f86ca9f72ed", "source": 7}
+{"club_id": "d9c1a6f97631d5bba786", "association_code": "MEX", "canonical_name": "Atlético Hidalgo TDP", "seed_id": "gc_b1bfc1fc-aeb2-5b98-89ef-5a425e54b109", "source": 14}
+{"club_id": "412efbbe66e4e11c4c9e", "association_code": "MEX", "canonical_name": "Atlético Inter Capital (TDP)", "seed_id": "gc_6914d042-ca09-552e-931e-2ad9647fc89a", "source": 9}
+{"club_id": "60e606b908659f0b593c", "association_code": "MEX", "canonical_name": "Atlético La Paz", "seed_id": "gc_eae264da-20c9-5749-aab9-2e0fb6ce2583", "source": 6}
+{"club_id": "012cd8b937e70b9369a8", "association_code": "MEX", "canonical_name": "Atlético Leonés (TDP)", "seed_id": "gc_4030fe0b-0c12-5ff4-af6d-139d3169ac3b", "source": 9}
+{"club_id": "12c08fde1e53bd615911", "association_code": "MEX", "canonical_name": "Atlético Morelia", "seed_id": "gc_7bca80ea-cec6-571f-8915-eb3eb8b80bff", "source": 6}
+{"club_id": "61e4c2de8588de86493c", "association_code": "MEX", "canonical_name": "Atlético Morelia – Universidad Michoacana (TDP)", "seed_id": "gc_7b5cf3f2-eea2-5c5d-8783-ac20b46886bd", "source": 9}
+{"club_id": "adedfa0d618fb805d185", "association_code": "MEX", "canonical_name": "Atlético Nayarit (TDP)", "seed_id": "gc_9ecca506-e6a1-5019-b7c4-420dcfc300be", "source": 9}
+{"club_id": "ed31b3fddddebb6de139", "association_code": "MEX", "canonical_name": "Atlético Punto Sur (TDP)", "seed_id": "gc_013135e6-9de7-54dc-82b4-313d3ccda0db", "source": 9}
+{"club_id": "6a757e6dfd9dd848369d", "association_code": "MEX", "canonical_name": "Atlético San Luis", "seed_id": "gc_91584ba9-ff59-5516-b237-aecdf366d80f", "source": "R6"}
+{"club_id": "ec52aed6e77e34509b65", "association_code": "MEX", "canonical_name": "Atlético Sierra Hermosa (TDP)", "seed_id": "gc_8f8854fb-b441-5230-9cc1-b33d9bf80251", "source": 14}
+{"club_id": "87229db6f03bb57ed7c0", "association_code": "MEX", "canonical_name": "Atlético Tesistán (TDP)", "seed_id": "gc_e37ea375-573d-54ea-bf1e-a41f63d32c17", "source": 9}
+{"club_id": "23f6b80d7db17c54067a", "association_code": "MEX", "canonical_name": "Atlético Tibu (TDP)", "seed_id": "gc_1ec1968e-d435-5ce6-8f96-6bc15d10cd33", "source": 9}
+{"club_id": "5c5e688753f0edd4c065", "association_code": "MEX", "canonical_name": "Atlético Tijuana (TDP)", "seed_id": "gc_8daf93c1-53db-5239-968f-72494efb7bb1", "source": 9}
+{"club_id": "40afced0892e66876885", "association_code": "MEX", "canonical_name": "Atlético Toltecas (TDP)", "seed_id": "gc_21a7a7a4-4e46-532e-a3bb-ec7eca9a4760", "source": 9}
+{"club_id": "08cdf0c0270b17a24d2f", "association_code": "MEX", "canonical_name": "Atlético de La Plata (TDP)", "seed_id": "gc_ac8384bb-0cde-57f5-8142-4ce4d71e3798", "source": 14}
+{"club_id": "8698ace8146b2dae259d", "association_code": "MEX", "canonical_name": "Aves Blancas (TDP)", "seed_id": "gc_9881c3ee-5692-5e7a-98c2-1abef731bad0", "source": 9}
+{"club_id": "498f58ec96db7406491f", "association_code": "MEX", "canonical_name": "Ayense", "seed_id": "gc_74df7299-0b2e-513a-8583-046bfe90f8ea", "source": 8}
+{"club_id": "0881fa81450fc30413bc", "association_code": "MEX", "canonical_name": "Aztecas AMF Soccer (TDP)", "seed_id": "gc_a824e3d3-274a-50eb-a5dd-f20e687e8f9a", "source": 9}
+{"club_id": "4265a96fb6730f11204a", "association_code": "MEX", "canonical_name": "Azucareros de Tezonapa (TDP)", "seed_id": "gc_32162f06-3bdb-5c06-941a-ebfd8a088f82", "source": 9}
+{"club_id": "17525c85f2a4906853fc", "association_code": "MEX", "canonical_name": "Azul Real Jilo (TDP)", "seed_id": "gc_c0369986-0dd7-5f8d-beed-bc98f2b665f3", "source": 14}
+{"club_id": "4077a420d5bc41021617", "association_code": "MEX", "canonical_name": "BFC (TDP)", "seed_id": "gc_64893de9-1187-5108-b38f-e2b902330390", "source": 14}
+{"club_id": "52d569e40a6376deab49", "association_code": "MEX", "canonical_name": "Balam (TDP)", "seed_id": "gc_ac229124-db6f-5fbd-9e2b-b0281a830bfc", "source": 14}
+{"club_id": "324bfde424e845fb0dd9", "association_code": "MEX", "canonical_name": "Balam–Jaguares (TDP)", "seed_id": "gc_65684f6a-a1ad-5a50-ae92-f82f83d8d996", "source": 9}
+{"club_id": "6cd5361306b09da4ef0d", "association_code": "MEX", "canonical_name": "Bombarderos de Tecámac (TDP)", "seed_id": "gc_b84e173e-722e-5d7c-964b-7fa8cffa4695", "source": 9}
+{"club_id": "5e4c0dde4442b5a1a55c", "association_code": "MEX", "canonical_name": "Boston Cancún (TDP)", "seed_id": "gc_574af515-1253-5374-a4f5-85b666d55287", "source": 9}
+{"club_id": "65c44809aaaafe60101c", "association_code": "MEX", "canonical_name": "Brujas Soccer (TDP)", "seed_id": "gc_5f6feb82-d6e3-58bd-b134-95eab387385a", "source": 14}
+{"club_id": "8749c66711a5c1f945a7", "association_code": "MEX", "canonical_name": "Bucaneros (TDP)", "seed_id": "gc_fb2678d4-732a-544c-b370-6273148093a7", "source": 9}
+{"club_id": "5e3681794e538f4b81d7", "association_code": "MEX", "canonical_name": "CAFESSA (TDP)", "seed_id": "gc_4b105546-dd57-5349-b9cb-e509ff659678", "source": 9}
+{"club_id": "14766757f5a7688e1eac", "association_code": "MEX", "canonical_name": "CAR América Leyendas (TDP)", "seed_id": "gc_1829a22c-f154-505a-b7a7-d8ab9e1b9378", "source": 9}
+{"club_id": "4ed0e8fed5bc25a58847", "association_code": "MEX", "canonical_name": "CAR Toros (TDP)", "seed_id": "gc_59c1e46c-fdd3-50d9-bc10-5f3617cc5073", "source": 9}
+{"club_id": "7f456598d4dec16c69e9", "association_code": "MEX", "canonical_name": "CARSAF (TDP)", "seed_id": "gc_8fb55b83-7117-5127-9547-999d28f8e51d", "source": 9}
+{"club_id": "361ff55cbaea09ae6ba7", "association_code": "MEX", "canonical_name": "CD Guadalajara", "seed_id": "gc_ccec7875-bde9-5d86-8092-24d8db709616", "source": "R6"}
+{"club_id": "1bd819bc6d3e28f7c325", "association_code": "MEX", "canonical_name": "CDM (TDP)", "seed_id": "gc_a9436eb5-2b2b-55cd-87c3-805137900315", "source": 14}
+{"club_id": "079d666d3a2e1c776f92", "association_code": "MEX", "canonical_name": "CEFAR Azul Iztacalco (TDP)", "seed_id": "gc_f432b208-29ea-56bd-8611-8a71668d9ae7", "source": 14}
+{"club_id": "8953b5d419dff83ab21e", "association_code": "MEX", "canonical_name": "CEFOMH (TDP)", "seed_id": "gc_1375d0de-caf7-51b3-94cf-ff2a1cc720d4", "source": 14}
+{"club_id": "02033c567ae7b2e272c7", "association_code": "MEX", "canonical_name": "CEFOR 3030 (TDP)", "seed_id": "gc_7751b174-1cee-5152-8329-680b47f94c10", "source": 9}
+{"club_id": "ab2cef0fbad874de1fb8", "association_code": "MEX", "canonical_name": "CEFOR Chiapas (TDP)", "seed_id": "gc_4178fc25-f5b7-57c1-94aa-f7b3e1c8ea1f", "source": 9}
+{"club_id": "ae86b7c2362b3a58d363", "association_code": "MEX", "canonical_name": "CEPROFFA (TDP)", "seed_id": "gc_30ef0516-e9f9-5232-b909-67e10b87577e", "source": 9}
+{"club_id": "5b80e3feaf685cdc0f63", "association_code": "MEX", "canonical_name": "CF Monterrey", "seed_id": "gc_c2219ac0-88d8-57ae-9f2e-fb60c53ad0a9", "source": "R6"}
+{"club_id": "0dc5c66fed8ee24c6d9a", "association_code": "MEX", "canonical_name": "CF Pachuca", "seed_id": "gc_88210c21-9b57-546f-b7f9-88398cd4e696", "source": "R6"}
+{"club_id": "f9caec01430a45cb965c", "association_code": "MEX", "canonical_name": "CH Fútbol Club (TDP)", "seed_id": "gc_36a8e89d-a6b8-5b6b-96a2-b65157b4cc1f", "source": 9}
+{"club_id": "3c4f1e6f5e04c8c1fb4b", "association_code": "MEX", "canonical_name": "CID Leones Negros Toluca (TDP)", "seed_id": "gc_2f9ae056-f772-52ba-a5b0-7758779c4816", "source": 9}
+{"club_id": "162cd9a328f71bedf546", "association_code": "MEX", "canonical_name": "CILESI (TDP)", "seed_id": "gc_91b95ca3-9b5e-59be-ab24-36a659816f1d", "source": 9}
+{"club_id": "573c10aa569091589418", "association_code": "MEX", "canonical_name": "Caballeros de Córdoba (TDP)", "seed_id": "gc_28d631c9-a980-5229-98f3-4208ff2a5cb1", "source": 9}
+{"club_id": "05f7baa4219bbcfc8f7a", "association_code": "MEX", "canonical_name": "Cachanillas (TDP)", "seed_id": "gc_12fb8be9-8077-5035-bf6b-5ad35cc78ef9", "source": 9}
+{"club_id": "5460a15d68074cc3eead", "association_code": "MEX", "canonical_name": "Cachorros de León (TDP)", "seed_id": "gc_4f2d33bf-e467-593e-b98f-1832760d0cb1", "source": 9}
+{"club_id": "aef7c835ec35f8e673b2", "association_code": "MEX", "canonical_name": "Cadereyta (TDP)", "seed_id": "gc_be37df3a-9fc3-578e-832b-183f26671601", "source": 9}
+{"club_id": "ba94786c7ba1b2ac3317", "association_code": "MEX", "canonical_name": "Cafeteros de Atlixco (TDP)", "seed_id": "gc_03b394ac-9a97-5413-a776-ffc220c90b25", "source": 9}
+{"club_id": "e21eea0b9c0df8d06c97", "association_code": "MEX", "canonical_name": "Caja Oblatos", "seed_id": "gc_8313f7bc-682a-5705-b6b1-811c2afe1ea6", "source": 8}
+{"club_id": "2f101a82cb0d9db0a0de", "association_code": "MEX", "canonical_name": "Caja Oblatos (TDP)", "seed_id": "gc_19dd6647-1553-5a29-adb7-0ac944d49dfc", "source": 14}
+{"club_id": "3c8e055c2e1f473eb0be", "association_code": "MEX", "canonical_name": "Caja Oblatos Tlajomulco (TDP)", "seed_id": "gc_0813521d-36b8-5cb2-a022-3939d91b53d7", "source": 9}
+{"club_id": "799e262299ec05b61ffc", "association_code": "MEX", "canonical_name": "Cajeteros Celaya (TDP)", "seed_id": "gc_5a5682c9-41dd-5b1a-875a-04baa1b8fcac", "source": 9}
+{"club_id": "a018c6a45846b51dc85e", "association_code": "MEX", "canonical_name": "Calor", "seed_id": "gc_cbd3548f-745e-5131-a02c-554c19d09699", "source": 7}
+{"club_id": "a96014060606d22b2794", "association_code": "MEX", "canonical_name": "Calor Torreón (TDP)", "seed_id": "gc_3cab127b-f686-5058-865f-de6044d933c9", "source": 9}
+{"club_id": "916c5bf00c1f7e6d5f42", "association_code": "MEX", "canonical_name": "Cancún", "seed_id": "gc_5139266c-abe0-5caa-8469-9be579a2e41d", "source": 6}
+{"club_id": "552c7da3b582e15c9045", "association_code": "MEX", "canonical_name": "Cantera Coka (TDP)", "seed_id": "gc_78adb163-eaeb-51d1-9634-f38b59b893fc", "source": 9}
+{"club_id": "461a4dfb540cfc1cddc3", "association_code": "MEX", "canonical_name": "Cantera Rojiblancos (TDP)", "seed_id": "gc_7748e6b9-e23b-502a-b5f2-ab3e6f5d045e", "source": 9}
+{"club_id": "ec9e723fd052d4aa551a", "association_code": "MEX", "canonical_name": "Caudillos de Morelos (TDP)", "seed_id": "gc_b247124b-4e01-5795-b9f6-ff4da3a3d0aa", "source": 9}
+{"club_id": "b45229435841b4288674", "association_code": "MEX", "canonical_name": "Cañoneros", "seed_id": "gc_051d4186-43d7-5d34-9956-fe4949924dfd", "source": 7}
+{"club_id": "6e1fcc9063ecfea4d0e1", "association_code": "MEX", "canonical_name": "Cañoneros (TDP)", "seed_id": "gc_2660b938-1bc0-541f-911c-533b873a050a", "source": 9}
+{"club_id": "8c9228830ad7ae7224fb", "association_code": "MEX", "canonical_name": "Cefor Cuauhtémoc Blanco (TDP)", "seed_id": "gc_33e29802-c067-5592-b342-e62e79f4d20a", "source": 9}
+{"club_id": "9cfc9d2f31cb536ae8ef", "association_code": "MEX", "canonical_name": "Cefor Mexiquense (TDP)", "seed_id": "gc_7775167f-9236-5eaa-8d7e-ca43d521d639", "source": 9}
+{"club_id": "248be5e4524d313f6e88", "association_code": "MEX", "canonical_name": "Cefor Promotora San Luis (TDP)", "seed_id": "gc_2a522969-7d8f-5308-a65e-bac2beca32d1", "source": 9}
+{"club_id": "836b443613584de87071", "association_code": "MEX", "canonical_name": "Ceforma (TDP)", "seed_id": "gc_8ad755b6-b895-5189-a0b6-e806c6563363", "source": 9}
+{"club_id": "ceb8004d2b2dc37fff4b", "association_code": "MEX", "canonical_name": "Celaya", "seed_id": "gc_94d3826d-5778-5433-b38e-c1d0777d58e4", "source": 7}
+{"club_id": "2067bd87b2c5c29dce0e", "association_code": "MEX", "canonical_name": "Celaya Linces (TDP)", "seed_id": "gc_3bf524a7-f149-5fda-b436-58595930c3e5", "source": 9}
+{"club_id": "ef097a048fcb4931be7b", "association_code": "MEX", "canonical_name": "Centro Especializado de Fútbolistas LU (TDP)", "seed_id": "gc_6bdf13ed-a71e-58ca-a84a-9544a1a4da79", "source": 14}
+{"club_id": "e4030f94c5a1042f4129", "association_code": "MEX", "canonical_name": "Centro de Talentos Volten (TDP)", "seed_id": "gc_24687bf8-99c1-545f-a237-0dcc45f56b43", "source": 14}
+{"club_id": "8b2c8527a5a949dc681f", "association_code": "MEX", "canonical_name": "Chapulineros de Oaxaca", "seed_id": "gc_8f87be02-539c-5207-a07d-b3c5a2b1a79e", "source": 7}
+{"club_id": "d1522573b93eccd6245f", "association_code": "MEX", "canonical_name": "Chapulineros de Oaxaca (TDP)", "seed_id": "gc_dac105c5-f450-5840-ac41-379b1a68b7a3", "source": 9}
+{"club_id": "25e4cab04d842433ec55", "association_code": "MEX", "canonical_name": "Charales de Chapala (TDP)", "seed_id": "gc_f7ecfefb-910d-5a12-8124-5aee4f84f765", "source": 9}
+{"club_id": "6cc5486b41c586fe71d2", "association_code": "MEX", "canonical_name": "Chayoteros Ixtac (TDP)", "seed_id": "gc_e8b40b6a-68f1-54c2-bdc9-a3a3467d8d76", "source": 14}
+{"club_id": "552e3c3b44fa9a232dbd", "association_code": "MEX", "canonical_name": "Chetumal (TDP)", "seed_id": "gc_0f3c0cf8-6c46-5182-a069-4b307fe5704d", "source": 9}
+{"club_id": "cb647fe23a52f7816cf1", "association_code": "MEX", "canonical_name": "Chilpancingo", "seed_id": "gc_ea2a84c0-e718-51a8-b1ec-1561613b2c2e", "source": 7}
+{"club_id": "d9a0ef5ec89d2d1b03bc", "association_code": "MEX", "canonical_name": "Ciervos", "seed_id": "gc_1215477b-67ce-57b6-b414-710c1b9b8039", "source": 7}
+{"club_id": "c95c3ca3b9623be9ae8e", "association_code": "MEX", "canonical_name": "Cihuatlán (TDP)", "seed_id": "gc_62ccc9e5-42c1-5d44-8098-59b94020c4fd", "source": 9}
+{"club_id": "7f148c9069c923e544c1", "association_code": "MEX", "canonical_name": "Cimarrones de Sonora", "seed_id": "gc_9ea796d5-ba94-5eb3-ad3c-1a16bd8294a1", "source": 7}
+{"club_id": "f7953553ca327e4d362a", "association_code": "MEX", "canonical_name": "Cimarrones de Sonora (TDP)", "seed_id": "gc_170a6067-b965-5158-bae3-300e187962aa", "source": 9}
+{"club_id": "66179ed94aca82e0d327", "association_code": "MEX", "canonical_name": "Club América", "seed_id": "gc_367231e4-0dd0-559a-9b91-b66834cdcc84", "source": "R6"}
+{"club_id": "c404e0df7809681cbe1b", "association_code": "MEX", "canonical_name": "Club León", "seed_id": "gc_940faa93-a05d-55d7-a604-9b6c10eccfb3", "source": "R6"}
+{"club_id": "85ffa905143389a9fe69", "association_code": "MEX", "canonical_name": "Club RX (TDP)", "seed_id": "gc_63ff0228-032c-5641-a339-2ee256d6b4fa", "source": 14}
+{"club_id": "92590e7711884f0668d1", "association_code": "MEX", "canonical_name": "Club Tijuana", "seed_id": "gc_d88d88e5-f819-5fc6-a5e0-5ced237f9b59", "source": "R6"}
+{"club_id": "01c516610233c8fd5abf", "association_code": "MEX", "canonical_name": "Cobras Fut Premier (TDP)", "seed_id": "gc_96c43e62-f872-5126-bdeb-647b6dc60825", "source": 9}
+{"club_id": "4fd90640ae673e185079", "association_code": "MEX", "canonical_name": "Colegio Once México (TDP)", "seed_id": "gc_39799214-4b8c-5b97-8b36-1b12e07f4f42", "source": 14}
+{"club_id": "5a8dffa7a49a0ece675c", "association_code": "MEX", "canonical_name": "Colibríes", "seed_id": "gc_6f349619-bf12-543a-a04a-0e06b1d3b78f", "source": 33}
+{"club_id": "3f26b6b12230d204241d", "association_code": "MEX", "canonical_name": "Colima", "seed_id": "gc_e954deea-3bb8-58b6-9491-b8f6d314493c", "source": 7}
+{"club_id": "95f76524a1684c9d4299", "association_code": "MEX", "canonical_name": "Conejos de Tuxtepec (TDP)", "seed_id": "gc_4be595f9-cd7a-5203-9f82-4fd613798f9b", "source": 9}
+{"club_id": "1cfe4a052211a88d3a27", "association_code": "MEX", "canonical_name": "Cordobés", "seed_id": "gc_4260032b-c89f-5bd8-9381-3df28932327d", "source": 7}
+{"club_id": "6df719d37d67c36333d4", "association_code": "MEX", "canonical_name": "Cordobés (TDP)", "seed_id": "gc_dd8e1fa9-144c-57a7-b019-cf53dcbd705d", "source": 9}
+{"club_id": "411e687e417bc5fea88c", "association_code": "MEX", "canonical_name": "Correcaminos UAT", "seed_id": "gc_e4b747b3-061d-5eb6-b86c-4ee1ecf6a742", "source": 6}
+{"club_id": "40da8575e4992c622a63", "association_code": "MEX", "canonical_name": "Correcaminos UAT (TDP)", "seed_id": "gc_1e2ca09c-0484-51a2-9e15-bda44cfce90c", "source": 9}
+{"club_id": "88cafae413ad606b48e5", "association_code": "MEX", "canonical_name": "Corsarios de Campeche (TDP)", "seed_id": "gc_5b2c1bb8-874f-59f8-8d64-1f5ab87646a4", "source": 9}
+{"club_id": "04cad0f9579a7b499aed", "association_code": "MEX", "canonical_name": "Coyotes Neza (TDP)", "seed_id": "gc_e62f831c-f206-5e96-86a6-99b70bcab7ba", "source": 9}
+{"club_id": "cd8a78043d6784c2a07a", "association_code": "MEX", "canonical_name": "Cruz Azul", "seed_id": "gc_25a5d140-45db-5f00-8f4a-8a5dedfbbcab", "source": "R6"}
+{"club_id": "58f1f3f4e5ec85ae77d3", "association_code": "MEX", "canonical_name": "Cruz Azul Hidalgo", "seed_id": "gc_70ba2b54-3d9e-5542-8310-712478886635", "source": 11}
+{"club_id": "479053e87a805b6a79d6", "association_code": "MEX", "canonical_name": "Cruz Azul Lagunas", "seed_id": "gc_e8afa2f3-8ee2-5245-9739-71e6edae1cc9", "source": 9}
+{"club_id": "9894727faa1b119125cb", "association_code": "MEX", "canonical_name": "Cruz Azul Tultepec (TDP)", "seed_id": "gc_7667cb02-ae5a-5fdd-b4dc-a564c61cda4f", "source": 14}
+{"club_id": "e6cb827d19933a2596d8", "association_code": "MEX", "canonical_name": "Cuemanco (TDP)", "seed_id": "gc_f292ab96-4614-5032-9ed0-c4384af4f9c5", "source": 9}
+{"club_id": "c8d0d1c758aa4ce3dd2c", "association_code": "MEX", "canonical_name": "Cuervos Tec Nuevo León (TDP)", "seed_id": "gc_342f7cbd-fd97-57a8-9536-e694b6247953", "source": 9}
+{"club_id": "032deaf37646bc64f735", "association_code": "MEX", "canonical_name": "Cóndor (TDP)", "seed_id": "gc_cd6f556e-f88a-5cc0-b18b-5ce789dbc098", "source": 14}
+{"club_id": "011e8a2e42db773c453a", "association_code": "MEX", "canonical_name": "Córdoba (TDP)", "seed_id": "gc_f25c4a52-1b53-55f6-9a85-6adbe550a709", "source": 9}
+{"club_id": "dcb12051fbbc3e1c3065", "association_code": "MEX", "canonical_name": "Datileros de San Luis RC (TDP)", "seed_id": "gc_7daf37c0-e72e-56fe-9681-d993f4cb23ca", "source": 9}
+{"club_id": "223281c3f4e42bca24bc", "association_code": "MEX", "canonical_name": "Delfines Baja (TDP)", "seed_id": "gc_bc2f9861-1133-5c27-8fa3-c5ee2ea1b149", "source": 9}
+{"club_id": "69faea3f9483df8c576d", "association_code": "MEX", "canonical_name": "Delfines UGM (TDP)", "seed_id": "gc_00fae870-0349-52cb-9e1f-7ac262e9a40e", "source": 9}
+{"club_id": "e84701d1b5c487c0cf02", "association_code": "MEX", "canonical_name": "Delfines Universidad de Sotavento (TDP)", "seed_id": "gc_17e56386-ee3d-54fc-95c0-0c97bdce4786", "source": 14}
+{"club_id": "e2850b3d62cee3a3c9ca", "association_code": "MEX", "canonical_name": "Delfines de Abasolo (TDP)", "seed_id": "gc_8f277f77-3558-5bcf-9ceb-676cee1ee65b", "source": 9}
+{"club_id": "cebc6039e6127e4a7610", "association_code": "MEX", "canonical_name": "Delfines de Coatzacoalcos", "seed_id": "gc_2c7e8015-45be-5b56-9892-3ef1a114b914", "source": 9}
+{"club_id": "5558dac438578248ba32", "association_code": "MEX", "canonical_name": "Delta (TDP)", "seed_id": "gc_4f3bd1f5-a227-58a2-a7ad-9be6efef9049", "source": 9}
+{"club_id": "e6eb77e165c6b50db000", "association_code": "MEX", "canonical_name": "Deportiva Venados", "seed_id": "gc_3bf3fe1b-7ec8-5b13-8cac-c0ae248e1e07", "source": 7}
+{"club_id": "1dd6e89697d88a0f7371", "association_code": "MEX", "canonical_name": "Deportiva Venados (TDP)", "seed_id": "gc_7f45a982-e19d-5075-b7c6-ce578402509e", "source": 9}
+{"club_id": "c822ba6d044fc8797b65", "association_code": "MEX", "canonical_name": "Deportivo CTM Búhos (TDP)", "seed_id": "gc_aabf3448-17e6-5cc9-9a2d-53e7e70cb0ff", "source": 9}
+{"club_id": "cda5734de4913250d7f8", "association_code": "MEX", "canonical_name": "Deportivo El Grullo (TDP)", "seed_id": "gc_3931e4be-7b50-5733-8b08-ad982265aa69", "source": 14}
+{"club_id": "dadd4a8c011b04e73d8a", "association_code": "MEX", "canonical_name": "Deportivo Fuerza Huracán (TDP)", "seed_id": "gc_1e59fc19-4e28-50a1-99c7-81603a47f81d", "source": 9}
+{"club_id": "cf72f673ce700eb33825", "association_code": "MEX", "canonical_name": "Deportivo JEM (TDP)", "seed_id": "gc_644fb25e-aeb0-5fc8-8eb0-b79799a2af84", "source": 9}
+{"club_id": "1e902a3f5371cbcadb1c", "association_code": "MEX", "canonical_name": "Deportivo Lázaro Cárdenas (TDP)", "seed_id": "gc_1c12164f-f4ba-5753-8bdb-ee5050bf2d46", "source": 9}
+{"club_id": "b8dfd34f1cdc98792c12", "association_code": "MEX", "canonical_name": "Deportivo Metepec (TDP)", "seed_id": "gc_27237254-d550-558a-878a-9a41b40f7beb", "source": 9}
+{"club_id": "55ddb44493d456fb845b", "association_code": "MEX", "canonical_name": "Deportivo Purificación (TDP)", "seed_id": "gc_fe9e74b1-737f-5b5b-83bc-093518780182", "source": 14}
+{"club_id": "9209c9c723bc27c8a485", "association_code": "MEX", "canonical_name": "Deportivo Sahuayo (TDP)", "seed_id": "gc_b145ccf4-d868-5d81-a4fd-02aed7ca18b7", "source": 9}
+{"club_id": "8a9a1e4a62af29e8432e", "association_code": "MEX", "canonical_name": "Deportivo Toluca FC", "seed_id": "gc_709725ed-ceaa-5eee-8ec8-dcd226548845", "source": "R6"}
+{"club_id": "262d1e62e90f2001e640", "association_code": "MEX", "canonical_name": "Deportivo Zamora (TDP)", "seed_id": "gc_c0a35657-c863-5f20-889f-68950c3adce8", "source": 9}
+{"club_id": "8fd5f3d841ef774d0861", "association_code": "MEX", "canonical_name": "Diablos Tesistán (TDP)", "seed_id": "gc_2d24de86-5929-5ad3-97c7-fbcd0fa65208", "source": 9}
+{"club_id": "acdf50976aeddf948976", "association_code": "MEX", "canonical_name": "Domínguez Osos (TDP)", "seed_id": "gc_00976fa7-7e1b-5865-943f-9fe2f44e90b0", "source": 9}
+{"club_id": "30d2b9a073d393f82908", "association_code": "MEX", "canonical_name": "Dorados de Sinaloa", "seed_id": "gc_73a8e2a6-21c5-5e6d-992a-d95e08241555", "source": 6}
+{"club_id": "8df5451949334fde0d68", "association_code": "MEX", "canonical_name": "Dorados de Sinaloa TDP", "seed_id": "gc_b6e06bbf-8bd1-509f-b229-5b8cc2804ad9", "source": 14}
+{"club_id": "f7e5dfbda30d9d16679a", "association_code": "MEX", "canonical_name": "Dragones Toluca", "seed_id": "gc_62e868c5-4dc5-53f5-ad53-d7e90252f28c", "source": 7}
+{"club_id": "e19bc262c88029bad82a", "association_code": "MEX", "canonical_name": "Dragones Toluca (TDP)", "seed_id": "gc_3c9b1e84-6e97-5552-bd93-055490636838", "source": 9}
+{"club_id": "ea05e914b3918d8b0609", "association_code": "MEX", "canonical_name": "Dragones de Oaxaca", "seed_id": "gc_6a0a537d-81db-50b4-89fc-5ca449d60f1b", "source": 8}
+{"club_id": "365bc1c159acc2f3acac", "association_code": "MEX", "canonical_name": "Dragones de Oaxaca (TDP)", "seed_id": "gc_62b1b339-7d29-5953-93da-77869f5d408d", "source": 9}
+{"club_id": "ba130a1a82be6db825fa", "association_code": "MEX", "canonical_name": "Ecatepec (TDP)", "seed_id": "gc_0eef5507-4c5c-54e1-baaa-2273daf4740c", "source": 9}
+{"club_id": "a635ded2ecf6f75f1717", "association_code": "MEX", "canonical_name": "Eibar Mexiko (TDP)", "seed_id": "gc_937e99a0-6ea2-5d19-a2ec-1c4ad6a095f0", "source": 14}
+{"club_id": "737f4288d5332a4bfbf4", "association_code": "MEX", "canonical_name": "Ejidatarios de Bonfil (TDP)", "seed_id": "gc_49e18f28-196a-5f02-bf29-80e69330d41f", "source": 9}
+{"club_id": "ce596462bf11434e3433", "association_code": "MEX", "canonical_name": "Elite Azteca (TDP)", "seed_id": "gc_693f641e-4d06-5908-9371-bfe25de5a1b3", "source": 9}
+{"club_id": "74fafe97311b64ebe31e", "association_code": "MEX", "canonical_name": "Elite Darka (TDP)", "seed_id": "gc_bb441d1a-5b82-557a-9bc7-5e662caa3daa", "source": 14}
+{"club_id": "d019d8bc1f2ab1084ce5", "association_code": "MEX", "canonical_name": "Empresarios del Rincón (TDP)", "seed_id": "gc_86aa2c6b-a936-5680-90a6-39055604bce2", "source": 9}
+{"club_id": "57e850c25d1428b59aa2", "association_code": "MEX", "canonical_name": "Ensenada", "seed_id": "gc_8859587a-5a88-53c7-82cb-29bd066c004f", "source": 7}
+{"club_id": "c5ec5cc184f2fdc2dd7c", "association_code": "MEX", "canonical_name": "Escobedo (TDP)", "seed_id": "gc_f73dab02-7613-549b-b3b4-465ff1cfe420", "source": 9}
+{"club_id": "61bbd4ea970604cad3ee", "association_code": "MEX", "canonical_name": "Estudiantes (TDP)", "seed_id": "gc_21ac7202-2d95-513c-91e2-daab5188c110", "source": 9}
+{"club_id": "47eff954e776eb56d612", "association_code": "MEX", "canonical_name": "Estudiantes de Querétaro (TDP)", "seed_id": "gc_f8e6d12c-d6ae-5760-91c9-f14a6d3e2d77", "source": 9}
+{"club_id": "0226cf17a97672a7f65f", "association_code": "MEX", "canonical_name": "Etchojoa (TDP)", "seed_id": "gc_cf5a86ee-db14-5154-826c-19b07442f003", "source": 9}
+{"club_id": "f533eedd19fde3c99f4e", "association_code": "MEX", "canonical_name": "FC Juárez", "seed_id": "gc_ef7584f8-4f62-59c3-8bd8-b9d91c9a70a6", "source": "R6"}
+{"club_id": "b2da4aab17159b21ea52", "association_code": "MEX", "canonical_name": "FORMAFUTINTEGRAL (TDP)", "seed_id": "gc_543eda1f-843b-5747-b03f-4961a812e934", "source": 9}
+{"club_id": "7d042c40ce89e0dc9ded", "association_code": "MEX", "canonical_name": "Felinos 48 (TDP)", "seed_id": "gc_17cc70db-cf70-59b5-a230-f2e705a6801f", "source": 9}
+{"club_id": "99c9acfee13cc7403099", "association_code": "MEX", "canonical_name": "Forjadores de la UDEP (TDP)", "seed_id": "gc_c7d62424-6cb8-5b46-b8cd-27e0467feeae", "source": 14}
+{"club_id": "bad9b335992ce63b8c9d", "association_code": "MEX", "canonical_name": "Formación Metropolitana (TDP)", "seed_id": "gc_cdb65a81-4eae-596c-8e7c-4c725db49f79", "source": 9}
+{"club_id": "5f16bbb707b82c817894", "association_code": "MEX", "canonical_name": "Fuerza Mazahua (TDP)", "seed_id": "gc_08bb7d49-2a45-53d9-947b-602ee225afc2", "source": 9}
+{"club_id": "ff9bf820d7941acdcd03", "association_code": "MEX", "canonical_name": "Fundadores El Marqués (TDP)", "seed_id": "gc_d06924b5-b7e6-53a8-94e2-563fa669aafb", "source": 9}
+{"club_id": "ba663f40a5df1bfee7ba", "association_code": "MEX", "canonical_name": "Furia Azul (TDP)", "seed_id": "gc_625e86e1-0ad8-59e1-b303-d95027ceabe9", "source": 9}
+{"club_id": "7fbb840ba5b763895769", "association_code": "MEX", "canonical_name": "GDL United (TDP)", "seed_id": "gc_f59f6bf4-6849-5043-b776-786119d3bf33", "source": 9}
+{"club_id": "ad92066e791b5db207e7", "association_code": "MEX", "canonical_name": "Gallos Viejos (TDP)", "seed_id": "gc_ed711739-9ef2-5725-8be9-d896cd0ff333", "source": 14}
+{"club_id": "d9a8d9758c50fcafd1e0", "association_code": "MEX", "canonical_name": "Gama Soccer (TDP)", "seed_id": "gc_d151dce8-d0c2-575d-a442-124ccf15d05c", "source": 14}
+{"club_id": "9af4b52d0e140029e66a", "association_code": "MEX", "canonical_name": "Gambeta (TDP)", "seed_id": "gc_b17ab103-c505-52e9-b5d9-86fbc826c87e", "source": 9}
+{"club_id": "59d7fb523d75799ddd9b", "association_code": "MEX", "canonical_name": "Gavilanes de Matamoros", "seed_id": "gc_e223b0b8-36b0-5b70-aabd-52cad8596a58", "source": 7}
+{"club_id": "877729446598aabbf034", "association_code": "MEX", "canonical_name": "Gavilanes de Matamoros (TDP)", "seed_id": "gc_f89186aa-30d7-5b92-843e-bbbf292bb934", "source": 9}
+{"club_id": "c93146bd75ac999eb1fa", "association_code": "MEX", "canonical_name": "Gorilas TDP", "seed_id": "gc_ed56f49c-570e-5921-aeff-d279144290dd", "source": 14}
+{"club_id": "6761a83685abc3b33cc6", "association_code": "MEX", "canonical_name": "Gorilas de Juanacatlán", "seed_id": "gc_309a7e16-4ac3-523b-bac4-7ac878233ea0", "source": 8}
+{"club_id": "70967a8906cef0cc5c05", "association_code": "MEX", "canonical_name": "Gorilas de Juanacatlán (TDP)", "seed_id": "gc_bf81948e-59b7-5a1b-8ad7-0ca02291ca60", "source": 9}
+{"club_id": "94ed8203f4fda0e8d4a6", "association_code": "MEX", "canonical_name": "Grizzly (TDP)", "seed_id": "gc_04ade1e8-c3c1-5bd8-9636-020ea73fc24f", "source": 14}
+{"club_id": "8af21f9e4ceae3e70a08", "association_code": "MEX", "canonical_name": "Guadalajara TDP", "seed_id": "gc_6b5bad9b-ab7d-52a2-a7a4-cdd325e1dc2b", "source": 14}
+{"club_id": "c2d96d724c28cf31c65f", "association_code": "MEX", "canonical_name": "Guardianes GDL (TDP)", "seed_id": "gc_5a903021-abd7-5823-8c52-50c7d9df4331", "source": 9}
+{"club_id": "9401e640fc03ddd883b6", "association_code": "MEX", "canonical_name": "Guardianes de Oriente (TDP)", "seed_id": "gc_a9539524-eed2-5edd-bf2e-4939f44d86f6", "source": 14}
+{"club_id": "214eabd0ebee33fa729e", "association_code": "MEX", "canonical_name": "Guerreros Cozumel (TDP)", "seed_id": "gc_baca75f8-4aba-533a-b3ec-38eb2787b5a9", "source": 9}
+{"club_id": "1d59fb92069d13beeca6", "association_code": "MEX", "canonical_name": "Guerreros Dorados (TDP)", "seed_id": "gc_0e5d7a1e-9ae4-53e1-a4c2-d791cd709500", "source": 14}
+{"club_id": "bde92e6e3510780a4814", "association_code": "MEX", "canonical_name": "Guerreros Reynosa (TDP)", "seed_id": "gc_e1bd49c7-c1f4-5f2d-99b2-384e33977531", "source": 9}
+{"club_id": "d7b942973984096d58d4", "association_code": "MEX", "canonical_name": "Guerreros Zacapu (TDP)", "seed_id": "gc_dacf8579-66ee-59f9-97e5-a6152050fbdf", "source": 9}
+{"club_id": "bea6caa43b1df021d23b", "association_code": "MEX", "canonical_name": "Guerreros de Autlán", "seed_id": "gc_0bfad5be-e013-569f-ad41-38ef91de3b5c", "source": 7}
+{"club_id": "ac04c8f1f83d9d312bc9", "association_code": "MEX", "canonical_name": "Guerreros del Pacífico", "seed_id": "gc_c9969b6b-617f-5844-8db1-ef83e97e9017", "source": 48}
+{"club_id": "762f8f10688d0b747fe3", "association_code": "MEX", "canonical_name": "Guerreros del Pacífico TDP", "seed_id": "gc_bc048fc3-120e-58f4-8b31-bca4678b810b", "source": 14}
+{"club_id": "5f3174db9f1b6d89fe3d", "association_code": "MEX", "canonical_name": "Halcones", "seed_id": "gc_01b2cb0b-9048-5d91-9327-bd2cb8baa69b", "source": 7}
+{"club_id": "da0cc78c88918d0a6774", "association_code": "MEX", "canonical_name": "Halcones AFU (TDP)", "seed_id": "gc_d73002fc-54c7-58a0-9fd2-722cd0e11f8e", "source": 9}
+{"club_id": "1b36075afb00b141f7e4", "association_code": "MEX", "canonical_name": "Halcones Negros", "seed_id": "gc_10b024a8-c6a0-5711-aa45-b4bcaa119c66", "source": 48}
+{"club_id": "dfa5fa27756325198b73", "association_code": "MEX", "canonical_name": "Halcones Negros (TDP)", "seed_id": "gc_ada2f01d-8ca3-520a-860a-421895d93a50", "source": 9}
+{"club_id": "f7179a9a6220a762c162", "association_code": "MEX", "canonical_name": "Halcones de Nayarit (TDP)", "seed_id": "gc_ba646161-834d-5858-9bbc-ec1fa33aee06", "source": 9}
+{"club_id": "dfb592e0957d7af2eafe", "association_code": "MEX", "canonical_name": "Halcones de Rayón (TDP)", "seed_id": "gc_063b6244-0362-50c1-b716-b6e5b97e04d7", "source": 9}
+{"club_id": "93ed6d2d9678bf3b600e", "association_code": "MEX", "canonical_name": "Halcones de Saltillo (TDP)", "seed_id": "gc_55953756-315e-58f1-95bd-03eab816cf13", "source": 9}
+{"club_id": "7ea0680323d5dc3fda46", "association_code": "MEX", "canonical_name": "Hermanos Benítez (TDP)", "seed_id": "gc_d15837ff-fe96-52c3-9a1d-8ed47336f054", "source": 9}
+{"club_id": "f0723ebbef144b9ab587", "association_code": "MEX", "canonical_name": "Hidalguense (TDP)", "seed_id": "gc_ffb9ac94-466d-51ca-8b9a-3153ab8e09be", "source": 9}
+{"club_id": "82b4fe549caacabc0fdf", "association_code": "MEX", "canonical_name": "Huracanes Izcalli", "seed_id": "gc_c265f523-44fc-5522-a278-684b9f791b93", "source": 8}
+{"club_id": "82b91587a01f1a358806", "association_code": "MEX", "canonical_name": "Huracanes de Arriaga (TDP)", "seed_id": "gc_be9c2f71-df92-5d02-9ebd-484f04136e17", "source": 9}
+{"club_id": "e485b7aef4e3b0ade342", "association_code": "MEX", "canonical_name": "Héroes de Zaci", "seed_id": "gc_066f99cf-a814-5180-bbfa-9a33918f13f2", "source": 7}
+{"club_id": "ea48e498941a8fea316c", "association_code": "MEX", "canonical_name": "Héroes de Zaci B", "seed_id": "gc_cf702429-8378-5412-992a-0785a802946b", "source": 49}
+{"club_id": "1410b51e693e831c4d40", "association_code": "MEX", "canonical_name": "Héroes de Zaci CDMX (TDP)", "seed_id": "gc_1048faef-8ed3-50e1-8372-ed87cb45c7ff", "source": 9}
+{"club_id": "71416b4515b998703c81", "association_code": "MEX", "canonical_name": "Héroes de Zaci Hidalgo (TDP)", "seed_id": "gc_27758273-0392-5edd-8e56-effbdf715f89", "source": 9}
+{"club_id": "fedb8a194eee058b2588", "association_code": "MEX", "canonical_name": "ISG Sport (TDP)", "seed_id": "gc_23a02b04-2575-5bd1-9816-1059a57d7ec5", "source": 9}
+{"club_id": "c9bb019f4c9d46758210", "association_code": "MEX", "canonical_name": "Iguala (TDP)", "seed_id": "gc_668b6415-7146-58a7-bcac-e8364334d5fc", "source": 9}
+{"club_id": "b95a7f4a4283d0bcee93", "association_code": "MEX", "canonical_name": "Independiente Mexiquense (TDP)", "seed_id": "gc_d3ec5a35-3c5f-5b67-a36a-99b6d7157603", "source": 9}
+{"club_id": "5a52f54fa102d9b6f80e", "association_code": "MEX", "canonical_name": "Industriales de Altamira (TDP)", "seed_id": "gc_3aa15e27-4e6f-5f29-a9e1-bfc43ed601e3", "source": 14}
+{"club_id": "6b5a8eb334ad162c4997", "association_code": "MEX", "canonical_name": "Instituto de Fútbol de Alta Competencia (TDP)", "seed_id": "gc_4a0f5ffa-35d9-55a7-873d-dae10dee2f79", "source": 9}
+{"club_id": "9440c811eb9ed15e0224", "association_code": "MEX", "canonical_name": "Inter Nuevo León (TDP)", "seed_id": "gc_10f85be9-d8fe-502c-a9b6-33ea4dab5de1", "source": 14}
+{"club_id": "db16fbd62647c9c242cf", "association_code": "MEX", "canonical_name": "Inter Playa del Carmen", "seed_id": "gc_17cd96a6-42d7-54fb-a5ea-d25dec7a8596", "source": 7}
+{"club_id": "ac153937b901b9d35656", "association_code": "MEX", "canonical_name": "Inter Playa del Carmen (TDP)", "seed_id": "gc_62116438-f530-5971-8f43-ee0733caece2", "source": 9}
+{"club_id": "a2521394a829953bcd6e", "association_code": "MEX", "canonical_name": "Inter de Querétaro (TDP)", "seed_id": "gc_761a630f-df09-565c-8c23-35b70a17ffc7", "source": 9}
+{"club_id": "523aeaf4fba27ee05fc3", "association_code": "MEX", "canonical_name": "Internacional Laguna", "seed_id": "gc_ca23712f-b3db-58b8-b9c9-021842e51d12", "source": 49}
+{"club_id": "dd9fc19e4d00e21ddd5c", "association_code": "MEX", "canonical_name": "Irapuato", "seed_id": "gc_f9753ee3-8caa-54d0-8289-5e0839fb7000", "source": 33}
+{"club_id": "05f3d20311ede7d40089", "association_code": "MEX", "canonical_name": "Irapuato (TDP)", "seed_id": "gc_adc7b9fc-80de-5978-a722-896a58f392e3", "source": 9}
+{"club_id": "24974a7a236fe99bbfb3", "association_code": "MEX", "canonical_name": "Irapuato B", "seed_id": "gc_08314407-4a43-58ab-8632-50203ffe7659", "source": 49}
+{"club_id": "76c910fb49ce7bfbfd30", "association_code": "MEX", "canonical_name": "Irapuato Olimpo (TDP)", "seed_id": "gc_8d4216e1-bf5b-58c8-9467-931bcc90ebe9", "source": 9}
+{"club_id": "a9f5db7e210e93008536", "association_code": "MEX", "canonical_name": "Irritilas (TDP)", "seed_id": "gc_2865f746-c26c-57af-ae4b-866727b4896d", "source": 9}
+{"club_id": "8bdc267e04ac05dbff10", "association_code": "MEX", "canonical_name": "Itzaes (TDP)", "seed_id": "gc_cd9540e2-8370-5f63-88ba-fa2025c4567b", "source": 9}
+{"club_id": "c4cb902f94d7532b7d15", "association_code": "MEX", "canonical_name": "Jabalís Mirasol (TDP)", "seed_id": "gc_97c831f1-4295-54e9-899f-a2cb5c26dee9", "source": 9}
+{"club_id": "e4e814ad844b8bc41867", "association_code": "MEX", "canonical_name": "Jaguares", "seed_id": "gc_3a52bab8-90d0-5e3e-96cc-215e585542ce", "source": 7}
+{"club_id": "6125899346f3b7e99542", "association_code": "MEX", "canonical_name": "Jaguares TDP", "seed_id": "gc_9c47db47-5bc6-58a9-9cf8-7c4645f77556", "source": 14}
+{"club_id": "7d3d7740af3fa2227eee", "association_code": "MEX", "canonical_name": "Jaiba Brava", "seed_id": "gc_b4220707-d196-5810-b659-c667bf391edf", "source": 6}
+{"club_id": "6e7ea0810c7db3caaa11", "association_code": "MEX", "canonical_name": "Jaiba Brava TDP", "seed_id": "gc_45854ea4-6599-51fe-95f0-51f6c3c5f0f1", "source": 14}
+{"club_id": "105def6cdc2e13869443", "association_code": "MEX", "canonical_name": "LEVET (TDP)", "seed_id": "gc_d6747af3-5c10-525f-9f83-167636c27455", "source": 9}
+{"club_id": "852964a0abc05b04420b", "association_code": "MEX", "canonical_name": "LLO (TDP)", "seed_id": "gc_bd4936eb-d8d9-5d9a-99d4-a7b16beb4d45", "source": 14}
+{"club_id": "e3ffec5d57fc16a3d83b", "association_code": "MEX", "canonical_name": "La Piedad", "seed_id": "gc_0b85ea13-46a4-5d8a-8785-2f79967b50aa", "source": 7}
+{"club_id": "966a18102b6f29030b0c", "association_code": "MEX", "canonical_name": "La Piedad Imperial (TDP)", "seed_id": "gc_9267f7ee-f34c-5197-bbf0-01e297562903", "source": 9}
+{"club_id": "4b28631e5a163ece900a", "association_code": "MEX", "canonical_name": "La Piedad Querétaro (TDP)", "seed_id": "gc_c6ad0142-9bf6-58f1-9d9f-fad09b0f724e", "source": 9}
+{"club_id": "306bdbf0c1c6fdb48d7a", "association_code": "MEX", "canonical_name": "La Tribu de Ciudad Juárez", "seed_id": "gc_77b0b55e-8329-5ccf-9d20-e60d90c7b423", "source": 9}
+{"club_id": "0a8579c38da4b3c345d9", "association_code": "MEX", "canonical_name": "La Tribu de Ciudad Juárez TDP", "seed_id": "gc_46d1fd76-766c-545b-bb5f-50b136e47853", "source": 14}
+{"club_id": "768a87df71a5441e06e4", "association_code": "MEX", "canonical_name": "Lechuzas UPGCH (TDP)", "seed_id": "gc_a1b0bb8f-d3a2-59f6-8c50-5298890dace7", "source": 9}
+{"club_id": "1edb2172c133bb9466c0", "association_code": "MEX", "canonical_name": "Legado del Centenario (TDP)", "seed_id": "gc_ecbf7517-c125-5ae9-9217-07210d3324b6", "source": 9}
+{"club_id": "7317cc7d0183ba0ccced", "association_code": "MEX", "canonical_name": "Leones Huixquilucan (TDP)", "seed_id": "gc_02158c8b-9c08-5545-b6ca-8aaf31c89303", "source": 9}
+{"club_id": "60a1d4f2f43c87cc29ca", "association_code": "MEX", "canonical_name": "Leones Negros UdeG", "seed_id": "gc_1a39d96d-358c-5aa2-b77f-b17919620372", "source": 6}
+{"club_id": "cb9cfc76f4856de78914", "association_code": "MEX", "canonical_name": "Leones Negros UdeG (Premier)", "seed_id": "gc_4e81e143-626f-5c04-a402-41b9437d403d", "source": 7}
+{"club_id": "af48101910f699993f6d", "association_code": "MEX", "canonical_name": "Leones Negros UdeG (TDP)", "seed_id": "gc_ffe52d24-7e87-5764-8502-6a3e10afa259", "source": 9}
+{"club_id": "58c7fc5be762f669ca4b", "association_code": "MEX", "canonical_name": "Leones de Nuevo León (TDP)", "seed_id": "gc_d7b327d9-7d86-5f20-a197-7fc5d1626f20", "source": 9}
+{"club_id": "68a83562f81575132d0d", "association_code": "MEX", "canonical_name": "Leyendas (TDP)", "seed_id": "gc_e7243142-f0ce-543d-a975-7b219fa687ac", "source": 9}
+{"club_id": "7bdaa53e61f141337ac1", "association_code": "MEX", "canonical_name": "Leyendas Unidas (TDP)", "seed_id": "gc_dc3445b1-7ff9-5954-8d1d-d58c97c54c9d", "source": 9}
+{"club_id": "8db5afee2a9e9f60e64a", "association_code": "MEX", "canonical_name": "León GEN (TDP)", "seed_id": "gc_9506861f-3587-570c-a45f-caaebc889d42", "source": 9}
+{"club_id": "d120a0cb66f62fd766df", "association_code": "MEX", "canonical_name": "León Izcalli (TDP)", "seed_id": "gc_f78a2f36-6ca4-572c-9cb3-467776862e2e", "source": 14}
+{"club_id": "54f1e8105372794d8c7c", "association_code": "MEX", "canonical_name": "Licántropos (TDP)", "seed_id": "gc_31639d6c-d700-51f9-b814-21949bbc34d7", "source": 9}
+{"club_id": "e2a16216db19070f6c39", "association_code": "MEX", "canonical_name": "Lilo (TDP)", "seed_id": "gc_b560f062-9c8f-50b6-a61d-3a7bc0933654", "source": 9}
+{"club_id": "a390b33110811d0067e6", "association_code": "MEX", "canonical_name": "Lobos ULMX", "seed_id": "gc_a21646f0-89bf-551f-abb7-a84df72d3906", "source": 7}
+{"club_id": "4426dd627ed038cfeaaf", "association_code": "MEX", "canonical_name": "Lobos ULMX (TDP)", "seed_id": "gc_2caecc2f-99ce-5b60-be0f-034d7d860962", "source": 9}
+{"club_id": "d16dfcbe723d2a83b89a", "association_code": "MEX", "canonical_name": "Lonsdaleíta (TDP)", "seed_id": "gc_8328a8ed-6729-51ac-a9b1-194089c1c45c", "source": 9}
+{"club_id": "ca6f318bacf038ea3b84", "association_code": "MEX", "canonical_name": "Loros UdeC (TDP)", "seed_id": "gc_a1968937-a63c-562a-8196-d1f08e16ec5c", "source": 14}
+{"club_id": "d2c225c3214a2abf851c", "association_code": "MEX", "canonical_name": "Los Cabos United", "seed_id": "gc_6e1d3100-7934-5ef6-a821-a3d7ba0a9582", "source": 7}
+{"club_id": "141ead6063cdd90308e5", "association_code": "MEX", "canonical_name": "Luma Sports (TDP)", "seed_id": "gc_2cb6b512-2ff7-5669-a9c4-6f8e3a4c0428", "source": 9}
+{"club_id": "98444287308d49184be1", "association_code": "MEX", "canonical_name": "Magos del Rincón (TDP)", "seed_id": "gc_200831e7-7050-50d2-86a0-dafd90f91371", "source": 9}
+{"club_id": "fb53bbe577cd9252f732", "association_code": "MEX", "canonical_name": "Manta Rayas (TDP)", "seed_id": "gc_70df5d98-27d1-566f-ad3d-bc0efe436421", "source": 9}
+{"club_id": "f2cb6f4e80db5e2551f0", "association_code": "MEX", "canonical_name": "Marina (TDP)", "seed_id": "gc_f4d09db5-0e53-5d42-ae23-9be1b79f1f6c", "source": 9}
+{"club_id": "797784f69909f5a05d9d", "association_code": "MEX", "canonical_name": "Marlines (TDP)", "seed_id": "gc_9aa3899c-3a35-5d3b-95b2-a9ad01d3c6a1", "source": 14}
+{"club_id": "db81498102655c7e5bb4", "association_code": "MEX", "canonical_name": "Mazatlán FC", "seed_id": "gc_62f54d8c-ca22-5a15-b36f-08b4335cccaf", "source": "R6"}
+{"club_id": "d2d762e148b58a894cd1", "association_code": "MEX", "canonical_name": "Metaleros de Zimapán (TDP)", "seed_id": "gc_94284023-53ce-5370-97ef-115bc2359233", "source": 14}
+{"club_id": "41a845d6584402a26070", "association_code": "MEX", "canonical_name": "Milenarios de Oaxaca (TDP)", "seed_id": "gc_ac605f29-14f5-5c62-9b66-b54a528ddc50", "source": 14}
+{"club_id": "c2a7bae40f6fecac5455", "association_code": "MEX", "canonical_name": "Mineros CDMX (TDP)", "seed_id": "gc_990d99f8-cbcb-5585-bfd7-fa6c2d16027d", "source": 9}
+{"club_id": "e13123b5d07cf6278294", "association_code": "MEX", "canonical_name": "Mineros Carranza CDMX (TDP)", "seed_id": "gc_9b7e0364-c784-5245-a2f5-f1c786d55cd0", "source": 14}
+{"club_id": "f6667388fde36c2903e4", "association_code": "MEX", "canonical_name": "Mineros de Fresnillo", "seed_id": "gc_8ab767e0-2b4a-506e-9982-5e851bf62637", "source": 7}
+{"club_id": "b2ead90fa6efbc70a350", "association_code": "MEX", "canonical_name": "Mineros de Zacatecas", "seed_id": "gc_516db473-d3bc-50bc-b51a-21ffbb0158b2", "source": 6}
+{"club_id": "1aeecd00f7ebe61afe51", "association_code": "MEX", "canonical_name": "Mineros de Zacatecas (TDP)", "seed_id": "gc_4625a65c-c7b6-5c03-86cf-479b3d7d7158", "source": 9}
+{"club_id": "b7f9930c6df0c743d505", "association_code": "MEX", "canonical_name": "Moncaro (TDP)", "seed_id": "gc_4976b159-359f-5240-979e-63230febd40e", "source": 9}
+{"club_id": "aca63414d76d3144077b", "association_code": "MEX", "canonical_name": "Mons Calpe Azucareros (TDP)", "seed_id": "gc_5181b976-3032-5db2-a528-62f6989d7930", "source": 9}
+{"club_id": "09a816ac37fa00ea3aea", "association_code": "MEX", "canonical_name": "Mons Calpe Yucatán (TDP)", "seed_id": "gc_7777a2cb-e703-5f94-9e05-44187214ee03", "source": 14}
+{"club_id": "d0c647bec872dbff36df", "association_code": "MEX", "canonical_name": "Montañeses", "seed_id": "gc_d0691c03-4d6a-5436-8faa-8f1aeae5c25f", "source": 7}
+{"club_id": "9ec5d3558dd34b996dd4", "association_code": "MEX", "canonical_name": "Montañeses Potros Casino Español (TDP)", "seed_id": "gc_ed8a5c10-5eea-5913-adac-6b958c45540d", "source": 9}
+{"club_id": "552bc6684fc1d7466398", "association_code": "MEX", "canonical_name": "Mulos Oro (TDP)", "seed_id": "gc_56a6439c-3770-5e29-9a2a-c0ec026a4db9", "source": 9}
+{"club_id": "b80a5307e3cf20b1ced1", "association_code": "MEX", "canonical_name": "Muxes (TDP)", "seed_id": "gc_bba2993e-a792-501d-bd99-8dd4591f4aae", "source": 9}
+{"club_id": "9c15454e80dcbf67384d", "association_code": "MEX", "canonical_name": "Naayari (TDP)", "seed_id": "gc_b937857c-86d7-5b6b-958b-762682f2cc9f", "source": 14}
+{"club_id": "45033c14173a10330024", "association_code": "MEX", "canonical_name": "Nacional (TDP)", "seed_id": "gc_2e6b879a-5450-5b71-8f65-db4edfffeb32", "source": 9}
+{"club_id": "3665d8362415c599f5d7", "association_code": "MEX", "canonical_name": "Napoli Tabasco (TDP)", "seed_id": "gc_5ffcaecc-2921-5fde-b366-848301a9ab85", "source": 9}
+{"club_id": "fe8c7889e5ddafc18b11", "association_code": "MEX", "canonical_name": "Necaxa", "seed_id": "gc_5946a69d-f051-5cbf-8ef1-b8a0aabbb4d7", "source": "R6"}
+{"club_id": "dea4f9b53c739085688b", "association_code": "MEX", "canonical_name": "Necaxa (TDP)", "seed_id": "gc_f1ed8df3-8ef2-546c-b1a5-b9a315e4babd", "source": 9}
+{"club_id": "72f29801173d7018b5f5", "association_code": "MEX", "canonical_name": "Neza", "seed_id": "gc_ef1169b3-8f00-5d13-b264-8a3a646e7874", "source": 7}
+{"club_id": "f873a190f19cbe3cef2b", "association_code": "MEX", "canonical_name": "Nicolás Romero (TDP)", "seed_id": "gc_7cdda00a-f8ca-5c66-8298-6ea60c7b686b", "source": 14}
+{"club_id": "f35b48265fe4142754ff", "association_code": "MEX", "canonical_name": "Novillos Neza (TDP)", "seed_id": "gc_6cf9e6f2-79c2-5f66-909a-9c6ca0e88eea", "source": 9}
+{"club_id": "064294e368e4b72cfc95", "association_code": "MEX", "canonical_name": "Nuevo León (TDP)", "seed_id": "gc_b290b877-a571-542a-9eb0-4efb72f3034d", "source": 9}
+{"club_id": "54ed150828b2d57282e0", "association_code": "MEX", "canonical_name": "Obson Dynamo (TDP)", "seed_id": "gc_976d85f3-67f3-5a5b-a345-bd6d88969e67", "source": 9}
+{"club_id": "c768072c3a0895934c7d", "association_code": "MEX", "canonical_name": "Oceanía (TDP)", "seed_id": "gc_e37f51eb-54aa-573e-88d6-a8bfd085fe64", "source": 9}
+{"club_id": "ac065158e35605dbb259", "association_code": "MEX", "canonical_name": "Ocelot Academy MX (TDP)", "seed_id": "gc_aacbbc26-0ca4-5856-86a6-720bc9e237fa", "source": 9}
+{"club_id": "6b7fcdf1d6d21ea13300", "association_code": "MEX", "canonical_name": "Olimpo (TDP)", "seed_id": "gc_89d5aa28-f145-59d3-a09e-2dfcf1b86664", "source": 14}
+{"club_id": "77b7ae147d4a3ef4627b", "association_code": "MEX", "canonical_name": "Orgullo Surtam (TDP)", "seed_id": "gc_76ed996e-4e93-51bc-af6c-be594147f13c", "source": 9}
+{"club_id": "1bbf5afbc167378ac9d4", "association_code": "MEX", "canonical_name": "Orishas Tepeji (TDP)", "seed_id": "gc_c208414f-23b1-5f0a-8c8b-e1d09507af1e", "source": 9}
+{"club_id": "ac79ee93f0a2e8c4b3ed", "association_code": "MEX", "canonical_name": "Oro (TDP)", "seed_id": "gc_1e4379d7-2973-570e-b58b-e7a7a0b3b27b", "source": 14}
+{"club_id": "5eb29e52a568509b28da", "association_code": "MEX", "canonical_name": "Osos Deportivo CMG (TDP)", "seed_id": "gc_1e2a5011-4450-5b79-b425-cb664e22c841", "source": 9}
+{"club_id": "b30587c416ef80b70dee", "association_code": "MEX", "canonical_name": "PDLA (TDP)", "seed_id": "gc_0a0e794e-dead-5209-b654-f058fe8c9a13", "source": 9}
+{"club_id": "062be5d7273f341eec8f", "association_code": "MEX", "canonical_name": "Pabellón (TDP)", "seed_id": "gc_8dd44e28-d895-5e6e-929e-d5f6ef12b56a", "source": 9}
+{"club_id": "1e9eda6e3ed68542ed81", "association_code": "MEX", "canonical_name": "Pachuca (TDP)", "seed_id": "gc_3dc0d1e6-25d0-5f1a-883a-f175fc9a97bf", "source": 9}
+{"club_id": "a8c162014824aa5b4040", "association_code": "MEX", "canonical_name": "Panteras Neza (TDP)", "seed_id": "gc_5f010a6d-5cbb-5be5-bd63-41b88da87229", "source": 9}
+{"club_id": "bf1e81de143e54571961", "association_code": "MEX", "canonical_name": "Papantla (TDP)", "seed_id": "gc_bfb0a3df-d9e3-5f5b-86a0-d85dc411d1e8", "source": 9}
+{"club_id": "d4cb4e4e3d8ebfbe1166", "association_code": "MEX", "canonical_name": "Pavones ADMC (TDP)", "seed_id": "gc_9fc56be2-5369-56b3-b8ef-76cd8eb6699b", "source": 9}
+{"club_id": "969599f5fb5bd67c5cab", "association_code": "MEX", "canonical_name": "Performance (TDP)", "seed_id": "gc_eb68e559-15cf-5bd8-a7f2-a8ea1824ba5b", "source": 9}
+{"club_id": "74cb3c401fe23e3fb1a4", "association_code": "MEX", "canonical_name": "Pijijiapan (TDP)", "seed_id": "gc_0a3d53ac-e338-534b-a1f2-2f9f02d52c36", "source": 9}
+{"club_id": "aff91ce25f7a0d764423", "association_code": "MEX", "canonical_name": "Pioneros Junior (TDP)", "seed_id": "gc_385f48d1-c6a2-59af-93e8-7c1391777420", "source": 9}
+{"club_id": "4603144935fdc8b0184b", "association_code": "MEX", "canonical_name": "Pioneros de Cancún", "seed_id": "gc_9cf23474-0e57-5a7c-b55e-a39e92295ed0", "source": 7}
+{"club_id": "ab58f2989148598f627c", "association_code": "MEX", "canonical_name": "Piratas", "seed_id": "gc_93836e39-2dec-57d1-a281-870722c8f6c7", "source": 11}
+{"club_id": "6aaf9ad98631a00a9b90", "association_code": "MEX", "canonical_name": "Piratas Minatitlán (TDP)", "seed_id": "gc_037734e1-acb3-53e9-baa2-61e4ced9a17b", "source": 14}
+{"club_id": "52f6b7da4217b100350c", "association_code": "MEX", "canonical_name": "Piratas Poza Rica (TDP)", "seed_id": "gc_74f2a8bf-63ef-591c-bff1-dc2c8718dcc2", "source": 14}
+{"club_id": "d6c0ce9af4c0c5670d56", "association_code": "MEX", "canonical_name": "Piratas Sozca (TDP)", "seed_id": "gc_75a14067-0d0d-5e75-8e2a-3ae96c46e940", "source": 14}
+{"club_id": "4eaddb9b779e0e7695d1", "association_code": "MEX", "canonical_name": "Plataneros de Tabasco (TDP)", "seed_id": "gc_1631bb6e-b475-567c-b84e-588d0b057dc0", "source": 14}
+{"club_id": "7f14e04646921a293a00", "association_code": "MEX", "canonical_name": "Politécnico (TDP)", "seed_id": "gc_afec7af1-3cf1-5a4a-a0c4-db698ce19fb4", "source": 9}
+{"club_id": "02a6607235eefb67ffe5", "association_code": "MEX", "canonical_name": "Potosinos (TDP)", "seed_id": "gc_4d5f1273-b2fe-588d-910d-830f2d5f87be", "source": 9}
+{"club_id": "e18f0a8866cbc19e1d51", "association_code": "MEX", "canonical_name": "Poza Rica", "seed_id": "gc_db7426cb-f6cb-52f9-9c4e-2b8524397295", "source": 8}
+{"club_id": "da07178231c201a4cbc0", "association_code": "MEX", "canonical_name": "Progreso de Cocula (TDP)", "seed_id": "gc_c72ef834-a9f0-5498-aaa6-6892a0ce9b28", "source": 14}
+{"club_id": "ef7bb084dcdff203396c", "association_code": "MEX", "canonical_name": "Promodep Central (TDP)", "seed_id": "gc_11e6f5e0-0ce7-555b-ad31-1d8cbecd4c7b", "source": 9}
+{"club_id": "65edd5c3f497bbe7f8e2", "association_code": "MEX", "canonical_name": "Puebla FC", "seed_id": "gc_4a6b633b-c25e-5d5b-a9da-fa62199bb83b", "source": "R6"}
+{"club_id": "5a8b4060a1dfafa215c8", "association_code": "MEX", "canonical_name": "Puerto Vallarta (TDP)", "seed_id": "gc_5fefd4a1-e01c-5188-9150-b06ce4595e54", "source": 9}
+{"club_id": "5d8ad0c3ffd1191e2a94", "association_code": "MEX", "canonical_name": "Pumas UNAM", "seed_id": "gc_53f102cb-b3d4-54f5-8dcc-895411e14e8a", "source": "R6"}
+{"club_id": "a428a81375b1b3c6f03e", "association_code": "MEX", "canonical_name": "Purépechas", "seed_id": "gc_28bb4bc5-b6fc-5b5c-9775-6f929fe26cf1", "source": 9}
+{"club_id": "b9cee4b7e483be092954", "association_code": "MEX", "canonical_name": "Purépechas TDP", "seed_id": "gc_077f3fb1-07b9-55ba-a819-7d469ad74c01", "source": 14}
+{"club_id": "9d79a3b65ea7c5fa63d0", "association_code": "MEX", "canonical_name": "Querétaro FC", "seed_id": "gc_604c264d-a815-5c79-9d5a-a53b78ea6333", "source": "R6"}
+{"club_id": "19e3d2d13a7d27ff80ee", "association_code": "MEX", "canonical_name": "Racing", "seed_id": "gc_571df5e1-9f0d-5c97-80ec-2ead3fc859c7", "source": 8}
+{"club_id": "8de5361fc12d783a3439", "association_code": "MEX", "canonical_name": "Racing de Veracruz", "seed_id": "gc_0c869db2-99f6-5c7a-8784-346547ac0df9", "source": 7}
+{"club_id": "5f2df0d6508afd9cc00f", "association_code": "MEX", "canonical_name": "Racing de Veracruz (TDP)", "seed_id": "gc_4d0e7ecf-6280-5bd1-b487-6e84248f1329", "source": 9}
+{"club_id": "aa4f431361a897ad5bbe", "association_code": "MEX", "canonical_name": "Real Apodaca", "seed_id": "gc_38957b19-7019-5660-bf20-1db004523bcb", "source": 7}
+{"club_id": "02a867cb9ed3ed36d0bd", "association_code": "MEX", "canonical_name": "Real Apodaca (TDP)", "seed_id": "gc_aa936594-8859-51fe-8cb5-c0a6e2b4a8ad", "source": 9}
+{"club_id": "331e186a237f72bf443a", "association_code": "MEX", "canonical_name": "Real Morelos 27 (TDP)", "seed_id": "gc_651a82be-e487-549e-97e6-1b379c1706d6", "source": 9}
+{"club_id": "4cfdeab4ba9bf43d95ea", "association_code": "MEX", "canonical_name": "Real Refineros", "seed_id": "gc_d990a420-e23f-5ed6-9d77-72eb543a1996", "source": 48}
+{"club_id": "419c448aaa74b43ebf2f", "association_code": "MEX", "canonical_name": "Real Refineros TDP", "seed_id": "gc_3ae70f80-cbf4-53e7-bd33-cf394a725431", "source": 14}
+{"club_id": "c7e0ef6151caf86acb71", "association_code": "MEX", "canonical_name": "Real Santa Fe (TDP)", "seed_id": "gc_7fe471b2-4173-54ae-9999-f1429695909a", "source": 14}
+{"club_id": "2d42354c5538fdbd330c", "association_code": "MEX", "canonical_name": "Real TM (TDP)", "seed_id": "gc_fbe197a7-235c-54ad-b094-41e0d20e6af5", "source": 14}
+{"club_id": "14c2ca5ffaa169ab71d7", "association_code": "MEX", "canonical_name": "Real Tlaxcala (TDP)", "seed_id": "gc_a5632f00-f5eb-58fd-aa2a-2401c9ee6e28", "source": 9}
+{"club_id": "66553ee3a966a0bcc3d5", "association_code": "MEX", "canonical_name": "Real Ánimas de Sayula (TDP)", "seed_id": "gc_b73700f8-9871-52d6-9e08-c493758fbe1c", "source": 9}
+{"club_id": "99858609ea53e796979c", "association_code": "MEX", "canonical_name": "Reales de Puebla (TDP)", "seed_id": "gc_5edfa245-28ec-598e-87f3-fbf2ceeeebdd", "source": 9}
+{"club_id": "6dac65005eef9bda246e", "association_code": "MEX", "canonical_name": "Saltillo Soccer", "seed_id": "gc_34c04ffa-2b94-5b06-9d68-3ee816787a8b", "source": 9}
+{"club_id": "c7b3e28fe791c5d1afca", "association_code": "MEX", "canonical_name": "San José del Arenal (TDP)", "seed_id": "gc_66d7d8cf-2e2f-5366-8e46-542be656d893", "source": 14}
+{"club_id": "65130a9305b50b94c720", "association_code": "MEX", "canonical_name": "San Juan del Río (TDP)", "seed_id": "gc_12c52827-0060-51bd-bbd5-59f564095060", "source": 9}
+{"club_id": "5e1219f012de4053c852", "association_code": "MEX", "canonical_name": "San Pedro 7–10 (TDP)", "seed_id": "gc_400de268-3f11-52f2-a080-9c20c699b4f1", "source": 9}
+{"club_id": "9ec658981141901aad14", "association_code": "MEX", "canonical_name": "Sangre de Campeón (TDP)", "seed_id": "gc_cdbe3630-d042-58bf-800d-a74aca7fcb94", "source": 9}
+{"club_id": "d40a0eba7126c332b6fc", "association_code": "MEX", "canonical_name": "Santa Ana del Conde (TDP)", "seed_id": "gc_1b9629e1-1030-5332-9ce7-ec880d6ba328", "source": 9}
+{"club_id": "42bbd3091e594d3a3076", "association_code": "MEX", "canonical_name": "Santiago", "seed_id": "gc_546e6909-7a75-508b-afe3-4234f82af4d2", "source": 7}
+{"club_id": "8e331bdc9a6c7fc8e822", "association_code": "MEX", "canonical_name": "Santiago (TDP)", "seed_id": "gc_0c92fbbd-c483-5cdb-97cc-f1ba39b02624", "source": 9}
+{"club_id": "0db1bdcdec96f6a1f0e1", "association_code": "MEX", "canonical_name": "Santiago Tulantepec (TDP)", "seed_id": "gc_30194a57-8b82-5ff3-940d-d1f650c69126", "source": 9}
+{"club_id": "9820cb6a7c1432668ae4", "association_code": "MEX", "canonical_name": "Santos Laguna", "seed_id": "gc_db5fc691-7bde-5d34-907a-b24c6fe42f98", "source": "R6"}
+{"club_id": "5c2f370fd233a21cd21d", "association_code": "MEX", "canonical_name": "Selva Cañera (TDP)", "seed_id": "gc_ab695c00-d707-568e-b437-6e87261d7f8a", "source": 9}
+{"club_id": "63d95228451779a14105", "association_code": "MEX", "canonical_name": "Sk Sport Street Soccer (TDP)", "seed_id": "gc_06004922-6e6f-52ef-925a-ad8b3d4c1224", "source": 9}
+{"club_id": "fb18cc1891cbbba2055a", "association_code": "MEX", "canonical_name": "Soles de Sonora (TDP)", "seed_id": "gc_6fcdb82b-03f6-52d8-83c7-38226f424c5a", "source": 9}
+{"club_id": "892fcc72d720d4d5291b", "association_code": "MEX", "canonical_name": "Soles de Teotihuacán (TDP)", "seed_id": "gc_5fdb8853-5bf8-538b-bac3-389a4d9fac58", "source": 9}
+{"club_id": "ac55b7d66cf410589f0f", "association_code": "MEX", "canonical_name": "Sozca (TDP)", "seed_id": "gc_2763eff7-5c4e-553a-8c88-80dbad0a7598", "source": 9}
+{"club_id": "682b47f76f96d9abe958", "association_code": "MEX", "canonical_name": "Sporting AKD (TDP)", "seed_id": "gc_3a26e7fd-4d27-5196-9915-2ea23321bf98", "source": 9}
+{"club_id": "d7b58b73f4aab858e99b", "association_code": "MEX", "canonical_name": "Sporting Canamy", "seed_id": "gc_7303ed5f-03fb-58da-9825-031cd934448f", "source": 7}
+{"club_id": "551e43208034d1a0ff1f", "association_code": "MEX", "canonical_name": "Sporting Canamy (TDP)", "seed_id": "gc_212e1f98-7b39-5f2b-b4fd-5786080798de", "source": 9}
+{"club_id": "91993d8eedc465725e85", "association_code": "MEX", "canonical_name": "Sporting de Sonora (TDP)", "seed_id": "gc_77d3cd3f-a0c3-5bf4-ba94-02322d9504e4", "source": 14}
+{"club_id": "320ce8094c099e287231", "association_code": "MEX", "canonical_name": "Sufacen Tepic (TDP)", "seed_id": "gc_48a52c84-8572-5065-b90f-f093a9b32f0d", "source": 9}
+{"club_id": "deb41d0ec5b6141bacfc", "association_code": "MEX", "canonical_name": "T-Rex de Ramos Arizpe (TDP)", "seed_id": "gc_3307463c-8cb7-565f-a85f-44b6d2a54c12", "source": 9}
+{"club_id": "a0343d6faba17e981199", "association_code": "MEX", "canonical_name": "TDP Mazatepec (TDP)", "seed_id": "gc_9139ace9-b0f1-5662-91aa-1f222861ea8b", "source": 9}
+{"club_id": "89196c7dabb0a455c117", "association_code": "MEX", "canonical_name": "Tapachula", "seed_id": "gc_6c520631-3a5d-5298-b016-8b03e96fe802", "source": 7}
+{"club_id": "f538e143b93a3ab30851", "association_code": "MEX", "canonical_name": "Tapachula Soconusco (TDP)", "seed_id": "gc_a651e47e-13cd-5572-b05c-7270bd0b488e", "source": 9}
+{"club_id": "b603fb72e68d9c2063d0", "association_code": "MEX", "canonical_name": "Tapatío", "seed_id": "gc_44b4f2be-7ae4-5b9b-ba46-521a1708443c", "source": 6}
+{"club_id": "c6c16d9b0cdb8068435c", "association_code": "MEX", "canonical_name": "Tapatíos Soccer (TDP)", "seed_id": "gc_6b7e9417-14d9-50e7-8100-d5c77b402947", "source": 9}
+{"club_id": "98c82b52139a3a76d486", "association_code": "MEX", "canonical_name": "Tecos", "seed_id": "gc_63b20ce4-6152-54b8-ae8c-5d5a121b0a26", "source": 7}
+{"club_id": "996a585514b7f0779fe7", "association_code": "MEX", "canonical_name": "Tecos (TDP)", "seed_id": "gc_a10d6372-a5b1-51ee-97e1-ec7664006490", "source": 9}
+{"club_id": "878b92dffd50a3fdc9bc", "association_code": "MEX", "canonical_name": "Tehuacán (TDP)", "seed_id": "gc_640f7955-83c5-59c9-ba41-9b3283227b2b", "source": 9}
+{"club_id": "e53cc677738d477708f4", "association_code": "MEX", "canonical_name": "Tepatitlán", "seed_id": "gc_148c5d53-d019-5505-9484-d9d88df73b81", "source": 6}
+{"club_id": "64e0ccc90c9f63a22052", "association_code": "MEX", "canonical_name": "Tepatitlán (TDP)", "seed_id": "gc_0080ae05-6d92-5268-8679-7923f8bdb476", "source": 9}
+{"club_id": "cd916494e41dac162efc", "association_code": "MEX", "canonical_name": "Tigres UANL", "seed_id": "gc_9c2d0aea-5882-59b6-b087-7463e00f6732", "source": "R6"}
+{"club_id": "3b2bfba4553502b68c68", "association_code": "MEX", "canonical_name": "Tigres de Álica", "seed_id": "gc_a9693dbc-7b95-5459-877c-e25bd01622f2", "source": 7}
+{"club_id": "1eab34677c472adef456", "association_code": "MEX", "canonical_name": "Tigres de Álica (TDP)", "seed_id": "gc_4fc58edd-5570-59ba-9c60-cf02d4a30505", "source": 9}
+{"club_id": "bb65c301a9d57cd53d53", "association_code": "MEX", "canonical_name": "Tigritos de Álica (TDP)", "seed_id": "gc_5c16b76d-777c-54ef-bb9e-6b3315f2b84b", "source": 9}
+{"club_id": "d42b3a17587294a8e4e6", "association_code": "MEX", "canonical_name": "Titanes de Querétaro (TDP)", "seed_id": "gc_a58869a3-ac8e-549d-a057-9a21b2a77046", "source": 9}
+{"club_id": "e551a845051a156fadd5", "association_code": "MEX", "canonical_name": "Tlaxcala", "seed_id": "gc_bdb44ddc-33a8-5c34-a81c-c5d5e1acbe40", "source": 6}
+{"club_id": "43dc5ceab696e09dc1de", "association_code": "MEX", "canonical_name": "Toltecas Universidad CAPEC (TDP)", "seed_id": "gc_93421abc-cb78-57c9-84d0-7431fe58ea24", "source": 14}
+{"club_id": "23da993ac8e2c457eb10", "association_code": "MEX", "canonical_name": "Tornados Tlaquepaque (TDP)", "seed_id": "gc_5af8b1b3-0272-592b-bfc2-21413415ad33", "source": 9}
+{"club_id": "faa2490979afab68ac02", "association_code": "MEX", "canonical_name": "Toros México (TDP)", "seed_id": "gc_59c91560-1de5-52e8-8c88-16d5676ed837", "source": 9}
+{"club_id": "754b355e09361fbc2564", "association_code": "MEX", "canonical_name": "Trinca de Mi Vida (TDP)", "seed_id": "gc_1890c438-02d9-5e84-857b-00c3ccef59b2", "source": 14}
+{"club_id": "a7ca76f4f3ed37807029", "association_code": "MEX", "canonical_name": "Tritones Vallarta", "seed_id": "gc_e29a9361-dcea-5e70-a26b-41a923002fef", "source": 7}
+{"club_id": "af4ca5caa4a0f79e2c98", "association_code": "MEX", "canonical_name": "Tuzos Pachuca (TDP)", "seed_id": "gc_e642ee20-a43d-5ba5-90b6-af69fa12e921", "source": 9}
+{"club_id": "32e914478b2b9c20748d", "association_code": "MEX", "canonical_name": "Tuzos UAZ", "seed_id": "gc_a668ea5f-f903-59d7-89b3-cf5a99cb7ca9", "source": 7}
+{"club_id": "9fbec9c5d6c1d4501037", "association_code": "MEX", "canonical_name": "Tuzos UAZ (TDP)", "seed_id": "gc_10a73b0f-c193-5f41-be28-d8b40283b9e7", "source": 9}
+{"club_id": "bb579c22f67dd48eafa2", "association_code": "MEX", "canonical_name": "UAT (Premier)", "seed_id": "gc_f3b191ff-d545-5a65-a9d7-f5112546c9a7", "source": 7}
+{"club_id": "6ac54f636a34d2a12265", "association_code": "MEX", "canonical_name": "Universidad Euroamericana (TDP)", "seed_id": "gc_1b2ac59a-2c3a-5ac0-a184-7651fa3efa15", "source": 9}
+{"club_id": "df8e74de93a38b121de6", "association_code": "MEX", "canonical_name": "Universidad del Sureste (TDP)", "seed_id": "gc_e551ed15-7763-5329-bb28-4ae1af2fea24", "source": 9}
+{"club_id": "b423aef3aae1fea1ba47", "association_code": "MEX", "canonical_name": "Unión (TDP)", "seed_id": "gc_72aa9c05-560b-5e73-80a8-93904a1d7cbe", "source": 9}
+{"club_id": "8704dd164ec72f0e44cc", "association_code": "MEX", "canonical_name": "VADS (TDP)", "seed_id": "gc_5cc0673b-f94c-5b21-aa2f-d17dd1bf2e48", "source": 9}
+{"club_id": "e02b5465974fb4e27326", "association_code": "MEX", "canonical_name": "Valle de Xico (TDP)", "seed_id": "gc_1e9da80b-a7ba-5ded-b846-67c91600830f", "source": 9}
+{"club_id": "5a3d6cd6f83b62c047cc", "association_code": "MEX", "canonical_name": "Vaqueros Reynosa", "seed_id": "gc_7e1947e3-706b-505f-80e4-d09db3658602", "source": 48}
+{"club_id": "fa6ddb6155c5c3ef61f6", "association_code": "MEX", "canonical_name": "Venados", "seed_id": "gc_5074d419-4814-5d50-b8ed-c4540bd031c4", "source": 6}
+{"club_id": "1ec913ed3654a68677d6", "association_code": "MEX", "canonical_name": "Villa (TDP)", "seed_id": "gc_57ece8fb-9c7b-5e2a-a40f-db00ae1ef259", "source": 14}
+{"club_id": "726b6b2480c7366142f2", "association_code": "MEX", "canonical_name": "Xalisco (TDP)", "seed_id": "gc_c6deaad6-f40f-53e0-96c9-ef12aec733f8", "source": 9}
+{"club_id": "6510ab730628eb39a47f", "association_code": "MEX", "canonical_name": "Xolos Hermosillo (TDP)", "seed_id": "gc_f6853139-d9bc-512d-9371-d006d0b745c8", "source": 9}
+{"club_id": "5d8e8f1cd15144af76ba", "association_code": "MEX", "canonical_name": "Yautepec (TDP)", "seed_id": "gc_6e11273b-8a4e-5715-b848-ef408dc2a626", "source": 9}
+{"club_id": "d52e2b2ea6c0ed14f966", "association_code": "MEX", "canonical_name": "Ynjer Cuauhtémoc (TDP)", "seed_id": "gc_13083857-8922-5575-9fae-2d8e52f259cf", "source": 9}
+{"club_id": "99d89d04e085162d0ae7", "association_code": "MEX", "canonical_name": "Zacatepec", "seed_id": "gc_2fc66a83-d910-55ca-81ed-5dee83ca2d58", "source": 7}
+{"club_id": "67e57e4804361613cfd4", "association_code": "MEX", "canonical_name": "Zapata (TDP)", "seed_id": "gc_7afb670d-1d8a-5313-a65b-85461bff18d4", "source": 9}
+{"club_id": "a13503e71c9c61f839e6", "association_code": "MEX", "canonical_name": "Zitácuaro", "seed_id": "gc_0ea2b89f-6d1d-55d6-a0f6-1b4dca242e7e", "source": 7}
+{"club_id": "25ee47a9a8074dc2811a", "association_code": "MEX", "canonical_name": "Águila Azteca (TDP)", "seed_id": "gc_e40e1f6d-af92-5173-918c-9c1190f00b89", "source": 9}
+{"club_id": "39b81429ad196bb16d73", "association_code": "MEX", "canonical_name": "Águilas UAGro (TDP)", "seed_id": "gc_1deec370-6f83-5b6f-8a12-1af3f0944fc8", "source": 9}
+{"club_id": "f71fe770f6788c2ca007", "association_code": "MEX", "canonical_name": "Águilas de Teotitihuacán (TDP)", "seed_id": "gc_77318c78-b3e3-509e-a3ae-acbdf15e9f95", "source": 9}
+{"club_id": "09e6afb4b65d45442cc5", "association_code": "MEX", "canonical_name": "Álamos (TDP)", "seed_id": "gc_783c85be-9431-52af-94d5-29bdf65f968b", "source": 9}
+{"club_id": "8c1c5159189d87330604", "association_code": "NCA", "canonical_name": "Diriangén", "seed_id": "gc_9416f070-7b2b-5aa1-b137-7e83edc32518", "source": 40}
+{"club_id": "338b640a4cfafcb7099b", "association_code": "NCA", "canonical_name": "Real Estelí", "seed_id": "gc_61e6e7f4-8924-56de-ae6e-8d7336ae683c", "source": 40}
+{"club_id": "d6de533e529e64ad6341", "association_code": "PAN", "canonical_name": "AF Chilibre", "seed_id": "gc_a3ebf659-51d6-5e70-8bea-03715e313c23", "source": 59}
+{"club_id": "4ecc9e9fd7aff398b119", "association_code": "PAN", "canonical_name": "Academia Mario Mendez", "seed_id": "gc_bc32a285-ccab-5249-9af1-9d3b5f6dacef", "source": 61}
+{"club_id": "0ceb44ce60b237414819", "association_code": "PAN", "canonical_name": "Academía Costa Del Este", "seed_id": "gc_0b59f122-9f26-50ab-9863-1c205167612e", "source": 61}
+{"club_id": "6973db7226764c4b5a76", "association_code": "PAN", "canonical_name": "Alianza F. C.", "seed_id": "gc_569940cd-c695-5c34-9d2a-b33eaf04d26b", "source": 24}
+{"club_id": "dc773b57871e2fe4a0a8", "association_code": "PAN", "canonical_name": "Alianza Fc Sub20", "seed_id": "gc_45d3d7ba-eb75-5164-a67b-84d1ab3b17ad", "source": 61}
+{"club_id": "456677c94e7fb941c224", "association_code": "PAN", "canonical_name": "Alianza West", "seed_id": "gc_69ca309c-268f-5afc-9d55-600b9355fc32", "source": 59}
+{"club_id": "ce60092a7053fdf13d17", "association_code": "PAN", "canonical_name": "Atlético Jr", "seed_id": "gc_33b690c6-33dd-5a0b-a47d-bf749b943c01", "source": 59}
+{"club_id": "be50caaaa6017873a265", "association_code": "PAN", "canonical_name": "Atlético Nacional", "seed_id": "gc_bc1cdb91-014c-5315-a4fc-c3b9bd2f454f", "source": 61}
+{"club_id": "81868cae4699b6899695", "association_code": "PAN", "canonical_name": "Atlético Rio Abajo", "seed_id": "gc_2a8dccc0-bd93-5de4-b387-1e1626d00f85", "source": 59}
+{"club_id": "0cc42e7ce5b6ccd33215", "association_code": "PAN", "canonical_name": "Balo FC", "seed_id": "gc_e537c5e1-cba5-5aa5-9bf2-bb15b4683dbd", "source": 59}
+{"club_id": "b56bbcece2c33ebe1c4b", "association_code": "PAN", "canonical_name": "Bambanes Fc", "seed_id": "gc_62259ff9-293a-5933-b224-ec7bb3a81c9a", "source": 59}
+{"club_id": "84d48b372161f040ee17", "association_code": "PAN", "canonical_name": "Bambu FC", "seed_id": "gc_2cf3f7d6-62fc-5193-8958-9b313edc3cf2", "source": 59}
+{"club_id": "ff579638ca6f54ef33b4", "association_code": "PAN", "canonical_name": "C. A. Independiente", "seed_id": "gc_d1905a01-b130-5458-85b8-0c3a3fc49fd3", "source": 24}
+{"club_id": "3e6bbdf325f24a5db432", "association_code": "PAN", "canonical_name": "C. D. Plaza Amador", "seed_id": "gc_6dc5ef59-9f0f-5c04-8111-e748580b93d3", "source": 24}
+{"club_id": "0b34aac1922833f1ac3b", "association_code": "PAN", "canonical_name": "C. D. Universitario", "seed_id": "gc_2271bc1e-2afb-51de-a2b5-a449a41a7ed3", "source": 24}
+{"club_id": "7535e4cf3c261207d19b", "association_code": "PAN", "canonical_name": "CD Bocas FC", "seed_id": "gc_5faec7cd-ffd9-5890-9f8c-b36970538ffa", "source": 61}
+{"club_id": "beab0a408d7632a6fd79", "association_code": "PAN", "canonical_name": "CD Tenerife", "seed_id": "gc_9646f174-7e19-59eb-b647-1f5c06728b6e", "source": 59}
+{"club_id": "52e2f5f4d6b221c276c4", "association_code": "PAN", "canonical_name": "CF Don Bosco", "seed_id": "gc_27520584-3801-549e-808e-0a8a992b6518", "source": 59}
+{"club_id": "f7b78443cee356374861", "association_code": "PAN", "canonical_name": "CF Inter", "seed_id": "gc_590c67b8-b8fc-51b2-82f2-d0af5b6294fd", "source": 59}
+{"club_id": "80823c7d793146e6c45f", "association_code": "PAN", "canonical_name": "Cetes FC", "seed_id": "gc_7ae1de21-c1c5-563a-83a5-215f8e4d6ebe", "source": 59}
+{"club_id": "3a5ef1dc6c8a5da47132", "association_code": "PAN", "canonical_name": "Champions Academy", "seed_id": "gc_3f04cac0-2c8f-5d70-b813-ecb3957421c7", "source": 61}
+{"club_id": "e6460fd26fb9d411e68a", "association_code": "PAN", "canonical_name": "Corotú FC", "seed_id": "gc_4e48f950-adbb-5baf-b319-5d19e5dde3a6", "source": 59}
+{"club_id": "33fe790ae52f5af5db43", "association_code": "PAN", "canonical_name": "Deportivo Altamira", "seed_id": "gc_0de95146-68e8-5eca-ad43-8ba6888ac1a7", "source": 59}
+{"club_id": "8f0525bad4bfb81b9f52", "association_code": "PAN", "canonical_name": "Deportivo Ana Luisa Flores", "seed_id": "gc_11a3c190-3e50-5f68-b6e6-3a59c84b211c", "source": 59}
+{"club_id": "c0f7baae85ec7d3abba4", "association_code": "PAN", "canonical_name": "Deportivo Rex", "seed_id": "gc_f6d45efd-9207-58ea-94c6-e525172e9da3", "source": 59}
+{"club_id": "5c4a13014c048a4f9208", "association_code": "PAN", "canonical_name": "Deportivo Unión Aguadulce", "seed_id": "gc_3e88c731-699a-5ac4-9252-36128de880d7", "source": 59}
+{"club_id": "3d455e900ae8d14442b4", "association_code": "PAN", "canonical_name": "Don Bosco Jr", "seed_id": "gc_8652d489-6682-57ef-a35c-42fb54213782", "source": 59}
+{"club_id": "ff8cb70142b92af9e1da", "association_code": "PAN", "canonical_name": "FC Chorrillo", "seed_id": "gc_095d774f-50d0-567b-b36f-e21ce43771d3", "source": 61}
+{"club_id": "96eacb3f4b7c69fd1333", "association_code": "PAN", "canonical_name": "FC Cosmos ND", "seed_id": "gc_15455e72-1341-51fd-9d09-c843cc877e79", "source": 59}
+{"club_id": "03f0432f5c74c37c1f99", "association_code": "PAN", "canonical_name": "FC Panamá Norte", "seed_id": "gc_3ec9bb57-ef1b-5d18-9c92-672fdf83245c", "source": 59}
+{"club_id": "31e809ce3e84d0c77c8e", "association_code": "PAN", "canonical_name": "Familia FC", "seed_id": "gc_d462cbb6-c267-546b-b556-79bc10c0a9c9", "source": 61}
+{"club_id": "784a12701b96464de522", "association_code": "PAN", "canonical_name": "Herrera F. C.", "seed_id": "gc_0fec4419-79b8-50bb-a167-a432cd34dff0", "source": 24}
+{"club_id": "8b5ddd81e02a09068d2c", "association_code": "PAN", "canonical_name": "Herrera II", "seed_id": "gc_97a41c0a-9dc3-59ca-a6f0-8aa47eafd5cd", "source": 61}
+{"club_id": "c6ac71bc795f6ec6c3c4", "association_code": "PAN", "canonical_name": "Independiente De La Chorrera Sub20", "seed_id": "gc_185813fb-d3e0-5c95-b5e6-b4565a3e5c80", "source": 61}
+{"club_id": "d721b2eda4a5697ae802", "association_code": "PAN", "canonical_name": "Olimpo Teams", "seed_id": "gc_d82478bd-5b6c-55c3-841b-17f8b232cc0e", "source": 59}
+{"club_id": "c00e10dac130bf12af5a", "association_code": "PAN", "canonical_name": "Olympic Colón", "seed_id": "gc_8f04dae8-c3e4-5255-b1b3-910d22dae5e1", "source": 59}
+{"club_id": "34fae458647d6ce86f35", "association_code": "PAN", "canonical_name": "Panamá City Fc", "seed_id": "gc_8388d416-38ba-5531-9efa-632a627a2f88", "source": 61}
+{"club_id": "2347416bc473ecddcc42", "association_code": "PAN", "canonical_name": "Plaza Amador Sub20", "seed_id": "gc_676cc20c-9036-5fdd-9cf0-aefe395be663", "source": 61}
+{"club_id": "9d46f6619f4f2df2de27", "association_code": "PAN", "canonical_name": "Potros del Este", "seed_id": "gc_a5e29d58-5590-53c3-b4c2-20553eb129bf", "source": 61}
+{"club_id": "394e6da802c7eed758cc", "association_code": "PAN", "canonical_name": "Rayados de Chiriquí FC", "seed_id": "gc_3f2bd75b-1ab3-5707-ace3-1aaade7f5551", "source": 96}
+{"club_id": "83ef8a6138e733ca8dce", "association_code": "PAN", "canonical_name": "San Francisco F. C.", "seed_id": "gc_0bf348fa-fd3b-50da-8973-e66a5cb35e31", "source": 24}
+{"club_id": "89d984b00e9bb08bc1f8", "association_code": "PAN", "canonical_name": "San Francisco Fc Sub20", "seed_id": "gc_6425acd6-5db2-5b23-b4a1-5b0c20fb67e5", "source": 61}
+{"club_id": "87da0eb1b45439eca94b", "association_code": "PAN", "canonical_name": "San Martín Fc", "seed_id": "gc_36c8701d-74f4-5992-bd1d-c026c41fb5b4", "source": 61}
+{"club_id": "9afa160002516858cbd9", "association_code": "PAN", "canonical_name": "Sporting París", "seed_id": "gc_f44fc985-d19a-5f8b-9d53-25ace68307ae", "source": 59}
+{"club_id": "4c8f3bc44f6d6272cb7d", "association_code": "PAN", "canonical_name": "Sporting San Miguelito", "seed_id": "gc_5867fc27-abe1-5d22-b8a3-836a634f4c19", "source": "R6"}
+{"club_id": "8887063f0c6467c81217", "association_code": "PAN", "canonical_name": "Sporting San Miguelito Sub20", "seed_id": "gc_92c65c80-b47e-5b86-92db-c8846e2cb99d", "source": 61}
+{"club_id": "b6fdda7aefcd89d66387", "association_code": "PAN", "canonical_name": "Tauro F. C.", "seed_id": "gc_1fe33aa4-2f0f-5ccf-84db-7f170e540c66", "source": 24}
+{"club_id": "cb89edaa1bc844aed225", "association_code": "PAN", "canonical_name": "Tauro FC Sub20", "seed_id": "gc_725ceacf-0b1b-5edf-971e-f22b3b546398", "source": 61}
+{"club_id": "a49ab523a60eb3681ad6", "association_code": "PAN", "canonical_name": "UDELAS FC", "seed_id": "gc_6e155aa0-6ffb-5288-b808-f3503b9e761b", "source": 61}
+{"club_id": "6f80b4dc3993eeb850db", "association_code": "PAN", "canonical_name": "UMECIT FC Sub20", "seed_id": "gc_b6c62b3f-a44f-58e0-bf5b-bb03bcaa49cf", "source": 61}
+{"club_id": "aa4fe5f9ad8212107d70", "association_code": "PAN", "canonical_name": "Umecit F. C.", "seed_id": "gc_bf3dcded-6c69-53b2-9572-169be1a13217", "source": 24}
+{"club_id": "0f6ef5037e478139623a", "association_code": "PAN", "canonical_name": "Universidad De Panamá Fc", "seed_id": "gc_b4e9ddbf-44b2-5e58-8d32-0dcddd7e8b88", "source": 61}
+{"club_id": "cd62fe09b8e1569514b4", "association_code": "PAN", "canonical_name": "Universidad Latina", "seed_id": "gc_95db1844-79e0-54f6-830f-513350b3ee00", "source": 96}
+{"club_id": "0564a125b62fc4620ec3", "association_code": "PAN", "canonical_name": "Universitario Sub20", "seed_id": "gc_659c2a15-9f6a-55e8-8783-60b7e3656f45", "source": 61}
+{"club_id": "edef168982b8c0371af0", "association_code": "PAN", "canonical_name": "Unión Bocas Islas", "seed_id": "gc_383242c4-776c-531c-823a-57009616095a", "source": 59}
+{"club_id": "d8feb48d09fe32c8b11d", "association_code": "PAN", "canonical_name": "Unión Coclé F. C.", "seed_id": "gc_55fbb9d7-66d3-5b00-8c4a-943a125b310c", "source": 24}
+{"club_id": "b0faecf777cce670349a", "association_code": "PAN", "canonical_name": "Unión Coclé II", "seed_id": "gc_f9458fc7-47f2-5750-9b8d-ece70f132718", "source": 61}
+{"club_id": "83a5aa8abdf834b51e5b", "association_code": "PAN", "canonical_name": "Veraguas Sub20", "seed_id": "gc_06b94af2-3426-5d56-a1ef-2786d4e58b35", "source": 61}
+{"club_id": "337d864f271714e99b94", "association_code": "PAN", "canonical_name": "Veraguas United F. C.", "seed_id": "gc_569febdc-2d7b-5887-8d0c-bf4a8dedf842", "source": 24}
+{"club_id": "a6e498188419f27fca84", "association_code": "PAN", "canonical_name": "Vista Hermosa Fc", "seed_id": "gc_32804d5a-c61f-56fd-a6a3-c7b438b1d7e8", "source": 59}
+{"club_id": "2b77dc5e4714a00f59bc", "association_code": "PAN", "canonical_name": "Águilas de la U", "seed_id": "gc_1d7832bf-af51-59fa-aa06-c967cb88d8b6", "source": 96}
+{"club_id": "91baba666181efcbd38f", "association_code": "PAN", "canonical_name": "Árabe Unido", "seed_id": "gc_90e0e68d-ba5b-5d8a-8818-04eef5f7a8ec", "source": 24}
+{"club_id": "06ccb004c22e76ae2c10", "association_code": "PAN", "canonical_name": "Árabe Unido Sub20", "seed_id": "gc_ff60569e-a982-53c6-876e-dec930cd6f6d", "source": 61}
+{"club_id": "f1ba5ca00e52bf789b54", "association_code": "SLV", "canonical_name": "AD Academia BP", "seed_id": "gc_ef05e6b0-a376-5558-aebe-a12950fa36ef", "source": 125}
+{"club_id": "1f43d46d069fd9592301", "association_code": "SLV", "canonical_name": "AD Forfut", "seed_id": "gc_543c3b1b-6787-5b8b-9193-4575ed677760", "source": 125}
+{"club_id": "923e04fe4d7d1eb2bcea", "association_code": "SLV", "canonical_name": "AD Izalco", "seed_id": "gc_ec17b4d6-058b-592c-9526-dfcea741ced0", "source": 125}
+{"club_id": "fc8fc4d3494fdc911014", "association_code": "SLV", "canonical_name": "AD Sesa", "seed_id": "gc_f203c1b9-fb82-5318-93c1-612a1ff2017a", "source": 125}
+{"club_id": "790a7691a89561a2b35b", "association_code": "SLV", "canonical_name": "AD Tenancingo", "seed_id": "gc_4aa9e90c-d02b-545b-ba19-28780ac0a72f", "source": 125}
+{"club_id": "4d046e1dc4f446b68bc4", "association_code": "SLV", "canonical_name": "ADET Aruba", "seed_id": "gc_82e918d6-750d-5d7e-a97f-4389609b081e", "source": 125}
+{"club_id": "530ed2eb541276dff4fa", "association_code": "SLV", "canonical_name": "Alianza", "seed_id": "gc_2d9a71ae-2a95-5469-93ef-59156494f85e", "source": 19}
+{"club_id": "804ab0748847417912f9", "association_code": "SLV", "canonical_name": "Atletico Balboa", "seed_id": "gc_38e4a52b-8c3e-5b1d-9883-124bb841e501", "source": 31}
+{"club_id": "7514fbefa6112c731c0d", "association_code": "SLV", "canonical_name": "Atletico Belén", "seed_id": "gc_b8665bb1-2748-594a-bb2c-e2ed4e0286ed", "source": 28}
+{"club_id": "d745f91c7ff0f0cbffce", "association_code": "SLV", "canonical_name": "Atlético San Simón", "seed_id": "gc_e2eea772-17f1-5214-8750-8ff808b7faa5", "source": 28}
+{"club_id": "763633ef4c84ee2f0b69", "association_code": "SLV", "canonical_name": "Atlético Verapaz", "seed_id": "gc_4b72d1e3-5b77-5ae3-b2bb-f98d01beac0e", "source": 28}
+{"club_id": "d6fea41743410ba72db3", "association_code": "SLV", "canonical_name": "Audaz FC", "seed_id": "gc_059e5143-bb35-5262-aab1-6673af8d6243", "source": 125}
+{"club_id": "83b04de4adc26e8ccf3c", "association_code": "SLV", "canonical_name": "Batanecos", "seed_id": "gc_313228b0-b654-5237-b809-888d3d23bc07", "source": 30}
+{"club_id": "dffb535a899673089790", "association_code": "SLV", "canonical_name": "Brasil", "seed_id": "gc_baf8f53c-7a34-5eeb-afb4-46c391b68716", "source": 28}
+{"club_id": "a30a0a9d4a135ebeb19c", "association_code": "SLV", "canonical_name": "Brasilia", "seed_id": "gc_faf1f3ef-59b3-579d-9ee6-bd41ad59ba4c", "source": 28}
+{"club_id": "7961f404bc65a98dfbba", "association_code": "SLV", "canonical_name": "Buenos Aires FC", "seed_id": "gc_d068b7a1-0d57-51c3-8380-85b30f54e9c2", "source": 123}
+{"club_id": "f5beb8ca90cbbdd90f0d", "association_code": "SLV", "canonical_name": "C.D. Destroyer", "seed_id": "gc_64f25bb9-cd85-5504-99ec-cda4c08fea57", "source": 30}
+{"club_id": "92190387e16f5253733c", "association_code": "SLV", "canonical_name": "CD Buenos Aires", "seed_id": "gc_42ef17e9-4303-5e96-aa91-9bb463d5c948", "source": 123}
+{"club_id": "1304d7c803d54121d6cc", "association_code": "SLV", "canonical_name": "Cacahuatique", "seed_id": "gc_4c37edcf-3f8b-5d88-b846-a2ae79c55afb", "source": 19}
+{"club_id": "5087cf13db5dcf2be425", "association_code": "SLV", "canonical_name": "Club Deportivo 11 Municipal", "seed_id": "gc_72e511ec-4c0d-5da5-a1a9-0af4d2513607", "source": 125}
+{"club_id": "8052a5f97bef324288e5", "association_code": "SLV", "canonical_name": "Club Deportivo El Roble", "seed_id": "gc_a0f35473-6e62-51f1-8683-2d8e84e4f244", "source": 125}
+{"club_id": "c7103a2cdafe16a95968", "association_code": "SLV", "canonical_name": "Club Deportivo El Vencedor", "seed_id": "gc_94931c85-5eb5-5a60-9a20-8023a3ffa335", "source": 125}
+{"club_id": "fe58992d926e730bbe46", "association_code": "SLV", "canonical_name": "Club Deportivo Marte Soyapango", "seed_id": "gc_010c0851-e872-5aaf-a1c5-30552e9f4eb8", "source": 125}
+{"club_id": "721e35b0774535d71d33", "association_code": "SLV", "canonical_name": "Club Deportivo Once Lobos", "seed_id": "gc_28a2d773-ada2-539a-b493-0a90cf9dd7cf", "source": 125}
+{"club_id": "aa1855c329bab6617bc1", "association_code": "SLV", "canonical_name": "Club Deportivo Pumas", "seed_id": "gc_930c84d6-7e66-558c-90f1-824a88fb70c8", "source": 125}
+{"club_id": "2917fad087ab437d5758", "association_code": "SLV", "canonical_name": "Club Deportivo Sal y Mar", "seed_id": "gc_fedddbe6-6665-5279-9ab2-7fcb68369ab5", "source": 125}
+{"club_id": "2d049a8a33b4378f8f61", "association_code": "SLV", "canonical_name": "Club Deportivo San Marcos", "seed_id": "gc_f518e9c8-c6a7-58d5-88de-d3cf51549059", "source": 125}
+{"club_id": "c89c9bdde85714ec1fa2", "association_code": "SLV", "canonical_name": "Club Social Deportivo Vendaval", "seed_id": "gc_e438cfad-5eb4-528c-bf12-0285996f98a5", "source": 125}
+{"club_id": "882abe879bc80b53a79b", "association_code": "SLV", "canonical_name": "Cruzeiro", "seed_id": "gc_629459f9-9c79-5fa1-860e-4fd13b550e72", "source": 30}
+{"club_id": "882fd412d5a9ba141cab", "association_code": "SLV", "canonical_name": "Dragon", "seed_id": "gc_a7d4bb7c-fd27-5e77-94bc-f9478c597196", "source": 30}
+{"club_id": "51851e1bc660c31a1a9d", "association_code": "SLV", "canonical_name": "Espartano", "seed_id": "gc_7b17344c-0781-56ac-8da4-3b74adfb7d67", "source": 30}
+{"club_id": "930f0e9941062c8e22d8", "association_code": "SLV", "canonical_name": "Estrellas del Sur", "seed_id": "gc_da34aa10-287e-5eb7-b791-dfc494c8cd22", "source": 28}
+{"club_id": "7eea26385025a33bfc03", "association_code": "SLV", "canonical_name": "FAS", "seed_id": "gc_6db66e7c-6e30-5490-8ed1-54a5a12d303b", "source": 19}
+{"club_id": "c95a32f9d5aee47e7d9a", "association_code": "SLV", "canonical_name": "Fuerte Aguilares", "seed_id": "gc_e762a363-c2c8-569e-9ff0-b453994d0aea", "source": 30}
+{"club_id": "404dabfe8f0d21b2ab5f", "association_code": "SLV", "canonical_name": "Fuerte San Francisco", "seed_id": "gc_d7318541-a3af-5e19-b05e-c5d1bd6fa1ea", "source": 19}
+{"club_id": "9ba75dacab4fa02e0810", "association_code": "SLV", "canonical_name": "Hércules", "seed_id": "gc_6de72c83-3a2b-55b5-ada9-2eaa2b7368f0", "source": 19}
+{"club_id": "02bbb496e757c618956a", "association_code": "SLV", "canonical_name": "INCA", "seed_id": "gc_b577a09a-1634-50d7-9472-053a233e339e", "source": 30}
+{"club_id": "dbe308c9b7f5c5582a7d", "association_code": "SLV", "canonical_name": "Inca Aruba", "seed_id": "gc_31e40137-eca5-5121-9bec-6e379e59044b", "source": 31}
+{"club_id": "c4aed2fe161edf999ba8", "association_code": "SLV", "canonical_name": "Independiente San Vicente", "seed_id": "gc_5adf75f3-2e42-59ea-99cf-4586aef80d0b", "source": 125}
+{"club_id": "fe97a71a688a3ccb66c4", "association_code": "SLV", "canonical_name": "Inter", "seed_id": "gc_55461c77-ccef-5b92-8936-d2787cd4661b", "source": 19}
+{"club_id": "41459ec49a070ad47db6", "association_code": "SLV", "canonical_name": "Inter Santa Tecla", "seed_id": "gc_a0c2a207-d708-5c55-bb82-91c556a019f1", "source": 31}
+{"club_id": "09489335ed63d46800e2", "association_code": "SLV", "canonical_name": "Isidro Metapán", "seed_id": "gc_4920b2c3-8c7a-5eed-ac46-444c83d1611e", "source": 19}
+{"club_id": "2cd46b0d5c23dc2b8eae", "association_code": "SLV", "canonical_name": "Juventud Candelareño", "seed_id": "gc_4b69bfbf-0f08-5b7b-abe5-93a6837e4291", "source": 28}
+{"club_id": "a664f7c2fc2ef7d83c7e", "association_code": "SLV", "canonical_name": "Juventud Independiente", "seed_id": "gc_c01e4c1f-bead-595c-bcae-76f1c3bbd8a1", "source": 30}
+{"club_id": "701a679a87f646b021e3", "association_code": "SLV", "canonical_name": "La Hachadura", "seed_id": "gc_791095e8-d480-5b1f-b635-8c789b69d872", "source": 28}
+{"club_id": "5d84a5791ac628334bd0", "association_code": "SLV", "canonical_name": "Luis Ángel Firpo", "seed_id": "gc_90905c28-2e84-51e7-ba93-47edeaeb3e98", "source": 19}
+{"club_id": "a13396ac45cfc1e39d9d", "association_code": "SLV", "canonical_name": "Municipal", "seed_id": "gc_4006bfe3-a481-54e1-97d7-a12cc6251f2c", "source": 28}
+{"club_id": "c79d4d7e41e6cabea204", "association_code": "SLV", "canonical_name": "Municipal Limeño", "seed_id": "gc_fa22c8cb-1392-5bad-a1ea-0125475407c4", "source": 19}
+{"club_id": "fc00e71f635ad2320003", "association_code": "SLV", "canonical_name": "Nacional FC", "seed_id": "gc_98ac018b-a486-55eb-aa62-a06e02720652", "source": 125}
+{"club_id": "123084bd3ac49a31a8a1", "association_code": "SLV", "canonical_name": "Nacional Las Margaritas", "seed_id": "gc_9f192f8d-2c1b-5c92-9d2d-813076afbe83", "source": 28}
+{"club_id": "74723d3a041ec7111015", "association_code": "SLV", "canonical_name": "Neo Pipil", "seed_id": "gc_e2b3e2cd-da74-55ae-b010-77a7825e8cdc", "source": 30}
+{"club_id": "f2e1931a0db1eefc9c1c", "association_code": "SLV", "canonical_name": "Nonualco", "seed_id": "gc_8d1019ab-6063-5d5b-913a-5e3ec1fb0a69", "source": 28}
+{"club_id": "7312f2dc53af03b63a26", "association_code": "SLV", "canonical_name": "Olímpico Litoral", "seed_id": "gc_5666b6b6-1e10-5c42-b04d-6575acad97b5", "source": 30}
+{"club_id": "4c5ad534124f063a4dac", "association_code": "SLV", "canonical_name": "Orión FC", "seed_id": "gc_57e2ee2e-2816-5082-850f-c7f55997001b", "source": 125}
+{"club_id": "6668e1b1469927c47cb1", "association_code": "SLV", "canonical_name": "Pipil", "seed_id": "gc_f56b6480-f019-5ae4-8d74-90250ee96f79", "source": 30}
+{"club_id": "785ddfca670fbd53b13a", "association_code": "SLV", "canonical_name": "Platense", "seed_id": "gc_cf03045c-f439-5519-a8cb-e767d30b72c3", "source": 19}
+{"club_id": "7e2cc35df8ad9e49e5f4", "association_code": "SLV", "canonical_name": "Racing de Gualuca", "seed_id": "gc_7a7cdd75-73fa-5202-931e-685c253c9064", "source": 28}
+{"club_id": "67504935f556bf425d25", "association_code": "SLV", "canonical_name": "Real Sociedad", "seed_id": "gc_7f6fd172-1628-565a-b79e-594451a0a44d", "source": 28}
+{"club_id": "dd7e498a88685284b3f9", "association_code": "SLV", "canonical_name": "San Rafael Obrajuelo", "seed_id": "gc_c43027af-335a-5372-a08b-d22824d716f4", "source": 125}
+{"club_id": "15d32d912badbbce1d19", "association_code": "SLV", "canonical_name": "Santo Tomas", "seed_id": "gc_08fc905c-73b8-5547-8b70-fbefb14dfac5", "source": 28}
+{"club_id": "0ae4d8438733f672f424", "association_code": "SLV", "canonical_name": "Sensunte Cabañas", "seed_id": "gc_d069b744-29b8-5575-83f6-a57a8c9edb7d", "source": 30}
+{"club_id": "b9d47fa0a8df971e66f3", "association_code": "SLV", "canonical_name": "Talleres Jr", "seed_id": "gc_423b6658-a2db-5ed5-ace0-dfc5874fd991", "source": 30}
+{"club_id": "eca1d05af4b4170adde8", "association_code": "SLV", "canonical_name": "UD Santos", "seed_id": "gc_d724dd42-daa9-5372-aaa9-375701de1421", "source": 28}
+{"club_id": "b4adafff93ec33e40388", "association_code": "SLV", "canonical_name": "Vista Hermosa", "seed_id": "gc_a4b96506-23de-51cf-af08-2c8daabba02a", "source": 28}
+{"club_id": "7f6e5b7f87e5c05870ee", "association_code": "SLV", "canonical_name": "Zacatecoluca", "seed_id": "gc_f043b58c-6ba9-5faa-b599-30f233f7a020", "source": 19}
+{"club_id": "59cc69ba2f5314e2e001", "association_code": "SLV", "canonical_name": "Águila", "seed_id": "gc_a289aa57-5bf5-5fa8-8c37-54c55775658f", "source": 19}
+{"club_id": "ed3baa7049f82214b1b2", "association_code": "SUR", "canonical_name": "Broki", "seed_id": "gc_c2d7e968-c5f8-5926-908d-9bedb50f6c96", "source": 41}
+{"club_id": "d26b0806d089c73c0641", "association_code": "TRI", "canonical_name": "1976 FC Phoenix", "seed_id": "gc_20aec0b2-76cf-52e4-aff5-f415ea78202d", "source": 63}
+{"club_id": "61e563d3aa8c38989101", "association_code": "TRI", "canonical_name": "AC Port of Spain", "seed_id": "gc_d1bcf923-43df-56b0-a969-1cebb7229288", "source": 63}
+{"club_id": "d1f908d1a7927b6cfd27", "association_code": "TRI", "canonical_name": "Bethel SC", "seed_id": "gc_4ece6b45-8cfe-5ec6-a2bc-1b893200ac9f", "source": 64}
+{"club_id": "6962ca333aff49f811f5", "association_code": "TRI", "canonical_name": "Caledonia AIA FC", "seed_id": "gc_8ff10caa-26a9-5f3a-8cf4-83c05851264e", "source": 63}
+{"club_id": "cbb8cdbf0af8810a0c9f", "association_code": "TRI", "canonical_name": "Carnbee/Mt Pleasant", "seed_id": "gc_b7edca0e-71aa-595e-a352-1cc4828495af", "source": 73}
+{"club_id": "806350f93c791b519c9f", "association_code": "TRI", "canonical_name": "Central FC", "seed_id": "gc_9cc016c1-49f8-5e8f-84e4-fda26256afaa", "source": 63}
+{"club_id": "31026082f56486fe46f0", "association_code": "TRI", "canonical_name": "Central Soccer World", "seed_id": "gc_b488c3d8-f0d3-52b4-b318-60befd27ca30", "source": 64}
+{"club_id": "ee323b3d24a794177386", "association_code": "TRI", "canonical_name": "City FC", "seed_id": "gc_b3d62232-ee62-533b-b32f-d308e6cf63ca", "source": 64}
+{"club_id": "131393d54644bb907831", "association_code": "TRI", "canonical_name": "Club Sando", "seed_id": "gc_d77b4b8b-3da6-58d5-b2e2-c088c1de9327", "source": 63}
+{"club_id": "2528538c75c3638090d2", "association_code": "TRI", "canonical_name": "Club Sando/Pro Series (tier2)", "seed_id": "gc_20d3570d-5c87-55c6-88ee-5d49274785d1", "source": 64}
+{"club_id": "d7627769882bdac54822", "association_code": "TRI", "canonical_name": "Defence Force (tier2)", "seed_id": "gc_50016cc0-d01c-54ee-a4d1-896bb81114e3", "source": 64}
+{"club_id": "ed76c9f48fe73cc5dcb1", "association_code": "TRI", "canonical_name": "Defence Force FC", "seed_id": "gc_2534fdc7-da88-59d9-aead-6903b5bb8db3", "source": "R6"}
+{"club_id": "cd019479aa38d3837234", "association_code": "TRI", "canonical_name": "Eagles FC", "seed_id": "gc_fa641511-83a2-5b05-9601-b177f37e9eb7", "source": 63}
+{"club_id": "f8f1890e9e1b938c16dc", "association_code": "TRI", "canonical_name": "Eagles FC (tier2)", "seed_id": "gc_905c0908-c8ac-544a-91fe-a426191a5d0b", "source": 64}
+{"club_id": "d5345c58c891fd281b1d", "association_code": "TRI", "canonical_name": "Harlem Strikers", "seed_id": "gc_b7d1ac8f-a805-5b63-831b-f09896689939", "source": 64}
+{"club_id": "79251794dea2356eeae9", "association_code": "TRI", "canonical_name": "La Horquetta Rangers", "seed_id": "gc_4dd25f20-6cba-5366-87d2-986961d57e99", "source": 63}
+{"club_id": "f093350cdbc28e21bb05", "association_code": "TRI", "canonical_name": "Malabar Young Stars", "seed_id": "gc_7557e62d-446e-55c1-aa29-836bc5a1904f", "source": 64}
+{"club_id": "925d48854adad2fa653b", "association_code": "TRI", "canonical_name": "Matura ReUnited", "seed_id": "gc_4d3391b0-dc1d-5740-8d2a-c1132a1f2351", "source": 64}
+{"club_id": "662ec45b6626a1bac77d", "association_code": "TRI", "canonical_name": "Misc Laventille", "seed_id": "gc_794580e4-bedc-50d1-b8a0-e4e8fd4d15ae", "source": 64}
+{"club_id": "f945d3775685a846c615", "association_code": "TRI", "canonical_name": "PV/DM Utd", "seed_id": "gc_0ce2adfd-08a3-5cfa-bc2d-c4e633a4a538", "source": 64}
+{"club_id": "4760775604f70c883d50", "association_code": "TRI", "canonical_name": "Palo Seco Union Hall", "seed_id": "gc_b8971afd-4b36-59e2-a2a6-d4712f38801f", "source": 64}
+{"club_id": "03b0bbdfaa6617af3a47", "association_code": "TRI", "canonical_name": "Point Fortin Civic", "seed_id": "gc_fc477c2f-4f31-5dfa-8483-2e24be6e524d", "source": 63}
+{"club_id": "43989c009c6c762093e6", "association_code": "TRI", "canonical_name": "Police FC", "seed_id": "gc_173711c1-885a-56ec-bd83-cd7ad75fc347", "source": 63}
+{"club_id": "86bac7778007286da197", "association_code": "TRI", "canonical_name": "Prison Service (tier2)", "seed_id": "gc_42f4a893-ae30-58cf-ba65-e4711dc80368", "source": 64}
+{"club_id": "7da3e17e4d8f33101ebc", "association_code": "TRI", "canonical_name": "Prison Service FC", "seed_id": "gc_39a52e69-bdaa-5375-bcac-02801cf27ac0", "source": 63}
+{"club_id": "5ecb07252ad3799f3fcd", "association_code": "TRI", "canonical_name": "QPCC FC", "seed_id": "gc_73f163a8-97c2-5312-91f3-d2ecc1bfe8e9", "source": 73}
+{"club_id": "cc80a795025e0b6f247a", "association_code": "TRI", "canonical_name": "RSSR FC", "seed_id": "gc_6498542c-167e-5602-83ab-e95b88ad8f86", "source": 64}
+{"club_id": "ef9ce39815f6deaa4f15", "association_code": "TRI", "canonical_name": "San F’do Giants", "seed_id": "gc_9680ca55-e458-5660-886b-f7720cb75521", "source": 64}
+{"club_id": "47690361cd1949b946f9", "association_code": "TRI", "canonical_name": "San Juan Jabloteh", "seed_id": "gc_ac9aa89f-c05e-59cc-b1ca-f1f4aa183e54", "source": 63}
+{"club_id": "b2d44d8731a97d2ba40a", "association_code": "TRI", "canonical_name": "Sidey’s SC", "seed_id": "gc_1bdea979-73bd-524b-848c-f12941226cf2", "source": 64}
+{"club_id": "878011431e22dde377ef", "association_code": "TRI", "canonical_name": "T&T Police FC (tier2)", "seed_id": "gc_c6a613e5-4e9b-5ba4-8eec-f84f1114cd02", "source": 64}
+{"club_id": "48a5606878b7bad050fa", "association_code": "TRI", "canonical_name": "UTT", "seed_id": "gc_d4e65286-274d-58ad-be28-a314913b0c5c", "source": 64}
+{"club_id": "5c652e33bfd6a4192dae", "association_code": "USA", "canonical_name": "ASC New Stars", "seed_id": "gc_157f5850-e9ef-54d0-820b-4f06ba593625", "source": 94}
+{"club_id": "e801f0eaa6158de356a3", "association_code": "USA", "canonical_name": "AV Alta FC", "seed_id": "gc_32e19901-fa14-57c0-80a4-e2548e383c6a", "source": 2}
+{"club_id": "6a9ef9c0ab7ebc9c49ce", "association_code": "USA", "canonical_name": "Asheville City SC", "seed_id": "gc_50298678-9b8c-54d0-9ace-e47b7f3658ae", "source": 94}
+{"club_id": "21e369cd6ab4fc6a41f7", "association_code": "USA", "canonical_name": "Athletic Club Boise", "seed_id": "gc_809dab72-a6bf-5dad-bf85-a59817366128", "source": 2}
+{"club_id": "63541f085f93ceb9d134", "association_code": "USA", "canonical_name": "Atlanta United", "seed_id": "gc_d4afc155-269d-597b-aba6-9631908b50c1", "source": "R6"}
+{"club_id": "7f73b76351709ed21e02", "association_code": "USA", "canonical_name": "Atlanta United 2", "seed_id": "gc_28ec6a31-f662-51d4-a703-642d2890a8e3", "source": 3}
+{"club_id": "bec32d465ed2b0a6aa2a", "association_code": "USA", "canonical_name": "Austin FC", "seed_id": "gc_912a0316-cc6a-5c9d-8b11-21a1718acb8a", "source": "R6"}
+{"club_id": "63268b6fd870aa6bb0ad", "association_code": "USA", "canonical_name": "Austin FC II", "seed_id": "gc_4f26220e-56ce-5195-b9b1-9c444b69e4df", "source": 3}
+{"club_id": "29c5c1bb7f71a741ebd6", "association_code": "USA", "canonical_name": "Azteca FC", "seed_id": "gc_7c08eea8-f9ae-5c27-b63d-ac608c5e6ce8", "source": 94}
+{"club_id": "b10d950537a4f5cc4a5d", "association_code": "USA", "canonical_name": "BOHFS St. Louis", "seed_id": "gc_2a2e2b8a-8689-5ef7-b454-c49a12627279", "source": 94}
+{"club_id": "b8d836e13c91b80380df", "association_code": "USA", "canonical_name": "Badgers FC", "seed_id": "gc_71458ccc-628e-5780-8ba4-db9cf65651ee", "source": 94}
+{"club_id": "cd3be1292204382201f2", "association_code": "USA", "canonical_name": "Birmingham Legion FC", "seed_id": "gc_35d64255-1a20-535e-b25b-2fb44376bde5", "source": 1}
+{"club_id": "281dc13d5c28c034243d", "association_code": "USA", "canonical_name": "Brooklyn FC", "seed_id": "gc_07b90149-d5ff-59b7-b4b4-4b01e7cac022", "source": 1}
+{"club_id": "752b930864f6a0b40cb7", "association_code": "USA", "canonical_name": "CD Faialense", "seed_id": "gc_c516394b-7a7f-59cd-9c51-d374d0b47689", "source": 94}
+{"club_id": "02a2a8390446d2a9fb8e", "association_code": "USA", "canonical_name": "CT United FC", "seed_id": "gc_e67c8391-bdda-5b39-bd7c-5b7b9acd574d", "source": 3}
+{"club_id": "30388ef4f9d896377efa", "association_code": "USA", "canonical_name": "Carolina Core FC", "seed_id": "gc_3532609a-8bca-56ae-932b-839084f0dc19", "source": 3}
+{"club_id": "d3a73a30dc1fe33d6fda", "association_code": "USA", "canonical_name": "Charleston Battery", "seed_id": "gc_3dc54200-58b2-575e-ab0e-09435195d173", "source": 1}
+{"club_id": "8e1046e7cca288ee83a2", "association_code": "USA", "canonical_name": "Charlotte FC", "seed_id": "gc_23f0b667-41d3-572b-b311-29e35bf578cd", "source": "R6"}
+{"club_id": "92f70cb05f9a3f38e467", "association_code": "USA", "canonical_name": "Charlotte Independence", "seed_id": "gc_2cb38519-7156-5538-94a9-979f796fe97c", "source": 2}
+{"club_id": "2d3d626f9075c0b45cb7", "association_code": "USA", "canonical_name": "Chattanooga FC", "seed_id": "gc_3cb0e8b7-8951-532e-aa08-1f490e9fa94c", "source": 3}
+{"club_id": "8c607b3f4623fbe408d9", "association_code": "USA", "canonical_name": "Chattanooga Red Wolves SC", "seed_id": "gc_fc882d34-0d5c-59e2-8073-0fb06636b119", "source": 2}
+{"club_id": "67da91d5491b6ea2d4f4", "association_code": "USA", "canonical_name": "Chicago Fire FC", "seed_id": "gc_bc7dd8fa-d49c-5790-8785-86c7858c35b1", "source": "R6"}
+{"club_id": "eef293f0bbc9c2f7b868", "association_code": "USA", "canonical_name": "Chicago Fire FC II", "seed_id": "gc_baf65e1f-a216-56f9-a139-c17267ab9bac", "source": 3}
+{"club_id": "88aa1feb6de7785d0f6a", "association_code": "USA", "canonical_name": "Colorado Rapids", "seed_id": "gc_fc08f85e-25a2-5e2b-8f83-62b7260a9ead", "source": "R6"}
+{"club_id": "ed1f24864b5b805f1af6", "association_code": "USA", "canonical_name": "Colorado Rapids 2", "seed_id": "gc_f8f80e4f-da57-538f-a395-d32f4dfff2dc", "source": 3}
+{"club_id": "617453c9379350c5b598", "association_code": "USA", "canonical_name": "Colorado Springs Switchbacks FC", "seed_id": "gc_58247671-7a6b-520e-87c8-8185b36a526d", "source": 1}
+{"club_id": "8c6c641a84fa0b8df2e8", "association_code": "USA", "canonical_name": "Columbus Crew", "seed_id": "gc_c67bd753-0ba1-567c-913f-c8c54afb2109", "source": "R6"}
+{"club_id": "463cfb0eca21556251ef", "association_code": "USA", "canonical_name": "Columbus Crew 2", "seed_id": "gc_0749db1b-f1ef-50d3-a5da-264afdbdefea", "source": 3}
+{"club_id": "3017a22470d2d9719ee6", "association_code": "USA", "canonical_name": "Corpus Christi FC", "seed_id": "gc_c99e6333-0362-51ef-ae55-76e13766a4f8", "source": 2}
+{"club_id": "6371c3e27d3680c6c653", "association_code": "USA", "canonical_name": "Crown Legacy FC", "seed_id": "gc_64074a10-2fa3-5e95-bac7-816bde473f97", "source": 3}
+{"club_id": "f855ed5a448464527d7e", "association_code": "USA", "canonical_name": "Cruizers FC", "seed_id": "gc_f01700a6-d8ce-50bb-8eee-597f9ec574e6", "source": 94}
+{"club_id": "95066f2d408158b4ab35", "association_code": "USA", "canonical_name": "DC United", "seed_id": "gc_2a5d88c2-f164-5767-b922-7fee875398d6", "source": "R6"}
+{"club_id": "5bb806734de11b8ba8a0", "association_code": "USA", "canonical_name": "Des Moines Menace", "seed_id": "gc_783b05ea-c2c8-5578-b47e-f99445bd597f", "source": 94}
+{"club_id": "ce0966a7d0ac1221cdb7", "association_code": "USA", "canonical_name": "Detroit City FC", "seed_id": "gc_d4241819-eeaa-518a-9fa0-f661b44af47d", "source": 1}
+{"club_id": "f7bedb91f8c12703d473", "association_code": "USA", "canonical_name": "El Farolito", "seed_id": "gc_768aec0f-39a1-56d3-b0eb-2983cc66447d", "source": 94}
+{"club_id": "5732d3b007ed955c8b2a", "association_code": "USA", "canonical_name": "El Paso Locomotive FC", "seed_id": "gc_839cf859-c5f9-5bb9-aff4-17409c141f90", "source": 1}
+{"club_id": "86850295451cfbc809bb", "association_code": "USA", "canonical_name": "FC America CFL Spurs", "seed_id": "gc_59d93948-6cfb-5cbb-af3a-1817381aec9e", "source": 94}
+{"club_id": "41535735b1fef6ddacf9", "association_code": "USA", "canonical_name": "FC Cincinnati", "seed_id": "gc_e8aaf759-d602-5b01-980f-8d23776f34dd", "source": "R6"}
+{"club_id": "466c0c41ea9bc10f9cb8", "association_code": "USA", "canonical_name": "FC Cincinnati 2", "seed_id": "gc_277ddeee-82d8-589a-843e-8664a2d0e835", "source": 3}
+{"club_id": "425956a1f111d170c164", "association_code": "USA", "canonical_name": "FC Dallas", "seed_id": "gc_b1a45c07-d943-5c25-be8e-75d1a21f6074", "source": "R6"}
+{"club_id": "f58ed1f847635d001e64", "association_code": "USA", "canonical_name": "FC Motown", "seed_id": "gc_4afe1905-8bed-5b20-b67c-976e3a4a04d4", "source": 94}
+{"club_id": "ff4c6ca063f519da2d42", "association_code": "USA", "canonical_name": "FC Naples", "seed_id": "gc_6af67401-7bfd-57a0-bd9b-1b5e06d775e7", "source": 2}
+{"club_id": "fae9ded5e329c6bfa9b4", "association_code": "USA", "canonical_name": "FC Tulsa", "seed_id": "gc_1da6083d-b184-55f1-8897-71b2810f6fa7", "source": 1}
+{"club_id": "a080f4961369f640b5c3", "association_code": "USA", "canonical_name": "Flint City Bucks", "seed_id": "gc_1fc07591-bc8c-5965-8d1b-b3718a3843f0", "source": 94}
+{"club_id": "8bb0e74fe6c587f0fd30", "association_code": "USA", "canonical_name": "Flower City Union", "seed_id": "gc_eb1c07ee-662f-5152-ac62-d96202026dfd", "source": 94}
+{"club_id": "72c808044e6019c5d889", "association_code": "USA", "canonical_name": "Fort Wayne FC", "seed_id": "gc_e0ff92cd-60b1-5ff7-b1fc-b6eaa0dcad34", "source": 2}
+{"club_id": "aca46ec00412ba56c70d", "association_code": "USA", "canonical_name": "Forward Madison FC", "seed_id": "gc_bc8b4123-539c-51ad-83a1-09ee36da0c40", "source": 2}
+{"club_id": "819c30b4ae7fdf1f2443", "association_code": "USA", "canonical_name": "Greenville Triumph SC", "seed_id": "gc_56135492-6ca8-5f7b-83ac-9c4389716a1e", "source": 2}
+{"club_id": "42e642eb0aeb50010ae9", "association_code": "USA", "canonical_name": "Hartford Athletic", "seed_id": "gc_c60bf5cc-6eef-5be9-8927-629b370164cb", "source": 1}
+{"club_id": "1aa59c3f6ee57f866476", "association_code": "USA", "canonical_name": "Houston Dynamo 2", "seed_id": "gc_d9df12ce-980e-5358-88ca-b0710105c222", "source": 3}
+{"club_id": "6df512ec067c7f0399eb", "association_code": "USA", "canonical_name": "Houston Dynamo FC", "seed_id": "gc_bbe4c4d8-ec72-52e9-ae4f-ecf8506324fa", "source": "R6"}
+{"club_id": "810dcde1b10fac944395", "association_code": "USA", "canonical_name": "Huntsville City FC", "seed_id": "gc_0cc153c8-2770-5c21-b1fa-5710bb5932b8", "source": 3}
+{"club_id": "9249ff5536fa4cb07265", "association_code": "USA", "canonical_name": "Indy Eleven", "seed_id": "gc_591acd73-b12d-5052-a90e-cfb343c8b2db", "source": 1}
+{"club_id": "3e00b610dc1347022bef", "association_code": "USA", "canonical_name": "Inter Miami CF", "seed_id": "gc_867acc36-74ce-5296-93dd-0638f9e68987", "source": "R6"}
+{"club_id": "cd4712965f98d28636a2", "association_code": "USA", "canonical_name": "Inter Miami CF II", "seed_id": "gc_4e54ac5b-7a0a-5685-ab40-31f654987817", "source": 3}
+{"club_id": "f19536bd72cdcaae933f", "association_code": "USA", "canonical_name": "Kalonji Pro-Profile", "seed_id": "gc_0417db21-aa4d-55ba-8eb7-f03308bfca8b", "source": 94}
+{"club_id": "d55cab64cb8946dd305d", "association_code": "USA", "canonical_name": "LA Galaxy", "seed_id": "gc_1a138420-f859-5144-948c-c50ea31177e1", "source": "R6"}
+{"club_id": "5f00855e1223efe5e602", "association_code": "USA", "canonical_name": "Laguna United FC", "seed_id": "gc_95cf0700-c106-529b-8272-6196aa548a7c", "source": 94}
+{"club_id": "993844cb5d30634fa664", "association_code": "USA", "canonical_name": "Laredo Heat SC", "seed_id": "gc_bf08dd04-ada3-5fed-b332-cdba04a0de2f", "source": 94}
+{"club_id": "f9c7a096be426cab3db4", "association_code": "USA", "canonical_name": "Las Vegas Lights FC", "seed_id": "gc_0bef4ae1-b3bb-561b-9f15-e807d1cab56c", "source": 1}
+{"club_id": "a98543afaf76365099b4", "association_code": "USA", "canonical_name": "Lexington SC", "seed_id": "gc_3983d21a-350c-577a-acab-6388645f1000", "source": 1}
+{"club_id": "5bb2987c8f5b3c809ce8", "association_code": "USA", "canonical_name": "Little Rock Rangers", "seed_id": "gc_e04378ee-e22f-5d49-a802-8a79d1859236", "source": 94}
+{"club_id": "af1fe375697b89b944a2", "association_code": "USA", "canonical_name": "Los Angeles FC", "seed_id": "gc_5cbf0917-21fe-5e92-8158-faf97cb9fabb", "source": "R6"}
+{"club_id": "6ce42cfe823343e860d7", "association_code": "USA", "canonical_name": "Los Angeles FC 2", "seed_id": "gc_35c66122-63e3-5d1b-9f18-bf06895773b2", "source": 3}
+{"club_id": "6d7e1aef8afef663c8bc", "association_code": "USA", "canonical_name": "Loudoun United FC", "seed_id": "gc_c12c88a8-e9d0-5c5a-aaa7-2712405ca28f", "source": 1}
+{"club_id": "d5232c0927b3aa817f8f", "association_code": "USA", "canonical_name": "Louisville City FC", "seed_id": "gc_96e4ddad-77cb-5f30-b38c-0c96054d23c1", "source": 1}
+{"club_id": "5524cde2ab797706a25a", "association_code": "USA", "canonical_name": "Miami FC", "seed_id": "gc_89d1816a-8c96-5116-a2fa-f4bcedaa2e3a", "source": 1}
+{"club_id": "f57cff0cb5139becb997", "association_code": "USA", "canonical_name": "Michigan Rangers", "seed_id": "gc_40a772dd-c5e3-51f8-81ef-80d287054ca4", "source": 94}
+{"club_id": "7c2e7733c3a3c8b6d33a", "association_code": "USA", "canonical_name": "Minnesota United FC", "seed_id": "gc_fabccab1-d4f4-5d7c-a643-672832143380", "source": "R6"}
+{"club_id": "f2cbacdf3461a58f5043", "association_code": "USA", "canonical_name": "Minnesota United FC 2", "seed_id": "gc_e9cac27f-012e-5904-b6a4-7b9cdd2a84b5", "source": 3}
+{"club_id": "0dcfddf5cb7e7233f783", "association_code": "USA", "canonical_name": "Monterey Bay FC", "seed_id": "gc_5eb891f2-1831-521e-b458-45172d405729", "source": 1}
+{"club_id": "da97dd17c9cd13104b20", "association_code": "USA", "canonical_name": "NY Renegades FC", "seed_id": "gc_24906960-a892-586b-993f-0f4f41af8af3", "source": 94}
+{"club_id": "fa27e618e1e83890b5a6", "association_code": "USA", "canonical_name": "Nashville SC", "seed_id": "gc_c03f0681-1fed-540b-b434-d21c633c93b2", "source": "R6"}
+{"club_id": "46d3f05a93858ff68ab5", "association_code": "USA", "canonical_name": "New England Revolution", "seed_id": "gc_8dab1f8a-4723-5d1f-9f27-98c0fcf762a6", "source": "R6"}
+{"club_id": "d2703479920901f280de", "association_code": "USA", "canonical_name": "New England Revolution II", "seed_id": "gc_8cd5969d-c4d2-5a58-8808-0cb4ddae41fd", "source": 3}
+{"club_id": "ab2e39984e3076bdf559", "association_code": "USA", "canonical_name": "New Mexico United", "seed_id": "gc_3cab2266-a2ad-5d05-9cd8-9a432b64c68f", "source": 1}
+{"club_id": "2985abdc2e598f63f2fe", "association_code": "USA", "canonical_name": "New York City FC", "seed_id": "gc_c8635a80-4235-5fe5-9304-501cce21f675", "source": "R6"}
+{"club_id": "9203425d5f4afeab162a", "association_code": "USA", "canonical_name": "New York City FC II", "seed_id": "gc_ae531cc9-c3ca-536d-bb7e-ec3540255be2", "source": 3}
+{"club_id": "35ad841ce408f6a38ca1", "association_code": "USA", "canonical_name": "New York Cosmos", "seed_id": "gc_885a99e4-a410-5826-93ba-d54fb3a5d53b", "source": 2}
+{"club_id": "e3f9c64ae58b1e8214ba", "association_code": "USA", "canonical_name": "New York Red Bulls", "seed_id": "gc_53112df0-3f3e-5748-8058-ee911ebd4851", "source": "R6"}
+{"club_id": "f70ec2e08457609b21bf", "association_code": "USA", "canonical_name": "New York Red Bulls II", "seed_id": "gc_67689e05-660f-5841-a529-72906bbffd9b", "source": 3}
+{"club_id": "af5f799c0e012ceabb4f", "association_code": "USA", "canonical_name": "North Texas SC", "seed_id": "gc_c07d7fe4-0fc1-5180-8471-414239b4ae27", "source": 3}
+{"club_id": "14cc53ba2e58ec6c6cd3", "association_code": "USA", "canonical_name": "North Virginia FC", "seed_id": "gc_a1e56706-a3cf-5b64-b106-f4f89c36a126", "source": 94}
+{"club_id": "fec0c76d763eb8d11305", "association_code": "USA", "canonical_name": "Oakland Roots SC", "seed_id": "gc_7242321e-b799-553b-ab99-df2dbdc930aa", "source": 1}
+{"club_id": "9ee77ffbbed39b13a394", "association_code": "USA", "canonical_name": "One Knoxville SC", "seed_id": "gc_c27bc1d0-7d46-55d9-9007-6eaa43afedd3", "source": 2}
+{"club_id": "d870c71d633de5a21d8a", "association_code": "USA", "canonical_name": "Orange County SC", "seed_id": "gc_3fa75fb8-fad5-532e-a987-05d096f15f66", "source": 1}
+{"club_id": "fbcbb9811b4ead020a77", "association_code": "USA", "canonical_name": "Orlando City B", "seed_id": "gc_67ef0ec5-5eeb-5331-827c-cae8ce8b292d", "source": 3}
+{"club_id": "dcf9ce558752dd525fcb", "association_code": "USA", "canonical_name": "Orlando City SC", "seed_id": "gc_03fe18e2-44ac-541d-9025-b43e071d1b09", "source": "R6"}
+{"club_id": "aa8bab1bceaf78a18aed", "association_code": "USA", "canonical_name": "Philadelphia Union", "seed_id": "gc_8b7540f7-62f9-5b8d-a762-fe6b69c7ecdc", "source": "R6"}
+{"club_id": "85f8d8d176ef6fcb7bbf", "association_code": "USA", "canonical_name": "Philadelphia Union II", "seed_id": "gc_516edfb4-351d-5e81-ab64-8811c9e3a619", "source": 3}
+{"club_id": "a770498a6487050163e8", "association_code": "USA", "canonical_name": "Phoenix Rising FC", "seed_id": "gc_bc296be9-16c5-556f-a3df-11844ccde643", "source": 1}
+{"club_id": "23d5730bdf3b5d34b051", "association_code": "USA", "canonical_name": "Pittsburgh Riverhounds SC", "seed_id": "gc_3b555a35-cd68-513d-a894-be3eae6ce009", "source": 1}
+{"club_id": "0fd679fcd776ea03df81", "association_code": "USA", "canonical_name": "Portland Hearts of Pine", "seed_id": "gc_2bcfc910-4009-586f-beb1-2091a025c014", "source": 2}
+{"club_id": "6559659147656b9e139d", "association_code": "USA", "canonical_name": "Portland Timbers", "seed_id": "gc_72efbea3-2cc4-5c8c-b894-950b2f2ad0f5", "source": "R6"}
+{"club_id": "492e71886f3019a843d2", "association_code": "USA", "canonical_name": "Portland Timbers 2", "seed_id": "gc_b7a59950-7461-578f-aad0-22711f688bf4", "source": 3}
+{"club_id": "b674313486f989e20404", "association_code": "USA", "canonical_name": "Real Monarchs", "seed_id": "gc_d0d22bfd-ec29-5d8f-b206-1ab8efa4972a", "source": 3}
+{"club_id": "100bca29b7a7a2e0c802", "association_code": "USA", "canonical_name": "Real Salt Lake", "seed_id": "gc_8453ca18-9caf-59f3-93d1-52725bfbb22e", "source": "R6"}
+{"club_id": "f19b6a5f9751c0a0e8c4", "association_code": "USA", "canonical_name": "Red Force", "seed_id": "gc_5ae362d4-9155-5d6d-bd57-2dacf7878825", "source": 94}
+{"club_id": "6a8caf5dbfac8671b4f5", "association_code": "USA", "canonical_name": "Rhode Island FC", "seed_id": "gc_93f3cedb-bc75-5347-885c-a4664bdd8cea", "source": 1}
+{"club_id": "18542d05a2d51a9f450d", "association_code": "USA", "canonical_name": "Richmond Kickers", "seed_id": "gc_dbedf733-9b79-5bd1-a522-421d5277b21f", "source": 2}
+{"club_id": "4390b46f310c96de2f7b", "association_code": "USA", "canonical_name": "Ristozi FC", "seed_id": "gc_4c2723d9-e8c9-5a3b-a287-ad6b8beb2a76", "source": 94}
+{"club_id": "b06a72c0de3fd3f448c6", "association_code": "USA", "canonical_name": "SC Vistula Garfield", "seed_id": "gc_2f5fa31e-a72e-56f4-baaa-1d0dd0fb148b", "source": 94}
+{"club_id": "2b49dad448bb749ac16c", "association_code": "USA", "canonical_name": "Sacramento Republic FC", "seed_id": "gc_144c1360-2678-52b9-b926-b798ecfe3377", "source": 1}
+{"club_id": "90768df4cfaf47af4250", "association_code": "USA", "canonical_name": "San Antonio FC", "seed_id": "gc_c28675e6-0bba-5e3a-9a14-ce55d378f6a3", "source": 1}
+{"club_id": "02f44125c00984b31e88", "association_code": "USA", "canonical_name": "San Diego FC", "seed_id": "gc_f3827854-2200-56ef-9aee-145fb6a70c80", "source": "R6"}
+{"club_id": "35254edda0bb216e91dc", "association_code": "USA", "canonical_name": "San Jose Earthquakes", "seed_id": "gc_813e0812-7cb3-5899-8d41-b2dfde5585f8", "source": "R6"}
+{"club_id": "a2bf3a81914d22356e86", "association_code": "USA", "canonical_name": "San Jose Earthquakes II", "seed_id": "gc_0679669f-6079-55d1-b5f0-19d8ef2aa08f", "source": 3}
+{"club_id": "9ac14a549c0776a7ad99", "association_code": "USA", "canonical_name": "San Ramon FC", "seed_id": "gc_f791a177-27f9-5c50-9aa8-4d2c24137def", "source": 94}
+{"club_id": "36169f49e46cb3c03e73", "association_code": "USA", "canonical_name": "Sarasota Paradise", "seed_id": "gc_428294cb-f7f1-59ae-afe0-0ce53498a31c", "source": 2}
+{"club_id": "78347d24dc9a0753261f", "association_code": "USA", "canonical_name": "Seattle Sounders FC", "seed_id": "gc_18fc8958-acd3-5e9f-b2ae-5a2581ec571e", "source": "R6"}
+{"club_id": "fda64ff6a270c43a2419", "association_code": "USA", "canonical_name": "Southern Indiana FC", "seed_id": "gc_c6b88c63-4129-56c1-b751-9cb16b782748", "source": 94}
+{"club_id": "469598840ebffce12599", "association_code": "USA", "canonical_name": "Spokane Velocity FC", "seed_id": "gc_837b5405-9376-5833-a86c-4a997d13635e", "source": 2}
+{"club_id": "52005608aaade299e11b", "association_code": "USA", "canonical_name": "Sporting Club Jacksonville", "seed_id": "gc_149634b8-3650-525f-90b4-4497b8776eea", "source": 1}
+{"club_id": "1e6bc6ca684b9842e348", "association_code": "USA", "canonical_name": "Sporting Kansas City", "seed_id": "gc_e6a5d1f5-8ffa-50b2-a48d-1498756509a3", "source": "R6"}
+{"club_id": "2308e8e57a97a4e3a06f", "association_code": "USA", "canonical_name": "Sporting Kansas City II", "seed_id": "gc_027cf0cd-4096-50c3-986e-a062e4dfa145", "source": 3}
+{"club_id": "090fe135eab6a81dd416", "association_code": "USA", "canonical_name": "St Louis City SC", "seed_id": "gc_8207e01e-22c8-5353-b592-321b73ccbc7b", "source": "R6"}
+{"club_id": "7ce7f8e3fb5894ff3cda", "association_code": "USA", "canonical_name": "St. Louis City 2", "seed_id": "gc_dad5b94f-7274-5e98-a63b-2e963d2f1ebf", "source": 3}
+{"club_id": "642b34d72d3f20460817", "association_code": "USA", "canonical_name": "Steel City FC", "seed_id": "gc_e505b659-5c66-57b3-b533-295da77fb3d7", "source": 94}
+{"club_id": "bb259649d4f6a455f88c", "association_code": "USA", "canonical_name": "Tacoma Defiance", "seed_id": "gc_26852bcb-b530-5420-91c4-74bb6c73f313", "source": 3}
+{"club_id": "255875516d6d71835364", "association_code": "USA", "canonical_name": "Tampa Bay Rowdies", "seed_id": "gc_adda3396-0e66-5bf6-ac2f-20e678c72645", "source": 1}
+{"club_id": "0347b59dfb6eed346085", "association_code": "USA", "canonical_name": "Tennessee Tempo FC", "seed_id": "gc_6ce24a73-2dea-540c-8241-728657cd175a", "source": 94}
+{"club_id": "e318bb54cf51b2d7b1a0", "association_code": "USA", "canonical_name": "Union Omaha", "seed_id": "gc_468174d3-feae-57d2-aaab-08b2a42aa47b", "source": 2}
+{"club_id": "fac1e17effb8736abf60", "association_code": "USA", "canonical_name": "Valley 559 FC", "seed_id": "gc_eb3180df-0b68-5c7c-9cab-9c0016702331", "source": 94}
+{"club_id": "0f14028007fe3c419e55", "association_code": "USA", "canonical_name": "Ventura County FC", "seed_id": "gc_c0ca0de0-2398-513e-b14d-0b55df4b2004", "source": 3}
+{"club_id": "79385bc2510dd0557394", "association_code": "USA", "canonical_name": "Ventura County Fusion", "seed_id": "gc_d4ca7aee-939f-58d2-a62c-4871c829d1cf", "source": 94}
+{"club_id": "76599c32609b552ac0f0", "association_code": "USA", "canonical_name": "Vermont Green FC", "seed_id": "gc_cd5fe219-11c8-5361-bc6a-e76621169d34", "source": 94}
+{"club_id": "7fceac5f7ed55eaef016", "association_code": "USA", "canonical_name": "Virginia Dream FC", "seed_id": "gc_28db4910-a9cd-5920-9d1f-cad12f622f8e", "source": 94}
+{"club_id": "b7bee8ad9198154a8fb9", "association_code": "USA", "canonical_name": "West Chester United SC", "seed_id": "gc_5b6708b7-567d-55e6-83e2-d45f603bfc7a", "source": 94}
+{"club_id": "19fe5265ad8ab04ec555", "association_code": "USA", "canonical_name": "Westchester SC", "seed_id": "gc_b8db91ed-65e3-5287-a3ee-2d1a7e5e2703", "source": 2}

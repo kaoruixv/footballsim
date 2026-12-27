@@ -1,0 +1,644 @@
+{
+ "sources": {
+  "wNGA": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Nigeria_Premier_Football_League",
+   "Wikipedia contributors"
+  ],
+  "wGHA": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Ghana_Premier_League",
+   "Wikipedia contributors"
+  ],
+  "wTAN": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Tanzanian_Premier_League",
+   "Wikipedia contributors"
+  ],
+  "wANG": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Girabola",
+   "Wikipedia contributors"
+  ],
+  "wZAM": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Zambia_Super_League",
+   "Wikipedia contributors"
+  ],
+  "rank": [
+   "https://www.cafonline.com/media/vkkno4y1/caf-clubs-ranking-2025.pdf",
+   "CAF",
+   "2025-08-08"
+  ],
+  "dit": [
+   "https://ditloufc.com/",
+   "Ditlou FC"
+  ]
+ },
+ "venues": [
+  [
+   "NGA",
+   608,
+   "Abia Warriors",
+   "Umuahia Township Stadium",
+   5000
+  ],
+  [
+   "NGA",
+   609,
+   "Barau",
+   "Sani Abacha Stadium",
+   16000
+  ],
+  [
+   "NGA",
+   606,
+   "Bendel Insurance",
+   "Samuel Ogbemudia Stadium",
+   12000
+  ],
+  [
+   "NGA",
+   620,
+   "El-Kanemi Warriors",
+   "El-Kanemi Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   602,
+   "Enugu Rangers",
+   "Nnamdi Azikiwe Stadium",
+   22000
+  ],
+  [
+   "NGA",
+   612,
+   "Enyimba",
+   "Enyimba International Stadium",
+   16000
+  ],
+  [
+   "NGA",
+   605,
+   "Ikorodu City",
+   "Onikan Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   616,
+   "Kano Pillars",
+   "Sani Abacha Stadium",
+   16000
+  ],
+  [
+   "NGA",
+   610,
+   "Katsina United",
+   "Muhammadu Dikko Stadium",
+   35000
+  ],
+  [
+   "NGA",
+   613,
+   "Kun Khalifat",
+   "Dan Anyiam Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   617,
+   "Kwara United",
+   "Kwara State Stadium",
+   18000
+  ],
+  [
+   "NGA",
+   607,
+   "Nasarawa United",
+   "Lafia Township Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   615,
+   "Niger Tornadoes",
+   "Bako Kontagora Stadium",
+   5000
+  ],
+  [
+   "NGA",
+   611,
+   "Plateau United",
+   "New Jos Stadium",
+   44000
+  ],
+  [
+   "NGA",
+   619,
+   "Remo Stars",
+   "Remi Stars Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   603,
+   "Rivers United",
+   "Adokiye Amiesimaka Stadium",
+   40000
+  ],
+  [
+   "NGA",
+   604,
+   "Shooting Stars",
+   "Lekan Salami Stadium",
+   15000
+  ],
+  [
+   "NGA",
+   614,
+   "Warri Wolves",
+   "Ozoro Stadium",
+   10000
+  ],
+  [
+   "NGA",
+   622,
+   "Wikki Tourists",
+   "Abubakar Tafawa Balewa Stadium",
+   11000
+  ],
+  [
+   "GHA",
+   18,
+   "Aduana Stars",
+   "Agyeman Badu Stadium",
+   7000
+  ],
+  [
+   "GHA",
+   27,
+   "All Black",
+   "Swedru Sports Stadium",
+   5000
+  ],
+  [
+   "GHA",
+   21,
+   "Asante Kotoko",
+   "Baba Yara Stadium",
+   40528
+  ],
+  [
+   "GHA",
+   25,
+   "Basake Holy Stars",
+   "CAM Park",
+   5000
+  ],
+  [
+   "GHA",
+   24,
+   "Bechem United",
+   "Nana Gyeabour's Park",
+   5000
+  ],
+  [
+   "GHA",
+   19,
+   "Berekum Chelsea",
+   "Berekum Sports Stadium",
+   5000
+  ],
+  [
+   "GHA",
+   15,
+   "Bibiani Goldstars",
+   "Dun's Park",
+   7000
+  ],
+  [
+   "GHA",
+   17,
+   "Dreams",
+   "Dawu Sports Stadium",
+   5000
+  ],
+  [
+   "GHA",
+   32,
+   "Eleven Wonders",
+   "Obuasi Len Clay Sports Stadium",
+   7000
+  ],
+  [
+   "GHA",
+   26,
+   "Heart of Lions",
+   "Kpando Stadium",
+   5000
+  ],
+  [
+   "GHA",
+   16,
+   "Hearts of Oak",
+   "Accra Sports Stadium",
+   40000
+  ],
+  [
+   "GHA",
+   31,
+   "Hohoe United",
+   "Hohoe Sports Stadium",
+   2000
+  ],
+  [
+   "GHA",
+   22,
+   "Karela United",
+   "Naa Sheriga Sports Complex",
+   1000
+  ],
+  [
+   "GHA",
+   14,
+   "Medeama",
+   "TNA Park",
+   15000
+  ],
+  [
+   "GHA",
+   30,
+   "Nations FC",
+   "Dr. Kwame Kyei Sports Complex",
+   12000
+  ],
+  [
+   "GHA",
+   20,
+   "Samartex",
+   "Nsenkyire Sports Arena",
+   7000
+  ],
+  [
+   "GHA",
+   23,
+   "Vision FC",
+   "Nii Adjei Kraku II Sports Complex",
+   2500
+  ],
+  [
+   "GHA",
+   28,
+   "Young Apostles FC",
+   "Wenchi Sports Stadium",
+   1000
+  ],
+  [
+   "TAN",
+   17,
+   "Azam",
+   "Chamazi Stadium",
+   10000
+  ],
+  [
+   "TAN",
+   22,
+   "Coastal Union",
+   "Mkwakwani Stadium",
+   15000
+  ],
+  [
+   "TAN",
+   23,
+   "Dodoma Jiji",
+   "Jamhuri Stadium Dodoma",
+   30000
+  ],
+  [
+   "TAN",
+   26,
+   "Fountain Gate",
+   "Tanzanite Kwaraa",
+   10000
+  ],
+  [
+   "TAN",
+   20,
+   "JKT Tanzania",
+   "Major General Isamuhyo Stadium",
+   15000
+  ],
+  [
+   "TAN",
+   32,
+   "KMC",
+   "KMC Complex",
+   6000
+  ],
+  [
+   "TAN",
+   25,
+   "Mashujaa",
+   "Lake Tanganyika Stadium",
+   20000
+  ],
+  [
+   "TAN",
+   29,
+   "Mbeya City",
+   "Sokoine Stadium",
+   20000
+  ],
+  [
+   "TAN",
+   31,
+   "Mtibwa Sugar",
+   "Jamhuri Stadium Morogoro",
+   20000
+  ],
+  [
+   "TAN",
+   24,
+   "Namungo",
+   "Majaliwa Stadium",
+   20000
+  ],
+  [
+   "TAN",
+   21,
+   "Pamba",
+   "CCM Kirumba Stadium",
+   35000
+  ],
+  [
+   "TAN",
+   28,
+   "Prisons",
+   "Sokoine Stadium",
+   20000
+  ],
+  [
+   "TAN",
+   16,
+   "Simba",
+   "KMC Complex",
+   10000
+  ],
+  [
+   "TAN",
+   18,
+   "Singida Black Stars",
+   "Liti Stadium",
+   35000
+  ],
+  [
+   "TAN",
+   19,
+   "TRA United",
+   "Ali Hassan Mwinyi Stadium",
+   35000
+  ],
+  [
+   "TAN",
+   15,
+   "Young Africans",
+   "Benjamin Mkapa Stadium",
+   60000
+  ],
+  [
+   "ANG",
+   464,
+   "Petróleos de Luanda",
+   "Estádio Nacional 11 de Novembro",
+   50000
+  ],
+  [
+   "ANG",
+   466,
+   "Primeiro de Agosto",
+   "Estádio França Ndalu",
+   20000
+  ],
+  [
+   "ANG",
+   473,
+   "Sagrada Esperança",
+   "Estádio Sagrada Esperança",
+   10000
+  ],
+  [
+   "ANG",
+   470,
+   "Interclub",
+   "Estádio 22 de Junho",
+   12000
+  ],
+  [
+   "ANG",
+   469,
+   "Bravos do Maquis",
+   "Estádio Mundunduleno",
+   4300
+  ],
+  [
+   "ANG",
+   467,
+   "C.D. Huíla",
+   "Estádio Nacional da Tundavala",
+   25000
+  ],
+  [
+   "ANG",
+   478,
+   "Luanda City",
+   "Estádio dos Coqueiros",
+   20000
+  ],
+  [
+   "ANG",
+   475,
+   "Académica do Lobito",
+   "Estádio do Buraco",
+   15000
+  ],
+  [
+   "ANG",
+   476,
+   "Recreativo do Libolo",
+   "Estádio Mário Alves Pacheco",
+   5000
+  ],
+  [
+   "ANG",
+   480,
+   "Guelson FC",
+   "Estádio dos Coqueiros",
+   20000
+  ],
+  [
+   "ANG",
+   465,
+   "Wiliete",
+   "Estádio Nacional de Ombaka",
+   35000
+  ],
+  [
+   "ANG",
+   472,
+   "1º de Maio",
+   "Estádio Municipal Edelfride Palhares da Costa",
+   8000
+  ],
+  [
+   "ANG",
+   471,
+   "Lunda Sul",
+   "Estádio das Mangueiras",
+   7000
+  ],
+  [
+   "ANG",
+   468,
+   "Kabuscorp",
+   "Estádio dos Coqueiros",
+   20000
+  ],
+  [
+   "ANG",
+   479,
+   "Redonda FC",
+   "Estádio Municipal do Dande",
+   5000
+  ],
+  [
+   "ANG",
+   474,
+   "São Salvador do Kongo",
+   "Estádio Municipal Álvaro Buta",
+   3500
+  ],
+  [
+   "ZAM",
+   25,
+   "Green Buffaloes",
+   "Woodlands Stadium",
+   10000
+  ],
+  [
+   "ZAM",
+   19,
+   "Green Eagles",
+   "Choma Independence Stadium",
+   5000
+  ],
+  [
+   "ZAM",
+   17,
+   "Kabwe Warriors",
+   "Godfrey Chitalu Stadium",
+   15000
+  ],
+  [
+   "ZAM",
+   24,
+   "Kansanshi Dynamos",
+   "Kansanshi Stadium",
+   10000
+  ],
+  [
+   "ZAM",
+   22,
+   "Konkola Blades",
+   "Konkola Stadium",
+   25000
+  ],
+  [
+   "ZAM",
+   16,
+   "Maestro United",
+   "Nakambala Stadium",
+   5000
+  ],
+  [
+   "ZAM",
+   32,
+   "Mines United",
+   "President Stadium",
+   6000
+  ],
+  [
+   "ZAM",
+   21,
+   "Mufulira Wanderers",
+   "Shinde Stadium",
+   5000
+  ],
+  [
+   "ZAM",
+   29,
+   "Mutondo Stars",
+   "Levy Mwanawasa Stadium (temporary)",
+   49800
+  ],
+  [
+   "ZAM",
+   28,
+   "NAPSA Stars",
+   "Woodlands Stadium",
+   10000
+  ],
+  [
+   "ZAM",
+   18,
+   "Nchanga Rangers",
+   "Nchanga Stadium",
+   20000
+  ],
+  [
+   "ZAM",
+   26,
+   "Nkana",
+   "Nkana Stadium",
+   20000
+  ],
+  [
+   "ZAM",
+   27,
+   "Nkwazi",
+   "Edwin Imboela Stadium",
+   6000
+  ],
+  [
+   "ZAM",
+   14,
+   "Power Dynamos",
+   "Arthur Davies Stadium",
+   10000
+  ],
+  [
+   "ZAM",
+   31,
+   "Prison Leopards",
+   "Godfrey Chitalu Stadium",
+   15000
+  ],
+  [
+   "ZAM",
+   15,
+   "Red Arrows",
+   "Nkoloma Stadium",
+   5000
+  ],
+  [
+   "ZAM",
+   23,
+   "ZESCO United",
+   "Levy Mwanawasa Stadium",
+   49800
+  ],
+  [
+   "ZAM",
+   20,
+   "Zanaco",
+   "Sunset Stadium",
+   10000
+  ]
+ ]
+}

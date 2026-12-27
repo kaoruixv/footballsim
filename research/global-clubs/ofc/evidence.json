@@ -1,0 +1,1489 @@
+{
+  "sources": {
+    "a1": [
+      "https://rsssf.org/tablesf/fiji2026.html",
+      "Karel Stokkermans"
+    ],
+    "a2": [
+      "https://rsssf.org/tablest/tahiti2026.html",
+      "Karel Stokkermans"
+    ],
+    "ath": [
+      "https://www.rsssf.org/tablest/tahiti2027.html",
+      "Karel Stokkermans"
+    ],
+    "a3": [
+      "https://www.rsssf.org/tablesn/newcal2026.html",
+      "Hans Schöggl and Karel Stokkermans"
+    ],
+    "a4": [
+      "https://www.rsssf.org/tabless/solom2026.html",
+      "Karel Stokkermans"
+    ],
+    "a5": [
+      "https://www.rsssf.org/tablesv/vanuatu2026.html",
+      "Karel Stokkermans"
+    ],
+    "a6": [
+      "https://rsssf.org/tablesp/png2026.html",
+      "Hans Schöggl, Karel Stokkermans and Eli Victorio"
+    ],
+    "ack": [
+      "https://www.rsssf.org/tablesc/cook2026.html",
+      "Karel Stokkermans"
+    ],
+    "aas": [
+      "https://www.rsssf.org/tablesa/amsamoa2025.html",
+      "Karel Stokkermans"
+    ],
+    "aws": [
+      "https://rsssf.org/tabless/samoa2026.html",
+      "Karel Stokkermans"
+    ],
+    "ato": [
+      "https://rsssf.org/tablest/tuvalu2026.html",
+      "Karel Stokkermans and Hans Schöggl"
+    ],
+    "a0": [
+      "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
+      ""
+    ],
+    "an1": [
+      "https://en.wikipedia.org/wiki/NRFL_Championship",
+      ""
+    ],
+    "an3": [
+      "https://en.wikipedia.org/wiki/Central_League_2_%28New_Zealand%29",
+      ""
+    ],
+    "an2": [
+      "https://en.wikipedia.org/wiki/Canterbury_Premiership_League",
+      ""
+    ],
+    "asd": [
+      "https://en.wikipedia.org/wiki/Southern_Premier_League_%28New_Zealand%29",
+      ""
+    ],
+    "n6": [
+      "https://www.sporty.co.nz/fcnelson/",
+      ""
+    ],
+    "nel": [
+      "https://marlboroughapp.co.nz/news/articles/6a791eb98fa48d4568327cfa",
+      ""
+    ],
+    "nzf": [
+      "https://www.nzfootball.co.nz/newsarticle/163883?newsfeedId=1275538",
+      ""
+    ],
+    "nz8": [
+      "https://www.friendsoffootballnz.com/2026/11/04/coastal-spirit-recruiting-coaches-and-analyst-for-2027-football-season/",
+      ""
+    ],
+    "spl": [
+      "https://www.nzfootball.co.nz/newsarticle/168426?newsfeedId=569425",
+      ""
+    ],
+    "pg3": [
+      "https://www.thenational.com.pg/sobou-are-club-champions/",
+      ""
+    ],
+    "tf": [
+      "https://globalsportsarchive.com/en/soccer/competition/tfa-major-league-premier-division-2026/82854",
+      ""
+    ],
+    "cl25": [
+      "https://en.wikipedia.org/wiki/2025_OFC_Men%27s_Champions_League",
+      ""
+    ],
+    "oc": [
+      "https://www.oceaniafootball.com/ofc-mens-champions-league-2026-qualifying-draw-announced/",
+      ""
+    ],
+    "of": [
+      "https://www.oceaniafootball.com/tupapa-maraerenga-fc-qualify-for-ofc-mens-champions-league/",
+      ""
+    ],
+    "h27": [
+      "https://www.oceaniafootball.com/new-champion-awaits-as-ofc-mens-champions-league-2027-groups-confirmed/",
+      ""
+    ],
+    "pro": [
+      "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/10/OFC-Pro-League-Competition-Regulations-ENG.pdf#page=16",
+      ""
+    ],
+    "au": [
+      "https://aleagues.com.au/news/new-zealand-derby-wellington-phoenix-auckland-fc-round-4-goals-match-report-highlights-a-league-news/",
+      ""
+    ],
+    "a": [
+      "https://aleagues.com.au/match/a-league-men/auckland-vs-wellington-phoenix-07-11-2026/",
+      ""
+    ],
+    "pro2": [
+      "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/10/OFC-Pro-League-Competition-Regulations-ENG.pdf#page=22",
+      ""
+    ],
+    "oc3": [
+      "https://www.oceaniafootball.com/ofc-mens-champions-league-2026-tournament-preview/",
+      ""
+    ],
+    "p": [
+      "https://www.ofcproleague.com/teams/",
+      ""
+    ],
+    "club": [
+      "https://www.oceaniafootball.com/club-database/",
+      ""
+    ],
+    "pg2": [
+      "https://pnghekarifc.com.pg/about/",
+      ""
+    ],
+    "fic": [
+      "https://www.fijifootball.com.fj/extra-premier-league-2026-set-for-explosive-start-with-five-round-one-clashes/",
+      ""
+    ],
+    "rat": [
+      "https://beta.clubelo.com/aucklandcity",
+      ""
+    ],
+    "f2": [
+      "https://www.fijifootball.com.fj/seaqaqa-make-history-with-first-ever-premier-league-promotion/",
+      ""
+    ],
+    "sol": [
+      "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm",
+      ""
+    ],
+    "d": [
+      "https://www.southernfootball.co.nz/competitions-1/comps-hide/federation-premierships",
+      ""
+    ],
+    "tr": [
+      "https://www.ftf.pf/clubs/les-clubs-de-tahiti/",
+      ""
+    ],
+    "elo": [
+      "https://beta.clubelo.com/Sociedad",
+      ""
+    ],
+    "nc": [
+      "https://www.fedcalfoot.com/QANANO-SPORTS-remporte-les-INTER-ILES-et-file-en-Super-Ligue-2027-QANONO-SPORTS-3-2-ES-WACAELE_a2148.html",
+      ""
+    ],
+    "ab1": [
+      "https://rsssf.org/tablesf/fiji2025.html",
+      "Karel Stokkermans"
+    ],
+    "ab3": [
+      "https://www.rsssf.org/tablesn/newcal2025.html",
+      "Karel Stokkermans"
+    ],
+    "ab4": [
+      "https://www.rsssf.org/tabless/solom2025.html",
+      "Karel Stokkermans"
+    ],
+    "ab6": [
+      "https://rsssf.org/tablesp/png2025.html",
+      "Karel Stokkermans"
+    ],
+    "abck": [
+      "https://www.rsssf.org/tablesc/cook2025.html",
+      "Karel Stokkermans"
+    ],
+    "alug": [
+      "https://www.rsssf.org/tablesv/vanuatu2025.html",
+      "Karel Stokkermans"
+    ],
+    "ak2": [
+      "https://www.kiri.football/competitions/kiff-pro-league",
+      ""
+    ],
+    "anz25": [
+      "https://en.wikipedia.org/wiki/2025_New_Zealand_National_League",
+      ""
+    ],
+    "nzf26": [
+      "https://www.nzfootball.co.nz/newsarticle/162811?newsfeedId=1969688",
+      ""
+    ]
+  },
+  "pools": [
+    {
+      "id": "fij_premier",
+      "src": "fic a1",
+      "count": 10,
+      "teams": [
+        "Ba FC",
+        "Labasa",
+        "Rewa FC",
+        "Lautoka",
+        "Navua",
+        "Suva",
+        "Nadi",
+        "Nasinu",
+        "Nadroga",
+        "Tailevu Naitasiri"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "fij_viti",
+      "src": "a1",
+      "count": 4,
+      "teams": [
+        "Tavua",
+        "Lami",
+        "Northland Tailevu",
+        "Rakiraki"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "fij_vanua",
+      "src": "a1",
+      "count": 6,
+      "teams": [
+        "Seaqaqa",
+        "Dreketi",
+        "Savusavu",
+        "Nadogo",
+        "Taveuni",
+        "Bua"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "tah_l1",
+      "src": "a2",
+      "count": 10,
+      "teams": [
+        "AS Tefana",
+        "AS Vénus",
+        "AS Mira",
+        "AS Pirae",
+        "AS Tamarii Punaruu",
+        "AS Pueu",
+        "AS Dragon",
+        "AS Taiarapu FC",
+        "AS Central Sport",
+        "AS Jeunes Tahitiens"
+      ],
+      "edition": "2025/26"
+    },
+    {
+      "id": "tah_l2",
+      "src": "a2",
+      "count": 5,
+      "teams": [
+        "AS Arue",
+        "AS Excelsior",
+        "AS Tefana Reserves",
+        "AS Tamarii Punaruu Reserves",
+        "AS Manu Ura"
+      ],
+      "edition": "2025/26"
+    },
+    {
+      "id": "tah_moorea",
+      "src": "a2",
+      "count": 8,
+      "teams": [
+        "AS Tohie'a FC",
+        "AS Mira Reserves",
+        "AS Tiare Tahiti",
+        "AS Tiare Hinano",
+        "AS Tamarii Temanava",
+        "AS Tamarii Tapuhute",
+        "AS Tiare Anani",
+        "FC Tahatiri"
+      ],
+      "edition": "2025/26"
+    },
+    {
+      "id": "tah_l1",
+      "src": "ath",
+      "count": 15,
+      "teams": [
+        "AS Vénus",
+        "AS Tefana",
+        "AS Dragon",
+        "AS Jeunes Tahitiens",
+        "AS Central Sport",
+        "AS Pueu",
+        "AS Tamarii Punaruu",
+        "AS Tefana Reserves",
+        "AS Pirae",
+        "AS Tamarii Punaruu Reserves",
+        "AS Excelsior",
+        "AS Arue",
+        "AS Central Sport Reserves",
+        "AS Taiarapu FC",
+        "AS Manu Ura"
+      ],
+      "edition": "2026/27"
+    },
+    {
+      "id": "tah_moorea",
+      "src": "ath",
+      "count": 8,
+      "teams": [
+        "AS Tohie'a FC",
+        "AS Tiare Tahiti",
+        "AS Mira",
+        "AS Tamarii Tapuhute",
+        "AS Tiare Anani",
+        "AS Tiare Hinano",
+        "AS Tamarii Temanava",
+        "FC Tahatiri"
+      ],
+      "edition": "2026/27"
+    },
+    {
+      "id": "ncl_super",
+      "src": "a3",
+      "count": 10,
+      "teams": [
+        "AS Magenta",
+        "AS Tiga Sport",
+        "ASC Gaïca",
+        "AS Lössi",
+        "AS Kunié",
+        "Hienghène Sport",
+        "SC Ne Drehu",
+        "CA Saint-Louis",
+        "Horizon Patho",
+        "AS Mont-Dore"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "ncl_nord",
+      "src": "a3",
+      "count": 9,
+      "teams": [
+        "Frégate Nakety",
+        "SC Ponérihouen",
+        "RC Poindimié",
+        "ASC Emo",
+        "JS Baco",
+        "AS Poum",
+        "CO Main Noire",
+        "AS Watiwe",
+        "JS Diahot"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "ncl_sud",
+      "src": "a3",
+      "count": 10,
+      "teams": [
+        "FC Belep Mont-Dore",
+        "Essor Dumbéa",
+        "Thio Sports",
+        "CO Hmeleck Nouméa",
+        "AS Wetr",
+        "FC Bourail",
+        "USC Nouméa",
+        "ASC Boulouparis",
+        "AJS Koindé",
+        "Paita FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "ncl_lifou",
+      "src": "a3",
+      "count": 7,
+      "teams": [
+        "AS Qanono",
+        "UJ Wedrumel",
+        "Trio Sport Kejëny",
+        "Drehu AC",
+        "SJB Hnathalo",
+        "AS Ponoz",
+        "JS Xépénéhé"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "ncl_mare",
+      "src": "a3",
+      "count": 5,
+      "teams": [
+        "ES Wacaélé",
+        "USPC",
+        "ES Nengone",
+        "Central",
+        "Horizon Patho Reserves"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "ncl_ouvea",
+      "src": "a3",
+      "count": 5,
+      "teams": [
+        "Inter Bounatcha",
+        "AS Perruche",
+        "Waguelilo Kapital",
+        "AS Weneky",
+        "ASS Etoile de Banoutr"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "sol_s",
+      "src": "sol a4",
+      "count": 10,
+      "teams": [
+        "Green Shield FC",
+        "Central Coast FC",
+        "Malaita Kingz FC",
+        "Southern United",
+        "Ghupo Wantoks FC",
+        "KOSSA FC",
+        "SOSA FC",
+        "Marist FC",
+        "Laugu United FC",
+        "Honiara City FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "van_pv_super",
+      "src": "a5",
+      "count": 6,
+      "teams": [
+        "Galaxy FC",
+        "Yatel FC",
+        "Ifira Black Bird FC",
+        "North Efate United FC",
+        "Naka FC",
+        "Mauriki FC"
+      ],
+      "edition": "2025/26"
+    },
+    {
+      "id": "van_pv_premier",
+      "src": "a5",
+      "count": 6,
+      "teams": [
+        "Tafea FC",
+        "Erakor Golden Star FC",
+        "Tupuji Imere FC",
+        "Penama FC",
+        "United Malampa FC",
+        "Pango Green Bird FC"
+      ],
+      "edition": "2025/26"
+    },
+    {
+      "id": "png_psl",
+      "src": "a6",
+      "count": 12,
+      "teams": [
+        "Gulf Komara FC",
+        "PNG Hekari FC",
+        "Lae City FC",
+        "Port Moresby Strikers",
+        "Agmark FC Morobe Wawens",
+        "Admiralty Island FC",
+        "Kula FC",
+        "Madang United FC",
+        "Lae City Dwellers FC",
+        "NCD FC",
+        "Finschhafen Bavarians FC",
+        "WaWa FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "cok_rarotonga",
+      "src": "ack",
+      "count": 6,
+      "teams": [
+        "Nikao Sokattak FC",
+        "Tupapa Maraerenga FC",
+        "Avatiu FC",
+        "Titikaveka FC",
+        "Matavera-Ngatangiia FC",
+        "Puaikura FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "asa_ffas",
+      "src": "aas",
+      "count": 11,
+      "teams": [
+        "Royal Puma FC",
+        "Pago Youth FC",
+        "PanSa",
+        "Ilaoa & To'omata",
+        "Black Roses",
+        "Tafuna Jets",
+        "Vaiala Tongan",
+        "Utulei Youth",
+        "Green Bay",
+        "Tupulaga Fagasa",
+        "Lion Heart"
+      ],
+      "edition": "2025"
+    },
+    {
+      "id": "sam_upolu",
+      "src": "aws",
+      "count": 10,
+      "teams": [
+        "Vaipuna SC",
+        "Lupe ole Soaga",
+        "Vaivase-tai FC",
+        "Lepea FC",
+        "Kiwi FC",
+        "Vaitele-uta SC",
+        "Sogi SC",
+        "Fa'atoia United FC",
+        "Lotopa Rams SC",
+        "Moaula FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "tuv_a",
+      "src": "ato",
+      "count": 7,
+      "teams": [
+        "Nauti",
+        "Lakena",
+        "Tamanuku",
+        "Tofaga",
+        "Manu Laeva",
+        "Ha'apai",
+        "Destroyer"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_northern",
+      "src": "a0 nzf26",
+      "count": 12,
+      "teams": [
+        [
+          "Auckland City FC",
+          "Kiwitea Street",
+          "Sandringham, Auckland"
+        ],
+        [
+          "Auckland FC Reserves",
+          "Fred Taylor Park",
+          "Whenuapai, Auckland"
+        ],
+        [
+          "Auckland United",
+          "Keith Hay Park",
+          "Mount Roskill, Auckland"
+        ],
+        [
+          "Bay Olympic",
+          "Olympic Park",
+          "New Lynn, Auckland"
+        ],
+        [
+          "Birkenhead United",
+          "Shepherds Park",
+          "Beach Haven, Auckland"
+        ],
+        [
+          "East Coast Bays",
+          "Bay City Park",
+          "Northcross, Auckland"
+        ],
+        [
+          "Eastern Suburbs",
+          "Madills Farm",
+          "Kohimarama, Auckland"
+        ],
+        [
+          "Fencibles United",
+          "Riverhills Domain",
+          "Pakuranga, Auckland"
+        ],
+        [
+          "Manukau United",
+          "Centre Park",
+          "Māngere East, Auckland"
+        ],
+        [
+          "Melville United",
+          "Gower Park",
+          "Melville, Hamilton"
+        ],
+        [
+          "Tauranga City",
+          "Links Avenue Reserve",
+          "Mount Maunganui"
+        ],
+        [
+          "Western Springs",
+          "Seddon Fields",
+          "Westmere, Auckland"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_central",
+      "src": "a0 nzf26",
+      "count": 10,
+      "teams": [
+        [
+          "FC Western",
+          "Lynmouth Park",
+          "Lynmouth, New Plymouth"
+        ],
+        [
+          "Island Bay United",
+          "Wakefield Park",
+          "Island Bay, Wellington"
+        ],
+        [
+          "Miramar Rangers",
+          "David Farrington Park",
+          "Miramar, Wellington"
+        ],
+        [
+          "Napier City Rovers",
+          "Bluewater Stadium",
+          "Napier"
+        ],
+        [
+          "Petone",
+          "Memorial Park",
+          "Petone, Lower Hutt"
+        ],
+        [
+          "Upper Hutt City",
+          "Maidstone Park",
+          "Maidstone, Upper Hutt"
+        ],
+        [
+          "Waterside Karori",
+          "Karori Park",
+          "Karori, Wellington"
+        ],
+        [
+          "Wellington Olympic",
+          "Wakefield Park",
+          "Island Bay, Wellington"
+        ],
+        [
+          "Wellington Phoenix Reserves",
+          "Fraser Park",
+          "Taitā, Lower Hutt"
+        ],
+        [
+          "Western Suburbs",
+          "Endeavour Park",
+          "Porirua"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_southern",
+      "src": "a0 nzf26",
+      "count": 10,
+      "teams": [
+        [
+          "Cashmere Technical",
+          "Garrick Memorial Park",
+          "Woolston, Christchurch"
+        ],
+        [
+          "Christchurch United",
+          "United Sports Centre",
+          "Spreydon, Christchurch"
+        ],
+        [
+          "Coastal Spirit",
+          "Tāne Norton Park",
+          "Linwood, Christchurch"
+        ],
+        [
+          "Dunedin City Royals",
+          "Tahuna Park",
+          "Tainui, Dunedin"
+        ],
+        [
+          "Ferrymead Bays",
+          "Ferrymead Park",
+          "Ferrymead, Christchurch"
+        ],
+        [
+          "Nelson Suburbs",
+          "Saxton Field",
+          "Stoke, Nelson"
+        ],
+        [
+          "Nomads United",
+          "Tulett Park",
+          "Casebrook, Christchurch"
+        ],
+        [
+          "Northern",
+          "Caledonian Ground",
+          "Dunedin North, Dunedin"
+        ],
+        [
+          "Selwyn United",
+          "Foster Park",
+          "Rolleston"
+        ],
+        [
+          "Wānaka",
+          "Wānaka Recreation Centre",
+          "Wānaka"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_nrfl",
+      "src": "an1",
+      "count": 12,
+      "teams": [
+        [
+          "Cambridge",
+          "John Kerkhof Park",
+          "Cambridge"
+        ],
+        [
+          "Ellerslie",
+          "Michaels Avenue",
+          "Ellerslie, Auckland"
+        ],
+        [
+          "Hamilton Wanderers",
+          "Porritt Stadium",
+          "Chartwell, Hamilton"
+        ],
+        [
+          "Hibiscus Coast",
+          "Stanmore Bay Park",
+          "Whangaparaoa, Auckland"
+        ],
+        [
+          "Manurewa",
+          "Memorial Park",
+          "Manurewa, Auckland"
+        ],
+        [
+          "Mount Albert-Ponsonby",
+          "Anderson Park",
+          "Mount Albert, Auckland"
+        ],
+        [
+          "North Shore United",
+          "Allen Hill Stadium",
+          "Devonport, Auckland"
+        ],
+        [
+          "Northern Rovers",
+          "McFetridge Park",
+          "Glenfield, Auckland"
+        ],
+        [
+          "Onehunga Mangere United",
+          "Māngere Domain",
+          "Māngere Bridge, Auckland"
+        ],
+        [
+          "Takapuna",
+          "Taharoto Park",
+          "Takapuna, Auckland"
+        ],
+        [
+          "Taupo",
+          "Crown Park",
+          "Tauhara, Taupō"
+        ],
+        [
+          "West Coast Rangers",
+          "Fred Taylor Park",
+          "Whenuapai, Auckland"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_cl2",
+      "src": "an3",
+      "count": 10,
+      "teams": [
+        [
+          "Douglas Villa",
+          "Park Sports Ground",
+          "Masterton"
+        ],
+        [
+          "Lower Hutt City",
+          "Fraser Park",
+          "Taitā, Lower Hutt"
+        ],
+        [
+          "North Wellington",
+          "Alex Moore Park",
+          "Johnsonville, Wellington"
+        ],
+        [
+          "Palmerston North Marist",
+          "Central Energy Trust Arena Turf",
+          "Palmerston North Central, Palmerston North"
+        ],
+        [
+          "Palmerston North United",
+          "Memorial Park",
+          "Terrace End, Palmerston North"
+        ],
+        [
+          "Seatoun",
+          "Seatoun Park",
+          "Seatoun, Wellington"
+        ],
+        [
+          "Stop Out",
+          "Hutt Park",
+          "Moera, Lower Hutt"
+        ],
+        [
+          "Taradale",
+          "Taradale Park",
+          "Taradale, Napier"
+        ],
+        [
+          "Tawa",
+          "Redwood Park",
+          "Tawa, Wellington"
+        ],
+        [
+          "Wainuiomata",
+          "Richard Prouse Park",
+          "Wainuiomata, Lower Hutt"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_cpl",
+      "src": "an2",
+      "count": 10,
+      "teams": [
+        [
+          "Burwood",
+          "Clare Park",
+          "Marshland"
+        ],
+        [
+          "Cashmere Technical Reserves",
+          "Garrick Memorial Park",
+          "Woolston"
+        ],
+        [
+          "Christchurch United U20",
+          "United Sports Centre",
+          "Spreydon"
+        ],
+        [
+          "Ferrymead Bays U20",
+          "Ferrymead Park",
+          "Ferrymead"
+        ],
+        [
+          "Halswell United",
+          "Halswell Domain",
+          "Halswell"
+        ],
+        [
+          "Nomads United Reserves",
+          "Tulett Park",
+          "Casebrook"
+        ],
+        [
+          "Selwyn United U20",
+          "Foster Park",
+          "Rolleston"
+        ],
+        [
+          "University of Canterbury",
+          "Ilam Field",
+          "Ilam"
+        ],
+        [
+          "Waimakariri United",
+          "Kendall Park",
+          "Kaiapoi"
+        ],
+        [
+          "Western",
+          "Westminster Park",
+          "Mairehau"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_spl",
+      "src": "asd d",
+      "count": 9,
+      "teams": [
+        [
+          "Dunedin City Royals Reserves",
+          "Tahuna Park",
+          "Dunedin North, Dunedin"
+        ],
+        [
+          "Green Island",
+          "Sunnyvale Park",
+          "Green Island, Dunedin"
+        ],
+        [
+          "Mosgiel",
+          "Memorial Park Ground",
+          "Mosgiel"
+        ],
+        [
+          "Northern Reserves",
+          "Caledonian Ground",
+          "Dunedin North, Dunedin"
+        ],
+        [
+          "Northern Hearts",
+          "Aorangi Park",
+          "Timaru"
+        ],
+        [
+          "Old Boys",
+          "ILT Football Turf",
+          "Invercargill"
+        ],
+        [
+          "Otago University",
+          "Dunedin Artificial Turf",
+          "Dunedin North, Dunedin"
+        ],
+        [
+          "Queens Park",
+          "ILT Football Turf",
+          "Invercargill"
+        ],
+        [
+          "Roslyn-Wakari",
+          "Ellis Park",
+          "Kaikorai Valley, Dunedin"
+        ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "nzl_nelson",
+      "src": "n6 nel",
+      "count": 6,
+      "teams": [
+        "FC Nelson",
+        "Rangers AFC",
+        "Nelson Suburbs Reserves",
+        "Tahuna FC",
+        "Richmond",
+        "Golden Bay Mountain Goats"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "nzl_championship",
+      "src": "a0 nzf",
+      "count": 11,
+      "teams": [
+        "Birkenhead United",
+        "Eastern Suburbs",
+        "Auckland City FC",
+        "Auckland United",
+        "Napier City Rovers",
+        "Wellington Olympic",
+        "Miramar Rangers",
+        "Cashmere Technical",
+        "Ferrymead Bays",
+        "Auckland FC Reserves",
+        "Wellington Phoenix Reserves"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "nzl_national",
+      "src": "nz8 spl a0",
+      "count": 12,
+      "teams": [
+        "Birkenhead United",
+        "Eastern Suburbs",
+        "Auckland City FC",
+        "Auckland United",
+        "Napier City Rovers",
+        "Wellington Olympic",
+        "Miramar Rangers",
+        "Cashmere Technical",
+        "Coastal Spirit",
+        "Auckland FC Reserves",
+        "Wellington Phoenix Reserves",
+        "Western Springs"
+      ],
+      "edition": "2027",
+      "stage": "membership"
+    },
+    {
+      "id": "van_vff_cl",
+      "src": "a5",
+      "count": 8,
+      "teams": [
+        "Classic FC",
+        "Galaxy FC",
+        "LLC FC",
+        "M3 United FC",
+        "Police FC",
+        "Rocky FC",
+        "Vanuabulu FC",
+        "Whitesands FC"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "png_ncc",
+      "src": "a6 pg3",
+      "count": 12,
+      "teams": [
+        "Bumayong FC",
+        "Mopu FC",
+        "Garuboi FC",
+        "PNG Hekari FC",
+        "Mudskippers FC",
+        "Yongos FC",
+        "Kimi FC",
+        "Peiyo Rats FC",
+        "Vanimo City United",
+        "Sobou FC",
+        "Savi He FC",
+        "Comets FC"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "tga_major",
+      "src": "tf",
+      "count": 8,
+      "teams": [
+        "Folaha FC",
+        "Lotoha'apai United",
+        "Navutoka FC",
+        "Veitongo FC",
+        "Longoteme FC",
+        "Lavengatonga FC",
+        "Nukuhetulu FC",
+        "Ha'amoko FC"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "fij_fact",
+      "src": "a1",
+      "count": 8,
+      "teams": [
+        "Labasa",
+        "Navua",
+        "Rewa FC",
+        "Suva",
+        "Lautoka",
+        "Ba FC",
+        "Nadroga",
+        "Nasinu"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "fij_bog",
+      "src": "a1",
+      "count": 8,
+      "teams": [
+        "Suva",
+        "Nasinu",
+        "Labasa",
+        "Navua",
+        "Rewa FC",
+        "Ba FC",
+        "Lautoka",
+        "Nadi"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "fij_idc_super",
+      "src": "a1",
+      "count": 8,
+      "teams": [
+        "Rewa FC",
+        "Labasa",
+        "Suva",
+        "Nasinu",
+        "Navua",
+        "Ba FC",
+        "Nadi",
+        "Lautoka"
+      ],
+      "edition": "2026",
+      "stage": "membership"
+    },
+    {
+      "id": "ncl_cup",
+      "src": "a3",
+      "count": 4,
+      "teams": [
+        "Essor Dumbéa",
+        "AS Kunié",
+        "Horizon Patho",
+        "FC Belep Mont-Dore"
+      ],
+      "edition": "2026",
+      "stage": "semifinals"
+    },
+    {
+      "id": "ofc_cl",
+      "src": "cl25",
+      "count": 3,
+      "teams": [
+        "Royal Puma FC",
+        "Tupapa Maraerenga FC",
+        "Vaipuna SC"
+      ],
+      "edition": "2025",
+      "stage": "qualifying"
+    },
+    {
+      "id": "ofc_cl",
+      "src": "oc of",
+      "count": 4,
+      "teams": [
+        "Vaivase-tai FC",
+        "Tupapa Maraerenga FC",
+        "Nukuhetulu FC",
+        "Pago Youth FC"
+      ],
+      "edition": "2026",
+      "stage": "qualifying"
+    },
+    {
+      "id": "ofc_cl",
+      "src": "h27",
+      "count": 4,
+      "teams": [
+        "Folaha FC",
+        "Royal Puma FC",
+        "Vaipuna SC",
+        "Nikao Sokattak FC"
+      ],
+      "edition": "2027",
+      "stage": "qualifying"
+    },
+    {
+      "id": "ofc_cl",
+      "src": "h27",
+      "count": 7,
+      "teams": [
+        "Ba FC",
+        "AS Magenta",
+        "Galaxy FC",
+        "Wellington Olympic",
+        "AS Tefana",
+        "Green Shield FC",
+        "Gulf Komara FC"
+      ],
+      "edition": "2027",
+      "stage": "group_stage"
+    },
+    {
+      "id": "ofc_pro",
+      "src": "pro",
+      "count": 8,
+      "teams": [
+        "Auckland FC",
+        "Bula FC",
+        "PNG Hekari FC",
+        "Solomon Kings FC",
+        "South Island United",
+        "South Melbourne FC",
+        "Tahiti United",
+        "Vanuatu United FC"
+      ],
+      "edition": "2027",
+      "stage": "final_entry_field"
+    },
+    {
+      "id": "aus_aleague_men",
+      "src": "au",
+      "count": 2,
+      "teams": [
+        "Auckland FC",
+        "Wellington Phoenix"
+      ],
+      "edition": "2025/26",
+      "stage": "membership"
+    },
+    {
+      "id": "aus_aleague_men",
+      "src": "a",
+      "count": 2,
+      "teams": [
+        "Auckland FC",
+        "Wellington Phoenix"
+      ],
+      "edition": "2026/27",
+      "stage": "membership"
+    },
+    {
+      "id": "ncl_interiles",
+      "edition": "2026",
+      "count": 3,
+      "src": "a3 nc",
+      "teams": [
+        "AS Qanono",
+        "ES Wacaélé",
+        "Inter Bounatcha"
+      ]
+    },
+    {
+      "id": "fij_senior_final",
+      "edition": "2026",
+      "count": 2,
+      "src": "a1 f2",
+      "teams": [
+        "Tavua",
+        "Seaqaqa"
+      ]
+    },
+    {
+      "id": "fij_premier",
+      "edition": "2025",
+      "src": "ab1",
+      "teams": [
+        "Ba FC",
+        "Labasa",
+        "Rewa FC",
+        "Lautoka",
+        "Navua",
+        "Suva",
+        "Nadi",
+        "Nasinu",
+        "Nadroga",
+        "Tavua"
+      ],
+      "count": 10
+    },
+    {
+      "id": "ncl_super",
+      "edition": "2025",
+      "src": "ab3",
+      "teams": [
+        "AS Magenta",
+        "AS Tiga Sport",
+        "ASC Gaïca",
+        "AS Lössi",
+        "AS Kunié",
+        "Hienghène Sport",
+        "SC Ne Drehu",
+        "CA Saint-Louis",
+        "Horizon Patho",
+        "AS Mont-Dore"
+      ],
+      "count": 10
+    },
+    {
+      "id": "sol_s",
+      "edition": "2025",
+      "src": "ab4",
+      "teams": [
+        "Green Shield FC",
+        "Central Coast FC",
+        "Malaita Kingz FC",
+        "Southern United",
+        "Ghupo Wantoks FC",
+        "KOSSA FC",
+        "SOSA FC",
+        "Marist FC",
+        "Laugu United FC",
+        "Honiara City FC",
+        "Waneagu United FC",
+        "FC Juniper Tree"
+      ],
+      "count": 12
+    },
+    {
+      "id": "cok_rarotonga",
+      "edition": "2025",
+      "src": "abck",
+      "teams": [
+        "Nikao Sokattak FC",
+        "Tupapa Maraerenga FC",
+        "Avatiu FC",
+        "Titikaveka FC",
+        "Matavera-Ngatangiia FC",
+        "Puaikura FC"
+      ],
+      "count": 6
+    },
+    {
+      "id": "nzl_northern",
+      "edition": "2025",
+      "count": 12,
+      "src": "anz25",
+      "teams": [
+        "Auckland City FC",
+        "Auckland FC Reserves",
+        "Auckland United",
+        "Bay Olympic",
+        "Birkenhead United",
+        "East Coast Bays",
+        "Eastern Suburbs",
+        "Fencibles United",
+        "Manurewa",
+        "Tauranga City",
+        "West Coast Rangers",
+        "Western Springs"
+      ]
+    },
+    {
+      "id": "nzl_central",
+      "edition": "2025",
+      "count": 10,
+      "src": "anz25",
+      "teams": [
+        "Island Bay United",
+        "Miramar Rangers",
+        "Napier City Rovers",
+        "North Wellington",
+        "Petone",
+        "Upper Hutt City",
+        "Waterside Karori",
+        "Wellington Olympic",
+        "Wellington Phoenix Reserves",
+        "Western Suburbs"
+      ]
+    },
+    {
+      "id": "nzl_southern",
+      "edition": "2025",
+      "count": 10,
+      "src": "anz25",
+      "teams": [
+        "Cashmere Technical",
+        "Christchurch United",
+        "Coastal Spirit",
+        "Dunedin City Royals",
+        "Ferrymead Bays",
+        "Nelson Suburbs",
+        "Nomads United",
+        "Selwyn United",
+        "University of Canterbury",
+        "Wānaka"
+      ]
+    },
+    {
+      "id": "nzl_championship",
+      "edition": "2025",
+      "count": 11,
+      "src": "anz25",
+      "teams": [
+        "Western Springs",
+        "Birkenhead United",
+        "Auckland United",
+        "Auckland City FC",
+        "Wellington Olympic",
+        "Miramar Rangers",
+        "Western Suburbs",
+        "Coastal Spirit",
+        "Christchurch United",
+        "Auckland FC Reserves",
+        "Wellington Phoenix Reserves"
+      ]
+    },
+    {
+      "id": "van_vff_cl",
+      "src": "alug",
+      "count": 7,
+      "teams": [
+        "Eastern Sun FC",
+        "Galaxy FC",
+        "M3 United FC",
+        "Malampa Revivors FC",
+        "Police FC",
+        "Spirit FC",
+        "Waterfall FC"
+      ],
+      "edition": "2025"
+    },
+    {
+      "id": "png_psl",
+      "src": "ab6",
+      "count": 11,
+      "teams": [
+        "Lae City FC",
+        "Gulf Komara FC",
+        "Hekari United FC",
+        "Agmark FC Morobe Wawens",
+        "Port Moresby Strikers",
+        "Admiralty Island FC",
+        "United Highlands FC",
+        "Kula FC",
+        "Lae City Dwellers FC",
+        "Star Mountain FC",
+        "Blue Kumuls United FC"
+      ],
+      "edition": "2025"
+    },
+    {
+      "id": "kir_kiff_1",
+      "src": "ak2",
+      "count": 8,
+      "teams": [
+        "Rainbow FC",
+        "Tekinati FC",
+        "Tentanini FC",
+        "Goodlife FC",
+        "Liema FC",
+        "Eita FC",
+        "Teaoraereke FC",
+        "Waterfront FC"
+      ],
+      "edition": "2026"
+    },
+    {
+      "id": "kir_kiff_2",
+      "src": "ak2",
+      "count": 6,
+      "teams": [
+        "Bairiki FC",
+        "Dijoren FC",
+        "Outbreak FC",
+        "Profound FC",
+        "Temwaiku FC",
+        "Vodafone FC"
+      ],
+      "edition": "2026"
+    }
+  ]
+}

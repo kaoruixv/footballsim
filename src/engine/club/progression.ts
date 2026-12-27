@@ -181,7 +181,7 @@ function bracket(cal: Calendar, e: Edition, route: Promotion, ids: string[], dat
     const [high, low] = ids.indexOf(a) < ids.indexOf(b) ? [a, b] : [b, a]
     const level=route.equalFinalExtraTime && stage==='promotion-final' &&
       e.table!.find(r=>r.club===high)!.points===e.table!.find(r=>r.club===low)!.points
-    const direct = higherSeed === 'aggregate' && legs === 2 && !level
+    const direct = higherSeed === 'aggregate' && (legs === 2 || route.rankDraw90) && !level
     return cal.tie(e, stage, legs === 1 ? high : low, legs === 1 ? low : high, day(date, offset), legs,
       neutral, stage + '.' + high, undefined, false, higherSeed && !level ? high : undefined, direct)?.winner
   }
@@ -311,6 +311,14 @@ export function promotion(cal: Calendar, e: Edition, rule: LeagueRule, date: str
     field.splice(0,field.length,...ids.filter(id=>selected.has(id)))
   }
   check(field.length === (ladder ?? playoff), 'Insufficient playoff entrants')
+  if(route.parallelPlayoff){
+    check(playoff===4 && !ladder && !route.challenge,'Invalid parallel promotion playoff')
+    const winners=[0,1].map(i=>cal.tie(e,'promotion-playoff',field[3-i],field[i],date,2,false,
+      'promotion-playoff.'+i,undefined,false,field[i],true)?.winner)
+    if(!winners[0]||!winners[1])return false
+    e.promoted.push(...winners as string[])
+    return true
+  }
   const points = (id: string) => e.table!.find(r => r.club === id)!.points
   let winner: string | undefined
   if (route.automaticGap && points(field[0]) - points(field[1]) > route.automaticGap) winner = field[0]

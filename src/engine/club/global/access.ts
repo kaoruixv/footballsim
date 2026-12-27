@@ -26,7 +26,7 @@ export type FutureAccessPlan={
   policy:'verified'|'explicit-frozen-scenario';expected:number;
   pools:EligiblePool[];slots:AccessSlot[]
 }
-export function futureAccess(plan:FutureAccessPlan,clubs:Record<string,Club>,affiliation:Record<string,Confederation>,seed:number){
+export function futureAccess(plan:FutureAccessPlan,clubs:Record<string,Club>,affiliation:Record<string,Confederation>,seed:number,eligible:(id:string)=>boolean=()=>true){
   check(plan.ruleSource&&['verified','explicit-frozen-scenario'].includes(plan.policy)&&plan.expected===plan.slots.length,'Incomplete future access rule')
   check(new Set(plan.pools.map(p=>p.id)).size===plan.pools.length,'Duplicate qualifying pool')
   const orders=new Map<string,string[]>()
@@ -50,8 +50,8 @@ export function futureAccess(plan:FutureAccessPlan,clubs:Record<string,Club>,aff
   for(const slot of plan.slots){
     const order=orders.get(slot.pool)
     check(slot.source&&order&&Number.isSafeInteger(slot.rank)&&slot.rank>0,'Invalid sporting slot')
-    const id=slot.passDown?order.slice(slot.rank-1).find(id=>!used.has(id)):order[slot.rank-1]
-    if(!id||used.has(id)){pending.push(slot);continue}
+    const id=slot.passDown?order.slice(slot.rank-1).find(id=>eligible(id)&&!used.has(id)):order[slot.rank-1]
+    if(!id||!eligible(id)||used.has(id)){pending.push(slot);continue}
     used.add(id)
     entries.push({club:id,stage:slot.stage,group:slot.group,source:slot.source+';'+plan.pools.find(p=>p.id===slot.pool)!.source+';'+plan.ruleSource})
   }

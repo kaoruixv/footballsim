@@ -1,0 +1,363 @@
+{
+  "references": {
+    "afc": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Men%27s-Club-Competitions-2026-27-Slot-Allocation-4-May-2026.pdf#page=2",
+    "afcr": "https://assets.the-afc.com/downloads/club-licensing/List-of-Licensed-Clubs---AFC-Club-Competitions-2026-27.pdf#page=1",
+    "ratings": "https://theanalyst.com/articles/who-are-the-best-football-team-in-the-world-opta-power-rankings",
+    "jreg": "https://www.jleague.jp/en/outline/j3/",
+    "kreg": "https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&check_url=bGF5ZXI%3D&div_code=news&idx=28393",
+    "korReg": "https://www.kleague.com/news_view.do?orderBy=seq&page=1&seq=95483&viewOption=list",
+    "korCup": "https://img.kfa.or.kr/data_rule/2025_korea_cup_operation_rule_01.pdf#page=3",
+    "chinaCup": "https://www.thecfa.cn/zuxiebei/20251207/37132.html",
+    "cn": "https://www.thecfa.cn/qtxw/20261218/38590.html",
+    "vn": "https://vpf.vn/wp-content/uploads/2025/09/2025-09-10-Dieu-le-Giai-Cup-QG-Chung-khoan-LPBank-2025-26.pdf#page=9",
+    "ms": "https://www.malaysianfootballleague.com/Content/Post/Watch/6000",
+    "idLogo": "https://assets.ileague.id/uploads/files/regulasi-bri-super-league-2026-27-20261125130013-t1moeq.pdf#page=19",
+    "sg2": "https://www.fas.org.sg/wp-content/uploads/2025/03/Singapore-Football-League-Regulations-2025-caa-26-February-2025.pdf#page=13",
+    "cupsg": "https://www.fas.org.sg/wp-content/uploads/2025/09/Singapore-Premier-League-2025-26-Regulations.pdf#page=11",
+    "hk": "https://resource.hkfa.com/upload/rules/2025-26%E8%B6%B3%E7%B8%BD%E7%9B%83FA%20Cup%20-%20%E8%B3%BD%E4%BA%8B%E7%AB%A0%E5%89%87Competition%20Regulations%20%28%E4%B8%AD%E6%96%87%E7%89%88%2C%20ENG%29.pdf#page=7",
+    "au2": "https://australiacup.com.au/news/capital-football-confirms-preliminary-round-3-and-4-fixtures-hahn-australia-cup-2025",
+    "auLogo": "https://aleagues.com.au/a-league-clubs/",
+    "vlogo2": "https://vpf.vn/category/tai-lieu-vleague/download-v-league/",
+    "t1": "https://thaileague.co.th/standings/",
+    "masLogo": "https://www.malaysianfootballleague.com/Home/Sport?WHurl=%2Fcompetition%2F1965%2Fstandings",
+    "krlogo": "https://www.kleague.com/about/club.do",
+    "logo": "https://www.jleague.jp/j1/club/",
+    "ch2": "https://www.cfl-china.cn/zh/content/news/fVRn.html",
+    "indiaCup": "https://www.the-aiff.com/competitions/super-cup",
+    "cam": "https://www.cpl-cambodia.com/post/245",
+    "ausq": "https://aleagues.com.au/news/australia-cup-final-newcastle-jets-heidelberg-united-score-result-highlights-reaction-a-league-news/",
+    "idCup": "https://www.antaranews.com/berita/5529901/pssi-ileague-akan-jawab-terkait-kepastian-kompetisi-pendamping",
+    "pak": "https://www.dawn.com/news/2049634",
+    "paju": "https://en.wikipedia.org/wiki/Paju_Frontier_FC",
+    "sh2": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E8%B5%9B%E6%9B%B4%E8%BE%BE%E8%B6%B3%E7%90%83%E4%BF%B1%E4%B9%90%E9%83%A8",
+    "perth": "https://www.perthsc.com.au/about-us/",
+    "sg": "https://spl.sg/detailed-team-stats/",
+    "in": "https://www.the-aiff.com/competitions/isl",
+    "jEm": "https://www.jfa.jp/news/00036301/",
+    "edition152": "https://en.wikipedia.org/wiki/Cambodian_League_2",
+    "edition153": "https://en.wikipedia.org/wiki/Lao_League_2",
+    "edition159": "https://en.wikipedia.org/wiki/Brunei_Premier_League",
+    "edition177": "https://en.wikipedia.org/wiki/Copa_Paulino_Alcantara",
+    "edition181": "https://en.wikipedia.org/wiki/2026–27_AFC_Champions_League_Two",
+    "edition182": "https://en.wikipedia.org/wiki/2026–27_AFC_Challenge_League",
+    "edition183": "https://en.wikipedia.org/wiki/2026–27_AFC_Champions_League_Elite",
+    "edition184": "https://en.wikipedia.org/wiki/2025_Japanese_Regional_Football_Champions_League",
+    "gs": "https://k.sina.cn/article_6415015229_17e5d5d3d00101fwha.html",
+    "gz2": "https://gz.people.com.cn/n2/2026/0407/c194827-41545567.html",
+    "ik": "https://www.scogr.co.jp/news/6442/",
+    "xz": "https://www.sina.cn/news/detail/5252551687541518.html",
+    "aa": "https://en.wikipedia.org/wiki/Sungai_Merab_F.C.",
+    "mm": "https://www.rsssf.org/tablesm/myan2027.html",
+    "ph": "https://en.wikipedia.org/wiki/Mendiola_F.C._1991",
+    "wq": "https://www.gdfa.gd.cn/news/2842",
+    "ta": "https://wiki.ax-h.com/content/wikipedia_en_all_maxi_2026-08//Ch%C5%ABgoku_Soccer_League",
+    "viet": "https://en.wikipedia.org/wiki/Truong_Giang-Gia_Dinh_FC",
+    "pe": "https://www.perthspective.com/news-and-insights/sb47i46km1w5xxnerjxjnduj6vmrtk",
+    "cfa2025": "https://imageoss.thecfa.cn/upload/file/20250310/1741570139853593.pdf#page=2"
+  },
+  "cups": [
+    {
+      "association": "JPN",
+      "name": "Emperor's Cup",
+      "edition": "2025",
+      "field": 88,
+      "url": "https://en.wikipedia.org/wiki/2025_Emperor%27s_Cup",
+      "primary": "jEm"
+    },
+    {
+      "association": "JPN",
+      "name": "J.League Cup",
+      "edition": "2025",
+      "field": 60,
+      "url": "https://en.wikipedia.org/wiki/2025_J.League_Cup",
+      "primary": "jEm"
+    },
+    {
+      "association": "KOR",
+      "name": "Korea Cup",
+      "edition": "2025",
+      "field": 58,
+      "url": "https://en.wikipedia.org/wiki/2025_Korea_Cup",
+      "primary": "korCup"
+    },
+    {
+      "association": "CHN",
+      "name": "Chinese FA Cup",
+      "edition": "2025",
+      "field": 64,
+      "url": "https://en.wikipedia.org/wiki/2025_Chinese_FA_Cup",
+      "primary": "chinaCup"
+    },
+    {
+      "association": "THA",
+      "name": "Thai FA Cup",
+      "edition": "2025/26",
+      "field": 95,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Thai_FA_Cup",
+      "primary": null
+    },
+    {
+      "association": "THA",
+      "name": "Thai League Cup",
+      "edition": "2025/26",
+      "field": 80,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Thai_League_Cup",
+      "primary": null
+    },
+    {
+      "association": "MAS",
+      "name": "Malaysia FA Cup",
+      "edition": "2025",
+      "field": 16,
+      "url": "https://en.wikipedia.org/wiki/2025_Malaysia_FA_Cup",
+      "primary": null
+    },
+    {
+      "association": "MAS",
+      "name": "Malaysia Cup",
+      "edition": "2025/26",
+      "field": 16,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Malaysia_Cup",
+      "primary": null
+    },
+    {
+      "association": "VIE",
+      "name": "Vietnamese National Cup",
+      "edition": "2025/26",
+      "field": 26,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Vietnamese_Cup",
+      "primary": "vn"
+    },
+    {
+      "association": "AUS",
+      "name": "Australia Cup (round of 32)",
+      "edition": "2025",
+      "field": 32,
+      "url": "https://en.wikipedia.org/wiki/2025_Australia_Cup",
+      "primary": "au2"
+    },
+    {
+      "association": "HKG",
+      "name": "FA Cup",
+      "edition": "2025/26",
+      "field": 10,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Hong_Kong_FA_Cup",
+      "primary": "hk"
+    },
+    {
+      "association": "HKG",
+      "name": "Senior Shield",
+      "edition": "2025/26",
+      "field": 10,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Hong_Kong_Senior_Challenge_Shield",
+      "primary": null
+    },
+    {
+      "association": "IND",
+      "name": "AIFF Super Cup",
+      "edition": "2025/26",
+      "field": 16,
+      "url": "https://en.wikipedia.org/wiki/2025–26_AIFF_Super_Cup",
+      "primary": "indiaCup"
+    },
+    {
+      "association": "IND",
+      "name": "Durand Cup",
+      "edition": "2025",
+      "field": 24,
+      "url": "https://en.wikipedia.org/wiki/2025_Durand_Cup",
+      "primary": null
+    },
+    {
+      "association": "SGP",
+      "name": "Singapore Cup",
+      "edition": "2025/26",
+      "field": 7,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Singapore_Cup",
+      "primary": "cupsg"
+    },
+    {
+      "association": "CAM",
+      "name": "Hun Sen Cup",
+      "edition": "2025/26",
+      "field": 30,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Hun_Sen_Cup",
+      "primary": "cam"
+    },
+    {
+      "association": "BAN",
+      "name": "Federation Cup",
+      "edition": "2025/26",
+      "field": 10,
+      "url": "https://en.wikipedia.org/wiki/2025–26_Federation_Cup_(Bangladesh)",
+      "primary": null
+    },
+    {
+      "association": "BRU",
+      "name": "Brunei FA Cup",
+      "edition": "2025",
+      "field": 12,
+      "url": "https://en.wikipedia.org/wiki/2025_Brunei_FA_Cup",
+      "primary": null
+    },
+    {
+      "association": "MAC",
+      "name": "Macau FA Cup",
+      "edition": "2025",
+      "field": null,
+      "url": "https://rsssf.org/tablesm/macao2025.html",
+      "primary": null
+    },
+    {
+      "association": "MDV",
+      "name": "FA Cup",
+      "edition": "2026",
+      "field": null,
+      "url": "https://rsssf.org/tablesm/maled2026.html",
+      "primary": null
+    },
+    {
+      "association": "MDV",
+      "name": "Charity Shield",
+      "edition": "2026",
+      "field": null,
+      "url": "https://rsssf.org/tablesm/maled2026.html",
+      "primary": null
+    },
+    {
+      "association": "MDV",
+      "name": "President Cup",
+      "edition": "2026",
+      "field": null,
+      "url": "https://rsssf.org/tablesm/maled2026.html",
+      "primary": null
+    },
+    {
+      "association": "MDV",
+      "name": "Cup Winners Cup",
+      "edition": "2026",
+      "field": null,
+      "url": "https://rsssf.org/tablesm/maled2026.html",
+      "primary": null
+    }
+  ],
+  "crest_directory_leads": {
+    "JPN": "logo",
+    "KOR": "krlogo",
+    "THA": "t1",
+    "MAS": "masLogo",
+    "VIE": "vlogo2",
+    "AUS": "auLogo",
+    "SGP": "sg",
+    "IND": "in"
+  },
+  "allocated_2026_27": {
+    "source": "afc",
+    "columns": [
+      "ACLE_direct",
+      "ACLE_preliminary",
+      "ACL2_direct",
+      "ACL2_preliminary",
+      "ACGL_direct",
+      "ACGL_preliminary"
+    ],
+    "rows": {
+      "JPN": [
+        3,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "KOR": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "THA": [
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "CHN": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "AUS": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "MAS": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "VIE": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "SGP": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "HKG": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "CAM": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "IDN": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "PHI": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    }
+  }
+}

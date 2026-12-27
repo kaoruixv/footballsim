@@ -258,6 +258,19 @@
       "country": "Germany",
       "capacity": 15000,
       "source": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2025-26-allianz-arena-signal-iduna-park-32656/"
+    },
+    "brianteo": {
+      "name": "U-Power Stadium (Brianteo)",
+      "capacity": 17102,
+      "city": "Monza",
+      "coordinates": [
+        45.58278,
+        9.30806
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Brianteo",
+      "country": "Italy",
+      "source": "https://www.acmonza.com/en/pagina/stadio-brianteo/",
+      "capacitySource": "https://www.acmonza.com/en/pagina/stadio-brianteo/"
     }
   },
   "clubs": {
@@ -483,6 +496,24 @@
         "from": "2005",
         "until": "2017",
         "kind": "former"
+      }
+    ],
+    "849b243a7191bb5065e1": [
+      {
+        "venue": "brianteo",
+        "from": "2025-08",
+        "until": "2026-05",
+        "kind": "shared",
+        "source": "https://www.acmonza.com/it/news/ac-monza-conquista-premio-miglior-stadio-serie-bkt-2025-2026/"
+      }
+    ],
+    "a465b5df4e3ab82cf046": [
+      {
+        "venue": "brianteo",
+        "from": "2025-08",
+        "until": "2026-05",
+        "kind": "shared",
+        "source": "https://www.inter.it/en/news/launch-inter-u23"
       }
     ]
   }

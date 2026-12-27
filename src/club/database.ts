@@ -8,7 +8,9 @@ import release from './release.json';
 
 import {cupEntries} from '../engine/club'
 import {registryEntries} from '../engine/club/registryRules'
+import {cups,season,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
+import {expansionEntries,expansionAssociations,expansionPack} from '../engine/club/domesticExpansion'
 
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
@@ -27,9 +29,10 @@ export function generatedEntries(start:Start,expanded=false) {
     if(e.competition==='RUS.Cup'){const p=russianPack(start);return {...e,status:p.status,teams:start===starts[0]?20:102,results:p.results.length}}
     const draw=cupRelease(start,e.competition);
     return draw?{...e,status:'published_draw' as const,teams:draw.games.length*2,ties:draw.games.length}:e;
-  }),...globalEntries(start)];
+  }),...globalEntries(start),...(expanded?expansionEntries(start):[])];
 }
 function globalEntries(_start:Start){return [
+  ...Object.entries(cups).map(([competition,[title,teams]])=>({competition,season:season(competition,2026),title,tier:null,status:'retrospective_membership_only' as const,teams,results:0,elo:0,ties:0})),
   {competition:'FIFA.ic',season:'2026',title:'FIFA Intercontinental Cup',tier:null,status:'retrospective_membership_only' as const,teams:6,results:0,elo:0,ties:0},
   {competition:'FIFA.cwc',season:'2029',title:'FIFA Club World Cup',tier:null,status:'retrospective_membership_only' as const,teams:32,results:0,elo:0,ties:0}
 ]}
@@ -37,7 +40,8 @@ async function globalPack(start:Start,code:string):Promise<Pack>{
   const {competition,season,title,tier,status}=globalEntries(start).find(e=>e.competition===code)!;
   const {globalClubs,globalSnapshot}=await import('../engine/club/global/registry');
   const clubs=globalClubs(start);
-  return {competition,season,title,tier,status,start,releaseReady:false,source:'simulation',rules:{},clubs,results:[],details:[],estimates:Object.fromEntries(Object.values(clubs).map(c=>[c.id,c.estimate!])),global:globalSnapshot(start)};
+  const anchor=continental(code)?(await import('../engine/club/global/opening')).opening(code,start,clubs):undefined;
+  return {competition,season,title,tier,status,start,releaseReady:false,source:'simulation',rules:{},clubs,results:[],details:[],estimates:Object.fromEntries(Object.values(clubs).map(c=>[c.id,c.estimate!])),global:globalSnapshot(start),...(anchor?{continental:anchor}:{})};
 }
 function cupTemplates(start:Start,expanded=false) {
   return [...cupEntries(start), ...(expanded?registryEntries(start):[]), ...(start==='2026-07-01'?[julyCup]:[])];
@@ -111,7 +115,7 @@ export function validatePack(p:Pack, start:Start, code:string) {
     !p.results.length && !Object.keys(p.clubs).length && !p.ties?.length && !p.standings);
   if(isGlobal(code)){
     check(p.global?.version==='global-v1'&&p.global.start===start&&p.source==='simulation'&&!p.results.length&&!p.scheduled?.length&&
-      Object.keys(p.clubs).length===Object.keys(p.global.confederations).length&&p.global.qualifications.every(q=>validDate(q.known_by)&&q.known_by<=start&&Object.hasOwn(p.clubs,q.club_id)),
+      (continental(code)?!!p.continental&&Object.keys(p.global.confederations).every(id=>Object.hasOwn(p.clubs,id)):Object.keys(p.clubs).length===Object.keys(p.global.confederations).length)&&p.global.qualifications.every(q=>validDate(q.known_by)&&q.known_by<=start&&Object.hasOwn(p.clubs,q.club_id)),
       'Invalid global snapshot');
   }
   const ids = new Set<string>();
@@ -331,14 +335,14 @@ export class ClubDatabase {
       const data = await this.json<Catalogue>(start,'index',version);
       check(data.start===start && data.competitions.every(e=>validCode(e.competition) && e.title && e.season)
         && new Set(data.competitions.map(e=>e.competition)).size===data.competitions.length);
-      return data;
+      return version===databaseVersion?{...data,associations:{...data.associations,...expansionAssociations(start)},competitions:data.competitions}:data;
     });
   }
   async load(start:Start, settings:Settings, version=databaseVersion, opening:boolean|NonNullable<Pack['fixtureRevision']>=true) {
     const codes = Object.keys(settings).sort();
     check(codes.length && codes.every(validCode), 'Select at least one competition.');
     const packs=await loadSelected(codes,async code=>
-      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??await this.json<Pack>(start,'core/'+code,version),start,code));
+      validatePack(isGlobal(code)?await globalPack(start,code):generatedCup(start,code)??(version===databaseVersion?expansionPack(start,code):undefined)??await this.json<Pack>(start,'core/'+code,version),start,code));
     if(!opening||version!==databaseVersion)return packs;
     const revision=opening===true?'r2-v2':opening;
     const loaded=await openingPacks(packs,revision);

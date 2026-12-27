@@ -1,0 +1,13 @@
+{
+  "BEL": {
+    "Union SG B":"Saint-Gilloise","OH Leuven U-23":"Oud-Heverlee Leuven","Jong Cercle":"Cercle Brugge","Jong Essevee":"SV Zulte Waregem","La Louvière U23":"RAAL La Louvière","Lommel U23":"Lommel United","Eupen U23":"KAS Eupen"
+  },
+  "ESP": {
+    "Deportivo Aragón":"Real Zaragoza","Sporting Atlético":"Sporting Gijón","Atlético Levante":"Levante UD","Eibar C":"SD Eibar","Mallorca B":"RCD Mallorca","Huesca B":"SD Huesca","Betis C":"Real Betis"
+  },
+  "FRA": {
+    "Auxerre (res)":"AJ Auxerre","Châteauroux (res)":"LB Châteauroux","Marseille (res)":"Olympique de Marseille","Angers (res)":"Angers SCO","Rennes (res)":"Stade Rennais FC","Lille (res)":"Lille OSC","Brest (res)":"Stade Brestois 29","Reims (res)":"Stade de Reims","Guingamp (res)":"EA Guingamp","ESTAC Troyes (res)":"ES Troyes AC","Montpellier (res)":"Montpellier HSC","Laval (res)":"Stade Lavallois"
+  },
+  "GER":{"SG Dynamo Dresden U23":"Dynamo Dresden"},
+  "ITA":{"Milan Futuro":"AC Milan"}
+}

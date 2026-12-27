@@ -120,7 +120,11 @@ const registryVersions=Object.fromEntries(Object.entries(combinedVersions).map((
 const globalVersions=Object.fromEntries(Object.entries({...combinedVersions,...registryVersions})
   .filter(([version])=>/^club-c45\.5(?:-real1)?-/.test(version)&&version.includes('-linked-v1'))
   .map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-global-v1'),label+' · Global club competitions']))
-export const copyVersions={...combinedVersions,...registryVersions,...globalVersions}
+const previousVersions={...combinedVersions,...registryVersions,...globalVersions}
+const geographyVersions=Object.fromEntries(Object.entries(previousVersions)
+  .filter(([version])=>version.includes('-selective-v9'))
+  .map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-geography-v1'),label+' · Geographic groups']))
+export const copyVersions={...previousVersions,...geographyVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }

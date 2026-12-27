@@ -3,8 +3,9 @@ import {check,randomFor,shuffle,strength} from '../match'
 import {futureAccess,type FutureAccessPlan} from './access'
 import type {Club,Start} from '../types'
 
+import {continental} from './catalogue'
 export const globalCodes=['FIFA.ic','FIFA.cwc'] as const
-export const isGlobal=(code:string)=>globalCodes.some(c=>c===code)
+export const isGlobal=(code:string)=>continental(code)||globalCodes.some(c=>c===code)
 export const confederations=['AFC','CAF','CONCACAF','CONMEBOL','OFC'] as const
 export type Confederation=typeof confederations[number]
 export type Qualification=typeof data.qualifications[number]
@@ -139,10 +140,10 @@ export function compactPremier(input:CompactInput):CompactResult{
 
 const premier:Record<Confederation,string>={AFC:'afc_acle',CAF:'caf_cl',CONCACAF:'concacaf_cc',CONMEBOL:'conmebol_lib',OFC:'ofc_pro'}
 const dateFor:Record<Confederation,string>={AFC:'05-31',CAF:'06-15',CONCACAF:'06-15',CONMEBOL:'11-30',OFC:'06-15'}
-export function annualQualifiers(s:GlobalSnapshot,year:number,date:string,clubs:Record<string,Club>,seed:number){
+export function annualQualifiers(s:GlobalSnapshot,year:number,date:string,clubs:Record<string,Club>,seed:number,played:Confederation[]=[]){
   const awards=confirmed(s,'fifa_ic',year),summaries:CompactResult[]=[]
   for(const c of confederations){
-    if(awards.some(a=>a.confederation===c)||date<year+'-'+dateFor[c])continue
+    if(played.includes(c)||awards.some(a=>a.confederation===c)||date<year+'-'+dateFor[c])continue
     // No guessed annual domestic access lists. Future editions need supplied
     // edition-specific qualifying entries. The initial 2026 list is sourced.
     const edition=['AFC','CAF'].includes(c)?(year-1)+'/'+String(year).slice(2):String(year)

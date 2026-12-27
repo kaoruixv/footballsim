@@ -1,4 +1,6 @@
+import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
+import {upstream,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
 import {sharedRoute} from '../engine/club/federations'
 import {matchId, seasonId, type Club, type ClubEngine, type Edition, type Fixture, type Pack, type Score, type Settings, type Start} from './contract';
@@ -47,15 +49,17 @@ export function opensLater(start:Start, season:string, results:number, code:stri
 
 export function requiredBackground(settings:Settings,start:Start='2026-01-01'):Settings {
   const extra:Settings={};
+  for(const code of Object.keys(settings))if(continental(code))for(const target of upstream[code]??[])
+    if(!settings[target])extra[target]='background'
   const uefa=uefaBundle;
-  if (uefa.some(code=>settings[code])||Object.keys(settings).some(isGlobal)) for(const code of uefa) {
+  if (uefa.some(code=>settings[code])||Object.keys(settings).some(c=>isGlobal(c)&&!continental(c))) for(const code of uefa) {
     if (!settings[code]) extra[code]='background';
   }
   if (settings['ENG.EFL'] && !settings['ENG.1']) extra['ENG.1']='background';
   if (settings['ENG.FA'] && !Object.keys(settings).some(code=>/^ENG\.[1-5]$/.test(code))) {
     extra['ENG.1']='background';
   }
-  const rules=additional[start];
+  const rules={...additional[start],...expansionRules(start)};
   const pending=Object.keys(settings);
   function link(code:string) {
     if(!settings[code] && !extra[code] && (rules[code] || definitions.has(code) || cupDefinition(code,start))) {
@@ -94,7 +98,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
   const leagues=federations?(policy==='selective-v9'?current:earlier)[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
-    if(!all&&!hosts.has(host))continue
+    if((!all||isExpansionLeague(code,start))&&!hosts.has(host))continue
     include(code)
     if(code!==host+'.1')continue
     if(host==='ENG'){
@@ -210,11 +214,11 @@ export function editPreview(snapshot:Snapshot, pack:Pack, id:string, score:Score
   return {...snapshot,edits};
 }
 
-export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string,domesticPolicy?:State['options']['domesticPolicy'],scoringPolicy?:State['options']['scoringPolicy'],russiaAccess?:State['options']['russiaAccess'],qualificationPolicy?:State['options']['qualificationPolicy'],reservePolicy?:State['options']['reservePolicy']):Snapshot {
+export function begin(snapshot:Snapshot, seed:number, settings:Settings, reserve:Club[]=[],eloPolicy?:State['options']['eloPolicy'],realRosters?:import('../engine/club/realRosters').RealRosters,substitutionPolicy?:State['options']['substitutionPolicy'],eligibilityPolicy?:State['options']['eligibilityPolicy'],suspensionPolicy?:State['options']['suspensionPolicy'],historicalCutoff?:string,domesticPolicy?:State['options']['domesticPolicy'],scoringPolicy?:State['options']['scoringPolicy'],russiaAccess?:State['options']['russiaAccess'],qualificationPolicy?:State['options']['qualificationPolicy'],reservePolicy?:State['options']['reservePolicy'],geographyPolicy?:State['options']['geographyPolicy']):Snapshot {
   check(!snapshot.simulation,'Simulation already started.');
   check(snapshot.packs.some(p=>hasFormat(p.competition,p.start)),'No playable competitions selected.');
   check(!Object.keys(requiredBackground(settings,snapshot.packs[0].start)).length,'Load the linked competitions before starting.');
-  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(reservePolicy?{reservePolicy}:{}),...(qualificationPolicy?{qualificationPolicy}:{}),...(russiaAccess?{russiaAccess}:{}),...(scoringPolicy?{scoringPolicy}:{}),...(domesticPolicy?{domesticPolicy}:{}),...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
+  let state = engine.create(snapshot.packs,seed,settings,{reserve,...(geographyPolicy?{geographyPolicy}:{}),...(reservePolicy?{reservePolicy}:{}),...(qualificationPolicy?{qualificationPolicy}:{}),...(russiaAccess?{russiaAccess}:{}),...(scoringPolicy?{scoringPolicy}:{}),...(domesticPolicy?{domesticPolicy}:{}),...(historicalCutoff?{historicalCutoff}:{}),...(eloPolicy?{eloPolicy}:{}),...(realRosters!==undefined?{realRosters}:{}),...(substitutionPolicy?{substitutionPolicy,gridPolicy:'adaptive-v1' as const}:{}),...(eligibilityPolicy?{eligibilityPolicy}:{}),...(suspensionPolicy?{suspensionPolicy}:{})});
   for (const pack of snapshot.packs) {
     for (const original of pack.results) {
       const score = snapshot.edits[matchId(seasonId(pack.competition,pack.season),original.id)];

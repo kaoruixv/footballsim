@@ -1,4 +1,5 @@
 import {day,warning,type Calendar} from './calendar'
+import {germanPool,germanRegion,splitOberliga} from './geography'
 import {regionalliga} from './federations'
 import {roundRobin,standings} from './formats'
 import {shuffle} from './match'
@@ -56,7 +57,19 @@ export function oberliga(cal:Calendar,leagues:Map<string,Edition>,fields:Map<str
     [order[10][0],order[11][0]],
     [order[12][0],order[13][0]]
   ]
-  const current=codes.map(code=>fields.get(code)!)
+  // Before the reform the relegated third-division clubs determine the
+  // number of local vacancies. Resolve this before selecting survival ties.
+  const fixed=options.geographyPolicy&&!compass
+  const current=codes.map(code=>fields.get(code)!.slice())
+  const drops=leagues.get('GER.3')?.movements.filter(m=>m.kind==='relegation'&&codes.includes(m.target))??[]
+  if(fixed)for(const m of drops){
+    const dest=germanRegion(cal,m.club)
+    if(!dest||dest===m.target)continue
+    const source=current[codes.indexOf(m.target)]
+    if(!source.includes(m.club))continue
+    source.splice(source.indexOf(m.club),1)
+    current[codes.indexOf(dest)].push(m.club)
+  }
   const capacities=groups.map((e,i)=>compass?20:e.table!.length)
   const bottom=groups.map((e,i)=>e.table!.map(r=>r.club).reverse().filter(id=>current[i].includes(id)))
   if(compass){
@@ -101,6 +114,7 @@ export function oberliga(cal:Calendar,leagues:Map<string,Edition>,fields:Map<str
   }
   for(const [i,e] of groups.entries()){
     const admitted=arrivals[i]
+    if(fixed)for(const m of drops)if(retained[i].includes(m.club))m.target=e.competition
     e.feederDecision={from,relegated:down[i],admitted}
     for(const club of down[i])e.movements.push({club,kind:'relegation',target:from})
     fields.set(e.competition,[...retained[i],...admitted])
@@ -108,7 +122,8 @@ export function oberliga(cal:Calendar,leagues:Map<string,Edition>,fields:Map<str
   }
   for(const {id} of candidates){
     const pool=pools.find(g=>g.includes(id))!
-    cal.feederOrigin.set(id,pools.indexOf(pool))
+    if(!options.geographyPolicy)cal.feederOrigin.set(id,pools.indexOf(pool))
+    else if(!cal.feederOrigin.has(id))cal.feederOrigin.set(id,germanPool(cal,id)??pools.indexOf(pool))
     pool.splice(pool.indexOf(id),1)
   }
   return true
@@ -122,8 +137,10 @@ export function recycleOberliga(cal:Calendar,leagues:Map<string,Edition>){
   for(const e of leagues.values())for(const m of e.movements){
     if(m.target!==from||m.kind!=='relegation'||pools.some(g=>g.includes(m.club)))continue
     const zone=regionalliga.indexOf(cal.input.options.regions?.[m.club]??e.competition)
-    const origin=cal.feederOrigin.get(m.club)
+    const origin=cal.input.options.geographyPolicy?germanPool(cal,m.club):cal.feederOrigin.get(m.club)
     const choices=(origin===undefined?zones[zone]??zones.flat():[origin]).map(i=>pools[i])
     choices.sort((a,b)=>a.length-b.length)[0].push(m.club)
   }
+  if(cal.input.options.geographyPolicy&&leagues.get('GER.3')?.complete&&
+    regionalliga.slice(0,4).every(code=>leagues.get(code)?.complete))splitOberliga(cal,pools)
 }

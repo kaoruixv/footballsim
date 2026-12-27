@@ -21,6 +21,45 @@ try{
  assert.equal(eng.slots.filter(s=>s.startsWith('cl.')).length,2)
  assert.equal(eng.slots.filter(s=>s==='cl.direct').length,1)
  const e=preview(pack,{})
+ // Shared promotion paths must not multiply their playoff winner by group.
+ for(const start of ['2026-01-01','2026-07-01']){
+   const load=async code=>JSON.parse(await readFile('club-data/c0-18/'+start+'/core/'+code+'.json','utf8'))
+   const packs=await Promise.all(['GER.3','GER.4.nord','GER.4.nordost','GER.4.sudwest','GER.4.west','GER.4.bayern','GER.2'].map(load))
+   const state={start,packs,editions:[],settings:{},options:{domesticVersion:7,domesticPolicy:'selective-v9'}}
+   for(const [p,count,playoffs] of [[packs[0],4,0],[packs[5],2,2],[packs[6],2,1],[await load('ITA.2'),4,0],[await load('ESP.2'),4,0],[await load('ENG.5'),4,0]]){
+     const view=preview(p,{})
+     view.table??=Object.keys(p.clubs).map((club,i)=>({...e.table[0],club,rank:i+1,played:0,points:0}))
+     const zones=(v,st)=>[...tableMarks(v,p,packs,[],st)].flatMap(([id,ms])=>ms.filter(m=>['R','RP'].includes(m.label)).map(m=>[view.table.findIndex(r=>r.club===id)+1,m.label,!!m.provisional])).sort((a,b)=>a[0]-b[0])
+     const expected=view.table.slice(-count-playoffs).map((_,i)=>[view.table.length-count-playoffs+i+1,i<playoffs?'RP':'R',true])
+     assert.deepEqual(zones(view,state),expected,start+' '+p.competition)
+     if(p.competition==='GER.4.bayern'){
+       const fixtures=[-5,-4].map((n,i)=>({stage:'oberliga-bayern-'+(i+1),home:'challenger'+i,away:view.table.at(n).club}))
+       assert.deepEqual(zones({...view,fixtures},state).map(r=>r.slice(1)),[['RP',false],['RP',false],['R',true],['R',true],['R',true]])
+       assert.equal(zones({...view,season:'2027-28'},state).length,view.table.length-15)
+     }
+     if(p.competition==='GER.3')assert.deepEqual(zones({...view,season:'2028-29'},state),expected)
+     assert.deepEqual(zones(view),expected,'preview '+p.competition)
+     assert.deepEqual(zones({...view,movements:[{club:view.table[3].club,kind:'relegation',target:'lower'}]},state),[[4,'R',false]])
+   }
+ }
+ const {openingPacks}=await server.ssrLoadModule('/src/club/opening.ts')
+ const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
+ const {create,apply,current}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const saints='94ba13589eaefe7957f6'
+ for(const start of ['2026-01-01','2026-07-01']){
+   const raw=JSON.parse(await readFile('club-data/c0-18/'+start+'/core/ENG.2.json','utf8'))
+   const [opened]=await openingPacks([raw])
+   validatePack(opened,start,'ENG.2')
+   assert.deepEqual((await openingPacks([raw],'r2-v1'))[0].deductions,raw.deductions)
+   if(start==='2026-01-01'){assert.deepEqual(opened.deductions,raw.deductions);continue}
+   assert.equal((await openingPacks([opened]))[0].deductions.length,1)
+   const initial=create([opened],42,{'ENG.2':'background'})
+   const row=state=>current(state,'ENG.2').table.find(r=>r.club===saints)
+   assert.equal(row(initial).points,-4)
+   const later=row(apply(initial,{type:'advance',through:'2026-12-27'}))
+   assert(later.played>0)
+   assert.equal(later.points,3*later.won+later.drawn-4)
+ }
  const snapshots=positionSnapshots(e,pack)
  assert(snapshots.length>2)
  assert.equal(snapshots.at(-1).positions[e.table[0].club],1)

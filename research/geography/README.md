@@ -1,0 +1,30 @@
+# Geography v1
+
+Private workstream based on 7d6f040e. The two C0.18 starts retain their own clubs, groups and results. Only new current-policy timelines opt in. An absent flag replays the original exchange. Freeze the area, point and policy tables for v1 when integrating a later database.
+
+## Evidence and scope
+
+- The [profile importer](../../scripts/importClubProfiles.py) accepts dated lower-division membership checks. Run with `--add-observations` to rebuild. [Source rows](../../scripts/clubProfileObservations.json) cover [3. Liga](https://en.wikipedia.org/wiki/2025%E2%80%9326_3._Liga), [Serie C](https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_C) and [National League](https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League) stadium tables for 2025–26. Capacity and coordinates are reference observations. Stadium articles credited per coordinate. No inferred fixture venues. The separate [Monza](https://www.acmonza.com/en/pagina/stadio-brianteo/) and [Inter U23](https://www.inter.it/en/news/launch-inter-u23) evidence supports a shared Brianteo ID for the 2025–26 season.
+- [Area IDs](../../src/engine/club/areaByClub.json) cover both pack vintages including Welsh clubs playing in England. The manually classified travel areas use club localities, profile evidence and opening regional memberships. [Area labels and anchors](../../src/engine/club/geography.ts) are estimates. The Italian labels approximate administrative regions. English labels mix regions and local travel areas. German numeric codes identify projected feeder jurisdictions in the order of [R3](../../R3-OBERLIGA.md), with the original dated pool taking precedence. The [federation crosswalk](federations.json) separates observed competition affiliations from projected catchments. Individual legal affiliations remain unverified where no register is available. [Ground points](../../src/engine/club/groundPoints.json) freeze the travel references independently of profile refreshes.
+- [FA NLS regulations](https://www.thefa.com/-/media/files/thefaportal/governance-docs/rules-of-the-association/2025-26/the-fa-handbook-2025-26---october-14-2025-update.ashx#page=441) inform England T6–8. [Lega Pro](https://www.lega-pro.com/com/2526-43L.pdf) and [FIGC](https://www.figc.it/media/272102/304-seconde-squadre-disposizioni-partecipazione-al-campionato-serie-c-2025-2026.pdf) inform Italy. One reserve per Serie C group is a simulation assumption. Serie D is available only at the January start on this base.
+- [DFB](https://www.dfb.de/news/faq-das-bedeutet-das-kompassmodell/) supplies the reform framework. Five regional jurisdictions apply until 2027–28 qualification. Local relegation counts absorb incoming drops before the reform. Four 20-club groups then use the continuing save keys with a seven-reserve limit. [Bavaria](https://www.bfv.de/news/bayernliga/2026/einteilung-bayernliga-nord-und-sud-2026-27) and [NOFV](https://2023.nofv-online.de/files/Inhalt/Aktuelles/2026_Q2/260626_Herren_Auf-und%20Abstiegsregelung%202026-27_final.pdf) each have paired feeder pools. Balance each pair within its jurisdiction after exchange. Other pools remain separate. R3 has no full fifth-tier fixtures or T6 replacement mechanism, so feeder counts can change.
+- The existing engine decides promotions, exclusions, reserve eligibility, playoffs and forced drops. Unknown future licences remain provisional. Allocation preserves the resulting sizes and honours applicable explicit group pins. Integer minimum-cost flow minimises estimated distance to fixed group centres, with a 65 km equivalent penalty for an incumbent moving and a one-unit preference for the initial exchange. This approximates travel, without claiming an optimal road itinerary. Incomplete groups and manual feeder batches retain existing allocation. Infeasible restrictions keep the prior exchange with a warning.
+
+## Regional handoff
+
+Run `python3 research/geography/audit.py` alongside the eight expansion worktrees to refresh [audit.json](audit.json). Counts are observations per input and can repeat across seasons. File hashes identify the reviewed staging files. None of these private inputs is loaded by the game.
+
+For each dated membership supply the stable club ID, association, division and group, parent ID, location, administrative area, regional federation, allowed groups, effective dates, eligibility decision, evidence URL and confidence. Supply venues separately with venue ID, name, city, capacity, latitude/longitude, coordinate precision, source and dates. Link each tenant by dated use type. Keep unknown fields null. Require a confirmed crosswalk before attaching name-only evidence. Do not derive licensing from a stadium capacity or affiliation from a shared ground.
+
+| Stream | Input and review required |
+|---|---|
+| UEFA West | Use west.json placements and continuityId. Verify feeder jurisdictions and July Serie D before activation. |
+| UEFA East | Join members.jsonl by id, start and code. Resolve groundObservation and jurisdiction separately. |
+| AFC East | Resolve editions.jsonl team labels through the identity registry. Retain prefectures and separated systems. |
+| AFC West | Join regional.json grounds by club_id. Keep licences and alternative venues separate. |
+| CAF | Crosswalk profiles.json association and local ID. Retain source and season for capacities. |
+| CONCACAF | Preserve membership group, club_id, affiliate and franchise status. A shared tenant creates no pathway. |
+| CONMEBOL | Resolve field.tsv via IDs. Preserve state, group, route and federal or metropolitan affiliation. |
+| OFC | Keep context.json listed grounds distinct from professional tournament hosts. Cross-check delta and associate IDs. |
+
+Run `node scripts/clubGeography.mjs` for allocation, both-start membership, reserve limits, exclusion, movement destinations and deterministic replay. The simulator retains the existing regional exchange when geography is absent.

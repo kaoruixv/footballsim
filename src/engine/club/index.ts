@@ -1,4 +1,5 @@
 import {regionalPolicy,membershipPolicy,feederPolicy,auditedPolicy,regionalliga,playoffPolicy,revisedFederations,federationPolicy,federationRules} from './federations'
+import {redraw} from './geography'
 import {recycleOberliga} from './oberliga'
 import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
@@ -19,6 +20,7 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import { expansionRules } from './domesticExpansion'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
@@ -72,7 +74,8 @@ export function versionFor(options: Options) {
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
     options.eloPolicy==='half-year-v8','Unsupported reserve policy')
   check(options.registryPolicy===undefined||options.registryPolicy==='registry-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
-  const suffix=[options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
+  const suffix=[options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -110,6 +113,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
       delete rules['GRE.2.b']
     }
   }
+  if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start))
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)
@@ -360,6 +364,7 @@ function buildEditions(input: Inputs,play=playMatch,finish?:ReadonlySet<string>,
       }
       if(feederPolicy(options.domesticPolicy)&&!summer)settleFeeders(cal,leagues,fields,y,rating)
       if(auditedPolicy(options.domesticPolicy)&&!summer&&y===2027)transitionRegions(cal,leagues,fields)
+      if(!summer)redraw(cal,leagues,fields,y)
       if(!summer)recycleOberliga(cal,leagues)
       if(playoffPolicy(options.domesticPolicy)&&!summer&&y===2025){
         // No lower-tier scores at this anchor. Never infer an opening

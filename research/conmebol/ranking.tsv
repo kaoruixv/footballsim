@@ -1,0 +1,303 @@
+pos	n	c	v
+1	Palmeiras	Brasil	9828.6
+2	Flamengo	Brasil	9303.1
+3	River Plate	Argentina	8762.8
+4	Boca Juniors	Argentina	7360
+5	Peñarol	Uruguay	6029.4
+6	Atlético Mineiro	Brasil	5949.2
+7	São Paulo	Brasil	5631.5
+8	Nacional	Uruguay	5521
+9	Racing Club	Argentina	5312.7
+10	LDU Quito	Ecuador	5168
+11	Fluminense	Brasil	4968.5
+12	Athletico Paranaense	Brasil	4517.1
+13	Internacional	Brasil	4408.1
+14	Grêmio	Brasil	4320.6
+15	Olimpia	Paraguay	4292.4
+16	Independiente del Valle	Ecuador	4128.4
+17	Libertad	Paraguay	4007.8
+18	Estudiantes de La Plata	Argentina	3905.4
+19	Botafogo	Brasil	3716.6
+20	Cerro Porteño	Paraguay	3708.7
+21	Lanús	Argentina	3658.9
+22	Corinthians	Brasil	3525.7
+23	Bolívar	Bolivia	3466.6
+24	Independiente	Argentina	3404.4
+25	Colo-Colo	Chile	3366.5
+26	Vélez Sarsfield	Argentina	3261.3
+27	Santos	Brasil	3238.2
+28	Barcelona de Guayaquil	Ecuador	3176.6
+29	Cruzeiro	Brasil	2951
+30	Atlético Nacional	Colombia	2855.4
+31	Fortaleza EC	Brasil	2325.9
+32	Universitario de Deportes	Perú	2247
+33	Defensa y Justicia	Argentina	2223.4
+34	Junior	Colombia	2209
+35	Universidad Católica	Chile	2187.3
+36	América de Cali	Colombia	2177.3
+37	San Lorenzo	Argentina	2168.6
+38	Sporting Cristal	Perú	2064.1
+39	Universidad de Chile	Chile	1885.6
+40	Alianza Lima	Perú	1879.8
+41	The Strongest	Bolivia	1865.3
+42	Emelec	Ecuador	1849.2
+43	Red Bull Bragantino	Brasil	1646.9
+44	Club Guaraní	Paraguay	1524.8
+45	Independiente Medellín	Colombia	1506.8
+46	Talleres de Córdoba	Argentina	1460.4
+47	Argentinos Juniors	Argentina	1343.1
+48	Rosario Central	Argentina	1339.7
+49	Melgar	Perú	1309.2
+50	Deportivo Táchira	Venezuela	1298
+51	Deportivo Cali	Colombia	1293.4
+52	Palestino	Chile	1257.1
+53	Independiente Santa Fe	Colombia	1175.6
+54	Millonarios	Colombia	1132.1
+55	Jorge Wilstermann	Bolivia	1069.7
+56	Caracas FC	Venezuela	1065.1
+57	Deportes Tolima	Colombia	1057.7
+58	Once Caldas	Colombia	1047
+59	Newell's Old Boys	Argentina	974.5
+60	Universidad Católica (Ecuador)	Ecuador	953.8
+61	Vasco da Gama	Brasil	885.1
+62	Huracán	Argentina	838.2
+63	Bahia	Brasil	831.8
+64	Always Ready	Bolivia	815
+65	Colón Santa Fe	Argentina	749.3
+66	Atlético Goianiense	Brasil	735.6
+67	Godoy Cruz	Argentina	711.3
+68	Deportivo Pereira	Colombia	657.5
+69	Unión Española	Chile	652.4
+70	El Nacional	Ecuador	639.3
+71	Huachipato	Chile	630.1
+72	Cobreloa	Chile	626
+73	Ceará	Brasil	607.2
+74	Central Córdoba	Argentina	600
+75	América	Mexico	581.7
+76	Cienciano	Perú	553.9
+77	Danubio	Uruguay	547.6
+78	América Mineiro	Brasil	546.7
+79	Delfín	Ecuador	539.6
+80	Defensor Sporting Club	Uruguay	538.6
+81	Unión La Calera	Chile	494.7
+82	Coquimbo Unido	Chile	475.4
+83	Mushuc Runa	Ecuador	463.5
+84	Racing Club (Montevideo)	Uruguay	460.5
+85	Liverpool FC (Montevideo)	Uruguay	456
+86	Bucaramanga	Colombia	450.5
+87	Oriente Petrolero	Bolivia	439
+88	Arsenal de Sarandí	Argentina	436.2
+89	Cuiabá	Brasil	434.7
+90	Nacional (Asunción)	Paraguay	430.8
+91	Unión Santa Fe	Argentina	422.7
+92	Nacional Potosí	Bolivia	420.5
+93	Metropolitanos	Venezuela	410.2
+94	Guadalajara	Mexico	408.6
+95	Montevideo Wanderers	Uruguay	403.6
+96	Goiás	Brasil	397.9
+97	Tigre	Argentina	397.2
+98	Ñublense	Chile	387.5
+99	Sportivo Ameliano	Paraguay	386.1
+100	Audax Italiano	Chile	362.3
+101	Aucas	Ecuador	360.1
+102	Estudiantes de Mérida	Venezuela	344.9
+103	Atlético Tucumán	Argentina	337.6
+104	Cerro Largo	Uruguay	324.5
+105	Monagas	Venezuela	320.5
+106	San Antonio Bulo Bulo	Bolivia	320
+107	Belgrano	Argentina	314.7
+108	Sportivo Luqueño	Paraguay	303.4
+109	Universidad César Vallejo	Perú	289.7
+110	Blooming	Bolivia	287.7
+111	Tigres	Mexico	281.5
+112	Patronato	Argentina	275.2
+113	Everton de Viña del Mar	Chile	273.9
+114	Deportivo La Guaira	Venezuela	272.3
+115	Banfield	Argentina	271.1
+116	Puerto Cabello	Venezuela	262.5
+117	River Plate (Montevideo)	Uruguay	258.5
+118	Deportes Iquique	Chile	244
+119	La Equidad	Colombia	243.9
+120	Cruz Azul	Mexico	243
+121	Portuguesa FC (Venezuela)	Venezuela	240.5
+122	Deportivo Lara	Venezuela	234
+123	Boston River	Uruguay	232.5
+124	São Caetano	Brasil	228
+125	Chapecoense	Brasil	214.8
+126	Toluca	Mexico	210.4
+127	Club San José	Bolivia	201.3
+128	Carabobo	Venezuela	198.5
+129	Pumas UNAM	Mexico	197.6
+130	Guaireña	Paraguay	195.9
+131	Cobresal	Chile	193
+132	Vitória	Brasil	186.3
+133	Deportivo Quito	Ecuador	180.8
+134	Atlético Grau	Perú	178.5
+135	Montevideo City Torque	Uruguay	177.7
+136	Deportivo Garcilaso	Perú	175.5
+137	Deportivo Cuenca	Ecuador	175
+138	Sol de América	Paraguay	173.4
+139	Zamora FC	Venezuela	169.5
+140	Gimnasia La Plata	Argentina	168.6
+141	Zulia	Venezuela	168.4
+142	Cusco	Perú	168
+143	Magallanes	Chile	164.8
+144	Pachuca	Mexico	163.6
+145	Sport Huancayo	Perú	157.4
+146	Alianza	Colombia	153.9
+147	River Plate (Asunción)	Paraguay	153.3
+148	12 de Octubre	Paraguay	149
+149	Gualberto Villarroel SJ	Bolivia	147
+150	Deportivo Petare	Venezuela	144
+151	Universidad de Concepción	Chile	139.4
+152	Guarani FC	Brasil	138
+153	Tacuary	Paraguay	136.8
+154	Atlas	Mexico	136.5
+155	Bella Vista	Uruguay	136
+156	9 de Octubre	Ecuador	134.9
+157	Antofagasta	Chile	134.7
+158	Rentistas	Uruguay	132
+159	Independiente Petrolero	Bolivia	128
+159	Deportivo Binacional	Perú	128
+161	Sport	Brasil	121.3
+162	Trinidense	Paraguay	119.7
+163	Cúcuta	Colombia	118
+164	Ayacucho	Perú	117.9
+165	General Caballero	Paraguay	114.9
+166	O'Higgins	Chile	114.5
+167	Deportivo Galicia	Venezuela	100
+167	Minervén	Venezuela	100
+169	Guabirá	Bolivia	98
+170	Ponte Preta	Brasil	94.2
+171	Universidad Los Andes Mérida	Venezuela	90
+172	Real Tomayapo	Bolivia	89.1
+172	Rayo Zuliano	Venezuela	89.1
+174	Santos Laguna	Mexico	87.5
+175	Santiago Wanderers	Chile	84.3
+176	Fénix	Uruguay	80
+177	Juan Aurich	Perú	79
+178	Coritiba	Brasil	78.7
+179	Universidad Central	Venezuela	75
+180	Progreso	Uruguay	72.5
+181	Monarcas Morelia	Mexico	72
+182	Aragua FC	Venezuela	66.9
+183	Defensor Lima	Perú	66
+183	Atlético San Cristóbal	Venezuela	66
+185	Unión Atlético Maracaibo	Venezuela	64
+185	Unión Huaral	Perú	64
+185	Marítimo	Venezuela	64
+188	Mineros de Guayana	Venezuela	63
+189	Sport Boys	Perú	62.5
+190	León	Mexico	61
+191	Deportivo Municipal (Bolivia)	Bolivia	60
+191	Olmedo	Ecuador	60
+193	Águilas Doradas	Colombia	57.9
+194	Criciúma	Brasil	56
+194	Universidad San Martín de Porres	Perú	56
+194	Ferro Carril Oeste	Argentina	56
+194	Club Tijuana	Mexico	56
+198	Royal Pari	Bolivia	55.5
+199	Real Potosí	Bolivia	53.5
+200	Cerro	Uruguay	51.5
+201	Monterrey	Mexico	50
+202	Deportes Concepción	Chile	48
+202	Atlético Colegiales	Paraguay	48
+202	Paysandu	Brasil	48
+205	Club Aurora	Bolivia	46.3
+206	Universitario de Sucre	Bolivia	45
+207	San Luis	Mexico	44.8
+208	América de Quito	Ecuador	40
+209	Sport Boys Warnes	Bolivia	36
+209	Chiapas F.C.	Mexico	36
+211	Macará	Ecuador	35
+212	Club Deportivo Portugués	Venezuela	32
+212	Valencia Fútbol Club	Venezuela	32
+212	Valdéz	Ecuador	32
+212	Necaxa	Mexico	32
+216	UTC Cajamarca	Perú	31.5
+217	Técnico Universitario	Ecuador	29.5
+218	ADT	Perú	28.5
+218	Universitario de Vinto	Bolivia	28.5
+220	Paraná	Brasil	28
+221	Plaza Colonia	Uruguay	26.5
+222	Trujillanos	Venezuela	26
+223	Platense	Argentina	25
+224	Alfonso Ugarte	Perú	24
+224	Quilmes	Argentina	24
+224	Pepeganga	Venezuela	24
+224	Santo André	Brasil	24
+224	Boyacá Chicó	Colombia	24
+229	Deportivo Pasto	Colombia	21.3
+230	Atlético Palmaflor	Bolivia	21
+231	Unión San Felipe	Chile	20.8
+232	Juventude	Brasil	20
+232	31 de Octubre	Bolivia	20
+232	Unión Magdalena	Colombia	20
+232	Defensor Arica	Perú	20
+232	Chaco Petrolero	Bolivia	20
+232	Paulista	Brasil	20
+232	Curicó Unido	Chile	20
+232	Deportivo Maldonado	Uruguay	20
+240	Deportivo Anzoátegui	Venezuela	16.5
+241	Náutico	Brasil	16
+241	Lara FC	Venezuela	16
+241	Deportivo Canarias	Venezuela	16
+241	Espoli	Ecuador	16
+241	Rocha FC	Uruguay	16
+241	León de Huánuco	Perú	16
+247	Orense	Ecuador	15
+247	2 de Mayo	Paraguay	15
+249	Deportivo Municipal	Perú	12.5
+250	Santa Cruz	Brasil	12.3
+251	Rangers de Talca	Chile	12
+251	Colegio San Agustín	Perú	12
+253	Hermanos Colmenárez	Venezuela	10.5
+254	Deportivo Capiatá	Paraguay	9.8
+255	LDU Loja	Ecuador	9.6
+256	Guayaquil City	Ecuador	9
+256	Carlos A. Mannucci	Perú	9
+258	Coronel Bolognesi	Perú	8
+258	Universitario de La Paz	Bolivia	8
+258	Bangu	Brasil	8
+258	Cortuluá	Colombia	8
+262	Llaneros de Guanare	Venezuela	7.5
+263	Avaí	Brasil	7.2
+263	D.C. United	United States	7.2
+265	Deportivo Santaní	Paraguay	6
+265	Independiente FBC	Paraguay	6
+267	Club General Díaz	Paraguay	4.5
+267	Rampla Juniors	Uruguay	4.5
+267	Sport Rosario	Perú	4.5
+267	Jaguares de Córdoba	Colombia	4.5
+267	Deportes Temuco	Chile	4.5
+272	Litoral	Bolivia	4
+272	Atlético Chalaco	Perú	4
+272	Atlético Torino	Perú	4
+272	Deportivo Filanbanco	Ecuador	4
+276	Fuerza Amarilla	Ecuador	3
+276	Patriotas Boyacá	Colombia	3
+276	Comerciantes Unidos	Perú	3
+276	Atlético Venezuela	Venezuela	3
+276	Club Petrolero	Bolivia	3
+276	Estudiantes de Caracas	Venezuela	3
+282	Puebla	Mexico	2.5
+283	Brasília	Brasil	2.4
+283	Alianza Atlético	Perú	2.4
+283	Sport Ancash	Perú	2.4
+286	Figueirense	Brasil	1.5
+287	Juventud de Las Piedras	Uruguay	0
+287	Grêmio Barueri	Brasil	0
+287	Atlético Huila	Colombia	0
+287	Envigado	Colombia	0
+287	Portuguesa	Brasil	0
+287	Everest Guayaquil	Ecuador	0
+287	La Paz FC	Bolivia	0
+287	Estudiantes Tecos	Mexico	0
+287	Provincial Osorno	Chile	0
+287	Central Español	Uruguay	0
+287	Alajuelense	Costa Rica	0
+287	Motagua	Honduras	0
+287	Yaracuyanos	Venezuela	0
+287	Unión Comercio	Perú	0
+287	El Tanque Sisley	Uruguay	0
+287	Joinville	Brasil	0

@@ -1,0 +1,1389 @@
+{
+  "audit": {
+    "r6_clubs": 92,
+    "r6_memberships": 129,
+    "r6_qualifications": 109,
+    "clubs": 1460,
+    "new_ids": 1368,
+    "memberships": 1600,
+    "linked_2025": 422,
+    "historical_only": 10,
+    "archived_access": 91,
+    "rankings": 185,
+    "venue_rows": 839,
+    "reserve_links": 21,
+    "historical_fields": {
+      "conmebol_bol1": 16,
+      "conmebol_chi1": 16,
+      "conmebol_col1": 20,
+      "conmebol_ecu1": 16,
+      "conmebol_par1": 12,
+      "conmebol_per1": 19,
+      "conmebol_uru1": 16,
+      "conmebol_ven1": 14,
+      "conmebol_bra2": 20,
+      "conmebol_arg2": 36,
+      "conmebol_chi2": 16,
+      "conmebol_col2": 16,
+      "conmebol_uru2": 14,
+      "conmebol_ecu2": 12,
+      "conmebol_par2": 16,
+      "conmebol_per2": 15,
+      "conmebol_ven2": 16,
+      "conmebol_bra3": 20,
+      "conmebol_bra4": 64,
+      "conmebol_arg3m": 21,
+      "conmebol_arg4m": 27
+    },
+    "venue_clubs": 816,
+    "bolivia_feed": {
+      "Beni / A": 4,
+      "Beni / B": 3,
+      "Chuquisaca / A": 4,
+      "Chuquisaca / B": 4,
+      "Cochabamba / A": 4,
+      "Cochabamba / B": 4,
+      "La Paz / A": 4,
+      "La Paz / B": 4,
+      "Oruro / B": 4,
+      "Oruro / A": 4,
+      "Pando / A": 4,
+      "Pando / B": 3,
+      "Potosí / B": 3,
+      "Potosí / A": 4,
+      "Santa Cruz / A": 4,
+      "Santa Cruz / B": 4,
+      "Tarija / B": 4,
+      "Tarija / A": 4
+    }
+  },
+  "competitions": {
+    "conmebol_bra_state_ac": {
+      "name": "Campeonato Acreano",
+      "key": "BRA-AC",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "AC"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_al": {
+      "name": "Campeonato Alagoano",
+      "key": "BRA-AL",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "AL"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_ap": {
+      "name": "Campeonato Amapaense",
+      "key": "BRA-AP",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "AP"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_am": {
+      "name": "Campeonato Amazonense",
+      "key": "BRA-AM",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "AM"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 8
+    },
+    "conmebol_bra_state_ba": {
+      "name": "Campeonato Baiano",
+      "key": "BRA-BA",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "BA"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_ce": {
+      "name": "Campeonato Cearense",
+      "key": "BRA-CE",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "CE"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_df": {
+      "name": "Campeonato Brasiliense",
+      "key": "BRA-DF",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "DF"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_es": {
+      "name": "Campeonato Capixaba",
+      "key": "BRA-ES",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "ES"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 10
+    },
+    "conmebol_bra_state_go": {
+      "name": "Campeonato Goiano",
+      "key": "BRA-GO",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "GO"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_ma": {
+      "name": "Campeonato Maranhense",
+      "key": "BRA-MA",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "MA"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_mt": {
+      "name": "Campeonato Mato-Grossense",
+      "key": "BRA-MT",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "MT"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_ms": {
+      "name": "Campeonato Sul-Mato-Grossense",
+      "key": "BRA-MS",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "MS"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_mg": {
+      "name": "Campeonato Mineiro",
+      "key": "BRA-MG",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "MG"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_pa": {
+      "name": "Campeonato Paraense",
+      "key": "BRA-PA",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "PA"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_pb": {
+      "name": "Campeonato Paraibano",
+      "key": "BRA-PB",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "PB"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_pr": {
+      "name": "Campeonato Paranaense",
+      "key": "BRA-PR",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "PR"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_pe": {
+      "name": "Campeonato Pernambucano",
+      "key": "BRA-PE",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "PE"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 7
+    },
+    "conmebol_bra_state_pi": {
+      "name": "Campeonato Piauiense",
+      "key": "BRA-PI",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "PI"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_rj": {
+      "name": "Campeonato Carioca",
+      "key": "BRA-RJ",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "RJ"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_rn": {
+      "name": "Campeonato Potiguar",
+      "key": "BRA-RN",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "RN"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_rs": {
+      "name": "Campeonato Gaúcho",
+      "key": "BRA-RS",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "RS"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 12
+    },
+    "conmebol_bra_state_ro": {
+      "name": "Campeonato Rondoniense",
+      "key": "BRA-RO",
+      "edition": "2026",
+      "rows": 7,
+      "expected": 7,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "RO"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 7
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_rr": {
+      "name": "Campeonato Roraimense",
+      "key": "BRA-RR",
+      "edition": "2026",
+      "rows": 9,
+      "expected": 9,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "RR"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 9
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_sc": {
+      "name": "Campeonato Catarinense",
+      "key": "BRA-SC",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "SC"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_bra_state_sp": {
+      "name": "Campeonato Paulista",
+      "key": "BRA-SP",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "SP"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_bra_state_se": {
+      "name": "Campeonato Sergipano",
+      "key": "BRA-SE",
+      "edition": "2026",
+      "rows": 10,
+      "expected": 10,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "SE"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 10
+      },
+      "stadium_rows": 10
+    },
+    "conmebol_bra_state_to": {
+      "name": "Campeonato Tocantinense",
+      "key": "BRA-TO",
+      "edition": "2026",
+      "rows": 8,
+      "expected": 8,
+      "scope": "state",
+      "field_check": "count matched",
+      "sources": [
+        "TO"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 8
+      },
+      "stadium_rows": 0
+    },
+    "arg_lpf": {
+      "name": "Liga Profesional",
+      "key": "ARG1",
+      "edition": "2026",
+      "rows": 30,
+      "expected": 30,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ARG1"
+      ],
+      "groups": {
+        "B": 15,
+        "A": 15
+      },
+      "statuses": {
+        "listed": 30
+      },
+      "stadium_rows": 30
+    },
+    "conmebol_arg2": {
+      "name": "Primera Nacional",
+      "key": "ARG2",
+      "edition": "2026",
+      "rows": 36,
+      "expected": 36,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ARG2"
+      ],
+      "groups": {
+        "A": 18,
+        "B": 18
+      },
+      "statuses": {
+        "listed": 36
+      },
+      "stadium_rows": 36
+    },
+    "conmebol_arg3m": {
+      "name": "Primera B",
+      "key": "ARG3m",
+      "edition": "2026",
+      "rows": 22,
+      "expected": 22,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ARG3m"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 22
+      },
+      "stadium_rows": 22
+    },
+    "conmebol_arg3f": {
+      "name": "Federal A",
+      "key": "ARG3f",
+      "edition": "2026",
+      "rows": 37,
+      "expected": 37,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ARG3f"
+      ],
+      "groups": {
+        "1": 10,
+        "2": 9,
+        "3": 9,
+        "4": 9
+      },
+      "statuses": {
+        "listed": 37
+      },
+      "stadium_rows": 37
+    },
+    "conmebol_arg4m": {
+      "name": "Primera C",
+      "key": "ARG4m",
+      "edition": "2026",
+      "rows": 28,
+      "expected": 28,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "ARG4m"
+      ],
+      "groups": {
+        "A": 14,
+        "B": 14
+      },
+      "statuses": {
+        "listed": 28
+      },
+      "stadium_rows": 26
+    },
+    "conmebol_arg4f": {
+      "name": "Regional Federal Amateur",
+      "key": "ARG4f",
+      "edition": "2025-26",
+      "rows": 332,
+      "expected": 332,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "ARG4f"
+      ],
+      "groups": {
+        "Región Norte / 1": 4,
+        "Región Norte / 2": 4,
+        "Región Norte / 3": 4,
+        "Región Norte / 4": 4,
+        "Región Norte / 5": 3,
+        "Región Norte / 6": 3,
+        "Región Norte / 7": 3,
+        "Región Norte / 8": 4,
+        "Región Norte / 9": 3,
+        "Región Norte / 10": 3,
+        "Región Litoral Norte / 1": 3,
+        "Región Litoral Norte / 2": 3,
+        "Región Litoral Norte / 3": 3,
+        "Región Litoral Norte / 4": 3,
+        "Región Litoral Norte / 5": 3,
+        "Región Litoral Norte / 6": 4,
+        "Región Litoral Norte / 7": 4,
+        "Región Litoral Norte / 8": 4,
+        "Región Litoral Norte / 9": 4,
+        "Región Litoral Norte / 10": 4,
+        "Región Centro / 1": 4,
+        "Región Centro / 2": 4,
+        "Región Centro / 3": 4,
+        "Región Centro / 4": 4,
+        "Región Centro / 5": 4,
+        "Región Centro / 6": 4,
+        "Región Centro / 7": 4,
+        "Región Centro / 8": 4,
+        "Región Centro / 9": 4,
+        "Región Centro / 10": 4,
+        "Región Centro / 11": 4,
+        "Región Centro / 12": 4,
+        "Región Centro / 13": 4,
+        "Región Centro / 14": 4,
+        "Región Centro / 15": 3,
+        "Región Centro / 16": 3,
+        "Región Centro / 17": 3,
+        "Región Litoral Sur / 1": 3,
+        "Región Litoral Sur / 2": 3,
+        "Región Litoral Sur / 3": 4,
+        "Región Litoral Sur / 4": 3,
+        "Región Litoral Sur / 5": 3,
+        "Región Litoral Sur / 6": 4,
+        "Región Litoral Sur / 7": 4,
+        "Región Litoral Sur / 8": 4,
+        "Región Litoral Sur / 9": 4,
+        "Región Litoral Sur / 10": 3,
+        "Región Cuyo / 1": 3,
+        "Región Cuyo / 2": 3,
+        "Región Cuyo / 3": 4,
+        "Región Cuyo / 4": 4,
+        "Región Cuyo / 5": 4,
+        "Región Cuyo / 6": 3,
+        "Región Cuyo / 7": 4,
+        "Región Cuyo / 8": 4,
+        "Región Cuyo / 9": 3,
+        "Región Cuyo / 10": 4,
+        "Región Bonaerense Pampeana Norte / 1": 4,
+        "Región Bonaerense Pampeana Norte / 2": 4,
+        "Región Bonaerense Pampeana Norte / 3": 3,
+        "Región Bonaerense Pampeana Norte / 4": 3,
+        "Región Bonaerense Pampeana Norte / 5": 4,
+        "Región Bonaerense Pampeana Norte / 6": 4,
+        "Región Bonaerense Pampeana Norte / 7": 3,
+        "Región Bonaerense Pampeana Norte / 8": 3,
+        "Región Bonaerense Pampeana Norte / 9": 4,
+        "Región Bonaerense Pampeana Norte / 10": 3,
+        "Región Bonaerense Pampeana Norte / 11": 4,
+        "Región Bonaerense Pampeana Norte / 12": 3,
+        "Región Bonaerense Pampeana Norte / 13": 4,
+        "Región Bonaerense Pampeana Norte / 14": 4,
+        "Región Bonaerense Pampeana Sur / 1": 3,
+        "Región Bonaerense Pampeana Sur / 2": 3,
+        "Región Bonaerense Pampeana Sur / 3": 4,
+        "Región Bonaerense Pampeana Sur / 4": 4,
+        "Región Bonaerense Pampeana Sur / 5": 4,
+        "Región Bonaerense Pampeana Sur / 6": 3,
+        "Región Bonaerense Pampeana Sur / 7": 4,
+        "Región Bonaerense Pampeana Sur / 8": 4,
+        "Región Bonaerense Pampeana Sur / 9": 4,
+        "Región Patagónica / 1": 4,
+        "Región Patagónica / 2": 4,
+        "Región Patagónica / 3": 4,
+        "Región Patagónica / 4": 4,
+        "Región Patagónica / 5": 4,
+        "Región Patagónica / 6": 3,
+        "Región Patagónica / 7": 4,
+        "Región Patagónica / 8": 4,
+        "Región Patagónica / 9": 4,
+        "Región Patagónica / 10": 4,
+        "Región Patagónica / 11": 4
+      },
+      "statuses": {
+        "listed": 332
+      },
+      "stadium_rows": 232
+    },
+    "bra_seriea": {
+      "name": "Série A",
+      "key": "BRA1",
+      "edition": "2026",
+      "rows": 20,
+      "expected": 20,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BRA1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 20
+      },
+      "stadium_rows": 20
+    },
+    "conmebol_bra2": {
+      "name": "Série B",
+      "key": "BRA2",
+      "edition": "2026",
+      "rows": 20,
+      "expected": 20,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BRA2"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 20
+      },
+      "stadium_rows": 20
+    },
+    "conmebol_bra3": {
+      "name": "Série C",
+      "key": "BRA3",
+      "edition": "2026",
+      "rows": 20,
+      "expected": 20,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BRA3"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 20
+      },
+      "stadium_rows": 20
+    },
+    "conmebol_bra4": {
+      "name": "Série D",
+      "key": "BRA4",
+      "edition": "2026",
+      "rows": 96,
+      "expected": 96,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BRA4"
+      ],
+      "groups": {
+        "A2": 6,
+        "A10": 6,
+        "A5": 6,
+        "A1": 6,
+        "A12": 6,
+        "A6": 6,
+        "A7": 6,
+        "A3": 6,
+        "A4": 6,
+        "A11": 6,
+        "A13": 6,
+        "A8": 6,
+        "A9": 6,
+        "A15": 6,
+        "A16": 6,
+        "A14": 6
+      },
+      "statuses": {
+        "listed": 96
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_chi1": {
+      "name": "Liga de Primera",
+      "key": "CHI1",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "CHI1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_chi2": {
+      "name": "Liga de Ascenso",
+      "key": "CHI2",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "CHI2"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_chi3": {
+      "name": "Liga de Segunda",
+      "key": "CHI3",
+      "edition": "2026",
+      "rows": 14,
+      "expected": 14,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "CHI3"
+      ],
+      "groups": {
+        "Norte": 7,
+        "Sur": 7
+      },
+      "statuses": {
+        "listed": 14
+      },
+      "stadium_rows": 14
+    },
+    "conmebol_col1": {
+      "name": "Primera A",
+      "key": "COL1",
+      "edition": "2026",
+      "rows": 20,
+      "expected": 20,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "COL1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 20
+      },
+      "stadium_rows": 20
+    },
+    "conmebol_col2": {
+      "name": "Primera B",
+      "key": "COL2",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "COL2"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_col3": {
+      "name": "Primera C Interclubes",
+      "key": "COL3",
+      "edition": "2026",
+      "rows": 221,
+      "expected": null,
+      "scope": "amateur",
+      "field_check": "conflicting totals",
+      "sources": [
+        "COL3"
+      ],
+      "groups": {
+        "Zona Centro Grupo 1": 8,
+        "Zona Centro Grupo 2": 8,
+        "Zona Centro Grupo 3": 8,
+        "Zona Centro Grupo 4": 7,
+        "Zona Centro Grupo 5": 6,
+        "Zona Centro Grupo 6": 8,
+        "Zona Centro Grupo 7": 9,
+        "Zona Centro Grupo 8": 8,
+        "Zona Centro Grupo 9": 11,
+        "Zona Centro Grupo 10": 10,
+        "Zona Centro Grupo 11": 10,
+        "Zona Centro Grupo 12": 10,
+        "Zona Centro Grupo 13": 8,
+        "Zona Centro Grupo 14": 10,
+        "Zona Centro Grupo 15": 7,
+        "Zona Centro Grupo 16": 11,
+        "Zona Caribe Grupo 17": 5,
+        "Zona Caribe Grupo 18": 6,
+        "Zona Caribe Grupo 19": 6,
+        "Zona Caribe Grupo 20": 9,
+        "Zona Caribe Grupo 21": 6,
+        "Zona Caribe Grupo 22": 10,
+        "Zona Caribe Grupo 23": 8,
+        "Zona Caribe Grupo 24": 7,
+        "Zona Santanderes Grupo 25": 10,
+        "Zona Santanderes Grupo 26": 8,
+        "Zona Santanderes Grupo 27": 7
+      },
+      "statuses": {
+        "listed": 196,
+        "expelled": 8,
+        "withdrawn": 16,
+        "endorsed_entry": 1
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_uru1": {
+      "name": "Primera División",
+      "key": "URU1",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "URU1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_uru2": {
+      "name": "Segunda División",
+      "key": "URU2",
+      "edition": "2026",
+      "rows": 14,
+      "expected": 14,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "URU2"
+      ],
+      "groups": {
+        "A": 7,
+        "B": 7
+      },
+      "statuses": {
+        "listed": 14
+      },
+      "stadium_rows": 14
+    },
+    "conmebol_uru3": {
+      "name": "Primera Divisional C",
+      "key": "URU3",
+      "edition": "2026",
+      "rows": 29,
+      "expected": 29,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "UR3"
+      ],
+      "groups": {
+        "A": 10,
+        "B": 10,
+        "C": 9
+      },
+      "statuses": {
+        "listed": 29
+      },
+      "stadium_rows": 28
+    },
+    "conmebol_ecu1": {
+      "name": "Serie A",
+      "key": "ECU1",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ECU1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_ecu2": {
+      "name": "Serie B",
+      "key": "ECU2",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "ECU2"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 12
+    },
+    "conmebol_ecu3": {
+      "name": "Segunda Categoría – Ascenso Nacional",
+      "key": "ECU3",
+      "edition": "2026",
+      "rows": 48,
+      "expected": 48,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "EC"
+      ],
+      "groups": {
+        "A": 6,
+        "B": 6,
+        "C": 6,
+        "D": 6,
+        "E": 6,
+        "F": 6,
+        "G": 6,
+        "H": 6
+      },
+      "statuses": {
+        "listed": 48
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_par1": {
+      "name": "División de Honor",
+      "key": "PAR1",
+      "edition": "2026",
+      "rows": 12,
+      "expected": 12,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "PAR1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 12
+      },
+      "stadium_rows": 12
+    },
+    "conmebol_par2": {
+      "name": "División Intermedia",
+      "key": "PAR2",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "PAR2"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_par3m": {
+      "name": "Primera B APF",
+      "key": "PAR3m",
+      "edition": "2026",
+      "rows": 17,
+      "expected": 17,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "PAR3m"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 17
+      },
+      "stadium_rows": 17
+    },
+    "conmebol_par3f": {
+      "name": "Nacional B UFI",
+      "key": "PAR3f",
+      "edition": "2026",
+      "rows": 14,
+      "expected": 14,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "PY3"
+      ],
+      "groups": {
+        "A": 4,
+        "B": 4,
+        "C": 3,
+        "D": 3
+      },
+      "statuses": {
+        "listed": 14
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_per1": {
+      "name": "Liga 1",
+      "key": "PER1",
+      "edition": "2026",
+      "rows": 18,
+      "expected": 18,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "PER1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 18
+      },
+      "stadium_rows": 18
+    },
+    "conmebol_per2": {
+      "name": "Liga 2",
+      "key": "PER2",
+      "edition": "2026",
+      "rows": 18,
+      "expected": 18,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "PER2"
+      ],
+      "groups": {
+        "1": 9,
+        "2": 9
+      },
+      "statuses": {
+        "listed": 17,
+        "withdrawn": 1
+      },
+      "stadium_rows": 18
+    },
+    "conmebol_per3": {
+      "name": "Liga 3",
+      "key": "PER3",
+      "edition": "2026",
+      "rows": 37,
+      "expected": 37,
+      "scope": "feeder",
+      "field_check": "count matched",
+      "sources": [
+        "PER3"
+      ],
+      "groups": {
+        "3": 9,
+        "2": 10,
+        "4": 9,
+        "1": 9
+      },
+      "statuses": {
+        "listed": 37
+      },
+      "stadium_rows": 37
+    },
+    "conmebol_bol1": {
+      "name": "División Profesional",
+      "key": "BOL1",
+      "edition": "2026",
+      "rows": 16,
+      "expected": 16,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BOL1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 16
+      },
+      "stadium_rows": 16
+    },
+    "conmebol_bol2": {
+      "name": "Copa Simón Bolívar",
+      "key": "BOL2",
+      "edition": "2026",
+      "rows": 69,
+      "expected": 69,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "BO",
+        "bol1"
+      ],
+      "groups": {
+        "D": 4,
+        "F": 4,
+        "E": 4,
+        "A": 4,
+        "C": 4,
+        "B": 4
+      },
+      "statuses": {
+        "listed": 69
+      },
+      "stadium_rows": 0
+    },
+    "conmebol_ven1": {
+      "name": "Liga FUTVE",
+      "key": "VEN1",
+      "edition": "2026",
+      "rows": 14,
+      "expected": 14,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "VEN1"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 14
+      },
+      "stadium_rows": 14
+    },
+    "conmebol_ven2": {
+      "name": "Liga FUTVE 2",
+      "key": "VEN2",
+      "edition": "2026",
+      "rows": 17,
+      "expected": 17,
+      "scope": "national",
+      "field_check": "count matched",
+      "sources": [
+        "VEN2"
+      ],
+      "groups": {
+        "Grupo Oriental": 8,
+        "Grupo Centro Occidental": 9
+      },
+      "statuses": {
+        "listed": 17
+      },
+      "stadium_rows": 17
+    },
+    "conmebol_ven3": {
+      "name": "Liga Nacional Masculina",
+      "key": "VEN3",
+      "edition": "2026",
+      "rows": 5,
+      "expected": null,
+      "scope": "amateur",
+      "field_check": "partial",
+      "sources": [
+        "VN",
+        "VN2",
+        "VN3"
+      ],
+      "groups": {},
+      "statuses": {
+        "listed": 5
+      },
+      "stadium_rows": 0
+    }
+  },
+  "historical_only": [
+    {
+      "comp": "BOL1",
+      "name": "Jorge Wilstermann",
+      "city": "Cochabamba",
+      "state": "",
+      "source": "hBOL",
+      "club_id": "714d063d456b4ea4bd77"
+    },
+    {
+      "comp": "COL2",
+      "name": "Atlético Huila",
+      "city": "",
+      "state": "",
+      "source": "hCOL2",
+      "club_id": "6c1a1b86100bd80c1bdf"
+    },
+    {
+      "comp": "ECU2",
+      "name": "Vargas Torres",
+      "city": "",
+      "state": "",
+      "source": "hECU2",
+      "club_id": "c520efc8498e5a90d4ac"
+    },
+    {
+      "comp": "ECU2",
+      "name": "Chacaritas",
+      "city": "",
+      "state": "",
+      "source": "hECU2",
+      "club_id": "6c75ffa3e761632680b4"
+    },
+    {
+      "comp": "VEN2",
+      "name": "Héroes de Falcón",
+      "city": "Coro",
+      "state": "",
+      "source": "hVEN2",
+      "club_id": "d8308cb3239820dc0ca4"
+    },
+    {
+      "comp": "VEN2",
+      "name": "Titanes",
+      "city": "Guanare",
+      "state": "",
+      "source": "hVEN2",
+      "club_id": "f6b5ebf392ad6b697b4d"
+    },
+    {
+      "comp": "VEN2",
+      "name": "Angostura",
+      "city": "Ciudad Bolívar",
+      "state": "",
+      "source": "hVEN2",
+      "club_id": "82f98634fe7922e333f2"
+    },
+    {
+      "comp": "BRA4",
+      "name": "Goiânia",
+      "city": "Goiânia",
+      "state": "GO",
+      "source": "hBRA4",
+      "club_id": "14821c014dde1f3c3db3"
+    },
+    {
+      "comp": "BRA4",
+      "name": "Goianésia",
+      "city": "Goianésia",
+      "state": "GO",
+      "source": "hBRA4",
+      "club_id": "9e5095485a2a0cf4ca92"
+    },
+    {
+      "comp": "BRA4",
+      "name": "Monte Azul",
+      "city": "Monte Azul Paulista",
+      "state": "SP",
+      "source": "hBRA4",
+      "club_id": "19630a8a9e01c61b1c46"
+    }
+  ],
+  "complete": false,
+  "limitations": [
+    "VEN3 partial, COL3 field discrepancy",
+    "Brazilian state and Bolivian feeder rows are evidence of participation only",
+    "Ecuador provincial fields unresolved",
+    "No snapshot cutoff or future licences inferred",
+    "No crest rights or observed Elo"
+  ]
+}

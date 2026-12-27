@@ -1,3 +1,5 @@
+import {continentalEvents,premier} from './continental'
+import {continental} from './catalogue'
 import {Calendar,warning} from '../calendar'
 import {check,shuffle} from '../match'
 import {roundRobin,standings} from '../formats'
@@ -78,6 +80,9 @@ export function globalCompetitions(cal:Calendar,packs:Pack[]){
   check(s&&s.version==='global-v1'&&s.start===cal.input.start,'Missing global club snapshot')
   for(const p of selected)check(JSON.stringify(p.global)===JSON.stringify(s),'Conflicting global qualification snapshots')
   const ic=selected.some(p=>p.competition==='FIFA.ic'),cwc=selected.some(p=>p.competition==='FIFA.cwc')
+  const played=selected.flatMap(p=>continental(p.competition)&&premier[p.competition]?[premier[p.competition]!]:[])
+  const outcomes=selected.some(p=>continental(p.competition))?continentalEvents(cal,selected):undefined
+  if(!ic&&!cwc)return
   const yearNow=Number(cal.input.date.slice(0,4))
   const u=s.uefa
   if(ic){
@@ -93,7 +98,8 @@ export function globalCompetitions(cal:Calendar,packs:Pack[]){
   }
   const cycle:Award[]=[...confirmed(s,'fifa_cwc',2029),uefaAward(u['Paris Saint-Germain'],'2025-05-31','fifa_psg29')]
   for(let year=2026;year<=yearNow;year++){
-    const {awards,summaries}=annualQualifiers(s,year,cal.input.date,cal.clubs,cal.input.seed)
+    const {awards,summaries}=annualQualifiers(s,year,cal.input.date,cal.clubs,cal.input.seed,played)
+    for(const a of outcomes?.get(year)??[])if(a.knownBy<cal.input.date&&!awards.some(b=>b.confederation===a.confederation))awards.push(a)
     const prior=cal.editions.find(e=>e.competition==='UEFA.cl'&&e.season===String(year-1)+'-'+String(year).slice(2))
     if(year===2026&&s.start==='2026-07-01')awards.push(uefaAward(u['Paris Saint-Germain'],'2026-05-30','uefa_final26'))
     else if(prior?.complete&&prior.champion)awards.push(uefaAward(prior.champion,prior.fixtures.at(-1)?.date??year+'-06-01','UEFA.cl/'+prior.season,'simulated'))

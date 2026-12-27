@@ -28,6 +28,7 @@ export type Catalogue = {
   competitions: (Entry & {teams: number; results: number; elo: number; ties: number})[];
 };
 export type Pack = Entry & {
+  continental?: import("../engine/club/global/catalogue").Opening;
   global?: import("../engine/club/global/qualification").GlobalSnapshot;
   start: Start; releaseReady: false; source: string;
   clubs: Record<string, Club>; results: Result[]; standings?: Record<string, Row>;
@@ -60,6 +61,7 @@ export type Fixture = {
 };
 export type Movement = {club:string; kind:'promotion'|'relegation'|'qualification'; target:string; entry?:string};
 export type Edition = {
+  deferred?: boolean;
   globalQualification?: import('../engine/club/global/qualification').Award[];
   globalOutcomes?: import('../engine/club/global/qualification').CompactResult[];
   finalPool?:(Row & {club:string})[]; poolWinner?:string;

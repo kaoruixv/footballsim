@@ -5,7 +5,7 @@ import {reserveTeam} from './reserveRules'
 // DFB Kompassmodell. Pack keys are stable save references. The four
 // continuing slots stand for the new groups, not fixed state borders.
 import {regionalliga} from './federations'
-const quotas=[15,16,17,14,14]
+export const transitionQuotas=[15,16,17,14,14] as const
 export function transitionRegions(cal:Calendar,leagues:Map<string,Edition>,fields:Map<string,string[]>) {
   const third=leagues.get('GER.3')
   if(cal.input.settings['GER.3']==='database-only'||!third?.complete||!regionalliga.every(code=>leagues.get(code)?.complete))return
@@ -16,8 +16,8 @@ export function transitionRegions(cal:Calendar,leagues:Map<string,Edition>,field
     const e=leagues.get(code)!
     // Exclude promoted clubs and any mandatory reserve demotions first.
     const remaining=e.table!.map(r=>r.club).filter(id=>fields.get(code)?.includes(id))
-    entrants.push(...remaining.slice(0,quotas[i]))
-    for(const club of remaining.slice(quotas[i]))e.movements.push({club,kind:'relegation',target:'GER.5'})
+    entrants.push(...remaining.slice(0,transitionQuotas[i]))
+    for(const club of remaining.slice(transitionQuotas[i]))e.movements.push({club,kind:'relegation',target:'GER.5'})
   }
   const incoming=third.movements.filter(m=>m.kind==='relegation'&&regionalliga.includes(m.target))
   entrants.push(...incoming.map(m=>m.club))

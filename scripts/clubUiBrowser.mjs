@@ -33,6 +33,16 @@ try{
    assert.equal(await p.locator('.club-standings tbody tr').count(),20);await fits();
    assert(await p.locator('.club-standings .club-mark.ucl').count()>0);
    assert(await p.locator('.club-standings .club-position').count()>0);
+   const markers=await p.locator('.club-standings .club-position').evaluateAll(nodes=>nodes.map(node=>{
+     const box=node.getBoundingClientRect()
+     return {x:box.left,width:box.width,icon:node.textContent,color:getComputedStyle(node).color}
+   }))
+   for(const m of markers){
+     assert(m.width>0&&Math.abs(m.x-markers[0].x)<0.5&&m.width===markers[0].width,'aligned movement column')
+     const [r,g]=m.color.match(/\d+/g).map(Number)
+     if(m.icon==='↑')assert(g>r,'green upward arrow')
+     if(m.icon==='↓')assert(r>g,'red downward arrow')
+   }
    await p.getByText(/^UEFA access ·/).click();await p.getByText('How UEFA coefficients work').click();await fits();
    assert.equal(profileRequests.length,0,'profile data fetched before opening profile');
    const opener=p.locator('.club-standings tbody tr').first().getByRole('button');

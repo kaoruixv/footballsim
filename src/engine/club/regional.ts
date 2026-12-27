@@ -33,13 +33,22 @@ export function regionalPlayoffs(cal:Calendar, feeders:Edition[], rules:Record<s
       false,rule==='open'?undefined:a.club,rule==='single'||rule==='seed')
     return result && (result.winner===a.club?a:b)
   }
-  if(mode&&!['runners','regionalTie','cross','bestEight','national'].includes(mode))
+  if(mode&&!['runners','regionalTie','cross','bestEight','national','groupFinal'].includes(mode))
     return federationDraw(cal,mode,groups,upper,bottom,eligible,start)
   if(mode==='regionalTie'&&rows.some(g=>!g.length)){
     warning(e,'Shared tie requires an eligible club in each region.')
     return true
   }
-  if (mode==='runners') {
+  if (mode==='groupFinal') {
+    if(rows.length!==2||rows.some(r=>r.length<3)){warning(e,'Shared final needs two complete groups.');return true}
+    // Tunisia: the 2nd-placed side hosts the 3rd from the opposite group.
+    const finalists=rows.map((r,i)=>cal.tie(e,'regional-SF',r[1].club,rows[1-i][2].club,start,1,false,'regional-SF.'+i)?.winner)
+    if(!finalists[0]||!finalists[1])return false
+    const final=cal.tie(e,'regional-final',finalists[0],finalists[1],date(7),1,true)
+    if(!final)return false
+    for(const g of groups)g.promoted=[g.table!.filter(r=>eligible(g,r.club))[0].club]
+    promote(final.winner)
+  } else if (mode==='runners') {
     if(rows.some(r=>r.length<2)){
       warning(e,'Regional runner-up unavailable. No survival challenge.')
       return true

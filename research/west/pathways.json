@@ -1,0 +1,108 @@
+{
+  "AUT": {
+    "cups": "ÖFB Cup and state cups. Confirm reserve eligibility per event.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://bfv.at/bfv/Regionalliga-Richtlinien-ab-1-7-2025.pdf#page=1",
+      "https://www.ligaportal.at/regionalliga-nord/allgemein/13818-breaking-askoe-oedt-spielt-in-der-saison-2026-27-nicht-in-der-regionalliga"
+    ],
+    "route": "Replace Mitte in July with Nord and Süd. Keep the two Süd preliminary sections separate for the subsequent split. Check regional promotion playoffs, stadium and professional admission. Nord has 15 observed entries."
+  },
+  "BEL": {
+    "cups": "Belgian Cup and provincial routes. Do not infer youth eligibility from league entry.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_2",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_3"
+    ],
+    "route": "Keep VV and francophone routes separate. Two tier-three streams, three tier-four groups, four tier-five groups. Confirm final-round entries, professional licences and U23 quotas by season."
+  },
+  "ENG": {
+    "cups": "FA Cup, FA Trophy at Step 4, FA Vase at Step 5. Check accepted entries per edition.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://www.thefa.com/-/media/files/thefaportal/governance-docs/financial-regulation/national-league-system-regulations---the-fa-handbook-2025-26.ashx#page=4",
+      "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ash#page=1",
+      "https://www.thefa.com/-/media/thefacom-new/files/competitions/2024-25/nls/nls-56-club-allocations-202526.ashx"
+    ],
+    "route": "Isthmian, Northern Premier and Southern League Step 4 groups. Step 5 promotion and playoffs require FA allocation, grading and vacancy decisions. Allow lateral transfers."
+  },
+  "ESP": {
+    "cups": "Copa del Rey and Copa Federación require separate entry lists. Check affiliate exclusions.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://rfef.es/sites/default/files/2025-06/4._CNL_Tercera_Federacion.pdf#page=9",
+      "https://www.rffce.es/pnfg/NBdd_DesDocumento?FlagExe=1&cod_documento=57089&cod_primaria=5000402&descargar=0#page=1",
+      "https://es.wikipedia.org/wiki/Divisi%C3%B3n_de_Honor_de_Ibiza-Formentera_2026-27",
+      "https://suplentazo.com/ligas-futbol-ceuta-melilla.html"
+    ],
+    "route": "18 territorial Tercera groups. Winners ascend, positions 2–5 enter territorial playoffs followed by national ties. Filter dependent sides and cascading drops before each allocation. Respect island playoffs for Ibiza, Menorca and Mallorca. Apply the Ceuta and Melilla agreements separately for groups 10 and 9. Recheck available places before selecting any entrant."
+  },
+  "FRA": {
+    "cups": "Coupe de France via regional rounds. No automatic reserve entry.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://media.fff.fr/uploads/documents/doc-3-ag-fff-du-06.06.2026-modifications-aux-textes-federaux.pdf#page=48",
+      "https://footbretagne.fff.fr/simple/les-groupes-pour-la-saison-2026-2027/?doing_wp_cron=1785145524.0528349876403808593750"
+    ],
+    "route": "Level 4 and 5 names change in 2026/27. Keep numeric levels. Three groups above eight, regional R1 below. Annual FFF allocations, reserve restrictions, appeals and DNCG decisions override sporting finish."
+  },
+  "GER": {
+    "cups": "Landespokal routes to DFB-Pokal. Keep second teams out of the national cup.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "R3-OBERLIGA.md",
+      "https://www.nofv-online.de/index.php/aktuelles-leser/loks-aus-fuehrt-zum-abstiegsdomino.html"
+    ],
+    "route": "Use the 14 Oberliga pools and five regional routes in R3-OBERLIGA.md. Direct places and cross-region playoffs differ. Check higher-division parent, application and licence. Do not extrapolate through reform."
+  },
+  "ITA": {
+    "cups": "Coppa Italia Serie D and regional Coppa Italia Dilettanti, with a national amateur phase. Check second-team rules separately.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://files.figc.it/version/c%3ANzU2YWJmYmYtYzc4Yi00%3ANmJmNDBkYTUtYzA0Ny00/250%20-%20Seconde%20Squadre%20-%20Disposizioni%20partecipazione%20al%20Campionato%20Nazionale%20Serie%20D%202026-2027.pdf#page=1",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D"
+    ],
+    "route": "Nine Serie D groups. Winners ascend subject to admission. Playoffs inform vacancy priority. Playouts depend on gaps. Eccellenza regional winners and national playoffs are separate routes."
+  },
+  "NED": {
+    "cups": "KNVB Beker and district cups. Check amateur qualifying lists and first-team status.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://www.knvb.nl/downloads/sites/bestand/knvb/28849/pd-regeling-landelijk-mannen-2025-26#page=7",
+      "https://www.knvb.nl/node/71973"
+    ],
+    "route": "Two Derde and four Vierde groups. Period qualification and nacompetitie supplement direct movement. Use KNVB annual district allocations. Jong exchanges have separate rules."
+  },
+  "POR": {
+    "cups": "Taça de Portugal district and national entries. Confirm B-team exclusions.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://www.fpf.pt/pt/DownloadDocument.ashx?id=30345#page=1"
+    ],
+    "route": "Four geographic series of 14. Top pairs enter promotion groups. Relegation goes to the appropriate association. District nominations and island routes require separate evidence."
+  },
+  "SUI": {
+    "cups": "Swiss Cup and Liechtenstein Cup are distinct routes. Respect association and reserve restrictions.",
+    "references": [
+      "R3-ASSOCIATIONS.md",
+      "R4-RESERVES.md",
+      "https://www.el-pl.ch/Portaldata/3/Resources/Wettspielreglement_der_Ersten_Liga_07.11.2026.pdf#page=8",
+      "https://www.el-pl.ch/desktopdefault.aspx/tabid-5112/14156_read-280184/themen/news.aspx",
+      "https://www.el-pl.ch/Portaldata/3/Resources/Wettspielreglement_der_Ersten_Liga_01.07.2025.pdf#page=8",
+      "https://www.al-la.ch/Portaldata/4/Resources/2._Liga_interregional_Gruppeneinteilung_2025-2026.pdf#page=1",
+      "https://www.al-la.ch/fr/Portaldata/4/Resources/OM_Nr._1_Gruppeneinteilung_2._Liga_interregional.pdf#page=1"
+    ],
+    "route": "Promotion League above three Classic groups. Check promotion playoffs and licences, U21 limits and five interregional groups. Do not convert Swiss participation into Swiss nationality."
+  }
+}

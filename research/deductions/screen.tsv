@@ -1,0 +1,565 @@
+url	scope	pattern	result	candidate_lines	second_pattern	second_result	second_candidate_lines
+https://www.rsssf.org/tablesa/alba2026.html	01/ALB.1|01/ALB.2|01/ALB.3.a|01/ALB.3.b|01/ALB.4.a|01/ALB.4.b	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesa/ando2026.html	01/AND.1|01/AND.2	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesa/arme2026.html	01/ARM.1|01/ARM.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tableso/oost2026.html	01/AUT.1|01/AUT.2|01/AUT.3.mitte|01/AUT.3.ost|01/AUT.3.west|uefa-west	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesa/azer2026.html	01/AZE.1|01/AZE.2|01/AZE.3	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesb/bih2026.html	01/BIH.1|01/BIH.2.fbih|01/BIH.2.rs|01/BIH.3.fbih-centar|01/BIH.3.fbih-jug|01/BIH.3.fbih-sjever|01/BIH.3.fbih-zapad|01/BIH.3.rs-istok|01/BIH.3.rs-zapad|uefa-east	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesw/witr2026.html	01/BLR.1|01/BLR.2|07/BLR.1|07/BLR.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesb/bulg2026.html	01/BUL.1|01/BUL.2|01/BUL.3.ne|01/BUL.3.nw|01/BUL.3.se|01/BUL.3.sw|uefa-east	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesk/kroa2026.html	01/CRO.1|01/CRO.2|01/CRO.3|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesc/cyp2026.html	01/CYP.1|01/CYP.2|01/CYP.3|01/CYP.4	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tsje2026.html	01/CZE.3.a|01/CZE.3.b|01/CZE.3.msfl|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesd/den2026.html	01/DEN.2|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Danish_2nd_Division	01/DEN.3|uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_in_Danish_football	01/DEN.4|uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League_(division)	01/ENG.6.national-league-north|01/ENG.6.national-league-south|uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Isthmian_League	01/ENG.7.isthmian|01/ENG.8.isthmian-north|01/ENG.8.isthmian-south-central|01/ENG.8.isthmian-south-east|uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Northern_Premier_League	01/ENG.7.northern-premier-league|01/ENG.8.northern-east|01/ENG.8.northern-midlands|01/ENG.8.northern-west|uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Southern_Football_League	01/ENG.7.southern-central|01/ENG.7.southern-south|01/ENG.8.southern-central|01/ENG.8.southern-south|uefa-west	deduct	hit	1	-	not searched	-
+https://www.rsssf.org/tabless/span2026.html	01/ESP.3.1|01/ESP.3.2|uefa-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Segunda_Federaci%C3%B3n	01/ESP.4.1|01/ESP.4.2|01/ESP.4.3|01/ESP.4.4|01/ESP.4.5|uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablese/est2026.html	01/EST.1|01/EST.2|01/EST.3|01/EST.4|01/EST.5.nw|01/EST.5.se|07/EST.1|07/EST.2|07/EST.3|07/EST.4|07/EST.5.nw|07/EST.5.se	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Veikkausliiga	01/FIN.1	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_2	01/FRA.4.a|01/FRA.4.b|01/FRA.4.c|uefa-west	deduct	hit	8	-	not searched	-
+https://www.rsssf.org/tablesf/far2026.html	01/FRO.1|01/FRO.2|01/FRO.3|07/FRO.1|07/FRO.2|07/FRO.3	points	hit	6	[-	hit	4
+https://www.rsssf.org/tablesg/geor2026.html	01/GEO.1|01/GEO.2|01/GEO.3|01/GEO.4|07/GEO.1|07/GEO.2|07/GEO.3|07/GEO.4	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesd/duit2026.html	01/GER.3|uefa-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Regionalliga	01/GER.4.bayern|01/GER.4.nord|01/GER.4.nordost|01/GER.4.sudwest|01/GER.4.west|uefa-west	deduct	hit	1	-	not searched	-
+https://www.rsssf.org/tablesg/gib2026.html	01/GIB.1	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesg/grk2026.html	01/GRE.2.a|01/GRE.2.b|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesh/hong2026.html	01/HUN.2|01/HUN.3.ne|01/HUN.3.nw|01/HUN.3.se|01/HUN.3.sw|uefa-east	points	no keyword evidence	0	[-	hit	2
+https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division	01/IRL.1	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesi/ijs2026.html	01/ISL.1|07/ISL.1|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesi/isra2026.html	01/ISR.2	points	no keyword evidence	0	[-	hit	6
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_C	01/ITA.3.a|01/ITA.3.b|01/ITA.3.c|uefa-west	deduct	hit	7	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_D	01/ITA.4.a|01/ITA.4.b|01/ITA.4.c|01/ITA.4.d|01/ITA.4.e|01/ITA.4.f|01/ITA.4.g|01/ITA.4.h|01/ITA.4.i|uefa-west	deduct	hit	11	-	not searched	-
+https://www.rsssf.org/tablesk/kaz2026.html	01/KAZ.1|01/KAZ.2|01/KAZ.3.ne|01/KAZ.3.sw|07/KAZ.1|07/KAZ.2|07/KAZ.3.ne|07/KAZ.3.sw	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesk/kosovo2026.html	01/KOS.1|01/KOS.2|01/KOS.3	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesl/lito2026.html	01/LTU.1|01/LTU.2|01/LTU.3|01/LTU.4|07/LTU.1|07/LTU.2|07/LTU.3|07/LTU.4	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesl/lux2026.html	01/LUX.1|01/LUX.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesl/let2026.html	01/LVA.1|01/LVA.2|01/LVA.3.a|01/LVA.3.b|01/LVA.4.central|01/LVA.4.east|01/LVA.4.north|01/LVA.4.west|07/LVA.1|07/LVA.2|07/LVA.3.a|07/LVA.3.b|07/LVA.4.central|07/LVA.4.east|07/LVA.4.north|07/LVA.4.west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesm/mold2026.html	01/MDA.1|01/MDA.2.a|01/MDA.2.b|01/MDA.3.nord|01/MDA.3.sud	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesn/nmkd2026.html	01/MKD.1|01/MKD.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesm/malt2026.html	01/MLT.1|01/MLT.2|01/MLT.3|01/MLT.4	points	no keyword evidence	0	[-	hit	4
+https://www.rsssf.org/tablesm/monteg2026.html	01/MNE.1|01/MNE.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesn/ned2026.html	01/NED.2|01/NED.3|uefa-west	points	hit	4	[-	hit	1
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Derde_Divisie	01/NED.4.a|01/NED.4.b|uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesn/nil2026.html	01/NIR.1|01/NIR.2|01/NIR.3	points	no keyword evidence	0	[-	hit	1
+https://en.wikipedia.org/wiki/2026_Eliteserien	01/NOR.1|uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesp/pol2026.html	01/POL.3|uefa-east	points	no keyword evidence	0	[-	hit	2
+https://en.wikipedia.org/wiki/2025%E2%80%9326_III_liga	01/POL.4.1|01/POL.4.2|01/POL.4.3|01/POL.4.4|uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesp/port2026.html	01/POR.2|01/POR.3.a|01/POR.3.b|uefa-west	points	hit	2	[-	no keyword evidence	0
+https://www.rsssf.org/tablesr/roem2026.html	01/ROU.1|01/ROU.2|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesr/rus2026.html	01/RUS.1|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Highland_Football_League	01/SCO.5.highland	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Lowland_Football_League	01/SCO.5.lowland	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tabless/sanm2026.html	01/SMR.1	points	no keyword evidence	0	[-	hit	2
+https://www.rsssf.org/tabless/serv2026.html	01/SRB.1|01/SRB.2|uefa-east	points	hit	2	[-	hit	2
+https://www.rsssf.org/tablesz/zwit2026.html	01/SUI.1|01/SUI.2|01/SUI.3|01/SUI.4.1|01/SUI.4.2|01/SUI.4.3|uefa-west	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tabless/slow2026.html	01/SVK.1|01/SVK.2|01/SVK.3.stred|01/SVK.3.vychod|01/SVK.3.zapad|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tabless/slov2026.html	01/SVN.1|01/SVN.2|01/SVN.3.vzhod|01/SVN.3.zahod	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesz/zwed2026.html	01/SWE.1|07/SWE.1|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tur2026.html	01/TUR.2|uefa-east	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tableso/oekr2026.html	01/UKR.1|uefa-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ukrainian_First_League	01/UKR.2|uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesw/wal2026.html	01/WAL.1|01/WAL.2.cymru-north|01/WAL.2.cymru-south	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore	07/ALB.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Armenian_Premier_League	07/ARM.1	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesa/arme2027.html	07/ARM.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Azerbaijan_Premier_League	07/AZE.1	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesa/azer2027.html	07/AZE.2	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League_of_Bosnia_and_Herzegovina	07/BIH.1|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_First_Professional_Football_League_(Bulgaria)	07/BUL.1|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Danish_3rd_Division	07/DEN.4|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Isthmian_League	07/ENG.8.isthmian-north|07/ENG.8.isthmian-south-central|07/ENG.8.isthmian-south-east|uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Northern_Premier_League	07/ENG.8.northern-east|07/ENG.8.northern-midlands|07/ENG.8.northern-west|uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Southern_Football_League	07/ENG.8.southern-central|07/ENG.8.southern-south|uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Gibraltar_Football_League	07/GIB.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Nemzeti_Bajnoks%C3%A1g_I	07/HUN.1|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Israeli_Premier_League	07/ISR.1	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Football_Superleague_of_Kosovo	07/KOS.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Luxembourg_National_Division	07/LUX.1	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Luxembourg_Division_of_Honour	07/LUX.2	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesm/mold2027.html	07/MDA.1	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Moldovan_Liga_1	07/MDA.2.a|07/MDA.2.b	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Macedonian_First_Football_League	07/MKD.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Macedonian_Second_Football_League	07/MKD.2	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Maltese_Premier_League	07/MLT.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Maltese_Challenge_League	07/MLT.2	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_NIFL_Premiership	07/NIR.1	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_NIFL_Championship	07/NIR.2	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_III_liga	07/POL.4.1|07/POL.4.2|07/POL.4.3|07/POL.4.4|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_3_(Portugal)	07/POR.3.a|07/POR.3.b|uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_II	07/ROU.2|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Russian_First_League	07/RUS.2|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Highland_Football_League	07/SCO.5.highland	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Lowland_Football_League	07/SCO.5.lowland-east|07/SCO.5.lowland-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serbian_SuperLiga	07/SRB.1|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serbian_First_League	07/SRB.2|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_2._Liga_(Slovakia)	07/SVK.2|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_TFF_1._Lig	07/TUR.2|uefa-east	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_First_League	07/UKR.2|uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_C	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Ga%C3%BAcho	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Cearense	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)	conmebol	deduct	hit	12	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Goiano	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A	conmebol	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Carioca	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Baiano	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Catarinense	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Paulista	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Primera_Nacional	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Mineiro	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_2_(Peru)	conmebol	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Liga_3_(Peru)	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_de_Primera	conmebol	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Paraense	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_de_Ascenso	conmebol	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Paranaense	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Pernambucano	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_D	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_B	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Campeonato_Capixaba	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_FUTVE	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya	conmebol	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Campeonato_Alagoano	conmebol	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesm/maled2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesm/macao2025.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Challenge_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Hong_Kong_Senior_Challenge_Shield	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Nusantara	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Dhivehi_Premier_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesn/nmi2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Cambodian_Premier_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_2	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_J2_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_National_Premier_Leagues_Men's	afc-east	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Indian_Super_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Super_League_(Indonesia)	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesg/guam2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Lao_League_1	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_J3_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablest/taiwan2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tableso/oosttim2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_DPR_Korea_Premier_Football_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Hong_Kong_First_Division_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_V.League_1	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Indian_Super_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesg/guam2025.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Championship_(Indonesia)	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Japanese_Regional_Leagues	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_1	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesn/nepal2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_K_League_2	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_J1_100_Year_Vision_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_1	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_A-League_Men	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_I-League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_China_League_One	afc-east	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Vietnamese_Football_League_Second_Division	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Philippines_Football_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Malaysia_Super_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_2	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_V.League_1	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Chinese_Super_League	afc-east	deduct	hit	9	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Nusantara	afc-east	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Malaysia_A2_Amateur_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_China_League_Two	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Myanmar_National_League	afc-east	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Dhivehi_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_League_(Indonesia)	afc-east	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2026_K_League_1	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Myanmar_National_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Malaysia_A2_Amateur_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Malaysia_Super_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Lao_League_1	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tableso/oosttim2025.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesn/nmi2025.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesm/macao2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Philippines_Football_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tabless/srilanka2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Bangladesh_Football_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Malaysia_A1_Semi-Pro_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_J1_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_A-League_Men	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Malaysia_A1_Semi-Pro_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_V.League_2	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Hong_Kong_First_Division_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Brunei_Super_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Japan_Football_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Singapore_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Singapore_Premier_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Indian_Football_League	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesb/bhutan2025.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_3	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Bangladesh_Premier_League_(football)	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Mongolian_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_V.League_2	afc-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Bangladesh_Championship_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesb/bhutan2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Championship_(Indonesia)	afc-east	deduct	hit	11	-	not searched	-
+https://www.rsssf.org/tablesm/mong2026.html	afc-east	points	no keyword evidence	0	[-	hit	4
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Hong_Kong_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesm/myan2026.html	afc-east	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Hong_Kong_Premier_League	afc-east	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Taiwan_Football_Premier_League	afc-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_IV	uefa-east	deduct	hit	6	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ukrainian_Football_Amateur_League	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_III	uefa-east	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ukrainian_Second_League	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Gamma_Ethniki	uefa-east	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_III	uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Russian_Second_League_Division_A	uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Russian_Second_League_Division_B	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Norwegian_Fourth_Division	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_IV	uefa-east	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Norwegian_Third_Division	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League	uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Russian_Second_League_Division_A	uefa-east	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Football_Amateur_League	uefa-east	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_TFF_2._Lig	uefa-east	deduct	hit	8	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_TFF_2._Lig	uefa-east	deduct	hit	5	-	not searched	-
+https://www.rsssf.org/tablesa/ango2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Algerian_Ligue_Professionnelle_1	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Tunisian_Ligue_Professionnelle_1	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_South_African_Premiership	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesm/maro2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesg/gha2026.html	caf	points	no keyword evidence	0	[-	hit	1
+https://www.rsssf.org/tablesn/nig2026.html	caf	points	hit	8	[-	hit	4
+https://www.rsssf.org/tabless/sene2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tanz2026.html	caf	points	no keyword evidence	0	[-	hit	3
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Egyptian_Premier_League	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Botola	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablesa/alg2026.html	caf	points	no keyword evidence	0	[-	hit	71
+https://www.rsssf.org/tablesi/ivo2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesz/zaire2026.html	caf	points	hit	8	[-	hit	4
+https://www.rsssf.org/tablesz/zamb2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablese/egy2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesz/zaf2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tabless/soed2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tun2026.html	caf	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Nigeria_Premier_Football_League	caf	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ghana_Premier_League	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Zambia_Super_League	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Girabola	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Tanzanian_Premier_League	caf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablest/taji2025.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesq/qat2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Saudi_Pro_League	afc-west	deduct	no keyword evidence	0	points	hit	1
+https://www.rsssf.org/tablesu/uae2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/turkm2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesy/yemen2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesb/bah2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesj/jord2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesi/iraq2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Iraq_Stars_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablest/taji2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_%C3%9Dokary_Liga	afc-west	deduct	unavailable	0	-	not searched	-
+https://www.rsssf.org/tablesk/kyrg2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesk/kyrg2025.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Kuwaiti_Premier_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Lebanese_Premier_League	afc-west	deduct	unavailable	0	-	not searched	-
+https://www.rsssf.org/tabless/sau2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Kuwaiti_Division_One	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Tajikistan_Higher_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_First_Division_League	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesi/iran2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Jordanian_Pro_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tableso/oez2025.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Iraqi_Premier_Division_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Kuwaiti_Division_One	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Qatar_Stars_League	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Lebanese_Premier_League	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tableso/oez2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Uzbekistan_Super_League	afc-west	deduct	hit	1	-	not searched	-
+https://www.rsssf.org/tablesk/kuw2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraqi_Premier_Division_League	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesl/leb2026.html	afc-west	points	hit	7	[-	hit	7
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Qatar_Stars_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Persian_Gulf_Pro_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tablest/turkm2025.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tableso/oman2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tabless/syr2026.html	afc-west	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League	afc-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Bahraini_Premier_League	afc-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Midland_Football_League	uefa-west	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Essex_Senior_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_National_Division_1	uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Hellenic_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Spartan_South_Midlands_Football_League	uefa-west	deduct	hit	4	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Combined_Counties_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Tercera_Federaci%C3%B3n	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Championnat_National_1	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_2	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Western_Football_League	uefa-west	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Wessex_Football_League	uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Northern_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Southern_Counties_East_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National_3	uefa-west	deduct	hit	14	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Northern_Counties_East_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Spartan_South_Midlands_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_United_Counties_League	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Tercera_Federaci%C3%B3n	uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Northern_Counties_East_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_2	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_North_West_Counties_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Southern_Counties_East_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Eastern_Counties_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Southern_Combination_Football_League	uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Western_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Wessex_Football_League	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Campeonato_de_Portugal	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_3	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Midland_Football_League	uefa-west	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D	uefa-west	deduct	hit	4	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Southern_Combination_Football_League	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Northern_Football_League	uefa-west	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Eastern_Counties_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Essex_Senior_Football_League	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_3	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Campeonato_de_Portugal	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_North_West_Counties_Football_League	uefa-west	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Hellenic_Football_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_United_Counties_League	uefa-west	deduct	hit	4	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Combined_Counties_Football_League	uefa-west	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Austrian_Football_Bundesliga	uefa-west	deduct	no keyword evidence	0	points	hit	2
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Swiss_Super_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Primeira_Liga	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_2._Bundesliga	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_Championship	uefa-west	deduct	hit	4	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_B	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_A	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga	uefa-west	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_2	uefa-west	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Premier_A_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_MLS_Next_Pro_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Nacional_de_Guatemala	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_British_Columbia_Premier_League_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_TDP_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_MX_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_de_Expansi%C3%B3n_MX_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_TDP_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Alberta_Premier_League_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Divisi%C3%B3n_de_El_Salvador	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_de_Expansi%C3%B3n_MX_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Prairies_Premier_League_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_LS_Pro_season	concacaf	deduct	hit	10	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Major_League_Soccer_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_A_de_M%C3%A9xico_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Jamaica_Premier_League	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Segunda_Divisi%C3%B3n_de_El_Salvador	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Ontario_Premier_League_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Premier_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Jamaica_Premier_League	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_USL_League_One_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_B_de_M%C3%A9xico_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_USL_Championship_season	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_FPD	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Divisi%C3%B3n_de_El_Salvador	concacaf	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Premier_B_season	concacaf	deduct	no keyword evidence	0	-	not searched	-
+https://www.rsssf.org/tablesf/fiji2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tahiti2026.html	ofc	points	hit	4	[-	hit	6
+https://www.rsssf.org/tablesf/fiji2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesn/newcal2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesp/png2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesv/vanuatu2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesv/vanuatu2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablest/tuvalu2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesc/cook2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesn/newcal2026.html	ofc	points	hit	11	[-	hit	24
+https://www.rsssf.org/tablesc/cook2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesp/png2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tabless/samoa2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tabless/solom2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_New_Zealand_National_League	ofc	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://www.rsssf.org/tabless/solom2026.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://www.rsssf.org/tablesa/amsamoa2025.html	ofc	points	no keyword evidence	0	[-	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Norwegian_First_Division	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Allsvenskan	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Superettan	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Besta_deild_karla	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_League_of_Ireland_First_Division	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Kazakhstan_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Belarusian_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Meistriliiga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Latvian_Higher_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_A_Lyga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Erovnuli_Liga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Faroe_Islands_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Kyrgyz_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Primera_B_Metropolitana	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Torneo_Federal_A	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Bolivian_Primera_Divisi%C3%B3n_season	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_B_season	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Paraguayan_Primera_Divisi%C3%B3n_season	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Venezuelan_Primera_Divisi%C3%B3n_season	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Fiji_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_Solomon_Islands_S-League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026_OFC_Professional_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2026_Papua_New_Guinea_National_Soccer_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_League_One	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_League_Two	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Scottish_Premiership	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Scottish_Championship	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Scottish_League_One	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Scottish_League_Two	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Cymru_Premier	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_NIFL_Premiership	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_NIFL_Championship	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_3._Liga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Oberliga	extended	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Segunda_Divisi%C3%B3n	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Federaci%C3%B3n	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Championnat_National	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Portugal_2	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_3_(Portugal)	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Eredivisie	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Eerste_Divisie	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Pro_League	extended	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Challenger_Pro_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Swiss_Challenge_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Austrian_Bundesliga	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Austrian_Football_Second_League	extended	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ekstraklasa	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_I_liga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_II_liga	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_S%C3%BCper_Lig	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_TFF_1._Lig	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_TFF_3._Lig	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Russian_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Russian_First_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ukrainian_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Romanian_SuperLiga	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_II	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serbian_SuperLiga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Serbian_First_League	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Super_League_Greece	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Super_League_Greece_2	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Danish_Superliga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Czech_First_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Slovak_First_Football_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Nemzeti_Bajnoks%C3%A1g_I	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_First_Professional_Football_League_(Bulgaria)	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Croatian_Football_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League_of_Bosnia_and_Herzegovina	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Albanian_Kategoria_Superiore	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Armenian_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Azerbaijan_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Cypriot_First_Division	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Gibraltar_Football_League	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Israeli_Premier_League	extended	deduct	hit	5	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Leumit	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Football_Superleague_of_Kosovo	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Luxembourg_National_Division	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Maltese_Premier_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Moldovan_Super_Liga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Macedonian_First_Football_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Montenegrin_First_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Slovenian_PrvaLiga	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Campionato_Sammarinese_di_Calcio	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Divisi%C3%B3	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Linafoot	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Sudan_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Senegal_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1_(Ivory_Coast)	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Saudi_First_Division_League	extended	deduct	no keyword evidence	0	points	hit	1
+https://en.wikipedia.org/wiki/2025%E2%80%9326_UAE_Pro_League	extended	deduct	no keyword evidence	0	points	no keyword evidence	0
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Nacional_de_Honduras	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Panamanian_Football_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_Salvadoran_Primera_Divisi%C3%B3n	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2025%E2%80%9326_TT_Premier_Football_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_One	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_Two	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_National_League	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Premiership	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Championship	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_League_One	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_League_Two	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Cymru_Premier	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_2._Bundesliga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_3._Liga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Regionalliga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Oberliga	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_B	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_C	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Federaci%C3%B3n	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Federaci%C3%B3n	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_2	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Championnat_National	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Championnat_National_2	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Championnat_National_3	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Portugal_2	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Eerste_Divisie	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Pro_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Challenger_Pro_League	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Swiss_Super_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Swiss_Challenge_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Austrian_Bundesliga	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Austrian_Football_Second_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ekstraklasa	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_I_liga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_II_liga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_TFF_3._Lig	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Russian_Premier_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Premier_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Romanian_SuperLiga	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_League_Greece	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_League_Greece_2	extended	deduct	hit	1	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Danish_Superliga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Czech_First_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Slovak_First_Football_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Croatian_Football_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Albanian_Kategoria_Superiore	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Cypriot_First_Division	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Leumit	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Moldovan_Super_Liga	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Montenegrin_First_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Slovenian_PrvaLiga	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Campionato_Sammarinese_di_Calcio	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Divisi%C3%B3	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_South_African_Premiership	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Egyptian_Premier_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Tunisian_Ligue_Professionnelle_1	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Botola	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_Ligue_Professionnelle_1	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_Premier_Football_League	extended	deduct	hit	3	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Linafoot	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Tanzanian_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Girabola	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Sudan_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Zambia_Super_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Senegal_Premier_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1_(Ivory_Coast)	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_UAE_Pro_League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Persian_Gulf_Pro_League	extended	deduct	hit	2	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_I-League	extended	deduct	no keyword evidence	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Nacional_de_Honduras	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Panamanian_Football_League	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_Salvadoran_Primera_Divisi%C3%B3n	extended	deduct	unavailable	0	-	not searched	-
+https://en.wikipedia.org/wiki/2026%E2%80%9327_TT_Premier_Football_League	extended	deduct	unavailable	0	-	not searched	-

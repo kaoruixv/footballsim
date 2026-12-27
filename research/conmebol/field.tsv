@@ -1,0 +1,1601 @@
+comp	code	name	city	venue	state	region	group	route	source
+BRA1	BRA	Athletico Paranaense	Curitiba	Arena da Baixada	PR				BRA1
+BRA1	BRA	Atlético Mineiro	Belo Horizonte	Arena MRV	MG				BRA1
+BRA1	BRA	Bahia	Salvador	Casa de Apostas Arena Fonte Nova	BA				BRA1
+BRA1	BRA	Botafogo	Rio de Janeiro	Olímpico Nilton Santos	RJ				BRA1
+BRA1	BRA	Chapecoense	Chapecó	Arena Condá	SC				BRA1
+BRA1	BRA	Corinthians	São Paulo	Neo Química Arena	SP				BRA1
+BRA1	BRA	Coritiba	Curitiba	Couto Pereira	PR				BRA1
+BRA1	BRA	Cruzeiro	Belo Horizonte	Mineirão	MG				BRA1
+BRA1	BRA	Flamengo	Rio de Janeiro	Maracanã	RJ				BRA1
+BRA1	BRA	Fluminense	Rio de Janeiro	Maracanã	RJ				BRA1
+BRA1	BRA	Grêmio	Porto Alegre	Arena do Grêmio	RS				BRA1
+BRA1	BRA	Internacional	Porto Alegre	Beira-Rio	RS				BRA1
+BRA1	BRA	Mirassol	Mirassol	Campos Maia	SP				BRA1
+BRA1	BRA	Palmeiras	São Paulo	Nubank Parque	SP				BRA1
+BRA1	BRA	Red Bull Bragantino	Bragança Paulista	Cícero de Souza Marques	SP				BRA1
+BRA1	BRA	Remo	Belém	Mangueirão	PA				BRA1
+BRA1	BRA	Santos	Santos	Vila Belmiro	SP				BRA1
+BRA1	BRA	São Paulo	São Paulo	MorumBIS	SP				BRA1
+BRA1	BRA	Vasco da Gama	Rio de Janeiro	São Januário	RJ				BRA1
+BRA1	BRA	Vitória	Salvador	Barradão	BA				BRA1
+BRA2	BRA	América Mineiro	Belo Horizonte	Arena Independência	MG				BRA2
+BRA2	BRA	Athletic	São João del-Rei	Arena Sicredi	MG				BRA2
+BRA2	BRA	Atlético Goianiense	Goiânia	Antônio Accioly	GO				BRA2
+BRA2	BRA	Avaí	Florianópolis	Ressacada	SC				BRA2
+BRA2	BRA	Botafogo-SP	Ribeirão Preto	Santa Cruz	SP				BRA2
+BRA2	BRA	Ceará	Fortaleza	Castelão	CE				BRA2
+BRA2	BRA	CRB	Maceió	Rei Pelé	AL				BRA2
+BRA2	BRA	Criciúma	Criciúma	Heriberto Hülse	SC				BRA2
+BRA2	BRA	Cuiabá	Cuiabá	Arena Pantanal	MT				BRA2
+BRA2	BRA	Fortaleza	Fortaleza	Castelão	CE				BRA2
+BRA2	BRA	Goiás	Goiânia	Estádio da Serrinha	GO				BRA2
+BRA2	BRA	Juventude	Caxias do Sul	Alfredo Jaconi	RS				BRA2
+BRA2	BRA	Londrina	Londrina	Estádio do Café	PR				BRA2
+BRA2	BRA	Náutico	Recife	Aflitos	PE				BRA2
+BRA2	BRA	Novorizontino	Novo Horizonte	Doutor Jorge Ismael de Biasi	SP				BRA2
+BRA2	BRA	Operário Ferroviário	Ponta Grossa	Germano Krüger	PR				BRA2
+BRA2	BRA	Ponte Preta	Campinas	Moisés Lucarelli	SP				BRA2
+BRA2	BRA	São Bernardo	São Bernardo do Campo	1º de Maio	SP				BRA2
+BRA2	BRA	Sport	Recife	Ilha do Retiro	PE				BRA2
+BRA2	BRA	Vila Nova	Goiânia	Onésio Brasileiro Alvarenga	GO				BRA2
+BRA3	BRA	Amazonas	Manaus	Municipal Carlos Zamith	AM				BRA3
+BRA3	BRA	Anápolis	Anápolis	Jonas Duarte	GO				BRA3
+BRA3	BRA	Barra	Itajaí	Arena Barra FC	SC				BRA3
+BRA3	BRA	Botafogo-PB	João Pessoa	Almeidão	PB				BRA3
+BRA3	BRA	Brusque	Brusque	Augusto Bauer	SC				BRA3
+BRA3	BRA	Caxias	Caxias do Sul	Centenário	RS				BRA3
+BRA3	BRA	Confiança	Aracaju	Batistão	SE				BRA3
+BRA3	BRA	Ferroviária	Araraquara	Fonte Luminosa	SP				BRA3
+BRA3	BRA	Figueirense	Florianópolis	Orlando Scarpelli	SC				BRA3
+BRA3	BRA	Floresta	Fortaleza	Presidente Vargas	CE				BRA3
+BRA3	BRA	Guarani	Campinas	Brinco de Ouro	SP				BRA3
+BRA3	BRA	Inter de Limeira	Limeira	Major José Levy Sobrinho	SP				BRA3
+BRA3	BRA	Itabaiana	Itabaiana	Etelvino Mendonça	SE				BRA3
+BRA3	BRA	Ituano	Itu	Novelli Júnior	SP				BRA3
+BRA3	BRA	Maranhão	São Luís	Castelão	MA				BRA3
+BRA3	BRA	Maringá	Maringá	Willie Davids	PR				BRA3
+BRA3	BRA	Paysandu	Belém	Curuzu	PA				BRA3
+BRA3	BRA	Santa Cruz	Recife	Arruda	PE				BRA3
+BRA3	BRA	Volta Redonda	Volta Redonda	Raulino de Oliveira	RJ				BRA3
+BRA3	BRA	Ypiranga	Erechim	Colosso da Lagoa	RS				BRA3
+BRA4	BRA	Independência	Rio Branco		AC		A2	2025 Campeonato Acreano champions	BRA4
+BRA4	BRA	Galvez	Rio Branco		AC		A2	2025 Campeonato Acreano runners-up	BRA4
+BRA4	BRA	Humaitá	Porto Acre		AC		A2	80th place in the CBF club ranking	BRA4
+BRA4	BRA	CSA	Maceió		AL		A10	2025 Série C 17th place	BRA4
+BRA4	BRA	ASA	Arapiraca		AL		A10	2025 Campeonato Alagoano runners-up	BRA4
+BRA4	BRA	CSE	Palmeira dos Índios		AL		A10	2025 Copa Alagoas champions	BRA4
+BRA4	BRA	Trem	Macapá		AP		A5	2025 Campeonato Amapaense champions	BRA4
+BRA4	BRA	Oratório	Macapá		AP		A5	2025 Campeonato Amapaense runners-up	BRA4
+BRA4	BRA	Nacional	Manaus		AM		A1	2025 Campeonato Amazonense runners-up	BRA4
+BRA4	BRA	Manaus	Manaus		AM		A1	2025 Campeonato Amazonense 3rd place	BRA4
+BRA4	BRA	Manauara	Manaus		AM		A1	2025 Série D 13th place	BRA4
+BRA4	BRA	Jacuipense	Riachão do Jacuípe		BA		A10	2025 Campeonato Baiano 3rd place	BRA4
+BRA4	BRA	Atlético de Alagoinhas	Alagoinhas		BA		A10	2025 Campeonato Baiano 4th place	BRA4
+BRA4	BRA	Porto	Porto Seguro		BA		A12	2025 Campeonato Baiano 5th place	BRA4
+BRA4	BRA	Juazeirense	Juazeiro		BA		A10	2025 Série D 24th place	BRA4
+BRA4	BRA	Maracanã	Maracanaú		CE		A6	2025 Campeonato Cearense 3rd place	BRA4
+BRA4	BRA	Ferroviário	Fortaleza		CE		A7	2025 Campeonato Cearense 4th place	BRA4
+BRA4	BRA	Tirol	Fortaleza		CE		A7	2025 Campeonato Cearense 5th place	BRA4
+BRA4	BRA	Atlético Cearense	Fortaleza		CE		A7	101st place in the CBF club ranking	BRA4
+BRA4	BRA	Iguatu	Iguatu		CE		A6	91st place in the CBF club ranking	BRA4
+BRA4	BRA	Rio Branco	Cariacica		ES		A12	2025 Campeonato Capixaba champions	BRA4
+BRA4	BRA	Vitória	Vitória		ES		A12	2025 Copa ES champions	BRA4
+BRA4	BRA	Real Noroeste	Águia Branca		ES		A12	96th place in the CBF club ranking	BRA4
+BRA4	BRA	Gama	Gama		DF		A3	2025 Campeonato Brasiliense champions	BRA4
+BRA4	BRA	Capital	Paranoá		DF		A4	2025 Campeonato Brasiliense runners-up	BRA4
+BRA4	BRA	Ceilândia	Ceilândia		DF		A4	2025 Série D 11th place	BRA4
+BRA4	BRA	Brasiliense	Taguatinga		DF		A3	73rd place in the CBF club ranking	BRA4
+BRA4	BRA	CRAC	Catalão		GO		A11	2025 Campeonato Goiano 5th place	BRA4
+BRA4	BRA	ABECAT	Ouvidor		GO		A11	2025 Campeonato Goiano 6th place	BRA4
+BRA4	BRA	Inhumas	Inhumas		GO		A3	2025 Campeonato Goiano 7th place	BRA4
+BRA4	BRA	Goiatuba	Goiatuba		GO		A4	2025 Série D 8th place	BRA4
+BRA4	BRA	Aparecidense	Aparecida de Goiânia		GO		A3	2025 Série D 9th place	BRA4
+BRA4	BRA	Imperatriz	Imperatriz		MA		A5	2025 Campeonato Maranhense runners-up	BRA4
+BRA4	BRA	IAPE	São Luís		MA		A6	2025 Campeonato Maranhense 3rd place	BRA4
+BRA4	BRA	Sampaio Corrêa	São Luís		MA		A6	2025 Série D 27th place	BRA4
+BRA4	BRA	Moto Club	São Luís		MA		A6	106th place in the CBF club ranking	BRA4
+BRA4	BRA	Primavera	Primavera do Leste		MT		A3	2025 Campeonato Mato-Grossense runners-up	BRA4
+BRA4	BRA	Mixto	Cuiabá		MT		A4	2025 Campeonato Mato-Grossense 3rd place	BRA4
+BRA4	BRA	Luverdense	Lucas do Rio Verde		MT		A3	2025 Série D 21st place	BRA4
+BRA4	BRA	CEOV	Várzea Grande		MT		A4	102nd place in the CBF club ranking	BRA4
+BRA4	BRA	União Rondonópolis	Rondonópolis		MT		A4	92nd place in the CBF club ranking	BRA4
+BRA4	BRA	Operário	Campo Grande		MS		A11	2025 Campeonato Sul-Mato-Grossense champions	BRA4
+BRA4	BRA	Ivinhema	Ivinhema		MS		A11	2025 Campeonato Sul-Mato-Grossense runners-up	BRA4
+BRA4	BRA	Tombense	Tombos		MG		A12	2025 Série C 20th place	BRA4
+BRA4	BRA	Uberlândia	Uberlândia		MG		A11	2025 Campeonato Mineiro 6th place	BRA4
+BRA4	BRA	Betim	Betim		MG		A11	2025 Campeonato Mineiro 7th place	BRA4
+BRA4	BRA	Democrata GV	Governador Valadares		MG		A12	2025 Campeonato Mineiro 8th place	BRA4
+BRA4	BRA	Pouso Alegre	Pouso Alegre		MG		A13	76th place in the CBF club ranking	BRA4
+BRA4	BRA	Tuna Luso	Belém		PA		A5	2025 Campeonato Paraense 3rd place	BRA4
+BRA4	BRA	Águia de Marabá	Marabá		PA		A5	2025 Campeonato Paraense 4th place	BRA4
+BRA4	BRA	Sousa	Sousa		PB		A8	2025 Campeonato Paraibano champions	BRA4
+BRA4	BRA	Serra Branca	Cajazeiras		PB		A9	2025 Campeonato Paraibano 3rd place	BRA4
+BRA4	BRA	Treze	Campina Grande		PB		A9	100th place in the CBF club ranking	BRA4
+BRA4	BRA	Cianorte	Cianorte		PR		A15	2025 Campeonato Paranaense 6th place	BRA4
+BRA4	BRA	Azuriz	Marmeleiro		PR		A16	2025 Campeonato Paranaense 7th place	BRA4
+BRA4	BRA	São Joseense	São José dos Pinhais		PR		A16	2025 Campeonato Paranaense 8th place	BRA4
+BRA4	BRA	FC Cascavel	Cascavel		PR		A15	2025 Série D 30th place	BRA4
+BRA4	BRA	Retrô	Camaragibe		PE		A9	2025 Série C 19th place	BRA4
+BRA4	BRA	Maguary	Bonito		PE		A8	2025 Campeonato Pernambucano 4th place	BRA4
+BRA4	BRA	Decisão	Goiana		PE		A9	2025 Campeonato Pernambucano 6th place	BRA4
+BRA4	BRA	Central	Caruaru		PE		A8	2025 Série D 14th place	BRA4
+BRA4	BRA	Piauí	Teresina		PI		A7	2025 Campeonato Piauiense champions	BRA4
+BRA4	BRA	Fluminense	Teresina		PI		A7	2025 Campeonato Piauiense runners-up	BRA4
+BRA4	BRA	Altos	Altos		PI		A7	2025 Série D 10th place	BRA4
+BRA4	BRA	Parnahyba	Parnaíba		PI		A6	144th place in the CBF club ranking	BRA4
+BRA4	BRA	Sampaio Corrêa-RJ	Saquarema		RJ		A14	2025 Campeonato Carioca 5th place	BRA4
+BRA4	BRA	Madureira	Rio de Janeiro		RJ		A13	2025 Campeonato Carioca 6th place	BRA4
+BRA4	BRA	America	Rio de Janeiro		RJ		A13	2025 Copa Rio runners-up	BRA4
+BRA4	BRA	Maricá	Maricá		RJ		A14	2025 Série D 31st place	BRA4
+BRA4	BRA	Nova Iguaçu	Nova Iguaçu		RJ		A14	66th place in the CBF club ranking	BRA4
+BRA4	BRA	Portuguesa-RJ	Rio de Janeiro		RJ		A13	78th place in the CBF club ranking	BRA4
+BRA4	BRA	ABC	Natal		RN		A8	2025 Série C 18th place	BRA4
+BRA4	BRA	América de Natal	Natal		RN		A8	2025 Campeonato Potiguar champions	BRA4
+BRA4	BRA	Laguna	Tibau do Sul		RN		A8	2025 Campeonato Potiguar 3rd place	BRA4
+BRA4	BRA	São Luiz	Ijuí		RS		A15	2025 Campeonato Gaúcho 6th place	BRA4
+BRA4	BRA	Guarany de Bagé	Bagé		RS		A15	2025 Campeonato Gaúcho 7th place	BRA4
+BRA4	BRA	Brasil de Pelotas	Pelotas		RS		A16	2025 Copa FGF champions	BRA4
+BRA4	BRA	São José	Porto Alegre		RS		A16	2025 Série D 19th place	BRA4
+BRA4	BRA	Porto Velho	Porto Velho		RO		A2	2025 Campeonato Rondoniense champions	BRA4
+BRA4	BRA	Guaporé	Rolim de Moura		RO		A2	2025 Campeonato Rondoniense runners-up	BRA4
+BRA4	BRA	GAS	Boa Vista		RR		A1	2025 Campeonato Roraimense champions	BRA4
+BRA4	BRA	Monte Roraima	Boa Vista		RR		A1	2025 Campeonato Roraimense runners-up	BRA4
+BRA4	BRA	São Raimundo	Boa Vista		RR		A1	88th place in the CBF club ranking	BRA4
+BRA4	BRA	Santa Catarina	Rio do Sul		SC		A15	2025 Campeonato Catarinense 3rd place	BRA4
+BRA4	BRA	Joinville	Joinville		SC		A15	2025 Campeonato Catarinense 4th place	BRA4
+BRA4	BRA	Blumenau	Blumenau		SC		A16	2025 Copa Santa Catarina 3rd place	BRA4
+BRA4	BRA	Marcílio Dias	Itajaí		SC		A16	2025 Série D 28th place	BRA4
+BRA4	BRA	Velo Clube	Rio Claro		SP		A14	2025 Campeonato Paulista 11th place	BRA4
+BRA4	BRA	Portuguesa	São Paulo		SP		A13	2025 Campeonato Paulista 12th place	BRA4
+BRA4	BRA	Noroeste	Bauru		SP		A14	2025 Campeonato Paulista 14th place	BRA4
+BRA4	BRA	XV de Piracicaba	Piracicaba		SP		A14	2025 Copa Paulista champions	BRA4
+BRA4	BRA	Água Santa	Diadema		SP		A13	2025 Série D 25th place	BRA4
+BRA4	BRA	Lagarto	Lagarto		SE		A9	2025 Campeonato Sergipano 3rd place	BRA4
+BRA4	BRA	Sergipe	Aracaju		SE		A9	2025 Copa Governo do Estado de Sergipe runners-up	BRA4
+BRA4	BRA	Araguaína	Araguaína		TO		A2	2025 Campeonato Tocantinense champions	BRA4
+BRA4	BRA	Tocantinópolis	Tocantinópolis		TO		A5	2025 Campeonato Tocantinense runners-up	BRA4
+ARG1	ARG	Aldosivi	Mar del Plata	José María Minella			B		ARG1
+ARG1	ARG	Argentinos Juniors	Buenos Aires	Diego Armando Maradona			B		ARG1
+ARG1	ARG	Atlético Tucumán	Tucumán	Monumental José Fierro			B		ARG1
+ARG1	ARG	Banfield	Banfield	Florencio Sola			B		ARG1
+ARG1	ARG	Barracas Central	Buenos Aires	"Claudio ""Chiqui"" Tapia"			B		ARG1
+ARG1	ARG	Belgrano	Córdoba	Julio César Villagra			B		ARG1
+ARG1	ARG	Boca Juniors	Buenos Aires	La Bombonera			A		ARG1
+ARG1	ARG	Central Córdoba (SdE)	Santiago del Estero	Único Madre de Ciudades			A		ARG1
+ARG1	ARG	Defensa y Justicia	Florencio Varela	"Norberto ""Tito"" Tomaghello"			A		ARG1
+ARG1	ARG	Deportivo Riestra	Buenos Aires	Guillermo Laza			A		ARG1
+ARG1	ARG	Estudiantes (LP)	La Plata	Jorge Luis Hirschi			A		ARG1
+ARG1	ARG	Estudiantes (RC)	Río Cuarto	Ciudad de Río Cuarto Antonio Candini			B		ARG1
+ARG1	ARG	Gimnasia y Esgrima (LP)	La Plata	Juan Carmelo Zerillo			B		ARG1
+ARG1	ARG	Gimnasia y Esgrima (M)	Mendoza	Víctor Legrotaglie			A		ARG1
+ARG1	ARG	Huracán	Buenos Aires	Tomás Adolfo Ducó			B		ARG1
+ARG1	ARG	Independiente	Avellaneda	Libertadores de América - Ricardo Enrique Bochini			A		ARG1
+ARG1	ARG	Independiente Rivadavia	Mendoza	Bautista Gargantini			B		ARG1
+ARG1	ARG	Instituto	Córdoba	Juan Domingo Perón			A		ARG1
+ARG1	ARG	Lanús	Lanús	Ciudad de Lanús - Néstor Díaz Pérez			A		ARG1
+ARG1	ARG	Newell's Old Boys	Rosario	Marcelo Bielsa			A		ARG1
+ARG1	ARG	Platense	Florida Este	Ciudad de Vicente López			A		ARG1
+ARG1	ARG	Racing	Avellaneda	El Cilindro			B		ARG1
+ARG1	ARG	River Plate	Buenos Aires	Monumental			B		ARG1
+ARG1	ARG	Rosario Central	Rosario	Gigante de Arroyito			B		ARG1
+ARG1	ARG	San Lorenzo	Buenos Aires	Pedro Bidegain			A		ARG1
+ARG1	ARG	Sarmiento (J)	Junín	Eva Perón			B		ARG1
+ARG1	ARG	Talleres (C)	Córdoba	Mario Alberto Kempes			A		ARG1
+ARG1	ARG	Tigre	Victoria	José Dellagiovanna			B		ARG1
+ARG1	ARG	Unión	Santa Fe	15 de Abril			A		ARG1
+ARG1	ARG	Vélez Sarsfield	Buenos Aires	José Amalfitani			A		ARG1
+ARG2	ARG	Acassuso	Boulogne Sur Mer	La Quema			A		ARG2
+ARG2	ARG	Agropecuario Argentino	Carlos Casares	Ofelia Rosenzuaig			B		ARG2
+ARG2	ARG	All Boys	Buenos Aires	Islas Malvinas			A		ARG2
+ARG2	ARG	Almagro	José Ingenieros	Tres de Febrero			B		ARG2
+ARG2	ARG	Almirante Brown	Isidro Casanova	Fragata Presidente Sarmiento			A		ARG2
+ARG2	ARG	Atlanta	Buenos Aires	Don León Kolbowski			B		ARG2
+ARG2	ARG	Atlético de Rafaela	Rafaela	Nuevo Monumental			B		ARG2
+ARG2	ARG	Central Norte	Salta	Padre Ernesto Martearena			A		ARG2
+ARG2	ARG	Chacarita Juniors	Villa Maipú	Chacarita Juniors			B		ARG2
+ARG2	ARG	Chaco For Ever	Resistencia	Juan Alberto García			A		ARG2
+ARG2	ARG	Ciudad de Bolívar	San Carlos de Bolívar	Municipal Eva Perón			A		ARG2
+ARG2	ARG	Colegiales	Florida Oeste	Libertarios Unidos			B		ARG2
+ARG2	ARG	Colón	Santa Fe	Brigadier Estanislao López			A		ARG2
+ARG2	ARG	Defensores de Belgrano	Buenos Aires	Juan Pasquale			A		ARG2
+ARG2	ARG	Deportivo Madryn	Puerto Madryn	Abel Sastre			A		ARG2
+ARG2	ARG	Deportivo Maipú	Maipú	Omar Higinio Sperdutti			B		ARG2
+ARG2	ARG	Deportivo Morón	Morón	Nuevo Francisco Urbano			A		ARG2
+ARG2	ARG	Estudiantes	Caseros	Ciudad de Caseros			A		ARG2
+ARG2	ARG	Ferrocarril Midland	Libertad	Ciudad de Libertad			B		ARG2
+ARG2	ARG	Ferro Carril Oeste	Buenos Aires	Ricardo Etcheverri			A		ARG2
+ARG2	ARG	Gimnasia y Esgrima	Jujuy	23 de Agosto			B		ARG2
+ARG2	ARG	Gimnasia y Tiro	Salta	Gigante del Norte			B		ARG2
+ARG2	ARG	Godoy Cruz	Godoy Cruz	Feliciano Gambarte			A		ARG2
+ARG2	ARG	Güemes	Santiago del Estero	Arturo Miranda			B		ARG2
+ARG2	ARG	Los Andes	Lomas de Zamora	Eduardo Gallardón			A		ARG2
+ARG2	ARG	Mitre	Santiago del Estero	José y Antonio Castiglione			A		ARG2
+ARG2	ARG	Nueva Chicago	Buenos Aires	Nueva Chicago			B		ARG2
+ARG2	ARG	Patronato	Paraná	Presbítero Bartolomé Grella			B		ARG2
+ARG2	ARG	Quilmes	Quilmes	Centenario			B		ARG2
+ARG2	ARG	Racing	Córdoba	Miguel Sancho			A		ARG2
+ARG2	ARG	San Martín (SJ)	San Juan	Ingeniero Hilario Sánchez			B		ARG2
+ARG2	ARG	San Martín (T)	Tucumán	La Ciudadela			B		ARG2
+ARG2	ARG	San Miguel	Los Polvorines	Malvinas Argentinas			A		ARG2
+ARG2	ARG	San Telmo	Dock Sud	Osvaldo Baletto			A		ARG2
+ARG2	ARG	Temperley	Temperley	Alfredo Beranger			B		ARG2
+ARG2	ARG	Tristán Suárez	Tristán Suárez	20 de Octubre			B		ARG2
+ARG3m	ARG	Argentino de Merlo	Merlo	Juan Carlos Brieva					ARG3m
+ARG3m	ARG	Argentino de Quilmes	Quilmes	Argentino de Quilmes					ARG3m
+ARG3m	ARG	Arsenal	Sarandí	Julio Humberto Grondona					ARG3m
+ARG3m	ARG	Brown	Adrogué	Lorenzo Arandilla					ARG3m
+ARG3m	ARG	Comunicaciones	Buenos Aires	Alfredo Ramos					ARG3m
+ARG3m	ARG	Defensores Unidos	Zárate	Mario Losinno					ARG3m
+ARG3m	ARG	Deportivo Armenio	Ingeniero Maschwitz	Armenia					ARG3m
+ARG3m	ARG	Deportivo Camioneros	9 de Abril	Hugo Moyano					ARG3m
+ARG3m	ARG	Deportivo Laferrere	Laferrere	Ciudad de Laferrere					ARG3m
+ARG3m	ARG	Deportivo Merlo	Parque San Martín	José Manuel Moreno					ARG3m
+ARG3m	ARG	Dock Sud	Dock Sud	De los Inmigrantes					ARG3m
+ARG3m	ARG	Excursionistas	Buenos Aires	Excursionistas					ARG3m
+ARG3m	ARG	Flandria	Jáuregui	Carlos V					ARG3m
+ARG3m	ARG	Ituzaingó	Ituzaingó	Carlos Sacaan					ARG3m
+ARG3m	ARG	Liniers	San Justo	Juan Antonio Arias					ARG3m
+ARG3m	ARG	Real Pilar	Pilar	Carlos Barraza					ARG3m
+ARG3m	ARG	San Martín	Burzaco	Francisco Boga					ARG3m
+ARG3m	ARG	Sportivo Italiano	Ciudad Evita	República de Italia					ARG3m
+ARG3m	ARG	Talleres	Remedios de Escalada	Pablo Comelli					ARG3m
+ARG3m	ARG	UAI Urquiza	Villa Lynch	Monumental de Villa Lynch					ARG3m
+ARG3m	ARG	Villa Dálmine	Campana	El Coliseo de Mitre y Puccini					ARG3m
+ARG3m	ARG	Villa San Carlos	Berisso	Genacio Sálice					ARG3m
+ARG3f	ARG	9 de Julio	Rafaela	Germán Solterman			1		ARG3f
+ARG3f	ARG	Atlético Escobar	Ingeniero Maschwitz	Armenia			1		ARG3f
+ARG3f	ARG	Defensores de Belgrano	Villa Ramallo	Salomón Boeseldín			1		ARG3f
+ARG3f	ARG	Douglas Haig	Pergamino	Miguel Morales			1		ARG3f
+ARG3f	ARG	El Linqueño	Lincoln	Leonardo Costa			1		ARG3f
+ARG3f	ARG	Gimnasia y Esgrima	Chivilcoy	José María Paz			1		ARG3f
+ARG3f	ARG	Gimnasia y Esgrima	Concepción del Uruguay	Manuel y Ramón Núñez			1		ARG3f
+ARG3f	ARG	Independiente	Chivilcoy	Raúl Orlando Lungarzo			1		ARG3f
+ARG3f	ARG	Sportivo Las Parejas	Las Parejas	4 de Septiembre			1		ARG3f
+ARG3f	ARG	Sportivo Belgrano	San Francisco	Juan Pablo Francia			1		ARG3f
+ARG3f	ARG	Bartolomé Mitre	Posadas	Ernesto Cucchiaroni			2		ARG3f
+ARG3f	ARG	Boca Unidos	Corrientes	Leoncio Benítez			2		ARG3f
+ARG3f	ARG	Defensores de Vilelas	Puerto Vilelas	Pedro Álvarez			2		ARG3f
+ARG3f	ARG	Juventud Antoniana	Salta	Fray Honorato Pistoia			2		ARG3f
+ARG3f	ARG	San Martín	Formosa	17 de Octubre			2		ARG3f
+ARG3f	ARG	Sarmiento	La Banda	Ciudad de La Banda			2		ARG3f
+ARG3f	ARG	Sarmiento	Resistencia	Centenario			2		ARG3f
+ARG3f	ARG	Sol de América	Formosa	Sol de América			2		ARG3f
+ARG3f	ARG	Tucumán Central	San Miguel de Tucumán	Tucumán Central			2		ARG3f
+ARG3f	ARG	Argentino	Monte Maíz	Modesto Marrone			3		ARG3f
+ARG3f	ARG	Atenas	Río Cuarto	9 de Julio			3		ARG3f
+ARG3f	ARG	Cipolletti	Cipolletti	La Visera de Cemento			3		ARG3f
+ARG3f	ARG	Costa Brava	General Pico	Nuevo Pacaembú			3		ARG3f
+ARG3f	ARG	Deportivo Rincón	Rincón de los Sauces	Elías Moisés Gómez			3		ARG3f
+ARG3f	ARG	FADEP	Russell	Predio Social y Deportivo FADEP			3		ARG3f
+ARG3f	ARG	Huracán Las Heras	Las Heras	General San Martín			3		ARG3f
+ARG3f	ARG	Juventud Unida Universitario	San Luis	Mario Sebastián Diez			3		ARG3f
+ARG3f	ARG	San Martín	San Martín	Libertador General San Martín			3		ARG3f
+ARG3f	ARG	Alvarado	Mar del Plata	José María Minella			4		ARG3f
+ARG3f	ARG	Círculo Deportivo	Comandante Otamendi	Guillermo Trama			4		ARG3f
+ARG3f	ARG	Germinal	Rawson	El Fortín			4		ARG3f
+ARG3f	ARG	Guillermo Brown	Puerto Madryn	Raúl Conti			4		ARG3f
+ARG3f	ARG	Kimberley	Mar del Plata	José Alberto Valle			4		ARG3f
+ARG3f	ARG	Olimpo	Bahía Blanca	Roberto Natalio Carminatti			4		ARG3f
+ARG3f	ARG	Ramón Santamarina	Tandil	Municipal General San Martín			4		ARG3f
+ARG3f	ARG	Sol de Mayo	Viedma	Sol de Mayo			4		ARG3f
+ARG3f	ARG	Villa Mitre	Bahía Blanca	El Fortín			4		ARG3f
+ARG4m	ARG	Argentino	Rosario	José Martín Olaeta			A		ARG4m
+ARG4m	ARG	Atlas	General Rodríguez	Ricardo Puga			B		ARG4m
+ARG4m	ARG	Berazategui	Berazategui	Norman Lee			A		ARG4m
+ARG4m	ARG	Cañuelas	Cañuelas	Jorge Arin			B		ARG4m
+ARG4m	ARG	Central Ballester	José León Suárez	Predio Cacique			B		ARG4m
+ARG4m	ARG	Central Córdoba	Rosario	Gabino Sosa			B		ARG4m
+ARG4m	ARG	Centro Español	Villa Sarmiento	Carlos Sacaan			A		ARG4m
+ARG4m	ARG	Claypole	Claypole	Rodolfo Capocasa			B		ARG4m
+ARG4m	ARG	Defensores de Cambaceres	Ensenada	12 de Octubre			A		ARG4m
+ARG4m	ARG	Deportivo Español	Buenos Aires	Nueva España			B		ARG4m
+ARG4m	ARG	Deportivo Paraguayo	Gonzalez Catán	Deportivo Paraguayo			A		ARG4m
+ARG4m	ARG	El Porvenir	Gerli	Gildo Francisco Ghersinich			B		ARG4m
+ARG4m	ARG	Estrella del Sur	Alejandro Korn	Ciudad de San Vicente			A		ARG4m
+ARG4m	ARG	Fénix	Buenos Aires				B		ARG4m
+ARG4m	ARG	General Lamadrid	Villa Devoto	Enrique Sexto			B		ARG4m
+ARG4m	ARG	Justo José de Urquiza	Loma Hermosa	Ramón Roque Martín			A		ARG4m
+ARG4m	ARG	Juventud Unida	San Miguel	Ciudad de San Miguel			A		ARG4m
+ARG4m	ARG	Leandro N. Alem	General Rodríguez	Leandro N. Alem			A		ARG4m
+ARG4m	ARG	Leones de Rosario	Alvear				B		ARG4m
+ARG4m	ARG	Lugano	Tapiales	José María Moraños			A		ARG4m
+ARG4m	ARG	Luján	Luján	1.º de Abril			B		ARG4m
+ARG4m	ARG	Mercedes	Mercedes	Liga Mercedina			A		ARG4m
+ARG4m	ARG	Muñiz	Muñiz	Ciudad de San Miguel			B		ARG4m
+ARG4m	ARG	Puerto Nuevo	Campana	Rubén Carlos Vallejos			A		ARG4m
+ARG4m	ARG	Sacachispas	Villa Soldati	Beto Larrosa			A		ARG4m
+ARG4m	ARG	Sportivo Barracas	Barracas	Tres de Febrero			B		ARG4m
+ARG4m	ARG	Victoriano Arenas	Valentín Alsina	Saturnino Moure			A		ARG4m
+ARG4m	ARG	Yupanqui	Ciudad Evita	Ciudad Evita			B		ARG4m
+COL1	COL	Águilas Doradas	Medellín	Cincuentenario					COL1
+COL1	COL	Alianza	Valledupar	Armando Maestre Pavajeau					COL1
+COL1	COL	América de Cali	Cali	Pascual Guerrero					COL1
+COL1	COL	Atlético Bucaramanga	Bucaramanga	Américo Montanini					COL1
+COL1	COL	Atlético Nacional	Medellín	Atanasio Girardot					COL1
+COL1	COL	Boyacá Chicó	Tunja	La Independencia					COL1
+COL1	COL	Cúcuta Deportivo	Cúcuta	General Santander					COL1
+COL1	COL	Deportes Tolima	Ibagué	Manuel Murillo Toro					COL1
+COL1	COL	Deportivo Cali	Palmira	Deportivo Cali					COL1
+COL1	COL	Deportivo Pasto	Pasto	Departamental Libertad					COL1
+COL1	COL	Deportivo Pereira	Pereira	Hernán Ramírez Villegas					COL1
+COL1	COL	Fortaleza	Bogotá	Metropolitano de Techo					COL1
+COL1	COL	Independiente Medellín	Medellín	Atanasio Girardot					COL1
+COL1	COL	Internacional de Bogotá	Bogotá	Metropolitano de Techo					COL1
+COL1	COL	Jaguares	Montería	Jaraguay					COL1
+COL1	COL	Junior	Barranquilla	Metropolitano Roberto Meléndez					COL1
+COL1	COL	Llaneros	Villavicencio	Bello Horizonte – Rey Pelé					COL1
+COL1	COL	Millonarios	Bogotá	Nemesio Camacho El Campín					COL1
+COL1	COL	Once Caldas	Manizales	Palogrande					COL1
+COL1	COL	Santa Fe	Bogotá	Nemesio Camacho El Campín					COL1
+COL2	COL	Inter de Palmira	Palmira	Francisco Rivera Escobar					COL2
+COL2	COL	Unión Magdalena	Santa Marta	Sierra Nevada					COL2
+COL2	COL	Deportes Quindío	Armenia	Centenario de Armenia					COL2
+COL2	COL	Envigado F. C.	Envigado	Polideportivo Sur					COL2
+COL2	COL	Real Cartagena	Cartagena	Olímpico Jaime Morón León					COL2
+COL2	COL	Bogotá F. C.	Bogotá	Metropolitano de Techo					COL2
+COL2	COL	Barranquilla F. C.	Barranquilla	Municipal Romelio Martínez					COL2
+COL2	COL	Tigres F. C.	Bogotá	Metropolitano de Techo					COL2
+COL2	COL	Independiente Yumbo	Yumbo	Municipal Raúl Miranda					COL2
+COL2	COL	Orsomarso	Barrancabermeja	Daniel Villa Zapata					COL2
+COL2	COL	Patriotas	Tunja	La Independencia					COL2
+COL2	COL	Boca Juniors de Cali	Cali	Olímpico Pascual Guerrero					COL2
+COL2	COL	Real Cundinamarca	Mosquera	Municipal de Mosquera					COL2
+COL2	COL	Itagüí Leones	Itagüí	Metropolitano Ciudad de Itagüí					COL2
+COL2	COL	Atlético F. C.	Cali	Olímpico Pascual Guerrero					COL2
+COL2	COL	Real Santander	Piedecuesta	Villa Concha					COL2
+COL3	COL	Total Soccer					Zona Centro Grupo 1		COL3
+COL3	COL	"Envigado F. C. ""B"""					Zona Centro Grupo 1		COL3
+COL3	COL	Alianza Platanera					Zona Centro Grupo 1		COL3
+COL3	COL	Segovia F. C.					Zona Centro Grupo 1		COL3
+COL3	COL	Barcelona Real Caribe					Zona Centro Grupo 1		COL3
+COL3	COL	Deportivo Rionegro					Zona Centro Grupo 1		COL3
+COL3	COL	Futurama F. C.					Zona Centro Grupo 1		COL3
+COL3	COL	Colo Colo					Zona Centro Grupo 1		COL3
+COL3	COL	Soccer Law					Zona Centro Grupo 2		COL3
+COL3	COL	Medellín City					Zona Centro Grupo 2		COL3
+COL3	COL	Atlético Urabaense					Zona Centro Grupo 2		COL3
+COL3	COL	Praxis					Zona Centro Grupo 2		COL3
+COL3	COL	Embajadores F. C.					Zona Centro Grupo 2		COL3
+COL3	COL	C. D. Habilidosos					Zona Centro Grupo 2		COL3
+COL3	COL	C. D. El Carmen de Viboral					Zona Centro Grupo 2		COL3
+COL3	COL	Politécnico Jaime Isaza Cadavid					Zona Centro Grupo 2		COL3
+COL3	COL	Atlético San Juan					Zona Centro Grupo 3		COL3
+COL3	COL	Nueva Generación Tadó					Zona Centro Grupo 3		COL3
+COL3	COL	Unión Chocó					Zona Centro Grupo 3		COL3
+COL3	COL	Atrato River					Zona Centro Grupo 3		COL3
+COL3	COL	Linaje					Zona Centro Grupo 3		COL3
+COL3	COL	Corporación Integral Paz Por Cértegui					Zona Centro Grupo 3		COL3
+COL3	COL	Oro y Platino					Zona Centro Grupo 3	expelled	COL3
+COL3	COL	Los Paye					Zona Centro Grupo 3	withdrawn	COL3
+COL3	COL	C. D. Real Sport					Zona Centro Grupo 4		COL3
+COL3	COL	La Cantera					Zona Centro Grupo 4		COL3
+COL3	COL	"Deportivo Pereira ""B"""					Zona Centro Grupo 4		COL3
+COL3	COL	Academia Manizales					Zona Centro Grupo 4		COL3
+COL3	COL	Casitas F. C.					Zona Centro Grupo 4		COL3
+COL3	COL	Atlético Cafetero					Zona Centro Grupo 4		COL3
+COL3	COL	Soccer Quality					Zona Centro Grupo 4		COL3
+COL3	COL	Tigres del Quindío					Zona Centro Grupo 5		COL3
+COL3	COL	Acción Cívica					Zona Centro Grupo 5		COL3
+COL3	COL	Academia Harlen Santiago					Zona Centro Grupo 5		COL3
+COL3	COL	Academia F. C.					Zona Centro Grupo 5		COL3
+COL3	COL	Fair Play Colombia					Zona Centro Grupo 5		COL3
+COL3	COL	Club Deportivo Gama					Zona Centro Grupo 5	withdrawn	COL3
+COL3	COL	Locos por el Fútbol					Zona Centro Grupo 6		COL3
+COL3	COL	Once Cauca					Zona Centro Grupo 6		COL3
+COL3	COL	Atlético Cauca					Zona Centro Grupo 6		COL3
+COL3	COL	Tigres Timbío					Zona Centro Grupo 6		COL3
+COL3	COL	Cauca F. C.					Zona Centro Grupo 6	withdrawn	COL3
+COL3	COL	Sport Cauca					Zona Centro Grupo 6		COL3
+COL3	COL	Depor Cauca					Zona Centro Grupo 6	withdrawn	COL3
+COL3	COL	Independiente Popayán					Zona Centro Grupo 6	withdrawn	COL3
+COL3	COL	Allianz Palmira					Zona Centro Grupo 7		COL3
+COL3	COL	Fútbol Paz					Zona Centro Grupo 7		COL3
+COL3	COL	Magia F. C.					Zona Centro Grupo 7		COL3
+COL3	COL	Oros del Pacífico					Zona Centro Grupo 7		COL3
+COL3	COL	Talentos GV					Zona Centro Grupo 7		COL3
+COL3	COL	Semillas Tuluá					Zona Centro Grupo 7		COL3
+COL3	COL	Racing Guacarí					Zona Centro Grupo 7		COL3
+COL3	COL	Aston Villa					Zona Centro Grupo 7		COL3
+COL3	COL	Norte del Valle					Zona Centro Grupo 7	withdrawn	COL3
+COL3	COL	"Inter de Palmira ""B"""					Zona Centro Grupo 8		COL3
+COL3	COL	Yumbo F. C.					Zona Centro Grupo 8		COL3
+COL3	COL	Evolución Deportiva					Zona Centro Grupo 8		COL3
+COL3	COL	Sultana F. C.					Zona Centro Grupo 8		COL3
+COL3	COL	Internacional F. C.					Zona Centro Grupo 8		COL3
+COL3	COL	Candelaria F. C.					Zona Centro Grupo 8		COL3
+COL3	COL	Atlético Puerto Tejada					Zona Centro Grupo 8		COL3
+COL3	COL	Estrellas Del Sur					Zona Centro Grupo 8		COL3
+COL3	COL	Union Pacifico Sur					Zona Centro Grupo 9		COL3
+COL3	COL	Estudiantes F. C.					Zona Centro Grupo 9		COL3
+COL3	COL	Atletico Tumaco					Zona Centro Grupo 9		COL3
+COL3	COL	Wil Nariño					Zona Centro Grupo 9		COL3
+COL3	COL	Deportivo Guaitarilla					Zona Centro Grupo 9		COL3
+COL3	COL	Leones de Nariño					Zona Centro Grupo 9	withdrawn	COL3
+COL3	COL	Deportivo La Sabana					Zona Centro Grupo 9	withdrawn	COL3
+COL3	COL	Academia F. C.					Zona Centro Grupo 9		COL3
+COL3	COL	Túquerres F. C.					Zona Centro Grupo 9	withdrawn	COL3
+COL3	COL	Boca Juniors Nariño					Zona Centro Grupo 9		COL3
+COL3	COL	Amenaza Verde					Zona Centro Grupo 9	expelled	COL3
+COL3	COL	Kanto League					Zona Centro Grupo 10		COL3
+COL3	COL	Tigres F. C.					Zona Centro Grupo 10	endorsed_entry	COL3
+COL3	COL	Professional F. C.					Zona Centro Grupo 10		COL3
+COL3	COL	Juventus Academy					Zona Centro Grupo 10		COL3
+COL3	COL	Depor Distrito Capital					Zona Centro Grupo 10		COL3
+COL3	COL	Federal F. C.					Zona Centro Grupo 10		COL3
+COL3	COL	Cardenales Gold					Zona Centro Grupo 10		COL3
+COL3	COL	City Club United					Zona Centro Grupo 10		COL3
+COL3	COL	La Masía					Zona Centro Grupo 10		COL3
+COL3	COL	Asociación Cristiana Deportiva					Zona Centro Grupo 10		COL3
+COL3	COL	Maracaneiros					Zona Centro Grupo 11		COL3
+COL3	COL	Dilex					Zona Centro Grupo 11		COL3
+COL3	COL	Distrito Élite					Zona Centro Grupo 11		COL3
+COL3	COL	Cóndor F. C.					Zona Centro Grupo 11		COL3
+COL3	COL	B&O Los Embajadores					Zona Centro Grupo 11		COL3
+COL3	COL	Inter de Bogotá					Zona Centro Grupo 11		COL3
+COL3	COL	Alianza F. C.					Zona Centro Grupo 11		COL3
+COL3	COL	"Real Cundinamarca ""B"""					Zona Centro Grupo 11		COL3
+COL3	COL	Estrella Roja					Zona Centro Grupo 11		COL3
+COL3	COL	Comando Galáctico					Zona Centro Grupo 11		COL3
+COL3	COL	Fair Play					Zona Centro Grupo 12		COL3
+COL3	COL	Civil United					Zona Centro Grupo 12		COL3
+COL3	COL	Lyon F. C.					Zona Centro Grupo 12		COL3
+COL3	COL	FL Clan F. C.					Zona Centro Grupo 12		COL3
+COL3	COL	Belhorizon F. C.					Zona Centro Grupo 12		COL3
+COL3	COL	Academia Francesa					Zona Centro Grupo 12		COL3
+COL3	COL	Verona F. C.					Zona Centro Grupo 12	withdrawn	COL3
+COL3	COL	Bogotá City					Zona Centro Grupo 12		COL3
+COL3	COL	Compartir Bogotá					Zona Centro Grupo 12		COL3
+COL3	COL	Atlético Salitre					Zona Centro Grupo 12		COL3
+COL3	COL	Alianza Nacional					Zona Centro Grupo 13		COL3
+COL3	COL	C. D. Santoto					Zona Centro Grupo 13		COL3
+COL3	COL	"Patriotas ""B"""					Zona Centro Grupo 13		COL3
+COL3	COL	Lanceros F. C.					Zona Centro Grupo 13		COL3
+COL3	COL	Real Juventud					Zona Centro Grupo 13		COL3
+COL3	COL	Goleiros Boyacá					Zona Centro Grupo 13		COL3
+COL3	COL	Caciques Boyacá F. C.					Zona Centro Grupo 13		COL3
+COL3	COL	La Once F. C.					Zona Centro Grupo 13		COL3
+COL3	COL	Academia Blanco y Negro					Zona Centro Grupo 14		COL3
+COL3	COL	Universidad de Cundinamarca					Zona Centro Grupo 14		COL3
+COL3	COL	Atlético Flamengo					Zona Centro Grupo 14		COL3
+COL3	COL	Boca Juniors Tabio					Zona Centro Grupo 14		COL3
+COL3	COL	Sabana Norte					Zona Centro Grupo 14	expelled	COL3
+COL3	COL	Águilas F. C.					Zona Centro Grupo 14		COL3
+COL3	COL	La Juventus NBA					Zona Centro Grupo 14	withdrawn	COL3
+COL3	COL	Academia Dorada F. C.					Zona Centro Grupo 14		COL3
+COL3	COL	Super Mundial F. C.					Zona Centro Grupo 14	withdrawn	COL3
+COL3	COL	Cantera Ilusión Soacha					Zona Centro Grupo 14	expelled	COL3
+COL3	COL	Bicentenario F. C.					Zona Centro Grupo 15		COL3
+COL3	COL	Unitrópico F. C.					Zona Centro Grupo 15		COL3
+COL3	COL	Real Abogados					Zona Centro Grupo 15		COL3
+COL3	COL	Atletico Real Paz					Zona Centro Grupo 15		COL3
+COL3	COL	ACES Internacional					Zona Centro Grupo 15		COL3
+COL3	COL	Alzate’s Premier					Zona Centro Grupo 15		COL3
+COL3	COL	Alianza Llanos					Zona Centro Grupo 15		COL3
+COL3	COL	Sporting Caquetá					Zona Centro Grupo 16		COL3
+COL3	COL	Fiorentina F. C.					Zona Centro Grupo 16		COL3
+COL3	COL	Aston Huila					Zona Centro Grupo 16		COL3
+COL3	COL	Talento Real					Zona Centro Grupo 16		COL3
+COL3	COL	Talentos Neiva					Zona Centro Grupo 16		COL3
+COL3	COL	Pitalito F. C. - Ney Sport					Zona Centro Grupo 16		COL3
+COL3	COL	Villa de las Palmas					Zona Centro Grupo 16		COL3
+COL3	COL	Club Garzagol					Zona Centro Grupo 16	withdrawn	COL3
+COL3	COL	Deportivo Neiva					Zona Centro Grupo 16		COL3
+COL3	COL	Alianza Tolima					Zona Centro Grupo 16	withdrawn	COL3
+COL3	COL	Real Honda					Zona Centro Grupo 16	withdrawn	COL3
+COL3	COL	Uniautonóma F. C.					Zona Caribe Grupo 17		COL3
+COL3	COL	Real Sabanalarga					Zona Caribe Grupo 17		COL3
+COL3	COL	Vecinos F. C.					Zona Caribe Grupo 17		COL3
+COL3	COL	Caribe Sport					Zona Caribe Grupo 17		COL3
+COL3	COL	Risaralda					Zona Caribe Grupo 17		COL3
+COL3	COL	Santa Lucía F. C.					Zona Caribe Grupo 18		COL3
+COL3	COL	Mengao Baranoa F. C.					Zona Caribe Grupo 18		COL3
+COL3	COL	Deportivo Suan					Zona Caribe Grupo 18		COL3
+COL3	COL	Central Campo de la Cruz					Zona Caribe Grupo 18		COL3
+COL3	COL	Baranoa Sport					Zona Caribe Grupo 18		COL3
+COL3	COL	Alianza Caribe F. C.					Zona Caribe Grupo 18		COL3
+COL3	COL	Balón Pie Positivo					Zona Caribe Grupo 19		COL3
+COL3	COL	Atletico Juan Martin					Zona Caribe Grupo 19		COL3
+COL3	COL	Guerrero M. V. F. C.					Zona Caribe Grupo 19		COL3
+COL3	COL	Juventud 2000					Zona Caribe Grupo 19		COL3
+COL3	COL	Academia Cartagenera					Zona Caribe Grupo 19		COL3
+COL3	COL	Fantasia Cartagena					Zona Caribe Grupo 19		COL3
+COL3	COL	Equipo Azul					Zona Caribe Grupo 20		COL3
+COL3	COL	Atletico Curumaní					Zona Caribe Grupo 20		COL3
+COL3	COL	Real Bosconia					Zona Caribe Grupo 20		COL3
+COL3	COL	Atlético FM					Zona Caribe Grupo 20		COL3
+COL3	COL	Codazzi F. C.					Zona Caribe Grupo 20		COL3
+COL3	COL	Javier Araujo J10					Zona Caribe Grupo 20		COL3
+COL3	COL	Nápoles Becerril					Zona Caribe Grupo 20		COL3
+COL3	COL	Gremio Vallenato					Zona Caribe Grupo 20		COL3
+COL3	COL	Centella Vallenata					Zona Caribe Grupo 20		COL3
+COL3	COL	Oro Negro					Zona Caribe Grupo 21		COL3
+COL3	COL	Deportivo JM					Zona Caribe Grupo 21		COL3
+COL3	COL	Alianza Guajira					Zona Caribe Grupo 21		COL3
+COL3	COL	Flamengo F. C.					Zona Caribe Grupo 21		COL3
+COL3	COL	Maicao Wayaakui					Zona Caribe Grupo 21	expelled	COL3
+COL3	COL	Imagen Dental					Zona Caribe Grupo 21	withdrawn	COL3
+COL3	COL	Atlético Aracataca					Zona Caribe Grupo 22		COL3
+COL3	COL	Deportivo Quique					Zona Caribe Grupo 22		COL3
+COL3	COL	Real Afro Sport					Zona Caribe Grupo 22	expelled	COL3
+COL3	COL	"Unión Magdalena ""B"""					Zona Caribe Grupo 22		COL3
+COL3	COL	Deportivo Santa Marta					Zona Caribe Grupo 22		COL3
+COL3	COL	Deportivo Manzanares					Zona Caribe Grupo 22		COL3
+COL3	COL	Alianza Cataquera					Zona Caribe Grupo 22		COL3
+COL3	COL	Healthy People Quilmes					Zona Caribe Grupo 22		COL3
+COL3	COL	F. C. Bastidas					Zona Caribe Grupo 22		COL3
+COL3	COL	Juventus Santa Marta					Zona Caribe Grupo 22		COL3
+COL3	COL	Rey Pelé					Zona Caribe Grupo 23		COL3
+COL3	COL	C. D. Bahía Caribe					Zona Caribe Grupo 23		COL3
+COL3	COL	Sabaneros F. C.					Zona Caribe Grupo 23		COL3
+COL3	COL	Once Sucre					Zona Caribe Grupo 23		COL3
+COL3	COL	Ciudadela El Cortijo					Zona Caribe Grupo 23		COL3
+COL3	COL	Deportivo Buenavista					Zona Caribe Grupo 23		COL3
+COL3	COL	Nuevo Mocari					Zona Caribe Grupo 23		COL3
+COL3	COL	Flamengo F. C.					Zona Caribe Grupo 23		COL3
+COL3	COL	Atlético Jireh					Zona Caribe Grupo 24		COL3
+COL3	COL	Juventud Magangué					Zona Caribe Grupo 24		COL3
+COL3	COL	San Pedro F. C.					Zona Caribe Grupo 24		COL3
+COL3	COL	Real Mompox					Zona Caribe Grupo 24		COL3
+COL3	COL	Athletic Club Bolívar					Zona Caribe Grupo 24		COL3
+COL3	COL	Sampués F. C.					Zona Caribe Grupo 24		COL3
+COL3	COL	Amigos de Corozal					Zona Caribe Grupo 24	expelled	COL3
+COL3	COL	Ciamen					Zona Santanderes Grupo 25		COL3
+COL3	COL	Internacional Patios					Zona Santanderes Grupo 25		COL3
+COL3	COL	Cúcuta F. C.					Zona Santanderes Grupo 25		COL3
+COL3	COL	Atlético Chapinero					Zona Santanderes Grupo 25		COL3
+COL3	COL	Pamplona F. C.					Zona Santanderes Grupo 25		COL3
+COL3	COL	Flamengo					Zona Santanderes Grupo 25	expelled	COL3
+COL3	COL	Santander del Norte					Zona Santanderes Grupo 25		COL3
+COL3	COL	La Provincia F. C.					Zona Santanderes Grupo 25		COL3
+COL3	COL	Olimpicas Fútbol					Zona Santanderes Grupo 25		COL3
+COL3	COL	C. D. F. Nacional					Zona Santanderes Grupo 25		COL3
+COL3	COL	Florida F. C.					Zona Santanderes Grupo 26		COL3
+COL3	COL	Zarzal F. C.					Zona Santanderes Grupo 26		COL3
+COL3	COL	Real Aguachica					Zona Santanderes Grupo 26		COL3
+COL3	COL	"Atlético Bucaramanga ""B"""					Zona Santanderes Grupo 26		COL3
+COL3	COL	Training Fit Soccer					Zona Santanderes Grupo 26		COL3
+COL3	COL	Deportivo Ferry					Zona Santanderes Grupo 26		COL3
+COL3	COL	Atlético Santander					Zona Santanderes Grupo 26		COL3
+COL3	COL	Atlético San Felipe					Zona Santanderes Grupo 26		COL3
+COL3	COL	C. D. Olympic					Zona Santanderes Grupo 27		COL3
+COL3	COL	"Real Santander ""B"""					Zona Santanderes Grupo 27		COL3
+COL3	COL	Academia Aguachica					Zona Santanderes Grupo 27		COL3
+COL3	COL	Los Delfines					Zona Santanderes Grupo 27		COL3
+COL3	COL	PSD Panteras					Zona Santanderes Grupo 27		COL3
+COL3	COL	Petrus F. C.					Zona Santanderes Grupo 27		COL3
+COL3	COL	C. D. 54:2					Zona Santanderes Grupo 27		COL3
+CHI1	CHI	Audax Italiano	Santiago (La Florida)	Bicentenario de La Florida					CHI1
+CHI1	CHI	Cobresal	El Salvador	El Cobre					CHI1
+CHI1	CHI	Colo-Colo	Santiago (Macul)	Monumental David Arellano					CHI1
+CHI1	CHI	Coquimbo Unido	Coquimbo	Francisco Sánchez Rumoroso					CHI1
+CHI1	CHI	Deportes Concepción	Concepción	Ester Roa Rebolledo					CHI1
+CHI1	CHI	Deportes La Serena	La Serena	La Portada					CHI1
+CHI1	CHI	Deportes Limache	Quillota	Lucio Fariña Fernández					CHI1
+CHI1	CHI	Everton	Viña del Mar	Sausalito					CHI1
+CHI1	CHI	Huachipato	Talcahuano	Huachipato-CAP Acero					CHI1
+CHI1	CHI	Ñublense	Chillán	Nelson Oyarzún Arenas					CHI1
+CHI1	CHI	O'Higgins	Rancagua	El Teniente					CHI1
+CHI1	CHI	Palestino	Santiago (La Cisterna)	Municipal de La Cisterna					CHI1
+CHI1	CHI	Unión La Calera	La Calera	Nicolás Chahuán Nazar					CHI1
+CHI1	CHI	Universidad Católica	Santiago (Las Condes)	Claro Arena					CHI1
+CHI1	CHI	Universidad de Chile	Santiago (Ñuñoa)	Nacional Julio Martínez Prádanos					CHI1
+CHI1	CHI	Universidad de Concepción	Concepción	Ester Roa Rebolledo					CHI1
+CHI2	CHI	Cobreloa	Calama	Zorros del Desierto					CHI2
+CHI2	CHI	Curicó Unido	Curicó	La Granja					CHI2
+CHI2	CHI	Deportes Antofagasta	Antofagasta	Calvo y Bascuñán					CHI2
+CHI2	CHI	Deportes Copiapó	Copiapó	Luis Valenzuela Hermosilla					CHI2
+CHI2	CHI	Deportes Iquique	Iquique	Tierra de Campeones					CHI2
+CHI2	CHI	Deportes Puerto Montt	Puerto Montt	Regional de Chinquihue					CHI2
+CHI2	CHI	Deportes Recoleta	Santiago (Recoleta)	Municipal Leonel Sánchez Lineros					CHI2
+CHI2	CHI	Deportes Santa Cruz	Santa Cruz	Joaquín Muñoz García					CHI2
+CHI2	CHI	Deportes Temuco	Temuco	Municipal Germán Becker					CHI2
+CHI2	CHI	Magallanes	Santiago (San Bernardo)	Municipal Luis Navarro Avilés					CHI2
+CHI2	CHI	Rangers	Talca	Fiscal de Talca					CHI2
+CHI2	CHI	San Luis	Quillota	Municipal Lucio Fariña Fernández					CHI2
+CHI2	CHI	San Marcos de Arica	Arica	Carlos Dittborn					CHI2
+CHI2	CHI	Santiago Wanderers	Valparaíso	Elías Figueroa Brander					CHI2
+CHI2	CHI	Unión Española	Santiago (Independencia)	Santa Laura-Universidad SEK					CHI2
+CHI2	CHI	Unión San Felipe	San Felipe	Municipal de San Felipe					CHI2
+CHI3	CHI	Atlético Colina		Manuel Rojas			Norte		CHI3
+CHI3	CHI	Brujas de Salamanca		Municipal de Salamanca			Norte		CHI3
+CHI3	CHI	Colchagua		Jorge Silva			Sur		CHI3
+CHI3	CHI	Concón National		Atlético Municipal			Norte		CHI3
+CHI3	CHI	Deportes Linares		Tucapel Bustamante			Sur		CHI3
+CHI3	CHI	Deportes Rengo		Guillermo Guzmán			Sur		CHI3
+CHI3	CHI	General Velásquez		Augusto Rodríguez			Sur		CHI3
+CHI3	CHI	Lota Schwager		Federico Schwager			Sur		CHI3
+CHI3	CHI	Provincial Osorno		Rubén Marcos			Sur		CHI3
+CHI3	CHI	Provincial Ovalle		Diaguita			Norte		CHI3
+CHI3	CHI	Real San Joaquín		Guillermo Guzmán			Norte		CHI3
+CHI3	CHI	Santiago City		Municipal de Lo Barnechea			Norte		CHI3
+CHI3	CHI	Santiago Morning		Municipal de La Pintana			Sur		CHI3
+CHI3	CHI	Trasandino		Regional de Los Andes			Norte		CHI3
+URU1	URU	Albion	Montevideo	Luis Franzini					URU1
+URU1	URU	Boston River	Florida	Campeones Olímpicos					URU1
+URU1	URU	Central Español	Montevideo	Parque Palermo					URU1
+URU1	URU	Cerro	Montevideo	Luis Tróccoli					URU1
+URU1	URU	Cerro Largo	Melo	Antonio Ubilla					URU1
+URU1	URU	Danubio	Montevideo	Jardines del Hipódromo					URU1
+URU1	URU	Defensor Sporting	Montevideo	Luis Franzini					URU1
+URU1	URU	Deportivo Maldonado	Maldonado	Domingo Burgueño Miguel					URU1
+URU1	URU	Juventud	Las Piedras	Parque Artigas					URU1
+URU1	URU	Liverpool	Montevideo	Parque Alfredo Víctor Viera					URU1
+URU1	URU	Montevideo City Torque	Montevideo	Charrúa					URU1
+URU1	URU	Montevideo Wanderers	Montevideo	Parque Alfredo Víctor Viera					URU1
+URU1	URU	Nacional	Montevideo	Gran Parque Central					URU1
+URU1	URU	Peñarol	Montevideo	Campeón del Siglo					URU1
+URU1	URU	Progreso	Montevideo	Abraham Paladino					URU1
+URU1	URU	Racing	Montevideo	Osvaldo Roberto					URU1
+URU2	URU	Atenas	San Carlos	Ateniense			A		URU2
+URU2	URU	Cerrito	Montevideo	Parque Maracaná			A		URU2
+URU2	URU	Colón	Montevideo	Parque Palermo			B		URU2
+URU2	URU	Fénix	Montevideo	Parque Capurro			A		URU2
+URU2	URU	Huracán	Montevideo	Parque Palermo			A		URU2
+URU2	URU	La Luz	Montevideo	Parque Palermo			A		URU2
+URU2	URU	Miramar Misiones	Montevideo	Charrúa			B		URU2
+URU2	URU	Oriental	La Paz	Parque Palermo			B		URU2
+URU2	URU	Paysandú	Paysandú	Artigas			B		URU2
+URU2	URU	Plaza Colonia	Colonia del Sacramento	Juan Gaspar Prandi			B		URU2
+URU2	URU	Rentistas	Montevideo	Complejo Rentistas			B		URU2
+URU2	URU	River Plate	Montevideo	Parque Federico Omar Saroldi			B		URU2
+URU2	URU	Tacuarembó	Tacuarembó	Raúl Saturnino Goyenola			A		URU2
+URU2	URU	Uruguay Montevideo	Montevideo	Parque ANCAP			A		URU2
+ECU1	ECU	Aucas	Quito	Cooprogreso Gonzalo Pozo Ripalda					ECU1
+ECU1	ECU	Barcelona	Guayaquil	Monumental Banco Pichincha					ECU1
+ECU1	ECU	Delfín	Manta	Jocay					ECU1
+ECU1	ECU	Deportivo Cuenca	Cuenca	Banco del Austro Alejandro Serrano Aguilar					ECU1
+ECU1	ECU	Emelec	Guayaquil	George Capwell Banco del Austro					ECU1
+ECU1	ECU	Guayaquil City	Guayaquil	Christian Benítez					ECU1
+ECU1	ECU	Independiente del Valle	Quito	Banco Guayaquil					ECU1
+ECU1	ECU	LDU Quito	Quito	Rodrigo Paz Delgado					ECU1
+ECU1	ECU	Leones	Atuntaqui	Olímpico Jaime Terán					ECU1
+ECU1	ECU	Libertad	Loja	Reina del Cisne					ECU1
+ECU1	ECU	Macará	Ambato	Bellavista Universidad Indoamérica					ECU1
+ECU1	ECU	Manta	Manta	Jocay					ECU1
+ECU1	ECU	Mushuc Runa	Ambato	COAC Mushuc Runa					ECU1
+ECU1	ECU	Orense	Machala	Banco de Machala 9 de Mayo					ECU1
+ECU1	ECU	Técnico Universitario	Ambato	Bellavista Universidad Indoamérica					ECU1
+ECU1	ECU	Universidad Católica	Quito	Olímpico Atahualpa					ECU1
+ECU2	ECU	Independiente Juniors	Sangolquí	Chubb Arena					ECU2
+ECU2	ECU	Atlético Rojiblanco	Guayaquil	Christian Benítez Betancourt					ECU2
+ECU2	ECU	9 de Octubre	La Troncal	Municipal de La Troncal					ECU2
+ECU2	ECU	Cuenca Juniors	Cuenca	Alejandro Serrano Aguilar					ECU2
+ECU2	ECU	Vinotinto Ecuador	Quito	AFNA San Carlos					ECU2
+ECU2	ECU	San Antonio	Ibarra	Olímpico de Ibarra					ECU2
+ECU2	ECU	Liga de Portoviejo	Portoviejo	Reales Tamarindos					ECU2
+ECU2	ECU	Cumbayá	Cayambe	Olímpico Guillermo Albornoz					ECU2
+ECU2	ECU	Santo Domingo	Santo Domingo	Etho Vega Baquero					ECU2
+ECU2	ECU	Gualaceo	Gualaceo	Gerardo León Pozo					ECU2
+ECU2	ECU	El Nacional	Quito	Olímpico Atahualpa					ECU2
+ECU2	ECU	22 de Julio	Esmeraldas	Folke Anderson					ECU2
+PAR1	PAR	2 de Mayo	Pedro Juan Caballero	Río Parapití					PAR1
+PAR1	PAR	Cerro Porteño	Asunción	General Pablo Rojas					PAR1
+PAR1	PAR	Guaraní	Asunción	La Arboleda					PAR1
+PAR1	PAR	Libertad	Asunción	La Huerta					PAR1
+PAR1	PAR	Nacional	Asunción	Arsenio Erico					PAR1
+PAR1	PAR	Olimpia	Capiatá	Erico Galeano					PAR1
+PAR1	PAR	Recoleta	Asunción	Ricardo Gregor					PAR1
+PAR1	PAR	Rubio Ñu	Asunción	La Arboleda					PAR1
+PAR1	PAR	San Lorenzo	San Lorenzo	Gunther Vogel					PAR1
+PAR1	PAR	Sportivo Ameliano	Villeta	Ameliano Villeta					PAR1
+PAR1	PAR	Sportivo Luqueño	Capiatá	Erico Galeano					PAR1
+PAR1	PAR	Sportivo Trinidense	Asunción	Martín Torres					PAR1
+PAR2	PAR	12 de Junio	Villa Hayes	Facundo de León Fossati					PAR2
+PAR2	PAR	3 de Noviembre	Asunción	Rubén Ramírez					PAR2
+PAR2	PAR	Atlético Tembetary	Villa Elisa	Complejo Tembetary					PAR2
+PAR2	PAR	Benjamín Aceval	Villa Hayes	Isidro Roussillón					PAR2
+PAR2	PAR	Deportivo Capiatá	Capiatá	Lic. Erico Galeano Segovia					PAR2
+PAR2	PAR	Deportivo Santaní	San Estanislao	Juan José Vázquez					PAR2
+PAR2	PAR	Encarnación FC	Encarnación	Villa Alegre					PAR2
+PAR2	PAR	Fernando de la Mora	Asunción	Emiliano Ghezzi					PAR2
+PAR2	PAR	General Caballero JLM	Juan León Mallorquín	Ka'arendy					PAR2
+PAR2	PAR	Guaireña FC	Villarrica	Parque del Guairá					PAR2
+PAR2	PAR	Independiente F.B.C.	Asunción	Ricardo Gregor					PAR2
+PAR2	PAR	Paraguarí AC	Paraguarí	General Bruguez					PAR2
+PAR2	PAR	Resistencia	Asunción	Tomás Beggan Correa					PAR2
+PAR2	PAR	Sol de América	Villa Elisa	Luis Alfonso Giagni					PAR2
+PAR2	PAR	Sportivo Carapeguá	Carapeguá	Municipal de Carapeguá					PAR2
+PAR2	PAR	Tacuary	Asunción	Toribio Vargas					PAR2
+PAR3m	PAR	Sportivo Iteño	Itá	Salvador Morga					PAR3m
+PAR3m	PAR	29 de Setiembre	Luque	Salustiano Zaracho					PAR3m
+PAR3m	PAR	3 de Febrero	Asunción	El Bajo					PAR3m
+PAR3m	PAR	1° de Marzo	Fernando de la Mora	Víctor Isasi					PAR3m
+PAR3m	PAR	Atlántida	Nueva Asunción	Óscar Hugo Sosa					PAR3m
+PAR3m	PAR	Olimpia (Itá)	Itá	Manuel Gamarra					PAR3m
+PAR3m	PAR	Sport Colombia	Fernando de la Mora	Alfonso Colmán					PAR3m
+PAR3m	PAR	Cristóbal Colón (JAS)	Julián Augusto Saldívar	Herminio Ricardo					PAR3m
+PAR3m	PAR	Atlético Colegiales	Lambaré	Luciano Zacarías					PAR3m
+PAR3m	PAR	Martín Ledesma	Capiatá	Enrique Soler					PAR3m
+PAR3m	PAR	Sportivo Limpeño	Limpio	Optaciano Gómez					PAR3m
+PAR3m	PAR	Presidente Hayes	Asunción	Félix Cabrera					PAR3m
+PAR3m	PAR	12 de Octubre FC	Itauguá	Luis Salinas					PAR3m
+PAR3m	PAR	River Plate	Asunción	Jardines del Kelito					PAR3m
+PAR3m	PAR	12 de Octubre SD	Asunción	Rafael Giménez					PAR3m
+PAR3m	PAR	Silvio Pettirossi	Asunción	Bernabé Pedrozo					PAR3m
+PAR3m	PAR	24 de Setiembre VP	Areguá	Próculo Cortázar					PAR3m
+PER1	PER	ADT	Tarma	Unión Tarma					PER1
+PER1	PER	Alianza Atlético	Sullana	Campeones del 36					PER1
+PER1	PER	Alianza Lima	Lima	Alejandro Villanueva					PER1
+PER1	PER	Atlético Grau	Sullana	Campeones del 36					PER1
+PER1	PER	Cajamarca	Cajamarca	Héroes de San Ramón					PER1
+PER1	PER	Cienciano	Cusco	Garcilaso					PER1
+PER1	PER	Comerciantes Unidos	Cutervo	Juan Maldonado Gamarra					PER1
+PER1	PER	Cusco	Cusco	Garcilaso					PER1
+PER1	PER	Deportivo Garcilaso	Cusco	Garcilaso					PER1
+PER1	PER	Deportivo Moquegua	Moquegua	25 de Noviembre					PER1
+PER1	PER	Juan Pablo II College	Chongoyape	Complejo Juan Pablo II					PER1
+PER1	PER	Los Chankas	Andahuaylas	Los Chankas					PER1
+PER1	PER	Melgar	Arequipa	Virgen de Chapi					PER1
+PER1	PER	Sport Boys	Callao	Miguel Grau					PER1
+PER1	PER	Sport Huancayo	Huancayo	Huancayo					PER1
+PER1	PER	Sporting Cristal	Lima	Alberto Gallardo					PER1
+PER1	PER	Universitario	Lima	Monumental					PER1
+PER1	PER	UTC	Cajamarca	Héroes de San Ramón					PER1
+PER2	PER	Academia Cantolao	Callao	Miguel Grau			1		PER2
+PER2	PER	ADA Jaén	Jaén	Víctor Montoya Segura			1		PER2
+PER2	PER	Alianza Universidad	Huánuco	Heraclio Tapia			2		PER2
+PER2	PER	Ayacucho	Ayacucho	Las Américas			2		PER2
+PER2	PER	Bentín Tacna Heroica	Tacna	Jorge Basadre			2		PER2
+PER2	PER	Binacional	Juliaca	Guillermo Briceño Rosamedina			2		PER2
+PER2	PER	Carlos A. Mannucci	Trujillo	Mansiche			1		PER2
+PER2	PER	Comerciantes	Iquitos	Max Augustín			2		PER2
+PER2	PER	Deportivo Llacuabamba	Huamachuco	Municipal de Huamachuco			1		PER2
+PER2	PER	Estudiantil CNI	Iquitos	Max Augustín			2		PER2
+PER2	PER	Pirata	Chongoyape	Municipal de la Juventud			1		PER2
+PER2	PER	San Marcos	Huaraz	Rosas Pampa			1		PER2
+PER2	PER	Santos	Nazca	Municipal de Nasca			2		PER2
+PER2	PER	Sport Huancayo II	Huancayo	Huancayo			2		PER2
+PER2	PER	Unión Comercio	Tarapoto	Carlos Vidaurre García			1		PER2
+PER2	PER	Unión Minas	Cerro de Pasco	Daniel Alcides Carrión			2		PER2
+PER2	PER	Universidad César Vallejo	Trujillo	César Acuña Peralta			1		PER2
+PER2	PER	Universidad San Martín	Lima	Villa Deportiva USMP			1		PER2
+PER3	PER	ADT II	Tarma	Unión Tarma			3		PER3
+PER3	PER	AD Tahuishco	Moyobamba	IPD de Moyobamba			3		PER3
+PER3	PER	Alianza Lima II	Lima	Hugo Sotil			2		PER3
+PER3	PER	Amazon Callao	Callao	Campolo Alcalde			2		PER3
+PER3	PER	ANBA Perú	Juliaca	Guillermo Briceño Rosamedina			4		PER3
+PER3	PER	ASA	Chancay	Rómulo Shaw Cisneros			3		PER3
+PER3	PER	Carlos Stein	Negritos	Wilberto Herrera Carlín			1		PER3
+PER3	PER	Centro Gálvez Pariacoto	Chimbote	Manuel Rivera Sánchez			2		PER3
+PER3	PER	Cienciano II	Calca	Thomas Ernesto Payne			4		PER3
+PER3	PER	Corazón de León – AR	Yauri	Municipal de Espinar			4		PER3
+PER3	PER	Cultural Volante	Bambamarca	Municipal El Frutillo			1		PER3
+PER3	PER	Defensor José María Arguedas	Andahuaylas	Municipal de Talavera			4		PER3
+PER3	PER	Deportivo Coopsol	Chancay	Rómulo Shaw Cisneros			2		PER3
+PER3	PER	Deportivo Lute	Lambayeque	César Flores Marigorda			1		PER3
+PER3	PER	Deportivo Municipal (Pangoa)	Satipo	Municipal de Mazamari			3		PER3
+PER3	PER	Deportivo Ucrania	Nueva Cajamarca	IPD de Nueva Cajamarca			3		PER3
+PER3	PER	Ecosem Pasco	Cerro de Pasco	Daniel Alcides Carrión			3		PER3
+PER3	PER	Juan Aurich	Chiclayo	Elías Aguirre			1		PER3
+PER3	PER	Juventud Cautivo	Sullana	Campeones del 36			1		PER3
+PER3	PER	Juventud Huracán	Supe	Edgardo Reyes Bolívar			2		PER3
+PER3	PER	Juventud Santo Domingo	Nazca	Municipal de Nasca			1		PER3
+PER3	PER	Juventus	Huamachuco	Municipal de Huamachuco			1		PER3
+PER3	PER	Melgar II	Arequipa	CAR - FBC Melgar			4		PER3
+PER3	PER	Nacional	Mollendo	Municipal de Mollendo			4		PER3
+PER3	PER	Nuevo San Cristóbal	Kimbiri	Municipal de Kimbiri			3		PER3
+PER3	PER	Pacífico	Huacho	Segundo Aranda Torres			2		PER3
+PER3	PER	Patriotas	Tacna	Jorge Basadre			4		PER3
+PER3	PER	Sport Boys II	Callao	Campolo Alcalde			2		PER3
+PER3	PER	Sporting Company	Arequipa	25 de Noviembre			4		PER3
+PER3	PER	Sporting Cristal II	Lima	La Florida			2		PER3
+PER3	PER	Ucayali	Pucallpa	Aliardo Soria Pérez			3		PER3
+PER3	PER	UDA	Huancavelica	IPD de Huancavelica			3		PER3
+PER3	PER	Unión Huaral	Huaral	Julio Lores Colán			2		PER3
+PER3	PER	Unión Santo Domingo	Chachapoyas	Gran Kuélap			1		PER3
+PER3	PER	Universidad César Vallejo II	Trujillo	César Acuña Peralta			1		PER3
+PER3	PER	Universitario II	Lima	Campo Mar - U			2		PER3
+PER3	PER	Valle Sagrado	Calca	Thomas Ernesto Payne			4		PER3
+BOL1	BOL	ABB	El Alto	Municipal de Villa Ingenio					BOL1
+BOL1	BOL	Always Ready	El Alto	Municipal de Villa Ingenio					BOL1
+BOL1	BOL	Aurora	Cochabamba	Félix Capriles					BOL1
+BOL1	BOL	Blooming	Santa Cruz de la Sierra	Ramón Tahuichi Aguilera					BOL1
+BOL1	BOL	Bolívar	La Paz	Hernando Siles					BOL1
+BOL1	BOL	Guabirá	Montero	Gilberto Parada					BOL1
+BOL1	BOL	GV San José	Oruro	Jesús Bermúdez					BOL1
+BOL1	BOL	Independiente Petrolero	Sucre	Olímpico Patria					BOL1
+BOL1	BOL	Nacional Potosí	Potosí	Víctor Agustín Ugarte					BOL1
+BOL1	BOL	Oriente Petrolero	Santa Cruz de la Sierra	Ramón Tahuichi Aguilera					BOL1
+BOL1	BOL	Real Oruro	Oruro	Jesús Bermúdez					BOL1
+BOL1	BOL	Real Potosí	Potosí	Víctor Agustín Ugarte					BOL1
+BOL1	BOL	Real Tomayapo	Tarija	IV Centenario					BOL1
+BOL1	BOL	San Antonio Bulo Bulo	Entre Ríos	Carlos Villegas					BOL1
+BOL1	BOL	The Strongest	La Paz	Hernando Siles					BOL1
+BOL1	BOL	Universitario de Vinto	Cochabamba	Félix Capriles					BOL1
+VEN1	VEN	Academia Puerto Cabello	Puerto Cabello	La Bombonerita					VEN1
+VEN1	VEN	Anzoátegui	Puerto La Cruz	José Antonio Anzoátegui					VEN1
+VEN1	VEN	Carabobo	Valencia	Misael Delgado					VEN1
+VEN1	VEN	Caracas	Caracas	Olímpico de la UCV					VEN1
+VEN1	VEN	Deportivo La Guaira	Caracas	Olímpico de la UCV					VEN1
+VEN1	VEN	Deportivo Táchira	San Cristóbal	Polideportivo de Pueblo Nuevo					VEN1
+VEN1	VEN	Estudiantes de Mérida	Mérida	Metropolitano de Mérida					VEN1
+VEN1	VEN	Metropolitanos	Caracas	Olímpico de la UCV					VEN1
+VEN1	VEN	Monagas	Maturín	Monumental de Maturín					VEN1
+VEN1	VEN	Portuguesa	Acarigua	General José Antonio Páez					VEN1
+VEN1	VEN	Rayo Zuliano	Maracaibo	José Pachencho Romero					VEN1
+VEN1	VEN	Trujillanos	Valera	José Alberto Pérez					VEN1
+VEN1	VEN	Universidad Central	Caracas	Olímpico de la UCV					VEN1
+VEN1	VEN	Zamora	Barinas	Agustín Tovar					VEN1
+VEN2	VEN	Atlético Ávila	Caracas	Brígido Iriarte			Grupo Oriental		VEN2
+VEN2	VEN	Aragua	Maracay	Hermanos Ghersi Páez			Grupo Oriental		VEN2
+VEN2	VEN	Bolívar	Ciudad Bolívar	Decanato UDO			Grupo Oriental		VEN2
+VEN2	VEN	Deportivo Miranda	Caracas	Brígido Iriarte			Grupo Oriental		VEN2
+VEN2	VEN	Dynamo Puerto	Puerto La Cruz	Francisco Massiani			Grupo Oriental		VEN2
+VEN2	VEN	Marítimo de La Guaira	La Guaira	Complejo Camurí Chico			Grupo Oriental		VEN2
+VEN2	VEN	Mineros de Guayana	Ciudad Guayana	CTE Cachamay			Grupo Oriental		VEN2
+VEN2	VEN	"Monagas ""B"""	Maturín	Comanche Bottini			Grupo Oriental		VEN2
+VEN2	VEN	"Academia Puerto Cabello ""B"""	Puerto Cabello	Complejo Deportivo Vistamar			Grupo Centro Occidental		VEN2
+VEN2	VEN	Atlético Barinas	Barinas	Polideportivo Tito Salas			Grupo Centro Occidental		VEN2
+VEN2	VEN	Atlético El Vigía	El Vigía	Ramón Hernández			Grupo Centro Occidental		VEN2
+VEN2	VEN	Barquisimeto	Barquisimeto	Farid Richa			Grupo Centro Occidental		VEN2
+VEN2	VEN	Deportivo Lara	Cabudare	Metropolitano de Lara			Grupo Centro Occidental		VEN2
+VEN2	VEN	Real Frontera	San Cristóbal	Sede Deportiva Real Frontera			Grupo Centro Occidental		VEN2
+VEN2	VEN	Ureña	Ureña	Humberto Laureano			Grupo Centro Occidental		VEN2
+VEN2	VEN	Yaracuyanos	San Felipe	Florentino Oropeza			Grupo Centro Occidental		VEN2
+VEN2	VEN	"Zamora ""B"""	Barinas	Reinaldo Melo			Grupo Centro Occidental		VEN2
+BRA-AL	BRA	ASA	Arapiraca		AL				AL
+BRA-AL	BRA	Coruripe	Coruripe		AL				AL
+BRA-AL	BRA	CRB	Maceió		AL				AL
+BRA-AL	BRA	Cruzeiro de Arapiraca	Arapiraca		AL				AL
+BRA-AL	BRA	CSA	Maceió		AL				AL
+BRA-AL	BRA	CSE	Palmeira dos Índios		AL				AL
+BRA-AL	BRA	Murici SC	Murici		AL				AL
+BRA-AL	BRA	Penedense	Penedo		AL				AL
+BRA-AM	BRA	Amazonas	Manaus	Carlos Zamith	AM				AM
+BRA-AM	BRA	Manaus	Manaus	Arena da Amazônia	AM				AM
+BRA-AM	BRA	Manauara	Manaus	Carlos Zamith	AM				AM
+BRA-AM	BRA	Nacional Futebol Clube (Amazonas)	Manaus	Arena da Amazônia	AM				AM
+BRA-AM	BRA	São Raimundo	Manaus	Colina	AM				AM
+BRA-AM	BRA	Princesa do Solimões	Manacapuru	Gilbertão	AM				AM
+BRA-AM	BRA	Parintins	Parintins	Chicão	AM				AM
+BRA-AM	BRA	Itacoatiara	Itacoatiara	Estádio Floro de Mendonça	AM				AM
+BRA-BA	BRA	Atlético de Alagoinhas	Alagoinhas		BA				BA
+BRA-BA	BRA	Bahia	Salvador		BA				BA
+BRA-BA	BRA	Bahia de Feira	Feira de Santana		BA				BA
+BRA-BA	BRA	Barcelona de Ilhéus	Ilhéus		BA				BA
+BRA-BA	BRA	Galícia	Salvador		BA				BA
+BRA-BA	BRA	Jacuipense	Riachão do Jacuípe		BA				BA
+BRA-BA	BRA	Jequié	Jequié		BA				BA
+BRA-BA	BRA	Juazeirense	Juazeiro		BA				BA
+BRA-BA	BRA	Porto	Porto Seguro		BA				BA
+BRA-BA	BRA	Vitória	Salvador		BA				BA
+BRA-CE	BRA	Ceará	Fortaleza		CE				CE
+BRA-CE	BRA	Ferroviário	Fortaleza		CE				CE
+BRA-CE	BRA	Floresta	Fortaleza		CE				CE
+BRA-CE	BRA	Fortaleza	Fortaleza		CE				CE
+BRA-CE	BRA	Horizonte	Horizonte		CE				CE
+BRA-CE	BRA	Iguatu	Iguatu		CE				CE
+BRA-CE	BRA	Maracanã	Maracanaú		CE				CE
+BRA-CE	BRA	Maranguape	Maranguape		CE				CE
+BRA-CE	BRA	Quixadá	Quixadá		CE				CE
+BRA-CE	BRA	Tirol	Fortaleza		CE				CE
+BRA-ES	BRA	Capixaba SC	Vila Velha	Estádio Mário Monteiro (Cachoeiro de Itapemirim)	ES				ES
+BRA-ES	BRA	Desportiva Ferroviária	Cariacica	Estádio Engenheiro Araripe	ES				ES
+BRA-ES	BRA	Forte	Castelo	Estádio Municipal Almiro Ofranti (Vargem Alta)	ES				ES
+BRA-ES	BRA	Porto Vitória	Serra	Estádio Kleber Andrade (Cariacica)	ES				ES
+BRA-ES	BRA	Real Noroeste	Águia Branca	Estádio José Olimpio da Rocha	ES				ES
+BRA-ES	BRA	Rio Branco	Vitória	Estádio Kleber Andrade (Cariacica)	ES				ES
+BRA-ES	BRA	Rio Branco-VN	Venda Nova do Imigrante	Estádio Olímpio Perim	ES				ES
+BRA-ES	BRA	Serra	Serra	Estádio Municipal Roberto Siqueira Costa	ES				ES
+BRA-ES	BRA	Vilavelhense	Vila Velha	Estádio Mário Monteiro (Cachoeiro de Itapemirim)	ES				ES
+BRA-ES	BRA	Vitória	Vitória	Estádio Salvador Costa	ES				ES
+BRA-GO	BRA	ABECAT	Ouvidor		GO				GO
+BRA-GO	BRA	Anapolina	Anápolis		GO				GO
+BRA-GO	BRA	Anápolis	Anápolis		GO				GO
+BRA-GO	BRA	Aparecidense	Aparecida de Goiânia		GO				GO
+BRA-GO	BRA	Atlético Goianiense	Goiânia		GO				GO
+BRA-GO	BRA	Centro Oeste	Senador Canedo		GO				GO
+BRA-GO	BRA	CRAC	Catalão		GO				GO
+BRA-GO	BRA	Goiás	Goiânia		GO				GO
+BRA-GO	BRA	Goiatuba	Goiatuba		GO				GO
+BRA-GO	BRA	Inhumas	Inhumas		GO				GO
+BRA-GO	BRA	Jataiense	Jataí		GO				GO
+BRA-GO	BRA	Vila Nova	Goiânia		GO				GO
+BRA-MG	BRA	América Mineiro	Belo Horizonte		MG				MG
+BRA-MG	BRA	Athletic Club	São João del-Rei		MG				MG
+BRA-MG	BRA	Atlético Mineiro	Belo Horizonte		MG				MG
+BRA-MG	BRA	Betim	Betim		MG				MG
+BRA-MG	BRA	Cruzeiro	Belo Horizonte		MG				MG
+BRA-MG	BRA	Democrata-GV	Governador Valadares		MG				MG
+BRA-MG	BRA	Itabirito	Itabirito		MG				MG
+BRA-MG	BRA	North	Montes Claros		MG				MG
+BRA-MG	BRA	Pouso Alegre	Pouso Alegre		MG				MG
+BRA-MG	BRA	Tombense	Tombos		MG				MG
+BRA-MG	BRA	Uberlândia	Uberlândia		MG				MG
+BRA-MG	BRA	URT	Patos de Minas		MG				MG
+BRA-PA	BRA	Águia de Marabá	Marabá		PA				PA
+BRA-PA	BRA	Amazônia Independente	Santarém		PA				PA
+BRA-PA	BRA	Bragantino	Bragança		PA				PA
+BRA-PA	BRA	Cametá	Cametá		PA				PA
+BRA-PA	BRA	Capitão Poço	Capitão Poço		PA				PA
+BRA-PA	BRA	Castanhal	Castanhal		PA				PA
+BRA-PA	BRA	Paysandu	Belém		PA				PA
+BRA-PA	BRA	Remo	Belém		PA				PA
+BRA-PA	BRA	Santa Rosa	Belém		PA				PA
+BRA-PA	BRA	São Francisco	Santarém		PA				PA
+BRA-PA	BRA	São Raimundo	Santarém		PA				PA
+BRA-PA	BRA	Tuna Luso	Belém		PA				PA
+BRA-PR	BRA	Andraus	Campo Largo		PR				PR
+BRA-PR	BRA	Athletico Paranaense	Curitiba		PR				PR
+BRA-PR	BRA	Azuriz	Pato Branco		PR				PR
+BRA-PR	BRA	Cianorte	Cianorte		PR				PR
+BRA-PR	BRA	Coritiba	Curitiba		PR				PR
+BRA-PR	BRA	FC Cascavel	Cascavel		PR				PR
+BRA-PR	BRA	Foz do Iguaçu	Foz do Iguaçu		PR				PR
+BRA-PR	BRA	Galo Maringá	Maringá		PR				PR
+BRA-PR	BRA	Londrina	Londrina		PR				PR
+BRA-PR	BRA	Maringá	Maringá		PR				PR
+BRA-PR	BRA	Operário Ferroviário	Ponta Grossa		PR				PR
+BRA-PR	BRA	São Joseense	São José dos Pinhais		PR				PR
+BRA-PE	BRA	Decisão	Goiana	José Dionísio do Carmo	PE				PE
+BRA-PE	BRA	Jaguar	Jaboatão dos Guararapes	Arena Pernambuco (São Lourenço da Mata)	PE				PE
+BRA-PE	BRA	Maguary	Bonito	Arthur Tavares de Melo	PE				PE
+BRA-PE	BRA	Náutico	Recife		PE				PE
+BRA-PE	BRA	Retrô	Camaragibe	Arena Pernambuco (São Lourenço da Mata)	PE				PE
+BRA-PE	BRA	Santa Cruz	Recife	Arena Pernambuco (São Lourenço da Mata)	PE				PE
+BRA-PE	BRA	Sport	Recife	Ilha do Retiro	PE				PE
+BRA-PE	BRA	Vitória das Tabocas	Vitória de Santo Antão	Arena Pernambuco (São Lourenço da Mata)	PE				PE
+BRA-RJ	BRA	Bangu Atlético Clube	Rio de Janeiro (Bangu)		RJ				RJ
+BRA-RJ	BRA	Boavista Sport Club	Saquarema		RJ				RJ
+BRA-RJ	BRA	Botafogo de Futebol e Regatas	Rio de Janeiro (Engenho de Dentro)		RJ				RJ
+BRA-RJ	BRA	Clube de Regatas do Flamengo	Rio de Janeiro (Maracanã)		RJ				RJ
+BRA-RJ	BRA	Fluminense Football Club	Rio de Janeiro (Maracanã)		RJ				RJ
+BRA-RJ	BRA	Madureira Esporte Clube	Rio de Janeiro (Madureira)		RJ				RJ
+BRA-RJ	BRA	Maricá Futebol Clube	Maricá		RJ				RJ
+BRA-RJ	BRA	Nova Iguaçu Futebol Clube	Nova Iguaçu		RJ				RJ
+BRA-RJ	BRA	Associação Atlética Portuguesa	Rio de Janeiro (Governador Island)		RJ				RJ
+BRA-RJ	BRA	Sampaio Corrêa Futebol e Esporte	Saquarema		RJ				RJ
+BRA-RJ	BRA	Club de Regatas Vasco da Gama	Rio de Janeiro (Vasco da Gama)		RJ				RJ
+BRA-RJ	BRA	Volta Redonda Futebol Clube	Volta Redonda		RJ				RJ
+BRA-RS	BRA	Avenida	Santa Cruz do Sul	Estádio dos Eucaliptos	RS				RS
+BRA-RS	BRA	Caxias	Caxias do Sul	Centenário	RS				RS
+BRA-RS	BRA	Grêmio	Porto Alegre	Arena do Grêmio	RS				RS
+BRA-RS	BRA	Guarany de Bagé	Bagé	Estrela D'Alva	RS				RS
+BRA-RS	BRA	Internacional	Porto Alegre	Beira-Rio	RS				RS
+BRA-RS	BRA	Internacional de Santa Maria	Santa Maria	Presidente Vargas	RS				RS
+BRA-RS	BRA	Juventude	Caxias do Sul	Alfredo Jaconi	RS				RS
+BRA-RS	BRA	Monsoon	Porto Alegre	Estádio do Vale	RS				RS
+BRA-RS	BRA	Novo Hamburgo	Novo Hamburgo	Estádio do Vale	RS				RS
+BRA-RS	BRA	São José	Porto Alegre	Passo D'Areia	RS				RS
+BRA-RS	BRA	São Luiz	Ijuí	19 de Outubro	RS				RS
+BRA-RS	BRA	Ypiranga	Erechim	Colosso da Lagoa	RS				RS
+BRA-SC	BRA	Avaí	Florianópolis		SC				SC
+BRA-SC	BRA	Barra	Balneário Camboriú		SC				SC
+BRA-SC	BRA	Brusque	Brusque		SC				SC
+BRA-SC	BRA	Camboriú	Camboriú		SC				SC
+BRA-SC	BRA	Carlos Renaux	Brusque		SC				SC
+BRA-SC	BRA	Chapecoense	Chapecó		SC				SC
+BRA-SC	BRA	Concórdia	Concórdia		SC				SC
+BRA-SC	BRA	Criciúma	Criciúma		SC				SC
+BRA-SC	BRA	Figueirense	Florianópolis		SC				SC
+BRA-SC	BRA	Joinville	Joinville		SC				SC
+BRA-SC	BRA	Marcílio Dias	Itajaí		SC				SC
+BRA-SC	BRA	Santa Catarina	Rio do Sul		SC				SC
+BRA-SP	BRA	Botafogo	Ribeirão Preto	Santa Cruz	SP				SP
+BRA-SP	BRA	Capivariano	Capivari	Arena Capivari	SP				SP
+BRA-SP	BRA	Corinthians	São Paulo	Neo Química Arena	SP				SP
+BRA-SP	BRA	Guarani	Campinas	Brinco de Ouro	SP				SP
+BRA-SP	BRA	Mirassol	Mirassol	Campos Maia	SP				SP
+BRA-SP	BRA	Noroeste	Bauru	Alfredo de Castilho	SP				SP
+BRA-SP	BRA	Novorizontino	Novo Horizonte	Doutor Jorge Ismael de Biasi	SP				SP
+BRA-SP	BRA	Palmeiras	São Paulo	Allianz Parque	SP				SP
+BRA-SP	BRA	Ponte Preta	Campinas	Moisés Lucarelli	SP				SP
+BRA-SP	BRA	Portuguesa	São Paulo	Canindé	SP				SP
+BRA-SP	BRA	Primavera	Indaiatuba	Ítalo Mário Limongi	SP				SP
+BRA-SP	BRA	Red Bull Bragantino	Bragança Paulista	Cícero de Souza Marques	SP				SP
+BRA-SP	BRA	Santos	Santos	Vila Belmiro	SP				SP
+BRA-SP	BRA	São Bernardo	São Bernardo do Campo	1º de Maio	SP				SP
+BRA-SP	BRA	São Paulo	São Paulo	MorumBIS	SP				SP
+BRA-SP	BRA	Velo Clube	Rio Claro	Benito Agnelo Castellano	SP				SP
+BRA-SE	BRA	América de Propriá	Propriá	Durval Feitosa	SE				SE
+BRA-SE	BRA	Atlético Gloriense	Nossa Senhora da Glória	Editon Oliveira	SE				SE
+BRA-SE	BRA	Confiança	Aracaju	Arena Batistão	SE				SE
+BRA-SE	BRA	Desportiva Aracaju	Aracaju	Arena Batistão	SE				SE
+BRA-SE	BRA	Dorense	Nossa Senhora das Dores	Ariston Azevedo	SE				SE
+BRA-SE	BRA	Falcon	Aracaju	Arena Batistão	SE				SE
+BRA-SE	BRA	Guarany-SE	Porto da Folha	Caio Feitosa	SE				SE
+BRA-SE	BRA	Itabaiana	Itabaiana	Etelvino Mendonça	SE				SE
+BRA-SE	BRA	Lagarto	Lagarto	Barretão	SE				SE
+BRA-SE	BRA	Sergipe	Aracaju	João Hora / Batistão	SE				SE
+URU3	URU	Alto Perú	Montevideo	Parque Huracán			A		UR3
+URU3	URU	Artigas	Montevideo	Matías González			B		UR3
+URU3	URU	Basáñez	Montevideo	Parque Palermo			B		UR3
+URU3	URU	Bella Italia	Montevideo	"Emilio ""Tito"" López"			C		UR3
+URU3	URU	Bella Vista	Montevideo	José Nasazzi			A		UR3
+URU3	URU	Canadian	Montevideo	Parque ANCAP			B		UR3
+URU3	URU	Cooper	Montevideo				A		UR3
+URU3	URU	Deportivo Colonia	Juan Lacaze	Miguel Campomar			C		UR3
+URU3	URU	Deportivo Italiano	Montevideo	Parque Maracaná			A		UR3
+URU3	URU	Deportivo LSM	Ciudad de la Costa	Ciudad Deportiva LS			B		UR3
+URU3	URU	Deutscher	Montevideo	Cr. José Pedro Damiani			A		UR3
+URU3	URU	Durazno	Durazno	Silvestre Octavio Landoni			B		UR3
+URU3	URU	Frontera Rivera	Rivera	Atilio Paiva Olivera			A		UR3
+URU3	URU	Huracán Buceo	Montevideo	Parque Huracán			C		UR3
+URU3	URU	Lito	Montevideo	Parque ANCAP			B		UR3
+URU3	URU	Los Gorriones	Montevideo	Obdulio Varela			C		UR3
+URU3	URU	Los Halcones	Montevideo	Parque Huracán			A		UR3
+URU3	URU	Mar de Fondo	Montevideo	Parque Palermo			A		UR3
+URU3	URU	Parque del Plata	Parque del Plata	Parque El Balneario			B		UR3
+URU3	URU	Platense	Montevideo	Cr. José Pedro Damiani			B		UR3
+URU3	URU	Potencia	Montevideo	José Nasazzi			B		UR3
+URU3	URU	Rampla Juniors	Montevideo	Olímpico Pedro Arispe			A		UR3
+URU3	URU	Rocha	Rocha	Mario Sobrero			A		UR3
+URU3	URU	Salto	Salto	Juan José Vispo Mari			C		UR3
+URU3	URU	Salus	Montevideo	Cr. José Pedro Damiani			B		UR3
+URU3	URU	Sud América	Montevideo	Parque Palermo			C		UR3
+URU3	URU	Terremoto	Montevideo	Cr. José Pedro Damiani			C		UR3
+URU3	URU	Villa Española	Montevideo	Obdulio Varela			C		UR3
+URU3	URU	Villa Teresa	Montevideo	Parque ANCAP			C		UR3
+ARG4f	ARG	Asociación Club Sportivo Racing Ojo de Agua	La Quiaca	Único de La Quiaca		Jujuy	Región Norte / 1	Liga Puneña	ARG4f
+ARG4f	ARG	Club Unión Deportiva Maimará	Maimará	Unión Maimará		Jujuy	Región Norte / 1	Liga Quebradeña	ARG4f
+ARG4f	ARG	Deportivo Luján	San Salvador de Jujuy	La Tablada		Jujuy	Región Norte / 1	Liga Jujeña	ARG4f
+ARG4f	ARG	Club Atlético Talleres	Perico	Doctor Plinio Zabala		Jujuy	Región Norte / 1	Liga Jujeña	ARG4f
+ARG4f	ARG	Asociación Cultural y Deportiva Altos Hornos Zapla	Palpalá	Emilio Fabrizzi		Jujuy	Región Norte / 2	Liga Jujeña	ARG4f
+ARG4f	ARG	Club Deportivo Monterrico Sur	Monterrico	Antonio M. Berruezo		Jujuy	Región Norte / 2	Liga Departamental de El Carmen	ARG4f
+ARG4f	ARG	Deportivo Pampa Blanca	Pampa Blanca			Jujuy	Región Norte / 2	Liga Departamental de El Carmen	ARG4f
+ARG4f	ARG	Club Sportivo Rivadavia	El Carmen	Manuel Alias		Jujuy	Región Norte / 2	Liga Departamental de El Carmen	ARG4f
+ARG4f	ARG	Club Atlético San Pedro	San Pedro			Jujuy	Región Norte / 3	Liga del Ramal Jujeña	ARG4f
+ARG4f	ARG	Deportivo Parapetí	Parapetí			Jujuy	Región Norte / 3	Liga del Ramal Jujeña	ARG4f
+ARG4f	ARG	Club Atlético Defensores de Yuto	Yuto	Juan Domingo Perón		Jujuy	Región Norte / 3	Liga Regional Jujeña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Mitre de Calilegua	Calilegua			Jujuy	Región Norte / 3	Liga Regional Jujeña	ARG4f
+ARG4f	ARG	Sportivo San José	San José de Metán	Raúl Pastor Moya		Salta	Región Norte / 4	Liga Metanense	ARG4f
+ARG4f	ARG	Club Deportivo Barrio Victoria	El Galpón	Estadio Municipal de El Galpón		Salta	Región Norte / 4	Liga Metanense	ARG4f
+ARG4f	ARG	Deportivo Río Dorado	Apolinario Saravia	Complejo Municipal		Salta	Región Norte / 4	Liga Anteña de Fútbol	ARG4f
+ARG4f	ARG	Centro Social Cultural y Atlético General Güemes	Rosario de la Frontera	Liga de Rosario de la Frontera		Salta	Región Norte / 4	Liga de Rosario de la Frontera	ARG4f
+ARG4f	ARG	Club Social y Deportivo Aviación	San Ramón de la Nueva Orán			Salta	Región Norte / 5	Liga Regional del Bermejo	ARG4f
+ARG4f	ARG	Club Sportivo Pocitos	Salvador Mazza	La Fortaleza		Salta	Región Norte / 5	Liga Departamental San Martín	ARG4f
+ARG4f	ARG	Club Social y Deportivo La Tablada	General Güemes			Salta	Región Norte / 5	Liga Güemense de Futbol	ARG4f
+ARG4f	ARG	Club Atlético Redes de la Patria	El Bordo			Salta	Región Norte / 6	Liga Güemense de Futbol	ARG4f
+ARG4f	ARG	Ceferino Futbol Club	Salta	Liga Salteña de Fútbol		Salta	Región Norte / 6	Liga Salteña	ARG4f
+ARG4f	ARG	Club Social Cultural y Deportivo República Campo Castañares	Salta	Liga Salteña de Fútbol		Salta	Región Norte / 6	Liga Salteña	ARG4f
+ARG4f	ARG	Club Los Cachorros	Salta	Club Cachorros		Salta	Región Norte / 7	Liga Salteña	ARG4f
+ARG4f	ARG	Club Social Cultural y Sportivo Animaná	Animaná			Salta	Región Norte / 7	Liga Calchaquí de Fútbol	ARG4f
+ARG4f	ARG	Club Atlético y Social Boroquímica	Campo Quijano	Enrique Durañona		Salta	Región Norte / 7	Liga del Valle de Lerma	ARG4f
+ARG4f	ARG	Club Atlético Jorge Newbery	Aguilares			Tucumán	Región Norte / 8	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Ateneo Parroquial Alderetes	Alderetes			Tucumán	Región Norte / 8	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético Central Norte	San Miguel de Tucumán	Luis Hayward		Tucumán	Región Norte / 8	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Sportivo Alfredo Guzmán	San Miguel de Tucumán	Humberto Rizza		Tucumán	Región Norte / 8	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético Tucumán Central	San Miguel de Tucumán			Tucumán	Región Norte / 9	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Social y Deportivo Graneros	Graneros	Bernabé Alzabé		Tucumán	Región Norte / 9	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético Famaillá	Famaillá	Ricardo Bochini		Tucumán	Región Norte / 9	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético San Pablo	San Pablo	Máximo Nougués		Tucumán	Región Norte / 10	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético San Antonio	Ranchillos			Tucumán	Región Norte / 10	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Atlético Sacachispas	Trancas			Tucumán	Región Norte / 10	Liga Tucumana	ARG4f
+ARG4f	ARG	Club Deportivo Tablita	Pirané	Carlos Ismael Strong		Formosa	Región Litoral Norte / 1	Liga Piranense	ARG4f
+ARG4f	ARG	Club Atlético y Recreativo Juventud	Clorinda	Carmelo Santiago Celauro		Formosa	Región Litoral Norte / 1	Liga Clorindense	ARG4f
+ARG4f	ARG	Club Sportivo Social y Cultural Defensores del Rosario	Formosa			Formosa	Región Litoral Norte / 1	Liga Formoseña	ARG4f
+ARG4f	ARG	Club 8 de Diciembre	Formosa	Antonio Romero		Formosa	Región Litoral Norte / 2	Liga Formoseña	ARG4f
+ARG4f	ARG	Club Atlético Social Argentinos del Norte	Clorinda			Formosa	Región Litoral Norte / 2	Liga Clorindense	ARG4f
+ARG4f	ARG	Club Mariano Moreno	Villa Dos Trece			Formosa	Región Litoral Norte / 2	Liga de Fútbol del Sur	ARG4f
+ARG4f	ARG	Club Deportivo Mandiyú	Corrientes	Estadio Leoncio Benítez		Corrientes	Región Litoral Norte / 3	Liga Correntina	ARG4f
+ARG4f	ARG	Club Defensores de San Roque	San Roque	Francisco Ramón Puyol		Corrientes	Región Litoral Norte / 3	Liga Bellavistense	ARG4f
+ARG4f	ARG	Club Social y Sportivo Surubí	Goya			Corrientes	Región Litoral Norte / 3	Liga Goyana	ARG4f
+ARG4f	ARG	Huracán Football Club	Goya	"Ramón ""Cacique"" Oviedo"		Corrientes	Región Litoral Norte / 4	Liga Goyana	ARG4f
+ARG4f	ARG	Club Sportivo Benjamin Matienzo	Goya	"José Eulogio ""Chito"" Pezzelato"		Corrientes	Región Litoral Norte / 4	Liga Goyana	ARG4f
+ARG4f	ARG	Club Atlético Rivera del Paraná	Bella Vista			Corrientes	Región Litoral Norte / 4	Liga Bellavistense	ARG4f
+ARG4f	ARG	Club Atlético San Lorenzo	Monte Caseros			Corrientes	Región Litoral Norte / 5	Liga Casereña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Madariaga	Paso de los Libres	Agustín Faraldo		Corrientes	Región Litoral Norte / 5	Liga Libreña	ARG4f
+ARG4f	ARG	Club Social Cultural y Deportivo Marítimos	Paso de los Libres	Agustín Faraldo		Corrientes	Región Litoral Norte / 5	Liga Libreña	ARG4f
+ARG4f	ARG	Club Atlético River Plate	Villa Bonita			Misiones	Región Litoral Norte / 6	Liga Obereña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Colonial	Cerro Azul	Estadio Municipal de Cerro Azul		Misiones	Región Litoral Norte / 6	Liga Apostoleña	ARG4f
+ARG4f	ARG	Club Deportivo Guaraní Antonio Franco	Posadas	Clemente Fernández de Oliveira		Misiones	Región Litoral Norte / 6	Liga Posadeña	ARG4f
+ARG4f	ARG	Club Deportivo Jorge Gibson Brown	Posadas	Salvador Nosiglia		Misiones	Región Litoral Norte / 6	Liga Posadeña	ARG4f
+ARG4f	ARG	Club Atlético La Picada	Posadas			Misiones	Región Litoral Norte / 7	Liga Posadeña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Estudio Galeano	Posadas			Misiones	Región Litoral Norte / 7	Liga Posadeña	ARG4f
+ARG4f	ARG	Club Deportivo Libertad	El Soberbio			Misiones	Región Litoral Norte / 7	Liga Regional de Fútbol Nordeste Argentino	ARG4f
+ARG4f	ARG	Club Social y Deportivo Luz y Fuerza	Puerto Iguazú	Liga de Iguazú		Misiones	Región Litoral Norte / 7	Liga de Iguazú	ARG4f
+ARG4f	ARG	Club Social y Deportivo Unión	Machagai			Chaco	Región Litoral Norte / 8	Liga de Machagai	ARG4f
+ARG4f	ARG	Club Atlético Defensores de Vilelas	Puerto Vilelas			Chaco	Región Litoral Norte / 8	Liga Chaqueña	ARG4f
+ARG4f	ARG	Club Atlético Estudiantes	Resistencia	La Caldera		Chaco	Región Litoral Norte / 8	Liga Chaqueña	ARG4f
+ARG4f	ARG	Club Atlético Regional	Resistencia			Chaco	Región Litoral Norte / 8	Liga Chaqueña	ARG4f
+ARG4f	ARG	Club Deportivo Policiales	Resistencia			Chaco	Región Litoral Norte / 9	Liga Chaqueña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Fontana	Fontana			Chaco	Región Litoral Norte / 9	Liga Chaqueña	ARG4f
+ARG4f	ARG	Asociación Club Nuevo Huracán	General Vedia	Liga Deportiva y Cultural Las Palmas		Chaco	Región Litoral Norte / 9	Liga de Las Palmas	ARG4f
+ARG4f	ARG	Club Social y Deportivo Municipal	Presidencia Roca			Chaco	Región Litoral Norte / 9	Liga del Norte	ARG4f
+ARG4f	ARG	Club Social y Deportivo Unión	Pampa Alegría			Chaco	Región Litoral Norte / 10	Liga Saenzpeñense	ARG4f
+ARG4f	ARG	Club Sportivo Cultural	Juan José Castelli			Chaco	Región Litoral Norte / 10	Liga Saenzpeñense	ARG4f
+ARG4f	ARG	Club Deportivo Comercio	Santa Sylvina			Chaco	Región Litoral Norte / 10	Asociación del Oeste Chaqueño	ARG4f
+ARG4f	ARG	Club Cooperativa	Villa Berthet			Chaco	Región Litoral Norte / 10	Asociación del Oeste Chaqueño	ARG4f
+ARG4f	ARG	Club Atlético Policial	San Fernando del Valle de Catamarca	Malvinas Argentinas		Catamarca	Región Centro / 1	Liga Catamarqueña	ARG4f
+ARG4f	ARG	Club Atlético San Lorenzo de Alem	San Fernando del Valle de Catamarca	Malvinas Argentinas		Catamarca	Región Centro / 1	Liga Catamarqueña	ARG4f
+ARG4f	ARG	Club Atlético Independiente	San Fernando del Valle de Catamarca	Malvinas Argentinas		Catamarca	Región Centro / 1	Liga Catamarqueña	ARG4f
+ARG4f	ARG	Club Deportivo Defensores de Esquiú	San José de Piedra Blanca	Primo Antonio Prevedello		Catamarca	Región Centro / 1	Liga Chacarera	ARG4f
+ARG4f	ARG	Club Sportivo Villa Dolores	Villa Dolores	Primo Antonio Prevedello		Catamarca	Región Centro / 2	Liga Chacarera	ARG4f
+ARG4f	ARG	Club Deportivo Alijilán	Alijilán			Catamarca	Región Centro / 2	Liga de Santa Rosa	ARG4f
+ARG4f	ARG	Club Unión Aconquija	Aconquija	Estadio Municipal de Aconquija		Catamarca	Región Centro / 2	Liga Andalgalense	ARG4f
+ARG4f	ARG	Club Atlético San Martín	Recreo	Hermanos Santillán		Catamarca	Región Centro / 2	Liga Departamental de Recreo	ARG4f
+ARG4f	ARG	Club Deportivo, Social y Cultural Peñarol	Medanitos			Catamarca	Región Centro / 3	Liga Fiambalense	ARG4f
+ARG4f	ARG	Club Social, Cultural y Deportivo Racing 250	Belén			Catamarca	Región Centro / 3	Liga Belenista	ARG4f
+ARG4f	ARG	Unión Vecinal, Social, Cultural y Deportiva La Conty 14 de Agosto	Tinogasta			Catamarca	Región Centro / 3	Liga Tinogasteña	ARG4f
+ARG4f	ARG	Club Deportivo, Social y Cultural General Navarro	Siján	Pedro Antonio Rosales		Catamarca	Región Centro / 3	Liga Departamental de Pomán	ARG4f
+ARG4f	ARG	Club Atlético y Biblioteca Newell's Old Boys	Laguna Larga	Juan E. Verdichio		Córdoba	Región Centro / 4	Liga Independiente	ARG4f
+ARG4f	ARG	Club Atlético Flor de Ceibo	Oncativo	Antonio Ascorti		Córdoba	Región Centro / 4	Liga Independiente	ARG4f
+ARG4f	ARG	Club Atlético Quilmes	Villa Allende			Córdoba	Región Centro / 4	Liga Regional Colón	ARG4f
+ARG4f	ARG	Club Atlético General Paz Juniors	Córdoba	"Carlos ""Lalo"" Lacasia"		Córdoba	Región Centro / 4	Liga Cordobesa	ARG4f
+ARG4f	ARG	Club Atlético Amsurrbac	Córdoba	Julio Mauricio Saillen		Córdoba	Región Centro / 5	Liga Cordobesa	ARG4f
+ARG4f	ARG	Club Atlético y Social Obras Sanitarias	Mina Clavero	Pastor Caballero		Córdoba	Región Centro / 5	Liga Regional de Fútbol San Alberto	ARG4f
+ARG4f	ARG	Club Social y Deportivo Comercio	Villa Dolores			Córdoba	Región Centro / 5	Liga Dolorense	ARG4f
+ARG4f	ARG	Club Social y Deportivo Domingo Faustino Sarmiento	Villa Dolores	Municipal de Dolores		Córdoba	Región Centro / 5	Liga Dolorense	ARG4f
+ARG4f	ARG	Club Ilusión del Norte	Sebastián Elcano			Córdoba	Región Centro / 6	Liga Ischilín de Fútbol	ARG4f
+ARG4f	ARG	Club Social y Deportivo Colón	Colonia Caroya			Córdoba	Región Centro / 6	Liga Regional Colón	ARG4f
+ARG4f	ARG	Bochas Sport Club	Colonia Caroya			Córdoba	Región Centro / 6	Liga Regional Colón	ARG4f
+ARG4f	ARG	Club Atlético Universitario	Córdoba	Arquitecto Adolfo Vanni		Córdoba	Región Centro / 6	Liga Cordobesa	ARG4f
+ARG4f	ARG	Club Atlético Vélez Sarsfield Mutual, Social y Cultural	Oliva	Rosario Vera		Córdoba	Región Centro / 7	Liga Independiente	ARG4f
+ARG4f	ARG	Club Renato Cesarini	Río Cuarto			Córdoba	Región Centro / 7	Liga de Río Cuarto	ARG4f
+ARG4f	ARG	Belgrano Football Club	Berrotarán	Gigante del Barrio 25 de Mayo		Córdoba	Región Centro / 7	Liga Riotercerense	ARG4f
+ARG4f	ARG	Club Atlético Talleres	Berrotarán			Córdoba	Región Centro / 7	Liga Riotercerense	ARG4f
+ARG4f	ARG	Club Atlético Sarmiento	Pueblo Italiano			Córdoba	Región Centro / 8	Liga Regional de Fútbol de Canals	ARG4f
+ARG4f	ARG	Club Atlético Huracán	Laboulaye	Said Gamal Atala		Córdoba	Región Centro / 8	Liga Regional de Fútbol de Laboulaye	ARG4f
+ARG4f	ARG	Club Biblioteca Popular Domingo Faustino Sarmiento	Etruria			Córdoba	Región Centro / 8	Liga Adrián Beccar Varela	ARG4f
+ARG4f	ARG	Club Atlético Argentino	Marcos Juárez	José Aldo Bertozzi		Córdoba	Región Centro / 8	Liga Bellvillense	ARG4f
+ARG4f	ARG	Club Matienzo Mutual Social y Deportivo	Monte Buey	Héctor Antonio Serra		Córdoba	Región Centro / 9	Liga Bellvillense	ARG4f
+ARG4f	ARG	Club Atlético Argentino	Bell Ville			Córdoba	Región Centro / 9	Liga Bellvillense	ARG4f
+ARG4f	ARG	Asociación Deportiva 9 de Julio	Morteros	De la Villa de los Deportes		Córdoba	Región Centro / 9	Liga Regional de San Francisco	ARG4f
+ARG4f	ARG	Club Atlético Cultural y Biblioteca Popular Recreativo	Laborde			Córdoba	Región Centro / 9	Liga Adrián Beccar Varela	ARG4f
+ARG4f	ARG	Club Atlético Defensores	Monte Quemado			Santiago del Estero	Región Centro / 10	Liga Copeña	ARG4f
+ARG4f	ARG	Club Salamanca	Monte Quemado			Santiago del Estero	Región Centro / 10	Liga Copeña	ARG4f
+ARG4f	ARG	Talleres Fútbol Club	Nueva Esperanza	Oscar Antonio Paz		Santiago del Estero	Región Centro / 10	Liga Pellegrinense	ARG4f
+ARG4f	ARG	Los Verdes Fútbol Club	El Mojón			Santiago del Estero	Región Centro / 10	Liga Pellegrinense	ARG4f
+ARG4f	ARG	Club Atlético Icaño	Añatuya			Santiago del Estero	Región Centro / 11	Liga Añatuyense	ARG4f
+ARG4f	ARG	La Ensenada Club	Quimilí	Ciudad de Quimilí		Santiago del Estero	Región Centro / 11	Liga Quimilense	ARG4f
+ARG4f	ARG	Club Sportivo Comercio	Campo Gallo			Santiago del Estero	Región Centro / 11	Liga Quimilense	ARG4f
+ARG4f	ARG	Club Atlético Talleres	Quimilí	Ciudad de Quimilí		Santiago del Estero	Región Centro / 11	Liga Quimilense	ARG4f
+ARG4f	ARG	Club Atlético Gramilla	Gramilla	Atlético Gramilla		Santiago del Estero	Región Centro / 12	Liga del Noroeste Santiagueño	ARG4f
+ARG4f	ARG	Club de Fútbol Infantil Diego Armando	El Arenal	Deportivo El Arenal		Santiago del Estero	Región Centro / 12	Liga del Noroeste Santiagueño	ARG4f
+ARG4f	ARG	Club Atlético Central Argentino	La Banda	Dr. Osvaldo Juárez		Santiago del Estero	Región Centro / 12	Liga Santiagueña	ARG4f
+ARG4f	ARG	Club Agua y Energía	La Banda	Artemio Iñíguez		Santiago del Estero	Región Centro / 12	Liga Santiagueña	ARG4f
+ARG4f	ARG	Club Atlético Unión Santiago	Santiago del Estero	"Roberto Osvaldo ""Tito"" Molinari"		Santiago del Estero	Región Centro / 13	Liga Santiagueña	ARG4f
+ARG4f	ARG	Club Comercio Central Unidos	Santiago del Estero	Raúl Adolfo Seijas		Santiago del Estero	Región Centro / 13	Liga Santiagueña	ARG4f
+ARG4f	ARG	Club Deportivo Río Dulce	Termas de Río Hondo			Santiago del Estero	Región Centro / 13	Liga Termense	ARG4f
+ARG4f	ARG	Club Atlético Argentinos	Termas de Río Hondo			Santiago del Estero	Región Centro / 13	Liga Termense	ARG4f
+ARG4f	ARG	Club Atlético Vélez Sarsfield	San Ramón	Juan Carlos Paz		Santiago del Estero	Región Centro / 14	Liga Santiagueña	ARG4f
+ARG4f	ARG	Club Atlético Atoj Pozo	Atoj Pozo			Santiago del Estero	Región Centro / 14	Liga Loretana	ARG4f
+ARG4f	ARG	Club Dos Leones	Frías			Santiago del Estero	Región Centro / 14	Liga Cultural de Frías	ARG4f
+ARG4f	ARG	Club Atlético Central Córdoba	Frías	Jorge Small		Santiago del Estero	Región Centro / 14	Liga Cultural de Frías	ARG4f
+ARG4f	ARG	Club Deportivo Alto Valle	Olta	"José ""Pepe"" Argañaraz"		La Rioja	Región Centro / 15	Liga de Los Llanos	ARG4f
+ARG4f	ARG	Club Deportivo y Cultural Joaquín Víctor González	Nonogasta	"José ""Pepe"" Argañaraz"		La Rioja	Región Centro / 15	Liga Chileciteña	ARG4f
+ARG4f	ARG	Andino Sport Club	La Rioja	Carlos Augusto Mercado Luna		La Rioja	Región Centro / 15	Liga Riojana	ARG4f
+ARG4f	ARG	Rioja Juniors Fútbol Club	La Rioja	Carlos Augusto Mercado Luna		La Rioja	Región Centro / 16	Liga Riojana	ARG4f
+ARG4f	ARG	Club Atlético Defensores de La Boca	La Rioja	Carlos Augusto Mercado Luna		La Rioja	Región Centro / 16	Liga Riojana	ARG4f
+ARG4f	ARG	Club Atlético Chacarita Juniors	Aimogasta	El Coloso de Aimogasta		La Rioja	Región Centro / 16	Liga Aimogasteña	ARG4f
+ARG4f	ARG	Club Atlético Los Andes	Los Sarmientos			La Rioja	Región Centro / 17	Liga Chileciteña	ARG4f
+ARG4f	ARG	Club Atlético Defensores de La Plata	Chilecito	La Caldera del Barrio Parque		La Rioja	Región Centro / 17	Liga Chileciteña	ARG4f
+ARG4f	ARG	Club Social, Cultural y Deportivo Juventud Independiente	Villa Unión			La Rioja	Región Centro / 17	Liga del Oeste Riojano	ARG4f
+ARG4f	ARG	Club Atlético Unión	Crespo	25 de Agosto		Entre Ríos	Región Litoral Sur / 1	Liga de Paraná Campaña	ARG4f
+ARG4f	ARG	Atlético Neuquén Club	Paraná	Luis Renaud		Entre Ríos	Región Litoral Sur / 1	Liga Paranaense	ARG4f
+ARG4f	ARG	Club Sportivo Urquiza	Paraná	Oscar Vera		Entre Ríos	Región Litoral Sur / 1	Liga Paranaense	ARG4f
+ARG4f	ARG	Club Atlético Paraná	Paraná	Pedro Mutio		Entre Ríos	Región Litoral Sur / 2	Liga Paranaense	ARG4f
+ARG4f	ARG	Club Atlético María Grande	María Grande	Conrado Schamlé		Entre Ríos	Región Litoral Sur / 2	Liga de Paraná Campaña	ARG4f
+ARG4f	ARG	Club Deportivo y Cultural Aranguren	Aranguren	Nelson Heffel		Entre Ríos	Región Litoral Sur / 2	Liga de Nogoyá	ARG4f
+ARG4f	ARG	Club Juventud Unida	Gualeguaychú	De los Eucaliptos		Entre Ríos	Región Litoral Sur / 3	Liga de Gualeguaychú	ARG4f
+ARG4f	ARG	Club Parque Sur	Concepción del Uruguay	Gigante del Sur		Entre Ríos	Región Litoral Sur / 3	Liga de Concepción del Uruguay	ARG4f
+ARG4f	ARG	Club Atlético Unión y Fraternidad	San Salvador			Entre Ríos	Región Litoral Sur / 3	Liga Villaguayense	ARG4f
+ARG4f	ARG	Club Atlético Villa Elisa	Villa Elisa	2 de Junio		Entre Ríos	Región Litoral Sur / 3	Liga de Colón	ARG4f
+ARG4f	ARG	Club Recreativo San Jorge	Villa Elisa	Justo José Lezcano		Entre Ríos	Región Litoral Sur / 4	Liga de Colón	ARG4f
+ARG4f	ARG	Club Social y Deportivo Achirense	Colonia Las Achiras	Guillermo Bonnin		Entre Ríos	Región Litoral Sur / 4	Liga de Colón	ARG4f
+ARG4f	ARG	Club Atlético Lanús	Concepción del Uruguay	Simón Luciano Plazaola		Entre Ríos	Región Litoral Sur / 4	Liga de Concepción del Uruguay	ARG4f
+ARG4f	ARG	Club Defensores del Barrio Nebel	Concordia	Defensores del Barrio Nebel		Entre Ríos	Región Litoral Sur / 5	Liga Concordiense	ARG4f
+ARG4f	ARG	Club Atlético Libertad	Concordia	Parque Mitre		Entre Ríos	Región Litoral Sur / 5	Liga Concordiense	ARG4f
+ARG4f	ARG	Club Defensores de Pronunciamiento	Pronunciamiento	Delio Cardozo		Entre Ríos	Región Litoral Sur / 5	Liga de Colón	ARG4f
+ARG4f	ARG	Independiente Fútbol Club Mutual Social y Biblioteca	Bigand	Julio Noguera		Santa Fe	Región Litoral Sur / 6	Liga Deportiva del Sur	ARG4f
+ARG4f	ARG	Institución Social, Deportiva y Cultural Racing Club	Teodelina	Juan XXIII		Santa Fe	Región Litoral Sur / 6	Liga Venadense	ARG4f
+ARG4f	ARG	Club Sportivo Sarmiento	Maggiolo	Juan Guadagnini		Santa Fe	Región Litoral Sur / 6	Liga Venadense	ARG4f
+ARG4f	ARG	Club Studebaker Mutual Social y Biblioteca	Villa Cañás	Nemesio “Pilín” Montoto		Santa Fe	Región Litoral Sur / 6	Liga Venadense	ARG4f
+ARG4f	ARG	Club Atlético San Lorenzo de Ambrosetti	Ambrosetti			Santa Fe	Región Litoral Sur / 7	Liga Ceresina	ARG4f
+ARG4f	ARG	Club Atlético Unión	Sunchales	Estadio de la Avenida		Santa Fe	Región Litoral Sur / 7	Liga Rafaelina	ARG4f
+ARG4f	ARG	Club Deportivo Libertad	Sunchales	Hogar de los Tigres		Santa Fe	Región Litoral Sur / 7	Liga Rafaelina	ARG4f
+ARG4f	ARG	Centro Cultural Deportivo y Biblioteca Aldao	Colonia Aldao			Santa Fe	Región Litoral Sur / 7	Liga Rafaelina	ARG4f
+ARG4f	ARG	Club Sportivo Ben Hur	Rafaela	Néstor Zenklusen		Santa Fe	Región Litoral Sur / 8	Liga Rafaelina	ARG4f
+ARG4f	ARG	Club Atlético El Expreso Mutual y Social	El Trébol	"Delfor ""Coco"" Fontanarrosa"		Santa Fe	Región Litoral Sur / 8	Liga San Martín	ARG4f
+ARG4f	ARG	Club Atlético San Jorge Mutual y Social	San Jorge	Parque 23 de Junio		Santa Fe	Región Litoral Sur / 8	Liga San Martín	ARG4f
+ARG4f	ARG	San Lorenzo Foot-Ball Club	Esperanza	Delfo Yori		Santa Fe	Región Litoral Sur / 8	Liga Esperancina	ARG4f
+ARG4f	ARG	Club Social y Deportivo Alumni	Laguna Paiva	Predio Sur		Santa Fe	Región Litoral Sur / 9	Liga Esperancina	ARG4f
+ARG4f	ARG	Club Atlético Central San Javier	San Javier	Club Central		Santa Fe	Región Litoral Sur / 9	Liga Verense	ARG4f
+ARG4f	ARG	Club Colón	San Justo	Mercedes Alesso de Bieler		Santa Fe	Región Litoral Sur / 9	Liga Santafesina	ARG4f
+ARG4f	ARG	Club Sanjustino	San Justo	Coloso del Oeste		Santa Fe	Región Litoral Sur / 9	Liga Santafesina	ARG4f
+ARG4f	ARG	Club Atlético Coronel Aguirre	Villa Gobernador Gálvez	"Ezequiel ""Pocho"" Lavezzi"		Santa Fe	Región Litoral Sur / 10	Asociación Rosarina	ARG4f
+ARG4f	ARG	Club Atlético Unión y Sociedad Italiana	Álvarez	Don Ángel Moscoloni		Santa Fe	Región Litoral Sur / 10	Asociación Rosarina	ARG4f
+ARG4f	ARG	General San Martin Fútbol	Puerto General San Martin	4 de Junio		Santa Fe	Región Litoral Sur / 10	Liga Sanlorencina	ARG4f
+ARG4f	ARG	Escuela de Fútbol Infantil Juniors	San Luis	Palacio Tricolor		San Luis	Región Cuyo / 1	Liga Sanluiseña	ARG4f
+ARG4f	ARG	Club Sportivo Estudiantes	San Luis	Héctor Odicino-Pedro Benoza		San Luis	Región Cuyo / 1	Liga Sanluiseña	ARG4f
+ARG4f	ARG	La Calera Fútbol Club	La Calera	Gabriel Cabanella		San Luis	Región Cuyo / 1	Liga Sanluiseña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Estrella Roja	Candelaria			San Luis	Región Cuyo / 2	Liga del Norte Puntano	ARG4f
+ARG4f	ARG	Club Atlético Concarán	Concarán	Atlético Concarán		San Luis	Región Cuyo / 2	Liga del Valle del Conlara	ARG4f
+ARG4f	ARG	Club Social y Cultural Pringles	Santa Rosa del Conlara	Club Pringles		San Luis	Región Cuyo / 2	Liga del Valle del Conlara	ARG4f
+ARG4f	ARG	Club Pringles	Justo Daract			San Luis	Región Cuyo / 3	Liga de Villa Mercedes	ARG4f
+ARG4f	ARG	Club Atlético Defensores de Belgrano	Justo Daract	El Coliseo		San Luis	Región Cuyo / 3	Liga de Villa Mercedes	ARG4f
+ARG4f	ARG	Club Jorge Newbery	Villa Mercedes	Osvaldo Centioni		San Luis	Región Cuyo / 3	Liga de Villa Mercedes	ARG4f
+ARG4f	ARG	Club Atlético Aviador Origone	Villa Mercedes	Aviador Arigone		San Luis	Región Cuyo / 3	Liga de Villa Mercedes	ARG4f
+ARG4f	ARG	Club Deportivo Malargüe	Malargüe	"Abraham ""Coco"" Hureta"		Mendoza	Región Cuyo / 4	Liga Malargüina	ARG4f
+ARG4f	ARG	Club Huracán	San Rafael	Pretel Hermanos		Mendoza	Región Cuyo / 4	Liga Sanrafaelina	ARG4f
+ARG4f	ARG	Club Social Deportivo y Cultural Rincón del Atuel	San Rafael	La Bodega		Mendoza	Región Cuyo / 4	Liga Sanrafaelina	ARG4f
+ARG4f	ARG	Club Atlético Ferrocarril Oeste	General Alvear			Mendoza	Región Cuyo / 4	Liga Alvearense	ARG4f
+ARG4f	ARG	Sport Club Pacífico	General Alvear	El Coliseo		Mendoza	Región Cuyo / 5	Liga Alvearense	ARG4f
+ARG4f	ARG	Club Atlético Villa Atuel	Villa Atuel	Sotero Arizu		Mendoza	Región Cuyo / 5	Liga Alvearense	ARG4f
+ARG4f	ARG	Sportivo Pedal Club	San Rafael	La Fortaleza de Cemento		Mendoza	Región Cuyo / 5	Liga Sanrafaelina	ARG4f
+ARG4f	ARG	Club Deportivo Vialidad Nacional	Malargüe			Mendoza	Región Cuyo / 5	Liga Independiente	ARG4f
+ARG4f	ARG	Club Social y Deportivo Volantes Unidos	Malargüe			Mendoza	Región Cuyo / 6	Liga Independiente	ARG4f
+ARG4f	ARG	Sport Club San Carlos	Villa San Carlos	Bicentenario		Mendoza	Región Cuyo / 6	Liga Sancarlina	ARG4f
+ARG4f	ARG	Centro Cultural y Deportivo Eugenio Bustos	Eugenio Bustos	Eugenio Bustos		Mendoza	Región Cuyo / 6	Liga Sancarlina	ARG4f
+ARG4f	ARG	Fundación Amigos por el Deporte	Russell	Fadep		Mendoza	Región Cuyo / 7	Liga Mendocina	ARG4f
+ARG4f	ARG	Club Atlético Argentino	San José	Ingeniero Mauricio Serra		Mendoza	Región Cuyo / 7	Liga Mendocina	ARG4f
+ARG4f	ARG	Club Social y Deportivo La Dormida	La Dormida	Antonio Simón		Mendoza	Región Cuyo / 7	Liga Rivadaviense	ARG4f
+ARG4f	ARG	Club Social y Deportivo Angelino Arenas Raffo	Las Catitas	Arenas Raffo		Mendoza	Región Cuyo / 7	Liga Rivadaviense	ARG4f
+ARG4f	ARG	Club Paso De Los Andes	Villa General San Martín	Paso De Los Andes		San Juan	Región Cuyo / 8	Liga de Albardón-Angaco	ARG4f
+ARG4f	ARG	Club Árbol Verde	Jáchal	Árbol Verde		San Juan	Región Cuyo / 8	Liga Jachalera	ARG4f
+ARG4f	ARG	Club Atlético General Sarmiento	Media Agua			San Juan	Región Cuyo / 8	Liga Sarmientina	ARG4f
+ARG4f	ARG	Club Atlético General Belgrano	Media Agua	Club Belgrano		San Juan	Región Cuyo / 8	Liga Sarmientina	ARG4f
+ARG4f	ARG	Club Atlético Unión	Villa Krause	12 de Octubre		San Juan	Región Cuyo / 9	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Atlético Marquesado	Rivadavia			San Juan	Región Cuyo / 9	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Atenas de Pocito	La Rinconada	Sergio Uñac		San Juan	Región Cuyo / 9	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Sportivo Desamparados	San Juan	El Serpentario		San Juan	Región Cuyo / 10	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Atlético Colón Junior	Desamparados	Doctor Jorge Barassi		San Juan	Región Cuyo / 10	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Atlético de la Juventud Alianza	Santa Lucía	Centenario		San Juan	Región Cuyo / 10	Liga Sanjuanina	ARG4f
+ARG4f	ARG	Club Atlético Peñaflor	Villa Don Bosco	Augusto Pulenta		San Juan	Región Cuyo / 10	Liga Caucetera Sanmartiniana	ARG4f
+ARG4f	ARG	Centro Vecinal Unidos de Olmos	Lisandro Olmos	Francisco Varallo		Buenos Aires	Región Bonaerense Pampeana Norte / 1	Liga Amateur Platense	ARG4f
+ARG4f	ARG	Agrupación de Fútbol Infantil Las Malvinas	San Carlos			Buenos Aires	Región Bonaerense Pampeana Norte / 1	Liga Amateur Platense	ARG4f
+ARG4f	ARG	Club Deportivo y Fomento Las Mandarinas	Brandsen	La Fortaleza de Brandsen		Buenos Aires	Región Bonaerense Pampeana Norte / 1	Liga Metropolitana de Fútbol de San Vicente	ARG4f
+ARG4f	ARG	Agrupación Deportiva El Salado	General Belgrano	Quinta del Salado		Buenos Aires	Región Bonaerense Pampeana Norte / 1	Liga Chascomunense	ARG4f
+ARG4f	ARG	Club Napoli Argentino	Ranelagh	Complejo Deportivo Napoli Argentino		Buenos Aires	Región Bonaerense Pampeana Norte / 2	Liga Chascomunense	ARG4f
+ARG4f	ARG	Deportivo Villa Corina	Villa Dominico	Polideportivo Municipal Diego Armando Maradona		Buenos Aires	Región Bonaerense Pampeana Norte / 2	Liga Lujanense	ARG4f
+ARG4f	ARG	Club Social Deportivo y Fomento Villa Garibaldi	Magdalena	Rómulo Misto Hanley		Buenos Aires	Región Bonaerense Pampeana Norte / 2	Liga Costera Río de la Plata	ARG4f
+ARG4f	ARG	Club Atlético Arsenal	Llavallol	Rancho Taxco		Buenos Aires	Región Bonaerense Pampeana Norte / 2	Liga Metropolitana de Fútbol de San Vicente	ARG4f
+ARG4f	ARG	Uribelarrea Fútbol Club	Uribelarrea	Uribelarrea FC		Buenos Aires	Región Bonaerense Pampeana Norte / 3	Liga Lobense	ARG4f
+ARG4f	ARG	Club Social Cultural y Deportivo Malvinas	Ingeniero Adolfo Sourdeaux	20 de Octubre		Buenos Aires	Región Bonaerense Pampeana Norte / 3	Liga Escobarense	ARG4f
+ARG4f	ARG	Club Atlético Bajo San Isidro	San Isidro			Buenos Aires	Región Bonaerense Pampeana Norte / 3	Liga Escobarense	ARG4f
+ARG4f	ARG	Atlético Escobar Fútbol Club	Ingeniero Maschwitz	Polideportivo Municipal de Ing. Maschwitz		Buenos Aires	Región Bonaerense Pampeana Norte / 4	Liga Escobarense	ARG4f
+ARG4f	ARG	Club Atlético La Josefa	Campana	Las Campanas		Buenos Aires	Región Bonaerense Pampeana Norte / 4	Liga Campanense de Fútbol	ARG4f
+ARG4f	ARG	Monte Grande Football Club	Monte Grande			Buenos Aires	Región Bonaerense Pampeana Norte / 4	Liga Zarateña	ARG4f
+ARG4f	ARG	Club Deportivo Central Buenos Aires	Zárate	Gigante de Villa Fox (CADU)		Buenos Aires	Región Bonaerense Pampeana Norte / 5	Liga Zarateña	ARG4f
+ARG4f	ARG	Club Atlético Inter	Florencio Varela	Luis Vallejos		Buenos Aires	Región Bonaerense Pampeana Norte / 5	Liga Zarateña	ARG4f
+ARG4f	ARG	Lima Foot Ball Club	Lima	Domingo Di Donato		Buenos Aires	Región Bonaerense Pampeana Norte / 5	Liga Zarateña	ARG4f
+ARG4f	ARG	Club Atlético Baradero	Baradero	Carlos Asali		Buenos Aires	Región Bonaerense Pampeana Norte / 5	Liga de Baradero	ARG4f
+ARG4f	ARG	Club Atlético Paraná	San Nicolás	Manuel Lasanta		Buenos Aires	Región Bonaerense Pampeana Norte / 6	Liga Nicoleña	ARG4f
+ARG4f	ARG	Club General San Martín	Pérez Millán	General San Martín		Buenos Aires	Región Bonaerense Pampeana Norte / 6	Liga Nicoleña	ARG4f
+ARG4f	ARG	Independencia Fútbol Club	San Pedro	Don José de San Martín		Buenos Aires	Región Bonaerense Pampeana Norte / 6	Liga Sampedrina	ARG4f
+ARG4f	ARG	Club Atlético Mitre	San Pedro	Don José de San Martín		Buenos Aires	Región Bonaerense Pampeana Norte / 6	Liga Sampedrina	ARG4f
+ARG4f	ARG	Paraná Fútbol Club (San Pedro)	San Pedro	Don José de San Martín		Buenos Aires	Región Bonaerense Pampeana Norte / 7	Liga Sampedrina	ARG4f
+ARG4f	ARG	Club de Regatas San Nicolás	San Nicolás	Regatas San Nicolás		Buenos Aires	Región Bonaerense Pampeana Norte / 7	Liga Nicoleña	ARG4f
+ARG4f	ARG	Club Social y Deportivo La Emilia	La Emilia	Jacinto López		Buenos Aires	Región Bonaerense Pampeana Norte / 7	Liga Nicoleña	ARG4f
+ARG4f	ARG	Club Atlético Sportsman	Carmen de Areco	El Bosque		Buenos Aires	Región Bonaerense Pampeana Norte / 8	Liga de Arrecifes	ARG4f
+ARG4f	ARG	Club Sports Salto	Salto	Esteban Chiari		Buenos Aires	Región Bonaerense Pampeana Norte / 8	Liga de Salto	ARG4f
+ARG4f	ARG	Club Atlético Compañía General	Salto	Guillermo Cepeda		Buenos Aires	Región Bonaerense Pampeana Norte / 8	Liga de Salto	ARG4f
+ARG4f	ARG	Club Defensores de Salto	Salto	Carlos Testa		Buenos Aires	Región Bonaerense Pampeana Norte / 9	Liga de Salto	ARG4f
+ARG4f	ARG	Club Atlético Argentino	Rojas	"Venacio ""Coco"" Amichetti"		Buenos Aires	Región Bonaerense Pampeana Norte / 9	Liga Deportiva	ARG4f
+ARG4f	ARG	Club Atlético Juventud	Pergamino	Carlos Grondona		Buenos Aires	Región Bonaerense Pampeana Norte / 9	Liga de Pergamino	ARG4f
+ARG4f	ARG	Club Atlético Racing	Pergamino	Carlos Morales		Buenos Aires	Región Bonaerense Pampeana Norte / 9	Liga de Pergamino	ARG4f
+ARG4f	ARG	Club Juventud Unida	Lincoln			Buenos Aires	Región Bonaerense Pampeana Norte / 10	Liga Amateur de Deportes	ARG4f
+ARG4f	ARG	Club Atlético Villa Belgrano	Junín	El Bosque		Buenos Aires	Región Bonaerense Pampeana Norte / 10	Liga del Oeste	ARG4f
+ARG4f	ARG	Academia Javier Mascherano	Lincoln	Javier Mascherano		Buenos Aires	Región Bonaerense Pampeana Norte / 10	Liga del Oeste	ARG4f
+ARG4f	ARG	Club Rivadavia	Lincoln	El Coliseo		Buenos Aires	Región Bonaerense Pampeana Norte / 11	Liga del Oeste	ARG4f
+ARG4f	ARG	Club Atlético Argentino	Lincoln			Buenos Aires	Región Bonaerense Pampeana Norte / 11	Liga Amateur de Deportes	ARG4f
+ARG4f	ARG	Club Social y Deportivo General Pinto	General Pinto			Buenos Aires	Región Bonaerense Pampeana Norte / 11	Liga Amateur de Deportes	ARG4f
+ARG4f	ARG	Club Atlético Pintense	General Pinto			Buenos Aires	Región Bonaerense Pampeana Norte / 11	Liga Amateur de Deportes	ARG4f
+ARG4f	ARG	Club Atlético Argentino	Chacabuco	Jose Spataro		Buenos Aires	Región Bonaerense Pampeana Norte / 12	Liga de Chacabuco	ARG4f
+ARG4f	ARG	Club Deportivo y Social 9 de Julio	Chacabuco	Aldo Carena		Buenos Aires	Región Bonaerense Pampeana Norte / 12	Liga de Chacabuco	ARG4f
+ARG4f	ARG	Viamonte Fútbol Club	Los Toldos	José “Pepe” Taverna		Buenos Aires	Región Bonaerense Pampeana Norte / 12	Liga Toldense	ARG4f
+ARG4f	ARG	Club Atlético de Carlos Casares	Carlos Casares			Buenos Aires	Región Bonaerense Pampeana Norte / 13	Liga Casarense	ARG4f
+ARG4f	ARG	Club Argentina 78	Carlos Casares			Buenos Aires	Región Bonaerense Pampeana Norte / 13	Liga Casarense	ARG4f
+ARG4f	ARG	Club Atlético Smith	Smith			Buenos Aires	Región Bonaerense Pampeana Norte / 13	Liga Casarense	ARG4f
+ARG4f	ARG	Club Atlético Villa Tranquila	Eduardo O'Brien			Buenos Aires	Región Bonaerense Pampeana Norte / 13	Liga Bragadense	ARG4f
+ARG4f	ARG	Club Social y Deportivo Colón	Chivilcoy	Lucio Zanichelli		Buenos Aires	Región Bonaerense Pampeana Norte / 14	Liga Chivilcoyana	ARG4f
+ARG4f	ARG	Asociación Cristiana de Fútbol Argentino	José Ingenieros			Buenos Aires	Región Bonaerense Pampeana Norte / 14	Liga Lujanense	ARG4f
+ARG4f	ARG	Club Social y Deportivo El Frontón	San Andrés de Giles	José Tito Crosetti		Buenos Aires	Región Bonaerense Pampeana Norte / 14	Liga Mercedina	ARG4f
+ARG4f	ARG	All-Haz Club Social y Deportivo	Mercedes			Buenos Aires	Región Bonaerense Pampeana Norte / 14	Liga Mercedina	ARG4f
+ARG4f	ARG	Club Atlético Villegas	General Villegas	Raúl José Malbrán		Buenos Aires	Región Bonaerense Pampeana Sur / 1	Liga de General Villegas	ARG4f
+ARG4f	ARG	Club Social Cultural y Deportivo Santa Rita	Piedritas	Anyulin Penacino		Buenos Aires	Región Bonaerense Pampeana Sur / 1	Liga de General Villegas	ARG4f
+ARG4f	ARG	Huracán Fútbol Club	Carlos Tejedor	Hermanos García		Buenos Aires	Región Bonaerense Pampeana Sur / 1	Liga Pehuajense	ARG4f
+ARG4f	ARG	Club Atlético Sporting	Punta Alta	Enrique Mendizábal		Buenos Aires	Región Bonaerense Pampeana Sur / 2	Liga del Sur	ARG4f
+ARG4f	ARG	Club Atlético Liniers	Bahía Blanca	Alejandro Pérez		Buenos Aires	Región Bonaerense Pampeana Sur / 2	Liga del Sur	ARG4f
+ARG4f	ARG	Club Bella Vista	Bahía Blanca	Ignacio Nicolás		Buenos Aires	Región Bonaerense Pampeana Sur / 2	Liga del Sur	ARG4f
+ARG4f	ARG	Club Grupo Universitario	Tandil	Municipal General San Martín		Buenos Aires	Región Bonaerense Pampeana Sur / 3	Liga Tandilense	ARG4f
+ARG4f	ARG	Huracán Ciclista Club	Adolfo Gonzales Chaves			Buenos Aires	Región Bonaerense Pampeana Sur / 3	Liga Tresarroyense	ARG4f
+ARG4f	ARG	Club Sportivo Olimpo	Tres Arroyos			Buenos Aires	Región Bonaerense Pampeana Sur / 3	Liga Tresarroyense	ARG4f
+ARG4f	ARG	Club Atlético Ferroviarios	Balcarce			Buenos Aires	Región Bonaerense Pampeana Sur / 3	Liga Balcarceña de Fútbol	ARG4f
+ARG4f	ARG	Balompié Fútbol Club	San Carlos de Bolívar			Buenos Aires	Región Bonaerense Pampeana Sur / 4	Liga de Bolívar	ARG4f
+ARG4f	ARG	Ferro Carril Sud	Olavarría	Domingo F. Colasurdo		Buenos Aires	Región Bonaerense Pampeana Sur / 4	Liga de Olavarría	ARG4f
+ARG4f	ARG	Club Social y Deportivo Loma Negra	Olavarría			Buenos Aires	Región Bonaerense Pampeana Sur / 4	Liga de Olavarría	ARG4f
+ARG4f	ARG	Club Embajadores de Olavarría	Olavarría	"Clemente ""Teté"" Di Carlo"		Buenos Aires	Región Bonaerense Pampeana Sur / 4	Liga de Olavarría	ARG4f
+ARG4f	ARG	Racing Athletic Club	Olavarría	José Buglione Martinese		Buenos Aires	Región Bonaerense Pampeana Sur / 5	Liga de Olavarría	ARG4f
+ARG4f	ARG	Club Atlético Estudiantes	Olavarría	Central del Parque Guerrero		Buenos Aires	Región Bonaerense Pampeana Sur / 5	Liga de Olavarría	ARG4f
+ARG4f	ARG	Club Atlético Argentinos	25 de Mayo			Buenos Aires	Región Bonaerense Pampeana Sur / 5	Liga Veinticinqueña	ARG4f
+ARG4f	ARG	Club Atlético Sportivo	25 de Mayo			Buenos Aires	Región Bonaerense Pampeana Sur / 5	Liga Veinticinqueña	ARG4f
+ARG4f	ARG	Club Deportivo Norte	Mar del Plata	Carlos Miori		Buenos Aires	Región Bonaerense Pampeana Sur / 6	Liga Marplatense	ARG4f
+ARG4f	ARG	Club Atlético Mar del Plata	Mar del Plata			Buenos Aires	Región Bonaerense Pampeana Sur / 6	Liga Marplatense	ARG4f
+ARG4f	ARG	Club Social y Deportivo Villa Díaz Vélez	Necochea			Buenos Aires	Región Bonaerense Pampeana Sur / 6	Liga Necochense	ARG4f
+ARG4f	ARG	Club Atlético Villa Gesell	Villa Gesell	Carlos Idaho Gesell		Buenos Aires	Región Bonaerense Pampeana Sur / 7	Liga Madariaguense	ARG4f
+ARG4f	ARG	Arena Fútbol Club	Pinamar			Buenos Aires	Región Bonaerense Pampeana Sur / 7	Liga Madariaguense	ARG4f
+ARG4f	ARG	Club Atlético Juventud Unida	San Bernardo			Buenos Aires	Región Bonaerense Pampeana Sur / 7	Liga del Partido de La Costa	ARG4f
+ARG4f	ARG	Club Atlético Ayacucho	Ayacucho	José Antonio Barbieri		Buenos Aires	Región Bonaerense Pampeana Sur / 7	Liga Ayacuchense	ARG4f
+ARG4f	ARG	Club Atlético Ferro Carril Oeste	General Pico	El Coloso del Barrio Talleres		La Pampa	Región Bonaerense Pampeana Sur / 8	Liga Pampeana	ARG4f
+ARG4f	ARG	Alvear Foot Ball Club	Intendente Alvear	De la Avenida		La Pampa	Región Bonaerense Pampeana Sur / 8	Liga Pampeana	ARG4f
+ARG4f	ARG	Club Juventud Regional	Miguel Cané	Fortunato Echeverría		La Pampa	Región Bonaerense Pampeana Sur / 8	Liga Pampeana	ARG4f
+ARG4f	ARG	Club Atlético All Boys	Trenel	José Gago		La Pampa	Región Bonaerense Pampeana Sur / 8	Liga Pampeana	ARG4f
+ARG4f	ARG	Club Atlético All Boys	Santa Rosa	Ramón Turnes		La Pampa	Región Bonaerense Pampeana Sur / 9	Liga Cultural	ARG4f
+ARG4f	ARG	Club Atlético Santa Rosa	Santa Rosa	Mateo Calderón		La Pampa	Región Bonaerense Pampeana Sur / 9	Liga Cultural	ARG4f
+ARG4f	ARG	Club Unión Deportiva Campos	General Acha			La Pampa	Región Bonaerense Pampeana Sur / 9	Liga Cultural	ARG4f
+ARG4f	ARG	Club Deportivo Alpachiri	Alpachiri			La Pampa	Región Bonaerense Pampeana Sur / 9	Liga Regional Sureña	ARG4f
+ARG4f	ARG	Club Social y Deportivo Alianza Fontana Oeste	Puerto Madryn	Luis Murúa		Chubut	Región Patagónica / 1	Liga del Valle	ARG4f
+ARG4f	ARG	Club Social y Deportivo Juan José Moreno	Puerto Madryn	Hernán Egurza		Chubut	Región Patagónica / 1	Liga del Valle	ARG4f
+ARG4f	ARG	Asociación Racing Club	Trelew	Cayetano Castro		Chubut	Región Patagónica / 1	Liga del Valle	ARG4f
+ARG4f	ARG	Club Social y Deportivo Huracán	Trelew	José Morat		Chubut	Región Patagónica / 1	Liga del Valle	ARG4f
+ARG4f	ARG	Club Social Cultural y Deportivo Camioneros	Río Grande	Reverendo Padre José Forgacs		Tierra del Fuego	Región Patagónica / 2	Liga Río Grande	ARG4f
+ARG4f	ARG	Club Social y Deportivo Unión Santiago Río Grande	Río Grande	Reverendo Padre José Forgacs		Tierra del Fuego	Región Patagónica / 2	Liga Río Grande	ARG4f
+ARG4f	ARG	Club Atlético Social y Deportivo Camioneros de Ushuaia	Ushuaia	Hugo Lumbreras		Tierra del Fuego	Región Patagónica / 2	Liga Ushuaiense	ARG4f
+ARG4f	ARG	Club Mercantil Ushuaia	Ushuaia	Hugo Lumbreras		Tierra del Fuego	Región Patagónica / 2	Liga Ushuaiense	ARG4f
+ARG4f	ARG	Club Deportivo Esperanza	El Calafate	Municipal de El Calafate		Santa Cruz	Región Patagónica / 3	Liga de Coronel Dorrego	ARG4f
+ARG4f	ARG	Club Social y Deportivo Bancruz	Río Gallegos	Emilio «Pichón» Guatti		Santa Cruz	Región Patagónica / 3	Liga Sur de Santa Cruz	ARG4f
+ARG4f	ARG	Asociación Atlético Boxing Club	Río Gallegos	Emilio «Pichón» Guatti		Santa Cruz	Región Patagónica / 3	Liga Sur de Santa Cruz	ARG4f
+ARG4f	ARG	Escorpión Fútbol Club	Río Gallegos	Emilio «Pichón» Guatti		Santa Cruz	Región Patagónica / 3	Liga Sur de Santa Cruz	ARG4f
+ARG4f	ARG	Unión Petroleros Privados	Río Gallegos	Emilio «Pichón» Guatti		Santa Cruz	Región Patagónica / 4	Liga Sur de Santa Cruz	ARG4f
+ARG4f	ARG	Asociación Club Independiente	Puerto San Julián	Juan Panópulos		Santa Cruz	Región Patagónica / 4	Liga Centro de Santa Cruz	ARG4f
+ARG4f	ARG	Club Atlético San Julián	Puerto San Julián	La Cascada		Santa Cruz	Región Patagónica / 4	Liga Centro de Santa Cruz	ARG4f
+ARG4f	ARG	Club Social y Deportivo Nocheros	Las Heras	Cristina Uribe		Santa Cruz	Región Patagónica / 4	Liga Norte de Santa Cruz	ARG4f
+ARG4f	ARG	Club Atlético General San Martín	Esquel	Estadio Municipal		Chubut	Región Patagónica / 5	Liga del Oeste del Chubut	ARG4f
+ARG4f	ARG	Club Deportivo Estudiantes Unidos	San Carlos de Bariloche	Bruno Tarrini		Río Negro	Región Patagónica / 5	Liga de Bariloche	ARG4f
+ARG4f	ARG	Asociación Civil Club Deportivo Cruz del Sur	San Carlos de Bariloche	José Antonio Jalil		Río Negro	Región Patagónica / 5	Liga de Bariloche	ARG4f
+ARG4f	ARG	Asociación Civil Cultural y Deportiva Puerto Moreno	San Carlos de Bariloche	Walter Montero		Río Negro	Región Patagónica / 5	Liga de Bariloche	ARG4f
+ARG4f	ARG	Club Social y Deportivo Petrolero Argentino	Plaza Huincul	30 de septiembre		Neuquén	Región Patagónica / 6	Liga del Neuquén	ARG4f
+ARG4f	ARG	Club Atlético Maronese	Neuquén	Ciudad de Neuquén		Neuquén	Región Patagónica / 6	Liga del Neuquén	ARG4f
+ARG4f	ARG	Club Atlético Independiente	Neuquén	La Caldera		Neuquén	Región Patagónica / 6	Liga del Neuquén	ARG4f
+ARG4f	ARG	Asociación Civil, Deportiva y Cultural Patagonia	Neuquén	Ciudad Deportiva		Neuquén	Región Patagónica / 7	Liga del Neuquén	ARG4f
+ARG4f	ARG	Club Social y Deportivo Alianza	Cutral Có	Coloso del Ruca Quimey		Neuquén	Región Patagónica / 7	Liga del Neuquén	ARG4f
+ARG4f	ARG	Club Atlético San Patricio	San Patricio del Chañar	Juan Bautista Jara		Neuquén	Región Patagónica / 7	Liga del Neuquén	ARG4f
+ARG4f	ARG	Club Unión Alem Progresista	Allen	La Mejor del Valle		Río Negro	Región Patagónica / 7	Liga Confluencia	ARG4f
+ARG4f	ARG	Club Social y Atlético Jorge Newbery	Carmen de Patagones	Armando Sitanor Ballestrasse		Buenos Aires	Región Patagónica / 8	Liga Rionegrina	ARG4f
+ARG4f	ARG	Club Social y Deportivo Villalonga	Villalonga	Miguel Ángel Recondo		Buenos Aires	Región Patagónica / 8	Liga Rionegrina	ARG4f
+ARG4f	ARG	Club Atlético Talleres	San Antonio Oeste			Río Negro	Región Patagónica / 8	Liga Rionegrina	ARG4f
+ARG4f	ARG	Club Deportivo Independiente	Río Colorado	Antonio López Belzagui		Río Negro	Región Patagónica / 8	Liga de Fútbol de Río Colorado	ARG4f
+ARG4f	ARG	Club Social y Deportivo General Roca	General Roca	Luis Maiolino		Río Negro	Región Patagónica / 9	Liga Confluencia	ARG4f
+ARG4f	ARG	Club Atlético y Social Argentinos del Norte	General Roca	Zit Formiga		Río Negro	Región Patagónica / 9	Liga Confluencia	ARG4f
+ARG4f	ARG	Club Deportivo La Amistad	Cipolletti			Río Negro	Región Patagónica / 9	Liga Confluencia	ARG4f
+ARG4f	ARG	Academia Pillmatun	Cipolletti			Río Negro	Región Patagónica / 9	Liga Confluencia	ARG4f
+ARG4f	ARG	Club Atlético Regina	Villa Regina	Atlético Regina		Río Negro	Región Patagónica / 10	Liga Confluencia	ARG4f
+ARG4f	ARG	Asociación Española del Valle Medio	Luis Beltrán			Río Negro	Región Patagónica / 10	Liga Regional de Fútbol Avellaneda	ARG4f
+ARG4f	ARG	Club Social y Deportivo Sportsman Club	Choele Choel	La Tello		Río Negro	Región Patagónica / 10	Liga Regional de Fútbol Avellaneda	ARG4f
+ARG4f	ARG	Asociación Tiro Federal Argentino Huahuel Niyeo	Ingeniero Jacobacci	Esteban Rodrigo		Río Negro	Región Patagónica / 10	Liga Rionegrina	ARG4f
+ARG4f	ARG	Club Atlético Social y Deportivo Camioneros	Caleta Olivia			Santa Cruz	Región Patagónica / 11	Liga Norte de Santa Cruz	ARG4f
+ARG4f	ARG	Comisión de Actividades Infantiles	Comodoro Rivadavia	Municipal de Comodoro Rivadavia		Chubut	Región Patagónica / 11	Liga de Comodoro Rivadavia	ARG4f
+ARG4f	ARG	Club Atlético Jorge Newbery	Comodoro Rivadavia	La Madriguera		Chubut	Región Patagónica / 11	Liga de Comodoro Rivadavia	ARG4f
+ARG4f	ARG	Club Empleados de Comercio	Trelew	26 de Septiembre		Chubut	Región Patagónica / 11	Liga del Valle	ARG4f
+BRA-AC	BRA	Adesg			AC				AC
+BRA-AC	BRA	Galvez			AC				AC
+BRA-AC	BRA	Humaitá			AC				AC
+BRA-AC	BRA	Independência			AC				AC
+BRA-AC	BRA	Rio Branco			AC				AC
+BRA-AC	BRA	Santa Cruz			AC				AC
+BRA-AC	BRA	São Francisco			AC				AC
+BRA-AC	BRA	Vasco			AC				AC
+BRA-AP	BRA	Trem			AP				AP
+BRA-AP	BRA	Macapá			AP				AP
+BRA-AP	BRA	Ypiranga			AP				AP
+BRA-AP	BRA	Oratório			AP				AP
+BRA-AP	BRA	Santos			AP				AP
+BRA-AP	BRA	São José			AP				AP
+BRA-AP	BRA	Cristal			AP				AP
+BRA-AP	BRA	Independente			AP				AP
+BRA-DF	BRA	ARUC			DF				DF
+BRA-DF	BRA	Brasília			DF				DF
+BRA-DF	BRA	Brasiliense			DF				DF
+BRA-DF	BRA	Capital			DF				DF
+BRA-DF	BRA	Ceilândia			DF				DF
+BRA-DF	BRA	Paranoá			DF				DF
+BRA-DF	BRA	Real Brasília			DF				DF
+BRA-DF	BRA	Samambaia			DF				DF
+BRA-DF	BRA	Sobradinho			DF				DF
+BRA-DF	BRA	Gama			DF				DF
+BRA-MA	BRA	IAPE			MA				MA
+BRA-MA	BRA	ITZ Sport			MA				MA
+BRA-MA	BRA	Luminense			MA				MA
+BRA-MA	BRA	Maranhão			MA				MA
+BRA-MA	BRA	Moto Club			MA				MA
+BRA-MA	BRA	Sampaio Corrêa			MA				MA
+BRA-MA	BRA	Imperatriz			MA				MA
+BRA-MA	BRA	Tuntum			MA				MA
+BRA-MT	BRA	Chapada			MT				MT
+BRA-MT	BRA	Cuiabá			MT				MT
+BRA-MT	BRA	Luverdense			MT				MT
+BRA-MT	BRA	Mixto			MT				MT
+BRA-MT	BRA	Nova Mutum			MT				MT
+BRA-MT	BRA	CEOV			MT				MT
+BRA-MT	BRA	Primavera			MT				MT
+BRA-MT	BRA	Sport Sinop			MT				MT
+BRA-MT	BRA	União Rondonópolis			MT				MT
+BRA-MT	BRA	Várzea Grande			MT				MT
+BRA-MS	BRA	Bataguassu			MS				MS
+BRA-MS	BRA	Naviraiense			MS				MS
+BRA-MS	BRA	CRA			MS				MS
+BRA-MS	BRA	Costa Rica			MS				MS
+BRA-MS	BRA	Pantanal			MS				MS
+BRA-MS	BRA	Águia Negra			MS				MS
+BRA-MS	BRA	Corumbaense			MS				MS
+BRA-MS	BRA	Operário			MS				MS
+BRA-MS	BRA	Ivinhema			MS				MS
+BRA-MS	BRA	Dourados			MS				MS
+BRA-PB	BRA	Atlético de Cajazeiras			PB				PB
+BRA-PB	BRA	Botafogo-PB			PB				PB
+BRA-PB	BRA	Campinense			PB				PB
+BRA-PB	BRA	Confiança			PB				PB
+BRA-PB	BRA	Esporte de Patos			PB				PB
+BRA-PB	BRA	Nacional			PB				PB
+BRA-PB	BRA	Pombal			PB				PB
+BRA-PB	BRA	Serra Branca			PB				PB
+BRA-PB	BRA	Sousa			PB				PB
+BRA-PB	BRA	Treze			PB				PB
+BRA-PI	BRA	Atlético-PI			PI				PI
+BRA-PI	BRA	Piauí			PI				PI
+BRA-PI	BRA	Fluminense			PI				PI
+BRA-PI	BRA	Altos			PI				PI
+BRA-PI	BRA	Oeirense			PI				PI
+BRA-PI	BRA	Teresina			PI				PI
+BRA-PI	BRA	Corisabbá			PI				PI
+BRA-PI	BRA	Parnahyba			PI				PI
+BRA-RN	BRA	América de Natal			RN				RN
+BRA-RN	BRA	ABC			RN				RN
+BRA-RN	BRA	QFC			RN				RN
+BRA-RN	BRA	Potiguar Mossoró			RN				RN
+BRA-RN	BRA	Laguna			RN				RN
+BRA-RN	BRA	Santa Cruz			RN				RN
+BRA-RN	BRA	Potyguar			RN				RN
+BRA-RN	BRA	Globo			RN				RN
+BRA-RO	BRA	Porto Velho			RO				RO
+BRA-RO	BRA	Rondoniense			RO				RO
+BRA-RO	BRA	Ji-Paraná			RO				RO
+BRA-RO	BRA	Guaporé			RO				RO
+BRA-RO	BRA	Barcelona			RO				RO
+BRA-RO	BRA	Sport Genus			RO				RO
+BRA-RO	BRA	União Cacoalense			RO				RO
+BRA-RR	BRA	Atlético Roraima			RR				RR
+BRA-RR	BRA	Baré			RR				RR
+BRA-RR	BRA	GAS			RR				RR
+BRA-RR	BRA	Monte Roraima			RR				RR
+BRA-RR	BRA	Náutico			RR				RR
+BRA-RR	BRA	Atlético Progresso			RR				RR
+BRA-RR	BRA	Atlético Rio Negro			RR				RR
+BRA-RR	BRA	River			RR				RR
+BRA-RR	BRA	São Raimundo			RR				RR
+BRA-TO	BRA	Araguaína			TO				TO
+BRA-TO	BRA	Bela Vista			TO				TO
+BRA-TO	BRA	Capital			TO				TO
+BRA-TO	BRA	Guaraí			TO				TO
+BRA-TO	BRA	Gurupi			TO				TO
+BRA-TO	BRA	Palmas			TO				TO
+BRA-TO	BRA	Tocantinópolis			TO				TO
+BRA-TO	BRA	União Atlético			TO				TO
+PAR3f	PAR	1º de Setiembre (Benjamín Aceval)					A		PY3
+PAR3f	PAR	12 de Junio (Caacupé)					A		PY3
+PAR3f	PAR	Guaraní de Fram					A		PY3
+PAR3f	PAR	Deportivo Unión de Pilar					A		PY3
+PAR3f	PAR	Patriotas de Hernandarias					B		PY3
+PAR3f	PAR	3 Corrales					B		PY3
+PAR3f	PAR	3 de Febrero (Ciudad del Este)					B		PY3
+PAR3f	PAR	13 de Junio (Ciudad del Este)					B		PY3
+PAR3f	PAR	Ciudad Nueva					C		PY3
+PAR3f	PAR	Deportivo Británico					C		PY3
+PAR3f	PAR	Pastoreo FC					C		PY3
+PAR3f	PAR	Choré Central					D		PY3
+PAR3f	PAR	Quinceno FC					D		PY3
+PAR3f	PAR	Guaraní de Minga Guazú					D		PY3
+ECU3	ECU	Astillero FC					A		EC
+ECU3	ECU	Joga Bonito Z					A		EC
+ECU3	ECU	Corinthian’s					A		EC
+ECU3	ECU	C.D. Grecia					A		EC
+ECU3	ECU	Peninsulares FC					A		EC
+ECU3	ECU	C.S. Patria					A		EC
+ECU3	ECU	Deportivo Quito					B		EC
+ECU3	ECU	Dunamis 04 FC					B		EC
+ECU3	ECU	Santa Fe SC					B		EC
+ECU3	ECU	UDJ Quinindé					B		EC
+ECU3	ECU	Pelileo SC					B		EC
+ECU3	ECU	Señor Montúfar					B		EC
+ECU3	ECU	11 de Mayo FC					C		EC
+ECU3	ECU	Milagro FC					C		EC
+ECU3	ECU	Cobras FC					C		EC
+ECU3	ECU	Club Patria					C		EC
+ECU3	ECU	Politécnico					C		EC
+ECU3	ECU	Deportivo Santo Domingo					C		EC
+ECU3	ECU	San Pedro del Pongo					D		EC
+ECU3	ECU	Independiente Azogues					D		EC
+ECU3	ECU	La Castellana FC					D		EC
+ECU3	ECU	Ciudad de Yantzaza					D		EC
+ECU3	ECU	Huaquillas FC					D		EC
+ECU3	ECU	Búhos ULVR FC					D		EC
+ECU3	ECU	Luz Valdivia FC					E		EC
+ECU3	ECU	Liga Deportiva de Cuenca					E		EC
+ECU3	ECU	Santa Ana FC					E		EC
+ECU3	ECU	La Troncal FC					E		EC
+ECU3	ECU	Aviced FC					E		EC
+ECU3	ECU	Guaranda FC					E		EC
+ECU3	ECU	Insutec FC					F		EC
+ECU3	ECU	San Luis del Valle					F		EC
+ECU3	ECU	C.D. Alianza					F		EC
+ECU3	ECU	Imbabura SC					F		EC
+ECU3	ECU	Sagrado Corazón FC					F		EC
+ECU3	ECU	Real Puerto Quito					F		EC
+ECU3	ECU	C.D. La Unión					G		EC
+ECU3	ECU	Daquilema FC					G		EC
+ECU3	ECU	Baños Ciudad de Fuego					G		EC
+ECU3	ECU	C.D. Espoli					G		EC
+ECU3	ECU	Colorados SC					G		EC
+ECU3	ECU	Mineros SC					G		EC
+ECU3	ECU	Anaconda FC					H		EC
+ECU3	ECU	Vicentino Dragons SC					H		EC
+ECU3	ECU	Río Aguarico FC					H		EC
+ECU3	ECU	Ciudad Canela					H		EC
+ECU3	ECU	UTC					H		EC
+ECU3	ECU	Nazareno SC					H		EC
+BOL2	BOL	Universitario del Beni	Trinidad			Beni / A	D	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Primero de Mayo F. C.	Trinidad			Beni / B	F	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	C. D. Kivón	Trinidad			Beni / B		"Primera ""A"" 3"	bol1
+BOL2	BOL	C. D. Germán Busch	Trinidad			Beni / A		"Primera ""A"" 5"	bol1
+BOL2	BOL	Atlético del Beni	Trinidad			Beni / B		"Primera ""A"" 6"	bol1
+BOL2	BOL	Deportivo A y B	Riberalta			Beni / A		Provincial 1	bol1
+BOL2	BOL	The Strongest Guayaramerín	Guayaramerín			Beni / A		Provincial 2	bol1
+BOL2	BOL	Universitario de Sucre	Sucre			Chuquisaca / A	E	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Atlético Sucre	Sucre			Chuquisaca / B	A	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	Fancesa	Sucre			Chuquisaca / B		"Primera ""A"" 3"	bol1
+BOL2	BOL	C. A. Nacional Sucre	Sucre			Chuquisaca / A		"Primera ""A"" 4"	bol1
+BOL2	BOL	F. C. Flamengo	Sucre			Chuquisaca / A		"Primera ""A"" 5"	bol1
+BOL2	BOL	F. C. Tomina Lions	Sucre			Chuquisaca / B		"Primera ""A"" 6"	bol1
+BOL2	BOL	Atlético Juniors	Yotala			Chuquisaca / A	C	Provincial 1	bol1+BO
+BOL2	BOL	Impacto Deportivo (CID)	Sopachuy			Chuquisaca / B		Provincial 2	bol1
+BOL2	BOL	Tiquipaya F. C.	Tiquipaya			Cochabamba / A	D	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Atlético Independiente	Cochabamba			Cochabamba / B	C	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	Olympic	Cochabamba			Cochabamba / A		"Primera ""A"" 3"	bol1
+BOL2	BOL	Deportivo Tigres F. C.	Cochabamba			Cochabamba / B	E	"Primera ""A"" 4"	bol1+BO
+BOL2	BOL	Israel University	Cochabamba			Cochabamba / B		"Primera ""A"" 5"	bol1
+BOL2	BOL	Mi Llajta F. C.	Cochabamba			Cochabamba / B		"Primera ""A"" 6"	bol1
+BOL2	BOL	Deportivo Libertad F. C.	Quillacollo			Cochabamba / A		Provincial 1	bol1
+BOL2	BOL	C. D. Amanecer	Vinto			Cochabamba / A		Provincial 2	bol1
+BOL2	BOL	Hiska Nacional	La Paz			La Paz / A	B	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Torrez El Alto	El Alto			La Paz / A		"Primera ""A"" 2"	bol1
+BOL2	BOL	Ingenio Fútbol	La Paz			La Paz / B		"Primera ""A"" 3"	bol1
+BOL2	BOL	Virgen de Chijipata	Laja			La Paz / B		"Primera ""A"" 4"	bol1
+BOL2	BOL	Deportivo Fatic	El Alto			La Paz / B	A	"Primera ""A"" 5"	bol1+BO
+BOL2	BOL	Chaco Petrolero	El Alto			La Paz / A		"Primera ""A"" 6"	bol1
+BOL2	BOL	26 de Febrero	Colquiri			La Paz / B	B	Provincial 1	bol1+BO
+BOL2	BOL	C. D. Pucarani	Pucarani			La Paz / A		Provincial 2	bol1
+BOL2	BOL	Empresa Minera Huanuni	Huanuni			Oruro / B	A	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Ingenieros	Oruro			Oruro / A	B	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	Deportivo Shalon	Oruro			Oruro / A		"Primera ""A"" 3"	bol1
+BOL2	BOL	AFIZ	Oruro			Oruro / B		"Primera ""A"" 4"	bol1
+BOL2	BOL	Oruro Royal	Oruro			Oruro / A		"Primera ""A"" 5"	bol1
+BOL2	BOL	Deportivo Escara	Oruro			Oruro / B		"Primera ""A"" 6"	bol1
+BOL2	BOL	C. D. Guadalajara	Challapata			Oruro / B	F	Provincial 1	bol1+BO
+BOL2	BOL	F. C. 22 de Octubre Caracollo	Caracollo			Oruro / A		Provincial 2	bol1
+BOL2	BOL	Chaco F. C. Pando	Cobija			Pando / A	B	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	Asociación Libertad F. C.	Cobija			Pando / B	A	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	Universitario de Pando	Cobija			Pando / A		"Primera ""A"" 3"	bol1
+BOL2	BOL	Astros de Pando F. C.	Cobija			Pando / A		"Primera ""A"" 4"	bol1
+BOL2	BOL	Noroeste Santa Nelly	Cobija			Pando / B		"Primera ""A"" 5"	bol1
+BOL2	BOL	C. D. El Sena	Sena			Pando / A		Provincial	bol1
+BOL2	BOL	C. D. Filadelfia	Filadelfia			Pando / B		Provincial	bol1
+BOL2	BOL	10 de Noviembre Wilstermann Cooperativas	Potosí			Potosí / B	C	"Primera ""A"" 1"	bol1+BO
+BOL2	BOL	C. A. Independiente Unificada	Potosí			Potosí / A		"Primera ""A"" 2"	bol1
+BOL2	BOL	C. D. Mineros Potosí	Potosí			Potosí / A	C	"Primera ""A"" 3"	bol1+BO
+BOL2	BOL	Highland Players	Potosí			Potosí / B		"Primera ""A"" 4"	bol1
+BOL2	BOL	F. C. Juan Aurich	Puna			Potosí / A		"Primera ""A"" 5"	bol1
+BOL2	BOL	Río San Juan Humi	Villazón			Potosí / A		Provincial 1	bol1
+BOL2	BOL	Atlético Minero Amayapampa	Llallagua			Potosí / B		Provincial 2	bol1
+BOL2	BOL	Royal Pari	Santa Cruz de la Sierra			Santa Cruz / A		"Primera ""A"" 1"	bol1
+BOL2	BOL	Ciudad Nueva Santa Cruz Academia F. C.	Warnes			Santa Cruz / B	F	"Primera ""A"" 2"	bol1+BO
+BOL2	BOL	Esperanza	Santa Cruz de la Sierra			Santa Cruz / B		"Primera ""A"" 3"	bol1
+BOL2	BOL	C. D. Nueva Santa Cruz	Warnes			Santa Cruz / A		"Primera ""A"" 4"	bol1
+BOL2	BOL	Real Santa Cruz	Santa Cruz de la Sierra			Santa Cruz / A		"Primera ""A"" 5"	bol1
+BOL2	BOL	Virginia U. S. C.	Santa Cruz de la Sierra			Santa Cruz / B	D	"Primera ""A"" 6"	bol1+BO
+BOL2	BOL	I. N. San Juan F. C.	Warnes			Santa Cruz / A	E	Provincial	bol1+BO
+BOL2	BOL	Los Ángeles F. C.	Cotoca			Santa Cruz / B		Provincial	bol1
+BOL2	BOL	Municipal	Tarija			Tarija / B		"Primera ""A"" 1"	bol1
+BOL2	BOL	García Agreda	Tarija			Tarija / B		"Primera ""A"" 2"	bol1
+BOL2	BOL	Nacional La Pampa San Cayetano	Tarija			Tarija / A		"Primera ""A"" 3"	bol1
+BOL2	BOL	Universitario de Tarija	Tarija			Tarija / A	E	"Primera ""A"" 4"	bol1+BO
+BOL2	BOL	Unión Tarija	Tarija			Tarija / A	F	"Primera ""A"" 5"	bol1+BO
+BOL2	BOL	Chapaquito Nacional Senac	Tarija			Tarija / B		"Primera ""A"" 6"	bol1
+BOL2	BOL	Deportivo San Martín	Yacuiba			Tarija / B	D	Provincial 1	bol1+BO
+BOL2	BOL	Bilbao Rioja	Villa Montes			Tarija / A		Provincial 2	bol1
+VEN3	VEN	Norte Fútbol Club				Táchira			VN
+VEN3	VEN	Industriales de Ureña				Táchira			VN
+VEN3	VEN	Villa Sport Aragua				Aragua			VN2+VN3
+VEN3	VEN	San Ignacio				Aragua			VN2
+VEN3	VEN	Guárico FC				Guárico			VN3

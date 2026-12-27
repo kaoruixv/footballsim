@@ -101,9 +101,11 @@ for batch in supplement['batches']:
         'https://topbins.co.uk/assets/editions/topbins_edition2.pdf#page=30',
         'https://footballgroundguide.com/leagues/others/llandudno.html',
     }
+    allowed=topflight[batch['competition']] if 'snapshot' not in batch else json.loads(
+        (root/'club-data/c0-18'/batch['snapshot']/'core'/(batch['competition']+'.json')).read_text())['clubs']
     for id,row in batch['clubs'].items():
         c=clubs[id]
-        assert id in topflight[batch['competition']]
+        assert id in allowed
         assert (c['name'],c['association'])==(row['name'],row['association'])
         if c.get('identityReview'): continue
         if 'matchVenues' in row:
@@ -136,7 +138,7 @@ for batch in supplement['batches']:
             # original capacity (e.g. Barcelona's different season grounds).
             old_provider=[g for g in c.get('providerGrounds',[]) if 'referenceSection' not in g]
             original_capacity=any(g.get('capacity') for g in old_provider) or any(curated['venues'][l['venue']].get('capacity') for l in c.get('grounds',[]))
-            if not original_capacity:
+            if not original_capacity or 'snapshot' in batch:
                 observation={**g,'source':url,'referenceSection':batch['section']}
                 if observation not in c.setdefault('providerGrounds',[]): c['providerGrounds'].append(observation)
         for field in ('founded','city'):

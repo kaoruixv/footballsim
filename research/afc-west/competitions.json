@@ -1,0 +1,355 @@
+{
+ "KSA": {
+  "tiers": [
+   "Saudi Pro League",
+   "First Division",
+   "Second Division",
+   "Third Division"
+  ],
+  "cup": "King's Cup",
+  "superCup": "Saudi Super Cup",
+  "notes": "Two direct and places 3–6 play for one more to T1. Two T3 groups send winners and one playoff winner. Four T4 group winners go up before the championship bracket.",
+  "access": [
+   3,
+   2,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2025_Saudi_Super_Cup",
+   "https://en.wikipedia.org/wiki/2026_Saudi_Super_Cup",
+   "https://en.wikipedia.org/wiki/2025_Saudi_Super_Cup_final"
+  ]
+ },
+ "QAT": {
+  "tiers": [
+   "Stars League",
+   "Second Division"
+  ],
+  "cup": "Amir Cup",
+  "superCup": "Sheikh Jassim Cup",
+  "notes": "2025/26 champions up, second plays T1 eleventh. QSL 2 replaces T2 in 2026/27 with eight seniors, three B sides and the U23 national team. No F3 link established. Qatar Cup and QSL Cup are separate.",
+  "access": [
+   3,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Amir_of_Qatar_Cup",
+   "https://en.wikipedia.org/wiki/2025_Amir_of_Qatar_Cup",
+   "https://www.qfa.qa/en/competition/cup/sheikh-jassim-cup"
+  ]
+ },
+ "UAE": {
+  "tiers": [
+   "Pro League",
+   "First Division",
+   "Second Division"
+  ],
+  "cup": "President's Cup",
+  "superCup": "UAE Super Cup",
+  "notes": "Two up and two down between T1/T2. Three listed relegations from T2 but City appears again in 2026/27. Use admitted fields. Reserve promotion requires review.",
+  "access": [
+   3,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/UAE_Super_Cup"
+  ]
+ },
+ "IRN": {
+  "tiers": [
+   "Persian Gulf Pro League",
+   "Azadegan League",
+   "League 2"
+  ],
+  "cup": "Hazfi Cup",
+  "superCup": "Iranian Super Cup",
+  "notes": "2025/26 top flight abandoned without title. Cup stopped at quarterfinals. Two direct promotions plus Sanat Naft over Mes Rafsanjan via playoff. T3 group winners and playoff winner promoted.",
+  "access": [
+   2,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://www.rsssf.org/tablesi/irancuphist.html",
+   "https://en.wikipedia.org/wiki/Iranian_Super_Cup"
+  ]
+ },
+ "IRQ": {
+  "tiers": [
+   "Stars League",
+   "Premier Division",
+   "First Division"
+  ],
+  "cup": "Iraq FA Cup",
+  "superCup": "Iraqi Super Cup",
+  "notes": "Two direct each way. T2 third hosts fourth with third advancing if level after extra time, then two legs against T1 eighteenth. T2 eighteenth faces T3 third over two legs. Super Cup expanded to six participants in 2025.",
+  "access": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2025_Iraqi_Super_Cup",
+   "https://en.wikipedia.org/wiki/2026_Iraqi_Super_Cup",
+   "https://en.wikipedia.org/wiki/Iraqi_Super_Cup"
+  ]
+ },
+ "UZB": {
+  "tiers": [
+   "Super League",
+   "Pro League",
+   "Birinchi Liga"
+  ],
+  "cup": "Uzbekistan Cup",
+  "superCup": "Uzbekistan Super Cup",
+  "notes": "2026 champions replace T1 last. Four lower T1 clubs and second-tier playoff qualifiers contest survival. Three T3 regions, two finalists obtain sporting rights subject to financial and infrastructure tests. Academy and farm eligibility needs review.",
+  "access": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2025_Uzbekistan_Super_Cup",
+   "https://en.wikipedia.org/wiki/2026_Uzbekistan_Super_Cup",
+   "https://www.rsssf.org/tableso/oezcuphist.html"
+  ]
+ },
+ "BHR": {
+  "tiers": [
+   "Premier League",
+   "Second Division"
+  ],
+  "cup": "King's Cup",
+  "superCup": "Bahraini Super Cup",
+  "notes": "Bottom two exchanged directly. T1 ninth and tenth plus T2 third and fourth play a four-team pool for two places.",
+  "access": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "references": [
+   "https://www.rsssf.org/tablesb/bahcuphist.html",
+   "https://en.wikipedia.org/wiki/Bahraini_Super_Cup",
+   "https://de.wikipedia.org/wiki/Bahraini_Super_Cup"
+  ]
+ },
+ "KUW": {
+  "tiers": [
+   "Premier League",
+   "Division One"
+  ],
+  "cup": "Emir Cup",
+  "superCup": "Kuwait Super Cup",
+  "notes": "Six/four split in 2025/26. Expansion to twelve cancelled relegation. Sulaibikhat and Al-Sahel promoted.",
+  "access": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "references": [
+   "https://www.rsssf.org/tablesk/kuwcuphist.html",
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Kuwait_Super_Cup",
+   "https://en.wikipedia.org/wiki/Kuwait_Super_Cup"
+  ]
+ },
+ "OMA": {
+  "tiers": [
+   "Professional League",
+   "First Division"
+  ],
+  "cup": "Sultan Qaboos Cup",
+  "superCup": "Oman Super Cup",
+  "notes": "Al Khabourah and Rustaq out, Musannah and Fanja in. Verify admissions independently of rank.",
+  "access": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Oman_Super_Cup",
+   "https://www.rsssf.org/tableso/omancuphist.html",
+   "https://en.wikipedia.org/wiki/Sultan_Qaboos_Cup"
+  ]
+ },
+ "JOR": {
+  "tiers": [
+   "Pro League",
+   "First Division"
+  ],
+  "cup": "Jordan FA Cup",
+  "superCup": "Jordan Super Cup",
+  "notes": "Al Arabi and Dogra replace Al Ahli and Sama Al Sarhan. Recheck feeder licences on every transition.",
+  "access": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Jordan_Super_Cup",
+   "https://en.wikipedia.org/wiki/2025_Jordan_Super_Cup",
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Jordan_FA_Cup"
+  ]
+ },
+ "LBN": {
+  "tiers": [
+   "Premier League",
+   "Second Division"
+  ],
+  "cup": "Lebanese FA Cup",
+  "superCup": "Lebanese Super Cup",
+  "notes": "Bourj withdrew. Akhaa and Tripoli replaced Bourj and Racing. Ghazieh took Mabarra’s top-flight place. Liwa Saida played under the old Ghazieh registration at T2. Preserve all three identities.",
+  "access": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lebanese_FA_Cup",
+   "https://en.wikipedia.org/wiki/Lebanese_Super_Cup",
+   "https://www.rsssf.org/tablesl/lebcuphist.html"
+  ]
+ },
+ "TJK": {
+  "tiers": [
+   "Higher League",
+   "First League"
+  ],
+  "cup": "Tajik Cup",
+  "superCup": "Tajik Super Cup",
+  "notes": "One direct exchange plus runners-up playoff against T1 playoff entrant. Norak excluded after round eight.",
+  "access": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/2026_Tajik_Super_Cup",
+   "https://en.wikipedia.org/wiki/2025_Tajik_Super_Cup",
+   "https://en.wikipedia.org/wiki/Tajik_Supercup"
+  ]
+ },
+ "TKM": {
+  "tiers": [
+   "Ýokary Liga",
+   "Birinji Liga"
+  ],
+  "cup": "Turkmenistan Cup",
+  "superCup": "Turkmenistan Super Cup",
+  "notes": "Five regional qualifiers in a single round robin. Federation lists Naýbaşy first despite preliminary reports naming Oguz. Regional fields incomplete. No automatic movement established.",
+  "access": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Turkmenistan_Super_Cup",
+   "https://www.the-afc.com/en/club/afc_cup/news/five-star_altyn_asyr_lift_turkmenistan_super_cup.html",
+   "https://en.wikipedia.org/wiki/2026_Turkmenistan_Cup"
+  ]
+ },
+ "KGZ": {
+  "tiers": [
+   "Jogorku Liga",
+   "First League"
+  ],
+  "cup": "Kyrgyz Cup",
+  "superCup": "Kyrgyz Super Cup",
+  "notes": "Two relegated from 16 in 2026. Twelve lower clubs across north and south. Verify admissions and distinguish separate First League Cup.",
+  "access": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "references": [
+   "https://www.rsssf.org/tablesk/kyrgsupcuphist.html",
+   "https://en.wikipedia.org/wiki/Kyrgyzstan_Super_Cup",
+   "https://www.the-afc.com/en/about_afc/member_associations/news/super_cup_winners_dordoi_bask_in_double_delight.html"
+  ]
+ },
+ "SYR": {
+  "tiers": [
+   "Premier League",
+   "First Division"
+  ],
+  "cup": "Syrian Cup",
+  "superCup": "Syrian Super Cup",
+  "notes": "January revision supersedes December draw. Five home/away pools, winners in neutral final pool. September 2026 classification draw has 40 sides in six pools, first two per pool and two best thirds advance.",
+  "access": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Syrian_Super_Cup",
+   "https://www.rsssf.org/tabless/syrcuphist.html"
+  ]
+ },
+ "YEM": {
+  "tiers": [
+   "Division One",
+   "Second Division"
+  ],
+  "cup": "Republic Cup",
+  "superCup": "Yemeni Super Cup",
+  "notes": "Twenty drawn in four clusters, three Aden clubs absent, four promoted before the April 2026 start. No concurrency between those editions.",
+  "access": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "references": [
+   "https://en.wikipedia.org/wiki/Yemeni_Super_Cup",
+   "https://en.wikipedia.org/wiki/2025%E2%80%9326_Republic_Cup_%28Yemen%29"
+  ]
+ }
+}

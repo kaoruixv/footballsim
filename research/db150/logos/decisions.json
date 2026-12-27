@@ -1,0 +1,2405 @@
+{
+  "008c89a6384b8fc06717": {
+    "association": "SRB",
+    "candidates": [
+      "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "OFK Vrsac",
+    "name": "OFK Vršac",
+    "reason": "shared",
+    "selected": "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92",
+    "shared": [
+      "008c89a6384b8fc06717",
+      "1d88489a7b5a7bd01451"
+    ]
+  },
+  "00ae0c620b23f8769e7c": {
+    "association": "CRO",
+    "candidates": [
+      "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "HNK Cibalia Vinkovci",
+    "name": "HNK Cibalia",
+    "reason": "shared",
+    "selected": "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082",
+    "shared": [
+      "00ae0c620b23f8769e7c",
+      "62f8b5b9e5f3cfcce469"
+    ]
+  },
+  "03478534f3014258fac7": {
+    "association": "SVK",
+    "candidates": [
+      "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Banik Lehota pod Vtacnikom",
+    "name": "Lehota p. Vtáčnikom",
+    "reason": "shared",
+    "selected": "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4",
+    "shared": [
+      "03478534f3014258fac7",
+      "eb20932eb5afb7e1e131"
+    ]
+  },
+  "03f777775f18c7fe55f6": {
+    "association": "LUX",
+    "candidates": [
+      "26eaae263dd4383b5f3c94b4d87244f51df0133f1b208f44593a79637c1dec4f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Luxembourg City",
+    "name": "Luxembourg City",
+    "reason": "shared",
+    "selected": "26eaae263dd4383b5f3c94b4d87244f51df0133f1b208f44593a79637c1dec4f",
+    "shared": [
+      "03f777775f18c7fe55f6",
+      "7acd0d42da19a619ce9a"
+    ]
+  },
+  "048ad6d279d228271bec": {
+    "association": "GER",
+    "candidates": [
+      "25f3ca3f3a956f6be9e21d5fb45597344c40cfe9f0d8f1615f3d297ad341bea4",
+      "67e801120358a38193ef379577589e50ce138d0906f862e085417e72e95db66f"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "FSV 63 Luckenwalde",
+    "name": "FSV Luckenwalde",
+    "reason": "conflicting-art",
+    "selected": "67e801120358a38193ef379577589e50ce138d0906f862e085417e72e95db66f",
+    "shared": []
+  },
+  "0735cd66cdd429379b67": {
+    "association": "POL",
+    "candidates": [
+      "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Chojniczanka Chojnice",
+    "name": "Chojniczanka Chojnice",
+    "reason": "shared",
+    "selected": "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8",
+    "shared": [
+      "0735cd66cdd429379b67",
+      "855547cb51fd4dc17f60"
+    ]
+  },
+  "097646590121cec27ecc": {
+    "association": "BIH",
+    "candidates": [
+      "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK BSK Banja Luka",
+    "name": "FK BSK (Banja Luka)",
+    "reason": "shared",
+    "selected": "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb",
+    "shared": [
+      "097646590121cec27ecc",
+      "e6743c695e42387a7dc8"
+    ]
+  },
+  "0a85b1e6f2d87f7ea4f8": {
+    "association": "ARM",
+    "candidates": [
+      "19c30bb6fba56ad7a019b7be8326c62631755d38d026f27ed19183bc447215ae"
+    ],
+    "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+    "label": "FC Sardarapat II",
+    "name": "Sardarapat-2 (Armavir)",
+    "reason": "shared",
+    "selected": "19c30bb6fba56ad7a019b7be8326c62631755d38d026f27ed19183bc447215ae",
+    "shared": [
+      "0a85b1e6f2d87f7ea4f8",
+      "e8a2832cc228bf96f26f"
+    ]
+  },
+  "0bd0809a12d5cbe490e1": {
+    "association": "ROU",
+    "candidates": [
+      "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Bihor 1902",
+    "name": "FC Bihor Oradea",
+    "reason": "shared",
+    "selected": "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94",
+    "shared": [
+      "0bd0809a12d5cbe490e1",
+      "32ce99b86662ea42aebd"
+    ]
+  },
+  "0cf7761dbcbfd963aca4": {
+    "association": "HUN",
+    "candidates": [
+      "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+    ],
+    "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+    "label": "SZEGED-CSANÁD GROSICS AKADÉMIA",
+    "name": "Szeged 2011",
+    "reason": "shared",
+    "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+    "shared": [
+      "0cf7761dbcbfd963aca4",
+      "b119c7fc2bc2818a090b",
+      "d83b7b200b14f7765df6"
+    ]
+  },
+  "0ec27ce2e36f0d1ca752": {
+    "association": "ROU",
+    "candidates": [
+      "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSC 1599 Selimbar",
+    "name": "CS Comunal 1599 Șelimbăr",
+    "reason": "shared",
+    "selected": "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f",
+    "shared": [
+      "0ec27ce2e36f0d1ca752",
+      "3935757a5193506371c6"
+    ]
+  },
+  "0f629592b67040a8e32a": {
+    "association": "ALB",
+    "candidates": [
+      "6e52c9c5d4f8834121a00fc373830fc2575547a8104cad6adf82ad85f3a92de9"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Besëlidhja",
+    "name": "Beselidhja",
+    "reason": "shared",
+    "selected": "6e52c9c5d4f8834121a00fc373830fc2575547a8104cad6adf82ad85f3a92de9",
+    "shared": [
+      "0f629592b67040a8e32a",
+      "e88b7f08e26976e4e1b6"
+    ]
+  },
+  "12247f505fb3a373e3ed": {
+    "association": "ALB",
+    "candidates": [
+      "ab5cb179b04e9a0eff58cc8c4d6dacb9abbc06c4365ad9aac43f863e0479b65e"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Pogradeci",
+    "name": "Pogradeci",
+    "reason": "shared",
+    "selected": "ab5cb179b04e9a0eff58cc8c4d6dacb9abbc06c4365ad9aac43f863e0479b65e",
+    "shared": [
+      "12247f505fb3a373e3ed",
+      "e3b443ee2a1d8568237c"
+    ]
+  },
+  "167360e7690f8006d6ac": {
+    "association": "WAL",
+    "candidates": [
+      "b936ae24e073b02f75e0bb99b8008f07f866a1b95be98238def0b6e0a5ee5709"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Gresford Athletic",
+    "name": "Gresford Athletic",
+    "reason": "shared",
+    "selected": "b936ae24e073b02f75e0bb99b8008f07f866a1b95be98238def0b6e0a5ee5709",
+    "shared": [
+      "167360e7690f8006d6ac",
+      "6e34caee6ca0847971c5"
+    ]
+  },
+  "17504fa1b983fc9705ed": {
+    "association": "CZE",
+    "candidates": [
+      "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Trinec",
+    "name": "Trinec",
+    "reason": "shared",
+    "selected": "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5",
+    "shared": [
+      "17504fa1b983fc9705ed",
+      "679f9d9571c4caf4a2dc"
+    ]
+  },
+  "1861a5d0f55edc3dad10": {
+    "association": "LUX",
+    "candidates": [
+      "e2c01617c000d0eedfafeb30cf6dd24fbc08116931af52509346b2141021b1fd"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Lorentzweiler",
+    "name": "FC Lorentzweiler",
+    "reason": "shared",
+    "selected": "e2c01617c000d0eedfafeb30cf6dd24fbc08116931af52509346b2141021b1fd",
+    "shared": [
+      "1861a5d0f55edc3dad10",
+      "2b3c3274c0d599f53195"
+    ]
+  },
+  "1b47b880949dbeb31d6d": {
+    "association": "ALB",
+    "candidates": [
+      "1ecb40554487c401d000d0072a0e5ddb947a2187069f126e01b88a6e413c7af4"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Oriku",
+    "name": "Oriku",
+    "reason": "shared",
+    "selected": "1ecb40554487c401d000d0072a0e5ddb947a2187069f126e01b88a6e413c7af4",
+    "shared": [
+      "1b47b880949dbeb31d6d",
+      "419bb7157e99a9c06cb7"
+    ]
+  },
+  "1b57248f50246b7cc502": {
+    "association": "UKR",
+    "candidates": [
+      "45ff5b672bba6670329c8b2d12acdb6f4cb3a1dae573b06fe7f2cfcdaa5678e0"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Olexandrija",
+    "name": "Olexandrija",
+    "reason": "identity",
+    "selected": "45ff5b672bba6670329c8b2d12acdb6f4cb3a1dae573b06fe7f2cfcdaa5678e0",
+    "shared": []
+  },
+  "1d88489a7b5a7bd01451": {
+    "association": "SRB",
+    "candidates": [
+      "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "OFK Vrsac",
+    "name": "Vršac",
+    "reason": "shared",
+    "selected": "65180a8dfa91e10246fd577f796d62b7d79a47f23da2547b56486d2a9ed3dd92",
+    "shared": [
+      "008c89a6384b8fc06717",
+      "1d88489a7b5a7bd01451"
+    ]
+  },
+  "1dc36f99f8302be50dfe": {
+    "association": "CRO",
+    "candidates": [
+      "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Jadran Luka Ploce",
+    "name": "Jadran Ploče",
+    "reason": "shared",
+    "selected": "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb",
+    "shared": [
+      "1dc36f99f8302be50dfe",
+      "4a076b0ce8af768e6d3b"
+    ]
+  },
+  "1e253b5ab993b1f58b66": {
+    "association": "LUX",
+    "candidates": [
+      "91ad5935cafb5d0a92f892b7f68cb2da24bcf50be61acf2bd2c70d1f1f8f5dac"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Marisca Mersch",
+    "name": "Mersch",
+    "reason": "shared",
+    "selected": "91ad5935cafb5d0a92f892b7f68cb2da24bcf50be61acf2bd2c70d1f1f8f5dac",
+    "shared": [
+      "1e253b5ab993b1f58b66",
+      "7e7894b457ae1bcea38d"
+    ]
+  },
+  "1fc880864f8dd5e8e906": {
+    "association": "ROU",
+    "candidates": [
+      "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "ACSM Resita",
+    "name": "Resita",
+    "reason": "shared",
+    "selected": "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa",
+    "shared": [
+      "1fc880864f8dd5e8e906",
+      "26556f228a2abdc520ee"
+    ]
+  },
+  "20ae5c879c157a725b79": {
+    "association": "POL",
+    "candidates": [
+      "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Olimpia Grudziadz",
+    "name": "Olimpia Grudziądz",
+    "reason": "shared",
+    "selected": "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c",
+    "shared": [
+      "20ae5c879c157a725b79",
+      "b39b846843775ee01a1c"
+    ]
+  },
+  "22efbfd36fa7605d28ec": {
+    "association": "ENG",
+    "candidates": [
+      "4f8b615b23cf748c9345c3b8add1fae1e48de0b92557bea78c7984005a6f980a",
+      "d755277a194dbe0fc135d40d87de59a210b48fd832147791851c123603a9b34b"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Scarborough Athletic",
+    "name": "Scarborough Athletic",
+    "reason": "conflicting-art",
+    "selected": "4f8b615b23cf748c9345c3b8add1fae1e48de0b92557bea78c7984005a6f980a",
+    "shared": []
+  },
+  "26556f228a2abdc520ee": {
+    "association": "ROU",
+    "candidates": [
+      "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "ACSM Resita",
+    "name": "CS Muncitoresc Reșița",
+    "reason": "shared",
+    "selected": "debdbf04328206ca5078b116878698eb8e66dfe231c375fdd2c7ecee8f0d4dfa",
+    "shared": [
+      "1fc880864f8dd5e8e906",
+      "26556f228a2abdc520ee"
+    ]
+  },
+  "285b655c51729177299b": {
+    "association": "POL",
+    "candidates": [
+      "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Resovia Rzeszow",
+    "name": "R. Rzeszow",
+    "reason": "shared",
+    "selected": "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1",
+    "shared": [
+      "285b655c51729177299b",
+      "ee4e2c6980ed005ca3b4"
+    ]
+  },
+  "29612f3186f7fb4278ed": {
+    "association": "SVK",
+    "candidates": [
+      "1614beb5511fa7673c8d4eeb662384523e2903799f6bfff2f4507b478c2c395f"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Tatran Presov",
+    "name": "FC Tatran Prešov",
+    "reason": "identity",
+    "selected": "1614beb5511fa7673c8d4eeb662384523e2903799f6bfff2f4507b478c2c395f",
+    "shared": []
+  },
+  "2982a57f25472056a161": {
+    "association": "ROU",
+    "candidates": [
+      "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSM Slatina",
+    "name": "CSM Slatina",
+    "reason": "shared",
+    "selected": "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0",
+    "shared": [
+      "2982a57f25472056a161",
+      "7b0e0c8a13e8c1bcdfc6"
+    ]
+  },
+  "29cf9ff9702a300ad54b": {
+    "association": "GER",
+    "candidates": [
+      "408c988884b23151596de4df32f085e81a4cc067f713479dc1254a1d3056f48f",
+      "9b792ed5b72f2447e4dd86ad6c3018a3c3a4f7078488601a8e8178e31127738b"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Chemnitzer FC",
+    "name": "Chemnitzer FC",
+    "reason": "conflicting-art",
+    "selected": "9b792ed5b72f2447e4dd86ad6c3018a3c3a4f7078488601a8e8178e31127738b",
+    "shared": []
+  },
+  "2b3c3274c0d599f53195": {
+    "association": "LUX",
+    "candidates": [
+      "e2c01617c000d0eedfafeb30cf6dd24fbc08116931af52509346b2141021b1fd"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Lorentzweiler",
+    "name": "Lorentzweiler",
+    "reason": "shared",
+    "selected": "e2c01617c000d0eedfafeb30cf6dd24fbc08116931af52509346b2141021b1fd",
+    "shared": [
+      "1861a5d0f55edc3dad10",
+      "2b3c3274c0d599f53195"
+    ]
+  },
+  "2b92238ade9cd34b5b76": {
+    "association": "MKD",
+    "candidates": [
+      "3d8e35e1c4c8f7a3af68c792a208a81671009319a8ce34392fc0d8391bdf72b1"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Shkendija Aracinovo 77",
+    "name": "Shkëndija 77",
+    "reason": "shared",
+    "selected": "3d8e35e1c4c8f7a3af68c792a208a81671009319a8ce34392fc0d8391bdf72b1",
+    "shared": [
+      "2b92238ade9cd34b5b76",
+      "6a10d113b9bb1e15e10e"
+    ]
+  },
+  "2ca915e9f2778f2b9fc2": {
+    "association": "KOS",
+    "candidates": [
+      "edb3acdd797cf765db70789c69ecb290f19b28dd28c1b155ba4dcb45797b44a6"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Vushtrria",
+    "name": "Vushtrria",
+    "reason": "shared",
+    "selected": "edb3acdd797cf765db70789c69ecb290f19b28dd28c1b155ba4dcb45797b44a6",
+    "shared": [
+      "2ca915e9f2778f2b9fc2",
+      "fc8e82126bf011d9db8b"
+    ]
+  },
+  "2dffaed7c0589eaf5804": {
+    "association": "ROU",
+    "candidates": [
+      "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Gloria Bistrita",
+    "name": "CS Gloria 2018 Bistrița",
+    "reason": "shared",
+    "selected": "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb",
+    "shared": [
+      "2dffaed7c0589eaf5804",
+      "ea13fa1f19593c6c86c6"
+    ]
+  },
+  "2e3ceb8500a037e0637d": {
+    "association": "AUT",
+    "candidates": [
+      "dcf57f4821754c932676d46d7d90870edccb517ba0ecf2860015649e84d47881",
+      "f97ea3dd03a8c6fb2080ce411daf5f69eadb56692b5a2cfe8535630da7b515f3"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Sturm Graz II",
+    "name": "SK Sturm Graz II",
+    "reason": "conflicting-art",
+    "selected": "f97ea3dd03a8c6fb2080ce411daf5f69eadb56692b5a2cfe8535630da7b515f3",
+    "shared": []
+  },
+  "2ef7dbc04d49c1157059": {
+    "association": "BUL",
+    "candidates": [
+      "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Fratria ",
+    "name": "Fratriya (Benkovski)",
+    "reason": "shared",
+    "selected": "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b",
+    "shared": [
+      "2ef7dbc04d49c1157059",
+      "81cb6449c4862edeee46"
+    ]
+  },
+  "32ce99b86662ea42aebd": {
+    "association": "ROU",
+    "candidates": [
+      "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Bihor 1902",
+    "name": "Bihor Oradea",
+    "reason": "shared",
+    "selected": "826f861b50b0c11f50ee3c6d5384f915448a4e575cdc08210bf3db429e576a94",
+    "shared": [
+      "0bd0809a12d5cbe490e1",
+      "32ce99b86662ea42aebd"
+    ]
+  },
+  "34d1739737322e1f158a": {
+    "association": "NIR",
+    "candidates": [
+      "d44562b6f3583968023c404f1428d7a3fb4c74ccb3221d5296c0466a0907a4a6"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Harland & Wolff Welders FSC",
+    "name": "H&W Welders",
+    "reason": "shared",
+    "selected": "d44562b6f3583968023c404f1428d7a3fb4c74ccb3221d5296c0466a0907a4a6",
+    "shared": [
+      "34d1739737322e1f158a",
+      "5eb0d90c31bb04db2f0c"
+    ]
+  },
+  "364472eabcaf90cecacd": {
+    "association": "DEN",
+    "candidates": [
+      "e7408bdc05edbcc5d334e1b5f895b6c2faf01bd5199678b5ff893bb1c900eac6"
+    ],
+    "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+    "label": "Hvidovre IF",
+    "name": "Hvidovre IF",
+    "reason": "alias",
+    "selected": "e7408bdc05edbcc5d334e1b5f895b6c2faf01bd5199678b5ff893bb1c900eac6",
+    "shared": []
+  },
+  "37619168a2e350b20807": {
+    "association": "ISR",
+    "candidates": [
+      "abdc9130993b7dec3ec65288051154752b844146f66c5afa7bdab913db08464b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "SC Kiryat Yam",
+    "name": "M.S. Kiryat Yam",
+    "reason": "shared",
+    "selected": "abdc9130993b7dec3ec65288051154752b844146f66c5afa7bdab913db08464b",
+    "shared": [
+      "37619168a2e350b20807",
+      "e99320c6ae23e4bc48c8"
+    ]
+  },
+  "3935757a5193506371c6": {
+    "association": "ROU",
+    "candidates": [
+      "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSC 1599 Selimbar",
+    "name": "CSC 1599 Șelimbăr",
+    "reason": "shared",
+    "selected": "65f3ab409239832c36a5cb4f30adcf1477f5aae0511a75ef942853e47999517f",
+    "shared": [
+      "0ec27ce2e36f0d1ca752",
+      "3935757a5193506371c6"
+    ]
+  },
+  "3c1f4f5c60a9b6b7230f": {
+    "association": "WAL",
+    "candidates": [
+      "7238f93bc9ff3db557c59349a9137fed9eaaea4973d0c9592403ab300aa86f5f"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Trefelin Boys & Girls Club",
+    "name": "Trefelin",
+    "reason": "identity",
+    "selected": "7238f93bc9ff3db557c59349a9137fed9eaaea4973d0c9592403ab300aa86f5f",
+    "shared": []
+  },
+  "40398b9ab31dd9ea77da": {
+    "association": "ISR",
+    "candidates": [
+      "29a6e3bf62b098e738fdc72a34f2b35fc54580a181cd25c27b7fdec561f93bf2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "SC Kfar Qasem",
+    "name": "Kafr Qasim",
+    "reason": "shared",
+    "selected": "29a6e3bf62b098e738fdc72a34f2b35fc54580a181cd25c27b7fdec561f93bf2",
+    "shared": [
+      "40398b9ab31dd9ea77da",
+      "683452b3bc5f777226d3"
+    ]
+  },
+  "40855f7d32096f2d3645": {
+    "association": "LUX",
+    "candidates": [
+      "575cf54241b7f5fbc9c5040d7790dc62a82eb002b55c4d6a5d5610771d311b3b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Mamer 32",
+    "name": "FC Mamer 32",
+    "reason": "shared",
+    "selected": "575cf54241b7f5fbc9c5040d7790dc62a82eb002b55c4d6a5d5610771d311b3b",
+    "shared": [
+      "40855f7d32096f2d3645",
+      "7e5234fd19971ddd12c5"
+    ]
+  },
+  "40b3ec18ca5b04c90730": {
+    "association": "MDA",
+    "candidates": [
+      "60f6b59652b555b8ceab0b5d8e0bddfd8f7498d173cdd18dced987fcae6159e3"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Stăuceni",
+    "name": "Stăuceni",
+    "reason": "shared",
+    "selected": "60f6b59652b555b8ceab0b5d8e0bddfd8f7498d173cdd18dced987fcae6159e3",
+    "shared": [
+      "40b3ec18ca5b04c90730",
+      "eb607b5da63d22d21917"
+    ]
+  },
+  "40bae3307b58d9add0f0": {
+    "association": "CRO",
+    "candidates": [
+      "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Karlovac 1919",
+    "name": "Karlovac 1919",
+    "reason": "shared",
+    "selected": "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd",
+    "shared": [
+      "40bae3307b58d9add0f0",
+      "d606da3944d12a0e58d8"
+    ]
+  },
+  "419bb7157e99a9c06cb7": {
+    "association": "ALB",
+    "candidates": [
+      "1ecb40554487c401d000d0072a0e5ddb947a2187069f126e01b88a6e413c7af4"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Oriku",
+    "name": "KF Oriku",
+    "reason": "shared",
+    "selected": "1ecb40554487c401d000d0072a0e5ddb947a2187069f126e01b88a6e413c7af4",
+    "shared": [
+      "1b47b880949dbeb31d6d",
+      "419bb7157e99a9c06cb7"
+    ]
+  },
+  "42294d60ef76b4641a1e": {
+    "association": "WAL",
+    "candidates": [
+      "d0dbfefcca09cb6dfca2b42495bd9d82f9184bc1236f6b2437ced7d55e0fcd20"
+    ],
+    "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+    "label": "Trefelin BGC",
+    "name": "Trefelin BGC",
+    "reason": "identity,profile",
+    "selected": "d0dbfefcca09cb6dfca2b42495bd9d82f9184bc1236f6b2437ced7d55e0fcd20",
+    "shared": []
+  },
+  "4253906ee57f2be2f3ae": {
+    "association": "ISR",
+    "candidates": [
+      "3af8828626be09aef1a89b2c4631316a59d49d4e9695240255fabc66be40c359"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Hapoel Kfar Shalem",
+    "name": "H. Kfar Shalem",
+    "reason": "shared",
+    "selected": "3af8828626be09aef1a89b2c4631316a59d49d4e9695240255fabc66be40c359",
+    "shared": [
+      "4253906ee57f2be2f3ae",
+      "868d067aa20c33c6cb3f"
+    ]
+  },
+  "4294d737d4133b59efe5": {
+    "association": "ESP",
+    "candidates": [
+      "d50647b39f8a88bb81e5037b0cc0f041fd78ce1b26db5d418bc31935e1a81cc2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Reus FC Reddis",
+    "name": "Reus",
+    "reason": "shared",
+    "selected": "d50647b39f8a88bb81e5037b0cc0f041fd78ce1b26db5d418bc31935e1a81cc2",
+    "shared": [
+      "4294d737d4133b59efe5",
+      "80780b7cbfa6cc675f09"
+    ]
+  },
+  "437d02a0e73b2701d2bf": {
+    "association": "MDA",
+    "candidates": [
+      "3a8648b0248d67e40f476a80a3755b74b02284efc2329b864e885105f3e30979"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSF Spartanii Sportul Selemet",
+    "name": "Sp. Sportul",
+    "reason": "shared",
+    "selected": "3a8648b0248d67e40f476a80a3755b74b02284efc2329b864e885105f3e30979",
+    "shared": [
+      "437d02a0e73b2701d2bf",
+      "799f22e5ecce96cc8ff7"
+    ]
+  },
+  "43d8e13a964a0753e845": {
+    "association": "POR",
+    "candidates": [
+      "6dd6ada5b025a84fc19164ad84664e4256ab38c35fc49eef44caf1886142678c",
+      "70ef2260b4bb93daba3a7b207027d9f42554b7e068c68daa4b940ba77ee53050"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Caldas SC",
+    "name": "Caldas SC",
+    "reason": "conflicting-art",
+    "selected": "70ef2260b4bb93daba3a7b207027d9f42554b7e068c68daa4b940ba77ee53050",
+    "shared": []
+  },
+  "43dda57295eb460f0e1c": {
+    "association": "KOS",
+    "candidates": [
+      "f94e2876a02521c99ce4aad77cd39ea44b9a8b457c192ac3a359f750299d0562"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Feronikeli 74",
+    "name": "KF Feronikeli",
+    "reason": "shared",
+    "selected": "f94e2876a02521c99ce4aad77cd39ea44b9a8b457c192ac3a359f750299d0562",
+    "shared": [
+      "43dda57295eb460f0e1c",
+      "ca1bd7cf43d2461a1c7c"
+    ]
+  },
+  "45a3940060c7e7de29f0": {
+    "association": "LUX",
+    "candidates": [
+      "009316e741015fcc4993cf0caff2957e55b50b90847819b3b85d81da1ca0577f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Rodange 91",
+    "name": "FC Rodange 91",
+    "reason": "shared",
+    "selected": "009316e741015fcc4993cf0caff2957e55b50b90847819b3b85d81da1ca0577f",
+    "shared": [
+      "45a3940060c7e7de29f0",
+      "eb7bcb11aeae998d9c9a"
+    ]
+  },
+  "4636fc7fb9c7a448173c": {
+    "association": "CRO",
+    "candidates": [
+      "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Kustosija Zagreb",
+    "name": "Kustosija",
+    "reason": "shared",
+    "selected": "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937",
+    "shared": [
+      "4636fc7fb9c7a448173c",
+      "e06e266055e7ca85ddee"
+    ]
+  },
+  "46b68f29d3a9c055bdcd": {
+    "association": "AND",
+    "candidates": [
+      "1f6b249de4dcbf6ea9b7e2ef4734d9557d76f677f9662c041d528bd89aaff27c"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CE Casa de Portugal",
+    "name": "Casa de Portugal",
+    "reason": "shared",
+    "selected": "1f6b249de4dcbf6ea9b7e2ef4734d9557d76f677f9662c041d528bd89aaff27c",
+    "shared": [
+      "46b68f29d3a9c055bdcd",
+      "97c2aaf90d819e1f5ded"
+    ]
+  },
+  "4932777abd6b9cc857be": {
+    "association": "GER",
+    "candidates": [
+      "9d025c4f200b8541b78265071708e232ff8d455d86282ad4c02c0f5218ba7588",
+      "bba6f446818f45e883d21677d454c4c64ddc3ffa8a77f7774f009ca5bfe9b98d"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "SV Rödinghausen",
+    "name": "SV Rödinghausen",
+    "reason": "conflicting-art",
+    "selected": "9d025c4f200b8541b78265071708e232ff8d455d86282ad4c02c0f5218ba7588",
+    "shared": []
+  },
+  "4a076b0ce8af768e6d3b": {
+    "association": "CRO",
+    "candidates": [
+      "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Jadran Luka Ploce",
+    "name": "Jadran LP",
+    "reason": "shared",
+    "selected": "fa7f4e11312c1efc312a60781186dc186d2b5ca5cc55964b88d3982872195eeb",
+    "shared": [
+      "1dc36f99f8302be50dfe",
+      "4a076b0ce8af768e6d3b"
+    ]
+  },
+  "4d4a22441496f72bc5f3": {
+    "association": "WAL",
+    "candidates": [
+      "026867e30781859e7bbda47b2a8a94a2d85dd0685e3f5abd336c26c18cc0405b"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Holywell Town",
+    "name": "Holywell",
+    "reason": "identity",
+    "selected": "026867e30781859e7bbda47b2a8a94a2d85dd0685e3f5abd336c26c18cc0405b",
+    "shared": []
+  },
+  "50c8d2d79249f20a238a": {
+    "association": "AUT",
+    "candidates": [
+      "19f96d0fcd7229508c76b2fd2b76559c688a3f96a2a62a78a5a8c892d0b18abb",
+      "c25ae62590a62f0f66f5a12d6cde08512040c6a6322eef12c0be976e8801e86f"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Kapfenberger SV",
+    "name": "Kapfenberger SV",
+    "reason": "conflicting-art",
+    "selected": "19f96d0fcd7229508c76b2fd2b76559c688a3f96a2a62a78a5a8c892d0b18abb",
+    "shared": []
+  },
+  "5290e922c6cb08528d08": {
+    "association": "ALB",
+    "candidates": [
+      "0eca1e159efbe496ecf7799b80d5c26766ea9a3993bdc7833d49ec6034404320"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Korabi",
+    "name": "KS Korabi Peshkopi",
+    "reason": "shared",
+    "selected": "0eca1e159efbe496ecf7799b80d5c26766ea9a3993bdc7833d49ec6034404320",
+    "shared": [
+      "5290e922c6cb08528d08",
+      "f342405f107706fb1e1f"
+    ]
+  },
+  "52b85549960706890ff0": {
+    "association": "ESP",
+    "candidates": [
+      "ef0af518393864d687d10d2c2109ec0665d994e1aeef8566a8a6d9f5e6bdfb36",
+      "fb5296d041d20ce835706bcdb40590acfd156c11bd4165b7d6d7fafc938fbbd8"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Marbella FC",
+    "name": "Marbella FC",
+    "reason": "conflicting-art",
+    "selected": "fb5296d041d20ce835706bcdb40590acfd156c11bd4165b7d6d7fafc938fbbd8",
+    "shared": []
+  },
+  "53a4839f8a649c7bd0a9": {
+    "association": "UKR",
+    "candidates": [
+      "d19a5183801c8f703dd7d63fd71aebb651a115957a085ae1a2ca4ede55616106"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Chornomorets Odesa",
+    "name": "Ch. Odesa",
+    "reason": "identity",
+    "selected": "d19a5183801c8f703dd7d63fd71aebb651a115957a085ae1a2ca4ede55616106",
+    "shared": []
+  },
+  "56a998ef5221308141ca": {
+    "association": "ALB",
+    "candidates": [
+      "f2d5a534e70eb01b904a1394f0eb772d9b5704ee0a5a73c7418235e841d87b8d"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KS Burreli",
+    "name": "Burreli",
+    "reason": "shared",
+    "selected": "f2d5a534e70eb01b904a1394f0eb772d9b5704ee0a5a73c7418235e841d87b8d",
+    "shared": [
+      "56a998ef5221308141ca",
+      "d587c96de5b01b1611ff"
+    ]
+  },
+  "579f365b822c299682d5": {
+    "association": "DEN",
+    "candidates": [
+      "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Middelfart Boldklub",
+    "name": "Middelfart",
+    "reason": "shared",
+    "selected": "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40",
+    "shared": [
+      "579f365b822c299682d5",
+      "7a18b8a2c674f438fcb6"
+    ]
+  },
+  "5b6c02691b0c3c611bb6": {
+    "association": "AUT",
+    "candidates": [
+      "a8fc1f8125fd92750e3145baac9d593d00fb9d29920c8811261bfdbce6f832be",
+      "c660f3bbb1d20cdbcc8fbe60807d9ee59fb838d5bbc144d222d3b57ed87d10c7"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Rapid Wien II",
+    "name": "SK Rapid Wien II",
+    "reason": "conflicting-art",
+    "selected": "c660f3bbb1d20cdbcc8fbe60807d9ee59fb838d5bbc144d222d3b57ed87d10c7",
+    "shared": []
+  },
+  "5bfa5be05b7f3d088261": {
+    "association": "SVN",
+    "candidates": [
+      "b44d3cd65d18bb59343a87feb815cecb04b1b3a55c975673e0d8a5aea5ab840d"
+    ],
+    "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+    "label": "Brinje Grosuplje",
+    "name": "Brinje Grosuplje",
+    "reason": "identity,profile",
+    "selected": "b44d3cd65d18bb59343a87feb815cecb04b1b3a55c975673e0d8a5aea5ab840d",
+    "shared": []
+  },
+  "5c882267b62b09b63c68": {
+    "association": "UKR",
+    "candidates": [
+      "676ba8eae20cd8d91bce771b958b24638c9509fbb7c8292a8025494927f48131"
+    ],
+    "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+    "label": "Bukovyna Chernivtsi",
+    "name": "Bukovyna Chernivtsi",
+    "reason": "identity,profile",
+    "selected": "676ba8eae20cd8d91bce771b958b24638c9509fbb7c8292a8025494927f48131",
+    "shared": []
+  },
+  "5eb0d90c31bb04db2f0c": {
+    "association": "NIR",
+    "candidates": [
+      "d44562b6f3583968023c404f1428d7a3fb4c74ccb3221d5296c0466a0907a4a6"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Harland & Wolff Welders FSC",
+    "name": "Harland & Wolff Welders",
+    "reason": "shared",
+    "selected": "d44562b6f3583968023c404f1428d7a3fb4c74ccb3221d5296c0466a0907a4a6",
+    "shared": [
+      "34d1739737322e1f158a",
+      "5eb0d90c31bb04db2f0c"
+    ]
+  },
+  "6181722d223e7fd32de0": {
+    "association": "ESP",
+    "candidates": [
+      "25ddb05d4f84e20830e2cb459b5d550cb1e52d6f2d89f705c8edb9370a681a2f",
+      "dd2ecdc04a38e966ef5747f6df52d3dc27fe69684ec39144cce0bf7885724b62"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "CD Coria",
+    "name": "Coria",
+    "reason": "conflicting-art",
+    "selected": "dd2ecdc04a38e966ef5747f6df52d3dc27fe69684ec39144cce0bf7885724b62",
+    "shared": []
+  },
+  "62f8b5b9e5f3cfcce469": {
+    "association": "CRO",
+    "candidates": [
+      "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "HNK Cibalia Vinkovci",
+    "name": "Cibalia Vinkovci",
+    "reason": "shared",
+    "selected": "e7143dd2dc95890d7a371ccf54967447fc1d1c368bc5026b7dc37e19829fd082",
+    "shared": [
+      "00ae0c620b23f8769e7c",
+      "62f8b5b9e5f3cfcce469"
+    ]
+  },
+  "679f9d9571c4caf4a2dc": {
+    "association": "CZE",
+    "candidates": [
+      "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Trinec",
+    "name": "FK Třinec",
+    "reason": "shared",
+    "selected": "5dc37d9609ec491b8e34955fd2856b0163fb07cfefa30ecc4dfed4858030a1b5",
+    "shared": [
+      "17504fa1b983fc9705ed",
+      "679f9d9571c4caf4a2dc"
+    ]
+  },
+  "67bf84ec976a5c5bf943": {
+    "association": "ESP",
+    "candidates": [
+      "3e218a10ea06831b8103cd04343fbc8fef64e45d46a27a37a4e671cffaa6d956",
+      "eb2b0a5d765a52a7734c7b6d366fcd5cabc2096c86672b449e702fbd35e6ca51"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "CD Extremadura 1924",
+    "name": "Extremadura",
+    "reason": "conflicting-art",
+    "selected": "3e218a10ea06831b8103cd04343fbc8fef64e45d46a27a37a4e671cffaa6d956",
+    "shared": []
+  },
+  "67d34182d877e025c812": {
+    "association": "SVK",
+    "candidates": [
+      "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Tatran Liptovsky Mikulas",
+    "name": "Liptovský Mikuláš",
+    "reason": "shared",
+    "selected": "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f",
+    "shared": [
+      "67d34182d877e025c812",
+      "6e29ddf9d0abc8ebf3a0"
+    ]
+  },
+  "683452b3bc5f777226d3": {
+    "association": "ISR",
+    "candidates": [
+      "29a6e3bf62b098e738fdc72a34f2b35fc54580a181cd25c27b7fdec561f93bf2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "SC Kfar Qasem",
+    "name": "MS Kafr Qasim",
+    "reason": "shared",
+    "selected": "29a6e3bf62b098e738fdc72a34f2b35fc54580a181cd25c27b7fdec561f93bf2",
+    "shared": [
+      "40398b9ab31dd9ea77da",
+      "683452b3bc5f777226d3"
+    ]
+  },
+  "6958677d5fc9d64d5298": {
+    "association": "MDA",
+    "candidates": [
+      "fc8cecda9c163c0352d8054c892e102b3f5828d0b60242bab9a80dc2291f8c11"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Falesti",
+    "name": "FC Fălești",
+    "reason": "shared",
+    "selected": "fc8cecda9c163c0352d8054c892e102b3f5828d0b60242bab9a80dc2291f8c11",
+    "shared": [
+      "6958677d5fc9d64d5298",
+      "b6d68a425008c1133f08"
+    ]
+  },
+  "6a10d113b9bb1e15e10e": {
+    "association": "MKD",
+    "candidates": [
+      "3d8e35e1c4c8f7a3af68c792a208a81671009319a8ce34392fc0d8391bdf72b1"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Shkendija Aracinovo 77",
+    "name": "Shkëndija Haraçinë 77",
+    "reason": "shared",
+    "selected": "3d8e35e1c4c8f7a3af68c792a208a81671009319a8ce34392fc0d8391bdf72b1",
+    "shared": [
+      "2b92238ade9cd34b5b76",
+      "6a10d113b9bb1e15e10e"
+    ]
+  },
+  "6d1c2e8010ca36acb987": {
+    "association": "ENG",
+    "candidates": [
+      "26e90c11289f3cf2ac35e98daf5a065a41ba7a84e6dec6277ba7dee11f1a08e7",
+      "58e996dce6866b005456971170f71694d71d6d8066fb815e52c90d41def9790c"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Warrington Rylands",
+    "name": "Warrington Rylands 1906",
+    "reason": "conflicting-art",
+    "selected": "58e996dce6866b005456971170f71694d71d6d8066fb815e52c90d41def9790c",
+    "shared": []
+  },
+  "6e29ddf9d0abc8ebf3a0": {
+    "association": "SVK",
+    "candidates": [
+      "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Tatran Liptovsky Mikulas",
+    "name": "MFK Tatran Liptovský Mikuláš",
+    "reason": "shared",
+    "selected": "97b7b7168c3b99ea02504fae7c14ee1ae8b55c653edff9b42ed40cfe6d799a0f",
+    "shared": [
+      "67d34182d877e025c812",
+      "6e29ddf9d0abc8ebf3a0"
+    ]
+  },
+  "6e34caee6ca0847971c5": {
+    "association": "WAL",
+    "candidates": [
+      "b936ae24e073b02f75e0bb99b8008f07f866a1b95be98238def0b6e0a5ee5709"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Gresford Athletic",
+    "name": "Gresford",
+    "reason": "shared",
+    "selected": "b936ae24e073b02f75e0bb99b8008f07f866a1b95be98238def0b6e0a5ee5709",
+    "shared": [
+      "167360e7690f8006d6ac",
+      "6e34caee6ca0847971c5"
+    ]
+  },
+  "6eaf6a6bb4db5508a32d": {
+    "association": "SRB",
+    "candidates": [
+      "b2d2f458a44ab19f10803b0575ff162b7d465e516a198e9a1cb886fc196b0ad9"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Mačva",
+    "name": "Mačva",
+    "reason": "identity",
+    "selected": "b2d2f458a44ab19f10803b0575ff162b7d465e516a198e9a1cb886fc196b0ad9",
+    "shared": []
+  },
+  "716212d40480b1700b21": {
+    "association": "SVK",
+    "candidates": [
+      "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Dynamo Malzenice",
+    "name": "Malženice",
+    "reason": "shared",
+    "selected": "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7",
+    "shared": [
+      "716212d40480b1700b21",
+      "735dd6cf98e2ead5f607"
+    ]
+  },
+  "735dd6cf98e2ead5f607": {
+    "association": "SVK",
+    "candidates": [
+      "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Dynamo Malzenice",
+    "name": "OFK Dynamo Malženice",
+    "reason": "shared",
+    "selected": "d470db363459d345c1723d6c561db50f83ec7a680e3ae41ddb0eaeabd6033bf7",
+    "shared": [
+      "716212d40480b1700b21",
+      "735dd6cf98e2ead5f607"
+    ]
+  },
+  "75c11afc705816cbf94a": {
+    "association": "BUL",
+    "candidates": [
+      "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Yantra Gabrovo",
+    "name": "Jantra 2019 (Gabrovo)",
+    "reason": "shared",
+    "selected": "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96",
+    "shared": [
+      "75c11afc705816cbf94a",
+      "fecc2440f3dbe472ea06"
+    ]
+  },
+  "799f22e5ecce96cc8ff7": {
+    "association": "MDA",
+    "candidates": [
+      "3a8648b0248d67e40f476a80a3755b74b02284efc2329b864e885105f3e30979"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSF Spartanii Sportul Selemet",
+    "name": "Spartanii Sportul",
+    "reason": "shared",
+    "selected": "3a8648b0248d67e40f476a80a3755b74b02284efc2329b864e885105f3e30979",
+    "shared": [
+      "437d02a0e73b2701d2bf",
+      "799f22e5ecce96cc8ff7"
+    ]
+  },
+  "79a113d2b87c000de4c6": {
+    "association": "SRB",
+    "candidates": [
+      "55b9829fbb97269cda3295664367a12cd0fd943818000c0b535c9f036f9ef93f"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "FK Javor-Matis Ivanjica",
+    "name": "Javor (Ivanjica)",
+    "reason": "identity",
+    "selected": "55b9829fbb97269cda3295664367a12cd0fd943818000c0b535c9f036f9ef93f",
+    "shared": []
+  },
+  "7a18b8a2c674f438fcb6": {
+    "association": "DEN",
+    "candidates": [
+      "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Middelfart Boldklub",
+    "name": "Middelfart BK",
+    "reason": "shared",
+    "selected": "851433e3f2178b10c01714c75aa4a90dc754a828f271d411a69c20cf6d16ed40",
+    "shared": [
+      "579f365b822c299682d5",
+      "7a18b8a2c674f438fcb6"
+    ]
+  },
+  "7a3e308ec800d2d0791e": {
+    "association": "AND",
+    "candidates": [
+      "12380647b1e4fa38d74a216f78b0d01b25eb2131501a7886b2750a62f62068df"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Sporting Club Escaldes",
+    "name": "Sporting Club d'Escaldes",
+    "reason": "shared",
+    "selected": "12380647b1e4fa38d74a216f78b0d01b25eb2131501a7886b2750a62f62068df",
+    "shared": [
+      "7a3e308ec800d2d0791e",
+      "bce55f398ef3cd2875d0"
+    ]
+  },
+  "7acd0d42da19a619ce9a": {
+    "association": "LUX",
+    "candidates": [
+      "26eaae263dd4383b5f3c94b4d87244f51df0133f1b208f44593a79637c1dec4f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Luxembourg City",
+    "name": "FC Luxemburg City",
+    "reason": "shared",
+    "selected": "26eaae263dd4383b5f3c94b4d87244f51df0133f1b208f44593a79637c1dec4f",
+    "shared": [
+      "03f777775f18c7fe55f6",
+      "7acd0d42da19a619ce9a"
+    ]
+  },
+  "7b0e0c8a13e8c1bcdfc6": {
+    "association": "ROU",
+    "candidates": [
+      "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSM Slatina",
+    "name": "Slatina",
+    "reason": "shared",
+    "selected": "c85e3134cbb74ed5e9861c7891d7887bedaa140976553ba8d01a422ab8c825b0",
+    "shared": [
+      "2982a57f25472056a161",
+      "7b0e0c8a13e8c1bcdfc6"
+    ]
+  },
+  "7df224799db963d3ce74": {
+    "association": "ENG",
+    "candidates": [
+      "18e7d41a0ef6acc1456669ae67a1b56366a4b2ac4fe79fe529ada6f472f03d0d",
+      "c7139d1d1ec155888621ab43094b1d91cdb3deb4874fd83ab8e29572476c6da6"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "St Albans City",
+    "name": "St Albans City",
+    "reason": "conflicting-art",
+    "selected": "18e7d41a0ef6acc1456669ae67a1b56366a4b2ac4fe79fe529ada6f472f03d0d",
+    "shared": []
+  },
+  "7e5234fd19971ddd12c5": {
+    "association": "LUX",
+    "candidates": [
+      "575cf54241b7f5fbc9c5040d7790dc62a82eb002b55c4d6a5d5610771d311b3b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Mamer 32",
+    "name": "Mamer 32",
+    "reason": "shared",
+    "selected": "575cf54241b7f5fbc9c5040d7790dc62a82eb002b55c4d6a5d5610771d311b3b",
+    "shared": [
+      "40855f7d32096f2d3645",
+      "7e5234fd19971ddd12c5"
+    ]
+  },
+  "7e7894b457ae1bcea38d": {
+    "association": "LUX",
+    "candidates": [
+      "91ad5935cafb5d0a92f892b7f68cb2da24bcf50be61acf2bd2c70d1f1f8f5dac"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Marisca Mersch",
+    "name": "FC Marisca Mersch",
+    "reason": "shared",
+    "selected": "91ad5935cafb5d0a92f892b7f68cb2da24bcf50be61acf2bd2c70d1f1f8f5dac",
+    "shared": [
+      "1e253b5ab993b1f58b66",
+      "7e7894b457ae1bcea38d"
+    ]
+  },
+  "80780b7cbfa6cc675f09": {
+    "association": "ESP",
+    "candidates": [
+      "d50647b39f8a88bb81e5037b0cc0f041fd78ce1b26db5d418bc31935e1a81cc2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Reus FC Reddis",
+    "name": "Reus FCR",
+    "reason": "shared",
+    "selected": "d50647b39f8a88bb81e5037b0cc0f041fd78ce1b26db5d418bc31935e1a81cc2",
+    "shared": [
+      "4294d737d4133b59efe5",
+      "80780b7cbfa6cc675f09"
+    ]
+  },
+  "81cb6449c4862edeee46": {
+    "association": "BUL",
+    "candidates": [
+      "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Fratria",
+    "name": "Fratria",
+    "reason": "shared",
+    "selected": "c442c96c67e060056b113efb8d3df2a3d8099fdc1c9a7282a2c24e5b0097021b",
+    "shared": [
+      "2ef7dbc04d49c1157059",
+      "81cb6449c4862edeee46"
+    ]
+  },
+  "824f60db8660a87c37bd": {
+    "association": "BUL",
+    "candidates": [
+      "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Sportist Svoge",
+    "name": "Sportist Svoge",
+    "reason": "shared",
+    "selected": "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8",
+    "shared": [
+      "824f60db8660a87c37bd",
+      "baabcbbcbfd3142ac8d6"
+    ]
+  },
+  "83f7f4c726e7eef4d0f1": {
+    "association": "ROU",
+    "candidates": [
+      "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSM Olimpia Satu Mare",
+    "name": "Olimpia Satu Mare",
+    "reason": "shared",
+    "selected": "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522",
+    "shared": [
+      "83f7f4c726e7eef4d0f1",
+      "a6ee890f5744d05e9c5d"
+    ]
+  },
+  "855547cb51fd4dc17f60": {
+    "association": "POL",
+    "candidates": [
+      "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Chojniczanka Chojnice",
+    "name": "Chojniczanka",
+    "reason": "shared",
+    "selected": "9e86aa063cbcb92adcea79d8bca000cf26ddc8df808f57f81ba34343bbe4c4d8",
+    "shared": [
+      "0735cd66cdd429379b67",
+      "855547cb51fd4dc17f60"
+    ]
+  },
+  "868d067aa20c33c6cb3f": {
+    "association": "ISR",
+    "candidates": [
+      "3af8828626be09aef1a89b2c4631316a59d49d4e9695240255fabc66be40c359"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Hapoel Kfar Shalem",
+    "name": "Hapoel Kfar Shalem",
+    "reason": "shared",
+    "selected": "3af8828626be09aef1a89b2c4631316a59d49d4e9695240255fabc66be40c359",
+    "shared": [
+      "4253906ee57f2be2f3ae",
+      "868d067aa20c33c6cb3f"
+    ]
+  },
+  "896d4edfd452ebeb7864": {
+    "association": "DEN",
+    "candidates": [
+      "96067d7f4d0ec0a55ee7f8917c7f13cacd8e536c1da6b868d6220f8d82e94bdc"
+    ],
+    "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+    "label": "Esbjerg fB",
+    "name": "Esbjerg fB",
+    "reason": "alias",
+    "selected": "96067d7f4d0ec0a55ee7f8917c7f13cacd8e536c1da6b868d6220f8d82e94bdc",
+    "shared": []
+  },
+  "8a29a1f832f1edfe220c": {
+    "association": "MKD",
+    "candidates": [
+      "38bf0b1de07d45e8223c3bf41c566f84ade2042ff4d90b3de47a384df37fb865"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "FC Shkupi",
+    "name": "Shkupi-1927 (Skopje)",
+    "reason": "identity",
+    "selected": "38bf0b1de07d45e8223c3bf41c566f84ade2042ff4d90b3de47a384df37fb865",
+    "shared": []
+  },
+  "8ed8292ad246ba08ab3b": {
+    "association": "GER",
+    "candidates": [
+      "e662115bc0b4c4b70fe383e3b006d92edf43737301bd2cf1bb0d67154dd80f1b",
+      "f4b3db9bad985d2e36dd54eb56be5267891aea28ce34194a978c3929ba741fd8"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "SG Barockstadt Fulda-Lehnerz",
+    "name": "Barockstadt Fulda-Lehnerz",
+    "reason": "conflicting-art",
+    "selected": "e662115bc0b4c4b70fe383e3b006d92edf43737301bd2cf1bb0d67154dd80f1b",
+    "shared": []
+  },
+  "937d6346adcc46f3cff5": {
+    "association": "SRB",
+    "candidates": [
+      "a34a0ceb46671ca370dad345c21c8a7d90e5e0ef286199633cb4fd4902a40628"
+    ],
+    "decision": "Independently sourced mark visually agrees with the linked badge. Profile and identity holds remain in force.",
+    "label": "Macva Sabac",
+    "name": "Macva Sabac",
+    "reason": "identity,profile",
+    "selected": "a34a0ceb46671ca370dad345c21c8a7d90e5e0ef286199633cb4fd4902a40628",
+    "shared": []
+  },
+  "96a9819eed32699ae627": {
+    "association": "SVN",
+    "candidates": [
+      "bec80fff66ea46fe75af52c1d5b949d033a7d0c538ef7a753e138b0c304dd840"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "NK Brinje Grosuplje",
+    "name": "Grosuplje",
+    "reason": "identity",
+    "selected": "bec80fff66ea46fe75af52c1d5b949d033a7d0c538ef7a753e138b0c304dd840",
+    "shared": []
+  },
+  "96ec1f4f1fb80415880d": {
+    "association": "BUL",
+    "candidates": [
+      "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Chernomorets 1919 Burgas",
+    "name": "Chernomorets 1919",
+    "reason": "shared",
+    "selected": "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87",
+    "shared": [
+      "96ec1f4f1fb80415880d",
+      "c5f35c8b2f73c9633834"
+    ]
+  },
+  "97c2aaf90d819e1f5ded": {
+    "association": "AND",
+    "candidates": [
+      "1f6b249de4dcbf6ea9b7e2ef4734d9557d76f677f9662c041d528bd89aaff27c"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CE Casa de Portugal",
+    "name": "CE Casa de Portugal",
+    "reason": "shared",
+    "selected": "1f6b249de4dcbf6ea9b7e2ef4734d9557d76f677f9662c041d528bd89aaff27c",
+    "shared": [
+      "46b68f29d3a9c055bdcd",
+      "97c2aaf90d819e1f5ded"
+    ]
+  },
+  "980c4a0deac4cb43647d": {
+    "association": "ROU",
+    "candidates": [
+      "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "AFC Metalul Buzau",
+    "name": "AFC Metalul Buzău",
+    "reason": "shared",
+    "selected": "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a",
+    "shared": [
+      "980c4a0deac4cb43647d",
+      "9e2f6d40942e99ca6480"
+    ]
+  },
+  "9adfa5e932df3fa7e83d": {
+    "association": "SVK",
+    "candidates": [
+      "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "MFK Bytca",
+    "name": "Bytča",
+    "reason": "shared",
+    "selected": "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418",
+    "shared": [
+      "9adfa5e932df3fa7e83d",
+      "eee50a7e63e2ea3d46d1"
+    ]
+  },
+  "9b78f7336129da42f1e2": {
+    "association": "ALB",
+    "candidates": [
+      "b8413d1b73c43589f5065e587a76fb583e4ab86dbf4ed981a5e9136a9cb09118"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Sopoti Librazhd",
+    "name": "KF Sopoti Librazhd",
+    "reason": "shared",
+    "selected": "b8413d1b73c43589f5065e587a76fb583e4ab86dbf4ed981a5e9136a9cb09118",
+    "shared": [
+      "9b78f7336129da42f1e2",
+      "b18ec110a7fa4f2d8e95"
+    ]
+  },
+  "9e2f6d40942e99ca6480": {
+    "association": "ROU",
+    "candidates": [
+      "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "AFC Metalul Buzau",
+    "name": "Metalul Buzău",
+    "reason": "shared",
+    "selected": "bd6ed332b30f582a75335beac8d0a552019ce72a9deef46374dffe8e56aea13a",
+    "shared": [
+      "980c4a0deac4cb43647d",
+      "9e2f6d40942e99ca6480"
+    ]
+  },
+  "9e84804a6d7ef06923ab": {
+    "association": "ROU",
+    "candidates": [
+      "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Bacau",
+    "name": "ACS FC Bacău",
+    "reason": "shared",
+    "selected": "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec",
+    "shared": [
+      "9e84804a6d7ef06923ab",
+      "d733e2a355c8ae0586b9"
+    ]
+  },
+  "a272e4bc5397b185a83b": {
+    "association": "NIR",
+    "candidates": [
+      "591d8ae8f25f3c6af0842f3e1ad5b3a73231b8a56464646ec3cdf8dd6c83d364"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Newington FC",
+    "name": "Newington Youth Club",
+    "reason": "shared",
+    "selected": "591d8ae8f25f3c6af0842f3e1ad5b3a73231b8a56464646ec3cdf8dd6c83d364",
+    "shared": [
+      "a272e4bc5397b185a83b",
+      "d9a7d4d678d65cb23b6c"
+    ]
+  },
+  "a46f025ccecd5f445af0": {
+    "association": "ISR",
+    "candidates": [
+      "7d74c9078385f4e41101019bf07a0b0f629c5c98e4fc93889a39b71382eb2c93"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Maccabi Herzliya",
+    "name": "Maccabi Herzliya",
+    "reason": "shared",
+    "selected": "7d74c9078385f4e41101019bf07a0b0f629c5c98e4fc93889a39b71382eb2c93",
+    "shared": [
+      "a46f025ccecd5f445af0",
+      "ae2ca629daca68ecbbfb"
+    ]
+  },
+  "a6ee890f5744d05e9c5d": {
+    "association": "ROU",
+    "candidates": [
+      "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "CSM Olimpia Satu Mare",
+    "name": "CSM Olimpia Satu Mare",
+    "reason": "shared",
+    "selected": "4875c8c39e55d4a1740780180336515ce8e40adc2e091e2945c939da1bbba522",
+    "shared": [
+      "83f7f4c726e7eef4d0f1",
+      "a6ee890f5744d05e9c5d"
+    ]
+  },
+  "a76e3fa82518558dc061": {
+    "association": "SRB",
+    "candidates": [
+      "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Borac 1926 Cacak",
+    "name": "Borac 1926",
+    "reason": "shared",
+    "selected": "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21",
+    "shared": [
+      "a76e3fa82518558dc061",
+      "d131a2581e0bf332b7e9"
+    ]
+  },
+  "a7abfe0a794c2e6c3a52": {
+    "association": "AUT",
+    "candidates": [
+      "22788737d6004c5e0510aa3c38b8a66d6cb4e331cfc1ef5349a2f652d810f85f",
+      "c2d581691e18538839aa51bec2979b5f3c894baf516b90aad50ec328b2487ab9"
+    ],
+    "decision": "Both variants identify the club. Keep the existing canonical rendition without asserting an edition.",
+    "label": "Floridsdorfer AC",
+    "name": "Floridsdorfer AC",
+    "reason": "conflicting-art",
+    "selected": "22788737d6004c5e0510aa3c38b8a66d6cb4e331cfc1ef5349a2f652d810f85f",
+    "shared": []
+  },
+  "a8def56c36eeb2bf32b5": {
+    "association": "GER",
+    "candidates": [
+      "aa4ab6138f1055fe37fa2f9ebe4963abe1cdab4d41d9602bb93a9a04b7fca622",
+      "dd31077a22e3639acd27724322a3a19183322762cee24edfd070ca7c9b8fee58"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Greifswalder FC",
+    "name": "Greifswalder FC",
+    "reason": "conflicting-art",
+    "selected": "aa4ab6138f1055fe37fa2f9ebe4963abe1cdab4d41d9602bb93a9a04b7fca622",
+    "shared": []
+  },
+  "a91e1cec059d421aa5aa": {
+    "association": "POL",
+    "candidates": [
+      "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Stal Stalowa Wola",
+    "name": "Stal Stalowa Wola",
+    "reason": "shared",
+    "selected": "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285",
+    "shared": [
+      "a91e1cec059d421aa5aa",
+      "dbebe4496b0d7d13c767"
+    ]
+  },
+  "ac9ae7a5d37af4122228": {
+    "association": "DEN",
+    "candidates": [
+      "90a9128a29993870ac2d20644637dd1784caf556f4034560733f31cdcfd30bc0"
+    ],
+    "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+    "label": "Aarhus Fremad",
+    "name": "Aarhus Fremad",
+    "reason": "alias",
+    "selected": "90a9128a29993870ac2d20644637dd1784caf556f4034560733f31cdcfd30bc0",
+    "shared": []
+  },
+  "ae2ca629daca68ecbbfb": {
+    "association": "ISR",
+    "candidates": [
+      "7d74c9078385f4e41101019bf07a0b0f629c5c98e4fc93889a39b71382eb2c93"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Maccabi Herzliya",
+    "name": "M. Herzliya",
+    "reason": "shared",
+    "selected": "7d74c9078385f4e41101019bf07a0b0f629c5c98e4fc93889a39b71382eb2c93",
+    "shared": [
+      "a46f025ccecd5f445af0",
+      "ae2ca629daca68ecbbfb"
+    ]
+  },
+  "aef3dc16d83db0c33c21": {
+    "association": "MKD",
+    "candidates": [
+      "ad7cca3725966f965f252482edcf46ecb79a78c042acfeaccf7889181fe9ef4d"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Makedonija Gjorce Petrov",
+    "name": "Makedonija GP 1932 (Skopje)",
+    "reason": "identity",
+    "selected": "ad7cca3725966f965f252482edcf46ecb79a78c042acfeaccf7889181fe9ef4d",
+    "shared": []
+  },
+  "aefea8d0978328934c76": {
+    "association": "CRO",
+    "candidates": [
+      "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Dubrava Zagreb",
+    "name": "Dubrava Zagreb",
+    "reason": "shared",
+    "selected": "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20",
+    "shared": [
+      "aefea8d0978328934c76",
+      "c73e8e25069903aa7ab9"
+    ]
+  },
+  "b119c7fc2bc2818a090b": {
+    "association": "HUN",
+    "candidates": [
+      "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+    ],
+    "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+    "label": "SZEGED-CSANÁD GROSICS AKADÉMIA",
+    "name": "Szeged-Csanád Grosics Ak.",
+    "reason": "shared",
+    "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+    "shared": [
+      "0cf7761dbcbfd963aca4",
+      "b119c7fc2bc2818a090b",
+      "d83b7b200b14f7765df6"
+    ]
+  },
+  "b18ec110a7fa4f2d8e95": {
+    "association": "ALB",
+    "candidates": [
+      "b8413d1b73c43589f5065e587a76fb583e4ab86dbf4ed981a5e9136a9cb09118"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Sopoti Librazhd",
+    "name": "Sopoti Librazhd",
+    "reason": "shared",
+    "selected": "b8413d1b73c43589f5065e587a76fb583e4ab86dbf4ed981a5e9136a9cb09118",
+    "shared": [
+      "9b78f7336129da42f1e2",
+      "b18ec110a7fa4f2d8e95"
+    ]
+  },
+  "b1ad7eb0e7a8bf76cfff": {
+    "association": "UKR",
+    "candidates": [
+      "66bf7aac09b0e5c4e796b414e07cf39ff64667f7d75b78f08eb84d03555f9683"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Bukovyna Chernivtsi",
+    "name": "Bukovyna",
+    "reason": "identity",
+    "selected": "66bf7aac09b0e5c4e796b414e07cf39ff64667f7d75b78f08eb84d03555f9683",
+    "shared": []
+  },
+  "b1b859c0b520c72dee6c": {
+    "association": "BUL",
+    "candidates": [
+      "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Lokomotiv Gorna Oryahovitsa",
+    "name": "Lokomotiv Gorna",
+    "reason": "shared",
+    "selected": "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2",
+    "shared": [
+      "b1b859c0b520c72dee6c",
+      "b882eafb99b253973069"
+    ]
+  },
+  "b2362b847c5044803b74": {
+    "association": "GER",
+    "candidates": [
+      "0b0a5b5238ef4a6e76206392747baa046268e3fdd1b5d8e18a1d6b4b2412f040",
+      "eb497a0a8f641de4668874d7ab6d093c8f293101020174e9f109d343ff34ccb3"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "SV Drochtersen/Assel",
+    "name": "SV Drochtersen/Assel",
+    "reason": "conflicting-art",
+    "selected": "0b0a5b5238ef4a6e76206392747baa046268e3fdd1b5d8e18a1d6b4b2412f040",
+    "shared": []
+  },
+  "b39b846843775ee01a1c": {
+    "association": "POL",
+    "candidates": [
+      "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Olimpia Grudziadz",
+    "name": "Ol. Grudziadz",
+    "reason": "shared",
+    "selected": "eb2e51022f8060d04ab453d1fc75d6304a09e2021f1016a48dc3acbb86e7f18c",
+    "shared": [
+      "20ae5c879c157a725b79",
+      "b39b846843775ee01a1c"
+    ]
+  },
+  "b6d68a425008c1133f08": {
+    "association": "MDA",
+    "candidates": [
+      "fc8cecda9c163c0352d8054c892e102b3f5828d0b60242bab9a80dc2291f8c11"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Falesti",
+    "name": "Fălești",
+    "reason": "shared",
+    "selected": "fc8cecda9c163c0352d8054c892e102b3f5828d0b60242bab9a80dc2291f8c11",
+    "shared": [
+      "6958677d5fc9d64d5298",
+      "b6d68a425008c1133f08"
+    ]
+  },
+  "b72647d3260779f30088": {
+    "association": "ESP",
+    "candidates": [
+      "856c076a721e9e566bc2c3a18270a1ef09cfec49c6ab727e1029094900701a84",
+      "87a74d9b15ebdd840304bef6a4346d73b49b73b3a71985274a07ea7f58a78845"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Águilas FC",
+    "name": "Águilas FC",
+    "reason": "conflicting-art",
+    "selected": "856c076a721e9e566bc2c3a18270a1ef09cfec49c6ab727e1029094900701a84",
+    "shared": []
+  },
+  "b882eafb99b253973069": {
+    "association": "BUL",
+    "candidates": [
+      "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Lokomotiv Gorna Oryahovitsa",
+    "name": "Lokomotiv (Gorna Orjahovitsa)",
+    "reason": "shared",
+    "selected": "ea3d9778edf432e66f1b2dfd267acfa729f4e064415d62f743285dbb1ed114f2",
+    "shared": [
+      "b1b859c0b520c72dee6c",
+      "b882eafb99b253973069"
+    ]
+  },
+  "baabcbbcbfd3142ac8d6": {
+    "association": "BUL",
+    "candidates": [
+      "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Sportist Svoge",
+    "name": "Sportist 2009 (Svoge)",
+    "reason": "shared",
+    "selected": "e52be3a4e1bf0845509f0ba6c5be2ee0f51d76e20fadfae5ed102510e8e8a7e8",
+    "shared": [
+      "824f60db8660a87c37bd",
+      "baabcbbcbfd3142ac8d6"
+    ]
+  },
+  "bce55f398ef3cd2875d0": {
+    "association": "AND",
+    "candidates": [
+      "12380647b1e4fa38d74a216f78b0d01b25eb2131501a7886b2750a62f62068df"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Sporting Club Escaldes",
+    "name": "Sporting Escaldes",
+    "reason": "shared",
+    "selected": "12380647b1e4fa38d74a216f78b0d01b25eb2131501a7886b2750a62f62068df",
+    "shared": [
+      "7a3e308ec800d2d0791e",
+      "bce55f398ef3cd2875d0"
+    ]
+  },
+  "c5f35c8b2f73c9633834": {
+    "association": "BUL",
+    "candidates": [
+      "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Chernomorets 1919 Burgas",
+    "name": "Chernomorets 1919 (Burgas)",
+    "reason": "shared",
+    "selected": "14f2eb277f248d68e6b8e33859b3d92e35ec258dbfb2a493a446b62ce8876d87",
+    "shared": [
+      "96ec1f4f1fb80415880d",
+      "c5f35c8b2f73c9633834"
+    ]
+  },
+  "c73e8e25069903aa7ab9": {
+    "association": "CRO",
+    "candidates": [
+      "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Dubrava Zagreb",
+    "name": "Dubrava",
+    "reason": "shared",
+    "selected": "e6a7329df154a00984cfb8677f7562bda54c91c7e05f0637dc9684587bd6fc20",
+    "shared": [
+      "aefea8d0978328934c76",
+      "c73e8e25069903aa7ab9"
+    ]
+  },
+  "ca1bd7cf43d2461a1c7c": {
+    "association": "KOS",
+    "candidates": [
+      "f94e2876a02521c99ce4aad77cd39ea44b9a8b457c192ac3a359f750299d0562"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Feronikeli 74",
+    "name": "Feronikeli (Drenas)",
+    "reason": "shared",
+    "selected": "f94e2876a02521c99ce4aad77cd39ea44b9a8b457c192ac3a359f750299d0562",
+    "shared": [
+      "43dda57295eb460f0e1c",
+      "ca1bd7cf43d2461a1c7c"
+    ]
+  },
+  "d131a2581e0bf332b7e9": {
+    "association": "SRB",
+    "candidates": [
+      "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Borac 1926 Cacak",
+    "name": "Borac 1926 (Čačak)",
+    "reason": "shared",
+    "selected": "68b34111691550c8dd77845acc227dbc2acf24a9a2078943fbde124e2f6d5d21",
+    "shared": [
+      "a76e3fa82518558dc061",
+      "d131a2581e0bf332b7e9"
+    ]
+  },
+  "d4ee541510a72902fcdd": {
+    "association": "CRO",
+    "candidates": [
+      "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "HNK Orijent Rijeka",
+    "name": "Orijent",
+    "reason": "shared",
+    "selected": "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952",
+    "shared": [
+      "d4ee541510a72902fcdd",
+      "fbb89bee25d5f8f62533"
+    ]
+  },
+  "d587c96de5b01b1611ff": {
+    "association": "ALB",
+    "candidates": [
+      "f2d5a534e70eb01b904a1394f0eb772d9b5704ee0a5a73c7418235e841d87b8d"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KS Burreli",
+    "name": "KF Burreli",
+    "reason": "shared",
+    "selected": "f2d5a534e70eb01b904a1394f0eb772d9b5704ee0a5a73c7418235e841d87b8d",
+    "shared": [
+      "56a998ef5221308141ca",
+      "d587c96de5b01b1611ff"
+    ]
+  },
+  "d606da3944d12a0e58d8": {
+    "association": "CRO",
+    "candidates": [
+      "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Karlovac 1919",
+    "name": "NK Karlovac",
+    "reason": "shared",
+    "selected": "1cebc0140072787adb58ef6a692eb06c3e3ea2b1c83c90bd71ff4ce762c283fd",
+    "shared": [
+      "40bae3307b58d9add0f0",
+      "d606da3944d12a0e58d8"
+    ]
+  },
+  "d733e2a355c8ae0586b9": {
+    "association": "ROU",
+    "candidates": [
+      "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Bacau",
+    "name": "Bacau",
+    "reason": "shared",
+    "selected": "5b7160d5e103386e3702c244f777e5b3f265c0cbaa9d90356fd96db7385737ec",
+    "shared": [
+      "9e84804a6d7ef06923ab",
+      "d733e2a355c8ae0586b9"
+    ]
+  },
+  "d83b7b200b14f7765df6": {
+    "association": "HUN",
+    "candidates": [
+      "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db"
+    ],
+    "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+    "label": "SZEGED-CSANÁD GROSICS AK. II.",
+    "name": "Szeged-Cs. Grosics Ak. II",
+    "reason": "shared",
+    "selected": "1cd99357dddc32aea4da972aa0c7981eb1151696bc23352a14824ba5dfa253db",
+    "shared": [
+      "0cf7761dbcbfd963aca4",
+      "b119c7fc2bc2818a090b",
+      "d83b7b200b14f7765df6"
+    ]
+  },
+  "d9a7d4d678d65cb23b6c": {
+    "association": "NIR",
+    "candidates": [
+      "591d8ae8f25f3c6af0842f3e1ad5b3a73231b8a56464646ec3cdf8dd6c83d364"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Newington FC",
+    "name": "Newington",
+    "reason": "shared",
+    "selected": "591d8ae8f25f3c6af0842f3e1ad5b3a73231b8a56464646ec3cdf8dd6c83d364",
+    "shared": [
+      "a272e4bc5397b185a83b",
+      "d9a7d4d678d65cb23b6c"
+    ]
+  },
+  "dbebe4496b0d7d13c767": {
+    "association": "POL",
+    "candidates": [
+      "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Stal Stalowa Wola",
+    "name": "S. Wola",
+    "reason": "shared",
+    "selected": "57ac79930d3b69fd4f8f1dbb9ac7bd053dbee70cc247193edc7f423c0b9f7285",
+    "shared": [
+      "a91e1cec059d421aa5aa",
+      "dbebe4496b0d7d13c767"
+    ]
+  },
+  "dcf456afa02515873516": {
+    "association": "ENG",
+    "candidates": [
+      "62659d44191a698c7ff218c95dbb48eb8ddc880c6877f1eb23a467ca81e5d61d",
+      "e1d4692fd749d8ef8d88e6e81693d3681313d0e6422309a71f841bf735e5fbd5"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "Horsham",
+    "name": "Horsham",
+    "reason": "conflicting-art",
+    "selected": "e1d4692fd749d8ef8d88e6e81693d3681313d0e6422309a71f841bf735e5fbd5",
+    "shared": []
+  },
+  "e06e266055e7ca85ddee": {
+    "association": "CRO",
+    "candidates": [
+      "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "NK Kustosija Zagreb",
+    "name": "Kustošija Zagreb",
+    "reason": "shared",
+    "selected": "205181ffe97082f6a66e9fa32c36c53371fb7e086e9a39a373b3783cb6a9b937",
+    "shared": [
+      "4636fc7fb9c7a448173c",
+      "e06e266055e7ca85ddee"
+    ]
+  },
+  "e3b443ee2a1d8568237c": {
+    "association": "ALB",
+    "candidates": [
+      "ab5cb179b04e9a0eff58cc8c4d6dacb9abbc06c4365ad9aac43f863e0479b65e"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Pogradeci",
+    "name": "KF Pogradeci",
+    "reason": "shared",
+    "selected": "ab5cb179b04e9a0eff58cc8c4d6dacb9abbc06c4365ad9aac43f863e0479b65e",
+    "shared": [
+      "12247f505fb3a373e3ed",
+      "e3b443ee2a1d8568237c"
+    ]
+  },
+  "e6743c695e42387a7dc8": {
+    "association": "BIH",
+    "candidates": [
+      "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK BSK Banja Luka",
+    "name": "BSK Banja Luka",
+    "reason": "shared",
+    "selected": "5bfc432699fa65862743cb032322bd3f35bc0c2baae529cc58a59eb4132f21bb",
+    "shared": [
+      "097646590121cec27ecc",
+      "e6743c695e42387a7dc8"
+    ]
+  },
+  "e88b7f08e26976e4e1b6": {
+    "association": "ALB",
+    "candidates": [
+      "6e52c9c5d4f8834121a00fc373830fc2575547a8104cad6adf82ad85f3a92de9"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Besëlidhja",
+    "name": "Besëlidhja Lezhë",
+    "reason": "shared",
+    "selected": "6e52c9c5d4f8834121a00fc373830fc2575547a8104cad6adf82ad85f3a92de9",
+    "shared": [
+      "0f629592b67040a8e32a",
+      "e88b7f08e26976e4e1b6"
+    ]
+  },
+  "e8a2832cc228bf96f26f": {
+    "association": "ARM",
+    "candidates": [
+      "19c30bb6fba56ad7a019b7be8326c62631755d38d026f27ed19183bc447215ae"
+    ],
+    "decision": "Senior and reserve use the same club mark. Retain separate squad IDs.",
+    "label": "FC Sardarapat",
+    "name": "Sardarapat (Armavir)",
+    "reason": "shared",
+    "selected": "19c30bb6fba56ad7a019b7be8326c62631755d38d026f27ed19183bc447215ae",
+    "shared": [
+      "0a85b1e6f2d87f7ea4f8",
+      "e8a2832cc228bf96f26f"
+    ]
+  },
+  "e99320c6ae23e4bc48c8": {
+    "association": "ISR",
+    "candidates": [
+      "abdc9130993b7dec3ec65288051154752b844146f66c5afa7bdab913db08464b"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "SC Kiryat Yam",
+    "name": "Kiryat Yam SC",
+    "reason": "shared",
+    "selected": "abdc9130993b7dec3ec65288051154752b844146f66c5afa7bdab913db08464b",
+    "shared": [
+      "37619168a2e350b20807",
+      "e99320c6ae23e4bc48c8"
+    ]
+  },
+  "e9a01e6deeeaa6e0d77b": {
+    "association": "SRB",
+    "candidates": [
+      "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Zemun",
+    "name": "Zemun",
+    "reason": "shared",
+    "selected": "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544",
+    "shared": [
+      "e9a01e6deeeaa6e0d77b",
+      "fcbe193077e23d894a50"
+    ]
+  },
+  "ea13fa1f19593c6c86c6": {
+    "association": "ROU",
+    "candidates": [
+      "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Gloria Bistrita",
+    "name": "Gloria Bistrița",
+    "reason": "shared",
+    "selected": "da809ef43d919760b4d3f8b746d0c390ae926da5877602b716adf0113d110feb",
+    "shared": [
+      "2dffaed7c0589eaf5804",
+      "ea13fa1f19593c6c86c6"
+    ]
+  },
+  "eb20932eb5afb7e1e131": {
+    "association": "SVK",
+    "candidates": [
+      "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Banik Lehota pod Vtacnikom",
+    "name": "OFK Baník Lehota pod Vtáčnikom",
+    "reason": "shared",
+    "selected": "e5334f76b74707b4e65d58423ddaede342d0d1bada45d16f354fbd81310836e4",
+    "shared": [
+      "03478534f3014258fac7",
+      "eb20932eb5afb7e1e131"
+    ]
+  },
+  "eb607b5da63d22d21917": {
+    "association": "MDA",
+    "candidates": [
+      "60f6b59652b555b8ceab0b5d8e0bddfd8f7498d173cdd18dced987fcae6159e3"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Stăuceni",
+    "name": "FC Stăuceni",
+    "reason": "shared",
+    "selected": "60f6b59652b555b8ceab0b5d8e0bddfd8f7498d173cdd18dced987fcae6159e3",
+    "shared": [
+      "40b3ec18ca5b04c90730",
+      "eb607b5da63d22d21917"
+    ]
+  },
+  "eb7bcb11aeae998d9c9a": {
+    "association": "LUX",
+    "candidates": [
+      "009316e741015fcc4993cf0caff2957e55b50b90847819b3b85d81da1ca0577f"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Rodange 91",
+    "name": "Rodange 91",
+    "reason": "shared",
+    "selected": "009316e741015fcc4993cf0caff2957e55b50b90847819b3b85d81da1ca0577f",
+    "shared": [
+      "45a3940060c7e7de29f0",
+      "eb7bcb11aeae998d9c9a"
+    ]
+  },
+  "ed6667a945e7e6f58427": {
+    "association": "AUT",
+    "candidates": [
+      "000107ce7e95af40b682c14ee75101a527f1b2bd500311af19101e9204614f4d",
+      "8022b7b0238c6478072457c76f35e7458113e64ca48f07159f9b959f313d652d"
+    ],
+    "decision": "Both variants identify the club. Keep the existing canonical rendition without asserting an edition.",
+    "label": "SKU Amstetten",
+    "name": "SK Union Amstetten",
+    "reason": "conflicting-art",
+    "selected": "000107ce7e95af40b682c14ee75101a527f1b2bd500311af19101e9204614f4d",
+    "shared": []
+  },
+  "ed7e8226d30b1bc282e2": {
+    "association": "UKR",
+    "candidates": [
+      "412b0deeec33b1271dc547f4cea99e9489ee7c8501b546bc6dea3c63638fb16f"
+    ],
+    "decision": "Provider label and badge support this ID only. Do not propagate to the disputed identity.",
+    "label": "Metalist'25",
+    "name": "Metalist'25",
+    "reason": "identity",
+    "selected": "412b0deeec33b1271dc547f4cea99e9489ee7c8501b546bc6dea3c63638fb16f",
+    "shared": []
+  },
+  "ee4e2c6980ed005ca3b4": {
+    "association": "POL",
+    "candidates": [
+      "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Resovia Rzeszow",
+    "name": "Resovia Rzeszów",
+    "reason": "shared",
+    "selected": "8e153fb9f0d54e775673cf844df47d538ae967c9953339deef527b758fc498b1",
+    "shared": [
+      "285b655c51729177299b",
+      "ee4e2c6980ed005ca3b4"
+    ]
+  },
+  "eee50a7e63e2ea3d46d1": {
+    "association": "SVK",
+    "candidates": [
+      "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "MFK Bytca",
+    "name": "MFK Bytča",
+    "reason": "shared",
+    "selected": "a5f31a713a79d135b3cf4592abe13e68259a34b610cb09c35e6bd2f6a598d418",
+    "shared": [
+      "9adfa5e932df3fa7e83d",
+      "eee50a7e63e2ea3d46d1"
+    ]
+  },
+  "f051aebbacac2fb1c339": {
+    "association": "DEN",
+    "candidates": [
+      "251e5ce65392d4d48f63b0dda0c9216078323731ee29103883327959a66b4b7e"
+    ],
+    "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+    "label": "Naesby Boldklub",
+    "name": "Næsby BK",
+    "reason": "alias",
+    "selected": "251e5ce65392d4d48f63b0dda0c9216078323731ee29103883327959a66b4b7e",
+    "shared": []
+  },
+  "f1ac3c5dfb0751f3834f": {
+    "association": "DEN",
+    "candidates": [
+      "3bee3c2f2a1104629b75f9720fa1fdd59ab0eda0aa46e2f1c231dc9298af627d"
+    ],
+    "decision": "Provider label and badge match this senior club. No alias merge or automatic reserve reuse.",
+    "label": "Hobro IK",
+    "name": "Hobro IK",
+    "reason": "alias",
+    "selected": "3bee3c2f2a1104629b75f9720fa1fdd59ab0eda0aa46e2f1c231dc9298af627d",
+    "shared": []
+  },
+  "f342405f107706fb1e1f": {
+    "association": "ALB",
+    "candidates": [
+      "0eca1e159efbe496ecf7799b80d5c26766ea9a3993bdc7833d49ec6034404320"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "KF Korabi",
+    "name": "Korabi",
+    "reason": "shared",
+    "selected": "0eca1e159efbe496ecf7799b80d5c26766ea9a3993bdc7833d49ec6034404320",
+    "shared": [
+      "5290e922c6cb08528d08",
+      "f342405f107706fb1e1f"
+    ]
+  },
+  "fba90f269b01b54e5400": {
+    "association": "AUT",
+    "candidates": [
+      "1aae428382bbbeeb1c92539a3da6d5f5527a5a4622e4eeb29d4a279f60b5e994",
+      "f71ec0602bb3ff2c94a11e379ebc0cc70f1357535ddc6dcbde136e39bf0e1904"
+    ],
+    "decision": "Compared both renditions visually. Same badge design. Retain canonical ID file.",
+    "label": "FC Hertha Wels",
+    "name": "FC Hertha Wels",
+    "reason": "conflicting-art",
+    "selected": "1aae428382bbbeeb1c92539a3da6d5f5527a5a4622e4eeb29d4a279f60b5e994",
+    "shared": []
+  },
+  "fbb89bee25d5f8f62533": {
+    "association": "CRO",
+    "candidates": [
+      "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "HNK Orijent Rijeka",
+    "name": "Orijent Rijeka",
+    "reason": "shared",
+    "selected": "ed0bed65c9155bb1a35b9a6d5099e895e5d228234cabb532704534e025456952",
+    "shared": [
+      "d4ee541510a72902fcdd",
+      "fbb89bee25d5f8f62533"
+    ]
+  },
+  "fc8e82126bf011d9db8b": {
+    "association": "KOS",
+    "candidates": [
+      "edb3acdd797cf765db70789c69ecb290f19b28dd28c1b155ba4dcb45797b44a6"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FC Vushtrria",
+    "name": "Vushtrria (Vushtrri)",
+    "reason": "shared",
+    "selected": "edb3acdd797cf765db70789c69ecb290f19b28dd28c1b155ba4dcb45797b44a6",
+    "shared": [
+      "2ca915e9f2778f2b9fc2",
+      "fc8e82126bf011d9db8b"
+    ]
+  },
+  "fcbe193077e23d894a50": {
+    "association": "SRB",
+    "candidates": [
+      "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "FK Zemun",
+    "name": "Zemun (Zemun)",
+    "reason": "shared",
+    "selected": "87bab8ff3ce3b01db8afe4366f2e2164b2c9eb61a77417b8726d70440bcff544",
+    "shared": [
+      "e9a01e6deeeaa6e0d77b",
+      "fcbe193077e23d894a50"
+    ]
+  },
+  "fecc2440f3dbe472ea06": {
+    "association": "BUL",
+    "candidates": [
+      "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96"
+    ],
+    "decision": "Provider label and artwork match the same association and alternate names. Allow artwork reuse only.",
+    "label": "Yantra Gabrovo",
+    "name": "Yantra",
+    "reason": "shared",
+    "selected": "184b4b572278ab24aa6b88edeb846e80d5d660e1efcaba084520598e0ae0ec96",
+    "shared": [
+      "75c11afc705816cbf94a",
+      "fecc2440f3dbe472ea06"
+    ]
+  }
+}
