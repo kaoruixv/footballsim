@@ -5807,6 +5807,2202 @@
           }
         }
       }
+    },
+    {
+      "competition": "ENG.5",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League",
+      "section": "2025–26 stadium table · ENG.5",
+      "clubs": {
+        "26ac55cbd6053a115326": {
+          "name": "Aldershot Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "The Recreation Ground",
+            "capacity": 7100,
+            "city": "Aldershot",
+            "coordinates": [
+              51.24833,
+              -0.75472
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Recreation_Ground_%28Aldershot%29 ; rewritten summary of https://en.wikipedia.org/wiki/Recreation_Ground_(Aldershot)"
+          },
+          "city": "Aldershot"
+        },
+        "a3bb95fa0f0c5638cd55": {
+          "name": "Altrincham FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Moss Lane",
+            "capacity": 7700,
+            "city": "Altrincham",
+            "coordinates": [
+              53.38333,
+              -2.33528
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Moss_Lane"
+          },
+          "city": "Altrincham"
+        },
+        "0e4129cebf813163fe65": {
+          "name": "Boreham Wood FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Meadow Park",
+            "capacity": 4502,
+            "city": "Borehamwood",
+            "coordinates": [
+              51.6619,
+              -0.2721
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Meadow_Park_%28Borehamwood%29 ; rewritten summary of https://en.wikipedia.org/wiki/Meadow_Park_(Borehamwood)"
+          },
+          "city": "Borehamwood"
+        },
+        "9dce37ca7d404fd8393f": {
+          "name": "Boston United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Boston Community Stadium",
+            "capacity": 5061,
+            "city": "Boston",
+            "coordinates": [
+              52.9563,
+              -0.0286
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Boston_Community_Stadium"
+          },
+          "city": "Boston"
+        },
+        "1bc31265f994a86c2720": {
+          "name": "Brackley Town",
+          "association": "ENG",
+          "ground": {
+            "name": "St. James Park",
+            "capacity": 3500,
+            "city": "Brackley",
+            "coordinates": [
+              52.02459389,
+              -1.14406694
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/St_James_Park_(Brackley)"
+          },
+          "city": "Brackley"
+        },
+        "6ba75df9ad257e2804b4": {
+          "name": "Braintree Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Cressing Road",
+            "capacity": 4222,
+            "city": "Braintree",
+            "coordinates": [
+              51.87528,
+              0.57306
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Cressing_Road"
+          },
+          "city": "Braintree"
+        },
+        "f7c3b7c310fa529ae742": {
+          "name": "Carlisle United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Brunton Park",
+            "capacity": 17949,
+            "city": "Carlisle",
+            "coordinates": [
+              54.8956,
+              -2.9137
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Brunton_Park"
+          },
+          "city": "Carlisle"
+        },
+        "ed38c4c7e43a35740a7e": {
+          "name": "Eastleigh FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Ten Acres",
+            "capacity": 5250,
+            "city": "Eastleigh",
+            "coordinates": [
+              50.95222,
+              -1.37167
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Ten_Acres"
+          },
+          "city": "Eastleigh"
+        },
+        "33e01a61d336c36ba544": {
+          "name": "FC Halifax Town",
+          "association": "ENG",
+          "ground": {
+            "name": "The Shay",
+            "capacity": 10400,
+            "city": "Halifax",
+            "coordinates": [
+              53.71611,
+              -1.85917
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Shay"
+          },
+          "city": "Halifax"
+        },
+        "995914c9cd65e4c46172": {
+          "name": "Forest Green Rovers FC",
+          "association": "ENG",
+          "ground": {
+            "name": "The New Lawn",
+            "capacity": 5147,
+            "city": "Nailsworth",
+            "coordinates": [
+              51.69889,
+              -2.23778
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_New_Lawn"
+          },
+          "city": "Nailsworth"
+        },
+        "fc79f6fab5ff8a9cae5e": {
+          "name": "Gateshead FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Gateshead International Stadium",
+            "capacity": 11800,
+            "city": "Gateshead",
+            "coordinates": [
+              54.96111,
+              -1.57972
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gateshead_International_Stadium"
+          },
+          "city": "Gateshead"
+        },
+        "967221d67754caf48410": {
+          "name": "Hartlepool United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Victoria Park",
+            "capacity": 7856,
+            "city": "Hartlepool",
+            "coordinates": [
+              54.68917,
+              -1.21278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Victoria_Park_%28Hartlepool%29 ; rewritten summary of https://en.wikipedia.org/wiki/Victoria_Park_(Hartlepool)"
+          },
+          "city": "Hartlepool"
+        },
+        "08ed46317bcce0cf097a": {
+          "name": "Morecambe FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Mazuma Mobile Stadium",
+            "capacity": 6476,
+            "city": "Morecambe",
+            "coordinates": [
+              54.0615,
+              -2.8672
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Mazuma_Mobile_Stadium"
+          },
+          "city": "Morecambe"
+        },
+        "29a6cfc2c4c4fa8af014": {
+          "name": "Rochdale AFC",
+          "association": "ENG",
+          "ground": {
+            "name": "Spotland Stadium",
+            "capacity": 10249,
+            "city": "Rochdale",
+            "coordinates": [
+              53.62083,
+              -2.18
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Spotland_Stadium"
+          },
+          "city": "Rochdale"
+        },
+        "c5cb1a08f260ba50fe3f": {
+          "name": "Scunthorpe United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Glanford Park",
+            "capacity": 9088,
+            "city": "Scunthorpe",
+            "coordinates": [
+              53.58667,
+              -0.69528
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Glanford_Park"
+          },
+          "city": "Scunthorpe"
+        },
+        "3e24e33634e7d13f53fe": {
+          "name": "Solihull Moors FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Damson Park",
+            "capacity": 5500,
+            "city": "Solihull",
+            "coordinates": [
+              52.43889,
+              -1.75722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Damson_Park"
+          },
+          "city": "Solihull"
+        },
+        "e93e8540dafee678aa96": {
+          "name": "Southend United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Roots Hall",
+            "capacity": 12392,
+            "city": "Southend-on-Sea",
+            "coordinates": [
+              51.54917,
+              0.70167
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Roots_Hall"
+          },
+          "city": "Southend-on-Sea"
+        },
+        "cb8b204820df97f15b9d": {
+          "name": "Sutton United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Gander Green Lane",
+            "capacity": 5013,
+            "city": "London (Sutton)",
+            "coordinates": [
+              51.3675,
+              -0.20444
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gander_Green_Lane"
+          },
+          "city": "London (Sutton)"
+        },
+        "0d40dc0bdd1ef711d40a": {
+          "name": "Tamworth FC",
+          "association": "ENG",
+          "ground": {
+            "name": "The Lamb Ground",
+            "capacity": 4565,
+            "city": "Tamworth",
+            "coordinates": [
+              52.62861,
+              -1.68889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Lamb_Ground"
+          },
+          "city": "Tamworth"
+        },
+        "e9773494dfbb60861e9f": {
+          "name": "Truro City",
+          "association": "ENG",
+          "ground": {
+            "name": "Truro City Stadium",
+            "capacity": 3600,
+            "city": "Truro",
+            "coordinates": [
+              50.2676715,
+              -5.1234759
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Truro_City_Stadium"
+          },
+          "city": "Truro"
+        },
+        "0a4edcfc7a05e01539d7": {
+          "name": "Wealdstone FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Grosvenor Vale",
+            "capacity": 4085,
+            "city": "London (Ruislip)",
+            "coordinates": [
+              51.5694,
+              -0.4166
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Grosvenor_Vale"
+          },
+          "city": "London (Ruislip)"
+        },
+        "8705a4ec9f9df665005c": {
+          "name": "Woking FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Kingfield Stadium",
+            "capacity": 6036,
+            "city": "Woking",
+            "coordinates": [
+              51.30639,
+              -0.55889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Kingfield_Stadium"
+          },
+          "city": "Woking"
+        },
+        "7e073ff83091c4f367f6": {
+          "name": "Yeovil Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Huish Park",
+            "capacity": 9566,
+            "city": "Yeovil",
+            "coordinates": [
+              50.95028,
+              -2.67389
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Huish_Park"
+          },
+          "city": "Yeovil"
+        },
+        "c70d55a969107f863b4c": {
+          "name": "York City FC",
+          "association": "ENG",
+          "ground": {
+            "name": "York Community Stadium",
+            "capacity": 8500,
+            "city": "York",
+            "coordinates": [
+              53.98472,
+              -1.05278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/York_Community_Stadium"
+          },
+          "city": "York"
+        }
+      }
+    },
+    {
+      "competition": "ENG.6.national-league-north",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League",
+      "section": "2025–26 stadium table · ENG.6.national-league-north",
+      "clubs": {
+        "f70c6728a5ed3f9a226c": {
+          "name": "AFC Fylde",
+          "association": "ENG",
+          "ground": {
+            "name": "Mill Farm Sports Village",
+            "capacity": 6000,
+            "city": "Wesham"
+          },
+          "city": "Wesham"
+        },
+        "db17e2de4fbf88cc9c66": {
+          "name": "AFC Telford United",
+          "association": "ENG",
+          "ground": {
+            "name": "New Bucks Head",
+            "capacity": 6300,
+            "city": "Telford",
+            "coordinates": [
+              52.6974,
+              -2.5014
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/New_Bucks_Head"
+          },
+          "city": "Telford"
+        },
+        "f6d43cd965b588cd7451": {
+          "name": "Alfreton Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "North Street",
+            "capacity": 3600,
+            "city": "Alfreton",
+            "coordinates": [
+              53.0945,
+              -1.3813
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/North_Street_(stadium)"
+          },
+          "city": "Alfreton"
+        },
+        "399d6a3604728046b1e7": {
+          "name": "Bedford Town",
+          "association": "ENG",
+          "ground": {
+            "name": "The Eyrie",
+            "capacity": 3000,
+            "city": "Bedford"
+          },
+          "city": "Bedford"
+        },
+        "8f6875c15191063f1b1b": {
+          "name": "Buxton",
+          "association": "ENG",
+          "ground": {
+            "name": "The Silverlands",
+            "capacity": 5200,
+            "city": "Buxton",
+            "coordinates": [
+              53.25667,
+              -1.90667
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Silverlands"
+          },
+          "city": "Buxton"
+        },
+        "56b9757c6f1bec3ecfc6": {
+          "name": "Chester FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Deva Stadium",
+            "capacity": 5400,
+            "city": "Chester",
+            "coordinates": [
+              53.1892,
+              -2.9238
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Deva_Stadium"
+          },
+          "city": "Chester"
+        },
+        "c858e9258e507545f4e8": {
+          "name": "Chorley FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Victory Park",
+            "capacity": 4100,
+            "city": "Chorley",
+            "coordinates": [
+              53.64556,
+              -2.62917
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Victory_Park_(Chorley)"
+          },
+          "city": "Chorley"
+        },
+        "d6a8d3760e5b17262e0f": {
+          "name": "Curzon Ashton",
+          "association": "ENG",
+          "ground": {
+            "name": "Tameside Stadium",
+            "capacity": 4000,
+            "city": "Ashton-under-Lyne"
+          },
+          "city": "Ashton-under-Lyne"
+        },
+        "508da5b1cd73f5d98aa4": {
+          "name": "Darlington FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Blackwell Meadows",
+            "capacity": 3300,
+            "city": "Darlington",
+            "coordinates": [
+              54.5096,
+              -1.5638
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Blackwell_Meadows"
+          },
+          "city": "Darlington"
+        },
+        "3077672f2a80c2739536": {
+          "name": "Hereford FC (2014-)",
+          "association": "ENG",
+          "ground": {
+            "name": "Edgar Street",
+            "capacity": 5250,
+            "city": "Hereford",
+            "coordinates": [
+              52.06083,
+              -2.71778
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Edgar_Street"
+          },
+          "city": "Hereford"
+        },
+        "7a6bab9d2d4f34db933b": {
+          "name": "Kidderminster Harriers FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Aggborough",
+            "capacity": 6238,
+            "city": "Kidderminster",
+            "coordinates": [
+              52.38056,
+              -2.24278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Aggborough_Stadium"
+          },
+          "city": "Kidderminster"
+        },
+        "6213fc6bb1cbe1c327a2": {
+          "name": "King's Lynn FC",
+          "association": "ENG",
+          "ground": {
+            "name": "The Walks",
+            "capacity": 8200,
+            "city": "King's Lynn",
+            "coordinates": [
+              52.75003,
+              0.40737
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/The_Walks_Stadium"
+          },
+          "city": "King's Lynn"
+        },
+        "f29e109fe70451fcf9e9": {
+          "name": "Leamington",
+          "association": "ENG",
+          "ground": {
+            "name": "New Windmill Ground",
+            "capacity": 3050,
+            "city": "Leamington",
+            "coordinates": [
+              52.24444,
+              -1.50278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/New_Windmill_Ground"
+          },
+          "city": "Leamington"
+        },
+        "072419c5f869989ba59c": {
+          "name": "Macclesfield FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Moss Rose",
+            "capacity": 5300,
+            "city": "Macclesfield",
+            "coordinates": [
+              53.24278,
+              -2.12722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Moss_Rose"
+          },
+          "city": "Macclesfield"
+        },
+        "e2e5016e97f7638f582b": {
+          "name": "Marine",
+          "association": "ENG",
+          "ground": {
+            "name": "Rossett Park",
+            "capacity": 2200,
+            "city": "Crosby",
+            "coordinates": [
+              53.4852,
+              -3.0336
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Rossett_Park"
+          },
+          "city": "Crosby"
+        },
+        "82b3516fc352993e85e6": {
+          "name": "Merthyr Town FC",
+          "association": "WAL",
+          "ground": {
+            "name": "Penydarren Park",
+            "capacity": 4000,
+            "city": "Merthyr Tydfil",
+            "coordinates": [
+              51.75111,
+              -3.37778
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Penydarren_Park"
+          },
+          "city": "Merthyr Tydfil"
+        },
+        "3ca6451119373b8dd88e": {
+          "name": "Oxford City FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Marsh Lane",
+            "capacity": 3500,
+            "city": "Oxford (Marston)"
+          },
+          "city": "Oxford (Marston)"
+        },
+        "ee8c73fe05aac2b774ba": {
+          "name": "Peterborough Sports",
+          "association": "ENG",
+          "ground": {
+            "name": "Lincoln Road",
+            "capacity": 2300,
+            "city": "Peterborough"
+          },
+          "city": "Peterborough"
+        },
+        "6e055cd6d96d22e48ec3": {
+          "name": "Radcliffe",
+          "association": "ENG",
+          "ground": {
+            "name": "Stainton Park",
+            "capacity": 3500,
+            "city": "Radcliffe",
+            "coordinates": [
+              53.56758306,
+              -2.34070611
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stainton_Park"
+          },
+          "city": "Radcliffe"
+        },
+        "22efbfd36fa7605d28ec": {
+          "name": "Scarborough Athletic",
+          "association": "ENG",
+          "ground": {
+            "name": "Scarborough Sports Village",
+            "capacity": 3251,
+            "city": "Scarborough",
+            "coordinates": [
+              54.26972,
+              -0.41361
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Scarborough_Sports_Village"
+          },
+          "city": "Scarborough"
+        },
+        "fa96bd53a08f0481e439": {
+          "name": "South Shields FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Mariners Park",
+            "capacity": 4000,
+            "city": "South Shields",
+            "coordinates": [
+              54.974524,
+              -1.470091833
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Mariners_Park"
+          },
+          "city": "South Shields"
+        },
+        "82cbc1a0171efdd2368a": {
+          "name": "Southport FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Haig Avenue",
+            "capacity": 6008,
+            "city": "Southport",
+            "coordinates": [
+              53.63806,
+              -2.97889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Haig_Avenue"
+          },
+          "city": "Southport"
+        },
+        "f192ecc3eff409f01f9c": {
+          "name": "Spennymoor Town",
+          "association": "ENG",
+          "ground": {
+            "name": "The Brewery Field",
+            "capacity": 4300,
+            "city": "Spennymoor",
+            "coordinates": [
+              54.704525,
+              -1.5991306
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Brewery_Field_(Spennymoor)"
+          },
+          "city": "Spennymoor"
+        },
+        "651b11ee89ffb72ce56f": {
+          "name": "Worksop Town",
+          "association": "ENG",
+          "ground": {
+            "name": "Sandy Lane",
+            "capacity": 2500,
+            "city": "Worksop",
+            "coordinates": [
+              53.3115,
+              -1.1314
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Sandy_Lane_(stadium)"
+          },
+          "city": "Worksop"
+        }
+      }
+    },
+    {
+      "competition": "ENG.6.national-league-south",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_National_League",
+      "section": "2025–26 stadium table · ENG.6.national-league-south",
+      "clubs": {
+        "5bf57046d0d0ea42e99b": {
+          "name": "AFC Totton",
+          "association": "ENG",
+          "ground": {
+            "name": "Testwood Stadium",
+            "capacity": 3000,
+            "city": "Totton"
+          },
+          "city": "Totton"
+        },
+        "08cdd5fbe304782420af": {
+          "name": "Bath City FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Twerton Park",
+            "capacity": 8840,
+            "city": "Bath (Twerton)",
+            "coordinates": [
+              51.3788,
+              -2.395
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Twerton_Park"
+          },
+          "city": "Bath (Twerton)"
+        },
+        "c8b61445f777f6602313": {
+          "name": "Chelmsford City",
+          "association": "ENG",
+          "ground": {
+            "name": "Melbourne Stadium",
+            "capacity": 3502,
+            "city": "Chelmsford",
+            "coordinates": [
+              51.75333,
+              0.45139
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Melbourne_Stadium"
+          },
+          "city": "Chelmsford"
+        },
+        "d92d4fae5ef5a5696825": {
+          "name": "Chesham United",
+          "association": "ENG",
+          "ground": {
+            "name": "The Meadow",
+            "capacity": 5000,
+            "city": "Chesham"
+          },
+          "city": "Chesham"
+        },
+        "ac7b69f0f985ee6c266a": {
+          "name": "Chippenham Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Hardenhuish Park",
+            "capacity": 3000,
+            "city": "Chippenham",
+            "coordinates": [
+              51.46556,
+              -2.12889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Hardenhuish_Park"
+          },
+          "city": "Chippenham"
+        },
+        "e9fde128089ebc1b56f8": {
+          "name": "Dagenham & Redbridge FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Victoria Road",
+            "capacity": 6078,
+            "city": "London (Dagenham)",
+            "coordinates": [
+              51.54778,
+              0.16
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Victoria_Road_(Dagenham)"
+          },
+          "city": "London (Dagenham)"
+        },
+        "fbaa17302ca00c769c6a": {
+          "name": "Dorking Wanderers FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Meadowbank Stadium",
+            "capacity": 4250,
+            "city": "Dorking"
+          },
+          "city": "Dorking"
+        },
+        "cd095a9a30d21d486ae1": {
+          "name": "Dover Athletic FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Crabble Athletic Ground",
+            "capacity": 6500,
+            "city": "Dover",
+            "coordinates": [
+              51.138,
+              1.285
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Crabble_Athletic_Ground"
+          },
+          "city": "Dover"
+        },
+        "e7ad66585a2c8163d814": {
+          "name": "Eastbourne Borough FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Priory Lane",
+            "capacity": 4151,
+            "city": "Eastbourne",
+            "coordinates": [
+              50.80417,
+              0.32083
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Priory_Lane"
+          },
+          "city": "Eastbourne"
+        },
+        "10f461860bd90950c712": {
+          "name": "Ebbsfleet United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Stonebridge Road",
+            "capacity": 4800,
+            "city": "Northfleet",
+            "coordinates": [
+              51.44944,
+              0.32222
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stonebridge_Road"
+          },
+          "city": "Northfleet"
+        },
+        "a440ea2c9ba59efced4b": {
+          "name": "Enfield Town",
+          "association": "ENG",
+          "ground": {
+            "name": "Queen Elizabeth II Stadium",
+            "capacity": 3000,
+            "city": "London (Enfield)",
+            "coordinates": [
+              51.65917,
+              -0.06389
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Stadium_(Enfield)"
+          },
+          "city": "London (Enfield)"
+        },
+        "80e4461b033ffaadc761": {
+          "name": "Farnborough",
+          "association": "ENG",
+          "ground": {
+            "name": "Cherrywood Road",
+            "capacity": 7000,
+            "city": "Farnborough",
+            "coordinates": [
+              51.31056,
+              -0.76222
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Cherrywood_Road"
+          },
+          "city": "Farnborough"
+        },
+        "69f9290387d5d1d756f8": {
+          "name": "Hampton & Richmond Borough FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Beveree Stadium",
+            "capacity": 3500,
+            "city": "London (Hampton)",
+            "coordinates": [
+              51.41556,
+              -0.36333
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Beveree_Stadium"
+          },
+          "city": "London (Hampton)"
+        },
+        "8e6013387d79fdc4f7a3": {
+          "name": "Hemel Hempstead Town",
+          "association": "ENG",
+          "ground": {
+            "name": "Vauxhall Road",
+            "capacity": 3152,
+            "city": "Hemel Hempstead"
+          },
+          "city": "Hemel Hempstead"
+        },
+        "2b529eff23cb9ca1bc58": {
+          "name": "Hornchurch",
+          "association": "ENG",
+          "ground": {
+            "name": "Hornchurch Stadium",
+            "capacity": 3500,
+            "city": "London (Upminster)",
+            "coordinates": [
+              51.55667,
+              0.23833
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Hornchurch_Stadium"
+          },
+          "city": "London (Upminster)"
+        },
+        "dcf456afa02515873516": {
+          "name": "Horsham",
+          "association": "ENG",
+          "ground": {
+            "name": "Hop Oast Stadium",
+            "capacity": 3000,
+            "city": "Horsham"
+          },
+          "city": "Horsham"
+        },
+        "0a65e1aa63849c713985": {
+          "name": "Maidenhead United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "York Road",
+            "capacity": 4000,
+            "city": "Maidenhead",
+            "coordinates": [
+              51.52,
+              -0.71806
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/York_Road_(stadium)"
+          },
+          "city": "Maidenhead"
+        },
+        "ad0844afcef29089facd": {
+          "name": "Maidstone United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Gallagher Stadium",
+            "capacity": 4200,
+            "city": "Maidstone",
+            "coordinates": [
+              51.28,
+              0.51583
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gallagher_Stadium"
+          },
+          "city": "Maidstone"
+        },
+        "9dba389e3be1c1028076": {
+          "name": "Salisbury FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Raymond McEnhill Stadium",
+            "capacity": 5000,
+            "city": "Salisbury",
+            "coordinates": [
+              51.10444,
+              -1.78583
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Raymond_McEnhill_Stadium"
+          },
+          "city": "Salisbury"
+        },
+        "0ede87907d2f358ffb5b": {
+          "name": "Slough Town FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Arbour Park",
+            "capacity": 2000,
+            "city": "Slough",
+            "coordinates": [
+              51.51972,
+              -0.58806
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Arbour_Park"
+          },
+          "city": "Slough"
+        },
+        "15d9fcf08d4a8e6617be": {
+          "name": "Tonbridge Angels",
+          "association": "ENG",
+          "ground": {
+            "name": "Longmead Stadium",
+            "capacity": 3000,
+            "city": "Tonbridge",
+            "coordinates": [
+              51.2115,
+              0.2691
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Longmead_Stadium"
+          },
+          "city": "Tonbridge"
+        },
+        "d773f799be19a36297f5": {
+          "name": "Torquay United FC",
+          "association": "ENG",
+          "ground": {
+            "name": "Plainmoor",
+            "capacity": 6500,
+            "city": "Torquay",
+            "coordinates": [
+              50.47639,
+              -3.52389
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Plainmoor"
+          },
+          "city": "Torquay"
+        },
+        "a37d218281f4c468acf2": {
+          "name": "Weston-super-Mare AFC",
+          "association": "ENG",
+          "ground": {
+            "name": "Woodspring Stadium",
+            "capacity": 3500,
+            "city": "Weston-super-Mare",
+            "coordinates": [
+              51.3306556,
+              -2.9560306
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Woodspring_Stadium"
+          },
+          "city": "Weston-super-Mare"
+        },
+        "645c28874e680c34e423": {
+          "name": "Worthing",
+          "association": "ENG",
+          "ground": {
+            "name": "Woodside Road",
+            "capacity": 4000,
+            "city": "Worthing",
+            "coordinates": [
+              50.8203,
+              -0.3848
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Woodside_Road"
+          },
+          "city": "Worthing"
+        }
+      }
+    },
+    {
+      "competition": "GER.3",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_3._Liga",
+      "section": "2025–26 stadium table · GER.3",
+      "clubs": {
+        "620da4bec2c09c74a65c": {
+          "name": "Alemannia Aachen",
+          "association": "GER",
+          "ground": {
+            "name": "Tivoli",
+            "capacity": 32960,
+            "city": "Aachen",
+            "coordinates": [
+              50.79333,
+              6.09722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/New_Tivoli"
+          },
+          "city": "Aachen"
+        },
+        "63a3c46a8e69e8fccfdf": {
+          "name": "FC Erzgebirge Aue",
+          "association": "GER",
+          "ground": {
+            "name": "eins Erzgebirgsstadion",
+            "capacity": 16485,
+            "city": "Aue-Bad Schlema",
+            "coordinates": [
+              50.59778,
+              12.71111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Eins_Erzgebirgsstadion"
+          },
+          "city": "Aue-Bad Schlema"
+        },
+        "bd44f2950b456ce32cd4": {
+          "name": "Energie Cottbus",
+          "association": "GER",
+          "ground": {
+            "name": "LEAG Energie Stadion",
+            "capacity": 22528,
+            "city": "Cottbus",
+            "coordinates": [
+              51.75139,
+              14.34556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_der_Freundschaft_%28Cottbus%29 ; rewritten summary of https://en.wikipedia.org/wiki/Stadion_der_Freundschaft_(Cottbus)"
+          },
+          "city": "Cottbus"
+        },
+        "82889f0477680c1d06d0": {
+          "name": "MSV Duisburg",
+          "association": "GER",
+          "ground": {
+            "name": "Schauinsland-Reisen-Arena",
+            "capacity": 31514,
+            "city": "Duisburg",
+            "coordinates": [
+              51.40917,
+              6.77861
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/MSV-Arena"
+          },
+          "city": "Duisburg"
+        },
+        "ff77dbc335b8c41d05db": {
+          "name": "Rot-Weiss Essen",
+          "association": "GER",
+          "ground": {
+            "name": "Stadion an der Hafenstraße",
+            "capacity": 19962,
+            "city": "Essen",
+            "coordinates": [
+              51.48667,
+              6.97639
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_an_der_Hafenstra%C3%9Fe"
+          },
+          "city": "Essen"
+        },
+        "35ef63d7c39e3429c4ea": {
+          "name": "TSG Hoffenheim II",
+          "association": "GER",
+          "ground": {
+            "name": "Dietmar-Hopp-Stadion",
+            "capacity": 6350,
+            "city": "Sinsheim",
+            "coordinates": [
+              49.278278,
+              8.842111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Dietmar-Hopp-Stadion"
+          }
+        },
+        "a9518c179f1ad6dc3384": {
+          "name": "FC Ingolstadt 04",
+          "association": "GER",
+          "ground": {
+            "name": "Audi Sportpark",
+            "capacity": 15200,
+            "city": "Ingolstadt",
+            "coordinates": [
+              48.74556,
+              11.48556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Audi_Sportpark"
+          },
+          "city": "Ingolstadt"
+        },
+        "3221c52afa2cfb08b158": {
+          "name": "FC Viktoria Köln",
+          "association": "GER",
+          "ground": {
+            "name": "Sportpark Höhenberg",
+            "capacity": 8343,
+            "city": "Cologne",
+            "coordinates": [
+              50.9452,
+              7.0304
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Sportpark_H%C3%B6henberg"
+          },
+          "city": "Cologne"
+        },
+        "f610727f0002bd83a4ba": {
+          "name": "SV Waldhof Mannheim",
+          "association": "GER",
+          "ground": {
+            "name": "Carl-Benz-Stadion",
+            "capacity": 24302,
+            "city": "Mannheim",
+            "coordinates": [
+              49.47944,
+              8.5025
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Carl-Benz-Stadion"
+          },
+          "city": "Mannheim"
+        },
+        "8f2b05acf5a18a0cc8d3": {
+          "name": "TSV 1860 München",
+          "association": "GER",
+          "ground": {
+            "name": "Grünwalder Stadion",
+            "capacity": 15000,
+            "city": "Munich",
+            "coordinates": [
+              48.11083,
+              11.57444
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Gr%C3%BCnwalder_Stadion"
+          },
+          "city": "Munich"
+        },
+        "4a22dc4e6375e134001f": {
+          "name": "VfL Osnabrück",
+          "association": "GER",
+          "ground": {
+            "name": "Stadion an der Bremer Brücke",
+            "capacity": 15741,
+            "city": "Osnabrück",
+            "coordinates": [
+              52.28083,
+              8.07111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadion_an_der_Bremer_Br%C3%BCcke"
+          },
+          "city": "Osnabrück"
+        },
+        "b7d0b540d003e23bd32c": {
+          "name": "SSV Jahn Regensburg",
+          "association": "GER",
+          "ground": {
+            "name": "Jahnstadion Regensburg",
+            "capacity": 15210,
+            "city": "Regensburg",
+            "coordinates": [
+              48.99083,
+              12.10722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Jahnstadion_Regensburg"
+          },
+          "city": "Regensburg"
+        },
+        "668ba81eeb3f7885482f": {
+          "name": "Hansa Rostock",
+          "association": "GER",
+          "ground": {
+            "name": "Ostseestadion",
+            "capacity": 29000,
+            "city": "Rostock",
+            "coordinates": [
+              54.08495,
+              12.0951889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Ostseestadion"
+          },
+          "city": "Rostock"
+        },
+        "53134ab2d3c8864d91dd": {
+          "name": "1. FC Saarbrücken",
+          "association": "GER",
+          "ground": {
+            "name": "Ludwigsparkstadion",
+            "capacity": 16003,
+            "city": "Saarbrücken",
+            "coordinates": [
+              49.2475,
+              6.98417
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Ludwigsparkstadion"
+          },
+          "city": "Saarbrücken"
+        },
+        "2504d7b702315d107ef3": {
+          "name": "1. FC Schweinfurt 05",
+          "association": "GER",
+          "ground": {
+            "name": "Riedel Bau Arena",
+            "capacity": 12000,
+            "city": "Schweinfurt",
+            "coordinates": [
+              50.051278,
+              10.203028
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Sachs-Stadion"
+          },
+          "city": "Schweinfurt"
+        },
+        "4f1928c77b74d216bfe2": {
+          "name": "VfB Stuttgart II",
+          "association": "GER",
+          "ground": {
+            "name": "WIRmachenDRUCK Arena",
+            "capacity": 10001,
+            "city": "Aspach",
+            "coordinates": [
+              48.980485,
+              9.393005
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/WIRmachenDRUCK_Arena"
+          }
+        },
+        "e93fd8b5df56d01ffe08": {
+          "name": "SSV Ulm 1846",
+          "association": "GER",
+          "ground": {
+            "name": "Donaustadion",
+            "capacity": 17400,
+            "city": "Ulm",
+            "coordinates": [
+              48.40444,
+              10.00972
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Donaustadion"
+          },
+          "city": "Ulm"
+        },
+        "be27a075af6fb704d4ef": {
+          "name": "SC Verl",
+          "association": "GER",
+          "ground": {
+            "name": "Sportclub Arena",
+            "capacity": 5207,
+            "city": "Verl",
+            "coordinates": [
+              51.8834,
+              8.5134
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Sportclub_Arena"
+          },
+          "city": "Verl"
+        },
+        "6615615b39543edc0823": {
+          "name": "SV Wehen Wiesbaden",
+          "association": "GER",
+          "ground": {
+            "name": "BRITA-Arena",
+            "capacity": 15295,
+            "city": "Wiesbaden",
+            "coordinates": [
+              50.07139,
+              8.25667
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Brita-Arena"
+          },
+          "city": "Wiesbaden"
+        },
+        "d9640e08b912b738b74f": {
+          "name": "TSV Havelse",
+          "association": "GER",
+          "ground": {
+            "name": "Eilenriedestadion",
+            "capacity": 5001,
+            "city": "Hanover",
+            "coordinates": [
+              52.3765889,
+              9.7729
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Eilenriedestadion"
+          }
+        }
+      }
+    },
+    {
+      "competition": "ITA.3.a",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_C",
+      "section": "2025–26 stadium table · ITA.3.a",
+      "clubs": {
+        "495f7fbad60435a09f30": {
+          "name": "Unione Calcio Albinoleffe",
+          "association": "ITA",
+          "ground": {
+            "name": "AlbinoLeffe Stadium",
+            "capacity": 1791,
+            "city": "Zanica"
+          }
+        },
+        "65221cdd84240dcdf1a8": {
+          "name": "Alcione",
+          "association": "ITA",
+          "ground": {
+            "name": "Ernesto Breda",
+            "capacity": 3523,
+            "city": "Sesto San Giovanni",
+            "coordinates": [
+              45.53389,
+              9.21972
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Ernesto_Breda"
+          },
+          "city": "Milan"
+        },
+        "606ab4400a1b20772833": {
+          "name": "Arzignano",
+          "association": "ITA",
+          "ground": {
+            "name": "Tommaso Dal Molin",
+            "capacity": 1690,
+            "city": "Arzignano",
+            "coordinates": [
+              45.51917,
+              11.32417
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Tommaso_Dal_Molin"
+          },
+          "city": "Arzignano"
+        },
+        "ff1f46b2555f53f639ee": {
+          "name": "Cittadella",
+          "association": "ITA",
+          "ground": {
+            "name": "Piercesare Tombolato",
+            "capacity": 7623,
+            "city": "Cittadella",
+            "coordinates": [
+              45.64278,
+              11.78111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Pier_Cesare_Tombolato"
+          },
+          "city": "Cittadella"
+        },
+        "1a4f01eae1410f96f680": {
+          "name": "Dolomiti Bellunesi",
+          "association": "ITA",
+          "ground": {
+            "name": "Omero Tognon",
+            "capacity": 3295,
+            "city": "Fontanafredda"
+          }
+        },
+        "2f91719c1503ee74e3d2": {
+          "name": "Giana Erminio",
+          "association": "ITA",
+          "ground": {
+            "name": "Città di Gorgonzola",
+            "capacity": 3766,
+            "city": "Gorgonzola",
+            "coordinates": [
+              45.528778,
+              9.40194
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Citt%C3%A0_di_Gorgonzola"
+          },
+          "city": "Gorgonzola"
+        },
+        "a465b5df4e3ab82cf046": {
+          "name": "Inter U23",
+          "association": "ITA",
+          "ground": {
+            "name": "Brianteo",
+            "capacity": 17102,
+            "city": "Monza",
+            "coordinates": [
+              45.58278,
+              9.30806
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Brianteo"
+          },
+          "city": "Milan"
+        },
+        "75048d7a2d092f8c904a": {
+          "name": "Calcio Lecco",
+          "association": "ITA",
+          "ground": {
+            "name": "Rigamonti-Ceppi",
+            "capacity": 5508,
+            "city": "Lecco",
+            "coordinates": [
+              45.85778,
+              9.39889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Rigamonti-Ceppi"
+          },
+          "city": "Lecco"
+        },
+        "4ff651b77a291770400a": {
+          "name": "Lumezzane",
+          "association": "ITA",
+          "ground": {
+            "name": "Tullio Saleri",
+            "capacity": 4150,
+            "city": "Lumezzane",
+            "coordinates": [
+              45.65472,
+              10.23611
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Tullio_Saleri"
+          },
+          "city": "Lumezzane"
+        },
+        "e5e382d5983fdd53a51d": {
+          "name": "Novara",
+          "association": "ITA",
+          "ground": {
+            "name": "Silvio Piola",
+            "capacity": 17875,
+            "city": "Novara",
+            "coordinates": [
+              45.43583,
+              8.59583
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Silvio_Piola_%28Novara%29 ; rewritten summary of https://en.wikipedia.org/wiki/Stadio_Silvio_Piola_(Novara)"
+          },
+          "city": "Novara"
+        },
+        "a818a82f895a0ac75551": {
+          "name": "Ospitaletto",
+          "association": "ITA",
+          "ground": {
+            "name": "Comunale Gino Corioni",
+            "capacity": 9000,
+            "city": "Ospitaletto"
+          },
+          "city": "Ospitaletto"
+        },
+        "59ac6a0c5db23536a23a": {
+          "name": "Pergolettese",
+          "association": "ITA",
+          "ground": {
+            "name": "Giuseppe Voltini",
+            "capacity": 4095,
+            "city": "Crema",
+            "coordinates": [
+              45.35778,
+              9.67556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Giuseppe_Voltini"
+          },
+          "city": "Crema"
+        },
+        "ccc6a250fe031f8e203d": {
+          "name": "Pro Patria",
+          "association": "ITA",
+          "ground": {
+            "name": "Carlo Speroni",
+            "capacity": 5000,
+            "city": "Busto Arsizio",
+            "coordinates": [
+              45.61333,
+              8.88083
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Carlo_Speroni"
+          },
+          "city": "Busto Arsizio"
+        },
+        "3676c98705f512f11fff": {
+          "name": "Pro Vercelli",
+          "association": "ITA",
+          "ground": {
+            "name": "Silvio Piola",
+            "capacity": 5526,
+            "city": "Vercelli",
+            "coordinates": [
+              45.31972,
+              8.42111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Silvio_Piola_%28Vercelli%29 ; rewritten summary of https://en.wikipedia.org/wiki/Stadio_Silvio_Piola_(Vercelli)"
+          },
+          "city": "Vercelli"
+        },
+        "9749a2177b301ae5b3ae": {
+          "name": "Renate",
+          "association": "ITA",
+          "ground": {
+            "name": "Mino Favini",
+            "capacity": 2500,
+            "city": "Meda"
+          },
+          "city": "Renate"
+        },
+        "e978f55eae28534d117b": {
+          "name": "Trento",
+          "association": "ITA",
+          "ground": {
+            "name": "Briamasco",
+            "capacity": 3000,
+            "city": "Trento",
+            "coordinates": [
+              46.0642111,
+              11.1143139
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Briamasco"
+          },
+          "city": "Trento"
+        },
+        "0c2cae9d28bfe2abae07": {
+          "name": "US Triestina Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Nereo Rocco",
+            "capacity": 26566,
+            "city": "Trieste",
+            "coordinates": [
+              45.6225,
+              13.79278
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Nereo_Rocco"
+          },
+          "city": "Trieste"
+        },
+        "f6de6d790bd0fdacc3b2": {
+          "name": "Union Brescia",
+          "association": "ITA",
+          "ground": {
+            "name": "Mario Rigamonti",
+            "capacity": 19550,
+            "city": "Brescia",
+            "coordinates": [
+              45.57056,
+              10.23694
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Mario_Rigamonti"
+          },
+          "city": "Brescia"
+        },
+        "e7e03c7b8f24f6ca93f3": {
+          "name": "LR Vicenza Virtus",
+          "association": "ITA",
+          "ground": {
+            "name": "Romeo Menti",
+            "capacity": 17163,
+            "city": "Vicenza",
+            "coordinates": [
+              45.54417,
+              11.55556
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Romeo_Menti"
+          },
+          "city": "Vicenza"
+        },
+        "4693a6f36da0d6ce8db4": {
+          "name": "Virtus Verona",
+          "association": "ITA",
+          "ground": {
+            "name": "Gavagnin-Nocini",
+            "capacity": 1500,
+            "city": "Verona"
+          },
+          "city": "Verona"
+        }
+      }
+    },
+    {
+      "competition": "ITA.3.b",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_C",
+      "section": "2025–26 stadium table · ITA.3.b",
+      "clubs": {
+        "4de6f0424f0ea1db0ca0": {
+          "name": "SS Arezzo",
+          "association": "ITA",
+          "ground": {
+            "name": "Città di Arezzo",
+            "capacity": 13128,
+            "city": "Arezzo",
+            "coordinates": [
+              43.45111,
+              11.89444
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Citt%C3%A0_di_Arezzo"
+          },
+          "city": "Arezzo"
+        },
+        "3c7334f7bd63938cca24": {
+          "name": "Ascoli",
+          "association": "ITA",
+          "ground": {
+            "name": "Cino e Lillo Del Duca",
+            "capacity": 11326,
+            "city": "Ascoli Piceno",
+            "coordinates": [
+              42.86111,
+              13.59417
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Cino_e_Lillo_Del_Duca"
+          },
+          "city": "Ascoli Piceno"
+        },
+        "d6bd8a21ba74b08b4d24": {
+          "name": "Bra",
+          "association": "ITA",
+          "ground": {
+            "name": "Giuseppe Sivori",
+            "capacity": 1574,
+            "city": "Sestri Levante"
+          },
+          "city": "Bra"
+        },
+        "fb362091012635873b0a": {
+          "name": "Campobasso",
+          "association": "ITA",
+          "ground": {
+            "name": "Antonio Molinari",
+            "capacity": 25000,
+            "city": "Campobasso"
+          },
+          "city": "Campobasso"
+        },
+        "29e568b6e3d86f1d6fb1": {
+          "name": "Carpi",
+          "association": "ITA",
+          "ground": {
+            "name": "Sandro Cabassi",
+            "capacity": 5510,
+            "city": "Carpi",
+            "coordinates": [
+              44.77556,
+              10.88167
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Sandro_Cabassi"
+          },
+          "city": "Carpi"
+        },
+        "4c56a4efa3c44513a338": {
+          "name": "Forli",
+          "association": "ITA",
+          "ground": {
+            "name": "Tullo Morgagni",
+            "capacity": 3500,
+            "city": "Forlì"
+          },
+          "city": "Forlì"
+        },
+        "387e1e8d4ae36482bcd5": {
+          "name": "AS Gubbio",
+          "association": "ITA",
+          "ground": {
+            "name": "Pietro Barbetti",
+            "capacity": 4939,
+            "city": "Gubbio",
+            "coordinates": [
+              43.35,
+              12.56667
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Pietro_Barbetti"
+          },
+          "city": "Gubbio"
+        },
+        "568032403a15301d2924": {
+          "name": "Guidonia",
+          "association": "ITA",
+          "ground": {
+            "name": "Comunale di Guidonia Montecelio",
+            "capacity": 2900,
+            "city": "Guidonia Montecelio"
+          },
+          "city": "Guidonia Montecelio"
+        },
+        "6b911a9b5e7a815fb446": {
+          "name": "Juventus NG",
+          "association": "ITA",
+          "ground": {
+            "name": "Giuseppe Moccagatta",
+            "capacity": 5827,
+            "city": "Alessandria",
+            "coordinates": [
+              44.92,
+              8.61694
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Giuseppe_Moccagatta"
+          },
+          "city": "Turin"
+        },
+        "7c4d207905df5951997f": {
+          "name": "AS Livorno Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Armando Picchi",
+            "capacity": 14312,
+            "city": "Livorno",
+            "coordinates": [
+              43.52667,
+              10.31417
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Armando_Picchi"
+          },
+          "city": "Livorno"
+        },
+        "a2b05b3ada4f71550849": {
+          "name": "AC Perugia",
+          "association": "ITA",
+          "ground": {
+            "name": "Renato Curi",
+            "capacity": 23625,
+            "city": "Perugia",
+            "coordinates": [
+              43.10611,
+              12.35722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Renato_Curi"
+          },
+          "city": "Perugia"
+        },
+        "4cbfcdfb73b36d15cc6a": {
+          "name": "Pianese",
+          "association": "ITA",
+          "ground": {
+            "name": "Comunale di Piancastagnaio",
+            "capacity": 1500,
+            "city": "Piancastagnaio"
+          },
+          "city": "Piancastagnaio"
+        },
+        "ea839e5c335223a1ff65": {
+          "name": "Pineto",
+          "association": "ITA",
+          "ground": {
+            "name": "Pavone-Mariani",
+            "capacity": 1500,
+            "city": "Pineto"
+          },
+          "city": "Pineto"
+        },
+        "751e196a724ec649e06e": {
+          "name": "Pontedera",
+          "association": "ITA",
+          "ground": {
+            "name": "Ettore Mannucci",
+            "capacity": 2700,
+            "city": "Pontedera",
+            "coordinates": [
+              43.66917,
+              10.64417
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Ettore_Mannucci"
+          },
+          "city": "Pontedera"
+        },
+        "d93b1a645c905729355a": {
+          "name": "Ravenna FC",
+          "association": "ITA",
+          "ground": {
+            "name": "Bruno Benelli",
+            "capacity": 12020,
+            "city": "Ravenna",
+            "coordinates": [
+              44.40639,
+              12.19472
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Bruno_Benelli"
+          },
+          "city": "Ravenna"
+        },
+        "9ca7781bcfa1b0c3c286": {
+          "name": "Rimini FC SSD",
+          "association": "ITA",
+          "ground": {
+            "name": "Romeo Neri",
+            "capacity": 9768,
+            "city": "Rimini",
+            "coordinates": [
+              44.05306,
+              12.57722
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Romeo_Neri"
+          },
+          "city": "Rimini"
+        },
+        "7717e244fffa1065a8ab": {
+          "name": "Sambenedettese",
+          "association": "ITA",
+          "ground": {
+            "name": "Riviera delle Palme",
+            "capacity": 13786,
+            "city": "San Benedetto del Tronto",
+            "coordinates": [
+              42.93056,
+              13.88472
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Riviera_delle_Palme"
+          },
+          "city": "San Benedetto del Tronto"
+        },
+        "f91cd92099fc04df2fd6": {
+          "name": "Ternana",
+          "association": "ITA",
+          "ground": {
+            "name": "Libero Liberati",
+            "capacity": 14995,
+            "city": "Terni",
+            "coordinates": [
+              42.56222,
+              12.63528
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Libero_Liberati"
+          },
+          "city": "Terni"
+        },
+        "e09ab31ad2cb426b5666": {
+          "name": "Torres",
+          "association": "ITA",
+          "ground": {
+            "name": "Vanni Sanna",
+            "capacity": 6145,
+            "city": "Sassari",
+            "coordinates": [
+              40.71806,
+              8.57972
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Vanni_Sanna"
+          },
+          "city": "Sassari"
+        },
+        "db58cb5a653c5c5ce500": {
+          "name": "Vis Pesaro",
+          "association": "ITA",
+          "ground": {
+            "name": "Tonino Benelli",
+            "capacity": 4898,
+            "city": "Pesaro",
+            "coordinates": [
+              43.8996,
+              12.9055
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Tonino_Benelli"
+          },
+          "city": "Pesaro"
+        }
+      }
+    },
+    {
+      "competition": "ITA.3.c",
+      "snapshot": "2026-01-01",
+      "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Serie_C",
+      "section": "2025–26 stadium table · ITA.3.c",
+      "clubs": {
+        "ecdb8cc25675e38f0d56": {
+          "name": "Atalanta B",
+          "association": "ITA",
+          "ground": {
+            "name": "Comunale di Caravaggio",
+            "capacity": 2180,
+            "city": "Caravaggio"
+          },
+          "city": "Bergamo"
+        },
+        "1cc0d3dd88bc2b6c8bbd": {
+          "name": "Audace Cerignola",
+          "association": "ITA",
+          "ground": {
+            "name": "Domenico Monterisi",
+            "capacity": 7453,
+            "city": "Cerignola"
+          },
+          "city": "Cerignola"
+        },
+        "74ac6f725ba9417c3a0c": {
+          "name": "Benevento Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Ciro Vigorito",
+            "capacity": 16867,
+            "city": "Benevento",
+            "coordinates": [
+              41.11639,
+              14.78111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Ciro_Vigorito"
+          },
+          "city": "Benevento"
+        },
+        "15e3e5a8d10d9a45d30e": {
+          "name": "Casarano",
+          "association": "ITA",
+          "ground": {
+            "name": "Giuseppe Capozza",
+            "capacity": 6500,
+            "city": "Casarano",
+            "coordinates": [
+              40.0146,
+              18.1555
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Giuseppe_Capozza"
+          },
+          "city": "Casarano"
+        },
+        "4192786cecd04f027d9b": {
+          "name": "Casertana",
+          "association": "ITA",
+          "ground": {
+            "name": "Alberto Pinto",
+            "capacity": 12000,
+            "city": "Caserta",
+            "coordinates": [
+              41.074517,
+              14.3465
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Alberto_Pinto"
+          },
+          "city": "Caserta"
+        },
+        "193f2562484a8ec8dc72": {
+          "name": "Calcio Catania",
+          "association": "ITA",
+          "ground": {
+            "name": "Angelo Massimino",
+            "capacity": 20881,
+            "city": "Catania",
+            "coordinates": [
+              37.51583,
+              15.07139
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Angelo_Massimino"
+          },
+          "city": "Catania"
+        },
+        "b5058885817bdd4b606a": {
+          "name": "Cavese",
+          "association": "ITA",
+          "ground": {
+            "name": "Simonetta Lamberti",
+            "capacity": 5200,
+            "city": "Cava de' Tirreni",
+            "coordinates": [
+              40.70972,
+              14.7025
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Simonetta_Lamberti"
+          },
+          "city": "Cava de' Tirreni"
+        },
+        "cc4ad727f450e63556a3": {
+          "name": "Cosenza Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "San Vito-Gigi Marulla",
+            "capacity": 20987,
+            "city": "Cosenza",
+            "coordinates": [
+              39.31,
+              16.23111
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_San_Vito-Gigi_Marulla"
+          },
+          "city": "Cosenza"
+        },
+        "0a0e65da9cd046279de0": {
+          "name": "FC Crotone",
+          "association": "ITA",
+          "ground": {
+            "name": "Ezio Scida",
+            "capacity": 16640,
+            "city": "Crotone",
+            "coordinates": [
+              39.07917,
+              17.11667
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Ezio_Scida"
+          },
+          "city": "Crotone"
+        },
+        "aaeefd584e0903798ae0": {
+          "name": "Calcio Foggia 1920",
+          "association": "ITA",
+          "ground": {
+            "name": "Pino Zaccheria",
+            "capacity": 25085,
+            "city": "Foggia",
+            "coordinates": [
+              41.45444,
+              15.5425
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Pino_Zaccheria"
+          },
+          "city": "Foggia"
+        },
+        "dc5f1dc766236caad4ee": {
+          "name": "Giugliano",
+          "association": "ITA",
+          "ground": {
+            "name": "Alberto De Cristofaro",
+            "capacity": 6030,
+            "city": "Giugliano in Campania"
+          },
+          "city": "Giugliano in Campania"
+        },
+        "cfde06f645bdf08c28cf": {
+          "name": "SSD Latina Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Domenico Francioni",
+            "capacity": 9310,
+            "city": "Latina",
+            "coordinates": [
+              41.46361,
+              12.89889
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Domenico_Francioni"
+          },
+          "city": "Latina"
+        },
+        "bfcd64c88ff05f07a452": {
+          "name": "Monopoli",
+          "association": "ITA",
+          "ground": {
+            "name": "Vito Simone Veneziani",
+            "capacity": 6880,
+            "city": "Monopoli",
+            "coordinates": [
+              40.9571,
+              17.2937
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Vito_Simone_Veneziani"
+          },
+          "city": "Monopoli"
+        },
+        "1a004884fb9f0687f1b4": {
+          "name": "Picerno",
+          "association": "ITA",
+          "ground": {
+            "name": "Donato Curcio",
+            "capacity": 1600,
+            "city": "Picerno"
+          },
+          "city": "Picerno"
+        },
+        "8239f12778a2f758086c": {
+          "name": "Potenza Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Alfredo Viviani",
+            "capacity": 4977,
+            "city": "Potenza",
+            "coordinates": [
+              40.6341333,
+              15.8043167
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Alfredo_Viviani"
+          },
+          "city": "Potenza"
+        },
+        "31d69aa59bc5f3ab6970": {
+          "name": "Salernitana",
+          "association": "ITA",
+          "ground": {
+            "name": "Stadio Arechi",
+            "capacity": 20194,
+            "city": "Salerno",
+            "coordinates": [
+              40.645,
+              14.82389
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Arechi"
+          },
+          "city": "Salerno"
+        },
+        "a468601b22ad98739dd0": {
+          "name": "Siracusa",
+          "association": "ITA",
+          "ground": {
+            "name": "Nicola De Simone",
+            "capacity": 5946,
+            "city": "Syracuse",
+            "coordinates": [
+              37.0743,
+              15.2913
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Nicola_De_Simone"
+          },
+          "city": "Syracuse"
+        },
+        "1b336d2069fc05b30c84": {
+          "name": "Sorrento",
+          "association": "ITA",
+          "ground": {
+            "name": "Italia",
+            "capacity": 3600,
+            "city": "Sorrento",
+            "coordinates": [
+              40.62979139,
+              14.38373194
+            ],
+            "coordinateSource": "https://en.wikipedia.org/wiki/Stadio_Italia"
+          },
+          "city": "Sorrento"
+        },
+        "14b19db19ec5d5f1006e": {
+          "name": "Altamura",
+          "association": "ITA",
+          "ground": {
+            "name": "Antonio D'Angelo",
+            "capacity": 2800,
+            "city": "Altamura"
+          },
+          "city": "Altamura"
+        },
+        "51ec34f8be685ad14ca3": {
+          "name": "Trapani Calcio",
+          "association": "ITA",
+          "ground": {
+            "name": "Provinciale",
+            "capacity": 7787,
+            "city": "Trapani"
+          },
+          "city": "Trapani"
+        }
+      }
     }
   ]
 }

@@ -44,7 +44,8 @@ for(const start of ['2026-01-01','2026-07-01']){
 assert.deepEqual([...ids].sort(),Object.keys(records).sort());
 for(const [id,evidence] of reviewed){
  for(const {batch,row} of evidence){
-  assert(topByCode.get(batch.competition)?.has(id));
+  if(batch.snapshot)assert((await pack(batch.snapshot,batch.competition)).clubs[id]);
+  else assert(topByCode.get(batch.competition)?.has(id));
   const profile=records[id];
   if(row.ground?.coordinates){
     const ground=profile.providerGrounds.find(g=>g.source===batch.source&&g.name===row.ground.name);

@@ -1,0 +1,78 @@
+{
+  "areaEstimates": {
+    "ENG": 527,
+    "GER": 195,
+    "ITA": 262,
+    "WAL": 5
+  },
+  "profiles": {
+    "anyCapacity": 1961,
+    "anyStadiumEvidence": 2157,
+    "city": 1389,
+    "clubs": 4152,
+    "coordinateClubs": 178
+  },
+  "regionalInputs": {
+    "afc-east": {
+      "files": {
+        "afc-east/editions.jsonl": "c6a1a9a27063fd3fb16a8e02d9729e918cfd8ac2d6f0e3278a325c2a772b6a72"
+      },
+      "listedVenueRows": 855,
+      "rows": 2145
+    },
+    "afc-west": {
+      "capacityRows": 143,
+      "files": {
+        "afc-west/regional.json": "6684840f81d467d29e1ef6b7e1e35b16f5f9c6c0f88f82755bf1c49773f2f972"
+      },
+      "rows": 164
+    },
+    "caf": {
+      "capacityRows": 87,
+      "files": {
+        "caf/profiles.json": "4a0b97586fe0fcd2805ce096b58cc190c3994d877417189f24136c03bced6e51"
+      },
+      "rows": 87
+    },
+    "concacaf": {
+      "files": {
+        "concacaf/memberships.jsonl": "45951a9066fa78692f598bd7ebd5e53d7aacb1b73668d990baf18071ae23cc95"
+      },
+      "listedVenueRows": 895,
+      "rows": 1836
+    },
+    "conmebol": {
+      "files": {
+        "conmebol/field.tsv": "1dabbd35eb6f253341c2179157a6684df7b16157e98efee7e9817693d123a849"
+      },
+      "listedVenueRows": 839,
+      "rows": 1600
+    },
+    "ofc": {
+      "files": {
+        "global-clubs/ofc/context.json": "af23e5c08398cd6ff10edd0a762ee73b10893b75650a55ecaa1e01747eee9756"
+      },
+      "locationRows": 79,
+      "rows": 79
+    },
+    "uefa-east": {
+      "files": {
+        "uefa-east/members.jsonl": "c028c140b5fe2012373dc80937a793dc631ad7235ae7eec57fc4a8412303696b"
+      },
+      "rows": 9322,
+      "stadiumEvidenceRows": 1330
+    },
+    "uefa-west": {
+      "directVenueRows": 1336,
+      "files": {
+        "west/west.json": "d1d8675ae9513111530431dd615d05393f3c42bece8fce00365e9fccddca82f6"
+      },
+      "matchedAreaIDs": 989,
+      "rows": 8081
+    }
+  },
+  "sharedClubLinks": {
+    "brianteo": 2,
+    "san-siro": 2
+  }
+}

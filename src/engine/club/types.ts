@@ -108,6 +108,7 @@ export type Options = MatchOptions & {
 
   globalPolicy?: 'global-v1'
   fixturePolicy?: 'future-template-v1'
+  geographyPolicy?: 'geography-v1'
   reservePolicy?: 'reserves-v1' | 'reserves-v2'
   russiaAccess?: 'from-2027-v1'
   domesticPolicy?: 'background-v1' | 'selective-v1' | 'selective-v2' | 'selective-v3' | 'selective-v4' | 'selective-v5' | 'selective-v6' | 'selective-v7' | 'selective-v8' | 'selective-v9'
