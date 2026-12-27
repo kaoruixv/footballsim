@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.4.2 nightly legacy QA policy · 2026-12-27
+
+- QA-only follow-up to `69840c24`: 68→67 release gates. Legacy selective-v4 shortened to July 2028 for both starts, preserving the 2026 qualifying-window regression, rollover, save round-trip and source audit; current selective-v9 still through 2030. Full legacy selective-v4 through 2030 and Elo v7 24-seed balance now run as separate nightly jobs in `editions.yml` (scheduled when this workflow reaches the default branch). Existing v6/v7 replay and optional manual stress tests retained.
+- PASS shortened legacy simulation on both starts (90.66s wall on this host; 3/2 distinct allocations, 15,618 sourced historical results), registered nightly v7 balance, receipt and shell runner regressions, `actionlint`, diff check. Full nightly legacy simulation not rerun. Unchanged exact parent receipts can transfer on the original checkout if artifact/toolchain/config match; new compatibility gate must actually run. Host receipt `browser-65evJP` at `69840c24` stopped with 57 passes (56 retained), one launcher test failure and the old legacy horizon interrupted. Launcher failure was measuring absent setup regions after entering a saved timeline; assert the full setup layout before selecting the save, then assert viewport fit on the reopened timeline. Syntax, receipt and shell runner regression (including isolated launcher invalidation) passed; host browser rerun pending. Resume same checkout with `bash scripts/clubIntegratedBrowserQa.sh --retry-failed`; 11 gates remain if all prior evidence matches. Full release QA still pending; no deployment.
+
 ## 1.4.2 QA runner streamlining · 2026-12-27
 
 - Dedicated `codex/142-qa-streamline` from integrated launcher candidate `7d6f040e`. QA only: 70→68 release gates by removing exact duplicate `5c-public`/`worker` runs already inside `international-browser` (about 28 seconds on prior Mac receipt `browser-saZwIP`). Retain both long-horizon legacy/current policies and all distinct mobile, save and integration coverage.

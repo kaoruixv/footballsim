@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {plan,optionalLegacyPlan} from './qaPlan.mjs';
+import {plan,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
 import {treeHash,reuse,save,result,verify,classify} from './qaReceipt.mjs';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
@@ -30,12 +30,22 @@ try{
     receipt.checks[name]=result(dir,name,'pass',{exit:0});
     index.sources[name]=index.latest;
   }
-  assert.equal(Object.keys(receipt.checks).length,68);
+  assert.equal(Object.keys(receipt.checks).length,67);
   const scripts=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).scripts;
   const international=scripts['test:international:browser'].split(' && ');
   for(const duplicate of ['test:5c:public','test:worker'])
     assert.ok(international.includes(scripts[duplicate]),duplicate+' must remain covered by international-browser');
   assert.equal(optionalLegacyPlan.length,11);
+  assert.deepEqual(nightlyLegacyPlan,[
+    ['elo-v7-balance','node','scripts/clubEloV7.mjs'],
+    ['elo-v8-selective','node','scripts/clubAdvance.mjs','half-year-v8','2030-07-01','selective','19','selective-v4'],
+  ]);
+  assert.deepEqual(plan.find(([id])=>id==='elo-v8-legacy-compat'),
+    ['elo-v8-legacy-compat','node','scripts/clubAdvance.mjs','half-year-v8','2028-07-01','selective','19','selective-v4']);
+  assert.ok(nightlyLegacyPlan.every(([id])=>!plan.some(([name])=>id===name)));
+  const workflow=readFileSync(new URL('../.github/workflows/editions.yml',import.meta.url),'utf8');
+  assert.ok(workflow.includes('check: ['+nightlyLegacyPlan.map(([id])=>id).join(', ')+']'));
+  assert.ok(workflow.includes('node scripts/qaNightly.mjs'));
   assert.ok(optionalLegacyPlan.every(([name])=>!plan.some(([id])=>id===name)));
   save(file,receipt);
   verify(dir,index,identity,artifact);

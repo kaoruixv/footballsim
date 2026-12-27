@@ -28,3 +28,19 @@ jobs:
         env:
           ALL_SEEDS: '1'
           MATCH_MODEL: ${{ matrix.model }}
+
+  legacy-club:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [elo-v7-balance, elo-v8-selective]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node scripts/qaNightly.mjs ${{ matrix.check }}
