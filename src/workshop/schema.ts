@@ -116,7 +116,11 @@ const reserveVersions=Object.fromEntries(Object.entries(preRegistryVersions)
     [version.replace('-selective-v9-', '-selective-v9-'+policy+'-'),label+' · '+policy])))
 const combinedVersions={...preRegistryVersions,...reserveVersions}
 const registryVersions=Object.fromEntries(Object.entries(combinedVersions).map(([version,label])=>[version+'-registry-v1',label+' · R3 competition registry']))
-export const copyVersions={...combinedVersions,...registryVersions}
+// Global competitions pin a distinct, current linked UEFA engine version.
+const globalVersions=Object.fromEntries(Object.entries({...combinedVersions,...registryVersions})
+  .filter(([version])=>/^club-c45\.5(?:-real1)?-/.test(version)&&version.includes('-linked-v1'))
+  .map(([version,label])=>[version.replace(/^club-c45\.5(?:-real1)?/,prefix=>prefix+'-global-v1'),label+' · Global club competitions']))
+export const copyVersions={...combinedVersions,...registryVersions,...globalVersions}
 export type ClubCopy = {
   code:string; season:string; version:keyof typeof copyVersions; omitted:(keyof typeof omissions)[]
 }

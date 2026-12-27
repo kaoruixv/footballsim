@@ -3,6 +3,7 @@ export const plan = [
   ["build", "npm", "run", "build"],
   ["qa-ports", "node", "scripts/qaPortTest.mjs"],
   ["public-package", "npm", "run", "test:release"],
+  ["recovered-integration", "node", "scripts/clubRecoveredIntegration.mjs"],
   ["r3-registry", "node", "scripts/clubR3Registry.mjs"],
   ["r4-reserve-framework", "node", "scripts/clubReserveFramework.mjs"],
   ["r4-reserve-seasons", "node", "scripts/clubReserveSeasons.mjs"],
