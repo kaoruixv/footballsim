@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.4.1';
+export const CURRENT_APP_VERSION = '1.4.2';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,10 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Russian Cup, European rankings and save recovery',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Performance optimisation',highlights:[
+    {tag:'ENGINE',text:'Play individual club fixtures and league rounds faster in Club and Club + National timelines.'},
+  ]},
+  {version:'1.4.1',date:'Dec 2026',title:'Russian Cup, European rankings and save recovery',highlights:[
     {tag:'UI',text:'Club and shared national match reports support result and statistics regeneration for simulated fixtures, with inline club score editing.'},
     {tag:'ENGINE',text:'Play the linked RPL and Regions paths of the Russian Cup, including group standings, playoff transfers and the final.'},
     {tag:'UI',text:'UEFA association rankings include flags, five seasons of coefficients, current gains and access ranks.'},

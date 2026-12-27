@@ -1,3 +1,4 @@
+import {applyFixtureUpdate,fixtureAction,type FixtureSession} from './fixtureSession';
 import {restoreReports} from '../engine/archiveStats';
 import type {CombinedJob} from './combined.worker';
 import {calendarView,type CalendarView,type ClubView} from './calendarView';
@@ -8,22 +9,25 @@ class LostReply extends Error {}
 
 // Keep each incomplete reply private. A terminated worker can disappear
 // without emitting an error, even after its strict transaction completes.
-function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
+function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:FixtureSession,base?:ClubView){
   const full=job.kind==='workshop'||job.kind==='nationalChange'||job.kind==='nationalAdvance';
   return new Promise<ClubView>((resolve,reject)=>{
     signal.throwIfAborted();
     let worker:Worker;
-    try{worker=new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});}catch{reject(new LostReply('Shared worker could not start.'));return;}
+    const fixture=job.kind==='change'&&fixtureAction(job.action);
+    const warm=session?.take(fixture?base:undefined);
+    try{worker=warm??new Worker(new URL('./combined.worker.ts',import.meta.url),{type:'module'});}catch{reject(new LostReply('Shared worker could not start.'));return;}
     let timer:number;
     let committed=false;
     let national:Timeline['national'];
     let calendar:CalendarView|undefined;
     const editions:NonNullable<Timeline['snapshot']['simulation']>['state']['editions']=[];
-    function close(){
+    function close(result?:ClubView){
       clearTimeout(timer);
       signal.removeEventListener('abort',cancel);
       stop?.removeEventListener('abort',lost);
-      worker.terminate();
+      if(session&&result&&!full)session.keep(worker,result);
+      else worker.terminate();
     }
     function cancel(){
       close();
@@ -52,6 +56,13 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
         if(committed)return lost();
         close();
         reject(new Error(data.error));
+      }else if(data.update){
+        if(!base||!warm||!committed)return lost();
+        try{
+          const result=applyFixtureUpdate(base,data.update);
+          close(result);
+          resolve(result);
+        }catch{lost();}
       }else if(data.names){
         if(calendar||full)return lost();
         calendar={names:data.names,editions:[]};
@@ -78,7 +89,7 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
         result.snapshot.simulation.state.editions=editions;
         if(national)result.national=national;
         if(calendar)result.calendar=calendar;
-        close();
+        close(result);
         resolve(result);
       }
     };
@@ -87,8 +98,8 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal){
   });
 }
 
-export async function combinedRequest(job:CombinedJob,signal:AbortSignal,stop:AbortSignal){
-  try{return await request(job,signal,stop)}
+export async function combinedRequest(job:CombinedJob,signal:AbortSignal,stop:AbortSignal,session:FixtureSession,base?:ClubView){
+  try{return await request(job,signal,stop,session,base)}
   catch(error){
     if(!(error instanceof LostReply))throw error;
     signal.throwIfAborted();

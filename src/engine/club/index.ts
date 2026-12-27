@@ -4,7 +4,7 @@ import {openingRatingSettlement,usesCalibratedElo} from './eloCalibration'
 import {validRoles} from '../roleAssignment'
 import {nextRatingBoundary,ratedBuilder,settleRatings} from './seasonalElo'
 import {currentScoringPolicy} from './match'
-import {managedProjection,configure} from './coaching'
+import {managedProjection,configure,playLeagueFixtures} from './coaching'
 import { interzone,latvianFinals } from './regional'
 import { specialCup } from './specialCups'
 import { julyEntries, julySeeding } from './july'
@@ -19,9 +19,9 @@ import { domesticRules } from './catalogue'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
-import { unique } from './formats'
+import { unique,standings } from './formats'
 import { check, playMatch, strength, validateScore, supportedScoringPolicy } from './match'
-import type { Command, Edition, Inputs, Options, Pack, Settings, Start, State } from './types'
+import type { Command, Edition, Fixture, Inputs, Options, Pack, Settings, Start, State } from './types'
 
 import {conferenceRule,refillWales,settleFeeders} from './feeders'
 import {transitionRegions} from './regionalliga'
@@ -561,6 +561,45 @@ export function seasonBoundary(e:Pick<Edition,'season'>) {
   return (Number(e.season.slice(0,4))+1)+(e.season.length===4?'-01-01':'-07-01')
 }
 
+// Until the last regular fixture, a league only updates its running table.
+// Leave draws, phase changes, policy/level changes and corrections to project.
+// A result on or after the first unplayed date cannot settle a rating period.
+function playRegular(state:State,input:Inputs,e:Edition,games:Fixture[]){
+  const {options,date,settings}=input
+  const code=e.competition
+  if(options.scoringPolicy!==currentScoringPolicy||options.domesticPolicy!=='selective-v9'||
+    options.eloPolicy!=='half-year-v8'||!state.ratingHistory?.length||options.coaching||
+    options.leagues||options.cups||options.regulations||state.invalidated.length||
+    Object.keys(state.settings).some(c=>settings[c]!==state.settings[c])||
+    !e.table||e.complete||e.deferred||e.phaseTables||e.splits||e.periods||
+    !input.packs.some(p=>p.competition===code&&p.tier)||
+    e.fixtures.some(f=>f.stage!=='league'||f.tie||f.leg)||
+    games.some(f=>f.date<date||f.source!=='scheduled'||f.historicalUnknown||!f.counts||f.score)||
+    e.fixtures.filter(f=>!f.score&&!f.historicalUnknown&&f.counts).length<=games.length)return
+  const rule=leagueRulesFor(input.start,Number(e.season.slice(0,4)),options)[code]
+  if(!rule||rule.championship==='periods')return
+  const results=playLeagueFixtures(state,e,games)
+  const fixtures=e.fixtures.map(f=>f.score?f:results.get(matchKey(e,f.id))??f)
+  const adjustments=Object.fromEntries(e.table.map(r=>[r.club,r.adjustment]))
+  const table=standings(e.table.map(r=>r.club),fixtures,adjustments,{...rule,...options.rankings?.[code]},input.seed,editionKey(e))
+  const editions=state.editions.map(old=>old===e?{...e,fixtures,table}:old)
+  const matches=games.map(f=>matchKey(e,f.id))
+  const kickoffWindows=[...state.kickoffWindows??[],{date,matches}]
+  const boundary=nextRatingBoundary(date)
+  // The persisted rating windows are ordered by edition and fixture, not
+  // click order. Reindex only when crossing into a future rating period.
+  let ratingAsOf=state.ratingAsOf
+  if(games.some(f=>f.date>=boundary)){
+    ratingAsOf={}
+    for(const edition of editions)for(const f of edition.fixtures){
+      const key=matchKey(edition,f.id)
+      if(state.ratingAsOf?.[key])ratingAsOf[key]=state.ratingAsOf[key]
+      else if(edition.competition===code&&edition.season===e.season&&f.date>=boundary&&matches.includes(key))ratingAsOf[key]=date
+    }
+  }
+  return {...state,editions,played:input.played,kickoffWindows,...ratingAsOf?{ratingAsOf}:{}}
+}
+
 export function apply(state: State, command: Command, settings: Settings = state.settings): State {
   check(state.version === versionFor(state.options), 'Unsupported engine version')
   const { packs, seed, start, date, options, played, edits } = state
@@ -651,7 +690,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       const group=ready.filter(f=>sameRound(f,command.group))
       if(!group.length)return state
       input.played=[...played,...group.map(f=>matchKey(e,f.id))]
-      return project(input,state)
+      return playRegular(state,input,e,group)??project(input,state)
     }
     const f = e.fixtures.find(g => g.id === command.match)
     check(f?.counts&&!f.historicalUnknown, 'Unknown, unresolved historical or annulled match')
@@ -690,6 +729,7 @@ export function apply(state: State, command: Command, settings: Settings = state
       check(command.type==='simulate','Expected a match command')
       if(f.score)return state
       input.played = [...played, key]
+      return playRegular(state,input,e,[f])??project(input,state)
     }
   }
   return project(input,state)
