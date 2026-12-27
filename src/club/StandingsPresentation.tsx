@@ -35,7 +35,7 @@ export function StandingsLegend({marks}:{marks:Map<string,TableMark[]>}){
     {Array.from(annotations.values(),a=><span key={a.text} className="inline-flex items-center gap-1.5">
       <span className={'h-2 w-2 shrink-0 rounded-full '+LEGEND_DOT[a.kind]}/>{a.text}
     </span>)}
-    <span>{provisional?'Row colours show current zones. INF shows only confirmed outcomes.':'INF shows confirmed outcomes.'}</span>
+    <span>{provisional?'Left-edge colours show current zones. INF shows only confirmed outcomes.':'INF shows confirmed outcomes.'}</span>
   </div>
 }
 

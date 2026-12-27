@@ -1,6 +1,6 @@
 import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
-import {ROW_STYLE} from '../components/GroupStandingsCard'
+import {ROW_EDGE_STYLE} from '../components/GroupStandingsCard'
 import {confirmedMarks,HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
 import {CompetitionPins} from './CompetitionPins'
@@ -273,7 +273,7 @@ function Table({switchCompetition,openFixture,phaseMarks,edition:e,preview=false
         <tbody>{tableSort.ordered.map(({row,index:i})=>{
           const list=marks.get(row.club)
           const outcome=rowOutcome(list)
-          return <tr key={row.club} data-zone={outcome.kind} className={ROW_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
+          return <tr key={row.club} data-zone={outcome.kind} className={ROW_EDGE_STYLE[outcome.kind]+(!tableSort.active && i && e.splits?.some(group=>group.includes(row.club) && !group.includes(e.table![i-1].club))?' border-t-2 border-t-accent':'')}>
           <td className="text-muted">{e.competition==='SCO.LeagueCup'?String.fromCharCode(65+Math.floor(i/5))+(1+i%5):e.competition==='RUS.Cup'?String.fromCharCode(65+Math.floor(i/4))+(1+i%4):i+1}{previous?.[row.club]!==undefined&&<span className={'ml-1 club-position '+(previous[row.club]>i+1?'text-accent-ink':previous[row.club]<i+1?'text-red-ink':'text-muted')} title={'Position change since previous recorded match date: '+(previous[row.club]-(i+1))} aria-label={previous[row.club]>i+1?'Up '+(previous[row.club]-i-1):previous[row.club]<i+1?'Down '+(i+1-previous[row.club]):'Unchanged'}>{previous[row.club]>i+1?'↑':previous[row.club]<i+1?'↓':'–'}</span>}</td><th scope="row" className="club-table-name text-left"><span className="text-xs font-semibold normal-case text-heading sm:text-sm">
             <span className="flex items-center gap-2">
               <ClubLink club={e.clubs[row.club]}/>
