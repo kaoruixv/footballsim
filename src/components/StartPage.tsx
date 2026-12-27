@@ -212,8 +212,8 @@ export const StartPage: React.FC<StartPageProps> = ({
       <Workshop national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId} close={()=>setWorkshop(false)}/>
     </div>
   </div>;
-  if(clubs) return <div className="launch-page min-h-screen text-heading">
-    <div className="mx-auto max-w-[1536px] px-4 py-6 sm:px-6 lg:px-8">
+  if(clubs) return <div className="launch-page club-launch-page min-h-screen text-heading">
+    <div className="club-launch-frame mx-auto max-w-[1536px] px-4 py-6 sm:px-6 lg:px-8">
       <header className="start-header"><Brand/><div><QuickGuide mode={combined?"combined":"clubs"}/><ThemeToggle compact/></div></header>
       <ClubApp modes={clubChoice} key={combined?'combined':'clubs'} combined={combined}
         national={hasSavedSession&&existingState?existingState:undefined} timelineId={timelineId}/>

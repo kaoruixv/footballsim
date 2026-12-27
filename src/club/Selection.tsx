@@ -258,8 +258,9 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
         </div>
       </details>}
     </header>
-    <fieldset disabled={busy} className="setup-layout">
+    <fieldset disabled={busy} className="setup-fieldset">
       <legend className="sr-only">{combined?'New shared timeline':'New club timeline'}</legend>
+      <div className="setup-layout">
       <section className="fm-panel competition-picker">
         <div className="picker-controls">
           <div className="setup-dates">
@@ -395,6 +396,7 @@ export function Selection({db,saves,open,backup,launch,busy,combined=false}:{db:
           <p>{combined?'Pre-start fixtures and results are recorded only where sourced. Missing history remains unknown; dependent rounds may be paused.':'Some league memberships were confirmed after the start date. Missing results stay unknown.'}</p>
         </div>
       </form>
+      </div>
     </fieldset>
   </div></ClubProfileProvider>;
 }

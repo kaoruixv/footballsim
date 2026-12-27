@@ -36,7 +36,24 @@ try {
       await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
       const hit=locator=>width<600?locator.tap():locator.click()
       const click=name=>hit(p.getByRole('button',{name,exact:typeof name==='string'}).first())
-      const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),width+'px overflow')
+      const fits=async()=>{
+        const layout=await p.evaluate(()=>{
+          const viewport=document.documentElement.clientWidth;
+          const bounds=selector=>{
+            const {left,right,top,bottom}=document.querySelector(selector).getBoundingClientRect();
+            return {left,right,top,bottom};
+          };
+          return {viewport,desktop:matchMedia('(min-width: 951px)').matches,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
+            frame:bounds('.club-launch-frame'),grid:bounds('.setup-layout'),picker:bounds('.competition-picker'),summary:bounds('.setup-summary')};
+        });
+        const message=JSON.stringify(layout);
+        assert(layout.scrollWidth<=layout.viewport+1&&layout.bodyWidth<=layout.viewport+1,'Horizontal overflow: '+message);
+        assert(Math.abs(layout.frame.left+layout.frame.right-layout.viewport)<=2,'Launcher not centred: '+message);
+        for(const region of [layout.frame,layout.grid,layout.picker,layout.summary])
+          assert(region.left>=-1&&region.right<=layout.viewport+1,'Region outside viewport: '+message);
+        if(layout.desktop) assert(layout.picker.right<=layout.summary.left+1,'Desktop columns overlap: '+message);
+        else assert(layout.picker.bottom<=layout.summary.top+1,'Mobile columns overlap: '+message);
+      }
       await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/')
       const mode=p.getByRole('navigation',{name:'Game mode'})
       await mode.getByRole('button',{name:shared?'Club + National':'Clubs',exact:true}).click()
@@ -60,6 +77,14 @@ try {
       const count=n=>p.getByText('Selected competitions · '+n,{exact:true}).waitFor()
       const england=p.locator('#competitions-ENG')
       await england.locator('[data-competition="ENG.1"]').waitFor()
+      // Check the initial launcher and expanded controls at phone, tablet,
+      // breakpoint and wide desktop sizes in both club modes.
+      for(const layoutWidth of [320,390,768,950,951,1280,1920]){
+        await p.setViewportSize({width:layoutWidth,height:860})
+        await fits()
+      }
+      await p.setViewportSize({width,height:860})
+      await fits()
       const order=await england.locator('[data-competition]').evaluateAll(rows=>rows.map(row=>row.dataset.competition))
       assert.equal(order[0],'ENG.1')
       assert.equal(await p.locator('[aria-controls="competitions-ENG"] [title="England"]').count(),1)

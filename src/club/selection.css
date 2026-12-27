@@ -17,7 +17,14 @@
   .match-pair .club-side{flex-direction:column;text-align:center;line-height:1.3;gap:4px}
   .match-pair .home-side{flex-direction:column-reverse}
 }
-.club-setup{--gutter:18px}
+/* Constrain launcher geometry at every boundary. A fieldset has special
+   intrinsic sizing in WebKit; keep its disabled/legend semantics but use a
+   normal child for the responsive grid. */
+.club-launch-page,.club-launch-frame,.club-setup{width:100%;min-width:0}
+.club-launch-page{max-width:100%}
+.club-launch-frame{max-width:1536px}
+.club-setup{--gutter:18px;max-width:100%}
+.setup-fieldset{position:relative;display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0;border:0}
 .setup-intro,.setup-dates,.setup-date,.catalogue-count,.picker-search,.setup-launch,.competition-presets,.setup-filters{
   display:flex;align-items:center;gap:10px
 }
@@ -31,7 +38,7 @@
 .saved-clubs>div{position:absolute;top:calc(100% + 6px);right:0;z-index:5;width:min(340px,90vw);border:1px solid var(--color-line);border-radius:12px;background:var(--color-surface);max-height:50dvh;overflow:auto;box-shadow:var(--panel-shadow)}
 .resume-club{display:grid;gap:3px;width:100%;padding:14px;text-align:left;border-bottom:1px solid var(--color-line)}
 .resume-club:hover{background:var(--color-raised)}
-.setup-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:18px;align-items:start;min-width:0}
+.setup-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:18px;align-items:start;width:100%;max-width:100%;min-width:0}
 .setup-layout :is(input,select){min-width:0;max-width:100%}
 .competition-picker{min-width:0;overflow:hidden}
 .picker-controls{display:grid;gap:12px;padding:var(--gutter) var(--gutter) 10px}
@@ -138,8 +145,8 @@
   .setup-date .fm-control{flex:1}
   .setup-filters{flex-direction:column;align-items:stretch}
   .picker-controls{gap:9px;padding-bottom:6px}
-  .competition-presets{display:grid;grid-template-columns:1fr 1fr}
-  .competition-presets .fm-btn{min-height:44px!important}
+  .competition-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .competition-presets .fm-btn{min-height:44px!important;min-width:0;white-space:normal;overflow-wrap:anywhere}
   .competition-pick{gap:8px;padding:12px 8px 12px var(--gutter)}
   .competition-label strong{font-size:14px}
   .competition-line .competition-logo{max-width:34px;max-height:34px}
