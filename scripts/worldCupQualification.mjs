@@ -101,6 +101,9 @@ try {
     assert([...changes.planChange(finals.activeTournament,semi).affected].some(m=>m.id==='PF_0'));
     assert.deepEqual(copy(finish(finals)),copy(finish(copy(finals))));
   }
+  const historical2030=start(2030,123,'HISTORICAL_DRAW');
+  assert.deepEqual(allocations(historical2030.activeTournament),wc30);
+  finish(historical2030);
   // The stored old six-team format is not expanded retroactively.
   const old=copy(start(2030,42));old.activeTournament.ruleVersion=1;
   for(const z of old.activeTournament.qualificationZones)z.playoffBerths=({UEFA:0,CAF:1,AFC:1,CONMEBOL:1,CONCACAF:2,OFC:1})[z.confederation];

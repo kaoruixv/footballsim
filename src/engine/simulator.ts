@@ -3542,7 +3542,7 @@ function createTournamentImpl(
     qualifiesHostBid(ids, type, year, nations, bidSize);
   // A random qualifying draw must not re-elect already awarded hosts. Explicit
   // alternate bids remain available for pre-award timelines and standalone finals.
-  const awarded = type === 'WORLD_CUP' && (!withQualifications ||
+  const awarded = type === 'WORLD_CUP' && (!withQualifications || bidSize!==48 ||
     (!simulationRules()?.startYear && (rawPreferred.length || hostVote))) ? [] :
     awardedHostIds(type,year,simulationRules()?.startYear,nations);
   const validPreferred = awarded.length ? awarded : rawPreferred;

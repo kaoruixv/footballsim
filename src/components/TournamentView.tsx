@@ -979,7 +979,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     const canRunQuals = supportsQualsInYear && eligibleForComp.length > effectiveSize;
     const canSkipQualifying = curatedQual && curatedFinals && activeDrawMode === 'HISTORICAL_DRAW';
     const useQualsNow = (chooseEdition || withQualifications) && canRunQuals && !(canSkipQualifying && skipHistoricalYear === state.currentYear);
-    const fixedWcHosts = selectedComp==='WORLD_CUP' && useQualsNow && awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length===3;
+    const fixedWcHosts = selectedComp==='WORLD_CUP' && effectiveSize===48 && useQualsNow && awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length===3;
     const fixedAfconHosts = selectedComp==='AFCON' && state.currentYear===2027 &&
       (awardedHostIds(selectedComp,state.currentYear,state.startYear,nations).length>0 ||
       useQualsNow && (activeDrawMode==='HISTORICAL_DRAW'||activeDrawMode==='HISTORICAL_POTS'));
