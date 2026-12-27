@@ -1,5 +1,12 @@
 # Current project status (short handoff)
 
+## 1.4.3 R4 · Reserve, B, C and youth teams
+
+- Branch `codex/143-reserves` from verified 1.4.1 `171045909bf6705a86385b3be23e1449a8d35a6f`. Implementation `822de5d26dea0cf8c7f2c11416fef50fa656d797`. [Rules, sources and limits](R4-RESERVES.md) and [55-association audit](R4-AUDIT.csv). Uses the baseline R3 selective-v9 engine. New Elo v8 previews pin `reserves-v1`. No version bump or 1.4.2 prerequisite.
+- PASS `node scripts/clubReserveFramework.mjs` and `node scripts/clubReserveSeasons.mjs` including both starts, 639 regional memberships through 2029, crest precedence, delayed cutoffs, independent play and old/new save round trips. PASS `npm run build`, `npm run test:release`, `node scripts/clubOpeningFixtures.mjs --catalogue`, clubUiBrowser (Chromium at 320/390/1280/1440), clubUi, clubProfiles and clubLeagueEngine.
+- During development the reserve catalogue/rules, scoring saves, Elo v8, league audit, Oberliga and table insights checks passed. `node scripts/clubAdvance.mjs half-year-v8 2028-07-01 selective 19` passed both starts before the final BUL/LVA boundary refinements. The focused R4 tests include those refinements. Local logs under `/workspace/` include `registry.log`, `r4final.log`, `advance.log` and `uiBrowser.log`.
+- Next review unresolved affiliations, licences and vacancy assignments in the ledger. Include the two R4 checks in 1.4.3 integration and run full release QA there. No main merge or deployment.
+
 ## 1.4.1 release candidate
 
 - Extends `bc8a9ca3`: [Russian Cup format and source coverage](RUSSIAN-CUP.md), linked bracket, UEFA cup qualification when Russia opt-in is enabled, mobile embedded return without launching another worker, read-only reopen recovery, and launcher mode persistence. Versions and changelog now 1.4.1.
