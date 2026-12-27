@@ -9,6 +9,14 @@ export async function openingPacks(packs:Pack[],fixtureRevision:NonNullable<Pack
   const start=packs[0].start
   const sources:Record<string,string[]>=sourcesByStart[start]
   if(packs.some(p=>p.start!==start))throw Error('Mixed opening dates')
+  // EFL disciplinary decision, 19 May 2026. Keep the frozen base and saved packs intact.
+  // https://www.efl.com/embeds/league-table/
+  // https://www.reuters.com/sports/soccer/southampton-manager-eckert-authorised-spying-scheme-commission-says-2026-05-21/
+  if(start==='2026-07-01'&&fixtureRevision==='r2-v2')packs=packs.map(p=>{
+    const club='94ba13589eaefe7957f6'
+    if(p.competition!=='ENG.2'||p.season!=='2026-27'||!p.clubs[club]||p.deductions?.some(d=>d.club===club))return p
+    return {...p,deductions:[...p.deductions??[],{club,delta:-4,knownBy:'2026-05-19'}]}
+  })
   if(!packs.some(p=>Object.hasOwn(sources,p.competition)))return packs.map(p=>({...p,fixtureRevision}))
   const data:Record<string,(string|number)[][]>=start==='2026-01-01'
     ?(await import('./opening01.json')).default:(await import('./opening07.json')).default

@@ -42,6 +42,24 @@ try{
      assert.deepEqual(zones({...view,movements:[{club:view.table[3].club,kind:'relegation',target:'lower'}]},state),[[4,'R',false]])
    }
  }
+ const {openingPacks}=await server.ssrLoadModule('/src/club/opening.ts')
+ const {validatePack}=await server.ssrLoadModule('/src/club/database.ts')
+ const {create,apply,current}=await server.ssrLoadModule('/src/engine/club/index.ts')
+ const saints='94ba13589eaefe7957f6'
+ for(const start of ['2026-01-01','2026-07-01']){
+   const raw=JSON.parse(await readFile('club-data/c0-18/'+start+'/core/ENG.2.json','utf8'))
+   const [opened]=await openingPacks([raw])
+   validatePack(opened,start,'ENG.2')
+   assert.deepEqual((await openingPacks([raw],'r2-v1'))[0].deductions,raw.deductions)
+   if(start==='2026-01-01'){assert.deepEqual(opened.deductions,raw.deductions);continue}
+   assert.equal((await openingPacks([opened]))[0].deductions.length,1)
+   const initial=create([opened],42,{'ENG.2':'background'})
+   const row=state=>current(state,'ENG.2').table.find(r=>r.club===saints)
+   assert.equal(row(initial).points,-4)
+   const later=row(apply(initial,{type:'advance',through:'2026-12-27'}))
+   assert(later.played>0)
+   assert.equal(later.points,3*later.won+later.drawn-4)
+ }
  const snapshots=positionSnapshots(e,pack)
  assert(snapshots.length>2)
  assert.equal(snapshots.at(-1).positions[e.table[0].club],1)
