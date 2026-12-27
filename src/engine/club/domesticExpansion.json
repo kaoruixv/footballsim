@@ -1,0 +1,778 @@
+{
+  "2026-01-01": {
+    "KSA.1": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "103d5fc31e74d267e4e7",
+          "name": "Al Kholood"
+        },
+        {
+          "association": "KSA",
+          "id": "1832fc1ad9c53356df9c",
+          "name": "Al Ittihad Club"
+        },
+        {
+          "association": "KSA",
+          "id": "37a05838c5ffa0be6509",
+          "name": "Al Qadsiah FC"
+        },
+        {
+          "association": "KSA",
+          "id": "3cd2b03ab3f2eaf8016c",
+          "name": "NEOM SC"
+        },
+        {
+          "association": "KSA",
+          "id": "466ea7dee5aef10f88d6",
+          "name": "Al Okhdood"
+        },
+        {
+          "association": "KSA",
+          "id": "49b17cdb594da588cd6c",
+          "name": "Al Shabab FC"
+        },
+        {
+          "association": "KSA",
+          "id": "57e2aea3f6eab1dd4065",
+          "name": "Damac FC"
+        },
+        {
+          "association": "KSA",
+          "id": "69f900d432b4e92bc1fa",
+          "name": "Al Taawoun FC"
+        },
+        {
+          "association": "KSA",
+          "id": "794c342ca7e25361b8bb",
+          "name": "Al Khaleej"
+        },
+        {
+          "association": "KSA",
+          "id": "7de9979dfbd6b9f5f51e",
+          "name": "Al Nassr FC"
+        },
+        {
+          "association": "KSA",
+          "id": "889bacbd91030c7c191b",
+          "name": "Al Ettifaq FC"
+        },
+        {
+          "association": "KSA",
+          "id": "a34fc5923008ef8b9062",
+          "name": "Al Hazem"
+        },
+        {
+          "association": "KSA",
+          "id": "abad655774b6d824d812",
+          "name": "Al Riyadh"
+        },
+        {
+          "association": "KSA",
+          "id": "bd7cd699a440407f47bf",
+          "name": "Al Fayha"
+        },
+        {
+          "association": "KSA",
+          "id": "c768be99c6d82490b50e",
+          "name": "Al Ahli Saudi FC"
+        },
+        {
+          "association": "KSA",
+          "id": "e0f984e160ad82a55dae",
+          "name": "Al Hilal SFC"
+        },
+        {
+          "association": "KSA",
+          "id": "e901e4fe76b820a02b54",
+          "name": "Al Najma"
+        },
+        {
+          "association": "KSA",
+          "id": "fb3cf23714ab7f99ccba",
+          "name": "Al Fateh"
+        }
+      ],
+      "code": "KSA.1",
+      "expected": 18,
+      "knownBy": "2025-08-30",
+      "note": "Registered league field; opening results unavailable, calendar and tiebreakers projected. Two direct promotions and one playoff winner. Tier 3 regional exchange held pending competition implementation and licence review.",
+      "rule": {
+        "calendar": "winter",
+        "legs": 2,
+        "opens": "08-28",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "ksa_pro",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=333&round=0&week=1",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf"
+      ],
+      "tier": 1,
+      "title": "Saudi Pro League"
+    },
+    "KSA.2": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "0a4524fb224b1c93f80d",
+          "name": "Al-Arabi"
+        },
+        {
+          "association": "KSA",
+          "id": "4ef26944abb7ece13e71",
+          "name": "Al-Urooba"
+        },
+        {
+          "association": "KSA",
+          "id": "5400cd1338e3c25ce800",
+          "name": "Al-Jndal"
+        },
+        {
+          "association": "KSA",
+          "id": "594012dd1363c6452bb4",
+          "name": "Al-Draih"
+        },
+        {
+          "association": "KSA",
+          "id": "5cc16f087f2e9b566f92",
+          "name": "Abha"
+        },
+        {
+          "association": "KSA",
+          "id": "6fe08034b29f23235642",
+          "name": "Al-Ula"
+        },
+        {
+          "association": "KSA",
+          "id": "8d0aaca9c9664d65a22f",
+          "name": "Al-Jabalain"
+        },
+        {
+          "association": "KSA",
+          "id": "937f5e8ff99017036962",
+          "name": "Al-Wahda"
+        },
+        {
+          "association": "KSA",
+          "id": "949baeb6a8384c6bda1e",
+          "name": "Al-Bukiryah"
+        },
+        {
+          "association": "KSA",
+          "id": "a356dbeede8d0cc3b1ac",
+          "name": "Jeddah"
+        },
+        {
+          "association": "KSA",
+          "id": "a7c94e2bcf4b2cf0f19a",
+          "name": "Al-Ta'ee"
+        },
+        {
+          "association": "KSA",
+          "id": "c3a35e292cbfda90e046",
+          "name": "Al-Anwar"
+        },
+        {
+          "association": "KSA",
+          "id": "c932c0e10cc0c7cc62f7",
+          "name": "Al-Ra'ed"
+        },
+        {
+          "association": "KSA",
+          "id": "d67063eb07fb23ed13ed",
+          "name": "Al-Jubail"
+        },
+        {
+          "association": "KSA",
+          "id": "d823c735ce90021d12d3",
+          "name": "Al-Adala"
+        },
+        {
+          "association": "KSA",
+          "id": "ddbea21769659f8c0bf5",
+          "name": "Al-Zlfe"
+        },
+        {
+          "association": "KSA",
+          "id": "e9e68a3abb0e75b63d04",
+          "name": "Al-Batin"
+        },
+        {
+          "association": "KSA",
+          "id": "fa13deeb0e1c92c47b0a",
+          "name": "Al-Faysali"
+        }
+      ],
+      "code": "KSA.2",
+      "expected": 18,
+      "knownBy": "2025-09-13",
+      "note": "Registered league field; opening results unavailable, calendar and tiebreakers projected. Two direct promotions and one playoff winner. Tier 3 regional exchange held pending competition implementation and licence review.",
+      "rule": {
+        "calendar": "winter",
+        "legs": 2,
+        "opens": "09-11",
+        "promotion": {
+          "automatic": 2,
+          "homeFinal": true,
+          "playoff": 4,
+          "semiLegs": 1,
+          "to": "KSA.1"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2025-26",
+      "sourceCompetition": "ksa_t2",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=334&round=0&week=1",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf"
+      ],
+      "tier": 2,
+      "title": "Saudi First Division League"
+    }
+  },
+  "2026-07-01": {
+    "CHN.1": {
+      "associationName": "China PR",
+      "clubs": [
+        {
+          "association": "CHN",
+          "id": "0366ae5c611fdefab3d9",
+          "name": "Zhejiang FC"
+        },
+        {
+          "association": "CHN",
+          "id": "103fd3227d7bb43c43be",
+          "name": "Shanghai Shenhua FC"
+        },
+        {
+          "association": "CHN",
+          "id": "223acd19b4694296df9b",
+          "name": "Shenzhen Peng City"
+        },
+        {
+          "association": "CHN",
+          "id": "379706b2fc33d98bf639",
+          "name": "Wuhan Three Towns"
+        },
+        {
+          "association": "CHN",
+          "id": "3c0caab54d9ec047a4cd",
+          "name": "Qingdao West Coast"
+        },
+        {
+          "association": "CHN",
+          "id": "5c73f96ccb320ceba5bf",
+          "name": "Beijing Guoan"
+        },
+        {
+          "association": "CHN",
+          "id": "96878a13e41f6bf25db6",
+          "name": "Chongqing Tonglianglong"
+        },
+        {
+          "association": "CHN",
+          "id": "a95dbb4a69404487d16c",
+          "name": "Shandong Taishan"
+        },
+        {
+          "association": "CHN",
+          "id": "ab92d6efba148f323249",
+          "name": "Chengdu Rongcheng FC"
+        },
+        {
+          "association": "CHN",
+          "id": "b51a6d41b7a338f0fdaa",
+          "name": "Dalian Yingbo"
+        },
+        {
+          "association": "CHN",
+          "id": "bbdd7600721d217ffd41",
+          "name": "Tianjin Jinmen Tiger"
+        },
+        {
+          "association": "CHN",
+          "id": "bd5f19baac52e20446da",
+          "name": "Qingdao Hainiu"
+        },
+        {
+          "association": "CHN",
+          "id": "c1a28a92efe41b32bbdb",
+          "name": "Shanghai Port FC"
+        },
+        {
+          "association": "CHN",
+          "id": "c88384671e1299242337",
+          "name": "Henan FC"
+        },
+        {
+          "association": "CHN",
+          "id": "d23395c865b501ba0cf7",
+          "name": "Yunnan Yukun"
+        },
+        {
+          "association": "CHN",
+          "id": "f1ea50eb1d91b3689da6",
+          "name": "Liaoning Tieren"
+        }
+      ],
+      "code": "CHN.1",
+      "expected": 16,
+      "knownBy": "2026-03-06",
+      "note": "2026 registered field confirmed before July. Missing opening scores; subsequent calendar/tiebreakers provisional. Two direct exchanges with League One.",
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "opens": "03-06",
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026",
+      "sourceCompetition": "chn_csl",
+      "sources": [
+        "https://www.cfl-china.cn/zh/content/announcements/bRVz.html",
+        "https://www.cfl-china.cn/zh/content/news/fVRn.html",
+        "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
+      ],
+      "tier": 1,
+      "title": "Chinese Super League"
+    },
+    "CHN.2": {
+      "associationName": "China PR",
+      "clubs": [
+        {
+          "association": "CHN",
+          "id": "0558f9968f78f1aabba8",
+          "name": "Nantong Zhiyun"
+        },
+        {
+          "association": "CHN",
+          "id": "0d1813ad14c13c4174c2",
+          "name": "Guangdong GZ-Power"
+        },
+        {
+          "association": "CHN",
+          "id": "0de82eea25175403c352",
+          "name": "Dalian K'un City"
+        },
+        {
+          "association": "CHN",
+          "id": "1d94bee27f421622e993",
+          "name": "Shenzhen Juniors"
+        },
+        {
+          "association": "CHN",
+          "id": "23fc5648f1ea67cc7ff6",
+          "name": "Ningbo FC"
+        },
+        {
+          "association": "CHN",
+          "id": "6e409c02ff7fd6bd6990",
+          "name": "Yanbian Longding"
+        },
+        {
+          "association": "CHN",
+          "id": "763007cdae0745634f79",
+          "name": "Wuxi Wugo"
+        },
+        {
+          "association": "CHN",
+          "id": "921c502430ffb76feb33",
+          "name": "Suzhou Dongwu"
+        },
+        {
+          "association": "CHN",
+          "id": "9f7ce05c5aba5ed701d1",
+          "name": "Shijiazhuang Gongfu"
+        },
+        {
+          "association": "CHN",
+          "id": "be479642ca71518f8bc8",
+          "name": "Nanjing City"
+        },
+        {
+          "association": "CHN",
+          "id": "ca04ed6df4946bf394f5",
+          "name": "Meizhou Hakka"
+        },
+        {
+          "association": "CHN",
+          "id": "ca6e286a4ee87a590ee2",
+          "name": "Foshan Nanshi"
+        },
+        {
+          "association": "CHN",
+          "id": "dbbe80e3544f5e668e93",
+          "name": "Shaanxi Union"
+        },
+        {
+          "association": "CHN",
+          "id": "e0e9ede99fd6bf0dc9ed",
+          "name": "Jiangxi Dingnan United"
+        },
+        {
+          "association": "CHN",
+          "id": "e76ce10771cdc33c145a",
+          "name": "Changchun Yatai"
+        },
+        {
+          "association": "CHN",
+          "id": "fdd4906da2e3142d2bc1",
+          "name": "Guangxi Hengchen"
+        }
+      ],
+      "code": "CHN.2",
+      "expected": 16,
+      "knownBy": "2026-02-28",
+      "note": "2026 registered field confirmed before July. Ningbo retains the Shanghai Jiading identity. Tier 3 exchanges held until grouped playoff, reserve and feeder rules are implemented; no invented relegation.",
+      "rule": {
+        "calendar": "summer",
+        "closes": "11-07",
+        "legs": 2,
+        "opens": "03-14",
+        "promotion": {
+          "automatic": 2,
+          "to": "CHN.1"
+        },
+        "provisional": true,
+        "size": 16
+      },
+      "season": "2026",
+      "sourceCompetition": "chn_one",
+      "sources": [
+        "https://www.cfl-china.cn/zh/content/announcements/bRVz.html",
+        "https://news.southcn.com/node_041c82d55b/3de3d3b93e.shtml",
+        "https://qidian.sxtvs.com/timing/share/content/10716800",
+        "https://resource.ttplus.cn/publish/app/data/2026/02/04/578670/share1.html"
+      ],
+      "tier": 2,
+      "title": "China League One"
+    },
+    "KSA.1": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "103d5fc31e74d267e4e7",
+          "name": "Al Kholood"
+        },
+        {
+          "association": "KSA",
+          "id": "1832fc1ad9c53356df9c",
+          "name": "Al Ittihad Club"
+        },
+        {
+          "association": "KSA",
+          "id": "37a05838c5ffa0be6509",
+          "name": "Al Qadsiah FC"
+        },
+        {
+          "association": "KSA",
+          "id": "3cd2b03ab3f2eaf8016c",
+          "name": "NEOM SC"
+        },
+        {
+          "association": "KSA",
+          "id": "49b17cdb594da588cd6c",
+          "name": "Al Shabab FC"
+        },
+        {
+          "association": "KSA",
+          "id": "594012dd1363c6452bb4",
+          "name": "Al-Draih"
+        },
+        {
+          "association": "KSA",
+          "id": "5cc16f087f2e9b566f92",
+          "name": "Abha"
+        },
+        {
+          "association": "KSA",
+          "id": "69f900d432b4e92bc1fa",
+          "name": "Al Taawoun FC"
+        },
+        {
+          "association": "KSA",
+          "id": "794c342ca7e25361b8bb",
+          "name": "Al Khaleej"
+        },
+        {
+          "association": "KSA",
+          "id": "7de9979dfbd6b9f5f51e",
+          "name": "Al Nassr FC"
+        },
+        {
+          "association": "KSA",
+          "id": "889bacbd91030c7c191b",
+          "name": "Al Ettifaq FC"
+        },
+        {
+          "association": "KSA",
+          "id": "a34fc5923008ef8b9062",
+          "name": "Al Hazem"
+        },
+        {
+          "association": "KSA",
+          "id": "abad655774b6d824d812",
+          "name": "Al Riyadh"
+        },
+        {
+          "association": "KSA",
+          "id": "bd7cd699a440407f47bf",
+          "name": "Al Fayha"
+        },
+        {
+          "association": "KSA",
+          "id": "c768be99c6d82490b50e",
+          "name": "Al Ahli Saudi FC"
+        },
+        {
+          "association": "KSA",
+          "id": "e0f984e160ad82a55dae",
+          "name": "Al Hilal SFC"
+        },
+        {
+          "association": "KSA",
+          "id": "fa13deeb0e1c92c47b0a",
+          "name": "Al-Faysali"
+        },
+        {
+          "association": "KSA",
+          "id": "fb3cf23714ab7f99ccba",
+          "name": "Al Fateh"
+        }
+      ],
+      "code": "KSA.1",
+      "expected": 18,
+      "knownBy": "2026-05-23",
+      "note": "Registered league field; opening results unavailable, calendar and tiebreakers projected. Two direct promotions and one playoff winner. Tier 3 regional exchange held pending competition implementation and licence review.",
+      "rule": {
+        "calendar": "winter",
+        "legs": 2,
+        "opens": "08-28",
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "ksa_pro",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=333&round=0&week=1",
+        "https://www.saff.com.sa/en/championship.php?id=334&round=33&week=0",
+        "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/12/16/f84fe428-0de8-4c67-960f-92d4becec022/25-26-SPL-Handbook-MASTER-EN-FV.-16122025-EN-.pdf",
+        "https://saff.com.sa/en/teams.php?id=1&season=26",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League"
+      ],
+      "tier": 1,
+      "title": "Saudi Pro League"
+    },
+    "KSA.2": {
+      "associationName": "Saudi Arabia",
+      "clubs": [
+        {
+          "association": "KSA",
+          "id": "13015062f3c99c837bb9",
+          "name": "Al Saqer Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "36f42ca9e23a2e08204c",
+          "name": "Hajer Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "466ea7dee5aef10f88d6",
+          "name": "Al Okhdood"
+        },
+        {
+          "association": "KSA",
+          "id": "4ef26944abb7ece13e71",
+          "name": "Al-Urooba"
+        },
+        {
+          "association": "KSA",
+          "id": "5400cd1338e3c25ce800",
+          "name": "Al-Jndal"
+        },
+        {
+          "association": "KSA",
+          "id": "57e2aea3f6eab1dd4065",
+          "name": "Damac FC"
+        },
+        {
+          "association": "KSA",
+          "id": "5d1ca8fa3b1c090aada9",
+          "name": "Al Jeel Saudi Club"
+        },
+        {
+          "association": "KSA",
+          "id": "6fe08034b29f23235642",
+          "name": "Al-Ula"
+        },
+        {
+          "association": "KSA",
+          "id": "8d0aaca9c9664d65a22f",
+          "name": "Al-Jabalain"
+        },
+        {
+          "association": "KSA",
+          "id": "937f5e8ff99017036962",
+          "name": "Al-Wahda"
+        },
+        {
+          "association": "KSA",
+          "id": "949baeb6a8384c6bda1e",
+          "name": "Al-Bukiryah"
+        },
+        {
+          "association": "KSA",
+          "id": "a356dbeede8d0cc3b1ac",
+          "name": "Jeddah"
+        },
+        {
+          "association": "KSA",
+          "id": "a7c94e2bcf4b2cf0f19a",
+          "name": "Al-Ta'ee"
+        },
+        {
+          "association": "KSA",
+          "id": "c3a35e292cbfda90e046",
+          "name": "Al-Anwar"
+        },
+        {
+          "association": "KSA",
+          "id": "c932c0e10cc0c7cc62f7",
+          "name": "Al-Ra'ed"
+        },
+        {
+          "association": "KSA",
+          "id": "d823c735ce90021d12d3",
+          "name": "Al-Adala"
+        },
+        {
+          "association": "KSA",
+          "id": "ddbea21769659f8c0bf5",
+          "name": "Al-Zlfe"
+        },
+        {
+          "association": "KSA",
+          "id": "e901e4fe76b820a02b54",
+          "name": "Al Najma"
+        }
+      ],
+      "code": "KSA.2",
+      "expected": 18,
+      "knownBy": "2026-05-23",
+      "note": "Registered league field; opening results unavailable, calendar and tiebreakers projected. Two direct promotions and one playoff winner. Tier 3 regional exchange held pending competition implementation and licence review.",
+      "rule": {
+        "calendar": "winter",
+        "legs": 2,
+        "opens": "09-11",
+        "promotion": {
+          "automatic": 2,
+          "homeFinal": true,
+          "playoff": 4,
+          "semiLegs": 1,
+          "to": "KSA.1"
+        },
+        "provisional": true,
+        "size": 18
+      },
+      "season": "2026-27",
+      "sourceCompetition": "ksa_t2",
+      "sources": [
+        "https://www.saff.com.sa/en/championship.php?id=334&round=0&week=1",
+        "https://www.saff.com.sa/en/championship.php?id=334&round=33&week=0",
+        "https://saff.com.sa/news.php?id=4192",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Saudi_Pro_League"
+      ],
+      "tier": 2,
+      "title": "Saudi First Division League"
+    },
+    "PNG.1": {
+      "associationName": "Papua New Guinea",
+      "clubs": [
+        {
+          "association": "PNG",
+          "id": "16b3a3cf6e9b5ced347f",
+          "name": "NCD FC"
+        },
+        {
+          "association": "PNG",
+          "id": "1df422d90f3587824834",
+          "name": "WaWa FC"
+        },
+        {
+          "association": "PNG",
+          "id": "1e8277f5e9a433399d2a",
+          "name": "Agmark FC Morobe Wawens"
+        },
+        {
+          "association": "PNG",
+          "id": "2123f40fb787ba00297c",
+          "name": "Gulf Komara FC"
+        },
+        {
+          "association": "PNG",
+          "id": "371c515495b7c5d9c4cf",
+          "name": "Admiralty Island FC"
+        },
+        {
+          "association": "PNG",
+          "id": "3acdc925e99935e31e69",
+          "name": "PNG Hekari FC"
+        },
+        {
+          "association": "PNG",
+          "id": "6304795c176164e0a6b7",
+          "name": "Lae City FC"
+        },
+        {
+          "association": "PNG",
+          "id": "a0ead1363966322b245d",
+          "name": "Lae City Dwellers FC"
+        },
+        {
+          "association": "PNG",
+          "id": "b0626f3a4c8ce3523b7b",
+          "name": "Finschhafen Bavarians FC"
+        },
+        {
+          "association": "PNG",
+          "id": "e9230a66e56b95c52b6c",
+          "name": "Madang United FC"
+        },
+        {
+          "association": "PNG",
+          "id": "ef4acd4844e1b3e19472",
+          "name": "Port Moresby Strikers"
+        },
+        {
+          "association": "PNG",
+          "id": "f66832d271933f23f39a",
+          "name": "Kula FC"
+        }
+      ],
+      "code": "PNG.1",
+      "expected": 12,
+      "note": "22-match league; opening scores and direct feeder pathway unavailable. Retain field without inferring promotions; calendar slots and tiebreakers provisional.",
+      "rule": {
+        "calendar": "summer",
+        "legs": 2,
+        "provisional": true,
+        "size": 12
+      },
+      "season": "2026",
+      "sourceCompetition": "png_psl",
+      "sources": [
+        "https://rsssf.org/tablesp/png2026.html"
+      ],
+      "tier": 1,
+      "title": "Papua New Guinea Premier Soccer League"
+    }
+  }
+}

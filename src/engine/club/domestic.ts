@@ -1,3 +1,4 @@
+import {expansionNote} from './domesticExpansion'
 import {r5RecoveredCup} from './r5CupOpening'
 import maltaOpening from "./qualification-malta-opening.json"
 import {playoffPolicy,revisedFederations} from './federations'
@@ -130,6 +131,8 @@ export function league(cal: Calendar, code: string, title: string, ids: string[]
   const e = cal.open(code, title, label, ids, p)
   const opening = year + '-' + (rule.opens ?? (summer ? '04-01' : '08-03'))
   const closed = finish + '-' + (rule.closes ?? (summer ? '11-05' : '05-01'))
+  const expansion=expansionNote(code,cal.input.start)
+  if(expansion)warning(e,expansion)
   if (rule.provisional) warning(e, 'Partial rules. Membership is retained where linked divisions, licence decisions or format changes are unavailable.')
   const wrongSize = rule.size && ids.length !== rule.size && !(rule.excludeAnnulled && !p)
   const recoverMalta=cal.input.options.qualificationPolicy==='annex-v3'&&cal.input.start===maltaOpening.cutoff&&code==='MLT.1'&&label===maltaOpening.season&&!!p&&!p.results.length

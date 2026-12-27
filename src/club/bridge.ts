@@ -1,3 +1,4 @@
+import {isExpansionLeague,expansionRules} from '../engine/club/domesticExpansion'
 import {registryOpening} from '../engine/club/registryRules'
 import {isGlobal} from '../engine/club/global/qualification'
 import {sharedRoute} from '../engine/club/federations'
@@ -55,7 +56,7 @@ export function requiredBackground(settings:Settings,start:Start='2026-01-01'):S
   if (settings['ENG.FA'] && !Object.keys(settings).some(code=>/^ENG\.[1-5]$/.test(code))) {
     extra['ENG.1']='background';
   }
-  const rules=additional[start];
+  const rules={...additional[start],...expansionRules(start)};
   const pending=Object.keys(settings);
   function link(code:string) {
     if(!settings[code] && !extra[code] && (rules[code] || definitions.has(code) || cupDefinition(code,start))) {
@@ -94,7 +95,7 @@ export function fullBackground(settings:Settings,start:Start,federations=false,p
   const leagues=federations?(policy==='selective-v9'?current:earlier)[start]:leagueRulesFor(start,start==='2026-01-01'?2025:2026,{domesticVersion:defaultDomesticVersion})
   for(const code of Object.keys(leagues)){
     const host=code.split('.')[0]
-    if(!all&&!hosts.has(host))continue
+    if((!all||isExpansionLeague(code,start))&&!hosts.has(host))continue
     include(code)
     if(code!==host+'.1')continue
     if(host==='ENG'){

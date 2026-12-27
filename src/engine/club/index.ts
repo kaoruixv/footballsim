@@ -20,6 +20,7 @@ import { Calendar, day, editionKey, matchKey, season, validDate, warning } from 
 import { cup, definedCup, exchange, league, pilotRules } from './domestic'
 import { europe, qualify } from './europe'
 import { domesticRules } from './catalogue'
+import { expansionRules } from './domesticExpansion'
 import {reserveOwner,reserveRulesEnabled} from './reserveRules'
 import { allocations, federationPlayoffs, gibraltarPlayoff, splitPlayoffs, continentalPlayoffs, domesticAccess, hasChampionsPlace } from './access'
 import { cupDefinition } from './cups'
@@ -112,6 +113,7 @@ export function leagueRulesFor(start: Start, year: number, options: Options) {
       delete rules['GRE.2.b']
     }
   }
+  if(options.domesticPolicy==='selective-v9')Object.assign(rules,expansionRules(start))
   Object.assign(rules,options.leagues)
   for (const [code,rule] of Object.entries(rules)) {
     const label = rule.calendar === 'summer' ? String(Math.max(2026,year)) : season(year)

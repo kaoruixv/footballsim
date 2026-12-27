@@ -20,6 +20,8 @@ export const plan = [
   ["opening-fixtures", "node", "scripts/clubOpeningFixtures.mjs", "--catalogue"],
   ["league-audit", "node", "scripts/clubLeagueAudit.mjs"],
   ["league-engine", "node", "scripts/clubLeagueEngine.mjs"],
+  ["club-domestic-expansion", "node", "scripts/clubDomesticExpansion.mjs"],
+  ["club-geography", "node", "scripts/clubGeography.mjs"],
   ["club-federations", "node", "scripts/clubFederations.mjs"],
   ["club-european-playoffs", "node", "scripts/clubEuropeanPlayoffs.mjs"],
   ["club-russian-cup", "node", "scripts/clubRussianCup.mjs"],
