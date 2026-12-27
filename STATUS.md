@@ -2,10 +2,9 @@
 
 ## FootballSim 1.4.2 R2 GUI · 2026-12-27
 
-- Verified `e98453aa` on `codex/142-gui` directly from `32d772a1`. Preserved unlimited timeline pins, sortable tables, separate knockout stages and isolated simulation. Switching pins retains the current tab. Added Big five pyramids, All playable, named device-local presets per snapshot, mode tutorials, shared reports, pre-match team editing for Detailed competitions, date controls and mobile layouts.
-- R7 integration uses the existing ClubLink and profile provider. No profile API, sourced data, save format or simulation rule changes. Pins and presets stay on the device.
-- PASS production build, clubUi SSR and Chromium desktop/mobile scripts clubLauncherBrowser, clubCompetitionBrowser, clubUiBrowser, clubMatchBrowser, clubBrowser, combinedCalendarBrowser and regenerationBrowser (320–1440px). Verified eight-pin reorder and reload, profiles, calendar date boundaries, isolated progression, branching, recovery, tactics, playback and regeneration.
-- Ready for integration review. Full release QA remains pending. No push, merge or deployment.
+- Candidate `3927ed06` on `codex/142-gui`, continuing `8febe8f8` from `32d772a1`. Preserved the shared national match report, tactics, independent progression and unlimited timeline pins. Added mobile access to presets before selecting leagues, Enter to save, direct tutorial topic selection, active pin visibility and wrapping match tabs.
+- PASS production build and affected Chromium scripts using localhost preview. clubLauncherBrowser verified January and July preset isolation, reload, detail levels and save reopening on phones and desktop. clubCompetitionBrowser covered eight pins, reordering, removal, reload and tab retention. clubMatchBrowser and clubUiBrowser covered touch interaction, tactics, replay, regeneration and profile return to Lineups. Tested widths 320–1440px.
+- Existing ClubLink and ClubProfileProvider interfaces unchanged. R7 commit `d8e6574` unavailable locally and on origin. Compare against its profile interfaces before integration. No engine, save format or sourced data changes. No release gate or deployment.
 
 ## FootballSim 1.4.2 sortable tables and knockout stages · 2026-12-27
 
