@@ -36,7 +36,7 @@ try{
   assert.equal(clubUpdatePlan.length+clubUpdateDeferred.length,plan.length);
   const focused=new Set(clubUpdatePlan.map(([id])=>id));
   for(const id of ['build','public-package','club-domestic-expansion','club-domestic-regional',
-    'club-domestic-continental','continental-access','continental-fifa-integration','club-150-integration',
+    'club-domestic-mexico-profile','club-domestic-mls','club-domestic-afc','club-domestic-caf','club-domestic-continental','continental-access','continental-fifa-integration','club-150-integration',
     'club-geography','r4-reserve-seasons','r5-real-rollover','elo-v8-replay-hash','elo-v8-legacy-compat',
     'elo-v9-global','elo-v9-balance','elo-v9-selective-v9','club-scoring-saves',
     'clubMatchBrowser','clubCompetitionBrowser','clubBrowser','club-table-insights','combined-full',

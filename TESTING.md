@@ -61,8 +61,8 @@ The 67-gate plan runs `stage5cPublic.mjs` and `timelineWorkerBrowser.mjs` once i
 
 ### 1.5.0 club-update iteration
 
-`bash scripts/clubIntegratedBrowserQa.sh --club-update` runs 65 of the current
-82 checks using the existing partial-receipt runner. It includes the new
+`bash scripts/clubIntegratedBrowserQa.sh --club-update` runs 69 of the current
+86 checks using the existing partial-receipt runner. It includes the new
 domestic/continental/rating paths, both-start combined and legacy-save coverage,
 current V9 long-run checks, club desktop/mobile, shared national history,
 worker and performance checks. The 17 deferred baseline/specialist checks
