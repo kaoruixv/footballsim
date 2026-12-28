@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## All playable release candidate · 2026-12-28
+
+- `codex/club-finalisation` at `c517ac76` includes the fixture replay change below. New Russian Cup saves pin autumn draws to opening membership. Existing simulations retain their saved draw policy, including the old convergence risk. Generated competitions skip absent squad files. TypeScript, cup replay over both starts and generated roster selection passed.
+- Full catalogue advanced one year (July combined background and detailed, January clubs background). See PERFORMANCE.md. Verify the complete 104-gate receipt at the exact final commit and Pages workflow before confirming publication. Earlier receipts are superseded.
+
 ## Club finalisation · 2026-12-28
 
 - `codex/club-finalisation` at `aed5c1f0` on `888e738d`. Reuse unchanged automatic fixture histories inside each projection and show replay counts. Five detailed leagues, combined July season median club finalisation 3.72 → 1.89 s. January and July full output hashes matched baseline (PERFORMANCE.md).
