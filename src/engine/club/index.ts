@@ -77,13 +77,14 @@ export function versionFor(options: Options) {
   check(options.domesticPolicy===undefined||['background-v1','selective-v1','selective-v2','selective-v3','selective-v4','selective-v5','selective-v6','selective-v7','selective-v8','selective-v9'].includes(options.domesticPolicy)&&options.domesticVersion===defaultDomesticVersion,'Invalid domestic season policy')
   check(options.scoringPolicy===undefined||supportedScoringPolicy(options.scoringPolicy)&&
     options.domesticVersion===defaultDomesticVersion,'Unsupported club scoring policy')
+  check(options.russianCupDraw===undefined||options.russianCupDraw==='opening-field-v1','Invalid Russian Cup draw policy')
   check(options.russiaAccess===undefined||options.russiaAccess==='from-2027-v1'&&options.domesticPolicy==='selective-v9'&&options.uefaPolicy==='linked-v1','Russia access requires a new linked UEFA timeline')
   check(options.globalPolicy===undefined||options.globalPolicy==='global-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid global club policy')
   check(options.reservePolicy===undefined||['reserves-v1','reserves-v2'].includes(options.reservePolicy)&&options.domesticPolicy==='selective-v9'&&
     (options.eloPolicy==='half-year-v8'||options.eloPolicy==='half-year-v9'),'Unsupported reserve policy')
   check(options.registryPolicy===undefined||options.registryPolicy==='registry-v1'&&options.domesticVersion===defaultDomesticVersion,'Invalid competition registry policy')
   check(options.geographyPolicy===undefined||options.geographyPolicy==='geography-v1'&&options.domesticPolicy==='selective-v9','Invalid geography policy')
-  const suffix=[options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
+  const suffix=[options.russianCupDraw,options.geographyPolicy,options.globalPolicy,options.russiaAccess,options.scoringPolicy,options.domesticPolicy,options.reservePolicy,options.uefaPolicy,options.qualificationPolicy,options.substitutionPolicy,options.eligibilityPolicy,formationPolicy,options.suspensionPolicy,options.registryPolicy].filter(Boolean).map(s=>'-'+s).join('')
   if(options.substitutionPolicy)check(options.domesticVersion===defaultDomesticVersion&&options.realRosters!==undefined&&options.naturalPositions===true,'Substitution policy requires strict real rosters')
   if(options.realRosters!==undefined){
     check(options.domesticVersion===defaultDomesticVersion,'Real rosters require the current domestic engine')
@@ -640,6 +641,7 @@ export function create(packs: Pack[], seed: number, settings: Settings, options:
     }
   }
   if(packs.some(p=>['CHN.3','KOR.3','KOR.4','JPN.4'].includes(p.competition)))options={afcDomesticPolicy:'afc-pathways-v1',...options}
+  if(packs.some(p=>p.competition==='RUS.Cup'))options={...options,russianCupDraw:'opening-field-v1'}
   if(packs.some(p=>isGlobal(p.competition)))options={...options,globalPolicy:'global-v1'}
   if(Object.values(settings).includes('database-only'))options={domesticPolicy:'selective-v1',...options}
   if((options.domesticVersion??defaultDomesticVersion)===defaultDomesticVersion&&packs.every(p=>p.fixtureRevision==='r2-v2'))

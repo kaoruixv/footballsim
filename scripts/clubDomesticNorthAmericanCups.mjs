@@ -8,6 +8,11 @@ try{
  const codes=['USA.Cup','CAN.Cup','USA.USLCup']
  const options={domesticPolicy:'selective-v9',domesticVersion:defaultDomesticVersion,fixturePolicy:'future-template-v1'}
  for(const start of ['2026-01-01','2026-07-01']){
+  // Generated competitions have membership records but no dated roster files.
+  const db=new ClubDatabase()
+  const fields=generatedEntries(start,true).filter(e=>e.tier).map(e=>e.competition)
+  assert.deepEqual(await db.realRosters(start,undefined,[...codes,...fields]),{})
+  db.close()
   const cups=Object.fromEntries(codes.map(code=>[code,'background']))
   assert.equal(generatedEntries(start,true).filter(e=>codes.includes(e.competition)).length,3)
   assert(!Object.keys(resolveSelection(cups,start)).some(c=>/[.]([2-9])/.test(c)))

@@ -24,7 +24,14 @@ export function russianCup(cal:Calendar,p:Pack,year:number,current:Map<string,Ed
   // changing their structure. Keep the old edition's historic labels.
   const upper=[old?'rpl-QF':'rpl-R16',old?'rpl-SF':'rpl-QF',old?'rpl-final':'rpl-SF']
   const lower=[old?'regions-QF-1':'regions-R16-1',old?'regions-QF-2':'regions-R16-2',old?'regions-SF-1':'regions-QF-1',old?'regions-SF-2':'regions-QF-2',old?'regions-final':'regions-SF']
-  const top=table(current.get('RUS.1')),first=table(current.get('RUS.2'))
+  // Current standings include spring results on a full-season advance.
+  // Seed the autumn draw from opening membership so later Elo settlements
+  // cannot change earlier opponents. Older saves retain their original draw.
+  const field=(code:string)=>{
+    const league=current.get(code)
+    return cal.input.options.russianCupDraw&&league?Object.keys(league.clubs).sort():table(league)
+  }
+  const top=field('RUS.1'),first=field('RUS.2')
   const fixed=cal.input.start==='2026-07-01'&&year===2026&&!!rules.groups
   const past=old&&cal.input.start==='2026-01-01'
   if(!rules?.pool||!rules.historicalStages||top.length!==16||first.length!==18){e.deferred=true;warning(e,'Russian Cup requires both national divisions and the cup entrant catalogue.');return e}

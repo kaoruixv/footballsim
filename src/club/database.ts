@@ -16,9 +16,9 @@ import {registryEntries} from '../engine/club/registryRules'
 import {cups,season,continental} from '../engine/club/global/catalogue'
 import {isGlobal} from '../engine/club/global/qualification'
 import {southCups} from '../engine/club/southData'
-import {expansionEntries,expansionAssociations,expansionPack,isExpansionClubId} from '../engine/club/domesticExpansion'
+import {expansionEntries,expansionAssociations,expansionPack,isExpansionLeague,isExpansionClubId} from '../engine/club/domesticExpansion'
 
-import {northAmericanCupEntries,northAmericanCupPack} from '../engine/club/northAmericanCupData'
+import {northAmericanCupEntries,northAmericanCupPack,northAmericanCupRule} from '../engine/club/northAmericanCupData'
 
 export const databaseVersion = release.version;
 export const previousDatabase = (version:string) => Object.hasOwn(release.previous,version);
@@ -317,7 +317,10 @@ export class ClubDatabase {
     check(starts.includes(start)&&rosterDatabase(version),'Real roster index requires C0.16 or later.');
     if(keys?.length&&version===databaseVersion){
       check(keys.every(k=>validCode(k)||k==='combined'),'Invalid roster selection');
-      const slices=await loadSelected(keys,key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
+      // Generated fields have no published squad slice. Clubs shared with
+      // selected league packs still receive their dated rosters from those packs.
+      const published=keys.filter(key=>!isExpansionLeague(key,start)&&!northAmericanCupRule(key))
+      const slices=await loadSelected(published,key=>this.cached(version+'/'+start+'/slices/'+key,async()=>{
         const res=await fetch(import.meta.env.BASE_URL+'clubs/'+version+'/slices/'+start+'/'+key+'.json',{signal:this.abort.signal});
         check(res.ok&&res.headers.get('content-type')?.includes('json'),'Selected roster unavailable. Reload the page and try again.');
         const data=await res.json();
