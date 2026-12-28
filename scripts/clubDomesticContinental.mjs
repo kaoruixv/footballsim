@@ -156,4 +156,24 @@ try{
     console.log('PASS',league,'I5 rolling qualification after field-size change and ledger tamper rejection')
   }
 
+  for(const start of [jan,jul]){
+    const settings=resolveSelection({'MEX.1':'detailed'},start)
+    settings['CCAF.cc']='background'
+    const packs=await db.load(start,settings),cup=packs.find(p=>p.competition==='CCAF.cc')
+    const end=apply(create(packs,41,settings,opts),{type:'advance',through:'2028-06-30'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    const edition='2026-27',source=end.editions.find(e=>e.competition==='MEX.1'&&e.season===edition)
+    assert(source.complete)
+    for(const result of ['apertura','clausura','table','champion']){
+      const route=reviewedDomesticPool(start,'MEX.1',edition,result,'mexico')
+      const plan={competition:'CCAF.cc',year:2028,confederation:'CONCACAF',policy:'explicit-frozen-scenario',expected:1,ruleSource:'QA only, not a quota',pools:[route.pool],slots:[{stage:'test',pool:'mexico',rank:1,source:'QA',passDown:false}],domestic:{mexico:route.link}}
+      const expected=result==='apertura'?source.periodChampions.opening:result==='clausura'?source.periodChampions.closing:result==='table'?source.table[0].club:undefined
+      const entries=resolveContinentalAccess(cal,cup,plan)
+      assert.equal(entries?.[0]?.club,expected)
+      assert.equal(resolveContinentalAccess(cal,cup,{...plan,year:2027}),undefined)
+    }
+    clubEngine.validate(JSON.parse(JSON.stringify(end)),end.start,end.settings)
+    console.log('PASS',start,'I5 Mexico explicit short-tournament champions, aggregate and cutoff')
+  }
+
 }finally{await server.close()}
