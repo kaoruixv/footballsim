@@ -150,6 +150,23 @@ try{
     assert.equal(reviewedDomesticPool(start,'RSA.LeagueCup','2026-27','champion'),undefined)
     console.log('PASS',start,league,'CAF table route, cutoff, licence and confederation guards')
   }
+  // New AFC lower tiers must not change the top-flight access fields.
+  for(const [league,edition,year] of [['CHN.1','2027',2029],['JPN.1','2026-27',2028],['KOR.1','2028',2030]]){
+    const settings=resolveSelection({[league]:'detailed'},jul)
+    settings['AFC.elite']='background'
+    const packs=await db.load(jul,settings)
+    const end=apply(create(packs,41,settings,opts),{type:'advance',through:year+'-01-01'})
+    const cal=new Calendar(end);cal.editions.push(...end.editions)
+    const source=end.editions.find(e=>e.competition===league&&e.season===edition)
+    assert(source.complete)
+    const route=reviewedDomesticPool(jul,league,edition,'table','league')
+    const plan={competition:'AFC.elite',year,confederation:'AFC',policy:'explicit-frozen-scenario',expected:2,ruleSource:'QA only, not a quota',
+      pools:[route.pool],slots:[1,2].map(rank=>({stage:'test',pool:'league',rank,source:'QA',passDown:false})),domestic:{league:route.link}}
+    const resolved=resolveContinentalAccess(cal,packs.find(p=>p.competition==='AFC.elite'),plan)
+    assert.deepEqual(resolved?.map(e=>e.club),source.table.slice(0,2).map(r=>r.club))
+    assert(resolved.every(e=>Object.hasOwn(source.clubs,e.club)))
+    console.log('PASS',league,'AFC access from settled top flight with new lower tiers selected')
+  }
   // The Egypt and Korea transition changes the number of top-flight members.
   // A rolling I5 plan must follow the verified movements, not freeze the anchor size.
   for(const [start,league,cup,confederation,edition,size] of [[jul,'EGY.1','CAF.cl','CAF','2027-28',19],[jan,'KOR.1','AFC.elite','AFC','2027',14]]){
