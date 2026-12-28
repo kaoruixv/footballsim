@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## 1.5.0 focused QA handoff · 2026-12-28
+
+- From integration `cfa3ab36`, isolated `codex/150-qa-scope`: added `--club-update` profile (65/82 existing gates; 17 deferred to final receipt). No assertions, required deployment gates, or CI path classifier removed. PASS receipt/plan regression, shell syntax, deployment refusal and incompatible-option refusal; no game/browser run claimed. At freeze, resume the full run on the same exact candidate to reuse valid passes. Current shared national fixture/worker code still requires applicable full national QA.
+- Latest separately committed I1 `a3046a4c` resolves all ten Danish holds, 20,351 identities, four Greek name sets, 23 deliberate registry/history exclusions and zero overlaps. I2 working files are still in progress, not an approved newer integration input. Keep other worktrees intact. Port only this QA policy commit into integration, then use latest independently verified data/calibration handoffs. No deployment.
+
 ## 1.5.0 integration checkpoint · 2026-12-28
 
 - Integrated database `ab3be1cd` (merge `23a37df6`), combined I3/I5 `3952d360` (merge `affda5f5`), I5 `21c02c84` / `d058bb94` (ports `6bcb1994` / `5df76894`), I2 `be386ce8` (port `e56c18d4`). Existing venue, performance, geography, deductions, standings and V9 balance retained. Other active worktrees left untouched. No push, main merge or deployment.

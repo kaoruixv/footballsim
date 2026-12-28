@@ -58,3 +58,22 @@ The 11 retired commands are preserved in `optionalLegacyPlan` in `scripts/qaPlan
 
 ### 1.4.2 routine release QA
 The 67-gate plan runs `stage5cPublic.mjs` and `timelineWorkerBrowser.mjs` once inside `international-browser`; use `npm run test:5c:public` or `npm run test:worker` for isolated development checks. The current selective-v9 simulation still runs through July 2030. Legacy selective-v4 runs through July 2028 for both starts, preserving the exact August 2026 clash regression, save round-trip and allocation/history checks. Full legacy selective-v4 through 2030 and the v7 24-seed balance suite run nightly (`node scripts/qaNightly.mjs` locally); the v6/v7 save replays remain required. The pre-existing optional stress suite remains manual. Localhost permission denial stops the runner with remaining gates unchecked; resume in the Mac terminal on the same clean checkout, without `--fresh`. Never remove the lock file or treat unchecked gates as passed.
+
+### 1.5.0 club-update iteration
+
+`bash scripts/clubIntegratedBrowserQa.sh --club-update` runs 65 of the current
+82 checks using the existing partial-receipt runner. It includes the new
+domestic/continental/rating paths, both-start combined and legacy-save coverage,
+current V9 long-run checks, club desktop/mobile, shared national history,
+worker and performance checks. The 17 deferred baseline/specialist checks
+remain in the full plan; rerun one explicitly if its code changed. New gates
+are included by default. On the exact same clean candidate and configuration,
+the final full run can reuse valid focused pass receipts and run the missing
+checks. This profile cannot deploy or produce a full release receipt.
+
+Do not force the CI designated national-season matrix for 1.5.0: the
+`combinedFixtureRecords.ts` optimization is used by national fixture dates
+and timeline tasks, and the shared national session also changed. The existing
+conservative scope classifier must remain in force. A future genuinely
+club-only release can use the designated matrix when the last successful
+deployment and changed paths qualify.

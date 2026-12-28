@@ -7,15 +7,24 @@ candidate=$(git rev-parse HEAD)
 deploy=0
 args=(--resume)
 partial=0
+club_update=0
+explicit_only=0
 for arg in "$@"; do
   case "$arg" in
     --deploy) deploy=1 ;;
-    --only=*|--verify) partial=1
-      args+=("$arg") ;;
+    --club-update) club_update=1; partial=1 ;;
+    --only=*) explicit_only=1; partial=1; args+=("$arg") ;;
+    --verify) explicit_only=1; partial=1; args+=("$arg") ;;
     *) args+=("$arg") ;;
   esac
 done
 if (( deploy && partial )); then echo "Deployment requires the full gate." >&2; exit 1; fi
+if (( club_update && explicit_only )); then echo "--club-update cannot be combined with --only or --verify." >&2; exit 1; fi
+if (( club_update )); then
+  scope=$(node --input-type=module -e 'import {clubUpdatePlan} from "./scripts/qaPlan.mjs"; console.log(clubUpdatePlan.map(([id])=>id).join(","))')
+  args+=("--only=$scope")
+  echo "Focused club-update QA; full release receipt still required."
+fi
 export PLAYWRIGHT_MODULE="${PLAYWRIGHT_MODULE:-$PWD/../qa-release-080/playwright/package/index.mjs}"
 export CHROME_BIN="${CHROME_BIN:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 root="$PWD/../qa-club-elo-table"

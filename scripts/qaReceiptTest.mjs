@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {plan,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
+import {plan,clubUpdatePlan,clubUpdateDeferred,optionalLegacyPlan,nightlyLegacyPlan} from './qaPlan.mjs';
 import {treeHash,reuse,save,result,verify,classify} from './qaReceipt.mjs';
 
 const root=mkdtempSync(join(tmpdir(),'footballsim-qa-receipts-'));
@@ -31,6 +31,19 @@ try{
     index.sources[name]=index.latest;
   }
   assert.equal(Object.keys(receipt.checks).length,plan.length);
+  assert.equal(new Set(clubUpdateDeferred).size,clubUpdateDeferred.length);
+  assert.ok(clubUpdateDeferred.every(id=>plan.some(([name])=>name===id)));
+  assert.equal(clubUpdatePlan.length+clubUpdateDeferred.length,plan.length);
+  const focused=new Set(clubUpdatePlan.map(([id])=>id));
+  for(const id of ['build','public-package','club-domestic-expansion','club-domestic-regional',
+    'club-domestic-continental','continental-access','continental-fifa-integration','club-150-integration',
+    'club-geography','r4-reserve-seasons','r5-real-rollover','elo-v8-replay-hash','elo-v8-legacy-compat',
+    'elo-v9-global','elo-v9-balance','elo-v9-selective-v9','club-scoring-saves',
+    'clubMatchBrowser','clubCompetitionBrowser','clubBrowser','club-table-insights','combined-full',
+    'national-shared-session','combined-worker-protocol','historical-national','national-replay',
+    'world-cup-qualification','international-browser','timelines-browser','mobile','performance','full-save-browser']){
+    assert.ok(focused.has(id),'Club update must retain '+id);
+  }
   assert.equal(new Set(plan.map(([, ...command]) => JSON.stringify(command))).size,plan.length);
   for (const id of ["continental-access","continental-views"]) assert.ok(receipt.checks[id]);
   assert.deepEqual(plan.find(([id])=>id==='world-cup-qualification'),['world-cup-qualification','node','scripts/worldCupQualification.mjs']);

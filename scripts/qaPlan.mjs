@@ -85,6 +85,26 @@ export const plan = [
   ["full-save-browser", "node", "scripts/saveBrowser.mjs"],
 ];
 
+// 1.5 club-focused iteration: defer narrower baseline regressions until the
+// final receipt. Never remove these from plan or treat a partial run as release QA.
+// New gates are included by default. Shared national fixture/worker changes still
+// require the broader national, history, save, browser and performance checks.
+export const clubUpdateDeferred = [
+  // Existing federation-specific edge cases; rerun after touching their rules.
+  "recovered-integration", "r5-regulations", "r5-rollover",
+  "club-federations", "club-european-playoffs", "club-russian-cup",
+  "club-federation-followup", "club-association-rules", "club-oberliga",
+  "club-gamma",
+  // Older scoring/Elo policies; retain scoring-save, V8 exact replay,
+  // V8 compatibility, V9 balance and current selective 2030 in the focused run.
+  "club-scoring", "club-scoring-refined", "elo-v6-replay", "elo-v7-replay",
+  "elo-v8-selective-v9",
+  // Specialist national-only browser paths; retain national history/replay,
+  // UNL engine, international/worker, timeline, mobile and combined browsers.
+  "unlBrowser", "national-browser",
+];
+export const clubUpdatePlan = plan.filter(([id])=>!clubUpdateDeferred.includes(id));
+
 // Optional legacy/stress coverage. Not part of release receipt verification.
 export const optionalLegacyPlan = [
   ["club-match-legacy", "node", "scripts/clubMatchParity.mjs"],
