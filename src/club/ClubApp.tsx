@@ -106,6 +106,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     return background({timeline:job.timeline,action:job.action},reuse?timeline:undefined).then(job.restore);
   }
   function shared(job:CombinedJob) {
+    setProgress({label:'Starting shared calendar worker'});
     const controller=new AbortController();
     const stop=new AbortController();
     const timer=window.setTimeout(()=>setSlowJob(stop),8000);
@@ -117,6 +118,7 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
     });
   }
   function background(job:{id:string}|{timeline:Timeline;action:CombinedAction},reuse?:Timeline) {
+    setProgress({label:'Starting club calendar worker'});
     return new Promise<Timeline>((resolve,reject)=>{
       let worker:Worker;
       let timer:number;
@@ -229,12 +231,13 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
       act={action=>run(async()=>{
         if(action.type==='edit')editScroll.current=window.scrollY;
         const timeline=active;
-        if(action.type==='level')action=await prepareLevel(timeline,action,db);
+        if(action.type==='level'){setProgress({label:'Preparing competition settings'});action=await prepareLevel(timeline,action,db);}
         if(timeline.combinedStart)return shared({kind:'change',id:timeline.id,revision:timeline.revision,action});
         // Fetch and validate the immutable opening packs on the caller, then
         // build the new edition in the same worker used for later projections.
         // Keep the preview save untouched until the completed result commits.
         if(action.type==='begin'){
+          setProgress({label:'Loading linked competitions and rosters'});
           const prepared=await prepareSimulation(timeline,db,true);
           const next=await project(prepared.timeline,{type:'begin',reserve:prepared.reserve,realRosters:prepared.realRosters});
           setProgress({label:"Saving timeline"});
@@ -253,10 +256,12 @@ export function ClubApp({modes,national,timelineId,combined=false}:{modes:React.
           setTimeout(()=>URL.revokeObjectURL(url),1000);
         }catch(e){setError(e instanceof Error?e.message:'Could not download backup.')}}}
         launch={(name,start,settings,date,russiaAccess,experimental,enableCnl)=>run(async()=>{
+          setProgress({label:'Loading competition data'});
           const packs=await db.load(start,settings);
           const seed=crypto.getRandomValues(new Uint32Array(1))[0];
           const initial=create(name,start,packs,settings,seed,currentEloPolicy,russiaAccess,undefined,experimental,true);
           if(date===undefined)return commit(initial);
+          setProgress({label:'Loading linked competitions and rosters'});
           const {timeline,reserve,realRosters}=await prepareSimulation(initial,db,true);
           return shared({kind:'create',timeline,action:{type:'beginCombined',date,reserve,realRosters,enableCnl}});
         })}/>}

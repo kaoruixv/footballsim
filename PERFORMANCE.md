@@ -375,3 +375,23 @@ Baseline `06e08667` (pre-change July trace) and paired Detailed/Lightweight runs
 | Peak process RSS | 1,156.5 MiB | 1,027.1 MiB | 1,201.2 MiB | 1,031.7 MiB |
 
 Both modes produced identical score/winner and rating history SHA-256 hashes for each anchor. Earlier pre-optimization July compact run advanced in 2.21s versus 1.82s on baseline; skipping discarded award, assist attribution and statistics closed that regression. Main simulation CPU time is effectively unchanged in the final paired measurements; tactical/lineup/availability calculations intentionally still run. These figures are *engine JSON* and process RSS, not IndexedDB storage, physical device, browser render or cold startup. Roster download and computational cost can increase when an explicitly chosen lightweight league was previously team-only; no universal speedup claim. Actual known scorers are kept; unavailable squad data is not invented.
+
+## 1.5.3 · Warm shared-calendar preparation and transfer
+
+Baseline `cb7956da`, seed 19, V9, 15 explicitly selected European top divisions in Lightweight mode (121 January/111 July loaded editions after linked fields). Profiled the real combined-worker handler with cloned messages and a strict IndexedDB storage double: warm committed save, advance the first calendar day. The full reply was 10.02 MB in January and 8.34 MB in July (sum of JSON message sizes, not on-wire bytes). The reply transfer alone consumed approximately 30/27 ms, with a large immutable origin repeatedly cloned.
+
+The worker now reuses exact-reference origin packs, engine options or their immutable roster/reserve fields, unchanged edition positions and an unchanged national calendar only on a negotiated warm revision. Full reads and changed national calendars retain the normal transfer. The receiver checks the source ID/revision, expected edition count and field omission contract before publishing; the atomic save is unchanged. Earlier browser-owned preparation now reports the actual data-load or worker startup stage rather than the generic Preparing timeline. No scoring, seeded draws, storage schema or pruning change.
+
+`node --expose-gc scripts/combinedTimelineTransferBench.mjs 2026-01-01` and again with `--reuse`; repeat July. Three samples per mode, median, macOS arm64 Node 26.15.0:
+
+| Measurement | January full | January reuse | July full | July reuse |
+|---|---:|---:|---:|---:|
+| Full handler elapsed (ms) | 63.6 | 42.2 | 132.9 | 110.4 |
+| Transfer phase (ms) | 29.8 | 1.3 | 27.2 | 13.9 |
+| Structured-clone work (ms) | 27.9 | 1.1 | 25.2 | 11.6 |
+| Reply JSON size (MB) | 10.02 | 0.226 | 8.34 | 4.41 |
+| Process peak RSS (MiB) | 1,153 | 1,174 | 1,338 | 1,161 |
+
+January calendar unchanged, July national results changed. Both scenarios independently reconstructed the exact persisted club snapshot and current national calendar; full stored SHA-256 matched each baseline/candidate sample. `node scripts/combinedWorkerProtocol.mjs` additionally checked full cold-read equality, exact revision and invalid-count rejection, strict commit receipts and stale-tab rejection. Logs `../qa-153-timeline/perf-*.log`. The process high-water mark includes SSR, test storage, and benchmark validation; it does not establish a browser memory improvement. Worker-model latency excludes disk I/O, browser scheduling and rendering; cold startup and full simulation CPU are not optimized by this transport change. Actual Chrome/Safari end-to-end timing is not claimed.
+
+Single larger probe: repeat July with `--all` and `--all --reuse` (386 selected competitions, 395 packs and 413 editions after first-day advancement; all eligible leagues Lightweight, feeder-only pools retained). Same complete stored/view hash `f5d498a5…e29f`. Full worker-model elapsed 902.7 → 801.1 ms, transfer 105.0 → 53.6 ms, structured-clone work 102.7 → 51.2 ms, reply JSON size 38.30 → 17.95 MB. Process RSS 1,556 → 1,615 MiB. One observation per mode, not a median or measured simulation CPU improvement; logs `perf-all-{baseline,candidate}.log`.

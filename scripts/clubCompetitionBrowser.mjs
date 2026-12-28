@@ -36,6 +36,14 @@ try{
       // More than six pins, reorder, unpin and reopen after a real reload.
       const pinned=p.getByRole('navigation',{name:'Pinned competitions'})
       const pinOrder=()=>pinned.locator('[data-pin-code]').evaluateAll(rows=>rows.map(r=>r.dataset.pinCode))
+      assert.equal((await pinOrder())[0],'ENG.1','Premier League is the first default pin, not the alphabetically first pack')
+      await click('Season timeline')
+      await p.getByLabel('Timeline competition filter').selectOption('pinned')
+      const skip=p.getByRole('button',{name:/^(Next|Play) pinned matchday$/})
+      assert(await skip.isEnabled())
+      assert.match(await skip.getAttribute('title'),/ · /)
+      await p.getByLabel('Timeline competition filter').selectOption('all')
+      await click('Club competitions')
       await p.getByText('Manage pins',{exact:true}).click()
       const add=p.getByLabel('Competition to pin')
       while((await pinOrder()).length<8){

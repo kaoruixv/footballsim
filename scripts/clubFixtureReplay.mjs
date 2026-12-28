@@ -18,7 +18,7 @@ try{
   const saves=await server.ssrLoadModule('/src/club/saves.ts')
   const {ClubDatabase}=await server.ssrLoadModule('/src/club/database.ts')
   const db=new ClubDatabase()
-  const {schedule}=await server.ssrLoadModule('/src/club/CalendarControls.tsx')
+  const {schedule,pinnedAdvanceThrough}=await server.ssrLoadModule('/src/club/CalendarControls.tsx')
   const json=async path=>JSON.parse(await readFile(path,'utf8'))
   const sources=await json('src/club/openingSources.json')
   const engine=await server.ssrLoadModule('/src/engine/club/index.ts')
@@ -78,6 +78,29 @@ try{
       const quick=schedule(before,undefined,'ENG.1','all','',1,true)
       assert.deepEqual(quick.shown,[list.shown[0]])
       assert.deepEqual(quick.nextClub,list.nextClub)
+      const pinned=['ENG.2']
+      const targeted=schedule(before,undefined,'ENG.1','pinned','',24,false,pinned)
+      assert(targeted.shown.every(f=>f.competition==='ENG.2'))
+      assert.deepEqual(targeted.nextPinned,targeted.shown[0])
+      const hidden=schedule(before,undefined,'ENG.1','selected','no such fixture',1,true,pinned)
+      assert.deepEqual(hidden.nextPinned,targeted.nextPinned,'Pins are independent of search and competition filters')
+      assert.equal(schedule(before,undefined,'ENG.1','pinned','',24,false,[]).nextPinned,undefined)
+      const pinDate=targeted.nextPinned?.date
+      if(pinDate){
+        const through=pinnedAdvanceThrough(before.date,targeted.nextPinned)
+        assert(through)
+        const skipped=saves.change(t,{type:'advance',through})
+        assert.equal(skipped.date,pinDate===before.date?new Date(Date.parse(pinDate)+86400000).toISOString().slice(0,10):pinDate)
+        if(pinDate>before.date){
+          const game=engine.current(state(skipped),'ENG.2').fixtures.find(f=>f.id===targeted.nextPinned.id)
+          assert(game&&!game.score,'Stop before the pinned kickoff')
+        }
+      }
+      const national={names:{x:'X',y:'Y'},editions:[{active:true,id:'wc2030',name:'World Cup 2030',type:'WORLD_CUP',dates:[{date:before.date,scheduled:true,match:{id:'pin-national',homeId:'x',awayId:'y'}}]}]}
+      const mixed=schedule(before,national,'ENG.1','pinned','',24,false,['national:WORLD_CUP'])
+      assert.equal(mixed.nextPinned.id,'pin-national')
+      assert.equal(mixed.shown.length,1)
+      assert.equal(pinnedAdvanceThrough(before.date,mixed.nextPinned),before.date)
       const action={type:'advance',through:quick.shown[0].date}
       const next=saves.change(t,action)
       const cold=engine.apply({...before,editions:[]},action,t.settings)

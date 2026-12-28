@@ -12,7 +12,7 @@ export interface UpdateLogEntry {
   highlights: UpdateLogItem[];
 }
 
-export const CURRENT_APP_VERSION = '1.5.2';
+export const CURRENT_APP_VERSION = '1.5.3';
 export const UPDATE_LOG_STORAGE_KEY = 'chronicle_pitch_last_seen_version';
 
 export function formatVersionBadge(version: string): string {
@@ -20,7 +20,12 @@ export function formatVersionBadge(version: string): string {
 }
 
 export const UPDATE_LOGS: UpdateLogEntry[] = [
-  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Club artwork, grounds and match navigation',highlights:[
+  {version:CURRENT_APP_VERSION,date:'Dec 2026',title:'Pinned matchdays and timeline updates',highlights:[
+    {tag:'ENGINE',text:'Warm shared-calendar updates transfer only changed data and reuse unchanged national calendar views. Preparation labels now identify the actual loading or worker stage.'},
+    {tag:'UI',text:'Pin favourite club and national competitions, filter the calendar, and advance to the next scheduled pinned matchday.'},
+    {tag:'UI',text:'Major competitions are now pinned and selected by default; existing custom pins remain unchanged.'},
+  ]},
+  {version:'1.5.2',date:'Dec 2026',title:'Club artwork, grounds and match navigation',highlights:[
     {tag:'DATA',text:'Expanded club and competition artwork mappings, sourced stadium references and club profiles.'},
     {tag:'FIX',text:'Club association screens use modern names, including Russia, without changing historical national identities.'},
     {tag:'FIX',text:'Preserve match list position when editing club results and restore the active competition context on reload.'},

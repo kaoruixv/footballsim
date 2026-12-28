@@ -48,6 +48,7 @@ try{
   const {restoreReports}=await load('engine/archiveStats')
   const {runCommand}=await load('engine/simulationContext')
   const {calendarView}=await load('club/calendarView')
+  const {restoreCombinedTransfer}=await load('club/combinedTransfer')
   const {simulateTimeline}=await load('engine/timelineTasks')
   const db=new ClubDatabase(),start='2026-07-01',settings={'ENG.1':'background'}
   const initial=saves.create('Worker protocol',start,await db.load(start,settings,undefined,true),settings,19,'half-year-v8')
@@ -115,6 +116,30 @@ try{
     const hash=JSON.stringify(row);if(expected)assert.equal(hash,expected);else expected=hash;
   }
   console.log('National advance worker model (ms, median of three)',Object.fromEntries(Object.entries(timings).map(([k,v])=>[k,Math.round(v.sort((a,b)=>a-b)[1]*10)/10])));
+  // Compare a reconstructed warm club/calendar reply with a full cold read.
+  stores.timelines.set(current.id,structuredClone(initialRow));stores.list.set(current.id,structuredClone(initialIndex));
+  function assembleCalendar(batch,prior){
+    const final=batch.find(m=>m.timeline);
+    assert(final);
+    const result=restoreCombinedTransfer(final.timeline,batch.flatMap(m=>m.editions??[]),final.editionCount,final.reuse,prior);
+    result.calendar=final.reuseCalendar?prior.calendar:{names:batch.find(m=>m.names).names,editions:batch.flatMap(m=>m.competition?[m.competition]:[])};
+    assert.equal(result.calendar.editions.length,final.competitionCount);
+    return result;
+  }
+  const oldView=assembleCalendar(await ask({kind:'open',id:current.id}));
+  const warm=await ask({kind:'change',id:current.id,revision:current.revision,action:{type:'advance',through:current.date},reuseOrigin:true,reuseCalendar:true});
+  const reply=warm.find(m=>m.timeline);
+  assert(reply?.reuse?.packs&&reply.reuse.enginePacks,'Warm advance must omit unchanged source packs');
+  const chunks=warm.flatMap(m=>m.editions??[]);
+  assert.throws(()=>restoreCombinedTransfer(structuredClone(reply.timeline),chunks,reply.editionCount,reply.reuse,{...oldView,revision:oldView.revision+1}),/Invalid combined simulation base/);
+  assert.throws(()=>restoreCombinedTransfer(structuredClone(reply.timeline),chunks,reply.editionCount+1,reply.reuse,oldView),/Invalid shared edition count/);
+  const updated=assembleCalendar(warm,oldView);
+  const reopened=assembleCalendar(await ask({kind:'open',id:current.id}));
+  assert.deepEqual(updated,reopened);
+  assert.equal(updated.snapshot.packs,oldView.snapshot.packs);
+  assert.equal(updated.snapshot.simulation.state.packs,oldView.snapshot.simulation.state.packs);
+  console.log('PASS · exact reconstructed warm calendar reply and stale/invalid delta rejection');
+
   stores.timelines.set(current.id,initialRow);stores.list.set(current.id,initialIndex);
   await ask({kind:'workshop',id:current.id,revision:current.revision});
   // Another tab wins the atomic revision check. No acknowledgement or write

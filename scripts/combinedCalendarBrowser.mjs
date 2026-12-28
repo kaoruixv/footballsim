@@ -120,6 +120,12 @@ try {
       await page.getByText('2027-01-01 · Club + National',{exact:true}).waitFor();
       await page.getByText('Club data snapshot · 1 July 2026 · Verified history only',{exact:true}).waitFor();
       await page.locator('.schedule-row .club-crest img').first().waitFor();
+      const pinned=page.getByRole('navigation',{name:'Pinned competitions'});
+      assert.equal(await pinned.locator('[data-pin-code]').first().getAttribute('data-pin-code'),'ENG.1');
+      assert.equal(await pinned.locator('[data-pin-code="national:WORLD_CUP"]').count(),1);
+      await page.getByLabel('Timeline competition filter').selectOption('pinned');
+      await page.getByRole('button',{name:/^(Next|Play) pinned matchday$/}).waitFor();
+      await page.getByLabel('Timeline competition filter').selectOption('all');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Calendar controls exceed the viewport')
       await click('Settings');
       await page.getByRole('heading',{name:'Simulation settings'}).waitFor();
@@ -272,6 +278,20 @@ try {
         await click('Club competitions');
         await page.getByText('Saved · Revision 4',{exact:true}).waitFor();
         await page.getByRole('navigation',{name:'Simulator'}).waitFor({state:'detached'});
+        // A pinned calendar action skips all intervening matches and stops
+        // at the scheduled date (or plays the day if already on it).
+        await click('Season timeline');
+        await page.getByLabel('Timeline competition filter').selectOption('pinned');
+        const skip=page.getByRole('button',{name:/^(Next|Play) pinned matchday$/});
+        assert(await skip.isEnabled());
+        const pinnedDate=await skip.getAttribute('data-matchday');
+        assert.match(pinnedDate,/^\d{4}-\d{2}-\d{2}$/);
+        await skip.click();
+        await page.getByText('Saved · Revision 5',{exact:true}).waitFor();
+        const expectedDate=pinnedDate==='2027-04-01'?'2027-04-02':pinnedDate;
+        await page.getByText(expectedDate+' · Club + National',{exact:true}).waitFor();
+        assert.equal(await page.evaluate(()=>window.mainTimelineWrites),0);
+
       }
       await page.getByText('Switch mode',{exact:true}).click();
       await mode.getByRole('button',{name:'Clubs',exact:true}).click();

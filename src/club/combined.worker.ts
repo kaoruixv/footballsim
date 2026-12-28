@@ -3,7 +3,8 @@ import {restoreNationalArchive} from './nationalUpdate';
 import {progressReporter,type ReportProgress} from './timelineProgress';
 import {sessionAction,fixtureUpdate} from './fixtureSession';
 import {extractReports} from '../engine/archiveStats';
-import {calendarView} from './calendarView';
+import {calendarView,sameCalendarSource} from './calendarView';
+import {combinedTransfer} from './combinedTransfer';
 import {validateTimeline} from '../save/validate';
 import {changeCombined, changeNational, type CombinedAction} from './combinedSaves';
 import {branchFromRead,commit,resume,type Timeline} from './saves';
@@ -14,7 +15,7 @@ export type CombinedJob =
   | {kind:'nationalChange';id:string;revision:number;world:import('../types').TimelineState;ackOnly?:true;archivePrefix?:number}
   | {kind:'nationalAdvance';id:string;revision:number;through:string}
   | {kind:'open';id:string}
-  | {kind:'change';id:string;revision:number;action:Exclude<CombinedAction,{type:'beginCombined'}>}
+  | {kind:'change';id:string;revision:number;action:Exclude<CombinedAction,{type:'beginCombined'}>;reuseOrigin?:true;reuseCalendar?:true}
   | {kind:'fork';id:string;revision:number;name:string;destination:string};
 
 async function save(timeline:Timeline) {
@@ -83,10 +84,12 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
     // base intact for following national or club commands.
     report({label:"Transferring results"});
     const state=timeline.snapshot.simulation!.state;
+    const {view,editions,reuse}=combinedTransfer(timeline,data.kind==='change'&&data.reuseOrigin?base:undefined);
     const national=timeline.national!;
     const competitionCount=national.world.tournaments.length+(national.world.ongoingTournaments?.length??0);
     const full=data.kind==='workshop'||data.kind==='nationalChange'||data.kind==='nationalAdvance';
-    const total=competitionCount+(!full&&national.world.activeTournament?1:0)+Math.ceil(state.editions.length/20);
+    const reuseCalendar=!!(reuse&&data.kind==='change'&&data.reuseCalendar&&base?.national&&sameCalendarSource(base.national,national));
+    const total=(reuseCalendar?0:competitionCount+(!full&&national.world.activeTournament?1:0))+Math.ceil(editions.length/20);
     let completed=0;
     const transferred=()=>report({label:'Transferring results',completed:++completed,total,unit:'batches'});
     if(full){
@@ -102,19 +105,16 @@ self.onmessage=async({data}:MessageEvent<CombinedJob>)=>{
         transferred();
       }
       for(const ongoing of ongoingTournaments??[]){self.postMessage({ongoing});transferred();}
-    }else{
+    }else if(!reuseCalendar){
       const {names,editions}=calendarView(national);
       self.postMessage({names});
       for(const competition of editions){self.postMessage({competition});transferred();}
     }
-    const {national:_,snapshot,...summary}=timeline;
-    const editions=state.editions;
-    const view={...summary,snapshot:{...snapshot,simulation:{...snapshot.simulation!,state:{...state,editions:[]}}}};
     for(let i=0;i<editions.length;i+=20){
       self.postMessage({editions:editions.slice(i,i+20)});transferred();
     }
     previous=timeline;
-    self.postMessage({timeline:view,competitionCount:competitionCount+(data.kind!=='workshop'&&data.kind!=='nationalChange'&&data.kind!=='nationalAdvance'&&national.world.activeTournament?1:0),editionCount:editions.length});
+    self.postMessage({timeline:view,competitionCount:competitionCount+(data.kind!=='workshop'&&data.kind!=='nationalChange'&&data.kind!=='nationalAdvance'&&national.world.activeTournament?1:0),editionCount:state.editions.length,...reuse?{reuse}:{},...reuseCalendar?{reuseCalendar:true}:{} });
   } catch(error) {
     self.postMessage({error:error instanceof Error?error.message:'Shared calendar simulation failed.'});
   }

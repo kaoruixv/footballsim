@@ -12,7 +12,7 @@ try{
  const {create,change,validate}=await server.ssrLoadModule('/src/club/saves.ts');
  const {view}=await server.ssrLoadModule('/src/club/bridge.ts');
  const {Competition,Matches}=await server.ssrLoadModule('/src/club/Competition.tsx');
- const {decodePins,movePin}=await server.ssrLoadModule('/src/club/CompetitionPins.tsx')
+ const {decodePins,movePin,defaultPins,nationalPinKey}=await server.ssrLoadModule('/src/club/CompetitionPins.tsx')
  assert.deepEqual(decodePins(null,['ENG.1']),['ENG.1'])
  assert.deepEqual(decodePins('[]',['ENG.1']),[])
  assert.deepEqual(decodePins('["ENG.2","ENG.1","ENG.2"]',[]),['ENG.2','ENG.1'])
@@ -25,6 +25,12 @@ try{
 
  const element=(C,props)=>renderToStaticMarkup(React.createElement(C,props));
  const pack=JSON.parse(await readFile(new URL('../club-data/c0-18/2026-01-01/core/ENG.1.json',import.meta.url)));
+ const fakePack=(competition,tier=1)=>({...pack,competition,tier})
+ const defaults=defaultPins(['ALB.1','ENG.2','FRA.1','ITA.1','ESP.1','GER.1','ENG.1','UEFA.cl'].map(c=>fakePack(c,c==='ENG.2'?2:1)),{},undefined)
+ assert.deepEqual(defaults,['ENG.1','UEFA.cl','ESP.1','GER.1','ITA.1','FRA.1'])
+ assert.deepEqual(defaultPins([fakePack('ALB.1'),fakePack('ENG.1')],{'ENG.1':'database-only'}),['ALB.1'])
+ assert.equal(nationalPinKey('WORLD_CUP','world-2026'),nationalPinKey('WORLD_CUP','world-2030'))
+ assert.notEqual(nationalPinKey('CUSTOM','a'),nationalPinKey('CUSTOM','b'))
  const timeline=create('UI QA','2026-01-01',[pack],{'ENG.1':'background'},42,'half-year-v1');
  validate(timeline);
  const edition=view(timeline.snapshot,pack);

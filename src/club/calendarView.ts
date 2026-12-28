@@ -51,5 +51,14 @@ export function calendarView({world,historicalCutoff}:CombinedNational) {
   });
   return {names,editions};
 }
+// Outside a national match/draw, the shared date can move while the national
+// view remains exactly the same. A warm caller already holds that projection.
+// Group ordering also depends on nations, so require that reference as well.
+export function sameCalendarSource(before:CombinedNational,after:CombinedNational):boolean {
+  const a=before.world,b=after.world
+  const same=<T,>(x:readonly T[],y:readonly T[])=>x===y||x.length===y.length&&x.every((v,i)=>v===y[i])
+  return before.historicalCutoff===after.historicalCutoff&&a.nations===b.nations&&a.activeTournament===b.activeTournament&&
+    same(a.ongoingTournaments??[],b.ongoingTournaments??[])&&same(a.tournaments,b.tournaments)
+}
 export type CalendarView=ReturnType<typeof calendarView>;
 export type ClubView=Timeline & {calendar?:CalendarView};

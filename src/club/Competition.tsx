@@ -5,7 +5,7 @@ import {useColumnSort} from '../components/ColumnSort'
 import {ClubBracket,knockout,visibleFixture} from './ClubBracket'
 import {HeadToHead,rowOutcome,StandingsLegend} from './StandingsPresentation'
 import {CompetitionLogo} from '../components/CompetitionLogo'
-import {CompetitionPins} from './CompetitionPins'
+import {CompetitionPins,defaultPins,preferredClubCodes,pinOptions,useCompetitionPins} from './CompetitionPins'
 import {ClubRecord} from './profiles/ClubRecord'
 import {AssociationLink,ClubLink,ClubProfileProvider,CompetitionLink,EntityLink} from './profiles/context'
 import {Workshop,WorkshopHistory} from '../workshop/Entry'
@@ -50,7 +50,9 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
   const family=rulesFamily(simulation);
   const legacy=family==='C4'?'c4':family==='C3B'?'c3b':family==='C2';
   const [recovery]=useState(()=>editResume&&packs.some(p=>p.competition===editResume.competition)?editResume:undefined);
-  const [code,setCode]=useState(()=>recovery?.competition??(packs.find(p=>hasFormat(p.competition,p.start,legacy))??packs[0]).competition);
+  const pinState=useCompetitionPins(t.id,()=>defaultPins(packs,t.settings,t.calendar));
+  const options=useMemo(()=>pinOptions(packs,t.calendar),[packs,t.calendar]);
+  const [code,setCode]=useState(()=>recovery?.competition??[...pinState.pins,...preferredClubCodes(packs,t.settings)].find(c=>packs.some(p=>p.competition===c&&hasFormat(c,p.start,legacy)))??packs[0].competition);
   const [workshop,setWorkshop]=useState<Timeline>()
   type Tab=typeof tabs[number]|'Timeline'|'National'|'FullNational'|'Rankings'|'Settings';
   const [returnTab,setReturnTab]=useState<Tab>('Overview');
@@ -62,7 +64,7 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
   const [limit,setLimit]=useState(24);
   const inTimeline=tab==='Timeline';
   const fixtures=useMemo(()=>simulation?schedule(simulation.state,t.calendar,code,inTimeline?scope:'all',
-    inTimeline?query:'',inTimeline?limit:1,!inTimeline):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit]);
+    inTimeline?query:'',inTimeline?limit:1,!inTimeline,pinState.pins):undefined,[simulation,t.calendar,code,inTimeline,scope,query,limit,pinState.pins]);
   const [recovering,setRecovering]=useState(!!recovery);
   const [navigation,setNavigation]=useState(0);
   const combined=!!t.combinedStart||!!t.calendar;
@@ -138,14 +140,15 @@ function CompetitionWorkspace({editResume,modes,national,timelineId,timeline:t,o
     {linked.length>0 && <p className="text-sm text-amber-ink">Start simulation will also load {linked.length>20?linked.length+' competitions':linked.join(', ')} for cup entry and progression, including lower-tier club pools.</p>}
     {invalidated>0 && <p role="status" className="text-amber-ink">The changed result removed {invalidated} dependent match records from this timeline.</p>}
     {legacy && <p className="text-xs text-amber-ink">This save uses {family} rules. Start a new timeline for expanded competitions.</p>}
-    {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
+    {simulation&&tab!=='Settings'&&!fullNational&&<CalendarControls state={simulation.state} first={fixtures?.shown[0]} nextPinned={fixtures?.nextPinned} act={act} combined={combined} seasonBoundary={hasFormat(code,t.start,legacy)?seasonBoundary(current):undefined}
       rollover={hasFormat(code,t.start,legacy)?()=>act({type:'advanceSeason',competition:code,season:current.season}):undefined}/>}
     <div id="competition-detail" className="grid min-w-0 gap-3" tabIndex={-1}>
     {fullNational?nationalContent??<p className="p-4 text-muted">Opening national competitions…</p>:tab==='Rankings'?<ClubRankings packs={packs} state={simulation?.state} open={(competition,club)=>navigate('Clubs',competition,undefined,club)}/>:
     tab==='Settings'?<ClubSettings timeline={t} fork={fork} change={(competition,level)=>act({type:'level',level,competition})}/>:
     nationalView&&t.calendar?<CombinedNationalView key={game?.id??''} calendar={t.calendar} loadHistory={loadWorkshop} date={t.date} game={game} openCompetition={showNational} playMatch={playNational} playThrough={through=>act({type:'advance',through})}/>:<>
+    {inTimeline&&combined&&<CompetitionPins {...pinState} options={options} selected={scope.startsWith('national:')?scope:code} open={c=>{if(c.startsWith('national:')){setScope(c);setLimit(24)}else{navigate('Timeline',c);setScope(c);setLimit(24)}}}/> }
     {(!combined||tab!=='Timeline')&&<div className="club-picker flex min-w-0 flex-wrap items-center gap-2">
-      {hubView&&<CompetitionPins timelineId={t.id} packs={packs} selected={code} initiallyExpanded={recovering&&recovery?.pinsOpen} open={c=>navigate(tab,c)}/>}
+      {(hubView||inTimeline)&&<CompetitionPins {...pinState} options={options} selected={code} initiallyExpanded={recovering&&recovery?.pinsOpen} open={c=>{if(c.startsWith('national:')){const edition=options.find(p=>p.competition===c)?.edition;if(edition)showNational(edition);else {navigate('Timeline');setScope(c);setLimit(24)}}else navigate(tab,c)}}/>}
       <div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
       <CompetitionLogo code={code} size={32}/>
       <select aria-label="Competition" className="fm-control min-w-0 w-0 grow" value={code}

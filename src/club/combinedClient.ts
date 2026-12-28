@@ -1,3 +1,4 @@
+import {restoreCombinedTransfer} from './combinedTransfer';
 import {applyNationalReceipt,nationalArchiveRequest} from './nationalUpdate';
 import type {ReportProgress} from './timelineProgress';
 import {applyFixtureUpdate,sessionAction,type FixtureSession} from './fixtureSession';
@@ -90,10 +91,14 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:F
       }else if(data.editions)editions.push(...data.editions);
       else if(data.timeline){
         const result:ClubView=data.timeline;
+        if(data.reuseCalendar){
+          if(calendar||full||!warm||!committed||!base?.calendar||!data.reuse)return lost();
+          calendar=base.calendar;
+        }
         const count=national?national.world.tournaments.length+(national.world.ongoingTournaments?.length??0)
           :calendar?.editions.length;
-        if(!result.snapshot?.simulation||count===undefined||count!==data.competitionCount||editions.length!==data.editionCount)return lost();
-        result.snapshot.simulation.state.editions=editions;
+        if(!result.snapshot?.simulation||count===undefined||count!==data.competitionCount||data.reuse&&(!warm||!committed||job.kind!=='change'))return lost();
+        try{restoreCombinedTransfer(result,editions,data.editionCount,data.reuse,data.reuse?base:undefined)}catch{return lost()}
         if(national)result.national=national;
         if(calendar)result.calendar=calendar;
         close(result);
@@ -104,7 +109,7 @@ function request(job:CombinedJob,signal:AbortSignal,stop?:AbortSignal,session?:F
       if(ack&&job.kind==='nationalChange'){
         const payload=warm?nationalArchiveRequest(base.national!.world,job.world):{world:job.world};
         worker.postMessage({...job,...payload,ackOnly:true});
-      }else worker.postMessage(job);
+      }else worker.postMessage(warm&&job.kind==='change'?{...job,reuseOrigin:true,...base?.calendar?{reuseCalendar:true}:{}}:job);
     }
     catch{lost()}
   });

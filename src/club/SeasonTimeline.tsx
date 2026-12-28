@@ -37,8 +37,9 @@ export function SeasonTimeline({state,fixtures,selected,combined,open,scope,setS
       <div className="flex flex-wrap gap-2 p-3">
         <select className="fm-control" aria-label="Timeline competition filter" value={scope} onChange={e=>{setScope(e.target.value);setLimit(24)}}>
           <option value="all">All competitions</option>
+          <option value="pinned">Pinned competitions</option>
           {combined&&<><option value="national">National teams</option><option value="clubs">All clubs</option></>}
-          {!['all','national','clubs','selected'].includes(scope)&&!competitions.has(scope)&&<option value={scope}>Completed competition</option>}
+          {!['all','national','clubs','selected','pinned'].includes(scope)&&!competitions.has(scope)&&<option value={scope}>{scope.startsWith('national:')?'Selected national competition':'Completed competition'}</option>}
           {!combined&&<option value="selected">Selected competition · {selected}</option>}
           {[...competitions].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,title])=>
             <option key={id} value={id}>{title}</option>)}
