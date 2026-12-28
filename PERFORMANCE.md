@@ -355,3 +355,10 @@ Base 888e738d, macOS arm64 Node 26.15.0 Vite SSR. CPU profile of a detailed seas
 | Full combined advance | 5.48 (5.28–5.80) | 2.89 (2.74–3.04) |
 
 Full timeline JSON SHA-256 matched all six runs (6c44add4…3d55). January 2026 club-only through December with the same settings also matched (78c67f2c…e20c). Browser, storage and heap not measured.
+
+## All playable · 2026-12-28
+
+Node 26.15.0 Vite SSR, ClubDatabase via built public files. Use the Selection All playable preset, resolveSelection, prepareSimulation with real-only squads, current V9 seed 19. Advance one year from July 2026 Club + National through June 30 2027. Single runs during QA, excluding setup, disk save and rendering. 386 playable competitions (195 numbered tiers), 395 loaded, 819 editions.
+
+- Both original 888e738d and 0477fa3b exhausted the Elo replay limit. Earlier Russian Cup entrants depended on spring league positions. Using the same opening-field draw on both sides, background took 26.29 s with baseline coaching.ts and 23.24 s with fixture reuse. Identical edition JSON SHA-256 2d2bf5bcf687db88402e405b63f576b22f3b8b8983f7dd20f9c76dc77545aec3, 79,150 scored fixtures including history.
+- All playable set to Detailed with 2,151 real squads took 170.82 s, including 26.52 s to project the first half-year, 20 rebuild passes, 79,148 scored fixtures. Edition hash 4f61b3d9…9e56. January 2026 club-only background through December finished in 12.63 s. Timings are local observations with concurrent QA.

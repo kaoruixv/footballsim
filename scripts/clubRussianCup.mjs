@@ -18,7 +18,13 @@ try{
   const cup=y=>state().editions.find(e=>e.competition==='RUS.Cup'&&e.season===`${y}-${String(y+1).slice(-2)}`);
   if(start.endsWith('01-01'))assert.equal(cup(2025).fixtures.filter(f=>f.source==='historical').length,60);
   if(start.endsWith('01-01'))assert.deepEqual(cup(2025).table.map(r=>r.points),[18,8,6,4,14,11,8,3,13,13,7,3,13,13,5,5]);
+  // A spring table must never reshuffle the earlier autumn qualifiers.
+  const winter=change(t,{type:'advance',through:'2026-12-31'});
+  const autumn=timeline=>timeline.snapshot.simulation.state.editions
+    .find(e=>e.competition==='RUS.Cup'&&e.season==='2026-27').fixtures
+    .filter(f=>f.date<'2027-01-01');
   t=change(t,{type:'advance',through:'2027-06-30'});
+  assert.deepEqual(autumn(t),autumn(winter));
   const e=cup(2026);
   assert(e?.complete&&e.champion,'2026 cup must settle');
   for(const [stage,n] of Object.entries({'rpl-R16':8,'rpl-QF':4,'rpl-SF':2,'regions-qual-2':28,'regions-qual-3':14,'regions-qual-4':16,'regions-qual-5':8,'regions-qual-6':4,'regions-R16-1':4,'regions-R16-2':4,'regions-QF-1':2,'regions-QF-2':2,'regions-SF':1,'final':1}))assert.equal(e.fixtures.filter(f=>f.stage===stage).length,n,stage);
