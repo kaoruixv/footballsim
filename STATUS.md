@@ -1,5 +1,11 @@
 # Current project status (short handoff)
 
+## 1.5.0 standings, history and fixtures · 2026-12-28
+
+- Standings `cfa3ab36` and profile UI `1bf68a7e` (integrated as `e3776a2a`). Domestic movement edges and 10% tints, one confirmed INF with tooltip, per-tie updates, dated comparisons and monthly fixtures with match controls. No version or save schema change. No deployment.
+- [18/18 focused](../qa-club-elo-table/browser-7PzyfN/receipt.json) on `1bf68a7e`. [13/13 isolated integration checks](../qa-club-elo-table/browser-1I1BZO/receipt.json) on `c3c87125`, no reuse. Includes all four checks that failed during an earlier full run invalidated by concurrent checkout changes. [Chrome screenshots](../qa-club-elo-table/browser-1I1BZO/screenshots/) cover light 320/1280 and dark 390/1440. Live match and edit checks at all widths, previous-season selection at 320/1440.
+- History depends on dated results and saved half-year Elo. Inconclusive tiebreaks and unsettled access can delay INF. Run the full release plan in an isolated frozen worktree before release.
+
 ## 1.5.0 integration refresh and focused QA · 2026-12-28
 
 - Latest verified I1 `8c999bd4` merged as `5a1cc022`, ledgers rebuilt at `c3c87125`. All four Greek district-name groups now resolved, no unresolved label groups or membership overlaps, 23 deliberate registry/history exclusions, 20,351 clubs. Both cutoffs retain 17,057/16,796 clubs (3,812/3,309 dated). Brazil C/D remain feeder-only. I2/I3/I5 committed tips unchanged; uncommitted research not imported.
