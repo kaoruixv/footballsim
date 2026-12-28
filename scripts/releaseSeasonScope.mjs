@@ -1,6 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 
 // Conservative allowlist: shared/national engine, player data, dependencies,
 // build configuration and any unclassified path require the full history audit.
@@ -18,6 +19,20 @@ export function scopeForCommits(base,head,cwd=process.cwd()){
     return classifyPaths(git('diff','--no-renames','--name-only','-z',base,head).split('\0').filter(Boolean));
   }catch{return 'full'}
 }
+// A successful scheduled full audit is reusable only for the identical commit
+// and only after checking every shard's actual simulation step. A workflow
+// success alone is insufficient (e.g. skipped jobs, or a partial rerun).
+export function verifiedNightlyHistory(run, jobs, head){
+  if(!/^[a-f0-9]{40}$/.test(head??'')||run?.head_sha!==head||run?.head_branch!=='main'||run?.event!=='schedule'||run?.path!=='.github/workflows/editions.yml'||run?.status!=='completed'||run?.conclusion!=='success'||!Array.isArray(jobs))return false;
+  const history=jobs.filter(j=>/^national-history \(\d+\)$/.test(j?.name??''));
+  if(history.length!==16)return false;
+  return Array.from({length:16},(_,i)=>i).every(i=>{
+    const matching=history.filter(j=>j.name===`national-history (${i})`);
+    if(matching.length!==1)return false;
+    const j=matching[0];
+    return j.run_id===run.id&&j.status==='completed'&&j.conclusion==='success'&&Array.isArray(j.steps)&&j.steps.some(s=>s.name==='Run node scripts/nationalBatches.mjs "$RUNNER_TEMP/fixtures" --scope=full'&&s.status==='completed'&&s.conclusion==='success');
+  });
+}
 export function seasonMatrix(scope){
   assert(['designated','full'].includes(scope),'Invalid national audit scope');
   const shards=scope==='designated'?5:16;
@@ -32,7 +47,17 @@ export function selectNationalCases(cases,scope,shard,shards){
   return selected;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const scope=scopeForCommits(process.argv[2],process.argv[3]);
+  let scope=scopeForCommits(process.argv[2],process.argv[3]);
+  if(scope==='full'&&process.argv[4]&&process.argv[5]){
+    try{
+      const run=JSON.parse(readFileSync(process.argv[4],'utf8'));
+      const {jobs}=JSON.parse(readFileSync(process.argv[5],'utf8'));
+      if(verifiedNightlyHistory(run,jobs,process.argv[3])){
+        scope='designated';
+        console.error('Full national history verified by exact-commit nightly run:',run.id);
+      }
+    }catch{ /* Missing or invalid evidence: retain full release audit. */ }
+  }
   console.error('National season audit scope:',scope);
   console.log(JSON.stringify(seasonMatrix(scope)));
 }

@@ -1,5 +1,10 @@
 # Current project status (short handoff)
 
+## CI evidence reuse and bounded checkout · 2026-12-28
+
+- Dedicated `codex/150-ci-streamline` based on `b64b82f9`; no engine, release version or data changes. Preserve all independent release and nightly tests. On main only, accept a successful scheduled nightly run on the identical SHA with 16 unique successful history shards and full simulation steps, then run designated current-start audit. No evidence or API failure retains prior conservative scope. Bound checkout steps to ten minutes.
+- Targeted scope regression including exact proof, incomplete/duplicate/wrong-commit/skipped-step cases passed. Workflow YAML and shell syntax checked locally; actual Actions evidence reuse not yet exercised. Existing 1.5.0 workflow #130 was cancelled after the stalled shard, then selectively rerun with only shard 8 and deploy; no source or workflow changes pushed. Keep this policy patch separate pending release integration.
+
 ## 1.5.0 combined release candidate freeze · 2026-12-28
 
 - Ported verified entity navigation `554f6204` (code through `41114383`, playback and browser evidence on `67d24b46`) onto `2675b8aa`. Keep latest catalogue 474/386 and all regional, coefficient, Elo and save rules. Added edition-aware links for identified clubs, competitions, venues, associations, players and nations; ambiguous names remain plain text. Fixture edit, playback and sorting fixes retained. Source host QA 7/7 plus standalone playback; log SHA-256 verified. Earlier four-width persistence and 15/15 host gates verified on source overlay only.

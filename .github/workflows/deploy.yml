@@ -22,6 +22,7 @@ jobs:
       matrix: ${{ steps.scope.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
         with:
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -39,7 +40,19 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' || true)
           fi
-          matrix=$(node scripts/releaseSeasonScope.mjs "$base" "$GITHUB_SHA")
+          # A scheduled nightly audit can supply the full history evidence
+          # only for this exact main commit. The classifier checks all shards;
+          # failed/missing API responses leave the original scope unchanged.
+          proof_run="$RUNNER_TEMP/nightly-history-run.json"
+          proof_jobs="$RUNNER_TEMP/nightly-history-jobs.json"
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/editions.yml/runs?branch=main&event=schedule&status=success&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0] // empty' > "$proof_run" || true
+            run_id=$(node -e 'try { const r=JSON.parse(require("fs").readFileSync(process.argv[1])); if(Number.isSafeInteger(r.id)) console.log(r.id) } catch {}' "$proof_run")
+            if [[ -n "$run_id" ]]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100&filter=latest" > "$proof_jobs" || true
+            fi
+          fi
+          matrix=$(node scripts/releaseSeasonScope.mjs "$base" "$GITHUB_SHA" "$proof_run" "$proof_jobs")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "$matrix" >> "$GITHUB_STEP_SUMMARY"
 
@@ -52,6 +65,7 @@ jobs:
       matrix: ${{ fromJSON(needs.scope.outputs.matrix) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -73,6 +87,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -85,6 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -150,6 +166,7 @@ jobs:
     needs: [build, seasons, club-season]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 10
       - name: Enforce the national release hold
         run: |
           if test -e NATIONAL-RELEASE-HOLD.md; then
