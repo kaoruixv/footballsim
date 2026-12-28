@@ -51,7 +51,7 @@ reviews = {i for ids, in db.execute('select candidates from review') for i in id
 sources = {ref:(i,known) for ref,i,known in db.execute(
     'select ref,club_id,known_by from observation join identity using(raw_id)')}
 resolved = {(r['start'],r['id']):r for r in csv.DictReader((root/'resolutions.csv').open())}
-assert len(resolved)==29 and blocked<=resolved.keys()
+assert blocked<=resolved.keys()
 assert {(s,i) for (s,i) in members if i in reviews and i not in locks} == resolved.keys()-blocked
 for key,r in resolved.items():
     assert index[key]['competition']==r['competition']

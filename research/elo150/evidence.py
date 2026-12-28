@@ -19,6 +19,9 @@ def adjudicate(db):
                           (start,i,code))
         choices[start,i] = code
         conflicts.append([start,i,code,'edition sequence'])
+    for start,i,code in db.execute("select distinct start,club_id,retained from membership_decision"):
+        assert (start,i) not in choices or choices[start,i]==code
+        choices[start,i]=code
     separate = set()
     for ids, in db.execute("select candidates from review where association='GRE' order by candidates"):
         # Same literal label in different local unions. Never collapse the club IDs.
@@ -81,7 +84,7 @@ def evidence(db,allocations,asia):
         elif code=='jam2' and season=='2026' and '2026/02/07' in r['provenance']:
             record(r,'2026-02-07','JFF')
         if (host,JUL) in transitions and code==transitions[host,JUL] and season in ('2026-27','2026/27'):
-            if db.execute('select 1 from overlap where start=? and club_id=?',(JUL,r['club_id'])).fetchone():
+            if db.execute('select 1 from membership_decision where start=? and club_id=? and retained=? and transition_date<?',(JUL,r['club_id'],code,JUL)).fetchone() or db.execute('select 1 from overlap where start=? and club_id=?',(JUL,r['club_id'])).fetchone():
                 record(r,{'JAM':'2026-05-31','MDV':'2026-06-25','VIE':'2026-06-16'}[host],host)
 
     tables = defaultdict(list)

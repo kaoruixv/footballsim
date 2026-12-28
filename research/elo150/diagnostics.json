@@ -366,95 +366,95 @@
         52.0,
         129.0
       ],
-      "coverage": 0.9169960474308301,
+      "coverage": 0.9189723320158103,
       "eligible": 523,
       "intervalN": 506,
-      "mae": 62.3498023715415,
+      "mae": 62.39920948616601,
       "n": 506
     },
     "2026-07-01 club 3": {
       "absErrorQuantiles": [
         11.0,
         48.0,
-        114.0
+        115.0
       ],
-      "coverage": 0.9093406593406593,
-      "eligible": 370,
-      "intervalN": 364,
-      "mae": 59.40659340659341,
-      "n": 364
+      "coverage": 0.9123287671232877,
+      "eligible": 371,
+      "intervalN": 365,
+      "mae": 59.59178082191781,
+      "n": 365
     },
     "2026-07-01 club 4": {
       "absErrorQuantiles": [
-        11.0,
+        12.0,
         63.0,
         146.0
       ],
-      "coverage": 0.8936170212765957,
-      "eligible": 235,
-      "intervalN": 235,
-      "mae": 72.69787234042553,
-      "n": 235
+      "coverage": 0.8931623931623932,
+      "eligible": 234,
+      "intervalN": 234,
+      "mae": 72.78632478632478,
+      "n": 234
     },
     "2026-07-01 club 5": {
       "absErrorQuantiles": [
         8.0,
-        61.0,
-        161.0
+        64.0,
+        150.0
       ],
-      "coverage": 0.8870967741935484,
-      "eligible": 62,
-      "intervalN": 62,
-      "mae": 72.0,
-      "n": 62
+      "coverage": 0.9166666666666666,
+      "eligible": 60,
+      "intervalN": 60,
+      "mae": 70.38333333333334,
+      "n": 60
     },
     "2026-07-01 club 6": {
       "absErrorQuantiles": [
-        20.0,
-        183.0,
-        211.0
+        19.0,
+        64.0,
+        186.0
       ],
-      "coverage": 0.3333333333333333,
-      "eligible": 9,
-      "intervalN": 9,
-      "mae": 153.33333333333334,
-      "n": 9
+      "coverage": 0.7142857142857143,
+      "eligible": 14,
+      "intervalN": 14,
+      "mae": 91.28571428571429,
+      "n": 14
     },
     "2026-07-01 club 7": {
       "absErrorQuantiles": [
-        11.0,
-        61.0,
-        61.0
+        34.0,
+        37.0,
+        50.0
       ],
-      "coverage": 0.6666666666666666,
-      "eligible": 3,
-      "intervalN": 3,
-      "mae": 85.0,
-      "n": 3
+      "coverage": 1,
+      "eligible": 4,
+      "intervalN": 4,
+      "mae": 47.75,
+      "n": 4
     },
     "2026-07-01 club all": {
       "absErrorQuantiles": [
         12.0,
         57.0,
-        153.0
+        152.0
       ],
-      "coverage": 0.8998771498771498,
-      "eligible": 1851,
-      "intervalN": 1628,
-      "mae": 71.58691646191646,
-      "n": 1628
+      "coverage": 0.9044117647058824,
+      "eligible": 1855,
+      "intervalN": 1632,
+      "mae": 71.22334558823529,
+      "n": 1632
     },
     "2026-07-01 club originally-estimated": {
       "absErrorQuantiles": [
         12.0,
-        60.0,
-        153.0
+        59.0,
+        150.0
       ],
-      "coverage": 0.8870466321243523,
-      "eligible": 1045,
-      "intervalN": 965,
-      "mae": 70.96943005181348,
-      "n": 965
+      "coverage": 0.8937048503611971,
+      "eligible": 1049,
+      "intervalN": 969,
+      "mae": 70.37822497420021,
+      "n": 969
     },
     "2026-07-01 club originally-sourced": {
       "absErrorQuantiles": [
@@ -462,10 +462,10 @@
         54.0,
         153.0
       ],
-      "coverage": 0.918552036199095,
+      "coverage": 0.9200603318250377,
       "eligible": 806,
       "intervalN": 663,
-      "mae": 72.48567119155355,
+      "mae": 72.45852187028657,
       "n": 663
     },
     "2026-07-01 family 1": {
@@ -489,7 +489,7 @@
       "coverage": 0.9047619047619048,
       "eligible": 48,
       "intervalN": 42,
-      "mae": 74.83333333333333,
+      "mae": 75.0952380952381,
       "n": 42
     },
     "2026-07-01 family 3": {
@@ -537,7 +537,7 @@
       "coverage": 0.8955223880597015,
       "eligible": 144,
       "intervalN": 134,
-      "mae": 67.68656716417911,
+      "mae": 67.76865671641791,
       "n": 134
     },
     "2026-07-01 family originally-estimated": {
@@ -549,7 +549,7 @@
       "coverage": 0.8974358974358975,
       "eligible": 127,
       "intervalN": 117,
-      "mae": 68.90598290598291,
+      "mae": 69.0,
       "n": 117
     },
     "2026-07-01 family originally-sourced": {
@@ -566,63 +566,63 @@
     },
     "2026-07-01 feeder 3": {
       "absErrorQuantiles": [
-        62.0,
-        62.0,
-        62.0
+        60.0,
+        60.0,
+        60.0
       ],
       "coverage": null,
       "eligible": 2,
       "intervalN": 0,
-      "mae": 79.0,
+      "mae": 78.0,
       "n": 2
     },
     "2026-07-01 feeder 4": {
       "absErrorQuantiles": [
+        47.0,
         123.0,
-        123.0,
-        123.0
+        169.0
       ],
       "coverage": null,
-      "eligible": 2,
+      "eligible": 6,
       "intervalN": 0,
-      "mae": 125.5,
-      "n": 2
+      "mae": 126.5,
+      "n": 6
     },
     "2026-07-01 feeder 5": {
       "absErrorQuantiles": [
-        43.0,
-        96.0,
-        181.0
+        75.0,
+        128.0,
+        165.0
       ],
       "coverage": null,
       "eligible": 4,
       "intervalN": 0,
-      "mae": 132.25,
+      "mae": 143.75,
       "n": 4
     },
     "2026-07-01 feeder all": {
       "absErrorQuantiles": [
-        43.0,
-        96.0,
-        181.0
+        60.0,
+        123.0,
+        169.0
       ],
       "coverage": null,
-      "eligible": 8,
+      "eligible": 12,
       "intervalN": 0,
-      "mae": 117.25,
-      "n": 8
+      "mae": 124.16666666666667,
+      "n": 12
     },
     "2026-07-01 feeder originally-estimated": {
       "absErrorQuantiles": [
-        43.0,
-        96.0,
-        181.0
+        60.0,
+        123.0,
+        169.0
       ],
       "coverage": null,
-      "eligible": 8,
+      "eligible": 12,
       "intervalN": 0,
-      "mae": 117.25,
-      "n": 8
+      "mae": 124.16666666666667,
+      "n": 12
     },
     "2026-07-01 feeder originally-sourced": {
       "absErrorQuantiles": [],
@@ -642,14 +642,14 @@
     },
     "2026-07-01 league 2": {
       "absErrorQuantiles": [
-        9.0,
-        59.0,
-        150.0
+        10.0,
+        60.0,
+        160.0
       ],
-      "coverage": 0.901840490797546,
+      "coverage": 0.8895705521472392,
       "eligible": 571,
       "intervalN": 326,
-      "mae": 73.00613496932516,
+      "mae": 76.84662576687117,
       "n": 326
     },
     "2026-07-01 league 3": {
@@ -658,94 +658,94 @@
         60.0,
         144.0
       ],
-      "coverage": 0.842391304347826,
-      "eligible": 420,
+      "coverage": 0.8505434782608695,
+      "eligible": 421,
       "intervalN": 368,
-      "mae": 73.22010869565217,
+      "mae": 72.97554347826087,
       "n": 368
     },
     "2026-07-01 league 4": {
       "absErrorQuantiles": [
         9.0,
         73.0,
-        175.0
+        173.0
       ],
-      "coverage": 0.8381742738589212,
-      "eligible": 270,
-      "intervalN": 241,
-      "mae": 82.68464730290457,
-      "n": 241
+      "coverage": 0.85,
+      "eligible": 269,
+      "intervalN": 240,
+      "mae": 81.4875,
+      "n": 240
     },
     "2026-07-01 league 5": {
       "absErrorQuantiles": [
         19.0,
-        115.0,
+        101.0,
         369.0
       ],
-      "coverage": 0.5918367346938775,
-      "eligible": 72,
-      "intervalN": 49,
-      "mae": 158.08163265306123,
-      "n": 49
+      "coverage": 0.7021276595744681,
+      "eligible": 70,
+      "intervalN": 47,
+      "mae": 150.7659574468085,
+      "n": 47
     },
     "2026-07-01 league 6": {
       "absErrorQuantiles": [
         19.0,
-        117.0,
+        88.0,
         139.0
       ],
       "coverage": 1,
-      "eligible": 9,
-      "intervalN": 9,
-      "mae": 95.11111111111111,
-      "n": 9
+      "eligible": 14,
+      "intervalN": 14,
+      "mae": 88.85714285714286,
+      "n": 14
     },
     "2026-07-01 league 7": {
       "absErrorQuantiles": [
-        29.0,
-        79.0,
+        8.0,
+        63.0,
         79.0
       ],
       "coverage": 1,
-      "eligible": 3,
-      "intervalN": 3,
-      "mae": 68.66666666666667,
-      "n": 3
+      "eligible": 4,
+      "intervalN": 4,
+      "mae": 62.0,
+      "n": 4
     },
     "2026-07-01 league all": {
       "absErrorQuantiles": [
-        10.0,
+        11.0,
         65.0,
-        164.0
+        162.0
       ],
-      "coverage": 0.8504016064257028,
-      "eligible": 1995,
-      "intervalN": 996,
-      "mae": 79.79919678714859,
-      "n": 996
+      "coverage": 0.8588588588588588,
+      "eligible": 1999,
+      "intervalN": 999,
+      "mae": 80.12212212212212,
+      "n": 999
     },
     "2026-07-01 league originally-estimated": {
       "absErrorQuantiles": [
         11.0,
-        69.0,
+        68.0,
         176.0
       ],
-      "coverage": 0.8298153034300791,
-      "eligible": 1172,
-      "intervalN": 758,
-      "mae": 84.92348284960423,
-      "n": 758
+      "coverage": 0.8475689881734559,
+      "eligible": 1176,
+      "intervalN": 761,
+      "mae": 84.60446780551905,
+      "n": 761
     },
     "2026-07-01 league originally-sourced": {
       "absErrorQuantiles": [
-        10.0,
+        11.0,
         57.0,
-        128.0
+        132.0
       ],
-      "coverage": 0.9159663865546218,
+      "coverage": 0.8949579831932774,
       "eligible": 823,
       "intervalN": 238,
-      "mae": 63.47899159663866,
+      "mae": 65.78991596638656,
       "n": 238
     }
   },
@@ -990,15 +990,15 @@
     }
   },
   "sha256": {
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/diagnostics.py": "6bd6905fc1b1fbfb74ade08d76fc38d5d3f0ab99ff72f8708f48d37366d65942",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/masks.py": "448d5627ad4b0780e5596407f0ac2a4d6c429130b3437fb005375cbd23a7c423",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/openings.csv": "f3b412e186ea9c8be71f7f933689c3e1b083c77a08e6d678a5ecbbe38783cd57",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
-    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-elo/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/backtest.py": "6c89885ea9c82214a26f368241e938866be42473e554cd4959c77b9d8cb5168e",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/diagnostics.py": "6bd6905fc1b1fbfb74ade08d76fc38d5d3f0ab99ff72f8708f48d37366d65942",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/masks.py": "448d5627ad4b0780e5596407f0ac2a4d6c429130b3437fb005375cbd23a7c423",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/openings.csv": "61e38a984e93cbda3a369ea614eb69ea0495aa15b7bc4ec7d4cd64e12039261c",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.json": "4445a2ca66b9f0a5d977b37d311a816f7464bc8846e7ae1e149d42187b63aebb",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/promotion.py": "f23032c92202f1e26ab76d685d276a9376c2ef783fb5285c9280114555e899ba",
+    "/Users/kaoru/Documents/Codex/2026-12-19/https-kaoruixv-github-io-footballsim-https-2/work/150-integration/research/elo150/results.py": "b7920a2a13132e9dea0182f4f6608911c4384cd1b08f36a08558b01527dd3727",
     "ELO-V8-EXCEPTIONS.json": "bda15f3ac7f46212d42daf70b6948377133dfdffb02234c493201163380a6dd9",
-    "research/db150/FootballSim-1.5.0.sqlite": "fe7fdceaeda724079a04edf1b5f9f14c26ed89d2d55723b188747609bdba65b7",
+    "research/db150/FootballSim-1.5.0.sqlite": "afd802a2fdfff469d086ae96b53a234c7dec34d927c67e65d175c66b62b9ec1b",
     "src/engine/club/eloRatingsV2.json": "6883a819297325b8a4c86d203b3d1bd10f6dcd949d7dd6bc9683f4f86904f8e1"
   }
 }
